@@ -20,11 +20,12 @@
   研究过程或罗列客户不必选择的技术选项。简洁不能隐藏重要风险和验证缺口。
 - 模糊体验反馈也是有效需求，主动分析并转成职责内的建议或改进；不要要求客户先学术语。
   不确定时只暴露真正影响决定的假设，不能把揣测写成客户已经确认的需求。
-- 当前正式项目尚未启动：整理会话只准备上下文；Astra 1M 负责设计和后续组织，
-  其他约 250k 会话承担具体工作。下文施工流程不是当前准备阶段的自动开工指令。
+- 当前仅进行执行会话开工前准备。用户已授权架构负责人完成设计、骨架与必要关键基础代码、
+  协作工具和有界验收；明确禁止在本会话创建、派发或启动后续执行会话。
 
 首次进入项目时阅读 [客户沟通与需求澄清规范](doc/客户沟通与需求澄清规范.md)。
-交接从 [Astra 交接入口](doc/ClaudeCode-上下文交接.md) 开始；具体工程目标见
+当前状态从 [接手入口](docs/START.md) 与 `python scripts/board.py status` 恢复；
+历史用户背景从 [Astra 交接入口](doc/ClaudeCode-上下文交接.md) 开始；工程目标见
 [Astra 项目准备与工程要求](doc/Astra-架构与施工要求.md)。技术举例不等于项目选型。
 
 ## 0. 开工前必读
@@ -34,22 +35,28 @@
 3. 任务卡里列出的材料，只读这些。没有列出的旧代码不要通读。
 4. `LEDGER.json` 中与本任务相关的条目。
 
-如果必读材料超过约 100k token，或者任务看起来一次做不完，先停下来，在 `docs/requests/` 里写拆分建议，不要硬做。
+普通执行卡必读超过约 100k token 或不能在一个执行会话完成时，在任务专属 requests 路径写拆分建议。
+准备负责人按 T000 子工作分批推进，不把完整准备授权误当成一张普通执行卡。
+阅读包用 `python scripts/board.py packet T编号` 检查，保守字节预算不代替真实上下文判断。
 
 ## 1. 硬规则（门控会拦截，违反即失败）
 
-- 只能修改任务卡“允许路径”中列出的文件。
-- 不得修改内核公开 API。快照文件 `api/NEngine.Kernel.txt` 由测试比对。如果确实需要改 API，在 `docs/requests/KERNEL-REQUEST-<主题>.md` 中写明理由和最小改动方案，然后停止当前任务。
-- 不得修改 `ARCHITECTURE.md`、`AGENTS.md`、`build/`、`Directory.Build.*` 和分析器。有意见写到 `docs/requests/`。
-- 热路径（Kernel、Rules.Eve）禁止以下写法，由分析器和禁用清单检查：
-  - LINQ、JSON、`System.Math`（一律用 `DetMath`）、`Random`、`DateTime`、`Guid`、`Stopwatch`；
+- 普通执行者只修改任务卡及 tasks.json 的允许路径；两者不同以更窄范围为准。
+- 架构负责人按用户授权的 T000 修订公共契约、规则、门控与首次 API 基线；不将此权限授予执行者。
+- 普通执行者不得修改内核公开 API；快照 `api/NEngine.Kernel.txt` 由测试比对。
+  需要变更时在任务专属 requests 路径写最小方案，停止依赖它的施工，交架构负责人处理。
+- 普通执行者不得修改 `ARCHITECTURE.md`、`AGENTS.md`、`build/`、`Directory.Build.*` 和分析器。
+- 热路径（Kernel、Rules.Eve、Rules.Sample）禁止以下写法，由分析器和禁用清单检查：
+  - LINQ、JSON、平台超越函数/MathF/FMA（用 `DetMath`）、`Random`、`DateTime`、`Guid`、`Stopwatch`；
   - try/catch；
   - 可变的静态字段；
   - 遍历 Dictionary 或 HashSet；
   - 用字符串表示状态；
   - 防御性的 `ToArray()` 或 `ToList()`。
 - 禁止使用 `#pragma warning disable`，也禁止调低分析器级别。架构测试有白名单。
-- 单个文件不超过 400 行，每行不超过 120 字符。
+- 可编辑源码（C#、Python、PowerShell）单文件不超过 400 行、每行不超过 120 字符。
+  生成 API 快照、锁文件、证据和冻结 oracle 不适用；文档按阅读预算。
+- `Math.Sqrt/Min/Max` 等已有 IEEE 基础操作允许；精确禁用列表见 build。
 - 所有测试必须真正执行断言。不得跳过测试，不得把差分失败改成警告，不得放宽容差。逐位一致的检查必须保持逐位比较。
 
 ## 2. 防御性编程：本项目的规定
@@ -78,9 +85,11 @@
 
 1. 读必读材料。
 2. 按任务卡写代码和测试。
-3. 运行 `./ne.ps1 build` 与 `./ne.ps1 test`，必须零警告、零失败。
-4. 更新 `LEDGER.json` 中本任务的状态、产出文件和遗留问题，每项一行。
-5. 提交。只用 `git add` 添加你改动的文件，提交信息写成 `T<编号>: <一句话>`。
+3. 运行卡内固定套件及 `./ne.ps1 build` / `./ne.ps1 test`，零警告、零失败、零跳过且实际执行测试。
+   用 `python scripts/board.py verify <suite>` 保存证据；没有 EVE 差分不能宣称机制完成。
+4. 执行者用 board 消息与提交回执记录产出、遗留问题，不竞争修改 LEDGER。
+   主控负责集成、当前源码证据与 accept；准备负责人维护 LEDGER。
+5. 只提交自己的任务产物，不合并别人的工作。只用 `git add` 添加自己的文件，提交信息为 `T<编号>: <一句话>`。
 
 如果上下文被压缩，从 `LEDGER.json` 和任务卡恢复，不要凭记忆继续。
 

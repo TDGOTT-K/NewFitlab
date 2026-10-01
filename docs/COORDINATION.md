@@ -1,0 +1,66 @@
+# 会话协作协议
+
+## 数据与责任
+
+`docs/plan/tasks.json` 是受版本控制的任务图、允许路径、阅读包和固定验收命令。
+`requirements.json` 是产品能力分母。`LEDGER.json` 保存准备交付与未验证项。
+认领/消息/集成状态存放于 `git rev-parse --git-common-dir` 下 `workboard.sqlite3`，
+worktree 共用同一事务数据库，执行者不争抢修改 LEDGER。
+
+主控会话负责日常分配、技术决定、回答问题、评审、集成和下一批小卡；客户不当消息中转。
+执行者只完成一张卡，严格按允许路径写入，用 board message 交接问题。
+一个执行者完成不代表产品可用；主控负责各层事实的区别。
+
+## 准备与执行的分界
+
+execution_enabled=false 时，ready 不提供执行卡，launch 在任何认领、worktree 或进程创建前拒绝。
+`dispatch-plan` 仅生成数据；不会调用模型。实际执行入口只有明确授权后由主控启用的 launch。
+当前没有创建/启动任何约 250k 执行会话；离线测试的普通 Python 子进程不是模型会话。
+
+CLI 连接依据：OpenAI 官方 non-interactive 文档
+https://developers.openai.com/codex/noninteractive/ ，以及本机 `codex exec --help`。
+使用 `codex exec -C <worktree> -s workspace-write --json -o <last-message> -`，
+复用已配置模型和认证，不新增 API key、不覆盖用户模型、不声称命令能强制设定 250k 上下文。
+连接层写持久请求、提示词指纹、事件日志和退出回执；真实模型/认证/沙箱端到端行为未启动验证。
+
+## 主控循环（后续施工授权后）
+
+1. status / inbox 恢复上下文；确认 HEAD 和证据，不依赖旧聊天。
+2. ready / dispatch-plan 给出依赖满足且路径不冲突的候选。默认最多 4 个执行者，控制总成本。
+3. 对候选 launch：事务认领 → 独立 `codex/t编号-代次` worktree → 持久连接回执。
+4. 主控在做评审/共享工作时周期 poll 并读取 inbox；独立路径可继续，不因一张卡的问题全停。
+5. 进程返回只变 submitted/blocked。读返回结果、最小复现和 diff，运行 scope 检查，不把退出 0 当验收。
+6. 集成前检查卡的语义条件和测试证据。主控按 commit 串行 cherry-pick，解决实际冲突，
+   在当前主线复验，再以独立于执行者的身份 accept。
+7. 失败写 blocker，最多两轮针对性修复，之后拆卡或由架构负责人处理。客户只决定真正产品取舍。
+
+不会自动无限重试、无限开新会话、自动放宽容差或从任务结束推导用户已授权下一阶段。
+工具没有常驻后台守护；持续主控由后续执行阶段的架构会话承担。
+
+## 认领、失联与恢复
+
+认领在 BEGIN IMMEDIATE 事务中检查依赖与路径；同任务或重叠路径只能有一个运行者。
+heartbeat 带 owner 与 epoch，旧代次不能提交新任务。失效租约保留占用，不能时间一到就再派一人互写。
+主控确认旧进程停止，保留并检查 worktree 后，用 recover 记录原因、撤销旧 token，再决定续作/重派。
+工作区不会被自动删除。进程预算默认 4 小时，超时回执是 blocked；不是完整卡必须耗时 4 小时。
+
+工具状态不是操作系统隔离：可信执行者必须遵守路径约束。合并前 scope 会检查已提交、未提交、
+未跟踪、删除与重命名的两端；不宣称可以防止恶意执行者修改本地数据库。
+
+## 常用命令
+
+```
+python scripts/board.py status
+python scripts/board.py ready
+python scripts/board.py packet T101
+python scripts/board.py dispatch-plan
+python scripts/board.py launch T101
+python scripts/board.py poll T101
+python scripts/board.py inbox --after 0
+python scripts/board.py message T101 --owner worker-T101 --kind question --body "具体问题与候选处理"
+python scripts/board.py scope T101 --base <派工基线提交>
+python scripts/board.py accept T101 --owner coordinator
+```
+
+接受前必须在主线运行卡内套件且证据 current；不能由 worker 自己 accept。
+基线、指纹、问题、批准和消息序号足够另一位主控接管；不要求客户复述历史。

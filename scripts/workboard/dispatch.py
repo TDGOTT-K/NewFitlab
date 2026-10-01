@@ -1,0 +1,72 @@
+"""Opt-in Codex CLI transport. Main coordinator, not the customer, reviews and integrates returned work."""
+import hashlib
+import json
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+from .model import git, packet, read_json, write_json
+
+
+def launch(root, plan, tasks, board, task_id, executable="codex"):
+    if not plan["execution_enabled"]:
+        raise ValueError("preparation mode: launching execution sessions is prohibited")
+    if tasks[task_id]["kind"] != "execution":
+        raise ValueError("only execution cards may be dispatched")
+    if git(root, "status", "--porcelain"):
+        raise ValueError("commit or resolve main checkout changes before dispatch")
+    task = tasks[task_id]
+    packet(root, task)
+    owner = "worker-" + task_id
+    token = board.claim(plan, tasks, task_id, owner, seconds=86400)
+    attempt = task_id + "-" + str(token["epoch"])
+    base = git(root, "rev-parse", "HEAD")
+    worktree = Path(root) / ".worktrees" / attempt
+    branch = "codex/" + attempt.lower()
+    run_dir = board.path.parent / "workboard-runs" / attempt
+    run_dir.mkdir(parents=True, exist_ok=False)
+    # Failure after claim remains visible and fenced; coordinator recovers it after inspecting the checkout.
+    git(root, "worktree", "add", "-b", branch, str(worktree), base)
+    prompt = ("你是本任务的执行者。读取 AGENTS.md 和 " + task["card"] + " 及卡内限定材料。\n"
+              "当前任务已由主控认领，不要再次认领或修改任务台账。只修改允许路径。\n"
+              "完成卡内有界验收并提交自己的文件；失败写清最小复现，不降低门槛。\n"
+              "问题用 python scripts/board.py message 记录，主控处理；不要求用户转发消息。\n"
+              "不要启动其他会话，不修改任务卡/门控，不自行集成主分支。\n"
+              "你的认领标识：" + json.dumps(token, ensure_ascii=False))
+    prompt_path = run_dir / "prompt.txt"
+    prompt_path.write_text(prompt, encoding="utf-8")
+    command = [executable, "exec", "-C", str(worktree), "-s", "workspace-write", "--json",
+               "-o", str(run_dir / "last-message.txt"), "-"]
+    request = {"task": task_id, "claim": token, "base": base, "branch": branch,
+               "worktree": str(worktree), "command": command, "prompt": str(prompt_path),
+               "prompt_sha256": hashlib.sha256(prompt.encode()).hexdigest(), "started": time.time(),
+               "timeout_seconds": task.get("session_timeout_seconds", 14400)}
+    write_json(run_dir / "request.json", request)
+    wrapper = Path(root) / "scripts/worker_process.py"
+    options = {"creationflags": subprocess.CREATE_NO_WINDOW} if sys.platform == "win32" else {}
+    with (run_dir / "wrapper.log").open("wb") as log:
+        process = subprocess.Popen([sys.executable, str(wrapper), str(run_dir)], cwd=root,
+                                   stdout=log, stderr=subprocess.STDOUT, **options)
+    request["wrapper_pid"] = process.pid
+    write_json(run_dir / "request.json", request)
+    with board.transaction():
+        board.db.execute("UPDATE claims SET details=? WHERE task=?", (json.dumps(request), task_id))
+    return request
+
+
+def poll(board, task_id):
+    claim = board.claims()[task_id]
+    details = json.loads(claim["details"])
+    run_dir = board.path.parent / "workboard-runs" / (task_id + "-" + str(claim["epoch"]))
+    result_path = run_dir / "exit.json"
+    if result_path.is_file():
+        result = read_json(result_path)
+        details["head"] = git(Path(details["worktree"]), "rev-parse", "HEAD")
+        if claim["state"] == "running":
+            state = "submitted" if result["exit_code"] == 0 else "blocked"
+            with board.transaction():
+                board.db.execute("UPDATE claims SET state=?,details=? WHERE task=?",
+                                 (state, json.dumps({**details, "result": result}), task_id))
+        return {"state": "returned", "result": result, "details": details}
+    return {"state": claim["state"], "expired": claim["expires"] <= time.time(), "details": details}

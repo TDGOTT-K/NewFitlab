@@ -12,7 +12,8 @@ public static partial class DetMath
     /// <summary>IEEE 754 square root (correctly rounded on every conforming platform).</summary>
     public static double Sqrt(double x) => System.Math.Sqrt(x);
 
-    public static double Abs(double x) => BitConverter.Int64BitsToDouble(BitConverter.DoubleToInt64Bits(x) & long.MaxValue);
+    public static double Abs(double x) =>
+        BitConverter.Int64BitsToDouble(BitConverter.DoubleToInt64Bits(x) & long.MaxValue);
 
     /// <summary>Same semantics as <c>Math.Max</c>: NaN propagates, +0 is greater than -0.</summary>
     public static double Max(double a, double b) => System.Math.Max(a, b);

@@ -1,0 +1,795 @@
+{
+  "schema": 1,
+  "execution_enabled": false,
+  "max_workers": 4,
+  "tasks": [
+    {
+      "id": "T010",
+      "title": "协作与证据工具",
+      "kind": "preparation",
+      "depends": [],
+      "card": "docs/tasks/T010.md",
+      "read": [
+        "AGENTS.md",
+        "ARCHITECTURE.md",
+        "docs/COORDINATION.md",
+        "docs/ACCEPTANCE.md",
+        "scripts/board.py",
+        "scripts/workboard/",
+        "tests/tooling/"
+      ],
+      "oracle_read": [],
+      "write": [
+        "scripts/",
+        "tests/tooling/"
+      ],
+      "outputs": [
+        "scripts/board.py",
+        "scripts/workboard/store.py"
+      ],
+      "read_budget_bytes": 300000,
+      "session_timeout_seconds": 14400,
+      "suites": [
+        "tooling",
+        "handoff"
+      ]
+    },
+    {
+      "id": "T020",
+      "title": "共享运行框架与跨层样板",
+      "kind": "preparation",
+      "depends": [],
+      "card": "docs/tasks/T020.md",
+      "read": [
+        "AGENTS.md",
+        "ARCHITECTURE.md",
+        "docs/COORDINATION.md",
+        "docs/ACCEPTANCE.md",
+        "src/NEngine.Kernel/Runtime/",
+        "src/NEngine.Admission/",
+        "src/NEngine.Host/",
+        "src/NEngine.Rules.Sample/"
+      ],
+      "oracle_read": [],
+      "write": [
+        "src/",
+        "tests/",
+        "NEngine.slnx"
+      ],
+      "outputs": [
+        "src/NEngine.Kernel/Runtime/Simulation.cs",
+        "src/NEngine.Host/FoundationDemo.cs"
+      ],
+      "read_budget_bytes": 300000,
+      "session_timeout_seconds": 14400,
+      "suites": [
+        "build",
+        "dotnet"
+      ]
+    },
+    {
+      "id": "T030",
+      "title": "冻结 oracle 与有限差分",
+      "kind": "preparation",
+      "depends": [],
+      "card": "docs/tasks/T030.md",
+      "read": [
+        "AGENTS.md",
+        "ARCHITECTURE.md",
+        "docs/COORDINATION.md",
+        "docs/ACCEPTANCE.md",
+        "tools/build-oracle.ps1",
+        "tools/oracle_manifest.py",
+        "tests/NEngine.Kernel.Tests/Attributes/",
+        "tests/NEngine.Integration.Tests/SamplingTests.cs"
+      ],
+      "oracle_read": [],
+      "write": [
+        "tools/",
+        "tests/"
+      ],
+      "outputs": [
+        "tools/oracle_manifest.py",
+        "tests/NEngine.Kernel.Tests/Attributes/OracleCases.cs"
+      ],
+      "read_budget_bytes": 300000,
+      "session_timeout_seconds": 14400,
+      "suites": [
+        "oracle",
+        "dotnet"
+      ]
+    },
+    {
+      "id": "T040",
+      "title": "施工门控与接手材料",
+      "kind": "preparation",
+      "depends": [],
+      "card": "docs/tasks/T040.md",
+      "read": [
+        "AGENTS.md",
+        "ARCHITECTURE.md",
+        "docs/COORDINATION.md",
+        "docs/ACCEPTANCE.md",
+        "docs/START.md",
+        "docs/plan/",
+        "api/NEngine.Kernel.txt"
+      ],
+      "oracle_read": [],
+      "write": [
+        "docs/",
+        "api/",
+        "tests/NEngine.Architecture.Tests/",
+        "tools/"
+      ],
+      "outputs": [
+        "docs/plan/tasks.json",
+        "docs/plan/requirements.json",
+        "api/NEngine.Kernel.txt"
+      ],
+      "read_budget_bytes": 300000,
+      "session_timeout_seconds": 14400,
+      "suites": [
+        "build",
+        "dotnet",
+        "handoff"
+      ]
+    },
+    {
+      "id": "T101",
+      "title": "冻结机制与需求覆盖目录",
+      "kind": "execution",
+      "depends": [
+        "T040"
+      ],
+      "card": "docs/tasks/T101.md",
+      "read": [
+        "AGENTS.md",
+        "ARCHITECTURE.md",
+        "docs/COORDINATION.md",
+        "docs/ACCEPTANCE.md",
+        "docs/plan/requirements.json"
+      ],
+      "oracle_read": [
+        "oracle/raw/src/src/NEngine.Core/Simulation.cs",
+        "oracle/raw/src/src/NEngine.Core/Attributes.cs"
+      ],
+      "write": [
+        "docs/specs/mechanisms.json",
+        "docs/specs/catalog.md",
+        "docs/requests/T101/"
+      ],
+      "outputs": [
+        "docs/specs/mechanisms.json",
+        "docs/specs/catalog.md"
+      ],
+      "read_budget_bytes": 300000,
+      "session_timeout_seconds": 14400,
+      "suites": [
+        "build",
+        "dotnet",
+        "handoff"
+      ]
+    },
+    {
+      "id": "T102",
+      "title": "冻结边界顺序与共享交互契约",
+      "kind": "execution",
+      "depends": [
+        "T040"
+      ],
+      "card": "docs/tasks/T102.md",
+      "read": [
+        "AGENTS.md",
+        "ARCHITECTURE.md",
+        "docs/COORDINATION.md",
+        "docs/ACCEPTANCE.md",
+        "src/NEngine.Kernel/Runtime/"
+      ],
+      "oracle_read": [
+        "oracle/raw/src/src/NEngine.Core/Simulation.cs",
+        "oracle/raw/src/src/NEngine.Core/Effects.cs"
+      ],
+      "write": [
+        "docs/specs/boundary.md",
+        "docs/contracts/phase-contract.json",
+        "tests/fixtures/boundary/",
+        "docs/requests/T102/"
+      ],
+      "outputs": [
+        "docs/specs/boundary.md",
+        "docs/contracts/phase-contract.json"
+      ],
+      "read_budget_bytes": 300000,
+      "session_timeout_seconds": 14400,
+      "suites": [
+        "build",
+        "dotnet",
+        "handoff"
+      ]
+    },
+    {
+      "id": "T103",
+      "title": "属性根闭包编译的静态纵切",
+      "kind": "execution",
+      "depends": [
+        "T040",
+        "T030"
+      ],
+      "card": "docs/tasks/T103.md",
+      "read": [
+        "AGENTS.md",
+        "ARCHITECTURE.md",
+        "docs/COORDINATION.md",
+        "docs/ACCEPTANCE.md",
+        "src/NEngine.Dogma/",
+        "src/NEngine.Kernel/Attributes/",
+        "tests/NEngine.Kernel.Tests/Attributes/"
+      ],
+      "oracle_read": [
+        "oracle/raw/src/src/NEngine.Core/Dogma/DogmaGraph.cs",
+        "oracle/raw/src/src/NEngine.Core/Dogma/DogmaGraphCopy.cs"
+      ],
+      "write": [
+        "src/NEngine.Dogma/",
+        "tests/NEngine.Integration.Tests/Dogma/",
+        "docs/specs/attribute-compiler.md",
+        "docs/requests/T103/"
+      ],
+      "outputs": [
+        "src/NEngine.Dogma/DogmaProgramCompiler.cs",
+        "docs/specs/attribute-compiler.md"
+      ],
+      "read_budget_bytes": 300000,
+      "session_timeout_seconds": 14400,
+      "suites": [
+        "build",
+        "dotnet",
+        "handoff"
+      ]
+    },
+    {
+      "id": "T104",
+      "title": "确定性三角函数全范围约减",
+      "kind": "execution",
+      "depends": [
+        "T040"
+      ],
+      "card": "docs/tasks/T104.md",
+      "read": [
+        "AGENTS.md",
+        "ARCHITECTURE.md",
+        "docs/COORDINATION.md",
+        "docs/ACCEPTANCE.md",
+        "src/NEngine.Kernel/Determinism/",
+        "tests/NEngine.Kernel.Tests/Determinism/"
+      ],
+      "oracle_read": [
+        "oracle/raw/src/src/NEngine.Core/Turrets.cs"
+      ],
+      "write": [
+        "src/NEngine.Kernel/Determinism/Reduction/",
+        "tests/NEngine.Kernel.Tests/Determinism/ReductionTests.cs",
+        "docs/specs/detmath-reduction.md",
+        "docs/requests/T104/"
+      ],
+      "outputs": [
+        "src/NEngine.Kernel/Determinism/Reduction/ArgumentReduction.cs",
+        "docs/specs/detmath-reduction.md"
+      ],
+      "read_budget_bytes": 300000,
+      "session_timeout_seconds": 14400,
+      "suites": [
+        "build",
+        "dotnet",
+        "handoff"
+      ]
+    },
+    {
+      "id": "T108",
+      "title": "确定性 Sin 与 Cos",
+      "kind": "execution",
+      "depends": [
+        "T104"
+      ],
+      "card": "docs/tasks/T108.md",
+      "read": [
+        "AGENTS.md",
+        "ARCHITECTURE.md",
+        "docs/COORDINATION.md",
+        "docs/ACCEPTANCE.md",
+        "src/NEngine.Kernel/Determinism/",
+        "docs/specs/detmath-reduction.md"
+      ],
+      "oracle_read": [],
+      "write": [
+        "src/NEngine.Kernel/Determinism/Trigonometry/",
+        "tests/NEngine.Kernel.Tests/Determinism/TrigTests.cs",
+        "docs/specs/detmath-trig.md",
+        "docs/requests/T108/"
+      ],
+      "outputs": [
+        "src/NEngine.Kernel/Determinism/Trigonometry/DetMath.Trig.cs",
+        "docs/specs/detmath-trig.md"
+      ],
+      "read_budget_bytes": 300000,
+      "session_timeout_seconds": 14400,
+      "suites": [
+        "build",
+        "dotnet",
+        "handoff"
+      ]
+    },
+    {
+      "id": "T109",
+      "title": "确定性 Atan2 与 Acos",
+      "kind": "execution",
+      "depends": [
+        "T040"
+      ],
+      "card": "docs/tasks/T109.md",
+      "read": [
+        "AGENTS.md",
+        "ARCHITECTURE.md",
+        "docs/COORDINATION.md",
+        "docs/ACCEPTANCE.md",
+        "src/NEngine.Kernel/Determinism/",
+        "tests/NEngine.Kernel.Tests/Determinism/"
+      ],
+      "oracle_read": [],
+      "write": [
+        "src/NEngine.Kernel/Determinism/InverseTrig/",
+        "tests/NEngine.Kernel.Tests/Determinism/InverseTrigTests.cs",
+        "docs/specs/detmath-inverse.md",
+        "docs/requests/T109/"
+      ],
+      "outputs": [
+        "src/NEngine.Kernel/Determinism/InverseTrig/DetMath.InverseTrig.cs",
+        "docs/specs/detmath-inverse.md"
+      ],
+      "read_budget_bytes": 300000,
+      "session_timeout_seconds": 14400,
+      "suites": [
+        "build",
+        "dotnet",
+        "handoff"
+      ]
+    },
+    {
+      "id": "T105",
+      "title": "DetMath 补丁 oracle 与双轨对照",
+      "kind": "execution",
+      "depends": [
+        "T108",
+        "T109",
+        "T030"
+      ],
+      "card": "docs/tasks/T105.md",
+      "read": [
+        "AGENTS.md",
+        "ARCHITECTURE.md",
+        "docs/COORDINATION.md",
+        "docs/ACCEPTANCE.md",
+        "tools/build-oracle.ps1",
+        "tools/oracle_manifest.py",
+        "src/NEngine.Kernel/Determinism/"
+      ],
+      "oracle_read": [
+        "oracle/raw/src/src/NEngine.Core/Attributes.cs",
+        "oracle/raw/src/src/NEngine.Core/Turrets.cs",
+        "oracle/raw/src/src/NEngine.Core/Effects.cs"
+      ],
+      "write": [
+        "tools/oracle-patch.ps1",
+        "tools/build-patched-oracle.ps1",
+        "docs/specs/oracle-patch.md",
+        "tests/NEngine.Integration.Tests/OraclePatch/",
+        "docs/requests/T105/"
+      ],
+      "outputs": [
+        "tools/oracle-patch.ps1",
+        "docs/specs/oracle-patch.md"
+      ],
+      "read_budget_bytes": 300000,
+      "session_timeout_seconds": 14400,
+      "suites": [
+        "build",
+        "dotnet",
+        "handoff"
+      ]
+    },
+    {
+      "id": "T106",
+      "title": "有限差分夹具与投影目录",
+      "kind": "execution",
+      "depends": [
+        "T101",
+        "T102",
+        "T030"
+      ],
+      "card": "docs/tasks/T106.md",
+      "read": [
+        "AGENTS.md",
+        "ARCHITECTURE.md",
+        "docs/COORDINATION.md",
+        "docs/ACCEPTANCE.md",
+        "docs/specs/mechanisms.json",
+        "docs/specs/boundary.md",
+        "tests/NEngine.Kernel.Tests/Attributes/"
+      ],
+      "oracle_read": [
+        "oracle/raw/src/src/NEngine.Core/Simulation.cs",
+        "oracle/raw/src/src/NEngine.Core/WorldReplay.cs"
+      ],
+      "write": [
+        "tests/fixtures/catalog/",
+        "tests/NEngine.Integration.Tests/Diff/",
+        "docs/specs/differential.md",
+        "docs/requests/T106/"
+      ],
+      "outputs": [
+        "tests/fixtures/catalog/manifest.json",
+        "docs/specs/differential.md"
+      ],
+      "read_budget_bytes": 300000,
+      "session_timeout_seconds": 14400,
+      "suites": [
+        "build",
+        "dotnet",
+        "handoff"
+      ]
+    },
+    {
+      "id": "T107",
+      "title": "静态能力迁移边界与兼容清单",
+      "kind": "execution",
+      "depends": [
+        "T040"
+      ],
+      "card": "docs/tasks/T107.md",
+      "read": [
+        "AGENTS.md",
+        "ARCHITECTURE.md",
+        "docs/COORDINATION.md",
+        "docs/ACCEPTANCE.md",
+        "docs/plan/requirements.json"
+      ],
+      "oracle_read": [
+        "oracle/raw/src/src/NEngine.Core/Dogma/DogmaGraph.cs",
+        "oracle/raw/src/src/NEngine.Core/Serialization.cs"
+      ],
+      "write": [
+        "docs/specs/static-migration.md",
+        "docs/contracts/static-contract.json",
+        "docs/requests/T107/"
+      ],
+      "outputs": [
+        "docs/specs/static-migration.md",
+        "docs/contracts/static-contract.json"
+      ],
+      "read_budget_bytes": 300000,
+      "session_timeout_seconds": 14400,
+      "suites": [
+        "build",
+        "dotnet",
+        "handoff"
+      ]
+    },
+    {
+      "id": "T201",
+      "title": "运动导航",
+      "kind": "execution",
+      "depends": [
+        "T102",
+        "T103",
+        "T105",
+        "T106"
+      ],
+      "card": "docs/tasks/T201.md",
+      "read": [
+        "AGENTS.md",
+        "ARCHITECTURE.md",
+        "docs/COORDINATION.md",
+        "docs/ACCEPTANCE.md",
+        "docs/specs/boundary.md",
+        "docs/specs/differential.md",
+        "docs/contracts/phase-contract.json",
+        "src/NEngine.Kernel/Runtime/",
+        "src/NEngine.Rules.Sample/",
+        "api/NEngine.Kernel.txt"
+      ],
+      "oracle_read": [],
+      "write": [
+        "src/NEngine.Rules.Eve/Movement/",
+        "tests/NEngine.Integration.Tests/Movement/",
+        "docs/requests/T201/"
+      ],
+      "outputs": [
+        "src/NEngine.Rules.Eve/Movement/SPEC.md"
+      ],
+      "read_budget_bytes": 300000,
+      "session_timeout_seconds": 14400,
+      "suites": [
+        "build",
+        "dotnet",
+        "handoff"
+      ],
+      "gate": "vertical_slice_contract_review"
+    },
+    {
+      "id": "T202",
+      "title": "资源与周期",
+      "kind": "execution",
+      "depends": [
+        "T102",
+        "T103",
+        "T105",
+        "T106"
+      ],
+      "card": "docs/tasks/T202.md",
+      "read": [
+        "AGENTS.md",
+        "ARCHITECTURE.md",
+        "docs/COORDINATION.md",
+        "docs/ACCEPTANCE.md",
+        "docs/specs/boundary.md",
+        "docs/specs/differential.md",
+        "docs/contracts/phase-contract.json",
+        "src/NEngine.Kernel/Runtime/",
+        "src/NEngine.Rules.Sample/",
+        "api/NEngine.Kernel.txt"
+      ],
+      "oracle_read": [],
+      "write": [
+        "src/NEngine.Rules.Eve/Resources/",
+        "tests/NEngine.Integration.Tests/Resources/",
+        "docs/requests/T202/"
+      ],
+      "outputs": [
+        "src/NEngine.Rules.Eve/Resources/SPEC.md"
+      ],
+      "read_budget_bytes": 300000,
+      "session_timeout_seconds": 14400,
+      "suites": [
+        "build",
+        "dotnet",
+        "handoff"
+      ],
+      "gate": "vertical_slice_contract_review"
+    },
+    {
+      "id": "T203",
+      "title": "锁定与基础传感",
+      "kind": "execution",
+      "depends": [
+        "T102",
+        "T103",
+        "T105",
+        "T106"
+      ],
+      "card": "docs/tasks/T203.md",
+      "read": [
+        "AGENTS.md",
+        "ARCHITECTURE.md",
+        "docs/COORDINATION.md",
+        "docs/ACCEPTANCE.md",
+        "docs/specs/boundary.md",
+        "docs/specs/differential.md",
+        "docs/contracts/phase-contract.json",
+        "src/NEngine.Kernel/Runtime/",
+        "src/NEngine.Rules.Sample/",
+        "api/NEngine.Kernel.txt"
+      ],
+      "oracle_read": [],
+      "write": [
+        "src/NEngine.Rules.Eve/Sensors/",
+        "tests/NEngine.Integration.Tests/Sensors/",
+        "docs/requests/T203/"
+      ],
+      "outputs": [
+        "src/NEngine.Rules.Eve/Sensors/SPEC.md"
+      ],
+      "read_budget_bytes": 300000,
+      "session_timeout_seconds": 14400,
+      "suites": [
+        "build",
+        "dotnet",
+        "handoff"
+      ],
+      "gate": "vertical_slice_contract_review"
+    },
+    {
+      "id": "T204",
+      "title": "炮台与伤害样板",
+      "kind": "execution",
+      "depends": [
+        "T102",
+        "T103",
+        "T105",
+        "T106"
+      ],
+      "card": "docs/tasks/T204.md",
+      "read": [
+        "AGENTS.md",
+        "ARCHITECTURE.md",
+        "docs/COORDINATION.md",
+        "docs/ACCEPTANCE.md",
+        "docs/specs/boundary.md",
+        "docs/specs/differential.md",
+        "docs/contracts/phase-contract.json",
+        "src/NEngine.Kernel/Runtime/",
+        "src/NEngine.Rules.Sample/",
+        "api/NEngine.Kernel.txt"
+      ],
+      "oracle_read": [],
+      "write": [
+        "src/NEngine.Rules.Eve/Turrets/",
+        "tests/NEngine.Integration.Tests/Turrets/",
+        "docs/requests/T204/"
+      ],
+      "outputs": [
+        "src/NEngine.Rules.Eve/Turrets/SPEC.md"
+      ],
+      "read_budget_bytes": 300000,
+      "session_timeout_seconds": 14400,
+      "suites": [
+        "build",
+        "dotnet",
+        "handoff"
+      ],
+      "gate": "vertical_slice_contract_review"
+    },
+    {
+      "id": "T205",
+      "title": "基础无人机",
+      "kind": "execution",
+      "depends": [
+        "T102",
+        "T103",
+        "T105",
+        "T106"
+      ],
+      "card": "docs/tasks/T205.md",
+      "read": [
+        "AGENTS.md",
+        "ARCHITECTURE.md",
+        "docs/COORDINATION.md",
+        "docs/ACCEPTANCE.md",
+        "docs/specs/boundary.md",
+        "docs/specs/differential.md",
+        "docs/contracts/phase-contract.json",
+        "src/NEngine.Kernel/Runtime/",
+        "src/NEngine.Rules.Sample/",
+        "api/NEngine.Kernel.txt"
+      ],
+      "oracle_read": [],
+      "write": [
+        "src/NEngine.Rules.Eve/Drones/",
+        "tests/NEngine.Integration.Tests/Drones/",
+        "docs/requests/T205/"
+      ],
+      "outputs": [
+        "src/NEngine.Rules.Eve/Drones/SPEC.md"
+      ],
+      "read_budget_bytes": 300000,
+      "session_timeout_seconds": 14400,
+      "suites": [
+        "build",
+        "dotnet",
+        "handoff"
+      ],
+      "gate": "vertical_slice_contract_review"
+    }
+  ],
+  "suites": {
+    "build": {
+      "inputs": [
+        "src/",
+        "tests/",
+        "Directory.Build.props",
+        "Directory.Build.targets",
+        "build/",
+        ".editorconfig",
+        "global.json",
+        "NuGet.Config",
+        "NEngine.slnx",
+        "api/",
+        "ne.ps1",
+        "tools/check_source.py",
+        "tools/check_trx.py",
+        "scripts/workboard/evidence.py"
+      ],
+      "command": [
+        "pwsh",
+        "-NoProfile",
+        "-File",
+        "ne.ps1",
+        "build"
+      ],
+      "timeout_seconds": 180
+    },
+    "dotnet": {
+      "inputs": [
+        "src/",
+        "tests/",
+        "Directory.Build.props",
+        "Directory.Build.targets",
+        "build/",
+        ".editorconfig",
+        "global.json",
+        "NuGet.Config",
+        "NEngine.slnx",
+        "api/",
+        "ne.ps1",
+        "tools/check_source.py",
+        "tools/check_trx.py",
+        "scripts/workboard/evidence.py",
+        "oracle/raw/ORACLE.json",
+        "oracle/raw/export.tar",
+        "oracle/raw/bin/",
+        "oracle/raw/src/"
+      ],
+      "command": [
+        "pwsh",
+        "-NoProfile",
+        "-File",
+        "ne.ps1",
+        "test",
+        "-Results",
+        "{out}"
+      ],
+      "timeout_seconds": 180,
+      "min_tests": 60,
+      "min_projects": 3
+    },
+    "tooling": {
+      "inputs": [
+        "scripts/",
+        "tests/tooling/",
+        "tools/check_source.py",
+        "tools/run_tooling.py",
+        ".gitignore"
+      ],
+      "command": [
+        "python",
+        "tools/run_tooling.py",
+        "{out}"
+      ],
+      "timeout_seconds": 120,
+      "min_python_tests": 24
+    },
+    "oracle": {
+      "inputs": [
+        "tools/build-oracle.ps1",
+        "tools/oracle_manifest.py",
+        "oracle/raw/ORACLE.json",
+        "oracle/raw/export.tar",
+        "oracle/raw/bin/",
+        "oracle/raw/src/"
+      ],
+      "command": [
+        "python",
+        "tools/oracle_manifest.py",
+        "check"
+      ],
+      "timeout_seconds": 60
+    },
+    "handoff": {
+      "inputs": [
+        "docs/",
+        "doc/",
+        "AGENTS.md",
+        "ARCHITECTURE.md",
+        "README.md",
+        "LEDGER.json",
+        "scripts/board.py",
+        "scripts/workboard/",
+        "tools/check_handoff.py"
+      ],
+      "command": [
+        "python",
+        "tools/check_handoff.py"
+      ],
+      "timeout_seconds": 60
+    }
+  }
+}

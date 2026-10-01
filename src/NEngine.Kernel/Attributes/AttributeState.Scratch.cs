@@ -46,7 +46,8 @@ public sealed partial class AttributeState
         }
     }
 
-    /// <summary>(penalty group, factor &lt; 1, |factor - 1| descending, modifier order). Total order within a slot.</summary>
+    /// <summary>(penalty group, factor &lt; 1, |factor - 1| descending, modifier order). Total order within a
+    /// slot.</summary>
     private sealed class PenaltyComparer(Scratch s) : IComparer<int>
     {
         public int Compare(int a, int b)

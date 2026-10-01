@@ -149,7 +149,8 @@ public sealed partial class AttributeState
         }
     }
 
-    /// <summary>Old: penalty ranking over <c>PenaltyEligible &amp;&amp; op in {0,1,4,5,6} &amp;&amp; factor != 1</c>, grouped by
+    /// <summary>Old: penalty ranking over <c>PenaltyEligible &amp;&amp; op in {0,1,4,5,6} &amp;&amp; factor !=
+    /// 1</c>, grouped by
     /// (PenaltyGroup, factor &lt; 1), ranked by |factor-1| descending then ordinal id.</summary>
     private AttributeFault RankPenalties(int count)
     {

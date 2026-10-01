@@ -1,0 +1,320 @@
+{
+  "schema": 1,
+  "scope_version": 1,
+  "denominator": "27 个已知产品/质量能力单元；不是机制数或任务工时，禁止从样板测试推算完成率。",
+  "source": "交接入口 §2；冻结 docs/requirements.md R01-R15；用户后续确认覆盖历史冲突。",
+  "capabilities": [
+    {
+      "id": "R01",
+      "stage": 1,
+      "title": "舰船、装备、弹药、技能与实例身份/来源/单位",
+      "state": "not_accepted",
+      "preparatory_tasks": [
+        "T103",
+        "T107"
+      ],
+      "product_evidence": []
+    },
+    {
+      "id": "R02",
+      "stage": 1,
+      "title": "深渊变异与实例隔离",
+      "state": "not_accepted",
+      "preparatory_tasks": [
+        "T107"
+      ],
+      "product_evidence": []
+    },
+    {
+      "id": "R03",
+      "stage": 1,
+      "title": "脑插与增效剂",
+      "state": "not_accepted",
+      "preparatory_tasks": [
+        "T107"
+      ],
+      "product_evidence": []
+    },
+    {
+      "id": "R04",
+      "stage": 1,
+      "title": "配装编辑/预览一致、取消/撤销与并发版本冲突",
+      "state": "not_accepted",
+      "preparatory_tasks": [
+        "T107"
+      ],
+      "product_evidence": []
+    },
+    {
+      "id": "R05",
+      "stage": 1,
+      "title": "安装数量硬限制与 CPU/PG 超限可编辑警告",
+      "state": "not_accepted",
+      "preparatory_tasks": [
+        "T107"
+      ],
+      "product_evidence": []
+    },
+    {
+      "id": "R06",
+      "stage": 1,
+      "title": "校准与资源差量；校准超限编辑策略未定",
+      "state": "not_accepted",
+      "preparatory_tasks": [
+        "T107"
+      ],
+      "product_evidence": []
+    },
+    {
+      "id": "R07",
+      "stage": 1,
+      "title": "结构化公式、单位、来源解释",
+      "state": "not_accepted",
+      "preparatory_tasks": [
+        "T103",
+        "T107"
+      ],
+      "product_evidence": []
+    },
+    {
+      "id": "R08",
+      "stage": 1,
+      "title": "快速迭代与性能度量",
+      "state": "not_accepted",
+      "preparatory_tasks": [
+        "T106",
+        "T107"
+      ],
+      "product_evidence": []
+    },
+    {
+      "id": "R09",
+      "stage": 1,
+      "title": "无头研究/MCP/CLI 一致能力与作业进度",
+      "state": "not_accepted",
+      "preparatory_tasks": [
+        "T107"
+      ],
+      "product_evidence": []
+    },
+    {
+      "id": "R10",
+      "stage": 2,
+      "title": "脚本观察、Memory、意图、多实体控制",
+      "state": "not_accepted",
+      "preparatory_tasks": [
+        "T101",
+        "T102"
+      ],
+      "product_evidence": []
+    },
+    {
+      "id": "R11",
+      "stage": 2,
+      "title": "三维真实位置/速度、相对角速度与运动帧率分离",
+      "state": "not_accepted",
+      "preparatory_tasks": [
+        "T102",
+        "T201"
+      ],
+      "product_evidence": []
+    },
+    {
+      "id": "R12",
+      "stage": 2,
+      "title": "暂停、单步、检查点、恢复、分叉、固定随机流和批量种子",
+      "state": "not_accepted",
+      "preparatory_tasks": [
+        "T102",
+        "T106"
+      ],
+      "product_evidence": []
+    },
+    {
+      "id": "R13",
+      "stage": 2,
+      "title": "时间/空间/因果查询及反事实分析",
+      "state": "not_accepted",
+      "preparatory_tasks": [
+        "T102",
+        "T106"
+      ],
+      "product_evidence": []
+    },
+    {
+      "id": "R14",
+      "stage": 1,
+      "title": "草稿/预览/保存、格式迁移与未知字段",
+      "state": "not_accepted",
+      "preparatory_tasks": [
+        "T107"
+      ],
+      "product_evidence": []
+    },
+    {
+      "id": "R15",
+      "stage": 1,
+      "title": "一致 UI 数据与解释、完整/部分结果",
+      "state": "not_accepted",
+      "preparatory_tasks": [
+        "T107"
+      ],
+      "product_evidence": []
+    },
+    {
+      "id": "P01",
+      "stage": 2,
+      "title": "手动持续接管多舰、交还、视野与行动资格分离",
+      "state": "not_accepted",
+      "preparatory_tasks": [
+        "T102",
+        "T203"
+      ],
+      "product_evidence": []
+    },
+    {
+      "id": "P02",
+      "stage": 2,
+      "title": "从状态派生可编辑新剧本；不任意修改原运行",
+      "state": "not_accepted",
+      "preparatory_tasks": [
+        "T102"
+      ],
+      "product_evidence": []
+    },
+    {
+      "id": "P03",
+      "stage": 2,
+      "title": "出站/停靠/弹药补给；无限供给、可配置服务耗时",
+      "state": "not_accepted",
+      "preparatory_tasks": [
+        "T101",
+        "T102"
+      ],
+      "product_evidence": []
+    },
+    {
+      "id": "P04",
+      "stage": 3,
+      "title": "星门、建筑与扩展空间站服务",
+      "state": "not_accepted",
+      "preparatory_tasks": [
+        "T101"
+      ],
+      "product_evidence": []
+    },
+    {
+      "id": "P05",
+      "stage": 4,
+      "title": "跨星系战斗",
+      "state": "not_accepted",
+      "preparatory_tasks": [
+        "T101"
+      ],
+      "product_evidence": []
+    },
+    {
+      "id": "P06",
+      "stage": 5,
+      "title": "四阶段后的脚本对战、匹配与排位",
+      "state": "not_accepted",
+      "preparatory_tasks": [
+        "T101"
+      ],
+      "product_evidence": []
+    },
+    {
+      "id": "Q01",
+      "stage": 2,
+      "title": "100 舰加附属实体，每个 1 秒 tick ≤1 秒",
+      "state": "not_accepted",
+      "preparatory_tasks": [
+        "T106"
+      ],
+      "product_evidence": []
+    },
+    {
+      "id": "Q02",
+      "stage": 1,
+      "title": "同版本跨机器逐位一致",
+      "state": "not_accepted",
+      "preparatory_tasks": [
+        "T104",
+        "T108",
+        "T109",
+        "T105",
+        "T106"
+      ],
+      "product_evidence": []
+    },
+    {
+      "id": "Q03",
+      "stage": 1,
+      "title": "默认 EVE 与派生规则集，按需重放解释",
+      "state": "not_accepted",
+      "preparatory_tasks": [
+        "T101",
+        "T103"
+      ],
+      "product_evidence": []
+    },
+    {
+      "id": "M01",
+      "stage": 2,
+      "title": "普通/特殊武器：在途导弹炸弹及拦截、范围载荷、熵能增长、Vorton 次级攻击",
+      "state": "not_accepted",
+      "preparatory_tasks": [
+        "T101",
+        "T106",
+        "T204"
+      ],
+      "product_evidence": []
+    },
+    {
+      "id": "M02",
+      "stage": 2,
+      "title": "独立无人机、舰载机编队/成员、多能力/冷却/损失/召回",
+      "state": "not_accepted",
+      "preparatory_tasks": [
+        "T101",
+        "T106",
+        "T205"
+      ],
+      "product_evidence": []
+    },
+    {
+      "id": "M03",
+      "stage": 2,
+      "title": "复杂电子战、模式、远修、有限弹药/热量/资源竞争及维护条件",
+      "state": "not_accepted",
+      "preparatory_tasks": [
+        "T101",
+        "T102",
+        "T202",
+        "T203"
+      ],
+      "product_evidence": []
+    }
+  ],
+  "deferred_not_deleted": [
+    "EXP-GAP-916 地点/战前做点",
+    "EXP-GAP-917 跃迁舰队成员",
+    "EXP-GAP-918 共享机库补给",
+    "EXP-GAP-919 逃生舱与战斗接续"
+  ],
+  "future_options_not_scope": [
+    "持续世界",
+    "单机玩家模拟器",
+    "自动优化",
+    "远程算力",
+    "社区插件平台"
+  ],
+  "product_decisions_before_dependent_implementation": [
+    "脚本和已存剧本/配装格式兼容承诺",
+    "手动命令时延体验",
+    "交付部署与首要用户工作流",
+    "派生剧本的瞬态保留和可选历史精度",
+    "校准编辑策略"
+  ],
+  "later_task_rule": "T101 目录经评审后主控生成后续小卡；未拆分能力仍保留在分母，不假装已排完所有机制。"
+}

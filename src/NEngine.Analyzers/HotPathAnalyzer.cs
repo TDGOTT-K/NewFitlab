@@ -49,7 +49,8 @@ public sealed class HotPathAnalyzer : DiagnosticAnalyzer
         context.ConfigureGeneratedCodeAnalysis(GeneratedCodeAnalysisFlags.None);
         context.EnableConcurrentExecution();
         context.RegisterSyntaxNodeAction(
-            c => c.ReportDiagnostic(Diagnostic.Create(NoTryCatch, ((TryStatementSyntax)c.Node).TryKeyword.GetLocation())),
+            c => c.ReportDiagnostic(Diagnostic.Create(NoTryCatch,
+                ((TryStatementSyntax)c.Node).TryKeyword.GetLocation())),
             SyntaxKind.TryStatement);
         context.RegisterSymbolAction(AnalyzeField, SymbolKind.Field);
         context.RegisterSyntaxNodeAction(AnalyzeForEach, SyntaxKind.ForEachStatement);

@@ -1,0 +1,111 @@
+"""Execute fixed suites; content hashes detect stale source and altered evidence."""
+import hashlib
+import json
+import os
+import platform
+import subprocess
+import sys
+import time
+import uuid
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+from .model import fingerprint, git, read_json, write_json
+
+
+def file_hash(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def trx_counts(directory, allow_empty_projects=False):
+    totals = {"total": 0, "passed": 0, "failed": 0, "notExecuted": 0}
+    reports = list(Path(directory).rglob("*.trx"))
+    for path in reports:
+        counter = ET.parse(path).find(".//{*}Counters")
+        if counter is None:
+            raise ValueError("TRX has no counters: " + str(path))
+        for key in totals:
+            totals[key] += int(counter.attrib.get(key, "0"))
+        if int(counter.attrib["total"]) == 0 and not allow_empty_projects:
+            raise ValueError("test project executed zero tests: " + str(path))
+    return totals, len(reports)
+
+
+def run_suite(root, name, spec):
+    root = Path(root).resolve()
+    run_id = name + "-" + uuid.uuid4().hex[:12]
+    out = root / "evidence" / run_id
+    out.mkdir(parents=True)
+    before = fingerprint(root, spec["inputs"])
+    command = [s.replace("{root}", str(root)).replace("{out}", str(out)) for s in spec["command"]]
+    started = time.time()
+    log = out / "output.log"
+    timed_out = False
+    with log.open("wb") as stream:
+        process = subprocess.Popen(command, cwd=root, stdout=stream, stderr=subprocess.STDOUT)
+        try:
+            code = process.wait(timeout=spec["timeout_seconds"])
+        except subprocess.TimeoutExpired:
+            timed_out = True
+            if os.name == "nt":
+                subprocess.run(["taskkill", "/PID", str(process.pid), "/T", "/F"], capture_output=True)
+            else:
+                process.kill()
+            code = process.wait()
+    after = fingerprint(root, spec["inputs"])
+    checks = {"exit_zero": code == 0, "not_timed_out": not timed_out, "inputs_unchanged": before == after}
+    counts = None
+    if "min_tests" in spec:
+        try:
+            counts, projects = trx_counts(out)
+            checks["asserted_tests"] = counts["passed"] >= spec["min_tests"]
+            checks["all_passed"] = counts["total"] == counts["passed"]
+            checks["no_skips"] = counts["notExecuted"] == counts["failed"] == 0
+            checks["test_projects"] = projects >= spec.get("min_projects", 1)
+        except (ValueError, ET.ParseError) as error:
+            checks["valid_test_report"] = False
+            counts = {"error": str(error)}
+    if "min_python_tests" in spec:
+        result_path = out / "python-tests.json"
+        checks["python_report_present"] = result_path.is_file()
+        if result_path.is_file():
+            counts = read_json(result_path)
+            checks["python_tests_executed"] = counts["total"] >= spec["min_python_tests"]
+            checks["python_no_failures_or_skips"] = counts["failures"] == counts["errors"] == counts["skipped"] == 0
+    artifacts = {p.relative_to(root).as_posix(): file_hash(p) for p in out.rglob("*") if p.is_file()}
+    result = {"schema": 1, "id": run_id, "suite": name, "suite_spec": spec,
+              "head": git(root, "rev-parse", "HEAD"), "started_utc": started,
+              "working_tree_dirty": bool(git(root, "status", "--porcelain")),
+              "duration_seconds": round(time.time() - started, 3), "command": command,
+              "exit_code": code, "checks": checks, "passed": all(checks.values()),
+              "environment": {"platform": platform.platform(), "machine": platform.machine(),
+                              "python": sys.version},
+              "source": before, "artifacts": artifacts, "tests": counts}
+    write_json(out / "result.json", result)
+    return result
+
+
+def inspect(root, result, suites):
+    spec = suites.get(result["suite"])
+    reasons = []
+    if not result["passed"] or not all(result["checks"].values()):
+        reasons.append("failed")
+    if spec != result["suite_spec"]:
+        reasons.append("suite_changed")
+    if spec and fingerprint(root, spec["inputs"]) != result["source"]:
+        reasons.append("source_changed")
+    for path, digest in result["artifacts"].items():
+        target = Path(root) / path
+        if not target.is_file() or file_hash(target) != digest:
+            reasons.append("artifact_missing_or_changed:" + path)
+    return {"id": result["id"], "current": not reasons, "reasons": reasons,
+            "suite": result["suite"], "tests": result.get("tests"),
+            "path": "evidence/" + result["id"] + "/result.json"}
+
+
+def catalog(root, suites):
+    results = []
+    for path in sorted((Path(root) / "evidence").glob("*/result.json")):
+        result = read_json(path)
+        results.append(inspect(root, result, suites))
+    return results

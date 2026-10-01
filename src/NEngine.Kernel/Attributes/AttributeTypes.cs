@@ -48,7 +48,8 @@ public readonly record struct FormulaNode(FormulaOp Op, double Constant, int Slo
 /// A compiled modifier. Immutable; owned by an <see cref="AttributeProgram"/>.
 /// <see cref="Order"/> reproduces the old engine's ordinal modifier-id order within one target slot:
 /// static modifiers use <c>(2*idRank+1) &lt;&lt; 24</c>; dynamic modifiers get keys that interleave by id.
-/// <see cref="Guard"/>: 0 = always active; g &gt; 0 = active while guard bit g-1 is set; g &lt; 0 = while bit -g-1 is clear.
+/// <see cref="Guard"/>: 0 = always active; g &gt; 0 = active while guard bit g-1 is set; g &lt; 0 = while bit -g-1
+/// is clear.
 /// </summary>
 public readonly record struct CompiledModifier(
     ModifierOperation Operation,
@@ -73,7 +74,8 @@ public readonly record struct SlotDefinition(
 
 /// <summary>
 /// Why a slot could not be computed (old engine EngineException codes). A faulted slot propagates its fault to
-/// dependents. Reading a faulted slot from rule code aborts the run deterministically (<see cref="AttributeFaultException"/>).
+/// dependents. Reading a faulted slot from rule code aborts the run deterministically (<see
+/// cref="AttributeFaultException"/>).
 /// </summary>
 public enum AttributeFault : byte
 {

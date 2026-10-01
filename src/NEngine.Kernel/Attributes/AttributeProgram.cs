@@ -46,7 +46,8 @@ public sealed class AttributeProgram
     /// <summary>Number of guard bits this program reads (charge/mode/online/heat variants).</summary>
     public int GuardCount { get; }
 
-    /// <summary>Longest dependency chain in slots (old engine faults DOGMA_CYCLE beyond 128 nested evaluations).</summary>
+    /// <summary>Longest dependency chain in slots (old engine faults DOGMA_CYCLE beyond 128 nested
+    /// evaluations).</summary>
     public int MaxDepth { get; }
 
     internal int MaxModifiersPerSlot { get; }
@@ -72,7 +73,8 @@ public sealed class AttributeProgram
 
     internal int[] GuardTargets { get; }
 
-    /// <summary>Per slot: indices into <see cref="ModifierIds"/> sorted by ordinal id (for dynamic merge keys).</summary>
+    /// <summary>Per slot: indices into <see cref="ModifierIds"/> sorted by ordinal id (for dynamic merge
+    /// keys).</summary>
     internal int[][] SlotIdsSorted { get; }
 
     public SlotDefinition Slot(int slot) => Slots[slot];

@@ -1,0 +1,38 @@
+# 接手入口
+
+当前范围是执行会话开工前准备。运行框架与协作工具存在，但 EVE 产品功能尚未迁移验收。
+历史产品与用户决定仍可从 `doc/ClaudeCode-上下文交接.md` 定向溯源。
+
+## 陌生会话汇报（不需要历史聊天）
+
+1. 阅读 AGENTS.md、本页、ARCHITECTURE.md 与 docs/ACCEPTANCE.md。
+2. 运行 `python scripts/board.py status`，核对当前 HEAD、未提交变化、准备状态、证据及过期原因。
+3. 阅读 `LEDGER.json` 的未验证项、`docs/plan/requirements.json` 的完整能力范围。
+4. 按“准备已实现 / 已验证范围 / 未验证产品能力 / 下一批及阻塞”向客户汇报。
+   不把任务数、代码量或样板测试换算为产品百分比。
+
+证据在 `evidence/<run>/result.json` 与同目录日志/TRX；其源码指纹覆盖已跟踪及未提交输入。
+只在 status 标 current 的证据可说明当前文件。历史失败证据可以保留，不用删除它来美化结果。
+`LEDGER.json` 是受版本控制的准备记录；执行认领、消息和集成记录在 Git common-dir 下 SQLite。
+同一仓库的新会话可直接恢复；另一个 clone 没有本地认领，不应假定存在活跃执行者。
+
+## 复验
+
+- `./ne.ps1 oracle`：核对/生成指定冻结的原版 oracle；旧仓库只读。
+- `python scripts/board.py verify build`：源码门控及固定 SDK、锁文件的 Release 构建。
+- `python scripts/board.py verify dotnet`：三项目完整测试、TRX 非零且无跳过。
+- `python scripts/board.py verify tooling`：离线工具与并发/失效/恢复反例。
+- `python scripts/board.py verify oracle`：冻结导出、源码、产物来源验证。
+- `python scripts/board.py verify handoff`：任务图、阅读预算与可独立汇报数据检查。
+- `./ne.ps1 demo`：运行框架样板，结果不是 EVE 战斗。
+
+SDK 可用 `NENGINE_DOTNET_ROOT` 指向固定 10.0.401；无本地 SDK 时复用已验证的旧仓库 SDK，
+或运行 bootstrap。oracle 来源可通过 `NENGINE_ORACLE_SOURCE` 配置，冻结提交不可变。
+准备测试用原版 Windows oracle；Linux 完整验收待后续补丁和运行器，不能跳过测试后称通过。
+
+## 开启后续施工
+
+本会话没有开启执行。后续必须取得用户启动施工的明确授权，由架构主控修改并提交
+`docs/plan/tasks.json` 的 execution_enabled；不由客户逐项调度。
+之后主控按 COORDINATION 执行 ready → launch → poll/inbox → 检查/集成/验证 → accept 循环。
+遇到产品取舍才问客户。没有持续运行的主控时，工具本身不会在后台无限创建会话。

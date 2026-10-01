@@ -80,7 +80,8 @@ public sealed partial class AttributeState
             MarkDirty(program.GuardTargets[i]);
     }
 
-    /// <summary>Replaces a slot's base value (runtime-sampled item attributes). Non-finite values fault on settle.</summary>
+    /// <summary>Replaces a slot's base value (runtime-sampled item attributes). Non-finite values fault on
+    /// settle.</summary>
     public void SetBase(int slot, double value)
     {
         if (BitConverter.DoubleToInt64Bits(baseValues[slot]) == BitConverter.DoubleToInt64Bits(value)) return;

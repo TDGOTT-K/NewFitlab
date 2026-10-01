@@ -2,7 +2,8 @@ using NEngine.Kernel.Collections;
 
 namespace NEngine.Kernel.Attributes;
 
-/// <summary>Result of <see cref="AttributeProgramBuilder.Build"/>. Errors are admission rejections, not exceptions.</summary>
+/// <summary>Result of <see cref="AttributeProgramBuilder.Build"/>. Errors are admission rejections, not
+/// exceptions.</summary>
 public readonly record struct AttributeBuildResult(AttributeProgram? Program, AttributeBuildError Error, int Slot);
 
 public enum AttributeBuildError : byte

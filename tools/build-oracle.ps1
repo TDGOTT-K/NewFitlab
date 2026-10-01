@@ -1,51 +1,31 @@
-# Builds the oracle (frozen old engine) into oracle/bin without touching the old repository.
-#   ./ne.ps1 oracle [-Commit <sha>] [-Source <old repo path>]
-# Exports tracked files of one commit with `git archive`, builds NEngine.Core (Release) and records provenance
-# in oracle/ORACLE.json. The DetMath patch (task T004) is applied in the Patch step once it exists.
-param(
-  [string]$Source = (Join-Path $PSScriptRoot '../../N号引擎-维护-0.201-r45'),
-  [string]$Commit = 'HEAD'
-)
+# Export exactly the frozen commit; do not modify the old repository or legacy oracle export.
+param([string]$Source = $env:NENGINE_ORACLE_SOURCE)
 $ErrorActionPreference = 'Stop'
-$root = Resolve-Path (Join-Path $PSScriptRoot '..')
-$oracle = Join-Path $root 'oracle'
+if (!$Source) { $Source = 'D:/AI/GPT6/N号引擎-维护-0.201-r45' }
+$root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
+$Source = (Resolve-Path -LiteralPath $Source).Path
+$commit = 'd45e7547f6daba2a9d94707ac30d85b2e60b59c8'
+$sha = (& git -C $Source rev-parse $commit).Trim()
+if ($LASTEXITCODE -ne 0 -or $sha -ne $commit) { throw 'Frozen commit unavailable.' }
+$oracle = Join-Path $root 'oracle/raw'
 $src = Join-Path $oracle 'src'
 $bin = Join-Path $oracle 'bin'
-$Source = (Resolve-Path $Source).Path
-
-$sha = (git -C $Source rev-parse $Commit).Trim()
-if ($LASTEXITCODE -ne 0) { throw "Unknown commit $Commit in $Source" }
-
-if (Test-Path $oracle) { Remove-Item -Recurse -Force $oracle }
+if (Test-Path -LiteralPath $oracle) {
+  & python "$PSScriptRoot/oracle_manifest.py" check
+  if ($LASTEXITCODE -ne 0) { throw 'Existing raw oracle changed. Inspect it; do not overwrite evidence.' }
+  Write-Host 'Verified existing frozen raw oracle.'
+  exit 0
+}
 New-Item -ItemType Directory -Force $src | Out-Null
-
-# Only what NEngine.Core needs: its sources, the two embedded fixtures, and the build configuration.
 $paths = @('src/NEngine.Core', 'tests/fixtures/mining-crystals-3503375',
-           'tests/fixtures/command-burst-complete-dbuffs-3542233',
-           'Directory.Build.props', 'global.json', 'NuGet.Config')
+  'tests/fixtures/command-burst-complete-dbuffs-3542233', 'Directory.Build.props', 'global.json', 'NuGet.Config')
 $tar = Join-Path $oracle 'export.tar'
-git -C $Source archive --format=tar -o $tar $sha @paths
+& git -C $Source archive --format=tar -o $tar $commit @paths
 if ($LASTEXITCODE -ne 0) { throw 'git archive failed' }
-# Windows bsdtar; GNU tar from Git Bash misreads 'D:' as a remote host.
 $tarExe = Join-Path $env:SystemRoot 'System32/tar.exe'
 & $tarExe -xf $tar -C $src
 if ($LASTEXITCODE -ne 0) { throw 'tar extract failed' }
-Remove-Item $tar
-
-$patch = Join-Path $PSScriptRoot 'oracle-patch.ps1'
-$patched = $false
-if (Test-Path $patch) { & $patch -OracleSource $src; $patched = $true }
-
-$dotnet = (Get-Command dotnet -ErrorAction Stop).Source
-& $dotnet build (Join-Path $src 'src/NEngine.Core/NEngine.Core.csproj') -c Release -o $bin -m:1 --nologo -v:minimal
+& dotnet build (Join-Path $src 'src/NEngine.Core/NEngine.Core.csproj') -c Release -o $bin -m:1 --nologo -v:minimal
 if ($LASTEXITCODE -ne 0) { throw 'oracle build failed' }
-
-$dll = Join-Path $bin 'NEngine.Core.dll'
-[ordered]@{
-  sourceRepository = $Source
-  commit = $sha
-  detMathPatched = $patched
-  coreDllSha256 = (Get-FileHash $dll -Algorithm SHA256).Hash.ToLowerInvariant()
-  sdk = (& $dotnet --version).Trim()
-} | ConvertTo-Json | Set-Content -Encoding utf8 (Join-Path $oracle 'ORACLE.json')
-Write-Host "oracle built from $sha (detMathPatched=$patched)"
+& python "$PSScriptRoot/oracle_manifest.py" write --source $Source
+if ($LASTEXITCODE -ne 0) { throw 'oracle provenance failed' }

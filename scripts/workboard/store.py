@@ -1,0 +1,166 @@
+"""SQLite transactions fence claims and keep messages outside shared source files."""
+import json
+import sqlite3
+import time
+from contextlib import contextmanager
+from pathlib import Path
+
+from .model import fingerprint, git, overlaps, read_json
+from .evidence import catalog
+
+
+class Board:
+    def __init__(self, root, path=None):
+        self.root = Path(root).resolve()
+        if path is None:
+            common = Path(git(root, "rev-parse", "--git-common-dir"))
+            if not common.is_absolute():
+                common = self.root / common
+            path = common / "workboard.sqlite3"
+        self.path = Path(path)
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        self.db = sqlite3.connect(self.path, timeout=10, isolation_level=None)
+        self.db.row_factory = sqlite3.Row
+        self.db.executescript("""
+            CREATE TABLE IF NOT EXISTS claims (
+              task TEXT PRIMARY KEY, owner TEXT, epoch INTEGER, state TEXT, expires REAL,
+              details TEXT NOT NULL DEFAULT '{}');
+            CREATE TABLE IF NOT EXISTS messages (
+              seq INTEGER PRIMARY KEY AUTOINCREMENT, task TEXT, author TEXT, kind TEXT,
+              body TEXT, created REAL);
+            CREATE TABLE IF NOT EXISTS acceptances (
+              task TEXT PRIMARY KEY, reviewer TEXT, head TEXT, stamp TEXT, evidence TEXT, created REAL);
+        """)
+
+    def close(self):
+        self.db.close()
+
+    @contextmanager
+    def transaction(self):
+        self.db.execute("BEGIN IMMEDIATE")
+        try:
+            yield
+            self.db.execute("COMMIT")
+        except BaseException:
+            self.db.execute("ROLLBACK")
+            raise
+
+    def claims(self):
+        return {row["task"]: dict(row) for row in self.db.execute("SELECT * FROM claims ORDER BY task")}
+
+    def accepted(self, tasks, plan=None):
+        result = {}
+        evidence = catalog(self.root, plan["suites"]) if plan else []
+        by_id = {item["id"]: item for item in evidence}
+        for row in self.db.execute("SELECT * FROM acceptances ORDER BY task"):
+            task = tasks.get(row["task"])
+            if task:
+                stamp = fingerprint(self.root, task["read"] + task["write"] + [task["card"]])
+                proof = json.loads(row["evidence"])
+                proofs_current = not plan or all(by_id.get(key, {}).get("current", False) for key in proof)
+                if plan:
+                    proofs_current = proofs_current and all(any(by_id.get(key, {}).get("suite") == suite
+                        and by_id.get(key, {}).get("current") for key in proof) for suite in task["suites"])
+                result[row["task"]] = {"current": stamp == json.loads(row["stamp"]) and proofs_current,
+                                       "head": row["head"], "reviewer": row["reviewer"],
+                                       "evidence": json.loads(row["evidence"])}
+        ledger = self.root / "LEDGER.json"
+        if plan and ledger.is_file():
+            for item in read_json(ledger).get("preparation", []):
+                task = tasks.get(item["id"])
+                if not task or task["kind"] != "preparation" or item["state"] != "verified":
+                    continue
+                current = all(any(e["suite"] == s and e["current"] for e in evidence) for s in task["suites"])
+                result[item["id"]] = {"current": current, "reviewer": "preparation owner; no independent review",
+                                      "head": None, "evidence": [e["id"] for e in evidence if e["current"]]}
+        return result
+
+    def ready(self, plan, tasks):
+        claims, accepted = self.claims(), self.accepted(tasks, plan)
+        active = [tasks[key] for key, claim in claims.items()
+                  if key in tasks and claim["state"] in ("running", "submitted", "blocked")]
+        ready = []
+        for task in tasks.values():
+            if task["kind"] == "execution" and not plan["execution_enabled"]:
+                continue
+            if accepted.get(task["id"], {}).get("current"):
+                continue
+            if task.get("gate") or any(not accepted.get(dep, {}).get("current") for dep in task["depends"]):
+                continue
+            if any(overlaps(a, b) for other in active for a in other["write"] for b in task["write"]):
+                continue
+            ready.append(task["id"])
+        return ready
+
+    def claim(self, plan, tasks, task_id, owner, seconds=3600):
+        if seconds <= 0 or seconds > 86400:
+            raise ValueError("lease must be 1..86400 seconds")
+        with self.transaction():
+            running = sum(c["state"] == "running" for c in self.claims().values())
+            if running >= plan.get("max_workers", 4):
+                raise ValueError("configured worker limit reached")
+            if task_id not in self.ready(plan, tasks):
+                raise ValueError("task is gated, dependent, accepted, or its paths are claimed")
+            prior = self.claims().get(task_id)
+            epoch = 1 if prior is None else prior["epoch"] + 1
+            self.db.execute("INSERT OR REPLACE INTO claims VALUES (?,?,?,?,?,?)",
+                            (task_id, owner, epoch, "running", time.time() + seconds, "{}"))
+        return {"task": task_id, "owner": owner, "epoch": epoch}
+
+    def require_owner(self, task_id, owner, epoch):
+        row = self.claims().get(task_id)
+        if row is None or row["owner"] != owner or row["epoch"] != epoch:
+            raise ValueError("stale claim token or wrong owner")
+        if row["expires"] <= time.time() or row["state"] != "running":
+            raise ValueError("lease expired or task is not running; coordinator must recover it")
+
+    def heartbeat(self, task_id, owner, epoch):
+        with self.transaction():
+            self.require_owner(task_id, owner, epoch)
+            self.db.execute("UPDATE claims SET expires=? WHERE task=?", (time.time() + 3600, task_id))
+
+    def submit(self, task_id, owner, epoch, details):
+        with self.transaction():
+            self.require_owner(task_id, owner, epoch)
+            self.db.execute("UPDATE claims SET state='submitted', details=? WHERE task=?",
+                            (json.dumps(details, ensure_ascii=False), task_id))
+
+    def recover(self, task_id, coordinator, reason):
+        # No automatic expiry reassignment: an old worker may still be writing its checkout.
+        if not reason.strip():
+            raise ValueError("recovery needs termination/worktree inspection evidence")
+        with self.transaction():
+            row = self.claims().get(task_id)
+            if row is None:
+                raise ValueError("unknown claim")
+            self.db.execute("UPDATE claims SET state='released', epoch=epoch+1 WHERE task=?", (task_id,))
+            self.message(task_id, coordinator, "recovery", reason)
+
+    def message(self, task_id, author, kind, body):
+        if kind not in ("question", "decision", "handoff", "blocker", "recovery"):
+            raise ValueError("unknown message kind")
+        self.db.execute("INSERT INTO messages(task,author,kind,body,created) VALUES (?,?,?,?,?)",
+                        (task_id, author, kind, body, time.time()))
+
+    def inbox(self, after=0):
+        return [dict(row) for row in self.db.execute("SELECT * FROM messages WHERE seq>? ORDER BY seq", (after,))]
+
+    def accept(self, task, reviewer, evidence):
+        with self.transaction():
+            row = self.claims().get(task["id"])
+            if row is None or row["state"] not in ("submitted", "accepted") or row["owner"] == reviewer:
+                raise ValueError("acceptance requires submitted work and a separate reviewer identity")
+            details = json.loads(row["details"])
+            if "head" not in details:
+                raise ValueError("submission has no committed head")
+            if details.get("base") == details["head"]:
+                raise ValueError("worker returned without a new commit")
+            if any(not (self.root / path).is_file() for path in task.get("outputs", [])):
+                raise ValueError("required task output missing from integrated checkout")
+            # A passing old checkout cannot stand in for integration of the worker's actual commit.
+            git(self.root, "merge-base", "--is-ancestor", details["head"], "HEAD")
+            stamp = fingerprint(self.root, task["read"] + task["write"] + [task["card"]])
+            self.db.execute("INSERT OR REPLACE INTO acceptances VALUES (?,?,?,?,?,?)",
+                            (task["id"], reviewer, git(self.root, "rev-parse", "HEAD"), json.dumps(stamp),
+                             json.dumps(evidence), time.time()))
+            self.db.execute("UPDATE claims SET state='accepted' WHERE task=?", (task["id"],))

@@ -6,3 +6,6 @@ artifacts/
 .vs/
 TestResults/
 oracle/
+.worktrees/
+__pycache__/
+*.pyc
