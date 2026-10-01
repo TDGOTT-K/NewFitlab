@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/NEngine.Analyzers/NEngine.Analyzers.csproj" />
+    <Project Path="src/NEngine.Kernel/NEngine.Kernel.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/NEngine.Kernel.Tests/NEngine.Kernel.Tests.csproj" />
+    <Project Path="tests/NEngine.Architecture.Tests/NEngine.Architecture.Tests.csproj" />
+  </Folder>
+</Solution>

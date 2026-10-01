@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>NEngine.Kernel</RootNamespace>
+    <NEngineHotPath>true</NEngineHotPath>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="NEngine.Kernel.Tests" />
+  </ItemGroup>
+</Project>

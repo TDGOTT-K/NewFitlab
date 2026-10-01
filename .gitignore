@@ -1,0 +1,8 @@
+bin/
+obj/
+artifacts/
+.tools/
+*.user
+.vs/
+TestResults/
+oracle/

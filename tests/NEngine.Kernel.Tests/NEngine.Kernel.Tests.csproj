@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsTestProject>true</IsTestProject>
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- Oracle (frozen old engine) build output, produced by ./ne.ps1 oracle. Differential tests fail without it. -->
+    <NEngineOracleDir Condition="'$(NEngineOracleDir)' == ''">$(MSBuildThisFileDirectory)../../oracle/bin</NEngineOracleDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" Version="3.2.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.10.1" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/NEngine.Kernel/NEngine.Kernel.csproj" />
+  </ItemGroup>
+</Project>
