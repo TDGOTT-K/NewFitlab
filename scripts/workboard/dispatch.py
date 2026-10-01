@@ -64,7 +64,8 @@ def poll(board, task_id):
         result = read_json(result_path)
         details["head"] = git(Path(details["worktree"]), "rev-parse", "HEAD")
         if claim["state"] == "running":
-            state = "submitted" if result["exit_code"] == 0 else "blocked"
+            succeeded = result["exit_code"] == 0 and not result.get("timed_out") and not result.get("error")
+            state = "submitted" if succeeded else "blocked"
             with board.transaction():
                 board.db.execute("UPDATE claims SET state=?,details=? WHERE task=?",
                                  (state, json.dumps({**details, "result": result}), task_id))

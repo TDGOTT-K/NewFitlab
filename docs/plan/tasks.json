@@ -696,7 +696,9 @@
         "ne.ps1",
         "tools/check_source.py",
         "tools/check_trx.py",
-        "scripts/workboard/evidence.py"
+        "scripts/workboard/evidence.py",
+        "scripts/",
+        "tools/"
       ],
       "command": [
         "pwsh",
@@ -755,7 +757,7 @@
         "{out}"
       ],
       "timeout_seconds": 120,
-      "min_python_tests": 24
+      "min_python_tests": 25
     },
     "oracle": {
       "inputs": [

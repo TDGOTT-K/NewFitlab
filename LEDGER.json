@@ -2,10 +2,10 @@
   "schema": 1,
   "mode": "preparation",
   "preparation": [
-    {"id": "T010", "state": "implemented", "outputs": ["scripts/board.py", "scripts/workboard/", "tests/tooling/"], "open": ["真实 Codex 执行连接未启动验证；当前仅离线进程替身验证"]},
-    {"id": "T020", "state": "implemented", "outputs": ["src/NEngine.Kernel/Runtime/", "src/NEngine.Admission/", "src/NEngine.Host/", "tests/NEngine.Integration.Tests/"], "open": ["EVE 阶段顺序、完整属性检查点适配和产品 Host 尚未验收"]},
-    {"id": "T030", "state": "implemented", "outputs": ["tools/build-oracle.ps1", "tools/oracle_manifest.py", "tests/NEngine.Kernel.Tests/Attributes/"], "open": ["原版 Windows oracle 有限样本；数学补丁、完整属性与跨机器一致性待后续任务"]},
-    {"id": "T040", "state": "implemented", "outputs": ["ARCHITECTURE.md", "docs/START.md", "docs/plan/", "docs/tasks/", "api/NEngine.Kernel.txt"], "open": ["14 张执行卡中 5 张纵切卡受共同契约评审门控；后续机制批次按 T101 目录细化"]}
+    {"id": "T010", "state": "verified", "outputs": ["scripts/board.py", "scripts/workboard/", "tests/tooling/"], "open": ["真实 Codex 执行连接未启动验证；当前仅离线进程替身验证"]},
+    {"id": "T020", "state": "verified", "outputs": ["src/NEngine.Kernel/Runtime/", "src/NEngine.Admission/", "src/NEngine.Host/", "tests/NEngine.Integration.Tests/"], "open": ["EVE 阶段顺序、完整属性检查点适配和产品 Host 尚未验收"]},
+    {"id": "T030", "state": "verified", "outputs": ["tools/build-oracle.ps1", "tools/oracle_manifest.py", "tests/NEngine.Kernel.Tests/Attributes/"], "open": ["原版 Windows oracle 有限样本；数学补丁、完整属性与跨机器一致性待后续任务"]},
+    {"id": "T040", "state": "verified", "outputs": ["ARCHITECTURE.md", "docs/START.md", "docs/plan/", "docs/tasks/", "api/NEngine.Kernel.txt"], "open": ["14 张执行卡中 5 张纵切卡受共同契约评审门控；后续机制批次按 T101 目录细化"]}
   ],
   "evidence_policy": "实际状态由 board status 根据 suite、源码/产物指纹派生；台账单独不能证明通过。",
   "execution_sessions_started": 0,

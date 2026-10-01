@@ -3,7 +3,7 @@ import subprocess
 import sys
 
 from support import BoardCase, REPO
-from workboard.dispatch import launch
+from workboard.dispatch import launch, poll
 from workboard.model import read_json, write_json
 
 
@@ -41,3 +41,13 @@ class TransportTests(BoardCase):
         result = read_json(run / "exit.json")
         self.assertEqual(127, result["exit_code"])
         self.assertTrue(result["error"])
+
+    def test_timeout_receipt_cannot_be_submitted_even_if_child_exited_zero(self):
+        token = self.board.claim(self.plan, self.tasks, "T1", "worker")
+        details = json.dumps({"worktree": str(self.root)})
+        self.board.db.execute("UPDATE claims SET details=? WHERE task='T1'", (details,))
+        run = self.board.path.parent / "workboard-runs" / ("T1-" + str(token["epoch"]))
+        write_json(run / "exit.json", {"exit_code": 0, "timed_out": True})
+        result = poll(self.board, "T1")
+        self.assertEqual("returned", result["state"])
+        self.assertEqual("blocked", self.board.claims()["T1"]["state"])

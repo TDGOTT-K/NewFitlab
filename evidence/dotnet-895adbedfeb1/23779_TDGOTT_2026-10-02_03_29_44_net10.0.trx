@@ -1,0 +1,100 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="d583d3c9-d439-4d28-b1d8-c7e071620a1c" name="23779@TDGOTT 2026-10-02 03:29:44" runUser="TDGOTT\23779" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-10-02T03:29:44.0854471+08:00" queuing="2026-10-02T03:29:44.0854476+08:00" start="2026-10-02T03:29:42.8396996+08:00" finish="2026-10-02T03:29:44.1268218+08:00" />
+  <TestSettings name="default" id="d8bb2eed-0d7b-4da8-8ed5-0fd527ffd63e">
+    <Deployment runDeploymentRoot="23779_TDGOTT_2026-10-02_03_29_44" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="ff97bbe2-5e9e-4ddc-a519-b882dec1a293" testId="1e44aed2-1c82-d579-91e1-d78c406731d4" testName="NEngine.Integration.Tests.SamplingTests.CompiledIdentityMatchesFrozenOracleEscapingNumbersAndFieldOrder(source: &quot;ship&quot;, ordinal: 0)" computerName="TDGOTT" duration="00:00:00.0000950" startTime="2026-10-02T03:29:44.0449094+08:00" endTime="2026-10-02T03:29:44.0450205+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ff97bbe2-5e9e-4ddc-a519-b882dec1a293" />
+    <UnitTestResult executionId="adfa1d3c-0f64-4660-86f5-8115acef5c97" testId="05249910-83d8-c832-64e4-21c6396cab6c" testName="NEngine.Integration.Tests.FoundationTests.ForkHasIndependentTablesAndQueue" computerName="TDGOTT" duration="00:00:00.0002239" startTime="2026-10-02T03:29:44.0310189+08:00" endTime="2026-10-02T03:29:44.0312642+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="adfa1d3c-0f64-4660-86f5-8115acef5c97" />
+    <UnitTestResult executionId="572396ac-23b8-4987-a38b-2c5d4501c8a1" testId="33e19953-f081-d021-17ad-fa0c45a2b7c5" testName="NEngine.Integration.Tests.FoundationTests.MultipleEntityMessagesKeepRowsIndependent" computerName="TDGOTT" duration="00:00:00.0101698" startTime="2026-10-02T03:29:44.0091687+08:00" endTime="2026-10-02T03:29:44.0194986+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="572396ac-23b8-4987-a38b-2c5d4501c8a1" />
+    <UnitTestResult executionId="6c4b0246-11ed-4f82-a931-ab6aedcbbfa8" testId="9a71c1e3-6d69-2ca4-4d50-aacab0298bbe" testName="NEngine.Integration.Tests.SamplingTests.CompiledIdentityMatchesFrozenOracleEscapingNumbersAndFieldOrder(source: &quot;&lt;x&gt;&amp;&quot;, ordinal: -9223372036854775808)" computerName="TDGOTT" duration="00:00:00.0005588" startTime="2026-10-02T03:29:44.0441043+08:00" endTime="2026-10-02T03:29:44.0447311+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6c4b0246-11ed-4f82-a931-ab6aedcbbfa8" />
+    <UnitTestResult executionId="f1ef9946-7e70-40da-b375-b91da99d98c9" testId="1326143f-d25f-ede8-0c96-0447010f257e" testName="NEngine.Integration.Tests.FoundationTests.NonFiniteSeedIsRejected" computerName="TDGOTT" duration="00:00:00.0001350" startTime="2026-10-02T03:29:44.0306448+08:00" endTime="2026-10-02T03:29:44.0308070+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f1ef9946-7e70-40da-b375-b91da99d98c9" />
+    <UnitTestResult executionId="7d02344a-fa0f-45e4-8d85-24569934b9ca" testId="5600e791-083f-dd09-60d8-e56aeadc374e" testName="NEngine.Integration.Tests.FoundationTests.CompiledInputsOwnTheirSeedArray" computerName="TDGOTT" duration="00:00:00.0003609" startTime="2026-10-02T03:29:44.0226353+08:00" endTime="2026-10-02T03:29:44.0230312+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7d02344a-fa0f-45e4-8d85-24569934b9ca" />
+    <UnitTestResult executionId="0f00001e-4ae2-4543-8536-e8121aedac32" testId="5168a797-e8e1-887e-643a-14b58983ea20" testName="NEngine.Integration.Tests.SamplingTests.DuplicateOrdinalIsRejectedAtAdmission" computerName="TDGOTT" duration="00:00:00.0010357" startTime="2026-10-02T03:29:44.0451543+08:00" endTime="2026-10-02T03:29:44.0462182+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0f00001e-4ae2-4543-8536-e8121aedac32" />
+    <UnitTestResult executionId="167e2324-a652-4322-ac7f-234c90628eaf" testId="720c1cf0-0236-2a5d-c29a-ff87ddb9a225" testName="NEngine.Integration.Tests.FoundationTests.ModuleIdsMustBeUniqueAndDense" computerName="TDGOTT" duration="00:00:00.0243370" startTime="2026-10-02T03:29:43.9693721+08:00" endTime="2026-10-02T03:29:44.0029434+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="167e2324-a652-4322-ac7f-234c90628eaf" />
+    <UnitTestResult executionId="eaad690b-faf1-40dc-8f07-7aa2a0453c52" testId="3bdf8680-61d4-cb42-a916-d15cf5c66ad4" testName="NEngine.Integration.Tests.FoundationTests.BadExternalSeedsAreRejectedBeforeRuntime(time: 0, entity: 3, expected: EventTarget)" computerName="TDGOTT" duration="00:00:00.0015385" startTime="2026-10-02T03:29:44.0198953+08:00" endTime="2026-10-02T03:29:44.0214810+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="eaad690b-faf1-40dc-8f07-7aa2a0453c52" />
+    <UnitTestResult executionId="47386c20-9761-44a5-b806-2d0b6da610af" testId="d0f5b75a-72b5-ffbc-e5de-f455c38df434" testName="NEngine.Integration.Tests.FoundationTests.AdmissionToHostCheckpointForkReproducesState" computerName="TDGOTT" duration="00:00:00.0069589" startTime="2026-10-02T03:29:44.0233202+08:00" endTime="2026-10-02T03:29:44.0303505+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="47386c20-9761-44a5-b806-2d0b6da610af" />
+    <UnitTestResult executionId="49d9d26c-a55b-4e82-8a98-4dd49dd01375" testId="16186c00-a7f7-dd9e-bcbd-671dca487f4b" testName="NEngine.Integration.Tests.FoundationTests.BadExternalSeedsAreRejectedBeforeRuntime(time: -1, entity: 0, expected: EventTime)" computerName="TDGOTT" duration="00:00:00.0004133" startTime="2026-10-02T03:29:44.0217715+08:00" endTime="2026-10-02T03:29:44.0222223+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="49d9d26c-a55b-4e82-8a98-4dd49dd01375" />
+    <UnitTestResult executionId="93df7c08-bce3-4e07-bbe6-a690ef2f397c" testId="54b0ad62-9580-e551-e677-044069302eec" testName="NEngine.Integration.Tests.SamplingTests.CompiledIdentityMatchesFrozenOracleEscapingNumbersAndFieldOrder(source: &quot;中文\ud83d\ude00\&quot;\\&quot;, ordinal: 9223372036854775807)" computerName="TDGOTT" duration="00:00:00.0677119" startTime="2026-10-02T03:29:43.9693731+08:00" endTime="2026-10-02T03:29:44.0438304+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="93df7c08-bce3-4e07-bbe6-a690ef2f397c" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="NEngine.Integration.Tests.FoundationTests.AdmissionToHostCheckpointForkReproducesState" storage="d:\ai\workspaces\newfitlab\tests\nengine.integration.tests\bin\release\net10.0\nengine.integration.tests.dll" id="d0f5b75a-72b5-ffbc-e5de-f455c38df434">
+      <Execution id="47386c20-9761-44a5-b806-2d0b6da610af" />
+      <TestMethod codeBase="D:\AI\Workspaces\NewFitlab\tests\NEngine.Integration.Tests\bin\Release\net10.0\NEngine.Integration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="NEngine.Integration.Tests.FoundationTests" name="AdmissionToHostCheckpointForkReproducesState" />
+    </UnitTest>
+    <UnitTest name="NEngine.Integration.Tests.FoundationTests.NonFiniteSeedIsRejected" storage="d:\ai\workspaces\newfitlab\tests\nengine.integration.tests\bin\release\net10.0\nengine.integration.tests.dll" id="1326143f-d25f-ede8-0c96-0447010f257e">
+      <Execution id="f1ef9946-7e70-40da-b375-b91da99d98c9" />
+      <TestMethod codeBase="D:\AI\Workspaces\NewFitlab\tests\NEngine.Integration.Tests\bin\Release\net10.0\NEngine.Integration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="NEngine.Integration.Tests.FoundationTests" name="NonFiniteSeedIsRejected" />
+    </UnitTest>
+    <UnitTest name="NEngine.Integration.Tests.SamplingTests.DuplicateOrdinalIsRejectedAtAdmission" storage="d:\ai\workspaces\newfitlab\tests\nengine.integration.tests\bin\release\net10.0\nengine.integration.tests.dll" id="5168a797-e8e1-887e-643a-14b58983ea20">
+      <Execution id="0f00001e-4ae2-4543-8536-e8121aedac32" />
+      <TestMethod codeBase="D:\AI\Workspaces\NewFitlab\tests\NEngine.Integration.Tests\bin\Release\net10.0\NEngine.Integration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="NEngine.Integration.Tests.SamplingTests" name="DuplicateOrdinalIsRejectedAtAdmission" />
+    </UnitTest>
+    <UnitTest name="NEngine.Integration.Tests.SamplingTests.CompiledIdentityMatchesFrozenOracleEscapingNumbersAndFieldOrder(source: &quot;ship&quot;, ordinal: 0)" storage="d:\ai\workspaces\newfitlab\tests\nengine.integration.tests\bin\release\net10.0\nengine.integration.tests.dll" id="1e44aed2-1c82-d579-91e1-d78c406731d4">
+      <Execution id="ff97bbe2-5e9e-4ddc-a519-b882dec1a293" />
+      <TestMethod codeBase="D:\AI\Workspaces\NewFitlab\tests\NEngine.Integration.Tests\bin\Release\net10.0\NEngine.Integration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="NEngine.Integration.Tests.SamplingTests" name="CompiledIdentityMatchesFrozenOracleEscapingNumbersAndFieldOrder" />
+    </UnitTest>
+    <UnitTest name="NEngine.Integration.Tests.FoundationTests.BadExternalSeedsAreRejectedBeforeRuntime(time: -1, entity: 0, expected: EventTime)" storage="d:\ai\workspaces\newfitlab\tests\nengine.integration.tests\bin\release\net10.0\nengine.integration.tests.dll" id="16186c00-a7f7-dd9e-bcbd-671dca487f4b">
+      <Execution id="49d9d26c-a55b-4e82-8a98-4dd49dd01375" />
+      <TestMethod codeBase="D:\AI\Workspaces\NewFitlab\tests\NEngine.Integration.Tests\bin\Release\net10.0\NEngine.Integration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="NEngine.Integration.Tests.FoundationTests" name="BadExternalSeedsAreRejectedBeforeRuntime" />
+    </UnitTest>
+    <UnitTest name="NEngine.Integration.Tests.FoundationTests.ModuleIdsMustBeUniqueAndDense" storage="d:\ai\workspaces\newfitlab\tests\nengine.integration.tests\bin\release\net10.0\nengine.integration.tests.dll" id="720c1cf0-0236-2a5d-c29a-ff87ddb9a225">
+      <Execution id="167e2324-a652-4322-ac7f-234c90628eaf" />
+      <TestMethod codeBase="D:\AI\Workspaces\NewFitlab\tests\NEngine.Integration.Tests\bin\Release\net10.0\NEngine.Integration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="NEngine.Integration.Tests.FoundationTests" name="ModuleIdsMustBeUniqueAndDense" />
+    </UnitTest>
+    <UnitTest name="NEngine.Integration.Tests.FoundationTests.BadExternalSeedsAreRejectedBeforeRuntime(time: 0, entity: 3, expected: EventTarget)" storage="d:\ai\workspaces\newfitlab\tests\nengine.integration.tests\bin\release\net10.0\nengine.integration.tests.dll" id="3bdf8680-61d4-cb42-a916-d15cf5c66ad4">
+      <Execution id="eaad690b-faf1-40dc-8f07-7aa2a0453c52" />
+      <TestMethod codeBase="D:\AI\Workspaces\NewFitlab\tests\NEngine.Integration.Tests\bin\Release\net10.0\NEngine.Integration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="NEngine.Integration.Tests.FoundationTests" name="BadExternalSeedsAreRejectedBeforeRuntime" />
+    </UnitTest>
+    <UnitTest name="NEngine.Integration.Tests.FoundationTests.CompiledInputsOwnTheirSeedArray" storage="d:\ai\workspaces\newfitlab\tests\nengine.integration.tests\bin\release\net10.0\nengine.integration.tests.dll" id="5600e791-083f-dd09-60d8-e56aeadc374e">
+      <Execution id="7d02344a-fa0f-45e4-8d85-24569934b9ca" />
+      <TestMethod codeBase="D:\AI\Workspaces\NewFitlab\tests\NEngine.Integration.Tests\bin\Release\net10.0\NEngine.Integration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="NEngine.Integration.Tests.FoundationTests" name="CompiledInputsOwnTheirSeedArray" />
+    </UnitTest>
+    <UnitTest name="NEngine.Integration.Tests.SamplingTests.CompiledIdentityMatchesFrozenOracleEscapingNumbersAndFieldOrder(source: &quot;&lt;x&gt;&amp;&quot;, ordinal: -9223372036854775808)" storage="d:\ai\workspaces\newfitlab\tests\nengine.integration.tests\bin\release\net10.0\nengine.integration.tests.dll" id="9a71c1e3-6d69-2ca4-4d50-aacab0298bbe">
+      <Execution id="6c4b0246-11ed-4f82-a931-ab6aedcbbfa8" />
+      <TestMethod codeBase="D:\AI\Workspaces\NewFitlab\tests\NEngine.Integration.Tests\bin\Release\net10.0\NEngine.Integration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="NEngine.Integration.Tests.SamplingTests" name="CompiledIdentityMatchesFrozenOracleEscapingNumbersAndFieldOrder" />
+    </UnitTest>
+    <UnitTest name="NEngine.Integration.Tests.FoundationTests.MultipleEntityMessagesKeepRowsIndependent" storage="d:\ai\workspaces\newfitlab\tests\nengine.integration.tests\bin\release\net10.0\nengine.integration.tests.dll" id="33e19953-f081-d021-17ad-fa0c45a2b7c5">
+      <Execution id="572396ac-23b8-4987-a38b-2c5d4501c8a1" />
+      <TestMethod codeBase="D:\AI\Workspaces\NewFitlab\tests\NEngine.Integration.Tests\bin\Release\net10.0\NEngine.Integration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="NEngine.Integration.Tests.FoundationTests" name="MultipleEntityMessagesKeepRowsIndependent" />
+    </UnitTest>
+    <UnitTest name="NEngine.Integration.Tests.SamplingTests.CompiledIdentityMatchesFrozenOracleEscapingNumbersAndFieldOrder(source: &quot;中文\ud83d\ude00\&quot;\\&quot;, ordinal: 9223372036854775807)" storage="d:\ai\workspaces\newfitlab\tests\nengine.integration.tests\bin\release\net10.0\nengine.integration.tests.dll" id="54b0ad62-9580-e551-e677-044069302eec">
+      <Execution id="93df7c08-bce3-4e07-bbe6-a690ef2f397c" />
+      <TestMethod codeBase="D:\AI\Workspaces\NewFitlab\tests\NEngine.Integration.Tests\bin\Release\net10.0\NEngine.Integration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="NEngine.Integration.Tests.SamplingTests" name="CompiledIdentityMatchesFrozenOracleEscapingNumbersAndFieldOrder" />
+    </UnitTest>
+    <UnitTest name="NEngine.Integration.Tests.FoundationTests.ForkHasIndependentTablesAndQueue" storage="d:\ai\workspaces\newfitlab\tests\nengine.integration.tests\bin\release\net10.0\nengine.integration.tests.dll" id="05249910-83d8-c832-64e4-21c6396cab6c">
+      <Execution id="adfa1d3c-0f64-4660-86f5-8115acef5c97" />
+      <TestMethod codeBase="D:\AI\Workspaces\NewFitlab\tests\NEngine.Integration.Tests\bin\Release\net10.0\NEngine.Integration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="NEngine.Integration.Tests.FoundationTests" name="ForkHasIndependentTablesAndQueue" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="1e44aed2-1c82-d579-91e1-d78c406731d4" executionId="ff97bbe2-5e9e-4ddc-a519-b882dec1a293" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="05249910-83d8-c832-64e4-21c6396cab6c" executionId="adfa1d3c-0f64-4660-86f5-8115acef5c97" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="33e19953-f081-d021-17ad-fa0c45a2b7c5" executionId="572396ac-23b8-4987-a38b-2c5d4501c8a1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9a71c1e3-6d69-2ca4-4d50-aacab0298bbe" executionId="6c4b0246-11ed-4f82-a931-ab6aedcbbfa8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1326143f-d25f-ede8-0c96-0447010f257e" executionId="f1ef9946-7e70-40da-b375-b91da99d98c9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5600e791-083f-dd09-60d8-e56aeadc374e" executionId="7d02344a-fa0f-45e4-8d85-24569934b9ca" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5168a797-e8e1-887e-643a-14b58983ea20" executionId="0f00001e-4ae2-4543-8536-e8121aedac32" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="720c1cf0-0236-2a5d-c29a-ff87ddb9a225" executionId="167e2324-a652-4322-ac7f-234c90628eaf" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3bdf8680-61d4-cb42-a916-d15cf5c66ad4" executionId="eaad690b-faf1-40dc-8f07-7aa2a0453c52" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d0f5b75a-72b5-ffbc-e5de-f455c38df434" executionId="47386c20-9761-44a5-b806-2d0b6da610af" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="16186c00-a7f7-dd9e-bcbd-671dca487f4b" executionId="49d9d26c-a55b-4e82-8a98-4dd49dd01375" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="54b0ad62-9580-e551-e677-044069302eec" executionId="93df7c08-bce3-4e07-bbe6-a690ef2f397c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="12" executed="12" passed="12" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.12)&#xD;
+[xUnit.net 00:00:00.20]   Discovering: NEngine.Integration.Tests&#xD;
+[xUnit.net 00:00:00.46]   Discovered:  NEngine.Integration.Tests&#xD;
+[xUnit.net 00:00:00.67]   Starting:    NEngine.Integration.Tests&#xD;
+[xUnit.net 00:00:00.82]   Finished:    NEngine.Integration.Tests (ID = 'd1b1d946eed31f5fc2fbbe855e899836fbfff534b8a74f5bbfe34b39950bc818')&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

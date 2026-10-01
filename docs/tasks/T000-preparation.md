@@ -19,7 +19,7 @@
 ## 允许路径
 
 - 根：AGENTS.md、ARCHITECTURE.md、README.md、LEDGER.json、DIFF-ALLOWLIST.json、
-  NEngine.slnx、ne.ps1、Directory.Build.props、Directory.Build.targets、.gitignore。
+  NEngine.slnx、ne.ps1、Directory.Build.props、Directory.Build.targets、.gitignore、.gitattributes。
 - 目录：docs/、doc/、api/、build/、src/、tests/、tools/、scripts/、evidence/。
 - oracle/ 只生成冻结导出与编译产物，不提交；绝不修改旧仓库。
 

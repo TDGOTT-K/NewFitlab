@@ -12,4 +12,4 @@ counts = {"total": result.testsRun, "failures": len(result.failures), "errors": 
 output = Path(sys.argv[1])
 output.mkdir(parents=True, exist_ok=True)
 (output / "python-tests.json").write_text(json.dumps(counts, indent=2) + "\n", encoding="utf-8")
-raise SystemExit(0 if result.wasSuccessful() and result.testsRun >= 24 and not result.skipped else 1)
+raise SystemExit(0 if result.wasSuccessful() and result.testsRun >= 25 and not result.skipped else 1)
