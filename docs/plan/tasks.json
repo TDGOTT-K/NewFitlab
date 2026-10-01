@@ -757,7 +757,7 @@
         "{out}"
       ],
       "timeout_seconds": 120,
-      "min_python_tests": 25
+      "min_python_tests": 26
     },
     "oracle": {
       "inputs": [

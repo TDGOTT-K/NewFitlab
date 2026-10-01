@@ -1,8 +1,10 @@
 import concurrent.futures
+import json
 import subprocess
+import sys
 import time
 
-from support import BoardCase, Board
+from support import BoardCase, Board, REPO
 from workboard.model import load_plan, overlaps, packet
 from workboard.report import dispatch_plan, report
 from workboard.scope import check_scope
@@ -113,6 +115,14 @@ class CoordinationTests(BoardCase):
         self.assertEqual("ready", result["tasks"][1]["state"])
         self.assertEqual("reviewer", result["tasks"][0]["acceptance"]["reviewer"])
         self.assertEqual(["T2"], result["ready"])
+
+    def test_fresh_process_reads_status_as_utf8_on_windows(self):
+        self.save_plan()
+        payload = subprocess.check_output([sys.executable, str(REPO / "scripts/board.py"),
+                                           "--root", str(self.root), "status"])
+        result = json.loads(payload.decode("utf-8"))
+        self.assertTrue(result["execution_enabled"])
+        self.assertIn("当前文件", result["meaning"])
 
     def test_unmerged_commit_cannot_be_accepted_using_mainline_tests(self):
         base = self.git("rev-parse", "HEAD")
