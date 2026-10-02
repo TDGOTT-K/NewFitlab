@@ -1,0 +1,31 @@
+# 阅读包区分模型正文与机器夹具
+
+状态：批准必要协作工具修复，回应 T103 消息 136 的真实 3.26MB 原生图夹具。
+生成资产不进入模型正文，但其字节/哈希仍绑定验证与接受；不能靠压缩、改名或删图绕预算。
+
+## 允许路径与局部接口
+
+- scripts/workboard/model.py 的 packet 与只读资产展开/验证。
+- scripts/workboard/store.py 的接受指纹输入；仅补 machine_read，不修改认领/门控语义。
+- tests/tooling/test_machine_packets.py。
+- docs/plan/tasks.json、docs/tasks/T103.md 的精确机器材料与阅读说明。
+
+task 增加可选 machine_read 列表。packet 仍按 read/card 展开，明确从正文排除被声明的机器资产，
+返回 machine_files、machine_bytes；它们不能被当作源码/规范的阅读豁免。
+仅 tests/fixtures/ 或 tests 下 Fixtures 目录中的 .json/.jsonl/.bin 夹具可声明；
+拒绝 .cs/.py/.ps1/.md、docs 契约/规范以及 workspace 外路径。
+接收指纹加入 machine_read；固定 build/dotnet 输入仍完整散列测试资产，不改变精度/执行门槛。
+
+## 必须验证的反例
+
+实际测试非空 MB 级机器资产可计量且正文预算仍生效；未声明大文件仍拒绝。
+源码/文档伪装成机器材料必须拒绝；资产修改、删除、增加仍使接受或证据失效。
+默认任务无 machine_read 时原行为保留；单文件/行长、套件与测试数量要求不变。
+独立工具审查及 tooling/build/dotnet/handoff current 后才启用新契约。
+
+## 活跃执行处理
+
+T103 原执行保留全部真实图、原通过/失败回执，完成目前固定检查后正常提交返回。
+不覆盖活跃工具源码或临时改其允许范围；新工具/阅读契约生效后 recover，再以新基线续作，
+同卡前序允许产物可导入，原执行回执仍保留。不能用 changed-contract resume 或手动跳过 scope。
+T105/T102 启动待工具与验收当前；不增加虚构启动计数、不解除机制迁移门控。
