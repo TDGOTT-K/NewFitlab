@@ -50,7 +50,9 @@
         "src/NEngine.Host/",
         "src/NEngine.Rules.Sample/",
         "docs/specs/attribute-compiler.md",
-        "docs/specs/attribute-runtime.md"
+        "docs/specs/attribute-runtime.md",
+        "docs/specs/phase-timers.md",
+        "docs/specs/session-replay.md"
       ],
       "oracle_read": [],
       "write": [
@@ -62,7 +64,10 @@
         "src/NEngine.Kernel/Runtime/Simulation.cs",
         "src/NEngine.Host/FoundationDemo.cs",
         "src/NEngine.Dogma/DogmaProgramCompiler.cs",
-        "src/NEngine.Kernel/Attributes/AttributeTableWriter.cs"
+        "src/NEngine.Kernel/Attributes/AttributeTableWriter.cs",
+        "src/NEngine.Admission/PhasePlanCompiler.cs",
+        "src/NEngine.Host/SessionRecording.cs",
+        "src/NEngine.Kernel/Runtime/DomainEvents.cs"
       ],
       "read_budget_bytes": 300000,
       "session_timeout_seconds": 14400,
@@ -97,7 +102,9 @@
         "tools/oracle_manifest.py",
         "tests/NEngine.Kernel.Tests/Attributes/OracleCases.cs",
         "tests/NEngine.Testing/ExactDifference.cs",
-        "tests/NEngine.Testing/DifferentialRun.cs"
+        "tests/NEngine.Testing/DifferentialRun.cs",
+        "docs/contracts/phase-contract.json",
+        "docs/specs/boundary.md"
       ],
       "read_budget_bytes": 300000,
       "session_timeout_seconds": 14400,
@@ -179,7 +186,7 @@
     },
     {
       "id": "T102",
-      "title": "冻结边界顺序与共享交互契约",
+      "title": "冻结同刻冲突夹具与阶段契约核验",
       "kind": "execution",
       "depends": [
         "T040"
@@ -190,7 +197,13 @@
         "ARCHITECTURE.md",
         "docs/COORDINATION.md",
         "docs/ACCEPTANCE.md",
-        "src/NEngine.Kernel/Runtime/"
+        "src/NEngine.Kernel/Runtime/",
+        "src/NEngine.Admission/PhasePlanCompiler.cs",
+        "docs/specs/phase-timers.md",
+        "docs/specs/boundary.md",
+        "docs/contracts/phase-contract.json",
+        "docs/specs/differential-framework.md",
+        "tests/NEngine.Testing/"
       ],
       "oracle_read": [
         "oracle/raw/src/src/NEngine.Core/Simulation.cs",
@@ -200,11 +213,13 @@
         "docs/specs/boundary.md",
         "docs/contracts/phase-contract.json",
         "tests/fixtures/boundary/",
-        "docs/requests/T102/"
+        "docs/requests/T102/",
+        "tests/NEngine.Integration.Tests/Boundary/"
       ],
       "outputs": [
         "docs/specs/boundary.md",
-        "docs/contracts/phase-contract.json"
+        "docs/contracts/phase-contract.json",
+        "tests/fixtures/boundary/manifest.json"
       ],
       "read_budget_bytes": 300000,
       "session_timeout_seconds": 14400,
@@ -743,7 +758,8 @@
         "oracle/raw/ORACLE.json",
         "oracle/raw/export.tar",
         "oracle/raw/bin/",
-        "oracle/raw/src/"
+        "oracle/raw/src/",
+        "docs/contracts/"
       ],
       "command": [
         "pwsh",
@@ -755,7 +771,7 @@
         "{out}"
       ],
       "timeout_seconds": 180,
-      "min_tests": 103,
+      "min_tests": 128,
       "min_projects": 3
     },
     "tooling": {

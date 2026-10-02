@@ -6,6 +6,8 @@
 公共桥梁接法：静态属性见 `docs/specs/attribute-compiler.md`，运行属性/快照见
 `docs/specs/attribute-runtime.md`，共享差分见 `docs/specs/differential-framework.md`。
 T103/T106 已按这些现成基础缩小范围，执行者不需要重写公共实现。
+阶段/计时器见 `docs/specs/phase-timers.md`，事件录制与内部重放见 `docs/specs/session-replay.md`；
+T102 使用已有冻结主干锚点，只补真实同刻场景核验，不重做调度框架。
 
 ## 陌生会话汇报（不需要历史聊天）
 

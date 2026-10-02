@@ -23,10 +23,13 @@
         "src/NEngine.Host/",
         "tests/NEngine.Integration.Tests/",
         "src/NEngine.Dogma/",
-        "src/NEngine.Kernel/Attributes/AttributeState.Snapshot.cs"
+        "src/NEngine.Kernel/Attributes/AttributeState.Snapshot.cs",
+        "src/NEngine.Host/SessionRecording.cs",
+        "src/NEngine.Kernel/Runtime/DomainEvents.cs",
+        "src/NEngine.Admission/PhasePlanCompiler.cs"
       ],
       "open": [
-        "EVE 阶段顺序、真实静态图覆盖、守卫条件环与产品 Host 尚未验收"
+        "EVE 同刻领域差分、真实静态图覆盖、守卫条件环与产品控制/脚本/持久录制尚未验收"
       ]
     },
     {
@@ -37,7 +40,9 @@
         "tools/oracle_manifest.py",
         "tests/NEngine.Kernel.Tests/Attributes/",
         "tests/NEngine.Testing/",
-        "tests/NEngine.Integration.Tests/Diff/"
+        "tests/NEngine.Integration.Tests/Diff/",
+        "docs/contracts/phase-contract.json",
+        "docs/specs/boundary.md"
       ],
       "open": [
         "原版 Windows oracle 的静态/连续属性边界已验证；完整战斗投影、数学补丁和跨机器待后续"
@@ -67,12 +72,16 @@
     "100 舰 B1/B2 性能与 Linux/跨机器结果",
     "完整 DetMath 与补丁 oracle",
     "真实静态图完整覆盖、运行守卫条件环及故障隐藏后续循环/超深的完整惰性语义",
-    "外部检查点格式、回放、派生剧本和控制视野",
+    "外部检查点/回放文件、完整脚本与控制回放、派生剧本和控制视野",
     "实际多执行会话启动、权限与自动集成端到端行为"
   ],
   "foundation_bridges": {
     "attribute_compiler": "静态 DAG 根闭包、公式、界限、槽映射、有序根成功缓存；T103 剩真实适配与覆盖",
     "attribute_checkpoint": "注册属性表自动结算/销毁/快照/哈希，保存守卫/动态池/句柄代次/待重算",
-    "exact_differential": "必需字段 schema、逐位和事件序列比较、有界边界运行器；T106 剩领域适配与夹具"
+    "exact_differential": "必需字段 schema、逐位和事件序列比较、有界边界运行器；T106 剩领域适配与夹具",
+    "phase_timer": "具名依赖编排、逐事件/阶段末屏障、命令发出次序、可取消索引堆和快照句柄",
+    "event_recording": "有界输出缓冲、规范滚动事件摘要、序号/cause；读取不改模拟哈希",
+    "session_replay": "原子未来输入、revision、录制前缀、检查点分叉及同定义重放；非外部文件契约",
+    "boundary_source": "30 个冻结源码锚点及校验；T102 剩六类真实同刻冲突与嵌套语义"
   }
 }
