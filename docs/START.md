@@ -5,8 +5,8 @@
 用户准备正式开工时，可把 `docs/COORDINATOR-PROMPT.md` 的全文作为新主控首条消息；
 该提示词包含首批施工授权，尚未打算开工时只指定接任角色即可。
 
-当前范围是新主控组织的首批基础施工，先验证一张真实任务连接。
-首批基础已全部集成且真实执行链路通过；用户要求继续，当前进入有界静态贯通。
+当前范围是新主控组织的有界静态贯通；首批基础已全部集成且真实执行链路通过。
+用户要求总控继续，以可验收小卡推进，不把首批完成或 ready 暂时为空当成施工终点。
 下一卡与边界见 docs/requests/T900/static-workflow-scope.md 和 T112。
 运行框架与协作工具存在，但 EVE 产品功能尚未迁移验收；纵切契约门控保持关闭。
 历史产品与用户决定仍可从 `doc/ClaudeCode-上下文交接.md` 定向溯源。
@@ -46,7 +46,8 @@ SDK 可用 `NENGINE_DOTNET_ROOT` 指向固定 10.0.401；无本地 SDK 时复用
 
 ## 开启后续施工
 
-用户已明确授权新主控开启首批基础施工，决策见 `docs/requests/T900/first-wave-authorization.md`。
+用户已明确授权首批施工并在完成后要求继续；初始决策见 first-wave-authorization 请求，
+当前静态范围见 `docs/requests/T900/static-workflow-scope.md`。
 `docs/plan/tasks.json` 的 execution_enabled 与 LEDGER.mode 对应施工阶段；
 阶段切换后运行 handoff suite 刷新证据，不由客户逐项调度。
 之后主控按 COORDINATION 执行 ready → launch → poll/inbox → 检查/集成/验证 → accept 循环。
