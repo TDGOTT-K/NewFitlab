@@ -64,7 +64,7 @@
     }
   ],
   "evidence_policy": "实际状态由 board status 根据 suite、源码/产物指纹派生；台账单独不能证明通过。",
-  "execution_sessions_started": 19,
+  "execution_sessions_started": 20,
   "independent_model_review_performed": true,
   "independent_model_review_scope": ["T101_catalog_semantics", "three_worker_oracle_source_provenance",
     "T104_argument_reduction_semantics", "T109_inverse_trig_semantics", "T107_static_contract_semantics",
@@ -128,6 +128,9 @@
       "native_instance_task": "T114",
       "native_instance_scope": "docs/requests/T900/native-instance-admission.md",
       "native_instance_gate": "cleared_data_api_and_frozen_reading_windows_review",
+      "native_instance_run": ".git/workboard-runs/T114-1",
+      "native_instance_run_base": "571da4883bbf7392b69075c1f464bc45672074c8",
+      "native_instance_epoch": 1,
       "native_effect_expansion_task": "T115",
       "native_effect_expansion_scope": "docs/requests/T900/native-declarative-effects.md",
       "native_effect_expansion_gate": "native_declarative_instance_contract_review",
