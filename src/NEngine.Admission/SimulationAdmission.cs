@@ -4,9 +4,10 @@ namespace NEngine.Admission;
 
 public sealed record SimulationInput(
     int EntityCapacity, int InitialEntities, int PhaseCount, int MaxEvents, int BoundaryBudget,
-    IReadOnlyList<IModuleFactory> Modules, IReadOnlyList<EventSeed> Seeds);
+    IReadOnlyList<IModuleFactory> Modules, IReadOnlyList<EventSeed> Seeds,
+    IReadOnlyList<PhasePolicy>? Phases = null, int MaxBufferedEvents = 4096);
 
-public enum AdmissionError : byte { None, Capacity, ModuleIdentity, EventTime, EventTarget, EventValue }
+public enum AdmissionError : byte { None, Capacity, ModuleIdentity, EventTime, EventTarget, EventValue, PhasePolicy }
 
 public sealed record AdmissionResult(AdmittedSimulation? Value, AdmissionError Error, string Location)
 {
@@ -21,7 +22,7 @@ public static class SimulationAdmission
     {
         if (input.EntityCapacity <= 0 || input.InitialEntities < 0 || input.InitialEntities > input.EntityCapacity
             || input.PhaseCount <= 0 || input.MaxEvents < input.Seeds.Count || input.MaxEvents <= 0
-            || input.BoundaryBudget <= 0)
+            || input.BoundaryBudget <= 0 || input.MaxBufferedEvents <= 0)
             return new(null, AdmissionError.Capacity, "limits");
         var modules = new IModuleFactory[input.Modules.Count];
         for (var i = 0; i < modules.Length; i++) modules[i] = input.Modules[i];
@@ -29,6 +30,17 @@ public static class SimulationAdmission
         for (var i = 0; i < modules.Length; i++)
             if (modules[i].Id.Value != i) return new(null, AdmissionError.ModuleIdentity, $"modules[{i}]");
         var seeds = new EventSeed[input.Seeds.Count];
+        var phases = new PhasePolicy[input.PhaseCount];
+        if (input.Phases is not null)
+        {
+            if (input.Phases.Count != phases.Length) return new(null, AdmissionError.PhasePolicy, "phases");
+            for (var i = 0; i < phases.Length; i++)
+            {
+                phases[i] = input.Phases[i];
+                if (!Enum.IsDefined(phases[i].Commit) || !Enum.IsDefined(phases[i].Commands))
+                    return new(null, AdmissionError.PhasePolicy, $"phases[{i}]");
+            }
+        }
         for (var i = 0; i < seeds.Length; i++)
         {
             var seed = input.Seeds[i];
@@ -43,6 +55,7 @@ public static class SimulationAdmission
             seeds[i] = seed;
         }
         return new(new AdmittedSimulation(input.EntityCapacity, input.InitialEntities, input.PhaseCount,
-            input.MaxEvents, input.BoundaryBudget, modules, seeds), AdmissionError.None, "");
+            input.MaxEvents, input.BoundaryBudget, modules, seeds, phases, input.MaxBufferedEvents),
+            AdmissionError.None, "");
     }
 }

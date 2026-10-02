@@ -8,6 +8,10 @@ public readonly record struct EntityId(int Index, int Generation)
 }
 public readonly record struct ModuleId(int Value);
 public readonly record struct PhaseId(int Value);
+public readonly record struct TimerHandle(int Slot, long Generation);
+public enum PhaseCommit : byte { AfterPhase, AfterEvent }
+public enum CommandOrder : byte { SourceThenProducer, Emission }
+public readonly record struct PhasePolicy(PhaseCommit Commit, CommandOrder Commands);
 
 public enum KernelFault : byte
 {
@@ -16,6 +20,7 @@ public enum KernelFault : byte
     BoundaryBudget,
     SnapshotMismatch,
     Registration,
+    EventCausality,
 }
 
 /// <summary>A broken compiled contract or exhausted deterministic resource budget; never swallowed.</summary>
@@ -53,7 +58,7 @@ public interface ISimulationModule
 public sealed class AdmittedSimulation
 {
     internal AdmittedSimulation(int entities, int initialEntities, int phaseCount, int maxEvents, int boundaryBudget,
-        IModuleFactory[] modules, EventSeed[] seeds)
+        IModuleFactory[] modules, EventSeed[] seeds, PhasePolicy[]? phases = null, int maxBufferedEvents = 4096)
     {
         EntityCapacity = entities;
         InitialEntities = initialEntities;
@@ -62,6 +67,8 @@ public sealed class AdmittedSimulation
         BoundaryBudget = boundaryBudget;
         Modules = modules;
         Seeds = seeds;
+        Phases = phases ?? new PhasePolicy[phaseCount];
+        MaxBufferedEvents = maxBufferedEvents;
     }
 
     public int EntityCapacity { get; }
@@ -69,6 +76,8 @@ public sealed class AdmittedSimulation
     public int PhaseCount { get; }
     public int MaxEvents { get; }
     public int BoundaryBudget { get; }
+    public int MaxBufferedEvents { get; }
     internal IModuleFactory[] Modules { get; }
     internal EventSeed[] Seeds { get; }
+    internal PhasePolicy[] Phases { get; }
 }

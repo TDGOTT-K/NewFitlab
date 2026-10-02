@@ -11,6 +11,7 @@ public sealed class Simulation
     private readonly ISimulationModule[] modules;
     private readonly ModuleContext[] contexts;
     private readonly EventQueue queue;
+    private readonly EventJournal journal;
     private readonly List<DeferredCommand> commands = [];
     private readonly List<DeferredCommand> applying = [];
     private readonly bool[] dirty;
@@ -29,6 +30,7 @@ public sealed class Simulation
         contexts = new ModuleContext[modules.Length];
         dirty = new bool[modules.Length];
         queue = new EventQueue(definition.MaxEvents);
+        journal = new EventJournal(definition.MaxBufferedEvents);
         for (var i = 0; i < modules.Length; i++)
         {
             modules[i] = definition.Modules[i].Create();
@@ -54,14 +56,37 @@ public sealed class Simulation
     public IAttributeView ReadAttributes(ModuleId owner, int table) =>
         contexts[owner.Value].ReadAttributes(owner, table);
 
-    internal void Schedule(EventSeed seed)
+    internal TimerHandle Schedule(EventSeed seed)
     {
         if (seed.TimeUs < TimeUs || (seed.TimeUs == TimeUs &&
             ((atBoundary && started) || seed.Phase.Value < Phase.Value)))
             throw new KernelFaultException(KernelFault.TimeOrder);
         if (!atBoundary && seed.TimeUs == TimeUs && seed.Phase == Phase && phaseHasEvent
             && seed.OrderKey < lastOrderKey) throw new KernelFaultException(KernelFault.TimeOrder);
-        queue.Push(seed);
+        return queue.Push(seed);
+    }
+
+    internal bool CancelTimer(TimerHandle handle) => queue.Cancel(handle);
+    internal bool IsTimerPending(TimerHandle handle) => queue.IsPending(handle);
+
+    public bool Enqueue(AdmittedEventBatch batch)
+    {
+        RequireBoundary();
+        if (!ReferenceEquals(batch.Definition, Definition) || batch.SubmittedAtUs != TimeUs)
+            throw new KernelFaultException(KernelFault.SnapshotMismatch);
+        if (batch.Count > queue.Available || batch.Count > long.MaxValue - queue.NextSequence)
+            return false;
+        for (var i = 0; i < batch.Count; i++) queue.Push(batch.Events[i]);
+        return true;
+    }
+
+    internal long Emit(ModuleId module, int code, EntityId source, EntityId target, long cause, double value) =>
+        journal.Emit(TimeUs, Phase, module, code, source, target, cause, value);
+
+    public DomainEvent[] DrainEvents()
+    {
+        RequireBoundary();
+        return journal.Drain();
     }
 
     internal void Send(ModuleId receiver, ModuleId producer, EntityId source, EntityId target,
@@ -106,6 +131,7 @@ public sealed class Simulation
                         modules[module].Handle(item, contexts[module]);
                         dirty[module] = true;
                         ProcessedEvents++;
+                        if (Definition.Phases[phase].Commit == PhaseCommit.AfterEvent) Settle();
                     }
                     Settle();
                 } while (queue.Count > 0 && queue.Peek().Data.TimeUs == TimeUs && queue.Peek().Data.Phase == Phase);
@@ -125,7 +151,8 @@ public sealed class Simulation
             applying.Clear();
             applying.AddRange(commands);
             commands.Clear();
-            applying.Sort(CompareCommands);
+            if (Definition.Phases[Phase.Value].Commands == CommandOrder.SourceThenProducer)
+                applying.Sort(CompareCommands);
             for (var i = 0; i < applying.Count; i++)
             {
                 Spend();
@@ -177,7 +204,8 @@ public sealed class Simulation
             tables[m] = new object[contexts[m].Tables.Count];
             for (var t = 0; t < tables[m].Length; t++) tables[m][t] = contexts[m].Tables[t].Capture();
         }
-        return new(Definition, TimeUs, started, nextCommand, queue.Capture(), Entities.Capture(), tables);
+        return new(Definition, TimeUs, started, nextCommand, queue.Capture(), Entities.Capture(),
+            tables, journal.Capture());
     }
 
     public void Restore(WorldSnapshot snapshot)
@@ -188,6 +216,7 @@ public sealed class Simulation
             for (var t = 0; t < contexts[m].Tables.Count; t++) contexts[m].Tables[t].Restore(snapshot.Tables[m][t]);
         queue.Restore(snapshot.Queue);
         Entities.Restore(snapshot.Entities);
+        journal.Restore(snapshot.Journal);
         TimeUs = snapshot.TimeUs;
         started = snapshot.Started;
         nextCommand = snapshot.NextCommand;
@@ -202,10 +231,17 @@ public sealed class Simulation
     {
         RequireBoundary();
         using var writer = new StateWriter();
-        writer.Int32(1); // Canonical runtime state format, not an external checkpoint schema.
+        writer.Int32(2); // Canonical runtime state format, not an external checkpoint schema.
+        writer.Int32(Definition.PhaseCount);
+        for (var p = 0; p < Definition.PhaseCount; p++)
+        {
+            writer.Int32((int)Definition.Phases[p].Commit);
+            writer.Int32((int)Definition.Phases[p].Commands);
+        }
         writer.Int64(TimeUs);
         writer.Int32(started ? 1 : 0);
         writer.Int64(nextCommand);
+        journal.WriteState(writer);
         Entities.WriteState(writer);
         queue.WriteState(writer);
         writer.Int32(contexts.Length);

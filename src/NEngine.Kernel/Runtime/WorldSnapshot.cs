@@ -4,7 +4,7 @@ namespace NEngine.Kernel.Runtime;
 public sealed class WorldSnapshot
 {
     internal WorldSnapshot(AdmittedSimulation definition, long timeUs, bool started, long nextCommand,
-        QueueSnapshot queue, EntitySnapshot entities, object[][] tables)
+        QueueSnapshot queue, EntitySnapshot entities, object[][] tables, JournalSnapshot journal)
     {
         Definition = definition;
         TimeUs = timeUs;
@@ -13,6 +13,7 @@ public sealed class WorldSnapshot
         Queue = queue;
         Entities = entities;
         Tables = tables;
+        Journal = journal;
     }
 
     public long TimeUs { get; }
@@ -22,4 +23,5 @@ public sealed class WorldSnapshot
     internal QueueSnapshot Queue { get; }
     internal EntitySnapshot Entities { get; }
     internal object[][] Tables { get; }
+    internal JournalSnapshot Journal { get; }
 }

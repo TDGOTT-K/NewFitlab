@@ -46,6 +46,11 @@ public sealed class ModuleContext
         (IAttributeView)simulation.Context(owner).views[table];
 
     public void Schedule(EventSeed seed) => simulation.Schedule(seed);
+    public TimerHandle ScheduleTimer(EventSeed seed) => simulation.Schedule(seed);
+    public bool CancelTimer(TimerHandle handle) => simulation.CancelTimer(handle);
+    public bool IsTimerPending(TimerHandle handle) => simulation.IsTimerPending(handle);
+    public long Emit(int code, EntityId source, EntityId target, double value, long causeSequence = -1) =>
+        simulation.Emit(Id, code, source, target, causeSequence, value);
     public bool IsAlive(EntityId entity) => simulation.Entities.IsAlive(entity);
     public EntityId CreateEntity() => simulation.Entities.Create();
     public void DestroyEntity(EntityId entity) => simulation.DestroyEntity(entity);
