@@ -1,0 +1,50 @@
+{
+  "source_commit": "d45e7547f6daba2a9d94707ac30d85b2e60b59c8",
+  "status": "unexecuted_candidates_not_phase_contract",
+  "source_sha256": {
+    "oracle/raw/src/src/NEngine.Core/Simulation.cs": "6f4f6ca2f36c0033c813caa6091ff5883af257a78d2288b9e4458e78ae6cb930",
+    "oracle/raw/src/src/NEngine.Core/Effects.cs": "103db406c2cd64214c75dd23c7b060dbb22aaa99e068311a360a03d741826fbc"
+  },
+  "anchors": [
+    {
+      "id": "renewal-source-ability-order",
+      "source": "oracle/raw/src/src/NEngine.Core/Simulation.cs",
+      "line": 510,
+      "anchor": "foreach (var ship in World.Ships.Where(s => DroneSystem.InSpace(s)).OrderBy(s => s.Id, StringComparer.Ordinal))",
+      "meaning": "scramble续费组优先，然后各组按来源Id及能力Id排序；不能换成实体索引排序。",
+      "evidence_kind": "source_condition_not_dynamic_trace"
+    },
+    {
+      "id": "renewal-release-before-new-effects",
+      "source": "oracle/raw/src/src/NEngine.Core/Simulation.cs",
+      "line": 703,
+      "anchor": "EndPendingRenewalEffects(selected);",
+      "meaning": "机制取样和付款完成后结束旧效果，再应用新请求并协调。",
+      "evidence_kind": "source_condition_not_dynamic_trace"
+    },
+    {
+      "id": "renewal-delays-ordinary-lock-reconcile",
+      "source": "oracle/raw/src/src/NEngine.Core/Simulation.cs",
+      "line": 790,
+      "anchor": "if(pendingRenewalEffects is not null)return;",
+      "meaning": "私有续费视图存在时不执行末段锁丢失及进度刷新。",
+      "evidence_kind": "source_condition_not_dynamic_trace"
+    },
+    {
+      "id": "reconcile-fault-priority",
+      "source": "oracle/raw/src/src/NEngine.Core/Effects.cs",
+      "line": 289,
+      "anchor": ": world.TimeUs >= e.ExpiresAtUs && pendingRenewals?.Contains(e.Id)!=true ? \"EXPIRED\"",
+      "meaning": "来源不可用/烧毁、目标不可用优先于到期；保护集合只影响到期条件。",
+      "evidence_kind": "source_condition_not_dynamic_trace"
+    },
+    {
+      "id": "advance-arrival-before-clock-update",
+      "source": "oracle/raw/src/src/NEngine.Core/Simulation.cs",
+      "line": 1156,
+      "anchor": "{ missile.Position = position; missile.ReadyToImpact = true; }",
+      "meaning": "Advance先更新弹体位置和到达标志，最后更新时间及revision；Boundary再决定实际命中。",
+      "evidence_kind": "source_condition_not_dynamic_trace"
+    }
+  ]
+}
