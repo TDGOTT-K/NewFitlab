@@ -1,5 +1,21 @@
 # T109 原版 oracle 构建环境
 
+## 当前固定验证
+
+主控决定 69 批准三个 Netlib 参考补读，刷新原生 NuGet 缓存，
+并要求命令进程 `UseSharedCompilation=false`。
+实际 service_index/vuln_index/base/update 时间为 2026-10-02 08:00:28 UTC，
+由正常 NuGet 生成；执行者未手写缓存或改时间。
+
+最终源码验证：
+
+- `evidence/build-c314591b1945/result.json`：9.588 秒，零警告零错误，三个检查均 true。
+- `evidence/dotnet-ec4686100e8d/result.json`：18.677 秒，135/135 实际执行，零失败零跳过，
+  `asserted_tests/all_passed/no_skips/test_projects` 均 true。
+
+保持固定 SDK、锁文件、原源、TLS、审计与警告门槛。
+当前没有已知执行阻塞；历史失败回执保留原位，不删除或当作 current。
+
 ## 当前原版产物
 
 原版 oracle 已通过 `./ne.ps1 oracle` 校验：冻结提交
@@ -32,8 +48,8 @@
 
 ## 影响
 
-原版产物已经齐备；完整 dotnet 仍被下述原源审计故障阻塞。
-仅 T109 数学测试不依赖原版 oracle，可用独立数值探针诊断。
+原版产物已经齐备，当前完整 build/dotnet 已通过。
+仅 T109 数学测试不依赖原版 oracle，可用独立数值探针定位数值问题。
 
 ## 固定 build 的依赖审计阻塞
 
@@ -43,7 +59,7 @@
 无法从原 `https://api.nuget.org/v3/index.json` 获取漏洞数据。
 9.275 秒结束，未超时、输入未变，零警告、14 个错误，尚未进入编译。
 执行者未更换源/锁、关闭 TLS/审计、改警告级别或手写 HTTP 缓存。
-原生共享审计缓存处理由主控决定；处理前不重复同一失败还原。
+该失败发生于主控原生共享审计缓存刷新之前；没有重复同一失败还原。
 
 完整 `python scripts/board.py verify dotnet` 的首次失败回执为
 `evidence/dotnet-da78979adea3/result.json` 与同目录 `output.log`。

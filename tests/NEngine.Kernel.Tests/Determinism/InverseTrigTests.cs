@@ -42,6 +42,11 @@ public sealed class InverseTrigTests
         EqualBits(HalfPi | Sign, DetMath.Atan(double.NegativeInfinity));
         EqualBits(QuarterPi, DetMath.Atan(1.0));
         EqualBits(QuarterPi | Sign, DetMath.Atan(-1.0));
+        // Independent fdlibm s_atan.c high-word constants at exact reduction centers.
+        EqualBits(0x3fddac670561bb4fUL, DetMath.Atan(0.5));
+        EqualBits(0x3fddac670561bb4fUL | Sign, DetMath.Atan(-0.5));
+        EqualBits(0x3fef730bd281f69bUL, DetMath.Atan(1.5));
+        EqualBits(0x3fef730bd281f69bUL | Sign, DetMath.Atan(-1.5));
     }
 
     [Fact]
@@ -87,6 +92,9 @@ public sealed class InverseTrigTests
             EqualBits(quiet, DetMath.Atan2(1.0, x));
             EqualBits(quiet, DetMath.Atan2(x, double.PositiveInfinity));
             EqualBits(quiet, DetMath.Atan2(double.NegativeInfinity, x));
+            EqualBits(quiet, DetMath.Atan2(0.0, x));
+            EqualBits(quiet, DetMath.Atan2(x, FromBits(Sign)));
+            EqualBits(quiet, DetMath.Atan2(x, x));
         }
     }
 
