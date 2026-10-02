@@ -9,7 +9,8 @@ from pathlib import Path
 from .model import git, packet, read_json, write_json
 
 
-def resumed_checkout(root, board, task_id):
+def resumed_checkout(root, board, task, plan):
+    task_id = task["id"]
     prior = board.claims().get(task_id)
     if not prior or prior["state"] != "released":
         raise ValueError("resume requires coordinator recovery of a stopped worker")
@@ -18,11 +19,28 @@ def resumed_checkout(root, board, task_id):
     run = board.path.parent / "workboard-runs" / previous
     if not (run / "exit.json").is_file():
         raise ValueError("resume requires the previous worker exit receipt")
+    request = read_json(run / "request.json")
+    if any(request[key] != details[key] for key in ("task", "claim", "base", "branch", "worktree")):
+        raise ValueError("resume request differs from the recorded claim")
+    result = read_json(run / "exit.json")
+    if result.get("base") != details["base"] or result.get("worktree") != details["worktree"]:
+        raise ValueError("resume exit receipt belongs to another checkout")
     worktree = Path(details["worktree"]).resolve()
     checkout_epoch = details.get("checkout_epoch", details["claim"]["epoch"])
     expected = (Path(root) / ".worktrees" / (task_id + "-" + str(checkout_epoch))).resolve()
     if worktree != expected or details["task"] != task_id:
         raise ValueError("resume checkout does not match the recorded task")
+    registered = git(root, "worktree", "list", "--porcelain", "-z").split("\0")
+    if not any(p.startswith("worktree ") and Path(p[9:]).resolve() == worktree for p in registered):
+        raise ValueError("resume checkout is not a registered worktree")
+    frozen = request.get("task_spec")
+    suites = request.get("suite_specs")
+    if frozen is None:
+        old_plan = read_json(worktree / "docs/plan/tasks.json")
+        frozen = next(t for t in old_plan["tasks"] if t["id"] == task_id)
+        suites = {s: old_plan["suites"][s] for s in frozen["suites"]}
+    if frozen != task or suites != {s: plan["suites"][s] for s in task["suites"]}:
+        raise ValueError("resume task or suite contract changed; coordinator must reconcile it")
     if git(worktree, "branch", "--show-current") != details["branch"]:
         raise ValueError("resume branch differs from the recorded worker branch")
     common = Path(git(worktree, "rev-parse", "--git-common-dir"))
@@ -43,7 +61,7 @@ def launch(root, plan, tasks, board, task_id, executable="codex", resume=False):
         raise ValueError("commit or resolve main checkout changes before dispatch")
     task = tasks[task_id]
     packet(root, task)
-    previous = resumed_checkout(root, board, task_id) if resume else None
+    previous = resumed_checkout(root, board, task, plan) if resume else None
     owner = "worker-" + task_id
     token = board.claim(plan, tasks, task_id, owner, seconds=86400)
     attempt = task_id + "-" + str(token["epoch"])
@@ -73,6 +91,7 @@ def launch(root, plan, tasks, board, task_id, executable="codex", resume=False):
                "--json",
                "-o", str(run_dir / "last-message.txt"), "-"]
     request = {"task": task_id, "claim": token, "base": base, "branch": branch,
+               "task_spec": task, "suite_specs": {s: plan["suites"][s] for s in task["suites"]},
                "worktree": str(worktree), "command": command, "prompt": str(prompt_path),
                "shared_write_dir": shared_write_dir,
                "checkout_epoch": previous.get("checkout_epoch", previous["claim"]["epoch"])

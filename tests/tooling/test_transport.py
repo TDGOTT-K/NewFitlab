@@ -81,7 +81,16 @@ class TransportTests(BoardCase):
             with self.assertRaises(ValueError):
                 launch(self.root, self.plan, self.tasks, self.board, "T1", resume=True)
             self.assertEqual(epoch, self.board.claims()["T1"]["epoch"])
-            write_json(old_run / "exit.json", {"exit_code": 1, "timed_out": False})
+            exit_receipt = {"exit_code": 1, "timed_out": False, "worktree": first["worktree"], "base": first["base"]}
+            write_json(old_run / "exit.json", {**exit_receipt, "base": "wrong checkout"})
+            with self.assertRaises(ValueError):
+                launch(self.root, self.plan, self.tasks, self.board, "T1", resume=True)
+            self.assertEqual(epoch, self.board.claims()["T1"]["epoch"])
+            write_json(old_run / "exit.json", exit_receipt)
+            self.tasks["T1"]["title"] = "changed task contract"
+            with self.assertRaises(ValueError):
+                launch(self.root, self.plan, self.tasks, self.board, "T1", resume=True)
+            self.tasks["T1"]["title"] = "one"
             resumed = launch(self.root, self.plan, self.tasks, self.board, "T1", resume=True)
             self.assertGreater(resumed["claim"]["epoch"], epoch)
             self.assertEqual(first["worktree"], resumed["worktree"])
@@ -93,7 +102,7 @@ class TransportTests(BoardCase):
             self.assertEqual("preserved worker draft", draft.read_text(encoding="utf-8"))
             self.assertEqual(resumed, read_json(Path(resumed["prompt"]).parent / "request.json"))
             resumed_run = Path(resumed["prompt"]).parent
-            write_json(resumed_run / "exit.json", {"exit_code": 1, "timed_out": False})
+            write_json(resumed_run / "exit.json", exit_receipt)
             self.board.recover("T1", "coordinator", "second fixture wrapper was never started")
             again = launch(self.root, self.plan, self.tasks, self.board, "T1", resume=True)
             self.assertEqual(first["worktree"], again["worktree"])
