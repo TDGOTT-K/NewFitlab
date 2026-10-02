@@ -36,7 +36,9 @@ IController、Observation、Decision、Intent、Vec3 的声明和默认值，累
 `NativeMotionGraph.cs` 的 NativeMotionBinding 声明和 Query 输入根/绑定条件，最多 4500 字节；
 `Dogma/DogmaGraph.cs` 的 DogmaGraph/DogmaItem/DogmaModifier 输入及常量声明，最多 2500 字节。
 批准 `VortonReceiver.cs` 的准入条件，784 字节，限定处置见 `warp-input-metadata.md`。
-新增最多 31061 字节，原包 267505 字节，总计最多 298566/300000 字节。
+批准 `FighterMissileReceiver.cs` 第 8 行及第 14～22 行，672 UTF-8 字节，
+限定处置与冻结身份见 `warp-receiver-admission.md`；不追加完整文件或 ValidateSource。
+新增最多 31733 字节，原包 267505 字节，总计最多 299238/300000 字节。
 不通读 Model.cs，不实现 Rules.Eve。真实 oracle 记录与新引擎等价验收必须明确区分；
 本补读决定不解除纵切契约门控或 runtime_registration_enabled。
 
