@@ -1,0 +1,302 @@
+{
+  "schema": 1,
+  "task": "T107",
+  "kind": "static_migration_investigation",
+  "product_acceptance": "not_accepted",
+  "public_api_changes": [],
+  "source_commit": "d45e7547f6daba2a9d94707ac30d85b2e60b59c8",
+  "spec": "docs/specs/static-migration.md",
+  "boundary_names_are": "responsibility_labels_not_published_apis",
+  "sources": [
+    {
+      "id": "DG", "path": "oracle/raw/src/src/NEngine.Core/Dogma/DogmaGraph.cs",
+      "sha256": "4e46675756f66e809feb691443eacdb69d9492d9fa32fc6154fa0c142bed07c9",
+      "git_blob": "91b3f771a73f2326dc5f4e06d73203ee8627570f", "matches_frozen_blob": true,
+      "status": "source_observed",
+      "members": ["DogmaGraph", "DogmaEvaluator", "DogmaFormulaMath", "DogmaScope"]
+    },
+    {
+      "id": "WIRE", "path": "oracle/raw/src/src/NEngine.Core/Serialization.cs",
+      "sha256": "7fd533c746bdfec9107e02a88d4023350846a3edb934da6e442e741e5dfcf6da",
+      "git_blob": "83a5e9730cd75303f6f94150ad605e6ae46bb6be", "matches_frozen_blob": true,
+      "status": "source_observed", "members": ["Wire.Parse", "Wire.Encode", "Wire.Write", "Wire.Hash"]
+    },
+    {
+      "id": "REQ", "path": "docs/plan/requirements.json", "status": "product_baseline_observed",
+      "members": ["R01", "R02", "R03", "R04", "R05", "R06", "R07", "R08", "R09", "R14", "R15"]
+    },
+    {
+      "id": "ARCH", "path": "ARCHITECTURE.md", "status": "architecture_baseline_observed",
+      "members": ["3_layers", "4_admission", "7_attributes", "9_acceptance"]
+    },
+    {
+      "id": "EDITOR", "path": "oracle/raw/src/src/NEngine.Core/Fitting/FittingEditor.cs",
+      "status": "read_approval_pending"
+    },
+    {
+      "id": "COMPILER", "path": "oracle/raw/src/src/NEngine.Core/Fitting/FittingCompiler.cs",
+      "status": "read_approval_pending"
+    },
+    {
+      "id": "STORE", "path": "oracle/raw/src/src/NEngine.Core/Persistence/FittingStore.cs",
+      "status": "read_approval_pending"
+    },
+    {
+      "id": "FITTING", "path": "oracle/raw/src/src/NEngine.Core/Dogma/EveFitting.cs",
+      "status": "read_approval_pending"
+    },
+    {
+      "id": "SNAPSHOT", "path": "oracle/raw/src/src/NEngine.Core/Dogma/EveCompiledFit.cs",
+      "status": "read_approval_pending"
+    },
+    {
+      "id": "IMPLANTS", "path": "oracle/raw/src/src/NEngine.Core/Dogma/EveImplants.cs",
+      "status": "read_approval_pending"
+    },
+    {
+      "id": "MUTATIONS", "path": "oracle/raw/src/src/NEngine.Core/Dogma/EveMutations.cs",
+      "status": "read_approval_pending"
+    },
+    {
+      "id": "VALIDITY", "path": "oracle/raw/src/src/NEngine.Core/Dogma/EveFitValidity.cs",
+      "status": "read_approval_pending"
+    },
+    {
+      "id": "METRICS", "path": "oracle/raw/src/src/NEngine.Core/Dogma/EveMetricReadouts.cs",
+      "status": "read_approval_pending"
+    }
+  ],
+  "boundaries": [
+    {
+      "id": "static_input", "owner": "Admission_and_Rules.Eve", "status": "proposed",
+      "input": ["fit_instances", "character_sources", "rule_data", "engine_and_ruleset_identity"],
+      "output": ["owned_admitted_input", "instance_id_mapping", "source_and_unit_mapping"],
+      "sources": ["DG", "REQ", "ARCH"], "dependencies": ["T103"]
+    },
+    {
+      "id": "instance_overrides", "owner": "Rules.Eve", "status": "proposed",
+      "input": ["admitted_instance", "mutation_values", "mutation_provenance"],
+      "output": ["instance_local_graph_values"], "sources": ["MUTATIONS", "REQ"],
+      "dependencies": ["T103", "T106"]
+    },
+    {
+      "id": "character_sources", "owner": "Rules.Eve", "status": "proposed",
+      "input": ["skills", "implants", "boosters", "owner_identity"],
+      "output": ["admitted_sources_and_scopes"], "sources": ["DG", "IMPLANTS", "FITTING", "REQ"],
+      "dependencies": ["T103", "T106"]
+    },
+    {
+      "id": "static_evaluation", "owner": "Dogma_and_Rules.Eve", "status": "proposed",
+      "input": ["admitted_graph", "ordered_requested_roots", "snapshot_identity"],
+      "output": ["raw_values", "raw_traces", "root_completion", "first_fault"],
+      "sources": ["DG", "SNAPSHOT", "ARCH"], "dependencies": ["T103", "T106"]
+    },
+    {
+      "id": "metric_explanation", "owner": "Rules.Eve", "status": "proposed",
+      "input": ["raw_values", "raw_traces", "unit_bindings", "snapshot_identity"],
+      "output": ["metric_values", "formula_ast", "units", "source_steps", "completion"],
+      "sources": ["DG", "METRICS", "REQ"], "dependencies": ["T103", "T106"]
+    },
+    {
+      "id": "edit_transaction", "owner": "Host_fitting_service", "status": "proposed",
+      "input": ["base_revision", "candidate_draft", "edit_operations"],
+      "output": ["candidate_preview", "commit_or_conflict", "cancel_or_undo_result"],
+      "sources": ["EDITOR", "COMPILER", "STORE", "REQ"],
+      "dependencies": ["coordinator_transaction_task"]
+    },
+    {
+      "id": "installation_resources", "owner": "Rules.Eve", "status": "proposed",
+      "input": ["candidate_fit", "admitted_static_values"],
+      "output": ["installation_rejection", "resource_warnings", "before_after_delta"],
+      "sources": ["COMPILER", "FITTING", "VALIDITY", "REQ"], "dependencies": ["T103", "T106"]
+    },
+    {
+      "id": "versioned_queries", "owner": "Host", "status": "proposed",
+      "input": ["engine_rules_data_input_revision_identity", "ordered_roots", "explanation_request"],
+      "output": ["shared_result_projection", "completion", "job_progress", "performance_measurements"],
+      "sources": ["DG", "SNAPSHOT", "REQ", "ARCH"],
+      "dependencies": ["T106", "coordinator_static_host_task"]
+    },
+    {
+      "id": "file_persistence", "owner": "Host_file_adapter", "status": "proposed",
+      "input": ["document_version", "committed_fit", "expected_storage_revision", "original_document"],
+      "output": ["saved_document_or_conflict", "parse_or_migration_diagnostic"],
+      "sources": ["WIRE", "STORE", "REQ"],
+      "dependencies": ["D_COMPATIBILITY", "coordinator_persistence_task"]
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R01", "boundaries": ["static_input", "static_evaluation"], "scenarios": ["S01"],
+      "preserve": ["instance_identity", "ship_module_charge_skill_relationships", "Origin", "UnitId"],
+      "sources": ["DG", "FITTING", "COMPILER", "REQ"], "product_state": "not_accepted"
+    },
+    {
+      "id": "R02", "boundaries": ["instance_overrides"], "scenarios": ["S02"],
+      "preserve": ["same_type_distinct_instances", "instance_local_mutation", "mutation_provenance"],
+      "sources": ["MUTATIONS", "REQ"], "product_state": "not_accepted"
+    },
+    {
+      "id": "R03", "boundaries": ["character_sources"], "scenarios": ["S03"],
+      "preserve": ["implant_and_booster_sources", "slot_qualification", "scope"],
+      "sources": ["IMPLANTS", "FITTING", "REQ"], "product_state": "not_accepted"
+    },
+    {
+      "id": "R04", "boundaries": ["edit_transaction"], "scenarios": ["S04", "S08"],
+      "preserve": ["preview_commit_consistency", "cancel", "undo", "revision_conflict"],
+      "sources": ["EDITOR", "COMPILER", "STORE", "REQ"], "product_state": "not_accepted"
+    },
+    {
+      "id": "R05", "boundaries": ["installation_resources"], "scenarios": ["S05"],
+      "preserve": ["installation_count_hard_limit", "cpu_overage_editable_warning", "pg_overage_editable_warning"],
+      "sources": ["COMPILER", "FITTING", "VALIDITY", "REQ"], "product_state": "not_accepted"
+    },
+    {
+      "id": "R06", "boundaries": ["installation_resources"], "scenarios": ["S05"],
+      "preserve": ["cpu_pg_calibration_before_after_delta", "resource_provenance"],
+      "decision_dependencies": ["D_CALIBRATION"],
+      "sources": ["COMPILER", "FITTING", "REQ"], "product_state": "not_accepted"
+    },
+    {
+      "id": "R07", "boundaries": ["metric_explanation"], "scenarios": ["S01", "S06"],
+      "preserve": ["formula_ast", "raw_and_metric_units", "dependencies", "ordered_source_steps"],
+      "sources": ["DG", "METRICS", "REQ"], "product_state": "not_accepted"
+    },
+    {
+      "id": "R08", "boundaries": ["versioned_queries"], "scenarios": ["S07"],
+      "preserve": ["cache_identity", "compile_evaluate_trace_serialize_measurements", "fixed_sample_and_machine"],
+      "unconfirmed": ["static_latency_threshold"],
+      "sources": ["DG", "SNAPSHOT", "REQ"], "product_state": "not_accepted"
+    },
+    {
+      "id": "R09", "boundaries": ["versioned_queries"], "scenarios": ["S07"],
+      "preserve": ["Host_CLI_MCP_result_parity", "job_progress", "explicit_completion_and_failure"],
+      "sources": ["ARCH", "REQ"], "product_state": "not_accepted"
+    },
+    {
+      "id": "R14", "boundaries": ["edit_transaction", "file_persistence"], "scenarios": ["S08"],
+      "preserve": ["draft_preview_save_separation", "historical_format_scope_not_cancelled", "unknown_field_policy"],
+      "decision_dependencies": ["D_COMPATIBILITY"],
+      "sources": ["WIRE", "STORE", "EDITOR", "REQ"], "product_state": "not_accepted"
+    },
+    {
+      "id": "R15", "boundaries": ["metric_explanation", "versioned_queries"], "scenarios": ["S01", "S06", "S07"],
+      "preserve": ["same_snapshot_value_and_explanation", "ui_headless_parity", "complete_vs_partial"],
+      "sources": ["DG", "METRICS", "ARCH", "REQ"], "product_state": "not_accepted"
+    }
+  ],
+  "confirmed_policy": {
+    "installation_count": "hard_rejection",
+    "cpu_overage": "editable_with_warning",
+    "pg_overage": "editable_with_warning",
+    "calibration_overage_edit_policy": "customer_decision_pending",
+    "ui_switch": false,
+    "legacy_format_compatibility_removed": false
+  },
+  "decisions": [
+    {
+      "id": "D_COMPATIBILITY", "state": "customer_decision_pending",
+      "question": "历史配装/剧本/脚本版本的兼容与迁移范围，以及未知字段的保存或拒绝策略。",
+      "dependent_boundary": "file_persistence", "independent_work": "现状盘点、保留旧入口与原始输入"
+    },
+    {
+      "id": "D_CALIBRATION", "state": "customer_decision_pending",
+      "question": "校准超限候选是否可编辑、预览和提交。",
+      "dependent_boundary": "installation_resources", "independent_work": "校准读数和差量、已确认安装/CPU/PG规则"
+    },
+    {
+      "id": "D_DEPLOYMENT", "state": "customer_decision_pending",
+      "question": "交付与部署形态。", "independent_work": "统一Host服务与薄适配职责，不发布新入口"
+    },
+    {
+      "id": "D_PRIMARY_WORKFLOW", "state": "customer_decision_pending",
+      "question": "首要用户工作流。", "independent_work": "固定计算、事务和解释场景，不切换UI"
+    }
+  ],
+  "observed_evaluation_order": [
+    "successful_cache_lookup", "item_and_definition_lookup", "visit_depth_and_cycle",
+    "baseline_or_declared_default", "all_sources_in_operation_then_id_order",
+    "penalty_factor_and_group_ranking", "assignment_conflict_then_each_operation",
+    "lower_bound_query", "upper_bound_query", "bound_range_check", "lower_then_upper_application",
+    "cache_successful_trace"
+  ],
+  "comparison": {
+    "double": "raw_ieee754_binary64_including_signed_zero",
+    "identity_integer_enum": "exact",
+    "dependencies": "ordinal_sorted_exact",
+    "steps": "ordered_full_field_comparison",
+    "fault": ["category", "position", "first_fault_precedence"],
+    "hash": "diagnostic_not_substitute_for_field_comparison",
+    "tolerance_allowed": false,
+    "skipped_assertions_allowed": false
+  },
+  "scenarios": [
+    {
+      "id": "S01", "title": "基础静态值与来源", "requirements": ["R01", "R07", "R15"],
+      "status": "planned_not_executed", "sources": ["DG", "FITTING", "COMPILER"],
+      "dependencies": ["T103", "T106"],
+      "fixture": "一艘舰、装备/弹药、技能，显式与默认值，固定有序根；真实类型/数据哈希待绑定",
+      "assertions": ["identity_relationships", "value_bits", "Origin_UnitId", "root_closure", "missing_default_fault"]
+    },
+    {
+      "id": "S02", "title": "两实例变异隔离", "requirements": ["R02"],
+      "status": "planned_not_executed", "sources": ["MUTATIONS", "FITTING"],
+      "dependencies": ["T103", "T106"],
+      "fixture": "同type两实例，只覆盖一件的一个属性；冻结变异合法/非法数据待绑定",
+      "assertions": ["other_instance_unchanged_bits", "type_baseline_unchanged", "instance_provenance", "invalid_mutation_fault"]
+    },
+    {
+      "id": "S03", "title": "脑插增效剂来源", "requirements": ["R03"],
+      "status": "planned_not_executed", "sources": ["IMPLANTS", "FITTING"],
+      "dependencies": ["T103", "T106"],
+      "fixture": "固定人物/技能、脑插和增效剂；分别替换和重复槽位；真实类型待绑定",
+      "assertions": ["source_and_scope", "replacement_value_bits", "slot_conflict_category_and_precedence"]
+    },
+    {
+      "id": "S04", "title": "预览取消提交版本冲突", "requirements": ["R04"],
+      "status": "planned_not_executed", "sources": ["EDITOR", "COMPILER", "STORE"],
+      "dependencies": ["coordinator_transaction_task"],
+      "fixture": "同候选预览/提交、取消、两个编辑者基于同revision、撤销；冻结事务顺序待核对",
+      "assertions": ["preview_commit_value_and_trace_bits", "cancel_isolation", "stale_commit_no_mutation", "undo_semantics"]
+    },
+    {
+      "id": "S05", "title": "安装硬限制与资源警告", "requirements": ["R05", "R06"],
+      "status": "planned_not_executed", "sources": ["REQ", "COMPILER", "FITTING", "VALIDITY"],
+      "dependencies": ["T103", "T106"], "policy_branch_pending": ["D_CALIBRATION"],
+      "fixture": "安装数量上限/上限加一，CPU/PG等于和超过资源上限，校准before/after",
+      "assertions": ["count_hard_rejection", "cpu_pg_editable_warning", "resource_and_delta_bits"]
+    },
+    {
+      "id": "S06", "title": "解释与首发故障优先级", "requirements": ["R07", "R15"],
+      "status": "planned_not_executed", "sources": ["DG"], "dependencies": ["T103", "T106"],
+      "fixture": "赋值正负零、来源故障与后续冲突、惩罚组/符号/平局、上下界及固定缓存查询顺序",
+      "assertions": ["all_trace_fields", "ordered_steps", "source_before_conflict", "formula_left_before_right", "cached_depth_behavior"]
+    },
+    {
+      "id": "S07", "title": "统一无头查询和完整性", "requirements": ["R08", "R09", "R15"],
+      "status": "planned_not_executed", "sources": ["DG", "SNAPSHOT", "ARCH", "REQ"],
+      "dependencies": ["T103", "T106", "coordinator_static_host_task"],
+      "fixture": "Host/CLI/MCP同快照同根；全成功与后根失败各一组；固定重复查询性能样本",
+      "assertions": ["same_version_values_traces_diagnostics", "explicit_failed_and_completed_roots", "progress_not_completion", "performance_metadata"]
+    },
+    {
+      "id": "S08", "title": "文件草稿与未知字段", "requirements": ["R04", "R14"],
+      "status": "planned_not_executed", "sources": ["WIRE", "STORE", "EDITOR"],
+      "dependencies": ["coordinator_persistence_task"], "policy_branch_pending": ["D_COMPATIBILITY"],
+      "fixture": "对象字段换序、数组顺序、重复/未知/null/过深入参、草稿取消和保存竞争",
+      "assertions": ["frozen_parser_category", "canonical_object_array_behavior", "cancelled_draft_not_saved", "storage_conflict"]
+    }
+  ],
+  "gaps": [
+    "补充静态入口正文需主控批准，不能将未读实现当作事实。",
+    "真实EVE类型、SDE数据和冻结夹具哈希由后续领域卡绑定。",
+    "AttributeEvaluator的非有限故障码和DogmaGraphCopy的公式上限不在初始包，不猜常数。",
+    "现有通用断言不等于八个产品场景已经执行，也不等于CLI/MCP/UI可用。"
+  ],
+  "engineering_acceptance": {
+    "suites": ["build", "dotnet", "handoff"], "scope": "coordinator_reviews_actual_diff",
+    "evidence": "worktree_generated_receipts_not_source_commits",
+    "product_scenarios_executed_by_T107": false,
+    "integration_and_acceptance_owner": "coordinator"
+  }
+}
