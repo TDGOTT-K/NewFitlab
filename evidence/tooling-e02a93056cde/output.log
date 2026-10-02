@@ -1,0 +1,53 @@
+test_cannot_self_accept (test_board.CoordinationTests) ... ok
+test_cycle_unknown_dependency_and_unsafe_paths_are_rejected (test_board.CoordinationTests) ... ok
+test_dependencies_are_unlocked_by_reviewed_output (test_board.CoordinationTests) ... ok
+test_expired_worker_is_not_silently_reassigned (test_board.CoordinationTests) ... ok
+test_fresh_process_reads_status_as_utf8_on_windows (test_board.CoordinationTests) ... ok
+test_messages_and_claims_survive_coordinator_replacement (test_board.CoordinationTests) ... ok
+test_missing_accepted_evidence_invalidates_verification (test_board.CoordinationTests) ... ok
+test_new_session_can_report_unfinished_and_verified_separately (test_board.CoordinationTests) ... ok
+test_overlapping_paths_block_and_disjoint_paths_can_run (test_board.CoordinationTests) ... ok
+test_preparation_mode_never_dispatches_execution (test_board.CoordinationTests) ... ok
+test_read_packet_has_enforced_budget (test_board.CoordinationTests) ... ok
+test_scope_catches_committed_deletion_and_untracked_addition (test_board.CoordinationTests) ... ok
+test_two_concurrent_claimers_only_one_wins (test_board.CoordinationTests) ... ok
+test_unmerged_commit_cannot_be_accepted_using_mainline_tests (test_board.CoordinationTests) ... ok
+test_checkpoint_cannot_acknowledge_nonexistent_messages (test_coordinator.CoordinatorTests) ... ok
+test_cherry_pick_accepts_exact_outputs_without_same_commit_identity (test_coordinator.CoordinatorTests) ... ok
+test_compact_packet_enforces_its_own_read_budget (test_coordinator.CoordinatorTests) ... ok
+test_dispatch_respects_remaining_slots_and_coordinator_priority (test_coordinator.CoordinatorTests) ... ok
+test_handoff_gate_supports_execution_stage_without_launching_workers (test_coordinator.CoordinatorTests) ... ok
+test_integrated_forbidden_path_is_still_rejected (test_coordinator.CoordinatorTests) ... ok
+test_new_coordinator_restores_cursor_note_and_bounded_unread_page (test_coordinator.CoordinatorTests) ... ok
+test_uncommitted_mainline_change_cannot_be_accepted_as_integrated (test_coordinator.CoordinatorTests) ... ok
+test_whitespace_changed_during_integration_is_not_patch_equivalence (test_coordinator.CoordinatorTests) ... ok
+test_added_input_file_invalidates_evidence (test_evidence.EvidenceTests) ... ok
+test_changed_log_invalidates_evidence (test_evidence.EvidenceTests) ... ok
+test_changed_suite_invalidates_old_pass (test_evidence.EvidenceTests) ... ok
+test_check_cannot_change_its_own_inputs (test_evidence.EvidenceTests) ... ok
+test_content_change_invalidates_evidence_even_with_same_commit (test_evidence.EvidenceTests) ... ok
+test_failing_command_preserves_nonzero_exit (test_evidence.EvidenceTests) ... ok
+test_skipped_test_cannot_count_as_pass (test_evidence.EvidenceTests) ... ok
+test_zero_exit_without_tests_is_not_verification (test_evidence.EvidenceTests) ... ok
+test_changed_suite_spec_and_missing_artifact_remain_forbidden (test_scope_evidence.GeneratedEvidenceScopeTests) ... ok
+test_committed_evidence_remains_outside_task_scope (test_scope_evidence.GeneratedEvidenceScopeTests) ... ok
+test_committed_then_untracked_evidence_is_not_exempt (test_scope_evidence.GeneratedEvidenceScopeTests) ... ok
+test_current_generated_evidence_is_retained_without_scope_failure (test_scope_evidence.GeneratedEvidenceScopeTests) ... ok
+test_deleted_baseline_evidence_cannot_be_reintroduced_as_untracked (test_scope_evidence.GeneratedEvidenceScopeTests) ... ok
+test_evidence_from_undeclared_suite_is_forbidden (test_scope_evidence.GeneratedEvidenceScopeTests) ... ok
+test_failed_and_source_stale_receipts_are_visible_but_not_current (test_scope_evidence.GeneratedEvidenceScopeTests) ... ok
+test_manifest_cannot_claim_an_external_path_before_inspection (test_scope_evidence.GeneratedEvidenceScopeTests) ... ok
+test_manifest_link_outside_run_is_refused_before_reading_it (test_scope_evidence.GeneratedEvidenceScopeTests) ... ok
+test_reverted_outside_scope_source_change_is_still_detected (test_scope_evidence.GeneratedEvidenceScopeTests) ... ok
+test_tampered_artifacts_do_not_exempt_the_receipt (test_scope_evidence.GeneratedEvidenceScopeTests) ... ok
+test_unknown_file_next_to_valid_evidence_remains_forbidden (test_scope_evidence.GeneratedEvidenceScopeTests) ... ok
+test_fake_process_completion_is_durable_without_model_call (test_transport.TransportTests) ... ok
+test_launch_persists_protocol_and_shares_board_across_worktree (test_transport.TransportTests) ... ok
+test_missing_transport_produces_failure_receipt (test_transport.TransportTests) ... ok
+test_preparation_refuses_real_transport_before_side_effects (test_transport.TransportTests) ... ok
+test_timeout_receipt_cannot_be_submitted_even_if_child_exited_zero (test_transport.TransportTests) ... ok
+
+----------------------------------------------------------------------
+Ran 48 tests in 35.707s
+
+OK
