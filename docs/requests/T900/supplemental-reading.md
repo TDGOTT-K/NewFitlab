@@ -1,0 +1,34 @@
+# 首批基础任务的限定补读决定
+
+状态：主控在现有基础施工授权内批准以下补读；不变更活跃任务的写入范围、固定套件或验收门槛。
+任务原阅读包和本决定共同限制读取范围；超出所列片段或预算须再提出最小请求。
+冻结正文仅来自 d45e7547f6daba2a9d94707ac30d85b2e60b59c8 的原版 oracle 导出。
+
+## T109：fdlibm 原始表达式与许可
+
+批准 `https://www.netlib.org/fdlibm/` 下的 `e_atan2.c`、`e_acos.c`、`s_atan.c`。
+三份正文累计最多 20000 UTF-8 字节，原包 60443 字节，总计最多 80443/300000 字节。
+保留来源、SHA-256、Sun 许可和运算顺序；不增加其他数学函数或 EVE 正文。
+独立数值诊断不能代替固定 build/dotnet、分析器及游戏逐位差分。
+
+## T107：静态事务、实例与保存入口
+
+批准相对 `oracle/raw/src/src/NEngine.Core/` 的以下九个路径：
+`Fitting/FittingEditor.cs`、`Fitting/FittingCompiler.cs`、`Persistence/FittingStore.cs`、
+`Dogma/EveFitting.cs`、`Dogma/EveCompiledFit.cs`、`Dogma/EveImplants.cs`、
+`Dogma/EveMutations.cs`、`Dogma/EveFitValidity.cs`、`Dogma/EveMetricReadouts.cs`。
+`EveFitting.cs` 仅限静态模型、安装、编译相关成员，不扩展战斗正文。
+新增最多 156678 字节，原包 62387 字节，总计最多 219065/300000 字节。
+用途是核对真实静态入口，补全契约证据；旧格式兼容、校准政策、部署形态仍未决。
+仅调查和契约产物，不实现这些入口或变更公共 API。
+
+## T102：真实 oracle 场景的输入与投影声明
+
+批准 `Model.cs` 中 WorldState、ShipState、AbilityState、MissileState、CombatEvent、
+IController、Observation、Decision、Intent、Vec3 的声明和默认值，累计最多 19000 字节。
+批准 `Simulation.WarpEntry.cs` 的 PrepareWarpEntries、UpdateWarpGuidance 夹具相关条件，
+累计最多 5000 字节；批准 `WarpEntry.cs` 的输入声明和资格判定，累计最多 4000 字节。
+批准只读 `tests/NEngine.Integration.Tests/NEngine.Integration.Tests.csproj`，1277 字节。
+新增最多 29277 字节，原包 267505 字节，总计最多 296782/300000 字节。
+不通读 Model.cs，不实现 Rules.Eve。真实 oracle 记录与新引擎等价验收必须明确区分；
+本补读决定不解除纵切契约门控或 runtime_registration_enabled。
