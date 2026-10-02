@@ -5,7 +5,7 @@ import time
 from contextlib import contextmanager
 from pathlib import Path
 
-from .model import fingerprint, git, overlaps, read_json
+from .model import fingerprint, git, machine_files, overlaps, read_json
 from .evidence import catalog
 from .integration import verify_integration
 
@@ -52,6 +52,15 @@ class Board:
     def claims(self):
         return {row["task"]: dict(row) for row in self.db.execute("SELECT * FROM claims ORDER BY task")}
 
+    def input_stamp(self, task):
+        machine = task.get("machine_read", [])
+        assets = machine_files(self.root, task)
+        scopes = task["read"] + task["write"] + [task["card"]] + machine + assets
+        stamp = fingerprint(self.root, scopes)
+        if machine:
+            stamp["machine_read"] = machine
+        return stamp
+
     def accepted(self, tasks, plan=None):
         result = {}
         evidence = catalog(self.root, plan["suites"]) if plan else []
@@ -59,13 +68,17 @@ class Board:
         for row in self.db.execute("SELECT * FROM acceptances ORDER BY task"):
             task = tasks.get(row["task"])
             if task:
-                stamp = fingerprint(self.root, task["read"] + task["write"] + [task["card"]])
+                try:
+                    stamp = self.input_stamp(task)
+                except ValueError:
+                    stamp = None
                 proof = json.loads(row["evidence"])
                 proofs_current = not plan or all(by_id.get(key, {}).get("current", False) for key in proof)
                 if plan:
                     proofs_current = proofs_current and all(any(by_id.get(key, {}).get("suite") == suite
                         and by_id.get(key, {}).get("current") for key in proof) for suite in task["suites"])
-                result[row["task"]] = {"current": stamp == json.loads(row["stamp"]) and proofs_current,
+                result[row["task"]] = {"current": stamp is not None and stamp == json.loads(row["stamp"])
+                                       and proofs_current,
                                        "head": row["head"], "reviewer": row["reviewer"],
                                        "evidence": json.loads(row["evidence"])}
         ledger = self.root / "LEDGER.json"
@@ -183,7 +196,7 @@ class Board:
             mapping = verify_integration(self.root, task, details, integrated_head)
             details["integration"] = mapping
             self.db.execute("UPDATE claims SET details=? WHERE task=?", (json.dumps(details), task["id"]))
-            stamp = fingerprint(self.root, task["read"] + task["write"] + [task["card"]])
+            stamp = self.input_stamp(task)
             self.db.execute("INSERT OR REPLACE INTO acceptances VALUES (?,?,?,?,?,?)",
                             (task["id"], reviewer, git(self.root, "rev-parse", "HEAD"), json.dumps(stamp),
                              json.dumps(evidence), time.time()))

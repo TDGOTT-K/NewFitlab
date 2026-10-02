@@ -1,6 +1,7 @@
 """Versioned task definitions, bounded read packets and source identity."""
 import hashlib
 import json
+import stat
 import subprocess
 from pathlib import Path
 
@@ -41,6 +42,74 @@ def files(root):
     return sorted(set(p for p in data.decode("utf-8").split("\0") if p))
 
 
+def machine_files(root, task, required=True):
+    scopes = task.get("machine_read", [])
+    if not isinstance(scopes, list) or any(not isinstance(s, str) for s in scopes):
+        raise ValueError("machine_read must be a list of fixture paths")
+    root = Path(root).resolve()
+    names = set()
+    for scope in scopes:
+        segments = scope.rstrip("/").split("/")
+        if not safe_path(scope) or "\0" in scope or any(not p or p.endswith((" ", ".")) for p in segments):
+            raise ValueError("unsafe machine material path: " + scope)
+        parts = Path(scope).parts
+        if len(parts) < 2 or parts[0] != "tests" or not (parts[1] == "fixtures" or "Fixtures" in parts[1:]):
+            raise ValueError("machine material must be in a test fixture directory: " + scope)
+        target = _machine_path(root, scope)
+        if scope.endswith("/"):
+            if not target.is_dir():
+                if required or target.exists():
+                    raise ValueError("missing machine material directory: " + scope)
+                continue
+            pending = [target]
+            while pending:
+                for child in sorted(pending.pop().iterdir()):
+                    name = child.relative_to(root).as_posix()
+                    child = _machine_path(root, name)
+                    if child.is_dir():
+                        pending.append(child)
+                    elif child.is_file():
+                        _machine_suffix(name)
+                        names.add(child.resolve().relative_to(root).as_posix())
+                    else:
+                        raise ValueError("unsupported machine material: " + name)
+            for name in files(root):
+                if Path(name).is_relative_to(Path(scope)):
+                    child = _machine_path(root, name)
+                    _machine_suffix(name)
+                    if required and not child.is_file():
+                        raise ValueError("missing machine material file: " + name)
+                    names.add(child.resolve().relative_to(root).as_posix())
+        else:
+            _machine_suffix(scope)
+            if not target.is_file() and (required or target.exists()):
+                raise ValueError("missing machine material file: " + scope)
+            names.add(target.resolve().relative_to(root).as_posix())
+    if task.get("card") and (root / task["card"]).resolve() in {(root / name).resolve() for name in names}:
+        raise ValueError("task card cannot be machine material: " + task["card"])
+    return sorted(names)
+
+
+def _machine_suffix(name):
+    if Path(name).suffix.casefold() not in (".json", ".jsonl", ".bin"):
+        raise ValueError("machine material must be a json/jsonl/bin fixture: " + name)
+
+
+def _machine_path(root, name):
+    target = root
+    for part in Path(name).parts:
+        target /= part
+        try:
+            attributes = target.lstat()
+        except FileNotFoundError:
+            continue
+        if stat.S_ISLNK(attributes.st_mode) or getattr(attributes, "st_file_attributes", 0) & 0x400:
+            raise ValueError("linked machine material path is unsafe: " + name)
+    if not target.resolve().is_relative_to(root):
+        raise ValueError("machine material escapes workspace: " + name)
+    return target
+
+
 def fingerprint(root, scopes):
     root = Path(root)
     result = {}
@@ -54,6 +123,13 @@ def fingerprint(root, scopes):
             for path in target.rglob("*"):
                 if path.is_file() and not {"bin", "obj", "__pycache__"}.intersection(path.relative_to(target).parts):
                     candidates.add(path.relative_to(root).as_posix())
+    # Saved machine declarations bind ignored fixtures without admitting ordinary build outputs.
+    plan_path = root / "docs/plan/tasks.json"
+    if plan_path.is_file():
+        for task in read_json(plan_path).get("tasks", []):
+            for name in machine_files(root, task, required=False):
+                if any(contains(scope, name) for scope in scopes):
+                    candidates.add(name)
     for name in sorted(candidates):
         if not any(contains(scope, name) for scope in scopes):
             continue
@@ -85,6 +161,7 @@ def load_plan(root):
         for path in task["write"] + task["read"] + task.get("oracle_read", []) + [task["card"]]:
             if not safe_path(path):
                 raise ValueError("unsafe task path: " + path)
+        machine_files(root, task, required=False)
         if not (Path(root) / task["card"]).is_file():
             raise ValueError("missing task card: " + task["card"])
         for suite in task["suites"]:
@@ -101,13 +178,22 @@ def load_plan(root):
 
 
 def packet(root, task):
+    if task["read_budget_bytes"] > 300000:
+        raise ValueError("read packet exceeds conservative context budget")
+    machine = machine_files(root, task, required=False)
     names = [p for p in files(root) if any(contains(s, p) for s in task["read"] + [task["card"]])]
     for name in task.get("oracle_read", []):
         if not (Path(root) / name).is_file():
             raise ValueError("missing frozen read material; run ./ne.ps1 oracle: " + name)
         names.append(name)
-    names = sorted(set(names))
+    machine_paths = {Path(p) for p in machine}
+    names = sorted({p for p in names if Path(p) not in machine_paths})
     size = sum((Path(root) / p).stat().st_size for p in names if (Path(root) / p).is_file())
     if size > task["read_budget_bytes"]:
         raise ValueError("read packet too large; split task: " + task["id"])
-    return {"files": names, "bytes": size, "limit_bytes": task["read_budget_bytes"]}
+    missing_files = [p for p in machine if not (Path(root) / p).is_file()]
+    missing_dirs = [s for s in task.get("machine_read", []) if s.endswith("/") and not (Path(root) / s).is_dir()]
+    machine_size = sum((Path(root) / p).stat().st_size for p in machine if p not in missing_files)
+    return {"files": names, "bytes": size, "limit_bytes": task["read_budget_bytes"],
+            "machine_files": machine, "machine_bytes": machine_size,
+            "missing_machine_files": missing_files, "missing_machine_dirs": missing_dirs}

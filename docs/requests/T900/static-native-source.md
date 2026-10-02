@@ -53,3 +53,12 @@ bounds/online/carrier/skills 为同版固定依赖，未传 mutate，不使用�
 测试重打包 ZIP 的 sourceLock URL=example.invalid 是导入包装，snapshot Source.ArchiveSha256
 必须等于该派生 ZIP SHA；原官方 archive SHA 单列，不能互相改名或写成完整 SDE 覆盖。
 每图仍须实际导出及逐根差分，来源通过不证明新适配器已支持全部根。
+
+## 最终专用导出产物评审包
+
+只读固定 T103 提交 00847c21732b8607a88bd06a9e71814fb677d05b 的
+NativeFixtureExporter.cs、NativeFixtureSource.cs、export-native.ps1 和 native-graphs.json，
+路径均在 tests/NEngine.Integration.Tests/Dogma/Fixtures/；该独立评审包正文最多 35000 字节。
+核对冻结 DLL 调用、技能范围、根/图/trace 的完整导出、原档与派生 ZIP 身份、
+固定 SDK 专用 csc 的入口/引用/输出隔离。无需再读取旧 helper 或大图 JSON。
+主控按既有 31 文件清点机器复核最终 manifest；此包不修改工作树或替代主线全套验收。
