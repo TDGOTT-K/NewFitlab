@@ -882,6 +882,58 @@
       "read_budget_bytes": 300000,
       "session_timeout_seconds": 14400,
       "suites": ["build", "dotnet", "handoff"]
+    },
+    {
+      "id": "T112",
+      "title": "有来源绑定的真实静态图查询",
+      "kind": "execution",
+      "depends": ["T103", "T106", "T107"],
+      "card": "docs/tasks/T112.md",
+      "read": [
+        "AGENTS.md",
+        "ARCHITECTURE.md",
+        "docs/COORDINATION.md",
+        "docs/ACCEPTANCE.md",
+        "docs/requests/T900/static-workflow-scope.md",
+        "docs/specs/attribute-compiler.md",
+        "docs/specs/attribute-adapters.md",
+        "docs/specs/static-migration.md",
+        "src/NEngine.Dogma/",
+        "src/NEngine.Admission/NEngine.Admission.csproj",
+        "src/NEngine.Admission/Static/",
+        "tests/NEngine.Integration.Tests/Dogma/CompilerTests.cs",
+        "tests/NEngine.Integration.Tests/Dogma/GraphFixture.cs",
+        "tests/NEngine.Integration.Tests/Dogma/Fixtures/NativeFrozenGraphTests.cs",
+        "tests/NEngine.Integration.Tests/Dogma/Fixtures/native-graphs.json"
+      ],
+      "oracle_read": [
+        "oracle/raw/src/src/NEngine.Core/Serialization.cs",
+        "oracle/raw/src/src/NEngine.Core/Dogma/EveFittingGraphSnapshot.cs"
+      ],
+      "machine_read": [
+        "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.snapshot.json",
+        "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-all-skills.snapshot.json",
+        "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.snapshot.json",
+        "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-all-skills.snapshot.json",
+        "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json",
+        "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-all-skills.request.json",
+        "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.request.json",
+        "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-all-skills.request.json"
+      ],
+      "write": [
+        "src/NEngine.Admission/Static/",
+        "tests/NEngine.Integration.Tests/Static/",
+        "docs/specs/static-query.md",
+        "docs/requests/T112/"
+      ],
+      "outputs": [
+        "src/NEngine.Admission/Static/StaticSnapshotAdmission.cs",
+        "tests/NEngine.Integration.Tests/Static/StaticSnapshotQueryTests.cs",
+        "docs/specs/static-query.md"
+      ],
+      "read_budget_bytes": 180000,
+      "session_timeout_seconds": 14400,
+      "suites": ["build", "dotnet", "handoff"]
     }
   ],
   "suites": {

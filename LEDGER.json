@@ -104,6 +104,14 @@
     "context_target": "approximately 250k",
     "requires_original_preparer": false,
     "restart_command": "python scripts/board.py coordinator",
+    "static_workflow": {
+      "state": "authorized_bounded_implementation",
+      "scope": "docs/requests/T900/static-workflow-scope.md",
+      "first_task": "T112",
+      "sequence": "真实图冷查询与来源绑定；原生request/固定数据构图；Host及实际步骤解释",
+      "product_decisions": "兼容/校准提交/部署等未决不阻挡只读计算；依赖政策的实现仍等待客户决定",
+      "combat_migration_gate": "unchanged"
+    },
     "continuous": {
       "enabled": true,
       "until": "explicit_user_pause_or_stop",
