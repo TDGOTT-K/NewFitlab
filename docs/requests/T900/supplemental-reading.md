@@ -56,7 +56,8 @@ IController、Observation、Decision、Intent、Vec3 的声明和默认值，累
 
 批准 `EveCompiledFit.cs`、`EveFittingGraphSnapshot.cs`、`Serialization.cs`，共 8352 字节；
 以及冻结 `tests/NEngine.Tests/StaticSkillScopeTests.cs` 的 7664 字节和固定静态技能数据的
-`provenance.json` 最多 4096 字节。后两份只用 git show d45e7547 读取，不能读取可变 HEAD。
-追加最多 20112 字节，原包 203222 字节，总包最多 223334/300000 字节。
+`provenance.json` 实际全文 7643 字节；`EveFighterFitTests.Fixture` 方法及必需声明最多 2000 字节。
+后三项只用 git show d45e7547 读取，不能读取可变 HEAD，不读相邻 fighter 测试或其他 helper。
+追加最多 25659 字节，原包 203222 字节，总包最多 228881/300000 字节。
 接口批准、固定八文件定位和来源核验边界见 `static-graph-adapter.md`。
 不通读 JSONL，不把未知来源改名为真实 SDE，不解除机制迁移门控。

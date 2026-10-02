@@ -22,15 +22,18 @@
 - `src/NEngine.Core/Dogma/EveFittingGraphSnapshot.cs`，2513 字节。
 - `src/NEngine.Core/Serialization.cs`，2402 字节。
 - `tests/NEngine.Tests/StaticSkillScopeTests.cs`，7664 字节。
-- `tests/fixtures/static-skills-3503375-v1/provenance.json`，最多 4096 字节。
+- `tests/fixtures/static-skills-3503375-v1/provenance.json`，实际全文 7643 字节。
+- `tests/NEngine.Tests/EveFighterFitTests.cs` 中 `Fixture` 方法及必需声明，最多 2000 字节。
 
-前三份来自未改的 oracle 导出。后两份不在当前导出中，只用 git show 固定提交读取，
-不能读旧仓库可变 HEAD；记录实际 blob/SHA 和字节。追加最多 20112 字节，
-原包 203222 字节，总包最多 223334/300000 字节，不通读数据 JSONL 或其他 helper。
+前三份来自未改的 oracle 导出。后三项不在当前导出中，只用 git show 固定提交读取，
+不能读旧仓库可变 HEAD；记录实际 blob/SHA 和字节。追加最多 25659 字节，
+原包 203222 字节，总包最多 228881/300000 字节，不通读数据 JSONL 或其他 helper。
+provenance 的实际固定 blob 为 `367437731959510d11d885d46b83db2c1ffea6aa`；
+完整来源清单保留派生条件，不能因先前 4096 字节预估不足而省略来源约束。
 
 ## 主控来源调查与退出条件
 
-一个只读局部调查按以上五份来源、T103 请求和当前卡处理，预算最多 32000 字节。
+一个只读局部调查按以上精确来源、T103 请求和当前卡处理，预算最多 48000 字节。
 核固定测试如何构建 store/原生配装并导出图，以及 provenance 是否支持真实官方数据身份。
 该目录的八个固定文件只做文件名/字节/blob/hash 清点，不载入约 1.5MB 内容到模型阅读包。
 在来源核验前不把该目录称为真实 SDE 或完整配装覆盖，不启动通用 SDE 导入/机制迁移。
