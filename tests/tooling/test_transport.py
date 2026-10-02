@@ -32,11 +32,14 @@ class TransportTests(BoardCase):
             self.assertEqual(shared, request["shared_write_dir"])
             self.assertNotEqual(worktree, Path(shared))
             self.assertEqual(["codex", "exec", "-C", str(worktree), "-s", "workspace-write", "--add-dir", shared,
+                              "-c", "sandbox_workspace_write.network_access=true",
                               "--json",
                               "-o", str(run / "last-message.txt"), "-"], request["command"])
+            self.assertEqual({"NUGET_PACKAGES": str(worktree / ".tools" / "nuget-packages")}, request["environment"])
             prompt = Path(request["prompt"]).read_text(encoding="utf-8")
             self.assertEqual(hashlib.sha256(prompt.encode()).hexdigest(), request["prompt_sha256"])
-            for term in ("handoff", "inbox", "git-common-dir", "worker-T1", '"epoch": 1', "HEAD", "验收证据"):
+            for term in ("handoff", "inbox", "git-common-dir", "NUGET_PACKAGES", "worker-T1", '"epoch": 1',
+                         "HEAD", "验收证据"):
                 self.assertIn(term, prompt)
             self.assertEqual(self.git("rev-parse", "HEAD"), request["base"])
             self.assertEqual("codex/t1-1", request["branch"])
@@ -123,6 +126,21 @@ class TransportTests(BoardCase):
         self.assertEqual(7, result["exit_code"])
         self.assertFalse(result["timed_out"])
         self.assertIn("fake worker", (run / "events.jsonl").read_text())
+
+    def test_task_environment_is_applied_to_the_actual_child_process(self):
+        run = self.root / "environment"
+        run.mkdir()
+        (run / "prompt.txt").write_text("environment transport probe", encoding="utf-8")
+        probe = "workboard task environment"
+        write_json(run / "request.json", {
+            "command": [sys.executable, "-c", "import os; assert os.environ['WORKBOARD_TASK_PROBE'] == "
+                        + repr(probe) + "; print('environment assertion passed')"],
+            "environment": {"WORKBOARD_TASK_PROBE": probe}, "prompt": str(run / "prompt.txt"),
+            "timeout_seconds": 10, "worktree": str(self.root), "base": "fixture"
+        })
+        subprocess.run([sys.executable, str(REPO / "scripts/worker_process.py"), str(run)], check=True, timeout=15)
+        self.assertEqual(0, read_json(run / "exit.json")["exit_code"])
+        self.assertIn("environment assertion passed", (run / "events.jsonl").read_text())
 
     def test_missing_transport_produces_failure_receipt(self):
         run = self.root / "missing"

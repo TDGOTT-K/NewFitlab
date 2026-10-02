@@ -15,7 +15,9 @@ def main(directory):
     error = None
     with (root / "events.jsonl").open("wb") as log, Path(request["prompt"]).open("rb") as prompt:
         try:
-            process = subprocess.Popen(request["command"], stdin=prompt, stdout=log, stderr=subprocess.STDOUT)
+            environment = {**os.environ, **request.get("environment", {})}
+            process = subprocess.Popen(request["command"], stdin=prompt, stdout=log, stderr=subprocess.STDOUT,
+                                       env=environment)
             try:
                 code = process.wait(timeout=request["timeout_seconds"])
             except subprocess.TimeoutExpired:
