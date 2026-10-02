@@ -64,7 +64,7 @@
     }
   ],
   "evidence_policy": "实际状态由 board status 根据 suite、源码/产物指纹派生；台账单独不能证明通过。",
-  "execution_sessions_started": 14,
+  "execution_sessions_started": 15,
   "independent_model_review_performed": true,
   "independent_model_review_scope": ["T101_catalog_semantics", "three_worker_oracle_source_provenance",
     "T104_argument_reduction_semantics", "T109_inverse_trig_semantics", "T107_static_contract_semantics",
