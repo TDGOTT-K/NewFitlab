@@ -48,7 +48,7 @@ public sealed class StaticSnapshotQueryTests
                 Assert.Equal(i, result.RequestIndex);
                 Assert.Equal(StaticQueryStatus.Success, result.Status);
                 Assert.Equal(BitConverter.DoubleToInt64Bits(reference[key].Value), result.ValueBits);
-                AssertMetadata(snapshot, result, key);
+                StaticSnapshotAssertions.Metadata(snapshot, result, key);
             }
         }
     }
@@ -125,6 +125,18 @@ public sealed class StaticSnapshotQueryTests
         Assert.True(after.Available);
         Assert.NotEqual(before.ValueBits, after.ValueBits);
         Assert.Equal(before.Origin, after.Origin);
+
+        var changedSnapshot = SnapshotWithChangedValue(snapshot, key, changed);
+        Assert.NotEqual(snapshot.GraphHash, changedSnapshot.GraphHash);
+        var changedReference = changedSnapshot.EvaluateBase(changedSnapshot.Source);
+        Assert.Equal(BitConverter.DoubleToInt64Bits(changedReference[key].Value), after.ValueBits);
+        var changedJson = Wire.Encode(changedSnapshot);
+        var changedAdmission = StaticSnapshotAdmission.Compile(
+            changedJson, Binding(changedSnapshot), new[] { query });
+        Assert.True(changedAdmission.Accepted, changedAdmission.Error + " at " + changedAdmission.Location);
+        Assert.Equal(changedSnapshot.GraphHash, changedAdmission.Value!.Snapshot.GraphHash);
+        Assert.Equal(BitConverter.DoubleToInt64Bits(changedReference[key].Value),
+            changedAdmission.Value.Evaluate()[0].ValueBits);
     }
 
     [Fact]
@@ -137,38 +149,16 @@ public sealed class StaticSnapshotQueryTests
             [new("ship", 1), new("ship", 2), new("ship", 6)]);
         Assert.True(prefix.Accepted, prefix.Error + " at " + prefix.Location);
         var rows = prefix.Value!.Evaluate();
-        Assert.Equal(StaticQueryStatus.Success, rows[0].Status);
-        Assert.Equal(StaticQueryStatus.ArithmeticFault, rows[1].Status);
-        Assert.Equal(AttributeFault.DivideByZero, rows[1].Fault);
-        Assert.Equal(StaticQueryStatus.NotEvaluated, rows[2].Status);
-        Assert.Equal(1, rows.FirstFaultIndex);
-        Assert.Equal(1, rows.CompletedRootCount);
-
-        AssertStatus(json, expected, 3, StaticQueryStatus.MissingValue, AttributeFault.DefaultMissing);
-        AssertStatus(json, expected, 4, StaticQueryStatus.ArithmeticFault,
-            AttributeFault.AssignmentConflict);
-        AssertStatus(json, expected, 5, StaticQueryStatus.ArithmeticFault,
-            AttributeFault.FormulaDomain);
-        AssertStatus(json, expected, 8, StaticQueryStatus.MissingValue, AttributeFault.DefaultMissing);
-    }
-
-    private static void AssertMetadata(EveFittingGraphSnapshot snapshot, StaticQueryResult result, string key)
-    {
-        var slash = key.LastIndexOf('/');
-        var itemId = key[..slash];
-        var attributeId = int.Parse(key[(slash + 1)..], CultureInfo.InvariantCulture);
-        var item = snapshot.Graph.Items.Single(item => item.Id == itemId);
-        var definition = snapshot.Graph.Definitions[attributeId];
-        Assert.Equal(definition.UnitId, result.UnitId);
-        Assert.Equal(item.OtherId, result.OtherId);
-        if (item.Attributes.TryGetValue(attributeId, out var explicitValue))
-            Assert.Equal(explicitValue.Origin, result.Origin);
-        else
-            Assert.Null(result.Origin);
-        var modifiers = snapshot.Graph.Modifiers.Where(m => m.TargetId == itemId
-            && m.TargetAttribute == attributeId).ToArray();
-        Assert.Equal(modifiers.Length, result.Modifiers.Count);
-        for (var i = 0; i < modifiers.Length; i++) Assert.Equal(modifiers[i].EffectId, result.Modifiers[i].EffectId);
+        StaticSnapshotAssertions.OracleRoots(snapshot.Graph,
+            [new("ship", 1), new("ship", 2), new("ship", 6)], rows);
+        foreach (var attribute in new[] { 3, 4, 5, 8 })
+        {
+            var single = StaticSnapshotAdmission.Compile(json, expected,
+                [new StaticAttributeQuery("ship", attribute)]);
+            Assert.True(single.Accepted, single.Error + " at " + single.Location);
+            StaticSnapshotAssertions.OracleRoots(snapshot.Graph,
+                [new StaticAttributeQuery("ship", attribute)], single.Value!.Evaluate());
+        }
     }
 
     private static string FindUnrequestedDefault(EveFittingGraphSnapshot snapshot, ISet<string> baseline)
@@ -207,19 +197,57 @@ public sealed class StaticSnapshotQueryTests
         throw new InvalidOperationException("No mutable explicit value in fixture.");
     }
 
-    private static void AssertStatus(
-        string json,
-        StaticSnapshotBinding expected,
-        int attribute,
-        StaticQueryStatus status,
-        AttributeFault fault)
+    private static EveFittingGraphSnapshot SnapshotWithChangedValue(
+        EveFittingGraphSnapshot snapshot,
+        string key,
+        double value)
     {
-        var admission = StaticSnapshotAdmission.Compile(json, expected,
-            [new StaticAttributeQuery("ship", attribute)]);
-        Assert.True(admission.Accepted, admission.Error + " at " + admission.Location);
-        var result = admission.Value!.Evaluate()[0];
-        Assert.Equal(fault, result.Fault);
-        Assert.Equal(status, result.Status);
+        var slash = key.LastIndexOf('/');
+        var itemId = key[..slash];
+        var attributeId = int.Parse(key[(slash + 1)..], CultureInfo.InvariantCulture);
+        var graph = new DogmaGraph();
+        foreach (var definition in snapshot.Graph.Definitions)
+            graph.Definitions.Add(definition.Key, definition.Value);
+        foreach (var sourceItem in snapshot.Graph.Items)
+        {
+            var item = new DogmaItem
+            {
+                Id = sourceItem.Id,
+                TypeId = sourceItem.TypeId,
+                GroupId = sourceItem.GroupId,
+                CategoryId = sourceItem.CategoryId,
+                OwnerId = sourceItem.OwnerId,
+                ShipId = sourceItem.ShipId,
+                LocationId = sourceItem.LocationId,
+                OtherId = sourceItem.OtherId,
+                Online = sourceItem.Online,
+                Overheated = sourceItem.Overheated,
+                RequiredSkills = new(sourceItem.RequiredSkills),
+                Attributes = new(),
+            };
+            foreach (var attribute in sourceItem.Attributes)
+                item.Attributes.Add(attribute.Key,
+                    attribute.Key == attributeId && item.Id == itemId
+                        ? new(value, attribute.Value.Origin)
+                        : attribute.Value);
+            graph.Items.Add(item);
+        }
+        graph.Modifiers.AddRange(snapshot.Graph.Modifiers);
+        var evaluator = new DogmaEvaluator(graph);
+        foreach (var evaluationKey in snapshot.EvaluationKeys)
+        {
+            var keySlash = evaluationKey.LastIndexOf('/');
+            var evaluationAttribute = int.Parse(
+                evaluationKey[(keySlash + 1)..], CultureInfo.InvariantCulture);
+            evaluator.Evaluate(evaluationKey[..keySlash], evaluationAttribute);
+        }
+        var traces = evaluator.Traces();
+        return snapshot with
+        {
+            Graph = graph,
+            GraphHash = Wire.Hash(graph),
+            BaseTracesHash = Wire.Hash(traces),
+        };
     }
 
     private static EveFittingGraphSnapshot ControlledSnapshot()
