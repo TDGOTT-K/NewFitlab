@@ -64,10 +64,11 @@
     }
   ],
   "evidence_policy": "实际状态由 board status 根据 suite、源码/产物指纹派生；台账单独不能证明通过。",
-  "execution_sessions_started": 9,
+  "execution_sessions_started": 10,
   "independent_model_review_performed": true,
   "independent_model_review_scope": ["T101_catalog_semantics", "three_worker_oracle_source_provenance",
-    "T104_argument_reduction_semantics", "T109_inverse_trig_semantics", "T107_static_contract_semantics"],
+    "T104_argument_reduction_semantics", "T109_inverse_trig_semantics", "T107_static_contract_semantics",
+    "T102_receiver_admission_metadata"],
   "product_acceptance": "27 个产品/质量能力单元均未在新引擎验收；准备成果不折算产品百分比。",
   "not_verified": [
     "全部 EVE 静态/战斗机制和脚本/MCP 产品流程",

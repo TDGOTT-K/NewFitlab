@@ -38,6 +38,7 @@ Name=`fighterAbilityAntiFighterMissileResistance`、UnitId=108，随后要求值
 实际源码 SHA-256 为
 `525af8ce41acb0329f694303593290d97260e57871e3884e08cd872919d00c41`；
 实际 git blob 和 d45e7547 对应 blob 同为 `2939f3952e1e2a52835df78f9f0d18353eb195f6`。
+同包只读独立代理复核了接收条件、实际输入和两份源码的冻结身份，结论一致。
 只批准执行者补读该文件第 8 行及第 14～22 行，LF 加尾换行共 672 UTF-8 字节，
 总补读包 299238/300000 字节；不读完整 1507 字节文件或未列 helper。
 
