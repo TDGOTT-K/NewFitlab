@@ -1,0 +1,79 @@
+Source: src/NEngine.Core/Dogma/DogmaGraph.cs
+Commit: d45e7547f6daba2a9d94707ac30d85b2e60b59c8
+SourceSHA256: 4e46675756f66e809feb691443eacdb69d9492d9fa32fc6154fa0c142bed07c9
+GitBlob: 91b3f771a73f2326dc5f4e06d73203ee8627570f
+
+# Lines 1-43
+namespace NEngine.Core.Dogma;
+
+public sealed record DogmaAttribute(int Id, string Name, int? UnitId, double? DefaultValue, bool Stackable)
+{
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public int? MinAttributeId { get; init; }
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public int? MaxAttributeId { get; init; }
+}
+public sealed record DogmaValue(double Value, string Origin);
+public sealed record DogmaItem
+{
+    public required string Id { get; init; }
+    public int TypeId { get; init; }
+    public int GroupId { get; init; }
+    public int CategoryId { get; init; }
+    public required string OwnerId { get; init; }
+    public required string ShipId { get; init; }
+    public string? LocationId { get; init; }
+    public string? OtherId { get; set; }
+    public bool Online { get; init; } = true;
+    public bool Overheated { get; init; }
+    public Dictionary<int, int> RequiredSkills { get; init; } = [];
+    public Dictionary<int, DogmaValue> Attributes { get; init; } = [];
+}
+public sealed record DogmaModifier(string Id, string SourceId, int SourceAttribute, string TargetId,
+    int TargetAttribute, int Operation, bool PenaltyEligible, int EffectId, string PenaltyGroup = "default",
+    DogmaFormula? Formula = null);
+/// <summary>Explicit raw-Dogma arithmetic; physical unit bindings belong to the rule adapter.</summary>
+public sealed record DogmaFormula
+{
+    public required string Operation { get; init; }
+    public double? Constant { get; init; }
+    public string? ItemId { get; init; }
+    public int? AttributeId { get; init; }
+    public bool RequirePositive { get; init; }
+    public List<DogmaFormula> Arguments { get; init; } = [];
+}
+public sealed record DogmaGraph
+{
+    public Dictionary<int, DogmaAttribute> Definitions { get; init; } = [];
+    public List<DogmaItem> Items { get; init; } = [];
+    public List<DogmaModifier> Modifiers { get; init; } = [];
+
+# Lines 234-261
+    public static IReadOnlyList<DogmaItem> Select(IReadOnlyList<DogmaItem> items, DogmaItem source, string domain,
+        string function, int? groupId = null, int? skillId = null)
+    {
+        var context = domain switch { "itemID" => source.Id, "shipID" => source.ShipId, "charID" => source.OwnerId,
+            "otherID" => source.OtherId, "structureID" => StructureContext(items,source), _ => throw new EngineException("DOGMA_DOMAIN", domain) };
+        if (function is not ("ItemModifier" or "LocationModifier" or "LocationGroupModifier" or "LocationRequiredSkillModifier" or "OwnerRequiredSkillModifier"))
+            throw new EngineException("DOGMA_FUNCTION", function);
+        if (function == "LocationGroupModifier" && groupId is null || function is "LocationRequiredSkillModifier" or "OwnerRequiredSkillModifier" && skillId is null)
+            throw new EngineException("DOGMA_SELECTOR", "Missing group or skill filter.");
+        if (context is null) return [];
+        if (!items.Any(i => i.Id == context)) throw new EngineException("DOGMA_CONTEXT", context);
+        return items.Where(target => function switch {
+            "ItemModifier" => target.Id == context,
+            "LocationModifier" => target.LocationId == context,
+            "LocationGroupModifier" => target.LocationId == context && target.GroupId == groupId,
+            "LocationRequiredSkillModifier" => target.LocationId == context && target.RequiredSkills.ContainsKey(skillId!.Value),
+            "OwnerRequiredSkillModifier" => target.OwnerId == context && target.RequiredSkills.ContainsKey(skillId!.Value), _ => false
+        }).OrderBy(i => i.Id, StringComparer.Ordinal).ToArray();
+    }
+    private static string? StructureContext(IReadOnlyList<DogmaItem> items,DogmaItem source)
+    {
+        // A verified ship fitting has no controlled structure. This is a resolved
+        // empty domain, not permission to ignore an unknown/relevant domain.
+        var hull=items.SingleOrDefault(i=>i.Id==source.ShipId);
+        if(hull?.CategoryId==6)return null;
+        throw new EngineException("DOGMA_STRUCTURE_CONTEXT","Structure scope is not bound to an admitted ship-only context.");
+    }
+}

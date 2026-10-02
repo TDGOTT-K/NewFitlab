@@ -984,7 +984,6 @@
       "title": "普通配装输入与实例准入",
       "kind": "execution",
       "depends": ["T113"],
-      "gate": "native_instance_data_contract_review",
       "card": "docs/tasks/T114.md",
       "read": [
         "AGENTS.md",
@@ -1035,6 +1034,68 @@
         "src/NEngine.Admission/NativeFitting/Input/EveFitInstanceAdmission.cs",
         "tests/NEngine.Integration.Tests/NativeFitting/Input/EveFitInstanceAdmissionTests.cs",
         "docs/specs/native-fit-instances.md"
+      ],
+      "read_budget_bytes": 300000,
+      "session_timeout_seconds": 14400,
+      "suites": ["build", "dotnet", "handoff"]
+    },
+    {
+      "id": "T115",
+      "title": "单effect声明修改器展开",
+      "kind": "execution",
+      "depends": ["T114"],
+      "gate": "native_declarative_instance_contract_review",
+      "card": "docs/tasks/T115.md",
+      "read": [
+        "AGENTS.md",
+        "ARCHITECTURE.md",
+        "LEDGER.json",
+        "docs/COORDINATION.md",
+        "docs/ACCEPTANCE.md",
+        "docs/requests/T900/native-declarative-effects.md",
+        "docs/requests/T900/native-declarative-sources/",
+        "docs/specs/eve-static-data.md",
+        "src/NEngine.Admission/EveStaticData/",
+        "src/NEngine.Admission/NativeFitting/Input/",
+        "src/NEngine.Admission/NativeFitting/Instances/",
+        "src/NEngine.Admission/NativeFitting/Effects/Declarative/",
+        "src/NEngine.Admission/NativeFitting/Effects/Selectors/",
+        "src/NEngine.Admission/NEngine.Admission.csproj",
+        "tests/NEngine.Integration.Tests/NEngine.Integration.Tests.csproj",
+        "tests/NEngine.Integration.Tests/EveStaticData/StaticDataFixture.cs",
+        "tests/NEngine.Integration.Tests/NativeFitting/Input/",
+        "tests/NEngine.Integration.Tests/Dogma/Fixtures/NativeFixtureSource.cs",
+        "tests/NEngine.Integration.Tests/Dogma/Fixtures/NativeFixtureExporter.cs",
+        "tests/NEngine.Integration.Tests/Dogma/Fixtures/native-graphs.json"
+      ],
+      "oracle_read": [
+        "oracle/raw/src/src/NEngine.Core/Dogma/DogmaDeclarativeModifiers.cs",
+        "oracle/raw/src/src/NEngine.Core/Dogma/EveSemanticTargets.cs",
+        "oracle/raw/src/src/NEngine.Core/Dogma/EveSemanticPayloadSignatures.cs"
+      ],
+      "machine_read": [
+        "tests/fixtures/eve-static-data/",
+        "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json",
+        "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-all-skills.request.json",
+        "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.request.json",
+        "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-all-skills.request.json",
+        "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.snapshot.json",
+        "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-all-skills.snapshot.json",
+        "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.snapshot.json",
+        "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-all-skills.snapshot.json"
+      ],
+      "write": [
+        "src/NEngine.Admission/NativeFitting/Effects/Declarative/",
+        "src/NEngine.Admission/NativeFitting/Effects/Selectors/",
+        "tests/NEngine.Integration.Tests/NativeFitting/Effects/Declarative/",
+        "tests/NEngine.Integration.Tests/NativeFitting/Effects/Selectors/",
+        "docs/specs/native-declarative-effects.md",
+        "docs/requests/T115/"
+      ],
+      "outputs": [
+        "src/NEngine.Admission/NativeFitting/Effects/Declarative/EveDeclarativeEffectExpansion.cs",
+        "tests/NEngine.Integration.Tests/NativeFitting/Effects/Declarative/EveDeclarativeEffectExpansionTests.cs",
+        "docs/specs/native-declarative-effects.md"
       ],
       "read_budget_bytes": 300000,
       "session_timeout_seconds": 14400,

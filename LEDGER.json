@@ -77,7 +77,8 @@
     "T105_complete_math_patch_and_presealed_consumption", "T900_numeric_evidence_direct_asset_binding",
     "T900_static_workflow_scope", "T900_static_query_bridge_preflight", "T900_native_static_data_admission",
     "T900_native_instance_admission_scope", "T112_cold_query_semantics_blockers",
-    "T113_fixed_git_assets_and_numeric_bits", "T113_data_api_for_native_instances"],
+    "T113_fixed_git_assets_and_numeric_bits", "T113_data_api_for_native_instances",
+    "T114_frozen_reading_windows_provenance"],
   "product_acceptance": "27 个产品/质量能力单元均未在新引擎验收；准备成果不折算产品百分比。",
   "not_verified": [
     "全部 EVE 静态/战斗机制和脚本/MCP 产品流程",
@@ -87,7 +88,7 @@
     "外部检查点/回放文件、完整脚本与控制回放、派生剧本和控制视野"
   ],
   "foundation_bridges": {
-    "eve_static_data": "T113独立31原文件/12表冷准入、完整原记录/来源、七核心metadata及引用、显式/默认值原位；仅数据与来源，当前主线接受以board current为准，效果与构图未验收",
+    "eve_static_data": "T113独立31原文件/12表冷准入、完整原记录/来源、七核心metadata及引用、显式/默认值原位；已精确集成并主线接受，仅数据与来源，当前性以board为准，效果与构图未验收",
     "attribute_compiler": "静态 DAG 根闭包、公式、界限、槽映射和有序根缓存；T103 四真实图13051根适配产物，验收以 board current 为准",
     "attribute_checkpoint": "注册属性表自动结算/销毁/快照/哈希，保存守卫/动态池/句柄代次/待重算",
     "exact_differential": "固定 schema、逐位及事件序列比较、有界运行器；T106 八基础目录/105真实字段/七JSON叶变异已评审集成，接受以current为准；独立新EVE仍归gated T110",
@@ -126,7 +127,10 @@
       "native_data_integrated_head": "a6183afe4e8ac87d23b414697185faea03891c8f",
       "native_instance_task": "T114",
       "native_instance_scope": "docs/requests/T900/native-instance-admission.md",
-      "native_instance_gate": "native_instance_data_contract_review",
+      "native_instance_gate": "cleared_data_api_and_frozen_reading_windows_review",
+      "native_effect_expansion_task": "T115",
+      "native_effect_expansion_scope": "docs/requests/T900/native-declarative-effects.md",
+      "native_effect_expansion_gate": "native_declarative_instance_contract_review",
       "sequence": "真实图冷查询与来源绑定；原生request/固定数据构图；Host及实际步骤解释",
       "product_decisions": "兼容/校准提交/部署等未决不阻挡只读计算；依赖政策的实现仍等待客户决定",
       "combat_migration_gate": "unchanged"
