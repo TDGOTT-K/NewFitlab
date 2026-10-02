@@ -1,6 +1,6 @@
 # T103：原生静态图的基础来源与专用导出
 
-状态：第二个有界来源调查已批准；机器导图须先核完基础来源，不把补集当完整 SDE。
+状态：主控与独立只读代理已核基础来源，批准四图专用导出；不把补集当完整 SDE。
 回应执行者问题 126、129、130；不改活跃卡的写入范围或固定断言。
 
 ## 调查阅读包
@@ -31,10 +31,25 @@ build、archive 和 selection，并检查重复记录 DeepEquals。基础 helper
 
 ## 导出边界
 
-在主控核清基础来源后批准固定 2～4 图：rifter/caracal-heavy 的默认技能与全 5 级。
+批准固定四图：rifter/caracal-heavy 原文技能和 published 511 技能全 5 级。
+原文各有 7 项 level 5 且 omittedSkills=untrained；不能将“默认”理解成无技能。
 允许执行者在原 Fixtures 写专用冻结导出器，仅作为测试依赖旧 DLL；不扩通用 SDE 导入。
 必须使用冻结入口和真实固定记录，不拼造默认值，不使用测试的 mutate/未知技能变体。
 保留有序根、完整 snapshot、原图、图/trace/输入哈希、数据身份及适用范围。
 缺来源或 Unsupported 必须保留失败与最小复现，不能删断言、删根或换受控图充数。
 
 不修改旧仓库、Kernel API、产品文件政策或机制行为，不解除迁移/注册门控。
+
+## 来源核验与身份限制
+
+DogmaTests.Fixture 3542 字节没有人工游戏值，补集合并后生成测试 ZIP，再用 SdeCompiler.Import。
+基础 provenance 的官方 fixed-build URL、build 3503375 与原 archive SHA 一致；
+bounds/online/carrier/skills 为同版固定依赖，未传 mutate，不使用人工未知技能变体。
+五目录按 base→bounds→online→carrier→skills 核 26 JSONL；全部 SHA 与 records/ids 对应，
+单文件零重复/空行，73 条跨目录重复均 DeepEquals 相同，当前跳过重复未隐藏数据冲突。
+独立第二包实际正文 30847 字节，未将约 2MB JSONL 正文送入模型。
+
+这是固定 provenance 声明的官方精确记录子集，不是本次重新下载或验证完整官方 archive。
+测试重打包 ZIP 的 sourceLock URL=example.invalid 是导入包装，snapshot Source.ArchiveSha256
+必须等于该派生 ZIP SHA；原官方 archive SHA 单列，不能互相改名或写成完整 SDE 覆盖。
+每图仍须实际导出及逐根差分，来源通过不证明新适配器已支持全部根。
