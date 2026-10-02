@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "execution_enabled": false,
+  "execution_enabled": true,
   "max_workers": 4,
   "tasks": [
     {

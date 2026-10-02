@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "mode": "preparation",
+  "mode": "execution",
   "preparation": [
     {
       "id": "T010",

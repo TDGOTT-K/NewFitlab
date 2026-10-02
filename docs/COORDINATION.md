@@ -17,7 +17,8 @@ worktree 共用同一事务数据库，执行者不争抢修改 LEDGER。
 
 execution_enabled=false 时，ready 不提供执行卡，launch 在任何认领、worktree 或进程创建前拒绝。
 `dispatch-plan` 仅生成数据；不会调用模型。实际执行入口只有明确授权后由主控启用的 launch。
-当前没有创建/启动任何约 250k 执行会话；离线测试的普通 Python 子进程不是模型会话。
+新主控已获首批施工授权；实际执行数量与连接验收状态从 LEDGER 和 board coordinator 恢复。
+离线测试的普通 Python 子进程不是模型会话，首张真实任务必须先完成连接试运行。
 
 CLI 连接依据：OpenAI 官方 non-interactive 文档
 https://developers.openai.com/codex/noninteractive/ ，以及本机 `codex exec --help`。
