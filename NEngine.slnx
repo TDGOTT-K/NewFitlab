@@ -13,6 +13,7 @@
     <Project Path="src/NEngine.Kernel/NEngine.Kernel.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/NEngine.Testing/NEngine.Testing.csproj" />
     <Project Path="tests/NEngine.Integration.Tests/NEngine.Integration.Tests.csproj" />
     <Project Path="tests/NEngine.Kernel.Tests/NEngine.Kernel.Tests.csproj" />
     <Project Path="tests/NEngine.Architecture.Tests/NEngine.Architecture.Tests.csproj" />

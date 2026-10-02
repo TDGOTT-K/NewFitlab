@@ -199,6 +199,9 @@
         "dependencies": {
           "NEngine.Kernel": "[0.1.0, )"
         }
+      },
+      "nengine.testing": {
+        "type": "Project"
       }
     }
   }
