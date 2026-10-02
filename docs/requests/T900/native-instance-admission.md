@@ -76,7 +76,11 @@ TypeDogma 为 EveTypeDogmaMetadata，Record.Id 是类型 ID；Attributes/Effects
 可在同布局表达。已读 StaticDataFixture 只作为测试取源/封存示例，不能在生产引用测试程序集。
 正常固定输入仍使用已封存的原 manifest 和原字节；合成控制不能冒称官方数据。
 
-实际窗口正文约155382B，packet因整份计量五个窗口文件为279863B。
-为本卡尚未生成的冷实现预留70000B：保守packet限360000B，实际窗口正文限240000B。
-这只校准施工前的文件计量，不增加旧阅读窗口、产品范围或约100k token的会话拆分要求。
-超过任一实际预算先提交拆分建议，不能凭保守文件预算通读被排除的旧段落。
+五个大文件只需要指定窗口，整份文件计量会挤占本卡冷实现空间。
+使用绑定完整冻结源SHA及精确行段的只读摘录作为正文，原oracle资产仍完整封存用于测试。
+摘录位于 docs/requests/T900/native-instance-sources/；五个原文件都逐Git blob核对固定提交，
+manifest记录原SHA、准确起止行、原行段SHA及摘录文件SHA/字节。摘录总33497B，没有改写源码行。
+执行者从此正文包读指定段落；原EveFitting、DogmaGraph、FittingCompiler、Sde、TargetCounts全文
+不再作为该卡正文计量或阅读许可，oracle生成和冻结差分仍使用完整原资产。
+保守packet限300000B，实际窗口正文限240000B，不增加旧阅读窗口、产品范围或约100k token要求。
+超过任一实际预算先提交拆分建议，不能通读被排除的旧段落。

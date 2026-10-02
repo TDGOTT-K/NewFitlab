@@ -1,0 +1,14 @@
+# Frozen reading windows
+
+Source: src/NEngine.Core/Fitting/FittingCompiler.cs
+Commit: d45e7547f6daba2a9d94707ac30d85b2e60b59c8
+Source SHA-256: 4779fa1b79df23f7e047acafcf14d99d4d2db6d11f7e7aa21f97e498804dc567
+Source Git blob: 782e2c24c22020a250585e58a23617505a236a68
+
+# Lines 241-245
+    internal static void CheckId(string id)
+    {
+        if (id is null || !Regex.IsMatch(id, "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$", RegexOptions.CultureInvariant))
+            throw new EngineException("INVALID_ID", "Identity must be 1..80 ASCII letters, digits, '.', '_' or '-'.");
+    }
+
