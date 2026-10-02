@@ -9,14 +9,16 @@
 
 ## 缺口与最小边界
 
-现有 dotnet 证据绑定原版 oracle，不绑定 oracle/patched。
-运行期间的产物检查不能保证后续 DLL、清单或源集合变化使接受证据失效。
-不能将尚未生成的 patched 加入所有基础卡的全局 dotnet 前置条件，造成依赖接受循环。
-增加仅 T105 必需的 patched-oracle 身份 suite；原 build/dotnet/handoff 定义与预算保持。
+dotnet 的原定义仅绑定原版 oracle；独立身份证据不能证明重建后的 patched 已被数值测试。
+主线按 numeric-oracle-binding.md 追加 dotnet 可选资产输入，直接绑定实际消费字节。
+可选缺失指纹不要求提前生成或接受 patched；无消费者的基础 checkout 不产生 ready 循环。
+仅 T105 必需 patched-oracle 身份 suite；build/handoff 定义及各预算保持，
+dotnet 只追加资产输入，命令、180 秒、测试数门槛与断言不变。执行者冻结定义和原回执保留。
 
 允许修改 scripts/workboard/model.py、scripts/workboard/evidence.py，
 新增 tests/tooling/test_asset_inputs.py；只增加显式资产输入的指纹语义与实际回归。
 任务契约修改限定 docs/plan/tasks.json、docs/tasks/T105.md 和本任务专属 T900 请求。
+数字消费绑定的追加配置与局部反例范围由 numeric-oracle-binding.md 单独限定。
 T105 原允许写路径不扩大；共享 API、原版 oracle、断言、精度、差分豁免和迁移门控不变。
 
 ## 资产与时序

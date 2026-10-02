@@ -1,7 +1,9 @@
+import hashlib
+import json
 import sys
 from unittest.mock import patch
 
-from support import BoardCase
+from support import REPO, BoardCase
 from workboard.evidence import catalog, inspect, run_suite
 from workboard.model import fingerprint
 
@@ -44,6 +46,63 @@ class AssetInputTests(BoardCase):
         by_id = {item["id"]: item for item in catalog(self.root, self.suites)}
         self.assertFalse(by_id[receipt["id"]]["current"])
         self.assertIn("source_changed", by_id[receipt["id"]]["reasons"])
+
+    def numeric_spec(self, code=None):
+        configured = json.loads((REPO / "docs/plan/tasks.json").read_text(encoding="utf-8"))["suites"]["dotnet"]
+        spec = self.spec(configured.get("asset_inputs", []), code)
+        spec["inputs"] = configured["inputs"]
+        return spec
+
+    def test_resealed_identity_does_not_revalidate_the_old_numeric_consumer(self):
+        numeric = self.record("numeric-consumer", self.numeric_spec())
+        self.source.write_bytes(b"replacement source")
+        self.dll.write_bytes(b"replacement output")
+        hashes = {"source": hashlib.sha256(self.source.read_bytes()).hexdigest(),
+                  "output": hashlib.sha256(self.dll.read_bytes()).hexdigest()}
+        self.manifest.write_text(json.dumps(hashes), encoding="utf-8")
+        code = "import hashlib, json; from pathlib import Path; "
+        code += "m = json.loads(Path('oracle/patched/ORACLE.json').read_text()); "
+        code += "assert m['source'] == hashlib.sha256(Path('oracle/patched/src/Core.cs').read_bytes()).hexdigest(); "
+        code += "assert m['output'] == hashlib.sha256(Path('oracle/patched/bin/NEngine.Core.dll').read_bytes())"
+        code += ".hexdigest()"
+        identity = self.record("replacement-identity", self.spec(code=code))
+        self.assertTrue(inspect(self.root, identity, self.suites)["current"])
+        self.assert_stale(numeric)
+
+    def test_configured_numeric_inputs_bind_assets_helpers_and_nested_outputs(self):
+        helpers = [self.root / name for name in ("tools/oracle-patch.ps1", "tools/build-patched-oracle.ps1",
+                   "docs/requests/T105/OracleSyntax.cs", "docs/requests/T105/oracle_patch.py")]
+        for path in helpers:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(b"approved helper")
+        for path in [self.manifest, self.source, self.dll] + helpers:
+            with self.subTest(path=path):
+                numeric = self.record("numeric-consumer", self.numeric_spec())
+                before = path.read_bytes()
+                path.write_bytes(before + b" changed after testing")
+                self.assert_stale(numeric)
+                path.write_bytes(before)
+                self.assertTrue(inspect(self.root, numeric, self.suites)["current"])
+        for name in ("bin", "obj", "__pycache__"):
+            with self.subTest(directory=name):
+                numeric = self.record("numeric-consumer", self.numeric_spec())
+                target = self.dll.parent / "nested" / name / "new.dat"
+                target.parent.mkdir(parents=True)
+                target.write_bytes(b"untested output")
+                self.assert_stale(numeric)
+                target.unlink()
+
+    def test_configured_numeric_inputs_allow_missing_assets_then_detect_generation(self):
+        for path in (self.source, self.dll, self.manifest):
+            path.unlink()
+        self.source.parent.rmdir()
+        self.dll.parent.rmdir()
+        numeric = self.record("numeric-consumer", self.numeric_spec("assert 2 + 2 == 4"))
+        for name in ("oracle/patched/ORACLE.json", "oracle/patched/src/", "oracle/patched/bin/"):
+            self.assertEqual("MISSING", numeric["source"]["files"][name])
+        self.dll.parent.mkdir()
+        self.dll.write_bytes(b"generated after verification")
+        self.assert_stale(numeric)
 
     def test_ignored_manifest_source_and_output_changes_invalidate_real_receipt(self):
         for path in (self.manifest, self.source, self.dll):

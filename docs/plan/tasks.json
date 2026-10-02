@@ -933,7 +933,16 @@
         "oracle/raw/export.tar",
         "oracle/raw/bin/",
         "oracle/raw/src/",
-        "docs/contracts/"
+        "docs/contracts/",
+        "oracle/patched/ORACLE.json",
+        "tools/oracle-patch.ps1",
+        "tools/build-patched-oracle.ps1",
+        "docs/requests/T105/OracleSyntax.cs",
+        "docs/requests/T105/oracle_patch.py"
+      ],
+      "asset_inputs": [
+        {"path": "oracle/patched/src/", "exclude_dirs": ["bin", "obj"]},
+        {"path": "oracle/patched/bin/", "exclude_dirs": []}
       ],
       "command": [
         "pwsh",
