@@ -22,6 +22,10 @@ internal static class StaticQueryPlanner
         StaticSnapshotDocument document,
         IReadOnlyList<StaticAttributeQuery> queries)
     {
+        var validated = DogmaProgramCompiler.Compile(document.Graph, Array.Empty<AttributeKey>());
+        if (!validated.Compiled)
+            return new(null, StaticAdmissionError.GraphInvalid,
+                validated.Location.Length == 0 ? validated.Error.ToString() : validated.Location);
         var preparations = new StaticQueryPreparation[queries.Count];
         var roots = new List<AttributeKey>();
         var rootQueries = new List<int>();
@@ -73,7 +77,7 @@ internal static class StaticQueryPlanner
                 result.Location.Length == 0 ? result.Error.ToString() : result.Location);
         }
         var compiled = roots.Count == 0
-            ? null
+            ? validated.Value
             : DogmaProgramCompiler.Compile(document.Graph, roots).Value;
         return new(new AdmittedStaticQuery(document, queries, preparations, compiled,
             rootQueries.ToArray(), stopIndex), StaticAdmissionError.None, "");

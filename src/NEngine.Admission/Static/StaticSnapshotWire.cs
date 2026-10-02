@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Globalization;
-using System.IO;
 using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
@@ -30,7 +29,7 @@ internal sealed class StaticSnapshotDocument
     internal required IReadOnlySet<string> BaselineKeys { get; init; }
 }
 
-internal static class StaticSnapshotWire
+internal static partial class StaticSnapshotWire
 {
     private const string Version = "eve-fitting-graph-snapshot-v1";
     private static readonly HashSet<string> DoubleFields = new(StringComparer.Ordinal)
@@ -50,17 +49,17 @@ internal static class StaticSnapshotWire
         RejectUnknown(root, "version", "source", "fitHash", "graphHash", "baseTracesHash",
             "evaluationKeys", "graph");
         var version = RequiredString(root, "version");
-        var source = ParseSource(root.GetProperty("source"));
+        var source = ParseSource(RequiredProperty(root, "source"));
         var fitHash = RequiredHash(root, "fitHash");
         var graphHash = RequiredHash(root, "graphHash");
         var baseTracesHash = RequiredHash(root, "baseTracesHash");
-        var evaluationKeys = ParseKeys(root.GetProperty("evaluationKeys"));
-        var graphElement = root.GetProperty("graph");
+        var evaluationKeys = ParseKeys(RequiredProperty(root, "evaluationKeys"));
+        var graphElement = RequiredProperty(root, "graph");
         RequireObject(graphElement, "graph");
         var graphJson = graphElement.GetRawText();
         var graph = FrozenGraphAdapter.Read(graphJson);
         var parsed = ParseGraphMetadata(graphElement, evaluationKeys);
-        var computedGraphHash = CanonicalHash(graphElement);
+        var computedGraphHash = TypedGraphHash(graphElement);
         var metadata = new StaticSnapshotMetadata(version, source, fitHash, graphHash, baseTracesHash,
             HashUtf8(json), ReadOnly(evaluationKeys), parsed.Definitions, parsed.Items, parsed.Modifiers);
         return new StaticSnapshotDocument
@@ -87,7 +86,7 @@ internal static class StaticSnapshotWire
         RejectUnknown(element, "buildNumber", "archiveSha256", "indexSha256", "ruleVersion");
         var archive = RequiredHash(element, "archiveSha256");
         var index = RequiredHash(element, "indexSha256");
-        return new(element.GetProperty("buildNumber").GetInt32(), archive, index,
+        return new(RequiredInt32(element, "buildNumber"), archive, index,
             RequiredString(element, "ruleVersion"));
     }
 
@@ -99,7 +98,7 @@ internal static class StaticSnapshotWire
         var seen = new HashSet<string>(StringComparer.Ordinal);
         foreach (var entry in element.EnumerateArray())
         {
-            var key = entry.GetString() ?? throw new JsonException("Evaluation key cannot be null.");
+            var key = StringValue(entry, "evaluationKeys");
             ParseKey(key, "evaluationKeys");
             if (!seen.Add(key)) throw new JsonException("Duplicate evaluation key: " + key);
             keys.Add(key);
@@ -110,9 +109,9 @@ internal static class StaticSnapshotWire
     private static ParsedGraph ParseGraphMetadata(JsonElement graph, IReadOnlyList<string> evaluationKeys)
     {
         RejectUnknown(graph, "definitions", "items", "modifiers");
-        var definitions = ParseDefinitions(graph.GetProperty("definitions"));
-        var items = ParseItems(graph.GetProperty("items"));
-        var modifiers = ParseModifiers(graph.GetProperty("modifiers"));
+        var definitions = ParseDefinitions(RequiredProperty(graph, "definitions"));
+        var items = ParseItems(RequiredProperty(graph, "items"));
+        var modifiers = ParseModifiers(RequiredProperty(graph, "modifiers"));
         foreach (var key in evaluationKeys)
         {
             var parsed = ParseKey(key, "evaluationKeys");
@@ -124,7 +123,7 @@ internal static class StaticSnapshotWire
         {
             var target = new AttributeKey(modifier.TargetId, modifier.TargetAttributeId);
             if (!byTarget.TryGetValue(target, out var existing))
-                byTarget.Add(target, new[] { modifier });
+                byTarget.Add(target, Array.AsReadOnly(new[] { modifier }));
             else
             {
                 var copy = new StaticModifierMetadata[existing.Count + 1];
@@ -152,14 +151,14 @@ internal static class StaticSnapshotWire
             RequireObject(value, "definition");
             RejectUnknown(value, "id", "name", "unitId", "defaultValue", "stackable",
                 "minAttributeId", "maxAttributeId");
-            var definitionId = value.GetProperty("id").GetInt32();
+            var definitionId = RequiredInt32(value, "id");
             if (definitionId != id) throw new JsonException("Definition key does not match its id.");
             if (!result.TryAdd(id, new(
                     id,
                     NullableString(value, "name"),
                     NullableInt(value, "unitId"),
                     NullableDouble(value, "defaultValue"),
-                    value.GetProperty("stackable").GetBoolean(),
+                    RequiredBoolean(value, "stackable"),
                     NullableInt(value, "minAttributeId"),
                     NullableInt(value, "maxAttributeId"))))
                 throw new JsonException("Duplicate definition.");
@@ -179,11 +178,11 @@ internal static class StaticSnapshotWire
             var id = RequiredString(item, "id");
             var skills = ParseIntMap(item, "requiredSkills");
             var attributes = ParseValues(item, "attributes");
-            var metadata = new StaticItemMetadata(id, item.GetProperty("typeId").GetInt32(),
-                item.GetProperty("groupId").GetInt32(), item.GetProperty("categoryId").GetInt32(),
+            var metadata = new StaticItemMetadata(id, RequiredInt32(item, "typeId"),
+                RequiredInt32(item, "groupId"), RequiredInt32(item, "categoryId"),
                 RequiredString(item, "ownerId"), RequiredString(item, "shipId"),
                 NullableString(item, "locationId"), NullableString(item, "otherId"),
-                item.GetProperty("online").GetBoolean(), item.GetProperty("overheated").GetBoolean(),
+                RequiredBoolean(item, "online"), RequiredBoolean(item, "overheated"),
                 new ReadOnlyDictionary<int, int>(skills),
                 new ReadOnlyDictionary<int, StaticValueMetadata>(attributes));
             if (!result.TryAdd(id, metadata)) throw new JsonException("Duplicate item: " + id);
@@ -199,7 +198,8 @@ internal static class StaticSnapshotWire
         foreach (var property in element.EnumerateObject())
         {
             var key = CanonicalInteger(property.Name, name);
-            if (!result.TryAdd(key, property.Value.GetInt32())) throw new JsonException("Duplicate key.");
+            if (!result.TryAdd(key, Int32Value(property.Value, name)))
+                throw new JsonException("Duplicate key in " + name + ".");
         }
         return result;
     }
@@ -214,7 +214,7 @@ internal static class StaticSnapshotWire
             var key = CanonicalInteger(property.Name, name);
             RequireObject(property.Value, "attribute value");
             RejectUnknown(property.Value, "value", "origin");
-            var value = new StaticValueMetadata(property.Value.GetProperty("value").GetDouble(),
+            var value = new StaticValueMetadata(RequiredDouble(property.Value, "value"),
                 NullableString(property.Value, "origin"));
             if (!result.TryAdd(key, value)) throw new JsonException("Duplicate key.");
         }
@@ -238,9 +238,9 @@ internal static class StaticSnapshotWire
                 ? ParseFormula(formulaElement, 0)
                 : null;
             result.Add(new(id, RequiredString(modifier, "sourceId"),
-                modifier.GetProperty("sourceAttribute").GetInt32(), RequiredString(modifier, "targetId"),
-                modifier.GetProperty("targetAttribute").GetInt32(), modifier.GetProperty("operation").GetInt32(),
-                modifier.GetProperty("penaltyEligible").GetBoolean(), modifier.GetProperty("effectId").GetInt32(),
+                RequiredInt32(modifier, "sourceAttribute"), RequiredString(modifier, "targetId"),
+                RequiredInt32(modifier, "targetAttribute"), RequiredInt32(modifier, "operation"),
+                RequiredBoolean(modifier, "penaltyEligible"), RequiredInt32(modifier, "effectId"),
                 NullableString(modifier, "penaltyGroup") ?? "default", formula));
         }
         return result;
@@ -266,35 +266,9 @@ internal static class StaticSnapshotWire
         var attributeId = NullableInt(element, "attributeId");
         if ((itemId is null) != (attributeId is null)) throw new JsonException("Formula reference is incomplete.");
         return new(RequiredString(element, "operation"), NullableDouble(element, "constant"), itemId,
-            attributeId, element.TryGetProperty("requirePositive", out var positive) && positive.GetBoolean(),
+            attributeId, element.TryGetProperty("requirePositive", out var positive)
+                ? BooleanValue(positive, "requirePositive") : false,
             ReadOnly(arguments));
-    }
-
-    private static string RequiredString(JsonElement parent, string name) =>
-        parent.GetProperty(name).GetString() ?? throw new JsonException(name + " cannot be null.");
-
-    private static string? NullableString(JsonElement parent, string name) =>
-        !parent.TryGetProperty(name, out var value) || value.ValueKind == JsonValueKind.Null
-            ? null
-            : value.GetString() ?? throw new JsonException(name + " must be a string.");
-
-    private static int? NullableInt(JsonElement parent, string name) =>
-        !parent.TryGetProperty(name, out var value) || value.ValueKind == JsonValueKind.Null
-            ? null
-            : value.GetInt32();
-
-    private static double? NullableDouble(JsonElement parent, string name) =>
-        !parent.TryGetProperty(name, out var value) || value.ValueKind == JsonValueKind.Null
-            ? null
-            : value.GetDouble();
-
-    private static string RequiredHash(JsonElement parent, string name)
-    {
-        var value = RequiredString(parent, name);
-        if (value.Length != 64 || value.Any(c =>
-                !((c >= '0' && c <= '9') || (c >= 'a' && c <= 'f'))))
-            throw new JsonException(name + " must be a lower-case SHA-256.");
-        return value;
     }
 
     private static int CanonicalInteger(string text, string location)
@@ -315,14 +289,10 @@ internal static class StaticSnapshotWire
         return new(text[..slash], id);
     }
 
-    private static string CanonicalHash(JsonElement element)
-    {
-        using var stream = new MemoryStream();
-        using (var writer = new Utf8JsonWriter(stream)) WriteCanonical(writer, element, null);
-        return Convert.ToHexStringLower(SHA256.HashData(stream.ToArray()));
-    }
-
-    private static void WriteCanonical(Utf8JsonWriter writer, JsonElement element, string? propertyName)
+    private static void WriteCanonical(
+        Utf8JsonWriter writer,
+        JsonElement element,
+        string? propertyName = null)
     {
         if (element.ValueKind == JsonValueKind.Object)
         {
@@ -341,7 +311,11 @@ internal static class StaticSnapshotWire
             writer.WriteEndArray();
         }
         else if (element.ValueKind == JsonValueKind.Number && DoubleFields.Contains(propertyName ?? ""))
-            writer.WriteNumberValue(element.GetDouble());
+        {
+            if (!element.TryGetDouble(out var number) || !double.IsFinite(number))
+                throw new JsonException("Non-finite graph number.");
+            writer.WriteNumberValue(number);
+        }
         else element.WriteTo(writer);
     }
 
