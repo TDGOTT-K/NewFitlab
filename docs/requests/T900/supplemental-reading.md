@@ -51,3 +51,12 @@ IController、Observation、Decision、Intent、Vec3 的声明和默认值，累
 这些参考输入仅用于数值基准，正文合计最多 30000 字节，所有附加阅读最多 62000 字节。
 原始任务包加上述上限必须小于 300000 字节；不扩展 EVE 正文或 Tan/其他函数。
 记录最终来源、SHA-256 和许可；不读旧仓库可变 HEAD，不改变两段约减或公共 API。
+
+## T103：冻结图导出与数据来源
+
+批准 `EveCompiledFit.cs`、`EveFittingGraphSnapshot.cs`、`Serialization.cs`，共 8352 字节；
+以及冻结 `tests/NEngine.Tests/StaticSkillScopeTests.cs` 的 7664 字节和固定静态技能数据的
+`provenance.json` 最多 4096 字节。后两份只用 git show d45e7547 读取，不能读取可变 HEAD。
+追加最多 20112 字节，原包 203222 字节，总包最多 223334/300000 字节。
+接口批准、固定八文件定位和来源核验边界见 `static-graph-adapter.md`。
+不通读 JSONL，不把未知来源改名为真实 SDE，不解除机制迁移门控。
