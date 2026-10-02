@@ -1,5 +1,10 @@
 # 接手入口
 
+正式主控由用户另开的约 250k 会话承担。先读 `docs/COORDINATOR.md` 并运行
+`python scripts/board.py coordinator`；不需要加载准备会话的历史，也不等待准备者继续处理技术问题。
+用户准备正式开工时，可把 `docs/COORDINATOR-PROMPT.md` 的全文作为新主控首条消息；
+该提示词包含首批施工授权，尚未打算开工时只指定接任角色即可。
+
 当前范围是执行会话开工前准备。运行框架与协作工具存在，但 EVE 产品功能尚未迁移验收。
 历史产品与用户决定仍可从 `doc/ClaudeCode-上下文交接.md` 定向溯源。
 
@@ -39,6 +44,7 @@ SDK 可用 `NENGINE_DOTNET_ROOT` 指向固定 10.0.401；无本地 SDK 时复用
 ## 开启后续施工
 
 本会话没有开启执行。后续必须取得用户启动施工的明确授权，由架构主控修改并提交
-`docs/plan/tasks.json` 的 execution_enabled；不由客户逐项调度。
+`docs/plan/tasks.json` 的 execution_enabled 与 LEDGER.mode，然后运行 handoff suite 刷新阶段证据；
+不由客户逐项调度。仅接任角色时保留开关关闭。
 之后主控按 COORDINATION 执行 ready → launch → poll/inbox → 检查/集成/验证 → accept 循环。
 遇到产品取舍才问客户。没有持续运行的主控时，工具本身不会在后台无限创建会话。

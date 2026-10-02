@@ -45,7 +45,15 @@ def report(root, plan, tasks, board):
 
 def dispatch_plan(root, plan, tasks, board, limit=4):
     selected = []
-    for task_id in board.ready(plan, tasks):
+    running = sum(c["state"] == "running" for c in board.claims().values())
+    limit = min(limit, plan.get("max_workers", 4) - running)
+    if limit <= 0:
+        return []
+    config_path = Path(root) / "docs/plan/coordinator.json"
+    priority = read_json(config_path)["first_wave_priority"] if config_path.is_file() else []
+    ready = board.ready(plan, tasks)
+    ready.sort(key=lambda task_id: priority.index(task_id) if task_id in priority else len(priority))
+    for task_id in ready:
         task = tasks[task_id]
         if task["kind"] != "execution":
             continue

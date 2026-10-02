@@ -83,5 +83,13 @@
     "event_recording": "有界输出缓冲、规范滚动事件摘要、序号/cause；读取不改模拟哈希",
     "session_replay": "原子未来输入、revision、录制前缀、检查点分叉及同定义重放；非外部文件契约",
     "boundary_source": "30 个冻结源码锚点及校验；T102 剩六类真实同刻冲突与嵌套语义"
+  },
+  "coordination": {
+    "entry": "docs/COORDINATOR.md",
+    "role_card": "docs/tasks/T900-coordination.md",
+    "context_target": "approximately 250k",
+    "requires_original_preparer": false,
+    "restart_command": "python scripts/board.py coordinator",
+    "real_transport_pilot_pending": true
   }
 }

@@ -10,20 +10,22 @@ from workboard.model import load_plan, packet, read_json
 from workboard.report import dispatch_plan, report
 from workboard.store import Board
 from workboard.scope import check_scope
+from workboard.coordinator import coordinator_packet
+from workboard.integration import review_packet
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
     subs = parser.add_subparsers(dest="command", required=True)
-    for name in ("status", "ready", "check", "dispatch-plan"):
+    for name in ("status", "ready", "check", "dispatch-plan", "coordinator"):
         subs.add_parser(name)
     verify = subs.add_parser("verify")
     verify.add_argument("suite")
     scope = subs.add_parser("scope")
     scope.add_argument("task")
     scope.add_argument("--base", required=True)
-    for name in ("launch", "poll"):
+    for name in ("launch", "poll", "review-packet"):
         child = subs.add_parser(name)
         child.add_argument("task")
     for name in ("packet", "claim", "heartbeat", "submit", "accept", "recover", "message"):
@@ -37,11 +39,18 @@ def main():
             child.add_argument("--details", type=Path, required=True)
         if name == "recover":
             child.add_argument("--reason", required=True)
+        if name == "accept":
+            child.add_argument("--integrated-head")
         if name == "message":
             child.add_argument("--kind", required=True, choices=["question", "decision", "handoff", "blocker"])
             child.add_argument("--body", required=True)
     inbox = subs.add_parser("inbox")
     inbox.add_argument("--after", type=int, default=0)
+    inbox.add_argument("--limit", type=int, default=50)
+    checkpoint = subs.add_parser("coordinator-save")
+    checkpoint.add_argument("--owner", required=True)
+    checkpoint.add_argument("--cursor", type=int, required=True)
+    checkpoint.add_argument("--note", required=True)
     args = parser.parse_args()
     plan, tasks = load_plan(args.root)
     board = Board(args.root)
@@ -49,6 +58,12 @@ def main():
         command = args.command
         if command == "status":
             result = report(args.root, plan, tasks, board)
+        elif command == "coordinator":
+            result = coordinator_packet(args.root, plan, tasks, board)
+        elif command == "coordinator-save":
+            result = board.checkpoint_coordinator(args.owner, args.cursor, args.note)
+        elif command == "review-packet":
+            result = review_packet(args.root, tasks[args.task], board.claims()[args.task])
         elif command == "ready":
             result = board.ready(plan, tasks)
         elif command == "dispatch-plan":
@@ -83,7 +98,7 @@ def main():
             selected = [e["id"] for e in evidence if e["current"] and e["suite"] in task["suites"]]
             if any(not any(e["current"] and e["suite"] == s for e in evidence) for s in task["suites"]):
                 raise ValueError("required evidence is missing, failed, or stale")
-            result = board.accept(task, args.owner, selected)
+            result = board.accept(task, args.owner, selected, args.integrated_head)
         elif command == "recover":
             result = board.recover(args.task, args.owner, args.reason)
         elif command == "message":
@@ -91,7 +106,7 @@ def main():
                 raise ValueError("unknown task")
             result = board.message(args.task, args.owner, args.kind, args.body)
         else:
-            result = board.inbox(args.after)
+            result = board.inbox(args.after, args.limit)
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return 0
     finally:

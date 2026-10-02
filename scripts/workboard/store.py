@@ -7,6 +7,7 @@ from pathlib import Path
 
 from .model import fingerprint, git, overlaps, read_json
 from .evidence import catalog
+from .integration import verify_integration
 
 
 class Board:
@@ -30,6 +31,9 @@ class Board:
               body TEXT, created REAL);
             CREATE TABLE IF NOT EXISTS acceptances (
               task TEXT PRIMARY KEY, reviewer TEXT, head TEXT, stamp TEXT, evidence TEXT, created REAL);
+            CREATE TABLE IF NOT EXISTS coordinator (
+              singleton INTEGER PRIMARY KEY CHECK(singleton=1), owner TEXT, cursor INTEGER,
+              note TEXT, head TEXT, updated REAL);
         """)
 
     def close(self):
@@ -142,10 +146,28 @@ class Board:
         self.db.execute("INSERT INTO messages(task,author,kind,body,created) VALUES (?,?,?,?,?)",
                         (task_id, author, kind, body, time.time()))
 
-    def inbox(self, after=0):
-        return [dict(row) for row in self.db.execute("SELECT * FROM messages WHERE seq>? ORDER BY seq", (after,))]
+    def inbox(self, after=0, limit=1000):
+        if after < 0 or not 1 <= limit <= 1000:
+            raise ValueError("invalid inbox cursor or page size")
+        return [dict(row) for row in self.db.execute("SELECT * FROM messages WHERE seq>? ORDER BY seq LIMIT ?",
+                                                    (after, limit))]
 
-    def accept(self, task, reviewer, evidence):
+    def coordinator_state(self):
+        row = self.db.execute("SELECT * FROM coordinator WHERE singleton=1").fetchone()
+        return dict(row) if row else {"owner": None, "cursor": 0, "note": "", "head": None}
+
+    def checkpoint_coordinator(self, owner, cursor, note):
+        if len(note) > 4000:
+            raise ValueError("coordinator note exceeds 4000 characters; move detailed decisions into task requests")
+        with self.transaction():
+            last = self.db.execute("SELECT COALESCE(MAX(seq),0) FROM messages").fetchone()[0]
+            if not 0 <= cursor <= last:
+                raise ValueError("cannot acknowledge messages that do not exist")
+            self.db.execute("INSERT OR REPLACE INTO coordinator VALUES (1,?,?,?,?,?)",
+                            (owner, cursor, note, git(self.root, "rev-parse", "HEAD"), time.time()))
+        return self.coordinator_state()
+
+    def accept(self, task, reviewer, evidence, integrated_head=None):
         with self.transaction():
             row = self.claims().get(task["id"])
             if row is None or row["state"] not in ("submitted", "accepted") or row["owner"] == reviewer:
@@ -157,8 +179,10 @@ class Board:
                 raise ValueError("worker returned without a new commit")
             if any(not (self.root / path).is_file() for path in task.get("outputs", [])):
                 raise ValueError("required task output missing from integrated checkout")
-            # A passing old checkout cannot stand in for integration of the worker's actual commit.
-            git(self.root, "merge-base", "--is-ancestor", details["head"], "HEAD")
+            git(self.root, "diff", "--quiet", "HEAD")
+            mapping = verify_integration(self.root, task, details, integrated_head)
+            details["integration"] = mapping
+            self.db.execute("UPDATE claims SET details=? WHERE task=?", (json.dumps(details), task["id"]))
             stamp = fingerprint(self.root, task["read"] + task["write"] + [task["card"]])
             self.db.execute("INSERT OR REPLACE INTO acceptances VALUES (?,?,?,?,?,?)",
                             (task["id"], reviewer, git(self.root, "rev-parse", "HEAD"), json.dumps(stamp),

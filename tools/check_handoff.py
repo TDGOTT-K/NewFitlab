@@ -8,18 +8,25 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from workboard.model import load_plan, packet, read_json
 from workboard.report import dispatch_plan
 from workboard.store import Board
+from workboard.evidence import catalog
+from workboard.coordinator import coordinator_packet
 
 
 def main():
     plan, tasks = load_plan(ROOT)
     requirements = read_json(ROOT / "docs/plan/requirements.json")
     ledger = read_json(ROOT / "LEDGER.json")
-    assert plan["execution_enabled"] is False, "preparation handoff must not activate execution"
+    assert ledger["mode"] in ("preparation", "execution"), "unknown project stage"
+    if plan["execution_enabled"]:
+        assert ledger["mode"] == "execution", "execution must have an explicit stage transition"
     assert len(requirements["capabilities"]) == 27, "scope denominator changed; architecture review required"
     ids = {item["id"] for item in requirements["capabilities"]}
     assert all("R%02d" % i in ids for i in range(1, 16)), "historical requirements missing"
+    current = {e["path"] for e in catalog(ROOT, plan["suites"]) if e["current"]}
     for item in requirements["capabilities"]:
-        assert item["state"] == "not_accepted" and not item["product_evidence"], "unproved product acceptance"
+        assert item["state"] in ("not_accepted", "in_progress", "accepted")
+        if item["state"] == "accepted":
+            assert item["product_evidence"] and all(p in current for p in item["product_evidence"])
         assert all(task in tasks for task in item["preparatory_tasks"])
     packets = {task_id: packet(ROOT, task) for task_id, task in tasks.items()}
     for task_id, task in tasks.items():
@@ -32,12 +39,18 @@ def main():
     assert {item["id"] for item in ledger["preparation"]} == {"T010", "T020", "T030", "T040"}
     board = Board(ROOT)
     try:
-        assert dispatch_plan(ROOT, plan, tasks, board) == []
-        assert not any(c["state"] == "running" for c in board.claims().values()), "unexpected active worker"
+        if not plan["execution_enabled"]:
+            assert dispatch_plan(ROOT, plan, tasks, board) == []
+        coordinator = coordinator_packet(ROOT, plan, tasks, board)
+        assert not coordinator["requires_original_preparer"]
+        assert coordinator["reading"]["bytes"] <= 150000
     finally:
         board.close()
     print(json.dumps({"preparation_tasks": 4, "execution_cards": len(tasks) - 4,
-                      "capabilities_not_accepted": 27, "execution_enabled": False,
+                      "capabilities_not_accepted": sum(x["state"] != "accepted"
+                                                       for x in requirements["capabilities"]),
+                      "execution_enabled": plan["execution_enabled"],
+                      "coordinator_packet_bytes": coordinator["reading"]["bytes"],
                       "largest_packet_bytes": max(p["bytes"] for p in packets.values())}, indent=2))
 
 

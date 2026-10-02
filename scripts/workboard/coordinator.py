@@ -1,0 +1,41 @@
+"""Bounded restart packet for a 250k coordinator; no dependency on the original preparation conversation."""
+import time
+from pathlib import Path
+
+from .evidence import catalog
+from .model import git, packet, read_json
+
+
+def coordinator_packet(root, plan, tasks, board):
+    config = read_json(Path(root) / "docs/plan/coordinator.json")
+    reading = packet(root, {"read": config["read"], "card": config["role_card"],
+                            "read_budget_bytes": config["read_budget_bytes"], "id": "coordinator"})
+    state = board.coordinator_state()
+    messages = board.inbox(state["cursor"], limit=21)
+    page = [{**m, "body": m["body"][:600], "body_truncated": len(m["body"]) > 600} for m in messages[:20]]
+    evidence = catalog(root, plan["suites"])
+    claims = board.claims()
+    accepted = board.accepted(tasks, plan)
+    rows = []
+    for task_id, claim in claims.items():
+        if claim["state"] in ("accepted", "released"):
+            continue
+        rows.append({"task": task_id, "owner": claim["owner"], "epoch": claim["epoch"], "state": claim["state"],
+                     "lease_expired": claim["expires"] <= time.time(),
+                     "next": "poll then review-packet" if claim["state"] == "running" else "review-packet and inbox"})
+    return {"schema": 1, "head": git(root, "rev-parse", "HEAD"),
+            "worktree_changes": git(root, "status", "--short"), "execution_enabled": plan["execution_enabled"],
+            "requires_original_preparer": config["requires_original_preparer"], "reading": reading,
+            "saved_context": state, "active_work": rows,
+            "messages": {"items": page, "has_more": len(messages) > 20,
+                         "next_cursor": page[-1]["seq"] if page else state["cursor"]},
+            "evidence": {s: {"current": any(e["current"] and e["suite"] == s for e in evidence),
+                             "receipts": [e["path"] for e in evidence if e["current"] and e["suite"] == s][-2:]}
+                         for s in plan["suites"]},
+            "verified_preparation": [k for k, v in accepted.items() if v["current"]
+                                     and tasks[k]["kind"] == "preparation"],
+            "ready": board.ready(plan, tasks),
+            "after_start_authorization": board.ready({**plan, "execution_enabled": True}, tasks),
+            "gated": [{"id": t["id"], "gate": t["gate"]} for t in tasks.values() if t.get("gate")],
+            "priority": config["first_wave_priority"], "max_workers": plan.get("max_workers", 4),
+            "launch_policy": "First real worker is a transport pilot; no launch without execution authorization."}

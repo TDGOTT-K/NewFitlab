@@ -25,7 +25,9 @@
       ],
       "outputs": [
         "scripts/board.py",
-        "scripts/workboard/store.py"
+        "scripts/workboard/store.py",
+        "scripts/workboard/coordinator.py",
+        "scripts/workboard/integration.py"
       ],
       "read_budget_bytes": 300000,
       "session_timeout_seconds": 14400,
@@ -138,7 +140,10 @@
       "outputs": [
         "docs/plan/tasks.json",
         "docs/plan/requirements.json",
-        "api/NEngine.Kernel.txt"
+        "api/NEngine.Kernel.txt",
+        "docs/COORDINATOR.md",
+        "docs/plan/coordinator.json",
+        "docs/tasks/T900-coordination.md"
       ],
       "read_budget_bytes": 300000,
       "session_timeout_seconds": 14400,
@@ -788,7 +793,7 @@
         "{out}"
       ],
       "timeout_seconds": 120,
-      "min_python_tests": 26
+      "min_python_tests": 35
     },
     "oracle": {
       "inputs": [

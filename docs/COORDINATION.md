@@ -8,6 +8,8 @@
 worktree 共用同一事务数据库，执行者不争抢修改 LEDGER。
 
 主控会话负责日常分配、技术决定、回答问题、评审、集成和下一批小卡；客户不当消息中转。
+主控是独立的约 250k 会话，原准备会话正式施工后不承担日常职责。
+接手/重启先运行 board coordinator，按 docs/COORDINATOR.md 和 T900 恢复，不依赖原聊天。
 执行者只完成一张卡，严格按允许路径写入，用 board message 交接问题。
 一个执行者完成不代表产品可用；主控负责各层事实的区别。
 
@@ -31,11 +33,13 @@ https://developers.openai.com/codex/noninteractive/ ，以及本机 `codex exec 
 4. 主控在做评审/共享工作时周期 poll 并读取 inbox；独立路径可继续，不因一张卡的问题全停。
 5. 进程返回只变 submitted/blocked。读返回结果、最小复现和 diff，运行 scope 检查，不把退出 0 当验收。
 6. 集成前检查卡的语义条件和测试证据。主控按 commit 串行 cherry-pick，解决实际冲突，
-   在当前主线复验，再以独立于执行者的身份 accept。
+   在当前主线复验，再以独立于执行者的身份 accept，cherry-pick 用 --integrated-head 标实际主线提交。
+   工具校验原任务改动文件内容、模式与删除状态，不要求 cherry-pick 保留原提交身份。
 7. 失败写 blocker，最多两轮针对性修复，之后拆卡或由架构负责人处理。客户只决定真正产品取舍。
 
 不会自动无限重试、无限开新会话、自动放宽容差或从任务结束推导用户已授权下一阶段。
-工具没有常驻后台守护；持续主控由后续执行阶段的架构会话承担。
+工具没有常驻后台守护；持续主控由后续独立会话承担。架构职责由新主控按 T900 有界处理，
+不将疑难任务默认退回原准备者。协调游标和短断点保存在同一 SQLite，技术结论进入版本控制文件。
 
 ## 认领、失联与恢复
 
@@ -51,6 +55,7 @@ heartbeat 带 owner 与 epoch，旧代次不能提交新任务。失效租约保
 
 ```
 python scripts/board.py status
+python scripts/board.py coordinator
 python scripts/board.py ready
 python scripts/board.py packet T101
 python scripts/board.py dispatch-plan
@@ -63,4 +68,5 @@ python scripts/board.py accept T101 --owner coordinator
 ```
 
 接受前必须在主线运行卡内套件且证据 current；不能由 worker 自己 accept。
+完整状态/日志用于追查，日常用 coordinator、分页 inbox 与 review-packet 限制主控阅读量。
 基线、指纹、问题、批准和消息序号足够另一位主控接管；不要求客户复述历史。
