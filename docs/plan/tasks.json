@@ -404,7 +404,14 @@
         "docs/ACCEPTANCE.md",
         "tools/build-oracle.ps1",
         "tools/oracle_manifest.py",
-        "src/NEngine.Kernel/Determinism/"
+        "src/NEngine.Kernel/Determinism/",
+        "docs/requests/T900/oracle-math-consumption.md",
+        "docs/specs/detmath-reduction.md",
+        "docs/specs/detmath-trig.md",
+        "docs/specs/detmath-inverse.md",
+        "tests/NEngine.Kernel.Tests/Determinism/TrigTests.cs",
+        "tests/NEngine.Kernel.Tests/Determinism/InverseTrigTests.cs",
+        "tests/NEngine.Kernel.Tests/Determinism/DetMathTests.cs"
       ],
       "oracle_read": [
         "oracle/raw/src/src/NEngine.Core/Attributes.cs",
@@ -420,6 +427,7 @@
       ],
       "outputs": [
         "tools/oracle-patch.ps1",
+        "tools/build-patched-oracle.ps1",
         "docs/specs/oracle-patch.md"
       ],
       "read_budget_bytes": 300000,
