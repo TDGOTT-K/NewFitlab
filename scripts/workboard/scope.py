@@ -17,12 +17,13 @@ def generated_receipts(root, task, untracked):
         if len(parts) != 3 or parts[0] != "evidence" or parts[2] != "result.json":
             continue
         try:
+            run = (Path(root) / Path(name).parent).resolve()
+            if run.parent != (Path(root) / "evidence").resolve():
+                continue
+            (Path(root) / name).resolve().relative_to(run)
             result = read_json(Path(root) / name)
             prefix = "evidence/" + result["id"] + "/"
             if name != prefix + "result.json" or result["suite"] not in task["suites"]:
-                continue
-            run = (Path(root) / prefix).resolve()
-            if run.parent != (Path(root) / "evidence").resolve():
                 continue
             artifacts = set(result["artifacts"])
             if prefix + "output.log" not in artifacts:

@@ -1,4 +1,5 @@
 import sys
+from pathlib import Path
 
 from support import BoardCase
 from workboard.evidence import run_suite
@@ -119,3 +120,17 @@ class GeneratedEvidenceScopeTests(BoardCase):
         log = self.root / "evidence" / receipt["id"] / "output.log"
         log.unlink()
         self.assertFalse(self.scope()["passed"])
+
+    def test_manifest_link_outside_run_is_refused_before_reading_it(self):
+        receipt = run_suite(self.root, "probe", self.spec)
+        manifest = self.root / "evidence" / receipt["id"] / "result.json"
+        real_resolve = Path.resolve
+
+        def resolve(path, *args, **kwargs):
+            if path == manifest:
+                return self.root / "external-manifest.json"
+            return real_resolve(path, *args, **kwargs)
+
+        with patch.object(Path, "resolve", resolve), patch("workboard.scope.read_json", wraps=read_json) as reads:
+            self.assertFalse(self.scope()["passed"])
+            self.assertEqual([self.root / "docs/plan/tasks.json"], [c.args[0] for c in reads.call_args_list])
