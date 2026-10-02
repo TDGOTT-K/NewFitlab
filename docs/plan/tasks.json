@@ -255,6 +255,7 @@
         "docs/specs/attribute-compiler.md",
         "docs/specs/attribute-runtime.md",
         "docs/specs/static-migration.md",
+        "docs/contracts/static-contract.json",
         "tests/NEngine.Integration.Tests/Dogma/"
       ],
       "oracle_read": [
