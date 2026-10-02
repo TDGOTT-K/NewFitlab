@@ -13,14 +13,18 @@
 - `examples/eve/rifter.json` 和 `examples/eve/caracal-heavy.json`，共 1111 字节。
 - Fixture 实际使用的 `eve-static-3503375/provenance.json`，最多 12000 字节。
 - `carrier-static-3503375/provenance.json`，892 字节。
+- `dogma-bounds-3503375/provenance.json`，498 字节，及
+  `online-limit-3503375/provenance.json`，897 字节；两者来自 Fixture 的必经属性依赖。
 
-这一阶段主控只读调查最多 42000 字节，独立于上一阶段 48000 字节包。
-执行者原批准 228881 字节，加上述最多 40969 字节，总上限 269850/300000 字节。
+这一阶段主控只读调查最多 44000 字节，独立于上一阶段 48000 字节包。
+执行者原批准 228881 字节，加上述最多 42364 字节，总上限 271245/300000 字节。
 不得读取相邻测试、可变 HEAD 或其他 helper；实际来源超过上限时报告精确缺口。
 
 ## 机器来源核验
 
-仅对这条 helper 链实际引用的三个固定 fixture 目录，机器清点 path、bytes、blob、SHA256。
+仅对这条 helper 链实际引用的五个固定 fixture 目录，机器清点 path、bytes、blob、SHA256。
+即 eve-static、carrier-static、static-skills、dogma-bounds、online-limit 的固定 3503375 版本；
+后两目录只允许其 attributes.jsonl 与 provenance.json，不扩展其他测试数据。
 JSONL 可机器解析和逐文件哈希，不将正文送入模型；逐表核对各 provenance 的 SHA256、
 build、archive 和 selection，并检查重复记录 DeepEquals。基础 helper 若有人工数据、
 默认替代或未知派生，明确列出，不把它包装为官方完整数据。
