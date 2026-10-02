@@ -28,7 +28,11 @@ class TransportTests(BoardCase):
             run = Path(request["prompt"]).parent
             self.assertEqual(request, read_json(run / "request.json"))
             self.assertEqual(request, json.loads(self.board.claims()["T1"]["details"]))
-            self.assertEqual(["codex", "exec", "-C", str(worktree), "-s", "workspace-write", "--json",
+            shared = str(self.board.path.parent.resolve())
+            self.assertEqual(shared, request["shared_write_dir"])
+            self.assertNotEqual(worktree, Path(shared))
+            self.assertEqual(["codex", "exec", "-C", str(worktree), "-s", "workspace-write", "--add-dir", shared,
+                              "--json",
                               "-o", str(run / "last-message.txt"), "-"], request["command"])
             prompt = Path(request["prompt"]).read_text(encoding="utf-8")
             self.assertEqual(hashlib.sha256(prompt.encode()).hexdigest(), request["prompt_sha256"])
@@ -61,6 +65,41 @@ class TransportTests(BoardCase):
             launch(self.root, self.plan, self.tasks, self.board, "T1")
         self.assertEqual({}, self.board.claims())
         self.assertFalse((self.root / ".worktrees").exists())
+
+    def test_recovered_resume_retains_draft_and_original_receipts(self):
+        proxy = SimpleNamespace(Popen=lambda *a, **k: SimpleNamespace(pid=112233), STDOUT=subprocess.STDOUT,
+                                CREATE_NO_WINDOW=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        with patch("workboard.dispatch.subprocess", proxy):
+            first = launch(self.root, self.plan, self.tasks, self.board, "T1")
+            old_run = Path(first["prompt"]).parent
+            draft = Path(first["worktree"]) / "source.txt"
+            draft.write_text("preserved worker draft", encoding="utf-8")
+            with self.assertRaises(ValueError):
+                launch(self.root, self.plan, self.tasks, self.board, "T1", resume=True)
+            self.board.recover("T1", "coordinator", "fixture wrapper was never started")
+            epoch = self.board.claims()["T1"]["epoch"]
+            with self.assertRaises(ValueError):
+                launch(self.root, self.plan, self.tasks, self.board, "T1", resume=True)
+            self.assertEqual(epoch, self.board.claims()["T1"]["epoch"])
+            write_json(old_run / "exit.json", {"exit_code": 1, "timed_out": False})
+            resumed = launch(self.root, self.plan, self.tasks, self.board, "T1", resume=True)
+            self.assertGreater(resumed["claim"]["epoch"], epoch)
+            self.assertEqual(first["worktree"], resumed["worktree"])
+            self.assertEqual(first["base"], resumed["base"])
+            self.assertEqual(1, resumed["resumed_from"])
+            self.assertNotEqual(first["prompt"], resumed["prompt"])
+            self.assertEqual(first, read_json(old_run / "request.json"))
+            self.assertEqual(1, read_json(old_run / "exit.json")["exit_code"])
+            self.assertEqual("preserved worker draft", draft.read_text(encoding="utf-8"))
+            self.assertEqual(resumed, read_json(Path(resumed["prompt"]).parent / "request.json"))
+            resumed_run = Path(resumed["prompt"]).parent
+            write_json(resumed_run / "exit.json", {"exit_code": 1, "timed_out": False})
+            self.board.recover("T1", "coordinator", "second fixture wrapper was never started")
+            again = launch(self.root, self.plan, self.tasks, self.board, "T1", resume=True)
+            self.assertEqual(first["worktree"], again["worktree"])
+            self.assertEqual(1, again["checkout_epoch"])
+            self.assertEqual(resumed["claim"]["epoch"], again["resumed_from"])
+            self.assertEqual(resumed, read_json(resumed_run / "request.json"))
 
     def test_fake_process_completion_is_durable_without_model_call(self):
         run = self.root / "run"

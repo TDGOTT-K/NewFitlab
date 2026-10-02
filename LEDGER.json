@@ -11,7 +11,7 @@
         "tests/tooling/"
       ],
       "open": [
-        "T101 真实模型与独立工作树读取已确认；共享消息往返、提交与完整返回仍待试运行验收"
+        "T101 真实模型与工作树读取已确认；首次共享消息库只读，按局部请求修复目录授权后重验"
       ]
     },
     {
@@ -95,6 +95,7 @@
     "pilot_epoch": 1,
     "pilot_run": ".git/workboard-runs/T101-1",
     "pilot_confirmed": ["model_response", "linked_worktree_read", "frozen_oracle_build"],
-    "pilot_pending": ["worker_board_roundtrip", "worker_commit", "exit_receipt"]
+    "pilot_pending": ["worker_board_roundtrip", "worker_commit", "exit_receipt"],
+    "pilot_blocker": "epoch 1: shared SQLite readonly; docs/requests/T900/shared-board-write.md"
   }
 }

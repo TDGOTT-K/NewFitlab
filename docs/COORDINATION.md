@@ -22,9 +22,10 @@ execution_enabled=false 时，ready 不提供执行卡，launch 在任何认领�
 
 CLI 连接依据：OpenAI 官方 non-interactive 文档
 https://developers.openai.com/codex/noninteractive/ ，以及本机 `codex exec --help`。
-使用 `codex exec -C <worktree> -s workspace-write --json -o <last-message> -`，
+使用 `codex exec -C <worktree> -s workspace-write --add-dir <git-common-dir> --json -o <last-message> -`，
 复用已配置模型和认证，不新增 API key、不覆盖用户模型、不声称命令能强制设定 250k 上下文。
-连接层写持久请求、提示词指纹、事件日志和退出回执；真实模型/认证/沙箱端到端行为未启动验证。
+连接层写持久请求、提示词指纹、事件日志和退出回执；共享写授权仅指当前仓库 Git 目录。
+真实模型/工作树读取已验证；消息写权限在 T101 首次运行失败，完整状态见 LEDGER 的 pilot 字段。
 
 ## 主控循环（后续施工授权后）
 
@@ -48,6 +49,8 @@ https://developers.openai.com/codex/noninteractive/ ，以及本机 `codex exec 
 认领在 BEGIN IMMEDIATE 事务中检查依赖与路径；同任务或重叠路径只能有一个运行者。
 heartbeat 带 owner 与 epoch，旧代次不能提交新任务。失效租约保留占用，不能时间一到就再派一人互写。
 主控确认旧进程停止，保留并检查 worktree 后，用 recover 记录原因、撤销旧 token，再决定续作/重派。
+续作使用 `launch T编号 --resume`；只在旧退出回执存在且 recover 已释放时允许，
+复用原分支/工作树/基线，新代次独立保存连接回执。权限修复不要求丢弃已有任务草稿。
 工作区不会被自动删除。进程预算默认 4 小时，超时回执是 blocked；不是完整卡必须耗时 4 小时。
 
 工具状态不是操作系统隔离：可信执行者必须遵守路径约束。合并前 scope 会检查已提交、未提交、

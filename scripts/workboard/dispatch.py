@@ -9,7 +9,32 @@ from pathlib import Path
 from .model import git, packet, read_json, write_json
 
 
-def launch(root, plan, tasks, board, task_id, executable="codex"):
+def resumed_checkout(root, board, task_id):
+    prior = board.claims().get(task_id)
+    if not prior or prior["state"] != "released":
+        raise ValueError("resume requires coordinator recovery of a stopped worker")
+    details = json.loads(prior["details"])
+    previous = task_id + "-" + str(details["claim"]["epoch"])
+    run = board.path.parent / "workboard-runs" / previous
+    if not (run / "exit.json").is_file():
+        raise ValueError("resume requires the previous worker exit receipt")
+    worktree = Path(details["worktree"]).resolve()
+    checkout_epoch = details.get("checkout_epoch", details["claim"]["epoch"])
+    expected = (Path(root) / ".worktrees" / (task_id + "-" + str(checkout_epoch))).resolve()
+    if worktree != expected or details["task"] != task_id:
+        raise ValueError("resume checkout does not match the recorded task")
+    if git(worktree, "branch", "--show-current") != details["branch"]:
+        raise ValueError("resume branch differs from the recorded worker branch")
+    common = Path(git(worktree, "rev-parse", "--git-common-dir"))
+    if not common.is_absolute():
+        common = worktree / common
+    if common.resolve() != board.path.parent.resolve():
+        raise ValueError("resume checkout belongs to another Git repository")
+    git(worktree, "merge-base", "--is-ancestor", details["base"], "HEAD")
+    return details
+
+
+def launch(root, plan, tasks, board, task_id, executable="codex", resume=False):
     if not plan["execution_enabled"]:
         raise ValueError("preparation mode: launching execution sessions is prohibited")
     if tasks[task_id]["kind"] != "execution":
@@ -18,16 +43,18 @@ def launch(root, plan, tasks, board, task_id, executable="codex"):
         raise ValueError("commit or resolve main checkout changes before dispatch")
     task = tasks[task_id]
     packet(root, task)
+    previous = resumed_checkout(root, board, task_id) if resume else None
     owner = "worker-" + task_id
     token = board.claim(plan, tasks, task_id, owner, seconds=86400)
     attempt = task_id + "-" + str(token["epoch"])
-    base = git(root, "rev-parse", "HEAD")
-    worktree = Path(root) / ".worktrees" / attempt
-    branch = "codex/" + attempt.lower()
+    base = previous["base"] if previous else git(root, "rev-parse", "HEAD")
+    worktree = Path(previous["worktree"]) if previous else Path(root) / ".worktrees" / attempt
+    branch = previous["branch"] if previous else "codex/" + attempt.lower()
     run_dir = board.path.parent / "workboard-runs" / attempt
     run_dir.mkdir(parents=True, exist_ok=False)
     # Failure after claim remains visible and fenced; coordinator recovers it after inspecting the checkout.
-    git(root, "worktree", "add", "-b", branch, str(worktree), base)
+    if previous is None:
+        git(root, "worktree", "add", "-b", branch, str(worktree), base)
     prompt = ("你是本任务的执行者。读取 AGENTS.md 和 " + task["card"] + " 及卡内限定材料。\n"
               "当前任务已由主控认领，不要再次认领或修改任务台账。只修改允许路径。\n"
               "开工先用 board message --kind handoff 报告 cwd、branch、HEAD 和 git-common-dir。\n"
@@ -41,12 +68,19 @@ def launch(root, plan, tasks, board, task_id, executable="codex"):
               "你的认领标识：" + json.dumps(token, ensure_ascii=False))
     prompt_path = run_dir / "prompt.txt"
     prompt_path.write_text(prompt, encoding="utf-8")
-    command = [executable, "exec", "-C", str(worktree), "-s", "workspace-write", "--json",
+    shared_write_dir = str(board.path.parent.resolve())
+    command = [executable, "exec", "-C", str(worktree), "-s", "workspace-write", "--add-dir", shared_write_dir,
+               "--json",
                "-o", str(run_dir / "last-message.txt"), "-"]
     request = {"task": task_id, "claim": token, "base": base, "branch": branch,
                "worktree": str(worktree), "command": command, "prompt": str(prompt_path),
+               "shared_write_dir": shared_write_dir,
+               "checkout_epoch": previous.get("checkout_epoch", previous["claim"]["epoch"])
+               if previous else token["epoch"],
                "prompt_sha256": hashlib.sha256(prompt.encode()).hexdigest(), "started": time.time(),
                "timeout_seconds": task.get("session_timeout_seconds", 14400)}
+    if previous:
+        request["resumed_from"] = previous["claim"]["epoch"]
     write_json(run_dir / "request.json", request)
     wrapper = Path(root) / "scripts/worker_process.py"
     options = {"creationflags": subprocess.CREATE_NO_WINDOW} if sys.platform == "win32" else {}

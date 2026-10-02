@@ -28,6 +28,8 @@ def main():
     for name in ("launch", "poll", "review-packet"):
         child = subs.add_parser(name)
         child.add_argument("task")
+        if name == "launch":
+            child.add_argument("--resume", action="store_true")
     for name in ("packet", "claim", "heartbeat", "submit", "accept", "recover", "message"):
         child = subs.add_parser(name)
         child.add_argument("task")
@@ -77,7 +79,7 @@ def main():
             print(json.dumps(summary, ensure_ascii=False, indent=2))
             return 0 if result["passed"] else 1
         elif command == "launch":
-            result = launch(args.root, plan, tasks, board, args.task)
+            result = launch(args.root, plan, tasks, board, args.task, resume=args.resume)
         elif command == "scope":
             result = check_scope(args.root, tasks[args.task], args.base)
             print(json.dumps(result, ensure_ascii=False, indent=2))
