@@ -38,3 +38,13 @@ IController、Observation、Decision、Intent、Vec3 的声明和默认值，累
 新增最多 30277 字节，原包 267505 字节，总计最多 297782/300000 字节。
 不通读 Model.cs，不实现 Rules.Eve。真实 oracle 记录与新引擎等价验收必须明确区分；
 本补读决定不解除纵切契约门控或 runtime_registration_enabled。
+
+## T108：Sin/Cos 的原始参考
+
+批准 `https://www.netlib.org/fdlibm/` 的 `k_sin.c`、`k_cos.c`、`s_sin.c`、`s_cos.c`，
+四份正文累计最多 20000 字节，用于内核、包装分支、求值顺序、常数及 Sun 许可的核对。
+批准只读复用 `docs/requests/T104/check_reference.py`，最多 12000 字节；
+原始 C 参考构建可复用该脚本已经 SHA 固定的七份 Netlib 输入，不增加其他来源。
+这些参考输入仅用于数值基准，正文合计最多 30000 字节，所有附加阅读最多 62000 字节。
+原始任务包加上述上限必须小于 300000 字节；不扩展 EVE 正文或 Tan/其他函数。
+记录最终来源、SHA-256 和许可；不读旧仓库可变 HEAD，不改变两段约减或公共 API。
