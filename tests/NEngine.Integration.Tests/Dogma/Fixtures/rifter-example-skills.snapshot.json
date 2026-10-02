@@ -1,0 +1,3835 @@
+{
+  "version": "eve-fitting-graph-snapshot-v1",
+  "source": {
+    "buildNumber": 3503375,
+    "archiveSha256": "83e3f64524817fe1e4e529a40178b61f3dc52e37bfba86922b22bc9f50b50667",
+    "indexSha256": "755c643f2534b067a97a537fd24d0d02ff85e29f8c8625d6b72b8ee0970e74b6",
+    "ruleVersion": "eve-static-dogma-v130"
+  },
+  "fitHash": "673997a8454eb7db8acc2487011998630ba746938ba7d417ef13c0923095302d",
+  "graphHash": "bacdb9e83a252ef5ed0f3ddbec46f50afb8d57522e882ecd2a5788e56f331df8",
+  "baseTracesHash": "0562ec6de7d4a2d18039c4ca2b8ea6f95d11d994a6bf9ebc4412ead2af12803e",
+  "evaluationKeys": [
+    "charge.gun1/114",
+    "charge.gun1/116",
+    "charge.gun1/117",
+    "charge.gun1/118",
+    "charge.gun1/120",
+    "charge.gun1/124",
+    "charge.gun1/128",
+    "charge.gun1/137",
+    "charge.gun1/161",
+    "charge.gun1/244",
+    "charge.gun1/4",
+    "charge.gun1/422",
+    "charge.gun1/779",
+    "charge.gun2/114",
+    "charge.gun2/116",
+    "charge.gun2/117",
+    "charge.gun2/118",
+    "charge.gun2/120",
+    "charge.gun2/124",
+    "charge.gun2/128",
+    "charge.gun2/137",
+    "charge.gun2/161",
+    "charge.gun2/244",
+    "charge.gun2/4",
+    "charge.gun2/422",
+    "charge.gun2/779",
+    "charge.gun3/114",
+    "charge.gun3/116",
+    "charge.gun3/117",
+    "charge.gun3/118",
+    "charge.gun3/120",
+    "charge.gun3/124",
+    "charge.gun3/128",
+    "charge.gun3/137",
+    "charge.gun3/161",
+    "charge.gun3/244",
+    "charge.gun3/4",
+    "charge.gun3/422",
+    "charge.gun3/779",
+    "module.gun1/1180",
+    "module.gun1/1210",
+    "module.gun1/1211",
+    "module.gun1/1212",
+    "module.gun1/128",
+    "module.gun1/1544",
+    "module.gun1/158",
+    "module.gun1/160",
+    "module.gun1/161",
+    "module.gun1/1768",
+    "module.gun1/1795",
+    "module.gun1/182",
+    "module.gun1/183",
+    "module.gun1/277",
+    "module.gun1/278",
+    "module.gun1/30",
+    "module.gun1/324",
+    "module.gun1/325",
+    "module.gun1/326",
+    "module.gun1/328",
+    "module.gun1/38",
+    "module.gun1/4",
+    "module.gun1/416",
+    "module.gun1/422",
+    "module.gun1/47",
+    "module.gun1/50",
+    "module.gun1/51",
+    "module.gun1/54",
+    "module.gun1/56",
+    "module.gun1/6",
+    "module.gun1/604",
+    "module.gun1/620",
+    "module.gun1/63",
+    "module.gun1/633",
+    "module.gun1/64",
+    "module.gun1/9",
+    "module.gun1/978",
+    "module.gun2/1180",
+    "module.gun2/1210",
+    "module.gun2/1211",
+    "module.gun2/1212",
+    "module.gun2/128",
+    "module.gun2/1544",
+    "module.gun2/158",
+    "module.gun2/160",
+    "module.gun2/161",
+    "module.gun2/1768",
+    "module.gun2/1795",
+    "module.gun2/182",
+    "module.gun2/183",
+    "module.gun2/277",
+    "module.gun2/278",
+    "module.gun2/30",
+    "module.gun2/324",
+    "module.gun2/325",
+    "module.gun2/326",
+    "module.gun2/328",
+    "module.gun2/38",
+    "module.gun2/4",
+    "module.gun2/416",
+    "module.gun2/422",
+    "module.gun2/47",
+    "module.gun2/50",
+    "module.gun2/51",
+    "module.gun2/54",
+    "module.gun2/56",
+    "module.gun2/6",
+    "module.gun2/604",
+    "module.gun2/620",
+    "module.gun2/63",
+    "module.gun2/633",
+    "module.gun2/64",
+    "module.gun2/9",
+    "module.gun2/978",
+    "module.gun3/1180",
+    "module.gun3/1210",
+    "module.gun3/1211",
+    "module.gun3/1212",
+    "module.gun3/128",
+    "module.gun3/1544",
+    "module.gun3/158",
+    "module.gun3/160",
+    "module.gun3/161",
+    "module.gun3/1768",
+    "module.gun3/1795",
+    "module.gun3/182",
+    "module.gun3/183",
+    "module.gun3/277",
+    "module.gun3/278",
+    "module.gun3/30",
+    "module.gun3/324",
+    "module.gun3/325",
+    "module.gun3/326",
+    "module.gun3/328",
+    "module.gun3/38",
+    "module.gun3/4",
+    "module.gun3/416",
+    "module.gun3/422",
+    "module.gun3/47",
+    "module.gun3/50",
+    "module.gun3/51",
+    "module.gun3/54",
+    "module.gun3/56",
+    "module.gun3/6",
+    "module.gun3/604",
+    "module.gun3/620",
+    "module.gun3/63",
+    "module.gun3/633",
+    "module.gun3/64",
+    "module.gun3/9",
+    "module.gun3/978",
+    "module.gyro1/1544",
+    "module.gyro1/161",
+    "module.gyro1/182",
+    "module.gyro1/204",
+    "module.gyro1/277",
+    "module.gyro1/30",
+    "module.gyro1/422",
+    "module.gyro1/50",
+    "module.gyro1/633",
+    "module.gyro1/64",
+    "module.gyro1/9",
+    "module.gyro1/978",
+    "pilot/1267",
+    "pilot/1277",
+    "pilot/192",
+    "pilot/352",
+    "pilot/458",
+    "ship/101",
+    "ship/102",
+    "ship/109",
+    "ship/11",
+    "ship/110",
+    "ship/111",
+    "ship/113",
+    "ship/1132",
+    "ship/1137",
+    "ship/1154",
+    "ship/1178",
+    "ship/1179",
+    "ship/1196",
+    "ship/1198",
+    "ship/1199",
+    "ship/12",
+    "ship/1200",
+    "ship/1224",
+    "ship/124",
+    "ship/1259",
+    "ship/1261",
+    "ship/1262",
+    "ship/1271",
+    "ship/1281",
+    "ship/129",
+    "ship/13",
+    "ship/136",
+    "ship/14",
+    "ship/15",
+    "ship/1527",
+    "ship/1528",
+    "ship/1529",
+    "ship/153",
+    "ship/1547",
+    "ship/1555",
+    "ship/161",
+    "ship/1626",
+    "ship/1768",
+    "ship/182",
+    "ship/188",
+    "ship/19",
+    "ship/192",
+    "ship/2033",
+    "ship/2045",
+    "ship/208",
+    "ship/209",
+    "ship/21",
+    "ship/210",
+    "ship/211",
+    "ship/2112",
+    "ship/2113",
+    "ship/2114",
+    "ship/2115",
+    "ship/2116",
+    "ship/2135",
+    "ship/217",
+    "ship/2189",
+    "ship/2253",
+    "ship/246",
+    "ship/263",
+    "ship/265",
+    "ship/267",
+    "ship/268",
+    "ship/269",
+    "ship/270",
+    "ship/271",
+    "ship/272",
+    "ship/273",
+    "ship/274",
+    "ship/2768",
+    "ship/2769",
+    "ship/277",
+    "ship/2770",
+    "ship/2771",
+    "ship/283",
+    "ship/3",
+    "ship/37",
+    "ship/38",
+    "ship/4",
+    "ship/422",
+    "ship/460",
+    "ship/479",
+    "ship/48",
+    "ship/482",
+    "ship/484",
+    "ship/49",
+    "ship/511",
+    "ship/524",
+    "ship/525",
+    "ship/55",
+    "ship/552",
+    "ship/564",
+    "ship/5796",
+    "ship/587",
+    "ship/600",
+    "ship/6186",
+    "ship/633",
+    "ship/661",
+    "ship/662",
+    "ship/70",
+    "ship/76",
+    "ship/79",
+    "ship/797",
+    "ship/854",
+    "ship/872",
+    "ship/9",
+    "ship/974",
+    "ship/975",
+    "ship/976",
+    "ship/977",
+    "skill.3300/161",
+    "skill.3300/180",
+    "skill.3300/181",
+    "skill.3300/275",
+    "skill.3300/280",
+    "skill.3300/441",
+    "skill.3302/161",
+    "skill.3302/180",
+    "skill.3302/181",
+    "skill.3302/182",
+    "skill.3302/275",
+    "skill.3302/277",
+    "skill.3302/280",
+    "skill.3302/292",
+    "skill.3310/161",
+    "skill.3310/180",
+    "skill.3310/181",
+    "skill.3310/182",
+    "skill.3310/275",
+    "skill.3310/277",
+    "skill.3310/280",
+    "skill.3310/293",
+    "skill.3315/161",
+    "skill.3315/180",
+    "skill.3315/181",
+    "skill.3315/182",
+    "skill.3315/275",
+    "skill.3315/277",
+    "skill.3315/280",
+    "skill.3315/292",
+    "skill.3318/161",
+    "skill.3318/180",
+    "skill.3318/181",
+    "skill.3318/182",
+    "skill.3318/275",
+    "skill.3318/277",
+    "skill.3318/280",
+    "skill.3318/310",
+    "skill.3318/50",
+    "skill.3327/151",
+    "skill.3327/161",
+    "skill.3327/180",
+    "skill.3327/181",
+    "skill.3327/193",
+    "skill.3327/275",
+    "skill.3327/280",
+    "skill.3329/161",
+    "skill.3329/180",
+    "skill.3329/181",
+    "skill.3329/182",
+    "skill.3329/275",
+    "skill.3329/277",
+    "skill.3329/280"
+  ],
+  "graph": {
+    "definitions": {
+      "3": {
+        "id": 3,
+        "name": "damage",
+        "unitId": 113,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "4": {
+        "id": 4,
+        "name": "mass",
+        "unitId": 2,
+        "defaultValue": 0,
+        "stackable": false
+      },
+      "6": {
+        "id": 6,
+        "name": "capacitorNeed",
+        "unitId": 114,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "9": {
+        "id": 9,
+        "name": "hp",
+        "unitId": 113,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "11": {
+        "id": 11,
+        "name": "powerOutput",
+        "unitId": 107,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "12": {
+        "id": 12,
+        "name": "lowSlots",
+        "unitId": 122,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "13": {
+        "id": 13,
+        "name": "medSlots",
+        "unitId": 122,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "14": {
+        "id": 14,
+        "name": "hiSlots",
+        "unitId": 122,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "15": {
+        "id": 15,
+        "name": "powerLoad",
+        "unitId": 107,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "19": {
+        "id": 19,
+        "name": "powerToSpeed",
+        "unitId": null,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "20": {
+        "id": 20,
+        "name": "speedFactor",
+        "unitId": 124,
+        "defaultValue": 1,
+        "stackable": false,
+        "minAttributeId": 2266
+      },
+      "21": {
+        "id": 21,
+        "name": "warpFactor",
+        "unitId": null,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "30": {
+        "id": 30,
+        "name": "power",
+        "unitId": 107,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "37": {
+        "id": 37,
+        "name": "maxVelocity",
+        "unitId": 11,
+        "defaultValue": 0,
+        "stackable": false,
+        "maxAttributeId": 2033
+      },
+      "38": {
+        "id": 38,
+        "name": "capacity",
+        "unitId": 9,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "47": {
+        "id": 47,
+        "name": "slots",
+        "unitId": null,
+        "defaultValue": 1,
+        "stackable": true
+      },
+      "48": {
+        "id": 48,
+        "name": "cpuOutput",
+        "unitId": 106,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "49": {
+        "id": 49,
+        "name": "cpuLoad",
+        "unitId": 106,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "50": {
+        "id": 50,
+        "name": "cpu",
+        "unitId": 106,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "51": {
+        "id": 51,
+        "name": "speed",
+        "unitId": 101,
+        "defaultValue": 0,
+        "stackable": false
+      },
+      "54": {
+        "id": 54,
+        "name": "maxRange",
+        "unitId": 1,
+        "defaultValue": 0,
+        "stackable": false
+      },
+      "55": {
+        "id": 55,
+        "name": "rechargeRate",
+        "unitId": 101,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "56": {
+        "id": 56,
+        "name": "chargeRate",
+        "unitId": null,
+        "defaultValue": 1,
+        "stackable": true
+      },
+      "63": {
+        "id": 63,
+        "name": "accuracyBonus",
+        "unitId": null,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "64": {
+        "id": 64,
+        "name": "damageMultiplier",
+        "unitId": 104,
+        "defaultValue": 1,
+        "stackable": false
+      },
+      "70": {
+        "id": 70,
+        "name": "agility",
+        "unitId": 104,
+        "defaultValue": 0,
+        "stackable": false
+      },
+      "76": {
+        "id": 76,
+        "name": "maxTargetRange",
+        "unitId": 1,
+        "defaultValue": 0,
+        "stackable": false,
+        "maxAttributeId": 797
+      },
+      "79": {
+        "id": 79,
+        "name": "scanSpeed",
+        "unitId": 101,
+        "defaultValue": 0,
+        "stackable": false
+      },
+      "101": {
+        "id": 101,
+        "name": "launcherSlotsLeft",
+        "unitId": 141,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "102": {
+        "id": 102,
+        "name": "turretSlotsLeft",
+        "unitId": 141,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "104": {
+        "id": 104,
+        "name": "warpScrambleStatus",
+        "unitId": null,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "105": {
+        "id": 105,
+        "name": "warpScrambleStrength",
+        "unitId": null,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "109": {
+        "id": 109,
+        "name": "kineticDamageResonance",
+        "unitId": 108,
+        "defaultValue": 1,
+        "stackable": false,
+        "maxAttributeId": 2770
+      },
+      "110": {
+        "id": 110,
+        "name": "thermalDamageResonance",
+        "unitId": 108,
+        "defaultValue": 1,
+        "stackable": false,
+        "maxAttributeId": 2769
+      },
+      "111": {
+        "id": 111,
+        "name": "explosiveDamageResonance",
+        "unitId": 108,
+        "defaultValue": 1,
+        "stackable": false,
+        "maxAttributeId": 2771
+      },
+      "113": {
+        "id": 113,
+        "name": "emDamageResonance",
+        "unitId": 108,
+        "defaultValue": 1,
+        "stackable": false,
+        "maxAttributeId": 2768
+      },
+      "114": {
+        "id": 114,
+        "name": "emDamage",
+        "unitId": 113,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "116": {
+        "id": 116,
+        "name": "explosiveDamage",
+        "unitId": 113,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "117": {
+        "id": 117,
+        "name": "kineticDamage",
+        "unitId": 113,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "118": {
+        "id": 118,
+        "name": "thermalDamage",
+        "unitId": 113,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "120": {
+        "id": 120,
+        "name": "weaponRangeMultiplier",
+        "unitId": 109,
+        "defaultValue": 1,
+        "stackable": true
+      },
+      "124": {
+        "id": 124,
+        "name": "mainColor",
+        "unitId": null,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "128": {
+        "id": 128,
+        "name": "chargeSize",
+        "unitId": 117,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "129": {
+        "id": 129,
+        "name": "maxPassengers",
+        "unitId": null,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "136": {
+        "id": 136,
+        "name": "uniformity",
+        "unitId": null,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "137": {
+        "id": 137,
+        "name": "launcherGroup",
+        "unitId": 115,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "151": {
+        "id": 151,
+        "name": "agilityBonus",
+        "unitId": 105,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "153": {
+        "id": 153,
+        "name": "warpCapacitorNeed",
+        "unitId": null,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "158": {
+        "id": 158,
+        "name": "falloff",
+        "unitId": 1,
+        "defaultValue": 1,
+        "stackable": false
+      },
+      "160": {
+        "id": 160,
+        "name": "trackingSpeed",
+        "unitId": null,
+        "defaultValue": 0,
+        "stackable": false
+      },
+      "161": {
+        "id": 161,
+        "name": "volume",
+        "unitId": 9,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "180": {
+        "id": 180,
+        "name": "primaryAttribute",
+        "unitId": 119,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "181": {
+        "id": 181,
+        "name": "secondaryAttribute",
+        "unitId": 119,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "182": {
+        "id": 182,
+        "name": "requiredSkill1",
+        "unitId": 116,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "183": {
+        "id": 183,
+        "name": "requiredSkill2",
+        "unitId": 116,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "188": {
+        "id": 188,
+        "name": "cargoScanResistance",
+        "unitId": 127,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "192": {
+        "id": 192,
+        "name": "maxLockedTargets",
+        "unitId": null,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "193": {
+        "id": 193,
+        "name": "maxAttackTargets",
+        "unitId": null,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "204": {
+        "id": 204,
+        "name": "speedMultiplier",
+        "unitId": 111,
+        "defaultValue": 1,
+        "stackable": true
+      },
+      "208": {
+        "id": 208,
+        "name": "scanRadarStrength",
+        "unitId": 120,
+        "defaultValue": 0,
+        "stackable": false
+      },
+      "209": {
+        "id": 209,
+        "name": "scanLadarStrength",
+        "unitId": 120,
+        "defaultValue": 0,
+        "stackable": false
+      },
+      "210": {
+        "id": 210,
+        "name": "scanMagnetometricStrength",
+        "unitId": 120,
+        "defaultValue": 0,
+        "stackable": false
+      },
+      "211": {
+        "id": 211,
+        "name": "scanGravimetricStrength",
+        "unitId": 120,
+        "defaultValue": 0,
+        "stackable": false
+      },
+      "217": {
+        "id": 217,
+        "name": "propulsionGraphicID",
+        "unitId": null,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "244": {
+        "id": 244,
+        "name": "trackingSpeedMultiplier",
+        "unitId": 104,
+        "defaultValue": 1,
+        "stackable": true
+      },
+      "246": {
+        "id": 246,
+        "name": "gfxBoosterID",
+        "unitId": null,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "263": {
+        "id": 263,
+        "name": "shieldCapacity",
+        "unitId": 113,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "265": {
+        "id": 265,
+        "name": "armorHP",
+        "unitId": 113,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "267": {
+        "id": 267,
+        "name": "armorEmDamageResonance",
+        "unitId": 108,
+        "defaultValue": 1,
+        "stackable": false,
+        "maxAttributeId": 1527
+      },
+      "268": {
+        "id": 268,
+        "name": "armorExplosiveDamageResonance",
+        "unitId": 108,
+        "defaultValue": 1,
+        "stackable": false,
+        "maxAttributeId": 1527
+      },
+      "269": {
+        "id": 269,
+        "name": "armorKineticDamageResonance",
+        "unitId": 108,
+        "defaultValue": 1,
+        "stackable": false,
+        "maxAttributeId": 1527
+      },
+      "270": {
+        "id": 270,
+        "name": "armorThermalDamageResonance",
+        "unitId": 108,
+        "defaultValue": 1,
+        "stackable": false,
+        "maxAttributeId": 1527
+      },
+      "271": {
+        "id": 271,
+        "name": "shieldEmDamageResonance",
+        "unitId": 108,
+        "defaultValue": 1,
+        "stackable": false,
+        "maxAttributeId": 1528
+      },
+      "272": {
+        "id": 272,
+        "name": "shieldExplosiveDamageResonance",
+        "unitId": 108,
+        "defaultValue": 1,
+        "stackable": false,
+        "maxAttributeId": 1528
+      },
+      "273": {
+        "id": 273,
+        "name": "shieldKineticDamageResonance",
+        "unitId": 108,
+        "defaultValue": 1,
+        "stackable": false,
+        "maxAttributeId": 1528
+      },
+      "274": {
+        "id": 274,
+        "name": "shieldThermalDamageResonance",
+        "unitId": 108,
+        "defaultValue": 1,
+        "stackable": false,
+        "maxAttributeId": 1528
+      },
+      "275": {
+        "id": 275,
+        "name": "skillTimeConstant",
+        "unitId": 104,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "277": {
+        "id": 277,
+        "name": "requiredSkill1Level",
+        "unitId": null,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "278": {
+        "id": 278,
+        "name": "requiredSkill2Level",
+        "unitId": null,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "280": {
+        "id": 280,
+        "name": "skillLevel",
+        "unitId": null,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "283": {
+        "id": 283,
+        "name": "droneCapacity",
+        "unitId": 9,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "292": {
+        "id": 292,
+        "name": "damageMultiplierBonus",
+        "unitId": 105,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "293": {
+        "id": 293,
+        "name": "rofBonus",
+        "unitId": 105,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "310": {
+        "id": 310,
+        "name": "cpuNeedBonus",
+        "unitId": 105,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "324": {
+        "id": 324,
+        "name": "barrageDmgMutator",
+        "unitId": null,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "325": {
+        "id": 325,
+        "name": "barrageFalloffMutator",
+        "unitId": null,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "326": {
+        "id": 326,
+        "name": "barrageDmgMultiplier",
+        "unitId": null,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "328": {
+        "id": 328,
+        "name": "barrageFalloff",
+        "unitId": null,
+        "defaultValue": 75,
+        "stackable": true
+      },
+      "352": {
+        "id": 352,
+        "name": "maxActiveDrones",
+        "unitId": null,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "416": {
+        "id": 416,
+        "name": "entityFlyRange",
+        "unitId": null,
+        "defaultValue": 500,
+        "stackable": true
+      },
+      "422": {
+        "id": 422,
+        "name": "techLevel",
+        "unitId": 140,
+        "defaultValue": 1,
+        "stackable": true
+      },
+      "441": {
+        "id": 441,
+        "name": "turretSpeeBonus",
+        "unitId": 121,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "458": {
+        "id": 458,
+        "name": "droneControlDistance",
+        "unitId": 1,
+        "defaultValue": 20000,
+        "stackable": true
+      },
+      "460": {
+        "id": 460,
+        "name": "shipBonusMF",
+        "unitId": 105,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "479": {
+        "id": 479,
+        "name": "shieldRechargeRate",
+        "unitId": 101,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "482": {
+        "id": 482,
+        "name": "capacitorCapacity",
+        "unitId": 114,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "484": {
+        "id": 484,
+        "name": "shieldUniformity",
+        "unitId": null,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "511": {
+        "id": 511,
+        "name": "shipScanResistance",
+        "unitId": 121,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "524": {
+        "id": 524,
+        "name": "armorUniformity",
+        "unitId": null,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "525": {
+        "id": 525,
+        "name": "structureUniformity",
+        "unitId": null,
+        "defaultValue": 1,
+        "stackable": true
+      },
+      "552": {
+        "id": 552,
+        "name": "signatureRadius",
+        "unitId": 1,
+        "defaultValue": 100,
+        "stackable": false
+      },
+      "554": {
+        "id": 554,
+        "name": "signatureRadiusBonus",
+        "unitId": 124,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "564": {
+        "id": 564,
+        "name": "scanResolution",
+        "unitId": 102,
+        "defaultValue": 0,
+        "stackable": false
+      },
+      "587": {
+        "id": 587,
+        "name": "shipBonusMF2",
+        "unitId": null,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "600": {
+        "id": 600,
+        "name": "warpSpeedMultiplier",
+        "unitId": 104,
+        "defaultValue": 3,
+        "stackable": false
+      },
+      "604": {
+        "id": 604,
+        "name": "chargeGroup1",
+        "unitId": 115,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "620": {
+        "id": 620,
+        "name": "optimalSigRadius",
+        "unitId": 1,
+        "defaultValue": 1000,
+        "stackable": true
+      },
+      "633": {
+        "id": 633,
+        "name": "metaLevelOld",
+        "unitId": 140,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "661": {
+        "id": 661,
+        "name": "maxDirectionalVelocity",
+        "unitId": null,
+        "defaultValue": 1,
+        "stackable": true
+      },
+      "662": {
+        "id": 662,
+        "name": "minTargetVelDmgMultiplier",
+        "unitId": null,
+        "defaultValue": 1,
+        "stackable": true
+      },
+      "779": {
+        "id": 779,
+        "name": "entityFlyRangeMultiplier",
+        "unitId": null,
+        "defaultValue": 1,
+        "stackable": true
+      },
+      "797": {
+        "id": 797,
+        "name": "maximumRangeCap",
+        "unitId": 1,
+        "defaultValue": 300000,
+        "stackable": true
+      },
+      "854": {
+        "id": 854,
+        "name": "disallowAssistance",
+        "unitId": 137,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "872": {
+        "id": 872,
+        "name": "disallowOffensiveModifiers",
+        "unitId": null,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "974": {
+        "id": 974,
+        "name": "hullEmDamageResonance",
+        "unitId": 108,
+        "defaultValue": 1,
+        "stackable": true,
+        "maxAttributeId": 1529
+      },
+      "975": {
+        "id": 975,
+        "name": "hullExplosiveDamageResonance",
+        "unitId": 108,
+        "defaultValue": 1,
+        "stackable": true,
+        "maxAttributeId": 1529
+      },
+      "976": {
+        "id": 976,
+        "name": "hullKineticDamageResonance",
+        "unitId": 108,
+        "defaultValue": 1,
+        "stackable": true,
+        "maxAttributeId": 1529
+      },
+      "977": {
+        "id": 977,
+        "name": "hullThermalDamageResonance",
+        "unitId": 108,
+        "defaultValue": 1,
+        "stackable": true,
+        "maxAttributeId": 1529
+      },
+      "978": {
+        "id": 978,
+        "name": "maxGroupOnline",
+        "unitId": null,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "1132": {
+        "id": 1132,
+        "name": "upgradeCapacity",
+        "unitId": 120,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "1137": {
+        "id": 1137,
+        "name": "rigSlots",
+        "unitId": 122,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "1154": {
+        "id": 1154,
+        "name": "upgradeSlotsLeft",
+        "unitId": 122,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "1178": {
+        "id": 1178,
+        "name": "heatCapacityHi",
+        "unitId": null,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "1179": {
+        "id": 1179,
+        "name": "heatDissipationRateHi",
+        "unitId": null,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "1180": {
+        "id": 1180,
+        "name": "heatAbsorbtionRateModifier",
+        "unitId": null,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "1196": {
+        "id": 1196,
+        "name": "heatDissipationRateMed",
+        "unitId": null,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "1198": {
+        "id": 1198,
+        "name": "heatDissipationRateLow",
+        "unitId": null,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "1199": {
+        "id": 1199,
+        "name": "heatCapacityMed",
+        "unitId": null,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "1200": {
+        "id": 1200,
+        "name": "heatCapacityLow",
+        "unitId": null,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "1210": {
+        "id": 1210,
+        "name": "overloadDamageModifier",
+        "unitId": 105,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "1211": {
+        "id": 1211,
+        "name": "heatDamage",
+        "unitId": 113,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "1212": {
+        "id": 1212,
+        "name": "requiredThermoDynamicsSkill",
+        "unitId": 140,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "1224": {
+        "id": 1224,
+        "name": "heatGenerationMultiplier",
+        "unitId": null,
+        "defaultValue": 1,
+        "stackable": true
+      },
+      "1259": {
+        "id": 1259,
+        "name": "heatAttenuationHi",
+        "unitId": null,
+        "defaultValue": 1,
+        "stackable": true
+      },
+      "1261": {
+        "id": 1261,
+        "name": "heatAttenuationMed",
+        "unitId": null,
+        "defaultValue": 1,
+        "stackable": true
+      },
+      "1262": {
+        "id": 1262,
+        "name": "heatAttenuationLow",
+        "unitId": null,
+        "defaultValue": 1,
+        "stackable": true
+      },
+      "1267": {
+        "id": 1267,
+        "name": "moduleRepairRate",
+        "unitId": null,
+        "defaultValue": 10,
+        "stackable": true
+      },
+      "1271": {
+        "id": 1271,
+        "name": "droneBandwidth",
+        "unitId": 128,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "1277": {
+        "id": 1277,
+        "name": "shipBrokenModuleRepairCostMultiplier",
+        "unitId": null,
+        "defaultValue": 0.5,
+        "stackable": true
+      },
+      "1281": {
+        "id": 1281,
+        "name": "baseWarpSpeed",
+        "unitId": 144,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "1349": {
+        "id": 1349,
+        "name": "activationBlocked",
+        "unitId": null,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "1350": {
+        "id": 1350,
+        "name": "activationBlockedStrenght",
+        "unitId": null,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "1470": {
+        "id": 1470,
+        "name": "maxVelocityMultiplier",
+        "unitId": 104,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "1527": {
+        "id": 1527,
+        "name": "armorMaxDamageResonance",
+        "unitId": null,
+        "defaultValue": 1,
+        "stackable": true
+      },
+      "1528": {
+        "id": 1528,
+        "name": "shieldMaxDamageResonance",
+        "unitId": null,
+        "defaultValue": 1,
+        "stackable": true
+      },
+      "1529": {
+        "id": 1529,
+        "name": "hullMaxDamageResonance",
+        "unitId": null,
+        "defaultValue": 1,
+        "stackable": true
+      },
+      "1538": {
+        "id": 1538,
+        "name": "warpBubbleImmune",
+        "unitId": null,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "1539": {
+        "id": 1539,
+        "name": "warpBubbleImmuneModifier",
+        "unitId": null,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "1544": {
+        "id": 1544,
+        "name": "maxGroupFitted",
+        "unitId": null,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "1547": {
+        "id": 1547,
+        "name": "rigSize",
+        "unitId": 117,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "1555": {
+        "id": 1555,
+        "name": "fwLpKill",
+        "unitId": null,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "1626": {
+        "id": 1626,
+        "name": "shipBonus3MF",
+        "unitId": null,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "1768": {
+        "id": 1768,
+        "name": "typeColorScheme",
+        "unitId": null,
+        "defaultValue": 0,
+        "stackable": false
+      },
+      "1795": {
+        "id": 1795,
+        "name": "reloadTime",
+        "unitId": 101,
+        "defaultValue": 10000,
+        "stackable": true
+      },
+      "1973": {
+        "id": 1973,
+        "name": "gateScrambleStatus",
+        "unitId": null,
+        "defaultValue": -1000,
+        "stackable": true
+      },
+      "2033": {
+        "id": 2033,
+        "name": "speedLimit",
+        "unitId": 11,
+        "defaultValue": 1000000,
+        "stackable": true
+      },
+      "2045": {
+        "id": 2045,
+        "name": "energyWarfareResistance",
+        "unitId": 108,
+        "defaultValue": 1,
+        "stackable": false
+      },
+      "2112": {
+        "id": 2112,
+        "name": "sensorDampenerResistance",
+        "unitId": 108,
+        "defaultValue": 1,
+        "stackable": true
+      },
+      "2113": {
+        "id": 2113,
+        "name": "weaponDisruptionResistance",
+        "unitId": 108,
+        "defaultValue": 1,
+        "stackable": true
+      },
+      "2114": {
+        "id": 2114,
+        "name": "targetPainterResistance",
+        "unitId": 108,
+        "defaultValue": 1,
+        "stackable": true
+      },
+      "2115": {
+        "id": 2115,
+        "name": "stasisWebifierResistance",
+        "unitId": 108,
+        "defaultValue": 1,
+        "stackable": true
+      },
+      "2116": {
+        "id": 2116,
+        "name": "remoteRepairImpedance",
+        "unitId": 108,
+        "defaultValue": 1,
+        "stackable": true
+      },
+      "2135": {
+        "id": 2135,
+        "name": "remoteAssistanceImpedance",
+        "unitId": 108,
+        "defaultValue": 1,
+        "stackable": true
+      },
+      "2189": {
+        "id": 2189,
+        "name": "fighterAbilityAntiFighterMissileResistance",
+        "unitId": 108,
+        "defaultValue": 0.05,
+        "stackable": true
+      },
+      "2253": {
+        "id": 2253,
+        "name": "ECMResistance",
+        "unitId": 108,
+        "defaultValue": 1,
+        "stackable": true
+      },
+      "2266": {
+        "id": 2266,
+        "name": "speedFactorFloor",
+        "unitId": 124,
+        "defaultValue": -99,
+        "stackable": true
+      },
+      "2623": {
+        "id": 2623,
+        "name": "constantZero",
+        "unitId": null,
+        "defaultValue": 0,
+        "stackable": true
+      },
+      "2768": {
+        "id": 2768,
+        "name": "emDamageResonanceMax",
+        "unitId": null,
+        "defaultValue": 1,
+        "stackable": true
+      },
+      "2769": {
+        "id": 2769,
+        "name": "thermalDamageResonanceMax",
+        "unitId": null,
+        "defaultValue": 1,
+        "stackable": true
+      },
+      "2770": {
+        "id": 2770,
+        "name": "kineticDamageResonanceMax",
+        "unitId": null,
+        "defaultValue": 1,
+        "stackable": true
+      },
+      "2771": {
+        "id": 2771,
+        "name": "explosiveDamageResonanceMax",
+        "unitId": null,
+        "defaultValue": 1,
+        "stackable": true
+      },
+      "3120": {
+        "id": 3120,
+        "name": "warpBubbleImmuneBonus",
+        "unitId": null,
+        "defaultValue": 0,
+        "stackable": false
+      },
+      "5796": {
+        "id": 5796,
+        "name": "maxDirectionalScanRange",
+        "unitId": 1,
+        "defaultValue": 2147483648000,
+        "stackable": true
+      },
+      "5967": {
+        "id": 5967,
+        "name": "miningCritChance",
+        "unitId": 127,
+        "defaultValue": 0,
+        "stackable": true,
+        "minAttributeId": 2623,
+        "maxAttributeId": 5968
+      },
+      "5968": {
+        "id": 5968,
+        "name": "constantOne",
+        "unitId": null,
+        "defaultValue": 1,
+        "stackable": true
+      },
+      "5969": {
+        "id": 5969,
+        "name": "miningCritBonusYield",
+        "unitId": 127,
+        "defaultValue": 0,
+        "stackable": true,
+        "minAttributeId": 2623
+      },
+      "5985": {
+        "id": 5985,
+        "name": "constantTwo",
+        "unitId": null,
+        "defaultValue": 2,
+        "stackable": true
+      },
+      "6186": {
+        "id": 6186,
+        "name": "chainLightningDamageResistance",
+        "unitId": 108,
+        "defaultValue": 1,
+        "stackable": true
+      }
+    },
+    "items": [
+      {
+        "id": "pilot",
+        "typeId": 0,
+        "groupId": 0,
+        "categoryId": 0,
+        "ownerId": "pilot",
+        "shipId": "ship",
+        "locationId": null,
+        "otherId": null,
+        "online": true,
+        "overheated": false,
+        "requiredSkills": {},
+        "attributes": {
+          "192": {
+            "value": 2,
+            "origin": "sde_character_type_1373/192"
+          },
+          "1267": {
+            "value": 10,
+            "origin": "sde_character_type_1373/1267"
+          },
+          "1277": {
+            "value": 0.5,
+            "origin": "sde_character_type_1373/1277"
+          },
+          "458": {
+            "value": 20000,
+            "origin": "sde_character_type_1373/458"
+          }
+        }
+      },
+      {
+        "id": "ship",
+        "typeId": 587,
+        "groupId": 25,
+        "categoryId": 6,
+        "ownerId": "pilot",
+        "shipId": "ship",
+        "locationId": "pilot",
+        "otherId": null,
+        "online": true,
+        "overheated": false,
+        "requiredSkills": {
+          "3329": 1
+        },
+        "attributes": {
+          "3": {
+            "value": 0,
+            "origin": "typeDogma:587:3"
+          },
+          "9": {
+            "value": 350,
+            "origin": "typeDogma:587:9"
+          },
+          "11": {
+            "value": 41,
+            "origin": "typeDogma:587:11"
+          },
+          "12": {
+            "value": 4,
+            "origin": "typeDogma:587:12"
+          },
+          "13": {
+            "value": 3,
+            "origin": "typeDogma:587:13"
+          },
+          "14": {
+            "value": 3,
+            "origin": "typeDogma:587:14"
+          },
+          "15": {
+            "value": 0,
+            "origin": "typeDogma:587:15"
+          },
+          "19": {
+            "value": 1,
+            "origin": "typeDogma:587:19"
+          },
+          "21": {
+            "value": 0,
+            "origin": "typeDogma:587:21"
+          },
+          "37": {
+            "value": 365,
+            "origin": "typeDogma:587:37"
+          },
+          "48": {
+            "value": 130,
+            "origin": "typeDogma:587:48"
+          },
+          "49": {
+            "value": 0,
+            "origin": "typeDogma:587:49"
+          },
+          "55": {
+            "value": 125000,
+            "origin": "typeDogma:587:55"
+          },
+          "70": {
+            "value": 3.2,
+            "origin": "typeDogma:587:70"
+          },
+          "76": {
+            "value": 22500,
+            "origin": "typeDogma:587:76"
+          },
+          "79": {
+            "value": 1500,
+            "origin": "typeDogma:587:79"
+          },
+          "101": {
+            "value": 2,
+            "origin": "typeDogma:587:101"
+          },
+          "102": {
+            "value": 3,
+            "origin": "typeDogma:587:102"
+          },
+          "109": {
+            "value": 0.67,
+            "origin": "typeDogma:587:109"
+          },
+          "110": {
+            "value": 0.67,
+            "origin": "typeDogma:587:110"
+          },
+          "111": {
+            "value": 0.67,
+            "origin": "typeDogma:587:111"
+          },
+          "113": {
+            "value": 0.67,
+            "origin": "typeDogma:587:113"
+          },
+          "124": {
+            "value": 16777215,
+            "origin": "typeDogma:587:124"
+          },
+          "129": {
+            "value": 2,
+            "origin": "typeDogma:587:129"
+          },
+          "136": {
+            "value": 1,
+            "origin": "typeDogma:587:136"
+          },
+          "153": {
+            "value": 2.24E-06,
+            "origin": "typeDogma:587:153"
+          },
+          "182": {
+            "value": 3329,
+            "origin": "typeDogma:587:182"
+          },
+          "188": {
+            "value": 0,
+            "origin": "typeDogma:587:188"
+          },
+          "192": {
+            "value": 4,
+            "origin": "typeDogma:587:192"
+          },
+          "208": {
+            "value": 0,
+            "origin": "typeDogma:587:208"
+          },
+          "209": {
+            "value": 8,
+            "origin": "typeDogma:587:209"
+          },
+          "210": {
+            "value": 0,
+            "origin": "typeDogma:587:210"
+          },
+          "211": {
+            "value": 0,
+            "origin": "typeDogma:587:211"
+          },
+          "217": {
+            "value": 397,
+            "origin": "typeDogma:587:217"
+          },
+          "246": {
+            "value": 397,
+            "origin": "typeDogma:587:246"
+          },
+          "263": {
+            "value": 450,
+            "origin": "typeDogma:587:263"
+          },
+          "265": {
+            "value": 450,
+            "origin": "typeDogma:587:265"
+          },
+          "267": {
+            "value": 0.4,
+            "origin": "typeDogma:587:267"
+          },
+          "268": {
+            "value": 0.9,
+            "origin": "typeDogma:587:268"
+          },
+          "269": {
+            "value": 0.75,
+            "origin": "typeDogma:587:269"
+          },
+          "270": {
+            "value": 0.65,
+            "origin": "typeDogma:587:270"
+          },
+          "271": {
+            "value": 1,
+            "origin": "typeDogma:587:271"
+          },
+          "272": {
+            "value": 0.5,
+            "origin": "typeDogma:587:272"
+          },
+          "273": {
+            "value": 0.6,
+            "origin": "typeDogma:587:273"
+          },
+          "274": {
+            "value": 0.8,
+            "origin": "typeDogma:587:274"
+          },
+          "277": {
+            "value": 1,
+            "origin": "typeDogma:587:277"
+          },
+          "283": {
+            "value": 0,
+            "origin": "typeDogma:587:283"
+          },
+          "422": {
+            "value": 1,
+            "origin": "typeDogma:587:422"
+          },
+          "460": {
+            "value": -7.5,
+            "origin": "typeDogma:587:460"
+          },
+          "479": {
+            "value": 625000,
+            "origin": "typeDogma:587:479"
+          },
+          "482": {
+            "value": 250,
+            "origin": "typeDogma:587:482"
+          },
+          "484": {
+            "value": 0.75,
+            "origin": "typeDogma:587:484"
+          },
+          "511": {
+            "value": 0,
+            "origin": "typeDogma:587:511"
+          },
+          "524": {
+            "value": 0.75,
+            "origin": "typeDogma:587:524"
+          },
+          "525": {
+            "value": 1,
+            "origin": "typeDogma:587:525"
+          },
+          "552": {
+            "value": 35,
+            "origin": "typeDogma:587:552"
+          },
+          "564": {
+            "value": 660,
+            "origin": "typeDogma:587:564"
+          },
+          "587": {
+            "value": 10,
+            "origin": "typeDogma:587:587"
+          },
+          "600": {
+            "value": 5,
+            "origin": "typeDogma:587:600"
+          },
+          "633": {
+            "value": 0,
+            "origin": "typeDogma:587:633"
+          },
+          "661": {
+            "value": 3000,
+            "origin": "typeDogma:587:661"
+          },
+          "662": {
+            "value": 0.05,
+            "origin": "typeDogma:587:662"
+          },
+          "974": {
+            "value": 1,
+            "origin": "typeDogma:587:974"
+          },
+          "975": {
+            "value": 1,
+            "origin": "typeDogma:587:975"
+          },
+          "976": {
+            "value": 1,
+            "origin": "typeDogma:587:976"
+          },
+          "977": {
+            "value": 1,
+            "origin": "typeDogma:587:977"
+          },
+          "1132": {
+            "value": 400,
+            "origin": "typeDogma:587:1132"
+          },
+          "1137": {
+            "value": 3,
+            "origin": "typeDogma:587:1137"
+          },
+          "1154": {
+            "value": 3,
+            "origin": "typeDogma:587:1154"
+          },
+          "1178": {
+            "value": 100,
+            "origin": "typeDogma:587:1178"
+          },
+          "1179": {
+            "value": 0.01,
+            "origin": "typeDogma:587:1179"
+          },
+          "1196": {
+            "value": 0.01,
+            "origin": "typeDogma:587:1196"
+          },
+          "1198": {
+            "value": 0.01,
+            "origin": "typeDogma:587:1198"
+          },
+          "1199": {
+            "value": 100,
+            "origin": "typeDogma:587:1199"
+          },
+          "1200": {
+            "value": 100,
+            "origin": "typeDogma:587:1200"
+          },
+          "1224": {
+            "value": 1,
+            "origin": "typeDogma:587:1224"
+          },
+          "1259": {
+            "value": 0.5,
+            "origin": "typeDogma:587:1259"
+          },
+          "1261": {
+            "value": 0.5,
+            "origin": "typeDogma:587:1261"
+          },
+          "1262": {
+            "value": 0.63,
+            "origin": "typeDogma:587:1262"
+          },
+          "1271": {
+            "value": 0,
+            "origin": "typeDogma:587:1271"
+          },
+          "1281": {
+            "value": 1,
+            "origin": "typeDogma:587:1281"
+          },
+          "1547": {
+            "value": 1,
+            "origin": "typeDogma:587:1547"
+          },
+          "1555": {
+            "value": 25,
+            "origin": "typeDogma:587:1555"
+          },
+          "1768": {
+            "value": 11342,
+            "origin": "typeDogma:587:1768"
+          },
+          "2045": {
+            "value": 1,
+            "origin": "typeDogma:587:2045"
+          },
+          "2112": {
+            "value": 1,
+            "origin": "typeDogma:587:2112"
+          },
+          "2113": {
+            "value": 1,
+            "origin": "typeDogma:587:2113"
+          },
+          "2115": {
+            "value": 1,
+            "origin": "typeDogma:587:2115"
+          },
+          "5796": {
+            "value": 2147483647000,
+            "origin": "typeDogma:587:5796"
+          },
+          "38": {
+            "value": 140,
+            "origin": "types:587:capacity"
+          },
+          "161": {
+            "value": 27289,
+            "origin": "types:587:volume"
+          },
+          "4": {
+            "value": 1067000,
+            "origin": "types:587:mass"
+          }
+        }
+      },
+      {
+        "id": "module.gun1",
+        "typeId": 484,
+        "groupId": 55,
+        "categoryId": 7,
+        "ownerId": "pilot",
+        "shipId": "ship",
+        "locationId": "ship",
+        "otherId": "charge.gun1",
+        "online": true,
+        "overheated": false,
+        "requiredSkills": {
+          "3302": 1,
+          "3300": 1
+        },
+        "attributes": {
+          "6": {
+            "value": 0,
+            "origin": "typeDogma:484:6"
+          },
+          "9": {
+            "value": 40,
+            "origin": "typeDogma:484:9"
+          },
+          "30": {
+            "value": 1,
+            "origin": "typeDogma:484:30"
+          },
+          "47": {
+            "value": 1,
+            "origin": "typeDogma:484:47"
+          },
+          "50": {
+            "value": 3,
+            "origin": "typeDogma:484:50"
+          },
+          "51": {
+            "value": 3000,
+            "origin": "typeDogma:484:51"
+          },
+          "54": {
+            "value": 800,
+            "origin": "typeDogma:484:54"
+          },
+          "56": {
+            "value": 1,
+            "origin": "typeDogma:484:56"
+          },
+          "63": {
+            "value": 0,
+            "origin": "typeDogma:484:63"
+          },
+          "64": {
+            "value": 2.0625,
+            "origin": "typeDogma:484:64"
+          },
+          "128": {
+            "value": 1,
+            "origin": "typeDogma:484:128"
+          },
+          "158": {
+            "value": 4300,
+            "origin": "typeDogma:484:158"
+          },
+          "160": {
+            "value": 417,
+            "origin": "typeDogma:484:160"
+          },
+          "182": {
+            "value": 3302,
+            "origin": "typeDogma:484:182"
+          },
+          "183": {
+            "value": 3300,
+            "origin": "typeDogma:484:183"
+          },
+          "277": {
+            "value": 1,
+            "origin": "typeDogma:484:277"
+          },
+          "278": {
+            "value": 1,
+            "origin": "typeDogma:484:278"
+          },
+          "422": {
+            "value": 1,
+            "origin": "typeDogma:484:422"
+          },
+          "604": {
+            "value": 83,
+            "origin": "typeDogma:484:604"
+          },
+          "620": {
+            "value": 40000,
+            "origin": "typeDogma:484:620"
+          },
+          "633": {
+            "value": 0,
+            "origin": "typeDogma:484:633"
+          },
+          "1180": {
+            "value": 0.01,
+            "origin": "typeDogma:484:1180"
+          },
+          "1210": {
+            "value": 15,
+            "origin": "typeDogma:484:1210"
+          },
+          "1211": {
+            "value": 0.8,
+            "origin": "typeDogma:484:1211"
+          },
+          "1212": {
+            "value": 1,
+            "origin": "typeDogma:484:1212"
+          },
+          "1768": {
+            "value": 11342,
+            "origin": "typeDogma:484:1768"
+          },
+          "1795": {
+            "value": 10000,
+            "origin": "typeDogma:484:1795"
+          },
+          "38": {
+            "value": 0.5,
+            "origin": "types:484:capacity"
+          },
+          "161": {
+            "value": 5,
+            "origin": "types:484:volume"
+          },
+          "4": {
+            "value": 500,
+            "origin": "types:484:mass"
+          }
+        }
+      },
+      {
+        "id": "charge.gun1",
+        "typeId": 178,
+        "groupId": 83,
+        "categoryId": 8,
+        "ownerId": "pilot",
+        "shipId": "ship",
+        "locationId": "module.gun1",
+        "otherId": "module.gun1",
+        "online": true,
+        "overheated": false,
+        "requiredSkills": {},
+        "attributes": {
+          "114": {
+            "value": 0,
+            "origin": "typeDogma:178:114"
+          },
+          "116": {
+            "value": 1,
+            "origin": "typeDogma:178:116"
+          },
+          "117": {
+            "value": 4,
+            "origin": "typeDogma:178:117"
+          },
+          "118": {
+            "value": 0,
+            "origin": "typeDogma:178:118"
+          },
+          "120": {
+            "value": 1.6,
+            "origin": "typeDogma:178:120"
+          },
+          "124": {
+            "value": 4082279,
+            "origin": "typeDogma:178:124"
+          },
+          "128": {
+            "value": 1,
+            "origin": "typeDogma:178:128"
+          },
+          "137": {
+            "value": 55,
+            "origin": "typeDogma:178:137"
+          },
+          "244": {
+            "value": 1.05,
+            "origin": "typeDogma:178:244"
+          },
+          "422": {
+            "value": 1,
+            "origin": "typeDogma:178:422"
+          },
+          "779": {
+            "value": 1.6,
+            "origin": "typeDogma:178:779"
+          },
+          "161": {
+            "value": 0.0025,
+            "origin": "types:178:volume"
+          },
+          "4": {
+            "value": 0.01,
+            "origin": "types:178:mass"
+          }
+        }
+      },
+      {
+        "id": "module.gun2",
+        "typeId": 484,
+        "groupId": 55,
+        "categoryId": 7,
+        "ownerId": "pilot",
+        "shipId": "ship",
+        "locationId": "ship",
+        "otherId": "charge.gun2",
+        "online": true,
+        "overheated": false,
+        "requiredSkills": {
+          "3302": 1,
+          "3300": 1
+        },
+        "attributes": {
+          "6": {
+            "value": 0,
+            "origin": "typeDogma:484:6"
+          },
+          "9": {
+            "value": 40,
+            "origin": "typeDogma:484:9"
+          },
+          "30": {
+            "value": 1,
+            "origin": "typeDogma:484:30"
+          },
+          "47": {
+            "value": 1,
+            "origin": "typeDogma:484:47"
+          },
+          "50": {
+            "value": 3,
+            "origin": "typeDogma:484:50"
+          },
+          "51": {
+            "value": 3000,
+            "origin": "typeDogma:484:51"
+          },
+          "54": {
+            "value": 800,
+            "origin": "typeDogma:484:54"
+          },
+          "56": {
+            "value": 1,
+            "origin": "typeDogma:484:56"
+          },
+          "63": {
+            "value": 0,
+            "origin": "typeDogma:484:63"
+          },
+          "64": {
+            "value": 2.0625,
+            "origin": "typeDogma:484:64"
+          },
+          "128": {
+            "value": 1,
+            "origin": "typeDogma:484:128"
+          },
+          "158": {
+            "value": 4300,
+            "origin": "typeDogma:484:158"
+          },
+          "160": {
+            "value": 417,
+            "origin": "typeDogma:484:160"
+          },
+          "182": {
+            "value": 3302,
+            "origin": "typeDogma:484:182"
+          },
+          "183": {
+            "value": 3300,
+            "origin": "typeDogma:484:183"
+          },
+          "277": {
+            "value": 1,
+            "origin": "typeDogma:484:277"
+          },
+          "278": {
+            "value": 1,
+            "origin": "typeDogma:484:278"
+          },
+          "422": {
+            "value": 1,
+            "origin": "typeDogma:484:422"
+          },
+          "604": {
+            "value": 83,
+            "origin": "typeDogma:484:604"
+          },
+          "620": {
+            "value": 40000,
+            "origin": "typeDogma:484:620"
+          },
+          "633": {
+            "value": 0,
+            "origin": "typeDogma:484:633"
+          },
+          "1180": {
+            "value": 0.01,
+            "origin": "typeDogma:484:1180"
+          },
+          "1210": {
+            "value": 15,
+            "origin": "typeDogma:484:1210"
+          },
+          "1211": {
+            "value": 0.8,
+            "origin": "typeDogma:484:1211"
+          },
+          "1212": {
+            "value": 1,
+            "origin": "typeDogma:484:1212"
+          },
+          "1768": {
+            "value": 11342,
+            "origin": "typeDogma:484:1768"
+          },
+          "1795": {
+            "value": 10000,
+            "origin": "typeDogma:484:1795"
+          },
+          "38": {
+            "value": 0.5,
+            "origin": "types:484:capacity"
+          },
+          "161": {
+            "value": 5,
+            "origin": "types:484:volume"
+          },
+          "4": {
+            "value": 500,
+            "origin": "types:484:mass"
+          }
+        }
+      },
+      {
+        "id": "charge.gun2",
+        "typeId": 178,
+        "groupId": 83,
+        "categoryId": 8,
+        "ownerId": "pilot",
+        "shipId": "ship",
+        "locationId": "module.gun2",
+        "otherId": "module.gun2",
+        "online": true,
+        "overheated": false,
+        "requiredSkills": {},
+        "attributes": {
+          "114": {
+            "value": 0,
+            "origin": "typeDogma:178:114"
+          },
+          "116": {
+            "value": 1,
+            "origin": "typeDogma:178:116"
+          },
+          "117": {
+            "value": 4,
+            "origin": "typeDogma:178:117"
+          },
+          "118": {
+            "value": 0,
+            "origin": "typeDogma:178:118"
+          },
+          "120": {
+            "value": 1.6,
+            "origin": "typeDogma:178:120"
+          },
+          "124": {
+            "value": 4082279,
+            "origin": "typeDogma:178:124"
+          },
+          "128": {
+            "value": 1,
+            "origin": "typeDogma:178:128"
+          },
+          "137": {
+            "value": 55,
+            "origin": "typeDogma:178:137"
+          },
+          "244": {
+            "value": 1.05,
+            "origin": "typeDogma:178:244"
+          },
+          "422": {
+            "value": 1,
+            "origin": "typeDogma:178:422"
+          },
+          "779": {
+            "value": 1.6,
+            "origin": "typeDogma:178:779"
+          },
+          "161": {
+            "value": 0.0025,
+            "origin": "types:178:volume"
+          },
+          "4": {
+            "value": 0.01,
+            "origin": "types:178:mass"
+          }
+        }
+      },
+      {
+        "id": "module.gun3",
+        "typeId": 484,
+        "groupId": 55,
+        "categoryId": 7,
+        "ownerId": "pilot",
+        "shipId": "ship",
+        "locationId": "ship",
+        "otherId": "charge.gun3",
+        "online": true,
+        "overheated": false,
+        "requiredSkills": {
+          "3302": 1,
+          "3300": 1
+        },
+        "attributes": {
+          "6": {
+            "value": 0,
+            "origin": "typeDogma:484:6"
+          },
+          "9": {
+            "value": 40,
+            "origin": "typeDogma:484:9"
+          },
+          "30": {
+            "value": 1,
+            "origin": "typeDogma:484:30"
+          },
+          "47": {
+            "value": 1,
+            "origin": "typeDogma:484:47"
+          },
+          "50": {
+            "value": 3,
+            "origin": "typeDogma:484:50"
+          },
+          "51": {
+            "value": 3000,
+            "origin": "typeDogma:484:51"
+          },
+          "54": {
+            "value": 800,
+            "origin": "typeDogma:484:54"
+          },
+          "56": {
+            "value": 1,
+            "origin": "typeDogma:484:56"
+          },
+          "63": {
+            "value": 0,
+            "origin": "typeDogma:484:63"
+          },
+          "64": {
+            "value": 2.0625,
+            "origin": "typeDogma:484:64"
+          },
+          "128": {
+            "value": 1,
+            "origin": "typeDogma:484:128"
+          },
+          "158": {
+            "value": 4300,
+            "origin": "typeDogma:484:158"
+          },
+          "160": {
+            "value": 417,
+            "origin": "typeDogma:484:160"
+          },
+          "182": {
+            "value": 3302,
+            "origin": "typeDogma:484:182"
+          },
+          "183": {
+            "value": 3300,
+            "origin": "typeDogma:484:183"
+          },
+          "277": {
+            "value": 1,
+            "origin": "typeDogma:484:277"
+          },
+          "278": {
+            "value": 1,
+            "origin": "typeDogma:484:278"
+          },
+          "422": {
+            "value": 1,
+            "origin": "typeDogma:484:422"
+          },
+          "604": {
+            "value": 83,
+            "origin": "typeDogma:484:604"
+          },
+          "620": {
+            "value": 40000,
+            "origin": "typeDogma:484:620"
+          },
+          "633": {
+            "value": 0,
+            "origin": "typeDogma:484:633"
+          },
+          "1180": {
+            "value": 0.01,
+            "origin": "typeDogma:484:1180"
+          },
+          "1210": {
+            "value": 15,
+            "origin": "typeDogma:484:1210"
+          },
+          "1211": {
+            "value": 0.8,
+            "origin": "typeDogma:484:1211"
+          },
+          "1212": {
+            "value": 1,
+            "origin": "typeDogma:484:1212"
+          },
+          "1768": {
+            "value": 11342,
+            "origin": "typeDogma:484:1768"
+          },
+          "1795": {
+            "value": 10000,
+            "origin": "typeDogma:484:1795"
+          },
+          "38": {
+            "value": 0.5,
+            "origin": "types:484:capacity"
+          },
+          "161": {
+            "value": 5,
+            "origin": "types:484:volume"
+          },
+          "4": {
+            "value": 500,
+            "origin": "types:484:mass"
+          }
+        }
+      },
+      {
+        "id": "charge.gun3",
+        "typeId": 178,
+        "groupId": 83,
+        "categoryId": 8,
+        "ownerId": "pilot",
+        "shipId": "ship",
+        "locationId": "module.gun3",
+        "otherId": "module.gun3",
+        "online": true,
+        "overheated": false,
+        "requiredSkills": {},
+        "attributes": {
+          "114": {
+            "value": 0,
+            "origin": "typeDogma:178:114"
+          },
+          "116": {
+            "value": 1,
+            "origin": "typeDogma:178:116"
+          },
+          "117": {
+            "value": 4,
+            "origin": "typeDogma:178:117"
+          },
+          "118": {
+            "value": 0,
+            "origin": "typeDogma:178:118"
+          },
+          "120": {
+            "value": 1.6,
+            "origin": "typeDogma:178:120"
+          },
+          "124": {
+            "value": 4082279,
+            "origin": "typeDogma:178:124"
+          },
+          "128": {
+            "value": 1,
+            "origin": "typeDogma:178:128"
+          },
+          "137": {
+            "value": 55,
+            "origin": "typeDogma:178:137"
+          },
+          "244": {
+            "value": 1.05,
+            "origin": "typeDogma:178:244"
+          },
+          "422": {
+            "value": 1,
+            "origin": "typeDogma:178:422"
+          },
+          "779": {
+            "value": 1.6,
+            "origin": "typeDogma:178:779"
+          },
+          "161": {
+            "value": 0.0025,
+            "origin": "types:178:volume"
+          },
+          "4": {
+            "value": 0.01,
+            "origin": "types:178:mass"
+          }
+        }
+      },
+      {
+        "id": "module.gyro1",
+        "typeId": 520,
+        "groupId": 59,
+        "categoryId": 7,
+        "ownerId": "pilot",
+        "shipId": "ship",
+        "locationId": "ship",
+        "otherId": null,
+        "online": true,
+        "overheated": false,
+        "requiredSkills": {
+          "3318": 1
+        },
+        "attributes": {
+          "9": {
+            "value": 40,
+            "origin": "typeDogma:520:9"
+          },
+          "30": {
+            "value": 1,
+            "origin": "typeDogma:520:30"
+          },
+          "50": {
+            "value": 27,
+            "origin": "typeDogma:520:50"
+          },
+          "64": {
+            "value": 1.07,
+            "origin": "typeDogma:520:64"
+          },
+          "182": {
+            "value": 3318,
+            "origin": "typeDogma:520:182"
+          },
+          "204": {
+            "value": 0.92,
+            "origin": "typeDogma:520:204"
+          },
+          "277": {
+            "value": 1,
+            "origin": "typeDogma:520:277"
+          },
+          "422": {
+            "value": 1,
+            "origin": "typeDogma:520:422"
+          },
+          "633": {
+            "value": 0,
+            "origin": "typeDogma:520:633"
+          },
+          "161": {
+            "value": 5,
+            "origin": "types:520:volume"
+          }
+        }
+      },
+      {
+        "id": "skill.3327",
+        "typeId": 3327,
+        "groupId": 257,
+        "categoryId": 16,
+        "ownerId": "pilot",
+        "shipId": "ship",
+        "locationId": "pilot",
+        "otherId": null,
+        "online": true,
+        "overheated": false,
+        "requiredSkills": {},
+        "attributes": {
+          "151": {
+            "value": -2,
+            "origin": "typeDogma:3327:151"
+          },
+          "180": {
+            "value": 167,
+            "origin": "typeDogma:3327:180"
+          },
+          "181": {
+            "value": 168,
+            "origin": "typeDogma:3327:181"
+          },
+          "193": {
+            "value": 1,
+            "origin": "typeDogma:3327:193"
+          },
+          "275": {
+            "value": 1,
+            "origin": "typeDogma:3327:275"
+          },
+          "280": {
+            "value": 5,
+            "origin": "pilot_skill_level"
+          },
+          "161": {
+            "value": 0.01,
+            "origin": "types:3327:volume"
+          }
+        }
+      },
+      {
+        "id": "skill.3329",
+        "typeId": 3329,
+        "groupId": 257,
+        "categoryId": 16,
+        "ownerId": "pilot",
+        "shipId": "ship",
+        "locationId": "pilot",
+        "otherId": null,
+        "online": true,
+        "overheated": false,
+        "requiredSkills": {
+          "3327": 1
+        },
+        "attributes": {
+          "180": {
+            "value": 167,
+            "origin": "typeDogma:3329:180"
+          },
+          "181": {
+            "value": 168,
+            "origin": "typeDogma:3329:181"
+          },
+          "182": {
+            "value": 3327,
+            "origin": "typeDogma:3329:182"
+          },
+          "275": {
+            "value": 2,
+            "origin": "typeDogma:3329:275"
+          },
+          "277": {
+            "value": 1,
+            "origin": "typeDogma:3329:277"
+          },
+          "280": {
+            "value": 5,
+            "origin": "pilot_skill_level"
+          },
+          "161": {
+            "value": 0.01,
+            "origin": "types:3329:volume"
+          }
+        }
+      },
+      {
+        "id": "skill.3300",
+        "typeId": 3300,
+        "groupId": 255,
+        "categoryId": 16,
+        "ownerId": "pilot",
+        "shipId": "ship",
+        "locationId": "pilot",
+        "otherId": null,
+        "online": true,
+        "overheated": false,
+        "requiredSkills": {},
+        "attributes": {
+          "180": {
+            "value": 167,
+            "origin": "typeDogma:3300:180"
+          },
+          "181": {
+            "value": 168,
+            "origin": "typeDogma:3300:181"
+          },
+          "275": {
+            "value": 1,
+            "origin": "typeDogma:3300:275"
+          },
+          "441": {
+            "value": -2,
+            "origin": "typeDogma:3300:441"
+          },
+          "161": {
+            "value": 0.01,
+            "origin": "types:3300:volume"
+          },
+          "280": {
+            "value": 5,
+            "origin": "pilot_skill_level"
+          }
+        }
+      },
+      {
+        "id": "skill.3302",
+        "typeId": 3302,
+        "groupId": 255,
+        "categoryId": 16,
+        "ownerId": "pilot",
+        "shipId": "ship",
+        "locationId": "pilot",
+        "otherId": null,
+        "online": true,
+        "overheated": false,
+        "requiredSkills": {
+          "3300": 1
+        },
+        "attributes": {
+          "180": {
+            "value": 167,
+            "origin": "typeDogma:3302:180"
+          },
+          "181": {
+            "value": 168,
+            "origin": "typeDogma:3302:181"
+          },
+          "182": {
+            "value": 3300,
+            "origin": "typeDogma:3302:182"
+          },
+          "275": {
+            "value": 1,
+            "origin": "typeDogma:3302:275"
+          },
+          "277": {
+            "value": 1,
+            "origin": "typeDogma:3302:277"
+          },
+          "292": {
+            "value": 5,
+            "origin": "typeDogma:3302:292"
+          },
+          "161": {
+            "value": 0.01,
+            "origin": "types:3302:volume"
+          },
+          "280": {
+            "value": 5,
+            "origin": "pilot_skill_level"
+          }
+        }
+      },
+      {
+        "id": "skill.3310",
+        "typeId": 3310,
+        "groupId": 255,
+        "categoryId": 16,
+        "ownerId": "pilot",
+        "shipId": "ship",
+        "locationId": "pilot",
+        "otherId": null,
+        "online": true,
+        "overheated": false,
+        "requiredSkills": {
+          "3300": 2
+        },
+        "attributes": {
+          "180": {
+            "value": 167,
+            "origin": "typeDogma:3310:180"
+          },
+          "181": {
+            "value": 168,
+            "origin": "typeDogma:3310:181"
+          },
+          "182": {
+            "value": 3300,
+            "origin": "typeDogma:3310:182"
+          },
+          "275": {
+            "value": 2,
+            "origin": "typeDogma:3310:275"
+          },
+          "277": {
+            "value": 2,
+            "origin": "typeDogma:3310:277"
+          },
+          "293": {
+            "value": -4,
+            "origin": "typeDogma:3310:293"
+          },
+          "161": {
+            "value": 0.01,
+            "origin": "types:3310:volume"
+          },
+          "280": {
+            "value": 5,
+            "origin": "pilot_skill_level"
+          }
+        }
+      },
+      {
+        "id": "skill.3315",
+        "typeId": 3315,
+        "groupId": 255,
+        "categoryId": 16,
+        "ownerId": "pilot",
+        "shipId": "ship",
+        "locationId": "pilot",
+        "otherId": null,
+        "online": true,
+        "overheated": false,
+        "requiredSkills": {
+          "3300": 4
+        },
+        "attributes": {
+          "180": {
+            "value": 167,
+            "origin": "typeDogma:3315:180"
+          },
+          "181": {
+            "value": 168,
+            "origin": "typeDogma:3315:181"
+          },
+          "182": {
+            "value": 3300,
+            "origin": "typeDogma:3315:182"
+          },
+          "275": {
+            "value": 4,
+            "origin": "typeDogma:3315:275"
+          },
+          "277": {
+            "value": 4,
+            "origin": "typeDogma:3315:277"
+          },
+          "292": {
+            "value": 3,
+            "origin": "typeDogma:3315:292"
+          },
+          "161": {
+            "value": 0.01,
+            "origin": "types:3315:volume"
+          },
+          "280": {
+            "value": 5,
+            "origin": "pilot_skill_level"
+          }
+        }
+      },
+      {
+        "id": "skill.3318",
+        "typeId": 3318,
+        "groupId": 1216,
+        "categoryId": 16,
+        "ownerId": "pilot",
+        "shipId": "ship",
+        "locationId": "pilot",
+        "otherId": null,
+        "online": true,
+        "overheated": false,
+        "requiredSkills": {
+          "3300": 2
+        },
+        "attributes": {
+          "180": {
+            "value": 167,
+            "origin": "typeDogma:3318:180"
+          },
+          "181": {
+            "value": 166,
+            "origin": "typeDogma:3318:181"
+          },
+          "182": {
+            "value": 3300,
+            "origin": "typeDogma:3318:182"
+          },
+          "275": {
+            "value": 2,
+            "origin": "typeDogma:3318:275"
+          },
+          "277": {
+            "value": 2,
+            "origin": "typeDogma:3318:277"
+          },
+          "310": {
+            "value": -5,
+            "origin": "typeDogma:3318:310"
+          },
+          "161": {
+            "value": 0.01,
+            "origin": "types:3318:volume"
+          },
+          "280": {
+            "value": 5,
+            "origin": "pilot_skill_level"
+          }
+        }
+      }
+    ],
+    "modifiers": [
+      {
+        "id": "ship.5779.0.module.gun1",
+        "sourceId": "ship",
+        "sourceAttribute": 587,
+        "targetId": "module.gun1",
+        "targetAttribute": 158,
+        "operation": 6,
+        "penaltyEligible": false,
+        "effectId": 5779,
+        "penaltyGroup": "default",
+        "formula": null
+      },
+      {
+        "id": "ship.5779.0.module.gun2",
+        "sourceId": "ship",
+        "sourceAttribute": 587,
+        "targetId": "module.gun2",
+        "targetAttribute": 158,
+        "operation": 6,
+        "penaltyEligible": false,
+        "effectId": 5779,
+        "penaltyGroup": "default",
+        "formula": null
+      },
+      {
+        "id": "ship.5779.0.module.gun3",
+        "sourceId": "ship",
+        "sourceAttribute": 587,
+        "targetId": "module.gun3",
+        "targetAttribute": 158,
+        "operation": 6,
+        "penaltyEligible": false,
+        "effectId": 5779,
+        "penaltyGroup": "default",
+        "formula": null
+      },
+      {
+        "id": "ship.7248.0.module.gun1",
+        "sourceId": "ship",
+        "sourceAttribute": 460,
+        "targetId": "module.gun1",
+        "targetAttribute": 51,
+        "operation": 6,
+        "penaltyEligible": false,
+        "effectId": 7248,
+        "penaltyGroup": "default",
+        "formula": null
+      },
+      {
+        "id": "ship.7248.0.module.gun2",
+        "sourceId": "ship",
+        "sourceAttribute": 460,
+        "targetId": "module.gun2",
+        "targetAttribute": 51,
+        "operation": 6,
+        "penaltyEligible": false,
+        "effectId": 7248,
+        "penaltyGroup": "default",
+        "formula": null
+      },
+      {
+        "id": "ship.7248.0.module.gun3",
+        "sourceId": "ship",
+        "sourceAttribute": 460,
+        "targetId": "module.gun3",
+        "targetAttribute": 51,
+        "operation": 6,
+        "penaltyEligible": false,
+        "effectId": 7248,
+        "penaltyGroup": "default",
+        "formula": null
+      },
+      {
+        "id": "module.gun1.253.0.module.gun1",
+        "sourceId": "module.gun1",
+        "sourceAttribute": 64,
+        "targetId": "module.gun1",
+        "targetAttribute": 326,
+        "operation": -1,
+        "penaltyEligible": true,
+        "effectId": 253,
+        "penaltyGroup": "default",
+        "formula": null
+      },
+      {
+        "id": "module.gun1.253.1.module.gun1",
+        "sourceId": "module.gun1",
+        "sourceAttribute": 324,
+        "targetId": "module.gun1",
+        "targetAttribute": 326,
+        "operation": 6,
+        "penaltyEligible": true,
+        "effectId": 253,
+        "penaltyGroup": "default",
+        "formula": null
+      },
+      {
+        "id": "module.gun1.254.0.module.gun1",
+        "sourceId": "module.gun1",
+        "sourceAttribute": 158,
+        "targetId": "module.gun1",
+        "targetAttribute": 328,
+        "operation": -1,
+        "penaltyEligible": true,
+        "effectId": 254,
+        "penaltyGroup": "default",
+        "formula": null
+      },
+      {
+        "id": "module.gun1.254.1.module.gun1",
+        "sourceId": "module.gun1",
+        "sourceAttribute": 325,
+        "targetId": "module.gun1",
+        "targetAttribute": 328,
+        "operation": 6,
+        "penaltyEligible": true,
+        "effectId": 254,
+        "penaltyGroup": "default",
+        "formula": null
+      },
+      {
+        "id": "charge.gun1.596.0.module.gun1",
+        "sourceId": "charge.gun1",
+        "sourceAttribute": 120,
+        "targetId": "module.gun1",
+        "targetAttribute": 54,
+        "operation": 0,
+        "penaltyEligible": false,
+        "effectId": 596,
+        "penaltyGroup": "default",
+        "formula": null
+      },
+      {
+        "id": "charge.gun1.600.0.module.gun1",
+        "sourceId": "charge.gun1",
+        "sourceAttribute": 244,
+        "targetId": "module.gun1",
+        "targetAttribute": 160,
+        "operation": 4,
+        "penaltyEligible": false,
+        "effectId": 600,
+        "penaltyGroup": "default",
+        "formula": null
+      },
+      {
+        "id": "charge.gun1.1173.0.module.gun1",
+        "sourceId": "charge.gun1",
+        "sourceAttribute": 779,
+        "targetId": "module.gun1",
+        "targetAttribute": 416,
+        "operation": 0,
+        "penaltyEligible": false,
+        "effectId": 1173,
+        "penaltyGroup": "default",
+        "formula": null
+      },
+      {
+        "id": "module.gun2.253.0.module.gun2",
+        "sourceId": "module.gun2",
+        "sourceAttribute": 64,
+        "targetId": "module.gun2",
+        "targetAttribute": 326,
+        "operation": -1,
+        "penaltyEligible": true,
+        "effectId": 253,
+        "penaltyGroup": "default",
+        "formula": null
+      },
+      {
+        "id": "module.gun2.253.1.module.gun2",
+        "sourceId": "module.gun2",
+        "sourceAttribute": 324,
+        "targetId": "module.gun2",
+        "targetAttribute": 326,
+        "operation": 6,
+        "penaltyEligible": true,
+        "effectId": 253,
+        "penaltyGroup": "default",
+        "formula": null
+      },
+      {
+        "id": "module.gun2.254.0.module.gun2",
+        "sourceId": "module.gun2",
+        "sourceAttribute": 158,
+        "targetId": "module.gun2",
+        "targetAttribute": 328,
+        "operation": -1,
+        "penaltyEligible": true,
+        "effectId": 254,
+        "penaltyGroup": "default",
+        "formula": null
+      },
+      {
+        "id": "module.gun2.254.1.module.gun2",
+        "sourceId": "module.gun2",
+        "sourceAttribute": 325,
+        "targetId": "module.gun2",
+        "targetAttribute": 328,
+        "operation": 6,
+        "penaltyEligible": true,
+        "effectId": 254,
+        "penaltyGroup": "default",
+        "formula": null
+      },
+      {
+        "id": "charge.gun2.596.0.module.gun2",
+        "sourceId": "charge.gun2",
+        "sourceAttribute": 120,
+        "targetId": "module.gun2",
+        "targetAttribute": 54,
+        "operation": 0,
+        "penaltyEligible": false,
+        "effectId": 596,
+        "penaltyGroup": "default",
+        "formula": null
+      },
+      {
+        "id": "charge.gun2.600.0.module.gun2",
+        "sourceId": "charge.gun2",
+        "sourceAttribute": 244,
+        "targetId": "module.gun2",
+        "targetAttribute": 160,
+        "operation": 4,
+        "penaltyEligible": false,
+        "effectId": 600,
+        "penaltyGroup": "default",
+        "formula": null
+      },
+      {
+        "id": "charge.gun2.1173.0.module.gun2",
+        "sourceId": "charge.gun2",
+        "sourceAttribute": 779,
+        "targetId": "module.gun2",
+        "targetAttribute": 416,
+        "operation": 0,
+        "penaltyEligible": false,
+        "effectId": 1173,
+        "penaltyGroup": "default",
+        "formula": null
+      },
+      {
+        "id": "module.gun3.253.0.module.gun3",
+        "sourceId": "module.gun3",
+        "sourceAttribute": 64,
+        "targetId": "module.gun3",
+        "targetAttribute": 326,
+        "operation": -1,
+        "penaltyEligible": true,
+        "effectId": 253,
+        "penaltyGroup": "default",
+        "formula": null
+      },
+      {
+        "id": "module.gun3.253.1.module.gun3",
+        "sourceId": "module.gun3",
+        "sourceAttribute": 324,
+        "targetId": "module.gun3",
+        "targetAttribute": 326,
+        "operation": 6,
+        "penaltyEligible": true,
+        "effectId": 253,
+        "penaltyGroup": "default",
+        "formula": null
+      },
+      {
+        "id": "module.gun3.254.0.module.gun3",
+        "sourceId": "module.gun3",
+        "sourceAttribute": 158,
+        "targetId": "module.gun3",
+        "targetAttribute": 328,
+        "operation": -1,
+        "penaltyEligible": true,
+        "effectId": 254,
+        "penaltyGroup": "default",
+        "formula": null
+      },
+      {
+        "id": "module.gun3.254.1.module.gun3",
+        "sourceId": "module.gun3",
+        "sourceAttribute": 325,
+        "targetId": "module.gun3",
+        "targetAttribute": 328,
+        "operation": 6,
+        "penaltyEligible": true,
+        "effectId": 254,
+        "penaltyGroup": "default",
+        "formula": null
+      },
+      {
+        "id": "charge.gun3.596.0.module.gun3",
+        "sourceId": "charge.gun3",
+        "sourceAttribute": 120,
+        "targetId": "module.gun3",
+        "targetAttribute": 54,
+        "operation": 0,
+        "penaltyEligible": false,
+        "effectId": 596,
+        "penaltyGroup": "default",
+        "formula": null
+      },
+      {
+        "id": "charge.gun3.600.0.module.gun3",
+        "sourceId": "charge.gun3",
+        "sourceAttribute": 244,
+        "targetId": "module.gun3",
+        "targetAttribute": 160,
+        "operation": 4,
+        "penaltyEligible": false,
+        "effectId": 600,
+        "penaltyGroup": "default",
+        "formula": null
+      },
+      {
+        "id": "charge.gun3.1173.0.module.gun3",
+        "sourceId": "charge.gun3",
+        "sourceAttribute": 779,
+        "targetId": "module.gun3",
+        "targetAttribute": 416,
+        "operation": 0,
+        "penaltyEligible": false,
+        "effectId": 1173,
+        "penaltyGroup": "default",
+        "formula": null
+      },
+      {
+        "id": "module.gyro1.89.0.module.gun1",
+        "sourceId": "module.gyro1",
+        "sourceAttribute": 204,
+        "targetId": "module.gun1",
+        "targetAttribute": 51,
+        "operation": 4,
+        "penaltyEligible": true,
+        "effectId": 89,
+        "penaltyGroup": "default",
+        "formula": null
+      },
+      {
+        "id": "module.gyro1.89.0.module.gun2",
+        "sourceId": "module.gyro1",
+        "sourceAttribute": 204,
+        "targetId": "module.gun2",
+        "targetAttribute": 51,
+        "operation": 4,
+        "penaltyEligible": true,
+        "effectId": 89,
+        "penaltyGroup": "default",
+        "formula": null
+      },
+      {
+        "id": "module.gyro1.89.0.module.gun3",
+        "sourceId": "module.gyro1",
+        "sourceAttribute": 204,
+        "targetId": "module.gun3",
+        "targetAttribute": 51,
+        "operation": 4,
+        "penaltyEligible": true,
+        "effectId": 89,
+        "penaltyGroup": "default",
+        "formula": null
+      },
+      {
+        "id": "module.gyro1.92.0.module.gun1",
+        "sourceId": "module.gyro1",
+        "sourceAttribute": 64,
+        "targetId": "module.gun1",
+        "targetAttribute": 64,
+        "operation": 4,
+        "penaltyEligible": true,
+        "effectId": 92,
+        "penaltyGroup": "default",
+        "formula": null
+      },
+      {
+        "id": "module.gyro1.92.0.module.gun2",
+        "sourceId": "module.gyro1",
+        "sourceAttribute": 64,
+        "targetId": "module.gun2",
+        "targetAttribute": 64,
+        "operation": 4,
+        "penaltyEligible": true,
+        "effectId": 92,
+        "penaltyGroup": "default",
+        "formula": null
+      },
+      {
+        "id": "module.gyro1.92.0.module.gun3",
+        "sourceId": "module.gyro1",
+        "sourceAttribute": 64,
+        "targetId": "module.gun3",
+        "targetAttribute": 64,
+        "operation": 4,
+        "penaltyEligible": true,
+        "effectId": 92,
+        "penaltyGroup": "default",
+        "formula": null
+      },
+      {
+        "id": "skill.3327.232.0.skill.3327",
+        "sourceId": "skill.3327",
+        "sourceAttribute": 280,
+        "targetId": "skill.3327",
+        "targetAttribute": 151,
+        "operation": 0,
+        "penaltyEligible": false,
+        "effectId": 232,
+        "penaltyGroup": "default",
+        "formula": null
+      },
+      {
+        "id": "skill.3327.395.0.ship",
+        "sourceId": "skill.3327",
+        "sourceAttribute": 151,
+        "targetId": "ship",
+        "targetAttribute": 70,
+        "operation": 6,
+        "penaltyEligible": false,
+        "effectId": 395,
+        "penaltyGroup": "default",
+        "formula": null
+      },
+      {
+        "id": "skill.3329.453.0.ship",
+        "sourceId": "skill.3329",
+        "sourceAttribute": 280,
+        "targetId": "ship",
+        "targetAttribute": 460,
+        "operation": 0,
+        "penaltyEligible": false,
+        "effectId": 453,
+        "penaltyGroup": "default",
+        "formula": null
+      },
+      {
+        "id": "skill.3329.762.0.ship",
+        "sourceId": "skill.3329",
+        "sourceAttribute": 280,
+        "targetId": "ship",
+        "targetAttribute": 587,
+        "operation": 0,
+        "penaltyEligible": false,
+        "effectId": 762,
+        "penaltyGroup": "default",
+        "formula": null
+      },
+      {
+        "id": "skill.3329.4601.0.ship",
+        "sourceId": "skill.3329",
+        "sourceAttribute": 280,
+        "targetId": "ship",
+        "targetAttribute": 1626,
+        "operation": 0,
+        "penaltyEligible": false,
+        "effectId": 4601,
+        "penaltyGroup": "default",
+        "formula": null
+      },
+      {
+        "id": "skill.3300.413.0.skill.3300",
+        "sourceId": "skill.3300",
+        "sourceAttribute": 280,
+        "targetId": "skill.3300",
+        "targetAttribute": 441,
+        "operation": 0,
+        "penaltyEligible": false,
+        "effectId": 413,
+        "penaltyGroup": "default",
+        "formula": null
+      },
+      {
+        "id": "skill.3300.414.0.module.gun1",
+        "sourceId": "skill.3300",
+        "sourceAttribute": 441,
+        "targetId": "module.gun1",
+        "targetAttribute": 51,
+        "operation": 6,
+        "penaltyEligible": false,
+        "effectId": 414,
+        "penaltyGroup": "default",
+        "formula": null
+      },
+      {
+        "id": "skill.3300.414.0.module.gun2",
+        "sourceId": "skill.3300",
+        "sourceAttribute": 441,
+        "targetId": "module.gun2",
+        "targetAttribute": 51,
+        "operation": 6,
+        "penaltyEligible": false,
+        "effectId": 414,
+        "penaltyGroup": "default",
+        "formula": null
+      },
+      {
+        "id": "skill.3300.414.0.module.gun3",
+        "sourceId": "skill.3300",
+        "sourceAttribute": 441,
+        "targetId": "module.gun3",
+        "targetAttribute": 51,
+        "operation": 6,
+        "penaltyEligible": false,
+        "effectId": 414,
+        "penaltyGroup": "default",
+        "formula": null
+      },
+      {
+        "id": "skill.3302.152.0.skill.3302",
+        "sourceId": "skill.3302",
+        "sourceAttribute": 280,
+        "targetId": "skill.3302",
+        "targetAttribute": 292,
+        "operation": 0,
+        "penaltyEligible": false,
+        "effectId": 152,
+        "penaltyGroup": "default",
+        "formula": null
+      },
+      {
+        "id": "skill.3302.174.0.module.gun1",
+        "sourceId": "skill.3302",
+        "sourceAttribute": 292,
+        "targetId": "module.gun1",
+        "targetAttribute": 64,
+        "operation": 6,
+        "penaltyEligible": false,
+        "effectId": 174,
+        "penaltyGroup": "default",
+        "formula": null
+      },
+      {
+        "id": "skill.3302.174.0.module.gun2",
+        "sourceId": "skill.3302",
+        "sourceAttribute": 292,
+        "targetId": "module.gun2",
+        "targetAttribute": 64,
+        "operation": 6,
+        "penaltyEligible": false,
+        "effectId": 174,
+        "penaltyGroup": "default",
+        "formula": null
+      },
+      {
+        "id": "skill.3302.174.0.module.gun3",
+        "sourceId": "skill.3302",
+        "sourceAttribute": 292,
+        "targetId": "module.gun3",
+        "targetAttribute": 64,
+        "operation": 6,
+        "penaltyEligible": false,
+        "effectId": 174,
+        "penaltyGroup": "default",
+        "formula": null
+      },
+      {
+        "id": "skill.3310.163.0.skill.3310",
+        "sourceId": "skill.3310",
+        "sourceAttribute": 280,
+        "targetId": "skill.3310",
+        "targetAttribute": 293,
+        "operation": 0,
+        "penaltyEligible": false,
+        "effectId": 163,
+        "penaltyGroup": "default",
+        "formula": null
+      },
+      {
+        "id": "skill.3310.582.0.module.gun1",
+        "sourceId": "skill.3310",
+        "sourceAttribute": 293,
+        "targetId": "module.gun1",
+        "targetAttribute": 51,
+        "operation": 6,
+        "penaltyEligible": false,
+        "effectId": 582,
+        "penaltyGroup": "default",
+        "formula": null
+      },
+      {
+        "id": "skill.3310.582.0.module.gun2",
+        "sourceId": "skill.3310",
+        "sourceAttribute": 293,
+        "targetId": "module.gun2",
+        "targetAttribute": 51,
+        "operation": 6,
+        "penaltyEligible": false,
+        "effectId": 582,
+        "penaltyGroup": "default",
+        "formula": null
+      },
+      {
+        "id": "skill.3310.582.0.module.gun3",
+        "sourceId": "skill.3310",
+        "sourceAttribute": 293,
+        "targetId": "module.gun3",
+        "targetAttribute": 51,
+        "operation": 6,
+        "penaltyEligible": false,
+        "effectId": 582,
+        "penaltyGroup": "default",
+        "formula": null
+      },
+      {
+        "id": "skill.3315.152.0.skill.3315",
+        "sourceId": "skill.3315",
+        "sourceAttribute": 280,
+        "targetId": "skill.3315",
+        "targetAttribute": 292,
+        "operation": 0,
+        "penaltyEligible": false,
+        "effectId": 152,
+        "penaltyGroup": "default",
+        "formula": null
+      },
+      {
+        "id": "skill.3315.588.0.module.gun1",
+        "sourceId": "skill.3315",
+        "sourceAttribute": 292,
+        "targetId": "module.gun1",
+        "targetAttribute": 64,
+        "operation": 6,
+        "penaltyEligible": false,
+        "effectId": 588,
+        "penaltyGroup": "default",
+        "formula": null
+      },
+      {
+        "id": "skill.3315.588.0.module.gun2",
+        "sourceId": "skill.3315",
+        "sourceAttribute": 292,
+        "targetId": "module.gun2",
+        "targetAttribute": 64,
+        "operation": 6,
+        "penaltyEligible": false,
+        "effectId": 588,
+        "penaltyGroup": "default",
+        "formula": null
+      },
+      {
+        "id": "skill.3315.588.0.module.gun3",
+        "sourceId": "skill.3315",
+        "sourceAttribute": 292,
+        "targetId": "module.gun3",
+        "targetAttribute": 64,
+        "operation": 6,
+        "penaltyEligible": false,
+        "effectId": 588,
+        "penaltyGroup": "default",
+        "formula": null
+      },
+      {
+        "id": "skill.3318.211.0.skill.3318",
+        "sourceId": "skill.3318",
+        "sourceAttribute": 280,
+        "targetId": "skill.3318",
+        "targetAttribute": 310,
+        "operation": 0,
+        "penaltyEligible": false,
+        "effectId": 211,
+        "penaltyGroup": "default",
+        "formula": null
+      },
+      {
+        "id": "skill.3318.581.0.module.gun1",
+        "sourceId": "skill.3318",
+        "sourceAttribute": 310,
+        "targetId": "module.gun1",
+        "targetAttribute": 50,
+        "operation": 6,
+        "penaltyEligible": false,
+        "effectId": 581,
+        "penaltyGroup": "default",
+        "formula": null
+      },
+      {
+        "id": "skill.3318.581.0.module.gun2",
+        "sourceId": "skill.3318",
+        "sourceAttribute": 310,
+        "targetId": "module.gun2",
+        "targetAttribute": 50,
+        "operation": 6,
+        "penaltyEligible": false,
+        "effectId": 581,
+        "penaltyGroup": "default",
+        "formula": null
+      },
+      {
+        "id": "skill.3318.581.0.module.gun3",
+        "sourceId": "skill.3318",
+        "sourceAttribute": 310,
+        "targetId": "module.gun3",
+        "targetAttribute": 50,
+        "operation": 6,
+        "penaltyEligible": false,
+        "effectId": 581,
+        "penaltyGroup": "default",
+        "formula": null
+      },
+      {
+        "id": "skill.3318.672.0.skill.3318",
+        "sourceId": "skill.3318",
+        "sourceAttribute": 280,
+        "targetId": "skill.3318",
+        "targetAttribute": 50,
+        "operation": 0,
+        "penaltyEligible": false,
+        "effectId": 672,
+        "penaltyGroup": "default",
+        "formula": null
+      },
+      {
+        "id": "module.gun1.cpu-load",
+        "sourceId": "module.gun1",
+        "sourceAttribute": 50,
+        "targetId": "ship",
+        "targetAttribute": 49,
+        "operation": 2,
+        "penaltyEligible": false,
+        "effectId": 16,
+        "penaltyGroup": "default",
+        "formula": null
+      },
+      {
+        "id": "module.gun1.power-load",
+        "sourceId": "module.gun1",
+        "sourceAttribute": 30,
+        "targetId": "ship",
+        "targetAttribute": 15,
+        "operation": 2,
+        "penaltyEligible": false,
+        "effectId": 16,
+        "penaltyGroup": "default",
+        "formula": null
+      },
+      {
+        "id": "module.gun2.cpu-load",
+        "sourceId": "module.gun2",
+        "sourceAttribute": 50,
+        "targetId": "ship",
+        "targetAttribute": 49,
+        "operation": 2,
+        "penaltyEligible": false,
+        "effectId": 16,
+        "penaltyGroup": "default",
+        "formula": null
+      },
+      {
+        "id": "module.gun2.power-load",
+        "sourceId": "module.gun2",
+        "sourceAttribute": 30,
+        "targetId": "ship",
+        "targetAttribute": 15,
+        "operation": 2,
+        "penaltyEligible": false,
+        "effectId": 16,
+        "penaltyGroup": "default",
+        "formula": null
+      },
+      {
+        "id": "module.gun3.cpu-load",
+        "sourceId": "module.gun3",
+        "sourceAttribute": 50,
+        "targetId": "ship",
+        "targetAttribute": 49,
+        "operation": 2,
+        "penaltyEligible": false,
+        "effectId": 16,
+        "penaltyGroup": "default",
+        "formula": null
+      },
+      {
+        "id": "module.gun3.power-load",
+        "sourceId": "module.gun3",
+        "sourceAttribute": 30,
+        "targetId": "ship",
+        "targetAttribute": 15,
+        "operation": 2,
+        "penaltyEligible": false,
+        "effectId": 16,
+        "penaltyGroup": "default",
+        "formula": null
+      },
+      {
+        "id": "module.gyro1.cpu-load",
+        "sourceId": "module.gyro1",
+        "sourceAttribute": 50,
+        "targetId": "ship",
+        "targetAttribute": 49,
+        "operation": 2,
+        "penaltyEligible": false,
+        "effectId": 16,
+        "penaltyGroup": "default",
+        "formula": null
+      },
+      {
+        "id": "module.gyro1.power-load",
+        "sourceId": "module.gyro1",
+        "sourceAttribute": 30,
+        "targetId": "ship",
+        "targetAttribute": 15,
+        "operation": 2,
+        "penaltyEligible": false,
+        "effectId": 16,
+        "penaltyGroup": "default",
+        "formula": null
+      }
+    ]
+  }
+}
