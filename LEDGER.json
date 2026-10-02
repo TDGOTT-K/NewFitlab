@@ -139,7 +139,8 @@
       "combat_migration_gate": "unchanged"
     },
     "continuous": {
-      "enabled": true,
+      "enabled": false,
+      "state": "paused_by_explicit_user_request",
       "until": "explicit_user_pause_or_stop",
       "minimum_requested_hours": 24,
       "automation_id": "newfitlab",
