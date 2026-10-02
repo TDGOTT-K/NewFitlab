@@ -978,6 +978,70 @@
       "read_budget_bytes": 180000,
       "session_timeout_seconds": 14400,
       "suites": ["build", "dotnet", "handoff"]
+    },
+    {
+      "id": "T114",
+      "title": "普通配装输入与实例准入",
+      "kind": "execution",
+      "depends": ["T113"],
+      "gate": "native_instance_data_contract_review",
+      "card": "docs/tasks/T114.md",
+      "read": [
+        "AGENTS.md",
+        "ARCHITECTURE.md",
+        "docs/COORDINATION.md",
+        "docs/ACCEPTANCE.md",
+        "docs/requests/T900/native-instance-admission.md",
+        "docs/specs/eve-static-data.md",
+        "src/NEngine.Admission/EveStaticData/",
+        "src/NEngine.Admission/NativeFitting/Input/",
+        "src/NEngine.Admission/NativeFitting/Instances/",
+        "src/NEngine.Admission/NEngine.Admission.csproj",
+        "tests/NEngine.Integration.Tests/NEngine.Integration.Tests.csproj",
+        "tests/NEngine.Integration.Tests/Dogma/Fixtures/NativeFixtureSource.cs",
+        "tests/NEngine.Integration.Tests/Dogma/Fixtures/NativeFixtureExporter.cs",
+        "tests/NEngine.Integration.Tests/Dogma/Fixtures/native-graphs.json"
+      ],
+      "oracle_read": [
+        "oracle/raw/src/src/NEngine.Core/Dogma/EveFitting.cs",
+        "oracle/raw/src/src/NEngine.Core/Dogma/DogmaGraph.cs",
+        "oracle/raw/src/src/NEngine.Core/Dogma/EveDogmaAttributes.cs",
+        "oracle/raw/src/src/NEngine.Core/Dogma/EveCharacter.cs",
+        "oracle/raw/src/src/NEngine.Core/Dogma/EveTargetCounts.cs",
+        "oracle/raw/src/src/NEngine.Core/Dogma/EveFitMetadata.cs",
+        "oracle/raw/src/src/NEngine.Core/Dogma/EveRequiredSkills.cs",
+        "oracle/raw/src/src/NEngine.Core/Dogma/EveSourceTemplates.cs",
+        "oracle/raw/src/src/NEngine.Core/Dogma/EveHullInstallation.cs",
+        "oracle/raw/src/src/NEngine.Core/Fitting/FittingCompiler.cs",
+        "oracle/raw/src/src/NEngine.Core/TargetCounts.cs",
+        "oracle/raw/src/src/NEngine.Core/Data/Sde.cs"
+      ],
+      "machine_read": [
+        "tests/fixtures/eve-static-data/",
+        "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json",
+        "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-all-skills.request.json",
+        "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.request.json",
+        "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-all-skills.request.json",
+        "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.snapshot.json",
+        "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-all-skills.snapshot.json",
+        "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.snapshot.json",
+        "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-all-skills.snapshot.json"
+      ],
+      "write": [
+        "src/NEngine.Admission/NativeFitting/Input/",
+        "src/NEngine.Admission/NativeFitting/Instances/",
+        "tests/NEngine.Integration.Tests/NativeFitting/Input/",
+        "docs/specs/native-fit-instances.md",
+        "docs/requests/T114/"
+      ],
+      "outputs": [
+        "src/NEngine.Admission/NativeFitting/Input/EveFitInstanceAdmission.cs",
+        "tests/NEngine.Integration.Tests/NativeFitting/Input/EveFitInstanceAdmissionTests.cs",
+        "docs/specs/native-fit-instances.md"
+      ],
+      "read_budget_bytes": 300000,
+      "session_timeout_seconds": 14400,
+      "suites": ["build", "dotnet", "handoff"]
     }
   ],
   "suites": {
