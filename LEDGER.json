@@ -73,7 +73,7 @@
     "T900_catalog_local_memo", "T105_finite_pow_underflow_classification",
     "T102_frozen_boundary_projection_and_warp_hit", "T106_bounded_catalog_reading_scope",
     "T111_hyperbolic_source_and_decimal_references", "T900_explicit_patch_asset_inputs",
-    "T105_scoped_partial_patch_provenance"],
+    "T105_scoped_partial_patch_provenance", "T106_foundation_catalog_and_real_projection_mutations"],
   "product_acceptance": "27 个产品/质量能力单元均未在新引擎验收；准备成果不折算产品百分比。",
   "not_verified": [
     "全部 EVE 静态/战斗机制和脚本/MCP 产品流程",
@@ -86,7 +86,7 @@
   "foundation_bridges": {
     "attribute_compiler": "静态 DAG 根闭包、公式、界限、槽映射和有序根缓存；T103 四真实图13051根适配产物，验收以 board current 为准",
     "attribute_checkpoint": "注册属性表自动结算/销毁/快照/哈希，保存守卫/动态池/句柄代次/待重算",
-    "exact_differential": "必需字段 schema、逐位和事件序列比较、有界边界运行器；T106 剩领域适配与夹具",
+    "exact_differential": "固定 schema、逐位及事件序列比较、有界运行器；T106 八基础目录/105真实字段/七JSON叶变异已评审集成，接受以current为准；独立新EVE仍归gated T110",
     "phase_timer": "具名依赖编排、逐事件/阶段末屏障、命令发出次序、可取消索引堆和快照句柄",
     "event_recording": "有界输出缓冲、规范滚动事件摘要、序号/cause；读取不改模拟哈希",
     "session_replay": "原子未来输入、revision、录制前缀、检查点分叉及同定义重放；非外部文件契约",
