@@ -18,7 +18,10 @@
 `Dogma/EveFitting.cs`、`Dogma/EveCompiledFit.cs`、`Dogma/EveImplants.cs`、
 `Dogma/EveMutations.cs`、`Dogma/EveFitValidity.cs`、`Dogma/EveMetricReadouts.cs`。
 `EveFitting.cs` 仅限静态模型、安装、编译相关成员，不扩展战斗正文。
-新增最多 156678 字节，原包 62387 字节，总计最多 219065/300000 字节。
+另批准 `Fitting/RevisionKernel.cs`、`Fitting/Contracts.cs`、`Dogma/EveEditor.cs`、
+`Persistence/EveSessionStore.cs`、`Dogma/EveBoosters.cs`，累计最多 37341 字节。
+这些文件用于区分 synthetic 包装与原生 EVE 事务、保存、增效剂入口，不能用前者推测后者。
+新增最多 194019 字节，原包 62387 字节，总计最多 256406/300000 字节。
 用途是核对真实静态入口，补全契约证据；旧格式兼容、校准政策、部署形态仍未决。
 仅调查和契约产物，不实现这些入口或变更公共 API。
 
