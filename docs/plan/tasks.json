@@ -482,15 +482,20 @@
         "docs/ACCEPTANCE.md",
         "docs/specs/mechanisms.json",
         "docs/specs/boundary.md",
-        "tests/NEngine.Kernel.Tests/Attributes/",
         "tests/NEngine.Testing/",
-        "tests/NEngine.Integration.Tests/Diff/",
-        "docs/specs/differential-framework.md"
+        "tests/NEngine.Integration.Tests/Diff/AttributeBoundaryDifferentialTests.cs",
+        "tests/NEngine.Integration.Tests/Diff/ProjectionTests.cs",
+        "tests/NEngine.Integration.Tests/Dogma/GraphFixture.cs",
+        "tests/NEngine.Integration.Tests/Boundary/BoundarySnapshot.cs",
+        "tests/NEngine.Integration.Tests/Boundary/BoundaryFixtureData.cs",
+        "tests/NEngine.Integration.Tests/Boundary/OracleBoundaryAdapter.cs",
+        "tests/NEngine.Integration.Tests/Boundary/BoundaryRegressionTests.cs",
+        "tests/NEngine.Integration.Tests/Boundary/BoundaryPayloadTests.cs",
+        "docs/specs/differential-framework.md",
+        "docs/requests/T900/catalog-projection-scope.md",
+        "docs/requests/T900/boundary-responsibilities.md"
       ],
-      "oracle_read": [
-        "oracle/raw/src/src/NEngine.Core/Simulation.cs",
-        "oracle/raw/src/src/NEngine.Core/WorldReplay.cs"
-      ],
+      "oracle_read": [],
       "write": [
         "tests/fixtures/catalog/",
         "tests/NEngine.Integration.Tests/Diff/Eve/",
@@ -507,6 +512,23 @@
         "build",
         "dotnet",
         "handoff"
+      ],
+      "machine_read": [
+        "tests/fixtures/boundary/manifest.json",
+        "tests/fixtures/boundary/paid-effect-renewal.input.json",
+        "tests/fixtures/boundary/paid-effect-renewal.oracle.json",
+        "tests/fixtures/boundary/paid-effect-renewal-no-ammo.input.json",
+        "tests/fixtures/boundary/paid-effect-renewal-no-ammo.oracle.json",
+        "tests/fixtures/boundary/renewal-warp-entry.input.json",
+        "tests/fixtures/boundary/renewal-warp-entry.oracle.json",
+        "tests/fixtures/boundary/two-team-decisions.input.json",
+        "tests/fixtures/boundary/two-team-decisions.oracle.json",
+        "tests/fixtures/boundary/aoe-missile-arrival.input.json",
+        "tests/fixtures/boundary/aoe-missile-arrival.oracle.json",
+        "tests/fixtures/boundary/bomb-fuse-aoe.input.json",
+        "tests/fixtures/boundary/bomb-fuse-aoe.oracle.json",
+        "tests/fixtures/boundary/mutual-lethal-tail.input.json",
+        "tests/fixtures/boundary/mutual-lethal-tail.oracle.json"
       ]
     },
     {
