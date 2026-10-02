@@ -113,8 +113,8 @@ public sealed class RuntimeTests
     {
         var applied = new List<int>();
         var factory = new Factory((item, context) =>
-            context.Send(new ModuleId(0), new EntityId(item.Data.Code, 0), Entity, 0, 0, 0),
-            apply: command => applied.Add(command.Source.Index));
+            context.Send(new ModuleId(0), new(new EntityId(item.Data.Code, 0), Entity, EntityId.None, 0, 0, 0)),
+            apply: command => applied.Add(command.Data.Source.Index));
         New(factory, [Seed(1, 0, 0) with { Code = 2 }, Seed(1, 0, 1) with { Code = 0 },
             Seed(1, 0, 2) with { Code = 1 }]).AdvanceTo(1);
         Assert.Equal(new[] { 0, 1, 2 }, applied);

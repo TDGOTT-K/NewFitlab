@@ -66,7 +66,7 @@ internal sealed class AttributeRelayModule(ModuleId receiver, AttributeProgram p
         {
             var entity = new EntityId(i, 0);
             if (!handles.Read(entity).Changed) continue;
-            context.Send(receiver, entity, entity, 0, 0, attributes.Get(entity, outputSlot));
+            context.Send(receiver, new(entity, entity, EntityId.None, 0, 0, attributes.Get(entity, outputSlot)));
             handles.Write(entity, handles.Read(entity) with { Changed = false });
         }
     }

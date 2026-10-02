@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using NEngine.Kernel.Attributes;
 
@@ -7,6 +8,7 @@ public sealed class ModuleContext
 {
     private readonly Simulation simulation;
     private readonly List<object> views = [];
+    private readonly Dictionary<Type, object> apis = [];
     internal readonly List<ITableState> Tables = [];
     private bool registering = true;
 
@@ -45,18 +47,37 @@ public sealed class ModuleContext
     public IAttributeView ReadAttributes(ModuleId owner, int table) =>
         (IAttributeView)simulation.Context(owner).views[table];
 
+    /// <summary>
+    /// Publishes this module's read-only API during Initialize. Other modules obtain it once in Bind with
+    /// <see cref="Api{T}"/>. The API object must only read this module's own tables.
+    /// </summary>
+    public void Publish<T>(T api) where T : class
+    {
+        if (!registering || !apis.TryAdd(typeof(T), api)) throw new KernelFaultException(KernelFault.Registration);
+    }
+
+    /// <summary>Typed read API of another module. Call in Bind and keep the reference; never per event.</summary>
+    public T Api<T>(ModuleId owner) where T : class => simulation.Context(owner).Published<T>();
+
+    internal T Published<T>() where T : class =>
+        apis.TryGetValue(typeof(T), out var api) ? (T)api : throw new KernelFaultException(KernelFault.Registration);
+
     public void Schedule(EventSeed seed) => simulation.Schedule(seed);
     public TimerHandle ScheduleTimer(EventSeed seed) => simulation.Schedule(seed);
     public bool CancelTimer(TimerHandle handle) => simulation.CancelTimer(handle);
     public bool IsTimerPending(TimerHandle handle) => simulation.IsTimerPending(handle);
-    public long Emit(int code, EntityId source, EntityId target, double value, long causeSequence = -1) =>
-        simulation.Emit(Id, code, source, target, causeSequence, value);
+
+    /// <summary>Appends one output fact. Subject is what the fact is about; reason is a module-declared code.</summary>
+    public long Emit(int code, EntityId source, EntityId target, EntityId subject, double value,
+        long causeSequence = -1, int reason = 0) =>
+        simulation.Emit(Id, code, source, target, subject, causeSequence, value, reason);
+
     public bool IsAlive(EntityId entity) => simulation.Entities.IsAlive(entity);
     public EntityId CreateEntity() => simulation.Entities.Create();
     public void DestroyEntity(EntityId entity) => simulation.DestroyEntity(entity);
 
-    public void Send(ModuleId receiver, EntityId source, EntityId target, int code, long token, double value) =>
-        simulation.Send(receiver, Id, source, target, code, token, value);
+    /// <summary>Deferred cross-module change, applied by the receiver at the next settle point.</summary>
+    public void Send(ModuleId receiver, in CommandData data) => simulation.Send(receiver, Id, data);
 
     internal void Seal() => registering = false;
 }

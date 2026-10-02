@@ -34,9 +34,14 @@ public readonly record struct EventSeed(
 
 public readonly record struct ScheduledEvent(EventSeed Data, long Sequence);
 
-public readonly record struct DeferredCommand(
-    ModuleId Receiver, ModuleId Producer, EntityId Source, EntityId Target, int Code,
-    long Token, double Value, long Sequence);
+/// <summary>
+/// Fixed, copyable command payload. Receivers define what Code/Token/A..D mean and wrap them in typed helpers
+/// (for example a four-component damage vector), so the kernel never boxes or allocates per command.
+/// </summary>
+public readonly record struct CommandData(EntityId Source, EntityId Target, EntityId Subject, int Code, long Token,
+    double A, double B = 0, double C = 0, double D = 0);
+
+public readonly record struct DeferredCommand(ModuleId Receiver, ModuleId Producer, CommandData Data, long Sequence);
 
 /// <summary>Stable module ids and phase ordinals are assigned by the admitted ruleset, not discovery order.</summary>
 public interface IModuleFactory
