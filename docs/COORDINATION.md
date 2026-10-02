@@ -31,7 +31,7 @@ NUGET_PACKAGES 指向各工作树内的 .tools/nuget-packages，不修改用户�
 NUGET_HTTP_CACHE_PATH 使用共享 Git 目录下 workboard-dependency-http 的原生索引/审计缓存，
 主控核对实际预热及新鲜时间，缓存/签名/审计获取失败仍是验收失败。
 连接层写持久请求、提示词指纹、事件日志和退出回执；共享写授权仅指当前仓库 Git 目录。
-真实模型/工作树读取已验证；消息写权限在 T101 首次运行失败，完整状态见 LEDGER 的 pilot 字段。
+真实模型、工作树读取、消息往返与固定构建/测试已验证；提交试运行状态见 LEDGER 的 pilot 字段。
 
 ## 主控循环（后续施工授权后）
 
