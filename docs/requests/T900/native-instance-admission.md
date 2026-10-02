@@ -55,3 +55,28 @@ Effects/ChargeCompatibility/ActivationApplicability/Installation/Resources分别
 types原可选属性存在性，完整definition字段，typeDogma显式数值/缺记录，以及原记录全部来源。
 控制夹具必须经真实公开数据准入，不能反射或手造已准入对象；若固定manifest约束阻挡控制数据，
 主控先审定最小测试方案，不能降低生产准入门槛。原manifest/31文件/十二表及当前证据必须齐全。
+
+## 实际数据契约
+
+命名空间为 NEngine.Admission.EveStaticData；成功结果 EveStaticDataResult.Data 为
+AdmittedEveStaticData。Binding 保存 Format/SourceCommit/BuildNumber/OfficialArchiveSha256/
+ManifestSha256，另有 SubsetSha256 与 SourceManifestSha256；这三个 SHA 不能混用。
+Types/Groups/Categories 的 ID 为各元数据 Record.Id，关联分别为 GroupId/CategoryId。
+EveTypeMetadata 的 Mass/Volume/Capacity 是 double?；其余可选原字段从 Record.Raw 取得，
+isDynamicType 没有独立 typed 成员。T114 对需要的原字段在自己的冷准入验证种类与冻结语义，
+不能假定 T113 已验证未结构化字段，也不能把缺失与显式零或 false 混同。
+Attributes 为完整 EveAttributeMetadata：Name/UnitId/DefaultValue/Stackable/
+MinAttributeId/MaxAttributeId；默认值是 double?，界限仍为 int? 属性 ID。
+TypeDogma 为 EveTypeDogmaMetadata，Record.Id 是类型 ID；Attributes/Effects 保持原数组序，
+元素分别为 AttributeId/Value 与 EffectId/IsDefault。没有 typeDogma 用 TryGetRecord 查询缺失，
+已存在记录的缺数组已准入为空。Record.Raw 与 Sources 保留原记录及全部来源，首条投影稳定。
+
+控制数据沿实际公开 Compile 入口生成独立 manifest 和同 31 路径布局，再绑定其实际 hash。
+入口不将 4656 行或原内容 hash 写成控制数据必须命中的常量；循环、±0 与第 1001 个不同技能
+可在同布局表达。已读 StaticDataFixture 只作为测试取源/封存示例，不能在生产引用测试程序集。
+正常固定输入仍使用已封存的原 manifest 和原字节；合成控制不能冒称官方数据。
+
+实际窗口正文约155382B，packet因整份计量五个窗口文件为279863B。
+为本卡尚未生成的冷实现预留70000B：保守packet限360000B，实际窗口正文限240000B。
+这只校准施工前的文件计量，不增加旧阅读窗口、产品范围或约100k token的会话拆分要求。
+超过任一实际预算先提交拆分建议，不能凭保守文件预算通读被排除的旧段落。

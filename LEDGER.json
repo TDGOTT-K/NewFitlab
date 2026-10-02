@@ -76,7 +76,8 @@
     "T105_scoped_partial_patch_provenance", "T106_foundation_catalog_and_real_projection_mutations",
     "T105_complete_math_patch_and_presealed_consumption", "T900_numeric_evidence_direct_asset_binding",
     "T900_static_workflow_scope", "T900_static_query_bridge_preflight", "T900_native_static_data_admission",
-    "T900_native_instance_admission_scope"],
+    "T900_native_instance_admission_scope", "T112_cold_query_semantics_blockers",
+    "T113_fixed_git_assets_and_numeric_bits", "T113_data_api_for_native_instances"],
   "product_acceptance": "27 个产品/质量能力单元均未在新引擎验收；准备成果不折算产品百分比。",
   "not_verified": [
     "全部 EVE 静态/战斗机制和脚本/MCP 产品流程",
@@ -86,6 +87,7 @@
     "外部检查点/回放文件、完整脚本与控制回放、派生剧本和控制视野"
   ],
   "foundation_bridges": {
+    "eve_static_data": "T113独立31原文件/12表冷准入、完整原记录/来源、七核心metadata及引用、显式/默认值原位；仅数据与来源，当前主线接受以board current为准，效果与构图未验收",
     "attribute_compiler": "静态 DAG 根闭包、公式、界限、槽映射和有序根缓存；T103 四真实图13051根适配产物，验收以 board current 为准",
     "attribute_checkpoint": "注册属性表自动结算/销毁/快照/哈希，保存守卫/动态池/句柄代次/待重算",
     "exact_differential": "固定 schema、逐位及事件序列比较、有界运行器；T106 八基础目录/105真实字段/七JSON叶变异已评审集成，接受以current为准；独立新EVE仍归gated T110",
@@ -120,6 +122,8 @@
       "native_data_run_base": "27e8c5e831d1f4a7e1cf4ccc9e869db767a47c28",
       "native_data_active_run": ".git/workboard-runs/T113-3",
       "native_data_active_epoch": 3,
+      "native_data_worker_head": "7d814eaa204319cd8ce709e1388d8341542adecb",
+      "native_data_integrated_head": "a6183afe4e8ac87d23b414697185faea03891c8f",
       "native_instance_task": "T114",
       "native_instance_scope": "docs/requests/T900/native-instance-admission.md",
       "native_instance_gate": "native_instance_data_contract_review",

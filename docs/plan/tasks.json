@@ -994,6 +994,7 @@
         "docs/requests/T900/native-instance-admission.md",
         "docs/specs/eve-static-data.md",
         "src/NEngine.Admission/EveStaticData/",
+        "tests/NEngine.Integration.Tests/EveStaticData/StaticDataFixture.cs",
         "src/NEngine.Admission/NativeFitting/Input/",
         "src/NEngine.Admission/NativeFitting/Instances/",
         "src/NEngine.Admission/NEngine.Admission.csproj",
@@ -1039,7 +1040,7 @@
         "tests/NEngine.Integration.Tests/NativeFitting/Input/EveFitInstanceAdmissionTests.cs",
         "docs/specs/native-fit-instances.md"
       ],
-      "read_budget_bytes": 300000,
+      "read_budget_bytes": 360000,
       "session_timeout_seconds": 14400,
       "suites": ["build", "dotnet", "handoff"]
     }
