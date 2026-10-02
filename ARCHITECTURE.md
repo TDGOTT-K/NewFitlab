@@ -123,7 +123,9 @@ T103 负责真实输入适配及有限夹具；公共编译和快照不用执行
 详见 `docs/specs/attribute-compiler.md`。未通过领域覆盖前不投入大规模机制迁移。
 `MaxDepth` 是诊断量，不是完整 oracle 准入规则。
 
-DetMath 已有 Exp/Log/Pow 等；其余超越函数和补丁 oracle 待 T104/T105。
+DetMath 已有 Exp/Log/Pow 与已审定的内部 Sin/Cos/Atan2/Acos/Atan/Asinh/Log1p。
+T105 的隔离补丁参考只消费批准数学原字节；接受以直接绑定资产的当前主线数值与身份证据为准。
+Tan、完整数学覆盖、完整 EVE 消费及跨平台仍未验收，不能用有限数学测试替代游戏逐位差分。
 允许 `Math.Sqrt/Min/Max` 等已有 IEEE 基础实现；禁止平台超越函数、MathF、FMA 等，精确清单见 build。
 
 `SampleKeyCompiler` 在冷路径按属性名 ordinal 排序并使用默认 JSON 转义，

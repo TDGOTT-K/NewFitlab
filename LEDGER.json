@@ -11,7 +11,7 @@
         "tests/tooling/"
       ],
       "open": [
-        "T101 完整链路已验收；四执行者并行消息/工作树/权限已实测，首批逐卡集成仍待验收"
+        "T101 完整链路与四执行者并行消息/工作树/权限已实测；基础卡接受以当前主线 board 证据为准"
       ]
     },
     {
@@ -45,7 +45,7 @@
         "docs/specs/boundary.md"
       ],
       "open": [
-        "原版 Windows oracle 的静态/连续属性边界已验证；完整战斗投影、数学补丁和跨机器待后续"
+        "原版 Windows 静态/连续属性边界已验证；隔离数学补丁以 T105 current 为准，独立新 EVE 和跨机器未验收"
       ]
     },
     {
@@ -73,15 +73,15 @@
     "T900_catalog_local_memo", "T105_finite_pow_underflow_classification",
     "T102_frozen_boundary_projection_and_warp_hit", "T106_bounded_catalog_reading_scope",
     "T111_hyperbolic_source_and_decimal_references", "T900_explicit_patch_asset_inputs",
-    "T105_scoped_partial_patch_provenance", "T106_foundation_catalog_and_real_projection_mutations"],
+    "T105_scoped_partial_patch_provenance", "T106_foundation_catalog_and_real_projection_mutations",
+    "T105_complete_math_patch_and_presealed_consumption"],
   "product_acceptance": "27 个产品/质量能力单元均未在新引擎验收；准备成果不折算产品百分比。",
   "not_verified": [
     "全部 EVE 静态/战斗机制和脚本/MCP 产品流程",
     "100 舰 B1/B2 性能与 Linux/跨机器结果",
-    "完整 DetMath 与补丁 oracle",
+    "Tan 等未实现数学、完整 EVE 数学消费和跨平台确定性",
     "真实静态图完整覆盖、运行守卫条件环及故障隐藏后续循环/超深的完整惰性语义",
-    "外部检查点/回放文件、完整脚本与控制回放、派生剧本和控制视野",
-    "最多四真实执行者的并行权限、消息与逐卡集成行为"
+    "外部检查点/回放文件、完整脚本与控制回放、派生剧本和控制视野"
   ],
   "foundation_bridges": {
     "attribute_compiler": "静态 DAG 根闭包、公式、界限、槽映射和有序根缓存；T103 四真实图13051根适配产物，验收以 board current 为准",
@@ -95,7 +95,8 @@
     "inverse_trig": "T109 内部 Atan2/Acos/Atan 的 fdlibm 来源与语义已独立审查；主线及后续 EVE 消费以 current 证据为准",
     "static_migration": "T107 冻结入口与11需求/9职责/8planned场景已独立审查并集成；真实静态产品、兼容政策未验收",
     "trig": "T108 内部 Sin/Cos 的 fdlibm 来源与语义已独立审查并集成；主线以 current 证据为准，EVE/跨平台未验收",
-    "hyperbolic": "T111 内部 Asinh/Log1p 原来源与语义已独立审查并集成，27 Decimal参考独立重算相同；接受以 current 为准，补丁与EVE/跨平台未验收"
+    "hyperbolic": "T111 内部 Asinh/Log1p 原来源与语义已独立审查并集成，27 Decimal参考独立重算相同；T105 已消费批准原字节，接受以 current 为准，完整EVE/跨平台未验收",
+    "patched_oracle": "T105 十二数学原字节/542源/19文件39机械替换/零blocking已独立审查并集成；dotnet 直接绑定预封存资产，身份证据单独核验；固定Windows数学参考接受以 current 为准，非完整EVE或跨平台证明"
   },
   "coordination": {
     "entry": "docs/COORDINATOR.md",
