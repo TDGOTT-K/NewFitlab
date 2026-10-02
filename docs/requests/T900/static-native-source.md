@@ -62,3 +62,9 @@ NativeFixtureExporter.cs、NativeFixtureSource.cs、export-native.ps1 和 native
 核对冻结 DLL 调用、技能范围、根/图/trace 的完整导出、原档与派生 ZIP 身份、
 固定 SDK 专用 csc 的入口/引用/输出隔离。无需再读取旧 helper 或大图 JSON。
 主控按既有 31 文件清点机器复核最终 manifest；此包不修改工作树或替代主线全套验收。
+
+当前交付 manifest SHA256 为 a02b4ecad466e3e80e7f40ab7d7e8474c55a508b5be21757fa34a8bf739310a6。
+全部 31 路径、6213998 字节的 SHA/blob 与固定 d45 一致；四快照共 3265541 字节，
+有序根为 330/6023/503/6195。原示例七项五级和遗漏 untrained 已机器对照固定原文；
+各自的 511 项五级请求保留原舰船与装备字段，序列化补齐默认字段不改变原文提供的值。
+独立专用导出审查正文 24434 字节；原 DLL 身份仍以主控 current oracle 证据为准。
