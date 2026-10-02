@@ -64,7 +64,7 @@
     }
   ],
   "evidence_policy": "实际状态由 board status 根据 suite、源码/产物指纹派生；台账单独不能证明通过。",
-  "execution_sessions_started": 1,
+  "execution_sessions_started": 2,
   "independent_model_review_performed": false,
   "product_acceptance": "27 个产品/质量能力单元均未在新引擎验收；准备成果不折算产品百分比。",
   "not_verified": [
@@ -92,10 +92,11 @@
     "restart_command": "python scripts/board.py coordinator",
     "real_transport_pilot_pending": true,
     "pilot_task": "T101",
-    "pilot_epoch": 1,
-    "pilot_run": ".git/workboard-runs/T101-1",
+    "pilot_epoch": 3,
+    "pilot_run": ".git/workboard-runs/T101-3",
     "pilot_confirmed": ["model_response", "linked_worktree_read", "frozen_oracle_build"],
-    "pilot_pending": ["worker_board_roundtrip", "worker_commit", "exit_receipt"],
-    "pilot_blocker": "epoch 1: shared SQLite readonly; docs/requests/T900/shared-board-write.md"
+    "pilot_pending": ["worker_board_roundtrip", "locked_dependency_restore", "worker_commit", "exit_receipt",
+      "main_integration_acceptance"],
+    "pilot_blocker": "epoch 1 的共享写权限与 NuGet 网络失败已保留；epoch 3 恢复原工作树实测局部修复"
   }
 }
