@@ -11,7 +11,7 @@
         "tests/tooling/"
       ],
       "open": [
-        "真实 Codex 执行连接未启动验证；当前仅离线进程替身验证"
+        "T101 真实模型与独立工作树读取已确认；共享消息往返、提交与完整返回仍待试运行验收"
       ]
     },
     {
@@ -64,7 +64,7 @@
     }
   ],
   "evidence_policy": "实际状态由 board status 根据 suite、源码/产物指纹派生；台账单独不能证明通过。",
-  "execution_sessions_started": 0,
+  "execution_sessions_started": 1,
   "independent_model_review_performed": false,
   "product_acceptance": "27 个产品/质量能力单元均未在新引擎验收；准备成果不折算产品百分比。",
   "not_verified": [
@@ -90,6 +90,11 @@
     "context_target": "approximately 250k",
     "requires_original_preparer": false,
     "restart_command": "python scripts/board.py coordinator",
-    "real_transport_pilot_pending": true
+    "real_transport_pilot_pending": true,
+    "pilot_task": "T101",
+    "pilot_epoch": 1,
+    "pilot_run": ".git/workboard-runs/T101-1",
+    "pilot_confirmed": ["model_response", "linked_worktree_read", "frozen_oracle_build"],
+    "pilot_pending": ["worker_board_roundtrip", "worker_commit", "exit_receipt"]
   }
 }
