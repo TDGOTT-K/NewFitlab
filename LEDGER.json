@@ -74,7 +74,7 @@
     "T102_frozen_boundary_projection_and_warp_hit", "T106_bounded_catalog_reading_scope",
     "T111_hyperbolic_source_and_decimal_references", "T900_explicit_patch_asset_inputs",
     "T105_scoped_partial_patch_provenance", "T106_foundation_catalog_and_real_projection_mutations",
-    "T105_complete_math_patch_and_presealed_consumption"],
+    "T105_complete_math_patch_and_presealed_consumption", "T900_numeric_evidence_direct_asset_binding"],
   "product_acceptance": "27 个产品/质量能力单元均未在新引擎验收；准备成果不折算产品百分比。",
   "not_verified": [
     "全部 EVE 静态/战斗机制和脚本/MCP 产品流程",
