@@ -64,7 +64,7 @@
     }
   ],
   "evidence_policy": "实际状态由 board status 根据 suite、源码/产物指纹派生；台账单独不能证明通过。",
-  "execution_sessions_started": 10,
+  "execution_sessions_started": 12,
   "independent_model_review_performed": true,
   "independent_model_review_scope": ["T101_catalog_semantics", "three_worker_oracle_source_provenance",
     "T104_argument_reduction_semantics", "T109_inverse_trig_semantics", "T107_static_contract_semantics",
@@ -80,7 +80,7 @@
     "最多四真实执行者的并行权限、消息与逐卡集成行为"
   ],
   "foundation_bridges": {
-    "attribute_compiler": "静态 DAG 根闭包、公式、界限、槽映射、有序根成功缓存；T103 剩真实适配与覆盖",
+    "attribute_compiler": "静态 DAG 根闭包、公式、界限、槽映射和有序根缓存；T103 四真实图13051根适配产物，验收以 board current 为准",
     "attribute_checkpoint": "注册属性表自动结算/销毁/快照/哈希，保存守卫/动态池/句柄代次/待重算",
     "exact_differential": "必需字段 schema、逐位和事件序列比较、有界边界运行器；T106 剩领域适配与夹具",
     "phase_timer": "具名依赖编排、逐事件/阶段末屏障、命令发出次序、可取消索引堆和快照句柄",
