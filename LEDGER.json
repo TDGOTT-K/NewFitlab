@@ -64,7 +64,7 @@
     }
   ],
   "evidence_policy": "实际状态由 board status 根据 suite、源码/产物指纹派生；台账单独不能证明通过。",
-  "execution_sessions_started": 3,
+  "execution_sessions_started": 7,
   "independent_model_review_performed": true,
   "independent_model_review_scope": ["T101_catalog_semantics"],
   "product_acceptance": "27 个产品/质量能力单元均未在新引擎验收；准备成果不折算产品百分比。",
@@ -91,6 +91,14 @@
     "context_target": "approximately 250k",
     "requires_original_preparer": false,
     "restart_command": "python scripts/board.py coordinator",
+    "continuous": {
+      "enabled": true,
+      "until": "explicit_user_pause_or_stop",
+      "minimum_requested_hours": 24,
+      "automation_id": "newfitlab",
+      "wake_minutes": 15,
+      "notify": "important_completion_failure_long_blocker_or_product_decision"
+    },
     "real_transport_pilot_pending": false,
     "pilot_task": "T101",
     "pilot_epoch": 5,
