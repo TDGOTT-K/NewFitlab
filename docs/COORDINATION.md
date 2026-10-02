@@ -32,6 +32,7 @@ https://developers.openai.com/codex/noninteractive/ ，以及本机 `codex exec 
 2. ready / dispatch-plan 给出依赖满足且路径不冲突的候选。默认最多 4 个执行者，控制总成本。
 3. 对候选 launch：事务认领 → 独立 `codex/t编号-代次` worktree → 持久连接回执。
 4. 主控在做评审/共享工作时周期 poll 并读取 inbox；独立路径可继续，不因一张卡的问题全停。
+   执行者开工发送 handoff 环境探针，读取 inbox；提问后和提交前再次读取主控决定并记录序号。
 5. 进程返回只变 submitted/blocked。读返回结果、最小复现和 diff，运行 scope 检查，不把退出 0 当验收。
 6. 集成前检查卡的语义条件和测试证据。主控按 commit 串行 cherry-pick，解决实际冲突，
    在当前主线复验，再以独立于执行者的身份 accept，cherry-pick 用 --integrated-head 标实际主线提交。
@@ -51,6 +52,10 @@ heartbeat 带 owner 与 epoch，旧代次不能提交新任务。失效租约保
 
 工具状态不是操作系统隔离：可信执行者必须遵守路径约束。合并前 scope 会检查已提交、未提交、
 未跟踪、删除与重命名的两端；不宣称可以防止恶意执行者修改本地数据库。
+scope 还检查任务基线后的逐提交路径，不能以最终还原隐藏越界修改。
+执行者保留 verify 生成的未跟踪证据，不混入源码提交；scope 仅识别本卡声明套件、定义相同、
+文件清单与哈希完整且在基线/提交历史均未跟踪的生成回执。失败或源码过期回执可留存，
+scope 明示其失效原因，accept 仍只选择 current 证据。损坏/不完整回执由主控定位并归档，不靠删除过关。
 
 ## 常用命令
 

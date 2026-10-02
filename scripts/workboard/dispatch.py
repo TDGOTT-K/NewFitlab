@@ -30,7 +30,12 @@ def launch(root, plan, tasks, board, task_id, executable="codex"):
     git(root, "worktree", "add", "-b", branch, str(worktree), base)
     prompt = ("你是本任务的执行者。读取 AGENTS.md 和 " + task["card"] + " 及卡内限定材料。\n"
               "当前任务已由主控认领，不要再次认领或修改任务台账。只修改允许路径。\n"
+              "开工先用 board message --kind handoff 报告 cwd、branch、HEAD 和 git-common-dir。\n"
+              "message 的 task 为 " + task_id + "，--owner 为 " + owner + "；确认共享消息写入。\n"
+              "然后用 board inbox 读取主控决定；提问后及提交前再次读取 inbox，按决定处理。\n"
               "完成卡内有界验收并提交自己的文件；失败写清最小复现，不降低门槛。\n"
+              "生成证据保留在工作树，不纳入源码提交；scope 由主控识别有效生成回执。\n"
+              "最终 handoff 记录提交 HEAD、验收证据、已读主控消息序号与遗留问题。\n"
               "问题用 python scripts/board.py message 记录，主控处理；不要求用户转发消息。\n"
               "不要启动其他会话，不修改任务卡/门控，不自行集成主分支。\n"
               "你的认领标识：" + json.dumps(token, ensure_ascii=False))

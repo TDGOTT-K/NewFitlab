@@ -1,13 +1,60 @@
+import hashlib
 import json
 import subprocess
 import sys
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
 
 from support import BoardCase, REPO
 from workboard.dispatch import launch, poll
 from workboard.model import read_json, write_json
+from workboard.store import Board
 
 
 class TransportTests(BoardCase):
+    def test_launch_persists_protocol_and_shares_board_across_worktree(self):
+        calls = []
+
+        def start_wrapper(command, **options):
+            calls.append((command, options))
+            return SimpleNamespace(pid=112233)
+
+        proxy = SimpleNamespace(Popen=start_wrapper, STDOUT=subprocess.STDOUT,
+                                CREATE_NO_WINDOW=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        with patch("workboard.dispatch.subprocess", proxy):
+            request = launch(self.root, self.plan, self.tasks, self.board, "T1")
+            worktree = Path(request["worktree"])
+            run = Path(request["prompt"]).parent
+            self.assertEqual(request, read_json(run / "request.json"))
+            self.assertEqual(request, json.loads(self.board.claims()["T1"]["details"]))
+            self.assertEqual(["codex", "exec", "-C", str(worktree), "-s", "workspace-write", "--json",
+                              "-o", str(run / "last-message.txt"), "-"], request["command"])
+            prompt = Path(request["prompt"]).read_text(encoding="utf-8")
+            self.assertEqual(hashlib.sha256(prompt.encode()).hexdigest(), request["prompt_sha256"])
+            for term in ("handoff", "inbox", "git-common-dir", "worker-T1", '"epoch": 1', "HEAD", "验收证据"):
+                self.assertIn(term, prompt)
+            self.assertEqual(self.git("rev-parse", "HEAD"), request["base"])
+            self.assertEqual("codex/t1-1", request["branch"])
+            linked = Board(worktree)
+            try:
+                self.assertEqual(self.board.path.resolve(), linked.path.resolve())
+                self.assertNotEqual(worktree / ".git" / "workboard.sqlite3", linked.path.resolve())
+                linked.message("T1", "worker-T1", "handoff", "startup probe")
+                self.assertEqual("startup probe", self.board.inbox()[0]["body"])
+                self.board.message("T1", "coordinator", "decision", "reply probe")
+                self.assertEqual("reply probe", linked.inbox(after=1)[0]["body"])
+            finally:
+                linked.close()
+            with self.assertRaises(ValueError):
+                launch(self.root, self.plan, self.tasks, self.board, "T1")
+            self.assertEqual(1, len(calls))
+            self.assertEqual(1, self.board.claims()["T1"]["epoch"])
+            self.assertEqual(request, read_json(run / "request.json"))
+            self.assertEqual([sys.executable, str(self.root / "scripts/worker_process.py"), str(run)], calls[0][0])
+            if sys.platform == "win32":
+                self.assertEqual(subprocess.CREATE_NO_WINDOW, calls[0][1]["creationflags"])
+
     def test_preparation_refuses_real_transport_before_side_effects(self):
         self.plan["execution_enabled"] = False
         with self.assertRaises(ValueError):
