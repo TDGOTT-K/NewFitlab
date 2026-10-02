@@ -30,6 +30,8 @@ NUGET_PACKAGES 指向各工作树内的 .tools/nuget-packages，不修改用户�
 主控用固定 SDK 和原生 NuGet 预热锁定包；launch 首次复制种子到任务缓存，恢复时不覆盖。
 NUGET_HTTP_CACHE_PATH 使用共享 Git 目录下 workboard-dependency-http 的原生索引/审计缓存，
 主控核对实际预热及新鲜时间，缓存/签名/审计获取失败仍是验收失败。
+各构建入口显式关闭共享 C# 编译进程，避免不同工作树的受限权限互相影响；
+活跃旧基线可在实际工具进程设置 UseSharedCompilation=false，固定 SDK、套件和断言要求不变。
 连接层写持久请求、提示词指纹、事件日志和退出回执；共享写授权仅指当前仓库 Git 目录。
 真实模型、工作树读取、消息往返与固定构建/测试已验证；提交试运行状态见 LEDGER 的 pilot 字段。
 

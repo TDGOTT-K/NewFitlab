@@ -27,7 +27,8 @@ try {
     'build' {
       & python tools/check_source.py
       if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      & $exe build NEngine.slnx -c Release -m:1 --nologo -v:minimal -p:RestoreLockedMode=true
+      & $exe build NEngine.slnx -c Release -m:1 --nologo -v:minimal `
+        -p:RestoreLockedMode=true -p:UseSharedCompilation=false
     }
     'test' {
       if (!$Results) { $Results=Join-Path $PSScriptRoot ("artifacts/tests/"+[guid]::NewGuid().ToString('N')) }
@@ -35,7 +36,7 @@ try {
       $reportOptions=@()
       if ($Rest.Count -gt 0) { $filter=@('--filter',$Rest[0]); $reportOptions=@('--filtered') }
       & $exe test NEngine.slnx -c Release -m:1 --nologo -v:minimal -p:RestoreLockedMode=true `
-        --logger trx --results-directory $Results @filter
+        -p:UseSharedCompilation=false --logger trx --results-directory $Results @filter
       if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       & python tools/check_trx.py $Results @reportOptions
     }
@@ -43,7 +44,7 @@ try {
     'api' {
       $env:NENGINE_UPDATE_API='1'
       & $exe test tests/NEngine.Architecture.Tests -c Release --nologo -v:minimal `
-        --filter 'FullyQualifiedName~KernelApi' -p:RestoreLockedMode=true
+        --filter 'FullyQualifiedName~KernelApi' -p:RestoreLockedMode=true -p:UseSharedCompilation=false
     }
     'demo' { & $exe run --project src/NEngine.Cli -c Release --no-build -- foundation-demo }
     default { throw "Unknown command: $Command" }

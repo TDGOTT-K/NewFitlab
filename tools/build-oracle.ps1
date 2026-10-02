@@ -25,7 +25,8 @@ if ($LASTEXITCODE -ne 0) { throw 'git archive failed' }
 $tarExe = Join-Path $env:SystemRoot 'System32/tar.exe'
 & $tarExe -xf $tar -C $src
 if ($LASTEXITCODE -ne 0) { throw 'tar extract failed' }
-& dotnet build (Join-Path $src 'src/NEngine.Core/NEngine.Core.csproj') -c Release -o $bin -m:1 --nologo -v:minimal
+& dotnet build (Join-Path $src 'src/NEngine.Core/NEngine.Core.csproj') -c Release -o $bin -m:1 --nologo `
+  -v:minimal -p:RestoreLockedMode=true -p:UseSharedCompilation=false
 if ($LASTEXITCODE -ne 0) { throw 'oracle build failed' }
 & python "$PSScriptRoot/oracle_manifest.py" write --source $Source
 if ($LASTEXITCODE -ne 0) { throw 'oracle provenance failed' }
