@@ -934,6 +934,50 @@
       "read_budget_bytes": 180000,
       "session_timeout_seconds": 14400,
       "suites": ["build", "dotnet", "handoff"]
+    },
+    {
+      "id": "T113",
+      "title": "独立固定原生数据准入",
+      "kind": "execution",
+      "depends": ["T103", "T107"],
+      "card": "docs/tasks/T113.md",
+      "read": [
+        "AGENTS.md",
+        "ARCHITECTURE.md",
+        "docs/COORDINATION.md",
+        "docs/ACCEPTANCE.md",
+        "docs/requests/T900/static-workflow-scope.md",
+        "docs/requests/T900/native-static-data.md",
+        "docs/specs/static-migration.md",
+        "src/NEngine.Admission/NEngine.Admission.csproj",
+        "src/NEngine.Admission/EveStaticData/",
+        "tests/NEngine.Integration.Tests/NEngine.Integration.Tests.csproj",
+        "tests/NEngine.Integration.Tests/Dogma/Fixtures/NativeFixtureSource.cs",
+        "tests/NEngine.Integration.Tests/Dogma/Fixtures/NativeFixtureExporter.cs",
+        "tests/NEngine.Integration.Tests/Dogma/Fixtures/native-graphs.json"
+      ],
+      "oracle_read": [
+        "oracle/raw/src/src/NEngine.Core/Data/Sde.cs",
+        "oracle/raw/src/src/NEngine.Core/Dogma/EveSourceTemplates.cs",
+        "oracle/raw/src/src/NEngine.Core/Dogma/EveDogmaAttributes.cs"
+      ],
+      "machine_read": ["tests/fixtures/eve-static-data/"],
+      "write": [
+        "src/NEngine.Admission/EveStaticData/",
+        "tests/NEngine.Integration.Tests/EveStaticData/",
+        "tests/fixtures/eve-static-data/",
+        "docs/specs/eve-static-data.md",
+        "docs/requests/T113/"
+      ],
+      "outputs": [
+        "src/NEngine.Admission/EveStaticData/EveStaticDataAdmission.cs",
+        "tests/NEngine.Integration.Tests/EveStaticData/EveStaticDataAdmissionTests.cs",
+        "tests/fixtures/eve-static-data/manifest.json",
+        "docs/specs/eve-static-data.md"
+      ],
+      "read_budget_bytes": 180000,
+      "session_timeout_seconds": 14400,
+      "suites": ["build", "dotnet", "handoff"]
     }
   ],
   "suites": {
