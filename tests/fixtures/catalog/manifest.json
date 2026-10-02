@@ -1,0 +1,348 @@
+{
+  "schema": 1,
+  "fixtureLimit": 20,
+  "sourceCommit": "d45e7547f6daba2a9d94707ac30d85b2e60b59c8",
+  "sdk": "10.0.401",
+  "detMathPatched": false,
+  "numericEncoding": "double_raw_64_bits; nested_json_doubles_as_hex_bits",
+  "runtimeRegistrationEnabled": false,
+  "boundaryTimeSource": "BoundarySnapshot.TimeUs <- Simulation.World.TimeUs; attribute: requested event boundary",
+  "boundarySource": {
+    "acceptedCommit": "c9b6dd23c5a406bb859b4c55861f09d098927d61",
+    "manifest": "tests/fixtures/boundary/manifest.json",
+    "manifestSha256": "c1735757bd2fa634499d73207e7177aff962e0f64efcc16e2a52dd9d48390f1d",
+    "policy": "reference original input/record bytes; no copying, recapture or rewriting",
+    "referenceFixtureCount": 7,
+    "referenceBoundaryCount": 15
+  },
+  "newEveEquivalence": {
+    "task": "T110",
+    "status": "blocked",
+    "verified": false,
+    "reason": "Independent Rules.Eve handlers and the gated six-category integration are not available."
+  },
+  "sources": [
+    {"path": "tests/fixtures/boundary/manifest.json", "sha256": "c1735757bd2fa634499d73207e7177aff962e0f64efcc16e2a52dd9d48390f1d"},
+    {"path": "tests/NEngine.Integration.Tests/Diff/AttributeBoundaryDifferentialTests.cs", "sha256": "3445883efbe04eee3ccd07c29a2fd7d5ff934e4b6e8667aa4a600d7597a6f929"},
+    {"path": "tests/NEngine.Integration.Tests/Dogma/GraphFixture.cs", "sha256": "f2f855bc1eb2eb131dedca110453164e1fabd23f0ef9934646a17f35f9bb9607"},
+    {"path": "tests/NEngine.Integration.Tests/Boundary/BoundarySnapshot.cs", "sha256": "3e5614c1e98b5aac87fc78105905c9c5c8e32868982a1cddc2839eb6bd4d70fd"},
+    {"path": "tests/NEngine.Integration.Tests/Boundary/OracleBoundaryAdapter.cs", "sha256": "5ee6de8fce682f2cf851d72dd8af680eadcd575cef9b40540f27ac25399fc86f"},
+    {"path": "tests/NEngine.Integration.Tests/Boundary/BoundaryFixtureData.cs", "sha256": "0c064950c438f3d4a008ad7eef3e26523c8a09c1559203feb8fbc1a76b7b7e35"}
+  ],
+  "projections": [
+    {
+      "name": "attribute", "order": "State", "identitySource": "ship/1 at the requested boundary",
+      "fields": [
+        {"name": "value", "kind": "DoubleBits", "source": "DogmaEvaluator.Evaluate(ship,1).Value / EngineSession.ReadAttributes(module0,table0).Get(entity0,rootSlot)"}
+      ]
+    },
+    {
+      "name": "state", "order": "State", "identitySource": "World.TimeUs",
+      "fields": [
+        {"name": "revision", "kind": "Int64", "source": "World.Revision"},
+        {"name": "nextDecisionUs", "kind": "Int64", "source": "World.NextDecisionUs"},
+        {"name": "eventSequence", "kind": "Int64", "source": "World.EventSequence"},
+        {"name": "processedBoundaries", "kind": "Int64", "source": "Simulation.ProcessedBoundaries"},
+        {"name": "budgetExhausted", "kind": "Boolean", "source": "Simulation.BudgetExhausted"}
+      ]
+    },
+    {
+      "name": "ships", "order": "ByIdentity", "identitySource": "World.Ships[].Id",
+      "fields": [
+        {"name": "team", "kind": "Text", "source": "Ship.Team"},
+        {"name": "hitpoints", "kind": "DoubleBits", "source": "Ship.Hitpoints"},
+        {"name": "capacitor", "kind": "DoubleBits", "source": "Ship.Capacitor"},
+        {"name": "maxSpeed", "kind": "DoubleBits", "source": "Ship.Capabilities.MaxSpeed"},
+        {"name": "destroyed", "kind": "Boolean", "source": "Ship.Destroyed"},
+        {"name": "presence", "kind": "Text", "source": "Ship.SpatialPresence"},
+        {"name": "positionX", "kind": "DoubleBits", "source": "Ship.Position.X"},
+        {"name": "positionY", "kind": "DoubleBits", "source": "Ship.Position.Y"},
+        {"name": "positionZ", "kind": "DoubleBits", "source": "Ship.Position.Z"},
+        {"name": "velocityX", "kind": "DoubleBits", "source": "Ship.Velocity.X"},
+        {"name": "velocityY", "kind": "DoubleBits", "source": "Ship.Velocity.Y"},
+        {"name": "velocityZ", "kind": "DoubleBits", "source": "Ship.Velocity.Z"},
+        {"name": "commandX", "kind": "DoubleBits", "source": "(Ship.CommandedVelocity ?? Vec3.Zero).X"},
+        {"name": "commandY", "kind": "DoubleBits", "source": "(Ship.CommandedVelocity ?? Vec3.Zero).Y"},
+        {"name": "commandZ", "kind": "DoubleBits", "source": "(Ship.CommandedVelocity ?? Vec3.Zero).Z"}
+      ]
+    },
+    {
+      "name": "abilities", "order": "ByIdentity", "identitySource": "Ship.Id + / + Ability.Id",
+      "fields": [
+        {"name": "ship", "kind": "Text", "source": "Ship.Id"},
+        {"name": "mechanism", "kind": "Text", "source": "Ability.Mechanism"},
+        {"name": "target", "kind": "Text", "source": "Ability.TargetId"},
+        {"name": "active", "kind": "Boolean", "source": "Ability.Active"},
+        {"name": "readyAtUs", "kind": "Int64", "source": "Ability.ReadyAtUs"},
+        {"name": "activations", "kind": "Int64", "source": "Ability.Activations"},
+        {"name": "ammo", "kind": "Int64", "source": "Ability.Ammo"},
+        {"name": "cost", "kind": "DoubleBits", "source": "Ship.Capabilities.Abilities[Ability.Id].CapacitorCost"},
+        {"name": "damage", "kind": "DoubleBits", "source": "Ship.Capabilities.Abilities[Ability.Id].Damage"},
+        {"name": "cycleUs", "kind": "Int64", "source": "Ship.Capabilities.Abilities[Ability.Id].CycleUs"},
+        {"name": "retryJson", "kind": "Text", "source": "BoundaryExactJson.Serialize(Ability.Retry)"},
+        {"name": "retryPresent", "kind": "Boolean", "source": "Ability.Retry is not null"},
+        {"name": "reloadDueUs", "kind": "Int64", "source": "Ability.Reload.DueAtUs ?? 0"},
+        {"name": "reloadPresent", "kind": "Boolean", "source": "Ability.Reload.DueAtUs is not null"},
+        {"name": "reloadReserved", "kind": "Int64", "source": "Ability.Reload.Reserved"}
+      ]
+    },
+    {
+      "name": "effects", "order": "ByIdentity", "identitySource": "World.Effects[].Id",
+      "fields": [
+        {"name": "source", "kind": "Text", "source": "Effect.SourceId"},
+        {"name": "ability", "kind": "Text", "source": "Effect.AbilityId"},
+        {"name": "target", "kind": "Text", "source": "Effect.TargetId"},
+        {"name": "rule", "kind": "Text", "source": "Effect.RuleId"},
+        {"name": "channel", "kind": "Text", "source": "Effect.Channel.ToString()"},
+        {"name": "status", "kind": "Text", "source": "Effect.Status"},
+        {"name": "percent", "kind": "DoubleBits", "source": "Effect.Percent"},
+        {"name": "startedAtUs", "kind": "Int64", "source": "Effect.StartedAtUs"},
+        {"name": "expiresAtUs", "kind": "Int64", "source": "Effect.ExpiresAtUs"},
+        {"name": "ordinal", "kind": "Int64", "source": "Effect.ActivationOrdinal"},
+        {"name": "endReason", "kind": "Text", "source": "Effect.EndReason"},
+        {"name": "endedAtUs", "kind": "Int64", "source": "Effect.EndedAtUs ?? 0"},
+        {"name": "endedPresent", "kind": "Boolean", "source": "Effect.EndedAtUs is not null"},
+        {"name": "startSequence", "kind": "Int64", "source": "Effect.StartEventSequence ?? 0"},
+        {"name": "endSequence", "kind": "Int64", "source": "Effect.EndEventSequence ?? 0"},
+        {"name": "cause", "kind": "Text", "source": "Effect.CauseId"}
+      ]
+    },
+    {
+      "name": "missiles", "order": "ByIdentity", "identitySource": "World.Missiles[].Id",
+      "fields": [
+        {"name": "source", "kind": "Text", "source": "Missile.SourceId"},
+        {"name": "target", "kind": "Text", "source": "Missile.TargetId"},
+        {"name": "status", "kind": "Text", "source": "Missile.Status"},
+        {"name": "hitpoints", "kind": "DoubleBits", "source": "Missile.Hitpoints"},
+        {"name": "readyToImpact", "kind": "Boolean", "source": "Missile.ReadyToImpact"},
+        {"name": "expiresAtUs", "kind": "Int64", "source": "Missile.ExpiresAtUs"},
+        {"name": "damage", "kind": "DoubleBits", "source": "Missile.Damage"},
+        {"name": "positionX", "kind": "DoubleBits", "source": "Missile.Position.X"},
+        {"name": "positionY", "kind": "DoubleBits", "source": "Missile.Position.Y"},
+        {"name": "positionZ", "kind": "DoubleBits", "source": "Missile.Position.Z"}
+      ]
+    },
+    {
+      "name": "bombs", "order": "ByIdentity", "identitySource": "World.Bombs[].Id",
+      "fields": [
+        {"name": "source", "kind": "Text", "source": "Bomb.SourceId"},
+        {"name": "status", "kind": "Text", "source": "Bomb.Status"},
+        {"name": "hitpoints", "kind": "DoubleBits", "source": "Bomb.Hitpoints"},
+        {"name": "detonateAtUs", "kind": "Int64", "source": "Bomb.DetonateAtUs"},
+        {"name": "endedAtUs", "kind": "Int64", "source": "Bomb.EndedAtUs ?? 0"},
+        {"name": "endedPresent", "kind": "Boolean", "source": "Bomb.EndedAtUs is not null"},
+        {"name": "damage", "kind": "DoubleBits", "source": "Bomb.Damage"},
+        {"name": "radius", "kind": "DoubleBits", "source": "Bomb.Radius"},
+        {"name": "positionX", "kind": "DoubleBits", "source": "Bomb.Position.X"},
+        {"name": "positionY", "kind": "DoubleBits", "source": "Bomb.Position.Y"},
+        {"name": "positionZ", "kind": "DoubleBits", "source": "Bomb.Position.Z"}
+      ]
+    },
+    {
+      "name": "locks", "order": "ByIdentity", "identitySource": "Ship.Id + / + Ship.Locks key",
+      "fields": [
+        {"name": "ship", "kind": "Text", "source": "Ship.Id"},
+        {"name": "target", "kind": "Text", "source": "Ship.Locks key"},
+        {"name": "readyAtUs", "kind": "Int64", "source": "Ship.Locks value"},
+        {"name": "progress", "kind": "DoubleBits", "source": "Ship.LockProgress.GetValueOrDefault(target)"},
+        {"name": "completed", "kind": "Boolean", "source": "Ship.CompletedLocks.Contains(target)"}
+      ]
+    },
+    {
+      "name": "commands", "order": "ByIdentity", "identitySource": "World.Commands key",
+      "fields": [{"name": "hash", "kind": "Text", "source": "World.Commands value"}]
+    },
+    {
+      "name": "warpRequests", "order": "ByIdentity", "identitySource": "World.WarpRequests[].Id",
+      "fields": [
+        {"name": "ship", "kind": "Text", "source": "WarpRequest.ShipId"},
+        {"name": "status", "kind": "Text", "source": "WarpRequest.Status"},
+        {"name": "reason", "kind": "Text", "source": "WarpRequest.Reason"},
+        {"name": "endSequence", "kind": "Int64", "source": "WarpRequest.EndSequence ?? 0"},
+        {"name": "entryJson", "kind": "Text", "source": "BoundaryExactJson.Serialize(WarpRequest.Entry)"},
+        {"name": "paymentJson", "kind": "Text", "source": "BoundaryExactJson.Serialize(WarpRequest.EntryPayment)"}
+      ]
+    },
+    {
+      "name": "spatialTrips", "order": "ByIdentity", "identitySource": "World.SpatialTrips[].Plan.Id",
+      "fields": [
+        {"name": "ship", "kind": "Text", "source": "SpatialTrip.Plan.ShipId"},
+        {"name": "status", "kind": "Text", "source": "SpatialTrip.Status"},
+        {"name": "json", "kind": "Text", "source": "BoundaryExactJson.Serialize(SpatialTrip)"}
+      ]
+    },
+    {
+      "name": "repairs", "order": "ByIdentity", "identitySource": "World.Repairs[].Id",
+      "coverage": "required_empty_collection_only; no real repair rows in the seven fixtures",
+      "fields": [
+        {"name": "source", "kind": "Text", "source": "Repair.SourceId"},
+        {"name": "target", "kind": "Text", "source": "Repair.TargetId"},
+        {"name": "status", "kind": "Text", "source": "Repair.Status"},
+        {"name": "dueAtUs", "kind": "Int64", "source": "Repair.DueAtUs"}
+      ]
+    },
+    {
+      "name": "observations", "order": "Sequence", "identitySource": "controller team + / + Observation.TimeUs",
+      "fields": [
+        {"name": "team", "kind": "Text", "source": "FixtureController team"},
+        {"name": "timeUs", "kind": "Int64", "source": "Observation.TimeUs"},
+        {"name": "revision", "kind": "Int64", "source": "Observation.Revision"},
+        {"name": "json", "kind": "Text", "source": "BoundaryExactJson.Serialize(Observation); full object"}
+      ]
+    },
+    {
+      "name": "decisions", "order": "Sequence", "identitySource": "controller team + / + Observation.TimeUs",
+      "fields": [
+        {"name": "team", "kind": "Text", "source": "FixtureController team"},
+        {"name": "timeUs", "kind": "Int64", "source": "Observation.TimeUs"},
+        {"name": "json", "kind": "Text", "source": "BoundaryExactJson.Serialize(Decision); memory/intents/fault/diagnostic"}
+      ]
+    },
+    {
+      "name": "events", "order": "Sequence", "identitySource": "Simulation.Events[].Sequence.ToString(InvariantCulture)",
+      "fields": [
+        {"name": "sequence", "kind": "Int64", "source": "CombatEvent.Sequence"},
+        {"name": "timeUs", "kind": "Int64", "source": "CombatEvent.TimeUs"},
+        {"name": "kind", "kind": "Text", "source": "CombatEvent.Kind"},
+        {"name": "source", "kind": "Text", "source": "CombatEvent.SourceId"},
+        {"name": "target", "kind": "Text", "source": "CombatEvent.TargetId"},
+        {"name": "entity", "kind": "Text", "source": "CombatEvent.EntityId"},
+        {"name": "amount", "kind": "DoubleBits", "source": "CombatEvent.Amount ?? 0"},
+        {"name": "amountPresent", "kind": "Boolean", "source": "CombatEvent.Amount is not null"},
+        {"name": "reason", "kind": "Text", "source": "CombatEvent.Reason; failure category and priority result"},
+        {"name": "cause", "kind": "Text", "source": "CombatEvent.CauseId"},
+        {"name": "payloadJson", "kind": "Text", "source": "BoundaryExactJson.Serialize(CombatEvent); full event including nested payloads"}
+      ]
+    }
+  ],
+  "nestedMutations": [
+    {"collection": "abilities", "field": "retryJson", "fixture": "paid-effect-renewal", "timeUs": 2000000, "leafPath": ["retryAtUs"], "encoding": "Int64"},
+    {"collection": "warpRequests", "field": "entryJson", "fixture": "renewal-warp-entry", "timeUs": 1000000, "leafPath": ["maximumSpeed"], "encoding": "DoubleBits"},
+    {"collection": "warpRequests", "field": "paymentJson", "fixture": "renewal-warp-entry", "timeUs": 1000000, "leafPath": ["budget", "requiredGJ"], "encoding": "DoubleBits"},
+    {"collection": "spatialTrips", "field": "json", "fixture": "renewal-warp-entry", "timeUs": 1000000, "leafPath": ["travel", "timing", "totalSeconds"], "encoding": "DoubleBits"},
+    {"collection": "observations", "field": "json", "fixture": "two-team-decisions", "timeUs": 0, "leafPath": ["ownedShips", "0", "velocity", "x"], "encoding": "DoubleBits"},
+    {"collection": "decisions", "field": "json", "fixture": "two-team-decisions", "timeUs": 0, "leafPath": ["intents", "0", "velocity", "x"], "encoding": "DoubleBits"},
+    {"collection": "events", "field": "payloadJson", "fixture": "paid-effect-renewal", "timeUs": 0, "leafPath": ["amount"], "encoding": "DoubleBits"}
+  ],
+  "fixtures": [
+    {
+      "id": "attribute-relay-four-boundaries", "comparisonKind": "paired_attribute_differential",
+      "input": "tests/NEngine.Integration.Tests/Diff/AttributeBoundaryDifferentialTests.cs",
+      "inputSha256": "3445883efbe04eee3ccd07c29a2fd7d5ff934e4b6e8667aa4a600d7597a6f929",
+      "expected": null, "expectedSha256": null, "boundariesUs": [1, 2, 3, 4],
+      "timeoutSeconds": 5, "maxBoundaries": 4, "seed": null, "projectionSchema": "attribute-root-v1",
+      "mechanisms": ["attribute-model"], "requiredProjection": ["attribute"],
+      "hitAssertion": "FourBoundariesCompareFrozenGraphToCompiledModuleRuntime",
+      "limits": ["No random samples; graph root ship/1 only, compiled Sample runtime is not EVE combat.", "SetBase(4), AddDynamic(3), ChangeDynamic(5), RemoveDynamic; not full static-fit coverage."]
+    },
+    {
+      "id": "paid-effect-renewal", "comparisonKind": "reference_record_regression",
+      "input": "tests/fixtures/boundary/paid-effect-renewal.input.json",
+      "inputSha256": "b0fbbb443f90fdcdee073437f6aeab9ce5c03d8bc8eeda5ded5868e586d320f5",
+      "expected": "tests/fixtures/boundary/paid-effect-renewal.oracle.json",
+      "expectedSha256": "8b74716338d0d551c859b1ea085179ed8fc99aad99a67282a2a6ebcb1e2152ae",
+      "boundariesUs": [0, 1000000, 2000000], "timeoutSeconds": 10, "maxBoundaries": 3,
+      "seed": 102, "projectionSchema": "t102-frozen-boundary-v1",
+      "mechanisms": ["boundary-clock", "effects-bursts", "capacitor-energy", "ammunition-heat-maintenance"],
+      "requiredProjection": ["effects", "abilities", "ships", "events"],
+      "hitAssertion": "Paid_expiry_is_protected_for_cost_sampling_then_published_as_ended",
+      "limits": ["Saved/fresh original oracle only; independent new EVE adapter belongs to blocked T110."]
+    },
+    {
+      "id": "paid-effect-renewal-no-ammo", "comparisonKind": "reference_record_regression",
+      "input": "tests/fixtures/boundary/paid-effect-renewal-no-ammo.input.json",
+      "inputSha256": "949dd0c4e5a2489245d6df11c9cc1135c29996987e829a19686ebac03f75995a",
+      "expected": "tests/fixtures/boundary/paid-effect-renewal-no-ammo.oracle.json",
+      "expectedSha256": "ce402ca122c8c13c7ebd33721a25a0de0e9c201e2903bab48e292b3a7a0b61e8",
+      "boundariesUs": [0, 1000000], "timeoutSeconds": 10, "maxBoundaries": 3,
+      "seed": 102, "projectionSchema": "t102-frozen-boundary-v1",
+      "mechanisms": ["effects-bursts", "capacitor-energy", "ammunition-heat-maintenance"],
+      "requiredProjection": ["effects", "abilities", "ships", "events"],
+      "hitAssertion": "No_ammo_precedes_insufficient_capacitor_in_the_same_renewal",
+      "limits": ["Both resources insufficient: NO_AMMO wins; not complete fault or resource coverage.", "Saved/fresh original oracle only; T110 remains blocked."]
+    },
+    {
+      "id": "renewal-warp-entry", "comparisonKind": "reference_record_regression",
+      "input": "tests/fixtures/boundary/renewal-warp-entry.input.json",
+      "inputSha256": "fabe5d4269c108c11038ce071deddded89dd95b59d72731bd993f66b9592bc20",
+      "expected": "tests/fixtures/boundary/renewal-warp-entry.oracle.json",
+      "expectedSha256": "ab105f2cbf8218609795958c1faca879c5d9d8e96b7d17e62bc0add252f55b8f",
+      "boundariesUs": [0, 1000000], "timeoutSeconds": 10, "maxBoundaries": 3,
+      "seed": 102, "projectionSchema": "t102-frozen-boundary-v1",
+      "mechanisms": ["effects-bursts", "motion-propulsion", "navigation-transit", "capacitor-energy"],
+      "requiredProjection": ["effects", "ships", "warpRequests", "spatialTrips", "events"],
+      "hitAssertion": "Renewal_speed_change_reaches_real_warp_payment_and_departure",
+      "limits": ["Controlled constant graph, not an SDE fit; no disrupted/partial payment/arrival coverage.", "Saved/fresh original oracle only; T110 remains blocked."]
+    },
+    {
+      "id": "two-team-decisions", "comparisonKind": "reference_record_regression",
+      "input": "tests/fixtures/boundary/two-team-decisions.input.json",
+      "inputSha256": "4fcaee7f407b8d2c15fb9cdb7294aea9ee7a837116f712053d7a9d3d40913475",
+      "expected": "tests/fixtures/boundary/two-team-decisions.oracle.json",
+      "expectedSha256": "50ee73b309d4ae391b641d7c746ef34e25416ed620c0ff5bfe9574a376a10ba5",
+      "boundariesUs": [0, 1000000], "timeoutSeconds": 10, "maxBoundaries": 3,
+      "seed": 102, "projectionSchema": "t102-frozen-boundary-v1",
+      "mechanisms": ["boundary-clock", "script-decisions", "motion-propulsion"],
+      "requiredProjection": ["observations", "decisions", "commands", "ships", "events"],
+      "hitAssertion": "Both_teams_observe_before_either_team_action_is_applied",
+      "limits": ["Fixture controllers only; no production scripting/control policy acceptance.", "Saved/fresh original oracle only; T110 remains blocked."]
+    },
+    {
+      "id": "aoe-missile-arrival", "comparisonKind": "reference_record_regression",
+      "input": "tests/fixtures/boundary/aoe-missile-arrival.input.json",
+      "inputSha256": "d502a6b756b01d9233f2b35f1909afbef17808f2c86508505f696aeb6ae14b04",
+      "expected": "tests/fixtures/boundary/aoe-missile-arrival.oracle.json",
+      "expectedSha256": "b4b9e1bedfe0635f2d6fcfbf053d43d7000072554cebeba9ac7b9ba4b6f7b30e",
+      "boundariesUs": [0, 1000000], "timeoutSeconds": 10, "maxBoundaries": 3,
+      "seed": 102, "projectionSchema": "t102-frozen-boundary-v1",
+      "mechanisms": ["boundary-clock", "missiles", "bombs-interception"],
+      "requiredProjection": ["missiles", "ships", "events"],
+      "hitAssertion": "Aoe_destroys_a_ready_missile_before_same_time_impact",
+      "limits": ["AOE destruction only; no defender interception or same-time lifespan expiry priority.", "Saved/fresh original oracle only; T110 remains blocked."]
+    },
+    {
+      "id": "bomb-fuse-aoe", "comparisonKind": "reference_record_regression",
+      "input": "tests/fixtures/boundary/bomb-fuse-aoe.input.json",
+      "inputSha256": "e65f4a2d04535a6fdd0615f272d66bb904749afc3c1ef3004e3009325b259ab5",
+      "expected": "tests/fixtures/boundary/bomb-fuse-aoe.oracle.json",
+      "expectedSha256": "c82eaef052e458b91b7b15e56bdf7981f2ca0561ef7beb19675ecb73e659907c",
+      "boundariesUs": [0, 1000000], "timeoutSeconds": 10, "maxBoundaries": 3,
+      "seed": 102, "projectionSchema": "t102-frozen-boundary-v1",
+      "mechanisms": ["boundary-clock", "bombs-interception", "damage-defense"],
+      "requiredProjection": ["bombs", "ships", "events"],
+      "hitAssertion": "Aoe_removes_fragile_fuse_candidate_while_a_survivor_detonates",
+      "limits": ["One fragile and one surviving fuse candidate; not all special bomb payloads.", "Saved/fresh original oracle only; T110 remains blocked."]
+    },
+    {
+      "id": "mutual-lethal-tail", "comparisonKind": "reference_record_regression",
+      "input": "tests/fixtures/boundary/mutual-lethal-tail.input.json",
+      "inputSha256": "579aabcf3f94046e995a93dbe839d6d7bacba4f405f6fff0e7c430592b553109",
+      "expected": "tests/fixtures/boundary/mutual-lethal-tail.oracle.json",
+      "expectedSha256": "3015127774ac6cd25db469495bc861527d7213b18bb5c90f4cb0e70443d0111c",
+      "boundariesUs": [0, 1000000], "timeoutSeconds": 10, "maxBoundaries": 3,
+      "seed": 102, "projectionSchema": "t102-frozen-boundary-v1",
+      "mechanisms": ["boundary-clock", "damage-defense", "ammunition-heat-maintenance", "target-lock-sensors", "effects-bursts"],
+      "requiredProjection": ["ships", "abilities", "locks", "effects", "repairs", "events"],
+      "hitAssertion": "Both_lethal_shots_precede_death_and_reload_effect_lock_tail",
+      "limits": ["repairs is empty: collection requirement only, no repair-tail coverage.", "No claim of all death-tail branches; saved/fresh original oracle only; T110 remains blocked."]
+    }
+  ],
+  "performanceCandidates": [
+    {
+      "id": "B1", "status": "blocked", "mechanism": "performance",
+      "targetCounts": {"ships": 100, "attachedEntities": 500, "totalEntities": 600},
+      "composition": "100 Vexors with five drones each; target definition only",
+      "actualInput": null, "actualCounts": null, "results": null,
+      "simulatedTickSeconds": 1, "maxTickWallTimeMs": 1000, "warmupSeconds": 10, "sampleSeconds": 300,
+      "reason": "No real B1 input or independently verified new EVE drone/combat pipeline is available."
+    },
+    {
+      "id": "B2", "status": "blocked", "mechanism": "performance",
+      "targetCounts": {"ships": 100, "attachedEntities": null, "totalEntities": null},
+      "composition": null,
+      "actualInput": null, "actualCounts": null, "results": null,
+      "simulatedTickSeconds": 1, "maxTickWallTimeMs": 1000, "warmupSeconds": 10, "sampleSeconds": 300,
+      "reason": "No fixed mixed-fleet input; attached entities must be counted from that future actual input."
+    }
+  ]
+}
