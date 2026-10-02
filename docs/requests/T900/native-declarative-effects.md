@@ -62,6 +62,13 @@ RequiredSkills、独立声明状态和所需显式属性；同时核对数据 bi
 记录原路径、commit、行号与内容身份。执行者无需读取整份 DogmaGraph 或 EveFitting，
 也无需读取完整 native-static-builder 两包。整文件计量不授权正文扩读。
 
+摘录独立只读机器核验已通过，精确锚点 9bc89181044f13353e1003d3811f0bd3f7620c1d。
+manifest SHA256=19ece90a7d3ff463d2dba46612fb60789112bcddcae0cdcb756eab32971b5122；
+schema 为 frozen-reading-windows-v1，旧来源固定 d45e7547f6daba2a9d94707ac30d85b2e60b59c8。
+两完整源SHA/独立Git blob/固定对象blob、三个原行段及最终两txt字节均与manifest一致。
+只有两txt和manifest，摘录总5714B，源码/数字改写0、扩大窗口0，LF且无CR/BOM或额外EOF空行。
+核验模型正文9576/12000B，旧源与摘录纯机器处理；不证明尚未实现的规则或T114消费契约。
+
 operation 缺失为 DOGMA_OPERATION，整数先验证 -1…7 再解析 selector，不先转 sbyte。
 其他必需成员缺失或整数范围不合法需按输入位置拒绝；不得沿用未经核定的隐式缺省值。
 selector 先解析 domain，再验证五类 function 及 group/skill，最后处理 context；

@@ -78,7 +78,7 @@
     "T900_static_workflow_scope", "T900_static_query_bridge_preflight", "T900_native_static_data_admission",
     "T900_native_instance_admission_scope", "T112_cold_query_semantics_blockers",
     "T113_fixed_git_assets_and_numeric_bits", "T113_data_api_for_native_instances",
-    "T114_frozen_reading_windows_provenance"],
+    "T114_frozen_reading_windows_provenance", "T115_frozen_reading_windows_provenance"],
   "product_acceptance": "27 个产品/质量能力单元均未在新引擎验收；准备成果不折算产品百分比。",
   "not_verified": [
     "全部 EVE 静态/战斗机制和脚本/MCP 产品流程",
