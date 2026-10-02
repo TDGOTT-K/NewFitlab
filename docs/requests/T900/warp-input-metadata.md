@@ -10,7 +10,8 @@
 `b1dcb28accf9dcd2bbe62bf6c0c9196d188efa0a6cc04b79e2087f80f654d726`。
 有效 trace 要求 AttributeId=6186、Name="chainLightningDamageResistance"、UnitId=108，
 且 Value 有限并位于 [0,1]。
-WarpFixtureInput 对所有定义统一设置 fixture 名称、UnitId=0，因此即使 6186=1 仍被拒绝。
+WarpFixtureInput 对所有定义统一设置 fixture 名称、UnitId=null，因此即使 6186=1 仍被拒绝。
+构造器中的 0 是 DefaultValue，不是 UnitId；输入 JSON 已明确记录这两个不同字段。
 失败是受控夹具元数据不完整；不能据此认定 oracle 规则故障或修改其准入条件。
 
 ## 限定修正和验证
