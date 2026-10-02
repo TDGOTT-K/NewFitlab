@@ -16,7 +16,8 @@ manifest 明示 reference_record_regression 与 NewEveEquivalence=false。
 
 ## 必须保留的未完成部分
 
-六类场景的 oracle／独立新 EVE adapter 逐位差分必须显式列在 remaining，仍是纵切共同契约条件。
+六类 oracle／独立新 EVE adapter 逐位差分必须显式列在 remaining，仍是正式运行注册的共同验收条件。
+该职责归 T110；施工契约评审与注册验收分开，见 boundary-responsibilities.md，避免处理器依赖循环。
 当前没有新 EVE 战斗处理器，Rules.Eve 不在执行卡允许路径；不提前展开机制迁移来填平此缺口。
 保留 runtime_registration_enabled=false 和 T201～T205 的共同门控。
 T102 的参考行为记录、共享比较器及阶段反例不能替代这些六类适配差分。

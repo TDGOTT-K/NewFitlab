@@ -191,7 +191,7 @@
     },
     {
       "id": "T102",
-      "title": "冻结同刻冲突夹具与阶段契约核验",
+      "title": "六类冻结 oracle 同刻行为基线",
       "kind": "execution",
       "depends": [
         "T040"
@@ -202,17 +202,33 @@
         "ARCHITECTURE.md",
         "docs/COORDINATION.md",
         "docs/ACCEPTANCE.md",
-        "src/NEngine.Kernel/Runtime/",
-        "src/NEngine.Admission/PhasePlanCompiler.cs",
         "docs/specs/phase-timers.md",
         "docs/specs/boundary.md",
         "docs/contracts/phase-contract.json",
         "docs/specs/differential-framework.md",
-        "tests/NEngine.Testing/"
+        "tests/NEngine.Testing/",
+        "tests/NEngine.Integration.Tests/NEngine.Integration.Tests.csproj",
+        "docs/requests/T900/boundary-responsibilities.md",
+        "docs/requests/T900/warp-admission-audit.md",
+        "docs/requests/T900/warp-admission-helpers.md",
+        "docs/requests/T900/warp-departure-audit.md",
+        ".worktrees/T102-1/tests/NEngine.Integration.Tests/Boundary/",
+        ".worktrees/T102-1/tests/fixtures/boundary/manifest.json",
+        ".worktrees/T102-1/docs/specs/boundary.md",
+        ".worktrees/T102-1/docs/requests/T102/warp-root-repro.md"
       ],
       "oracle_read": [
-        "oracle/raw/src/src/NEngine.Core/Simulation.cs",
-        "oracle/raw/src/src/NEngine.Core/Effects.cs"
+        "oracle/raw/src/src/NEngine.Core/NativeMotionGraph.cs",
+        "oracle/raw/src/src/NEngine.Core/WarpDisruption.cs",
+        "oracle/raw/src/src/NEngine.Core/NativeWarpPayment.cs",
+        "oracle/raw/src/src/NEngine.Core/NativeWarpTravel.cs",
+        "oracle/raw/src/src/NEngine.Core/Interdiction.cs",
+        "oracle/raw/src/src/NEngine.Core/WarpEntry.cs",
+        "oracle/raw/src/src/NEngine.Core/Simulation.WarpEntry.cs",
+        "oracle/raw/src/src/NEngine.Core/WarpTravel.cs",
+        "oracle/raw/src/src/NEngine.Core/WarpCapacitor.cs",
+        "oracle/raw/src/src/NEngine.Core/WarpPayment.cs",
+        "oracle/raw/src/src/NEngine.Core/PartialWarp.cs"
       ],
       "write": [
         "docs/specs/boundary.md",
@@ -722,6 +738,55 @@
         "handoff"
       ],
       "gate": "vertical_slice_contract_review"
+    },
+    {
+      "id": "T110",
+      "title": "六类同刻场景的独立新 EVE 等价验收",
+      "kind": "execution",
+      "depends": [
+        "T102",
+        "T103",
+        "T105",
+        "T106",
+        "T201",
+        "T202",
+        "T203",
+        "T204",
+        "T205"
+      ],
+      "card": "docs/tasks/T110.md",
+      "read": [
+        "AGENTS.md",
+        "ARCHITECTURE.md",
+        "docs/COORDINATION.md",
+        "docs/ACCEPTANCE.md",
+        "docs/requests/T900/boundary-responsibilities.md",
+        "docs/specs/boundary.md",
+        "docs/specs/differential-framework.md",
+        "docs/specs/differential.md",
+        "docs/contracts/phase-contract.json",
+        "tests/fixtures/boundary/manifest.json",
+        "tests/NEngine.Testing/",
+        "tests/NEngine.Integration.Tests/Boundary/"
+      ],
+      "oracle_read": [],
+      "write": [
+        "tests/NEngine.Integration.Tests/Boundary/Eve/",
+        "docs/contracts/boundary-equivalence.json",
+        "docs/requests/T110/"
+      ],
+      "outputs": [
+        "tests/NEngine.Integration.Tests/Boundary/Eve/BoundaryEquivalenceTests.cs",
+        "docs/contracts/boundary-equivalence.json"
+      ],
+      "read_budget_bytes": 300000,
+      "session_timeout_seconds": 14400,
+      "suites": [
+        "build",
+        "dotnet",
+        "handoff"
+      ],
+      "gate": "boundary_equivalence_implementation_scope"
     }
   ],
   "suites": {

@@ -47,7 +47,7 @@ DogmaTests.Fixture 3542 字节没有人工游戏值，补集合并后生成测�
 bounds/online/carrier/skills 为同版固定依赖，未传 mutate，不使用人工未知技能变体。
 五目录按 base→bounds→online→carrier→skills 核 26 JSONL；全部 SHA 与 records/ids 对应，
 单文件零重复/空行，73 条跨目录重复均 DeepEquals 相同，当前跳过重复未隐藏数据冲突。
-独立第二包实际正文 30847 字节，未将约 2MB JSONL 正文送入模型。
+独立第二包实际正文 30847 字节；31 数据/来源文件共 6213998 字节，JSONL 正文未送入模型。
 
 这是固定 provenance 声明的官方精确记录子集，不是本次重新下载或验证完整官方 archive。
 测试重打包 ZIP 的 sourceLock URL=example.invalid 是导入包装，snapshot Source.ArchiveSha256

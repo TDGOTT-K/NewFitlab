@@ -5,6 +5,9 @@
   "source_sha256": "6f4f6ca2f36c0033c813caa6091ff5883af257a78d2288b9e4458e78ae6cb930",
   "status": "source_order_skeleton_not_eve_acceptance",
   "runtime_registration_enabled": false,
+  "reference_baseline_task": "T102",
+  "new_eve_equivalence_task": "T110",
+  "runtime_registration_requires": ["T102", "T103", "T105", "T106", "T110"],
   "scope": "Boundary 的主干与部分条件屏障。行序可机械核验；不是完整执行调用图。",
   "stages": [
     {

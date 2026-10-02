@@ -10,10 +10,13 @@
 - `WarpCapacitor.cs` 全文 2735 字节。
 - `WarpPayment.cs` Validate 的 18～24 行，最多 720 字节。
 - `PartialWarp.cs` CanPay 的第 23 行，最多 120 字节。
+- CanPay 第 24 行续行，134 字节；Validate 的 15～22 行最多 807 字节，
+  Endpoint 的 27～35 行最多 800 字节；用于闭合固定路线资格和真实支付。
+- `WarpPayment.cs` Enabled 第 17 行，96 字节。
 - `Simulation.cs` ResolveSpatialTransit 的 113～153 行，最多 4637 字节。
 - `Effects.cs` Query 的 328～349 行与 400～485 行，分别最多 1932 与 10790 字节。
 
-新增上限 27614 字节。三个独立包按各自上限计量，不把未读材料塞入已满的原 T102 包。
+新增上限 29451 字节。三个独立包按各自上限计量，不把未读材料塞入已满的原 T102 包。
 如存在未核的必经 helper，报告最小缺口；不能猜值、修改冻结机制或运行到碰巧通过。
 
 ## 输出与处置边界

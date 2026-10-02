@@ -59,7 +59,7 @@
         "api/NEngine.Kernel.txt"
       ],
       "open": [
-        "14 张执行卡中 5 张纵切卡受共同契约评审门控；后续机制批次按 T101 目录细化"
+        "15 张执行卡中 5 张纵切卡受共同契约评审门控；T110 独立等价亦 gated，后续机制按目录细化"
       ]
     }
   ],
@@ -68,7 +68,7 @@
   "independent_model_review_performed": true,
   "independent_model_review_scope": ["T101_catalog_semantics", "three_worker_oracle_source_provenance",
     "T104_argument_reduction_semantics", "T109_inverse_trig_semantics", "T107_static_contract_semantics",
-    "T102_receiver_admission_metadata", "T108_trig_semantics"],
+    "T102_receiver_admission_metadata", "T108_trig_semantics", "T103_native_static_source_provenance"],
   "product_acceptance": "27 个产品/质量能力单元均未在新引擎验收；准备成果不折算产品百分比。",
   "not_verified": [
     "全部 EVE 静态/战斗机制和脚本/MCP 产品流程",
@@ -85,7 +85,7 @@
     "phase_timer": "具名依赖编排、逐事件/阶段末屏障、命令发出次序、可取消索引堆和快照句柄",
     "event_recording": "有界输出缓冲、规范滚动事件摘要、序号/cause；读取不改模拟哈希",
     "session_replay": "原子未来输入、revision、录制前缀、检查点分叉及同定义重放；非外部文件契约",
-    "boundary_source": "30 个冻结源码锚点及校验；T102 剩六类真实同刻冲突与嵌套语义",
+    "boundary_source": "30 个冻结源码锚点及校验；T102 六类原版记录尚缺跃迁，独立新 EVE 等价由 gated T110 保留",
     "argument_reduction": "T104 全范围 binary64 内部 pi/2 约减已独立审查和主线验收；EVE 消费与跨平台未验收",
     "inverse_trig": "T109 内部 Atan2/Acos/Atan 的 fdlibm 来源与语义已独立审查；主线及后续 EVE 消费以 current 证据为准",
     "static_migration": "T107 冻结入口与11需求/9职责/8planned场景已独立审查并集成；真实静态产品、兼容政策未验收",
