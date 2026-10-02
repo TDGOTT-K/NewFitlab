@@ -25,10 +25,13 @@
 ## T102：真实 oracle 场景的输入与投影声明
 
 批准 `Model.cs` 中 WorldState、ShipState、AbilityState、MissileState、CombatEvent、
-IController、Observation、Decision、Intent、Vec3 的声明和默认值，累计最多 19000 字节。
+IController、Observation、Decision、Intent、Vec3 的声明和默认值，累计最多 10000 字节。
 批准 `Simulation.WarpEntry.cs` 的 PrepareWarpEntries、UpdateWarpGuidance 夹具相关条件，
 累计最多 5000 字节；批准 `WarpEntry.cs` 的输入声明和资格判定，累计最多 4000 字节。
 批准只读 `tests/NEngine.Integration.Tests/NEngine.Integration.Tests.csproj`，1277 字节。
-新增最多 29277 字节，原包 267505 字节，总计最多 296782/300000 字节。
+另批准 `Bombs.cs` 的 BombSettings/BombState 声明及 Damage 存活/HP/Status 过滤，最多 3000 字节；
+`NativeMotionGraph.cs` 的 NativeMotionBinding 声明和 Query 输入根/绑定条件，最多 4500 字节；
+`Dogma/DogmaGraph.cs` 的 DogmaGraph/DogmaItem/DogmaModifier 输入及常量声明，最多 2500 字节。
+新增最多 30277 字节，原包 267505 字节，总计最多 297782/300000 字节。
 不通读 Model.cs，不实现 Rules.Eve。真实 oracle 记录与新引擎等价验收必须明确区分；
 本补读决定不解除纵切契约门控或 runtime_registration_enabled。

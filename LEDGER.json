@@ -11,7 +11,7 @@
         "tests/tooling/"
       ],
       "open": [
-        "T101 完整真实执行与主线验收已通过；最多四执行者的并行行为待首批运行验证"
+        "T101 完整链路已验收；四执行者并行消息/工作树/权限已实测，首批逐卡集成仍待验收"
       ]
     },
     {
@@ -64,9 +64,9 @@
     }
   ],
   "evidence_policy": "实际状态由 board status 根据 suite、源码/产物指纹派生；台账单独不能证明通过。",
-  "execution_sessions_started": 7,
+  "execution_sessions_started": 8,
   "independent_model_review_performed": true,
-  "independent_model_review_scope": ["T101_catalog_semantics"],
+  "independent_model_review_scope": ["T101_catalog_semantics", "three_worker_oracle_source_provenance"],
   "product_acceptance": "27 个产品/质量能力单元均未在新引擎验收；准备成果不折算产品百分比。",
   "not_verified": [
     "全部 EVE 静态/战斗机制和脚本/MCP 产品流程",
