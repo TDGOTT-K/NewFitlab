@@ -65,7 +65,8 @@
   ],
   "evidence_policy": "实际状态由 board status 根据 suite、源码/产物指纹派生；台账单独不能证明通过。",
   "execution_sessions_started": 3,
-  "independent_model_review_performed": false,
+  "independent_model_review_performed": true,
+  "independent_model_review_scope": ["T101_catalog_semantics"],
   "product_acceptance": "27 个产品/质量能力单元均未在新引擎验收；准备成果不折算产品百分比。",
   "not_verified": [
     "全部 EVE 静态/战斗机制和脚本/MCP 产品流程",
@@ -95,9 +96,9 @@
     "pilot_epoch": 5,
     "pilot_run": ".git/workboard-runs/T101-5",
     "pilot_confirmed": ["model_response", "linked_worktree_read", "frozen_oracle_build", "worker_board_roundtrip",
-      "locked_dependency_restore", "release_build", "dotnet_assertions"],
-    "pilot_pending": ["worker_commit", "exit_receipt",
+      "locked_dependency_restore", "release_build", "dotnet_assertions", "worker_commit"],
+    "pilot_pending": ["exit_receipt",
       "main_integration_acceptance"],
-    "pilot_blocker": "epoch 3 已退出并保留拒写回执；epoch 5 显式授权实际 git-dir 恢复原树，真实提交与集成待验证"
+    "pilot_blocker": "epoch 5 真实提交 d04bc21 与最终 scope 通过；等待返回回执及主线集成验收"
   }
 }
