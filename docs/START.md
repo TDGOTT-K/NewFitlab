@@ -3,6 +3,10 @@
 当前范围是执行会话开工前准备。运行框架与协作工具存在，但 EVE 产品功能尚未迁移验收。
 历史产品与用户决定仍可从 `doc/ClaudeCode-上下文交接.md` 定向溯源。
 
+公共桥梁接法：静态属性见 `docs/specs/attribute-compiler.md`，运行属性/快照见
+`docs/specs/attribute-runtime.md`，共享差分见 `docs/specs/differential-framework.md`。
+T103/T106 已按这些现成基础缩小范围，执行者不需要重写公共实现。
+
 ## 陌生会话汇报（不需要历史聊天）
 
 1. 阅读 AGENTS.md、本页、ARCHITECTURE.md 与 docs/ACCEPTANCE.md。

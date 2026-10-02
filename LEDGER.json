@@ -2,10 +2,61 @@
   "schema": 1,
   "mode": "preparation",
   "preparation": [
-    {"id": "T010", "state": "verified", "outputs": ["scripts/board.py", "scripts/workboard/", "tests/tooling/"], "open": ["真实 Codex 执行连接未启动验证；当前仅离线进程替身验证"]},
-    {"id": "T020", "state": "verified", "outputs": ["src/NEngine.Kernel/Runtime/", "src/NEngine.Admission/", "src/NEngine.Host/", "tests/NEngine.Integration.Tests/"], "open": ["EVE 阶段顺序、完整属性检查点适配和产品 Host 尚未验收"]},
-    {"id": "T030", "state": "verified", "outputs": ["tools/build-oracle.ps1", "tools/oracle_manifest.py", "tests/NEngine.Kernel.Tests/Attributes/"], "open": ["原版 Windows oracle 有限样本；数学补丁、完整属性与跨机器一致性待后续任务"]},
-    {"id": "T040", "state": "verified", "outputs": ["ARCHITECTURE.md", "docs/START.md", "docs/plan/", "docs/tasks/", "api/NEngine.Kernel.txt"], "open": ["14 张执行卡中 5 张纵切卡受共同契约评审门控；后续机制批次按 T101 目录细化"]}
+    {
+      "id": "T010",
+      "state": "verified",
+      "outputs": [
+        "scripts/board.py",
+        "scripts/workboard/",
+        "tests/tooling/"
+      ],
+      "open": [
+        "真实 Codex 执行连接未启动验证；当前仅离线进程替身验证"
+      ]
+    },
+    {
+      "id": "T020",
+      "state": "verified",
+      "outputs": [
+        "src/NEngine.Kernel/Runtime/",
+        "src/NEngine.Admission/",
+        "src/NEngine.Host/",
+        "tests/NEngine.Integration.Tests/",
+        "src/NEngine.Dogma/",
+        "src/NEngine.Kernel/Attributes/AttributeState.Snapshot.cs"
+      ],
+      "open": [
+        "EVE 阶段顺序、真实静态图覆盖、守卫条件环与产品 Host 尚未验收"
+      ]
+    },
+    {
+      "id": "T030",
+      "state": "verified",
+      "outputs": [
+        "tools/build-oracle.ps1",
+        "tools/oracle_manifest.py",
+        "tests/NEngine.Kernel.Tests/Attributes/",
+        "tests/NEngine.Testing/",
+        "tests/NEngine.Integration.Tests/Diff/"
+      ],
+      "open": [
+        "原版 Windows oracle 的静态/连续属性边界已验证；完整战斗投影、数学补丁和跨机器待后续"
+      ]
+    },
+    {
+      "id": "T040",
+      "state": "verified",
+      "outputs": [
+        "ARCHITECTURE.md",
+        "docs/START.md",
+        "docs/plan/",
+        "docs/tasks/",
+        "api/NEngine.Kernel.txt"
+      ],
+      "open": [
+        "14 张执行卡中 5 张纵切卡受共同契约评审门控；后续机制批次按 T101 目录细化"
+      ]
+    }
   ],
   "evidence_policy": "实际状态由 board status 根据 suite、源码/产物指纹派生；台账单独不能证明通过。",
   "execution_sessions_started": 0,
@@ -15,8 +66,13 @@
     "全部 EVE 静态/战斗机制和脚本/MCP 产品流程",
     "100 舰 B1/B2 性能与 Linux/跨机器结果",
     "完整 DetMath 与补丁 oracle",
-    "完整属性闭包/守卫/缓存深度与动态句柄寿命",
+    "真实静态图完整覆盖、运行守卫条件环及故障隐藏后续循环/超深的完整惰性语义",
     "外部检查点格式、回放、派生剧本和控制视野",
     "实际多执行会话启动、权限与自动集成端到端行为"
-  ]
+  ],
+  "foundation_bridges": {
+    "attribute_compiler": "静态 DAG 根闭包、公式、界限、槽映射、有序根成功缓存；T103 剩真实适配与覆盖",
+    "attribute_checkpoint": "注册属性表自动结算/销毁/快照/哈希，保存守卫/动态池/句柄代次/待重算",
+    "exact_differential": "必需字段 schema、逐位和事件序列比较、有界边界运行器；T106 剩领域适配与夹具"
+  }
 }

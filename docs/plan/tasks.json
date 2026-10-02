@@ -48,7 +48,9 @@
         "src/NEngine.Kernel/Runtime/",
         "src/NEngine.Admission/",
         "src/NEngine.Host/",
-        "src/NEngine.Rules.Sample/"
+        "src/NEngine.Rules.Sample/",
+        "docs/specs/attribute-compiler.md",
+        "docs/specs/attribute-runtime.md"
       ],
       "oracle_read": [],
       "write": [
@@ -58,7 +60,9 @@
       ],
       "outputs": [
         "src/NEngine.Kernel/Runtime/Simulation.cs",
-        "src/NEngine.Host/FoundationDemo.cs"
+        "src/NEngine.Host/FoundationDemo.cs",
+        "src/NEngine.Dogma/DogmaProgramCompiler.cs",
+        "src/NEngine.Kernel/Attributes/AttributeTableWriter.cs"
       ],
       "read_budget_bytes": 300000,
       "session_timeout_seconds": 14400,
@@ -81,7 +85,8 @@
         "tools/build-oracle.ps1",
         "tools/oracle_manifest.py",
         "tests/NEngine.Kernel.Tests/Attributes/",
-        "tests/NEngine.Integration.Tests/SamplingTests.cs"
+        "tests/NEngine.Integration.Tests/SamplingTests.cs",
+        "docs/specs/differential-framework.md"
       ],
       "oracle_read": [],
       "write": [
@@ -90,7 +95,9 @@
       ],
       "outputs": [
         "tools/oracle_manifest.py",
-        "tests/NEngine.Kernel.Tests/Attributes/OracleCases.cs"
+        "tests/NEngine.Kernel.Tests/Attributes/OracleCases.cs",
+        "tests/NEngine.Testing/ExactDifference.cs",
+        "tests/NEngine.Testing/DifferentialRun.cs"
       ],
       "read_budget_bytes": 300000,
       "session_timeout_seconds": 14400,
@@ -209,11 +216,12 @@
     },
     {
       "id": "T103",
-      "title": "属性根闭包编译的静态纵切",
+      "title": "冻结静态图适配与真实夹具覆盖",
       "kind": "execution",
       "depends": [
         "T040",
-        "T030"
+        "T030",
+        "T107"
       ],
       "card": "docs/tasks/T103.md",
       "read": [
@@ -223,21 +231,25 @@
         "docs/ACCEPTANCE.md",
         "src/NEngine.Dogma/",
         "src/NEngine.Kernel/Attributes/",
-        "tests/NEngine.Kernel.Tests/Attributes/"
+        "tests/NEngine.Kernel.Tests/Attributes/",
+        "docs/specs/attribute-compiler.md",
+        "docs/specs/attribute-runtime.md",
+        "docs/specs/static-migration.md",
+        "tests/NEngine.Integration.Tests/Dogma/"
       ],
       "oracle_read": [
         "oracle/raw/src/src/NEngine.Core/Dogma/DogmaGraph.cs",
         "oracle/raw/src/src/NEngine.Core/Dogma/DogmaGraphCopy.cs"
       ],
       "write": [
-        "src/NEngine.Dogma/",
-        "tests/NEngine.Integration.Tests/Dogma/",
-        "docs/specs/attribute-compiler.md",
+        "src/NEngine.Dogma/Import/",
+        "tests/NEngine.Integration.Tests/Dogma/Fixtures/",
+        "docs/specs/attribute-adapters.md",
         "docs/requests/T103/"
       ],
       "outputs": [
-        "src/NEngine.Dogma/DogmaProgramCompiler.cs",
-        "docs/specs/attribute-compiler.md"
+        "src/NEngine.Dogma/Import/FrozenGraphAdapter.cs",
+        "docs/specs/attribute-adapters.md"
       ],
       "read_budget_bytes": 300000,
       "session_timeout_seconds": 14400,
@@ -414,7 +426,10 @@
         "docs/ACCEPTANCE.md",
         "docs/specs/mechanisms.json",
         "docs/specs/boundary.md",
-        "tests/NEngine.Kernel.Tests/Attributes/"
+        "tests/NEngine.Kernel.Tests/Attributes/",
+        "tests/NEngine.Testing/",
+        "tests/NEngine.Integration.Tests/Diff/",
+        "docs/specs/differential-framework.md"
       ],
       "oracle_read": [
         "oracle/raw/src/src/NEngine.Core/Simulation.cs",
@@ -422,7 +437,7 @@
       ],
       "write": [
         "tests/fixtures/catalog/",
-        "tests/NEngine.Integration.Tests/Diff/",
+        "tests/NEngine.Integration.Tests/Diff/Eve/",
         "docs/specs/differential.md",
         "docs/requests/T106/"
       ],
@@ -740,7 +755,7 @@
         "{out}"
       ],
       "timeout_seconds": 180,
-      "min_tests": 60,
+      "min_tests": 103,
       "min_projects": 3
     },
     "tooling": {
