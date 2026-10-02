@@ -4,7 +4,8 @@
 施工基线：`5f967d8c65760f06b1278660901c23b298e0c831`。
 
 当前 oracle 已用同一固定 SDK 和未改源码的导出生成，原 `./ne.ps1 oracle` 校验通过。
-固定 build/dotnet 仍因 NuGet 审计获取失败受阻；不是产品或工程套件已全部通过。
+固定 build/dotnet 已在主控刷新后的原生缓存和隔离编译进程中实际通过；
+契约变更影响的 dotnet 及最终 handoff 证据由交接消息给出，不把通用套件当产品差分。
 
 固定入口 `./ne.ps1 oracle` 首次因冻结源所有权校验失败。按主控决定 39，
 仅通过进程环境追加精确 `safe.directory=D:/AI/GPT6/N号引擎-维护-0.201-r45`；
@@ -33,6 +34,8 @@ obj/Release/net10.0 目录存在，其 ACL 只读检查没有发现显式 Deny�
 既有 `tools/oracle_manifest.py write --source` 在相同 SDK/PATH 下记录产物来源后，
 原 `./ne.ps1 oracle` 通过，commit 为冻结 d45e7547，sdk 为 10.0.401，source_files 为 530，
 detMathPatched=false。ORACLE.json、原 tar、源码和 bin 原位保留；没有删除资产或补丁数学。
+原入口在恢复进程中也通过；首次工具 shell 的 safe.directory 未继承，
+按主控 39 仅追加同一精确进程条目后复核成功，没有改全局配置。
 正式 EVE 差分与跨平台等价仍不由这项 provenance 校验推出。
 
 导出 tar SHA-256：
@@ -46,7 +49,7 @@ Serialization.cs SHA-256：
 `91b3f771a73f2326dc5f4e06d73203ee8627570f`，Serialization.cs 为
 `83a5e9730cd75303f6f94150ad605e6ae46bb6be`。这证明源码来源，不证明 oracle 编译成功。
 
-## 固定 build 的独立失败
+## 保留的还原失败最小复现
 
 `python scripts/board.py verify build` 实际执行失败，原始回执为
 `evidence/build-ff6646314284/result.json`，日志为同目录 `output.log`。
@@ -55,11 +58,11 @@ Serialization.cs SHA-256：
 加载服务索引以取得漏洞数据。包缓存和 HTTP 缓存均为启动消息 44 的实际指定路径；
 没有修改源、锁、TLS、审计、警告或固定验收命令。
 
-这是还原环境失败，不能当作源码或测试通过。保留失败回执，等待主控原生缓存处理后
-才针对性复验；不手写缓存回应、不重复已知失败直到碰巧成功。
+这是还原环境失败，不能当作源码或测试通过。失败回执原位保留；
+主控按正常账户、固定 SDK、原源与锁文件刷新缓存后才有界复验，不手写缓存回应。
 
-共享原生缓存的 service_index/vuln_index/base/update 时间为 2026-10-02 06:54:16～17 UTC；
-实际失败后的工具 shell 时间为 07:43 UTC。只记录新鲜度线索，不修改文件时间来伪装获取成功。
+当前共享原生 service_index/vuln_index/base/update 实测 LastWriteTimeUtc 为
+2026-10-02 08:00:28 UTC，符合主控 70、86 的刷新决定；没有修改缓存内容或时间。
 
 ## 固定 dotnet 的失败
 
@@ -68,3 +71,17 @@ Serialization.cs SHA-256：
 耗时 9.279 秒，未超时、当时输入未变；total=0，asserted_tests=false，test_projects=false。
 零测试不能算通过或零跳过的验收证据。此回执生成后 oracle/契约输入又有变化，
 它保留为原始失败复现，不冒充 current 的有效通过证据。
+
+## 当前验收进程
+
+实际 NUGET_PACKAGES 为本工作树 `.tools/nuget-packages`，NUGET_HTTP_CACHE_PATH 为
+`D:/AI/Workspaces/NewFitlab/.git/workboard-dependency-http`。在每个固定 verify 的同一
+PowerShell 进程中按主控 70、86 设置 `UseSharedCompilation=false`，SDK 仍由 global.json
+固定 10.0.401，原命令仍使用 RestoreLockedMode；源、锁、TLS、审计、警告和测试门槛不变。
+
+固定 build 的真实通过回执为 `evidence/build-e8406c62067f/result.json`，40.14 秒，
+零警告零错误、exit_zero/not_timed_out/inputs_unchanged 全部为 true。
+build 不采集本文或 static-contract 的输入，无代码变更不重复执行。
+契约定稿前 dotnet 回执 `evidence/dotnet-d182841d6441/result.json` 实际执行 128 个断言测试，
+全部通过、零失败零跳过，20.043 秒；后续 static-contract 修改使该回执过期，
+最终使用契约定稿后的 dotnet/handoff 回执，旧通过与失败回执均不删除、不入源码提交。
