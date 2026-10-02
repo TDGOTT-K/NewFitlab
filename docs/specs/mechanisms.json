@@ -1,0 +1,1072 @@
+{
+  "schema": 1,
+  "purpose": "冻结机制、产品政策和需求去向目录；不代表实现、夹具存在或产品验收。",
+  "requirements_source": "docs/plan/requirements.json",
+  "requirements_scope_version": 1,
+  "product_state": "not_accepted",
+  "frozen_source": {
+    "commit": "d45e7547f6daba2a9d94707ac30d85b2e60b59c8",
+    "export_command": "./ne.ps1 oracle",
+    "sdk": "10.0.401",
+    "det_math_patched": false,
+    "index_command": "rg --files oracle/raw/src",
+    "indexed_files": 530,
+    "indexed_csharp_files": 521,
+    "index_hash_encoding": "rg 输出的仓库相对路径改用 /，ordinal 排序，UTF-8，无 BOM，每行含末尾 LF。",
+    "index_sha256": "7b1977b1f9197c985bf6dd3674e4908f4a2db98ae9d7b4d86563821b4640984e",
+    "body_read": {
+      "S": {
+        "path": "oracle/raw/src/src/NEngine.Core/Simulation.cs",
+        "sha256": "6f4f6ca2f36c0033c813caa6091ff5883af257a78d2288b9e4458e78ae6cb930"
+      },
+      "A": {
+        "path": "oracle/raw/src/src/NEngine.Core/Attributes.cs",
+        "sha256": "f47d44754454fa0a83c1f962dcc5c2a6601da4febf1f57eba286702fef4487f1"
+      }
+    },
+    "packet_bytes": 162119,
+    "packet_limit_bytes": 300000,
+    "body_read_limit": "只读 S/A 正文；其他冻结路径只核对文件名，正文须由主控补入阅读包。"
+  },
+  "catalog_states": {
+    "frozen": "已定位冻结候选文件或入口；不表示完整旧语义已核验，也不表示新引擎已实现。",
+    "missing": "限定索引和两份正文没有建立完整能力证据；相关路径不是该能力的等价实现。",
+    "deferred": "明确后置并保留；阶段或实现卡仍可待主控细化，不能从能力分母删除。"
+  },
+  "stage_meaning": {
+    "1": "静态配装",
+    "2": "单星系战斗及出站、作战、停靠、弹药补给闭环",
+    "3": "星门、建筑与扩展站服务",
+    "4": "跨星系战斗",
+    "5": "四阶段之后的脚本对战、匹配与排位",
+    "null": "需求已后置但未定阶段，或仅保留冻结资产且尚未确认产品范围"
+  },
+  "route_meaning": "owner 是分层归属，task_route 是已有准备/首批入口，不是派工或整项能力覆盖承诺。",
+  "fixture_policy": "candidate_fixtures 均为待固定的候选；字段、种子、边界和运行预算由后续小卡确定。",
+  "comparison_policy": "旧语义按冻结 oracle 逐字段、double 原始位和事件序列比对；故障比较类别及优先级。",
+  "missing_policy": "冻结包没有完整基线的新增政策须独立规格评审；相关旧入口不能冒充等价 oracle。",
+  "product_decisions": [
+    "脚本和已存剧本/配装格式兼容承诺",
+    "手动命令时延体验",
+    "交付部署与首要用户工作流",
+    "派生剧本的瞬态保留和可选历史精度",
+    "校准编辑策略"
+  ],
+  "deferred_gap_ids": ["EXP-GAP-916", "EXP-GAP-917", "EXP-GAP-918", "EXP-GAP-919"],
+  "future_options_not_scope": ["持续世界", "单机玩家模拟器", "自动优化", "远程算力", "社区插件平台"],
+  "requirements": [
+    {
+      "id": "R01",
+      "catalog_rows": ["attribute-model"],
+      "task_route": ["T103", "T107"],
+      "pending": "真实配装、技能、实例身份/来源/单位完整覆盖。"
+    },
+    {
+      "id": "R02",
+      "catalog_rows": ["mutations"],
+      "task_route": ["T107"],
+      "pending": "实例隔离和变异迁移边界。"
+    },
+    {
+      "id": "R03",
+      "catalog_rows": ["pilot-augmentation"],
+      "task_route": ["T107"],
+      "pending": "脑插/增效剂实例、来源及消费边界。"
+    },
+    {
+      "id": "R04",
+      "catalog_rows": ["fitting-transactions"],
+      "task_route": ["T107"],
+      "pending": "编辑、预览、撤销、取消及版本冲突的产品行为。"
+    },
+    {
+      "id": "R05",
+      "catalog_rows": ["fitting-legality"],
+      "task_route": ["T107"],
+      "pending": "安装硬限制与 CPU/PG 可编辑警告的分离。"
+    },
+    {
+      "id": "R06",
+      "catalog_rows": ["fitting-legality"],
+      "task_route": ["T107"],
+      "pending": "资源差量；校准超限编辑策略须客户决定。"
+    },
+    {
+      "id": "R07",
+      "catalog_rows": ["attribute-model", "static-explanations"],
+      "task_route": ["T103", "T107"],
+      "pending": "真实来源/单位与结构化公式解释的完整覆盖。"
+    },
+    {
+      "id": "R08",
+      "catalog_rows": ["workbench-jobs", "performance"],
+      "task_route": ["T106", "T107"],
+      "pending": "静态迭代度量和真实战斗性能分别验收。"
+    },
+    {
+      "id": "R09",
+      "catalog_rows": ["workbench-jobs"],
+      "task_route": ["T107"],
+      "pending": "无头、MCP、CLI 的能力一致及作业进度仍需产品小卡。"
+    },
+    {
+      "id": "R10",
+      "catalog_rows": ["script-decisions", "control-visibility", "target-lock-sensors"],
+      "task_route": ["T101", "T102"],
+      "pending": "脚本执行/观察/Memory/意图和多实体控制；兼容承诺未定。"
+    },
+    {
+      "id": "R11",
+      "catalog_rows": ["boundary-clock", "motion-propulsion", "navigation-transit"],
+      "task_route": ["T102", "T201"],
+      "pending": "真实三维运动与相对角速度；不能把决策频率当运动帧率。"
+    },
+    {
+      "id": "R12",
+      "catalog_rows": ["boundary-clock", "checkpoint-replay", "determinism"],
+      "task_route": ["T102", "T106"],
+      "pending": "完整 EVE 状态的续跑/分叉、固定随机流与批量种子。"
+    },
+    {
+      "id": "R13",
+      "catalog_rows": ["causal-research"],
+      "task_route": ["T102", "T106"],
+      "pending": "时间/空间/因果查询与反事实能力的领域适配。"
+    },
+    {
+      "id": "R14",
+      "catalog_rows": ["fitting-persistence"],
+      "task_route": ["T107"],
+      "pending": "草稿/预览/保存、未知字段与格式迁移；文件兼容承诺未定。"
+    },
+    {
+      "id": "R15",
+      "catalog_rows": ["static-explanations", "workbench-jobs"],
+      "task_route": ["T107"],
+      "pending": "UI 与无头数据/解释一致；完整和部分结果清楚区分。"
+    },
+    {
+      "id": "P01",
+      "catalog_rows": ["control-visibility", "target-lock-sensors"],
+      "task_route": ["T102", "T203"],
+      "pending": "持续接管多舰直到交还；全知不扩大行动资格，不自动授予脚本全知。"
+    },
+    {
+      "id": "P02",
+      "catalog_rows": ["editable-scenario"],
+      "task_route": ["T102"],
+      "pending": "从状态派生独立可编辑剧本；瞬态保留/历史精度未定，不任意编辑原运行。"
+    },
+    {
+      "id": "P03",
+      "catalog_rows": ["station-basics"],
+      "task_route": ["T101", "T102"],
+      "pending": "阶段二必须包含基础站闭环、无限供给和可配置服务耗时。"
+    },
+    {
+      "id": "P04",
+      "catalog_rows": ["gates-structures-station-expansion"],
+      "task_route": ["T101"],
+      "pending": "阶段三后续拆卡；不能把基础站服务推迟到本阶段。"
+    },
+    {
+      "id": "P05",
+      "catalog_rows": ["cross-system-combat"],
+      "task_route": ["T101"],
+      "pending": "阶段四跨星系身份、路由与战斗；本地空间传输不是完整产品证据。"
+    },
+    {
+      "id": "P06",
+      "catalog_rows": ["script-matches-ranking"],
+      "task_route": ["T101"],
+      "pending": "四阶段之后的脚本对战、匹配与排位，仍保留在能力分母。"
+    },
+    {
+      "id": "Q01",
+      "catalog_rows": ["performance"],
+      "task_route": ["T106"],
+      "pending": "100 舰加附属实体的 B1/B2；每个 1 秒 tick 最大墙钟时间 ≤1000 ms。"
+    },
+    {
+      "id": "Q02",
+      "catalog_rows": ["determinism"],
+      "task_route": ["T104", "T108", "T109", "T105", "T106"],
+      "pending": "完整 DetMath、补丁 oracle、Linux 及异构机器逐位证据。"
+    },
+    {
+      "id": "Q03",
+      "catalog_rows": ["attribute-model", "static-explanations", "rules-trace"],
+      "task_route": ["T101", "T103"],
+      "pending": "默认 EVE、派生规则及按需重放解释；注册框架不证明产品可用。"
+    },
+    {
+      "id": "M01",
+      "catalog_rows": [
+        "turrets", "missiles", "bombs-interception", "entropic-vorton", "doomsdays-breacher", "damage-defense"
+      ],
+      "task_route": ["T101", "T106", "T204"],
+      "pending": "普通及特殊武器逐项拆卡，T204 首批入口不等于全部武器完成。"
+    },
+    {
+      "id": "M02",
+      "catalog_rows": ["drones", "fighters", "fighter-services"],
+      "task_route": ["T101", "T106", "T205"],
+      "pending": "基础无人机后仍有舰载机编队/成员、多能力、冷却、损失及召回。"
+    },
+    {
+      "id": "M03",
+      "catalog_rows": [
+        "motion-propulsion", "navigation-transit", "electronic-warfare", "interdiction-probes",
+        "cloaking-observatories", "effects-bursts", "capacitor-energy", "ammunition-heat-maintenance",
+        "repairs", "modes", "fuel-carried-entities"
+      ],
+      "task_route": ["T101", "T102", "T202", "T203"],
+      "pending": "复杂电子战、模式、远修和资源/维护竞争仍需后续小卡。"
+    }
+  ],
+  "mechanisms": [
+    {
+      "id": "attribute-model",
+      "title": "舰船/装备/弹药/技能实例、属性模型与 Dogma 图",
+      "owner": "Admission / Dogma / Kernel",
+      "stage": 1,
+      "requirements": ["R01", "R07", "Q03"],
+      "task_route": ["T103", "T107"],
+      "catalog_state": "frozen",
+      "frozen_paths": [
+        "oracle/raw/src/src/NEngine.Core/Attributes.cs",
+        "oracle/raw/src/src/NEngine.Core/Model.cs",
+        "oracle/raw/src/src/NEngine.Core/Dogma/DogmaGraph.cs",
+        "oracle/raw/src/src/NEngine.Core/Dogma/EveCompiledFit.cs",
+        "oracle/raw/src/src/NEngine.Core/Data/EveCharacterSkills.cs"
+      ],
+      "entry_anchor": "A:112 Evaluate；A:189 Finite",
+      "candidate_fixtures": ["同模板两实例；技能/来源/单位；根查询顺序变化和复合故障。"],
+      "unresolved": ["Attributes 是 synthetic 通用求值器；真实 Dogma 图、缓存/守卫和惰性故障语义未由本目录证明。"]
+    },
+    {
+      "id": "mutations",
+      "title": "深渊变异与实例隔离",
+      "owner": "Dogma / Admission / Host 静态工作台",
+      "stage": 1,
+      "requirements": ["R02"],
+      "task_route": ["T107"],
+      "catalog_state": "frozen",
+      "frozen_paths": [
+        "oracle/raw/src/src/NEngine.Core/Dogma/EveMutations.cs",
+        "oracle/raw/src/src/NEngine.Core/Dogma/EveMutationGeneration.cs",
+        "oracle/raw/src/src/NEngine.Core/Dogma/EveMutationWorkbench.cs"
+      ],
+      "entry_anchor": null,
+      "candidate_fixtures": ["同类型两件装备，仅一件变异；预览取消后检查实例值/来源。"],
+      "unresolved": ["仅文件名定位；变异边界、生成身份和与保存格式的关系需正文补包。"]
+    },
+    {
+      "id": "pilot-augmentation",
+      "title": "脑插与增效剂",
+      "owner": "Dogma / Admission",
+      "stage": 1,
+      "requirements": ["R03"],
+      "task_route": ["T107"],
+      "catalog_state": "frozen",
+      "frozen_paths": [
+        "oracle/raw/src/src/NEngine.Core/Dogma/EveImplants.cs",
+        "oracle/raw/src/src/NEngine.Core/Dogma/EveBoosters.cs",
+        "oracle/raw/src/src/NEngine.Core/Dogma/EveBoosterConsumption.cs"
+      ],
+      "entry_anchor": null,
+      "candidate_fixtures": ["装备前后属性/单位/来源；增效剂消费及不同实例互不影响。"],
+      "unresolved": ["仅文件名定位；槽限制、副作用/消费与静态预览规则需核验。"]
+    },
+    {
+      "id": "fitting-transactions",
+      "title": "配装编辑、预览、取消/撤销与版本冲突",
+      "owner": "Host 静态工作台 / Admission / Dogma",
+      "stage": 1,
+      "requirements": ["R04"],
+      "task_route": ["T107"],
+      "catalog_state": "frozen",
+      "frozen_paths": [
+        "oracle/raw/src/src/NEngine.Core/Fitting/FittingEditor.cs",
+        "oracle/raw/src/src/NEngine.Core/Fitting/RevisionKernel.cs",
+        "oracle/raw/src/src/NEngine.Core/Dogma/EveEditor.cs"
+      ],
+      "entry_anchor": null,
+      "candidate_fixtures": ["同版本两次编辑冲突；预览、取消、撤销与保存的值/版本对照。"],
+      "unresolved": ["仅文件名定位；T107 是迁移边界调查，完整编辑产品仍需拆卡。"]
+    },
+    {
+      "id": "fitting-legality",
+      "title": "安装硬限制、CPU/PG 警告与校准/资源差量",
+      "owner": "Admission / Host 静态工作台 / Dogma",
+      "stage": 1,
+      "requirements": ["R05", "R06"],
+      "task_route": ["T107"],
+      "catalog_state": "frozen",
+      "frozen_paths": [
+        "oracle/raw/src/src/NEngine.Core/Dogma/EveHullInstallation.cs",
+        "oracle/raw/src/src/NEngine.Core/Dogma/EveStaticInventory.cs",
+        "oracle/raw/src/src/NEngine.Core/Dogma/EveFitValidity.cs"
+      ],
+      "entry_anchor": null,
+      "candidate_fixtures": ["安装数量、CPU/PG 和校准各自恰好等于/越过边界；资源差量。"],
+      "unresolved": ["仅文件名定位；校准超限编辑策略未定，不可照旧代码替客户决定。"]
+    },
+    {
+      "id": "fitting-persistence",
+      "title": "草稿、预览、保存与格式迁移",
+      "owner": "Host 持久化 / Admission",
+      "stage": 1,
+      "requirements": ["R14"],
+      "task_route": ["T107"],
+      "catalog_state": "frozen",
+      "frozen_paths": [
+        "oracle/raw/src/src/NEngine.Core/Persistence/FittingStore.cs",
+        "oracle/raw/src/src/NEngine.Core/Persistence/EveLibrary.cs",
+        "oracle/raw/src/src/NEngine.Core/Serialization.cs"
+      ],
+      "entry_anchor": null,
+      "candidate_fixtures": ["草稿/预览/保存隔离；旧格式、未知字段及失败写入的恢复。"],
+      "unresolved": ["仅文件名定位；持久格式兼容承诺和迁移政策尚未确认。"]
+    },
+    {
+      "id": "static-explanations",
+      "title": "结构化公式、单位、来源及完整/部分读数",
+      "owner": "Dogma / Host；UI、CLI、MCP 共享读数",
+      "stage": 1,
+      "requirements": ["R07", "R15", "Q03"],
+      "task_route": ["T103", "T107"],
+      "catalog_state": "frozen",
+      "frozen_paths": [
+        "oracle/raw/src/src/NEngine.Core/Attributes.cs",
+        "oracle/raw/src/src/NEngine.Core/Dogma/EveAttributeInspection.cs",
+        "oracle/raw/src/src/NEngine.Core/Dogma/OutputContributions.Coverage.cs"
+      ],
+      "entry_anchor": "A:112 Evaluate 的 AttributeTrace、Dependencies、Steps",
+      "candidate_fixtures": ["相同静态输入的值/公式/来源/单位；覆盖不足时部分结果标识。"],
+      "unresolved": ["通用 trace 不等于完整 EVE 输出覆盖，也不能证明 UI 与无头展示一致。"]
+    },
+    {
+      "id": "workbench-jobs",
+      "title": "无头静态研究、CLI/MCP 一致能力与作业进度",
+      "owner": "Host / Cli / Mcp；Dogma 提供读数",
+      "stage": 1,
+      "requirements": ["R08", "R09", "R15"],
+      "task_route": ["T106", "T107"],
+      "catalog_state": "frozen",
+      "frozen_paths": [
+        "oracle/raw/src/src/NEngine.Core/Dogma/EveWorkbench.cs",
+        "oracle/raw/src/src/NEngine.Core/Jobs/BattleJobs.cs",
+        "oracle/raw/src/src/NEngine.Core/Experiments/ExperimentRunner.cs"
+      ],
+      "entry_anchor": null,
+      "candidate_fixtures": ["同输入跨适配器结果一致；作业进度、失败/取消和完整/部分状态。"],
+      "unresolved": ["仅冻结 Core 候选文件名；不据此承诺旧/新 CLI、MCP 或完整 UI 流程已可用。"]
+    },
+    {
+      "id": "boundary-clock",
+      "title": "决策、运动、到期事件与同刻结算边界",
+      "owner": "Kernel 通用调度 / Rules.Eve 管线 / Host 推进",
+      "stage": 2,
+      "requirements": ["R11", "R12"],
+      "task_route": ["T102"],
+      "catalog_state": "frozen",
+      "frozen_paths": ["oracle/raw/src/src/NEngine.Core/Simulation.cs"],
+      "entry_anchor": "S:37 RunUntil；S:156 Boundary；S:496 ActivateDueAbilities",
+      "candidate_fixtures": ["同刻续费/到期/观察/命中/死亡/召回；单步与整段推进逐位/序列对照。"],
+      "unresolved": ["两入口仅证明调用与局部排序；嵌套结算、六类冲突及 EVE 等价仍交 T102。"]
+    },
+    {
+      "id": "motion-propulsion",
+      "title": "三维位置/速度、惯性、相对角速度与推进效果",
+      "owner": "Rules.Eve 运动与属性桥梁",
+      "stage": 2,
+      "requirements": ["R11", "M03"],
+      "task_route": ["T201", "T102"],
+      "catalog_state": "frozen",
+      "frozen_paths": [
+        "oracle/raw/src/src/NEngine.Core/Motion.cs",
+        "oracle/raw/src/src/NEngine.Core/Propulsion.cs",
+        "oracle/raw/src/src/NEngine.Core/NativeMotionGraph.cs"
+      ],
+      "entry_anchor": "S:1133 Advance；S:732 ReconcileEffectsAndLocks（MotionAnchored）",
+      "candidate_fixtures": ["三维横向/径向运动；推进启停/速度上限变化与观察同刻。"],
+      "unresolved": ["仅确认调用位置；运动函数与精确算术待正文/DetMath 差分，100ms 不是产品性能证据。"]
+    },
+    {
+      "id": "navigation-transit",
+      "title": "导航、跃迁准备/支付/传输及舰船/群体微跳",
+      "owner": "Rules.Eve 运动/空间资格 / Host 输入",
+      "stage": 2,
+      "requirements": ["R11", "M03"],
+      "task_route": ["T201", "T102"],
+      "catalog_state": "frozen",
+      "frozen_paths": [
+        "oracle/raw/src/src/NEngine.Core/Navigation.cs",
+        "oracle/raw/src/src/NEngine.Core/WarpEntry.cs",
+        "oracle/raw/src/src/NEngine.Core/SpatialTransit.cs",
+        "oracle/raw/src/src/NEngine.Core/GroupMicroJump.cs",
+        "oracle/raw/src/src/NEngine.Core/CapitalMicroJump.cs"
+      ],
+      "entry_anchor": "S:113 ResolveSpatialTransit；S:841 UpdateNavigation；S:951 RequestWarp",
+      "candidate_fixtures": ["导航替换/取消、部分电容支付、离场与命中、群体微跳与场消失同刻。"],
+      "unresolved": ["高级跃迁/微跳需后续小卡；本地传输不证明星门、多星系或 EXP-GAP-917。"]
+    },
+    {
+      "id": "turrets",
+      "title": "炮台命中、伤害采样与几何",
+      "owner": "Rules.Eve 武器 / Dogma 静态参数",
+      "stage": 2,
+      "requirements": ["M01"],
+      "task_route": ["T204", "T106", "T104", "T105"],
+      "catalog_state": "frozen",
+      "frozen_paths": [
+        "oracle/raw/src/src/NEngine.Core/Turrets.cs",
+        "oracle/raw/src/src/NEngine.Core/NativeWeaponGraph.cs",
+        "oracle/raw/src/src/NEngine.Core/Dogma/EveWeaponComputer.cs"
+      ],
+      "entry_anchor": "S:496 ActivateDueAbilities；S:666 TurretResolved",
+      "candidate_fixtures": ["固定种子/序号；横向角速度、射程边界、零距离拒绝；命中/毁灭/伤害原始位。"],
+      "unresolved": ["公式与采样键正文未读；通用采样测试不等于真实炮台纵切。"]
+    },
+    {
+      "id": "missiles",
+      "title": "在途导弹、到期、目标离场和命中应用",
+      "owner": "Rules.Eve 武器/独立投射物",
+      "stage": 2,
+      "requirements": ["M01"],
+      "task_route": ["T106"],
+      "catalog_state": "frozen",
+      "frozen_paths": [
+        "oracle/raw/src/src/NEngine.Core/MissileApplication.cs",
+        "oracle/raw/src/src/NEngine.Core/MissileDeliveryHistory.cs",
+        "oracle/raw/src/src/NEngine.Core/MissileLaunchEffects.cs"
+      ],
+      "entry_anchor": "S:351 Boundary 的 inFlight 导弹循环；S:378 MissileApplicationResolved；S:1133 Advance",
+      "candidate_fixtures": ["发射后效果变化；到达=到期、AOE=到达、目标离场；状态/应用伤害/事件序列。"],
+      "unresolved": ["应用公式/发射身份和完整导弹卡未建立；S 中寿命检查先于 ReadyToImpact 不能被改成猜测。"]
+    },
+    {
+      "id": "bombs-interception",
+      "title": "炸弹、范围载荷、智能炸弹与防御拦截",
+      "owner": "Rules.Eve 武器/投射物/范围结算",
+      "stage": 2,
+      "requirements": ["M01"],
+      "task_route": ["T106", "T102"],
+      "catalog_state": "frozen",
+      "frozen_paths": [
+        "oracle/raw/src/src/NEngine.Core/Bombs.cs",
+        "oracle/raw/src/src/NEngine.Core/BombApplication.cs",
+        "oracle/raw/src/src/NEngine.Core/BombLockbreaking.cs",
+        "oracle/raw/src/src/NEngine.Core/NativeDefender.cs",
+        "oracle/raw/src/src/NEngine.Core/NativeSmartbomb.cs"
+      ],
+      "entry_anchor": "S:272 Boundary 的 ApplyPulses；S:319 初波拦截；S:321 引信结算",
+      "candidate_fixtures": ["脉冲/防御弹/引信同刻；范围边界和爆炸半径；断锁/脱离源能量载荷。"],
+      "unresolved": ["嵌套脉冲、防御弹选择、探针伤害资格和特殊载荷正文仍需限定阅读。"]
+    },
+    {
+      "id": "entropic-vorton",
+      "title": "熵能增长/重置与 Vorton 次级攻击",
+      "owner": "Rules.Eve 武器",
+      "stage": 2,
+      "requirements": ["M01"],
+      "task_route": ["T106"],
+      "catalog_state": "frozen",
+      "frozen_paths": [
+        "oracle/raw/src/src/NEngine.Core/NativeEntropic.cs",
+        "oracle/raw/src/src/NEngine.Core/NativeVorton.cs",
+        "oracle/raw/src/src/NEngine.Core/VortonReceiver.cs",
+        "oracle/raw/src/src/NEngine.Core/ModesAndSpooling.cs"
+      ],
+      "entry_anchor": "S:634 Spooling.Multiplier；S:664 VortonResolved；S:830 ResetSpool",
+      "candidate_fixtures": ["连续射击/换目标/失锁/换弹的增长重置；次级目标平局与毁灭同刻。"],
+      "unresolved": ["增长上下限、次级目标顺序/资格和采样域尚未核验，不能沿用炮台键猜测。"]
+    },
+    {
+      "id": "doomsdays-breacher",
+      "title": "末日/光束/锥形/传输武器与 Breacher 附着伤害",
+      "owner": "Rules.Eve 特殊武器/资源/空间资格",
+      "stage": 2,
+      "requirements": ["M01"],
+      "task_route": ["T106", "T102"],
+      "catalog_state": "frozen",
+      "frozen_paths": [
+        "oracle/raw/src/src/NEngine.Core/Doomsdays.cs",
+        "oracle/raw/src/src/NEngine.Core/BeamDoomsdays.cs",
+        "oracle/raw/src/src/NEngine.Core/TransportDoomsdays.cs",
+        "oracle/raw/src/src/NEngine.Core/ConeDoomsdayPreview.cs",
+        "oracle/raw/src/src/NEngine.Core/BreacherDamage.cs"
+      ],
+      "entry_anchor": "S:210 ResolveDoomsdays；S:211 ResolveBeamDoomsdays；S:372 AttachBreacher；S:430 ResolveBreacherDamage",
+      "candidate_fixtures": ["燃料不足/禁锢窗口/多脉冲；附着到期=伤害 tick、目标死亡和取消。"],
+      "unresolved": ["仅主干调用；各 partial/几何/附着政策需独立小卡，不视为普通武器附带完成。"]
+    },
+    {
+      "id": "damage-defense",
+      "title": "同时伤害、分层防御、容量/抗性和死亡",
+      "owner": "Rules.Eve 伤害/防御",
+      "stage": 2,
+      "requirements": ["M01"],
+      "task_route": ["T204", "T106", "T202"],
+      "catalog_state": "frozen",
+      "frozen_paths": [
+        "oracle/raw/src/src/NEngine.Core/LayeredDamage.cs",
+        "oracle/raw/src/src/NEngine.Core/LayeredDamageAllocation.cs",
+        "oracle/raw/src/src/NEngine.Core/DefenseCapacity.cs",
+        "oracle/raw/src/src/NEngine.Core/OrdinaryShipDestructions.cs"
+      ],
+      "entry_anchor": "S:384 Boundary 的 pre-damage 分组；S:431 死亡循环",
+      "candidate_fixtures": ["互相致死、多来源四类伤害、盾层溢出/容量变化、死亡后到期载荷。"],
+      "unresolved": ["各层算术、来源分摊、资源锚点和成员损失正文未读；死亡不能自动等同内核 Destroy。"]
+    },
+    {
+      "id": "drones",
+      "title": "独立无人机、发射/任务/召回与控制资格",
+      "owner": "Rules.Eve 无人机/实体控制",
+      "stage": 2,
+      "requirements": ["M02"],
+      "task_route": ["T205", "T106", "T102"],
+      "catalog_state": "frozen",
+      "frozen_paths": [
+        "oracle/raw/src/src/NEngine.Core/Drones.cs",
+        "oracle/raw/src/src/NEngine.Core/NativeDroneRuntime.cs",
+        "oracle/raw/src/src/NEngine.Core/Simulation.EntityTasks.cs",
+        "oracle/raw/src/src/NEngine.Core/Dogma/EveDroneBattle.cs"
+      ],
+      "entry_anchor": "S:735 DroneSystem.Reconcile；S:919 ControlFailure；S:977 LaunchDrone/RecallDrone",
+      "candidate_fixtures": ["主人+5 架独立无人机；发射/攻击/召回=主人死亡/离场，身份与状态序列。"],
+      "unresolved": ["任务与控制范围、带宽/舱容量、返航和携带政策需补包；T205 仅首批基础入口。"]
+    },
+    {
+      "id": "fighters",
+      "title": "舰载机编队/成员、多能力、冷却与损失",
+      "owner": "Rules.Eve 舰载机",
+      "stage": 2,
+      "requirements": ["M02"],
+      "task_route": ["T106"],
+      "catalog_state": "frozen",
+      "frozen_paths": [
+        "oracle/raw/src/src/NEngine.Core/Fighters.cs",
+        "oracle/raw/src/src/NEngine.Core/FighterAttacks.cs",
+        "oracle/raw/src/src/NEngine.Core/FighterShields.cs",
+        "oracle/raw/src/src/NEngine.Core/NativeFighterAbilities.cs",
+        "oracle/raw/src/src/NEngine.Core/FighterJump.cs"
+      ],
+      "entry_anchor": "S:401 FighterSystem.Damage；S:660 FighterAttackResolved；S:920 ControlFailure",
+      "candidate_fixtures": ["编队多能力共享/独立冷却；成员损失改变输出；召回/跳跃/伤害同刻。"],
+      "unresolved": ["编队不等于单架无人机；成员分摊、多能力准入和冷却需专属小卡。"]
+    },
+    {
+      "id": "fighter-services",
+      "title": "舰载机召回、替补与维护服务",
+      "owner": "Rules.Eve 舰载机/维护",
+      "stage": 2,
+      "requirements": ["M02"],
+      "task_route": ["T106", "T102"],
+      "catalog_state": "frozen",
+      "frozen_paths": [
+        "oracle/raw/src/src/NEngine.Core/FighterService.cs",
+        "oracle/raw/src/src/NEngine.Core/FighterServiceOrigins.cs",
+        "oracle/raw/src/src/NEngine.Core/FighterReplacements.cs"
+      ],
+      "entry_anchor": "S:737 FighterServices；S:956 ServiceFighter；S:963 LaunchFighter/RecallFighter",
+      "candidate_fixtures": ["召回与服务开始/完成/取消；损失后替补、服务来源和完成边界。"],
+      "unresolved": ["服务库存和成员重建正文未核验；该入口不满足 P03 空间站出站/停靠/补给。"]
+    },
+    {
+      "id": "target-lock-sensors",
+      "title": "阵营观察、可见性、锁定数量/进度与失锁",
+      "owner": "Rules.Eve 传感器/行动资格；Scripting 观察适配",
+      "stage": 2,
+      "requirements": ["R10", "P01"],
+      "task_route": ["T203", "T102"],
+      "catalog_state": "frozen",
+      "frozen_paths": [
+        "oracle/raw/src/src/NEngine.Core/Sensors.cs",
+        "oracle/raw/src/src/NEngine.Core/TargetLocking.cs",
+        "oracle/raw/src/src/NEngine.Core/TargetCounts.cs",
+        "oracle/raw/src/src/NEngine.Core/LockLifecycles.cs"
+      ],
+      "entry_anchor": "S:225 SensorSystem.Observe；S:732 ReconcileEffectsAndLocks（锁进度）；S:822 ReleaseLock；S:982 LockTarget",
+      "candidate_fixtures": ["分辨率改变时保留锁进度；锁数量边界；可见但无行动资格与失锁同刻。"],
+      "unresolved": ["Observe/Visible 正文未读；新手动全知/阵营视野政策单列 control-visibility。"]
+    },
+    {
+      "id": "electronic-warfare",
+      "title": "ECM、干扰/阻尼、能量战及传感/武器支援资格",
+      "owner": "Rules.Eve 电子战/传感器/属性",
+      "stage": 2,
+      "requirements": ["M03"],
+      "task_route": ["T203", "T202", "T106"],
+      "catalog_state": "frozen",
+      "frozen_paths": [
+        "oracle/raw/src/src/NEngine.Core/Ecm.cs",
+        "oracle/raw/src/src/NEngine.Core/SensorDampening.cs",
+        "oracle/raw/src/src/NEngine.Core/SensorBoosting.cs",
+        "oracle/raw/src/src/NEngine.Core/RemoteTrackingBoosting.cs",
+        "oracle/raw/src/src/NEngine.Core/NativeEwarDrone.cs"
+      ],
+      "entry_anchor": "S:496 ActivateDueAbilities（目标资格链）；S:732 ReconcileEffectsAndLocks",
+      "candidate_fixtures": ["续费成功/失败、ECM/锁完成同刻、正负堆叠平局、舰载机支援资格。"],
+      "unresolved": ["概率域、频道/范围和限制需正文；首批传感器卡不能覆盖全部复杂电子战。"]
+    },
+    {
+      "id": "interdiction-probes",
+      "title": "跃迁扰断/扰频、泡、发射器和可损毁探针",
+      "owner": "Rules.Eve 空间资格/电子战/投射物",
+      "stage": 2,
+      "requirements": ["M03"],
+      "task_route": ["T203", "T102", "T106"],
+      "catalog_state": "frozen",
+      "frozen_paths": [
+        "oracle/raw/src/src/NEngine.Core/WarpScrambler.cs",
+        "oracle/raw/src/src/NEngine.Core/Interdiction.cs",
+        "oracle/raw/src/src/NEngine.Core/InterdictionEmitters.cs",
+        "oracle/raw/src/src/NEngine.Core/WarpProbes.cs",
+        "oracle/raw/src/src/NEngine.Core/StasisProbes.cs"
+      ],
+      "entry_anchor": "S:156 Boundary（场变化后再检查）；S:496 ActivateDueAbilities（scrambleRenewals）",
+      "candidate_fixtures": ["扰频续费与推进支付；泡到期/损毁/位移=跃迁资格；探针引爆同刻。"],
+      "unresolved": ["场几何、免疫、探针来源资格和微跳排序需补包，不提前概括统一阻断规则。"]
+    },
+    {
+      "id": "cloaking-observatories",
+      "title": "隐形、跳跃隐形及观测建筑交互线索",
+      "owner": "Rules.Eve 可见性/空间资格/建筑机制",
+      "stage": 2,
+      "requirements": ["M03"],
+      "task_route": ["T203", "T102", "T106"],
+      "catalog_state": "frozen",
+      "frozen_paths": [
+        "oracle/raw/src/src/NEngine.Core/Cloaking.cs",
+        "oracle/raw/src/src/NEngine.Core/JumpCloaking.cs",
+        "oracle/raw/src/src/NEngine.Core/Observatories.cs",
+        "oracle/raw/src/src/NEngine.Core/NativeObservatories.Validation.cs"
+      ],
+      "entry_anchor": "S:156 Boundary（ReconcileCloaks/跳跃隐形保护）；S:949 DeployObservatory",
+      "candidate_fixtures": ["隐形/解隐/免疫到期=锁定或伤害；阶段三再拆观测脉冲与离场/销毁交互。"],
+      "unresolved": ["stage=2 仅指 M03 隐形/战斗资格；观测建筑与部署归 P04 阶段三，正文未核验。"]
+    },
+    {
+      "id": "effects-bursts",
+      "title": "动态效果、指挥脉冲、现象与范围投射/干扰",
+      "owner": "Rules.Eve 效果/属性/范围结算",
+      "stage": 2,
+      "requirements": ["M03"],
+      "task_route": ["T203", "T102", "T106"],
+      "catalog_state": "frozen",
+      "frozen_paths": [
+        "oracle/raw/src/src/NEngine.Core/Effects.cs",
+        "oracle/raw/src/src/NEngine.Core/CommandBursts.cs",
+        "oracle/raw/src/src/NEngine.Core/NativePhenomena.cs",
+        "oracle/raw/src/src/NEngine.Core/NativeBurstProjector.cs",
+        "oracle/raw/src/src/NEngine.Core/NativeBurstJammer.cs"
+      ],
+      "entry_anchor": "S:156 Boundary（续费私有视图）；S:487 EndPendingRenewalEffects；S:723 ApplyEffectRequests",
+      "candidate_fixtures": ["同刻支付/效果续期/失效、观察和武器采样；范围载荷与燃料原子性。"],
+      "unresolved": ["私有续费视图不能泄漏到观察/保存；DBuff/接收器/范围公式正文未读。"]
+    },
+    {
+      "id": "capacitor-energy",
+      "title": "电容/盾回充、能量转移/毁电与资源竞争",
+      "owner": "Rules.Eve 资源",
+      "stage": 2,
+      "requirements": ["M03"],
+      "task_route": ["T202", "T106"],
+      "catalog_state": "frozen",
+      "frozen_paths": [
+        "oracle/raw/src/src/NEngine.Core/Resources.cs",
+        "oracle/raw/src/src/NEngine.Core/RechargeTiming.cs",
+        "oracle/raw/src/src/NEngine.Core/EnergyOperations.cs",
+        "oracle/raw/src/src/NEngine.Core/DetachedEnergy.cs",
+        "oracle/raw/src/src/NEngine.Core/NativeCapacitorInjector.cs"
+      ],
+      "entry_anchor": "S:496 ActivateDueAbilities（支付/能量）；S:1133 Advance（Materialize）",
+      "candidate_fixtures": ["电容恰好足够/不足、并发模块争用；盾容量变化、到期回充和远程能量同刻。"],
+      "unresolved": ["回充/衰减公式、资源锚点、跨模块故障优先级需差分；不加数值夹紧兜底。"]
+    },
+    {
+      "id": "ammunition-heat-maintenance",
+      "title": "有限弹药、换弹/脚本/晶体、过热/烧毁与纳米维修",
+      "owner": "Rules.Eve 装备资源/维护",
+      "stage": 2,
+      "requirements": ["M03"],
+      "task_route": ["T202", "T106", "T102"],
+      "catalog_state": "frozen",
+      "frozen_paths": [
+        "oracle/raw/src/src/NEngine.Core/AmmoCargo.cs",
+        "oracle/raw/src/src/NEngine.Core/Reload.cs",
+        "oracle/raw/src/src/NEngine.Core/ChargeSwitching.cs",
+        "oracle/raw/src/src/NEngine.Core/CrystalExchangeSchedule.cs",
+        "oracle/raw/src/src/NEngine.Core/ModuleThermal.cs",
+        "oracle/raw/src/src/NEngine.Core/NaniteRepair.cs"
+      ],
+      "entry_anchor": "S:862 StartReload；S:873 ResolveReloads；S:1167 ResolveThermalDamage；S:1184 ResolveScripts",
+      "candidate_fixtures": ["库存预留/返还、自动装填、晶体磨损、换弹=烧毁/维修/离场；热采样固定种子。"],
+      "unresolved": ["晶体/脚本注册与维护准入正文未读；合法补给/维修不是任意编辑原运行。"]
+    },
+    {
+      "id": "repairs",
+      "title": "远程/本地维修、辅助装填和适应性增长",
+      "owner": "Rules.Eve 维修/资源/伤害层",
+      "stage": 2,
+      "requirements": ["M03"],
+      "task_route": ["T202", "T106", "T102"],
+      "catalog_state": "frozen",
+      "frozen_paths": [
+        "oracle/raw/src/src/NEngine.Core/Repairs.cs",
+        "oracle/raw/src/src/NEngine.Core/RemoteRepairs.cs",
+        "oracle/raw/src/src/NEngine.Core/RemoteRepairEnvironment.cs",
+        "oracle/raw/src/src/NEngine.Core/NativeAncillaryRepair.cs",
+        "oracle/raw/src/src/NEngine.Core/NativeMutadaptiveRepair.cs"
+      ],
+      "entry_anchor": "S:496 ActivateDueAbilities（续费后完成投递）；S:709 ResolveRepairs；S:830 ResetSpool",
+      "candidate_fixtures": ["激活/完成取样差异；维修=死亡/离场/效果到期；辅助弹药耗尽与增长重置。"],
+      "unresolved": ["取样字段、环境限制、无弹行为和增长代次需补包核验。"]
+    },
+    {
+      "id": "modes",
+      "title": "战术模式、堡垒/付费周期、反应装甲及一次性装备",
+      "owner": "Rules.Eve 模式/属性/资源",
+      "stage": 2,
+      "requirements": ["M03"],
+      "task_route": ["T202", "T106", "T102"],
+      "catalog_state": "frozen",
+      "frozen_paths": [
+        "oracle/raw/src/src/NEngine.Core/CycleModeRuntime.cs",
+        "oracle/raw/src/src/NEngine.Core/BastionCycle.cs",
+        "oracle/raw/src/src/NEngine.Core/ModePayments.cs",
+        "oracle/raw/src/src/NEngine.Core/NativeReactiveArmor.cs",
+        "oracle/raw/src/src/NEngine.Core/NativeEmergencyHull.cs",
+        "oracle/raw/src/src/NEngine.Core/NativeBreachControl.cs"
+      ],
+      "entry_anchor": "S:156 Boundary（周期续费）；S:496 ActivateDueAbilities（支付）；S:1081 SwitchMode；S:1172 BurnModule",
+      "candidate_fixtures": ["周期结束=请求停止/续费失败；模式变化影响射击/回充；抗性增长和一次性烧毁。"],
+      "unresolved": ["模式层级、燃料支付优先级、停止延迟和历史账本正文需分别核验。"]
+    },
+    {
+      "id": "fuel-carried-entities",
+      "title": "战斗燃料/库存账本与携带实体离场",
+      "owner": "Rules.Eve 资源/附属实体/空间资格",
+      "stage": 2,
+      "requirements": ["M03"],
+      "task_route": ["T202", "T106"],
+      "catalog_state": "frozen",
+      "frozen_paths": [
+        "oracle/raw/src/src/NEngine.Core/BattleFuelAccounts.cs",
+        "oracle/raw/src/src/NEngine.Core/FuelStorageAccounts.cs",
+        "oracle/raw/src/src/NEngine.Core/CarriedEntities.cs",
+        "oracle/raw/src/src/NEngine.Core/Dogma/EveBattleInventoryBinding.cs"
+      ],
+      "entry_anchor": "S:113 ResolveSpatialTransit（携带实体）；S:496 ActivateDueAbilities（TryPay）",
+      "candidate_fixtures": ["两模块共享燃料原子争用；携带无人机/舰载机离场、到达及承载者死亡。"],
+      "unresolved": ["账本/储存来源正文未读；携带不等于舰队成员跃迁，共享燃料不证明共享机库补给。"]
+    },
+    {
+      "id": "script-decisions",
+      "title": "脚本观察、Memory、意图、反馈和多实体控制",
+      "owner": "Scripting / Host；Rules.Eve 观察与行动资格",
+      "stage": 2,
+      "requirements": ["R10"],
+      "task_route": ["T101", "T102"],
+      "catalog_state": "frozen",
+      "frozen_paths": [
+        "oracle/raw/src/src/NEngine.Core/ScriptFrame.cs",
+        "oracle/raw/src/src/NEngine.Core/ScriptExecutions.cs",
+        "oracle/raw/src/src/NEngine.Core/ScriptFeedback.cs",
+        "oracle/raw/src/src/NEngine.Core/ScriptEntityControls.cs",
+        "oracle/raw/src/src/NEngine.Core/ScriptLifecycles.cs"
+      ],
+      "entry_anchor": "S:156 Boundary（Observe/Decide/Memory）；S:899 ApplyIntent；S:479 Publish",
+      "candidate_fixtures": ["同观察多实体意图、重复命令/旧 revision、Memory 拒绝、脚本故障与回放。"],
+      "unresolved": ["仅确认调度主干；脚本 v2/v3 兼容、预算和执行环境仍需政策/专属卡。"]
+    },
+    {
+      "id": "control-visibility",
+      "title": "持续手动接管多舰、交还与全知/阵营视野分离",
+      "owner": "Host 控制仲裁 / Scripting / Rules.Eve 资格",
+      "stage": 2,
+      "requirements": ["P01", "R10"],
+      "task_route": ["T102", "T203"],
+      "catalog_state": "missing",
+      "frozen_paths": [
+        "oracle/raw/src/src/NEngine.Core/Simulation.cs",
+        "oracle/raw/src/src/NEngine.Core/EntityCommandPolicy.cs",
+        "oracle/raw/src/src/NEngine.Core/Sensors.cs"
+      ],
+      "entry_anchor": "S:225 阵营观察；S:913 revision/归属/空间资格检查",
+      "candidate_fixtures": ["接管两舰跨多次决定保持；主动交还；全知可见敌舰但不能越权行动/泄漏脚本视野。"],
+      "unresolved": ["相关冻结入口没有建立完整接管政策证据；命令生效延迟未定，不能从旧决策周期代选。"]
+    },
+    {
+      "id": "checkpoint-replay",
+      "title": "暂停/单步、检查点续跑、分叉及录制重放",
+      "owner": "Host / Kernel；各规则模块保存状态",
+      "stage": 2,
+      "requirements": ["R12"],
+      "task_route": ["T102", "T106"],
+      "catalog_state": "frozen",
+      "frozen_paths": [
+        "oracle/raw/src/src/NEngine.Core/Checkpoint.cs",
+        "oracle/raw/src/src/NEngine.Core/WorldReplay.cs",
+        "oracle/raw/src/src/NEngine.Core/Jobs/BattleRecovery.cs",
+        "oracle/raw/src/src/NEngine.Core/Persistence/EveSessionStore.cs"
+      ],
+      "entry_anchor": "S:37 RunUntil（整秒检查点限制）；S:228 Record；S:481 AppendEvents",
+      "candidate_fixtures": ["在途实体/待服务/动态效果的连续运行与保存恢复/分叉；输出前缀与事件原因。"],
+      "unresolved": ["公共框架已有同定义样板；完整 EVE 状态、外部格式、历史回放仍未验收。"]
+    },
+    {
+      "id": "causal-research",
+      "title": "时间/空间/因果查询与反事实研究",
+      "owner": "Host 研究/查询；Rules.Eve 事件；Cli/Mcp 适配",
+      "stage": 2,
+      "requirements": ["R13"],
+      "task_route": ["T102", "T106"],
+      "catalog_state": "frozen",
+      "frozen_paths": [
+        "oracle/raw/src/src/NEngine.Core/CombatEventIdentities.cs",
+        "oracle/raw/src/src/NEngine.Core/ProjectileObservation.cs",
+        "oracle/raw/src/src/NEngine.Core/Experiments/Experiment.cs",
+        "oracle/raw/src/src/NEngine.Core/Dogma/EveAnalysisReplay.cs"
+      ],
+      "entry_anchor": "S:1193 Emit（Sequence/TimeUs/cause）",
+      "candidate_fixtures": ["一次发射跨发射/命中/伤害/死亡的因果链；同种子反事实分叉的独立结果。"],
+      "unresolved": ["事件字段不证明完整查询产品；查询范围、历史精度与解释 replay 需领域规格。"]
+    },
+    {
+      "id": "editable-scenario",
+      "title": "从状态派生独立、可编辑的新剧本",
+      "owner": "Host 派生 / Admission 重新编译；Rules.Eve 瞬态转换",
+      "stage": 2,
+      "requirements": ["P02"],
+      "task_route": ["T102"],
+      "catalog_state": "missing",
+      "frozen_paths": [
+        "oracle/raw/src/src/NEngine.Core/Checkpoint.cs",
+        "oracle/raw/src/src/NEngine.Core/WorldReplay.cs"
+      ],
+      "entry_anchor": null,
+      "candidate_fixtures": ["从含在途实体/待服务的边界派生；编辑新输入重新准入，原运行状态/哈希保持独立。"],
+      "unresolved": ["续跑/重放相关资产不是可编辑剧本证据；瞬态保留/历史精度未定，不能默认丢弃或全保留。"]
+    },
+    {
+      "id": "station-basics",
+      "title": "阶段二出站、作战、停靠、弹药补给：无限供给、可配置耗时",
+      "owner": "Rules.Eve 空间站/资格/库存；Host 输入与推进",
+      "stage": 2,
+      "requirements": ["P03"],
+      "task_route": ["T101", "T102"],
+      "catalog_state": "missing",
+      "frozen_paths": [
+        "oracle/raw/src/src/NEngine.Core/Simulation.cs",
+        "oracle/raw/src/src/NEngine.Core/AmmoCargo.cs",
+        "oracle/raw/src/src/NEngine.Core/FighterService.cs"
+      ],
+      "entry_anchor": "S:899 ApplyIntent；S:956 ServiceFighter；S:873 ResolveReloads",
+      "candidate_fixtures": ["出站→作战耗弹→停靠→无限补给→再出站；零/非零服务耗时及完成/死亡/取消同刻。"],
+      "unresolved": ["索引/两正文未建立空间站命令与服务基线；舰载机维护和船内装填不能替代 P03，须阶段二拆卡。"]
+    },
+    {
+      "id": "gates-structures-station-expansion",
+      "title": "阶段三星门、建筑与扩展站服务",
+      "owner": "Rules.Eve 空间/建筑/站服务；Host 编排",
+      "stage": 3,
+      "requirements": ["P04"],
+      "task_route": ["T101"],
+      "catalog_state": "deferred",
+      "frozen_paths": [
+        "oracle/raw/src/src/NEngine.Core/SpatialTransit.cs",
+        "oracle/raw/src/src/NEngine.Core/Observatories.cs"
+      ],
+      "entry_anchor": "S:113 ResolveSpatialTransit；S:949 DeployObservatory",
+      "candidate_fixtures": ["星门资格/传输；建筑生命周期与可配置扩展站服务；基础补给仍在阶段二。"],
+      "unresolved": ["相关冻结候选只覆盖局部空间/观测资产，未定位完整星门/建筑/扩展服务基线；后续拆卡。"]
+    },
+    {
+      "id": "cross-system-combat",
+      "title": "阶段四跨星系战斗",
+      "owner": "Host 多星系编排 / Rules.Eve 空间与战斗",
+      "stage": 4,
+      "requirements": ["P05"],
+      "task_route": ["T101"],
+      "catalog_state": "deferred",
+      "frozen_paths": [
+        "oracle/raw/src/src/NEngine.Core/SpatialTransit.cs",
+        "oracle/raw/src/src/NEngine.Core/TransportWorldReceivers.cs"
+      ],
+      "entry_anchor": "S:113 ResolveSpatialTransit",
+      "candidate_fixtures": ["跨星系传输、身份/归属、在途攻击和目标失去本地资格；跨域事件总序。"],
+      "unresolved": ["传输命名不能证明多星系运行；星系身份、路由和共享时间规则须阶段四评审。"]
+    },
+    {
+      "id": "script-matches-ranking",
+      "title": "四阶段后的脚本对战、匹配与排位",
+      "owner": "Host 对战/服务；Scripting 执行",
+      "stage": 5,
+      "requirements": ["P06"],
+      "task_route": ["T101"],
+      "catalog_state": "deferred",
+      "frozen_paths": [],
+      "entry_anchor": null,
+      "candidate_fixtures": ["相同规则/种子重放比赛；脚本故障与宿主故障区分；匹配/排名一致性。"],
+      "unresolved": ["限定冻结索引没有完整匹配/排位候选；保留产品能力，后续服务规则与小卡未定。"]
+    },
+    {
+      "id": "performance",
+      "title": "静态迭代度量及 100 舰加附属实体的每 tick 最大耗时",
+      "owner": "Host 度量 / Kernel 与 Rules.Eve 工作量；主控基准",
+      "stage": 2,
+      "requirements": ["R08", "Q01"],
+      "task_route": ["T106", "T107"],
+      "catalog_state": "frozen",
+      "frozen_paths": [
+        "oracle/raw/src/src/NEngine.Core/PerformanceProbe.cs",
+        "oracle/raw/src/src/NEngine.Core/CombatMetrics.cs",
+        "oracle/raw/src/src/NEngine.Core/SimulationBudget.cs"
+      ],
+      "entry_anchor": "S:37 RunUntil（Measure/边界预算）；S:1202 ReserveEvent",
+      "candidate_fixtures": ["B1 100 舰各 5 无人机、B2 混编；固定机器/输入/300 秒样本，每 tick 最大 ≤1000ms。"],
+      "unresolved": ["stage=2 是战斗性能门槛；R08 静态度量属阶段一。旧原型预算不是产品舰数上限或性能达标。"]
+    },
+    {
+      "id": "determinism",
+      "title": "固定随机流、规范身份/数值、同版本跨机器逐位一致",
+      "owner": "Kernel / Admission；Rules.Eve 固定采样域；Host 证据",
+      "stage": 1,
+      "requirements": ["Q02", "R12"],
+      "task_route": ["T104", "T105", "T108", "T109", "T106"],
+      "catalog_state": "frozen",
+      "frozen_paths": [
+        "oracle/raw/src/src/NEngine.Core/StrategyRandom.cs",
+        "oracle/raw/src/src/NEngine.Core/CanonicalDecimalNumber.cs",
+        "oracle/raw/src/src/NEngine.Core/Turrets.cs",
+        "oracle/raw/src/src/NEngine.Core/Attributes.cs"
+      ],
+      "entry_anchor": "A:67 StackingPenalty（平台 Exp/Pow）；S:645 ActivationContext（World.Seed）",
+      "candidate_fixtures": ["固定域/身份/序号、正负零和复合故障；原版/补丁双向对照；同输入跨平台状态/事件位比较。"],
+      "unresolved": ["冻结原版不打数学补丁；完整 DetMath、域定义及 Linux/异构机器未验收，R12 战斗接入属阶段二。"]
+    },
+    {
+      "id": "rules-trace",
+      "title": "默认 EVE、派生规则集与按需重放解释",
+      "owner": "Rules.Eve 规则数据 / Dogma；Host 身份与重放",
+      "stage": 1,
+      "requirements": ["Q03"],
+      "task_route": ["T101", "T103"],
+      "catalog_state": "frozen",
+      "frozen_paths": [
+        "oracle/raw/src/src/NEngine.Core/Mechanisms.cs",
+        "oracle/raw/src/src/NEngine.Core/Dogma/DogmaTraceComparison.cs",
+        "oracle/raw/src/src/NEngine.Core/Dogma/DogmaRuntimeSource.cs"
+      ],
+      "entry_anchor": "S:652 Mechanisms.Registry 激活入口；A:112 AttributeTrace",
+      "candidate_fixtures": ["同版本/输入/规则身份重放解释；派生规则改变参数后隔离原运行。"],
+      "unresolved": ["注册表只是候选资产；派生规则支持面、规则身份和战斗 trace 须后续领域覆盖，不承诺插件平台。"]
+    },
+    {
+      "id": "collection-industry-assets",
+      "title": "冻结采矿/收集/打捞/晶体与货舱资产",
+      "owner": "Rules.Eve 资源/行业机制，产品范围待主控核对",
+      "stage": null,
+      "requirements": [],
+      "task_route": ["T101"],
+      "catalog_state": "frozen",
+      "frozen_paths": [
+        "oracle/raw/src/src/NEngine.Core/CollectionRuntime.cs",
+        "oracle/raw/src/src/NEngine.Core/MiningModules.cs",
+        "oracle/raw/src/src/NEngine.Core/MiningCrystals.cs",
+        "oracle/raw/src/src/NEngine.Core/SalvageModules.cs",
+        "oracle/raw/src/src/NEngine.Core/CollectionCargo.cs"
+      ],
+      "entry_anchor": "S:156 Boundary（收集/采矿调查/货舱）；S:899 ApplyIntent（Collect/StopCollection）",
+      "candidate_fixtures": ["收集周期/取消、货舱满、矿点变化和晶体磨损；来源/库存守恒。"],
+      "unresolved": ["保留冻结线索，不从文件名新增已确认产品能力或擅定阶段；行业模块正文未读。"]
+    },
+    {
+      "id": "hacking-scanning-assets",
+      "title": "冻结黑客、定向扫描及探索探针资产",
+      "owner": "Rules.Eve 传感器/探索机制，产品范围待主控核对",
+      "stage": null,
+      "requirements": [],
+      "task_route": ["T101"],
+      "catalog_state": "frozen",
+      "frozen_paths": [
+        "oracle/raw/src/src/NEngine.Core/Hacking.cs",
+        "oracle/raw/src/src/NEngine.Core/HackingAdvanced.cs",
+        "oracle/raw/src/src/NEngine.Core/DirectionalScanning.cs",
+        "oracle/raw/src/src/NEngine.Core/ProbeRuntime.cs"
+      ],
+      "entry_anchor": "S:899 ApplyIntent（探针/黑客/定向扫描命令）",
+      "candidate_fixtures": ["扫描/探针召回与离场同刻；黑客节点/工具、取消和固定随机身份。"],
+      "unresolved": ["资产存在不代表探索流程纳入当前 27 项；语义、范围与阶段需要后续核对。"]
+    },
+    {
+      "id": "EXP-GAP-916",
+      "title": "地点/战前做点",
+      "owner": "Host 剧本 / Rules.Eve 空间，后续拆卡",
+      "stage": null,
+      "requirements": [],
+      "task_route": ["T101"],
+      "catalog_state": "deferred",
+      "frozen_paths": [
+        "oracle/raw/src/src/NEngine.Core/Navigation.cs",
+        "oracle/raw/src/src/NEngine.Core/WarpEntry.cs"
+      ],
+      "entry_anchor": "S:1103 Navigate 相关入口",
+      "candidate_fixtures": ["战前地点身份/坐标、做点与剧本派生、地点间导航/跃迁。"],
+      "unresolved": ["明确后置且保留；导航候选不证明地点/书签工作流，具体阶段和任务未定。"]
+    },
+    {
+      "id": "EXP-GAP-917",
+      "title": "跃迁舰队成员",
+      "owner": "Rules.Eve 舰队/空间资格；Host 多实体输入，后续拆卡",
+      "stage": null,
+      "requirements": [],
+      "task_route": ["T101"],
+      "catalog_state": "deferred",
+      "frozen_paths": [
+        "oracle/raw/src/src/NEngine.Core/SpatialTransit.cs",
+        "oracle/raw/src/src/NEngine.Core/CarriedEntities.cs",
+        "oracle/raw/src/src/NEngine.Core/GroupMicroJump.cs"
+      ],
+      "entry_anchor": "S:113 ResolveSpatialTransit（单舰传输及携带实体）",
+      "candidate_fixtures": ["舰队成员分别满足/不满足跃迁资格；多舰请求的接受/拒绝与次序。"],
+      "unresolved": ["明确后置且保留；携带附属实体/群体微跳不能冒充舰队成员跃迁，具体阶段未定。"]
+    },
+    {
+      "id": "EXP-GAP-918",
+      "title": "共享机库补给",
+      "owner": "Rules.Eve 共享库存/补给；Host 服务输入，后续拆卡",
+      "stage": null,
+      "requirements": [],
+      "task_route": ["T101"],
+      "catalog_state": "deferred",
+      "frozen_paths": [
+        "oracle/raw/src/src/NEngine.Core/FuelStorageAccounts.cs",
+        "oracle/raw/src/src/NEngine.Core/FighterService.cs",
+        "oracle/raw/src/src/NEngine.Core/AmmoCargo.cs"
+      ],
+      "entry_anchor": "S:956 ServiceFighter；S:862 StartReload 是相关库存入口",
+      "candidate_fixtures": ["两舰竞争共享库存、权限/范围、服务取消返还；区别早期空间站无限供给。"],
+      "unresolved": ["明确后置且保留；未建立共享机库基线，不能并入 P03 后宣布已覆盖。"]
+    },
+    {
+      "id": "EXP-GAP-919",
+      "title": "逃生舱与战斗接续",
+      "owner": "Rules.Eve 实体生命周期 / Host 控制接续，后续拆卡",
+      "stage": null,
+      "requirements": [],
+      "task_route": ["T101"],
+      "catalog_state": "deferred",
+      "frozen_paths": [
+        "oracle/raw/src/src/NEngine.Core/OrdinaryShipDestructions.cs",
+        "oracle/raw/src/src/NEngine.Core/Model.cs"
+      ],
+      "entry_anchor": "S:431 普通舰船死亡循环；S:438 ShipDestructions",
+      "candidate_fixtures": ["舰船死亡→舱生成/归属/控制接续→后续战斗；旧命令、队列和身份不串实体。"],
+      "unresolved": ["明确后置且保留；普通死亡记录不证明舱生成/接续，BreacherPod 文件不是逃生舱证据。"]
+    }
+  ]
+}
