@@ -59,7 +59,7 @@
         "api/NEngine.Kernel.txt"
       ],
       "open": [
-        "15 张执行卡中 5 张纵切卡受共同契约评审门控；T110 独立等价亦 gated，后续机制按目录细化"
+        "16 张执行卡中 5 张纵切卡受共同契约评审门控；T110 独立等价亦 gated，T111 补数学缺口"
       ]
     }
   ],
@@ -69,7 +69,8 @@
   "independent_model_review_scope": ["T101_catalog_semantics", "three_worker_oracle_source_provenance",
     "T104_argument_reduction_semantics", "T109_inverse_trig_semantics", "T107_static_contract_semantics",
     "T102_receiver_admission_metadata", "T108_trig_semantics", "T103_native_static_source_provenance",
-    "T900_machine_packet_evidence", "T103_cold_numeric_adapter", "T103_native_exporter_isolation"],
+    "T900_machine_packet_evidence", "T103_cold_numeric_adapter", "T103_native_exporter_isolation",
+    "T900_catalog_local_memo"],
   "product_acceptance": "27 个产品/质量能力单元均未在新引擎验收；准备成果不折算产品百分比。",
   "not_verified": [
     "全部 EVE 静态/战斗机制和脚本/MCP 产品流程",

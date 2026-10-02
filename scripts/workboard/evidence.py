@@ -87,12 +87,17 @@ def run_suite(root, name, spec):
 
 def inspect(root, result, suites):
     spec = suites.get(result["suite"])
+    source = fingerprint(root, spec["inputs"]) if spec else None
+    return _inspect(root, result, spec, source)
+
+
+def _inspect(root, result, spec, source):
     reasons = []
     if not result["passed"] or not all(result["checks"].values()):
         reasons.append("failed")
     if spec != result["suite_spec"]:
         reasons.append("suite_changed")
-    if spec and fingerprint(root, spec["inputs"]) != result["source"]:
+    if spec and source != result["source"]:
         reasons.append("source_changed")
     for path, digest in result["artifacts"].items():
         target = Path(root) / path
@@ -105,7 +110,15 @@ def inspect(root, result, suites):
 
 def catalog(root, suites):
     results = []
+    sources = {}
     for path in sorted((Path(root) / "evidence").glob("*/result.json")):
         result = read_json(path)
-        results.append(inspect(root, result, suites))
+        spec = suites.get(result["suite"])
+        source = None
+        if spec:
+            key = tuple(spec["inputs"])
+            if key not in sources:
+                sources[key] = fingerprint(root, spec["inputs"])
+            source = sources[key]
+        results.append(_inspect(root, result, spec, source))
     return results

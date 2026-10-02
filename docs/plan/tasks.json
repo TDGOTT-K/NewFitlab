@@ -798,6 +798,38 @@
         "handoff"
       ],
       "gate": "boundary_equivalence_implementation_scope"
+    },
+    {
+      "id": "T111",
+      "title": "确定性 Asinh 与必要的 Log1p",
+      "kind": "execution",
+      "depends": ["T040", "T109"],
+      "card": "docs/tasks/T111.md",
+      "read": [
+        "AGENTS.md",
+        "ARCHITECTURE.md",
+        "docs/COORDINATION.md",
+        "docs/ACCEPTANCE.md",
+        "docs/requests/T900/hyperbolic-math-gap.md",
+        "src/NEngine.Kernel/Determinism/DetMath.cs",
+        "src/NEngine.Kernel/Determinism/DetMath.Log.cs",
+        "docs/specs/detmath-inverse.md",
+        "tests/NEngine.Kernel.Tests/Determinism/InverseTrigTests.cs"
+      ],
+      "oracle_read": [],
+      "write": [
+        "src/NEngine.Kernel/Determinism/Hyperbolic/",
+        "tests/NEngine.Kernel.Tests/Determinism/HyperbolicTests.cs",
+        "docs/specs/detmath-hyperbolic.md",
+        "docs/requests/T111/"
+      ],
+      "outputs": [
+        "src/NEngine.Kernel/Determinism/Hyperbolic/DetMath.Asinh.cs",
+        "docs/specs/detmath-hyperbolic.md"
+      ],
+      "read_budget_bytes": 300000,
+      "session_timeout_seconds": 14400,
+      "suites": ["build", "dotnet", "handoff"]
     }
   ],
   "suites": {
