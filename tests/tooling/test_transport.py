@@ -1,5 +1,6 @@
 import hashlib
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -35,11 +36,15 @@ class TransportTests(BoardCase):
                               "-c", "sandbox_workspace_write.network_access=true",
                               "--json",
                               "-o", str(run / "last-message.txt"), "-"], request["command"])
-            self.assertEqual({"NUGET_PACKAGES": str(worktree / ".tools" / "nuget-packages")}, request["environment"])
+            self.assertEqual({"NUGET_PACKAGES": str(worktree / ".tools" / "nuget-packages"),
+                              "NUGET_HTTP_CACHE_PATH": str(Path(shared) / "workboard-dependency-http")},
+                             request["environment"])
+            self.assertIsNone(request["dependency_seed"])
+            self.assertFalse((worktree / ".tools" / "nuget-packages").exists())
             prompt = Path(request["prompt"]).read_text(encoding="utf-8")
             self.assertEqual(hashlib.sha256(prompt.encode()).hexdigest(), request["prompt_sha256"])
-            for term in ("handoff", "inbox", "git-common-dir", "NUGET_PACKAGES", "worker-T1", '"epoch": 1',
-                         "HEAD", "验收证据"):
+            for term in ("handoff", "inbox", "git-common-dir", "NUGET_PACKAGES", "NUGET_HTTP_CACHE_PATH",
+                         "实际工具 shell", "worker-T1", '"epoch": 1', "HEAD", "验收证据"):
                 self.assertIn(term, prompt)
             self.assertEqual(self.git("rev-parse", "HEAD"), request["base"])
             self.assertEqual("codex/t1-1", request["branch"])
@@ -68,6 +73,49 @@ class TransportTests(BoardCase):
             launch(self.root, self.plan, self.tasks, self.board, "T1")
         self.assertEqual({}, self.board.claims())
         self.assertFalse((self.root / ".worktrees").exists())
+
+    def test_dependency_seed_preserves_files_and_times_without_overwriting_resumed_cache(self):
+        (self.root / ".gitignore").write_text("evidence/\n.worktrees/\n.tools/\n", encoding="utf-8")
+        self.git("add", ".gitignore")
+        self.git("commit", "-qm", "ignore dependency caches")
+        source = self.root / ".tools" / "worker-dependency-packages"
+        package = source / "fixture.package" / "1.0.0" / "lib" / "fixture.dll"
+        package.parent.mkdir(parents=True)
+        package.write_bytes(b"native dependency fixture")
+        original_time = 1600000000123456700
+        os.utime(package, ns=(original_time, original_time))
+        expected_time = package.stat().st_mtime_ns
+        proxy = SimpleNamespace(Popen=lambda *a, **k: SimpleNamespace(pid=112233), STDOUT=subprocess.STDOUT,
+                                CREATE_NO_WINDOW=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        with patch("workboard.dispatch.subprocess", proxy):
+            first = launch(self.root, self.plan, self.tasks, self.board, "T1")
+            worktree = Path(first["worktree"])
+            destination = worktree / ".tools" / "nuget-packages"
+            copied = destination / package.relative_to(source)
+            self.assertNotEqual(source.resolve(), destination.resolve())
+            self.assertEqual({"source": str(source.resolve()), "copied": True}, first["dependency_seed"])
+            self.assertEqual(package.read_bytes(), copied.read_bytes())
+            self.assertEqual(expected_time, copied.stat().st_mtime_ns)
+            first_run = Path(first["prompt"]).parent
+            self.assertEqual(first, read_json(first_run / "request.json"))
+            copied.write_bytes(b"existing task dependency")
+            task_time = original_time + 1000000000
+            os.utime(copied, ns=(task_time, task_time))
+            task_time = copied.stat().st_mtime_ns
+            package.write_bytes(b"updated dependency seed")
+            (package.parent / "new-seed-file.txt").write_text("seed only", encoding="utf-8")
+            write_json(first_run / "exit.json", {
+                "exit_code": 1, "timed_out": False, "worktree": first["worktree"], "base": first["base"]
+            })
+            self.board.recover("T1", "coordinator", "fixture wrapper was never started")
+            resumed = launch(self.root, self.plan, self.tasks, self.board, "T1", resume=True)
+            self.assertEqual(first["worktree"], resumed["worktree"])
+            self.assertEqual({"source": str(source.resolve()), "copied": False}, resumed["dependency_seed"])
+            self.assertEqual(b"existing task dependency", copied.read_bytes())
+            self.assertEqual(task_time, copied.stat().st_mtime_ns)
+            self.assertFalse((copied.parent / "new-seed-file.txt").exists())
+            self.assertEqual(first, read_json(first_run / "request.json"))
+            self.assertEqual(resumed, read_json(Path(resumed["prompt"]).parent / "request.json"))
 
     def test_recovered_resume_retains_draft_and_original_receipts(self):
         proxy = SimpleNamespace(Popen=lambda *a, **k: SimpleNamespace(pid=112233), STDOUT=subprocess.STDOUT,
@@ -132,10 +180,14 @@ class TransportTests(BoardCase):
         run.mkdir()
         (run / "prompt.txt").write_text("environment transport probe", encoding="utf-8")
         probe = "workboard task environment"
+        environment = {"WORKBOARD_TASK_PROBE": probe,
+                       "NUGET_PACKAGES": str(self.root / ".tools" / "nuget-packages"),
+                       "NUGET_HTTP_CACHE_PATH": str(self.board.path.parent / "workboard-dependency-http")}
         write_json(run / "request.json", {
-            "command": [sys.executable, "-c", "import os; assert os.environ['WORKBOARD_TASK_PROBE'] == "
-                        + repr(probe) + "; print('environment assertion passed')"],
-            "environment": {"WORKBOARD_TASK_PROBE": probe}, "prompt": str(run / "prompt.txt"),
+            "command": [sys.executable, "-c", "import os; expected = " + repr(environment)
+                        + "; assert all(os.environ[key] == value for key, value in expected.items()); "
+                        + "print('environment assertion passed')"],
+            "environment": environment, "prompt": str(run / "prompt.txt"),
             "timeout_seconds": 10, "worktree": str(self.root), "base": "fixture"
         })
         subprocess.run([sys.executable, str(REPO / "scripts/worker_process.py"), str(run)], check=True, timeout=15)

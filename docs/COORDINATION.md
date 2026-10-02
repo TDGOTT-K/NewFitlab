@@ -26,6 +26,9 @@ https://developers.openai.com/codex/noninteractive/ ，以及本机 `codex exec 
 复用已配置模型和认证，不新增 API key、不覆盖用户模型、不声称命令能强制设定 250k 上下文。
 本次执行显式开启 workspace-write 的网络访问以还原锁定依赖，
 NUGET_PACKAGES 指向各工作树内的 .tools/nuget-packages，不修改用户全局缓存或版本要求。
+主控用固定 SDK 和原生 NuGet 预热锁定包；launch 首次复制种子到任务缓存，恢复时不覆盖。
+NUGET_HTTP_CACHE_PATH 使用共享 Git 目录下 workboard-dependency-http 的原生索引/审计缓存，
+主控核对实际预热及新鲜时间，缓存/签名/审计获取失败仍是验收失败。
 连接层写持久请求、提示词指纹、事件日志和退出回执；共享写授权仅指当前仓库 Git 目录。
 真实模型/工作树读取已验证；消息写权限在 T101 首次运行失败，完整状态见 LEDGER 的 pilot 字段。
 
