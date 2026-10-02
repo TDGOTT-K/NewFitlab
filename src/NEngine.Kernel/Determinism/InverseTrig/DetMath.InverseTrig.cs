@@ -127,14 +127,16 @@ public static partial class DetMath
         if (ix < 0x3fe00000)
         {
             if (ix <= 0x3c600000) return InverseHalfPi + InverseHalfPiLo;
-            var correction = AcosCorrection(x * x);
+            AcosPolynomial(x * x, out var p, out var q);
+            var correction = p / q;
             return InverseHalfPi - (x - (InverseHalfPiLo - x * correction));
         }
         if (hx < 0)
         {
             var z = (1.0 + x) * 0.5;
-            var correction = AcosCorrection(z);
+            AcosPolynomial(z, out var p, out var q);
             var s = Sqrt(z);
+            var correction = p / q;
             var w = correction * s - InverseHalfPiLo;
             return InversePi - 2.0 * (s + w);
         }
@@ -144,17 +146,17 @@ public static partial class DetMath
             var s = Sqrt(z);
             var truncated = WithLow(s, 0);
             var residual = (z - truncated * truncated) / (s + truncated);
-            var correction = AcosCorrection(z);
+            AcosPolynomial(z, out var p, out var q);
+            var correction = p / q;
             var w = correction * s + residual;
             return 2.0 * (truncated + w);
         }
     }
 
-    private static double AcosCorrection(double z)
+    private static void AcosPolynomial(double z, out double p, out double q)
     {
-        var p = z * (AcosP0 + z * (AcosP1 + z * (AcosP2 + z * (AcosP3 + z * (AcosP4 + z * AcosP5)))));
-        var q = 1.0 + z * (AcosQ1 + z * (AcosQ2 + z * (AcosQ3 + z * AcosQ4)));
-        return p / q;
+        p = z * (AcosP0 + z * (AcosP1 + z * (AcosP2 + z * (AcosP3 + z * (AcosP4 + z * AcosP5)))));
+        q = 1.0 + z * (AcosQ1 + z * (AcosQ2 + z * (AcosQ3 + z * AcosQ4)));
     }
 
     /// <summary>fdlibm atan helper, retained internally for independent reduction-boundary tests.</summary>
