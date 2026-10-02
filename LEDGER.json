@@ -68,7 +68,7 @@
   "independent_model_review_performed": true,
   "independent_model_review_scope": ["T101_catalog_semantics", "three_worker_oracle_source_provenance",
     "T104_argument_reduction_semantics", "T109_inverse_trig_semantics", "T107_static_contract_semantics",
-    "T102_receiver_admission_metadata"],
+    "T102_receiver_admission_metadata", "T108_trig_semantics"],
   "product_acceptance": "27 个产品/质量能力单元均未在新引擎验收；准备成果不折算产品百分比。",
   "not_verified": [
     "全部 EVE 静态/战斗机制和脚本/MCP 产品流程",
@@ -86,9 +86,10 @@
     "event_recording": "有界输出缓冲、规范滚动事件摘要、序号/cause；读取不改模拟哈希",
     "session_replay": "原子未来输入、revision、录制前缀、检查点分叉及同定义重放；非外部文件契约",
     "boundary_source": "30 个冻结源码锚点及校验；T102 剩六类真实同刻冲突与嵌套语义",
-    "argument_reduction": "T104 全范围 binary64 内部 pi/2 约减已独立审查和主线验收；Sin/Cos 与 EVE 消费未验收",
+    "argument_reduction": "T104 全范围 binary64 内部 pi/2 约减已独立审查和主线验收；EVE 消费与跨平台未验收",
     "inverse_trig": "T109 内部 Atan2/Acos/Atan 的 fdlibm 来源与语义已独立审查；主线及后续 EVE 消费以 current 证据为准",
-    "static_migration": "T107 冻结入口与11需求/9职责/8planned场景已独立审查并集成；真实静态产品、兼容政策未验收"
+    "static_migration": "T107 冻结入口与11需求/9职责/8planned场景已独立审查并集成；真实静态产品、兼容政策未验收",
+    "trig": "T108 内部 Sin/Cos 的 fdlibm 来源与语义已独立审查并集成；主线以 current 证据为准，EVE/跨平台未验收"
   },
   "coordination": {
     "entry": "docs/COORDINATOR.md",
