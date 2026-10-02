@@ -32,7 +32,13 @@ class TransportTests(BoardCase):
             shared = str(self.board.path.parent.resolve())
             self.assertEqual(shared, request["shared_write_dir"])
             self.assertNotEqual(worktree, Path(shared))
+            git_dir = (self.root / ".git" / "worktrees" / "T1-1").resolve()
+            self.assertEqual(git_dir, Path(request["git_dir"]))
+            self.assertTrue(git_dir.is_dir())
+            self.assertTrue((worktree / ".git").is_file())
+            self.assertNotEqual(worktree / ".git", git_dir)
             self.assertEqual(["codex", "exec", "-C", str(worktree), "-s", "workspace-write", "--add-dir", shared,
+                              "--add-dir", str(git_dir),
                               "-c", "sandbox_workspace_write.network_access=true",
                               "--json",
                               "-o", str(run / "last-message.txt"), "-"], request["command"])
@@ -146,6 +152,10 @@ class TransportTests(BoardCase):
             self.assertGreater(resumed["claim"]["epoch"], epoch)
             self.assertEqual(first["worktree"], resumed["worktree"])
             self.assertEqual(first["base"], resumed["base"])
+            self.assertEqual(first["git_dir"], resumed["git_dir"])
+            authorized = [resumed["command"][index + 1] for index, argument in enumerate(resumed["command"])
+                          if argument == "--add-dir"]
+            self.assertEqual([first["shared_write_dir"], first["git_dir"]], authorized)
             self.assertEqual(1, resumed["resumed_from"])
             self.assertNotEqual(first["prompt"], resumed["prompt"])
             self.assertEqual(first, read_json(old_run / "request.json"))
@@ -157,6 +167,10 @@ class TransportTests(BoardCase):
             self.board.recover("T1", "coordinator", "second fixture wrapper was never started")
             again = launch(self.root, self.plan, self.tasks, self.board, "T1", resume=True)
             self.assertEqual(first["worktree"], again["worktree"])
+            self.assertEqual(first["git_dir"], again["git_dir"])
+            again_authorized = [again["command"][index + 1] for index, argument in enumerate(again["command"])
+                                if argument == "--add-dir"]
+            self.assertEqual(authorized, again_authorized)
             self.assertEqual(1, again["checkout_epoch"])
             self.assertEqual(resumed["claim"]["epoch"], again["resumed_from"])
             self.assertEqual(resumed, read_json(resumed_run / "request.json"))

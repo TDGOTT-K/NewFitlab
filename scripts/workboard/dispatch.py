@@ -85,6 +85,7 @@ def launch(root, plan, tasks, board, task_id, executable="codex", resume=False):
     # Failure after claim remains visible and fenced; coordinator recovers it after inspecting the checkout.
     if previous is None:
         git(root, "worktree", "add", "-b", branch, str(worktree), base)
+    git_dir = str(Path(git(worktree, "rev-parse", "--absolute-git-dir")).resolve())
     dependency_seed = seed_dependencies(root, worktree)
     prompt = ("你是本任务的执行者。读取 AGENTS.md 和 " + task["card"] + " 及卡内限定材料。\n"
               "当前任务已由主控认领，不要再次认领或修改任务台账。只修改允许路径。\n"
@@ -104,13 +105,14 @@ def launch(root, plan, tasks, board, task_id, executable="codex", resume=False):
     prompt_path.write_text(prompt, encoding="utf-8")
     shared_write_dir = str(board.path.parent.resolve())
     command = [executable, "exec", "-C", str(worktree), "-s", "workspace-write", "--add-dir", shared_write_dir,
+               "--add-dir", git_dir,
                "-c", "sandbox_workspace_write.network_access=true",
                "--json",
                "-o", str(run_dir / "last-message.txt"), "-"]
     request = {"task": task_id, "claim": token, "base": base, "branch": branch,
                "task_spec": task, "suite_specs": {s: plan["suites"][s] for s in task["suites"]},
                "worktree": str(worktree), "command": command, "prompt": str(prompt_path),
-               "shared_write_dir": shared_write_dir, "dependency_seed": dependency_seed,
+               "shared_write_dir": shared_write_dir, "git_dir": git_dir, "dependency_seed": dependency_seed,
                "environment": {"NUGET_PACKAGES": str(worktree / ".tools" / "nuget-packages"),
                                "NUGET_HTTP_CACHE_PATH": str(Path(shared_write_dir) / "workboard-dependency-http")},
                "checkout_epoch": previous.get("checkout_epoch", previous["claim"]["epoch"])

@@ -11,7 +11,7 @@
         "tests/tooling/"
       ],
       "open": [
-        "T101 真实模型与工作树读取已确认；首次共享消息库只读，按局部请求修复目录授权后重验"
+        "T101 真实模型、工作树、消息往返和固定构建/测试已确认；Git 拒写在工具调用后重施，按局部请求恢复验证"
       ]
     },
     {
@@ -94,9 +94,10 @@
     "pilot_task": "T101",
     "pilot_epoch": 3,
     "pilot_run": ".git/workboard-runs/T101-3",
-    "pilot_confirmed": ["model_response", "linked_worktree_read", "frozen_oracle_build"],
-    "pilot_pending": ["worker_board_roundtrip", "locked_dependency_restore", "worker_commit", "exit_receipt",
+    "pilot_confirmed": ["model_response", "linked_worktree_read", "frozen_oracle_build", "worker_board_roundtrip",
+      "locked_dependency_restore", "release_build", "dotnet_assertions"],
+    "pilot_pending": ["worker_commit", "exit_receipt",
       "main_integration_acceptance"],
-    "pilot_blocker": "epoch 1 的共享写权限与 NuGet 网络失败已保留；epoch 3 恢复原工作树实测局部修复"
+    "pilot_blocker": "epoch 3 固定验收通过但真实 Git 拒写重施；先保留退出回执，再显式授权实际 git-dir 恢复"
   }
 }
