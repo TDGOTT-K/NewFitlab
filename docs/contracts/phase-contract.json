@@ -246,10 +246,90 @@
       "anchor": "if(ResolveObservatories())ReconcileEffectsAndLocks();"
     }
   ],
+  "nested_contracts": [
+    {
+      "id": "renewal-private-expiry-view",
+      "source": "oracle/raw/src/src/NEngine.Core/Simulation.cs",
+      "line": 194,
+      "anchor": "pendingRenewalEffects=World.Effects.Where(e=>e.Status==\"active\"&&e.ExpiresAtUs==World.TimeUs",
+      "meaning": "本夹具同刻到期的旧成本效果仍参与续费取样，随后旧效果结束。",
+      "fixture_ids": ["paid-effect-renewal"],
+      "hit_assertion": "Paid_expiry_is_protected_for_cost_sampling_then_published_as_ended",
+      "observed": "0s支付20；1s旧效果到期而续费支付10；旧效果最后为EXPIRED。",
+      "evidence_kind": "source_condition_with_fixture_outcome",
+      "limits": "证明该输入的成本取样结果，不是内部调用插桩轨迹；不覆盖其他结束条件。"
+    },
+    {
+      "id": "reconcile-ended-event-publication",
+      "source": "oracle/raw/src/src/NEngine.Core/Simulation.cs",
+      "line": 755,
+      "anchor": "foreach (var effect in World.Effects.Where(e => e.Status == \"ended\" && e.EndEventSequence is null))",
+      "meaning": "旧效果状态结束与结束事件发布不能合并为直觉上的旧结束、新开始序列。",
+      "fixture_ids": ["paid-effect-renewal"],
+      "hit_assertion": "Paid_expiry_is_protected_for_cost_sampling_then_published_as_ended",
+      "observed": "1s新EffectStarted序号10/12，旧EffectEnded序号13/14。",
+      "evidence_kind": "source_condition_with_fixture_outcome",
+      "limits": "只绑定可见事件顺序，不以源码行序推断私有状态赋值时刻。"
+    },
+    {
+      "id": "renewal-resource-failure-priority",
+      "source": "oracle/raw/src/src/NEngine.Core/Simulation.cs",
+      "line": 534,
+      "anchor": "string? failure = a.FighterJump is not null&&!FighterJump.DirectionValid(a.FighterJumpDirection)?\"FIGHTER_JUMP_DIRECTION\":!NativeAncillaryRepair.Is(a)&&!AmmunitionSystem.HasEnough(a) ? \"NO_AMMO\" : ship.Capacitor < stats.CapacitorCost ? \"INSUFFICIENT_CAPACITOR\"",
+      "meaning": "普通selfEffect续费同时弹药、电容不足时先报告NO_AMMO。",
+      "fixture_ids": ["paid-effect-renewal-no-ammo"],
+      "hit_assertion": "No_ammo_precedes_insufficient_capacitor_in_the_same_renewal",
+      "observed": "ammo0/cap0，1s ActivationFailed类别NO_AMMO且能力停用。",
+      "evidence_kind": "source_condition_with_fixture_outcome",
+      "limits": "未涵盖FighterJump、ancillary repair及后续资格条件。"
+    },
+    {
+      "id": "decisions-capture-before-apply",
+      "source": "oracle/raw/src/src/NEngine.Core/Simulation.cs",
+      "line": 229,
+      "anchor": "decisions.Add((team,decision));",
+      "meaning": "两队观察和决策采集完成后，才按队名ordinal应用命令。",
+      "fixture_ids": ["two-team-decisions"],
+      "hit_assertion": "Both_teams_observe_before_either_team_action_is_applied",
+      "observed": "A-red/Z-blue各自观察的目标速度仍0，应用来源zeta-red/alpha-blue。",
+      "evidence_kind": "source_condition_with_fixture_outcome",
+      "limits": "固定SetVelocity动作场景；不泛化为控制权或全部命令事务。"
+    },
+    {
+      "id": "missile-aoe-before-expiry-and-impact",
+      "source": "oracle/raw/src/src/NEngine.Core/Simulation.cs",
+      "line": 359,
+      "anchor": "missile.Status = \"destroyed\"; missile.ReadyToImpact = false;",
+      "meaning": "同刻已到达弹体先受到AOE损伤；被摧毁后清除命中标志，不再命中。",
+      "fixture_ids": ["aoe-missile-arrival"],
+      "hit_assertion": "Aoe_destroys_a_ready_missile_before_same_time_impact",
+      "observed": "物理推进后ReadyToImpact=true；Boundary后destroyed/false且无MissileImpacted。",
+      "evidence_kind": "source_condition_with_fixture_outcome",
+      "limits": "只命中AOE摧毁分支，未验证寿命到期或defender优先级。"
+    }
+  ],
   "remaining": [
-    "嵌套 ActivateDueAbilities/Reconcile 内部按来源结算顺序",
-    "六类真实同刻冲突夹具逐字段差分",
+    "未命中的嵌套 ActivateDueAbilities/Reconcile 条件与完整内部结算顺序",
+    "renewal-warp-entry参考记录及真实支付/离场命中，当前WarpDisruption准入阻断",
+    "paid-effect-renewal: oracle/独立新EVE adapter逐位差分",
+    "renewal-warp-entry: oracle/独立新EVE adapter逐位差分",
+    "two-team-decisions: oracle/独立新EVE adapter逐位差分",
+    "aoe-missile-arrival: oracle/独立新EVE adapter逐位差分",
+    "bomb-fuse-aoe: oracle/独立新EVE adapter逐位差分",
+    "mutual-lethal-tail: oracle/独立新EVE adapter逐位差分",
+    "领域排序绑定、defender拦截与维修尾分支",
     "具体模块数据/动作资格和控制权政策",
     "物理 Advance 与首次/重复 RunUntil 端点语义"
-  ]
+  ],
+  "fixture_evidence": {
+    "manifest": "tests/fixtures/boundary/manifest.json",
+    "comparison_kind": "reference_record_regression",
+    "status": "partial_reference_record_regression_warp_blocked",
+    "required_categories": 6,
+    "completed_reference_categories": 5,
+    "completed_reference_fixtures": 6,
+    "compared_boundaries": 13,
+    "new_eve_equivalence": false,
+    "acceptance_complete": false
+  }
 }

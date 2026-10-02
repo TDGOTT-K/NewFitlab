@@ -1,0 +1,203 @@
+{
+  "schema": 1,
+  "sourceCommit": "d45e7547f6daba2a9d94707ac30d85b2e60b59c8",
+  "comparisonKind": "reference_record_regression",
+  "captureOracleDllSha256": "614d880a703623799bd551dfacc142a4be9504d21e1005641c087b6721d6d8bf",
+  "captureSdk": "10.0.401",
+  "detMathPatched": false,
+  "seed": 102,
+  "projectionSchema": "t102-frozen-boundary-v1",
+  "numericEncoding": "double_raw_64_bits; nested_json_doubles_as_hex_bits",
+  "newEveEquivalence": false,
+  "runtimeRegistrationEnabled": false,
+  "status": "partial_reference_record_regression_warp_blocked",
+  "requiredCategoryCount": 6,
+  "completedReferenceCategoryCount": 5,
+  "completedReferenceFixtureCount": 6,
+  "comparedBoundaries": 13,
+  "acceptanceComplete": false,
+  "sourceFiles": [
+    {
+      "path": "oracle/raw/src/src/NEngine.Core/Simulation.cs",
+      "sha256": "6f4f6ca2f36c0033c813caa6091ff5883af257a78d2288b9e4458e78ae6cb930"
+    },
+    {
+      "path": "oracle/raw/src/src/NEngine.Core/Effects.cs",
+      "sha256": "103db406c2cd64214c75dd23c7b060dbb22aaa99e068311a360a03d741826fbc"
+    },
+    {
+      "path": "oracle/raw/src/src/NEngine.Core/Model.cs",
+      "sha256": "5da4bddd7f55adcb381f50caf1b693513fece36267414fac975597c529b2b007"
+    },
+    {
+      "path": "oracle/raw/src/src/NEngine.Core/Bombs.cs",
+      "sha256": "5f9c85cbd4e9390d2641d0acf872311356d343945e439d2b7dccce558fe35b3c"
+    },
+    {
+      "path": "oracle/raw/src/src/NEngine.Core/Simulation.WarpEntry.cs",
+      "sha256": "ce6a191529293a7277c715ab2487e76b31c2c48e66ad65e10d933a8f82cef154"
+    },
+    {
+      "path": "oracle/raw/src/src/NEngine.Core/WarpEntry.cs",
+      "sha256": "eda9db724f7058866e7a3171f6eae304cea7c8e349861e649f328ffb80e0d8e9"
+    },
+    {
+      "path": "oracle/raw/src/src/NEngine.Core/NativeMotionGraph.cs",
+      "sha256": "496efb701f3a8fa7bbb3603153c21a094038b9b1b9aa2559d59b9be61a26228d"
+    },
+    {
+      "path": "oracle/raw/src/src/NEngine.Core/Dogma/DogmaGraph.cs",
+      "sha256": "4e46675756f66e809feb691443eacdb69d9492d9fa32fc6154fa0c142bed07c9"
+    },
+    {
+      "path": "oracle/raw/src/src/NEngine.Core/VortonReceiver.cs",
+      "sha256": "b1dcb28accf9dcd2bbe62bf6c0c9196d188efa0a6cc04b79e2087f80f654d726"
+    },
+    {
+      "path": "oracle/raw/src/src/NEngine.Core/FighterMissileReceiver.cs",
+      "sha256": "525af8ce41acb0329f694303593290d97260e57871e3884e08cd872919d00c41"
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "paid-effect-renewal",
+      "category": "效果恰好到期并续费",
+      "status": "reference_record_and_hit_assertions_passed",
+      "rootFields": ["World.TimeUs", "Effects.ExpiresAtUs", "Abilities.ReadyAtUs", "Ship.Capacitor"],
+      "requiredProjection": ["effects", "abilities", "ships", "events"],
+      "contractAnchors": ["renewal-private-expiry-view", "reconcile-ended-event-publication"],
+      "input": "tests/fixtures/boundary/paid-effect-renewal.input.json",
+      "expected": "tests/fixtures/boundary/paid-effect-renewal.oracle.json",
+      "inputSha256": "b0fbbb443f90fdcdee073437f6aeab9ce5c03d8bc8eeda5ded5868e586d320f5",
+      "expectedSha256": "8b74716338d0d551c859b1ea085179ed8fc99aad99a67282a2a6ebcb1e2152ae",
+      "boundariesUs": [0, 1000000, 2000000],
+      "comparedBoundaries": 3,
+      "hitAssertion": "Paid_expiry_is_protected_for_cost_sampling_then_published_as_ended",
+      "observed": "cap30 -> 首次支付20/cap10 -> 1s保护旧成本效果支付10/cap0；新开始10/12先于旧结束13/14；2s失败INSUFFICIENT_CAPACITOR"
+    },
+    {
+      "id": "paid-effect-renewal-no-ammo",
+      "variantOf": "paid-effect-renewal",
+      "category": "效果恰好到期并续费",
+      "status": "reference_record_and_hit_assertions_passed",
+      "rootFields": ["Abilities.Ammo", "Ship.Capacitor", "Abilities.Active", "Effects.ExpiresAtUs"],
+      "requiredProjection": ["effects", "abilities", "ships", "events"],
+      "contractAnchors": ["renewal-resource-failure-priority"],
+      "input": "tests/fixtures/boundary/paid-effect-renewal-no-ammo.input.json",
+      "expected": "tests/fixtures/boundary/paid-effect-renewal-no-ammo.oracle.json",
+      "inputSha256": "949dd0c4e5a2489245d6df11c9cc1135c29996987e829a19686ebac03f75995a",
+      "expectedSha256": "ce402ca122c8c13c7ebd33721a25a0de0e9c201e2903bab48e292b3a7a0b61e8",
+      "boundariesUs": [0, 1000000],
+      "comparedBoundaries": 2,
+      "hitAssertion": "No_ammo_precedes_insufficient_capacitor_in_the_same_renewal",
+      "observed": "首次cap20/ammo1全部消耗，1s两个不足条件同时成立，失败类别NO_AMMO且能力停用"
+    },
+    {
+      "id": "renewal-warp-entry",
+      "category": "续费改变速度并触发跃迁资格",
+      "status": "blocked_by_warp_disruption_status_before_first_boundary",
+      "rootFields": ["Effects.Channel", "Capabilities.MaxSpeed", "Ship.Velocity", "World.WarpRequests"],
+      "requiredProjection": ["effects", "ships", "warpRequests", "spatialTrips", "events"],
+      "contractAnchors": ["effect-renewals", "warp-entry"],
+      "input": "tests/fixtures/boundary/renewal-warp-entry.input.json",
+      "inputSha256": "7beb6feeadeecbe303618c9eadc9659809b1f2f5841ddf6b998504bcf426ab4b",
+      "expected": null,
+      "expectedSha256": null,
+      "boundariesUs": [0, 1000000],
+      "comparedBoundaries": 0,
+      "hitAssertion": "Renewal_speed_change_reaches_real_warp_payment_and_departure",
+      "inputScope": "controlled-fixture-no-SDE",
+      "blocker": "WarpDisruption.Status:35 / Bounded integral signed status required",
+      "request": "docs/requests/T102/warp-root-repro.md",
+      "observed": "主控99/101及109限定6186/2189名称/单位处置后，仍在Boundary:200准入失败；支付与离场未命中"
+    },
+    {
+      "id": "two-team-decisions",
+      "category": "决策两队同刻动作",
+      "status": "reference_record_and_hit_assertions_passed",
+      "rootFields": ["World.NextDecisionUs", "Ship.Team", "World.Revision", "Decision.Intents"],
+      "requiredProjection": ["observations", "decisions", "commands", "ships", "events"],
+      "contractAnchors": ["decisions-capture-before-apply"],
+      "input": "tests/fixtures/boundary/two-team-decisions.input.json",
+      "expected": "tests/fixtures/boundary/two-team-decisions.oracle.json",
+      "inputSha256": "4fcaee7f407b8d2c15fb9cdb7294aea9ee7a837116f712053d7a9d3d40913475",
+      "expectedSha256": "50ee73b309d4ae391b641d7c746ef34e25416ed620c0ff5bfe9574a376a10ba5",
+      "boundariesUs": [0, 1000000],
+      "comparedBoundaries": 2,
+      "hitAssertion": "Both_teams_observe_before_either_team_action_is_applied",
+      "observed": "观察次序A-red/Z-blue，双方目标velocityX仍为0；命令zeta-red/alpha-blue，动作后速度20/10"
+    },
+    {
+      "id": "aoe-missile-arrival",
+      "category": "AOE/拦截与导弹同刻到达",
+      "status": "reference_record_and_hit_assertions_passed",
+      "rootFields": ["Missile.ReadyToImpact", "Missile.Hitpoints", "Missile.Position", "Pulse.Radius"],
+      "requiredProjection": ["missiles", "ships", "events"],
+      "contractAnchors": ["missile-aoe-before-expiry-and-impact"],
+      "input": "tests/fixtures/boundary/aoe-missile-arrival.input.json",
+      "expected": "tests/fixtures/boundary/aoe-missile-arrival.oracle.json",
+      "inputSha256": "d502a6b756b01d9233f2b35f1909afbef17808f2c86508505f696aeb6ae14b04",
+      "expectedSha256": "b4b9e1bedfe0635f2d6fcfbf053d43d7000072554cebeba9ac7b9ba4b6f7b30e",
+      "boundariesUs": [0, 1000000],
+      "comparedBoundaries": 2,
+      "hitAssertion": "Aoe_destroys_a_ready_missile_before_same_time_impact",
+      "observed": "1s物理推进后ReadyToImpact=true；同刻AOE将HP归零/status destroyed并清除标志，无MissileImpacted，目标HP1000",
+      "limits": ["真实命中AOE摧毁路径，未覆盖defender拦截机制或同刻寿命到期优先级"]
+    },
+    {
+      "id": "bomb-fuse-aoe",
+      "category": "炸弹引信与AOE同刻",
+      "status": "reference_record_and_hit_assertions_passed",
+      "rootFields": ["Bomb.DetonateAtUs", "Bomb.Status", "Bomb.Hitpoints", "Pulse.Radius"],
+      "requiredProjection": ["bombs", "ships", "events"],
+      "contractAnchors": ["initial-interception", "bomb-fuses", "bomb-blasts"],
+      "input": "tests/fixtures/boundary/bomb-fuse-aoe.input.json",
+      "expected": "tests/fixtures/boundary/bomb-fuse-aoe.oracle.json",
+      "inputSha256": "e65f4a2d04535a6fdd0615f272d66bb904749afc3c1ef3004e3009325b259ab5",
+      "expectedSha256": "c82eaef052e458b91b7b15e56bdf7981f2ca0561ef7beb19675ecb73e659907c",
+      "boundariesUs": [0, 1000000],
+      "comparedBoundaries": 2,
+      "hitAssertion": "Aoe_removes_fragile_fuse_candidate_while_a_survivor_detonates",
+      "observed": "两弹同刻1s引信，pulse1000先毁HP10的fragile；HP2000的survivor存活引爆，目标HP950且BombDestroyed先于BombDetonated"
+    },
+    {
+      "id": "mutual-lethal-tail",
+      "category": "双方致死伤害与边界尾处理",
+      "status": "reference_record_and_hit_assertions_passed",
+      "rootFields": ["Ship.Hitpoints", "Abilities.Damage", "Abilities.Reload", "Ship.Locks"],
+      "requiredProjection": ["ships", "abilities", "locks", "effects", "repairs", "events"],
+      "contractAnchors": ["damage-batch", "deaths", "post-damage-reload", "post-damage-settle"],
+      "input": "tests/fixtures/boundary/mutual-lethal-tail.input.json",
+      "expected": "tests/fixtures/boundary/mutual-lethal-tail.oracle.json",
+      "inputSha256": "579aabcf3f94046e995a93dbe839d6d7bacba4f405f6fff0e7c430592b553109",
+      "expectedSha256": "3015127774ac6cd25db469495bc861527d7213b18bb5c90f4cb0e70443d0111c",
+      "boundariesUs": [0, 1000000],
+      "comparedBoundaries": 2,
+      "hitAssertion": "Both_lethal_shots_precede_death_and_reload_effect_lock_tail",
+      "observed": "输入zeta/alpha，取样alpha/zeta后死亡zeta/alpha；双方HP0/cap9，死亡后各两次ReloadCancelled/EffectEnded/LockLost",
+      "limits": ["repairs集合为空；未命中维修尾处理，不能声称维修覆盖或所有尾分支完成"]
+    }
+  ],
+  "blockers": [
+    { "boardSeq": 113, "decisionSeq": 109, "request": "docs/requests/T102/warp-root-repro.md" }
+  ],
+  "retainedReproductions": [
+    {
+      "input": "tests/fixtures/boundary/renewal-warp-entry.fighter-receiver-failure.input.json",
+      "inputSha256": "7cd34a59e8471c38938b23a625bb5b0802367c1f6ebf1852e059923fe2013529",
+      "failure": "FighterMissileReceiver.Evaluate:17 / Pinned receiver attribute name and unit required",
+      "referenceRecord": null
+    }
+  ],
+  "remaining": [
+    "renewal-warp-entry真实参考记录、同刻资格/支付/离场命中",
+    "paid-effect-renewal: oracle/独立新EVE adapter逐位差分",
+    "renewal-warp-entry: oracle/独立新EVE adapter逐位差分",
+    "two-team-decisions: oracle/独立新EVE adapter逐位差分",
+    "aoe-missile-arrival: oracle/独立新EVE adapter逐位差分",
+    "bomb-fuse-aoe: oracle/独立新EVE adapter逐位差分",
+    "mutual-lethal-tail: oracle/独立新EVE adapter逐位差分",
+    "未实际命中的嵌套条件、defender拦截、维修尾分支和重复端点完整语义"
+  ],
+  "claim": "五类加一个续费失败变体已执行13个固定边界参考记录回归；第六类被准入阻断，完整固定套件仍失败，不是新EVE领域等价验收。"
+}

@@ -1,0 +1,57 @@
+{
+  "id": "mutual-lethal-tail",
+  "boundariesUs": [0, 1000000],
+  "world": {
+    "seed": 102,
+    "ships": [
+      {
+        "id": "zeta", "team": "red",
+        "position": { "x": 0, "y": 0, "z": 0 },
+        "velocity": { "x": 0, "y": 0, "z": 0 },
+        "hitpoints": 10, "capacitor": 10, "maxSpeed": 0,
+        "locks": { "alpha": 0 }, "lockProgress": { "alpha": 1 }, "completedLocks": ["alpha"],
+        "ammoCargo": { "rounds": 10 },
+        "abilities": [
+          { "id": "gun", "mechanism": "direct", "damage": 20, "cycleUs": 5000000,
+            "range": 1000, "capacitorCost": 1, "ammo": 1, "active": true,
+            "readyAtUs": 1000000, "targetId": "alpha" },
+          { "id": "reserve", "mechanism": "direct", "cycleUs": 3000000, "range": 1000,
+            "reloadSettings": { "capacity": 10, "durationUs": 3000000,
+              "automatic": false, "cargoKey": "rounds" } },
+          { "id": "buff", "mechanism": "selfEffect", "cycleUs": 5000000,
+            "ammo": 1, "active": true,
+            "effects": [{ "ruleId": "speed", "channel": "MaxSpeed", "durationUs": 5000000,
+              "chance": 1, "percent": 10, "stackingGroup": null, "maintainRange": false }] }
+        ]
+      },
+      {
+        "id": "alpha", "team": "blue",
+        "position": { "x": 100, "y": 0, "z": 0 },
+        "velocity": { "x": 0, "y": 0, "z": 0 },
+        "hitpoints": 10, "capacitor": 10, "maxSpeed": 0,
+        "locks": { "zeta": 0 }, "lockProgress": { "zeta": 1 }, "completedLocks": ["zeta"],
+        "ammoCargo": { "rounds": 10 },
+        "abilities": [
+          { "id": "gun", "mechanism": "direct", "damage": 20, "cycleUs": 5000000,
+            "range": 1000, "capacitorCost": 1, "ammo": 1, "active": true,
+            "readyAtUs": 1000000, "targetId": "zeta" },
+          { "id": "reserve", "mechanism": "direct", "cycleUs": 3000000, "range": 1000,
+            "reloadSettings": { "capacity": 10, "durationUs": 3000000,
+              "automatic": false, "cargoKey": "rounds" } },
+          { "id": "buff", "mechanism": "selfEffect", "cycleUs": 5000000,
+            "ammo": 1, "active": true,
+            "effects": [{ "ruleId": "speed", "channel": "MaxSpeed", "durationUs": 5000000,
+              "chance": 1, "percent": 10, "stackingGroup": null, "maintainRange": false }] }
+        ]
+      }
+    ]
+  },
+  "controllers": {
+    "red": [{ "timeUs": 0, "intents": [
+      { "kind": "ReloadAbility", "entityId": "zeta", "abilityId": "reserve", "commandId": "z-reload" }
+    ] }],
+    "blue": [{ "timeUs": 0, "intents": [
+      { "kind": "ReloadAbility", "entityId": "alpha", "abilityId": "reserve", "commandId": "a-reload" }
+    ] }]
+  }
+}
