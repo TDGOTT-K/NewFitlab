@@ -215,7 +215,8 @@
         ".worktrees/T102-1/tests/NEngine.Integration.Tests/Boundary/",
         ".worktrees/T102-1/tests/fixtures/boundary/manifest.json",
         ".worktrees/T102-1/docs/specs/boundary.md",
-        ".worktrees/T102-1/docs/requests/T102/warp-root-repro.md"
+        ".worktrees/T102-1/docs/requests/T102/warp-root-repro.md",
+        "docs/requests/T900/warp-fixture-correction.md"
       ],
       "oracle_read": [
         "oracle/raw/src/src/NEngine.Core/NativeMotionGraph.cs",
@@ -294,6 +295,16 @@
         "build",
         "dotnet",
         "handoff"
+      ],
+      "machine_read": [
+        "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-all-skills.snapshot.json",
+        "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-all-skills.request.json",
+        "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.snapshot.json",
+        "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.request.json",
+        "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-all-skills.snapshot.json",
+        "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-all-skills.request.json",
+        "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.snapshot.json",
+        "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json"
       ]
     },
     {
