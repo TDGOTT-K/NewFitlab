@@ -5,9 +5,9 @@ namespace NEngine.Kernel.Attributes;
 /// <summary>
 /// An immutable, compiled attribute program for one entity kind/fit (§5.4). Built once at admission by
 /// <see cref="AttributeProgramBuilder"/>, shared by every <see cref="AttributeState"/> instance, never copied.
-/// Slot and modifier arithmetic reproduces the old engine's DogmaEvaluator bit for bit.
+/// Arithmetic is checked against frozen Dogma fixtures; full product coverage is tracked separately.
 /// </summary>
-public sealed class AttributeProgram
+public sealed partial class AttributeProgram
 {
     internal AttributeProgram(
         SlotDefinition[] slots,

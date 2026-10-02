@@ -1,5 +1,6 @@
 using NEngine.Admission;
 using NEngine.Kernel.Runtime;
+using NEngine.Kernel.Attributes;
 
 namespace NEngine.Host;
 
@@ -27,6 +28,7 @@ public sealed class EngineSession
     public string StateHash() => simulation.StateHash();
     public ITableView<T> ReadTable<T>(ModuleId module, int table) where T : unmanaged =>
         simulation.ReadTable<T>(module, table);
+    public IAttributeView ReadAttributes(ModuleId module, int table) => simulation.ReadAttributes(module, table);
 
     public EngineSession Fork(WorldSnapshot snapshot)
     {

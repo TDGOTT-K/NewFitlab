@@ -11,6 +11,7 @@ public interface ITableView<T> where T : unmanaged
 
 internal interface ITableState
 {
+    void Settle() { }
     object Capture();
     void Restore(object state);
     void WriteState(StateWriter writer);

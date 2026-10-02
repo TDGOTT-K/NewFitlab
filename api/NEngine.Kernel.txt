@@ -56,6 +56,7 @@ type NEngine.Kernel.Attributes.AttributeProgramBuilder : System.Object [] Public
 type NEngine.Kernel.Attributes.AttributeState : System.Object [] Public, Sealed, BeforeFieldInit
   Method Boolean GetGuard(Int32) Public, HideBySig guard:None:required
   Property Boolean HasPendingChanges
+  Method Boolean IsDynamicAlive(NEngine.Kernel.Attributes.DynamicModifierHandle) Public, HideBySig handle:None:required
   Method Boolean get_HasPendingChanges() Public, HideBySig, SpecialName
   Method Double Get(Int32) Public, HideBySig slot:None:required
   Method Int32 FirstFault(System.ReadOnlySpan`1[System.Int32]) Public, HideBySig slots:None:required
@@ -65,12 +66,26 @@ type NEngine.Kernel.Attributes.AttributeState : System.Object [] Public, Sealed,
   Property NEngine.Kernel.Attributes.AttributeProgram Program
   Method NEngine.Kernel.Attributes.AttributeProgram get_Program() Public, HideBySig, SpecialName
   Method NEngine.Kernel.Attributes.DynamicModifierHandle AddDynamic(Int32, System.String, NEngine.Kernel.Attributes.ModifierOperation, Boolean, Int32, Double) Public, HideBySig slot:None:required;id:None:required;operation:None:required;penaltyEligible:None:required;penaltyGroup:None:required;value:None:required
+  Method Snapshot Capture() Public, HideBySig
   Constructor Void .ctor(NEngine.Kernel.Attributes.AttributeProgram) Public, HideBySig, SpecialName, RTSpecialName program:None:required
   Method Void RemoveDynamic(NEngine.Kernel.Attributes.DynamicModifierHandle) Public, HideBySig handle:None:required
+  Method Void Restore(Snapshot) Public, HideBySig snapshot:None:required
   Method Void SetBase(Int32, Double) Public, HideBySig slot:None:required;value:None:required
   Method Void SetDynamicValue(NEngine.Kernel.Attributes.DynamicModifierHandle, Double) Public, HideBySig handle:None:required;value:None:required
   Method Void SetGuard(Int32, Boolean) Public, HideBySig guard:None:required;on:None:required
   Method Void Settle() Public, HideBySig
+  Method Void WriteState(NEngine.Kernel.Runtime.StateWriter) Public, HideBySig writer:None:required
+type NEngine.Kernel.Attributes.AttributeState+Snapshot : System.Object [] NestedPublic, Sealed, BeforeFieldInit
+type NEngine.Kernel.Attributes.AttributeTableWriter : System.Object [] Public, Sealed, BeforeFieldInit
+  Method Boolean IsDynamicAlive(NEngine.Kernel.Runtime.EntityId, NEngine.Kernel.Attributes.DynamicModifierHandle) Public, HideBySig entity:None:required;handle:None:required
+  Method Double Get(NEngine.Kernel.Runtime.EntityId, Int32) Public, HideBySig entity:None:required;slot:None:required
+  Method NEngine.Kernel.Attributes.AttributeFault FaultOf(NEngine.Kernel.Runtime.EntityId, Int32) Public, HideBySig entity:None:required;slot:None:required
+  Method NEngine.Kernel.Attributes.DynamicModifierHandle AddDynamic(NEngine.Kernel.Runtime.EntityId, Int32, System.String, NEngine.Kernel.Attributes.ModifierOperation, Boolean, Int32, Double) Public, HideBySig entity:None:required;slot:None:required;id:None:required;operation:None:required;penaltyEligible:None:required;penaltyGroup:None:required;value:None:required
+  Method Void Attach(NEngine.Kernel.Runtime.EntityId, NEngine.Kernel.Attributes.AttributeProgram) Public, HideBySig entity:None:required;program:None:required
+  Method Void RemoveDynamic(NEngine.Kernel.Runtime.EntityId, NEngine.Kernel.Attributes.DynamicModifierHandle) Public, HideBySig entity:None:required;handle:None:required
+  Method Void SetBase(NEngine.Kernel.Runtime.EntityId, Int32, Double) Public, HideBySig entity:None:required;slot:None:required;value:None:required
+  Method Void SetDynamicValue(NEngine.Kernel.Runtime.EntityId, NEngine.Kernel.Attributes.DynamicModifierHandle, Double) Public, HideBySig entity:None:required;handle:None:required;value:None:required
+  Method Void SetGuard(NEngine.Kernel.Runtime.EntityId, Int32, Boolean) Public, HideBySig entity:None:required;guard:None:required;value:None:required
 type NEngine.Kernel.Attributes.CompiledModifier : System.ValueType [System.IEquatable`1[NEngine.Kernel.Attributes.CompiledModifier]] Public, SequentialLayout, Sealed, BeforeFieldInit
   Method Boolean Equals(NEngine.Kernel.Attributes.CompiledModifier) Public, Final, Virtual, HideBySig, VtableLayoutMask other:None:required
   Method Boolean Equals(System.Object) Public, Virtual, HideBySig obj:None:required
@@ -115,9 +130,12 @@ type NEngine.Kernel.Attributes.DynamicModifierHandle : System.ValueType [System.
   Method Int32 GetHashCode() Public, Virtual, HideBySig
   Property Int32 Index
   Method Int32 get_Index() Public, HideBySig, SpecialName
+  Property Int64 Generation
+  Method Int64 get_Generation() Public, HideBySig, SpecialName
   Method System.String ToString() Public, Virtual, HideBySig
-  Constructor Void .ctor(Int32) Public, HideBySig, SpecialName, RTSpecialName Index:None:required
-  Method Void Deconstruct(Int32 ByRef) Public, HideBySig Index:Out:required
+  Constructor Void .ctor(Int32, Int64) Public, HideBySig, SpecialName, RTSpecialName Index:None:required;Generation:None:required
+  Method Void Deconstruct(Int32 ByRef, Int64 ByRef) Public, HideBySig Index:Out:required;Generation:Out:required
+  Method Void set_Generation(Int64) Public, HideBySig, SpecialName value:None:required
   Method Void set_Index(Int32) Public, HideBySig, SpecialName value:None:required
 type NEngine.Kernel.Attributes.FormulaNode : System.ValueType [System.IEquatable`1[NEngine.Kernel.Attributes.FormulaNode]] Public, SequentialLayout, Sealed, BeforeFieldInit
   Method Boolean Equals(NEngine.Kernel.Attributes.FormulaNode) Public, Final, Virtual, HideBySig, VtableLayoutMask other:None:required
@@ -149,6 +167,10 @@ type NEngine.Kernel.Attributes.FormulaOp : System.Enum [System.IComparable,Syste
   Field NEngine.Kernel.Attributes.FormulaOp Minimum Public, Static, Literal, HasDefault = 5
   Field NEngine.Kernel.Attributes.FormulaOp Multiply Public, Static, Literal, HasDefault = 3
   Field NEngine.Kernel.Attributes.FormulaOp Slot Public, Static, Literal, HasDefault = 1
+type NEngine.Kernel.Attributes.IAttributeView :  [] Public, ClassSemanticsMask, Abstract, BeforeFieldInit
+  Method Boolean GetGuard(NEngine.Kernel.Runtime.EntityId, Int32) Public, Virtual, HideBySig, VtableLayoutMask, Abstract entity:None:required;guard:None:required
+  Method Double Get(NEngine.Kernel.Runtime.EntityId, Int32) Public, Virtual, HideBySig, VtableLayoutMask, Abstract entity:None:required;slot:None:required
+  Method NEngine.Kernel.Attributes.AttributeFault FaultOf(NEngine.Kernel.Runtime.EntityId, Int32) Public, Virtual, HideBySig, VtableLayoutMask, Abstract entity:None:required;slot:None:required
 type NEngine.Kernel.Attributes.ModifierOperation : System.Enum [System.IComparable,System.IConvertible,System.IFormattable,System.ISpanFormattable] Public, Sealed
   Field NEngine.Kernel.Attributes.ModifierOperation ModAdd Public, Static, Literal, HasDefault = 2
   Field NEngine.Kernel.Attributes.ModifierOperation ModSubtract Public, Static, Literal, HasDefault = 3
@@ -343,6 +365,8 @@ type NEngine.Kernel.Runtime.ModuleContext : System.Object [] Public, Sealed, Bef
   Method Int32 get_EntityCapacity() Public, HideBySig, SpecialName
   Property Int64 TimeUs
   Method Int64 get_TimeUs() Public, HideBySig, SpecialName
+  Method NEngine.Kernel.Attributes.AttributeTableWriter CreateAttributeTable() Public, HideBySig
+  Method NEngine.Kernel.Attributes.IAttributeView ReadAttributes(NEngine.Kernel.Runtime.ModuleId, Int32) Public, HideBySig owner:None:required;table:None:required
   Method NEngine.Kernel.Runtime.EntityId CreateEntity() Public, HideBySig
   Method NEngine.Kernel.Runtime.ITableView`1[T] ReadTable[T](NEngine.Kernel.Runtime.ModuleId, Int32) Public, HideBySig owner:None:required;table:None:required
   Property NEngine.Kernel.Runtime.ModuleId Id
@@ -397,6 +421,7 @@ type NEngine.Kernel.Runtime.Simulation : System.Object [] Public, Sealed, Before
   Property Int64 TimeUs
   Method Int64 get_ProcessedEvents() Public, HideBySig, SpecialName
   Method Int64 get_TimeUs() Public, HideBySig, SpecialName
+  Method NEngine.Kernel.Attributes.IAttributeView ReadAttributes(NEngine.Kernel.Runtime.ModuleId, Int32) Public, HideBySig owner:None:required;table:None:required
   Property NEngine.Kernel.Runtime.AdmittedSimulation Definition
   Method NEngine.Kernel.Runtime.AdmittedSimulation get_Definition() Public, HideBySig, SpecialName
   Method NEngine.Kernel.Runtime.ITableView`1[T] ReadTable[T](NEngine.Kernel.Runtime.ModuleId, Int32) Public, HideBySig owner:None:required;table:None:required
@@ -415,6 +440,7 @@ type NEngine.Kernel.Runtime.StateWriter : System.Object [System.IDisposable] Pub
   Method Void Entity(NEngine.Kernel.Runtime.EntityId) Public, HideBySig value:None:required
   Method Void Int32(Int32) Public, HideBySig value:None:required
   Method Void Int64(Int64) Public, HideBySig value:None:required
+  Method Void Text(System.String) Public, HideBySig value:None:required
 type NEngine.Kernel.Runtime.TableWriter`1[T] : System.Object [] Public, Sealed, BeforeFieldInit
   Method T Read(NEngine.Kernel.Runtime.EntityId) Public, HideBySig entity:None:required
   Method Void Write(NEngine.Kernel.Runtime.EntityId, T ByRef) Public, HideBySig entity:None:required;value:In:required

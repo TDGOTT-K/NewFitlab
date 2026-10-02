@@ -4,7 +4,7 @@ using NEngine.Kernel.Diagnostics;
 namespace NEngine.Kernel.Attributes;
 
 /// <summary>Handle to a dynamic modifier attached to an <see cref="AttributeState"/>.</summary>
-public readonly record struct DynamicModifierHandle(int Index);
+public readonly record struct DynamicModifierHandle(int Index, long Generation);
 
 /// <summary>
 /// Mutable attribute values of one entity (§5.4). Owns values, faults, guard bits and dynamic modifiers; the
@@ -23,7 +23,7 @@ public sealed partial class AttributeState
     private readonly List<DynamicEntry> dynamicPool = [];
     private readonly Stack<int> dynamicFree = new();
 
-    private struct DynamicEntry
+    internal struct DynamicEntry
     {
         public int Slot;
         public string Id;
@@ -33,6 +33,7 @@ public sealed partial class AttributeState
         public long Order;
         public double Value;
         public bool Alive;
+        public long Generation;
     }
 
     public AttributeState(AttributeProgram program)
@@ -101,11 +102,12 @@ public sealed partial class AttributeState
         var entry = new DynamicEntry
         {
             Slot = slot, Id = id, Operation = operation, PenaltyEligible = penaltyEligible,
-            PenaltyGroup = penaltyGroup, Value = value, Alive = true,
+            PenaltyGroup = penaltyGroup, Value = value, Alive = true, Generation = 1,
         };
         if (dynamicFree.Count > 0)
         {
             index = dynamicFree.Pop();
+            entry.Generation = checked(dynamicPool[index].Generation + 1);
             dynamicPool[index] = entry;
         }
         else
@@ -117,13 +119,16 @@ public sealed partial class AttributeState
         list.Add(index);
         Rekey(slot, list);
         MarkDirty(slot);
-        return new DynamicModifierHandle(index);
+        return new DynamicModifierHandle(index, entry.Generation);
     }
+
+    public bool IsDynamicAlive(DynamicModifierHandle handle) => handle.Index >= 0 && handle.Index < dynamicPool.Count
+        && dynamicPool[handle.Index].Alive && dynamicPool[handle.Index].Generation == handle.Generation;
 
     public void SetDynamicValue(DynamicModifierHandle handle, double value)
     {
         var entry = dynamicPool[handle.Index];
-        Invariant.Check(entry.Alive, "dynamic modifier was removed");
+        Invariant.Check(IsDynamicAlive(handle), "dynamic modifier handle expired");
         if (BitConverter.DoubleToInt64Bits(entry.Value) == BitConverter.DoubleToInt64Bits(value)) return;
         entry.Value = value;
         dynamicPool[handle.Index] = entry;
@@ -133,7 +138,7 @@ public sealed partial class AttributeState
     public void RemoveDynamic(DynamicModifierHandle handle)
     {
         var entry = dynamicPool[handle.Index];
-        Invariant.Check(entry.Alive, "dynamic modifier was removed twice");
+        Invariant.Check(IsDynamicAlive(handle), "dynamic modifier handle expired");
         var list = dynamicBySlot[entry.Slot]!;
         list.Remove(handle.Index);
         entry.Alive = false;

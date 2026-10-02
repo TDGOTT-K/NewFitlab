@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using NEngine.Kernel.Attributes;
 
 namespace NEngine.Kernel.Runtime;
 
@@ -36,6 +37,7 @@ public sealed class Simulation
         for (var i = 0; i < modules.Length; i++) modules[i].Initialize(contexts[i]);
         for (var i = 0; i < modules.Length; i++) contexts[i].Seal();
         for (var i = 0; i < modules.Length; i++) modules[i].Bind(contexts[i]);
+        for (var i = 0; i < modules.Length; i++) SettleTables(i);
         for (var i = 0; i < definition.Seeds.Length; i++) Schedule(definition.Seeds[i]);
     }
 
@@ -48,6 +50,9 @@ public sealed class Simulation
 
     public ITableView<T> ReadTable<T>(ModuleId owner, int table) where T : unmanaged =>
         contexts[owner.Value].ReadTable<T>(owner, table);
+
+    public IAttributeView ReadAttributes(ModuleId owner, int table) =>
+        contexts[owner.Value].ReadAttributes(owner, table);
 
     internal void Schedule(EventSeed seed)
     {
@@ -135,7 +140,9 @@ public sealed class Simulation
                 if (!dirty[i]) continue;
                 Spend();
                 dirty[i] = false;
+                SettleTables(i);
                 modules[i].Settle(contexts[i]);
+                SettleTables(i);
             }
             if (commands.Count == 0) break;
         }
@@ -148,6 +155,12 @@ public sealed class Simulation
         if (order != 0) return order;
         order = a.Producer.Value.CompareTo(b.Producer.Value);
         return order != 0 ? order : a.Sequence.CompareTo(b.Sequence);
+    }
+
+    private void SettleTables(int module)
+    {
+        var tables = contexts[module].Tables;
+        for (var t = 0; t < tables.Count; t++) tables[t].Settle();
     }
 
     private void Spend()

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using NEngine.Kernel.Attributes;
 
 namespace NEngine.Kernel.Runtime;
 
@@ -31,6 +32,18 @@ public sealed class ModuleContext
 
     public ITableView<T> ReadTable<T>(ModuleId owner, int table) where T : unmanaged =>
         (ITableView<T>)simulation.Context(owner).views[table];
+
+    public AttributeTableWriter CreateAttributeTable()
+    {
+        if (!registering) throw new KernelFaultException(KernelFault.Registration);
+        var table = new AttributeTableWriter(EntityCapacity, simulation.Entities);
+        views.Add(table.View);
+        Tables.Add(table.State);
+        return table;
+    }
+
+    public IAttributeView ReadAttributes(ModuleId owner, int table) =>
+        (IAttributeView)simulation.Context(owner).views[table];
 
     public void Schedule(EventSeed seed) => simulation.Schedule(seed);
     public bool IsAlive(EntityId entity) => simulation.Entities.IsAlive(entity);

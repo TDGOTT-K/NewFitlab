@@ -25,6 +25,11 @@ public sealed class StateWriter : IDisposable
     }
 
     public void Double(double value) => Int64(BitConverter.DoubleToInt64Bits(value));
+    public void Text(string value)
+    {
+        Int32(value.Length);
+        for (var i = 0; i < value.Length; i++) Int32(value[i]);
+    }
     public void Entity(EntityId value) { Int32(value.Index); Int32(value.Generation); }
     public string Finish() => Convert.ToHexString(hash.GetHashAndReset());
     public void Dispose() => hash.Dispose();
