@@ -421,6 +421,7 @@
       "depends": [
         "T108",
         "T109",
+        "T111",
         "T030"
       ],
       "card": "docs/tasks/T105.md",
@@ -431,19 +432,47 @@
         "docs/ACCEPTANCE.md",
         "tools/build-oracle.ps1",
         "tools/oracle_manifest.py",
-        "src/NEngine.Kernel/Determinism/",
+        "src/NEngine.Kernel/Determinism/DetMath.cs",
+        "src/NEngine.Kernel/Determinism/DetMath.Exp.cs",
+        "src/NEngine.Kernel/Determinism/DetMath.Log.cs",
+        "src/NEngine.Kernel/Determinism/DetMath.Pow.cs",
+        "src/NEngine.Kernel/Determinism/StackingPenalty.cs",
+        "src/NEngine.Kernel/Determinism/InverseTrig/DetMath.InverseTrig.cs",
+        "src/NEngine.Kernel/Determinism/Reduction/ArgumentReduction.Constants.cs",
+        "src/NEngine.Kernel/Determinism/Reduction/ArgumentReduction.cs",
+        "src/NEngine.Kernel/Determinism/Reduction/ArgumentReduction.Large.cs",
+        "src/NEngine.Kernel/Determinism/Trigonometry/DetMath.Trig.cs",
+        "src/NEngine.Kernel/Determinism/Hyperbolic/DetMath.Asinh.cs",
+        "src/NEngine.Kernel/Determinism/Hyperbolic/DetMath.Log1p.cs",
         "docs/requests/T900/oracle-math-consumption.md",
+        "docs/requests/T900/hyperbolic-oracle-consumption.md",
+        "docs/requests/T900/oracle-asset-binding.md",
         "docs/specs/detmath-reduction.md",
         "docs/specs/detmath-trig.md",
         "docs/specs/detmath-inverse.md",
+        "docs/specs/detmath-hyperbolic.md",
         "tests/NEngine.Kernel.Tests/Determinism/TrigTests.cs",
         "tests/NEngine.Kernel.Tests/Determinism/InverseTrigTests.cs",
-        "tests/NEngine.Kernel.Tests/Determinism/DetMathTests.cs"
+        "tests/NEngine.Kernel.Tests/Determinism/DetMathTests.cs",
+        "tests/NEngine.Kernel.Tests/Determinism/HyperbolicTests.cs",
+        ".worktrees/T105-1/docs/requests/T105/OracleSyntax.cs",
+        ".worktrees/T105-1/docs/requests/T105/PowUnderflow.cs",
+        ".worktrees/T105-1/docs/requests/T105/handoff-timing.md",
+        ".worktrees/T105-1/docs/requests/T105/oracle_patch.py",
+        ".worktrees/T105-1/docs/requests/T105/pow-underflow.md",
+        ".worktrees/T105-1/docs/requests/T105/pow-underflow.ps1",
+        ".worktrees/T105-1/docs/requests/T105/remaining-math.md",
+        ".worktrees/T105-1/docs/specs/oracle-patch.md",
+        ".worktrees/T105-1/tests/NEngine.Integration.Tests/OraclePatch/OraclePatchFixture.cs",
+        ".worktrees/T105-1/tests/NEngine.Integration.Tests/OraclePatch/OraclePatchTests.cs",
+        ".worktrees/T105-1/tests/NEngine.Integration.Tests/OraclePatch/PatchedInverseTests.cs",
+        ".worktrees/T105-1/tests/NEngine.Integration.Tests/OraclePatch/PatchedMathTests.cs",
+        ".worktrees/T105-1/tools/build-patched-oracle.ps1",
+        ".worktrees/T105-1/tools/oracle-patch.ps1"
       ],
       "oracle_read": [
         "oracle/raw/src/src/NEngine.Core/Attributes.cs",
-        "oracle/raw/src/src/NEngine.Core/Turrets.cs",
-        "oracle/raw/src/src/NEngine.Core/Effects.cs"
+        "oracle/raw/src/src/NEngine.Core/Turrets.cs"
       ],
       "write": [
         "tools/oracle-patch.ps1",
@@ -457,11 +486,12 @@
         "tools/build-patched-oracle.ps1",
         "docs/specs/oracle-patch.md"
       ],
-      "read_budget_bytes": 300000,
+      "read_budget_bytes": 230000,
       "session_timeout_seconds": 14400,
       "suites": [
         "build",
         "dotnet",
+        "patched-oracle",
         "handoff"
       ]
     },
@@ -965,6 +995,49 @@
       "command": [
         "python",
         "tools/check_handoff.py"
+      ],
+      "timeout_seconds": 60
+    },
+    "patched-oracle": {
+      "inputs": [
+        "tools/oracle-patch.ps1",
+        "tools/build-patched-oracle.ps1",
+        "docs/requests/T105/OracleSyntax.cs",
+        "docs/requests/T105/oracle_patch.py",
+        "tools/build-oracle.ps1",
+        "tools/oracle_manifest.py",
+        "scripts/workboard/model.py",
+        "scripts/workboard/evidence.py",
+        "src/NEngine.Kernel/Determinism/DetMath.cs",
+        "src/NEngine.Kernel/Determinism/DetMath.Exp.cs",
+        "src/NEngine.Kernel/Determinism/DetMath.Log.cs",
+        "src/NEngine.Kernel/Determinism/DetMath.Pow.cs",
+        "src/NEngine.Kernel/Determinism/StackingPenalty.cs",
+        "src/NEngine.Kernel/Determinism/InverseTrig/DetMath.InverseTrig.cs",
+        "src/NEngine.Kernel/Determinism/Reduction/ArgumentReduction.Constants.cs",
+        "src/NEngine.Kernel/Determinism/Reduction/ArgumentReduction.cs",
+        "src/NEngine.Kernel/Determinism/Reduction/ArgumentReduction.Large.cs",
+        "src/NEngine.Kernel/Determinism/Trigonometry/DetMath.Trig.cs",
+        "src/NEngine.Kernel/Determinism/Hyperbolic/DetMath.Asinh.cs",
+        "src/NEngine.Kernel/Determinism/Hyperbolic/DetMath.Log1p.cs",
+        "oracle/raw/ORACLE.json",
+        "oracle/raw/export.tar",
+        "oracle/raw/bin/",
+        "oracle/raw/src/",
+        "oracle/patched/ORACLE.json"
+      ],
+      "asset_inputs": [
+        {"path": "oracle/patched/src/", "exclude_dirs": ["bin", "obj"]},
+        {"path": "oracle/patched/bin/", "exclude_dirs": []}
+      ],
+      "command": [
+        "pwsh",
+        "-NoProfile",
+        "-File",
+        "tools/oracle-patch.ps1",
+        "-Action",
+        "check",
+        "-RequireOutputs"
       ],
       "timeout_seconds": 60
     }

@@ -36,7 +36,7 @@ def run_suite(root, name, spec):
     run_id = name + "-" + uuid.uuid4().hex[:12]
     out = root / "evidence" / run_id
     out.mkdir(parents=True)
-    before = fingerprint(root, spec["inputs"])
+    before = fingerprint(root, spec["inputs"], spec.get("asset_inputs", ()))
     command = [s.replace("{root}", str(root)).replace("{out}", str(out)) for s in spec["command"]]
     started = time.time()
     log = out / "output.log"
@@ -52,7 +52,7 @@ def run_suite(root, name, spec):
             else:
                 process.kill()
             code = process.wait()
-    after = fingerprint(root, spec["inputs"])
+    after = fingerprint(root, spec["inputs"], spec.get("asset_inputs", ()))
     checks = {"exit_zero": code == 0, "not_timed_out": not timed_out, "inputs_unchanged": before == after}
     counts = None
     if "min_tests" in spec:
@@ -87,7 +87,7 @@ def run_suite(root, name, spec):
 
 def inspect(root, result, suites):
     spec = suites.get(result["suite"])
-    source = fingerprint(root, spec["inputs"]) if spec else None
+    source = fingerprint(root, spec["inputs"], spec.get("asset_inputs", ())) if spec else None
     return _inspect(root, result, spec, source)
 
 
@@ -116,9 +116,9 @@ def catalog(root, suites):
         spec = suites.get(result["suite"])
         source = None
         if spec:
-            key = tuple(spec["inputs"])
+            key = (tuple(spec["inputs"]), json.dumps(spec.get("asset_inputs", []), sort_keys=True))
             if key not in sources:
-                sources[key] = fingerprint(root, spec["inputs"])
+                sources[key] = fingerprint(root, spec["inputs"], spec.get("asset_inputs", ()))
             source = sources[key]
         results.append(_inspect(root, result, spec, source))
     return results

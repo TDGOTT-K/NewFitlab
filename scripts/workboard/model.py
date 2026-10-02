@@ -110,10 +110,36 @@ def _machine_path(root, name):
     return target
 
 
-def fingerprint(root, scopes):
+def _asset_files(root, declarations):
+    if not isinstance(declarations, (list, tuple)):
+        raise ValueError("asset_inputs must be a list of explicit asset scopes")
+    names = set()
+    for item in declarations:
+        if not isinstance(item, dict) or set(item) != {"path", "exclude_dirs"}:
+            raise ValueError("asset input requires path and exclude_dirs")
+        scope, excluded = item["path"], item["exclude_dirs"]
+        if not isinstance(scope, str) or not safe_path(scope) or "\0" in scope or not scope.endswith("/"):
+            raise ValueError("unsafe asset input path")
+        if any(not part or part == "." or part.endswith((" ", ".")) for part in scope[:-1].split("/")):
+            raise ValueError("asset input must be a canonical explicit directory scope")
+        if not isinstance(excluded, list) or any(not isinstance(p, str) or not p or
+                p in (".", "..") or any(c in p for c in "/\\:\0") for p in excluded):
+            raise ValueError("asset exclusions must be directory names")
+        names.add(scope)
+        target = root / scope
+        if scope.endswith("/") and target.is_dir():
+            for path in target.rglob("*"):
+                if path.is_file() and not set(excluded).intersection(path.relative_to(target).parts):
+                    names.add(path.relative_to(root).as_posix())
+    return names
+
+
+def fingerprint(root, scopes, asset_inputs=()):
     root = Path(root)
     result = {}
     candidates = set(files(root))
+    assets = _asset_files(root, asset_inputs)
+    candidates.update(assets)
     # Explicit ignored assets (e.g. frozen oracle DLLs) are inputs too, unlike arbitrary build outputs.
     for scope in scopes:
         target = root / scope
@@ -131,11 +157,14 @@ def fingerprint(root, scopes):
                 if any(contains(scope, name) for scope in scopes):
                     candidates.add(name)
     for name in sorted(candidates):
-        if not any(contains(scope, name) for scope in scopes):
+        if name not in assets and not any(contains(scope, name) for scope in scopes):
             continue
         path = root / name
         # A missing tracked file is part of the identity, not silently omitted.
-        result[name] = hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else "MISSING"
+        if path.is_file():
+            result[name] = hashlib.sha256(path.read_bytes()).hexdigest()
+        else:
+            result[name] = "DIRECTORY" if name in assets and path.is_dir() else "MISSING"
     payload = json.dumps(result, sort_keys=True, separators=(",", ":")).encode()
     return {"sha256": hashlib.sha256(payload).hexdigest(), "files": result}
 
