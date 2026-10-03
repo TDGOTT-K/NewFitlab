@@ -6,6 +6,8 @@
 不会把 packet 的 required=False 当成接受资格。链接、重解析、平台身份、路径限制和阅读预算保持。
 每次使用已发现名称仍重新检查声明目标与名称路径的链接、重解析、逃逸和目标类型，
 并重核实际 card 身份；名称复用不把已通过的路径检查当成后续使用的准入结果。
+目录声明中的跟踪名称已变为目录时，required=False沿原默认语义报告MISSING；
+声明目标本身的类型约束保持，required=True仍拒绝该跟踪名称。主控停止后监督对齐不冒充worker套件。
 
 check_handoff 在 load_plan、catalog、全部 packet 与 coordinator 间传递同一快照。
 coordinator 和 catalog 的独立调用各自创建局部快照；独立 fingerprint、packet、accepted

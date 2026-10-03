@@ -369,3 +369,28 @@ class AssetDiscoverySnapshotTests(BoardCase):
                 self.assertEqual([scope], missing[key])
                 with self.assertRaisesRegex(ValueError, "missing machine material"):
                     machine_files(self.root, changed, discovery=snapshot)
+
+    def test_directory_declared_tracked_name_keeps_default_missing_when_replaced_by_directory(self):
+        self.configure()
+        target = self.fixture("tracked.json")
+        self.git("add", self.scope + "tracked.json")
+        task = self.tasks["T1"]
+        for discover_before in (False, True):
+            with AssetDiscovery(self.root) as snapshot:
+                if discover_before:
+                    packet(self.root, task, discovery=snapshot)
+                target.unlink()
+                target.mkdir()
+                try:
+                    expected = packet(self.root, task)
+                    self.assertIn(self.scope + "tracked.json", expected["missing_machine_files"])
+                    self.assertEqual(expected, packet(self.root, task, discovery=snapshot))
+                    expected_hash = fingerprint(self.root, [self.scope])
+                    self.assertEqual("MISSING", expected_hash["files"][self.scope + "tracked.json"])
+                    self.assertEqual(expected_hash, fingerprint(self.root, [self.scope], discovery=snapshot))
+                    for discovery in (None, snapshot):
+                        with self.assertRaisesRegex(ValueError, "missing machine material file"):
+                            self.board.input_stamp(task, discovery=discovery)
+                finally:
+                    target.rmdir()
+                    target.write_bytes(b"fixture")

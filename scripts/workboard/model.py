@@ -86,7 +86,7 @@ class AssetDiscovery:
         resolved = set()
         for name in names:
             target = _machine_path(self.root, name)
-            if not target.is_file() and (required or target.exists()):
+            if required and not target.is_file():
                 raise ValueError("missing machine material file: " + name)
             resolved.add(target.resolve())
         if task.get("card") and (self.root / task["card"]).resolve() in resolved:
