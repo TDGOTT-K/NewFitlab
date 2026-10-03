@@ -1,0 +1,83 @@
+# Frozen dispatch windows; decisions 454/457/459/460; identities in adjacent manifests
+# EveFitting.cs:169-170
+    private static readonly Dictionary<int, (string Slot, int Capacity)> Slots = new() {
+        [12] = ("high",14), [13] = ("mid",13), [11] = ("low",12), [2663] = ("rig",1137) };
+# EveLocalSensorBoost.cs:16-16
+    public static bool Recognized(int id)=>id==2670;
+# EveEnergy.cs:21-21
+    public static bool Recognized(int id)=>id is 6184 or 6187 or 6197;
+# EveEwar.cs:21-21
+    public static bool Recognized(int effectId)=>effectId is 6425 or 6426;
+# EveWarpDisruption.cs:33-33
+    public static bool Recognized(int effect)=>effect is 39 or 5934;
+# EveDisruption.cs:16-16
+    public static bool Recognized(int id)=>id is 6422 or 6423 or 6424;
+# EveSensorBoost.cs:19-19
+    public static bool Recognized(int id)=>id==6427;
+# EveEcm.cs:14-14
+    public static bool Recognized(int id)=>id==6470;
+# EveRepairs.cs:22-22
+    public static bool Recognized(int effectId)=>effectId is 7166 or 4 or 26 or 27 or 6185 or 6186 or 6188||EveAncillaryRepairs.Recognized(effectId);
+# EveBombInputs.cs:35-35
+    public static bool ChargeGroup(int group)=>group is 90 or 863 or 864;
+# EveStaticJumpPortal.cs:8-8
+    public static bool Recognized(int id)=>id is 2152 or 3674;
+# EveStaticJumpPortal.cs:11-34
+    public static int? ReviewedEffect(SdeStore store,int typeId,int groupId){
+        if(groupId is not(590 or 4184 or 4127))return null;
+        var refs=SdeCompiler.Array(store.Read("typeDogma",typeId),"dogmaEffects").ToArray();
+        if(refs.Any(r=>r.GetProperty("isDefault").GetBoolean()))return null;
+        var activations=refs.Select(r=>SdeCompiler.Integer(r,"effectID")).Where(id=>id!=16&&SdeCompiler.Integer(store.Read("dogmaEffects",id),"effectCategoryID") is 1 or 2).ToArray();
+        if(activations.Length!=1||!Recognized(activations[0]))return null;
+        int id=activations[0];if(id==2152?groupId is not(590 or 4184):groupId!=4127)return null;
+        var e=store.Read("dogmaEffects",id);
+        bool Number(string key,int n)=>e.TryGetProperty(key,out var v)&&v.ValueKind==JsonValueKind.Number&&v.TryGetInt32(out var actual)&&actual==n;
+        if(e.GetProperty("name").GetString()!=(id==2152?"jumpPortalGeneration":"jumpPortalGenerationBO")
+            ||e.GetProperty("guid").GetString()!=(id==2152?"effects.JumpPortal":"effects.JumpPortalBO")
+            ||!Number("effectCategoryID",1)||!Number("dischargeAttributeID",6)||!Number("durationAttributeID",1002)
+            ||new[]{"disallowAutoRepeat","electronicChance","isAssistance","isOffensive","isWarpSafe","propulsionChance","rangeChance"}.Any(k=>!e.TryGetProperty(k,out var v)||v.ValueKind!=JsonValueKind.False)
+            ||new[]{"rangeAttributeID","falloffAttributeID","resistanceAttributeID","distribution","fittingUsageChanceAttributeID"}.Any(k=>e.TryGetProperty(k,out _)))return null;
+        var mods=SdeCompiler.Array(e,"modifierInfo").ToArray();
+        if(mods.Length!=2||!mods.Any(m=>Modifier(m,104,852,2))||!mods.Any(m=>Modifier(m,37,20,6)))return null;
+        var a=store.ExplicitAttributes(typeId);
+        if(!a.TryGetValue(182,out var skill)||skill!=24562||!a.TryGetValue(6,out var cost)||!double.IsFinite(cost)||cost<0
+            ||!a.TryGetValue(1002,out var duration)||!double.IsFinite(duration)||duration<=0
+            ||!a.TryGetValue(20,out var speed)||!double.IsFinite(speed)||!a.TryGetValue(852,out var warp)||!double.IsFinite(warp))return null;
+        foreach(var (attribute,unit) in new (int,int?)[]{(6,114),(1002,101),(20,124),(852,null)})
+            if(store.Attribute(typeId,attribute).UnitId!=unit)return null;
+        return id;
+    }
+# EveStaticMicroJump.cs:8-8
+    public static bool Recognized(int id)=>id is 4921 or 6208 or 12126;
+# EveStaticUtilityActivation.cs:10-10
+    public static bool Recognized(int effect)=>effect==EveCompressor.EffectId||EveTargetingUtility.Recognized(effect)||EveBurstProjector.Recognized(effect)||effect is 67 or 2726 or 1738 or 2757 or 46 or 47 or EveRemoteTracking.EffectId or EveBurstJammer.EffectId;
+# EveReactiveArmor.cs:7-7
+    public const int EffectId=4928;
+# EveEmergencyHullEnergizer.cs:7-7
+    public const int EffectId=6484;
+# EveBreachControl.cs:7-7
+    public const int EffectId=12916;
+# EveAncillaryRepairs.cs:17-17
+    public static bool Recognized(int effect)=>effect is 4936 or 5275 or 6651 or 6652;
+# EveCompressor.cs:7-7
+    public const int EffectId=8364;
+# EveTargetingUtility.cs:7-7
+    public static bool Recognized(int effect)=>effect is 54 or 55 or 2255;
+# EveBurstProjector.cs:8-8
+    public static bool Recognized(int effect)=>effect is 6476 or 6477 or 6478 or 6479 or 6481 or 6482 or 6513;
+# EveRemoteTracking.cs:9-9
+    public const int EffectId=6428;
+# EveBurstJammer.cs:7-7
+    public const int EffectId=6714;
+# EveStaticJumpPortal.cs:35-37
+    static bool Modifier(JsonElement m,int target,int source,int operation)=>m.EnumerateObject().Count()==5
+        &&m.GetProperty("domain").GetString()=="shipID"&&m.GetProperty("func").GetString()=="ItemModifier"
+        &&m.GetProperty("modifiedAttributeID").GetInt32()==target&&m.GetProperty("modifyingAttributeID").GetInt32()==source&&m.GetProperty("operation").GetInt32()==operation;
+# EveDefenderStock.cs:9-9
+    public const int ChargeTypeId = 32782;
+# EveDefenderStock.cs:14-14
+    public static bool Pair(int moduleTypeId, int chargeTypeId) => moduleTypeId == LauncherTypeId && chargeTypeId == ChargeTypeId;
+# EveDeployedProbeLoading.cs:8-8
+    public static bool ChargeGroup(int group)=>group is 548 or 4088;
+# EveDefenderStock.cs:8-8
+    public const int LauncherTypeId = 44102;

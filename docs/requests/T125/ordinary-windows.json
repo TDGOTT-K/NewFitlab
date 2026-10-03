@@ -1,0 +1,43 @@
+{
+  "sourceCommit": "d45e7547f6daba2a9d94707ac30d85b2e60b59c8",
+  "authorization": "board decision 457: metadata only",
+  "files": [
+    {
+      "source": "src/NEngine.Core/Dogma/EveDefenderStock.cs",
+      "sourceBytes": 2647,
+      "sourceSha256": "80caa4560c3912630605343ce93c9ce5ec4dc55dae7702f3bb6b34b16bd8bb7d",
+      "gitBlob": "f93b9c20c8e0b4941d1b99167381819ea6558105",
+      "windows": [
+        {
+          "symbol": "ChargeTypeId",
+          "first": 9,
+          "last": 9,
+          "bytes": 43,
+          "sha256": "b02c87c6c8e005125979a589428affa563811814b215d4cff01d5a9a2944e71f"
+        },
+        {
+          "symbol": "Pair",
+          "first": 14,
+          "last": 14,
+          "bytes": 131,
+          "sha256": "b5e642b717ad39e79e3854eead224727a947af46b06a57b5462506feebb7572f"
+        }
+      ]
+    },
+    {
+      "source": "src/NEngine.Core/Dogma/EveDeployedProbeLoading.cs",
+      "sourceBytes": 2719,
+      "sourceSha256": "3cfe77376c211d598f055a9e4a511c77307330074408ad15f0eb4cefe16cf370",
+      "gitBlob": "d231f15e873f3e10bbc360be182f8c6bc8d0172c",
+      "windows": [
+        {
+          "symbol": "ChargeGroup",
+          "first": 8,
+          "last": 8,
+          "bytes": 69,
+          "sha256": "bcaa95d1b7e64e5a80d01023ec9d8b85b066c172ce9cc585f4df3f4c72a35ed6"
+        }
+      ]
+    }
+  ]
+}
