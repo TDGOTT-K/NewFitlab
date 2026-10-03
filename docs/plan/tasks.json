@@ -1110,15 +1110,12 @@
       "card": "docs/tasks/T116.md",
       "read": [
         "AGENTS.md", "ARCHITECTURE.md", "LEDGER.json", "docs/COORDINATION.md", "docs/ACCEPTANCE.md",
-        "docs/requests/T900/native-explicit-graph.md", "docs/requests/T900/native-declarative-effects.md",
+        "docs/requests/T900/native-explicit-graph.md",
         "docs/specs/attribute-compiler.md",
         "docs/specs/native-fit-instances.md", "docs/specs/native-declarative-effects.md",
         "src/NEngine.Admission/EveStaticData/EveStaticDataModels.cs",
-        "src/NEngine.Admission/NativeFitting/Input/EveFitInstanceAdmission.cs",
         "src/NEngine.Admission/NativeFitting/Instances/EveFitInstancePlan.cs",
         "src/NEngine.Admission/NativeFitting/Effects/Declarative/",
-        "src/NEngine.Admission/NativeFitting/Effects/Selectors/",
-        "src/NEngine.Admission/NativeFitting/Graph/",
         "src/NEngine.Admission/Static/StaticSnapshotTypes.cs",
         "src/NEngine.Admission/Static/StaticSnapshotEvaluation.cs",
         "src/NEngine.Admission/NEngine.Admission.csproj",
@@ -1127,6 +1124,7 @@
         "src/NEngine.Kernel/Attributes/AttributeState.cs", "src/NEngine.Kernel/Attributes/AttributeTypes.cs",
         "tests/NEngine.Integration.Tests/NativeFitting/Input/InstanceFixture.cs",
         "tests/NEngine.Integration.Tests/EveStaticData/StaticDataFixture.cs",
+        "tests/NEngine.Integration.Tests/NativeFitting/Effects/Declarative/EffectFixture.cs",
         "tests/NEngine.Integration.Tests/NEngine.Integration.Tests.csproj"
       ],
       "oracle_read": [

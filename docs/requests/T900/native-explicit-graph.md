@@ -1,7 +1,7 @@
 # T900：显式选择的原生静态图与查询
 
-状态：最小后继架构请求及gated T116准备卡，尚不派发。T113/T114已在主线接受，T115真实执行中；
-必须等T115实际返回API与当前验收后核定消费契约及任务卡，不将拟定类型冒充现有入口。
+状态：T113/T114/T115已在主线接受，T116消费契约按实际接口核定如下。
+工程门控须在固定阅读包、路径及当前治理验证通过后由主控解除，未解除前不派发。
 授权来自static-workflow-scope；只推进原生实例到新数值求值的有界贯通。
 
 ## 目标和限定范围
@@ -13,9 +13,9 @@ T115只提供尚未应用的完整边，后继入口只装配调用方选出的�
 不默认生成完整roots，不加指标或trace，不把可查询的局部图当作安装、资源、效果或运行资格通过。
 兼容、保存、Host发布、校准提交及所有战斗迁移/正式注册门控保持原约束。
 
-## 拟定实现和实际接口门控
+## 实现和实际接口门控
 
-拟新增NativeFitting/Graph冷入口及独立已准入查询类型，具体签名与状态在T115接受后核定。
+新增NativeFitting/Graph冷入口及独立已准入查询类型，具体签名与状态按以下核定契约实现。
 复用NEngine.Dogma公开数值图、DogmaProgramCompiler和现有AttributeState，不改Kernel API或算术。
 实例定义、显式值/原位、来源、RequiredSkills、声明状态及全部输入/数据身份仍由计划保留。
 作用边按选择序、modifier原ordinal、target ordinal顺序装配，赋值冲突/数值故障保持冻结语义。
@@ -42,6 +42,91 @@ T112准入/求值桥梁及既有编译规格。
 至少覆盖空选择、单/多选择、相同输入重排、只读所有权、±0、成功后失败、未求值后缀和能力拒绝。
 真实样本只选确实有声明且T115已证明的effect；其他adapter/公式/完整自动应用保留后继小卡。
 
-拟允许新目录NativeFitting/Graph及专属Graph测试、规格和请求；不修改冻结源、旧测试、
+允许新目录NativeFitting/Graph及专属Graph测试、规格和请求；不修改冻结源、旧测试、
 Kernel、构建/分析器或差分豁免。build/dotnet/handoff真实零警告/失败/跳过，
-精确worker/main映射与当前主线证据后accept。本请求不提前解除工程门控或派工。
+精确worker/main映射与当前主线证据后accept。
+
+## 已核定消费契约
+
+T115实际提交b5e66f0精确集成3435ed3，主线build-73456282fcc4、dotnet-027d05647a56
+658/658和handoff-d7cee05ddf50通过并已正规accept。实际Compile返回
+EveDeclarativeEffectResult，其Expansion是不可外构EveDeclarativeEffectPlan；
+State/Edges/EffectSource及SemanticBindings与已接受规格一致，不能再猜成员。
+T113/T114全部数据身份及实例/属性/来源通过已接受入口取得，不加共享契约后门。
+
+冻结新入口签名：
+
+```csharp
+EveNativeGraphAdmission.Compile(
+    EveFitInstancePlan instances,
+    AdmittedEveStaticData data,
+    IReadOnlyList<EveNativeEffectSelection> orderedSelections,
+    IReadOnlyList<StaticAttributeQuery> orderedQueries)
+```
+
+EveNativeEffectSelection为不可变(SourceId,EffectId)记录；StaticAttributeQuery复用T112实际类型，
+只复用ItemId/AttributeId/AllowDeclaredDefault与Key，不调用StaticSnapshotAdmission或伪造snapshot。
+入口返回EveNativeGraphAdmissionResult，公开Query、Error、只读SemanticBindings及Succeeded。
+成功Query为不可外构AdmittedEveNativeQuery；失败Query为空且不发布部分图/编译程序。
+SemanticBindings保留此前选择及失败选择已产生的原序诊断，不能排序、去重或吞掉。
+
+首先比较Binding全部字段、SubsetSha256和SourceManifestSha256，不以对象引用相同代替身份；
+然后验证/复制选择，再验证/复制查询，最后按选择原序执行T115。外部列表或成员为null、
+空SourceId/ItemId、非正EffectId/AttributeId及重复键属于明确位置化输入失败。
+选择最多256个，允许0；查询1～256个，同一(ItemId,AttributeId)不因默认授权不同而成为两个根。
+未知source/effect由T115返回，未知item/attribute作为查询状态，不能与非法输入混为一类。
+
+EveNativeGraphFailure枚举分DataBinding、Selections、Queries、Budget、Effect、RequiresAdapter、Graph。
+Error保存Category、Path、可空SelectionIndex、原EveDeclarativeEffectError及GraphError/Location。
+RequiresAdapter是独立拒绝，合法ResolvedNoTargets可装配为空边；不跳过任何失败选择。
+全图沿现有2048实例/50000边上限，选择造成超过50000边时Budget拒绝并定位到该选择，
+不能为凑局部可用图删边。T115全部边字段、原选择/ordinal/target顺序及effect来源均保留。
+
+成功Query公开InstancePlan、Selections、Queries、Expansions、SemanticBindings、InputSha256、
+Binding、SubsetSha256、SourceManifestSha256、RuleVersion、SelectionSha256、GraphSha256。
+InstancePlan保留完整定义、实例值原64位/Origin/来源、关系、技能及独立DeclaredStates；
+Expansions是完整原序只读列表。不对外发布可修改的AttributeGraph或AttributeState。
+Evaluate()每次以该查询自身编译程序创建新的AttributeState，结果确定且不改输入或共享状态。
+不新增编辑/CreateState写接口；读值验证不需要用户选择编辑或提交政策。
+
+## 图身份和查询语义
+
+RuleVersion为native-explicit-graph-v1，两个SHA为新原生冷身份，不声称是冻结Wire.GraphHash。
+以明确域标签、长度前缀UTF-8字符串、Int32计数/ID和小端原64位double作确定编码；
+可空成员用0/1存在位，布尔用0/1，不用当前区域文本格式或一般double文本序列化。
+SelectionSha256编码版本及有序(SourceId,EffectId)列表。
+GraphSha256编码版本、完整Binding、SubsetSha256、SourceManifestSha256、InputSha256、
+SelectionSha256及完整数值图：原序definitions(id/default/stackable/min/max)、
+原序instances(id与原序attributeId/value)、原选择序所有边的完整字段（包括EffectId及无Formula）。
+来源原文和元数据由这些输入/数据身份及InstancePlan绑定，不重复伪造旧IndexSha256/FitHash。
+规格封存最终编码细节；跨重复准入/重排/改变值的测试需验证身份绑定及double符号位。
+查询顺序在只读Queries保留；改根不改GraphSha256，不将图身份冒充整个请求身份。
+
+先用空根调用DogmaProgramCompiler校验整个图，然后逐个准备查询资格。
+显式值或被选定边修改的属性有读值资格；除此之外，声明默认值只在AllowDeclaredDefault时允许。
+原生图没有snapshot基线根。不存在item/definition、未授权默认与缺值分别保留
+StaticQueryStatus.UnknownItem/UnknownAttribute/DefaultNotAllowed/MissingValue。
+即使全部根预筛不可读，全图结构错误仍须Graph拒绝；合法未查循环/数值缺失不使其他根失败。
+
+合法根以原请求顺序增量编译，复用真实成功依赖缓存及128层规则；不能按MaxDepth或根排序拒绝。
+UnsupportedCycle/UnsupportedQueryDepth保留原请求位置，停止编译后续合法根，先前根仍可求值。
+首个数值fault在原请求索引返回；此前成功根保留，之后合法根为NotEvaluated。
+未知/未授权/缺值等预筛状态仍保留；早于Unsupported的数值fault可将其后缀改为NotEvaluated。
+AttributeFault.DefaultMissing映射MissingValue，其余实际fault映射ArithmeticFault；
+两类Unsupported不能映射成冻结故障。惰性故障隐藏环/超深仍是已记录能力缺口，不改编译器。
+
+EveNativeQueryEvaluation公开只读Results、CompletedRootIndices、FirstFaultIndex及UnsupportedQueryIndex。
+每份EveNativeQueryValue保存RequestIndex、Query、StaticQueryStatus、可空Value/原ValueBits、
+AttributeFault、Location、原EveAttributeMetadata/实例、Origin及该根的完整目标边来源。
+成功0/-0不能与缺值混淆；没有可用值时不以ValueBits=0宣称成功。
+该结果不含执行trace，不提升五Pending、完整效果/安装/资源或运行资格。
+
+## 固定阅读与实现验证
+
+T116只消费T115实际入口/结果/规格；无需通读其selector实现或重复架构请求。
+测试可复用已接受EffectFixture的真实公开准入/独立Store，不改原文件；期望边仍独立执行
+冻结Operation→Resolve→Bind，禁止从新Expansion抄边作唯一期望，再由冻结DogmaEvaluator求值。
+冻结数值窗口为DogmaGraph/DogmaGraphCopy，声明窗口为已核准Operation/Resolve，不扩读EveFitting。
+生产仍只调用新T113/T114/T115及数值编译器，不反射、调用旧Core或读取oracle计算。
+固定包不包含本卡新生成目录；自己的产物可正常读写，不把新代码增长塞进初始必读预算。
+固定包≤200000B，构图与查询在一会话完成；越界公共点写T116最小请求，不直接修改旧API。
