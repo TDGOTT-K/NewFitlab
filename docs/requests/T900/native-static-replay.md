@@ -53,8 +53,13 @@ Slot结果保存Slot/Value/Fault。PenaltyFactor与应用Factor分开，不混�
 私有记录器只在初始重放构造时存在；普通构造的记录器为null，没有事件集合。
 静态身份从原ModifierIds及Order的原ordinal rank映射，不另引入热scratch数组。
 API授权生成后快照只新增三类型和Kind枚举，共97行，既有公开成员无删除/改变。
-局部35断言真实执行全过，含每operation/冻结steps、group/sign/tie、guard跳过、fault停止、
+局部35用例真实执行全过，含每operation/冻结steps、group/sign/tie、guard跳过、fault停止、
 formula与bound、±0/非有限尝试及只读/并发/普通hash/恢复；仍需完整固定主线验收。
 首次局部编译发现新增测试nullable集合类型不匹配及xUnit2031，已按类型/Single谓词准确修正，
 未删断言或降分析器；原局部TRX保留artifacts/tests/785292bd30534b239aa84e08d4d2964a，
 成功TRX在artifacts/replay-preflight；它们不替代完整suite current证据。
+九文件独立实现审查确认原表达式/顺序/故障优先、readonly/API、普通零记录分配及
+guard跳过身份映射，无生产阻断项；要求补强独立Factor原位、排名失败优先于冲突assignment、
+重复相同位模式assignment保留两来源/两应用。新增控制覆盖这些观测边界，不改生产/冻结。
+AssignmentCheck表示整个operation组检查结果；成功记录第一来源，冲突记录首个不同来源及
+第一来源，不宣称每一次比较都是事件。完整主线suite通过前不报完整解释可用。

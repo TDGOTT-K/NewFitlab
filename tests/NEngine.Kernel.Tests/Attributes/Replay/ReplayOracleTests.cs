@@ -124,6 +124,38 @@ public sealed class ReplayOracleTests
         Assert.Null(replay.Events.Last(e => e.Slot == target).Result);
     }
 
+    [Fact]
+    public void PenaltyFailureWinsBeforeConflictingAssignmentGroupIsChecked()
+    {
+        var fixture = new OracleCase(); var target = fixture.Slot(5, false);
+        fixture.Modifier("a", target, fixture.Slot(+0.0), -1);
+        fixture.Modifier("b", target, fixture.Slot(-0.0), -1);
+        fixture.Modifier("c", target, fixture.Slot(0), 1, true);
+        Assert.Equal("DOGMA_DIVIDE_BY_ZERO", Assert.Throws<EngineException>(() => fixture.Expected(target)).Code);
+        var replay = EqualOrdinary(fixture.Builder.Build().Program!);
+        var events = replay.Events.Where(e => e.Slot == target).ToArray();
+        Assert.Equal(3, events.Count(e => e.Kind == AttributeReplayKind.Source));
+        Assert.Equal(AttributeFault.DivideByZero,
+            Assert.Single(events, e => e.Kind == AttributeReplayKind.PenaltyFactor).Fault);
+        Assert.DoesNotContain(events, e => e.Kind is AttributeReplayKind.AssignmentCheck or AttributeReplayKind.Apply);
+    }
+
+    [Theory]
+    [InlineData(-1)] [InlineData(7)]
+    public void IdenticalAssignmentsKeepEverySourceAndApplication(int operation)
+    {
+        var fixture = new OracleCase(); var target = fixture.Slot(5);
+        fixture.Modifier("a", target, fixture.Slot(-0.0), operation);
+        fixture.Modifier("b", target, fixture.Slot(-0.0), operation);
+        var replay = Check(fixture, target);
+        var events = replay.Events.Where(e => e.Slot == target).ToArray();
+        Assert.Equal(2, events.Count(e => e.Kind == AttributeReplayKind.Source));
+        Assert.Equal(2, events.Count(e => e.Kind == AttributeReplayKind.Apply));
+        Assert.Equal(AttributeFault.None,
+            Assert.Single(events, e => e.Kind == AttributeReplayKind.AssignmentCheck).Fault);
+        Bits(-0.0, replay.Slots[target].Value);
+    }
+
     private static AttributeEvaluationReplay Check(OracleCase fixture, int target)
     {
         var expected = new DogmaEvaluator(fixture.Graph).Evaluate("ship", target + 1);
@@ -139,6 +171,17 @@ public sealed class ReplayOracleTests
             Assert.Equal(AttributeFault.None, received.Fault);
             Bits(step.SourceValue, received.Operand); Bits(step.Penalty, received.Penalty);
             Bits(step.Before, received.Input); Bits(step.After, received.Result);
+            if (step.Operation is 0 or 1 or 4 or 5 or 6)
+            {
+                var expectedFactor = step.Operation is 1 or 5 ? 1 / step.SourceValue
+                    : step.Operation == 6 ? 1 + step.SourceValue / 100 : step.SourceValue;
+                Bits(expectedFactor, received.Factor);
+                var factor = Assert.Single(actual.Events, e => e.Slot == target &&
+                    e.Kind == AttributeReplayKind.Factor && e.ModifierId == step.ModifierId);
+                Bits(step.SourceValue, factor.Input); Bits(expectedFactor, factor.Result);
+                Assert.Equal(AttributeFault.None, factor.Fault);
+            }
+            else Assert.Null(received.Factor);
             var source = Assert.Single(actual.Events, e => e.Slot == target &&
                 e.Kind == AttributeReplayKind.Source && e.ModifierId == step.ModifierId);
             Bits(step.SourceValue, source.Result);
