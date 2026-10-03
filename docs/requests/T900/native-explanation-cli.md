@@ -1,6 +1,7 @@
 # T900：原生计算解释的只读文件与CLI接入
 
-状态：T121正在原树施工，未接受；本请求只核定后继T123契约，不提前派发。
+状态：T121实际4997743精确集成0192333，main958/958及原固定build/handoff通过并accept。
+后继T123实际接口及独立预核已核定，按下述有界契约登记、packet与依赖证明后派发。
 授权来自static-workflow-scope的只读计算/解释/CLI消费，不解除任何机制或产品门控。
 
 ## 实际接口与最小范围
@@ -35,11 +36,15 @@ native-static和foundation-demo保持原行为；顶层未知命令提示可列�
 ## 正式放行与验收
 
 T123依赖T121的当前mainaccept；对T119的原提交/产物与当前证据精确恢复必要接受证明，
-不因旧accept失效而重派施工。正式task图仅在实际T121 API和有界读包核定后登记。
+不因旧accept失效而重派施工。正式task图按实际T121 API及有界材料登记，launch核当前证明。
 主控/独立有界预核实接入成员/权限/读取包，不能用声明代替T121正式产物。
 实际预核无接口阻断；正式读包含原FileInputs/FileProtocol/FileErrors与路径/协议/数据测试，
 以及两CLI控制、FileFixture和T121完整输出断言。新路径/link辅助代码仅在本人新测试目录。
 退出2/3/4错误须逐byte与原Run一致，参数field/detail保持，不以仅exit相同代替协议兼容。
+初始275614B读包超过240000B，失败回执保留；移除不修改的T118内部投影与其旧断言、
+底层数据metadata/实例模型及数据规格的重复深读。完整T118输出规格、T121投影及断言、
+Service/Explanation/Graph冻结helper、原Files全部helper和路径/协议/数据/CLI控制仍必读。
+只消费已接受外部入口，不修改被移除材料；正式packet保持原240000B，不增加预算。
 
 真实Release CLI进程与同一Host解释服务及T121字节逐字段/原位比较；Rifter/Caracal及
 实例/选择/根重排，冻结果与实际Apply经现有独立helper验证，完整JSON不只核最终值。
