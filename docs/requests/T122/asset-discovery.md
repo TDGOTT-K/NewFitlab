@@ -4,6 +4,8 @@
 仅保存 Git 名称清单与精确 machine_read/card 声明的发现名称；退出后不可使用或重新开启。
 换根直接拒绝，换声明重新发现并执行原准入。required=True 仍检查缺失目录与文件，
 不会把 packet 的 required=False 当成接受资格。链接、重解析、平台身份、路径限制和阅读预算保持。
+每次使用已发现名称仍重新检查声明目标与名称路径的链接、重解析、逃逸和目标类型，
+并重核实际 card 身份；名称复用不把已通过的路径检查当成后续使用的准入结果。
 
 check_handoff 在 load_plan、catalog、全部 packet 与 coordinator 间传递同一快照。
 coordinator 和 catalog 的独立调用各自创建局部快照；独立 fingerprint、packet、accepted

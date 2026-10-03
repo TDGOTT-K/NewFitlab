@@ -38,6 +38,16 @@ class AssetDiscoverySnapshotTests(BoardCase):
         return {"inputs": inputs, "command": [sys.executable, "-c", "assert 2 + 2 == 4"],
                 "timeout_seconds": 10}
 
+    def link_directory(self, path, target):
+        if os.name == "nt":
+            subprocess.run(["cmd", "/c", "mklink", "/J", str(path), str(target)], check=True,
+                           capture_output=True)
+        else:
+            path.symlink_to(target, target_is_directory=True)
+
+    def unlink_directory(self, path):
+        os.rmdir(path) if os.name == "nt" else path.unlink()
+
     def accept_first(self):
         self.tasks["T2"].pop("machine_read", None)
         self.save_plan()
@@ -285,3 +295,77 @@ class AssetDiscoverySnapshotTests(BoardCase):
             with self.assertRaisesRegex(ValueError, "missing machine material"):
                 self.board.accept(self.tasks["T1"], "reviewer", [])
             self.assertFalse(self.board.accepted(self.tasks, self.plan)["T1"]["current"])
+
+    def test_active_snapshot_rechecks_real_parent_junction_before_every_consumer(self):
+        self.configure()
+        task = self.tasks["T1"]
+        parent = self.root / self.scope / "bin"
+        parked = self.root / "parked"
+        consumers = [lambda d: packet(self.root, task, discovery=d),
+                     lambda d: fingerprint(self.root, [self.scope], discovery=d),
+                     lambda d: self.board.input_stamp(task, discovery=d)]
+        with AssetDiscovery(self.root) as snapshot, \
+                patch("workboard.model.files", wraps=model.files) as lists, \
+                patch("workboard.model._discover_machine", wraps=model._discover_machine) as discoveries:
+            for consume in consumers:
+                consume(snapshot)
+            counts = (lists.call_count, discoveries.call_count)
+            self.assertEqual((1, 2), counts)
+            parent.rename(parked)
+            self.link_directory(parent, parked)
+            try:
+                for consume in consumers:
+                    with self.subTest(consume=consume), self.assertRaisesRegex(ValueError, "linked machine material"):
+                        consume(snapshot)
+                self.assertEqual(counts, (lists.call_count, discoveries.call_count))
+                for consume in consumers:
+                    with self.subTest(default=consume), self.assertRaisesRegex(ValueError, "linked machine material"):
+                        consume(None)
+            finally:
+                self.unlink_directory(parent)
+                parked.rename(parent)
+
+    def test_active_snapshot_rechecks_declaration_types_and_actual_card_identity(self):
+        self.configure()
+        card = self.root / "cards/graph.json"
+        card.parent.mkdir()
+        card.write_bytes(b"human card")
+        task = {**self.tasks["T1"], "card": "cards/graph.json"}
+        self.tasks["T1"] = task
+        self.save_plan()
+        with AssetDiscovery(self.root) as snapshot:
+            packet(self.root, task, discovery=snapshot)
+            parked = self.root / "parked-cards"
+            card.parent.rename(parked)
+            self.link_directory(card.parent, self.root / self.scope)
+            try:
+                for discovery in (snapshot, None):
+                    with self.assertRaisesRegex(ValueError, "task card cannot"):
+                        packet(self.root, task, discovery=discovery)
+            finally:
+                self.unlink_directory(card.parent)
+                parked.rename(card.parent)
+            for scope in (self.scope + "new-dir/", self.scope + "new-file.json"):
+                changed = {**task, "machine_read": [scope]}
+                target = self.root / scope
+                target.mkdir() if scope.endswith("/") else target.write_bytes(b"valid machine file")
+                before = packet(self.root, changed, discovery=snapshot)
+                parked = self.root / "parked-type"
+                target.rename(parked)
+                target.write_bytes(b"wrong directory type") if scope.endswith("/") else target.mkdir()
+                try:
+                    for discovery in (snapshot, None):
+                        with self.assertRaisesRegex(ValueError, "missing machine material"):
+                            packet(self.root, changed, discovery=discovery)
+                        with self.assertRaisesRegex(ValueError, "missing machine material"):
+                            machine_files(self.root, changed, discovery=discovery)
+                finally:
+                    target.unlink() if scope.endswith("/") else target.rmdir()
+                    parked.rename(target)
+                self.assertEqual(before, packet(self.root, changed, discovery=snapshot))
+                target.rmdir() if scope.endswith("/") else target.unlink()
+                missing = packet(self.root, changed, discovery=snapshot)
+                key = "missing_machine_dirs" if scope.endswith("/") else "missing_machine_files"
+                self.assertEqual([scope], missing[key])
+                with self.assertRaisesRegex(ValueError, "missing machine material"):
+                    machine_files(self.root, changed, discovery=snapshot)

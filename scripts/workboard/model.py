@@ -77,13 +77,20 @@ class AssetDiscovery:
         if key not in self._machines:
             self._machines[key] = tuple(_discover_machine(root, task, False, discovery=self))
         names = self._machines[key]
-        if required:
-            for scope in scopes:
-                if scope.endswith("/") and not (self.root / scope).is_dir():
-                    raise ValueError("missing machine material directory: " + scope)
-            for name in names:
-                if not (self.root / name).is_file():
-                    raise ValueError("missing machine material file: " + name)
+        for scope in scopes:
+            target = _machine_path(self.root, scope)
+            valid = target.is_dir() if scope.endswith("/") else target.is_file()
+            if not valid and (required or target.exists()):
+                kind = "directory: " if scope.endswith("/") else "file: "
+                raise ValueError("missing machine material " + kind + scope)
+        resolved = set()
+        for name in names:
+            target = _machine_path(self.root, name)
+            if not target.is_file() and (required or target.exists()):
+                raise ValueError("missing machine material file: " + name)
+            resolved.add(target.resolve())
+        if task.get("card") and (self.root / task["card"]).resolve() in resolved:
+            raise ValueError("task card cannot be machine material: " + task["card"])
         return list(names)
 
 
