@@ -37,6 +37,9 @@ native-static和foundation-demo保持原行为；顶层未知命令提示可列�
 T123依赖T121的当前mainaccept；对T119的原提交/产物与当前证据精确恢复必要接受证明，
 不因旧accept失效而重派施工。正式task图仅在实际T121 API和有界读包核定后登记。
 主控/独立有界预核实接入成员/权限/读取包，不能用声明代替T121正式产物。
+实际预核无接口阻断；正式读包含原FileInputs/FileProtocol/FileErrors与路径/协议/数据测试，
+以及两CLI控制、FileFixture和T121完整输出断言。新路径/link辅助代码仅在本人新测试目录。
+退出2/3/4错误须逐byte与原Run一致，参数field/detail保持，不以仅exit相同代替协议兼容。
 
 真实Release CLI进程与同一Host解释服务及T121字节逐字段/原位比较；Rifter/Caracal及
 实例/选择/根重排，冻结果与实际Apply经现有独立helper验证，完整JSON不只核最终值。
