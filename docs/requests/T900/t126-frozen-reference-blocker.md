@@ -11,3 +11,13 @@
 记录源文件SHA及准确行窗；没有真实完整冻结期望不得裁剪definitions、去除active样本，
 更改原数据/冻结断言、降低容差或绕过资格。若最短公开接口不能满足原验收，保留最小阻断
 并正规返回未接受候选；暂停交审，不另拆新卡或无限重跑。
+
+主控及独立核实的两个窗口共6436B，main与worker封存源SHA一致：
+EveFitting=E2E514AA649C1547957E8EA673A9ACF9B27713D79AC77245732BAE566A06ED16；
+EveCompiledFit=FB74238C48C53A5AAD82392928F95EF3E3F74CA04301B76E3D72BCF68E1EC84B。
+Compiled构造无条件Compact；公开ExportGraph只复制已裁剪图，不能比较完整定义。
+五例中original/offline/reversed为定义集合差，active/overheated为Compile资格拒绝；
+具体Errors/Warnings须公开Analyze实测，不能凭错误文案推为资源溢出。
+worker首dotnet-3ccdb2862220为1076实际测试、1067通过/9失败/0跳过，188.174秒超原180预算；
+全部失败与TRX留原树；其他测试假设修正不消除参考阻断，不构成接受理由。
+未核整个DLL的所有其他入口；结论只覆盖当前有界公开通路，不宣称所有可能接口均不存在。
