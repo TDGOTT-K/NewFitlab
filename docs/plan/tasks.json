@@ -695,7 +695,7 @@
     "title": "普通自动配装到同一图消费者的闭环",
     "depends": [
       "T127",
-      "T130"
+      "T131"
     ],
     "read": [
       "AGENTS.md",
@@ -718,6 +718,8 @@
       "docs/requests/T900/ordinary-host-result-contract.md",
       "docs/requests/T900/online-resource-edge-contract.md",
       "docs/specs/native-online-resource-edges.md",
+      "docs/requests/T900/imperative-missile-skill-contract.md",
+      "docs/specs/native-imperative-missile-skills.md",
       "docs/specs/native-static-service.md",
       "docs/specs/native-static-explanation.md"
     ],
@@ -784,6 +786,52 @@
       "docs/specs/native-online-resource-edges.md"
     ],
     "kind": "execution", "card": "docs/tasks/T130.md", "read_budget_bytes": 220000,
+    "session_timeout_seconds": 14400, "suites": ["build", "dotnet", "handoff"],
+    "machine_read": [
+      "tests/fixtures/eve-static-data/",
+      "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json",
+      "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.request.json"
+    ]
+  },
+  {
+    "id": "T131", "title": "命令式导弹技能静态伤害边",
+    "depends": ["T127", "T130"],
+    "read": [
+      "AGENTS.md", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "docs/plan/next-wave.md",
+      "docs/requests/T900/imperative-missile-skill-contract.md", "docs/specs/native-reference-contract.md",
+      "docs/specs/native-ordinary-effect-application.md", "docs/specs/native-online-resource-edges.md",
+      "docs/specs/native-declarative-effects.md", "docs/specs/native-explicit-graph.md",
+      "docs/requests/T900/native-application-sources/eve-fitting.txt",
+      "src/NEngine.Admission/EveStaticData/EveStaticDataModels.cs",
+      "src/NEngine.Admission/NativeFitting/Instances/EveFitInstancePlan.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/Application/",
+      "src/NEngine.Admission/NativeFitting/Effects/OnlineResources/",
+      "src/NEngine.Admission/NativeFitting/Effects/Declarative/EveDeclarativeEffectModels.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/Selectors/EveDeclarativeSelector.cs",
+      "src/NEngine.Admission/NativeFitting/Graph/EveNativeGraphAdmission.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Reference/",
+      "tests/NEngine.Integration.Tests/NativeFitting/Application/RealApplicationTests.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Input/InstanceFixture.cs",
+      "tests/NEngine.Integration.Tests/EveStaticData/StaticDataFixture.cs"
+    ],
+    "oracle_read": [],
+    "write": [
+      "src/NEngine.Admission/NativeFitting/Effects/ImperativeSkills/",
+      "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectApplication.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectDispatch.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/Declarative/EveDeclarativeEffectModels.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/Selectors/EveDeclarativeSelector.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/ImperativeSkills/",
+      "tests/NEngine.Integration.Tests/NativeFitting/Application/RealApplicationTests.cs",
+      "docs/specs/native-imperative-missile-skills.md", "docs/specs/native-ordinary-effect-application.md",
+      "docs/requests/T131/"
+    ],
+    "outputs": [
+      "src/NEngine.Admission/NativeFitting/Effects/ImperativeSkills/EveImperativeMissileSkills.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/ImperativeSkills/ImperativeMissileSkillTests.cs",
+      "docs/specs/native-imperative-missile-skills.md"
+    ],
+    "kind": "execution", "card": "docs/tasks/T131.md", "read_budget_bytes": 220000,
     "session_timeout_seconds": 14400, "suites": ["build", "dotnet", "handoff"],
     "machine_read": [
       "tests/fixtures/eve-static-data/",
