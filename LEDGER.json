@@ -79,7 +79,9 @@
     "T900_native_instance_admission_scope", "T112_cold_query_semantics_blockers",
     "T113_fixed_git_assets_and_numeric_bits", "T113_data_api_for_native_instances",
     "T114_frozen_reading_windows_provenance", "T115_frozen_reading_windows_provenance",
-    "T115_signature_receipts_scope_and_retained_failure", "T116_native_query_contract_feasibility"],
+    "T115_signature_receipts_scope_and_retained_failure", "T116_native_query_contract_feasibility",
+    "T117_receipts_scope_and_key_frozen_assertions", "T118_actual_output_contract_and_scope",
+    "T900_coordinator_single_response_ready_reuse"],
   "product_acceptance": "27 个产品/质量能力单元均未在新引擎验收；准备成果不折算产品百分比。",
   "not_verified": [
     "全部 EVE 静态/战斗机制和脚本/MCP 产品流程",
