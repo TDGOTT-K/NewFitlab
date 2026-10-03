@@ -4,6 +4,7 @@ import importlib.util
 import io
 import subprocess
 from pathlib import Path
+from unittest.mock import patch
 
 from support import BoardCase, Board, REPO
 from workboard.coordinator import coordinator_packet
@@ -94,6 +95,29 @@ class CoordinatorTests(BoardCase):
             self.board.checkpoint_coordinator("new", 1, "not actually read")
         with self.assertRaises(ValueError):
             self.board.checkpoint_coordinator("new", 0, "x" * 4001)
+
+    def test_enabled_response_reuses_ready_but_next_response_sees_new_claim(self):
+        self.setup_coordinator()
+        with patch.object(self.board, "ready", wraps=self.board.ready) as calls:
+            first = coordinator_packet(self.root, self.plan, self.tasks, self.board)
+            self.assertEqual(1, calls.call_count)
+            self.assertEqual(["T1", "T2"], first["ready"])
+            self.assertEqual(first["ready"], first["after_start_authorization"])
+            self.board.claim(self.plan, self.tasks, "T1", "worker")
+            calls.reset_mock()
+            second = coordinator_packet(self.root, self.plan, self.tasks, self.board)
+            self.assertEqual(1, calls.call_count)
+            self.assertEqual(["T2"], second["ready"])
+            self.assertEqual(second["ready"], second["after_start_authorization"])
+
+    def test_disabled_response_separately_checks_current_and_authorized_ready(self):
+        self.setup_coordinator()
+        self.plan["execution_enabled"] = False
+        with patch.object(self.board, "ready", wraps=self.board.ready) as calls:
+            result = coordinator_packet(self.root, self.plan, self.tasks, self.board)
+            self.assertEqual(2, calls.call_count)
+        self.assertEqual([], result["ready"])
+        self.assertEqual(["T1", "T2"], result["after_start_authorization"])
 
     def test_dispatch_respects_remaining_slots_and_coordinator_priority(self):
         self.setup_coordinator()

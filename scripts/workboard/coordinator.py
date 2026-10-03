@@ -16,6 +16,8 @@ def coordinator_packet(root, plan, tasks, board):
     evidence = catalog(root, plan["suites"])
     claims = board.claims()
     accepted = board.accepted(tasks, plan)
+    ready = board.ready(plan, tasks)
+    after_start = ready if plan["execution_enabled"] else board.ready({**plan, "execution_enabled": True}, tasks)
     rows = []
     for task_id, claim in claims.items():
         if claim["state"] in ("accepted", "released"):
@@ -34,8 +36,8 @@ def coordinator_packet(root, plan, tasks, board):
                          for s in plan["suites"]},
             "verified_preparation": [k for k, v in accepted.items() if v["current"]
                                      and tasks[k]["kind"] == "preparation"],
-            "ready": board.ready(plan, tasks),
-            "after_start_authorization": board.ready({**plan, "execution_enabled": True}, tasks),
+            "ready": ready,
+            "after_start_authorization": after_start,
             "gated": [{"id": t["id"], "gate": t["gate"]} for t in tasks.values() if t.get("gate")],
             "priority": config["first_wave_priority"], "max_workers": plan.get("max_workers", 4),
             "launch_policy": "First real worker is a transport pilot; no launch without execution authorization."}
