@@ -1,0 +1,67 @@
+{
+  "inventory": null,
+  "schemaVersion": 1,
+  "id": "rifter-skill-chain",
+  "buildNumber": 3503375,
+  "name": null,
+  "tags": [],
+  "shipTypeId": 587,
+  "tacticalModeTypeId": null,
+  "omittedSkills": "untrained",
+  "skills": {
+    "3327": 5,
+    "3329": 5,
+    "3300": 5,
+    "3302": 5,
+    "3310": 5,
+    "3315": 0,
+    "3318": 5
+  },
+  "items": [
+    {
+      "mutation": null,
+      "id": "gun1",
+      "typeId": 484,
+      "chargeTypeId": 178,
+      "slotIndex": 0,
+      "online": true,
+      "active": false,
+      "overheated": false
+    },
+    {
+      "mutation": null,
+      "id": "gun2",
+      "typeId": 484,
+      "chargeTypeId": 178,
+      "slotIndex": 1,
+      "online": true,
+      "active": false,
+      "overheated": false
+    },
+    {
+      "mutation": null,
+      "id": "gun3",
+      "typeId": 484,
+      "chargeTypeId": 178,
+      "slotIndex": 2,
+      "online": true,
+      "active": false,
+      "overheated": false
+    },
+    {
+      "mutation": null,
+      "id": "gyro1",
+      "typeId": 520,
+      "chargeTypeId": null,
+      "slotIndex": 0,
+      "online": true,
+      "active": false,
+      "overheated": false
+    }
+  ],
+  "subsystems": [],
+  "drones": [],
+  "fighters": [],
+  "implants": [],
+  "boosters": []
+}
