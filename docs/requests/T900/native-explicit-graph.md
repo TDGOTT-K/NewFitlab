@@ -135,3 +135,15 @@ T116只消费T115实际入口/结果/规格；无需通读其selector实现或�
 独立定向契约审查正文79015B有限通过，实际API/查询前缀/所有权足以在允许新目录实现，
 未发现启动前契约阻塞；不把可实现性核查当作新身份编码、数值差分或产品验收。
 实际执行为T116-1/epoch1，基线b0f86d5；正式返回、评审和接受状态以board为准。
+
+## 明确的诊断控制
+
+effect1024的OwnerRequiredSkillModifier是冻结直接selector，不能因舰型/效果名称含导弹
+而断言其产生mounted semantic binding。实际Caracal所选1024/5131的诊断列表精确为空，
+仍逐字段比较冻结图/边、同一有序根的值位及重排；这不删除或放宽差分。
+非空控制固定为T115已核tuple(effect6110,from547,target37,skill3319,operation6)，
+domain=shipID、func=LocationRequiredSkillModifier，source ship的547明确赋值5，
+由真实公开Control准入及独立冻结Store生成；至少查询charge.gun2/37，证明绑定参与数值图。
+随后选择9000未知signature，需保留成功选择及失败选择的完整原序诊断并拒绝发布部分图。
+诊断按所有字段及有序TargetIds比较，不能用跨调用只读容器的引用相等代替语义相等。
+这些控制不扩数据资产、白名单、生产规则或旧源码读取窗口；旧失败日志/TRX留执行树供审查。
