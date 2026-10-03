@@ -47,3 +47,11 @@ mock一个通过返回。保留全部原106工具断言与旧数值原位，不�
 固定tooling→build→dotnet→handoff，原120/180/180/60秒，两轮有因上限。
 数字只与其他数字suite错开；仍失败留原回执/最小blocker停止，不提前合入Git候选。
 主控单包及独立审查、精确集成、当前main必要验证后accept；不据工具修复报完整产品。
+
+## 缓存命中的实际准入边界
+
+独立预审确认：首次合法发现后改父路径为junction，缓存仅is_file/is_dir会跟随目标，
+绕过原link/reparse/escape拒绝。每次复用名称必须重新核声明路径、名称路径与实际card身份；
+只复用Git清单/发现名称。新增同一活跃快照先合法发现再换junction的真实反例，
+packet/fingerprint/input_stamp均须与默认路径一致拒绝。首轮四suite证据保留，尚未accept；
+此明确语义修复只允许第2轮原固定套件，不重建数字后的参考或降低原门槛。
