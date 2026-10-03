@@ -735,6 +735,8 @@
       "src/NEngine.Host/Static/EveNativeStaticService.cs",
       "src/NEngine.Host/Static/Explanation/EveNativeStaticExplanation.cs",
       "tests/NEngine.Integration.Tests/Host/Static/Ordinary/",
+      "tests/NEngine.Integration.Tests/NativeFitting/Application/ApplicationStateTests.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Application/JumpPortalApplicationTests.cs",
       "docs/specs/native-ordinary-static-service.md",
       "docs/specs/native-static-service.md",
       "docs/specs/native-static-explanation.md",

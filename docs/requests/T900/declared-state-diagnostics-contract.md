@@ -42,6 +42,9 @@ EveOrdinaryEffectFailure追加State并保持旧值；保旧internal构造调用�
 数据绑定拒绝优先，之后验证一次。仍收集完整effect coverage/semantic，状态拒绝优先于effect错误；
 任一状态诊断即不发布Plan，原Error指向首诊断，不伪造CoverageIndex。Host沿既有ApplicationRejected，
 保同一应用结果及全部诊断，不重准入、不建另一错误服务。五Pending保持。
+精确允许ApplicationStateTests.cs/JumpPortalApplicationTests.cs适配最终接入：保原coverage分类、
+声明/签名正反例及全部边断言。合法状态仍成功；真实未决/不适用状态应核完整诊断、无Plan，
+不能保旧“机制分派成功即完整应用成功”断言，也不能删除或跳过这些控制。
 
 T132并行于T130，无共享写路径。T131仍消费T130；T129最终验收修改后的当前应用，不硬刷新
 已演进T131旧blob。旧提交/接受/失败证据保留；不会从这项诊断推断全部配装资格。
