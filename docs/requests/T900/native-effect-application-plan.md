@@ -11,6 +11,13 @@
 manifest 绑定完整源 SHA、Git blob、行段与载体身份。这些窗口属于既有 builder 两包，
 正文不扩读到 Analyze。源脚本只生成阅读材料，不重建或修改 oracle。
 
+允许仅机器定位 Slots、EveLocalSensorBoost/EveEnergy/EveEwar/EveWarpDisruption/
+EveDisruption/EveSensorBoost/EveEcm/EveRepairs 的 Recognized、EveBombInputs.ChargeGroup、
+EveStaticJumpPortal.Recognized/ReviewedEffect、EveStaticMicroJump/EveStaticUtilityActivation 的
+Recognized 及 EveReactiveArmor/EveEmergencyHullEnergizer/EveBreachControl 的 EffectId。
+仅读准确文件作定位，输出 path/首末行/UTF8 bytes/SHA 和完整源身份，不向模型输出 helper 正文；
+定位结果与最短补读请求放 T125 本人目录。Validate/Modifiers 等后续链不因定位获得扩读授权。
+
 先核实例原序、每实例 typeDogma effect 原序与缺记录、marker/skill 分类、普通 state gate、
 在 gate 前后的所有特殊分支、weapon/unsupported category、空 modifier adapter 和声明发布。
 列出每个最短未读 helper；不能凭名字猜其行为，也不能把通用 gate 当成优先级完整契约。
