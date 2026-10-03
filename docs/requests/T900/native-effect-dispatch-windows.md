@@ -59,3 +59,7 @@ supplemental-windows.json，可合并进入同一dispatch-sources.txt，保留�
 | src/NEngine.Core/Dogma/EveDefenderStock.cs | ChargeTypeId | 9–9 | 43 |
 | src/NEngine.Core/Dogma/EveDefenderStock.cs | Pair | 14–14 | 131 |
 | src/NEngine.Core/Dogma/EveDeployedProbeLoading.cs | ChargeGroup | 8–8 | 69 |
+
+Pair实际引用LauncherTypeId，主控机器定位同一已核源第8行45B，SHA256为
+2d1ccd43585dd53eacbfc653c01843fc917b2b1b5665a5ee004546a5c1946ffa，批准该单行正文。
+累计4767B；可新增依赖manifest，不能改写前三原manifest或扩读其他成员。
