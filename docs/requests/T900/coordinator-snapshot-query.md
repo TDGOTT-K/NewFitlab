@@ -1,6 +1,8 @@
 # T900：协调查询有界快照复用与SQLite读锁释放
 
-状态：main治理材料更新后的handoff-a8fa2557b373失败，61.299秒超过原60秒；
+状态：f5f7e2c已局部修复并独立审查，固定tooling-d560bb932527为106/106、94.067秒，
+build-be995e2348de通过5.088秒，dotnet-40c708ce05f3通过890/890、148.425秒；handoff待当前验证。
+main治理材料更新后的handoff-a8fa2557b373原失败61.299秒超过原60秒；
 inputs_unchanged=true，失败回执完整保留。相邻coordinator-save出现COMMIT database is locked。
 已核旧check_handoff进程不存在；不重复未变检查，不增加预算或取消任何验收。
 
@@ -11,7 +13,7 @@ check_handoff先catalog，coordinator又catalog；Board.accepted再次catalog与
 Board.ready又accepted。一次只读响应重复核同一证据和接受状态，增加卡后更接近预算。
 Board.accepted在SQLite SELECT cursor遍历内计算任务文件指纹；未先fetchall，
 慢文件读取期间保留读锁，另一真实执行者/主控COMMIT可能超过原10秒busy等待。
-不是数据正确性失败；不得改账、跳过失败或将旧handoff标current。
+不得改账、跳过失败或将旧handoff标current。修复后数字已因scripts输入变化完整重验。
 
 ## 允许路径及最小修复
 
