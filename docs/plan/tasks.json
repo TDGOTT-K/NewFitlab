@@ -514,6 +514,21 @@
       "read_budget_bytes": 150000,
       "session_timeout_seconds": 14400,
       "suites": ["tooling", "build", "dotnet", "handoff"]
+    },
+    {
+      "id": "T125",
+      "title": "普通实例自动效果应用的有源契约调查",
+      "kind": "execution",
+      "depends": ["T123"],
+      "card": "docs/tasks/T125.md",
+      "read": ["AGENTS.md", "ARCHITECTURE.md", "LEDGER.json", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "docs/requests/T900/native-effect-application-plan.md", "docs/requests/T900/native-application-sources/", "docs/specs/native-fit-instances.md", "docs/specs/native-declarative-effects.md", "docs/specs/native-explicit-graph.md", "src/NEngine.Admission/EveStaticData/EveStaticDataModels.cs", "src/NEngine.Admission/NativeFitting/Instances/EveFitInstancePlan.cs", "src/NEngine.Admission/NativeFitting/Effects/Declarative/EveDeclarativeEffectModels.cs", "src/NEngine.Admission/NativeFitting/Graph/EveNativeGraphModels.cs", "tests/NEngine.Integration.Tests/EveStaticData/StaticDataFixture.cs", "ne.ps1"],
+      "oracle_read": [],
+      "machine_read": ["tests/fixtures/eve-static-data/", "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json", "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.request.json", "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.snapshot.json", "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.snapshot.json"],
+      "write": ["docs/requests/T125/"],
+      "outputs": ["docs/requests/T125/application-contract.md", "docs/requests/T125/effects-inventory.json", "docs/requests/T125/next-task.md"],
+      "read_budget_bytes": 140000,
+      "session_timeout_seconds": 14400,
+      "suites": ["build", "dotnet", "handoff"]
     }
   ],
   "suites": {
