@@ -1,0 +1,43 @@
+# T900：内核初始属性求值的有界冷重放契约
+
+状态：实际算术解释预核及独立审查通过；T900自主审定以下局部公共契约施工。
+授权来自static-workflow-scope及T900架构继任职责；不将Kernel/API权限授予普通执行者。
+这是后继原生解释所必需的共享观测，不改变游戏规则、完整机制迁移或现有运行资格。
+
+## 允许路径与共享入口
+
+仅src/NEngine.Kernel/Attributes/AttributeState.cs、AttributeState.Evaluate.cs，
+新增该目录AttributeEvaluationReplay.cs、AttributeReplayRecorder.cs，
+tests/NEngine.Kernel.Tests/Attributes/Replay/、api/NEngine.Kernel.txt、本请求及对应LEDGER。
+不改原算术表达式/排序/故障优先、compiler/快照/哈希、运行注册、build/分析器或旧冻结参考。
+公开AttributeEvaluationReplay.ReplayInitialEvaluation(AttributeProgram)，返回不可外构封闭结果，
+只读Events与Slots。事件/槽为不可变类型；外部不能获得可写AttributeState或记录器。
+所有数值以原double及可空值保留（含非有限尝试的原位），外层解释协议另卡处理JSON。
+
+内部用私有可空记录器创建一个新状态，直接复用现有初始构造完整拓扑Recompute/Evaluate。
+普通AttributeState(program)不记录、不创建步骤列表，不将追踪默认装到模拟/每个请求。
+不复制算术、不为记录再计算factor或before/after、不改变初始求值或增量/动态执行行为。
+记录器仅存在于此次独立冷重放，结果只读，输入程序/普通状态不被修改；不是快照重放API。
+多次/有界交错调用独立。事件数由既有有限编译程序执行工作量决定，不截断或默认吞错误。
+
+## 事件语义
+
+采用enum Kind而非字符串状态；记录槽、实际静态modifier ID、source/bound槽或公式节点索引。
+事件区分SlotStart/End、Source、Formula、Factor、Penalty、AssignmentCheck、Apply、
+Lower/UpperRead与Lower/UpperApply、BoundRangeCheck；fault保留实际阶段与原类别。
+字段为有实际取得值才存在的Input/Operand/Factor/Penalty/Result及相关身份/operation/rank/group，
+未到达算术或未知值为null，不将占位0/NaN冒充故障结果；尝试所得Infinity按原位保留。
+来源先Collect，成功后才排名，之后operation组检查/应用，再读取上下界/校验/夹界。
+这是真实新Kernel拓扑计算，不能命名为冻结递归trace；原生查询读取次序另由后继入口表达。
+
+## 受影响卡与固定验证
+
+T119仍消费既有服务/输出，不改该执行树、任务卡或权限；接回后在新main完整复验。
+后继普通原生解释卡只消费新API，仍不修改Kernel；T118既有输出格式不变。
+新增控制断言覆盖全部operation、来源/排名/assignment先后、±0冲突、bound fault/范围、
+公式到达/除零/正域/非有限、fault后无伪造应用、普通与重放所有槽结果/fault原64位一致。
+固定冻结Kernel原有数值覆盖和同图成功步骤的独立冻结差分均保持；不修改原期望。
+调用前后普通状态哈希/快照行为不变，普通构造无事件集合分配；有界交错/并发拥有权独立。
+T900运行架构授权ne.ps1 api生成新公开快照，完整检查实际变化仅上述接口/模型；
+固定board build→dotnet→handoff，原180/180/60秒、零警告/失败/跳过，当前主线通过才供后继卡。
+正式完成后精确记录main提交/新API、实际证据和未覆盖项，不以共享重放报完整静态解释。
