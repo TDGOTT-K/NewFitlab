@@ -64,7 +64,7 @@
     }
   ],
   "evidence_policy": "实际状态由 board status 根据 suite、源码/产物指纹派生；台账单独不能证明通过。",
-  "execution_sessions_started": 36,
+  "execution_sessions_started": 38,
   "product_acceptance": "27 个产品/质量能力单元均未在新引擎验收；准备成果不折算产品百分比。",
   "not_verified": [
     "全部 EVE 静态/战斗机制和脚本/MCP 产品流程",
@@ -86,7 +86,7 @@
     "native_declarative": "T115单effect原子展开、完整有序边和semantic诊断；103 distinct冻结tuple及两真实plan声明逐字段差分，b5e66f0精确集成3435ed3，主线658/658通过；接受以board current为准，不提升应用/五Pending或整图资格",
     "ordinary_effect_application": "T128声明机制/状态及冻结特殊分支分类，保同Plan可信展开、完整coverage/semantic与失败无Plan；当前应用含T130资源后置边，五合法Rifter完整图/全部根已逐位验证。Caracal八命令式技能adapter仍拒绝，状态诊断尚未接入；接受与当前性以board为准，五Pending与产品门控保持",
     "native_online_resource_edges": "T130按模块原序在普通展开后追加可信16 CPU/PG边；五合法Rifter全部图/根与修改源值控制逐位、原边解释已审并精确集成，主线1199/1199；缺槽/数据拒绝与普通16 RequiresAdapter保持。接受以board当前证据为准，不代表安装、容量或状态资格",
-    "native_frozen_reference": "T127公开Analyze/Compile/ExportGraph参考，12合法成功及2真实gyro1状态拒绝，完整1126来源定义与Compact178/179分开核查；完整快照图/全部观察根逐位及严格Native比较器有反例，主线接受以board current为准。原生自动图仍缺online资源和命令式技能边，不能用参考图消费通过冒充自动构图完成",
+    "native_frozen_reference": "T127公开Analyze/Compile/ExportGraph参考，12合法成功及2真实gyro1状态拒绝，完整1126来源定义与Compact178/179分开核查；完整快照图/全部观察根逐位及严格Native比较器有反例，主线接受以board current为准。原生自动图已有T130在线资源边，命令式技能边由T131施工；不能用参考图消费通过冒充自动构图完成",
     "effect_application_survey": "T125已审集成8b28514，双Compile16/68及19/64、28有源窗/47分支，accept以board current为准；T126候选未接受未集成，原失败留树，阻断见T900/t126-frozen-reference-blocker；五Pending不变",
     "attribute_checkpoint": "注册属性表自动结算/销毁/快照/哈希，保存守卫/动态池/句柄代次/待重算",
     "exact_differential": "固定 schema、逐位及事件序列比较、有界运行器；T106 八基础目录/105真实字段/七JSON叶变异已评审集成，接受以current为准；独立新EVE仍归gated T110",
