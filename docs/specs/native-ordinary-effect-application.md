@@ -14,7 +14,8 @@ online/overheated、可空 DeclaredState、完整 typeDogma/effect 来源和结�
 DeclaredState 缺失不伪造 false 声明；门控中读取缺失 active 的结果为 false。
 
 成功 Plan 不可外构，持有原 InstancePlan、身份、只读原序 Expansions、Coverage、SemanticBindings。
-每个选中的声明只调用一次 EveDeclarativeEffectExpansion；其原对象直接交给
+每个选中的声明只调用一次 EveDeclarativeEffectExpansion；后置资源阶段追加可信effect16展开。
+全部原对象直接交给
 `EveNativeGraphAdmission.CompileExpanded(plan.InstancePlan, data, plan.Expansions, queries)`。
 图入口保留自身查询预算和资格规则，应用成功并不承诺任意 roots 可编译。
 
@@ -51,7 +52,8 @@ OutsideStaticProjection 只说明此效果不由普通静态声明链生成边�
 ExternalSkillState 仅分类本效果；不能据此断言整个冻结图没有其他阶段生成的技能边。
 InstallationMarker 同样不表示完整冻结图无边：T127 已实测 Rifter 的 online 资源阶段生成
 `(module.gun1,16)` 边，offline/reversed 首个来源分别为 gun2/gyro1；本效果 dispatch 不生成这些边。
-T129 必须明确处理该真实差距，不能删除冻结边来让普通效果 Plan 冒充完整配装图。
+当前资源后置阶段按 native-online-resource-edges 追加这些真实边；coverage仍保留marker分类。
+缺槽/必要资源数据拒绝且不发布Plan；这不授予完整安装或容量资格。
 
 ## 当前验证范围
 
@@ -64,6 +66,7 @@ JumpPortal 正例/签名反例直接对冻结 ReviewedEffect；选中声明对�
 
 固定 Rifter：68 coverage，声明展开逐项 oracle 对照，可信原对象交给 CompileExpanded。
 固定 Caracal：64 coverage，8项技能空adapter明确拒绝，不发布 Plan；不静默跳过真实命令式效果。
-本卡不证明完整自动图与公开冻结编译等价；共同投影及其余阶段边由 T127/T129 衔接验收。
+当前资源后置阶段已用T127参考比较五个合法Rifter完整共同图与全部根；
+Caracal技能及完整产品资格仍由后继衔接，不能从Rifter样本推断全部配装等价。
 T114 Effects/ChargeCompatibility/ActivationApplicability/Installation/Resources 五 Pending 均保持。
-CPU/PG、安装容量、兼容、战斗、完整技能 adapter 和正式产品注册不由本卡解除。
+CPU/PG负载边已有后置机制；资源容量、安装、兼容、战斗、完整技能adapter和正式产品注册未解除。

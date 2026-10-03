@@ -46,6 +46,25 @@ public sealed class EveDeclarativeEffectPlan
             : edges.Count == 0 ? EveDeclarativeEffectState.ResolvedNoTargets
             : EveDeclarativeEffectState.ResolvedTargets;
     }
+    // Only the admitted post-dispatch resource stage uses this fixed, non-declarative expansion.
+    internal static EveDeclarativeEffectPlan OnlineResources(EveFitInstancePlan instances,
+        AdmittedEveStaticData data, EveFitInstance module, EveEffectMetadata online)
+        => new(instances, data, module, online);
+
+    private EveDeclarativeEffectPlan(EveFitInstancePlan instances, AdmittedEveStaticData data,
+        EveFitInstance module, EveEffectMetadata online)
+    {
+        InstancePlan = instances; SemanticBindings = Array.Empty<EveDeclarativeSemanticBinding>();
+        InputSha256 = instances.InputSha256; Binding = data.Binding; SubsetSha256 = data.SubsetSha256;
+        SourceManifestSha256 = data.SourceManifestSha256; SourceId = module.Id; EffectId = 16;
+        EffectSource = online.Record;
+        Edges = new List<EveDeclarativeEdge>
+        {
+            new(module.Id + ".cpu-load", module.Id, 50, module.ShipId, 49, 2, false, 16, "default"),
+            new(module.Id + ".power-load", module.Id, 30, module.ShipId, 15, 2, false, 16, "default"),
+        }.AsReadOnly();
+        State = EveDeclarativeEffectState.ResolvedTargets;
+    }
     public string InputSha256 { get; }
     internal EveFitInstancePlan InstancePlan { get; }
     public IReadOnlyList<EveDeclarativeSemanticBinding> SemanticBindings { get; }

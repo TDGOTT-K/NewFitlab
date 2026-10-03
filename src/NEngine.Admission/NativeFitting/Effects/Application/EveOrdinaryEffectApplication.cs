@@ -56,6 +56,8 @@ public static class EveOrdinaryEffectApplication
                     typeDogma.Record, effect.Record, state, targets, error));
             }
         }
+        var resourceError = EveOnlineResourceEdges.Append(instances, data, expansions);
+        firstError ??= resourceError;
         // Retain ordered diagnostics from all effects, but never publish a partial executable plan.
         return new(firstError is null ? new(instances, expansions, coverage, bindings) : null,
             firstError, coverage, bindings);

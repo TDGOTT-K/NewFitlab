@@ -24,9 +24,10 @@ public sealed class MechanismApplicationTests
         using var fixture = new EffectFixture(files, request);
         var result = EveOrdinaryEffectApplication.Compile(fixture.Plan, fixture.Data);
         Assert.Null(result.Error); Assert.True(result.Succeeded);
-        Assert.Equal(new[] { 20, 21 }, result.Coverage.Select(c => c.TypeId));
-        Assert.Equal(new[] { "module.a", "module.second" }, result.Plan!.Expansions.Select(e => e.SourceId));
-        foreach (var expansion in result.Plan.Expansions) Compare(fixture, expansion);
+        Assert.Equal(new[] { 20, 21 }, ApplicationFixture.OrdinaryCoverage(result).Select(c => c.TypeId));
+        Assert.Equal(new[] { "module.a", "module.second" },
+            ApplicationFixture.Declarations(result.Plan!).Select(e => e.SourceId));
+        foreach (var expansion in ApplicationFixture.Declarations(result.Plan!)) Compare(fixture, expansion);
     }
 
     [Theory]
@@ -44,9 +45,10 @@ public sealed class MechanismApplicationTests
         using var fixture = new EffectFixture(files, EffectFixture.Request());
         var result = EveOrdinaryEffectApplication.Compile(fixture.Plan, fixture.Data);
         Assert.True(result.Succeeded); Assert.Null(result.Error);
-        Assert.Equal(new[] { "module.gun2", "module.gun10" }, result.Coverage.Select(c => c.SourceId));
-        foreach (var expansion in result.Plan!.Expansions) Compare(fixture, expansion);
-        Assert.All(result.Coverage, c => Assert.Equal(domain == "structureID"
+        Assert.Equal(new[] { "module.gun2", "module.gun10" },
+            ApplicationFixture.OrdinaryCoverage(result).Select(c => c.SourceId));
+        foreach (var expansion in ApplicationFixture.Declarations(result.Plan!)) Compare(fixture, expansion);
+        Assert.All(ApplicationFixture.OrdinaryCoverage(result), c => Assert.Equal(domain == "structureID"
             ? EveOrdinaryEffectState.ResolvedNoTargets : EveOrdinaryEffectState.AppliedStatic, c.State));
     }
 
@@ -64,7 +66,7 @@ public sealed class MechanismApplicationTests
         var result = EveOrdinaryEffectApplication.Compile(fixture.Plan, fixture.Data);
         Assert.False(result.Succeeded); Assert.Null(result.Plan);
         Assert.Equal(code, result.Error!.Code); Assert.Equal(expected.Error, result.Error.Declaration);
-        Assert.Same(result.Error, Assert.Single(result.Coverage).Error);
+        Assert.Same(result.Error, Assert.Single(ApplicationFixture.OrdinaryCoverage(result)).Error);
     }
 
     [Fact]
@@ -86,7 +88,8 @@ public sealed class MechanismApplicationTests
         var failed = EffectOracle.Compare(fixture, "module.a", 9001);
         var result = EveOrdinaryEffectApplication.Compile(fixture.Plan, fixture.Data);
         Assert.Null(result.Plan); Assert.False(result.Succeeded);
-        Assert.Equal(new[] { 101, 6110, 9001, 9002 }, result.Coverage.Select(c => c.EffectId));
+        Assert.Equal(new[] { 101, 6110, 9001, 9002 },
+            ApplicationFixture.OrdinaryCoverage(result).Select(c => c.EffectId));
         Assert.Equal(2, result.Error!.CoverageIndex);
         Assert.Equal(failed.Error, result.Error.Declaration);
         Assert.Equal(1, result.Error.Declaration!.ModifierIndex);
