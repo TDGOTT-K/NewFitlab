@@ -147,8 +147,10 @@
       "combat_migration_gate": "unchanged"
     },
     "continuous": {
-      "enabled": false,
-      "state": "paused_by_explicit_user_request",
+      "enabled": true,
+      "state": "active_by_explicit_user_resume",
+      "goal_policy": "complete_each_concrete_goal_then_create_next_until_user_pause_or_stop",
+      "resume_scope": "docs/requests/T900/automatic-resume.md",
       "until": "explicit_user_pause_or_stop",
       "minimum_requested_hours": 24,
       "automation_id": "newfitlab",

@@ -4,11 +4,12 @@
 准备会话正式施工后退出日常工作；不能等待它裁决、让客户转发消息，或要求加载它的历史聊天。
 角色与权限来自用户指定和 T900，不取决于模型名或是否有 1M 上下文。
 
-自动施工当前已按用户要求暂停；execution_enabled=false、continuous.enabled=false。
+用户已明确恢复全自动施工；execution_enabled=true、continuous.enabled=true。
+按automatic-resume请求核最新main，以具体goal推进，完成后立即设置下一goal，直到用户暂停或停止。
 main 采用用户选定的 codex/combat-hardening 实现；决定与恢复边界见 combat-mainline 请求。
 后续任务从 main 分出，战斗读包从 docs/specs/combat-authoring.md 定向加载。
-恢复持续协调须有用户授权；历史最低 24 小时要求不覆盖明确暂停。自动化实际状态从工具核对，
-不因代码主线选择而启用唤醒。大规模战斗迁移、正式注册和产品验收仍受原门控约束。
+newfitlab自动唤醒已按用户恢复授权启用，实际状态从工具核对；新的明确暂停优先于持续职责。
+大规模战斗迁移、正式注册和产品验收仍受原门控约束。
 
 ## 首次接手与重启恢复
 

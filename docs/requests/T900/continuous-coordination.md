@@ -1,7 +1,7 @@
 # T900：持续总控授权与运行边界
 
-状态：用户已明确暂停自动施工；execution_enabled=false、continuous.enabled=false。
-用户选择代码主线不恢复持续派工或自动唤醒，见 combat-mainline 请求。
+状态：用户已明确恢复全自动施工；execution_enabled=true、continuous.enabled=true。
+恢复范围见automatic-resume请求；main保留combat-mainline选择，具体goal完成后立即设置下一goal。
 
 ## 允许路径与决定
 
