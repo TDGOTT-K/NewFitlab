@@ -64,7 +64,7 @@
     }
   ],
   "evidence_policy": "实际状态由 board status 根据 suite、源码/产物指纹派生；台账单独不能证明通过。",
-  "execution_sessions_started": 24,
+  "execution_sessions_started": 25,
   "independent_model_review_performed": true,
   "independent_model_review_scope": ["T101_catalog_semantics", "three_worker_oracle_source_provenance",
     "T104_argument_reduction_semantics", "T109_inverse_trig_semantics", "T107_static_contract_semantics",
@@ -81,7 +81,8 @@
     "T114_frozen_reading_windows_provenance", "T115_frozen_reading_windows_provenance",
     "T115_signature_receipts_scope_and_retained_failure", "T116_native_query_contract_feasibility",
     "T117_receipts_scope_and_key_frozen_assertions", "T118_actual_output_contract_and_scope",
-    "T900_coordinator_single_response_ready_reuse", "T118_receipts_scope_and_key_frozen_assertions"],
+    "T900_coordinator_single_response_ready_reuse", "T118_receipts_scope_and_key_frozen_assertions",
+    "T119_files_cli_actual_contract_and_scope"],
   "product_acceptance": "27 个产品/质量能力单元均未在新引擎验收；准备成果不折算产品百分比。",
   "not_verified": [
     "全部 EVE 静态/战斗机制和脚本/MCP 产品流程",
@@ -197,6 +198,9 @@
       "native_static_files_task": "T119",
       "native_static_files_scope": "docs/requests/T900/native-static-cli.md",
       "native_static_files_gate": "cleared_accepted_T118_actual_API_and_bounded_files_cli_contract_review",
+      "native_static_files_run": ".git/workboard-runs/T119-1",
+      "native_static_files_base": "cf902c70017ce4736f7c5b65a1147c776f1fda2e",
+      "native_static_files_epoch": 1,
       "sequence": "真实图冷查询与来源绑定；原生request/固定数据构图；Host及实际步骤解释",
       "product_decisions": "兼容/校准提交/部署等未决不阻挡只读计算；依赖政策的实现仍等待客户决定",
       "combat_migration_gate": "unchanged"
