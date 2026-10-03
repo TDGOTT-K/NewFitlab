@@ -35,10 +35,13 @@ AdmittedEveNativeQuery新增ExplainInitialEvaluation()，返回不可外构封�
 新解释代码在Graph/Explanation/，模型不可外构，不返回可写状态或编译程序。
 Replay本身保留原只读值类型；外层列表封闭只读，调用间独立，无可变static/cache。
 
-Host新增按需解释入口，顺序仍T114实例准入→T116图准入→已准入计划解释。
+Host新增EveNativeStaticExplanation.ExplainInitialEvaluation(EveNativeStaticService service,
+ReadOnlyMemory<byte> requestJson, IReadOnlyList<EveNativeEffectSelection> orderedSelections,
+IReadOnlyList<StaticAttributeQuery> orderedQueries)；代码仅在Host/Static/Explanation/。
+顺序仍T114实例准入→T116图准入→已准入计划解释。
 沿用既有服务Data及输入优先级，结果独立封闭保存InstanceAdmission/GraphAdmission/Explanation；
 拒绝时Explanation=null，Evaluated不提升五Pending或完整配装资格。
-具体Host命名及最小现有入口连接在正式卡前核定，不修改普通Evaluate或T118结果。
+复用service.Data，不修改既有Host服务文件、普通Evaluate或T118结果。
 
 ## 固定验收与局部范围
 
