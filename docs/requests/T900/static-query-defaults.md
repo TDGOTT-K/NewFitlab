@@ -1,8 +1,8 @@
 # T900：T112合法默认字段的局部评审修复
 
-状态：31b5792已完成此前拒绝、所有权、结构和typed hash修复，仍未接受。
-主控恢复复审发现ParseItems强制online/overheated及三个非required整数，
-与冻结DogmaItem默认成员以及TypedGraphHash自身补默认的行为不一致。
+状态：最终候选9bae173已精确集成到main bb2c78b；原树257/257与主线410/410固定断言通过。
+五允许文件已对齐ParseItems、metadata和TypedGraphHash的冻结nonrequired默认语义。
+最终接受仍要求独立局部复核、当前handoff与board精确映射；旧候选和失败证据保留。
 
 ## 范围与决定
 

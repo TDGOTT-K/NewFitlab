@@ -1,11 +1,12 @@
 # T900：采用主线后的 T103 回执对齐
 
-状态：main 保留 Astra 的 NativeFixtureStore.Create 提取；十张基础卡仅 T103 一个允许文件
-与原 worker 最终 blob 不同。旧回执、停止的 T103-1 工作树和全部证据保留。
+状态：main 保留 Astra 的 NativeFixtureStore.Create 提取，T103候选edf4d47已独立复核并
+精确对齐23条原任务路径的blob/模式；当前接受以board为准。
+旧回执、停止的 T103-1 工作树和全部证据保留。
 
 ## 有界决定
 
-T112 默认字段修复已提交到停止的原执行分支，等待正规的重新提交及集成。
+T112 默认字段候选9bae173通过明确亲修身份正规重新提交并精确集成bb2c78b。
 先在停止的 T103 原分支对齐 NativeFixtureExporter.cs 的既有 helper 提取；不改主线实现、
 冻结数据、图身份、算法、差分容差或套件。其余原任务产物逐路径 blob/模式保持一致。
 主控以明确的 coordinator-repair-T103 身份通过 recover、claim、submit 登记局部修复，
