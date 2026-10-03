@@ -78,3 +78,6 @@ worker269aff3精确集成bdc2cf9；七文件完整主控评审通过，原树三
 非有限边界按native-service-nonfinite-diff审定，仅在本人helper准确比较冻结NON_FINITE；
 原Graph helper既有覆盖边界未改，所有原失败及机械恢复证据留T117树。
 worker730/730不替代当前主线build/dotnet/handoff；正式接受与回执核验以board为准。
+独立核验确认七文件完整历史/模式、base/owner/epoch、三current证据及TRX10+633+87=730，
+其中34项服务测试实际通过，原失败完整保留；6110、NON_FINITE和并发关键断言已核。
+核验限回执/范围/关键断言，不替代主控七文件完整语义审查与当前主线验收。
