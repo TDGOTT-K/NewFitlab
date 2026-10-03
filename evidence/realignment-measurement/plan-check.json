@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "head": "e80ad4eef58c5786acb5cbf442996e85be57e73b",
+  "tasks_sha256": "08bbe205ba647c76d66ac615c175f98ca5c540e74613a437dbcaf4173bb09a9f",
+  "execution_enabled": false,
+  "active_claims": [],
+  "ready_if_user_resumes": [
+    "T127",
+    "T128"
+  ],
+  "write_scopes_disjoint": true,
+  "T129_depends": [
+    "T127",
+    "T128"
+  ],
+  "T126": {
+    "claim_state": "released",
+    "gate": "superseded_reference_contract_do_not_resume"
+  },
+  "reading_bytes": {
+    "T127": 60293,
+    "T128": 132952,
+    "T129": 86925
+  },
+  "note": "Read-only readiness simulation; no claim, launch, model session or automation was created."
+}

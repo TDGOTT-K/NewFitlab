@@ -1,0 +1,37 @@
+{
+  "purpose": "Diagnose full-suite 180-second timeout before setting the next fixed budget",
+  "command": "dotnet test Integration.Tests -c Release --no-build --no-restore --blame-hang-timeout 90s",
+  "total": 921,
+  "passed": 921,
+  "failed": 0,
+  "timing": {
+    "creation": "2026-10-04T04:28:15.1396199+08:00",
+    "queuing": "2026-10-04T04:28:15.1396204+08:00",
+    "start": "2026-10-04T04:28:12.9858845+08:00",
+    "finish": "2026-10-04T04:30:43.7425530+08:00"
+  },
+  "longest_tests": [
+    [
+      "00:00:47.4386656",
+      "NEngine.Integration.Tests.OraclePatch.OraclePatchTests.RepeatedPatchAndBuildCheckTheWholeSetAndKeepIdenticalManifest"
+    ],
+    [
+      "00:00:20.2200868",
+      "NEngine.Integration.Tests.Static.StaticSnapshotQueryTests.FourNativeSnapshotsMatchFrozenBaseInBoundedBatches(id: \"rifter-all-skills\")"
+    ],
+    [
+      "00:00:13.0566604",
+      "NEngine.Integration.Tests.NativeFitting.Graph.EveNativeGraphAdmissionTests.RealPlansUseIndependentFrozenSelectionAndOrderedNumericRoots(name: \"rifter-all-skills\", missile: False)"
+    ],
+    [
+      "00:00:11.7895994",
+      "NEngine.Integration.Tests.EveStaticData.EveStaticDataAdmissionTests.FixedFilesAndEveryOriginalRecordAndNumericBitArePreserved"
+    ],
+    [
+      "00:00:11.0893656",
+      "NEngine.Integration.Tests.NativeFitting.Input.EveFitInstanceAdmissionTests.LegalItemReorderRegeneratesExpectedGraphWithIndependentFrozenStore"
+    ]
+  ],
+  "trx_sha256": "404f002e0ccbdc82367181354b64baf9f4805c508e26fc5303a6f9206b009831",
+  "limitation": "Diagnostic integration run, not a substitute for the fixed full-suite receipt."
+}
