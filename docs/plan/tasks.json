@@ -1176,7 +1176,8 @@
         "tests/NEngine.Integration.Tests/EveStaticData/StaticDataFixture.cs",
         "tests/NEngine.Integration.Tests/NativeFitting/Input/InstanceFixture.cs",
         "tests/NEngine.Integration.Tests/NativeFitting/Effects/Declarative/EffectFixture.cs",
-        "tests/NEngine.Integration.Tests/NativeFitting/Graph/"
+        "tests/NEngine.Integration.Tests/NativeFitting/Graph/NativeGraphFixture.cs",
+        "tests/NEngine.Integration.Tests/NativeFitting/Graph/NativeGraphOracle.cs"
       ],
       "oracle_read": [
         "oracle/raw/src/src/NEngine.Core/Dogma/DogmaGraph.cs",
