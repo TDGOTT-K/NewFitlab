@@ -3,7 +3,8 @@
 状态：T120的e51fd18已完整单包及独立语义审查，精确集成2373b409，
 当前mainbuild-8061294abc64通过50.702秒，但dotnet-e197696db52b在184.171秒超时，
 Integration未完整返回，只有10项架构断言回执，不是923项主线通过。
-本请求核定后继冷投影；T121阅读包211228/220000B，须T120主线accept后才派发。
+本请求核定后继冷投影；T121阅读包214912/220000B，须T120主线accept后才派发。
+实际成员/权限/非有限冻结接法的独立只读预核通过，无需修改现有生产接口或旧helper。
 授权来自static-workflow-scope的同快照解释与CLI/MCP复用，不解除机制或产品门控。
 
 ## 接口与范围
@@ -21,7 +22,8 @@ result直接复用T118 Serialize：Host内部用原InstanceAdmission/GraphAdmiss
 Explanation?.Evaluation构造EveNativeStaticResult，复用既有internal构造，不调用求值。
 嵌入T118完整JSON对象，必须与同一原对象T118独立输出逐字段/字节语义一致；
 可用Utf8JsonWriter.WriteRawValue保留原字节，不修改T118 DTO或另写它的投影逻辑。
-拒绝explanation=null，原状态/错误/五Pending仍在result，不能推断valid/success/complete。
+InstanceRejected/GraphRejected仍正常序列化，explanation=null；原状态/错误/五Pending
+仍在result，不能推断valid/success/complete，也不能把拒绝对象当输出入口错误。
 
 explanation字段顺序为events、slots、reads，各列表严格原序，空为[]，nullable显式null。
 事件保存全部原ReplayEvent字段、原Key、可空RelatedKey与完整原Modifier来源。
@@ -30,6 +32,10 @@ Key仅itemId/attributeId；modifier按T118语义完整selectionIndex/selection/e
 explicitValue（value/origin/source）、origin、baseSource；定义/单位/记录沿原对象，含单位0。
 读取保存RequestIndex/RootOrdinal/Slot/Key及原Result.RequestIndex引用；完整结果位于result.evaluation，
 不重新推断或计算读取规则，故障/Unsupported后的根不能凭槽预计算而成为读取。
+events采用扁平字段：kind/slot/modifierId/operation/sourceKind/relatedSlot/nodeIndex/
+formulaOperation/group/rank，随后input/operand/factor/penalty/result（每项紧跟Bits/Class），
+最后fault/key/relatedKey/modifier；slots采用slot/value/valueBits/valueClass/fault/key/itemId/
+definition/unit/explicitValue/origin/baseSource。reads为requestIndex/rootOrdinal/slot/key/resultRequestIndex。
 这里的事件是初始拓扑求值，读取是有序根访问，不能命名为冻结递归trace或运行历史。
 
 记录仅table/id/status/sources；每来源file含path/bytes/sha256/gitBlob及原line，
@@ -52,6 +58,12 @@ explicitValue（value/origin/source）、origin、baseSource；定义/单位/记
 拒绝优先级、source/assignment/排名/bound故障、默认/缺值/单位0/来源、循环/深度、
 fault遮蔽Unsupported、预计算未读取后缀、空编译集合、全部operation与实际非有限尝试覆盖。
 实际非有限通过合法准入数据触发原Replay取得；不能外构伪造解释结果替代真实生产路径。
+具体正/负非有限用有限±Double.MaxValue的同号加法溢出取得真实Apply；JSON的number=null，
+Bits为真实Infinity原位、Class按符号，Evaluation仍是实际ArithmeticFault/NonFinite。
+该用例沿ServiceAssertions.Check的独立冻结路径核真实NON_FINITE，不能直接套
+ExplanationAssertions.Check的NativeGraphOracle旧ATTRIBUTE_NONFINITE映射；不修改旧helper。
+T121自己的断言再核全部原解释字段和故障尝试。Reads的引用须是原Evaluation同一个Result对象，
+不能只比较索引或用预计算槽代替实际读取。
 全部实际事件字段、空值、Modifier/RelatedKey、槽来源与读取引用精确核对，不只看最终值。
 只读结果/字节所有权、交错/有界并发及改变小数分隔符/负号的culture控制实际断言。
 保留原全部断言/逐位检查；普通路径及T118 JSON输出的原断言不得修改。
