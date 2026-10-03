@@ -267,10 +267,12 @@ type NEngine.Kernel.Runtime.CommandData : System.ValueType [System.IEquatable`1[
   Property Double B
   Property Double C
   Property Double D
+  Property Double Value
   Method Double get_A() Public, HideBySig, SpecialName
   Method Double get_B() Public, HideBySig, SpecialName
   Method Double get_C() Public, HideBySig, SpecialName
   Method Double get_D() Public, HideBySig, SpecialName
+  Method Double get_Value() Public, HideBySig, SpecialName
   Property Int32 Code
   Method Int32 GetHashCode() Public, Virtual, HideBySig
   Method Int32 get_Code() Public, HideBySig, SpecialName
@@ -283,8 +285,8 @@ type NEngine.Kernel.Runtime.CommandData : System.ValueType [System.IEquatable`1[
   Method NEngine.Kernel.Runtime.EntityId get_Subject() Public, HideBySig, SpecialName
   Method NEngine.Kernel.Runtime.EntityId get_Target() Public, HideBySig, SpecialName
   Method System.String ToString() Public, Virtual, HideBySig
-  Constructor Void .ctor(NEngine.Kernel.Runtime.EntityId, NEngine.Kernel.Runtime.EntityId, NEngine.Kernel.Runtime.EntityId, Int32, Int64, Double, Double, Double, Double) Public, HideBySig, SpecialName, RTSpecialName Source:None:required;Target:None:required;Subject:None:required;Code:None:required;Token:None:required;A:None:required;B:Optional, HasDefault:0;C:Optional, HasDefault:0;D:Optional, HasDefault:0
-  Method Void Deconstruct(NEngine.Kernel.Runtime.EntityId ByRef, NEngine.Kernel.Runtime.EntityId ByRef, NEngine.Kernel.Runtime.EntityId ByRef, Int32 ByRef, Int64 ByRef, Double ByRef, Double ByRef, Double ByRef, Double ByRef) Public, HideBySig Source:Out:required;Target:Out:required;Subject:Out:required;Code:Out:required;Token:Out:required;A:Out:required;B:Out:required;C:Out:required;D:Out:required
+  Constructor Void .ctor(NEngine.Kernel.Runtime.EntityId, NEngine.Kernel.Runtime.EntityId, NEngine.Kernel.Runtime.EntityId, Int32, Int64, Double, Double, Double, Double, Double) Public, HideBySig, SpecialName, RTSpecialName Source:None:required;Target:None:required;Subject:None:required;Code:None:required;Token:None:required;Value:None:required;A:Optional, HasDefault:0;B:Optional, HasDefault:0;C:Optional, HasDefault:0;D:Optional, HasDefault:0
+  Method Void Deconstruct(NEngine.Kernel.Runtime.EntityId ByRef, NEngine.Kernel.Runtime.EntityId ByRef, NEngine.Kernel.Runtime.EntityId ByRef, Int32 ByRef, Int64 ByRef, Double ByRef, Double ByRef, Double ByRef, Double ByRef, Double ByRef) Public, HideBySig Source:Out:required;Target:Out:required;Subject:Out:required;Code:Out:required;Token:Out:required;Value:Out:required;A:Out:required;B:Out:required;C:Out:required;D:Out:required
   Method Void set_A(Double) Public, HideBySig, SpecialName value:None:required
   Method Void set_B(Double) Public, HideBySig, SpecialName value:None:required
   Method Void set_C(Double) Public, HideBySig, SpecialName value:None:required
@@ -294,6 +296,7 @@ type NEngine.Kernel.Runtime.CommandData : System.ValueType [System.IEquatable`1[
   Method Void set_Subject(NEngine.Kernel.Runtime.EntityId) Public, HideBySig, SpecialName value:None:required
   Method Void set_Target(NEngine.Kernel.Runtime.EntityId) Public, HideBySig, SpecialName value:None:required
   Method Void set_Token(Int64) Public, HideBySig, SpecialName value:None:required
+  Method Void set_Value(Double) Public, HideBySig, SpecialName value:None:required
 type NEngine.Kernel.Runtime.CommandOrder : System.Enum [System.IComparable,System.IConvertible,System.IFormattable,System.ISpanFormattable] Public, Sealed
   Field Byte value__ Public, SpecialName, RTSpecialName
   Field NEngine.Kernel.Runtime.CommandOrder Emission Public, Static, Literal, HasDefault = 1
