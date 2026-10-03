@@ -1,13 +1,13 @@
 # T900：持续总控授权与运行边界
 
-状态：用户已明确恢复全自动施工；execution_enabled=true、continuous.enabled=true。
-恢复范围见automatic-resume请求；main保留combat-mainline选择，具体goal完成后立即设置下一goal。
+状态：用户要求本轮后暂停供Astra审查；execution_enabled=false、continuous.enabled=false。
+T126未接受候选和失败留树，main保留已接受产物；不启动下一卡或goal，恢复须用户授权。
 
 ## 允许路径与决定
 
 允许更新 docs/COORDINATOR.md、docs/tasks/T900-coordination.md、LEDGER.json 和本卡。
 持续职责不因首批完成或运行满 24 小时而结束；24 小时是用户要求的最低持续时间，不是截止时间。
-恢复授权后的自动唤醒目标为本主任务 newfitlab，间隔 15 分钟；实际状态从工具核对，不创建重复自动化。
+newfitlab自动唤醒暂停，既有15分钟配置保留；实际状态从工具核对，不创建重复自动化。
 自动化和活跃执行者状态仍从实际工具、回执和 board 恢复，不能只凭本卡推定进程还在运行。
 
 ## 调度与通知

@@ -2,7 +2,7 @@
 
 当前 `main` 采用 codex/combat-hardening 的实现作为后续基础，用户选择与范围见
 `docs/requests/T900/combat-mainline.md`。主工作区为 `D:/AI/Workspaces/NewFitlab`。
-自动施工已获用户明确恢复授权，execution_enabled=true；恢复边界见automatic-resume请求。
+用户要求本轮后暂停供Astra审查，execution_enabled=false；T126候选未接受，见T900/t126-frozen-reference-blocker。
 战斗模块作者先读 `docs/specs/combat-authoring.md`，再按局部阅读表进入实现。
 
 正式主控由用户另开的约 250k 会话承担。先读 `docs/COORDINATOR.md` 并运行
