@@ -42,11 +42,8 @@ mock一个通过返回。保留全部原106工具断言与旧数值原位，不�
 
 ## 缓存命中的实际准入边界
 
-独立预审确认：首次合法发现后改父路径为junction，缓存仅is_file/is_dir会跟随目标，
-绕过原link/reparse/escape拒绝。每次复用名称必须重新核声明路径、名称路径与实际card身份；
-只复用Git清单/发现名称。新增同一活跃快照先合法发现再换junction的真实反例，
-packet/fingerprint/input_stamp均须与默认路径一致拒绝。首轮四suite证据保留，尚未accept；
-此明确语义修复只允许第2轮原固定套件，不重建数字后的参考或降低原门槛。
+每次复用名称重新核声明路径、名称路径与实际card身份，不缓存准入结果。
+同快照先合法发现再换junction，packet/fingerprint/input_stamp须与默认路径一致拒绝。
 required=False仍拒绝声明目录变为已有文件、显式文件变为已有目录；保留原
 required or target.exists语义。目录声明中的Git跟踪名称变为目录时，原required=False
 保留名称并报告MISSING，显式快照也必须保持；required=True仍拒绝。
@@ -54,9 +51,7 @@ required or target.exists语义。目录声明中的Git跟踪名称变为目录�
 
 ## 停止后监督对齐
 
-第二独立复审发现缓存名称检查比原目录声明更严格；T900此前的MISSING禁止表述过宽，
-以上精确规则恢复既有默认语义，不改变产品准入。74f29ce及两轮全部证据保留不接受。
-已核原wrapper/CLI退出、exit0，主控仅在原T122树修正缓存名称required条件并补真实Git反例。
-不重启执行者、不进行第三轮worker固定套件；局部反例实际执行，旧固定回执标明已过期。
-监督对齐提交/回执保留原worker HEAD与身份，另明示主控修正HEAD，原回执不覆盖；
-主控完整复审最终产物、精确串行集成，并在main按原四套件完整当前验证后才能accept。
+停止与exit0已核；主控在原树修正过严required条件并补真实Git反例，保持上述默认语义。
+7919b788及持久coordinator-alignment.json明确主控监督对齐，局部12断言真实通过。
+原worker74f29ce/身份/回执不覆盖；旧两轮固定证据过期，不重启或第三轮worker套件。
+最终完整复审与main原四套件全部当前通过才accept，不用局部断言替代固定验证。
