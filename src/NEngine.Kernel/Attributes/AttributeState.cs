@@ -36,8 +36,13 @@ public sealed partial class AttributeState
         public long Generation;
     }
 
-    public AttributeState(AttributeProgram program)
+    private readonly AttributeReplayRecorder? replay;
+
+    public AttributeState(AttributeProgram program) : this(program, null) { }
+
+    private AttributeState(AttributeProgram program, AttributeReplayRecorder? replay)
     {
+        this.replay = replay;
         this.program = program;
         var n = program.SlotCount;
         baseValues = new double[n];
@@ -54,6 +59,12 @@ public sealed partial class AttributeState
     }
 
     public AttributeProgram Program => program;
+
+    internal static AttributeEvaluationReplay ReplayInitial(AttributeProgram program)
+    {
+        var recorder = new AttributeReplayRecorder(program);
+        return recorder.Finish(new AttributeState(program, recorder));
+    }
 
     /// <summary>Number of slot recomputations since construction (deterministic; used by counter gates).</summary>
     public long RecomputeCount { get; private set; }
@@ -173,7 +184,9 @@ public sealed partial class AttributeState
     private bool Recompute(int slot)
     {
         RecomputeCount++;
+        replay?.Start(slot, baseValues[slot], program.Slots[slot].HasBase);
         var fault = Evaluate(slot, out var value);
+        replay?.End(value, fault);
         if (fault != AttributeFault.None) value = double.NaN;
         var changed = fault != faults[slot]
                       || BitConverter.DoubleToInt64Bits(value) != BitConverter.DoubleToInt64Bits(values[slot]);

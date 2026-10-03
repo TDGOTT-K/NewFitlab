@@ -10,6 +10,8 @@
 新增该目录AttributeEvaluationReplay.cs、AttributeReplayRecorder.cs，
 tests/NEngine.Kernel.Tests/Attributes/Replay/、api/NEngine.Kernel.txt、本请求及对应LEDGER。
 不改原算术表达式/排序/故障优先、compiler/快照/哈希、运行注册、build/分析器或旧冻结参考。
+只读既有OracleCases.cs、OracleDifferentialTests.cs、AttributeSnapshotTests.cs及冻结
+DogmaGraph.cs的trace/求值/公式窗口作独立对照，不修改这些helper或冻结期望。
 公开AttributeEvaluationReplay.ReplayInitialEvaluation(AttributeProgram)，返回不可外构封闭结果，
 只读Events与Slots。事件/槽为不可变类型；外部不能获得可写AttributeState或记录器。
 所有数值以原double及可空值保留（含非有限尝试的原位），外层解释协议另卡处理JSON。
@@ -41,3 +43,18 @@ T119仍消费既有服务/输出，不改该执行树、任务卡或权限；接
 T900运行架构授权ne.ps1 api生成新公开快照，完整检查实际变化仅上述接口/模型；
 固定board build→dotnet→handoff，原180/180/60秒、零警告/失败/跳过，当前主线通过才供后继卡。
 正式完成后精确记录main提交/新API、实际证据和未覆盖项，不以共享重放报完整静态解释。
+
+## 实际入口与局部验证
+
+公开结果为AttributeEvaluationReplay，Events/Slots只读且返回事件和值类型副本；
+AttributeReplayEvent保留Kind/Slot/ModifierId/Operation/SourceKind/RelatedSlot/NodeIndex/
+FormulaOperation/Group/Rank/Input/Operand/Factor/Penalty/Result/Fault；
+Slot结果保存Slot/Value/Fault。PenaltyFactor与应用Factor分开，不混淆先排名再应用的阶段。
+私有记录器只在初始重放构造时存在；普通构造的记录器为null，没有事件集合。
+静态身份从原ModifierIds及Order的原ordinal rank映射，不另引入热scratch数组。
+API授权生成后快照只新增三类型和Kind枚举，共97行，既有公开成员无删除/改变。
+局部35断言真实执行全过，含每operation/冻结steps、group/sign/tie、guard跳过、fault停止、
+formula与bound、±0/非有限尝试及只读/并发/普通hash/恢复；仍需完整固定主线验收。
+首次局部编译发现新增测试nullable集合类型不匹配及xUnit2031，已按类型/Single谓词准确修正，
+未删断言或降分析器；原局部TRX保留artifacts/tests/785292bd30534b239aa84e08d4d2964a，
+成功TRX在artifacts/replay-preflight；它们不替代完整suite current证据。

@@ -20,6 +20,12 @@ type NEngine.Kernel.Attributes.AttributeBuildResult : System.ValueType [System.I
   Method Void set_Error(NEngine.Kernel.Attributes.AttributeBuildError) Public, HideBySig, SpecialName value:None:required
   Method Void set_Program(NEngine.Kernel.Attributes.AttributeProgram) Public, HideBySig, SpecialName value:None:required
   Method Void set_Slot(Int32) Public, HideBySig, SpecialName value:None:required
+type NEngine.Kernel.Attributes.AttributeEvaluationReplay : System.Object [] Public, Sealed, BeforeFieldInit
+  Method NEngine.Kernel.Attributes.AttributeEvaluationReplay ReplayInitialEvaluation(NEngine.Kernel.Attributes.AttributeProgram) Public, Static, HideBySig program:None:required
+  Property System.Collections.Generic.IReadOnlyList`1[NEngine.Kernel.Attributes.AttributeReplayEvent] Events
+  Method System.Collections.Generic.IReadOnlyList`1[NEngine.Kernel.Attributes.AttributeReplayEvent] get_Events() Public, HideBySig, SpecialName
+  Property System.Collections.Generic.IReadOnlyList`1[NEngine.Kernel.Attributes.AttributeReplaySlot] Slots
+  Method System.Collections.Generic.IReadOnlyList`1[NEngine.Kernel.Attributes.AttributeReplaySlot] get_Slots() Public, HideBySig, SpecialName
 type NEngine.Kernel.Attributes.AttributeFault : System.Enum [System.IComparable,System.IConvertible,System.IFormattable,System.ISpanFormattable] Public, Sealed
   Field Byte value__ Public, SpecialName, RTSpecialName
   Field NEngine.Kernel.Attributes.AttributeFault AssignmentConflict Public, Static, Literal, HasDefault = 4
@@ -53,6 +59,97 @@ type NEngine.Kernel.Attributes.AttributeProgramBuilder : System.Object [] Public
   Method Void AddFormulaModifier(Int32, System.String, NEngine.Kernel.Attributes.ModifierOperation, Boolean, Int32, System.Collections.Generic.IReadOnlyList`1[NEngine.Kernel.Attributes.FormulaNode], Int32) Public, HideBySig target:None:required;id:None:required;operation:None:required;penaltyEligible:None:required;penaltyGroup:None:required;postfix:None:required;guard:Optional, HasDefault:0
   Method Void AddSlotModifier(Int32, System.String, NEngine.Kernel.Attributes.ModifierOperation, Boolean, Int32, Int32, Int32) Public, HideBySig target:None:required;id:None:required;operation:None:required;penaltyEligible:None:required;penaltyGroup:None:required;sourceSlot:None:required;guard:Optional, HasDefault:0
   Method Void SetBounds(Int32, Int32, Int32) Public, HideBySig slot:None:required;lowerBoundSlot:None:required;upperBoundSlot:None:required
+type NEngine.Kernel.Attributes.AttributeReplayEvent : System.ValueType [System.IEquatable`1[NEngine.Kernel.Attributes.AttributeReplayEvent]] Public, SequentialLayout, Sealed, BeforeFieldInit
+  Method Boolean Equals(NEngine.Kernel.Attributes.AttributeReplayEvent) Public, Final, Virtual, HideBySig, VtableLayoutMask other:None:required
+  Method Boolean Equals(System.Object) Public, Virtual, HideBySig obj:None:required
+  Method Boolean op_Equality(NEngine.Kernel.Attributes.AttributeReplayEvent, NEngine.Kernel.Attributes.AttributeReplayEvent) Public, Static, HideBySig, SpecialName left:None:required;right:None:required
+  Method Boolean op_Inequality(NEngine.Kernel.Attributes.AttributeReplayEvent, NEngine.Kernel.Attributes.AttributeReplayEvent) Public, Static, HideBySig, SpecialName left:None:required;right:None:required
+  Method Int32 GetHashCode() Public, Virtual, HideBySig
+  Property Int32 Slot
+  Method Int32 get_Slot() Public, HideBySig, SpecialName
+  Property NEngine.Kernel.Attributes.AttributeFault Fault
+  Method NEngine.Kernel.Attributes.AttributeFault get_Fault() Public, HideBySig, SpecialName
+  Property NEngine.Kernel.Attributes.AttributeReplayKind Kind
+  Method NEngine.Kernel.Attributes.AttributeReplayKind get_Kind() Public, HideBySig, SpecialName
+  Property System.Nullable`1[NEngine.Kernel.Attributes.FormulaOp] FormulaOperation
+  Method System.Nullable`1[NEngine.Kernel.Attributes.FormulaOp] get_FormulaOperation() Public, HideBySig, SpecialName
+  Property System.Nullable`1[NEngine.Kernel.Attributes.ModifierOperation] Operation
+  Method System.Nullable`1[NEngine.Kernel.Attributes.ModifierOperation] get_Operation() Public, HideBySig, SpecialName
+  Property System.Nullable`1[NEngine.Kernel.Attributes.ModifierSourceKind] SourceKind
+  Method System.Nullable`1[NEngine.Kernel.Attributes.ModifierSourceKind] get_SourceKind() Public, HideBySig, SpecialName
+  Property System.Nullable`1[System.Double] Factor
+  Property System.Nullable`1[System.Double] Input
+  Property System.Nullable`1[System.Double] Operand
+  Property System.Nullable`1[System.Double] Penalty
+  Property System.Nullable`1[System.Double] Result
+  Method System.Nullable`1[System.Double] get_Factor() Public, HideBySig, SpecialName
+  Method System.Nullable`1[System.Double] get_Input() Public, HideBySig, SpecialName
+  Method System.Nullable`1[System.Double] get_Operand() Public, HideBySig, SpecialName
+  Method System.Nullable`1[System.Double] get_Penalty() Public, HideBySig, SpecialName
+  Method System.Nullable`1[System.Double] get_Result() Public, HideBySig, SpecialName
+  Property System.Nullable`1[System.Int32] Group
+  Property System.Nullable`1[System.Int32] NodeIndex
+  Property System.Nullable`1[System.Int32] Rank
+  Property System.Nullable`1[System.Int32] RelatedSlot
+  Method System.Nullable`1[System.Int32] get_Group() Public, HideBySig, SpecialName
+  Method System.Nullable`1[System.Int32] get_NodeIndex() Public, HideBySig, SpecialName
+  Method System.Nullable`1[System.Int32] get_Rank() Public, HideBySig, SpecialName
+  Method System.Nullable`1[System.Int32] get_RelatedSlot() Public, HideBySig, SpecialName
+  Property System.String ModifierId
+  Method System.String ToString() Public, Virtual, HideBySig
+  Method System.String get_ModifierId() Public, HideBySig, SpecialName
+  Constructor Void .ctor(NEngine.Kernel.Attributes.AttributeReplayKind, Int32, System.String, System.Nullable`1[NEngine.Kernel.Attributes.ModifierOperation], System.Nullable`1[NEngine.Kernel.Attributes.ModifierSourceKind], System.Nullable`1[System.Int32], System.Nullable`1[System.Int32], System.Nullable`1[NEngine.Kernel.Attributes.FormulaOp], System.Nullable`1[System.Int32], System.Nullable`1[System.Int32], System.Nullable`1[System.Double], System.Nullable`1[System.Double], System.Nullable`1[System.Double], System.Nullable`1[System.Double], System.Nullable`1[System.Double], NEngine.Kernel.Attributes.AttributeFault) Public, HideBySig, SpecialName, RTSpecialName Kind:None:required;Slot:None:required;ModifierId:Optional, HasDefault:;Operation:Optional, HasDefault:;SourceKind:Optional, HasDefault:;RelatedSlot:Optional, HasDefault:;NodeIndex:Optional, HasDefault:;FormulaOperation:Optional, HasDefault:;Group:Optional, HasDefault:;Rank:Optional, HasDefault:;Input:Optional, HasDefault:;Operand:Optional, HasDefault:;Factor:Optional, HasDefault:;Penalty:Optional, HasDefault:;Result:Optional, HasDefault:;Fault:Optional, HasDefault:None
+  Method Void Deconstruct(NEngine.Kernel.Attributes.AttributeReplayKind ByRef, Int32 ByRef, System.String ByRef, System.Nullable`1[NEngine.Kernel.Attributes.ModifierOperation] ByRef, System.Nullable`1[NEngine.Kernel.Attributes.ModifierSourceKind] ByRef, System.Nullable`1[System.Int32] ByRef, System.Nullable`1[System.Int32] ByRef, System.Nullable`1[NEngine.Kernel.Attributes.FormulaOp] ByRef, System.Nullable`1[System.Int32] ByRef, System.Nullable`1[System.Int32] ByRef, System.Nullable`1[System.Double] ByRef, System.Nullable`1[System.Double] ByRef, System.Nullable`1[System.Double] ByRef, System.Nullable`1[System.Double] ByRef, System.Nullable`1[System.Double] ByRef, NEngine.Kernel.Attributes.AttributeFault ByRef) Public, HideBySig Kind:Out:required;Slot:Out:required;ModifierId:Out:required;Operation:Out:required;SourceKind:Out:required;RelatedSlot:Out:required;NodeIndex:Out:required;FormulaOperation:Out:required;Group:Out:required;Rank:Out:required;Input:Out:required;Operand:Out:required;Factor:Out:required;Penalty:Out:required;Result:Out:required;Fault:Out:required
+  Method Void set_Factor(System.Nullable`1[System.Double]) Public, HideBySig, SpecialName value:None:required
+  Method Void set_Fault(NEngine.Kernel.Attributes.AttributeFault) Public, HideBySig, SpecialName value:None:required
+  Method Void set_FormulaOperation(System.Nullable`1[NEngine.Kernel.Attributes.FormulaOp]) Public, HideBySig, SpecialName value:None:required
+  Method Void set_Group(System.Nullable`1[System.Int32]) Public, HideBySig, SpecialName value:None:required
+  Method Void set_Input(System.Nullable`1[System.Double]) Public, HideBySig, SpecialName value:None:required
+  Method Void set_Kind(NEngine.Kernel.Attributes.AttributeReplayKind) Public, HideBySig, SpecialName value:None:required
+  Method Void set_ModifierId(System.String) Public, HideBySig, SpecialName value:None:required
+  Method Void set_NodeIndex(System.Nullable`1[System.Int32]) Public, HideBySig, SpecialName value:None:required
+  Method Void set_Operand(System.Nullable`1[System.Double]) Public, HideBySig, SpecialName value:None:required
+  Method Void set_Operation(System.Nullable`1[NEngine.Kernel.Attributes.ModifierOperation]) Public, HideBySig, SpecialName value:None:required
+  Method Void set_Penalty(System.Nullable`1[System.Double]) Public, HideBySig, SpecialName value:None:required
+  Method Void set_Rank(System.Nullable`1[System.Int32]) Public, HideBySig, SpecialName value:None:required
+  Method Void set_RelatedSlot(System.Nullable`1[System.Int32]) Public, HideBySig, SpecialName value:None:required
+  Method Void set_Result(System.Nullable`1[System.Double]) Public, HideBySig, SpecialName value:None:required
+  Method Void set_Slot(Int32) Public, HideBySig, SpecialName value:None:required
+  Method Void set_SourceKind(System.Nullable`1[NEngine.Kernel.Attributes.ModifierSourceKind]) Public, HideBySig, SpecialName value:None:required
+type NEngine.Kernel.Attributes.AttributeReplayKind : System.Enum [System.IComparable,System.IConvertible,System.IFormattable,System.ISpanFormattable] Public, Sealed
+  Field Byte value__ Public, SpecialName, RTSpecialName
+  Field NEngine.Kernel.Attributes.AttributeReplayKind Apply Public, Static, Literal, HasDefault = 8
+  Field NEngine.Kernel.Attributes.AttributeReplayKind AssignmentCheck Public, Static, Literal, HasDefault = 7
+  Field NEngine.Kernel.Attributes.AttributeReplayKind BoundRangeCheck Public, Static, Literal, HasDefault = 13
+  Field NEngine.Kernel.Attributes.AttributeReplayKind Factor Public, Static, Literal, HasDefault = 5
+  Field NEngine.Kernel.Attributes.AttributeReplayKind Formula Public, Static, Literal, HasDefault = 3
+  Field NEngine.Kernel.Attributes.AttributeReplayKind LowerApply Public, Static, Literal, HasDefault = 11
+  Field NEngine.Kernel.Attributes.AttributeReplayKind LowerRead Public, Static, Literal, HasDefault = 9
+  Field NEngine.Kernel.Attributes.AttributeReplayKind Penalty Public, Static, Literal, HasDefault = 6
+  Field NEngine.Kernel.Attributes.AttributeReplayKind PenaltyFactor Public, Static, Literal, HasDefault = 4
+  Field NEngine.Kernel.Attributes.AttributeReplayKind SlotEnd Public, Static, Literal, HasDefault = 1
+  Field NEngine.Kernel.Attributes.AttributeReplayKind SlotStart Public, Static, Literal, HasDefault = 0
+  Field NEngine.Kernel.Attributes.AttributeReplayKind Source Public, Static, Literal, HasDefault = 2
+  Field NEngine.Kernel.Attributes.AttributeReplayKind UpperApply Public, Static, Literal, HasDefault = 12
+  Field NEngine.Kernel.Attributes.AttributeReplayKind UpperRead Public, Static, Literal, HasDefault = 10
+type NEngine.Kernel.Attributes.AttributeReplaySlot : System.ValueType [System.IEquatable`1[NEngine.Kernel.Attributes.AttributeReplaySlot]] Public, SequentialLayout, Sealed, BeforeFieldInit
+  Method Boolean Equals(NEngine.Kernel.Attributes.AttributeReplaySlot) Public, Final, Virtual, HideBySig, VtableLayoutMask other:None:required
+  Method Boolean Equals(System.Object) Public, Virtual, HideBySig obj:None:required
+  Method Boolean op_Equality(NEngine.Kernel.Attributes.AttributeReplaySlot, NEngine.Kernel.Attributes.AttributeReplaySlot) Public, Static, HideBySig, SpecialName left:None:required;right:None:required
+  Method Boolean op_Inequality(NEngine.Kernel.Attributes.AttributeReplaySlot, NEngine.Kernel.Attributes.AttributeReplaySlot) Public, Static, HideBySig, SpecialName left:None:required;right:None:required
+  Method Int32 GetHashCode() Public, Virtual, HideBySig
+  Property Int32 Slot
+  Method Int32 get_Slot() Public, HideBySig, SpecialName
+  Property NEngine.Kernel.Attributes.AttributeFault Fault
+  Method NEngine.Kernel.Attributes.AttributeFault get_Fault() Public, HideBySig, SpecialName
+  Property System.Nullable`1[System.Double] Value
+  Method System.Nullable`1[System.Double] get_Value() Public, HideBySig, SpecialName
+  Method System.String ToString() Public, Virtual, HideBySig
+  Constructor Void .ctor(Int32, System.Nullable`1[System.Double], NEngine.Kernel.Attributes.AttributeFault) Public, HideBySig, SpecialName, RTSpecialName Slot:None:required;Value:None:required;Fault:None:required
+  Method Void Deconstruct(Int32 ByRef, System.Nullable`1[System.Double] ByRef, NEngine.Kernel.Attributes.AttributeFault ByRef) Public, HideBySig Slot:Out:required;Value:Out:required;Fault:Out:required
+  Method Void set_Fault(NEngine.Kernel.Attributes.AttributeFault) Public, HideBySig, SpecialName value:None:required
+  Method Void set_Slot(Int32) Public, HideBySig, SpecialName value:None:required
+  Method Void set_Value(System.Nullable`1[System.Double]) Public, HideBySig, SpecialName value:None:required
 type NEngine.Kernel.Attributes.AttributeState : System.Object [] Public, Sealed, BeforeFieldInit
   Method Boolean GetGuard(Int32) Public, HideBySig guard:None:required
   Property Boolean HasPendingChanges

@@ -46,11 +46,19 @@ public sealed partial class AttributeState
             {
                 var bits = BitConverter.DoubleToInt64Bits(s.Source[start]);
                 for (var k = start + 1; k < end; k++)
-                    if (BitConverter.DoubleToInt64Bits(s.Source[k]) != bits) return AttributeFault.AssignmentConflict;
+                    if (BitConverter.DoubleToInt64Bits(s.Source[k]) != bits)
+                    {
+                        replay?.Modifier(AttributeReplayKind.AssignmentCheck, s.Order[k], op,
+                            s.Source[start], s.Source[k], fault: AttributeFault.AssignmentConflict);
+                        return AttributeFault.AssignmentConflict;
+                    }
+                replay?.Modifier(AttributeReplayKind.AssignmentCheck, s.Order[start], op, s.Source[start]);
             }
             for (var k = start; k < end; k++)
             {
                 var source = s.Source[k];
+                var before = value;
+                double? appliedFactor = null;
                 switch (op)
                 {
                     case ModifierOperation.PreAssign:
@@ -65,11 +73,17 @@ public sealed partial class AttributeState
                         break;
                     default:
                         fault = Factor(op, source, out var factor);
+                        replay?.Modifier(AttributeReplayKind.Factor, s.Order[k], op, source,
+                            result: fault == AttributeFault.None ? factor : null, fault: fault);
                         if (fault != AttributeFault.None) return fault;
+                        appliedFactor = factor;
                         value = value * (1 + (factor - 1) * s.Penalty[k]);
                         break;
                 }
-                if (!double.IsFinite(value)) return AttributeFault.NonFinite;
+                fault = double.IsFinite(value) ? AttributeFault.None : AttributeFault.NonFinite;
+                replay?.Modifier(AttributeReplayKind.Apply, s.Order[k], op, before, source,
+                    appliedFactor, s.Penalty[k], value, fault);
+                if (fault != AttributeFault.None) return fault;
             }
             start = end;
         }
@@ -79,17 +93,40 @@ public sealed partial class AttributeState
         double low = 0, high = 0;
         if (hasLow)
         {
+            replay?.Add(new(AttributeReplayKind.LowerRead, slot, RelatedSlot: def.LowerBoundSlot,
+                Result: faults[def.LowerBoundSlot] == AttributeFault.None ? values[def.LowerBoundSlot] : null,
+                Fault: faults[def.LowerBoundSlot]));
             if (faults[def.LowerBoundSlot] != AttributeFault.None) return faults[def.LowerBoundSlot];
             low = values[def.LowerBoundSlot];
         }
         if (hasHigh)
         {
+            replay?.Add(new(AttributeReplayKind.UpperRead, slot, RelatedSlot: def.UpperBoundSlot,
+                Result: faults[def.UpperBoundSlot] == AttributeFault.None ? values[def.UpperBoundSlot] : null,
+                Fault: faults[def.UpperBoundSlot]));
             if (faults[def.UpperBoundSlot] != AttributeFault.None) return faults[def.UpperBoundSlot];
             high = values[def.UpperBoundSlot];
         }
-        if (hasLow && hasHigh && low > high) return AttributeFault.BoundRange;
-        if (hasLow) value = DetMath.Max(value, low);
-        if (hasHigh) value = DetMath.Min(value, high);
+        if (hasLow && hasHigh)
+        {
+            var rangeFault = low > high ? AttributeFault.BoundRange : AttributeFault.None;
+            replay?.Add(new(AttributeReplayKind.BoundRangeCheck, slot, Input: low, Operand: high, Fault: rangeFault));
+            if (rangeFault != AttributeFault.None) return rangeFault;
+        }
+        if (hasLow)
+        {
+            var before = value;
+            value = DetMath.Max(value, low);
+            replay?.Add(new(AttributeReplayKind.LowerApply, slot, RelatedSlot: def.LowerBoundSlot,
+                Input: before, Operand: low, Result: value));
+        }
+        if (hasHigh)
+        {
+            var before = value;
+            value = DetMath.Min(value, high);
+            replay?.Add(new(AttributeReplayKind.UpperApply, slot, RelatedSlot: def.UpperBoundSlot,
+                Input: before, Operand: high, Result: value));
+        }
         result = value;
         return AttributeFault.None;
     }
@@ -119,7 +156,8 @@ public sealed partial class AttributeState
             if (takeStatic)
             {
                 var m = program.Modifiers[si++];
-                var fault = ResolveStatic(m, out var source);
+                var fault = ResolveStatic(si - 1, m, out var source);
+                replay?.Source(si - 1, m, source, fault);
                 if (fault != AttributeFault.None) return fault;
                 s.Set(count++, m.Operation, m.PenaltyEligible, m.PenaltyGroup, m.Order, source);
             }
@@ -134,7 +172,7 @@ public sealed partial class AttributeState
 
     private bool GuardActive(int guard) => guard == 0 || (guard > 0 ? GetGuard(guard - 1) : !GetGuard(-guard - 1));
 
-    private AttributeFault ResolveStatic(CompiledModifier m, out double source)
+    private AttributeFault ResolveStatic(int index, CompiledModifier m, out double source)
     {
         switch (m.SourceKind)
         {
@@ -142,7 +180,7 @@ public sealed partial class AttributeState
                 source = values[m.Source];
                 return faults[m.Source];
             case ModifierSourceKind.Formula:
-                return EvaluateFormula(m.Source, m.SourceLength, out source);
+                return EvaluateFormula(index, m.Source, m.SourceLength, out source);
             default:
                 source = m.Constant;
                 return AttributeFault.None;
@@ -161,6 +199,8 @@ public sealed partial class AttributeState
             if (!s.Eligible[i] || s.Op[i] is ModifierOperation.PreAssign or ModifierOperation.ModAdd
                     or ModifierOperation.ModSubtract or ModifierOperation.PostAssign) continue;
             var fault = Factor(s.Op[i], s.Source[i], out var factor);
+            replay?.Modifier(AttributeReplayKind.PenaltyFactor, s.Order[i], s.Op[i], s.Source[i],
+                result: fault == AttributeFault.None ? factor : null, fault: fault);
             if (fault != AttributeFault.None) return fault;
             if (factor == 1) continue;
             s.Factor[i] = factor;
@@ -177,7 +217,10 @@ public sealed partial class AttributeState
                 var p = s.Index[r - 1];
                 if (s.Group[p] != s.Group[i] || s.Factor[p] < 1 != s.Factor[i] < 1) rank = 0;
             }
-            s.Penalty[i] = StackingPenalty.ForRank(rank++);
+            var assignedRank = rank++;
+            s.Penalty[i] = StackingPenalty.ForRank(assignedRank);
+            replay?.Modifier(AttributeReplayKind.Penalty, s.Order[i], s.Op[i], factor: s.Factor[i],
+                penalty: s.Penalty[i], group: s.Group[i], rank: assignedRank);
         }
         return AttributeFault.None;
     }
@@ -199,7 +242,7 @@ public sealed partial class AttributeState
         }
     }
 
-    private AttributeFault EvaluateFormula(int start, int length, out double result)
+    private AttributeFault EvaluateFormula(int modifier, int start, int length, out double result)
     {
         var stack = scratch.Stack;
         var top = 0;
@@ -208,19 +251,29 @@ public sealed partial class AttributeState
         {
             var node = program.FormulaNodes[n];
             double v;
+            double? leftOperand = null, rightOperand = null;
             switch (node.Op)
             {
                 case FormulaOp.Constant:
                     v = node.Constant;
                     break;
                 case FormulaOp.Slot:
-                    if (faults[node.Slot] != AttributeFault.None) return faults[node.Slot];
+                    if (faults[node.Slot] != AttributeFault.None)
+                    {
+                        replay?.Formula(modifier, n, node, null, null, null, faults[node.Slot]);
+                        return faults[node.Slot];
+                    }
                     v = values[node.Slot];
                     break;
                 default:
                     var right = stack[--top];
                     var left = stack[--top];
-                    if (node.Op == FormulaOp.Divide && right == 0) return AttributeFault.DivideByZero;
+                    leftOperand = left; rightOperand = right;
+                    if (node.Op == FormulaOp.Divide && right == 0)
+                    {
+                        replay?.Formula(modifier, n, node, left, right, null, AttributeFault.DivideByZero);
+                        return AttributeFault.DivideByZero;
+                    }
                     v = node.Op switch
                     {
                         FormulaOp.Add => left + right,
@@ -231,8 +284,10 @@ public sealed partial class AttributeState
                     };
                     break;
             }
-            if (!double.IsFinite(v)) return AttributeFault.NonFinite;
-            if (node.RequirePositive && v <= 0) return AttributeFault.FormulaDomain;
+            var fault = !double.IsFinite(v) ? AttributeFault.NonFinite
+                : node.RequirePositive && v <= 0 ? AttributeFault.FormulaDomain : AttributeFault.None;
+            replay?.Formula(modifier, n, node, leftOperand, rightOperand, v, fault);
+            if (fault != AttributeFault.None) return fault;
             stack[top++] = v;
         }
         result = stack[0];
