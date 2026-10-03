@@ -158,7 +158,7 @@ internal static partial class StaticSnapshotWire
                     NullableString(value, "name"),
                     NullableInt(value, "unitId"),
                     NullableDouble(value, "defaultValue"),
-                    RequiredBoolean(value, "stackable"),
+                    DefaultBoolean(value, "stackable"),
                     NullableInt(value, "minAttributeId"),
                     NullableInt(value, "maxAttributeId"))))
                 throw new JsonException("Duplicate definition.");
@@ -178,11 +178,11 @@ internal static partial class StaticSnapshotWire
             var id = RequiredString(item, "id");
             var skills = ParseIntMap(item, "requiredSkills");
             var attributes = ParseValues(item, "attributes");
-            var metadata = new StaticItemMetadata(id, RequiredInt32(item, "typeId"),
-                RequiredInt32(item, "groupId"), RequiredInt32(item, "categoryId"),
+            var metadata = new StaticItemMetadata(id, DefaultInt32(item, "typeId"),
+                DefaultInt32(item, "groupId"), DefaultInt32(item, "categoryId"),
                 RequiredString(item, "ownerId"), RequiredString(item, "shipId"),
                 NullableString(item, "locationId"), NullableString(item, "otherId"),
-                RequiredBoolean(item, "online"), RequiredBoolean(item, "overheated"),
+                DefaultBoolean(item, "online", true), DefaultBoolean(item, "overheated"),
                 new ReadOnlyDictionary<int, int>(skills),
                 new ReadOnlyDictionary<int, StaticValueMetadata>(attributes));
             if (!result.TryAdd(id, metadata)) throw new JsonException("Duplicate item: " + id);
@@ -238,9 +238,9 @@ internal static partial class StaticSnapshotWire
                 ? ParseFormula(formulaElement, 0)
                 : null;
             result.Add(new(id, RequiredString(modifier, "sourceId"),
-                RequiredInt32(modifier, "sourceAttribute"), RequiredString(modifier, "targetId"),
-                RequiredInt32(modifier, "targetAttribute"), RequiredInt32(modifier, "operation"),
-                RequiredBoolean(modifier, "penaltyEligible"), RequiredInt32(modifier, "effectId"),
+                DefaultInt32(modifier, "sourceAttribute"), RequiredString(modifier, "targetId"),
+                DefaultInt32(modifier, "targetAttribute"), DefaultInt32(modifier, "operation"),
+                DefaultBoolean(modifier, "penaltyEligible"), DefaultInt32(modifier, "effectId"),
                 NullableString(modifier, "penaltyGroup") ?? "default", formula));
         }
         return result;

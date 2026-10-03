@@ -114,6 +114,13 @@ public sealed class StaticSnapshotAdmissionTests
             .Single(item => item["id"]!.GetValue<string>() == "empty");
         emptyItem.Remove("requiredSkills");
         emptyItem.Remove("attributes");
+        foreach (var field in new[] { "typeId", "groupId", "categoryId", "online", "overheated" })
+            emptyItem.Remove(field);
+        definitions["7"]!.AsObject().Remove("stackable");
+        var defaultModifier = graph["modifiers"]!.AsArray().OfType<JsonObject>()
+            .Single(item => item["id"]!.GetValue<string>() == "default-fields");
+        foreach (var field in new[] { "operation", "penaltyEligible", "effectId" })
+            defaultModifier.Remove(field);
         var formulaModifier = graph["modifiers"]!.AsArray().OfType<JsonObject>()
             .Single(item => item["id"]!.GetValue<string>() == "formula");
         var formula = formulaModifier["formula"]!.AsObject();
@@ -129,10 +136,34 @@ public sealed class StaticSnapshotAdmissionTests
             ["definitions"] = graph["definitions"]!.DeepClone(),
         };
         node["graph"] = reordered;
+        Assert.Equal(snapshot.GraphHash, Wire.Hash(Wire.Parse<DogmaGraph>(reordered.ToJsonString())));
         var query = new[] { new StaticAttributeQuery("ship", 1) };
         var accepted = StaticSnapshotAdmission.Compile(
             node.ToJsonString(), Binding(snapshot), query);
         Assert.True(accepted.Accepted, accepted.Error + " at " + accepted.Location);
+        var admitted = accepted.Value!.Snapshot;
+        var empty = admitted.Items["empty"];
+        Assert.Equal(0, empty.TypeId);
+        Assert.Equal(0, empty.GroupId);
+        Assert.Equal(0, empty.CategoryId);
+        Assert.True(empty.Online);
+        Assert.False(empty.Overheated);
+        Assert.False(admitted.Definitions[7].Stackable);
+        var modifier = admitted.Modifiers.Single(item => item.Id == "default-fields");
+        Assert.Equal(0, modifier.Operation);
+        Assert.Equal(0, modifier.EffectId);
+        Assert.False(modifier.PenaltyEligible);
+
+        foreach (var wrongKind in new JsonNode?[] { null, JsonValue.Create("true") })
+        {
+            var invalid = node.DeepClone().AsObject();
+            var invalidItem = invalid["graph"]!["items"]!.AsArray().OfType<JsonObject>()
+                .Single(item => item["id"]!.GetValue<string>() == "empty");
+            invalidItem["online"] = wrongKind?.DeepClone();
+            var rejection = StaticSnapshotAdmission.Compile(invalid.ToJsonString(), Binding(snapshot), query);
+            Assert.Equal(StaticAdmissionError.InvalidDocument, rejection.Error);
+            Assert.Contains("online", rejection.Location, StringComparison.Ordinal);
+        }
 
         var equivalentDouble = ReplaceFirst(node.ToJsonString(), "\"value\":0", "\"value\":0.0");
         var lexicalAccepted = StaticSnapshotAdmission.Compile(
@@ -218,6 +249,8 @@ public sealed class StaticSnapshotAdmissionTests
         graph.Definitions.Add(6,
             new DogmaAttribute(6, string.Empty, null, null, true) with { Name = null! });
         graph.Items.Add(new DogmaItem { Id = "empty", OwnerId = "owner", ShipId = "ship" });
+        graph.Definitions.Add(7, new(7, "not-stackable", null, 1, false));
+        graph.Modifiers.Add(new("default-fields", "ship", 1, "ship", 7, 0, false, 0));
         graph.Modifiers.Add(new("formula", "ship", 1, "ship", 1, 1, true, 3, "formula",
             new() { Operation = "add", Arguments =
             [new() { Operation = "constant", Constant = 1 },
