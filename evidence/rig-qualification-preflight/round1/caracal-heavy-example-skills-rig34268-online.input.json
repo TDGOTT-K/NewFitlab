@@ -1,0 +1,85 @@
+{
+  "inventory": null,
+  "schemaVersion": 1,
+  "id": "caracal-heavy",
+  "buildNumber": 3503375,
+  "name": null,
+  "tags": [],
+  "shipTypeId": 621,
+  "tacticalModeTypeId": null,
+  "omittedSkills": "untrained",
+  "skills": {
+    "3327": 5,
+    "3330": 5,
+    "33092": 5,
+    "3334": 5,
+    "3319": 5,
+    "3321": 5,
+    "3324": 5
+  },
+  "items": [
+    {
+      "mutation": null,
+      "id": "launcher1",
+      "typeId": 501,
+      "chargeTypeId": 209,
+      "slotIndex": 0,
+      "online": true,
+      "active": false,
+      "overheated": false
+    },
+    {
+      "mutation": null,
+      "id": "launcher2",
+      "typeId": 501,
+      "chargeTypeId": 209,
+      "slotIndex": 1,
+      "online": true,
+      "active": false,
+      "overheated": false
+    },
+    {
+      "mutation": null,
+      "id": "launcher3",
+      "typeId": 501,
+      "chargeTypeId": 209,
+      "slotIndex": 2,
+      "online": true,
+      "active": false,
+      "overheated": false
+    },
+    {
+      "mutation": null,
+      "id": "launcher4",
+      "typeId": 501,
+      "chargeTypeId": 209,
+      "slotIndex": 3,
+      "online": true,
+      "active": false,
+      "overheated": false
+    },
+    {
+      "mutation": null,
+      "id": "launcher5",
+      "typeId": 501,
+      "chargeTypeId": 209,
+      "slotIndex": 4,
+      "online": true,
+      "active": false,
+      "overheated": false
+    },
+    {
+      "id": "rig1",
+      "typeId": 34268,
+      "slotIndex": 0,
+      "online": true,
+      "active": false,
+      "overheated": false
+    }
+  ],
+  "subsystems": [],
+  "drones": [],
+  "fighters": [],
+  "implants": [],
+  "boosters": []
+}
