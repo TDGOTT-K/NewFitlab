@@ -3,20 +3,25 @@ import time
 from pathlib import Path
 
 from .evidence import catalog
-from .model import git, packet, read_json
+from .model import AssetDiscovery, git, packet, read_json
 
 
-def coordinator_packet(root, plan, tasks, board, *, evidence=None):
+def coordinator_packet(root, plan, tasks, board, *, evidence=None, discovery=None):
+    if discovery is None:
+        with AssetDiscovery(root) as discovery:
+            return coordinator_packet(root, plan, tasks, board, evidence=evidence, discovery=discovery)
+    discovery.check_root(root)
     config = read_json(Path(root) / "docs/plan/coordinator.json")
     reading = packet(root, {"read": config["read"], "card": config["role_card"],
-                            "read_budget_bytes": config["read_budget_bytes"], "id": "coordinator"})
+                            "read_budget_bytes": config["read_budget_bytes"], "id": "coordinator"},
+                     discovery=discovery)
     state = board.coordinator_state()
     messages = board.inbox(state["cursor"], limit=21)
     page = [{**m, "body": m["body"][:600], "body_truncated": len(m["body"]) > 600} for m in messages[:20]]
     if evidence is None:
-        evidence = catalog(root, plan["suites"])
+        evidence = catalog(root, plan["suites"], discovery=discovery)
     claims = board.claims()
-    accepted = board.accepted(tasks, plan, evidence=evidence)
+    accepted = board.accepted(tasks, plan, evidence=evidence, discovery=discovery)
     ready = board.ready(plan, tasks, accepted=accepted, claims=claims)
     after_start = ready if plan["execution_enabled"] else board.ready(
         {**plan, "execution_enabled": True}, tasks, accepted=accepted, claims=claims)
