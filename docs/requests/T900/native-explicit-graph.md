@@ -27,9 +27,12 @@ T112旧snapshot的Source/IndexSha256与FitHash不是原生计划的数据身份�
 不直接改T112公开入口或让普通执行者擅改公共契约。
 
 门控核对材料限：T115接受后的实际API/规格；T114计划和输入规格；T113数据模型；
-src/NEngine.Dogma/Model、Compiler与Validation；T112准入/求值桥梁及既有编译规格。
+src/NEngine.Dogma/DogmaModel.cs、DogmaProgramCompiler.cs、GraphValidation.cs与RootClosure.cs；
+T112准入/求值桥梁及既有编译规格。
 冻结数值语义复用已接受基础，不扩读整个EveFitting或其他机制helper。
 编排新卡前列精确路径、正文/机器材料与预算，普通任务仍只读其固定包。
+查询先用空根验证整个图，再筛合法读值根；未查结构错误不能由未知或缺值查询隐藏。
+128层限制保留有序根缓存规则；循环/深度Unsupported不得伪装成冻结数值故障。
 
 ## 有界差分与交付
 
