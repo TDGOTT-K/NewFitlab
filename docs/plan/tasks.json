@@ -1100,6 +1100,61 @@
       "read_budget_bytes": 300000,
       "session_timeout_seconds": 14400,
       "suites": ["build", "dotnet", "handoff"]
+    },
+    {
+      "id": "T116",
+      "title": "原生实例显式图与有序根查询",
+      "kind": "execution",
+      "depends": ["T115"],
+      "gate": "native_explicit_graph_contract_review",
+      "card": "docs/tasks/T116.md",
+      "read": [
+        "AGENTS.md", "ARCHITECTURE.md", "LEDGER.json", "docs/COORDINATION.md", "docs/ACCEPTANCE.md",
+        "docs/requests/T900/native-explicit-graph.md", "docs/requests/T900/native-declarative-effects.md",
+        "docs/specs/attribute-compiler.md",
+        "docs/specs/native-fit-instances.md", "docs/specs/native-declarative-effects.md",
+        "src/NEngine.Admission/EveStaticData/EveStaticDataModels.cs",
+        "src/NEngine.Admission/NativeFitting/Input/EveFitInstanceAdmission.cs",
+        "src/NEngine.Admission/NativeFitting/Instances/EveFitInstancePlan.cs",
+        "src/NEngine.Admission/NativeFitting/Effects/Declarative/",
+        "src/NEngine.Admission/NativeFitting/Effects/Selectors/",
+        "src/NEngine.Admission/NativeFitting/Graph/",
+        "src/NEngine.Admission/Static/StaticSnapshotTypes.cs",
+        "src/NEngine.Admission/Static/StaticSnapshotEvaluation.cs",
+        "src/NEngine.Admission/NEngine.Admission.csproj",
+        "src/NEngine.Dogma/DogmaModel.cs", "src/NEngine.Dogma/DogmaProgramCompiler.cs",
+        "src/NEngine.Dogma/GraphValidation.cs", "src/NEngine.Dogma/RootClosure.cs",
+        "src/NEngine.Kernel/Attributes/AttributeState.cs", "src/NEngine.Kernel/Attributes/AttributeTypes.cs",
+        "tests/NEngine.Integration.Tests/NativeFitting/Input/InstanceFixture.cs",
+        "tests/NEngine.Integration.Tests/EveStaticData/StaticDataFixture.cs",
+        "tests/NEngine.Integration.Tests/NEngine.Integration.Tests.csproj"
+      ],
+      "oracle_read": [
+        "oracle/raw/src/src/NEngine.Core/Dogma/DogmaGraph.cs",
+        "oracle/raw/src/src/NEngine.Core/Dogma/DogmaGraphCopy.cs",
+        "oracle/raw/src/src/NEngine.Core/Dogma/DogmaDeclarativeModifiers.cs",
+        "oracle/raw/src/src/NEngine.Core/Dogma/EveSemanticTargets.cs"
+      ],
+      "machine_read": [
+        "tests/fixtures/eve-static-data/",
+        "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json",
+        "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-all-skills.request.json",
+        "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.request.json",
+        "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-all-skills.request.json"
+      ],
+      "write": [
+        "src/NEngine.Admission/NativeFitting/Graph/",
+        "tests/NEngine.Integration.Tests/NativeFitting/Graph/",
+        "docs/specs/native-explicit-graph.md", "docs/requests/T116/"
+      ],
+      "outputs": [
+        "src/NEngine.Admission/NativeFitting/Graph/EveNativeGraphAdmission.cs",
+        "tests/NEngine.Integration.Tests/NativeFitting/Graph/EveNativeGraphAdmissionTests.cs",
+        "docs/specs/native-explicit-graph.md"
+      ],
+      "read_budget_bytes": 200000,
+      "session_timeout_seconds": 14400,
+      "suites": ["build", "dotnet", "handoff"]
     }
   ],
   "suites": {
