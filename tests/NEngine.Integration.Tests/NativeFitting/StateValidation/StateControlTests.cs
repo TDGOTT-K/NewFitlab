@@ -42,7 +42,7 @@ public sealed class StateControlTests
 
     internal static StaticDataFixture Control(string shape)
     {
-        var files = ApplicationFixture.Files(modifiers: []);
+        var files = EffectFixture.Control(9000, []);
         ApplicationFixture.AddEffect(files, 16, 1);
         ApplicationFixture.AddEffect(files, 9001, 0);
         ApplicationFixture.AddEffect(files, 9002, 1);

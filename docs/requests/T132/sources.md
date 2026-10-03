@@ -17,5 +17,11 @@ InstanceBuilder 的实例/声明原序生成；ApplicationFixture 与 EffectFixt
 ApplicationStateTests 与 JumpPortalApplicationTests 的已核控制布局；固定 ne/oracle/patch 工具及项目引用。
 这些是当前状态机制与验证入口的直接依赖，不复制或修改共享实现、原参考样本或冻结源码。
 
+独立状态控制从 `EffectFixture.Control(9000, [])` 初始化，再显式声明 effect16 与各 shape，
+不依赖普通应用夹具自动补资源元数据。补读主线 `ac5cb8d2d91fcc207071111161870c89f83f9471`
+的 `ApplicationFixture.cs` 1–30：Files 自动添加 effect12/16 定义及四个资源属性默认值，
+不自动添加模块 effect16 引用。JumpPortal 控制没有重复添加这些定义或属性；其显式效果引用、
+精确签名正反例及未迁移舰效果覆盖口径保留。
+
 控制用例中的未知舰效果只表达完整覆盖未迁移；不裁冻结图、改期望或用测试自写规则冒充 oracle。
 状态诊断列表没有全图成功含义。主应用接入仍属于 T129。
