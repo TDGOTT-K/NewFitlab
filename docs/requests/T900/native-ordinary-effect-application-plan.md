@@ -35,6 +35,13 @@ DeclaredStates absent保持可区分；仅已审普通gate求值时按冻结缺�
 NativeGraphOracle.Assemble只展开给定选择，不能用新选择反推自动应用期望；
 五成功样本必须取冻结Compile的完整ExportGraph及Analysis.Coverage/SemanticBindings。
 
+T126签名建议已局部审定：主控独立解析原数据，83对/60效果的完整raw记录及表中
+metadata、七标志、原序modifier均一致；按三栏规则实施，不扩大合法tuple。
+guid的None表示JSON null，区别于absent与空字符串。24控制为固定输入数上限。
+测试可反射已封存DLL所需public成员/参数元数据并调用Wire.Parse<EveFitRequest>、
+EveFitting.Compile、ExportGraph().Graph及Analysis；不扩读实现正文或猜JSON设置。
+完整图定义不得裁剪。参考已封存，依赖成功路径可施工；通过仍需完整差分及独立评审。
+
 先身份核对，再按实例/effect原序核签名与冻结dispatch。已审skill132和七marker直接覆盖；
 准确匹配的普通声明才走通用gate及T115。通用武器9/34/101且cat1/2在gate后为outside，
 其他未知category、特殊helper命中、空adapter及未审签名明确能力拒绝。
