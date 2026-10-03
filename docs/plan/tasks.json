@@ -695,7 +695,8 @@
     "title": "普通自动配装到同一图消费者的闭环",
     "depends": [
       "T127",
-      "T128"
+      "T128",
+      "T130"
     ],
     "read": [
       "AGENTS.md",
@@ -716,6 +717,8 @@
       "docs/specs/native-ordinary-effect-application.md",
       "tests/NEngine.Integration.Tests/NativeFitting/Reference/",
       "docs/requests/T900/ordinary-host-result-contract.md",
+      "docs/requests/T900/online-resource-edge-contract.md",
+      "docs/specs/native-online-resource-edges.md",
       "docs/specs/native-static-service.md",
       "docs/specs/native-static-explanation.md"
     ],
@@ -744,6 +747,45 @@
       "dotnet",
       "handoff"
     ],
+    "machine_read": [
+      "tests/fixtures/eve-static-data/",
+      "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json",
+      "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.request.json"
+    ]
+  },
+  {
+    "id": "T130",
+    "title": "在线模块资源边接入普通静态主路径",
+    "depends": ["T127", "T128"],
+    "read": [
+      "AGENTS.md", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "docs/plan/next-wave.md",
+      "docs/requests/T900/online-resource-edge-contract.md", "docs/specs/native-reference-contract.md",
+      "docs/specs/native-ordinary-effect-application.md", "docs/specs/native-declarative-effects.md",
+      "docs/specs/native-explicit-graph.md", "src/NEngine.Admission/EveStaticData/EveStaticDataModels.cs",
+      "src/NEngine.Admission/NativeFitting/Instances/EveFitInstancePlan.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/Application/",
+      "src/NEngine.Admission/NativeFitting/Effects/Declarative/EveDeclarativeEffectModels.cs",
+      "src/NEngine.Admission/NativeFitting/Graph/EveNativeGraphAdmission.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Reference/",
+      "tests/NEngine.Integration.Tests/NativeFitting/Input/InstanceFixture.cs",
+      "tests/NEngine.Integration.Tests/EveStaticData/StaticDataFixture.cs"
+    ],
+    "oracle_read": [],
+    "write": [
+      "src/NEngine.Admission/NativeFitting/Effects/OnlineResources/",
+      "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectApplication.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/Declarative/EveDeclarativeEffectModels.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/OnlineResources/",
+      "docs/specs/native-online-resource-edges.md", "docs/specs/native-ordinary-effect-application.md",
+      "docs/requests/T130/"
+    ],
+    "outputs": [
+      "src/NEngine.Admission/NativeFitting/Effects/OnlineResources/EveOnlineResourceEdges.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/OnlineResources/OnlineResourceEdgeTests.cs",
+      "docs/specs/native-online-resource-edges.md"
+    ],
+    "kind": "execution", "card": "docs/tasks/T130.md", "read_budget_bytes": 220000,
+    "session_timeout_seconds": 14400, "suites": ["build", "dotnet", "handoff"],
     "machine_read": [
       "tests/fixtures/eve-static-data/",
       "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json",
