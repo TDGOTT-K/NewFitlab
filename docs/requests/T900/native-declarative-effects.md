@@ -19,14 +19,14 @@ EveModifierMetadata 保留 Raw 与 Function、Domain、Operation、ModifiedAttri
 ModifyingAttributeId、SkillTypeId、GroupId、EffectId 等字段；首来源及全部来源由记录保留。
 上述数据准入身份不表示对应 effect 的规则或 payload 已获执行资格。
 
-T114 的实际类型、成员及控制夹具入口仍须主控从接受提交核对，不能由执行者猜测。
+T114 的实际类型、成员及控制夹具入口已由主控从e8297e1/主线6044128核对。
 必须能取得 source lookup、实例 ID/type/category/group、ship/owner/location/other 关系、
 RequiredSkills、独立声明状态和所需显式属性；同时核对数据 binding、输入 SHA 和只读容器。
 成员不足时由 T900 建立局部契约修复卡，依赖施工停在该点，不给普通执行者公共契约修改权。
 
 ## 需核定的新接口
 
-建议入口命名为 EveDeclarativeEffectExpansion.Compile；以下是职责契约，尚非冻结 C# 签名：
+入口命名为 EveDeclarativeEffectExpansion.Compile；职责及冻结签名见下文：
 
 - 输入：一个已准入实例计划、其同 binding 的已准入静态数据、明确 source ID 和 effect ID。
   source 必须来自该实例计划；effect 与声明来源必须可追溯。外部无效选取在准入边界拒绝，
@@ -98,3 +98,42 @@ TargetIds、ConsumerState、ExecutionState、RuleVersion 全部属于差分字�
 
 此门控可由正式主控按 T900 自主处理；没有新增产品、兼容或业务取舍时无需客户决策。
 单 effect 验收只证明该局部展开契约，后继装配仍须处理应用策略、整图资格及相应差分。
+
+## 已核定消费契约
+
+T114 e8297e1精确集成6044128，主线build-aba6a31c7f88、dotnet-dab07fb88583
+492/492零失败/跳过及handoff-c94c3b281947通过，board已接受。
+EveFitInstancePlan不可外构，公开Data、Binding、SubsetSha256、SourceManifestSha256、InputSha256、
+Definitions、Instances、DeclaredStates、Diagnostics；五后续职责仍Pending。
+EveFitInstance公开Id/TypeId/GroupId/CategoryId、OwnerId/ShipId/LocationId/OtherId、Online/Overheated、
+Attributes（Value/Origin/Source）、RequiredSkills及TypeSource，容器真正只读。
+真实入参通过EveFitInstanceAdmission.Compile(bytes, admittedData)取得，不能猜成员或绕过准入。
+
+冻结冷入口：EveDeclarativeEffectExpansion.Compile(EveFitInstancePlan instances,
+AdmittedEveStaticData data, string sourceId, int effectId)返回EveDeclarativeEffectResult。
+先比较Binding全部字段、SubsetSha256和SourceManifestSha256，再验证source/effect存在；
+不同对象的同一身份数据可用，身份不同明确DataBinding失败。随后才按原ordinal展开声明。
+该入口检视指定已存在effect的声明，不决定该effect是否应在source上应用；应用选择留给装配。
+不要求额外source→effect安装状态，也不把调用成功提升为effects或运行资格已准入。
+
+结果应有只读Expansion、Error与SemanticBindings。成功Expansion不可外构，公开InputSha256、
+Binding、SubsetSha256、SourceManifestSha256、SourceId、EffectId、EffectSource、Edges与State。
+State枚举为RequiresAdapter、ResolvedNoTargets、ResolvedTargets；失败单列枚举类别、冻结Code、
+Path及ModifierIndex。RequiresAdapter只表示空modifierInfo待adapter分类，不声称应用资格。
+错误时Expansion为空且不发布部分边；冻结链中已产生的semantic诊断保留有序只读列表。
+SemanticBindings的BindingState/ConsumerState/ExecutionState必须是覆盖冻结字符串的枚举，
+其余所有字段和RuleVersion原样保留；不能以一个bool合并consumer与execution状态。
+Edges保留Id/SourceId/SourceAttribute/TargetId/TargetAttribute/Operation/PenaltyEligible/EffectId/
+PenaltyGroup以及无Formula。Operation保留Int32，不先窄化；未知外部选择与声明故障分开表达。
+
+测试夹具从InstanceFixture.Control/BasicRequest/Bytes和StaticDataFixture公开准入生成，
+原32位身份、原文件和来源门槛不放宽。测试专属Store只用封存T113数据，沿独立fixture实现，
+不改现有Input测试或共用fixture。图转换只从真正已准入plan复制字段至冻结DogmaGraph用于期望值。
+冻结Operation/Bind是internal，允许测试期反射调用这两个冻结方法并展开TargetInvocationException；
+禁止反射创建或改写新Admitted/Plan，生产不得反射或引用旧Core。
+Resolve直接调用冻结公开EveSemanticTargets.Resolve，按Operation→Resolve→Bind原序生成期望边/诊断，
+逐字段及原64位比较，不能手抄期望代码、只比hash、排序诊断或拿旧产物缓存冒充执行。
+至少一份固定真实plan的已存在effect与控制图都执行上述比较；所有状态、原ordinal和故障前缀比较。
+缺必需成员的新增位置化拒绝用结构控制验证，原冻结EngineException则比精确Code与诊断顺序。
+实例计划已保证非空context的引用存在及ship category6；不为制造坏context增生产后门。
+空OtherId/structureID及未知domain/function、缺过滤器仍通过真正准入plan和声明控制比较。

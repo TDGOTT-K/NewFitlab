@@ -1044,7 +1044,6 @@
       "title": "单effect声明修改器展开",
       "kind": "execution",
       "depends": ["T114"],
-      "gate": "native_declarative_instance_contract_review",
       "card": "docs/tasks/T115.md",
       "read": [
         "AGENTS.md",
@@ -1055,6 +1054,7 @@
         "docs/requests/T900/native-declarative-effects.md",
         "docs/requests/T900/native-declarative-sources/",
         "docs/specs/eve-static-data.md",
+        "docs/specs/native-fit-instances.md",
         "src/NEngine.Admission/EveStaticData/",
         "src/NEngine.Admission/NativeFitting/Input/",
         "src/NEngine.Admission/NativeFitting/Instances/",
@@ -1063,7 +1063,7 @@
         "src/NEngine.Admission/NEngine.Admission.csproj",
         "tests/NEngine.Integration.Tests/NEngine.Integration.Tests.csproj",
         "tests/NEngine.Integration.Tests/EveStaticData/StaticDataFixture.cs",
-        "tests/NEngine.Integration.Tests/NativeFitting/Input/",
+        "tests/NEngine.Integration.Tests/NativeFitting/Input/InstanceFixture.cs",
         "tests/NEngine.Integration.Tests/Dogma/Fixtures/NativeFixtureSource.cs",
         "tests/NEngine.Integration.Tests/Dogma/Fixtures/NativeFixtureExporter.cs",
         "tests/NEngine.Integration.Tests/Dogma/Fixtures/native-graphs.json"
