@@ -50,8 +50,8 @@ SDK 可用 `NENGINE_DOTNET_ROOT` 指向固定 10.0.401；无本地 SDK 时复用
 
 ## 开启后续施工
 
-首批及静态阶段授权见 first-wave-authorization 与 static-workflow-scope；目前自动施工已暂停。
-用户恢复授权后再开启执行；战斗模板卡须按 combat-mainline 请求更新实际路径及局部读包。
+首批及静态阶段授权见 first-wave-authorization、static-workflow-scope 与 automatic-resume；
+用户已明确恢复全自动执行与 goal 接续。战斗模板卡仍须按 combat-mainline 请求更新实际路径及局部读包。
 `docs/plan/tasks.json` 的 execution_enabled 与 LEDGER.mode 对应施工阶段；
 阶段切换后运行 handoff suite 刷新证据，不由客户逐项调度。
 之后主控按 COORDINATION 执行 ready → launch → poll/inbox → 检查/集成/验证 → accept 循环。
