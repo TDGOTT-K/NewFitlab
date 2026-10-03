@@ -1,7 +1,8 @@
 # T900：原生身份与有序查询解释的有界接法
 
-状态：后继普通卡的局部契约预核；T119仍运行，共享Replay尚待当前main固定验收。
-不派工、不将预核写成解释可用。依赖接受后再建正式卡、核阅读预算并启动真实执行者。
+状态：T119精确集成aa62c04、main890/890及固定build/handoff通过并正常accept；
+共享Replay已完整主线验证。T120正式卡阅读包204157/260000B，真实执行epoch1已启动，
+基线516e9e7、worktree T120-1；预核与启动不代表解释产物已经验收。
 授权来自static-workflow-scope、native-static-explanation；Kernel共享入口见native-static-replay。
 
 ## 目标与实际缺口

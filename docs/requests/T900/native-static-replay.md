@@ -1,6 +1,7 @@
 # T900：内核初始属性求值的有界冷重放契约
 
-状态：实际算术解释预核及独立审查通过；T900自主审定以下局部公共契约施工。
+状态：公共冷重放已实现，完整九文件/新增97行API及38项控制经独立审查；
+当前main build-1b4c9578be4a、dotnet-09b47baf8dec(890/890)、handoff-41356baa330e通过。
 授权来自static-workflow-scope及T900架构继任职责；不将Kernel/API权限授予普通执行者。
 这是后继原生解释所必需的共享观测，不改变游戏规则、完整机制迁移或现有运行资格。
 
@@ -53,15 +54,14 @@ Slot结果保存Slot/Value/Fault。PenaltyFactor与应用Factor分开，不混�
 私有记录器只在初始重放构造时存在；普通构造的记录器为null，没有事件集合。
 静态身份从原ModifierIds及Order的原ordinal rank映射，不另引入热scratch数组。
 API授权生成后快照只新增三类型和Kind枚举，共97行，既有公开成员无删除/改变。
-局部35用例真实执行全过，含每operation/冻结steps、group/sign/tie、guard跳过、fault停止、
-formula与bound、±0/非有限尝试及只读/并发/普通hash/恢复；仍需完整固定主线验收。
+38用例在完整主线TRX中实际通过，含每operation/冻结steps、group/sign/tie、guard跳过、fault停止、
+formula与bound、±0/非有限尝试及只读/并发/普通hash/恢复；独立Factor和assignment覆盖完整。
 首次局部编译发现新增测试nullable集合类型不匹配及xUnit2031，已按类型/Single谓词准确修正，
 未删断言或降分析器；原局部TRX保留artifacts/tests/785292bd30534b239aa84e08d4d2964a，
 成功TRX在artifacts/replay-preflight；它们不替代完整suite current证据。
 九文件独立实现审查确认原表达式/顺序/故障优先、readonly/API、普通零记录分配及
 guard跳过身份映射，无生产阻断项；要求补强独立Factor原位、排名失败优先于冲突assignment、
 重复相同位模式assignment保留两来源/两应用。新增控制覆盖这些观测边界，不改生产/冻结。
-7305e4a已补三项控制并经独立差分审查，无新增阻断或错误期望；局部用例成为38项，
-补强后尚未运行完整固定suite，不能以审查代替实际执行证据。
+7305e4a三项控制经独立差分审查，无新增阻断或错误期望；完整main固定套件已实际执行。
 AssignmentCheck表示整个operation组检查结果；成功记录第一来源，冲突记录首个不同来源及
-第一来源，不宣称每一次比较都是事件。完整主线suite通过前不报完整解释可用。
+第一来源，不宣称每一次比较都是事件。共享API通过不代表原生解释或完整静态产品可用。
