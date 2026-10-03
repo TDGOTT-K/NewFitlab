@@ -47,8 +47,8 @@ JumpPortal默认例外暂明确拒绝，不复制ReviewedEffect或宣称其生�
 
 固定成功样本为Rifter原请求、仅模块顺序反转、全部模块Online=false、全部Active=true、
 全部Overheated=true，共5份，均真实冻结重算；Active/Overheated变体保持Online=true。
-每份有序根固定ship的37/51/192/1267及全部实例显式属性中前16个按实例/属性原序的唯一根，
-AllowDeclaredDefault按实际准入资格设置，不补零或隐藏fault；不超过现有256根上限。
+每份有序根固定ship/37，再gun1、gun2、gun3各51/54/64/158/160，共16根/80结果，
+已由真实plan核存在；AllowDeclaredDefault按实际准入资格设置，不补零或隐藏fault。
 Caracal原请求定位首个真实空adapter拒绝，保此前coverage/semantic但不发布Plan，不删除其技能。
 控制样本最多24份，固定列名/数量/原输入，涵盖身份、同ID异source、重复effect ordinal、
 missing/empty、absent状态、marker先于gate、特殊先Validate不能inactive跳过、cat0离线仍应用、
