@@ -88,8 +88,13 @@ Unsupported），两者均直接T118.Serialize输出，不额外包装或推断�
 error固定category/path/line/bytePosition/field/id/detail/otherSource；没有取得的字段显式null。
 Data逐成员保存原Category/Path/Line/Field/Id/Detail/OtherSource，bytePosition=null；
 OtherSource保留原File全部身份、Line、RawLine、Raw；不伪造服务阶段或输入hash。
-JsonException使用实际Path/LineNumber/BytePositionInLine，文档路径另放path；不自造位置。
+JsonException.Path放error.field，文档文件路径放error.path；实际0基LineNumber/
+BytePositionInLine直接保留，不与T113原1基line归一，不自造位置。
+Argument阶段category=Argument；Protocol为Json/Schema/DuplicateField；File为Path/Io，
+Data为原枚举名字。规格和测试须固定这些值，不任意填写相近状态字符串。
 仅准确文件读取/路径解析与控制JSON解析边界处理预期异常，不catch服务/数值/任意Exception。
 
 独立回执审查确认T118七文件全部历史/哈希、三current回执及TRX764/764，输出34/34，
 原六失败留存；本核定基于正式主线输出，不凭执行树helper或旧聊天建立接口。
+独立单包契约审查确认五路径入口、实际Success成员、完整OtherSource及现有DLL/SDK接法，
+路径/真实进程/无写回验收和卡/任务图权限一致，无公共接口缺口；不替代T119产物评审。
