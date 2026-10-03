@@ -64,7 +64,8 @@ internal sealed class TimelineModule(int initialEntities) : ISimulationModule
                 break;
             default: throw new KernelFaultException(KernelFault.Registration);
         }
-        row = row with { LastEvent = context.Emit((int)code, entity, EntityId.None, row.Value, row.LastEvent) };
+        var last = context.Emit((int)code, entity, EntityId.None, EntityId.None, row.Value, row.LastEvent);
+        row = row with { LastEvent = last };
         rows.Write(entity, row);
     }
 }

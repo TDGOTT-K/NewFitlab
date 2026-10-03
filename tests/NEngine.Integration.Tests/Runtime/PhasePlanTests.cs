@@ -97,11 +97,12 @@ public sealed class PhasePlanTests
         public void Bind(ModuleContext context) => sink = context.ReadTable<Row>(new(1), 0);
         public void Handle(in ScheduledEvent item, ModuleContext context)
         {
-            if (id.Value == 0) context.Send(new(1), item.Data.Entity, new(0, 0), 0, 0, item.Data.Value);
+            if (id.Value == 0)
+                context.Send(new(1), new(item.Data.Entity, new(0, 0), EntityId.None, 0, 0, item.Data.Value));
             else table.Write(new(0, 0), sink.Read(new(0, 0)));
         }
         public void Apply(in DeferredCommand command, ModuleContext context) =>
-            table.Write(new(0, 0), new Row(table.Read(new(0, 0)).Value * 10 + command.Value));
+            table.Write(new(0, 0), new Row(table.Read(new(0, 0)).Value * 10 + command.Data.Value));
         public void Settle(ModuleContext context) { }
     }
 }

@@ -88,6 +88,7 @@
     "外部检查点/回放文件、完整脚本与控制回放、派生剧本和控制视野"
   ],
   "foundation_bridges": {
+    "combat_skeleton": "main采用32d4104的战斗基础：4组冻结对决逐字段逐位验证；只读定义、注册BoundaryBuffer、领域Commands、TableWriter.View、codec叶字段反例与同定义恢复/分叉；完整机制/性能/跨平台未验收，证据以current为准",
     "eve_static_data": "T113独立31原文件/12表冷准入、完整原记录/来源、七核心metadata及引用、显式/默认值原位；已精确集成并主线接受，仅数据与来源，当前性以board为准，效果与构图未验收",
     "attribute_compiler": "静态 DAG 根闭包、公式、界限、槽映射和有序根缓存；T103 四真实图13051根适配产物，验收以 board current 为准",
     "attribute_checkpoint": "注册属性表自动结算/销毁/快照/哈希，保存守卫/动态池/句柄代次/待重算",
@@ -104,6 +105,13 @@
     "patched_oracle": "T105 十二数学原字节/542源/19文件39机械替换/零blocking已独立审查并集成；dotnet 直接绑定预封存资产，身份证据单独核验；固定Windows数学参考接受以 current 为准，非完整EVE或跨平台证明"
   },
   "coordination": {
+    "mainline": {
+      "branch": "main",
+      "selected_implementation": "32d41047350cfca0a509543676c844f0d92b5730",
+      "decision": "docs/requests/T900/combat-mainline.md",
+      "module_entry": "docs/specs/combat-authoring.md",
+      "selection_resumes_dispatch": false
+    },
     "entry": "docs/COORDINATOR.md",
     "role_card": "docs/tasks/T900-coordination.md",
     "context_target": "approximately 250k",

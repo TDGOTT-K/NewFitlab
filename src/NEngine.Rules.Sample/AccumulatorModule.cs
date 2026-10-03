@@ -29,12 +29,13 @@ internal sealed class AccumulatorModule(ModuleId receiver) : ISimulationModule
     public void Bind(ModuleContext context) { }
 
     public void Handle(in ScheduledEvent item, ModuleContext context) =>
-        context.Send(receiver, item.Data.Entity, item.Data.Entity, item.Data.Code, item.Data.Token, item.Data.Value);
+        context.Send(receiver, new(item.Data.Entity, item.Data.Entity, EntityId.None, item.Data.Code, item.Data.Token,
+            item.Data.Value));
 
     public void Apply(in DeferredCommand command, ModuleContext context)
     {
-        var old = rows.Read(command.Target);
-        rows.Write(command.Target, new AccumulatorRow(old.Value + command.Value, old.Applied + 1));
+        var old = rows.Read(command.Data.Target);
+        rows.Write(command.Data.Target, new AccumulatorRow(old.Value + command.Data.Value, old.Applied + 1));
     }
 
     public void Settle(ModuleContext context) { }

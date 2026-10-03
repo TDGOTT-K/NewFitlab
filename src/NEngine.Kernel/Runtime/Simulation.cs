@@ -80,8 +80,9 @@ public sealed class Simulation
         return true;
     }
 
-    internal long Emit(ModuleId module, int code, EntityId source, EntityId target, long cause, double value) =>
-        journal.Emit(TimeUs, Phase, module, code, source, target, cause, value);
+    internal long Emit(ModuleId module, int code, EntityId source, EntityId target, EntityId subject, long cause,
+        double value, int reason) =>
+        journal.Emit(TimeUs, Phase, module, code, source, target, subject, cause, value, reason);
 
     public DomainEvent[] DrainEvents()
     {
@@ -89,12 +90,11 @@ public sealed class Simulation
         return journal.Drain();
     }
 
-    internal void Send(ModuleId receiver, ModuleId producer, EntityId source, EntityId target,
-        int code, long token, double value)
+    internal void Send(ModuleId receiver, ModuleId producer, in CommandData data)
     {
         if (commands.Count >= Definition.BoundaryBudget || nextCommand == long.MaxValue)
             throw new KernelFaultException(KernelFault.BoundaryBudget);
-        commands.Add(new(receiver, producer, source, target, code, token, value, nextCommand++));
+        commands.Add(new(receiver, producer, data, nextCommand++));
     }
 
     internal void DestroyEntity(EntityId entity)
@@ -136,6 +136,7 @@ public sealed class Simulation
                     Settle();
                 } while (queue.Count > 0 && queue.Peek().Data.TimeUs == TimeUs && queue.Peek().Data.Phase == Phase);
             }
+            RequireEmptyWorkspace();
             atBoundary = true;
             started = true;
         }
@@ -157,7 +158,7 @@ public sealed class Simulation
             {
                 Spend();
                 var command = applying[i];
-                if (command.Target != EntityId.None && !Entities.IsAlive(command.Target)) continue;
+                if (command.Data.Target != EntityId.None && !Entities.IsAlive(command.Data.Target)) continue;
                 var receiver = command.Receiver.Value;
                 modules[receiver].Apply(command, contexts[receiver]);
                 dirty[receiver] = true;
@@ -178,7 +179,7 @@ public sealed class Simulation
 
     private static int CompareCommands(DeferredCommand a, DeferredCommand b)
     {
-        var order = a.Source.Index.CompareTo(b.Source.Index);
+        var order = a.Data.Source.Index.CompareTo(b.Data.Source.Index);
         if (order != 0) return order;
         order = a.Producer.Value.CompareTo(b.Producer.Value);
         return order != 0 ? order : a.Sequence.CompareTo(b.Sequence);
@@ -212,6 +213,8 @@ public sealed class Simulation
     {
         if (!ReferenceEquals(snapshot.Definition, Definition))
             throw new KernelFaultException(KernelFault.SnapshotMismatch);
+        for (var m = 0; m < contexts.Length; m++)
+            for (var b = 0; b < contexts[m].BoundaryBuffers.Count; b++) contexts[m].BoundaryBuffers[b].Clear();
         for (var m = 0; m < contexts.Length; m++)
             for (var t = 0; t < contexts[m].Tables.Count; t++) contexts[m].Tables[t].Restore(snapshot.Tables[m][t]);
         queue.Restore(snapshot.Queue);
@@ -257,5 +260,17 @@ public sealed class Simulation
     private void RequireBoundary()
     {
         if (!atBoundary || commands.Count != 0) throw new KernelFaultException(KernelFault.TimeOrder);
+        RequireEmptyWorkspace();
     }
+
+    private void RequireEmptyWorkspace()
+    {
+        for (var m = 0; m < contexts.Length; m++)
+            for (var b = 0; b < contexts[m].BoundaryBuffers.Count; b++)
+                if (!contexts[m].BoundaryBuffers[b].IsEmpty)
+                    throw new KernelFaultException(KernelFault.UnsettledScratch);
+    }
+
+    /// <summary>Read API published by a module during Initialize; cold lookup for hosts and adapters.</summary>
+    public T Api<T>(ModuleId owner) where T : class => contexts[owner.Value].Published<T>();
 }

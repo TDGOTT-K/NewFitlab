@@ -1,14 +1,18 @@
 # 接手入口
 
+当前 `main` 采用 codex/combat-hardening 的实现作为后续基础，用户选择与范围见
+`docs/requests/T900/combat-mainline.md`。主工作区为 `D:/AI/Workspaces/NewFitlab`。
+自动施工仍处于用户暂停状态，execution_enabled=false；选择主线不等于恢复派工。
+战斗模块作者先读 `docs/specs/combat-authoring.md`，再按局部阅读表进入实现。
+
 正式主控由用户另开的约 250k 会话承担。先读 `docs/COORDINATOR.md` 并运行
 `python scripts/board.py coordinator`；不需要加载准备会话的历史，也不等待准备者继续处理技术问题。
 用户准备正式开工时，可把 `docs/COORDINATOR-PROMPT.md` 的全文作为新主控首条消息；
 该提示词包含首批施工授权，尚未打算开工时只指定接任角色即可。
 
-当前范围是新主控组织的有界静态贯通；首批基础已全部集成且真实执行链路通过。
-用户要求总控继续，以可验收小卡推进，不把首批完成或 ready 暂时为空当成施工终点。
-下一卡与边界见 docs/requests/T900/static-workflow-scope.md 和 T112。
-运行框架与协作工具存在，但 EVE 产品功能尚未迁移验收；纵切契约门控保持关闭。
+首批基础已集成且真实执行链路通过；静态贯通范围见 static-workflow-scope 和 T112。
+战斗骨架已包含四组冻结对决差分，以及只读定义、工作区生命周期、领域发送端和状态行覆盖检查。
+这些有限证据不等于完整 EVE 产品验收；纵切契约门控保持关闭。恢复施工须基于用户后续授权。
 历史产品与用户决定仍可从 `doc/ClaudeCode-上下文交接.md` 定向溯源。
 
 公共桥梁接法：静态属性见 `docs/specs/attribute-compiler.md`，运行属性/快照见
@@ -46,8 +50,8 @@ SDK 可用 `NENGINE_DOTNET_ROOT` 指向固定 10.0.401；无本地 SDK 时复用
 
 ## 开启后续施工
 
-用户已明确授权首批施工并在完成后要求继续；初始决策见 first-wave-authorization 请求，
-当前静态范围见 `docs/requests/T900/static-workflow-scope.md`。
+首批及静态阶段授权见 first-wave-authorization 与 static-workflow-scope；目前自动施工已暂停。
+用户恢复授权后再开启执行；战斗模板卡须按 combat-mainline 请求更新实际路径及局部读包。
 `docs/plan/tasks.json` 的 execution_enabled 与 LEDGER.mode 对应施工阶段；
 阶段切换后运行 handoff suite 刷新证据，不由客户逐项调度。
 之后主控按 COORDINATION 执行 ready → launch → poll/inbox → 检查/集成/验证 → accept 循环。

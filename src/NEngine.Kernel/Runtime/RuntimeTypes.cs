@@ -21,6 +21,7 @@ public enum KernelFault : byte
     SnapshotMismatch,
     Registration,
     EventCausality,
+    UnsettledScratch,
 }
 
 /// <summary>A broken compiled contract or exhausted deterministic resource budget; never swallowed.</summary>
@@ -34,9 +35,15 @@ public readonly record struct EventSeed(
 
 public readonly record struct ScheduledEvent(EventSeed Data, long Sequence);
 
-public readonly record struct DeferredCommand(
-    ModuleId Receiver, ModuleId Producer, EntityId Source, EntityId Target, int Code,
-    long Token, double Value, long Sequence);
+/// <summary>
+/// Fixed, copyable command payload. Value is the primary scalar; A..D carry an optional four-component vector
+/// (for example damage types). Receivers define the meaning per Code and wrap it in typed helpers, so the
+/// kernel never boxes or allocates per command.
+/// </summary>
+public readonly record struct CommandData(EntityId Source, EntityId Target, EntityId Subject, int Code, long Token,
+    double Value, double A = 0, double B = 0, double C = 0, double D = 0);
+
+public readonly record struct DeferredCommand(ModuleId Receiver, ModuleId Producer, CommandData Data, long Sequence);
 
 /// <summary>Stable module ids and phase ordinals are assigned by the admitted ruleset, not discovery order.</summary>
 public interface IModuleFactory

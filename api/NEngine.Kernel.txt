@@ -258,6 +258,58 @@ type NEngine.Kernel.Runtime.AdmittedSimulation : System.Object [] Public, Sealed
   Method Int32 get_MaxBufferedEvents() Public, HideBySig, SpecialName
   Method Int32 get_MaxEvents() Public, HideBySig, SpecialName
   Method Int32 get_PhaseCount() Public, HideBySig, SpecialName
+type NEngine.Kernel.Runtime.BoundaryBuffer`1[T] : System.Object [NEngine.Kernel.Runtime.IBoundaryBuffer] Public, Sealed, BeforeFieldInit
+  Property Int32 Capacity
+  Property Int32 Count
+  Method Int32 get_Capacity() Public, HideBySig, SpecialName
+  Method Int32 get_Count() Public, HideBySig, SpecialName
+  Property System.ReadOnlySpan`1[T] Items
+  Method System.ReadOnlySpan`1[T] get_Items() Public, HideBySig, SpecialName
+  Property T& Item [Int32]
+  Method T& get_Item(Int32) Public, HideBySig, SpecialName index:None:required
+  Method Void Add(T ByRef) Public, HideBySig item:In:required
+  Method Void Clear() Public, Final, Virtual, HideBySig, VtableLayoutMask
+  Method Void Sort(Int32, Int32, System.Collections.Generic.IComparer`1[T]) Public, HideBySig start:None:required;length:None:required;comparer:None:required
+  Method Void Sort(System.Collections.Generic.IComparer`1[T]) Public, HideBySig comparer:None:required
+type NEngine.Kernel.Runtime.CommandData : System.ValueType [System.IEquatable`1[NEngine.Kernel.Runtime.CommandData]] Public, SequentialLayout, Sealed, BeforeFieldInit
+  Method Boolean Equals(NEngine.Kernel.Runtime.CommandData) Public, Final, Virtual, HideBySig, VtableLayoutMask other:None:required
+  Method Boolean Equals(System.Object) Public, Virtual, HideBySig obj:None:required
+  Method Boolean op_Equality(NEngine.Kernel.Runtime.CommandData, NEngine.Kernel.Runtime.CommandData) Public, Static, HideBySig, SpecialName left:None:required;right:None:required
+  Method Boolean op_Inequality(NEngine.Kernel.Runtime.CommandData, NEngine.Kernel.Runtime.CommandData) Public, Static, HideBySig, SpecialName left:None:required;right:None:required
+  Property Double A
+  Property Double B
+  Property Double C
+  Property Double D
+  Property Double Value
+  Method Double get_A() Public, HideBySig, SpecialName
+  Method Double get_B() Public, HideBySig, SpecialName
+  Method Double get_C() Public, HideBySig, SpecialName
+  Method Double get_D() Public, HideBySig, SpecialName
+  Method Double get_Value() Public, HideBySig, SpecialName
+  Property Int32 Code
+  Method Int32 GetHashCode() Public, Virtual, HideBySig
+  Method Int32 get_Code() Public, HideBySig, SpecialName
+  Property Int64 Token
+  Method Int64 get_Token() Public, HideBySig, SpecialName
+  Property NEngine.Kernel.Runtime.EntityId Source
+  Property NEngine.Kernel.Runtime.EntityId Subject
+  Property NEngine.Kernel.Runtime.EntityId Target
+  Method NEngine.Kernel.Runtime.EntityId get_Source() Public, HideBySig, SpecialName
+  Method NEngine.Kernel.Runtime.EntityId get_Subject() Public, HideBySig, SpecialName
+  Method NEngine.Kernel.Runtime.EntityId get_Target() Public, HideBySig, SpecialName
+  Method System.String ToString() Public, Virtual, HideBySig
+  Constructor Void .ctor(NEngine.Kernel.Runtime.EntityId, NEngine.Kernel.Runtime.EntityId, NEngine.Kernel.Runtime.EntityId, Int32, Int64, Double, Double, Double, Double, Double) Public, HideBySig, SpecialName, RTSpecialName Source:None:required;Target:None:required;Subject:None:required;Code:None:required;Token:None:required;Value:None:required;A:Optional, HasDefault:0;B:Optional, HasDefault:0;C:Optional, HasDefault:0;D:Optional, HasDefault:0
+  Method Void Deconstruct(NEngine.Kernel.Runtime.EntityId ByRef, NEngine.Kernel.Runtime.EntityId ByRef, NEngine.Kernel.Runtime.EntityId ByRef, Int32 ByRef, Int64 ByRef, Double ByRef, Double ByRef, Double ByRef, Double ByRef, Double ByRef) Public, HideBySig Source:Out:required;Target:Out:required;Subject:Out:required;Code:Out:required;Token:Out:required;Value:Out:required;A:Out:required;B:Out:required;C:Out:required;D:Out:required
+  Method Void set_A(Double) Public, HideBySig, SpecialName value:None:required
+  Method Void set_B(Double) Public, HideBySig, SpecialName value:None:required
+  Method Void set_C(Double) Public, HideBySig, SpecialName value:None:required
+  Method Void set_Code(Int32) Public, HideBySig, SpecialName value:None:required
+  Method Void set_D(Double) Public, HideBySig, SpecialName value:None:required
+  Method Void set_Source(NEngine.Kernel.Runtime.EntityId) Public, HideBySig, SpecialName value:None:required
+  Method Void set_Subject(NEngine.Kernel.Runtime.EntityId) Public, HideBySig, SpecialName value:None:required
+  Method Void set_Target(NEngine.Kernel.Runtime.EntityId) Public, HideBySig, SpecialName value:None:required
+  Method Void set_Token(Int64) Public, HideBySig, SpecialName value:None:required
+  Method Void set_Value(Double) Public, HideBySig, SpecialName value:None:required
 type NEngine.Kernel.Runtime.CommandOrder : System.Enum [System.IComparable,System.IConvertible,System.IFormattable,System.ISpanFormattable] Public, Sealed
   Field Byte value__ Public, SpecialName, RTSpecialName
   Field NEngine.Kernel.Runtime.CommandOrder Emission Public, Static, Literal, HasDefault = 1
@@ -267,34 +319,22 @@ type NEngine.Kernel.Runtime.DeferredCommand : System.ValueType [System.IEquatabl
   Method Boolean Equals(System.Object) Public, Virtual, HideBySig obj:None:required
   Method Boolean op_Equality(NEngine.Kernel.Runtime.DeferredCommand, NEngine.Kernel.Runtime.DeferredCommand) Public, Static, HideBySig, SpecialName left:None:required;right:None:required
   Method Boolean op_Inequality(NEngine.Kernel.Runtime.DeferredCommand, NEngine.Kernel.Runtime.DeferredCommand) Public, Static, HideBySig, SpecialName left:None:required;right:None:required
-  Property Double Value
-  Method Double get_Value() Public, HideBySig, SpecialName
-  Property Int32 Code
   Method Int32 GetHashCode() Public, Virtual, HideBySig
-  Method Int32 get_Code() Public, HideBySig, SpecialName
   Property Int64 Sequence
-  Property Int64 Token
   Method Int64 get_Sequence() Public, HideBySig, SpecialName
-  Method Int64 get_Token() Public, HideBySig, SpecialName
-  Property NEngine.Kernel.Runtime.EntityId Source
-  Property NEngine.Kernel.Runtime.EntityId Target
-  Method NEngine.Kernel.Runtime.EntityId get_Source() Public, HideBySig, SpecialName
-  Method NEngine.Kernel.Runtime.EntityId get_Target() Public, HideBySig, SpecialName
+  Property NEngine.Kernel.Runtime.CommandData Data
+  Method NEngine.Kernel.Runtime.CommandData get_Data() Public, HideBySig, SpecialName
   Property NEngine.Kernel.Runtime.ModuleId Producer
   Property NEngine.Kernel.Runtime.ModuleId Receiver
   Method NEngine.Kernel.Runtime.ModuleId get_Producer() Public, HideBySig, SpecialName
   Method NEngine.Kernel.Runtime.ModuleId get_Receiver() Public, HideBySig, SpecialName
   Method System.String ToString() Public, Virtual, HideBySig
-  Constructor Void .ctor(NEngine.Kernel.Runtime.ModuleId, NEngine.Kernel.Runtime.ModuleId, NEngine.Kernel.Runtime.EntityId, NEngine.Kernel.Runtime.EntityId, Int32, Int64, Double, Int64) Public, HideBySig, SpecialName, RTSpecialName Receiver:None:required;Producer:None:required;Source:None:required;Target:None:required;Code:None:required;Token:None:required;Value:None:required;Sequence:None:required
-  Method Void Deconstruct(NEngine.Kernel.Runtime.ModuleId ByRef, NEngine.Kernel.Runtime.ModuleId ByRef, NEngine.Kernel.Runtime.EntityId ByRef, NEngine.Kernel.Runtime.EntityId ByRef, Int32 ByRef, Int64 ByRef, Double ByRef, Int64 ByRef) Public, HideBySig Receiver:Out:required;Producer:Out:required;Source:Out:required;Target:Out:required;Code:Out:required;Token:Out:required;Value:Out:required;Sequence:Out:required
-  Method Void set_Code(Int32) Public, HideBySig, SpecialName value:None:required
+  Constructor Void .ctor(NEngine.Kernel.Runtime.ModuleId, NEngine.Kernel.Runtime.ModuleId, NEngine.Kernel.Runtime.CommandData, Int64) Public, HideBySig, SpecialName, RTSpecialName Receiver:None:required;Producer:None:required;Data:None:required;Sequence:None:required
+  Method Void Deconstruct(NEngine.Kernel.Runtime.ModuleId ByRef, NEngine.Kernel.Runtime.ModuleId ByRef, NEngine.Kernel.Runtime.CommandData ByRef, Int64 ByRef) Public, HideBySig Receiver:Out:required;Producer:Out:required;Data:Out:required;Sequence:Out:required
+  Method Void set_Data(NEngine.Kernel.Runtime.CommandData) Public, HideBySig, SpecialName value:None:required
   Method Void set_Producer(NEngine.Kernel.Runtime.ModuleId) Public, HideBySig, SpecialName value:None:required
   Method Void set_Receiver(NEngine.Kernel.Runtime.ModuleId) Public, HideBySig, SpecialName value:None:required
   Method Void set_Sequence(Int64) Public, HideBySig, SpecialName value:None:required
-  Method Void set_Source(NEngine.Kernel.Runtime.EntityId) Public, HideBySig, SpecialName value:None:required
-  Method Void set_Target(NEngine.Kernel.Runtime.EntityId) Public, HideBySig, SpecialName value:None:required
-  Method Void set_Token(Int64) Public, HideBySig, SpecialName value:None:required
-  Method Void set_Value(Double) Public, HideBySig, SpecialName value:None:required
 type NEngine.Kernel.Runtime.DomainEvent : System.ValueType [System.IEquatable`1[NEngine.Kernel.Runtime.DomainEvent]] Public, SequentialLayout, Sealed, BeforeFieldInit
   Method Boolean Equals(NEngine.Kernel.Runtime.DomainEvent) Public, Final, Virtual, HideBySig, VtableLayoutMask other:None:required
   Method Boolean Equals(System.Object) Public, Virtual, HideBySig obj:None:required
@@ -304,7 +344,9 @@ type NEngine.Kernel.Runtime.DomainEvent : System.ValueType [System.IEquatable`1[
   Method Double get_Value() Public, HideBySig, SpecialName
   Property Int32 Code
   Method Int32 GetHashCode() Public, Virtual, HideBySig
+  Property Int32 Reason
   Method Int32 get_Code() Public, HideBySig, SpecialName
+  Method Int32 get_Reason() Public, HideBySig, SpecialName
   Property Int64 CauseSequence
   Property Int64 Sequence
   Property Int64 TimeUs
@@ -312,22 +354,26 @@ type NEngine.Kernel.Runtime.DomainEvent : System.ValueType [System.IEquatable`1[
   Method Int64 get_Sequence() Public, HideBySig, SpecialName
   Method Int64 get_TimeUs() Public, HideBySig, SpecialName
   Property NEngine.Kernel.Runtime.EntityId Source
+  Property NEngine.Kernel.Runtime.EntityId Subject
   Property NEngine.Kernel.Runtime.EntityId Target
   Method NEngine.Kernel.Runtime.EntityId get_Source() Public, HideBySig, SpecialName
+  Method NEngine.Kernel.Runtime.EntityId get_Subject() Public, HideBySig, SpecialName
   Method NEngine.Kernel.Runtime.EntityId get_Target() Public, HideBySig, SpecialName
   Property NEngine.Kernel.Runtime.ModuleId Module
   Method NEngine.Kernel.Runtime.ModuleId get_Module() Public, HideBySig, SpecialName
   Property NEngine.Kernel.Runtime.PhaseId Phase
   Method NEngine.Kernel.Runtime.PhaseId get_Phase() Public, HideBySig, SpecialName
   Method System.String ToString() Public, Virtual, HideBySig
-  Constructor Void .ctor(Int64, Int64, NEngine.Kernel.Runtime.PhaseId, NEngine.Kernel.Runtime.ModuleId, Int32, NEngine.Kernel.Runtime.EntityId, NEngine.Kernel.Runtime.EntityId, Int64, Double) Public, HideBySig, SpecialName, RTSpecialName Sequence:None:required;TimeUs:None:required;Phase:None:required;Module:None:required;Code:None:required;Source:None:required;Target:None:required;CauseSequence:None:required;Value:None:required
-  Method Void Deconstruct(Int64 ByRef, Int64 ByRef, NEngine.Kernel.Runtime.PhaseId ByRef, NEngine.Kernel.Runtime.ModuleId ByRef, Int32 ByRef, NEngine.Kernel.Runtime.EntityId ByRef, NEngine.Kernel.Runtime.EntityId ByRef, Int64 ByRef, Double ByRef) Public, HideBySig Sequence:Out:required;TimeUs:Out:required;Phase:Out:required;Module:Out:required;Code:Out:required;Source:Out:required;Target:Out:required;CauseSequence:Out:required;Value:Out:required
+  Constructor Void .ctor(Int64, Int64, NEngine.Kernel.Runtime.PhaseId, NEngine.Kernel.Runtime.ModuleId, Int32, NEngine.Kernel.Runtime.EntityId, NEngine.Kernel.Runtime.EntityId, NEngine.Kernel.Runtime.EntityId, Int64, Double, Int32) Public, HideBySig, SpecialName, RTSpecialName Sequence:None:required;TimeUs:None:required;Phase:None:required;Module:None:required;Code:None:required;Source:None:required;Target:None:required;Subject:None:required;CauseSequence:None:required;Value:None:required;Reason:None:required
+  Method Void Deconstruct(Int64 ByRef, Int64 ByRef, NEngine.Kernel.Runtime.PhaseId ByRef, NEngine.Kernel.Runtime.ModuleId ByRef, Int32 ByRef, NEngine.Kernel.Runtime.EntityId ByRef, NEngine.Kernel.Runtime.EntityId ByRef, NEngine.Kernel.Runtime.EntityId ByRef, Int64 ByRef, Double ByRef, Int32 ByRef) Public, HideBySig Sequence:Out:required;TimeUs:Out:required;Phase:Out:required;Module:Out:required;Code:Out:required;Source:Out:required;Target:Out:required;Subject:Out:required;CauseSequence:Out:required;Value:Out:required;Reason:Out:required
   Method Void set_CauseSequence(Int64) Public, HideBySig, SpecialName value:None:required
   Method Void set_Code(Int32) Public, HideBySig, SpecialName value:None:required
   Method Void set_Module(NEngine.Kernel.Runtime.ModuleId) Public, HideBySig, SpecialName value:None:required
   Method Void set_Phase(NEngine.Kernel.Runtime.PhaseId) Public, HideBySig, SpecialName value:None:required
+  Method Void set_Reason(Int32) Public, HideBySig, SpecialName value:None:required
   Method Void set_Sequence(Int64) Public, HideBySig, SpecialName value:None:required
   Method Void set_Source(NEngine.Kernel.Runtime.EntityId) Public, HideBySig, SpecialName value:None:required
+  Method Void set_Subject(NEngine.Kernel.Runtime.EntityId) Public, HideBySig, SpecialName value:None:required
   Method Void set_Target(NEngine.Kernel.Runtime.EntityId) Public, HideBySig, SpecialName value:None:required
   Method Void set_TimeUs(Int64) Public, HideBySig, SpecialName value:None:required
   Method Void set_Value(Double) Public, HideBySig, SpecialName value:None:required
@@ -403,6 +449,7 @@ type NEngine.Kernel.Runtime.KernelFault : System.Enum [System.IComparable,System
   Field NEngine.Kernel.Runtime.KernelFault Registration Public, Static, Literal, HasDefault = 4
   Field NEngine.Kernel.Runtime.KernelFault SnapshotMismatch Public, Static, Literal, HasDefault = 3
   Field NEngine.Kernel.Runtime.KernelFault TimeOrder Public, Static, Literal, HasDefault = 1
+  Field NEngine.Kernel.Runtime.KernelFault UnsettledScratch Public, Static, Literal, HasDefault = 6
 type NEngine.Kernel.Runtime.KernelFaultException : System.Exception [System.Runtime.Serialization.ISerializable] Public, Sealed, BeforeFieldInit
   Property NEngine.Kernel.Runtime.KernelFault Fault
   Method NEngine.Kernel.Runtime.KernelFault get_Fault() Public, HideBySig, SpecialName
@@ -413,11 +460,12 @@ type NEngine.Kernel.Runtime.ModuleContext : System.Object [] Public, Sealed, Bef
   Method Boolean IsTimerPending(NEngine.Kernel.Runtime.TimerHandle) Public, HideBySig handle:None:required
   Property Int32 EntityCapacity
   Method Int32 get_EntityCapacity() Public, HideBySig, SpecialName
-  Method Int64 Emit(Int32, NEngine.Kernel.Runtime.EntityId, NEngine.Kernel.Runtime.EntityId, Double, Int64) Public, HideBySig code:None:required;source:None:required;target:None:required;value:None:required;causeSequence:Optional, HasDefault:-1
+  Method Int64 Emit(Int32, NEngine.Kernel.Runtime.EntityId, NEngine.Kernel.Runtime.EntityId, NEngine.Kernel.Runtime.EntityId, Double, Int64, Int32) Public, HideBySig code:None:required;source:None:required;target:None:required;subject:None:required;value:None:required;causeSequence:Optional, HasDefault:-1;reason:Optional, HasDefault:0
   Property Int64 TimeUs
   Method Int64 get_TimeUs() Public, HideBySig, SpecialName
   Method NEngine.Kernel.Attributes.AttributeTableWriter CreateAttributeTable() Public, HideBySig
   Method NEngine.Kernel.Attributes.IAttributeView ReadAttributes(NEngine.Kernel.Runtime.ModuleId, Int32) Public, HideBySig owner:None:required;table:None:required
+  Method NEngine.Kernel.Runtime.BoundaryBuffer`1[T] CreateBoundaryBuffer[T](Int32) Public, HideBySig capacity:None:required
   Method NEngine.Kernel.Runtime.EntityId CreateEntity() Public, HideBySig
   Method NEngine.Kernel.Runtime.ITableView`1[T] ReadTable[T](NEngine.Kernel.Runtime.ModuleId, Int32) Public, HideBySig owner:None:required;table:None:required
   Property NEngine.Kernel.Runtime.ModuleId Id
@@ -426,9 +474,11 @@ type NEngine.Kernel.Runtime.ModuleContext : System.Object [] Public, Sealed, Bef
   Method NEngine.Kernel.Runtime.PhaseId get_Phase() Public, HideBySig, SpecialName
   Method NEngine.Kernel.Runtime.TableWriter`1[T] CreateTable[T](NEngine.Kernel.Runtime.IRowCodec`1[T]) Public, HideBySig codec:None:required
   Method NEngine.Kernel.Runtime.TimerHandle ScheduleTimer(NEngine.Kernel.Runtime.EventSeed) Public, HideBySig seed:None:required
+  Method T Api[T](NEngine.Kernel.Runtime.ModuleId) Public, HideBySig owner:None:required
   Method Void DestroyEntity(NEngine.Kernel.Runtime.EntityId) Public, HideBySig entity:None:required
+  Method Void Publish[T](T) Public, HideBySig api:None:required
   Method Void Schedule(NEngine.Kernel.Runtime.EventSeed) Public, HideBySig seed:None:required
-  Method Void Send(NEngine.Kernel.Runtime.ModuleId, NEngine.Kernel.Runtime.EntityId, NEngine.Kernel.Runtime.EntityId, Int32, Int64, Double) Public, HideBySig receiver:None:required;source:None:required;target:None:required;code:None:required;token:None:required;value:None:required
+  Method Void Send(NEngine.Kernel.Runtime.ModuleId, NEngine.Kernel.Runtime.CommandData ByRef) Public, HideBySig receiver:None:required;data:In:required
 type NEngine.Kernel.Runtime.ModuleId : System.ValueType [System.IEquatable`1[NEngine.Kernel.Runtime.ModuleId]] Public, SequentialLayout, Sealed, BeforeFieldInit
   Method Boolean Equals(NEngine.Kernel.Runtime.ModuleId) Public, Final, Virtual, HideBySig, VtableLayoutMask other:None:required
   Method Boolean Equals(System.Object) Public, Virtual, HideBySig obj:None:required
@@ -502,6 +552,7 @@ type NEngine.Kernel.Runtime.Simulation : System.Object [] Public, Sealed, Before
   Method NEngine.Kernel.Runtime.PhaseId get_Phase() Public, HideBySig, SpecialName
   Method NEngine.Kernel.Runtime.WorldSnapshot Capture() Public, HideBySig
   Method System.String StateHash() Public, HideBySig
+  Method T Api[T](NEngine.Kernel.Runtime.ModuleId) Public, HideBySig owner:None:required
   Constructor Void .ctor(NEngine.Kernel.Runtime.AdmittedSimulation) Public, HideBySig, SpecialName, RTSpecialName definition:None:required
   Method Void AdvanceTo(Int64) Public, HideBySig timeUs:None:required
   Method Void Restore(NEngine.Kernel.Runtime.WorldSnapshot) Public, HideBySig snapshot:None:required
@@ -515,6 +566,8 @@ type NEngine.Kernel.Runtime.StateWriter : System.Object [System.IDisposable] Pub
   Method Void Int64(Int64) Public, HideBySig value:None:required
   Method Void Text(System.String) Public, HideBySig value:None:required
 type NEngine.Kernel.Runtime.TableWriter`1[T] : System.Object [] Public, Sealed, BeforeFieldInit
+  Property NEngine.Kernel.Runtime.ITableView`1[T] View
+  Method NEngine.Kernel.Runtime.ITableView`1[T] get_View() Public, HideBySig, SpecialName
   Method T Read(NEngine.Kernel.Runtime.EntityId) Public, HideBySig entity:None:required
   Method Void Write(NEngine.Kernel.Runtime.EntityId, T ByRef) Public, HideBySig entity:None:required;value:In:required
 type NEngine.Kernel.Runtime.TimerHandle : System.ValueType [System.IEquatable`1[NEngine.Kernel.Runtime.TimerHandle]] Public, SequentialLayout, Sealed, BeforeFieldInit
