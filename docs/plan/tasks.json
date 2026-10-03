@@ -455,6 +455,20 @@
       "session_timeout_seconds": 14400,
       "suites": ["tooling", "build", "dotnet", "handoff"]
     }
+    ,{
+      "id": "T124",
+      "title": "真实执行提交的身份守恒",
+      "kind": "execution",
+      "depends": [],
+      "card": "docs/tasks/T124.md",
+      "read": ["AGENTS.md", "ARCHITECTURE.md", "LEDGER.json", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "docs/requests/T900/submission-identity.md", "scripts/board.py", "scripts/workboard/store.py", "scripts/workboard/model.py", "scripts/workboard/dispatch.py", "scripts/workboard/integration.py", "scripts/worker_process.py", "tests/tooling/support.py", "tests/tooling/test_board.py", "tests/tooling/test_transport.py", "tests/tooling/test_coordinator.py", "tools/check_source.py", "tools/run_tooling.py", "ne.ps1"],
+      "oracle_read": [],
+      "write": ["scripts/workboard/store.py", "tests/tooling/test_submission_identity.py", "docs/requests/T124/"],
+      "outputs": ["tests/tooling/test_submission_identity.py", "docs/requests/T124/submission-identity.md"],
+      "read_budget_bytes": 150000,
+      "session_timeout_seconds": 14400,
+      "suites": ["tooling", "build", "dotnet", "handoff"]
+    }
   ],
   "suites": {
     "build": {
