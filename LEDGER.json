@@ -44,6 +44,7 @@
     "attribute_initial_replay": "7a8979e与7305e4a共享冷重放及Factor/assignment补强；复用真实初始拓扑算术、14事件种类、独立封闭只读结果，API只新增97行；完整九文件独立审查和main38新增断言/890总例通过；不代表冻结递归顺序、动态运行trace或原生解释已验收",
     "native_instances": "T114普通输入、不可外构实例计划、完整定义/身份/来源/原序和技能先决队列；四图16/520/19/523及冻结重排/控制断言，worker477/477；e8297e1精确集成6044128，接受以board当前主线证据为准，五个后续职责均Pending",
     "native_declarative": "T115单effect原子展开、完整有序边和semantic诊断；103 distinct冻结tuple及两真实plan声明逐字段差分，b5e66f0精确集成3435ed3，主线658/658通过；接受以board current为准，不提升应用/五Pending或整图资格",
+    "effect_application_survey": "T125 a6e1de6→8b28514；16/68及19/64真双Compile清单、28有源识别窗、47分支已审集成，接受以board current为准；Caracal八空adapter未实现，后继T126仅分类选择，五Pending不变",
     "attribute_checkpoint": "注册属性表自动结算/销毁/快照/哈希，保存守卫/动态池/句柄代次/待重算",
     "exact_differential": "固定 schema、逐位及事件序列比较、有界运行器；T106 八基础目录/105真实字段/七JSON叶变异已评审集成，接受以current为准；独立新EVE仍归gated T110",
     "phase_timer": "具名依赖编排、逐事件/阶段末屏障、命令发出次序、可取消索引堆和快照句柄",
