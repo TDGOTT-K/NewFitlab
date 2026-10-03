@@ -1158,7 +1158,6 @@
       "title": "原生静态只读Host服务",
       "kind": "execution",
       "depends": ["T116"],
-      "gate": "native_static_service_contract_review",
       "card": "docs/tasks/T117.md",
       "read": [
         "AGENTS.md", "ARCHITECTURE.md", "LEDGER.json", "docs/COORDINATION.md", "docs/ACCEPTANCE.md",

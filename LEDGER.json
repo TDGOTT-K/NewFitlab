@@ -174,7 +174,7 @@
       "native_explicit_graph_review": "ten_file_semantic_frozen_field_bit_and_hash_review_completed_acceptance_via_board",
       "native_static_service_scope": "docs/requests/T900/native-static-service.md",
       "native_static_service_task": "T117",
-      "native_static_service_gate": "native_static_service_contract_review",
+      "native_static_service_gate": "cleared_accepted_T116_actual_API_and_readonly_service_contract_review",
       "sequence": "真实图冷查询与来源绑定；原生request/固定数据构图；Host及实际步骤解释",
       "product_decisions": "兼容/校准提交/部署等未决不阻挡只读计算；依赖政策的实现仍等待客户决定",
       "combat_migration_gate": "unchanged"
