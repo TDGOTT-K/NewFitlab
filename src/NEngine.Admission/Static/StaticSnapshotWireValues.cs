@@ -25,6 +25,9 @@ internal static partial class StaticSnapshotWire
     private static int RequiredInt32(JsonElement parent, string name) =>
         Int32Value(RequiredProperty(parent, name), name);
 
+    private static int DefaultInt32(JsonElement parent, string name) =>
+        parent.TryGetProperty(name, out var value) ? Int32Value(value, name) : 0;
+
     private static int Int32Value(JsonElement value, string location)
     {
         if (value.ValueKind != JsonValueKind.Number || !value.TryGetInt32(out var result))
@@ -34,6 +37,9 @@ internal static partial class StaticSnapshotWire
 
     private static bool RequiredBoolean(JsonElement parent, string name) =>
         BooleanValue(RequiredProperty(parent, name), name);
+
+    private static bool DefaultBoolean(JsonElement parent, string name, bool defaultValue = false) =>
+        parent.TryGetProperty(name, out var value) ? BooleanValue(value, name) : defaultValue;
 
     private static bool BooleanValue(JsonElement value, string location)
     {

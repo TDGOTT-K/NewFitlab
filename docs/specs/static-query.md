@@ -6,6 +6,8 @@
 规范的 typed 图投影、属性排序与原始数组顺序重算图哈希；省略的可选 nullable/default 成员按
 冻结 Wire 序列化的默认值归一化。输入文档 UTF-8 的 SHA-256 单独保存在
 `StaticSnapshotMetadata.DocumentSha256`；它不替代 GraphHash，也不声称证明完整官方数据档。
+合法省略的实例 type/group/category、online/overheated、stackable 和 modifier 值类型字段
+在数字图、元数据与规范身份中使用相同冻结默认；显式 null 或错误种类仍拒绝。
 
 准入取得 JSON 和元数据的所有权，再交给现有 `FrozenGraphAdapter`、`DogmaProgramCompiler` 和
 `AttributeState`。已准入对象不持有调用方的可变数组或字典。`StaticSnapshotMetadata` 保留

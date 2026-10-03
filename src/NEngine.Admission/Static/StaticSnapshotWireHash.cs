@@ -45,7 +45,7 @@ internal static partial class StaticSnapshotWire
             WriteNullableString(writer, "name", NullableString(value, "name"));
             WriteNullableInt(writer, "unitId", NullableInt(value, "unitId"));
             WriteNullableDouble(writer, "defaultValue", NullableDouble(value, "defaultValue"));
-            writer.WriteBoolean("stackable", RequiredBoolean(value, "stackable"));
+            writer.WriteBoolean("stackable", DefaultBoolean(value, "stackable"));
             WriteOptionalInt(writer, value, "minAttributeId");
             WriteOptionalInt(writer, value, "maxAttributeId");
             writer.WriteEndObject();
@@ -62,17 +62,15 @@ internal static partial class StaticSnapshotWire
             RequireObject(item, "item");
             writer.WriteStartObject();
             WriteString(writer, "id", RequiredString(item, "id"));
-            writer.WriteNumber("typeId", RequiredInt32(item, "typeId"));
-            writer.WriteNumber("groupId", RequiredInt32(item, "groupId"));
-            writer.WriteNumber("categoryId", RequiredInt32(item, "categoryId"));
+            writer.WriteNumber("typeId", DefaultInt32(item, "typeId"));
+            writer.WriteNumber("groupId", DefaultInt32(item, "groupId"));
+            writer.WriteNumber("categoryId", DefaultInt32(item, "categoryId"));
             WriteString(writer, "ownerId", RequiredString(item, "ownerId"));
             WriteString(writer, "shipId", RequiredString(item, "shipId"));
             WriteNullableString(writer, "locationId", NullableString(item, "locationId"));
             WriteNullableString(writer, "otherId", NullableString(item, "otherId"));
-            writer.WriteBoolean("online", item.TryGetProperty("online", out var online)
-                ? BooleanValue(online, "online") : true);
-            writer.WriteBoolean("overheated", item.TryGetProperty("overheated", out var overheated)
-                ? BooleanValue(overheated, "overheated") : false);
+            writer.WriteBoolean("online", DefaultBoolean(item, "online", true));
+            writer.WriteBoolean("overheated", DefaultBoolean(item, "overheated"));
             writer.WritePropertyName("requiredSkills");
             WriteIntMap(writer, item, "requiredSkills");
             writer.WritePropertyName("attributes");
@@ -129,12 +127,12 @@ internal static partial class StaticSnapshotWire
             writer.WriteStartObject();
             WriteString(writer, "id", RequiredString(modifier, "id"));
             WriteString(writer, "sourceId", RequiredString(modifier, "sourceId"));
-            writer.WriteNumber("sourceAttribute", RequiredInt32(modifier, "sourceAttribute"));
+            writer.WriteNumber("sourceAttribute", DefaultInt32(modifier, "sourceAttribute"));
             WriteString(writer, "targetId", RequiredString(modifier, "targetId"));
-            writer.WriteNumber("targetAttribute", RequiredInt32(modifier, "targetAttribute"));
-            writer.WriteNumber("operation", RequiredInt32(modifier, "operation"));
-            writer.WriteBoolean("penaltyEligible", RequiredBoolean(modifier, "penaltyEligible"));
-            writer.WriteNumber("effectId", RequiredInt32(modifier, "effectId"));
+            writer.WriteNumber("targetAttribute", DefaultInt32(modifier, "targetAttribute"));
+            writer.WriteNumber("operation", DefaultInt32(modifier, "operation"));
+            writer.WriteBoolean("penaltyEligible", DefaultBoolean(modifier, "penaltyEligible"));
+            writer.WriteNumber("effectId", DefaultInt32(modifier, "effectId"));
             WriteString(writer, "penaltyGroup", NullableString(modifier, "penaltyGroup") ?? "default");
             writer.WritePropertyName("formula");
             if (modifier.TryGetProperty("formula", out var formula) && formula.ValueKind != JsonValueKind.Null)
