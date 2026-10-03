@@ -1364,6 +1364,56 @@
       "read_budget_bytes": 260000,
       "session_timeout_seconds": 14400,
       "suites": ["build", "dotnet", "handoff"]
+    },
+    {
+      "id": "T121",
+      "title": "原生初始计算解释的只读JSON输出",
+      "kind": "execution",
+      "depends": ["T120"],
+      "card": "docs/tasks/T121.md",
+      "read": [
+        "AGENTS.md", "ARCHITECTURE.md", "LEDGER.json",
+        "docs/COORDINATION.md", "docs/ACCEPTANCE.md",
+        "docs/requests/T900/native-explanation-output.md",
+        "docs/specs/native-static-explanation.md", "docs/specs/native-static-output.md",
+        "src/NEngine.Host/Static/EveNativeStaticService.cs",
+        "src/NEngine.Host/Static/Explanation/EveNativeStaticExplanation.cs",
+        "src/NEngine.Host/Static/Output/EveNativeStaticOutput.cs",
+        "src/NEngine.Admission/NativeFitting/Graph/Explanation/",
+        "src/NEngine.Admission/NativeFitting/Graph/EveNativeGraphModels.cs",
+        "src/NEngine.Admission/NativeFitting/Instances/EveFitInstancePlan.cs",
+        "src/NEngine.Admission/EveStaticData/EveStaticDataModels.cs",
+        "src/NEngine.Admission/Static/StaticSnapshotTypes.cs",
+        "src/NEngine.Kernel/Attributes/AttributeEvaluationReplay.cs",
+        "tests/NEngine.Integration.Tests/Host/Static/ServiceAssertions.cs",
+        "tests/NEngine.Integration.Tests/Host/Static/Output/OutputAssertions.cs",
+        "tests/NEngine.Integration.Tests/NativeFitting/Graph/Explanation/",
+        "tests/NEngine.Integration.Tests/Host/Static/Explanation/NativeStaticExplanationTests.cs",
+        "tests/NEngine.Integration.Tests/NativeFitting/Graph/NativeGraphFixture.cs",
+        "tests/NEngine.Integration.Tests/NativeFitting/Graph/NativeGraphOracle.cs",
+        "tests/NEngine.Integration.Tests/NativeFitting/Effects/Declarative/EffectFixture.cs",
+        "tests/NEngine.Integration.Tests/NativeFitting/Input/InstanceFixture.cs",
+        "tests/NEngine.Integration.Tests/EveStaticData/StaticDataFixture.cs", "ne.ps1"
+      ],
+      "oracle_read": [],
+      "machine_read": [
+        "tests/fixtures/eve-static-data/",
+        "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json",
+        "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.request.json"
+      ],
+      "write": [
+        "src/NEngine.Host/Static/Explanation/Output/",
+        "tests/NEngine.Integration.Tests/Host/Static/Explanation/Output/",
+        "docs/specs/native-explanation-output.md", "docs/requests/T121/"
+      ],
+      "outputs": [
+        "src/NEngine.Host/Static/Explanation/Output/EveNativeStaticExplanationOutput.cs",
+        "tests/NEngine.Integration.Tests/Host/Static/Explanation/Output/ExplanationOutputTests.cs",
+        "docs/specs/native-explanation-output.md"
+      ],
+      "read_budget_bytes": 220000,
+      "session_timeout_seconds": 14400,
+      "suites": ["build", "dotnet", "handoff"]
     }
   ],
   "suites": {

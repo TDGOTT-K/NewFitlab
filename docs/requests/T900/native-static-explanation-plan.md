@@ -1,8 +1,10 @@
 # T900：原生身份与有序查询解释的有界接法
 
-状态：T119精确集成aa62c04、main890/890及固定build/handoff通过并正常accept；
-共享Replay已完整主线验证。T120正式卡阅读包204157/260000B，真实执行epoch1已启动，
-基线516e9e7、worktree T120-1；预核与启动不代表解释产物已经验收。
+状态：T119精确集成aa62c04已正常accept，共享Replay已完整主线验证。
+T120 epoch1正规submitted e51fd18，十文件完整单包/独立语义评审通过，精确集成2373b409。
+worker923/923但185.764>180秒失败；mainbuild8061294通过，数字e197696在184.171秒超时。
+原T020阅读包缺口已按foundation-reading-scope收敛；T120未accept，后继T121等待实际验收。
+基线516e9e7、原worktree T120-1与所有失败/封存完整保留；数字工具问题见fixed-suite-runtime。
 授权来自static-workflow-scope、native-static-explanation；Kernel共享入口见native-static-replay。
 
 ## 目标与实际缺口
