@@ -9,32 +9,13 @@
       "kind": "preparation",
       "depends": [],
       "card": "docs/tasks/T010.md",
-      "read": [
-        "AGENTS.md",
-        "ARCHITECTURE.md",
-        "docs/COORDINATION.md",
-        "docs/ACCEPTANCE.md",
-        "scripts/board.py",
-        "scripts/workboard/",
-        "tests/tooling/"
-      ],
+      "read": ["AGENTS.md", "ARCHITECTURE.md", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "scripts/board.py", "scripts/workboard/", "tests/tooling/"],
       "oracle_read": [],
-      "write": [
-        "scripts/",
-        "tests/tooling/"
-      ],
-      "outputs": [
-        "scripts/board.py",
-        "scripts/workboard/store.py",
-        "scripts/workboard/coordinator.py",
-        "scripts/workboard/integration.py"
-      ],
+      "write": ["scripts/", "tests/tooling/"],
+      "outputs": ["scripts/board.py", "scripts/workboard/store.py", "scripts/workboard/coordinator.py", "scripts/workboard/integration.py"],
       "read_budget_bytes": 300000,
       "session_timeout_seconds": 14400,
-      "suites": [
-        "tooling",
-        "handoff"
-      ]
+      "suites": ["tooling", "handoff"]
     },
     {
       "id": "T020",
@@ -42,46 +23,13 @@
       "kind": "preparation",
       "depends": [],
       "card": "docs/tasks/T020.md",
-      "read": [
-        "AGENTS.md",
-        "ARCHITECTURE.md",
-        "docs/COORDINATION.md",
-        "docs/ACCEPTANCE.md",
-        "src/NEngine.Kernel/Runtime/",
-        "src/NEngine.Admission/SimulationAdmission.cs",
-        "src/NEngine.Admission/SampleKeyCompiler.cs",
-        "src/NEngine.Admission/PhasePlanCompiler.cs",
-        "src/NEngine.Admission/FutureInputAdmission.cs",
-        "src/NEngine.Host/EngineSession.cs",
-        "src/NEngine.Host/SessionRecording.cs",
-        "src/NEngine.Host/FoundationDemo.cs",
-        "src/NEngine.Rules.Sample/",
-        "docs/specs/attribute-compiler.md",
-        "docs/specs/attribute-runtime.md",
-        "docs/specs/phase-timers.md",
-        "docs/specs/session-replay.md"
-      ],
+      "read": ["AGENTS.md", "ARCHITECTURE.md", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "src/NEngine.Kernel/Runtime/", "src/NEngine.Admission/SimulationAdmission.cs", "src/NEngine.Admission/SampleKeyCompiler.cs", "src/NEngine.Admission/PhasePlanCompiler.cs", "src/NEngine.Admission/FutureInputAdmission.cs", "src/NEngine.Host/EngineSession.cs", "src/NEngine.Host/SessionRecording.cs", "src/NEngine.Host/FoundationDemo.cs", "src/NEngine.Rules.Sample/", "docs/specs/attribute-compiler.md", "docs/specs/attribute-runtime.md", "docs/specs/phase-timers.md", "docs/specs/session-replay.md"],
       "oracle_read": [],
-      "write": [
-        "src/",
-        "tests/",
-        "NEngine.slnx"
-      ],
-      "outputs": [
-        "src/NEngine.Kernel/Runtime/Simulation.cs",
-        "src/NEngine.Host/FoundationDemo.cs",
-        "src/NEngine.Dogma/DogmaProgramCompiler.cs",
-        "src/NEngine.Kernel/Attributes/AttributeTableWriter.cs",
-        "src/NEngine.Admission/PhasePlanCompiler.cs",
-        "src/NEngine.Host/SessionRecording.cs",
-        "src/NEngine.Kernel/Runtime/DomainEvents.cs"
-      ],
+      "write": ["src/", "tests/", "NEngine.slnx"],
+      "outputs": ["src/NEngine.Kernel/Runtime/Simulation.cs", "src/NEngine.Host/FoundationDemo.cs", "src/NEngine.Dogma/DogmaProgramCompiler.cs", "src/NEngine.Kernel/Attributes/AttributeTableWriter.cs", "src/NEngine.Admission/PhasePlanCompiler.cs", "src/NEngine.Host/SessionRecording.cs", "src/NEngine.Kernel/Runtime/DomainEvents.cs"],
       "read_budget_bytes": 300000,
       "session_timeout_seconds": 14400,
-      "suites": [
-        "build",
-        "dotnet"
-      ]
+      "suites": ["build", "dotnet"]
     },
     {
       "id": "T030",
@@ -89,36 +37,13 @@
       "kind": "preparation",
       "depends": [],
       "card": "docs/tasks/T030.md",
-      "read": [
-        "AGENTS.md",
-        "ARCHITECTURE.md",
-        "docs/COORDINATION.md",
-        "docs/ACCEPTANCE.md",
-        "tools/build-oracle.ps1",
-        "tools/oracle_manifest.py",
-        "tests/NEngine.Kernel.Tests/Attributes/",
-        "tests/NEngine.Integration.Tests/SamplingTests.cs",
-        "docs/specs/differential-framework.md"
-      ],
+      "read": ["AGENTS.md", "ARCHITECTURE.md", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "tools/build-oracle.ps1", "tools/oracle_manifest.py", "tests/NEngine.Kernel.Tests/Attributes/", "tests/NEngine.Integration.Tests/SamplingTests.cs", "docs/specs/differential-framework.md"],
       "oracle_read": [],
-      "write": [
-        "tools/",
-        "tests/"
-      ],
-      "outputs": [
-        "tools/oracle_manifest.py",
-        "tests/NEngine.Kernel.Tests/Attributes/OracleCases.cs",
-        "tests/NEngine.Testing/ExactDifference.cs",
-        "tests/NEngine.Testing/DifferentialRun.cs",
-        "docs/contracts/phase-contract.json",
-        "docs/specs/boundary.md"
-      ],
+      "write": ["tools/", "tests/"],
+      "outputs": ["tools/oracle_manifest.py", "tests/NEngine.Kernel.Tests/Attributes/OracleCases.cs", "tests/NEngine.Testing/ExactDifference.cs", "tests/NEngine.Testing/DifferentialRun.cs", "docs/contracts/phase-contract.json", "docs/specs/boundary.md"],
       "read_budget_bytes": 300000,
       "session_timeout_seconds": 14400,
-      "suites": [
-        "oracle",
-        "dotnet"
-      ]
+      "suites": ["oracle", "dotnet"]
     },
     {
       "id": "T040",
@@ -126,734 +51,230 @@
       "kind": "preparation",
       "depends": [],
       "card": "docs/tasks/T040.md",
-      "read": [
-        "AGENTS.md",
-        "ARCHITECTURE.md",
-        "docs/COORDINATION.md",
-        "docs/ACCEPTANCE.md",
-        "docs/START.md",
-        "docs/plan/",
-        "api/NEngine.Kernel.txt"
-      ],
+      "read": ["AGENTS.md", "ARCHITECTURE.md", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "docs/START.md", "docs/plan/", "api/NEngine.Kernel.txt"],
       "oracle_read": [],
-      "write": [
-        "docs/",
-        "api/",
-        "tests/NEngine.Architecture.Tests/",
-        "tools/"
-      ],
-      "outputs": [
-        "docs/plan/tasks.json",
-        "docs/plan/requirements.json",
-        "api/NEngine.Kernel.txt",
-        "docs/COORDINATOR.md",
-        "docs/plan/coordinator.json",
-        "docs/tasks/T900-coordination.md"
-      ],
+      "write": ["docs/", "api/", "tests/NEngine.Architecture.Tests/", "tools/"],
+      "outputs": ["docs/plan/tasks.json", "docs/plan/requirements.json", "api/NEngine.Kernel.txt", "docs/COORDINATOR.md", "docs/plan/coordinator.json", "docs/tasks/T900-coordination.md"],
       "read_budget_bytes": 300000,
       "session_timeout_seconds": 14400,
-      "suites": [
-        "build",
-        "dotnet",
-        "handoff"
-      ]
+      "suites": ["build", "dotnet", "handoff"]
     },
     {
       "id": "T101",
       "title": "冻结机制与需求覆盖目录",
       "kind": "execution",
-      "depends": [
-        "T040"
-      ],
+      "depends": ["T040"],
       "card": "docs/tasks/T101.md",
-      "read": [
-        "AGENTS.md",
-        "ARCHITECTURE.md",
-        "docs/COORDINATION.md",
-        "docs/ACCEPTANCE.md",
-        "docs/plan/requirements.json"
-      ],
-      "oracle_read": [
-        "oracle/raw/src/src/NEngine.Core/Simulation.cs",
-        "oracle/raw/src/src/NEngine.Core/Attributes.cs"
-      ],
-      "write": [
-        "docs/specs/mechanisms.json",
-        "docs/specs/catalog.md",
-        "docs/requests/T101/"
-      ],
-      "outputs": [
-        "docs/specs/mechanisms.json",
-        "docs/specs/catalog.md"
-      ],
+      "read": ["AGENTS.md", "ARCHITECTURE.md", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "docs/plan/requirements.json"],
+      "oracle_read": ["oracle/raw/src/src/NEngine.Core/Simulation.cs", "oracle/raw/src/src/NEngine.Core/Attributes.cs"],
+      "write": ["docs/specs/mechanisms.json", "docs/specs/catalog.md", "docs/requests/T101/"],
+      "outputs": ["docs/specs/mechanisms.json", "docs/specs/catalog.md"],
       "read_budget_bytes": 300000,
       "session_timeout_seconds": 14400,
-      "suites": [
-        "build",
-        "dotnet",
-        "handoff"
-      ]
+      "suites": ["build", "dotnet", "handoff"]
     },
     {
       "id": "T102",
       "title": "六类冻结 oracle 同刻行为基线",
       "kind": "execution",
-      "depends": [
-        "T040"
-      ],
+      "depends": ["T040"],
       "card": "docs/tasks/T102.md",
-      "read": [
-        "AGENTS.md",
-        "ARCHITECTURE.md",
-        "docs/COORDINATION.md",
-        "docs/ACCEPTANCE.md",
-        "docs/specs/phase-timers.md",
-        "docs/specs/boundary.md",
-        "docs/contracts/phase-contract.json",
-        "docs/specs/differential-framework.md",
-        "tests/NEngine.Testing/",
-        "tests/NEngine.Integration.Tests/NEngine.Integration.Tests.csproj",
-        "docs/requests/T900/boundary-responsibilities.md",
-        "docs/requests/T900/warp-admission-audit.md",
-        "docs/requests/T900/warp-admission-helpers.md",
-        "docs/requests/T900/warp-departure-audit.md",
-        ".worktrees/T102-1/tests/NEngine.Integration.Tests/Boundary/",
-        ".worktrees/T102-1/tests/fixtures/boundary/manifest.json",
-        ".worktrees/T102-1/docs/specs/boundary.md",
-        ".worktrees/T102-1/docs/requests/T102/warp-root-repro.md",
-        "docs/requests/T900/warp-fixture-correction.md"
-      ],
-      "oracle_read": [
-        "oracle/raw/src/src/NEngine.Core/NativeMotionGraph.cs",
-        "oracle/raw/src/src/NEngine.Core/WarpDisruption.cs",
-        "oracle/raw/src/src/NEngine.Core/NativeWarpPayment.cs",
-        "oracle/raw/src/src/NEngine.Core/NativeWarpTravel.cs",
-        "oracle/raw/src/src/NEngine.Core/Interdiction.cs",
-        "oracle/raw/src/src/NEngine.Core/WarpEntry.cs",
-        "oracle/raw/src/src/NEngine.Core/Simulation.WarpEntry.cs",
-        "oracle/raw/src/src/NEngine.Core/WarpTravel.cs",
-        "oracle/raw/src/src/NEngine.Core/WarpCapacitor.cs",
-        "oracle/raw/src/src/NEngine.Core/WarpPayment.cs",
-        "oracle/raw/src/src/NEngine.Core/PartialWarp.cs"
-      ],
-      "write": [
-        "docs/specs/boundary.md",
-        "docs/contracts/phase-contract.json",
-        "tests/fixtures/boundary/",
-        "docs/requests/T102/",
-        "tests/NEngine.Integration.Tests/Boundary/"
-      ],
-      "outputs": [
-        "docs/specs/boundary.md",
-        "docs/contracts/phase-contract.json",
-        "tests/fixtures/boundary/manifest.json"
-      ],
+      "read": ["AGENTS.md", "ARCHITECTURE.md", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "docs/specs/phase-timers.md", "docs/specs/boundary.md", "docs/contracts/phase-contract.json", "docs/specs/differential-framework.md", "tests/NEngine.Testing/", "tests/NEngine.Integration.Tests/NEngine.Integration.Tests.csproj", "docs/requests/T900/boundary-responsibilities.md", "docs/requests/T900/warp-admission-audit.md", "docs/requests/T900/warp-admission-helpers.md", "docs/requests/T900/warp-departure-audit.md", ".worktrees/T102-1/tests/NEngine.Integration.Tests/Boundary/", ".worktrees/T102-1/tests/fixtures/boundary/manifest.json", ".worktrees/T102-1/docs/specs/boundary.md", ".worktrees/T102-1/docs/requests/T102/warp-root-repro.md", "docs/requests/T900/warp-fixture-correction.md"],
+      "oracle_read": ["oracle/raw/src/src/NEngine.Core/NativeMotionGraph.cs", "oracle/raw/src/src/NEngine.Core/WarpDisruption.cs", "oracle/raw/src/src/NEngine.Core/NativeWarpPayment.cs", "oracle/raw/src/src/NEngine.Core/NativeWarpTravel.cs", "oracle/raw/src/src/NEngine.Core/Interdiction.cs", "oracle/raw/src/src/NEngine.Core/WarpEntry.cs", "oracle/raw/src/src/NEngine.Core/Simulation.WarpEntry.cs", "oracle/raw/src/src/NEngine.Core/WarpTravel.cs", "oracle/raw/src/src/NEngine.Core/WarpCapacitor.cs", "oracle/raw/src/src/NEngine.Core/WarpPayment.cs", "oracle/raw/src/src/NEngine.Core/PartialWarp.cs"],
+      "write": ["docs/specs/boundary.md", "docs/contracts/phase-contract.json", "tests/fixtures/boundary/", "docs/requests/T102/", "tests/NEngine.Integration.Tests/Boundary/"],
+      "outputs": ["docs/specs/boundary.md", "docs/contracts/phase-contract.json", "tests/fixtures/boundary/manifest.json"],
       "read_budget_bytes": 300000,
       "session_timeout_seconds": 14400,
-      "suites": [
-        "build",
-        "dotnet",
-        "handoff"
-      ]
+      "suites": ["build", "dotnet", "handoff"]
     },
     {
       "id": "T103",
       "title": "冻结静态图适配与真实夹具覆盖",
       "kind": "execution",
-      "depends": [
-        "T040",
-        "T030",
-        "T107"
-      ],
+      "depends": ["T040", "T030", "T107"],
       "card": "docs/tasks/T103.md",
-      "read": [
-        "AGENTS.md",
-        "ARCHITECTURE.md",
-        "docs/COORDINATION.md",
-        "docs/ACCEPTANCE.md",
-        "src/NEngine.Dogma/",
-        "src/NEngine.Kernel/Attributes/",
-        "tests/NEngine.Kernel.Tests/Attributes/",
-        "docs/specs/attribute-compiler.md",
-        "docs/specs/attribute-runtime.md",
-        "docs/specs/static-migration.md",
-        "docs/contracts/static-contract.json",
-        "tests/NEngine.Integration.Tests/Dogma/"
-      ],
-      "oracle_read": [
-        "oracle/raw/src/src/NEngine.Core/Dogma/DogmaGraph.cs",
-        "oracle/raw/src/src/NEngine.Core/Dogma/DogmaGraphCopy.cs"
-      ],
-      "write": [
-        "src/NEngine.Dogma/Import/",
-        "tests/NEngine.Integration.Tests/Dogma/Fixtures/",
-        "docs/specs/attribute-adapters.md",
-        "docs/requests/T103/"
-      ],
-      "outputs": [
-        "src/NEngine.Dogma/Import/FrozenGraphAdapter.cs",
-        "docs/specs/attribute-adapters.md"
-      ],
+      "read": ["AGENTS.md", "ARCHITECTURE.md", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "src/NEngine.Dogma/", "src/NEngine.Kernel/Attributes/", "tests/NEngine.Kernel.Tests/Attributes/", "docs/specs/attribute-compiler.md", "docs/specs/attribute-runtime.md", "docs/specs/static-migration.md", "docs/contracts/static-contract.json", "tests/NEngine.Integration.Tests/Dogma/"],
+      "oracle_read": ["oracle/raw/src/src/NEngine.Core/Dogma/DogmaGraph.cs", "oracle/raw/src/src/NEngine.Core/Dogma/DogmaGraphCopy.cs"],
+      "write": ["src/NEngine.Dogma/Import/", "tests/NEngine.Integration.Tests/Dogma/Fixtures/", "docs/specs/attribute-adapters.md", "docs/requests/T103/"],
+      "outputs": ["src/NEngine.Dogma/Import/FrozenGraphAdapter.cs", "docs/specs/attribute-adapters.md"],
       "read_budget_bytes": 300000,
       "session_timeout_seconds": 14400,
-      "suites": [
-        "build",
-        "dotnet",
-        "handoff"
-      ],
-      "machine_read": [
-        "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-all-skills.snapshot.json",
-        "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-all-skills.request.json",
-        "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.snapshot.json",
-        "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.request.json",
-        "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-all-skills.snapshot.json",
-        "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-all-skills.request.json",
-        "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.snapshot.json",
-        "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json"
-      ]
+      "suites": ["build", "dotnet", "handoff"],
+      "machine_read": ["tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-all-skills.snapshot.json", "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-all-skills.request.json", "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.snapshot.json", "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.request.json", "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-all-skills.snapshot.json", "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-all-skills.request.json", "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.snapshot.json", "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json"]
     },
     {
       "id": "T104",
       "title": "确定性三角函数全范围约减",
       "kind": "execution",
-      "depends": [
-        "T040"
-      ],
+      "depends": ["T040"],
       "card": "docs/tasks/T104.md",
-      "read": [
-        "AGENTS.md",
-        "ARCHITECTURE.md",
-        "docs/COORDINATION.md",
-        "docs/ACCEPTANCE.md",
-        "src/NEngine.Kernel/Determinism/",
-        "tests/NEngine.Kernel.Tests/Determinism/"
-      ],
-      "oracle_read": [
-        "oracle/raw/src/src/NEngine.Core/Turrets.cs"
-      ],
-      "write": [
-        "src/NEngine.Kernel/Determinism/Reduction/",
-        "tests/NEngine.Kernel.Tests/Determinism/ReductionTests.cs",
-        "docs/specs/detmath-reduction.md",
-        "docs/requests/T104/"
-      ],
-      "outputs": [
-        "src/NEngine.Kernel/Determinism/Reduction/ArgumentReduction.cs",
-        "docs/specs/detmath-reduction.md"
-      ],
+      "read": ["AGENTS.md", "ARCHITECTURE.md", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "src/NEngine.Kernel/Determinism/", "tests/NEngine.Kernel.Tests/Determinism/"],
+      "oracle_read": ["oracle/raw/src/src/NEngine.Core/Turrets.cs"],
+      "write": ["src/NEngine.Kernel/Determinism/Reduction/", "tests/NEngine.Kernel.Tests/Determinism/ReductionTests.cs", "docs/specs/detmath-reduction.md", "docs/requests/T104/"],
+      "outputs": ["src/NEngine.Kernel/Determinism/Reduction/ArgumentReduction.cs", "docs/specs/detmath-reduction.md"],
       "read_budget_bytes": 300000,
       "session_timeout_seconds": 14400,
-      "suites": [
-        "build",
-        "dotnet",
-        "handoff"
-      ]
+      "suites": ["build", "dotnet", "handoff"]
     },
     {
       "id": "T108",
       "title": "确定性 Sin 与 Cos",
       "kind": "execution",
-      "depends": [
-        "T104"
-      ],
+      "depends": ["T104"],
       "card": "docs/tasks/T108.md",
-      "read": [
-        "AGENTS.md",
-        "ARCHITECTURE.md",
-        "docs/COORDINATION.md",
-        "docs/ACCEPTANCE.md",
-        "src/NEngine.Kernel/Determinism/",
-        "docs/specs/detmath-reduction.md"
-      ],
+      "read": ["AGENTS.md", "ARCHITECTURE.md", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "src/NEngine.Kernel/Determinism/", "docs/specs/detmath-reduction.md"],
       "oracle_read": [],
-      "write": [
-        "src/NEngine.Kernel/Determinism/Trigonometry/",
-        "tests/NEngine.Kernel.Tests/Determinism/TrigTests.cs",
-        "docs/specs/detmath-trig.md",
-        "docs/requests/T108/"
-      ],
-      "outputs": [
-        "src/NEngine.Kernel/Determinism/Trigonometry/DetMath.Trig.cs",
-        "docs/specs/detmath-trig.md"
-      ],
+      "write": ["src/NEngine.Kernel/Determinism/Trigonometry/", "tests/NEngine.Kernel.Tests/Determinism/TrigTests.cs", "docs/specs/detmath-trig.md", "docs/requests/T108/"],
+      "outputs": ["src/NEngine.Kernel/Determinism/Trigonometry/DetMath.Trig.cs", "docs/specs/detmath-trig.md"],
       "read_budget_bytes": 300000,
       "session_timeout_seconds": 14400,
-      "suites": [
-        "build",
-        "dotnet",
-        "handoff"
-      ]
+      "suites": ["build", "dotnet", "handoff"]
     },
     {
       "id": "T109",
       "title": "确定性 Atan2 与 Acos",
       "kind": "execution",
-      "depends": [
-        "T040"
-      ],
+      "depends": ["T040"],
       "card": "docs/tasks/T109.md",
-      "read": [
-        "AGENTS.md",
-        "ARCHITECTURE.md",
-        "docs/COORDINATION.md",
-        "docs/ACCEPTANCE.md",
-        "src/NEngine.Kernel/Determinism/",
-        "tests/NEngine.Kernel.Tests/Determinism/"
-      ],
+      "read": ["AGENTS.md", "ARCHITECTURE.md", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "src/NEngine.Kernel/Determinism/", "tests/NEngine.Kernel.Tests/Determinism/"],
       "oracle_read": [],
-      "write": [
-        "src/NEngine.Kernel/Determinism/InverseTrig/",
-        "tests/NEngine.Kernel.Tests/Determinism/InverseTrigTests.cs",
-        "docs/specs/detmath-inverse.md",
-        "docs/requests/T109/"
-      ],
-      "outputs": [
-        "src/NEngine.Kernel/Determinism/InverseTrig/DetMath.InverseTrig.cs",
-        "docs/specs/detmath-inverse.md"
-      ],
+      "write": ["src/NEngine.Kernel/Determinism/InverseTrig/", "tests/NEngine.Kernel.Tests/Determinism/InverseTrigTests.cs", "docs/specs/detmath-inverse.md", "docs/requests/T109/"],
+      "outputs": ["src/NEngine.Kernel/Determinism/InverseTrig/DetMath.InverseTrig.cs", "docs/specs/detmath-inverse.md"],
       "read_budget_bytes": 300000,
       "session_timeout_seconds": 14400,
-      "suites": [
-        "build",
-        "dotnet",
-        "handoff"
-      ]
+      "suites": ["build", "dotnet", "handoff"]
     },
     {
       "id": "T105",
       "title": "DetMath 补丁 oracle 与双轨对照",
       "kind": "execution",
-      "depends": [
-        "T108",
-        "T109",
-        "T111",
-        "T030"
-      ],
+      "depends": ["T108", "T109", "T111", "T030"],
       "card": "docs/tasks/T105.md",
-      "read": [
-        "AGENTS.md",
-        "ARCHITECTURE.md",
-        "docs/COORDINATION.md",
-        "docs/ACCEPTANCE.md",
-        "tools/build-oracle.ps1",
-        "tools/oracle_manifest.py",
-        "src/NEngine.Kernel/Determinism/DetMath.cs",
-        "src/NEngine.Kernel/Determinism/DetMath.Exp.cs",
-        "src/NEngine.Kernel/Determinism/DetMath.Log.cs",
-        "src/NEngine.Kernel/Determinism/DetMath.Pow.cs",
-        "src/NEngine.Kernel/Determinism/StackingPenalty.cs",
-        "src/NEngine.Kernel/Determinism/InverseTrig/DetMath.InverseTrig.cs",
-        "src/NEngine.Kernel/Determinism/Reduction/ArgumentReduction.Constants.cs",
-        "src/NEngine.Kernel/Determinism/Reduction/ArgumentReduction.cs",
-        "src/NEngine.Kernel/Determinism/Reduction/ArgumentReduction.Large.cs",
-        "src/NEngine.Kernel/Determinism/Trigonometry/DetMath.Trig.cs",
-        "src/NEngine.Kernel/Determinism/Hyperbolic/DetMath.Asinh.cs",
-        "src/NEngine.Kernel/Determinism/Hyperbolic/DetMath.Log1p.cs",
-        "docs/requests/T900/oracle-math-consumption.md",
-        "docs/requests/T900/hyperbolic-oracle-consumption.md",
-        "docs/requests/T900/oracle-asset-binding.md",
-        "docs/specs/detmath-reduction.md",
-        "docs/specs/detmath-trig.md",
-        "docs/specs/detmath-inverse.md",
-        "docs/specs/detmath-hyperbolic.md",
-        "tests/NEngine.Kernel.Tests/Determinism/TrigTests.cs",
-        "tests/NEngine.Kernel.Tests/Determinism/InverseTrigTests.cs",
-        "tests/NEngine.Kernel.Tests/Determinism/DetMathTests.cs",
-        "tests/NEngine.Kernel.Tests/Determinism/HyperbolicTests.cs",
-        ".worktrees/T105-1/docs/requests/T105/OracleSyntax.cs",
-        ".worktrees/T105-1/docs/requests/T105/PowUnderflow.cs",
-        ".worktrees/T105-1/docs/requests/T105/handoff-timing.md",
-        ".worktrees/T105-1/docs/requests/T105/oracle_patch.py",
-        ".worktrees/T105-1/docs/requests/T105/pow-underflow.md",
-        ".worktrees/T105-1/docs/requests/T105/pow-underflow.ps1",
-        ".worktrees/T105-1/docs/requests/T105/remaining-math.md",
-        ".worktrees/T105-1/docs/specs/oracle-patch.md",
-        ".worktrees/T105-1/tests/NEngine.Integration.Tests/OraclePatch/OraclePatchFixture.cs",
-        ".worktrees/T105-1/tests/NEngine.Integration.Tests/OraclePatch/OraclePatchTests.cs",
-        ".worktrees/T105-1/tests/NEngine.Integration.Tests/OraclePatch/PatchedInverseTests.cs",
-        ".worktrees/T105-1/tests/NEngine.Integration.Tests/OraclePatch/PatchedMathTests.cs",
-        ".worktrees/T105-1/tools/build-patched-oracle.ps1",
-        ".worktrees/T105-1/tools/oracle-patch.ps1"
-      ],
-      "oracle_read": [
-        "oracle/raw/src/src/NEngine.Core/Attributes.cs",
-        "oracle/raw/src/src/NEngine.Core/Turrets.cs"
-      ],
-      "write": [
-        "tools/oracle-patch.ps1",
-        "tools/build-patched-oracle.ps1",
-        "docs/specs/oracle-patch.md",
-        "tests/NEngine.Integration.Tests/OraclePatch/",
-        "docs/requests/T105/"
-      ],
-      "outputs": [
-        "tools/oracle-patch.ps1",
-        "tools/build-patched-oracle.ps1",
-        "docs/specs/oracle-patch.md"
-      ],
+      "read": ["AGENTS.md", "ARCHITECTURE.md", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "tools/build-oracle.ps1", "tools/oracle_manifest.py", "src/NEngine.Kernel/Determinism/DetMath.cs", "src/NEngine.Kernel/Determinism/DetMath.Exp.cs", "src/NEngine.Kernel/Determinism/DetMath.Log.cs", "src/NEngine.Kernel/Determinism/DetMath.Pow.cs", "src/NEngine.Kernel/Determinism/StackingPenalty.cs", "src/NEngine.Kernel/Determinism/InverseTrig/DetMath.InverseTrig.cs", "src/NEngine.Kernel/Determinism/Reduction/ArgumentReduction.Constants.cs", "src/NEngine.Kernel/Determinism/Reduction/ArgumentReduction.cs", "src/NEngine.Kernel/Determinism/Reduction/ArgumentReduction.Large.cs", "src/NEngine.Kernel/Determinism/Trigonometry/DetMath.Trig.cs", "src/NEngine.Kernel/Determinism/Hyperbolic/DetMath.Asinh.cs", "src/NEngine.Kernel/Determinism/Hyperbolic/DetMath.Log1p.cs", "docs/requests/T900/oracle-math-consumption.md", "docs/requests/T900/hyperbolic-oracle-consumption.md", "docs/requests/T900/oracle-asset-binding.md", "docs/specs/detmath-reduction.md", "docs/specs/detmath-trig.md", "docs/specs/detmath-inverse.md", "docs/specs/detmath-hyperbolic.md", "tests/NEngine.Kernel.Tests/Determinism/TrigTests.cs", "tests/NEngine.Kernel.Tests/Determinism/InverseTrigTests.cs", "tests/NEngine.Kernel.Tests/Determinism/DetMathTests.cs", "tests/NEngine.Kernel.Tests/Determinism/HyperbolicTests.cs", ".worktrees/T105-1/docs/requests/T105/OracleSyntax.cs", ".worktrees/T105-1/docs/requests/T105/PowUnderflow.cs", ".worktrees/T105-1/docs/requests/T105/handoff-timing.md", ".worktrees/T105-1/docs/requests/T105/oracle_patch.py", ".worktrees/T105-1/docs/requests/T105/pow-underflow.md", ".worktrees/T105-1/docs/requests/T105/pow-underflow.ps1", ".worktrees/T105-1/docs/requests/T105/remaining-math.md", ".worktrees/T105-1/docs/specs/oracle-patch.md", ".worktrees/T105-1/tests/NEngine.Integration.Tests/OraclePatch/OraclePatchFixture.cs", ".worktrees/T105-1/tests/NEngine.Integration.Tests/OraclePatch/OraclePatchTests.cs", ".worktrees/T105-1/tests/NEngine.Integration.Tests/OraclePatch/PatchedInverseTests.cs", ".worktrees/T105-1/tests/NEngine.Integration.Tests/OraclePatch/PatchedMathTests.cs", ".worktrees/T105-1/tools/build-patched-oracle.ps1", ".worktrees/T105-1/tools/oracle-patch.ps1"],
+      "oracle_read": ["oracle/raw/src/src/NEngine.Core/Attributes.cs", "oracle/raw/src/src/NEngine.Core/Turrets.cs"],
+      "write": ["tools/oracle-patch.ps1", "tools/build-patched-oracle.ps1", "docs/specs/oracle-patch.md", "tests/NEngine.Integration.Tests/OraclePatch/", "docs/requests/T105/"],
+      "outputs": ["tools/oracle-patch.ps1", "tools/build-patched-oracle.ps1", "docs/specs/oracle-patch.md"],
       "read_budget_bytes": 230000,
       "session_timeout_seconds": 14400,
-      "suites": [
-        "build",
-        "dotnet",
-        "patched-oracle",
-        "handoff"
-      ]
+      "suites": ["build", "dotnet", "patched-oracle", "handoff"]
     },
     {
       "id": "T106",
       "title": "有限差分夹具与投影目录",
       "kind": "execution",
-      "depends": [
-        "T101",
-        "T102",
-        "T030"
-      ],
+      "depends": ["T101", "T102", "T030"],
       "card": "docs/tasks/T106.md",
-      "read": [
-        "AGENTS.md",
-        "ARCHITECTURE.md",
-        "docs/COORDINATION.md",
-        "docs/ACCEPTANCE.md",
-        "docs/specs/mechanisms.json",
-        "docs/specs/boundary.md",
-        "tests/NEngine.Testing/",
-        "tests/NEngine.Integration.Tests/Diff/AttributeBoundaryDifferentialTests.cs",
-        "tests/NEngine.Integration.Tests/Diff/ProjectionTests.cs",
-        "tests/NEngine.Integration.Tests/Dogma/GraphFixture.cs",
-        "tests/NEngine.Integration.Tests/Boundary/BoundarySnapshot.cs",
-        "tests/NEngine.Integration.Tests/Boundary/BoundaryFixtureData.cs",
-        "tests/NEngine.Integration.Tests/Boundary/OracleBoundaryAdapter.cs",
-        "tests/NEngine.Integration.Tests/Boundary/BoundaryRegressionTests.cs",
-        "tests/NEngine.Integration.Tests/Boundary/BoundaryPayloadTests.cs",
-        "docs/specs/differential-framework.md",
-        "docs/requests/T900/catalog-projection-scope.md",
-        "docs/requests/T900/boundary-responsibilities.md"
-      ],
+      "read": ["AGENTS.md", "ARCHITECTURE.md", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "docs/specs/mechanisms.json", "docs/specs/boundary.md", "tests/NEngine.Testing/", "tests/NEngine.Integration.Tests/Diff/AttributeBoundaryDifferentialTests.cs", "tests/NEngine.Integration.Tests/Diff/ProjectionTests.cs", "tests/NEngine.Integration.Tests/Dogma/GraphFixture.cs", "tests/NEngine.Integration.Tests/Boundary/BoundarySnapshot.cs", "tests/NEngine.Integration.Tests/Boundary/BoundaryFixtureData.cs", "tests/NEngine.Integration.Tests/Boundary/OracleBoundaryAdapter.cs", "tests/NEngine.Integration.Tests/Boundary/BoundaryRegressionTests.cs", "tests/NEngine.Integration.Tests/Boundary/BoundaryPayloadTests.cs", "docs/specs/differential-framework.md", "docs/requests/T900/catalog-projection-scope.md", "docs/requests/T900/boundary-responsibilities.md"],
       "oracle_read": [],
-      "write": [
-        "tests/fixtures/catalog/",
-        "tests/NEngine.Integration.Tests/Diff/Eve/",
-        "docs/specs/differential.md",
-        "docs/requests/T106/"
-      ],
-      "outputs": [
-        "tests/fixtures/catalog/manifest.json",
-        "docs/specs/differential.md"
-      ],
+      "write": ["tests/fixtures/catalog/", "tests/NEngine.Integration.Tests/Diff/Eve/", "docs/specs/differential.md", "docs/requests/T106/"],
+      "outputs": ["tests/fixtures/catalog/manifest.json", "docs/specs/differential.md"],
       "read_budget_bytes": 300000,
       "session_timeout_seconds": 14400,
-      "suites": [
-        "build",
-        "dotnet",
-        "handoff"
-      ],
-      "machine_read": [
-        "tests/fixtures/boundary/manifest.json",
-        "tests/fixtures/boundary/paid-effect-renewal.input.json",
-        "tests/fixtures/boundary/paid-effect-renewal.oracle.json",
-        "tests/fixtures/boundary/paid-effect-renewal-no-ammo.input.json",
-        "tests/fixtures/boundary/paid-effect-renewal-no-ammo.oracle.json",
-        "tests/fixtures/boundary/renewal-warp-entry.input.json",
-        "tests/fixtures/boundary/renewal-warp-entry.oracle.json",
-        "tests/fixtures/boundary/two-team-decisions.input.json",
-        "tests/fixtures/boundary/two-team-decisions.oracle.json",
-        "tests/fixtures/boundary/aoe-missile-arrival.input.json",
-        "tests/fixtures/boundary/aoe-missile-arrival.oracle.json",
-        "tests/fixtures/boundary/bomb-fuse-aoe.input.json",
-        "tests/fixtures/boundary/bomb-fuse-aoe.oracle.json",
-        "tests/fixtures/boundary/mutual-lethal-tail.input.json",
-        "tests/fixtures/boundary/mutual-lethal-tail.oracle.json"
-      ]
+      "suites": ["build", "dotnet", "handoff"],
+      "machine_read": ["tests/fixtures/boundary/manifest.json", "tests/fixtures/boundary/paid-effect-renewal.input.json", "tests/fixtures/boundary/paid-effect-renewal.oracle.json", "tests/fixtures/boundary/paid-effect-renewal-no-ammo.input.json", "tests/fixtures/boundary/paid-effect-renewal-no-ammo.oracle.json", "tests/fixtures/boundary/renewal-warp-entry.input.json", "tests/fixtures/boundary/renewal-warp-entry.oracle.json", "tests/fixtures/boundary/two-team-decisions.input.json", "tests/fixtures/boundary/two-team-decisions.oracle.json", "tests/fixtures/boundary/aoe-missile-arrival.input.json", "tests/fixtures/boundary/aoe-missile-arrival.oracle.json", "tests/fixtures/boundary/bomb-fuse-aoe.input.json", "tests/fixtures/boundary/bomb-fuse-aoe.oracle.json", "tests/fixtures/boundary/mutual-lethal-tail.input.json", "tests/fixtures/boundary/mutual-lethal-tail.oracle.json"]
     },
     {
       "id": "T107",
       "title": "静态能力迁移边界与兼容清单",
       "kind": "execution",
-      "depends": [
-        "T040"
-      ],
+      "depends": ["T040"],
       "card": "docs/tasks/T107.md",
-      "read": [
-        "AGENTS.md",
-        "ARCHITECTURE.md",
-        "docs/COORDINATION.md",
-        "docs/ACCEPTANCE.md",
-        "docs/plan/requirements.json"
-      ],
-      "oracle_read": [
-        "oracle/raw/src/src/NEngine.Core/Dogma/DogmaGraph.cs",
-        "oracle/raw/src/src/NEngine.Core/Serialization.cs"
-      ],
-      "write": [
-        "docs/specs/static-migration.md",
-        "docs/contracts/static-contract.json",
-        "docs/requests/T107/"
-      ],
-      "outputs": [
-        "docs/specs/static-migration.md",
-        "docs/contracts/static-contract.json"
-      ],
+      "read": ["AGENTS.md", "ARCHITECTURE.md", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "docs/plan/requirements.json"],
+      "oracle_read": ["oracle/raw/src/src/NEngine.Core/Dogma/DogmaGraph.cs", "oracle/raw/src/src/NEngine.Core/Serialization.cs"],
+      "write": ["docs/specs/static-migration.md", "docs/contracts/static-contract.json", "docs/requests/T107/"],
+      "outputs": ["docs/specs/static-migration.md", "docs/contracts/static-contract.json"],
       "read_budget_bytes": 300000,
       "session_timeout_seconds": 14400,
-      "suites": [
-        "build",
-        "dotnet",
-        "handoff"
-      ]
+      "suites": ["build", "dotnet", "handoff"]
     },
     {
       "id": "T201",
       "title": "运动导航",
       "kind": "execution",
-      "depends": [
-        "T102",
-        "T103",
-        "T105",
-        "T106"
-      ],
+      "depends": ["T102", "T103", "T105", "T106"],
       "card": "docs/tasks/T201.md",
-      "read": [
-        "AGENTS.md",
-        "ARCHITECTURE.md",
-        "docs/COORDINATION.md",
-        "docs/ACCEPTANCE.md",
-        "docs/specs/boundary.md",
-        "docs/specs/differential.md",
-        "docs/contracts/phase-contract.json",
-        "src/NEngine.Kernel/Runtime/",
-        "src/NEngine.Rules.Sample/",
-        "api/NEngine.Kernel.txt"
-      ],
+      "read": ["AGENTS.md", "ARCHITECTURE.md", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "docs/specs/boundary.md", "docs/specs/differential.md", "docs/contracts/phase-contract.json", "src/NEngine.Kernel/Runtime/", "src/NEngine.Rules.Sample/", "api/NEngine.Kernel.txt"],
       "oracle_read": [],
-      "write": [
-        "src/NEngine.Rules.Eve/Movement/",
-        "tests/NEngine.Integration.Tests/Movement/",
-        "docs/requests/T201/"
-      ],
-      "outputs": [
-        "src/NEngine.Rules.Eve/Movement/SPEC.md"
-      ],
+      "write": ["src/NEngine.Rules.Eve/Movement/", "tests/NEngine.Integration.Tests/Movement/", "docs/requests/T201/"],
+      "outputs": ["src/NEngine.Rules.Eve/Movement/SPEC.md"],
       "read_budget_bytes": 300000,
       "session_timeout_seconds": 14400,
-      "suites": [
-        "build",
-        "dotnet",
-        "handoff"
-      ],
+      "suites": ["build", "dotnet", "handoff"],
       "gate": "vertical_slice_contract_review"
     },
     {
       "id": "T202",
       "title": "资源与周期",
       "kind": "execution",
-      "depends": [
-        "T102",
-        "T103",
-        "T105",
-        "T106"
-      ],
+      "depends": ["T102", "T103", "T105", "T106"],
       "card": "docs/tasks/T202.md",
-      "read": [
-        "AGENTS.md",
-        "ARCHITECTURE.md",
-        "docs/COORDINATION.md",
-        "docs/ACCEPTANCE.md",
-        "docs/specs/boundary.md",
-        "docs/specs/differential.md",
-        "docs/contracts/phase-contract.json",
-        "src/NEngine.Kernel/Runtime/",
-        "src/NEngine.Rules.Sample/",
-        "api/NEngine.Kernel.txt"
-      ],
+      "read": ["AGENTS.md", "ARCHITECTURE.md", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "docs/specs/boundary.md", "docs/specs/differential.md", "docs/contracts/phase-contract.json", "src/NEngine.Kernel/Runtime/", "src/NEngine.Rules.Sample/", "api/NEngine.Kernel.txt"],
       "oracle_read": [],
-      "write": [
-        "src/NEngine.Rules.Eve/Resources/",
-        "tests/NEngine.Integration.Tests/Resources/",
-        "docs/requests/T202/"
-      ],
-      "outputs": [
-        "src/NEngine.Rules.Eve/Resources/SPEC.md"
-      ],
+      "write": ["src/NEngine.Rules.Eve/Resources/", "tests/NEngine.Integration.Tests/Resources/", "docs/requests/T202/"],
+      "outputs": ["src/NEngine.Rules.Eve/Resources/SPEC.md"],
       "read_budget_bytes": 300000,
       "session_timeout_seconds": 14400,
-      "suites": [
-        "build",
-        "dotnet",
-        "handoff"
-      ],
+      "suites": ["build", "dotnet", "handoff"],
       "gate": "vertical_slice_contract_review"
     },
     {
       "id": "T203",
       "title": "锁定与基础传感",
       "kind": "execution",
-      "depends": [
-        "T102",
-        "T103",
-        "T105",
-        "T106"
-      ],
+      "depends": ["T102", "T103", "T105", "T106"],
       "card": "docs/tasks/T203.md",
-      "read": [
-        "AGENTS.md",
-        "ARCHITECTURE.md",
-        "docs/COORDINATION.md",
-        "docs/ACCEPTANCE.md",
-        "docs/specs/boundary.md",
-        "docs/specs/differential.md",
-        "docs/contracts/phase-contract.json",
-        "src/NEngine.Kernel/Runtime/",
-        "src/NEngine.Rules.Sample/",
-        "api/NEngine.Kernel.txt"
-      ],
+      "read": ["AGENTS.md", "ARCHITECTURE.md", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "docs/specs/boundary.md", "docs/specs/differential.md", "docs/contracts/phase-contract.json", "src/NEngine.Kernel/Runtime/", "src/NEngine.Rules.Sample/", "api/NEngine.Kernel.txt"],
       "oracle_read": [],
-      "write": [
-        "src/NEngine.Rules.Eve/Sensors/",
-        "tests/NEngine.Integration.Tests/Sensors/",
-        "docs/requests/T203/"
-      ],
-      "outputs": [
-        "src/NEngine.Rules.Eve/Sensors/SPEC.md"
-      ],
+      "write": ["src/NEngine.Rules.Eve/Sensors/", "tests/NEngine.Integration.Tests/Sensors/", "docs/requests/T203/"],
+      "outputs": ["src/NEngine.Rules.Eve/Sensors/SPEC.md"],
       "read_budget_bytes": 300000,
       "session_timeout_seconds": 14400,
-      "suites": [
-        "build",
-        "dotnet",
-        "handoff"
-      ],
+      "suites": ["build", "dotnet", "handoff"],
       "gate": "vertical_slice_contract_review"
     },
     {
       "id": "T204",
       "title": "炮台与伤害样板",
       "kind": "execution",
-      "depends": [
-        "T102",
-        "T103",
-        "T105",
-        "T106"
-      ],
+      "depends": ["T102", "T103", "T105", "T106"],
       "card": "docs/tasks/T204.md",
-      "read": [
-        "AGENTS.md",
-        "ARCHITECTURE.md",
-        "docs/COORDINATION.md",
-        "docs/ACCEPTANCE.md",
-        "docs/specs/boundary.md",
-        "docs/specs/differential.md",
-        "docs/contracts/phase-contract.json",
-        "src/NEngine.Kernel/Runtime/",
-        "src/NEngine.Rules.Sample/",
-        "api/NEngine.Kernel.txt"
-      ],
+      "read": ["AGENTS.md", "ARCHITECTURE.md", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "docs/specs/boundary.md", "docs/specs/differential.md", "docs/contracts/phase-contract.json", "src/NEngine.Kernel/Runtime/", "src/NEngine.Rules.Sample/", "api/NEngine.Kernel.txt"],
       "oracle_read": [],
-      "write": [
-        "src/NEngine.Rules.Eve/Turrets/",
-        "tests/NEngine.Integration.Tests/Turrets/",
-        "docs/requests/T204/"
-      ],
-      "outputs": [
-        "src/NEngine.Rules.Eve/Turrets/SPEC.md"
-      ],
+      "write": ["src/NEngine.Rules.Eve/Turrets/", "tests/NEngine.Integration.Tests/Turrets/", "docs/requests/T204/"],
+      "outputs": ["src/NEngine.Rules.Eve/Turrets/SPEC.md"],
       "read_budget_bytes": 300000,
       "session_timeout_seconds": 14400,
-      "suites": [
-        "build",
-        "dotnet",
-        "handoff"
-      ],
+      "suites": ["build", "dotnet", "handoff"],
       "gate": "vertical_slice_contract_review"
     },
     {
       "id": "T205",
       "title": "基础无人机",
       "kind": "execution",
-      "depends": [
-        "T102",
-        "T103",
-        "T105",
-        "T106"
-      ],
+      "depends": ["T102", "T103", "T105", "T106"],
       "card": "docs/tasks/T205.md",
-      "read": [
-        "AGENTS.md",
-        "ARCHITECTURE.md",
-        "docs/COORDINATION.md",
-        "docs/ACCEPTANCE.md",
-        "docs/specs/boundary.md",
-        "docs/specs/differential.md",
-        "docs/contracts/phase-contract.json",
-        "src/NEngine.Kernel/Runtime/",
-        "src/NEngine.Rules.Sample/",
-        "api/NEngine.Kernel.txt"
-      ],
+      "read": ["AGENTS.md", "ARCHITECTURE.md", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "docs/specs/boundary.md", "docs/specs/differential.md", "docs/contracts/phase-contract.json", "src/NEngine.Kernel/Runtime/", "src/NEngine.Rules.Sample/", "api/NEngine.Kernel.txt"],
       "oracle_read": [],
-      "write": [
-        "src/NEngine.Rules.Eve/Drones/",
-        "tests/NEngine.Integration.Tests/Drones/",
-        "docs/requests/T205/"
-      ],
-      "outputs": [
-        "src/NEngine.Rules.Eve/Drones/SPEC.md"
-      ],
+      "write": ["src/NEngine.Rules.Eve/Drones/", "tests/NEngine.Integration.Tests/Drones/", "docs/requests/T205/"],
+      "outputs": ["src/NEngine.Rules.Eve/Drones/SPEC.md"],
       "read_budget_bytes": 300000,
       "session_timeout_seconds": 14400,
-      "suites": [
-        "build",
-        "dotnet",
-        "handoff"
-      ],
+      "suites": ["build", "dotnet", "handoff"],
       "gate": "vertical_slice_contract_review"
     },
     {
       "id": "T110",
       "title": "六类同刻场景的独立新 EVE 等价验收",
       "kind": "execution",
-      "depends": [
-        "T102",
-        "T103",
-        "T105",
-        "T106",
-        "T201",
-        "T202",
-        "T203",
-        "T204",
-        "T205"
-      ],
+      "depends": ["T102", "T103", "T105", "T106", "T201", "T202", "T203", "T204", "T205"],
       "card": "docs/tasks/T110.md",
-      "read": [
-        "AGENTS.md",
-        "ARCHITECTURE.md",
-        "docs/COORDINATION.md",
-        "docs/ACCEPTANCE.md",
-        "docs/requests/T900/boundary-responsibilities.md",
-        "docs/specs/boundary.md",
-        "docs/specs/differential-framework.md",
-        "docs/specs/differential.md",
-        "docs/contracts/phase-contract.json",
-        "tests/fixtures/boundary/manifest.json",
-        "tests/NEngine.Testing/",
-        "tests/NEngine.Integration.Tests/Boundary/"
-      ],
+      "read": ["AGENTS.md", "ARCHITECTURE.md", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "docs/requests/T900/boundary-responsibilities.md", "docs/specs/boundary.md", "docs/specs/differential-framework.md", "docs/specs/differential.md", "docs/contracts/phase-contract.json", "tests/fixtures/boundary/manifest.json", "tests/NEngine.Testing/", "tests/NEngine.Integration.Tests/Boundary/"],
       "oracle_read": [],
-      "write": [
-        "tests/NEngine.Integration.Tests/Boundary/Eve/",
-        "docs/contracts/boundary-equivalence.json",
-        "docs/requests/T110/"
-      ],
-      "outputs": [
-        "tests/NEngine.Integration.Tests/Boundary/Eve/BoundaryEquivalenceTests.cs",
-        "docs/contracts/boundary-equivalence.json"
-      ],
+      "write": ["tests/NEngine.Integration.Tests/Boundary/Eve/", "docs/contracts/boundary-equivalence.json", "docs/requests/T110/"],
+      "outputs": ["tests/NEngine.Integration.Tests/Boundary/Eve/BoundaryEquivalenceTests.cs", "docs/contracts/boundary-equivalence.json"],
       "read_budget_bytes": 300000,
       "session_timeout_seconds": 14400,
-      "suites": [
-        "build",
-        "dotnet",
-        "handoff"
-      ],
+      "suites": ["build", "dotnet", "handoff"],
       "gate": "boundary_equivalence_implementation_scope"
     },
     {
@@ -862,28 +283,10 @@
       "kind": "execution",
       "depends": ["T040", "T109"],
       "card": "docs/tasks/T111.md",
-      "read": [
-        "AGENTS.md",
-        "ARCHITECTURE.md",
-        "docs/COORDINATION.md",
-        "docs/ACCEPTANCE.md",
-        "docs/requests/T900/hyperbolic-math-gap.md",
-        "src/NEngine.Kernel/Determinism/DetMath.cs",
-        "src/NEngine.Kernel/Determinism/DetMath.Log.cs",
-        "docs/specs/detmath-inverse.md",
-        "tests/NEngine.Kernel.Tests/Determinism/InverseTrigTests.cs"
-      ],
+      "read": ["AGENTS.md", "ARCHITECTURE.md", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "docs/requests/T900/hyperbolic-math-gap.md", "src/NEngine.Kernel/Determinism/DetMath.cs", "src/NEngine.Kernel/Determinism/DetMath.Log.cs", "docs/specs/detmath-inverse.md", "tests/NEngine.Kernel.Tests/Determinism/InverseTrigTests.cs"],
       "oracle_read": [],
-      "write": [
-        "src/NEngine.Kernel/Determinism/Hyperbolic/",
-        "tests/NEngine.Kernel.Tests/Determinism/HyperbolicTests.cs",
-        "docs/specs/detmath-hyperbolic.md",
-        "docs/requests/T111/"
-      ],
-      "outputs": [
-        "src/NEngine.Kernel/Determinism/Hyperbolic/DetMath.Asinh.cs",
-        "docs/specs/detmath-hyperbolic.md"
-      ],
+      "write": ["src/NEngine.Kernel/Determinism/Hyperbolic/", "tests/NEngine.Kernel.Tests/Determinism/HyperbolicTests.cs", "docs/specs/detmath-hyperbolic.md", "docs/requests/T111/"],
+      "outputs": ["src/NEngine.Kernel/Determinism/Hyperbolic/DetMath.Asinh.cs", "docs/specs/detmath-hyperbolic.md"],
       "read_budget_bytes": 300000,
       "session_timeout_seconds": 14400,
       "suites": ["build", "dotnet", "handoff"]
@@ -894,48 +297,11 @@
       "kind": "execution",
       "depends": ["T103", "T106", "T107"],
       "card": "docs/tasks/T112.md",
-      "read": [
-        "AGENTS.md",
-        "ARCHITECTURE.md",
-        "docs/COORDINATION.md",
-        "docs/ACCEPTANCE.md",
-        "docs/requests/T900/static-workflow-scope.md",
-        "docs/specs/attribute-compiler.md",
-        "docs/specs/attribute-adapters.md",
-        "docs/specs/static-migration.md",
-        "src/NEngine.Dogma/",
-        "src/NEngine.Admission/NEngine.Admission.csproj",
-        "src/NEngine.Admission/Static/",
-        "tests/NEngine.Integration.Tests/Dogma/CompilerTests.cs",
-        "tests/NEngine.Integration.Tests/Dogma/GraphFixture.cs",
-        "tests/NEngine.Integration.Tests/Dogma/Fixtures/NativeFrozenGraphTests.cs",
-        "tests/NEngine.Integration.Tests/Dogma/Fixtures/native-graphs.json"
-      ],
-      "oracle_read": [
-        "oracle/raw/src/src/NEngine.Core/Serialization.cs",
-        "oracle/raw/src/src/NEngine.Core/Dogma/EveFittingGraphSnapshot.cs"
-      ],
-      "machine_read": [
-        "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.snapshot.json",
-        "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-all-skills.snapshot.json",
-        "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.snapshot.json",
-        "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-all-skills.snapshot.json",
-        "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json",
-        "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-all-skills.request.json",
-        "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.request.json",
-        "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-all-skills.request.json"
-      ],
-      "write": [
-        "src/NEngine.Admission/Static/",
-        "tests/NEngine.Integration.Tests/Static/",
-        "docs/specs/static-query.md",
-        "docs/requests/T112/"
-      ],
-      "outputs": [
-        "src/NEngine.Admission/Static/StaticSnapshotAdmission.cs",
-        "tests/NEngine.Integration.Tests/Static/StaticSnapshotQueryTests.cs",
-        "docs/specs/static-query.md"
-      ],
+      "read": ["AGENTS.md", "ARCHITECTURE.md", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "docs/requests/T900/static-workflow-scope.md", "docs/specs/attribute-compiler.md", "docs/specs/attribute-adapters.md", "docs/specs/static-migration.md", "src/NEngine.Dogma/", "src/NEngine.Admission/NEngine.Admission.csproj", "src/NEngine.Admission/Static/", "tests/NEngine.Integration.Tests/Dogma/CompilerTests.cs", "tests/NEngine.Integration.Tests/Dogma/GraphFixture.cs", "tests/NEngine.Integration.Tests/Dogma/Fixtures/NativeFrozenGraphTests.cs", "tests/NEngine.Integration.Tests/Dogma/Fixtures/native-graphs.json"],
+      "oracle_read": ["oracle/raw/src/src/NEngine.Core/Serialization.cs", "oracle/raw/src/src/NEngine.Core/Dogma/EveFittingGraphSnapshot.cs"],
+      "machine_read": ["tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.snapshot.json", "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-all-skills.snapshot.json", "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.snapshot.json", "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-all-skills.snapshot.json", "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json", "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-all-skills.request.json", "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.request.json", "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-all-skills.request.json"],
+      "write": ["src/NEngine.Admission/Static/", "tests/NEngine.Integration.Tests/Static/", "docs/specs/static-query.md", "docs/requests/T112/"],
+      "outputs": ["src/NEngine.Admission/Static/StaticSnapshotAdmission.cs", "tests/NEngine.Integration.Tests/Static/StaticSnapshotQueryTests.cs", "docs/specs/static-query.md"],
       "read_budget_bytes": 180000,
       "session_timeout_seconds": 14400,
       "suites": ["build", "dotnet", "handoff"]
@@ -946,40 +312,11 @@
       "kind": "execution",
       "depends": ["T103", "T107"],
       "card": "docs/tasks/T113.md",
-      "read": [
-        "AGENTS.md",
-        "ARCHITECTURE.md",
-        "docs/COORDINATION.md",
-        "docs/ACCEPTANCE.md",
-        "docs/requests/T900/static-workflow-scope.md",
-        "docs/requests/T900/native-static-data.md",
-        "docs/specs/static-migration.md",
-        "src/NEngine.Admission/NEngine.Admission.csproj",
-        "src/NEngine.Admission/EveStaticData/",
-        "tests/NEngine.Integration.Tests/NEngine.Integration.Tests.csproj",
-        "tests/NEngine.Integration.Tests/Dogma/Fixtures/NativeFixtureSource.cs",
-        "tests/NEngine.Integration.Tests/Dogma/Fixtures/NativeFixtureExporter.cs",
-        "tests/NEngine.Integration.Tests/Dogma/Fixtures/native-graphs.json"
-      ],
-      "oracle_read": [
-        "oracle/raw/src/src/NEngine.Core/Data/Sde.cs",
-        "oracle/raw/src/src/NEngine.Core/Dogma/EveSourceTemplates.cs",
-        "oracle/raw/src/src/NEngine.Core/Dogma/EveDogmaAttributes.cs"
-      ],
+      "read": ["AGENTS.md", "ARCHITECTURE.md", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "docs/requests/T900/static-workflow-scope.md", "docs/requests/T900/native-static-data.md", "docs/specs/static-migration.md", "src/NEngine.Admission/NEngine.Admission.csproj", "src/NEngine.Admission/EveStaticData/", "tests/NEngine.Integration.Tests/NEngine.Integration.Tests.csproj", "tests/NEngine.Integration.Tests/Dogma/Fixtures/NativeFixtureSource.cs", "tests/NEngine.Integration.Tests/Dogma/Fixtures/NativeFixtureExporter.cs", "tests/NEngine.Integration.Tests/Dogma/Fixtures/native-graphs.json"],
+      "oracle_read": ["oracle/raw/src/src/NEngine.Core/Data/Sde.cs", "oracle/raw/src/src/NEngine.Core/Dogma/EveSourceTemplates.cs", "oracle/raw/src/src/NEngine.Core/Dogma/EveDogmaAttributes.cs"],
       "machine_read": ["tests/fixtures/eve-static-data/"],
-      "write": [
-        "src/NEngine.Admission/EveStaticData/",
-        "tests/NEngine.Integration.Tests/EveStaticData/",
-        "tests/fixtures/eve-static-data/",
-        "docs/specs/eve-static-data.md",
-        "docs/requests/T113/"
-      ],
-      "outputs": [
-        "src/NEngine.Admission/EveStaticData/EveStaticDataAdmission.cs",
-        "tests/NEngine.Integration.Tests/EveStaticData/EveStaticDataAdmissionTests.cs",
-        "tests/fixtures/eve-static-data/manifest.json",
-        "docs/specs/eve-static-data.md"
-      ],
+      "write": ["src/NEngine.Admission/EveStaticData/", "tests/NEngine.Integration.Tests/EveStaticData/", "tests/fixtures/eve-static-data/", "docs/specs/eve-static-data.md", "docs/requests/T113/"],
+      "outputs": ["src/NEngine.Admission/EveStaticData/EveStaticDataAdmission.cs", "tests/NEngine.Integration.Tests/EveStaticData/EveStaticDataAdmissionTests.cs", "tests/fixtures/eve-static-data/manifest.json", "docs/specs/eve-static-data.md"],
       "read_budget_bytes": 180000,
       "session_timeout_seconds": 14400,
       "suites": ["build", "dotnet", "handoff"]
@@ -990,56 +327,11 @@
       "kind": "execution",
       "depends": ["T113"],
       "card": "docs/tasks/T114.md",
-      "read": [
-        "AGENTS.md",
-        "ARCHITECTURE.md",
-        "docs/COORDINATION.md",
-        "docs/ACCEPTANCE.md",
-        "docs/requests/T900/native-instance-admission.md",
-        "docs/requests/T900/native-instance-sources/",
-        "docs/specs/eve-static-data.md",
-        "src/NEngine.Admission/EveStaticData/",
-        "tests/NEngine.Integration.Tests/EveStaticData/StaticDataFixture.cs",
-        "src/NEngine.Admission/NativeFitting/Input/",
-        "src/NEngine.Admission/NativeFitting/Instances/",
-        "src/NEngine.Admission/NEngine.Admission.csproj",
-        "tests/NEngine.Integration.Tests/NEngine.Integration.Tests.csproj",
-        "tests/NEngine.Integration.Tests/Dogma/Fixtures/NativeFixtureSource.cs",
-        "tests/NEngine.Integration.Tests/Dogma/Fixtures/NativeFixtureExporter.cs",
-        "tests/NEngine.Integration.Tests/Dogma/Fixtures/native-graphs.json"
-      ],
-      "oracle_read": [
-        "oracle/raw/src/src/NEngine.Core/Dogma/EveDogmaAttributes.cs",
-        "oracle/raw/src/src/NEngine.Core/Dogma/EveCharacter.cs",
-        "oracle/raw/src/src/NEngine.Core/Dogma/EveTargetCounts.cs",
-        "oracle/raw/src/src/NEngine.Core/Dogma/EveFitMetadata.cs",
-        "oracle/raw/src/src/NEngine.Core/Dogma/EveRequiredSkills.cs",
-        "oracle/raw/src/src/NEngine.Core/Dogma/EveSourceTemplates.cs",
-        "oracle/raw/src/src/NEngine.Core/Dogma/EveHullInstallation.cs"
-      ],
-      "machine_read": [
-        "tests/fixtures/eve-static-data/",
-        "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json",
-        "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-all-skills.request.json",
-        "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.request.json",
-        "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-all-skills.request.json",
-        "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.snapshot.json",
-        "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-all-skills.snapshot.json",
-        "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.snapshot.json",
-        "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-all-skills.snapshot.json"
-      ],
-      "write": [
-        "src/NEngine.Admission/NativeFitting/Input/",
-        "src/NEngine.Admission/NativeFitting/Instances/",
-        "tests/NEngine.Integration.Tests/NativeFitting/Input/",
-        "docs/specs/native-fit-instances.md",
-        "docs/requests/T114/"
-      ],
-      "outputs": [
-        "src/NEngine.Admission/NativeFitting/Input/EveFitInstanceAdmission.cs",
-        "tests/NEngine.Integration.Tests/NativeFitting/Input/EveFitInstanceAdmissionTests.cs",
-        "docs/specs/native-fit-instances.md"
-      ],
+      "read": ["AGENTS.md", "ARCHITECTURE.md", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "docs/requests/T900/native-instance-admission.md", "docs/requests/T900/native-instance-sources/", "docs/specs/eve-static-data.md", "src/NEngine.Admission/EveStaticData/", "tests/NEngine.Integration.Tests/EveStaticData/StaticDataFixture.cs", "src/NEngine.Admission/NativeFitting/Input/", "src/NEngine.Admission/NativeFitting/Instances/", "src/NEngine.Admission/NEngine.Admission.csproj", "tests/NEngine.Integration.Tests/NEngine.Integration.Tests.csproj", "tests/NEngine.Integration.Tests/Dogma/Fixtures/NativeFixtureSource.cs", "tests/NEngine.Integration.Tests/Dogma/Fixtures/NativeFixtureExporter.cs", "tests/NEngine.Integration.Tests/Dogma/Fixtures/native-graphs.json"],
+      "oracle_read": ["oracle/raw/src/src/NEngine.Core/Dogma/EveDogmaAttributes.cs", "oracle/raw/src/src/NEngine.Core/Dogma/EveCharacter.cs", "oracle/raw/src/src/NEngine.Core/Dogma/EveTargetCounts.cs", "oracle/raw/src/src/NEngine.Core/Dogma/EveFitMetadata.cs", "oracle/raw/src/src/NEngine.Core/Dogma/EveRequiredSkills.cs", "oracle/raw/src/src/NEngine.Core/Dogma/EveSourceTemplates.cs", "oracle/raw/src/src/NEngine.Core/Dogma/EveHullInstallation.cs"],
+      "machine_read": ["tests/fixtures/eve-static-data/", "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json", "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-all-skills.request.json", "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.request.json", "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-all-skills.request.json", "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.snapshot.json", "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-all-skills.snapshot.json", "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.snapshot.json", "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-all-skills.snapshot.json"],
+      "write": ["src/NEngine.Admission/NativeFitting/Input/", "src/NEngine.Admission/NativeFitting/Instances/", "tests/NEngine.Integration.Tests/NativeFitting/Input/", "docs/specs/native-fit-instances.md", "docs/requests/T114/"],
+      "outputs": ["src/NEngine.Admission/NativeFitting/Input/EveFitInstanceAdmission.cs", "tests/NEngine.Integration.Tests/NativeFitting/Input/EveFitInstanceAdmissionTests.cs", "docs/specs/native-fit-instances.md"],
       "read_budget_bytes": 300000,
       "session_timeout_seconds": 14400,
       "suites": ["build", "dotnet", "handoff"]
@@ -1050,58 +342,11 @@
       "kind": "execution",
       "depends": ["T114"],
       "card": "docs/tasks/T115.md",
-      "read": [
-        "AGENTS.md",
-        "ARCHITECTURE.md",
-        "LEDGER.json",
-        "docs/COORDINATION.md",
-        "docs/ACCEPTANCE.md",
-        "docs/requests/T900/native-declarative-effects.md",
-        "docs/requests/T900/native-declarative-sources/",
-        "docs/specs/eve-static-data.md",
-        "docs/specs/native-fit-instances.md",
-        "src/NEngine.Admission/EveStaticData/",
-        "src/NEngine.Admission/NativeFitting/Input/",
-        "src/NEngine.Admission/NativeFitting/Instances/",
-        "src/NEngine.Admission/NativeFitting/Effects/Declarative/",
-        "src/NEngine.Admission/NativeFitting/Effects/Selectors/",
-        "src/NEngine.Admission/NEngine.Admission.csproj",
-        "tests/NEngine.Integration.Tests/NEngine.Integration.Tests.csproj",
-        "tests/NEngine.Integration.Tests/EveStaticData/StaticDataFixture.cs",
-        "tests/NEngine.Integration.Tests/NativeFitting/Input/InstanceFixture.cs",
-        "tests/NEngine.Integration.Tests/Dogma/Fixtures/NativeFixtureSource.cs",
-        "tests/NEngine.Integration.Tests/Dogma/Fixtures/NativeFixtureExporter.cs",
-        "tests/NEngine.Integration.Tests/Dogma/Fixtures/native-graphs.json"
-      ],
-      "oracle_read": [
-        "oracle/raw/src/src/NEngine.Core/Dogma/DogmaDeclarativeModifiers.cs",
-        "oracle/raw/src/src/NEngine.Core/Dogma/EveSemanticTargets.cs",
-        "oracle/raw/src/src/NEngine.Core/Dogma/EveSemanticPayloadSignatures.cs"
-      ],
-      "machine_read": [
-        "tests/fixtures/eve-static-data/",
-        "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json",
-        "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-all-skills.request.json",
-        "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.request.json",
-        "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-all-skills.request.json",
-        "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.snapshot.json",
-        "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-all-skills.snapshot.json",
-        "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.snapshot.json",
-        "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-all-skills.snapshot.json"
-      ],
-      "write": [
-        "src/NEngine.Admission/NativeFitting/Effects/Declarative/",
-        "src/NEngine.Admission/NativeFitting/Effects/Selectors/",
-        "tests/NEngine.Integration.Tests/NativeFitting/Effects/Declarative/",
-        "tests/NEngine.Integration.Tests/NativeFitting/Effects/Selectors/",
-        "docs/specs/native-declarative-effects.md",
-        "docs/requests/T115/"
-      ],
-      "outputs": [
-        "src/NEngine.Admission/NativeFitting/Effects/Declarative/EveDeclarativeEffectExpansion.cs",
-        "tests/NEngine.Integration.Tests/NativeFitting/Effects/Declarative/EveDeclarativeEffectExpansionTests.cs",
-        "docs/specs/native-declarative-effects.md"
-      ],
+      "read": ["AGENTS.md", "ARCHITECTURE.md", "LEDGER.json", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "docs/requests/T900/native-declarative-effects.md", "docs/requests/T900/native-declarative-sources/", "docs/specs/eve-static-data.md", "docs/specs/native-fit-instances.md", "src/NEngine.Admission/EveStaticData/", "src/NEngine.Admission/NativeFitting/Input/", "src/NEngine.Admission/NativeFitting/Instances/", "src/NEngine.Admission/NativeFitting/Effects/Declarative/", "src/NEngine.Admission/NativeFitting/Effects/Selectors/", "src/NEngine.Admission/NEngine.Admission.csproj", "tests/NEngine.Integration.Tests/NEngine.Integration.Tests.csproj", "tests/NEngine.Integration.Tests/EveStaticData/StaticDataFixture.cs", "tests/NEngine.Integration.Tests/NativeFitting/Input/InstanceFixture.cs", "tests/NEngine.Integration.Tests/Dogma/Fixtures/NativeFixtureSource.cs", "tests/NEngine.Integration.Tests/Dogma/Fixtures/NativeFixtureExporter.cs", "tests/NEngine.Integration.Tests/Dogma/Fixtures/native-graphs.json"],
+      "oracle_read": ["oracle/raw/src/src/NEngine.Core/Dogma/DogmaDeclarativeModifiers.cs", "oracle/raw/src/src/NEngine.Core/Dogma/EveSemanticTargets.cs", "oracle/raw/src/src/NEngine.Core/Dogma/EveSemanticPayloadSignatures.cs"],
+      "machine_read": ["tests/fixtures/eve-static-data/", "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json", "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-all-skills.request.json", "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.request.json", "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-all-skills.request.json", "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.snapshot.json", "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-all-skills.snapshot.json", "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.snapshot.json", "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-all-skills.snapshot.json"],
+      "write": ["src/NEngine.Admission/NativeFitting/Effects/Declarative/", "src/NEngine.Admission/NativeFitting/Effects/Selectors/", "tests/NEngine.Integration.Tests/NativeFitting/Effects/Declarative/", "tests/NEngine.Integration.Tests/NativeFitting/Effects/Selectors/", "docs/specs/native-declarative-effects.md", "docs/requests/T115/"],
+      "outputs": ["src/NEngine.Admission/NativeFitting/Effects/Declarative/EveDeclarativeEffectExpansion.cs", "tests/NEngine.Integration.Tests/NativeFitting/Effects/Declarative/EveDeclarativeEffectExpansionTests.cs", "docs/specs/native-declarative-effects.md"],
       "read_budget_bytes": 300000,
       "session_timeout_seconds": 14400,
       "suites": ["build", "dotnet", "handoff"]
@@ -1112,48 +357,11 @@
       "kind": "execution",
       "depends": ["T115"],
       "card": "docs/tasks/T116.md",
-      "read": [
-        "AGENTS.md", "ARCHITECTURE.md", "LEDGER.json", "docs/COORDINATION.md", "docs/ACCEPTANCE.md",
-        "docs/requests/T900/native-explicit-graph.md",
-        "docs/specs/attribute-compiler.md",
-        "docs/specs/native-fit-instances.md", "docs/specs/native-declarative-effects.md",
-        "src/NEngine.Admission/EveStaticData/EveStaticDataModels.cs",
-        "src/NEngine.Admission/NativeFitting/Instances/EveFitInstancePlan.cs",
-        "src/NEngine.Admission/NativeFitting/Effects/Declarative/",
-        "src/NEngine.Admission/Static/StaticSnapshotTypes.cs",
-        "src/NEngine.Admission/Static/StaticSnapshotEvaluation.cs",
-        "src/NEngine.Admission/NEngine.Admission.csproj",
-        "src/NEngine.Dogma/DogmaModel.cs", "src/NEngine.Dogma/DogmaProgramCompiler.cs",
-        "src/NEngine.Dogma/GraphValidation.cs", "src/NEngine.Dogma/RootClosure.cs",
-        "src/NEngine.Kernel/Attributes/AttributeState.cs", "src/NEngine.Kernel/Attributes/AttributeTypes.cs",
-        "tests/NEngine.Integration.Tests/NativeFitting/Input/InstanceFixture.cs",
-        "tests/NEngine.Integration.Tests/EveStaticData/StaticDataFixture.cs",
-        "tests/NEngine.Integration.Tests/NativeFitting/Effects/Declarative/EffectFixture.cs",
-        "tests/NEngine.Integration.Tests/NEngine.Integration.Tests.csproj"
-      ],
-      "oracle_read": [
-        "oracle/raw/src/src/NEngine.Core/Dogma/DogmaGraph.cs",
-        "oracle/raw/src/src/NEngine.Core/Dogma/DogmaGraphCopy.cs",
-        "oracle/raw/src/src/NEngine.Core/Dogma/DogmaDeclarativeModifiers.cs",
-        "oracle/raw/src/src/NEngine.Core/Dogma/EveSemanticTargets.cs"
-      ],
-      "machine_read": [
-        "tests/fixtures/eve-static-data/",
-        "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json",
-        "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-all-skills.request.json",
-        "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.request.json",
-        "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-all-skills.request.json"
-      ],
-      "write": [
-        "src/NEngine.Admission/NativeFitting/Graph/",
-        "tests/NEngine.Integration.Tests/NativeFitting/Graph/",
-        "docs/specs/native-explicit-graph.md", "docs/requests/T116/"
-      ],
-      "outputs": [
-        "src/NEngine.Admission/NativeFitting/Graph/EveNativeGraphAdmission.cs",
-        "tests/NEngine.Integration.Tests/NativeFitting/Graph/EveNativeGraphAdmissionTests.cs",
-        "docs/specs/native-explicit-graph.md"
-      ],
+      "read": ["AGENTS.md", "ARCHITECTURE.md", "LEDGER.json", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "docs/requests/T900/native-explicit-graph.md", "docs/specs/attribute-compiler.md", "docs/specs/native-fit-instances.md", "docs/specs/native-declarative-effects.md", "src/NEngine.Admission/EveStaticData/EveStaticDataModels.cs", "src/NEngine.Admission/NativeFitting/Instances/EveFitInstancePlan.cs", "src/NEngine.Admission/NativeFitting/Effects/Declarative/", "src/NEngine.Admission/Static/StaticSnapshotTypes.cs", "src/NEngine.Admission/Static/StaticSnapshotEvaluation.cs", "src/NEngine.Admission/NEngine.Admission.csproj", "src/NEngine.Dogma/DogmaModel.cs", "src/NEngine.Dogma/DogmaProgramCompiler.cs", "src/NEngine.Dogma/GraphValidation.cs", "src/NEngine.Dogma/RootClosure.cs", "src/NEngine.Kernel/Attributes/AttributeState.cs", "src/NEngine.Kernel/Attributes/AttributeTypes.cs", "tests/NEngine.Integration.Tests/NativeFitting/Input/InstanceFixture.cs", "tests/NEngine.Integration.Tests/EveStaticData/StaticDataFixture.cs", "tests/NEngine.Integration.Tests/NativeFitting/Effects/Declarative/EffectFixture.cs", "tests/NEngine.Integration.Tests/NEngine.Integration.Tests.csproj"],
+      "oracle_read": ["oracle/raw/src/src/NEngine.Core/Dogma/DogmaGraph.cs", "oracle/raw/src/src/NEngine.Core/Dogma/DogmaGraphCopy.cs", "oracle/raw/src/src/NEngine.Core/Dogma/DogmaDeclarativeModifiers.cs", "oracle/raw/src/src/NEngine.Core/Dogma/EveSemanticTargets.cs"],
+      "machine_read": ["tests/fixtures/eve-static-data/", "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json", "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-all-skills.request.json", "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.request.json", "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-all-skills.request.json"],
+      "write": ["src/NEngine.Admission/NativeFitting/Graph/", "tests/NEngine.Integration.Tests/NativeFitting/Graph/", "docs/specs/native-explicit-graph.md", "docs/requests/T116/"],
+      "outputs": ["src/NEngine.Admission/NativeFitting/Graph/EveNativeGraphAdmission.cs", "tests/NEngine.Integration.Tests/NativeFitting/Graph/EveNativeGraphAdmissionTests.cs", "docs/specs/native-explicit-graph.md"],
       "read_budget_bytes": 200000,
       "session_timeout_seconds": 14400,
       "suites": ["build", "dotnet", "handoff"]
@@ -1164,45 +372,11 @@
       "kind": "execution",
       "depends": ["T116"],
       "card": "docs/tasks/T117.md",
-      "read": [
-        "AGENTS.md", "ARCHITECTURE.md", "LEDGER.json", "docs/COORDINATION.md", "docs/ACCEPTANCE.md",
-        "docs/requests/T900/native-static-service.md",
-        "docs/specs/native-fit-instances.md", "docs/specs/native-declarative-effects.md",
-        "docs/specs/native-explicit-graph.md",
-        "src/NEngine.Admission/EveStaticData/EveStaticDataModels.cs",
-        "src/NEngine.Admission/NativeFitting/Input/EveFitInstanceAdmission.cs",
-        "src/NEngine.Admission/NativeFitting/Instances/EveFitInstancePlan.cs",
-        "src/NEngine.Admission/NativeFitting/Effects/Declarative/EveDeclarativeEffectModels.cs",
-        "src/NEngine.Admission/NativeFitting/Graph/",
-        "src/NEngine.Admission/Static/StaticSnapshotTypes.cs",
-        "src/NEngine.Host/NEngine.Host.csproj",
-        "tests/NEngine.Integration.Tests/NEngine.Integration.Tests.csproj",
-        "tests/NEngine.Integration.Tests/EveStaticData/StaticDataFixture.cs",
-        "tests/NEngine.Integration.Tests/NativeFitting/Input/InstanceFixture.cs",
-        "tests/NEngine.Integration.Tests/NativeFitting/Effects/Declarative/EffectFixture.cs",
-        "tests/NEngine.Integration.Tests/NativeFitting/Graph/NativeGraphFixture.cs",
-        "tests/NEngine.Integration.Tests/NativeFitting/Graph/NativeGraphOracle.cs"
-      ],
-      "oracle_read": [
-        "oracle/raw/src/src/NEngine.Core/Dogma/DogmaGraph.cs",
-        "oracle/raw/src/src/NEngine.Core/Dogma/DogmaGraphCopy.cs",
-        "oracle/raw/src/src/NEngine.Core/Dogma/DogmaDeclarativeModifiers.cs",
-        "oracle/raw/src/src/NEngine.Core/Dogma/EveSemanticTargets.cs"
-      ],
-      "machine_read": [
-        "tests/fixtures/eve-static-data/",
-        "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json",
-        "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.request.json"
-      ],
-      "write": [
-        "src/NEngine.Host/Static/", "tests/NEngine.Integration.Tests/Host/Static/",
-        "docs/specs/native-static-service.md", "docs/requests/T117/"
-      ],
-      "outputs": [
-        "src/NEngine.Host/Static/EveNativeStaticService.cs",
-        "tests/NEngine.Integration.Tests/Host/Static/EveNativeStaticServiceTests.cs",
-        "docs/specs/native-static-service.md"
-      ],
+      "read": ["AGENTS.md", "ARCHITECTURE.md", "LEDGER.json", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "docs/requests/T900/native-static-service.md", "docs/specs/native-fit-instances.md", "docs/specs/native-declarative-effects.md", "docs/specs/native-explicit-graph.md", "src/NEngine.Admission/EveStaticData/EveStaticDataModels.cs", "src/NEngine.Admission/NativeFitting/Input/EveFitInstanceAdmission.cs", "src/NEngine.Admission/NativeFitting/Instances/EveFitInstancePlan.cs", "src/NEngine.Admission/NativeFitting/Effects/Declarative/EveDeclarativeEffectModels.cs", "src/NEngine.Admission/NativeFitting/Graph/", "src/NEngine.Admission/Static/StaticSnapshotTypes.cs", "src/NEngine.Host/NEngine.Host.csproj", "tests/NEngine.Integration.Tests/NEngine.Integration.Tests.csproj", "tests/NEngine.Integration.Tests/EveStaticData/StaticDataFixture.cs", "tests/NEngine.Integration.Tests/NativeFitting/Input/InstanceFixture.cs", "tests/NEngine.Integration.Tests/NativeFitting/Effects/Declarative/EffectFixture.cs", "tests/NEngine.Integration.Tests/NativeFitting/Graph/NativeGraphFixture.cs", "tests/NEngine.Integration.Tests/NativeFitting/Graph/NativeGraphOracle.cs"],
+      "oracle_read": ["oracle/raw/src/src/NEngine.Core/Dogma/DogmaGraph.cs", "oracle/raw/src/src/NEngine.Core/Dogma/DogmaGraphCopy.cs", "oracle/raw/src/src/NEngine.Core/Dogma/DogmaDeclarativeModifiers.cs", "oracle/raw/src/src/NEngine.Core/Dogma/EveSemanticTargets.cs"],
+      "machine_read": ["tests/fixtures/eve-static-data/", "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json", "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.request.json"],
+      "write": ["src/NEngine.Host/Static/", "tests/NEngine.Integration.Tests/Host/Static/", "docs/specs/native-static-service.md", "docs/requests/T117/"],
+      "outputs": ["src/NEngine.Host/Static/EveNativeStaticService.cs", "tests/NEngine.Integration.Tests/Host/Static/EveNativeStaticServiceTests.cs", "docs/specs/native-static-service.md"],
       "read_budget_bytes": 200000,
       "session_timeout_seconds": 14400,
       "suites": ["build", "dotnet", "handoff"]
@@ -1213,46 +387,11 @@
       "kind": "execution",
       "depends": ["T117"],
       "card": "docs/tasks/T118.md",
-      "read": [
-        "AGENTS.md", "ARCHITECTURE.md", "LEDGER.json", "docs/COORDINATION.md", "docs/ACCEPTANCE.md",
-        "docs/requests/T900/native-static-output.md", "docs/specs/native-static-service.md",
-        "docs/specs/native-fit-instances.md", "docs/specs/native-declarative-effects.md",
-        "docs/specs/native-explicit-graph.md",
-        "src/NEngine.Host/Static/EveNativeStaticService.cs", "src/NEngine.Host/NEngine.Host.csproj",
-        "src/NEngine.Admission/EveStaticData/EveStaticDataModels.cs",
-        "src/NEngine.Admission/NativeFitting/Instances/EveFitInstancePlan.cs",
-        "src/NEngine.Admission/NativeFitting/Effects/Declarative/EveDeclarativeEffectModels.cs",
-        "src/NEngine.Admission/NativeFitting/Graph/EveNativeGraphModels.cs",
-        "src/NEngine.Admission/NativeFitting/Graph/EveNativeQuery.cs",
-        "src/NEngine.Admission/Static/StaticSnapshotTypes.cs",
-        "tests/NEngine.Integration.Tests/Host/Static/ServiceAssertions.cs",
-        "tests/NEngine.Integration.Tests/EveStaticData/StaticDataFixture.cs",
-        "tests/NEngine.Integration.Tests/NativeFitting/Input/InstanceFixture.cs",
-        "tests/NEngine.Integration.Tests/NativeFitting/Effects/Declarative/EffectFixture.cs",
-        "tests/NEngine.Integration.Tests/NativeFitting/Graph/NativeGraphFixture.cs",
-        "tests/NEngine.Integration.Tests/NativeFitting/Graph/NativeGraphOracle.cs",
-        "tests/NEngine.Integration.Tests/NEngine.Integration.Tests.csproj"
-      ],
-      "oracle_read": [
-        "oracle/raw/src/src/NEngine.Core/Dogma/DogmaGraph.cs",
-        "oracle/raw/src/src/NEngine.Core/Dogma/DogmaGraphCopy.cs",
-        "oracle/raw/src/src/NEngine.Core/Dogma/DogmaDeclarativeModifiers.cs",
-        "oracle/raw/src/src/NEngine.Core/Dogma/EveSemanticTargets.cs"
-      ],
-      "machine_read": [
-        "tests/fixtures/eve-static-data/",
-        "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json",
-        "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.request.json"
-      ],
-      "write": [
-        "src/NEngine.Host/Static/Output/", "tests/NEngine.Integration.Tests/Host/Static/Output/",
-        "docs/specs/native-static-output.md", "docs/requests/T118/"
-      ],
-      "outputs": [
-        "src/NEngine.Host/Static/Output/EveNativeStaticOutput.cs",
-        "tests/NEngine.Integration.Tests/Host/Static/Output/EveNativeStaticOutputTests.cs",
-        "docs/specs/native-static-output.md"
-      ],
+      "read": ["AGENTS.md", "ARCHITECTURE.md", "LEDGER.json", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "docs/requests/T900/native-static-output.md", "docs/specs/native-static-service.md", "docs/specs/native-fit-instances.md", "docs/specs/native-declarative-effects.md", "docs/specs/native-explicit-graph.md", "src/NEngine.Host/Static/EveNativeStaticService.cs", "src/NEngine.Host/NEngine.Host.csproj", "src/NEngine.Admission/EveStaticData/EveStaticDataModels.cs", "src/NEngine.Admission/NativeFitting/Instances/EveFitInstancePlan.cs", "src/NEngine.Admission/NativeFitting/Effects/Declarative/EveDeclarativeEffectModels.cs", "src/NEngine.Admission/NativeFitting/Graph/EveNativeGraphModels.cs", "src/NEngine.Admission/NativeFitting/Graph/EveNativeQuery.cs", "src/NEngine.Admission/Static/StaticSnapshotTypes.cs", "tests/NEngine.Integration.Tests/Host/Static/ServiceAssertions.cs", "tests/NEngine.Integration.Tests/EveStaticData/StaticDataFixture.cs", "tests/NEngine.Integration.Tests/NativeFitting/Input/InstanceFixture.cs", "tests/NEngine.Integration.Tests/NativeFitting/Effects/Declarative/EffectFixture.cs", "tests/NEngine.Integration.Tests/NativeFitting/Graph/NativeGraphFixture.cs", "tests/NEngine.Integration.Tests/NativeFitting/Graph/NativeGraphOracle.cs", "tests/NEngine.Integration.Tests/NEngine.Integration.Tests.csproj"],
+      "oracle_read": ["oracle/raw/src/src/NEngine.Core/Dogma/DogmaGraph.cs", "oracle/raw/src/src/NEngine.Core/Dogma/DogmaGraphCopy.cs", "oracle/raw/src/src/NEngine.Core/Dogma/DogmaDeclarativeModifiers.cs", "oracle/raw/src/src/NEngine.Core/Dogma/EveSemanticTargets.cs"],
+      "machine_read": ["tests/fixtures/eve-static-data/", "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json", "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.request.json"],
+      "write": ["src/NEngine.Host/Static/Output/", "tests/NEngine.Integration.Tests/Host/Static/Output/", "docs/specs/native-static-output.md", "docs/requests/T118/"],
+      "outputs": ["src/NEngine.Host/Static/Output/EveNativeStaticOutput.cs", "tests/NEngine.Integration.Tests/Host/Static/Output/EveNativeStaticOutputTests.cs", "docs/specs/native-static-output.md"],
       "read_budget_bytes": 200000,
       "session_timeout_seconds": 14400,
       "suites": ["build", "dotnet", "handoff"]
@@ -1263,49 +402,11 @@
       "kind": "execution",
       "depends": ["T118"],
       "card": "docs/tasks/T119.md",
-      "read": [
-        "AGENTS.md", "ARCHITECTURE.md", "LEDGER.json", "docs/COORDINATION.md", "docs/ACCEPTANCE.md",
-        "docs/requests/T900/native-static-cli.md", "docs/specs/native-static-output.md",
-        "docs/specs/native-static-service.md", "docs/specs/eve-static-data.md",
-        "docs/specs/native-fit-instances.md", "docs/specs/native-explicit-graph.md",
-        "src/NEngine.Host/Static/EveNativeStaticService.cs",
-        "src/NEngine.Host/Static/Output/EveNativeStaticOutput.cs", "src/NEngine.Host/NEngine.Host.csproj",
-        "src/NEngine.Cli/Program.cs", "src/NEngine.Cli/NEngine.Cli.csproj",
-        "src/NEngine.Admission/EveStaticData/EveStaticDataModels.cs",
-        "src/NEngine.Admission/EveStaticData/EveStaticDataAdmission.cs",
-        "src/NEngine.Admission/EveStaticData/EveDataManifest.cs",
-        "src/NEngine.Admission/NativeFitting/Instances/EveFitInstancePlan.cs",
-        "src/NEngine.Admission/NativeFitting/Graph/EveNativeGraphModels.cs",
-        "src/NEngine.Admission/Static/StaticSnapshotTypes.cs",
-        "tests/NEngine.Integration.Tests/Host/Static/ServiceAssertions.cs",
-        "tests/NEngine.Integration.Tests/Host/Static/Output/OutputAssertions.cs",
-        "tests/NEngine.Integration.Tests/EveStaticData/StaticDataFixture.cs",
-        "tests/NEngine.Integration.Tests/NativeFitting/Input/InstanceFixture.cs",
-        "tests/NEngine.Integration.Tests/NativeFitting/Effects/Declarative/EffectFixture.cs",
-        "tests/NEngine.Integration.Tests/NativeFitting/Graph/NativeGraphFixture.cs",
-        "tests/NEngine.Integration.Tests/NativeFitting/Graph/NativeGraphOracle.cs",
-        "tests/NEngine.Integration.Tests/NEngine.Integration.Tests.csproj", "ne.ps1"
-      ],
-      "oracle_read": [
-        "oracle/raw/src/src/NEngine.Core/Dogma/DogmaGraph.cs",
-        "oracle/raw/src/src/NEngine.Core/Dogma/DogmaGraphCopy.cs",
-        "oracle/raw/src/src/NEngine.Core/Dogma/DogmaDeclarativeModifiers.cs",
-        "oracle/raw/src/src/NEngine.Core/Dogma/EveSemanticTargets.cs"
-      ],
-      "machine_read": [
-        "tests/fixtures/eve-static-data/",
-        "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json",
-        "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.request.json"
-      ],
-      "write": [
-        "src/NEngine.Host/Static/Files/", "src/NEngine.Cli/Program.cs", "src/NEngine.Cli/NativeStatic/",
-        "tests/NEngine.Integration.Tests/Host/Static/Files/", "tests/NEngine.Integration.Tests/Cli/",
-        "docs/specs/native-static-files.md", "docs/requests/T119/"
-      ],
-      "outputs": [
-        "src/NEngine.Host/Static/Files/EveNativeStaticFiles.cs", "src/NEngine.Cli/Program.cs",
-        "tests/NEngine.Integration.Tests/Cli/EveNativeStaticCliTests.cs", "docs/specs/native-static-files.md"
-      ],
+      "read": ["AGENTS.md", "ARCHITECTURE.md", "LEDGER.json", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "docs/requests/T900/native-static-cli.md", "docs/specs/native-static-output.md", "docs/specs/native-static-service.md", "docs/specs/eve-static-data.md", "docs/specs/native-fit-instances.md", "docs/specs/native-explicit-graph.md", "src/NEngine.Host/Static/EveNativeStaticService.cs", "src/NEngine.Host/Static/Output/EveNativeStaticOutput.cs", "src/NEngine.Host/NEngine.Host.csproj", "src/NEngine.Cli/Program.cs", "src/NEngine.Cli/NEngine.Cli.csproj", "src/NEngine.Admission/EveStaticData/EveStaticDataModels.cs", "src/NEngine.Admission/EveStaticData/EveStaticDataAdmission.cs", "src/NEngine.Admission/EveStaticData/EveDataManifest.cs", "src/NEngine.Admission/NativeFitting/Instances/EveFitInstancePlan.cs", "src/NEngine.Admission/NativeFitting/Graph/EveNativeGraphModels.cs", "src/NEngine.Admission/Static/StaticSnapshotTypes.cs", "tests/NEngine.Integration.Tests/Host/Static/ServiceAssertions.cs", "tests/NEngine.Integration.Tests/Host/Static/Output/OutputAssertions.cs", "tests/NEngine.Integration.Tests/EveStaticData/StaticDataFixture.cs", "tests/NEngine.Integration.Tests/NativeFitting/Input/InstanceFixture.cs", "tests/NEngine.Integration.Tests/NativeFitting/Effects/Declarative/EffectFixture.cs", "tests/NEngine.Integration.Tests/NativeFitting/Graph/NativeGraphFixture.cs", "tests/NEngine.Integration.Tests/NativeFitting/Graph/NativeGraphOracle.cs", "tests/NEngine.Integration.Tests/NEngine.Integration.Tests.csproj", "ne.ps1"],
+      "oracle_read": ["oracle/raw/src/src/NEngine.Core/Dogma/DogmaGraph.cs", "oracle/raw/src/src/NEngine.Core/Dogma/DogmaGraphCopy.cs", "oracle/raw/src/src/NEngine.Core/Dogma/DogmaDeclarativeModifiers.cs", "oracle/raw/src/src/NEngine.Core/Dogma/EveSemanticTargets.cs"],
+      "machine_read": ["tests/fixtures/eve-static-data/", "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json", "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.request.json"],
+      "write": ["src/NEngine.Host/Static/Files/", "src/NEngine.Cli/Program.cs", "src/NEngine.Cli/NativeStatic/", "tests/NEngine.Integration.Tests/Host/Static/Files/", "tests/NEngine.Integration.Tests/Cli/", "docs/specs/native-static-files.md", "docs/requests/T119/"],
+      "outputs": ["src/NEngine.Host/Static/Files/EveNativeStaticFiles.cs", "src/NEngine.Cli/Program.cs", "tests/NEngine.Integration.Tests/Cli/EveNativeStaticCliTests.cs", "docs/specs/native-static-files.md"],
       "read_budget_bytes": 240000,
       "session_timeout_seconds": 14400,
       "suites": ["build", "dotnet", "handoff"]
@@ -1316,51 +417,11 @@
       "kind": "execution",
       "depends": ["T119"],
       "card": "docs/tasks/T120.md",
-      "read": [
-        "AGENTS.md", "ARCHITECTURE.md", "LEDGER.json", "docs/COORDINATION.md", "docs/ACCEPTANCE.md",
-        "docs/requests/T900/native-static-explanation-plan.md", "docs/requests/T900/native-static-replay.md",
-        "docs/specs/native-explicit-graph.md", "docs/specs/native-static-service.md",
-        "docs/specs/native-fit-instances.md", "docs/specs/eve-static-data.md",
-        "src/NEngine.Admission/NativeFitting/Graph/EveNativeQuery.cs",
-        "src/NEngine.Admission/NativeFitting/Graph/EveNativeGraphModels.cs",
-        "src/NEngine.Admission/NativeFitting/Graph/EveNativeGraphAdmission.cs",
-        "src/NEngine.Admission/NativeFitting/Instances/EveFitInstancePlan.cs",
-        "src/NEngine.Admission/EveStaticData/EveStaticDataModels.cs",
-        "src/NEngine.Admission/Static/StaticSnapshotTypes.cs",
-        "src/NEngine.Dogma/DogmaModel.cs",
-        "src/NEngine.Kernel/Attributes/AttributeEvaluationReplay.cs",
-        "src/NEngine.Host/Static/EveNativeStaticService.cs",
-        "tests/NEngine.Integration.Tests/Host/Static/ServiceAssertions.cs",
-        "tests/NEngine.Integration.Tests/EveStaticData/StaticDataFixture.cs",
-        "tests/NEngine.Integration.Tests/NativeFitting/Input/InstanceFixture.cs",
-        "tests/NEngine.Integration.Tests/NativeFitting/Effects/Declarative/EffectFixture.cs",
-        "tests/NEngine.Integration.Tests/NativeFitting/Graph/NativeGraphFixture.cs",
-        "tests/NEngine.Integration.Tests/NativeFitting/Graph/NativeGraphOracle.cs", "ne.ps1"
-      ],
-      "oracle_read": [
-        "oracle/raw/src/src/NEngine.Core/Dogma/DogmaGraph.cs",
-        "oracle/raw/src/src/NEngine.Core/Dogma/DogmaGraphCopy.cs",
-        "oracle/raw/src/src/NEngine.Core/Dogma/DogmaDeclarativeModifiers.cs",
-        "oracle/raw/src/src/NEngine.Core/Dogma/EveSemanticTargets.cs"
-      ],
-      "machine_read": [
-        "tests/fixtures/eve-static-data/",
-        "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json",
-        "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.request.json"
-      ],
-      "write": [
-        "src/NEngine.Admission/NativeFitting/Graph/EveNativeQuery.cs",
-        "src/NEngine.Admission/NativeFitting/Graph/Explanation/", "src/NEngine.Host/Static/Explanation/",
-        "tests/NEngine.Integration.Tests/NativeFitting/Graph/Explanation/",
-        "tests/NEngine.Integration.Tests/Host/Static/Explanation/",
-        "docs/specs/native-static-explanation.md", "docs/requests/T120/"
-      ],
-      "outputs": [
-        "src/NEngine.Admission/NativeFitting/Graph/Explanation/EveNativeQueryExplanation.cs",
-        "src/NEngine.Host/Static/Explanation/EveNativeStaticExplanation.cs",
-        "tests/NEngine.Integration.Tests/NativeFitting/Graph/Explanation/EveNativeExplanationTests.cs",
-        "docs/specs/native-static-explanation.md"
-      ],
+      "read": ["AGENTS.md", "ARCHITECTURE.md", "LEDGER.json", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "docs/requests/T900/native-static-explanation-plan.md", "docs/requests/T900/native-static-replay.md", "docs/specs/native-explicit-graph.md", "docs/specs/native-static-service.md", "docs/specs/native-fit-instances.md", "docs/specs/eve-static-data.md", "src/NEngine.Admission/NativeFitting/Graph/EveNativeQuery.cs", "src/NEngine.Admission/NativeFitting/Graph/EveNativeGraphModels.cs", "src/NEngine.Admission/NativeFitting/Graph/EveNativeGraphAdmission.cs", "src/NEngine.Admission/NativeFitting/Instances/EveFitInstancePlan.cs", "src/NEngine.Admission/EveStaticData/EveStaticDataModels.cs", "src/NEngine.Admission/Static/StaticSnapshotTypes.cs", "src/NEngine.Dogma/DogmaModel.cs", "src/NEngine.Kernel/Attributes/AttributeEvaluationReplay.cs", "src/NEngine.Host/Static/EveNativeStaticService.cs", "tests/NEngine.Integration.Tests/Host/Static/ServiceAssertions.cs", "tests/NEngine.Integration.Tests/EveStaticData/StaticDataFixture.cs", "tests/NEngine.Integration.Tests/NativeFitting/Input/InstanceFixture.cs", "tests/NEngine.Integration.Tests/NativeFitting/Effects/Declarative/EffectFixture.cs", "tests/NEngine.Integration.Tests/NativeFitting/Graph/NativeGraphFixture.cs", "tests/NEngine.Integration.Tests/NativeFitting/Graph/NativeGraphOracle.cs", "ne.ps1"],
+      "oracle_read": ["oracle/raw/src/src/NEngine.Core/Dogma/DogmaGraph.cs", "oracle/raw/src/src/NEngine.Core/Dogma/DogmaGraphCopy.cs", "oracle/raw/src/src/NEngine.Core/Dogma/DogmaDeclarativeModifiers.cs", "oracle/raw/src/src/NEngine.Core/Dogma/EveSemanticTargets.cs"],
+      "machine_read": ["tests/fixtures/eve-static-data/", "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json", "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.request.json"],
+      "write": ["src/NEngine.Admission/NativeFitting/Graph/EveNativeQuery.cs", "src/NEngine.Admission/NativeFitting/Graph/Explanation/", "src/NEngine.Host/Static/Explanation/", "tests/NEngine.Integration.Tests/NativeFitting/Graph/Explanation/", "tests/NEngine.Integration.Tests/Host/Static/Explanation/", "docs/specs/native-static-explanation.md", "docs/requests/T120/"],
+      "outputs": ["src/NEngine.Admission/NativeFitting/Graph/Explanation/EveNativeQueryExplanation.cs", "src/NEngine.Host/Static/Explanation/EveNativeStaticExplanation.cs", "tests/NEngine.Integration.Tests/NativeFitting/Graph/Explanation/EveNativeExplanationTests.cs", "docs/specs/native-static-explanation.md"],
       "read_budget_bytes": 260000,
       "session_timeout_seconds": 14400,
       "suites": ["build", "dotnet", "handoff"]
@@ -1371,46 +432,11 @@
       "kind": "execution",
       "depends": ["T120"],
       "card": "docs/tasks/T121.md",
-      "read": [
-        "AGENTS.md", "ARCHITECTURE.md", "LEDGER.json",
-        "docs/COORDINATION.md", "docs/ACCEPTANCE.md",
-        "docs/requests/T900/native-explanation-output.md",
-        "docs/specs/native-static-explanation.md", "docs/specs/native-static-output.md",
-        "src/NEngine.Host/Static/EveNativeStaticService.cs",
-        "src/NEngine.Host/Static/Explanation/EveNativeStaticExplanation.cs",
-        "src/NEngine.Host/Static/Output/EveNativeStaticOutput.cs",
-        "src/NEngine.Admission/NativeFitting/Graph/Explanation/",
-        "src/NEngine.Admission/NativeFitting/Graph/EveNativeGraphModels.cs",
-        "src/NEngine.Admission/NativeFitting/Instances/EveFitInstancePlan.cs",
-        "src/NEngine.Admission/EveStaticData/EveStaticDataModels.cs",
-        "src/NEngine.Admission/Static/StaticSnapshotTypes.cs",
-        "src/NEngine.Kernel/Attributes/AttributeEvaluationReplay.cs",
-        "tests/NEngine.Integration.Tests/Host/Static/ServiceAssertions.cs",
-        "tests/NEngine.Integration.Tests/Host/Static/Output/OutputAssertions.cs",
-        "tests/NEngine.Integration.Tests/NativeFitting/Graph/Explanation/",
-        "tests/NEngine.Integration.Tests/Host/Static/Explanation/NativeStaticExplanationTests.cs",
-        "tests/NEngine.Integration.Tests/NativeFitting/Graph/NativeGraphFixture.cs",
-        "tests/NEngine.Integration.Tests/NativeFitting/Graph/NativeGraphOracle.cs",
-        "tests/NEngine.Integration.Tests/NativeFitting/Effects/Declarative/EffectFixture.cs",
-        "tests/NEngine.Integration.Tests/NativeFitting/Input/InstanceFixture.cs",
-        "tests/NEngine.Integration.Tests/EveStaticData/StaticDataFixture.cs", "ne.ps1"
-      ],
+      "read": ["AGENTS.md", "ARCHITECTURE.md", "LEDGER.json", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "docs/requests/T900/native-explanation-output.md", "docs/specs/native-static-explanation.md", "docs/specs/native-static-output.md", "src/NEngine.Host/Static/EveNativeStaticService.cs", "src/NEngine.Host/Static/Explanation/EveNativeStaticExplanation.cs", "src/NEngine.Host/Static/Output/EveNativeStaticOutput.cs", "src/NEngine.Admission/NativeFitting/Graph/Explanation/", "src/NEngine.Admission/NativeFitting/Graph/EveNativeGraphModels.cs", "src/NEngine.Admission/NativeFitting/Instances/EveFitInstancePlan.cs", "src/NEngine.Admission/EveStaticData/EveStaticDataModels.cs", "src/NEngine.Admission/Static/StaticSnapshotTypes.cs", "src/NEngine.Kernel/Attributes/AttributeEvaluationReplay.cs", "tests/NEngine.Integration.Tests/Host/Static/ServiceAssertions.cs", "tests/NEngine.Integration.Tests/Host/Static/Output/OutputAssertions.cs", "tests/NEngine.Integration.Tests/NativeFitting/Graph/Explanation/", "tests/NEngine.Integration.Tests/Host/Static/Explanation/NativeStaticExplanationTests.cs", "tests/NEngine.Integration.Tests/NativeFitting/Graph/NativeGraphFixture.cs", "tests/NEngine.Integration.Tests/NativeFitting/Graph/NativeGraphOracle.cs", "tests/NEngine.Integration.Tests/NativeFitting/Effects/Declarative/EffectFixture.cs", "tests/NEngine.Integration.Tests/NativeFitting/Input/InstanceFixture.cs", "tests/NEngine.Integration.Tests/EveStaticData/StaticDataFixture.cs", "ne.ps1"],
       "oracle_read": [],
-      "machine_read": [
-        "tests/fixtures/eve-static-data/",
-        "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json",
-        "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.request.json"
-      ],
-      "write": [
-        "src/NEngine.Host/Static/Explanation/Output/",
-        "tests/NEngine.Integration.Tests/Host/Static/Explanation/Output/",
-        "docs/specs/native-explanation-output.md", "docs/requests/T121/"
-      ],
-      "outputs": [
-        "src/NEngine.Host/Static/Explanation/Output/EveNativeStaticExplanationOutput.cs",
-        "tests/NEngine.Integration.Tests/Host/Static/Explanation/Output/ExplanationOutputTests.cs",
-        "docs/specs/native-explanation-output.md"
-      ],
+      "machine_read": ["tests/fixtures/eve-static-data/", "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json", "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.request.json"],
+      "write": ["src/NEngine.Host/Static/Explanation/Output/", "tests/NEngine.Integration.Tests/Host/Static/Explanation/Output/", "docs/specs/native-explanation-output.md", "docs/requests/T121/"],
+      "outputs": ["src/NEngine.Host/Static/Explanation/Output/EveNativeStaticExplanationOutput.cs", "tests/NEngine.Integration.Tests/Host/Static/Explanation/Output/ExplanationOutputTests.cs", "docs/specs/native-explanation-output.md"],
       "read_budget_bytes": 220000,
       "session_timeout_seconds": 14400,
       "suites": ["build", "dotnet", "handoff"]
@@ -1421,29 +447,10 @@
       "kind": "execution",
       "depends": [],
       "card": "docs/tasks/T122.md",
-      "read": [
-        "AGENTS.md", "ARCHITECTURE.md", "LEDGER.json",
-        "docs/COORDINATION.md", "docs/ACCEPTANCE.md",
-        "docs/requests/T900/asset-discovery-snapshot.md",
-        "docs/requests/T900/coordinator-snapshot-query.md",
-        "docs/requests/T900/fixed-suite-runtime.md",
-        "scripts/board.py", "scripts/workboard/model.py", "scripts/workboard/store.py",
-        "scripts/workboard/evidence.py", "scripts/workboard/coordinator.py",
-        "scripts/workboard/scope.py",
-        "tools/check_handoff.py", "tools/check_source.py", "tools/run_tooling.py",
-        "tests/tooling/support.py", "tests/tooling/test_asset_inputs.py",
-        "tests/tooling/test_catalog_memo.py", "tests/tooling/test_machine_packets.py",
-        "tests/tooling/test_read_snapshot.py", "ne.ps1"
-      ],
+      "read": ["AGENTS.md", "ARCHITECTURE.md", "LEDGER.json", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "docs/requests/T900/asset-discovery-snapshot.md", "docs/requests/T900/coordinator-snapshot-query.md", "docs/requests/T900/fixed-suite-runtime.md", "scripts/board.py", "scripts/workboard/model.py", "scripts/workboard/store.py", "scripts/workboard/evidence.py", "scripts/workboard/coordinator.py", "scripts/workboard/scope.py", "tools/check_handoff.py", "tools/check_source.py", "tools/run_tooling.py", "tests/tooling/support.py", "tests/tooling/test_asset_inputs.py", "tests/tooling/test_catalog_memo.py", "tests/tooling/test_machine_packets.py", "tests/tooling/test_read_snapshot.py", "ne.ps1"],
       "oracle_read": [],
-      "write": [
-        "scripts/workboard/model.py", "scripts/workboard/store.py", "scripts/workboard/evidence.py",
-        "scripts/workboard/coordinator.py", "tools/check_handoff.py",
-        "tests/tooling/test_asset_discovery_snapshot.py", "docs/requests/T122/"
-      ],
-      "outputs": [
-        "tests/tooling/test_asset_discovery_snapshot.py", "docs/requests/T122/asset-discovery.md"
-      ],
+      "write": ["scripts/workboard/model.py", "scripts/workboard/store.py", "scripts/workboard/evidence.py", "scripts/workboard/coordinator.py", "tools/check_handoff.py", "tests/tooling/test_asset_discovery_snapshot.py", "docs/requests/T122/"],
+      "outputs": ["tests/tooling/test_asset_discovery_snapshot.py", "docs/requests/T122/asset-discovery.md"],
       "read_budget_bytes": 170000,
       "session_timeout_seconds": 14400,
       "suites": ["tooling", "build", "dotnet", "handoff"]
@@ -1451,168 +458,44 @@
   ],
   "suites": {
     "build": {
-      "inputs": [
-        "src/",
-        "tests/",
-        "Directory.Build.props",
-        "Directory.Build.targets",
-        "build/",
-        ".editorconfig",
-        "global.json",
-        "NuGet.Config",
-        "NEngine.slnx",
-        "api/",
-        "ne.ps1",
-        "tools/check_source.py",
-        "tools/check_trx.py",
-        "scripts/workboard/evidence.py",
-        "scripts/",
-        "tools/"
-      ],
-      "command": [
-        "pwsh",
-        "-NoProfile",
-        "-File",
-        "ne.ps1",
-        "build"
-      ],
+      "inputs": ["src/", "tests/", "Directory.Build.props", "Directory.Build.targets", "build/", ".editorconfig", "global.json", "NuGet.Config", "NEngine.slnx", "api/", "ne.ps1", "tools/check_source.py", "tools/check_trx.py", "scripts/workboard/evidence.py", "scripts/", "tools/"],
+      "command": ["pwsh", "-NoProfile", "-File", "ne.ps1", "build"],
       "timeout_seconds": 180
     },
     "dotnet": {
-      "inputs": [
-        "src/",
-        "tests/",
-        "Directory.Build.props",
-        "Directory.Build.targets",
-        "build/",
-        ".editorconfig",
-        "global.json",
-        "NuGet.Config",
-        "NEngine.slnx",
-        "api/",
-        "ne.ps1",
-        "tools/check_source.py",
-        "tools/check_trx.py",
-        "scripts/workboard/evidence.py",
-        "oracle/raw/ORACLE.json",
-        "oracle/raw/export.tar",
-        "oracle/raw/bin/",
-        "oracle/raw/src/",
-        "docs/contracts/",
-        "oracle/patched/ORACLE.json",
-        "tools/oracle-patch.ps1",
-        "tools/build-patched-oracle.ps1",
-        "docs/requests/T105/OracleSyntax.cs",
-        "docs/requests/T105/oracle_patch.py"
-      ],
+      "inputs": ["src/", "tests/", "Directory.Build.props", "Directory.Build.targets", "build/", ".editorconfig", "global.json", "NuGet.Config", "NEngine.slnx", "api/", "ne.ps1", "tools/check_source.py", "tools/check_trx.py", "scripts/workboard/evidence.py", "oracle/raw/ORACLE.json", "oracle/raw/export.tar", "oracle/raw/bin/", "oracle/raw/src/", "docs/contracts/", "oracle/patched/ORACLE.json", "tools/oracle-patch.ps1", "tools/build-patched-oracle.ps1", "docs/requests/T105/OracleSyntax.cs", "docs/requests/T105/oracle_patch.py"],
       "asset_inputs": [
         {"path": "oracle/patched/src/", "exclude_dirs": ["bin", "obj"]},
         {"path": "oracle/patched/bin/", "exclude_dirs": []}
       ],
-      "command": [
-        "pwsh",
-        "-NoProfile",
-        "-File",
-        "ne.ps1",
-        "test",
-        "-Results",
-        "{out}"
-      ],
+      "command": ["pwsh", "-NoProfile", "-File", "ne.ps1", "test", "-Results", "{out}"],
       "timeout_seconds": 180,
       "min_tests": 128,
       "min_projects": 3
     },
     "tooling": {
-      "inputs": [
-        "scripts/",
-        "tests/tooling/",
-        "tools/check_source.py",
-        "tools/run_tooling.py",
-        ".gitignore"
-      ],
-      "command": [
-        "python",
-        "tools/run_tooling.py",
-        "{out}"
-      ],
+      "inputs": ["scripts/", "tests/tooling/", "tools/check_source.py", "tools/run_tooling.py", ".gitignore"],
+      "command": ["python", "tools/run_tooling.py", "{out}"],
       "timeout_seconds": 120,
       "min_python_tests": 35
     },
     "oracle": {
-      "inputs": [
-        "tools/build-oracle.ps1",
-        "tools/oracle_manifest.py",
-        "oracle/raw/ORACLE.json",
-        "oracle/raw/export.tar",
-        "oracle/raw/bin/",
-        "oracle/raw/src/"
-      ],
-      "command": [
-        "python",
-        "tools/oracle_manifest.py",
-        "check"
-      ],
+      "inputs": ["tools/build-oracle.ps1", "tools/oracle_manifest.py", "oracle/raw/ORACLE.json", "oracle/raw/export.tar", "oracle/raw/bin/", "oracle/raw/src/"],
+      "command": ["python", "tools/oracle_manifest.py", "check"],
       "timeout_seconds": 60
     },
     "handoff": {
-      "inputs": [
-        "docs/",
-        "doc/",
-        "AGENTS.md",
-        "ARCHITECTURE.md",
-        "README.md",
-        "LEDGER.json",
-        "scripts/board.py",
-        "scripts/workboard/",
-        "tools/check_handoff.py"
-      ],
-      "command": [
-        "python",
-        "tools/check_handoff.py"
-      ],
+      "inputs": ["docs/", "doc/", "AGENTS.md", "ARCHITECTURE.md", "README.md", "LEDGER.json", "scripts/board.py", "scripts/workboard/", "tools/check_handoff.py"],
+      "command": ["python", "tools/check_handoff.py"],
       "timeout_seconds": 60
     },
     "patched-oracle": {
-      "inputs": [
-        "tools/oracle-patch.ps1",
-        "tools/build-patched-oracle.ps1",
-        "docs/requests/T105/OracleSyntax.cs",
-        "docs/requests/T105/oracle_patch.py",
-        "tools/build-oracle.ps1",
-        "tools/oracle_manifest.py",
-        "scripts/workboard/model.py",
-        "scripts/workboard/evidence.py",
-        "src/NEngine.Kernel/Determinism/DetMath.cs",
-        "src/NEngine.Kernel/Determinism/DetMath.Exp.cs",
-        "src/NEngine.Kernel/Determinism/DetMath.Log.cs",
-        "src/NEngine.Kernel/Determinism/DetMath.Pow.cs",
-        "src/NEngine.Kernel/Determinism/StackingPenalty.cs",
-        "src/NEngine.Kernel/Determinism/InverseTrig/DetMath.InverseTrig.cs",
-        "src/NEngine.Kernel/Determinism/Reduction/ArgumentReduction.Constants.cs",
-        "src/NEngine.Kernel/Determinism/Reduction/ArgumentReduction.cs",
-        "src/NEngine.Kernel/Determinism/Reduction/ArgumentReduction.Large.cs",
-        "src/NEngine.Kernel/Determinism/Trigonometry/DetMath.Trig.cs",
-        "src/NEngine.Kernel/Determinism/Hyperbolic/DetMath.Asinh.cs",
-        "src/NEngine.Kernel/Determinism/Hyperbolic/DetMath.Log1p.cs",
-        "oracle/raw/ORACLE.json",
-        "oracle/raw/export.tar",
-        "oracle/raw/bin/",
-        "oracle/raw/src/",
-        "oracle/patched/ORACLE.json"
-      ],
+      "inputs": ["tools/oracle-patch.ps1", "tools/build-patched-oracle.ps1", "docs/requests/T105/OracleSyntax.cs", "docs/requests/T105/oracle_patch.py", "tools/build-oracle.ps1", "tools/oracle_manifest.py", "scripts/workboard/model.py", "scripts/workboard/evidence.py", "src/NEngine.Kernel/Determinism/DetMath.cs", "src/NEngine.Kernel/Determinism/DetMath.Exp.cs", "src/NEngine.Kernel/Determinism/DetMath.Log.cs", "src/NEngine.Kernel/Determinism/DetMath.Pow.cs", "src/NEngine.Kernel/Determinism/StackingPenalty.cs", "src/NEngine.Kernel/Determinism/InverseTrig/DetMath.InverseTrig.cs", "src/NEngine.Kernel/Determinism/Reduction/ArgumentReduction.Constants.cs", "src/NEngine.Kernel/Determinism/Reduction/ArgumentReduction.cs", "src/NEngine.Kernel/Determinism/Reduction/ArgumentReduction.Large.cs", "src/NEngine.Kernel/Determinism/Trigonometry/DetMath.Trig.cs", "src/NEngine.Kernel/Determinism/Hyperbolic/DetMath.Asinh.cs", "src/NEngine.Kernel/Determinism/Hyperbolic/DetMath.Log1p.cs", "oracle/raw/ORACLE.json", "oracle/raw/export.tar", "oracle/raw/bin/", "oracle/raw/src/", "oracle/patched/ORACLE.json"],
       "asset_inputs": [
         {"path": "oracle/patched/src/", "exclude_dirs": ["bin", "obj"]},
         {"path": "oracle/patched/bin/", "exclude_dirs": []}
       ],
-      "command": [
-        "pwsh",
-        "-NoProfile",
-        "-File",
-        "tools/oracle-patch.ps1",
-        "-Action",
-        "check",
-        "-RequireOutputs"
-      ],
+      "command": ["pwsh", "-NoProfile", "-File", "tools/oracle-patch.ps1", "-Action", "check", "-RequireOutputs"],
       "timeout_seconds": 60
     }
   }
