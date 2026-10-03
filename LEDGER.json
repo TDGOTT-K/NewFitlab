@@ -164,7 +164,9 @@
       "native_effect_expansion_review": "bounded_semantic_and_independent_signature_receipt_scope_review_completed",
       "native_explicit_graph_task": "T116",
       "native_explicit_graph_scope": "docs/requests/T900/native-explicit-graph.md",
-      "native_explicit_graph_gate": "native_explicit_graph_contract_review",
+      "native_explicit_graph_gate": "cleared_accepted_T115_actual_API_and_native_query_contract_review",
+      "native_explicit_graph_packet_bytes": 181821,
+      "native_static_service_scope": "docs/requests/T900/native-static-service.md",
       "sequence": "真实图冷查询与来源绑定；原生request/固定数据构图；Host及实际步骤解释",
       "product_decisions": "兼容/校准提交/部署等未决不阻挡只读计算；依赖政策的实现仍等待客户决定",
       "combat_migration_gate": "unchanged"

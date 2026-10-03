@@ -1106,7 +1106,6 @@
       "title": "原生实例显式图与有序根查询",
       "kind": "execution",
       "depends": ["T115"],
-      "gate": "native_explicit_graph_contract_review",
       "card": "docs/tasks/T116.md",
       "read": [
         "AGENTS.md", "ARCHITECTURE.md", "LEDGER.json", "docs/COORDINATION.md", "docs/ACCEPTANCE.md",
