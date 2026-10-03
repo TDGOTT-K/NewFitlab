@@ -1,0 +1,95 @@
+using NEngine.Kernel.Runtime;
+using NEngine.Rules.Eve.Combat.Capacitor;
+using NEngine.Rules.Eve.Combat.Cycles;
+using NEngine.Rules.Eve.Combat.Defense;
+using NEngine.Rules.Eve.Combat.Space;
+using NEngine.Rules.Eve.Combat.Targeting;
+
+namespace NEngine.Rules.Eve.Combat.Turrets;
+
+/// <summary>
+/// Mutable state of one fitted turret (row index = module entity). Everything that affects future behavior
+/// is here, so snapshots and hashes cover it automatically.
+/// </summary>
+public readonly record struct TurretRow(
+    bool Active, int Target, long ReadyAtUs, long RetryAtUs, long Activations,
+    int Ammo, int Reserve, int Reserved, long ReloadDueUs, long Consumed);
+
+internal sealed class TurretCodec : IRowCodec<TurretRow>
+{
+    public void Write(StateWriter writer, in TurretRow row)
+    {
+        writer.Int32(row.Active ? 1 : 0);
+        writer.Int32(row.Target);
+        writer.Int64(row.ReadyAtUs);
+        writer.Int64(row.RetryAtUs);
+        writer.Int64(row.Activations);
+        writer.Int32(row.Ammo);
+        writer.Int32(row.Reserve);
+        writer.Int32(row.Reserved);
+        writer.Int64(row.ReloadDueUs);
+        writer.Int64(row.Consumed);
+    }
+}
+
+public sealed class TurretApi(ITableView<TurretRow> rows)
+{
+    public TurretRow Read(EntityId module) => rows.Read(module);
+}
+
+/// <summary>Queue event codes of this module. Each turret has at most one pending event of each kind.</summary>
+internal enum TurretEvent { Activate = 1, ReloadDone = 2 }
+
+/// <summary>
+/// Hybrid/projectile turrets (frozen DirectMechanism with Turret settings, plus per-activation ammunition and
+/// cycle-end reload). Exemplar for every cycling weapon: the module schedules its own next activation, so
+/// a boundary only touches turrets that are actually due. It never writes another module's state:
+/// capacitor payment and damage are commands, targets are read through published APIs.
+/// </summary>
+public sealed class TurretFactory(CombatDefinition definition) : IModuleFactory
+{
+    public ModuleId Id => EveModules.Id(EveModule.Turrets);
+    public ISimulationModule Create() => new TurretModule(definition);
+}
+
+internal sealed partial class TurretModule(CombatDefinition definition) : ISimulationModule
+{
+    private TableWriter<TurretRow> rows = null!;
+    private CapacitorApi capacitor = null!;
+    private DefenseApi defense = null!;
+    private SpaceApi space = null!;
+    private TargetingApi targeting = null!;
+
+    public void Initialize(ModuleContext context)
+    {
+        rows = context.CreateTable(new TurretCodec());
+        for (var m = 0; m < definition.Modules.Length; m++)
+        {
+            ref readonly var module = ref definition.Modules[m];
+            if (module.Kind != ModuleKind.Turret) continue;
+            var entity = definition.Module(m);
+            rows.Write(entity, new TurretRow(module.Active, module.Target, 0, ModuleCycle.NoTime, 0,
+                module.Ammo, module.ReloadReserve, 0, ModuleCycle.NoTime, 0));
+            if (module.Active)
+                context.Schedule(ModuleCycle.Activation(context.Id, entity, 0, (int)TurretEvent.Activate));
+        }
+        context.Publish(new TurretApi(context.ReadTable<TurretRow>(context.Id, 0)));
+    }
+
+    public void Bind(ModuleContext context)
+    {
+        capacitor = context.Api<CapacitorApi>(EveModules.Id(EveModule.Capacitor));
+        defense = context.Api<DefenseApi>(EveModules.Id(EveModule.Defense));
+        space = context.Api<SpaceApi>(EveModules.Id(EveModule.Space));
+        targeting = context.Api<TargetingApi>(EveModules.Id(EveModule.Targeting));
+    }
+
+    public void Handle(in ScheduledEvent item, ModuleContext context)
+    {
+        if ((TurretEvent)item.Data.Code == TurretEvent.ReloadDone) FinishReload(item.Data.Entity, context);
+        else Activate(item.Data.Entity, context);
+    }
+
+    public void Apply(in DeferredCommand command, ModuleContext context) { }
+    public void Settle(ModuleContext context) { }
+}

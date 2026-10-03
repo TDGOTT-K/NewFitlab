@@ -35,7 +35,7 @@ internal sealed class AccumulatorModule(ModuleId receiver) : ISimulationModule
     public void Apply(in DeferredCommand command, ModuleContext context)
     {
         var old = rows.Read(command.Data.Target);
-        rows.Write(command.Data.Target, new AccumulatorRow(old.Value + command.Data.A, old.Applied + 1));
+        rows.Write(command.Data.Target, new AccumulatorRow(old.Value + command.Data.Value, old.Applied + 1));
     }
 
     public void Settle(ModuleContext context) { }

@@ -1,0 +1,83 @@
+namespace NEngine.Rules.Eve.Combat;
+
+/// <summary>
+/// The frozen engine numbers events from 1 and uses that decimal text as cause and identity ("repair-17").
+/// The kernel journal numbers from 0. Every place that orders or names by a frozen sequence converts here.
+/// </summary>
+public static class EveSequence
+{
+    public static long External(long journalSequence) => journalSequence + 1;
+
+    /// <summary>Ordinal-string order of the frozen decimal identity, as an integer order key.</summary>
+    public static long OrdinalKey(long journalSequence) => DecimalOrdinal.Key(External(journalSequence));
+}
+
+/// <summary>
+/// Output event kinds. Names are exactly the frozen <c>CombatEventKind</c> names so projections and
+/// explanations need no mapping table. Append only: a value, once published, never changes meaning.
+/// </summary>
+public enum EveEvent
+{
+    None = 0,
+    Activated,
+    ActivationFailed,
+    AmmunitionConsumed,
+    WeaponSampled,
+    TurretResolved,
+    ReloadStarted,
+    ReloadCompleted,
+    RepairScheduled,
+    RepairApplied,
+    RepairCancelled,
+    DamageRequested,
+    DamageAdjusted,
+    LayeredDamageResolved,
+}
+
+/// <summary>Reason codes carried by events; text is the frozen literal (<see cref="EveReasonText"/>).</summary>
+public enum EveReason
+{
+    None = 0,
+    Hit,
+    Miss,
+    Wrecking,
+    NoAmmo,
+    InsufficientCapacitor,
+    TargetUnavailable,
+    TargetDestroyed,
+    EntityNotInSpace,
+    OutOfRange,
+    TargetNotLocked,
+    CoincidentGeometry,
+    SourceDestroyed,
+    ReloadRule,
+    ModeDamageTaken,
+    RepairAtStart,
+    RepairAtEnd,
+}
+
+/// <summary>Cold-path text for outputs and differential projections. Never compare these strings in rules.</summary>
+public static class EveReasonText
+{
+    public static string? Of(EveReason reason) => reason switch
+    {
+        EveReason.None => null,
+        EveReason.Hit => "HIT",
+        EveReason.Miss => "MISS",
+        EveReason.Wrecking => "WRECKING",
+        EveReason.NoAmmo => "NO_AMMO",
+        EveReason.InsufficientCapacitor => "INSUFFICIENT_CAPACITOR",
+        EveReason.TargetUnavailable => "TARGET_UNAVAILABLE",
+        EveReason.TargetDestroyed => "TARGET_DESTROYED",
+        EveReason.EntityNotInSpace => "ENTITY_NOT_IN_SPACE",
+        EveReason.OutOfRange => "OUT_OF_RANGE",
+        EveReason.TargetNotLocked => "TARGET_NOT_LOCKED",
+        EveReason.CoincidentGeometry => "COINCIDENT_GEOMETRY",
+        EveReason.SourceDestroyed => "SOURCE_DESTROYED",
+        EveReason.ReloadRule => "cycle-end-reserved-reload-v4",
+        EveReason.ModeDamageTaken => "MODE_DAMAGE_TAKEN",
+        EveReason.RepairAtStart => "start",
+        EveReason.RepairAtEnd => "end",
+        _ => throw new System.ArgumentOutOfRangeException(nameof(reason)),
+    };
+}
