@@ -137,3 +137,17 @@ Resolve直接调用冻结公开EveSemanticTargets.Resolve，按Operation→Resol
 缺必需成员的新增位置化拒绝用结构控制验证，原冻结EngineException则比精确Code与诊断顺序。
 实例计划已保证非空context的引用存在及ship category6；不为制造坏context增生产后门。
 空OtherId/structureID及未知domain/function、缺过滤器仍通过真正准入plan和声明控制比较。
+
+## 当前产物和限定证据
+
+T115提交b5e66f0精确集成3435ed3。单份九文件语义评审及独立白名单/回执/范围核验通过，
+主线build-73456282fcc4、dotnet-027d05647a56为658/658、零失败/跳过，接受状态以board current为准。
+实际类型为EveDeclarativeEffectResult/EveDeclarativeEffectPlan，成员与上述核定契约一致。
+全部103个唯一tuple与冻结窗口集合和顺序相同，控制差分真实执行，不扩大白名单。
+
+两份真实plan的实际声明effect集合均不含白名单tuple；其semantic数量精确为0，全部实际边/诊断
+仍执行冻结Operation→Resolve→Bind字段比较。非空semantic由103个真实公开准入控制覆盖。
+首轮dotnet-061732253e85的657/656/1/0及全部日志/TRX保留在T115-1，
+唯一失败为错误添加的真实样本非空假设；生产未因该失败改变，固定复验后658/658通过。
+完整oracle manifest为oracle/raw/ORACLE.json和oracle/patched/ORACLE.json；
+开工trust失败输出同样保留。该证据只证明单effect展开，不证明应用选择或完整图资格。
