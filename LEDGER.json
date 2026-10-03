@@ -81,7 +81,7 @@
     "T114_frozen_reading_windows_provenance", "T115_frozen_reading_windows_provenance",
     "T115_signature_receipts_scope_and_retained_failure", "T116_native_query_contract_feasibility",
     "T117_receipts_scope_and_key_frozen_assertions", "T118_actual_output_contract_and_scope",
-    "T900_coordinator_single_response_ready_reuse"],
+    "T900_coordinator_single_response_ready_reuse", "T118_receipts_scope_and_key_frozen_assertions"],
   "product_acceptance": "27 个产品/质量能力单元均未在新引擎验收；准备成果不折算产品百分比。",
   "not_verified": [
     "全部 EVE 静态/战斗机制和脚本/MCP 产品流程",
@@ -96,6 +96,7 @@
     "attribute_compiler": "静态 DAG 根闭包、公式、界限、槽映射和有序根缓存；T103 四真实图13051根及Astra测试store提取已精确对齐、独立审查；验收以 board current 为准",
     "static_query": "T112有绑定冷准入/typed hash/只读元数据/有序查询及故障前缀，四固定图13051根逐位；9bae173精确集成bb2c78b，主线410/410通过；接受以board当前证据为准，不代表完整静态产品",
     "native_static_service": "T117固定已准入数据的只读Host组合；七文件语义与独立回执审查通过，269aff3精确集成bdc2cf9，当前main730/730及build/handoff通过并accept；状态/五Pending/实际来源原位不变，当前性以board为准；不是完整静态产品或CLI/MCP",
+    "native_static_output": "T118冷只读JSON完整投影；七文件语义及独立回执审查，50a59b8精确集成cc33f3d，main764/764及build/handoff通过并accept；数值Bits/null/顺序/单位/全来源/五Pending原样，当前性以board为准；不是保存格式或执行trace/完整产品",
     "native_instances": "T114普通输入、不可外构实例计划、完整定义/身份/来源/原序和技能先决队列；四图16/520/19/523及冻结重排/控制断言，worker477/477；e8297e1精确集成6044128，接受以board当前主线证据为准，五个后续职责均Pending",
     "native_declarative": "T115单effect原子展开、完整有序边和semantic诊断；103 distinct冻结tuple及两真实plan声明逐字段差分，b5e66f0精确集成3435ed3，主线658/658通过；接受以board current为准，不提升应用/五Pending或整图资格",
     "attribute_checkpoint": "注册属性表自动结算/销毁/快照/哈希，保存守卫/动态池/句柄代次/待重算",
@@ -193,6 +194,9 @@
       "native_static_output_worker_head": "50a59b807b2d965525916ab3da487ec4da6ae0a0",
       "native_static_output_integrated_head": "cc33f3dc7ea4611948139fbd63d5988faba13e3a",
       "native_static_output_review": "seven_file_semantic_field_bit_order_source_review_completed_main_acceptance_via_board",
+      "native_static_files_task": "T119",
+      "native_static_files_scope": "docs/requests/T900/native-static-cli.md",
+      "native_static_files_gate": "cleared_accepted_T118_actual_API_and_bounded_files_cli_contract_review",
       "sequence": "真实图冷查询与来源绑定；原生request/固定数据构图；Host及实际步骤解释",
       "product_decisions": "兼容/校准提交/部署等未决不阻挡只读计算；依赖政策的实现仍等待客户决定",
       "combat_migration_gate": "unchanged"
