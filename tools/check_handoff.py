@@ -22,7 +22,8 @@ def main():
     assert len(requirements["capabilities"]) == 27, "scope denominator changed; architecture review required"
     ids = {item["id"] for item in requirements["capabilities"]}
     assert all("R%02d" % i in ids for i in range(1, 16)), "historical requirements missing"
-    current = {e["path"] for e in catalog(ROOT, plan["suites"]) if e["current"]}
+    evidence = catalog(ROOT, plan["suites"])
+    current = {e["path"] for e in evidence if e["current"]}
     for item in requirements["capabilities"]:
         assert item["state"] in ("not_accepted", "in_progress", "accepted")
         if item["state"] == "accepted":
@@ -41,7 +42,7 @@ def main():
     try:
         if not plan["execution_enabled"]:
             assert dispatch_plan(ROOT, plan, tasks, board) == []
-        coordinator = coordinator_packet(ROOT, plan, tasks, board)
+        coordinator = coordinator_packet(ROOT, plan, tasks, board, evidence=evidence)
         assert not coordinator["requires_original_preparer"]
         assert coordinator["reading"]["bytes"] <= 150000
     finally:

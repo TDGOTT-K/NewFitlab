@@ -6,18 +6,20 @@ from .evidence import catalog
 from .model import git, packet, read_json
 
 
-def coordinator_packet(root, plan, tasks, board):
+def coordinator_packet(root, plan, tasks, board, *, evidence=None):
     config = read_json(Path(root) / "docs/plan/coordinator.json")
     reading = packet(root, {"read": config["read"], "card": config["role_card"],
                             "read_budget_bytes": config["read_budget_bytes"], "id": "coordinator"})
     state = board.coordinator_state()
     messages = board.inbox(state["cursor"], limit=21)
     page = [{**m, "body": m["body"][:600], "body_truncated": len(m["body"]) > 600} for m in messages[:20]]
-    evidence = catalog(root, plan["suites"])
+    if evidence is None:
+        evidence = catalog(root, plan["suites"])
     claims = board.claims()
-    accepted = board.accepted(tasks, plan)
-    ready = board.ready(plan, tasks)
-    after_start = ready if plan["execution_enabled"] else board.ready({**plan, "execution_enabled": True}, tasks)
+    accepted = board.accepted(tasks, plan, evidence=evidence)
+    ready = board.ready(plan, tasks, accepted=accepted, claims=claims)
+    after_start = ready if plan["execution_enabled"] else board.ready(
+        {**plan, "execution_enabled": True}, tasks, accepted=accepted, claims=claims)
     rows = []
     for task_id, claim in claims.items():
         if claim["state"] in ("accepted", "released"):

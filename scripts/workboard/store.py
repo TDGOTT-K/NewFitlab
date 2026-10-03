@@ -61,11 +61,13 @@ class Board:
             stamp["machine_read"] = machine
         return stamp
 
-    def accepted(self, tasks, plan=None):
+    def accepted(self, tasks, plan=None, *, evidence=None):
         result = {}
-        evidence = catalog(self.root, plan["suites"]) if plan else []
+        if evidence is None:
+            evidence = catalog(self.root, plan["suites"]) if plan else []
         by_id = {item["id"]: item for item in evidence}
-        for row in self.db.execute("SELECT * FROM acceptances ORDER BY task"):
+        rows = self.db.execute("SELECT * FROM acceptances ORDER BY task").fetchall()
+        for row in rows:
             task = tasks.get(row["task"])
             if task:
                 try:
@@ -92,8 +94,9 @@ class Board:
                                       "head": None, "evidence": [e["id"] for e in evidence if e["current"]]}
         return result
 
-    def ready(self, plan, tasks):
-        claims, accepted = self.claims(), self.accepted(tasks, plan)
+    def ready(self, plan, tasks, *, accepted=None, claims=None):
+        claims = self.claims() if claims is None else claims
+        accepted = self.accepted(tasks, plan) if accepted is None else accepted
         active = [tasks[key] for key, claim in claims.items()
                   if key in tasks and claim["state"] in ("running", "submitted", "blocked")]
         ready = []
