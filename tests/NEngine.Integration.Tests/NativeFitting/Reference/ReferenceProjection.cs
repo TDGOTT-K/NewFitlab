@@ -86,9 +86,23 @@ internal static class ReferenceProjection
             Assert.Equal(expected.Operation, actual.Operation);
             Assert.Equal(expected.PenaltyEligible, actual.PenaltyEligible);
             Assert.Equal(expected.EffectId, actual.EffectId); Assert.Equal(expected.PenaltyGroup, actual.PenaltyGroup);
-            // This consumer has no formula representation: a formula must fail, never silently disappear.
-            Assert.Null(expected.Formula); Assert.Null(actual.Formula);
+            Formula(expected.Formula, actual.Formula);
         }
+    }
+
+    internal static void Formula(DogmaFormula? expected, object? actual)
+    {
+        if (expected is null) { Assert.Null(actual); return; }
+        var formula = Assert.IsType<NEngine.Dogma.AttributeFormula>(actual);
+        Assert.Equal("reference", expected.Operation);
+        Assert.Equal(NEngine.Kernel.Attributes.FormulaOp.Slot, formula.Operation);
+        StaticDataFixture.Bits(expected.Constant, formula.Constant);
+        Assert.Equal(expected.ItemId, formula.Reference?.Item);
+        Assert.Equal(expected.AttributeId, formula.Reference?.Attribute);
+        Assert.Equal(expected.RequirePositive, formula.RequirePositive);
+        Assert.Equal(expected.Arguments.Count, formula.Arguments?.Count ?? 0);
+        for (var i = 0; i < expected.Arguments.Count; i++)
+            Formula(expected.Arguments[i], formula.Arguments![i]);
     }
 
     internal static void Roots(FrozenQualification reference, AdmittedEveNativeQuery query)

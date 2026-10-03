@@ -84,14 +84,20 @@ public sealed class OnlineResourceEdgeTests(FrozenFitReference reference) : ICla
     }
 
     [Fact]
-    public void CaracalSkillAdaptersRemainExplicitFailures()
+    public void CaracalSkillAdaptersPreserveCompleteResourceEdgesAndSamePlan()
     {
         var bytes = reference.Request("caracal-heavy-example-skills", ReferenceVariant.Original);
         Assert.Null(reference.Qualify(bytes).Rejection);
         var instances = reference.Input.Plan(bytes);
         var result = EveOrdinaryEffectApplication.Compile(instances, instances.Data);
-        Assert.Null(result.Plan); Assert.Equal("IMPERATIVE_EFFECT_ADAPTER_MISSING", result.Error!.Code);
-        Assert.Equal(8, result.Coverage.Count(c => c.State == EveOrdinaryEffectState.Unsupported));
+        Assert.Null(result.Error); Assert.NotNull(result.Plan);
+        Assert.Same(instances, result.Plan.InstancePlan);
+        Assert.DoesNotContain(result.Coverage, c => c.State == EveOrdinaryEffectState.Unsupported);
+        var query = Query(result.Plan, [new("ship", 49), new("ship", 15)]);
+        var expected = reference.Qualify(bytes);
+        ReferenceProjection.Edges(expected.Snapshot!, query);
+        ReferenceProjection.Roots(expected, query);
+        Explain(query);
     }
 
     internal static AdmittedEveNativeQuery Query(EveOrdinaryEffectPlan plan, StaticAttributeQuery[] roots)
