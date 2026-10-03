@@ -714,13 +714,20 @@
       "docs/specs/native-explicit-graph.md",
       "docs/specs/native-reference-contract.md",
       "docs/specs/native-ordinary-effect-application.md",
-      "tests/NEngine.Integration.Tests/NativeFitting/Reference/"
+      "tests/NEngine.Integration.Tests/NativeFitting/Reference/",
+      "docs/requests/T900/ordinary-host-result-contract.md",
+      "docs/specs/native-static-service.md",
+      "docs/specs/native-static-explanation.md"
     ],
     "oracle_read": [],
     "write": [
       "src/NEngine.Host/Static/Ordinary/",
+      "src/NEngine.Host/Static/EveNativeStaticService.cs",
+      "src/NEngine.Host/Static/Explanation/EveNativeStaticExplanation.cs",
       "tests/NEngine.Integration.Tests/Host/Static/Ordinary/",
       "docs/specs/native-ordinary-static-service.md",
+      "docs/specs/native-static-service.md",
+      "docs/specs/native-static-explanation.md",
       "docs/requests/T129/"
     ],
     "outputs": [
