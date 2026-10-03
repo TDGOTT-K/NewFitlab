@@ -65,11 +65,20 @@ public sealed class StateControlTests
             "ambiguous-and-hot" => [(9000, true), (9002, true), (9004, false)],
             _ => throw new ArgumentOutOfRangeException(nameof(shape)),
         };
-        ApplicationFixture.SetEffects(files, 20, references);
+        SetExactEffects(files, 20, references);
         // Explicit unsupported ship effect keeps these discovery controls outside full-graph qualification.
         ApplicationFixture.AddEffect(files, 9099);
-        ApplicationFixture.SetEffects(files, 10, (9099, false));
+        SetExactEffects(files, 10, (9099, false));
         return files;
+    }
+
+    private static void SetExactEffects(StaticDataFixture files, int type, params (int Id, bool Default)[] effects)
+    {
+        var rows = ApplicationFixture.Rows(files, "typeDogma");
+        rows.Single(r => r["_key"]!.GetValue<int>() == type)["dogmaEffects"] =
+            new JsonArray(effects.Select(e => (JsonNode?)new JsonObject
+                { ["effectID"] = e.Id, ["isDefault"] = e.Default }).ToArray());
+        InstanceFixture.Rows(files, "typeDogma", rows.ToArray());
     }
 
     internal static void Compare(EffectFixture fixture, JsonObject request, bool active, bool hot)
