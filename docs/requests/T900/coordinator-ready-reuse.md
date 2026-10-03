@@ -13,6 +13,8 @@ coordinator_packet在execution_enabled=true时两次对相同plan/tasks调用boa
 不改Board.ready/accepted、fingerprint/catalog、认领/launch、证据检查、suite定义或预算。
 不跨请求缓存，不跳过机器资产、范围、哈希或断言；下一次协调调用必须重新查询真实状态。
 输出字段保持同义；它仍是只读状态快照，不代替launch的事务门控。
+独立只读审查确认最小diff及真实wraps回归有效，不修改代码或运行重复套件；
+只证明语义与回归设计，超时是否解除须由当前main固定回执证明。
 
 ## 实际回归与验证
 
