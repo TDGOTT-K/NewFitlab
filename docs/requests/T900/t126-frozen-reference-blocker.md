@@ -21,3 +21,12 @@ Compiled构造无条件Compact；公开ExportGraph只复制已裁剪图，不能
 worker首dotnet-3ccdb2862220为1076实际测试、1067通过/9失败/0跳过，188.174秒超原180预算；
 全部失败与TRX留原树；其他测试假设修正不消除参考阻断，不构成接受理由。
 未核整个DLL的所有其他入口；结论只覆盖当前有界公开通路，不宣称所有可能接口均不存在。
+
+供审候选为codex/t126-1的2355c95d3fa367ca974fcbd90ff24f6884becc3e，
+基线891a36e1c9648563a025333aca3db5d04877997f，21文件仅在T126允许路径。
+保留.worktrees/T126-1与.git/workboard-runs/T126-1，未集成/未accept；
+最小复现见原树docs/requests/T126/verification.md，原失败证据在该树evidence/。
+三个测试假设已修正但断言未复验，五份完整差分断言保持，不能将候选说成测试通过。
+第二build-cef6d13b0342实际先退出0、10.594秒，取消未成功，原回执保留；无后续test/handoff。
+公开Analyze探针未进入编译即NU1900，具体active/hot Analysis原因未核，未重复还原。
+main只同步暂停/协调入口，既有生产数字证据不因此改变；自动唤醒/新派工关闭，等待用户恢复。
