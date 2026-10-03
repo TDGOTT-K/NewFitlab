@@ -17,8 +17,11 @@ Formula是reference(pilot,212,RequirePositive=true)，无constant及子参数。
 没有升级模块也保留角色标量绑定，offlining仅移除其自身角色212贡献，不移除其他在线发射器绑定。
 
 增加Effects/PilotMissileDamage/可信后置producer和同Plan内部固定展开factory。
-EffectSource绑定原763记录，保模块/弹药/公式引用及来源，不伪造普通空声明为成功。
-缺763或必需定义/无值来源应明确Capability拒绝，不发布部分Plan；原coverage/semantic保留。
+EffectSource绑定触发此规则的原101记录，保模块/弹药/公式引用及来源，不伪造763数据记录。
+冻结这里只硬编码边标识763、不读取其SDE记录；T113真实数据有101而无763，公开参考仍成功。
+Plan/边EffectId固定763，EffectSource.Record.Id为101的区别须明确说明；原数据绑定和触发来源原对象保留。
+101引用及记录由准入保证，不另造缺763拒绝。必需定义/无值来源缺失明确Capability拒绝，
+不发布部分Plan；原coverage/semantic保留。不修改原manifest/冻结夹具来迎合实现。
 必需定义为212与四个目标属性；实际公式值来源检查pilot212显式值或声明默认值，
 不能因charge212没有显式值就拒绝：该保留source字段不是公式实际输入，不增加它的求值依赖。
 只消费已准入OtherId关系，不重复准入，不增加样本TypeId/额外元数据签名。
@@ -53,4 +56,6 @@ T131卡、机器图及本合同同步；原launch/task_spec与回执保原身份
 新增真实准入控制核Online/OtherId/101/group排除、原序、无升级仍绑定、多个升级最终212只绑定一次、
 公式正值故障和数据缺失；无法公开到达的关系负例记录类型保证，不手造Admitted。
 公式字段/正值要求/引用变异须使严格比较器或身份检查失败，不增加随机穷举。
+真实Caracal无763记录仍须全图通过；普通763存在/不存在不改变后置规则的触发来源，
+同源两阶段控制仍同时核原763声明来源与合成101触发来源。原12项错误合同失败保留，不追认。
 五Pending、安装/容量/状态资格及产品门控不提升。固定build/dotnet/handoff不变，重测试错峰。
