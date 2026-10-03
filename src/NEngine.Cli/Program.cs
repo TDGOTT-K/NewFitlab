@@ -9,8 +9,10 @@ if (args.Length == 1 && args[0] == "foundation-demo")
     Console.WriteLine(JsonSerializer.Serialize(demo));
     return demo.Equal && demo.Value == 5 ? 0 : 1;
 }
-var result = args.Length > 0 && args[0] == "native-static" ? NativeStaticCommand.Run(args)
-    : EveNativeStaticFiles.RejectArguments("command", "Expected native-static or foundation-demo.");
+var result = args.Length > 0 && args[0] is "native-static" or "native-static-explain"
+    ? NativeStaticCommand.Run(args, args[0] == "native-static-explain")
+    : EveNativeStaticFiles.RejectArguments("command",
+        "Expected native-static, native-static-explain or foundation-demo.");
 using var stdout = Console.OpenStandardOutput();
 stdout.Write(result.Output);
 return result.ExitCode;
