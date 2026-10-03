@@ -1419,7 +1419,7 @@
       "id": "T122",
       "title": "工作板治理响应的资产发现快照",
       "kind": "execution",
-      "depends": ["T010"],
+      "depends": [],
       "card": "docs/tasks/T122.md",
       "read": [
         "AGENTS.md", "ARCHITECTURE.md", "LEDGER.json",
