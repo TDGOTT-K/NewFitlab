@@ -16,8 +16,9 @@ class BoardCase(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.root = Path(self.temp.name)
         self.git("init", "-q")
-        self.git("config", "user.email", "test@local.invalid")
-        self.git("config", "user.name", "Board Test")
+        config = self.root / ".git/config"
+        with config.open("a", encoding="utf-8") as stream:
+            stream.write("\n[user]\n\temail = test@local.invalid\n\tname = Board Test\n")
         (self.root / ".gitignore").write_text("evidence/\n.worktrees/\n", encoding="utf-8")
         (self.root / "source.txt").write_text("original", encoding="utf-8")
         (self.root / "card.md").write_text("a bounded card", encoding="utf-8")

@@ -5,6 +5,7 @@ import json
 import subprocess
 import tarfile
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path, PurePosixPath
 
 COMMIT = "d45e7547f6daba2a9d94707ac30d85b2e60b59c8"
@@ -97,6 +98,22 @@ def frozen(raw):
     return manifest, data
 
 
+def math_identities(root):
+    sources = ["src/NEngine.Kernel/Determinism/" + relative for relative in MATH]
+    def latest(source):
+        return run("git", "-C", str(root), "log", "-1", "--format=%H", "--", source)
+    with ThreadPoolExecutor(max_workers=4) as workers:
+        commits = list(workers.map(latest, sources))
+    for index, relative in enumerate(MATH):
+        if relative in HYPERBOLIC:
+            commits[index] = HYPERBOLIC_COMMIT
+    references = [commit + ":" + source for commit, source in zip(commits, sources)]
+    blobs = run("git", "-C", str(root), "rev-parse", *references).splitlines()
+    if len(blobs) != len(sources):
+        raise ValueError("Incomplete Git math source identities")
+    return dict(zip(sources, zip(commits, blobs)))
+
+
 def plan(args, raw_manifest, data):
     inventory = json.loads(run(args.dotnet, args.syntax, str(args.raw / "src/src/NEngine.Core")))
     syntax_dir = args.root / ".tools/T105-syntax"
@@ -141,15 +158,13 @@ def plan(args, raw_manifest, data):
         patches.append({"path": name, "before_sha256": sha(before), "after_sha256": sha(after),
                         "count": len(edits), "replacements": edits})
     copied = []
+    identities = math_identities(args.root)
     for relative, expected in MATH.items():
         source = "src/NEngine.Kernel/Determinism/" + relative
         value = (args.root / source).read_bytes()
         if sha(value) != expected:
             raise ValueError("Unapproved math bytes: " + source)
-        commit = run("git", "-C", str(args.root), "log", "-1", "--format=%H", "--", source)
-        if relative in HYPERBOLIC:
-            commit = HYPERBOLIC_COMMIT
-        blob = run("git", "-C", str(args.root), "rev-parse", commit + ":" + source)
+        commit, blob = identities[source]
         if hashlib.sha1(b"blob " + str(len(value)).encode() + b"\0" + value).hexdigest() != blob:
             raise ValueError("Math bytes differ from their Git source blob")
         if relative in HYPERBOLIC and (len(value), blob) != HYPERBOLIC[relative]:
