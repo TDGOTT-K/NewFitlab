@@ -84,7 +84,8 @@
     "attribute_initial_replay": "7a8979e与7305e4a共享冷重放及Factor/assignment补强；复用真实初始拓扑算术、14事件种类、独立封闭只读结果，API只新增97行；完整九文件独立审查和main38新增断言/890总例通过；不代表冻结递归顺序、动态运行trace或原生解释已验收",
     "native_instances": "T114普通输入、不可外构实例计划、完整定义/身份/来源/原序和技能先决队列；四图16/520/19/523及冻结重排/控制断言，worker477/477；e8297e1精确集成6044128，接受以board当前主线证据为准，五个后续职责均Pending",
     "native_declarative": "T115单effect原子展开、完整有序边和semantic诊断；103 distinct冻结tuple及两真实plan声明逐字段差分，b5e66f0精确集成3435ed3，主线658/658通过；接受以board current为准，不提升应用/五Pending或整图资格",
-    "ordinary_effect_application": "T128按声明机制/状态及冻结特殊分支分类，保同Plan可信展开、全coverage/semantic与失败不发布Plan；已审并精确集成main，接受以board当前主线证据为准。Rifter普通dispatch支持，Caracal八个命令式技能adapter拒绝；online资源后置边由T130补齐，五Pending与产品门控保持",
+    "ordinary_effect_application": "T128声明机制/状态及冻结特殊分支分类，保同Plan可信展开、完整coverage/semantic与失败无Plan；当前应用含T130资源后置边，五合法Rifter完整图/全部根已逐位验证。Caracal八命令式技能adapter仍拒绝，状态诊断尚未接入；接受与当前性以board为准，五Pending与产品门控保持",
+    "native_online_resource_edges": "T130按模块原序在普通展开后追加可信16 CPU/PG边；五合法Rifter全部图/根与修改源值控制逐位、原边解释已审并精确集成，主线1199/1199；缺槽/数据拒绝与普通16 RequiresAdapter保持。接受以board当前证据为准，不代表安装、容量或状态资格",
     "native_frozen_reference": "T127公开Analyze/Compile/ExportGraph参考，12合法成功及2真实gyro1状态拒绝，完整1126来源定义与Compact178/179分开核查；完整快照图/全部观察根逐位及严格Native比较器有反例，主线接受以board current为准。原生自动图仍缺online资源和命令式技能边，不能用参考图消费通过冒充自动构图完成",
     "effect_application_survey": "T125已审集成8b28514，双Compile16/68及19/64、28有源窗/47分支，accept以board current为准；T126候选未接受未集成，原失败留树，阻断见T900/t126-frozen-reference-blocker；五Pending不变",
     "attribute_checkpoint": "注册属性表自动结算/销毁/快照/哈希，保存守卫/动态池/句柄代次/待重算",
@@ -131,8 +132,8 @@
     },
     "resume_actions": [
       "核当前main与证据，保原游标与候选",
-      "T127/T128已返回；主控逐包审查、串行集成/main验证接受",
-      "T130与独立T132状态诊断并行；T131补四种已核技能边；T129消费T131当前应用、T132及T127参考"
+      "T130已审并精确集成，当前主线正式验收；历史blob演进由后继产物与验证覆盖",
+      "T132原树修复并行夹具effect16冲突；T131补四种已核技能边；T129消费当前应用、T132及T127参考"
     ],
     "product_gates": "T201-T205/T110及正式注册不变；完整安装/资源/弹药兼容、技能adapter、跨平台/性能仍未验收"
   }
