@@ -4,7 +4,7 @@ namespace NEngine.Cli.NativeStatic;
 
 internal static class NativeStaticCommand
 {
-    internal static EveNativeStaticFileResult Run(string[] args)
+    internal static EveNativeStaticFileResult Run(string[] args, bool explain = false)
     {
         var names = new[] { "--manifest", "--data-root", "--binding", "--request", "--queries" };
         var values = new string?[names.Length];
@@ -21,6 +21,8 @@ internal static class NativeStaticCommand
         }
         for (var i = 0; i < names.Length; i++)
             if (values[i] is null) return EveNativeStaticFiles.RejectArguments(names[i], "Missing required option.");
-        return EveNativeStaticFiles.Run(values[0]!, values[1]!, values[2]!, values[3]!, values[4]!);
+        return explain
+            ? EveNativeStaticFiles.ExplainInitialEvaluation(values[0]!, values[1]!, values[2]!, values[3]!, values[4]!)
+            : EveNativeStaticFiles.Run(values[0]!, values[1]!, values[2]!, values[3]!, values[4]!);
     }
 }

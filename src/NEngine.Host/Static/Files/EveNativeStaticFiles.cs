@@ -19,6 +19,14 @@ public static class EveNativeStaticFiles
 
     public static EveNativeStaticFileResult Run(string manifestPath, string dataRoot, string bindingPath,
         string requestPath, string queriesPath)
+        => RunCore(manifestPath, dataRoot, bindingPath, requestPath, queriesPath, false);
+
+    public static EveNativeStaticFileResult ExplainInitialEvaluation(string manifestPath, string dataRoot,
+        string bindingPath, string requestPath, string queriesPath)
+        => RunCore(manifestPath, dataRoot, bindingPath, requestPath, queriesPath, true);
+
+    private static EveNativeStaticFileResult RunCore(string manifestPath, string dataRoot, string bindingPath,
+        string requestPath, string queriesPath, bool explain)
     {
         var arguments = new[] { manifestPath, dataRoot, bindingPath, requestPath, queriesPath };
         var fields = new[] { "manifest", "data-root", "binding", "request", "queries" };
@@ -43,7 +51,16 @@ public static class EveNativeStaticFiles
         catch (FileInputException ex) { return ex.Result; }
 
         // Internal service and numeric faults are outside the external-file exception boundary.
-        var result = new EveNativeStaticService(data).Evaluate(request, control.Selections, control.Queries);
+        var service = new EveNativeStaticService(data);
+        if (explain)
+        {
+            var explanation = EveNativeStaticExplanation.ExplainInitialEvaluation(service, request,
+                control.Selections, control.Queries);
+            var explainedSuccess = explanation.State == EveNativeStaticState.Evaluated
+                && explanation.Explanation!.Evaluation.Results.All(r => r.Status == StaticQueryStatus.Success);
+            return new(explainedSuccess ? 0 : 1, EveNativeStaticExplanationOutput.Serialize(explanation));
+        }
+        var result = service.Evaluate(request, control.Selections, control.Queries);
         var success = result.State == EveNativeStaticState.Evaluated
             && result.Evaluation!.Results.All(r => r.Status == StaticQueryStatus.Success);
         return new(success ? 0 : 1, EveNativeStaticOutput.Serialize(result));
