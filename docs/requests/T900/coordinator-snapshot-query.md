@@ -1,7 +1,8 @@
 # T900：协调查询有界快照复用与SQLite读锁释放
 
 状态：f5f7e2c已局部修复并独立审查，固定tooling-d560bb932527为106/106、94.067秒，
-build-be995e2348de通过5.088秒，dotnet-40c708ce05f3通过890/890、148.425秒；handoff待当前验证。
+build-be995e2348de通过5.088秒，dotnet-40c708ce05f3通过890/890、148.425秒；
+handoff-7b7e09a09728通过26.617秒，六固定套件的当前性仍以board实际核验为准。
 main治理材料更新后的handoff-a8fa2557b373原失败61.299秒超过原60秒；
 inputs_unchanged=true，失败回执完整保留。相邻coordinator-save出现COMMIT database is locked。
 已核旧check_handoff进程不存在；不重复未变检查，不增加预算或取消任何验收。
