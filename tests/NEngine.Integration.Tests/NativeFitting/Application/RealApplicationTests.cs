@@ -44,7 +44,8 @@ public sealed class RealApplicationTests
         Assert.Null(fixture.Plan.DeclaredStates.SingleOrDefault(s => s.InstanceId == "pilot"));
         Assert.DoesNotContain(result.Coverage, c => c.SourceId == "pilot");
         Assert.NotEmpty(plan.Expansions);
-        foreach (var expansion in plan.Expansions) MechanismApplicationTests.Compare(fixture, expansion);
+        foreach (var expansion in ApplicationFixture.Declarations(plan))
+            MechanismApplicationTests.Compare(fixture, expansion);
         var graph = EveNativeGraphAdmission.CompileExpanded(fixture.Plan, fixture.Data, plan.Expansions,
             [new StaticAttributeQuery("ship", 37)]);
         Assert.Null(graph.Error); Assert.NotNull(graph.Query);

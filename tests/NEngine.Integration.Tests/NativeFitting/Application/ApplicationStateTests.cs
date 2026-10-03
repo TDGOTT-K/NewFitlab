@@ -26,17 +26,17 @@ public sealed class ApplicationStateTests
             ApplicationFixture.Request(online, active, hot));
         var result = EveOrdinaryEffectApplication.Compile(fixture.Plan, fixture.Data);
         Assert.True(result.Succeeded);
-        var row = Assert.Single(result.Coverage);
+        var row = Assert.Single(ApplicationFixture.OrdinaryCoverage(result));
         Assert.Equal(applied ? EveOrdinaryEffectState.AppliedStatic : EveOrdinaryEffectState.InactiveState, row.State);
         Assert.Equal(online, row.Online); Assert.Equal(hot, row.Overheated);
         Assert.Equal(active, row.DeclaredState!.Active); Assert.Equal(isDefault, row.IsDefault);
         if (applied)
         {
-            var expansion = Assert.Single(result.Plan!.Expansions);
+            var expansion = Assert.Single(ApplicationFixture.Declarations(result.Plan!));
             Assert.All(expansion.Edges, e => Assert.Equal(category != 5, e.PenaltyEligible));
             MechanismApplicationTests.Compare(fixture, expansion);
         }
-        else Assert.Empty(result.Plan!.Expansions);
+        else Assert.Empty(ApplicationFixture.Declarations(result.Plan!));
     }
 
     [Theory]
@@ -47,8 +47,9 @@ public sealed class ApplicationStateTests
         using var fixture = new EffectFixture(ApplicationFixture.Files(effect, 999,
             [EffectFixture.Modifier(operation: 257)]), ApplicationFixture.Request(false));
         var result = EveOrdinaryEffectApplication.Compile(fixture.Plan, fixture.Data);
-        Assert.True(result.Succeeded); Assert.Empty(result.Plan!.Expansions);
-        Assert.Equal(EveOrdinaryEffectState.InstallationMarker, Assert.Single(result.Coverage).State);
+        Assert.True(result.Succeeded); Assert.Empty(ApplicationFixture.Declarations(result.Plan!));
+        Assert.Equal(EveOrdinaryEffectState.InstallationMarker,
+            Assert.Single(result.Coverage, c => c.EffectId == effect).State);
     }
 
     [Fact]
@@ -60,9 +61,9 @@ public sealed class ApplicationStateTests
         var result = EveOrdinaryEffectApplication.Compile(fixture.Plan, fixture.Data);
         Assert.Null(result.Plan); Assert.Equal("EFFECT_CATEGORY", result.Error!.Code);
         Assert.Equal(new[] { EveOrdinaryEffectState.Unsupported, EveOrdinaryEffectState.ExternalSkillState },
-            result.Coverage.Select(c => c.State));
-        Assert.Equal("skill.3319", result.Coverage[1].SourceId);
-        Assert.False(result.Coverage[1].DeclaredState!.Active);
+            ApplicationFixture.OrdinaryCoverage(result).Select(c => c.State));
+        Assert.Equal("skill.3319", ApplicationFixture.OrdinaryCoverage(result).ElementAt(1).SourceId);
+        Assert.False(ApplicationFixture.OrdinaryCoverage(result).ElementAt(1).DeclaredState!.Active);
     }
 
     [Theory]
@@ -80,7 +81,8 @@ public sealed class ApplicationStateTests
         var result = EveOrdinaryEffectApplication.Compile(fixture.Plan, fixture.Data);
         Assert.False(result.Succeeded); Assert.Null(result.Plan);
         Assert.Equal("ORDINARY_SPECIAL_CAPABILITY_UNSUPPORTED", result.Error!.Code);
-        Assert.Equal(EveOrdinaryEffectState.Unsupported, Assert.Single(result.Coverage).State);
+        Assert.Equal(EveOrdinaryEffectState.Unsupported,
+            Assert.Single(ApplicationFixture.OrdinaryCoverage(result)).State);
     }
 
     [Theory]
@@ -92,7 +94,8 @@ public sealed class ApplicationStateTests
         using var inactive = new EffectFixture(files, ApplicationFixture.Request());
         var off = EveOrdinaryEffectApplication.Compile(inactive.Plan, inactive.Data);
         Assert.True(off.Succeeded);
-        Assert.Equal(EveOrdinaryEffectState.InactiveState, Assert.Single(off.Coverage).State);
+        Assert.Equal(EveOrdinaryEffectState.InactiveState,
+            Assert.Single(ApplicationFixture.OrdinaryCoverage(off)).State);
         using var active = new EffectFixture(ApplicationFixture.Files(effect, 1),
             ApplicationFixture.Request(active: true));
         var on = EveOrdinaryEffectApplication.Compile(active.Plan, active.Data);

@@ -72,7 +72,8 @@ public sealed class JumpPortalApplicationTests
         Assert.True(result.Succeeded); Assert.Null(result.Error);
         Assert.Equal(expected.HasValue ? EveOrdinaryEffectState.AppliedStatic : EveOrdinaryEffectState.InactiveState,
             result.Coverage[0].State);
-        if (expected.HasValue) MechanismApplicationTests.Compare(fixture, Assert.Single(result.Plan!.Expansions));
-        else Assert.Empty(result.Plan!.Expansions);
+        if (expected.HasValue)
+            MechanismApplicationTests.Compare(fixture, Assert.Single(ApplicationFixture.Declarations(result.Plan!)));
+        else Assert.Empty(ApplicationFixture.Declarations(result.Plan!));
     }
 }
