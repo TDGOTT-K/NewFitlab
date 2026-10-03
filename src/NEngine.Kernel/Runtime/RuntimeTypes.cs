@@ -60,6 +60,15 @@ public interface ISimulationModule
     void Settle(ModuleContext context);
 }
 
+/// <summary>
+/// Optional transient workspace, empty at every completed boundary. Restore calls this even after a failed
+/// advance. Implementations only clear scratch; all persistent game state belongs in registered tables.
+/// </summary>
+public interface IBoundaryScratch
+{
+    void ResetBoundaryScratch();
+}
+
 /// <summary>Constructed only by Admission. Arrays are transferred once; no runtime revalidation or copies.</summary>
 public sealed class AdmittedSimulation
 {

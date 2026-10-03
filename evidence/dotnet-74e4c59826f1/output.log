@@ -1,0 +1,811 @@
+  正在确定要还原的项目…
+  所有项目均是最新的，无法还原。
+  NEngine.Analyzers -> D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\src\NEngine.Analyzers\bin\Release\netstandard2.0\NEngine.Analyzers.dll
+  NEngine.Kernel -> D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\src\NEngine.Kernel\bin\Release\net10.0\NEngine.Kernel.dll
+  NEngine.Architecture.Tests -> D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Architecture.Tests\bin\Release\net10.0\NEngine.Architecture.Tests.dll
+D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Architecture.Tests\bin\Release\net10.0\NEngine.Architecture.Tests.dll (.NETCoreApp,Version=v10.0)的测试运行
+总共 1 个测试文件与指定模式相匹配。
+结果文件: D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\evidence\dotnet-74e4c59826f1\23779_TDGOTT_2026-10-03_13_32_16_net10.0.trx
+
+已通过! - 失败:     0，通过:    10，已跳过:     0，总计:    10，持续时间: 2 s - NEngine.Architecture.Tests.dll (net10.0)
+  NEngine.Testing -> D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Testing\bin\Release\net10.0\NEngine.Testing.dll
+  NEngine.Dogma -> D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\src\NEngine.Dogma\bin\Release\net10.0\NEngine.Dogma.dll
+  NEngine.Rules.Eve -> D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\src\NEngine.Rules.Eve\bin\Release\net10.0\NEngine.Rules.Eve.dll
+  NEngine.Admission -> D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\src\NEngine.Admission\bin\Release\net10.0\NEngine.Admission.dll
+  NEngine.Rules.Sample -> D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\src\NEngine.Rules.Sample\bin\Release\net10.0\NEngine.Rules.Sample.dll
+  NEngine.Scripting -> D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\src\NEngine.Scripting\bin\Release\net10.0\NEngine.Scripting.dll
+  NEngine.Host -> D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\src\NEngine.Host\bin\Release\net10.0\NEngine.Host.dll
+  NEngine.Integration.Tests -> D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Integration.Tests\bin\Release\net10.0\NEngine.Integration.Tests.dll
+D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Integration.Tests\bin\Release\net10.0\NEngine.Integration.Tests.dll (.NETCoreApp,Version=v10.0)的测试运行
+总共 1 个测试文件与指定模式相匹配。
+[xUnit.net 00:00:06.47]     NEngine.Integration.Tests.OraclePatch.PatchedMathTests.FiniteUnderflowTieKeepsBothTrackBitsAndExactlyOneUlp [FAIL]
+[xUnit.net 00:00:06.47]     NEngine.Integration.Tests.OraclePatch.PatchedMathTests.BuiltExpLogPowSpecialValuesCompareBitsIncludingSignedZero [FAIL]
+[xUnit.net 00:00:06.47]     NEngine.Integration.Tests.OraclePatch.PatchedMathTests.BuiltExpLogPowUseTheAcceptedFixedSamplesAndOneUlpLimit [FAIL]
+[xUnit.net 00:00:06.47]     NEngine.Integration.Tests.OraclePatch.PatchedMathTests.BuiltSinCosSpecialValuesPreserveOriginalCrtBits [FAIL]
+[xUnit.net 00:00:06.47]     NEngine.Integration.Tests.OraclePatch.PatchedMathTests.BuiltSinCosMatchFixed4096FdlibmDigestAndOriginalCrtWithinOneUlp [FAIL]
+[xUnit.net 00:00:06.47]     NEngine.Integration.Tests.OraclePatch.PatchedMathTests.ActualOriginalAndPatchedPenaltyBitsAndRankFaultMatch [FAIL]
+[xUnit.net 00:00:06.47]     NEngine.Integration.Tests.OraclePatch.PatchedHyperbolicTests.Log1pReductionAndCompensationMatchIndependentRoundedReferences [FAIL]
+[xUnit.net 00:00:06.47]     NEngine.Integration.Tests.OraclePatch.PatchedHyperbolicTests.Log1pZerosTinyValuesAndDomainEdgesMatchExactBits [FAIL]
+[xUnit.net 00:00:06.47]     NEngine.Integration.Tests.OraclePatch.PatchedHyperbolicTests.Fixed4096AsinhInputsCoverEveryFiniteExponentWithinOneUlp [FAIL]
+  失败 NEngine.Integration.Tests.OraclePatch.PatchedMathTests.FiniteUnderflowTieKeepsBothTrackBitsAndExactlyOneUlp [1 ms]
+  错误消息:
+   Collection fixture type 'NEngine.Integration.Tests.OraclePatch.OraclePatchFixture' threw in its constructor
+---- Traceback (most recent call last):
+  File "D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\docs\requests\T105\oracle_patch.py", line 238, in <module>
+    main()
+  File "D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\docs\requests\T105\oracle_patch.py", line 197, in main
+    raise ValueError("Destination must be an isolated workspace oracle/.tools child")
+ValueError: Destination must be an isolated workspace oracle/.tools child
+Exception: D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tools\oracle-patch.ps1:46
+Line |
+  46 |  �� DE -ne 0) { throw "Oracle patch $Action failed; original assets were  ��
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Oracle patch check failed; original assets were not overwritten.
+
+  堆栈跟踪:
+  
+----- Inner Stack Trace -----
+   at NEngine.Integration.Tests.OraclePatch.OraclePatchFixture.RequireSuccess(ValueTuple`2 result) in D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Integration.Tests\OraclePatch\OraclePatchFixture.cs:line 113
+   at NEngine.Integration.Tests.OraclePatch.OraclePatchFixture..ctor() in D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Integration.Tests\OraclePatch\OraclePatchFixture.cs:line 33
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Constructor(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  失败 NEngine.Integration.Tests.OraclePatch.PatchedMathTests.BuiltExpLogPowSpecialValuesCompareBitsIncludingSignedZero [1 ms]
+  错误消息:
+   Collection fixture type 'NEngine.Integration.Tests.OraclePatch.OraclePatchFixture' threw in its constructor
+---- Traceback (most recent call last):
+  File "D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\docs\requests\T105\oracle_patch.py", line 238, in <module>
+    main()
+  File "D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\docs\requests\T105\oracle_patch.py", line 197, in main
+    raise ValueError("Destination must be an isolated workspace oracle/.tools child")
+ValueError: Destination must be an isolated workspace oracle/.tools child
+Exception: D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tools\oracle-patch.ps1:46
+Line |
+  46 |  �� DE -ne 0) { throw "Oracle patch $Action failed; original assets were  ��
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Oracle patch check failed; original assets were not overwritten.
+
+  堆栈跟踪:
+  
+----- Inner Stack Trace -----
+   at NEngine.Integration.Tests.OraclePatch.OraclePatchFixture.RequireSuccess(ValueTuple`2 result) in D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Integration.Tests\OraclePatch\OraclePatchFixture.cs:line 113
+   at NEngine.Integration.Tests.OraclePatch.OraclePatchFixture..ctor() in D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Integration.Tests\OraclePatch\OraclePatchFixture.cs:line 33
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Constructor(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  失败 NEngine.Integration.Tests.OraclePatch.PatchedMathTests.BuiltExpLogPowUseTheAcceptedFixedSamplesAndOneUlpLimit [1 ms]
+  错误消息:
+   Collection fixture type 'NEngine.Integration.Tests.OraclePatch.OraclePatchFixture' threw in its constructor
+---- Traceback (most recent call last):
+  File "D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\docs\requests\T105\oracle_patch.py", line 238, in <module>
+    main()
+  File "D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\docs\requests\T105\oracle_patch.py", line 197, in main
+    raise ValueError("Destination must be an isolated workspace oracle/.tools child")
+ValueError: Destination must be an isolated workspace oracle/.tools child
+Exception: D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tools\oracle-patch.ps1:46
+Line |
+  46 |  �� DE -ne 0) { throw "Oracle patch $Action failed; original assets were  ��
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Oracle patch check failed; original assets were not overwritten.
+
+  堆栈跟踪:
+  
+----- Inner Stack Trace -----
+   at NEngine.Integration.Tests.OraclePatch.OraclePatchFixture.RequireSuccess(ValueTuple`2 result) in D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Integration.Tests\OraclePatch\OraclePatchFixture.cs:line 113
+   at NEngine.Integration.Tests.OraclePatch.OraclePatchFixture..ctor() in D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Integration.Tests\OraclePatch\OraclePatchFixture.cs:line 33
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Constructor(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  失败 NEngine.Integration.Tests.OraclePatch.PatchedMathTests.BuiltSinCosSpecialValuesPreserveOriginalCrtBits [1 ms]
+  错误消息:
+   Collection fixture type 'NEngine.Integration.Tests.OraclePatch.OraclePatchFixture' threw in its constructor
+---- Traceback (most recent call last):
+  File "D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\docs\requests\T105\oracle_patch.py", line 238, in <module>
+    main()
+  File "D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\docs\requests\T105\oracle_patch.py", line 197, in main
+    raise ValueError("Destination must be an isolated workspace oracle/.tools child")
+ValueError: Destination must be an isolated workspace oracle/.tools child
+Exception: D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tools\oracle-patch.ps1:46
+Line |
+  46 |  �� DE -ne 0) { throw "Oracle patch $Action failed; original assets were  ��
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Oracle patch check failed; original assets were not overwritten.
+
+  堆栈跟踪:
+  
+----- Inner Stack Trace -----
+   at NEngine.Integration.Tests.OraclePatch.OraclePatchFixture.RequireSuccess(ValueTuple`2 result) in D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Integration.Tests\OraclePatch\OraclePatchFixture.cs:line 113
+   at NEngine.Integration.Tests.OraclePatch.OraclePatchFixture..ctor() in D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Integration.Tests\OraclePatch\OraclePatchFixture.cs:line 33
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Constructor(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  失败 NEngine.Integration.Tests.OraclePatch.PatchedMathTests.BuiltSinCosMatchFixed4096FdlibmDigestAndOriginalCrtWithinOneUlp [1 ms]
+  错误消息:
+   Collection fixture type 'NEngine.Integration.Tests.OraclePatch.OraclePatchFixture' threw in its constructor
+---- Traceback (most recent call last):
+  File "D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\docs\requests\T105\oracle_patch.py", line 238, in <module>
+    main()
+  File "D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\docs\requests\T105\oracle_patch.py", line 197, in main
+    raise ValueError("Destination must be an isolated workspace oracle/.tools child")
+ValueError: Destination must be an isolated workspace oracle/.tools child
+Exception: D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tools\oracle-patch.ps1:46
+Line |
+  46 |  �� DE -ne 0) { throw "Oracle patch $Action failed; original assets were  ��
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Oracle patch check failed; original assets were not overwritten.
+
+  堆栈跟踪:
+  
+----- Inner Stack Trace -----
+   at NEngine.Integration.Tests.OraclePatch.OraclePatchFixture.RequireSuccess(ValueTuple`2 result) in D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Integration.Tests\OraclePatch\OraclePatchFixture.cs:line 113
+   at NEngine.Integration.Tests.OraclePatch.OraclePatchFixture..ctor() in D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Integration.Tests\OraclePatch\OraclePatchFixture.cs:line 33
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Constructor(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  失败 NEngine.Integration.Tests.OraclePatch.PatchedMathTests.ActualOriginalAndPatchedPenaltyBitsAndRankFaultMatch [1 ms]
+  错误消息:
+   Collection fixture type 'NEngine.Integration.Tests.OraclePatch.OraclePatchFixture' threw in its constructor
+---- Traceback (most recent call last):
+  File "D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\docs\requests\T105\oracle_patch.py", line 238, in <module>
+    main()
+  File "D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\docs\requests\T105\oracle_patch.py", line 197, in main
+    raise ValueError("Destination must be an isolated workspace oracle/.tools child")
+ValueError: Destination must be an isolated workspace oracle/.tools child
+Exception: D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tools\oracle-patch.ps1:46
+Line |
+  46 |  �� DE -ne 0) { throw "Oracle patch $Action failed; original assets were  ��
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Oracle patch check failed; original assets were not overwritten.
+
+  堆栈跟踪:
+  
+----- Inner Stack Trace -----
+   at NEngine.Integration.Tests.OraclePatch.OraclePatchFixture.RequireSuccess(ValueTuple`2 result) in D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Integration.Tests\OraclePatch\OraclePatchFixture.cs:line 113
+   at NEngine.Integration.Tests.OraclePatch.OraclePatchFixture..ctor() in D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Integration.Tests\OraclePatch\OraclePatchFixture.cs:line 33
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Constructor(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  失败 NEngine.Integration.Tests.OraclePatch.PatchedHyperbolicTests.Log1pReductionAndCompensationMatchIndependentRoundedReferences [1 ms]
+  错误消息:
+   Collection fixture type 'NEngine.Integration.Tests.OraclePatch.OraclePatchFixture' threw in its constructor
+---- Traceback (most recent call last):
+  File "D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\docs\requests\T105\oracle_patch.py", line 238, in <module>
+    main()
+  File "D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\docs\requests\T105\oracle_patch.py", line 197, in main
+    raise ValueError("Destination must be an isolated workspace oracle/.tools child")
+ValueError: Destination must be an isolated workspace oracle/.tools child
+Exception: D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tools\oracle-patch.ps1:46
+Line |
+  46 |  �� DE -ne 0) { throw "Oracle patch $Action failed; original assets were  ��
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Oracle patch check failed; original assets were not overwritten.
+
+  堆栈跟踪:
+  
+----- Inner Stack Trace -----
+   at NEngine.Integration.Tests.OraclePatch.OraclePatchFixture.RequireSuccess(ValueTuple`2 result) in D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Integration.Tests\OraclePatch\OraclePatchFixture.cs:line 113
+   at NEngine.Integration.Tests.OraclePatch.OraclePatchFixture..ctor() in D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Integration.Tests\OraclePatch\OraclePatchFixture.cs:line 33
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Constructor(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  失败 NEngine.Integration.Tests.OraclePatch.PatchedHyperbolicTests.Log1pZerosTinyValuesAndDomainEdgesMatchExactBits [1 ms]
+  错误消息:
+   Collection fixture type 'NEngine.Integration.Tests.OraclePatch.OraclePatchFixture' threw in its constructor
+---- Traceback (most recent call last):
+  File "D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\docs\requests\T105\oracle_patch.py", line 238, in <module>
+    main()
+  File "D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\docs\requests\T105\oracle_patch.py", line 197, in main
+    raise ValueError("Destination must be an isolated workspace oracle/.tools child")
+ValueError: Destination must be an isolated workspace oracle/.tools child
+Exception: D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tools\oracle-patch.ps1:46
+Line |
+  46 |  �� DE -ne 0) { throw "Oracle patch $Action failed; original assets were  ��
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Oracle patch check failed; original assets were not overwritten.
+
+  堆栈跟踪:
+  
+----- Inner Stack Trace -----
+   at NEngine.Integration.Tests.OraclePatch.OraclePatchFixture.RequireSuccess(ValueTuple`2 result) in D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Integration.Tests\OraclePatch\OraclePatchFixture.cs:line 113
+   at NEngine.Integration.Tests.OraclePatch.OraclePatchFixture..ctor() in D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Integration.Tests\OraclePatch\OraclePatchFixture.cs:line 33
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Constructor(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  失败 NEngine.Integration.Tests.OraclePatch.PatchedHyperbolicTests.Fixed4096AsinhInputsCoverEveryFiniteExponentWithinOneUlp [1 ms]
+  错误消息:
+   Collection fixture type 'NEngine.Integration.Tests.OraclePatch.OraclePatchFixture' threw in its constructor
+---- Traceback (most recent call last):
+  File "D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\docs\requests\T105\oracle_patch.py", line 238, in <module>
+    main()
+  File "D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\docs\requests\T105\oracle_patch.py", line 197, in main
+    raise ValueError("Destination must be an isolated workspace oracle/.tools child")
+ValueError: Destination must be an isolated workspace oracle/.tools child
+Exception: D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tools\oracle-patch.ps1:46
+Line |
+  46 |  �� DE -ne 0) { throw "Oracle patch $Action failed; original assets were  ��
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Oracle patch check failed; original assets were not overwritten.
+
+  堆栈跟踪:
+  
+----- Inner Stack Trace -----
+   at NEngine.Integration.Tests.OraclePatch.OraclePatchFixture.RequireSuccess(ValueTuple`2 result) in D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Integration.Tests\OraclePatch\OraclePatchFixture.cs:line 113
+   at NEngine.Integration.Tests.OraclePatch.OraclePatchFixture..ctor() in D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Integration.Tests\OraclePatch\OraclePatchFixture.cs:line 33
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Constructor(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:06.47]     NEngine.Integration.Tests.OraclePatch.PatchedHyperbolicTests.AsinhSubnormalsOrdinaryValuesAndFiniteExtremesStayWithinOneUlp [FAIL]
+[xUnit.net 00:00:06.47]     NEngine.Integration.Tests.OraclePatch.PatchedHyperbolicTests.AsinhPiecewiseBoundariesAndNeighborsStayWithinOneUlp [FAIL]
+[xUnit.net 00:00:06.47]     NEngine.Integration.Tests.OraclePatch.PatchedHyperbolicTests.NaNPayloadsAndSignsAreQuietedWithoutBeingLost [FAIL]
+[xUnit.net 00:00:06.47]     NEngine.Integration.Tests.OraclePatch.PatchedHyperbolicTests.AsinhZerosTinyValuesAndInfinitiesMatchExactBits [FAIL]
+[xUnit.net 00:00:06.48]     NEngine.Integration.Tests.OraclePatch.PatchedInverseTests.BuiltInverseBoundariesAndExtremeRatiosKeepOneUlpLimit [FAIL]
+[xUnit.net 00:00:06.48]     NEngine.Integration.Tests.OraclePatch.PatchedInverseTests.BuiltInverseUsesExactlyTheT109Fixed4096SamplesPerEntry [FAIL]
+[xUnit.net 00:00:06.48]     NEngine.Integration.Tests.OraclePatch.PatchedInverseTests.BuiltInverseSpecialValuesMatchOriginalCrtAndExplicitEndpointBits [FAIL]
+[xUnit.net 00:00:06.48]     NEngine.Integration.Tests.OraclePatch.OraclePatchTests.ActualOriginalAndPatchedTurretConsumerAndSamplingAreCompared [FAIL]
+[xUnit.net 00:00:06.48]     NEngine.Integration.Tests.OraclePatch.OraclePatchTests.ActualOriginalAndPatchedAttributeFaultClassAndPriorityMatch(expression: "{\"op\":\"divide\",\"args\":[{\"op\":\"unsupported"···, code: "RULE_UNSUPPORTED") [FAIL]
+  失败 NEngine.Integration.Tests.OraclePatch.PatchedHyperbolicTests.AsinhSubnormalsOrdinaryValuesAndFiniteExtremesStayWithinOneUlp [1 ms]
+  错误消息:
+   Collection fixture type 'NEngine.Integration.Tests.OraclePatch.OraclePatchFixture' threw in its constructor
+---- Traceback (most recent call last):
+  File "D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\docs\requests\T105\oracle_patch.py", line 238, in <module>
+    main()
+  File "D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\docs\requests\T105\oracle_patch.py", line 197, in main
+    raise ValueError("Destination must be an isolated workspace oracle/.tools child")
+ValueError: Destination must be an isolated workspace oracle/.tools child
+Exception: D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tools\oracle-patch.ps1:46
+Line |
+  46 |  �� DE -ne 0) { throw "Oracle patch $Action failed; original assets were  ��
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Oracle patch check failed; original assets were not overwritten.
+
+  堆栈跟踪:
+  
+----- Inner Stack Trace -----
+   at NEngine.Integration.Tests.OraclePatch.OraclePatchFixture.RequireSuccess(ValueTuple`2 result) in D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Integration.Tests\OraclePatch\OraclePatchFixture.cs:line 113
+   at NEngine.Integration.Tests.OraclePatch.OraclePatchFixture..ctor() in D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Integration.Tests\OraclePatch\OraclePatchFixture.cs:line 33
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Constructor(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  失败 NEngine.Integration.Tests.OraclePatch.PatchedHyperbolicTests.AsinhPiecewiseBoundariesAndNeighborsStayWithinOneUlp [1 ms]
+  错误消息:
+   Collection fixture type 'NEngine.Integration.Tests.OraclePatch.OraclePatchFixture' threw in its constructor
+---- Traceback (most recent call last):
+  File "D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\docs\requests\T105\oracle_patch.py", line 238, in <module>
+    main()
+  File "D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\docs\requests\T105\oracle_patch.py", line 197, in main
+    raise ValueError("Destination must be an isolated workspace oracle/.tools child")
+ValueError: Destination must be an isolated workspace oracle/.tools child
+Exception: D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tools\oracle-patch.ps1:46
+Line |
+  46 |  �� DE -ne 0) { throw "Oracle patch $Action failed; original assets were  ��
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Oracle patch check failed; original assets were not overwritten.
+
+  堆栈跟踪:
+  
+----- Inner Stack Trace -----
+   at NEngine.Integration.Tests.OraclePatch.OraclePatchFixture.RequireSuccess(ValueTuple`2 result) in D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Integration.Tests\OraclePatch\OraclePatchFixture.cs:line 113
+   at NEngine.Integration.Tests.OraclePatch.OraclePatchFixture..ctor() in D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Integration.Tests\OraclePatch\OraclePatchFixture.cs:line 33
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Constructor(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  失败 NEngine.Integration.Tests.OraclePatch.PatchedHyperbolicTests.NaNPayloadsAndSignsAreQuietedWithoutBeingLost [1 ms]
+  错误消息:
+   Collection fixture type 'NEngine.Integration.Tests.OraclePatch.OraclePatchFixture' threw in its constructor
+---- Traceback (most recent call last):
+  File "D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\docs\requests\T105\oracle_patch.py", line 238, in <module>
+    main()
+  File "D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\docs\requests\T105\oracle_patch.py", line 197, in main
+    raise ValueError("Destination must be an isolated workspace oracle/.tools child")
+ValueError: Destination must be an isolated workspace oracle/.tools child
+Exception: D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tools\oracle-patch.ps1:46
+Line |
+  46 |  �� DE -ne 0) { throw "Oracle patch $Action failed; original assets were  ��
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Oracle patch check failed; original assets were not overwritten.
+
+  堆栈跟踪:
+  
+----- Inner Stack Trace -----
+   at NEngine.Integration.Tests.OraclePatch.OraclePatchFixture.RequireSuccess(ValueTuple`2 result) in D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Integration.Tests\OraclePatch\OraclePatchFixture.cs:line 113
+   at NEngine.Integration.Tests.OraclePatch.OraclePatchFixture..ctor() in D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Integration.Tests\OraclePatch\OraclePatchFixture.cs:line 33
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Constructor(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  失败 NEngine.Integration.Tests.OraclePatch.PatchedHyperbolicTests.AsinhZerosTinyValuesAndInfinitiesMatchExactBits [1 ms]
+  错误消息:
+   Collection fixture type 'NEngine.Integration.Tests.OraclePatch.OraclePatchFixture' threw in its constructor
+---- Traceback (most recent call last):
+  File "D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\docs\requests\T105\oracle_patch.py", line 238, in <module>
+    main()
+  File "D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\docs\requests\T105\oracle_patch.py", line 197, in main
+    raise ValueError("Destination must be an isolated workspace oracle/.tools child")
+ValueError: Destination must be an isolated workspace oracle/.tools child
+Exception: D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tools\oracle-patch.ps1:46
+Line |
+  46 |  �� DE -ne 0) { throw "Oracle patch $Action failed; original assets were  ��
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Oracle patch check failed; original assets were not overwritten.
+
+  堆栈跟踪:
+  
+----- Inner Stack Trace -----
+   at NEngine.Integration.Tests.OraclePatch.OraclePatchFixture.RequireSuccess(ValueTuple`2 result) in D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Integration.Tests\OraclePatch\OraclePatchFixture.cs:line 113
+   at NEngine.Integration.Tests.OraclePatch.OraclePatchFixture..ctor() in D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Integration.Tests\OraclePatch\OraclePatchFixture.cs:line 33
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Constructor(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  失败 NEngine.Integration.Tests.OraclePatch.PatchedInverseTests.BuiltInverseBoundariesAndExtremeRatiosKeepOneUlpLimit [1 ms]
+  错误消息:
+   Collection fixture type 'NEngine.Integration.Tests.OraclePatch.OraclePatchFixture' threw in its constructor
+---- Traceback (most recent call last):
+  File "D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\docs\requests\T105\oracle_patch.py", line 238, in <module>
+    main()
+  File "D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\docs\requests\T105\oracle_patch.py", line 197, in main
+    raise ValueError("Destination must be an isolated workspace oracle/.tools child")
+ValueError: Destination must be an isolated workspace oracle/.tools child
+Exception: D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tools\oracle-patch.ps1:46
+Line |
+  46 |  �� DE -ne 0) { throw "Oracle patch $Action failed; original assets were  ��
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Oracle patch check failed; original assets were not overwritten.
+
+  堆栈跟踪:
+  
+----- Inner Stack Trace -----
+   at NEngine.Integration.Tests.OraclePatch.OraclePatchFixture.RequireSuccess(ValueTuple`2 result) in D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Integration.Tests\OraclePatch\OraclePatchFixture.cs:line 113
+   at NEngine.Integration.Tests.OraclePatch.OraclePatchFixture..ctor() in D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Integration.Tests\OraclePatch\OraclePatchFixture.cs:line 33
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Constructor(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  失败 NEngine.Integration.Tests.OraclePatch.PatchedInverseTests.BuiltInverseUsesExactlyTheT109Fixed4096SamplesPerEntry [1 ms]
+  错误消息:
+   Collection fixture type 'NEngine.Integration.Tests.OraclePatch.OraclePatchFixture' threw in its constructor
+---- Traceback (most recent call last):
+  File "D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\docs\requests\T105\oracle_patch.py", line 238, in <module>
+    main()
+  File "D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\docs\requests\T105\oracle_patch.py", line 197, in main
+    raise ValueError("Destination must be an isolated workspace oracle/.tools child")
+ValueError: Destination must be an isolated workspace oracle/.tools child
+Exception: D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tools\oracle-patch.ps1:46
+Line |
+  46 |  �� DE -ne 0) { throw "Oracle patch $Action failed; original assets were  ��
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Oracle patch check failed; original assets were not overwritten.
+
+  堆栈跟踪:
+  
+----- Inner Stack Trace -----
+   at NEngine.Integration.Tests.OraclePatch.OraclePatchFixture.RequireSuccess(ValueTuple`2 result) in D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Integration.Tests\OraclePatch\OraclePatchFixture.cs:line 113
+   at NEngine.Integration.Tests.OraclePatch.OraclePatchFixture..ctor() in D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Integration.Tests\OraclePatch\OraclePatchFixture.cs:line 33
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Constructor(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  失败 NEngine.Integration.Tests.OraclePatch.PatchedInverseTests.BuiltInverseSpecialValuesMatchOriginalCrtAndExplicitEndpointBits [1 ms]
+  错误消息:
+   Collection fixture type 'NEngine.Integration.Tests.OraclePatch.OraclePatchFixture' threw in its constructor
+---- Traceback (most recent call last):
+  File "D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\docs\requests\T105\oracle_patch.py", line 238, in <module>
+    main()
+  File "D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\docs\requests\T105\oracle_patch.py", line 197, in main
+    raise ValueError("Destination must be an isolated workspace oracle/.tools child")
+ValueError: Destination must be an isolated workspace oracle/.tools child
+Exception: D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tools\oracle-patch.ps1:46
+Line |
+  46 |  �� DE -ne 0) { throw "Oracle patch $Action failed; original assets were  ��
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Oracle patch check failed; original assets were not overwritten.
+
+  堆栈跟踪:
+  
+----- Inner Stack Trace -----
+   at NEngine.Integration.Tests.OraclePatch.OraclePatchFixture.RequireSuccess(ValueTuple`2 result) in D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Integration.Tests\OraclePatch\OraclePatchFixture.cs:line 113
+   at NEngine.Integration.Tests.OraclePatch.OraclePatchFixture..ctor() in D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Integration.Tests\OraclePatch\OraclePatchFixture.cs:line 33
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Constructor(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  失败 NEngine.Integration.Tests.OraclePatch.OraclePatchTests.ActualOriginalAndPatchedTurretConsumerAndSamplingAreCompared [1 ms]
+  错误消息:
+   Collection fixture type 'NEngine.Integration.Tests.OraclePatch.OraclePatchFixture' threw in its constructor
+---- Traceback (most recent call last):
+  File "D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\docs\requests\T105\oracle_patch.py", line 238, in <module>
+    main()
+  File "D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\docs\requests\T105\oracle_patch.py", line 197, in main
+    raise ValueError("Destination must be an isolated workspace oracle/.tools child")
+ValueError: Destination must be an isolated workspace oracle/.tools child
+Exception: D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tools\oracle-patch.ps1:46
+Line |
+  46 |  �� DE -ne 0) { throw "Oracle patch $Action failed; original assets were  ��
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Oracle patch check failed; original assets were not overwritten.
+
+  堆栈跟踪:
+  
+----- Inner Stack Trace -----
+   at NEngine.Integration.Tests.OraclePatch.OraclePatchFixture.RequireSuccess(ValueTuple`2 result) in D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Integration.Tests\OraclePatch\OraclePatchFixture.cs:line 113
+   at NEngine.Integration.Tests.OraclePatch.OraclePatchFixture..ctor() in D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Integration.Tests\OraclePatch\OraclePatchFixture.cs:line 33
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Constructor(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  失败 NEngine.Integration.Tests.OraclePatch.OraclePatchTests.ActualOriginalAndPatchedAttributeFaultClassAndPriorityMatch(expression: "{\"op\":\"divide\",\"args\":[{\"op\":\"unsupported"···, code: "RULE_UNSUPPORTED") [1 ms]
+  错误消息:
+   Collection fixture type 'NEngine.Integration.Tests.OraclePatch.OraclePatchFixture' threw in its constructor
+---- Traceback (most recent call last):
+  File "D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\docs\requests\T105\oracle_patch.py", line 238, in <module>
+    main()
+  File "D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\docs\requests\T105\oracle_patch.py", line 197, in main
+    raise ValueError("Destination must be an isolated workspace oracle/.tools child")
+ValueError: Destination must be an isolated workspace oracle/.tools child
+Exception: D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tools\oracle-patch.ps1:46
+Line |
+  46 |  �� DE -ne 0) { throw "Oracle patch $Action failed; original assets were  ��
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Oracle patch check failed; original assets were not overwritten.
+
+  堆栈跟踪:
+  
+----- Inner Stack Trace -----
+   at NEngine.Integration.Tests.OraclePatch.OraclePatchFixture.RequireSuccess(ValueTuple`2 result) in D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Integration.Tests\OraclePatch\OraclePatchFixture.cs:line 113
+   at NEngine.Integration.Tests.OraclePatch.OraclePatchFixture..ctor() in D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Integration.Tests\OraclePatch\OraclePatchFixture.cs:line 33
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Constructor(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:06.48]     NEngine.Integration.Tests.OraclePatch.OraclePatchTests.ActualOriginalAndPatchedAttributeFaultClassAndPriorityMatch(expression: "{\"op\":\"divide\",\"args\":[{\"value\":1,\"unit\""···, code: "DIVIDE_BY_ZERO") [FAIL]
+[xUnit.net 00:00:06.48]     NEngine.Integration.Tests.OraclePatch.OraclePatchTests.ActualOriginalAndPatchedAttributeFaultClassAndPriorityMatch(expression: "{\"op\":\"multiply\",\"args\":[{\"value\":1e308},{"···, code: "NON_FINITE") [FAIL]
+[xUnit.net 00:00:06.48]     NEngine.Integration.Tests.OraclePatch.OraclePatchTests.ActualOriginalAndPatchedAttributeFaultClassAndPriorityMatch(expression: "{\"op\":\"divide\",\"args\":[{\"value\":1},{\"valu"···, code: "DIVIDE_BY_ZERO") [FAIL]
+[xUnit.net 00:00:06.48]     NEngine.Integration.Tests.OraclePatch.OraclePatchTests.RequireOutputsRejectsMissingAssemblyEvenWithRewrittenOutputManifest [FAIL]
+[xUnit.net 00:00:06.48]     NEngine.Integration.Tests.OraclePatch.OraclePatchTests.AsinhIsMechanicallyReplacedWithZeroBlockingAndCompleteMathCandidateIdentity [FAIL]
+[xUnit.net 00:00:06.48]     NEngine.Integration.Tests.OraclePatch.OraclePatchTests.OriginalDestinationIsRejectedBeforeAnyWrites [FAIL]
+[xUnit.net 00:00:06.49]     NEngine.Integration.Tests.OraclePatch.OraclePatchTests.WrongRawSourceCannotProduceAPatch(kind: "identity", error: "Wrong raw oracle identity") [FAIL]
+[xUnit.net 00:00:06.49]     NEngine.Integration.Tests.OraclePatch.OraclePatchTests.WrongRawSourceCannotProduceAPatch(kind: "archive", error: "Wrong frozen archive SHA256") [FAIL]
+[xUnit.net 00:00:06.49]     NEngine.Integration.Tests.OraclePatch.OraclePatchTests.WrongRawSourceCannotProduceAPatch(kind: "source", error: "Raw sources differ from pinned frozen archive") [FAIL]
+  失败 NEngine.Integration.Tests.OraclePatch.OraclePatchTests.ActualOriginalAndPatchedAttributeFaultClassAndPriorityMatch(expression: "{\"op\":\"divide\",\"args\":[{\"value\":1,\"unit\""···, code: "DIVIDE_BY_ZERO") [1 ms]
+  错误消息:
+   Collection fixture type 'NEngine.Integration.Tests.OraclePatch.OraclePatchFixture' threw in its constructor
+---- Traceback (most recent call last):
+  File "D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\docs\requests\T105\oracle_patch.py", line 238, in <module>
+    main()
+  File "D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\docs\requests\T105\oracle_patch.py", line 197, in main
+    raise ValueError("Destination must be an isolated workspace oracle/.tools child")
+ValueError: Destination must be an isolated workspace oracle/.tools child
+Exception: D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tools\oracle-patch.ps1:46
+Line |
+  46 |  �� DE -ne 0) { throw "Oracle patch $Action failed; original assets were  ��
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Oracle patch check failed; original assets were not overwritten.
+
+  堆栈跟踪:
+  
+----- Inner Stack Trace -----
+   at NEngine.Integration.Tests.OraclePatch.OraclePatchFixture.RequireSuccess(ValueTuple`2 result) in D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Integration.Tests\OraclePatch\OraclePatchFixture.cs:line 113
+   at NEngine.Integration.Tests.OraclePatch.OraclePatchFixture..ctor() in D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Integration.Tests\OraclePatch\OraclePatchFixture.cs:line 33
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Constructor(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  失败 NEngine.Integration.Tests.OraclePatch.OraclePatchTests.ActualOriginalAndPatchedAttributeFaultClassAndPriorityMatch(expression: "{\"op\":\"multiply\",\"args\":[{\"value\":1e308},{"···, code: "NON_FINITE") [1 ms]
+  错误消息:
+   Collection fixture type 'NEngine.Integration.Tests.OraclePatch.OraclePatchFixture' threw in its constructor
+---- Traceback (most recent call last):
+  File "D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\docs\requests\T105\oracle_patch.py", line 238, in <module>
+    main()
+  File "D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\docs\requests\T105\oracle_patch.py", line 197, in main
+    raise ValueError("Destination must be an isolated workspace oracle/.tools child")
+ValueError: Destination must be an isolated workspace oracle/.tools child
+Exception: D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tools\oracle-patch.ps1:46
+Line |
+  46 |  �� DE -ne 0) { throw "Oracle patch $Action failed; original assets were  ��
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Oracle patch check failed; original assets were not overwritten.
+
+  堆栈跟踪:
+  
+----- Inner Stack Trace -----
+   at NEngine.Integration.Tests.OraclePatch.OraclePatchFixture.RequireSuccess(ValueTuple`2 result) in D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Integration.Tests\OraclePatch\OraclePatchFixture.cs:line 113
+   at NEngine.Integration.Tests.OraclePatch.OraclePatchFixture..ctor() in D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Integration.Tests\OraclePatch\OraclePatchFixture.cs:line 33
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Constructor(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  失败 NEngine.Integration.Tests.OraclePatch.OraclePatchTests.ActualOriginalAndPatchedAttributeFaultClassAndPriorityMatch(expression: "{\"op\":\"divide\",\"args\":[{\"value\":1},{\"valu"···, code: "DIVIDE_BY_ZERO") [1 ms]
+  错误消息:
+   Collection fixture type 'NEngine.Integration.Tests.OraclePatch.OraclePatchFixture' threw in its constructor
+---- Traceback (most recent call last):
+  File "D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\docs\requests\T105\oracle_patch.py", line 238, in <module>
+    main()
+  File "D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\docs\requests\T105\oracle_patch.py", line 197, in main
+    raise ValueError("Destination must be an isolated workspace oracle/.tools child")
+ValueError: Destination must be an isolated workspace oracle/.tools child
+Exception: D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tools\oracle-patch.ps1:46
+Line |
+  46 |  �� DE -ne 0) { throw "Oracle patch $Action failed; original assets were  ��
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Oracle patch check failed; original assets were not overwritten.
+
+  堆栈跟踪:
+  
+----- Inner Stack Trace -----
+   at NEngine.Integration.Tests.OraclePatch.OraclePatchFixture.RequireSuccess(ValueTuple`2 result) in D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Integration.Tests\OraclePatch\OraclePatchFixture.cs:line 113
+   at NEngine.Integration.Tests.OraclePatch.OraclePatchFixture..ctor() in D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Integration.Tests\OraclePatch\OraclePatchFixture.cs:line 33
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Constructor(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  失败 NEngine.Integration.Tests.OraclePatch.OraclePatchTests.RequireOutputsRejectsMissingAssemblyEvenWithRewrittenOutputManifest [1 ms]
+  错误消息:
+   Collection fixture type 'NEngine.Integration.Tests.OraclePatch.OraclePatchFixture' threw in its constructor
+---- Traceback (most recent call last):
+  File "D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\docs\requests\T105\oracle_patch.py", line 238, in <module>
+    main()
+  File "D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\docs\requests\T105\oracle_patch.py", line 197, in main
+    raise ValueError("Destination must be an isolated workspace oracle/.tools child")
+ValueError: Destination must be an isolated workspace oracle/.tools child
+Exception: D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tools\oracle-patch.ps1:46
+Line |
+  46 |  �� DE -ne 0) { throw "Oracle patch $Action failed; original assets were  ��
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Oracle patch check failed; original assets were not overwritten.
+
+  堆栈跟踪:
+  
+----- Inner Stack Trace -----
+   at NEngine.Integration.Tests.OraclePatch.OraclePatchFixture.RequireSuccess(ValueTuple`2 result) in D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Integration.Tests\OraclePatch\OraclePatchFixture.cs:line 113
+   at NEngine.Integration.Tests.OraclePatch.OraclePatchFixture..ctor() in D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Integration.Tests\OraclePatch\OraclePatchFixture.cs:line 33
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Constructor(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  失败 NEngine.Integration.Tests.OraclePatch.OraclePatchTests.AsinhIsMechanicallyReplacedWithZeroBlockingAndCompleteMathCandidateIdentity [1 ms]
+  错误消息:
+   Collection fixture type 'NEngine.Integration.Tests.OraclePatch.OraclePatchFixture' threw in its constructor
+---- Traceback (most recent call last):
+  File "D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\docs\requests\T105\oracle_patch.py", line 238, in <module>
+    main()
+  File "D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\docs\requests\T105\oracle_patch.py", line 197, in main
+    raise ValueError("Destination must be an isolated workspace oracle/.tools child")
+ValueError: Destination must be an isolated workspace oracle/.tools child
+Exception: D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tools\oracle-patch.ps1:46
+Line |
+  46 |  �� DE -ne 0) { throw "Oracle patch $Action failed; original assets were  ��
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Oracle patch check failed; original assets were not overwritten.
+
+  堆栈跟踪:
+  
+----- Inner Stack Trace -----
+   at NEngine.Integration.Tests.OraclePatch.OraclePatchFixture.RequireSuccess(ValueTuple`2 result) in D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Integration.Tests\OraclePatch\OraclePatchFixture.cs:line 113
+   at NEngine.Integration.Tests.OraclePatch.OraclePatchFixture..ctor() in D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Integration.Tests\OraclePatch\OraclePatchFixture.cs:line 33
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Constructor(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  失败 NEngine.Integration.Tests.OraclePatch.OraclePatchTests.OriginalDestinationIsRejectedBeforeAnyWrites [1 ms]
+  错误消息:
+   Collection fixture type 'NEngine.Integration.Tests.OraclePatch.OraclePatchFixture' threw in its constructor
+---- Traceback (most recent call last):
+  File "D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\docs\requests\T105\oracle_patch.py", line 238, in <module>
+    main()
+  File "D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\docs\requests\T105\oracle_patch.py", line 197, in main
+    raise ValueError("Destination must be an isolated workspace oracle/.tools child")
+ValueError: Destination must be an isolated workspace oracle/.tools child
+Exception: D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tools\oracle-patch.ps1:46
+Line |
+  46 |  �� DE -ne 0) { throw "Oracle patch $Action failed; original assets were  ��
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Oracle patch check failed; original assets were not overwritten.
+
+  堆栈跟踪:
+  
+----- Inner Stack Trace -----
+   at NEngine.Integration.Tests.OraclePatch.OraclePatchFixture.RequireSuccess(ValueTuple`2 result) in D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Integration.Tests\OraclePatch\OraclePatchFixture.cs:line 113
+   at NEngine.Integration.Tests.OraclePatch.OraclePatchFixture..ctor() in D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Integration.Tests\OraclePatch\OraclePatchFixture.cs:line 33
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Constructor(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  失败 NEngine.Integration.Tests.OraclePatch.OraclePatchTests.WrongRawSourceCannotProduceAPatch(kind: "identity", error: "Wrong raw oracle identity") [1 ms]
+  错误消息:
+   Collection fixture type 'NEngine.Integration.Tests.OraclePatch.OraclePatchFixture' threw in its constructor
+---- Traceback (most recent call last):
+  File "D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\docs\requests\T105\oracle_patch.py", line 238, in <module>
+    main()
+  File "D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\docs\requests\T105\oracle_patch.py", line 197, in main
+    raise ValueError("Destination must be an isolated workspace oracle/.tools child")
+ValueError: Destination must be an isolated workspace oracle/.tools child
+Exception: D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tools\oracle-patch.ps1:46
+Line |
+  46 |  �� DE -ne 0) { throw "Oracle patch $Action failed; original assets were  ��
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Oracle patch check failed; original assets were not overwritten.
+
+  堆栈跟踪:
+  
+----- Inner Stack Trace -----
+   at NEngine.Integration.Tests.OraclePatch.OraclePatchFixture.RequireSuccess(ValueTuple`2 result) in D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Integration.Tests\OraclePatch\OraclePatchFixture.cs:line 113
+   at NEngine.Integration.Tests.OraclePatch.OraclePatchFixture..ctor() in D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Integration.Tests\OraclePatch\OraclePatchFixture.cs:line 33
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Constructor(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  失败 NEngine.Integration.Tests.OraclePatch.OraclePatchTests.WrongRawSourceCannotProduceAPatch(kind: "archive", error: "Wrong frozen archive SHA256") [1 ms]
+  错误消息:
+   Collection fixture type 'NEngine.Integration.Tests.OraclePatch.OraclePatchFixture' threw in its constructor
+---- Traceback (most recent call last):
+  File "D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\docs\requests\T105\oracle_patch.py", line 238, in <module>
+    main()
+  File "D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\docs\requests\T105\oracle_patch.py", line 197, in main
+    raise ValueError("Destination must be an isolated workspace oracle/.tools child")
+ValueError: Destination must be an isolated workspace oracle/.tools child
+Exception: D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tools\oracle-patch.ps1:46
+Line |
+  46 |  �� DE -ne 0) { throw "Oracle patch $Action failed; original assets were  ��
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Oracle patch check failed; original assets were not overwritten.
+
+  堆栈跟踪:
+  
+----- Inner Stack Trace -----
+   at NEngine.Integration.Tests.OraclePatch.OraclePatchFixture.RequireSuccess(ValueTuple`2 result) in D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Integration.Tests\OraclePatch\OraclePatchFixture.cs:line 113
+   at NEngine.Integration.Tests.OraclePatch.OraclePatchFixture..ctor() in D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Integration.Tests\OraclePatch\OraclePatchFixture.cs:line 33
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Constructor(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  失败 NEngine.Integration.Tests.OraclePatch.OraclePatchTests.WrongRawSourceCannotProduceAPatch(kind: "source", error: "Raw sources differ from pinned frozen archive") [1 ms]
+  错误消息:
+   Collection fixture type 'NEngine.Integration.Tests.OraclePatch.OraclePatchFixture' threw in its constructor
+---- Traceback (most recent call last):
+  File "D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\docs\requests\T105\oracle_patch.py", line 238, in <module>
+    main()
+  File "D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\docs\requests\T105\oracle_patch.py", line 197, in main
+    raise ValueError("Destination must be an isolated workspace oracle/.tools child")
+ValueError: Destination must be an isolated workspace oracle/.tools child
+Exception: D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tools\oracle-patch.ps1:46
+Line |
+  46 |  �� DE -ne 0) { throw "Oracle patch $Action failed; original assets were  ��
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Oracle patch check failed; original assets were not overwritten.
+
+  堆栈跟踪:
+  
+----- Inner Stack Trace -----
+   at NEngine.Integration.Tests.OraclePatch.OraclePatchFixture.RequireSuccess(ValueTuple`2 result) in D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Integration.Tests\OraclePatch\OraclePatchFixture.cs:line 113
+   at NEngine.Integration.Tests.OraclePatch.OraclePatchFixture..ctor() in D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Integration.Tests\OraclePatch\OraclePatchFixture.cs:line 33
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Constructor(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:06.49]     NEngine.Integration.Tests.OraclePatch.OraclePatchTests.ExistingPollutedOrMixedPatchIsRejectedAndNeverRepairedSilently(kind: "nested-output", error: "Patched output set/hash changed") [FAIL]
+[xUnit.net 00:00:06.49]     NEngine.Integration.Tests.OraclePatch.OraclePatchTests.ExistingPollutedOrMixedPatchIsRejectedAndNeverRepairedSilently(kind: "output", error: "Patched output set/hash changed") [FAIL]
+[xUnit.net 00:00:06.49]     NEngine.Integration.Tests.OraclePatch.OraclePatchTests.ExistingPollutedOrMixedPatchIsRejectedAndNeverRepairedSilently(kind: "extra", error: "Patched identity/source set/hash changed") [FAIL]
+[xUnit.net 00:00:06.49]     NEngine.Integration.Tests.OraclePatch.OraclePatchTests.ExistingPollutedOrMixedPatchIsRejectedAndNeverRepairedSilently(kind: "mixed", error: "Patched identity/source set/hash changed") [FAIL]
+[xUnit.net 00:00:06.49]     NEngine.Integration.Tests.OraclePatch.OraclePatchTests.ExistingPollutedOrMixedPatchIsRejectedAndNeverRepairedSilently(kind: "modified", error: "Patched identity/source set/hash changed") [FAIL]
+[xUnit.net 00:00:06.49]     NEngine.Integration.Tests.OraclePatch.OraclePatchTests.RepeatedPatchAndBuildCheckTheWholeSetAndKeepIdenticalManifest [FAIL]
+[xUnit.net 00:00:06.49]     NEngine.Integration.Tests.OraclePatch.OraclePatchTests.IndependentIdentitiesPreserveApprovedBytesLicensesAndInternalMath [FAIL]
+  失败 NEngine.Integration.Tests.OraclePatch.OraclePatchTests.ExistingPollutedOrMixedPatchIsRejectedAndNeverRepairedSilently(kind: "nested-output", error: "Patched output set/hash changed") [1 ms]
+  错误消息:
+   Collection fixture type 'NEngine.Integration.Tests.OraclePatch.OraclePatchFixture' threw in its constructor
+---- Traceback (most recent call last):
+  File "D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\docs\requests\T105\oracle_patch.py", line 238, in <module>
+    main()
+  File "D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\docs\requests\T105\oracle_patch.py", line 197, in main
+    raise ValueError("Destination must be an isolated workspace oracle/.tools child")
+ValueError: Destination must be an isolated workspace oracle/.tools child
+Exception: D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tools\oracle-patch.ps1:46
+Line |
+  46 |  �� DE -ne 0) { throw "Oracle patch $Action failed; original assets were  ��
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Oracle patch check failed; original assets were not overwritten.
+
+  堆栈跟踪:
+  
+----- Inner Stack Trace -----
+   at NEngine.Integration.Tests.OraclePatch.OraclePatchFixture.RequireSuccess(ValueTuple`2 result) in D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Integration.Tests\OraclePatch\OraclePatchFixture.cs:line 113
+   at NEngine.Integration.Tests.OraclePatch.OraclePatchFixture..ctor() in D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Integration.Tests\OraclePatch\OraclePatchFixture.cs:line 33
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Constructor(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  失败 NEngine.Integration.Tests.OraclePatch.OraclePatchTests.ExistingPollutedOrMixedPatchIsRejectedAndNeverRepairedSilently(kind: "output", error: "Patched output set/hash changed") [1 ms]
+  错误消息:
+   Collection fixture type 'NEngine.Integration.Tests.OraclePatch.OraclePatchFixture' threw in its constructor
+---- Traceback (most recent call last):
+  File "D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\docs\requests\T105\oracle_patch.py", line 238, in <module>
+    main()
+  File "D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\docs\requests\T105\oracle_patch.py", line 197, in main
+    raise ValueError("Destination must be an isolated workspace oracle/.tools child")
+ValueError: Destination must be an isolated workspace oracle/.tools child
+Exception: D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tools\oracle-patch.ps1:46
+Line |
+  46 |  �� DE -ne 0) { throw "Oracle patch $Action failed; original assets were  ��
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Oracle patch check failed; original assets were not overwritten.
+
+  堆栈跟踪:
+  
+----- Inner Stack Trace -----
+   at NEngine.Integration.Tests.OraclePatch.OraclePatchFixture.RequireSuccess(ValueTuple`2 result) in D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Integration.Tests\OraclePatch\OraclePatchFixture.cs:line 113
+   at NEngine.Integration.Tests.OraclePatch.OraclePatchFixture..ctor() in D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Integration.Tests\OraclePatch\OraclePatchFixture.cs:line 33
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Constructor(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  失败 NEngine.Integration.Tests.OraclePatch.OraclePatchTests.ExistingPollutedOrMixedPatchIsRejectedAndNeverRepairedSilently(kind: "extra", error: "Patched identity/source set/hash changed") [1 ms]
+  错误消息:
+   Collection fixture type 'NEngine.Integration.Tests.OraclePatch.OraclePatchFixture' threw in its constructor
+---- Traceback (most recent call last):
+  File "D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\docs\requests\T105\oracle_patch.py", line 238, in <module>
+    main()
+  File "D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\docs\requests\T105\oracle_patch.py", line 197, in main
+    raise ValueError("Destination must be an isolated workspace oracle/.tools child")
+ValueError: Destination must be an isolated workspace oracle/.tools child
+Exception: D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tools\oracle-patch.ps1:46
+Line |
+  46 |  �� DE -ne 0) { throw "Oracle patch $Action failed; original assets were  ��
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Oracle patch check failed; original assets were not overwritten.
+
+  堆栈跟踪:
+  
+----- Inner Stack Trace -----
+   at NEngine.Integration.Tests.OraclePatch.OraclePatchFixture.RequireSuccess(ValueTuple`2 result) in D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Integration.Tests\OraclePatch\OraclePatchFixture.cs:line 113
+   at NEngine.Integration.Tests.OraclePatch.OraclePatchFixture..ctor() in D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Integration.Tests\OraclePatch\OraclePatchFixture.cs:line 33
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Constructor(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  失败 NEngine.Integration.Tests.OraclePatch.OraclePatchTests.ExistingPollutedOrMixedPatchIsRejectedAndNeverRepairedSilently(kind: "mixed", error: "Patched identity/source set/hash changed") [1 ms]
+  错误消息:
+   Collection fixture type 'NEngine.Integration.Tests.OraclePatch.OraclePatchFixture' threw in its constructor
+---- Traceback (most recent call last):
+  File "D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\docs\requests\T105\oracle_patch.py", line 238, in <module>
+    main()
+  File "D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\docs\requests\T105\oracle_patch.py", line 197, in main
+    raise ValueError("Destination must be an isolated workspace oracle/.tools child")
+ValueError: Destination must be an isolated workspace oracle/.tools child
+Exception: D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tools\oracle-patch.ps1:46
+Line |
+  46 |  �� DE -ne 0) { throw "Oracle patch $Action failed; original assets were  ��
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Oracle patch check failed; original assets were not overwritten.
+
+  堆栈跟踪:
+  
+----- Inner Stack Trace -----
+   at NEngine.Integration.Tests.OraclePatch.OraclePatchFixture.RequireSuccess(ValueTuple`2 result) in D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Integration.Tests\OraclePatch\OraclePatchFixture.cs:line 113
+   at NEngine.Integration.Tests.OraclePatch.OraclePatchFixture..ctor() in D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Integration.Tests\OraclePatch\OraclePatchFixture.cs:line 33
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Constructor(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  失败 NEngine.Integration.Tests.OraclePatch.OraclePatchTests.ExistingPollutedOrMixedPatchIsRejectedAndNeverRepairedSilently(kind: "modified", error: "Patched identity/source set/hash changed") [1 ms]
+  错误消息:
+   Collection fixture type 'NEngine.Integration.Tests.OraclePatch.OraclePatchFixture' threw in its constructor
+---- Traceback (most recent call last):
+  File "D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\docs\requests\T105\oracle_patch.py", line 238, in <module>
+    main()
+  File "D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\docs\requests\T105\oracle_patch.py", line 197, in main
+    raise ValueError("Destination must be an isolated workspace oracle/.tools child")
+ValueError: Destination must be an isolated workspace oracle/.tools child
+Exception: D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tools\oracle-patch.ps1:46
+Line |
+  46 |  �� DE -ne 0) { throw "Oracle patch $Action failed; original assets were  ��
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Oracle patch check failed; original assets were not overwritten.
+
+  堆栈跟踪:
+  
+----- Inner Stack Trace -----
+   at NEngine.Integration.Tests.OraclePatch.OraclePatchFixture.RequireSuccess(ValueTuple`2 result) in D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Integration.Tests\OraclePatch\OraclePatchFixture.cs:line 113
+   at NEngine.Integration.Tests.OraclePatch.OraclePatchFixture..ctor() in D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Integration.Tests\OraclePatch\OraclePatchFixture.cs:line 33
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Constructor(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  失败 NEngine.Integration.Tests.OraclePatch.OraclePatchTests.RepeatedPatchAndBuildCheckTheWholeSetAndKeepIdenticalManifest [1 ms]
+  错误消息:
+   Collection fixture type 'NEngine.Integration.Tests.OraclePatch.OraclePatchFixture' threw in its constructor
+---- Traceback (most recent call last):
+  File "D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\docs\requests\T105\oracle_patch.py", line 238, in <module>
+    main()
+  File "D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\docs\requests\T105\oracle_patch.py", line 197, in main
+    raise ValueError("Destination must be an isolated workspace oracle/.tools child")
+ValueError: Destination must be an isolated workspace oracle/.tools child
+Exception: D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tools\oracle-patch.ps1:46
+Line |
+  46 |  �� DE -ne 0) { throw "Oracle patch $Action failed; original assets were  ��
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Oracle patch check failed; original assets were not overwritten.
+
+  堆栈跟踪:
+  
+----- Inner Stack Trace -----
+   at NEngine.Integration.Tests.OraclePatch.OraclePatchFixture.RequireSuccess(ValueTuple`2 result) in D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Integration.Tests\OraclePatch\OraclePatchFixture.cs:line 113
+   at NEngine.Integration.Tests.OraclePatch.OraclePatchFixture..ctor() in D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Integration.Tests\OraclePatch\OraclePatchFixture.cs:line 33
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Constructor(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  失败 NEngine.Integration.Tests.OraclePatch.OraclePatchTests.IndependentIdentitiesPreserveApprovedBytesLicensesAndInternalMath [1 ms]
+  错误消息:
+   Collection fixture type 'NEngine.Integration.Tests.OraclePatch.OraclePatchFixture' threw in its constructor
+---- Traceback (most recent call last):
+  File "D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\docs\requests\T105\oracle_patch.py", line 238, in <module>
+    main()
+  File "D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\docs\requests\T105\oracle_patch.py", line 197, in main
+    raise ValueError("Destination must be an isolated workspace oracle/.tools child")
+ValueError: Destination must be an isolated workspace oracle/.tools child
+Exception: D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tools\oracle-patch.ps1:46
+Line |
+  46 |  �� DE -ne 0) { throw "Oracle patch $Action failed; original assets were  ��
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Oracle patch check failed; original assets were not overwritten.
+
+  堆栈跟踪:
+  
+----- Inner Stack Trace -----
+   at NEngine.Integration.Tests.OraclePatch.OraclePatchFixture.RequireSuccess(ValueTuple`2 result) in D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Integration.Tests\OraclePatch\OraclePatchFixture.cs:line 113
+   at NEngine.Integration.Tests.OraclePatch.OraclePatchFixture..ctor() in D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Integration.Tests\OraclePatch\OraclePatchFixture.cs:line 33
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Constructor(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+结果文件: D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\evidence\dotnet-74e4c59826f1\23779_TDGOTT_2026-10-03_13_32_20_net10.0.trx
+
+失败!  - 失败:    34，通过:   251，已跳过:     0，总计:   285，持续时间: 5 s - NEngine.Integration.Tests.dll (net10.0)
+  NEngine.Kernel.Tests -> D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Kernel.Tests\bin\Release\net10.0\NEngine.Kernel.Tests.dll
+D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\tests\NEngine.Kernel.Tests\bin\Release\net10.0\NEngine.Kernel.Tests.dll (.NETCoreApp,Version=v10.0)的测试运行
+总共 1 个测试文件与指定模式相匹配。
+结果文件: D:\AI\Workspaces\NewFitlab\.worktrees\codex-combat\evidence\dotnet-74e4c59826f1\23779_TDGOTT_2026-10-03_13_32_28_net10.0.trx
+
+已通过! - 失败:     0，通过:    83，已跳过:     0，总计:    83，持续时间: 433 ms - NEngine.Kernel.Tests.dll (net10.0)

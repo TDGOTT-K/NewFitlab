@@ -16,6 +16,7 @@ namespace NEngine.Integration.Tests.Combat;
 /// The expected side is the committed record (captured from the patched oracle); this test never
 /// regenerates it, so it cannot pass by sharing the implementation under test.
 /// </summary>
+[Collection("Combat")]
 public sealed class CombatDifferentialTests
 {
     [Theory]

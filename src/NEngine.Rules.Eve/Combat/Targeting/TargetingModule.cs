@@ -16,8 +16,9 @@ public readonly record struct LockRow(int T0, int T1, int T2, int T3)
 
     public bool Contains(int target) => T0 == target || T1 == target || T2 == target || T3 == target;
 
-    public static LockRow From(int[] targets) => new(At(targets, 0), At(targets, 1), At(targets, 2), At(targets, 3));
-    private static int At(int[] targets, int i) => i < targets.Length ? targets[i] : -1;
+    public static LockRow From(ReadOnlySpan<int> targets) =>
+        new(At(targets, 0), At(targets, 1), At(targets, 2), At(targets, 3));
+    private static int At(ReadOnlySpan<int> targets, int i) => i < targets.Length ? targets[i] : -1;
 }
 
 internal sealed class LockCodec : IRowCodec<LockRow>

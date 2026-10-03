@@ -414,6 +414,8 @@ type NEngine.Kernel.Runtime.EventSeed : System.ValueType [System.IEquatable`1[NE
   Method Void set_TimeUs(Int64) Public, HideBySig, SpecialName value:None:required
   Method Void set_Token(Int64) Public, HideBySig, SpecialName value:None:required
   Method Void set_Value(Double) Public, HideBySig, SpecialName value:None:required
+type NEngine.Kernel.Runtime.IBoundaryScratch :  [] Public, ClassSemanticsMask, Abstract, BeforeFieldInit
+  Method Void ResetBoundaryScratch() Public, Virtual, HideBySig, VtableLayoutMask, Abstract
 type NEngine.Kernel.Runtime.IModuleFactory :  [] Public, ClassSemanticsMask, Abstract, BeforeFieldInit
   Method NEngine.Kernel.Runtime.ISimulationModule Create() Public, Virtual, HideBySig, VtableLayoutMask, Abstract
   Property NEngine.Kernel.Runtime.ModuleId Id

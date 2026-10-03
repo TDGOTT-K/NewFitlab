@@ -212,6 +212,8 @@ public sealed class Simulation
     {
         if (!ReferenceEquals(snapshot.Definition, Definition))
             throw new KernelFaultException(KernelFault.SnapshotMismatch);
+        for (var m = 0; m < modules.Length; m++)
+            if (modules[m] is IBoundaryScratch scratch) scratch.ResetBoundaryScratch();
         for (var m = 0; m < contexts.Length; m++)
             for (var t = 0; t < contexts[m].Tables.Count; t++) contexts[m].Tables[t].Restore(snapshot.Tables[m][t]);
         queue.Restore(snapshot.Queue);

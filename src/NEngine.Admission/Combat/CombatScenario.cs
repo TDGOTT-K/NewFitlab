@@ -17,7 +17,10 @@ public sealed record CombatShipInput(
 
 public sealed record CombatLayerInput(double Capacity, double Hitpoints, DamageVector Resonances);
 
-/// <summary>Kind-specific fields are ignored for other kinds; Admission rejects contradictory values.</summary>
+/// <summary>
+/// Profile contains relative damage weights; Admission normalizes them once using frozen arithmetic.
+/// Kind-specific fields are ignored for other kinds; Admission rejects contradictory values.
+/// </summary>
 public sealed record CombatModuleInput(
     string Id, ModuleKind Kind, bool Active, string? Target,
     double Damage, long CycleUs, double Range, double CapacitorCost, DamageVector Profile,

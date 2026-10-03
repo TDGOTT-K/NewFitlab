@@ -2,6 +2,7 @@ using System.Diagnostics;
 using NEngine.Admission.Combat;
 using NEngine.Kernel.Runtime;
 using NEngine.Rules.Eve.Combat;
+using NEngine.Rules.Eve.Combat.Defense;
 using Xunit;
 
 namespace NEngine.Integration.Tests.Combat;
@@ -12,6 +13,7 @@ namespace NEngine.Integration.Tests.Combat;
 /// module cycles, not with world size or elapsed ticks. Wall time is reported for the reviewer only,
 /// because a shared test process cannot give stable timings (formal B1 runs on a quiet, pinned machine).
 /// </summary>
+[Collection("Combat")]
 public sealed class CombatBenchmarkTests(ITestOutputHelper output)
 {
     [Fact]
@@ -24,20 +26,30 @@ public sealed class CombatBenchmarkTests(ITestOutputHelper output)
         var clock = Stopwatch.StartNew();
         var worst = TimeSpan.Zero;
         long events = 0;
+        long hits = 0;
+        long targets = 0;
         for (var t = 0L; t <= 300_000_000L; t += 1_000_000)
         {
             var tick = Stopwatch.StartNew();
             simulation.AdvanceTo(t);
-            events += simulation.DrainEvents().Length;
+            var emitted = simulation.DrainEvents();
+            events += emitted.Length;
+            hits += emitted.Count(e => e.Code == (int)EveEvent.DamageRequested);
+            targets += emitted.Count(e => e.Code == (int)EveEvent.LayeredDamageResolved);
             if (tick.Elapsed > worst) worst = tick.Elapsed;
         }
         output.WriteLine($"100 ships, 300 simulated s: {clock.Elapsed.TotalMilliseconds:F0} ms total, " +
             $"worst tick {worst.TotalMilliseconds:F2} ms, {simulation.ProcessedEvents} queue events, {events} outputs");
-        // Turret cycle 1.242 s, repair 4.5 s: 300 turret and 100 repair modules over 300 s need at most
-        // 300*(300/1.242+1) activations + reload events, plus repair activations and completions, plus one
-        // damage batch per boundary. A design that scanned all entities per step would exceed this many times.
-        var cycleBound = 300L * (long)(300 / 1.242 + 2) * 2 + 100L * (300 / 4 + 2) * 2 + 2 * 3000;
+        // Queue volume is one metric; actual batch visits and sorting comparisons are measured separately.
+        var cycleBound = 300L * (long)(300 / 1.242 + 2) * 2 + 50L * (300 / 4 + 2) * 2 + 2 * 3000;
         Assert.InRange(simulation.ProcessedEvents, 1, cycleBound);
+        var work = simulation.Api<DefenseApi>(EveModules.Id(EveModule.Defense)).Work;
+        Assert.True(hits > 0);
+        Assert.Equal(hits, work.Hits);
+        Assert.Equal(targets, work.Targets);
+        Assert.InRange(work.Batches, 1, work.Hits);
+        Assert.InRange(work.Comparisons, 1, 32 * work.Hits);
+        output.WriteLine($"Damage work: {work}");
     }
 
     /// <summary>Fifty pairs of the recorded duel, each pair 50 km from the next so pairs never interact.</summary>

@@ -45,7 +45,7 @@ internal static class CombatCaptureInput
     {
         if (a.Turret is not null && a.Mechanism == "direct" && a.ReloadSettings is { CargoKey: null } r)
         {
-            var p = a.DamageProfile!.Normalize();
+            var p = a.DamageProfile!;
             return new(a.Id, "turret", a.Active, a.TargetId, stats.Damage, stats.CycleUs, stats.Range,
                 stats.CapacitorCost, [p.Em, p.Explosive, p.Kinetic, p.Thermal], stats.Turret!.Tracking,
                 stats.Turret.SignatureResolutionMeters, stats.Turret.FalloffMeters, a.Ammo, a.AmmoPerActivation,

@@ -14,7 +14,8 @@ public static partial class CombatAdmission
         if (s.Velocity != Vec3.Zero) return CombatAdmissionError.UnsupportedMotion;
         if (!Finite(s.Position) || !Positive(s.SignatureRadius) || !NonNegative(s.LockRange)
             || !Positive(s.DamageTakenMultiplier) || !NonNegative(s.CapacitorCapacity)
-            || !Positive(s.CapacitorRechargeSeconds) || s.Capacitor < 0 || s.Capacitor > s.CapacitorCapacity
+            || !Positive(s.CapacitorRechargeSeconds) || !NonNegative(s.Capacitor)
+            || s.Capacitor > s.CapacitorCapacity
             || !Positive(s.ShieldRechargeSeconds) || !Layer(s.Shield) || !Layer(s.Armor) || !Layer(s.Hull)
             || s.Hull.Hitpoints <= 0)
             return CombatAdmissionError.Value;

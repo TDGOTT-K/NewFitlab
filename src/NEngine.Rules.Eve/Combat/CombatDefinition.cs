@@ -11,16 +11,19 @@ namespace NEngine.Rules.Eve.Combat;
 /// </summary>
 public sealed class CombatDefinition
 {
+    private readonly ShipDefinition[] ships;
+    private readonly FittedModule[] modules;
+
     internal CombatDefinition(ulong seed, ShipDefinition[] ships, FittedModule[] modules)
     {
         Seed = seed;
-        Ships = ships;
-        Modules = modules;
+        this.ships = ships;
+        this.modules = modules;
     }
 
     public ulong Seed { get; }
-    public ShipDefinition[] Ships { get; }
-    public FittedModule[] Modules { get; }
+    public ReadOnlySpan<ShipDefinition> Ships => ships;
+    public ReadOnlySpan<FittedModule> Modules => modules;
     public int EntityCount => Ships.Length + Modules.Length;
     public EntityId Ship(int ordinal) => new(ordinal, 0);
     public EntityId Module(int ordinal) => new(Ships.Length + ordinal, 0);
@@ -33,12 +36,46 @@ public sealed class CombatDefinition
 }
 
 /// <summary>Initial and static per-ship values, already compiled from the fitting by the static pipeline.</summary>
-public sealed record ShipDefinition(
-    string Id, string Team, Vec3 Position, Vec3 Velocity,
-    double SignatureRadius, double LockRange, double DamageTakenMultiplier,
-    RechargeDefinition Capacitor, double CapacitorAmount,
-    RechargeDefinition ShieldRecharge, LayerDefinition Shield, LayerDefinition Armor, LayerDefinition Hull,
-    int[] LockedTargets);
+public sealed class ShipDefinition
+{
+    private readonly int[] lockedTargets;
+
+    internal ShipDefinition(string id, string team, Vec3 position, Vec3 velocity,
+        double signatureRadius, double lockRange, double damageTakenMultiplier,
+        RechargeDefinition capacitor, double capacitorAmount, RechargeDefinition shieldRecharge,
+        LayerDefinition shield, LayerDefinition armor, LayerDefinition hull, int[] lockedTargets)
+    {
+        Id = id;
+        Team = team;
+        Position = position;
+        Velocity = velocity;
+        SignatureRadius = signatureRadius;
+        LockRange = lockRange;
+        DamageTakenMultiplier = damageTakenMultiplier;
+        Capacitor = capacitor;
+        CapacitorAmount = capacitorAmount;
+        ShieldRecharge = shieldRecharge;
+        Shield = shield;
+        Armor = armor;
+        Hull = hull;
+        this.lockedTargets = lockedTargets;
+    }
+
+    public string Id { get; }
+    public string Team { get; }
+    public Vec3 Position { get; }
+    public Vec3 Velocity { get; }
+    public double SignatureRadius { get; }
+    public double LockRange { get; }
+    public double DamageTakenMultiplier { get; }
+    public RechargeDefinition Capacitor { get; }
+    public double CapacitorAmount { get; }
+    public RechargeDefinition ShieldRecharge { get; }
+    public LayerDefinition Shield { get; }
+    public LayerDefinition Armor { get; }
+    public LayerDefinition Hull { get; }
+    public ReadOnlySpan<int> LockedTargets => lockedTargets;
+}
 
 public readonly record struct RechargeDefinition(double Capacity, double RechargeSeconds);
 

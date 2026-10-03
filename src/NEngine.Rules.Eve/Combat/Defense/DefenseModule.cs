@@ -1,5 +1,4 @@
 using System;
-using NEngine.Kernel.Diagnostics;
 using NEngine.Kernel.Runtime;
 
 namespace NEngine.Rules.Eve.Combat.Defense;
@@ -25,12 +24,16 @@ public sealed class DefenseApi
 {
     private readonly CombatDefinition definition;
     private readonly ITableView<DefenseRow> rows;
+    private readonly DamageBatchCounters work;
 
-    internal DefenseApi(CombatDefinition definition, ITableView<DefenseRow> rows)
+    internal DefenseApi(CombatDefinition definition, ITableView<DefenseRow> rows, DamageBatchCounters work)
     {
         this.definition = definition;
         this.rows = rows;
+        this.work = work;
     }
+
+    public DamageBatchWork Work => work.Read();
 
     /// <summary>Frozen <c>DroneSystem.InSpace</c> for this slice: a ship is in space until its hull is gone.</summary>
     public bool InSpace(EntityId ship) => rows.Read(ship).Hull != 0;
@@ -76,7 +79,7 @@ public sealed class DefenseFactory(CombatDefinition definition) : IModuleFactory
     public ISimulationModule Create() => new DefenseModule(definition);
 }
 
-internal sealed partial class DefenseModule(CombatDefinition definition) : ISimulationModule
+internal sealed partial class DefenseModule(CombatDefinition definition) : ISimulationModule, IBoundaryScratch
 {
     private readonly struct Hit(EntityId source, EntityId target, long cause, double amount, DamageVector profile,
         int arrival)
@@ -92,7 +95,9 @@ internal sealed partial class DefenseModule(CombatDefinition definition) : ISimu
     // Boundary scratch: filled during activation, drained in DamageBatch of the same boundary, so it is
     // always empty when the kernel captures or hashes state. One hit per weapon per boundary at most.
     private readonly Hit[] hits = new Hit[Math.Max(1, definition.Modules.Length)];
-    private readonly Hit[] group = new Hit[Math.Max(1, definition.Modules.Length)];
+    private readonly DamageBatchCounters work = new();
+    private TargetThenArrival targetOrder = null!;
+    private SourceThenCause sourceOrder = null!;
     private int hitCount;
     private TableWriter<DefenseRow> rows = null!;
     private DefenseApi api = null!;
@@ -105,7 +110,9 @@ internal sealed partial class DefenseModule(CombatDefinition definition) : ISimu
             var s = definition.Ships[i];
             rows.Write(definition.Ship(i), new DefenseRow(s.Shield.Hitpoints, 0, s.Armor.Hitpoints, s.Hull.Hitpoints));
         }
-        api = new DefenseApi(definition, context.ReadTable<DefenseRow>(context.Id, 0));
+        targetOrder = new TargetThenArrival(work);
+        sourceOrder = new SourceThenCause(work);
+        api = new DefenseApi(definition, context.ReadTable<DefenseRow>(context.Id, 0), work);
         context.Publish(api);
     }
 
@@ -142,5 +149,6 @@ internal sealed partial class DefenseModule(CombatDefinition definition) : ISimu
         });
     }
 
-    internal void AssertDrained() => Invariant.Check(hitCount == 0, "damage scratch is empty at a boundary");
+    // Hits are values, so resetting the valid prefix releases the entire workspace without clearing capacity.
+    public void ResetBoundaryScratch() => hitCount = 0;
 }
