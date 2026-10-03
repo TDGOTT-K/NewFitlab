@@ -846,11 +846,12 @@
     ]
   },
   {
-    "id": "T131", "title": "命令式导弹技能静态伤害边",
+    "id": "T131", "title": "命令式导弹技能与角色标量伤害边",
     "depends": ["T127", "T130"],
     "read": [
       "AGENTS.md", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "docs/plan/next-wave.md",
       "docs/requests/T900/imperative-missile-skill-contract.md", "docs/specs/native-reference-contract.md",
+      "docs/requests/T900/pilot-missile-damage-contract.md",
       "docs/specs/native-ordinary-effect-application.md", "docs/specs/native-online-resource-edges.md",
       "docs/specs/native-declarative-effects.md", "docs/specs/native-explicit-graph.md",
       "docs/requests/T900/native-application-sources/eve-fitting.txt",
@@ -861,6 +862,8 @@
       "src/NEngine.Admission/NativeFitting/Effects/Declarative/EveDeclarativeEffectModels.cs",
       "src/NEngine.Admission/NativeFitting/Effects/Selectors/EveDeclarativeSelector.cs",
       "src/NEngine.Admission/NativeFitting/Graph/EveNativeGraphAdmission.cs",
+      "src/NEngine.Admission/NativeFitting/Graph/EveNativeGraphIdentity.cs",
+      "src/NEngine.Admission/NativeFitting/Graph/Explanation/",
       "tests/NEngine.Integration.Tests/NativeFitting/Reference/",
       "tests/NEngine.Integration.Tests/NativeFitting/Application/RealApplicationTests.cs",
       "tests/NEngine.Integration.Tests/NativeFitting/Input/InstanceFixture.cs",
@@ -869,13 +872,19 @@
     "oracle_read": [],
     "write": [
       "src/NEngine.Admission/NativeFitting/Effects/ImperativeSkills/",
+      "src/NEngine.Admission/NativeFitting/Effects/PilotMissileDamage/",
+      "src/NEngine.Admission/NativeFitting/Graph/EveNativeGraphAdmission.cs",
+      "src/NEngine.Admission/NativeFitting/Graph/EveNativeGraphIdentity.cs",
       "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectApplication.cs",
       "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectDispatch.cs",
       "src/NEngine.Admission/NativeFitting/Effects/Declarative/EveDeclarativeEffectModels.cs",
       "src/NEngine.Admission/NativeFitting/Effects/Selectors/EveDeclarativeSelector.cs",
       "tests/NEngine.Integration.Tests/NativeFitting/ImperativeSkills/",
+      "tests/NEngine.Integration.Tests/NativeFitting/PilotMissileDamage/",
+      "tests/NEngine.Integration.Tests/NativeFitting/Reference/ReferenceProjection.cs",
       "tests/NEngine.Integration.Tests/NativeFitting/Application/RealApplicationTests.cs",
       "docs/specs/native-imperative-missile-skills.md", "docs/specs/native-ordinary-effect-application.md",
+      "docs/specs/native-pilot-missile-damage.md",
       "tests/NEngine.Integration.Tests/NativeFitting/OnlineResources/OnlineResourceEdgeTests.cs",
       "docs/requests/T131/"
     ],

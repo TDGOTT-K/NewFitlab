@@ -1,0 +1,47 @@
+# 已核导弹角色标量的可信后置绑定
+
+T131真实定向41项中11失败，冻结Original111边而原生91边；缺20条角色伤害绑定。
+原失败留.tools/T131-targeted-recovery.log及TRX，不删边、挑根或改冻结期望。
+主控亲读冻结EveFitting.cs339–356、740–749及当前可信模型、图消费者、身份和解释。
+冻结d45e7547，EveFitting SHA256 e2e514aa649c1547957e8ea673a9acf9b27713d79ac77245732bae566a06ed16。
+这是T131同一施工树的有界追加机制，解决已证完整Caracal合同缺口，不展开其他导弹/战斗规则。
+
+## 规则与共享接法
+
+普通dispatch及在线资源边之后，按输入模块原序，Online、有OtherId、group非481/589/4807、
+typeDogma全部效果引用包含101（不额外要求它为default）的模块，按114/116/117/118追加四边：
+Id=<module>.pilot-missile-damage.<attribute>；SourceId与TargetId均为原OtherId，SourceAttribute=212；
+TargetAttribute为该属性，operation4，PenaltyEligible=false，EffectId763，PenaltyGroup=default。
+Formula是reference(pilot,212,RequirePositive=true)，无constant及子参数。
+不能把SourceId换成pilot或提前读取/乘上原SDE值；212消费整个普通dispatch后的最终角色值。
+没有升级模块也保留角色标量绑定，offlining仅移除其自身角色212贡献，不移除其他在线发射器绑定。
+
+增加Effects/PilotMissileDamage/可信后置producer和同Plan内部固定展开factory。
+EffectSource绑定原763记录，保模块/弹药/公式引用及来源，不伪造普通空声明为成功。
+缺763或必需定义/无值来源应明确Capability拒绝，不发布部分Plan；原coverage/semantic保留。
+只消费已准入OtherId关系，不重复准入，不增加样本TypeId/额外元数据签名。
+
+EveDeclarativeEdge公开Formula成员仍为object?且公开原构造不变；新增internal有类型
+AttributeFormula载体供固定factory使用，公共调用者不能写它。普通声明、在线资源、四技能边仍null。
+CompileExpanded把该载体传给既有Dogma AttributeModifier.Formula；复用原算术/正值故障，不另算数。
+GraphIdentity保原null公式编码，新增公式必须编码实际operation/reference/RequirePositive及所有字段，
+同形公式变异不能共享图身份。按当前固定叶公式实现即可，不增加任意外部公式输入入口。
+解释沿同一Query.ExplainInitialEvaluation，保原边SourceId/属性及真正pilot212公式依赖与事件，
+不先Evaluate再Explain，不把公式来源伪装成普通source读取。
+
+## 精确权限与验收
+
+在当前T131既有权限外，增加上述producer目录及独立NativeFitting/PilotMissileDamage/测试、
+Graph/EveNativeGraphAdmission.cs、Graph/EveNativeGraphIdentity.cs、
+Reference/ReferenceProjection.cs和native-pilot-missile-damage规格。
+ReferenceProjection.Edges升级为逐字段公式比较，保全部已有实例/边/根/顺序断言；不能忽略公式，
+普通null边与所有现有严格比较器反例保留。不改FrozenFitReference或冻结图/根期望。
+现有Explain消费者先核实际能力；若有真实缺口写最小请求，不预授予整个Graph或Host路径。
+
+T131卡、机器图及本合同同步；原launch/task_spec与回执保原身份，不追认旧权限已包含新增文件。
+旧执行树scope遇新增范围的stale失败如实留存；主控用当前授权scope及逐提交路径另核。
+四技能原控制、七Caracal合法变体完整111/105等图及全部根64位、来源/解释原边都继续验收。
+新增真实准入控制核Online/OtherId/101/group排除、原序、无升级仍绑定、多个升级最终212只绑定一次、
+公式正值故障和数据缺失；无法公开到达的关系负例记录类型保证，不手造Admitted。
+公式字段/正值要求/引用变异须使严格比较器或身份检查失败，不增加随机穷举。
+五Pending、安装/容量/状态资格及产品门控不提升。固定build/dotnet/handoff不变，重测试错峰。
