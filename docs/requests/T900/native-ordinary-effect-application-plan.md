@@ -26,6 +26,15 @@ DeclaredStates absent保持可区分；仅已审普通gate求值时按冻结缺�
 不能留公开绕过/可注入支持表接口。普通声明中哪些字段由签名锁定、哪些交T115校验应明列。
 执行者先提交准确签名表与最小规则建议，经主控局部审定后实现依赖它的成功路径。
 
+签名建议须列三栏：锁定原值/结构、允许交T115检查的限定非法/缺失形态、合法变化拒绝规则。
+不能锁死operation、必需属性、过滤器的全部存在性，让原声明故障只变成Signature拒绝；
+同时不能以“交T115”为由开放任意新合法tuple。T113先拒绝的类型/整数/未知引用不手造为可达反例。
+空modifier变异须保留adapter分类边界，不全部以cardinality不符遮住。
+重复reference保留两个原ordinal、coverage/selection/Expansion及可能重复的边ID；
+测试原样交T116时应断言既有重复Selections拒绝及第二位置，不去重、不修改消费者。
+NativeGraphOracle.Assemble只展开给定选择，不能用新选择反推自动应用期望；
+五成功样本必须取冻结Compile的完整ExportGraph及Analysis.Coverage/SemanticBindings。
+
 先身份核对，再按实例/effect原序核签名与冻结dispatch。已审skill132和七marker直接覆盖；
 准确匹配的普通声明才走通用gate及T115。通用武器9/34/101且cat1/2在gate后为outside，
 其他未知category、特殊helper命中、空adapter及未审签名明确能力拒绝。
