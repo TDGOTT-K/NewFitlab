@@ -68,3 +68,13 @@ NativeGraphOracle仅为已有独立旧链helper：以服务实际Plan和独立St
 非空mounted诊断仍用已核6110/547→37/3319/6、ship547=5与charge.gun2/37；
 1024/5131真实Caracal诊断精确为空，不因名字额外推断签名。全部错误顺序和字段仍严格比较。
 并发只做固定有界请求（例如八个请求），不扩大性能/全产品承诺或测试预算。
+
+## 正式产物与评审
+
+worker269aff3精确集成bdc2cf9；七文件完整主控评审通过，原树三个最终固定证据current。
+入口与封闭结果类型准确组合实际T114/T116，只读Data原引用、错误优先和每请求状态独立。
+34新增用例覆盖两真实请求及控制、原位元数据/身份、只读所有权、交错和八请求并发。
+独立Store/冻结Assemble构图后逐字段、semantic、独立SHA和同根Evaluator原64位/故障比较。
+非有限边界按native-service-nonfinite-diff审定，仅在本人helper准确比较冻结NON_FINITE；
+原Graph helper既有覆盖边界未改，所有原失败及机械恢复证据留T117树。
+worker730/730不替代当前主线build/dotnet/handoff；正式接受与回执核验以board为准。

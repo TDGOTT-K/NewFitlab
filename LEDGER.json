@@ -175,6 +175,12 @@
       "native_static_service_scope": "docs/requests/T900/native-static-service.md",
       "native_static_service_task": "T117",
       "native_static_service_gate": "cleared_accepted_T116_actual_API_and_readonly_service_contract_review",
+      "native_static_service_run": ".git/workboard-runs/T117-1",
+      "native_static_service_base": "c1eaeb5918264db0453069e5aab979431b64ac52",
+      "native_static_service_epoch": 1,
+      "native_static_service_worker_head": "269aff3cd7c2b5f4d39e427c5575645aa5f33bd3",
+      "native_static_service_integrated_head": "bdc2cf9ea85aa269f8338b573a01452d0dd6492e",
+      "native_static_service_review": "seven_file_semantic_and_independent_frozen_field_bit_fault_review_completed_acceptance_via_board",
       "sequence": "真实图冷查询与来源绑定；原生request/固定数据构图；Host及实际步骤解释",
       "product_decisions": "兼容/校准提交/部署等未决不阻挡只读计算；依赖政策的实现仍等待客户决定",
       "combat_migration_gate": "unchanged"
