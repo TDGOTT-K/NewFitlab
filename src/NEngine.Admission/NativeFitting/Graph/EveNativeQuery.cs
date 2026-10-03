@@ -62,12 +62,13 @@ internal static class EveNativeQueryPlanner
     }
 }
 
-public sealed class AdmittedEveNativeQuery
+public sealed partial class AdmittedEveNativeQuery
 {
     private readonly EveNativeQueryPreparation[] preparations;
     private readonly CompiledAttributeGraph compiled;
     private readonly int[] rootIndices;
     private readonly int unsupported;
+    private readonly IReadOnlyList<EveNativeEdgeSource> edges;
 
     internal AdmittedEveNativeQuery(EveFitInstancePlan plan, IReadOnlyList<EveNativeEffectSelection> selections,
         IReadOnlyList<StaticAttributeQuery> queries, IReadOnlyList<EveDeclarativeEffectPlan> expansions,
@@ -78,6 +79,7 @@ public sealed class AdmittedEveNativeQuery
         InstancePlan = plan; Selections = selections; Queries = queries; Expansions = expansions;
         SemanticBindings = bindings; this.preparations = preparations; this.compiled = compiled;
         this.rootIndices = rootIndices; this.unsupported = unsupported; SelectionSha256 = selectionSha256;
+        this.edges = edges.AsReadOnly();
         GraphSha256 = EveNativeGraphIdentity.Graph(this, graph, edges);
     }
 
@@ -97,6 +99,12 @@ public sealed class AdmittedEveNativeQuery
     public EveNativeQueryEvaluation Evaluate()
     {
         var state = compiled.CreateState();
+        return ReadInitialEvaluation(state.FaultOf, state.Get);
+    }
+
+    private EveNativeQueryEvaluation ReadInitialEvaluation(Func<int, AttributeFault> faultOf,
+        Func<int, double> get, Action<int, int, int, EveNativeQueryValue>? read = null)
+    {
         var results = new EveNativeQueryValue[preparations.Length];
         for (var i = 0; i < results.Length; i++)
             results[i] = Result(i, preparations[i].Status ?? StaticQueryStatus.NotEvaluated, null, AttributeFault.None);
@@ -106,15 +114,17 @@ public sealed class AdmittedEveNativeQuery
         {
             var index = rootIndices[root];
             var slot = compiled.RootSlot(root);
-            var fault = state.FaultOf(slot);
+            var fault = faultOf(slot);
             if (fault != AttributeFault.None)
             {
                 firstFault = index;
                 results[index] = Result(index, fault == AttributeFault.DefaultMissing
                     ? StaticQueryStatus.MissingValue : StaticQueryStatus.ArithmeticFault, null, fault);
+                read?.Invoke(index, root, slot, results[index]);
                 break;
             }
-            results[index] = Result(index, StaticQueryStatus.Success, state.Get(slot), AttributeFault.None);
+            results[index] = Result(index, StaticQueryStatus.Success, get(slot), AttributeFault.None);
+            read?.Invoke(index, root, slot, results[index]);
             completed.Add(index);
         }
         if (firstFault >= 0)
