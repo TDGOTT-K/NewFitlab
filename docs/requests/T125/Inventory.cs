@@ -156,12 +156,14 @@ var output = new
 };
 var options = new JsonSerializerOptions { WriteIndented = true,
     Converters = { new System.Text.Json.Serialization.JsonStringEnumConverter() } };
-var json = JsonSerializer.Serialize(output, options) + "\n";
+var json = JsonSerializer.Serialize(output, options).Replace("\r\n", "\n", StringComparison.Ordinal) + "\n";
+var inventoryBytes = Encoding.UTF8.GetBytes(json);
 var outputPath = Path.Combine(root, "docs/requests/T125/effects-inventory.json");
 if (args.Length > 1 && args[1] == "--check")
-    Require(File.ReadAllText(outputPath) == json, "inventory changed from actual admissions/assets");
-else File.WriteAllText(outputPath, json, new UTF8Encoding(false));
-Console.WriteLine(JsonSerializer.Serialize(new { inventorySha256 = Hash(Encoding.UTF8.GetBytes(json)),
+    Require(File.ReadAllBytes(outputPath).AsSpan().SequenceEqual(inventoryBytes),
+        "inventory changed from actual admissions/assets");
+else File.WriteAllBytes(outputPath, inventoryBytes);
+Console.WriteLine(JsonSerializer.Serialize(new { inventorySha256 = Hash(inventoryBytes),
     originalFileCount = files.Count, binding, subset, sourceManifest = data.SourceManifestSha256,
     summaries }, options));
 }

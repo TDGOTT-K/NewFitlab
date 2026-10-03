@@ -48,7 +48,8 @@ Caracal含19实例（pilot1/ship1/module5/charge5/skill7）、64个效果。
 全部已声明Active为false。卡内两份snapshot根部coverage字段缺失，定位明确标absent。
 原数据manifest SHA为 `7dadca45d331a82fec6390dd93c9bdaed9fe55c72892129bf988de8a35ec9646`，
 subset为 `7824246951439458dc655c4b53473059c8493c3c90fa0c02d40dcfe77c86c68a`；
-生成清单SHA为 `973e172beed7159be60e8044962afa343cbbffeae5aa3da6b403993bb08003d2`。
+生成清单固定UTF8无BOM/LF，SHA为
+`3e593f5e8f5c49775e10578914081f6c07c65e615a3b386b6a7b2eafcf56ef01`，与Git blob原字节一致。
 
 ## 已直接读到的顺序
 

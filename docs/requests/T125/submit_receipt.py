@@ -37,6 +37,7 @@ def main():
         receipts.append({"path": path.relative_to(ROOT).as_posix(),
                          "sha256": hashlib.sha256(data).hexdigest()})
     payload = {**original, "head": head, "submission": {
+        "commits": git("rev-list", "--reverse", BASE + ".." + head).splitlines(),
         "readCoordinatorDecisions": [int(n) for n in sys.argv[2:]], "evidence": receipts,
         "inventorySha256": hashlib.sha256((ROOT / "docs/requests/T125/effects-inventory.json").read_bytes())
         .hexdigest(),
