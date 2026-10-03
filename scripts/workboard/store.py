@@ -145,6 +145,15 @@ class Board:
     def submit(self, task_id, owner, epoch, details):
         with self.transaction():
             self.require_owner(task_id, owner, epoch)
+            request = json.loads(self.claims()[task_id]["details"])
+            if "claim" in request and "command" in request:
+                head = details.get("head") if isinstance(details, dict) else None
+                if not isinstance(head, str) or not head.strip():
+                    raise ValueError("launched submission requires an explicit nonempty head")
+                for key, value in request.items():
+                    if key in details and json.dumps(details[key], sort_keys=True) != json.dumps(value, sort_keys=True):
+                        raise ValueError("submission conflicts with launch identity: " + key)
+                details = {**details, **request}
             self.db.execute("UPDATE claims SET state='submitted', details=? WHERE task=?",
                             (json.dumps(details, ensure_ascii=False), task_id))
 
