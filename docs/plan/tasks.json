@@ -783,6 +783,11 @@
       "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectApplication.cs",
       "src/NEngine.Admission/NativeFitting/Effects/Declarative/EveDeclarativeEffectModels.cs",
       "tests/NEngine.Integration.Tests/NativeFitting/OnlineResources/",
+      "tests/NEngine.Integration.Tests/NativeFitting/Application/ApplicationFixture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Application/RealApplicationTests.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Application/ApplicationStateTests.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Application/MechanismApplicationTests.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Application/JumpPortalApplicationTests.cs",
       "docs/specs/native-online-resource-edges.md", "docs/specs/native-ordinary-effect-application.md",
       "docs/requests/T130/"
     ],
