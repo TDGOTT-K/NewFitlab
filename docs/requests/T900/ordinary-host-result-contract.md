@@ -16,6 +16,8 @@
   不通过 SourceId/EffectId 回到会再次展开的 Compile 或现有字节入口。
 - 解释直接调用已准入 Query.ExplainInitialEvaluation，使用其原 Evaluation；不得先 Evaluate 再解释。
   请求间没有共享可变状态；原来源、边次序、查询原序、故障前缀和五项 Pending 保留。
+- T132状态诊断按declared-state-diagnostics-contract在T129绑定到当前应用；Host保原应用引用及全部
+  StateDiagnostics。状态拒绝沿ApplicationRejected，不新增平行Host结果或伪造GraphRejected。
 
 ## 写路径与验证
 
@@ -23,6 +25,8 @@ T129 在既有 Ordinary 目录外，仅增加以下共享文件权限：
 src/NEngine.Host/Static/EveNativeStaticService.cs、
 src/NEngine.Host/Static/Explanation/EveNativeStaticExplanation.cs、
 docs/specs/native-static-service.md、docs/specs/native-static-explanation.md。
+当前应用绑定另精确允许Application/EveOrdinaryEffectApplication.cs与EveOrdinaryEffectModels.cs，
+仅限已核状态诊断接入；卡和tasks.json同步，不扩展到其他应用文件。
 卡与 tasks.json 同步；不扩大到整个 Host 或既有输出/文件协议目录。
 
 保留所有显式入口回归，增加普通入口实例/应用/图拒绝、成功/数值 fault、

@@ -695,7 +695,8 @@
     "title": "普通自动配装到同一图消费者的闭环",
     "depends": [
       "T127",
-      "T131"
+      "T131",
+      "T132"
     ],
     "read": [
       "AGENTS.md",
@@ -720,12 +721,17 @@
       "docs/specs/native-online-resource-edges.md",
       "docs/requests/T900/imperative-missile-skill-contract.md",
       "docs/specs/native-imperative-missile-skills.md",
+      "docs/requests/T900/declared-state-diagnostics-contract.md",
+      "docs/specs/native-declared-state-validation.md",
+      "src/NEngine.Admission/NativeFitting/Effects/StateValidation/",
       "docs/specs/native-static-service.md",
       "docs/specs/native-static-explanation.md"
     ],
     "oracle_read": [],
     "write": [
       "src/NEngine.Host/Static/Ordinary/",
+      "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectApplication.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectModels.cs",
       "src/NEngine.Host/Static/EveNativeStaticService.cs",
       "src/NEngine.Host/Static/Explanation/EveNativeStaticExplanation.cs",
       "tests/NEngine.Integration.Tests/Host/Static/Ordinary/",
@@ -786,6 +792,43 @@
       "docs/specs/native-online-resource-edges.md"
     ],
     "kind": "execution", "card": "docs/tasks/T130.md", "read_budget_bytes": 220000,
+    "session_timeout_seconds": 14400, "suites": ["build", "dotnet", "handoff"],
+    "machine_read": [
+      "tests/fixtures/eve-static-data/",
+      "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json",
+      "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.request.json"
+    ]
+  },
+  {
+    "id": "T132", "title": "模块声明状态的原序诊断",
+    "depends": ["T127"],
+    "read": [
+      "AGENTS.md", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "docs/plan/next-wave.md",
+      "docs/requests/T900/declared-state-diagnostics-contract.md", "docs/specs/native-reference-contract.md",
+      "src/NEngine.Admission/EveStaticData/EveStaticDataModels.cs",
+      "src/NEngine.Admission/NativeFitting/Instances/EveFitInstancePlan.cs",
+      "src/NEngine.Admission/NativeFitting/Input/EveFitInput.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryJumpPortal.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Reference/FrozenFitReference.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Reference/ReferenceQualificationTests.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Input/InstanceFixture.cs",
+      "tests/NEngine.Integration.Tests/EveStaticData/StaticDataFixture.cs"
+    ],
+    "oracle_read": [
+      "oracle/raw/src/src/NEngine.Core/Data/EveModuleConfiguration.cs",
+      "oracle/raw/src/src/NEngine.Core/Dogma/EveStaticJumpPortal.cs"
+    ],
+    "write": [
+      "src/NEngine.Admission/NativeFitting/Effects/StateValidation/",
+      "tests/NEngine.Integration.Tests/NativeFitting/StateValidation/",
+      "docs/specs/native-declared-state-validation.md", "docs/requests/T132/"
+    ],
+    "outputs": [
+      "src/NEngine.Admission/NativeFitting/Effects/StateValidation/EveOrdinaryStateValidation.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/StateValidation/DeclaredStateValidationTests.cs",
+      "docs/specs/native-declared-state-validation.md"
+    ],
+    "kind": "execution", "card": "docs/tasks/T132.md", "read_budget_bytes": 180000,
     "session_timeout_seconds": 14400, "suites": ["build", "dotnet", "handoff"],
     "machine_read": [
       "tests/fixtures/eve-static-data/",

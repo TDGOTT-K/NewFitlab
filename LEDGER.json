@@ -64,7 +64,7 @@
     }
   ],
   "evidence_policy": "实际状态由 board status 根据 suite、源码/产物指纹派生；台账单独不能证明通过。",
-  "execution_sessions_started": 34,
+  "execution_sessions_started": 35,
   "product_acceptance": "27 个产品/质量能力单元均未在新引擎验收；准备成果不折算产品百分比。",
   "not_verified": [
     "全部 EVE 静态/战斗机制和脚本/MCP 产品流程",
@@ -132,7 +132,7 @@
     "resume_actions": [
       "核当前main与证据，保原游标与候选",
       "T127/T128已返回；主控逐包审查、串行集成/main验证接受",
-      "T130补已证online资源边，T131补四种已核命令式导弹技能边；T129消费T131当前应用与T127真实参考"
+      "T130与独立T132状态诊断并行；T131补四种已核技能边；T129消费T131当前应用、T132及T127参考"
     ],
     "product_gates": "T201-T205/T110及正式注册不变；完整安装/资源/弹药兼容、技能adapter、跨平台/性能仍未验收"
   }
