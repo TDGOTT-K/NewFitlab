@@ -19,7 +19,16 @@ Formula是reference(pilot,212,RequirePositive=true)，无constant及子参数。
 增加Effects/PilotMissileDamage/可信后置producer和同Plan内部固定展开factory。
 EffectSource绑定原763记录，保模块/弹药/公式引用及来源，不伪造普通空声明为成功。
 缺763或必需定义/无值来源应明确Capability拒绝，不发布部分Plan；原coverage/semantic保留。
+必需定义为212与四个目标属性；实际公式值来源检查pilot212显式值或声明默认值，
+不能因charge212没有显式值就拒绝：该保留source字段不是公式实际输入，不增加它的求值依赖。
 只消费已准入OtherId关系，不重复准入，不增加样本TypeId/额外元数据签名。
+
+固定后置Plan.SourceId为原模块Id，EffectId=763；普通763与后置763可在同模块同时存在。
+仅固定private后置构造设置internal IsPilotMissileDamage，普通展开不可外写此标志。
+可信CompileExpanded按(selection,内部阶段bool)去重；显式Compile恒false，原pair重复拒绝不变。
+同阶段重复普通/后置展开仍按原Selections及selections[index]拒绝，跨Plan仍优先拒绝。
+不伪造SourceId，也不取消provided分支检查；核同源两阶段、重复两种阶段及多模块原序。
+SelectionSha256继续只绑定原序SourceId/EffectId，不宣称表达阶段；GraphSha256绑定实际边与公式。
 
 EveDeclarativeEdge公开Formula成员仍为object?且公开原构造不变；新增internal有类型
 AttributeFormula载体供固定factory使用，公共调用者不能写它。普通声明、在线资源、四技能边仍null。
