@@ -62,20 +62,27 @@ public sealed class RealApplicationTests
     }
 
     [Fact]
-    public void CaracalReportsRealMissingAdaptersWithoutPublishingPartialPlan()
+    public void CaracalAppliesReviewedSkillAdaptersWithOriginalCoverageSources()
     {
         var request = JsonNode.Parse(File.ReadAllBytes(Path.Combine(StaticDataFixture.Root,
             "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.request.json")))!.AsObject();
         using var fixture = new EffectFixture(new StaticDataFixture(), request);
         var result = EveOrdinaryEffectApplication.Compile(fixture.Plan, fixture.Data);
-        Assert.Null(result.Plan); Assert.False(result.Succeeded);
+        Assert.NotNull(result.Plan); Assert.True(result.Succeeded); Assert.Null(result.Error);
+        Assert.Same(fixture.Plan, result.Plan.InstancePlan);
         Assert.Equal(64, result.Coverage.Count);
-        Assert.Equal("IMPERATIVE_EFFECT_ADAPTER_MISSING", result.Error!.Code);
-        var unsupported = result.Coverage.Where(c => c.State == EveOrdinaryEffectState.Unsupported).ToArray();
-        Assert.Equal(8, unsupported.Length);
-        Assert.Equal(new[] { 660, 661, 662, 668, 660, 661, 662, 668 }, unsupported.Select(c => c.EffectId));
-        Assert.Equal(new[] { "skill.3321", "skill.3324" }, unsupported.Select(c => c.SourceId).Distinct());
-        Assert.Same(unsupported[0].Error, result.Error);
+        Assert.DoesNotContain(result.Coverage, c => c.State == EveOrdinaryEffectState.Unsupported);
+        var skills = result.Coverage.Where(c => c.EffectId is 660 or 661 or 662 or 668).ToArray();
+        Assert.Equal(8, skills.Length);
+        Assert.Equal(new[] { 660, 661, 662, 668, 660, 661, 662, 668 }, skills.Select(c => c.EffectId));
+        Assert.Equal(new[] { "skill.3321", "skill.3324" }, skills.Select(c => c.SourceId).Distinct());
+        foreach (var row in skills)
+        {
+            Assert.Equal(EveOrdinaryEffectState.AppliedStatic, row.State); Assert.Null(row.Error);
+            var expansion = result.Plan.Expansions.Single(e =>
+                e.SourceId == row.SourceId && e.EffectId == row.EffectId);
+            Assert.Same(row.EffectSource, expansion.EffectSource); Assert.Equal(row.TargetCount, expansion.Edges.Count);
+        }
     }
 
     [Fact]

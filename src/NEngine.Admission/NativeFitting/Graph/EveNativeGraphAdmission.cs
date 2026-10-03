@@ -46,12 +46,12 @@ public static class EveNativeGraphAdmission
         if (orderedSelections is null) return Fail(new(EveNativeGraphFailure.Selections, "selections"));
         if (orderedSelections.Count > 256) return Fail(new(EveNativeGraphFailure.Budget, "selections"));
         var selections = new EveNativeEffectSelection[orderedSelections.Count];
-        var selected = new HashSet<EveNativeEffectSelection>();
+        var selected = new HashSet<(EveNativeEffectSelection Selection, bool PilotMissileDamage)>();
         for (var i = 0; i < selections.Length; i++)
         {
             var selection = orderedSelections[i];
             if (selection is null || string.IsNullOrWhiteSpace(selection.SourceId)
-                || selection.EffectId <= 0 || !selected.Add(selection))
+                || selection.EffectId <= 0 || !selected.Add((selection, provided?[i].IsPilotMissileDamage == true)))
                 return Fail(new(EveNativeGraphFailure.Selections, $"selections[{i}]", i));
             selections[i] = selection;
         }
@@ -100,7 +100,7 @@ public static class EveNativeGraphAdmission
                 item.Attributes.ToDictionary(v => v.Key, v => v.Value.Value))).ToArray(),
             edges.Select(e => new AttributeModifier(e.Edge.Id, new(e.Edge.SourceId, e.Edge.SourceAttribute),
                 new(e.Edge.TargetId, e.Edge.TargetAttribute), (ModifierOperation)e.Edge.Operation,
-                e.Edge.PenaltyEligible, e.Edge.PenaltyGroup)).ToArray());
+                e.Edge.PenaltyEligible, e.Edge.PenaltyGroup, e.Edge.BoundFormula)).ToArray());
         return EveNativeQueryPlanner.Create(instances, selections, queries, expansions, bindings, edges,
             graph);
     }

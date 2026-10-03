@@ -1,4 +1,6 @@
 using NEngine.Admission.EveStaticData;
+using NEngine.Dogma;
+using NEngine.Kernel.Attributes;
 
 namespace NEngine.Admission.NativeFitting;
 
@@ -13,8 +15,9 @@ public sealed record EveDeclarativeEffectError(EveDeclarativeFailure Category, s
 public sealed record EveDeclarativeEdge(string Id, string SourceId, int SourceAttribute, string TargetId,
     int TargetAttribute, int Operation, bool PenaltyEligible, int EffectId, string PenaltyGroup)
 {
-    // This entry point only expands ordinary declarations, never arithmetic formulas.
-    public object? Formula => null;
+    // Public declarations cannot supply a formula; only the fixed internal producer binds one.
+    public object? Formula => BoundFormula;
+    internal AttributeFormula? BoundFormula { get; init; }
 }
 public sealed record EveDeclarativeSemanticBinding(string SourceId, int EffectId, int ModifierIndex,
     int TargetAttribute, EveSemanticBindingState BindingState, IReadOnlyList<string> TargetIds,
@@ -65,6 +68,38 @@ public sealed class EveDeclarativeEffectPlan
         }.AsReadOnly();
         State = EveDeclarativeEffectState.ResolvedTargets;
     }
+    // Only the ordinary dispatch's reviewed empty-declaration skill branch can create this expansion.
+    internal static EveDeclarativeEffectPlan ImperativeMissileSkill(EveFitInstancePlan instances,
+        AdmittedEveStaticData data, EveFitInstance source, EveEffectMetadata effect, int targetAttribute)
+        => new(instances, data, source, effect, targetAttribute);
+
+    private EveDeclarativeEffectPlan(EveFitInstancePlan instances, AdmittedEveStaticData data,
+        EveFitInstance source, EveEffectMetadata effect, int targetAttribute)
+        : this(instances, data, source, effect,
+            EveImperativeMissileSkills.Edges(instances, source, effect.Record.Id, targetAttribute), [])
+    {
+        State = Edges.Count == 0 ? EveDeclarativeEffectState.ResolvedNoTargets
+            : EveDeclarativeEffectState.ResolvedTargets;
+    }
+
+    internal static EveDeclarativeEffectPlan PilotMissileDamage(EveFitInstancePlan instances,
+        AdmittedEveStaticData data, EveFitInstance module, EveEffectMetadata effect)
+        => new(instances, data, module, effect,
+            new AttributeFormula(FormulaOp.Slot, Reference: new("pilot", 212), RequirePositive: true));
+
+    private EveDeclarativeEffectPlan(EveFitInstancePlan instances, AdmittedEveStaticData data,
+        EveFitInstance module, EveEffectMetadata effect, AttributeFormula formula)
+        : this(instances, data, module, effect, new[] { 114, 116, 117, 118 }.Select(attribute =>
+            new EveDeclarativeEdge($"{module.Id}.pilot-missile-damage.{attribute}", module.OtherId!, 212,
+                module.OtherId!, attribute, 4, false, 763, "default") { BoundFormula = formula }).ToList(), [])
+    {
+        State = EveDeclarativeEffectState.ResolvedTargets;
+        IsPilotMissileDamage = true;
+        // Frozen binding uses literal edge763; its real data trigger is the original effect101 record.
+        EffectId = 763;
+    }
+
+    internal bool IsPilotMissileDamage { get; }
     public string InputSha256 { get; }
     internal EveFitInstancePlan InstancePlan { get; }
     public IReadOnlyList<EveDeclarativeSemanticBinding> SemanticBindings { get; }

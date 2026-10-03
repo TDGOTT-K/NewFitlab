@@ -47,9 +47,23 @@ internal static class EveNativeGraphIdentity
             Text(writer, e.Id); Text(writer, e.SourceId); writer.Write(e.SourceAttribute);
             Text(writer, e.TargetId); writer.Write(e.TargetAttribute); writer.Write(e.Operation);
             writer.Write(e.PenaltyEligible); writer.Write(e.EffectId); Text(writer, e.PenaltyGroup);
-            writer.Write((byte)0); // All accepted T115 declarations have no formula.
+            Formula(writer, e.BoundFormula);
         }
         return Hash(stream);
+    }
+
+    private static void Formula(BinaryWriter writer, AttributeFormula? formula)
+    {
+        writer.Write(formula is not null);
+        if (formula is null) return;
+        writer.Write((int)formula.Operation); Number(writer, formula.Constant);
+        writer.Write(formula.Reference.HasValue);
+        if (formula.Reference is { } reference)
+        { Text(writer, reference.Item); writer.Write(reference.Attribute); }
+        writer.Write(formula.RequirePositive);
+        writer.Write(formula.Arguments?.Count ?? 0);
+        if (formula.Arguments is { } arguments)
+            foreach (var argument in arguments) Formula(writer, argument);
     }
 
     private static void Text(BinaryWriter writer, string text)

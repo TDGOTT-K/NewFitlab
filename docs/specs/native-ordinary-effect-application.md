@@ -14,14 +14,16 @@ online/overheated、可空 DeclaredState、完整 typeDogma/effect 来源和结�
 DeclaredState 缺失不伪造 false 声明；门控中读取缺失 active 的结果为 false。
 
 成功 Plan 不可外构，持有原 InstancePlan、身份、只读原序 Expansions、Coverage、SemanticBindings。
-每个选中的声明只调用一次 EveDeclarativeEffectExpansion；后置资源阶段追加可信effect16展开。
+每个选中的声明只调用一次 EveDeclarativeEffectExpansion；已核命令式导弹技能在原效果位置展开，
+后置资源阶段追加可信effect16展开，再按native-pilot-missile-damage绑定固定角色212公式。
 全部原对象直接交给
 `EveNativeGraphAdmission.CompileExpanded(plan.InstancePlan, data, plan.Expansions, queries)`。
 图入口保留自身查询预算和资格规则，应用成功并不承诺任意 roots 可编译。
 
 未知操作/选择器及 semantic payload 签名由 T115 原接口判定；保留原错误 Category/Code/Path/
 ModifierIndex/Detail/Source，不重写运算或第二套 selector。目标及边字段顺序完全保留。
-合法空目标返回 ResolvedNoTargets 并保留空边 Expansion；空 modifier 是缺失 adapter，绝不当空目标。
+合法空目标返回 ResolvedNoTargets 并保留空边 Expansion；未支持的空 modifier 是缺失 adapter，
+绝不当空目标。已核命令式技能由专用可信入口展开，不改变普通显式空声明 RequiresAdapter。
 失败 effect 不发布部分展开；全应用失败不发布任何 Plan，但继续原序分类后续效果、保存 coverage
 及此前/失败 effect 已产生的 semantic 诊断。Error 指向第一个失败的 coverage；各失败行保留自身错误。
 
@@ -44,8 +46,10 @@ ModifierIndex/Detail/Source，不重写运算或第二套 selector。目标及�
 5. gate 后的 microjump、entosis、reactive armor、hull energizer、breach control、utility
    尚未实现，选中时明确特殊能力拒绝；冻结本就在 gate 后检查，未选中为 InactiveState。
    精确 FOF/probe/deployed probe 及9/34/101 category1/2保留 OutsideStaticProjection。
-6. 非0/1/2/4/5返回 EFFECT_CATEGORY；空 modifier 返回 IMPERATIVE_EFFECT_ADAPTER_MISSING，
-   包含尚未实现的 cloaking/propulsion/missile/drone skill adapter；其余委托完整声明链。
+6. 非0/1/2/4/5返回 EFFECT_CATEGORY；空 modifier 中660/661/662/668且category16源type为
+   3320/3321/3322/3324/3325/3326/25719，按 native-imperative-missile-skills 生成原序伤害边。
+   其余空 modifier 返回 IMPERATIVE_EFFECT_ADAPTER_MISSING，包含尚未实现的
+   cloaking/propulsion/专精/drone skill adapter；非空声明委托完整声明链。
 
 特殊拒绝是本引擎明确的能力边界，不冒充冻结 helper 的已校验成功或具体错误。
 OutsideStaticProjection 只说明此效果不由普通静态声明链生成边，不证明完整配装/战斗/动作资格。
@@ -65,8 +69,10 @@ JumpPortal 正例/签名反例直接对冻结 ReviewedEffect；选中声明对�
 单效果 oracle 逐字段比边/semantic，并按64位检查实例属性；没有另建数值计算器。
 
 固定 Rifter：68 coverage，声明展开逐项 oracle 对照，可信原对象交给 CompileExpanded。
-固定 Caracal：64 coverage，8项技能空adapter明确拒绝，不发布 Plan；不静默跳过真实命令式效果。
+固定 Caracal：64 coverage，8项已核技能命令式效果在原序位置生成真实边，保原来源及semantic诊断。
 当前资源后置阶段已用T127参考比较五个合法Rifter完整共同图与全部根；
-Caracal技能及完整产品资格仍由后继衔接，不能从Rifter样本推断全部配装等价。
+Caracal七合法变体完整共同图和全部观察根沿同一入口逐位比较，含技能、资源、后置角色212公式。
+改变3324技能292的完整图控制及公式来源/解释另核；原冻结期望和严格比较器反例保持。
+其他未支持adapter仍失败无Plan，不能从这些样本推断全部配装等价或完整产品资格。
 T114 Effects/ChargeCompatibility/ActivationApplicability/Installation/Resources 五 Pending 均保持。
 CPU/PG负载边已有后置机制；资源容量、安装、兼容、战斗、完整技能adapter和正式产品注册未解除。

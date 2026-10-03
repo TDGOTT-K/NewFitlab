@@ -35,7 +35,10 @@ public static class EveOrdinaryEffectApplication
                         $"instances[{i}]/effects[{j}]", coverage.Count);
                 else if (state == EveOrdinaryEffectState.AppliedStatic)
                 {
-                    var result = EveDeclarativeEffectExpansion.Compile(instances, data, item.Id, reference.EffectId);
+                    var result = classification.MissileDamageAttribute is { } attribute
+                        ? new EveDeclarativeEffectResult(EveDeclarativeEffectPlan.ImperativeMissileSkill(
+                            instances, data, item, effect, attribute), null, [])
+                        : EveDeclarativeEffectExpansion.Compile(instances, data, item.Id, reference.EffectId);
                     bindings.AddRange(result.SemanticBindings);
                     if (result.Expansion is { } expansion)
                     {
@@ -58,6 +61,8 @@ public static class EveOrdinaryEffectApplication
         }
         var resourceError = EveOnlineResourceEdges.Append(instances, data, expansions);
         firstError ??= resourceError;
+        var pilotError = EvePilotMissileDamage.Append(instances, data, expansions);
+        firstError ??= pilotError;
         // Retain ordered diagnostics from all effects, but never publish a partial executable plan.
         return new(firstError is null ? new(instances, expansions, coverage, bindings) : null,
             firstError, coverage, bindings);

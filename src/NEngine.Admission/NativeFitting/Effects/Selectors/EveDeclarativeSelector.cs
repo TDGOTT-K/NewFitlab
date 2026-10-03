@@ -102,8 +102,11 @@ internal static class EveDeclarativeSelector
             "LocationGroupModifier" => i.LocationId == context && i.GroupId == m.GroupId,
             "LocationRequiredSkillModifier" => i.LocationId == context
                 && i.RequiredSkills.ContainsKey(m.SkillTypeId!.Value),
-            "OwnerRequiredSkillModifier" => i.OwnerId == context && i.RequiredSkills.ContainsKey(m.SkillTypeId!.Value),
+            "OwnerRequiredSkillModifier" => OwnerRequiresSkill(i, context, m.SkillTypeId!.Value),
             _ => false,
         }).OrderBy(i => i.Id, StringComparer.Ordinal).ToList();
     }
+
+    internal static bool OwnerRequiresSkill(EveFitInstance target, string owner, int skill)
+        => target.OwnerId == owner && target.RequiredSkills.ContainsKey(skill);
 }
