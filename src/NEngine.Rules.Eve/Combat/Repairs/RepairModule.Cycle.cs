@@ -26,8 +26,9 @@ internal sealed partial class RepairModule
             rows.Write(entity, row with { RetryAtUs = retry });
             context.Emit((int)EveEvent.ActivationFailed, ship, ship, entity, 0,
                 reason: (int)EveReason.InsufficientCapacitor);
-            context.Schedule(ModuleCycle.Activation(context.Id, entity, ModuleCycle.Due(row.ReadyAtUs, retry),
-                (int)RepairEvent.Activate));
+            if (row.Active)
+                context.Schedule(ModuleCycle.Activation(context.Id, entity, ModuleCycle.Due(row.ReadyAtUs, retry),
+                    (int)RepairEvent.Activate));
             return;
         }
         context.Send(EveModules.Id(EveModule.Capacitor), CapacitorApi.Spend(ship, entity, module.CapacitorCost));

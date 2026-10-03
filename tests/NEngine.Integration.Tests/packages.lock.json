@@ -167,7 +167,8 @@
         "type": "Project",
         "dependencies": {
           "NEngine.Dogma": "[0.1.0, )",
-          "NEngine.Kernel": "[0.1.0, )"
+          "NEngine.Kernel": "[0.1.0, )",
+          "NEngine.Rules.Eve": "[0.1.0, )"
         }
       },
       "nengine.dogma": {
@@ -187,6 +188,13 @@
       },
       "nengine.kernel": {
         "type": "Project"
+      },
+      "nengine.rules.eve": {
+        "type": "Project",
+        "dependencies": {
+          "NEngine.Dogma": "[0.1.0, )",
+          "NEngine.Kernel": "[0.1.0, )"
+        }
       },
       "nengine.rules.sample": {
         "type": "Project",

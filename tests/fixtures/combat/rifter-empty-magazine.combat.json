@@ -1,0 +1,2338 @@
+{
+  "fixture": "rifter-empty-magazine",
+  "scope": "No reserve: NO_AMMO deactivates the turret; the repairer keeps cycling.",
+  "sourceCommit": "d45e7547f6daba2a9d94707ac30d85b2e60b59c8",
+  "oracle": "patched",
+  "input": {
+    "seed": 17,
+    "ships": [
+      {
+        "id": "alpha",
+        "team": "alpha",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ],
+        "signatureRadius": 35,
+        "lockRange": 22500,
+        "damageTakenMultiplier": 1,
+        "capacitorCapacity": 250,
+        "capacitorRechargeSeconds": 125,
+        "capacitor": 250,
+        "shieldRechargeSeconds": 468.75,
+        "shield": {
+          "capacity": 450,
+          "hitpoints": 450,
+          "resonances": [
+            1,
+            0.5,
+            0.6,
+            0.8
+          ]
+        },
+        "armor": {
+          "capacity": 450,
+          "hitpoints": 90,
+          "resonances": [
+            0.4,
+            0.9,
+            0.75,
+            0.65
+          ]
+        },
+        "hull": {
+          "capacity": 437.5,
+          "hitpoints": 437.5,
+          "resonances": [
+            0.67,
+            0.67,
+            0.67,
+            0.67
+          ]
+        },
+        "lockedTargets": [
+          "zeta"
+        ],
+        "modules": [
+          {
+            "id": "gun1",
+            "kind": "turret",
+            "active": true,
+            "target": "zeta",
+            "damage": 15.8619140625,
+            "cycleUs": 1242000,
+            "range": 1280,
+            "capacitorCost": 0,
+            "profile": [
+              0,
+              0.2,
+              0.8,
+              0
+            ],
+            "tracking": 437.85,
+            "signatureResolution": 40000,
+            "falloff": 6450,
+            "ammo": 2,
+            "ammoPerActivation": 1,
+            "reloadCapacity": 200,
+            "reloadDurationUs": 10000000,
+            "automaticReload": true,
+            "reloadReserve": 0,
+            "repairLayer": null,
+            "repairAmount": 0,
+            "repairAtEnd": false
+          },
+          {
+            "id": "gun2",
+            "kind": "turret",
+            "active": true,
+            "target": "zeta",
+            "damage": 15.8619140625,
+            "cycleUs": 1242000,
+            "range": 1280,
+            "capacitorCost": 0,
+            "profile": [
+              0,
+              0.2,
+              0.8,
+              0
+            ],
+            "tracking": 437.85,
+            "signatureResolution": 40000,
+            "falloff": 6450,
+            "ammo": 2,
+            "ammoPerActivation": 1,
+            "reloadCapacity": 200,
+            "reloadDurationUs": 10000000,
+            "automaticReload": true,
+            "reloadReserve": 0,
+            "repairLayer": null,
+            "repairAmount": 0,
+            "repairAtEnd": false
+          },
+          {
+            "id": "gun3",
+            "kind": "turret",
+            "active": true,
+            "target": "zeta",
+            "damage": 15.8619140625,
+            "cycleUs": 1242000,
+            "range": 1280,
+            "capacitorCost": 0,
+            "profile": [
+              0,
+              0.2,
+              0.8,
+              0
+            ],
+            "tracking": 437.85,
+            "signatureResolution": 40000,
+            "falloff": 6450,
+            "ammo": 2,
+            "ammoPerActivation": 1,
+            "reloadCapacity": 200,
+            "reloadDurationUs": 10000000,
+            "automaticReload": true,
+            "reloadReserve": 0,
+            "repairLayer": null,
+            "repairAmount": 0,
+            "repairAtEnd": false
+          },
+          {
+            "id": "rep",
+            "kind": "localRepair",
+            "active": true,
+            "target": null,
+            "damage": 0,
+            "cycleUs": 4500000,
+            "range": 0,
+            "capacitorCost": 40,
+            "profile": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "tracking": 0,
+            "signatureResolution": 0,
+            "falloff": 0,
+            "ammo": 0,
+            "ammoPerActivation": 0,
+            "reloadCapacity": 0,
+            "reloadDurationUs": 0,
+            "automaticReload": false,
+            "reloadReserve": 0,
+            "repairLayer": "armor",
+            "repairAmount": 69,
+            "repairAtEnd": true
+          }
+        ]
+      },
+      {
+        "id": "zeta",
+        "team": "zeta",
+        "position": [
+          1500,
+          0,
+          0
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ],
+        "signatureRadius": 35,
+        "lockRange": 22500,
+        "damageTakenMultiplier": 1,
+        "capacitorCapacity": 250,
+        "capacitorRechargeSeconds": 125,
+        "capacitor": 250,
+        "shieldRechargeSeconds": 625,
+        "shield": {
+          "capacity": 450,
+          "hitpoints": 450,
+          "resonances": [
+            1,
+            0.5,
+            0.6,
+            0.8
+          ]
+        },
+        "armor": {
+          "capacity": 450,
+          "hitpoints": 450,
+          "resonances": [
+            0.4,
+            0.9,
+            0.75,
+            0.65
+          ]
+        },
+        "hull": {
+          "capacity": 350,
+          "hitpoints": 350,
+          "resonances": [
+            0.67,
+            0.67,
+            0.67,
+            0.67
+          ]
+        },
+        "lockedTargets": [
+          "alpha"
+        ],
+        "modules": [
+          {
+            "id": "gun1",
+            "kind": "turret",
+            "active": true,
+            "target": "alpha",
+            "damage": 15.8619140625,
+            "cycleUs": 1242000,
+            "range": 1280,
+            "capacitorCost": 0,
+            "profile": [
+              0,
+              0.2,
+              0.8,
+              0
+            ],
+            "tracking": 437.85,
+            "signatureResolution": 40000,
+            "falloff": 6450,
+            "ammo": 1,
+            "ammoPerActivation": 1,
+            "reloadCapacity": 200,
+            "reloadDurationUs": 10000000,
+            "automaticReload": true,
+            "reloadReserve": 0,
+            "repairLayer": null,
+            "repairAmount": 0,
+            "repairAtEnd": false
+          },
+          {
+            "id": "gun2",
+            "kind": "turret",
+            "active": true,
+            "target": "alpha",
+            "damage": 15.8619140625,
+            "cycleUs": 1242000,
+            "range": 1280,
+            "capacitorCost": 0,
+            "profile": [
+              0,
+              0.2,
+              0.8,
+              0
+            ],
+            "tracking": 437.85,
+            "signatureResolution": 40000,
+            "falloff": 6450,
+            "ammo": 1,
+            "ammoPerActivation": 1,
+            "reloadCapacity": 200,
+            "reloadDurationUs": 10000000,
+            "automaticReload": true,
+            "reloadReserve": 0,
+            "repairLayer": null,
+            "repairAmount": 0,
+            "repairAtEnd": false
+          },
+          {
+            "id": "gun3",
+            "kind": "turret",
+            "active": true,
+            "target": "alpha",
+            "damage": 15.8619140625,
+            "cycleUs": 1242000,
+            "range": 1280,
+            "capacitorCost": 0,
+            "profile": [
+              0,
+              0.2,
+              0.8,
+              0
+            ],
+            "tracking": 437.85,
+            "signatureResolution": 40000,
+            "falloff": 6450,
+            "ammo": 1,
+            "ammoPerActivation": 1,
+            "reloadCapacity": 200,
+            "reloadDurationUs": 10000000,
+            "automaticReload": true,
+            "reloadReserve": 0,
+            "repairLayer": null,
+            "repairAmount": 0,
+            "repairAtEnd": false
+          }
+        ]
+      }
+    ]
+  },
+  "boundaries": [
+    {
+      "timeUs": 0,
+      "events": 36,
+      "ships": [
+        {
+          "id": "alpha",
+          "shield": 4646195051110239077,
+          "armor": 4636033603912859648,
+          "hull": 4646404197586042880,
+          "capacitor": 4641592734702895104
+        },
+        {
+          "id": "zeta",
+          "shield": 4646103937231937285,
+          "armor": 4646624099911598080,
+          "hull": 4644864881307156480,
+          "capacitor": 4643000109586448384
+        }
+      ],
+      "modules": [
+        {
+          "id": "alpha/gun1",
+          "active": true,
+          "readyAtUs": 1242000,
+          "retryAtUs": null,
+          "activations": 1,
+          "ammo": 1,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "alpha/gun2",
+          "active": true,
+          "readyAtUs": 1242000,
+          "retryAtUs": null,
+          "activations": 1,
+          "ammo": 1,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "alpha/gun3",
+          "active": true,
+          "readyAtUs": 1242000,
+          "retryAtUs": null,
+          "activations": 1,
+          "ammo": 1,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "alpha/rep",
+          "active": true,
+          "readyAtUs": 4500000,
+          "retryAtUs": null,
+          "activations": 1,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "zeta/gun1",
+          "active": true,
+          "readyAtUs": 1242000,
+          "retryAtUs": null,
+          "activations": 1,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "zeta/gun2",
+          "active": true,
+          "readyAtUs": 1242000,
+          "retryAtUs": null,
+          "activations": 1,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "zeta/gun3",
+          "active": true,
+          "readyAtUs": 1242000,
+          "retryAtUs": null,
+          "activations": 1,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        }
+      ],
+      "repairs": [
+        {
+          "module": "alpha/rep",
+          "dueAtUs": 4500000
+        }
+      ]
+    },
+    {
+      "timeUs": 1000000,
+      "events": 36,
+      "ships": [
+        {
+          "id": "alpha",
+          "shield": 4646199540572988632,
+          "armor": 4636033603912859648,
+          "hull": 4646404197586042880,
+          "capacitor": 4641645609062600888
+        },
+        {
+          "id": "zeta",
+          "shield": 4646108012077292100,
+          "armor": 4646624099911598080,
+          "hull": 4644864881307156480,
+          "capacitor": 4643000109586448384
+        }
+      ],
+      "modules": [
+        {
+          "id": "alpha/gun1",
+          "active": true,
+          "readyAtUs": 1242000,
+          "retryAtUs": null,
+          "activations": 1,
+          "ammo": 1,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "alpha/gun2",
+          "active": true,
+          "readyAtUs": 1242000,
+          "retryAtUs": null,
+          "activations": 1,
+          "ammo": 1,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "alpha/gun3",
+          "active": true,
+          "readyAtUs": 1242000,
+          "retryAtUs": null,
+          "activations": 1,
+          "ammo": 1,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "alpha/rep",
+          "active": true,
+          "readyAtUs": 4500000,
+          "retryAtUs": null,
+          "activations": 1,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "zeta/gun1",
+          "active": true,
+          "readyAtUs": 1242000,
+          "retryAtUs": null,
+          "activations": 1,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "zeta/gun2",
+          "active": true,
+          "readyAtUs": 1242000,
+          "retryAtUs": null,
+          "activations": 1,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "zeta/gun3",
+          "active": true,
+          "readyAtUs": 1242000,
+          "retryAtUs": null,
+          "activations": 1,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        }
+      ],
+      "repairs": [
+        {
+          "module": "alpha/rep",
+          "dueAtUs": 4500000
+        }
+      ]
+    },
+    {
+      "timeUs": 2000000,
+      "events": 56,
+      "ships": [
+        {
+          "id": "alpha",
+          "shield": 4646203983726828562,
+          "armor": 4636033603912859648,
+          "hull": 4646404197586042880,
+          "capacitor": 4641696587759402367
+        },
+        {
+          "id": "zeta",
+          "shield": 4645688101070074530,
+          "armor": 4646624099911598080,
+          "hull": 4644864881307156480,
+          "capacitor": 4643000109586448384
+        }
+      ],
+      "modules": [
+        {
+          "id": "alpha/gun1",
+          "active": true,
+          "readyAtUs": 2484000,
+          "retryAtUs": null,
+          "activations": 2,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "alpha/gun2",
+          "active": true,
+          "readyAtUs": 2484000,
+          "retryAtUs": null,
+          "activations": 2,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "alpha/gun3",
+          "active": true,
+          "readyAtUs": 2484000,
+          "retryAtUs": null,
+          "activations": 2,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "alpha/rep",
+          "active": true,
+          "readyAtUs": 4500000,
+          "retryAtUs": null,
+          "activations": 1,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "zeta/gun1",
+          "active": false,
+          "readyAtUs": 1242000,
+          "retryAtUs": null,
+          "activations": 1,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "zeta/gun2",
+          "active": false,
+          "readyAtUs": 1242000,
+          "retryAtUs": null,
+          "activations": 1,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "zeta/gun3",
+          "active": false,
+          "readyAtUs": 1242000,
+          "retryAtUs": null,
+          "activations": 1,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        }
+      ],
+      "repairs": [
+        {
+          "module": "alpha/rep",
+          "dueAtUs": 4500000
+        }
+      ]
+    },
+    {
+      "timeUs": 3000000,
+      "events": 59,
+      "ships": [
+        {
+          "id": "alpha",
+          "shield": 4646208381035145084,
+          "armor": 4636033603912859648,
+          "hull": 4646404197586042880,
+          "capacitor": 4641745731471044521
+        },
+        {
+          "id": "zeta",
+          "shield": 4645695326523266132,
+          "armor": 4646624099911598080,
+          "hull": 4644864881307156480,
+          "capacitor": 4643000109586448384
+        }
+      ],
+      "modules": [
+        {
+          "id": "alpha/gun1",
+          "active": false,
+          "readyAtUs": 2484000,
+          "retryAtUs": null,
+          "activations": 2,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "alpha/gun2",
+          "active": false,
+          "readyAtUs": 2484000,
+          "retryAtUs": null,
+          "activations": 2,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "alpha/gun3",
+          "active": false,
+          "readyAtUs": 2484000,
+          "retryAtUs": null,
+          "activations": 2,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "alpha/rep",
+          "active": true,
+          "readyAtUs": 4500000,
+          "retryAtUs": null,
+          "activations": 1,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "zeta/gun1",
+          "active": false,
+          "readyAtUs": 1242000,
+          "retryAtUs": null,
+          "activations": 1,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "zeta/gun2",
+          "active": false,
+          "readyAtUs": 1242000,
+          "retryAtUs": null,
+          "activations": 1,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "zeta/gun3",
+          "active": false,
+          "readyAtUs": 1242000,
+          "retryAtUs": null,
+          "activations": 1,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        }
+      ],
+      "repairs": [
+        {
+          "module": "alpha/rep",
+          "dueAtUs": 4500000
+        }
+      ]
+    },
+    {
+      "timeUs": 4000000,
+      "events": 59,
+      "ships": [
+        {
+          "id": "alpha",
+          "shield": 4646212732956997862,
+          "armor": 4636033603912859648,
+          "hull": 4646404197586042880,
+          "capacitor": 4641793099545699590
+        },
+        {
+          "id": "zeta",
+          "shield": 4645702498096453046,
+          "armor": 4646624099911598080,
+          "hull": 4644864881307156480,
+          "capacitor": 4643000109586448384
+        }
+      ],
+      "modules": [
+        {
+          "id": "alpha/gun1",
+          "active": false,
+          "readyAtUs": 2484000,
+          "retryAtUs": null,
+          "activations": 2,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "alpha/gun2",
+          "active": false,
+          "readyAtUs": 2484000,
+          "retryAtUs": null,
+          "activations": 2,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "alpha/gun3",
+          "active": false,
+          "readyAtUs": 2484000,
+          "retryAtUs": null,
+          "activations": 2,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "alpha/rep",
+          "active": true,
+          "readyAtUs": 4500000,
+          "retryAtUs": null,
+          "activations": 1,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "zeta/gun1",
+          "active": false,
+          "readyAtUs": 1242000,
+          "retryAtUs": null,
+          "activations": 1,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "zeta/gun2",
+          "active": false,
+          "readyAtUs": 1242000,
+          "retryAtUs": null,
+          "activations": 1,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "zeta/gun3",
+          "active": false,
+          "readyAtUs": 1242000,
+          "retryAtUs": null,
+          "activations": 1,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        }
+      ],
+      "repairs": [
+        {
+          "module": "alpha/rep",
+          "dueAtUs": 4500000
+        }
+      ]
+    },
+    {
+      "timeUs": 5000000,
+      "events": 62,
+      "ships": [
+        {
+          "id": "alpha",
+          "shield": 4646217039947153445,
+          "armor": 4639798331726364672,
+          "hull": 4646404197586042880,
+          "capacitor": 4640455696000773792
+        },
+        {
+          "id": "zeta",
+          "shield": 4645709616160337588,
+          "armor": 4646624099911598080,
+          "hull": 4644864881307156480,
+          "capacitor": 4643000109586448384
+        }
+      ],
+      "modules": [
+        {
+          "id": "alpha/gun1",
+          "active": false,
+          "readyAtUs": 2484000,
+          "retryAtUs": null,
+          "activations": 2,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "alpha/gun2",
+          "active": false,
+          "readyAtUs": 2484000,
+          "retryAtUs": null,
+          "activations": 2,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "alpha/gun3",
+          "active": false,
+          "readyAtUs": 2484000,
+          "retryAtUs": null,
+          "activations": 2,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "alpha/rep",
+          "active": true,
+          "readyAtUs": 9000000,
+          "retryAtUs": null,
+          "activations": 2,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "zeta/gun1",
+          "active": false,
+          "readyAtUs": 1242000,
+          "retryAtUs": null,
+          "activations": 1,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "zeta/gun2",
+          "active": false,
+          "readyAtUs": 1242000,
+          "retryAtUs": null,
+          "activations": 1,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "zeta/gun3",
+          "active": false,
+          "readyAtUs": 1242000,
+          "retryAtUs": null,
+          "activations": 1,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        }
+      ],
+      "repairs": [
+        {
+          "module": "alpha/rep",
+          "dueAtUs": 9000000
+        }
+      ]
+    },
+    {
+      "timeUs": 6000000,
+      "events": 62,
+      "ships": [
+        {
+          "id": "alpha",
+          "shield": 4646221302456118640,
+          "armor": 4639798331726364672,
+          "hull": 4646404197586042880,
+          "capacitor": 4640547301020947348
+        },
+        {
+          "id": "zeta",
+          "shield": 4645716681083598709,
+          "armor": 4646624099911598080,
+          "hull": 4644864881307156480,
+          "capacitor": 4643000109586448384
+        }
+      ],
+      "modules": [
+        {
+          "id": "alpha/gun1",
+          "active": false,
+          "readyAtUs": 2484000,
+          "retryAtUs": null,
+          "activations": 2,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "alpha/gun2",
+          "active": false,
+          "readyAtUs": 2484000,
+          "retryAtUs": null,
+          "activations": 2,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "alpha/gun3",
+          "active": false,
+          "readyAtUs": 2484000,
+          "retryAtUs": null,
+          "activations": 2,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "alpha/rep",
+          "active": true,
+          "readyAtUs": 9000000,
+          "retryAtUs": null,
+          "activations": 2,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "zeta/gun1",
+          "active": false,
+          "readyAtUs": 1242000,
+          "retryAtUs": null,
+          "activations": 1,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "zeta/gun2",
+          "active": false,
+          "readyAtUs": 1242000,
+          "retryAtUs": null,
+          "activations": 1,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "zeta/gun3",
+          "active": false,
+          "readyAtUs": 1242000,
+          "retryAtUs": null,
+          "activations": 1,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        }
+      ],
+      "repairs": [
+        {
+          "module": "alpha/rep",
+          "dueAtUs": 9000000
+        }
+      ]
+    },
+    {
+      "timeUs": 7000000,
+      "events": 62,
+      "ships": [
+        {
+          "id": "alpha",
+          "shield": 4646225520930173771,
+          "armor": 4639798331726364672,
+          "hull": 4646404197586042880,
+          "capacitor": 4640635941747677044
+        },
+        {
+          "id": "zeta",
+          "shield": 4645723693232893359,
+          "armor": 4646624099911598080,
+          "hull": 4644864881307156480,
+          "capacitor": 4643000109586448384
+        }
+      ],
+      "modules": [
+        {
+          "id": "alpha/gun1",
+          "active": false,
+          "readyAtUs": 2484000,
+          "retryAtUs": null,
+          "activations": 2,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "alpha/gun2",
+          "active": false,
+          "readyAtUs": 2484000,
+          "retryAtUs": null,
+          "activations": 2,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "alpha/gun3",
+          "active": false,
+          "readyAtUs": 2484000,
+          "retryAtUs": null,
+          "activations": 2,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "alpha/rep",
+          "active": true,
+          "readyAtUs": 9000000,
+          "retryAtUs": null,
+          "activations": 2,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "zeta/gun1",
+          "active": false,
+          "readyAtUs": 1242000,
+          "retryAtUs": null,
+          "activations": 1,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "zeta/gun2",
+          "active": false,
+          "readyAtUs": 1242000,
+          "retryAtUs": null,
+          "activations": 1,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "zeta/gun3",
+          "active": false,
+          "readyAtUs": 1242000,
+          "retryAtUs": null,
+          "activations": 1,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        }
+      ],
+      "repairs": [
+        {
+          "module": "alpha/rep",
+          "dueAtUs": 9000000
+        }
+      ]
+    },
+    {
+      "timeUs": 8000000,
+      "events": 62,
+      "ships": [
+        {
+          "id": "alpha",
+          "shield": 4646229695811405839,
+          "armor": 4639798331726364672,
+          "hull": 4646404197586042880,
+          "capacitor": 4640721686161099686
+        },
+        {
+          "id": "zeta",
+          "shield": 4645730652972858057,
+          "armor": 4646624099911598080,
+          "hull": 4644864881307156480,
+          "capacitor": 4643000109586448384
+        }
+      ],
+      "modules": [
+        {
+          "id": "alpha/gun1",
+          "active": false,
+          "readyAtUs": 2484000,
+          "retryAtUs": null,
+          "activations": 2,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "alpha/gun2",
+          "active": false,
+          "readyAtUs": 2484000,
+          "retryAtUs": null,
+          "activations": 2,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "alpha/gun3",
+          "active": false,
+          "readyAtUs": 2484000,
+          "retryAtUs": null,
+          "activations": 2,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "alpha/rep",
+          "active": true,
+          "readyAtUs": 9000000,
+          "retryAtUs": null,
+          "activations": 2,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "zeta/gun1",
+          "active": false,
+          "readyAtUs": 1242000,
+          "retryAtUs": null,
+          "activations": 1,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "zeta/gun2",
+          "active": false,
+          "readyAtUs": 1242000,
+          "retryAtUs": null,
+          "activations": 1,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "zeta/gun3",
+          "active": false,
+          "readyAtUs": 1242000,
+          "retryAtUs": null,
+          "activations": 1,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        }
+      ],
+      "repairs": [
+        {
+          "module": "alpha/rep",
+          "dueAtUs": 9000000
+        }
+      ]
+    },
+    {
+      "timeUs": 9000000,
+      "events": 65,
+      "ships": [
+        {
+          "id": "alpha",
+          "shield": 4646233827537741581,
+          "armor": 4642226053400494080,
+          "hull": 4646404197586042880,
+          "capacitor": 4639397228402008933
+        },
+        {
+          "id": "zeta",
+          "shield": 4645737560666110688,
+          "armor": 4646624099911598080,
+          "hull": 4644864881307156480,
+          "capacitor": 4643000109586448384
+        }
+      ],
+      "modules": [
+        {
+          "id": "alpha/gun1",
+          "active": false,
+          "readyAtUs": 2484000,
+          "retryAtUs": null,
+          "activations": 2,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "alpha/gun2",
+          "active": false,
+          "readyAtUs": 2484000,
+          "retryAtUs": null,
+          "activations": 2,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "alpha/gun3",
+          "active": false,
+          "readyAtUs": 2484000,
+          "retryAtUs": null,
+          "activations": 2,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "alpha/rep",
+          "active": true,
+          "readyAtUs": 13500000,
+          "retryAtUs": null,
+          "activations": 3,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "zeta/gun1",
+          "active": false,
+          "readyAtUs": 1242000,
+          "retryAtUs": null,
+          "activations": 1,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "zeta/gun2",
+          "active": false,
+          "readyAtUs": 1242000,
+          "retryAtUs": null,
+          "activations": 1,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "zeta/gun3",
+          "active": false,
+          "readyAtUs": 1242000,
+          "retryAtUs": null,
+          "activations": 1,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        }
+      ],
+      "repairs": [
+        {
+          "module": "alpha/rep",
+          "dueAtUs": 13500000
+        }
+      ]
+    },
+    {
+      "timeUs": 10000000,
+      "events": 65,
+      "ships": [
+        {
+          "id": "alpha",
+          "shield": 4646237916542980416,
+          "armor": 4642226053400494080,
+          "hull": 4646404197586042880,
+          "capacitor": 4639520720992510990
+        },
+        {
+          "id": "zeta",
+          "shield": 4645744416673252513,
+          "armor": 4646624099911598080,
+          "hull": 4644864881307156480,
+          "capacitor": 4643000109586448384
+        }
+      ],
+      "modules": [
+        {
+          "id": "alpha/gun1",
+          "active": false,
+          "readyAtUs": 2484000,
+          "retryAtUs": null,
+          "activations": 2,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "alpha/gun2",
+          "active": false,
+          "readyAtUs": 2484000,
+          "retryAtUs": null,
+          "activations": 2,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "alpha/gun3",
+          "active": false,
+          "readyAtUs": 2484000,
+          "retryAtUs": null,
+          "activations": 2,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "alpha/rep",
+          "active": true,
+          "readyAtUs": 13500000,
+          "retryAtUs": null,
+          "activations": 3,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "zeta/gun1",
+          "active": false,
+          "readyAtUs": 1242000,
+          "retryAtUs": null,
+          "activations": 1,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "zeta/gun2",
+          "active": false,
+          "readyAtUs": 1242000,
+          "retryAtUs": null,
+          "activations": 1,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "zeta/gun3",
+          "active": false,
+          "readyAtUs": 1242000,
+          "retryAtUs": null,
+          "activations": 1,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        }
+      ],
+      "repairs": [
+        {
+          "module": "alpha/rep",
+          "dueAtUs": 13500000
+        }
+      ]
+    },
+    {
+      "timeUs": 11000000,
+      "events": 65,
+      "ships": [
+        {
+          "id": "alpha",
+          "shield": 4646241963256827288,
+          "armor": 4642226053400494080,
+          "hull": 4646404197586042880,
+          "capacitor": 4639640738237734533
+        },
+        {
+          "id": "zeta",
+          "shield": 4645751221352870383,
+          "armor": 4646624099911598080,
+          "hull": 4644864881307156480,
+          "capacitor": 4643000109586448384
+        }
+      ],
+      "modules": [
+        {
+          "id": "alpha/gun1",
+          "active": false,
+          "readyAtUs": 2484000,
+          "retryAtUs": null,
+          "activations": 2,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "alpha/gun2",
+          "active": false,
+          "readyAtUs": 2484000,
+          "retryAtUs": null,
+          "activations": 2,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "alpha/gun3",
+          "active": false,
+          "readyAtUs": 2484000,
+          "retryAtUs": null,
+          "activations": 2,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "alpha/rep",
+          "active": true,
+          "readyAtUs": 13500000,
+          "retryAtUs": null,
+          "activations": 3,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "zeta/gun1",
+          "active": false,
+          "readyAtUs": 1242000,
+          "retryAtUs": null,
+          "activations": 1,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "zeta/gun2",
+          "active": false,
+          "readyAtUs": 1242000,
+          "retryAtUs": null,
+          "activations": 1,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "zeta/gun3",
+          "active": false,
+          "readyAtUs": 1242000,
+          "retryAtUs": null,
+          "activations": 1,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        }
+      ],
+      "repairs": [
+        {
+          "module": "alpha/rep",
+          "dueAtUs": 13500000
+        }
+      ]
+    },
+    {
+      "timeUs": 12000000,
+      "events": 65,
+      "ships": [
+        {
+          "id": "alpha",
+          "shield": 4646245968104925371,
+          "armor": 4642226053400494080,
+          "hull": 4646404197586042880,
+          "capacitor": 4639757311318076192
+        },
+        {
+          "id": "zeta",
+          "shield": 4645757975061539158,
+          "armor": 4646624099911598080,
+          "hull": 4644864881307156480,
+          "capacitor": 4643000109586448384
+        }
+      ],
+      "modules": [
+        {
+          "id": "alpha/gun1",
+          "active": false,
+          "readyAtUs": 2484000,
+          "retryAtUs": null,
+          "activations": 2,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "alpha/gun2",
+          "active": false,
+          "readyAtUs": 2484000,
+          "retryAtUs": null,
+          "activations": 2,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "alpha/gun3",
+          "active": false,
+          "readyAtUs": 2484000,
+          "retryAtUs": null,
+          "activations": 2,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "alpha/rep",
+          "active": true,
+          "readyAtUs": 13500000,
+          "retryAtUs": null,
+          "activations": 3,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "zeta/gun1",
+          "active": false,
+          "readyAtUs": 1242000,
+          "retryAtUs": null,
+          "activations": 1,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "zeta/gun2",
+          "active": false,
+          "readyAtUs": 1242000,
+          "retryAtUs": null,
+          "activations": 1,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        },
+        {
+          "id": "zeta/gun3",
+          "active": false,
+          "readyAtUs": 1242000,
+          "retryAtUs": null,
+          "activations": 1,
+          "ammo": 0,
+          "reloadDueUs": null,
+          "reloadReserved": 0,
+          "reserve": 0
+        }
+      ],
+      "repairs": [
+        {
+          "module": "alpha/rep",
+          "dueAtUs": 13500000
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "timeUs": 0,
+      "kind": "Activated",
+      "source": "alpha",
+      "target": "zeta",
+      "entity": "gun1",
+      "amount": 0,
+      "reason": null,
+      "cause": null
+    },
+    {
+      "timeUs": 0,
+      "kind": "AmmunitionConsumed",
+      "source": "alpha",
+      "target": null,
+      "entity": "gun1",
+      "amount": 4607182418800017408,
+      "reason": null,
+      "cause": "1"
+    },
+    {
+      "timeUs": 0,
+      "kind": "WeaponSampled",
+      "source": "alpha",
+      "target": "zeta",
+      "entity": "gun1",
+      "amount": 4625119081837415629,
+      "reason": null,
+      "cause": "1"
+    },
+    {
+      "timeUs": 0,
+      "kind": "TurretResolved",
+      "source": "alpha",
+      "target": "zeta",
+      "entity": "gun1",
+      "amount": 4625834858376133879,
+      "reason": "HIT",
+      "cause": "1"
+    },
+    {
+      "timeUs": 0,
+      "kind": "Activated",
+      "source": "alpha",
+      "target": "zeta",
+      "entity": "gun2",
+      "amount": 0,
+      "reason": null,
+      "cause": null
+    },
+    {
+      "timeUs": 0,
+      "kind": "AmmunitionConsumed",
+      "source": "alpha",
+      "target": null,
+      "entity": "gun2",
+      "amount": 4607182418800017408,
+      "reason": null,
+      "cause": "5"
+    },
+    {
+      "timeUs": 0,
+      "kind": "WeaponSampled",
+      "source": "alpha",
+      "target": "zeta",
+      "entity": "gun2",
+      "amount": 4625119081837415629,
+      "reason": null,
+      "cause": "5"
+    },
+    {
+      "timeUs": 0,
+      "kind": "TurretResolved",
+      "source": "alpha",
+      "target": "zeta",
+      "entity": "gun2",
+      "amount": 4622916813926434658,
+      "reason": "HIT",
+      "cause": "5"
+    },
+    {
+      "timeUs": 0,
+      "kind": "Activated",
+      "source": "alpha",
+      "target": "zeta",
+      "entity": "gun3",
+      "amount": 0,
+      "reason": null,
+      "cause": null
+    },
+    {
+      "timeUs": 0,
+      "kind": "AmmunitionConsumed",
+      "source": "alpha",
+      "target": null,
+      "entity": "gun3",
+      "amount": 4607182418800017408,
+      "reason": null,
+      "cause": "9"
+    },
+    {
+      "timeUs": 0,
+      "kind": "WeaponSampled",
+      "source": "alpha",
+      "target": "zeta",
+      "entity": "gun3",
+      "amount": 4625119081837415629,
+      "reason": null,
+      "cause": "9"
+    },
+    {
+      "timeUs": 0,
+      "kind": "TurretResolved",
+      "source": "alpha",
+      "target": "zeta",
+      "entity": "gun3",
+      "amount": 4626537294353273221,
+      "reason": "HIT",
+      "cause": "9"
+    },
+    {
+      "timeUs": 0,
+      "kind": "Activated",
+      "source": "alpha",
+      "target": "alpha",
+      "entity": "rep",
+      "amount": 4630826316843712512,
+      "reason": null,
+      "cause": null
+    },
+    {
+      "timeUs": 0,
+      "kind": "RepairScheduled",
+      "source": "alpha",
+      "target": "alpha",
+      "entity": "repair-13",
+      "amount": 4634555860285128704,
+      "reason": "end",
+      "cause": "13"
+    },
+    {
+      "timeUs": 0,
+      "kind": "Activated",
+      "source": "zeta",
+      "target": "alpha",
+      "entity": "gun1",
+      "amount": 0,
+      "reason": null,
+      "cause": null
+    },
+    {
+      "timeUs": 0,
+      "kind": "AmmunitionConsumed",
+      "source": "zeta",
+      "target": null,
+      "entity": "gun1",
+      "amount": 4607182418800017408,
+      "reason": null,
+      "cause": "15"
+    },
+    {
+      "timeUs": 0,
+      "kind": "WeaponSampled",
+      "source": "zeta",
+      "target": "alpha",
+      "entity": "gun1",
+      "amount": 4625119081837415629,
+      "reason": null,
+      "cause": "15"
+    },
+    {
+      "timeUs": 0,
+      "kind": "TurretResolved",
+      "source": "zeta",
+      "target": "alpha",
+      "entity": "gun1",
+      "amount": 4624811784435431286,
+      "reason": "HIT",
+      "cause": "15"
+    },
+    {
+      "timeUs": 0,
+      "kind": "Activated",
+      "source": "zeta",
+      "target": "alpha",
+      "entity": "gun2",
+      "amount": 0,
+      "reason": null,
+      "cause": null
+    },
+    {
+      "timeUs": 0,
+      "kind": "AmmunitionConsumed",
+      "source": "zeta",
+      "target": null,
+      "entity": "gun2",
+      "amount": 4607182418800017408,
+      "reason": null,
+      "cause": "19"
+    },
+    {
+      "timeUs": 0,
+      "kind": "WeaponSampled",
+      "source": "zeta",
+      "target": "alpha",
+      "entity": "gun2",
+      "amount": 4625119081837415629,
+      "reason": null,
+      "cause": "19"
+    },
+    {
+      "timeUs": 0,
+      "kind": "TurretResolved",
+      "source": "zeta",
+      "target": "alpha",
+      "entity": "gun2",
+      "amount": 4621128163660214755,
+      "reason": "HIT",
+      "cause": "19"
+    },
+    {
+      "timeUs": 0,
+      "kind": "Activated",
+      "source": "zeta",
+      "target": "alpha",
+      "entity": "gun3",
+      "amount": 0,
+      "reason": null,
+      "cause": null
+    },
+    {
+      "timeUs": 0,
+      "kind": "AmmunitionConsumed",
+      "source": "zeta",
+      "target": null,
+      "entity": "gun3",
+      "amount": 4607182418800017408,
+      "reason": null,
+      "cause": "23"
+    },
+    {
+      "timeUs": 0,
+      "kind": "WeaponSampled",
+      "source": "zeta",
+      "target": "alpha",
+      "entity": "gun3",
+      "amount": 4625119081837415629,
+      "reason": null,
+      "cause": "23"
+    },
+    {
+      "timeUs": 0,
+      "kind": "TurretResolved",
+      "source": "zeta",
+      "target": "alpha",
+      "entity": "gun3",
+      "amount": 4625748690692071256,
+      "reason": "HIT",
+      "cause": "23"
+    },
+    {
+      "timeUs": 0,
+      "kind": "DamageRequested",
+      "source": "zeta",
+      "target": "alpha",
+      "entity": null,
+      "amount": 4624811784435431286,
+      "reason": null,
+      "cause": "15"
+    },
+    {
+      "timeUs": 0,
+      "kind": "DamageRequested",
+      "source": "zeta",
+      "target": "alpha",
+      "entity": null,
+      "amount": 4621128163660214755,
+      "reason": null,
+      "cause": "19"
+    },
+    {
+      "timeUs": 0,
+      "kind": "DamageRequested",
+      "source": "zeta",
+      "target": "alpha",
+      "entity": null,
+      "amount": 4625748690692071256,
+      "reason": null,
+      "cause": "23"
+    },
+    {
+      "timeUs": 0,
+      "kind": "DamageAdjusted",
+      "source": null,
+      "target": "alpha",
+      "entity": null,
+      "amount": 4631114731811002882,
+      "reason": "MODE_DAMAGE_TAKEN",
+      "cause": null
+    },
+    {
+      "timeUs": 0,
+      "kind": "LayeredDamageResolved",
+      "source": null,
+      "target": "alpha",
+      "entity": null,
+      "amount": 4627557998503872944,
+      "reason": null,
+      "cause": null
+    },
+    {
+      "timeUs": 0,
+      "kind": "DamageRequested",
+      "source": "alpha",
+      "target": "zeta",
+      "entity": null,
+      "amount": 4625834858376133879,
+      "reason": null,
+      "cause": "1"
+    },
+    {
+      "timeUs": 0,
+      "kind": "DamageRequested",
+      "source": "alpha",
+      "target": "zeta",
+      "entity": null,
+      "amount": 4622916813926434658,
+      "reason": null,
+      "cause": "5"
+    },
+    {
+      "timeUs": 0,
+      "kind": "DamageRequested",
+      "source": "alpha",
+      "target": "zeta",
+      "entity": null,
+      "amount": 4626537294353273221,
+      "reason": null,
+      "cause": "9"
+    },
+    {
+      "timeUs": 0,
+      "kind": "DamageAdjusted",
+      "source": null,
+      "target": "zeta",
+      "entity": null,
+      "amount": 4632371474959993110,
+      "reason": "MODE_DAMAGE_TAKEN",
+      "cause": null
+    },
+    {
+      "timeUs": 0,
+      "kind": "LayeredDamageResolved",
+      "source": null,
+      "target": "zeta",
+      "entity": null,
+      "amount": 4629015820556701616,
+      "reason": null,
+      "cause": null
+    },
+    {
+      "timeUs": 1242000,
+      "kind": "Activated",
+      "source": "alpha",
+      "target": "zeta",
+      "entity": "gun1",
+      "amount": 0,
+      "reason": null,
+      "cause": null
+    },
+    {
+      "timeUs": 1242000,
+      "kind": "AmmunitionConsumed",
+      "source": "alpha",
+      "target": null,
+      "entity": "gun1",
+      "amount": 4607182418800017408,
+      "reason": null,
+      "cause": "37"
+    },
+    {
+      "timeUs": 1242000,
+      "kind": "WeaponSampled",
+      "source": "alpha",
+      "target": "zeta",
+      "entity": "gun1",
+      "amount": 4625119081837415629,
+      "reason": null,
+      "cause": "37"
+    },
+    {
+      "timeUs": 1242000,
+      "kind": "TurretResolved",
+      "source": "alpha",
+      "target": "zeta",
+      "entity": "gun1",
+      "amount": 4623238752809297371,
+      "reason": "HIT",
+      "cause": "37"
+    },
+    {
+      "timeUs": 1242000,
+      "kind": "Activated",
+      "source": "alpha",
+      "target": "zeta",
+      "entity": "gun2",
+      "amount": 0,
+      "reason": null,
+      "cause": null
+    },
+    {
+      "timeUs": 1242000,
+      "kind": "AmmunitionConsumed",
+      "source": "alpha",
+      "target": null,
+      "entity": "gun2",
+      "amount": 4607182418800017408,
+      "reason": null,
+      "cause": "41"
+    },
+    {
+      "timeUs": 1242000,
+      "kind": "WeaponSampled",
+      "source": "alpha",
+      "target": "zeta",
+      "entity": "gun2",
+      "amount": 4625119081837415629,
+      "reason": null,
+      "cause": "41"
+    },
+    {
+      "timeUs": 1242000,
+      "kind": "TurretResolved",
+      "source": "alpha",
+      "target": "zeta",
+      "entity": "gun2",
+      "amount": 4626597059170694787,
+      "reason": "HIT",
+      "cause": "41"
+    },
+    {
+      "timeUs": 1242000,
+      "kind": "Activated",
+      "source": "alpha",
+      "target": "zeta",
+      "entity": "gun3",
+      "amount": 0,
+      "reason": null,
+      "cause": null
+    },
+    {
+      "timeUs": 1242000,
+      "kind": "AmmunitionConsumed",
+      "source": "alpha",
+      "target": null,
+      "entity": "gun3",
+      "amount": 4607182418800017408,
+      "reason": null,
+      "cause": "45"
+    },
+    {
+      "timeUs": 1242000,
+      "kind": "WeaponSampled",
+      "source": "alpha",
+      "target": "zeta",
+      "entity": "gun3",
+      "amount": 4625119081837415629,
+      "reason": null,
+      "cause": "45"
+    },
+    {
+      "timeUs": 1242000,
+      "kind": "TurretResolved",
+      "source": "alpha",
+      "target": "zeta",
+      "entity": "gun3",
+      "amount": 4620858616551754307,
+      "reason": "HIT",
+      "cause": "45"
+    },
+    {
+      "timeUs": 1242000,
+      "kind": "ActivationFailed",
+      "source": "zeta",
+      "target": "alpha",
+      "entity": "gun1",
+      "amount": null,
+      "reason": "NO_AMMO",
+      "cause": null
+    },
+    {
+      "timeUs": 1242000,
+      "kind": "ActivationFailed",
+      "source": "zeta",
+      "target": "alpha",
+      "entity": "gun2",
+      "amount": null,
+      "reason": "NO_AMMO",
+      "cause": null
+    },
+    {
+      "timeUs": 1242000,
+      "kind": "ActivationFailed",
+      "source": "zeta",
+      "target": "alpha",
+      "entity": "gun3",
+      "amount": null,
+      "reason": "NO_AMMO",
+      "cause": null
+    },
+    {
+      "timeUs": 1242000,
+      "kind": "DamageRequested",
+      "source": "alpha",
+      "target": "zeta",
+      "entity": null,
+      "amount": 4623238752809297371,
+      "reason": null,
+      "cause": "37"
+    },
+    {
+      "timeUs": 1242000,
+      "kind": "DamageRequested",
+      "source": "alpha",
+      "target": "zeta",
+      "entity": null,
+      "amount": 4626597059170694787,
+      "reason": null,
+      "cause": "41"
+    },
+    {
+      "timeUs": 1242000,
+      "kind": "DamageRequested",
+      "source": "alpha",
+      "target": "zeta",
+      "entity": null,
+      "amount": 4620858616551754307,
+      "reason": null,
+      "cause": "45"
+    },
+    {
+      "timeUs": 1242000,
+      "kind": "DamageAdjusted",
+      "source": null,
+      "target": "zeta",
+      "entity": null,
+      "amount": 4631078271366666057,
+      "reason": "MODE_DAMAGE_TAKEN",
+      "cause": null
+    },
+    {
+      "timeUs": 1242000,
+      "kind": "LayeredDamageResolved",
+      "source": null,
+      "target": "zeta",
+      "entity": null,
+      "amount": 4627515704388442224,
+      "reason": null,
+      "cause": null
+    },
+    {
+      "timeUs": 2484000,
+      "kind": "ActivationFailed",
+      "source": "alpha",
+      "target": "zeta",
+      "entity": "gun1",
+      "amount": null,
+      "reason": "NO_AMMO",
+      "cause": null
+    },
+    {
+      "timeUs": 2484000,
+      "kind": "ActivationFailed",
+      "source": "alpha",
+      "target": "zeta",
+      "entity": "gun2",
+      "amount": null,
+      "reason": "NO_AMMO",
+      "cause": null
+    },
+    {
+      "timeUs": 2484000,
+      "kind": "ActivationFailed",
+      "source": "alpha",
+      "target": "zeta",
+      "entity": "gun3",
+      "amount": null,
+      "reason": "NO_AMMO",
+      "cause": null
+    },
+    {
+      "timeUs": 4500000,
+      "kind": "RepairApplied",
+      "source": "alpha",
+      "target": "alpha",
+      "entity": "repair-13",
+      "amount": 4634555860285128704,
+      "reason": null,
+      "cause": "13"
+    },
+    {
+      "timeUs": 4500000,
+      "kind": "Activated",
+      "source": "alpha",
+      "target": "alpha",
+      "entity": "rep",
+      "amount": 4630826316843712512,
+      "reason": null,
+      "cause": null
+    },
+    {
+      "timeUs": 4500000,
+      "kind": "RepairScheduled",
+      "source": "alpha",
+      "target": "alpha",
+      "entity": "repair-61",
+      "amount": 4634555860285128704,
+      "reason": "end",
+      "cause": "61"
+    },
+    {
+      "timeUs": 9000000,
+      "kind": "RepairApplied",
+      "source": "alpha",
+      "target": "alpha",
+      "entity": "repair-61",
+      "amount": 4634555860285128704,
+      "reason": null,
+      "cause": "61"
+    },
+    {
+      "timeUs": 9000000,
+      "kind": "Activated",
+      "source": "alpha",
+      "target": "alpha",
+      "entity": "rep",
+      "amount": 4630826316843712512,
+      "reason": null,
+      "cause": null
+    },
+    {
+      "timeUs": 9000000,
+      "kind": "RepairScheduled",
+      "source": "alpha",
+      "target": "alpha",
+      "entity": "repair-64",
+      "amount": 4634555860285128704,
+      "reason": "end",
+      "cause": "64"
+    }
+  ]
+}

@@ -102,7 +102,7 @@ public sealed class PhasePlanTests
             else table.Write(new(0, 0), sink.Read(new(0, 0)));
         }
         public void Apply(in DeferredCommand command, ModuleContext context) =>
-            table.Write(new(0, 0), new Row(table.Read(new(0, 0)).Value * 10 + command.Data.A));
+            table.Write(new(0, 0), new Row(table.Read(new(0, 0)).Value * 10 + command.Data.Value));
         public void Settle(ModuleContext context) { }
     }
 }

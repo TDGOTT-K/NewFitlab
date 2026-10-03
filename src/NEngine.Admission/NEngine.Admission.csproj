@@ -5,5 +5,6 @@
   <ItemGroup>
     <ProjectReference Include="../NEngine.Kernel/NEngine.Kernel.csproj" />
     <ProjectReference Include="../NEngine.Dogma/NEngine.Dogma.csproj" />
+    <ProjectReference Include="../NEngine.Rules.Eve/NEngine.Rules.Eve.csproj" />
   </ItemGroup>
 </Project>
