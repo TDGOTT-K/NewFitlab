@@ -41,7 +41,7 @@ internal static class NativeFixtureExporter
         source.Tables("static-skills-3503375-v1");
         var work = Path.Combine(destination, ".native-work", Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(work);
-        var store = Store(source, work);
+        var store = NativeFixtureStore.Create(source, work);
         var cases = new List<object>();
         foreach (var family in new[] { "rifter", "caracal-heavy" })
         {
@@ -77,8 +77,12 @@ internal static class NativeFixtureExporter
         });
         return 0;
     }
+}
 
-    private static SdeStore Store(NativeFixtureSource source, string work)
+/// <summary>Imports the merged exact-record SDE subset into a fresh store; shared by the fixture tools.</summary>
+internal static class NativeFixtureStore
+{
+    internal static SdeStore Create(NativeFixtureSource source, string work)
     {
         var archive = Path.Combine(work, "fixture.zip");
         using (var zip = ZipFile.Open(archive, ZipArchiveMode.Create))
