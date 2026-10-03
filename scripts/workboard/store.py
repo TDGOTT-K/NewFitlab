@@ -52,26 +52,29 @@ class Board:
     def claims(self):
         return {row["task"]: dict(row) for row in self.db.execute("SELECT * FROM claims ORDER BY task")}
 
-    def input_stamp(self, task):
+    def input_stamp(self, task, *, discovery=None):
         machine = task.get("machine_read", [])
-        assets = machine_files(self.root, task)
+        assets = machine_files(self.root, task, discovery=discovery)
         scopes = task["read"] + task["write"] + [task["card"]] + machine + assets
-        stamp = fingerprint(self.root, scopes)
+        stamp = fingerprint(self.root, scopes, discovery=discovery)
         if machine:
             stamp["machine_read"] = machine
         return stamp
 
-    def accepted(self, tasks, plan=None, *, evidence=None):
+    def accepted(self, tasks, plan=None, *, evidence=None, discovery=None):
+        if discovery is not None:
+            discovery.check_root(self.root)
         result = {}
         if evidence is None:
-            evidence = catalog(self.root, plan["suites"]) if plan else []
+            evidence = catalog(self.root, plan["suites"], discovery=discovery) if plan else []
         by_id = {item["id"]: item for item in evidence}
         rows = self.db.execute("SELECT * FROM acceptances ORDER BY task").fetchall()
         for row in rows:
             task = tasks.get(row["task"])
             if task:
                 try:
-                    stamp = self.input_stamp(task)
+                    stamp = (self.input_stamp(task) if discovery is None
+                             else self.input_stamp(task, discovery=discovery))
                 except ValueError:
                     stamp = None
                 proof = json.loads(row["evidence"])

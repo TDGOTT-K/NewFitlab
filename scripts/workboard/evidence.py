@@ -10,7 +10,7 @@ import uuid
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from .model import fingerprint, git, read_json, write_json
+from .model import AssetDiscovery, fingerprint, git, read_json, write_json
 
 
 def file_hash(path):
@@ -108,7 +108,11 @@ def _inspect(root, result, spec, source):
             "path": "evidence/" + result["id"] + "/result.json"}
 
 
-def catalog(root, suites):
+def catalog(root, suites, *, discovery=None):
+    if discovery is None:
+        with AssetDiscovery(root) as discovery:
+            return catalog(root, suites, discovery=discovery)
+    discovery.check_root(root)
     results = []
     sources = {}
     for path in sorted((Path(root) / "evidence").glob("*/result.json")):
@@ -118,7 +122,8 @@ def catalog(root, suites):
         if spec:
             key = (tuple(spec["inputs"]), json.dumps(spec.get("asset_inputs", []), sort_keys=True))
             if key not in sources:
-                sources[key] = fingerprint(root, spec["inputs"], spec.get("asset_inputs", ()))
+                sources[key] = fingerprint(root, spec["inputs"], spec.get("asset_inputs", ()),
+                                           discovery=discovery)
             source = sources[key]
         results.append(_inspect(root, result, spec, source))
     return results

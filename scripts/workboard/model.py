@@ -42,10 +42,65 @@ def files(root):
     return sorted(set(p for p in data.decode("utf-8").split("\0") if p))
 
 
-def machine_files(root, task, required=True):
+class AssetDiscovery:
+    """Names only, owned by one explicit read operation; never cache bytes or admission results."""
+    def __init__(self, root):
+        self.root = Path(root).resolve()
+        self._active = None
+        self._files = None
+        self._machines = {}
+
+    def __enter__(self):
+        if self._active is not None:
+            raise ValueError("asset discovery cannot be reopened")
+        self._active = True
+        return self
+
+    def __exit__(self, *args):
+        self._active = False
+        self._machines.clear()
+
+    def check_root(self, root):
+        if not self._active or Path(root).resolve() != self.root:
+            raise ValueError("asset discovery requires its active operation and workspace root")
+
+    def names(self, root):
+        self.check_root(root)
+        if self._files is None:
+            self._files = tuple(files(root))
+        return self._files
+
+    def machine(self, root, task, required):
+        self.check_root(root)
+        scopes = _machine_scopes(task)
+        key = (tuple(scopes), task.get("card"))
+        if key not in self._machines:
+            self._machines[key] = tuple(_discover_machine(root, task, False, discovery=self))
+        names = self._machines[key]
+        if required:
+            for scope in scopes:
+                if scope.endswith("/") and not (self.root / scope).is_dir():
+                    raise ValueError("missing machine material directory: " + scope)
+            for name in names:
+                if not (self.root / name).is_file():
+                    raise ValueError("missing machine material file: " + name)
+        return list(names)
+
+
+def _machine_scopes(task):
     scopes = task.get("machine_read", [])
     if not isinstance(scopes, list) or any(not isinstance(s, str) for s in scopes):
         raise ValueError("machine_read must be a list of fixture paths")
+    return scopes
+
+
+def machine_files(root, task, required=True, *, discovery=None):
+    return (_discover_machine(root, task, required) if discovery is None
+            else discovery.machine(root, task, required))
+
+
+def _discover_machine(root, task, required, *, discovery=None):
+    scopes = _machine_scopes(task)
     root = Path(root).resolve()
     names = set()
     for scope in scopes:
@@ -73,7 +128,7 @@ def machine_files(root, task, required=True):
                         names.add(child.resolve().relative_to(root).as_posix())
                     else:
                         raise ValueError("unsupported machine material: " + name)
-            for name in files(root):
+            for name in files(root) if discovery is None else discovery.names(root):
                 if Path(name).is_relative_to(Path(scope)):
                     child = _machine_path(root, name)
                     _machine_suffix(name)
@@ -134,10 +189,10 @@ def _asset_files(root, declarations):
     return names
 
 
-def fingerprint(root, scopes, asset_inputs=()):
+def fingerprint(root, scopes, asset_inputs=(), *, discovery=None):
     root = Path(root)
     result = {}
-    candidates = set(files(root))
+    candidates = set(files(root) if discovery is None else discovery.names(root))
     assets = _asset_files(root, asset_inputs)
     candidates.update(assets)
     # Explicit ignored assets (e.g. frozen oracle DLLs) are inputs too, unlike arbitrary build outputs.
@@ -153,7 +208,7 @@ def fingerprint(root, scopes, asset_inputs=()):
     plan_path = root / "docs/plan/tasks.json"
     if plan_path.is_file():
         for task in read_json(plan_path).get("tasks", []):
-            for name in machine_files(root, task, required=False):
+            for name in machine_files(root, task, required=False, discovery=discovery):
                 if any(contains(scope, name) for scope in scopes):
                     candidates.add(name)
     for name in sorted(candidates):
@@ -169,7 +224,9 @@ def fingerprint(root, scopes, asset_inputs=()):
     return {"sha256": hashlib.sha256(payload).hexdigest(), "files": result}
 
 
-def load_plan(root):
+def load_plan(root, *, discovery=None):
+    if discovery is not None:
+        discovery.check_root(root)
     plan = read_json(Path(root) / "docs/plan/tasks.json")
     tasks = {t["id"]: t for t in plan["tasks"]}
     if len(tasks) != len(plan["tasks"]):
@@ -190,7 +247,7 @@ def load_plan(root):
         for path in task["write"] + task["read"] + task.get("oracle_read", []) + [task["card"]]:
             if not safe_path(path):
                 raise ValueError("unsafe task path: " + path)
-        machine_files(root, task, required=False)
+        machine_files(root, task, required=False, discovery=discovery)
         if not (Path(root) / task["card"]).is_file():
             raise ValueError("missing task card: " + task["card"])
         for suite in task["suites"]:
@@ -206,11 +263,12 @@ def load_plan(root):
     return plan, tasks
 
 
-def packet(root, task):
+def packet(root, task, *, discovery=None):
     if task["read_budget_bytes"] > 300000:
         raise ValueError("read packet exceeds conservative context budget")
-    machine = machine_files(root, task, required=False)
-    names = [p for p in files(root) if any(contains(s, p) for s in task["read"] + [task["card"]])]
+    machine = machine_files(root, task, required=False, discovery=discovery)
+    candidates = files(root) if discovery is None else discovery.names(root)
+    names = [p for p in candidates if any(contains(s, p) for s in task["read"] + [task["card"]])]
     for name in task.get("oracle_read", []):
         if not (Path(root) / name).is_file():
             raise ValueError("missing frozen read material; run ./ne.ps1 oracle: " + name)
