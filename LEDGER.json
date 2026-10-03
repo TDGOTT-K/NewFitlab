@@ -170,6 +170,8 @@
       "native_explicit_graph_base": "b0f86d5c03089d7cc7b868f6d7fbbd7e5dd0bed4",
       "native_explicit_graph_epoch": 1,
       "native_static_service_scope": "docs/requests/T900/native-static-service.md",
+      "native_static_service_task": "T117",
+      "native_static_service_gate": "native_static_service_contract_review",
       "sequence": "真实图冷查询与来源绑定；原生request/固定数据构图；Host及实际步骤解释",
       "product_decisions": "兼容/校准提交/部署等未决不阻挡只读计算；依赖政策的实现仍等待客户决定",
       "combat_migration_gate": "unchanged"
