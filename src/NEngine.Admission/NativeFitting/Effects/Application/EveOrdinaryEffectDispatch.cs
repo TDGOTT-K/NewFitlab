@@ -1,0 +1,70 @@
+using NEngine.Admission.EveStaticData;
+
+namespace NEngine.Admission.NativeFitting;
+
+internal static class EveOrdinaryEffectDispatch
+{
+    internal readonly record struct Classification(EveOrdinaryEffectState State, string? Code = null);
+    private static Classification Unsupported(string code = "ORDINARY_SPECIAL_CAPABILITY_UNSUPPORTED")
+        => new(EveOrdinaryEffectState.Unsupported, code);
+
+    internal static Classification Classify(EveFitInstancePlan plan, AdmittedEveStaticData data,
+        EveFitInstance item, EveTypeEffect reference, EveEffectMetadata effect, bool active)
+    {
+        var id = effect.Record.Id;
+        var category = effect.CategoryId;
+        if (id == 132 && item.CategoryId == 16) return new(EveOrdinaryEffectState.ExternalSkillState);
+        if (id is 12 or 13 or 11 or 2663 or 16 or 40 or 42)
+            return new(EveOrdinaryEffectState.InstallationMarker);
+
+        // Frozen dispatch performs these validations BEFORE the ordinary state gate.
+        // Until their adapters are implemented, even an inactive source is a capability rejection.
+        if (BeforeGate(item, id)) return Unsupported();
+        if (item.CategoryId == 8 && item.GroupId is 90 or 863 or 864 && id == 2971)
+            return new(EveOrdinaryEffectState.OutsideStaticProjection);
+        if (item.CategoryId == 8 && item.TypeId == 32782 && id == 103)
+        {
+            var launcher = plan.Instances.SingleOrDefault(i => i.Id == item.OtherId);
+            if (launcher?.TypeId != 44102 || effect.Name != "defenderMissileLaunching" || category != 1)
+                return Unsupported("EVE_DEFENDER_SOURCE");
+            return new(item.Online ? EveOrdinaryEffectState.OutsideStaticProjection
+                : EveOrdinaryEffectState.InactiveState);
+        }
+        if (item.CategoryId == 7 && item.GroupId == 4807 && id == 101
+            || item.CategoryId == 8 && item.GroupId == 4808 && id == 12174)
+            return new(item.Online ? EveOrdinaryEffectState.OutsideStaticProjection
+                : EveOrdinaryEffectState.InactiveState);
+
+        if (category == 4 && !item.Online || category == 5 && !item.Overheated
+            || category is 1 or 2 && (!active || !reference.IsDefault
+                && !(id is 2152 or 3674 && EveOrdinaryJumpPortal.Reviewed(data, item) == id)))
+            return new(EveOrdinaryEffectState.InactiveState);
+
+        if (item.CategoryId == 7 && AfterGate(id)) return Unsupported();
+        if (item.CategoryId == 8 && category == 1
+            && (item.GroupId is 394 or 395 or 396 && id == 104 && effect.Name == "fofMissileLaunching"
+                || item.GroupId == 479 && id == 3793 && effect.Name == "probeLaunching"
+                || item.GroupId is 548 or 4088 && id == 127 && effect.Name == "torpedoLaunching"))
+            return new(EveOrdinaryEffectState.OutsideStaticProjection);
+        if (id is 9 or 34 or 101 && category is 1 or 2)
+            return new(EveOrdinaryEffectState.OutsideStaticProjection);
+        if (category is not (0 or 1 or 2 or 4 or 5)) return Unsupported("EFFECT_CATEGORY");
+        if (effect.Modifiers.Count == 0) return Unsupported("IMPERATIVE_EFFECT_ADAPTER_MISSING");
+        return new(EveOrdinaryEffectState.AppliedStatic);
+    }
+
+    private static bool BeforeGate(EveFitInstance item, int id)
+        => id is 38 or 8037 or 6995
+        || item.CategoryId == 8 && item.GroupId == 908 && id is 6848 or 6849
+        || item.CategoryId == 7 && (item.GroupId == 53 && id == 10
+            || item.GroupId == 862 && id == 101 || item.GroupId == 76 && id == 48
+            || item.GroupId == 1770 && id is 6732 or 6733 or 6734 or 6735 or 6736
+            || id is 2670 or 6184 or 6187 or 6197 or 6425 or 6426 or 3380 or 8117 or 8121
+                or 39 or 5934 or 6422 or 6423 or 6424 or 6427 or 6470
+                or 7166 or 4 or 26 or 27 or 6185 or 6186 or 6188 or 4936 or 5275 or 6651 or 6652);
+
+    private static bool AfterGate(int id)
+        => id is 4921 or 6208 or 12126 or 6063 or 4928 or 6484 or 12916
+            or 67 or 2726 or 1738 or 2757 or 46 or 47 or 8364 or 54 or 55 or 2255
+            or 6476 or 6477 or 6478 or 6479 or 6481 or 6482 or 6513 or 6428 or 6714;
+}

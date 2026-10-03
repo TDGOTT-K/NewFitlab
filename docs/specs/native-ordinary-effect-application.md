@@ -1,0 +1,69 @@
+# 普通效果应用
+
+`EveOrdinaryEffectApplication.Compile(instances, data)` 消费真实 T114 计划和同身份 T113 数据。
+Binding 全字段、SubsetSha256、SourceManifestSha256 不同先返回 DATA_BINDING；同身份不同对象可用。
+生产资格由通用声明操作、选择器、状态顺序与冻结特殊分支决定，不按样本 TypeId/效果元数据放行。
+范围仅为现有普通准入可达的 ship/module/charge/skill；没有新增 implant、drone、context 等入口。
+
+## 应用与输出
+
+按 Instances 原 ordinal、TypeDogma.Effects 原 ordinal 遍历，不排序、去重或从请求重建实例。
+TypeId=0 的 pilot 跳过；没有 typeDogma 或空 effects 不生成虚构效果。
+coverage 保存实例/效果 ordinal、source/type/group/category、effect ID/name/category/default、
+online/overheated、可空 DeclaredState、完整 typeDogma/effect 来源和结果/目标数/错误。
+DeclaredState 缺失不伪造 false 声明；门控中读取缺失 active 的结果为 false。
+
+成功 Plan 不可外构，持有原 InstancePlan、身份、只读原序 Expansions、Coverage、SemanticBindings。
+每个选中的声明只调用一次 EveDeclarativeEffectExpansion；其原对象直接交给
+`EveNativeGraphAdmission.CompileExpanded(plan.InstancePlan, data, plan.Expansions, queries)`。
+图入口保留自身查询预算和资格规则，应用成功并不承诺任意 roots 可编译。
+
+未知操作/选择器及 semantic payload 签名由 T115 原接口判定；保留原错误 Category/Code/Path/
+ModifierIndex/Detail/Source，不重写运算或第二套 selector。目标及边字段顺序完全保留。
+合法空目标返回 ResolvedNoTargets 并保留空边 Expansion；空 modifier 是缺失 adapter，绝不当空目标。
+失败 effect 不发布部分展开；全应用失败不发布任何 Plan，但继续原序分类后续效果、保存 coverage
+及此前/失败 effect 已产生的 semantic 诊断。Error 指向第一个失败的 coverage；各失败行保留自身错误。
+
+## 冻结优先级
+
+源为 d45e7547 的 EveFitting.cs:447–692/1033 及 T125 已封存 dispatch 来源。
+
+1. skill category16/effect132 为 ExternalSkillState；12/13/11/2663/16/40/42 为 InstallationMarker。
+   它们先于状态、类别与声明检查，不以“空声明”猜标记。
+2. 冻结在 gate 前校验的特殊分支尚无 adapter，返回 ORDINARY_SPECIAL_CAPABILITY_UNSUPPORTED。
+   包括 energy turret、bomb launcher、injector、smartbomb、Vorton、entropic、local sensor、energy、
+   EWAR、focused interdiction、interdiction emitter、nullifier、warp stabilizer/disruption、
+   disruption、remote sensor、ECM、repairs、command burst。不能用 inactive 隐藏其资格缺口。
+3. 冻结直接分支保留：bomb charge 90/863/864 的2971；defender charge32782/103 必须父44102、
+   精确 name/category；breacher 4807/101、4808/12174 按 Online 判 Outside/Inactive。
+4. 普通 gate：category4要求 Online，5要求 Overheated，1/2要求 Active 且 IsDefault，
+   只有冻结精确 ReviewedEffect 允许非default jump portal。category0不受此 gate 过滤。
+   JumpPortal group/effect/name/guid/flags/禁止字段/两modifier/显式值及单位签名按冻结原样保留；
+   不把 group/type 或仅 effect ID 当通过条件。
+5. gate 后的 microjump、entosis、reactive armor、hull energizer、breach control、utility
+   尚未实现，选中时明确特殊能力拒绝；冻结本就在 gate 后检查，未选中为 InactiveState。
+   精确 FOF/probe/deployed probe 及9/34/101 category1/2保留 OutsideStaticProjection。
+6. 非0/1/2/4/5返回 EFFECT_CATEGORY；空 modifier 返回 IMPERATIVE_EFFECT_ADAPTER_MISSING，
+   包含尚未实现的 cloaking/propulsion/missile/drone skill adapter；其余委托完整声明链。
+
+特殊拒绝是本引擎明确的能力边界，不冒充冻结 helper 的已校验成功或具体错误。
+OutsideStaticProjection 只说明此效果不由普通静态声明链生成边，不证明完整配装/战斗/动作资格。
+ExternalSkillState 仅分类本效果；不能据此断言整个冻结图没有其他阶段生成的技能边。
+InstallationMarker 同样不表示完整冻结图无边：T127 已实测 Rifter 的 online 资源阶段生成
+`(module.gun1,16)` 边，offline/reversed 首个来源分别为 gun2/gyro1；本效果 dispatch 不生成这些边。
+T129 必须明确处理该真实差距，不能删除冻结边来让普通效果 Plan 冒充完整配装图。
+
+## 当前验证范围
+
+控制均先经 T113 文件/身份/引用准入，再经 T114 实例准入，无手造 Admitted 对象。
+覆盖同机制不同 type/source、-1…7操作、五selector、other/structure空上下文、未知操作/domain/func、
+marker/skill优先级、online/active/hot/default组合、gate前特殊拒绝、gate后特殊边界、空adapter、
+后项失败及诊断原序、上游状态/重复引用拒绝、同身份对象与异Plan不可复用展开。
+JumpPortal 正例/签名反例直接对冻结 ReviewedEffect；选中声明对既有独立 EffectOracle。
+单效果 oracle 逐字段比边/semantic，并按64位检查实例属性；没有另建数值计算器。
+
+固定 Rifter：68 coverage，声明展开逐项 oracle 对照，可信原对象交给 CompileExpanded。
+固定 Caracal：64 coverage，8项技能空adapter明确拒绝，不发布 Plan；不静默跳过真实命令式效果。
+本卡不证明完整自动图与公开冻结编译等价；共同投影及其余阶段边由 T127/T129 衔接验收。
+T114 Effects/ChargeCompatibility/ActivationApplicability/Installation/Resources 五 Pending 均保持。
+CPU/PG、安装容量、兼容、战斗、完整技能 adapter 和正式产品注册不由本卡解除。

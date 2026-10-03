@@ -1,0 +1,63 @@
+using NEngine.Admission.EveStaticData;
+
+namespace NEngine.Admission.NativeFitting;
+
+public static class EveOrdinaryEffectApplication
+{
+    public static EveOrdinaryEffectResult Compile(EveFitInstancePlan instances, AdmittedEveStaticData data)
+    {
+        var coverage = new List<EveOrdinaryEffectCoverage>();
+        var bindings = new List<EveDeclarativeSemanticBinding>();
+        var expansions = new List<EveDeclarativeEffectPlan>();
+        if (instances.Binding != data.Binding || instances.SubsetSha256 != data.SubsetSha256
+            || instances.SourceManifestSha256 != data.SourceManifestSha256)
+            return new(null, new(EveOrdinaryEffectFailure.DataBinding, "DATA_BINDING", "data"), coverage, bindings);
+        EveOrdinaryEffectError? firstError = null;
+        var dogma = data.TypeDogma.ToDictionary(d => d.Record.Id);
+        var effects = data.Effects.ToDictionary(e => e.Record.Id);
+        var states = instances.DeclaredStates.ToDictionary(s => s.InstanceId, StringComparer.Ordinal);
+        for (var i = 0; i < instances.Instances.Count; i++)
+        {
+            var item = instances.Instances[i];
+            if (item.TypeId == 0 || !dogma.TryGetValue(item.TypeId, out var typeDogma)) continue;
+            states.TryGetValue(item.Id, out var declared);
+            for (var j = 0; j < typeDogma.Effects.Count; j++)
+            {
+                var reference = typeDogma.Effects[j];
+                var effect = effects[reference.EffectId];
+                var classification = EveOrdinaryEffectDispatch.Classify(instances, data, item, reference,
+                    effect, declared?.Active == true);
+                EveOrdinaryEffectError? error = null;
+                var state = classification.State;
+                int? targets = null;
+                if (classification.Code is { } code)
+                    error = new(EveOrdinaryEffectFailure.Capability, code,
+                        $"instances[{i}]/effects[{j}]", coverage.Count);
+                else if (state == EveOrdinaryEffectState.AppliedStatic)
+                {
+                    var result = EveDeclarativeEffectExpansion.Compile(instances, data, item.Id, reference.EffectId);
+                    bindings.AddRange(result.SemanticBindings);
+                    if (result.Expansion is { } expansion)
+                    {
+                        expansions.Add(expansion);
+                        targets = expansion.Edges.Count;
+                        if (targets == 0) state = EveOrdinaryEffectState.ResolvedNoTargets;
+                    }
+                    else
+                    {
+                        state = EveOrdinaryEffectState.Unsupported;
+                        error = new(EveOrdinaryEffectFailure.Declaration, result.Error!.Code,
+                            result.Error.Path, coverage.Count, result.Error);
+                    }
+                }
+                firstError ??= error;
+                coverage.Add(new(i, j, item.Id, item.TypeId, item.GroupId, item.CategoryId, reference.EffectId,
+                    effect.Name, effect.CategoryId, reference.IsDefault, item.Online, item.Overheated, declared,
+                    typeDogma.Record, effect.Record, state, targets, error));
+            }
+        }
+        // Retain ordered diagnostics from all effects, but never publish a partial executable plan.
+        return new(firstError is null ? new(instances, expansions, coverage, bindings) : null,
+            firstError, coverage, bindings);
+    }
+}
