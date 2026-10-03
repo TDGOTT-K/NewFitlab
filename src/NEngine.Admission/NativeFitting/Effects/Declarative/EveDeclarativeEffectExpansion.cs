@@ -45,7 +45,7 @@ public static class EveDeclarativeEffectExpansion
                         source.CategoryId == 7 && source.Id != "mode" && effect.CategoryId != 5,
                         effectId, effectId == 2302 ? "damage_control" : "default"));
             }
-            return new(new(instances, data, source, effect, edges), null, bindings);
+            return new(new(instances, data, source, effect, edges, bindings), null, bindings);
         }
         catch (EveDeclarativeException ex) { return new(null, ex.Error, bindings); }
     }

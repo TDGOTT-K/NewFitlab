@@ -39,3 +39,11 @@ T103 只编写冻结静态图的输入适配和少量真实夹具，使用当前
 运行机制接法见 `docs/specs/attribute-runtime.md`。
 运行守卫条件环、改变查询根顺序后的缓存故障语义、完整 SDE/编辑事务仍需专门任务和架构评审。
 对 Unsupported 场景记录最小图，不用返回默认值、删边或无条件拒绝所有深图来绕过差分。
+
+## 有序前缀入口
+
+CompilePrefix(graph, roots)返回GraphPrefixCompileResult：Value为成功前缀，StoppedRootIndex为
+首个不支持根的原索引（全部成功为-1），Error/Location保留原因。结构或无效根错误无Value。
+只验证一次全图、顺序遍历根并构造一次程序；失败根已发现的局部依赖回滚，成功根缓存保留。
+普通Compile仍保持全成全败契约。输入调用期间不可变，输出不持有可变输入；不暴露半成品builder。
+快照及原生查询共同使用此入口，不各自重编译越来越长的根列表。

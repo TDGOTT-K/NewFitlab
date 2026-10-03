@@ -8,19 +8,19 @@
   "read": [
     "AGENTS.md",
     "ARCHITECTURE.md",
-    "README.md",
     "LEDGER.json",
     "docs/START.md",
-    "docs/requests/T900/combat-mainline.md",
-    "docs/specs/combat-authoring.md",
     "docs/COORDINATOR.md",
     "docs/COORDINATION.md",
     "docs/ACCEPTANCE.md",
-    "docs/plan/tasks.json",
-    "docs/plan/requirements.json",
-    "docs/plan/coordinator.json"
+    "docs/plan/next-wave.md",
+    "docs/requests/T900/architecture-realignment.md"
   ],
-  "first_wave_priority": ["T101", "T102", "T104", "T107", "T109"],
-  "pilot": "one ready task after explicit execution authorization",
-  "unverified_transport": ["real model authentication", "shared board write permissions", "worker lifecycle"]
+  "first_wave_priority": [
+    "T127",
+    "T128",
+    "T129"
+  ],
+  "pilot": "T101 completed; only repeat transport checks after a concrete environment change",
+  "unverified_transport": []
 }

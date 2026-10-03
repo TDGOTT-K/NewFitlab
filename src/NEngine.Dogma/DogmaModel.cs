@@ -34,6 +34,10 @@ public sealed record GraphCompileResult(CompiledAttributeGraph? Value, GraphErro
     public bool Compiled => Error == GraphError.None;
 }
 
+/// <summary>Value is the supported prefix, even when a later root hits an unsupported shape.</summary>
+public sealed record GraphPrefixCompileResult(CompiledAttributeGraph? Value, int StoppedRootIndex,
+    GraphError Error, string Location);
+
 public sealed class CompiledAttributeGraph
 {
     private readonly AttributeKey[] keys;

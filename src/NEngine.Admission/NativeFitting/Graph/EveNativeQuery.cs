@@ -10,7 +10,7 @@ internal static class EveNativeQueryPlanner
     internal static EveNativeGraphAdmissionResult Create(EveFitInstancePlan plan,
         EveNativeEffectSelection[] selections, StaticAttributeQuery[] queries,
         List<EveDeclarativeEffectPlan> expansions, List<EveDeclarativeSemanticBinding> bindings,
-        List<EveNativeEdgeSource> edges, AttributeGraph graph, CompiledAttributeGraph compiled)
+        List<EveNativeEdgeSource> edges, AttributeGraph graph)
     {
         var items = plan.Instances.ToDictionary(i => i.Id, StringComparer.Ordinal);
         var definitions = plan.Definitions.ToDictionary(d => d.Record.Id);
@@ -35,25 +35,25 @@ internal static class EveNativeQueryPlanner
             var origin = hasExplicit ? item!.Attributes[query.AttributeId].Origin
                 : definition?.DefaultValue is not null ? "declared_dogma_default" : null;
             var location = $"queries[{i}]";
-            if (status is null && unsupported < 0)
-            {
-                roots.Add(query.Key);
-                var candidate = DogmaProgramCompiler.Compile(graph, roots);
-                if (candidate.Compiled) { compiled = candidate.Value!; indices.Add(i); }
-                else
-                {
-                    roots.RemoveAt(roots.Count - 1);
-                    if (candidate.Error is not (GraphError.UnsupportedCycle or GraphError.UnsupportedQueryDepth))
-                        return new(null, new(EveNativeGraphFailure.Graph, "graph",
-                            GraphError: candidate.Error, Location: candidate.Location), bindings.AsReadOnly());
-                    unsupported = i;
-                    status = candidate.Error == GraphError.UnsupportedCycle
-                        ? StaticQueryStatus.UnsupportedCycle : StaticQueryStatus.UnsupportedQueryDepth;
-                    location = candidate.Location;
-                }
-            }
+            if (status is null) { roots.Add(query.Key); indices.Add(i); }
             preparations[i] = new(query, definition, item, origin,
                 modifiers ?? Array.Empty<EveNativeEdgeSource>(), status, location);
+        }
+        var prefix = DogmaProgramCompiler.CompilePrefix(graph, roots);
+        if (prefix.Value is null)
+            return new(null, new(EveNativeGraphFailure.Graph, "graph", GraphError: prefix.Error,
+                Location: prefix.Location), bindings.AsReadOnly());
+        var compiled = prefix.Value;
+        if (prefix.StoppedRootIndex >= 0)
+        {
+            unsupported = indices[prefix.StoppedRootIndex];
+            preparations[unsupported] = preparations[unsupported] with
+            {
+                Status = prefix.Error == GraphError.UnsupportedCycle
+                    ? StaticQueryStatus.UnsupportedCycle : StaticQueryStatus.UnsupportedQueryDepth,
+                Location = prefix.Location,
+            };
+            indices.RemoveRange(prefix.StoppedRootIndex, indices.Count - prefix.StoppedRootIndex);
         }
         var queryPlan = new AdmittedEveNativeQuery(plan, Array.AsReadOnly(selections), Array.AsReadOnly(queries),
             expansions.AsReadOnly(), bindings.AsReadOnly(), preparations, compiled, indices.ToArray(), unsupported,

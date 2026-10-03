@@ -17,7 +17,16 @@
 
 ## 检查预算
 
-固定套件在 tasks.json：build 180 秒，dotnet 180 秒，tooling 120 秒，oracle 60 秒，handoff 60 秒。
+验证按变更选择：纯治理文档用handoff；来源调查用固定可执行探针和来源检查，新增C#测试则
+build/dotnet；生产代码用build/dotnet及实际领域差分；工具变更加tooling。
+不为游标、普通补读和文档提交重复数值。指纹未变可复用证据，源码变化按影响重验。
+进程时间是防挂死预算，不是产品1秒tick硬约束。测试规模增长时主控先测瓶颈、固定新规模及
+合理预算再修订套件，原失败不可追认；数值断言、故障和产品性能要求不能放宽。
+参考资格先于验收：先跑真实输入到冻结入口，核清成功/拒绝、完整图和裁剪图，再确定共同
+语义投影及其余来源核查。合同不成立应明确修订，不要求执行者无限修夹具。
+
+
+当前固定套件在 tasks.json：build 180 秒，dotnet 300 秒，tooling 120 秒，oracle 60 秒，handoff 60 秒。
 T105 额外必需 patched-oracle 60 秒，只检查预先生成并封存的完整隔离资产；无关基础卡不依赖它。
 global dotnet 直接绑定 patched 清单、实际工具/helper 及完整源/输出资产；
 尚未生成时仅记 MISSING，不要求无消费者的基础 checkout 提前生成或接受 patched。
@@ -51,3 +60,7 @@ cherry-pick 则提供实际集成提交映射，逐文件核对原产物 blob、
 - Windows 固定范围的隔离数学参考接受以 T105 current 为准；完整 DetMath、完整 EVE 消费与跨平台未验收。
 
 这些是明确后续任务，不是把本次准备的完成口径偷换成只写方案。
+
+当前dotnet的300秒是1056项测试规模的有界进程预算：独立921项集成诊断约150秒，另含还原/构建
+及架构/内核测试；原180秒失败保留于dotnet-ec7068fa83d1，不追认通过。诊断原TRX见
+ evidence/realignment-measurement/measurement.json。未改任何测试、容差、跳过策略或每tick产品指标。

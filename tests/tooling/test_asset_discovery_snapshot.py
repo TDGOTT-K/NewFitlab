@@ -215,7 +215,8 @@ class AssetDiscoverySnapshotTests(BoardCase):
             self.assertEqual(2, lists.call_count)
             self.assertEqual(4, discoveries.call_count)
         self.assertEqual(["T2"], first["ready"])
-        self.assertEqual(["T1", "T2"], second["ready"])
+        self.assertEqual(["T2"], second["ready"])
+        self.assertIn("T1", second["revalidation_required"])
         self.assertTrue(first["evidence"]["one"]["current"])
         self.assertFalse(second["evidence"]["one"]["current"])
 

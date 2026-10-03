@@ -104,7 +104,12 @@ class Board:
                   if key in tasks and claim["state"] in ("running", "submitted", "blocked")]
         ready = []
         for task in tasks.values():
+            if task.get("lifecycle") == "historical":
+                continue
             if task["kind"] == "execution" and not plan["execution_enabled"]:
+                continue
+            # Stale evidence requires revalidation, not a second implementation of accepted work.
+            if claims.get(task["id"], {}).get("state") == "accepted":
                 continue
             if accepted.get(task["id"], {}).get("current"):
                 continue

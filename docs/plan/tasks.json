@@ -61,6 +61,7 @@
   },
   {
     "id": "T101",
+    "lifecycle": "historical",
     "title": "冻结机制与需求覆盖目录",
     "kind": "execution",
     "depends": ["T040"],
@@ -75,6 +76,7 @@
   },
   {
     "id": "T102",
+    "lifecycle": "historical",
     "title": "六类冻结 oracle 同刻行为基线",
     "kind": "execution",
     "depends": ["T040"],
@@ -89,6 +91,7 @@
   },
   {
     "id": "T103",
+    "lifecycle": "historical",
     "title": "冻结静态图适配与真实夹具覆盖",
     "kind": "execution",
     "depends": ["T040", "T030", "T107"],
@@ -104,6 +107,7 @@
   },
   {
     "id": "T104",
+    "lifecycle": "historical",
     "title": "确定性三角函数全范围约减",
     "kind": "execution",
     "depends": ["T040"],
@@ -118,6 +122,7 @@
   },
   {
     "id": "T108",
+    "lifecycle": "historical",
     "title": "确定性 Sin 与 Cos",
     "kind": "execution",
     "depends": ["T104"],
@@ -132,6 +137,7 @@
   },
   {
     "id": "T109",
+    "lifecycle": "historical",
     "title": "确定性 Atan2 与 Acos",
     "kind": "execution",
     "depends": ["T040"],
@@ -146,6 +152,7 @@
   },
   {
     "id": "T105",
+    "lifecycle": "historical",
     "title": "DetMath 补丁 oracle 与双轨对照",
     "kind": "execution",
     "depends": ["T108", "T109", "T111", "T030"],
@@ -160,6 +167,7 @@
   },
   {
     "id": "T106",
+    "lifecycle": "historical",
     "title": "有限差分夹具与投影目录",
     "kind": "execution",
     "depends": ["T101", "T102", "T030"],
@@ -175,6 +183,7 @@
   },
   {
     "id": "T107",
+    "lifecycle": "historical",
     "title": "静态能力迁移边界与兼容清单",
     "kind": "execution",
     "depends": ["T040"],
@@ -279,6 +288,7 @@
   },
   {
     "id": "T111",
+    "lifecycle": "historical",
     "title": "确定性 Asinh 与必要的 Log1p",
     "kind": "execution",
     "depends": ["T040", "T109"],
@@ -293,6 +303,7 @@
   },
   {
     "id": "T112",
+    "lifecycle": "historical",
     "title": "有来源绑定的真实静态图查询",
     "kind": "execution",
     "depends": ["T103", "T106", "T107"],
@@ -308,6 +319,7 @@
   },
   {
     "id": "T113",
+    "lifecycle": "historical",
     "title": "独立固定原生数据准入",
     "kind": "execution",
     "depends": ["T103", "T107"],
@@ -323,6 +335,7 @@
   },
   {
     "id": "T114",
+    "lifecycle": "historical",
     "title": "普通配装输入与实例准入",
     "kind": "execution",
     "depends": ["T113"],
@@ -338,6 +351,7 @@
   },
   {
     "id": "T115",
+    "lifecycle": "historical",
     "title": "单effect声明修改器展开",
     "kind": "execution",
     "depends": ["T114"],
@@ -353,6 +367,7 @@
   },
   {
     "id": "T116",
+    "lifecycle": "historical",
     "title": "原生实例显式图与有序根查询",
     "kind": "execution",
     "depends": ["T115"],
@@ -368,6 +383,7 @@
   },
   {
     "id": "T117",
+    "lifecycle": "historical",
     "title": "原生静态只读Host服务",
     "kind": "execution",
     "depends": ["T116"],
@@ -383,6 +399,7 @@
   },
   {
     "id": "T118",
+    "lifecycle": "historical",
     "title": "原生静态服务结果的只读JSON输出",
     "kind": "execution",
     "depends": ["T117"],
@@ -398,6 +415,7 @@
   },
   {
     "id": "T119",
+    "lifecycle": "historical",
     "title": "原生静态冷文件工作流与真实CLI消费",
     "kind": "execution",
     "depends": ["T118"],
@@ -413,6 +431,7 @@
   },
   {
     "id": "T120",
+    "lifecycle": "historical",
     "title": "原生身份与有序查询的按需计算解释",
     "kind": "execution",
     "depends": ["T119"],
@@ -428,6 +447,7 @@
   },
   {
     "id": "T121",
+    "lifecycle": "historical",
     "title": "原生初始计算解释的只读JSON输出",
     "kind": "execution",
     "depends": ["T120"],
@@ -443,6 +463,7 @@
   },
   {
     "id": "T122",
+    "lifecycle": "historical",
     "title": "工作板治理响应的资产发现快照",
     "kind": "execution",
     "depends": [],
@@ -457,6 +478,7 @@
   }
   ,{
     "id": "T123",
+    "lifecycle": "historical",
     "title": "原生解释的只读文件与真实CLI消费",
     "kind": "execution",
     "depends": ["T119", "T121"],
@@ -503,6 +525,7 @@
   },
   {
     "id": "T124",
+    "lifecycle": "historical",
     "title": "真实执行提交的身份守恒",
     "kind": "execution",
     "depends": [],
@@ -517,6 +540,7 @@
   },
   {
     "id": "T125",
+    "lifecycle": "historical",
     "title": "普通实例自动效果应用的有源契约调查",
     "kind": "execution",
     "depends": ["T123"],
@@ -532,6 +556,7 @@
   },
   {
     "id": "T126",
+    "gate": "superseded_reference_contract_do_not_resume",
     "title": "有界普通效果自动分类与选择",
     "kind": "execution",
     "depends": ["T125"],
@@ -572,6 +597,151 @@
     "read_budget_bytes": 230000,
     "session_timeout_seconds": 14400,
     "suites": ["build", "dotnet", "handoff"]
+  },
+  {
+    "id": "T127",
+    "title": "冻结自动配装参考资格与共同语义投影",
+    "depends": [],
+    "read": [
+      "AGENTS.md",
+      "docs/COORDINATION.md",
+      "docs/ACCEPTANCE.md",
+      "docs/plan/next-wave.md",
+      "docs/requests/T900/architecture-realignment.md",
+      "src/NEngine.Admission/EveStaticData/EveStaticDataModels.cs",
+      "src/NEngine.Admission/NativeFitting/Instances/EveFitInstancePlan.cs",
+      "tests/NEngine.Integration.Tests/EveStaticData/StaticDataFixture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Input/InstanceFixture.cs",
+      "docs/requests/T900/t126-frozen-reference-blocker.md"
+    ],
+    "oracle_read": [
+      "oracle/raw/src/src/NEngine.Core/Dogma/EveCompiledFit.cs"
+    ],
+    "write": [
+      "tests/NEngine.Integration.Tests/NativeFitting/Reference/",
+      "docs/specs/native-reference-contract.md",
+      "docs/requests/T127/"
+    ],
+    "outputs": [
+      "tests/NEngine.Integration.Tests/NativeFitting/Reference/ReferenceQualificationTests.cs",
+      "docs/specs/native-reference-contract.md"
+    ],
+    "kind": "execution",
+    "card": "docs/tasks/T127.md",
+    "read_budget_bytes": 220000,
+    "session_timeout_seconds": 14400,
+    "suites": [
+      "build",
+      "dotnet",
+      "handoff"
+    ],
+    "machine_read": [
+      "tests/fixtures/eve-static-data/",
+      "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json",
+      "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.request.json"
+    ]
+  },
+  {
+    "id": "T128",
+    "title": "按机制能力分类的普通效果应用",
+    "depends": [],
+    "read": [
+      "AGENTS.md",
+      "docs/COORDINATION.md",
+      "docs/ACCEPTANCE.md",
+      "docs/plan/next-wave.md",
+      "docs/requests/T900/architecture-realignment.md",
+      "src/NEngine.Admission/EveStaticData/EveStaticDataModels.cs",
+      "src/NEngine.Admission/NativeFitting/Instances/EveFitInstancePlan.cs",
+      "docs/requests/T125/application-contract.md",
+      "docs/requests/T900/native-application-sources/",
+      "docs/requests/T125/dispatch-sources.txt",
+      "tests/NEngine.Integration.Tests/EveStaticData/StaticDataFixture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Input/InstanceFixture.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/Declarative/",
+      "src/NEngine.Admission/NativeFitting/Effects/Selectors/",
+      "tests/NEngine.Integration.Tests/NativeFitting/Effects/Declarative/EffectOracle.cs",
+      "docs/specs/native-declarative-effects.md"
+    ],
+    "oracle_read": [],
+    "write": [
+      "src/NEngine.Admission/NativeFitting/Effects/Application/",
+      "tests/NEngine.Integration.Tests/NativeFitting/Application/",
+      "docs/specs/native-ordinary-effect-application.md",
+      "docs/requests/T128/"
+    ],
+    "outputs": [
+      "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectApplication.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Application/MechanismApplicationTests.cs",
+      "docs/specs/native-ordinary-effect-application.md"
+    ],
+    "kind": "execution",
+    "card": "docs/tasks/T128.md",
+    "read_budget_bytes": 220000,
+    "session_timeout_seconds": 14400,
+    "suites": [
+      "build",
+      "dotnet",
+      "handoff"
+    ],
+    "machine_read": [
+      "tests/fixtures/eve-static-data/",
+      "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json",
+      "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.request.json"
+    ]
+  },
+  {
+    "id": "T129",
+    "title": "普通自动配装到同一图消费者的闭环",
+    "depends": [
+      "T127",
+      "T128"
+    ],
+    "read": [
+      "AGENTS.md",
+      "docs/COORDINATION.md",
+      "docs/ACCEPTANCE.md",
+      "docs/plan/next-wave.md",
+      "docs/requests/T900/architecture-realignment.md",
+      "src/NEngine.Admission/EveStaticData/EveStaticDataModels.cs",
+      "src/NEngine.Admission/NativeFitting/Instances/EveFitInstancePlan.cs",
+      "tests/NEngine.Integration.Tests/EveStaticData/StaticDataFixture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Input/InstanceFixture.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/Application/",
+      "src/NEngine.Admission/NativeFitting/Graph/",
+      "src/NEngine.Host/Static/EveNativeStaticService.cs",
+      "src/NEngine.Host/Static/Explanation/EveNativeStaticExplanation.cs",
+      "docs/specs/native-explicit-graph.md",
+      "docs/specs/native-reference-contract.md",
+      "docs/specs/native-ordinary-effect-application.md",
+      "tests/NEngine.Integration.Tests/NativeFitting/Reference/"
+    ],
+    "oracle_read": [],
+    "write": [
+      "src/NEngine.Host/Static/Ordinary/",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/",
+      "docs/specs/native-ordinary-static-service.md",
+      "docs/requests/T129/"
+    ],
+    "outputs": [
+      "src/NEngine.Host/Static/Ordinary/EveOrdinaryStaticService.cs",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/OrdinaryWorkflowTests.cs",
+      "docs/specs/native-ordinary-static-service.md"
+    ],
+    "kind": "execution",
+    "card": "docs/tasks/T129.md",
+    "read_budget_bytes": 220000,
+    "session_timeout_seconds": 14400,
+    "suites": [
+      "build",
+      "dotnet",
+      "handoff"
+    ],
+    "machine_read": [
+      "tests/fixtures/eve-static-data/",
+      "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json",
+      "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.request.json"
+    ]
   }
 ],
 "suites": {
@@ -587,7 +757,7 @@
       {"path": "oracle/patched/bin/", "exclude_dirs": []}
     ],
     "command": ["pwsh", "-NoProfile", "-File", "ne.ps1", "test", "-Results", "{out}"],
-    "timeout_seconds": 180,
+    "timeout_seconds": 300,
     "min_tests": 128,
     "min_projects": 3
   },

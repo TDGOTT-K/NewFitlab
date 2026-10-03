@@ -9,6 +9,33 @@ public static class EveNativeGraphAdmission
 {
     public static EveNativeGraphAdmissionResult Compile(EveFitInstancePlan instances, AdmittedEveStaticData data,
         IReadOnlyList<EveNativeEffectSelection> orderedSelections, IReadOnlyList<StaticAttributeQuery> orderedQueries)
+        => CompileCore(instances, data, orderedSelections, orderedQueries, null);
+
+    /// <summary>Consume exact admitted expansions from this instance plan, without re-running effect rules.</summary>
+    public static EveNativeGraphAdmissionResult CompileExpanded(EveFitInstancePlan instances,
+        AdmittedEveStaticData data,
+        IReadOnlyList<EveDeclarativeEffectPlan> orderedExpansions, IReadOnlyList<StaticAttributeQuery> orderedQueries)
+    {
+        if (orderedExpansions is null)
+            return new(null, new(EveNativeGraphFailure.Selections, "selections"), []);
+        if (orderedExpansions.Count > 256)
+            return new(null, new(EveNativeGraphFailure.Budget, "selections"), []);
+        var owned = new EveDeclarativeEffectPlan[orderedExpansions.Count];
+        var selections = new EveNativeEffectSelection[owned.Length];
+        for (var i = 0; i < owned.Length; i++)
+        {
+            var expansion = orderedExpansions[i];
+            if (expansion is null || !ReferenceEquals(expansion.InstancePlan, instances))
+                return new(null, new(EveNativeGraphFailure.DataBinding, $"expansions[{i}]", i), []);
+            owned[i] = expansion;
+            selections[i] = new(expansion.SourceId, expansion.EffectId);
+        }
+        return CompileCore(instances, data, selections, orderedQueries, owned);
+    }
+
+    private static EveNativeGraphAdmissionResult CompileCore(EveFitInstancePlan instances, AdmittedEveStaticData data,
+        IReadOnlyList<EveNativeEffectSelection> orderedSelections, IReadOnlyList<StaticAttributeQuery> orderedQueries,
+        EveDeclarativeEffectPlan[]? provided)
     {
         var bindings = new List<EveDeclarativeSemanticBinding>();
         EveNativeGraphAdmissionResult Fail(EveNativeGraphError error) => new(null, error, bindings.AsReadOnly());
@@ -45,11 +72,21 @@ public static class EveNativeGraphAdmission
         for (var i = 0; i < selections.Length; i++)
         {
             var selection = selections[i];
-            var result = EveDeclarativeEffectExpansion.Compile(instances, data, selection.SourceId, selection.EffectId);
-            bindings.AddRange(result.SemanticBindings);
-            if (!result.Succeeded)
-                return Fail(new(EveNativeGraphFailure.Effect, $"selections[{i}]", i, result.Error));
-            var expansion = result.Expansion!;
+            EveDeclarativeEffectPlan expansion;
+            if (provided is null)
+            {
+                var result = EveDeclarativeEffectExpansion.Compile(instances, data,
+                    selection.SourceId, selection.EffectId);
+                bindings.AddRange(result.SemanticBindings);
+                if (!result.Succeeded)
+                    return Fail(new(EveNativeGraphFailure.Effect, $"selections[{i}]", i, result.Error));
+                expansion = result.Expansion!;
+            }
+            else
+            {
+                expansion = provided[i];
+                bindings.AddRange(expansion.SemanticBindings);
+            }
             if (expansion.State == EveDeclarativeEffectState.RequiresAdapter)
                 return Fail(new(EveNativeGraphFailure.RequiresAdapter, $"selections[{i}]", i));
             if (edges.Count + expansion.Edges.Count > 50000)
@@ -64,11 +101,7 @@ public static class EveNativeGraphAdmission
             edges.Select(e => new AttributeModifier(e.Edge.Id, new(e.Edge.SourceId, e.Edge.SourceAttribute),
                 new(e.Edge.TargetId, e.Edge.TargetAttribute), (ModifierOperation)e.Edge.Operation,
                 e.Edge.PenaltyEligible, e.Edge.PenaltyGroup)).ToArray());
-        var validated = DogmaProgramCompiler.Compile(graph, Array.Empty<AttributeKey>());
-        if (!validated.Compiled)
-            return Fail(new(EveNativeGraphFailure.Graph, "graph", GraphError: validated.Error,
-                Location: validated.Location));
         return EveNativeQueryPlanner.Create(instances, selections, queries, expansions, bindings, edges,
-            graph, validated.Value!);
+            graph);
     }
 }

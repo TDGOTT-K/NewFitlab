@@ -271,6 +271,12 @@ def load_plan(root, *, discovery=None):
 
 
 def packet(root, task, *, discovery=None):
+    if task.get("lifecycle") == "historical":
+        # Historical cards retain their original read declarations for provenance, not a growing live read pack.
+        card = root / task["card"]
+        return {"files": [task["card"]], "bytes": card.stat().st_size,
+                "limit_bytes": task["read_budget_bytes"], "historical": True, "launchable": False,
+                "machine_files": [], "machine_bytes": 0, "missing_machine_files": [], "missing_machine_dirs": []}
     if task["read_budget_bytes"] > 300000:
         raise ValueError("read packet exceeds conservative context budget")
     machine = machine_files(root, task, required=False, discovery=discovery)

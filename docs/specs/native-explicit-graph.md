@@ -23,7 +23,7 @@ SemanticBindings 保留此前选择及失败选择的原序诊断；失败不发
 显式值及选择边修改的属性具有查询资格。其他属性有声明默认时，必须 AllowDeclaredDefault，
 否则 DefaultNotAllowed；无默认则 MissingValue。未知 item/definition 分别为 UnknownItem/UnknownAttribute。
 没有 snapshot 基线根，不补零，不把 ±0 与缺值混淆。
-合法根按原请求顺序增量编译，保留真实依赖缓存及 128 层限制。
+合法根按原请求顺序一次前缀编译，保留真实依赖缓存及 128 层限制。
 遇到 UnsupportedCycle/UnsupportedQueryDepth 停止编译后续合法根，先前根仍可计算，预筛状态保留。
 这些是能力限制，Fault 为 None，不冒充冻结算术故障；Location 保留编译器依赖位置。
 
@@ -61,3 +61,13 @@ Int32 Operation, PenaltyEligible, EffectId, PenaltyGroup, Formula存在位0)`。
 
 该接口不推断完整效果集合，不提供编辑、默认根、指标、trace、Host、保存或运行资格。
 五项 Pending 保持原语义；已知惰性数值故障隐藏循环/深度的编译器能力缺口未在本接口修正。
+
+## 共享展开消费与前缀编译
+
+CompileExpanded(instances, data, orderedExpansions, orderedQueries)消费同一实例计划的真正
+EveDeclarativeEffectPlan；它不可外构，携带原SemanticBindings和只读边。跨计划对象明确DataBinding
+拒绝，即使输入hash相同；外部列表取得所有权，重复选择、adapter、预算和全图错误保持原语义。
+成功Query.Expansions保留原对象引用，不重新执行Operation/Resolve/Bind。
+显式Compile仍可独立使用，二者共享验证、装图及查询路径。自动分类消费者应使用CompileExpanded。
+两个入口的有序根规划统一调用DogmaProgramCompiler.CompilePrefix，一次验证全图、顺序缓存
+依赖、回滚失败根新增依赖并构造成功前缀一次。原序号、资格预筛、故障遮蔽和Unsupported位置不变。

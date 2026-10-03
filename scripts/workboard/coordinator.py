@@ -44,6 +44,8 @@ def coordinator_packet(root, plan, tasks, board, *, evidence=None, discovery=Non
             "verified_preparation": [k for k, v in accepted.items() if v["current"]
                                      and tasks[k]["kind"] == "preparation"],
             "ready": ready,
+            "revalidation_required": [k for k, v in accepted.items() if not v["current"]
+                                      and tasks[k]["kind"] == "execution"],
             "after_start_authorization": after_start,
             "gated": [{"id": t["id"], "gate": t["gate"]} for t in tasks.values() if t.get("gate")],
             "priority": config["first_wave_priority"], "max_workers": plan.get("max_workers", 4),

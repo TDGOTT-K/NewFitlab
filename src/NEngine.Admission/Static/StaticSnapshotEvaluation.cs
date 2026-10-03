@@ -22,10 +22,6 @@ internal static class StaticQueryPlanner
         StaticSnapshotDocument document,
         IReadOnlyList<StaticAttributeQuery> queries)
     {
-        var validated = DogmaProgramCompiler.Compile(document.Graph, Array.Empty<AttributeKey>());
-        if (!validated.Compiled)
-            return new(null, StaticAdmissionError.GraphInvalid,
-                validated.Location.Length == 0 ? validated.Error.ToString() : validated.Location);
         var preparations = new StaticQueryPreparation[queries.Count];
         var roots = new List<AttributeKey>();
         var rootQueries = new List<int>();
@@ -53,33 +49,20 @@ internal static class StaticQueryPlanner
                 Modifiers = modifiers,
                 PreStatus = status,
             };
-            if (status is not null) continue;
-            if (stopIndex >= 0) continue;
-            var candidate = new AttributeKey[roots.Count + 1];
-            roots.CopyTo(candidate, 0);
-            candidate[^1] = key;
-            var result = DogmaProgramCompiler.Compile(document.Graph, candidate);
-            if (result.Compiled)
-            {
-                roots.Add(key);
-                rootQueries.Add(i);
-                continue;
-            }
-            if (result.Error is GraphError.UnsupportedCycle or GraphError.UnsupportedQueryDepth)
-            {
-                stopIndex = i;
-                preparations[i].PreStatus = result.Error == GraphError.UnsupportedCycle
-                    ? StaticQueryStatus.UnsupportedCycle
-                    : StaticQueryStatus.UnsupportedQueryDepth;
-                continue;
-            }
-            return new(null, StaticAdmissionError.GraphInvalid,
-                result.Location.Length == 0 ? result.Error.ToString() : result.Location);
+            if (status is null) { roots.Add(key); rootQueries.Add(i); }
         }
-        var compiled = roots.Count == 0
-            ? validated.Value
-            : DogmaProgramCompiler.Compile(document.Graph, roots).Value;
-        return new(new AdmittedStaticQuery(document, queries, preparations, compiled,
+        var prefix = DogmaProgramCompiler.CompilePrefix(document.Graph, roots);
+        if (prefix.Value is null)
+            return new(null, StaticAdmissionError.GraphInvalid,
+                prefix.Location.Length == 0 ? prefix.Error.ToString() : prefix.Location);
+        if (prefix.StoppedRootIndex >= 0)
+        {
+            stopIndex = rootQueries[prefix.StoppedRootIndex];
+            preparations[stopIndex].PreStatus = prefix.Error == GraphError.UnsupportedCycle
+                ? StaticQueryStatus.UnsupportedCycle : StaticQueryStatus.UnsupportedQueryDepth;
+            rootQueries.RemoveRange(prefix.StoppedRootIndex, rootQueries.Count - prefix.StoppedRootIndex);
+        }
+        return new(new AdmittedStaticQuery(document, queries, preparations, prefix.Value,
             rootQueries.ToArray(), stopIndex), StaticAdmissionError.None, "");
     }
 

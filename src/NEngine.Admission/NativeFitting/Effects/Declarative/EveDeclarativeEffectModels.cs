@@ -34,8 +34,11 @@ public sealed class EveDeclarativeEffectResult
 public sealed class EveDeclarativeEffectPlan
 {
     internal EveDeclarativeEffectPlan(EveFitInstancePlan instances, AdmittedEveStaticData data,
-        EveFitInstance source, EveEffectMetadata effect, List<EveDeclarativeEdge> edges)
+        EveFitInstance source, EveEffectMetadata effect, List<EveDeclarativeEdge> edges,
+        List<EveDeclarativeSemanticBinding> bindings)
     {
+        InstancePlan = instances;
+        SemanticBindings = bindings.AsReadOnly();
         InputSha256 = instances.InputSha256; Binding = data.Binding; SubsetSha256 = data.SubsetSha256;
         SourceManifestSha256 = data.SourceManifestSha256; SourceId = source.Id; EffectId = effect.Record.Id;
         EffectSource = effect.Record; Edges = edges.AsReadOnly();
@@ -44,6 +47,8 @@ public sealed class EveDeclarativeEffectPlan
             : EveDeclarativeEffectState.ResolvedTargets;
     }
     public string InputSha256 { get; }
+    internal EveFitInstancePlan InstancePlan { get; }
+    public IReadOnlyList<EveDeclarativeSemanticBinding> SemanticBindings { get; }
     public EveStaticDataBinding Binding { get; }
     public string SubsetSha256 { get; }
     public string SourceManifestSha256 { get; }

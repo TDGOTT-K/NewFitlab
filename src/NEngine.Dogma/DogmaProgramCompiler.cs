@@ -17,6 +17,30 @@ public static class DogmaProgramCompiler
             if (!validated.Exists(roots[i])) return new(null, GraphError.RootReference, roots[i].ToString());
             if (!closure.Visit(roots[i], 0)) return closure.Error!;
         }
+        return Build(validated, closure, roots);
+    }
+
+    /// <summary>Validate once, retain successful root-order caching, and build the supported prefix once.</summary>
+    public static GraphPrefixCompileResult CompilePrefix(AttributeGraph graph, IReadOnlyList<AttributeKey> roots)
+    {
+        var validated = new GraphValidation();
+        if (!validated.Validate(graph))
+            return new(null, -1, validated.Error!.Error, validated.Error.Location);
+        var closure = new RootClosure(validated);
+        var accepted = new List<AttributeKey>();
+        for (var i = 0; i < roots.Count; i++)
+        {
+            if (!validated.Exists(roots[i])) return new(null, i, GraphError.RootReference, roots[i].ToString());
+            if (!closure.TryRoot(roots[i]))
+                return new(Build(validated, closure, accepted).Value, i, closure.Error!.Error, closure.Error.Location);
+            accepted.Add(roots[i]);
+        }
+        return new(Build(validated, closure, accepted).Value, -1, GraphError.None, "");
+    }
+
+    private static GraphCompileResult Build(GraphValidation validated, RootClosure closure,
+        IReadOnlyList<AttributeKey> roots)
+    {
         var keys = new AttributeKey[closure.Keys.Count];
         closure.Keys.CopyTo(keys);
         Array.Sort(keys, (a, b) => a.Item != b.Item ? string.CompareOrdinal(a.Item, b.Item)
