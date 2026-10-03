@@ -55,3 +55,6 @@ mock一个通过返回。保留全部原106工具断言与旧数值原位，不�
 只复用Git清单/发现名称。新增同一活跃快照先合法发现再换junction的真实反例，
 packet/fingerprint/input_stamp均须与默认路径一致拒绝。首轮四suite证据保留，尚未accept；
 此明确语义修复只允许第2轮原固定套件，不重建数字后的参考或降低原门槛。
+required=False仍拒绝声明目录变为已有文件、显式文件变为已有目录；保留原
+required or target.exists语义。缓存名称不能因类型替换而被当成MISSING继续；
+真实同快照类型切换反例核对默认路径，缺失的原required=False行为保持。
