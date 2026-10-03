@@ -737,6 +737,8 @@
       "tests/NEngine.Integration.Tests/Host/Static/Ordinary/",
       "tests/NEngine.Integration.Tests/NativeFitting/Application/ApplicationStateTests.cs",
       "tests/NEngine.Integration.Tests/NativeFitting/Application/JumpPortalApplicationTests.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/OnlineResources/OnlineResourceControls.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/OnlineResources/OnlineResourceEdgeTests.cs",
       "docs/specs/native-ordinary-static-service.md",
       "docs/specs/native-static-service.md",
       "docs/specs/native-static-explanation.md",
@@ -874,6 +876,7 @@
       "tests/NEngine.Integration.Tests/NativeFitting/ImperativeSkills/",
       "tests/NEngine.Integration.Tests/NativeFitting/Application/RealApplicationTests.cs",
       "docs/specs/native-imperative-missile-skills.md", "docs/specs/native-ordinary-effect-application.md",
+      "tests/NEngine.Integration.Tests/NativeFitting/OnlineResources/OnlineResourceEdgeTests.cs",
       "docs/requests/T131/"
     ],
     "outputs": [

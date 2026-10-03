@@ -45,6 +45,10 @@ EveOrdinaryEffectFailure追加State并保持旧值；保旧internal构造调用�
 精确允许ApplicationStateTests.cs/JumpPortalApplicationTests.cs适配最终接入：保原coverage分类、
 声明/签名正反例及全部边断言。合法状态仍成功；真实未决/不适用状态应核完整诊断、无Plan，
 不能保旧“机制分派成功即完整应用成功”断言，也不能删除或跳过这些控制。
+T130返回产物的OnlineResourceEdgeTests.cs原Rifter批量状态例曾明确计算成功、资格未决，
+T129接入后改核原版两诊断、无Plan/图/求值；其Caracal旧负例已由T131新增技能能力覆盖。
+OnlineResourceControls.cs的Active/Hot资源开关控制补真实合法状态metadata，并保仅Online决定
+资源边的原断言。这两资源测试文件精确列入T129，其他冻结图、观察根及数值断言不变。
 
 T132并行于T130，无共享写路径。T131仍消费T130；T129最终验收修改后的当前应用，不硬刷新
 已演进T131旧blob。旧提交/接受/失败证据保留；不会从这项诊断推断全部配装资格。
