@@ -50,5 +50,12 @@ supplemental-windows.json，可合并进入同一dispatch-sources.txt，保留�
 | src/NEngine.Core/Dogma/EveBurstJammer.cs | EffectId | 7–7 | 36 |
 | src/NEngine.Core/Dogma/EveStaticJumpPortal.cs | Modifier | 35–37 | 390 |
 
-另允许EveDefenderStock.ChargeTypeId/Pair及EveDeployedProbeLoading.ChargeGroup仅机器定位。
-这三项仍可被普通T114 category7/8到达，未批准正文前不得猜测或以两夹具未命中作排除依据。
+请求458的ordinary-windows.json完整源SHA/blob及窗口SHA/字节已核，批准以下243B正文，
+累计4722B。保留第三manifest，机械合并原载体；若Pair引用未读常量，另申请最短窗口。
+这三项仍可被普通T114 category7/8到达，不能以两夹具未命中作排除依据。
+
+| 冻结路径 | 符号 | 行窗口 | 原字节 |
+|---|---|---|---:|
+| src/NEngine.Core/Dogma/EveDefenderStock.cs | ChargeTypeId | 9–9 | 43 |
+| src/NEngine.Core/Dogma/EveDefenderStock.cs | Pair | 14–14 | 131 |
+| src/NEngine.Core/Dogma/EveDeployedProbeLoading.cs | ChargeGroup | 8–8 | 69 |
