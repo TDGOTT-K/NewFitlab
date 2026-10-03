@@ -37,6 +37,10 @@ T131验证所有Caracal合法变体的完整共同图、全部观察根与解释
 资源边消费T130产物；Rifter原成功与参考拒绝分别核查，应用成功不得推断其完整输入资格已通过。
 控制以真实准入证明可达，核四属性映射、多个技能源/目标、空目标、不匹配owner/requiredSkill、
 冻结特殊条件内外、非空声明、其他声明改变292与不重复等级缩放、同Plan对象及普通显式空声明拒绝。
+当前EveFitInstance.OwnerId恒为pilot，实例准入总创建pilot；普通公开输入不能产生异owner或缺owner。
+保共同范围helper中的owner相等条件；公开控制核同owner跨ship/module/charge/skill范围、
+不同requiredSkill与空目标，并记录异owner/缺owner的不可达来源。不得手造Admitted对象或扩大API
+来伪造输入覆盖，也不得宣称已验证多owner输入；后续实际支持多owner时另验相应负例。
 旧Caracal八adapter拒绝测试是已实现能力的历史边界断言，可据本次新增实现改为实际成功/原来源核验；
 保旧失败及T127显式入口RequiresAdapter断言，不修改任何冻结图/根数值期望。
 T130实际产物OnlineResources/OnlineResourceEdgeTests.cs中Caracal旧adapter负例同样按新增能力演进，
