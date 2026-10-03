@@ -44,7 +44,7 @@ internal sealed class SpaceModule(CombatDefinition definition) : ISimulationModu
             var ship = definition.Ships[i];
             rows.Write(definition.Ship(i), new SpaceRow(ship.Position, ship.Velocity));
         }
-        context.Publish(new SpaceApi(context.ReadTable<SpaceRow>(context.Id, 0)));
+        context.Publish(new SpaceApi(rows.View));
     }
 
     public void Bind(ModuleContext context) { }

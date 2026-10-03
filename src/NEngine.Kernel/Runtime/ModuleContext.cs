@@ -10,6 +10,7 @@ public sealed class ModuleContext
     private readonly List<object> views = [];
     private readonly Dictionary<Type, object> apis = [];
     internal readonly List<ITableState> Tables = [];
+    internal readonly List<IBoundaryBuffer> BoundaryBuffers = [];
     private bool registering = true;
 
     internal ModuleContext(Simulation simulation, ModuleId id)
@@ -22,6 +23,15 @@ public sealed class ModuleContext
     public int EntityCapacity => simulation.Definition.EntityCapacity;
     public long TimeUs => simulation.TimeUs;
     public PhaseId Phase => simulation.Phase;
+
+    public BoundaryBuffer<T> CreateBoundaryBuffer<T>(int capacity) where T : unmanaged
+    {
+        if (!registering) throw new KernelFaultException(KernelFault.Registration);
+        if (capacity <= 0) throw new KernelFaultException(KernelFault.Capacity);
+        var buffer = new BoundaryBuffer<T>(capacity);
+        BoundaryBuffers.Add(buffer);
+        return buffer;
+    }
 
     public TableWriter<T> CreateTable<T>(IRowCodec<T> codec) where T : unmanaged
     {

@@ -59,6 +59,8 @@ internal sealed partial class TurretModule(CombatDefinition definition) : ISimul
     private DefenseApi defense = null!;
     private SpaceApi space = null!;
     private TargetingApi targeting = null!;
+    private CapacitorCommands capacitorCommands = null!;
+    private DefenseCommands defenseCommands = null!;
 
     public void Initialize(ModuleContext context)
     {
@@ -73,7 +75,7 @@ internal sealed partial class TurretModule(CombatDefinition definition) : ISimul
             if (module.Active)
                 context.Schedule(ModuleCycle.Activation(context.Id, entity, 0, (int)TurretEvent.Activate));
         }
-        context.Publish(new TurretApi(context.ReadTable<TurretRow>(context.Id, 0)));
+        context.Publish(new TurretApi(rows.View));
     }
 
     public void Bind(ModuleContext context)
@@ -82,6 +84,8 @@ internal sealed partial class TurretModule(CombatDefinition definition) : ISimul
         defense = context.Api<DefenseApi>(EveModules.Id(EveModule.Defense));
         space = context.Api<SpaceApi>(EveModules.Id(EveModule.Space));
         targeting = context.Api<TargetingApi>(EveModules.Id(EveModule.Targeting));
+        capacitorCommands = CapacitorCommands.Bind(context);
+        defenseCommands = DefenseCommands.Bind(context);
     }
 
     public void Handle(in ScheduledEvent item, ModuleContext context)

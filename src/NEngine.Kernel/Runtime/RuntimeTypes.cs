@@ -21,6 +21,7 @@ public enum KernelFault : byte
     SnapshotMismatch,
     Registration,
     EventCausality,
+    UnsettledScratch,
 }
 
 /// <summary>A broken compiled contract or exhausted deterministic resource budget; never swallowed.</summary>
@@ -58,15 +59,6 @@ public interface ISimulationModule
     void Handle(in ScheduledEvent item, ModuleContext context);
     void Apply(in DeferredCommand command, ModuleContext context);
     void Settle(ModuleContext context);
-}
-
-/// <summary>
-/// Optional transient workspace, empty at every completed boundary. Restore calls this even after a failed
-/// advance. Implementations only clear scratch; all persistent game state belongs in registered tables.
-/// </summary>
-public interface IBoundaryScratch
-{
-    void ResetBoundaryScratch();
 }
 
 /// <summary>Constructed only by Admission. Arrays are transferred once; no runtime revalidation or copies.</summary>

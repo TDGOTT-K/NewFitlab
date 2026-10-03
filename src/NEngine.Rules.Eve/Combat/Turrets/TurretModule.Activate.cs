@@ -1,7 +1,5 @@
 using NEngine.Kernel.Runtime;
-using NEngine.Rules.Eve.Combat.Capacitor;
 using NEngine.Rules.Eve.Combat.Cycles;
-using NEngine.Rules.Eve.Combat.Defense;
 
 namespace NEngine.Rules.Eve.Combat.Turrets;
 
@@ -36,7 +34,7 @@ internal sealed partial class TurretModule
             return;
         }
         if (module.CapacitorCost != 0)
-            context.Send(EveModules.Id(EveModule.Capacitor), CapacitorApi.Spend(ship, entity, module.CapacitorCost));
+            capacitorCommands.Spend(ship, entity, module.CapacitorCost);
         var activations = row.Activations + 1;
         var ready = checked(now + module.CycleUs);
         rows.Write(entity, row with
@@ -53,8 +51,7 @@ internal sealed partial class TurretModule
         var reason = shot.Wrecking ? EveReason.Wrecking : shot.Hit ? EveReason.Hit : EveReason.Miss;
         context.Emit((int)EveEvent.TurretResolved, ship, target, entity, shot.Applied, activation, (int)reason);
         if (shot.Hit)
-            context.Send(EveModules.Id(EveModule.Defense),
-                DefenseApi.Damage(ship, target, entity, activation, shot.Applied, module.Profile));
+            defenseCommands.Damage(ship, target, entity, activation, shot.Applied, module.Profile);
         context.Schedule(ModuleCycle.Activation(context.Id, entity, ready, (int)TurretEvent.Activate));
     }
 

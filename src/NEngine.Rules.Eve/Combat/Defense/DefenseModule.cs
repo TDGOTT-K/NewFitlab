@@ -17,9 +17,7 @@ internal sealed class DefenseCodec : IRowCodec<DefenseRow>
     }
 }
 
-public enum DefenseCommand { Damage = 1, Repair = 2 }
-
-/// <summary>Read API. Damage and repair go through commands built by the static helpers below.</summary>
+/// <summary>Read API. Damage and repair go through the separately bound DefenseCommands sender.</summary>
 public sealed class DefenseApi
 {
     private readonly CombatDefinition definition;
@@ -58,14 +56,6 @@ public sealed class DefenseApi
         };
     }
 
-    /// <summary>One hit: amount before resistances, the attacker's normalized damage profile, cause sequence.</summary>
-    public static CommandData Damage(EntityId source, EntityId target, EntityId weapon, long cause, double amount,
-        in DamageVector profile) =>
-        profile.ToCommand(source, target, weapon, (int)DefenseCommand.Damage, cause, amount);
-
-    /// <summary>Adds an already-clamped amount to one layer (the repairer computed it from this API).</summary>
-    public static CommandData Repair(EntityId source, EntityId target, EntityId module, RepairLayer layer,
-        double applied) => new(source, target, module, (int)DefenseCommand.Repair, (long)layer, applied);
 }
 
 /// <summary>
@@ -79,7 +69,7 @@ public sealed class DefenseFactory(CombatDefinition definition) : IModuleFactory
     public ISimulationModule Create() => new DefenseModule(definition);
 }
 
-internal sealed partial class DefenseModule(CombatDefinition definition) : ISimulationModule, IBoundaryScratch
+internal sealed partial class DefenseModule(CombatDefinition definition) : ISimulationModule
 {
     private readonly struct Hit(EntityId source, EntityId target, long cause, double amount, DamageVector profile,
         int arrival)
@@ -94,16 +84,16 @@ internal sealed partial class DefenseModule(CombatDefinition definition) : ISimu
 
     // Boundary scratch: filled during activation, drained in DamageBatch of the same boundary, so it is
     // always empty when the kernel captures or hashes state. One hit per weapon per boundary at most.
-    private readonly Hit[] hits = new Hit[Math.Max(1, definition.Modules.Length)];
+    private BoundaryBuffer<Hit> hits = null!;
     private readonly DamageBatchCounters work = new();
     private TargetThenArrival targetOrder = null!;
     private SourceThenCause sourceOrder = null!;
-    private int hitCount;
     private TableWriter<DefenseRow> rows = null!;
     private DefenseApi api = null!;
 
     public void Initialize(ModuleContext context)
     {
+        hits = context.CreateBoundaryBuffer<Hit>(Math.Max(1, definition.Modules.Length));
         rows = context.CreateTable(new DefenseCodec());
         for (var i = 0; i < definition.Ships.Length; i++)
         {
@@ -112,7 +102,7 @@ internal sealed partial class DefenseModule(CombatDefinition definition) : ISimu
         }
         targetOrder = new TargetThenArrival(work);
         sourceOrder = new SourceThenCause(work);
-        api = new DefenseApi(definition, context.ReadTable<DefenseRow>(context.Id, 0), work);
+        api = new DefenseApi(definition, rows.View, work);
         context.Publish(api);
     }
 
@@ -121,19 +111,35 @@ internal sealed partial class DefenseModule(CombatDefinition definition) : ISimu
     public void Apply(in DeferredCommand command, ModuleContext context)
     {
         var data = command.Data;
-        if ((DefenseCommand)data.Code == DefenseCommand.Repair)
+        switch ((DefenseCommand)data.Code)
         {
-            AddHitpoints(data.Target, (RepairLayer)data.Token, data.Value, context.TimeUs);
-            return;
+            case DefenseCommand.RepairShield: Repair(data, RepairLayer.Shield, context); return;
+            case DefenseCommand.RepairArmor: Repair(data, RepairLayer.Armor, context); return;
+            case DefenseCommand.RepairHull: Repair(data, RepairLayer.Hull, context); return;
+            case DefenseCommand.Damage: break;
+            default: throw new KernelFaultException(KernelFault.Registration);
         }
-        if (hitCount == 0)
+        if (hits.Count == 0)
             context.Schedule(new(context.TimeUs, EvePhases.Id(EvePhase.DamageBatch), 0, context.Id, 0,
                 EntityId.None, 0, 0));
-        hits[hitCount] = new Hit(data.Source, data.Target, data.Token, data.Value, DamageVector.Of(data), hitCount);
-        hitCount++;
+        hits.Add(new Hit(data.Source, data.Target, data.Token, data.Value, DamageVector.Of(data), hits.Count));
     }
 
     public void Settle(ModuleContext context) { }
+
+    private void Repair(in CommandData data, RepairLayer layer, ModuleContext context)
+    {
+        var hp = api.Hitpoints(data.Target, context.TimeUs);
+        var current = layer switch
+        {
+            RepairLayer.Shield => hp.Shield,
+            RepairLayer.Armor => hp.Armor,
+            _ => hp.Hull,
+        };
+        var applied = Math.Min(data.Value, api.Capacity(data.Target, layer) - current);
+        AddHitpoints(data.Target, layer, applied, context.TimeUs);
+        context.Emit((int)EveEvent.RepairApplied, data.Source, data.Target, data.Subject, applied, data.Token);
+    }
 
     /// <summary>Frozen RepairSystem.Resolve write; the shield re-anchors only when its value changed.</summary>
     private void AddHitpoints(EntityId ship, RepairLayer layer, double applied, long nowUs)
@@ -148,7 +154,4 @@ internal sealed partial class DefenseModule(CombatDefinition definition) : ISimu
             _ => row with { Hull = now.Hull + applied },
         });
     }
-
-    // Hits are values, so resetting the valid prefix releases the entire workspace without clearing capacity.
-    public void ResetBoundaryScratch() => hitCount = 0;
 }

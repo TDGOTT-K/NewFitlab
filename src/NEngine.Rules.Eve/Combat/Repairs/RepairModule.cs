@@ -49,7 +49,8 @@ internal sealed partial class RepairModule(CombatDefinition definition) : ISimul
 {
     private TableWriter<RepairRow> rows = null!;
     private CapacitorApi capacitor = null!;
-    private DefenseApi defense = null!;
+    private CapacitorCommands capacitorCommands = null!;
+    private DefenseCommands defenseCommands = null!;
 
     public void Initialize(ModuleContext context)
     {
@@ -63,13 +64,14 @@ internal sealed partial class RepairModule(CombatDefinition definition) : ISimul
             if (module.Active)
                 context.Schedule(ModuleCycle.Activation(context.Id, entity, 0, (int)RepairEvent.Activate));
         }
-        context.Publish(new RepairApi(context.ReadTable<RepairRow>(context.Id, 0)));
+        context.Publish(new RepairApi(rows.View));
     }
 
     public void Bind(ModuleContext context)
     {
         capacitor = context.Api<CapacitorApi>(EveModules.Id(EveModule.Capacitor));
-        defense = context.Api<DefenseApi>(EveModules.Id(EveModule.Defense));
+        capacitorCommands = CapacitorCommands.Bind(context);
+        defenseCommands = DefenseCommands.Bind(context);
     }
 
     public void Handle(in ScheduledEvent item, ModuleContext context)

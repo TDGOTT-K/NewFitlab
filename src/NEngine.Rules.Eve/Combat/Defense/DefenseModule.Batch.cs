@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using NEngine.Kernel.Runtime;
 
@@ -13,17 +12,17 @@ internal sealed partial class DefenseModule
     public void Handle(in ScheduledEvent item, ModuleContext context)
     {
         work.Batches++;
-        work.Hits += hitCount;
-        Array.Sort(hits, 0, hitCount, targetOrder);
+        work.Hits += hits.Count;
+        hits.Sort(targetOrder);
         var first = 0;
-        while (first < hitCount)
+        while (first < hits.Count)
         {
             var end = first + 1;
-            while (end < hitCount && hits[end].Target == hits[first].Target) end++;
+            while (end < hits.Count && hits[end].Target == hits[first].Target) end++;
             ResolveTarget(first, end, context);
             first = end;
         }
-        ResetBoundaryScratch();
+        hits.Clear();
     }
 
     private void ResolveTarget(int first, int end, ModuleContext context)
@@ -42,7 +41,7 @@ internal sealed partial class DefenseModule
         }
         context.Emit((int)EveEvent.DamageAdjusted, EntityId.None, target, EntityId.None,
             requested * ship.DamageTakenMultiplier, reason: (int)EveReason.ModeDamageTaken);
-        Array.Sort(hits, first, end - first, sourceOrder);
+        hits.Sort(first, end - first, sourceOrder);
         var vector = DamageVector.Zero;
         for (var i = first; i < end; i++)
             vector += DamageVector.From(hits[i].Amount, hits[i].Profile).Scale(ship.DamageTakenMultiplier);

@@ -14,9 +14,6 @@ internal sealed class CapacitorCodec : IRowCodec<CapacitorRow>
     }
 }
 
-/// <summary>Commands the capacitor module accepts. Other modules never write capacitor rows.</summary>
-public enum CapacitorCommand { Spend = 1 }
-
 /// <summary>Read API published to other modules. It reads; it never writes.</summary>
 public sealed class CapacitorApi
 {
@@ -36,9 +33,6 @@ public sealed class CapacitorApi
         return Recharge.At(recharge.Capacity, recharge.RechargeSeconds, row.AnchorAmount, row.AnchorUs, nowUs);
     }
 
-    /// <summary>Builds the spend command; the caller sends it to <see cref="EveModule.Capacitor"/>.</summary>
-    public static CommandData Spend(EntityId ship, EntityId module, double amount) =>
-        new(ship, ship, module, (int)CapacitorCommand.Spend, 0, amount);
 }
 
 /// <summary>
@@ -61,7 +55,7 @@ internal sealed class CapacitorModule(CombatDefinition definition) : ISimulation
         rows = context.CreateTable(new CapacitorCodec());
         for (var i = 0; i < definition.Ships.Length; i++)
             rows.Write(definition.Ship(i), new CapacitorRow(definition.Ships[i].CapacitorAmount, 0));
-        api = new CapacitorApi(definition, context.ReadTable<CapacitorRow>(context.Id, 0));
+        api = new CapacitorApi(definition, rows.View);
         context.Publish(api);
     }
 
@@ -71,7 +65,9 @@ internal sealed class CapacitorModule(CombatDefinition definition) : ISimulation
     /// <summary>Frozen SpendCapacitor: subtract from the current amount and re-anchor at now.</summary>
     public void Apply(in DeferredCommand command, ModuleContext context)
     {
-        var ship = command.Data.Source;
+        if ((CapacitorCommand)command.Data.Code != CapacitorCommand.Spend)
+            throw new KernelFaultException(KernelFault.Registration);
+        var ship = command.Data.Target;
         var amount = command.Data.Value;
         if (amount == 0) return;
         rows.Write(ship, new CapacitorRow(api.Amount(ship, context.TimeUs) - amount, context.TimeUs));

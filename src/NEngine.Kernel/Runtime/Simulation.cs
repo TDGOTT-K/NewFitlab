@@ -136,6 +136,7 @@ public sealed class Simulation
                     Settle();
                 } while (queue.Count > 0 && queue.Peek().Data.TimeUs == TimeUs && queue.Peek().Data.Phase == Phase);
             }
+            RequireEmptyWorkspace();
             atBoundary = true;
             started = true;
         }
@@ -212,8 +213,8 @@ public sealed class Simulation
     {
         if (!ReferenceEquals(snapshot.Definition, Definition))
             throw new KernelFaultException(KernelFault.SnapshotMismatch);
-        for (var m = 0; m < modules.Length; m++)
-            if (modules[m] is IBoundaryScratch scratch) scratch.ResetBoundaryScratch();
+        for (var m = 0; m < contexts.Length; m++)
+            for (var b = 0; b < contexts[m].BoundaryBuffers.Count; b++) contexts[m].BoundaryBuffers[b].Clear();
         for (var m = 0; m < contexts.Length; m++)
             for (var t = 0; t < contexts[m].Tables.Count; t++) contexts[m].Tables[t].Restore(snapshot.Tables[m][t]);
         queue.Restore(snapshot.Queue);
@@ -259,6 +260,15 @@ public sealed class Simulation
     private void RequireBoundary()
     {
         if (!atBoundary || commands.Count != 0) throw new KernelFaultException(KernelFault.TimeOrder);
+        RequireEmptyWorkspace();
+    }
+
+    private void RequireEmptyWorkspace()
+    {
+        for (var m = 0; m < contexts.Length; m++)
+            for (var b = 0; b < contexts[m].BoundaryBuffers.Count; b++)
+                if (!contexts[m].BoundaryBuffers[b].IsEmpty)
+                    throw new KernelFaultException(KernelFault.UnsettledScratch);
     }
 
     /// <summary>Read API published by a module during Initialize; cold lookup for hosts and adapters.</summary>

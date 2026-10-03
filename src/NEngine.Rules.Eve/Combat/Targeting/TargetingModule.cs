@@ -79,7 +79,7 @@ internal sealed class TargetingModule(CombatDefinition definition) : ISimulation
         var rows = context.CreateTable(new LockCodec());
         for (var i = 0; i < definition.Ships.Length; i++)
             rows.Write(definition.Ship(i), LockRow.From(definition.Ships[i].LockedTargets));
-        api = new TargetingApi(definition, context.ReadTable<LockRow>(context.Id, 0));
+        api = new TargetingApi(definition, rows.View);
         context.Publish(api);
     }
 

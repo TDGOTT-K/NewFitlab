@@ -2,7 +2,7 @@
 
 本文是战斗纵切（T201～T205、T110 及之后全部机制迁移）的共同契约。
 范例代码在 `src/NEngine.Rules.Eve/Combat/`，验收门在 `tests/NEngine.Integration.Tests/Combat/`。
-写新机制前先读本文和两个范例模块（Turrets、Repairs），不读旧引擎 Simulation 全文。
+执行者从 `combat-authoring.md` 的局部阅读表进入，只读对应范例；不读旧引擎 Simulation 全文。
 
 ## 1. 已验收的事实
 
@@ -26,8 +26,9 @@ Admission 先按外部 id 序数排舰船，再按（舰船、模块 id）序数
 | 规则 | 做法 | 范例 |
 |---|---|---|
 | 状态 | 只写自己 `CreateTable` 的行；行是 unmanaged，codec 写全部字段 | `TurretRow` |
-| 读别人 | Initialize 里 `Publish` 只读 API；Bind 里 `Api<T>` 取一次并保存 | `CapacitorApi` |
-| 改别人 | 发 `CommandData`，由所有者 Apply；用所有者提供的静态构造函数 | `DefenseApi.Damage` |
+| 读别人 | 用 `rows.View` 构造并 Publish 只读 API；Bind 里 `Api<T>` 取一次 | `CapacitorApi` |
+| 改别人 | Bind 取得领域发送端，只提交意图；接收者拥有路由与编码 | `DefenseCommands` |
+| 暂存 | Initialize 注册有界工作区，本边界消费并 Clear | `CreateBoundaryBuffer<Hit>` |
 | 定时 | 每个模块自己 Schedule 下一次事件；绝不扫描全部实体找到期 | `ModuleCycle.Activation` |
 | 阶段 | 用 `EvePhase`；排序键=实体索引或 `OrdinalKey`；新增阶段需架构评审 | `EvePhase` |
 | 事件 | `Emit(code, source, target, subject, value, cause, reason)`；码用枚举 | `EveEvent` |
@@ -39,12 +40,18 @@ Admission 先按外部 id 序数排舰船，再按（舰船、模块 id）序数
 - 准入定义取得编译数组所有权，只公开 `ReadOnlySpan` 和不可变舰船定义；外部输入数组的后续
   修改不能影响运行，不允许通过定义或锁列表取得写入口。
 - 跨边界的游戏状态进入注册表，自动参与快照、恢复和哈希；同一编译定义可独立分叉。
-- 边界内的命中暂存区只保留有效前缀，正常结算后清空；模块实现 `IBoundaryScratch`，让内核
-  在恢复时也能丢弃事件、命令或批处理异常留下的暂存数据。不能把持久游戏状态放进暂存区。
+- 边界内暂存使用注册的 `BoundaryBuffer<T>`，正常结算后 Clear；内核恢复时自动清空，
+  忘记消费则以 UnsettledScratch 拒绝返回完整边界。不能把持久游戏状态放进暂存区。
 
 同一阶段内需要"前一个结果立即可见"时，阶段策略用 `AfterEvent`（激活付电容就是这样）。
 需要"同一前态、统一结算"时，接收方缓冲到本边界的批处理阶段（伤害就是这样，
 见 `DefenseModule.Batch`）。不确定选哪种时，看冻结代码是在循环里立即改值还是先收集后结算。
+
+领域发送端只负责路由和编码，不直接写接收者。维修发送端提交请求量与激活 cause，Defense
+在每条命令执行时读取最新层 HP、限制实际维修量、写入并发出 RepairApplied。因此同一事件发出
+多个维修请求也不会超过容量；RepairApplied 的内核 Module 身份属于实际执行写入的 Defense。
+冻结对外投影中的来源舰船、装备、原因及事件顺序保持原语义。
+电容 Spend 只用于已通过可用量检查的支付；逐激活 AfterEvent 屏障使下一次检查看到前次支付。
 
 Defense 对本边界的 H 次命中排序并分组，只访问实际受击目标，不扫描全部舰船。
 每组先按到达次序输出 DamageRequested 并求和，再按来源/因果序求伤害向量。
@@ -69,6 +76,9 @@ Defense 对本边界的 H 次命中排序并分组，只访问实际受击目标
    边界、完整舰船/模块集合与匹配的事件前缀；JSON 必需字段（包括可空字段）不得缺省，拒绝未知字段。
    空记录、截断记录、丢字段或漏实体都必须失败；改弱期望、跳过事件或放宽比较都不允许。
 5. 为新分支做至少一个有界反例，证明门会失败；跨边界状态还需验证正常续跑、恢复和分叉。
+6. `CombatCodecTests` 自动发现规则行 codec，逐个标量叶字段变异；包括嵌套向量、double 正负零
+   与 int64 高位。加字段不需要手工列测试清单，不支持的字段类型明确失败。它证明字段参与哈希，
+   不代替字段顺序评审、游戏语义差分或跨机器验收。
 
 ## 6. 下一步（架构负责人顺序）
 

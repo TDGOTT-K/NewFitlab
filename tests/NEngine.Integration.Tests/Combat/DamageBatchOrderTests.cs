@@ -71,8 +71,9 @@ public sealed class DamageBatchOrderTests
 
     private sealed class Producer(Hit[] hits) : ISimulationModule
     {
+        private DefenseCommands defense = null!;
         public void Initialize(ModuleContext context) { }
-        public void Bind(ModuleContext context) { }
+        public void Bind(ModuleContext context) => defense = DefenseCommands.Bind(context);
         public void Settle(ModuleContext context) { }
         public void Apply(in DeferredCommand command, ModuleContext context) { }
 
@@ -80,8 +81,8 @@ public sealed class DamageBatchOrderTests
         {
             for (var i = 0; i < 12; i++) context.Emit(0, EntityId.None, EntityId.None, EntityId.None, 0);
             foreach (var hit in hits)
-                context.Send(new(1), DefenseApi.Damage(new(hit.Source, 0), new(hit.Target, 0), EntityId.None,
-                    hit.Cause, hit.Amount, new(1, 0, 0, 0)));
+                defense.Damage(new(hit.Source, 0), new(hit.Target, 0), EntityId.None,
+                    hit.Cause, hit.Amount, new(1, 0, 0, 0));
         }
     }
 }

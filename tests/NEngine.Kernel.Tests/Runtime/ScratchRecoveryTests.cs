@@ -33,17 +33,16 @@ public sealed class ScratchRecoveryTests
         public ISimulationModule Create() => new Module(failInApply, observed);
     }
 
-    private sealed class Module(bool failInApply, List<int> observed) : ISimulationModule, IBoundaryScratch
+    private sealed class Module(bool failInApply, List<int> observed) : ISimulationModule
     {
-        private int scratch;
-        public void Initialize(ModuleContext context) { }
+        private BoundaryBuffer<int> scratch = null!;
+        public void Initialize(ModuleContext context) => scratch = context.CreateBoundaryBuffer<int>(1);
         public void Bind(ModuleContext context) { }
         public void Settle(ModuleContext context) { }
-        public void ResetBoundaryScratch() => scratch = 0;
 
         public void Handle(in ScheduledEvent item, ModuleContext context)
         {
-            scratch++;
+            scratch.Add(1);
             if (failInApply) context.Send(context.Id, new(new(0, 0), new(0, 0), EntityId.None, 0, 0, 0));
             else Fail();
         }
@@ -52,7 +51,7 @@ public sealed class ScratchRecoveryTests
 
         private void Fail()
         {
-            observed.Add(scratch);
+            observed.Add(scratch.Count);
             throw new InvalidOperationException("Injected boundary failure");
         }
     }

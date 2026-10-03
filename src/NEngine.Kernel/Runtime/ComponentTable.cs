@@ -33,7 +33,8 @@ public sealed class TableWriter<T> where T : unmanaged
         State = new Storage(this);
     }
 
-    internal ITableView<T> View { get; }
+    /// <summary>Stable, distinct read capability for this exact table, independent of registration order.</summary>
+    public ITableView<T> View { get; }
     internal ITableState State { get; }
     public T Read(EntityId entity)
     {
