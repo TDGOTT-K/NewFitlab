@@ -1,0 +1,19 @@
+# 状态控制的主线夹具隔离
+
+T132候选已合入但尚未接受。当前main完整dotnet-036f54ae580d实际1248项、19失败：
+全部在StateControl的17形状及2重排例准入时缺dogmaEffects/12，不是状态差分通过。
+原主线失败、两个worker提交和epoch3返回均保留，不追认通过。
+
+原因：T130演进ApplicationFixture.SetEffects，在category7效果引用末尾补非default槽marker12。
+563只隔离Files初始化，遗漏SetEffects；旧T132基线没有此行为，worker49控制通过不能代替主线。
+主控已亲读当前SetEffects及完整失败，按T900做第二次有界夹具修复，不改生产语义或冻结期望。
+
+在T132独立StateControlTests.Control中，用本文件内的最小helper直接写typeDogma效果引用，
+替代两次ApplicationFixture.SetEffects。严格保传入effects原序和isDefault，不添加槽marker，
+保EffectFixture.Control初始化、Add16、全部shape、49断言、无弹药输入及真实T127请求。
+helper只修改当前任务测试文件；不改共享夹具、准入、签名、API或五Pending。
+JumpPortal仍消费完整ApplicationFixture.Files，其12定义存在；保持全部原签名和引用断言。
+
+确认旧wrapper/CLI停止、保旧树和回执后再recover/resume。执行者核当前main两fixture的全文直接依赖，
+定向验证后固定build/dotnet/handoff；主控精确集成新提交，再在当前主线完整复验及accept。
+这是本问题的最后一轮执行者局部修复；若仍有集成问题，由主控单独最小复现，不继续无限恢复。
