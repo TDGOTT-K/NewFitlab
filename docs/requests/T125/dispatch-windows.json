@@ -1,0 +1,253 @@
+{
+  "sourceCommit": "d45e7547f6daba2a9d94707ac30d85b2e60b59c8",
+  "authorization": "board decision 449; metadata only; no Validate/Modifiers expansion",
+  "files": [
+    {
+      "source": "src/NEngine.Core/Dogma/EveFitting.cs",
+      "sourceBytes": 97158,
+      "sourceSha256": "e2e514aa649c1547957e8ea673a9acf9b27713d79ac77245732bae566a06ed16",
+      "gitBlob": "26e934078ff1b80c2de4f77cb3894f00c920b731",
+      "windows": [
+        {
+          "symbol": "Slots",
+          "first": 169,
+          "last": 170,
+          "bytes": 180,
+          "sha256": "271fe358d0e2e1ddffe7cebd0ab8a5ae4b8bdb45d266c8f6a9fa738c800b3c06"
+        }
+      ]
+    },
+    {
+      "source": "src/NEngine.Core/Dogma/EveLocalSensorBoost.cs",
+      "sourceBytes": 5085,
+      "sourceSha256": "4deb1c13736cd13cf2983c41fbf1ee4981960d921c0ee9a3721fba65c243cbb4",
+      "gitBlob": "7cd8c61372c6935af02a230073d57f231a104f54",
+      "windows": [
+        {
+          "symbol": "Recognized",
+          "first": 16,
+          "last": 16,
+          "bytes": 53,
+          "sha256": "8859eeef778c821137d9810fcb8a14549215a56343043f9b55f4d643f363240a"
+        }
+      ]
+    },
+    {
+      "source": "src/NEngine.Core/Dogma/EveEnergy.cs",
+      "sourceBytes": 5524,
+      "sourceSha256": "b9949e12251f61bb27927f85e43cbf4d1a9cb5658df4f489c05add957a60247d",
+      "gitBlob": "da2c85df5ba078e9f48fa3ee69ec6f572dba3bb4",
+      "windows": [
+        {
+          "symbol": "Recognized",
+          "first": 21,
+          "last": 21,
+          "bytes": 71,
+          "sha256": "1c2cb05947472601aaedb7d5454209357d61f5d1cb6c8d3b6ec025ca8eaef8de"
+        }
+      ]
+    },
+    {
+      "source": "src/NEngine.Core/Dogma/EveEwar.cs",
+      "sourceBytes": 6523,
+      "sourceSha256": "ef71d96d648a16f1b75742709f1f9fbca2c5d719ece3ff546942b4c667efdfa3",
+      "gitBlob": "36cb8bac27cd1a66872bd8c0746b6bbafd5149e9",
+      "windows": [
+        {
+          "symbol": "Recognized",
+          "first": 21,
+          "last": 21,
+          "bytes": 75,
+          "sha256": "2a7880ccfc461fbcbdee599ea3b81bfab1064458f3e20e47a2ee4f898b823646"
+        }
+      ]
+    },
+    {
+      "source": "src/NEngine.Core/Dogma/EveWarpDisruption.cs",
+      "sourceBytes": 9716,
+      "sourceSha256": "7f106dcb8601330cec1041596759265bd8814e35acabe08179ca491f6e1f6333",
+      "gitBlob": "057e4339cc7948a0d70dbeb3f1bf4252636261d2",
+      "windows": [
+        {
+          "symbol": "Recognized",
+          "first": 33,
+          "last": 33,
+          "bytes": 69,
+          "sha256": "22b668781976d3a45c260772f1722ca21940fde9370cb2c97f6c3d4921136373"
+        }
+      ]
+    },
+    {
+      "source": "src/NEngine.Core/Dogma/EveDisruption.cs",
+      "sourceBytes": 8265,
+      "sourceSha256": "8f82d7ffcd9fe433603688a87a2ceb4a840defd824b27c3092d541119a5863f5",
+      "gitBlob": "b1974ee5096467e592ad3c4c321122fa59775b75",
+      "windows": [
+        {
+          "symbol": "Recognized",
+          "first": 16,
+          "last": 16,
+          "bytes": 71,
+          "sha256": "bfacfd72570cfff54dfda8b0f121d9fc27add776b40d963c4ac79f25f938ef1b"
+        }
+      ]
+    },
+    {
+      "source": "src/NEngine.Core/Dogma/EveSensorBoost.cs",
+      "sourceBytes": 6347,
+      "sourceSha256": "88e70119cbd35defaed9d7977a67aaf7693fbabfdc1ad88b71d83d9d40e5ba8f",
+      "gitBlob": "35a8472276b572efe7e74fee1c7414df733aa72e",
+      "windows": [
+        {
+          "symbol": "Recognized",
+          "first": 19,
+          "last": 19,
+          "bytes": 53,
+          "sha256": "853dadad1b1a93dcf45ec265024b54989d509835b5521407700279940d67a39a"
+        }
+      ]
+    },
+    {
+      "source": "src/NEngine.Core/Dogma/EveEcm.cs",
+      "sourceBytes": 3662,
+      "sourceSha256": "e01ebce7d2ef4cd314e6a37d8ff5e639655f4f19553146575455f67105a632fc",
+      "gitBlob": "e3acffc79931c8893cb85850f26c269e8c6284ec",
+      "windows": [
+        {
+          "symbol": "Recognized",
+          "first": 14,
+          "last": 14,
+          "bytes": 53,
+          "sha256": "69dd15d2bf68151d5b63544d0f9f4020b02cd6698503f1a49abf8d9b4b153e52"
+        }
+      ]
+    },
+    {
+      "source": "src/NEngine.Core/Dogma/EveRepairs.cs",
+      "sourceBytes": 8569,
+      "sourceSha256": "047f761f0c9c7970784ac091cf0f29fb0dd68f385331baad29ff0c70c97559c2",
+      "gitBlob": "661907239e10ed887745b6cbc68bcc52565b0b42",
+      "windows": [
+        {
+          "symbol": "Recognized",
+          "first": 22,
+          "last": 22,
+          "bytes": 150,
+          "sha256": "4fce1207966f4b2ff80da75b2021c6092769ce639c37048e2061487af17d72cb"
+        }
+      ]
+    },
+    {
+      "source": "src/NEngine.Core/Dogma/EveBombInputs.cs",
+      "sourceBytes": 11998,
+      "sourceSha256": "e202ec7a2d0a1091b5eb237480d30e44a292b2ad92fff2484730ed5daf56b2ec",
+      "gitBlob": "5835f1ea484b6ea249db35fa4def8679a9bc5774",
+      "windows": [
+        {
+          "symbol": "ChargeGroup",
+          "first": 35,
+          "last": 35,
+          "bytes": 74,
+          "sha256": "b10d4a75d5a36c74a5ae148800bd58f842944a25edc56e1e5bfa842cc5f88d91"
+        }
+      ]
+    },
+    {
+      "source": "src/NEngine.Core/Dogma/EveStaticJumpPortal.cs",
+      "sourceBytes": 3136,
+      "sourceSha256": "87922d74afffe2a3e2ac53974ced64c0d0ddee0d31514f480fc8401b1db2300b",
+      "gitBlob": "9c9e66ec0ee5a3a87167c3c8f3cb92ca8a3ca26b",
+      "windows": [
+        {
+          "symbol": "Recognized",
+          "first": 8,
+          "last": 8,
+          "bytes": 63,
+          "sha256": "47736191b47c52e15769a11eee7946d2f5b186e2aa626e1d3602f4cb7999c569"
+        },
+        {
+          "symbol": "ReviewedEffect",
+          "first": 11,
+          "last": 34,
+          "bytes": 2351,
+          "sha256": "199f097a489e62521e5452ea04a2edf9cc6ef935bc36ceab2ac1b271fd320199"
+        }
+      ]
+    },
+    {
+      "source": "src/NEngine.Core/Dogma/EveStaticMicroJump.cs",
+      "sourceBytes": 3313,
+      "sourceSha256": "c2f878f0807bfd6ac91e7a76b70f6f921e40eb3c9eb1270f7a1fc3a40d206096",
+      "gitBlob": "a87627824a6a19619c6cad78d238d5ee0fff2633",
+      "windows": [
+        {
+          "symbol": "Recognized",
+          "first": 8,
+          "last": 8,
+          "bytes": 72,
+          "sha256": "cb77471e0c77e337b527f8360ac83c4adc5b2cff827307c1556004dc90abd48d"
+        }
+      ]
+    },
+    {
+      "source": "src/NEngine.Core/Dogma/EveStaticUtilityActivation.cs",
+      "sourceBytes": 4708,
+      "sourceSha256": "1a781aad6f972819c702360d08d345cecabbe46dabcb17e731eec7f4b42f47d5",
+      "gitBlob": "8d9c343fd1a79755da3d7a687492bd03124143e5",
+      "windows": [
+        {
+          "symbol": "Recognized",
+          "first": 10,
+          "last": 10,
+          "bytes": 264,
+          "sha256": "beef8a6952464aed122d21582817350ccbc899a222acdf932acf00eb8b3caede"
+        }
+      ]
+    },
+    {
+      "source": "src/NEngine.Core/Dogma/EveReactiveArmor.cs",
+      "sourceBytes": 2600,
+      "sourceSha256": "f71d87c8ff124377a5384461be007d056112ccdc9fdb93108e23f7fd6a548f1d",
+      "gitBlob": "e24ef5747ad8f35a368a2c04aba623d8d1ae13ef",
+      "windows": [
+        {
+          "symbol": "EffectId",
+          "first": 7,
+          "last": 7,
+          "bytes": 36,
+          "sha256": "89455fccd289ceff11405087420dac7b20979e4475bacf2a10d8b087cdb7335c"
+        }
+      ]
+    },
+    {
+      "source": "src/NEngine.Core/Dogma/EveEmergencyHullEnergizer.cs",
+      "sourceBytes": 2932,
+      "sourceSha256": "11e52ae484a3008a7e7e54460aef3cea512f07894541a1773e17f862be427933",
+      "gitBlob": "9b7d542784ee4f127509edbcdb863015648e43e8",
+      "windows": [
+        {
+          "symbol": "EffectId",
+          "first": 7,
+          "last": 7,
+          "bytes": 36,
+          "sha256": "f166620f97d9c9a1f127433c4e1d5226eaf79bc33f56da4fad87ff0d481af7a8"
+        }
+      ]
+    },
+    {
+      "source": "src/NEngine.Core/Dogma/EveBreachControl.cs",
+      "sourceBytes": 2287,
+      "sourceSha256": "74484e421058cdc6527d451565712b4763e1ab7ce5b2dab21b334cd0341ecf35",
+      "gitBlob": "e792a4a4ab21e038338f5ab3208e24c61f48d73f",
+      "windows": [
+        {
+          "symbol": "EffectId",
+          "first": 7,
+          "last": 7,
+          "bytes": 37,
+          "sha256": "f3bbd0a30c1b6b4123825fff784457f3a12a5bd4edbd60bc053bc05b8d2f8d78"
+        }
+      ]
+    }
+  ]
+}

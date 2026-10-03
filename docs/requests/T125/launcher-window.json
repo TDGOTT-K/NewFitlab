@@ -1,0 +1,21 @@
+{
+  "sourceCommit": "d45e7547f6daba2a9d94707ac30d85b2e60b59c8",
+  "authorization": "board decision 459: metadata only",
+  "files": [
+    {
+      "source": "src/NEngine.Core/Dogma/EveDefenderStock.cs",
+      "sourceBytes": 2647,
+      "sourceSha256": "80caa4560c3912630605343ce93c9ce5ec4dc55dae7702f3bb6b34b16bd8bb7d",
+      "gitBlob": "f93b9c20c8e0b4941d1b99167381819ea6558105",
+      "windows": [
+        {
+          "symbol": "LauncherTypeId",
+          "first": 8,
+          "last": 8,
+          "bytes": 45,
+          "sha256": "2d1ccd43585dd53eacbfc653c01843fc917b2b1b5665a5ee004546a5c1946ffa"
+        }
+      ]
+    }
+  ]
+}
