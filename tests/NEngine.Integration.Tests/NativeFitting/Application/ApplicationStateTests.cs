@@ -1,0 +1,115 @@
+using System.Text.Json.Nodes;
+using NEngine.Admission.NativeFitting;
+using NEngine.Integration.Tests.NativeFitting.Effects.Declarative;
+using NEngine.Integration.Tests.NativeFitting.Input;
+using Xunit;
+
+namespace NEngine.Integration.Tests.NativeFitting.Application;
+
+public sealed class ApplicationStateTests
+{
+    [Theory]
+    [InlineData(0, false, false, false, false, true)]
+    [InlineData(4, false, false, false, true, false)]
+    [InlineData(4, true, false, false, false, true)]
+    [InlineData(5, true, true, false, true, false)]
+    [InlineData(5, true, false, true, false, true)]
+    [InlineData(1, true, false, false, true, false)]
+    [InlineData(1, true, true, false, false, false)]
+    [InlineData(1, true, true, false, true, true)]
+    [InlineData(2, true, true, false, true, true)]
+    [InlineData(2, true, true, false, false, false)]
+    public void OrdinaryStateGateMatchesFrozenOrder(int category, bool online, bool active, bool hot,
+        bool isDefault, bool applied)
+    {
+        using var fixture = new EffectFixture(ApplicationFixture.Files(category: category, isDefault: isDefault),
+            ApplicationFixture.Request(online, active, hot));
+        var result = EveOrdinaryEffectApplication.Compile(fixture.Plan, fixture.Data);
+        Assert.True(result.Succeeded);
+        var row = Assert.Single(result.Coverage);
+        Assert.Equal(applied ? EveOrdinaryEffectState.AppliedStatic : EveOrdinaryEffectState.InactiveState, row.State);
+        Assert.Equal(online, row.Online); Assert.Equal(hot, row.Overheated);
+        Assert.Equal(active, row.DeclaredState!.Active); Assert.Equal(isDefault, row.IsDefault);
+        if (applied)
+        {
+            var expansion = Assert.Single(result.Plan!.Expansions);
+            Assert.All(expansion.Edges, e => Assert.Equal(category != 5, e.PenaltyEligible));
+            MechanismApplicationTests.Compare(fixture, expansion);
+        }
+        else Assert.Empty(result.Plan!.Expansions);
+    }
+
+    [Theory]
+    [InlineData(12)] [InlineData(13)] [InlineData(11)] [InlineData(2663)]
+    [InlineData(16)] [InlineData(40)] [InlineData(42)]
+    public void MarkersPrecedeUnknownCategoryAndMalformedDeclarations(int effect)
+    {
+        using var fixture = new EffectFixture(ApplicationFixture.Files(effect, 999,
+            [EffectFixture.Modifier(operation: 257)]), ApplicationFixture.Request(false));
+        var result = EveOrdinaryEffectApplication.Compile(fixture.Plan, fixture.Data);
+        Assert.True(result.Succeeded); Assert.Empty(result.Plan!.Expansions);
+        Assert.Equal(EveOrdinaryEffectState.InstallationMarker, Assert.Single(result.Coverage).State);
+    }
+
+    [Fact]
+    public void SkillStatePrecedesGateButSameEffectOnModuleDoesNot()
+    {
+        var files = ApplicationFixture.Files(132, 999, [EffectFixture.Modifier(operation: 257)]);
+        ApplicationFixture.SetEffects(files, 3319, (132, false));
+        using var fixture = new EffectFixture(files, ApplicationFixture.Request());
+        var result = EveOrdinaryEffectApplication.Compile(fixture.Plan, fixture.Data);
+        Assert.Null(result.Plan); Assert.Equal("EFFECT_CATEGORY", result.Error!.Code);
+        Assert.Equal(new[] { EveOrdinaryEffectState.Unsupported, EveOrdinaryEffectState.ExternalSkillState },
+            result.Coverage.Select(c => c.State));
+        Assert.Equal("skill.3319", result.Coverage[1].SourceId);
+        Assert.False(result.Coverage[1].DeclaredState!.Active);
+    }
+
+    [Theory]
+    [InlineData(2670, 20)] [InlineData(38, 20)] [InlineData(8037, 20)] [InlineData(6995, 20)]
+    [InlineData(10, 53)] [InlineData(101, 862)] [InlineData(48, 76)]
+    [InlineData(6732, 1770)] [InlineData(6184, 20)] [InlineData(6425, 20)]
+    [InlineData(3380, 20)] [InlineData(8117, 20)] [InlineData(8121, 20)]
+    [InlineData(39, 20)] [InlineData(6422, 20)] [InlineData(6427, 20)]
+    [InlineData(6470, 20)] [InlineData(4936, 20)]
+    public void UnimplementedPreGateValidationCannotHideBehindInactive(int effect, int group)
+    {
+        var files = ApplicationFixture.Files(effect, 1);
+        ApplicationFixture.Group(files, 20, group, 7);
+        using var fixture = new EffectFixture(files, ApplicationFixture.Request(false));
+        var result = EveOrdinaryEffectApplication.Compile(fixture.Plan, fixture.Data);
+        Assert.False(result.Succeeded); Assert.Null(result.Plan);
+        Assert.Equal("ORDINARY_SPECIAL_CAPABILITY_UNSUPPORTED", result.Error!.Code);
+        Assert.Equal(EveOrdinaryEffectState.Unsupported, Assert.Single(result.Coverage).State);
+    }
+
+    [Theory]
+    [InlineData(4921)] [InlineData(6063)] [InlineData(4928)] [InlineData(6484)]
+    [InlineData(12916)] [InlineData(67)]
+    public void PostGateSpecialsAreInactiveUntilSelectedThenExplicitlyUnsupported(int effect)
+    {
+        var files = ApplicationFixture.Files(effect, 1);
+        using var inactive = new EffectFixture(files, ApplicationFixture.Request());
+        var off = EveOrdinaryEffectApplication.Compile(inactive.Plan, inactive.Data);
+        Assert.True(off.Succeeded);
+        Assert.Equal(EveOrdinaryEffectState.InactiveState, Assert.Single(off.Coverage).State);
+        using var active = new EffectFixture(ApplicationFixture.Files(effect, 1),
+            ApplicationFixture.Request(active: true));
+        var on = EveOrdinaryEffectApplication.Compile(active.Plan, active.Data);
+        Assert.Null(on.Plan); Assert.Equal("ORDINARY_SPECIAL_CAPABILITY_UNSUPPORTED", on.Error!.Code);
+    }
+
+    [Fact]
+    public void UpstreamStateAndDuplicateReferenceRejectionsRemainUpstream()
+    {
+        var files = ApplicationFixture.Files(); files.Seal();
+        var data = files.Admit();
+        var state = EveFitInstanceAdmission.Compile(
+            InstanceFixture.Bytes(ApplicationFixture.Request(false, true)), data);
+        Assert.Null(state.Plan); Assert.Equal(EveFitInstanceFailure.State, state.Error!.Category);
+        ApplicationFixture.SetEffects(files, 20, (9000, true), (9000, false)); files.Seal();
+        var duplicate = files.Compile(); Assert.Null(duplicate.Data);
+        Assert.Equal(NEngine.Admission.EveStaticData.EveStaticDataFailure.DuplicateAssignment,
+            duplicate.Error!.Category);
+    }
+}
