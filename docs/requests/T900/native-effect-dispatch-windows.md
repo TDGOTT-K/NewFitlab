@@ -1,0 +1,38 @@
+# T900：自动效果 dispatch 的最短补读
+
+按 T125 请求451，主控批准仅以下冻结 d45e7547 的精确正文窗口，原正文合计3708 UTF-8字节。
+定位元数据来自 T125/dispatch-windows.json，读取前逐项核完整源及行段 SHA、Git blob。
+本包仅分类谓词、槽marker表和jump portal默认例外，不授权Validate/Modifiers或Analyze扩读。
+若谓词引用未读常量或表，先机器定位并另列最短请求；不能凭名字补值。
+主控据真实正文形成有源共享dispatch契约；T125后续使用该局部决定，不扩成adapter实现。
+
+T125可读本表精确窗口，将原正文机械封存在本人dispatch-sources.txt；完整源/窗口身份继续
+绑定本人dispatch-windows.json。原140000B预算保持；移除不修改的T116整图规格及GraphModels
+深读，保留真实准入入口、实例/Data/单effect公开模型、夹具及全部原序/来源要求。
+本卡建议下一分类/选择生产者，不改T116；实际整图接入由后继卡重新核消费者契约。
+精确正文中新增发现的EveAncillaryRepairs.Recognized、EveCompressor.EffectId、
+EveTargetingUtility.Recognized、EveBurstProjector.Recognized、EveRemoteTracking.EffectId、
+EveBurstJammer.EffectId及EveStaticJumpPortal.Modifier，仅先机器定位元数据，再申请最短正文。
+后一Modifier是ReviewedEffect的签名判定，不能据名称扩读任何生成modifier的adapter。
+
+| 冻结路径 | 符号 | 行窗口 | 原字节 |
+|---|---|---|---:|
+| src/NEngine.Core/Dogma/EveFitting.cs | Slots | 169–170 | 180 |
+| src/NEngine.Core/Dogma/EveLocalSensorBoost.cs | Recognized | 16–16 | 53 |
+| src/NEngine.Core/Dogma/EveEnergy.cs | Recognized | 21–21 | 71 |
+| src/NEngine.Core/Dogma/EveEwar.cs | Recognized | 21–21 | 75 |
+| src/NEngine.Core/Dogma/EveWarpDisruption.cs | Recognized | 33–33 | 69 |
+| src/NEngine.Core/Dogma/EveDisruption.cs | Recognized | 16–16 | 71 |
+| src/NEngine.Core/Dogma/EveSensorBoost.cs | Recognized | 19–19 | 53 |
+| src/NEngine.Core/Dogma/EveEcm.cs | Recognized | 14–14 | 53 |
+| src/NEngine.Core/Dogma/EveRepairs.cs | Recognized | 22–22 | 150 |
+| src/NEngine.Core/Dogma/EveBombInputs.cs | ChargeGroup | 35–35 | 74 |
+| src/NEngine.Core/Dogma/EveStaticJumpPortal.cs | Recognized | 8–8 | 63 |
+| src/NEngine.Core/Dogma/EveStaticJumpPortal.cs | ReviewedEffect | 11–34 | 2351 |
+| src/NEngine.Core/Dogma/EveStaticMicroJump.cs | Recognized | 8–8 | 72 |
+| src/NEngine.Core/Dogma/EveStaticUtilityActivation.cs | Recognized | 10–10 | 264 |
+| src/NEngine.Core/Dogma/EveReactiveArmor.cs | EffectId | 7–7 | 36 |
+| src/NEngine.Core/Dogma/EveEmergencyHullEnergizer.cs | EffectId | 7–7 | 36 |
+| src/NEngine.Core/Dogma/EveBreachControl.cs | EffectId | 7–7 | 37 |
+
+所有类别、条件、原序及未知项保持可区分；本补读不解除五Pending或产品/机制门控。
