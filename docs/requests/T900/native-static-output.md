@@ -66,3 +66,15 @@ Evaluated不是所有根成功，输出不新增success/valid/complete推测来�
 保持已有基线测试，固定raw+patched封存后build→dotnet→handoff，零警告/失败/跳过；
 验收前主控核NuGet原生缓存真实时间，最多两轮有因修复后停止上报。固定suite定义和预算不改。
 主控完整单包评审、精确集成和当前源码证据后accept；CLI文件加载及真实进程另卡。
+
+## 正式产物与评审
+
+worker50a59b807b2d965525916ab3da487ec4da6ae0a0精确集成main
+cc33f3dc7ea4611948139fbd63d5988faba13e3a；七文件完整主控语义评审及scope通过。
+显式冷DTO仅投影已有结果，nullable/错误/五Pending/semantic诊断保持；只有整数键映射排序。
+所有double及默认值有原64位Bits，单位取真实记录，完整来源按原序，不输出Raw或执行trace。
+34新增测试逐字段/固定属性顺序/原64位检验，复用独立Store和冻结同图同有序根断言；
+两真实请求及重排、拒绝优先、部分/fault/Unsupported前后缀、多来源和文化/所有权均已审查。
+原失败六例及有因修复证据留原树，两请求保存实际来源/空根Budget/固定文化环境最小复现。
+原树build102586、dotnetc8f7的10+667+87=764/764、handoff0394均current；
+原树通过不替代main固定build→dotnet→handoff与正规accept，接受状态以board为准。

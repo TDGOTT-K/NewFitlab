@@ -190,6 +190,9 @@
       "native_static_output_run": ".git/workboard-runs/T118-1",
       "native_static_output_base": "f533598241a50037a7cf515f0ee9f5e96923050b",
       "native_static_output_epoch": 1,
+      "native_static_output_worker_head": "50a59b807b2d965525916ab3da487ec4da6ae0a0",
+      "native_static_output_integrated_head": "cc33f3dc7ea4611948139fbd63d5988faba13e3a",
+      "native_static_output_review": "seven_file_semantic_field_bit_order_source_review_completed_main_acceptance_via_board",
       "sequence": "真实图冷查询与来源绑定；原生request/固定数据构图；Host及实际步骤解释",
       "product_decisions": "兼容/校准提交/部署等未决不阻挡只读计算；依赖政策的实现仍等待客户决定",
       "combat_migration_gate": "unchanged"
