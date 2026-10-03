@@ -63,6 +63,9 @@ Bits为真实Infinity原位、Class按符号，Evaluation仍是实际ArithmeticF
 ExplanationAssertions.Check的NativeGraphOracle旧ATTRIBUTE_NONFINITE映射；不修改旧helper。
 T121自己的断言再核全部原解释字段和故障尝试。Reads的引用须是原Evaluation同一个Result对象，
 不能只比较索引或用预计算槽代替实际读取。
+±MaxValue的实际Apply有Modifier但RelatedSlot不存在，因此RelatedKey及JSON relatedKey为null；
+控制须精确核这两个null，不能从Modifier反推相关槽。两新增错误非空假设的首轮失败保留，
+实际suite退出后仅修本人控制，原NON_FINITE/原Bits/Class/全字段不动，按两轮固定上限继续。
 全部实际事件字段、空值、Modifier/RelatedKey、槽来源与读取引用精确核对，不只看最终值。
 只读结果/字节所有权、交错/有界并发及改变小数分隔符/负号的culture控制实际断言。
 保留原全部断言/逐位检查；普通路径及T118 JSON输出的原断言不得修改。
