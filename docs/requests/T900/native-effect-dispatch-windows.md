@@ -36,3 +36,19 @@ EveBurstJammer.EffectId及EveStaticJumpPortal.Modifier，仅先机器定位元�
 | src/NEngine.Core/Dogma/EveBreachControl.cs | EffectId | 7–7 | 37 |
 
 所有类别、条件、原序及未知项保持可区分；本补读不解除五Pending或产品/机制门控。
+
+请求455的第二包以下7窗口也批准正文，合计771B，累计原正文4479B；绑定本人
+supplemental-windows.json，可合并进入同一dispatch-sources.txt，保留两个原manifest。
+
+| 冻结路径 | 符号 | 行窗口 | 原字节 |
+|---|---|---|---:|
+| src/NEngine.Core/Dogma/EveAncillaryRepairs.cs | Recognized | 17–17 | 87 |
+| src/NEngine.Core/Dogma/EveCompressor.cs | EffectId | 7–7 | 36 |
+| src/NEngine.Core/Dogma/EveTargetingUtility.cs | Recognized | 7–7 | 75 |
+| src/NEngine.Core/Dogma/EveBurstProjector.cs | Recognized | 8–8 | 111 |
+| src/NEngine.Core/Dogma/EveRemoteTracking.cs | EffectId | 9–9 | 36 |
+| src/NEngine.Core/Dogma/EveBurstJammer.cs | EffectId | 7–7 | 36 |
+| src/NEngine.Core/Dogma/EveStaticJumpPortal.cs | Modifier | 35–37 | 390 |
+
+另允许EveDefenderStock.ChargeTypeId/Pair及EveDeployedProbeLoading.ChargeGroup仅机器定位。
+这三项仍可被普通T114 category7/8到达，未批准正文前不得猜测或以两夹具未命中作排除依据。
