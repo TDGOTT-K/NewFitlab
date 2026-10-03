@@ -694,7 +694,6 @@
     "id": "T129",
     "title": "普通自动配装到同一图消费者的闭环",
     "depends": [
-      "T127",
       "T131",
       "T132"
     ],
@@ -891,7 +890,10 @@
     "outputs": [
       "src/NEngine.Admission/NativeFitting/Effects/ImperativeSkills/EveImperativeMissileSkills.cs",
       "tests/NEngine.Integration.Tests/NativeFitting/ImperativeSkills/ImperativeMissileSkillTests.cs",
-      "docs/specs/native-imperative-missile-skills.md"
+      "docs/specs/native-imperative-missile-skills.md",
+      "src/NEngine.Admission/NativeFitting/Effects/PilotMissileDamage/EvePilotMissileDamage.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/PilotMissileDamage/PilotDamageTests.cs",
+      "docs/specs/native-pilot-missile-damage.md"
     ],
     "kind": "execution", "card": "docs/tasks/T131.md", "read_budget_bytes": 220000,
     "session_timeout_seconds": 14400, "suites": ["build", "dotnet", "handoff"],
