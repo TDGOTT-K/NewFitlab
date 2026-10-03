@@ -1414,6 +1414,39 @@
       "read_budget_bytes": 220000,
       "session_timeout_seconds": 14400,
       "suites": ["build", "dotnet", "handoff"]
+    },
+    {
+      "id": "T122",
+      "title": "工作板治理响应的资产发现快照",
+      "kind": "execution",
+      "depends": ["T010"],
+      "card": "docs/tasks/T122.md",
+      "read": [
+        "AGENTS.md", "ARCHITECTURE.md", "LEDGER.json",
+        "docs/COORDINATION.md", "docs/ACCEPTANCE.md",
+        "docs/requests/T900/asset-discovery-snapshot.md",
+        "docs/requests/T900/coordinator-snapshot-query.md",
+        "docs/requests/T900/fixed-suite-runtime.md",
+        "scripts/board.py", "scripts/workboard/model.py", "scripts/workboard/store.py",
+        "scripts/workboard/evidence.py", "scripts/workboard/coordinator.py",
+        "scripts/workboard/scope.py",
+        "tools/check_handoff.py", "tools/check_source.py", "tools/run_tooling.py",
+        "tests/tooling/support.py", "tests/tooling/test_asset_inputs.py",
+        "tests/tooling/test_catalog_memo.py", "tests/tooling/test_machine_packets.py",
+        "tests/tooling/test_read_snapshot.py", "ne.ps1"
+      ],
+      "oracle_read": [],
+      "write": [
+        "scripts/workboard/model.py", "scripts/workboard/store.py", "scripts/workboard/evidence.py",
+        "scripts/workboard/coordinator.py", "tools/check_handoff.py",
+        "tests/tooling/test_asset_discovery_snapshot.py", "docs/requests/T122/"
+      ],
+      "outputs": [
+        "tests/tooling/test_asset_discovery_snapshot.py", "docs/requests/T122/asset-discovery.md"
+      ],
+      "read_budget_bytes": 170000,
+      "session_timeout_seconds": 14400,
+      "suites": ["tooling", "build", "dotnet", "handoff"]
     }
   ],
   "suites": {

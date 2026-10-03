@@ -1,0 +1,43 @@
+# T900：治理查询内资产发现的单次响应复用
+
+状态：main数字e197696超180秒，handoff-c585408超60秒；T120未accept。
+原Git优化候选42edc38两次tooling超时保存在独立分支，不在main，不重复该候选套件。
+本请求针对另一项已测得的明确工具重复工作，拆为独立T122，阅读包163754/170000B；
+与T010已验证工具基础直接依赖，独立于T120未通过数字，不提升任何验收预算。
+
+## 实际最小诊断
+
+只读catalog分段实测21.953秒；其后错误使用Board上下文协议造成诊断wrapper报错，
+没有变更文件或将它当suite证据。单独accepted只提供空evidence以隔离任务指纹成本，
+未把其返回状态当接受证据，cProfile实际44.625秒：18次input_stamp、18次fingerprint，
+其中558次machine_files耗时40.428秒，187次Git files调用耗时17.154秒。
+fingerprint每次都重新遍历整份tasks.json所有machine声明；machine_files重复获取同一
+Git文件清单以核身份/别名。这个工具成本随卡数增长，是当前handoff的独立阻塞。
+profile不是无插桩墙钟，也不能据此解释数字套件全部超时。
+
+## 最小允许范围
+
+scripts/workboard/model.py、store.py、evidence.py、coordinator.py、tools/check_handoff.py，
+新增tests/tooling/test_asset_discovery_snapshot.py、docs/requests/T122/及本请求。
+普通执行者仅以上路径；不改已接受测试/其他helper、suite命令/预算、API/数值/冻结或台账。
+架构职责由T900核定内部工具接法；不授予Kernel公开API权限。
+
+增加仅在一次明确只读响应中拥有的发现快照：包含同一root的Git名称清单与实际machine
+声明发现结果。catalog/accepted/全部packet可在同一响应复用，既有单次catalog输入指纹
+memo不变。不能做进程静态、跨响应或跨调用缓存，也不能依赖mtime或持久化通过状态。
+每个新独立fingerprint/packet/catalog/accepted默认仍重新发现；不传快照的公开调用语义不变。
+内容SHA256、产物哈希、missing、machine声明身份/预算、链接/重解析/别名/逃逸检查全保留。
+快照不缓存文件内容哈希或接受状态；各原指纹仍读取真实bytes并按原精确格式输出。
+读取期间释放SQLite SELECT规则保留；claim/launch/accept等写入口必须重新核实际状态，
+不能从前一次只读响应继承通过，不绕过依赖/gate/路径互斥或execution_enabled。
+
+## 验证与返回
+
+先逐字段比较同一真实临时仓库原默认发现/显式快照的指纹与packet；多个不同scope、
+目录与显式ignored machine输入、缺失资产及同mtime变异，下一调用必须真实失效。
+链接/重解析/平台别名/跨root快照不能绕过准入；实际添加/删除/配置变更不能跨调用遗漏。
+同一响应实际只发现一次清单/每一声明，下一响应重新发现；记录真实Git/字节调用而非
+mock一个通过返回。保留全部原106工具断言与旧数值原位，不重建测试后封存资产。
+固定tooling→build→dotnet→handoff，原120/180/180/60秒，两轮有因上限。
+数字只与其他数字suite错开；仍失败留原回执/最小blocker停止，不提前合入Git候选。
+主控单包及独立审查、精确集成、当前main必要验证后accept；不据工具修复报完整产品。

@@ -24,3 +24,9 @@ main首次数字dotnet-e197696db52b在184.171秒超时，Integration未完整返
 保存真实阻塞；已核无残留数字后代，不自动启动依赖后继。
 T020阅读包缺口另按foundation-reading-scope局部收敛，不提升300000字节预算。
 T201～T205/T110、大规模迁移、正式注册及全部产品门控保持。
+
+当前治理handoff-c585408d7033同样62.731秒超原60秒、输入未变，失败保留。
+下一独立有界诊断仅定位治理查询耗时：读取scripts/workboard/model.py、evidence.py、
+store.py、coordinator.py的实际调用路径，用一次只读分段/profile区分catalog、
+accepted指纹及packet成本，不运行或冒充固定suite，不改变准入/断言/预算。
+结果不足以证明原因时保存断点；不得以现有失败给普通工具无限重试授权。
