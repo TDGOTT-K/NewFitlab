@@ -1,6 +1,6 @@
 # 接手入口
 
-主工作区 `D:/AI/Workspaces/NewFitlab`，代码主线 main。自动施工当前暂停，用户恢复后才派工。
+主工作区 `D:/AI/Workspaces/NewFitlab`，代码主线 main。用户已明确恢复自动施工，按next-wave派工。
 已完成代码与当前范围见 LEDGER.json；运行状态由 `python scripts/board.py coordinator` 核对。
 主控先读 docs/COORDINATOR.md、docs/plan/next-wave.md 和 T900，再定向读当前任务卡。
 
@@ -27,4 +27,4 @@
 SDK 固定10.0.401，ne.ps1可使用 NENGINE_DOTNET_ROOT 或旧仓库已验证SDK；原oracle只读。
 完整产品、战斗纵切门控、100舰性能、跨平台、外部保存与控制政策仍按各自证据验收。
 
-恢复前后均保留所有原工作树与失败证据；不重启旧T126，也不隐式恢复newfitlab唤醒。
+保留所有原工作树与失败证据，不重启旧T126；newfitlab已获明确恢复授权，实际状态从工具核对。

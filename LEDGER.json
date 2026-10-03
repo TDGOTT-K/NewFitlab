@@ -114,8 +114,8 @@
     "next_wave": "docs/plan/next-wave.md",
     "current_decision": "docs/requests/T900/architecture-realignment.md",
     "continuous": {
-      "enabled": false,
-      "state": "paused_awaiting_user_resume",
+      "enabled": true,
+      "state": "active_by_explicit_user_resume",
       "automation_id": "newfitlab"
     },
     "real_transport_pilot_pending": false,

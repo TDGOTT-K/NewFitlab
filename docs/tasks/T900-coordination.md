@@ -2,7 +2,7 @@
 
 用户指定的主控承担架构判断、任务准备、并行协调、语义审查、串行集成和有证据汇报。
 本卡不是执行队列任务；角色不依赖特定模型、上下文长度或原准备会话。
-当前自动施工暂停；恢复须用户授权。当前计划以 docs/plan/next-wave.md 为准。
+用户已明确恢复自动施工与持续主控；当前计划以 docs/plan/next-wave.md 为准。
 
 必读：AGENTS、START、COORDINATOR、LEDGER 与当前波次；工具用 coordinator/inbox/review-packet。
 主控有权在已授权范围内修正共享契约、任务依赖、阅读范围、验证组合与工具故障。
