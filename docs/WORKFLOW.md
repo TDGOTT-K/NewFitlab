@@ -23,7 +23,11 @@ python scripts/board.py probe --trx -- dotnet test tests/NEngine.Integration.Tes
 重验证槽，handoff/oracle检查走轻量通道。先取得本树锁再取得重槽，跨树轻量任务不被重槽阻塞。
 默认最多等待900秒，等待不计入执行套件超时。Ctrl+C可取消等待；进程退出由OS释放锁。
 `python scripts/board.py validation-status`与coordinator显示running/waiting、任务名、工作树及等待资源。
-工具不自动重跑失败。强行杀死管理进程留下活跃子进程时，下一执行明确拒绝；核实原进程后恢复。
+Windows验证进程在创建时原子绑定原生Job Object，全部后代结束才释放验证资源；直接pwsh退出
+不代表验证树结束。超时/取消终止整树并等待真实结束通知；管理进程被结束时由OS关闭作业并清树。
+回执在启动前保存job_name，后继检查实际作业而非只看根PID；查询拒绝或清理失败保留阻塞证据。
+工具不自动重跑失败。历史未绑定作业的活跃子进程仍明确拒绝；核实原进程及失败回执后恢复。
+该原生机制只在Windows验收；其他平台仍走原进程组路径，未取得整树及跨平台验收。
 这是资源互斥，不是产品许可。只绕过board直接运行完整套件会丢失排队保护，不得这样抢窗口。
 
 ## 派工前环境预检
@@ -32,7 +36,9 @@ launch在创建模型进程前自动检查global.json的SDK、原生locked NuGet
 缺参考时从主工作区按现有manifest复制并逐文件哈希校验；已有不一致时阻止启动，不覆盖/重建。
 原始及补丁manifest关系、完整源/输出集合均校验。复制使用暂存目录，失败保留，不发布半成品。
 每个工作树有自己的.tools/nuget-packages和.tools/nuget-http；不刷新用户全局缓存或手改审计时间。
-失败保留preflight/result.json、restore.log、request和非模型exit回执，认领为blocked且model_started=false。
+实际request身份在预检前写入共享认领；取消或任意预检异常保留原error_type/error和失败回执，
+认领为blocked且非模型exit标明model_started=false。KeyboardInterrupt仍向调用者传播，不启动模型。
+preflight/result.json、已产生的restore.log、原request及工作树保留；主控核实停止后按原recover/resume恢复。
 
 已有工作树可自行运行`python scripts/board.py prepare`。首次成功写入.tools/environment/current.json，
 记录SDK、锁文件与参考hash；后续prepare/probe不得悄悄重封存变化的参考。

@@ -134,6 +134,9 @@ def launch(root, plan, tasks, board, task_id, executable="codex", resume=False):
     if previous:
         request["resumed_from"] = previous["claim"]["epoch"]
     write_json(run_dir / "request.json", request)
+    # The actual launch identity is durable before preflight can be interrupted.
+    with board.transaction():
+        board.db.execute("UPDATE claims SET details=? WHERE task=?", (json.dumps(request), task_id))
     if plan.get("worker_environment"):
         try:
             preflight = prepare_environment(root, worktree, plan["worker_environment"],
@@ -141,15 +144,21 @@ def launch(root, plan, tasks, board, task_id, executable="codex", resume=False):
             request["environment"] = preflight["environment"]
             request["preflight"] = {"passed": True, "receipt": str(run_dir / "preflight/result.json")}
             write_json(run_dir / "request.json", request)
-        except ValueError as error:
-            request["preflight"] = {"passed": False, "receipt": str(run_dir / "preflight/result.json")}
+        except BaseException as error:
+            failure = {"error": str(error), "error_type": type(error).__name__,
+                       "cancelled": isinstance(error, KeyboardInterrupt)}
+            receipt = run_dir / "preflight/result.json"
+            if not receipt.is_file():
+                write_json(receipt, {"root": str(worktree.resolve()), "source": str(Path(root).resolve()),
+                                    "passed": False, **failure})
+            request["preflight"] = {"passed": False, "receipt": str(receipt), **failure}
             write_json(run_dir / "request.json", request)
             with board.transaction():
                 board.db.execute("UPDATE claims SET state='blocked',details=? WHERE task=?",
                                  (json.dumps(request), task_id))
             # Resume logic also needs an explicit non-model exit receipt, not an invented model return.
             write_json(run_dir / "exit.json", {"exit_code": 125, "timed_out": False,
-                       "worktree": str(worktree), "base": base, "error": str(error), "model_started": False})
+                       "worktree": str(worktree), "base": base, "model_started": False, **failure})
             raise
     wrapper = Path(root) / "scripts/worker_process.py"
     options = {"creationflags": subprocess.CREATE_NO_WINDOW} if sys.platform == "win32" else {}
