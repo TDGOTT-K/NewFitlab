@@ -19,7 +19,9 @@ public sealed class NumericHostBoundaryTests
     {
         var files = ApplicationFixture.Files(); files.Seal();
         var service = new EveNativeStaticService(files.Admit());
-        var bytes = InstanceFixture.Bytes(ApplicationFixture.Request());
+        var request = ApplicationFixture.Request();
+        request["items"]![0]!.AsObject().Remove("chargeTypeId");
+        var bytes = InstanceFixture.Bytes(request);
         var result = service.EvaluateOrdinary(bytes, null!);
         var replay = service.ExplainOrdinaryInitialEvaluation(bytes, null!);
         Assert.Equal(EveNativeStaticState.QualificationRejected, result.State);
@@ -64,19 +66,21 @@ public sealed class NumericHostBoundaryTests
         var bytes = InstanceFixture.Bytes(CalibrationCases.Request(c));
         var ordinary = service.EvaluateOrdinary(bytes, [new("ship", 49)]);
         var replay = service.ExplainOrdinaryInitialEvaluation(bytes, [new("ship", 49)]);
-        Assert.Equal(new[] { 0, 1, 2, 3, 4 }, Enum.GetValues<EveNativeStaticState>().Select(v => (int)v));
+        Assert.Equal(new[] { 0, 1, 2, 3, 4, 5 }, Enum.GetValues<EveNativeStaticState>().Select(v => (int)v));
         Assert.Equal(4, (int)EveNativeStaticState.QualificationRejected);
+        Assert.Equal(5, (int)EveNativeStaticState.ChargeRejected);
         foreach (var type in new[] { typeof(EveNativeStaticResult), typeof(EveNativeStaticExplanationResult) })
         {
             var constructors = type.GetConstructors(BindingFlags.Instance | BindingFlags.NonPublic);
-            Assert.Equal(new[] { 3, 4, 6 }, constructors.Select(v => v.GetParameters().Length).Order());
+            Assert.Equal(new[] { 3, 4, 6, 7 }, constructors.Select(v => v.GetParameters().Length).Order());
             Assert.All(constructors.SelectMany(v => v.GetParameters()), p => Assert.False(p.IsOptional));
-            foreach (var count in new[] { 3, 4, 6 })
+            foreach (var count in new[] { 3, 4, 6, 7 })
             {
                 var isReplay = type == typeof(EveNativeStaticExplanationResult);
                 object? payload = isReplay ? replay.Explanation : ordinary.Evaluation;
                 object?[] args = [ordinary.InstanceAdmission, ordinary.GraphAdmission, payload,
-                    ordinary.Application, ordinary.QualificationPlanning, ordinary.Qualification];
+                    ordinary.Application, ordinary.QualificationPlanning, ordinary.Qualification,
+                    ordinary.ChargeValidation];
                 var instance = Activator.CreateInstance(type, BindingFlags.Instance | BindingFlags.NonPublic,
                     null, args.Take(count).ToArray(), null)!;
                 Assert.Same(ordinary.InstanceAdmission, type.GetProperty("InstanceAdmission")!.GetValue(instance));
@@ -84,16 +88,20 @@ public sealed class NumericHostBoundaryTests
                 Assert.Same(payload, type.GetProperty(isReplay ? "Explanation" : "Evaluation")!.GetValue(instance));
                 Assert.Same(count >= 4 ? ordinary.Application : null,
                     type.GetProperty("Application")!.GetValue(instance));
-                Assert.Same(count == 6 ? ordinary.QualificationPlanning : null,
+                Assert.Same(count >= 6 ? ordinary.QualificationPlanning : null,
                     type.GetProperty("QualificationPlanning")!.GetValue(instance));
-                Assert.Same(count == 6 ? ordinary.Qualification : null,
+                Assert.Same(count >= 6 ? ordinary.Qualification : null,
                     type.GetProperty("Qualification")!.GetValue(instance));
+                Assert.Same(count == 7 ? ordinary.ChargeValidation : null,
+                    type.GetProperty("ChargeValidation")!.GetValue(instance));
             }
         }
         var explicitValue = service.Evaluate(bytes, [], [new("ship", 49)]);
         var explicitReplay = EveNativeStaticExplanation.ExplainInitialEvaluation(service, bytes, [], [new("ship", 49)]);
         Assert.Null(explicitValue.QualificationPlanning); Assert.Null(explicitValue.Qualification);
         Assert.Null(explicitReplay.QualificationPlanning); Assert.Null(explicitReplay.Qualification);
+        Assert.Null(explicitValue.ChargeValidation); Assert.Null(explicitReplay.ChargeValidation);
+        Assert.Null(explicitValue.Application); Assert.Null(explicitReplay.Application);
         Assert.Null(explicitValue.Evaluation!.Qualification);
         Assert.Null(explicitReplay.Explanation!.Evaluation.Qualification);
     }

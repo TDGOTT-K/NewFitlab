@@ -30,6 +30,7 @@ public sealed class OrdinaryFaultTests
         if (hasSource) NativeGraphFixture.SetAttributes(files, 20, (114, source));
         Numeric.NumericFixture.Complete(files);
         var request = ApplicationFixture.Request();
+        request["items"]![0]!.AsObject().Remove("chargeTypeId");
         using var fixture = new EffectFixture(files, request);
         var service = new EveNativeStaticService(fixture.Data);
         StaticAttributeQuery[] roots = [new("ship", 114), new("missing", 37), new("ship", 37),
@@ -70,6 +71,16 @@ public sealed class OrdinaryFaultTests
         request["items"]![0]!["slotIndex"] = 0;
         request["items"]![1]!["slotIndex"] = 1;
         var files = Numeric.NumericFixture.Complete(PilotDamageFixture.Files(scalar));
+        var dogma = ApplicationFixture.Rows(files, "typeDogma");
+        dogma.Single(r => r["_key"]!.GetValue<int>() == 20)["dogmaAttributes"]!.AsArray().Add(
+            new System.Text.Json.Nodes.JsonObject { ["attributeID"] = 604, ["value"] = 30 });
+        InstanceFixture.Rows(files, "typeDogma", dogma.ToArray());
+        var attributes = ApplicationFixture.Rows(files, "dogmaAttributes");
+        attributes.Add(InstanceFixture.Attribute(604, 115));
+        InstanceFixture.Rows(files, "dogmaAttributes", attributes.ToArray());
+        var units = ApplicationFixture.Rows(files, "dogmaUnits");
+        units.Add(new System.Text.Json.Nodes.JsonObject { ["_key"] = 115, ["name"] = "Group ID" });
+        InstanceFixture.Rows(files, "dogmaUnits", units.ToArray());
         using var fixture = new EffectFixture(files, request);
         var service = new EveNativeStaticService(fixture.Data);
         var bytes = InstanceFixture.Bytes(request);

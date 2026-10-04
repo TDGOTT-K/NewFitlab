@@ -21,6 +21,8 @@ public sealed class InstallationBoundaryTests
     public void MissingDogmaStaysTypedAndPreservesLaterSlots(bool offline)
     {
         var request = InstallationFixture.Request(); request["items"]![0]!["online"] = !offline;
+        foreach (var item in request["items"]!.AsArray())
+            if (item!["typeId"]!.GetValue<int>() == 484) item.AsObject().Remove("chargeTypeId");
         InstallationFixture.Rig(request, 31680, false);
         using var fixture = new EffectFixture(InstallationFixture.ChangeDogma(484, null), request);
         var service = new EveNativeStaticService(fixture.Data);

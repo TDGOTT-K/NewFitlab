@@ -9,7 +9,8 @@ var result = service.EvaluateOrdinary(requestJson, queries);
 var explanation = service.ExplainOrdinaryInitialEvaluation(requestJson, queries);
 ```
 
-每次调用只做一次实例准入、一次 `CompileWithInstallation`、一次 `CreateWithGroups`，
+每次调用只做一次实例准入、一次原Plan的 `EveOrdinaryChargeValidation.Validate`，
+LimitedComplete才继续一次 `CompileWithInstallation`、一次 `CreateWithGroups`，
 成功后由一次 `CompileExpandedQualified` 消费原Expansions和资格RootPlan，前置拒绝不进入后续阶段。
 应用的可信展开原对象直接交给图消费者，不映射回显式选择重新展开。数值仍由已有Dogma/Kernel执行。
 图成功才创建单state或初始Replay，沿原session Consume一次，按原PermitsUserReads
@@ -21,11 +22,14 @@ var explanation = service.ExplainOrdinaryInitialEvaluation(requestJson, queries)
 
 复用 `EveNativeStaticResult` / `EveNativeStaticExplanationResult`，Application保留原普通应用对象，
 其Plan.InstancePlan与InstanceAdmission.Plan、Query.InstancePlan为同一对象。
+ChargeValidation保存原弹药检查对象，其Plan与InstanceAdmission.Plan同引用；实例拒绝时为null。
+Rejected或Unsupported都返回ChargeRejected，停止应用、规划、图和数值；成功检查在后续拒绝时仍保留。
 Query.Expansions逐项与应用Plan中的展开同引用；边、公式、数据记录和semantic诊断不重建。
 
 | 状态 | Application | GraphAdmission | Evaluation / Explanation |
 |---|---|---|---|
 | InstanceRejected = 0 | null | null | null |
+| ChargeRejected = 5 | null | null | null |
 | ApplicationRejected = 3 | 原失败应用，Plan=null | null | null |
 | QualificationRejected = 4（规划拒绝） | 原成功应用 | null | null |
 | GraphRejected = 1 | 原成功应用 | 原图错误与诊断 | null |
@@ -33,12 +37,16 @@ Query.Expansions逐项与应用Plan中的展开同引用；边、公式、数据
 | Evaluated = 2 | 原成功应用 | 原查询 | 原求值或解释 |
 
 QualificationPlanning保真实规划对象（图拒绝时亦保留），Qualification保原Consume返回对象；
-两者在实例/应用拒绝时均null，图失败时不Begin/Consume。原internal三/四/六参构造保持。
+两者在实例/弹药/应用拒绝时均null，图失败时不Begin/Consume。原internal三/四/六参构造保持，
+新增末尾ChargeValidation的七参构造，无optional参数；旧构造的ChargeValidation为null。
 Scope=1及原GroupPlan公开有限槽/rig、硬点、group与CPU/PG/calibration规则。
 规则错误仍读取资源及warnings；fault/unsupported保真实前缀，无部分资源或warning。
-实例错误先于应用，应用先于规划，规划先于非法查询。Evaluated仅表示允许发布用户结果，仍可能包含不可读根、
+实例错误先于弹药，弹药先于应用，应用先于规划，规划先于非法查询。
+这只遵守T114整包结构准入和已验配对边界，不承诺旧逐module完整首故障。
+Evaluated仅表示允许发布用户结果，仍可能包含不可读根、
 Unsupported、数值故障和未计算后缀。根原序、成功前缀、故障位置、原始64位值与null均保持。
-既有显式入口保持原行为，Application、QualificationPlanning和Qualification均null；旧枚举值不变。
+既有显式入口保持原行为，Application、ChargeValidation、QualificationPlanning和Qualification均null；
+旧枚举0–4不变，仅追加ChargeRejected=5。原始常规配对范围见native-ordinary-charge-host。
 
 ## 状态诊断接入
 

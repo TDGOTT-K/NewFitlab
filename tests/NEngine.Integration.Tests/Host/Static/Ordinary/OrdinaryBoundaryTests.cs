@@ -95,7 +95,9 @@ public sealed class OrdinaryBoundaryTests
     {
         var files = ApplicationFixture.Files(modifiers: []); files.Seal();
         var service = new EveNativeStaticService(files.Admit());
-        var bytes = InstanceFixture.Bytes(ApplicationFixture.Request());
+        var request = ApplicationFixture.Request();
+        request["items"]![0]!.AsObject().Remove("chargeTypeId");
+        var bytes = InstanceFixture.Bytes(request);
         var actual = service.EvaluateOrdinary(bytes, null!);
         var explained = service.ExplainOrdinaryInitialEvaluation(bytes, null!);
         Assert.Equal(EveNativeStaticState.ApplicationRejected, actual.State);
@@ -125,7 +127,9 @@ public sealed class OrdinaryBoundaryTests
             "null" => null, "empty" => [], "duplicate" => [new("ship", 37), new("ship", 37, true)],
             _ => Enumerable.Range(1, 257).Select(i => new StaticAttributeQuery("ship", i)).ToArray(),
         };
-        var bytes = InstanceFixture.Bytes(ApplicationFixture.Request());
+        var request = ApplicationFixture.Request();
+        request["items"]![0]!.AsObject().Remove("chargeTypeId");
+        var bytes = InstanceFixture.Bytes(request);
         var actual = service.EvaluateOrdinary(bytes, roots!);
         var explained = service.ExplainOrdinaryInitialEvaluation(bytes, roots!);
         Assert.Equal(EveNativeStaticState.GraphRejected, actual.State); Assert.Equal(actual.State, explained.State);
@@ -170,7 +174,9 @@ public sealed class OrdinaryBoundaryTests
             .Where(r => r["_key"]!.GetValue<int>() != 20).ToArray());
         files.Seal();
         var service = new EveNativeStaticService(files.Admit());
-        var bytes = InstanceFixture.Bytes(ApplicationFixture.Request(active: true, hot: true));
+        var request = ApplicationFixture.Request(active: true, hot: true);
+        request["items"]![0]!.AsObject().Remove("chargeTypeId");
+        var bytes = InstanceFixture.Bytes(request);
         var actual = service.EvaluateOrdinary(bytes, [new("ship", 37)]);
         var explained = service.ExplainOrdinaryInitialEvaluation(bytes, [new("ship", 37)]);
         Assert.Equal(EveNativeStaticState.ApplicationRejected, actual.State);
@@ -205,7 +211,9 @@ public sealed class OrdinaryBoundaryTests
         Assert.Equal(EveNativeStaticState.Evaluated, explicitResult.State);
         Assert.Equal(explicitResult.State, explained.State);
         Assert.Null(explicitResult.Application); Assert.Null(explained.Application);
+        var ordinaryRequest = ApplicationFixture.Request(active: true);
+        ordinaryRequest["items"]![0]!.AsObject().Remove("chargeTypeId");
         Assert.Equal(EveNativeStaticState.ApplicationRejected,
-            service.EvaluateOrdinary(bytes, [new("ship", 37)]).State);
+            service.EvaluateOrdinary(InstanceFixture.Bytes(ordinaryRequest), [new("ship", 37)]).State);
     }
 }
