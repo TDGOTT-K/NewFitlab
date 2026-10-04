@@ -1349,7 +1349,8 @@
       "docs/requests/T144/"
     ],
     "outputs": ["tests/NEngine.Integration.Tests/Host/Static/Ordinary/Groups/GroupHostReferenceTests.cs"],
-    "kind": "execution", "card": "docs/tasks/T144.md", "read_budget_bytes": 220000,
+    "kind": "execution", "historical": true,
+    "card": "docs/tasks/T144.md", "read_budget_bytes": 220000,
     "session_timeout_seconds": 14400, "suites": ["build", "dotnet", "handoff"],
     "machine_read": [
       "tests/fixtures/eve-static-data/",
@@ -1383,7 +1384,8 @@
       "tests/NEngine.Integration.Tests/NativeFitting/ChargeHostReference/ChargeHostReferenceTests.cs",
       "docs/specs/native-charge-host-reference.md"
     ],
-    "kind": "execution", "card": "docs/tasks/T145.md", "read_budget_bytes": 150000,
+    "kind": "execution", "historical": true,
+    "card": "docs/tasks/T145.md", "read_budget_bytes": 150000,
     "session_timeout_seconds": 14400, "suites": ["build", "dotnet", "handoff"],
     "machine_read": [
       "tests/fixtures/eve-static-data/",

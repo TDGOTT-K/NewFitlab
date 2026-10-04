@@ -8,8 +8,9 @@ T138有限槽容量/资源消费者与T142弹药配对参考已分别审查并�
 T140有限数值Host、T141同session硬点/group及T143原始常规弹药配对已逐包审查并精确集成。
 当前main build与1824/1824通过，数字后1081Seal保持；三套current与正式accept以board为准。
 三卡实施已完成，historical只阻断重派，不替代正式接受或产品证据。
-Host当前仍消费Create/Scope0；CreateWithGroups/Scope1和弹药冷消费者已实现但尚未接Host。
-后继小卡消费已验CreateWithGroups再启用Host group规则，不提前宣称完整资格。
+Host已由T144精确集成启用CreateWithGroups/Scope1；弹药冷消费者尚未接Host。
+T144/T145均已逐包审查并精确集成，正式accept与当前main统一验证以board为准。
+historical只阻断重派，不替代正式接受；完整资格与产品门控保持。
 独立后继参考先实测弹药与状态/占位/结构拒绝的组合首错，不能由源码先后猜Host优先级。
 T144消费T140/T141正式accept后的真实CreateWithGroups启用Host；T145独立冻结组合参考，
 只消费T142参考及稳定数据/实例，与T144无产物/写路径依赖，当前合同见各T900请求。
