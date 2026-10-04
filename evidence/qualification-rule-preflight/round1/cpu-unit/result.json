@@ -1,0 +1,113 @@
+{
+  "Id": "cpu-unit",
+  "T113AdmissionSucceeded": true,
+  "T113AdmissionError": null,
+  "Changes": [
+    {
+      "File": "tests/fixtures/eve-static-3503375/dogmaAttributes.jsonl",
+      "Line": 18,
+      "Table": "dogmaAttributes",
+      "Id": 49,
+      "OriginalRecord": {
+        "_key": 49,
+        "attributeCategoryID": 9,
+        "dataType": 4,
+        "defaultValue": 0.0,
+        "description": "CPU load of ship",
+        "displayName": {
+          "de": "CPU-Auslastung",
+          "en": "CPU Load",
+          "es": "Carga de la CPU",
+          "fr": "Charge CPU",
+          "ja": "CPU \u8CA0\u8377",
+          "ko": "CPU \uC0AC\uC6A9\uB7C9",
+          "ru": "\u041D\u0430\u0433\u0440\u0443\u0437\u043A\u0430 \u043D\u0430 \u0426\u041F\u0423",
+          "zh": "CPU\u8F7D\u8377"
+        },
+        "displayWhenZero": false,
+        "highIsGood": true,
+        "iconID": 1405,
+        "name": "cpuLoad",
+        "published": true,
+        "stackable": true,
+        "unitID": 106
+      },
+      "AlteredRecord": {
+        "_key": 49,
+        "attributeCategoryID": 9,
+        "dataType": 4,
+        "defaultValue": 0.0,
+        "description": "CPU load of ship",
+        "displayName": {
+          "de": "CPU-Auslastung",
+          "en": "CPU Load",
+          "es": "Carga de la CPU",
+          "fr": "Charge CPU",
+          "ja": "CPU \u8CA0\u8377",
+          "ko": "CPU \uC0AC\uC6A9\uB7C9",
+          "ru": "\u041D\u0430\u0433\u0440\u0443\u0437\u043A\u0430 \u043D\u0430 \u0426\u041F\u0423",
+          "zh": "CPU\u8F7D\u8377"
+        },
+        "displayWhenZero": false,
+        "highIsGood": true,
+        "iconID": 1405,
+        "name": "cpuLoad",
+        "published": true,
+        "stackable": true,
+        "unitID": 107
+      }
+    }
+  ],
+  "SourceReads": [
+    {
+      "Attribute": 49,
+      "Value": {
+        "TypeId": 587,
+        "AttributeId": 49,
+        "Name": "cpuLoad",
+        "Value": 0,
+        "UnitId": 107,
+        "Origin": "explicit_type_attribute",
+        "SourceTable": "typeDogma",
+        "SourceLine": 33,
+        "BuildNumber": 3503375
+      },
+      "Bits": "0000000000000000"
+    },
+    {
+      "Attribute": 15,
+      "Value": {
+        "TypeId": 587,
+        "AttributeId": 15,
+        "Name": "powerLoad",
+        "Value": 0,
+        "UnitId": 107,
+        "Origin": "explicit_type_attribute",
+        "SourceTable": "typeDogma",
+        "SourceLine": 33,
+        "BuildNumber": 3503375
+      },
+      "Bits": "0000000000000000"
+    }
+  ],
+  "Analysis": null,
+  "AnalyzeFailure": {
+    "Code": "EVE_UNIT",
+    "Message": "ship/49",
+    "Details": null
+  },
+  "DerivedStoreSource": {
+    "SchemaVersion": 1,
+    "Dataset": "eve-online-sde",
+    "BuildNumber": 3503375,
+    "ReleaseDate": "2026-09-10T11:09:04Z",
+    "Format": "jsonl-zip",
+    "SourceUrl": "https://example.invalid/t114-exact-record-fixture",
+    "ReleaseMetadataUrl": "https://example.invalid/fixture",
+    "Bytes": 982852,
+    "Sha256": "8154196b5c606198a4214dfb64c036b1176caf1645582bf3fec560e6ed93af6b",
+    "Sha256Provenance": "Test-only derived T113 original files.",
+    "ZipEntries": 12,
+    "ExpandedBytes": 6165330
+  }
+}
