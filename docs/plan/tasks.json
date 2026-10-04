@@ -1196,7 +1196,7 @@
     ]
   }
   ,{
-    "id": "T140", "title": "普通Host绑定有限数值资格", "depends": ["T138"],
+    "id": "T140", "lifecycle": "historical", "title": "普通Host绑定有限数值资格", "depends": ["T138"],
     "read": [
       "AGENTS.md", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "docs/plan/next-wave.md",
       "docs/requests/T900/ordinary-numeric-host-binding.md",
@@ -1244,7 +1244,7 @@
     ]
   }
   ,{
-    "id": "T141", "title": "同session硬点与group有限资格", "depends": ["T138", "T139"],
+    "id": "T141", "lifecycle": "historical", "title": "同session硬点与group有限资格", "depends": ["T138", "T139"],
     "read": [
       "AGENTS.md", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "docs/plan/next-wave.md",
       "docs/requests/T900/ordinary-group-qualification.md",
@@ -1281,7 +1281,7 @@
     ]
   }
   ,{
-    "id": "T143", "title": "原始SDE常规武器弹药配对", "depends": ["T142"],
+    "id": "T143", "lifecycle": "historical", "title": "原始SDE常规武器弹药配对", "depends": ["T142"],
     "read": [
       "AGENTS.md", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "docs/plan/next-wave.md",
       "docs/requests/T900/ordinary-charge-validation.md", "docs/specs/native-charge-reference.md",

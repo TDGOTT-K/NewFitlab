@@ -5,12 +5,10 @@ T136/T137/T139已逐包审查并精确集成，当前主线1487/1487与build通�
 原300秒main超时保留，一次独立诊断1437/1437通过，新400秒固定main验收通过252.786秒。
 T138有限槽容量/资源消费者与T142弹药配对参考已分别审查并精确集成。
 当前main build和1602/1602通过，正式接受以board current为准；弹药仍只参考，不是生产规则。
-T140有限数值Host绑定已逐读评审并精确集成，原worker1698/1698通过；当前main验收尚待窗口。
-T141同session硬点/group扩大模式已逐读评审并精确集成，原worker1664/1664通过。
-T140/T141/T143已全部逐包审查并精确集成，正式main验收待唯一窗口。
-T143原worker1666/1666与三套通过，数字后1081Seal主控Check未变；弹药冷消费者尚未接Host。
-Host当前消费旧Create，与T141路径/API隔离；正式接受与当前main证据以board为准。
-T143已按已验T142及独立契约审查启动raw弹药配对施工，独立于Host/group，后继再接主路径。
+T140有限数值Host、T141同session硬点/group及T143原始常规弹药配对已逐包审查并精确集成。
+当前main build与1824/1824通过，数字后1081Seal保持；三套current与正式accept以board为准。
+三卡实施已完成，historical只阻断重派，不替代正式接受或产品证据。
+Host当前仍消费Create/Scope0；CreateWithGroups/Scope1和弹药冷消费者已实现但尚未接Host。
 后继小卡消费已验CreateWithGroups再启用Host group规则，不提前宣称完整资格。
 独立后继参考先实测弹药与状态/占位/结构拒绝的组合首错，不能由源码先后猜Host优先级。
 T144消费T140/T141正式accept后的真实CreateWithGroups启用Host；T145独立冻结组合参考，
