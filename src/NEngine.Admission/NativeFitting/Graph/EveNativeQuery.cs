@@ -10,7 +10,8 @@ internal static class EveNativeQueryPlanner
     internal static EveNativeGraphAdmissionResult Create(EveFitInstancePlan plan,
         EveNativeEffectSelection[] selections, StaticAttributeQuery[] queries,
         List<EveDeclarativeEffectPlan> expansions, List<EveDeclarativeSemanticBinding> bindings,
-        List<EveNativeEdgeSource> edges, AttributeGraph graph)
+        List<EveNativeEdgeSource> edges, AttributeGraph graph,
+        AdmittedEveNativeQualificationRootPlan? rootPlan = null)
     {
         var items = plan.Instances.ToDictionary(i => i.Id, StringComparer.Ordinal);
         var definitions = plan.Definitions.ToDictionary(d => d.Record.Id);
@@ -39,12 +40,13 @@ internal static class EveNativeQueryPlanner
             preparations[i] = new(query, definition, item, origin,
                 modifiers ?? Array.Empty<EveNativeEdgeSource>(), status, location);
         }
-        var prefix = DogmaProgramCompiler.CompilePrefix(graph, roots);
+        var prefix = DogmaProgramCompiler.CompileSegmentedPrefix(graph,
+            rootPlan?.Roots.Select(r => r.Key).ToArray() ?? [], roots);
         if (prefix.Value is null)
             return new(null, new(EveNativeGraphFailure.Graph, "graph", GraphError: prefix.Error,
                 Location: prefix.Location), bindings.AsReadOnly());
         var compiled = prefix.Value;
-        if (prefix.StoppedRootIndex >= 0)
+        if (prefix.StoppedSegment == GraphRootSegment.User)
         {
             unsupported = indices[prefix.StoppedRootIndex];
             preparations[unsupported] = preparations[unsupported] with
@@ -55,9 +57,14 @@ internal static class EveNativeQueryPlanner
             };
             indices.RemoveRange(prefix.StoppedRootIndex, indices.Count - prefix.StoppedRootIndex);
         }
+        if (prefix.StoppedSegment == GraphRootSegment.Qualification) indices.Clear();
         var queryPlan = new AdmittedEveNativeQuery(plan, Array.AsReadOnly(selections), Array.AsReadOnly(queries),
             expansions.AsReadOnly(), bindings.AsReadOnly(), preparations, compiled, indices.ToArray(), unsupported,
-            EveNativeGraphIdentity.Selections(selections), graph, edges);
+            EveNativeGraphIdentity.Selections(selections), graph, edges, rootPlan, prefix,
+            rootPlan?.Roots.Select(r => new EveNativeQualificationSource(items[r.ItemId],
+                definitions[r.AttributeId], definitions[r.AttributeId].UnitId is int unit
+                    ? plan.Data.Units.Single(u => u.Record.Id == unit) : null,
+                targets.GetValueOrDefault(r.Key) ?? Array.Empty<EveNativeEdgeSource>())).ToArray() ?? []);
         return new(queryPlan, null, queryPlan.SemanticBindings);
     }
 }
@@ -96,20 +103,30 @@ public sealed partial class AdmittedEveNativeQuery
     public string SelectionSha256 { get; }
     public string GraphSha256 { get; }
 
+    /// <summary>Drain raw qualification reads, then read users; this does not apply business rules.</summary>
     public EveNativeQueryEvaluation Evaluate()
     {
-        var state = compiled.CreateState();
-        return ReadInitialEvaluation(state.FaultOf, state.Get);
+        var session = BeginQualifiedEvaluation();
+        while (session.HasNextQualificationRoot) session.ReadNextQualificationRoot();
+        return session.CompleteUserEvaluation(true);
     }
 
     private EveNativeQueryEvaluation ReadInitialEvaluation(Func<int, AttributeFault> faultOf,
-        Func<int, double> get, Action<int, int, int, EveNativeQueryValue>? read = null)
+        Func<int, double> get, Action<int, int, int, EveNativeQueryValue>? read = null, bool release = true)
     {
         var results = new EveNativeQueryValue[preparations.Length];
         for (var i = 0; i < results.Length; i++)
             results[i] = Result(i, preparations[i].Status ?? StaticQueryStatus.NotEvaluated, null, AttributeFault.None);
         var completed = new List<int>();
         var firstFault = -1;
+        if (!release)
+        {
+            for (var i = 0; i < results.Length; i++)
+                if (preparations[i].Status is null or StaticQueryStatus.UnsupportedCycle
+                    or StaticQueryStatus.UnsupportedQueryDepth)
+                    results[i] = Result(i, StaticQueryStatus.NotEvaluated, null, AttributeFault.None);
+            return new(Array.AsReadOnly(results), completed.AsReadOnly(), -1, unsupported);
+        }
         for (var root = 0; root < rootIndices.Length; root++)
         {
             var index = rootIndices[root];

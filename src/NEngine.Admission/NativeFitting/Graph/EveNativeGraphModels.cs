@@ -25,7 +25,10 @@ public sealed record EveNativeQueryValue(int RequestIndex, StaticAttributeQuery 
     public long? ValueBits => Value is double value ? BitConverter.DoubleToInt64Bits(value) : null;
 }
 public sealed record EveNativeQueryEvaluation(IReadOnlyList<EveNativeQueryValue> Results,
-    IReadOnlyList<int> CompletedRootIndices, int FirstFaultIndex, int UnsupportedQueryIndex);
+    IReadOnlyList<int> CompletedRootIndices, int FirstFaultIndex, int UnsupportedQueryIndex)
+{
+    public EveNativeQualificationHistory? Qualification { get; internal init; }
+}
 
 internal sealed record EveNativeQueryPreparation(StaticAttributeQuery Query, EveAttributeMetadata? Definition,
     EveFitInstance? Item, string? Origin, IReadOnlyList<EveNativeEdgeSource> Modifiers,
