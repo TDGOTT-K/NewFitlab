@@ -75,7 +75,11 @@ T157独立最终武器参考只限原两样本及三个单字段控制；公开A
 T158合同见ordinary-final-weapon-qualification，消费T156 Scope1与T157正式参考：
 原同图/session一次规划与消费，旧根前缀后追加炮13/导弹8根，仅最终伤害/cycle/volley/参数。
 参考接受前不launch，不前移NominalDps，不迁移flight/reload/晶体或其他family。
-普通导弹flight只读来源调查已完成；后继先实测候选公开通路再定参考卡，未授予生产迁移。
+T159普通导弹flight五项公开通路已先实测：原Caracal成功、37/281/9零的三flight拒绝、
+speed零与后552单位错的实际EVE_UNIT优先；T113/T114全成功，两入口独立/null保持。
+只准备新完整公开参考，依赖T155原辅助/稳定API，不消费T156/T157/T158；写域独立可并行。
+正式Capture仍须新工具身份及主控核后机械冻结，禁止冻结预检；合同见ordinary-missile-flight-reference。
+未授予flight生产、reload/decimal/DPS或其他family迁移。
 原ProjectionCoverage限时失败保留；仅该类独立collection隔离并行负载后2339/2339通过，
 原5/10秒与全部字段/嵌套叶/顺序断言保持，见frozen-boundary-test-scheduling。
 
