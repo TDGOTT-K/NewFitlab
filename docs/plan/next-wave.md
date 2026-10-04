@@ -2,6 +2,8 @@
 
 恢复施工时使用docs/WORKFLOW.md的新环境与验证入口；旧卡人工数字窗口要求已替代。
 轻量验证自行执行，完整verify自动等待资源；coordinator.work_options说明可并行组和硬阻塞。
+当前main/new-launch dotnet900，原T153/T154/T155冻结600身份与真实失败保持；
+测量及主控原树按当前规范复验接法见dotnet-expanded-budget，不放宽断言或产品指标。
 用户已明确恢复自动施工，execution_enabled=true；持续goal与newfitlab保持主控职责，
 直到用户明确暂停或停止。当前代码/契约和新工作流优先，不恢复旧接口或旧T126目标。
 

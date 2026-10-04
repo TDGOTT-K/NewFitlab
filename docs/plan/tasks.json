@@ -6,6 +6,7 @@
 "tasks": [
   {
     "id": "T010",
+    "lifecycle": "historical",
     "title": "协作与证据工具",
     "kind": "preparation",
     "depends": [],
@@ -1790,7 +1791,7 @@
       {"path": "oracle/patched/bin/", "exclude_dirs": []}
     ],
     "command": ["pwsh", "-NoProfile", "-File", "ne.ps1", "test", "-Results", "{out}"],
-    "timeout_seconds": 600,
+    "timeout_seconds": 900,
     "min_tests": 128,
     "min_projects": 3
   },

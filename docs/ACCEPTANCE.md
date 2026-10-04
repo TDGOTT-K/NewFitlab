@@ -29,7 +29,7 @@ build/dotnet；生产代码用build/dotnet及实际领域差分；工具变更�
 语义投影及其余来源核查。合同不成立应明确修订，不要求执行者无限修夹具。
 
 
-当前固定套件在 tasks.json：build 180 秒，dotnet 600 秒，tooling 300 秒，oracle 60 秒，handoff 60 秒。
+当前固定套件在 tasks.json：build 180 秒，dotnet 900 秒，tooling 300 秒，oracle 60 秒，handoff 60 秒。
 T105 额外必需 patched-oracle 60 秒，只检查预先生成并封存的完整隔离资产；无关基础卡不依赖它。
 global dotnet 直接绑定 patched 清单、实际工具/helper 及完整源/输出资产；
 尚未生成时仅记 MISSING，不要求无消费者的基础 checkout 提前生成或接受 patched。
@@ -64,9 +64,9 @@ cherry-pick 则提供实际集成提交映射，逐文件核对原产物 blob、
 
 这些是明确后续任务，不是把本次准备的完成口径偷换成只写方案。
 
-当前dotnet600秒依据T140真实1698项完整458.168秒，以及T141新增62项定向45.941秒审定。
-它适用于后续main和新launch；已有T140/T141/T143仍按各自原launch冻结480，不改身份或回执。
-测量与决定见docs/requests/T900/dotnet-budget-measurement.md和
-evidence/dotnet-budget-measurement/run2/measurement.json；并行单测duration之和不当墙钟。
-原180秒与300秒失败均保留，不追认；旧400/480成功只证明其当时输入，不能替代新main。
+当前dotnet900秒依据原2137项562.921秒及T153真实600秒超时后2204项TRX跨度656.665秒审定。
+测量与有界复验接法见docs/requests/T900/dotnet-expanded-budget.md及对应measurement.json。
+它适用于当前main和新launch；旧T153/T154/T155冻结600身份/spec与失败保持，不追认，
+主控必要时按当前规范在稳定候选原树执行，真实记录900而非冒充原600已通过。
+并行单测duration之和不当墙钟；旧400/480/600成功只证明当时输入，不能替代新main。
 完整来源/差分/隔离构建断言不删，逐位、零跳过/警告与产品每tick指标不变。
