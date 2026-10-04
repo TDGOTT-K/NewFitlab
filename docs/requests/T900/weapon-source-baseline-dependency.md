@@ -1,0 +1,21 @@
+# 武器来源消费者的已集成基础
+
+T156机器依赖只列T155正式当前接受；T143/T146是已集成并由当前主线验证的基础API，
+不要求原历史任务全部read/write范围重新取得current章。T155的当前接受必须绑定当前完整
+build/dotnet/handoff，所以依赖仍要求本次稳定主线的真实验收，不是删除验证或用历史通过代替。
+
+只读审计确认T143原1800ea49到37e022cd的17路径全部原blob保持；T146原d8ab88a49到
+33345da4原13路径精确集成成立，其中五路径已经真实演进：T151补三个旧合成Host测试技能
+输入，T153演进InstallationBoundaryTests及native-ordinary-static-service规格。
+不得把这些当前文件冒充原T146提交，也不强刷其原acceptance或重新派工。
+
+T146三个生产文件、三个Charge测试文件及native-ordinary-charge-host规格仍为原blob；
+T156消费的EveOrdinaryChargeValidation、原结果、Prepare调用、同图Host结果传递都实际存在。
+当前主线build-fd5ae23ae70b零警告/错误，dotnet-9af320727d1c为2229/2229通过，
+tooling-815a15fcc07a为161/161通过，完整产物SHA与current已独核；交接验收和正式accept
+由board核对。当前整套保旧配对/Host及演进后技能/Hull断言，不裁差分或故障前缀。
+
+独立6.1Sol只读路径核查在.tools/T156-preparation/dependency-scope-audit.py。
+T151/T153是当前基线的验收背景，T154是工具后继；T156不消费它们的新API产物，不凭
+审查顺序、current章或控制吞吐添加虚假依赖。参考T155尚未当前接受时仍禁止launch。
+SDK、原锁/audit、原失败/工作树、五Pending、兼容与产品门控保持。

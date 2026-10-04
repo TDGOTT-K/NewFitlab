@@ -4,7 +4,8 @@
 
 主工作区 `D:/AI/Workspaces/NewFitlab`，代码主线 main。用户已明确恢复自动施工。
 T150/T151/T152已精确集成并正式接受；T153舰体绑定与T154整树控制也已精确集成。
-当前main零警告构建、2204/2204数值测试及159/159工具回归通过；正式接受/current由board核对。
+T155完整武器来源参考已精确集成；当前main零警告构建、2229/2229数值测试及161/161工具回归通过；
+正式接受/current由board核对。T156消费原配对的周期/伤害来源，正式接受参考后才能launch。
 持续goal与newfitlab自动唤醒按真实协调断点推进，直到用户明确暂停或停止。
 已完成代码与当前范围见 LEDGER.json；运行状态由 `python scripts/board.py coordinator` 核对。
 主控先读 docs/COORDINATOR.md、docs/plan/next-wave.md 和 T900，再定向读当前任务卡。

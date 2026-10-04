@@ -18,6 +18,7 @@
     "docs/WORKFLOW.md"
   ],
   "first_wave_priority": [
+    "T156",
     "T153",
     "T154",
     "T155",

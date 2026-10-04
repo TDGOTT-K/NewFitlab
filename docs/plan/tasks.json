@@ -1743,7 +1743,7 @@
     "session_timeout_seconds": 14400, "suites": ["tooling", "build", "dotnet", "handoff"]
   }
   ,{
-    "id": "T155", "title": "常规武器周期与伤害原始来源参考", "depends": [],
+    "id": "T155", "lifecycle": "historical", "title": "常规武器周期与伤害原始来源参考", "depends": [],
     "read": [
       "AGENTS.md", "docs/WORKFLOW.md", "docs/ACCEPTANCE.md", "docs/plan/next-wave.md",
       "docs/requests/T900/ordinary-weapon-source-reference.md", "docs/specs/eve-static-data.md",
@@ -1776,6 +1776,89 @@
     "machine_read": ["tests/fixtures/eve-static-data/",
       "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json",
       "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.request.json"]
+  }
+  ,{
+    "id": "T156",
+    "title": "原常规配对消费武器周期与伤害来源",
+    "depends": [
+      "T155"
+    ],
+    "read": [
+      "AGENTS.md",
+      "docs/WORKFLOW.md",
+      "docs/ACCEPTANCE.md",
+      "docs/plan/next-wave.md",
+      "docs/requests/T900/ordinary-weapon-source-validation.md",
+      "docs/requests/T900/weapon-source-baseline-dependency.md",
+      "docs/requests/T900/ordinary-weapon-source-reference.md",
+      "docs/specs/eve-static-data.md",
+      "docs/specs/native-fit-instances.md",
+      "docs/specs/native-ordinary-charge-validation.md",
+      "docs/specs/native-ordinary-charge-host.md",
+      "docs/specs/native-weapon-source-reference.md",
+      "src/NEngine.Admission/EveStaticData/EveStaticDataModels.cs",
+      "src/NEngine.Admission/NativeFitting/Instances/EveFitInstancePlan.cs",
+      "src/NEngine.Admission/NativeFitting/ChargeValidation/",
+      "src/NEngine.Host/Static/Ordinary/EveOrdinaryStaticService.cs",
+      "src/NEngine.Host/Static/EveNativeStaticService.cs",
+      "src/NEngine.Host/Static/Explanation/EveNativeStaticExplanation.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/WeaponCases.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/WeaponFixture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/WeaponSources.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/WeaponStore.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/WeaponCapture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/WeaponSourceAssertions.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/WeaponSourceReferenceTests.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/ChargeValidation/ChargeAssertions.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/ChargeValidation/ChargeStructureFixture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/ChargeReference/ChargeCases.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/ChargeReference/ChargeProjection.cs",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/Charge/ChargeHostAssertions.cs",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/Charge/ChargeHostTests.cs",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/Charge/ChargeHostBoundaryTests.cs",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/OrdinaryFaultTests.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Application/ApplicationFixture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/PilotMissileDamage/PilotDamageFixture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Effects/Declarative/EffectFixture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Input/InstanceFixture.cs",
+      "tests/NEngine.Integration.Tests/EveStaticData/StaticDataFixture.cs",
+      "docs/requests/T127/ReferenceSeal.ps1"
+    ],
+    "oracle_read": [],
+    "write": [
+      "src/NEngine.Admission/NativeFitting/ChargeValidation/EveOrdinaryChargeValidation.cs",
+      "src/NEngine.Admission/NativeFitting/ChargeValidation/EveOrdinaryChargeResult.cs",
+      "src/NEngine.Host/Static/Ordinary/EveOrdinaryStaticService.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceValidation/",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/WeaponSources/",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/Charge/ChargeHostAssertions.cs",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/Charge/ChargeHostTests.cs",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/Charge/ChargeHostBoundaryTests.cs",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/OrdinaryFaultTests.cs",
+      "docs/specs/native-ordinary-charge-validation.md",
+      "docs/specs/native-ordinary-charge-host.md",
+      "docs/requests/T156/"
+    ],
+    "outputs": [
+      "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceValidation/WeaponSourceValidationTests.cs",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/WeaponSources/WeaponSourceHostTests.cs",
+      "docs/specs/native-ordinary-charge-validation.md",
+      "docs/specs/native-ordinary-charge-host.md"
+    ],
+    "kind": "execution",
+    "card": "docs/tasks/T156.md",
+    "read_budget_bytes": 250000,
+    "session_timeout_seconds": 14400,
+    "suites": [
+      "build",
+      "dotnet",
+      "handoff"
+    ],
+    "machine_read": [
+      "tests/fixtures/eve-static-data/",
+      "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json",
+      "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.request.json"
+    ]
   }
 ],
 "suites": {

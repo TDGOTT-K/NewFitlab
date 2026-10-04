@@ -8,8 +8,8 @@
 直到用户明确暂停或停止。当前代码/契约和新工作流优先，不恢复旧接口或旧T126目标。
 
 T150/T151/T152均已逐包审查、精确集成并正式接受，原18/15/22路径、blob、mode及删除在main保持。
-当前main构建零警告/错误，T153/T154串行精确集成后的2204/2204实际Passed，零失败/跳过；
-三TRX为10/2069/125，工具159/159通过。正式接受及current以board为准。
+当前main构建零警告/错误，2229/2229实际Passed，零失败/跳过；
+三TRX为10/2094/125，工具161/161通过。正式接受及current以board为准。
 数字前后1081原参考资产Check保持，未重建/重封存。正式accept与三套current以board为准。
 historical只阻断重派，不替代正式接受或产品证据；旧接受卡不因公共文件演进重新派工。
 
@@ -52,10 +52,15 @@ T154已精确集成预检取消/异常回执和整个Windows验证子树生命�
 真实prepare/launch两项定向回归通过；完整工具验收待当前组合，见native-sdk-tree-lifetime。
 不以根退出冒充整树退出，不改原T154接受或旧launch身份。
 两卡读/写域、旧控制精确演进与验收见各T900合同；普通环境/定向检查按WORKFLOW不等人工窗口。
-T155独立建立常规武器配对后周期/伤害来源参考，八项公开预探针已真实可达。
-预探针只证明通路，默认十进制及不完整来源不能直接冻结；正式Capture补全原64位、Plan/store
-来源并经主控单包核后机械冻结。只写独立参考，无T153/T154产物/API或写路径依赖。
-合同见ordinary-weapon-source-reference；不把bare_weapon_and_charge误读为无弹药武器资格。
+T155完整八例参考已核、机械冻结并精确集成，25新增断言在main2229/2229通过；只参考，
+正式accept/current以board为准。完整80/16或四字段、null/64位、Data/Plan/store来源与顺序保持，
+评审见ordinary-weapon-source-reference-review；原失败及600身份保持，不重捕获或重封存。
+T156在原ChargeValidation追加命名Scope1，Host Prepare仅切换一次检查调用；消费T155当前接受
+及已验证稳定T143/T146主线API，不强刷新已演进的旧任务blob，不新增T153/T154顺序依赖。
+合同见ordinary-weapon-source-validation及weapon-source-baseline-dependency；不另建图/计算器，
+五Pending与全局首故障边界保持，参考接受前不launch。
+独立最终武器资格调查只限原两样本及三个单字段候选，公开Analyze/Compile先实测，
+成功/拒绝和实际共同投影核实后才定下一参考卡；不得据源码猜测直接派最终图消费者。
 
 ## 已有基础与可复用成果
 
