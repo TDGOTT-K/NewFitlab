@@ -40,7 +40,9 @@ module51/unit101除1000后核cycle≤0或负伤害分量，失败EVE_WEAPON_VALU
 随后volley求和Finite；炮读54/160/620/158并Validate tracking/resolution>0、falloff≥0；
 导弹读654/653/1353并Validate三项有限且>0。这里只记录既有源码顺序和上述固定故障。
 Compile独立运行AnalyzeCore，另有coverage/Errors/resourceoverflow拒绝；五例没有授权迁移该分支。
-不把Analyze资源warning改成Host新拒绝，不承诺所有组合全局首错；范围停在885，不扩后续flight。
+不把Analyze资源warning改成Host新拒绝，不承诺所有组合全局首错。三项资格源窗口止于882；
+883–893只用于区分后续flight/crystal/reload及最后DPS除法，不授予这些机制的迁移资格。
+完整公开返回仍全部捕获，来源窗口不能成为裁剪Analysis或独立Compile投影的理由。
 
 ## 正式捕获与审批
 
