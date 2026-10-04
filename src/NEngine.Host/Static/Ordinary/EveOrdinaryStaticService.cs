@@ -26,7 +26,7 @@ public static class EveOrdinaryStaticService
     {
         var instances = EveFitInstanceAdmission.Compile(requestJson, service.Data);
         if (!instances.Succeeded) return (instances, null, null);
-        var application = EveOrdinaryEffectApplication.Compile(instances.Plan!, service.Data);
+        var application = EveOrdinaryEffectApplication.CompileWithInstallation(instances.Plan!, service.Data);
         if (!application.Succeeded) return (instances, application, null);
         var graph = EveNativeGraphAdmission.CompileExpanded(instances.Plan!, service.Data,
             application.Plan!.Expansions, orderedQueries);

@@ -146,7 +146,8 @@ public sealed class OrdinaryBoundaryTests
             [EffectFixture.Modifier(function: "LocationModifier", operation: 2, from: 114)]);
         var request = ApplicationFixture.Request();
         request["items"] = new JsonArray(new[] { "a", "a.9000.0.module.b", "b.9000.0.module.c", "c" }
-            .Select(id => (JsonNode?)new JsonObject { ["id"] = id, ["typeId"] = 20 }).ToArray());
+            .Select((id, index) => (JsonNode?)new JsonObject
+                { ["id"] = id, ["typeId"] = 20, ["slotIndex"] = index }).ToArray());
         using var fixture = new EffectFixture(files, request);
         var service = new EveNativeStaticService(fixture.Data);
         var actual = service.EvaluateOrdinary(InstanceFixture.Bytes(request), [new("unknown", 99999)]);
