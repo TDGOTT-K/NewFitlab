@@ -134,6 +134,8 @@
     "note": "旧独立审查与任务集成详细映射见暂停提交；本次调整不声称新增独立模型审查。"
   },
   "coordination": {
+    "workflow_entry": "docs/WORKFLOW.md",
+    "validation_policy": "light probes自主有界执行，完整verify工具互斥；launch先预检固定SDK/锁定还原/参考，新树使用独立HTTP缓存",
     "entry": "docs/COORDINATOR.md",
     "role_card": "docs/tasks/T900-coordination.md",
     "context_target": "approximately 250k",
