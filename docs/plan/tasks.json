@@ -1860,6 +1860,67 @@
       "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.request.json"
     ]
   }
+  ,{
+    "id": "T157",
+    "title": "常规最终武器资格独立公开参考",
+    "depends": [
+      "T155"
+    ],
+    "read": [
+      "LEDGER.json",
+      "AGENTS.md",
+      "docs/WORKFLOW.md",
+      "docs/ACCEPTANCE.md",
+      "docs/plan/next-wave.md",
+      "docs/requests/T900/ordinary-final-weapon-reference.md",
+      "docs/specs/eve-static-data.md",
+      "docs/specs/native-fit-instances.md",
+      "docs/specs/native-weapon-source-reference.md",
+      "src/NEngine.Admission/NativeFitting/Instances/EveFitInstancePlan.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/ImperativeSkills/EveImperativeMissileSkills.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/WeaponCases.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/WeaponFixture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/WeaponSources.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/WeaponStore.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/WeaponCapture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/WeaponSourceAssertions.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/WeaponSourceReferenceTests.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/HullReference/HullCapture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/HullReference/HullJson.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/QualificationReference/CalibrationCapture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Effects/Declarative/EffectFixture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Input/InstanceFixture.cs",
+      "tests/NEngine.Integration.Tests/EveStaticData/StaticDataFixture.cs",
+      "docs/requests/T155/Probe.csproj",
+      "docs/requests/T155/Program.cs",
+      "docs/requests/T155/freeze.py",
+      "docs/requests/T127/ReferenceSeal.ps1"
+    ],
+    "oracle_read": [],
+    "write": [
+      "tests/NEngine.Integration.Tests/NativeFitting/FinalWeaponReference/",
+      "docs/specs/native-final-weapon-reference.md",
+      "docs/requests/T157/"
+    ],
+    "outputs": [
+      "tests/NEngine.Integration.Tests/NativeFitting/FinalWeaponReference/FinalWeaponReferenceTests.cs",
+      "docs/specs/native-final-weapon-reference.md"
+    ],
+    "kind": "execution",
+    "card": "docs/tasks/T157.md",
+    "read_budget_bytes": 250000,
+    "session_timeout_seconds": 14400,
+    "suites": [
+      "build",
+      "dotnet",
+      "handoff"
+    ],
+    "machine_read": [
+      "tests/fixtures/eve-static-data/",
+      "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json",
+      "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.request.json"
+    ]
+  }
 ],
 "suites": {
   "build": {

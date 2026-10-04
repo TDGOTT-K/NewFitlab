@@ -59,8 +59,11 @@ T156在原ChargeValidation追加命名Scope1，Host Prepare仅切换一次检查
 及已验证稳定T143/T146主线API，不强刷新已演进的旧任务blob，不新增T153/T154顺序依赖。
 合同见ordinary-weapon-source-validation及weapon-source-baseline-dependency；不另建图/计算器，
 五Pending与全局首故障边界保持，参考接受前不launch。
-独立最终武器资格调查只限原两样本及三个单字段候选，公开Analyze/Compile先实测，
-成功/拒绝和实际共同投影核实后才定下一参考卡；不得据源码猜测直接派最终图消费者。
+T156已按当前参考接受在独立工作树启动，只消费原配对来源；实际运行/返回从board核对。
+T157独立最终武器参考只限原两样本及三个单字段控制；公开Analyze/独立Compile已实测
+两成功、EVE_WEAPON_VALUE、TURRET_PARAMETERS及MISSILE_APPLICATION_PARAMETERS三拒绝，
+原字段/null/位值/来源和双入口分别保持。正式Capture仍须核后机械冻结，不冻结预探针。
+两卡实际产物/写路径独立，可并行；不得直接派最终图消费者或扩大flight/战斗范围。
 
 ## 已有基础与可复用成果
 
