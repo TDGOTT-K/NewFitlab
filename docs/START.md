@@ -2,9 +2,9 @@
 
 施工提速接法见docs/WORKFLOW.md；普通验证不再向主控申请数字窗口。
 
-主工作区 `D:/AI/Workspaces/NewFitlab`，代码主线 main。用户要求本轮后暂停，自动派工已关闭。
+主工作区 `D:/AI/Workspaces/NewFitlab`，代码主线 main。用户已明确恢复自动施工。
 T150/T151/T152已精确集成，main构建与2137/2137测试通过；三套current及正式接受由board核对。
-持续goal及newfitlab自动唤醒按收尾断点暂停，恢复须有用户明确指令，不自行派后继。
+持续goal与newfitlab自动唤醒按真实协调断点推进，直到用户明确暂停或停止。
 已完成代码与当前范围见 LEDGER.json；运行状态由 `python scripts/board.py coordinator` 核对。
 主控先读 docs/COORDINATOR.md、docs/plan/next-wave.md 和 T900，再定向读当前任务卡。
 
@@ -32,4 +32,4 @@ T150/T151/T152已精确集成，main构建与2137/2137测试通过；三套curre
 SDK 固定10.0.401，ne.ps1可使用 NENGINE_DOTNET_ROOT 或旧仓库已验证SDK；原oracle只读。
 完整产品、战斗纵切门控、100舰性能、跨平台、外部保存与控制政策仍按各自证据验收。
 
-保留所有原工作树与失败证据，不重启旧T126；newfitlab保持暂停，实际状态从工具核对。
+保留所有原工作树与失败证据，不重启旧T126；实际派工/证据/运行状态从工具核对。

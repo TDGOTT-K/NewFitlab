@@ -1,7 +1,7 @@
 {
 "schema": 1,
 "worker_environment": {"references": true, "restore_project": "NEngine.slnx"},
-"execution_enabled": false,
+"execution_enabled": true,
 "max_workers": 4,
 "tasks": [
   {
@@ -1671,6 +1671,75 @@
     "session_timeout_seconds": 14400, "suites": ["build", "dotnet", "handoff"],
     "machine_read": ["tests/fixtures/eve-static-data/",
       "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json"]
+  }
+  ,{
+    "id": "T153", "title": "普通应用绑定原舰体冷检查",
+    "depends": ["T150", "T151", "T152"],
+    "read": [
+      "AGENTS.md", "docs/WORKFLOW.md", "docs/ACCEPTANCE.md", "docs/plan/next-wave.md",
+      "docs/requests/T900/ordinary-hull-application-binding.md", "docs/specs/native-fit-instances.md",
+      "docs/specs/native-hull-validation.md", "docs/specs/native-hull-reference.md",
+      "docs/specs/native-hull-host-reference.md", "docs/specs/native-ordinary-effect-application.md",
+      "docs/specs/native-ordinary-installation-binding.md", "docs/specs/native-ordinary-static-service.md",
+      "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectApplication.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectModels.cs",
+      "src/NEngine.Admission/NativeFitting/HullValidation/",
+      "src/NEngine.Host/Static/Ordinary/EveOrdinaryStaticService.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/HullReference/HullCases.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/HullReference/HullCapture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/HullReference/HullSources.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/HullReference/HullJson.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/HullValidation/HullMappingCases.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/HullValidation/HullValidationAssertions.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/HullHostReference/HullHostCases.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/HullHostReference/HullHostCapture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/HullHostReference/HullHostSources.cs",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/Installation/InstallationBoundaryTests.cs",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/OrdinaryAssertions.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Effects/Declarative/EffectFixture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Input/InstanceFixture.cs",
+      "tests/NEngine.Integration.Tests/EveStaticData/StaticDataFixture.cs",
+      "docs/requests/T127/ReferenceSeal.ps1"
+    ],
+    "oracle_read": [],
+    "write": [
+      "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectApplication.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectModels.cs",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/Hull/",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/Installation/InstallationBoundaryTests.cs",
+      "docs/specs/native-ordinary-effect-application.md", "docs/specs/native-ordinary-installation-binding.md",
+      "docs/specs/native-ordinary-static-service.md", "docs/requests/T153/"
+    ],
+    "outputs": ["tests/NEngine.Integration.Tests/Host/Static/Ordinary/Hull/HullHostTests.cs"],
+    "kind": "execution", "card": "docs/tasks/T153.md", "read_budget_bytes": 210000,
+    "session_timeout_seconds": 14400, "suites": ["build", "dotnet", "handoff"],
+    "machine_read": ["tests/fixtures/eve-static-data/",
+      "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json"]
+  }
+  ,{
+    "id": "T154", "title": "验证子进程树与预检取消恢复", "depends": [],
+    "read": [
+      "AGENTS.md", "docs/WORKFLOW.md", "docs/ACCEPTANCE.md", "docs/plan/next-wave.md",
+      "docs/requests/T900/workflow-throughput.md", "docs/requests/T900/workflow-interruption-recovery.md",
+      "scripts/board.py", "scripts/workboard/dispatch.py", "scripts/workboard/environment.py",
+      "scripts/workboard/processes.py", "scripts/workboard/resources.py", "scripts/workboard/reference_assets.py",
+      "scripts/workboard/probes.py", "scripts/workboard/evidence.py", "scripts/workboard/model.py",
+      "scripts/workboard/store.py", "scripts/worker_process.py", "tests/tooling/support.py",
+      "tests/tooling/test_workflow_environment.py", "tests/tooling/test_workflow_resources.py",
+      "tests/tooling/test_transport.py"
+    ],
+    "oracle_read": [],
+    "write": [
+      "scripts/workboard/dispatch.py", "scripts/workboard/environment.py",
+      "scripts/workboard/processes.py", "scripts/workboard/resources.py",
+      "scripts/workboard/process_tree.py", "scripts/workboard/windows_job.py",
+      "tests/tooling/test_workflow_recovery.py", "tests/tooling/test_workflow_process_tree.py",
+      "tests/tooling/test_workflow_environment.py", "tests/tooling/test_workflow_resources.py",
+      "docs/WORKFLOW.md", "docs/requests/T154/"
+    ],
+    "outputs": ["tests/tooling/test_workflow_recovery.py", "tests/tooling/test_workflow_process_tree.py"],
+    "kind": "execution", "card": "docs/tasks/T154.md", "read_budget_bytes": 190000,
+    "session_timeout_seconds": 14400, "suites": ["tooling", "build", "dotnet", "handoff"]
   }
 ],
 "suites": {
