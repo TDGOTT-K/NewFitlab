@@ -3,6 +3,18 @@ from workboard.planning import work_options
 
 
 class WorkflowPlanningTests(BoardCase):
+    def test_historical_return_stays_visible_for_review_without_redispatch(self):
+        self.tasks["T1"]["lifecycle"] = "historical"
+        claims = {"T1": {"state": "submitted", "expires": 0}}
+        result = work_options(self.plan, self.tasks, claims, {})
+        self.assertEqual("review_return", result["ongoing"][0]["next"])
+        self.assertEqual("T1", result["ongoing"][0]["task"])
+        self.assertEqual(["T2"], result["parallel_batch"])
+        claims["T1"]["state"] = "released"
+        result = work_options(self.plan, self.tasks, claims, {})
+        self.assertEqual([], result["ongoing"])
+        self.assertNotIn("T1", result["runnable_candidates"])
+
     def test_paused_authorization_is_distinct_from_real_dependencies(self):
         self.plan["execution_enabled"] = False
         result = work_options(self.plan, self.tasks, {}, {})

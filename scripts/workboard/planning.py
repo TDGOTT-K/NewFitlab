@@ -9,7 +9,7 @@ def work_options(plan, tasks, claims, accepted, priority=()):
     slots = max(0, plan.get("max_workers", 4) - sum(v["state"] == "running" for v in claims.values()))
     candidates, waiting, ongoing = [], [], []
     for key, task in tasks.items():
-        if task["kind"] != "execution" or task.get("lifecycle") == "historical":
+        if task["kind"] != "execution":
             continue
         claim = claims.get(key, {})
         if claim.get("state") == "accepted" or accepted.get(key, {}).get("current"):
@@ -20,6 +20,8 @@ def work_options(plan, tasks, claims, accepted, priority=()):
                             "lease_expired": claim.get("expires", 0) <= time.time(),
                             "next": "review_return" if state == "submitted" else
                             "inspect_failure_before_recovery" if state == "blocked" else "continue_and_poll"})
+            continue
+        if task.get("lifecycle") == "historical":
             continue
         reasons = []
         if task.get("gate"):

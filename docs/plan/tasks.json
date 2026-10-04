@@ -557,6 +557,7 @@
   },
   {
     "id": "T126",
+    "lifecycle": "historical",
     "gate": "superseded_reference_contract_do_not_resume",
     "title": "有界普通效果自动分类与选择",
     "kind": "execution",
