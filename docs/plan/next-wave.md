@@ -6,7 +6,8 @@ T136/T137/T139已逐包审查并精确集成，当前主线1487/1487与build通�
 T138有限槽容量/资源消费者与T142弹药配对参考已分别审查并精确集成。
 当前main build和1602/1602通过，正式接受以board current为准；弹药仍只参考，不是生产规则。
 T140已按T138真实最终API准备Host绑定；T141按真实预检准备同session硬点/group扩大模式。
-两卡机器图/packet已核，T138主线接受后并行派发，Host消费旧Create保持与T141路径/API隔离。
+两卡机器图/packet和依赖已核，真实独立执行已启动，Host消费旧Create保持与T141路径/API隔离。
+T143按已验T142及独立契约审查实现raw弹药配对，独立于Host/group，后继再接主路径。
 后继小卡消费已验CreateWithGroups再启用Host group规则，不提前宣称完整资格。
 产品目标是第一条真实普通配装自动计算闭环，不再优先增加新的JSON/CLI包装层。
 
@@ -37,6 +38,7 @@ CompileExpanded消费同一实例计划的可信展开，避免效果再算一�
 | T142 | 已迁移普通炮/导弹的弹药group/size与故障公开参考 | 稳定数据实例/原成功输入与冻结配对链 | 独立ChargeReference测试/规格 |
 | T140 | 普通Host绑定有限数值资格 | T138真实消费者与现有Host | Host Ordinary/、精确结果/旧控制及Numeric测试 |
 | T141 | 原session扩大到硬点/group有限规则 | T138规划/消费与T139真实参考 | Qualification三精确文件/Groups、新GroupQualification测试 |
+| T143 | 原始显式group/size常规武器配对 | T142真实参考与稳定T113/T114 | ChargeValidation生产/独立测试/规格 |
 
 T127/T128同时推进，互不等待对方提交；T128用已读dispatch/单效果差分证明自身边界，
 完整自动闭环验收由T129承担。公开图已证Rifter有effect16后置资源边、Caracal有命令式技能660等缺口。
