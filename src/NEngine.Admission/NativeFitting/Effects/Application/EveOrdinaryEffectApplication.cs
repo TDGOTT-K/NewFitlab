@@ -5,6 +5,13 @@ namespace NEngine.Admission.NativeFitting;
 public static class EveOrdinaryEffectApplication
 {
     public static EveOrdinaryEffectResult Compile(EveFitInstancePlan instances, AdmittedEveStaticData data)
+        => CompileCore(instances, data, false);
+
+    public static EveOrdinaryEffectResult CompileWithInstallation(EveFitInstancePlan instances,
+        AdmittedEveStaticData data) => CompileCore(instances, data, true);
+
+    private static EveOrdinaryEffectResult CompileCore(EveFitInstancePlan instances, AdmittedEveStaticData data,
+        bool validateInstallation)
     {
         var coverage = new List<EveOrdinaryEffectCoverage>();
         var bindings = new List<EveDeclarativeSemanticBinding>();
@@ -13,9 +20,13 @@ public static class EveOrdinaryEffectApplication
             || instances.SourceManifestSha256 != data.SourceManifestSha256)
             return new(null, new(EveOrdinaryEffectFailure.DataBinding, "DATA_BINDING", "data"), coverage, bindings);
         var stateDiagnostics = EveOrdinaryStateValidation.Validate(instances);
+        var installation = validateInstallation ? EveOrdinaryInstallationValidation.Validate(instances) : null;
         EveOrdinaryEffectError? firstError = stateDiagnostics.Count == 0 ? null
             : new(EveOrdinaryEffectFailure.State, stateDiagnostics[0].Code,
                 $"instances[{stateDiagnostics[0].InstanceIndex}]/state");
+        if (installation is { Succeeded: false })
+            firstError ??= new(EveOrdinaryEffectFailure.Installation, installation.Diagnostics[0].Code,
+                $"instances[{installation.Diagnostics[0].Origin.InstanceIndex}]/installation");
         var dogma = data.TypeDogma.ToDictionary(d => d.Record.Id);
         var effects = data.Effects.ToDictionary(e => e.Record.Id);
         var states = instances.DeclaredStates.ToDictionary(s => s.InstanceId, StringComparer.Ordinal);
@@ -68,6 +79,6 @@ public static class EveOrdinaryEffectApplication
         firstError ??= pilotError;
         // Retain ordered diagnostics from all effects, but never publish a partial executable plan.
         return new(firstError is null ? new(instances, expansions, coverage, bindings) : null,
-            firstError, coverage, bindings, stateDiagnostics);
+            firstError, coverage, bindings, stateDiagnostics, installation);
     }
 }

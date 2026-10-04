@@ -65,9 +65,12 @@ public sealed class OrdinaryFaultTests
     [InlineData(0)] [InlineData(-1)]
     public void PilotFormulaFaultUsesTheSameExplanationAndOriginalTrigger(double scalar)
     {
-        using var fixture = new EffectFixture(PilotDamageFixture.Files(scalar), PilotDamageFixture.Request());
+        var request = PilotDamageFixture.Request();
+        request["items"]![0]!["slotIndex"] = 0;
+        request["items"]![1]!["slotIndex"] = 1;
+        using var fixture = new EffectFixture(PilotDamageFixture.Files(scalar), request);
         var service = new EveNativeStaticService(fixture.Data);
-        var bytes = InstanceFixture.Bytes(PilotDamageFixture.Request());
+        var bytes = InstanceFixture.Bytes(request);
         StaticAttributeQuery[] roots = [new("pilot", 212, true), new("charge.gun2", 114), new("ship", 49)];
         var explained = service.ExplainOrdinaryInitialEvaluation(bytes, roots);
         var actual = service.EvaluateOrdinary(bytes, roots);
