@@ -1460,7 +1460,8 @@
     ]
   }
   ,{
-    "id": "T146", "title": "普通Host绑定原始常规弹药检查", "depends": ["T144", "T143", "T145"],
+    "id": "T146", "historical": true,
+    "title": "普通Host绑定原始常规弹药检查", "depends": ["T144", "T143", "T145"],
     "read": [
       "AGENTS.md", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "docs/plan/next-wave.md",
       "docs/requests/T900/ordinary-charge-host-binding.md",
@@ -1541,6 +1542,40 @@
     "outputs": ["tests/NEngine.Integration.Tests/NativeFitting/SkillHostReference/SkillHostReferenceTests.cs",
       "docs/specs/native-skill-host-reference.md"],
     "kind": "execution", "card": "docs/tasks/T149.md", "read_budget_bytes": 190000,
+    "session_timeout_seconds": 14400, "suites": ["build", "dotnet", "handoff"],
+    "machine_read": ["tests/fixtures/eve-static-data/",
+      "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json"]
+  }
+  ,{
+    "id": "T150", "title": "原始来源舰体allowlist冷消费者", "depends": ["T147"],
+    "read": [
+      "AGENTS.md", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "docs/plan/next-wave.md",
+      "docs/requests/T900/ordinary-hull-validation.md", "docs/specs/native-fit-instances.md",
+      "docs/specs/native-hull-reference.md",
+      "src/NEngine.Admission/NativeFitting/Instances/EveFitInstancePlan.cs",
+      "src/NEngine.Admission/NativeFitting/Instances/EveFitInstanceBuilder.cs",
+      "src/NEngine.Admission/NativeFitting/ChargeValidation/EveOrdinaryChargeResult.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/InstallationValidation/",
+      "tests/NEngine.Integration.Tests/NativeFitting/HullReference/HullCases.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/HullReference/HullCapture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/HullReference/HullSources.cs",
+      "docs/requests/T147/reproduction.md",
+      "tests/NEngine.Integration.Tests/NativeFitting/HullReference/HullReferenceTests.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/HullReference/HullJson.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Effects/Declarative/EffectFixture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Input/InstanceFixture.cs",
+      "tests/NEngine.Integration.Tests/EveStaticData/StaticDataFixture.cs",
+      "docs/requests/T147/Probe.csproj", "docs/requests/T147/Program.cs",
+      "docs/requests/T127/ReferenceSeal.ps1"
+    ],
+    "oracle_read": [],
+    "write": ["src/NEngine.Admission/NativeFitting/HullValidation/",
+      "tests/NEngine.Integration.Tests/NativeFitting/HullValidation/",
+      "docs/specs/native-hull-validation.md", "docs/requests/T150/"],
+    "outputs": ["src/NEngine.Admission/NativeFitting/HullValidation/EveOrdinaryHullValidation.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/HullValidation/HullValidationTests.cs",
+      "docs/specs/native-hull-validation.md"],
+    "kind": "execution", "card": "docs/tasks/T150.md", "read_budget_bytes": 170000,
     "session_timeout_seconds": 14400, "suites": ["build", "dotnet", "handoff"],
     "machine_read": ["tests/fixtures/eve-static-data/",
       "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json"]
