@@ -1,0 +1,26 @@
+{
+  "scope": "T900 claim-evidence-lock-scope",
+  "claim_measurement": {
+    "method": "actual claim_acceptances inside BEGIN IMMEDIATE, without inserting or recovering a claim",
+    "T137_no_dependency_seconds": 0.074,
+    "T136_direct_T134_dependency_seconds": 4.762,
+    "related_acceptances_T137": [],
+    "related_acceptances_T136": ["T134"],
+    "keeps_actual_content_hashes": true,
+    "not_a_general_lock_latency_guarantee": true
+  },
+  "tooling_diagnostic": {
+    "command": "python tools/run_tooling.py .tools/claim-tooling-measurement",
+    "source_head": "a9b68fda9926c1b3f4560737d7bc84181c679f9d",
+    "source_dirty": true,
+    "tests": {"total": 136, "failures": 0, "errors": 0, "skipped": 0},
+    "unittest_seconds": 158.903,
+    "wall_seconds": 159.4269798,
+    "exit_code": 0,
+    "release_evidence": false
+  },
+  "preserved_failure": "evidence/tooling-2a1096a4fec9/result.json",
+  "previous_passing_baseline": {"id": "tooling-f0a7b94af49b", "total": 128, "seconds": 111.165},
+  "new_fixed_tooling_timeout_seconds": 180,
+  "numeric_dotnet_timeout_seconds": 300
+}

@@ -1113,7 +1113,7 @@
   "tooling": {
     "inputs": ["scripts/", "tests/tooling/", "tools/check_source.py", "tools/run_tooling.py", ".gitignore"],
     "command": ["python", "tools/run_tooling.py", "{out}"],
-    "timeout_seconds": 120,
+    "timeout_seconds": 180,
     "min_python_tests": 35
   },
   "oracle": {

@@ -26,7 +26,7 @@ build/dotnet；生产代码用build/dotnet及实际领域差分；工具变更�
 语义投影及其余来源核查。合同不成立应明确修订，不要求执行者无限修夹具。
 
 
-当前固定套件在 tasks.json：build 180 秒，dotnet 300 秒，tooling 120 秒，oracle 60 秒，handoff 60 秒。
+当前固定套件在 tasks.json：build 180 秒，dotnet 300 秒，tooling 180 秒，oracle 60 秒，handoff 60 秒。
 T105 额外必需 patched-oracle 60 秒，只检查预先生成并封存的完整隔离资产；无关基础卡不依赖它。
 global dotnet 直接绑定 patched 清单、实际工具/helper 及完整源/输出资产；
 尚未生成时仅记 MISSING，不要求无消费者的基础 checkout 提前生成或接受 patched。

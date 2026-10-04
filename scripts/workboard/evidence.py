@@ -108,14 +108,16 @@ def _inspect(root, result, spec, source):
             "path": "evidence/" + result["id"] + "/result.json"}
 
 
-def catalog(root, suites, *, discovery=None):
+def catalog(root, suites, *, discovery=None, result_ids=None):
     if discovery is None:
         with AssetDiscovery(root) as discovery:
-            return catalog(root, suites, discovery=discovery)
+            return catalog(root, suites, discovery=discovery, result_ids=result_ids)
     discovery.check_root(root)
     results = []
     sources = {}
     for path in sorted((Path(root) / "evidence").glob("*/result.json")):
+        if result_ids is not None and path.parent.name not in result_ids:
+            continue
         result = read_json(path)
         spec = suites.get(result["suite"])
         source = None

@@ -5,7 +5,7 @@ import time
 from contextlib import contextmanager
 from pathlib import Path
 
-from .model import fingerprint, git, machine_files, overlaps, read_json
+from .model import AssetDiscovery, fingerprint, git, machine_files, overlaps, read_json
 from .evidence import catalog
 from .integration import verify_integration
 
@@ -127,13 +127,30 @@ class Board:
             running = sum(c["state"] == "running" for c in self.claims().values())
             if running >= plan.get("max_workers", 4):
                 raise ValueError("configured worker limit reached")
-            if task_id not in self.ready(plan, tasks):
+            accepted = self.claim_acceptances(plan, tasks, task_id)
+            if task_id not in self.ready(plan, tasks, accepted=accepted):
                 raise ValueError("task is gated, dependent, accepted, or its paths are claimed")
             prior = self.claims().get(task_id)
             epoch = 1 if prior is None else prior["epoch"] + 1
             self.db.execute("INSERT OR REPLACE INTO claims VALUES (?,?,?,?,?,?)",
                             (task_id, owner, epoch, "running", time.time() + seconds, "{}"))
         return {"task": task_id, "owner": owner, "epoch": epoch}
+
+    def claim_acceptances(self, plan, tasks, task_id):
+        if task_id not in tasks:
+            raise ValueError("task is gated, dependent, accepted, or its paths are claimed")
+        names = {task_id, *tasks[task_id]["depends"]}
+        relevant = {name: tasks[name] for name in names}
+        result_ids = set()
+        for row in self.db.execute("SELECT task, evidence FROM acceptances"):
+            if row["task"] in names:
+                result_ids.update(json.loads(row["evidence"]))
+        # Verified preparation uses the global current-suite fallback in accepted().
+        if any(task["kind"] == "preparation" for task in relevant.values()):
+            result_ids = None
+        with AssetDiscovery(self.root) as discovery:
+            evidence = catalog(self.root, plan["suites"], discovery=discovery, result_ids=result_ids)
+            return self.accepted(relevant, plan, evidence=evidence, discovery=discovery)
 
     def require_owner(self, task_id, owner, epoch):
         row = self.claims().get(task_id)
