@@ -34,7 +34,7 @@ Details=null，InstanceId保输入id（移除准确的module.前缀），另保�
 T132只写StateValidation目录、独立测试/规格；提供EveOrdinaryStateValidation.Validate(instances)，
 消费instances.Data，返回不可变原序诊断列表，不构图、不展开、不求值、不改共享应用/model。
 诊断用类型/枚举表达类别，保Code/Message/InstanceId/Details及原实例/来源；无新Host服务族。
-当前应用尚未接入该检查，T132单独通过不能宣称普通主路径已经拒绝非法声明状态。
+当前普通应用已由T129接入该检查，独立产物与最终主路径仍分别验收，不能提升完整动作资格。
 
 T129消费T132与T131当前产物，获得精确Application/EveOrdinaryEffectApplication.cs和
 Application/EveOrdinaryEffectModels.cs权限：既有结果增加StateDiagnostics原列表，

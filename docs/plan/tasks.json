@@ -971,6 +971,50 @@
     "kind": "execution", "card": "docs/tasks/T134.md", "read_budget_bytes": 150000,
     "session_timeout_seconds": 14400, "suites": ["build", "dotnet", "handoff"]
   }
+  ,{
+    "id": "T135", "title": "独立安装前置检查绑定普通应用与Host闭环",
+    "depends": ["T129", "T133"],
+    "read": [
+      "AGENTS.md", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "docs/plan/next-wave.md",
+      "docs/requests/T900/installation-application-binding.md",
+      "docs/requests/T900/installation-marker-contract.md",
+      "docs/requests/T900/ordinary-constructor-compatibility.md",
+      "docs/specs/native-ordinary-static-service.md", "docs/specs/native-installation-markers.md",
+      "docs/specs/native-reference-contract.md",
+      "src/NEngine.Admission/NativeFitting/Instances/EveFitInstancePlan.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/InstallationValidation/",
+      "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectApplication.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectModels.cs",
+      "src/NEngine.Host/Static/Ordinary/EveOrdinaryStaticService.cs",
+      "src/NEngine.Host/Static/EveNativeStaticService.cs",
+      "src/NEngine.Host/Static/Explanation/EveNativeStaticExplanation.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/InstallationValidation/",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/OrdinaryAssertions.cs",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/OrdinaryWorkflowTests.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Effects/Declarative/EffectFixture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Reference/FrozenFitReference.cs"
+    ],
+    "oracle_read": [],
+    "write": [
+      "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectApplication.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectModels.cs",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/Installation/",
+      "src/NEngine.Host/Static/Ordinary/EveOrdinaryStaticService.cs",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/OrdinaryBoundaryTests.cs",
+      "docs/specs/native-ordinary-installation-binding.md", "docs/requests/T135/"
+    ],
+    "outputs": [
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/Installation/OrdinaryInstallationTests.cs",
+      "docs/specs/native-ordinary-installation-binding.md"
+    ],
+    "kind": "execution", "card": "docs/tasks/T135.md", "read_budget_bytes": 180000,
+    "session_timeout_seconds": 14400, "suites": ["build", "dotnet", "handoff"],
+    "machine_read": [
+      "tests/fixtures/eve-static-data/",
+      "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json",
+      "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.request.json"
+    ]
+  }
 ],
 "suites": {
   "build": {

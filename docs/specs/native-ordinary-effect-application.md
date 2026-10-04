@@ -25,7 +25,9 @@ ModifierIndex/Detail/Source，不重写运算或第二套 selector。目标及�
 合法空目标返回 ResolvedNoTargets 并保留空边 Expansion；未支持的空 modifier 是缺失 adapter，
 绝不当空目标。已核命令式技能由专用可信入口展开，不改变普通显式空声明 RequiresAdapter。
 失败 effect 不发布部分展开；全应用失败不发布任何 Plan，但继续原序分类后续效果、保存 coverage
-及此前/失败 effect 已产生的 semantic 诊断。Error 指向第一个失败的 coverage；各失败行保留自身错误。
+及此前/失败 effect 已产生的 semantic 诊断；各失败行保留自身错误。数据绑定后检查一次模块声明状态，
+StateDiagnostics直接保留全部原序列表；其拒绝优先于效果错误且CoverageIndex=null。
+没有状态拒绝时Error保留首个效果或后置阶段错误。Host普通入口消费同一结果，失败无图/数值。
 
 ## 冻结优先级
 

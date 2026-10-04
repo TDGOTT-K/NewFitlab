@@ -38,6 +38,7 @@ T127未修改公开参考的Rifter Original/Offline/Active/Overheated/Reversed�
 
 旧Application控制补齐合法槽/资源元数据，原普通声明、状态、selector、semantic、来源断言保留；
 合成16单独核全图与资源边，不交普通空声明oracle。
-Rifter全模块active/hot仍有冻结真实状态资格拒绝；Caracal八技能adapter缺口仍显式失败。
+Rifter全模块active/hot的冻结真实状态拒绝已绑定到应用，保完整诊断且无Plan。
+Caracal八项已核导弹技能效果由native-imperative-missile-skills支持，后置角色公式沿同图；其他adapter未完成。
 Effects/ChargeCompatibility/ActivationApplicability/Installation/Resources五Pending均保持。
 该阶段不授予完整安装、槽冲突、rig离线、CPU/PG容量、完整技能、战斗或产品注册资格。

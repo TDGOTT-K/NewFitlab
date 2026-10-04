@@ -64,7 +64,7 @@
     }
   ],
   "evidence_policy": "实际状态由 board status 根据 suite、源码/产物指纹派生；台账单独不能证明通过。",
-  "execution_sessions_started": 41,
+  "execution_sessions_started": 42,
   "product_acceptance": "27 个产品/质量能力单元均未在新引擎验收；准备成果不折算产品百分比。",
   "not_verified": [
     "全部 EVE 静态/战斗机制和脚本/MCP 产品流程",
@@ -86,10 +86,13 @@
     "native_declarative": "T115单effect原子展开、完整有序边和semantic诊断；103 distinct冻结tuple及两真实plan声明逐字段差分，b5e66f0精确集成3435ed3，主线658/658通过；接受以board current为准，不提升应用/五Pending或整图资格",
     "ordinary_effect_application": "T128声明机制/状态及冻结特殊分支分类，保同Plan可信展开、完整coverage/semantic与失败无Plan；当前应用含T130资源边与T131四导弹技能/角色标量公式边。五合法Rifter及七合法Caracal完整图/全部根已逐位验证，main1296/1296；状态诊断接入与Host自动闭环由T129施工，五Pending与产品门控保持",
     "native_online_resource_edges": "T130按模块原序在普通展开后追加可信16 CPU/PG边；五合法Rifter全部图/根与修改源值控制逐位、原边解释已审并精确集成，主线1199/1199；缺槽/数据拒绝与普通16 RequiresAdapter保持。接受以board当前证据为准，不代表安装、容量或状态资格",
-    "native_declared_state_validation": "T132独立检查请求Active/Overheated，复现冻结优先级及精确jump portal例外；十二合法与两真实gyro1拒绝、49控制原序/来源/只读诊断已审并精确集成，主线1248/1248通过。共享夹具演进引起的19项失败保留，独立精确效果引用修复已验；接受以board当前证据为准，主应用接入由T129负责，五Pending保持",
+    "native_declared_state_validation": "T132独立检查请求Active/Overheated，复现冻结优先级及精确jump portal例外；十二合法与两真实gyro1拒绝、49控制原序/来源/只读诊断已审并精确集成。当前T129已绑定到应用，数据绑定优先、全部状态诊断保留、状态拒绝优先且无Plan；接受以board当前证据为准，五Pending保持",
     "native_frozen_reference": "T127公开Analyze/Compile/ExportGraph参考，12合法成功及2真实gyro1状态拒绝，完整1126来源定义与Compact178/179分开核查；严格比较器由T131新增逐字段公式核查，保原反例/全部图根；当前主线验收覆盖原参考与自动构图，不能从局部能力推断完整安装/资源/弹药资格",
     "native_imperative_missile_edges": "T131四技能660/661/662/668原序直接owner-required-skill边，292消费最终图值不重复等级缩放；角色212后置正值公式保原charge字段、101触发来源和可信双763阶段，完整Caracal七图/全部根及改变292控制逐位。24文件已审并精确集成，当前主线1296/1296与三套通过且已accept；其他adapter及完整产品未验收",
     "ordinary_installation_reference": "公开冻结参考已实测在线/离线同槽冲突、slot31、纯CPU及PG超限；两真实rig31680/34268合法、离线与尺寸错误可达，资源原位及全部诊断留evidence/ordinary-qualification-preflight和rig-qualification-preflight。只证明参考通路，未实现新安装/容量资格",
+    "ordinary_static_workflow": "T129十八文件已审并精确集成：普通输入一次准入/应用/CompileExpanded，求值与直接解释共用既有结果、可信来源与原序状态诊断；worker1329/1329/三套/原身份及1081seal已核，当前主线必要验证中。旧反射签名51失败保留且精确重载修复，不追认失败；未发布自动JSON/CLI协议或完整资格",
+    "ordinary_installation_markers": "T133五文件已审并精确集成，原launch身份、真实退出/当前三套及1081seal核实；主线1319/1319与三套通过并accept。四槽marker、占位/离线rig原序诊断及typed数据缺失、全部合法描述/原对象/只读集合已验；槽容量、rigSize及Host绑定未完成，五Pending保持",
+    "segmented_root_compiler": "T134已真实启动；qualified-root探针证明资格暖缓存会改变用户129深度，最小合同采用一次验证/两个独立闭包/一次程序构造，资格槽与用户根分离。一次针对性只读审查已完成，尚无实现验收；完整资格/惰性语义门控不变",
     "effect_application_survey": "T125已审集成8b28514，双Compile16/68及19/64、28有源窗/47分支，accept以board current为准；T126候选未接受未集成，原失败留树，阻断见T900/t126-frozen-reference-blocker；五Pending不变",
     "attribute_checkpoint": "注册属性表自动结算/销毁/快照/哈希，保存守卫/动态池/句柄代次/待重算",
     "exact_differential": "固定 schema、逐位及事件序列比较、有界运行器；T106 八基础目录/105真实字段/七JSON叶变异已评审集成，接受以current为准；独立新EVE仍归gated T110",
@@ -137,8 +140,8 @@
       "核当前main与证据，保原游标与候选",
       "T130已审并精确集成，当前主线正式验收；历史blob演进由后继产物与验证覆盖",
       "T132独立状态诊断已审并精确集成，主线1248/1248；主应用接入由T129负责",
-      "T131已精确集成并当前主线正式accept；T129已真实启动，绑定T132诊断与同一Host计算/解释闭环",
-      "T133独立安装前置标记/占位/rig离线卡已真实启动，与T129路径隔离；数值资格须沿同一图一次规划，不提前解除完整Installation/Resources"
+      "T131已精确集成并当前主线正式accept；T129已审精确集成，当前主线验证后accept",
+      "T133独立安装前置已主线accept；T134独立缓存分段已启动，与T129主线验证并行；数值资格沿同一图一次规划，不解除完整Installation/Resources"
     ],
     "product_gates": "T201-T205/T110及正式注册不变；完整安装/资源/弹药兼容、技能adapter、跨平台/性能仍未验收"
   }
