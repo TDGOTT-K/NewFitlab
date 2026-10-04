@@ -1,13 +1,16 @@
 # 接手入口
 
-主工作区 `D:/AI/Workspaces/NewFitlab`，代码主线 main。用户已明确恢复自动施工，按next-wave派工。
+主工作区 `D:/AI/Workspaces/NewFitlab`，代码主线 main。用户要求本轮后暂停，自动派工已关闭。
+T150/T151/T152已精确集成，main构建与2137/2137测试通过；三套current及正式接受由board核对。
+持续goal及newfitlab自动唤醒按收尾断点暂停，恢复须有用户明确指令，不自行派后继。
 已完成代码与当前范围见 LEDGER.json；运行状态由 `python scripts/board.py coordinator` 核对。
 主控先读 docs/COORDINATOR.md、docs/plan/next-wave.md 和 T900，再定向读当前任务卡。
 
 当前产品主线是“普通配装输入 → 数据与实例 → 自动效果应用 → 同一图入口 → 数值及解释”。
-已有静态实例、单效果展开、显式图、Host、CLI 和解释实现；自动效果 T126 是失败候选，
+已有普通自动计算/直接解释、有限资格与原技能诊断消费；舰体冷检查尚未接Host/应用/图。
+舰体与普通拒绝九组合只提供完整冻结参考，不承诺固定全局首错。自动效果 T126 是失败候选，
 未合入、未接受。不要沿其样本签名表和不成立的完整图比较合同继续开发。
-当前替代方案与并行任务见 next-wave；技术依据见 architecture-realignment 请求。
+当前能力、保留缺口与恢复动作见 next-wave；技术依据见 architecture-realignment 请求。
 
 公共基础：有序根前缀编译见 attribute-compiler；可信展开消费见 native-explicit-graph；
 战斗模块接法见 combat-authoring。静态算术只有 Dogma/Kernel 一套，不另写参考结果计算器。
@@ -27,4 +30,4 @@
 SDK 固定10.0.401，ne.ps1可使用 NENGINE_DOTNET_ROOT 或旧仓库已验证SDK；原oracle只读。
 完整产品、战斗纵切门控、100舰性能、跨平台、外部保存与控制政策仍按各自证据验收。
 
-保留所有原工作树与失败证据，不重启旧T126；newfitlab已获明确恢复授权，实际状态从工具核对。
+保留所有原工作树与失败证据，不重启旧T126；newfitlab保持暂停，实际状态从工具核对。
