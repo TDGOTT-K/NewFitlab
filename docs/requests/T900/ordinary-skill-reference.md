@@ -39,6 +39,17 @@ gyro目标TypeId520与SkillTypeId3318不同；Dependencies不是文件来源或�
 对每条issue保原诊断及目标实例/技能定义/先决声明来源，来源不称执行trace。
 若T113/T114拒绝，保真实错误/no Plan且不执行旧入口；本卡不授权绕过准入。
 
+六候选已真实T113/T114成功，主控亲读Cases/Capture/Sources及原来源断言，独立核原31
+长度/SHA/blob/请求/manifest、原始Core与五源码、完整source-full的原记录/行/位/身份，
+六公开Analysis均StaticCoverageComplete=true且Warnings空。Errors原样0、省略/零各1，
+trained-low/zero-low/trained-first各3，完整Details与原diagnostic一一对应且序不同。
+省略/零为module.gyro1；trained-low为skill.3310/3315/3318；zero-low为gyro/3310/3315；
+trained-first为3318/3310/3315。原样Compile成功有Snapshot，其余真实EVE_COMPILE_COVERAGE，
+完整Message/null Details/Issues/no Snapshot保持。可从原round1机械冻结完整actual/control/
+admission/sources/identity及六Compile，完整原来源仍单独保留与精确核查，不自算数值或裁字段。
+EffectFixture规范化provenance的store-manifest与原manifest分开，不追称两个身份相同。
+这个批准不代表消费者、当前主线验收或完整Host首故障等价。
+
 ## 可审查产物
 
 复用ChargeCapture.Control、独立EffectFixture与CalibrationCapture.Options，新增局部Capture/Probe。
