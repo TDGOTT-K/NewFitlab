@@ -1092,6 +1092,36 @@
       "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.request.json"
     ]
   }
+  ,{
+    "id": "T139", "title": "硬点与group限制冻结参考", "depends": [],
+    "read": [
+      "AGENTS.md", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "docs/plan/next-wave.md",
+      "docs/requests/T900/ordinary-numeric-qualification.md",
+      "docs/specs/native-reference-contract.md", "docs/specs/native-installation-markers.md",
+      "docs/specs/native-calibration-reference.md", "docs/requests/T137/reproduction.md",
+      "src/NEngine.Admission/NativeFitting/Instances/EveFitInstancePlan.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Input/InstanceFixture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Effects/Declarative/EffectFixture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Reference/FrozenFitReference.cs",
+      "docs/requests/T127/ReferenceSeal.ps1"
+    ],
+    "oracle_read": [],
+    "write": [
+      "tests/NEngine.Integration.Tests/NativeFitting/GroupReference/",
+      "docs/specs/native-group-reference.md", "docs/requests/T139/"
+    ],
+    "outputs": [
+      "tests/NEngine.Integration.Tests/NativeFitting/GroupReference/GroupReferenceTests.cs",
+      "docs/specs/native-group-reference.md"
+    ],
+    "kind": "execution", "card": "docs/tasks/T139.md", "read_budget_bytes": 150000,
+    "session_timeout_seconds": 14400, "suites": ["build", "dotnet", "handoff"],
+    "machine_read": [
+      "tests/fixtures/eve-static-data/",
+      "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json",
+      "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.request.json"
+    ]
+  }
 ],
 "suites": {
   "build": {
