@@ -1426,7 +1426,7 @@
     ]
   }
   ,{
-    "id": "T148", "title": "已有技能不足诊断公开参考", "depends": [],
+    "id": "T148", "title": "已有技能不足诊断公开参考", "depends": [], "historical": true,
     "read": [
       "AGENTS.md", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "docs/plan/next-wave.md",
       "docs/requests/T900/ordinary-skill-reference.md", "docs/specs/native-fit-instances.md",
