@@ -43,6 +43,7 @@ public sealed class EveNativeQualificationSession
         Status = RootCount == 0 ? EveNativeQualificationStatus.Completed : EveNativeQualificationStatus.Reading;
     }
 
+    internal AdmittedEveNativeQuery Query => query;
     private int RootCount => query.QualificationRootPlan?.Roots.Count ?? 0;
     public IReadOnlyList<EveNativeQualificationRead> Reads { get; }
     public EveNativeQualificationStatus Status { get; private set; }
