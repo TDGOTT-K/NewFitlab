@@ -1496,6 +1496,7 @@
       "tests/NEngine.Integration.Tests/Host/Static/Ordinary/OrdinaryFaultTests.cs",
       "tests/NEngine.Integration.Tests/Host/Static/Ordinary/OrdinaryBoundaryTests.cs",
       "tests/NEngine.Integration.Tests/Host/Static/Ordinary/Charge/",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/Installation/InstallationBoundaryTests.cs",
       "docs/specs/native-ordinary-static-service.md", "docs/specs/native-ordinary-charge-host.md",
       "docs/requests/T146/"
     ],

@@ -39,6 +39,8 @@ OrdinaryFaultTests的NumericFault控制及OrdinaryBoundaryTests的GraphRejection
 PilotFormulaFault必须保charge与101触发，只在该方法派生数据补type20显式604=30、
 604定义unit115及单位115；不改212/公式/标量/伤害字段、公共夹具或冻结期望。
 其他实际失败需有界报告，不能通过改断言、生产绕过或公共fixture加白名单凑过。
+定向实际七失败的精确局部输入演进见ordinary-charge-host-focused-fix；新增InstallationBoundary
+只有MissingDogmaStaysTypedAndPreservesLaterSlots允许去484模块无关charge，其余方法不授权。
 
 ## 接线验收
 
@@ -56,6 +58,7 @@ state或Replay、所有合法十二全图/全根数值和解释回归实际运�
 无需新逐一镜像已有配对规则测试；新增针对跨层顺序/对象传播/兼容的必要断言。
 
 写域仅上述三生产文件、NumericHostBoundary/OrdinaryFault/OrdinaryBoundary三个精确旧测试、
+InstallationBoundaryTests的上述唯一方法、
 新Host/Static/Ordinary/Charge目录、native-ordinary-static-service规格、
 native-ordinary-charge-host规格及requests/T146。不改公共fixture/冻结期望/比较器/原卡。
 固定SDK/锁/源/audit，数字前首次Seal及数字后Check；完整180/600/60预约唯一窗口。
