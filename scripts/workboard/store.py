@@ -72,16 +72,18 @@ class Board:
         for row in rows:
             task = tasks.get(row["task"])
             if task:
-                try:
-                    stamp = (self.input_stamp(task) if discovery is None
-                             else self.input_stamp(task, discovery=discovery))
-                except ValueError:
-                    stamp = None
                 proof = json.loads(row["evidence"])
                 proofs_current = not plan or all(by_id.get(key, {}).get("current", False) for key in proof)
                 if plan:
                     proofs_current = proofs_current and all(any(by_id.get(key, {}).get("suite") == suite
                         and by_id.get(key, {}).get("current") for key in proof) for suite in task["suites"])
+                stamp = None
+                if proofs_current:
+                    try:
+                        stamp = (self.input_stamp(task) if discovery is None
+                                 else self.input_stamp(task, discovery=discovery))
+                    except ValueError:
+                        stamp = None
                 result[row["task"]] = {"current": stamp is not None and stamp == json.loads(row["stamp"])
                                        and proofs_current,
                                        "head": row["head"], "reviewer": row["reviewer"],
