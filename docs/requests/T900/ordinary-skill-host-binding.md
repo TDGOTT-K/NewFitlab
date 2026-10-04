@@ -65,3 +65,5 @@ Kernel/API快照、原charge/installation消费者、实例builder及JSON/CLI协
 先核Sol真实身份/缓存/消息/packet；缺原资产由主控完整无覆盖复制，首次数字前1081Seal。
 固定SDK/原锁/源/audit、数字后Check、定向及完整180/600/60须预约错峰，最多两轮有因修复。
 五Pending、完整技能adapter/首故障/安装/资源/动作、兼容、战斗、注册、性能及产品门控保持。
+旧基线handoff的T129包增长失败按historical-packet-governance处置，原失败保持；
+主控当前main同一套件全部通过且current才接受，不调整套件、预算或断言。

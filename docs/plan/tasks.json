@@ -599,7 +599,7 @@
     "suites": ["build", "dotnet", "handoff"]
   },
   {
-    "id": "T127",
+    "id": "T127", "lifecycle": "historical",
     "title": "冻结自动配装参考资格与共同语义投影",
     "depends": [],
     "read": [
@@ -642,7 +642,7 @@
     ]
   },
   {
-    "id": "T128",
+    "id": "T128", "lifecycle": "historical",
     "title": "按机制能力分类的普通效果应用",
     "depends": [],
     "read": [
@@ -691,7 +691,7 @@
     ]
   },
   {
-    "id": "T129",
+    "id": "T129", "lifecycle": "historical",
     "title": "普通自动配装到同一图消费者的闭环",
     "depends": [
       "T131",
@@ -764,7 +764,7 @@
     ]
   },
   {
-    "id": "T130",
+    "id": "T130", "lifecycle": "historical",
     "title": "在线模块资源边接入普通静态主路径",
     "depends": ["T127", "T128"],
     "read": [
@@ -808,7 +808,7 @@
     ]
   },
   {
-    "id": "T132", "title": "模块声明状态的原序诊断",
+    "id": "T132", "lifecycle": "historical", "title": "模块声明状态的原序诊断",
     "depends": ["T127"],
     "read": [
       "AGENTS.md", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "docs/plan/next-wave.md",
@@ -845,7 +845,7 @@
     ]
   },
   {
-    "id": "T131", "title": "命令式导弹技能与角色标量伤害边",
+    "id": "T131", "lifecycle": "historical", "title": "命令式导弹技能与角色标量伤害边",
     "depends": ["T127", "T130"],
     "read": [
       "AGENTS.md", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "docs/plan/next-wave.md",
@@ -904,7 +904,7 @@
     ]
   }
   ,{
-    "id": "T133",
+    "id": "T133", "lifecycle": "historical",
     "title": "安装槽标记、占位与离线改装件",
     "depends": [],
     "read": [
@@ -943,7 +943,7 @@
     ]
   }
   ,{
-    "id": "T134",
+    "id": "T134", "lifecycle": "historical",
     "title": "资格与用户根独立缓存的分段编译",
     "depends": [],
     "read": [
@@ -972,7 +972,7 @@
     "session_timeout_seconds": 14400, "suites": ["build", "dotnet", "handoff"]
   }
   ,{
-    "id": "T135", "title": "独立安装前置检查绑定普通应用与Host闭环",
+    "id": "T135", "lifecycle": "historical", "title": "独立安装前置检查绑定普通应用与Host闭环",
     "depends": ["T129", "T133"],
     "read": [
       "AGENTS.md", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "docs/plan/next-wave.md",
@@ -1017,7 +1017,7 @@
     ]
   }
   ,{
-    "id": "T136", "title": "同图资格读根与顺序消费桥梁", "depends": ["T134"],
+    "id": "T136", "lifecycle": "historical", "title": "同图资格读根与顺序消费桥梁", "depends": ["T134"],
     "read": [
       "AGENTS.md", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "docs/plan/next-wave.md",
       "docs/requests/T900/qualified-root-consumption.md",
@@ -1062,7 +1062,7 @@
     "machine_read": ["tests/fixtures/eve-static-data/"]
   }
   ,{
-    "id": "T137", "title": "校准资源冻结参考与顺序控制", "depends": [],
+    "id": "T137", "lifecycle": "historical", "title": "校准资源冻结参考与顺序控制", "depends": [],
     "read": [
       "AGENTS.md", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "docs/plan/next-wave.md",
       "docs/requests/T900/qualification-resource-fault-order.md",
@@ -1093,7 +1093,7 @@
     ]
   }
   ,{
-    "id": "T138", "title": "普通配装数值槽与资源子资格", "depends": ["T135", "T136", "T137"],
+    "id": "T138", "lifecycle": "historical", "title": "普通配装数值槽与资源子资格", "depends": ["T135", "T136", "T137"],
     "read": [
       "AGENTS.md", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "docs/plan/next-wave.md",
       "docs/requests/T900/ordinary-numeric-qualification.md",
@@ -1136,7 +1136,7 @@
     ]
   }
   ,{
-    "id": "T139", "title": "硬点与group限制冻结参考", "depends": [],
+    "id": "T139", "lifecycle": "historical", "title": "硬点与group限制冻结参考", "depends": [],
     "read": [
       "AGENTS.md", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "docs/plan/next-wave.md",
       "docs/requests/T900/ordinary-numeric-qualification.md",
@@ -1166,7 +1166,7 @@
     ]
   }
   ,{
-    "id": "T142", "title": "普通武器弹药配对冻结参考", "depends": [],
+    "id": "T142", "lifecycle": "historical", "title": "普通武器弹药配对冻结参考", "depends": [],
     "read": [
       "AGENTS.md", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "docs/plan/next-wave.md",
       "docs/requests/T900/ordinary-numeric-qualification.md",
@@ -1349,7 +1349,7 @@
       "docs/requests/T144/"
     ],
     "outputs": ["tests/NEngine.Integration.Tests/Host/Static/Ordinary/Groups/GroupHostReferenceTests.cs"],
-    "kind": "execution", "historical": true,
+    "kind": "execution", "lifecycle": "historical",
     "card": "docs/tasks/T144.md", "read_budget_bytes": 220000,
     "session_timeout_seconds": 14400, "suites": ["build", "dotnet", "handoff"],
     "machine_read": [
@@ -1384,7 +1384,7 @@
       "tests/NEngine.Integration.Tests/NativeFitting/ChargeHostReference/ChargeHostReferenceTests.cs",
       "docs/specs/native-charge-host-reference.md"
     ],
-    "kind": "execution", "historical": true,
+    "kind": "execution", "lifecycle": "historical",
     "card": "docs/tasks/T145.md", "read_budget_bytes": 150000,
     "session_timeout_seconds": 14400, "suites": ["build", "dotnet", "handoff"],
     "machine_read": [
@@ -1395,7 +1395,7 @@
   }
   ,{
     "id": "T147", "title": "原始显式舰体安装限制公开参考", "depends": [],
-    "historical": true,
+    "lifecycle": "historical",
     "read": [
       "AGENTS.md", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "docs/plan/next-wave.md",
       "docs/requests/T900/ordinary-hull-reference.md", "docs/specs/eve-static-data.md",
@@ -1426,7 +1426,7 @@
     ]
   }
   ,{
-    "id": "T148", "title": "已有技能不足诊断公开参考", "depends": [], "historical": true,
+    "id": "T148", "title": "已有技能不足诊断公开参考", "depends": [], "lifecycle": "historical",
     "read": [
       "AGENTS.md", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "docs/plan/next-wave.md",
       "docs/requests/T900/ordinary-skill-reference.md", "docs/specs/native-fit-instances.md",
@@ -1460,7 +1460,7 @@
     ]
   }
   ,{
-    "id": "T146", "historical": true,
+    "id": "T146", "lifecycle": "historical",
     "title": "普通Host绑定原始常规弹药检查", "depends": ["T144", "T143", "T145"],
     "read": [
       "AGENTS.md", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "docs/plan/next-wave.md",
@@ -1511,7 +1511,7 @@
     ]
   }
   ,{
-    "id": "T149", "historical": true,
+    "id": "T149", "lifecycle": "historical",
     "title": "技能不足与普通资格公开组合参考", "depends": ["T148", "T145"],
     "read": [
       "AGENTS.md", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "docs/plan/next-wave.md",
@@ -1548,7 +1548,7 @@
       "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json"]
   }
   ,{
-    "id": "T150", "historical": true,
+    "id": "T150", "lifecycle": "historical",
     "title": "原始来源舰体allowlist冷消费者", "depends": ["T147"],
     "read": [
       "AGENTS.md", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "docs/plan/next-wave.md",
