@@ -276,15 +276,15 @@ public sealed partial class AttributeState
                     }
                     v = node.Op switch
                     {
-                        FormulaOp.Add => left + right,
-                        FormulaOp.Multiply => left * right,
-                        FormulaOp.Divide => left / right,
+                        FormulaOp.Add => AttributeScalarArithmetic.Add(left, right),
+                        FormulaOp.Multiply => AttributeScalarArithmetic.Multiply(left, right),
+                        FormulaOp.Divide => AttributeScalarArithmetic.IeeeDivide(left, right),
                         FormulaOp.Minimum => DetMath.Min(left, right),
                         _ => DetMath.Max(left, right),
                     };
                     break;
             }
-            var fault = !double.IsFinite(v) ? AttributeFault.NonFinite
+            var fault = AttributeScalarArithmetic.Finite(v) != AttributeFault.None ? AttributeFault.NonFinite
                 : node.RequirePositive && v <= 0 ? AttributeFault.FormulaDomain : AttributeFault.None;
             replay?.Formula(modifier, n, node, leftOperand, rightOperand, v, fault);
             if (fault != AttributeFault.None) return fault;
