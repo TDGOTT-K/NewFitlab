@@ -4,23 +4,31 @@ using NEngine.Admission.Static;
 
 namespace NEngine.Host.Static;
 
-public enum EveNativeStaticState { InstanceRejected, GraphRejected, Evaluated }
+public enum EveNativeStaticState { InstanceRejected, GraphRejected, Evaluated, ApplicationRejected }
 
 public sealed class EveNativeStaticResult
 {
     internal EveNativeStaticResult(EveFitInstanceResult instanceAdmission,
         EveNativeGraphAdmissionResult? graphAdmission, EveNativeQueryEvaluation? evaluation)
+        : this(instanceAdmission, graphAdmission, evaluation, null) { }
+
+    internal EveNativeStaticResult(EveFitInstanceResult instanceAdmission,
+        EveNativeGraphAdmissionResult? graphAdmission, EveNativeQueryEvaluation? evaluation,
+        EveOrdinaryEffectResult? application)
     {
         InstanceAdmission = instanceAdmission;
         GraphAdmission = graphAdmission;
         Evaluation = evaluation;
+        Application = application;
     }
 
     public EveNativeStaticState State => !InstanceAdmission.Succeeded ? EveNativeStaticState.InstanceRejected
+        : Application is { Succeeded: false } ? EveNativeStaticState.ApplicationRejected
         : GraphAdmission!.Succeeded ? EveNativeStaticState.Evaluated : EveNativeStaticState.GraphRejected;
     public EveFitInstanceResult InstanceAdmission { get; }
     public EveNativeGraphAdmissionResult? GraphAdmission { get; }
     public EveNativeQueryEvaluation? Evaluation { get; }
+    public EveOrdinaryEffectResult? Application { get; }
 }
 
 /// <summary>Read-only cold requests over one admitted data set; each evaluation owns its state.</summary>

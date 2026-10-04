@@ -3,6 +3,7 @@ using NEngine.Admission.Static;
 using NEngine.Dogma;
 using NEngine.Integration.Tests.EveStaticData;
 using NEngine.Integration.Tests.NativeFitting.Reference;
+using NEngine.Integration.Tests.NativeFitting.StateValidation;
 using NEngine.Kernel.Attributes;
 using Xunit;
 
@@ -79,8 +80,12 @@ public sealed class OnlineResourceEdgeTests(FrozenFitReference reference) : ICla
         Assert.Contains(expected.Analysis.Errors, e => e.Code == "MODULE_ACTIVE_NOT_APPLICABLE");
         var instances = reference.Input.Plan(bytes);
         var result = EveOrdinaryEffectApplication.Compile(instances, instances.Data);
-        Assert.True(result.Succeeded);
-        Assert.Equal(EveFitPendingStatus.Pending, result.Plan!.InstancePlan.ActivationApplicability);
+        Assert.False(result.Succeeded); Assert.Null(result.Plan);
+        Assert.Equal(EveOrdinaryEffectFailure.State, result.Error!.Category);
+        StateAssertions.Issues(expected.Analysis.Errors, result.StateDiagnostics);
+        StateAssertions.Origins(instances, result.StateDiagnostics);
+        Assert.Equal(68, result.Coverage.Count);
+        Assert.Equal(EveFitPendingStatus.Pending, instances.ActivationApplicability);
     }
 
     [Fact]

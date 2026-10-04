@@ -12,7 +12,10 @@ public static class EveOrdinaryEffectApplication
         if (instances.Binding != data.Binding || instances.SubsetSha256 != data.SubsetSha256
             || instances.SourceManifestSha256 != data.SourceManifestSha256)
             return new(null, new(EveOrdinaryEffectFailure.DataBinding, "DATA_BINDING", "data"), coverage, bindings);
-        EveOrdinaryEffectError? firstError = null;
+        var stateDiagnostics = EveOrdinaryStateValidation.Validate(instances);
+        EveOrdinaryEffectError? firstError = stateDiagnostics.Count == 0 ? null
+            : new(EveOrdinaryEffectFailure.State, stateDiagnostics[0].Code,
+                $"instances[{stateDiagnostics[0].InstanceIndex}]/state");
         var dogma = data.TypeDogma.ToDictionary(d => d.Record.Id);
         var effects = data.Effects.ToDictionary(e => e.Record.Id);
         var states = instances.DeclaredStates.ToDictionary(s => s.InstanceId, StringComparer.Ordinal);
@@ -65,6 +68,6 @@ public static class EveOrdinaryEffectApplication
         firstError ??= pilotError;
         // Retain ordered diagnostics from all effects, but never publish a partial executable plan.
         return new(firstError is null ? new(instances, expansions, coverage, bindings) : null,
-            firstError, coverage, bindings);
+            firstError, coverage, bindings, stateDiagnostics);
     }
 }

@@ -52,9 +52,24 @@ public sealed class OnlineResourceControls
     [InlineData(true, true, true, 1)]
     public void OnlyOnlineControlsEmission(bool online, bool active, bool hot, int count)
     {
-        using var fixture = new EffectFixture(Files(), ApplicationFixture.Request(online, active, hot));
+        var files = Files();
+        // Real applicable declarations with no targets isolate the resource emission condition.
+        ApplicationFixture.AddEffect(files, 9001, 1,
+            EffectFixture.Modifier("otherID", "ItemModifier", 2, 50, 49));
+        ApplicationFixture.AddEffect(files, 9002, 5,
+            EffectFixture.Modifier("otherID", "ItemModifier", 2, 30, 15));
+        ApplicationFixture.SetEffects(files, 20, (12, false), (9001, true), (9002, false));
+        var request = ApplicationFixture.Request(online, active, hot);
+        request["items"]![0]!.AsObject().Remove("chargeTypeId");
+        using var fixture = new EffectFixture(files, request);
         var result = EveOrdinaryEffectApplication.Compile(fixture.Plan, fixture.Data);
-        Assert.Null(result.Error); Assert.Equal(count, result.Plan!.Expansions.Count);
+        Assert.Null(result.Error); Assert.Empty(result.StateDiagnostics);
+        var resources = result.Plan!.Expansions.Where(e => e.EffectId == 16).ToArray();
+        Assert.Equal(count, resources.Length);
+        Assert.All(result.Plan.Expansions.Where(e => e.EffectId != 16), e => Assert.Empty(e.Edges));
+        if (count != 0)
+            Assert.Equal(new[] { "module.a.cpu-load", "module.a.power-load" },
+                resources[0].Edges.Select(e => e.Id));
     }
 
     [Theory]

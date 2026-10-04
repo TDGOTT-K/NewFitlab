@@ -8,7 +8,7 @@ IReadOnlyList<StaticAttributeQuery>)` 接收原输入字节、明确有序效果
 依次调用 T114 实例准入、T116 图准入和查询求值，不补选择、默认根或数值，不重排输入。
 每次请求独立编译；每次求值使用底层新建的 AttributeState，服务没有可变请求状态。
 
-结果 `EveNativeStaticResult` 不可外构，直接保留三个底层对象，不另建元数据或身份 DTO。
+结果 `EveNativeStaticResult` 不可外构，直接保留底层对象，不另建元数据或身份 DTO。
 `InstanceAdmission` 总是存在；`GraphAdmission` 与 `Evaluation` 可空。
 
 | State | InstanceAdmission | GraphAdmission | Evaluation |
@@ -30,3 +30,8 @@ double 不经转换或序列化，ValueBits 保留原 64 位（含 ±0），缺�
 服务不依赖旧 DLL、snapshot、Git 或文件写入，不提供服务器、CLI/MCP、编辑、
 保存、发布注册或校准提交。测试独立封存数据和冻结 Operation→Resolve→Bind 图
 只用于验收，生产规则仍由已接受的 T114～T116 实现。
+
+普通配装通过同namespace的 `EvaluateOrdinary(requestJson, orderedQueries)` 扩展入口自动应用效果，
+复用本结果并保留Application原对象。应用拒绝为追加的ApplicationRejected=3，图与数值均null；
+InstanceRejected=0、GraphRejected=1、Evaluated=2保持。显式Evaluate不执行普通应用，Application=null。
+单次准入/应用/可信展开消费及全部状态诊断见 [普通入口](native-ordinary-static-service.md)。

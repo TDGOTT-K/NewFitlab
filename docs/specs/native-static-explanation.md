@@ -49,3 +49,9 @@ NativeGraphOracle 和所有原测试。独立冻结图验证 Rifter/Caracal 与�
 
 解释不提供 JSON/CLI/MCP 传输、文件或网络写入、旧 DLL 产品计算、服务器、保存/部署、
 正式运行注册、完整效果集合或完整配装/安装/资源/弹药资格。
+
+普通入口 `service.ExplainOrdinaryInitialEvaluation(requestJson, orderedQueries)` 复用本结果，
+Application保原普通应用及全部StateDiagnostics；拒绝时ApplicationRejected且图与解释均null。
+显式解释的Application仍为null。普通解释单次准入/应用/CompileExpanded，随后直接调用同一Query
+的ExplainInitialEvaluation，不先Evaluate；详细结果与资格边界见
+[普通入口](native-ordinary-static-service.md)。
