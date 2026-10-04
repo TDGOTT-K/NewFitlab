@@ -22,8 +22,12 @@ execution_enabled=false 时，ready 不提供执行卡，launch 在任何认领�
 
 CLI 连接依据：OpenAI 官方 non-interactive 文档
 https://developers.openai.com/codex/noninteractive/ ，以及本机 `codex exec --help`。
-使用 `codex exec -C <worktree> -s workspace-write --add-dir <git-common-dir> --add-dir <actual-git-dir> --json -o <last-message> -`，
-复用已配置模型和认证，不新增 API key、不覆盖用户模型、不声称命令能强制设定 250k 上下文。
+使用 `codex exec --model gpt-6.1-sol -c 'model_reasoning_effort="high"' -C <worktree>`，
+其余参数为 `-s workspace-write --add-dir <git-common-dir> --add-dir <actual-git-dir> --json -o <last-message> -`。
+用户明确限制执行者只用6.1 Sol，禁止Astra；每次启动及原树续作均显式覆盖模型，
+请求回执与实际命令记录模型/思考强度，不继承全局Astra默认，也不改用户全局配置。
+独立审查执行者同样只用6.1 Sol；思考强度由主控判断，当前CLI固定high。
+复用现有认证，不新增 API key、不声称命令能强制设定 250k 上下文。
 实际 git-dir 由 Git 解析并记录；追加目录参数避免拒写的效果待真实验证，不能保证长期防止 Deny 重施。
 本次执行显式开启 workspace-write 的网络访问以还原锁定依赖，
 NUGET_PACKAGES 指向各工作树内的 .tools/nuget-packages，不修改用户全局缓存或版本要求。

@@ -10,6 +10,10 @@ from pathlib import Path
 from .model import git, packet, read_json, write_json
 
 
+WORKER_MODEL = "gpt-6.1-sol"
+WORKER_REASONING_EFFORT = "high"
+
+
 def seed_dependencies(root, worktree):
     source = Path(root) / ".tools" / "worker-dependency-packages"
     if not source.is_dir():
@@ -100,16 +104,20 @@ def launch(root, plan, tasks, board, task_id, executable="codex", resume=False):
               "NUGET_HTTP_CACHE_PATH 指向共享 Git 目录的 workboard-dependency-http 原生缓存。\n"
               "问题用 python scripts/board.py message 记录，主控处理；不要求用户转发消息。\n"
               "不要启动其他会话，不修改任务卡/门控，不自行集成主分支。\n"
+              "执行者模型仅限 gpt-6.1-sol；不得另启或切换到 Astra。\n"
               "你的认领标识：" + json.dumps(token, ensure_ascii=False))
     prompt_path = run_dir / "prompt.txt"
     prompt_path.write_text(prompt, encoding="utf-8")
     shared_write_dir = str(board.path.parent.resolve())
-    command = [executable, "exec", "-C", str(worktree), "-s", "workspace-write", "--add-dir", shared_write_dir,
+    command = [executable, "exec", "--model", WORKER_MODEL,
+               "-c", "model_reasoning_effort=" + json.dumps(WORKER_REASONING_EFFORT),
+               "-C", str(worktree), "-s", "workspace-write", "--add-dir", shared_write_dir,
                "--add-dir", git_dir,
                "-c", "sandbox_workspace_write.network_access=true",
                "--json",
                "-o", str(run_dir / "last-message.txt"), "-"]
     request = {"task": task_id, "claim": token, "base": base, "branch": branch,
+               "model": WORKER_MODEL, "reasoning_effort": WORKER_REASONING_EFFORT,
                "task_spec": task, "suite_specs": {s: plan["suites"][s] for s in task["suites"]},
                "worktree": str(worktree), "command": command, "prompt": str(prompt_path),
                "shared_write_dir": shared_write_dir, "git_dir": git_dir, "dependency_seed": dependency_seed,

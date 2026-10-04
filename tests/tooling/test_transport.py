@@ -37,11 +37,15 @@ class TransportTests(BoardCase):
             self.assertTrue(git_dir.is_dir())
             self.assertTrue((worktree / ".git").is_file())
             self.assertNotEqual(worktree / ".git", git_dir)
-            self.assertEqual(["codex", "exec", "-C", str(worktree), "-s", "workspace-write", "--add-dir", shared,
+            self.assertEqual(["codex", "exec", "--model", "gpt-6.1-sol",
+                              "-c", 'model_reasoning_effort="high"',
+                              "-C", str(worktree), "-s", "workspace-write", "--add-dir", shared,
                               "--add-dir", str(git_dir),
                               "-c", "sandbox_workspace_write.network_access=true",
                               "--json",
                               "-o", str(run / "last-message.txt"), "-"], request["command"])
+            self.assertEqual("gpt-6.1-sol", request["model"])
+            self.assertEqual("high", request["reasoning_effort"])
             self.assertEqual({"NUGET_PACKAGES": str(worktree / ".tools" / "nuget-packages"),
                               "NUGET_HTTP_CACHE_PATH": str(Path(shared) / "workboard-dependency-http")},
                              request["environment"])
@@ -129,6 +133,11 @@ class TransportTests(BoardCase):
         with patch("workboard.dispatch.subprocess", proxy):
             first = launch(self.root, self.plan, self.tasks, self.board, "T1")
             old_run = Path(first["prompt"]).parent
+            first = {key: value for key, value in first.items() if key not in ("model", "reasoning_effort")}
+            first["command"] = first["command"][:2] + first["command"][6:]
+            write_json(old_run / "request.json", first)
+            self.board.db.execute("UPDATE claims SET details=? WHERE task='T1'", (json.dumps(first),))
+            original_request = (old_run / "request.json").read_bytes()
             draft = Path(first["worktree"]) / "source.txt"
             draft.write_text("preserved worker draft", encoding="utf-8")
             with self.assertRaises(ValueError):
@@ -148,17 +157,24 @@ class TransportTests(BoardCase):
             with self.assertRaises(ValueError):
                 launch(self.root, self.plan, self.tasks, self.board, "T1", resume=True)
             self.tasks["T1"]["title"] = "one"
+            original_exit = (old_run / "exit.json").read_bytes()
             resumed = launch(self.root, self.plan, self.tasks, self.board, "T1", resume=True)
             self.assertGreater(resumed["claim"]["epoch"], epoch)
             self.assertEqual(first["worktree"], resumed["worktree"])
             self.assertEqual(first["base"], resumed["base"])
             self.assertEqual(first["git_dir"], resumed["git_dir"])
+            self.assertEqual("gpt-6.1-sol", resumed["model"])
+            self.assertEqual("high", resumed["reasoning_effort"])
+            self.assertEqual("gpt-6.1-sol", resumed["command"][resumed["command"].index("--model") + 1])
+            self.assertIn('model_reasoning_effort="high"', resumed["command"])
             authorized = [resumed["command"][index + 1] for index, argument in enumerate(resumed["command"])
                           if argument == "--add-dir"]
             self.assertEqual([first["shared_write_dir"], first["git_dir"]], authorized)
             self.assertEqual(1, resumed["resumed_from"])
             self.assertNotEqual(first["prompt"], resumed["prompt"])
             self.assertEqual(first, read_json(old_run / "request.json"))
+            self.assertEqual(original_request, (old_run / "request.json").read_bytes())
+            self.assertEqual(original_exit, (old_run / "exit.json").read_bytes())
             self.assertEqual(1, read_json(old_run / "exit.json")["exit_code"])
             self.assertEqual("preserved worker draft", draft.read_text(encoding="utf-8"))
             self.assertEqual(resumed, read_json(Path(resumed["prompt"]).parent / "request.json"))
