@@ -4,6 +4,7 @@ using Xunit;
 
 namespace NEngine.Integration.Tests.Diff.Eve;
 
+[Collection(FrozenBoundaryTimingCollection.Name)]
 public sealed class ProjectionCoverageTests
 {
     [Fact]

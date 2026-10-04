@@ -74,7 +74,10 @@
     "外部检查点/回放文件、完整脚本与控制回放、派生剧本和控制视野"
   ],
   "foundation_bridges": {
-    "ordinary_weapon_source_reference": "T155二十三产物已逐包评审并精确集成f84f834；获批八完整公开Analyze/独立Baseline原字节、九JSON与完整Data/Plan/store/31来源已独核，main25新增及2229/2229通过。六异常四字段/null、原64位/顺序及1081保持，原失败/600身份保留。正式accept/current以board为准；T156待参考接受后消费原配对，尚无原始来源生产或最终武器资格，产品门控保持",
+    "ordinary_weapon_source_reference": "T155完整八例参考已接受；原字节、Data/Plan/31来源/ZIP/store身份、六精确四字段异常/null与64位/顺序保持，由T156原pair来源消费。原失败/600身份保留，current由board核对，不授予最终武器或完整产品资格",
+    "ordinary_weapon_source_validation": "T156原17产物已逐包评审并精确集成，92新增与全部旧参考在main2339/2339通过；Scope1沿原pair一次消费51/64/四伤害来源，Host仅切换原raw调用，Scope0/构造/来源对象与完整失败前缀保持。原worker60秒handoff失败留树，主线工具有限修复及166/166通过；正式accept/current以board为准，见ordinary-weapon-source-validation-review。最终图伤害/参数仍未生产验收",
+    "ordinary_final_weapon_reference": "T157正式round3五完整双入口observed与identity已独立核来源/字段/64位/null/顺序及PEPDB绑定，获批六SHA机械冻结，19定向断言实际Passed；worker完整数字、精确主线集成与accept待返回，见ordinary-final-weapon-reference-review。原round1/2与失败保留，不授予最终生产或flight/reload/DPS资格",
+    "qualification_scalar_arithmetic": "internal AttributeScalarArithmetic复用Kernel原公式的IEEE运算，FiniteMultiply保尝试值、IeeeDivide独立IEEE、OrderedSumFinite从正零原序仅终点Finite；公开API原字节不变。定向33及main2339/2339通过，原公式除零/NonFinite/正值优先与replay保持，见qualification-scalar-arithmetic；T158仍须真实T156/T157接受后launch",
     "ordinary_skill_host_reference": "T149十完整技能组合参考已接受，由T151原应用消费；完整字段/null/64位/来源及原序保持。不授予完整adapter、全局首故障、五Pending或产品门控；当前证据以board为准",
     "ordinary_skill_reference": "T148六完整Analyze与独立Compile参考已接受；原技能不足诊断由T151沿Plan.Diagnostics投影到普通应用，混合返回消费T149完整参考。不授予完整技能adapter、五Pending或产品门控",
     "ordinary_hull_reference": "T147十八完整Analyze/两独立Compile及全部来源参考已接受；T150冷消费者和T152九组合参考已精确集成并在main2137/2137回归。完整安装/全局首故障、五Pending及产品门控保持",
@@ -163,7 +166,8 @@
     "resume_actions": [
       "用户已明确恢复；核当前main、board coordinator游标、三卡集成映射/接受与三套证据及真实进程，按当前WORKFLOW推进",
       "T150/T151/T152已逐包审查、精确集成并正式accept，main2137/2137及零警告构建通过；current由board核对，不重派已完成历史卡",
-      "T153/T154已集成并接受，T900默认SDK节点环境已回归；T155完整八例已精确集成，核当前三套及正式接受后启动T156原配对来源消费，不重捕获/强刷已变历史blob",
+      "T153/T154/T155已接受；T156精确集成及main2339/2339通过，核当前三套后accept。T157正式round3已批准冻结，核真实返回/完整数字后单包审查、精确集成与当前验收，不重捕获已批准原字节",
+      "T158沿审定合同消费T156/T157真实接受与已验证内部算术，准备最窄卡/packet后launch；导弹flight后继先实测公开通路，不前移DPS或扩大机制门控",
       "沿原普通计算/解释及同图session评审剩余真实资格缺口，按产物依赖/写路径拆有界后继，不增加重复包装服务",
       "原树/失败/冻结资产与T126候选保持；执行者和独立审查只用gpt-6.1-sol，launch自动预检，每树独立缓存/原锁/audit，probe自主有界、完整verify排队；产品门控保持"
     ],

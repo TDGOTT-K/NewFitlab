@@ -8,8 +8,8 @@
 直到用户明确暂停或停止。当前代码/契约和新工作流优先，不恢复旧接口或旧T126目标。
 
 T150/T151/T152均已逐包审查、精确集成并正式接受，原18/15/22路径、blob、mode及删除在main保持。
-当前main构建零警告/错误，2229/2229实际Passed，零失败/跳过；
-三TRX为10/2094/125，工具161/161通过。正式接受及current以board为准。
+当前main构建零警告/错误，2339/2339实际Passed，零失败/跳过；
+三TRX为10/2186/143，工具166/166通过。正式接受及current以board为准。
 数字前后1081原参考资产Check保持，未重建/重封存。正式accept与三套current以board为准。
 historical只阻断重派，不替代正式接受或产品证据；旧接受卡不因公共文件演进重新派工。
 
@@ -59,11 +59,25 @@ T156在原ChargeValidation追加命名Scope1，Host Prepare仅切换一次检查
 及已验证稳定T143/T146主线API，不强刷新已演进的旧任务blob，不新增T153/T154顺序依赖。
 合同见ordinary-weapon-source-validation及weapon-source-baseline-dependency；不另建图/计算器，
 五Pending与全局首故障边界保持，参考接受前不launch。
-T156已按当前参考接受在独立工作树启动，只消费原配对来源；实际运行/返回从board核对。
+T156原17产物已逐包评审并精确集成，新增92及全部旧参考在main2339/2339通过；
+Scope1沿原pair一次读取，Host仅切换一次raw检查调用，旧Scope0/构造/前缀与来源保持。
+原worker handoff60秒超时保留，主线proof先判定的有限工具修复166/166通过；
+当前治理验证与正式accept由board核对，评审见ordinary-weapon-source-validation-review。
 T157独立最终武器参考只限原两样本及三个单字段控制；公开Analyze/独立Compile已实测
 两成功、EVE_WEAPON_VALUE、TURRET_PARAMETERS及MISSILE_APPLICATION_PARAMETERS三拒绝，
-原字段/null/位值/来源和双入口分别保持。正式Capture仍须核后机械冻结，不冻结预探针。
+原字段/null/位值/来源和双入口分别保持。正式round3五observed及identity已获批机械冻结，
+完整Data/Plan/31文件/ZIP/store/来源/PEPDB绑定已独核，19定向断言实际通过；
+执行者完整数字与主线精确集成/验收仍待返回，见ordinary-final-weapon-reference-review。
 两卡实际产物/写路径独立，可并行；不得直接派最终图消费者或扩大flight/战斗范围。
+
+内部共享AttributeScalarArithmetic已在main完整验证，公开Kernel API原字节保持；
+定向33及完整原公式/重放断言保持，不另建静态算术或参考结果计算器。
+T158合同见ordinary-final-weapon-qualification，消费T156 Scope1与T157正式参考：
+原同图/session一次规划与消费，旧根前缀后追加炮13/导弹8根，仅最终伤害/cycle/volley/参数。
+参考接受前不launch，不前移NominalDps，不迁移flight/reload/晶体或其他family。
+普通导弹flight只读来源调查已完成；后继先实测候选公开通路再定参考卡，未授予生产迁移。
+原ProjectionCoverage限时失败保留；仅该类独立collection隔离并行负载后2339/2339通过，
+原5/10秒与全部字段/嵌套叶/顺序断言保持，见frozen-boundary-test-scheduling。
 
 ## 已有基础与可复用成果
 
