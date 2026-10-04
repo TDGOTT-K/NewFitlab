@@ -9,9 +9,12 @@ var result = service.EvaluateOrdinary(requestJson, queries);
 var explanation = service.ExplainOrdinaryInitialEvaluation(requestJson, queries);
 ```
 
-每次调用只做一次实例准入、一次普通效果应用及一次 `CompileExpanded`，遇到拒绝即停止后续阶段。
+每次调用只做一次实例准入、一次 `CompileWithInstallation`、一次 `CreateWithGroups`，
+成功后由一次 `CompileExpandedQualified` 消费原Expansions和资格RootPlan，前置拒绝不进入后续阶段。
 应用的可信展开原对象直接交给图消费者，不映射回显式选择重新展开。数值仍由已有Dogma/Kernel执行。
-解释只调用Query的 `ExplainInitialEvaluation`，直接返回其原Evaluation，不先调用Evaluate。
+图成功才创建单state或初始Replay，沿原session Consume一次，按原PermitsUserReads
+调用CompleteUserEvaluation或CompleteUserExplanation。解释直接BeginQualifiedExplanation，
+不先调用Evaluate。资格与用户根共图及状态，用户预算、索引和独立深度缓存不变。
 服务只持有Data，无共享可变请求状态；两个独立请求各有自己的实例计划、应用、查询和结果集合。
 
 ## 结果与拒绝
@@ -24,12 +27,18 @@ Query.Expansions逐项与应用Plan中的展开同引用；边、公式、数据
 |---|---|---|---|
 | InstanceRejected = 0 | null | null | null |
 | ApplicationRejected = 3 | 原失败应用，Plan=null | null | null |
+| QualificationRejected = 4（规划拒绝） | 原成功应用 | null | null |
 | GraphRejected = 1 | 原成功应用 | 原图错误与诊断 | null |
+| QualificationRejected = 4（消费拒绝） | 原成功应用 | 原查询 | 原Complete(false)结果，不发布用户读取 |
 | Evaluated = 2 | 原成功应用 | 原查询 | 原求值或解释 |
 
-实例错误先于应用，应用错误先于非法查询。Evaluated仅表示取得数值结果，仍可能包含不可读根、
+QualificationPlanning保真实规划对象（图拒绝时亦保留），Qualification保原Consume返回对象；
+两者在实例/应用拒绝时均null，图失败时不Begin/Consume。原internal三/四/六参构造保持。
+Scope=1及原GroupPlan公开有限槽/rig、硬点、group与CPU/PG/calibration规则。
+规则错误仍读取资源及warnings；fault/unsupported保真实前缀，无部分资源或warning。
+实例错误先于应用，应用先于规划，规划先于非法查询。Evaluated仅表示允许发布用户结果，仍可能包含不可读根、
 Unsupported、数值故障和未计算后缀。根原序、成功前缀、故障位置、原始64位值与null均保持。
-既有显式入口保持原行为，Application=null；旧枚举值不变。
+既有显式入口保持原行为，Application、QualificationPlanning和Qualification均null；旧枚举值不变。
 
 ## 状态诊断接入
 
@@ -55,8 +64,8 @@ Path=`instances[InstanceIndex]/state`，CoverageIndex=null。全部状态诊断�
 - Effects：当前支持能力不覆盖全部特殊效果/技能adapter。
 - ChargeCompatibility：完整弹药兼容未验证。
 - ActivationApplicability：声明状态诊断不等于完整动作资格。
-- Installation：完整安装、槽冲突及rig等资格未验证。
-- Resources：CPU/PG负载边不等于资源容量资格。
+- Installation：已接有限槽/rig、硬点和group检查，完整安装资格仍未验证。
+- Resources：已接CPU/PG/calibration及两硬点有限投影，完整资源资格仍未验证。
 
 不新增JSON/CLI协议，不提供保存、部署、战斗、完整工作台或正式注册资格。
 既有显式输出协议不能视为已经投影Application与StateDiagnostics；后续消费需独立接入。

@@ -71,11 +71,13 @@ public sealed class NumericHostRuleTests
         {
             Assert.True(result.IsComplete); Assert.Null(result.Failure);
             var errors = expected["Analysis"]!["Errors"]!.AsArray().Where(e =>
-                e!["Code"]!.GetValue<string>() is "SLOT_UNAVAILABLE" or "RIG_SIZE");
+                e!["Code"]!.GetValue<string>() is "SLOT_UNAVAILABLE" or "RIG_SIZE" or "HARDPOINT_LIMIT"
+                    or "QUANTITY_LIMIT" or "ONLINE_GROUP_LIMIT" or "ACTIVE_GROUP_LIMIT");
             Equal(new JsonArray(errors.Select(e => e!.DeepClone()).ToArray()),
                 Serialize(result.Diagnostics.Select(d => new { d.Code, d.Message, d.InstanceId, d.Details })));
             var resources = expected["Analysis"]!["Resources"]!.AsArray().Where(r =>
-                r!["Id"]!.GetValue<string>() is "cpu" or "powergrid" or "calibration");
+                r!["Id"]!.GetValue<string>() is "cpu" or "powergrid" or "calibration"
+                    or "launcherHardpoints" or "turretHardpoints");
             Equal(new JsonArray(resources.Select(r => r!.DeepClone()).ToArray()),
                 Serialize(result.Resources.Select(r =>
                     new { r.Id, r.Unit, r.Used, r.Capacity, r.Remaining, r.WithinCapacity })));

@@ -35,8 +35,11 @@ internal static class NumericHostAssertions
         }
         foreach (var issue in result.Diagnostics)
         {
-            Assert.Contains(issue.Origin, plan.Slots);
+            if (issue.Code is "SLOT_UNAVAILABLE" or "RIG_SIZE") Assert.Contains(issue.Origin, plan.Slots);
+            else Assert.Null(issue.Origin);
             foreach (var source in issue.Sources) Assert.Same(result.Reads[source.ReadIndex], source);
+            Assert.Equal(issue.Details!.Dependencies,
+                issue.Sources.Select(r => $"{r.Key.Item}/{r.Key.Attribute}"));
             ExplanationAssertions.ReadOnly(issue.Sources);
         }
         foreach (var row in result.Resources)
