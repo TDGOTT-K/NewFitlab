@@ -13,7 +13,8 @@ internal static class NumericFixture
         var attributes = ApplicationFixture.Rows(files, "dogmaAttributes");
         foreach (var (id, unit, value) in new (int, int?, double)[]
             { (14, null, 8), (48, 106, 1000), (11, 107, 1000), (1132, 120, 400),
-                (49, 106, 0), (15, 107, 0), (50, 106, 0), (30, 107, 0) })
+                (49, 106, 0), (15, 107, 0), (50, 106, 0), (30, 107, 0),
+                (101, null, 0), (102, null, 0), (1544, null, 0), (978, null, 0), (763, null, 0) })
         {
             var row = attributes.SingleOrDefault(r => r["_key"]!.GetValue<int>() == id);
             if (row is null) { row = InstanceFixture.Attribute(id); attributes.Add(row); }

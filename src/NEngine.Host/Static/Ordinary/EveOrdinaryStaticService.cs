@@ -37,7 +37,7 @@ public static class EveOrdinaryStaticService
         if (!instances.Succeeded) return (instances, null, null, null);
         var application = EveOrdinaryEffectApplication.CompileWithInstallation(instances.Plan!, service.Data);
         if (!application.Succeeded) return (instances, application, null, null);
-        var planning = EveOrdinaryQualificationPlanning.Create(application);
+        var planning = EveOrdinaryQualificationPlanning.CreateWithGroups(application);
         if (!planning.Succeeded) return (instances, application, planning, null);
         var graph = EveNativeGraphAdmission.CompileExpandedQualified(instances.Plan!, service.Data,
             application.Plan!.Expansions, orderedQueries, planning.Plan!.RootPlan);

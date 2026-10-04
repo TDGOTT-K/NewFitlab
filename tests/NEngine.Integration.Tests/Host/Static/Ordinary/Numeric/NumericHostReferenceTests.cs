@@ -61,6 +61,11 @@ public sealed class NumericHostReferenceTests
             ordered.Add("ship/" + plan.RigSize!.Record.Id);
             ordered.Add(slot.Origin.Module.Id + "/" + plan.RigSize.Record.Id);
         }
+        var groups = Assert.IsType<EveOrdinaryGroupQualificationPlan>(plan.GroupPlan);
+        ordered.AddRange(groups.Hardpoints.Select(h => "ship/" + h.AttributeId));
+        foreach (var group in groups.Groups)
+            foreach (var range in group.Ranges)
+                ordered.AddRange(range.Members.Select(m => m.Module.Id + "/" + range.AttributeId));
         ordered.AddRange(["ship/49", "ship/48", "ship/15", "ship/11"]);
         ordered.AddRange(expected["RigReadOrder"]!.AsArray().Select(r => r!.GetValue<string>()));
         ordered.Add("ship/1132");
@@ -72,7 +77,9 @@ public sealed class NumericHostReferenceTests
         OrdinaryAssertions.Identity(query.InstancePlan == explained?.InstanceAdmission.Plan
             ? explained!.InstanceAdmission : evaluated!.InstanceAdmission, application, query);
         Assert.Same(plan, result.Plan); Assert.Same(plan.RootPlan, query.QualificationRootPlan);
-        Assert.Equal(EveOrdinaryQualificationScope.SlotCapacityRigSizeCpuPowergridCalibration, result.Scope);
+        Assert.Equal(EveOrdinaryQualificationScope.SlotCapacityRigSizeHardpointsGroupsCpuPowergridCalibration,
+            result.Scope);
+        Assert.Same(groups, result.Plan.GroupPlan);
         OrdinaryAssertions.Pending(fixture.Plan);
         if (expected["AnalyzeFailure"] is { } failure)
         {
@@ -86,12 +93,14 @@ public sealed class NumericHostReferenceTests
             Assert.True(result.IsComplete); Assert.Null(result.Failure);
             var analysis = expected["Analysis"]!;
             var errors = analysis["Errors"]!.AsArray().Where(e =>
-                e!["Code"]!.GetValue<string>() is "SLOT_UNAVAILABLE" or "RIG_SIZE");
+                e!["Code"]!.GetValue<string>() is "SLOT_UNAVAILABLE" or "RIG_SIZE" or "HARDPOINT_LIMIT"
+                    or "QUANTITY_LIMIT" or "ONLINE_GROUP_LIMIT" or "ACTIVE_GROUP_LIMIT");
             Equal(new JsonArray(errors.Select(e => e!.DeepClone()).ToArray()),
                 Serialize(result.Diagnostics.Select(d => new { d.Code, d.Message, d.InstanceId, d.Details })));
-            // hardpoint/group and the other resource rows are outside this expressly limited projection.
+            // Keep the complete frozen reference, including the unported drone resource rows.
             var resources = analysis["Resources"]!.AsArray().Where(r =>
-                r!["Id"]!.GetValue<string>() is "cpu" or "powergrid" or "calibration");
+                r!["Id"]!.GetValue<string>() is "cpu" or "powergrid" or "calibration"
+                    or "launcherHardpoints" or "turretHardpoints");
             Equal(new JsonArray(resources.Select(r => r!.DeepClone()).ToArray()),
                 Serialize(result.Resources.Select(r =>
                     new { r.Id, r.Unit, r.Used, r.Capacity, r.Remaining, r.WithinCapacity })));
