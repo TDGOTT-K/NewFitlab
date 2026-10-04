@@ -1,6 +1,7 @@
 # 当前施工波次
 
-状态：execution_enabled=true；T127/T128/T130/T132/T131/T129/T133已接受，T134施工中，T135待派发。
+状态：execution_enabled=true；T127/T128/T130/T132/T131/T129/T133/T134已接受，T135已集成待主线验收。
+T136同图顺序资格读取、T137校准参考按下述边界并行，业务资格接入消费其真实产物。
 产品目标是第一条真实普通配装自动计算闭环，不再优先增加新的JSON/CLI包装层。
 
 ## 已有基础与可复用成果
@@ -23,6 +24,8 @@ CompileExpanded消费同一实例计划的可信展开，避免效果再算一�
 | T133 | 独立槽marker/占位/rig离线诊断与槽描述 | 稳定实例API与已实测参考 | InstallationValidation/、独立测试/规格 |
 | T134 | 资格与用户根独立缓存、一次程序构造 | 稳定Dogma编译器及真实129链探针 | 精确Dogma编译/模型、Segmented/及独立测试 |
 | T135 | 安装前置诊断绑定普通应用与Host返回 | T129闭环、T133完整检查对象 | 两精确应用文件、Ordinary Prepare及独立测试 |
+| T136 | 同图资格读根计划、顺序session及用户发布桥梁 | T134已验分段编译及稳定Graph | Graph精确文件、新Qualification目录及独立测试 |
+| T137 | 校准Sum/超限/单位/负值的公开冻结参考 | 稳定数据实例及已实测rig来源 | 独立QualificationReference测试/规格 |
 
 T127/T128同时推进，互不等待对方提交；T128用已读dispatch/单效果差分证明自身边界，
 完整自动闭环验收由T129承担。公开图已证Rifter有effect16后置资源边、Caracal有命令式技能660等缺口。
@@ -63,3 +66,11 @@ T134独立于T129/T133规则，先实现segmented-prefix-contract的公共编译
 与用户根，不能用资格缓存改变用户支持深度。当前仍不授予完整安装/资源或同根完整惰性等价。
 T135在T129主线accept后消费T133诊断，先完成非数值安装拒绝进入主路径，与T134无API/路径依赖。
 数值根规划及槽容量/rigSize/CPU/PG后继消费真实分段API，不把T135成功当完整安装/资源资格。
+
+T136不启用Host业务规则：root plan绑定同一实例对象，Begin仅创建state/Replay，逐根ReadNext，
+最后CompleteUser决定是否发布原用户读取。资格根不占256用户预算、不暖用户闭包，实际读取与
+unsupported分开，业务消费者能立即检查单位并早停；根读取完成不等于Installation/Resources通过。
+合同见qualified-root-consumption。T137并行准备校准多rigSum、边界与故障真实参考，不写生产。
+后继规则/普通Host消费实际T136接口与T135原InstallationValidation，同图一次规划/计算，
+槽/尺寸诊断完整收集、每根即时核单位、全部资源读取后才负值检查与超限warning。
+Analyze资源warning与Compile资源拒绝不能混用；hardpoint/group等尚未迁移时不宣称完整资格。

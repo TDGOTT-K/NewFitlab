@@ -1016,6 +1016,77 @@
       "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.request.json"
     ]
   }
+  ,{
+    "id": "T136", "title": "同图资格读根与顺序消费桥梁", "depends": ["T134"],
+    "read": [
+      "AGENTS.md", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "docs/plan/next-wave.md",
+      "docs/requests/T900/qualified-root-consumption.md",
+      "docs/requests/T900/qualified-root-cache-boundary.md",
+      "docs/requests/T900/segmented-prefix-contract.md",
+      "docs/specs/native-explicit-graph.md", "docs/specs/native-static-explanation.md",
+      "docs/specs/attribute-segmented-prefix.md",
+      "src/NEngine.Admission/NativeFitting/Instances/EveFitInstancePlan.cs",
+      "src/NEngine.Admission/NativeFitting/Graph/",
+      "src/NEngine.Dogma/DogmaModel.cs", "src/NEngine.Dogma/Segmented/",
+      "tests/NEngine.Integration.Tests/NativeFitting/Graph/NativeGraphFixture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Graph/NativeGraphOracle.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Graph/EveNativeQueryTests.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Graph/ExpandedGraphTests.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Graph/Explanation/ExplanationAssertions.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Effects/Declarative/EffectFixture.cs",
+      "tests/NEngine.Integration.Tests/Dogma/Segmented/SegmentedPrefixTests.cs"
+    ],
+    "oracle_read": [],
+    "write": [
+      "src/NEngine.Admission/NativeFitting/Graph/EveNativeGraphAdmission.cs",
+      "src/NEngine.Admission/NativeFitting/Graph/EveNativeQuery.cs",
+      "src/NEngine.Admission/NativeFitting/Graph/EveNativeGraphModels.cs",
+      "src/NEngine.Admission/NativeFitting/Graph/Explanation/EveNativeQuery.Explain.cs",
+      "src/NEngine.Admission/NativeFitting/Graph/Explanation/EveNativeQueryExplanation.cs",
+      "src/NEngine.Admission/NativeFitting/Graph/Qualification/",
+      "tests/NEngine.Integration.Tests/NativeFitting/Graph/Qualification/",
+      "docs/specs/native-qualified-root-consumption.md", "docs/requests/T136/"
+    ],
+    "outputs": [
+      "src/NEngine.Admission/NativeFitting/Graph/Qualification/EveNativeQualificationRootPlan.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Graph/Qualification/QualificationConsumptionTests.cs",
+      "docs/specs/native-qualified-root-consumption.md"
+    ],
+    "kind": "execution", "card": "docs/tasks/T136.md", "read_budget_bytes": 190000,
+    "session_timeout_seconds": 14400, "suites": ["build", "dotnet", "handoff"],
+    "machine_read": ["tests/fixtures/eve-static-data/"]
+  }
+  ,{
+    "id": "T137", "title": "校准资源冻结参考与顺序控制", "depends": [],
+    "read": [
+      "AGENTS.md", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "docs/plan/next-wave.md",
+      "docs/requests/T900/qualification-resource-fault-order.md",
+      "docs/requests/T900/qualified-root-cache-boundary.md",
+      "docs/specs/native-reference-contract.md", "docs/specs/native-installation-markers.md",
+      "src/NEngine.Admission/NativeFitting/Instances/EveFitInstancePlan.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Input/InstanceFixture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Effects/Declarative/EffectFixture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/InstallationValidation/InstallationFixture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Reference/FrozenFitReference.cs",
+      "docs/requests/T127/ReferenceSeal.ps1"
+    ],
+    "oracle_read": [],
+    "write": [
+      "tests/NEngine.Integration.Tests/NativeFitting/QualificationReference/",
+      "docs/specs/native-calibration-reference.md", "docs/requests/T137/"
+    ],
+    "outputs": [
+      "tests/NEngine.Integration.Tests/NativeFitting/QualificationReference/CalibrationReferenceTests.cs",
+      "docs/specs/native-calibration-reference.md"
+    ],
+    "kind": "execution", "card": "docs/tasks/T137.md", "read_budget_bytes": 150000,
+    "session_timeout_seconds": 14400, "suites": ["build", "dotnet", "handoff"],
+    "machine_read": [
+      "tests/fixtures/eve-static-data/",
+      "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json",
+      "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.request.json"
+    ]
+  }
 ],
 "suites": {
   "build": {
