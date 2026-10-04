@@ -5,7 +5,7 @@ using NEngine.Kernel.Attributes;
 namespace NEngine.Dogma;
 
 /// <summary>Static DAG bridge. No guards or external modifiers are inferred from input naming conventions.</summary>
-public static class DogmaProgramCompiler
+public static partial class DogmaProgramCompiler
 {
     public static GraphCompileResult Compile(AttributeGraph graph, IReadOnlyList<AttributeKey> roots)
     {
@@ -40,9 +40,13 @@ public static class DogmaProgramCompiler
 
     private static GraphCompileResult Build(GraphValidation validated, RootClosure closure,
         IReadOnlyList<AttributeKey> roots)
+        => Build(validated, closure.Keys, roots);
+
+    private static GraphCompileResult Build(GraphValidation validated, HashSet<AttributeKey> included,
+        IReadOnlyList<AttributeKey> roots)
     {
-        var keys = new AttributeKey[closure.Keys.Count];
-        closure.Keys.CopyTo(keys);
+        var keys = new AttributeKey[included.Count];
+        included.CopyTo(keys);
         Array.Sort(keys, (a, b) => a.Item != b.Item ? string.CompareOrdinal(a.Item, b.Item)
             : a.Attribute.CompareTo(b.Attribute));
         var slots = new Dictionary<AttributeKey, int>();
