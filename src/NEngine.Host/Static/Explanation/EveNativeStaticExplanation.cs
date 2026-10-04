@@ -7,13 +7,23 @@ public sealed class EveNativeStaticExplanationResult
 {
     internal EveNativeStaticExplanationResult(EveFitInstanceResult instanceAdmission,
         EveNativeGraphAdmissionResult? graphAdmission, EveNativeQueryExplanation? explanation)
-    { InstanceAdmission = instanceAdmission; GraphAdmission = graphAdmission; Explanation = explanation; }
+        : this(instanceAdmission, graphAdmission, explanation, null) { }
+
+    internal EveNativeStaticExplanationResult(EveFitInstanceResult instanceAdmission,
+        EveNativeGraphAdmissionResult? graphAdmission, EveNativeQueryExplanation? explanation,
+        EveOrdinaryEffectResult? application)
+    {
+        InstanceAdmission = instanceAdmission; GraphAdmission = graphAdmission; Explanation = explanation;
+        Application = application;
+    }
 
     public EveNativeStaticState State => !InstanceAdmission.Succeeded ? EveNativeStaticState.InstanceRejected
+        : Application is { Succeeded: false } ? EveNativeStaticState.ApplicationRejected
         : GraphAdmission!.Succeeded ? EveNativeStaticState.Evaluated : EveNativeStaticState.GraphRejected;
     public EveFitInstanceResult InstanceAdmission { get; }
     public EveNativeGraphAdmissionResult? GraphAdmission { get; }
     public EveNativeQueryExplanation? Explanation { get; }
+    public EveOrdinaryEffectResult? Application { get; }
 }
 
 public static class EveNativeStaticExplanation

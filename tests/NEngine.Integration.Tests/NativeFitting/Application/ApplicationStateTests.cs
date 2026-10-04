@@ -2,6 +2,7 @@ using System.Text.Json.Nodes;
 using NEngine.Admission.NativeFitting;
 using NEngine.Integration.Tests.NativeFitting.Effects.Declarative;
 using NEngine.Integration.Tests.NativeFitting.Input;
+using NEngine.Integration.Tests.NativeFitting.StateValidation;
 using Xunit;
 
 namespace NEngine.Integration.Tests.NativeFitting.Application;
@@ -25,18 +26,28 @@ public sealed class ApplicationStateTests
         using var fixture = new EffectFixture(ApplicationFixture.Files(category: category, isDefault: isDefault),
             ApplicationFixture.Request(online, active, hot));
         var result = EveOrdinaryEffectApplication.Compile(fixture.Plan, fixture.Data);
-        Assert.True(result.Succeeded);
+        var expected = NEngine.Core.Data.EveModuleConfigurations.Describe(fixture.Store, 20, 20);
+        StateAssertions.Discovery(expected, active, hot, result.StateDiagnostics);
+        StateAssertions.Origins(fixture.Plan, result.StateDiagnostics);
+        Assert.Equal(result.StateDiagnostics.Count == 0, result.Succeeded);
+        if (!result.Succeeded)
+        {
+            Assert.Null(result.Plan); Assert.Equal(EveOrdinaryEffectFailure.State, result.Error!.Category);
+            Assert.Equal(result.StateDiagnostics[0].Code, result.Error.Code); Assert.Null(result.Error.CoverageIndex);
+        }
         var row = Assert.Single(ApplicationFixture.OrdinaryCoverage(result));
         Assert.Equal(applied ? EveOrdinaryEffectState.AppliedStatic : EveOrdinaryEffectState.InactiveState, row.State);
         Assert.Equal(online, row.Online); Assert.Equal(hot, row.Overheated);
         Assert.Equal(active, row.DeclaredState!.Active); Assert.Equal(isDefault, row.IsDefault);
         if (applied)
         {
-            var expansion = Assert.Single(ApplicationFixture.Declarations(result.Plan!));
+            var expansion = result.Plan is { } plan ? Assert.Single(ApplicationFixture.Declarations(plan))
+                : EveDeclarativeEffectExpansion.Compile(fixture.Plan, fixture.Data, row.SourceId, row.EffectId)
+                    .Expansion!;
             Assert.All(expansion.Edges, e => Assert.Equal(category != 5, e.PenaltyEligible));
             MechanismApplicationTests.Compare(fixture, expansion);
         }
-        else Assert.Empty(ApplicationFixture.Declarations(result.Plan!));
+        else if (result.Plan is { } plan) Assert.Empty(ApplicationFixture.Declarations(plan));
     }
 
     [Theory]

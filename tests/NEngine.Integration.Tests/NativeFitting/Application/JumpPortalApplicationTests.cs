@@ -4,6 +4,7 @@ using NEngine.Admission.NativeFitting;
 using NEngine.Core.Dogma;
 using NEngine.Integration.Tests.NativeFitting.Effects.Declarative;
 using NEngine.Integration.Tests.NativeFitting.Input;
+using NEngine.Integration.Tests.NativeFitting.StateValidation;
 using Xunit;
 
 namespace NEngine.Integration.Tests.NativeFitting.Application;
@@ -69,11 +70,24 @@ public sealed class JumpPortalApplicationTests
         var expected = (int?)method.Invoke(null, [fixture.Store, 20, group]);
         Assert.Equal(mutation == "valid" && group != 20 ? id : (int?)null, expected);
         var result = EveOrdinaryEffectApplication.Compile(fixture.Plan, fixture.Data);
-        Assert.True(result.Succeeded); Assert.Null(result.Error);
+        StateAssertions.Discovery(NEngine.Core.Data.EveModuleConfigurations.Describe(fixture.Store, 20, group),
+            true, false, result.StateDiagnostics);
+        StateAssertions.Origins(fixture.Plan, result.StateDiagnostics);
+        Assert.Equal(expected.HasValue, result.Succeeded);
         Assert.Equal(expected.HasValue ? EveOrdinaryEffectState.AppliedStatic : EveOrdinaryEffectState.InactiveState,
             result.Coverage[0].State);
         if (expected.HasValue)
+        {
+            Assert.Null(result.Error); Assert.Empty(result.StateDiagnostics);
             MechanismApplicationTests.Compare(fixture, Assert.Single(ApplicationFixture.Declarations(result.Plan!)));
-        else Assert.Empty(ApplicationFixture.Declarations(result.Plan!));
+        }
+        else
+        {
+            Assert.Null(result.Plan); Assert.Equal(EveOrdinaryEffectFailure.State, result.Error!.Category);
+            Assert.Equal("MODULE_ACTIVE_STATE_UNRESOLVED", Assert.Single(result.StateDiagnostics).Code);
+            Assert.Equal(result.StateDiagnostics[0].Code, result.Error.Code); Assert.Null(result.Error.CoverageIndex);
+            Assert.All(result.Coverage.Where(c => c.EffectCategoryId == 1),
+                c => Assert.Equal(EveOrdinaryEffectState.InactiveState, c.State));
+        }
     }
 }

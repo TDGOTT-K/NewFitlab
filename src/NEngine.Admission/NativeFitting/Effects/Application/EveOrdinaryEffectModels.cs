@@ -7,7 +7,7 @@ public enum EveOrdinaryEffectState
     ExternalSkillState, InstallationMarker, InactiveState, OutsideStaticProjection,
     AppliedStatic, ResolvedNoTargets, Unsupported,
 }
-public enum EveOrdinaryEffectFailure { DataBinding, Capability, Declaration }
+public enum EveOrdinaryEffectFailure { DataBinding, Capability, Declaration, State }
 
 public sealed record EveOrdinaryEffectError(EveOrdinaryEffectFailure Category, string Code,
     string Path, int? CoverageIndex = null, EveDeclarativeEffectError? Declaration = null);
@@ -22,12 +22,21 @@ public sealed class EveOrdinaryEffectResult
 {
     internal EveOrdinaryEffectResult(EveOrdinaryEffectPlan? plan, EveOrdinaryEffectError? error,
         List<EveOrdinaryEffectCoverage> coverage, List<EveDeclarativeSemanticBinding> bindings)
-    { Plan = plan; Error = error; Coverage = coverage.AsReadOnly(); SemanticBindings = bindings.AsReadOnly(); }
+        : this(plan, error, coverage, bindings, null) { }
+
+    internal EveOrdinaryEffectResult(EveOrdinaryEffectPlan? plan, EveOrdinaryEffectError? error,
+        List<EveOrdinaryEffectCoverage> coverage, List<EveDeclarativeSemanticBinding> bindings,
+        IReadOnlyList<EveOrdinaryStateDiagnostic>? stateDiagnostics)
+    {
+        Plan = plan; Error = error; Coverage = coverage.AsReadOnly(); SemanticBindings = bindings.AsReadOnly();
+        StateDiagnostics = stateDiagnostics ?? Array.Empty<EveOrdinaryStateDiagnostic>();
+    }
     public EveOrdinaryEffectPlan? Plan { get; }
     public EveOrdinaryEffectError? Error { get; }
     public bool Succeeded => Plan is not null;
     public IReadOnlyList<EveOrdinaryEffectCoverage> Coverage { get; }
     public IReadOnlyList<EveDeclarativeSemanticBinding> SemanticBindings { get; }
+    public IReadOnlyList<EveOrdinaryStateDiagnostic> StateDiagnostics { get; }
 }
 
 public sealed class EveOrdinaryEffectPlan
