@@ -128,11 +128,15 @@ def prepare_environment(source, root, profile, *, project=None, output=None):
                 if check["files"] != receipt["references"]["files"]:
                     raise ValueError("Reference inputs changed during restore")
             receipt["passed"] = True
-    except (OSError, ValueError, subprocess.SubprocessError) as error:
-        receipt["error"] = str(error)
-        raise ValueError("Environment preflight failed; receipt: " + str(run / "result.json")) from error
-    finally:
         receipt["finished"] = time.time()
+        write_json(root / ".tools/environment/current.json", receipt)
+    except BaseException as error:
+        receipt["passed"] = False
+        receipt["error"] = str(error)
+        receipt["error_type"] = type(error).__name__
+        receipt["cancelled"] = isinstance(error, KeyboardInterrupt)
+        raise
+    finally:
+        receipt.setdefault("finished", time.time())
         write_json(run / "result.json", receipt)
-    write_json(root / ".tools/environment/current.json", receipt)
     return receipt

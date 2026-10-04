@@ -41,6 +41,19 @@ def alive(pid):
         return True
 
 
+def tree_alive(value):
+    if value.get("tree_cleanup_error_type"):
+        return True  # Cleanup was not proved; retain the failure for explicit inspection/recovery.
+    if value.get("job_name") and os.name == "nt":
+        from .windows_job import job_active
+        try:
+            return job_active(value["job_name"])
+        except OSError as error:
+            value.update(tree_query_error=str(error), tree_query_error_type=type(error).__name__)
+            return True  # Unable to query is blocked evidence, not proof of cleanup.
+    return alive(value.get("child_pid"))
+
+
 @contextmanager
 def file_lock(path, deadline):
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -98,15 +111,17 @@ class ValidationSlot:
                 self.stack.enter_context(file_lock(self.directory / (key + ".lock"), deadline))
             # A force-killed supervisor may leave its child alive despite releasing the OS lock.
             for other in validation_activity(self.root):
-                if other["receipt"] == str(self.path) or other["state"] != "orphan_running":
+                if (other["receipt"] == str(self.path) or other["state"] not in ("running", "orphan_running")
+                        or not tree_alive(other)):
                     continue
                 if other["checkout"] == str(self.root) or (other["lane"] == self.data["lane"] == "heavy"):
                     raise ValueError("Prior validation child still runs; inspect " + other["receipt"])
             self.data.update(state="running", waiting_for=None, acquired=time.time())
             self.save()
             return self
-        except BaseException:
-            self.data.update(state="not_started", finished=time.time())
+        except BaseException as error:
+            self.data.update(state="not_started", finished=time.time(),
+                             error=str(error), error_type=type(error).__name__)
             self.save()
             self.stack.close()
             raise
@@ -115,9 +130,13 @@ class ValidationSlot:
         self.data["child_pid"] = pid
         self.save()
 
+    def tree(self, name):
+        self.data["job_name"] = name
+        self.save()
+
     def __exit__(self, kind, value, traceback):
         # If termination itself failed, retain running-child information for the next caller.
-        self.data.update(state="finished" if not alive(self.data["child_pid"]) else "orphan_running",
+        self.data.update(state="finished" if not tree_alive(self.data) else "orphan_running",
                          finished=time.time(), error=None if kind is None else str(value))
         self.save()
         self.stack.close()
@@ -130,6 +149,6 @@ def validation_activity(root):
         if value["state"] not in ("waiting", "running", "orphan_running"):
             continue
         if not alive(value["pid"]):
-            value["state"] = "orphan_running" if alive(value.get("child_pid")) else "interrupted"
+            value["state"] = "orphan_running" if tree_alive(value) else "interrupted"
         rows.append({**value, "receipt": str(path)})
     return sorted(rows, key=lambda x: x["requested"])

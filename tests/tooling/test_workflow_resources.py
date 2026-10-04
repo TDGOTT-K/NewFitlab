@@ -3,11 +3,13 @@ import subprocess
 import sys
 import time
 from pathlib import Path
+from unittest.mock import patch
 
 from support import BoardCase, REPO
 from workboard.model import write_json
 from workboard.probes import run_probe
-from workboard.resources import ValidationSlot, validation_activity
+from workboard.processes import execute
+from workboard.resources import ValidationSlot, tree_alive, validation_activity
 
 
 class WorkflowResourceTests(BoardCase):
@@ -74,8 +76,56 @@ class WorkflowResourceTests(BoardCase):
         slot = ValidationSlot(self.root, "orphan", "heavy", 0)
         slot.data.update(pid=2147483647, child_pid=os.getpid(), state="running")
         slot.save()
+        successor = ValidationSlot(self.root, "next", "heavy", 0)
         with self.assertRaisesRegex(ValueError, "still runs"):
-            with ValidationSlot(self.root, "next", "heavy", 0):
+            with successor:
                 self.fail("Live child was ignored")
+        self.assertEqual("not_started", successor.data["state"])
+        self.assertEqual("ValueError", successor.data["error_type"])
+        self.assertIn(str(slot.path), successor.data["error"])
         slot.data.update(state="finished")
         write_json(slot.path, slot.data)
+
+    def test_reused_supervisor_pid_is_not_proof_that_prior_child_owns_the_lock(self):
+        slot = ValidationSlot(self.root, "reused-supervisor", "heavy", 0)
+        slot.data.update(pid=os.getpid(), child_pid=os.getpid(), state="running")
+        slot.save()
+        with self.assertRaisesRegex(ValueError, "still runs"):
+            with ValidationSlot(self.root, "next", "heavy", 0):
+                self.fail("A reused/live supervisor PID hid the old child")
+        slot.data.update(state="finished")
+        slot.save()
+
+    def test_job_query_denial_and_cleanup_failure_remain_visible_and_blocked(self):
+        if os.name == "nt":
+            value = {"job_name": "denied-job", "child_pid": None}
+            with patch("workboard.windows_job.job_active", side_effect=PermissionError("access denied")):
+                self.assertTrue(tree_alive(value))
+            self.assertEqual("PermissionError", value["tree_query_error_type"])
+            self.assertEqual("access denied", value["tree_query_error"])
+        slot = ValidationSlot(self.root, "failed-cleanup", "heavy", 0)
+        slot.data.update(pid=2147483647, state="running", tree_cleanup_error="cleanup denied",
+                         tree_cleanup_error_type="PermissionError")
+        slot.save()
+        with self.assertRaisesRegex(ValueError, "still runs"):
+            with ValidationSlot(self.root, "next", "heavy", 0):
+                self.fail("Cleanup failure was treated as success")
+        rows = validation_activity(self.root)
+        self.assertEqual("cleanup denied", rows[0]["tree_cleanup_error"])
+        self.assertEqual("orphan_running", rows[0]["state"])
+
+    def test_real_tree_cleanup_error_preserves_original_failure_and_blocks_successor(self):
+        self.assertEqual("nt", os.name, "Native cleanup fault regression requires Windows")
+        slot = ValidationSlot(self.root, "cleanup-denied", "heavy", 0)
+        with self.assertRaisesRegex(RuntimeError, "receipt failed") as failure:
+            with slot, patch.object(slot, "child", side_effect=RuntimeError("receipt failed")), \
+                    patch("workboard.windows_job.WindowsJob.terminate", side_effect=PermissionError("denied")):
+                execute([sys.executable, "-c", "import time;time.sleep(20)"],
+                        self.root, self.root / "cleanup.log", 3, slot=slot)
+        self.assertIn("PermissionError: denied", failure.exception.__notes__[0])
+        self.assertEqual("orphan_running", slot.data["state"])
+        self.assertEqual("receipt failed", slot.data["error"])
+        self.assertEqual("PermissionError", slot.data["tree_cleanup_error_type"])
+        with self.assertRaisesRegex(ValueError, "still runs"):
+            with ValidationSlot(self.root, "successor", "heavy", 0):
+                self.fail("Unproved cleanup released the resource")
