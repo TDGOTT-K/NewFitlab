@@ -8,7 +8,8 @@
 直到用户明确暂停或停止。当前代码/契约和新工作流优先，不恢复旧接口或旧T126目标。
 
 T150/T151/T152均已逐包审查、精确集成并正式接受，原18/15/22路径、blob、mode及删除在main保持。
-当前main构建零警告/错误，2137/2137实际Passed，零失败/跳过；三TRX为10/2002/125。
+当前main构建零警告/错误，T153/T154串行精确集成后的2204/2204实际Passed，零失败/跳过；
+三TRX为10/2069/125，工具159/159通过。正式接受及current以board为准。
 数字前后1081原参考资产Check保持，未重建/重封存。正式accept与三套current以board为准。
 historical只阻断重派，不替代正式接受或产品证据；旧接受卡不因公共文件演进重新派工。
 
@@ -18,7 +19,7 @@ historical只阻断重派，不替代正式接受或产品证据；旧接受卡�
 
 T150沿原Plan全部Attributes含types映射实现RawSourceHullAllowlist冷检查；全部规则合法后OR，
 保原序诊断/来源故障/直接对象引用。30新增、原Hull28与三映射完整捕获已验；
-仍未接Host/应用/图/session。评审见ordinary-hull-validation-review。
+由T153在原应用一次消费，未新增Host阶段/图/session。评审见ordinary-hull-validation-review。
 
 T151在原CompileWithInstallation直接投影Plan.Diagnostics，不重算技能或新增服务；
 DataBinding→状态→技能→安装→效果/资源/角色有界优先级和全部原诊断保持，失败无Plan，
@@ -42,9 +43,13 @@ T201–T205/T110、大规模迁移与正式注册未放开，不把本波局部�
 
 ## 当前有界后继
 
-T153消费T150/T151/T152当前接受后的真实API和完整参考，在原CompileWithInstallation绑定
-Hull结果；普通拒绝保各层诊断，来源故障单独早停，Host/charge/准入前置不改。
-T154独立修现有工作流预检取消/异常回执及整个验证子树生命周期；与T153无产物或写路径依赖。
+T153已精确集成原CompileWithInstallation的Hull结果绑定；普通拒绝保各层诊断，
+来源故障单独早停，Host/charge/准入前置不改，67新增及原完整回归在main2204/2204通过。
+T154已精确集成预检取消/异常回执和整个Windows验证子树生命周期；159/159完整工具回归通过。
+二者无产物或写路径依赖，主控逐包评审后串行集成、同一主线组合验证，正式accept以board为准。
+评审见ordinary-hull-application-review及workflow-interruption-review；原失败/600身份保持。
+原生SDK节点复用的真实预检失败已保，主控shell禁复用后locked restore真实3.406秒通过，
+默认环境的最窄后继见native-sdk-tree-lifetime，不用根退出冒充整树退出。
 两卡读/写域、旧控制精确演进与验收见各T900合同；普通环境/定向检查按WORKFLOW不等人工窗口。
 T155独立建立常规武器配对后周期/伤害来源参考，八项公开预探针已真实可达。
 预探针只证明通路，默认十进制及不完整来源不能直接冻结；正式Capture补全原64位、Plan/store

@@ -1674,7 +1674,7 @@
       "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json"]
   }
   ,{
-    "id": "T153", "title": "普通应用绑定原舰体冷检查",
+    "id": "T153", "lifecycle": "historical", "title": "普通应用绑定原舰体冷检查",
     "depends": ["T150", "T151", "T152"],
     "read": [
       "AGENTS.md", "docs/WORKFLOW.md", "docs/ACCEPTANCE.md", "docs/plan/next-wave.md",
@@ -1718,7 +1718,7 @@
       "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json"]
   }
   ,{
-    "id": "T154", "title": "验证子进程树与预检取消恢复", "depends": [],
+    "id": "T154", "lifecycle": "historical", "title": "验证子进程树与预检取消恢复", "depends": [],
     "read": [
       "AGENTS.md", "docs/WORKFLOW.md", "docs/ACCEPTANCE.md", "docs/plan/next-wave.md",
       "docs/requests/T900/workflow-throughput.md", "docs/requests/T900/workflow-interruption-recovery.md",

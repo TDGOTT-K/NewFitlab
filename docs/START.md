@@ -3,13 +3,14 @@
 施工提速接法见docs/WORKFLOW.md；普通验证不再向主控申请数字窗口。
 
 主工作区 `D:/AI/Workspaces/NewFitlab`，代码主线 main。用户已明确恢复自动施工。
-T150/T151/T152已精确集成并正式接受，main构建与2137/2137测试通过；三套current由board核对。
+T150/T151/T152已精确集成并正式接受；T153舰体绑定与T154整树控制也已精确集成。
+当前main零警告构建、2204/2204数值测试及159/159工具回归通过；正式接受/current由board核对。
 持续goal与newfitlab自动唤醒按真实协调断点推进，直到用户明确暂停或停止。
 已完成代码与当前范围见 LEDGER.json；运行状态由 `python scripts/board.py coordinator` 核对。
 主控先读 docs/COORDINATOR.md、docs/plan/next-wave.md 和 T900，再定向读当前任务卡。
 
 当前产品主线是“普通配装输入 → 数据与实例 → 自动效果应用 → 同一图入口 → 数值及解释”。
-已有普通自动计算/直接解释、有限资格与原技能诊断消费；舰体冷检查尚未接Host/应用/图。
+已有普通自动计算/直接解释、有限资格、原技能诊断与舰体冷检查沿原应用消费。
 舰体与普通拒绝九组合只提供完整冻结参考，不承诺固定全局首错。自动效果 T126 是失败候选，
 未合入、未接受。不要沿其样本签名表和不成立的完整图比较合同继续开发。
 当前能力、保留缺口与恢复动作见 next-wave；技术依据见 architecture-realignment 请求。
@@ -30,6 +31,7 @@ T150/T151/T152已精确集成并正式接受，main构建与2137/2137测试通�
 `python scripts/board.py verify build|dotnet|tooling|oracle|handoff` 各接受一个套件名。
 选择规则见 ACCEPTANCE；代码变化要求 build/dotnet，治理文档变化要求 handoff，工具变化加 tooling。
 SDK 固定10.0.401，ne.ps1可使用 NENGINE_DOTNET_ROOT 或旧仓库已验证SDK；原oracle只读。
+当前主控SDK验证与派工shell禁MSBuild节点复用，真实默认环境后继见native-sdk-tree-lifetime。
 完整产品、战斗纵切门控、100舰性能、跨平台、外部保存与控制政策仍按各自证据验收。
 
 保留所有原工作树与失败证据，不重启旧T126；实际派工/证据/运行状态从工具核对。
