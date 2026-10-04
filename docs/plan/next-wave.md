@@ -7,7 +7,7 @@ T138有限槽容量/资源消费者与T142弹药配对参考已分别审查并�
 当前main build和1602/1602通过，正式接受以board current为准；弹药仍只参考，不是生产规则。
 T140已按T138真实最终API准备Host绑定；T141按真实预检准备同session硬点/group扩大模式。
 两卡机器图/packet和依赖已核，真实独立执行已启动，Host消费旧Create保持与T141路径/API隔离。
-T143按已验T142及独立契约审查实现raw弹药配对，独立于Host/group，后继再接主路径。
+T143已按已验T142及独立契约审查启动raw弹药配对施工，独立于Host/group，后继再接主路径。
 后继小卡消费已验CreateWithGroups再启用Host group规则，不提前宣称完整资格。
 产品目标是第一条真实普通配装自动计算闭环，不再优先增加新的JSON/CLI包装层。
 
