@@ -91,9 +91,9 @@
     "native_imperative_missile_edges": "T131四技能660/661/662/668原序直接owner-required-skill边，292消费最终图值不重复等级缩放；角色212后置正值公式保原charge字段、101触发来源和可信双763阶段，完整Caracal七图/全部根及改变292控制逐位。24文件已审并精确集成，当前主线1296/1296与三套通过且已accept；其他adapter及完整产品未验收",
     "ordinary_installation_reference": "公开冻结参考已实测在线/离线同槽冲突、slot31、纯CPU及PG超限；两真实rig31680/34268合法、离线与尺寸错误可达，资源原位及全部诊断留evidence/ordinary-qualification-preflight和rig-qualification-preflight。只证明参考通路，未实现新安装/容量资格",
     "ordinary_static_workflow": "T129十八文件已审并精确集成：普通输入一次准入/应用/CompileExpanded，求值与直接解释共用既有结果、可信来源与原序状态诊断；worker原身份/真实退出/三套/1081seal已核，主线1352/1352和三套通过且正式accept。旧反射签名51失败保留且精确重载修复，不追认失败；未发布自动JSON/CLI协议或完整资格",
-    "ordinary_installation_markers": "T133五文件已审并精确集成，原launch身份、真实退出/当前三套及1081seal核实；四槽marker、占位/离线rig原序诊断及typed数据缺失、全部合法描述/原对象/只读集合已验并accept。T135已审并集成Host绑定，待当前主线验收；槽容量/rigSize未完成，五Pending保持",
+    "ordinary_installation_markers": "T133五文件已审并精确集成，原launch身份、真实退出/当前三套及1081seal核实；四槽marker、占位/离线rig原序诊断及typed数据缺失、全部合法描述/原对象/只读集合已验并accept。T135已审并集成Host绑定，当前主线1400/1400通过；槽容量/rigSize未完成，五Pending保持",
     "segmented_root_compiler": "T134八文件已亲读、精确集成并主线accept，1380/1380零失败跳过与三套通过；原launch18字段、真实exit、worker1347/1347、T124真实1081seal全部hash/bytes及数字前时间已核。一次全图验证/两独立RootClosure/一次Build，资格槽与用户根分离，空资格原行为/129链/回滚/重叠/故障/Replay已验；消费者由T136接入，完整资格/惰性语义未验收",
-    "ordinary_installation_binding": "T135十一文件已亲读、原18launch身份/真实exit0/主线当前精确授权scope及current三套1372/1372/1081seal独立核实，已精确集成但当前主线验收进行。CompileWithInstallation一次状态/安装检查，保原完整诊断/Slots，状态首拒绝优先、失败无Plan/图/求值；原Compile与4/5/6真实构造保持。原74/76失败留存，精确不同slot合成输入修后76/76；完整数值安装/资源仍未验收",
+    "ordinary_installation_binding": "T135十一文件已亲读、原18launch身份/真实exit0/主线当前精确授权scope及worker current三套1372/1372/1081seal独立核实，已精确集成且当前主线1400/1400零失败跳过；正式接受以board为准。CompileWithInstallation一次状态/安装检查，保原完整诊断/Slots，状态首拒绝优先、失败无Plan/图/求值；原Compile与4/5/6真实构造保持。原74/76失败留存，精确不同slot合成输入修后76/76；完整数值安装/资源仍未验收",
     "qualification_resource_fault_reference": "公开冻结Analyze六ALTERED CONTROL经T113准入，CPU/PG负值及单位故障、CPU负值或超限与后续PG单位故障均实测；原数据/输入/raw Core不变，必要复现/结果见evidence/qualification-rule-preflight。先各根读取并即时单位检查，全部资源读取后才逐行负值检查/超限warning；后续校准参考T137、消费T136及业务接入独立验收",
     "effect_application_survey": "T125已审集成8b28514，双Compile16/68及19/64、28有源窗/47分支，accept以board current为准；T126候选未接受未集成，原失败留树，阻断见T900/t126-frozen-reference-blocker；五Pending不变",
     "attribute_checkpoint": "注册属性表自动结算/销毁/快照/哈希，保存守卫/动态池/句柄代次/待重算",
@@ -143,7 +143,7 @@
       "T130已审并精确集成，当前主线正式验收；历史blob演进由后继产物与验证覆盖",
       "T132独立状态诊断已审并精确集成，主线1248/1248；主应用接入由T129负责",
       "T129普通计算/解释闭环已精确集成、当前主线三套1352/1352正式accept；后继安装绑定按T135",
-      "T133/T134已主线accept；T135安装绑定已审并精确集成待主线验收，T136顺序资格读取与T137校准参考并行后继；数值资格沿同一图一次规划，不解除完整Installation/Resources"
+      "T133/T134已主线accept；T135安装绑定已审并精确集成、主线1400/1400通过，T136顺序资格读取与T137校准参考并行后继；数值资格沿同一图一次规划，不解除完整Installation/Resources"
     ],
     "product_gates": "T201-T205/T110及正式注册不变；完整安装/资源/弹药兼容、技能adapter、跨平台/性能仍未验收"
   }
