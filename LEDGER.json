@@ -64,7 +64,7 @@
     }
   ],
   "evidence_policy": "实际状态由 board status 根据 suite、源码/产物指纹派生；台账单独不能证明通过。",
-  "execution_sessions_started": 42,
+  "execution_sessions_started": 43,
   "product_acceptance": "27 个产品/质量能力单元均未在新引擎验收；准备成果不折算产品百分比。",
   "not_verified": [
     "全部 EVE 静态/战斗机制和脚本/MCP 产品流程",
@@ -141,7 +141,7 @@
       "T130已审并精确集成，当前主线正式验收；历史blob演进由后继产物与验证覆盖",
       "T132独立状态诊断已审并精确集成，主线1248/1248；主应用接入由T129负责",
       "T129普通计算/解释闭环已精确集成、当前主线三套1352/1352正式accept；后继安装绑定按T135",
-      "T133独立安装前置已主线accept；T134独立缓存分段已启动，与T129主线验证并行；数值资格沿同一图一次规划，不解除完整Installation/Resources"
+      "T133独立安装前置已主线accept；T134独立缓存分段与T135安装绑定已真实并行启动；数值资格沿同一图一次规划，不解除完整Installation/Resources"
     ],
     "product_gates": "T201-T205/T110及正式注册不变；完整安装/资源/弹药兼容、技能adapter、跨平台/性能仍未验收"
   }
