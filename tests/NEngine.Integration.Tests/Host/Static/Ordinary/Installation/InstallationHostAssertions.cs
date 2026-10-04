@@ -29,13 +29,36 @@ internal static class InstallationHostAssertions
         // Explanation is invoked first and must produce its own evaluation on success.
         var explained = service.ExplainOrdinaryInitialEvaluation(bytes, [new("ship", 37)]);
         var actual = service.EvaluateOrdinary(bytes, [new("ship", 37)]);
-        Assert.Equal(rejected ? EveNativeStaticState.ApplicationRejected : EveNativeStaticState.Evaluated,
+        var sizeRejected = !rejected && otherErrors.Contains("RIG_SIZE");
+        Assert.Equal(rejected ? EveNativeStaticState.ApplicationRejected
+            : sizeRejected ? EveNativeStaticState.QualificationRejected : EveNativeStaticState.Evaluated,
             explained.State);
         Assert.Equal(explained.State, actual.State);
         if (rejected)
         {
             Assert.Null(explained.GraphAdmission); Assert.Null(explained.Explanation);
             Assert.Null(actual.GraphAdmission); Assert.Null(actual.Evaluation);
+        }
+        else if (sizeRejected)
+        {
+            foreach (var result in new[] { explained.Qualification!, actual.Qualification! })
+            {
+                Assert.True(result.IsComplete); Assert.False(result.PermitsUserReads);
+                var issue = Assert.Single(result.Diagnostics);
+                var frozen = Assert.Single(expected.Errors, e => e.Code == "RIG_SIZE");
+                NativeFitting.OrdinaryQualification.QualificationFixture.Equal(
+                    NativeFitting.OrdinaryQualification.QualificationFixture.Serialize(
+                        new { frozen.Code, frozen.Message, frozen.InstanceId, frozen.Details }),
+                    NativeFitting.OrdinaryQualification.QualificationFixture.Serialize(
+                        new { issue.Code, issue.Message, issue.InstanceId, issue.Details }));
+                Assert.Same(result.Plan.Slots.Single(s => s.Slot == EveInstallationSlot.Rig), issue.Origin);
+                Assert.All(issue.Sources, r => Assert.Same(result.Reads[r.ReadIndex], r));
+            }
+            Assert.Empty(actual.Evaluation!.CompletedRootIndices);
+            Assert.All(actual.Evaluation.Results, r => Assert.Equal(
+                NEngine.Admission.Static.StaticQueryStatus.NotEvaluated, r.Status));
+            Assert.Empty(explained.Explanation!.Reads);
+            ServiceAssertions.Evaluation(actual.Evaluation, explained.Explanation.Evaluation);
         }
         else
         {

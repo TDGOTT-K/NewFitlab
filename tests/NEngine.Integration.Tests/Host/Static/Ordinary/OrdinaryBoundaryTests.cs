@@ -118,7 +118,7 @@ public sealed class OrdinaryBoundaryTests
     [InlineData("budget", EveNativeGraphFailure.Budget, "queries")]
     public void GraphRejectionRetainsSuccessfulApplication(string problem, EveNativeGraphFailure failure, string path)
     {
-        var files = ApplicationFixture.Files(); files.Seal();
+        var files = Numeric.NumericFixture.Complete(ApplicationFixture.Files()); files.Seal();
         var service = new EveNativeStaticService(files.Admit());
         StaticAttributeQuery[]? roots = problem switch
         {
@@ -144,6 +144,7 @@ public sealed class OrdinaryBoundaryTests
     {
         var files = ApplicationFixture.Files(modifiers:
             [EffectFixture.Modifier(function: "LocationModifier", operation: 2, from: 114)]);
+        Numeric.NumericFixture.Complete(files);
         var request = ApplicationFixture.Request();
         request["items"] = new JsonArray(new[] { "a", "a.9000.0.module.b", "b.9000.0.module.c", "c" }
             .Select((id, index) => (JsonNode?)new JsonObject

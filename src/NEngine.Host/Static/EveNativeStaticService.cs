@@ -4,7 +4,10 @@ using NEngine.Admission.Static;
 
 namespace NEngine.Host.Static;
 
-public enum EveNativeStaticState { InstanceRejected, GraphRejected, Evaluated, ApplicationRejected }
+public enum EveNativeStaticState
+{
+    InstanceRejected, GraphRejected, Evaluated, ApplicationRejected, QualificationRejected,
+}
 
 public sealed class EveNativeStaticResult
 {
@@ -15,20 +18,32 @@ public sealed class EveNativeStaticResult
     internal EveNativeStaticResult(EveFitInstanceResult instanceAdmission,
         EveNativeGraphAdmissionResult? graphAdmission, EveNativeQueryEvaluation? evaluation,
         EveOrdinaryEffectResult? application)
+        : this(instanceAdmission, graphAdmission, evaluation, application, null, null) { }
+
+    internal EveNativeStaticResult(EveFitInstanceResult instanceAdmission,
+        EveNativeGraphAdmissionResult? graphAdmission, EveNativeQueryEvaluation? evaluation,
+        EveOrdinaryEffectResult? application, EveOrdinaryQualificationPlanningResult? qualificationPlanning,
+        EveOrdinaryQualificationResult? qualification)
     {
         InstanceAdmission = instanceAdmission;
         GraphAdmission = graphAdmission;
         Evaluation = evaluation;
         Application = application;
+        QualificationPlanning = qualificationPlanning; Qualification = qualification;
     }
 
     public EveNativeStaticState State => !InstanceAdmission.Succeeded ? EveNativeStaticState.InstanceRejected
         : Application is { Succeeded: false } ? EveNativeStaticState.ApplicationRejected
-        : GraphAdmission!.Succeeded ? EveNativeStaticState.Evaluated : EveNativeStaticState.GraphRejected;
+        : QualificationPlanning is { Succeeded: false } ? EveNativeStaticState.QualificationRejected
+        : !GraphAdmission!.Succeeded ? EveNativeStaticState.GraphRejected
+        : Qualification is { PermitsUserReads: false } ? EveNativeStaticState.QualificationRejected
+        : EveNativeStaticState.Evaluated;
     public EveFitInstanceResult InstanceAdmission { get; }
     public EveNativeGraphAdmissionResult? GraphAdmission { get; }
     public EveNativeQueryEvaluation? Evaluation { get; }
     public EveOrdinaryEffectResult? Application { get; }
+    public EveOrdinaryQualificationPlanningResult? QualificationPlanning { get; }
+    public EveOrdinaryQualificationResult? Qualification { get; }
 }
 
 /// <summary>Read-only cold requests over one admitted data set; each evaluation owns its state.</summary>
