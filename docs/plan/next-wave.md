@@ -35,10 +35,14 @@ T149消费已接受T148/T145，在独立目录实测十个技能与普通资格�
 与T146无API/路径依赖，轻量实现并行，Probe及完整验证错峰。技能生产消费待真实完整返回。
 T150消费已接受T147及稳定实例的全部原Attributes（含types映射），独立实现冷舰体allowlist，
 不接Host/图，与T149无API/写路径依赖。原十八控制和本卡三映射小型公开对照按当前合同验收。
-T150已从当前main真实启动6.1 Sol，先独立读取/实现，Probe及完整窗口另预约；原树不覆盖。
+T150十八文件已逐包评审并精确集成；worker2041/2041含新增30及原HullReference28通过，
+三映射完整返回/来源与机械冻结、20身份/真实退出/1081Seal已独核。当前main必要验证及正式accept
+待数字窗口，不把worker通过当main current；冷消费者仍未接Host/应用/图，原树及环境失败保留。
 T151直接在原CompileWithInstallation绑定已有Plan.Diagnostics，不新增资格服务或重算技能；
 消费T149完整组合参考及T146原charge Host，两依赖当前证据accept后已真实启动6.1 Sol。
 与T150无API/写路径依赖，轻量实现可并行；有界优先级/来源/旧构造演进见ordinary-skill-host-binding。
+T151首次定向356中13个旧合成控制缺技能前提，38新及十二合法图/全根通过；最窄七方法仅补
+本地三技能输入见skill-synthetic-control-input，原失败/断言保留，修复待同356身份及完整验收。
 T152已真实启动6.1 Sol，独立准备Hull与配对/状态/技能/安装/结构的九组合公开参考；消费T147/T145/T149参考，
 不消费T150/T151草稿，目标拒绝与派生StoreCarrier的独立入口界限见ordinary-hull-host-reference。
 产品目标是第一条真实普通配装自动计算闭环，不再优先增加新的JSON/CLI包装层。

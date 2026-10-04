@@ -1586,7 +1586,8 @@
     "id": "T151", "title": "普通应用绑定原技能不足诊断", "depends": ["T149", "T146"],
     "read": [
       "AGENTS.md", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "docs/plan/next-wave.md",
-      "docs/requests/T900/ordinary-skill-host-binding.md", "docs/specs/native-fit-instances.md",
+      "docs/requests/T900/ordinary-skill-host-binding.md",
+      "docs/requests/T900/skill-synthetic-control-input.md", "docs/specs/native-fit-instances.md",
       "docs/specs/native-skill-reference.md", "docs/specs/native-skill-host-reference.md",
       "docs/specs/native-ordinary-effect-application.md", "docs/specs/native-ordinary-installation-binding.md",
       "docs/specs/native-ordinary-static-service.md", "docs/specs/native-ordinary-charge-host.md",
@@ -1616,6 +1617,9 @@
       "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectModels.cs",
       "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinarySkillDiagnostics.cs",
       "tests/NEngine.Integration.Tests/Host/Static/Ordinary/Skills/",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/OrdinaryBoundaryTests.cs",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/OrdinaryFaultTests.cs",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/Numeric/NumericHostBoundaryTests.cs",
       "tests/NEngine.Integration.Tests/Host/Static/Ordinary/Installation/InstallationBoundaryTests.cs",
       "docs/specs/native-ordinary-effect-application.md", "docs/specs/native-ordinary-installation-binding.md",
       "docs/specs/native-ordinary-static-service.md", "docs/requests/T151/"

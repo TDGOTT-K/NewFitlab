@@ -55,10 +55,12 @@ Kernel/API快照、原charge/installation消费者、实例builder及JSON/CLI协
 仅授权InstallationBoundaryTests.RealFourFiveAndSixArgumentConstructorsKeepOriginalObjects
 演进枚举值集合为0–5、构造计数为4/5/6/7，保原四/五/六反射调用与全部对象断言，
 加旧构造技能列表空。新七参Same及集合封闭性在新Skills测试验证。
-不默认授权该文件其他方法，其他真实失败先有界报告，不改公共fixture、生产绕过或冻结期望。
+按skill-synthetic-control-input决定另授权七个旧合成方法仅补本地三技能等级1输入。
+原focused1留存，同356身份复验；全部旧断言/数据/根/来源及公共fixture不改，其余方法不开放。
 
 生产写域仅Application两既有文件及新增EveOrdinarySkillDiagnostics.cs；测试仅新Skills目录
-与上述精确旧方法；规格仅普通应用、安装绑定、普通Host三文件，另requests/T151。
+与上述精确旧方法及skill-synthetic-control-input列出的七方法；规格仅普通应用、安装绑定、
+普通Host三文件，另requests/T151。
 读包列初始材料，相关直接API/测试/冻结最短源可自主有界补读并记理由/SHA，不逐方法审批。
 先核Sol真实身份/缓存/消息/packet；缺原资产由主控完整无覆盖复制，首次数字前1081Seal。
 固定SDK/原锁/源/audit、数字后Check、定向及完整180/600/60须预约错峰，最多两轮有因修复。
