@@ -3,7 +3,7 @@
 施工提速接法见docs/WORKFLOW.md；普通验证不再向主控申请数字窗口。
 
 主工作区 `D:/AI/Workspaces/NewFitlab`，代码主线 main。用户已明确恢复自动施工。
-T150/T151/T152已精确集成，main构建与2137/2137测试通过；三套current及正式接受由board核对。
+T150/T151/T152已精确集成并正式接受，main构建与2137/2137测试通过；三套current由board核对。
 持续goal与newfitlab自动唤醒按真实协调断点推进，直到用户明确暂停或停止。
 已完成代码与当前范围见 LEDGER.json；运行状态由 `python scripts/board.py coordinator` 核对。
 主控先读 docs/COORDINATOR.md、docs/plan/next-wave.md 和 T900，再定向读当前任务卡。

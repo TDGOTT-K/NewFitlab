@@ -1741,6 +1741,41 @@
     "kind": "execution", "card": "docs/tasks/T154.md", "read_budget_bytes": 190000,
     "session_timeout_seconds": 14400, "suites": ["tooling", "build", "dotnet", "handoff"]
   }
+  ,{
+    "id": "T155", "title": "常规武器周期与伤害原始来源参考", "depends": [],
+    "read": [
+      "AGENTS.md", "docs/WORKFLOW.md", "docs/ACCEPTANCE.md", "docs/plan/next-wave.md",
+      "docs/requests/T900/ordinary-weapon-source-reference.md", "docs/specs/eve-static-data.md",
+      "docs/specs/native-fit-instances.md", "docs/specs/native-charge-reference.md",
+      "src/NEngine.Admission/NativeFitting/Instances/EveFitInstancePlan.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/ChargeReference/ChargeCases.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/ChargeReference/ChargeCapture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/ChargeReference/ChargeProjection.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/HullReference/HullCapture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/HullReference/HullSources.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/HullReference/HullJson.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/SkillReference/SkillSources.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/SkillReference/SkillSourceAssertions.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/QualificationReference/CalibrationCapture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Effects/Declarative/EffectFixture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Input/InstanceFixture.cs",
+      "tests/NEngine.Integration.Tests/EveStaticData/StaticDataFixture.cs",
+      "docs/requests/T149/Probe.csproj", "docs/requests/T149/reproduction.md",
+      "docs/requests/T127/ReferenceSeal.ps1"
+    ],
+    "oracle_read": [],
+    "write": ["tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/",
+      "docs/specs/native-weapon-source-reference.md", "docs/requests/T155/"],
+    "outputs": [
+      "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/WeaponSourceReferenceTests.cs",
+      "docs/specs/native-weapon-source-reference.md"
+    ],
+    "kind": "execution", "card": "docs/tasks/T155.md", "read_budget_bytes": 170000,
+    "session_timeout_seconds": 14400, "suites": ["build", "dotnet", "handoff"],
+    "machine_read": ["tests/fixtures/eve-static-data/",
+      "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json",
+      "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.request.json"]
+  }
 ],
 "suites": {
   "build": {

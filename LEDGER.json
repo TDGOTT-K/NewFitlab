@@ -64,7 +64,7 @@
     }
   ],
   "evidence_policy": "实际状态由 board status 根据 suite、源码/产物指纹派生；台账单独不能证明通过。",
-  "execution_sessions_started": 62,
+  "execution_sessions_started": 64,
   "product_acceptance": "27 个产品/质量能力单元均未在新引擎验收；准备成果不折算产品百分比。",
   "not_verified": [
     "全部 EVE 静态/战斗机制和脚本/MCP 产品流程",
@@ -159,8 +159,8 @@
     },
     "resume_actions": [
       "用户已明确恢复；核当前main、board coordinator游标、三卡集成映射/接受与三套证据及真实进程，按当前WORKFLOW推进",
-      "T150/T151/T152已逐包审查并精确集成，main2137/2137及零警告构建通过；正式accept与current由board核对，不重派已完成历史卡",
-      "恢复后按T152真实完整返回审定舰体冷检查接入原Host/应用的最小合同；来源故障与普通Hull拒绝分开，不能猜固定全局首错或绕过T114",
+      "T150/T151/T152已逐包审查、精确集成并正式accept，main2137/2137及零警告构建通过；current由board核对，不重派已完成历史卡",
+      "T153已按T152真实完整返回绑定舰体冷检查的有界合同派工；来源故障与普通Hull拒绝分开，不能猜固定全局首错或绕过T114；T154独立修工具恢复，T155只建立已实测八例武器来源参考",
       "沿原普通计算/解释及同图session评审剩余真实资格缺口，按产物依赖/写路径拆有界后继，不增加重复包装服务",
       "原树/失败/冻结资产与T126候选保持；执行者和独立审查只用gpt-6.1-sol，launch自动预检，每树独立缓存/原锁/audit，probe自主有界、完整verify排队；产品门控保持"
     ],
