@@ -5,6 +5,7 @@ T136/T137/T139已逐包审查并精确集成，当前主线1487/1487与build通�
 原300秒main超时保留，一次独立诊断1437/1437通过，新400秒固定main验收通过252.786秒。
 T138有限槽容量/资源消费者已真实启动，消费T135/T136/T137；T139硬点/group只交付参考。
 T142已真实启动，独立准备现有普通武器弹药配对参考，不写生产；Host/group消费先核T138真实接口。
+T140已据T138真实API和85项定向回报准备Host绑定卡，待T138主线accept后同步机器图/packet再派发。
 产品目标是第一条真实普通配装自动计算闭环，不再优先增加新的JSON/CLI包装层。
 
 ## 已有基础与可复用成果
@@ -84,3 +85,8 @@ Analyze资源warning与Compile资源拒绝不能混用；hardpoint/group等尚�
 T138不写Host/应用/输出，唯独按session-binding在T136精确文件增加internal只读Query getter，
 使规则真正核同一session/root计划对象。后继Host接入等待其真实API，不提前猜开发草稿。
 T139与T138无产物/API依赖，源码与轻量探针可并行；完整三套按实际窗口错峰。
+
+T140按ordinary-numeric-host-binding消费Create/Consume与原CompileExpandedQualified/CompleteUser，
+保同实例/原安装对象、单图及单state或Replay。旧合成Host控制仅局部补足资格metadata，
+原用户fault/前缀/GraphReject断言不变；已授权rigSize规则接入后原34268控制真实资格拒绝，
+原非数值安装成功/Slots/来源仍保留。不给缺数据生产绕过，不改公共夹具或冻结期望。
