@@ -74,6 +74,9 @@
     "外部检查点/回放文件、完整脚本与控制回放、派生剧本和控制视野"
   ],
   "foundation_bridges": {
+    "native_qualification_read_sessions": "T136十四文件已亲读并精确集成；原launch身份、真实exit0、三current、独立TRX1432及数字前1081Seal核实。当前main1487/1487和build通过，正式accept以board为准。32控制证明同图独立根计划/段缓存、Begin零读、顺序早停/原用户索引/同槽一次/封闭历史与重复Complete、来源及旧真实构造；不接Host业务规则、不授予完整资格或完整惰性等价",
+    "ordinary_calibration_reference": "T137十文件已亲读并精确集成，35公开Analyze控制及2个独立Compile断言的真实输出/派生manifest/源码与加载Core/hash独立核；原launch/真实退出/三current/1081Seal核实。当前main1487/1487和build通过，正式accept以board为准。保多rig原序Sum位、边界/离线/负值/非有限/即时单位优先与全部诊断；只交付参考，不是新资源消费者或完整产品资格",
+    "ordinary_group_reference": "T139十一文件已亲读并精确集成；16公开Analyze及2Compile真实输出/控制/manifest/源码与加载Core/hash独立核，原launch/真实退出/三current/TRX1455/1081Seal核实。当前main1487/1487和build通过，正式accept以board为准。硬点全已装计数/名称排序、group原序/数量在线激活范围/正限制及全部诊断均冻结；只参考，不是生产规则或完整首故障等价",
     "combat_skeleton": "main采用32d4104的战斗基础：4组冻结对决逐字段逐位验证；只读定义、注册BoundaryBuffer、领域Commands、TableWriter.View、codec叶字段反例与同定义恢复/分叉；完整机制/性能/跨平台未验收，证据以current为准",
     "eve_static_data": "T113独立31原文件/12表冷准入、完整原记录/来源、七核心metadata及引用、显式/默认值原位；已精确集成并主线接受，仅数据与来源，当前性以board为准，效果与构图未验收",
     "attribute_compiler": "静态 DAG 根闭包、公式、界限、槽映射和有序根缓存；T103 四真实图13051根及Astra测试store提取已精确对齐、独立审查；验收以 board current 为准",
@@ -143,7 +146,8 @@
       "T130已审并精确集成，当前主线正式验收；历史blob演进由后继产物与验证覆盖",
       "T132独立状态诊断已审并精确集成，主线1248/1248；主应用接入由T129负责",
       "T129普通计算/解释闭环已精确集成、当前主线三套1352/1352正式accept；后继安装绑定按T135",
-      "T133/T134已主线accept；T135安装绑定已审并精确集成、主线1400/1400通过，T136顺序资格读取与T137校准参考并行后继；数值资格沿同一图一次规划，不解除完整Installation/Resources"
+      "T135安装绑定已验；T136顺序读取与T137校准/T139硬点group参考均逐包审查和精确集成，当前main1487/1487及build通过，正式accept/current以board为准",
+      "T138数值槽/rigSize与CPU/PG/校准子资格已拆，消费原成功安装对象和真实session；唯独精确internal Query getter按T900决定演进，后继Host按实际API准备，不解除完整Installation/Resources"
     ],
     "product_gates": "T201-T205/T110及正式注册不变；完整安装/资源/弹药兼容、技能adapter、跨平台/性能仍未验收"
   }

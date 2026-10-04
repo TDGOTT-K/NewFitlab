@@ -61,7 +61,7 @@ cherry-pick 则提供实际集成提交映射，逐文件核对原产物 blob、
 
 这些是明确后续任务，不是把本次准备的完成口径偷换成只写方案。
 
-当前dotnet400秒适用1437项及T136集成后1469项规模，提前审定的测量与决定见
+当前dotnet400秒适用已测1437项及T136/T139集成后1487项规模，提前审定的测量与决定见
 docs/requests/T900/dotnet-budget-measurement.md和evidence/dotnet-budget-measurement/run1。
 原180秒与300秒失败均保留，不追认；既有真实worker按原launch冻结套件，不改身份或旧回执。
 完整来源/差分/隔离构建断言不删，逐位、零跳过/警告与产品每tick指标不变。
