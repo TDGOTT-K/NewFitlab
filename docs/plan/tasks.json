@@ -1548,7 +1548,8 @@
       "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json"]
   }
   ,{
-    "id": "T150", "title": "原始来源舰体allowlist冷消费者", "depends": ["T147"],
+    "id": "T150", "historical": true,
+    "title": "原始来源舰体allowlist冷消费者", "depends": ["T147"],
     "read": [
       "AGENTS.md", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "docs/plan/next-wave.md",
       "docs/requests/T900/ordinary-hull-validation.md", "docs/specs/native-fit-instances.md",
