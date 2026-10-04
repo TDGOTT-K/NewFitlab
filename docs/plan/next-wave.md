@@ -8,8 +8,8 @@
 直到用户明确暂停或停止。当前代码/契约和新工作流优先，不恢复旧接口或旧T126目标。
 
 T150/T151/T152均已逐包审查、精确集成并正式接受，原18/15/22路径、blob、mode及删除在main保持。
-当前main构建零警告/错误，2339/2339实际Passed，零失败/跳过；
-三TRX为10/2186/143，工具166/166通过。正式接受及current以board为准。
+当前main构建零警告/错误，2358/2358实际Passed，零失败/跳过；
+三TRX为10/2205/143，工具166/166通过。正式接受及current以board为准。
 数字前后1081原参考资产Check保持，未重建/重封存。正式accept与三套current以board为准。
 historical只阻断重派，不替代正式接受或产品证据；旧接受卡不因公共文件演进重新派工。
 
@@ -67,19 +67,24 @@ T157独立最终武器参考只限原两样本及三个单字段控制；公开A
 两成功、EVE_WEAPON_VALUE、TURRET_PARAMETERS及MISSILE_APPLICATION_PARAMETERS三拒绝，
 原字段/null/位值/来源和双入口分别保持。正式round3五observed及identity已获批机械冻结，
 完整Data/Plan/31文件/ZIP/store/来源/PEPDB绑定已独核，19定向断言实际通过；
-执行者完整数字与主线精确集成/验收仍待返回，见ordinary-final-weapon-reference-review。
+执行者2248/2248通过，原23产物已精确集成，新增19与主线2358/2358通过；
+正式接受/current由board核对，见ordinary-final-weapon-reference-review。
 两卡实际产物/写路径独立，可并行；不得直接派最终图消费者或扩大flight/战斗范围。
 
 内部共享AttributeScalarArithmetic已在main完整验证，公开Kernel API原字节保持；
 定向33及完整原公式/重放断言保持，不另建静态算术或参考结果计算器。
 T158合同见ordinary-final-weapon-qualification，消费T156 Scope1与T157正式参考：
 原同图/session一次规划与消费，旧根前缀后追加炮13/导弹8根，仅最终伤害/cycle/volley/参数。
-参考接受前不launch，不前移NominalDps，不迁移flight/reload/晶体或其他family。
+最窄卡/机器图与263554/280000阅读包已准备，核真实参考当前接受后launch；
+不前移NominalDps，不迁移flight/reload/晶体或其他family。
 T159普通导弹flight五项公开通路已先实测：原Caracal成功、37/281/9零的三flight拒绝、
 speed零与后552单位错的实际EVE_UNIT优先；T113/T114全成功，两入口独立/null保持。
 只准备新完整公开参考，依赖T155原辅助/稳定API，不消费T156/T157/T158；写域独立可并行。
 正式Capture仍须新工具身份及主控核后机械冻结，禁止冻结预检；合同见ordinary-missile-flight-reference。
+Sol已在独立工作树施工；捕获后源码演进必须保旧捕获，核新编译身份再批准，不能冻结过期身份。
 未授予flight生产、reload/decimal/DPS或其他family迁移。
+原武器循环逐pair完成final→flight→reload→DPS后才下一pair，T158子资格不是完整循环trace；
+后继须先实测并审定逐pair消费顺序，不能用分阶段尾部冒充原全过程故障优先级。
 原ProjectionCoverage限时失败保留；仅该类独立collection隔离并行负载后2339/2339通过，
 原5/10秒与全部字段/嵌套叶/顺序断言保持，见frozen-boundary-test-scheduling。
 

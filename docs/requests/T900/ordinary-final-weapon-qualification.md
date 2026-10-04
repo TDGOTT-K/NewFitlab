@@ -47,6 +47,11 @@ module51/101、charge654/1、charge653/10、charge1353/null。
 不消费这些后续根、不输出NominalDps、不把893除法前移，不声称完整Weapons输出或全局首错等价。
 T157完整成功的其余字段仍保留在参考中，不能因不消费而删字段/来源或改期望。
 
+此Scope2仅完成各pair的最终伤害/参数子资格，其读取序列不是原完整武器循环的trace。
+冻结EveFitting866–895在每个pair内依次完成final、flight、crystal/reload及NominalDps，
+随后才处理下一pair。后继完整消费须先审定该逐pair顺序；不能将所有pair的final完成后
+统一追加flight/reload并声称保留原故障优先级，也不能由本子资格推断全过程首故障等价。
+
 ## 结果、失败与兼容
 
 Result追加只读CompletedWeaponChecks，仅完整pair成功才加入；行含原pair/installation关联、

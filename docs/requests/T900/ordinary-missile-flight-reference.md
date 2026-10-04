@@ -60,6 +60,12 @@ ExportGraph/EvaluateBase六投影；Compile成功但投影异常单独保存，�
 先报告正式五observed+identity原路径/真实回执与来源，主控审核后才机械冻结六原字节，拒绝覆盖。
 获批前不生成期望；预检及源码预测不是可冻结的期望来源。
 
+新Probe项目与T155原最小项目完全同构，Program直接调用新MissileFlightCapture.Run。
+主控已核本树项目实际SHA为1cafbaadfa0ae7731a524b456dff76bd39902ee4fb108a8853105b08e04e20a6；
+审定锁实际SHA为dcf2b4f0436a15c0646f7f27b1c9aadb9cec0d7c1629525d75a1ef375d4ea5f8。
+全部依赖、版本及contentHash与T155原锁相等；字节差异仅文件末尾新增换行。
+允许固定SDK、原生locked restore与正常audit的prepare，不改锁或关闭审计；正式身份记录新原字节。
+
 ## 比较与交付
 
 五完整双入口观测和身份按获批原字节只读严格比较；反例验漏字段、null、64位、
