@@ -37,6 +37,15 @@ Check只消费原module显式Attributes与definitions，不消费默认值或最
 原无规则及group不匹配各增加独立公开Compile观察，保完整异常四字段、Issues及有无Snapshot，
 不从Analyze推算Compile。是否成功是实测结果，不预设。
 
+首轮18控制已实测T113/T114全部成功；主控亲读Capture/Cases/Sources/check_capture，
+独核558派生文件长度/SHA/blob、允许追加/改名/单位的精确记录形状、原新请求、完整源
+记录/位值及原raw-loaded Core身份。原样/group/type/改名匹配与OR五项无Errors；
+六非匹配（含offline/反转）保完整HULL_RESTRICTION及Details/Ordinal Dependencies；
+七非法源均HULL_RESTRICTION_SOURCE，完整异常四字段/null Analysis保持。
+两个独立Compile原样成功有Snapshot，group非匹配EVE_COMPILE_COVERAGE/no Snapshot。
+可机械冻结完整原actual/control/sources/identity及两Compile，不裁11份Analysis或自算期望。
+没有准入拒绝分支需要触达调整，不由这个批准授予生产消费者或完整资格。
+
 ## 捕获与冻结
 
 可复用ChargeCases原请求/ChargeCapture.Control及既有EffectFixture、CalibrationCapture.Options；
