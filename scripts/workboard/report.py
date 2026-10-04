@@ -48,6 +48,9 @@ def report(root, plan, tasks, board):
 
 
 def dispatch_plan(root, plan, tasks, board, limit=4):
+    # Paused dispatch cannot produce work; do not scan historical acceptance evidence just to return [].
+    if not plan["execution_enabled"]:
+        return []
     selected = []
     running = sum(c["state"] == "running" for c in board.claims().values())
     limit = min(limit, plan.get("max_workers", 4) - running)

@@ -1,8 +1,19 @@
 from support import BoardCase
 from workboard.planning import work_options
+from workboard.report import dispatch_plan
+from unittest.mock import Mock
 
 
 class WorkflowPlanningTests(BoardCase):
+    def test_paused_dispatch_does_not_scan_evidence_or_claims(self):
+        board = Mock()
+        board.claims.side_effect = AssertionError("Paused dispatch read claims")
+        board.ready.side_effect = AssertionError("Paused dispatch scanned historical proofs")
+        self.plan["execution_enabled"] = False
+        self.assertEqual([], dispatch_plan(self.root, self.plan, self.tasks, board))
+        board.claims.assert_not_called()
+        board.ready.assert_not_called()
+
     def test_historical_return_stays_visible_for_review_without_redispatch(self):
         self.tasks["T1"]["lifecycle"] = "historical"
         claims = {"T1": {"state": "submitted", "expires": 0}}
