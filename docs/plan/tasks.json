@@ -1002,6 +1002,7 @@
       "src/NEngine.Host/Static/Ordinary/EveOrdinaryStaticService.cs",
       "tests/NEngine.Integration.Tests/Host/Static/Ordinary/OrdinaryBoundaryTests.cs",
       "docs/specs/native-ordinary-installation-binding.md", "docs/requests/T135/"
+      ,"tests/NEngine.Integration.Tests/Host/Static/Ordinary/OrdinaryFaultTests.cs"
     ],
     "outputs": [
       "tests/NEngine.Integration.Tests/Host/Static/Ordinary/Installation/OrdinaryInstallationTests.cs",

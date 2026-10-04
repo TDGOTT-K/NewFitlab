@@ -38,3 +38,9 @@ native-ordinary-installation-binding规格及requests/T135；不改其他Host实
 声明不同slotIndex，保原ID/metadata/图构造缺陷、未知根和全部GraphRejected断言；原控制未承诺
 安装有效，默认全slot0会被新前置占位拒绝。不得删除该控制或把Graph错误断言改为安装错误。
 其他旧纯机制测试沿原Compile不改；新增回归证明老API保原行为、新Host拒绝实际安装错误。
+同类精确允许OrdinaryFaultTests.cs的PilotFormulaFaultUsesTheSameExplanationAndOriginalTrigger：
+先取得原PilotDamageFixture.Request，在该方法两模块分别声明slotIndex=0/1，fixture与Host同时消费
+同一request；保scalar=0/-1、原FormulaDomain/位置/成功前缀/未计算后缀/101触发与全部断言。
+不改共享PilotDamageFixture或冻结数据，不绕过安装，不把故障预期改成ApplicationRejected。
+原76项定向74过/2失败回执保留。新增允许路径不重写原launch task_spec/指纹；本树旧scope保留，
+按主线当前任务授权独立核worker差分，不能为通过旧本树scope私改其任务图或原返回身份。
