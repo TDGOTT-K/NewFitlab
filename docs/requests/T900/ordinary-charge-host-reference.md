@@ -33,8 +33,16 @@ T142原“准入失败未执行Analyze”记录及原610拒绝保持，不能追
 hash、raw/loaded Core相同与直接源码SHA/窗口。大JSON按控制键解析，不灌入聊天。
 探针拒绝覆盖输出目录；测试不更新期望，不递归提交store或生成证据，失败原位保留。
 
-已有public Analyze是成立入口，新增组合状态未知。首轮真实结果返回主控后再冻新期望，
-可继续独立源码/捕获准备；不得先写成功/错误码断言迫使输入迎合猜想。
+十二组合的公开入口和T113/T114边界已实测，主控独核372派生文件的长度/SHA/blob、
+input/manifest/subset、源码/raw与加载Core身份及全部八异常四字段/null Analysis。
+可按原round1完整actual/control/identity机械冻结；不裁Analysis或PairSources，不自算期望。
+gyro控制实际同时请求Active/Overheated，规格和测试须准确保留该请求。
+无charge/合法offline无诊断；同module合法pair保overheat诊断、坏pair直接配对异常；
+gyro前后状态诊断与占位坏pair均配对异常且无Analysis，合法占位保SLOT_OCCUPIED。
+双坏pair换序保group错/size错的真实不同首异常。末两独立结构观察在非法gyro前为
+EVE_ITEM_STATE，非法gyro后为配对异常；两者新T114均真实State拒绝/no Plan。
+这些差异是参考事实，不授予绕过新准入或完整Host首故障等价。正式接受仍须完整套件
+及精确集成/主线验收；不能把本冻结许可当消费者或产品已通过。
 最短来源EveFitting313–377及722–735、ModuleConfiguration状态发现、HullInstallation
 累加入口、WeaponBaseline13–48、Sde263–299及错误定义；记录SHA，只读必要链。
 未知特殊family、裸武器/hull/rig额外竞争未覆盖，明确缺口，不展开新adapter正文。
