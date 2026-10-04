@@ -4,13 +4,20 @@ namespace NEngine.Admission.NativeFitting;
 
 public sealed partial class AdmittedEveNativeQuery
 {
+    /// <summary>Drain raw qualification reads, then explain users; business consumers must use a session.</summary>
     public EveNativeQueryExplanation ExplainInitialEvaluation()
     {
-        var replay = AttributeEvaluationReplay.ReplayInitialEvaluation(compiled.Program);
+        var session = BeginQualifiedExplanation();
+        while (session.HasNextQualificationRoot) session.ReadNextQualificationRoot();
+        return session.CompleteUserExplanation(true);
+    }
+
+    internal EveNativeQueryExplanation ExplainQualified(AttributeEvaluationReplay replay, bool release)
+    {
         var reads = new List<EveNativeExplanationRead>();
         var evaluation = ReadInitialEvaluation(slot => replay.Slots[slot].Fault,
             slot => replay.Slots[slot].Value!.Value,
-            (index, root, slot, result) => reads.Add(new(index, root, slot, compiled.Key(slot), result)));
+            (index, root, slot, result) => reads.Add(new(index, root, slot, compiled.Key(slot), result)), release);
         var items = InstancePlan.Instances.ToDictionary(item => item.Id, StringComparer.Ordinal);
         var definitions = InstancePlan.Definitions.ToDictionary(definition => definition.Record.Id);
         var units = InstancePlan.Data.Units.ToDictionary(unit => unit.Record.Id);

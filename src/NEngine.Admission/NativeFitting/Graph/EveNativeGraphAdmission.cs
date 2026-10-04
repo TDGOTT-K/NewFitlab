@@ -15,6 +15,20 @@ public static class EveNativeGraphAdmission
     public static EveNativeGraphAdmissionResult CompileExpanded(EveFitInstancePlan instances,
         AdmittedEveStaticData data,
         IReadOnlyList<EveDeclarativeEffectPlan> orderedExpansions, IReadOnlyList<StaticAttributeQuery> orderedQueries)
+        => CompileExpandedCore(instances, data, orderedExpansions, orderedQueries, null);
+
+    public static EveNativeGraphAdmissionResult CompileExpandedQualified(EveFitInstancePlan instances,
+        AdmittedEveStaticData data, IReadOnlyList<EveDeclarativeEffectPlan> orderedExpansions,
+        IReadOnlyList<StaticAttributeQuery> orderedQueries, AdmittedEveNativeQualificationRootPlan rootPlan)
+    {
+        if (rootPlan is null || !ReferenceEquals(rootPlan.InstancePlan, instances))
+            return new(null, new(EveNativeGraphFailure.DataBinding, "rootPlan"), []);
+        return CompileExpandedCore(instances, data, orderedExpansions, orderedQueries, rootPlan);
+    }
+
+    private static EveNativeGraphAdmissionResult CompileExpandedCore(EveFitInstancePlan instances,
+        AdmittedEveStaticData data, IReadOnlyList<EveDeclarativeEffectPlan> orderedExpansions,
+        IReadOnlyList<StaticAttributeQuery> orderedQueries, AdmittedEveNativeQualificationRootPlan? rootPlan)
     {
         if (orderedExpansions is null)
             return new(null, new(EveNativeGraphFailure.Selections, "selections"), []);
@@ -30,12 +44,12 @@ public static class EveNativeGraphAdmission
             owned[i] = expansion;
             selections[i] = new(expansion.SourceId, expansion.EffectId);
         }
-        return CompileCore(instances, data, selections, orderedQueries, owned);
+        return CompileCore(instances, data, selections, orderedQueries, owned, rootPlan);
     }
 
     private static EveNativeGraphAdmissionResult CompileCore(EveFitInstancePlan instances, AdmittedEveStaticData data,
         IReadOnlyList<EveNativeEffectSelection> orderedSelections, IReadOnlyList<StaticAttributeQuery> orderedQueries,
-        EveDeclarativeEffectPlan[]? provided)
+        EveDeclarativeEffectPlan[]? provided, AdmittedEveNativeQualificationRootPlan? rootPlan = null)
     {
         var bindings = new List<EveDeclarativeSemanticBinding>();
         EveNativeGraphAdmissionResult Fail(EveNativeGraphError error) => new(null, error, bindings.AsReadOnly());
@@ -102,6 +116,6 @@ public static class EveNativeGraphAdmission
                 new(e.Edge.TargetId, e.Edge.TargetAttribute), (ModifierOperation)e.Edge.Operation,
                 e.Edge.PenaltyEligible, e.Edge.PenaltyGroup, e.Edge.BoundFormula)).ToArray());
         return EveNativeQueryPlanner.Create(instances, selections, queries, expansions, bindings, edges,
-            graph);
+            graph, rootPlan);
     }
 }
