@@ -30,6 +30,8 @@ public sealed class OrdinaryFaultTests
         if (hasSource) NativeGraphFixture.SetAttributes(files, 20, (114, source));
         Numeric.NumericFixture.Complete(files);
         var request = ApplicationFixture.Request();
+        request["skills"] = new System.Text.Json.Nodes.JsonObject
+        { ["3319"] = 1, ["3320"] = 1, ["3321"] = 1 };
         request["items"]![0]!.AsObject().Remove("chargeTypeId");
         using var fixture = new EffectFixture(files, request);
         var service = new EveNativeStaticService(fixture.Data);
@@ -68,6 +70,8 @@ public sealed class OrdinaryFaultTests
     public void PilotFormulaFaultUsesTheSameExplanationAndOriginalTrigger(double scalar)
     {
         var request = PilotDamageFixture.Request();
+        request["skills"] = new System.Text.Json.Nodes.JsonObject
+        { ["3319"] = 1, ["3320"] = 1, ["3321"] = 1 };
         request["items"]![0]!["slotIndex"] = 0;
         request["items"]![1]!["slotIndex"] = 1;
         var files = Numeric.NumericFixture.Complete(PilotDamageFixture.Files(scalar));

@@ -96,6 +96,7 @@ public sealed class OrdinaryBoundaryTests
         var files = ApplicationFixture.Files(modifiers: []); files.Seal();
         var service = new EveNativeStaticService(files.Admit());
         var request = ApplicationFixture.Request();
+        request["skills"] = new JsonObject { ["3319"] = 1, ["3320"] = 1, ["3321"] = 1 };
         request["items"]![0]!.AsObject().Remove("chargeTypeId");
         var bytes = InstanceFixture.Bytes(request);
         var actual = service.EvaluateOrdinary(bytes, null!);
@@ -128,6 +129,7 @@ public sealed class OrdinaryBoundaryTests
             _ => Enumerable.Range(1, 257).Select(i => new StaticAttributeQuery("ship", i)).ToArray(),
         };
         var request = ApplicationFixture.Request();
+        request["skills"] = new JsonObject { ["3319"] = 1, ["3320"] = 1, ["3321"] = 1 };
         request["items"]![0]!.AsObject().Remove("chargeTypeId");
         var bytes = InstanceFixture.Bytes(request);
         var actual = service.EvaluateOrdinary(bytes, roots!);
@@ -150,6 +152,7 @@ public sealed class OrdinaryBoundaryTests
             [EffectFixture.Modifier(function: "LocationModifier", operation: 2, from: 114)]);
         Numeric.NumericFixture.Complete(files);
         var request = ApplicationFixture.Request();
+        request["skills"] = new JsonObject { ["3319"] = 1, ["3320"] = 1, ["3321"] = 1 };
         request["items"] = new JsonArray(new[] { "a", "a.9000.0.module.b", "b.9000.0.module.c", "c" }
             .Select((id, index) => (JsonNode?)new JsonObject
                 { ["id"] = id, ["typeId"] = 20, ["slotIndex"] = index }).ToArray());

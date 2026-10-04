@@ -60,6 +60,7 @@ public sealed class InstallationBoundaryTests
         var files = ApplicationFixture.Files(modifiers:
             [EffectFixture.Modifier(function: "LocationRequiredSkillModifier", skill: 3319)]);
         var request = ApplicationFixture.Request(active: invalidState, hot: invalidState);
+        request["skills"] = new JsonObject { ["3319"] = 1, ["3320"] = 1, ["3321"] = 1 };
         request["items"]![0]!.AsObject().Remove("chargeTypeId");
         var second = request["items"]![0]!.DeepClone(); second["id"] = "b";
         request["items"]!.AsArray().Add(second);
@@ -122,8 +123,9 @@ public sealed class InstallationBoundaryTests
         Assert.Same(states, six.StateDiagnostics); Assert.Same(check, six.InstallationValidation);
         Assert.Same(check.Slots, six.InstallationValidation!.Slots);
         Assert.Same(check.Diagnostics, six.InstallationValidation.Diagnostics);
-        Assert.Equal(new[] { 0, 1, 2, 3, 4 }, Enum.GetValues<EveOrdinaryEffectFailure>().Select(e => (int)e));
-        Assert.Equal(new[] { 4, 5, 6 }, typeof(EveOrdinaryEffectResult)
+        Assert.Empty(four.SkillDiagnostics); Assert.Empty(five.SkillDiagnostics); Assert.Empty(six.SkillDiagnostics);
+        Assert.Equal(new[] { 0, 1, 2, 3, 4, 5 }, Enum.GetValues<EveOrdinaryEffectFailure>().Select(e => (int)e));
+        Assert.Equal(new[] { 4, 5, 6, 7 }, typeof(EveOrdinaryEffectResult)
             .GetConstructors(BindingFlags.Instance | BindingFlags.NonPublic)
             .Select(c => c.GetParameters().Length).Order());
     }

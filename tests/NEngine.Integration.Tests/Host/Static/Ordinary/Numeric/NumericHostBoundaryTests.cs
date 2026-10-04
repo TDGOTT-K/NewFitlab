@@ -20,6 +20,8 @@ public sealed class NumericHostBoundaryTests
         var files = ApplicationFixture.Files(); files.Seal();
         var service = new EveNativeStaticService(files.Admit());
         var request = ApplicationFixture.Request();
+        request["skills"] = new System.Text.Json.Nodes.JsonObject
+        { ["3319"] = 1, ["3320"] = 1, ["3321"] = 1 };
         request["items"]![0]!.AsObject().Remove("chargeTypeId");
         var bytes = InstanceFixture.Bytes(request);
         var result = service.EvaluateOrdinary(bytes, null!);
