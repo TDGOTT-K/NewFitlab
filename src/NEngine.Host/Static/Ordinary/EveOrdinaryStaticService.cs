@@ -36,7 +36,7 @@ public static class EveOrdinaryStaticService
     {
         var instances = EveFitInstanceAdmission.Compile(requestJson, service.Data);
         if (!instances.Succeeded) return (instances, null, null, null, null);
-        var charge = EveOrdinaryChargeValidation.Validate(instances.Plan!);
+        var charge = EveOrdinaryChargeValidation.ValidateWithWeaponSources(instances.Plan!);
         if (charge.Status != EveOrdinaryChargeStatus.LimitedComplete) return (instances, charge, null, null, null);
         var application = EveOrdinaryEffectApplication.CompileWithInstallation(instances.Plan!, service.Data);
         if (!application.Succeeded) return (instances, charge, application, null, null);

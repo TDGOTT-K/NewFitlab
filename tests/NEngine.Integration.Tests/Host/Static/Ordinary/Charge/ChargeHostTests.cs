@@ -55,7 +55,11 @@ public sealed class ChargeHostTests
         var check = ChargeHostAssertions.Owned(host, service);
         Assert.Equal(control["SourceManifestSha256"]!.GetValue<string>(), check.Plan.SourceManifestSha256);
         ChargeAssertions.Failure(frozen["AnalyzeFailure"], check);
-        ChargeAssertions.Sources(frozen["PairSources"]!, check);
+        WeaponSources.WeaponSourceHostAssertions.Sources(frozen["PairSources"]!, check,
+            id == "no-charge" ? [] : frozen["AnalyzeFailure"] is not null
+                ? [id == "two-bad-reverse" ? [604, 128, 128] : [604]]
+                : Enumerable.Repeat(NativeFitting.WeaponSourceValidation.WeaponValidationAssertions.Turret, 3)
+                    .ToArray());
         if (frozen["AnalyzeFailure"] is not null)
         {
             Assert.Equal(EveNativeStaticState.ChargeRejected, host.State);
@@ -76,9 +80,10 @@ public sealed class ChargeHostTests
         else
         {
             Assert.Equal(3, check.CompletedPairs.Count);
-            Assert.Equal(Enumerable.Repeat(new[] { 604, 128, 128 }, 3).SelectMany(v => v),
+            Assert.Equal(Enumerable.Repeat(new[] { 604, 128, 128, 51, 64, 114, 116, 117, 118 }, 3)
+                .SelectMany(v => v),
                 check.Attempts.Select(a => a.AttributeId));
-            Assert.Equal(9, check.ValidatedInputs.Count);
+            Assert.Equal(27, check.ValidatedInputs.Count);
         }
         if (id is "same-state-legal" or "occupied-legal")
         {
@@ -119,7 +124,8 @@ public sealed class ChargeHostTests
             [new("ship", 49)]);
         var check = ChargeHostAssertions.Owned(host, service);
         ChargeAssertions.Failure(id == "cpu-alone" ? null : frozen["AnalyzeFailure"], check);
-        ChargeAssertions.Sources(frozen["PairSources"]!, check);
+        WeaponSources.WeaponSourceHostAssertions.Sources(frozen["PairSources"]!, check,
+            WeaponSources.WeaponSourceHostAssertions.OriginalOrder(id, c.Caracal));
         if (check.Status == EveOrdinaryChargeStatus.Rejected)
         {
             Assert.Equal(EveNativeStaticState.ChargeRejected, host.State); ChargeHostAssertions.Stopped(host);
