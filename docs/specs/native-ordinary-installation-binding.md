@@ -2,13 +2,15 @@
 
 `EveOrdinaryEffectApplication.CompileWithInstallation(instances, data)`在同一应用核心中绑定独立安装检查。
 普通Host的Prepare直接消费这一入口，求值与直接解释沿既有结果容器返回Application。
-原二参Compile保持原声明、状态及效果合同，不执行安装检查；显式Host不执行普通应用。
+原二参Compile保持原声明、状态及效果合同，不执行安装检查且SkillDiagnostics为空；
+显式Host不执行普通应用。
 
 ## 顺序与返回
 
-1. 数据绑定先行；失败时StateDiagnostics为空、InstallationValidation为null，不运行后续检查。
-2. 绑定通过，状态验证一次、安装验证一次，完整原检查对象保留为InstallationValidation。
-3. 收集全部效果Coverage、SemanticBindings及后置资源/角色错误，首错误优先级为状态、安装、效果、
+1. 数据绑定先行；失败时StateDiagnostics/SkillDiagnostics为空、InstallationValidation为null。
+2. 绑定通过，状态验证一次、原Plan.Diagnostics原序投影技能、安装验证一次，
+   完整原检查对象保留为InstallationValidation，不重算技能或重复准入。
+3. 收集全部效果Coverage、SemanticBindings及后置资源/角色错误，首错误优先级为状态、技能、安装、效果、
    后置资源/角色。任何错误均不发布应用Plan。
 
 InstallationValidation保原Instances、全部Slots和原序Diagnostics，以及模块、声明、typeDogma、
@@ -16,15 +18,16 @@ marker来源对象。合法槽描述在拒绝时仍保留，仅供检查，不�
 typed DataMissing / SDE_RECORD_MISSING保持独立种类，不伪装冻结Analyze返回的FitIssue。
 
 EveOrdinaryEffectFailure的旧值DataBinding=0、Capability=1、Declaration=2、State=3保持；
-追加Installation=4。安装首错误Code取首诊断，Path为`instances[Origin.InstanceIndex]/installation`，
+Installation=4保持，追加Skill=5。安装首错误Code取首诊断，Path为`instances[Origin.InstanceIndex]/installation`，
 CoverageIndex=null。状态首错误仍优先；在线后置SLOT_UNSUPPORTED不覆盖安装完整诊断。
 
 Host返回原ApplicationRejected，Application为同一失败应用；GraphAdmission、Evaluation或Explanation
 均null，不构图、不求值、不重复安装检查。成功仍经一次CompileExpanded构造同一张图；解释直接
 消费Query.ExplainInitialEvaluation的结果，不先Evaluate。不增加服务、结果族或输出协议。
 
-应用结果原internal四参、五参真实签名保持，并委托六参构造；新增参数没有可选默认值。
-六参构造直接保存状态列表及安装结果引用。Host原构造、反射与输出合同保持。
+应用结果原internal四/五/六参真实签名保持，统一委托末尾技能列表的七参构造，无optional参数。
+旧构造技能列表空；新构造直接保存状态列表、安装结果及只读技能列表引用。
+技能首错SKILL_REQUIRED/原Path/null索引仍保全部Slots与安装诊断。Host原构造与输出合同保持。
 
 ## 验证范围
 

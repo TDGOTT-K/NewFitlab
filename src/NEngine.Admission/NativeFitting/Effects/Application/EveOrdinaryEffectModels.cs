@@ -7,7 +7,7 @@ public enum EveOrdinaryEffectState
     ExternalSkillState, InstallationMarker, InactiveState, OutsideStaticProjection,
     AppliedStatic, ResolvedNoTargets, Unsupported,
 }
-public enum EveOrdinaryEffectFailure { DataBinding, Capability, Declaration, State, Installation }
+public enum EveOrdinaryEffectFailure { DataBinding, Capability, Declaration, State, Installation, Skill }
 
 public sealed record EveOrdinaryEffectError(EveOrdinaryEffectFailure Category, string Code,
     string Path, int? CoverageIndex = null, EveDeclarativeEffectError? Declaration = null);
@@ -33,10 +33,19 @@ public sealed class EveOrdinaryEffectResult
         List<EveOrdinaryEffectCoverage> coverage, List<EveDeclarativeSemanticBinding> bindings,
         IReadOnlyList<EveOrdinaryStateDiagnostic>? stateDiagnostics,
         EveInstallationValidationResult? installationValidation)
+        : this(plan, error, coverage, bindings, stateDiagnostics, installationValidation,
+            Array.Empty<EveOrdinarySkillDiagnostic>()) { }
+
+    internal EveOrdinaryEffectResult(EveOrdinaryEffectPlan? plan, EveOrdinaryEffectError? error,
+        List<EveOrdinaryEffectCoverage> coverage, List<EveDeclarativeSemanticBinding> bindings,
+        IReadOnlyList<EveOrdinaryStateDiagnostic>? stateDiagnostics,
+        EveInstallationValidationResult? installationValidation,
+        IReadOnlyList<EveOrdinarySkillDiagnostic> skillDiagnostics)
     {
         Plan = plan; Error = error; Coverage = coverage.AsReadOnly(); SemanticBindings = bindings.AsReadOnly();
         StateDiagnostics = stateDiagnostics ?? Array.Empty<EveOrdinaryStateDiagnostic>();
         InstallationValidation = installationValidation;
+        SkillDiagnostics = skillDiagnostics;
     }
     public EveOrdinaryEffectPlan? Plan { get; }
     public EveOrdinaryEffectError? Error { get; }
@@ -45,6 +54,7 @@ public sealed class EveOrdinaryEffectResult
     public IReadOnlyList<EveDeclarativeSemanticBinding> SemanticBindings { get; }
     public IReadOnlyList<EveOrdinaryStateDiagnostic> StateDiagnostics { get; }
     public EveInstallationValidationResult? InstallationValidation { get; }
+    public IReadOnlyList<EveOrdinarySkillDiagnostic> SkillDiagnostics { get; }
 }
 
 public sealed class EveOrdinaryEffectPlan

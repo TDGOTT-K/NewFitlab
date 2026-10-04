@@ -13,21 +13,35 @@ coverage 保存实例/效果 ordinal、source/type/group/category、effect ID/na
 online/overheated、可空 DeclaredState、完整 typeDogma/effect 来源和结果/目标数/错误。
 DeclaredState 缺失不伪造 false 声明；门控中读取缺失 active 的结果为 false。
 
-成功 Plan 不可外构，持有原 InstancePlan、身份、只读原序 Expansions、Coverage、SemanticBindings。
-每个选中的声明只调用一次 EveDeclarativeEffectExpansion；已核命令式导弹技能在原效果位置展开，
-后置资源阶段追加可信effect16展开，再按native-pilot-missile-damage绑定固定角色212公式。
-全部原对象直接交给
+成功Plan不可外构，保原InstancePlan/身份与只读原序Expansions、Coverage、SemanticBindings。
+声明仅调用一次EveDeclarativeEffectExpansion；命令式导弹技能原效果位置展开；
+资源后置追加可信effect16，角色212公式沿native-pilot-missile-damage。
+原对象直接交给
 `EveNativeGraphAdmission.CompileExpanded(plan.InstancePlan, data, plan.Expansions, queries)`。
 图入口保留自身查询预算和资格规则，应用成功并不承诺任意 roots 可编译。
 
-未知操作/选择器及 semantic payload 签名由 T115 原接口判定；保留原错误 Category/Code/Path/
-ModifierIndex/Detail/Source，不重写运算或第二套 selector。目标及边字段顺序完全保留。
-合法空目标返回 ResolvedNoTargets 并保留空边 Expansion；未支持的空 modifier 是缺失 adapter，
-绝不当空目标。已核命令式技能由专用可信入口展开，不改变普通显式空声明 RequiresAdapter。
-失败 effect 不发布部分展开；全应用失败不发布任何 Plan，但继续原序分类后续效果、保存 coverage
-及此前/失败 effect 已产生的 semantic 诊断；各失败行保留自身错误。数据绑定后检查一次模块声明状态，
-StateDiagnostics直接保留全部原序列表；其拒绝优先于效果错误且CoverageIndex=null。
-没有状态拒绝时Error保留首个效果或后置阶段错误。Host普通入口消费同一结果，失败无图/数值。
+未知操作/选择器及semantic payload签名由T115原接口判定；保原错误Category/Code/Path/
+ModifierIndex/Detail/Source、运算、选择器与目标/边字段顺序。
+合法空目标为ResolvedNoTargets并保空边Expansion；未支持空modifier是adapter缺口，不冒充空目标。
+命令式技能仅走原可信入口，显式空声明仍RequiresAdapter。
+失败效果无部分展开，应用失败无Plan；仍原序收集全部coverage/semantic及各行错误。
+绑定后状态仅Validate一次，StateDiagnostics保完整原序引用；状态首错CoverageIndex=null。
+原二参Compile没有状态拒绝时Error保留首个效果或后置阶段错误；其SkillDiagnostics始终为空。
+CompileWithInstallation在绑定通过后直接投影原InstancePlan.Diagnostics，状态、技能、安装优先于
+原序效果及后置资源/角色错误；完整安装、coverage及semantic诊断仍保留。Host失败无图/数值。
+
+## 原技能诊断投影
+
+SkillDiagnostics封闭只读，保原序及Diagnostic原引用；Code=SKILL_REQUIRED，
+Message=`{InstanceId} requires {SkillTypeId} level {RequiredLevel}.`。
+Details八字段：FieldPath、目标TypeId、InstanceId、ResourceId=skill_level、Used=原actual、
+Limit=原required、SkillTypeId、Dependencies=[目标id,skill实例id]；不添AttributeId。
+Origin保原Target/Skill、六对中实际AttributeId/LevelAttributeId、RequiredSkill/RequiredLevel及定义、
+skill280的SkillLevel/SkillLevelDefinition；Value的64位、Origin与完整Source保持。
+不补默认值、重算技能/队列、重复准入或制造trace。首错Skill=5追加，旧0–4保持，
+Path=首原diagnostic.Path、CoverageIndex=null；DataBinding失败列表空。
+四/五/六参真实internal无optional签名保留，委托末尾skill列表的七参；旧列表空，新构造保原只读引用。
+T149六Analysis的独立旧Compile仍为EVE_COMPILE_COVERAGE；此有界首错不冒充完整旧首错。
 
 ## 冻结优先级
 
