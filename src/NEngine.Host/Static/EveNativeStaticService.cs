@@ -6,7 +6,7 @@ namespace NEngine.Host.Static;
 
 public enum EveNativeStaticState
 {
-    InstanceRejected, GraphRejected, Evaluated, ApplicationRejected, QualificationRejected,
+    InstanceRejected, GraphRejected, Evaluated, ApplicationRejected, QualificationRejected, ChargeRejected,
 }
 
 public sealed class EveNativeStaticResult
@@ -24,15 +24,25 @@ public sealed class EveNativeStaticResult
         EveNativeGraphAdmissionResult? graphAdmission, EveNativeQueryEvaluation? evaluation,
         EveOrdinaryEffectResult? application, EveOrdinaryQualificationPlanningResult? qualificationPlanning,
         EveOrdinaryQualificationResult? qualification)
+        : this(instanceAdmission, graphAdmission, evaluation, application, qualificationPlanning, qualification,
+            null) { }
+
+    internal EveNativeStaticResult(EveFitInstanceResult instanceAdmission,
+        EveNativeGraphAdmissionResult? graphAdmission, EveNativeQueryEvaluation? evaluation,
+        EveOrdinaryEffectResult? application, EveOrdinaryQualificationPlanningResult? qualificationPlanning,
+        EveOrdinaryQualificationResult? qualification, EveOrdinaryChargeResult? chargeValidation)
     {
         InstanceAdmission = instanceAdmission;
         GraphAdmission = graphAdmission;
         Evaluation = evaluation;
         Application = application;
         QualificationPlanning = qualificationPlanning; Qualification = qualification;
+        ChargeValidation = chargeValidation;
     }
 
     public EveNativeStaticState State => !InstanceAdmission.Succeeded ? EveNativeStaticState.InstanceRejected
+        : ChargeValidation is { Status: not EveOrdinaryChargeStatus.LimitedComplete }
+            ? EveNativeStaticState.ChargeRejected
         : Application is { Succeeded: false } ? EveNativeStaticState.ApplicationRejected
         : QualificationPlanning is { Succeeded: false } ? EveNativeStaticState.QualificationRejected
         : !GraphAdmission!.Succeeded ? EveNativeStaticState.GraphRejected
@@ -44,6 +54,7 @@ public sealed class EveNativeStaticResult
     public EveOrdinaryEffectResult? Application { get; }
     public EveOrdinaryQualificationPlanningResult? QualificationPlanning { get; }
     public EveOrdinaryQualificationResult? Qualification { get; }
+    public EveOrdinaryChargeResult? ChargeValidation { get; }
 }
 
 /// <summary>Read-only cold requests over one admitted data set; each evaluation owns its state.</summary>

@@ -18,13 +18,23 @@ public sealed class EveNativeStaticExplanationResult
         EveNativeGraphAdmissionResult? graphAdmission, EveNativeQueryExplanation? explanation,
         EveOrdinaryEffectResult? application, EveOrdinaryQualificationPlanningResult? qualificationPlanning,
         EveOrdinaryQualificationResult? qualification)
+        : this(instanceAdmission, graphAdmission, explanation, application, qualificationPlanning, qualification,
+            null) { }
+
+    internal EveNativeStaticExplanationResult(EveFitInstanceResult instanceAdmission,
+        EveNativeGraphAdmissionResult? graphAdmission, EveNativeQueryExplanation? explanation,
+        EveOrdinaryEffectResult? application, EveOrdinaryQualificationPlanningResult? qualificationPlanning,
+        EveOrdinaryQualificationResult? qualification, EveOrdinaryChargeResult? chargeValidation)
     {
         InstanceAdmission = instanceAdmission; GraphAdmission = graphAdmission; Explanation = explanation;
         Application = application;
         QualificationPlanning = qualificationPlanning; Qualification = qualification;
+        ChargeValidation = chargeValidation;
     }
 
     public EveNativeStaticState State => !InstanceAdmission.Succeeded ? EveNativeStaticState.InstanceRejected
+        : ChargeValidation is { Status: not EveOrdinaryChargeStatus.LimitedComplete }
+            ? EveNativeStaticState.ChargeRejected
         : Application is { Succeeded: false } ? EveNativeStaticState.ApplicationRejected
         : QualificationPlanning is { Succeeded: false } ? EveNativeStaticState.QualificationRejected
         : !GraphAdmission!.Succeeded ? EveNativeStaticState.GraphRejected
@@ -36,6 +46,7 @@ public sealed class EveNativeStaticExplanationResult
     public EveOrdinaryEffectResult? Application { get; }
     public EveOrdinaryQualificationPlanningResult? QualificationPlanning { get; }
     public EveOrdinaryQualificationResult? Qualification { get; }
+    public EveOrdinaryChargeResult? ChargeValidation { get; }
 }
 
 public static class EveNativeStaticExplanation
