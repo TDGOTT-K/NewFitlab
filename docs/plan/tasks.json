@@ -475,8 +475,8 @@
     "read_budget_bytes": 170000,
     "session_timeout_seconds": 14400,
     "suites": ["tooling", "build", "dotnet", "handoff"]
-  }
-  ,{
+  },
+  {
     "id": "T123",
     "lifecycle": "historical",
     "title": "原生解释的只读文件与真实CLI消费",
@@ -896,6 +896,45 @@
       "docs/specs/native-pilot-missile-damage.md"
     ],
     "kind": "execution", "card": "docs/tasks/T131.md", "read_budget_bytes": 220000,
+    "session_timeout_seconds": 14400, "suites": ["build", "dotnet", "handoff"],
+    "machine_read": [
+      "tests/fixtures/eve-static-data/",
+      "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json",
+      "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.request.json"
+    ]
+  }
+  ,{
+    "id": "T133",
+    "title": "安装槽标记、占位与离线改装件",
+    "depends": [],
+    "read": [
+      "AGENTS.md", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "docs/plan/next-wave.md",
+      "docs/requests/T900/installation-marker-contract.md",
+      "docs/specs/native-reference-contract.md", "docs/specs/native-online-resource-edges.md",
+      "src/NEngine.Admission/EveStaticData/EveStaticDataModels.cs",
+      "src/NEngine.Admission/NativeFitting/Instances/EveFitInstancePlan.cs",
+      "src/NEngine.Admission/NativeFitting/Input/EveFitInput.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/OnlineResources/EveOnlineResourceEdges.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/StateValidation/EveOrdinaryStateValidation.cs",
+      "tests/NEngine.Integration.Tests/EveStaticData/StaticDataFixture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Input/InstanceFixture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Effects/Declarative/EffectFixture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Reference/FrozenFitReference.cs",
+      "evidence/installation-marker-preflight/round1/verification.json",
+      "evidence/installation-marker-preflight/round1/results.json"
+    ],
+    "oracle_read": [],
+    "write": [
+      "src/NEngine.Admission/NativeFitting/Effects/InstallationValidation/",
+      "tests/NEngine.Integration.Tests/NativeFitting/InstallationValidation/",
+      "docs/specs/native-installation-markers.md", "docs/requests/T133/"
+    ],
+    "outputs": [
+      "src/NEngine.Admission/NativeFitting/Effects/InstallationValidation/EveOrdinaryInstallationValidation.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/InstallationValidation/InstallationMarkerTests.cs",
+      "docs/specs/native-installation-markers.md"
+    ],
+    "kind": "execution", "card": "docs/tasks/T133.md", "read_budget_bytes": 150000,
     "session_timeout_seconds": 14400, "suites": ["build", "dotnet", "handoff"],
     "machine_read": [
       "tests/fixtures/eve-static-data/",

@@ -1,0 +1,747 @@
+{
+  "ObservedMain": "458283e97509f07dde061dfede2db7ec6c042952",
+  "FrozenCommit": "d45e7547f6daba2a9d94707ac30d85b2e60b59c8",
+  "RawCore": "D:\\AI\\Workspaces\\NewFitlab\\oracle/raw/bin/NEngine.Core.dll",
+  "RawCoreSha256": "6ffe406ff9278a4dee36c6cc1e60bf7dfbce9bedd0a7daa2bc86f46a89cff31f",
+  "LoadedCore": "D:\\AI\\Workspaces\\NewFitlab\\.tools\\installation-marker-preflight\\bin\\Release\\net10.0\\NEngine.Core.dll",
+  "LoadedCoreSha256": "6ffe406ff9278a4dee36c6cc1e60bf7dfbce9bedd0a7daa2bc86f46a89cff31f",
+  "Manifest": "D:\\AI\\Workspaces\\NewFitlab\\tests/fixtures/eve-static-data\\manifest.json",
+  "ManifestSha256": "7dadca45d331a82fec6390dd93c9bdaed9fe55c72892129bf988de8a35ec9646",
+  "Source": "D:\\AI\\Workspaces\\NewFitlab\\oracle/raw/src/src/NEngine.Core/Dogma/EveFitting.cs",
+  "SourceSha256": "e2e514aa649c1547957e8ea673a9acf9b27713d79ac77245732bae566a06ed16",
+  "InputSource": "D:\\AI\\Workspaces\\NewFitlab\\tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json",
+  "InputSourceSha256": "41dc33c49d449d13bdc0338dccbf25ac0cddfd53ad9ea095a685074a513f4ecc",
+  "Probe": "D:\\AI\\Workspaces\\NewFitlab\\.tools/installation-marker-preflight/Program.cs",
+  "ProbeSha256": "816828f2170a6ec51bc36f8e69b02656d526cb550c68adf0234f30713559d3bd",
+  "Outcomes": [
+    {
+      "Id": "remove-marker12",
+      "Input": "D:\\AI\\Workspaces\\NewFitlab\\.tools/installation-marker-preflight/round1\\remove-marker12\\rifter-original.input.json",
+      "InputSha256": "41dc33c49d449d13bdc0338dccbf25ac0cddfd53ad9ea095a685074a513f4ecc",
+      "ControlManifest": "D:\\AI\\Workspaces\\NewFitlab\\.tools/installation-marker-preflight/round1\\remove-marker12\\control-manifest.json",
+      "ControlManifestSha256": "2dc3d1ed844e5da8d11d0aa8e711abb9274f0919009be4d8d375ea73a65945b6",
+      "Analysis": {
+        "StaticCoverageComplete": true,
+        "Errors": [
+          {
+            "Code": "SLOT_UNSUPPORTED",
+            "Message": "Module needs exactly one supported slot marker.",
+            "InstanceId": "gun1",
+            "Details": null
+          },
+          {
+            "Code": "SLOT_UNSUPPORTED",
+            "Message": "Module needs exactly one supported slot marker.",
+            "InstanceId": "gun2",
+            "Details": null
+          },
+          {
+            "Code": "SLOT_UNSUPPORTED",
+            "Message": "Module needs exactly one supported slot marker.",
+            "InstanceId": "gun3",
+            "Details": null
+          }
+        ],
+        "Warnings": [],
+        "Resources": [
+          {
+            "Id": "cpu",
+            "Unit": "cpu",
+            "Used": 27,
+            "Capacity": 130,
+            "Remaining": 103,
+            "WithinCapacity": true
+          },
+          {
+            "Id": "powergrid",
+            "Unit": "pg",
+            "Used": 1,
+            "Capacity": 41,
+            "Remaining": 40,
+            "WithinCapacity": true
+          },
+          {
+            "Id": "calibration",
+            "Unit": "scalar",
+            "Used": 0,
+            "Capacity": 400,
+            "Remaining": 400,
+            "WithinCapacity": true
+          },
+          {
+            "Id": "droneBay",
+            "Unit": "m3",
+            "Used": 0,
+            "Capacity": 0,
+            "Remaining": 0,
+            "WithinCapacity": true
+          },
+          {
+            "Id": "droneBandwidth",
+            "Unit": "Mbit/s",
+            "Used": 0,
+            "Capacity": 0,
+            "Remaining": 0,
+            "WithinCapacity": true
+          },
+          {
+            "Id": "activeDrones",
+            "Unit": "count",
+            "Used": 0,
+            "Capacity": 0,
+            "Remaining": 0,
+            "WithinCapacity": true
+          },
+          {
+            "Id": "launcherHardpoints",
+            "Unit": "count",
+            "Used": 0,
+            "Capacity": 2,
+            "Remaining": 2,
+            "WithinCapacity": true
+          },
+          {
+            "Id": "turretHardpoints",
+            "Unit": "count",
+            "Used": 3,
+            "Capacity": 3,
+            "Remaining": 0,
+            "WithinCapacity": true
+          }
+        ],
+        "ResourceBits": [
+          {
+            "Id": "cpu",
+            "Used": "403b000000000000",
+            "Capacity": "4060400000000000"
+          },
+          {
+            "Id": "powergrid",
+            "Used": "3ff0000000000000",
+            "Capacity": "4044800000000000"
+          },
+          {
+            "Id": "calibration",
+            "Used": "0000000000000000",
+            "Capacity": "4079000000000000"
+          },
+          {
+            "Id": "droneBay",
+            "Used": "0000000000000000",
+            "Capacity": "0000000000000000"
+          },
+          {
+            "Id": "droneBandwidth",
+            "Used": "0000000000000000",
+            "Capacity": "0000000000000000"
+          },
+          {
+            "Id": "activeDrones",
+            "Used": "0000000000000000",
+            "Capacity": "0000000000000000"
+          },
+          {
+            "Id": "launcherHardpoints",
+            "Used": "0000000000000000",
+            "Capacity": "4000000000000000"
+          },
+          {
+            "Id": "turretHardpoints",
+            "Used": "4008000000000000",
+            "Capacity": "4008000000000000"
+          }
+        ]
+      },
+      "AnalyzeFailure": null,
+      "Compile": null,
+      "CompileFailure": {
+        "Code": "EVE_COMPILE_COVERAGE",
+        "Message": "Only admitted, resource-valid fixed fitting graphs can be compiled.",
+        "Details": null
+      }
+    },
+    {
+      "Id": "add-marker13",
+      "Input": "D:\\AI\\Workspaces\\NewFitlab\\.tools/installation-marker-preflight/round1\\add-marker13\\rifter-original.input.json",
+      "InputSha256": "41dc33c49d449d13bdc0338dccbf25ac0cddfd53ad9ea095a685074a513f4ecc",
+      "ControlManifest": "D:\\AI\\Workspaces\\NewFitlab\\.tools/installation-marker-preflight/round1\\add-marker13\\control-manifest.json",
+      "ControlManifestSha256": "fdf422f5f47b3f7c20d7ff2b8b47ecc89ea7645ac23d4d7ab8de55a071e74df4",
+      "Analysis": {
+        "StaticCoverageComplete": true,
+        "Errors": [
+          {
+            "Code": "SLOT_UNSUPPORTED",
+            "Message": "Module needs exactly one supported slot marker.",
+            "InstanceId": "gun1",
+            "Details": null
+          },
+          {
+            "Code": "SLOT_UNSUPPORTED",
+            "Message": "Module needs exactly one supported slot marker.",
+            "InstanceId": "gun2",
+            "Details": null
+          },
+          {
+            "Code": "SLOT_UNSUPPORTED",
+            "Message": "Module needs exactly one supported slot marker.",
+            "InstanceId": "gun3",
+            "Details": null
+          }
+        ],
+        "Warnings": [],
+        "Resources": [
+          {
+            "Id": "cpu",
+            "Unit": "cpu",
+            "Used": 27,
+            "Capacity": 130,
+            "Remaining": 103,
+            "WithinCapacity": true
+          },
+          {
+            "Id": "powergrid",
+            "Unit": "pg",
+            "Used": 1,
+            "Capacity": 41,
+            "Remaining": 40,
+            "WithinCapacity": true
+          },
+          {
+            "Id": "calibration",
+            "Unit": "scalar",
+            "Used": 0,
+            "Capacity": 400,
+            "Remaining": 400,
+            "WithinCapacity": true
+          },
+          {
+            "Id": "droneBay",
+            "Unit": "m3",
+            "Used": 0,
+            "Capacity": 0,
+            "Remaining": 0,
+            "WithinCapacity": true
+          },
+          {
+            "Id": "droneBandwidth",
+            "Unit": "Mbit/s",
+            "Used": 0,
+            "Capacity": 0,
+            "Remaining": 0,
+            "WithinCapacity": true
+          },
+          {
+            "Id": "activeDrones",
+            "Unit": "count",
+            "Used": 0,
+            "Capacity": 0,
+            "Remaining": 0,
+            "WithinCapacity": true
+          },
+          {
+            "Id": "launcherHardpoints",
+            "Unit": "count",
+            "Used": 0,
+            "Capacity": 2,
+            "Remaining": 2,
+            "WithinCapacity": true
+          },
+          {
+            "Id": "turretHardpoints",
+            "Unit": "count",
+            "Used": 3,
+            "Capacity": 3,
+            "Remaining": 0,
+            "WithinCapacity": true
+          }
+        ],
+        "ResourceBits": [
+          {
+            "Id": "cpu",
+            "Used": "403b000000000000",
+            "Capacity": "4060400000000000"
+          },
+          {
+            "Id": "powergrid",
+            "Used": "3ff0000000000000",
+            "Capacity": "4044800000000000"
+          },
+          {
+            "Id": "calibration",
+            "Used": "0000000000000000",
+            "Capacity": "4079000000000000"
+          },
+          {
+            "Id": "droneBay",
+            "Used": "0000000000000000",
+            "Capacity": "0000000000000000"
+          },
+          {
+            "Id": "droneBandwidth",
+            "Used": "0000000000000000",
+            "Capacity": "0000000000000000"
+          },
+          {
+            "Id": "activeDrones",
+            "Used": "0000000000000000",
+            "Capacity": "0000000000000000"
+          },
+          {
+            "Id": "launcherHardpoints",
+            "Used": "0000000000000000",
+            "Capacity": "4000000000000000"
+          },
+          {
+            "Id": "turretHardpoints",
+            "Used": "4008000000000000",
+            "Capacity": "4008000000000000"
+          }
+        ]
+      },
+      "AnalyzeFailure": null,
+      "Compile": null,
+      "CompileFailure": {
+        "Code": "EVE_COMPILE_COVERAGE",
+        "Message": "Only admitted, resource-valid fixed fitting graphs can be compiled.",
+        "Details": null
+      }
+    }
+  ],
+  "ReusedEvidence": [
+    {
+      "SourceResults": "D:\\AI\\Workspaces\\NewFitlab\\.tools/ordinary-qualification-preflight/round2/results.json",
+      "SourceResultsSha256": "b6b77f3f4d2914a246595ad1f5d762a143db734c08aab74b44f05ee2b13af17d",
+      "ReusedWithoutExecution": true,
+      "Outcome": {
+        "Id": "rifter-conflict",
+        "Change": "gun2 slotIndex=0; gun1 remains online at slotIndex=0.",
+        "Input": "D:\\AI\\Workspaces\\NewFitlab\\.tools/ordinary-qualification-preflight\\round2\\rifter-conflict.input.json",
+        "InputSha256": "8656059345bfe3dac307369be65d5a935745c71006a8747449cd2e873d49b65e",
+        "Analysis": {
+          "StaticCoverageComplete": true,
+          "Errors": [
+            {
+              "Code": "SLOT_OCCUPIED",
+              "Message": "high",
+              "InstanceId": "gun2",
+              "Details": {
+                "FieldPath": "/items/1/slotIndex",
+                "TypeId": 484,
+                "InstanceId": "gun2",
+                "ResourceId": "high",
+                "Used": null,
+                "Limit": null,
+                "SkillTypeId": null,
+                "Dependencies": null
+              }
+            }
+          ],
+          "Warnings": [],
+          "Resources": [
+            {
+              "Id": "cpu",
+              "Unit": "cpu",
+              "Used": 33.75,
+              "Capacity": 130,
+              "Remaining": 96.25,
+              "WithinCapacity": true
+            },
+            {
+              "Id": "powergrid",
+              "Unit": "pg",
+              "Used": 4,
+              "Capacity": 41,
+              "Remaining": 37,
+              "WithinCapacity": true
+            },
+            {
+              "Id": "calibration",
+              "Unit": "scalar",
+              "Used": 0,
+              "Capacity": 400,
+              "Remaining": 400,
+              "WithinCapacity": true
+            },
+            {
+              "Id": "droneBay",
+              "Unit": "m3",
+              "Used": 0,
+              "Capacity": 0,
+              "Remaining": 0,
+              "WithinCapacity": true
+            },
+            {
+              "Id": "droneBandwidth",
+              "Unit": "Mbit/s",
+              "Used": 0,
+              "Capacity": 0,
+              "Remaining": 0,
+              "WithinCapacity": true
+            },
+            {
+              "Id": "activeDrones",
+              "Unit": "count",
+              "Used": 0,
+              "Capacity": 0,
+              "Remaining": 0,
+              "WithinCapacity": true
+            },
+            {
+              "Id": "launcherHardpoints",
+              "Unit": "count",
+              "Used": 0,
+              "Capacity": 2,
+              "Remaining": 2,
+              "WithinCapacity": true
+            },
+            {
+              "Id": "turretHardpoints",
+              "Unit": "count",
+              "Used": 3,
+              "Capacity": 3,
+              "Remaining": 0,
+              "WithinCapacity": true
+            }
+          ],
+          "ResourceBits": [
+            {
+              "Id": "cpu",
+              "Used": "4040e00000000000",
+              "Capacity": "4060400000000000"
+            },
+            {
+              "Id": "powergrid",
+              "Used": "4010000000000000",
+              "Capacity": "4044800000000000"
+            },
+            {
+              "Id": "calibration",
+              "Used": "0000000000000000",
+              "Capacity": "4079000000000000"
+            },
+            {
+              "Id": "droneBay",
+              "Used": "0000000000000000",
+              "Capacity": "0000000000000000"
+            },
+            {
+              "Id": "droneBandwidth",
+              "Used": "0000000000000000",
+              "Capacity": "0000000000000000"
+            },
+            {
+              "Id": "activeDrones",
+              "Used": "0000000000000000",
+              "Capacity": "0000000000000000"
+            },
+            {
+              "Id": "launcherHardpoints",
+              "Used": "0000000000000000",
+              "Capacity": "4000000000000000"
+            },
+            {
+              "Id": "turretHardpoints",
+              "Used": "4008000000000000",
+              "Capacity": "4008000000000000"
+            }
+          ]
+        },
+        "AnalyzeFailure": null,
+        "Compile": null,
+        "CompileFailure": {
+          "Code": "EVE_COMPILE_COVERAGE",
+          "Message": "Only admitted, resource-valid fixed fitting graphs can be compiled.",
+          "Details": null
+        }
+      }
+    },
+    {
+      "SourceResults": "D:\\AI\\Workspaces\\NewFitlab\\.tools/ordinary-qualification-preflight/round2/results.json",
+      "SourceResultsSha256": "b6b77f3f4d2914a246595ad1f5d762a143db734c08aab74b44f05ee2b13af17d",
+      "ReusedWithoutExecution": true,
+      "Outcome": {
+        "Id": "rifter-offline-conflict",
+        "Change": "gun2 slotIndex=0; gun1 online=false (active=false, overheated=false unchanged).",
+        "Input": "D:\\AI\\Workspaces\\NewFitlab\\.tools/ordinary-qualification-preflight\\round2\\rifter-offline-conflict.input.json",
+        "InputSha256": "8ce3ff79f11487b2ec98375332b4d23dae794b36062bdd3fd0dde3d956041d8b",
+        "Analysis": {
+          "StaticCoverageComplete": true,
+          "Errors": [
+            {
+              "Code": "SLOT_OCCUPIED",
+              "Message": "high",
+              "InstanceId": "gun2",
+              "Details": {
+                "FieldPath": "/items/1/slotIndex",
+                "TypeId": 484,
+                "InstanceId": "gun2",
+                "ResourceId": "high",
+                "Used": null,
+                "Limit": null,
+                "SkillTypeId": null,
+                "Dependencies": null
+              }
+            }
+          ],
+          "Warnings": [],
+          "Resources": [
+            {
+              "Id": "cpu",
+              "Unit": "cpu",
+              "Used": 31.5,
+              "Capacity": 130,
+              "Remaining": 98.5,
+              "WithinCapacity": true
+            },
+            {
+              "Id": "powergrid",
+              "Unit": "pg",
+              "Used": 3,
+              "Capacity": 41,
+              "Remaining": 38,
+              "WithinCapacity": true
+            },
+            {
+              "Id": "calibration",
+              "Unit": "scalar",
+              "Used": 0,
+              "Capacity": 400,
+              "Remaining": 400,
+              "WithinCapacity": true
+            },
+            {
+              "Id": "droneBay",
+              "Unit": "m3",
+              "Used": 0,
+              "Capacity": 0,
+              "Remaining": 0,
+              "WithinCapacity": true
+            },
+            {
+              "Id": "droneBandwidth",
+              "Unit": "Mbit/s",
+              "Used": 0,
+              "Capacity": 0,
+              "Remaining": 0,
+              "WithinCapacity": true
+            },
+            {
+              "Id": "activeDrones",
+              "Unit": "count",
+              "Used": 0,
+              "Capacity": 0,
+              "Remaining": 0,
+              "WithinCapacity": true
+            },
+            {
+              "Id": "launcherHardpoints",
+              "Unit": "count",
+              "Used": 0,
+              "Capacity": 2,
+              "Remaining": 2,
+              "WithinCapacity": true
+            },
+            {
+              "Id": "turretHardpoints",
+              "Unit": "count",
+              "Used": 3,
+              "Capacity": 3,
+              "Remaining": 0,
+              "WithinCapacity": true
+            }
+          ],
+          "ResourceBits": [
+            {
+              "Id": "cpu",
+              "Used": "403f800000000000",
+              "Capacity": "4060400000000000"
+            },
+            {
+              "Id": "powergrid",
+              "Used": "4008000000000000",
+              "Capacity": "4044800000000000"
+            },
+            {
+              "Id": "calibration",
+              "Used": "0000000000000000",
+              "Capacity": "4079000000000000"
+            },
+            {
+              "Id": "droneBay",
+              "Used": "0000000000000000",
+              "Capacity": "0000000000000000"
+            },
+            {
+              "Id": "droneBandwidth",
+              "Used": "0000000000000000",
+              "Capacity": "0000000000000000"
+            },
+            {
+              "Id": "activeDrones",
+              "Used": "0000000000000000",
+              "Capacity": "0000000000000000"
+            },
+            {
+              "Id": "launcherHardpoints",
+              "Used": "0000000000000000",
+              "Capacity": "4000000000000000"
+            },
+            {
+              "Id": "turretHardpoints",
+              "Used": "4008000000000000",
+              "Capacity": "4008000000000000"
+            }
+          ]
+        },
+        "AnalyzeFailure": null,
+        "Compile": null,
+        "CompileFailure": {
+          "Code": "EVE_COMPILE_COVERAGE",
+          "Message": "Only admitted, resource-valid fixed fitting graphs can be compiled.",
+          "Details": null
+        }
+      }
+    },
+    {
+      "SourceResults": "D:\\AI\\Workspaces\\NewFitlab\\.tools/rig-qualification-preflight/round1/results.json",
+      "SourceResultsSha256": "178e007f8d59ee607564fc8bc95ab32a0e1cf89b729c2b1a5e82d17773fc89be",
+      "ReusedWithoutExecution": true,
+      "Outcome": {
+        "Id": "rifter-rig31680-offline",
+        "Fixture": "rifter-example-skills",
+        "RigType": 31680,
+        "Online": false,
+        "PrerequisitesRaised": {},
+        "Input": "D:\\AI\\Workspaces\\NewFitlab\\.tools/rig-qualification-preflight\\round1\\rifter-rig31680-offline.input.json",
+        "InputSha256": "f40c070359e76dd744f1c099a6edd6807e3c1ce3e99984777c2f9266752d489b",
+        "Analysis": {
+          "StaticCoverageComplete": true,
+          "Errors": [
+            {
+              "Code": "RIG_OFFLINE",
+              "Message": "Rigs cannot be offlined.",
+              "InstanceId": "rig1",
+              "Details": null
+            }
+          ],
+          "Warnings": [],
+          "Resources": [
+            {
+              "Id": "cpu",
+              "Unit": "cpu",
+              "Used": 33.75,
+              "Capacity": 130,
+              "Remaining": 96.25,
+              "WithinCapacity": true
+            },
+            {
+              "Id": "powergrid",
+              "Unit": "pg",
+              "Used": 4.300000000000001,
+              "Capacity": 41,
+              "Remaining": 36.7,
+              "WithinCapacity": true
+            },
+            {
+              "Id": "calibration",
+              "Unit": "scalar",
+              "Used": 200,
+              "Capacity": 400,
+              "Remaining": 200,
+              "WithinCapacity": true
+            },
+            {
+              "Id": "droneBay",
+              "Unit": "m3",
+              "Used": 0,
+              "Capacity": 0,
+              "Remaining": 0,
+              "WithinCapacity": true
+            },
+            {
+              "Id": "droneBandwidth",
+              "Unit": "Mbit/s",
+              "Used": 0,
+              "Capacity": 0,
+              "Remaining": 0,
+              "WithinCapacity": true
+            },
+            {
+              "Id": "activeDrones",
+              "Unit": "count",
+              "Used": 0,
+              "Capacity": 0,
+              "Remaining": 0,
+              "WithinCapacity": true
+            },
+            {
+              "Id": "launcherHardpoints",
+              "Unit": "count",
+              "Used": 0,
+              "Capacity": 2,
+              "Remaining": 2,
+              "WithinCapacity": true
+            },
+            {
+              "Id": "turretHardpoints",
+              "Unit": "count",
+              "Used": 3,
+              "Capacity": 3,
+              "Remaining": 0,
+              "WithinCapacity": true
+            }
+          ],
+          "ResourceBits": [
+            {
+              "Id": "cpu",
+              "Used": "4040e00000000000",
+              "Capacity": "4060400000000000"
+            },
+            {
+              "Id": "powergrid",
+              "Used": "4011333333333334",
+              "Capacity": "4044800000000000"
+            },
+            {
+              "Id": "calibration",
+              "Used": "4069000000000000",
+              "Capacity": "4079000000000000"
+            },
+            {
+              "Id": "droneBay",
+              "Used": "0000000000000000",
+              "Capacity": "0000000000000000"
+            },
+            {
+              "Id": "droneBandwidth",
+              "Used": "0000000000000000",
+              "Capacity": "0000000000000000"
+            },
+            {
+              "Id": "activeDrones",
+              "Used": "0000000000000000",
+              "Capacity": "0000000000000000"
+            },
+            {
+              "Id": "launcherHardpoints",
+              "Used": "0000000000000000",
+              "Capacity": "4000000000000000"
+            },
+            {
+              "Id": "turretHardpoints",
+              "Used": "4008000000000000",
+              "Capacity": "4008000000000000"
+            }
+          ]
+        },
+        "AnalyzeFailure": null,
+        "Compile": null,
+        "CompileFailure": {
+          "Code": "EVE_COMPILE_COVERAGE",
+          "Message": "Only admitted, resource-valid fixed fitting graphs can be compiled.",
+          "Details": null
+        }
+      }
+    }
+  ]
+}
