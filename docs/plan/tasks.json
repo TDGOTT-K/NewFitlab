@@ -1456,6 +1456,55 @@
       "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json"
     ]
   }
+  ,{
+    "id": "T146", "title": "普通Host绑定原始常规弹药检查", "depends": ["T144", "T143", "T145"],
+    "read": [
+      "AGENTS.md", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "docs/plan/next-wave.md",
+      "docs/requests/T900/ordinary-charge-host-binding.md",
+      "docs/specs/native-ordinary-static-service.md", "docs/specs/native-ordinary-numeric-host.md",
+      "docs/specs/native-ordinary-charge-validation.md", "docs/specs/native-charge-reference.md",
+      "docs/specs/native-charge-host-reference.md",
+      "src/NEngine.Host/Static/EveNativeStaticService.cs",
+      "src/NEngine.Host/Static/Explanation/EveNativeStaticExplanation.cs",
+      "src/NEngine.Host/Static/Ordinary/EveOrdinaryStaticService.cs",
+      "src/NEngine.Admission/NativeFitting/ChargeValidation/",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/Numeric/NumericHostBoundaryTests.cs",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/OrdinaryFaultTests.cs",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/OrdinaryBoundaryTests.cs",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/OrdinaryAssertions.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/ChargeValidation/ChargeValidationTests.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/ChargeValidation/ChargeAssertions.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/ChargeReference/ChargeCases.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/ChargeReference/ChargeCapture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/ChargeHostReference/HostCases.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/ChargeHostReference/HostCapture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/ChargeHostReference/ExactJson.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/ChargeHostReference/ChargeHostReferenceTests.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Effects/Declarative/EffectFixture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Input/InstanceFixture.cs",
+      "docs/requests/T127/ReferenceSeal.ps1"
+    ],
+    "oracle_read": [],
+    "write": [
+      "src/NEngine.Host/Static/EveNativeStaticService.cs",
+      "src/NEngine.Host/Static/Explanation/EveNativeStaticExplanation.cs",
+      "src/NEngine.Host/Static/Ordinary/EveOrdinaryStaticService.cs",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/Numeric/NumericHostBoundaryTests.cs",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/OrdinaryFaultTests.cs",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/OrdinaryBoundaryTests.cs",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/Charge/",
+      "docs/specs/native-ordinary-static-service.md", "docs/specs/native-ordinary-charge-host.md",
+      "docs/requests/T146/"
+    ],
+    "outputs": ["tests/NEngine.Integration.Tests/Host/Static/Ordinary/Charge/ChargeHostTests.cs"],
+    "kind": "execution", "card": "docs/tasks/T146.md", "read_budget_bytes": 230000,
+    "session_timeout_seconds": 14400, "suites": ["build", "dotnet", "handoff"],
+    "machine_read": [
+      "tests/fixtures/eve-static-data/",
+      "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json",
+      "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.request.json"
+    ]
+  }
 ],
 "suites": {
   "build": {

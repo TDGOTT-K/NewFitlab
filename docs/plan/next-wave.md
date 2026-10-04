@@ -16,6 +16,8 @@ T144消费T140/T141正式accept后的真实CreateWithGroups启用Host；T145独�
 T147独立实测源声明舰体allowlist，沿稳定公开参考链确认完整返回及准入边界后再冻结；
 不消费T144/T145，不改生产。后继弹药Host消费须待两卡真实验收，技能不足主路径另核参考。
 T148独立实测已有实例技能诊断的完整公开字段、来源及Compile资格，不重写技能adapter。
+T146消费T144/T143/T145正式验收后的Host/配对/组合参考，按最小公共结果决定绑定charge；
+实例准入仍先于配对，合法实例配对先于普通应用，不承诺完整旧Analyze首故障。
 产品目标是第一条真实普通配装自动计算闭环，不再优先增加新的JSON/CLI包装层。
 
 ## 已有基础与可复用成果
@@ -48,6 +50,7 @@ CompileExpanded消费同一实例计划的可信展开，避免效果再算一�
 | T143 | 原始显式group/size常规武器配对 | T142真实参考与稳定T113/T114 | ChargeValidation生产/独立测试/规格 |
 | T144 | Host启用同session硬点/group | T140与T141已验真实接口 | 一个Host文件/四Numeric精确测试/新Groups测试 |
 | T145 | 弹药与状态/占位/结构拒绝公开组合参考 | T142公开捕获与稳定数据/实例 | 独立ChargeHostReference测试/规格 |
+| T146 | 普通Host原始常规弹药检查 | T144已验Host、T143配对、T145组合参考 | 三Host精确文件/三个旧控制/新Charge测试 |
 | T147 | 源声明舰体allowlist公开参考 | 稳定数据/实例与公开参考链 | 独立HullReference测试/规格 |
 | T148 | 已有技能不足诊断公开参考 | 稳定实例队列与公开参考链 | 独立SkillReference测试/规格 |
 
