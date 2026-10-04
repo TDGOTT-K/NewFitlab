@@ -1,5 +1,6 @@
 {
 "schema": 1,
+"worker_environment": {"references": true, "restore_project": "NEngine.slnx"},
 "execution_enabled": false,
 "max_workers": 4,
 "tasks": [
@@ -1691,7 +1692,7 @@
   "tooling": {
     "inputs": ["scripts/", "tests/tooling/", "tools/check_source.py", "tools/run_tooling.py", ".gitignore"],
     "command": ["python", "tools/run_tooling.py", "{out}"],
-    "timeout_seconds": 180,
+    "timeout_seconds": 300,
     "min_python_tests": 35
   },
   "oracle": {

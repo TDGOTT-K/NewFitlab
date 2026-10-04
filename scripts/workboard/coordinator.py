@@ -4,6 +4,8 @@ from pathlib import Path
 
 from .evidence import catalog
 from .model import AssetDiscovery, git, packet, read_json
+from .planning import work_options
+from .resources import validation_activity
 
 
 def coordinator_packet(root, plan, tasks, board, *, evidence=None, discovery=None):
@@ -44,6 +46,8 @@ def coordinator_packet(root, plan, tasks, board, *, evidence=None, discovery=Non
             "verified_preparation": [k for k, v in accepted.items() if v["current"]
                                      and tasks[k]["kind"] == "preparation"],
             "ready": ready,
+            "work_options": work_options(plan, tasks, claims, accepted, config["first_wave_priority"]),
+            "validation_activity": validation_activity(root),
             "revalidation_required": [k for k, v in accepted.items() if not v["current"]
                                       and tasks[k]["kind"] == "execution"],
             "after_start_authorization": after_start,

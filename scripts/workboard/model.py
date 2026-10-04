@@ -235,6 +235,11 @@ def load_plan(root, *, discovery=None):
     if discovery is not None:
         discovery.check_root(root)
     plan = read_json(Path(root) / "docs/plan/tasks.json")
+    profile = plan.get("worker_environment")
+    if profile is not None:
+        if (not isinstance(profile, dict) or set(profile) != {"references", "restore_project"}
+                or not isinstance(profile["references"], bool) or not safe_path(profile["restore_project"])):
+            raise ValueError("Invalid worker environment profile")
     tasks = {t["id"]: t for t in plan["tasks"]}
     if len(tasks) != len(plan["tasks"]):
         raise ValueError("duplicate task id")

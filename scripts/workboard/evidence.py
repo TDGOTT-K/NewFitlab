@@ -11,6 +11,9 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 from .model import AssetDiscovery, fingerprint, git, read_json, write_json
+from .environment import stored_environment
+from .processes import execute
+from .resources import ValidationSlot
 
 
 def file_hash(path):
@@ -32,6 +35,12 @@ def trx_counts(directory, allow_empty_projects=False):
 
 
 def run_suite(root, name, spec):
+    lane = "light" if name in ("handoff", "oracle", "patched-oracle") else "heavy"
+    with ValidationSlot(root, name, lane) as slot:
+        return _run_suite(root, name, spec, slot)
+
+
+def _run_suite(root, name, spec, slot):
     root = Path(root).resolve()
     run_id = name + "-" + uuid.uuid4().hex[:12]
     out = root / "evidence" / run_id
@@ -40,18 +49,9 @@ def run_suite(root, name, spec):
     command = [s.replace("{root}", str(root)).replace("{out}", str(out)) for s in spec["command"]]
     started = time.time()
     log = out / "output.log"
-    timed_out = False
-    with log.open("wb") as stream:
-        process = subprocess.Popen(command, cwd=root, stdout=stream, stderr=subprocess.STDOUT)
-        try:
-            code = process.wait(timeout=spec["timeout_seconds"])
-        except subprocess.TimeoutExpired:
-            timed_out = True
-            if os.name == "nt":
-                subprocess.run(["taskkill", "/PID", str(process.pid), "/T", "/F"], capture_output=True)
-            else:
-                process.kill()
-            code = process.wait()
+    execution = execute(command, root, log, spec["timeout_seconds"],
+                        environment=stored_environment(root), slot=slot)
+    code, timed_out = execution["exit_code"], execution["timed_out"]
     after = fingerprint(root, spec["inputs"], spec.get("asset_inputs", ()))
     checks = {"exit_zero": code == 0, "not_timed_out": not timed_out, "inputs_unchanged": before == after}
     counts = None
@@ -77,6 +77,8 @@ def run_suite(root, name, spec):
               "head": git(root, "rev-parse", "HEAD"), "started_utc": started,
               "working_tree_dirty": bool(git(root, "status", "--porcelain")),
               "duration_seconds": round(time.time() - started, 3), "command": command,
+              "resource": {"lane": slot.data["lane"], "receipt": str(slot.path),
+                           "wait_seconds": round(slot.data["acquired"] - slot.data["requested"], 3)},
               "exit_code": code, "checks": checks, "passed": all(checks.values()),
               "environment": {"platform": platform.platform(), "machine": platform.machine(),
                               "python": sys.version},

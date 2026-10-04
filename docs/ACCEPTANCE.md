@@ -1,5 +1,8 @@
 # 有界验收与证据口径
 
+当前验证/环境规则见 docs/WORKFLOW.md：轻量定向检查自主执行，完整verify自动排队；
+launch先做环境预检。该规则替代历史卡的人工数字窗口/主控复制预热要求，写路径和产品门控不变。
+
 ## 准备完成的定义
 
 | 准备项 | 实际产物 | 证据 |
@@ -26,7 +29,7 @@ build/dotnet；生产代码用build/dotnet及实际领域差分；工具变更�
 语义投影及其余来源核查。合同不成立应明确修订，不要求执行者无限修夹具。
 
 
-当前固定套件在 tasks.json：build 180 秒，dotnet 600 秒，tooling 180 秒，oracle 60 秒，handoff 60 秒。
+当前固定套件在 tasks.json：build 180 秒，dotnet 600 秒，tooling 300 秒，oracle 60 秒，handoff 60 秒。
 T105 额外必需 patched-oracle 60 秒，只检查预先生成并封存的完整隔离资产；无关基础卡不依赖它。
 global dotnet 直接绑定 patched 清单、实际工具/helper 及完整源/输出资产；
 尚未生成时仅记 MISSING，不要求无消费者的基础 checkout 提前生成或接受 patched。

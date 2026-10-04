@@ -12,14 +12,23 @@ from workboard.store import Board
 from workboard.scope import check_scope
 from workboard.coordinator import coordinator_packet
 from workboard.integration import review_packet
+from workboard.environment import prepare_environment, source_checkout
+from workboard.probes import run_probe
+from workboard.resources import validation_activity
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
     subs = parser.add_subparsers(dest="command", required=True)
-    for name in ("status", "ready", "check", "dispatch-plan", "coordinator"):
+    for name in ("status", "ready", "check", "dispatch-plan", "coordinator", "validation-status"):
         subs.add_parser(name)
+    prepare = subs.add_parser("prepare", help="Preflight this checkout without creating a model session")
+    prepare.add_argument("--project", help="New locked Probe project relative to this checkout")
+    probe = subs.add_parser("probe", help="Bounded development command, not acceptance evidence")
+    probe.add_argument("--timeout", type=int, default=120)
+    probe.add_argument("--trx", action="store_true")
+    probe.add_argument("argv", nargs=argparse.REMAINDER)
     verify = subs.add_parser("verify")
     verify.add_argument("suite")
     scope = subs.add_parser("scope")
@@ -62,6 +71,18 @@ def main():
             result = report(args.root, plan, tasks, board)
         elif command == "coordinator":
             result = coordinator_packet(args.root, plan, tasks, board)
+        elif command == "validation-status":
+            result = validation_activity(args.root)
+        elif command == "prepare":
+            result = prepare_environment(source_checkout(args.root), args.root,
+                                         plan.get("worker_environment", {}), project=args.project)
+            result = {"passed": result["passed"], "sdk": result["sdk"], "root": result["root"],
+                      "receipt": str(args.root / ".tools/environment/current.json")}
+        elif command == "probe":
+            argv = args.argv[1:] if args.argv[:1] == ["--"] else args.argv
+            result = run_probe(args.root, argv, args.timeout, require_trx=args.trx)
+            print(json.dumps(result, ensure_ascii=False, indent=2))
+            return 0 if result["passed"] else 1
         elif command == "coordinator-save":
             result = board.checkpoint_coordinator(args.owner, args.cursor, args.note)
         elif command == "review-packet":
@@ -120,6 +141,6 @@ if __name__ == "__main__":
     sys.stderr.reconfigure(encoding="utf-8")
     try:
         sys.exit(main())
-    except (ValueError, KeyError) as error:
+    except (ValueError, KeyError, TimeoutError) as error:
         print(str(error), file=sys.stderr)
         sys.exit(2)

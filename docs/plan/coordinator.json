@@ -14,7 +14,8 @@
     "docs/COORDINATION.md",
     "docs/ACCEPTANCE.md",
     "docs/plan/next-wave.md",
-    "docs/requests/T900/architecture-realignment.md"
+    "docs/requests/T900/architecture-realignment.md",
+    "docs/WORKFLOW.md"
   ],
   "first_wave_priority": [
     "T127",

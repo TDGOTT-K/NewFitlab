@@ -1,5 +1,8 @@
 # 会话协作协议
 
+当前验证/环境规则见 docs/WORKFLOW.md：轻量定向检查自主执行，完整verify自动排队；
+launch先做环境预检。该规则替代历史卡的人工数字窗口/主控复制预热要求，写路径和产品门控不变。
+
 ## 数据与责任
 
 `docs/plan/tasks.json` 是受版本控制的任务图、允许路径、阅读包和固定验收命令。
@@ -32,8 +35,8 @@ https://developers.openai.com/codex/noninteractive/ ，以及本机 `codex exec 
 本次执行显式开启 workspace-write 的网络访问以还原锁定依赖，
 NUGET_PACKAGES 指向各工作树内的 .tools/nuget-packages，不修改用户全局缓存或版本要求。
 主控用固定 SDK 和原生 NuGet 预热锁定包；launch 首次复制种子到任务缓存，恢复时不覆盖。
-NUGET_HTTP_CACHE_PATH 使用共享 Git 目录下 workboard-dependency-http 的原生索引/审计缓存，
-主控核对实际预热及新鲜时间，缓存/签名/审计获取失败仍是验收失败。
+新launch的NUGET_HTTP_CACHE_PATH使用本工作树.tools/nuget-http，预检执行原生locked还原；
+缓存/签名/审计失败阻止模型启动，原失败留证；旧运行身份不重写。
 每批派工及完整套件前先核共享HTTP四个原生索引/审计文件的实际新鲜时间；过期时由主控正常网络、
 固定SDK和任务实际两缓存执行locked restore刷新，核锁文件未变再放行。受限执行者不盲重复
 NU1900；原失败与旧缓存副本保留，不关闭审计/改源/TLS/锁或手改缓存时间。

@@ -8,6 +8,7 @@ import time
 from pathlib import Path
 
 from .model import git, packet, read_json, write_json
+from .environment import prepare_environment
 
 
 WORKER_MODEL = "gpt-6.1-sol"
@@ -101,7 +102,10 @@ def launch(root, plan, tasks, board, task_id, executable="codex", resume=False):
               "生成证据保留在工作树，不纳入源码提交；scope 由主控识别有效生成回执。\n"
               "最终 handoff 记录提交 HEAD、验收证据、已读主控消息序号与遗留问题。\n"
               "依赖缓存 NUGET_PACKAGES 已设为本工作树 .tools/nuget-packages；按固定 SDK/锁文件构建。\n"
-              "NUGET_HTTP_CACHE_PATH 指向共享 Git 目录的 workboard-dependency-http 原生缓存。\n"
+              "启用预检时NUGET_HTTP_CACHE_PATH为本树.tools/nuget-http，SDK/锁定还原/参考已预检。\n"
+              "轻量编译/定向测试用board probe自主执行，无需窗口批准；完整board verify自动排队。\n"
+              "新建Probe项目有锁文件后用board prepare --project 相对路径预热，无需主控复制或刷新缓存。\n"
+              "预检/开发回执不是产品验收，冻结资产不得改写或重建，首失败留证后定位。\n"
               "问题用 python scripts/board.py message 记录，主控处理；不要求用户转发消息。\n"
               "不要启动其他会话，不修改任务卡/门控，不自行集成主分支。\n"
               "执行者模型仅限 gpt-6.1-sol；不得另启或切换到 Astra。\n"
@@ -130,6 +134,23 @@ def launch(root, plan, tasks, board, task_id, executable="codex", resume=False):
     if previous:
         request["resumed_from"] = previous["claim"]["epoch"]
     write_json(run_dir / "request.json", request)
+    if plan.get("worker_environment"):
+        try:
+            preflight = prepare_environment(root, worktree, plan["worker_environment"],
+                                            output=run_dir / "preflight")
+            request["environment"] = preflight["environment"]
+            request["preflight"] = {"passed": True, "receipt": str(run_dir / "preflight/result.json")}
+            write_json(run_dir / "request.json", request)
+        except ValueError as error:
+            request["preflight"] = {"passed": False, "receipt": str(run_dir / "preflight/result.json")}
+            write_json(run_dir / "request.json", request)
+            with board.transaction():
+                board.db.execute("UPDATE claims SET state='blocked',details=? WHERE task=?",
+                                 (json.dumps(request), task_id))
+            # Resume logic also needs an explicit non-model exit receipt, not an invented model return.
+            write_json(run_dir / "exit.json", {"exit_code": 125, "timed_out": False,
+                       "worktree": str(worktree), "base": base, "error": str(error), "model_started": False})
+            raise
     wrapper = Path(root) / "scripts/worker_process.py"
     options = {"creationflags": subprocess.CREATE_NO_WINDOW} if sys.platform == "win32" else {}
     with (run_dir / "wrapper.log").open("wb") as log:
