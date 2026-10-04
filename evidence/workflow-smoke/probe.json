@@ -1,0 +1,36 @@
+{
+  "kind": "development_probe",
+  "acceptance_evidence": false,
+  "command": [
+    "D:\\AI\\GPT6\\N号引擎-维护-0.201-r45\\.tools\\dotnet\\dotnet.exe",
+    "test",
+    "tests/NEngine.Kernel.Tests/NEngine.Kernel.Tests.csproj",
+    "--no-restore",
+    "-c",
+    "Release",
+    "--filter",
+    "FullyQualifiedName~BoundaryBuffer",
+    "--logger",
+    "trx",
+    "--results-directory",
+    "D:\\AI\\Workspaces\\NewFitlab\\.worktrees\\workflow-validation\\artifacts\\probes\\5c0d912d9a204b15a2ede1f48cd45562",
+    "-p:",
+    "UseSharedCompilation=false"
+  ],
+  "head": "1d86760cb966c151352fb2d1d05f4028039f71ad",
+  "started": 1791128108.259079,
+  "passed": true,
+  "execution": {
+    "exit_code": 0,
+    "timed_out": false,
+    "seconds": 21.719
+  },
+  "resource_receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\18dd7e9a9d984195bb2d98e62c19c41e.json",
+  "tests": {
+    "total": 3,
+    "passed": 3,
+    "failed": 0,
+    "notExecuted": 0
+  },
+  "finished": 1791128134.399632
+}
