@@ -1633,7 +1633,8 @@
       "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json"]
   }
   ,{
-    "id": "T152", "title": "舰体allowlist与普通拒绝公开组合参考", "depends": ["T147", "T145", "T149"],
+    "id": "T152", "lifecycle": "historical", "title": "舰体allowlist与普通拒绝公开组合参考",
+    "depends": ["T147", "T145", "T149"],
     "read": [
       "AGENTS.md", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "docs/plan/next-wave.md",
       "docs/requests/T900/ordinary-hull-host-reference.md", "docs/specs/native-fit-instances.md",
