@@ -39,7 +39,7 @@ T150已从当前main真实启动6.1 Sol，先独立读取/实现，Probe及完�
 T151直接在原CompileWithInstallation绑定已有Plan.Diagnostics，不新增资格服务或重算技能；
 消费T149完整组合参考及T146原charge Host，两依赖当前证据accept后已真实启动6.1 Sol。
 与T150无API/写路径依赖，轻量实现可并行；有界优先级/来源/旧构造演进见ordinary-skill-host-binding。
-T152独立准备Hull与配对/状态/技能/安装/结构的九组合公开参考；消费T147/T145/T149参考，
+T152已真实启动6.1 Sol，独立准备Hull与配对/状态/技能/安装/结构的九组合公开参考；消费T147/T145/T149参考，
 不消费T150/T151草稿，目标拒绝与派生StoreCarrier的独立入口界限见ordinary-hull-host-reference。
 产品目标是第一条真实普通配装自动计算闭环，不再优先增加新的JSON/CLI包装层。
 
