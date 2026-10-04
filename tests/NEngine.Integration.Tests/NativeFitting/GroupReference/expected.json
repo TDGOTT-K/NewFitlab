@@ -1,0 +1,5227 @@
+{
+  "rifter-original": {
+    "Analysis": {
+      "StaticCoverageComplete": true,
+      "Resources": [
+        {
+          "Id": "cpu",
+          "Unit": "cpu",
+          "Used": "4040e00000000000",
+          "Capacity": "4060400000000000",
+          "Remaining": "4058100000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "powergrid",
+          "Unit": "pg",
+          "Used": "4010000000000000",
+          "Capacity": "4044800000000000",
+          "Remaining": "4042800000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "calibration",
+          "Unit": "scalar",
+          "Used": "0000000000000000",
+          "Capacity": "4079000000000000",
+          "Remaining": "4079000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "droneBay",
+          "Unit": "m3",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "droneBandwidth",
+          "Unit": "Mbit/s",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "activeDrones",
+          "Unit": "count",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "launcherHardpoints",
+          "Unit": "count",
+          "Used": "0000000000000000",
+          "Capacity": "4000000000000000",
+          "Remaining": "4000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "turretHardpoints",
+          "Unit": "count",
+          "Used": "4008000000000000",
+          "Capacity": "4008000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        }
+      ],
+      "Errors": [],
+      "Warnings": []
+    },
+    "Sources": {
+      "Hardpoints": [
+        {
+          "Marker": 40,
+          "Root": "ship/101",
+          "FittedInputOrder": [],
+          "FittedDisplayOrder": []
+        },
+        {
+          "Marker": 42,
+          "Root": "ship/102",
+          "FittedInputOrder": [
+            "gun1",
+            "gun2",
+            "gun3"
+          ],
+          "FittedDisplayOrder": [
+            "gun1",
+            "gun2",
+            "gun3"
+          ]
+        }
+      ],
+      "Groups": [
+        {
+          "GroupId": 55,
+          "InputIds": [
+            "gun1",
+            "gun2",
+            "gun3"
+          ],
+          "Quantity": [
+            "module.gun1/1544",
+            "module.gun2/1544",
+            "module.gun3/1544"
+          ],
+          "Online": [
+            "module.gun1/978",
+            "module.gun2/978",
+            "module.gun3/978"
+          ],
+          "Active": []
+        },
+        {
+          "GroupId": 59,
+          "InputIds": [
+            "gyro1"
+          ],
+          "Quantity": [
+            "module.gyro1/1544"
+          ],
+          "Online": [
+            "module.gyro1/978"
+          ],
+          "Active": []
+        }
+      ],
+      "RuleReadOrder": [
+        "ship/101",
+        "ship/102",
+        "module.gun1/1544",
+        "module.gun2/1544",
+        "module.gun3/1544",
+        "module.gun1/978",
+        "module.gun2/978",
+        "module.gun3/978",
+        "module.gyro1/1544",
+        "module.gyro1/978"
+      ],
+      "TracesInRuleOrder": [
+        {
+          "Key": "ship/101",
+          "AttributeId": 101,
+          "Name": "launcherSlotsLeft",
+          "UnitId": 141,
+          "BaseValue": "4000000000000000",
+          "Origin": "typeDogma:587:101",
+          "Value": "4000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "ship/102",
+          "AttributeId": 102,
+          "Name": "turretSlotsLeft",
+          "UnitId": 141,
+          "BaseValue": "4008000000000000",
+          "Origin": "typeDogma:587:102",
+          "Value": "4008000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.gun1/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "declared_dogma_default",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.gun2/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "declared_dogma_default",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.gun3/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "declared_dogma_default",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.gun1/978",
+          "AttributeId": 978,
+          "Name": "maxGroupOnline",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "declared_dogma_default",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.gun2/978",
+          "AttributeId": 978,
+          "Name": "maxGroupOnline",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "declared_dogma_default",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.gun3/978",
+          "AttributeId": 978,
+          "Name": "maxGroupOnline",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "declared_dogma_default",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.gyro1/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "declared_dogma_default",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.gyro1/978",
+          "AttributeId": 978,
+          "Name": "maxGroupOnline",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "declared_dogma_default",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        }
+      ]
+    },
+    "AnalyzeFailure": null
+  },
+  "caracal-original": {
+    "Analysis": {
+      "StaticCoverageComplete": true,
+      "Resources": [
+        {
+          "Id": "cpu",
+          "Unit": "cpu",
+          "Used": "406f400000000000",
+          "Capacity": "407ae00000000000",
+          "Remaining": "4066800000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "powergrid",
+          "Unit": "pg",
+          "Used": "407f400000000000",
+          "Capacity": "4083b00000000000",
+          "Remaining": "4060400000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "calibration",
+          "Unit": "scalar",
+          "Used": "0000000000000000",
+          "Capacity": "4079000000000000",
+          "Remaining": "4079000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "droneBay",
+          "Unit": "m3",
+          "Used": "0000000000000000",
+          "Capacity": "4024000000000000",
+          "Remaining": "4024000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "droneBandwidth",
+          "Unit": "Mbit/s",
+          "Used": "0000000000000000",
+          "Capacity": "4024000000000000",
+          "Remaining": "4024000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "activeDrones",
+          "Unit": "count",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "launcherHardpoints",
+          "Unit": "count",
+          "Used": "4014000000000000",
+          "Capacity": "4014000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "turretHardpoints",
+          "Unit": "count",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        }
+      ],
+      "Errors": [],
+      "Warnings": []
+    },
+    "Sources": {
+      "Hardpoints": [
+        {
+          "Marker": 40,
+          "Root": "ship/101",
+          "FittedInputOrder": [
+            "launcher1",
+            "launcher2",
+            "launcher3",
+            "launcher4",
+            "launcher5"
+          ],
+          "FittedDisplayOrder": [
+            "launcher1",
+            "launcher2",
+            "launcher3",
+            "launcher4",
+            "launcher5"
+          ]
+        },
+        {
+          "Marker": 42,
+          "Root": "ship/102",
+          "FittedInputOrder": [],
+          "FittedDisplayOrder": []
+        }
+      ],
+      "Groups": [
+        {
+          "GroupId": 510,
+          "InputIds": [
+            "launcher1",
+            "launcher2",
+            "launcher3",
+            "launcher4",
+            "launcher5"
+          ],
+          "Quantity": [
+            "module.launcher1/1544",
+            "module.launcher2/1544",
+            "module.launcher3/1544",
+            "module.launcher4/1544",
+            "module.launcher5/1544"
+          ],
+          "Online": [
+            "module.launcher1/978",
+            "module.launcher2/978",
+            "module.launcher3/978",
+            "module.launcher4/978",
+            "module.launcher5/978"
+          ],
+          "Active": []
+        }
+      ],
+      "RuleReadOrder": [
+        "ship/101",
+        "ship/102",
+        "module.launcher1/1544",
+        "module.launcher2/1544",
+        "module.launcher3/1544",
+        "module.launcher4/1544",
+        "module.launcher5/1544",
+        "module.launcher1/978",
+        "module.launcher2/978",
+        "module.launcher3/978",
+        "module.launcher4/978",
+        "module.launcher5/978"
+      ],
+      "TracesInRuleOrder": [
+        {
+          "Key": "ship/101",
+          "AttributeId": 101,
+          "Name": "launcherSlotsLeft",
+          "UnitId": 141,
+          "BaseValue": "4014000000000000",
+          "Origin": "typeDogma:621:101",
+          "Value": "4014000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "ship/102",
+          "AttributeId": 102,
+          "Name": "turretSlotsLeft",
+          "UnitId": 141,
+          "BaseValue": "0000000000000000",
+          "Origin": "typeDogma:621:102",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.launcher1/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "declared_dogma_default",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.launcher2/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "declared_dogma_default",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.launcher3/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "declared_dogma_default",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.launcher4/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "declared_dogma_default",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.launcher5/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "declared_dogma_default",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.launcher1/978",
+          "AttributeId": 978,
+          "Name": "maxGroupOnline",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "declared_dogma_default",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.launcher2/978",
+          "AttributeId": 978,
+          "Name": "maxGroupOnline",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "declared_dogma_default",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.launcher3/978",
+          "AttributeId": 978,
+          "Name": "maxGroupOnline",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "declared_dogma_default",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.launcher4/978",
+          "AttributeId": 978,
+          "Name": "maxGroupOnline",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "declared_dogma_default",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.launcher5/978",
+          "AttributeId": 978,
+          "Name": "maxGroupOnline",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "declared_dogma_default",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        }
+      ]
+    },
+    "AnalyzeFailure": null
+  },
+  "three-rig": {
+    "Analysis": {
+      "StaticCoverageComplete": true,
+      "Resources": [
+        {
+          "Id": "cpu",
+          "Unit": "cpu",
+          "Used": "4040e00000000000",
+          "Capacity": "4060400000000000",
+          "Remaining": "4058100000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "powergrid",
+          "Unit": "pg",
+          "Used": "4011333333333334",
+          "Capacity": "4044800000000000",
+          "Remaining": "404259999999999a",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "calibration",
+          "Unit": "scalar",
+          "Used": "406f400000000000",
+          "Capacity": "4079000000000000",
+          "Remaining": "4062c00000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "droneBay",
+          "Unit": "m3",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "droneBandwidth",
+          "Unit": "Mbit/s",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "activeDrones",
+          "Unit": "count",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "launcherHardpoints",
+          "Unit": "count",
+          "Used": "0000000000000000",
+          "Capacity": "4000000000000000",
+          "Remaining": "4000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "turretHardpoints",
+          "Unit": "count",
+          "Used": "4008000000000000",
+          "Capacity": "4008000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        }
+      ],
+      "Errors": [
+        {
+          "Code": "RIG_SIZE",
+          "Message": "Rig size does not match this hull.",
+          "InstanceId": "rigA",
+          "Details": {
+            "FieldPath": null,
+            "TypeId": null,
+            "InstanceId": "rigA",
+            "ResourceId": null,
+            "Used": null,
+            "Limit": null,
+            "SkillTypeId": null,
+            "Dependencies": [
+              "ship/1547",
+              "module.rigA/1547"
+            ]
+          }
+        },
+        {
+          "Code": "RIG_SIZE",
+          "Message": "Rig size does not match this hull.",
+          "InstanceId": "rigM",
+          "Details": {
+            "FieldPath": null,
+            "TypeId": null,
+            "InstanceId": "rigM",
+            "ResourceId": null,
+            "Used": null,
+            "Limit": null,
+            "SkillTypeId": null,
+            "Dependencies": [
+              "ship/1547",
+              "module.rigM/1547"
+            ]
+          }
+        },
+        {
+          "Code": "QUANTITY_LIMIT",
+          "Message": "group 1308",
+          "InstanceId": null,
+          "Details": {
+            "FieldPath": null,
+            "TypeId": null,
+            "InstanceId": null,
+            "ResourceId": null,
+            "Used": null,
+            "Limit": null,
+            "SkillTypeId": null,
+            "Dependencies": [
+              "module.rigA/1544",
+              "module.rigM/1544"
+            ]
+          }
+        }
+      ],
+      "Warnings": []
+    },
+    "Sources": {
+      "Hardpoints": [
+        {
+          "Marker": 40,
+          "Root": "ship/101",
+          "FittedInputOrder": [],
+          "FittedDisplayOrder": []
+        },
+        {
+          "Marker": 42,
+          "Root": "ship/102",
+          "FittedInputOrder": [
+            "gun1",
+            "gun2",
+            "gun3"
+          ],
+          "FittedDisplayOrder": [
+            "gun1",
+            "gun2",
+            "gun3"
+          ]
+        }
+      ],
+      "Groups": [
+        {
+          "GroupId": 55,
+          "InputIds": [
+            "gun1",
+            "gun2",
+            "gun3"
+          ],
+          "Quantity": [
+            "module.gun1/1544",
+            "module.gun2/1544",
+            "module.gun3/1544"
+          ],
+          "Online": [
+            "module.gun1/978",
+            "module.gun2/978",
+            "module.gun3/978"
+          ],
+          "Active": []
+        },
+        {
+          "GroupId": 59,
+          "InputIds": [
+            "gyro1"
+          ],
+          "Quantity": [
+            "module.gyro1/1544"
+          ],
+          "Online": [
+            "module.gyro1/978"
+          ],
+          "Active": []
+        },
+        {
+          "GroupId": 777,
+          "InputIds": [
+            "rigZ"
+          ],
+          "Quantity": [
+            "module.rigZ/1544"
+          ],
+          "Online": [
+            "module.rigZ/978"
+          ],
+          "Active": []
+        },
+        {
+          "GroupId": 1308,
+          "InputIds": [
+            "rigA",
+            "rigM"
+          ],
+          "Quantity": [
+            "module.rigA/1544",
+            "module.rigM/1544"
+          ],
+          "Online": [
+            "module.rigA/978",
+            "module.rigM/978"
+          ],
+          "Active": []
+        }
+      ],
+      "RuleReadOrder": [
+        "ship/101",
+        "ship/102",
+        "module.gun1/1544",
+        "module.gun2/1544",
+        "module.gun3/1544",
+        "module.gun1/978",
+        "module.gun2/978",
+        "module.gun3/978",
+        "module.gyro1/1544",
+        "module.gyro1/978",
+        "module.rigZ/1544",
+        "module.rigZ/978",
+        "module.rigA/1544",
+        "module.rigM/1544",
+        "module.rigA/978",
+        "module.rigM/978"
+      ],
+      "TracesInRuleOrder": [
+        {
+          "Key": "ship/101",
+          "AttributeId": 101,
+          "Name": "launcherSlotsLeft",
+          "UnitId": 141,
+          "BaseValue": "4000000000000000",
+          "Origin": "typeDogma:587:101",
+          "Value": "4000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "ship/102",
+          "AttributeId": 102,
+          "Name": "turretSlotsLeft",
+          "UnitId": 141,
+          "BaseValue": "4008000000000000",
+          "Origin": "typeDogma:587:102",
+          "Value": "4008000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.gun1/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "declared_dogma_default",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.gun2/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "declared_dogma_default",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.gun3/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "declared_dogma_default",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.gun1/978",
+          "AttributeId": 978,
+          "Name": "maxGroupOnline",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "declared_dogma_default",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.gun2/978",
+          "AttributeId": 978,
+          "Name": "maxGroupOnline",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "declared_dogma_default",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.gun3/978",
+          "AttributeId": 978,
+          "Name": "maxGroupOnline",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "declared_dogma_default",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.gyro1/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "declared_dogma_default",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.gyro1/978",
+          "AttributeId": 978,
+          "Name": "maxGroupOnline",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "declared_dogma_default",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.rigZ/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "declared_dogma_default",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.rigZ/978",
+          "AttributeId": 978,
+          "Name": "maxGroupOnline",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "declared_dogma_default",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.rigA/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "3ff0000000000000",
+          "Origin": "typeDogma:34268:1544",
+          "Value": "3ff0000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.rigM/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "3ff0000000000000",
+          "Origin": "typeDogma:34268:1544",
+          "Value": "3ff0000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.rigA/978",
+          "AttributeId": 978,
+          "Name": "maxGroupOnline",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "declared_dogma_default",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.rigM/978",
+          "AttributeId": 978,
+          "Name": "maxGroupOnline",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "declared_dogma_default",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        }
+      ]
+    },
+    "AnalyzeFailure": null
+  },
+  "turret-over-offline": {
+    "Analysis": {
+      "StaticCoverageComplete": true,
+      "Resources": [
+        {
+          "Id": "cpu",
+          "Unit": "cpu",
+          "Used": "403f800000000000",
+          "Capacity": "4060400000000000",
+          "Remaining": "4058a00000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "powergrid",
+          "Unit": "pg",
+          "Used": "4008000000000000",
+          "Capacity": "4044800000000000",
+          "Remaining": "4043000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "calibration",
+          "Unit": "scalar",
+          "Used": "0000000000000000",
+          "Capacity": "4079000000000000",
+          "Remaining": "4079000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "droneBay",
+          "Unit": "m3",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "droneBandwidth",
+          "Unit": "Mbit/s",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "activeDrones",
+          "Unit": "count",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "launcherHardpoints",
+          "Unit": "count",
+          "Used": "0000000000000000",
+          "Capacity": "4000000000000000",
+          "Remaining": "4000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "turretHardpoints",
+          "Unit": "count",
+          "Used": "4008000000000000",
+          "Capacity": "4000000000000000",
+          "Remaining": "bff0000000000000",
+          "WithinCapacity": false
+        }
+      ],
+      "Errors": [
+        {
+          "Code": "HARDPOINT_LIMIT",
+          "Message": "turret: 3 > 2; fitted modules: weaponA, weaponM, weaponZ",
+          "InstanceId": null,
+          "Details": {
+            "FieldPath": "/items",
+            "TypeId": 587,
+            "InstanceId": null,
+            "ResourceId": "turretHardpoints",
+            "Used": "4008000000000000",
+            "Limit": "4000000000000000",
+            "SkillTypeId": null,
+            "Dependencies": [
+              "ship/102"
+            ]
+          }
+        }
+      ],
+      "Warnings": []
+    },
+    "Sources": {
+      "Hardpoints": [
+        {
+          "Marker": 40,
+          "Root": "ship/101",
+          "FittedInputOrder": [],
+          "FittedDisplayOrder": []
+        },
+        {
+          "Marker": 42,
+          "Root": "ship/102",
+          "FittedInputOrder": [
+            "weaponZ",
+            "weaponA",
+            "weaponM"
+          ],
+          "FittedDisplayOrder": [
+            "weaponA",
+            "weaponM",
+            "weaponZ"
+          ]
+        }
+      ],
+      "Groups": [
+        {
+          "GroupId": 55,
+          "InputIds": [
+            "weaponZ",
+            "weaponA",
+            "weaponM"
+          ],
+          "Quantity": [
+            "module.weaponZ/1544",
+            "module.weaponA/1544",
+            "module.weaponM/1544"
+          ],
+          "Online": [
+            "module.weaponZ/978",
+            "module.weaponA/978"
+          ],
+          "Active": []
+        },
+        {
+          "GroupId": 59,
+          "InputIds": [
+            "gyro1"
+          ],
+          "Quantity": [
+            "module.gyro1/1544"
+          ],
+          "Online": [
+            "module.gyro1/978"
+          ],
+          "Active": []
+        }
+      ],
+      "RuleReadOrder": [
+        "ship/101",
+        "ship/102",
+        "module.weaponZ/1544",
+        "module.weaponA/1544",
+        "module.weaponM/1544",
+        "module.weaponZ/978",
+        "module.weaponA/978",
+        "module.gyro1/1544",
+        "module.gyro1/978"
+      ],
+      "TracesInRuleOrder": [
+        {
+          "Key": "ship/101",
+          "AttributeId": 101,
+          "Name": "launcherSlotsLeft",
+          "UnitId": 141,
+          "BaseValue": "4000000000000000",
+          "Origin": "typeDogma:587:101",
+          "Value": "4000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "ship/102",
+          "AttributeId": 102,
+          "Name": "turretSlotsLeft",
+          "UnitId": 141,
+          "BaseValue": "4000000000000000",
+          "Origin": "typeDogma:587:102",
+          "Value": "4000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponZ/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "declared_dogma_default",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponA/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "declared_dogma_default",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponM/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "declared_dogma_default",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponZ/978",
+          "AttributeId": 978,
+          "Name": "maxGroupOnline",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "declared_dogma_default",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponA/978",
+          "AttributeId": 978,
+          "Name": "maxGroupOnline",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "declared_dogma_default",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.gyro1/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "declared_dogma_default",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.gyro1/978",
+          "AttributeId": 978,
+          "Name": "maxGroupOnline",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "declared_dogma_default",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        }
+      ]
+    },
+    "AnalyzeFailure": null
+  },
+  "launcher-over-reversed": {
+    "Analysis": {
+      "StaticCoverageComplete": true,
+      "Resources": [
+        {
+          "Id": "cpu",
+          "Unit": "cpu",
+          "Used": "406f400000000000",
+          "Capacity": "407ae00000000000",
+          "Remaining": "4066800000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "powergrid",
+          "Unit": "pg",
+          "Used": "407f400000000000",
+          "Capacity": "4083b00000000000",
+          "Remaining": "4060400000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "calibration",
+          "Unit": "scalar",
+          "Used": "0000000000000000",
+          "Capacity": "4079000000000000",
+          "Remaining": "4079000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "droneBay",
+          "Unit": "m3",
+          "Used": "0000000000000000",
+          "Capacity": "4024000000000000",
+          "Remaining": "4024000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "droneBandwidth",
+          "Unit": "Mbit/s",
+          "Used": "0000000000000000",
+          "Capacity": "4024000000000000",
+          "Remaining": "4024000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "activeDrones",
+          "Unit": "count",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "launcherHardpoints",
+          "Unit": "count",
+          "Used": "4014000000000000",
+          "Capacity": "4010000000000000",
+          "Remaining": "bff0000000000000",
+          "WithinCapacity": false
+        },
+        {
+          "Id": "turretHardpoints",
+          "Unit": "count",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        }
+      ],
+      "Errors": [
+        {
+          "Code": "HARDPOINT_LIMIT",
+          "Message": "launcher: 5 > 4; fitted modules: launcher4, launcher5, weaponA, weaponM, weaponZ",
+          "InstanceId": null,
+          "Details": {
+            "FieldPath": "/items",
+            "TypeId": 621,
+            "InstanceId": null,
+            "ResourceId": "launcherHardpoints",
+            "Used": "4014000000000000",
+            "Limit": "4010000000000000",
+            "SkillTypeId": null,
+            "Dependencies": [
+              "ship/101"
+            ]
+          }
+        }
+      ],
+      "Warnings": []
+    },
+    "Sources": {
+      "Hardpoints": [
+        {
+          "Marker": 40,
+          "Root": "ship/101",
+          "FittedInputOrder": [
+            "launcher5",
+            "launcher4",
+            "weaponM",
+            "weaponA",
+            "weaponZ"
+          ],
+          "FittedDisplayOrder": [
+            "launcher4",
+            "launcher5",
+            "weaponA",
+            "weaponM",
+            "weaponZ"
+          ]
+        },
+        {
+          "Marker": 42,
+          "Root": "ship/102",
+          "FittedInputOrder": [],
+          "FittedDisplayOrder": []
+        }
+      ],
+      "Groups": [
+        {
+          "GroupId": 510,
+          "InputIds": [
+            "launcher5",
+            "launcher4",
+            "weaponM",
+            "weaponA",
+            "weaponZ"
+          ],
+          "Quantity": [
+            "module.launcher5/1544",
+            "module.launcher4/1544",
+            "module.weaponM/1544",
+            "module.weaponA/1544",
+            "module.weaponZ/1544"
+          ],
+          "Online": [
+            "module.launcher5/978",
+            "module.launcher4/978",
+            "module.weaponM/978",
+            "module.weaponA/978",
+            "module.weaponZ/978"
+          ],
+          "Active": []
+        }
+      ],
+      "RuleReadOrder": [
+        "ship/101",
+        "ship/102",
+        "module.launcher5/1544",
+        "module.launcher4/1544",
+        "module.weaponM/1544",
+        "module.weaponA/1544",
+        "module.weaponZ/1544",
+        "module.launcher5/978",
+        "module.launcher4/978",
+        "module.weaponM/978",
+        "module.weaponA/978",
+        "module.weaponZ/978"
+      ],
+      "TracesInRuleOrder": [
+        {
+          "Key": "ship/101",
+          "AttributeId": 101,
+          "Name": "launcherSlotsLeft",
+          "UnitId": 141,
+          "BaseValue": "4010000000000000",
+          "Origin": "typeDogma:621:101",
+          "Value": "4010000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "ship/102",
+          "AttributeId": 102,
+          "Name": "turretSlotsLeft",
+          "UnitId": 141,
+          "BaseValue": "0000000000000000",
+          "Origin": "typeDogma:621:102",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.launcher5/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "declared_dogma_default",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.launcher4/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "declared_dogma_default",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponM/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "declared_dogma_default",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponA/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "declared_dogma_default",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponZ/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "declared_dogma_default",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.launcher5/978",
+          "AttributeId": 978,
+          "Name": "maxGroupOnline",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "declared_dogma_default",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.launcher4/978",
+          "AttributeId": 978,
+          "Name": "maxGroupOnline",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "declared_dogma_default",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponM/978",
+          "AttributeId": 978,
+          "Name": "maxGroupOnline",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "declared_dogma_default",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponA/978",
+          "AttributeId": 978,
+          "Name": "maxGroupOnline",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "declared_dogma_default",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponZ/978",
+          "AttributeId": 978,
+          "Name": "maxGroupOnline",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "declared_dogma_default",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        }
+      ]
+    },
+    "AnalyzeFailure": null
+  },
+  "group-exact": {
+    "Analysis": {
+      "StaticCoverageComplete": true,
+      "Resources": [
+        {
+          "Id": "cpu",
+          "Unit": "cpu",
+          "Used": "4040e00000000000",
+          "Capacity": "4060400000000000",
+          "Remaining": "4058100000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "powergrid",
+          "Unit": "pg",
+          "Used": "4010000000000000",
+          "Capacity": "4044800000000000",
+          "Remaining": "4042800000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "calibration",
+          "Unit": "scalar",
+          "Used": "0000000000000000",
+          "Capacity": "4079000000000000",
+          "Remaining": "4079000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "droneBay",
+          "Unit": "m3",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "droneBandwidth",
+          "Unit": "Mbit/s",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "activeDrones",
+          "Unit": "count",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "launcherHardpoints",
+          "Unit": "count",
+          "Used": "0000000000000000",
+          "Capacity": "4000000000000000",
+          "Remaining": "4000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "turretHardpoints",
+          "Unit": "count",
+          "Used": "4008000000000000",
+          "Capacity": "4008000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        }
+      ],
+      "Errors": [],
+      "Warnings": []
+    },
+    "Sources": {
+      "Hardpoints": [
+        {
+          "Marker": 40,
+          "Root": "ship/101",
+          "FittedInputOrder": [],
+          "FittedDisplayOrder": []
+        },
+        {
+          "Marker": 42,
+          "Root": "ship/102",
+          "FittedInputOrder": [
+            "weaponZ",
+            "weaponA",
+            "weaponM"
+          ],
+          "FittedDisplayOrder": [
+            "weaponA",
+            "weaponM",
+            "weaponZ"
+          ]
+        }
+      ],
+      "Groups": [
+        {
+          "GroupId": 55,
+          "InputIds": [
+            "weaponZ",
+            "weaponA",
+            "weaponM"
+          ],
+          "Quantity": [
+            "module.weaponZ/1544",
+            "module.weaponA/1544",
+            "module.weaponM/1544"
+          ],
+          "Online": [
+            "module.weaponZ/978",
+            "module.weaponA/978",
+            "module.weaponM/978"
+          ],
+          "Active": [
+            "module.weaponZ/763",
+            "module.weaponA/763"
+          ]
+        },
+        {
+          "GroupId": 59,
+          "InputIds": [
+            "gyro1"
+          ],
+          "Quantity": [
+            "module.gyro1/1544"
+          ],
+          "Online": [
+            "module.gyro1/978"
+          ],
+          "Active": []
+        }
+      ],
+      "RuleReadOrder": [
+        "ship/101",
+        "ship/102",
+        "module.weaponZ/1544",
+        "module.weaponA/1544",
+        "module.weaponM/1544",
+        "module.weaponZ/978",
+        "module.weaponA/978",
+        "module.weaponM/978",
+        "module.weaponZ/763",
+        "module.weaponA/763",
+        "module.gyro1/1544",
+        "module.gyro1/978"
+      ],
+      "TracesInRuleOrder": [
+        {
+          "Key": "ship/101",
+          "AttributeId": 101,
+          "Name": "launcherSlotsLeft",
+          "UnitId": 141,
+          "BaseValue": "4000000000000000",
+          "Origin": "typeDogma:587:101",
+          "Value": "4000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "ship/102",
+          "AttributeId": 102,
+          "Name": "turretSlotsLeft",
+          "UnitId": 141,
+          "BaseValue": "4008000000000000",
+          "Origin": "typeDogma:587:102",
+          "Value": "4008000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponZ/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "4008000000000000",
+          "Origin": "typeDogma:484:1544",
+          "Value": "4008000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponA/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "4008000000000000",
+          "Origin": "typeDogma:484:1544",
+          "Value": "4008000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponM/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "4008000000000000",
+          "Origin": "typeDogma:484:1544",
+          "Value": "4008000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponZ/978",
+          "AttributeId": 978,
+          "Name": "maxGroupOnline",
+          "UnitId": null,
+          "BaseValue": "4008000000000000",
+          "Origin": "typeDogma:484:978",
+          "Value": "4008000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponA/978",
+          "AttributeId": 978,
+          "Name": "maxGroupOnline",
+          "UnitId": null,
+          "BaseValue": "4008000000000000",
+          "Origin": "typeDogma:484:978",
+          "Value": "4008000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponM/978",
+          "AttributeId": 978,
+          "Name": "maxGroupOnline",
+          "UnitId": null,
+          "BaseValue": "4008000000000000",
+          "Origin": "typeDogma:484:978",
+          "Value": "4008000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponZ/763",
+          "AttributeId": 763,
+          "Name": "maxGroupActive",
+          "UnitId": null,
+          "BaseValue": "4000000000000000",
+          "Origin": "typeDogma:484:763",
+          "Value": "4000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponA/763",
+          "AttributeId": 763,
+          "Name": "maxGroupActive",
+          "UnitId": null,
+          "BaseValue": "4000000000000000",
+          "Origin": "typeDogma:484:763",
+          "Value": "4000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.gyro1/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "declared_dogma_default",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.gyro1/978",
+          "AttributeId": 978,
+          "Name": "maxGroupOnline",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "declared_dogma_default",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        }
+      ]
+    },
+    "AnalyzeFailure": null
+  },
+  "group-exceeded": {
+    "Analysis": {
+      "StaticCoverageComplete": true,
+      "Resources": [
+        {
+          "Id": "cpu",
+          "Unit": "cpu",
+          "Used": "4040e00000000000",
+          "Capacity": "4060400000000000",
+          "Remaining": "4058100000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "powergrid",
+          "Unit": "pg",
+          "Used": "4010000000000000",
+          "Capacity": "4044800000000000",
+          "Remaining": "4042800000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "calibration",
+          "Unit": "scalar",
+          "Used": "0000000000000000",
+          "Capacity": "4079000000000000",
+          "Remaining": "4079000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "droneBay",
+          "Unit": "m3",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "droneBandwidth",
+          "Unit": "Mbit/s",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "activeDrones",
+          "Unit": "count",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "launcherHardpoints",
+          "Unit": "count",
+          "Used": "0000000000000000",
+          "Capacity": "4000000000000000",
+          "Remaining": "4000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "turretHardpoints",
+          "Unit": "count",
+          "Used": "4008000000000000",
+          "Capacity": "4008000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        }
+      ],
+      "Errors": [
+        {
+          "Code": "QUANTITY_LIMIT",
+          "Message": "group 55",
+          "InstanceId": null,
+          "Details": {
+            "FieldPath": null,
+            "TypeId": null,
+            "InstanceId": null,
+            "ResourceId": null,
+            "Used": null,
+            "Limit": null,
+            "SkillTypeId": null,
+            "Dependencies": [
+              "module.weaponZ/1544",
+              "module.weaponA/1544",
+              "module.weaponM/1544"
+            ]
+          }
+        },
+        {
+          "Code": "ONLINE_GROUP_LIMIT",
+          "Message": "group 55",
+          "InstanceId": null,
+          "Details": {
+            "FieldPath": null,
+            "TypeId": null,
+            "InstanceId": null,
+            "ResourceId": null,
+            "Used": null,
+            "Limit": null,
+            "SkillTypeId": null,
+            "Dependencies": [
+              "module.weaponZ/978",
+              "module.weaponA/978",
+              "module.weaponM/978"
+            ]
+          }
+        },
+        {
+          "Code": "ACTIVE_GROUP_LIMIT",
+          "Message": "group 55",
+          "InstanceId": null,
+          "Details": {
+            "FieldPath": null,
+            "TypeId": null,
+            "InstanceId": null,
+            "ResourceId": null,
+            "Used": null,
+            "Limit": null,
+            "SkillTypeId": null,
+            "Dependencies": [
+              "module.weaponZ/763",
+              "module.weaponA/763"
+            ]
+          }
+        }
+      ],
+      "Warnings": []
+    },
+    "Sources": {
+      "Hardpoints": [
+        {
+          "Marker": 40,
+          "Root": "ship/101",
+          "FittedInputOrder": [],
+          "FittedDisplayOrder": []
+        },
+        {
+          "Marker": 42,
+          "Root": "ship/102",
+          "FittedInputOrder": [
+            "weaponZ",
+            "weaponA",
+            "weaponM"
+          ],
+          "FittedDisplayOrder": [
+            "weaponA",
+            "weaponM",
+            "weaponZ"
+          ]
+        }
+      ],
+      "Groups": [
+        {
+          "GroupId": 55,
+          "InputIds": [
+            "weaponZ",
+            "weaponA",
+            "weaponM"
+          ],
+          "Quantity": [
+            "module.weaponZ/1544",
+            "module.weaponA/1544",
+            "module.weaponM/1544"
+          ],
+          "Online": [
+            "module.weaponZ/978",
+            "module.weaponA/978",
+            "module.weaponM/978"
+          ],
+          "Active": [
+            "module.weaponZ/763",
+            "module.weaponA/763"
+          ]
+        },
+        {
+          "GroupId": 59,
+          "InputIds": [
+            "gyro1"
+          ],
+          "Quantity": [
+            "module.gyro1/1544"
+          ],
+          "Online": [
+            "module.gyro1/978"
+          ],
+          "Active": []
+        }
+      ],
+      "RuleReadOrder": [
+        "ship/101",
+        "ship/102",
+        "module.weaponZ/1544",
+        "module.weaponA/1544",
+        "module.weaponM/1544",
+        "module.weaponZ/978",
+        "module.weaponA/978",
+        "module.weaponM/978",
+        "module.weaponZ/763",
+        "module.weaponA/763",
+        "module.gyro1/1544",
+        "module.gyro1/978"
+      ],
+      "TracesInRuleOrder": [
+        {
+          "Key": "ship/101",
+          "AttributeId": 101,
+          "Name": "launcherSlotsLeft",
+          "UnitId": 141,
+          "BaseValue": "4000000000000000",
+          "Origin": "typeDogma:587:101",
+          "Value": "4000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "ship/102",
+          "AttributeId": 102,
+          "Name": "turretSlotsLeft",
+          "UnitId": 141,
+          "BaseValue": "4008000000000000",
+          "Origin": "typeDogma:587:102",
+          "Value": "4008000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponZ/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "4000000000000000",
+          "Origin": "typeDogma:484:1544",
+          "Value": "4000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponA/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "4000000000000000",
+          "Origin": "typeDogma:484:1544",
+          "Value": "4000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponM/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "4000000000000000",
+          "Origin": "typeDogma:484:1544",
+          "Value": "4000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponZ/978",
+          "AttributeId": 978,
+          "Name": "maxGroupOnline",
+          "UnitId": null,
+          "BaseValue": "4000000000000000",
+          "Origin": "typeDogma:484:978",
+          "Value": "4000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponA/978",
+          "AttributeId": 978,
+          "Name": "maxGroupOnline",
+          "UnitId": null,
+          "BaseValue": "4000000000000000",
+          "Origin": "typeDogma:484:978",
+          "Value": "4000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponM/978",
+          "AttributeId": 978,
+          "Name": "maxGroupOnline",
+          "UnitId": null,
+          "BaseValue": "4000000000000000",
+          "Origin": "typeDogma:484:978",
+          "Value": "4000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponZ/763",
+          "AttributeId": 763,
+          "Name": "maxGroupActive",
+          "UnitId": null,
+          "BaseValue": "3ff0000000000000",
+          "Origin": "typeDogma:484:763",
+          "Value": "3ff0000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponA/763",
+          "AttributeId": 763,
+          "Name": "maxGroupActive",
+          "UnitId": null,
+          "BaseValue": "3ff0000000000000",
+          "Origin": "typeDogma:484:763",
+          "Value": "3ff0000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.gyro1/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "declared_dogma_default",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.gyro1/978",
+          "AttributeId": 978,
+          "Name": "maxGroupOnline",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "declared_dogma_default",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        }
+      ]
+    },
+    "AnalyzeFailure": null
+  },
+  "offline-excluded": {
+    "Analysis": {
+      "StaticCoverageComplete": true,
+      "Resources": [
+        {
+          "Id": "cpu",
+          "Unit": "cpu",
+          "Used": "403f800000000000",
+          "Capacity": "4060400000000000",
+          "Remaining": "4058a00000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "powergrid",
+          "Unit": "pg",
+          "Used": "4008000000000000",
+          "Capacity": "4044800000000000",
+          "Remaining": "4043000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "calibration",
+          "Unit": "scalar",
+          "Used": "0000000000000000",
+          "Capacity": "4079000000000000",
+          "Remaining": "4079000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "droneBay",
+          "Unit": "m3",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "droneBandwidth",
+          "Unit": "Mbit/s",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "activeDrones",
+          "Unit": "count",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "launcherHardpoints",
+          "Unit": "count",
+          "Used": "0000000000000000",
+          "Capacity": "4000000000000000",
+          "Remaining": "4000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "turretHardpoints",
+          "Unit": "count",
+          "Used": "4008000000000000",
+          "Capacity": "4008000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        }
+      ],
+      "Errors": [],
+      "Warnings": []
+    },
+    "Sources": {
+      "Hardpoints": [
+        {
+          "Marker": 40,
+          "Root": "ship/101",
+          "FittedInputOrder": [],
+          "FittedDisplayOrder": []
+        },
+        {
+          "Marker": 42,
+          "Root": "ship/102",
+          "FittedInputOrder": [
+            "weaponZ",
+            "weaponA",
+            "weaponM"
+          ],
+          "FittedDisplayOrder": [
+            "weaponA",
+            "weaponM",
+            "weaponZ"
+          ]
+        }
+      ],
+      "Groups": [
+        {
+          "GroupId": 55,
+          "InputIds": [
+            "weaponZ",
+            "weaponA",
+            "weaponM"
+          ],
+          "Quantity": [
+            "module.weaponZ/1544",
+            "module.weaponA/1544",
+            "module.weaponM/1544"
+          ],
+          "Online": [
+            "module.weaponZ/978",
+            "module.weaponA/978"
+          ],
+          "Active": [
+            "module.weaponZ/763",
+            "module.weaponA/763"
+          ]
+        },
+        {
+          "GroupId": 59,
+          "InputIds": [
+            "gyro1"
+          ],
+          "Quantity": [
+            "module.gyro1/1544"
+          ],
+          "Online": [
+            "module.gyro1/978"
+          ],
+          "Active": []
+        }
+      ],
+      "RuleReadOrder": [
+        "ship/101",
+        "ship/102",
+        "module.weaponZ/1544",
+        "module.weaponA/1544",
+        "module.weaponM/1544",
+        "module.weaponZ/978",
+        "module.weaponA/978",
+        "module.weaponZ/763",
+        "module.weaponA/763",
+        "module.gyro1/1544",
+        "module.gyro1/978"
+      ],
+      "TracesInRuleOrder": [
+        {
+          "Key": "ship/101",
+          "AttributeId": 101,
+          "Name": "launcherSlotsLeft",
+          "UnitId": 141,
+          "BaseValue": "4000000000000000",
+          "Origin": "typeDogma:587:101",
+          "Value": "4000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "ship/102",
+          "AttributeId": 102,
+          "Name": "turretSlotsLeft",
+          "UnitId": 141,
+          "BaseValue": "4008000000000000",
+          "Origin": "typeDogma:587:102",
+          "Value": "4008000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponZ/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "4008000000000000",
+          "Origin": "typeDogma:484:1544",
+          "Value": "4008000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponA/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "4008000000000000",
+          "Origin": "typeDogma:484:1544",
+          "Value": "4008000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponM/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "4008000000000000",
+          "Origin": "typeDogma:484:1544",
+          "Value": "4008000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponZ/978",
+          "AttributeId": 978,
+          "Name": "maxGroupOnline",
+          "UnitId": null,
+          "BaseValue": "4000000000000000",
+          "Origin": "typeDogma:484:978",
+          "Value": "4000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponA/978",
+          "AttributeId": 978,
+          "Name": "maxGroupOnline",
+          "UnitId": null,
+          "BaseValue": "4000000000000000",
+          "Origin": "typeDogma:484:978",
+          "Value": "4000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponZ/763",
+          "AttributeId": 763,
+          "Name": "maxGroupActive",
+          "UnitId": null,
+          "BaseValue": "4000000000000000",
+          "Origin": "typeDogma:484:763",
+          "Value": "4000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponA/763",
+          "AttributeId": 763,
+          "Name": "maxGroupActive",
+          "UnitId": null,
+          "BaseValue": "4000000000000000",
+          "Origin": "typeDogma:484:763",
+          "Value": "4000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.gyro1/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "declared_dogma_default",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.gyro1/978",
+          "AttributeId": 978,
+          "Name": "maxGroupOnline",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "declared_dogma_default",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        }
+      ]
+    },
+    "AnalyzeFailure": null
+  },
+  "inactive-excluded": {
+    "Analysis": {
+      "StaticCoverageComplete": true,
+      "Resources": [
+        {
+          "Id": "cpu",
+          "Unit": "cpu",
+          "Used": "4040e00000000000",
+          "Capacity": "4060400000000000",
+          "Remaining": "4058100000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "powergrid",
+          "Unit": "pg",
+          "Used": "4010000000000000",
+          "Capacity": "4044800000000000",
+          "Remaining": "4042800000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "calibration",
+          "Unit": "scalar",
+          "Used": "0000000000000000",
+          "Capacity": "4079000000000000",
+          "Remaining": "4079000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "droneBay",
+          "Unit": "m3",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "droneBandwidth",
+          "Unit": "Mbit/s",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "activeDrones",
+          "Unit": "count",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "launcherHardpoints",
+          "Unit": "count",
+          "Used": "0000000000000000",
+          "Capacity": "4000000000000000",
+          "Remaining": "4000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "turretHardpoints",
+          "Unit": "count",
+          "Used": "4008000000000000",
+          "Capacity": "4008000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        }
+      ],
+      "Errors": [],
+      "Warnings": []
+    },
+    "Sources": {
+      "Hardpoints": [
+        {
+          "Marker": 40,
+          "Root": "ship/101",
+          "FittedInputOrder": [],
+          "FittedDisplayOrder": []
+        },
+        {
+          "Marker": 42,
+          "Root": "ship/102",
+          "FittedInputOrder": [
+            "weaponZ",
+            "weaponA",
+            "weaponM"
+          ],
+          "FittedDisplayOrder": [
+            "weaponA",
+            "weaponM",
+            "weaponZ"
+          ]
+        }
+      ],
+      "Groups": [
+        {
+          "GroupId": 55,
+          "InputIds": [
+            "weaponZ",
+            "weaponA",
+            "weaponM"
+          ],
+          "Quantity": [
+            "module.weaponZ/1544",
+            "module.weaponA/1544",
+            "module.weaponM/1544"
+          ],
+          "Online": [
+            "module.weaponZ/978",
+            "module.weaponA/978",
+            "module.weaponM/978"
+          ],
+          "Active": [
+            "module.weaponZ/763"
+          ]
+        },
+        {
+          "GroupId": 59,
+          "InputIds": [
+            "gyro1"
+          ],
+          "Quantity": [
+            "module.gyro1/1544"
+          ],
+          "Online": [
+            "module.gyro1/978"
+          ],
+          "Active": []
+        }
+      ],
+      "RuleReadOrder": [
+        "ship/101",
+        "ship/102",
+        "module.weaponZ/1544",
+        "module.weaponA/1544",
+        "module.weaponM/1544",
+        "module.weaponZ/978",
+        "module.weaponA/978",
+        "module.weaponM/978",
+        "module.weaponZ/763",
+        "module.gyro1/1544",
+        "module.gyro1/978"
+      ],
+      "TracesInRuleOrder": [
+        {
+          "Key": "ship/101",
+          "AttributeId": 101,
+          "Name": "launcherSlotsLeft",
+          "UnitId": 141,
+          "BaseValue": "4000000000000000",
+          "Origin": "typeDogma:587:101",
+          "Value": "4000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "ship/102",
+          "AttributeId": 102,
+          "Name": "turretSlotsLeft",
+          "UnitId": 141,
+          "BaseValue": "4008000000000000",
+          "Origin": "typeDogma:587:102",
+          "Value": "4008000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponZ/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "4008000000000000",
+          "Origin": "typeDogma:484:1544",
+          "Value": "4008000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponA/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "4008000000000000",
+          "Origin": "typeDogma:484:1544",
+          "Value": "4008000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponM/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "4008000000000000",
+          "Origin": "typeDogma:484:1544",
+          "Value": "4008000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponZ/978",
+          "AttributeId": 978,
+          "Name": "maxGroupOnline",
+          "UnitId": null,
+          "BaseValue": "4008000000000000",
+          "Origin": "typeDogma:484:978",
+          "Value": "4008000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponA/978",
+          "AttributeId": 978,
+          "Name": "maxGroupOnline",
+          "UnitId": null,
+          "BaseValue": "4008000000000000",
+          "Origin": "typeDogma:484:978",
+          "Value": "4008000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponM/978",
+          "AttributeId": 978,
+          "Name": "maxGroupOnline",
+          "UnitId": null,
+          "BaseValue": "4008000000000000",
+          "Origin": "typeDogma:484:978",
+          "Value": "4008000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponZ/763",
+          "AttributeId": 763,
+          "Name": "maxGroupActive",
+          "UnitId": null,
+          "BaseValue": "3ff0000000000000",
+          "Origin": "typeDogma:484:763",
+          "Value": "3ff0000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.gyro1/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "declared_dogma_default",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.gyro1/978",
+          "AttributeId": 978,
+          "Name": "maxGroupOnline",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "declared_dogma_default",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        }
+      ]
+    },
+    "AnalyzeFailure": null
+  },
+  "zero-unlimited": {
+    "Analysis": {
+      "StaticCoverageComplete": true,
+      "Resources": [
+        {
+          "Id": "cpu",
+          "Unit": "cpu",
+          "Used": "4040e00000000000",
+          "Capacity": "4060400000000000",
+          "Remaining": "4058100000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "powergrid",
+          "Unit": "pg",
+          "Used": "4010000000000000",
+          "Capacity": "4044800000000000",
+          "Remaining": "4042800000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "calibration",
+          "Unit": "scalar",
+          "Used": "0000000000000000",
+          "Capacity": "4079000000000000",
+          "Remaining": "4079000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "droneBay",
+          "Unit": "m3",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "droneBandwidth",
+          "Unit": "Mbit/s",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "activeDrones",
+          "Unit": "count",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "launcherHardpoints",
+          "Unit": "count",
+          "Used": "0000000000000000",
+          "Capacity": "4000000000000000",
+          "Remaining": "4000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "turretHardpoints",
+          "Unit": "count",
+          "Used": "4008000000000000",
+          "Capacity": "4008000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        }
+      ],
+      "Errors": [],
+      "Warnings": []
+    },
+    "Sources": {
+      "Hardpoints": [
+        {
+          "Marker": 40,
+          "Root": "ship/101",
+          "FittedInputOrder": [],
+          "FittedDisplayOrder": []
+        },
+        {
+          "Marker": 42,
+          "Root": "ship/102",
+          "FittedInputOrder": [
+            "weaponZ",
+            "weaponA",
+            "weaponM"
+          ],
+          "FittedDisplayOrder": [
+            "weaponA",
+            "weaponM",
+            "weaponZ"
+          ]
+        }
+      ],
+      "Groups": [
+        {
+          "GroupId": 55,
+          "InputIds": [
+            "weaponZ",
+            "weaponA",
+            "weaponM"
+          ],
+          "Quantity": [
+            "module.weaponZ/1544",
+            "module.weaponA/1544",
+            "module.weaponM/1544"
+          ],
+          "Online": [
+            "module.weaponZ/978",
+            "module.weaponA/978",
+            "module.weaponM/978"
+          ],
+          "Active": [
+            "module.weaponZ/763",
+            "module.weaponA/763",
+            "module.weaponM/763"
+          ]
+        },
+        {
+          "GroupId": 59,
+          "InputIds": [
+            "gyro1"
+          ],
+          "Quantity": [
+            "module.gyro1/1544"
+          ],
+          "Online": [
+            "module.gyro1/978"
+          ],
+          "Active": []
+        }
+      ],
+      "RuleReadOrder": [
+        "ship/101",
+        "ship/102",
+        "module.weaponZ/1544",
+        "module.weaponA/1544",
+        "module.weaponM/1544",
+        "module.weaponZ/978",
+        "module.weaponA/978",
+        "module.weaponM/978",
+        "module.weaponZ/763",
+        "module.weaponA/763",
+        "module.weaponM/763",
+        "module.gyro1/1544",
+        "module.gyro1/978"
+      ],
+      "TracesInRuleOrder": [
+        {
+          "Key": "ship/101",
+          "AttributeId": 101,
+          "Name": "launcherSlotsLeft",
+          "UnitId": 141,
+          "BaseValue": "4000000000000000",
+          "Origin": "typeDogma:587:101",
+          "Value": "4000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "ship/102",
+          "AttributeId": 102,
+          "Name": "turretSlotsLeft",
+          "UnitId": 141,
+          "BaseValue": "4008000000000000",
+          "Origin": "typeDogma:587:102",
+          "Value": "4008000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponZ/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "typeDogma:484:1544",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponA/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "typeDogma:484:1544",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponM/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "typeDogma:484:1544",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponZ/978",
+          "AttributeId": 978,
+          "Name": "maxGroupOnline",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "typeDogma:484:978",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponA/978",
+          "AttributeId": 978,
+          "Name": "maxGroupOnline",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "typeDogma:484:978",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponM/978",
+          "AttributeId": 978,
+          "Name": "maxGroupOnline",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "typeDogma:484:978",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponZ/763",
+          "AttributeId": 763,
+          "Name": "maxGroupActive",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "typeDogma:484:763",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponA/763",
+          "AttributeId": 763,
+          "Name": "maxGroupActive",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "typeDogma:484:763",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponM/763",
+          "AttributeId": 763,
+          "Name": "maxGroupActive",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "typeDogma:484:763",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.gyro1/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "declared_dogma_default",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.gyro1/978",
+          "AttributeId": 978,
+          "Name": "maxGroupOnline",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "declared_dogma_default",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        }
+      ]
+    },
+    "AnalyzeFailure": null
+  },
+  "multiple-groups": {
+    "Analysis": {
+      "StaticCoverageComplete": true,
+      "Resources": [
+        {
+          "Id": "cpu",
+          "Unit": "cpu",
+          "Used": "404e600000000000",
+          "Capacity": "4060400000000000",
+          "Remaining": "4051500000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "powergrid",
+          "Unit": "pg",
+          "Used": "4014000000000000",
+          "Capacity": "4044800000000000",
+          "Remaining": "4042000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "calibration",
+          "Unit": "scalar",
+          "Used": "0000000000000000",
+          "Capacity": "4079000000000000",
+          "Remaining": "4079000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "droneBay",
+          "Unit": "m3",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "droneBandwidth",
+          "Unit": "Mbit/s",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "activeDrones",
+          "Unit": "count",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "launcherHardpoints",
+          "Unit": "count",
+          "Used": "0000000000000000",
+          "Capacity": "4000000000000000",
+          "Remaining": "4000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "turretHardpoints",
+          "Unit": "count",
+          "Used": "4008000000000000",
+          "Capacity": "4008000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        }
+      ],
+      "Errors": [
+        {
+          "Code": "QUANTITY_LIMIT",
+          "Message": "group 55",
+          "InstanceId": null,
+          "Details": {
+            "FieldPath": null,
+            "TypeId": null,
+            "InstanceId": null,
+            "ResourceId": null,
+            "Used": null,
+            "Limit": null,
+            "SkillTypeId": null,
+            "Dependencies": [
+              "module.weaponZ/1544",
+              "module.weaponA/1544",
+              "module.weaponM/1544"
+            ]
+          }
+        },
+        {
+          "Code": "ONLINE_GROUP_LIMIT",
+          "Message": "group 55",
+          "InstanceId": null,
+          "Details": {
+            "FieldPath": null,
+            "TypeId": null,
+            "InstanceId": null,
+            "ResourceId": null,
+            "Used": null,
+            "Limit": null,
+            "SkillTypeId": null,
+            "Dependencies": [
+              "module.weaponZ/978",
+              "module.weaponA/978",
+              "module.weaponM/978"
+            ]
+          }
+        },
+        {
+          "Code": "ACTIVE_GROUP_LIMIT",
+          "Message": "group 55",
+          "InstanceId": null,
+          "Details": {
+            "FieldPath": null,
+            "TypeId": null,
+            "InstanceId": null,
+            "ResourceId": null,
+            "Used": null,
+            "Limit": null,
+            "SkillTypeId": null,
+            "Dependencies": [
+              "module.weaponZ/763",
+              "module.weaponA/763"
+            ]
+          }
+        },
+        {
+          "Code": "QUANTITY_LIMIT",
+          "Message": "group 59",
+          "InstanceId": null,
+          "Details": {
+            "FieldPath": null,
+            "TypeId": null,
+            "InstanceId": null,
+            "ResourceId": null,
+            "Used": null,
+            "Limit": null,
+            "SkillTypeId": null,
+            "Dependencies": [
+              "module.gyro1/1544",
+              "module.gyroZ/1544"
+            ]
+          }
+        },
+        {
+          "Code": "ONLINE_GROUP_LIMIT",
+          "Message": "group 59",
+          "InstanceId": null,
+          "Details": {
+            "FieldPath": null,
+            "TypeId": null,
+            "InstanceId": null,
+            "ResourceId": null,
+            "Used": null,
+            "Limit": null,
+            "SkillTypeId": null,
+            "Dependencies": [
+              "module.gyro1/978",
+              "module.gyroZ/978"
+            ]
+          }
+        }
+      ],
+      "Warnings": []
+    },
+    "Sources": {
+      "Hardpoints": [
+        {
+          "Marker": 40,
+          "Root": "ship/101",
+          "FittedInputOrder": [],
+          "FittedDisplayOrder": []
+        },
+        {
+          "Marker": 42,
+          "Root": "ship/102",
+          "FittedInputOrder": [
+            "weaponZ",
+            "weaponA",
+            "weaponM"
+          ],
+          "FittedDisplayOrder": [
+            "weaponA",
+            "weaponM",
+            "weaponZ"
+          ]
+        }
+      ],
+      "Groups": [
+        {
+          "GroupId": 55,
+          "InputIds": [
+            "weaponZ",
+            "weaponA",
+            "weaponM"
+          ],
+          "Quantity": [
+            "module.weaponZ/1544",
+            "module.weaponA/1544",
+            "module.weaponM/1544"
+          ],
+          "Online": [
+            "module.weaponZ/978",
+            "module.weaponA/978",
+            "module.weaponM/978"
+          ],
+          "Active": [
+            "module.weaponZ/763",
+            "module.weaponA/763"
+          ]
+        },
+        {
+          "GroupId": 59,
+          "InputIds": [
+            "gyro1",
+            "gyroZ"
+          ],
+          "Quantity": [
+            "module.gyro1/1544",
+            "module.gyroZ/1544"
+          ],
+          "Online": [
+            "module.gyro1/978",
+            "module.gyroZ/978"
+          ],
+          "Active": []
+        }
+      ],
+      "RuleReadOrder": [
+        "ship/101",
+        "ship/102",
+        "module.weaponZ/1544",
+        "module.weaponA/1544",
+        "module.weaponM/1544",
+        "module.weaponZ/978",
+        "module.weaponA/978",
+        "module.weaponM/978",
+        "module.weaponZ/763",
+        "module.weaponA/763",
+        "module.gyro1/1544",
+        "module.gyroZ/1544",
+        "module.gyro1/978",
+        "module.gyroZ/978"
+      ],
+      "TracesInRuleOrder": [
+        {
+          "Key": "ship/101",
+          "AttributeId": 101,
+          "Name": "launcherSlotsLeft",
+          "UnitId": 141,
+          "BaseValue": "4000000000000000",
+          "Origin": "typeDogma:587:101",
+          "Value": "4000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "ship/102",
+          "AttributeId": 102,
+          "Name": "turretSlotsLeft",
+          "UnitId": 141,
+          "BaseValue": "4008000000000000",
+          "Origin": "typeDogma:587:102",
+          "Value": "4008000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponZ/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "4000000000000000",
+          "Origin": "typeDogma:484:1544",
+          "Value": "4000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponA/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "4000000000000000",
+          "Origin": "typeDogma:484:1544",
+          "Value": "4000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponM/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "4000000000000000",
+          "Origin": "typeDogma:484:1544",
+          "Value": "4000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponZ/978",
+          "AttributeId": 978,
+          "Name": "maxGroupOnline",
+          "UnitId": null,
+          "BaseValue": "3ff0000000000000",
+          "Origin": "typeDogma:484:978",
+          "Value": "3ff0000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponA/978",
+          "AttributeId": 978,
+          "Name": "maxGroupOnline",
+          "UnitId": null,
+          "BaseValue": "3ff0000000000000",
+          "Origin": "typeDogma:484:978",
+          "Value": "3ff0000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponM/978",
+          "AttributeId": 978,
+          "Name": "maxGroupOnline",
+          "UnitId": null,
+          "BaseValue": "3ff0000000000000",
+          "Origin": "typeDogma:484:978",
+          "Value": "3ff0000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponZ/763",
+          "AttributeId": 763,
+          "Name": "maxGroupActive",
+          "UnitId": null,
+          "BaseValue": "3ff0000000000000",
+          "Origin": "typeDogma:484:763",
+          "Value": "3ff0000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponA/763",
+          "AttributeId": 763,
+          "Name": "maxGroupActive",
+          "UnitId": null,
+          "BaseValue": "3ff0000000000000",
+          "Origin": "typeDogma:484:763",
+          "Value": "3ff0000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.gyro1/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "3ff0000000000000",
+          "Origin": "typeDogma:520:1544",
+          "Value": "3ff0000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.gyroZ/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "3ff0000000000000",
+          "Origin": "typeDogma:520:1544",
+          "Value": "3ff0000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.gyro1/978",
+          "AttributeId": 978,
+          "Name": "maxGroupOnline",
+          "UnitId": null,
+          "BaseValue": "3ff0000000000000",
+          "Origin": "typeDogma:520:978",
+          "Value": "3ff0000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.gyroZ/978",
+          "AttributeId": 978,
+          "Name": "maxGroupOnline",
+          "UnitId": null,
+          "BaseValue": "3ff0000000000000",
+          "Origin": "typeDogma:520:978",
+          "Value": "3ff0000000000000",
+          "Dependencies": [],
+          "Steps": []
+        }
+      ]
+    },
+    "AnalyzeFailure": null
+  },
+  "multiple-groups-reversed": {
+    "Analysis": {
+      "StaticCoverageComplete": true,
+      "Resources": [
+        {
+          "Id": "cpu",
+          "Unit": "cpu",
+          "Used": "404e600000000000",
+          "Capacity": "4060400000000000",
+          "Remaining": "4051500000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "powergrid",
+          "Unit": "pg",
+          "Used": "4014000000000000",
+          "Capacity": "4044800000000000",
+          "Remaining": "4042000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "calibration",
+          "Unit": "scalar",
+          "Used": "0000000000000000",
+          "Capacity": "4079000000000000",
+          "Remaining": "4079000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "droneBay",
+          "Unit": "m3",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "droneBandwidth",
+          "Unit": "Mbit/s",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "activeDrones",
+          "Unit": "count",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "launcherHardpoints",
+          "Unit": "count",
+          "Used": "0000000000000000",
+          "Capacity": "4000000000000000",
+          "Remaining": "4000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "turretHardpoints",
+          "Unit": "count",
+          "Used": "4008000000000000",
+          "Capacity": "4008000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        }
+      ],
+      "Errors": [
+        {
+          "Code": "QUANTITY_LIMIT",
+          "Message": "group 59",
+          "InstanceId": null,
+          "Details": {
+            "FieldPath": null,
+            "TypeId": null,
+            "InstanceId": null,
+            "ResourceId": null,
+            "Used": null,
+            "Limit": null,
+            "SkillTypeId": null,
+            "Dependencies": [
+              "module.gyroZ/1544",
+              "module.gyro1/1544"
+            ]
+          }
+        },
+        {
+          "Code": "ONLINE_GROUP_LIMIT",
+          "Message": "group 59",
+          "InstanceId": null,
+          "Details": {
+            "FieldPath": null,
+            "TypeId": null,
+            "InstanceId": null,
+            "ResourceId": null,
+            "Used": null,
+            "Limit": null,
+            "SkillTypeId": null,
+            "Dependencies": [
+              "module.gyroZ/978",
+              "module.gyro1/978"
+            ]
+          }
+        },
+        {
+          "Code": "QUANTITY_LIMIT",
+          "Message": "group 55",
+          "InstanceId": null,
+          "Details": {
+            "FieldPath": null,
+            "TypeId": null,
+            "InstanceId": null,
+            "ResourceId": null,
+            "Used": null,
+            "Limit": null,
+            "SkillTypeId": null,
+            "Dependencies": [
+              "module.weaponM/1544",
+              "module.weaponA/1544",
+              "module.weaponZ/1544"
+            ]
+          }
+        },
+        {
+          "Code": "ONLINE_GROUP_LIMIT",
+          "Message": "group 55",
+          "InstanceId": null,
+          "Details": {
+            "FieldPath": null,
+            "TypeId": null,
+            "InstanceId": null,
+            "ResourceId": null,
+            "Used": null,
+            "Limit": null,
+            "SkillTypeId": null,
+            "Dependencies": [
+              "module.weaponM/978",
+              "module.weaponA/978",
+              "module.weaponZ/978"
+            ]
+          }
+        },
+        {
+          "Code": "ACTIVE_GROUP_LIMIT",
+          "Message": "group 55",
+          "InstanceId": null,
+          "Details": {
+            "FieldPath": null,
+            "TypeId": null,
+            "InstanceId": null,
+            "ResourceId": null,
+            "Used": null,
+            "Limit": null,
+            "SkillTypeId": null,
+            "Dependencies": [
+              "module.weaponA/763",
+              "module.weaponZ/763"
+            ]
+          }
+        }
+      ],
+      "Warnings": []
+    },
+    "Sources": {
+      "Hardpoints": [
+        {
+          "Marker": 40,
+          "Root": "ship/101",
+          "FittedInputOrder": [],
+          "FittedDisplayOrder": []
+        },
+        {
+          "Marker": 42,
+          "Root": "ship/102",
+          "FittedInputOrder": [
+            "weaponM",
+            "weaponA",
+            "weaponZ"
+          ],
+          "FittedDisplayOrder": [
+            "weaponA",
+            "weaponM",
+            "weaponZ"
+          ]
+        }
+      ],
+      "Groups": [
+        {
+          "GroupId": 59,
+          "InputIds": [
+            "gyroZ",
+            "gyro1"
+          ],
+          "Quantity": [
+            "module.gyroZ/1544",
+            "module.gyro1/1544"
+          ],
+          "Online": [
+            "module.gyroZ/978",
+            "module.gyro1/978"
+          ],
+          "Active": []
+        },
+        {
+          "GroupId": 55,
+          "InputIds": [
+            "weaponM",
+            "weaponA",
+            "weaponZ"
+          ],
+          "Quantity": [
+            "module.weaponM/1544",
+            "module.weaponA/1544",
+            "module.weaponZ/1544"
+          ],
+          "Online": [
+            "module.weaponM/978",
+            "module.weaponA/978",
+            "module.weaponZ/978"
+          ],
+          "Active": [
+            "module.weaponA/763",
+            "module.weaponZ/763"
+          ]
+        }
+      ],
+      "RuleReadOrder": [
+        "ship/101",
+        "ship/102",
+        "module.gyroZ/1544",
+        "module.gyro1/1544",
+        "module.gyroZ/978",
+        "module.gyro1/978",
+        "module.weaponM/1544",
+        "module.weaponA/1544",
+        "module.weaponZ/1544",
+        "module.weaponM/978",
+        "module.weaponA/978",
+        "module.weaponZ/978",
+        "module.weaponA/763",
+        "module.weaponZ/763"
+      ],
+      "TracesInRuleOrder": [
+        {
+          "Key": "ship/101",
+          "AttributeId": 101,
+          "Name": "launcherSlotsLeft",
+          "UnitId": 141,
+          "BaseValue": "4000000000000000",
+          "Origin": "typeDogma:587:101",
+          "Value": "4000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "ship/102",
+          "AttributeId": 102,
+          "Name": "turretSlotsLeft",
+          "UnitId": 141,
+          "BaseValue": "4008000000000000",
+          "Origin": "typeDogma:587:102",
+          "Value": "4008000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.gyroZ/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "3ff0000000000000",
+          "Origin": "typeDogma:520:1544",
+          "Value": "3ff0000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.gyro1/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "3ff0000000000000",
+          "Origin": "typeDogma:520:1544",
+          "Value": "3ff0000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.gyroZ/978",
+          "AttributeId": 978,
+          "Name": "maxGroupOnline",
+          "UnitId": null,
+          "BaseValue": "3ff0000000000000",
+          "Origin": "typeDogma:520:978",
+          "Value": "3ff0000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.gyro1/978",
+          "AttributeId": 978,
+          "Name": "maxGroupOnline",
+          "UnitId": null,
+          "BaseValue": "3ff0000000000000",
+          "Origin": "typeDogma:520:978",
+          "Value": "3ff0000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponM/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "4000000000000000",
+          "Origin": "typeDogma:484:1544",
+          "Value": "4000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponA/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "4000000000000000",
+          "Origin": "typeDogma:484:1544",
+          "Value": "4000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponZ/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "4000000000000000",
+          "Origin": "typeDogma:484:1544",
+          "Value": "4000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponM/978",
+          "AttributeId": 978,
+          "Name": "maxGroupOnline",
+          "UnitId": null,
+          "BaseValue": "3ff0000000000000",
+          "Origin": "typeDogma:484:978",
+          "Value": "3ff0000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponA/978",
+          "AttributeId": 978,
+          "Name": "maxGroupOnline",
+          "UnitId": null,
+          "BaseValue": "3ff0000000000000",
+          "Origin": "typeDogma:484:978",
+          "Value": "3ff0000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponZ/978",
+          "AttributeId": 978,
+          "Name": "maxGroupOnline",
+          "UnitId": null,
+          "BaseValue": "3ff0000000000000",
+          "Origin": "typeDogma:484:978",
+          "Value": "3ff0000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponA/763",
+          "AttributeId": 763,
+          "Name": "maxGroupActive",
+          "UnitId": null,
+          "BaseValue": "3ff0000000000000",
+          "Origin": "typeDogma:484:763",
+          "Value": "3ff0000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponZ/763",
+          "AttributeId": 763,
+          "Name": "maxGroupActive",
+          "UnitId": null,
+          "BaseValue": "3ff0000000000000",
+          "Origin": "typeDogma:484:763",
+          "Value": "3ff0000000000000",
+          "Dependencies": [],
+          "Steps": []
+        }
+      ]
+    },
+    "AnalyzeFailure": null
+  },
+  "multiple-diagnostics": {
+    "Analysis": {
+      "StaticCoverageComplete": true,
+      "Resources": [
+        {
+          "Id": "cpu",
+          "Unit": "cpu",
+          "Used": "4040e00000000000",
+          "Capacity": "4060400000000000",
+          "Remaining": "4058100000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "powergrid",
+          "Unit": "pg",
+          "Used": "4010000000000000",
+          "Capacity": "4044800000000000",
+          "Remaining": "4042800000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "calibration",
+          "Unit": "scalar",
+          "Used": "0000000000000000",
+          "Capacity": "4079000000000000",
+          "Remaining": "4079000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "droneBay",
+          "Unit": "m3",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "droneBandwidth",
+          "Unit": "Mbit/s",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "activeDrones",
+          "Unit": "count",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "launcherHardpoints",
+          "Unit": "count",
+          "Used": "4008000000000000",
+          "Capacity": "4000000000000000",
+          "Remaining": "bff0000000000000",
+          "WithinCapacity": false
+        },
+        {
+          "Id": "turretHardpoints",
+          "Unit": "count",
+          "Used": "4008000000000000",
+          "Capacity": "4000000000000000",
+          "Remaining": "bff0000000000000",
+          "WithinCapacity": false
+        }
+      ],
+      "Errors": [
+        {
+          "Code": "SLOT_UNAVAILABLE",
+          "Message": "high",
+          "InstanceId": "weaponM",
+          "Details": {
+            "FieldPath": null,
+            "TypeId": null,
+            "InstanceId": "weaponM",
+            "ResourceId": null,
+            "Used": null,
+            "Limit": null,
+            "SkillTypeId": null,
+            "Dependencies": [
+              "ship/14"
+            ]
+          }
+        },
+        {
+          "Code": "HARDPOINT_LIMIT",
+          "Message": "launcher: 3 > 2; fitted modules: weaponA, weaponM, weaponZ",
+          "InstanceId": null,
+          "Details": {
+            "FieldPath": "/items",
+            "TypeId": 587,
+            "InstanceId": null,
+            "ResourceId": "launcherHardpoints",
+            "Used": "4008000000000000",
+            "Limit": "4000000000000000",
+            "SkillTypeId": null,
+            "Dependencies": [
+              "ship/101"
+            ]
+          }
+        },
+        {
+          "Code": "HARDPOINT_LIMIT",
+          "Message": "turret: 3 > 2; fitted modules: weaponA, weaponM, weaponZ",
+          "InstanceId": null,
+          "Details": {
+            "FieldPath": "/items",
+            "TypeId": 587,
+            "InstanceId": null,
+            "ResourceId": "turretHardpoints",
+            "Used": "4008000000000000",
+            "Limit": "4000000000000000",
+            "SkillTypeId": null,
+            "Dependencies": [
+              "ship/102"
+            ]
+          }
+        },
+        {
+          "Code": "QUANTITY_LIMIT",
+          "Message": "group 55",
+          "InstanceId": null,
+          "Details": {
+            "FieldPath": null,
+            "TypeId": null,
+            "InstanceId": null,
+            "ResourceId": null,
+            "Used": null,
+            "Limit": null,
+            "SkillTypeId": null,
+            "Dependencies": [
+              "module.weaponZ/1544",
+              "module.weaponA/1544",
+              "module.weaponM/1544"
+            ]
+          }
+        },
+        {
+          "Code": "ONLINE_GROUP_LIMIT",
+          "Message": "group 55",
+          "InstanceId": null,
+          "Details": {
+            "FieldPath": null,
+            "TypeId": null,
+            "InstanceId": null,
+            "ResourceId": null,
+            "Used": null,
+            "Limit": null,
+            "SkillTypeId": null,
+            "Dependencies": [
+              "module.weaponZ/978",
+              "module.weaponA/978",
+              "module.weaponM/978"
+            ]
+          }
+        },
+        {
+          "Code": "ACTIVE_GROUP_LIMIT",
+          "Message": "group 55",
+          "InstanceId": null,
+          "Details": {
+            "FieldPath": null,
+            "TypeId": null,
+            "InstanceId": null,
+            "ResourceId": null,
+            "Used": null,
+            "Limit": null,
+            "SkillTypeId": null,
+            "Dependencies": [
+              "module.weaponZ/763",
+              "module.weaponA/763"
+            ]
+          }
+        }
+      ],
+      "Warnings": []
+    },
+    "Sources": {
+      "Hardpoints": [
+        {
+          "Marker": 40,
+          "Root": "ship/101",
+          "FittedInputOrder": [
+            "weaponZ",
+            "weaponA",
+            "weaponM"
+          ],
+          "FittedDisplayOrder": [
+            "weaponA",
+            "weaponM",
+            "weaponZ"
+          ]
+        },
+        {
+          "Marker": 42,
+          "Root": "ship/102",
+          "FittedInputOrder": [
+            "weaponZ",
+            "weaponA",
+            "weaponM"
+          ],
+          "FittedDisplayOrder": [
+            "weaponA",
+            "weaponM",
+            "weaponZ"
+          ]
+        }
+      ],
+      "Groups": [
+        {
+          "GroupId": 55,
+          "InputIds": [
+            "weaponZ",
+            "weaponA",
+            "weaponM"
+          ],
+          "Quantity": [
+            "module.weaponZ/1544",
+            "module.weaponA/1544",
+            "module.weaponM/1544"
+          ],
+          "Online": [
+            "module.weaponZ/978",
+            "module.weaponA/978",
+            "module.weaponM/978"
+          ],
+          "Active": [
+            "module.weaponZ/763",
+            "module.weaponA/763"
+          ]
+        },
+        {
+          "GroupId": 59,
+          "InputIds": [
+            "gyro1"
+          ],
+          "Quantity": [
+            "module.gyro1/1544"
+          ],
+          "Online": [
+            "module.gyro1/978"
+          ],
+          "Active": []
+        }
+      ],
+      "RuleReadOrder": [
+        "ship/101",
+        "ship/102",
+        "module.weaponZ/1544",
+        "module.weaponA/1544",
+        "module.weaponM/1544",
+        "module.weaponZ/978",
+        "module.weaponA/978",
+        "module.weaponM/978",
+        "module.weaponZ/763",
+        "module.weaponA/763",
+        "module.gyro1/1544",
+        "module.gyro1/978"
+      ],
+      "TracesInRuleOrder": [
+        {
+          "Key": "ship/101",
+          "AttributeId": 101,
+          "Name": "launcherSlotsLeft",
+          "UnitId": 141,
+          "BaseValue": "4000000000000000",
+          "Origin": "typeDogma:587:101",
+          "Value": "4000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "ship/102",
+          "AttributeId": 102,
+          "Name": "turretSlotsLeft",
+          "UnitId": 141,
+          "BaseValue": "4000000000000000",
+          "Origin": "typeDogma:587:102",
+          "Value": "4000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponZ/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "4000000000000000",
+          "Origin": "typeDogma:484:1544",
+          "Value": "4000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponA/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "4000000000000000",
+          "Origin": "typeDogma:484:1544",
+          "Value": "4000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponM/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "4000000000000000",
+          "Origin": "typeDogma:484:1544",
+          "Value": "4000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponZ/978",
+          "AttributeId": 978,
+          "Name": "maxGroupOnline",
+          "UnitId": null,
+          "BaseValue": "4000000000000000",
+          "Origin": "typeDogma:484:978",
+          "Value": "4000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponA/978",
+          "AttributeId": 978,
+          "Name": "maxGroupOnline",
+          "UnitId": null,
+          "BaseValue": "4000000000000000",
+          "Origin": "typeDogma:484:978",
+          "Value": "4000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponM/978",
+          "AttributeId": 978,
+          "Name": "maxGroupOnline",
+          "UnitId": null,
+          "BaseValue": "4000000000000000",
+          "Origin": "typeDogma:484:978",
+          "Value": "4000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponZ/763",
+          "AttributeId": 763,
+          "Name": "maxGroupActive",
+          "UnitId": null,
+          "BaseValue": "3ff0000000000000",
+          "Origin": "typeDogma:484:763",
+          "Value": "3ff0000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponA/763",
+          "AttributeId": 763,
+          "Name": "maxGroupActive",
+          "UnitId": null,
+          "BaseValue": "3ff0000000000000",
+          "Origin": "typeDogma:484:763",
+          "Value": "3ff0000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.gyro1/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "declared_dogma_default",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.gyro1/978",
+          "AttributeId": 978,
+          "Name": "maxGroupOnline",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "declared_dogma_default",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        }
+      ]
+    },
+    "AnalyzeFailure": null
+  },
+  "gyro-active-rejection": {
+    "Analysis": {
+      "StaticCoverageComplete": true,
+      "Resources": [
+        {
+          "Id": "cpu",
+          "Unit": "cpu",
+          "Used": "4040e00000000000",
+          "Capacity": "4060400000000000",
+          "Remaining": "4058100000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "powergrid",
+          "Unit": "pg",
+          "Used": "4010000000000000",
+          "Capacity": "4044800000000000",
+          "Remaining": "4042800000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "calibration",
+          "Unit": "scalar",
+          "Used": "0000000000000000",
+          "Capacity": "4079000000000000",
+          "Remaining": "4079000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "droneBay",
+          "Unit": "m3",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "droneBandwidth",
+          "Unit": "Mbit/s",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "activeDrones",
+          "Unit": "count",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "launcherHardpoints",
+          "Unit": "count",
+          "Used": "0000000000000000",
+          "Capacity": "4000000000000000",
+          "Remaining": "4000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "turretHardpoints",
+          "Unit": "count",
+          "Used": "4008000000000000",
+          "Capacity": "4008000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        }
+      ],
+      "Errors": [
+        {
+          "Code": "MODULE_ACTIVE_NOT_APPLICABLE",
+          "Message": "Requested Active on a module with no declared activation effect.",
+          "InstanceId": "gyro1",
+          "Details": null
+        },
+        {
+          "Code": "ACTIVE_GROUP_LIMIT",
+          "Message": "group 59",
+          "InstanceId": null,
+          "Details": {
+            "FieldPath": null,
+            "TypeId": null,
+            "InstanceId": null,
+            "ResourceId": null,
+            "Used": null,
+            "Limit": null,
+            "SkillTypeId": null,
+            "Dependencies": [
+              "module.gyro1/763"
+            ]
+          }
+        }
+      ],
+      "Warnings": []
+    },
+    "Sources": {
+      "Hardpoints": [
+        {
+          "Marker": 40,
+          "Root": "ship/101",
+          "FittedInputOrder": [],
+          "FittedDisplayOrder": []
+        },
+        {
+          "Marker": 42,
+          "Root": "ship/102",
+          "FittedInputOrder": [
+            "weaponZ",
+            "weaponA",
+            "weaponM"
+          ],
+          "FittedDisplayOrder": [
+            "weaponA",
+            "weaponM",
+            "weaponZ"
+          ]
+        }
+      ],
+      "Groups": [
+        {
+          "GroupId": 55,
+          "InputIds": [
+            "weaponZ",
+            "weaponA",
+            "weaponM"
+          ],
+          "Quantity": [
+            "module.weaponZ/1544",
+            "module.weaponA/1544",
+            "module.weaponM/1544"
+          ],
+          "Online": [
+            "module.weaponZ/978",
+            "module.weaponA/978",
+            "module.weaponM/978"
+          ],
+          "Active": []
+        },
+        {
+          "GroupId": 59,
+          "InputIds": [
+            "gyro1"
+          ],
+          "Quantity": [
+            "module.gyro1/1544"
+          ],
+          "Online": [
+            "module.gyro1/978"
+          ],
+          "Active": [
+            "module.gyro1/763"
+          ]
+        }
+      ],
+      "RuleReadOrder": [
+        "ship/101",
+        "ship/102",
+        "module.weaponZ/1544",
+        "module.weaponA/1544",
+        "module.weaponM/1544",
+        "module.weaponZ/978",
+        "module.weaponA/978",
+        "module.weaponM/978",
+        "module.gyro1/1544",
+        "module.gyro1/978",
+        "module.gyro1/763"
+      ],
+      "TracesInRuleOrder": [
+        {
+          "Key": "ship/101",
+          "AttributeId": 101,
+          "Name": "launcherSlotsLeft",
+          "UnitId": 141,
+          "BaseValue": "4000000000000000",
+          "Origin": "typeDogma:587:101",
+          "Value": "4000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "ship/102",
+          "AttributeId": 102,
+          "Name": "turretSlotsLeft",
+          "UnitId": 141,
+          "BaseValue": "4008000000000000",
+          "Origin": "typeDogma:587:102",
+          "Value": "4008000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponZ/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "declared_dogma_default",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponA/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "declared_dogma_default",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponM/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "declared_dogma_default",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponZ/978",
+          "AttributeId": 978,
+          "Name": "maxGroupOnline",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "declared_dogma_default",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponA/978",
+          "AttributeId": 978,
+          "Name": "maxGroupOnline",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "declared_dogma_default",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponM/978",
+          "AttributeId": 978,
+          "Name": "maxGroupOnline",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "declared_dogma_default",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.gyro1/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "declared_dogma_default",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.gyro1/978",
+          "AttributeId": 978,
+          "Name": "maxGroupOnline",
+          "UnitId": null,
+          "BaseValue": "0000000000000000",
+          "Origin": "declared_dogma_default",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.gyro1/763",
+          "AttributeId": 763,
+          "Name": "maxGroupActive",
+          "UnitId": null,
+          "BaseValue": "3fe0000000000000",
+          "Origin": "typeDogma:520:763",
+          "Value": "3fe0000000000000",
+          "Dependencies": [],
+          "Steps": []
+        }
+      ]
+    },
+    "AnalyzeFailure": null
+  },
+  "launcher-group-exact": {
+    "Analysis": {
+      "StaticCoverageComplete": true,
+      "Resources": [
+        {
+          "Id": "cpu",
+          "Unit": "cpu",
+          "Used": "406f400000000000",
+          "Capacity": "407ae00000000000",
+          "Remaining": "4066800000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "powergrid",
+          "Unit": "pg",
+          "Used": "407f400000000000",
+          "Capacity": "4083b00000000000",
+          "Remaining": "4060400000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "calibration",
+          "Unit": "scalar",
+          "Used": "0000000000000000",
+          "Capacity": "4079000000000000",
+          "Remaining": "4079000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "droneBay",
+          "Unit": "m3",
+          "Used": "0000000000000000",
+          "Capacity": "4024000000000000",
+          "Remaining": "4024000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "droneBandwidth",
+          "Unit": "Mbit/s",
+          "Used": "0000000000000000",
+          "Capacity": "4024000000000000",
+          "Remaining": "4024000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "activeDrones",
+          "Unit": "count",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "launcherHardpoints",
+          "Unit": "count",
+          "Used": "4014000000000000",
+          "Capacity": "4014000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "turretHardpoints",
+          "Unit": "count",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        }
+      ],
+      "Errors": [],
+      "Warnings": []
+    },
+    "Sources": {
+      "Hardpoints": [
+        {
+          "Marker": 40,
+          "Root": "ship/101",
+          "FittedInputOrder": [
+            "weaponZ",
+            "weaponA",
+            "weaponM",
+            "launcher4",
+            "launcher5"
+          ],
+          "FittedDisplayOrder": [
+            "launcher4",
+            "launcher5",
+            "weaponA",
+            "weaponM",
+            "weaponZ"
+          ]
+        },
+        {
+          "Marker": 42,
+          "Root": "ship/102",
+          "FittedInputOrder": [],
+          "FittedDisplayOrder": []
+        }
+      ],
+      "Groups": [
+        {
+          "GroupId": 510,
+          "InputIds": [
+            "weaponZ",
+            "weaponA",
+            "weaponM",
+            "launcher4",
+            "launcher5"
+          ],
+          "Quantity": [
+            "module.weaponZ/1544",
+            "module.weaponA/1544",
+            "module.weaponM/1544",
+            "module.launcher4/1544",
+            "module.launcher5/1544"
+          ],
+          "Online": [
+            "module.weaponZ/978",
+            "module.weaponA/978",
+            "module.weaponM/978",
+            "module.launcher4/978",
+            "module.launcher5/978"
+          ],
+          "Active": [
+            "module.weaponZ/763",
+            "module.weaponA/763",
+            "module.weaponM/763",
+            "module.launcher4/763",
+            "module.launcher5/763"
+          ]
+        }
+      ],
+      "RuleReadOrder": [
+        "ship/101",
+        "ship/102",
+        "module.weaponZ/1544",
+        "module.weaponA/1544",
+        "module.weaponM/1544",
+        "module.launcher4/1544",
+        "module.launcher5/1544",
+        "module.weaponZ/978",
+        "module.weaponA/978",
+        "module.weaponM/978",
+        "module.launcher4/978",
+        "module.launcher5/978",
+        "module.weaponZ/763",
+        "module.weaponA/763",
+        "module.weaponM/763",
+        "module.launcher4/763",
+        "module.launcher5/763"
+      ],
+      "TracesInRuleOrder": [
+        {
+          "Key": "ship/101",
+          "AttributeId": 101,
+          "Name": "launcherSlotsLeft",
+          "UnitId": 141,
+          "BaseValue": "4014000000000000",
+          "Origin": "typeDogma:621:101",
+          "Value": "4014000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "ship/102",
+          "AttributeId": 102,
+          "Name": "turretSlotsLeft",
+          "UnitId": 141,
+          "BaseValue": "0000000000000000",
+          "Origin": "typeDogma:621:102",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponZ/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "4014000000000000",
+          "Origin": "typeDogma:501:1544",
+          "Value": "4014000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponA/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "4014000000000000",
+          "Origin": "typeDogma:501:1544",
+          "Value": "4014000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponM/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "4014000000000000",
+          "Origin": "typeDogma:501:1544",
+          "Value": "4014000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.launcher4/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "4014000000000000",
+          "Origin": "typeDogma:501:1544",
+          "Value": "4014000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.launcher5/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "4014000000000000",
+          "Origin": "typeDogma:501:1544",
+          "Value": "4014000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponZ/978",
+          "AttributeId": 978,
+          "Name": "maxGroupOnline",
+          "UnitId": null,
+          "BaseValue": "4014000000000000",
+          "Origin": "typeDogma:501:978",
+          "Value": "4014000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponA/978",
+          "AttributeId": 978,
+          "Name": "maxGroupOnline",
+          "UnitId": null,
+          "BaseValue": "4014000000000000",
+          "Origin": "typeDogma:501:978",
+          "Value": "4014000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponM/978",
+          "AttributeId": 978,
+          "Name": "maxGroupOnline",
+          "UnitId": null,
+          "BaseValue": "4014000000000000",
+          "Origin": "typeDogma:501:978",
+          "Value": "4014000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.launcher4/978",
+          "AttributeId": 978,
+          "Name": "maxGroupOnline",
+          "UnitId": null,
+          "BaseValue": "4014000000000000",
+          "Origin": "typeDogma:501:978",
+          "Value": "4014000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.launcher5/978",
+          "AttributeId": 978,
+          "Name": "maxGroupOnline",
+          "UnitId": null,
+          "BaseValue": "4014000000000000",
+          "Origin": "typeDogma:501:978",
+          "Value": "4014000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponZ/763",
+          "AttributeId": 763,
+          "Name": "maxGroupActive",
+          "UnitId": null,
+          "BaseValue": "4014000000000000",
+          "Origin": "typeDogma:501:763",
+          "Value": "4014000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponA/763",
+          "AttributeId": 763,
+          "Name": "maxGroupActive",
+          "UnitId": null,
+          "BaseValue": "4014000000000000",
+          "Origin": "typeDogma:501:763",
+          "Value": "4014000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponM/763",
+          "AttributeId": 763,
+          "Name": "maxGroupActive",
+          "UnitId": null,
+          "BaseValue": "4014000000000000",
+          "Origin": "typeDogma:501:763",
+          "Value": "4014000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.launcher4/763",
+          "AttributeId": 763,
+          "Name": "maxGroupActive",
+          "UnitId": null,
+          "BaseValue": "4014000000000000",
+          "Origin": "typeDogma:501:763",
+          "Value": "4014000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.launcher5/763",
+          "AttributeId": 763,
+          "Name": "maxGroupActive",
+          "UnitId": null,
+          "BaseValue": "4014000000000000",
+          "Origin": "typeDogma:501:763",
+          "Value": "4014000000000000",
+          "Dependencies": [],
+          "Steps": []
+        }
+      ]
+    },
+    "AnalyzeFailure": null
+  },
+  "launcher-group-exceeded": {
+    "Analysis": {
+      "StaticCoverageComplete": true,
+      "Resources": [
+        {
+          "Id": "cpu",
+          "Unit": "cpu",
+          "Used": "406f400000000000",
+          "Capacity": "407ae00000000000",
+          "Remaining": "4066800000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "powergrid",
+          "Unit": "pg",
+          "Used": "407f400000000000",
+          "Capacity": "4083b00000000000",
+          "Remaining": "4060400000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "calibration",
+          "Unit": "scalar",
+          "Used": "0000000000000000",
+          "Capacity": "4079000000000000",
+          "Remaining": "4079000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "droneBay",
+          "Unit": "m3",
+          "Used": "0000000000000000",
+          "Capacity": "4024000000000000",
+          "Remaining": "4024000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "droneBandwidth",
+          "Unit": "Mbit/s",
+          "Used": "0000000000000000",
+          "Capacity": "4024000000000000",
+          "Remaining": "4024000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "activeDrones",
+          "Unit": "count",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "launcherHardpoints",
+          "Unit": "count",
+          "Used": "4014000000000000",
+          "Capacity": "4014000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "turretHardpoints",
+          "Unit": "count",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        }
+      ],
+      "Errors": [
+        {
+          "Code": "QUANTITY_LIMIT",
+          "Message": "group 510",
+          "InstanceId": null,
+          "Details": {
+            "FieldPath": null,
+            "TypeId": null,
+            "InstanceId": null,
+            "ResourceId": null,
+            "Used": null,
+            "Limit": null,
+            "SkillTypeId": null,
+            "Dependencies": [
+              "module.weaponZ/1544",
+              "module.weaponA/1544",
+              "module.weaponM/1544",
+              "module.launcher4/1544",
+              "module.launcher5/1544"
+            ]
+          }
+        },
+        {
+          "Code": "ONLINE_GROUP_LIMIT",
+          "Message": "group 510",
+          "InstanceId": null,
+          "Details": {
+            "FieldPath": null,
+            "TypeId": null,
+            "InstanceId": null,
+            "ResourceId": null,
+            "Used": null,
+            "Limit": null,
+            "SkillTypeId": null,
+            "Dependencies": [
+              "module.weaponZ/978",
+              "module.weaponA/978",
+              "module.weaponM/978",
+              "module.launcher4/978",
+              "module.launcher5/978"
+            ]
+          }
+        },
+        {
+          "Code": "ACTIVE_GROUP_LIMIT",
+          "Message": "group 510",
+          "InstanceId": null,
+          "Details": {
+            "FieldPath": null,
+            "TypeId": null,
+            "InstanceId": null,
+            "ResourceId": null,
+            "Used": null,
+            "Limit": null,
+            "SkillTypeId": null,
+            "Dependencies": [
+              "module.weaponZ/763",
+              "module.weaponA/763",
+              "module.weaponM/763",
+              "module.launcher4/763",
+              "module.launcher5/763"
+            ]
+          }
+        }
+      ],
+      "Warnings": []
+    },
+    "Sources": {
+      "Hardpoints": [
+        {
+          "Marker": 40,
+          "Root": "ship/101",
+          "FittedInputOrder": [
+            "weaponZ",
+            "weaponA",
+            "weaponM",
+            "launcher4",
+            "launcher5"
+          ],
+          "FittedDisplayOrder": [
+            "launcher4",
+            "launcher5",
+            "weaponA",
+            "weaponM",
+            "weaponZ"
+          ]
+        },
+        {
+          "Marker": 42,
+          "Root": "ship/102",
+          "FittedInputOrder": [],
+          "FittedDisplayOrder": []
+        }
+      ],
+      "Groups": [
+        {
+          "GroupId": 510,
+          "InputIds": [
+            "weaponZ",
+            "weaponA",
+            "weaponM",
+            "launcher4",
+            "launcher5"
+          ],
+          "Quantity": [
+            "module.weaponZ/1544",
+            "module.weaponA/1544",
+            "module.weaponM/1544",
+            "module.launcher4/1544",
+            "module.launcher5/1544"
+          ],
+          "Online": [
+            "module.weaponZ/978",
+            "module.weaponA/978",
+            "module.weaponM/978",
+            "module.launcher4/978",
+            "module.launcher5/978"
+          ],
+          "Active": [
+            "module.weaponZ/763",
+            "module.weaponA/763",
+            "module.weaponM/763",
+            "module.launcher4/763",
+            "module.launcher5/763"
+          ]
+        }
+      ],
+      "RuleReadOrder": [
+        "ship/101",
+        "ship/102",
+        "module.weaponZ/1544",
+        "module.weaponA/1544",
+        "module.weaponM/1544",
+        "module.launcher4/1544",
+        "module.launcher5/1544",
+        "module.weaponZ/978",
+        "module.weaponA/978",
+        "module.weaponM/978",
+        "module.launcher4/978",
+        "module.launcher5/978",
+        "module.weaponZ/763",
+        "module.weaponA/763",
+        "module.weaponM/763",
+        "module.launcher4/763",
+        "module.launcher5/763"
+      ],
+      "TracesInRuleOrder": [
+        {
+          "Key": "ship/101",
+          "AttributeId": 101,
+          "Name": "launcherSlotsLeft",
+          "UnitId": 141,
+          "BaseValue": "4014000000000000",
+          "Origin": "typeDogma:621:101",
+          "Value": "4014000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "ship/102",
+          "AttributeId": 102,
+          "Name": "turretSlotsLeft",
+          "UnitId": 141,
+          "BaseValue": "0000000000000000",
+          "Origin": "typeDogma:621:102",
+          "Value": "0000000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponZ/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "4010000000000000",
+          "Origin": "typeDogma:501:1544",
+          "Value": "4010000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponA/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "4010000000000000",
+          "Origin": "typeDogma:501:1544",
+          "Value": "4010000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponM/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "4010000000000000",
+          "Origin": "typeDogma:501:1544",
+          "Value": "4010000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.launcher4/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "4010000000000000",
+          "Origin": "typeDogma:501:1544",
+          "Value": "4010000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.launcher5/1544",
+          "AttributeId": 1544,
+          "Name": "maxGroupFitted",
+          "UnitId": null,
+          "BaseValue": "4010000000000000",
+          "Origin": "typeDogma:501:1544",
+          "Value": "4010000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponZ/978",
+          "AttributeId": 978,
+          "Name": "maxGroupOnline",
+          "UnitId": null,
+          "BaseValue": "4010000000000000",
+          "Origin": "typeDogma:501:978",
+          "Value": "4010000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponA/978",
+          "AttributeId": 978,
+          "Name": "maxGroupOnline",
+          "UnitId": null,
+          "BaseValue": "4010000000000000",
+          "Origin": "typeDogma:501:978",
+          "Value": "4010000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponM/978",
+          "AttributeId": 978,
+          "Name": "maxGroupOnline",
+          "UnitId": null,
+          "BaseValue": "4010000000000000",
+          "Origin": "typeDogma:501:978",
+          "Value": "4010000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.launcher4/978",
+          "AttributeId": 978,
+          "Name": "maxGroupOnline",
+          "UnitId": null,
+          "BaseValue": "4010000000000000",
+          "Origin": "typeDogma:501:978",
+          "Value": "4010000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.launcher5/978",
+          "AttributeId": 978,
+          "Name": "maxGroupOnline",
+          "UnitId": null,
+          "BaseValue": "4010000000000000",
+          "Origin": "typeDogma:501:978",
+          "Value": "4010000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponZ/763",
+          "AttributeId": 763,
+          "Name": "maxGroupActive",
+          "UnitId": null,
+          "BaseValue": "4010000000000000",
+          "Origin": "typeDogma:501:763",
+          "Value": "4010000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponA/763",
+          "AttributeId": 763,
+          "Name": "maxGroupActive",
+          "UnitId": null,
+          "BaseValue": "4010000000000000",
+          "Origin": "typeDogma:501:763",
+          "Value": "4010000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.weaponM/763",
+          "AttributeId": 763,
+          "Name": "maxGroupActive",
+          "UnitId": null,
+          "BaseValue": "4010000000000000",
+          "Origin": "typeDogma:501:763",
+          "Value": "4010000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.launcher4/763",
+          "AttributeId": 763,
+          "Name": "maxGroupActive",
+          "UnitId": null,
+          "BaseValue": "4010000000000000",
+          "Origin": "typeDogma:501:763",
+          "Value": "4010000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.launcher5/763",
+          "AttributeId": 763,
+          "Name": "maxGroupActive",
+          "UnitId": null,
+          "BaseValue": "4010000000000000",
+          "Origin": "typeDogma:501:763",
+          "Value": "4010000000000000",
+          "Dependencies": [],
+          "Steps": []
+        }
+      ]
+    },
+    "AnalyzeFailure": null
+  },
+  "Compile": {
+    "group-exact": {
+      "Succeeded": true,
+      "SnapshotPresent": true,
+      "Failure": null
+    },
+    "group-exceeded": {
+      "Succeeded": false,
+      "SnapshotPresent": false,
+      "Failure": {
+        "Code": "EVE_COMPILE_COVERAGE",
+        "Message": "Only admitted, resource-valid fixed fitting graphs can be compiled.",
+        "Details": null
+      }
+    }
+  }
+}
