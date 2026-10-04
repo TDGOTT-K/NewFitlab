@@ -3,7 +3,8 @@
 状态：execution_enabled=true；T127/T128/T130/T132/T131/T129/T133/T134/T135已接受。
 T136/T137/T139已逐包审查并精确集成，当前主线1487/1487与build通过，正式接受以board为准。
 原300秒main超时保留，一次独立诊断1437/1437通过，新400秒固定main验收通过252.786秒。
-T138有限槽容量/资源消费者已拆卡，消费T135/T136/T137；T139硬点/group只交付参考。
+T138有限槽容量/资源消费者已真实启动，消费T135/T136/T137；T139硬点/group只交付参考。
+T142独立准备现有普通武器弹药配对参考，不写生产；Host/group消费先核T138真实接口。
 产品目标是第一条真实普通配装自动计算闭环，不再优先增加新的JSON/CLI包装层。
 
 ## 已有基础与可复用成果
@@ -30,6 +31,7 @@ CompileExpanded消费同一实例计划的可信展开，避免效果再算一�
 | T137 | 校准Sum/超限/单位/负值的公开冻结参考 | 稳定数据实例及已实测rig来源 | 独立QualificationReference测试/规格 |
 | T138 | 数值槽/rigSize与CPU/PG/校准子资格 | T135原安装对象、T136 session、T137参考 | Admission Qualification/、精确session getter及独立测试 |
 | T139 | 硬点/group数量、online、active的公开冻结参考 | 稳定数据实例与可运行公开Analyze | 独立GroupReference测试/规格 |
+| T142 | 已迁移普通炮/导弹的弹药group/size与故障公开参考 | 稳定数据实例/原成功输入与冻结配对链 | 独立ChargeReference测试/规格 |
 
 T127/T128同时推进，互不等待对方提交；T128用已读dispatch/单效果差分证明自身边界，
 完整自动闭环验收由T129承担。公开图已证Rifter有effect16后置资源边、Caracal有命令式技能660等缺口。
