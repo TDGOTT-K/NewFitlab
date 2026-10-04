@@ -3,33 +3,44 @@ using NEngine.Admission.Static;
 
 namespace NEngine.Host.Static;
 
-/// <summary>Automatic effects over the existing read-only service and its original result types.</summary>
+/// <summary>Automatic effects and limited numeric qualification over the original read-only service.</summary>
 public static class EveOrdinaryStaticService
 {
     public static EveNativeStaticResult EvaluateOrdinary(this EveNativeStaticService service,
         ReadOnlyMemory<byte> requestJson, IReadOnlyList<StaticAttributeQuery> orderedQueries)
     {
-        var (instances, application, graph) = Prepare(service, requestJson, orderedQueries);
-        return new(instances, graph, graph?.Query?.Evaluate(), application);
+        var (instances, application, planning, graph) = Prepare(service, requestJson, orderedQueries);
+        if (graph?.Query is not { } query) return new(instances, graph, null, application, planning, null);
+        var session = query.BeginQualifiedEvaluation();
+        var qualification = EveOrdinaryQualification.Consume(planning!.Plan!, session);
+        return new(instances, graph, session.CompleteUserEvaluation(qualification.PermitsUserReads),
+            application, planning, qualification);
     }
 
     public static EveNativeStaticExplanationResult ExplainOrdinaryInitialEvaluation(this EveNativeStaticService service,
         ReadOnlyMemory<byte> requestJson, IReadOnlyList<StaticAttributeQuery> orderedQueries)
     {
-        var (instances, application, graph) = Prepare(service, requestJson, orderedQueries);
-        return new(instances, graph, graph?.Query?.ExplainInitialEvaluation(), application);
+        var (instances, application, planning, graph) = Prepare(service, requestJson, orderedQueries);
+        if (graph?.Query is not { } query) return new(instances, graph, null, application, planning, null);
+        var session = query.BeginQualifiedExplanation();
+        var qualification = EveOrdinaryQualification.Consume(planning!.Plan!, session);
+        return new(instances, graph, session.CompleteUserExplanation(qualification.PermitsUserReads),
+            application, planning, qualification);
     }
 
     private static (EveFitInstanceResult Instances, EveOrdinaryEffectResult? Application,
-        EveNativeGraphAdmissionResult? Graph) Prepare(EveNativeStaticService service,
-        ReadOnlyMemory<byte> requestJson, IReadOnlyList<StaticAttributeQuery> orderedQueries)
+        EveOrdinaryQualificationPlanningResult? Planning, EveNativeGraphAdmissionResult? Graph)
+        Prepare(EveNativeStaticService service, ReadOnlyMemory<byte> requestJson,
+            IReadOnlyList<StaticAttributeQuery> orderedQueries)
     {
         var instances = EveFitInstanceAdmission.Compile(requestJson, service.Data);
-        if (!instances.Succeeded) return (instances, null, null);
+        if (!instances.Succeeded) return (instances, null, null, null);
         var application = EveOrdinaryEffectApplication.CompileWithInstallation(instances.Plan!, service.Data);
-        if (!application.Succeeded) return (instances, application, null);
-        var graph = EveNativeGraphAdmission.CompileExpanded(instances.Plan!, service.Data,
-            application.Plan!.Expansions, orderedQueries);
-        return (instances, application, graph);
+        if (!application.Succeeded) return (instances, application, null, null);
+        var planning = EveOrdinaryQualificationPlanning.Create(application);
+        if (!planning.Succeeded) return (instances, application, planning, null);
+        var graph = EveNativeGraphAdmission.CompileExpandedQualified(instances.Plan!, service.Data,
+            application.Plan!.Expansions, orderedQueries, planning.Plan!.RootPlan);
+        return (instances, application, planning, graph);
     }
 }

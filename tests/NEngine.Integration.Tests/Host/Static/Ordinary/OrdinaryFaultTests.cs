@@ -28,6 +28,7 @@ public sealed class OrdinaryFaultTests
         NativeGraphFixture.SetAttributes(files, 10, (37, fault == AttributeFault.NonFinite ? double.MaxValue : 10),
             (114, -0.0));
         if (hasSource) NativeGraphFixture.SetAttributes(files, 20, (114, source));
+        Numeric.NumericFixture.Complete(files);
         var request = ApplicationFixture.Request();
         using var fixture = new EffectFixture(files, request);
         var service = new EveNativeStaticService(fixture.Data);
@@ -68,7 +69,8 @@ public sealed class OrdinaryFaultTests
         var request = PilotDamageFixture.Request();
         request["items"]![0]!["slotIndex"] = 0;
         request["items"]![1]!["slotIndex"] = 1;
-        using var fixture = new EffectFixture(PilotDamageFixture.Files(scalar), request);
+        var files = Numeric.NumericFixture.Complete(PilotDamageFixture.Files(scalar));
+        using var fixture = new EffectFixture(files, request);
         var service = new EveNativeStaticService(fixture.Data);
         var bytes = InstanceFixture.Bytes(request);
         StaticAttributeQuery[] roots = [new("pilot", 212, true), new("charge.gun2", 114), new("ship", 49)];
