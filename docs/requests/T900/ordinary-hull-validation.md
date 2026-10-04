@@ -49,7 +49,10 @@ charge不计ModuleIndex、offline不绕过、先匹配后非法、无规则及�
 所有重复同一原记录一起改并记录原新行。先真实T113/T114，再用EffectFixture和
 HullCapture.Observe取得完整公开返回，不预设完整成功、首故障或第三项其它安装诊断。
 首次新目录捕获报主控确认后只机械冻结整对象，消费者只比较Hull诊断/来源异常投影，
-其它完整字段保留。另以局部同值显式161控制核类型映射不覆盖/重排，不额外猜公开资格。
+其它完整字段保留。三项实测已确认第三完整返回是SDE_RECORD_MISSING/typeDogma:520，
+无公开Hull投影；完整回归保该异常，独立冷消费者Rejected与同值mapped-mismatch的完整
+Hull诊断投影比，原Attributes/161/定义及各计划自身来源另核，详见ordinary-hull-mapping-freeze。
+另以局部同值显式161控制核类型映射不覆盖/重排，不额外猜公开资格。
 不增加Compile/ExportGraph/Host包装或扩大机制族，原参考全套回归实际执行。
 
 固定SDK/原锁/源/audit，首次数字前1081Seal、数字后Check；原失败/捕获不覆盖。

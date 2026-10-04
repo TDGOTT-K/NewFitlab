@@ -1581,6 +1581,51 @@
     "machine_read": ["tests/fixtures/eve-static-data/",
       "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json"]
   }
+  ,{
+    "id": "T151", "title": "普通应用绑定原技能不足诊断", "depends": ["T149", "T146"],
+    "read": [
+      "AGENTS.md", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "docs/plan/next-wave.md",
+      "docs/requests/T900/ordinary-skill-host-binding.md", "docs/specs/native-fit-instances.md",
+      "docs/specs/native-skill-reference.md", "docs/specs/native-skill-host-reference.md",
+      "docs/specs/native-ordinary-effect-application.md", "docs/specs/native-ordinary-installation-binding.md",
+      "docs/specs/native-ordinary-static-service.md", "docs/specs/native-ordinary-charge-host.md",
+      "src/NEngine.Admission/NativeFitting/Instances/EveFitInstancePlan.cs",
+      "src/NEngine.Admission/NativeFitting/Instances/EveFitInstanceBuilder.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectApplication.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectModels.cs",
+      "src/NEngine.Host/Static/Ordinary/EveOrdinaryStaticService.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/SkillReference/SkillCases.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/SkillReference/SkillCapture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/SkillReference/SkillSources.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/SkillReference/SkillSourceAssertions.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/SkillReference/SkillJson.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/SkillHostReference/SkillHostCases.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/SkillHostReference/SkillHostCapture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/SkillHostReference/SkillHostSources.cs",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/Installation/InstallationBoundaryTests.cs",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/OrdinaryAssertions.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Effects/Declarative/EffectFixture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Input/InstanceFixture.cs",
+      "tests/NEngine.Integration.Tests/EveStaticData/StaticDataFixture.cs",
+      "docs/requests/T127/ReferenceSeal.ps1"
+    ],
+    "oracle_read": [],
+    "write": [
+      "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectApplication.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectModels.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinarySkillDiagnostics.cs",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/Skills/",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/Installation/InstallationBoundaryTests.cs",
+      "docs/specs/native-ordinary-effect-application.md", "docs/specs/native-ordinary-installation-binding.md",
+      "docs/specs/native-ordinary-static-service.md", "docs/requests/T151/"
+    ],
+    "outputs": ["src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinarySkillDiagnostics.cs",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/Skills/SkillHostTests.cs"],
+    "kind": "execution", "card": "docs/tasks/T151.md", "read_budget_bytes": 190000,
+    "session_timeout_seconds": 14400, "suites": ["build", "dotnet", "handoff"],
+    "machine_read": ["tests/fixtures/eve-static-data/",
+      "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json"]
+  }
 ],
 "suites": {
   "build": {
