@@ -64,7 +64,7 @@
     }
   ],
   "evidence_policy": "实际状态由 board status 根据 suite、源码/产物指纹派生；台账单独不能证明通过。",
-  "execution_sessions_started": 57,
+  "execution_sessions_started": 58,
   "product_acceptance": "27 个产品/质量能力单元均未在新引擎验收；准备成果不折算产品百分比。",
   "not_verified": [
     "全部 EVE 静态/战斗机制和脚本/MCP 产品流程",
@@ -74,8 +74,8 @@
     "外部检查点/回放文件、完整脚本与控制回放、派生剧本和控制视野"
   ],
   "foundation_bridges": {
-    "ordinary_group_host_binding": "T144十二文件已亲读审查并精确集成；主控独核原18launch/真实退出/三worker current/1872实际Passed/1081封存及两公开warning完整来源。Host沿同图原session启用CreateWithGroups/Scope1、有限硬点/group，保构造/用户索引/预算/深度与原来源；正式accept和当前main统一验证以board为准。未接弹药、不授予完整资格/首故障/五Pending或产品门控",
-    "ordinary_charge_host_reference": "T145十三文件已亲读审查并精确集成；主控独核原18launch/真实退出/三worker current/1844实际Passed/1081封存及12完整公开组合的机械冻结、372派生源和6源码身份。4完整Analysis/8异常四字段与末两T114拒绝的独立旧入口事实保持；正式accept和当前main统一验证以board为准。只参考、不接生产Host或承诺完整首故障，五Pending/兼容/战斗/注册/产品门控保持",
+    "ordinary_group_host_binding": "T144已逐包审查、精确集成并正式accept，主线build与1892/1892通过，原worker1872实际Passed/完整来源及数字前后1081Seal已独核。Host沿同图原session启用CreateWithGroups/Scope1、有限硬点/group，保构造/用户索引/预算/深度与原来源；current以board为准。弹药Host由T146施工中，完整资格/首故障/五Pending及产品门控保持",
+    "ordinary_charge_host_reference": "T145已逐包审查、精确集成并正式accept，主线build与1892/1892通过；原worker1844实际Passed、12完整组合机械冻结/372派生源/6源码与1081Seal已独核。4完整Analysis/8异常四字段及末两T114拒绝的独立旧入口事实保持；current以board为准。参考由T146消费中，不承诺完整首故障或其他family，五Pending/兼容/战斗/注册/产品门控保持",
     "ordinary_charge_validation": "T143已逐文件审查并精确集成；原launch/退出/三套与独立TRX/来源/数字前后Seal已核，当前main build及1824/1824通过，正式accept/current以board为准。Validate只消费原Plan/Data/实例，有限34/101与特殊屏障、显式group固定序和原尺寸读取、首故障/完整来源保持；未接Host，不授予裸武器/完整Analyze首故障或其他adapter，五Pending/兼容/战斗/注册/产品门控保持",
     "ordinary_group_qualification": "T141已逐文件审查并精确集成，真实公开组合/完整来源独核；当前main build及1824/1824通过，正式accept/current以board为准。CreateWithGroups/闭合GroupPlan/Scope1沿原session扩硬点与group，旧Create/Scope0/数值99控制、用户预算/缓存/失败前缀保持；尚未接Host，后继T144消费真实API。完整安装/资源/首故障、五Pending与产品门控保持",
     "ordinary_numeric_host_binding": "T140已逐文件审查并精确集成；当前main build及1824/1824通过，正式accept/current以board为准。普通求值/直接解释消费Create/Consume，同图一次规划/编译、单state或Replay、原构造/用户索引/故障前缀/完整来源保持；当前Host仅槽容量/rigSize/CPU/PG/calibration，未启用group/弹药或解除完整资格",

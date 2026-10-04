@@ -9,8 +9,9 @@ T140有限数值Host、T141同session硬点/group及T143原始常规弹药配对
 当前main build与1824/1824通过，数字后1081Seal保持；三套current与正式accept以board为准。
 三卡实施已完成，historical只阻断重派，不替代正式接受或产品证据。
 Host已由T144精确集成启用CreateWithGroups/Scope1；弹药冷消费者尚未接Host。
-T144/T145均已逐包审查并精确集成，正式accept与当前main统一验证以board为准。
-historical只阻断重派，不替代正式接受；完整资格与产品门控保持。
+T144/T145均已逐包审查、精确集成并正式accept，主线build与1892/1892通过，数字后1081Seal保持。
+原600秒超时保留，一次隔离600复验304.074秒通过；不把环境改善当永久根因证明。
+current以board为准；historical只阻断重派，不替代正式接受，完整资格与产品门控保持。
 独立后继参考先实测弹药与状态/占位/结构拒绝的组合首错，不能由源码先后猜Host优先级。
 T144消费T140/T141正式accept后的真实CreateWithGroups启用Host；T145独立冻结组合参考，
 只消费T142参考及稳定数据/实例，与T144无产物/写路径依赖，当前合同见各T900请求。
@@ -19,6 +20,9 @@ T147独立实测源声明舰体allowlist，沿稳定公开参考链确认完整�
 T148独立实测已有实例技能诊断的完整公开字段、来源及Compile资格，不重写技能adapter。
 T146消费T144/T143/T145正式验收后的Host/配对/组合参考，按最小公共结果决定绑定charge；
 实例准入仍先于配对，合法实例配对先于普通应用，不承诺完整旧Analyze首故障。
+T146已在当前主线真实启动，执行者仅6.1 Sol；T147/T148原树同模型续作，保留原失败与捕获。
+技能不足消费可复用原InstancePlan.Diagnostics，不新算技能；其与charge/state/installation等
+混合公开返回尚须独立实测，不能从T148六个单族样本猜firstError或完整Host首故障。
 产品目标是第一条真实普通配装自动计算闭环，不再优先增加新的JSON/CLI包装层。
 
 ## 已有基础与可复用成果
