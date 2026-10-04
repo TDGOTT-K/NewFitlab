@@ -33,7 +33,7 @@ internal static class ChargeHostAssertions
         var check = Assert.IsType<EveOrdinaryChargeResult>(host.Charge);
         var plan = Assert.IsType<EveFitInstancePlan>(host.Instances.Plan);
         Assert.Same(plan, check.Plan); Assert.Same(service.Data, plan.Data);
-        Assert.Equal(EveOrdinaryChargeScope.RawConventionalWeaponChargePair, check.Scope);
+        Assert.Equal(EveOrdinaryChargeScope.RawConventionalWeaponChargePairAndWeaponSources, check.Scope);
         ChargeAssertions.Pending(plan);
         foreach (var pair in check.CompletedPairs.Select(c => c.Pair)
             .Concat(check.Failure is { } failure ? [failure.Pair] : Array.Empty<EveOrdinaryChargePair>()))

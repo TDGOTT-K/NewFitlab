@@ -8,6 +8,12 @@ namespace NEngine.Admission.NativeFitting;
 public static class EveOrdinaryChargeValidation
 {
     public static EveOrdinaryChargeResult Validate(EveFitInstancePlan plan)
+        => Validate(plan, EveOrdinaryChargeScope.RawConventionalWeaponChargePair);
+
+    public static EveOrdinaryChargeResult ValidateWithWeaponSources(EveFitInstancePlan plan)
+        => Validate(plan, EveOrdinaryChargeScope.RawConventionalWeaponChargePairAndWeaponSources);
+
+    private static EveOrdinaryChargeResult Validate(EveFitInstancePlan plan, EveOrdinaryChargeScope scope)
     {
         var completed = new List<EveOrdinaryChargeCompletedPair>();
         var attempts = new List<EveOrdinaryChargeAttempt>();
@@ -55,12 +61,30 @@ public static class EveOrdinaryChargeValidation
                     return Finish(new(EveOrdinaryChargeFailureKind.Size, "EVE_CHARGE_SIZE",
                         "Charge size does not match the weapon.", null, null, pair, attempts[^1]));
             }
+            if (scope == EveOrdinaryChargeScope.RawConventionalWeaponChargePairAndWeaponSources)
+            {
+                var error = Read(pair, module, i, 51, 101, out var milliseconds);
+                if (error is not null) return Finish(error);
+                if (milliseconds / 1000 <= 0)
+                    return Finish(new(EveOrdinaryChargeFailureKind.Value, "EVE_CYCLE", "Cycle must be positive.",
+                        null, null, pair, attempts[^1]));
+                if (family == EveOrdinaryChargeFamily.ConventionalTurret)
+                {
+                    error = Read(pair, module, i, 64, 104, out _);
+                    if (error is not null) return Finish(error);
+                }
+                foreach (var key in new[] { 114, 116, 117, 118 })
+                {
+                    error = Read(pair, charge, chargeIndex, key, 113, out _);
+                    if (error is not null) return Finish(error);
+                }
+            }
             completed.Add(new(pair, family));
         }
         return Finish(null);
 
         EveOrdinaryChargeResult Finish(EveOrdinaryChargeFailure? error)
-            => new(plan, completed, attempts, validated, error);
+            => new(plan, completed, attempts, validated, error, scope);
 
         EveOrdinaryChargeFailure? Read(EveOrdinaryChargePair pair, EveFitInstance instance,
             int index, int attribute, int unit, out double number)

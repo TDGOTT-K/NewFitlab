@@ -18,7 +18,9 @@ public sealed class ChargeHostBoundaryTests
     [InlineData(true, false)] [InlineData(true, true)]
     public void Unsupported_stops_before_application_and_retains_only_actual_prefix(bool later, bool explain)
     {
-        var files = ChargeStructureFixture.Files(moduleGroup: later ? 20 : 512, defaults: [9000]); files.Seal();
+        var files = ChargeStructureFixture.Files(moduleGroup: later ? 20 : 512, defaults: [9000]);
+        if (later) NativeFitting.WeaponSourceValidation.WeaponSourceFixture.Complete(files, 21, 31, false);
+        files.Seal();
         var request = InstanceFixture.BasicRequest();
         if (later) request["items"]!.AsArray().Insert(0, new JsonObject
             { ["id"] = "first", ["typeId"] = 21, ["chargeTypeId"] = 31 });
@@ -34,7 +36,10 @@ public sealed class ChargeHostBoundaryTests
             check.Failure.Barrier);
         Assert.Null(check.Failure.Details); Assert.Null(check.Failure.Issues); Assert.Null(check.Failure.Attempt);
         Assert.Equal(later ? 1 : 0, check.CompletedPairs.Count);
-        Assert.Equal(later ? new[] { 604 } : Array.Empty<int>(), check.Attempts.Select(a => a.AttributeId));
+        Assert.Equal(later ? new[] { 604, 51, 114, 116, 117, 118 } : Array.Empty<int>(),
+            check.Attempts.Select(a => a.AttributeId));
+        NativeFitting.WeaponSourceValidation.WeaponValidationAssertions.Owned(check,
+            later ? [[604, 51, 114, 116, 117, 118]] : []);
         Assert.Equal(check.Attempts.Count, check.ValidatedInputs.Count);
         Assert.Equal(later ? 1 : 0, check.Failure.Pair.PairIndex);
         if (later)
@@ -57,12 +62,16 @@ public sealed class ChargeHostBoundaryTests
         var check = ChargeHostAssertions.Owned(host, service);
         var frozen = ChargeAssertions.Read("ChargeValidation", "expected.json")[id]!["Actual"]!;
         ChargeAssertions.Failure(frozen["AnalyzeFailure"], check);
-        ChargeAssertions.Sources(frozen["PairSources"]!, check);
+        WeaponSources.WeaponSourceHostAssertions.Sources(frozen["PairSources"]!, check,
+            id == "second-pair-cross"
+                ? [[604, 128, 128, 51, 64, 114, 116, 117, 118], [604]]
+                : [[604, id == "matched-604-bad-605" ? 605 : 128]]);
         Assert.Equal(EveNativeStaticState.ChargeRejected, host.State); ChargeHostAssertions.Stopped(host);
         Assert.Equal(id == "second-pair-cross" ? 1 : 0, check.CompletedPairs.Count);
-        Assert.Equal(id == "second-pair-cross" ? new[] { 604, 128, 128, 604 } : new[] { 604, id ==
+        Assert.Equal(id == "second-pair-cross" ? new[] { 604, 128, 128, 51, 64, 114, 116, 117, 118, 604 }
+            : new[] { 604, id ==
             "matched-604-bad-605" ? 605 : 128 }, check.Attempts.Select(a => a.AttributeId));
-        Assert.Equal(id == "second-pair-cross" ? 4 : 1, check.ValidatedInputs.Count);
+        Assert.Equal(id == "second-pair-cross" ? 10 : 1, check.ValidatedInputs.Count);
         if (id == "second-pair-cross")
         {
             Assert.Equal(1, check.Failure!.Pair.PairIndex); Assert.Equal(1, check.Failure.Pair.ModuleIndex);
@@ -87,7 +96,9 @@ public sealed class ChargeHostBoundaryTests
         var host = ChargeHostAssertions.Run(service, InstanceFixture.Bytes(request), explain, null!);
         var check = ChargeHostAssertions.Owned(host, service);
         Assert.Equal(EveOrdinaryChargeStatus.LimitedComplete, check.Status);
-        Assert.Equal(3, check.CompletedPairs.Count); Assert.Equal(9, check.Attempts.Count);
+        Assert.Equal(3, check.CompletedPairs.Count); Assert.Equal(27, check.Attempts.Count);
+        NativeFitting.WeaponSourceValidation.WeaponValidationAssertions.Owned(check,
+            Enumerable.Repeat(NativeFitting.WeaponSourceValidation.WeaponValidationAssertions.Turret, 3).ToArray());
         Assert.True(host.Application!.Succeeded);
         Assert.Null(host.Qualification); Assert.Null(host.Evaluation); Assert.Null(host.Explanation);
         if (planningFailure)

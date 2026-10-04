@@ -3,7 +3,11 @@ using NEngine.Admission.EveStaticData;
 
 namespace NEngine.Admission.NativeFitting;
 
-public enum EveOrdinaryChargeScope { RawConventionalWeaponChargePair }
+public enum EveOrdinaryChargeScope
+{
+    RawConventionalWeaponChargePair,
+    RawConventionalWeaponChargePairAndWeaponSources,
+}
 public enum EveOrdinaryChargeStatus { LimitedComplete, Rejected, Unsupported }
 public enum EveOrdinaryChargeFamily { ConventionalTurret, Missile }
 public enum EveOrdinaryChargeFailureKind { Capability, Data, Unit, Value, Group, Size }
@@ -39,12 +43,18 @@ public sealed class EveOrdinaryChargeResult
     internal EveOrdinaryChargeResult(EveFitInstancePlan plan, List<EveOrdinaryChargeCompletedPair> completed,
         List<EveOrdinaryChargeAttempt> attempts, List<EveOrdinaryChargeAttempt> validated,
         EveOrdinaryChargeFailure? failure)
+        : this(plan, completed, attempts, validated, failure,
+            EveOrdinaryChargeScope.RawConventionalWeaponChargePair) { }
+
+    internal EveOrdinaryChargeResult(EveFitInstancePlan plan, List<EveOrdinaryChargeCompletedPair> completed,
+        List<EveOrdinaryChargeAttempt> attempts, List<EveOrdinaryChargeAttempt> validated,
+        EveOrdinaryChargeFailure? failure, EveOrdinaryChargeScope scope)
     {
         Plan = plan; CompletedPairs = completed.AsReadOnly(); Attempts = attempts.AsReadOnly();
-        ValidatedInputs = validated.AsReadOnly(); Failure = failure;
+        ValidatedInputs = validated.AsReadOnly(); Failure = failure; Scope = scope;
     }
     public EveFitInstancePlan Plan { get; }
-    public EveOrdinaryChargeScope Scope => EveOrdinaryChargeScope.RawConventionalWeaponChargePair;
+    public EveOrdinaryChargeScope Scope { get; }
     public EveOrdinaryChargeStatus Status => Failure is null ? EveOrdinaryChargeStatus.LimitedComplete
         : Failure.Category == EveOrdinaryChargeFailureKind.Capability ? EveOrdinaryChargeStatus.Unsupported
         : EveOrdinaryChargeStatus.Rejected;

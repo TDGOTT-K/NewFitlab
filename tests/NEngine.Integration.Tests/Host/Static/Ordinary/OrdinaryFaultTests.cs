@@ -85,6 +85,7 @@ public sealed class OrdinaryFaultTests
         var units = ApplicationFixture.Rows(files, "dogmaUnits");
         units.Add(new System.Text.Json.Nodes.JsonObject { ["_key"] = 115, ["name"] = "Group ID" });
         InstanceFixture.Rows(files, "dogmaUnits", units.ToArray());
+        NativeFitting.WeaponSourceValidation.WeaponSourceFixture.Complete(files, 20, 30, false);
         using var fixture = new EffectFixture(files, request);
         var service = new EveNativeStaticService(fixture.Data);
         var bytes = InstanceFixture.Bytes(request);
