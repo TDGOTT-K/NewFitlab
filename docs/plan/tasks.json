@@ -1395,6 +1395,7 @@
   }
   ,{
     "id": "T147", "title": "原始显式舰体安装限制公开参考", "depends": [],
+    "historical": true,
     "read": [
       "AGENTS.md", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "docs/plan/next-wave.md",
       "docs/requests/T900/ordinary-hull-reference.md", "docs/specs/eve-static-data.md",
