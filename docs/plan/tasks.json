@@ -1511,7 +1511,8 @@
     ]
   }
   ,{
-    "id": "T149", "title": "技能不足与普通资格公开组合参考", "depends": ["T148", "T145"],
+    "id": "T149", "historical": true,
+    "title": "技能不足与普通资格公开组合参考", "depends": ["T148", "T145"],
     "read": [
       "AGENTS.md", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "docs/plan/next-wave.md",
       "docs/requests/T900/ordinary-skill-host-reference.md", "docs/specs/native-fit-instances.md",
