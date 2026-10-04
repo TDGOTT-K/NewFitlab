@@ -20,10 +20,11 @@ public sealed record EveOrdinaryQualificationPlanningResult(EveOrdinaryQualifica
 public sealed class EveOrdinaryQualificationPlan
 {
     internal EveOrdinaryQualificationPlan(EveOrdinaryEffectResult application,
-        AdmittedEveNativeQualificationRootPlan roots, EveAttributeMetadata? rigSize, int rigCount)
+        AdmittedEveNativeQualificationRootPlan roots, EveAttributeMetadata? rigSize, int rigCount,
+        EveOrdinaryGroupQualificationPlan? groups)
     {
         Application = application; RootPlan = roots; RigSize = rigSize;
-        RigCount = rigCount;
+        RigCount = rigCount; GroupPlan = groups;
     }
 
     public EveOrdinaryEffectResult Application { get; }
@@ -32,12 +33,20 @@ public sealed class EveOrdinaryQualificationPlan
     public IReadOnlyList<EveInstallationSlotDescription> Slots => InstallationValidation.Slots;
     public AdmittedEveNativeQualificationRootPlan RootPlan { get; }
     public EveAttributeMetadata? RigSize { get; }
+    public EveOrdinaryGroupQualificationPlan? GroupPlan { get; }
     internal int RigCount { get; }
 }
 
 public static class EveOrdinaryQualificationPlanning
 {
     public static EveOrdinaryQualificationPlanningResult Create(EveOrdinaryEffectResult application)
+        => CreateCore(application, false);
+
+    public static EveOrdinaryQualificationPlanningResult CreateWithGroups(EveOrdinaryEffectResult application)
+        => CreateCore(application, true);
+
+    private static EveOrdinaryQualificationPlanningResult CreateCore(EveOrdinaryEffectResult application,
+        bool withGroups)
     {
         if (application?.Plan is null || application.Error is not null)
             return Fail(EveOrdinaryQualificationPlanningFailure.ApplicationRejected, "application");
@@ -66,6 +75,8 @@ public static class EveOrdinaryQualificationPlanning
             roots.Add(new("ship", rigSize!.Record.Id));
             roots.Add(new(slot.Origin.Module.Id, rigSize.Record.Id));
         }
+        var groups = withGroups ? EveOrdinaryGroupQualificationPlan.Create(installation) : null;
+        groups?.AppendRoots(roots);
         roots.Add(new("ship", 49)); roots.Add(new("ship", 48));
         roots.Add(new("ship", 15)); roots.Add(new("ship", 11));
         foreach (var slot in installation.Slots)
@@ -73,7 +84,7 @@ public static class EveOrdinaryQualificationPlanning
         roots.Add(new("ship", 1132));
         var admission = EveNativeQualificationRootAdmission.Admit(instances, roots);
         return admission.Plan is { } admitted
-            ? new(new(application, admitted, rigSize, rigCount), null)
+            ? new(new(application, admitted, rigSize, rigCount, groups), null)
             : new(null, new(EveOrdinaryQualificationPlanningFailure.Roots, admission.Error!.Path, admission.Error));
     }
 

@@ -43,6 +43,44 @@ public static class EveOrdinaryQualification
                 AddSlot("RIG_SIZE", "Rig size does not match this hull.", slot, [shipSize, moduleSize]);
         }
 
+        var hardpointResources = new List<EveOrdinaryQualificationResource>();
+        if (plan.GroupPlan is { } groups)
+        {
+            foreach (var hardpoint in groups.Hardpoints)
+            {
+                var capacity = Read();
+                if (failure is not null) return Failed(failure);
+                var row = new EveOrdinaryQualificationResource(hardpoint.Label + "Hardpoints", "count",
+                    hardpoint.Members.Count, capacity.Value!.Value, Array.AsReadOnly(new[] { capacity }));
+                hardpointResources.Add(row);
+                if (row.WithinCapacity) continue;
+                var fitted = hardpoint.Members.Select(m => m.Origin.InstanceId).Order(StringComparer.Ordinal);
+                var message = $"{hardpoint.Label}: {row.Used:R} > {row.Capacity:R}; fitted modules: "
+                    + string.Join(", ", fitted);
+                diagnostics.Add(new("HARDPOINT_LIMIT", message, null,
+                    new("/items", capacity.Source.Item.TypeId, null, row.Id, row.Used, row.Capacity, null,
+                        Array.AsReadOnly(new[] { Key(capacity) })), null, row.Sources));
+            }
+            foreach (var group in groups.Groups)
+                foreach (var range in group.Ranges)
+                {
+                    var sources = new List<EveNativeQualificationRead>();
+                    double? limit = null;
+                    foreach (var member in range.Members)
+                    {
+                        var read = Read();
+                        if (failure is not null) return Failed(failure);
+                        sources.Add(read);
+                        var value = read.Value!.Value;
+                        if (value > 0 && (!limit.HasValue || value < limit.Value)) limit = value;
+                    }
+                    if (limit.HasValue && range.Members.Count > limit.Value)
+                        diagnostics.Add(new(range.Code, $"group {group.GroupId}", null,
+                            new(null, null, null, null, null, null, null,
+                                Array.AsReadOnly(sources.Select(Key).ToArray())), null, sources.AsReadOnly()));
+                }
+        }
+
         // Every read checks its unit immediately. Value validity belongs after the entire resource prefix.
         var resourceReads = new EveNativeQualificationRead[5 + plan.RigCount];
         for (var i = 0; i < resourceReads.Length; i++)
@@ -80,6 +118,7 @@ public static class EveOrdinaryQualification
                 new("/items", ship.TypeId, "ship", row.Id, row.Used, row.Capacity, null,
                     Array.AsReadOnly(dependencies)), null, row.Sources));
         }
+        resources.AddRange(hardpointResources);
         return new(plan, null, diagnostics, warnings, resources, session.Reads);
 
         EveNativeQualificationRead Read()
