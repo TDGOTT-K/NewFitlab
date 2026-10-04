@@ -1317,6 +1317,80 @@
       "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.request.json"
     ]
   }
+  ,{
+    "id": "T144", "title": "普通Host硬点与group有限资格", "depends": ["T140", "T141"],
+    "read": [
+      "AGENTS.md", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "docs/plan/next-wave.md",
+      "docs/requests/T900/ordinary-group-host-binding.md",
+      "docs/specs/native-ordinary-numeric-host.md", "docs/specs/native-ordinary-static-service.md",
+      "docs/specs/native-ordinary-group-qualification.md", "docs/specs/native-group-reference.md",
+      "src/NEngine.Host/Static/Ordinary/EveOrdinaryStaticService.cs",
+      "src/NEngine.Admission/NativeFitting/Qualification/",
+      "src/NEngine.Admission/NativeFitting/Graph/Qualification/",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/Numeric/",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/OrdinaryFaultTests.cs",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/OrdinaryBoundaryTests.cs",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/OrdinaryAssertions.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/GroupReference/GroupCases.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/GroupReference/GroupCapture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/GroupReference/GroupProjection.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/GroupQualification/",
+      "docs/requests/T127/ReferenceSeal.ps1"
+    ],
+    "oracle_read": [],
+    "write": [
+      "src/NEngine.Host/Static/Ordinary/EveOrdinaryStaticService.cs",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/Numeric/NumericFixture.cs",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/Numeric/NumericHostAssertions.cs",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/Numeric/NumericHostReferenceTests.cs",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/Numeric/NumericHostRuleTests.cs",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/Groups/",
+      "docs/specs/native-ordinary-numeric-host.md", "docs/specs/native-ordinary-static-service.md",
+      "docs/requests/T144/"
+    ],
+    "outputs": ["tests/NEngine.Integration.Tests/Host/Static/Ordinary/Groups/GroupHostReferenceTests.cs"],
+    "kind": "execution", "card": "docs/tasks/T144.md", "read_budget_bytes": 220000,
+    "session_timeout_seconds": 14400, "suites": ["build", "dotnet", "handoff"],
+    "machine_read": [
+      "tests/fixtures/eve-static-data/",
+      "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json",
+      "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.request.json"
+    ]
+  }
+  ,{
+    "id": "T145", "title": "弹药与前置拒绝公开组合参考", "depends": ["T142"],
+    "read": [
+      "AGENTS.md", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "docs/plan/next-wave.md",
+      "docs/requests/T900/ordinary-charge-host-reference.md", "docs/specs/native-charge-reference.md",
+      "docs/specs/native-fit-instances.md", "docs/requests/T142/reproduction.md",
+      "docs/requests/T142/Probe.csproj", "docs/requests/T142/Program.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/ChargeReference/ChargeCases.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/ChargeReference/ChargeCapture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/ChargeReference/ChargeProjection.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/ChargeReference/ChargeReferenceTests.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Effects/Declarative/EffectFixture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Input/InstanceFixture.cs",
+      "tests/NEngine.Integration.Tests/EveStaticData/StaticDataFixture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/QualificationReference/CalibrationCapture.cs",
+      "docs/requests/T127/ReferenceSeal.ps1"
+    ],
+    "oracle_read": [],
+    "write": [
+      "tests/NEngine.Integration.Tests/NativeFitting/ChargeHostReference/",
+      "docs/specs/native-charge-host-reference.md", "docs/requests/T145/"
+    ],
+    "outputs": [
+      "tests/NEngine.Integration.Tests/NativeFitting/ChargeHostReference/ChargeHostReferenceTests.cs",
+      "docs/specs/native-charge-host-reference.md"
+    ],
+    "kind": "execution", "card": "docs/tasks/T145.md", "read_budget_bytes": 150000,
+    "session_timeout_seconds": 14400, "suites": ["build", "dotnet", "handoff"],
+    "machine_read": [
+      "tests/fixtures/eve-static-data/",
+      "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json",
+      "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.request.json"
+    ]
+  }
 ],
 "suites": {
   "build": {

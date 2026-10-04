@@ -13,6 +13,8 @@ Host当前消费旧Create，与T141路径/API隔离；正式接受与当前main�
 T143已按已验T142及独立契约审查启动raw弹药配对施工，独立于Host/group，后继再接主路径。
 后继小卡消费已验CreateWithGroups再启用Host group规则，不提前宣称完整资格。
 独立后继参考先实测弹药与状态/占位/结构拒绝的组合首错，不能由源码先后猜Host优先级。
+T144消费T140/T141正式accept后的真实CreateWithGroups启用Host；T145独立冻结组合参考，
+只消费T142参考及稳定数据/实例，与T144无产物/写路径依赖，当前合同见各T900请求。
 产品目标是第一条真实普通配装自动计算闭环，不再优先增加新的JSON/CLI包装层。
 
 ## 已有基础与可复用成果
@@ -43,6 +45,8 @@ CompileExpanded消费同一实例计划的可信展开，避免效果再算一�
 | T140 | 普通Host绑定有限数值资格 | T138真实消费者与现有Host | Host Ordinary/、精确结果/旧控制及Numeric测试 |
 | T141 | 原session扩大到硬点/group有限规则 | T138规划/消费与T139真实参考 | Qualification三精确文件/Groups、新GroupQualification测试 |
 | T143 | 原始显式group/size常规武器配对 | T142真实参考与稳定T113/T114 | ChargeValidation生产/独立测试/规格 |
+| T144 | Host启用同session硬点/group | T140与T141已验真实接口 | 一个Host文件/四Numeric精确测试/新Groups测试 |
+| T145 | 弹药与状态/占位/结构拒绝公开组合参考 | T142公开捕获与稳定数据/实例 | 独立ChargeHostReference测试/规格 |
 
 T127/T128同时推进，互不等待对方提交；T128用已读dispatch/单效果差分证明自身边界，
 完整自动闭环验收由T129承担。公开图已证Rifter有effect16后置资源边、Caracal有命令式技能660等缺口。
