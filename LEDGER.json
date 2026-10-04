@@ -141,7 +141,7 @@
     "current_decision": "docs/requests/T900/architecture-realignment.md",
     "continuous": {
       "enabled": true,
-      "state": "active_by_explicit_user_resume",
+      "state": "pause_requested_after_T150_T151_T152",
       "automation_id": "newfitlab"
     },
     "real_transport_pilot_pending": false,
