@@ -4,8 +4,9 @@
 轻量验证自行执行，完整verify自动等待资源；coordinator.work_options说明可并行组和硬阻塞。
 当前main/new-launch dotnet900，原T153/T154/T155冻结600身份与真实失败保持；
 测量及主控原树按当前规范复验接法见dotnet-expanded-budget，不放宽断言或产品指标。
-用户已明确恢复自动施工，execution_enabled=true；持续goal与newfitlab保持主控职责，
-直到用户明确暂停或停止。当前代码/契约和新工作流优先，不恢复旧接口或旧T126目标。
+用户已明确要求立刻暂停，execution_enabled=false；持续goal与newfitlab自动唤醒均暂停。
+T158/T159执行进程已停止且原工作树/失败/捕获保留；独立审查与T160预检准备也已暂停。
+恢复须用户明确指令，先核旧退出/进程停止及新断点后原树续作，不恢复旧接口或T126目标。
 
 T150/T151/T152均已逐包审查、精确集成并正式接受，原18/15/22路径、blob、mode及删除在main保持。
 当前main构建零警告/错误，2358/2358实际Passed，零失败/跳过；
@@ -75,13 +76,13 @@ T157独立最终武器参考只限原两样本及三个单字段控制；公开A
 定向33及完整原公式/重放断言保持，不另建静态算术或参考结果计算器。
 T158合同见ordinary-final-weapon-qualification，消费T156 Scope1与T157正式参考：
 原同图/session一次规划与消费，旧根前缀后追加炮13/导弹8根，仅最终伤害/cycle/volley/参数。
-最窄卡/机器图与263554/280000阅读包已准备，核真实参考当前接受后launch；
+最窄卡/机器图与263554/280000阅读包已准备且已launch，现原树暂停；恢复后核退出再原树续作；
 不前移NominalDps，不迁移flight/reload/晶体或其他family。
 T159普通导弹flight五项公开通路已先实测：原Caracal成功、37/281/9零的三flight拒绝、
 speed零与后552单位错的实际EVE_UNIT优先；T113/T114全成功，两入口独立/null保持。
 只准备新完整公开参考，依赖T155原辅助/稳定API，不消费T156/T157/T158；写域独立可并行。
 正式Capture仍须新工具身份及主控核后机械冻结，禁止冻结预检；合同见ordinary-missile-flight-reference。
-Sol已在独立工作树施工；捕获后源码演进必须保旧捕获，核新编译身份再批准，不能冻结过期身份。
+Sol独立原树现暂停，最终round3待审未freeze；捕获后源码演进必须保旧捕获，不能冻结过期身份。
 未授予flight生产、reload/decimal/DPS或其他family迁移。
 原武器循环逐pair完成final→flight→reload→DPS后才下一pair，T158子资格不是完整循环trace；
 后继须先实测并审定逐pair消费顺序，不能用分阶段尾部冒充原全过程故障优先级。
