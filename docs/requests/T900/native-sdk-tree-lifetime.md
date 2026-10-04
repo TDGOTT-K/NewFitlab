@@ -1,0 +1,13 @@
+# 原生SDK构建节点生命周期
+
+当前Windows整树控制要求命令的全部后代结束；MSBuild后台节点复用不适用于受控验证。
+主线prepare的588aa4525ebe4c18979a3787c58cb99d实际180秒超时，原生还原日志有十四项目成功，
+但直接根退出后十三个MSBuild /nodemode:1 /nodeReuse:true后代仍在原job中。
+新整树控制保真实失败、实际清树和finished回执，不能把还原日志当完整preflight通过。
+原目录/result/restore.log及89f28a2785094d90ab74f08f37684c85资源回执保持。
+
+主控当前验证及派工shell显式设置MSBUILDDISABLENODEREUSE=1，由真实子进程继承；
+不改用户全局环境、SDK/锁/audit/参考或原launch身份，不放宽180秒/整树等待。
+须在原树新目录实际完成locked restore，并核原锁/参考及全子树退出，才继续完整验证。
+后继工具修正应把同一设置固定在checkout_environment，并以真实SDK/整树回归验收默认路径。
+原候选的整树控制及来源/进程规则不削弱；此设置处理有意驻留的SDK工作节点，而非忽略后代。
