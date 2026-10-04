@@ -1,9 +1,9 @@
 # 当前施工波次
 
 状态：execution_enabled=true；T127/T128/T130/T132/T131/T129/T133/T134/T135已接受。
-应用/Host及分段编译的主线完整测试1400/1400，证据当前性以board为准。
-T136同图顺序资格读取已真实启动；T137校准参考已审并集成，待当前主线验收。
-业务资格接入消费其真实产物；T139独立准备硬点/group公开参考，不写生产。
+应用/Host及分段编译已验1400/1400；T136/T137已审并精确集成，待当前主线固定数字验收。
+原300秒main超时保留，一次独立诊断1437/1437通过，后续main/new-launch固定400秒。
+T138有限槽容量/资源消费者已拆卡，消费T135/T136/T137；T139硬点/group参考已真实运行。
 产品目标是第一条真实普通配装自动计算闭环，不再优先增加新的JSON/CLI包装层。
 
 ## 已有基础与可复用成果
@@ -28,6 +28,7 @@ CompileExpanded消费同一实例计划的可信展开，避免效果再算一�
 | T135 | 安装前置诊断绑定普通应用与Host返回 | T129闭环、T133完整检查对象 | 两精确应用文件、Ordinary Prepare及独立测试 |
 | T136 | 同图资格读根计划、顺序session及用户发布桥梁 | T134已验分段编译及稳定Graph | Graph精确文件、新Qualification目录及独立测试 |
 | T137 | 校准Sum/超限/单位/负值的公开冻结参考 | 稳定数据实例及已实测rig来源 | 独立QualificationReference测试/规格 |
+| T138 | 数值槽/rigSize与CPU/PG/校准子资格 | T135原安装对象、T136 session、T137参考 | Admission Qualification/、精确session getter及独立测试 |
 | T139 | 硬点/group数量、online、active的公开冻结参考 | 稳定数据实例与可运行公开Analyze | 独立GroupReference测试/规格 |
 
 T127/T128同时推进，互不等待对方提交；T128用已读dispatch/单效果差分证明自身边界，
@@ -77,3 +78,7 @@ unsupported分开，业务消费者能立即检查单位并早停；根读取完
 后继规则/普通Host消费实际T136接口与T135原InstallationValidation，同图一次规划/计算，
 槽/尺寸诊断完整收集、每根即时核单位、全部资源读取后才负值检查与超限warning。
 Analyze资源warning与Compile资源拒绝不能混用；hardpoint/group等尚未迁移时不宣称完整资格。
+
+T138不写Host/应用/输出，唯独按session-binding在T136精确文件增加internal只读Query getter，
+使规则真正核同一session/root计划对象。后继Host接入等待其真实API，不提前猜开发草稿。
+T139与T138无产物/API依赖，源码与轻量探针可并行；完整三套按实际窗口错峰。

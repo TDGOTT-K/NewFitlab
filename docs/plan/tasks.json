@@ -1093,6 +1093,49 @@
     ]
   }
   ,{
+    "id": "T138", "title": "普通配装数值槽与资源子资格", "depends": ["T135", "T136", "T137"],
+    "read": [
+      "AGENTS.md", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "docs/plan/next-wave.md",
+      "docs/requests/T900/ordinary-numeric-qualification.md",
+      "docs/requests/T900/ordinary-qualification-session-binding.md",
+      "docs/requests/T900/qualification-resource-fault-order.md",
+      "docs/specs/native-qualified-root-consumption.md", "docs/specs/native-calibration-reference.md",
+      "docs/specs/native-installation-markers.md", "docs/specs/native-ordinary-installation-binding.md",
+      "src/NEngine.Admission/NativeFitting/Instances/EveFitInstancePlan.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectModels.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/InstallationValidation/EveOrdinaryInstallationValidation.cs",
+      "src/NEngine.Admission/NativeFitting/Graph/Qualification/",
+      "src/NEngine.Admission/NativeFitting/Graph/EveNativeGraphAdmission.cs",
+      "src/NEngine.Admission/NativeFitting/Graph/EveNativeGraphModels.cs",
+      "src/NEngine.Admission/NativeFitting/Graph/EveNativeQuery.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Effects/Declarative/EffectFixture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/QualificationReference/CalibrationCases.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/QualificationReference/CalibrationCapture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/QualificationReference/CalibrationReferenceTests.cs",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/OrdinaryAssertions.cs",
+      "docs/requests/T127/ReferenceSeal.ps1"
+    ],
+    "oracle_read": [],
+    "write": [
+      "src/NEngine.Admission/NativeFitting/Qualification/",
+      "src/NEngine.Admission/NativeFitting/Graph/Qualification/EveNativeQualificationSession.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/OrdinaryQualification/",
+      "docs/specs/native-ordinary-numeric-qualification.md", "docs/requests/T138/"
+    ],
+    "outputs": [
+      "src/NEngine.Admission/NativeFitting/Qualification/EveOrdinaryQualificationPlan.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/OrdinaryQualification/OrdinaryQualificationTests.cs",
+      "docs/specs/native-ordinary-numeric-qualification.md"
+    ],
+    "kind": "execution", "card": "docs/tasks/T138.md", "read_budget_bytes": 180000,
+    "session_timeout_seconds": 14400, "suites": ["build", "dotnet", "handoff"],
+    "machine_read": [
+      "tests/fixtures/eve-static-data/",
+      "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json",
+      "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.request.json"
+    ]
+  }
+  ,{
     "id": "T139", "title": "硬点与group限制冻结参考", "depends": [],
     "read": [
       "AGENTS.md", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "docs/plan/next-wave.md",
@@ -1136,7 +1179,7 @@
       {"path": "oracle/patched/bin/", "exclude_dirs": []}
     ],
     "command": ["pwsh", "-NoProfile", "-File", "ne.ps1", "test", "-Results", "{out}"],
-    "timeout_seconds": 300,
+    "timeout_seconds": 400,
     "min_tests": 128,
     "min_projects": 3
   },
