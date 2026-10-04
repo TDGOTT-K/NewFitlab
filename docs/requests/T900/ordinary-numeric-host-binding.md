@@ -45,6 +45,8 @@ RIG_SIZE，原安装检查在两者均成功。正式接入尺寸规则后34268�
 不删未迁移hardpoint/group。两种模式核同Instance/Installation/Slots/Expansion/RootPlan来源、
 一次图及单state/Replay、资格与用户重叠、256原用户预算和129链缓存支持边界。
 核槽多错仍读资源、资源warning允许数值、单位/负值/非有限/fault/unsupported无部分Analysis、
+QualificationReference/expected.json作为直接只读依赖按控制键程序化读取，不整份加载聊天；
+machine_read只列工具支持的Fixtures路径，不搬移/复制期望或改工具规则。
 规划失败/应用拒绝/Graph拒绝无求值、请求交错及旧真实构造和显式入口。
 保原十二合法变体全部图/根及所有旧断言。新增测试代码后build/dotnet/handoff，固定唯一窗口。
 完整Installation/Resources/ChargeCompatibility、adapter、性能、战斗与正式注册均未授予。

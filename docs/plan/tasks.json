@@ -1195,6 +1195,91 @@
       "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.request.json"
     ]
   }
+  ,{
+    "id": "T140", "title": "普通Host绑定有限数值资格", "depends": ["T138"],
+    "read": [
+      "AGENTS.md", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "docs/plan/next-wave.md",
+      "docs/requests/T900/ordinary-numeric-host-binding.md",
+      "docs/specs/native-ordinary-numeric-qualification.md", "docs/specs/native-qualified-root-consumption.md",
+      "docs/specs/native-calibration-reference.md", "docs/specs/native-ordinary-installation-binding.md",
+      "src/NEngine.Admission/NativeFitting/Qualification/",
+      "src/NEngine.Admission/NativeFitting/Graph/Qualification/",
+      "src/NEngine.Admission/NativeFitting/Graph/EveNativeGraphAdmission.cs",
+      "src/NEngine.Host/Static/Ordinary/", "src/NEngine.Host/Static/EveNativeStaticService.cs",
+      "src/NEngine.Host/Static/Explanation/EveNativeStaticExplanation.cs",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/OrdinaryWorkflowTests.cs",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/OrdinaryFaultTests.cs",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/OrdinaryBoundaryTests.cs",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/OrdinaryAssertions.cs",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/Installation/OrdinaryInstallationTests.cs",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/Installation/InstallationBoundaryTests.cs",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/Installation/InstallationHostAssertions.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/OrdinaryQualification/QualificationFixture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/OrdinaryQualification/OrdinaryQualificationTests.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/OrdinaryQualification/QualificationFailureTests.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/QualificationReference/CalibrationCases.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/QualificationReference/CalibrationCapture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Application/ApplicationFixture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/PilotMissileDamage/PilotDamageFixture.cs",
+      "docs/requests/T127/ReferenceSeal.ps1"
+    ],
+    "oracle_read": [],
+    "write": [
+      "src/NEngine.Host/Static/Ordinary/", "src/NEngine.Host/Static/EveNativeStaticService.cs",
+      "src/NEngine.Host/Static/Explanation/EveNativeStaticExplanation.cs",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/Numeric/",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/OrdinaryFaultTests.cs",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/OrdinaryBoundaryTests.cs",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/Installation/OrdinaryInstallationTests.cs",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/Installation/InstallationHostAssertions.cs",
+      "docs/specs/native-ordinary-numeric-host.md", "docs/requests/T140/"
+    ],
+    "outputs": ["docs/specs/native-ordinary-numeric-host.md"],
+    "kind": "execution", "card": "docs/tasks/T140.md", "read_budget_bytes": 210000,
+    "session_timeout_seconds": 14400, "suites": ["build", "dotnet", "handoff"],
+    "machine_read": [
+      "tests/fixtures/eve-static-data/",
+      "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json",
+      "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.request.json"
+    ]
+  }
+  ,{
+    "id": "T141", "title": "同session硬点与group有限资格", "depends": ["T138", "T139"],
+    "read": [
+      "AGENTS.md", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "docs/plan/next-wave.md",
+      "docs/requests/T900/ordinary-group-qualification.md",
+      "docs/specs/native-ordinary-numeric-qualification.md", "docs/specs/native-group-reference.md",
+      "docs/specs/native-qualified-root-consumption.md", "docs/specs/native-installation-markers.md",
+      "src/NEngine.Admission/NativeFitting/Qualification/",
+      "src/NEngine.Admission/NativeFitting/Graph/Qualification/",
+      "src/NEngine.Admission/NativeFitting/Graph/EveNativeGraphAdmission.cs",
+      "src/NEngine.Admission/NativeFitting/Instances/EveFitInstancePlan.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/InstallationValidation/",
+      "tests/NEngine.Integration.Tests/NativeFitting/OrdinaryQualification/",
+      "tests/NEngine.Integration.Tests/NativeFitting/GroupReference/GroupCases.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/GroupReference/GroupCapture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/GroupReference/GroupProjection.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Effects/Declarative/EffectFixture.cs",
+      "docs/requests/T139/reproduction.md", "docs/requests/T127/ReferenceSeal.ps1"
+    ],
+    "oracle_read": [],
+    "write": [
+      "src/NEngine.Admission/NativeFitting/Qualification/Groups/",
+      "src/NEngine.Admission/NativeFitting/Qualification/EveOrdinaryQualification.cs",
+      "src/NEngine.Admission/NativeFitting/Qualification/EveOrdinaryQualificationPlan.cs",
+      "src/NEngine.Admission/NativeFitting/Qualification/EveOrdinaryQualificationModels.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/GroupQualification/",
+      "docs/specs/native-ordinary-group-qualification.md", "docs/requests/T141/"
+    ],
+    "outputs": ["docs/specs/native-ordinary-group-qualification.md"],
+    "kind": "execution", "card": "docs/tasks/T141.md", "read_budget_bytes": 180000,
+    "session_timeout_seconds": 14400, "suites": ["build", "dotnet", "handoff"],
+    "machine_read": [
+      "tests/fixtures/eve-static-data/",
+      "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json",
+      "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.request.json"
+    ]
+  }
 ],
 "suites": {
   "build": {
@@ -1209,7 +1294,7 @@
       {"path": "oracle/patched/bin/", "exclude_dirs": []}
     ],
     "command": ["pwsh", "-NoProfile", "-File", "ne.ps1", "test", "-Results", "{out}"],
-    "timeout_seconds": 400,
+    "timeout_seconds": 480,
     "min_tests": 128,
     "min_projects": 3
   },
