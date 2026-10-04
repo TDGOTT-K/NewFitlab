@@ -1,0 +1,35 @@
+# 分段根编译的最小公共接法
+
+范围仅Dogma公共桥梁及独立测试；不实现资格规则、Admission/Host接入或Kernel API。
+依据qualified-root-cache-boundary真实129链探针及一次只读针对性审查；主控已核当前
+DogmaProgramCompiler、RootClosure、DogmaModel、GraphValidation与冻结求值最短链。
+
+新增真实签名CompileSegmentedPrefix(graph, qualificationRoots, userRoots)，三个参数分别为
+AttributeGraph、IReadOnlyList<AttributeKey>、IReadOnlyList<AttributeKey>。
+新增结果类型GraphSegmentedPrefixCompileResult，至少提供Value、QualificationRootSlots、
+StoppedSegment、StoppedRootIndex、Error、Location。StoppedSegment用GraphRootSegment枚举
+None/Qualification/User；索引是停止段原序号，完整成功为None/-1。
+QualificationRootSlots封闭只读，不保存调用方可变列表；允许重复资格根映射同槽。
+Value仍为CompiledAttributeGraph，其RootCount/RootSlot/RootKey/FirstFaultedRoot仅表示成功用户前缀。
+资格根只通过独立槽列表消费，不混入原用户根。
+
+全图验证一次，两个RootClosure分别按原序TryRoot；每段成功缓存和失败回滚独立。
+资格unsupported不访问用户段，保资格成功前缀和零用户根程序；用户unsupported保两段已成功闭包。
+最后合并两个闭包成功Keys、确定排序、一次Build。不能用最终union替任一Visit成功缓存，
+也不能因TrySlot存在便把被拒用户根当已接受。原Compile/CompilePrefix/构造真实签名和行为保持。
+全图结构错误Value=null、None/-1；无效根保持RootReference/Value=null，标明段和原index。
+源码不另写算术、不重复全图验证、不创建第二程序，不改变Kernel或冻结源/期望。
+
+此API只编译，不制造“资格成功”或数值结果。调用者从同一个AttributeState或一次Replay结果
+按资格根原序检查fault；此前资格fault优先于后续unsupported。资格失败不允许发布用户成功结果。
+用户fault/unsupported前缀沿既有规则，资格故障不塞用户FirstFaultIndex。现有同根内早fault隐藏
+后环/超深的完整惰性能力缺口仍明确；此卡不修它、不声称完整资格等价。
+解释字段实际为RequestIndex/RootOrdinal，后继不能加内部资格偏移。用户1–256预算与重复拒绝
+属于Admission，Dogma无此规则，本卡不新增限制；后继验256用户+额外资格、257拒绝与同键重叠。
+
+固定验收：空资格与原Prefix全部分支一致；129链冷/叶暖/跨段隔离与两段重排；重复/重叠根共槽；
+两段失败回滚尤其用户失败涉及资格已成功依赖；首资格unsupported和成功前缀后unsupported；
+仅资格fault、双fault、资格fault后资格/用户unsupported、用户fault后unsupported。
+状态逐位/故障与冻结公开求值及原单段相同；RecomputeCount==SlotCount，单次Replay每槽一对
+SlotStart/SlotEnd且结果逐位相同；沿Counted控制一次全图读取、DTO所有权和稳定映射。
+不造完整Host资格结果，消费者门控行为由后继接入验收。

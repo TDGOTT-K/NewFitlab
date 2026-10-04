@@ -942,6 +942,35 @@
       "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.request.json"
     ]
   }
+  ,{
+    "id": "T134",
+    "title": "资格与用户根独立缓存的分段编译",
+    "depends": [],
+    "read": [
+      "AGENTS.md", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "docs/plan/next-wave.md",
+      "docs/requests/T900/segmented-prefix-contract.md",
+      "docs/requests/T900/qualified-root-cache-boundary.md", "docs/specs/attribute-compiler.md",
+      "src/NEngine.Dogma/DogmaProgramCompiler.cs", "src/NEngine.Dogma/RootClosure.cs",
+      "src/NEngine.Dogma/DogmaModel.cs", "src/NEngine.Dogma/GraphValidation.cs",
+      "tests/NEngine.Integration.Tests/Dogma/PrefixCompilerTests.cs",
+      "tests/NEngine.Integration.Tests/Dogma/CompilerTests.cs",
+      "tests/NEngine.Integration.Tests/Dogma/GraphFixture.cs",
+      "evidence/qualified-root-preflight/results.json"
+    ],
+    "oracle_read": [],
+    "write": [
+      "src/NEngine.Dogma/DogmaProgramCompiler.cs", "src/NEngine.Dogma/DogmaModel.cs",
+      "src/NEngine.Dogma/Segmented/", "tests/NEngine.Integration.Tests/Dogma/Segmented/",
+      "docs/specs/attribute-segmented-prefix.md", "docs/requests/T134/"
+    ],
+    "outputs": [
+      "src/NEngine.Dogma/Segmented/GraphSegmentedPrefixCompileResult.cs",
+      "tests/NEngine.Integration.Tests/Dogma/Segmented/SegmentedPrefixTests.cs",
+      "docs/specs/attribute-segmented-prefix.md"
+    ],
+    "kind": "execution", "card": "docs/tasks/T134.md", "read_budget_bytes": 150000,
+    "session_timeout_seconds": 14400, "suites": ["build", "dotnet", "handoff"]
+  }
 ],
 "suites": {
   "build": {
