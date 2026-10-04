@@ -1422,6 +1422,40 @@
       "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json"
     ]
   }
+  ,{
+    "id": "T148", "title": "已有技能不足诊断公开参考", "depends": [],
+    "read": [
+      "AGENTS.md", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "docs/plan/next-wave.md",
+      "docs/requests/T900/ordinary-skill-reference.md", "docs/specs/native-fit-instances.md",
+      "src/NEngine.Admission/NativeFitting/Instances/EveFitInstancePlan.cs",
+      "src/NEngine.Admission/NativeFitting/Instances/EveFitInstanceBuilder.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Input/EveFitInstanceAdmissionTests.cs",
+      "docs/requests/T142/reproduction.md", "docs/requests/T142/Probe.csproj",
+      "docs/requests/T142/Program.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/ChargeReference/ChargeCases.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/ChargeReference/ChargeCapture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Effects/Declarative/EffectFixture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Input/InstanceFixture.cs",
+      "tests/NEngine.Integration.Tests/EveStaticData/StaticDataFixture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/QualificationReference/CalibrationCapture.cs",
+      "docs/requests/T127/ReferenceSeal.ps1"
+    ],
+    "oracle_read": [],
+    "write": [
+      "tests/NEngine.Integration.Tests/NativeFitting/SkillReference/",
+      "docs/specs/native-skill-reference.md", "docs/requests/T148/"
+    ],
+    "outputs": [
+      "tests/NEngine.Integration.Tests/NativeFitting/SkillReference/SkillReferenceTests.cs",
+      "docs/specs/native-skill-reference.md"
+    ],
+    "kind": "execution", "card": "docs/tasks/T148.md", "read_budget_bytes": 170000,
+    "session_timeout_seconds": 14400, "suites": ["build", "dotnet", "handoff"],
+    "machine_read": [
+      "tests/fixtures/eve-static-data/",
+      "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json"
+    ]
+  }
 ],
 "suites": {
   "build": {
