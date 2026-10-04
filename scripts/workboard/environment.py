@@ -38,6 +38,7 @@ def checkout_environment(root, sdk):
             "PATH": str(sdk.parent) + os.pathsep + os.environ.get("PATH", ""),
             "NUGET_PACKAGES": str(root / ".tools/nuget-packages"),
             "NUGET_HTTP_CACHE_PATH": str(root / ".tools/nuget-http"),
+            "MSBUILDDISABLENODEREUSE": "1",
             "UseSharedCompilation": "false", "DOTNET_CLI_TELEMETRY_OPTOUT": "1"}
 
 

@@ -31,7 +31,7 @@ T150/T151/T152已精确集成并正式接受；T153舰体绑定与T154整树控�
 `python scripts/board.py verify build|dotnet|tooling|oracle|handoff` 各接受一个套件名。
 选择规则见 ACCEPTANCE；代码变化要求 build/dotnet，治理文档变化要求 handoff，工具变化加 tooling。
 SDK 固定10.0.401，ne.ps1可使用 NENGINE_DOTNET_ROOT 或旧仓库已验证SDK；原oracle只读。
-当前主控SDK验证与派工shell禁MSBuild节点复用，真实默认环境后继见native-sdk-tree-lifetime。
+受控checkout默认禁MSBuild节点复用；真实默认prepare及launch回归见native-sdk-tree-lifetime。
 完整产品、战斗纵切门控、100舰性能、跨平台、外部保存与控制政策仍按各自证据验收。
 
 保留所有原工作树与失败证据，不重启旧T126；实际派工/证据/运行状态从工具核对。

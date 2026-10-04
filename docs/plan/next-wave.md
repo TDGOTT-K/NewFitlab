@@ -48,8 +48,9 @@ T153已精确集成原CompileWithInstallation的Hull结果绑定；普通拒绝�
 T154已精确集成预检取消/异常回执和整个Windows验证子树生命周期；159/159完整工具回归通过。
 二者无产物或写路径依赖，主控逐包评审后串行集成、同一主线组合验证，正式accept以board为准。
 评审见ordinary-hull-application-review及workflow-interruption-review；原失败/600身份保持。
-原生SDK节点复用的真实预检失败已保，主控shell禁复用后locked restore真实3.406秒通过，
-默认环境的最窄后继见native-sdk-tree-lifetime，不用根退出冒充整树退出。
+原生SDK节点复用的真实预检失败已保，默认checkout禁复用后locked restore真实4.157秒通过，
+真实prepare/launch两项定向回归通过；完整工具验收待当前组合，见native-sdk-tree-lifetime。
+不以根退出冒充整树退出，不改原T154接受或旧launch身份。
 两卡读/写域、旧控制精确演进与验收见各T900合同；普通环境/定向检查按WORKFLOW不等人工窗口。
 T155独立建立常规武器配对后周期/伤害来源参考，八项公开预探针已真实可达。
 预探针只证明通路，默认十进制及不完整来源不能直接冻结；正式Capture补全原64位、Plan/store

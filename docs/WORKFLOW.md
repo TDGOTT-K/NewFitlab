@@ -36,6 +36,8 @@ launch在创建模型进程前自动检查global.json的SDK、原生locked NuGet
 缺参考时从主工作区按现有manifest复制并逐文件哈希校验；已有不一致时阻止启动，不覆盖/重建。
 原始及补丁manifest关系、完整源/输出集合均校验。复制使用暂存目录，失败保留，不发布半成品。
 每个工作树有自己的.tools/nuget-packages和.tools/nuget-http；不刷新用户全局缓存或手改审计时间。
+受控checkout环境固定MSBUILDDISABLENODEREUSE=1，使原生SDK节点随命令结束，prepare、
+probe/verify与新launch无需调用者另设shell变量；原整树结束断言和旧request身份保持。
 实际request身份在预检前写入共享认领；取消或任意预检异常保留原error_type/error和失败回执，
 认领为blocked且非模型exit标明model_started=false。KeyboardInterrupt仍向调用者传播，不启动模型。
 preflight/result.json、已产生的restore.log、原request及工作树保留；主控核实停止后按原recover/resume恢复。
