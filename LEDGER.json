@@ -64,7 +64,7 @@
     }
   ],
   "evidence_policy": "实际状态由 board status 根据 suite、源码/产物指纹派生；台账单独不能证明通过。",
-  "execution_sessions_started": 60,
+  "execution_sessions_started": 61,
   "product_acceptance": "27 个产品/质量能力单元均未在新引擎验收；准备成果不折算产品百分比。",
   "not_verified": [
     "全部 EVE 静态/战斗机制和脚本/MCP 产品流程",
@@ -74,7 +74,7 @@
     "外部检查点/回放文件、完整脚本与控制回放、派生剧本和控制视野"
   ],
   "foundation_bridges": {
-    "ordinary_skill_host_reference": "T149二十二文件已逐包评审并精确集成，worker1973/1973及21参考/9真比较器反例、20身份字段/exit0/scope/artifacts/TRX/原资产独核；十完整组合及86595来源引用保持，main必要验证与正式accept以board为准。仅参考，T151沿原Plan.Diagnostics直接接应用，与T150独立；不授予完整adapter/首故障/五Pending或产品门控",
+    "ordinary_skill_host_reference": "T149二十二文件已逐包评审并精确集成，worker1973/1973及21参考/9真比较器反例、20身份字段/exit0/scope/artifacts/TRX/原资产独核；十完整组合及86595来源引用保持，main2041/2041、build及handoff通过后正式accept。仅参考，T151沿原Plan.Diagnostics直接接应用，与T150独立；不授予完整adapter/首故障/五Pending或产品门控",
     "ordinary_skill_reference": "T148二十文件已逐包审查并精确集成，当前main1943/1943及三套通过后正式accept；真实Sol退出/身份/scope/worker1895含23新断言、完整六Analyze/独立Compile/来源、37SHA机械冻结与1081Seal均独核。仅参考，普通Host尚未消费技能诊断，混合公开返回由独立T149实测后再定消费；不授予完整技能adapter/五Pending或产品门控",
     "ordinary_hull_reference": "T147十六文件已逐包审查并精确集成，当前main1943/1943及三套通过后正式accept；真实Sol退出/身份/scope/worker1900含28新断言、18完整Analyze/两独立Compile/来源机械冻结与1081Seal独核。仅参考，未实现allowlist消费者，不授予完整安装/首故障/五Pending或产品门控",
     "ordinary_charge_host_binding": "T146十三文件已逐包审查并精确集成，原worker1960及68新增实际Passed、launch/真实退出/当前scope/来源/数字前后1081Seal独核；main build及2011/2011通过，治理与正式accept以board current为准。两个普通入口原Plan一次Validate，LimitedComplete才继续原应用/同图session；原charge引用贯穿后续拒绝，真实3/4/6构造及显式null兼容保持。原定向七失败和治理输入变化失败保留，完整首故障/五Pending及产品门控保持",

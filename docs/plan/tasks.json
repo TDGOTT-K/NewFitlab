@@ -1626,6 +1626,43 @@
     "machine_read": ["tests/fixtures/eve-static-data/",
       "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json"]
   }
+  ,{
+    "id": "T152", "title": "舰体allowlist与普通拒绝公开组合参考", "depends": ["T147", "T145", "T149"],
+    "read": [
+      "AGENTS.md", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "docs/plan/next-wave.md",
+      "docs/requests/T900/ordinary-hull-host-reference.md", "docs/specs/native-fit-instances.md",
+      "docs/specs/native-hull-reference.md", "docs/specs/native-charge-host-reference.md",
+      "docs/specs/native-skill-host-reference.md",
+      "src/NEngine.Admission/NativeFitting/Instances/EveFitInstancePlan.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/HullReference/HullCases.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/HullReference/HullCapture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/HullReference/HullSources.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/HullReference/HullJson.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/SkillHostReference/SkillHostCases.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/SkillHostReference/SkillHostCapture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/SkillHostReference/SkillHostSources.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/ChargeHostReference/HostCases.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/ChargeHostReference/HostCapture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/ChargeReference/ChargeCapture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/ChargeReference/ChargeProjection.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/SkillReference/SkillSources.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/SkillReference/SkillSourceAssertions.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Effects/Declarative/EffectFixture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Input/InstanceFixture.cs",
+      "tests/NEngine.Integration.Tests/EveStaticData/StaticDataFixture.cs",
+      "docs/requests/T147/check_capture.py", "docs/requests/T149/reproduction.md",
+      "docs/requests/T147/Probe.csproj", "docs/requests/T127/ReferenceSeal.ps1"
+    ],
+    "oracle_read": [],
+    "write": ["tests/NEngine.Integration.Tests/NativeFitting/HullHostReference/",
+      "docs/specs/native-hull-host-reference.md", "docs/requests/T152/"],
+    "outputs": ["tests/NEngine.Integration.Tests/NativeFitting/HullHostReference/HullHostReferenceTests.cs",
+      "docs/specs/native-hull-host-reference.md"],
+    "kind": "execution", "card": "docs/tasks/T152.md", "read_budget_bytes": 190000,
+    "session_timeout_seconds": 14400, "suites": ["build", "dotnet", "handoff"],
+    "machine_read": ["tests/fixtures/eve-static-data/",
+      "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json"]
+  }
 ],
 "suites": {
   "build": {

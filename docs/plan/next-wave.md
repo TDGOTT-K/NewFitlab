@@ -27,7 +27,7 @@ T146消费T144/T143/T145正式验收后的Host/配对/组合参考，按最小�
 T146十三文件已逐包评审并精确集成；worker1960/1960及新68实际Passed，
 两轮同265用例身份、原七失败/修约、真实退出/来源/1081Seal已独核，main2011/2011及三套后正式accept。
 T149二十二文件已逐包评审并精确集成，十公开组合整对象/来源与机械冻结独核；
-worker1973/1973含新21参考/9比较器反例通过，当前main必要验证与正式accept以board为准。
+worker1973/1973含新21参考/9比较器反例通过，main2041/2041及三套通过后正式accept，不重派。
 T147/T148已正式accept，原树、失败、捕获及提交保持，不重派。
 技能不足消费可复用原InstancePlan.Diagnostics，不新算技能；其与charge/state/installation等
 混合公开返回尚须独立实测，不能从T148六个单族样本猜firstError或完整Host首故障。
@@ -37,8 +37,10 @@ T150消费已接受T147及稳定实例的全部原Attributes（含types映射）
 不接Host/图，与T149无API/写路径依赖。原十八控制和本卡三映射小型公开对照按当前合同验收。
 T150已从当前main真实启动6.1 Sol，先独立读取/实现，Probe及完整窗口另预约；原树不覆盖。
 T151直接在原CompileWithInstallation绑定已有Plan.Diagnostics，不新增资格服务或重算技能；
-消费T149完整组合参考及T146原charge Host，正式启动待两依赖当前证据accept。
+消费T149完整组合参考及T146原charge Host，两依赖当前证据accept后已真实启动6.1 Sol。
 与T150无API/写路径依赖，轻量实现可并行；有界优先级/来源/旧构造演进见ordinary-skill-host-binding。
+T152独立准备Hull与配对/状态/技能/安装/结构的九组合公开参考；消费T147/T145/T149参考，
+不消费T150/T151草稿，目标拒绝与派生StoreCarrier的独立入口界限见ordinary-hull-host-reference。
 产品目标是第一条真实普通配装自动计算闭环，不再优先增加新的JSON/CLI包装层。
 
 ## 已有基础与可复用成果
@@ -77,6 +79,7 @@ CompileExpanded消费同一实例计划的可信展开，避免效果再算一�
 | T149 | 技能不足与普通资格完整公开组合参考 | 已接受T148/T145及稳定数据实例 | 独立SkillHostReference测试/规格 |
 | T150 | 原始来源舰体allowlist冷消费者 | 已接受T147及稳定原实例 | 新HullValidation生产/测试/规格 |
 | T151 | 原应用绑定既有技能不足诊断 | 已接受T149组合参考及T146原Host | 两应用文件/精确skill投影、新Skills测试/一旧构造方法 |
+| T152 | Hull与普通拒绝完整公开组合参考 | 已接受T147/T145/T149参考 | 独立HullHostReference测试/参考规格 |
 
 T127/T128同时推进，互不等待对方提交；T128用已读dispatch/单效果差分证明自身边界，
 完整自动闭环验收由T129承担。公开图已证Rifter有effect16后置资源边、Caracal有命令式技能660等缺口。
