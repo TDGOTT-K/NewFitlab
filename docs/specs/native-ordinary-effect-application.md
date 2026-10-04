@@ -26,8 +26,9 @@ ModifierIndex/Detail/Source、运算、选择器与目标/边字段顺序。
 命令式技能仅走原可信入口，显式空声明仍RequiresAdapter。
 失败效果无部分展开，应用失败无Plan；仍原序收集全部coverage/semantic及各行错误。
 绑定后状态仅Validate一次，StateDiagnostics保完整原序引用；状态首错CoverageIndex=null。
-原二参Compile没有状态拒绝时Error保留首个效果或后置阶段错误；其SkillDiagnostics始终为空。
-CompileWithInstallation在绑定通过后直接投影原InstancePlan.Diagnostics，状态、技能、安装优先于
+原二参Compile没有状态拒绝时Error保留首个效果或后置阶段错误；SkillDiagnostics为空、HullValidation=null。
+CompileWithInstallation在绑定通过后一次Validate原Plan的舰体来源，再直接投影原InstancePlan.Diagnostics；
+普通舰体拒绝、状态、技能、安装优先于
 原序效果及后置资源/角色错误；完整安装、coverage及semantic诊断仍保留。Host失败无图/数值。
 
 ## 原技能诊断投影
@@ -40,8 +41,22 @@ Origin保原Target/Skill、六对中实际AttributeId/LevelAttributeId、Require
 skill280的SkillLevel/SkillLevelDefinition；Value的64位、Origin与完整Source保持。
 不补默认值、重算技能/队列、重复准入或制造trace。首错Skill=5追加，旧0–4保持，
 Path=首原diagnostic.Path、CoverageIndex=null；DataBinding失败列表空。
-四/五/六参真实internal无optional签名保留，委托末尾skill列表的七参；旧列表空，新构造保原只读引用。
+四/五/六/七参真实internal无optional签名保留，委托末尾HullValidation的八参；
+四/五/六参技能列表空，七参保原只读列表；旧构造HullValidation=null，八参直存原舰体结果。
 T149六Analysis的独立旧Compile仍为EVE_COMPILE_COVERAGE；此有界首错不冒充完整旧首错。
+
+## 原舰体冷检查绑定
+
+HullValidation直接保存EveOrdinaryHullValidation.Validate(originalPlan)的结果与原Plan/模块/规则/来源引用。
+Hull=6追加，原0–5不变；普通Rejected首错Code=HULL_RESTRICTION、Path=首原Details.FieldPath，
+CoverageIndex=null。仍收集各层完整原序状态、技能、安装/Slots、coverage及semantic，失败Plan=null。
+SourceFault保存已检查模块及拒绝前缀、原fault；Code取fault.Code，
+Path=`instances[InstanceIndex]/attributes[AttributeId]`，CoverageIndex=null。
+来源故障立即停止后续层，状态/技能/coverage/semantic为空，InstallationValidation=null。
+DataBinding仍先停止且HullValidation=null；不重复准入、技能计算、展开、图/session或算术。
+Host原charge前置保持，T152 source-pair-before的旧首异常不构成全局首错承诺。
+两Host入口消费T147十八、T150三映射、T152九完整参考；映射缺dogma的舰体投影只比较同值控制，
+其原SDE_RECORD_MISSING完整异常独立保留。结构拒绝不使用StoreCarrier作为生产Plan。
 
 ## 冻结优先级
 

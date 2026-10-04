@@ -124,8 +124,9 @@ public sealed class InstallationBoundaryTests
         Assert.Same(check.Slots, six.InstallationValidation!.Slots);
         Assert.Same(check.Diagnostics, six.InstallationValidation.Diagnostics);
         Assert.Empty(four.SkillDiagnostics); Assert.Empty(five.SkillDiagnostics); Assert.Empty(six.SkillDiagnostics);
-        Assert.Equal(new[] { 0, 1, 2, 3, 4, 5 }, Enum.GetValues<EveOrdinaryEffectFailure>().Select(e => (int)e));
-        Assert.Equal(new[] { 4, 5, 6, 7 }, typeof(EveOrdinaryEffectResult)
+        Assert.Null(four.HullValidation); Assert.Null(five.HullValidation); Assert.Null(six.HullValidation);
+        Assert.Equal(new[] { 0, 1, 2, 3, 4, 5, 6 }, Enum.GetValues<EveOrdinaryEffectFailure>().Select(e => (int)e));
+        Assert.Equal(new[] { 4, 5, 6, 7, 8 }, typeof(EveOrdinaryEffectResult)
             .GetConstructors(BindingFlags.Instance | BindingFlags.NonPublic)
             .Select(c => c.GetParameters().Length).Order());
     }
