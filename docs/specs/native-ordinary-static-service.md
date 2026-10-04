@@ -50,22 +50,31 @@ Unsupported、数值故障和未计算后缀。根原序、成功前缀、故障
 
 ## 状态诊断接入
 
-应用先核DataBinding，失败时不做状态发现、效果展开或诊断收集；之后调用一次
+应用先核DataBinding，失败时HullValidation=null，不做状态发现、效果展开或诊断收集；
+之后一次Validate原Plan舰体来源，结果直接保存为Application.HullValidation。
+SourceFault保原前缀/已收集Hull诊断及fault引用，立即返回ApplicationRejected；
+未执行的状态/技能/coverage/semantic列表为空、InstallationValidation=null。
+普通Hull Rejected仍继续调用一次
 `EveOrdinaryStateValidation.Validate(instances)`，完整只读列表原引用保留为StateDiagnostics。
-任何状态诊断使应用不发布Plan，Error.Category为追加的State，Code取首诊断，
+任何状态诊断使应用不发布Plan；没有舰体拒绝时Error.Category=State，Code取首诊断，
 Path=`instances[InstanceIndex]/state`，CoverageIndex=null。全部状态诊断保原顺序、消息、输入id及来源。
 仍收集所有效果coverage和semantic；状态错误优先于效果/资源/角色绑定错误，各coverage行自己的错误保留。
 缺typeDogma的请求状态仍为SDE_RECORD_MISSING，不伪造无效果成功。
 
 CompileWithInstallation直接把原Plan.Diagnostics投影为SkillDiagnostics，保Diagnostic、目标/skill实例、
 实际六对属性中的Value/定义/Source以及skill280引用。字段、来源和顺序见native-ordinary-effect-application。
-应用首错有界顺序为DataBinding、状态、技能、安装、原序效果及后置资源/角色。
+应用首错有界顺序为DataBinding、舰体、状态、技能、安装、原序效果及后置资源/角色。
+舰体普通拒绝Category=Hull(6)、Code=HULL_RESTRICTION、Path=首原Details.FieldPath；
+来源故障Code取原fault.Code、Path=`instances[InstanceIndex]/attributes[AttributeId]`；两者索引null。
 技能错误Category=Skill(5)、Code=SKILL_REQUIRED、Path=原diagnostic.Path、CoverageIndex=null；
 仍收集所有状态、安装/Slots、coverage及semantic诊断，不发布Plan。
 两个Host入口沿原ApplicationRejected停止，无规划、图/session、用户数值或解释。
-结构/charge前置不变，原二参Compile和显式Host不增加技能资格拒绝。
+结构/charge前置不变，原二参Compile和显式Host不增加技能或舰体资格拒绝。
 T148六与T149十控制逐项消费，旧完整参考仍独立运行；unsupported-pair保持明确Unsupported，
 不将新Code冒充旧EVE_WEAPON_UNSUPPORTED，六旧Analysis的Compile首错仍为EVE_COMPILE_COVERAGE。
+舰体接入消费十八原控制、三types映射和九组合的完整公开参考及独立来源核查；
+source-pair-before保原Host charge优先，末两结构拒绝不借StoreCarrier绕过T114。
+旧三Analysis及六四字段异常/null/原64位/顺序完整回归，不能承诺旧全局首故障。
 
 ## 有界验证与未决资格
 

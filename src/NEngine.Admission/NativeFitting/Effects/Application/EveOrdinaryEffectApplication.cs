@@ -19,12 +19,20 @@ public static class EveOrdinaryEffectApplication
         if (instances.Binding != data.Binding || instances.SubsetSha256 != data.SubsetSha256
             || instances.SourceManifestSha256 != data.SourceManifestSha256)
             return new(null, new(EveOrdinaryEffectFailure.DataBinding, "DATA_BINDING", "data"), coverage, bindings);
+        var hull = validateInstallation ? EveOrdinaryHullValidation.Validate(instances) : null;
+        if (hull?.SourceFault is { } fault)
+            return new(null, new(EveOrdinaryEffectFailure.Hull, fault.Code,
+                $"instances[{fault.InstanceIndex}]/attributes[{fault.AttributeId}]"), coverage, bindings,
+                null, null, Array.Empty<EveOrdinarySkillDiagnostic>(), hull);
         var stateDiagnostics = EveOrdinaryStateValidation.Validate(instances);
         var skillDiagnostics = validateInstallation ? EveOrdinarySkillDiagnostics.Project(instances)
             : Array.Empty<EveOrdinarySkillDiagnostic>();
         var installation = validateInstallation ? EveOrdinaryInstallationValidation.Validate(instances) : null;
-        EveOrdinaryEffectError? firstError = stateDiagnostics.Count == 0 ? null
-            : new(EveOrdinaryEffectFailure.State, stateDiagnostics[0].Code,
+        EveOrdinaryEffectError? firstError = hull is { Status: EveOrdinaryHullStatus.Rejected }
+            ? new(EveOrdinaryEffectFailure.Hull, hull.Diagnostics[0].Code, hull.Diagnostics[0].Details.FieldPath)
+            : null;
+        if (stateDiagnostics.Count != 0)
+            firstError ??= new(EveOrdinaryEffectFailure.State, stateDiagnostics[0].Code,
                 $"instances[{stateDiagnostics[0].InstanceIndex}]/state");
         if (skillDiagnostics.Count != 0)
             firstError ??= new(EveOrdinaryEffectFailure.Skill, skillDiagnostics[0].Code,
@@ -84,6 +92,6 @@ public static class EveOrdinaryEffectApplication
         firstError ??= pilotError;
         // Retain ordered diagnostics from all effects, but never publish a partial executable plan.
         return new(firstError is null ? new(instances, expansions, coverage, bindings) : null,
-            firstError, coverage, bindings, stateDiagnostics, installation, skillDiagnostics);
+            firstError, coverage, bindings, stateDiagnostics, installation, skillDiagnostics, hull);
     }
 }
