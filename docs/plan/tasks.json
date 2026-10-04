@@ -1509,6 +1509,42 @@
       "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.request.json"
     ]
   }
+  ,{
+    "id": "T149", "title": "技能不足与普通资格公开组合参考", "depends": ["T148", "T145"],
+    "read": [
+      "AGENTS.md", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "docs/plan/next-wave.md",
+      "docs/requests/T900/ordinary-skill-host-reference.md", "docs/specs/native-fit-instances.md",
+      "docs/specs/native-skill-reference.md", "docs/specs/native-charge-host-reference.md",
+      "src/NEngine.Admission/NativeFitting/Instances/EveFitInstancePlan.cs",
+      "src/NEngine.Admission/NativeFitting/Instances/EveFitInstanceBuilder.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/SkillReference/SkillCases.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/SkillReference/SkillCapture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/SkillReference/SkillSources.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/SkillReference/SkillSourceAssertions.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/SkillReference/SkillJson.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/ChargeHostReference/HostCases.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/ChargeHostReference/HostCapture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/ChargeReference/ChargeCases.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/ChargeReference/ChargeCapture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/ChargeReference/ChargeProjection.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/ChargeValidation/ChargeControls.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Effects/Declarative/EffectFixture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Input/InstanceFixture.cs",
+      "tests/NEngine.Integration.Tests/EveStaticData/StaticDataFixture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/QualificationReference/CalibrationCapture.cs",
+      "docs/requests/T148/Probe.csproj", "docs/requests/T148/Program.cs",
+      "docs/requests/T127/ReferenceSeal.ps1"
+    ],
+    "oracle_read": [],
+    "write": ["tests/NEngine.Integration.Tests/NativeFitting/SkillHostReference/",
+      "docs/specs/native-skill-host-reference.md", "docs/requests/T149/"],
+    "outputs": ["tests/NEngine.Integration.Tests/NativeFitting/SkillHostReference/SkillHostReferenceTests.cs",
+      "docs/specs/native-skill-host-reference.md"],
+    "kind": "execution", "card": "docs/tasks/T149.md", "read_budget_bytes": 190000,
+    "session_timeout_seconds": 14400, "suites": ["build", "dotnet", "handoff"],
+    "machine_read": ["tests/fixtures/eve-static-data/",
+      "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json"]
+  }
 ],
 "suites": {
   "build": {
