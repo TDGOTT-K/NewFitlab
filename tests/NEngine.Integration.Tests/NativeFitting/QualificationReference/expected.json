@@ -1,0 +1,2584 @@
+{
+  "rifter-original": {
+    "RigReadOrder": [],
+    "Analysis": {
+      "StaticCoverageComplete": true,
+      "Errors": [],
+      "Warnings": [],
+      "Resources": [
+        {
+          "Id": "cpu",
+          "Unit": "cpu",
+          "Used": "4040e00000000000",
+          "Capacity": "4060400000000000",
+          "Remaining": "4058100000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "powergrid",
+          "Unit": "pg",
+          "Used": "4010000000000000",
+          "Capacity": "4044800000000000",
+          "Remaining": "4042800000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "calibration",
+          "Unit": "scalar",
+          "Used": "0000000000000000",
+          "Capacity": "4079000000000000",
+          "Remaining": "4079000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "droneBay",
+          "Unit": "m3",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "droneBandwidth",
+          "Unit": "Mbit/s",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "activeDrones",
+          "Unit": "count",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "launcherHardpoints",
+          "Unit": "count",
+          "Used": "0000000000000000",
+          "Capacity": "4000000000000000",
+          "Remaining": "4000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "turretHardpoints",
+          "Unit": "count",
+          "Used": "4008000000000000",
+          "Capacity": "4008000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        }
+      ],
+      "CalibrationTraces": [],
+      "CalibrationUsed": {
+        "ValuePath": "/resources/2/used",
+        "Value": "0000000000000000",
+        "Unit": "scalar",
+        "State": "available",
+        "Reason": null,
+        "Basis": "fitted_rig_upgrade_cost_sum",
+        "SourceAttributeKeys": [],
+        "DependencyAttributeKeys": [],
+        "SourcePaths": [],
+        "SourceDetail": "declared_input_aggregate_basis",
+        "ExcludedSources": []
+      },
+      "CalibrationCapacity": {
+        "ValuePath": "/resources/2/capacity",
+        "Value": "4079000000000000",
+        "Unit": "scalar",
+        "State": "available",
+        "Reason": null,
+        "Basis": "fitted_capacity_attribute",
+        "SourceAttributeKeys": [
+          "ship/1132"
+        ],
+        "DependencyAttributeKeys": [
+          "ship/1132"
+        ],
+        "SourcePaths": [],
+        "SourceDetail": "attribute_trace_key_references",
+        "ExcludedSources": []
+      }
+    },
+    "AnalyzeFailure": null
+  },
+  "caracal-original": {
+    "RigReadOrder": [],
+    "Analysis": {
+      "StaticCoverageComplete": true,
+      "Errors": [],
+      "Warnings": [],
+      "Resources": [
+        {
+          "Id": "cpu",
+          "Unit": "cpu",
+          "Used": "406f400000000000",
+          "Capacity": "407ae00000000000",
+          "Remaining": "4066800000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "powergrid",
+          "Unit": "pg",
+          "Used": "407f400000000000",
+          "Capacity": "4083b00000000000",
+          "Remaining": "4060400000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "calibration",
+          "Unit": "scalar",
+          "Used": "0000000000000000",
+          "Capacity": "4079000000000000",
+          "Remaining": "4079000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "droneBay",
+          "Unit": "m3",
+          "Used": "0000000000000000",
+          "Capacity": "4024000000000000",
+          "Remaining": "4024000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "droneBandwidth",
+          "Unit": "Mbit/s",
+          "Used": "0000000000000000",
+          "Capacity": "4024000000000000",
+          "Remaining": "4024000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "activeDrones",
+          "Unit": "count",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "launcherHardpoints",
+          "Unit": "count",
+          "Used": "4014000000000000",
+          "Capacity": "4014000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "turretHardpoints",
+          "Unit": "count",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        }
+      ],
+      "CalibrationTraces": [],
+      "CalibrationUsed": {
+        "ValuePath": "/resources/2/used",
+        "Value": "0000000000000000",
+        "Unit": "scalar",
+        "State": "available",
+        "Reason": null,
+        "Basis": "fitted_rig_upgrade_cost_sum",
+        "SourceAttributeKeys": [],
+        "DependencyAttributeKeys": [],
+        "SourcePaths": [],
+        "SourceDetail": "declared_input_aggregate_basis",
+        "ExcludedSources": []
+      },
+      "CalibrationCapacity": {
+        "ValuePath": "/resources/2/capacity",
+        "Value": "4079000000000000",
+        "Unit": "scalar",
+        "State": "available",
+        "Reason": null,
+        "Basis": "fitted_capacity_attribute",
+        "SourceAttributeKeys": [
+          "ship/1132"
+        ],
+        "DependencyAttributeKeys": [
+          "ship/1132"
+        ],
+        "SourcePaths": [],
+        "SourceDetail": "attribute_trace_key_references",
+        "ExcludedSources": []
+      }
+    },
+    "AnalyzeFailure": null
+  },
+  "rifter-small": {
+    "RigReadOrder": [
+      "module.rigZ/1153"
+    ],
+    "Analysis": {
+      "StaticCoverageComplete": true,
+      "Errors": [],
+      "Warnings": [],
+      "Resources": [
+        {
+          "Id": "cpu",
+          "Unit": "cpu",
+          "Used": "4040e00000000000",
+          "Capacity": "4060400000000000",
+          "Remaining": "4058100000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "powergrid",
+          "Unit": "pg",
+          "Used": "4011333333333334",
+          "Capacity": "4044800000000000",
+          "Remaining": "404259999999999a",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "calibration",
+          "Unit": "scalar",
+          "Used": "4069000000000000",
+          "Capacity": "4079000000000000",
+          "Remaining": "4069000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "droneBay",
+          "Unit": "m3",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "droneBandwidth",
+          "Unit": "Mbit/s",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "activeDrones",
+          "Unit": "count",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "launcherHardpoints",
+          "Unit": "count",
+          "Used": "0000000000000000",
+          "Capacity": "4000000000000000",
+          "Remaining": "4000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "turretHardpoints",
+          "Unit": "count",
+          "Used": "4008000000000000",
+          "Capacity": "4008000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        }
+      ],
+      "CalibrationTraces": [
+        {
+          "Key": "module.rigZ/1153",
+          "AttributeId": 1153,
+          "Name": "upgradeCost",
+          "UnitId": null,
+          "BaseValue": "4069000000000000",
+          "Origin": "typeDogma:31680:1153",
+          "Value": "4069000000000000",
+          "Dependencies": [],
+          "Steps": []
+        }
+      ],
+      "CalibrationUsed": {
+        "ValuePath": "/resources/2/used",
+        "Value": "4069000000000000",
+        "Unit": "scalar",
+        "State": "available",
+        "Reason": null,
+        "Basis": "fitted_rig_upgrade_cost_sum",
+        "SourceAttributeKeys": [
+          "module.rigZ/1153"
+        ],
+        "DependencyAttributeKeys": [
+          "module.rigZ/1153"
+        ],
+        "SourcePaths": [],
+        "SourceDetail": "attribute_trace_key_references",
+        "ExcludedSources": []
+      },
+      "CalibrationCapacity": {
+        "ValuePath": "/resources/2/capacity",
+        "Value": "4079000000000000",
+        "Unit": "scalar",
+        "State": "available",
+        "Reason": null,
+        "Basis": "fitted_capacity_attribute",
+        "SourceAttributeKeys": [
+          "ship/1132"
+        ],
+        "DependencyAttributeKeys": [
+          "ship/1132"
+        ],
+        "SourcePaths": [],
+        "SourceDetail": "attribute_trace_key_references",
+        "ExcludedSources": []
+      }
+    },
+    "AnalyzeFailure": null
+  },
+  "rifter-medium": {
+    "RigReadOrder": [
+      "module.rigZ/1153"
+    ],
+    "Analysis": {
+      "StaticCoverageComplete": true,
+      "Errors": [
+        {
+          "Code": "RIG_SIZE",
+          "Message": "Rig size does not match this hull.",
+          "InstanceId": "rigZ",
+          "Details": {
+            "FieldPath": null,
+            "TypeId": null,
+            "InstanceId": "rigZ",
+            "ResourceId": null,
+            "Used": null,
+            "Limit": null,
+            "SkillTypeId": null,
+            "Dependencies": [
+              "ship/1547",
+              "module.rigZ/1547"
+            ]
+          }
+        }
+      ],
+      "Warnings": [],
+      "Resources": [
+        {
+          "Id": "cpu",
+          "Unit": "cpu",
+          "Used": "4040e00000000000",
+          "Capacity": "4060400000000000",
+          "Remaining": "4058100000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "powergrid",
+          "Unit": "pg",
+          "Used": "4010000000000000",
+          "Capacity": "4044800000000000",
+          "Remaining": "4042800000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "calibration",
+          "Unit": "scalar",
+          "Used": "4039000000000000",
+          "Capacity": "4079000000000000",
+          "Remaining": "4077700000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "droneBay",
+          "Unit": "m3",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "droneBandwidth",
+          "Unit": "Mbit/s",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "activeDrones",
+          "Unit": "count",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "launcherHardpoints",
+          "Unit": "count",
+          "Used": "0000000000000000",
+          "Capacity": "4000000000000000",
+          "Remaining": "4000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "turretHardpoints",
+          "Unit": "count",
+          "Used": "4008000000000000",
+          "Capacity": "4008000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        }
+      ],
+      "CalibrationTraces": [
+        {
+          "Key": "module.rigZ/1153",
+          "AttributeId": 1153,
+          "Name": "upgradeCost",
+          "UnitId": null,
+          "BaseValue": "4039000000000000",
+          "Origin": "typeDogma:34268:1153",
+          "Value": "4039000000000000",
+          "Dependencies": [],
+          "Steps": []
+        }
+      ],
+      "CalibrationUsed": {
+        "ValuePath": "/resources/2/used",
+        "Value": "4039000000000000",
+        "Unit": "scalar",
+        "State": "available",
+        "Reason": null,
+        "Basis": "fitted_rig_upgrade_cost_sum",
+        "SourceAttributeKeys": [
+          "module.rigZ/1153"
+        ],
+        "DependencyAttributeKeys": [
+          "module.rigZ/1153"
+        ],
+        "SourcePaths": [],
+        "SourceDetail": "attribute_trace_key_references",
+        "ExcludedSources": []
+      },
+      "CalibrationCapacity": {
+        "ValuePath": "/resources/2/capacity",
+        "Value": "4079000000000000",
+        "Unit": "scalar",
+        "State": "available",
+        "Reason": null,
+        "Basis": "fitted_capacity_attribute",
+        "SourceAttributeKeys": [
+          "ship/1132"
+        ],
+        "DependencyAttributeKeys": [
+          "ship/1132"
+        ],
+        "SourcePaths": [],
+        "SourceDetail": "attribute_trace_key_references",
+        "ExcludedSources": []
+      }
+    },
+    "AnalyzeFailure": null
+  },
+  "caracal-small": {
+    "RigReadOrder": [
+      "module.rigZ/1153"
+    ],
+    "Analysis": {
+      "StaticCoverageComplete": true,
+      "Errors": [
+        {
+          "Code": "RIG_SIZE",
+          "Message": "Rig size does not match this hull.",
+          "InstanceId": "rigZ",
+          "Details": {
+            "FieldPath": null,
+            "TypeId": null,
+            "InstanceId": "rigZ",
+            "ResourceId": null,
+            "Used": null,
+            "Limit": null,
+            "SkillTypeId": null,
+            "Dependencies": [
+              "ship/1547",
+              "module.rigZ/1547"
+            ]
+          }
+        }
+      ],
+      "Warnings": [],
+      "Resources": [
+        {
+          "Id": "cpu",
+          "Unit": "cpu",
+          "Used": "406f400000000000",
+          "Capacity": "407ae00000000000",
+          "Remaining": "4066800000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "powergrid",
+          "Unit": "pg",
+          "Used": "407f400000000000",
+          "Capacity": "4083b00000000000",
+          "Remaining": "4060400000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "calibration",
+          "Unit": "scalar",
+          "Used": "4069000000000000",
+          "Capacity": "4079000000000000",
+          "Remaining": "4069000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "droneBay",
+          "Unit": "m3",
+          "Used": "0000000000000000",
+          "Capacity": "4024000000000000",
+          "Remaining": "4024000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "droneBandwidth",
+          "Unit": "Mbit/s",
+          "Used": "0000000000000000",
+          "Capacity": "4024000000000000",
+          "Remaining": "4024000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "activeDrones",
+          "Unit": "count",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "launcherHardpoints",
+          "Unit": "count",
+          "Used": "4014000000000000",
+          "Capacity": "4014000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "turretHardpoints",
+          "Unit": "count",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        }
+      ],
+      "CalibrationTraces": [
+        {
+          "Key": "module.rigZ/1153",
+          "AttributeId": 1153,
+          "Name": "upgradeCost",
+          "UnitId": null,
+          "BaseValue": "4069000000000000",
+          "Origin": "typeDogma:31680:1153",
+          "Value": "4069000000000000",
+          "Dependencies": [],
+          "Steps": []
+        }
+      ],
+      "CalibrationUsed": {
+        "ValuePath": "/resources/2/used",
+        "Value": "4069000000000000",
+        "Unit": "scalar",
+        "State": "available",
+        "Reason": null,
+        "Basis": "fitted_rig_upgrade_cost_sum",
+        "SourceAttributeKeys": [
+          "module.rigZ/1153"
+        ],
+        "DependencyAttributeKeys": [
+          "module.rigZ/1153"
+        ],
+        "SourcePaths": [],
+        "SourceDetail": "attribute_trace_key_references",
+        "ExcludedSources": []
+      },
+      "CalibrationCapacity": {
+        "ValuePath": "/resources/2/capacity",
+        "Value": "4079000000000000",
+        "Unit": "scalar",
+        "State": "available",
+        "Reason": null,
+        "Basis": "fitted_capacity_attribute",
+        "SourceAttributeKeys": [
+          "ship/1132"
+        ],
+        "DependencyAttributeKeys": [
+          "ship/1132"
+        ],
+        "SourcePaths": [],
+        "SourceDetail": "attribute_trace_key_references",
+        "ExcludedSources": []
+      }
+    },
+    "AnalyzeFailure": null
+  },
+  "caracal-medium": {
+    "RigReadOrder": [
+      "module.rigZ/1153"
+    ],
+    "Analysis": {
+      "StaticCoverageComplete": true,
+      "Errors": [],
+      "Warnings": [],
+      "Resources": [
+        {
+          "Id": "cpu",
+          "Unit": "cpu",
+          "Used": "406f400000000000",
+          "Capacity": "407ae00000000000",
+          "Remaining": "4066800000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "powergrid",
+          "Unit": "pg",
+          "Used": "407f400000000000",
+          "Capacity": "4083b00000000000",
+          "Remaining": "4060400000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "calibration",
+          "Unit": "scalar",
+          "Used": "4039000000000000",
+          "Capacity": "4079000000000000",
+          "Remaining": "4077700000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "droneBay",
+          "Unit": "m3",
+          "Used": "0000000000000000",
+          "Capacity": "4024000000000000",
+          "Remaining": "4024000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "droneBandwidth",
+          "Unit": "Mbit/s",
+          "Used": "0000000000000000",
+          "Capacity": "4024000000000000",
+          "Remaining": "4024000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "activeDrones",
+          "Unit": "count",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "launcherHardpoints",
+          "Unit": "count",
+          "Used": "4014000000000000",
+          "Capacity": "4014000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "turretHardpoints",
+          "Unit": "count",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        }
+      ],
+      "CalibrationTraces": [
+        {
+          "Key": "module.rigZ/1153",
+          "AttributeId": 1153,
+          "Name": "upgradeCost",
+          "UnitId": null,
+          "BaseValue": "4039000000000000",
+          "Origin": "typeDogma:34268:1153",
+          "Value": "4039000000000000",
+          "Dependencies": [],
+          "Steps": []
+        }
+      ],
+      "CalibrationUsed": {
+        "ValuePath": "/resources/2/used",
+        "Value": "4039000000000000",
+        "Unit": "scalar",
+        "State": "available",
+        "Reason": null,
+        "Basis": "fitted_rig_upgrade_cost_sum",
+        "SourceAttributeKeys": [
+          "module.rigZ/1153"
+        ],
+        "DependencyAttributeKeys": [
+          "module.rigZ/1153"
+        ],
+        "SourcePaths": [],
+        "SourceDetail": "attribute_trace_key_references",
+        "ExcludedSources": []
+      },
+      "CalibrationCapacity": {
+        "ValuePath": "/resources/2/capacity",
+        "Value": "4079000000000000",
+        "Unit": "scalar",
+        "State": "available",
+        "Reason": null,
+        "Basis": "fitted_capacity_attribute",
+        "SourceAttributeKeys": [
+          "ship/1132"
+        ],
+        "DependencyAttributeKeys": [
+          "ship/1132"
+        ],
+        "SourcePaths": [],
+        "SourceDetail": "attribute_trace_key_references",
+        "ExcludedSources": []
+      }
+    },
+    "AnalyzeFailure": null
+  },
+  "rig-offline": {
+    "RigReadOrder": [
+      "module.rigZ/1153"
+    ],
+    "Analysis": {
+      "StaticCoverageComplete": true,
+      "Errors": [
+        {
+          "Code": "RIG_OFFLINE",
+          "Message": "Rigs cannot be offlined.",
+          "InstanceId": "rigZ",
+          "Details": null
+        }
+      ],
+      "Warnings": [],
+      "Resources": [
+        {
+          "Id": "cpu",
+          "Unit": "cpu",
+          "Used": "4040e00000000000",
+          "Capacity": "4060400000000000",
+          "Remaining": "4058100000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "powergrid",
+          "Unit": "pg",
+          "Used": "4011333333333334",
+          "Capacity": "4044800000000000",
+          "Remaining": "404259999999999a",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "calibration",
+          "Unit": "scalar",
+          "Used": "4069000000000000",
+          "Capacity": "4079000000000000",
+          "Remaining": "4069000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "droneBay",
+          "Unit": "m3",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "droneBandwidth",
+          "Unit": "Mbit/s",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "activeDrones",
+          "Unit": "count",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "launcherHardpoints",
+          "Unit": "count",
+          "Used": "0000000000000000",
+          "Capacity": "4000000000000000",
+          "Remaining": "4000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "turretHardpoints",
+          "Unit": "count",
+          "Used": "4008000000000000",
+          "Capacity": "4008000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        }
+      ],
+      "CalibrationTraces": [
+        {
+          "Key": "module.rigZ/1153",
+          "AttributeId": 1153,
+          "Name": "upgradeCost",
+          "UnitId": null,
+          "BaseValue": "4069000000000000",
+          "Origin": "typeDogma:31680:1153",
+          "Value": "4069000000000000",
+          "Dependencies": [],
+          "Steps": []
+        }
+      ],
+      "CalibrationUsed": {
+        "ValuePath": "/resources/2/used",
+        "Value": "4069000000000000",
+        "Unit": "scalar",
+        "State": "available",
+        "Reason": null,
+        "Basis": "fitted_rig_upgrade_cost_sum",
+        "SourceAttributeKeys": [
+          "module.rigZ/1153"
+        ],
+        "DependencyAttributeKeys": [
+          "module.rigZ/1153"
+        ],
+        "SourcePaths": [],
+        "SourceDetail": "attribute_trace_key_references",
+        "ExcludedSources": []
+      },
+      "CalibrationCapacity": {
+        "ValuePath": "/resources/2/capacity",
+        "Value": "4079000000000000",
+        "Unit": "scalar",
+        "State": "available",
+        "Reason": null,
+        "Basis": "fitted_capacity_attribute",
+        "SourceAttributeKeys": [
+          "ship/1132"
+        ],
+        "DependencyAttributeKeys": [
+          "ship/1132"
+        ],
+        "SourcePaths": [],
+        "SourceDetail": "attribute_trace_key_references",
+        "ExcludedSources": []
+      }
+    },
+    "AnalyzeFailure": null
+  },
+  "rifter-conflict": {
+    "RigReadOrder": [],
+    "Analysis": {
+      "StaticCoverageComplete": true,
+      "Errors": [
+        {
+          "Code": "SLOT_OCCUPIED",
+          "Message": "high",
+          "InstanceId": "gun2",
+          "Details": {
+            "FieldPath": "/items/1/slotIndex",
+            "TypeId": 484,
+            "InstanceId": "gun2",
+            "ResourceId": "high",
+            "Used": null,
+            "Limit": null,
+            "SkillTypeId": null,
+            "Dependencies": null
+          }
+        }
+      ],
+      "Warnings": [],
+      "Resources": [
+        {
+          "Id": "cpu",
+          "Unit": "cpu",
+          "Used": "4040e00000000000",
+          "Capacity": "4060400000000000",
+          "Remaining": "4058100000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "powergrid",
+          "Unit": "pg",
+          "Used": "4010000000000000",
+          "Capacity": "4044800000000000",
+          "Remaining": "4042800000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "calibration",
+          "Unit": "scalar",
+          "Used": "0000000000000000",
+          "Capacity": "4079000000000000",
+          "Remaining": "4079000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "droneBay",
+          "Unit": "m3",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "droneBandwidth",
+          "Unit": "Mbit/s",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "activeDrones",
+          "Unit": "count",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "launcherHardpoints",
+          "Unit": "count",
+          "Used": "0000000000000000",
+          "Capacity": "4000000000000000",
+          "Remaining": "4000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "turretHardpoints",
+          "Unit": "count",
+          "Used": "4008000000000000",
+          "Capacity": "4008000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        }
+      ],
+      "CalibrationTraces": [],
+      "CalibrationUsed": {
+        "ValuePath": "/resources/2/used",
+        "Value": "0000000000000000",
+        "Unit": "scalar",
+        "State": "available",
+        "Reason": null,
+        "Basis": "fitted_rig_upgrade_cost_sum",
+        "SourceAttributeKeys": [],
+        "DependencyAttributeKeys": [],
+        "SourcePaths": [],
+        "SourceDetail": "declared_input_aggregate_basis",
+        "ExcludedSources": []
+      },
+      "CalibrationCapacity": {
+        "ValuePath": "/resources/2/capacity",
+        "Value": "4079000000000000",
+        "Unit": "scalar",
+        "State": "available",
+        "Reason": null,
+        "Basis": "fitted_capacity_attribute",
+        "SourceAttributeKeys": [
+          "ship/1132"
+        ],
+        "DependencyAttributeKeys": [
+          "ship/1132"
+        ],
+        "SourcePaths": [],
+        "SourceDetail": "attribute_trace_key_references",
+        "ExcludedSources": []
+      }
+    },
+    "AnalyzeFailure": null
+  },
+  "rifter-offline-conflict": {
+    "RigReadOrder": [],
+    "Analysis": {
+      "StaticCoverageComplete": true,
+      "Errors": [
+        {
+          "Code": "SLOT_OCCUPIED",
+          "Message": "high",
+          "InstanceId": "gun2",
+          "Details": {
+            "FieldPath": "/items/1/slotIndex",
+            "TypeId": 484,
+            "InstanceId": "gun2",
+            "ResourceId": "high",
+            "Used": null,
+            "Limit": null,
+            "SkillTypeId": null,
+            "Dependencies": null
+          }
+        }
+      ],
+      "Warnings": [],
+      "Resources": [
+        {
+          "Id": "cpu",
+          "Unit": "cpu",
+          "Used": "403f800000000000",
+          "Capacity": "4060400000000000",
+          "Remaining": "4058a00000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "powergrid",
+          "Unit": "pg",
+          "Used": "4008000000000000",
+          "Capacity": "4044800000000000",
+          "Remaining": "4043000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "calibration",
+          "Unit": "scalar",
+          "Used": "0000000000000000",
+          "Capacity": "4079000000000000",
+          "Remaining": "4079000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "droneBay",
+          "Unit": "m3",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "droneBandwidth",
+          "Unit": "Mbit/s",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "activeDrones",
+          "Unit": "count",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "launcherHardpoints",
+          "Unit": "count",
+          "Used": "0000000000000000",
+          "Capacity": "4000000000000000",
+          "Remaining": "4000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "turretHardpoints",
+          "Unit": "count",
+          "Used": "4008000000000000",
+          "Capacity": "4008000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        }
+      ],
+      "CalibrationTraces": [],
+      "CalibrationUsed": {
+        "ValuePath": "/resources/2/used",
+        "Value": "0000000000000000",
+        "Unit": "scalar",
+        "State": "available",
+        "Reason": null,
+        "Basis": "fitted_rig_upgrade_cost_sum",
+        "SourceAttributeKeys": [],
+        "DependencyAttributeKeys": [],
+        "SourcePaths": [],
+        "SourceDetail": "declared_input_aggregate_basis",
+        "ExcludedSources": []
+      },
+      "CalibrationCapacity": {
+        "ValuePath": "/resources/2/capacity",
+        "Value": "4079000000000000",
+        "Unit": "scalar",
+        "State": "available",
+        "Reason": null,
+        "Basis": "fitted_capacity_attribute",
+        "SourceAttributeKeys": [
+          "ship/1132"
+        ],
+        "DependencyAttributeKeys": [
+          "ship/1132"
+        ],
+        "SourcePaths": [],
+        "SourceDetail": "attribute_trace_key_references",
+        "ExcludedSources": []
+      }
+    },
+    "AnalyzeFailure": null
+  },
+  "rifter-slot31": {
+    "RigReadOrder": [],
+    "Analysis": {
+      "StaticCoverageComplete": true,
+      "Errors": [
+        {
+          "Code": "SLOT_UNAVAILABLE",
+          "Message": "high",
+          "InstanceId": "gun1",
+          "Details": {
+            "FieldPath": null,
+            "TypeId": null,
+            "InstanceId": "gun1",
+            "ResourceId": null,
+            "Used": null,
+            "Limit": null,
+            "SkillTypeId": null,
+            "Dependencies": [
+              "ship/14"
+            ]
+          }
+        }
+      ],
+      "Warnings": [],
+      "Resources": [
+        {
+          "Id": "cpu",
+          "Unit": "cpu",
+          "Used": "4040e00000000000",
+          "Capacity": "4060400000000000",
+          "Remaining": "4058100000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "powergrid",
+          "Unit": "pg",
+          "Used": "4010000000000000",
+          "Capacity": "4044800000000000",
+          "Remaining": "4042800000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "calibration",
+          "Unit": "scalar",
+          "Used": "0000000000000000",
+          "Capacity": "4079000000000000",
+          "Remaining": "4079000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "droneBay",
+          "Unit": "m3",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "droneBandwidth",
+          "Unit": "Mbit/s",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "activeDrones",
+          "Unit": "count",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "launcherHardpoints",
+          "Unit": "count",
+          "Used": "0000000000000000",
+          "Capacity": "4000000000000000",
+          "Remaining": "4000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "turretHardpoints",
+          "Unit": "count",
+          "Used": "4008000000000000",
+          "Capacity": "4008000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        }
+      ],
+      "CalibrationTraces": [],
+      "CalibrationUsed": {
+        "ValuePath": "/resources/2/used",
+        "Value": "0000000000000000",
+        "Unit": "scalar",
+        "State": "available",
+        "Reason": null,
+        "Basis": "fitted_rig_upgrade_cost_sum",
+        "SourceAttributeKeys": [],
+        "DependencyAttributeKeys": [],
+        "SourcePaths": [],
+        "SourceDetail": "declared_input_aggregate_basis",
+        "ExcludedSources": []
+      },
+      "CalibrationCapacity": {
+        "ValuePath": "/resources/2/capacity",
+        "Value": "4079000000000000",
+        "Unit": "scalar",
+        "State": "available",
+        "Reason": null,
+        "Basis": "fitted_capacity_attribute",
+        "SourceAttributeKeys": [
+          "ship/1132"
+        ],
+        "DependencyAttributeKeys": [
+          "ship/1132"
+        ],
+        "SourcePaths": [],
+        "SourceDetail": "attribute_trace_key_references",
+        "ExcludedSources": []
+      }
+    },
+    "AnalyzeFailure": null
+  },
+  "cpu-only": {
+    "RigReadOrder": [],
+    "Analysis": {
+      "StaticCoverageComplete": true,
+      "Errors": [],
+      "Warnings": [
+        {
+          "Code": "RESOURCE_EXCEEDED",
+          "Message": "cpu: 167.75 > 130",
+          "InstanceId": null,
+          "Details": {
+            "FieldPath": "/items",
+            "TypeId": 587,
+            "InstanceId": "ship",
+            "ResourceId": "cpu",
+            "Used": "4064f80000000000",
+            "Limit": "4060400000000000",
+            "SkillTypeId": null,
+            "Dependencies": [
+              "ship/49",
+              "ship/48"
+            ]
+          }
+        }
+      ],
+      "Resources": [
+        {
+          "Id": "cpu",
+          "Unit": "cpu",
+          "Used": "4064f80000000000",
+          "Capacity": "4060400000000000",
+          "Remaining": "c042e00000000000",
+          "WithinCapacity": false
+        },
+        {
+          "Id": "powergrid",
+          "Unit": "pg",
+          "Used": "4020000000000000",
+          "Capacity": "4047933333333333",
+          "Remaining": "4043933333333333",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "calibration",
+          "Unit": "scalar",
+          "Used": "0000000000000000",
+          "Capacity": "4079000000000000",
+          "Remaining": "4079000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "droneBay",
+          "Unit": "m3",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "droneBandwidth",
+          "Unit": "Mbit/s",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "activeDrones",
+          "Unit": "count",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "launcherHardpoints",
+          "Unit": "count",
+          "Used": "0000000000000000",
+          "Capacity": "4000000000000000",
+          "Remaining": "4000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "turretHardpoints",
+          "Unit": "count",
+          "Used": "4008000000000000",
+          "Capacity": "4008000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        }
+      ],
+      "CalibrationTraces": [],
+      "CalibrationUsed": {
+        "ValuePath": "/resources/2/used",
+        "Value": "0000000000000000",
+        "Unit": "scalar",
+        "State": "available",
+        "Reason": null,
+        "Basis": "fitted_rig_upgrade_cost_sum",
+        "SourceAttributeKeys": [],
+        "DependencyAttributeKeys": [],
+        "SourcePaths": [],
+        "SourceDetail": "declared_input_aggregate_basis",
+        "ExcludedSources": []
+      },
+      "CalibrationCapacity": {
+        "ValuePath": "/resources/2/capacity",
+        "Value": "4079000000000000",
+        "Unit": "scalar",
+        "State": "available",
+        "Reason": null,
+        "Basis": "fitted_capacity_attribute",
+        "SourceAttributeKeys": [
+          "ship/1132"
+        ],
+        "DependencyAttributeKeys": [
+          "ship/1132"
+        ],
+        "SourcePaths": [],
+        "SourceDetail": "attribute_trace_key_references",
+        "ExcludedSources": []
+      }
+    },
+    "AnalyzeFailure": null
+  },
+  "pg-only": {
+    "RigReadOrder": [],
+    "Analysis": {
+      "StaticCoverageComplete": true,
+      "Errors": [],
+      "Warnings": [
+        {
+          "Code": "RESOURCE_EXCEEDED",
+          "Message": "powergrid: 103 > 41",
+          "InstanceId": null,
+          "Details": {
+            "FieldPath": "/items",
+            "TypeId": 587,
+            "InstanceId": "ship",
+            "ResourceId": "powergrid",
+            "Used": "4059c00000000000",
+            "Limit": "4044800000000000",
+            "SkillTypeId": null,
+            "Dependencies": [
+              "ship/15",
+              "ship/11"
+            ]
+          }
+        }
+      ],
+      "Resources": [
+        {
+          "Id": "cpu",
+          "Unit": "cpu",
+          "Used": "4051400000000000",
+          "Capacity": "4060400000000000",
+          "Remaining": "404e800000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "powergrid",
+          "Unit": "pg",
+          "Used": "4059c00000000000",
+          "Capacity": "4044800000000000",
+          "Remaining": "c04f000000000000",
+          "WithinCapacity": false
+        },
+        {
+          "Id": "calibration",
+          "Unit": "scalar",
+          "Used": "0000000000000000",
+          "Capacity": "4079000000000000",
+          "Remaining": "4079000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "droneBay",
+          "Unit": "m3",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "droneBandwidth",
+          "Unit": "Mbit/s",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "activeDrones",
+          "Unit": "count",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "launcherHardpoints",
+          "Unit": "count",
+          "Used": "3ff0000000000000",
+          "Capacity": "4000000000000000",
+          "Remaining": "3ff0000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "turretHardpoints",
+          "Unit": "count",
+          "Used": "4000000000000000",
+          "Capacity": "4008000000000000",
+          "Remaining": "3ff0000000000000",
+          "WithinCapacity": true
+        }
+      ],
+      "CalibrationTraces": [],
+      "CalibrationUsed": {
+        "ValuePath": "/resources/2/used",
+        "Value": "0000000000000000",
+        "Unit": "scalar",
+        "State": "available",
+        "Reason": null,
+        "Basis": "fitted_rig_upgrade_cost_sum",
+        "SourceAttributeKeys": [],
+        "DependencyAttributeKeys": [],
+        "SourcePaths": [],
+        "SourceDetail": "declared_input_aggregate_basis",
+        "ExcludedSources": []
+      },
+      "CalibrationCapacity": {
+        "ValuePath": "/resources/2/capacity",
+        "Value": "4079000000000000",
+        "Unit": "scalar",
+        "State": "available",
+        "Reason": null,
+        "Basis": "fitted_capacity_attribute",
+        "SourceAttributeKeys": [
+          "ship/1132"
+        ],
+        "DependencyAttributeKeys": [
+          "ship/1132"
+        ],
+        "SourcePaths": [],
+        "SourceDetail": "attribute_trace_key_references",
+        "ExcludedSources": []
+      }
+    },
+    "AnalyzeFailure": null
+  },
+  "cpu-negative": {
+    "RigReadOrder": [],
+    "Analysis": null,
+    "AnalyzeFailure": {
+      "Code": "EVE_RESOURCE_VALUE",
+      "Message": "cpu",
+      "Details": null
+    }
+  },
+  "pg-negative": {
+    "RigReadOrder": [],
+    "Analysis": null,
+    "AnalyzeFailure": {
+      "Code": "EVE_RESOURCE_VALUE",
+      "Message": "powergrid",
+      "Details": null
+    }
+  },
+  "cpu-unit": {
+    "RigReadOrder": [],
+    "Analysis": null,
+    "AnalyzeFailure": {
+      "Code": "EVE_UNIT",
+      "Message": "ship/49",
+      "Details": null
+    }
+  },
+  "pg-unit": {
+    "RigReadOrder": [],
+    "Analysis": null,
+    "AnalyzeFailure": {
+      "Code": "EVE_UNIT",
+      "Message": "ship/15",
+      "Details": null
+    }
+  },
+  "cpu-negative-pg-unit": {
+    "RigReadOrder": [],
+    "Analysis": null,
+    "AnalyzeFailure": {
+      "Code": "EVE_UNIT",
+      "Message": "ship/15",
+      "Details": null
+    }
+  },
+  "cpu-exceeded-pg-unit": {
+    "RigReadOrder": [],
+    "Analysis": null,
+    "AnalyzeFailure": {
+      "Code": "EVE_UNIT",
+      "Message": "ship/15",
+      "Details": null
+    }
+  },
+  "two-rig-exact": {
+    "RigReadOrder": [
+      "module.rigZ/1153",
+      "module.rigA/1153"
+    ],
+    "Analysis": {
+      "StaticCoverageComplete": true,
+      "Errors": [],
+      "Warnings": [],
+      "Resources": [
+        {
+          "Id": "cpu",
+          "Unit": "cpu",
+          "Used": "4040e00000000000",
+          "Capacity": "4060400000000000",
+          "Remaining": "4058100000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "powergrid",
+          "Unit": "pg",
+          "Used": "4012851eb851eb86",
+          "Capacity": "4044800000000000",
+          "Remaining": "40422f5c28f5c28f",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "calibration",
+          "Unit": "scalar",
+          "Used": "4079000000000000",
+          "Capacity": "4079000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "droneBay",
+          "Unit": "m3",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "droneBandwidth",
+          "Unit": "Mbit/s",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "activeDrones",
+          "Unit": "count",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "launcherHardpoints",
+          "Unit": "count",
+          "Used": "0000000000000000",
+          "Capacity": "4000000000000000",
+          "Remaining": "4000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "turretHardpoints",
+          "Unit": "count",
+          "Used": "4008000000000000",
+          "Capacity": "4008000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        }
+      ],
+      "CalibrationTraces": [
+        {
+          "Key": "module.rigZ/1153",
+          "AttributeId": 1153,
+          "Name": "upgradeCost",
+          "UnitId": null,
+          "BaseValue": "4069000000000000",
+          "Origin": "typeDogma:31680:1153",
+          "Value": "4069000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.rigA/1153",
+          "AttributeId": 1153,
+          "Name": "upgradeCost",
+          "UnitId": null,
+          "BaseValue": "4069000000000000",
+          "Origin": "typeDogma:31680:1153",
+          "Value": "4069000000000000",
+          "Dependencies": [],
+          "Steps": []
+        }
+      ],
+      "CalibrationUsed": {
+        "ValuePath": "/resources/2/used",
+        "Value": "4079000000000000",
+        "Unit": "scalar",
+        "State": "available",
+        "Reason": null,
+        "Basis": "fitted_rig_upgrade_cost_sum",
+        "SourceAttributeKeys": [
+          "module.rigA/1153",
+          "module.rigZ/1153"
+        ],
+        "DependencyAttributeKeys": [
+          "module.rigA/1153",
+          "module.rigZ/1153"
+        ],
+        "SourcePaths": [],
+        "SourceDetail": "attribute_trace_key_references",
+        "ExcludedSources": []
+      },
+      "CalibrationCapacity": {
+        "ValuePath": "/resources/2/capacity",
+        "Value": "4079000000000000",
+        "Unit": "scalar",
+        "State": "available",
+        "Reason": null,
+        "Basis": "fitted_capacity_attribute",
+        "SourceAttributeKeys": [
+          "ship/1132"
+        ],
+        "DependencyAttributeKeys": [
+          "ship/1132"
+        ],
+        "SourcePaths": [],
+        "SourceDetail": "attribute_trace_key_references",
+        "ExcludedSources": []
+      }
+    },
+    "AnalyzeFailure": null
+  },
+  "two-rig-exceeded": {
+    "RigReadOrder": [
+      "module.rigZ/1153",
+      "module.rigA/1153"
+    ],
+    "Analysis": {
+      "StaticCoverageComplete": true,
+      "Errors": [],
+      "Warnings": [
+        {
+          "Code": "RESOURCE_EXCEEDED",
+          "Message": "calibration: 400 > 399",
+          "InstanceId": null,
+          "Details": {
+            "FieldPath": "/items",
+            "TypeId": 587,
+            "InstanceId": "ship",
+            "ResourceId": "calibration",
+            "Used": "4079000000000000",
+            "Limit": "4078f00000000000",
+            "SkillTypeId": null,
+            "Dependencies": [
+              "ship/1132"
+            ]
+          }
+        }
+      ],
+      "Resources": [
+        {
+          "Id": "cpu",
+          "Unit": "cpu",
+          "Used": "4040e00000000000",
+          "Capacity": "4060400000000000",
+          "Remaining": "4058100000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "powergrid",
+          "Unit": "pg",
+          "Used": "4012851eb851eb86",
+          "Capacity": "4044800000000000",
+          "Remaining": "40422f5c28f5c28f",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "calibration",
+          "Unit": "scalar",
+          "Used": "4079000000000000",
+          "Capacity": "4078f00000000000",
+          "Remaining": "bff0000000000000",
+          "WithinCapacity": false
+        },
+        {
+          "Id": "droneBay",
+          "Unit": "m3",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "droneBandwidth",
+          "Unit": "Mbit/s",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "activeDrones",
+          "Unit": "count",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "launcherHardpoints",
+          "Unit": "count",
+          "Used": "0000000000000000",
+          "Capacity": "4000000000000000",
+          "Remaining": "4000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "turretHardpoints",
+          "Unit": "count",
+          "Used": "4008000000000000",
+          "Capacity": "4008000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        }
+      ],
+      "CalibrationTraces": [
+        {
+          "Key": "module.rigZ/1153",
+          "AttributeId": 1153,
+          "Name": "upgradeCost",
+          "UnitId": null,
+          "BaseValue": "4069000000000000",
+          "Origin": "typeDogma:31680:1153",
+          "Value": "4069000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.rigA/1153",
+          "AttributeId": 1153,
+          "Name": "upgradeCost",
+          "UnitId": null,
+          "BaseValue": "4069000000000000",
+          "Origin": "typeDogma:31680:1153",
+          "Value": "4069000000000000",
+          "Dependencies": [],
+          "Steps": []
+        }
+      ],
+      "CalibrationUsed": {
+        "ValuePath": "/resources/2/used",
+        "Value": "4079000000000000",
+        "Unit": "scalar",
+        "State": "available",
+        "Reason": null,
+        "Basis": "fitted_rig_upgrade_cost_sum",
+        "SourceAttributeKeys": [
+          "module.rigA/1153",
+          "module.rigZ/1153"
+        ],
+        "DependencyAttributeKeys": [
+          "module.rigA/1153",
+          "module.rigZ/1153"
+        ],
+        "SourcePaths": [],
+        "SourceDetail": "attribute_trace_key_references",
+        "ExcludedSources": []
+      },
+      "CalibrationCapacity": {
+        "ValuePath": "/resources/2/capacity",
+        "Value": "4078f00000000000",
+        "Unit": "scalar",
+        "State": "available",
+        "Reason": null,
+        "Basis": "fitted_capacity_attribute",
+        "SourceAttributeKeys": [
+          "ship/1132"
+        ],
+        "DependencyAttributeKeys": [
+          "ship/1132"
+        ],
+        "SourcePaths": [],
+        "SourceDetail": "attribute_trace_key_references",
+        "ExcludedSources": []
+      }
+    },
+    "AnalyzeFailure": null
+  },
+  "two-rig-offline": {
+    "RigReadOrder": [
+      "module.rigZ/1153",
+      "module.rigA/1153"
+    ],
+    "Analysis": {
+      "StaticCoverageComplete": true,
+      "Errors": [
+        {
+          "Code": "RIG_OFFLINE",
+          "Message": "Rigs cannot be offlined.",
+          "InstanceId": "rigZ",
+          "Details": null
+        }
+      ],
+      "Warnings": [],
+      "Resources": [
+        {
+          "Id": "cpu",
+          "Unit": "cpu",
+          "Used": "4040e00000000000",
+          "Capacity": "4060400000000000",
+          "Remaining": "4058100000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "powergrid",
+          "Unit": "pg",
+          "Used": "4012851eb851eb86",
+          "Capacity": "4044800000000000",
+          "Remaining": "40422f5c28f5c28f",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "calibration",
+          "Unit": "scalar",
+          "Used": "4079000000000000",
+          "Capacity": "4079000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "droneBay",
+          "Unit": "m3",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "droneBandwidth",
+          "Unit": "Mbit/s",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "activeDrones",
+          "Unit": "count",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "launcherHardpoints",
+          "Unit": "count",
+          "Used": "0000000000000000",
+          "Capacity": "4000000000000000",
+          "Remaining": "4000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "turretHardpoints",
+          "Unit": "count",
+          "Used": "4008000000000000",
+          "Capacity": "4008000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        }
+      ],
+      "CalibrationTraces": [
+        {
+          "Key": "module.rigZ/1153",
+          "AttributeId": 1153,
+          "Name": "upgradeCost",
+          "UnitId": null,
+          "BaseValue": "4069000000000000",
+          "Origin": "typeDogma:31680:1153",
+          "Value": "4069000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.rigA/1153",
+          "AttributeId": 1153,
+          "Name": "upgradeCost",
+          "UnitId": null,
+          "BaseValue": "4069000000000000",
+          "Origin": "typeDogma:31680:1153",
+          "Value": "4069000000000000",
+          "Dependencies": [],
+          "Steps": []
+        }
+      ],
+      "CalibrationUsed": {
+        "ValuePath": "/resources/2/used",
+        "Value": "4079000000000000",
+        "Unit": "scalar",
+        "State": "available",
+        "Reason": null,
+        "Basis": "fitted_rig_upgrade_cost_sum",
+        "SourceAttributeKeys": [
+          "module.rigA/1153",
+          "module.rigZ/1153"
+        ],
+        "DependencyAttributeKeys": [
+          "module.rigA/1153",
+          "module.rigZ/1153"
+        ],
+        "SourcePaths": [],
+        "SourceDetail": "attribute_trace_key_references",
+        "ExcludedSources": []
+      },
+      "CalibrationCapacity": {
+        "ValuePath": "/resources/2/capacity",
+        "Value": "4079000000000000",
+        "Unit": "scalar",
+        "State": "available",
+        "Reason": null,
+        "Basis": "fitted_capacity_attribute",
+        "SourceAttributeKeys": [
+          "ship/1132"
+        ],
+        "DependencyAttributeKeys": [
+          "ship/1132"
+        ],
+        "SourcePaths": [],
+        "SourceDetail": "attribute_trace_key_references",
+        "ExcludedSources": []
+      }
+    },
+    "AnalyzeFailure": null
+  },
+  "calibration-negative": {
+    "RigReadOrder": [
+      "module.rigZ/1153",
+      "module.rigA/1153"
+    ],
+    "Analysis": null,
+    "AnalyzeFailure": {
+      "Code": "EVE_RESOURCE_VALUE",
+      "Message": "calibration",
+      "Details": null
+    }
+  },
+  "calibration-sum-nonfinite": {
+    "RigReadOrder": [
+      "module.rigZ/1153",
+      "module.rigA/1153"
+    ],
+    "Analysis": null,
+    "AnalyzeFailure": {
+      "Code": "EVE_RESOURCE_VALUE",
+      "Message": "calibration",
+      "Details": null
+    }
+  },
+  "calibration-capacity-negative": {
+    "RigReadOrder": [
+      "module.rigZ/1153",
+      "module.rigA/1153"
+    ],
+    "Analysis": null,
+    "AnalyzeFailure": {
+      "Code": "EVE_RESOURCE_VALUE",
+      "Message": "calibration",
+      "Details": null
+    }
+  },
+  "calibration-cost-unit": {
+    "RigReadOrder": [
+      "module.rigZ/1153",
+      "module.rigA/1153"
+    ],
+    "Analysis": null,
+    "AnalyzeFailure": {
+      "Code": "EVE_UNIT",
+      "Message": "module.rigZ/1153",
+      "Details": null
+    }
+  },
+  "calibration-capacity-unit": {
+    "RigReadOrder": [
+      "module.rigZ/1153",
+      "module.rigA/1153"
+    ],
+    "Analysis": null,
+    "AnalyzeFailure": {
+      "Code": "EVE_UNIT",
+      "Message": "ship/1132",
+      "Details": null
+    }
+  },
+  "cpu-negative-cost-unit": {
+    "RigReadOrder": [
+      "module.rigZ/1153",
+      "module.rigA/1153"
+    ],
+    "Analysis": null,
+    "AnalyzeFailure": {
+      "Code": "EVE_UNIT",
+      "Message": "module.rigZ/1153",
+      "Details": null
+    }
+  },
+  "cpu-exceeded-capacity-unit": {
+    "RigReadOrder": [
+      "module.rigZ/1153",
+      "module.rigA/1153"
+    ],
+    "Analysis": null,
+    "AnalyzeFailure": {
+      "Code": "EVE_UNIT",
+      "Message": "ship/1132",
+      "Details": null
+    }
+  },
+  "cpu-negative-capacity-unit": {
+    "RigReadOrder": [
+      "module.rigZ/1153",
+      "module.rigA/1153"
+    ],
+    "Analysis": null,
+    "AnalyzeFailure": {
+      "Code": "EVE_UNIT",
+      "Message": "ship/1132",
+      "Details": null
+    }
+  },
+  "cpu-exceeded-cost-unit": {
+    "RigReadOrder": [
+      "module.rigZ/1153",
+      "module.rigA/1153"
+    ],
+    "Analysis": null,
+    "AnalyzeFailure": {
+      "Code": "EVE_UNIT",
+      "Message": "module.rigZ/1153",
+      "Details": null
+    }
+  },
+  "both-calibration-units": {
+    "RigReadOrder": [
+      "module.rigZ/1153",
+      "module.rigA/1153"
+    ],
+    "Analysis": null,
+    "AnalyzeFailure": {
+      "Code": "EVE_UNIT",
+      "Message": "module.rigZ/1153",
+      "Details": null
+    }
+  },
+  "cpu-and-calibration-negative": {
+    "RigReadOrder": [
+      "module.rigZ/1153",
+      "module.rigA/1153"
+    ],
+    "Analysis": null,
+    "AnalyzeFailure": {
+      "Code": "EVE_RESOURCE_VALUE",
+      "Message": "cpu",
+      "Details": null
+    }
+  },
+  "cpu-warning-calibration-negative": {
+    "RigReadOrder": [
+      "module.rigZ/1153",
+      "module.rigA/1153"
+    ],
+    "Analysis": null,
+    "AnalyzeFailure": {
+      "Code": "EVE_RESOURCE_VALUE",
+      "Message": "calibration",
+      "Details": null
+    }
+  },
+  "ordered-sum": {
+    "RigReadOrder": [
+      "module.rigZ/1153",
+      "module.rigA/1153",
+      "module.rigM/1153"
+    ],
+    "Analysis": {
+      "StaticCoverageComplete": true,
+      "Errors": [
+        {
+          "Code": "RIG_SIZE",
+          "Message": "Rig size does not match this hull.",
+          "InstanceId": "rigA",
+          "Details": {
+            "FieldPath": null,
+            "TypeId": null,
+            "InstanceId": "rigA",
+            "ResourceId": null,
+            "Used": null,
+            "Limit": null,
+            "SkillTypeId": null,
+            "Dependencies": [
+              "ship/1547",
+              "module.rigA/1547"
+            ]
+          }
+        },
+        {
+          "Code": "RIG_SIZE",
+          "Message": "Rig size does not match this hull.",
+          "InstanceId": "rigM",
+          "Details": {
+            "FieldPath": null,
+            "TypeId": null,
+            "InstanceId": "rigM",
+            "ResourceId": null,
+            "Used": null,
+            "Limit": null,
+            "SkillTypeId": null,
+            "Dependencies": [
+              "ship/1547",
+              "module.rigM/1547"
+            ]
+          }
+        },
+        {
+          "Code": "QUANTITY_LIMIT",
+          "Message": "group 1308",
+          "InstanceId": null,
+          "Details": {
+            "FieldPath": null,
+            "TypeId": null,
+            "InstanceId": null,
+            "ResourceId": null,
+            "Used": null,
+            "Limit": null,
+            "SkillTypeId": null,
+            "Dependencies": [
+              "module.rigA/1544",
+              "module.rigM/1544"
+            ]
+          }
+        }
+      ],
+      "Warnings": [
+        {
+          "Code": "RESOURCE_EXCEEDED",
+          "Message": "calibration: 9007199254740992 > 400",
+          "InstanceId": null,
+          "Details": {
+            "FieldPath": "/items",
+            "TypeId": 587,
+            "InstanceId": "ship",
+            "ResourceId": "calibration",
+            "Used": "4340000000000000",
+            "Limit": "4079000000000000",
+            "SkillTypeId": null,
+            "Dependencies": [
+              "ship/1132"
+            ]
+          }
+        }
+      ],
+      "Resources": [
+        {
+          "Id": "cpu",
+          "Unit": "cpu",
+          "Used": "4040e00000000000",
+          "Capacity": "4060400000000000",
+          "Remaining": "4058100000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "powergrid",
+          "Unit": "pg",
+          "Used": "4011333333333334",
+          "Capacity": "4044800000000000",
+          "Remaining": "404259999999999a",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "calibration",
+          "Unit": "scalar",
+          "Used": "4340000000000000",
+          "Capacity": "4079000000000000",
+          "Remaining": "c33ffffffffffe70",
+          "WithinCapacity": false
+        },
+        {
+          "Id": "droneBay",
+          "Unit": "m3",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "droneBandwidth",
+          "Unit": "Mbit/s",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "activeDrones",
+          "Unit": "count",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "launcherHardpoints",
+          "Unit": "count",
+          "Used": "0000000000000000",
+          "Capacity": "4000000000000000",
+          "Remaining": "4000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "turretHardpoints",
+          "Unit": "count",
+          "Used": "4008000000000000",
+          "Capacity": "4008000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        }
+      ],
+      "CalibrationTraces": [
+        {
+          "Key": "module.rigZ/1153",
+          "AttributeId": 1153,
+          "Name": "upgradeCost",
+          "UnitId": null,
+          "BaseValue": "4340000000000000",
+          "Origin": "typeDogma:31680:1153",
+          "Value": "4340000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.rigA/1153",
+          "AttributeId": 1153,
+          "Name": "upgradeCost",
+          "UnitId": null,
+          "BaseValue": "3ff0000000000000",
+          "Origin": "typeDogma:34268:1153",
+          "Value": "3ff0000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.rigM/1153",
+          "AttributeId": 1153,
+          "Name": "upgradeCost",
+          "UnitId": null,
+          "BaseValue": "3ff0000000000000",
+          "Origin": "typeDogma:34268:1153",
+          "Value": "3ff0000000000000",
+          "Dependencies": [],
+          "Steps": []
+        }
+      ],
+      "CalibrationUsed": {
+        "ValuePath": "/resources/2/used",
+        "Value": "4340000000000000",
+        "Unit": "scalar",
+        "State": "available",
+        "Reason": null,
+        "Basis": "fitted_rig_upgrade_cost_sum",
+        "SourceAttributeKeys": [
+          "module.rigA/1153",
+          "module.rigM/1153",
+          "module.rigZ/1153"
+        ],
+        "DependencyAttributeKeys": [
+          "module.rigA/1153",
+          "module.rigM/1153",
+          "module.rigZ/1153"
+        ],
+        "SourcePaths": [],
+        "SourceDetail": "attribute_trace_key_references",
+        "ExcludedSources": []
+      },
+      "CalibrationCapacity": {
+        "ValuePath": "/resources/2/capacity",
+        "Value": "4079000000000000",
+        "Unit": "scalar",
+        "State": "available",
+        "Reason": null,
+        "Basis": "fitted_capacity_attribute",
+        "SourceAttributeKeys": [
+          "ship/1132"
+        ],
+        "DependencyAttributeKeys": [
+          "ship/1132"
+        ],
+        "SourcePaths": [],
+        "SourceDetail": "attribute_trace_key_references",
+        "ExcludedSources": []
+      }
+    },
+    "AnalyzeFailure": null
+  },
+  "reversed-sum": {
+    "RigReadOrder": [
+      "module.rigM/1153",
+      "module.rigA/1153",
+      "module.rigZ/1153"
+    ],
+    "Analysis": {
+      "StaticCoverageComplete": true,
+      "Errors": [
+        {
+          "Code": "RIG_SIZE",
+          "Message": "Rig size does not match this hull.",
+          "InstanceId": "rigM",
+          "Details": {
+            "FieldPath": null,
+            "TypeId": null,
+            "InstanceId": "rigM",
+            "ResourceId": null,
+            "Used": null,
+            "Limit": null,
+            "SkillTypeId": null,
+            "Dependencies": [
+              "ship/1547",
+              "module.rigM/1547"
+            ]
+          }
+        },
+        {
+          "Code": "RIG_SIZE",
+          "Message": "Rig size does not match this hull.",
+          "InstanceId": "rigA",
+          "Details": {
+            "FieldPath": null,
+            "TypeId": null,
+            "InstanceId": "rigA",
+            "ResourceId": null,
+            "Used": null,
+            "Limit": null,
+            "SkillTypeId": null,
+            "Dependencies": [
+              "ship/1547",
+              "module.rigA/1547"
+            ]
+          }
+        },
+        {
+          "Code": "QUANTITY_LIMIT",
+          "Message": "group 1308",
+          "InstanceId": null,
+          "Details": {
+            "FieldPath": null,
+            "TypeId": null,
+            "InstanceId": null,
+            "ResourceId": null,
+            "Used": null,
+            "Limit": null,
+            "SkillTypeId": null,
+            "Dependencies": [
+              "module.rigM/1544",
+              "module.rigA/1544"
+            ]
+          }
+        }
+      ],
+      "Warnings": [
+        {
+          "Code": "RESOURCE_EXCEEDED",
+          "Message": "calibration: 9007199254740994 > 400",
+          "InstanceId": null,
+          "Details": {
+            "FieldPath": "/items",
+            "TypeId": 587,
+            "InstanceId": "ship",
+            "ResourceId": "calibration",
+            "Used": "4340000000000001",
+            "Limit": "4079000000000000",
+            "SkillTypeId": null,
+            "Dependencies": [
+              "ship/1132"
+            ]
+          }
+        }
+      ],
+      "Resources": [
+        {
+          "Id": "cpu",
+          "Unit": "cpu",
+          "Used": "4040e00000000000",
+          "Capacity": "4060400000000000",
+          "Remaining": "4058100000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "powergrid",
+          "Unit": "pg",
+          "Used": "4011333333333334",
+          "Capacity": "4044800000000000",
+          "Remaining": "404259999999999a",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "calibration",
+          "Unit": "scalar",
+          "Used": "4340000000000001",
+          "Capacity": "4079000000000000",
+          "Remaining": "c33ffffffffffe72",
+          "WithinCapacity": false
+        },
+        {
+          "Id": "droneBay",
+          "Unit": "m3",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "droneBandwidth",
+          "Unit": "Mbit/s",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "activeDrones",
+          "Unit": "count",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "launcherHardpoints",
+          "Unit": "count",
+          "Used": "0000000000000000",
+          "Capacity": "4000000000000000",
+          "Remaining": "4000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "turretHardpoints",
+          "Unit": "count",
+          "Used": "4008000000000000",
+          "Capacity": "4008000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        }
+      ],
+      "CalibrationTraces": [
+        {
+          "Key": "module.rigM/1153",
+          "AttributeId": 1153,
+          "Name": "upgradeCost",
+          "UnitId": null,
+          "BaseValue": "3ff0000000000000",
+          "Origin": "typeDogma:34268:1153",
+          "Value": "3ff0000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.rigA/1153",
+          "AttributeId": 1153,
+          "Name": "upgradeCost",
+          "UnitId": null,
+          "BaseValue": "3ff0000000000000",
+          "Origin": "typeDogma:34268:1153",
+          "Value": "3ff0000000000000",
+          "Dependencies": [],
+          "Steps": []
+        },
+        {
+          "Key": "module.rigZ/1153",
+          "AttributeId": 1153,
+          "Name": "upgradeCost",
+          "UnitId": null,
+          "BaseValue": "4340000000000000",
+          "Origin": "typeDogma:31680:1153",
+          "Value": "4340000000000000",
+          "Dependencies": [],
+          "Steps": []
+        }
+      ],
+      "CalibrationUsed": {
+        "ValuePath": "/resources/2/used",
+        "Value": "4340000000000001",
+        "Unit": "scalar",
+        "State": "available",
+        "Reason": null,
+        "Basis": "fitted_rig_upgrade_cost_sum",
+        "SourceAttributeKeys": [
+          "module.rigA/1153",
+          "module.rigM/1153",
+          "module.rigZ/1153"
+        ],
+        "DependencyAttributeKeys": [
+          "module.rigA/1153",
+          "module.rigM/1153",
+          "module.rigZ/1153"
+        ],
+        "SourcePaths": [],
+        "SourceDetail": "attribute_trace_key_references",
+        "ExcludedSources": []
+      },
+      "CalibrationCapacity": {
+        "ValuePath": "/resources/2/capacity",
+        "Value": "4079000000000000",
+        "Unit": "scalar",
+        "State": "available",
+        "Reason": null,
+        "Basis": "fitted_capacity_attribute",
+        "SourceAttributeKeys": [
+          "ship/1132"
+        ],
+        "DependencyAttributeKeys": [
+          "ship/1132"
+        ],
+        "SourcePaths": [],
+        "SourceDetail": "attribute_trace_key_references",
+        "ExcludedSources": []
+      }
+    },
+    "AnalyzeFailure": null
+  }
+}
