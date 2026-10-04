@@ -1,0 +1,5439 @@
+{
+  "rifter-original": {
+    "Analysis": {
+      "StaticCoverageComplete": true,
+      "Resources": [
+        {
+          "Id": "cpu",
+          "Unit": "cpu",
+          "Used": "4040e00000000000",
+          "Capacity": "4060400000000000",
+          "Remaining": "4058100000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "powergrid",
+          "Unit": "pg",
+          "Used": "4010000000000000",
+          "Capacity": "4044800000000000",
+          "Remaining": "4042800000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "calibration",
+          "Unit": "scalar",
+          "Used": "0000000000000000",
+          "Capacity": "4079000000000000",
+          "Remaining": "4079000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "droneBay",
+          "Unit": "m3",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "droneBandwidth",
+          "Unit": "Mbit/s",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "activeDrones",
+          "Unit": "count",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "launcherHardpoints",
+          "Unit": "count",
+          "Used": "0000000000000000",
+          "Capacity": "4000000000000000",
+          "Remaining": "4000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "turretHardpoints",
+          "Unit": "count",
+          "Used": "4008000000000000",
+          "Capacity": "4008000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        }
+      ],
+      "Errors": [],
+      "Warnings": []
+    },
+    "PairSources": [
+      {
+        "Id": "gun1",
+        "TypeId": 484,
+        "ChargeTypeId": 178,
+        "Online": true,
+        "Module": {
+          "Id": "module.gun1",
+          "TypeId": 484,
+          "GroupId": 55,
+          "CategoryId": 7,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 484,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 15
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": [
+            {
+              "Raw": {
+                "TypeId": 484,
+                "AttributeId": 604,
+                "Name": "chargeGroup1",
+                "Value": "4054c00000000000",
+                "UnitId": 115,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 20,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "4054c00000000000",
+                "Origin": "typeDogma:484:604",
+                "Source": {
+                  "Table": 1,
+                  "Id": 484,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 15
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            },
+            {
+              "Raw": {
+                "TypeId": 484,
+                "AttributeId": 128,
+                "Name": "chargeSize",
+                "Value": "3ff0000000000000",
+                "UnitId": 117,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 20,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "3ff0000000000000",
+                "Origin": "typeDogma:484:128",
+                "Source": {
+                  "Table": 1,
+                  "Id": 484,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 15
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            }
+          ]
+        },
+        "Charge": {
+          "Id": "charge.gun1",
+          "TypeId": 178,
+          "GroupId": 83,
+          "CategoryId": 8,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 178,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 1
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": [
+            {
+              "Raw": {
+                "TypeId": 178,
+                "AttributeId": 128,
+                "Name": "chargeSize",
+                "Value": "3ff0000000000000",
+                "UnitId": 117,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 1,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "3ff0000000000000",
+                "Origin": "typeDogma:178:128",
+                "Source": {
+                  "Table": 1,
+                  "Id": 178,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 1
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "Id": "gun2",
+        "TypeId": 484,
+        "ChargeTypeId": 178,
+        "Online": true,
+        "Module": {
+          "Id": "module.gun2",
+          "TypeId": 484,
+          "GroupId": 55,
+          "CategoryId": 7,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 484,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 15
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": [
+            {
+              "Raw": {
+                "TypeId": 484,
+                "AttributeId": 604,
+                "Name": "chargeGroup1",
+                "Value": "4054c00000000000",
+                "UnitId": 115,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 20,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "4054c00000000000",
+                "Origin": "typeDogma:484:604",
+                "Source": {
+                  "Table": 1,
+                  "Id": 484,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 15
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            },
+            {
+              "Raw": {
+                "TypeId": 484,
+                "AttributeId": 128,
+                "Name": "chargeSize",
+                "Value": "3ff0000000000000",
+                "UnitId": 117,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 20,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "3ff0000000000000",
+                "Origin": "typeDogma:484:128",
+                "Source": {
+                  "Table": 1,
+                  "Id": 484,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 15
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            }
+          ]
+        },
+        "Charge": {
+          "Id": "charge.gun2",
+          "TypeId": 178,
+          "GroupId": 83,
+          "CategoryId": 8,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 178,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 1
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": [
+            {
+              "Raw": {
+                "TypeId": 178,
+                "AttributeId": 128,
+                "Name": "chargeSize",
+                "Value": "3ff0000000000000",
+                "UnitId": 117,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 1,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "3ff0000000000000",
+                "Origin": "typeDogma:178:128",
+                "Source": {
+                  "Table": 1,
+                  "Id": 178,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 1
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "Id": "gun3",
+        "TypeId": 484,
+        "ChargeTypeId": 178,
+        "Online": true,
+        "Module": {
+          "Id": "module.gun3",
+          "TypeId": 484,
+          "GroupId": 55,
+          "CategoryId": 7,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 484,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 15
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": [
+            {
+              "Raw": {
+                "TypeId": 484,
+                "AttributeId": 604,
+                "Name": "chargeGroup1",
+                "Value": "4054c00000000000",
+                "UnitId": 115,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 20,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "4054c00000000000",
+                "Origin": "typeDogma:484:604",
+                "Source": {
+                  "Table": 1,
+                  "Id": 484,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 15
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            },
+            {
+              "Raw": {
+                "TypeId": 484,
+                "AttributeId": 128,
+                "Name": "chargeSize",
+                "Value": "3ff0000000000000",
+                "UnitId": 117,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 20,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "3ff0000000000000",
+                "Origin": "typeDogma:484:128",
+                "Source": {
+                  "Table": 1,
+                  "Id": 484,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 15
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            }
+          ]
+        },
+        "Charge": {
+          "Id": "charge.gun3",
+          "TypeId": 178,
+          "GroupId": 83,
+          "CategoryId": 8,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 178,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 1
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": [
+            {
+              "Raw": {
+                "TypeId": 178,
+                "AttributeId": 128,
+                "Name": "chargeSize",
+                "Value": "3ff0000000000000",
+                "UnitId": 117,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 1,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "3ff0000000000000",
+                "Origin": "typeDogma:178:128",
+                "Source": {
+                  "Table": 1,
+                  "Id": 178,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 1
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "AnalyzeFailure": null
+  },
+  "caracal-original": {
+    "Analysis": {
+      "StaticCoverageComplete": true,
+      "Resources": [
+        {
+          "Id": "cpu",
+          "Unit": "cpu",
+          "Used": "406f400000000000",
+          "Capacity": "407ae00000000000",
+          "Remaining": "4066800000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "powergrid",
+          "Unit": "pg",
+          "Used": "407f400000000000",
+          "Capacity": "4083b00000000000",
+          "Remaining": "4060400000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "calibration",
+          "Unit": "scalar",
+          "Used": "0000000000000000",
+          "Capacity": "4079000000000000",
+          "Remaining": "4079000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "droneBay",
+          "Unit": "m3",
+          "Used": "0000000000000000",
+          "Capacity": "4024000000000000",
+          "Remaining": "4024000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "droneBandwidth",
+          "Unit": "Mbit/s",
+          "Used": "0000000000000000",
+          "Capacity": "4024000000000000",
+          "Remaining": "4024000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "activeDrones",
+          "Unit": "count",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "launcherHardpoints",
+          "Unit": "count",
+          "Used": "4014000000000000",
+          "Capacity": "4014000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        },
+        {
+          "Id": "turretHardpoints",
+          "Unit": "count",
+          "Used": "0000000000000000",
+          "Capacity": "0000000000000000",
+          "Remaining": "0000000000000000",
+          "WithinCapacity": true
+        }
+      ],
+      "Errors": [],
+      "Warnings": []
+    },
+    "PairSources": [
+      {
+        "Id": "launcher1",
+        "TypeId": 501,
+        "ChargeTypeId": 209,
+        "Online": true,
+        "Module": {
+          "Id": "module.launcher1",
+          "TypeId": 501,
+          "GroupId": 510,
+          "CategoryId": 7,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 501,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 17
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": [
+            {
+              "Raw": {
+                "TypeId": 501,
+                "AttributeId": 604,
+                "Name": "chargeGroup1",
+                "Value": "4078100000000000",
+                "UnitId": 115,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 22,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "4078100000000000",
+                "Origin": "typeDogma:501:604",
+                "Source": {
+                  "Table": 1,
+                  "Id": 501,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 17
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            },
+            {
+              "Raw": {
+                "TypeId": 501,
+                "AttributeId": 605,
+                "Name": "chargeGroup2",
+                "Value": "4078b00000000000",
+                "UnitId": 115,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 22,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "4078b00000000000",
+                "Origin": "typeDogma:501:605",
+                "Source": {
+                  "Table": 1,
+                  "Id": 501,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 17
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            }
+          ]
+        },
+        "Charge": {
+          "Id": "charge.launcher1",
+          "TypeId": 209,
+          "GroupId": 385,
+          "CategoryId": 8,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 209,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 4
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": []
+        }
+      },
+      {
+        "Id": "launcher2",
+        "TypeId": 501,
+        "ChargeTypeId": 209,
+        "Online": true,
+        "Module": {
+          "Id": "module.launcher2",
+          "TypeId": 501,
+          "GroupId": 510,
+          "CategoryId": 7,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 501,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 17
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": [
+            {
+              "Raw": {
+                "TypeId": 501,
+                "AttributeId": 604,
+                "Name": "chargeGroup1",
+                "Value": "4078100000000000",
+                "UnitId": 115,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 22,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "4078100000000000",
+                "Origin": "typeDogma:501:604",
+                "Source": {
+                  "Table": 1,
+                  "Id": 501,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 17
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            },
+            {
+              "Raw": {
+                "TypeId": 501,
+                "AttributeId": 605,
+                "Name": "chargeGroup2",
+                "Value": "4078b00000000000",
+                "UnitId": 115,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 22,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "4078b00000000000",
+                "Origin": "typeDogma:501:605",
+                "Source": {
+                  "Table": 1,
+                  "Id": 501,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 17
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            }
+          ]
+        },
+        "Charge": {
+          "Id": "charge.launcher2",
+          "TypeId": 209,
+          "GroupId": 385,
+          "CategoryId": 8,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 209,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 4
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": []
+        }
+      },
+      {
+        "Id": "launcher3",
+        "TypeId": 501,
+        "ChargeTypeId": 209,
+        "Online": true,
+        "Module": {
+          "Id": "module.launcher3",
+          "TypeId": 501,
+          "GroupId": 510,
+          "CategoryId": 7,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 501,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 17
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": [
+            {
+              "Raw": {
+                "TypeId": 501,
+                "AttributeId": 604,
+                "Name": "chargeGroup1",
+                "Value": "4078100000000000",
+                "UnitId": 115,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 22,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "4078100000000000",
+                "Origin": "typeDogma:501:604",
+                "Source": {
+                  "Table": 1,
+                  "Id": 501,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 17
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            },
+            {
+              "Raw": {
+                "TypeId": 501,
+                "AttributeId": 605,
+                "Name": "chargeGroup2",
+                "Value": "4078b00000000000",
+                "UnitId": 115,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 22,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "4078b00000000000",
+                "Origin": "typeDogma:501:605",
+                "Source": {
+                  "Table": 1,
+                  "Id": 501,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 17
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            }
+          ]
+        },
+        "Charge": {
+          "Id": "charge.launcher3",
+          "TypeId": 209,
+          "GroupId": 385,
+          "CategoryId": 8,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 209,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 4
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": []
+        }
+      },
+      {
+        "Id": "launcher4",
+        "TypeId": 501,
+        "ChargeTypeId": 209,
+        "Online": true,
+        "Module": {
+          "Id": "module.launcher4",
+          "TypeId": 501,
+          "GroupId": 510,
+          "CategoryId": 7,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 501,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 17
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": [
+            {
+              "Raw": {
+                "TypeId": 501,
+                "AttributeId": 604,
+                "Name": "chargeGroup1",
+                "Value": "4078100000000000",
+                "UnitId": 115,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 22,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "4078100000000000",
+                "Origin": "typeDogma:501:604",
+                "Source": {
+                  "Table": 1,
+                  "Id": 501,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 17
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            },
+            {
+              "Raw": {
+                "TypeId": 501,
+                "AttributeId": 605,
+                "Name": "chargeGroup2",
+                "Value": "4078b00000000000",
+                "UnitId": 115,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 22,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "4078b00000000000",
+                "Origin": "typeDogma:501:605",
+                "Source": {
+                  "Table": 1,
+                  "Id": 501,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 17
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            }
+          ]
+        },
+        "Charge": {
+          "Id": "charge.launcher4",
+          "TypeId": 209,
+          "GroupId": 385,
+          "CategoryId": 8,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 209,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 4
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": []
+        }
+      },
+      {
+        "Id": "launcher5",
+        "TypeId": 501,
+        "ChargeTypeId": 209,
+        "Online": true,
+        "Module": {
+          "Id": "module.launcher5",
+          "TypeId": 501,
+          "GroupId": 510,
+          "CategoryId": 7,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 501,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 17
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": [
+            {
+              "Raw": {
+                "TypeId": 501,
+                "AttributeId": 604,
+                "Name": "chargeGroup1",
+                "Value": "4078100000000000",
+                "UnitId": 115,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 22,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "4078100000000000",
+                "Origin": "typeDogma:501:604",
+                "Source": {
+                  "Table": 1,
+                  "Id": 501,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 17
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            },
+            {
+              "Raw": {
+                "TypeId": 501,
+                "AttributeId": 605,
+                "Name": "chargeGroup2",
+                "Value": "4078b00000000000",
+                "UnitId": 115,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 22,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "4078b00000000000",
+                "Origin": "typeDogma:501:605",
+                "Source": {
+                  "Table": 1,
+                  "Id": 501,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 17
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            }
+          ]
+        },
+        "Charge": {
+          "Id": "charge.launcher5",
+          "TypeId": 209,
+          "GroupId": 385,
+          "CategoryId": 8,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 209,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 4
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": []
+        }
+      }
+    ],
+    "AnalyzeFailure": null
+  },
+  "rifter-cross": {
+    "Analysis": null,
+    "PairSources": [
+      {
+        "Id": "gun1",
+        "TypeId": 484,
+        "ChargeTypeId": 209,
+        "Online": true,
+        "Module": {
+          "Id": "module.gun1",
+          "TypeId": 484,
+          "GroupId": 55,
+          "CategoryId": 7,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 484,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 15
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": [
+            {
+              "Raw": {
+                "TypeId": 484,
+                "AttributeId": 604,
+                "Name": "chargeGroup1",
+                "Value": "4054c00000000000",
+                "UnitId": 115,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 20,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "4054c00000000000",
+                "Origin": "typeDogma:484:604",
+                "Source": {
+                  "Table": 1,
+                  "Id": 484,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 15
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            },
+            {
+              "Raw": {
+                "TypeId": 484,
+                "AttributeId": 128,
+                "Name": "chargeSize",
+                "Value": "3ff0000000000000",
+                "UnitId": 117,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 20,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "3ff0000000000000",
+                "Origin": "typeDogma:484:128",
+                "Source": {
+                  "Table": 1,
+                  "Id": 484,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 15
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            }
+          ]
+        },
+        "Charge": {
+          "Id": "charge.gun1",
+          "TypeId": 209,
+          "GroupId": 385,
+          "CategoryId": 8,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 209,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 4
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": []
+        }
+      },
+      {
+        "Id": "gun2",
+        "TypeId": 484,
+        "ChargeTypeId": 178,
+        "Online": true,
+        "Module": {
+          "Id": "module.gun2",
+          "TypeId": 484,
+          "GroupId": 55,
+          "CategoryId": 7,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 484,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 15
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": [
+            {
+              "Raw": {
+                "TypeId": 484,
+                "AttributeId": 604,
+                "Name": "chargeGroup1",
+                "Value": "4054c00000000000",
+                "UnitId": 115,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 20,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "4054c00000000000",
+                "Origin": "typeDogma:484:604",
+                "Source": {
+                  "Table": 1,
+                  "Id": 484,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 15
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            },
+            {
+              "Raw": {
+                "TypeId": 484,
+                "AttributeId": 128,
+                "Name": "chargeSize",
+                "Value": "3ff0000000000000",
+                "UnitId": 117,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 20,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "3ff0000000000000",
+                "Origin": "typeDogma:484:128",
+                "Source": {
+                  "Table": 1,
+                  "Id": 484,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 15
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            }
+          ]
+        },
+        "Charge": {
+          "Id": "charge.gun2",
+          "TypeId": 178,
+          "GroupId": 83,
+          "CategoryId": 8,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 178,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 1
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": [
+            {
+              "Raw": {
+                "TypeId": 178,
+                "AttributeId": 128,
+                "Name": "chargeSize",
+                "Value": "3ff0000000000000",
+                "UnitId": 117,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 1,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "3ff0000000000000",
+                "Origin": "typeDogma:178:128",
+                "Source": {
+                  "Table": 1,
+                  "Id": 178,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 1
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "Id": "gun3",
+        "TypeId": 484,
+        "ChargeTypeId": 178,
+        "Online": true,
+        "Module": {
+          "Id": "module.gun3",
+          "TypeId": 484,
+          "GroupId": 55,
+          "CategoryId": 7,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 484,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 15
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": [
+            {
+              "Raw": {
+                "TypeId": 484,
+                "AttributeId": 604,
+                "Name": "chargeGroup1",
+                "Value": "4054c00000000000",
+                "UnitId": 115,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 20,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "4054c00000000000",
+                "Origin": "typeDogma:484:604",
+                "Source": {
+                  "Table": 1,
+                  "Id": 484,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 15
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            },
+            {
+              "Raw": {
+                "TypeId": 484,
+                "AttributeId": 128,
+                "Name": "chargeSize",
+                "Value": "3ff0000000000000",
+                "UnitId": 117,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 20,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "3ff0000000000000",
+                "Origin": "typeDogma:484:128",
+                "Source": {
+                  "Table": 1,
+                  "Id": 484,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 15
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            }
+          ]
+        },
+        "Charge": {
+          "Id": "charge.gun3",
+          "TypeId": 178,
+          "GroupId": 83,
+          "CategoryId": 8,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 178,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 1
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": [
+            {
+              "Raw": {
+                "TypeId": 178,
+                "AttributeId": 128,
+                "Name": "chargeSize",
+                "Value": "3ff0000000000000",
+                "UnitId": 117,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 1,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "3ff0000000000000",
+                "Origin": "typeDogma:178:128",
+                "Source": {
+                  "Table": 1,
+                  "Id": 178,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 1
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "AnalyzeFailure": {
+      "Code": "EVE_CHARGE_INCOMPATIBLE",
+      "Message": "Charge group is not admitted by the module.",
+      "Details": null,
+      "Issues": null
+    }
+  },
+  "caracal-cross": {
+    "Analysis": null,
+    "PairSources": [
+      {
+        "Id": "launcher1",
+        "TypeId": 501,
+        "ChargeTypeId": 178,
+        "Online": true,
+        "Module": {
+          "Id": "module.launcher1",
+          "TypeId": 501,
+          "GroupId": 510,
+          "CategoryId": 7,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 501,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 17
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": [
+            {
+              "Raw": {
+                "TypeId": 501,
+                "AttributeId": 604,
+                "Name": "chargeGroup1",
+                "Value": "4078100000000000",
+                "UnitId": 115,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 22,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "4078100000000000",
+                "Origin": "typeDogma:501:604",
+                "Source": {
+                  "Table": 1,
+                  "Id": 501,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 17
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            },
+            {
+              "Raw": {
+                "TypeId": 501,
+                "AttributeId": 605,
+                "Name": "chargeGroup2",
+                "Value": "4078b00000000000",
+                "UnitId": 115,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 22,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "4078b00000000000",
+                "Origin": "typeDogma:501:605",
+                "Source": {
+                  "Table": 1,
+                  "Id": 501,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 17
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            }
+          ]
+        },
+        "Charge": {
+          "Id": "charge.launcher1",
+          "TypeId": 178,
+          "GroupId": 83,
+          "CategoryId": 8,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 178,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 1
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": [
+            {
+              "Raw": {
+                "TypeId": 178,
+                "AttributeId": 128,
+                "Name": "chargeSize",
+                "Value": "3ff0000000000000",
+                "UnitId": 117,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 1,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "3ff0000000000000",
+                "Origin": "typeDogma:178:128",
+                "Source": {
+                  "Table": 1,
+                  "Id": 178,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 1
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "Id": "launcher2",
+        "TypeId": 501,
+        "ChargeTypeId": 209,
+        "Online": true,
+        "Module": {
+          "Id": "module.launcher2",
+          "TypeId": 501,
+          "GroupId": 510,
+          "CategoryId": 7,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 501,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 17
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": [
+            {
+              "Raw": {
+                "TypeId": 501,
+                "AttributeId": 604,
+                "Name": "chargeGroup1",
+                "Value": "4078100000000000",
+                "UnitId": 115,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 22,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "4078100000000000",
+                "Origin": "typeDogma:501:604",
+                "Source": {
+                  "Table": 1,
+                  "Id": 501,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 17
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            },
+            {
+              "Raw": {
+                "TypeId": 501,
+                "AttributeId": 605,
+                "Name": "chargeGroup2",
+                "Value": "4078b00000000000",
+                "UnitId": 115,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 22,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "4078b00000000000",
+                "Origin": "typeDogma:501:605",
+                "Source": {
+                  "Table": 1,
+                  "Id": 501,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 17
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            }
+          ]
+        },
+        "Charge": {
+          "Id": "charge.launcher2",
+          "TypeId": 209,
+          "GroupId": 385,
+          "CategoryId": 8,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 209,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 4
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": []
+        }
+      },
+      {
+        "Id": "launcher3",
+        "TypeId": 501,
+        "ChargeTypeId": 209,
+        "Online": true,
+        "Module": {
+          "Id": "module.launcher3",
+          "TypeId": 501,
+          "GroupId": 510,
+          "CategoryId": 7,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 501,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 17
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": [
+            {
+              "Raw": {
+                "TypeId": 501,
+                "AttributeId": 604,
+                "Name": "chargeGroup1",
+                "Value": "4078100000000000",
+                "UnitId": 115,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 22,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "4078100000000000",
+                "Origin": "typeDogma:501:604",
+                "Source": {
+                  "Table": 1,
+                  "Id": 501,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 17
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            },
+            {
+              "Raw": {
+                "TypeId": 501,
+                "AttributeId": 605,
+                "Name": "chargeGroup2",
+                "Value": "4078b00000000000",
+                "UnitId": 115,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 22,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "4078b00000000000",
+                "Origin": "typeDogma:501:605",
+                "Source": {
+                  "Table": 1,
+                  "Id": 501,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 17
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            }
+          ]
+        },
+        "Charge": {
+          "Id": "charge.launcher3",
+          "TypeId": 209,
+          "GroupId": 385,
+          "CategoryId": 8,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 209,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 4
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": []
+        }
+      },
+      {
+        "Id": "launcher4",
+        "TypeId": 501,
+        "ChargeTypeId": 209,
+        "Online": true,
+        "Module": {
+          "Id": "module.launcher4",
+          "TypeId": 501,
+          "GroupId": 510,
+          "CategoryId": 7,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 501,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 17
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": [
+            {
+              "Raw": {
+                "TypeId": 501,
+                "AttributeId": 604,
+                "Name": "chargeGroup1",
+                "Value": "4078100000000000",
+                "UnitId": 115,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 22,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "4078100000000000",
+                "Origin": "typeDogma:501:604",
+                "Source": {
+                  "Table": 1,
+                  "Id": 501,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 17
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            },
+            {
+              "Raw": {
+                "TypeId": 501,
+                "AttributeId": 605,
+                "Name": "chargeGroup2",
+                "Value": "4078b00000000000",
+                "UnitId": 115,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 22,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "4078b00000000000",
+                "Origin": "typeDogma:501:605",
+                "Source": {
+                  "Table": 1,
+                  "Id": 501,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 17
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            }
+          ]
+        },
+        "Charge": {
+          "Id": "charge.launcher4",
+          "TypeId": 209,
+          "GroupId": 385,
+          "CategoryId": 8,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 209,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 4
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": []
+        }
+      },
+      {
+        "Id": "launcher5",
+        "TypeId": 501,
+        "ChargeTypeId": 209,
+        "Online": true,
+        "Module": {
+          "Id": "module.launcher5",
+          "TypeId": 501,
+          "GroupId": 510,
+          "CategoryId": 7,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 501,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 17
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": [
+            {
+              "Raw": {
+                "TypeId": 501,
+                "AttributeId": 604,
+                "Name": "chargeGroup1",
+                "Value": "4078100000000000",
+                "UnitId": 115,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 22,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "4078100000000000",
+                "Origin": "typeDogma:501:604",
+                "Source": {
+                  "Table": 1,
+                  "Id": 501,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 17
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            },
+            {
+              "Raw": {
+                "TypeId": 501,
+                "AttributeId": 605,
+                "Name": "chargeGroup2",
+                "Value": "4078b00000000000",
+                "UnitId": 115,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 22,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "4078b00000000000",
+                "Origin": "typeDogma:501:605",
+                "Source": {
+                  "Table": 1,
+                  "Id": 501,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 17
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            }
+          ]
+        },
+        "Charge": {
+          "Id": "charge.launcher5",
+          "TypeId": 209,
+          "GroupId": 385,
+          "CategoryId": 8,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 209,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 4
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": []
+        }
+      }
+    ],
+    "AnalyzeFailure": {
+      "Code": "EVE_CHARGE_INCOMPATIBLE",
+      "Message": "Charge group is not admitted by the module.",
+      "Details": null,
+      "Issues": null
+    }
+  },
+  "offline-cross": {
+    "Analysis": null,
+    "PairSources": [
+      {
+        "Id": "gun1",
+        "TypeId": 484,
+        "ChargeTypeId": 209,
+        "Online": false,
+        "Module": {
+          "Id": "module.gun1",
+          "TypeId": 484,
+          "GroupId": 55,
+          "CategoryId": 7,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 484,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 15
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": [
+            {
+              "Raw": {
+                "TypeId": 484,
+                "AttributeId": 604,
+                "Name": "chargeGroup1",
+                "Value": "4054c00000000000",
+                "UnitId": 115,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 20,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "4054c00000000000",
+                "Origin": "typeDogma:484:604",
+                "Source": {
+                  "Table": 1,
+                  "Id": 484,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 15
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            },
+            {
+              "Raw": {
+                "TypeId": 484,
+                "AttributeId": 128,
+                "Name": "chargeSize",
+                "Value": "3ff0000000000000",
+                "UnitId": 117,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 20,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "3ff0000000000000",
+                "Origin": "typeDogma:484:128",
+                "Source": {
+                  "Table": 1,
+                  "Id": 484,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 15
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            }
+          ]
+        },
+        "Charge": {
+          "Id": "charge.gun1",
+          "TypeId": 209,
+          "GroupId": 385,
+          "CategoryId": 8,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 209,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 4
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": []
+        }
+      },
+      {
+        "Id": "gun2",
+        "TypeId": 484,
+        "ChargeTypeId": 178,
+        "Online": true,
+        "Module": {
+          "Id": "module.gun2",
+          "TypeId": 484,
+          "GroupId": 55,
+          "CategoryId": 7,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 484,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 15
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": [
+            {
+              "Raw": {
+                "TypeId": 484,
+                "AttributeId": 604,
+                "Name": "chargeGroup1",
+                "Value": "4054c00000000000",
+                "UnitId": 115,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 20,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "4054c00000000000",
+                "Origin": "typeDogma:484:604",
+                "Source": {
+                  "Table": 1,
+                  "Id": 484,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 15
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            },
+            {
+              "Raw": {
+                "TypeId": 484,
+                "AttributeId": 128,
+                "Name": "chargeSize",
+                "Value": "3ff0000000000000",
+                "UnitId": 117,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 20,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "3ff0000000000000",
+                "Origin": "typeDogma:484:128",
+                "Source": {
+                  "Table": 1,
+                  "Id": 484,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 15
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            }
+          ]
+        },
+        "Charge": {
+          "Id": "charge.gun2",
+          "TypeId": 178,
+          "GroupId": 83,
+          "CategoryId": 8,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 178,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 1
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": [
+            {
+              "Raw": {
+                "TypeId": 178,
+                "AttributeId": 128,
+                "Name": "chargeSize",
+                "Value": "3ff0000000000000",
+                "UnitId": 117,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 1,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "3ff0000000000000",
+                "Origin": "typeDogma:178:128",
+                "Source": {
+                  "Table": 1,
+                  "Id": 178,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 1
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "Id": "gun3",
+        "TypeId": 484,
+        "ChargeTypeId": 178,
+        "Online": true,
+        "Module": {
+          "Id": "module.gun3",
+          "TypeId": 484,
+          "GroupId": 55,
+          "CategoryId": 7,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 484,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 15
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": [
+            {
+              "Raw": {
+                "TypeId": 484,
+                "AttributeId": 604,
+                "Name": "chargeGroup1",
+                "Value": "4054c00000000000",
+                "UnitId": 115,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 20,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "4054c00000000000",
+                "Origin": "typeDogma:484:604",
+                "Source": {
+                  "Table": 1,
+                  "Id": 484,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 15
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            },
+            {
+              "Raw": {
+                "TypeId": 484,
+                "AttributeId": 128,
+                "Name": "chargeSize",
+                "Value": "3ff0000000000000",
+                "UnitId": 117,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 20,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "3ff0000000000000",
+                "Origin": "typeDogma:484:128",
+                "Source": {
+                  "Table": 1,
+                  "Id": 484,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 15
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            }
+          ]
+        },
+        "Charge": {
+          "Id": "charge.gun3",
+          "TypeId": 178,
+          "GroupId": 83,
+          "CategoryId": 8,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 178,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 1
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": [
+            {
+              "Raw": {
+                "TypeId": 178,
+                "AttributeId": 128,
+                "Name": "chargeSize",
+                "Value": "3ff0000000000000",
+                "UnitId": 117,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 1,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "3ff0000000000000",
+                "Origin": "typeDogma:178:128",
+                "Source": {
+                  "Table": 1,
+                  "Id": 178,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 1
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "AnalyzeFailure": {
+      "Code": "EVE_CHARGE_INCOMPATIBLE",
+      "Message": "Charge group is not admitted by the module.",
+      "Details": null,
+      "Issues": null
+    }
+  },
+  "size-mismatch": {
+    "Analysis": null,
+    "PairSources": [
+      {
+        "Id": "gun1",
+        "TypeId": 484,
+        "ChargeTypeId": 178,
+        "Online": true,
+        "Module": {
+          "Id": "module.gun1",
+          "TypeId": 484,
+          "GroupId": 55,
+          "CategoryId": 7,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 484,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 15
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": [
+            {
+              "Raw": {
+                "TypeId": 484,
+                "AttributeId": 604,
+                "Name": "chargeGroup1",
+                "Value": "4054c00000000000",
+                "UnitId": 115,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 20,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "4054c00000000000",
+                "Origin": "typeDogma:484:604",
+                "Source": {
+                  "Table": 1,
+                  "Id": 484,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691362,
+                        "Sha256": "390b121d4fff5228867b4b714064aee5a347894d0958c24fa59cbe4e61a95dfa",
+                        "GitBlob": "35a6f2dd92c04485b5f2b1f0dea823ebeb9f6d37"
+                      },
+                      "Line": 15
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            },
+            {
+              "Raw": {
+                "TypeId": 484,
+                "AttributeId": 128,
+                "Name": "chargeSize",
+                "Value": "3ff0000000000000",
+                "UnitId": 117,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 20,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "3ff0000000000000",
+                "Origin": "typeDogma:484:128",
+                "Source": {
+                  "Table": 1,
+                  "Id": 484,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691362,
+                        "Sha256": "390b121d4fff5228867b4b714064aee5a347894d0958c24fa59cbe4e61a95dfa",
+                        "GitBlob": "35a6f2dd92c04485b5f2b1f0dea823ebeb9f6d37"
+                      },
+                      "Line": 15
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            }
+          ]
+        },
+        "Charge": {
+          "Id": "charge.gun1",
+          "TypeId": 178,
+          "GroupId": 83,
+          "CategoryId": 8,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 178,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 1
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": [
+            {
+              "Raw": {
+                "TypeId": 178,
+                "AttributeId": 128,
+                "Name": "chargeSize",
+                "Value": "4000000000000000",
+                "UnitId": 117,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 1,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "4000000000000000",
+                "Origin": "typeDogma:178:128",
+                "Source": {
+                  "Table": 1,
+                  "Id": 178,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691362,
+                        "Sha256": "390b121d4fff5228867b4b714064aee5a347894d0958c24fa59cbe4e61a95dfa",
+                        "GitBlob": "35a6f2dd92c04485b5f2b1f0dea823ebeb9f6d37"
+                      },
+                      "Line": 1
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "Id": "gun2",
+        "TypeId": 484,
+        "ChargeTypeId": 178,
+        "Online": true,
+        "Module": {
+          "Id": "module.gun2",
+          "TypeId": 484,
+          "GroupId": 55,
+          "CategoryId": 7,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 484,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 15
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": [
+            {
+              "Raw": {
+                "TypeId": 484,
+                "AttributeId": 604,
+                "Name": "chargeGroup1",
+                "Value": "4054c00000000000",
+                "UnitId": 115,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 20,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "4054c00000000000",
+                "Origin": "typeDogma:484:604",
+                "Source": {
+                  "Table": 1,
+                  "Id": 484,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691362,
+                        "Sha256": "390b121d4fff5228867b4b714064aee5a347894d0958c24fa59cbe4e61a95dfa",
+                        "GitBlob": "35a6f2dd92c04485b5f2b1f0dea823ebeb9f6d37"
+                      },
+                      "Line": 15
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            },
+            {
+              "Raw": {
+                "TypeId": 484,
+                "AttributeId": 128,
+                "Name": "chargeSize",
+                "Value": "3ff0000000000000",
+                "UnitId": 117,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 20,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "3ff0000000000000",
+                "Origin": "typeDogma:484:128",
+                "Source": {
+                  "Table": 1,
+                  "Id": 484,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691362,
+                        "Sha256": "390b121d4fff5228867b4b714064aee5a347894d0958c24fa59cbe4e61a95dfa",
+                        "GitBlob": "35a6f2dd92c04485b5f2b1f0dea823ebeb9f6d37"
+                      },
+                      "Line": 15
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            }
+          ]
+        },
+        "Charge": {
+          "Id": "charge.gun2",
+          "TypeId": 178,
+          "GroupId": 83,
+          "CategoryId": 8,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 178,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 1
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": [
+            {
+              "Raw": {
+                "TypeId": 178,
+                "AttributeId": 128,
+                "Name": "chargeSize",
+                "Value": "4000000000000000",
+                "UnitId": 117,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 1,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "4000000000000000",
+                "Origin": "typeDogma:178:128",
+                "Source": {
+                  "Table": 1,
+                  "Id": 178,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691362,
+                        "Sha256": "390b121d4fff5228867b4b714064aee5a347894d0958c24fa59cbe4e61a95dfa",
+                        "GitBlob": "35a6f2dd92c04485b5f2b1f0dea823ebeb9f6d37"
+                      },
+                      "Line": 1
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "Id": "gun3",
+        "TypeId": 484,
+        "ChargeTypeId": 178,
+        "Online": true,
+        "Module": {
+          "Id": "module.gun3",
+          "TypeId": 484,
+          "GroupId": 55,
+          "CategoryId": 7,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 484,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 15
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": [
+            {
+              "Raw": {
+                "TypeId": 484,
+                "AttributeId": 604,
+                "Name": "chargeGroup1",
+                "Value": "4054c00000000000",
+                "UnitId": 115,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 20,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "4054c00000000000",
+                "Origin": "typeDogma:484:604",
+                "Source": {
+                  "Table": 1,
+                  "Id": 484,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691362,
+                        "Sha256": "390b121d4fff5228867b4b714064aee5a347894d0958c24fa59cbe4e61a95dfa",
+                        "GitBlob": "35a6f2dd92c04485b5f2b1f0dea823ebeb9f6d37"
+                      },
+                      "Line": 15
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            },
+            {
+              "Raw": {
+                "TypeId": 484,
+                "AttributeId": 128,
+                "Name": "chargeSize",
+                "Value": "3ff0000000000000",
+                "UnitId": 117,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 20,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "3ff0000000000000",
+                "Origin": "typeDogma:484:128",
+                "Source": {
+                  "Table": 1,
+                  "Id": 484,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691362,
+                        "Sha256": "390b121d4fff5228867b4b714064aee5a347894d0958c24fa59cbe4e61a95dfa",
+                        "GitBlob": "35a6f2dd92c04485b5f2b1f0dea823ebeb9f6d37"
+                      },
+                      "Line": 15
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            }
+          ]
+        },
+        "Charge": {
+          "Id": "charge.gun3",
+          "TypeId": 178,
+          "GroupId": 83,
+          "CategoryId": 8,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 178,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 1
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": [
+            {
+              "Raw": {
+                "TypeId": 178,
+                "AttributeId": 128,
+                "Name": "chargeSize",
+                "Value": "4000000000000000",
+                "UnitId": 117,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 1,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "4000000000000000",
+                "Origin": "typeDogma:178:128",
+                "Source": {
+                  "Table": 1,
+                  "Id": 178,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691362,
+                        "Sha256": "390b121d4fff5228867b4b714064aee5a347894d0958c24fa59cbe4e61a95dfa",
+                        "GitBlob": "35a6f2dd92c04485b5f2b1f0dea823ebeb9f6d37"
+                      },
+                      "Line": 1
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "AnalyzeFailure": {
+      "Code": "EVE_CHARGE_SIZE",
+      "Message": "Charge size does not match the weapon.",
+      "Details": null,
+      "Issues": null
+    }
+  },
+  "explicit-last-group": {
+    "Analysis": null,
+    "AnalyzeFailure": null,
+    "T113Failure": {
+      "Category": 9,
+      "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+      "Line": 15,
+      "Field": "dogmaAttributes[18].attributeID",
+      "Id": 484,
+      "Detail": "Missing dogmaAttributes/610",
+      "OtherSource": null
+    },
+    "T114Failure": null,
+    "PublicAnalyzeExecuted": false
+  },
+  "group-unit": {
+    "Analysis": null,
+    "PairSources": [
+      {
+        "Id": "gun1",
+        "TypeId": 484,
+        "ChargeTypeId": 178,
+        "Online": true,
+        "Module": {
+          "Id": "module.gun1",
+          "TypeId": 484,
+          "GroupId": 55,
+          "CategoryId": 7,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 484,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 15
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": [
+            {
+              "Raw": {
+                "TypeId": 484,
+                "AttributeId": 604,
+                "Name": "chargeGroup1",
+                "Value": "4054c00000000000",
+                "UnitId": 117,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 20,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "4054c00000000000",
+                "Origin": "typeDogma:484:604",
+                "Source": {
+                  "Table": 1,
+                  "Id": 484,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 15
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            },
+            {
+              "Raw": {
+                "TypeId": 484,
+                "AttributeId": 128,
+                "Name": "chargeSize",
+                "Value": "3ff0000000000000",
+                "UnitId": 117,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 20,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "3ff0000000000000",
+                "Origin": "typeDogma:484:128",
+                "Source": {
+                  "Table": 1,
+                  "Id": 484,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 15
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            }
+          ]
+        },
+        "Charge": {
+          "Id": "charge.gun1",
+          "TypeId": 178,
+          "GroupId": 83,
+          "CategoryId": 8,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 178,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 1
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": [
+            {
+              "Raw": {
+                "TypeId": 178,
+                "AttributeId": 128,
+                "Name": "chargeSize",
+                "Value": "3ff0000000000000",
+                "UnitId": 117,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 1,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "3ff0000000000000",
+                "Origin": "typeDogma:178:128",
+                "Source": {
+                  "Table": 1,
+                  "Id": 178,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 1
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "Id": "gun2",
+        "TypeId": 484,
+        "ChargeTypeId": 178,
+        "Online": true,
+        "Module": {
+          "Id": "module.gun2",
+          "TypeId": 484,
+          "GroupId": 55,
+          "CategoryId": 7,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 484,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 15
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": [
+            {
+              "Raw": {
+                "TypeId": 484,
+                "AttributeId": 604,
+                "Name": "chargeGroup1",
+                "Value": "4054c00000000000",
+                "UnitId": 117,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 20,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "4054c00000000000",
+                "Origin": "typeDogma:484:604",
+                "Source": {
+                  "Table": 1,
+                  "Id": 484,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 15
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            },
+            {
+              "Raw": {
+                "TypeId": 484,
+                "AttributeId": 128,
+                "Name": "chargeSize",
+                "Value": "3ff0000000000000",
+                "UnitId": 117,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 20,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "3ff0000000000000",
+                "Origin": "typeDogma:484:128",
+                "Source": {
+                  "Table": 1,
+                  "Id": 484,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 15
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            }
+          ]
+        },
+        "Charge": {
+          "Id": "charge.gun2",
+          "TypeId": 178,
+          "GroupId": 83,
+          "CategoryId": 8,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 178,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 1
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": [
+            {
+              "Raw": {
+                "TypeId": 178,
+                "AttributeId": 128,
+                "Name": "chargeSize",
+                "Value": "3ff0000000000000",
+                "UnitId": 117,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 1,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "3ff0000000000000",
+                "Origin": "typeDogma:178:128",
+                "Source": {
+                  "Table": 1,
+                  "Id": 178,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 1
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "Id": "gun3",
+        "TypeId": 484,
+        "ChargeTypeId": 178,
+        "Online": true,
+        "Module": {
+          "Id": "module.gun3",
+          "TypeId": 484,
+          "GroupId": 55,
+          "CategoryId": 7,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 484,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 15
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": [
+            {
+              "Raw": {
+                "TypeId": 484,
+                "AttributeId": 604,
+                "Name": "chargeGroup1",
+                "Value": "4054c00000000000",
+                "UnitId": 117,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 20,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "4054c00000000000",
+                "Origin": "typeDogma:484:604",
+                "Source": {
+                  "Table": 1,
+                  "Id": 484,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 15
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            },
+            {
+              "Raw": {
+                "TypeId": 484,
+                "AttributeId": 128,
+                "Name": "chargeSize",
+                "Value": "3ff0000000000000",
+                "UnitId": 117,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 20,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "3ff0000000000000",
+                "Origin": "typeDogma:484:128",
+                "Source": {
+                  "Table": 1,
+                  "Id": 484,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 15
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            }
+          ]
+        },
+        "Charge": {
+          "Id": "charge.gun3",
+          "TypeId": 178,
+          "GroupId": 83,
+          "CategoryId": 8,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 178,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 1
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": [
+            {
+              "Raw": {
+                "TypeId": 178,
+                "AttributeId": 128,
+                "Name": "chargeSize",
+                "Value": "3ff0000000000000",
+                "UnitId": 117,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 1,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "3ff0000000000000",
+                "Origin": "typeDogma:178:128",
+                "Source": {
+                  "Table": 1,
+                  "Id": 178,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 1
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "AnalyzeFailure": {
+      "Code": "EVE_UNIT",
+      "Message": "attribute 604 expected SDE unit 115.",
+      "Details": null,
+      "Issues": null
+    }
+  },
+  "group-negative": {
+    "Analysis": null,
+    "PairSources": [
+      {
+        "Id": "gun1",
+        "TypeId": 484,
+        "ChargeTypeId": 178,
+        "Online": true,
+        "Module": {
+          "Id": "module.gun1",
+          "TypeId": 484,
+          "GroupId": 55,
+          "CategoryId": 7,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 484,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 15
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": [
+            {
+              "Raw": {
+                "TypeId": 484,
+                "AttributeId": 604,
+                "Name": "chargeGroup1",
+                "Value": "bff0000000000000",
+                "UnitId": 115,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 20,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "bff0000000000000",
+                "Origin": "typeDogma:484:604",
+                "Source": {
+                  "Table": 1,
+                  "Id": 484,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691278,
+                        "Sha256": "3e14d929483a4241fd2e66067357c1d5dbba4b581c5a117d9dae5246df72ad61",
+                        "GitBlob": "b3b8e0058f959fe4f3672a62a1f9c31a37665919"
+                      },
+                      "Line": 15
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            },
+            {
+              "Raw": {
+                "TypeId": 484,
+                "AttributeId": 128,
+                "Name": "chargeSize",
+                "Value": "3ff0000000000000",
+                "UnitId": 117,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 20,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "3ff0000000000000",
+                "Origin": "typeDogma:484:128",
+                "Source": {
+                  "Table": 1,
+                  "Id": 484,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691278,
+                        "Sha256": "3e14d929483a4241fd2e66067357c1d5dbba4b581c5a117d9dae5246df72ad61",
+                        "GitBlob": "b3b8e0058f959fe4f3672a62a1f9c31a37665919"
+                      },
+                      "Line": 15
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            }
+          ]
+        },
+        "Charge": {
+          "Id": "charge.gun1",
+          "TypeId": 178,
+          "GroupId": 83,
+          "CategoryId": 8,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 178,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 1
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": [
+            {
+              "Raw": {
+                "TypeId": 178,
+                "AttributeId": 128,
+                "Name": "chargeSize",
+                "Value": "3ff0000000000000",
+                "UnitId": 117,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 1,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "3ff0000000000000",
+                "Origin": "typeDogma:178:128",
+                "Source": {
+                  "Table": 1,
+                  "Id": 178,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691278,
+                        "Sha256": "3e14d929483a4241fd2e66067357c1d5dbba4b581c5a117d9dae5246df72ad61",
+                        "GitBlob": "b3b8e0058f959fe4f3672a62a1f9c31a37665919"
+                      },
+                      "Line": 1
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "Id": "gun2",
+        "TypeId": 484,
+        "ChargeTypeId": 178,
+        "Online": true,
+        "Module": {
+          "Id": "module.gun2",
+          "TypeId": 484,
+          "GroupId": 55,
+          "CategoryId": 7,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 484,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 15
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": [
+            {
+              "Raw": {
+                "TypeId": 484,
+                "AttributeId": 604,
+                "Name": "chargeGroup1",
+                "Value": "bff0000000000000",
+                "UnitId": 115,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 20,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "bff0000000000000",
+                "Origin": "typeDogma:484:604",
+                "Source": {
+                  "Table": 1,
+                  "Id": 484,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691278,
+                        "Sha256": "3e14d929483a4241fd2e66067357c1d5dbba4b581c5a117d9dae5246df72ad61",
+                        "GitBlob": "b3b8e0058f959fe4f3672a62a1f9c31a37665919"
+                      },
+                      "Line": 15
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            },
+            {
+              "Raw": {
+                "TypeId": 484,
+                "AttributeId": 128,
+                "Name": "chargeSize",
+                "Value": "3ff0000000000000",
+                "UnitId": 117,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 20,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "3ff0000000000000",
+                "Origin": "typeDogma:484:128",
+                "Source": {
+                  "Table": 1,
+                  "Id": 484,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691278,
+                        "Sha256": "3e14d929483a4241fd2e66067357c1d5dbba4b581c5a117d9dae5246df72ad61",
+                        "GitBlob": "b3b8e0058f959fe4f3672a62a1f9c31a37665919"
+                      },
+                      "Line": 15
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            }
+          ]
+        },
+        "Charge": {
+          "Id": "charge.gun2",
+          "TypeId": 178,
+          "GroupId": 83,
+          "CategoryId": 8,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 178,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 1
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": [
+            {
+              "Raw": {
+                "TypeId": 178,
+                "AttributeId": 128,
+                "Name": "chargeSize",
+                "Value": "3ff0000000000000",
+                "UnitId": 117,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 1,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "3ff0000000000000",
+                "Origin": "typeDogma:178:128",
+                "Source": {
+                  "Table": 1,
+                  "Id": 178,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691278,
+                        "Sha256": "3e14d929483a4241fd2e66067357c1d5dbba4b581c5a117d9dae5246df72ad61",
+                        "GitBlob": "b3b8e0058f959fe4f3672a62a1f9c31a37665919"
+                      },
+                      "Line": 1
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "Id": "gun3",
+        "TypeId": 484,
+        "ChargeTypeId": 178,
+        "Online": true,
+        "Module": {
+          "Id": "module.gun3",
+          "TypeId": 484,
+          "GroupId": 55,
+          "CategoryId": 7,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 484,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 15
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": [
+            {
+              "Raw": {
+                "TypeId": 484,
+                "AttributeId": 604,
+                "Name": "chargeGroup1",
+                "Value": "bff0000000000000",
+                "UnitId": 115,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 20,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "bff0000000000000",
+                "Origin": "typeDogma:484:604",
+                "Source": {
+                  "Table": 1,
+                  "Id": 484,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691278,
+                        "Sha256": "3e14d929483a4241fd2e66067357c1d5dbba4b581c5a117d9dae5246df72ad61",
+                        "GitBlob": "b3b8e0058f959fe4f3672a62a1f9c31a37665919"
+                      },
+                      "Line": 15
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            },
+            {
+              "Raw": {
+                "TypeId": 484,
+                "AttributeId": 128,
+                "Name": "chargeSize",
+                "Value": "3ff0000000000000",
+                "UnitId": 117,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 20,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "3ff0000000000000",
+                "Origin": "typeDogma:484:128",
+                "Source": {
+                  "Table": 1,
+                  "Id": 484,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691278,
+                        "Sha256": "3e14d929483a4241fd2e66067357c1d5dbba4b581c5a117d9dae5246df72ad61",
+                        "GitBlob": "b3b8e0058f959fe4f3672a62a1f9c31a37665919"
+                      },
+                      "Line": 15
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            }
+          ]
+        },
+        "Charge": {
+          "Id": "charge.gun3",
+          "TypeId": 178,
+          "GroupId": 83,
+          "CategoryId": 8,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 178,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 1
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": [
+            {
+              "Raw": {
+                "TypeId": 178,
+                "AttributeId": 128,
+                "Name": "chargeSize",
+                "Value": "3ff0000000000000",
+                "UnitId": 117,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 1,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "3ff0000000000000",
+                "Origin": "typeDogma:178:128",
+                "Source": {
+                  "Table": 1,
+                  "Id": 178,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691278,
+                        "Sha256": "3e14d929483a4241fd2e66067357c1d5dbba4b581c5a117d9dae5246df72ad61",
+                        "GitBlob": "b3b8e0058f959fe4f3672a62a1f9c31a37665919"
+                      },
+                      "Line": 1
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "AnalyzeFailure": {
+      "Code": "EVE_VALUE",
+      "Message": "attribute 604 must be nonnegative.",
+      "Details": null,
+      "Issues": null
+    }
+  },
+  "group-missing": {
+    "Analysis": null,
+    "PairSources": [
+      {
+        "Id": "gun1",
+        "TypeId": 484,
+        "ChargeTypeId": 178,
+        "Online": true,
+        "Module": {
+          "Id": "module.gun1",
+          "TypeId": 484,
+          "GroupId": 55,
+          "CategoryId": 7,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 484,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 15
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": [
+            {
+              "Raw": {
+                "TypeId": 484,
+                "AttributeId": 128,
+                "Name": "chargeSize",
+                "Value": "3ff0000000000000",
+                "UnitId": 117,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 20,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "3ff0000000000000",
+                "Origin": "typeDogma:484:128",
+                "Source": {
+                  "Table": 1,
+                  "Id": 484,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691247,
+                        "Sha256": "8c0c0fae3e0732f8c8c13019b0032a05380a62706d7db61e05e85bae3b6e57b8",
+                        "GitBlob": "c25cab9f7e5c7b9b69bf1772cb5d2b8a26e94ea9"
+                      },
+                      "Line": 15
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            }
+          ]
+        },
+        "Charge": {
+          "Id": "charge.gun1",
+          "TypeId": 178,
+          "GroupId": 83,
+          "CategoryId": 8,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 178,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 1
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": [
+            {
+              "Raw": {
+                "TypeId": 178,
+                "AttributeId": 128,
+                "Name": "chargeSize",
+                "Value": "3ff0000000000000",
+                "UnitId": 117,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 1,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "3ff0000000000000",
+                "Origin": "typeDogma:178:128",
+                "Source": {
+                  "Table": 1,
+                  "Id": 178,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691247,
+                        "Sha256": "8c0c0fae3e0732f8c8c13019b0032a05380a62706d7db61e05e85bae3b6e57b8",
+                        "GitBlob": "c25cab9f7e5c7b9b69bf1772cb5d2b8a26e94ea9"
+                      },
+                      "Line": 1
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "Id": "gun2",
+        "TypeId": 484,
+        "ChargeTypeId": 178,
+        "Online": true,
+        "Module": {
+          "Id": "module.gun2",
+          "TypeId": 484,
+          "GroupId": 55,
+          "CategoryId": 7,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 484,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 15
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": [
+            {
+              "Raw": {
+                "TypeId": 484,
+                "AttributeId": 128,
+                "Name": "chargeSize",
+                "Value": "3ff0000000000000",
+                "UnitId": 117,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 20,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "3ff0000000000000",
+                "Origin": "typeDogma:484:128",
+                "Source": {
+                  "Table": 1,
+                  "Id": 484,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691247,
+                        "Sha256": "8c0c0fae3e0732f8c8c13019b0032a05380a62706d7db61e05e85bae3b6e57b8",
+                        "GitBlob": "c25cab9f7e5c7b9b69bf1772cb5d2b8a26e94ea9"
+                      },
+                      "Line": 15
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            }
+          ]
+        },
+        "Charge": {
+          "Id": "charge.gun2",
+          "TypeId": 178,
+          "GroupId": 83,
+          "CategoryId": 8,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 178,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 1
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": [
+            {
+              "Raw": {
+                "TypeId": 178,
+                "AttributeId": 128,
+                "Name": "chargeSize",
+                "Value": "3ff0000000000000",
+                "UnitId": 117,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 1,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "3ff0000000000000",
+                "Origin": "typeDogma:178:128",
+                "Source": {
+                  "Table": 1,
+                  "Id": 178,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691247,
+                        "Sha256": "8c0c0fae3e0732f8c8c13019b0032a05380a62706d7db61e05e85bae3b6e57b8",
+                        "GitBlob": "c25cab9f7e5c7b9b69bf1772cb5d2b8a26e94ea9"
+                      },
+                      "Line": 1
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "Id": "gun3",
+        "TypeId": 484,
+        "ChargeTypeId": 178,
+        "Online": true,
+        "Module": {
+          "Id": "module.gun3",
+          "TypeId": 484,
+          "GroupId": 55,
+          "CategoryId": 7,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 484,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 15
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": [
+            {
+              "Raw": {
+                "TypeId": 484,
+                "AttributeId": 128,
+                "Name": "chargeSize",
+                "Value": "3ff0000000000000",
+                "UnitId": 117,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 20,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "3ff0000000000000",
+                "Origin": "typeDogma:484:128",
+                "Source": {
+                  "Table": 1,
+                  "Id": 484,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691247,
+                        "Sha256": "8c0c0fae3e0732f8c8c13019b0032a05380a62706d7db61e05e85bae3b6e57b8",
+                        "GitBlob": "c25cab9f7e5c7b9b69bf1772cb5d2b8a26e94ea9"
+                      },
+                      "Line": 15
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            }
+          ]
+        },
+        "Charge": {
+          "Id": "charge.gun3",
+          "TypeId": 178,
+          "GroupId": 83,
+          "CategoryId": 8,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 178,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 1
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": [
+            {
+              "Raw": {
+                "TypeId": 178,
+                "AttributeId": 128,
+                "Name": "chargeSize",
+                "Value": "3ff0000000000000",
+                "UnitId": 117,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 1,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "3ff0000000000000",
+                "Origin": "typeDogma:178:128",
+                "Source": {
+                  "Table": 1,
+                  "Id": 178,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691247,
+                        "Sha256": "8c0c0fae3e0732f8c8c13019b0032a05380a62706d7db61e05e85bae3b6e57b8",
+                        "GitBlob": "c25cab9f7e5c7b9b69bf1772cb5d2b8a26e94ea9"
+                      },
+                      "Line": 1
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "AnalyzeFailure": {
+      "Code": "EVE_CHARGE_INCOMPATIBLE",
+      "Message": "Charge group is not admitted by the module.",
+      "Details": null,
+      "Issues": null
+    }
+  },
+  "pair-before-cpu": {
+    "Analysis": null,
+    "PairSources": [
+      {
+        "Id": "gun1",
+        "TypeId": 484,
+        "ChargeTypeId": 209,
+        "Online": true,
+        "Module": {
+          "Id": "module.gun1",
+          "TypeId": 484,
+          "GroupId": 55,
+          "CategoryId": 7,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 484,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 15
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": [
+            {
+              "Raw": {
+                "TypeId": 484,
+                "AttributeId": 604,
+                "Name": "chargeGroup1",
+                "Value": "4054c00000000000",
+                "UnitId": 115,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 20,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "4054c00000000000",
+                "Origin": "typeDogma:484:604",
+                "Source": {
+                  "Table": 1,
+                  "Id": 484,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 15
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            },
+            {
+              "Raw": {
+                "TypeId": 484,
+                "AttributeId": 128,
+                "Name": "chargeSize",
+                "Value": "3ff0000000000000",
+                "UnitId": 117,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 20,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "3ff0000000000000",
+                "Origin": "typeDogma:484:128",
+                "Source": {
+                  "Table": 1,
+                  "Id": 484,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 15
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            }
+          ]
+        },
+        "Charge": {
+          "Id": "charge.gun1",
+          "TypeId": 209,
+          "GroupId": 385,
+          "CategoryId": 8,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 209,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 4
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": []
+        }
+      },
+      {
+        "Id": "gun2",
+        "TypeId": 484,
+        "ChargeTypeId": 178,
+        "Online": true,
+        "Module": {
+          "Id": "module.gun2",
+          "TypeId": 484,
+          "GroupId": 55,
+          "CategoryId": 7,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 484,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 15
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": [
+            {
+              "Raw": {
+                "TypeId": 484,
+                "AttributeId": 604,
+                "Name": "chargeGroup1",
+                "Value": "4054c00000000000",
+                "UnitId": 115,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 20,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "4054c00000000000",
+                "Origin": "typeDogma:484:604",
+                "Source": {
+                  "Table": 1,
+                  "Id": 484,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 15
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            },
+            {
+              "Raw": {
+                "TypeId": 484,
+                "AttributeId": 128,
+                "Name": "chargeSize",
+                "Value": "3ff0000000000000",
+                "UnitId": 117,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 20,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "3ff0000000000000",
+                "Origin": "typeDogma:484:128",
+                "Source": {
+                  "Table": 1,
+                  "Id": 484,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 15
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            }
+          ]
+        },
+        "Charge": {
+          "Id": "charge.gun2",
+          "TypeId": 178,
+          "GroupId": 83,
+          "CategoryId": 8,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 178,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 1
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": [
+            {
+              "Raw": {
+                "TypeId": 178,
+                "AttributeId": 128,
+                "Name": "chargeSize",
+                "Value": "3ff0000000000000",
+                "UnitId": 117,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 1,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "3ff0000000000000",
+                "Origin": "typeDogma:178:128",
+                "Source": {
+                  "Table": 1,
+                  "Id": 178,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 1
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "Id": "gun3",
+        "TypeId": 484,
+        "ChargeTypeId": 178,
+        "Online": true,
+        "Module": {
+          "Id": "module.gun3",
+          "TypeId": 484,
+          "GroupId": 55,
+          "CategoryId": 7,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 484,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 15
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": [
+            {
+              "Raw": {
+                "TypeId": 484,
+                "AttributeId": 604,
+                "Name": "chargeGroup1",
+                "Value": "4054c00000000000",
+                "UnitId": 115,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 20,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "4054c00000000000",
+                "Origin": "typeDogma:484:604",
+                "Source": {
+                  "Table": 1,
+                  "Id": 484,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 15
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            },
+            {
+              "Raw": {
+                "TypeId": 484,
+                "AttributeId": 128,
+                "Name": "chargeSize",
+                "Value": "3ff0000000000000",
+                "UnitId": 117,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 20,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "3ff0000000000000",
+                "Origin": "typeDogma:484:128",
+                "Source": {
+                  "Table": 1,
+                  "Id": 484,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 15
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            }
+          ]
+        },
+        "Charge": {
+          "Id": "charge.gun3",
+          "TypeId": 178,
+          "GroupId": 83,
+          "CategoryId": 8,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 178,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 1
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": [
+            {
+              "Raw": {
+                "TypeId": 178,
+                "AttributeId": 128,
+                "Name": "chargeSize",
+                "Value": "3ff0000000000000",
+                "UnitId": 117,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 1,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "3ff0000000000000",
+                "Origin": "typeDogma:178:128",
+                "Source": {
+                  "Table": 1,
+                  "Id": 178,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 1
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "AnalyzeFailure": {
+      "Code": "EVE_CHARGE_INCOMPATIBLE",
+      "Message": "Charge group is not admitted by the module.",
+      "Details": null,
+      "Issues": null
+    }
+  },
+  "cpu-alone": {
+    "Analysis": null,
+    "PairSources": [
+      {
+        "Id": "gun1",
+        "TypeId": 484,
+        "ChargeTypeId": 178,
+        "Online": true,
+        "Module": {
+          "Id": "module.gun1",
+          "TypeId": 484,
+          "GroupId": 55,
+          "CategoryId": 7,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 484,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 15
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": [
+            {
+              "Raw": {
+                "TypeId": 484,
+                "AttributeId": 604,
+                "Name": "chargeGroup1",
+                "Value": "4054c00000000000",
+                "UnitId": 115,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 20,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "4054c00000000000",
+                "Origin": "typeDogma:484:604",
+                "Source": {
+                  "Table": 1,
+                  "Id": 484,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 15
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            },
+            {
+              "Raw": {
+                "TypeId": 484,
+                "AttributeId": 128,
+                "Name": "chargeSize",
+                "Value": "3ff0000000000000",
+                "UnitId": 117,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 20,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "3ff0000000000000",
+                "Origin": "typeDogma:484:128",
+                "Source": {
+                  "Table": 1,
+                  "Id": 484,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 15
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            }
+          ]
+        },
+        "Charge": {
+          "Id": "charge.gun1",
+          "TypeId": 178,
+          "GroupId": 83,
+          "CategoryId": 8,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 178,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 1
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": [
+            {
+              "Raw": {
+                "TypeId": 178,
+                "AttributeId": 128,
+                "Name": "chargeSize",
+                "Value": "3ff0000000000000",
+                "UnitId": 117,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 1,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "3ff0000000000000",
+                "Origin": "typeDogma:178:128",
+                "Source": {
+                  "Table": 1,
+                  "Id": 178,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 1
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "Id": "gun2",
+        "TypeId": 484,
+        "ChargeTypeId": 178,
+        "Online": true,
+        "Module": {
+          "Id": "module.gun2",
+          "TypeId": 484,
+          "GroupId": 55,
+          "CategoryId": 7,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 484,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 15
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": [
+            {
+              "Raw": {
+                "TypeId": 484,
+                "AttributeId": 604,
+                "Name": "chargeGroup1",
+                "Value": "4054c00000000000",
+                "UnitId": 115,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 20,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "4054c00000000000",
+                "Origin": "typeDogma:484:604",
+                "Source": {
+                  "Table": 1,
+                  "Id": 484,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 15
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            },
+            {
+              "Raw": {
+                "TypeId": 484,
+                "AttributeId": 128,
+                "Name": "chargeSize",
+                "Value": "3ff0000000000000",
+                "UnitId": 117,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 20,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "3ff0000000000000",
+                "Origin": "typeDogma:484:128",
+                "Source": {
+                  "Table": 1,
+                  "Id": 484,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 15
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            }
+          ]
+        },
+        "Charge": {
+          "Id": "charge.gun2",
+          "TypeId": 178,
+          "GroupId": 83,
+          "CategoryId": 8,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 178,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 1
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": [
+            {
+              "Raw": {
+                "TypeId": 178,
+                "AttributeId": 128,
+                "Name": "chargeSize",
+                "Value": "3ff0000000000000",
+                "UnitId": 117,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 1,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "3ff0000000000000",
+                "Origin": "typeDogma:178:128",
+                "Source": {
+                  "Table": 1,
+                  "Id": 178,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 1
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "Id": "gun3",
+        "TypeId": 484,
+        "ChargeTypeId": 178,
+        "Online": true,
+        "Module": {
+          "Id": "module.gun3",
+          "TypeId": 484,
+          "GroupId": 55,
+          "CategoryId": 7,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 484,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 15
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": [
+            {
+              "Raw": {
+                "TypeId": 484,
+                "AttributeId": 604,
+                "Name": "chargeGroup1",
+                "Value": "4054c00000000000",
+                "UnitId": 115,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 20,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "4054c00000000000",
+                "Origin": "typeDogma:484:604",
+                "Source": {
+                  "Table": 1,
+                  "Id": 484,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 15
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            },
+            {
+              "Raw": {
+                "TypeId": 484,
+                "AttributeId": 128,
+                "Name": "chargeSize",
+                "Value": "3ff0000000000000",
+                "UnitId": 117,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 20,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "3ff0000000000000",
+                "Origin": "typeDogma:484:128",
+                "Source": {
+                  "Table": 1,
+                  "Id": 484,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 15
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            }
+          ]
+        },
+        "Charge": {
+          "Id": "charge.gun3",
+          "TypeId": 178,
+          "GroupId": 83,
+          "CategoryId": 8,
+          "TypeSource": {
+            "Table": 0,
+            "Id": 178,
+            "Sources": [
+              {
+                "File": {
+                  "Path": "tests/fixtures/eve-static-3503375/types.jsonl",
+                  "Bytes": 2957857,
+                  "Sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+                  "GitBlob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+                },
+                "Line": 1
+              }
+            ],
+            "Status": 0
+          },
+          "ExplicitPairInputs": [
+            {
+              "Raw": {
+                "TypeId": 178,
+                "AttributeId": 128,
+                "Name": "chargeSize",
+                "Value": "3ff0000000000000",
+                "UnitId": 117,
+                "Origin": "explicit_type_attribute",
+                "SourceTable": "typeDogma",
+                "SourceLine": 1,
+                "BuildNumber": 3503375
+              },
+              "Instance": {
+                "Value": "3ff0000000000000",
+                "Origin": "typeDogma:178:128",
+                "Source": {
+                  "Table": 1,
+                  "Id": 178,
+                  "Sources": [
+                    {
+                      "File": {
+                        "Path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+                        "Bytes": 691423,
+                        "Sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+                        "GitBlob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+                      },
+                      "Line": 1
+                    }
+                  ],
+                  "Status": 0
+                }
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "AnalyzeFailure": {
+      "Code": "EVE_UNIT",
+      "Message": "ship/49",
+      "Details": null,
+      "Issues": null
+    }
+  },
+  "Compile": {
+    "rifter-original": {
+      "Succeeded": true,
+      "SnapshotPresent": true,
+      "Failure": null
+    },
+    "rifter-cross": {
+      "Succeeded": false,
+      "SnapshotPresent": false,
+      "Failure": {
+        "Code": "EVE_CHARGE_INCOMPATIBLE",
+        "Message": "Charge group is not admitted by the module.",
+        "Details": null,
+        "Issues": null
+      }
+    }
+  }
+}
