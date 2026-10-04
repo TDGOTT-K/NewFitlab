@@ -13,6 +13,8 @@ Host当前仍消费Create/Scope0；CreateWithGroups/Scope1和弹药冷消费者�
 独立后继参考先实测弹药与状态/占位/结构拒绝的组合首错，不能由源码先后猜Host优先级。
 T144消费T140/T141正式accept后的真实CreateWithGroups启用Host；T145独立冻结组合参考，
 只消费T142参考及稳定数据/实例，与T144无产物/写路径依赖，当前合同见各T900请求。
+T147独立实测源声明舰体allowlist，沿稳定公开参考链确认完整返回及准入边界后再冻结；
+不消费T144/T145，不改生产。后继弹药Host消费须待两卡真实验收，技能不足主路径另核参考。
 产品目标是第一条真实普通配装自动计算闭环，不再优先增加新的JSON/CLI包装层。
 
 ## 已有基础与可复用成果
@@ -45,6 +47,7 @@ CompileExpanded消费同一实例计划的可信展开，避免效果再算一�
 | T143 | 原始显式group/size常规武器配对 | T142真实参考与稳定T113/T114 | ChargeValidation生产/独立测试/规格 |
 | T144 | Host启用同session硬点/group | T140与T141已验真实接口 | 一个Host文件/四Numeric精确测试/新Groups测试 |
 | T145 | 弹药与状态/占位/结构拒绝公开组合参考 | T142公开捕获与稳定数据/实例 | 独立ChargeHostReference测试/规格 |
+| T147 | 源声明舰体allowlist公开参考 | 稳定数据/实例与公开参考链 | 独立HullReference测试/规格 |
 
 T127/T128同时推进，互不等待对方提交；T128用已读dispatch/单效果差分证明自身边界，
 完整自动闭环验收由T129承担。公开图已证Rifter有effect16后置资源边、Caracal有命令式技能660等缺口。

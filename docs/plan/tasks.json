@@ -1391,6 +1391,37 @@
       "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.request.json"
     ]
   }
+  ,{
+    "id": "T147", "title": "原始显式舰体安装限制公开参考", "depends": [],
+    "read": [
+      "AGENTS.md", "docs/COORDINATION.md", "docs/ACCEPTANCE.md", "docs/plan/next-wave.md",
+      "docs/requests/T900/ordinary-hull-reference.md", "docs/specs/eve-static-data.md",
+      "docs/specs/native-fit-instances.md", "docs/requests/T142/reproduction.md",
+      "docs/requests/T142/Probe.csproj", "docs/requests/T142/Program.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/ChargeReference/ChargeCases.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/ChargeReference/ChargeCapture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Effects/Declarative/EffectFixture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Input/InstanceFixture.cs",
+      "tests/NEngine.Integration.Tests/EveStaticData/StaticDataFixture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/QualificationReference/CalibrationCapture.cs",
+      "docs/requests/T127/ReferenceSeal.ps1"
+    ],
+    "oracle_read": [],
+    "write": [
+      "tests/NEngine.Integration.Tests/NativeFitting/HullReference/",
+      "docs/specs/native-hull-reference.md", "docs/requests/T147/"
+    ],
+    "outputs": [
+      "tests/NEngine.Integration.Tests/NativeFitting/HullReference/HullReferenceTests.cs",
+      "docs/specs/native-hull-reference.md"
+    ],
+    "kind": "execution", "card": "docs/tasks/T147.md", "read_budget_bytes": 150000,
+    "session_timeout_seconds": 14400, "suites": ["build", "dotnet", "handoff"],
+    "machine_read": [
+      "tests/fixtures/eve-static-data/",
+      "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json"
+    ]
+  }
 ],
 "suites": {
   "build": {
