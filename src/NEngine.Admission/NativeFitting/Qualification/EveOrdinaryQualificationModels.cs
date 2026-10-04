@@ -1,6 +1,10 @@
 namespace NEngine.Admission.NativeFitting;
 
-public enum EveOrdinaryQualificationScope { SlotCapacityRigSizeCpuPowergridCalibration }
+public enum EveOrdinaryQualificationScope
+{
+    SlotCapacityRigSizeCpuPowergridCalibration = 0,
+    SlotCapacityRigSizeHardpointsGroupsCpuPowergridCalibration = 1,
+}
 public enum EveOrdinaryQualificationFailureKind
 {
     SessionBinding, SessionState, ReadFault, Unsupported, Unit, ResourceValue,
@@ -42,7 +46,8 @@ public sealed class EveOrdinaryQualificationResult
     }
     public EveOrdinaryQualificationPlan Plan { get; }
     public EveOrdinaryQualificationScope Scope
-        => EveOrdinaryQualificationScope.SlotCapacityRigSizeCpuPowergridCalibration;
+        => Plan.GroupPlan is null ? EveOrdinaryQualificationScope.SlotCapacityRigSizeCpuPowergridCalibration
+            : EveOrdinaryQualificationScope.SlotCapacityRigSizeHardpointsGroupsCpuPowergridCalibration;
     public bool IsComplete => Failure is null;
     public bool PermitsUserReads => IsComplete && Diagnostics.Count == 0;
     public EveOrdinaryQualificationFailure? Failure { get; }
