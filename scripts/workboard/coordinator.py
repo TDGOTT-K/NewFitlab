@@ -1,4 +1,6 @@
 """Bounded restart packet for a 250k coordinator; no dependency on the original preparation conversation."""
+import hashlib
+import json
 import time
 from pathlib import Path
 
@@ -7,6 +9,16 @@ from .model import AssetDiscovery, git, packet, read_json
 from .planning import work_options
 from .resources import validation_activity
 from .dependencies import states, holds, changes
+
+
+def _construction_brief(construction):
+    """Display only: hash every exact pin entry without changing construction or launch authority."""
+    return {key: {**state, "pins": [
+        {**{field: value for field, value in pin.items() if field != "entries"},
+         "entry_count": len(pin["entries"]),
+         "entries_sha256": hashlib.sha256(json.dumps(
+             pin["entries"], ensure_ascii=False, separators=(",", ":")).encode("utf-8")).hexdigest()}
+        for pin in state["pins"]]} for key, state in construction.items()}
 
 
 def coordinator_packet(root, plan, tasks, board, *, evidence=None, discovery=None):
@@ -37,6 +49,8 @@ def coordinator_packet(root, plan, tasks, board, *, evidence=None, discovery=Non
         rows.append({"task": task_id, "owner": claim["owner"], "epoch": claim["epoch"], "state": claim["state"],
                      "lease_expired": claim["expires"] <= time.time(),
                      "next": "poll then review-packet" if claim["state"] == "running" else "review-packet and inbox"})
+    options = work_options(plan, tasks, claims, accepted, config["first_wave_priority"],
+                           construction, checkpoints)
     return {"schema": 1, "head": git(root, "rev-parse", "HEAD"),
             "worktree_changes": git(root, "status", "--short"), "execution_enabled": plan["execution_enabled"],
             "requires_original_preparer": config["requires_original_preparer"], "reading": reading,
@@ -49,8 +63,7 @@ def coordinator_packet(root, plan, tasks, board, *, evidence=None, discovery=Non
             "verified_preparation": [k for k, v in accepted.items() if v["current"]
                                      and tasks[k]["kind"] == "preparation"],
             "ready": ready,
-            "work_options": work_options(plan, tasks, claims, accepted, config["first_wave_priority"],
-                                         construction, checkpoints),
+            "work_options": {**options, "construction": _construction_brief(options["construction"])},
             "dependency_repairs": changes(board),
             "held_work": [{"task": key, "epoch": claim["epoch"], "holds": holds(board, key, claim["epoch"])}
                           for key, claim in claims.items() if holds(board, key, claim["epoch"])],

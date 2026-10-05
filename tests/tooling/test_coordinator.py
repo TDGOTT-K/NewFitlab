@@ -1,15 +1,21 @@
+import copy
+import hashlib
 import json
 import contextlib
 import importlib.util
 import io
 import subprocess
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 from support import BoardCase, Board, REPO
-from workboard.coordinator import coordinator_packet
+from workboard.coordinator import _construction_brief, coordinator_packet
+from workboard.dependencies import resolve
+from workboard.dispatch import launch
 from workboard.integration import review_packet
-from workboard.model import write_json
+from workboard.model import read_json, write_json
+from workboard.planning import work_options
 from workboard.report import dispatch_plan
 
 
@@ -95,6 +101,108 @@ class CoordinatorTests(BoardCase):
             self.board.checkpoint_coordinator("new", 1, "not actually read")
         with self.assertRaises(ValueError):
             self.board.checkpoint_coordinator("new", 0, "x" * 4001)
+
+    def large_construction(self):
+        entries = ["100644 blob " + "a" * 40 + "\tMixedTail/.bundle/member-%04d.bin" % i
+                   for i in range(3677)]
+        pin = {"task": "T168", "kind": "candidate", "head": "b" * 40,
+               "candidate": "checkpoint-168", "paths": ["MixedTail/.bundle/"], "entries": entries}
+        return {key: {"pins": [pin], "ready": True, "provisional": True, "reasons": []}
+                for key in ("T2", "T3", "T4")}
+
+    def test_coordinator_bounds_large_pins_after_full_scheduling_without_mutation(self):
+        self.setup_coordinator()
+        self.tasks["T1"]["gate"] = "client_approval"
+        for key in ("T3", "T4"):
+            self.tasks[key] = {**self.tasks["T2"], "id": key, "write": [key + ".txt"]}
+        construction = self.large_construction()
+        construction["T3"].update(ready=False, reasons=[{"kind": "dependency_repair", "task": "T168"}])
+        before = copy.deepcopy(construction)
+        self.plan["suites"] = {"probe": {"inputs": ["source.txt"]}}
+        evidence = [{"id": "old", "suite": "probe", "current": False, "path": "evidence/old/result.json"}]
+        for i in range(25):
+            self.board.message("T1", "worker", "question", "x" * 700 + str(i))
+        self.board.checkpoint_coordinator("coordinator", 3, "continue from the saved cursor")
+        with patch("workboard.coordinator.states", return_value=construction), \
+                patch("workboard.coordinator.work_options", wraps=work_options) as planning, \
+                patch.object(self.board, "ready", wraps=self.board.ready) as ready:
+            result = coordinator_packet(self.root, self.plan, self.tasks, self.board, evidence=evidence)
+        self.assertIs(construction, ready.call_args.kwargs["construction"])
+        self.assertIs(construction, planning.call_args.args[5])
+        self.assertEqual(before, construction)
+        expected = work_options(self.plan, self.tasks, {}, {}, ["T1", "T2"], construction, [])
+        actual = result["work_options"]
+        self.assertEqual({k: v for k, v in expected.items() if k != "construction"},
+                         {k: v for k, v in actual.items() if k != "construction"})
+        self.assertEqual(["T2", "T4"], result["ready"])
+        self.assertEqual(result["ready"], result["after_start_authorization"])
+        self.assertEqual([{"id": "T1", "gate": "client_approval"}], result["gated"])
+        self.assertEqual({"current": False, "receipts": []}, result["evidence"]["probe"])
+        self.assertEqual(3, result["saved_context"]["cursor"])
+        self.assertEqual(20, len(result["messages"]["items"]))
+        self.assertTrue(result["messages"]["has_more"])
+        self.assertEqual(23, result["messages"]["next_cursor"])
+        self.assertTrue(result["messages"]["items"][0]["body_truncated"])
+        for key, state in actual["construction"].items():
+            for field in ("ready", "provisional", "reasons"):
+                self.assertEqual(before[key][field], state[field])
+            brief = state["pins"][0]
+            original = before[key]["pins"][0]
+            self.assertNotIn("entries", brief)
+            self.assertEqual(3677, brief["entry_count"])
+            self.assertEqual({k: v for k, v in original.items() if k != "entries"},
+                             {k: v for k, v in brief.items() if k not in ("entry_count", "entries_sha256")})
+        self.assertLess(len(json.dumps(result)), 20000)
+
+    def test_pin_digest_covers_mode_object_and_path_at_first_middle_last_positions(self):
+        construction = self.large_construction()
+        pin = construction["T2"]["pins"][0]
+        expected = hashlib.sha256(json.dumps(
+            pin["entries"], ensure_ascii=False, separators=(",", ":")).encode("utf-8")).hexdigest()
+        original = _construction_brief(construction)["T2"]["pins"][0]["entries_sha256"]
+        self.assertEqual(expected, original)
+        self.assertEqual(original, _construction_brief(copy.deepcopy(construction))["T2"]["pins"][0][
+            "entries_sha256"])
+        for position in (0, len(pin["entries"]) // 2, len(pin["entries"]) - 1):
+            metadata, name = pin["entries"][position].split("\t", 1)
+            mode, kind, object_id = metadata.split(" ")
+            variants = ["100755 " + kind + " " + object_id + "\t" + name,
+                        mode + " " + kind + " " + "c" * 40 + "\t" + name,
+                        metadata + "\t" + name + ".renamed"]
+            for entry in variants:
+                with self.subTest(position=position, entry=entry):
+                    changed = copy.deepcopy(construction)
+                    changed["T2"]["pins"][0]["entries"][position] = entry
+                    digest = _construction_brief(changed)["T2"]["pins"][0]["entries_sha256"]
+                    self.assertNotEqual(original, digest)
+        before = copy.deepcopy(construction)
+        _construction_brief(construction)
+        self.assertEqual(before, construction)
+
+    def test_coordinator_brief_never_replaces_pins_sealed_into_launch_request(self):
+        self.tasks["T2"].update(depends=["T1"], consumes={
+            "T1": {"paths": ["source.txt"], "allow_candidate": True}})
+        self.setup_coordinator()
+        self.git("add", "docs")
+        self.git("commit", "-qm", "coordinator fixture")
+        self.finish()
+        full = resolve(self.board, self.tasks["T2"], {})["pins"]
+        result = coordinator_packet(self.root, self.plan, self.tasks, self.board)
+        brief = result["work_options"]["construction"]["T2"]["pins"][0]
+        self.assertNotIn("entries", brief)
+        self.assertIsNone(brief["candidate"])
+        self.assertEqual(len(full[0]["entries"]), brief["entry_count"])
+        proxy = SimpleNamespace(Popen=lambda *a, **k: SimpleNamespace(pid=112233),
+                                STDOUT=subprocess.STDOUT,
+                                CREATE_NO_WINDOW=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        with patch("workboard.dispatch.subprocess", proxy):
+            request = launch(self.root, self.plan, self.tasks, self.board, "T2")
+        self.assertEqual(full, request["dependency_pins"])
+        self.assertEqual(full, json.loads(self.board.claims()["T2"]["details"])["dependency_pins"])
+        saved = read_json(Path(request["prompt"]).parent / "request.json")
+        self.assertEqual(full, saved["dependency_pins"])
+        self.assertNotIn("entry_count", saved["dependency_pins"][0])
+        self.assertIn("entries", saved["dependency_pins"][0])
 
     def test_enabled_response_reuses_ready_but_next_response_sees_new_claim(self):
         self.setup_coordinator()

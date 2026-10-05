@@ -3301,13 +3301,26 @@
       "T114",
       "T168",
       "T155",
-      "T147"
+      "T147",
+      "T103",
+      "T167",
+      "T158",
+      "T130",
+      "T156",
+      "T138",
+      "T161",
+      "T144",
+      "T143",
+      "T115",
+      "T120",
+      "T137"
     ],
     "consumes": {
       "T169": {
         "paths": [
           "src/NEngine.Host/Static/Ordinary/EveOrdinaryStaticService.cs",
-          "docs/specs/native-ordinary-weapon-tail-host.md"
+          "docs/specs/native-ordinary-weapon-tail-host.md",
+          "tests/NEngine.Integration.Tests/Host/Static/Ordinary/WeaponTails/WeaponTailHostLayout.cs"
         ],
         "allow_candidate": true
       },
@@ -3316,7 +3329,11 @@
           "src/NEngine.Host/Static/Ordinary/Output/",
           "src/NEngine.Host/Static/Output/EveNativeStaticOutput.cs",
           "src/NEngine.Host/Static/Explanation/Output/EveNativeStaticExplanationOutput.cs",
-          "docs/specs/native-ordinary-static-output.md"
+          "docs/specs/native-ordinary-static-output.md",
+          "tests/NEngine.Integration.Tests/Host/Static/Ordinary/Output/OutputModelAssertions.cs",
+          "tests/NEngine.Integration.Tests/Host/Static/Ordinary/Output/OutputPipeline.cs",
+          "tests/NEngine.Integration.Tests/Host/Static/Ordinary/Output/OutputSchema.cs",
+          "tests/NEngine.Integration.Tests/Host/Static/Ordinary/Output/OutputNumericTests.cs"
         ],
         "allow_candidate": true
       },
@@ -3371,7 +3388,8 @@
           "tests/NEngine.Integration.Tests/NativeFitting/MixedTailReference/Capture/MixedTailCases.cs",
           "tests/NEngine.Integration.Tests/NativeFitting/MixedTailReference/Consumer/MixedTailBundle.cs",
           "tests/NEngine.Integration.Tests/NativeFitting/MixedTailReference/Approved/.bundle/",
-          "docs/specs/native-mixed-weapon-tail-reference.md"
+          "docs/specs/native-mixed-weapon-tail-reference.md",
+          "tests/NEngine.Integration.Tests/NativeFitting/MixedTailReference/Capture/MixedTailRuntime.cs"
         ],
         "allow_candidate": false
       },
@@ -3386,6 +3404,82 @@
       "T147": {
         "paths": [
           "tests/NEngine.Integration.Tests/NativeFitting/HullReference/HullJson.cs"
+        ],
+        "allow_candidate": false
+      },
+      "T103": {
+        "paths": [
+          "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json",
+          "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.request.json"
+        ],
+        "allow_candidate": false
+      },
+      "T167": {
+        "paths": [
+          "tests/NEngine.Integration.Tests/NativeFitting/WeaponTailQualification/WeaponTailFixture.cs",
+          "tests/NEngine.Integration.Tests/NativeFitting/WeaponTailQualification/WeaponTailAssertions.cs"
+        ],
+        "allow_candidate": false
+      },
+      "T158": {
+        "paths": [
+          "tests/NEngine.Integration.Tests/NativeFitting/FinalWeaponQualification/FinalWeaponAssertions.cs",
+          "tests/NEngine.Integration.Tests/NativeFitting/FinalWeaponQualification/FinalWeaponFixture.cs"
+        ],
+        "allow_candidate": false
+      },
+      "T130": {
+        "paths": [
+          "tests/NEngine.Integration.Tests/NativeFitting/Application/ApplicationFixture.cs"
+        ],
+        "allow_candidate": false
+      },
+      "T156": {
+        "paths": [
+          "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceValidation/WeaponSourceFixture.cs"
+        ],
+        "allow_candidate": false
+      },
+      "T138": {
+        "paths": [
+          "tests/NEngine.Integration.Tests/NativeFitting/OrdinaryQualification/QualificationFixture.cs"
+        ],
+        "allow_candidate": false
+      },
+      "T161": {
+        "paths": [
+          "tests/NEngine.Integration.Tests/NativeFitting/MissileFlightQualification/MissileFlightFixture.cs"
+        ],
+        "allow_candidate": false
+      },
+      "T144": {
+        "paths": [
+          "tests/NEngine.Integration.Tests/Host/Static/Ordinary/Numeric/NumericFixture.cs"
+        ],
+        "allow_candidate": false
+      },
+      "T143": {
+        "paths": [
+          "tests/NEngine.Integration.Tests/NativeFitting/ChargeValidation/ChargeStructureFixture.cs",
+          "tests/NEngine.Integration.Tests/NativeFitting/ChargeValidation/ChargeControls.cs"
+        ],
+        "allow_candidate": false
+      },
+      "T115": {
+        "paths": [
+          "tests/NEngine.Integration.Tests/NativeFitting/Effects/Declarative/EffectFixture.cs"
+        ],
+        "allow_candidate": false
+      },
+      "T120": {
+        "paths": [
+          "tests/NEngine.Integration.Tests/NativeFitting/Graph/Explanation/ExplanationAssertions.cs"
+        ],
+        "allow_candidate": false
+      },
+      "T137": {
+        "paths": [
+          "tests/NEngine.Integration.Tests/NativeFitting/QualificationReference/CalibrationCapture.cs"
         ],
         "allow_candidate": false
       }
@@ -3715,7 +3809,7 @@
   "tooling": {
     "inputs": ["scripts/", "tests/tooling/", "tools/check_source.py", "tools/reference_source_policy.py", "tools/run_tooling.py", ".gitignore"],
     "command": ["python", "tools/run_tooling.py", "{out}"],
-    "timeout_seconds": 300,
+    "timeout_seconds": 450,
     "min_python_tests": 35
   },
   "oracle": {

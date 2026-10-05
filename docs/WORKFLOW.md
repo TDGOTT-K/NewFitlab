@@ -89,6 +89,8 @@ coordinator --reason "核验结论"关闭修复。旧hold不自动解除；核�
 recover后launch --resume。新request重新绑定pin并记录previous_base/resumed_from，旧request不改。
 新基线为main与工人HEAD的共同祖先；基线后的改动仍须属于工人写域。旧产品合同/套件变化
 仍要求主控明确处理，不能借恢复扩大权限。consumes/work_kind工程元数据可迁移，写域不扩。
+新增辅助来源owner只准按resume-helper-source-pins在停止原树的新代次纯增补；核原传递
+闭包及accepted/base/worker/common-base/main全部Git对象相同，旧request/失败不回写。
 来源指纹纯增补允许原树恢复：完整保旧inputs与asset selector对象，suite集合、command、
 预算与断言字段逐值/类型不变；删除/替换旧来源、改变既有排除范围均拒绝。新request记录
 本代resume_source_extensions，旧request/exit与捕获身份不改。这不是旧验证current或产品接受。
@@ -124,6 +126,8 @@ WindowsJob按该环境PATH解析实际可执行文件，回执保存实际路径
 ## 清醒接手与度量
 
 日常读board coordinator/inbox/review-packet，coordinator-save保存短断点，不反复全板status。
+coordinator显示完整pin元数据及全部entries的计数/SHA，不倾倒重复bundle；实际调度/claim/
+launch request仍核并封存完整entries。显示摘要不代替来源或接受，见coordinator-pin-display。
 交接来源单次读取见handoff-source-read-snapshot：名称共享不缓存准入，catalog仅本次共用来源
 digest；下一响应和独立指纹仍实际读字节，所有完整来源/产物/链接/同mtime门槛保持。
 大产物集的Git对象核验使用固定argv及完整literal筛选，见integration-large-paths；不裁集成文件。

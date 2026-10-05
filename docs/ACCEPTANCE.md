@@ -37,7 +37,7 @@ build/dotnet；生产代码用build/dotnet及实际领域差分；工具变更�
 语义投影及其余来源核查。合同不成立应明确修订，不要求执行者无限修夹具。
 
 
-当前固定套件在 tasks.json：build 180 秒，dotnet 900 秒，tooling 300 秒，oracle 60 秒，handoff 60 秒。
+当前固定套件在 tasks.json：build 180 秒，dotnet 900 秒，tooling 450 秒，oracle 60 秒，handoff 60 秒。
 T105 额外必需 patched-oracle 60 秒，只检查预先生成并封存的完整隔离资产；无关基础卡不依赖它。
 global dotnet 直接绑定 patched 清单、实际工具/helper 及完整源/输出资产；
 尚未生成时仅记 MISSING，不要求无消费者的基础 checkout 提前生成或接受 patched。
@@ -78,3 +78,7 @@ cherry-pick 则提供实际集成提交映射，逐文件核对原产物 blob、
 主控必要时按当前规范在稳定候选原树执行，真实记录900而非冒充原600已通过。
 并行单测duration之和不当墙钟；旧400/480/600成功只证明当时输入，不能替代新main。
 完整来源/差分/隔离构建断言不删，逐位、零跳过/警告与产品每tick指标不变。
+
+当前tooling450秒依据原317项runner286.722秒、新显示3项实测2.628秒、来源绑定14项
+实测45.923秒及完整334项inventory审定；测量与旧300失败见tooling-expanded-budget。
+原request/spec/300失败回执不改写，完整当前450回执才证明通过，不以分组代替完整验收。
