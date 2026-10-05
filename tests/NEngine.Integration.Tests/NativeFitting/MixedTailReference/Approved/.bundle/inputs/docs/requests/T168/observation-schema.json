@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "cases": 6,
+  "encoding": "admission and fixture-plan use lossless gzip; all other original bytes retained",
+  "analysis": "Complete 80 serialized public fields, original binary64 hex16/null/order",
+  "compile": ["Source", "GraphHash", "FitHash", "Analysis", "ExportGraph", "EvaluateBase"],
+  "failure": ["Code", "Message", "Details", "Issues"],
+  "projection_failure": "Independent of CompileFailure; null for all six fixed cases",
+  "sources": "All 31 original/derived files, Data/Plan/definitions/instances/skills/bindings and full Store/ZIP/index",
+  "inventory": "OriginalWeaponSources and SelectedSourceInventory are inventories, never actual read traces",
+  "runtime": "Seven DLL/PDB pairs before/after; actual load paths, PE-PDB association and document checksums"
+}

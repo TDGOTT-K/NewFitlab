@@ -1,0 +1,15 @@
+{
+  "approval": {
+    "format": 1,
+    "author": "coordinator",
+    "decision": "Board 1223: coordinator independently reviewed the complete round2 capture, source and runtime closure, exact inputs, observations and provenance; approves only this full historical bundle for mechanical publication.",
+    "manifest_sha256": "f66b3e8d1ad5844e4688b5540a33fc72d93e499d7e01bce031e0f96a23a29786",
+    "target": "tests/NEngine.Integration.Tests/NativeFitting/MixedTailReference/Approved/.bundle"
+  },
+  "approval_file": {
+    "path": ".tools/T168/approval-round2.json",
+    "bytes": 465,
+    "sha256": "f0c94ee39e84366cde929c342f5964bbd4dfcd4488390642c2f2935f6c0a5cb7"
+  },
+  "candidate": ".tools/T168/candidates/round2"
+}

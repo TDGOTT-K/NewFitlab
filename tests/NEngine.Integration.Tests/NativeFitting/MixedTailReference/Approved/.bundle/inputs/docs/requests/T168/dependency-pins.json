@@ -1,0 +1,178 @@
+{
+  "base": "e9591eb61be4f31050cc212edada459eddcf520d",
+  "pins": [
+    {
+      "task": "T113",
+      "kind": "accepted_artifacts",
+      "head": "d6916b23cc03c8f788b9f28f993916923d672769",
+      "candidate": null,
+      "paths": [
+        "src/NEngine.Admission/EveStaticData/",
+        "tests/NEngine.Integration.Tests/EveStaticData/StaticDataFixture.cs",
+        "tests/fixtures/eve-static-data/",
+        "docs/specs/eve-static-data.md"
+      ],
+      "entries": [
+        "100644 blob 1c7910fe95a0a81349fbc28080a709ee689c9449\ttests/fixtures/eve-static-data/files/tests/fixtures/eve-static-3503375/dynamicItemAttributes.jsonl",
+        "100644 blob 1cf22a80bcab876891660e5d29155be0e2c062ac\tsrc/NEngine.Admission/EveStaticData/EveStaticDataModels.cs",
+        "100644 blob 27b6757b2cd44a01714a66ff36778613535131c9\ttests/fixtures/eve-static-data/files/tests/fixtures/static-skills-3503375-v1/dogmaAttributes.jsonl",
+        "100644 blob 2ffc6d4fcd601c11f2141f94fc13d0840c9fa224\ttests/fixtures/eve-static-data/files/tests/fixtures/eve-static-3503375/fighterAbilities.jsonl",
+        "100644 blob 35925f8118618c53e84c884944ce7afe9e3804f3\ttests/fixtures/eve-static-data/files/tests/fixtures/carrier-static-3503375/provenance.json",
+        "100644 blob 367437731959510d11d885d46b83db2c1ffea6aa\ttests/fixtures/eve-static-data/files/tests/fixtures/static-skills-3503375-v1/provenance.json",
+        "100644 blob 3772e469ae34b04e293bffa93fed1d31194d4bb2\ttests/fixtures/eve-static-data/files/tests/fixtures/carrier-static-3503375/typeDogma.jsonl",
+        "100644 blob 3e191d3591e4231d5432b4c096c898c1a46d291b\ttests/fixtures/eve-static-data/files/tests/fixtures/carrier-static-3503375/types.jsonl",
+        "100644 blob 40ff8a8421caad3cfde15e288ba070b68210b51d\tsrc/NEngine.Admission/EveStaticData/EveStaticDataAdmission.cs",
+        "100644 blob 43198a62917786be1f9cd64b33400c382249c2ce\ttests/fixtures/eve-static-data/files/tests/fixtures/static-skills-3503375-v1/types.jsonl",
+        "100644 blob 4420da15856779674f6a98d8c577465fcec94727\ttests/fixtures/eve-static-data/minimal-control.json",
+        "100644 blob 48e02d73c9994bdb8bc9e7827b347637c616db67\ttests/fixtures/eve-static-data/files/tests/fixtures/static-skills-3503375-v1/typeDogma.jsonl",
+        "100644 blob 4c1240b5cb7520f496bbaaaf38910e3776960afc\ttests/fixtures/eve-static-data/files/tests/fixtures/carrier-static-3503375/dogmaEffects.jsonl",
+        "100644 blob 4cd5ccc247be831a582ad8bff34f395ce3c88a97\ttests/fixtures/eve-static-data/files/tests/fixtures/static-skills-3503375-v1/groups.jsonl",
+        "100644 blob 4dec26d49950eaf04bc7ab20e3b5afe74cc8e679\ttests/fixtures/eve-static-data/files/tests/fixtures/online-limit-3503375/attributes.jsonl",
+        "100644 blob 50acf519d2477149857aab09c6f87968bb34a248\ttests/fixtures/eve-static-data/files/tests/fixtures/static-skills-3503375-v1/dogmaEffects.jsonl",
+        "100644 blob 5ec3b8b625eab484264041d384bf901b54388cb9\tsrc/NEngine.Admission/EveStaticData/EveCoreMetadata.cs",
+        "100644 blob 6b1eca01f42b36a10a0a3457afb81b90d336143c\ttests/fixtures/eve-static-data/files/tests/fixtures/static-skills-3503375-v1/categories.jsonl",
+        "100644 blob 6ee7f26f975bdf27be4c04a6d9e64549b067fef8\ttests/fixtures/eve-static-data/files/tests/fixtures/eve-static-3503375/typeBonus.jsonl",
+        "100644 blob 76ba75c22c358e7aaae85fa1fe108fc476e2a917\ttests/fixtures/eve-static-data/files/tests/fixtures/carrier-static-3503375/groups.jsonl",
+        "100644 blob 820fedeb44d55e270f94e5c397de9ecef681e0d6\ttests/fixtures/eve-static-data/files/tests/fixtures/eve-static-3503375/dogmaEffects.jsonl",
+        "100644 blob 83ee5baccc9ada986d3a32421a1b5e4d6e9552fa\ttests/fixtures/eve-static-data/files/tests/fixtures/eve-static-3503375/metaGroups.jsonl",
+        "100644 blob 862e643da44ff492e66feaa37b6b6518b2b9754d\ttests/fixtures/eve-static-data/files/tests/fixtures/eve-static-3503375/provenance.json",
+        "100644 blob 8a1992f62e0e497b3bbe13bbad04f2a878e16292\ttests/fixtures/eve-static-data/files/tests/fixtures/eve-static-3503375/groups.jsonl",
+        "100644 blob 9378daf3fea640c3d87115511c0db56fd1b3eb96\ttests/fixtures/eve-static-data/files/tests/fixtures/dogma-bounds-3503375/attributes.jsonl",
+        "100644 blob 965b4e553e5d5e0ac9a121847d5a36eb6ece8517\tsrc/NEngine.Admission/EveStaticData/EveDataJson.cs",
+        "100644 blob 976f9b295accb61e26da00a5d64ec2a6f1e509cd\ttests/fixtures/eve-static-data/files/tests/fixtures/online-limit-3503375/provenance.json",
+        "100644 blob 9975980bbe2de28c7458161f138c1374ce550d2d\ttests/fixtures/eve-static-data/files/tests/fixtures/static-skills-3503375-v1/dogmaUnits.jsonl",
+        "100644 blob 9d1902c7b255e20039e75e45a534e31c05d3eb6c\ttests/fixtures/eve-static-data/files/tests/fixtures/dogma-bounds-3503375/provenance.json",
+        "100644 blob aaa732c4681a141ddc14fdfbf70b8155ce72e4b0\tdocs/specs/eve-static-data.md",
+        "100644 blob b1c3407927cbf08344f4b04cc884a5e9bbcec05d\ttests/fixtures/eve-static-data/files/tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+        "100644 blob b280c1735f7700071b7df96508a3c847fcbed60c\ttests/fixtures/eve-static-data/files/tests/fixtures/eve-static-3503375/categories.jsonl",
+        "100644 blob be8e4dc1457e27e827f3ba7a99de0a1f61496b76\ttests/fixtures/eve-static-data/files/tests/fixtures/eve-static-3503375/fighterAbilitiesByType.jsonl",
+        "100644 blob c494feabc0ca90446c757457f27d1cc9840eb276\tsrc/NEngine.Admission/EveStaticData/EveDataManifest.cs",
+        "100644 blob ceaa50ca4509383b3a55ea4c98dfaf81460987cd\ttests/NEngine.Integration.Tests/EveStaticData/StaticDataFixture.cs",
+        "100644 blob da33934f77721604dc14dd9fc16b5c9dbb930324\ttests/fixtures/eve-static-data/files/tests/fixtures/eve-static-3503375/dogmaAttributes.jsonl",
+        "100644 blob db01d23effd2b708e407447c254d63bf92056e49\ttests/fixtures/eve-static-data/files/tests/fixtures/eve-static-3503375/dogmaUnits.jsonl",
+        "100644 blob db2e0b41b8cf7449da296cd60f464fe54bcb9731\ttests/fixtures/eve-static-data/files/tests/fixtures/carrier-static-3503375/dogmaAttributes.jsonl",
+        "100644 blob dbb1bda7874720efb107898e77091af52a576463\ttests/fixtures/eve-static-data/manifest.json",
+        "100644 blob f38018ba8d44a309f2859ce78bb0da579278cebb\ttests/fixtures/eve-static-data/files/tests/fixtures/eve-static-3503375/types.jsonl"
+      ]
+    },
+    {
+      "task": "T114",
+      "kind": "accepted_artifacts",
+      "head": "d6916b23cc03c8f788b9f28f993916923d672769",
+      "candidate": null,
+      "paths": [
+        "src/NEngine.Admission/NativeFitting/Input/",
+        "src/NEngine.Admission/NativeFitting/Instances/",
+        "tests/NEngine.Integration.Tests/NativeFitting/Input/InstanceFixture.cs"
+      ],
+      "entries": [
+        "100644 blob 21d40aaec149630058571df060b7bd360a24ee5c\tsrc/NEngine.Admission/NativeFitting/Instances/EveFitInstanceBuilder.cs",
+        "100644 blob 4641ad417d523ef28244c8e6fa3fbfe81a930a44\tsrc/NEngine.Admission/NativeFitting/Input/EveFitInput.cs",
+        "100644 blob 5c9ae06c47f42a6ee84bbca18a232fe67270a128\tsrc/NEngine.Admission/NativeFitting/Input/EveFitJson.cs",
+        "100644 blob 896cbbb17c9d2356ddcb04f0f910f701a42565a5\tsrc/NEngine.Admission/NativeFitting/Input/EveFitInstanceAdmission.cs",
+        "100644 blob 927e058c76a102dacce3d08fc08d30b46cda1fa1\tsrc/NEngine.Admission/NativeFitting/Instances/EveFitInstancePlan.cs",
+        "100644 blob a3c21a3117e97d24536892a6b66343b207df68ab\ttests/NEngine.Integration.Tests/NativeFitting/Input/InstanceFixture.cs"
+      ]
+    },
+    {
+      "task": "T115",
+      "kind": "accepted_artifacts",
+      "head": "d6916b23cc03c8f788b9f28f993916923d672769",
+      "candidate": null,
+      "paths": [
+        "tests/NEngine.Integration.Tests/NativeFitting/Effects/Declarative/EffectFixture.cs"
+      ],
+      "entries": [
+        "100644 blob 34cb34d4e1785beafecb147c562370586abb43e7\ttests/NEngine.Integration.Tests/NativeFitting/Effects/Declarative/EffectFixture.cs"
+      ]
+    },
+    {
+      "task": "T137",
+      "kind": "accepted_artifacts",
+      "head": "169ee0d90f2021a8b9f6ab0f9674ce7c056bcb10",
+      "candidate": null,
+      "paths": [
+        "tests/NEngine.Integration.Tests/NativeFitting/QualificationReference/CalibrationCapture.cs",
+        "tests/NEngine.Integration.Tests/NativeFitting/QualificationReference/CalibrationCases.cs"
+      ],
+      "entries": [
+        "100644 blob 46f454f2a2dad836a61aab4363dec8ba443c4d83\ttests/NEngine.Integration.Tests/NativeFitting/QualificationReference/CalibrationCapture.cs",
+        "100644 blob a42702db6b08bc2ab4440419f7d14bf3914bf726\ttests/NEngine.Integration.Tests/NativeFitting/QualificationReference/CalibrationCases.cs"
+      ]
+    },
+    {
+      "task": "T142",
+      "kind": "accepted_artifacts",
+      "head": "badece6b9fcfd74129c9e66086a065e341ab9e27",
+      "candidate": null,
+      "paths": [
+        "tests/NEngine.Integration.Tests/NativeFitting/ChargeReference/ChargeCapture.cs",
+        "tests/NEngine.Integration.Tests/NativeFitting/ChargeReference/ChargeCases.cs",
+        "tests/NEngine.Integration.Tests/NativeFitting/ChargeReference/ChargeProjection.cs"
+      ],
+      "entries": [
+        "100644 blob 25e8fe26eadc1b44ec5c9895ace978435f3e9271\ttests/NEngine.Integration.Tests/NativeFitting/ChargeReference/ChargeCapture.cs",
+        "100644 blob 2ebb006d2963f044577ff8fa296c217058d960fa\ttests/NEngine.Integration.Tests/NativeFitting/ChargeReference/ChargeCases.cs",
+        "100644 blob cff1635d6a597b4ed0b5751667f808476383dae2\ttests/NEngine.Integration.Tests/NativeFitting/ChargeReference/ChargeProjection.cs"
+      ]
+    },
+    {
+      "task": "T147",
+      "kind": "accepted_artifacts",
+      "head": "9f23b19b1e93d8506cba34289472d39302f6b6d9",
+      "candidate": null,
+      "paths": [
+        "tests/NEngine.Integration.Tests/NativeFitting/HullReference/HullJson.cs",
+        "tests/NEngine.Integration.Tests/NativeFitting/HullReference/HullCapture.cs",
+        "tests/NEngine.Integration.Tests/NativeFitting/HullReference/HullCases.cs",
+        "tests/NEngine.Integration.Tests/NativeFitting/HullReference/HullSources.cs"
+      ],
+      "entries": [
+        "100644 blob 00d1ba2f51834bcf1a1c79f698f3b77342996266\ttests/NEngine.Integration.Tests/NativeFitting/HullReference/HullCapture.cs",
+        "100644 blob 12df1f42d08907b6adbdc754220b284ed74f7d8a\ttests/NEngine.Integration.Tests/NativeFitting/HullReference/HullJson.cs",
+        "100644 blob 80df80408840af435faec8a9cf963dcae2869cac\ttests/NEngine.Integration.Tests/NativeFitting/HullReference/HullSources.cs",
+        "100644 blob a766f8b3161362c3ebc27b4f6037310204f9f2db\ttests/NEngine.Integration.Tests/NativeFitting/HullReference/HullCases.cs"
+      ]
+    },
+    {
+      "task": "T155",
+      "kind": "accepted_artifacts",
+      "head": "4bc09e527436b10e8b507eaf86cdc3e617be6790",
+      "candidate": null,
+      "paths": [
+        "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/WeaponCases.cs",
+        "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/WeaponFixture.cs",
+        "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/WeaponSources.cs",
+        "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/WeaponSourceAssertions.cs",
+        "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/WeaponStore.cs",
+        "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/WeaponCapture.cs",
+        "docs/specs/native-weapon-source-reference.md"
+      ],
+      "entries": [
+        "100644 blob 2dcc8d8ed2d9a413ee886c91c0d1dafcdfb295b4\ttests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/WeaponFixture.cs",
+        "100644 blob 500a1f46175736d50f8aa54deed7e8f30371cb48\ttests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/WeaponCapture.cs",
+        "100644 blob bac4d76c195379934d807d6347161698e0365edf\ttests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/WeaponCases.cs",
+        "100644 blob c355d74a4874c1d9614134474911678269fd3210\ttests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/WeaponStore.cs",
+        "100644 blob d51b8d6729f693f8fd5b3b324ca2227318ec6483\tdocs/specs/native-weapon-source-reference.md",
+        "100644 blob e15cc4dc08375e6735d91c2c1091f3ba83770d78\ttests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/WeaponSourceAssertions.cs",
+        "100644 blob e2a9a2d48de11730f7d2021f94f5aad88293b1cf\ttests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/WeaponSources.cs"
+      ]
+    },
+    {
+      "task": "T160",
+      "kind": "accepted_artifacts",
+      "head": "b646004d3cef5167520d241a9f0e8aee00901627",
+      "candidate": null,
+      "paths": [
+        "docs/requests/T160/Capture.csproj",
+        "docs/requests/T160/packages.lock.json"
+      ],
+      "entries": [
+        "100644 blob 0282a270e325df6d430d8ac461e51c072eb63f25\tdocs/requests/T160/packages.lock.json",
+        "100644 blob b90a97a718b7d327914ab043c0080208b1dcc54a\tdocs/requests/T160/Capture.csproj"
+      ]
+    }
+  ],
+  "complete_lock_graph_matches": true,
+  "complete_18_links_match": true
+}

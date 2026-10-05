@@ -1,0 +1,26 @@
+{
+  "build": 3503375,
+  "sourceArchiveSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+  "purpose": "Bound dependency definitions for legacy exact-record subsets; original files remain immutable",
+  "ids": [
+    263,
+    482,
+    797,
+    1527,
+    1528,
+    1529,
+    2033,
+    2266,
+    2623,
+    2624,
+    2768,
+    2769,
+    2770,
+    2771,
+    5732,
+    5968,
+    5985,
+    6205
+  ],
+  "sha256": "74b5c63aa1e2293d99c12b4c3d1e9553cbfff9aab85d7f07876dd9443e51f607"
+}

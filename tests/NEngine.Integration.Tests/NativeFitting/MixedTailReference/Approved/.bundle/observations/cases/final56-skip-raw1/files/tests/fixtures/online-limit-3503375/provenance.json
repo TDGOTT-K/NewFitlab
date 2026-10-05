@@ -1,0 +1,22 @@
+{
+  "source": {
+    "schemaVersion": 1,
+    "dataset": "eve-online-sde",
+    "buildNumber": 3503375,
+    "releaseDate": "2026-09-10T11:09:04Z",
+    "format": "jsonl-zip",
+    "sourceUrl": "https://developers.eveonline.com/static-data/tranquility/eve-online-static-data-3503375-jsonl.zip",
+    "releaseMetadataUrl": "https://developers.eveonline.com/static-data/tranquility/latest.jsonl",
+    "bytes": 99102935,
+    "sha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+    "sha256Provenance": "locally computed from the complete download; not a publisher signature",
+    "zipEntries": 102,
+    "expandedBytes": 579121977
+  },
+  "table": "dogmaAttributes",
+  "ids": [
+    978
+  ],
+  "sha256": "b12ab306ce2bbcc785ee2f8d72254edbd6b211831ea3686929e499e400628de7",
+  "scope": "Exact source definition newly evaluated by all online modules; archived fixture remains unchanged"
+}
