@@ -140,9 +140,9 @@ public sealed class EmptyDroneReachabilityTests
     {
         const System.Reflection.BindingFlags constructors = System.Reflection.BindingFlags.Instance
             | System.Reflection.BindingFlags.NonPublic;
-        Assert.Equal(new[] { 5, 6, 7, 8, 9 }, typeof(EveOrdinaryQualificationPlan).GetConstructors(constructors)
+        Assert.Equal(new[] { 5, 6, 7, 8, 9, 10 }, typeof(EveOrdinaryQualificationPlan).GetConstructors(constructors)
             .Select(c => c.GetParameters().Length).Order());
-        Assert.Equal(new[] { 6, 7, 8, 9 }, typeof(EveOrdinaryQualificationResult).GetConstructors(constructors)
+        Assert.Equal(new[] { 6, 7, 8, 9, 10 }, typeof(EveOrdinaryQualificationResult).GetConstructors(constructors)
             .Select(c => c.GetParameters().Length).Order());
         Assert.Equal(6, typeof(EveOrdinaryQualificationFailure).GetMethod("Deconstruct")!.GetParameters().Length);
         Assert.Equal(4, (int)EveOrdinaryQualificationScope
