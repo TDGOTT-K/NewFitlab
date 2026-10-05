@@ -9,11 +9,12 @@ import shutil
 import subprocess
 import compiler_runtime as runtime
 import compiler_tools as tools
+import compiler_tasks as tasks
 
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-OUTPUT = HERE / "investigation/round14-preparation"
+OUTPUT = HERE / "investigation/round14-task-preparation2"
 
 
 def read(path):
@@ -45,8 +46,7 @@ def main():
     log_path = HERE / "generated/round13/build.log"
     log = log_path.read_text(encoding="utf-8")
     observed = {Path(p).resolve() for line in log.splitlines()
-                if "TaskRun (Microsoft.CodeAnalysis.BuildTasks.Csc)" in line
-                for p in re.findall(r"[A-Za-z]:[^\r\n]*?\.dll", line)}
+                if "TaskRun" in line for p in re.findall(tasks.ROOTED_DLL, line)}
     framework = next(p.parent for p in observed if p.name == "System.Diagnostics.TraceSource.dll")
     assert framework.parent == dotnet_root / "shared/Microsoft.NETCore.App"
     paths, framework_closure = runtime.framework_members(framework, read)
@@ -56,6 +56,21 @@ def main():
         members, closure = runtime.declared(entry, read)
         paths.update(members)
         closures.append(closure)
+    properties = {}
+    for name, value in re.findall(r"^([A-Za-z_][A-Za-z_0-9]*) = ([^\r\n]*)$", log, re.M):
+        properties.setdefault(name, value)
+    defaults = [row for name in ("Microsoft.Common.tasks", "Microsoft.Common.overridetasks")
+                for row in tasks.declarations((host / name).read_text(encoding="utf-8-sig"))]
+    task_rows = []
+    for index in range(6):
+        text = (HERE / ("generated/round11/preprocess-" + str(index) + ".xml")).read_text(encoding="utf-8-sig")
+        task_rows.extend(tasks.resolve(tasks.declarations(text) + defaults, properties, host))
+    entries = {Path(row["actual_path"]) for row in task_rows if "actual_path" in row}
+    names = {row["declaration"]["AssemblyName"] for row in task_rows
+             if "actual_path" in row and "AssemblyName" in row["declaration"]}
+    task_paths, task_closures = tasks.members(entries, host, paths, read)
+    paths.update(task_paths)
+    closures.extend(task_closures)
     # hostfxr here is a static candidate, never an assertion of this run's native selection.
     fxr = dotnet_root / "host/fxr/10.0.12/hostfxr.dll"
     paths.update((dotnet_root / "dotnet.exe", host / "MSBuild.exe", host / "Roslyn/bincore/csc.exe", fxr))
@@ -63,6 +78,9 @@ def main():
     retained = set(map(str, paths))
     runtime.require_retained(closures, retained)
     tools.task_runtime_loads(log, retained)
+    all_tasks = tasks.observed(log, retained, names)
+    assert len(observed) == 19 and len(all_tasks["actual_task_runtime_loads"]) == 18
+    assert all(not p.startswith("D: ") for p in retained)
     negatives = {}
     for name in ("System.Diagnostics.TraceSource.dll", "coreclr.dll",
                  "zh-Hans/Microsoft.Build.Utilities.Core.resources.dll"):
@@ -77,6 +95,15 @@ def main():
     library["native"]["T174-missing-native.dll"] = {}
     negatives["missing-declared-native"] = rejected(lambda: runtime.framework_members(framework,
         lambda path: mutation if path == manifest else read(path)))
+    for name in ("Microsoft.SourceLink.Common.dll", "zh-Hans/Microsoft.SourceLink.Common.resources.dll"):
+        path = host / "Sdks/Microsoft.SourceLink.Common/tools/net" / name
+        negatives["observed-" + name] = rejected(lambda: tasks.observed(log, retained - {str(path)}, names))
+    unknown = str(host / "T174-unretained.dll")
+    negatives["unknown-task-load"] = rejected(lambda: tasks.observed(
+        log + "\nTaskRun Location: " + unknown, retained, names))
+    negatives["unknown-task-loader"] = rejected(lambda: tasks.observed(log
+        + '\nUsing "T174Unknown" task from assembly "' + unknown + '".', retained, names))
+    assert re.findall(tasks.ROOTED_DLL, "MVID: value, AssemblyLoadContext: MSBuild plugin " + unknown) == [unknown]
     synthetic = (f"Chose FX version [{framework}]\nResolved fxr [{fxr}]...\n"
                  + f"CoreCLR path = '{framework / 'coreclr.dll'}', CoreCLR dir = '{framework}'")
     runtime.selection(synthetic, dotnet_root)
@@ -92,7 +119,8 @@ def main():
     wrong[0] = wrong[0].replace("/out:", "/out:wrong-", 1)
     negatives["changed-native-output"] = rejected(lambda: tools.native_calls(
         HERE / "generated/round13", projects, wrong))
-    for name in ("compiler_runtime.py", "compiler_tools.py", "build_identity.py", "runtime_closure_check.py"):
+    for name in ("compiler_runtime.py", "compiler_tools.py", "compiler_tasks.py",
+                 "build_identity.py", "runtime_closure_check.py"):
         text = (HERE / name).read_text(encoding="utf-8")
         ast.parse(text)
         assert len(text.splitlines()) <= 400 and max(map(len, text.splitlines())) <= 120
@@ -108,20 +136,25 @@ def main():
     assert coreclr["HasMetadata"] is False and coreclr["AssemblyVersion"] is None
     save(OUTPUT / "installed-versions.json", versions)
     save(OUTPUT / "declared-closures.json", closures)
+    save(OUTPUT / "historical-task-declarations.json", task_rows)
+    save(OUTPUT / "all-task-loads.json", all_tasks)
     evidence = {"analysis_only": True, "dotnet_executed": False, "build_executed": False,
         "bytes_retained": False, "acceptance_evidence": False, "fresh_native_selection_proved": False,
         "historical_observed_framework": str(framework), "historical_build_log": digest(log_path),
         "framework_configs": {str(p): read(p) for p in (host / "MSBuild.runtimeconfig.json",
                                                       host / "Roslyn/bincore/csc.runtimeconfig.json")},
         "complete_declared_assets": [{"deps": c["deps"], "assets": len(c["assets"]),
-                                     "manifest_identity": digest(c["deps"])} for c in closures],
+            "manifest_identity": digest(c["deps"]) if c["deps"] else None} for c in closures],
         "physical_files": len(paths), "original_bytes": sum(p.stat().st_size for p in paths),
-        "observed_csc_loads_covered": sorted(map(str, observed)), "complete_native_argument_maps": len(calls),
+        "all_observed_task_paths_covered": sorted(map(str, observed)), "complete_native_argument_maps": len(calls),
+        "historical_task_entries": len(entries), "fresh_task_declarations_proved": False,
+        "rooted_parser_rejects_mvid_suffix": True,
         "synthetic_native_trace_parser_checks": True, "negative_checks": negatives,
         "versions_argv": argv, "versions_exit_code": result.returncode,
         "native_coreclr_metadata": coreclr,
         "artifacts": {name: digest(OUTPUT / name) for name in ("installed-inventory.json",
-                      "installed-versions.json", "declared-closures.json")}}
+            "installed-versions.json", "declared-closures.json", "historical-task-declarations.json",
+            "all-task-loads.json")}}
     save(OUTPUT / "checks.json", evidence)
     print(json.dumps({"analysis_only": True, "physical_files": len(paths), "negative_checks": len(negatives),
                       "check_identity": digest(OUTPUT / "checks.json")}, indent=2))

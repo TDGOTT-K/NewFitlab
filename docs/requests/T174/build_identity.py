@@ -243,6 +243,7 @@ def main():
                                   "docs/requests/T174/source_probe.py",
                                   "docs/requests/T174/compiler_tools.py",
                                   "docs/requests/T174/compiler_runtime.py",
+                                  "docs/requests/T174/compiler_tasks.py",
                                   "docs/requests/T174/compiler_tool_versions.ps1",
                                   "scripts/workboard/reference_bundle.py",
                                   "docs/requests/T900/reference-bundle-contract.md",
