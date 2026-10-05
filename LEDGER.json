@@ -82,7 +82,10 @@
     "qualification_scalar_arithmetic": "internal AttributeScalarArithmetic复用Kernel原公式的IEEE运算，FiniteMultiply保尝试值、IeeeDivide独立IEEE、OrderedSumFinite从正零原序仅终点Finite；公开API原字节不变。原公式除零/NonFinite/正值优先与replay保持，T158沿同session消费并已正式接受；当前组合2446/2446，current由board核对，见qualification-scalar-arithmetic",
     "ordinary_final_weapon_qualification": "T158原24产物已逐包语义/独立契约审查、精确集成7e1ab77并正式接受；Scope2沿原pair/session消费最终周期/伤害/参数，原来源对象/故障前缀及旧Scope0/1保持。main e1378ca三实际TRX10/2293/143=2446/2446、零警告构建及256工具回归通过，证据current以board为准。旧pilot方法补真实参数前提并保独立Scope1控制，原失败/冻结/全部断言保持，见final-weapon-pilot-fault-boundary；flight/reload/DPS及完整产品未验收",
     "ordinary_reload_reference": "T160 round2完整manifest323b294d已独立亲审并按board1158批准机械发布，3721原产物精确集成并正式接受，完整Data/Plan和公开结果消费者11/11主线定向通过。稳定组合2626/2626及280工具、零警告构建/交接通过；原历史身份、七PE/PDB、来源与字节保持，不重捕获或追认失败。只九项参考，不授予普通Host完整换弹",
-    "conditional_root_backend": "T163九原件、T164八原件已亲审、精确集成并正式接受，Kernel104/104与Dogma56/56定向、2626/2626完整组合及零警告构建通过。T165十三原件及T166六原件已亲审、精确集成并发布固定开发候选，真实Sol/exit0与191/350及主线120定向已核。T167原18件已亲审、精确集成，同session新Scope4逐pair接条件换弹与最后DPS，原311及主线55定向已核；条件桥梁与完整尾部待正式组合接受，普通Host尚未接线",
+    "conditional_root_backend": "T163/T164底层与T165同session条件桥梁已逐包亲审、精确集成并正式接受；独立q/user游标、单deferred state、PlanOrdinal与实际ReadIndex及完整来源保持。当前稳定组合2786/2786（三TRX10/2595/181）、零警告构建、317工具与交接通过，current由board核对。普通默认Host尚待T169接线，不将底层或局部样本称为完整产品",
+    "ordinary_reload_preconditions": "T166原六产物已亲审、精确集成并正式接受；原PairPlan的group与显式38/161冷静态前提不读取最终56，不做全配装拒绝。原pin与失败保持，后继共享文件演进经combined-final-acceptance一次性闭合，未形成长期pin豁免",
+    "ordinary_weapon_complete_tail": "T167原18件已亲审、独立Sol核、精确集成并正式接受；Scope4沿同图/session逐pair final→flight→条件56/原reload→最后DPS，跳根零attempt、即时unit、原算术/首错/partial与来源保持。2786实际Passed组合通过；原Scope0至3和默认Host不变，接线由T169实施",
+    "ordinary_mixed_tail_reference": "T168完整f66b3e8d已独立亲审、按board1223批准机械发布并正式接受；3677原产物、816输入/3648发布成员、四成功/两拒绝、80字段/全部来源/原64位与历史运行身份保持。原17消费者真实断言通过；不重捕获、不将参考当完整普通Host验收",
     "ordinary_missile_flight_reference": "T159原37产物已精确集成并正式接受；完整round3双入口/来源/default552/37最终绑定、六冻结原字节及历史PE/PDB/源身份保持。当前组合2377/2377、零警告构建与handoff通过，current由board核对。原三轮捕获/失败/身份缺口、历史runtime和原消费者源码副本保留，见ordinary-missile-flight-freeze；不重捕获或追认round1。只参考，flight生产及reload/DPS未验收",
     "ordinary_skill_host_reference": "T149十完整技能组合参考已接受，由T151原应用消费；完整字段/null/64位/来源及原序保持。不授予完整adapter、全局首故障、五Pending或产品门控；当前证据以board为准",
     "ordinary_skill_reference": "T148六完整Analyze与独立Compile参考已接受；原技能不足诊断由T151沿Plan.Diagnostics投影到普通应用，混合返回消费T149完整参考。不授予完整技能adapter、五Pending或产品门控",
@@ -170,11 +173,10 @@
       "decision": "do_not_resume_superseded_contract"
     },
     "resume_actions": [
-      "用户已恢复；T158/T159旧退出与原产物已核，按WORKFLOW保提交、rebase及协议2原树续作，真实Sol/high进程与消息往返已核；不改旧request或重派历史卡",
-      "T150/T151/T152已逐包审查、精确集成并正式accept，main2137/2137及零警告构建通过；current由board核对，不重派已完成历史卡",
-      "T153/T154/T155/T156/T157/T159已接受，原产物及身份保持，不因无关证据过期重派或重捕获；current以board为准",
-      "T158/T160/T161/T162/T163/T164均已正式接受，保2555与2626完整组合/零警告、277及280工具与交接原证据；T160完整3721参考已精确集成且11消费者通过，Windows超长argv已固定参数并保完整对象核验。T165同session接线与T166静态前提已真实Sol返回，按唯一评审包串行集成，原树/失败保持，不前移DPS或扩大机制门控",
-      "沿原普通计算/解释及同图session评审剩余真实资格缺口，按产物依赖/写路径拆有界后继，不增加重复包装服务",
+      "用户已恢复持续主控；实际游标、进程、消息、候选与current证据从board核，不改旧request或重派历史卡",
+      "T150至T168已逐包亲审、精确集成并正式接受，原树/失败/捕获身份保留；2786实际Passed、零警告构建与317工具通过，current以board为准",
+      "T169默认Host完整尾部接线与T170完整普通只读输出分域并行；两实际稳定产物后核普通Files/CLI后继，不跳候选两层",
+      "空drones三资源后缀先实测参考与首错再定生产接点；不改变当前Scope4/Host固定合同，不增加无生产接线的包装任务",
       "原树/失败/冻结资产与T126候选保持；执行者和独立审查只用gpt-6.1-sol，launch自动预检，每树独立缓存/原锁/audit，probe自主有界、完整verify排队；产品门控保持"
     ],
     "product_gates": "T201-T205/T110及正式注册不变；完整安装/资源/弹药兼容、技能adapter、跨平台/性能仍未验收"

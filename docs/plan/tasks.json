@@ -2275,7 +2275,7 @@
     "suites": ["build", "dotnet", "handoff"]
   },
   {
-    "id": "T165",
+    "id": "T165", "lifecycle": "historical",
     "work_kind": "implementation",
     "title": "Admission同session条件根与实际读取backend",
     "kind": "execution",
@@ -2389,7 +2389,7 @@
     ]
   },
   {
-    "id": "T166",
+    "id": "T166", "lifecycle": "historical",
     "work_kind": "implementation",
     "title": "原PairPlan的普通reload静态资格前提",
     "kind": "execution",
@@ -2501,7 +2501,7 @@
     ]
   },
   {
-    "id": "T167",
+    "id": "T167", "lifecycle": "historical",
     "work_kind": "implementation",
     "title": "逐pair条件换弹与最后DPS的同session资格",
     "kind": "execution",
@@ -2622,7 +2622,7 @@
     ]
   },
   {
-    "id": "T168",
+    "id": "T168", "lifecycle": "historical",
     "work_kind": "reference",
     "title": "混合pair与最终56的完整公开参考",
     "kind": "execution",
