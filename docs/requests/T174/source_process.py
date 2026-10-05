@@ -51,6 +51,18 @@ def capture(argv, cwd, directory, label, save, *, environment=None, timeout=None
     return result
 
 
+def artifact(path):
+    record = {"expected_path": str(path), "available": False, "path": None, "bytes": None, "sha256": None}
+    try:
+        record["exists"] = path.exists()
+        if record["exists"]:
+            data = path.read_bytes()
+            record.update(available=True, path=str(path), bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
+    except OSError as error:
+        record.update(error_type=type(error).__name__, error=str(error))
+    return record
+
+
 def supervised(argv, cwd, target, save, *, environment=None, timeout=180, slot=None):
     """Keep the existing Job owner; its child records the actual command's distinct streams."""
     from workboard.processes import execute
@@ -58,12 +70,28 @@ def supervised(argv, cwd, target, save, *, environment=None, timeout=180, slot=N
     log = target.with_suffix(".supervisor.log")
     supervisor_receipt = target.with_suffix(".supervisor.json")
     assert not log.exists() and not supervisor_receipt.exists() and not target.exists()
-    result = execute(worker, cwd, log, timeout + 10, environment=environment, slot=slot)
-    data = log.read_bytes()
+    try:
+        result = execute(worker, cwd, log, timeout + 10, environment=environment, slot=slot)
+    except BaseException as error:
+        failure = {"argv": worker, "exit_code": None, "timed_out": None, "acceptance_evidence": False,
+                   "error_type": type(error).__name__, "error": str(error),
+                   "error_notes": list(getattr(error, "__notes__", [])),
+                   "diagnostic_log": {**artifact(log), "streams_separated": False},
+                   "actual_receipt": artifact(target)}
+        if error.__cause__ is not None:
+            failure["error_cause"] = {"type": type(error.__cause__).__name__, "error": str(error.__cause__)}
+        if error.__context__ is not None:
+            failure["error_context"] = {"type": type(error.__context__).__name__, "error": str(error.__context__)}
+        try:
+            save(supervisor_receipt, failure)
+        except BaseException as receipt_error:
+            note = "Failure receipt could not be saved: " + type(receipt_error).__name__ + ": " + str(receipt_error)
+            error.__notes__ = list(getattr(error, "__notes__", [])) + [note]
+        raise
     supervision = {"argv": worker, **result, "acceptance_evidence": False,
-                   "diagnostic_log": {"path": str(log), "bytes": len(data),
-                                      "sha256": hashlib.sha256(data).hexdigest(), "streams_separated": False}}
+                   "diagnostic_log": {**artifact(log), "streams_separated": False}}
     save(supervisor_receipt, supervision)
+    assert supervision["diagnostic_log"]["available"], "Supervisor diagnostic log unavailable"
     if not target.exists():
         raise AssertionError("Actual command receipt unavailable; inspect " + str(supervisor_receipt))
     actual = json.loads(target.read_bytes().decode("utf-8"))
