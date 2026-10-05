@@ -250,6 +250,11 @@ class Board:
             if row is None or row["state"] not in ("submitted", "accepted") or row["owner"] == reviewer:
                 raise ValueError("acceptance requires submitted work and a separate reviewer identity")
             details = json.loads(row["details"])
+            ao = details.get("ao_submission", {})
+            if reviewer in (ao.get("producer"), ao.get("tester")):
+                raise ValueError("AO acceptance requires a reviewer separate from production and testing")
+            if ao:
+                raise ValueError("AO deliveries require accept-batch for transactional evidence validation")
             require_unheld(self, task["id"], row["epoch"])
             require_declared_closed(self, task, details)
             if "head" not in details:

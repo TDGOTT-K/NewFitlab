@@ -9,7 +9,10 @@ from .model import git
 
 
 def accept_batch(board, plan, tasks, members, reviewer, reason):
-    if len(members) < 2 or any(key not in tasks for key in members) or not reason.strip():
+    single_ao = (len(members) == 1
+                 and tasks.get(next(iter(members)), {}).get("coordination") == "ao")
+    if (not members or (len(members) < 2 and not single_ao)
+            or any(key not in tasks for key in members) or not reason.strip()):
         raise ValueError("final batch needs two distinct declared tasks and a review reason")
     head = git(board.root, "rev-parse", "HEAD")
     with board.transaction():
@@ -24,6 +27,9 @@ def accept_batch(board, plan, tasks, members, reviewer, reason):
                 raise ValueError("final batch needs submitted work and separate reviewers: " + key)
             require_unheld(board, key, row["epoch"])
             value = json.loads(row["details"])
+            ao = value.get("ao_submission", {})
+            if reviewer in (ao.get("producer"), ao.get("tester")):
+                raise ValueError("AO acceptance requires a reviewer separate from production and testing")
             if (set(task.get("consumes", {})) != set(task["depends"])
                     or {p["task"] for p in value.get("dependency_pins", [])} != set(task["depends"])
                     or len(value.get("dependency_pins", [])) != len(task["depends"])):

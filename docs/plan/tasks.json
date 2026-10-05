@@ -4331,6 +4331,7 @@
 ,
   {
     "id": "T175",
+    "coordination": "ao",
     "work_kind": "implementation",
     "title": "Scope6同session空机库核心与条件JSON",
     "kind": "execution",
