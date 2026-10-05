@@ -151,8 +151,8 @@
     "next_wave": "docs/plan/next-wave.md",
     "current_decision": "docs/requests/T900/architecture-realignment.md",
     "continuous": {
-      "enabled": false,
-      "state": "paused_by_explicit_user_request",
+      "enabled": true,
+      "state": "resumed_protocol_two",
       "automation_id": "newfitlab"
     },
     "real_transport_pilot_pending": false,
@@ -165,7 +165,7 @@
       "decision": "do_not_resume_superseded_contract"
     },
     "resume_actions": [
-      "用户要求立刻暂停；派工/goal/自动唤醒均暂停，T158/T159执行树已停止且退出回执保留；恢复须明确指令，再核进程与当前断点原树续作",
+      "用户已恢复；核当前main、旧T158/T159退出与原产物，再按WORKFLOW新协议保提交、rebase和recover/resume，不修改旧request或重派历史卡",
       "T150/T151/T152已逐包审查、精确集成并正式accept，main2137/2137及零警告构建通过；current由board核对，不重派已完成历史卡",
       "T153/T154/T155/T156已接受，原产物保持；T157原23产物已精确集成，main2358/2358通过，核稳定治理与全部当前证据后accept，不重捕获已批准原字节",
       "T158/T159原树已暂停且退出回执保留；恢复后先核原树/停止进程再recover/resume，T159最终round3待完整审查后机械冻结。两卡实际写域独立，不前移DPS或扩大机制门控",
@@ -176,7 +176,7 @@
   },
   "workflow": {
     "entry": "docs/WORKFLOW.md",
-    "formal_dispatch": "paused",
+    "formal_dispatch": "resumed_by_user",
     "protocol": 2,
     "construction": "Pinned accepted artifacts or reviewed one-layer candidate; not final acceptance",
     "reference_tools": "docs/requests/T900/reference-bundle-contract.md",

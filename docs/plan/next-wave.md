@@ -1,7 +1,7 @@
 # 当前施工方向与恢复断点
 
-正式派工仍暂停，execution_enabled=false，T158/T159原树、原request、捕获和失败保留。
-本次工作流升级不恢复主控goal、自动唤醒或执行者。恢复须用户明确指令；从WORKFLOW与board
+用户已明确恢复正式派工，execution_enabled=true，T158/T159原树、原request、捕获和失败保留。
+持续主控goal、自动唤醒与执行者按新协议恢复；从WORKFLOW与board
 实际断点继续，不重做首批连接、不恢复T126、不重新派已经完成的历史卡。
 
 ## 产品方向

@@ -1,7 +1,7 @@
 {
 "schema": 1,
 "worker_environment": {"references": true, "restore_project": "NEngine.slnx"},
-"execution_enabled": false,
+"execution_enabled": true,
 "max_workers": 4,
 "tasks": [
   {

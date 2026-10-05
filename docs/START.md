@@ -1,13 +1,13 @@
 # 接手入口
 
 施工接法见docs/WORKFLOW.md：候选允许下一层开发、定向检查后早提交、稳定组合完整验收。
-当前工作流升级不恢复正式派工；T158/T159原树/旧request保持。新入口dev-build/dev-test、
+用户已明确恢复正式派工；T158/T159原树/旧request保持。新入口dev-build/dev-test、
 candidate、dependency-change/control/dependency-resolved、throughput使用按对应证据核验。
 已完成准备卡T040与T010同样作为历史入口保存，当前维护由T900承担；不再加载增长的旧全图阅读包。
 
-主工作区 `D:/AI/Workspaces/NewFitlab`，代码主线 main。用户已明确要求立刻暂停。
-自动派工、持续goal及newfitlab自动唤醒已暂停；T158/T159执行进程已停止，原树和产物保留。
-恢复须用户明确指令；先核退出回执、进程停止与当前断点，再按原树recover/resume继续。
+主工作区 `D:/AI/Workspaces/NewFitlab`，代码主线 main。用户已明确恢复施工。
+自动派工、持续goal及newfitlab自动唤醒恢复；已核旧T158/T159退出，原树和产物保留。
+按新协议保原提交、rebase当前main后recover/resume；实际连接与进度从board核对。
 T150/T151/T152已精确集成并正式接受；T153舰体绑定与T154整树控制也已精确集成。
 T155完整武器来源参考已接受；T156原配对周期/伤害来源已接受，原17产物保持。
 T157正式五项最终武器参考已逐包审查并精确集成原23产物；19新增断言实际通过。
@@ -17,7 +17,7 @@ T157正式五项最终武器参考已逐包审查并精确集成原23产物；19
 实际模型恢复未演练，原生CLI只做版本探针；真实进程替身验证了Windows停止/恢复和独立任务继续。
 T158同session最终伤害/参数已从31f2bb主线启动，暂停中的原工作树保留，不重新派卡。
 T159独立导弹flight参考最终round3已返回待审，未批准冻结；原三轮捕获及runtime副本保留。
-T159最终round3尚未批准冻结；独立审查与T160先行Probe准备同时暂停，不继续施工或集成。
+T159最终round3尚未批准冻结，独立审查继续；后继先以真实生产接口和参考缺口组织并行。
 已完成代码与当前范围见 LEDGER.json；运行状态由 `python scripts/board.py coordinator` 核对。
 主控先读 docs/COORDINATOR.md、docs/plan/next-wave.md 和 T900，再定向读当前任务卡。
 

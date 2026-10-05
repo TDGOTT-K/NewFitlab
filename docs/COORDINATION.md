@@ -20,7 +20,7 @@ worktree 共用同一事务数据库，执行者不争抢修改 LEDGER。
 
 execution_enabled=false 时，ready 不提供执行卡，launch 在任何认领、worktree 或进程创建前拒绝。
 `dispatch-plan` 仅生成数据；不会调用模型。实际执行入口只有明确授权后由主控启用的 launch。
-首批真实连接已验证；当前正式派工暂停，恢复须用户明确指令。实际状态从board恢复。
+首批真实连接已验证；用户已明确恢复正式派工，当前状态与新协议实际连接从board核对。
 离线测试的普通Python子进程不是模型会话；没有具体环境变化不重做首批连接试运行。
 
 CLI 连接依据：OpenAI 官方 non-interactive 文档
