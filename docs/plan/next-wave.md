@@ -1,7 +1,7 @@
 # 当前施工方向与恢复断点
 
-用户要求保存无损断点后暂停供独立审查，execution_enabled=false；原树、request、捕获和失败保留。
-持续goal与自动唤醒暂停，恢复须用户明确指令；已接受T150至T172不重派，不重做连接、不恢复T126。
+用户已批准正式 AO 切换与当前接入包自动施工；旧board execution_enabled=false与旧自动唤醒
+保持停用，原树、request、捕获和失败保留。已接受T150至T172不重派，不重做试运行、不恢复T126。
 T173固定返回待评审；T174待来源核验与批准；T175仅登记未启动，T176仅本地草案。
 
 ## 产品方向
@@ -12,7 +12,8 @@ T173固定返回待评审；T174待来源核验与批准；T175仅登记未启�
 完整资格、兼容、技能adapter、五Pending、性能/跨平台和完整产品仍有缺口。
 T201–T205/T110、战斗纵切、正式注册、大规模迁移及产品门控保持。
 
-恢复后按WORKFLOW固定产物/consumes与一层候选并行开发，主控组合完整验收；旧卡门控不变。
+按WORKFLOW固定产物/consumes并行开发；Sol判断推测范围和局部回撤，无固定人数或候选层数。
+生产只做实现与最小编译，独立测试写测试并核固定SHA；主控轻量协调、串行集成与完整接受。
 
 ## 已有基线与证据边界
 
@@ -57,7 +58,7 @@ T168完整六例混合参考f66b3e8d已按board1223具体批准、完整机械�
    仅全部武器尾部后同session消费空drones三资源，不切默认Host；与T171分域并行。
    T172已接受，main默认入口仍Scope4；Scope5等待默认闭环验收。
 4. T173沿同一共同Prepare单行接Scope5，并完成必要旧结构迁移及Host/JSON/Files/CLI真实验证。
-   171/172已接受；T173固定返回待主控评审，原launch pin及38-owner闭包保持。
+   171/172已接受；T173固定返回待Sol专项审查及主控集成，原launch pin及38-owner证据保持。
    存盘失败与恢复身份见storage-recovery，不以定向候选放开产品/数值门控。
 
 T174独立两-Link Capture拟冻结空drones后段九例，按ordinary-empty-drone-bay-reference封完整
@@ -67,9 +68,11 @@ T174独立两-Link Capture拟冻结空drones后段九例，按ordinary-empty-dro
 Scope6生产按ordinary-empty-drone-bay-contract沿原图/session接范围与Bay、默认Host及输出；
 共同Prepare须消费T173停止写入后的固定提交，不竞争在途文件。非空drones等门控保持。
 
-T175隔离实现Scope6 planner、同session Bay与条件JSON，消费19 accepted provider的63范围；
+T175正式AO生产与独立测试按原卡拆分写域；隔离实现Scope6 planner、同session Bay与条件JSON，
+消费19 accepted provider的63范围；
 与T173/T174写域不交叉，不等两者评审才能开发。因其改变T172共享pin，T175的main集成/
-候选发布须在T173正式接受后。T176消费T173固定产物、T175稳定产物与具体获批接受的T174，
+正式候选发布须在T173正式接受后。T176消费T173固定产物与T175稳定产物，正式九例验证及
+最终接受依赖具体获批接受的T174；缺参考时可提前完成可复用开发，不标记验证通过。
 接默认共同Prepare及两模式/完整输出/Files/CLI九例；最终175+176真实生产链组合验收。
 不把裸producer称默认产品，不将兄弟任务175+173组合用来绕过173原pin。
 
@@ -83,5 +86,5 @@ current证据、已实现范围、已接受历史和产品缺口分别表达。�
 普通局部错误自行有因修复；同类基础故障重复出现集中修工具，不让每个工人重复绕路。
 原失败/旧树不删除，旧预算身份不改写。当前完整dotnet预算900秒，产品tick指标不变。
 
-按需board throughput查看最近窗口的生产/参考/工具进程分钟、并发、验证等待和评审积压；
-它不等于写码时长或产品完成率。日常以有界coordinator/inbox/review-packet和短断点接手。
+AO观察生产等待、测试积压、返工与消息开销；旧board throughput仅作旧进程溯源。
+运行分钟不等于写码时长或产品完成率，日常用AO队列、短交接和证据入口接手。

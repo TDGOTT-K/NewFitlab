@@ -2,18 +2,21 @@
 
 本页是当前工程操作规则，替代旧卡的人工数字窗口、逐方法审批、每卡全套后才能提交、
 以及依赖必须正式accept才能开工的顺序要求。产品规则、冻结旧行为、写域与最终验收标准不变。
-用户要求保存无损断点后暂停施工、派工与自动唤醒；恢复须用户明确指令，再按此协议推进。
+用户已批准正式 AO 切换与当前接入包自动施工。AO负责新派工、消息与恢复；旧board自动派工、
+旧持续goal与newfitlab旧自动唤醒保持停用，不同时运行两套派工。
 
 ## 保持生产连续推进
 
-主控先准备下一项真实生产能力，生产实现、独立参考与测试可以同时做。合理目标为两条
-生产支线加一条验证/参考工作；最多四执行者，不为填槽造任务。有可用槽而生产无任务时，
+主控先准备下一项真实生产能力，生产实现、独立参考与测试可以同时做。数量由独立有用任务、
+测试积压与机器资源决定，无固定四执行者上限，不为填槽造任务。有资源而生产无任务时，
 断点写实际缺失的接口/规则/产物，不写“等上张卡验收”作为唯一理由。
 
-执行者负责最小可靠实现、关键成功/失败断言与定向差分；独立执行者补边界/来源核验。
+生产者只负责最小可靠生产实现与最小编译，不承担测试编写和完整运行；独立测试者依据规格/
+冻结oracle写成功、失败、边界与差分断言，在固定checkout检查生产SHA、测试SHA及组合SHA。
 同一稳定提交可以同时供测试和下一生产任务消费。测试期望来自规格/冻结引擎，不从新实现
 反推。主控处理公共接线文件，独立功能各写模块和测试目录，不因都碰Host就串行整张卡。
-候选交付后执行者停止写入原树；修订候选须由主控收回后明确续作，不与消费者悄悄竞争。
+交包直接送测试者；测试失败直接送生产者，短结论送主控。修复生成新SHA、保留原失败；
+消费者不读取生产者变化中的工作树，生产者交包后可继续准备好的独立生产任务。
 
 ## 开发检查与完整验收分开
 
@@ -29,9 +32,9 @@ dev-build/dev-test由Python产生独立argv，避免PowerShell拆分-m:1等参�
 指纹是保守源码范围，不是按方法推断影响。两者acceptance_evidence=false，不能正式accept。
 普通probe保留用于来源调查及小工具；旧probe没有源码证明，不能替代候选检查点。
 
-完成定向检查即可commit/submit稳定候选，报告产物、开发回执、缺口、下一步。无需逐卡先跑
-全套dotnet/handoff才返回；旧卡suites定义最终接受要求，不是工人提交前置条件。
-主控审查并串行集成相容候选，及时对稳定组合运行一次必要完整套件，再逐卡accept；
+生产最小编译后即可提交稳定候选，报告产物、固定SHA、开发回执、缺口与下一步。
+独立测试完成定向检查并保存原始输出；旧卡suites定义最终接受要求，不是生产提交前置条件。
+代码细审委派Sol专项审查，主控核短结论并串行集成，及时对稳定组合运行必要完整套件后accept；
 不无限攒包等所有支线结束，也不因某卡早返回就阻断其他施工。工具变更加tooling，
 纯治理文档仅handoff。完整数值/来源/逐位/零跳过要求保持，失败先定位再有因复验。
 
@@ -46,63 +49,34 @@ Windows进程原子绑定Job，整树结束才释放；超时/取消整树清理
 JSON状态回执在Windows读句柄短暂阻止原子替换时有限重试，持续拒绝仍失败并保原新字节；
 规则及真实读句柄回归见atomic-receipt-sharing，不把状态写入失败当作构建或测试通过。
 
-## 固定候选允许下一层施工
+## 固定候选与风险判断
 
 任务的depends保留真实依赖；新增consumes逐依赖声明消费的代码/接口/规则路径及allow_candidate。
 路径属于上游写域，必须覆盖真实消费契约；不能故意只列几个样本而隐去共享行为。
-未迁移consumes的旧卡继续严格门控，不静默把所有历史卡放开。
+主控按角色同步任务卡与机器写域，不让执行者自行越界；旧launch/claim与逐helper owner
+门控不接回AO生产路线，旧request、来源闭包与失败原样保留供验收溯源。
 
 已接受产物的这些路径与当时Git对象相同，就可以开发；计划文档更新或无关全局证据过期
 不再要求重新accept上游。正式证据仍如实stale，开发许可不伪装当前产品验证。
-若上游尚未接受，主控先集成稳定提交，核范围/接口及当前dev-build、dev-test，然后发布：
-
-```powershell
-python scripts/board.py candidate Txxx --owner coordinator --check artifacts/probes/build-id/result.json --check artifacts/probes/test-id/result.json --note "已核接口、实际消费规则和保留缺口" --integrated-head <提交>
-```
-
-发布只确认可供开发，不accept。每次launch把实际依赖提交、路径及Git对象封入dependency_pins，
-工人不读取上游不停变化的工作树。一个未接受候选只向前推进一层；消费它的任务可以实现和
-提交，但上游未接受时不能再发布给下一层，不能最终accept。既有产品门控始终先检查。
-共享写域只在上游已提交并发布稳定候选后释放；同时运行的写者仍互斥。
+每次交包固定实际依赖提交、路径及Git对象，不消费变化中的上游树。Sol按接口稳定性、
+错误影响、测试积压、可复用成果与返工成本决定是否继续依赖未接受候选，不固定层数或包数。
+决定简记依据与停止条件；推测开发不等于正式接受，最终accept仍须闭合真实依赖和完整证据。
+同一写域的同时写者仍互斥；共享接线由主控串行集成，不能只凭无文件冲突判断语义兼容。
 
 ## 上游出问题时局部停工
 
-接口、单位、顺序或其他实际消费规则需要改变时，主控在修复前登记影响路径：
-
-```powershell
-python scripts/board.py dependency-change Txxx --owner coordinator --paths src/实际范围/ docs/specs/实际契约.md --reason "变化及影响"
-python scripts/board.py control Tyyy
-```
-
-工具按实际pin/依赖边向下传播，只hold受影响任务，阻止提交/接受和新认领；独立工作继续。
-影响范围由明确声明的依赖决定，工具不推断C#调用语义；共享基础变更前主控先核依赖声明，
-补齐缺失的消费边。已接受任务发现真实缺陷可明确收回并修订，不能把证据过期当成重做理由。
-协议2的wrapper每秒查hold，必要时终止该任务整树，旧token保持封锁、工作树和失败不删。
-工人每个小步骤检查control，及时commit保存；进程中断不会自动替模型保存尚未写盘的想法。
-旧wrapper不具备自动停止功能，主控须核真实进程并停止，不能只看board状态认为已经停了。
-实现内修复若确认不改变下游约定，主控可让下游继续基于原固定版本，集成时补入并定向验证；
-重大未知影响先hold，不能因文件没有冲突就假定语义兼容。
-
-修复落main并发布新的检查点或正式接受后，用dependency-resolved <change-id> --owner
-coordinator --reason "核验结论"关闭修复。旧hold不自动解除；核原exit/整树已停，保存原提交，
-把工人自身提交rebase到含修复的main（不把修复cherry-pick冒充工人改动），处理真实冲突，
-recover后launch --resume。新request重新绑定pin并记录previous_base/resumed_from，旧request不改。
-新基线为main与工人HEAD的共同祖先；基线后的改动仍须属于工人写域。旧产品合同/套件变化
-仍要求主控明确处理，不能借恢复扩大权限。consumes/work_kind工程元数据可迁移，写域不扩。
-新增辅助来源owner只准按resume-helper-source-pins在停止原树的新代次纯增补；核原传递
-闭包及accepted/base/worker/common-base/main全部Git对象相同，旧request/失败不回写。
-来源指纹纯增补允许原树恢复：完整保旧inputs与asset selector对象，suite集合、command、
-预算与断言字段逐值/类型不变；删除/替换旧来源、改变既有排除范围均拒绝。新request记录
-本代resume_source_extensions，旧request/exit与捕获身份不改。这不是旧验证current或产品接受。
-新launch把当前操作规则按运行代次放本树.tools/workflow，并在prompt给出主控board入口及--root本树；
-旧树不必修改跟踪的工具代码就能用新dev/control命令。request保存入口和规则SHA，旧身份不改。
-协议2直接运行原生Codex可执行文件，保留全部模型/配置argv；桌面.cmd入口解析到其最新安装
-runtime，实际命令另存launch.json，不经cmd重新解释引号。版本探针不等于真实模型会话验收。
+接口、单位、顺序或其他实际消费规则变化时，Sol先核实际依赖与影响路径，只暂停或回撤
+受影响部分，独立工作和可复用成果继续；实现内修复不改合同则保留后续固定版本成果。
+重大未知影响先暂停实际受影响工作。模型决定语义影响，程序只做消息、版本、进程与证据操作。
+恢复先核真实进程退出、保提交与未提交文件，再固定新基线和依赖版本，不修改旧request、
+exit、捕获或失败。旧产品合同/套件变化须明确处理，不能借恢复扩大权限或追认旧证据current。
+来源纯增补仍保旧inputs、asset selector、suite、command、预算及原断言，完整来源资格不降低。
 
 ## 环境与参考不重复审批
 
-launch在模型开始前校验固定SDK10.0.401、原生locked restore、两本树缓存与完整raw/patched参考。
-失败留原request/preflight/restore日志，blocked且model_started=false；不改原锁/audit/TLS。
+AO 不自动运行旧 board launch 预检。生产/测试执行前在各自工作树显式使用
+`python scripts/board.py prepare` 校验固定 SDK10.0.401、原生 locked restore、本树缓存与所需
+raw/patched参考；失败留原始 preflight/restore 日志并停止受影响施工，不改锁/audit/TLS。
 默认禁MSBuild节点复用；已有树用board prepare，新Probe用prepare --project 相对路径。
 与已审定模板完全同依赖图的Probe项目/锁可按完整内容机械核对后自主prepare，换行差异如实记，
 不逐份等待主控再批；新增包/版本/构建行为才审查。库包来源、版本、contentHash不能忽略。
@@ -125,14 +99,19 @@ WindowsJob按该环境PATH解析实际可执行文件，回执保存实际路径
 
 ## 清醒接手与度量
 
-日常读board coordinator/inbox/review-packet，coordinator-save保存短断点，不反复全板status。
-coordinator显示完整pin元数据及全部entries的计数/SHA，不倾倒重复bundle；实际调度/claim/
-launch request仍核并封存完整entries。显示摘要不代替来源或接受，见coordinator-pin-display。
+日常读AO队列、短交接与证据入口并保存短断点，不反复全板status；旧board coordinator/
+review-packet仅作旧状态与证据溯源。完整来源/pin仍须保存，摘要不代替来源或接受。
 交接来源单次读取见handoff-source-read-snapshot：名称共享不缓存准入，catalog仅本次共用来源
 digest；下一响应和独立指纹仍实际读字节，所有完整来源/产物/链接/同mtime门槛保持。
 大产物集的Git对象核验使用固定argv及完整literal筛选，见integration-large-paths；不裁集成文件。
-work_options说明可开发路径与真实阻塞，当前无生产工作时优先解决解阻，而非继续造参考卡。
-按需board throughput --hours 6查看进程并发、生产/参考/工具类别、验证等待及评审队列年龄。
+AO短断点说明可开发路径与真实阻塞，无生产工作时优先解阻，不继续造无用参考卡。
+观察生产等待、测试积压、修复token与消息开销；旧board throughput只用于旧运行溯源。
 运行分钟不是写码分钟，旧回执近似时间/未知结果显式标注，不把行数/测试数换算产品完成率。
 重复流程错误集中修公共入口；普通失败一条短回执即可，不每个长行/参数错误都开审批包。
 同类基础故障复发两次升级集中修复；旧卡“最多两轮”不把互不相关的常规修正累计成停工额度。
+
+## 机器门控适配边界
+
+任务卡与tasks.json的角色写域、outputs/read/suites须同步；旧调度门控保持关闭，产品suite不缩减。
+新AO固定测试树与既有verify重槽、旧交付登记/accept兼容性须先在隔离副本实测；未实测不称接通，
+禁止直接写SQLite伪造接受。现有共同Git重槽直接复用，不外套同锁。旧门控源码未因本文自动改变。

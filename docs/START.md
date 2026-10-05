@@ -1,12 +1,13 @@
 # 接手入口
 
-施工接法见docs/WORKFLOW.md：候选允许下一层开发、定向检查后早提交、稳定组合完整验收。
-用户要求保存无损断点后暂停，供独立审查；T158/T159原树/旧request保持。dev-build/dev-test、
-candidate、dependency-change/control/dependency-resolved、throughput使用按对应证据核验。
+施工接法见docs/WORKFLOW.md：生产最小编译后交包，独立测试验证固定版本，稳定组合完整验收。
+用户已批准正式 AO 切换与当前接入包自动施工；T158/T159原树/旧request保持。
+旧 board 仅保留必要验证、证据与经核实可用的接受入口，不恢复旧 launch/claim 派工。
 已完成准备卡T040与T010同样作为历史入口保存，当前维护由T900承担；不再加载增长的旧全图阅读包。
 
-主工作区 `D:/AI/Workspaces/NewFitlab`，代码主线 main。施工已按用户要求暂停。
-自动派工、持续goal及newfitlab自动唤醒暂停，恢复须用户明确指令；执行者及审查只用6.1 Sol。
+主工作区 `D:/AI/Workspaces/NewFitlab`，代码主线 main。正式 AO 新角色可按接入包施工。
+旧 board 自动派工、旧持续goal及newfitlab旧自动唤醒保持停用；常规角色用6.1 Sol/high，
+常设高级审查用Astra/high。Sol判断依赖风险和推测推进范围，无固定人数或候选层数上限。
 T150至T170已有成果均已逐包审查、精确集成并正式接受，完成卡不重派。
 真实Sol/high原树恢复、消息、权限与提交返回已核；旧request、退出、工作树与失败保留。
 T163/T164条件底层与T165同session条件接线已接受；T166静态reload前提及T167逐pair完整
@@ -25,7 +26,7 @@ T174捕获前仍须核实际ReferencePath/Analyzer原字节，新编译身份不
 当前工具359/359、零警告构建与启用状态handoff已通过；暂停元数据不冒充旧handoff current。
 原存盘失败保留、恢复身份见storage-recovery；不将定向通过或裸规则称为默认接受。
 不重捕获已有参考，不把定向通过、候选或局部闭环称完整产品。
-已完成代码与当前范围见 LEDGER.json；运行状态由 `python scripts/board.py coordinator` 核对。
+已完成代码与当前范围见 LEDGER.json；新角色运行状态由 AO 核对，旧状态按需用 board coordinator 溯源。
 主控先读 docs/COORDINATOR.md、docs/plan/next-wave.md 和 T900，再定向读当前任务卡。
 
 当前产品主线是“普通配装输入 → 数据与实例 → 自动效果应用 → 同一图入口 → 数值及解释”。
@@ -41,9 +42,10 @@ T174捕获前仍须核实际ReferencePath/Analyzer原字节，新编译身份不
 ## 汇报与证据
 
 汇报“已实现 / 当前验证范围 / 产品缺口 / 下一动作与阻塞”，不按任务数、测试数折算产品百分比。
-执行回执在共同 Git 目录 workboard.sqlite3，产物与历史在 Git，验证在 evidence/<run>/result.json。
+正式 AO 保存新角色消息与运行状态；旧执行回执保留在共同 Git 目录 workboard.sqlite3，
+产物与历史在 Git，验证在 evidence/<run>/result.json。
 只有 current 证据说明当前输入；曾经接受的卡无需因后继文件演进被重新派发。
-运行 board status 可查详细证据；日常使用有界 coordinator/inbox，避免反复加载全部日志。
+旧 board status 可查详细证据；日常使用 AO 队列、短交接与证据入口，避免反复加载全部日志。
 
 ## 验证入口
 
