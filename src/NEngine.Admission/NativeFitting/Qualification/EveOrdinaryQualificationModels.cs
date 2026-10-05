@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace NEngine.Admission.NativeFitting;
 
 public enum EveOrdinaryQualificationScope
@@ -6,12 +8,14 @@ public enum EveOrdinaryQualificationScope
     SlotCapacityRigSizeHardpointsGroupsCpuPowergridCalibration = 1,
     SlotCapacityRigSizeHardpointsGroupsCpuPowergridCalibrationConventionalWeaponDamageAndParameters = 2,
     SlotCapacityRigSizeHardpointsGroupsCpuPowergridCalibrationConventionalWeaponDamageParametersAndFlights = 3,
+    SlotCapacityRigSizeHardpointsGroupsCpuPowergridCalibrationConventionalWeaponTails = 4,
 }
 public enum EveOrdinaryQualificationFailureKind
 {
     SessionBinding, SessionState, ReadFault, Unsupported, Unit, ResourceValue,
     WeaponValue, WeaponParameters, ConsumerArithmetic,
     MissileFlight,
+    WeaponReload,
 }
 
 public sealed record EveOrdinaryQualificationFailure(EveOrdinaryQualificationFailureKind Kind,
@@ -21,6 +25,8 @@ public sealed record EveOrdinaryQualificationFailure(EveOrdinaryQualificationFai
     public object? Details => null;
     public object? Issues => null;
     public EveOrdinaryWeaponFailureContext? WeaponContext { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public EveOrdinaryWeaponReloadResult? ReloadContext { get; init; }
 }
 
 public sealed record EveOrdinaryQualificationDetails(string? FieldPath, int? TypeId, string? InstanceId,
@@ -57,6 +63,13 @@ public sealed class EveOrdinaryQualificationResult
         List<EveOrdinaryQualificationDiagnostic> warnings, List<EveOrdinaryQualificationResource> resources,
         IReadOnlyList<EveNativeQualificationRead> reads, List<EveOrdinaryCompletedWeaponCheck> weapons,
         List<EveOrdinaryCompletedMissileFlight> flights)
+        : this(plan, failure, diagnostics, warnings, resources, reads, weapons, flights, []) { }
+
+    internal EveOrdinaryQualificationResult(EveOrdinaryQualificationPlan plan,
+        EveOrdinaryQualificationFailure? failure, List<EveOrdinaryQualificationDiagnostic> diagnostics,
+        List<EveOrdinaryQualificationDiagnostic> warnings, List<EveOrdinaryQualificationResource> resources,
+        IReadOnlyList<EveNativeQualificationRead> reads, List<EveOrdinaryCompletedWeaponCheck> weapons,
+        List<EveOrdinaryCompletedMissileFlight> flights, List<EveOrdinaryCompletedWeaponTail> tails)
     {
         Plan = plan; Failure = failure; Diagnostics = diagnostics.AsReadOnly();
         Warnings = warnings.AsReadOnly(); Resources = resources.AsReadOnly();
@@ -64,10 +77,14 @@ public sealed class EveOrdinaryQualificationResult
         Reads = Array.AsReadOnly(reads.ToArray());
         CompletedWeaponChecks = weapons.AsReadOnly();
         CompletedMissileFlights = flights.AsReadOnly();
+        CompletedWeaponTails = tails.AsReadOnly();
     }
     public EveOrdinaryQualificationPlan Plan { get; }
     public EveOrdinaryQualificationScope Scope
-        => Plan.FlightPlan is not null
+        => Plan.TailPlan is not null
+            ? EveOrdinaryQualificationScope
+                .SlotCapacityRigSizeHardpointsGroupsCpuPowergridCalibrationConventionalWeaponTails
+            : Plan.FlightPlan is not null
             ? EveOrdinaryQualificationScope
                 .SlotCapacityRigSizeHardpointsGroupsCpuPowergridCalibrationConventionalWeaponDamageParametersAndFlights
             : Plan.WeaponPlan is not null
@@ -84,4 +101,5 @@ public sealed class EveOrdinaryQualificationResult
     public IReadOnlyList<EveNativeQualificationRead> Reads { get; }
     public IReadOnlyList<EveOrdinaryCompletedWeaponCheck> CompletedWeaponChecks { get; }
     public IReadOnlyList<EveOrdinaryCompletedMissileFlight> CompletedMissileFlights { get; }
+    public IReadOnlyList<EveOrdinaryCompletedWeaponTail> CompletedWeaponTails { get; }
 }
