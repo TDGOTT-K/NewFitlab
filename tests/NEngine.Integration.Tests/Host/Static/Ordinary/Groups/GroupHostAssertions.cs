@@ -9,6 +9,9 @@ namespace NEngine.Integration.Tests.Host.Static.Ordinary.Groups;
 internal static class GroupHostAssertions
 {
     internal static void Plan(EveOrdinaryQualificationPlan plan, JsonNode sources)
+        => Plan(plan, sources, Array.Empty<string>());
+
+    internal static void Plan(EveOrdinaryQualificationPlan plan, JsonNode sources, IReadOnlyList<string> weaponTail)
     {
         var groups = Assert.IsType<EveOrdinaryGroupQualificationPlan>(plan.GroupPlan);
         var order = new List<string>();
@@ -24,6 +27,8 @@ internal static class GroupHostAssertions
         order.AddRange(plan.Slots.Where(s => s.Slot == EveInstallationSlot.Rig)
             .Select(s => s.Origin.Module.Id + "/1153"));
         order.Add("ship/1132");
+        order.AddRange(weaponTail);
+        Assert.Equal(order.Count, plan.RootPlan.Roots.Count);
         Assert.Equal(order, plan.RootPlan.Roots.Select(r => r.ItemId + "/" + r.AttributeId));
         Equal(sources["Groups"], Serialize(groups.Groups.Select(g => new
         {

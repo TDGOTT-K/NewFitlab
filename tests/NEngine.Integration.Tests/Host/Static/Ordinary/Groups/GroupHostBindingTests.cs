@@ -101,7 +101,15 @@ public sealed class GroupHostBindingTests
         var value = service.EvaluateOrdinary(bytes, users);
         foreach (var result in new[] { replay.Qualification!, value.Qualification! })
         {
-            GroupQualificationFixture.Compare(expected, result);
+            NEngine.Integration.Tests.Host.Static.Ordinary.FinalWeapons.FinalWeaponGroupAssertions
+                .Compare(expected, result);
+            GroupHostAssertions.Plan(result.Plan, expected["Sources"]!,
+                NEngine.Integration.Tests.NativeFitting.FinalWeaponQualification.FinalWeaponAssertions
+                    .Tail(request, f.Data).Select(t => t.Key).ToArray());
+            var query = ReferenceEquals(result, replay.Qualification)
+                ? replay.GraphAdmission!.Query! : value.GraphAdmission!.Query!;
+            NEngine.Integration.Tests.NativeFitting.FinalWeaponQualification.FinalWeaponAssertions
+                .Sources(result, query, JsonNode.Parse(full)!["Analysis"]);
             Assert.Equal(6, result.Diagnostics.Count); Assert.Equal(2, result.Warnings.Count);
             Assert.Equal(5, result.Resources.Count); Assert.False(result.PermitsUserReads);
             Assert.Equal(result.Plan.RootPlan.Roots.Count, result.Reads.Count);

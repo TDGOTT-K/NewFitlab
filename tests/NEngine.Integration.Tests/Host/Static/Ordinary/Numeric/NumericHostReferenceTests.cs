@@ -69,6 +69,9 @@ public sealed class NumericHostReferenceTests
         ordered.AddRange(["ship/49", "ship/48", "ship/15", "ship/11"]);
         ordered.AddRange(expected["RigReadOrder"]!.AsArray().Select(r => r!.GetValue<string>()));
         ordered.Add("ship/1132");
+        ordered.AddRange(NEngine.Integration.Tests.NativeFitting.FinalWeaponQualification.FinalWeaponAssertions
+            .Tail(request, fixture.Data).Select(t => t.Key));
+        Assert.Equal(ordered.Count, plan.RootPlan.Roots.Count);
         Assert.Equal(ordered, plan.RootPlan.Roots.Select(r => r.ItemId + "/" + r.AttributeId));
         var query = (explained?.GraphAdmission ?? evaluated!.GraphAdmission)!.Query!;
         var result = explained?.Qualification ?? evaluated!.Qualification!;
@@ -77,8 +80,7 @@ public sealed class NumericHostReferenceTests
         OrdinaryAssertions.Identity(query.InstancePlan == explained?.InstanceAdmission.Plan
             ? explained!.InstanceAdmission : evaluated!.InstanceAdmission, application, query);
         Assert.Same(plan, result.Plan); Assert.Same(plan.RootPlan, query.QualificationRootPlan);
-        Assert.Equal(EveOrdinaryQualificationScope.SlotCapacityRigSizeHardpointsGroupsCpuPowergridCalibration,
-            result.Scope);
+        Assert.Equal(2, (int)result.Scope);
         Assert.Same(groups, result.Plan.GroupPlan);
         OrdinaryAssertions.Pending(fixture.Plan);
         if (expected["AnalyzeFailure"] is { } failure)
@@ -108,6 +110,8 @@ public sealed class NumericHostReferenceTests
                 new { w.Code, w.Message, w.InstanceId, w.Details })));
             Assert.Equal(result.Diagnostics.Count == 0, result.PermitsUserReads);
             Assert.Equal(plan.RootPlan.Roots.Count, result.Reads.Count);
+            NEngine.Integration.Tests.NativeFitting.FinalWeaponQualification.FinalWeaponAssertions
+                .Sources(result, query, JsonNode.Parse(full)!["Analysis"], explanation);
         }
         Assert.Equal(result.PermitsUserReads ? EveNativeStaticState.Evaluated
             : EveNativeStaticState.QualificationRejected, state);

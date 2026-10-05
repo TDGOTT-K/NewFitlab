@@ -110,18 +110,24 @@ public sealed class GroupHostFailureTests
         var kind = unit ? EveOrdinaryQualificationFailureKind.Unit : EveOrdinaryQualificationFailureKind.ResourceValue;
         Assert.Equal(kind,
             result.Failure!.Kind);
+        var oldEnd = NEngine.Integration.Tests.NativeFitting.FinalWeaponQualification.FinalWeaponAssertions
+            .Prefix(plan).Length;
+        Assert.Equal("ship/1132", $"{plan.RootPlan.Roots[oldEnd - 1].ItemId}/"
+            + plan.RootPlan.Roots[oldEnd - 1].AttributeId);
+        Assert.Equal(oldEnd + 39, plan.RootPlan.Roots.Count);
+        Assert.Empty(result.CompletedWeaponChecks);
         if (unit)
         {
             Assert.Equal("ship/15", result.Failure.Message);
             var count = result.Reads.Count;
-            Assert.Equal(plan.RootPlan.Roots.Count - 2, count);
+            Assert.Equal(oldEnd - 2, count);
             Assert.Equal(count - 1, result.Failure.ReadIndex);
             Assert.Same(result.Reads[^1], result.Failure.Attempt);
         }
         else
         {
             Assert.Equal("calibration", result.Failure.Message);
-            Assert.Equal(plan.RootPlan.Roots.Count, result.Reads.Count);
+            Assert.Equal(oldEnd, result.Reads.Count);
             Assert.Null(result.Failure.Attempt); Assert.Null(result.Failure.ReadIndex);
         }
         Assert.Empty(evaluation.CompletedRootIndices); Assert.Equal(-1, evaluation.FirstFaultIndex);

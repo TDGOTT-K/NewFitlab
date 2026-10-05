@@ -36,7 +36,7 @@ read.Source保真实定义/实例/单位/边等引用。Reads封闭快照保实�
 Failure区分SessionBinding、SessionState、ReadFault、Unsupported、Unit、ResourceValue。
 读故障保Attempt及其Fault/Slot/来源；unsupported保Capability和无Slot/Value/Fault的尝试，
 不加入实际Reads。单位错误保成功read和ReadIndex；资源值错误按资源id定位，没有伪造根故障。
-任何独立失败都不给完整资源行或warnings；已有槽诊断只是不完整前缀。
+旧槽/group/资源部分独立失败不给完整资源行或warnings；已有槽诊断只是不完整前缀。
 拒绝后由Host以false关闭，原用户准备错误保持，其余NotEvaluated、成功索引和用户解释Reads为空。
 
 ## 验证范围
@@ -49,5 +49,44 @@ T137原期望与公开Analyze共同子投影比较全部字段、null、次序�
 单state/Replay与原来源、只读集合、失败无用户发布、256/257预算与重复用户根拒绝，
 以及129链资格缓存不预热用户闭包。证据与实际控制以测试源码及board回执为准。
 
-五Pending保持；Host/输出尚未接入。完整Analyze首故障、全部安装/资源、弹药、adapter、
+五Pending保持；普通Host沿同一session消费有限资格。完整Analyze首故障、全部安装/资源、adapter、
 性能、战斗、正式注册和产品验收门控均未由本子资格解除。
+
+## 最终常规武器子资格
+
+CreateWithGroupsAndWeapons(application, chargeValidation)共用一次CreateCore与RootAdmission。
+先核原成功应用、原安装及同实例，再要求原charge为Scope1/LimitedComplete、Plan同对象；
+不重复raw检查、准入、展开、构图或求值。原Create/CreateWithGroups及五参Plan构造保持。
+WeaponPlan封闭保原charge、CompletedPair、InstallationModule；按原实例索引与Same绑定，
+只选Online且装载的已完成pair，保PairIndex/ModuleIndex与请求序；无选中pair也保真实空计划。
+
+Scope2为SlotCapacityRigSizeHardpointsGroupsCpuPowergridCalibrationConventionalWeaponDamageAndParameters。
+旧完整slot/rig/group/resource根为固定前缀。每炮追加13根：charge114/113、module64/104、
+charge116/113、module64/104、charge117/113、module64/104、charge118/113、module64/104、
+module51/101、module54/1、module160/null、module620/1、module158/1；每导弹追加8根：
+charge114/113、116/113、117/113、118/113、module51/101、charge654/1、653/10、1353/null。
+斜杠后为expectedUnit，身份取原pair.Module/Charge.Id；每项保RootOffset/RootCount。
+炮四次64均真实ReadNextQualificationRoot，同slot自然复用缓存；导弹不读64。
+
+Consume一次，完成旧资源后才消费尾部；每读先实际fault/unsupported再单位。
+按114/116/117/118逐项共享FiniteMultiply，导弹亦damage*1；四项完成才读51并IEEE除1000，
+统一拒cycle<=0或任一负分量，EVE_WEAPON_VALUE/原输入InstanceId。OrderedSumFinite从正零
+按原序归约，只在终点检查有限；不先sum raw、不夹紧、不绕session读取数值。
+炮读完54/160/620/158才检查tracking/resolution>0、falloff>=0及有限；54不新增非负要求。
+导弹读完654/653/1353才检查全部有限且>0。三公开失败四字段精确匹配T157/null。
+
+CompletedWeaponChecks仅加入完整成功pair，保四分量、cycle、volley、炮/导弹参数及全部原read、
+pair/installation对象，没有DPS。原六参Result构造、Failure六参构造/Deconstruct与Kind0–5保持。
+追加WeaponValue/WeaponParameters/ConsumerArithmetic、Issues恒null与nullable WeaponContext。
+共享运算非有限保实际运算、操作数read、尝试值和NonFinite，Code=NON_FINITE、
+Message=Non-finite number.；不制造Faulted根Attempt。真实根故障保Attempt/Fault/Capability/ReadIndex。
+武器失败保全部已完成资源、warnings、旧diagnostics和先前完整weapon行及真实读取前缀，
+立即停止后字段/后pair；旧资源失败仍为空资源/warnings。调用者按原决定关闭同一session，
+消费者不CompleteUser，失败不发布用户。原Item/Definition/ExplicitValue/BaseSource/Modifiers、
+slot/64位/来源顺序与Same均保持；交错调用不改变已封闭结果。
+
+五公开参考核最终成功投影及三精确拒绝，独立消费者和Host两入口共原T156对象链。
+原完整图/根、旧资格/参考/预算/129链/故障/解释断言保持；旧Host五方法以完整旧布局加独立
+请求推导尾部核总Count，公共fixture不改。溢出及最终cycle零/负/下溢仅属本地session不变量，
+没有新增公开冻结期望。Scope2不代表完整逐pair final→flight→crystal/reload→DPS trace，
+不输出flight/reload/DPS，不承诺完整Weapons、全局首错或完整产品验收。
