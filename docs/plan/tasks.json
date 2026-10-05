@@ -2048,7 +2048,7 @@
     ]
   },
   {
-    "id": "T161",
+    "id": "T161", "lifecycle": "historical",
     "work_kind": "implementation",
     "title": "逐pair最终武器与有限导弹flight资格",
     "kind": "execution",
@@ -2139,7 +2139,7 @@
     ]
   },
   {
-    "id": "T162",
+    "id": "T162", "lifecycle": "historical",
     "work_kind": "implementation",
     "title": "原typed最终武器行的普通换弹数值投影",
     "kind": "execution",

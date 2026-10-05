@@ -48,10 +48,10 @@ T126失败候选仍保留在原树，样本签名表与不成立的全图合同�
    保round1/2/3及已知身份缺口、六获批原字节与历史副本，不因新工具/测试重编重捕获或追认。
    T160完整round2 manifest323b294d已按board1158具体批准，完整原件/身份/来源审计通过；
    原树继续机械publish与实际消费者验证，未正式accept，不重捕获或追认首失败。
-4. T158已正式接受；T161实施T900审定的同pair final/read接点和有限Scope3 flight，
+4. T158/T161/T162均已正式接受；T161已实施同pair final/read接点和有限Scope3 flight，
    冷规划/消费按pair final→flight拼接，保Scope0/1/2全部旧行为，不切换普通Host默认入口。
-   T162独立实现typed final和三实际read的普通reload数值规则，只消费稳定model/规格；
-   与T161及T160完整参考并行，不因主控全套验收尚在运行而等待。契约见
+   T162已实现typed final和三实际read的局部reload数值规则，保原decimal/IEEE顺序；
+   稳定组合2555/2555、零警告构建、277工具与交接通过，current由board核对。契约见
    ordinary-weapon-flight-qualification与ordinary-weapon-reload-projection。
    原完整顺序仍为每pair final→flight→crystal/reload→DPS，再下一pair；两卡不是完整尾部。
    T160按ordinary-weapon-reload-reference正式捕获，预检不可冻结，不消费T158/T159。

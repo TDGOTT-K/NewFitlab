@@ -74,6 +74,8 @@
     "外部检查点/回放文件、完整脚本与控制回放、派生剧本和控制视野"
   ],
   "foundation_bridges": {
+    "ordinary_missile_flight_qualification": "T161十五原产物已精确集成并正式接受；Scope3每pair final→有限flight，37→281/1000→9→552及后三正值、完整来源/实际前缀/封闭子行保持，NominalPath只在getter。原Scope0/1/2/Host未切换。稳定组合2555/2555（三TRX10/2402/143）、零警告构建与交接通过，277工具回归通过；current由board核对。完整reload/DPS尾部与普通Host未验收",
+    "ordinary_reload_projection": "T162六原产物已精确集成并正式接受；只消费封闭typed final及三实际read的局部reload投影，原decimal容量/IEEE ColdSustainedDps顺序与终点Finite、Same/八字段/四异常/null保持。44原定向断言及主线2555组合通过；不计算或前移NominalDps，不接条件session或Host",
     "ordinary_weapon_source_reference": "T155完整八例参考已接受；原字节、Data/Plan/31来源/ZIP/store身份、六精确四字段异常/null与64位/顺序保持，由T156原pair来源消费。原失败/600身份保留，current由board核对，不授予最终武器或完整产品资格",
     "ordinary_weapon_source_validation": "T156原17产物已逐包评审并精确集成，92新增与全部旧参考在main2339/2339通过；Scope1沿原pair一次消费51/64/四伤害来源，Host仅切换原raw调用，Scope0/构造/来源对象与完整失败前缀保持。原worker60秒handoff失败留树，主线工具有限修复及166/166通过；正式accept/current以board为准，见ordinary-weapon-source-validation-review。最终图伤害/参数仍未生产验收",
     "ordinary_final_weapon_reference": "T157正式round3五完整双入口observed与identity已独立核来源/字段/64位/null/顺序及PEPDB绑定，获批六SHA机械冻结；worker2248/2248通过，原23产物已精确集成，19新增与main2358/2358实际Passed，正式accept/current由board核对，见ordinary-final-weapon-reference-review。原round1/2与失败保留，不授予最终生产或flight/reload/DPS资格",
@@ -170,7 +172,7 @@
       "用户已恢复；T158/T159旧退出与原产物已核，按WORKFLOW保提交、rebase及协议2原树续作，真实Sol/high进程与消息往返已核；不改旧request或重派历史卡",
       "T150/T151/T152已逐包审查、精确集成并正式accept，main2137/2137及零警告构建通过；current由board核对，不重派已完成历史卡",
       "T153/T154/T155/T156/T157/T159已接受，原产物及身份保持，不因无关证据过期重派或重捕获；current以board为准",
-      "T158原24产物已精确集成并正式接受，当前2446/2446/零警告与256工具回归通过；T161有限flight和T162局部reload独立继续。T160完整manifest323b294d已具体批准，原树按当前工具恢复发布与消费者验证；旧request/退出/捕获/失败保持，不前移DPS或扩大机制门控",
+      "T158/T161/T162均已正式接受，有限final/flight与局部reload稳定组合2555/2555/零警告、277工具与交接通过；T160获批完整发布和11消费者候选待主线接受，T163/T164底层候选待精确集成/稳定开发接线；旧request/退出/捕获/失败保持，不前移DPS或扩大机制门控",
       "沿原普通计算/解释及同图session评审剩余真实资格缺口，按产物依赖/写路径拆有界后继，不增加重复包装服务",
       "原树/失败/冻结资产与T126候选保持；执行者和独立审查只用gpt-6.1-sol，launch自动预检，每树独立缓存/原锁/audit，probe自主有界、完整verify排队；产品门控保持"
     ],
