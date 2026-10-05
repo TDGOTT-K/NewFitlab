@@ -4232,6 +4232,101 @@
       "dotnet",
       "handoff"
     ]
+  },
+  {
+    "id": "T174",
+    "kind": "execution",
+    "work_kind": "reference",
+    "title": "普通空无人机Bay后段九例完整公开参考",
+    "depends": ["T113", "T114", "T168"],
+    "consumes": {
+      "T113": {
+        "paths": [
+          "src/NEngine.Admission/EveStaticData/",
+          "tests/NEngine.Integration.Tests/EveStaticData/StaticDataFixture.cs",
+          "tests/fixtures/eve-static-data/",
+          "docs/specs/eve-static-data.md"
+        ],
+        "allow_candidate": false
+      },
+      "T114": {
+        "paths": [
+          "src/NEngine.Admission/NativeFitting/Input/",
+          "src/NEngine.Admission/NativeFitting/Instances/",
+          "tests/NEngine.Integration.Tests/NativeFitting/Input/InstanceFixture.cs",
+          "docs/specs/native-fit-instances.md"
+        ],
+        "allow_candidate": false
+      },
+      "T168": {
+        "paths": [
+          "docs/requests/T168/Capture.csproj",
+          "docs/requests/T168/Program.cs",
+          "docs/requests/T168/packages.lock.json",
+          "docs/requests/T168/capture-plan.json",
+          "docs/requests/T168/observation-schema.json",
+          "docs/requests/T168/inputs/gun-missile.json",
+          "docs/specs/native-mixed-weapon-tail-reference.md",
+          "tests/NEngine.Integration.Tests/NativeFitting/MixedTailReference/Approved/.bundle/"
+        ],
+        "allow_candidate": false
+      }
+    },
+    "card": "docs/tasks/T174.md",
+    "read": [
+      "AGENTS.md",
+      "LEDGER.json",
+      "docs/WORKFLOW.md",
+      "docs/ACCEPTANCE.md",
+      "docs/plan/next-wave.md",
+      "docs/requests/T900/ordinary-empty-drone-bay-reference.md",
+      "docs/requests/T900/ordinary-empty-drone-bay-reference-sources.md",
+      "docs/requests/T900/reference-bundle-contract.md",
+      "docs/specs/eve-static-data.md",
+      "docs/specs/native-fit-instances.md",
+      "docs/specs/native-mixed-weapon-tail-reference.md",
+      "src/NEngine.Admission/EveStaticData/EveStaticDataAdmission.cs",
+      "src/NEngine.Admission/EveStaticData/EveStaticDataModels.cs",
+      "src/NEngine.Admission/NativeFitting/Input/EveFitInstanceAdmission.cs",
+      "src/NEngine.Admission/NativeFitting/Input/EveFitInput.cs",
+      "src/NEngine.Admission/NativeFitting/Instances/EveFitInstancePlan.cs",
+      "tests/NEngine.Integration.Tests/EveStaticData/StaticDataFixture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Input/InstanceFixture.cs",
+      "docs/requests/T168/Capture.csproj",
+      "docs/requests/T168/Program.cs",
+      "docs/requests/T168/packages.lock.json",
+      "docs/requests/T168/observation-schema.json",
+      "tests/NEngine.Integration.Tests/NEngine.Integration.Tests.csproj",
+      "tests/NEngine.Integration.Tests/packages.lock.json",
+      "src/NEngine.Admission/NEngine.Admission.csproj",
+      "global.json",
+      "Directory.Build.props",
+      "Directory.Build.targets",
+      "NuGet.Config",
+      "src/NEngine.Kernel/NEngine.Kernel.csproj",
+      "src/NEngine.Dogma/NEngine.Dogma.csproj",
+      "src/NEngine.Rules.Eve/NEngine.Rules.Eve.csproj",
+      "src/NEngine.Analyzers/NEngine.Analyzers.csproj",
+      "tools/reference_bundle.py"
+    ],
+    "oracle_read": [],
+    "machine_read": ["tests/fixtures/eve-static-data/"],
+    "write": [
+      "docs/requests/T174/",
+      "docs/specs/native-empty-drone-bay-reference.md",
+      "tests/NEngine.Integration.Tests/NativeFitting/EmptyDroneBayReference/"
+    ],
+    "outputs": [
+      "docs/requests/T174/Capture.csproj",
+      "docs/requests/T174/packages.lock.json",
+      "docs/requests/T174/capture-plan.json",
+      "docs/requests/T174/observation-schema.json",
+      "tests/NEngine.Integration.Tests/NativeFitting/EmptyDroneBayReference/Consumer/EmptyDroneBayReferenceTests.cs",
+      "docs/specs/native-empty-drone-bay-reference.md"
+    ],
+    "read_budget_bytes": 200000,
+    "session_timeout_seconds": 18000,
+    "suites": ["build", "dotnet", "handoff"]
   }
 ],
 "suites": {
@@ -4247,7 +4342,8 @@
       {"path": "oracle/patched/bin/", "exclude_dirs": []},
       {"path": "docs/requests/T159/approved-history/", "exclude_dirs": []},
       {"path": "tests/NEngine.Integration.Tests/NativeFitting/ReloadReference/Approved/.bundle/", "exclude_dirs": []},
-      {"path": "tests/NEngine.Integration.Tests/NativeFitting/MixedTailReference/Approved/.bundle/", "exclude_dirs": []}
+      {"path": "tests/NEngine.Integration.Tests/NativeFitting/MixedTailReference/Approved/.bundle/", "exclude_dirs": []},
+      {"path": "tests/NEngine.Integration.Tests/NativeFitting/EmptyDroneBayReference/Approved/.bundle/", "exclude_dirs": []}
     ],
     "command": ["pwsh", "-NoProfile", "-File", "ne.ps1", "test", "-Results", "{out}"],
     "timeout_seconds": 900,
