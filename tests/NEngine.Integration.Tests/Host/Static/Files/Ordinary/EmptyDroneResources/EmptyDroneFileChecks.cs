@@ -23,12 +23,12 @@ internal static class EmptyDroneFileChecks
         var run = EmptyDroneHostChecks.Run(new(data.Admit()), input);
         foreach (var result in new[] { run.Value.Qualification!, run.Explanation.Qualification! })
         {
-            Assert.Equal(5, (int)result.Scope);
+            Assert.Equal(6, (int)result.Scope);
             if (name is "natural" or "skip")
             {
                 var id = name == "skip" ? "final56-skip-raw1" : "gun-missile";
                 var frozen = MixedTailBundle.Read("observations/cases/" + id + "/observed.json");
-                WeaponTailAssertions.Outcome(frozen, result, 5);
+                WeaponTailAssertions.Outcome(frozen, result, 6);
                 EmptyDroneHostChecks.Resources(frozen["Analysis"]!["Resources"]!, result);
                 EmptyDroneHostChecks.Suffix(result, name == "skip" ? 3 : 0);
             }
@@ -49,7 +49,7 @@ internal static class EmptyDroneFileChecks
                 else
                 {
                     Assert.Null(result.Failure.ReloadContext);
-                    Assert.Equal(result.Plan.RootPlan.Roots.Count - (name == "count-negative" ? 2 : 0),
+                    Assert.Equal(result.Plan.RootPlan.Roots.Count - (name == "count-negative" ? 5 : 3),
                         result.Reads.Count);
                     if (name == "bandwidth-negative")
                         Assert.Equal(new[] { "cpu", "powergrid", "calibration", "droneBay", "launcherHardpoints",

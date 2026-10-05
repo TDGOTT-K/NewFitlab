@@ -29,7 +29,7 @@ public sealed class EmptyDroneHostOutputTests
         var run = EmptyDroneHostChecks.Run(new(fixture.Data), input);
         foreach (var result in new[] { run.Value.Qualification!, run.Explanation.Qualification! })
         {
-            var read = result.Reads[^3]; Assert.Equal(352, read.Key.Attribute);
+            var read = result.Reads[^6]; Assert.Equal(352, read.Key.Attribute);
             Assert.Equal(2, read.Source.Definition.Record.Sources.Count);
             Assert.True(read.Source.Definition.Record.Sources[0].Line < read.Source.Definition.Record.Sources[1].Line);
             Assert.Same(read.Source.Definition.Record, read.Source.BaseSource);

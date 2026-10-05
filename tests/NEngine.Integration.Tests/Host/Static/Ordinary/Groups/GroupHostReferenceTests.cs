@@ -71,7 +71,7 @@ public sealed class GroupHostReferenceTests
         WeaponTailHostOwnership.Check(app, planning, result, query, evaluation);
         GroupHostAssertions.Plan(plan, expected["Sources"]!,
             WeaponTailHostLayout.Tail(request, plan.InstancePlan).Select(t => t.Key)
-                .Concat(["pilot/352", "ship/283", "ship/1271"]).ToArray());
+                .Concat(["pilot/352", "ship/283", "ship/1271", "pilot/458", "ship/283", "ship/1271"]).ToArray());
         WeaponTailHostLayout.Plan(plan, replay?.ChargeValidation ?? value!.ChargeValidation!, request);
         WeaponTailHostOutcome.Group(expected, result, JsonNode.Parse(full)!["Analysis"]!);
         NEngine.Integration.Tests.NativeFitting.FinalWeaponQualification.FinalWeaponAssertions

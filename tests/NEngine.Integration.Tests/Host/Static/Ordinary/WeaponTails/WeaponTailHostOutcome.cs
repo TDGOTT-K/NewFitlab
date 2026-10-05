@@ -10,10 +10,10 @@ internal static class WeaponTailHostOutcome
 {
     internal static void FinalReference(JsonNode expected, EveOrdinaryQualificationResult result)
     {
-        Assert.Equal(5, (int)result.Scope);
+        Assert.Equal(6, (int)result.Scope);
         if (expected["AnalyzeFailure"] is not { } error)
         {
-            WeaponTailAssertions.Outcome(expected, result, 5);
+            WeaponTailAssertions.Outcome(expected, result, 6);
             Equal(expected["Analysis"]!["Resources"], Serialize(result.Resources.Select(r =>
                 new { r.Id, r.Unit, r.Used, r.Capacity, r.Remaining, r.WithinCapacity })));
             WeaponTailHostLayout.Actual(result, expected["Analysis"]);
@@ -45,7 +45,7 @@ internal static class WeaponTailHostOutcome
     internal static void Group(JsonObject expected, EveOrdinaryQualificationResult result, JsonNode analysis)
     {
         Assert.Null(expected["AnalyzeFailure"]); Assert.True(result.IsComplete); Assert.Null(result.Failure);
-        Assert.Equal(5, (int)result.Scope);
+        Assert.Equal(6, (int)result.Scope);
         var projection = expected["Analysis"]!;
         Equal(projection["Errors"], Serialize(result.Diagnostics.Select(d =>
             new { d.Code, d.Message, d.InstanceId, d.Details })));

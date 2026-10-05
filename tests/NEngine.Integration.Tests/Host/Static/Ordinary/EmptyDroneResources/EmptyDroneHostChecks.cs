@@ -27,7 +27,7 @@ internal static class EmptyDroneHostChecks
             var planning = explain ? run.Explanation.QualificationPlanning! : run.Value.QualificationPlanning!;
             var graph = explain ? run.Explanation.GraphAdmission! : run.Value.GraphAdmission!;
             var evaluation = explain ? run.Explanation.Explanation!.Evaluation : run.Value.Evaluation!;
-            Assert.Equal(5, (int)result.Scope);
+            Assert.Equal(6, (int)result.Scope);
             WeaponTailHostOwnership.Check(app, planning, result, graph.Query!, evaluation);
             WeaponTailHostLayout.Plan(result.Plan,
                 explain ? run.Explanation.ChargeValidation! : run.Value.ChargeValidation!,
@@ -55,14 +55,15 @@ internal static class EmptyDroneHostChecks
 
     internal static void Suffix(EveOrdinaryQualificationResult result, int skipped = 0)
     {
-        Assert.Equal(new[] { "pilot/352", "ship/283", "ship/1271" }, result.Plan.RootPlan.Roots.TakeLast(3)
+        Assert.Equal(new[] { "pilot/352", "ship/283", "ship/1271", "pilot/458", "ship/283", "ship/1271" },
+            result.Plan.RootPlan.Roots.TakeLast(6)
             .Select(r => $"{r.ItemId}/{r.AttributeId}"));
-        var reads = result.Reads.TakeLast(3).ToArray();
+        var reads = result.Reads.TakeLast(6).Take(3).ToArray();
         Assert.Equal(new[] { 352, 283, 1271 }, reads.Select(r => r.Key.Attribute));
         Assert.Equal(new int?[] { null, 9, 128 }, reads.Select(r => r.Source.Definition.UnitId));
         for (var i = 0; i < reads.Length; i++)
         {
-            var ordinal = result.Plan.RootPlan.Roots.Count - 3 + i;
+            var ordinal = result.Plan.RootPlan.Roots.Count - 6 + i;
             Assert.Equal(ordinal, reads[i].PlanOrdinal ?? reads[i].ReadIndex);
             Assert.Equal(ordinal - skipped, reads[i].ReadIndex);
         }
@@ -75,5 +76,6 @@ internal static class EmptyDroneHostChecks
             Assert.Same(result.Reads[read.ReadIndex], read);
             Assert.Equal(read.ValueBits, BitConverter.DoubleToInt64Bits(row.Capacity));
         }
+        NativeFitting.EmptyDroneBayQualification.EmptyDroneBayQualificationTests.BayReferences(result);
     }
 }

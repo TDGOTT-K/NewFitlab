@@ -47,7 +47,7 @@ public sealed class EmptyDroneHostBoundaryTests
                 }
                 EmptyDroneHostChecks.Suffix(result);
                 if (name == "negative-zero")
-                    Assert.All(result.Reads.TakeLast(3), r => Assert.Equal(long.MinValue, r.ValueBits));
+                    Assert.All(result.Reads.TakeLast(6).Take(3), r => Assert.Equal(long.MinValue, r.ValueBits));
                 continue;
             }
             Assert.Null(observed.Compile); Assert.False(result.IsComplete); Assert.False(result.PermitsUserReads);
@@ -60,7 +60,7 @@ public sealed class EmptyDroneHostBoundaryTests
             }
             Assert.Null(failure.WeaponContext); Assert.Null(failure.ReloadContext);
             var suffixCount = name.StartsWith("count-", StringComparison.Ordinal) ? 1 : name == "bay-unit" ? 2 : 3;
-            Assert.Equal(result.Plan.RootPlan.Roots.Count - 3 + suffixCount, result.Reads.Count);
+            Assert.Equal(result.Plan.RootPlan.Roots.Count - 6 + suffixCount, result.Reads.Count);
             Assert.Equal(name == "bandwidth-negative"
                 ? new[] { "cpu", "powergrid", "calibration", "droneBay", "launcherHardpoints", "turretHardpoints" }
                 : ["cpu", "powergrid", "calibration", "launcherHardpoints", "turretHardpoints"],
@@ -99,14 +99,14 @@ public sealed class EmptyDroneHostBoundaryTests
                 Assert.Equal(kind == "cycle" ? GraphError.UnsupportedCycle : GraphError.UnsupportedQueryDepth,
                     failure.Capability!.Error);
                 Assert.Null(attempt.Slot); Assert.Null(attempt.Value); Assert.Equal(AttributeFault.None, attempt.Fault);
-                Assert.Equal(result.Plan.RootPlan.Roots.Count - 3, result.Reads.Count);
+                Assert.Equal(result.Plan.RootPlan.Roots.Count - 6, result.Reads.Count);
                 Assert.Equal(result.Reads.Count, attempt.ReadIndex);
-                Assert.Equal(result.Plan.RootPlan.Roots.Count - 3, attempt.PlanOrdinal);
+                Assert.Equal(result.Plan.RootPlan.Roots.Count - 6, attempt.PlanOrdinal);
                 Assert.DoesNotContain(attempt, result.Reads);
             }
             else
             {
-                Assert.Equal(result.Plan.RootPlan.Roots.Count - 2, result.Reads.Count);
+                Assert.Equal(result.Plan.RootPlan.Roots.Count - 5, result.Reads.Count);
                 Assert.Same(result.Reads[^1], attempt);
                 if (kind == "missing")
                 {

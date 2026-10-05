@@ -105,7 +105,7 @@ public sealed class GroupHostBindingTests
             WeaponTailHostOutcome.Group(expected, result, JsonNode.Parse(full)!["Analysis"]!);
             GroupHostAssertions.Plan(result.Plan, expected["Sources"]!,
                 WeaponTailHostLayout.Tail(request, result.Plan.InstancePlan).Select(t => t.Key)
-                    .Concat(["pilot/352", "ship/283", "ship/1271"]).ToArray());
+                    .Concat(["pilot/352", "ship/283", "ship/1271", "pilot/458", "ship/283", "ship/1271"]).ToArray());
             WeaponTailHostLayout.Plan(result.Plan, ReferenceEquals(result, replay.Qualification)
                 ? replay.ChargeValidation! : value.ChargeValidation!, request);
             var query = ReferenceEquals(result, replay.Qualification)

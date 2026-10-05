@@ -71,7 +71,7 @@ public sealed class NumericHostReferenceTests
         ordered.AddRange(expected["RigReadOrder"]!.AsArray().Select(r => r!.GetValue<string>()));
         ordered.Add("ship/1132");
         ordered.AddRange(WeaponTailHostLayout.Tail(request, plan.InstancePlan).Select(t => t.Key));
-        ordered.AddRange(["pilot/352", "ship/283", "ship/1271"]);
+        ordered.AddRange(["pilot/352", "ship/283", "ship/1271", "pilot/458", "ship/283", "ship/1271"]);
         Assert.Equal(ordered.Count, plan.RootPlan.Roots.Count);
         Assert.Equal(ordered, plan.RootPlan.Roots.Select(r => r.ItemId + "/" + r.AttributeId));
         WeaponTailHostLayout.Plan(plan, explained?.ChargeValidation ?? evaluated!.ChargeValidation!, request);
@@ -82,7 +82,7 @@ public sealed class NumericHostReferenceTests
         OrdinaryAssertions.Identity(query.InstancePlan == explained?.InstanceAdmission.Plan
             ? explained!.InstanceAdmission : evaluated!.InstanceAdmission, application, query);
         Assert.Same(plan, result.Plan); Assert.Same(plan.RootPlan, query.QualificationRootPlan);
-        Assert.Equal(5, (int)result.Scope);
+        Assert.Equal(6, (int)result.Scope);
         Assert.Same(groups, result.Plan.GroupPlan);
         OrdinaryAssertions.Pending(fixture.Plan);
         if (expected["AnalyzeFailure"] is { } failure)
