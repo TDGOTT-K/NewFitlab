@@ -1,0 +1,29 @@
+<Project>
+  <!-- Observe real Csc inputs without changing references, analyzers, sources or compiler execution. -->
+  <Target Name="T174CompilerInputs" BeforeTargets="CoreCompile"
+          Condition="'$(T174EvidenceDirectory)' != ''">
+    <GetFileHash Files="@(ReferencePathWithRefAssemblies)">
+      <Output TaskParameter="Items" ItemName="_T174References" />
+    </GetFileHash>
+    <GetFileHash Files="@(Analyzer)">
+      <Output TaskParameter="Items" ItemName="_T174Analyzers" />
+    </GetFileHash>
+    <GetFileHash Files="@(Compile)">
+      <Output TaskParameter="Items" ItemName="_T174Sources" />
+    </GetFileHash>
+    <GetFileHash Files="@(AdditionalFiles)">
+      <Output TaskParameter="Items" ItemName="_T174Additional" />
+    </GetFileHash>
+    <WriteLinesToFile File="$(T174EvidenceDirectory)/$(MSBuildProjectName).inputs.tsv"
+                      Lines="@(_T174References->'reference|%(FullPath)|%(FileHash)');
+                             @(_T174Analyzers->'analyzer|%(FullPath)|%(FileHash)');
+                             @(_T174Sources->'source|%(FullPath)|%(FileHash)');
+                             @(_T174Additional->'additional|%(FullPath)|%(FileHash)')"
+                      Overwrite="false" Encoding="UTF-8" />
+  </Target>
+  <Target Name="T174CompilerArguments" AfterTargets="CoreCompile"
+          Condition="'$(T174EvidenceDirectory)' != ''">
+    <WriteLinesToFile File="$(T174EvidenceDirectory)/$(MSBuildProjectName).args.txt"
+                      Lines="@(CscCommandLineArgs)" Overwrite="false" Encoding="UTF-8" />
+  </Target>
+</Project>
