@@ -68,8 +68,13 @@ public sealed class GroupHostReferenceTests
         var plan = planning.Plan!;
         OrdinaryAssertions.Identity(instances, app, query);
         NumericHostAssertions.Ownership(app, planning, result, query, evaluation);
-        GroupHostAssertions.Plan(plan, expected["Sources"]!);
-        Compare(expected, result);
+        GroupHostAssertions.Plan(plan, expected["Sources"]!,
+            NEngine.Integration.Tests.NativeFitting.FinalWeaponQualification.FinalWeaponAssertions
+                .Tail(request, f.Data).Select(t => t.Key).ToArray());
+        NEngine.Integration.Tests.Host.Static.Ordinary.FinalWeapons.FinalWeaponGroupAssertions
+            .Compare(expected, result);
+        NEngine.Integration.Tests.NativeFitting.FinalWeaponQualification.FinalWeaponAssertions
+            .Sources(result, query, JsonNode.Parse(full)!["Analysis"], replay?.Explanation);
         Assert.Same(plan.GroupPlan, result.Plan.GroupPlan);
         var permits = id is "rifter-original" or "caracal-original" or "group-exact" or "offline-excluded"
             or "inactive-excluded" or "zero-unlimited" or "launcher-group-exact";

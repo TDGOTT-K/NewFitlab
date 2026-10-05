@@ -5,6 +5,7 @@ namespace NEngine.Admission.NativeFitting;
 public enum EveOrdinaryQualificationPlanningFailure
 {
     ApplicationRejected, InstallationMissing, InstallationRejected, InstanceBinding, RigSizeDefinition, Roots,
+    ChargeMissing, ChargeScope, ChargeRejected, ChargeBinding,
 }
 
 public sealed record EveOrdinaryQualificationPlanningError(EveOrdinaryQualificationPlanningFailure Category,
@@ -22,9 +23,15 @@ public sealed class EveOrdinaryQualificationPlan
     internal EveOrdinaryQualificationPlan(EveOrdinaryEffectResult application,
         AdmittedEveNativeQualificationRootPlan roots, EveAttributeMetadata? rigSize, int rigCount,
         EveOrdinaryGroupQualificationPlan? groups)
+        : this(application, roots, rigSize, rigCount, groups, null) { }
+
+    internal EveOrdinaryQualificationPlan(EveOrdinaryEffectResult application,
+        AdmittedEveNativeQualificationRootPlan roots, EveAttributeMetadata? rigSize, int rigCount,
+        EveOrdinaryGroupQualificationPlan? groups, EveOrdinaryWeaponQualificationPlan? weapons)
     {
         Application = application; RootPlan = roots; RigSize = rigSize;
         RigCount = rigCount; GroupPlan = groups;
+        WeaponPlan = weapons;
     }
 
     public EveOrdinaryEffectResult Application { get; }
@@ -34,6 +41,7 @@ public sealed class EveOrdinaryQualificationPlan
     public AdmittedEveNativeQualificationRootPlan RootPlan { get; }
     public EveAttributeMetadata? RigSize { get; }
     public EveOrdinaryGroupQualificationPlan? GroupPlan { get; }
+    public EveOrdinaryWeaponQualificationPlan? WeaponPlan { get; }
     internal int RigCount { get; }
 }
 
@@ -45,8 +53,12 @@ public static class EveOrdinaryQualificationPlanning
     public static EveOrdinaryQualificationPlanningResult CreateWithGroups(EveOrdinaryEffectResult application)
         => CreateCore(application, true);
 
+    public static EveOrdinaryQualificationPlanningResult CreateWithGroupsAndWeapons(
+        EveOrdinaryEffectResult application, EveOrdinaryChargeResult chargeValidation)
+        => CreateCore(application, true, chargeValidation, true);
+
     private static EveOrdinaryQualificationPlanningResult CreateCore(EveOrdinaryEffectResult application,
-        bool withGroups)
+        bool withGroups, EveOrdinaryChargeResult? chargeValidation = null, bool withWeapons = false)
     {
         if (application?.Plan is null || application.Error is not null)
             return Fail(EveOrdinaryQualificationPlanningFailure.ApplicationRejected, "application");
@@ -58,6 +70,17 @@ public static class EveOrdinaryQualificationPlanning
         var instances = application.Plan.InstancePlan;
         if (!ReferenceEquals(instances, installation.Instances))
             return Fail(EveOrdinaryQualificationPlanningFailure.InstanceBinding, "installationValidation/instances");
+        if (withWeapons)
+        {
+            if (chargeValidation is null)
+                return Fail(EveOrdinaryQualificationPlanningFailure.ChargeMissing, "chargeValidation");
+            if (chargeValidation.Scope != EveOrdinaryChargeScope.RawConventionalWeaponChargePairAndWeaponSources)
+                return Fail(EveOrdinaryQualificationPlanningFailure.ChargeScope, "chargeValidation/scope");
+            if (chargeValidation.Status != EveOrdinaryChargeStatus.LimitedComplete)
+                return Fail(EveOrdinaryQualificationPlanningFailure.ChargeRejected, "chargeValidation/status");
+            if (!ReferenceEquals(instances, chargeValidation.Plan))
+                return Fail(EveOrdinaryQualificationPlanningFailure.ChargeBinding, "chargeValidation/plan");
+        }
         var rigCount = installation.Slots.Count(s => s.MarkerReference.EffectId == 2663);
         EveAttributeMetadata? rigSize = null;
         if (rigCount != 0)
@@ -82,9 +105,11 @@ public static class EveOrdinaryQualificationPlanning
         foreach (var slot in installation.Slots)
             if (slot.MarkerReference.EffectId == 2663) roots.Add(new(slot.Origin.Module.Id, 1153));
         roots.Add(new("ship", 1132));
+        var weapons = withWeapons
+            ? EveOrdinaryWeaponQualificationPlan.Create(chargeValidation!, installation, roots) : null;
         var admission = EveNativeQualificationRootAdmission.Admit(instances, roots);
         return admission.Plan is { } admitted
-            ? new(new(application, admitted, rigSize, rigCount, groups), null)
+            ? new(new(application, admitted, rigSize, rigCount, groups, weapons), null)
             : new(null, new(EveOrdinaryQualificationPlanningFailure.Roots, admission.Error!.Path, admission.Error));
     }
 

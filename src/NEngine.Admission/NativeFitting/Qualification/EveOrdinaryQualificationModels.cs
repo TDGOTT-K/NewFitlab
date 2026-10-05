@@ -4,10 +4,12 @@ public enum EveOrdinaryQualificationScope
 {
     SlotCapacityRigSizeCpuPowergridCalibration = 0,
     SlotCapacityRigSizeHardpointsGroupsCpuPowergridCalibration = 1,
+    SlotCapacityRigSizeHardpointsGroupsCpuPowergridCalibrationConventionalWeaponDamageAndParameters = 2,
 }
 public enum EveOrdinaryQualificationFailureKind
 {
     SessionBinding, SessionState, ReadFault, Unsupported, Unit, ResourceValue,
+    WeaponValue, WeaponParameters, ConsumerArithmetic,
 }
 
 public sealed record EveOrdinaryQualificationFailure(EveOrdinaryQualificationFailureKind Kind,
@@ -15,6 +17,8 @@ public sealed record EveOrdinaryQualificationFailure(EveOrdinaryQualificationFai
     EveNativeQualificationCapability? Capability = null)
 {
     public object? Details => null;
+    public object? Issues => null;
+    public EveOrdinaryWeaponFailureContext? WeaponContext { get; init; }
 }
 
 public sealed record EveOrdinaryQualificationDetails(string? FieldPath, int? TypeId, string? InstanceId,
@@ -38,15 +42,25 @@ public sealed class EveOrdinaryQualificationResult
         EveOrdinaryQualificationFailure? failure, List<EveOrdinaryQualificationDiagnostic> diagnostics,
         List<EveOrdinaryQualificationDiagnostic> warnings, List<EveOrdinaryQualificationResource> resources,
         IReadOnlyList<EveNativeQualificationRead> reads)
+        : this(plan, failure, diagnostics, warnings, resources, reads, []) { }
+
+    internal EveOrdinaryQualificationResult(EveOrdinaryQualificationPlan plan,
+        EveOrdinaryQualificationFailure? failure, List<EveOrdinaryQualificationDiagnostic> diagnostics,
+        List<EveOrdinaryQualificationDiagnostic> warnings, List<EveOrdinaryQualificationResource> resources,
+        IReadOnlyList<EveNativeQualificationRead> reads, List<EveOrdinaryCompletedWeaponCheck> weapons)
     {
         Plan = plan; Failure = failure; Diagnostics = diagnostics.AsReadOnly();
         Warnings = warnings.AsReadOnly(); Resources = resources.AsReadOnly();
         // Own the exact observed prefix: callers may subsequently close or advance the supplied session.
         Reads = Array.AsReadOnly(reads.ToArray());
+        CompletedWeaponChecks = weapons.AsReadOnly();
     }
     public EveOrdinaryQualificationPlan Plan { get; }
     public EveOrdinaryQualificationScope Scope
-        => Plan.GroupPlan is null ? EveOrdinaryQualificationScope.SlotCapacityRigSizeCpuPowergridCalibration
+        => Plan.WeaponPlan is not null
+            ? EveOrdinaryQualificationScope
+                .SlotCapacityRigSizeHardpointsGroupsCpuPowergridCalibrationConventionalWeaponDamageAndParameters
+            : Plan.GroupPlan is null ? EveOrdinaryQualificationScope.SlotCapacityRigSizeCpuPowergridCalibration
             : EveOrdinaryQualificationScope.SlotCapacityRigSizeHardpointsGroupsCpuPowergridCalibration;
     public bool IsComplete => Failure is null;
     public bool PermitsUserReads => IsComplete && Diagnostics.Count == 0;
@@ -55,4 +69,5 @@ public sealed class EveOrdinaryQualificationResult
     public IReadOnlyList<EveOrdinaryQualificationDiagnostic> Warnings { get; }
     public IReadOnlyList<EveOrdinaryQualificationResource> Resources { get; }
     public IReadOnlyList<EveNativeQualificationRead> Reads { get; }
+    public IReadOnlyList<EveOrdinaryCompletedWeaponCheck> CompletedWeaponChecks { get; }
 }

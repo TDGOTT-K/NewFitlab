@@ -1,6 +1,6 @@
 namespace NEngine.Admission.NativeFitting;
 
-public static class EveOrdinaryQualification
+public static partial class EveOrdinaryQualification
 {
     /// <summary>Consume the supplied session. The caller closes it with the returned publication decision.</summary>
     public static EveOrdinaryQualificationResult Consume(EveOrdinaryQualificationPlan plan,
@@ -119,6 +119,8 @@ public static class EveOrdinaryQualification
                     Array.AsReadOnly(dependencies)), null, row.Sources));
         }
         resources.AddRange(hardpointResources);
+        if (plan.WeaponPlan is not null)
+            return ConsumeWeapons(plan, session, diagnostics, warnings, resources);
         return new(plan, null, diagnostics, warnings, resources, session.Reads);
 
         EveNativeQualificationRead Read()
