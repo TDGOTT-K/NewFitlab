@@ -55,8 +55,8 @@ SelectedSourceInventory 是库存；成功 FinalAnalysisTrace 来自完整公开
 工具顺序为 identity→真实 capture→任何重编前 seal→inspect；历史 runtime 和当前相符状态
 分别报告。新候选在 .tools/T168/candidates/round2，manifest SHA 为
 f66b3e8d1ad5844e4688b5540a33fc72d93e499d7e01bce031e0f96a23a29786。
-只有主控亲审具体完整 manifest 并给独立 approval 后才可机械发布到
-MixedTailReference/Approved/.bundle；候选/预检/开发检查不代表正式接受。
+主控决定1223批准该精确完整 manifest 与唯一目标 MixedTailReference/Approved/.bundle；
+独立 approval-round2.json 绑定同 SHA，机械发布保完整原字节。捕获/批准/开发检查不代表产品接受。
 
 ## 消费者和边界
 

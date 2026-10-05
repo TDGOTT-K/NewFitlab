@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <NEngineHotPath>true</NEngineHotPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="NEngine.Admission" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../NEngine.Kernel/NEngine.Kernel.csproj" />
+    <ProjectReference Include="../NEngine.Dogma/NEngine.Dogma.csproj" />
+  </ItemGroup>
+</Project>

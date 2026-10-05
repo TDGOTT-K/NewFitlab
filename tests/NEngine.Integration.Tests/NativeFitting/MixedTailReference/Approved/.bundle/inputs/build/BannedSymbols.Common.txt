@@ -1,0 +1,2 @@
+M:System.String.GetHashCode;String hash codes are randomized per process. Use ordinal comparers explicitly or StableHash.
+M:System.String.GetHashCode(System.StringComparison);String hash codes are randomized per process.
