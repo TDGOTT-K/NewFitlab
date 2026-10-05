@@ -7,6 +7,7 @@ import re
 import shutil
 import subprocess
 import compiler_runtime
+import compiler_tasks
 
 
 def native_environment():
@@ -52,8 +53,12 @@ def prepare(sdk, generated, projects, command, read, save, digest, retain):
     runtime_paths, runtime = compiler_runtime.prepare(sdk, next(iter(hosts)), compilers,
         {Path(path) for path in tasks}, evaluations[0]["argv"], generated, native_environment(), read, save)
     paths.update(runtime_paths)
+    task_paths, task_proof = compiler_tasks.prepare(sdk, next(iter(hosts)), projects, generated,
+                                                  command, read, runtime_paths, save)
+    paths.update(task_paths)
+    runtime["declared_closures"].extend(task_proof["declared_task_closures"])
     originals = [retain(path) for path in sorted(paths)]
-    evidence = {"evaluations": evaluations, "files": originals, **runtime,
+    evidence = {"evaluations": evaluations, "files": originals, **runtime, "task_declarations": task_proof,
                 "compiler_candidates": sorted(candidates), "task_candidates": sorted(tasks)}
     compiler_runtime.require_retained(evidence["declared_closures"], {r["actual_path"] for r in originals})
     save(generated / "compiler-tools-before.json", evidence)
@@ -123,7 +128,7 @@ def native_calls(generated, projects, invocations):
 def task_runtime_loads(log, retained):
     lines = [line for line in log.splitlines() if "TaskRun (Microsoft.CodeAnalysis.BuildTasks.Csc)" in line]
     loaded = {str(Path(path).resolve()) for line in lines
-              for path in re.findall(r"[A-Za-z]:[^\r\n]*?\.dll", line)}
+              for path in re.findall(compiler_tasks.ROOTED_DLL, line)}
     assert loaded <= retained, "Unretained native Csc task dependency/resource"
     return lines
 
@@ -142,6 +147,9 @@ def bind(generated, evidence, projects, digest, save, root):
     assert actual_tasks == set(evidence["task_candidates"]), "Actual Csc task loader path missing"
     retained = {record["actual_path"] for record in evidence["files"]}
     runtime_lines = task_runtime_loads(log, retained)
+    names = {row["declaration"]["AssemblyName"] for project in evidence["task_declarations"]["projects"]
+             for row in project["using_tasks"] if "actual_path" in row and "AssemblyName" in row["declaration"]}
+    all_tasks = compiler_tasks.observed(log, retained, names)
     native_runtime = compiler_runtime.bind(generated, evidence, used)
     for record in evidence["files"]:
         assert digest(record["actual_path"]) == {k: record[k] for k in ("bytes", "sha256")}
@@ -149,8 +157,8 @@ def bind(generated, evidence, projects, digest, save, root):
     argv, after_versions = versions(generated, "after", save)
     assert after_versions == evidence["before_versions"], "Tool/runtime versions changed during build"
     assert {v["Path"] for v in after_versions} == {r["actual_path"] for r in evidence["files"]}
-    proof = {**evidence, **native_runtime, "actual_compiler_calls": used, "actual_task_loader_lines": task_lines,
-             "actual_task_runtime_loads": runtime_lines,
+    proof = {**evidence, **native_runtime, **all_tasks, "actual_compiler_calls": used,
+             "actual_csc_task_loader_lines": task_lines, "actual_csc_task_runtime_loads": runtime_lines,
              "version_argv": argv, "versions": after_versions, "before_after_identical": True,
              "acceptance_evidence": False}
     save(generated / "compiler-tools.json", proof)
