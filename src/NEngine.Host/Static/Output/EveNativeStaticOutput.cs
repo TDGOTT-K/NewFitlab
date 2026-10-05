@@ -33,7 +33,7 @@ public static class EveNativeStaticOutput
         effectError = EffectError(error.EffectError)
     };
 
-    private static object? EffectError(EveDeclarativeEffectError? error) => error is null ? null : new
+    internal static object? EffectError(EveDeclarativeEffectError? error) => error is null ? null : new
     {
         category = error.Category.ToString(), code = error.Code, path = error.Path,
         modifierIndex = error.ModifierIndex, detail = error.Detail, source = Record(error.Source)
@@ -86,7 +86,7 @@ public static class EveNativeStaticOutput
         })
     };
 
-    private static object SemanticBinding(EveDeclarativeSemanticBinding binding) => new
+    internal static object SemanticBinding(EveDeclarativeSemanticBinding binding) => new
     {
         sourceId = binding.SourceId, effectId = binding.EffectId, modifierIndex = binding.ModifierIndex,
         targetAttribute = binding.TargetAttribute, bindingState = binding.BindingState.ToString(),
@@ -128,7 +128,7 @@ public static class EveNativeStaticOutput
         return new { record = Record(unit.Record), name = unit.Name };
     }
 
-    private static object Binding(EveStaticDataBinding binding) => new
+    internal static object Binding(EveStaticDataBinding binding) => new
     {
         format = binding.Format, sourceCommit = binding.SourceCommit, buildNumber = binding.BuildNumber,
         officialArchiveSha256 = binding.OfficialArchiveSha256, manifestSha256 = binding.ManifestSha256
@@ -140,7 +140,7 @@ public static class EveNativeStaticOutput
     private static object Query(StaticAttributeQuery query) => new
     { itemId = query.ItemId, attributeId = query.AttributeId, allowDeclaredDefault = query.AllowDeclaredDefault };
 
-    private static object Edge(EveDeclarativeEdge edge) => new
+    internal static object Edge(EveDeclarativeEdge edge) => new
     {
         id = edge.Id, sourceId = edge.SourceId, sourceAttribute = edge.SourceAttribute,
         targetId = edge.TargetId, targetAttribute = edge.TargetAttribute, operation = edge.Operation,
@@ -148,7 +148,7 @@ public static class EveNativeStaticOutput
         formula = edge.Formula
     };
 
-    private static object? Record(EveStaticRecord? record) => record is null ? null : new
+    internal static object? Record(EveStaticRecord? record) => record is null ? null : new
     {
         table = record.Table.ToString(), id = record.Id, status = record.Status.ToString(),
         sources = record.Sources.Select(s => new

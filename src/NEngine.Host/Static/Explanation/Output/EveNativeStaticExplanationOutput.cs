@@ -18,31 +18,34 @@ public static class EveNativeStaticExplanationOutput
             writer.WriteString("format", "native-static-explanation-output-v1");
             writer.WritePropertyName("result");
             writer.WriteRawValue(EveNativeStaticOutput.Serialize(new(result.InstanceAdmission,
-                result.GraphAdmission, result.Explanation?.Evaluation)));
+                result.GraphAdmission, result.Explanation?.Evaluation, result.Application,
+                result.QualificationPlanning, result.Qualification, result.ChargeValidation)));
             writer.WritePropertyName("explanation");
-            if (result.Explanation is not { } explanation) writer.WriteNullValue();
-            else
-            {
-                writer.WriteStartObject();
-                writer.WriteStartArray("events");
-                foreach (var action in explanation.Events) Event(writer, action);
-                writer.WriteEndArray();
-                writer.WriteStartArray("slots");
-                foreach (var slot in explanation.Slots) Slot(writer, slot);
-                writer.WriteEndArray();
-                writer.WriteStartArray("reads");
-                foreach (var read in explanation.Reads)
-                    JsonSerializer.Serialize(writer, new
-                    {
-                        requestIndex = read.RequestIndex, rootOrdinal = read.RootOrdinal, slot = read.Slot,
-                        key = Key(read.Key), resultRequestIndex = read.Result.RequestIndex
-                    });
-                writer.WriteEndArray();
-                writer.WriteEndObject();
-            }
+            WriteExplanation(writer, result.Explanation);
             writer.WriteEndObject();
         }
         return stream.ToArray();
+    }
+
+    internal static void WriteExplanation(Utf8JsonWriter writer, EveNativeQueryExplanation? explanation)
+    {
+        if (explanation is null) { writer.WriteNullValue(); return; }
+        writer.WriteStartObject();
+        writer.WriteStartArray("events");
+        foreach (var action in explanation.Events) Event(writer, action);
+        writer.WriteEndArray();
+        writer.WriteStartArray("slots");
+        foreach (var slot in explanation.Slots) Slot(writer, slot);
+        writer.WriteEndArray();
+        writer.WriteStartArray("reads");
+        foreach (var read in explanation.Reads)
+            JsonSerializer.Serialize(writer, new
+            {
+                requestIndex = read.RequestIndex, rootOrdinal = read.RootOrdinal, slot = read.Slot,
+                key = Key(read.Key), resultRequestIndex = read.Result.RequestIndex
+            });
+        writer.WriteEndArray();
+        writer.WriteEndObject();
     }
 
     private static void Event(Utf8JsonWriter writer, EveNativeExplanationEvent action)
