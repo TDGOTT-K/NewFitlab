@@ -172,3 +172,10 @@ publish 面向已审查的历史候选，不冒称它与后来改变的工作区
 路径逃逸、目标覆盖、旧回执与新 DLL 混用、历史证据损坏、错误批准 SHA/目标/作者均拒绝。
 批准发布逐文件字节一致，包括 CRLF、64位字符串、null 和来源顺序。二进制夹具是小字节
 文件，用于验证封存边界；不是实际 .NET 捕获或 PortablePDB 验收。测试不启动模型或 dotnet。
+# 精确历史源码入口
+
+T900为T168六例正式MixedTailReference/Approved/.bundle增补第二精确入口；原ReloadReference
+入口及批准绑定保持。tools/reference_source_policy.py仅累加两根各自完整核验的成员；
+manifest、历史runtime/源码、批准或目标绑定任一损坏时整体失败，邻接隐藏目录不获例外。
+不授予T168改工具/免检可编辑源码或提前发布；新候选仍须主控亲审具体manifest后批准。
+
