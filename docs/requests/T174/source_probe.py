@@ -4,7 +4,6 @@ import json
 import os
 from pathlib import Path
 import shutil
-import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -12,6 +11,9 @@ HERE = Path(__file__).resolve().parent
 OLD = Path("D:/AI/Workspaces/NewFitlab/.worktrees/T174-1")
 sys.path.insert(0, str(ROOT / "scripts"))
 from workboard.environment import prepare_environment, stored_environment
+from source_process import supervised
+from source_environment import boundaries
+SLOT = None
 
 
 def digest(path):
@@ -32,10 +34,8 @@ def snapshot():
 
 
 def run(argv, target, environment):
-    result = subprocess.run(argv, cwd=ROOT, env=environment, capture_output=True, encoding="utf-8", timeout=180)
-    target.with_suffix(".log").write_text(result.stdout + result.stderr, encoding="utf-8")
-    save(target, {"argv": argv, "exit_code": result.returncode, "acceptance_evidence": False})
-    assert result.returncode == 0, str(target)
+    receipt = supervised(argv, ROOT, target, save, environment=environment, slot=SLOT)
+    assert receipt["exit_code"] == 0 and not receipt["timed_out"] and receipt["log_complete"], str(target)
 
 
 def archive(evidence):
@@ -83,8 +83,9 @@ def main():
                     "references": len(refs), "missing_external": sorted(missing),
                     "recorded_analyzers": len(project.get("analyzers", [])), "argv": project["argv"]})
         save(evidence / "prior-audit.json", details)
-        prepare_environment(Path("D:/AI/Workspaces/NewFitlab"), ROOT, {"references": True},
-                            project="docs/requests/T174/Capture.csproj", output=evidence / "prepare")
+        with boundaries(ROOT, evidence / "environment-boundaries", save):
+            prepare_environment(Path("D:/AI/Workspaces/NewFitlab"), ROOT, {"references": True},
+                                project="docs/requests/T174/Capture.csproj", output=evidence / "prepare")
         environment = {**os.environ, **stored_environment(ROOT)}
         run([sys.executable, str(HERE / "build_identity.py"), round_name], evidence / "identity-build.json",
             environment)

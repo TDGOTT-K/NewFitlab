@@ -5,9 +5,9 @@ import os
 from pathlib import Path
 import re
 import shutil
-import subprocess
 import compiler_runtime
 import compiler_tasks
+from source_process import capture
 
 
 def native_environment():
@@ -72,13 +72,10 @@ def versions(generated, phase, save):
     argv = [shutil.which("pwsh"), "-NoProfile", "-File",
             str(root / "docs/requests/T174/compiler_tool_versions.ps1"), "-Inventory", str(inventory)]
     assert argv[0], "Existing PowerShell is required for tool PE/file version evidence"
-    result = subprocess.run(argv, cwd=root, capture_output=True, text=True, encoding="utf-8")
-    (generated / ("compiler-tool-versions-" + phase + ".log")).write_text(
-        result.stdout + result.stderr, encoding="utf-8")
-    save(generated / ("compiler-tool-versions-" + phase + "-run.json"), {"argv": argv,
-        "exit_code": result.returncode, "acceptance_evidence": False})
+    label = "compiler-tool-versions-" + phase
+    result = capture(argv, root, generated, label, save, receipt=generated / (label + "-run.json"))
     assert result.returncode == 0, "Tool version collection failed: " + phase
-    value = json.loads(result.stdout)
+    value = json.loads(result.stdout.decode("utf-8-sig"))
     save(generated / ("compiler-tool-versions-" + phase + ".json"), value)
     return argv, value
 
