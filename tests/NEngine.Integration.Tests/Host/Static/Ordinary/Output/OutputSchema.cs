@@ -89,6 +89,8 @@ internal static class OutputSchema
         "EveOrdinaryQualificationResult" => "Plan#qualificationPlan Scope IsComplete PermitsUserReads Failure "
             + "Diagnostics Warnings Resources Reads CompletedWeaponChecks CompletedMissileFlights "
             + "CompletedWeaponTails evaluationQualification=$history",
+        "EveOrdinaryEmptyDroneBay" => "CapacityCubicMeters BandwidthMegabitsPerSecond MaximumActive "
+            + "ControlRangeMeters CountRead RangeRead CapacityRead BandwidthRead Reads",
         "EveOrdinaryQualificationFailure" => "Kind Code Message ReadIndex Attempt Capability Details Issues "
             + "WeaponContext ReloadContext",
         "EveOrdinaryQualificationDiagnostic" => "Code Message InstanceId Details Origin Sources",
@@ -122,4 +124,5 @@ internal static class OutputSchema
 
     internal const string Pair = "PairIndex ModuleIndex ModuleInstanceIndex ChargeInstanceIndex Module#id Charge#id";
     internal const string Plan = "InputSha256 Binding SubsetSha256 SourceManifestSha256";
+    internal static string Scope6Qualification => For("EveOrdinaryQualificationResult") + " DroneBay";
 }
