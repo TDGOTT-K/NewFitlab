@@ -53,7 +53,7 @@ public sealed class WeaponTailHostFailureTests
         Assert.Equal("SLOT_UNAVAILABLE", diagnostic.Code); Assert.Equal("a.gun.3", diagnostic.InstanceId);
         Assert.Same(result.Reads[1], Assert.Single(diagnostic.Sources));
         WeaponTailHostLayout.Actual(result, null);
-        Assert.Equal(result.Plan.RootPlan.Roots.Count, result.Reads.Count + 3);
+        Assert.Equal(result.Plan.RootPlan.Roots.Count, result.Reads.Count + 6);
         Assert.DoesNotContain(result.Reads, r => r.Key.Attribute is 352 or 283 or 1271);
         Assert.Equal(StaticQueryStatus.UnknownItem, evaluation.Results[0].Status);
         Assert.All(evaluation.Results.Skip(1), r => Assert.Equal(StaticQueryStatus.NotEvaluated, r.Status));

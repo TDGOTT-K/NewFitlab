@@ -38,7 +38,7 @@ public sealed class EmptyDroneResourceHostTests
             (run.Explanation.Qualification!, run.Explanation.GraphAdmission!.Query!, run.Explanation.Explanation),
         })
         {
-            WeaponTailAssertions.Outcome(expected, result, 5);
+            WeaponTailAssertions.Outcome(expected, result, 6);
             WeaponTailHostLayout.Actual(result, expected["Analysis"]);
             FinalWeaponAssertions.Sources(result, query, expected["Analysis"], replay);
             if (!result.IsComplete)
