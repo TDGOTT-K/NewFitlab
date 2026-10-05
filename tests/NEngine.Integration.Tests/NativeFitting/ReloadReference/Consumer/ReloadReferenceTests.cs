@@ -33,16 +33,15 @@ public sealed class ReloadReferenceTests
             Assert.Null(data.Error); Assert.NotNull(data.Data);
             var instance = EveFitInstanceAdmission.Compile(input, data.Data);
             Assert.Null(instance.Error); Assert.NotNull(instance.Plan);
-            var admission = ReloadObservation.Node(new
+            var admission = new
             {
                 T113Failure = data.Error, T114Failure = instance.Error,
                 T113Admitted = data.Data is not null, T114Admitted = instance.Plan is not null,
                 Data = data.Data, Plan = instance.Plan,
-            });
-            HullJson.Equal(Read(directory, "admission.json"), admission, c.Id + "/complete-admission");
+            };
+            ReloadFullJson.Equal(Path.Combine(directory, "admission.json.gz"), admission);
             using var fixture = new WeaponFixture(files, input);
-            HullJson.Equal(Read(directory, "fixture-plan.json"), ReloadObservation.Node(fixture.Plan),
-                c.Id + "/full-plan");
+            ReloadFullJson.Equal(Path.Combine(directory, "fixture-plan.json.gz"), fixture.Plan);
             var actual = ReloadObservation.Observe(fixture, input);
             var expected = Read(directory, "observed.json");
             HullJson.Equal(expected, actual, c.Id + "/complete-public-results-and-sources");

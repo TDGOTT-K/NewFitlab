@@ -1,0 +1,5120 @@
+{
+    "2560": {
+        "displayNameID": 1038311, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Horde Mode - Warp Drive Blocker", 
+        "operationName": "ModAdd", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 104
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "Hide"
+    }, 
+    "2561": {
+        "displayNameID": 1038313, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Horde Mode - Cloaking Devices Blocker", 
+        "operationName": "ModAdd", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 2454
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "Hide"
+    }, 
+    "2562": {
+        "displayNameID": 1038948, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "ChaosDungeon1 - Prefix Hybrid Damage Bonus", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 64, 
+                "skillID": 3301
+            }, 
+            {
+                "dogmaAttributeID": 64, 
+                "skillID": 3304
+            }, 
+            {
+                "dogmaAttributeID": 64, 
+                "skillID": 3307
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "3": {
+        "displayNameID": 517442, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Velocity penalty", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 3171
+            }
+        ], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2564": {
+        "displayNameID": 1038955, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "ChaosDungeon3 - Prefix Projectile Turret Damage", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 64, 
+                "skillID": 3302
+            }, 
+            {
+                "dogmaAttributeID": 64, 
+                "skillID": 3305
+            }, 
+            {
+                "dogmaAttributeID": 64, 
+                "skillID": 3308
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2565": {
+        "displayNameID": 1038958, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "ChaosDungeon4 - Prefix Disintegrator Damage", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 64, 
+                "skillID": 47870
+            }, 
+            {
+                "dogmaAttributeID": 64, 
+                "skillID": 47871
+            }, 
+            {
+                "dogmaAttributeID": 64, 
+                "skillID": 47872
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2566": {
+        "displayNameID": 1038961, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "ChaosDungeon5 - Prefix Vorton Projector Damage", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 64, 
+                "skillID": 54826
+            }, 
+            {
+                "dogmaAttributeID": 64, 
+                "skillID": 55034
+            }, 
+            {
+                "dogmaAttributeID": 64, 
+                "skillID": 55035
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "7": {
+        "displayNameID": 517856, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "QA Anti-targeting debuff", 
+        "operationName": "PostAssignment", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 192
+            }
+        ], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "8": {
+        "displayNameID": 518605, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "PANIC: Shield Resistance", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 271
+            }, 
+            {
+                "dogmaAttributeID": 272
+            }, 
+            {
+                "dogmaAttributeID": 273
+            }, 
+            {
+                "dogmaAttributeID": 274
+            }
+        ], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowInverted"
+    }, 
+    "2569": {
+        "displayNameID": 1038966, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "ChaosDungeon8 - suffix local shield boost amount", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 68, 
+                "skillID": 3416
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2570": {
+        "displayNameID": 1038967, 
+        "locationGroupModifiers": [
+            {
+                "dogmaAttributeID": 68, 
+                "groupID": 41
+            }, 
+            {
+                "dogmaAttributeID": 68, 
+                "groupID": 1697
+            }, 
+            {
+                "dogmaAttributeID": 84, 
+                "groupID": 325
+            }, 
+            {
+                "dogmaAttributeID": 84, 
+                "groupID": 1698
+            }, 
+            {
+                "dogmaAttributeID": 84, 
+                "groupID": 2018
+            }
+        ], 
+        "developerDescription": "ChaosDungeon9 - Suffix Remote Repair Effectiveness", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "11": {
+        "displayNameID": 518698, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Shield Burst: Active Shielding: Repair Duration/Capacitor", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 6, 
+                "skillID": 3416
+            }, 
+            {
+                "dogmaAttributeID": 6, 
+                "skillID": 3422
+            }, 
+            {
+                "dogmaAttributeID": 6, 
+                "skillID": 24571
+            }, 
+            {
+                "dogmaAttributeID": 73, 
+                "skillID": 3416
+            }, 
+            {
+                "dogmaAttributeID": 73, 
+                "skillID": 3422
+            }, 
+            {
+                "dogmaAttributeID": 73, 
+                "skillID": 24571
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2572": {
+        "displayNameID": 1038969, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "ChaosDungeon11 - Suffix Polarization Effect", 
+        "operationName": "PostAssignment", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 109
+            }, 
+            {
+                "dogmaAttributeID": 110
+            }, 
+            {
+                "dogmaAttributeID": 111
+            }, 
+            {
+                "dogmaAttributeID": 113
+            }, 
+            {
+                "dogmaAttributeID": 267
+            }, 
+            {
+                "dogmaAttributeID": 268
+            }, 
+            {
+                "dogmaAttributeID": 269
+            }, 
+            {
+                "dogmaAttributeID": 270
+            }, 
+            {
+                "dogmaAttributeID": 271
+            }, 
+            {
+                "dogmaAttributeID": 272
+            }, 
+            {
+                "dogmaAttributeID": 273
+            }, 
+            {
+                "dogmaAttributeID": 274
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "Hide"
+    }, 
+    "2": {
+        "locationGroupModifiers": [], 
+        "developerDescription": "[PROTOTYPE]Test Boost Speed", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 37
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "14": {
+        "displayNameID": 518710, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Armor Burst: Rapid Repair: Repair Duration/Capacitor", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 6, 
+                "skillID": 3393
+            }, 
+            {
+                "dogmaAttributeID": 6, 
+                "skillID": 16069
+            }, 
+            {
+                "dogmaAttributeID": 6, 
+                "skillID": 24568
+            }, 
+            {
+                "dogmaAttributeID": 73, 
+                "skillID": 3393
+            }, 
+            {
+                "dogmaAttributeID": 73, 
+                "skillID": 16069
+            }, 
+            {
+                "dogmaAttributeID": 73, 
+                "skillID": 24568
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "15": {
+        "displayNameID": 518711, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Armor Burst: Armor Reinforcement: Armor HP", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 265
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2576": {
+        "displayNameID": 1038973, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "ChaosDungeon15 - Implicit max target range chad mode forced", 
+        "operationName": "PostAssignment", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 76
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "Hide"
+    }, 
+    "2577": {
+        "displayNameID": 1038974, 
+        "locationGroupModifiers": [
+            {
+                "dogmaAttributeID": 54, 
+                "groupID": 65
+            }
+        ], 
+        "developerDescription": "ChaosDungeon16 - Implicit longer range webs but reduced strength", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2578": {
+        "displayNameID": 1038975, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "ChaosDungeon17 - Implicit Afterburner speed bonus for everyone", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 20, 
+                "skillID": 3450
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2579": {
+        "displayNameID": 1038978, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "ChaosDungeon18 - Implicit all ships have increased top speed but reduced agility", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 37
+            }, 
+            {
+                "dogmaAttributeID": 70
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "20": {
+        "displayNameID": 518716, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Skirmish Burst: Evasive Maneuvers: Signature Radius", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 552
+            }
+        ], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "21": {
+        "displayNameID": 518717, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Skirmish Burst: Interdiction Maneuvers: Tackle Range", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 54, 
+                "skillID": 3435
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "22": {
+        "displayNameID": 518718, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Skirmish Burst: Rapid Deployment: AB/MWD Speed Increase", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 20, 
+                "skillID": 3450
+            }, 
+            {
+                "dogmaAttributeID": 20, 
+                "skillID": 3454
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "23": {
+        "displayNameID": 518720, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Mining Burst: Mining Laser Field Enhancement: Mining Range", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 54, 
+                "skillID": 3386
+            }, 
+            {
+                "dogmaAttributeID": 54, 
+                "skillID": 16281
+            }, 
+            {
+                "dogmaAttributeID": 54, 
+                "skillID": 25544
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "24": {
+        "displayNameID": 518721, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Mining Burst: Mining Laser Optimization: Mining Capacitor/Duration", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 6, 
+                "skillID": 3386
+            }, 
+            {
+                "dogmaAttributeID": 6, 
+                "skillID": 16281
+            }, 
+            {
+                "dogmaAttributeID": 6, 
+                "skillID": 25544
+            }, 
+            {
+                "dogmaAttributeID": 73, 
+                "skillID": 3386
+            }, 
+            {
+                "dogmaAttributeID": 73, 
+                "skillID": 16281
+            }, 
+            {
+                "dogmaAttributeID": 73, 
+                "skillID": 25544
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "25": {
+        "displayNameID": 518722, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Mining Burst: Mining Equipment Preservation: Crystal Volatility", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 783, 
+                "skillID": 3386
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "26": {
+        "displayNameID": 519020, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Information Burst: Sensor Optimization: Targeting Range", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 76
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "27": {
+        "displayNameID": 519288, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Stasis Webification Burst", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 37
+            }
+        ], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "28": {
+        "displayNameID": 519290, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Weapon Disruption Burst: Turret Max Range", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 54, 
+                "skillID": 3300
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2589": {
+        "displayNameID": 1039964, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Capsuleer Day Amarr Warp Speed", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 600
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "30": {
+        "displayNameID": 519291, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Weapon Disruption Burst: Turret Tracking", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 160, 
+                "skillID": 3300
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "31": {
+        "displayNameID": 519295, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Weapon Disruption Burst: Missile Velocity", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 37, 
+                "skillID": 3319
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "32": {
+        "displayNameID": 519298, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Weapon Disruption Burst: Missile Duration", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 281, 
+                "skillID": 3319
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "33": {
+        "displayNameID": 519292, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Weapon Disruption Burst: Missile Explosion Velocity", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 653, 
+                "skillID": 3319
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "34": {
+        "displayNameID": 519293, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Weapon Disruption Burst: Missile Explosion Radius", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 654, 
+                "skillID": 3319
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2595": {
+        "displayNameID": 1042587, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Horde Mode - Light Fighter Damage Bonus", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 6182
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "36": {
+        "displayNameID": 519297, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Sensor Dampening Burst: Max Target Range", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 76
+            }
+        ], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2597": {
+        "displayNameID": 1042585, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Horde Mode - Turret Optimal Range Bonus", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 54, 
+                "skillID": 3300
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "38": {
+        "displayNameID": 519329, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "ECM Burst", 
+        "operationName": "PostAssignment", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 192
+            }
+        ], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "39": {
+        "displayNameID": 521911, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Avatar Effect Generator : Capacitor Recharge bonus", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 55
+            }
+        ], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2600": {
+        "displayNameID": 1047249, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "BPDC Damage Received Percentage", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 6255
+            }
+        ], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2601": {
+        "displayNameID": 1047373, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "AIR Epic Arc - Capacitor Recharge", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 55
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowInverted"
+    }, 
+    "42": {
+        "displayNameID": 521916, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Erebus Effect Generator : Armor HP bonus", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 265
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2567": {
+        "displayNameID": 1038964, 
+        "locationGroupModifiers": [
+            {
+                "dogmaAttributeID": 51, 
+                "groupID": 507
+            }, 
+            {
+                "dogmaAttributeID": 51, 
+                "groupID": 508
+            }, 
+            {
+                "dogmaAttributeID": 51, 
+                "groupID": 771
+            }
+        ], 
+        "developerDescription": "ChaosDungeon6 - prefix Rocket + HAM + torpedo only ", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowInverted"
+    }, 
+    "44": {
+        "displayNameID": 521918, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Erebus Effect Generator : Thermal resistance penalty", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 110
+            }, 
+            {
+                "dogmaAttributeID": 270
+            }, 
+            {
+                "dogmaAttributeID": 274
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowInverted"
+    }, 
+    "45": {
+        "displayNameID": 521921, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Ragnarok Effect Generator : Signature Radius bonus", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 552
+            }
+        ], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "46": {
+        "displayNameID": 521919, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Ragnarok Effect Generator : Thermal resistance bonus", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 110
+            }, 
+            {
+                "dogmaAttributeID": 270
+            }, 
+            {
+                "dogmaAttributeID": 274
+            }
+        ], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowInverted"
+    }, 
+    "93": {
+        "displayNameID": 534979, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Weather_xenon_gas_explosive_resistance_penalty", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 111
+            }, 
+            {
+                "dogmaAttributeID": 268
+            }, 
+            {
+                "dogmaAttributeID": 272
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowInverted"
+    }, 
+    "48": {
+        "displayNameID": 521924, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Leviathan Effect Generator : Shield HP bonus", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 263
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2568": {
+        "displayNameID": 1038965, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "ChaosDungeon7 - suffix local armor repair amount", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 84, 
+                "skillID": 3393
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "50": {
+        "displayNameID": 521923, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Leviathan Effect Generator : Kinetic resistance penalty", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 109
+            }, 
+            {
+                "dogmaAttributeID": 269
+            }, 
+            {
+                "dogmaAttributeID": 273
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowInverted"
+    }, 
+    "51": {
+        "displayNameID": 522403, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Avatar Effect Generator : Velocity penalty", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 37
+            }
+        ], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "52": {
+        "displayNameID": 522404, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Erebus Effect Generator : Shield RR penalty", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 68, 
+                "skillID": 3422
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "53": {
+        "displayNameID": 522405, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Leviathan Effect Generator : Armor RR penalty", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 84, 
+                "skillID": 16069
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "54": {
+        "displayNameID": 522406, 
+        "locationGroupModifiers": [
+            {
+                "dogmaAttributeID": 54, 
+                "groupID": 53
+            }, 
+            {
+                "dogmaAttributeID": 54, 
+                "groupID": 74
+            }
+        ], 
+        "developerDescription": "Ragnarok Effect Generator : Laser and Hybrid Optimal penalty", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "55": {
+        "displayNameID": 522786, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "PANIC: Scan Resolution penalty", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 564
+            }
+        ], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2104": {
+        "displayNameID": 553815, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Wreck Warp Scramble", 
+        "operationName": "ModAdd", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 104
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "Hide"
+    }, 
+    "57": {
+        "displayNameID": 522788, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Disallow tether", 
+        "operationName": "ModAdd", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 2343
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "Hide"
+    }, 
+    "2106": {
+        "locationGroupModifiers": [], 
+        "developerDescription": "ESS: Disables MJDs + MWDs", 
+        "operationName": "ModAdd", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 1349, 
+                "skillID": 3454
+            }, 
+            {
+                "dogmaAttributeID": 1349, 
+                "skillID": 4385
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "Hide"
+    }, 
+    "59": {
+        "displayNameID": 522815, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "PANIC: Disallow weapons", 
+        "operationName": "PostAssignment", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 1349, 
+                "skillID": 3300
+            }, 
+            {
+                "dogmaAttributeID": 1349, 
+                "skillID": 3319
+            }, 
+            {
+                "dogmaAttributeID": 1349, 
+                "skillID": 3421
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "Hide"
+    }, 
+    "60": {
+        "displayNameID": 522819, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Skirmish Burst: Evasive Maneuvers: Agility", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 70
+            }
+        ], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowInverted"
+    }, 
+    "61": {
+        "displayNameID": 522901, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "PANIC: Disallow entosis", 
+        "operationName": "PostAssignment", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 1349, 
+                "skillID": 24242
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "Hide"
+    }, 
+    "2110": {
+        "displayNameID": 574787, 
+        "locationGroupModifiers": [
+            {
+                "dogmaAttributeID": 20, 
+                "groupID": 65
+            }
+        ], 
+        "developerDescription": "Webifier Strength Bonus", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2111": {
+        "displayNameID": 576030, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Proving Thermal and Kinetic Missile Damage Bonuus", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 117, 
+                "skillID": 3319
+            }, 
+            {
+                "dogmaAttributeID": 118, 
+                "skillID": 3319
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2112": {
+        "locationGroupModifiers": [], 
+        "developerDescription": "Proving Remote Assistance/Repair Impedance", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 2116
+            }, 
+            {
+                "dogmaAttributeID": 2135
+            }
+        ], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2113": {
+        "displayNameID": 580046, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Stabilized cloak to prevent decloak bursts", 
+        "operationName": "ModAdd", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 3117
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "Hide"
+    }, 
+    "2571": {
+        "displayNameID": 1038968, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "ChaosDungeon10 - Suffix Signature Radius Reduction", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 552
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowInverted"
+    }, 
+    "97": {
+        "displayNameID": 534987, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Weather_darkness_turret_range_penalty", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 54, 
+                "skillID": 3300
+            }, 
+            {
+                "dogmaAttributeID": 158, 
+                "skillID": 3300
+            }
+        ], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 54
+            }, 
+            {
+                "dogmaAttributeID": 158
+            }
+        ], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "12": {
+        "displayNameID": 518699, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Shield Burst: Shield Extension: Shield HP", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 263
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "98": {
+        "displayNameID": 534988, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Weather_darkness_velocity_bonus", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 37
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "13": {
+        "displayNameID": 518709, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Armor Burst: Armor Energizing: Armor Resistance", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 267
+            }, 
+            {
+                "dogmaAttributeID": 268
+            }, 
+            {
+                "dogmaAttributeID": 269
+            }, 
+            {
+                "dogmaAttributeID": 270
+            }
+        ], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowInverted"
+    }, 
+    "80": {
+        "displayNameID": 532902, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "AOE_Beacon_caustic_cloud_inertia", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 70
+            }
+        ], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "81": {
+        "displayNameID": 532901, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "AOE_Beacon_caustic_cloud_velocity", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 37
+            }
+        ], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "99": {
+        "displayNameID": 535078, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Weather_caustic_toxin_kinetic_resistance_penalty", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 109
+            }, 
+            {
+                "dogmaAttributeID": 269
+            }, 
+            {
+                "dogmaAttributeID": 273
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowInverted"
+    }, 
+    "84": {
+        "displayNameID": 532937, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "AOE_Beacon_trig_platform_tracking_speed", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 160, 
+                "skillID": 3300
+            }
+        ], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 160
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2574": {
+        "displayNameID": 1038971, 
+        "locationGroupModifiers": [
+            {
+                "dogmaAttributeID": 68, 
+                "groupID": 1697
+            }, 
+            {
+                "dogmaAttributeID": 84, 
+                "groupID": 1698
+            }
+        ], 
+        "developerDescription": "ChaosDungeon13 - Suffix Ancillary Remote Repair Effect", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "88": {
+        "displayNameID": 533827, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "AOE_Beacon_filament_cloud_shield_booster_shield_bonus", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 68, 
+                "skillID": 3416
+            }
+        ], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 2498
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "89": {
+        "displayNameID": 533828, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "AOE_Beacon_filament_cloud_shield_booster_duration", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 73, 
+                "skillID": 3416
+            }
+        ], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 2495
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowInverted"
+    }, 
+    "90": {
+        "displayNameID": 534977, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Weather_electric_storm_EM_resistance_penalty", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 113
+            }, 
+            {
+                "dogmaAttributeID": 267
+            }, 
+            {
+                "dogmaAttributeID": 271
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowInverted"
+    }, 
+    "2575": {
+        "displayNameID": 1038972, 
+        "locationGroupModifiers": [
+            {
+                "dogmaAttributeID": 238, 
+                "groupID": 201
+            }, 
+            {
+                "dogmaAttributeID": 239, 
+                "groupID": 201
+            }, 
+            {
+                "dogmaAttributeID": 240, 
+                "groupID": 201
+            }, 
+            {
+                "dogmaAttributeID": 241, 
+                "groupID": 201
+            }
+        ], 
+        "developerDescription": "ChaosDungeon14 - ECM Module Strength Increase", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2140": {
+        "displayNameID": 583780, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Proving Overheat Bonus - No EWAR", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [
+            {
+                "dogmaAttributeID": 1181
+            }, 
+            {
+                "dogmaAttributeID": 1205
+            }, 
+            {
+                "dogmaAttributeID": 1206
+            }, 
+            {
+                "dogmaAttributeID": 1208
+            }, 
+            {
+                "dogmaAttributeID": 1210
+            }, 
+            {
+                "dogmaAttributeID": 1222
+            }, 
+            {
+                "dogmaAttributeID": 1223
+            }, 
+            {
+                "dogmaAttributeID": 1230
+            }, 
+            {
+                "dogmaAttributeID": 1231
+            }
+        ], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2141": {
+        "displayNameID": 587608, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Link-with-ship damage resistance bonus", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 109
+            }, 
+            {
+                "dogmaAttributeID": 110
+            }, 
+            {
+                "dogmaAttributeID": 111
+            }, 
+            {
+                "dogmaAttributeID": 113
+            }, 
+            {
+                "dogmaAttributeID": 267
+            }, 
+            {
+                "dogmaAttributeID": 268
+            }, 
+            {
+                "dogmaAttributeID": 269
+            }, 
+            {
+                "dogmaAttributeID": 270
+            }, 
+            {
+                "dogmaAttributeID": 271
+            }, 
+            {
+                "dogmaAttributeID": 272
+            }, 
+            {
+                "dogmaAttributeID": 273
+            }, 
+            {
+                "dogmaAttributeID": 274
+            }
+        ], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowInverted"
+    }, 
+    "2142": {
+        "displayNameID": 588970, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Small Energy Turret Damage Bonus", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 64, 
+                "skillID": 3303
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2143": {
+        "displayNameID": 588971, 
+        "locationGroupModifiers": [
+            {
+                "dogmaAttributeID": 90, 
+                "groupID": 68
+            }, 
+            {
+                "dogmaAttributeID": 97, 
+                "groupID": 71
+            }
+        ], 
+        "developerDescription": "Nos and Neut Drain Bonus", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2144": {
+        "displayNameID": 589384, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Proving Turret Damage Bonus", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 64, 
+                "skillID": 3300
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2145": {
+        "displayNameID": 589393, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Proving Missile Damage Bonus", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 114, 
+                "skillID": 3319
+            }, 
+            {
+                "dogmaAttributeID": 116, 
+                "skillID": 3319
+            }, 
+            {
+                "dogmaAttributeID": 117, 
+                "skillID": 3319
+            }, 
+            {
+                "dogmaAttributeID": 118, 
+                "skillID": 3319
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2146": {
+        "displayNameID": 591759, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Proving Afterburner Speed Bonus", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 20, 
+                "skillID": 3450
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2147": {
+        "displayNameID": 592692, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "SpacetimeNexusVelocity", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 37
+            }
+        ], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2148": {
+        "displayNameID": 592693, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "SpacetimeNexusInertia", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 70
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2149": {
+        "displayNameID": 592694, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "SpacetimeNexusCapShieldRecharge", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 55
+            }, 
+            {
+                "dogmaAttributeID": 479
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowInverted"
+    }, 
+    "2150": {
+        "displayNameID": 592695, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "SpacetimeNexusModuleCycle", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [
+            {
+                "dogmaAttributeID": 51
+            }, 
+            {
+                "dogmaAttributeID": 73
+            }, 
+            {
+                "dogmaAttributeID": 1795
+            }
+        ], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowInverted"
+    }, 
+    "2151": {
+        "displayNameID": 593084, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "SpacetimeNexusTracking", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 160, 
+                "skillID": 3300
+            }, 
+            {
+                "dogmaAttributeID": 653, 
+                "skillID": 3319
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2152": {
+        "displayNameID": 594653, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Proving HP Addition", 
+        "operationName": "ModAdd", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 9
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2153": {
+        "displayNameID": 594691, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Proving Turret Tracking", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 160, 
+                "skillID": 3300
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2154": {
+        "displayNameID": 594692, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Proving Turret Falloff", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 158, 
+                "skillID": 3300
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2155": {
+        "locationGroupModifiers": [], 
+        "developerDescription": "[AIR] Mining amount penelty", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 77, 
+                "skillID": 3386
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "18": {
+        "displayNameID": 518715, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Information Burst: Electronic Hardening: Sensor Strength", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 208
+            }, 
+            {
+                "dogmaAttributeID": 209
+            }, 
+            {
+                "dogmaAttributeID": 210
+            }, 
+            {
+                "dogmaAttributeID": 211
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2158": {
+        "displayNameID": 596685, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Proving Turret Optimal", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 54, 
+                "skillID": 3300
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2159": {
+        "displayNameID": 596686, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Proving Turret Cap Use", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 6, 
+                "skillID": 3300
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2160": {
+        "displayNameID": 597492, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Proving HP All", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 9
+            }, 
+            {
+                "dogmaAttributeID": 263
+            }, 
+            {
+                "dogmaAttributeID": 265
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2161": {
+        "displayNameID": 597614, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Proving Velocity Bonus", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 37
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2162": {
+        "displayNameID": 597615, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Proving Inertia Penalty", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 70
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2163": {
+        "displayNameID": 597616, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Proving Capacitor Bonus", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 482
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2164": {
+        "displayNameID": 597617, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Proving Armor/Shield HP Bonus", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 263
+            }, 
+            {
+                "dogmaAttributeID": 265
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2165": {
+        "displayNameID": 597618, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Proving Missile Flight Time Bonus", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 281, 
+                "skillID": 3319
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2166": {
+        "displayNameID": 597619, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Proving Mass Increase", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 4
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2167": {
+        "displayNameID": 597771, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "SpacetimeNexusCapRecharge", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 55
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowInverted"
+    }, 
+    "2168": {
+        "displayNameID": 597772, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "SpacetimeNexusSigRadius", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 552
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2169": {
+        "displayNameID": 597773, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "SpacetimeNexusTurretMissileDamage", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 64, 
+                "skillID": 3300
+            }, 
+            {
+                "dogmaAttributeID": 114, 
+                "skillID": 3319
+            }, 
+            {
+                "dogmaAttributeID": 116, 
+                "skillID": 3319
+            }, 
+            {
+                "dogmaAttributeID": 117, 
+                "skillID": 3319
+            }, 
+            {
+                "dogmaAttributeID": 118, 
+                "skillID": 3319
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2171": {
+        "displayNameID": 600979, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Proving Sensor Strength Bonus", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 208
+            }, 
+            {
+                "dogmaAttributeID": 209
+            }, 
+            {
+                "dogmaAttributeID": 210
+            }, 
+            {
+                "dogmaAttributeID": 211
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2172": {
+        "displayNameID": 600983, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Proving Signature Radius Bonus", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 552
+            }
+        ], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2174": {
+        "displayNameID": 532898, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "AOE_Beacon_proving_tachyon_signatureradius_cloud", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 552
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2581": {
+        "displayNameID": 1038980, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "ChaosDungeon20 - Implicit Overheating Bonus - Includes Ewar", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [
+            {
+                "dogmaAttributeID": 1181
+            }, 
+            {
+                "dogmaAttributeID": 1205
+            }, 
+            {
+                "dogmaAttributeID": 1206
+            }, 
+            {
+                "dogmaAttributeID": 1208
+            }, 
+            {
+                "dogmaAttributeID": 1210
+            }, 
+            {
+                "dogmaAttributeID": 1222
+            }, 
+            {
+                "dogmaAttributeID": 1223
+            }, 
+            {
+                "dogmaAttributeID": 1225
+            }, 
+            {
+                "dogmaAttributeID": 1226
+            }, 
+            {
+                "dogmaAttributeID": 1230
+            }, 
+            {
+                "dogmaAttributeID": 1231
+            }, 
+            {
+                "dogmaAttributeID": 1935
+            }, 
+            {
+                "dogmaAttributeID": 1936
+            }, 
+            {
+                "dogmaAttributeID": 1937
+            }
+        ], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2176": {
+        "displayNameID": 629466, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Proving Armor HP Addition", 
+        "operationName": "ModAdd", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 265
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2177": {
+        "displayNameID": 629467, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Proving Shield HP Addition", 
+        "operationName": "ModAdd", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 263
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2178": {
+        "displayNameID": 631461, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Proving Kinetic Missile Damage Bonuus", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 117, 
+                "skillID": 3319
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2179": {
+        "displayNameID": 631462, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Proving Small Hybrid Turret Damage Bonus", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 64, 
+                "skillID": 3301
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2180": {
+        "displayNameID": 631463, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Proving Small Hybrid Turret Optimal Bonus", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 54, 
+                "skillID": 3301
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2582": {
+        "locationGroupModifiers": [
+            {
+                "dogmaAttributeID": 20, 
+                "groupID": 65
+            }
+        ], 
+        "developerDescription": "Chaos Dungeon 16 - Reduced Web Strength (used with the other dbuff ID)", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "Hide"
+    }, 
+    "1": {
+        "locationGroupModifiers": [
+            {
+                "dogmaAttributeID": 20, 
+                "groupID": 46
+            }, 
+            {
+                "dogmaAttributeID": 105, 
+                "groupID": 52
+            }
+        ], 
+        "developerDescription": "[PROTOTYPE]Test Multi Buff", 
+        "operationName": "PostMul", 
+        "locationModifiers": [
+            {
+                "dogmaAttributeID": 68
+            }, 
+            {
+                "dogmaAttributeID": 84
+            }
+        ], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 6, 
+                "skillID": 3427
+            }, 
+            {
+                "dogmaAttributeID": 54, 
+                "skillID": 3305
+            }
+        ], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 37
+            }, 
+            {
+                "dogmaAttributeID": 76
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2184": {
+        "locationGroupModifiers": [], 
+        "developerDescription": "Proving Nos Override", 
+        "operationName": "PostAssignment", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 1945
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2185": {
+        "displayNameID": 639276, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Tethering Restricted By Security", 
+        "operationName": "ModAdd", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 2343
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "Hide"
+    }, 
+    "2186": {
+        "displayNameID": 639612, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Proving AB/MWD Speed Increase", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 20, 
+                "skillID": 3450
+            }, 
+            {
+                "dogmaAttributeID": 20, 
+                "skillID": 3454
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2583": {
+        "displayNameID": 1039934, 
+        "locationGroupModifiers": [
+            {
+                "dogmaAttributeID": 64, 
+                "groupID": 53
+            }
+        ], 
+        "developerDescription": "Capsuleer Day - Energy Weapon Damage", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2584": {
+        "displayNameID": 1039935, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Capsuleer Day Armor Resist", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 265
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2585": {
+        "displayNameID": 1039936, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Capsuleer Day - Missile Laucher Rate of Fire", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 51, 
+                "skillID": 3319
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2201": {
+        "displayNameID": 662014, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Remote Repair Impedance", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 2116
+            }, 
+            {
+                "dogmaAttributeID": 6463
+            }
+        ], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "5": {
+        "displayNameID": 517760, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Disallow Cloak", 
+        "operationName": "ModAdd", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 2454
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "Hide"
+    }, 
+    "2586": {
+        "displayNameID": 1039937, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Capsuleer Day - Shield HP", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 263
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2587": {
+        "displayNameID": 1039940, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Capsuleer Day - Projectile Turret Falloff", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 158, 
+                "skillID": 3302
+            }, 
+            {
+                "dogmaAttributeID": 158, 
+                "skillID": 3305
+            }, 
+            {
+                "dogmaAttributeID": 158, 
+                "skillID": 3308
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2588": {
+        "displayNameID": 1039941, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Capsuleer Day - Velocity", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 37
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2580": {
+        "displayNameID": 1038979, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "ChaosDungeon19 - Implicit heat damage reduction", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [
+            {
+                "dogmaAttributeID": 1211
+            }
+        ], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "29": {
+        "displayNameID": 519294, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Weapon Disruption Burst: Turret Falloff Range", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 158, 
+                "skillID": 3300
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2563": {
+        "displayNameID": 1038952, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "ChaosDungeon2 - Prefix Energy Turret Damage", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 64, 
+                "skillID": 3303
+            }, 
+            {
+                "dogmaAttributeID": 64, 
+                "skillID": 3306
+            }, 
+            {
+                "dogmaAttributeID": 64, 
+                "skillID": 3309
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2590": {
+        "displayNameID": 1039965, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Capsuleer Day Caldari Warp Speed", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 600
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "6": {
+        "displayNameID": 517825, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Disallow jump/dock", 
+        "operationName": "ModAdd", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 2354
+            }, 
+            {
+                "dogmaAttributeID": 2453
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "Hide"
+    }, 
+    "2591": {
+        "displayNameID": 1039966, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Capsuleer Day Minmatar Warp Speed", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 600
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "100": {
+        "displayNameID": 535079, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Weather_caustic_toxin_scan_resolution_bonus", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 564
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2593": {
+        "displayNameID": 1041619, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Item Trader Shield Buff", 
+        "operationName": "ModAdd", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 263
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2594": {
+        "displayNameID": 1042531, 
+        "locationGroupModifiers": [
+            {
+                "dogmaAttributeID": 1349, 
+                "groupID": 4060
+            }
+        ], 
+        "developerDescription": "Horde Mode - Vorton Projector Blocker", 
+        "operationName": "ModAdd", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "Hide"
+    }, 
+    "92": {
+        "displayNameID": 534976, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Weather_electric_storm_capacitor_recharge_bonus", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 55
+            }
+        ], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "35": {
+        "displayNameID": 519296, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Sensor Dampening Burst: Scan Resolution penalty", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 564
+            }
+        ], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2596": {
+        "displayNameID": 1042588, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Horde Mode - Fighter Velocity Bonus", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 6183
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "37": {
+        "displayNameID": 519299, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Target Illumination Burst", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 552
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2598": {
+        "displayNameID": 1042584, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Horde Mode - Missile Flight Time Bonus", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 281, 
+                "skillID": 3319
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2599": {
+        "displayNameID": 1047372, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "AIR Epic Arc - Hull Resistance", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 109
+            }, 
+            {
+                "dogmaAttributeID": 110
+            }, 
+            {
+                "dogmaAttributeID": 111
+            }, 
+            {
+                "dogmaAttributeID": 113
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "40": {
+        "displayNameID": 521912, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Avatar Effect Generator : Kinetic resistance bonus", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 109
+            }, 
+            {
+                "dogmaAttributeID": 269
+            }, 
+            {
+                "dogmaAttributeID": 273
+            }
+        ], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowInverted"
+    }, 
+    "2534": {
+        "displayNameID": 1036727, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Triglavian System Effect - Maximum Locked Targets Percentage", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 192
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "41": {
+        "displayNameID": 521913, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Avatar Effect Generator : EM resistance penalty", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 113
+            }, 
+            {
+                "dogmaAttributeID": 267
+            }, 
+            {
+                "dogmaAttributeID": 271
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowInverted"
+    }, 
+    "43": {
+        "displayNameID": 521917, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Erebus Effect Generator : Explosive resistance bonus", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 111
+            }, 
+            {
+                "dogmaAttributeID": 268
+            }, 
+            {
+                "dogmaAttributeID": 272
+            }
+        ], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowInverted"
+    }, 
+    "94": {
+        "displayNameID": 534980, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Weather_xenon_gas_shield_hp_bonus", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 263
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "9": {
+        "displayNameID": 518606, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "PANIC: Shield Recharge time", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 479
+            }
+        ], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "47": {
+        "displayNameID": 521920, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Ragnarok Effect Generator : Explosive resistance penaly", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 111
+            }, 
+            {
+                "dogmaAttributeID": 268
+            }, 
+            {
+                "dogmaAttributeID": 272
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowInverted"
+    }, 
+    "49": {
+        "displayNameID": 521922, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Leviathan Effect Generator : EM resistance bonus", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 113
+            }, 
+            {
+                "dogmaAttributeID": 267
+            }, 
+            {
+                "dogmaAttributeID": 271
+            }
+        ], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowInverted"
+    }, 
+    "95": {
+        "displayNameID": 534983, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Weather_infernal_thermal_resistance_penalty", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 110
+            }, 
+            {
+                "dogmaAttributeID": 270
+            }, 
+            {
+                "dogmaAttributeID": 274
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowInverted"
+    }, 
+    "10": {
+        "displayNameID": 518688, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Shield Burst: Shield Harmonizing: Shield Resistance", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 271
+            }, 
+            {
+                "dogmaAttributeID": 272
+            }, 
+            {
+                "dogmaAttributeID": 273
+            }, 
+            {
+                "dogmaAttributeID": 274
+            }
+        ], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowInverted"
+    }, 
+    "19": {
+        "displayNameID": 518900, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Information Burst: Electronic Hardening: RSD/RWD Resistance", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 2112
+            }, 
+            {
+                "dogmaAttributeID": 2113
+            }
+        ], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2187": {
+        "displayNameID": 639613, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Proving AB/MWD Cap Need Reduction", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 6, 
+                "skillID": 3450
+            }, 
+            {
+                "dogmaAttributeID": 6, 
+                "skillID": 3454
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2529": {
+        "displayNameID": 1035896, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Gallente Elections Warp Speed Bonus", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 600
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "96": {
+        "displayNameID": 534982, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Weather_infernal_armor_hp_bonus", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 265
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "79": {
+        "displayNameID": 532898, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "AOE_Beacon_bioluminescence_cloud", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 552
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2103": {
+        "displayNameID": 551552, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Damage Bonus", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 64, 
+                "skillID": 3300
+            }, 
+            {
+                "dogmaAttributeID": 64, 
+                "skillID": 3436
+            }, 
+            {
+                "dogmaAttributeID": 114, 
+                "skillID": 3319
+            }, 
+            {
+                "dogmaAttributeID": 116, 
+                "skillID": 3319
+            }, 
+            {
+                "dogmaAttributeID": 117, 
+                "skillID": 3319
+            }, 
+            {
+                "dogmaAttributeID": 118, 
+                "skillID": 3319
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2573": {
+        "displayNameID": 1038970, 
+        "locationGroupModifiers": [
+            {
+                "dogmaAttributeID": 90, 
+                "groupID": 68
+            }, 
+            {
+                "dogmaAttributeID": 97, 
+                "groupID": 71
+            }
+        ], 
+        "developerDescription": "ChaosDungeon12 - Energy Nosferatu and Energy Neutralizer drain amount.", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "56": {
+        "displayNameID": 522787, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "PANIC: Mass increase", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 4
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "101": {
+        "displayNameID": 546343, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Industrial Core Mining Drone Signal Interference", 
+        "operationName": "PostMul", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 2585, 
+                "skillID": 28585
+            }, 
+            {
+                "dogmaAttributeID": 2586, 
+                "skillID": 28585
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "58": {
+        "displayNameID": 522792, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "PANIC: Drone damage penalty", 
+        "operationName": "PostAssignment", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 2580
+            }
+        ], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2405": {
+        "displayNameID": 698669, 
+        "locationGroupModifiers": [
+            {
+                "dogmaAttributeID": 54, 
+                "groupID": 65
+            }
+        ], 
+        "developerDescription": "Insurgency Suppression Bonus: Interdiction Range", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 54, 
+                "skillID": 3449
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2108": {
+        "displayNameID": 571849, 
+        "locationGroupModifiers": [
+            {
+                "dogmaAttributeID": 54, 
+                "groupID": 65
+            }
+        ], 
+        "developerDescription": "Webifier Range Bonus", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2109": {
+        "displayNameID": 573512, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Module Heat Damage Reduction", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [
+            {
+                "dogmaAttributeID": 1211
+            }
+        ], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2414": {
+        "displayNameID": 708733, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "CDCloudVelocity", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 37
+            }
+        ], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2415": {
+        "displayNameID": 708734, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "CDCloudInertia", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 70
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2416": {
+        "displayNameID": 708735, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "CDCloudCapShieldRecharge", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 55
+            }, 
+            {
+                "dogmaAttributeID": 479
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2417": {
+        "displayNameID": 708736, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "CDCloudModuleCycle", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 51
+            }, 
+            {
+                "dogmaAttributeID": 73
+            }, 
+            {
+                "dogmaAttributeID": 1795
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowInverted"
+    }, 
+    "2418": {
+        "displayNameID": 708737, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "CDCloudTracking", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 160, 
+                "skillID": 3300
+            }, 
+            {
+                "dogmaAttributeID": 653, 
+                "skillID": 3319
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2419": {
+        "displayNameID": 709266, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Anti-Tachyon Cloud Velocity Penalty", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 37
+            }
+        ], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2420": {
+        "displayNameID": 709267, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Anti-Tachyon Cloud Inertia Penalty", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 70
+            }
+        ], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2421": {
+        "displayNameID": 709278, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Anti-Tachyon Cloud Signature Radius  Bonus", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 552
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2426": {
+        "displayNameID": 722294, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Disable MJDs", 
+        "operationName": "ModAdd", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 1349, 
+                "skillID": 4385
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "Hide"
+    }, 
+    "2427": {
+        "displayNameID": 722295, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Set Speed Limit", 
+        "operationName": "PostAssignment", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 2033
+            }
+        ], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2428": {
+        "displayNameID": 721861, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "MJFG Blocked", 
+        "operationName": "ModAdd", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 5694
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "Hide"
+    }, 
+    "2429": {
+        "locationGroupModifiers": [
+            {
+                "dogmaAttributeID": 1014, 
+                "groupID": 650
+            }
+        ], 
+        "developerDescription": "Disable Tractor Beam Repeating Activation", 
+        "operationName": "ModAdd", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "Hide"
+    }, 
+    "2433": {
+        "displayNameID": 1011194, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Sov System Modifier Shield HP Bonus", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 263
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2434": {
+        "displayNameID": 1011195, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Sov System Modifier Capacitor Capacity Bonus", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 482
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2435": {
+        "displayNameID": 1011201, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Sov System Modifier Armor HP Bonus", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 265
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2436": {
+        "displayNameID": 1011202, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Sov System Modifier Overheating Bonus - Includes Ewar", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [
+            {
+                "dogmaAttributeID": 1181
+            }, 
+            {
+                "dogmaAttributeID": 1205
+            }, 
+            {
+                "dogmaAttributeID": 1206
+            }, 
+            {
+                "dogmaAttributeID": 1208
+            }, 
+            {
+                "dogmaAttributeID": 1210
+            }, 
+            {
+                "dogmaAttributeID": 1222
+            }, 
+            {
+                "dogmaAttributeID": 1223
+            }, 
+            {
+                "dogmaAttributeID": 1225
+            }, 
+            {
+                "dogmaAttributeID": 1226
+            }, 
+            {
+                "dogmaAttributeID": 1230
+            }, 
+            {
+                "dogmaAttributeID": 1231
+            }, 
+            {
+                "dogmaAttributeID": 1935
+            }, 
+            {
+                "dogmaAttributeID": 1936
+            }, 
+            {
+                "dogmaAttributeID": 1937
+            }
+        ], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2437": {
+        "displayNameID": 1011203, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Sov System Modifier Capacitor Recharge Bonus", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 55
+            }
+        ], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2438": {
+        "displayNameID": 1011204, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Sov System Modifier Targeting and DScan Range Bonus", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 76
+            }, 
+            {
+                "dogmaAttributeID": 5796
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2439": {
+        "displayNameID": 1011205, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Sov System Modifier Scan Resolution Bonus", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 564
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2440": {
+        "displayNameID": 1011206, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Sov System Modifier Warp Speed Addition", 
+        "operationName": "ModAdd", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 600
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2441": {
+        "displayNameID": 1015276, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Sov System Modifier Shield Booster Bonus", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 68, 
+                "skillID": 3416
+            }, 
+            {
+                "dogmaAttributeID": 68, 
+                "skillID": 21802
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2442": {
+        "displayNameID": 1015333, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Sov System Modifier Armor Repairer Bonus", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 84, 
+                "skillID": 3393
+            }, 
+            {
+                "dogmaAttributeID": 84, 
+                "skillID": 21803
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2464": {
+        "displayNameID": 1017848, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Expedition Burst: Probe Strength ", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 6118, 
+                "skillID": 3412
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2465": {
+        "displayNameID": 1017853, 
+        "locationGroupModifiers": [
+            {
+                "dogmaAttributeID": 54, 
+                "groupID": 538
+            }, 
+            {
+                "dogmaAttributeID": 54, 
+                "groupID": 1122
+            }
+        ], 
+        "developerDescription": "Expedition Burst: Directional Scanner, Hacking and Salvager Range", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 5796
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2466": {
+        "displayNameID": 1017854, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Expedition Burst: Maximum Scan Deviation Modifier", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 6119, 
+                "skillID": 3412
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2468": {
+        "displayNameID": 1017921, 
+        "locationGroupModifiers": [
+            {
+                "dogmaAttributeID": 1909, 
+                "groupID": 538
+            }
+        ], 
+        "developerDescription": "Expedition Burst: Virus Coherence", 
+        "operationName": "ModAdd", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "4": {
+        "displayNameID": 517444, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Warp penalty", 
+        "operationName": "ModAdd", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 104
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "Hide"
+    }, 
+    "2473": {
+        "locationGroupModifiers": [
+            {
+                "dogmaAttributeID": 1349, 
+                "groupID": 72
+            }
+        ], 
+        "developerDescription": "Disable Smart Bomb Activation", 
+        "operationName": "ModAdd", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "Hide"
+    }, 
+    "2474": {
+        "displayNameID": 1021435, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Mining Burst: Enhanced Mining Scanner", 
+        "operationName": "PostAssignment", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 5979
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "Hide"
+    }, 
+    "2480": {
+        "displayNameID": 1022189, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Connected to PhaseStabilizer", 
+        "operationName": "ModAdd", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 6042
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "Hide"
+    }, 
+    "2481": {
+        "displayNameID": 1022798, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Expedition Burst: Salvager duration bonus", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 73, 
+                "skillID": 25863
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2482": {
+        "displayNameID": 1025503, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Sisters of EVE Landmark Bonus 1 - Warp Speed", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 600
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2483": {
+        "displayNameID": 1025518, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Sisters of EVE Landmark Bonus 2 - Heat Damage Reduction", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [
+            {
+                "dogmaAttributeID": 1211
+            }
+        ], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowInverted"
+    }, 
+    "2484": {
+        "displayNameID": 1025519, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Sisters of EVE Landmark Bonus 3 - Structure Hitpoint Bonus", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 9
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2485": {
+        "displayNameID": 1025520, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Sisters of EVE Landmark Bonus 4 - Web Resistance", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 2115
+            }
+        ], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowInverted"
+    }, 
+    "2486": {
+        "displayNameID": 1025521, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Sisters of EVE Landmark Bonus 5 - Max Velocity", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 37
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2487": {
+        "displayNameID": 1025532, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Sisters of EVE Landmark Bonus 6 - Warp Speed", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 600
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2488": {
+        "displayNameID": 1025522, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Sisters of EVE Landmark Bonus 7 - Probe Strength", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 6118, 
+                "skillID": 3412
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2489": {
+        "displayNameID": 1025523, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Sisters of EVE Landmark Bonus 8 - Warp Speed", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 600
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2490": {
+        "displayNameID": 1025524, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Sisters of EVE Landmark Bonus 9 - Salvager Cycle Time", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 73, 
+                "skillID": 25863
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowInverted"
+    }, 
+    "2491": {
+        "displayNameID": 1025525, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Sisters of EVE Landmark Bonus 10 - Salvager Cycle Time", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 73, 
+                "skillID": 25863
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowInverted"
+    }, 
+    "2492": {
+        "displayNameID": 1025526, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Sisters of EVE Landmark Bonus 11 - Salvager Cycle Time", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 73, 
+                "skillID": 25863
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowInverted"
+    }, 
+    "2493": {
+        "displayNameID": 1025527, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Sisters of EVE Landmark Bonus 12 - Salvager Cycle Time", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 73, 
+                "skillID": 25863
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowInverted"
+    }, 
+    "2494": {
+        "displayNameID": 1025528, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Sisters of EVE Landmark Bonus 13 - Salvager Cycle Time", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 73, 
+                "skillID": 25863
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowInverted"
+    }, 
+    "2495": {
+        "displayNameID": 1025529, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Sisters of EVE Landmark Bonus 14 - Salvager Cycle Time", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 73, 
+                "skillID": 25863
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowInverted"
+    }, 
+    "2496": {
+        "displayNameID": 1025530, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Sisters of EVE Landmark Bonus 15 - Warp Speed Bonus", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 600
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2497": {
+        "displayNameID": 1025531, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Sisters of EVE Landmark Bonus 16 - Shield and Armor Hitpoint Bonus", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 263
+            }, 
+            {
+                "dogmaAttributeID": 265
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2498": {
+        "displayNameID": 1025533, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Sisters of EVE Landmark Bonus 17 - Molea Cemetery", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 2535, 
+                "skillID": 3348
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2499": {
+        "displayNameID": 1025534, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Sisters of EVE Landmark Bonus 18 - Probe Strength", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 6118, 
+                "skillID": 3412
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2500": {
+        "displayNameID": 1025535, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Sisters of EVE Landmark Bonus 19 - Maximum Velocity", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 37
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2501": {
+        "displayNameID": 1025536, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Sisters of EVE Landmark Bonus 20 - Probe Strength Bonus", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 6118, 
+                "skillID": 3412
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2502": {
+        "displayNameID": 1025540, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Sisters of EVE Metaliminal Storm Bonus 1 - Gamma", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 2045
+            }
+        ], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowInverted"
+    }, 
+    "2503": {
+        "displayNameID": 1025539, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Sisters of EVE Metaliminal Storm Bonus 2 - Plasma", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [
+            {
+                "dogmaAttributeID": 1211
+            }
+        ], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowInverted"
+    }, 
+    "2504": {
+        "displayNameID": 1025538, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Sisters of EVE Metaliminal Storm Bonus 3 - Exotic", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 564
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2505": {
+        "displayNameID": 1025537, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Sisters of EVE Metaliminal Storm Bonus 4 - Electric", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 482
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2506": {
+        "displayNameID": 1025541, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Sisters of EVE Sov Modifier Bonus 1 - Gamma Neut Resistances", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 2045
+            }
+        ], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowInverted"
+    }, 
+    "2507": {
+        "displayNameID": 1025542, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Sisters of EVE Sov Modifier Bonus 2 - Plasma", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [
+            {
+                "dogmaAttributeID": 1211
+            }
+        ], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowInverted"
+    }, 
+    "2508": {
+        "displayNameID": 1025543, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Sisters of EVE Sov Modifier Bonus 3 - exotic", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 564
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2509": {
+        "displayNameID": 1025544, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Sisters of EVE Sov Modifier Bonus 4 - Electric", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 482
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2510": {
+        "displayNameID": 1025545, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Sisters of EVE Wormhole Bonus 1 - Black Hole", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 2115
+            }
+        ], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowInverted"
+    }, 
+    "2511": {
+        "displayNameID": 1025546, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Sisters of EVE Wormhole Bonus 2 - Red Giant", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [
+            {
+                "dogmaAttributeID": 1211
+            }
+        ], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2512": {
+        "displayNameID": 1025547, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Sisters of EVE Wormhole Bonus 3 - Wolf Rayet", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 160, 
+                "skillID": 3306
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2513": {
+        "displayNameID": 1025548, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Sisters of EVE Wormhole Bonus 4 - Pulsar", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 2045
+            }
+        ], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowInverted"
+    }, 
+    "2514": {
+        "displayNameID": 1025549, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Sisters of EVE Wormhole Bonus 5 - Cataclysmic", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 482
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2515": {
+        "displayNameID": 1025550, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Sisters of EVE Wormhole Bonus 6 - Magnetar", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 2112
+            }, 
+            {
+                "dogmaAttributeID": 2113
+            }
+        ], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowInverted"
+    }, 
+    "2516": {
+        "displayNameID": 1028422, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Mining Burst: Mining Crit Chance", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 5967, 
+                "skillID": 3386
+            }, 
+            {
+                "dogmaAttributeID": 5967, 
+                "skillID": 16281
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2517": {
+        "displayNameID": 1028423, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Mining Burst: Mining Residue Chance Reduction", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 3154, 
+                "skillID": 3386
+            }, 
+            {
+                "dogmaAttributeID": 3154, 
+                "skillID": 16281
+            }, 
+            {
+                "dogmaAttributeID": 3154, 
+                "skillID": 25544
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2518": {
+        "displayNameID": 1030721, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Sisters of EVE Metaliminal Storm Bonus 5 - Winter Nexus Storm", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 110
+            }, 
+            {
+                "dogmaAttributeID": 270
+            }, 
+            {
+                "dogmaAttributeID": 274
+            }
+        ], 
+        "aggregateMode": "Minimum", 
+        "showOutputValueInUI": "ShowInverted"
+    }, 
+    "2519": {
+        "locationGroupModifiers": [], 
+        "developerDescription": "Sisters of EVE Landmark Bonus 21", 
+        "operationName": "PreAssignment", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2520": {
+        "locationGroupModifiers": [], 
+        "developerDescription": "Sisters of EVE Landmark Bonus 22", 
+        "operationName": "PreAssignment", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2521": {
+        "locationGroupModifiers": [], 
+        "developerDescription": "Sisters of EVE Landmark Bonus 23", 
+        "operationName": "PreAssignment", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2522": {
+        "locationGroupModifiers": [], 
+        "developerDescription": "Sisters of EVE Landmark Bonus 24", 
+        "operationName": "PreAssignment", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2523": {
+        "locationGroupModifiers": [], 
+        "developerDescription": "Sisters of EVE Landmark Bonus 25", 
+        "operationName": "PreAssignment", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2524": {
+        "locationGroupModifiers": [], 
+        "developerDescription": "Sisters of EVE Landmark Bonus 27", 
+        "operationName": "PreAssignment", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2525": {
+        "locationGroupModifiers": [], 
+        "developerDescription": "Sisters of EVE Landmark Bonus 28", 
+        "operationName": "PreAssignment", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2526": {
+        "locationGroupModifiers": [], 
+        "developerDescription": "Sisters of EVE Landmark Bonus 26", 
+        "operationName": "PreAssignment", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2527": {
+        "locationGroupModifiers": [], 
+        "developerDescription": "Sisters of EVE Landmark Bonus 29", 
+        "operationName": "PreAssignment", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2528": {
+        "locationGroupModifiers": [], 
+        "developerDescription": "Sisters of EVE Landmark Bonus 30", 
+        "operationName": "PreAssignment", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "17": {
+        "displayNameID": 518714, 
+        "locationGroupModifiers": [
+            {
+                "dogmaAttributeID": 54, 
+                "groupID": 201
+            }, 
+            {
+                "dogmaAttributeID": 54, 
+                "groupID": 208
+            }, 
+            {
+                "dogmaAttributeID": 54, 
+                "groupID": 291
+            }, 
+            {
+                "dogmaAttributeID": 54, 
+                "groupID": 379
+            }, 
+            {
+                "dogmaAttributeID": 238, 
+                "groupID": 201
+            }, 
+            {
+                "dogmaAttributeID": 239, 
+                "groupID": 201
+            }, 
+            {
+                "dogmaAttributeID": 240, 
+                "groupID": 201
+            }, 
+            {
+                "dogmaAttributeID": 241, 
+                "groupID": 201
+            }, 
+            {
+                "dogmaAttributeID": 309, 
+                "groupID": 208
+            }, 
+            {
+                "dogmaAttributeID": 349, 
+                "groupID": 291
+            }, 
+            {
+                "dogmaAttributeID": 351, 
+                "groupID": 291
+            }, 
+            {
+                "dogmaAttributeID": 547, 
+                "groupID": 291
+            }, 
+            {
+                "dogmaAttributeID": 554, 
+                "groupID": 379
+            }, 
+            {
+                "dogmaAttributeID": 566, 
+                "groupID": 208
+            }, 
+            {
+                "dogmaAttributeID": 596, 
+                "groupID": 291
+            }, 
+            {
+                "dogmaAttributeID": 767, 
+                "groupID": 291
+            }, 
+            {
+                "dogmaAttributeID": 847, 
+                "groupID": 291
+            }, 
+            {
+                "dogmaAttributeID": 848, 
+                "groupID": 291
+            }, 
+            {
+                "dogmaAttributeID": 2044, 
+                "groupID": 201
+            }, 
+            {
+                "dogmaAttributeID": 2044, 
+                "groupID": 208
+            }, 
+            {
+                "dogmaAttributeID": 2044, 
+                "groupID": 291
+            }, 
+            {
+                "dogmaAttributeID": 2044, 
+                "groupID": 379
+            }
+        ], 
+        "developerDescription": "Information Burst: Electronic Superiority: EWAR Range and Strength", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2530": {
+        "displayNameID": 1035899, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Hybrid Turret Tracking", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 160, 
+                "skillID": 3301
+            }, 
+            {
+                "dogmaAttributeID": 160, 
+                "skillID": 3304
+            }, 
+            {
+                "dogmaAttributeID": 160, 
+                "skillID": 3307
+            }, 
+            {
+                "dogmaAttributeID": 160, 
+                "skillID": 21666
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2533": {
+        "displayNameID": 1035904, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Gallente Elections Local Armor Repair", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 84, 
+                "skillID": 3393
+            }, 
+            {
+                "dogmaAttributeID": 84, 
+                "skillID": 21803
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "16": {
+        "displayNameID": 518713, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Information Burst: Sensor Optimization: Scan Resolution", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 564
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2535": {
+        "displayNameID": 1036726, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Triglavian System Effect - Warp Speed Multiplier Percentage", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 600
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2536": {
+        "displayNameID": 1036280, 
+        "locationGroupModifiers": [
+            {
+                "dogmaAttributeID": 1349, 
+                "groupID": 72
+            }
+        ], 
+        "developerDescription": "Horde Mode - Smart Bomb Blocker", 
+        "operationName": "ModAdd", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "Hide"
+    }, 
+    "2537": {
+        "displayNameID": 1036279, 
+        "locationGroupModifiers": [
+            {
+                "dogmaAttributeID": 1349, 
+                "groupID": 1533
+            }
+        ], 
+        "developerDescription": "Horde Mode - Micro Jump Field Generator Blocker", 
+        "operationName": "ModAdd", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "Hide"
+    }, 
+    "2538": {
+        "displayNameID": 1036730, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Triglavian System Effect - Remote Armor Repair Percentage", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 84, 
+                "skillID": 16069
+            }, 
+            {
+                "dogmaAttributeID": 84, 
+                "skillID": 24568
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2539": {
+        "displayNameID": 1036729, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Triglavian System Effect - Remote Shield Boost Percentage", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 68, 
+                "skillID": 3422
+            }, 
+            {
+                "dogmaAttributeID": 68, 
+                "skillID": 24571
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2540": {
+        "displayNameID": 1037249, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Amarr Navy Ships Dbuff effect from FW Relay Site", 
+        "operationName": "PostMul", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 478
+            }, 
+            {
+                "dogmaAttributeID": 485
+            }, 
+            {
+                "dogmaAttributeID": 492
+            }, 
+            {
+                "dogmaAttributeID": 585
+            }, 
+            {
+                "dogmaAttributeID": 656
+            }, 
+            {
+                "dogmaAttributeID": 795
+            }, 
+            {
+                "dogmaAttributeID": 1623
+            }, 
+            {
+                "dogmaAttributeID": 1887
+            }, 
+            {
+                "dogmaAttributeID": 1888
+            }, 
+            {
+                "dogmaAttributeID": 1889
+            }, 
+            {
+                "dogmaAttributeID": 2070
+            }, 
+            {
+                "dogmaAttributeID": 5205
+            }, 
+            {
+                "dogmaAttributeID": 5218
+            }, 
+            {
+                "dogmaAttributeID": 5219
+            }, 
+            {
+                "dogmaAttributeID": 5220
+            }, 
+            {
+                "dogmaAttributeID": 5221
+            }, 
+            {
+                "dogmaAttributeID": 5222
+            }, 
+            {
+                "dogmaAttributeID": 5223
+            }, 
+            {
+                "dogmaAttributeID": 5224
+            }, 
+            {
+                "dogmaAttributeID": 5960
+            }, 
+            {
+                "dogmaAttributeID": 6067
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "Hide"
+    }, 
+    "2541": {
+        "locationGroupModifiers": [], 
+        "developerDescription": "Caldari Navy Ships Dbuff effect from FW Relay Site", 
+        "operationName": "PreAssignment", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2542": {
+        "locationGroupModifiers": [], 
+        "developerDescription": "Minmatar Navy Ships Dbuff effect from FW Relay Site", 
+        "operationName": "PreAssignment", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2543": {
+        "locationGroupModifiers": [], 
+        "developerDescription": "Gallente Navy Ships Dbuff effect from FW Relay Site", 
+        "operationName": "PreAssignment", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2544": {
+        "displayNameID": 1037517, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "FW Dungeon Effect 1", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 743
+            }, 
+            {
+                "dogmaAttributeID": 745
+            }, 
+            {
+                "dogmaAttributeID": 746
+            }, 
+            {
+                "dogmaAttributeID": 747
+            }, 
+            {
+                "dogmaAttributeID": 748
+            }, 
+            {
+                "dogmaAttributeID": 749
+            }, 
+            {
+                "dogmaAttributeID": 795
+            }, 
+            {
+                "dogmaAttributeID": 1889
+            }, 
+            {
+                "dogmaAttributeID": 2801
+            }, 
+            {
+                "dogmaAttributeID": 2802
+            }, 
+            {
+                "dogmaAttributeID": 5044
+            }, 
+            {
+                "dogmaAttributeID": 5046
+            }, 
+            {
+                "dogmaAttributeID": 5205
+            }, 
+            {
+                "dogmaAttributeID": 5207
+            }, 
+            {
+                "dogmaAttributeID": 5956
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2545": {
+        "displayNameID": 1047960, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "FW Dungeon Effect 2 - Tactical Destroyer Hitpoints", 
+        "operationName": "ModAdd", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 6270
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2546": {
+        "locationGroupModifiers": [], 
+        "developerDescription": "FW Dungeon Effect 3", 
+        "operationName": "PreAssignment", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2547": {
+        "locationGroupModifiers": [], 
+        "developerDescription": "FW Dungeon Effect 4", 
+        "operationName": "PreAssignment", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2548": {
+        "displayNameID": 1037571, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Horde Mode - Heat Damage Reduction", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [
+            {
+                "dogmaAttributeID": 1211
+            }
+        ], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2549": {
+        "displayNameID": 1037573, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Horde Mode - Overload Bonus", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [
+            {
+                "dogmaAttributeID": 1181
+            }, 
+            {
+                "dogmaAttributeID": 1205
+            }, 
+            {
+                "dogmaAttributeID": 1206
+            }, 
+            {
+                "dogmaAttributeID": 1208
+            }, 
+            {
+                "dogmaAttributeID": 1210
+            }, 
+            {
+                "dogmaAttributeID": 1222
+            }, 
+            {
+                "dogmaAttributeID": 1223
+            }, 
+            {
+                "dogmaAttributeID": 1225
+            }, 
+            {
+                "dogmaAttributeID": 1226
+            }, 
+            {
+                "dogmaAttributeID": 1230
+            }, 
+            {
+                "dogmaAttributeID": 1231
+            }, 
+            {
+                "dogmaAttributeID": 1935
+            }, 
+            {
+                "dogmaAttributeID": 1936
+            }, 
+            {
+                "dogmaAttributeID": 1937
+            }
+        ], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2550": {
+        "displayNameID": 1037574, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Horde Mode - Signature Radius Reduction", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 552
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2551": {
+        "displayNameID": 1037575, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Horde Mode - Capacitor Capacity Bonus", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 482
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2552": {
+        "displayNameID": 1037576, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Horde Mode - Ship Velocity Bonus", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 37
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2553": {
+        "displayNameID": 1037577, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Horde Mode - Tracking Speed Bonus", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 160, 
+                "skillID": 3300
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2554": {
+        "displayNameID": 1037578, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Horde Mode - Missile Explosion Radius Reduction", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 654, 
+                "skillID": 3319
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2555": {
+        "displayNameID": 1037579, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Horde Mode - Scan Resolution Bonus", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [], 
+        "itemModifiers": [
+            {
+                "dogmaAttributeID": 564
+            }
+        ], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2556": {
+        "displayNameID": 1037580, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Horde Mode - Local Armor Repair Amount Bonus", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 84, 
+                "skillID": 3393
+            }, 
+            {
+                "dogmaAttributeID": 84, 
+                "skillID": 21803
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2557": {
+        "displayNameID": 1037581, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Horde Mode - Local Shield Boost Amount Bonus", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 68, 
+                "skillID": 3416
+            }, 
+            {
+                "dogmaAttributeID": 68, 
+                "skillID": 21802
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2558": {
+        "displayNameID": 1037874, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Horde Mode - Remote Armor Repair Amount Bonus", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 84, 
+                "skillID": 16069
+            }, 
+            {
+                "dogmaAttributeID": 84, 
+                "skillID": 24568
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }, 
+    "2559": {
+        "displayNameID": 1037875, 
+        "locationGroupModifiers": [], 
+        "developerDescription": "Horde Mode - Remote Shield Boost Amount Bonus", 
+        "operationName": "PostPercent", 
+        "locationModifiers": [], 
+        "locationRequiredSkillModifiers": [
+            {
+                "dogmaAttributeID": 68, 
+                "skillID": 3422
+            }, 
+            {
+                "dogmaAttributeID": 68, 
+                "skillID": 24571
+            }
+        ], 
+        "itemModifiers": [], 
+        "aggregateMode": "Maximum", 
+        "showOutputValueInUI": "ShowNormal"
+    }
+}
