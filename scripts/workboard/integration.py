@@ -11,9 +11,21 @@ def changed_paths(root, base, head):
 
 
 def tree_entries(root, revision, paths):
-    result = subprocess.check_output(["git", "-C", str(root), "ls-tree", "-r", "-z", "--full-tree",
-                                      revision, "--", *[":(literal)" + p for p in paths]])
-    return sorted(p for p in result.decode("utf-8").split("\0") if p)
+    # Keep argv bounded even for thousands of changed files; Git emits literal NUL-delimited names.
+    result = subprocess.check_output(["git", "-C", str(root), "ls-tree", "-r", "-z", "--full-tree", revision])
+    entries = [p for p in result.decode("utf-8").split("\0") if p]
+    scopes = set(paths)
+    if not scopes or "" in scopes:
+        return sorted(entries)
+    directory_scopes = {p.rstrip("/") for p in scopes if p.endswith("/")}
+    selected = []
+    for entry in entries:
+        path = entry.partition("\t")[2]
+        gitlink = entry.startswith("160000 commit ") and path in directory_scopes
+        if path in scopes or gitlink or any(path[:i] in scopes or path[:i + 1] in scopes
+                                            for i, char in enumerate(path) if char == "/"):
+            selected.append(entry)
+    return sorted(selected)
 
 
 def verify_integration(root, task, details, integrated_head=None):

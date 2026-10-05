@@ -117,6 +117,7 @@ WindowsJob按该环境PATH解析实际可执行文件，回执保存实际路径
 ## 清醒接手与度量
 
 日常读board coordinator/inbox/review-packet，coordinator-save保存短断点，不反复全板status。
+大产物集的Git对象核验使用固定argv及完整literal筛选，见integration-large-paths；不裁集成文件。
 work_options说明可开发路径与真实阻塞，当前无生产工作时优先解决解阻，而非继续造参考卡。
 按需board throughput --hours 6查看进程并发、生产/参考/工具类别、验证等待及评审队列年龄。
 运行分钟不是写码分钟，旧回执近似时间/未知结果显式标注，不把行数/测试数换算产品完成率。
