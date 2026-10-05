@@ -34,9 +34,37 @@ def role_paths(root, base, head, task, role):
     return paths
 
 
+def dependency_pin(board, provider, spec, base):
+    from workboard.dependencies import accepted_pin, affected_change, require_unheld, snapshot
+    if affected_change(board, provider, spec['paths']):
+        raise ValueError('consumed dependency is under repair: ' + provider)
+    entries = snapshot(board.root, base, spec['paths'])
+    accepted = board.db.execute('SELECT head FROM acceptances WHERE task=?', (provider,)).fetchone()
+    pin = {'task': provider, 'kind': 'accepted_artifacts', 'head': accepted['head'] if accepted else base,
+           'candidate': None, 'paths': spec['paths'], 'entries': entries}
+    if accepted and accepted_pin(board, pin):
+        return pin
+    row = board.claims().get(provider)
+    if spec.get('allow_candidate') is not True or row is None or row['state'] != 'submitted':
+        raise ValueError('consumed dependency is unaccepted and has no allowed AO submission: ' + provider)
+    value = json.loads(row['details'])
+    origin = value.get('ao_submission', {})
+    if (origin.get('schema') != 1 or origin.get('task') != provider
+            or origin.get('head') != value.get('head') or origin.get('producer') != row['owner']):
+        raise ValueError('consumed dependency has no valid AO submission identity: ' + provider)
+    require_unheld(board, provider, row['epoch'])
+    head = exact(board.root, value['head'])
+    if snapshot(board.root, head, spec['paths']) != entries:
+        raise ValueError('consumer base differs from the fixed AO provider artifacts: ' + provider)
+    source = {key: origin[key] for key in ('production_head', 'test_head', 'production_session', 'test_session')}
+    source.update(coordination='ao', owner=row['owner'], epoch=row['epoch'], head=head)
+    return {**pin, 'kind': 'candidate', 'head': head,
+            'candidate': 'ao:' + provider + ':' + str(row['epoch']) + ':' + head, 'source': source}
+
+
 def ingest(board, task, delivery):
     from workboard.integration import review_packet, tree_entries
-    from workboard.dependencies import accepted_pin, affected_change, require_unheld, snapshot
+    from workboard.dependencies import require_unheld
     from workboard.model import git
     if (task.get('coordination') != 'ao' or task.get('kind') != 'execution'
             or task.get('lifecycle') == 'historical' or task.get('gate')):
@@ -86,14 +114,7 @@ def ingest(board, task, delivery):
             spec = task.get('consumes', {}).get(provider)
             if spec is None:
                 raise ValueError('AO import requires explicit consumed paths for every dependency')
-            accepted = board.db.execute('SELECT head FROM acceptances WHERE task=?', (provider,)).fetchone()
-            if accepted is None:
-                raise ValueError('consumed dependency is unaccepted: ' + provider)
-            pin = {'task': provider, 'kind': 'accepted_artifacts', 'head': accepted['head'], 'candidate': None,
-                   'paths': spec['paths'], 'entries': snapshot(board.root, delivery['base'], spec['paths'])}
-            if affected_change(board, provider, spec['paths']) or not accepted_pin(board, pin):
-                raise ValueError('consumed dependency is unaccepted, changed, or under repair: ' + provider)
-            details['dependency_pins'].append(pin)
+            details['dependency_pins'].append(dependency_pin(board, provider, spec, delivery['base']))
         stamp = time.time()
         board.db.execute('INSERT INTO claims VALUES (?,?,?,?,?,?)',
                          (task['id'], delivery['producer'], 1, 'submitted', 0, json.dumps(details, ensure_ascii=False)))

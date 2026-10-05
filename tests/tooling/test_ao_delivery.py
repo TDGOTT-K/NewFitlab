@@ -17,11 +17,13 @@ from workboard.store import Board
 from workboard.integration import verify_integration
 from workboard.batch_acceptance import accept_batch
 from workboard.development import _command, _digest, _artifacts, source_snapshot
+from workboard.evidence import run_suite
 
 
 class DeliveryTests(unittest.TestCase):
     def setUp(self):
-        self.temporary = tempfile.TemporaryDirectory(dir=HERE, prefix='delivery-fixture-')
+        self.temporary = tempfile.TemporaryDirectory(dir=Path('C:/Users/23779/AppData/Local/Temp'),
+                                                     prefix='delivery-fixture-')
         self.root = Path(self.temporary.name)
         self.git('init', '-q')
         self.git('config', 'user.name', 'AO Fixture')
@@ -64,12 +66,13 @@ class DeliveryTests(unittest.TestCase):
 
     def make_receipt(self, delivery, counts=None):
         # Protocol specimens exercise the existing proof reader, not real domain test evidence.
-        directory = self.root / 'artifacts/probes/fixed'
+        relative = 'artifacts/probes/' + delivery['task'] + '-fixed'
+        directory = self.root / relative
         directory.mkdir(parents=True, exist_ok=True)
         counts = counts or {'total': 1, 'passed': 1, 'failed': 0, 'notExecuted': 0}
-        self.write('artifacts/probes/fixed/output.log', 'specimen test run\n')
+        self.write(relative + '/output.log', 'specimen test run\n')
         attrs = ' '.join(str(k) + '="' + str(v) + '"' for k, v in counts.items())
-        self.write('artifacts/probes/fixed/test.trx',
+        self.write(relative + '/test.trx',
                    '<TestRun><ResultSummary><Counters ' + attrs + '/></ResultSummary></TestRun>')
         command = _command('test', 'Test.csproj', 'FullyQualifiedName~ProtocolSpecimen')
         inputs = {'kind': 'test', 'project': 'Test.csproj', 'canonical_project': 'Test.csproj',
@@ -242,6 +245,86 @@ class DeliveryTests(unittest.TestCase):
         self.task['kind'] = 'execution'
         self.task.pop('coordination')
         self.rejected_without_registration(self.delivery, 'explicitly enrolled open execution tasks')
+
+    def successor(self, *, mismatch=False):
+        ingest(self.board, self.task, self.delivery)
+        if mismatch:
+            self.write('src/part.py', 'version = 3\n')
+            self.git('add', 'src/part.py')
+            self.git('commit', '-qm', 'incompatible consumer baseline')
+        base = self.git('rev-parse', 'HEAD')
+        self.write('src/next.py', 'successor = 6\n')
+        self.git('add', 'src/next.py')
+        self.git('commit', '-qm', 'successor production')
+        production = self.git('rev-parse', 'HEAD')
+        self.write('tests/test_next.py', 'assert successor == 6\n')
+        self.git('add', 'tests/test_next.py')
+        self.git('commit', '-qm', 'successor independent tests')
+        head = self.git('rev-parse', 'HEAD')
+        delivery = {**self.delivery, 'task': 'T176', 'base': base, 'production_head': production,
+                    'test_base': production, 'test_head': head, 'head': head,
+                    'producer': 'ao-next-producer', 'tester': 'ao-next-tester',
+                    'production_session': 'next-production', 'test_session': 'next-test'}
+        task = {**self.task, 'id': 'T176', 'outputs': ['src/next.py', 'tests/test_next.py'],
+                'depends': ['T175'], 'consumes': {'T175': {'paths': ['src/part.py'], 'allow_candidate': True}}}
+        self.make_receipt(delivery)
+        return task, delivery
+
+    def test_two_submitted_ao_packages_close_only_in_batch(self):
+        task, delivery = self.successor()
+        ingest(self.board, task, delivery)
+        details = json.loads(self.board.claims()['T176']['details'])
+        pin = details['dependency_pins'][0]
+        self.assertEqual(pin['kind'], 'candidate')
+        self.assertEqual(pin['head'], self.delivery['head'])
+        self.assertEqual(pin['source']['production_head'], self.delivery['production_head'])
+        self.assertEqual(self.board.db.execute('SELECT COUNT(*) FROM acceptances').fetchone()[0], 0)
+        with self.assertRaisesRegex(ValueError, 'accept-batch'):
+            self.board.accept(task, 'reviewer', [])
+        tasks = {'T175': self.task, 'T176': task}
+        with self.assertRaisesRegex(ValueError, 'close unchanged in this final batch'):
+            accept_batch(self.board, {'suites': {}}, tasks, {'T176': delivery['head']}, 'reviewer', 'review')
+        with self.assertRaisesRegex(ValueError, 'required evidence is missing'):
+            accept_batch(self.board, {'suites': {}}, tasks,
+                         {'T175': self.delivery['head'], 'T176': delivery['head']}, 'reviewer', 'review')
+        suite = {'inputs': ['src/', 'tests/'], 'command': [sys.executable, '-c',
+                 "from pathlib import Path; assert Path('src/next.py').read_text() == 'successor = 6\\n'"],
+                 'timeout_seconds': 30}
+        result = run_suite(self.root, 'build', suite)
+        self.assertTrue(result['passed'])
+        accepted = accept_batch(self.board, {'suites': {'build': suite}}, tasks,
+                                {'T175': self.delivery['head'], 'T176': delivery['head']}, 'reviewer', 'review')
+        self.assertEqual(accepted['accepted'], ['T175', 'T176'])
+        self.assertTrue(all(row['state'] == 'accepted' for row in self.board.claims().values()))
+
+    def test_candidate_requires_explicit_permission_provider_and_matching_base(self):
+        task, delivery = self.successor()
+        task['consumes']['T175']['allow_candidate'] = False
+        with self.assertRaisesRegex(ValueError, 'no allowed AO submission'):
+            ingest(self.board, task, delivery)
+        task['consumes']['T175']['allow_candidate'] = True
+        task['depends'] = ['T174']
+        task['consumes'] = {'T174': {'paths': ['src/part.py'], 'allow_candidate': True}}
+        with self.assertRaisesRegex(ValueError, 'no allowed AO submission'):
+            ingest(self.board, task, delivery)
+        self.assertNotIn('T176', self.board.claims())
+        self.assertEqual(self.board.db.execute('SELECT COUNT(*) FROM submission_times').fetchone()[0], 1)
+
+    def test_candidate_rejects_wrong_objects_and_held_provider(self):
+        task, delivery = self.successor(mismatch=True)
+        with self.assertRaisesRegex(ValueError, 'consumer base differs'):
+            ingest(self.board, task, delivery)
+        self.board.db.execute('INSERT INTO work_holds VALUES (?,?,?,?,?)', ('T175', 1, 'repair', 'held', 0))
+        with self.assertRaisesRegex(ValueError, 'dependency changed'):
+            ingest(self.board, task, delivery)
+        self.assertNotIn('T176', self.board.claims())
+
+    def test_successor_product_gate_still_blocks_candidate_import(self):
+        task, delivery = self.successor()
+        task['gate'] = 'reference-approval'
+        with self.assertRaisesRegex(ValueError, 'explicitly enrolled open execution tasks'):
+            ingest(self.board, task, delivery)
+        self.assertNotIn('T176', self.board.claims())
 
 
 if __name__ == '__main__':
