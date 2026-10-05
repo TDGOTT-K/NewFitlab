@@ -1,0 +1,25 @@
+param([Parameter(Mandatory)][string]$Inventory)
+$ErrorActionPreference = 'Stop'
+$inventoryValue = Get-Content -LiteralPath $Inventory -Raw | ConvertFrom-Json
+$records = foreach ($file in $inventoryValue.files) {
+    $path = $file.actual_path
+    $hash = (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant()
+    if ($hash -ne $file.sha256) { throw "Tool identity changed: $path" }
+    $version = [System.Diagnostics.FileVersionInfo]::GetVersionInfo($path)
+    $assemblyVersion = $null
+    if ([System.IO.Path]::GetExtension($path) -eq '.dll') {
+        $stream = [System.IO.File]::OpenRead($path)
+        $pe = [System.Reflection.PortableExecutable.PEReader]::new($stream)
+        try {
+            $metadata = [System.Reflection.Metadata.PEReaderExtensions]::GetMetadataReader($pe)
+            $assemblyVersion = $metadata.GetAssemblyDefinition().Version.ToString()
+        } finally { $pe.Dispose(); $stream.Dispose() }
+    }
+    [pscustomobject]@{
+        Path = $path; Sha256 = $hash; Bytes = (Get-Item -LiteralPath $path).Length
+        FileVersion = $version.FileVersion; ProductVersion = $version.ProductVersion
+        AssemblyVersion = $assemblyVersion
+        PdbPresent = Test-Path -LiteralPath ([System.IO.Path]::ChangeExtension($path, '.pdb'))
+    }
+}
+ConvertTo-Json -InputObject @($records) -Depth 5

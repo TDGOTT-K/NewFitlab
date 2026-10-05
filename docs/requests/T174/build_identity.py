@@ -7,6 +7,7 @@ import re
 import shutil
 import subprocess
 import sys
+import compiler_tools
 
 ROOT = Path(__file__).resolve().parents[3]
 HERE = Path(__file__).resolve().parent
@@ -91,8 +92,13 @@ def main():
     save(GENERATED / "source-context.json", {
         "head": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
         "acceptance_evidence": False, "board_request": None})
+    external = {}
+    retain_external(sdk, external)
+    tool_inputs = compiler_tools.prepare(sdk, GENERATED, PROJECTS, command, read, save, digest,
+                                        lambda path: retain_external(path, external))
     build_argv = [str(sdk), "build", "docs/requests/T174/Capture.csproj", "--no-restore",
                   "-t:Rebuild", "-c", "Release", "-m:1", "-nr:false", "-p:UseSharedCompilation=false",
+                  "-v:diag",
                   "-p:ProvideCommandLineArgs=true", "-p:CustomAfterMicrosoftCommonTargets="
                   + str(HERE / "compiler-inputs.targets"), "-p:T174EvidenceDirectory=" + str(GENERATED)]
     build = subprocess.run(build_argv, cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
@@ -100,9 +106,8 @@ def main():
     save(GENERATED / "build.json", {"argv": build_argv, "exit_code": build.returncode,
                                     "acceptance_evidence": False})
     assert build.returncode == 0, "Real build failed; preserve build.log"
+    tools_proof = compiler_tools.bind(GENERATED, tool_inputs, PROJECTS, digest, save, ROOT)
     role_paths = {role: set() for role in ("capture", "auxiliary", "oracle", "input", "schema", "lock")}
-    external = {}
-    retain_external(sdk, external)
     evaluations = []
     for index, project in enumerate(PROJECTS):
         argv, output = command(sdk, project, "-target:FindReferenceAssembliesForReferences",
@@ -227,6 +232,8 @@ def main():
     role_paths["capture"].update(["docs/requests/T174/build_identity.py", "tools/reference_bundle.py",
                                   "docs/requests/T174/compiler-inputs.targets",
                                   "docs/requests/T174/source_probe.py",
+                                  "docs/requests/T174/compiler_tools.py",
+                                  "docs/requests/T174/compiler_tool_versions.ps1",
                                   "scripts/workboard/reference_bundle.py",
                                   "docs/requests/T900/reference-bundle-contract.md",
                                   "docs/requests/T900/ordinary-empty-drone-bay-reference.md"])
@@ -276,6 +283,7 @@ def main():
     for suffix in (".dll", ".pdb"):
         runtime["raw-oracle" + suffix] = "oracle/raw/bin/NEngine.Core" + suffix
     save(HERE / "compile-closure.json", {"format": 1, "sdk": str(sdk), "sdk_identity": digest(sdk),
+                                        "compiler_tools": tools_proof,
                                         "projects": evaluations,
                                         "external": list(external.values()), "runtime_assets": runtime_assets,
                                         "native_assets": native_assets})
