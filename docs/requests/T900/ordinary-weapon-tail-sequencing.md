@@ -3,6 +3,16 @@
 T900亲核冻结EveFitting.cs的866–893及原Builder/PairPlan/charge消费者，审定T166静态前提模块。
 T166与T165独立；直接消费已接受PairPlan和原实例属性，不接Host或条件backend、不另造准入。
 
+已接受T161保同pair ConsumeFinalPair与统一内部reader：只委托原session实际读取，先
+fault/unsupported再即时unit，保PairPlan/CompletedPair/Installation/来源及实际ReadIndex。
+原Scope0/1/2、构造/Deconstruct和全部旧断言保持；Scope3仅有限final→flight，不接完整尾部。
+冷规划与消费都按pair拼接；同一次准入/应用/可信展开/图/程序与状态，不先全体final后全体尾部。
+flight四根37/unit11、281/unit101除1000、9/unit113、552/unit1全部读完才核前三正值，
+552无额外正值要求；legacy单位绑定、default552及全部modifier来源保持。NominalPath的
+Finite乘法只在原getter输出点，不提前引入故障。T159正式参考和历史身份保持。
+T162仅独立typed局部投影，消费原final与三actual read，不争共享文件；T160完整参考独立。
+正式Host接线由主控有界处理，值/解释同路径，用户仅原位置一次Complete；来源库存非trace。
+
 原每pair顺序为final→导弹flight→晶体/reload→NominalDps，然后下一pair。普通非晶体炮先核
 group55/74/1986，再核module.Attributes显式38和charge.Attributes显式161；失败只给原
 TURRET_CHARGE_CONSUMPTION_UNVERIFIED或EXPLICIT_VOLUME_REQUIRED，无56或后三根读取。
