@@ -83,9 +83,10 @@ class AssetDiscovery:
     def machine(self, root, task, required):
         self.check_root(root)
         scopes = _machine_scopes(task)
-        key = (tuple(scopes), task.get("card"))
+        key = tuple(scopes)
         if key not in self._machines:
-            self._machines[key] = tuple(_discover_machine(root, task, False, discovery=self))
+            material = {**task, "card": None}
+            self._machines[key] = tuple(_discover_machine(root, material, False, discovery=self))
         names = self._machines[key]
         for scope in scopes:
             target = _machine_path(self.root, scope)
@@ -206,7 +207,7 @@ def _asset_files(root, declarations):
     return names
 
 
-def fingerprint(root, scopes, asset_inputs=(), *, discovery=None):
+def fingerprint(root, scopes, asset_inputs=(), *, discovery=None, file_digest=None):
     root = Path(root)
     result = {}
     candidates = set(files(root) if discovery is None else discovery.names(root))
@@ -234,7 +235,8 @@ def fingerprint(root, scopes, asset_inputs=(), *, discovery=None):
         path = root / name
         # A missing tracked file is part of the identity, not silently omitted.
         if path.is_file():
-            result[name] = hashlib.sha256(path.read_bytes()).hexdigest()
+            result[name] = (hashlib.sha256(path.read_bytes()).hexdigest() if file_digest is None
+                            else file_digest(path))
         else:
             result[name] = "DIRECTORY" if name in assets and path.is_dir() else "MISSING"
     payload = json.dumps(result, sort_keys=True, separators=(",", ":")).encode()

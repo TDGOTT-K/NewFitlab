@@ -122,6 +122,14 @@ def catalog(root, suites, *, discovery=None, result_ids=None):
     discovery.check_root(root)
     results = []
     sources = {}
+    source_digests = {}
+
+    def source_digest(path):
+        # One catalog source snapshot only; artifact hashes and subsequent calls stay fresh.
+        if path not in source_digests:
+            source_digests[path] = file_hash(path)
+        return source_digests[path]
+
     for path in sorted((Path(root) / "evidence").glob("*/result.json")):
         if result_ids is not None and path.parent.name not in result_ids:
             continue
@@ -132,7 +140,7 @@ def catalog(root, suites, *, discovery=None, result_ids=None):
             key = (tuple(spec["inputs"]), json.dumps(spec.get("asset_inputs", []), sort_keys=True))
             if key not in sources:
                 sources[key] = fingerprint(root, spec["inputs"], spec.get("asset_inputs", ()),
-                                           discovery=discovery)
+                                           discovery=discovery, file_digest=source_digest)
             source = sources[key]
         results.append(_inspect(root, result, spec, source))
     return results
