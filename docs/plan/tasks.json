@@ -2619,9 +2619,7 @@
     "session_timeout_seconds": 18000,
     "suites": ["build", "dotnet", "handoff"],
     "machine_read": [
-      "tests/fixtures/eve-static-data/",
-      "tests/NEngine.Integration.Tests/NativeFitting/MissileFlightReference/",
-      "tests/NEngine.Integration.Tests/NativeFitting/ReloadReference/Approved/.bundle/"
+      "tests/fixtures/eve-static-data/"
     ]
   },
   {

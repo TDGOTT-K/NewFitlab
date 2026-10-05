@@ -178,4 +178,3 @@ T900为T168六例正式MixedTailReference/Approved/.bundle增补第二精确入�
 入口及批准绑定保持。tools/reference_source_policy.py仅累加两根各自完整核验的成员；
 manifest、历史runtime/源码、批准或目标绑定任一损坏时整体失败，邻接隐藏目录不获例外。
 不授予T168改工具/免检可编辑源码或提前发布；新候选仍须主控亲审具体manifest后批准。
-
