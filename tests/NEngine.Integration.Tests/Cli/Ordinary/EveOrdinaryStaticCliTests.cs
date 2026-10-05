@@ -41,8 +41,8 @@ public sealed class EveOrdinaryStaticCliTests
             var q = explain ? run.Explanation.Qualification! : run.Value.Qualification!;
             var graph = explain ? run.Explanation.GraphAdmission! : run.Value.GraphAdmission!;
             var replay = explain ? run.Explanation.Explanation : null;
-            Assert.Equal(4, (int)q.Scope);
-            WeaponTailAssertions.Outcome(observed, q);
+            Assert.Equal(5, (int)q.Scope);
+            WeaponTailAssertions.Outcome(observed, q, 5);
             WeaponTailHostLayout.Actual(q, observed["Analysis"]);
             FinalWeaponAssertions.Sources(q, graph.Query!, observed["Analysis"], replay);
             if (id.StartsWith("first-", StringComparison.Ordinal))
