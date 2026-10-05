@@ -1,4 +1,5 @@
 """Declared tool/framework closure and actual native host selection; no resolution overrides."""
+import hashlib
 from pathlib import Path
 import re
 import subprocess
@@ -63,20 +64,40 @@ def selection(text, dotnet_root):
             "hostfxr": str(fxr), "coreclr": str(coreclr), "dotnet_root": str(dotnet_root)}
 
 
+def probe_output(generated, label, stdout, stderr):
+    """Native help is localized; preserve exact streams without assuming an encoding."""
+    streams = {}
+    for name, data in (("stdout", stdout), ("stderr", stderr)):
+        if data is None:
+            streams[name] = {"available": False, "path": None, "bytes": None, "sha256": None}
+            continue
+        assert isinstance(data, bytes), "Native probe requires original binary output"
+        path = generated / (label + "." + name + ".bin")
+        assert not path.exists(), "Native probe output must not be overwritten"
+        path.write_bytes(data)
+        streams[name] = {"available": True, "path": str(path), "bytes": len(data),
+                         "sha256": hashlib.sha256(data).hexdigest()}
+    log = generated / (label + ".log")
+    assert not log.exists(), "Native probe log must not be overwritten"
+    log.write_bytes(b"".join(data for data in (stdout, stderr) if data is not None))
+    return {"streams": streams, "log_encoding": None, "log_stream_order": ["stdout", "stderr"],
+            "log_complete": all(stream["available"] for stream in streams.values())}
+
+
 def probe(argv, generated, label, environment, dotnet_root, save):
     trace = generated / (label + "-host.log")
     try:
         result = subprocess.run(argv, cwd=generated.parents[4], env=trace_environment(environment, trace),
-                                capture_output=True, text=True, encoding="utf-8", timeout=30)
+                                capture_output=True, timeout=30)
     except subprocess.TimeoutExpired as error:
-        output = (error.stdout or b"") + (error.stderr or b"")
-        (generated / (label + ".log")).write_bytes(output)
+        output = probe_output(generated, label, error.stdout, error.stderr)
         save(generated / (label + ".json"), {"argv": argv, "exit_code": None, "timed_out": True,
-                                           "acceptance_evidence": False, "compile_executed": False})
+            **output, "acceptance_evidence": False, "compile_executed": False})
         raise
-    (generated / (label + ".log")).write_text(result.stdout + result.stderr, encoding="utf-8")
+    output = probe_output(generated, label, result.stdout, result.stderr)
     save(generated / (label + ".json"), {"argv": argv, "exit_code": result.returncode,
-                                       "acceptance_evidence": False, "compile_executed": False})
+        "timed_out": False, **output, "acceptance_evidence": False, "compile_executed": False})
+    assert output["log_complete"], "Native probe completed without captured stdout/stderr"
     assert result.returncode == 0, "Native host selection probe failed: " + label
     return {"argv": argv, "trace": str(trace),
             "selection": selection(trace.read_text(encoding="utf-8-sig"), dotnet_root)}
