@@ -78,7 +78,7 @@
     "ordinary_weapon_source_validation": "T156原17产物已逐包评审并精确集成，92新增与全部旧参考在main2339/2339通过；Scope1沿原pair一次消费51/64/四伤害来源，Host仅切换原raw调用，Scope0/构造/来源对象与完整失败前缀保持。原worker60秒handoff失败留树，主线工具有限修复及166/166通过；正式accept/current以board为准，见ordinary-weapon-source-validation-review。最终图伤害/参数仍未生产验收",
     "ordinary_final_weapon_reference": "T157正式round3五完整双入口observed与identity已独立核来源/字段/64位/null/顺序及PEPDB绑定，获批六SHA机械冻结；worker2248/2248通过，原23产物已精确集成，19新增与main2358/2358实际Passed，正式accept/current由board核对，见ordinary-final-weapon-reference-review。原round1/2与失败保留，不授予最终生产或flight/reload/DPS资格",
     "qualification_scalar_arithmetic": "internal AttributeScalarArithmetic复用Kernel原公式的IEEE运算，FiniteMultiply保尝试值、IeeeDivide独立IEEE、OrderedSumFinite从正零原序仅终点Finite；公开API原字节不变。定向33及main2339/2339通过，原公式除零/NonFinite/正值优先与replay保持，见qualification-scalar-arithmetic；T158已绑定T156/T157已接受实际产物并协议2原树续作，尚未返回候选",
-    "ordinary_missile_flight_reference": "T159正式round3完整双入口/来源/default552/37最终绑定及真实工具身份已亲核与独审，六原字节获批机械冻结，未接受。原三轮捕获/失败/身份缺口保持；历史runtime和原消费者源码副本保存，恢复后的消费者身份局部修复见ordinary-missile-flight-freeze，不以当前重编追认历史或重捕获。只参考，flight生产及reload/DPS未验收",
+    "ordinary_missile_flight_reference": "T159原37产物已精确集成并正式接受；完整round3双入口/来源/default552/37最终绑定、六冻结原字节及历史PE/PDB/源身份保持。当前组合2377/2377、零警告构建与handoff通过，current由board核对。原三轮捕获/失败/身份缺口、历史runtime和原消费者源码副本保留，见ordinary-missile-flight-freeze；不重捕获或追认round1。只参考，flight生产及reload/DPS未验收",
     "ordinary_skill_host_reference": "T149十完整技能组合参考已接受，由T151原应用消费；完整字段/null/64位/来源及原序保持。不授予完整adapter、全局首故障、五Pending或产品门控；当前证据以board为准",
     "ordinary_skill_reference": "T148六完整Analyze与独立Compile参考已接受；原技能不足诊断由T151沿Plan.Diagnostics投影到普通应用，混合返回消费T149完整参考。不授予完整技能adapter、五Pending或产品门控",
     "ordinary_hull_reference": "T147十八完整Analyze/两独立Compile及全部来源参考已接受；T150冷消费者和T152九组合参考已精确集成并在main2137/2137回归。完整安装/全局首故障、五Pending及产品门控保持",
@@ -167,8 +167,8 @@
     "resume_actions": [
       "用户已恢复；T158/T159旧退出与原产物已核，按WORKFLOW保提交、rebase及协议2原树续作，真实Sol/high进程与消息往返已核；不改旧request或重派历史卡",
       "T150/T151/T152已逐包审查、精确集成并正式accept，main2137/2137及零警告构建通过；current由board核对，不重派已完成历史卡",
-      "T153/T154/T155/T156已接受，原产物保持；T157原23产物已精确集成，main2358/2358通过，核稳定治理与全部当前证据后accept，不重捕获已批准原字节",
-      "T158继续同session最终伤害/参数，T159六原字节已批准机械冻结并修正消费者历史身份；两卡定向dev后早提交，实际写域独立，不前移DPS或扩大机制门控；原退出/捕获/失败保持",
+      "T153/T154/T155/T156/T157/T159已接受，原产物及身份保持，不因无关证据过期重派或重捕获；current以board为准",
+      "T158同session最终伤害/参数已真实提交，主控按固定24产物评审、精确集成和当前验证；T160独立换弹参考继续，项目/完整锁已核准prepare。原退出/捕获/失败保持，不前移DPS或扩大机制门控",
       "沿原普通计算/解释及同图session评审剩余真实资格缺口，按产物依赖/写路径拆有界后继，不增加重复包装服务",
       "原树/失败/冻结资产与T126候选保持；执行者和独立审查只用gpt-6.1-sol，launch自动预检，每树独立缓存/原锁/audit，probe自主有界、完整verify排队；产品门控保持"
     ],

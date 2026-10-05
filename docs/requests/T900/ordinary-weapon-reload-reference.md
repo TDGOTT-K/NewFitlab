@@ -69,6 +69,13 @@ raw Core用Reference/Private=true。允许xunit.v3.assert 3.2.2及原继承Banne
 无runner/Test.Sdk新需求。新依赖图不是旧同构Probe锁，先产生并呈报新完整锁/项目SHA由主控核，
 再prepare固定SDK/原生locked restore/audit。不得复制旧大锁冒充新图，不关审计。
 
+主控已核T160独立项目和完整六项依赖图，批准按以下原字节prepare：
+Capture.csproj SHA256为74613896c257ee31ac3ca45aab5384c859d9d8d3314f3b891a0a31df18a32e6b；
+packages.lock.json为540b37bae021235cc3a6500742b93437f42b3cc91a0085d45d7b1ea81af1a64a。
+两个包的版本/contentHash与当前原锁一致，四个生产Project及全部边与实际项目一致；
+直接assert与旧锁传递assert的角色差别如实保存。18整文件Link、唯一Admission引用、
+raw Core Private=true及无runner/Test.Sdk/integration引用已核；不批准新增依赖或冻结预检。
+
 capture-plan按真实编译/运行依赖列capture、auxiliary、oracle、input、schema、lock六组；
 计划本身入身份，所有捕获源、18辅助、实际生产构建源/项目/配置/锁、原31数据/两请求、
 source manifest、serializer及原raw资产完整保存，生产源含bin/obj时用精确file，不误吸生成物。
