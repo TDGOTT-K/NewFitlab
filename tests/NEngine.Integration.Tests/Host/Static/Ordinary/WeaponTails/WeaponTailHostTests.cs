@@ -53,7 +53,7 @@ public sealed class WeaponTailHostTests
         OrdinaryAssertions.Identity(instances, app, graph.Query!);
         WeaponTailHostLayout.Plan(result.Plan, charge, request);
         WeaponTailHostOwnership.Check(app, planning, result, graph.Query!, evaluation);
-        WeaponTailAssertions.Outcome(expected, result);
+        WeaponTailAssertions.Outcome(expected, result, 5);
         WeaponTailHostLayout.Actual(result, expected["Analysis"]);
         FinalWeaponAssertions.Sources(result, graph.Query!, expected["Analysis"], explanation);
         Assert.Equal(EveOrdinaryChargeStatus.LimitedComplete, charge.Status);
@@ -63,6 +63,10 @@ public sealed class WeaponTailHostTests
         Assert.Equal(-1, evaluation.FirstFaultIndex);
         if (result.PermitsUserReads)
         {
+            NativeFitting.HullReference.HullJson.Equal(expected["Analysis"]!["Resources"],
+                NativeFitting.OrdinaryQualification.QualificationFixture.Serialize(result.Resources.Select(r =>
+                    new { r.Id, r.Unit, r.Used, r.Capacity, r.Remaining, r.WithinCapacity })), "resources/full");
+            Assert.Equal(new[] { 352, 283, 1271 }, result.Reads.TakeLast(3).Select(r => r.Key.Attribute));
             Assert.Equal(new[] { 1, 2 }, evaluation.CompletedRootIndices);
             Assert.All(evaluation.Results.Skip(1), r => Assert.Equal(StaticQueryStatus.Success, r.Status));
             Assert.Equal(request["items"]!.AsArray().Select(i => i!["id"]!.GetValue<string>()),

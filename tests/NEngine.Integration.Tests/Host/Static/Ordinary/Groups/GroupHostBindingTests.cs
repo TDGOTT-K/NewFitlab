@@ -104,7 +104,8 @@ public sealed class GroupHostBindingTests
         {
             WeaponTailHostOutcome.Group(expected, result, JsonNode.Parse(full)!["Analysis"]!);
             GroupHostAssertions.Plan(result.Plan, expected["Sources"]!,
-                WeaponTailHostLayout.Tail(request, result.Plan.InstancePlan).Select(t => t.Key).ToArray());
+                WeaponTailHostLayout.Tail(request, result.Plan.InstancePlan).Select(t => t.Key)
+                    .Concat(["pilot/352", "ship/283", "ship/1271"]).ToArray());
             WeaponTailHostLayout.Plan(result.Plan, ReferenceEquals(result, replay.Qualification)
                 ? replay.ChargeValidation! : value.ChargeValidation!, request);
             var query = ReferenceEquals(result, replay.Qualification)
@@ -112,7 +113,7 @@ public sealed class GroupHostBindingTests
             NEngine.Integration.Tests.NativeFitting.FinalWeaponQualification.FinalWeaponAssertions
                 .Sources(result, query, JsonNode.Parse(full)!["Analysis"]);
             Assert.Equal(6, result.Diagnostics.Count); Assert.Equal(2, result.Warnings.Count);
-            Assert.Equal(5, result.Resources.Count); Assert.False(result.PermitsUserReads);
+            Assert.Equal(8, result.Resources.Count); Assert.False(result.PermitsUserReads);
             WeaponTailHostLayout.Actual(result, JsonNode.Parse(full)!["Analysis"]);
             foreach (var warning in result.Warnings)
             {
