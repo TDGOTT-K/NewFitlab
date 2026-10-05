@@ -126,6 +126,11 @@ def main():
             if str(Path(path).resolve()) not in known:
                 evaluation["Items"]["Compile"].append({"FullPath": path, "ObservedByCompiler": True})
         assert evaluation["Properties"]["NETCoreSdkVersion"] == "10.0.401"
+        if index == 0:
+            core = [e for e in evaluation["Items"]["ReferencePathWithRefAssemblies"]
+                    if Path(e["FullPath"]).name == "NEngine.Core.dll"]
+            assert len(core) == 1
+            assert Path(core[0]["FullPath"]).resolve() == (ROOT / "oracle/raw/bin/NEngine.Core.dll").resolve()
         preprocessing = GENERATED / f"preprocess-{index}.xml"
         pp_argv, _ = command(sdk, project, "-preprocess:" + str(preprocessing))
         imports = re.findall(r"^\s*([A-Za-z]:[^\r\n<>]*\.(?:props|targets|csproj))\s*$",

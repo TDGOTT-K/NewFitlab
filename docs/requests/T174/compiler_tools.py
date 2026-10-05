@@ -1,5 +1,6 @@
 """Bind a new build's actual SDK compiler/task calls to retained vendor tool bytes."""
 import json
+import ctypes
 import os
 from pathlib import Path
 import re
@@ -65,6 +66,8 @@ def prepare(sdk, generated, projects, command, read, save, digest, retain):
         paths.update(host / name for name in ("Microsoft.Common.tasks", "Microsoft.Common.overridetasks",
                      "Microsoft.Build.Framework.dll", "Microsoft.Build.Utilities.Core.dll",
                      "Microsoft.Build.Tasks.Core.dll"))
+        for name in ("Microsoft.Build.Framework", "Microsoft.Build.Utilities.Core", "Microsoft.Build.Tasks.Core"):
+            paths.update(host.glob("*/" + name + ".resources.dll"))
         evaluations.append({"project": project, "argv": argv, "properties": properties})
     originals = [retain(path) for path in sorted(paths)]
     save(generated / "compiler-tools-before.json", {"evaluations": evaluations, "files": originals})
@@ -72,22 +75,65 @@ def prepare(sdk, generated, projects, command, read, save, digest, retain):
             "compiler_candidates": sorted(candidates), "task_candidates": sorted(tasks)}
 
 
+def windows_arguments(command):
+    """Use Windows parsing, preserving argument boundaries and values across logger quoting."""
+    parser = ctypes.windll.shell32.CommandLineToArgvW
+    parser.argtypes = [ctypes.c_wchar_p, ctypes.POINTER(ctypes.c_int)]
+    parser.restype = ctypes.POINTER(ctypes.c_wchar_p)
+    count = ctypes.c_int()
+    result = parser(command, ctypes.byref(count))
+    assert result, "Native command line parsing failed"
+    try:
+        return [result[index] for index in range(count.value)]
+    finally:
+        free = ctypes.windll.kernel32.LocalFree
+        free.argtypes = [ctypes.c_void_p]
+        free.restype = ctypes.c_void_p
+        free(ctypes.cast(result, ctypes.c_void_p))
+
+
+def native_calls(generated, projects, invocations):
+    used = []
+    for project in projects:
+        lines = (generated / (Path(project).stem + ".args.txt")).read_text(encoding="utf-8-sig").splitlines()
+        expected = []
+        for line in lines:
+            parsed = windows_arguments("tool " + line)[1:]
+            assert len(parsed) == 1, "Csc argument output has ambiguous argument boundaries"
+            expected.extend(parsed)
+        outputs = [arg[5:] for arg in expected if arg.startswith("/out:")]
+        assert len(outputs) == 1
+        matches = []
+        for line in invocations:
+            command = re.sub(r"\s+\([^()]*:\s*\d+\)\s*$", "", line.strip())
+            parsed = windows_arguments(command)
+            if parsed[1:] == expected:
+                matches.append({"project": project, "compiler": str(Path(parsed[0]).resolve()),
+                    "output": str((Path(project).parent / outputs[0]).resolve()), "native_command": line.strip()})
+        assert len(matches) == 1, "Expected one exact native Csc argument match per project"
+        used.extend(matches)
+    assert len({call["output"] for call in used}) == len(projects), "Distinct project outputs required"
+    assert len({call["native_command"] for call in used}) == len(invocations)
+    return used
+
+
 def bind(generated, evidence, projects, digest, save, root):
     log = (generated / "build.log").read_text(encoding="utf-8")
     invocations = [line for line in log.splitlines()
                    if re.search(r"csc\.(dll|exe)\b", line, re.IGNORECASE) and "/out:" in line]
     assert len(invocations) == len(projects), "Expected exactly one native Csc call for each real project"
-    used = []
-    for line in invocations:
-        paths = [path for path in evidence["compiler_candidates"]
-                 if path.lower() in line.lower() or path.replace("\\", "/").lower() in line.lower()]
-        assert len(paths) == 1, "Native Csc call did not resolve to one retained compiler"
-        used.append({"compiler": paths[0], "native_command": line.strip()})
-    task_lines = [line for line in log.splitlines() if "Csc" in line
+    used = native_calls(generated, projects, invocations)
+    assert all(call["compiler"] in evidence["compiler_candidates"] for call in used)
+    task_lines = [line for line in log.splitlines() if re.search(r'["“]Csc["”]', line)
                   and "Microsoft.Build.Tasks.CodeAnalysis.dll" in line]
-    actual_tasks = {path for path in evidence["task_candidates"]
-                    if any(path.lower() in line.lower() for line in task_lines)}
+    actual_tasks = {str(Path(path).resolve()) for line in task_lines for path in re.findall(
+        r'["“]([A-Za-z]:[^"”]*Microsoft.Build.Tasks.CodeAnalysis.dll)["”]', line)}
     assert actual_tasks == set(evidence["task_candidates"]), "Actual Csc task loader path missing"
+    runtime_lines = [line for line in log.splitlines() if "TaskRun (Microsoft.CodeAnalysis.BuildTasks.Csc)" in line]
+    loaded_paths = {str(Path(path).resolve()) for line in runtime_lines
+                    for path in re.findall(r"[A-Za-z]:[^\r\n]*?\.dll", line)}
+    retained = {record["actual_path"] for record in evidence["files"]}
+    assert loaded_paths <= retained, "Unretained native Csc task dependency/resource"
     for record in evidence["files"]:
         assert digest(record["actual_path"]) == {k: record[k] for k in ("bytes", "sha256")}
         assert digest(root / record["saved_path"]) == {k: record[k] for k in ("bytes", "sha256")}
@@ -100,6 +146,7 @@ def bind(generated, evidence, projects, digest, save, root):
     versions = json.loads(version_run.stdout)
     assert {v["Path"] for v in versions} == {r["actual_path"] for r in evidence["files"]}
     proof = {**evidence, "actual_compiler_calls": used, "actual_task_loader_lines": task_lines,
+             "actual_task_runtime_loads": runtime_lines,
              "version_argv": argv, "versions": versions, "before_after_identical": True,
              "acceptance_evidence": False}
     save(generated / "compiler-tools.json", proof)
