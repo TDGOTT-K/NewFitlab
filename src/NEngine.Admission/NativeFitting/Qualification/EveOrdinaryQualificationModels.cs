@@ -10,6 +10,7 @@ public enum EveOrdinaryQualificationScope
     SlotCapacityRigSizeHardpointsGroupsCpuPowergridCalibrationConventionalWeaponDamageParametersAndFlights = 3,
     SlotCapacityRigSizeHardpointsGroupsCpuPowergridCalibrationConventionalWeaponTails = 4,
     SlotCapacityRigSizeHardpointsGroupsCpuPowergridCalibrationConventionalWeaponTailsAndEmptyDroneResources = 5,
+    SlotCapacityRigSizeHardpointsGroupsCpuPowergridCalibrationConventionalWeaponTailsAndEmptyDroneBay = 6,
 }
 public enum EveOrdinaryQualificationFailureKind
 {
@@ -18,6 +19,7 @@ public enum EveOrdinaryQualificationFailureKind
     MissileFlight,
     WeaponReload,
     DroneCount,
+    DroneControlRange,
 }
 
 public sealed record EveOrdinaryQualificationFailure(EveOrdinaryQualificationFailureKind Kind,
@@ -72,6 +74,14 @@ public sealed class EveOrdinaryQualificationResult
         List<EveOrdinaryQualificationDiagnostic> warnings, List<EveOrdinaryQualificationResource> resources,
         IReadOnlyList<EveNativeQualificationRead> reads, List<EveOrdinaryCompletedWeaponCheck> weapons,
         List<EveOrdinaryCompletedMissileFlight> flights, List<EveOrdinaryCompletedWeaponTail> tails)
+        : this(plan, failure, diagnostics, warnings, resources, reads, weapons, flights, tails, null) { }
+
+    internal EveOrdinaryQualificationResult(EveOrdinaryQualificationPlan plan,
+        EveOrdinaryQualificationFailure? failure, List<EveOrdinaryQualificationDiagnostic> diagnostics,
+        List<EveOrdinaryQualificationDiagnostic> warnings, List<EveOrdinaryQualificationResource> resources,
+        IReadOnlyList<EveNativeQualificationRead> reads, List<EveOrdinaryCompletedWeaponCheck> weapons,
+        List<EveOrdinaryCompletedMissileFlight> flights, List<EveOrdinaryCompletedWeaponTail> tails,
+        EveOrdinaryEmptyDroneBay? droneBay)
     {
         Plan = plan; Failure = failure; Diagnostics = diagnostics.AsReadOnly();
         Warnings = warnings.AsReadOnly(); Resources = resources.AsReadOnly();
@@ -80,10 +90,14 @@ public sealed class EveOrdinaryQualificationResult
         CompletedWeaponChecks = weapons.AsReadOnly();
         CompletedMissileFlights = flights.AsReadOnly();
         CompletedWeaponTails = tails.AsReadOnly();
+        DroneBay = droneBay;
     }
     public EveOrdinaryQualificationPlan Plan { get; }
     public EveOrdinaryQualificationScope Scope
-        => Plan.EmptyDroneResources
+        => Plan.EmptyDroneBay
+            ? EveOrdinaryQualificationScope
+                .SlotCapacityRigSizeHardpointsGroupsCpuPowergridCalibrationConventionalWeaponTailsAndEmptyDroneBay
+            : Plan.EmptyDroneResources
             ? EveOrdinaryQualificationScope
                 .SlotCapacityRigSizeHardpointsGroupsCpuPowergridCalibrationConventionalWeaponTailsAndEmptyDroneResources
             : Plan.TailPlan is not null
@@ -107,4 +121,5 @@ public sealed class EveOrdinaryQualificationResult
     public IReadOnlyList<EveOrdinaryCompletedWeaponCheck> CompletedWeaponChecks { get; }
     public IReadOnlyList<EveOrdinaryCompletedMissileFlight> CompletedMissileFlights { get; }
     public IReadOnlyList<EveOrdinaryCompletedWeaponTail> CompletedWeaponTails { get; }
+    public EveOrdinaryEmptyDroneBay? DroneBay { get; }
 }
