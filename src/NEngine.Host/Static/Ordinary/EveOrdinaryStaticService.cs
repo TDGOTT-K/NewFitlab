@@ -41,7 +41,7 @@ public static class EveOrdinaryStaticService
         var application = EveOrdinaryEffectApplication.CompileWithInstallation(instances.Plan!, service.Data);
         if (!application.Succeeded) return (instances, charge, application, null, null);
         var planning = EveOrdinaryQualificationPlanning
-            .CreateWithGroupsWeaponTailsAndEmptyDroneResources(application, charge);
+            .CreateWithGroupsWeaponTailsAndEmptyDroneBay(application, charge);
         if (!planning.Succeeded) return (instances, charge, application, planning, null);
         var graph = EveNativeGraphAdmission.CompileExpandedQualified(instances.Plan!, service.Data,
             application.Plan!.Expansions, orderedQueries, planning.Plan!.RootPlan);
