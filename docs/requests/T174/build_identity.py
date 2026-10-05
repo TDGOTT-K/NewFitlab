@@ -101,7 +101,8 @@ def main():
                   "-v:diag",
                   "-p:ProvideCommandLineArgs=true", "-p:CustomAfterMicrosoftCommonTargets="
                   + str(HERE / "compiler-inputs.targets"), "-p:T174EvidenceDirectory=" + str(GENERATED)]
-    build = subprocess.run(build_argv, cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
+    build = subprocess.run(build_argv, cwd=ROOT, env=compiler_tools.native_environment(),
+                           capture_output=True, text=True, encoding="utf-8")
     (GENERATED / "build.log").write_text(build.stdout + build.stderr, encoding="utf-8")
     save(GENERATED / "build.json", {"argv": build_argv, "exit_code": build.returncode,
                                     "acceptance_evidence": False})

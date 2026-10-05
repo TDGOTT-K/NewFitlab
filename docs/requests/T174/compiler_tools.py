@@ -1,9 +1,17 @@
 """Bind a new build's actual SDK compiler/task calls to retained vendor tool bytes."""
 import json
+import os
 from pathlib import Path
 import re
 import shutil
 import subprocess
+
+
+def native_environment():
+    # Diagnostic MSBuild logs dump inherited properties; agent credentials are not build inputs.
+    return {key: value for key, value in os.environ.items()
+            if not key.upper().startswith(("AO_", "CODEX_", "OPENAI_", "ANTHROPIC_"))
+            and not any(part in key.upper() for part in ("TOKEN", "SECRET", "PASSWORD", "API_KEY"))}
 
 
 def members(entry, read):
