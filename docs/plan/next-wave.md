@@ -2,7 +2,8 @@
 
 用户已批准正式 AO 切换与当前接入包自动施工；旧board execution_enabled=false与旧自动唤醒
 保持停用，原树、request、捕获和失败保留。已接受T150至T172不重派，不重做试运行、不恢复T126。
-T173固定返回待评审；T174待来源核验与批准；T175仅登记未启动，T176仅本地草案。
+T173已专项审查及精确集成，完整当前验收未闭合；T174来源修复已交，正式参考仍待核验批准。
+T175固定生产/独立测试组合已登记submitted，未集成或接受；T176沿现有AO范围恢复开发。
 
 ## 产品方向
 
@@ -58,7 +59,8 @@ T168完整六例混合参考f66b3e8d已按board1223具体批准、完整机械�
    仅全部武器尾部后同session消费空drones三资源，不切默认Host；与T171分域并行。
    T172已接受，main默认入口仍Scope4；Scope5等待默认闭环验收。
 4. T173沿同一共同Prepare单行接Scope5，并完成必要旧结构迁移及Host/JSON/Files/CLI真实验证。
-   171/172已接受；T173固定返回待Sol专项审查及主控集成，原launch pin及38-owner证据保持。
+   171/172已接受；T173经Sol专项审查已精确集成，旧CLI六例迁移已通过，完整当前验收待闭合。
+   原launch pin及38-owner证据保持。
    存盘失败与恢复身份见storage-recovery，不以定向候选放开产品/数值门控。
 
 T174独立两-Link Capture拟冻结空drones后段九例，按ordinary-empty-drone-bay-reference封完整
@@ -76,7 +78,7 @@ T175正式AO生产与独立测试按原卡拆分写域；隔离实现Scope6 plan
 接默认共同Prepare及两模式/完整输出/Files/CLI九例；最终175+176真实生产链组合验收。
 不把裸producer称默认产品，不将兄弟任务175+173组合用来绕过173原pin。
 
-本地T176草案在.tools/ordinary-postsuffix-scope6-draft/，尚非有效卡。
+本地旧T176草案仅溯源；现有AO主控负责有效卡/写域/固定consumes提案，正式机器图由Sol同步。
 局部停工与原树恢复按WORKFLOW；参考消费者改变不改历史捕获身份，具体合同见reference-bundle-contract。
 
 ## 验收与报告
