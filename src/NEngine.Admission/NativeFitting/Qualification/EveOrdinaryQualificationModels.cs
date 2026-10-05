@@ -5,11 +5,13 @@ public enum EveOrdinaryQualificationScope
     SlotCapacityRigSizeCpuPowergridCalibration = 0,
     SlotCapacityRigSizeHardpointsGroupsCpuPowergridCalibration = 1,
     SlotCapacityRigSizeHardpointsGroupsCpuPowergridCalibrationConventionalWeaponDamageAndParameters = 2,
+    SlotCapacityRigSizeHardpointsGroupsCpuPowergridCalibrationConventionalWeaponDamageParametersAndFlights = 3,
 }
 public enum EveOrdinaryQualificationFailureKind
 {
     SessionBinding, SessionState, ReadFault, Unsupported, Unit, ResourceValue,
     WeaponValue, WeaponParameters, ConsumerArithmetic,
+    MissileFlight,
 }
 
 public sealed record EveOrdinaryQualificationFailure(EveOrdinaryQualificationFailureKind Kind,
@@ -48,16 +50,27 @@ public sealed class EveOrdinaryQualificationResult
         EveOrdinaryQualificationFailure? failure, List<EveOrdinaryQualificationDiagnostic> diagnostics,
         List<EveOrdinaryQualificationDiagnostic> warnings, List<EveOrdinaryQualificationResource> resources,
         IReadOnlyList<EveNativeQualificationRead> reads, List<EveOrdinaryCompletedWeaponCheck> weapons)
+        : this(plan, failure, diagnostics, warnings, resources, reads, weapons, []) { }
+
+    internal EveOrdinaryQualificationResult(EveOrdinaryQualificationPlan plan,
+        EveOrdinaryQualificationFailure? failure, List<EveOrdinaryQualificationDiagnostic> diagnostics,
+        List<EveOrdinaryQualificationDiagnostic> warnings, List<EveOrdinaryQualificationResource> resources,
+        IReadOnlyList<EveNativeQualificationRead> reads, List<EveOrdinaryCompletedWeaponCheck> weapons,
+        List<EveOrdinaryCompletedMissileFlight> flights)
     {
         Plan = plan; Failure = failure; Diagnostics = diagnostics.AsReadOnly();
         Warnings = warnings.AsReadOnly(); Resources = resources.AsReadOnly();
         // Own the exact observed prefix: callers may subsequently close or advance the supplied session.
         Reads = Array.AsReadOnly(reads.ToArray());
         CompletedWeaponChecks = weapons.AsReadOnly();
+        CompletedMissileFlights = flights.AsReadOnly();
     }
     public EveOrdinaryQualificationPlan Plan { get; }
     public EveOrdinaryQualificationScope Scope
-        => Plan.WeaponPlan is not null
+        => Plan.FlightPlan is not null
+            ? EveOrdinaryQualificationScope
+                .SlotCapacityRigSizeHardpointsGroupsCpuPowergridCalibrationConventionalWeaponDamageParametersAndFlights
+            : Plan.WeaponPlan is not null
             ? EveOrdinaryQualificationScope
                 .SlotCapacityRigSizeHardpointsGroupsCpuPowergridCalibrationConventionalWeaponDamageAndParameters
             : Plan.GroupPlan is null ? EveOrdinaryQualificationScope.SlotCapacityRigSizeCpuPowergridCalibration
@@ -70,4 +83,5 @@ public sealed class EveOrdinaryQualificationResult
     public IReadOnlyList<EveOrdinaryQualificationResource> Resources { get; }
     public IReadOnlyList<EveNativeQualificationRead> Reads { get; }
     public IReadOnlyList<EveOrdinaryCompletedWeaponCheck> CompletedWeaponChecks { get; }
+    public IReadOnlyList<EveOrdinaryCompletedMissileFlight> CompletedMissileFlights { get; }
 }
