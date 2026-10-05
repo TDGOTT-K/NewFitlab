@@ -47,6 +47,14 @@ public sealed class EveOrdinaryQualificationPlan
         EveOrdinaryGroupQualificationPlan? groups, EveOrdinaryWeaponQualificationPlan? weapons,
         EveOrdinaryMissileFlightQualificationPlan? flights, EveOrdinaryWeaponTailQualificationPlan? tails,
         bool emptyDroneResources)
+        : this(application, roots, rigSize, rigCount, groups, weapons, flights, tails, emptyDroneResources,
+            false) { }
+
+    internal EveOrdinaryQualificationPlan(EveOrdinaryEffectResult application,
+        AdmittedEveNativeQualificationRootPlan roots, EveAttributeMetadata? rigSize, int rigCount,
+        EveOrdinaryGroupQualificationPlan? groups, EveOrdinaryWeaponQualificationPlan? weapons,
+        EveOrdinaryMissileFlightQualificationPlan? flights, EveOrdinaryWeaponTailQualificationPlan? tails,
+        bool emptyDroneResources, bool emptyDroneBay)
     {
         Application = application; RootPlan = roots; RigSize = rigSize;
         RigCount = rigCount; GroupPlan = groups;
@@ -54,6 +62,7 @@ public sealed class EveOrdinaryQualificationPlan
         FlightPlan = flights;
         TailPlan = tails;
         EmptyDroneResources = emptyDroneResources;
+        EmptyDroneBay = emptyDroneBay;
     }
 
     public EveOrdinaryEffectResult Application { get; }
@@ -68,6 +77,7 @@ public sealed class EveOrdinaryQualificationPlan
     public EveOrdinaryWeaponTailQualificationPlan? TailPlan { get; }
     internal int RigCount { get; }
     internal bool EmptyDroneResources { get; }
+    internal bool EmptyDroneBay { get; }
 }
 
 public static class EveOrdinaryQualificationPlanning
@@ -94,9 +104,14 @@ public static class EveOrdinaryQualificationPlanning
         EveOrdinaryEffectResult application, EveOrdinaryChargeResult chargeValidation)
         => CreateCore(application, true, chargeValidation, true, true, true, true);
 
+    public static EveOrdinaryQualificationPlanningResult CreateWithGroupsWeaponTailsAndEmptyDroneBay(
+        EveOrdinaryEffectResult application, EveOrdinaryChargeResult chargeValidation)
+        => CreateCore(application, true, chargeValidation, true, true, true, true, true);
+
     private static EveOrdinaryQualificationPlanningResult CreateCore(EveOrdinaryEffectResult application,
         bool withGroups, EveOrdinaryChargeResult? chargeValidation = null, bool withWeapons = false,
-        bool withFlights = false, bool withTails = false, bool emptyDroneResources = false)
+        bool withFlights = false, bool withTails = false, bool emptyDroneResources = false,
+        bool emptyDroneBay = false)
     {
         if (application?.Plan is null || application.Error is not null)
             return Fail(EveOrdinaryQualificationPlanningFailure.ApplicationRejected, "application");
@@ -155,11 +170,15 @@ public static class EveOrdinaryQualificationPlanning
         {
             roots.Add(new("pilot", 352)); roots.Add(new("ship", 283)); roots.Add(new("ship", 1271));
         }
+        if (emptyDroneBay)
+        {
+            roots.Add(new("pilot", 458)); roots.Add(new("ship", 283)); roots.Add(new("ship", 1271));
+        }
         var admission = withTails ? EveNativeQualificationRootAdmission.AdmitWithReloadSpans(instances, roots, spans)
             : EveNativeQualificationRootAdmission.Admit(instances, roots);
         return admission.Plan is { } admitted
             ? new(new(application, admitted, rigSize, rigCount, groups, weapons, flights, tails,
-                emptyDroneResources), null)
+                emptyDroneResources, emptyDroneBay), null)
             : new(null, new(EveOrdinaryQualificationPlanningFailure.Roots, admission.Error!.Path, admission.Error));
     }
 
