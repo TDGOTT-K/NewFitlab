@@ -4,6 +4,7 @@ using NEngine.Dogma;
 using NEngine.Host.Static;
 using NEngine.Integration.Tests.NativeFitting.Input;
 using NEngine.Integration.Tests.Host.Static.Ordinary.Numeric;
+using NEngine.Integration.Tests.Host.Static.Ordinary.WeaponTails;
 using NEngine.Integration.Tests.NativeFitting.Effects.Declarative;
 using NEngine.Integration.Tests.NativeFitting.GroupReference;
 using NEngine.Kernel.Attributes;
@@ -103,7 +104,7 @@ public sealed class GroupHostFailureTests
         var evaluation = replay?.Explanation?.Evaluation ?? value!.Evaluation!;
         Assert.Equal(EveNativeStaticState.QualificationRejected, replay?.State ?? value!.State);
         Assert.False(result.IsComplete); Assert.False(result.PermitsUserReads);
-        NumericHostAssertions.Ownership(replay?.Application ?? value!.Application!,
+        WeaponTailHostOwnership.Check(replay?.Application ?? value!.Application!,
             replay?.QualificationPlanning ?? value!.QualificationPlanning!, result,
             (replay?.GraphAdmission ?? value!.GraphAdmission)!.Query!, evaluation);
         Assert.Equal(6, result.Diagnostics.Count); Assert.Empty(result.Resources); Assert.Empty(result.Warnings);
@@ -114,8 +115,11 @@ public sealed class GroupHostFailureTests
             .Prefix(plan).Length;
         Assert.Equal("ship/1132", $"{plan.RootPlan.Roots[oldEnd - 1].ItemId}/"
             + plan.RootPlan.Roots[oldEnd - 1].AttributeId);
-        Assert.Equal(oldEnd + 39, plan.RootPlan.Roots.Count);
+        Assert.Equal(oldEnd + 51, plan.RootPlan.Roots.Count);
+        WeaponTailHostLayout.Plan(plan, replay?.ChargeValidation ?? value!.ChargeValidation!, GroupCases.Request(c));
+        WeaponTailHostLayout.Actual(result, null);
         Assert.Empty(result.CompletedWeaponChecks);
+        Assert.Empty(result.CompletedMissileFlights); Assert.Empty(result.CompletedWeaponTails);
         if (unit)
         {
             Assert.Equal("ship/15", result.Failure.Message);

@@ -4,6 +4,7 @@ using NEngine.Admission.Static;
 using NEngine.Host.Static;
 using NEngine.Integration.Tests.EveStaticData;
 using NEngine.Integration.Tests.Host.Static.Ordinary.Numeric;
+using NEngine.Integration.Tests.Host.Static.Ordinary.WeaponTails;
 using NEngine.Integration.Tests.NativeFitting.Effects.Declarative;
 using NEngine.Integration.Tests.NativeFitting.GroupQualification;
 using NEngine.Integration.Tests.NativeFitting.GroupReference;
@@ -101,18 +102,18 @@ public sealed class GroupHostBindingTests
         var value = service.EvaluateOrdinary(bytes, users);
         foreach (var result in new[] { replay.Qualification!, value.Qualification! })
         {
-            NEngine.Integration.Tests.Host.Static.Ordinary.FinalWeapons.FinalWeaponGroupAssertions
-                .Compare(expected, result);
+            WeaponTailHostOutcome.Group(expected, result, JsonNode.Parse(full)!["Analysis"]!);
             GroupHostAssertions.Plan(result.Plan, expected["Sources"]!,
-                NEngine.Integration.Tests.NativeFitting.FinalWeaponQualification.FinalWeaponAssertions
-                    .Tail(request, f.Data).Select(t => t.Key).ToArray());
+                WeaponTailHostLayout.Tail(request, result.Plan.InstancePlan).Select(t => t.Key).ToArray());
+            WeaponTailHostLayout.Plan(result.Plan, ReferenceEquals(result, replay.Qualification)
+                ? replay.ChargeValidation! : value.ChargeValidation!, request);
             var query = ReferenceEquals(result, replay.Qualification)
                 ? replay.GraphAdmission!.Query! : value.GraphAdmission!.Query!;
             NEngine.Integration.Tests.NativeFitting.FinalWeaponQualification.FinalWeaponAssertions
                 .Sources(result, query, JsonNode.Parse(full)!["Analysis"]);
             Assert.Equal(6, result.Diagnostics.Count); Assert.Equal(2, result.Warnings.Count);
             Assert.Equal(5, result.Resources.Count); Assert.False(result.PermitsUserReads);
-            Assert.Equal(result.Plan.RootPlan.Roots.Count, result.Reads.Count);
+            WeaponTailHostLayout.Actual(result, JsonNode.Parse(full)!["Analysis"]);
             foreach (var warning in result.Warnings)
             {
                 Assert.Null(warning.Origin);
@@ -122,9 +123,9 @@ public sealed class GroupHostBindingTests
         Assert.Equal(EveNativeStaticState.QualificationRejected, replay.State);
         Assert.Equal(replay.State, value.State);
         ServiceAssertions.Evaluation(value.Evaluation!, replay.Explanation!.Evaluation);
-        NumericHostAssertions.Ownership(replay.Application!, replay.QualificationPlanning!, replay.Qualification!,
+        WeaponTailHostOwnership.Check(replay.Application!, replay.QualificationPlanning!, replay.Qualification!,
             replay.GraphAdmission!.Query!, replay.Explanation.Evaluation);
-        NumericHostAssertions.Ownership(value.Application!, value.QualificationPlanning!, value.Qualification!,
+        WeaponTailHostOwnership.Check(value.Application!, value.QualificationPlanning!, value.Qualification!,
             value.GraphAdmission!.Query!, value.Evaluation!);
         Assert.Equal(StaticQueryStatus.UnknownItem, value.Evaluation!.Results[0].Status);
         Assert.All(value.Evaluation.Results.Skip(1), r => Assert.Equal(StaticQueryStatus.NotEvaluated, r.Status));

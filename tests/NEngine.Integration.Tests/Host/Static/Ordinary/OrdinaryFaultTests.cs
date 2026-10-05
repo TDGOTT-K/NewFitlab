@@ -96,6 +96,9 @@ public sealed class OrdinaryFaultTests
                 finalDefinitions.Add(InstanceFixture.Attribute(id, unit));
             QualificationFixture.Value(files, 30, id, 1);
         }
+        foreach (var (id, unit) in new[] { (9, 113), (552, 1) })
+            if (finalDefinitions.All(a => a["_key"]!.GetValue<int>() != id))
+                finalDefinitions.Add(InstanceFixture.Attribute(id, unit));
         InstanceFixture.Rows(files, "dogmaAttributes", finalDefinitions.ToArray());
         var finalUnits = ApplicationFixture.Rows(files, "dogmaUnits");
         if (finalUnits.All(u => u["_key"]!.GetValue<int>() != 10))
