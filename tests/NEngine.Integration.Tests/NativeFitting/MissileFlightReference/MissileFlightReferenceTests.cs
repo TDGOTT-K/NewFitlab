@@ -1,9 +1,7 @@
-using System.Text.Json;
 using System.Text.Json.Nodes;
 using NEngine.Admission.EveStaticData;
 using NEngine.Integration.Tests.EveStaticData;
 using NEngine.Integration.Tests.NativeFitting.HullReference;
-using NEngine.Integration.Tests.NativeFitting.QualificationReference;
 using NEngine.Integration.Tests.NativeFitting.WeaponSourceReference;
 using Xunit;
 using Xunit.Sdk;
@@ -96,8 +94,8 @@ public sealed class MissileFlightReferenceTests
     public void Actual_capture_probe_sources_locks_sdk_and_raw_loaded_binaries_match_identity()
     {
         HullCapture.CheckOriginals();
-        HullJson.Equal(Expected("identity"), JsonSerializer.SerializeToNode(MissileFlightIdentity.Read(),
-            CalibrationCapture.Options), "identity");
+        MissileFlightHistoricalIdentity.Check(Expected("identity"));
+        MissileFlightHistoricalIdentity.CheckCorruptions(Expected("identity"));
     }
 
     [Theory]
