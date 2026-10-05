@@ -1,6 +1,6 @@
 # 逐pair武器尾部的共享接线边界
 
-T158只提供Scope2最终伤害/周期/参数子资格，尚未返回固定候选；该合同不现场扩成完整尾部。
+T158已发布固定Scope2最终伤害/周期/参数候选；该合同不现场扩成完整尾部。
 原Scope0/1/2及旧构造/Deconstruct保持。主控已亲读原EveFitting866–895、EveReload、
 ColdSustainedDps、线性RootPlan/session、SegmentedPrefixCompiler和RootClosure；独立Sol准备
 确认下述真实缺口。普通工程判断由主控落实，不交客户选择内部接口。
@@ -9,11 +9,13 @@ ColdSustainedDps、线性RootPlan/session、SegmentedPrefixCompiler和RootClosur
 后继先以明确限定的新范围，把固定flight四根接在各pair final后；它不承诺完整reload/DPS
 或Analyze全局首错。晶体/特殊family仍不迁移，不由空字段推断已经支持。
 
-稳定T158产物落main后，主控提取同一pair的final消费接点和统一内部read接点；后者只委托
+T161按主控ordinary-weapon-flight-qualification决定提取同一pair的final消费接点和统一
+内部read接点；后者只委托
 原session的真实读取及fault/unsupported→即时unit检查，保原PairPlan/CompletedPair/
 Installation/来源/ReadIndex，不另算值。冷规划与消费均按pair拼接；不能先全体final再全体尾部。
 只一次准入/应用/可信展开/图/程序/初态或Replay，用户Complete仍只由原Host调用一次。
-公共基文件和Host规划接线由主控串行处理，独立flight/reload模块各写自己的目录。
+公共基文件由T161在主控明确合同/精确写域内单一实施，主控串行集成；普通Host最终接线
+另由主控处理。T162只写独立reload模块，不能和T161竞争共享文件。
 
 flight模块消费最终37/unit11→281/unit101再除1000→9/unit113→552/unit1，四读完成才核
 speed/lifetime/HP>0，不给552追加正值要求。原legacy单位绑定、默认552/全部modifier来源保持。

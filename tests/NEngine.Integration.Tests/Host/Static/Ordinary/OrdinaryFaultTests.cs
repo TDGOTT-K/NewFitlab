@@ -9,6 +9,8 @@ using NEngine.Integration.Tests.NativeFitting.Effects.Declarative;
 using NEngine.Integration.Tests.NativeFitting.Graph;
 using NEngine.Integration.Tests.NativeFitting.Input;
 using NEngine.Integration.Tests.NativeFitting.PilotMissileDamage;
+using NEngine.Admission.NativeFitting;
+using NEngine.Integration.Tests.NativeFitting.OrdinaryQualification;
 using NEngine.Kernel.Attributes;
 using Xunit;
 
@@ -86,21 +88,68 @@ public sealed class OrdinaryFaultTests
         units.Add(new System.Text.Json.Nodes.JsonObject { ["_key"] = 115, ["name"] = "Group ID" });
         InstanceFixture.Rows(files, "dogmaUnits", units.ToArray());
         NativeFitting.WeaponSourceValidation.WeaponSourceFixture.Complete(files, 20, 30, false);
+        // This local pilot-fault fixture predates final missile parameter planning.
+        var finalDefinitions = ApplicationFixture.Rows(files, "dogmaAttributes");
+        foreach (var (id, unit) in new (int, int?)[] { (654, 1), (653, 10), (1353, null) })
+        {
+            if (finalDefinitions.All(a => a["_key"]!.GetValue<int>() != id))
+                finalDefinitions.Add(InstanceFixture.Attribute(id, unit));
+            QualificationFixture.Value(files, 30, id, 1);
+        }
+        InstanceFixture.Rows(files, "dogmaAttributes", finalDefinitions.ToArray());
+        var finalUnits = ApplicationFixture.Rows(files, "dogmaUnits");
+        if (finalUnits.All(u => u["_key"]!.GetValue<int>() != 10))
+            finalUnits.Add(new System.Text.Json.Nodes.JsonObject { ["_key"] = 10, ["name"] = "m/s" });
+        InstanceFixture.Rows(files, "dogmaUnits", finalUnits.ToArray());
         using var fixture = new EffectFixture(files, request);
         var service = new EveNativeStaticService(fixture.Data);
         var bytes = InstanceFixture.Bytes(request);
         StaticAttributeQuery[] roots = [new("pilot", 212, true), new("charge.gun2", 114), new("ship", 49)];
         var explained = service.ExplainOrdinaryInitialEvaluation(bytes, roots);
         var actual = service.EvaluateOrdinary(bytes, roots);
-        Assert.Equal(EveNativeStaticState.Evaluated, actual.State);
+        Assert.Equal(EveNativeStaticState.QualificationRejected, actual.State);
         Assert.Equal(actual.State, explained.State);
-        Assert.Equal(1, actual.Evaluation!.FirstFaultIndex);
-        Assert.Equal(new[] { 0 }, actual.Evaluation.CompletedRootIndices);
-        Assert.Equal(AttributeFault.FormulaDomain, actual.Evaluation.Results[1].Fault);
-        Assert.Equal(StaticQueryStatus.NotEvaluated, actual.Evaluation.Results[2].Status);
+        Assert.True(actual.Qualification is not null, actual.QualificationPlanning?.Error?.ToString());
+        var qualification = actual.Qualification!;
+        Assert.Equal(EveOrdinaryQualificationFailureKind.ReadFault, qualification.Failure!.Kind);
+        var attempt = qualification.Failure.Attempt!;
+        Assert.Equal(AttributeFault.FormulaDomain, attempt.Fault);
+        Assert.Equal(new AttributeKey("charge.gun2", 114), attempt.Key);
+        Assert.Same(qualification.Reads[^1], attempt);
+        Assert.Equal(qualification.Plan.WeaponPlan!.Pairs[0].RootOffset + 1, qualification.Reads.Count);
+        Assert.Equal(attempt.ReadIndex, qualification.Failure.ReadIndex);
+        Assert.Null(attempt.Value); Assert.Null(attempt.ValueBits);
+        Assert.Equal(5, qualification.Resources.Count); Assert.Empty(qualification.CompletedWeaponChecks);
+        Assert.Equal(-1, actual.Evaluation!.FirstFaultIndex); Assert.Empty(actual.Evaluation.CompletedRootIndices);
+        Assert.All(actual.Evaluation.Results, r => Assert.Equal(StaticQueryStatus.NotEvaluated, r.Status));
+        Assert.Empty(explained.Explanation!.Reads);
+        Assert.Equal(qualification.Reads.Select(r => (r.Key, r.ReadIndex, r.Status, r.Fault, r.ValueBits)),
+            explained.Qualification!.Reads.Select(r => (r.Key, r.ReadIndex, r.Status, r.Fault, r.ValueBits)));
         ServiceAssertions.Evaluation(actual.Evaluation, explained.Explanation!.Evaluation);
         OrdinaryAssertions.Explanation(explained.Explanation);
         Assert.Contains(explained.Explanation.Events, e => e.Modifier?.Edge.Formula is not null
+            && e.Modifier.EffectSource.Id == 101 && e.RelatedKey == new AttributeKey("pilot", 212));
+
+        // The original Scope1 still exposes the same user fault, prefix and explanation trigger.
+        var scope1 = EveOrdinaryQualificationPlanning.CreateWithGroups(actual.Application!).Plan!;
+        var query = QualificationFixture.Query(scope1, roots);
+        var legacyValueSession = query.BeginQualifiedEvaluation();
+        var legacyValueQualification = EveOrdinaryQualification.Consume(scope1, legacyValueSession);
+        Assert.True(legacyValueQualification.PermitsUserReads);
+        Assert.Equal(EveOrdinaryQualificationScope.SlotCapacityRigSizeHardpointsGroupsCpuPowergridCalibration,
+            legacyValueQualification.Scope);
+        var legacyValue = legacyValueSession.CompleteUserEvaluation(legacyValueQualification.PermitsUserReads);
+        var legacyReplaySession = query.BeginQualifiedExplanation();
+        var legacyReplayQualification = EveOrdinaryQualification.Consume(scope1, legacyReplaySession);
+        Assert.True(legacyReplayQualification.PermitsUserReads);
+        var legacyReplay = legacyReplaySession.CompleteUserExplanation(legacyReplayQualification.PermitsUserReads);
+        Assert.Equal(1, legacyValue.FirstFaultIndex);
+        Assert.Equal(new[] { 0 }, legacyValue.CompletedRootIndices);
+        Assert.Equal(AttributeFault.FormulaDomain, legacyValue.Results[1].Fault);
+        Assert.Equal(StaticQueryStatus.NotEvaluated, legacyValue.Results[2].Status);
+        ServiceAssertions.Evaluation(legacyValue, legacyReplay.Evaluation);
+        OrdinaryAssertions.Explanation(legacyReplay);
+        Assert.Contains(legacyReplay.Events, e => e.Modifier?.Edge.Formula is not null
             && e.Modifier.EffectSource.Id == 101 && e.RelatedKey == new AttributeKey("pilot", 212));
     }
 }

@@ -1,0 +1,21 @@
+# 最终武器资格下的原pilot公式故障控制
+
+T158完整组合2446断言中只有OrdinaryFaultTests的两个PilotFormulaFault控制失败：
+原测试预期Scope1在用户charge.gun2/114处返回FormulaDomain；新增Scope2先规划最终参数，
+原local夹具缺参数定义而被规划拒绝。补齐下述前提后，同一charge.gun2/114公式故障真实在
+最终武器资格根更早出现并阻止用户发布。原pilot212为0或-1及RequirePositive触发不改。
+这符合已批准的qualification先于user规则，生产代码和客户规则无需修正。
+
+原local pilot夹具缺654/653/1353的最终参数规划前提；T900只在本方法补缺定义/unit10与正参数，
+不改公共fixture或pilot212零/负控制，使原公式故障真实到达新资格读取。
+T900仅调整该旧测试方法，保原输入、全部原断言、故障/成功前缀及原解释trigger：
+使用同一次Host返回的原Application/InstancePlan及Expansions，另建原CreateWithGroups/Scope1
+兼容控制，执行原Begin/Consume/Complete值与解释路径，原用户断言逐项在该兼容控制保留。
+这条测试兼容路径不是产品多图实现，也不把它算作新Host结果。
+当前Scope2 Host结果另严格断言QualificationRejected、真实FormulaDomain资格Attempt/来源/
+ReadIndex、五已完成资源、空weapon完成行、用户全部未发布、FirstFaultIndex=-1、
+相同值/解释前缀及原modifier/RequirePositive/来源trigger。不能改负/零输入或取消断言。
+
+不修改公共fixture、原冻结/期望、T158的原24提交产物或其他旧测试；原两失败TRX保留。
+开发定向故障测试及原187集合通过后，稳定组合完整build/dotnet/handoff验收再accept。
+T161/T162可继续消费未改变的固定final模型/API；此测试修复不改变它们的实际消费契约。

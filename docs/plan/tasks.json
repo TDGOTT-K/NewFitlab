@@ -2048,6 +2048,155 @@
     ]
   },
   {
+    "id": "T161",
+    "work_kind": "implementation",
+    "title": "逐pair最终武器与有限导弹flight资格",
+    "kind": "execution",
+    "depends": [
+      "T158",
+      "T159"
+    ],
+    "consumes": {
+      "T158": {
+        "paths": [
+          "src/NEngine.Admission/NativeFitting/Qualification/EveOrdinaryQualification.cs",
+          "src/NEngine.Admission/NativeFitting/Qualification/EveOrdinaryQualification.Weapons.cs",
+          "src/NEngine.Admission/NativeFitting/Qualification/EveOrdinaryQualificationPlan.cs",
+          "src/NEngine.Admission/NativeFitting/Qualification/EveOrdinaryQualificationModels.cs",
+          "src/NEngine.Admission/NativeFitting/Qualification/Weapons/EveOrdinaryWeaponModels.cs",
+          "src/NEngine.Admission/NativeFitting/Qualification/Weapons/EveOrdinaryWeaponQualificationPlan.cs",
+          "docs/specs/native-ordinary-numeric-qualification.md"
+        ],
+        "allow_candidate": true
+      },
+      "T159": {
+        "paths": [
+          "tests/NEngine.Integration.Tests/NativeFitting/MissileFlightReference/",
+          "docs/specs/native-missile-flight-reference.md"
+        ],
+        "allow_candidate": true
+      }
+    },
+    "card": "docs/tasks/T161.md",
+    "read": [
+      "AGENTS.md",
+      "LEDGER.json",
+      "docs/WORKFLOW.md",
+      "docs/ACCEPTANCE.md",
+      "docs/plan/next-wave.md",
+      "docs/requests/T900/ordinary-weapon-flight-qualification.md",
+      "docs/requests/T900/ordinary-weapon-tail-sequencing.md",
+      "docs/requests/T900/qualification-scalar-arithmetic.md",
+      "docs/specs/native-missile-flight-reference.md",
+      "docs/specs/native-ordinary-numeric-qualification.md",
+      "docs/specs/native-qualified-root-consumption.md",
+      "src/NEngine.Kernel/Attributes/AttributeScalarArithmetic.cs",
+      "src/NEngine.Admission/NativeFitting/Qualification/EveOrdinaryQualification.cs",
+      "src/NEngine.Admission/NativeFitting/Qualification/EveOrdinaryQualification.Weapons.cs",
+      "src/NEngine.Admission/NativeFitting/Qualification/EveOrdinaryQualificationPlan.cs",
+      "src/NEngine.Admission/NativeFitting/Qualification/EveOrdinaryQualificationModels.cs",
+      "src/NEngine.Admission/NativeFitting/Qualification/Weapons/EveOrdinaryWeaponModels.cs",
+      "src/NEngine.Admission/NativeFitting/Qualification/Weapons/EveOrdinaryWeaponQualificationPlan.cs",
+      "src/NEngine.Admission/NativeFitting/Graph/Qualification/",
+      "src/NEngine.Admission/NativeFitting/ChargeValidation/EveOrdinaryChargeResult.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/FinalWeaponQualification/",
+      "tests/NEngine.Integration.Tests/NativeFitting/MissileFlightReference/MissileFlightCases.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/MissileFlightReference/MissileFlightCapture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/MissileFlightReference/MissileFlightSources.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/WeaponFixture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/WeaponCases.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Graph/Explanation/ExplanationAssertions.cs"
+    ],
+    "oracle_read": [],
+    "write": [
+      "src/NEngine.Admission/NativeFitting/Qualification/EveOrdinaryQualification.cs",
+      "src/NEngine.Admission/NativeFitting/Qualification/EveOrdinaryQualification.Weapons.cs",
+      "src/NEngine.Admission/NativeFitting/Qualification/EveOrdinaryQualification.Flights.cs",
+      "src/NEngine.Admission/NativeFitting/Qualification/EveOrdinaryQualificationPlan.cs",
+      "src/NEngine.Admission/NativeFitting/Qualification/EveOrdinaryQualificationModels.cs",
+      "src/NEngine.Admission/NativeFitting/Qualification/Weapons/EveOrdinaryWeaponQualificationPlan.cs",
+      "src/NEngine.Admission/NativeFitting/Qualification/Weapons/EveOrdinaryWeaponPairReader.cs",
+      "src/NEngine.Admission/NativeFitting/Qualification/Weapons/Flight/",
+      "tests/NEngine.Integration.Tests/NativeFitting/MissileFlightQualification/",
+      "docs/specs/native-ordinary-weapon-flight-qualification.md",
+      "docs/requests/T161/"
+    ],
+    "outputs": [
+      "src/NEngine.Admission/NativeFitting/Qualification/Weapons/EveOrdinaryWeaponPairReader.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/MissileFlightQualification/MissileFlightQualificationTests.cs",
+      "docs/specs/native-ordinary-weapon-flight-qualification.md"
+    ],
+    "read_budget_bytes": 280000,
+    "session_timeout_seconds": 14400,
+    "suites": [
+      "build",
+      "dotnet",
+      "handoff"
+    ],
+    "machine_read": [
+      "tests/fixtures/eve-static-data/",
+      "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.request.json"
+    ]
+  },
+  {
+    "id": "T162",
+    "work_kind": "implementation",
+    "title": "原typed最终武器行的普通换弹数值投影",
+    "kind": "execution",
+    "depends": [
+      "T158"
+    ],
+    "consumes": {
+      "T158": {
+        "paths": [
+          "src/NEngine.Admission/NativeFitting/Qualification/Weapons/EveOrdinaryWeaponModels.cs",
+          "docs/specs/native-ordinary-numeric-qualification.md"
+        ],
+        "allow_candidate": true
+      }
+    },
+    "card": "docs/tasks/T162.md",
+    "read": [
+      "AGENTS.md",
+      "LEDGER.json",
+      "docs/WORKFLOW.md",
+      "docs/ACCEPTANCE.md",
+      "docs/plan/next-wave.md",
+      "docs/requests/T900/ordinary-weapon-reload-projection.md",
+      "docs/requests/T900/ordinary-weapon-tail-sequencing.md",
+      "docs/requests/T900/qualification-scalar-arithmetic.md",
+      "docs/specs/native-ordinary-numeric-qualification.md",
+      "src/NEngine.Kernel/Attributes/AttributeScalarArithmetic.cs",
+      "src/NEngine.Admission/NativeFitting/Qualification/Weapons/EveOrdinaryWeaponModels.cs",
+      "src/NEngine.Admission/NativeFitting/Graph/Qualification/EveNativeQualificationSession.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/FinalWeaponQualification/FinalWeaponFixture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/FinalWeaponQualification/FinalWeaponBindingTests.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/OrdinaryQualification/QualificationFixture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/WeaponFixture.cs",
+      "oracle/raw/src/src/NEngine.Core/Dogma/EveReload.cs",
+      "oracle/raw/src/src/NEngine.Core/Reload.cs"
+    ],
+    "oracle_read": [],
+    "write": [
+      "src/NEngine.Admission/NativeFitting/Qualification/Weapons/Reload/",
+      "tests/NEngine.Integration.Tests/NativeFitting/WeaponReloadProjection/",
+      "docs/specs/native-ordinary-weapon-reload-projection.md",
+      "docs/requests/T162/"
+    ],
+    "outputs": [
+      "tests/NEngine.Integration.Tests/NativeFitting/WeaponReloadProjection/WeaponReloadProjectionTests.cs",
+      "docs/specs/native-ordinary-weapon-reload-projection.md"
+    ],
+    "read_budget_bytes": 180000,
+    "session_timeout_seconds": 14400,
+    "suites": [
+      "build",
+      "dotnet",
+      "handoff"
+    ],
+    "machine_read": []
+  },
+  {
     "id": "T158",
     "work_kind": "implementation",
     "consumes": {"T156": {"paths": ["src/NEngine.Admission/NativeFitting/ChargeValidation/EveOrdinaryChargeValidation.cs", "src/NEngine.Admission/NativeFitting/ChargeValidation/EveOrdinaryChargeResult.cs", "src/NEngine.Host/Static/Ordinary/EveOrdinaryStaticService.cs", "docs/specs/native-ordinary-charge-validation.md", "docs/specs/native-ordinary-charge-host.md", "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceValidation/WeaponValidationAssertions.cs"], "allow_candidate": true}, "T157": {"paths": ["tests/NEngine.Integration.Tests/NativeFitting/FinalWeaponReference/FinalWeaponCases.cs", "tests/NEngine.Integration.Tests/NativeFitting/FinalWeaponReference/FinalWeaponSources.cs", "tests/NEngine.Integration.Tests/NativeFitting/FinalWeaponReference/FinalWeaponControls.cs", "tests/NEngine.Integration.Tests/NativeFitting/FinalWeaponReference/FinalWeaponObservation.cs", "tests/NEngine.Integration.Tests/NativeFitting/FinalWeaponReference/caracal-explosion-radius-zero.json", "tests/NEngine.Integration.Tests/NativeFitting/FinalWeaponReference/caracal-original.json", "tests/NEngine.Integration.Tests/NativeFitting/FinalWeaponReference/caracal-skill-damage-negative.json", "tests/NEngine.Integration.Tests/NativeFitting/FinalWeaponReference/identity.json", "tests/NEngine.Integration.Tests/NativeFitting/FinalWeaponReference/rifter-original.json", "tests/NEngine.Integration.Tests/NativeFitting/FinalWeaponReference/rifter-tracking-zero.json", "docs/specs/native-final-weapon-reference.md"], "allow_candidate": true}},
@@ -2120,7 +2269,7 @@
     ],
     "kind": "execution",
     "card": "docs/tasks/T158.md",
-    "read_budget_bytes": 280000,
+    "read_budget_bytes": 300000,
     "session_timeout_seconds": 14400,
     "suites": ["build", "dotnet", "handoff"],
     "machine_read": [
@@ -2137,11 +2286,12 @@
     "timeout_seconds": 180
   },
   "dotnet": {
-    "inputs": ["src/", "tests/", "Directory.Build.props", "Directory.Build.targets", "build/", ".editorconfig", "global.json", "NuGet.Config", "NEngine.slnx", "api/", "ne.ps1", "tools/check_source.py", "tools/check_trx.py", "scripts/workboard/evidence.py", "oracle/raw/ORACLE.json", "oracle/raw/export.tar", "oracle/raw/bin/", "oracle/raw/src/", "docs/contracts/", "oracle/patched/ORACLE.json", "tools/oracle-patch.ps1", "tools/build-patched-oracle.ps1", "docs/requests/T105/OracleSyntax.cs", "docs/requests/T105/oracle_patch.py", "docs/requests/T159/Program.cs", "docs/requests/T159/Probe.csproj", "docs/requests/T159/packages.lock.json"],
+    "inputs": ["src/", "tests/", "Directory.Build.props", "Directory.Build.targets", "build/", ".editorconfig", "global.json", "NuGet.Config", "NEngine.slnx", "api/", "ne.ps1", "tools/check_source.py", "tools/reference_source_policy.py", "tools/check_trx.py", "scripts/workboard/evidence.py", "scripts/workboard/reference_bundle.py", "oracle/raw/ORACLE.json", "oracle/raw/export.tar", "oracle/raw/bin/", "oracle/raw/src/", "docs/contracts/", "oracle/patched/ORACLE.json", "tools/oracle-patch.ps1", "tools/build-patched-oracle.ps1", "docs/requests/T105/OracleSyntax.cs", "docs/requests/T105/oracle_patch.py", "docs/requests/T159/Program.cs", "docs/requests/T159/Probe.csproj", "docs/requests/T159/packages.lock.json"],
     "asset_inputs": [
       {"path": "oracle/patched/src/", "exclude_dirs": ["bin", "obj"]},
       {"path": "oracle/patched/bin/", "exclude_dirs": []},
-      {"path": "docs/requests/T159/approved-history/", "exclude_dirs": []}
+      {"path": "docs/requests/T159/approved-history/", "exclude_dirs": []},
+      {"path": "tests/NEngine.Integration.Tests/NativeFitting/ReloadReference/Approved/.bundle/", "exclude_dirs": []}
     ],
     "command": ["pwsh", "-NoProfile", "-File", "ne.ps1", "test", "-Results", "{out}"],
     "timeout_seconds": 900,
@@ -2149,7 +2299,7 @@
     "min_projects": 3
   },
   "tooling": {
-    "inputs": ["scripts/", "tests/tooling/", "tools/check_source.py", "tools/run_tooling.py", ".gitignore"],
+    "inputs": ["scripts/", "tests/tooling/", "tools/check_source.py", "tools/reference_source_policy.py", "tools/run_tooling.py", ".gitignore"],
     "command": ["python", "tools/run_tooling.py", "{out}"],
     "timeout_seconds": 300,
     "min_python_tests": 35
