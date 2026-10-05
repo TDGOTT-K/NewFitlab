@@ -29,11 +29,13 @@ public sealed partial class AdmittedEveNativeQuery
     public string? RootPlanSha256 => QualificationRootPlan?.RootPlanSha256;
 
     /// <summary>Create one initial state without consuming any qualification root.</summary>
-    public EveNativeQualificationSession BeginQualifiedEvaluation() => new(this, compiled.CreateState(), null);
+    public EveNativeQualificationSession BeginQualifiedEvaluation() => conditional is null
+        ? new(this, compiled!.CreateState(), null) : new(this, new EveNativeConditionalSession(this, false));
 
     /// <summary>Create one initial topology replay without consuming any qualification root.</summary>
     public EveNativeQualificationSession BeginQualifiedExplanation()
-        => new(this, null, AttributeEvaluationReplay.ReplayInitialEvaluation(compiled.Program));
+        => conditional is null ? new(this, null, AttributeEvaluationReplay.ReplayInitialEvaluation(compiled!.Program))
+            : new(this, new EveNativeConditionalSession(this, true));
 
     internal IReadOnlyList<int> QualificationSlots => qualificationSlots;
     internal EveNativeQualificationCapability? QualificationCapability => qualificationCapability;

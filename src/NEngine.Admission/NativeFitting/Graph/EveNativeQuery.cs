@@ -40,6 +40,22 @@ internal static class EveNativeQueryPlanner
             preparations[i] = new(query, definition, item, origin,
                 modifiers ?? Array.Empty<EveNativeEdgeSource>(), status, location);
         }
+        var sources = rootPlan?.Roots.Select(r => new EveNativeQualificationSource(items[r.ItemId],
+            definitions[r.AttributeId], definitions[r.AttributeId].UnitId is int unit
+                ? plan.Data.Units.Single(u => u.Record.Id == unit) : null,
+            targets.GetValueOrDefault(r.Key) ?? Array.Empty<EveNativeEdgeSource>())).ToArray() ?? [];
+        if (rootPlan?.ReloadSpans.Count > 0)
+        {
+            var conditional = DogmaProgramCompiler.CompileConditionalPrefix(graph,
+                rootPlan.Roots.Select(r => r.Key).ToArray(), roots);
+            if (conditional.Value is null)
+                return new(null, new(EveNativeGraphFailure.Graph, "graph", GraphError: conditional.Error,
+                    Location: conditional.Location), bindings.AsReadOnly());
+            var query = new AdmittedEveNativeQuery(plan, Array.AsReadOnly(selections), Array.AsReadOnly(queries),
+                expansions.AsReadOnly(), bindings.AsReadOnly(), preparations, conditional.Value, indices.ToArray(),
+                EveNativeGraphIdentity.Selections(selections), graph, edges, rootPlan, sources);
+            return new(query, null, query.SemanticBindings);
+        }
         var prefix = DogmaProgramCompiler.CompileSegmentedPrefix(graph,
             rootPlan?.Roots.Select(r => r.Key).ToArray() ?? [], roots);
         if (prefix.Value is null)
@@ -61,10 +77,7 @@ internal static class EveNativeQueryPlanner
         var queryPlan = new AdmittedEveNativeQuery(plan, Array.AsReadOnly(selections), Array.AsReadOnly(queries),
             expansions.AsReadOnly(), bindings.AsReadOnly(), preparations, compiled, indices.ToArray(), unsupported,
             EveNativeGraphIdentity.Selections(selections), graph, edges, rootPlan, prefix,
-            rootPlan?.Roots.Select(r => new EveNativeQualificationSource(items[r.ItemId],
-                definitions[r.AttributeId], definitions[r.AttributeId].UnitId is int unit
-                    ? plan.Data.Units.Single(u => u.Record.Id == unit) : null,
-                targets.GetValueOrDefault(r.Key) ?? Array.Empty<EveNativeEdgeSource>())).ToArray() ?? []);
+            sources);
         return new(queryPlan, null, queryPlan.SemanticBindings);
     }
 }
@@ -72,7 +85,8 @@ internal static class EveNativeQueryPlanner
 public sealed partial class AdmittedEveNativeQuery
 {
     private readonly EveNativeQueryPreparation[] preparations;
-    private readonly CompiledAttributeGraph compiled;
+    private readonly CompiledAttributeGraph? compiled;
+    private readonly ConditionalPrefixDescriptor? conditional;
     private readonly int[] rootIndices;
     private readonly int unsupported;
     private readonly IReadOnlyList<EveNativeEdgeSource> edges;
@@ -82,9 +96,18 @@ public sealed partial class AdmittedEveNativeQuery
         IReadOnlyList<EveDeclarativeSemanticBinding> bindings, EveNativeQueryPreparation[] preparations,
         CompiledAttributeGraph compiled, int[] rootIndices, int unsupported, string selectionSha256,
         AttributeGraph graph, List<EveNativeEdgeSource> edges)
+        : this(plan, selections, queries, expansions, bindings, preparations, compiled, null,
+            rootIndices, unsupported, selectionSha256, graph, edges) { }
+
+    private AdmittedEveNativeQuery(EveFitInstancePlan plan, IReadOnlyList<EveNativeEffectSelection> selections,
+        IReadOnlyList<StaticAttributeQuery> queries, IReadOnlyList<EveDeclarativeEffectPlan> expansions,
+        IReadOnlyList<EveDeclarativeSemanticBinding> bindings, EveNativeQueryPreparation[] preparations,
+        CompiledAttributeGraph? compiled, ConditionalPrefixDescriptor? conditional, int[] rootIndices,
+        int unsupported, string selectionSha256, AttributeGraph graph, List<EveNativeEdgeSource> edges)
     {
         InstancePlan = plan; Selections = selections; Queries = queries; Expansions = expansions;
         SemanticBindings = bindings; this.preparations = preparations; this.compiled = compiled;
+        this.conditional = conditional;
         this.rootIndices = rootIndices; this.unsupported = unsupported; SelectionSha256 = selectionSha256;
         this.edges = edges.AsReadOnly();
         GraphSha256 = EveNativeGraphIdentity.Graph(this, graph, edges);
@@ -106,6 +129,7 @@ public sealed partial class AdmittedEveNativeQuery
     /// <summary>Drain raw qualification reads, then read users; this does not apply business rules.</summary>
     public EveNativeQueryEvaluation Evaluate()
     {
+        RejectConditionalDrain();
         var session = BeginQualifiedEvaluation();
         while (session.HasNextQualificationRoot) session.ReadNextQualificationRoot();
         return session.CompleteUserEvaluation(true);
@@ -130,7 +154,7 @@ public sealed partial class AdmittedEveNativeQuery
         for (var root = 0; root < rootIndices.Length; root++)
         {
             var index = rootIndices[root];
-            var slot = compiled.RootSlot(root);
+            var slot = compiled!.RootSlot(root);
             var fault = faultOf(slot);
             if (fault != AttributeFault.None)
             {

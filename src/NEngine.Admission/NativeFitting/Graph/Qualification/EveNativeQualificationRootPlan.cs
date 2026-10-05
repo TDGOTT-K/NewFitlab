@@ -10,7 +10,8 @@ public sealed record EveNativeQualificationRoot(string ItemId, int AttributeId)
     public AttributeKey Key => new(ItemId, AttributeId);
 }
 
-public enum EveNativeQualificationRootFailure { Instances, Roots, Root, UnknownItem, UnknownAttribute }
+public enum EveNativeQualificationRootFailure
+{ Instances, Roots, Root, UnknownItem, UnknownAttribute, ReloadSpans, ReloadSpan, ReloadPair }
 public sealed record EveNativeQualificationRootError(EveNativeQualificationRootFailure Category, string Path);
 public sealed record EveNativeQualificationRootAdmissionResult(AdmittedEveNativeQualificationRootPlan? Plan,
     EveNativeQualificationRootError? Error)
@@ -22,17 +23,29 @@ public sealed class AdmittedEveNativeQualificationRootPlan
 {
     internal AdmittedEveNativeQualificationRootPlan(EveFitInstancePlan instances,
         EveNativeQualificationRoot[] roots)
+        : this(instances, roots, []) { }
+
+    internal AdmittedEveNativeQualificationRootPlan(EveFitInstancePlan instances,
+        EveNativeQualificationRoot[] roots, EveNativeReloadRootSpan[] spans)
     {
         InstancePlan = instances; Roots = Array.AsReadOnly(roots);
+        ReloadSpans = Array.AsReadOnly(spans);
         using var stream = new MemoryStream();
         using var writer = new BinaryWriter(stream, Encoding.UTF8, true);
-        Text("native-qualification-roots"); Text("native-qualification-roots-v1");
+        Text(spans.Length == 0 ? "native-qualification-roots" : "native-qualification-reload-roots");
+        Text(spans.Length == 0 ? "native-qualification-roots-v1" : "native-qualification-reload-roots-v1");
         var binding = instances.Binding;
         Text(binding.Format); Text(binding.SourceCommit); writer.Write(binding.BuildNumber);
         Text(binding.OfficialArchiveSha256); Text(binding.ManifestSha256);
         Text(instances.SubsetSha256); Text(instances.SourceManifestSha256); Text(instances.InputSha256);
         writer.Write(roots.Length);
         foreach (var root in roots) { Text(root.ItemId); writer.Write(root.AttributeId); }
+        if (spans.Length > 0)
+        {
+            writer.Write(spans.Length);
+            foreach (var span in spans)
+            { writer.Write(span.SelectorOrdinal); Text(span.ModuleId); Text(span.ChargeId); }
+        }
         RootPlanSha256 = Convert.ToHexStringLower(SHA256.HashData(stream.ToArray()));
         void Text(string value)
         { var bytes = Encoding.UTF8.GetBytes(value); writer.Write(bytes.Length); writer.Write(bytes); }
@@ -40,10 +53,11 @@ public sealed class AdmittedEveNativeQualificationRootPlan
 
     public EveFitInstancePlan InstancePlan { get; }
     public IReadOnlyList<EveNativeQualificationRoot> Roots { get; }
+    public IReadOnlyList<EveNativeReloadRootSpan> ReloadSpans { get; }
     public string RootPlanSha256 { get; }
 }
 
-public static class EveNativeQualificationRootAdmission
+public static partial class EveNativeQualificationRootAdmission
 {
     public static EveNativeQualificationRootAdmissionResult Admit(EveFitInstancePlan instances,
         IReadOnlyList<EveNativeQualificationRoot> orderedRoots)

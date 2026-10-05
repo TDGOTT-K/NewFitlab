@@ -1,16 +1,23 @@
 using NEngine.Dogma;
 using NEngine.Kernel.Attributes;
+using System.Text.Json.Serialization;
 
 namespace NEngine.Admission.NativeFitting;
 
 public enum EveNativeQualificationStatus { Reading, Completed, Faulted, Unsupported, BlockedByConsumer }
-public sealed record EveNativeQualificationCapability(int ReadIndex, GraphError Error, string Location);
+public sealed record EveNativeQualificationCapability(int ReadIndex, GraphError Error, string Location)
+{
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? PlanOrdinal { get; internal init; }
+}
 
 /// <summary>A root attempt. Unsupported has no slot/value/fault and is not an actual read.</summary>
 public sealed record EveNativeQualificationRead(int ReadIndex, AttributeKey Key, int? Slot,
     EveNativeQualificationStatus Status, double? Value, AttributeFault Fault, string Location,
     EveNativeQualificationSource Source)
 {
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? PlanOrdinal { get; internal init; }
     public long? ValueBits => Value is double value ? BitConverter.DoubleToInt64Bits(value) : null;
 }
 
@@ -30,6 +37,8 @@ public sealed class EveNativeQualificationSession
     private readonly AdmittedEveNativeQuery query;
     private readonly AttributeState? state;
     private readonly AttributeEvaluationReplay? replay;
+    private readonly EveNativeConditionalSession? conditional;
+    private readonly bool explain;
     private readonly List<EveNativeQualificationRead> reads = [];
     private bool? decision;
     private EveNativeQueryEvaluation? evaluation;
@@ -39,21 +48,39 @@ public sealed class EveNativeQualificationSession
         AttributeEvaluationReplay? replay)
     {
         this.query = query; this.state = state; this.replay = replay;
+        explain = replay is not null;
         Reads = reads.AsReadOnly();
         Status = RootCount == 0 ? EveNativeQualificationStatus.Completed : EveNativeQualificationStatus.Reading;
+    }
+
+    internal EveNativeQualificationSession(AdmittedEveNativeQuery query, EveNativeConditionalSession conditional)
+    {
+        this.query = query; this.conditional = conditional; explain = conditional.Explain;
+        Reads = reads.AsReadOnly(); Status = EveNativeQualificationStatus.Reading;
     }
 
     internal AdmittedEveNativeQuery Query => query;
     private int RootCount => query.QualificationRootPlan?.Roots.Count ?? 0;
     public IReadOnlyList<EveNativeQualificationRead> Reads { get; }
     public EveNativeQualificationStatus Status { get; private set; }
-    public EveNativeQualificationCapability? Capability => query.QualificationCapability;
+    public EveNativeQualificationCapability? Capability => conditional is null
+        ? query.QualificationCapability : conditional.Capability;
     public bool IsCompleted => decision.HasValue;
-    public bool HasNextQualificationRoot => !IsCompleted && Status == EveNativeQualificationStatus.Reading;
+    public bool HasNextQualificationRoot => !IsCompleted && Status == EveNativeQualificationStatus.Reading
+        && (conditional is null || conditional.HasNext);
 
     public EveNativeQualificationRead ReadNextQualificationRoot()
     {
         if (!HasNextQualificationRoot) throw new InvalidOperationException("No further qualification root reads.");
+        if (conditional is not null)
+        {
+            var actual = conditional.Read(reads.Count);
+            if (actual.Status != EveNativeQualificationStatus.Unsupported) reads.Add(actual);
+            if (actual.Status is EveNativeQualificationStatus.Faulted or EveNativeQualificationStatus.Unsupported)
+                Status = actual.Status;
+            else if (conditional.Finished) Status = EveNativeQualificationStatus.Completed;
+            return actual;
+        }
         var index = reads.Count;
         var key = query.QualificationRootPlan!.Roots[index].Key;
         if (index == query.QualificationSlots.Count)
@@ -76,21 +103,38 @@ public sealed class EveNativeQualificationSession
         return read;
     }
 
+    internal void ResolveReloadSpan(EveNativeQualificationRead selector)
+    {
+        if (IsCompleted || Status != EveNativeQualificationStatus.Reading || conditional is null)
+            throw new InvalidOperationException("No pending reload span in this session.");
+        conditional.Resolve(selector);
+        if (conditional.Finished) Status = EveNativeQualificationStatus.Completed;
+    }
+
     public EveNativeQueryEvaluation CompleteUserEvaluation(bool releaseUserReads)
     {
-        if (state is null) throw new InvalidOperationException("This is an explanation session.");
+        if (explain) throw new InvalidOperationException("This is an explanation session.");
         if (Close(releaseUserReads))
-            evaluation = query.EvaluateQualified(state, CanRelease(releaseUserReads)) with
+            evaluation = (conditional is null ? query.EvaluateQualified(state!, CanRelease(releaseUserReads))
+                : conditional.Evaluate(CanRelease(releaseUserReads), [])) with
             { Qualification = History() };
         return evaluation!;
     }
 
     public EveNativeQueryExplanation CompleteUserExplanation(bool releaseUserReads)
     {
-        if (replay is null) throw new InvalidOperationException("This is an evaluation session.");
+        if (!explain) throw new InvalidOperationException("This is an evaluation session.");
         if (Close(releaseUserReads))
         {
-            var result = query.ExplainQualified(replay, CanRelease(releaseUserReads));
+            if (conditional is not null)
+            {
+                var userReads = new List<EveNativeExplanationRead>();
+                var resultValue = conditional.Evaluate(CanRelease(releaseUserReads), userReads) with
+                { Qualification = History() };
+                explanation = conditional.Finish(resultValue, userReads.AsReadOnly());
+                return explanation;
+            }
+            var result = query.ExplainQualified(replay!, CanRelease(releaseUserReads));
             explanation = new(query, result.Evaluation with { Qualification = History() },
                 result.Events, result.Slots, result.Reads);
         }
