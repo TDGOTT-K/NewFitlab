@@ -2622,6 +2622,102 @@
     ]
   },
   {
+    "id": "T168",
+    "work_kind": "reference",
+    "title": "混合pair与最终56的完整公开参考",
+    "kind": "execution",
+    "depends": ["T113", "T114", "T115", "T137", "T142", "T147", "T155", "T160"],
+    "consumes": {
+      "T113": {"paths": [
+        "src/NEngine.Admission/EveStaticData/",
+        "tests/NEngine.Integration.Tests/EveStaticData/StaticDataFixture.cs",
+        "tests/fixtures/eve-static-data/", "docs/specs/eve-static-data.md"
+      ], "allow_candidate": false},
+      "T114": {"paths": [
+        "src/NEngine.Admission/NativeFitting/Input/",
+        "src/NEngine.Admission/NativeFitting/Instances/",
+        "tests/NEngine.Integration.Tests/NativeFitting/Input/InstanceFixture.cs"
+      ], "allow_candidate": false},
+      "T115": {"paths": [
+        "tests/NEngine.Integration.Tests/NativeFitting/Effects/Declarative/EffectFixture.cs"
+      ], "allow_candidate": false},
+      "T137": {"paths": [
+        "tests/NEngine.Integration.Tests/NativeFitting/QualificationReference/CalibrationCapture.cs",
+        "tests/NEngine.Integration.Tests/NativeFitting/QualificationReference/CalibrationCases.cs"
+      ], "allow_candidate": false},
+      "T142": {"paths": [
+        "tests/NEngine.Integration.Tests/NativeFitting/ChargeReference/ChargeCapture.cs",
+        "tests/NEngine.Integration.Tests/NativeFitting/ChargeReference/ChargeCases.cs",
+        "tests/NEngine.Integration.Tests/NativeFitting/ChargeReference/ChargeProjection.cs"
+      ], "allow_candidate": false},
+      "T147": {"paths": [
+        "tests/NEngine.Integration.Tests/NativeFitting/HullReference/HullJson.cs",
+        "tests/NEngine.Integration.Tests/NativeFitting/HullReference/HullCapture.cs",
+        "tests/NEngine.Integration.Tests/NativeFitting/HullReference/HullCases.cs",
+        "tests/NEngine.Integration.Tests/NativeFitting/HullReference/HullSources.cs"
+      ], "allow_candidate": false},
+      "T155": {"paths": [
+        "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/WeaponCases.cs",
+        "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/WeaponFixture.cs",
+        "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/WeaponSources.cs",
+        "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/WeaponSourceAssertions.cs",
+        "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/WeaponStore.cs",
+        "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/WeaponCapture.cs",
+        "docs/specs/native-weapon-source-reference.md"
+      ], "allow_candidate": false},
+      "T160": {"paths": [
+        "docs/requests/T160/Capture.csproj", "docs/requests/T160/packages.lock.json"
+      ], "allow_candidate": false}
+    },
+    "card": "docs/tasks/T168.md",
+    "read": [
+      "AGENTS.md", "LEDGER.json", "docs/WORKFLOW.md", "docs/ACCEPTANCE.md",
+      "docs/plan/next-wave.md", "docs/requests/T900/mixed-weapon-tail-reference.md",
+      "docs/requests/T900/reference-bundle-contract.md", "docs/specs/eve-static-data.md",
+      "docs/specs/native-fit-instances.md", "docs/specs/native-weapon-source-reference.md",
+      "src/NEngine.Admission/EveStaticData/", "src/NEngine.Admission/NativeFitting/Instances/",
+      "tests/NEngine.Integration.Tests/EveStaticData/StaticDataFixture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Input/InstanceFixture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Effects/Declarative/EffectFixture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/WeaponCases.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/WeaponFixture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/WeaponSources.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/WeaponSourceAssertions.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/WeaponStore.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/WeaponCapture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/HullReference/HullJson.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/HullReference/HullCapture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/HullReference/HullCases.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/HullReference/HullSources.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/QualificationReference/CalibrationCapture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/QualificationReference/CalibrationCases.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/ChargeReference/ChargeCapture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/ChargeReference/ChargeCases.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/ChargeReference/ChargeProjection.cs",
+      "docs/requests/T160/Capture.csproj", "docs/requests/T160/packages.lock.json",
+      "tools/reference_bundle.py", "scripts/workboard/reference_bundle.py"
+    ],
+    "oracle_read": ["oracle/raw/src/src/NEngine.Core/Dogma/EveReload.cs"],
+    "write": [
+      "tests/NEngine.Integration.Tests/NativeFitting/MixedTailReference/",
+      "docs/requests/T168/", "docs/specs/native-mixed-weapon-tail-reference.md"
+    ],
+    "outputs": [
+      "tests/NEngine.Integration.Tests/NativeFitting/MixedTailReference/Consumer/MixedTailReferenceTests.cs",
+      "docs/requests/T168/Capture.csproj", "docs/requests/T168/capture-plan.json",
+      "docs/specs/native-mixed-weapon-tail-reference.md"
+    ],
+    "read_budget_bytes": 300000,
+    "session_timeout_seconds": 18000,
+    "suites": ["build", "dotnet", "handoff"],
+    "machine_read": [
+      "tests/fixtures/eve-static-data/",
+      "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json",
+      "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.request.json",
+      "tests/NEngine.Integration.Tests/Dogma/Fixtures/native-graphs.json"
+    ]
+  },
+  {
     "id": "T158", "lifecycle": "historical",
     "work_kind": "implementation",
     "consumes": {"T156": {"paths": ["src/NEngine.Admission/NativeFitting/ChargeValidation/EveOrdinaryChargeValidation.cs", "src/NEngine.Admission/NativeFitting/ChargeValidation/EveOrdinaryChargeResult.cs", "src/NEngine.Host/Static/Ordinary/EveOrdinaryStaticService.cs", "docs/specs/native-ordinary-charge-validation.md", "docs/specs/native-ordinary-charge-host.md", "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceValidation/WeaponValidationAssertions.cs"], "allow_candidate": true}, "T157": {"paths": ["tests/NEngine.Integration.Tests/NativeFitting/FinalWeaponReference/FinalWeaponCases.cs", "tests/NEngine.Integration.Tests/NativeFitting/FinalWeaponReference/FinalWeaponSources.cs", "tests/NEngine.Integration.Tests/NativeFitting/FinalWeaponReference/FinalWeaponControls.cs", "tests/NEngine.Integration.Tests/NativeFitting/FinalWeaponReference/FinalWeaponObservation.cs", "tests/NEngine.Integration.Tests/NativeFitting/FinalWeaponReference/caracal-explosion-radius-zero.json", "tests/NEngine.Integration.Tests/NativeFitting/FinalWeaponReference/caracal-original.json", "tests/NEngine.Integration.Tests/NativeFitting/FinalWeaponReference/caracal-skill-damage-negative.json", "tests/NEngine.Integration.Tests/NativeFitting/FinalWeaponReference/identity.json", "tests/NEngine.Integration.Tests/NativeFitting/FinalWeaponReference/rifter-original.json", "tests/NEngine.Integration.Tests/NativeFitting/FinalWeaponReference/rifter-tracking-zero.json", "docs/specs/native-final-weapon-reference.md"], "allow_candidate": true}},

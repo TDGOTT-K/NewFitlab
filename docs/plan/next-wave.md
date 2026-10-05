@@ -67,7 +67,7 @@ T126失败候选仍保留在原树，样本签名表与不成立的全图合同�
    显式38/161静态前提，冷不全配装拒绝、不决定最终56；按ordinary-weapon-tail-sequencing
    与T165并行，不等Admission接线才补业务规则。T167消费固定候选和原final/flight/reload，
    新Scope4沿原逐pair完整尾部，不切Host；合同ordinary-weapon-complete-tail。六例真实混合
-   公开资格已实测四成功/两拒绝，独立正式参考T168准备，不冻结预检。普通Host后继接线。
+   公开资格已实测四成功/两拒绝，独立正式参考T168已ready，不冻结预检。普通Host后继接线。
    不读取未选尾部、不被该尾部unsupported截断后pair、
    不预热128层缓存。原线性session只有固定前缀，单加Skip不成立；普通工程缺口由主控
    有界修正，不raw56预选、不无条件读取或新增第二图/程序，也不改变旧Scope0/1/2。
