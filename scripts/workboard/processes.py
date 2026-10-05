@@ -63,7 +63,8 @@ def execute_windows(command, root, log, timeout, *, environment=None, slot=None)
             cleanup_failure(slot, original, cleanup)
             if original is None:
                 raise
-    return {"exit_code": code, "timed_out": timed_out, "seconds": round(time.monotonic() - started, 3)}
+    return {"exit_code": code, "timed_out": timed_out, "seconds": round(time.monotonic() - started, 3),
+            "executable": tree.executable}
 
 
 def cleanup_failure(slot, original, cleanup):

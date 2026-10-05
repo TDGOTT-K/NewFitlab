@@ -8,6 +8,7 @@ from pathlib import Path
 from .model import AssetDiscovery, fingerprint, git, machine_files, overlaps, read_json
 from .evidence import catalog
 from .integration import verify_integration
+from .dependencies import resolve, require_declared_closed, require_unheld
 
 
 class Board:
@@ -34,6 +35,16 @@ class Board:
             CREATE TABLE IF NOT EXISTS coordinator (
               singleton INTEGER PRIMARY KEY CHECK(singleton=1), owner TEXT, cursor INTEGER,
               note TEXT, head TEXT, updated REAL);
+            CREATE TABLE IF NOT EXISTS candidates (
+              task TEXT PRIMARY KEY, id TEXT, head TEXT, reviewer TEXT, details TEXT, created REAL);
+            CREATE TABLE IF NOT EXISTS dependency_changes (
+              id TEXT PRIMARY KEY, provider TEXT, paths TEXT, reason TEXT, reviewer TEXT,
+              created REAL, resolved TEXT);
+            CREATE TABLE IF NOT EXISTS work_holds (
+              task TEXT, epoch INTEGER, change_id TEXT, reason TEXT, created REAL,
+              PRIMARY KEY(task,epoch,change_id));
+            CREATE TABLE IF NOT EXISTS submission_times (
+              task TEXT, epoch INTEGER, submitted REAL, PRIMARY KEY(task,epoch));
         """)
 
     def close(self):
@@ -99,7 +110,7 @@ class Board:
                                       "head": None, "evidence": [e["id"] for e in evidence if e["current"]]}
         return result
 
-    def ready(self, plan, tasks, *, accepted=None, claims=None):
+    def ready(self, plan, tasks, *, accepted=None, claims=None, construction=None):
         claims = self.claims() if claims is None else claims
         accepted = self.accepted(tasks, plan) if accepted is None else accepted
         active = [tasks[key] for key, claim in claims.items()
@@ -110,14 +121,21 @@ class Board:
                 continue
             if task["kind"] == "execution" and not plan["execution_enabled"]:
                 continue
+            if claims.get(task["id"], {}).get("state") in ("running", "submitted", "blocked"):
+                continue
             # Stale evidence requires revalidation, not a second implementation of accepted work.
             if claims.get(task["id"], {}).get("state") == "accepted":
                 continue
             if accepted.get(task["id"], {}).get("current"):
                 continue
-            if task.get("gate") or any(not accepted.get(dep, {}).get("current") for dep in task["depends"]):
+            availability = construction.get(task["id"]) if construction is not None else None
+            availability = availability if availability is not None else resolve(self, task, accepted)
+            if task.get("gate") or not availability["ready"]:
                 continue
-            if any(overlaps(a, b) for other in active for a in other["write"] for b in task["write"]):
+            # Submitted upstream checkpoints may be consumed in another checkout. Concurrent writers remain fenced.
+            writers = [t for t in active if claims[t["id"]]["state"] != "submitted"
+                       or not self.db.execute("SELECT 1 FROM candidates WHERE task=?", (t["id"],)).fetchone()]
+            if any(overlaps(a, b) for other in writers for a in other["write"] for b in task["write"]):
                 continue
             ready.append(task["id"])
         return ready
@@ -134,8 +152,10 @@ class Board:
                 raise ValueError("task is gated, dependent, accepted, or its paths are claimed")
             prior = self.claims().get(task_id)
             epoch = 1 if prior is None else prior["epoch"] + 1
+            pins = resolve(self, tasks[task_id], accepted)["pins"]
+            details = {"dependency_pins": pins} if tasks[task_id].get("consumes") else {}
             self.db.execute("INSERT OR REPLACE INTO claims VALUES (?,?,?,?,?,?)",
-                            (task_id, owner, epoch, "running", time.time() + seconds, "{}"))
+                            (task_id, owner, epoch, "running", time.time() + seconds, json.dumps(details)))
         return {"task": task_id, "owner": owner, "epoch": epoch}
 
     def claim_acceptances(self, plan, tasks, task_id):
@@ -169,6 +189,7 @@ class Board:
     def submit(self, task_id, owner, epoch, details):
         with self.transaction():
             self.require_owner(task_id, owner, epoch)
+            require_unheld(self, task_id, epoch)
             request = json.loads(self.claims()[task_id]["details"])
             if "claim" in request and "command" in request:
                 head = details.get("head") if isinstance(details, dict) else None
@@ -178,6 +199,10 @@ class Board:
                     if key in details and json.dumps(details[key], sort_keys=True) != json.dumps(value, sort_keys=True):
                         raise ValueError("submission conflicts with launch identity: " + key)
                 details = {**details, **request}
+            elif request.get("dependency_pins") is not None:
+                details = {**details, "dependency_pins": request["dependency_pins"]}
+            self.db.execute("INSERT OR REPLACE INTO submission_times VALUES (?,?,?)",
+                            (task_id, epoch, time.time()))
             self.db.execute("UPDATE claims SET state='submitted', details=? WHERE task=?",
                             (json.dumps(details, ensure_ascii=False), task_id))
 
@@ -225,6 +250,8 @@ class Board:
             if row is None or row["state"] not in ("submitted", "accepted") or row["owner"] == reviewer:
                 raise ValueError("acceptance requires submitted work and a separate reviewer identity")
             details = json.loads(row["details"])
+            require_unheld(self, task["id"], row["epoch"])
+            require_declared_closed(self, task, details)
             if "head" not in details:
                 raise ValueError("submission has no committed head")
             if details.get("base") == details["head"]:

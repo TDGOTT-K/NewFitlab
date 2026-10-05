@@ -1,58 +1,117 @@
-# 验证与环境操作入口
+# 开发、验证与接手入口
 
-本页和workflow-throughput请求替代旧卡的人工数字窗口限制；用户已明确恢复自动模型派工。
+本页是当前工程操作规则，替代旧卡的人工数字窗口、逐方法审批、每卡全套后才能提交、
+以及依赖必须正式accept才能开工的顺序要求。产品规则、冻结旧行为、写域与最终验收标准不变。
+当前只授权工作流改造，正式任务/自动派工/自动唤醒仍暂停；不把这次改造解释为恢复施工。
 
-## 开发不排人工审批
+## 保持生产连续推进
 
-不同工作树的定向测试、小编译、只读Probe可并行。每个命令最多120秒；同树执行工具锁避免
-共享bin/obj竞争。代码修复、读取和准备夹具不占验证槽。不得将全套测试伪装成轻量命令。
+主控先准备下一项真实生产能力，生产实现、独立参考与测试可以同时做。合理目标为两条
+生产支线加一条验证/参考工作；最多四执行者，不为填槽造任务。有可用槽而生产无任务时，
+断点写实际缺失的接口/规则/产物，不写“等上张卡验收”作为唯一理由。
+
+执行者负责最小可靠实现、关键成功/失败断言与定向差分；独立执行者补边界/来源核验。
+同一稳定提交可以同时供测试和下一生产任务消费。测试期望来自规格/冻结引擎，不从新实现
+反推。主控处理公共接线文件，独立功能各写模块和测试目录，不因都碰Host就串行整张卡。
+候选交付后执行者停止写入原树；修订候选须由主控收回后明确续作，不与消费者悄悄竞争。
+
+## 开发检查与完整验收分开
 
 ```powershell
+python scripts/board.py dev-build src/NEngine.Admission/NEngine.Admission.csproj
+python scripts/board.py dev-test tests/NEngine.Integration.Tests/NEngine.Integration.Tests.csproj --filter FullyQualifiedName~WeaponSourceValidation
 python scripts/board.py probe --timeout 60 -- python tools/check_source.py
-python scripts/board.py probe --trx -- dotnet test tests/NEngine.Integration.Tests/NEngine.Integration.Tests.csproj --no-restore -c Release --filter FullyQualifiedName~目标测试 --logger trx --results-directory {out} -p:UseSharedCompilation=false
 ```
 
-参数在`--`后按独立argv传递，不通过shell执行；含空格的参数按当前shell正常引号。
-`{out}`由工具展开为本次独立目录。回执和日志在artifacts/probes/，明确acceptance_evidence=false。
---trx要求至少一项测试实际执行、全通过、零跳过；漏TRX/零测试不能通过。
-轻量回执只帮助开发，不替代卡内固定suite和来源/数值差分验收。
+dev-build/dev-test由Python产生独立argv，避免PowerShell拆分-m:1等参数。只接受单项目，
+测试必须非空filter、实际执行、零失败/跳过，最多120秒；回执在artifacts/probes。
+它们记录源码前后快照、日志/TRX哈希，新增删除源码/锁也使证据失效；治理md不使其失效。
+指纹是保守源码范围，不是按方法推断影响。两者acceptance_evidence=false，不能正式accept。
+普通probe保留用于来源调查及小工具；旧probe没有源码证明，不能替代候选检查点。
 
-## 完整验收自动等待
+完成定向检查即可commit/submit稳定候选，报告产物、开发回执、缺口、下一步。无需逐卡先跑
+全套dotnet/handoff才返回；旧卡suites定义最终接受要求，不是工人提交前置条件。
+主控审查并串行集成相容候选，及时对稳定组合运行一次必要完整套件，再逐卡accept；
+不无限攒包等所有支线结束，也不因某卡早返回就阻断其他施工。工具变更加tooling，
+纯治理文档仅handoff。完整数值/来源/逐位/零跳过要求保持，失败先定位再有因复验。
 
-`python scripts/board.py verify dotnet`等原命令保持不变。build/dotnet/tooling取得共同Git目录的
-重验证槽，handoff/oracle检查走轻量通道。先取得本树锁再取得重槽，跨树轻量任务不被重槽阻塞。
-默认最多等待900秒，等待不计入执行套件超时。Ctrl+C可取消等待；进程退出由OS释放锁。
-`python scripts/board.py validation-status`与coordinator显示running/waiting、任务名、工作树及等待资源。
-Windows验证进程在创建时原子绑定原生Job Object，全部后代结束才释放验证资源；直接pwsh退出
-不代表验证树结束。超时/取消终止整树并等待真实结束通知；管理进程被结束时由OS关闭作业并清树。
-回执在启动前保存job_name，后继检查实际作业而非只看根PID；查询拒绝或清理失败保留阻塞证据。
-工具不自动重跑失败。历史未绑定作业的活跃子进程仍明确拒绝；核实原进程及失败回执后恢复。
-该原生机制只在Windows验收；其他平台仍走原进程组路径，未取得整树及跨平台验收。
-这是资源互斥，不是产品许可。只绕过board直接运行完整套件会丢失排队保护，不得这样抢窗口。
+verify自动排队：build/dotnet/tooling占共同Git目录重槽，handoff/oracle走轻通道；
+同树互斥，跨树轻检查可并行。等待和执行时间分开；这是资源互斥，不是FIFO或产品许可。
+Windows进程原子绑定Job，整树结束才释放；超时/取消整树清理，原失败保留。
+其他平台原进程组路径不冒充Windows整树验收。正常prepare/probe不向主控申请数字窗口。
 
-## 派工前环境预检
+## 固定候选允许下一层施工
 
-launch在创建模型进程前自动检查global.json的SDK、原生locked NuGet restore和raw/patched参考。
-缺参考时从主工作区按现有manifest复制并逐文件哈希校验；已有不一致时阻止启动，不覆盖/重建。
-原始及补丁manifest关系、完整源/输出集合均校验。复制使用暂存目录，失败保留，不发布半成品。
-每个工作树有自己的.tools/nuget-packages和.tools/nuget-http；不刷新用户全局缓存或手改审计时间。
-受控checkout环境固定MSBUILDDISABLENODEREUSE=1，使原生SDK节点随命令结束，prepare、
-probe/verify与新launch无需调用者另设shell变量；原整树结束断言和旧request身份保持。
-实际request身份在预检前写入共享认领；取消或任意预检异常保留原error_type/error和失败回执，
-认领为blocked且非模型exit标明model_started=false。KeyboardInterrupt仍向调用者传播，不启动模型。
-preflight/result.json、已产生的restore.log、原request及工作树保留；主控核实停止后按原recover/resume恢复。
+任务的depends保留真实依赖；新增consumes逐依赖声明消费的代码/接口/规则路径及allow_candidate。
+路径属于上游写域，必须覆盖真实消费契约；不能故意只列几个样本而隐去共享行为。
+未迁移consumes的旧卡继续严格门控，不静默把所有历史卡放开。
 
-已有工作树可自行运行`python scripts/board.py prepare`。首次成功写入.tools/environment/current.json，
-记录SDK、锁文件与参考hash；后续prepare/probe不得悄悄重封存变化的参考。
-新建Probe项目必须有审定的锁文件，再运行`board prepare --project docs/requests/T编号/Probe.csproj`。
-这不创建模型会话，不要求主控代为复制或预热。新项目还原失败按真实原因局部处理，不关闭audit/TLS。
-SDK自动发现失败才设置NENGINE_DOTNET_ROOT或安装固定SDK；原资产不存在/污染由主控处理，不能伪造。
-已有旧launch请求不改写环境/身份，显式prepare后的本地命令使用新回执。
+已接受产物的这些路径与当时Git对象相同，就可以开发；计划文档更新或无关全局证据过期
+不再要求重新accept上游。正式证据仍如实stale，开发许可不伪装当前产品验证。
+若上游尚未接受，主控先集成稳定提交，核范围/接口及当前dev-build、dev-test，然后发布：
 
-## 主控只处理真实阻塞
+```powershell
+python scripts/board.py candidate Txxx --owner coordinator --check artifacts/probes/build-id/result.json --check artifacts/probes/test-id/result.json --note "已核接口、实际消费规则和保留缺口" --integrated-head <提交>
+```
 
-coordinator.work_options含runnable_candidates、互不冲突的parallel_batch、available_slots、hard_waits。
-暂停时parallel_batch为空，但parallel_after_resume说明恢复后可运行的组。它不授予恢复许可。
-依赖输出缺失与证据过期分开，路径冲突列具体任务；ongoing提示评审返回、故障恢复或继续工作。
-纯数字资源等待看validation_activity，不新增消息审批；准备失败看真实preflight回执。
-主控仍负责公共接口、产品取舍、集成和accept，不再逐次批准定向编译/测试/正常预热。
+发布只确认可供开发，不accept。每次launch把实际依赖提交、路径及Git对象封入dependency_pins，
+工人不读取上游不停变化的工作树。一个未接受候选只向前推进一层；消费它的任务可以实现和
+提交，但上游未接受时不能再发布给下一层，不能最终accept。既有产品门控始终先检查。
+共享写域只在上游已提交并发布稳定候选后释放；同时运行的写者仍互斥。
+
+## 上游出问题时局部停工
+
+接口、单位、顺序或其他实际消费规则需要改变时，主控在修复前登记影响路径：
+
+```powershell
+python scripts/board.py dependency-change Txxx --owner coordinator --paths src/实际范围/ docs/specs/实际契约.md --reason "变化及影响"
+python scripts/board.py control Tyyy
+```
+
+工具按实际pin/依赖边向下传播，只hold受影响任务，阻止提交/接受和新认领；独立工作继续。
+协议2的wrapper每秒查hold，必要时终止该任务整树，旧token保持封锁、工作树和失败不删。
+工人每个小步骤检查control，及时commit保存；进程中断不会自动替模型保存尚未写盘的想法。
+旧wrapper不具备自动停止功能，主控须核真实进程并停止，不能只看board状态认为已经停了。
+实现内修复若确认不改变下游约定，主控可让下游继续基于原固定版本，集成时补入并定向验证；
+重大未知影响先hold，不能因文件没有冲突就假定语义兼容。
+
+修复落main并发布新的检查点或正式接受后，用dependency-resolved <change-id> --owner
+coordinator --reason "核验结论"关闭修复。旧hold不自动解除；核原exit/整树已停，保存原提交，
+把工人自身提交rebase到含修复的main（不把修复cherry-pick冒充工人改动），处理真实冲突，
+recover后launch --resume。新request重新绑定pin并记录previous_base/resumed_from，旧request不改。
+新基线为main与工人HEAD的共同祖先；基线后的改动仍须属于工人写域。旧产品合同/套件变化
+仍要求主控明确处理，不能借恢复扩大权限。consumes/work_kind工程元数据可迁移，写域不扩。
+新launch把当前操作规则放本树.tools/workflow，并在prompt给出主控board入口及--root本树；
+旧树不必修改跟踪的工具代码就能用新dev/control命令。request保存入口和规则SHA，旧身份不改。
+协议2直接运行原生Codex可执行文件，保留全部模型/配置argv；桌面.cmd入口解析到其最新安装
+runtime，实际命令另存launch.json，不经cmd重新解释引号。版本探针不等于真实模型会话验收。
+
+## 环境与参考不重复审批
+
+launch在模型开始前校验固定SDK10.0.401、原生locked restore、两本树缓存与完整raw/patched参考。
+失败留原request/preflight/restore日志，blocked且model_started=false；不改原锁/audit/TLS。
+默认禁MSBuild节点复用；已有树用board prepare，新Probe用prepare --project 相对路径。
+与已审定模板完全同依赖图的Probe项目/锁可按完整内容机械核对后自主prepare，换行差异如实记，
+不逐份等待主控再批；新增包/版本/构建行为才审查。库包来源、版本、contentHash不能忽略。
+成功prepare的环境receipt已是完整参考封存基线，probe自动前后核验；新工作不再重复建立
+T127专用Seal。旧捕获的原封存链继续保留，不回写历史。
+
+本机Store版pwsh在原子Job启动时实际拒绝创建进程；仓库.tools/pwsh-portable保存同一已安装
+7.6.6发行目录的独立副本，原pwsh.exe哈希相同。完整suite在子进程环境优先选该副本，
+WindowsJob按该环境PATH解析实际可执行文件，回执保存实际路径；不改用户全局PATH或原套件。
+新机器需提供能正常受Job管理的独立PowerShell，缺失不能把启动失败当测试通过；SDK/锁仍固定。
+启动异常也生成失败result.json，旧缺回执启动失败不补写成新结果。
+
+参考新工具见reference-bundle-contract：捕获依赖/实际运行身份与消费者测试分离，
+候选保存完整原字节/历史DLL/PDB；改测试不重新捕获，只改真实捕获输入才失效。
+独立主控一次审查指定manifest SHA后机械发布，完整字段/64位/null/来源顺序不裁。
+旧T157/T159保持原合同和字节，不能用新工具追认旧身份；不要为了套新工具重做已有参考。
+
+## 清醒接手与度量
+
+日常读board coordinator/inbox/review-packet，coordinator-save保存短断点，不反复全板status。
+work_options说明可开发路径与真实阻塞，当前无生产工作时优先解决解阻，而非继续造参考卡。
+按需board throughput --hours 6查看进程并发、生产/参考/工具类别、验证等待及评审队列年龄。
+运行分钟不是写码分钟，旧回执近似时间/未知结果显式标注，不把行数/测试数换算产品完成率。
+重复流程错误集中修公共入口；普通失败一条短回执即可，不每个长行/参数错误都开审批包。
+同类基础故障复发两次升级集中修复；旧卡“最多两轮”不把互不相关的常规修正累计成停工额度。

@@ -272,6 +272,8 @@ def load_plan(root, *, discovery=None):
 
     for task_id in tasks:
         visit(task_id)
+    from .dependencies import validate_contracts
+    validate_contracts(tasks)
     return plan, tasks
 
 

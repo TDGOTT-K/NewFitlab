@@ -14,6 +14,7 @@ from .model import AssetDiscovery, fingerprint, git, read_json, write_json
 from .environment import stored_environment
 from .processes import execute
 from .resources import ValidationSlot
+from .executables import suite_environment
 
 
 def file_hash(path):
@@ -49,8 +50,11 @@ def _run_suite(root, name, spec, slot):
     command = [s.replace("{root}", str(root)).replace("{out}", str(out)) for s in spec["command"]]
     started = time.time()
     log = out / "output.log"
-    execution = execute(command, root, log, spec["timeout_seconds"],
-                        environment=stored_environment(root), slot=slot)
+    environment = suite_environment(root, command, stored_environment(root))
+    try:
+        execution = execute(command, root, log, spec["timeout_seconds"], environment=environment, slot=slot)
+    except OSError as error:
+        execution = {"exit_code": 127, "timed_out": False, "error": str(error), "error_type": type(error).__name__}
     code, timed_out = execution["exit_code"], execution["timed_out"]
     after = fingerprint(root, spec["inputs"], spec.get("asset_inputs", ()))
     checks = {"exit_zero": code == 0, "not_timed_out": not timed_out, "inputs_unchanged": before == after}
@@ -80,6 +84,7 @@ def _run_suite(root, name, spec, slot):
               "resource": {"lane": slot.data["lane"], "receipt": str(slot.path),
                            "wait_seconds": round(slot.data["acquired"] - slot.data["requested"], 3)},
               "exit_code": code, "checks": checks, "passed": all(checks.values()),
+              "execution": execution,
               "environment": {"platform": platform.platform(), "machine": platform.machine(),
                               "python": sys.version},
               "source": before, "artifacts": artifacts, "tests": counts}

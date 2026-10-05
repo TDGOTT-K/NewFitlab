@@ -49,6 +49,7 @@
   },
   {
     "id": "T040",
+    "lifecycle": "historical",
     "title": "施工门控与接手材料",
     "kind": "preparation",
     "depends": [],
@@ -1674,7 +1675,8 @@
       "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json"]
   }
   ,{
-    "id": "T153", "lifecycle": "historical", "title": "普通应用绑定原舰体冷检查",
+    "id": "T153",
+    "work_kind": "implementation", "lifecycle": "historical", "title": "普通应用绑定原舰体冷检查",
     "depends": ["T150", "T151", "T152"],
     "read": [
       "AGENTS.md", "docs/WORKFLOW.md", "docs/ACCEPTANCE.md", "docs/plan/next-wave.md",
@@ -1718,7 +1720,8 @@
       "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json"]
   }
   ,{
-    "id": "T154", "lifecycle": "historical", "title": "验证子进程树与预检取消恢复", "depends": [],
+    "id": "T154",
+    "work_kind": "tooling", "lifecycle": "historical", "title": "验证子进程树与预检取消恢复", "depends": [],
     "read": [
       "AGENTS.md", "docs/WORKFLOW.md", "docs/ACCEPTANCE.md", "docs/plan/next-wave.md",
       "docs/requests/T900/workflow-throughput.md", "docs/requests/T900/workflow-interruption-recovery.md",
@@ -1743,7 +1746,8 @@
     "session_timeout_seconds": 14400, "suites": ["tooling", "build", "dotnet", "handoff"]
   }
   ,{
-    "id": "T155", "lifecycle": "historical", "title": "常规武器周期与伤害原始来源参考", "depends": [],
+    "id": "T155",
+    "work_kind": "reference", "lifecycle": "historical", "title": "常规武器周期与伤害原始来源参考", "depends": [],
     "read": [
       "AGENTS.md", "docs/WORKFLOW.md", "docs/ACCEPTANCE.md", "docs/plan/next-wave.md",
       "docs/requests/T900/ordinary-weapon-source-reference.md", "docs/specs/eve-static-data.md",
@@ -1779,6 +1783,7 @@
   }
   ,{
     "id": "T156",
+    "work_kind": "implementation",
     "title": "原常规配对消费武器周期与伤害来源",
     "depends": [
       "T155"
@@ -1862,6 +1867,7 @@
   }
   ,{
     "id": "T157",
+    "work_kind": "reference",
     "title": "常规最终武器资格独立公开参考",
     "depends": [
       "T155"
@@ -1923,6 +1929,8 @@
   },
   {
     "id": "T159",
+    "work_kind": "reference",
+    "consumes": {"T155": {"paths": ["tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/caracal-cycle-zero.json", "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/caracal-original.json", "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/identity.json", "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/rifter-charge-em-negative.json", "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/rifter-cycle-negative.json", "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/rifter-cycle-unit.json", "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/rifter-cycle-zero.json", "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/rifter-multiplier-negative.json", "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/rifter-original.json", "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/WeaponCapture.cs", "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/WeaponCases.cs", "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/WeaponFixture.cs", "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/WeaponSourceAssertions.cs", "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/WeaponSources.cs", "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/WeaponStore.cs", "docs/specs/native-weapon-source-reference.md"], "allow_candidate": true}},
     "title": "普通导弹flight的完整公开参考",
     "depends": ["T155"],
     "read": [
@@ -1974,6 +1982,8 @@
   },
   {
     "id": "T158",
+    "work_kind": "implementation",
+    "consumes": {"T156": {"paths": ["src/NEngine.Admission/NativeFitting/ChargeValidation/EveOrdinaryChargeValidation.cs", "src/NEngine.Admission/NativeFitting/ChargeValidation/EveOrdinaryChargeResult.cs", "src/NEngine.Host/Static/Ordinary/EveOrdinaryStaticService.cs", "docs/specs/native-ordinary-charge-validation.md", "docs/specs/native-ordinary-charge-host.md", "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceValidation/WeaponValidationAssertions.cs"], "allow_candidate": true}, "T157": {"paths": ["tests/NEngine.Integration.Tests/NativeFitting/FinalWeaponReference/FinalWeaponCases.cs", "tests/NEngine.Integration.Tests/NativeFitting/FinalWeaponReference/FinalWeaponSources.cs", "tests/NEngine.Integration.Tests/NativeFitting/FinalWeaponReference/FinalWeaponControls.cs", "tests/NEngine.Integration.Tests/NativeFitting/FinalWeaponReference/FinalWeaponObservation.cs", "tests/NEngine.Integration.Tests/NativeFitting/FinalWeaponReference/caracal-explosion-radius-zero.json", "tests/NEngine.Integration.Tests/NativeFitting/FinalWeaponReference/caracal-original.json", "tests/NEngine.Integration.Tests/NativeFitting/FinalWeaponReference/caracal-skill-damage-negative.json", "tests/NEngine.Integration.Tests/NativeFitting/FinalWeaponReference/identity.json", "tests/NEngine.Integration.Tests/NativeFitting/FinalWeaponReference/rifter-original.json", "tests/NEngine.Integration.Tests/NativeFitting/FinalWeaponReference/rifter-tracking-zero.json", "docs/specs/native-final-weapon-reference.md"], "allow_candidate": true}},
     "title": "同session最终常规武器伤害与参数资格",
     "depends": ["T156", "T157"],
     "read": [

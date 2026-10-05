@@ -6,12 +6,14 @@ from .evidence import catalog
 from .model import git, packet, read_json
 from .planning import work_options
 from .resources import validation_activity
+from .dependencies import states
 
 
 def report(root, plan, tasks, board):
     evidence = catalog(root, plan["suites"])
     accepted, claims = board.accepted(tasks, plan, evidence=evidence), board.claims()
-    ready = board.ready(plan, tasks, accepted=accepted, claims=claims)
+    construction = states(board, tasks, accepted)
+    ready = board.ready(plan, tasks, accepted=accepted, claims=claims, construction=construction)
     rows = []
     for task_id, task in tasks.items():
         acceptance = accepted.get(task_id)
@@ -41,7 +43,9 @@ def report(root, plan, tasks, board):
             "worktree_changes": git(root, "status", "--short"), "tasks": rows, "ready": ready,
             "scope_version": requirements["scope_version"], "product_scope": requirements["capabilities"],
             "evidence": evidence, "messages": board.inbox(),
-            "work_options": work_options(plan, tasks, claims, accepted),
+            "work_options": work_options(plan, tasks, claims, accepted, construction=construction,
+                                         checkpoints=[r["task"] for r in board.db.execute(
+                                             "SELECT task FROM candidates")]),
             "validation_activity": validation_activity(root),
             "next_after_authorization": board.ready({**plan, "execution_enabled": True}, tasks),
             "meaning": "verified_current=当前文件已通过限定检查；integrated=独立评审且输入未变；不是产品可用率"}

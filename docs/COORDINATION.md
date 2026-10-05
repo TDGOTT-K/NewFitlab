@@ -20,8 +20,8 @@ worktree 共用同一事务数据库，执行者不争抢修改 LEDGER。
 
 execution_enabled=false 时，ready 不提供执行卡，launch 在任何认领、worktree 或进程创建前拒绝。
 `dispatch-plan` 仅生成数据；不会调用模型。实际执行入口只有明确授权后由主控启用的 launch。
-新主控已获首批施工授权；实际执行数量与连接验收状态从 LEDGER 和 board coordinator 恢复。
-离线测试的普通 Python 子进程不是模型会话，首张真实任务必须先完成连接试运行。
+首批真实连接已验证；当前正式派工暂停，恢复须用户明确指令。实际状态从board恢复。
+离线测试的普通Python子进程不是模型会话；没有具体环境变化不重做首批连接试运行。
 
 CLI 连接依据：OpenAI 官方 non-interactive 文档
 https://developers.openai.com/codex/noninteractive/ ，以及本机 `codex exec --help`。
@@ -34,17 +34,15 @@ https://developers.openai.com/codex/noninteractive/ ，以及本机 `codex exec 
 实际 git-dir 由 Git 解析并记录；追加目录参数避免拒写的效果待真实验证，不能保证长期防止 Deny 重施。
 本次执行显式开启 workspace-write 的网络访问以还原锁定依赖，
 NUGET_PACKAGES 指向各工作树内的 .tools/nuget-packages，不修改用户全局缓存或版本要求。
-主控用固定 SDK 和原生 NuGet 预热锁定包；launch 首次复制种子到任务缓存，恢复时不覆盖。
+launch用固定SDK和原生NuGet预热锁定包，首次复制种子到任务缓存，恢复时不覆盖。
 新launch的NUGET_HTTP_CACHE_PATH使用本工作树.tools/nuget-http，预检执行原生locked还原；
 缓存/签名/审计失败阻止模型启动，原失败留证；旧运行身份不重写。
-每批派工及完整套件前先核共享HTTP四个原生索引/审计文件的实际新鲜时间；过期时由主控正常网络、
-固定SDK和任务实际两缓存执行locked restore刷新，核锁文件未变再放行。受限执行者不盲重复
-NU1900；原失败与旧缓存副本保留，不关闭审计/改源/TLS/锁或手改缓存时间。
+正常还原和审计由prepare负责，不以手工检查缓存时间替代工具结果。遇NU1900保原失败，
+按真实原因在任务两缓存有界处理，不关闭审计/改源/TLS/锁或手改缓存时间。
 各构建入口显式关闭共享 C# 编译进程，避免不同工作树的受限权限互相影响；
 活跃旧基线可在实际工具进程设置 UseSharedCompilation=false，固定 SDK、套件和断言要求不变。
-新工作树不能只凭共享HTTP时间或Probe子图还原宣称完整依赖就绪。主控按该树实际两缓存、
-固定SDK和原锁正常原生还原整个NEngine.slnx十四项目，核锁未变后才放完整数字窗口；
-本卡新增Probe另按其原锁处理。原完整/探针失败保留，原资产不重建、首次Seal不重写。
+launch预检还原完整NEngine.slnx，Probe项目按其锁另行prepare。正常操作自主执行，
+不申请数字窗口。环境receipt是新工作树参考基线，旧捕获链原样保留，不重写旧Seal。
 连接层写持久请求、提示词指纹、事件日志和退出回执；现指纹是UTF8/LF逻辑提示文本，
 Windows文本写入的物理CRLF另核字节SHA，不将两种哈希冒充相等或改旧launch身份。
 共享写授权仅指当前仓库 Git 目录。
@@ -67,7 +65,8 @@ depends只声明消费的产物/API，不表达施工先后偏好。普通相关
 6. 集成前检查卡的语义条件和测试证据。主控按 commit 串行 cherry-pick，解决实际冲突，
    在当前主线复验，再以独立于执行者的身份 accept，cherry-pick 用 --integrated-head 标实际主线提交。
    工具校验原任务改动文件内容、模式与删除状态，不要求 cherry-pick 保留原提交身份。
-7. 失败写 blocker，最多两轮针对性修复，之后拆卡或由架构负责人处理。客户只决定真正产品取舍。
+7. 普通局部错误有因修复并保日志；同类基础问题复发两次交主控集中解决，
+   不把任意两个语法/参数错误累计成禁止继续工作的额度。客户只决定真正产品取舍。
 
 不会自动无限重试、无限开新会话、自动放宽容差或从任务结束推导用户已授权下一阶段。
 工具没有常驻后台守护；持续主控由后续独立会话承担。架构职责由新主控按 T900 有界处理，
@@ -105,6 +104,8 @@ python scripts/board.py scope T101 --base <派工基线提交>
 python scripts/board.py accept T101 --owner coordinator
 ```
 
-接受前必须在主线运行卡内套件且证据 current；不能由 worker 自己 accept。
+接受前必须在主线运行卡内套件且证据current；不能由worker自己accept。
+施工许可与正式接受分开，候选发布、consumes、受影响整树停止与原树rebase恢复按WORKFLOW。
+旧文中人工缓存核验/数字窗口/逐卡全套要求被WORKFLOW替代；不重复审批已预检的本树环境。
 完整状态/日志用于追查，日常用 coordinator、分页 inbox 与 review-packet 限制主控阅读量。
 基线、指纹、问题、批准和消息序号足够另一位主控接管；不要求客户复述历史。

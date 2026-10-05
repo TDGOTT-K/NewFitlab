@@ -15,12 +15,14 @@ from workboard.integration import review_packet
 from workboard.environment import prepare_environment, source_checkout
 from workboard.probes import run_probe
 from workboard.resources import validation_activity
+from workboard import flow_cli
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
     subs = parser.add_subparsers(dest="command", required=True)
+    flow_cli.add_commands(subs)
     for name in ("status", "ready", "check", "dispatch-plan", "coordinator", "validation-status"):
         subs.add_parser(name)
     prepare = subs.add_parser("prepare", help="Preflight this checkout without creating a model session")
@@ -67,7 +69,11 @@ def main():
     board = Board(args.root)
     try:
         command = args.command
-        if command == "status":
+        if command in flow_cli.COMMANDS:
+            result = flow_cli.run(args, plan, tasks, board)
+            print(json.dumps(result, ensure_ascii=False, indent=2))
+            return 1 if result.get("passed") is False else 0
+        elif command == "status":
             result = report(args.root, plan, tasks, board)
         elif command == "coordinator":
             result = coordinator_packet(args.root, plan, tasks, board)

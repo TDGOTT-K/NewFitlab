@@ -173,5 +173,13 @@
       "原树/失败/冻结资产与T126候选保持；执行者和独立审查只用gpt-6.1-sol，launch自动预检，每树独立缓存/原锁/audit，probe自主有界、完整verify排队；产品门控保持"
     ],
     "product_gates": "T201-T205/T110及正式注册不变；完整安装/资源/弹药兼容、技能adapter、跨平台/性能仍未验收"
+  },
+  "workflow": {
+    "entry": "docs/WORKFLOW.md",
+    "formal_dispatch": "paused",
+    "protocol": 2,
+    "construction": "Pinned accepted artifacts or reviewed one-layer candidate; not final acceptance",
+    "reference_tools": "docs/requests/T900/reference-bundle-contract.md",
+    "verification": "Current tooling/handoff evidence governs; actual new model lifecycle is not exercised by this upgrade"
   }
 }

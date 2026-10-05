@@ -2,6 +2,7 @@
 import ctypes as c
 import msvcrt
 import os
+import shutil
 import subprocess
 import time
 import uuid
@@ -117,7 +118,7 @@ class WindowsJob:
             self.close()
             raise
 
-    def start(self, command, root, stream, environment):
+    def start(self, command, root, stream, environment, *, stdin_path=None):
         # The job and inherited stdio handles are installed by CreateProcess itself. There is no
         # unbound/suspended child that can survive a supervisor death between launch and assignment.
         size = SIZE()
@@ -128,7 +129,7 @@ class WindowsJob:
         try:
             jobs = (w.HANDLE * 1)(self.job)
             checked(update_attribute(attributes, 0, 0x2000D, jobs, c.sizeof(jobs), None, None))
-            with open(os.devnull, "rb") as stdin:
+            with open(stdin_path or os.devnull, "rb") as stdin:
                 for stream_handle in (msvcrt.get_osfhandle(stdin.fileno()),
                                       msvcrt.get_osfhandle(stream.fileno())):
                     handle = w.HANDLE()
@@ -147,7 +148,10 @@ class WindowsJob:
                 info = ProcessInfo()
                 block = "\0".join(k + "=" + v for k, v in sorted(environment.items())) + "\0\0"
                 env = c.create_unicode_buffer(block)
-                argv = c.create_unicode_buffer(subprocess.list2cmdline([str(arg) for arg in command]))
+                command = [str(arg) for arg in command]
+                self.executable = shutil.which(command[0], path=environment.get("PATH")) or command[0]
+                command[0] = self.executable
+                argv = c.create_unicode_buffer(subprocess.list2cmdline(command))
                 try:
                     checked(create_process(None, argv, None, None, True, 0x80000 | 0x400 | 0x8000000,
                                            env, str(root), c.byref(startup), c.byref(info)))

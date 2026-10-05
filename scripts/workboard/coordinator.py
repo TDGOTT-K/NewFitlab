@@ -6,6 +6,7 @@ from .evidence import catalog
 from .model import AssetDiscovery, git, packet, read_json
 from .planning import work_options
 from .resources import validation_activity
+from .dependencies import states, holds, changes
 
 
 def coordinator_packet(root, plan, tasks, board, *, evidence=None, discovery=None):
@@ -24,9 +25,11 @@ def coordinator_packet(root, plan, tasks, board, *, evidence=None, discovery=Non
         evidence = catalog(root, plan["suites"], discovery=discovery)
     claims = board.claims()
     accepted = board.accepted(tasks, plan, evidence=evidence, discovery=discovery)
-    ready = board.ready(plan, tasks, accepted=accepted, claims=claims)
+    construction = states(board, tasks, accepted)
+    checkpoints = [r["task"] for r in board.db.execute("SELECT task FROM candidates")]
+    ready = board.ready(plan, tasks, accepted=accepted, claims=claims, construction=construction)
     after_start = ready if plan["execution_enabled"] else board.ready(
-        {**plan, "execution_enabled": True}, tasks, accepted=accepted, claims=claims)
+        {**plan, "execution_enabled": True}, tasks, accepted=accepted, claims=claims, construction=construction)
     rows = []
     for task_id, claim in claims.items():
         if claim["state"] in ("accepted", "released"):
@@ -46,11 +49,20 @@ def coordinator_packet(root, plan, tasks, board, *, evidence=None, discovery=Non
             "verified_preparation": [k for k, v in accepted.items() if v["current"]
                                      and tasks[k]["kind"] == "preparation"],
             "ready": ready,
-            "work_options": work_options(plan, tasks, claims, accepted, config["first_wave_priority"]),
+            "work_options": work_options(plan, tasks, claims, accepted, config["first_wave_priority"],
+                                         construction, checkpoints),
+            "dependency_repairs": changes(board),
+            "held_work": [{"task": key, "epoch": claim["epoch"], "holds": holds(board, key, claim["epoch"])}
+                          for key, claim in claims.items() if holds(board, key, claim["epoch"])],
             "validation_activity": validation_activity(root),
             "revalidation_required": [k for k, v in accepted.items() if not v["current"]
                                       and tasks[k]["kind"] == "execution"],
+            "revalidation_action": "Historical stale proofs do not require redispatch or refreshing acceptance. "
+                                   "Use consumed artifact pins for construction; validate the next integrated batch.",
+            "historical_stale_acceptance_count": sum(not v["current"] and
+                                                      claims.get(k, {}).get("state") == "accepted"
+                                                      for k, v in accepted.items()),
             "after_start_authorization": after_start,
             "gated": [{"id": t["id"], "gate": t["gate"]} for t in tasks.values() if t.get("gate")],
             "priority": config["first_wave_priority"], "max_workers": plan.get("max_workers", 4),
-            "launch_policy": "First real worker is a transport pilot; no launch without execution authorization."}
+            "launch_policy": "Resume requires authorization; fixed development candidates are not acceptance."}

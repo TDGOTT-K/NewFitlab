@@ -4,7 +4,7 @@ import time
 from .model import overlaps
 
 
-def work_options(plan, tasks, claims, accepted, priority=()):
+def work_options(plan, tasks, claims, accepted, priority=(), construction=None, checkpoints=()):
     active = {k: v for k, v in claims.items() if k in tasks and v["state"] in ("running", "submitted", "blocked")}
     slots = max(0, plan.get("max_workers", 4) - sum(v["state"] == "running" for v in claims.values()))
     candidates, waiting, ongoing = [], [], []
@@ -26,11 +26,16 @@ def work_options(plan, tasks, claims, accepted, priority=()):
         reasons = []
         if task.get("gate"):
             reasons.append({"kind": "gate", "gate": task["gate"]})
-        for dependency in task["depends"]:
-            if not accepted.get(dependency, {}).get("current"):
-                reasons.append({"kind": "dependency_evidence" if dependency in accepted else "dependency_output",
-                                "task": dependency})
-        conflicts = [other for other in active if any(overlaps(a, b)
+        available = (construction or {}).get(key)
+        if available is not None:
+            reasons.extend(available["reasons"])
+        else:
+            for dependency in task["depends"]:
+                if not accepted.get(dependency, {}).get("current"):
+                    reasons.append({"kind": "dependency_evidence" if dependency in accepted else "dependency_output",
+                                    "task": dependency})
+        conflicts = [other for other in active
+                     if not (active[other]["state"] == "submitted" and other in checkpoints) and any(overlaps(a, b)
                      for a in task["write"] for b in tasks[other]["write"])]
         if conflicts:
             reasons.append({"kind": "write_conflict", "tasks": conflicts})
@@ -50,4 +55,8 @@ def work_options(plan, tasks, claims, accepted, priority=()):
             "parallel_batch": batch if plan["execution_enabled"] else [],
             "parallel_after_resume": batch, "hard_waits": waiting, "ongoing": ongoing,
             "capacity_wait": [k for k in candidates if k not in batch],
+            "construction": construction or {},
+            "running_by_kind": {kind: [key for key, claim in claims.items()
+                                       if claim["state"] == "running" and tasks.get(key, {}).get("work_kind") == kind]
+                                for kind in ("implementation", "reference", "tooling")},
             "validation_policy": "light checks independent across checkouts; heavy verify queues automatically"}

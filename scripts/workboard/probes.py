@@ -10,7 +10,8 @@ from .processes import execute
 from .resources import ValidationSlot
 
 
-def run_probe(root, command, timeout=120, *, require_trx=False, wait_seconds=120):
+def run_probe(root, command, timeout=120, *, require_trx=False, wait_seconds=120,
+              source_snapshot=None, metadata=None, finalize=None):
     if not command or not 1 <= timeout <= 120:
         raise ValueError("A development command and timeout of 1..120 seconds are required")
     # Known whole-suite entry points belong in verify; the timeout bounds other task-local probes.
@@ -26,18 +27,24 @@ def run_probe(root, command, timeout=120, *, require_trx=False, wait_seconds=120
     out = root / "artifacts/probes" / uuid.uuid4().hex
     out.mkdir(parents=True)
     command = [arg.replace("{out}", str(out)) for arg in command]
-    if Path(command[0]).stem.lower() == "dotnet":
-        command[0] = str(sdk_executable(root)[0])
-    result = {"kind": "development_probe", "acceptance_evidence": False, "command": command,
+    result = {"kind": "development_probe", **(metadata or {}), "acceptance_evidence": False, "command": command,
               "head": git(root, "rev-parse", "HEAD"), "started": time.time(), "passed": False}
     try:
+        if Path(command[0]).stem.lower() == "dotnet":
+            command[0] = str(sdk_executable(root)[0])
         with ValidationSlot(root, "probe", "light", wait_seconds) as slot:
             check_prepared_references(root)
+            if source_snapshot is not None:
+                result["head"] = git(root, "rev-parse", "HEAD")
+                result["source_before"] = source_snapshot()
             result["execution"] = execute(command, root, out / "output.log", timeout,
                                           environment=stored_environment(root), slot=slot)
             result["resource_receipt"] = str(slot.path)
             result["passed"] = result["execution"]["exit_code"] == 0 and not result["execution"]["timed_out"]
             check_prepared_references(root)
+            if source_snapshot is not None:
+                result["source_after"] = source_snapshot()
+                result["passed"] &= result["source_before"] == result["source_after"]
             if require_trx:
                 counts, projects = trx_counts(out, allow_empty_projects=True)
                 result["tests"] = counts
@@ -49,5 +56,7 @@ def run_probe(root, command, timeout=120, *, require_trx=False, wait_seconds=120
         raise
     finally:
         result["finished"] = time.time()
+        if finalize is not None:
+            finalize(result, out)
         write_json(out / "result.json", result)
     return {**result, "receipt": str(out / "result.json")}
