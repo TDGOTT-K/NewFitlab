@@ -4818,6 +4818,7 @@
       "docs/ACCEPTANCE.md",
       "docs/plan/next-wave.md",
       "docs/tasks/T176.md",
+      "docs/requests/T176/execution-contract.md",
       "docs/requests/T900/ordinary-empty-drone-bay-contract.md",
       "docs/requests/T900/ordinary-empty-drone-bay-reference.md",
       "docs/requests/T900/ordinary-empty-drone-bay-reference-sources.md",
@@ -4834,6 +4835,7 @@
     "write": [
       "src/NEngine.Host/Static/Ordinary/EveOrdinaryStaticService.cs",
       "docs/requests/T176/production/",
+      "docs/requests/T176/",
       "tests/NEngine.Integration.Tests/Host/Static/Ordinary/EmptyDroneBay/",
       "tests/NEngine.Integration.Tests/Host/Static/Files/Ordinary/EmptyDroneBay/",
       "tests/NEngine.Integration.Tests/Cli/Ordinary/EmptyDroneBay/",
