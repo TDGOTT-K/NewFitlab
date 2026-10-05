@@ -8,6 +8,7 @@ import shutil
 import subprocess
 import sys
 import compiler_tools
+import compiler_runtime
 
 ROOT = Path(__file__).resolve().parents[3]
 HERE = Path(__file__).resolve().parent
@@ -101,7 +102,9 @@ def main():
                   "-v:diag",
                   "-p:ProvideCommandLineArgs=true", "-p:CustomAfterMicrosoftCommonTargets="
                   + str(HERE / "compiler-inputs.targets"), "-p:T174EvidenceDirectory=" + str(GENERATED)]
-    build = subprocess.run(build_argv, cwd=ROOT, env=compiler_tools.native_environment(),
+    build_env = compiler_runtime.trace_environment(compiler_tools.native_environment(),
+                                                   GENERATED / "native-build-host.log")
+    build = subprocess.run(build_argv, cwd=ROOT, env=build_env,
                            capture_output=True, text=True, encoding="utf-8")
     (GENERATED / "build.log").write_text(build.stdout + build.stderr, encoding="utf-8")
     save(GENERATED / "build.json", {"argv": build_argv, "exit_code": build.returncode,
@@ -239,6 +242,7 @@ def main():
                                   "docs/requests/T174/compiler-inputs.targets",
                                   "docs/requests/T174/source_probe.py",
                                   "docs/requests/T174/compiler_tools.py",
+                                  "docs/requests/T174/compiler_runtime.py",
                                   "docs/requests/T174/compiler_tool_versions.ps1",
                                   "scripts/workboard/reference_bundle.py",
                                   "docs/requests/T900/reference-bundle-contract.md",

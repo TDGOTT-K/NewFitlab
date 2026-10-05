@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import compiler_runtime
 
 
 def native_environment():
@@ -15,35 +16,14 @@ def native_environment():
             and not any(part in key.upper() for part in ("TOKEN", "SECRET", "PASSWORD", "API_KEY"))}
 
 
-def members(entry, read):
-    """Keep shipped deps/runtime/resources; neither vbc nor compiler-server assets are needed."""
-    directory = entry.parent
-    deps = entry.with_suffix(".deps.json")
-    paths = {entry, deps}
-    config = entry.with_suffix(".runtimeconfig.json")
-    if config.is_file():
-        paths.add(config)
-    for target in read(deps)["targets"].values():
-        for library in target.values():
-            for kind in ("runtime", "native", "resources", "runtimeTargets"):
-                for name in library.get(kind, {}):
-                    path = (directory / name).resolve()
-                    assert path.is_relative_to(directory.resolve()), "Tool deps path escapes its directory"
-                    assert path.is_file(), "Tool dependency missing: " + str(path)
-                    paths.add(path)
-    for path in list(paths):
-        pdb = path.with_suffix(".pdb")
-        if path.suffix == ".dll" and pdb.is_file():
-            paths.add(pdb)
-    return paths
-
-
 def prepare(sdk, generated, projects, command, read, save, digest, retain):
     """Candidate inputs only. Native diagnostic binding below establishes actual execution."""
     evaluations = []
     paths = {sdk.resolve()}
     candidates = set()
     tasks = set()
+    compilers = set()
+    hosts = set()
     for project in projects:
         argv, output = command(sdk, project, "-getProperty:RoslynTargetsPath,CscToolPath,CscToolExe,"
                                "MSBuildBinPath,UseSharedCompilation")
@@ -55,24 +35,47 @@ def prepare(sdk, generated, projects, command, read, save, digest, retain):
         assert not properties["CscToolExe"], "Custom CscToolExe requires separate source review"
         assert tool_directory.resolve() == (task.parent / "bincore").resolve()
         compiler = tool_directory / "csc.dll"
+        compilers.add(compiler.resolve())
         candidates.add(str(compiler.resolve()))
         tasks.add(str(task.resolve()))
-        paths.update(members(compiler, read) | members(task, read))
         apphost = tool_directory / "csc.exe"
         if apphost.is_file():
             paths.add(apphost)
             candidates.add(str(apphost.resolve()))
         host = Path(properties["MSBuildBinPath"])
+        hosts.add(host.resolve())
         paths.update(host / name for name in ("Microsoft.Common.tasks", "Microsoft.Common.overridetasks",
                      "Microsoft.Build.Framework.dll", "Microsoft.Build.Utilities.Core.dll",
                      "Microsoft.Build.Tasks.Core.dll"))
-        for name in ("Microsoft.Build.Framework", "Microsoft.Build.Utilities.Core", "Microsoft.Build.Tasks.Core"):
-            paths.update(host.glob("*/" + name + ".resources.dll"))
         evaluations.append({"project": project, "argv": argv, "properties": properties})
+    assert len(hosts) == 1, "Distinct MSBuild hosts require separate source review"
+    runtime_paths, runtime = compiler_runtime.prepare(sdk, next(iter(hosts)), compilers,
+        {Path(path) for path in tasks}, evaluations[0]["argv"], generated, native_environment(), read, save)
+    paths.update(runtime_paths)
     originals = [retain(path) for path in sorted(paths)]
-    save(generated / "compiler-tools-before.json", {"evaluations": evaluations, "files": originals})
-    return {"evaluations": evaluations, "files": originals,
-            "compiler_candidates": sorted(candidates), "task_candidates": sorted(tasks)}
+    evidence = {"evaluations": evaluations, "files": originals, **runtime,
+                "compiler_candidates": sorted(candidates), "task_candidates": sorted(tasks)}
+    compiler_runtime.require_retained(evidence["declared_closures"], {r["actual_path"] for r in originals})
+    save(generated / "compiler-tools-before.json", evidence)
+    argv, before_versions = versions(generated, "before", save)
+    return {**evidence, "before_version_argv": argv, "before_versions": before_versions}
+
+
+def versions(generated, phase, save):
+    root = generated.parents[4]
+    inventory = generated / "compiler-tools-before.json"
+    argv = [shutil.which("pwsh"), "-NoProfile", "-File",
+            str(root / "docs/requests/T174/compiler_tool_versions.ps1"), "-Inventory", str(inventory)]
+    assert argv[0], "Existing PowerShell is required for tool PE/file version evidence"
+    result = subprocess.run(argv, cwd=root, capture_output=True, text=True, encoding="utf-8")
+    (generated / ("compiler-tool-versions-" + phase + ".log")).write_text(
+        result.stdout + result.stderr, encoding="utf-8")
+    save(generated / ("compiler-tool-versions-" + phase + "-run.json"), {"argv": argv,
+        "exit_code": result.returncode, "acceptance_evidence": False})
+    assert result.returncode == 0, "Tool version collection failed: " + phase
+    value = json.loads(result.stdout)
+    save(generated / ("compiler-tool-versions-" + phase + ".json"), value)
+    return argv, value
 
 
 def windows_arguments(command):
@@ -117,6 +120,14 @@ def native_calls(generated, projects, invocations):
     return used
 
 
+def task_runtime_loads(log, retained):
+    lines = [line for line in log.splitlines() if "TaskRun (Microsoft.CodeAnalysis.BuildTasks.Csc)" in line]
+    loaded = {str(Path(path).resolve()) for line in lines
+              for path in re.findall(r"[A-Za-z]:[^\r\n]*?\.dll", line)}
+    assert loaded <= retained, "Unretained native Csc task dependency/resource"
+    return lines
+
+
 def bind(generated, evidence, projects, digest, save, root):
     log = (generated / "build.log").read_text(encoding="utf-8")
     invocations = [line for line in log.splitlines()
@@ -129,25 +140,18 @@ def bind(generated, evidence, projects, digest, save, root):
     actual_tasks = {str(Path(path).resolve()) for line in task_lines for path in re.findall(
         r'["“]([A-Za-z]:[^"”]*Microsoft.Build.Tasks.CodeAnalysis.dll)["”]', line)}
     assert actual_tasks == set(evidence["task_candidates"]), "Actual Csc task loader path missing"
-    runtime_lines = [line for line in log.splitlines() if "TaskRun (Microsoft.CodeAnalysis.BuildTasks.Csc)" in line]
-    loaded_paths = {str(Path(path).resolve()) for line in runtime_lines
-                    for path in re.findall(r"[A-Za-z]:[^\r\n]*?\.dll", line)}
     retained = {record["actual_path"] for record in evidence["files"]}
-    assert loaded_paths <= retained, "Unretained native Csc task dependency/resource"
+    runtime_lines = task_runtime_loads(log, retained)
+    native_runtime = compiler_runtime.bind(generated, evidence, used)
     for record in evidence["files"]:
         assert digest(record["actual_path"]) == {k: record[k] for k in ("bytes", "sha256")}
         assert digest(root / record["saved_path"]) == {k: record[k] for k in ("bytes", "sha256")}
-    inventory = generated / "compiler-tools-before.json"
-    argv = [shutil.which("pwsh"), "-NoProfile", "-File",
-            str(root / "docs/requests/T174/compiler_tool_versions.ps1"), "-Inventory", str(inventory)]
-    assert argv[0], "Existing PowerShell is required for tool PE/file version evidence"
-    version_run = subprocess.run(argv, cwd=root, capture_output=True, text=True, encoding="utf-8", check=True)
-    (generated / "compiler-tool-versions.json").write_text(version_run.stdout, encoding="utf-8")
-    versions = json.loads(version_run.stdout)
-    assert {v["Path"] for v in versions} == {r["actual_path"] for r in evidence["files"]}
-    proof = {**evidence, "actual_compiler_calls": used, "actual_task_loader_lines": task_lines,
+    argv, after_versions = versions(generated, "after", save)
+    assert after_versions == evidence["before_versions"], "Tool/runtime versions changed during build"
+    assert {v["Path"] for v in after_versions} == {r["actual_path"] for r in evidence["files"]}
+    proof = {**evidence, **native_runtime, "actual_compiler_calls": used, "actual_task_loader_lines": task_lines,
              "actual_task_runtime_loads": runtime_lines,
-             "version_argv": argv, "versions": versions, "before_after_identical": True,
+             "version_argv": argv, "versions": after_versions, "before_after_identical": True,
              "acceptance_evidence": False}
     save(generated / "compiler-tools.json", proof)
     return proof
