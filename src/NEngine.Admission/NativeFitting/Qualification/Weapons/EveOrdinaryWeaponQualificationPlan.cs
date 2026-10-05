@@ -25,6 +25,11 @@ public sealed class EveOrdinaryWeaponQualificationPlan
 
     internal static EveOrdinaryWeaponQualificationPlan Create(EveOrdinaryChargeResult charge,
         EveInstallationValidationResult installation, List<EveNativeQualificationRoot> allRoots)
+        => Create(charge, installation, allRoots, null);
+
+    internal static EveOrdinaryWeaponQualificationPlan Create(EveOrdinaryChargeResult charge,
+        EveInstallationValidationResult installation, List<EveNativeQualificationRoot> allRoots,
+        List<EveOrdinaryMissileFlightPairPlan>? flights)
     {
         var pairs = new List<EveOrdinaryWeaponPairPlan>();
         foreach (var completed in charge.CompletedPairs)
@@ -50,8 +55,11 @@ public sealed class EveOrdinaryWeaponQualificationPlan
             {
                 Add(pair.Charge.Id, 654, 1); Add(pair.Charge.Id, 653, 10); Add(pair.Charge.Id, 1353, null);
             }
-            pairs.Add(new(completed, origin, allRoots.Count, roots));
+            var planned = new EveOrdinaryWeaponPairPlan(completed, origin, allRoots.Count, roots);
+            pairs.Add(planned);
             foreach (var root in roots) allRoots.Add(root.Root);
+            if (!turret && flights is not null)
+                flights.Add(EveOrdinaryMissileFlightPairPlan.Append(planned, allRoots));
             void Add(string item, int attribute, int? unit) => roots.Add(new(new(item, attribute), unit));
         }
         return new(charge, pairs);
