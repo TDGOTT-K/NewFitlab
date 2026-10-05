@@ -175,7 +175,9 @@ publish 面向已审查的历史候选，不冒称它与后来改变的工作区
 
 ## 精确历史源码入口
 
-T900为T168六例正式MixedTailReference/Approved/.bundle增补第二精确入口；原ReloadReference
-入口及批准绑定保持。tools/reference_source_policy.py仅累加两根各自完整核验的成员；
+T900为正式MixedTailReference及后继EmptyDroneBayReference各自Approved/.bundle增补精确入口；
+原ReloadReference入口及批准绑定保持。tools/reference_source_policy.py仅累加三根完整核验成员；
 manifest、历史runtime/源码、批准或目标绑定任一损坏时整体失败，邻接隐藏目录不获例外。
 不授予T168改工具/免检可编辑源码或提前发布；新候选仍须主控亲审具体manifest后批准。
+EmptyDroneBayReference根在没有发布内容且未跟踪时允许不存在；这不批准任何新捕获。
+第三根继承原全部publication反例并核三根并集、任一损坏撤全部例外及所有跨根批准拒绝。

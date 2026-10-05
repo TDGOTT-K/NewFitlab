@@ -119,9 +119,9 @@ WindowsJob按该环境PATH解析实际可执行文件，回执保存实际路径
 候选保存完整原字节/历史DLL/PDB；改测试不重新捕获，只改真实捕获输入才失效。
 独立主控一次审查指定manifest SHA后机械发布，完整字段/64位/null/来源顺序不裁。
 旧T157/T159保持原合同和字节，不能用新工具追认旧身份；不要为了套新工具重做已有参考。
-完整历史源码例外只识别ReloadReference与MixedTailReference各自Approved/.bundle的精确根，
+历史源码例外仅识别ReloadReference、MixedTailReference、EmptyDroneBayReference的Approved/.bundle，
 逐根核完整manifest/批准目标/所有历史成员；任一损坏不给任何源码例外，邻接目录仍走原门控。
-第二精确入口仅支持T168正式六例参考，不批准预检或未审候选。
+精确入口不批准预检或未审候选；新机库参考必须另经具体manifest审查批准。
 
 ## 清醒接手与度量
 

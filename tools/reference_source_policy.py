@@ -1,4 +1,4 @@
-"""Two exact approved historical bundles may contain immutable source evidence."""
+"""Three exact approved historical bundles may contain immutable source evidence."""
 import sys
 from pathlib import Path, PurePosixPath
 
@@ -8,6 +8,7 @@ from workboard import reference_bundle
 
 RELOAD_BUNDLE = "tests/NEngine.Integration.Tests/NativeFitting/ReloadReference/Approved/.bundle"
 MIXED_TAIL_BUNDLE = "tests/NEngine.Integration.Tests/NativeFitting/MixedTailReference/Approved/.bundle"
+EMPTY_DRONE_BAY_BUNDLE = "tests/NEngine.Integration.Tests/NativeFitting/EmptyDroneBayReference/Approved/.bundle"
 
 
 def immutable_sources(root, names):
@@ -17,7 +18,7 @@ def immutable_sources(root, names):
     This gate verifies its exact binding; it never authors approval or checks mutable live inputs.
     """
     immutable = set()
-    for relative in (RELOAD_BUNDLE, MIXED_TAIL_BUNDLE):
+    for relative in (RELOAD_BUNDLE, MIXED_TAIL_BUNDLE, EMPTY_DRONE_BAY_BUNDLE):
         prefix = relative + "/"
         bundle = reference_bundle._path(root, relative)
         recorded = any(name == relative or name.startswith(prefix) for name in names)
