@@ -9,6 +9,7 @@ public enum EveOrdinaryQualificationScope
     SlotCapacityRigSizeHardpointsGroupsCpuPowergridCalibrationConventionalWeaponDamageAndParameters = 2,
     SlotCapacityRigSizeHardpointsGroupsCpuPowergridCalibrationConventionalWeaponDamageParametersAndFlights = 3,
     SlotCapacityRigSizeHardpointsGroupsCpuPowergridCalibrationConventionalWeaponTails = 4,
+    SlotCapacityRigSizeHardpointsGroupsCpuPowergridCalibrationConventionalWeaponTailsAndEmptyDroneResources = 5,
 }
 public enum EveOrdinaryQualificationFailureKind
 {
@@ -16,6 +17,7 @@ public enum EveOrdinaryQualificationFailureKind
     WeaponValue, WeaponParameters, ConsumerArithmetic,
     MissileFlight,
     WeaponReload,
+    DroneCount,
 }
 
 public sealed record EveOrdinaryQualificationFailure(EveOrdinaryQualificationFailureKind Kind,
@@ -81,7 +83,10 @@ public sealed class EveOrdinaryQualificationResult
     }
     public EveOrdinaryQualificationPlan Plan { get; }
     public EveOrdinaryQualificationScope Scope
-        => Plan.TailPlan is not null
+        => Plan.EmptyDroneResources
+            ? EveOrdinaryQualificationScope
+                .SlotCapacityRigSizeHardpointsGroupsCpuPowergridCalibrationConventionalWeaponTailsAndEmptyDroneResources
+            : Plan.TailPlan is not null
             ? EveOrdinaryQualificationScope
                 .SlotCapacityRigSizeHardpointsGroupsCpuPowergridCalibrationConventionalWeaponTails
             : Plan.FlightPlan is not null

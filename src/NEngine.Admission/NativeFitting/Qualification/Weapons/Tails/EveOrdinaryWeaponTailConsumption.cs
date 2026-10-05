@@ -28,6 +28,9 @@ internal static class EveOrdinaryWeaponTailConsumption
             if (failure is not null) break;
             tails.Add(tail!);
         }
+        if (failure is null && plan.EmptyDroneResources)
+            return EveOrdinaryEmptyDroneResourceConsumption.Consume(plan, session, diagnostics, warnings,
+                resources, finals, flights, tails);
         return new(plan, failure, diagnostics, warnings, resources, session.Reads, finals, flights, tails);
     }
 
