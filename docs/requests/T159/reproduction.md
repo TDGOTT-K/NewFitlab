@@ -42,3 +42,19 @@ round3的完整五observed与round1/2逐字节一致，实际identity含10辅助
 PortablePDB SHA256 checksum；八runtime副本在捕获后立即核原identity保存。
 正式原目录为 `.tools/T159-capture/round3`，捕获回执9837657fcf7149ee9b924a54d305c1e7；
 原资产数字后独核为 `.tools/T159-reference-checks/after-round3.json`，原1081Check通过。
+
+## 获批历史身份的消费者
+
+主控决定1115批准的round3六原文件已机械冻结；决定1117限定消费者用
+`approved-history/`中的八份runtime、原manifest/receipt和两份原消费者源码字节核历史身份。
+`MissileFlightHistoricalIdentity`核固定SHA、完整receipt Identity/五Cases、原运行路径与实际副本，
+并保持31原文件、请求、七冻结源、捕获源、10稳定辅助、SDK/锁和当前加载Core/PDB检查。
+`MissileFlightHistoricalPdb`核四PE/PDB关联及17 Capture/1 Probe文档checksum。
+两份原消费者源码从`.cs.bin`核捕获时字节；当前消费者/helper不成为旧捕获依赖。
+DLL/PDB错配、文档checksum篡改及捕获源SHA篡改均要求相同校验入口实际断言失败。
+历史Runtime/Architecture沿完整原identity与receipt保持，不替换为当前进程值。
+
+相关补读为主控`ordinary-missile-flight-freeze`消费者合同、原Identity/Pdb与
+integration项目包/引用；不重新编译捕获Probe、不重新捕获或改六JSON。
+开发检查使用当前主控board入口、`--root`本工作树的dev-build及定向dev-test
+`FullyQualifiedName~MissileFlightReference`；开发证据保artifacts/probes，不代表正式接受。
