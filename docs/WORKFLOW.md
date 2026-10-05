@@ -39,6 +39,8 @@ verify自动排队：build/dotnet/tooling占共同Git目录重槽，handoff/orac
 同树互斥，跨树轻检查可并行。等待和执行时间分开；这是资源互斥，不是FIFO或产品许可。
 Windows进程原子绑定Job，整树结束才释放；超时/取消整树清理，原失败保留。
 其他平台原进程组路径不冒充Windows整树验收。正常prepare/probe不向主控申请数字窗口。
+JSON状态回执在Windows读句柄短暂阻止原子替换时有限重试，持续拒绝仍失败并保原新字节；
+规则及真实读句柄回归见atomic-receipt-sharing，不把状态写入失败当作构建或测试通过。
 
 ## 固定候选允许下一层施工
 

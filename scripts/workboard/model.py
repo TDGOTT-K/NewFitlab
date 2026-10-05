@@ -3,6 +3,7 @@ import hashlib
 import json
 import stat
 import subprocess
+import time
 from pathlib import Path
 
 
@@ -15,7 +16,16 @@ def write_json(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
     temp = path.with_suffix(path.suffix + ".tmp")
     temp.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    temp.replace(path)
+    for attempt in range(6):
+        try:
+            temp.replace(path)
+            return
+        except PermissionError as error:
+            # Windows readers may briefly deny deletion of the existing receipt.
+            # Keep both the old receipt and new temp bytes; permanent denial still fails.
+            if getattr(error, "winerror", None) not in (5, 32, 33) or attempt == 5:
+                raise
+            time.sleep(0.05 * 2 ** attempt)
 
 
 def git(root, *args):
