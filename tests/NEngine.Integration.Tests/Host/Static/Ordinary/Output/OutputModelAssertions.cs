@@ -93,7 +93,9 @@ internal static class OutputModelAssertions
             }
         }
         else if (actual is string or Enum or bool or int) Scalar(json, actual);
-        else Fields(json, actual, (reference == "pair" ? OutputSchema.Pair : OutputSchema.For(actual.GetType().Name))
+        else Fields(json, actual, (reference == "pair" ? OutputSchema.Pair
+            : actual is EveOrdinaryQualificationResult { Scope: (EveOrdinaryQualificationScope)6 }
+                ? OutputSchema.Scope6Qualification : OutputSchema.For(actual.GetType().Name))
             .Split(' '), history);
     }
 
