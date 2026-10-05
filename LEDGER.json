@@ -160,8 +160,8 @@
     "next_wave": "docs/plan/next-wave.md",
     "current_decision": "docs/requests/T900/architecture-realignment.md",
     "continuous": {
-      "enabled": true,
-      "state": "resumed_protocol_two",
+      "enabled": false,
+      "state": "paused_for_independent_review",
       "automation_id": "newfitlab"
     },
     "real_transport_pilot_pending": false,
@@ -174,32 +174,33 @@
       "decision": "do_not_resume_superseded_contract"
     },
     "resume_actions": [
-      "用户已恢复持续主控；实际游标、进程、消息、候选与current证据从board核，不改旧request或重派历史卡",
-      "T150至T170已逐包亲审、精确集成并正式接受，原树/失败/捕获身份保留；2918实际Passed（三TRX10/2727/181）、零警告构建与317工具通过，current以board为准",
-      "T169默认Host完整尾部与T170完整普通只读输出当前202定向及2918完整通过；原candidate/旧交错控制完整失败/最窄session修复和全部实质断言保持",
-      "T171Files/CLI和T172Scope5后缀已亲审精确集成正式接受；T173固定一层产物接共同Prepare/默认Host/JSON/Files/CLI，原12方法最窄迁移与全部原断言保持",
-      "后继458/Bay边界已真实先验并独核；正式参考仍缺第三方/独立编译封存闭包，由主控有界补足，不追认prior，不造只有裸规则的包装卡",
-      "原树/失败/冻结资产与T126候选保持；执行者和独立审查只用gpt-6.1-sol，launch自动预检，每树独立缓存/原锁/audit，probe自主有界、完整verify排队；产品门控保持"
+      "用户暂停供独立审查；明确恢复后从当前main/board游标与真实退出接手，不恢复T126或重派历史卡",
+      "T150至T172已接受；历史3071（三TRX10/2880/181）不替代current，原树/失败/捕获保留",
+      "T173固定返回待亲审/集成/验收，main仍Scope4；旧CLI一方法六例由主控最窄迁移，原断言保持",
+      "T174 checkpoint未捕获/批准；round5缺167实际SDK引用及Analyzer，新round6需亲核映射/重编身份，prior不追认",
+      "T175仅登记未启动；改变172pin的集成须173闭合。T176仅草案，待固定175与具体接受174形成默认链",
+      "只用gpt-6.1-sol，固定SDK/原锁/audit/64位/来源/门控不变；完整断点见board，存储恢复定位保留"
     ],
     "product_gates": "T201-T205/T110及正式注册不变；完整安装/资源/弹药兼容、技能adapter、跨平台/性能仍未验收"
   },
   "workflow": {
     "entry": "docs/WORKFLOW.md",
-    "formal_dispatch": "resumed_by_user",
+    "formal_dispatch": "paused_by_user",
     "protocol": 2,
     "construction": "Pinned accepted artifacts or reviewed one-layer candidate; not final acceptance",
     "reference_tools": "docs/requests/T900/reference-bundle-contract.md",
     "verification": {
-      "build": "evidence/build-5240961ca816/result.json",
-      "tooling": "evidence/tooling-4bde335b9e95/result.json",
-      "dotnet": "evidence/dotnet-b6ba84abc856/result.json",
+      "build": "evidence/build-525c994300dd/result.json",
+      "tooling": "evidence/tooling-7f44a8fa7f07/result.json",
+      "dotnet": "evidence/dotnet-27a2671c7946/result.json",
       "development_and_transport": "evidence/workflow-upgrade/index.json",
       "handoff": "Inspect current handoff proof through board; this ledger does not self-reference its proof",
       "limitations": [
-        "No formal model session was started/resumed by this upgrade.",
-        "Windows lifecycle exercised with real Python child/grandchild substitutes; native Codex only --version.",
-        "Reference bundle exercised with file/binary fixtures, not new EVE captures.",
-        "Actual production throughput after resuming the coordinator is not yet measured."
+        "Original upgrade substitute records remain; later Sol runtime/transport is separately recorded by board.",
+        "Latest catalog fix passed 359 tooling tests and zero-warning build; current is checked by board.",
+        "3071 numeric assertions are historical; later tooling changes do not imply new numeric validation.",
+        "T173 remains unreviewed and T174 remains unapproved; neither is current product acceptance.",
+        "Actual production throughput and complete product performance are not measured."
       ]
     }
   }

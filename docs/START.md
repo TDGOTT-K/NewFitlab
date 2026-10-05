@@ -1,12 +1,12 @@
 # 接手入口
 
 施工接法见docs/WORKFLOW.md：候选允许下一层开发、定向检查后早提交、稳定组合完整验收。
-用户已明确恢复正式派工；T158/T159原树/旧request保持。新入口dev-build/dev-test、
+用户要求保存无损断点后暂停，供独立审查；T158/T159原树/旧request保持。dev-build/dev-test、
 candidate、dependency-change/control/dependency-resolved、throughput使用按对应证据核验。
 已完成准备卡T040与T010同样作为历史入口保存，当前维护由T900承担；不再加载增长的旧全图阅读包。
 
-主工作区 `D:/AI/Workspaces/NewFitlab`，代码主线 main。用户已明确恢复施工。
-自动派工、持续goal及newfitlab自动唤醒继续；执行者及独立审查只用6.1 Sol。
+主工作区 `D:/AI/Workspaces/NewFitlab`，代码主线 main。施工已按用户要求暂停。
+自动派工、持续goal及newfitlab自动唤醒暂停，恢复须用户明确指令；执行者及审查只用6.1 Sol。
 T150至T170已有成果均已逐包审查、精确集成并正式接受，完成卡不重派。
 真实Sol/high原树恢复、消息、权限与提交返回已核；旧request、退出、工作树与失败保留。
 T163/T164条件底层与T165同session条件接线已接受；T166静态reload前提及T167逐pair完整
@@ -19,7 +19,10 @@ T168完整六例混合参考f66b3e8d已具体批准、机械发布并接受，�
 完整主线失败回执保留，旧交错控制已沿原图条件session最窄修正，原所有实质断言保持。
 自然成功及不兼容弹药拒绝的公开Host/完整输出已实际可达，T171接真实普通Files/CLI。
 T171普通Files/CLI与T172空无人机三资源后缀已精确集成并接受；默认Host仍Scope4。
-当前完整3071实际Passed（三TRX10/2880/181）；T173正沿固定一层候选接默认Scope5。
+历史完整3071实际Passed（三TRX10/2880/181）；T173固定返回尚未亲审、集成或接受。
+默认Host仍Scope4。T174仅来源/消费者开发，参考未批准；T175已登记未启动，T176仅本地草案。
+T174捕获前仍须核实际ReferencePath/Analyzer原字节，新编译身份不追认原缺口或prior。
+当前工具359/359、零警告构建与启用状态handoff已通过；暂停元数据不冒充旧handoff current。
 原存盘失败保留、恢复身份见storage-recovery；不将定向通过或裸规则称为默认接受。
 不重捕获已有参考，不把定向通过、候选或局部闭环称完整产品。
 已完成代码与当前范围见 LEDGER.json；运行状态由 `python scripts/board.py coordinator` 核对。

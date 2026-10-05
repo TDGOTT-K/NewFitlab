@@ -1,8 +1,8 @@
 # 当前施工方向与恢复断点
 
-用户已明确恢复正式派工，execution_enabled=true；原树、原request、捕获和失败保留。
-持续主控goal、自动唤醒与执行者按WORKFLOW和board实际断点继续；已接受T150至T170不重派，
-当前推进T173默认Scope5、T174独立机库参考与T175核心，不重做连接、不恢复T126。
+用户要求保存无损断点后暂停供独立审查，execution_enabled=false；原树、request、捕获和失败保留。
+持续goal与自动唤醒暂停，恢复须用户明确指令；已接受T150至T172不重派，不重做连接、不恢复T126。
+T173固定返回待评审；T174待来源核验与批准；T175仅登记未启动，T176仅本地草案。
 
 ## 产品方向
 
@@ -12,9 +12,7 @@
 完整资格、兼容、技能adapter、五Pending、性能/跨平台和完整产品仍有缺口。
 T201–T205/T110、战斗纵切、正式注册、大规模迁移及产品门控保持。
 
-施工方式按docs/WORKFLOW.md：实现与测试并行，固定候选允许下一层开发；执行者定向检查
-后尽早提交，主控对稳定组合完整验收。consumes绑定实际产物/规则，普通治理文档变更不再
-要求反复刷新上游accept。没有consumes的旧卡仍严格门控，不静默放开未知依赖。
+恢复后按WORKFLOW固定产物/consumes与一层候选并行开发，主控组合完整验收；旧卡门控不变。
 
 ## 已有基线与证据边界
 
@@ -37,8 +35,7 @@ T126失败候选仍保留在原树，样本签名表与不成立的全图合同�
 
 ## 当前稳定产物与后继
 
-真实Sol/high恢复、消息/权限/提交返回已核；T150至T172已正式接受，完成卡不重派。
-原工作树、请求、提交、退出、捕获与失败保持；完成卡标historical，不因证据过期重派。
+真实Sol/high恢复、消息/权限/提交返回已核；原树、请求、提交、退出、捕获与失败保留。
 T158原Scope2最终武器、T161有限Scope3 flight与T162局部reload继续保持旧行为。
 T163/T164底层、T165同session条件桥梁、T166原PairPlan静态前提及T167完整Scope4尾部均已接受。
 T166/T167按combined-final-acceptance同事务闭合，原pin/逐卡/候选门控不变。
@@ -63,8 +60,10 @@ T168完整六例混合参考f66b3e8d已按board1223具体批准、完整机械�
    171/172已接受；T173固定返回待主控评审，原launch pin及38-owner闭包保持。
    存盘失败与恢复身份见storage-recovery，不以定向候选放开产品/数值门控。
 
-T174独立两-Link Capture冻结空drones后段九例，按ordinary-empty-drone-bay-reference封完整
+T174独立两-Link Capture拟冻结空drones后段九例，按ordinary-empty-drone-bay-reference封完整
 编译/第三方/运行身份并经具体manifest批准；prior不追认，参考与T173并行。
+原round5审查发现167 SDK实际ReferencePath与Analyzer DLL/PDB未封，新轮次须核完整原字节/
+明确项目输出映射及真实新runtime身份，不混用重编前后。没有正式捕获、批准或接受。
 Scope6生产按ordinary-empty-drone-bay-contract沿原图/session接范围与Bay、默认Host及输出；
 共同Prepare须消费T173停止写入后的固定提交，不竞争在途文件。非空drones等门控保持。
 
@@ -74,12 +73,8 @@ T175隔离实现Scope6 planner、同session Bay与条件JSON，消费19 accepted
 接默认共同Prepare及两模式/完整输出/Files/CLI九例；最终175+176真实生产链组合验收。
 不把裸producer称默认产品，不将兄弟任务175+173组合用来绕过173原pin。
 
-按WORKFLOW保持生产连续；固定未接受候选仅推进一层。独立模块/测试先做，共享Host
-接点统一处理；主控审查顺序不是施工依赖，真实接口缺口有界修正，不制造填槽卡。
-
-上游规则变化按dependency-change登记路径，只停实际受影响链。保留工人提交，修复先落main，
-再rebase原工人提交、处理冲突、关闭修复并recover/resume；新base区分上游修复与工人产物。
-参考新工具只适用于后继新卡，见reference-bundle-contract；测试修改不改变历史捕获身份。
+本地T176草案在.tools/ordinary-postsuffix-scope6-draft/，尚非有效卡。
+局部停工与原树恢复按WORKFLOW；参考消费者改变不改历史捕获身份，具体合同见reference-bundle-contract。
 
 ## 验收与报告
 
