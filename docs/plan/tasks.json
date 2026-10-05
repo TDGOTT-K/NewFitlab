@@ -1981,7 +1981,7 @@
     ]
   },
   {
-    "id": "T160",
+    "id": "T160", "lifecycle": "historical",
     "work_kind": "reference",
     "title": "普通换弹与单武器DPS的完整公开参考",
     "kind": "execution",
