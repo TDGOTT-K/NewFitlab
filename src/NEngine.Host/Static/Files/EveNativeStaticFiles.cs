@@ -25,8 +25,16 @@ public static class EveNativeStaticFiles
         string bindingPath, string requestPath, string queriesPath)
         => RunCore(manifestPath, dataRoot, bindingPath, requestPath, queriesPath, true);
 
+    public static EveNativeStaticFileResult RunOrdinary(string manifestPath, string dataRoot, string bindingPath,
+        string requestPath, string queriesPath)
+        => RunCore(manifestPath, dataRoot, bindingPath, requestPath, queriesPath, false, true);
+
+    public static EveNativeStaticFileResult ExplainOrdinaryInitialEvaluation(string manifestPath, string dataRoot,
+        string bindingPath, string requestPath, string queriesPath)
+        => RunCore(manifestPath, dataRoot, bindingPath, requestPath, queriesPath, true, true);
+
     private static EveNativeStaticFileResult RunCore(string manifestPath, string dataRoot, string bindingPath,
-        string requestPath, string queriesPath, bool explain)
+        string requestPath, string queriesPath, bool explain, bool ordinary = false)
     {
         var arguments = new[] { manifestPath, dataRoot, bindingPath, requestPath, queriesPath };
         var fields = new[] { "manifest", "data-root", "binding", "request", "queries" };
@@ -46,7 +54,9 @@ public static class EveNativeStaticFiles
             if (!admitted.Succeeded) return FileErrors.Data(admitted.Error!);
             data = admitted.Data!;
             request = FileInputs.Read(requestPath);
-            control = FileProtocol.Queries(FileInputs.Read(queriesPath), queriesPath);
+            var queries = FileInputs.Read(queriesPath);
+            control = ordinary ? FileProtocol.OrdinaryQueries(queries, queriesPath)
+                : FileProtocol.Queries(queries, queriesPath);
         }
         catch (FileInputException ex) { return ex.Result; }
 
@@ -54,15 +64,20 @@ public static class EveNativeStaticFiles
         var service = new EveNativeStaticService(data);
         if (explain)
         {
-            var explanation = EveNativeStaticExplanation.ExplainInitialEvaluation(service, request,
-                control.Selections, control.Queries);
+            var explanation = ordinary ? service.ExplainOrdinaryInitialEvaluation(request, control.Queries)
+                : EveNativeStaticExplanation.ExplainInitialEvaluation(service, request,
+                    control.Selections, control.Queries);
             var explainedSuccess = explanation.State == EveNativeStaticState.Evaluated
                 && explanation.Explanation!.Evaluation.Results.All(r => r.Status == StaticQueryStatus.Success);
-            return new(explainedSuccess ? 0 : 1, EveNativeStaticExplanationOutput.Serialize(explanation));
+            return new(explainedSuccess ? 0 : 1, ordinary
+                ? EveOrdinaryStaticExplanationOutput.Serialize(explanation)
+                : EveNativeStaticExplanationOutput.Serialize(explanation));
         }
-        var result = service.Evaluate(request, control.Selections, control.Queries);
+        var result = ordinary ? service.EvaluateOrdinary(request, control.Queries)
+            : service.Evaluate(request, control.Selections, control.Queries);
         var success = result.State == EveNativeStaticState.Evaluated
             && result.Evaluation!.Results.All(r => r.Status == StaticQueryStatus.Success);
-        return new(success ? 0 : 1, EveNativeStaticOutput.Serialize(result));
+        return new(success ? 0 : 1, ordinary ? EveOrdinaryStaticOutput.Serialize(result)
+            : EveNativeStaticOutput.Serialize(result));
     }
 }
