@@ -50,4 +50,20 @@ internal sealed class AttributeReplayRecorder(AttributeProgram program)
         }
         return new(events.AsReadOnly(), Array.AsReadOnly(slots));
     }
+
+    internal AttributeInitialTrace FinishInitialized(AttributeState state)
+    {
+        var slots = new AttributeReplaySlot[state.InitializedSlotCount];
+        var count = 0;
+        for (var i = 0; i < program.SlotCount; i++)
+        {
+            if (!state.IsInitialSlotInitialized(i)) continue;
+            var fault = state.FaultOf(i);
+            slots[count++] = new(i, fault == AttributeFault.None ? state.Get(i) : null, fault);
+        }
+        // This recorder remains live across roots; returned traces must not alias its growing event list.
+        var recorded = new AttributeReplayEvent[events.Count];
+        events.CopyTo(recorded);
+        return new(Array.AsReadOnly(recorded), Array.AsReadOnly(slots));
+    }
 }

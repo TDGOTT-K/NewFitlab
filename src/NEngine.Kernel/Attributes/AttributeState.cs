@@ -41,6 +41,9 @@ public sealed partial class AttributeState
     public AttributeState(AttributeProgram program) : this(program, null) { }
 
     private AttributeState(AttributeProgram program, AttributeReplayRecorder? replay)
+        : this(program, replay, false) { }
+
+    private AttributeState(AttributeProgram program, AttributeReplayRecorder? replay, bool deferredInitial)
     {
         this.replay = replay;
         this.program = program;
@@ -54,6 +57,11 @@ public sealed partial class AttributeState
         pending = new MinHeap(n);
         dynamicBySlot = new List<int>?[n];
         scratch = new Scratch(program.MaxModifiersPerSlot);
+        if (deferredInitial)
+        {
+            initialized = new bool[n];
+            return;
+        }
         var order = program.TopologicalOrder;
         for (var i = 0; i < order.Length; i++) Recompute(order[i]);
     }
