@@ -2198,6 +2198,7 @@
   },
   {
     "id": "T163",
+    "lifecycle": "historical",
     "work_kind": "implementation",
     "title": "Kernel内部同一初态首次初始化与实际trace",
     "kind": "execution",
@@ -2234,6 +2235,7 @@
   },
   {
     "id": "T164",
+    "lifecycle": "historical",
     "work_kind": "implementation",
     "title": "条件根单次物理布局与实际资格游标",
     "kind": "execution",
@@ -2374,6 +2376,118 @@
     "outputs": [
       "tests/NEngine.Integration.Tests/NativeFitting/Graph/ConditionalQualification/ConditionalQualificationSessionTests.cs",
       "docs/specs/native-conditional-root-consumption.md"
+    ],
+    "read_budget_bytes": 280000,
+    "session_timeout_seconds": 14400,
+    "suites": [
+      "build",
+      "dotnet",
+      "handoff"
+    ],
+    "machine_read": [
+      "tests/fixtures/eve-static-data/"
+    ]
+  },
+  {
+    "id": "T166",
+    "work_kind": "implementation",
+    "title": "原PairPlan的普通reload静态资格前提",
+    "kind": "execution",
+    "depends": [
+      "T114",
+      "T156",
+      "T161",
+      "T158",
+      "T155",
+      "T143"
+    ],
+    "consumes": {
+      "T114": {
+        "paths": [
+          "src/NEngine.Admission/NativeFitting/Instances/EveFitInstancePlan.cs",
+          "src/NEngine.Admission/NativeFitting/Instances/EveFitInstanceBuilder.cs",
+          "src/NEngine.Admission/NativeFitting/Input/EveFitInstanceAdmission.cs",
+          "tests/NEngine.Integration.Tests/NativeFitting/Input/InstanceFixture.cs"
+        ],
+        "allow_candidate": false
+      },
+      "T156": {
+        "paths": [
+          "src/NEngine.Admission/NativeFitting/ChargeValidation/EveOrdinaryChargeResult.cs",
+          "src/NEngine.Admission/NativeFitting/ChargeValidation/EveOrdinaryChargeValidation.cs",
+          "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceValidation/WeaponSourceFixture.cs",
+          "docs/specs/native-ordinary-charge-validation.md"
+        ],
+        "allow_candidate": false
+      },
+      "T161": {
+        "paths": [
+          "src/NEngine.Admission/NativeFitting/Qualification/Weapons/EveOrdinaryWeaponQualificationPlan.cs",
+          "src/NEngine.Admission/NativeFitting/Qualification/EveOrdinaryQualificationPlan.cs"
+        ],
+        "allow_candidate": false
+      },
+      "T158": {
+        "paths": [
+          "tests/NEngine.Integration.Tests/NativeFitting/FinalWeaponQualification/FinalWeaponFixture.cs",
+          "docs/specs/native-ordinary-numeric-qualification.md"
+        ],
+        "allow_candidate": false
+      },
+      "T155": {
+        "paths": [
+          "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/"
+        ],
+        "allow_candidate": false
+      },
+      "T143": {
+        "paths": [
+          "src/NEngine.Admission/NativeFitting/ChargeValidation/EveOrdinaryChargeClassification.cs"
+        ],
+        "allow_candidate": false
+      }
+    },
+    "card": "docs/tasks/T166.md",
+    "read": [
+      "AGENTS.md",
+      "LEDGER.json",
+      "docs/WORKFLOW.md",
+      "docs/ACCEPTANCE.md",
+      "docs/plan/next-wave.md",
+      "docs/requests/T900/ordinary-weapon-tail-sequencing.md",
+      "docs/requests/T900/conditional-admission-root-session.md",
+      "docs/specs/native-ordinary-charge-validation.md",
+      "docs/specs/native-ordinary-numeric-qualification.md",
+      "src/NEngine.Admission/NativeFitting/Instances/EveFitInstancePlan.cs",
+      "src/NEngine.Admission/NativeFitting/Instances/EveFitInstanceBuilder.cs",
+      "src/NEngine.Admission/NativeFitting/ChargeValidation/EveOrdinaryChargeResult.cs",
+      "src/NEngine.Admission/NativeFitting/ChargeValidation/EveOrdinaryChargeValidation.cs",
+      "src/NEngine.Admission/NativeFitting/ChargeValidation/EveOrdinaryChargeClassification.cs",
+      "src/NEngine.Admission/NativeFitting/Qualification/Weapons/EveOrdinaryWeaponQualificationPlan.cs",
+      "src/NEngine.Admission/NativeFitting/Qualification/EveOrdinaryQualificationPlan.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/FinalWeaponQualification/FinalWeaponFixture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Effects/Declarative/EffectFixture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Input/InstanceFixture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceValidation/WeaponSourceFixture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/WeaponFixture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/WeaponCases.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/WeaponSourceAssertions.cs"
+    ],
+    "oracle_read": [
+      "oracle/raw/src/src/NEngine.Core/Dogma/EveFitting.cs",
+      "oracle/raw/src/src/NEngine.Core/Dogma/EveCrystals.cs",
+      "oracle/raw/src/src/NEngine.Core/Data/EveWeaponBaseline.cs"
+    ],
+    "write": [
+      "src/NEngine.Admission/NativeFitting/Qualification/Weapons/ReloadPreconditions/",
+      "tests/NEngine.Integration.Tests/NativeFitting/WeaponReloadPreconditions/",
+      "docs/specs/native-ordinary-reload-preconditions.md",
+      "docs/requests/T166/"
+    ],
+    "outputs": [
+      "src/NEngine.Admission/NativeFitting/Qualification/Weapons/ReloadPreconditions/EveOrdinaryWeaponReloadPreconditions.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/WeaponReloadPreconditions/WeaponReloadPreconditionTests.cs",
+      "docs/specs/native-ordinary-reload-preconditions.md"
     ],
     "read_budget_bytes": 280000,
     "session_timeout_seconds": 14400,

@@ -58,9 +58,12 @@ T126失败候选仍保留在原树，样本签名表与不成立的全图合同�
    T160按ordinary-weapon-reload-reference正式捕获并精确集成，预检不可冻结，不消费T158/T159。
 5. 真正普通reload Host接线尚缺最终56分支的条件根桥梁：T163实施Kernel内部首次初始化/
    实际trace，T164实施Dogma唯一物理布局/实际根游标，两者不消费flight/reload新接口，
-   两卡原件已精确集成，主线104/56定向通过，固定候选按board发布、组合接受。
+   两卡原件已精确集成并正式接受，主线104/56定向与组合2626/2626通过。
    T165按conditional-admission-root-session消费两底层与T136/T138原接点，
    实现独立q/user游标、一deferred state及最终56实际选择；不接普通业务或Host。
+   T165固定树已Sol/high真实启动，连接与消息往返已核。T166独立实现原PairPlan的group及
+   显式38/161静态前提，冷不全配装拒绝、不决定最终56；按ordinary-weapon-tail-sequencing
+   与T165并行，不等Admission接线才补业务规则。后继再统一原逐pair完整尾部与Host。
    不读取未选尾部、不被该尾部unsupported截断后pair、
    不预热128层缓存。原线性session只有固定前缀，单加Skip不成立；普通工程缺口由主控
    有界修正，不raw56预选、不无条件读取或新增第二图/程序，也不改变旧Scope0/1/2。

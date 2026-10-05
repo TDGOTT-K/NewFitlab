@@ -1,42 +1,37 @@
-# 逐pair武器尾部的共享接线边界
+# 普通武器尾部的静态前提与实际消费位置
 
-T158已发布固定Scope2最终伤害/周期/参数候选；该合同不现场扩成完整尾部。
-原Scope0/1/2及旧构造/Deconstruct保持。主控已亲读原EveFitting866–895、EveReload、
-ColdSustainedDps、线性RootPlan/session、SegmentedPrefixCompiler和RootClosure；独立Sol准备
-确认下述真实缺口。普通工程判断由主控落实，不交客户选择内部接口。
+T900亲核冻结EveFitting.cs的866–893及原Builder/PairPlan/charge消费者，审定T166静态前提模块。
+T166与T165独立；直接消费已接受PairPlan和原实例属性，不接Host或条件backend、不另造准入。
 
-原顺序是每pair final→flight→crystal/reload→Finite(volley/cycle)，随后下一pair。
-后继先以明确限定的新范围，把固定flight四根接在各pair final后；它不承诺完整reload/DPS
-或Analyze全局首错。晶体/特殊family仍不迁移，不由空字段推断已经支持。
+原每pair顺序为final→导弹flight→晶体/reload→NominalDps，然后下一pair。普通非晶体炮先核
+group55/74/1986，再核module.Attributes显式38和charge.Attributes显式161；失败只给原
+TURRET_CHARGE_CONSUMPTION_UNVERIFIED或EXPLICIT_VOLUME_REQUIRED，无56或后三根读取。
+存在性用原instance.Attributes，包括原typeDogma及types.capacity/volume补值，不用default、
+Data.Attribute、最终数值或正值替代。显式零/负零仍存在，数值规则由原T162后置处理。
 
-T161按主控ordinary-weapon-flight-qualification决定提取同一pair的final消费接点和统一
-内部read接点；后者只委托
-原session的真实读取及fault/unsupported→即时unit检查，保原PairPlan/CompletedPair/
-Installation/来源/ReadIndex，不另算值。冷规划与消费均按pair拼接；不能先全体final再全体尾部。
-只一次准入/应用/可信展开/图/程序/初态或Replay，用户Complete仍只由原Host调用一次。
-公共基文件由T161在主控明确合同/精确写域内单一实施，主控串行集成；普通Host最终接线
-另由主控处理。T162只写独立reload模块，不能和T161竞争共享文件。
+T166 Classify接原封闭EveOrdinaryWeaponPairPlan，产物internal构造并保同PairPlan/Pair/
+CompletedPair/Installation。Kind只表达RequiresSelector、TurretChargeConsumptionUnverified、
+ExplicitVolumeRequired或OutsideScope，前两原原因字符串逐字节保持，其余Reason=null。
+不重复查配对/来源或复制字典，不产生root/span/Read/Failure/独立Plan，不取raw56、不求值。
+冷分类可保存，非fatal原因只能在该pair原final/flight已完成位置消费；不能提前冷拒绝全配装，
+不能让后pair静态不支持抢在前pair实际数值故障之前。当前Scope0/1/2/3及Host不切换。
 
-flight模块消费最终37/unit11→281/unit101再除1000→9/unit113→552/unit1，四读完成才核
-speed/lifetime/HP>0，不给552追加正值要求。原legacy单位绑定、默认552/全部modifier来源保持。
-NominalPath的Finite乘法在其原输出点计算，不提前制造getter故障。参考为T159获批原五观测
-及固定历史身份；施工可消费主控发布的一层稳定候选，不能将冻结批准本身当正式accept。
+group53须先原EveCrystals.Project，现阶段OutsideScope、Reason=null，不能伪造晶体已计算或
+INSTALLED_CRYSTAL原因。默认10/6995/8037及原特殊family屏障保持；1986局部synthetic只核原
+group规则，不冒充熵能能力或解除产品门控。原charge分类直接pinT143，配对演进pinT156，
+属性/Builder pinT114，PairPlan/规划pinT161，本地fixture pinT158，公开原参考入口pinT155。
 
-普通reload模块可独立实现typed局部数值投影，消费原final行和实际读取对象；decimal容量和
-ColdSustainedDps严格按原操作顺序，最后才NominalDps。正式参考由独立T160提供，不消费flight
-源码，完整导弹Host的组合依赖不转成两个规则模块之间的人为施工依赖。
+RequiresSelector只允许后继计划module56/unit(null)。到该pair位置由原reader实际读完并即时
+核unit后，T165内部解析接受当前真实selector引用，最终Value==1才实际读38/unit9、161/unit9、
+1795/unit101；三read全部成功才调用原T162 Project，再最后Finite(volley/cycle)。否则零尾部
+TryRoot/read/attempt/独占事件，继续后pair。计划ordinal与实际ReadIndex不能混用。
+静态前提不满足时后继不生成该pair selector/span，不提供任意Skip来排空条件backend。
 
-完整reload真正接Host前，主控须补有界条件根合同：只有原显式38/161资格通过且最终56==1
-才读取38/161/1795；56!=1跳过整个尾部，不伪造读或Attempt。当前session用reads.Count当
-固定计划下标，编译器在首unsupported根截断；单加Skip既不能接续后pair，也不能保证
-未选根不预热128层成功缓存。不能用raw56预选分支、无条件读取后再丢结果、改129链标准、
-重复构图/编译/求值或另建通用分支框架绕过。桥梁实际设计和不变量验证须另有界落实。
+后继完整尾部/Host消费T165/T166/T161/T162和正式参考，先实测真实混合pair公开成功/拒绝，再
+固定比较对象；本请求不授予完整产品或晶体能力。保最终56与raw不同、前pairflight/reload/
+DPS先于后pairfinal、全部三尾read先于容量规则、q/user128隔离、同态解释及一次发布。
+原64位、完整来源/null/顺序、原断言、128/129及兼容/注册/战斗/T201–T205/T110门控保持。
 
-必要验证包括：先pair的flight/reload拒绝阻止后pair final；未选尾部的unit/fault/unsupported
-不阻止下一pair；选择分支时后1795单位先于容量规则；选择/跳过均保持128层缓存及失败回滚；
-值/解释同路径、同根同槽和一次发布；旧Scope0/1/2及所有原断言保持。公开混合pair样本先
-独立实测来源控制，不以本地不变量或来源库存冒充冻结读取trace。
-
-当前第二生产支线的前置是稳定T158已读结果/共享接点；reload完整接线另缺条件根桥梁。
-这是实际接口依赖，不是等待主控审查或所有上游全套结束。生产模块、独立参考和验收按
-WORKFLOW并行，未接受候选只推进一层；所有64位、完整字段/null/来源/顺序及产品门控保持。
+T166仅新ReloadPreconditions目录、独立测试及本卡spec/requests。公开样本先实际准入并核原
+冻结Analyze/Compile，原拒绝保留，不改冻结期望或逼原拒绝样本成功；局部断言不冒充完整Host。
+定向dev后早提交，主控稳定组合完整build/dotnet/handoff接受。额外共享接点给T900有界请求。
