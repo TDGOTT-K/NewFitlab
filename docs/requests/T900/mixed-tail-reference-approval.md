@@ -16,5 +16,7 @@ tests/NEngine.Integration.Tests/NativeFitting/MixedTailReference/Approved/.bundl
 六例为四完整80字段成功/六Compile投影和两精确四字段拒绝；最终56的选/跳及来源链保持。
 
 round1保留且撤回发布，独立approval须绑定该SHA/目标；消费者不在捕获输入。
+完整dotnet来源显式绑定获批MixedTailReference/Approved/.bundle资产，包含ignored新增成员；
+原Reload入口、所有已有输入/排除/900秒预算及断言不变，不用历史捕获替代当前消费者验证。
 参考资格及边界仍以mixed-weapon-tail-reference为准，晶体/特殊family、DPS溢出、三尾单位
 及129实际trace由生产独立断言；库存不能替代执行证据，原门控保持。

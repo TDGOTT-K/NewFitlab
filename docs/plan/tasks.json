@@ -2812,7 +2812,8 @@
       {"path": "oracle/patched/src/", "exclude_dirs": ["bin", "obj"]},
       {"path": "oracle/patched/bin/", "exclude_dirs": []},
       {"path": "docs/requests/T159/approved-history/", "exclude_dirs": []},
-      {"path": "tests/NEngine.Integration.Tests/NativeFitting/ReloadReference/Approved/.bundle/", "exclude_dirs": []}
+      {"path": "tests/NEngine.Integration.Tests/NativeFitting/ReloadReference/Approved/.bundle/", "exclude_dirs": []},
+      {"path": "tests/NEngine.Integration.Tests/NativeFitting/MixedTailReference/Approved/.bundle/", "exclude_dirs": []}
     ],
     "command": ["pwsh", "-NoProfile", "-File", "ne.ps1", "test", "-Results", "{out}"],
     "timeout_seconds": 900,
