@@ -60,6 +60,10 @@ def main():
     inbox = subs.add_parser("inbox")
     inbox.add_argument("--after", type=int, default=0)
     inbox.add_argument("--limit", type=int, default=50)
+    batch = subs.add_parser("accept-batch", help="Atomically accept a reviewed stable dependent combination")
+    batch.add_argument("--owner", required=True)
+    batch.add_argument("--reason", required=True)
+    batch.add_argument("--member", action="append", required=True, help="TASK=exact-integrated-commit")
     checkpoint = subs.add_parser("coordinator-save")
     checkpoint.add_argument("--owner", required=True)
     checkpoint.add_argument("--cursor", type=int, required=True)
@@ -128,6 +132,14 @@ def main():
             if any(not any(e["current"] and e["suite"] == s for e in evidence) for s in task["suites"]):
                 raise ValueError("required evidence is missing, failed, or stale")
             result = board.accept(task, args.owner, selected, args.integrated_head)
+        elif command == "accept-batch":
+            from workboard.batch_acceptance import accept_batch
+            pairs = [value.split("=", 1) for value in args.member]
+            if any(len(pair) != 2 or not all(pair) for pair in pairs):
+                raise ValueError("batch member must be TASK=integrated-commit")
+            if len({pair[0] for pair in pairs}) != len(pairs):
+                raise ValueError("duplicate final batch member")
+            result = accept_batch(board, plan, tasks, dict(pairs), args.owner, args.reason)
         elif command == "recover":
             result = board.recover(args.task, args.owner, args.reason)
         elif command == "message":

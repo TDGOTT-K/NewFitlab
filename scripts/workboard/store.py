@@ -261,9 +261,13 @@ class Board:
             git(self.root, "diff", "--quiet", "HEAD")
             mapping = verify_integration(self.root, task, details, integrated_head)
             details["integration"] = mapping
-            self.db.execute("UPDATE claims SET details=? WHERE task=?", (json.dumps(details), task["id"]))
-            stamp = self.input_stamp(task)
-            self.db.execute("INSERT OR REPLACE INTO acceptances VALUES (?,?,?,?,?,?)",
-                            (task["id"], reviewer, git(self.root, "rev-parse", "HEAD"), json.dumps(stamp),
-                             json.dumps(evidence), time.time()))
-            self.db.execute("UPDATE claims SET state='accepted' WHERE task=?", (task["id"],))
+            self.record_acceptance(task, reviewer, evidence, details)
+
+    def record_acceptance(self, task, reviewer, evidence, details):
+        """Store a validated final decision inside the caller's acceptance transaction."""
+        self.db.execute("UPDATE claims SET details=? WHERE task=?", (json.dumps(details), task["id"]))
+        stamp = self.input_stamp(task)
+        self.db.execute("INSERT OR REPLACE INTO acceptances VALUES (?,?,?,?,?,?)",
+                        (task["id"], reviewer, git(self.root, "rev-parse", "HEAD"), json.dumps(stamp),
+                         json.dumps(evidence), time.time()))
+        self.db.execute("UPDATE claims SET state='accepted' WHERE task=?", (task["id"],))

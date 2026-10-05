@@ -35,6 +35,10 @@ dev-build/dev-test由Python产生独立argv，避免PowerShell拆分-m:1等参�
 不无限攒包等所有支线结束，也不因某卡早返回就阻断其他施工。工具变更加tooling，
 纯治理文档仅handoff。完整数值/来源/逐位/零跳过要求保持，失败先定位再有因复验。
 
+后继合法扩展共享文件使逐卡pin校验互相等待时，可用accept-batch在一个最终事务中共同闭合
+已评审、精确集成的稳定组合。原pin/单卡/candidate门控不变；完整当前证据与逐项变更归属
+规则见combined-final-acceptance，不先释放中间接受状态，不把组合审计记录变成开发许可。
+
 verify自动排队：build/dotnet/tooling占共同Git目录重槽，handoff/oracle走轻通道；
 同树互斥，跨树轻检查可并行。等待和执行时间分开；这是资源互斥，不是FIFO或产品许可。
 Windows进程原子绑定Job，整树结束才释放；超时/取消整树清理，原失败保留。

@@ -2775,7 +2775,6 @@
       "tests/NEngine.Integration.Tests/Host/Static/Ordinary/FinalWeapons/",
       "tests/NEngine.Integration.Tests/Host/Static/Ordinary/Numeric/NumericHostReferenceTests.cs",
       "tests/NEngine.Integration.Tests/Host/Static/Ordinary/Groups/GroupHostAssertions.cs",
-      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/FinalWeapons/FinalWeaponGroupAssertions.cs",
       "tests/NEngine.Integration.Tests/Host/Static/Ordinary/Groups/GroupHostReferenceTests.cs",
       "tests/NEngine.Integration.Tests/Host/Static/Ordinary/Groups/GroupHostBindingTests.cs",
       "tests/NEngine.Integration.Tests/Host/Static/Ordinary/Groups/GroupHostFailureTests.cs",
@@ -3001,6 +3000,280 @@
       "docs/specs/native-ordinary-weapon-tail-host.md"
     ],
     "read_budget_bytes": 280000,
+    "session_timeout_seconds": 18000,
+    "suites": [
+      "build",
+      "dotnet",
+      "handoff"
+    ],
+    "machine_read": [
+      "tests/fixtures/eve-static-data/"
+    ]
+  }
+  ,
+  {
+    "id": "T170",
+    "work_kind": "implementation",
+    "title": "普通数值与初始解释的完整只读输出",
+    "kind": "execution",
+    "depends": [
+      "T118",
+      "T121",
+      "T146",
+      "T153",
+      "T151",
+      "T156",
+      "T132",
+      "T133",
+      "T150",
+      "T167",
+      "T161",
+      "T162",
+      "T166",
+      "T165",
+      "T136",
+      "T131",
+      "T113",
+      "T114",
+      "T141",
+      "T168",
+      "T155",
+      "T147"
+    ],
+    "consumes": {
+      "T118": {
+        "paths": [
+          "src/NEngine.Host/Static/Output/EveNativeStaticOutput.cs",
+          "docs/specs/native-static-output.md"
+        ],
+        "allow_candidate": false
+      },
+      "T121": {
+        "paths": [
+          "src/NEngine.Host/Static/Explanation/Output/EveNativeStaticExplanationOutput.cs",
+          "docs/specs/native-explanation-output.md"
+        ],
+        "allow_candidate": false
+      },
+      "T146": {
+        "paths": [
+          "src/NEngine.Host/Static/EveNativeStaticService.cs",
+          "src/NEngine.Host/Static/Explanation/EveNativeStaticExplanation.cs"
+        ],
+        "allow_candidate": false
+      },
+      "T153": {
+        "paths": [
+          "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectApplication.cs",
+          "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectModels.cs",
+          "docs/specs/native-ordinary-effect-application.md"
+        ],
+        "allow_candidate": false
+      },
+      "T151": {
+        "paths": [
+          "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinarySkillDiagnostics.cs"
+        ],
+        "allow_candidate": false
+      },
+      "T156": {
+        "paths": [
+          "src/NEngine.Admission/NativeFitting/ChargeValidation/EveOrdinaryChargeResult.cs",
+          "src/NEngine.Admission/NativeFitting/ChargeValidation/EveOrdinaryChargeValidation.cs",
+          "docs/specs/native-ordinary-charge-validation.md"
+        ],
+        "allow_candidate": false
+      },
+      "T132": {
+        "paths": [
+          "src/NEngine.Admission/NativeFitting/Effects/StateValidation/"
+        ],
+        "allow_candidate": false
+      },
+      "T133": {
+        "paths": [
+          "src/NEngine.Admission/NativeFitting/Effects/InstallationValidation/"
+        ],
+        "allow_candidate": false
+      },
+      "T150": {
+        "paths": [
+          "src/NEngine.Admission/NativeFitting/HullValidation/"
+        ],
+        "allow_candidate": false
+      },
+      "T167": {
+        "paths": [
+          "src/NEngine.Admission/NativeFitting/Qualification/EveOrdinaryQualificationPlan.cs",
+          "src/NEngine.Admission/NativeFitting/Qualification/EveOrdinaryQualificationModels.cs",
+          "src/NEngine.Admission/NativeFitting/Qualification/EveOrdinaryQualification.cs",
+          "src/NEngine.Admission/NativeFitting/Qualification/EveOrdinaryQualification.Flights.cs",
+          "src/NEngine.Admission/NativeFitting/Qualification/Weapons/EveOrdinaryWeaponQualificationPlan.cs",
+          "src/NEngine.Admission/NativeFitting/Qualification/Weapons/EveOrdinaryWeaponModels.cs",
+          "src/NEngine.Admission/NativeFitting/Qualification/Weapons/Tails/",
+          "docs/specs/native-ordinary-weapon-tail-qualification.md"
+        ],
+        "allow_candidate": false
+      },
+      "T161": {
+        "paths": [
+          "src/NEngine.Admission/NativeFitting/Qualification/EveOrdinaryQualification.Weapons.cs",
+          "src/NEngine.Admission/NativeFitting/Qualification/Weapons/EveOrdinaryWeaponPairReader.cs",
+          "src/NEngine.Admission/NativeFitting/Qualification/Weapons/Flight/",
+          "docs/specs/native-ordinary-weapon-flight-qualification.md"
+        ],
+        "allow_candidate": false
+      },
+      "T162": {
+        "paths": [
+          "src/NEngine.Admission/NativeFitting/Qualification/Weapons/Reload/",
+          "docs/specs/native-ordinary-weapon-reload-projection.md"
+        ],
+        "allow_candidate": false
+      },
+      "T166": {
+        "paths": [
+          "src/NEngine.Admission/NativeFitting/Qualification/Weapons/ReloadPreconditions/",
+          "docs/specs/native-ordinary-reload-preconditions.md"
+        ],
+        "allow_candidate": false
+      },
+      "T165": {
+        "paths": [
+          "src/NEngine.Admission/NativeFitting/Graph/Conditional/",
+          "src/NEngine.Admission/NativeFitting/Graph/Qualification/EveNativeQualificationRootPlan.cs",
+          "src/NEngine.Admission/NativeFitting/Graph/Qualification/EveNativeQualificationSession.cs",
+          "src/NEngine.Admission/NativeFitting/Graph/Qualification/EveNativeQuery.Qualification.cs",
+          "src/NEngine.Admission/NativeFitting/Graph/EveNativeQuery.cs",
+          "src/NEngine.Admission/NativeFitting/Graph/Explanation/EveNativeQuery.Explain.cs",
+          "docs/specs/native-conditional-root-consumption.md"
+        ],
+        "allow_candidate": false
+      },
+      "T136": {
+        "paths": [
+          "src/NEngine.Admission/NativeFitting/Graph/EveNativeGraphAdmission.cs",
+          "src/NEngine.Admission/NativeFitting/Graph/EveNativeGraphModels.cs",
+        "src/NEngine.Admission/NativeFitting/Graph/Explanation/EveNativeQueryExplanation.cs",
+          "docs/specs/native-qualified-root-consumption.md"
+        ],
+        "allow_candidate": false
+      },
+      "T131": {
+        "paths": [
+          "src/NEngine.Admission/NativeFitting/Effects/Declarative/EveDeclarativeEffectModels.cs"
+        ],
+        "allow_candidate": false
+      },
+      "T113": {
+        "paths": [
+          "src/NEngine.Admission/EveStaticData/",
+          "tests/NEngine.Integration.Tests/EveStaticData/StaticDataFixture.cs",
+          "tests/fixtures/eve-static-data/"
+        ],
+        "allow_candidate": false
+      },
+      "T114": {
+        "paths": [
+          "src/NEngine.Admission/NativeFitting/Input/",
+          "src/NEngine.Admission/NativeFitting/Instances/",
+          "tests/NEngine.Integration.Tests/NativeFitting/Input/InstanceFixture.cs"
+        ],
+        "allow_candidate": false
+      },
+      "T141": {
+        "paths": [
+          "src/NEngine.Admission/NativeFitting/Qualification/Groups/",
+          "docs/specs/native-ordinary-group-qualification.md"
+        ],
+        "allow_candidate": false
+      },
+      "T168": {
+        "paths": [
+          "tests/NEngine.Integration.Tests/NativeFitting/MixedTailReference/Capture/",
+          "tests/NEngine.Integration.Tests/NativeFitting/MixedTailReference/Consumer/",
+          "tests/NEngine.Integration.Tests/NativeFitting/MixedTailReference/Approved/.bundle/",
+          "docs/specs/native-mixed-weapon-tail-reference.md"
+        ],
+        "allow_candidate": false
+      },
+      "T155": {
+        "paths": [
+          "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/WeaponCases.cs"
+        ],
+        "allow_candidate": false
+      },
+      "T147": {
+        "paths": [
+          "tests/NEngine.Integration.Tests/NativeFitting/HullReference/HullJson.cs"
+        ],
+        "allow_candidate": false
+      }
+    },
+    "card": "docs/tasks/T170.md",
+    "read": [
+      "AGENTS.md",
+      "LEDGER.json",
+      "docs/WORKFLOW.md",
+      "docs/ACCEPTANCE.md",
+      "docs/plan/next-wave.md",
+      "docs/requests/T900/ordinary-static-output-contract.md",
+      "docs/specs/native-static-output.md",
+      "docs/specs/native-explanation-output.md",
+      "docs/specs/native-ordinary-weapon-tail-qualification.md",
+      "docs/specs/native-conditional-root-consumption.md",
+      "docs/specs/native-ordinary-static-service.md",
+      "docs/specs/native-ordinary-effect-application.md",
+      "src/NEngine.Host/Static/EveNativeStaticService.cs",
+      "src/NEngine.Host/Static/Explanation/EveNativeStaticExplanation.cs",
+      "src/NEngine.Host/Static/Output/EveNativeStaticOutput.cs",
+      "src/NEngine.Host/Static/Explanation/Output/EveNativeStaticExplanationOutput.cs",
+      "src/NEngine.Admission/EveStaticData/EveStaticDataModels.cs",
+      "src/NEngine.Admission/NativeFitting/Instances/EveFitInstancePlan.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectModels.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinarySkillDiagnostics.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/StateValidation/EveOrdinaryStateValidation.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/InstallationValidation/EveOrdinaryInstallationValidation.cs",
+      "src/NEngine.Admission/NativeFitting/HullValidation/EveOrdinaryHullResult.cs",
+      "src/NEngine.Admission/NativeFitting/ChargeValidation/EveOrdinaryChargeResult.cs",
+      "src/NEngine.Admission/NativeFitting/Qualification/EveOrdinaryQualificationPlan.cs",
+      "src/NEngine.Admission/NativeFitting/Qualification/EveOrdinaryQualificationModels.cs",
+      "src/NEngine.Admission/NativeFitting/Qualification/Weapons/EveOrdinaryWeaponModels.cs",
+      "src/NEngine.Admission/NativeFitting/Qualification/Weapons/EveOrdinaryWeaponQualificationPlan.cs",
+      "src/NEngine.Admission/NativeFitting/Qualification/Weapons/Flight/EveOrdinaryMissileFlightModels.cs",
+      "src/NEngine.Admission/NativeFitting/Qualification/Weapons/Flight/EveOrdinaryMissileFlightQualificationPlan.cs",
+      "src/NEngine.Admission/NativeFitting/Qualification/Weapons/Reload/EveOrdinaryWeaponReloadModels.cs",
+      "src/NEngine.Admission/NativeFitting/Qualification/Weapons/ReloadPreconditions/EveOrdinaryWeaponReloadPreconditions.cs",
+      "src/NEngine.Admission/NativeFitting/Qualification/Weapons/Tails/EveOrdinaryWeaponTailModels.cs",
+      "src/NEngine.Admission/NativeFitting/Qualification/Weapons/Tails/EveOrdinaryWeaponTailQualificationPlan.cs",
+      "src/NEngine.Admission/NativeFitting/Qualification/Groups/EveOrdinaryGroupQualificationPlan.cs",
+      "src/NEngine.Admission/NativeFitting/Graph/Qualification/EveNativeQualificationRootPlan.cs",
+      "src/NEngine.Admission/NativeFitting/Graph/Qualification/EveNativeQualificationSession.cs",
+      "src/NEngine.Admission/NativeFitting/Graph/Conditional/EveNativeReloadRootSpan.cs",
+      "src/NEngine.Admission/NativeFitting/Graph/EveNativeGraphModels.cs",
+      "src/NEngine.Admission/NativeFitting/Graph/Explanation/EveNativeQueryExplanation.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/Declarative/EveDeclarativeEffectModels.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/MixedTailReference/Capture/MixedTailCases.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/MixedTailReference/Consumer/MixedTailBundle.cs",
+      "tests/NEngine.Integration.Tests/Host/Static/Explanation/Output/ExplanationOutputAssertions.cs",
+      "tests/NEngine.Integration.Tests/Host/Static/Output/OutputAssertions.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/WeaponCases.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/HullReference/HullJson.cs"
+    ],
+    "write": [
+      "src/NEngine.Host/Static/Output/EveNativeStaticOutput.cs",
+      "src/NEngine.Host/Static/Explanation/Output/EveNativeStaticExplanationOutput.cs",
+      "src/NEngine.Host/Static/Ordinary/Output/",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/Output/",
+      "docs/specs/native-ordinary-static-output.md",
+      "docs/requests/T170/"
+    ],
+    "outputs": [
+      "src/NEngine.Host/Static/Ordinary/Output/EveOrdinaryStaticOutput.cs",
+      "src/NEngine.Host/Static/Ordinary/Output/EveOrdinaryStaticExplanationOutput.cs",
+      "docs/specs/native-ordinary-static-output.md"
+    ],
+    "read_budget_bytes": 300000,
     "session_timeout_seconds": 18000,
     "suites": [
       "build",
