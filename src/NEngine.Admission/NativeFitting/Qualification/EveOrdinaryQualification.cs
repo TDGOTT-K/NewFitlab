@@ -119,6 +119,8 @@ public static partial class EveOrdinaryQualification
                     Array.AsReadOnly(dependencies)), null, row.Sources));
         }
         resources.AddRange(hardpointResources);
+        if (plan.TailPlan is not null)
+            return EveOrdinaryWeaponTailConsumption.Consume(plan, session, diagnostics, warnings, resources);
         if (plan.FlightPlan is not null)
             return ConsumeWeaponFlights(plan, session, diagnostics, warnings, resources);
         if (plan.WeaponPlan is not null)

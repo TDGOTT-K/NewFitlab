@@ -2,7 +2,7 @@ using NEngine.Kernel.Attributes;
 
 namespace NEngine.Admission.NativeFitting;
 
-public enum EveOrdinaryWeaponOperation { None, FiniteMultiply, OrderedSumFinite }
+public enum EveOrdinaryWeaponOperation { None, FiniteMultiply, OrderedSumFinite, FiniteDivide }
 
 public sealed class EveOrdinaryWeaponFailureContext
 {

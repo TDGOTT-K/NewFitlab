@@ -26,7 +26,7 @@ public static partial class EveOrdinaryQualification
         return new(plan, failure, diagnostics, warnings, resources, session.Reads, weapons, flights);
     }
 
-    private static EveOrdinaryQualificationFailure? ConsumeFlight(EveOrdinaryMissileFlightPairPlan plan,
+    internal static EveOrdinaryQualificationFailure? ConsumeFlight(EveOrdinaryMissileFlightPairPlan plan,
         EveOrdinaryCompletedWeaponCheck final, EveNativeQualificationSession session,
         out EveOrdinaryCompletedMissileFlight? completed)
     {
