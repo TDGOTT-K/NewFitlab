@@ -85,7 +85,7 @@
     "conditional_root_backend": "T163/T164底层与T165同session条件桥梁已接受，T169已沿同session接默认Host并正式接受；独立q/user游标、单deferred state、PlanOrdinal与实际ReadIndex及完整来源保持。稳定组合2918/2918（三TRX10/2727/181）、零警告构建与317工具通过，current由board核对；不将底层或局部样本称为完整产品",
     "ordinary_reload_preconditions": "T166原六产物已亲审、精确集成并正式接受；原PairPlan的group与显式38/161冷静态前提不读取最终56，不做全配装拒绝。原pin与失败保持，后继共享文件演进经combined-final-acceptance一次性闭合，未形成长期pin豁免",
     "ordinary_weapon_complete_tail": "T167原18件已亲审、独立Sol核、精确集成并正式接受；Scope4沿同图/session逐pair final→flight→条件56/原reload→最后DPS，跳根零attempt、即时unit、原算术/首错/partial与来源保持。T169已接默认Host并正式接受，2918组合通过；原Scope0至3保持",
-    "ordinary_complete_host_output": "T169默认完整Scope4与T170完整普通计算/解释输出已逐包亲审、精确集成并正式接受；原显式v1/构造、全部阶段对象/来源/null/64位与实际读/选跳保持。202定向及2918完整（三TRX10/2727/181）、零警告build通过；证据build-1fb168144c26、dotnet-c45cbc2e20ff，current由board核。旧完整失败/interleave最窄修复及1240误判撤回保持；Files/CLI由T171施工，不称完整资格或产品",
+    "ordinary_complete_host_output": "T169/T170默认Scope4和完整普通JSON、T171五路径只读Files/真实CLI、T172同session空无人机三资源Scope5均亲审精确集成并正式接受。当前3071/3071（三TRX10/2880/181）、零警告build及334工具通过；证据build-c43196dce58d、dotnet-27a2671c7946，current由board核。默认仍Scope4，T173正基于固定候选接默认Scope5；全部旧失败/捕获/来源/64位保持，不称完整资格或产品",
     "ordinary_mixed_tail_reference": "T168完整f66b3e8d已独立亲审、按board1223批准机械发布并正式接受；3677原产物、816输入/3648发布成员、四成功/两拒绝、80字段/全部来源/原64位与历史运行身份保持。原17消费者真实断言通过；不重捕获、不将参考当完整普通Host验收",
     "ordinary_missile_flight_reference": "T159原37产物已精确集成并正式接受；完整round3双入口/来源/default552/37最终绑定、六冻结原字节及历史PE/PDB/源身份保持。当前组合2377/2377、零警告构建与handoff通过，current由board核对。原三轮捕获/失败/身份缺口、历史runtime和原消费者源码副本保留，见ordinary-missile-flight-freeze；不重捕获或追认round1。只参考，flight生产及reload/DPS未验收",
     "ordinary_skill_host_reference": "T149十完整技能组合参考已接受，由T151原应用消费；完整字段/null/64位/来源及原序保持。不授予完整adapter、全局首故障、五Pending或产品门控；当前证据以board为准",
@@ -123,7 +123,7 @@
     "native_frozen_reference": "T127公开Analyze/Compile/ExportGraph参考，12合法成功及2真实gyro1状态拒绝，完整1126来源定义与Compact178/179分开核查；严格比较器由T131新增逐字段公式核查，保原反例/全部图根；当前主线验收覆盖原参考与自动构图，不能从局部能力推断完整安装/资源/弹药资格",
     "native_imperative_missile_edges": "T131四技能660/661/662/668原序直接owner-required-skill边，292消费最终图值不重复等级缩放；角色212后置正值公式保原charge字段、101触发来源和可信双763阶段，完整Caracal七图/全部根及改变292控制逐位。24文件已审并精确集成，当前主线1296/1296与三套通过且已accept；其他adapter及完整产品未验收",
     "ordinary_installation_reference": "公开冻结参考已实测在线/离线同槽冲突、slot31、纯CPU及PG超限；两真实rig31680/34268合法、离线与尺寸错误可达，资源原位及全部诊断留evidence/ordinary-qualification-preflight和rig-qualification-preflight。只证明参考通路，未实现新安装/容量资格",
-    "ordinary_static_workflow": "T129普通输入一次准入/应用/CompileExpanded、同对象求值与直接解释已接受；可信来源与原序诊断保持。T169已接默认完整Scope4，T170已发布完整普通JSON并正式接受；Files/CLI由T171施工，完整资格与产品尚未验收。旧反射签名失败/精确重载修复及原身份保持，不追认失败",
+    "ordinary_static_workflow": "普通输入一次准入/应用/CompileExpanded、同对象求值及直接解释沿T129/T169保持；T170完整JSON和T171Files/CLI已接受，T172Scope5三资源待T173默认接线。原来源/顺序/旧失败不追认，完整资格/产品尚未验收",
     "ordinary_installation_markers": "T133四槽marker、占位/离线rig原序诊断、typed数据缺失、全部合法描述/原对象/只读集合已接受，由T135接Host。有限槽容量/rigSize由T138/T140消费，完整安装仍未验收，五Pending保持",
     "segmented_root_compiler": "T134八文件已亲读、精确集成并主线accept，1380/1380零失败跳过与三套通过；原launch18字段、真实exit、worker1347/1347、T124真实1081seal全部hash/bytes及数字前时间已核。一次全图验证/两独立RootClosure/一次Build，资格槽与用户根分离，空资格原行为/129链/回滚/重叠/故障/Replay已验；消费者由T136接入，完整资格/惰性语义未验收",
     "ordinary_installation_binding": "T135十一文件已亲读、原18launch身份/真实exit0/主线当前精确授权scope及worker current三套1372/1372/1081seal独立核实，已精确集成且当前主线1400/1400零失败跳过；正式接受以board为准。CompileWithInstallation一次状态/安装检查，保原完整诊断/Slots，状态首拒绝优先、失败无Plan/图/求值；原Compile与4/5/6真实构造保持。原74/76失败留存，精确不同slot合成输入修后76/76；完整数值安装/资源仍未验收",
@@ -177,8 +177,8 @@
       "用户已恢复持续主控；实际游标、进程、消息、候选与current证据从board核，不改旧request或重派历史卡",
       "T150至T170已逐包亲审、精确集成并正式接受，原树/失败/捕获身份保留；2918实际Passed（三TRX10/2727/181）、零警告构建与317工具通过，current以board为准",
       "T169默认Host完整尾部与T170完整普通只读输出当前202定向及2918完整通过；原candidate/旧交错控制完整失败/最窄session修复和全部实质断言保持",
-      "T171原生Sol/high在独立树接普通Files/CLI，五路径只读/queries-only/原错误和完整字节保持；T172按真实54范围pin同session补空无人机三资源Scope5，两者分域施工，正式接受后另卡接默认Host",
-      "空drones三资源后缀先实测参考与首错再定生产接点；不改变当前Scope4/Host固定合同，不增加无生产接线的包装任务",
+      "T171Files/CLI和T172Scope5后缀已亲审精确集成正式接受；T173固定一层产物接共同Prepare/默认Host/JSON/Files/CLI，原12方法最窄迁移与全部原断言保持",
+      "后继458/Bay边界已真实先验并独核；正式参考仍缺第三方/独立编译封存闭包，由主控有界补足，不追认prior，不造只有裸规则的包装卡",
       "原树/失败/冻结资产与T126候选保持；执行者和独立审查只用gpt-6.1-sol，launch自动预检，每树独立缓存/原锁/audit，probe自主有界、完整verify排队；产品门控保持"
     ],
     "product_gates": "T201-T205/T110及正式注册不变；完整安装/资源/弹药兼容、技能adapter、跨平台/性能仍未验收"

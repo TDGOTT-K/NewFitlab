@@ -3288,6 +3288,7 @@
   },
   {
     "id": "T171",
+    "lifecycle": "historical",
     "work_kind": "implementation",
     "title": "普通配装只读文件与真实CLI出口",
     "kind": "execution",
@@ -3555,6 +3556,7 @@
   },
   {
     "id": "T172",
+    "lifecycle": "historical",
     "work_kind": "implementation",
     "title": "同session普通空无人机三资源资格后缀",
     "kind": "execution",
