@@ -28,6 +28,27 @@ round1的Capture/Probe DLL/PDB被覆盖，历史缺口保留，不能追认；�
 必须保留实际捕获来源、锁/SDK/raw与loaded Core、PE/PDB关联及原字节身份核查。
 具体消费者断言接法另作有界决定，不迁移新reference工具、不重捕获、不改原identity/观测。
 
+## 消费者历史身份断言
+
+主控已亲读原Identity/ReferenceTests/Pdb及独立Sol方案，批准替换ReferenceTests中单个身份Fact，
+新增同目录MissileFlightHistoricalIdentity.cs和MissileFlightHistoricalPdb.cs；完整五观测比较与
+原反例保持。原Capture/Cases/Sources/Identity/Pdb、Program/项目/锁不改，不删除历史身份字段。
+原runtime八份、manifest及receipt机械保存到docs/requests/T159/approved-history/，
+两份原ReferenceTests/ControlTests先按identity核SHA，再存source-bytes/*.cs.bin；拒绝覆盖，
+原ignored副本保持。可补该目录.gitattributes保原字节及reproduction说明，不建公共来源框架。
+
+固定manifest原SHA为e05abf1ed47829bb231240b30fc9671a89a3ef2834eb4144b14dcfd638bccd40，
+receipt原SHA为35e94cbbe70f97dfd8a2975734311946d360d781a916ac31de9aee27ee40cd26。
+新Fact核固定identity原长度/SHA、receipt完整Identity及五Cases，八runtime精确集合/长度/SHA
+及manifest旧运行路径与receipt逐角色绑定；打开固定副本，不追随旧绝对路径。
+四PE CodeView GUID/stamp/age与PortablePDB ID关联，Capture17及Probe1真实文档SHA256
+checksum与原identity/NewSources/AuxiliarySources逐路径交叉绑定；两原消费者源码按保存字节核。
+当前真实捕获源、10稳定辅助、两锁/SDK/global.json、raw及实际加载Core/PDB、七冻结源码、
+原31数据/输入与CheckOriginals仍严格核原身份。当前消费者/helper不列入旧捕获依赖；
+不要求当前重编integration/Probe DLL或旧Probe bin存在，不用覆盖Read字段的办法绕过。
+新增有限反例验证历史DLL/PDB错配、文档checksum错配和捕获源错配实际失败；不改获批文件。
+历史Runtime/Architecture事实保持，不改写成当前进程自报值。
+
 定向dev检查后早提交稳定候选，最终build/dotnet/handoff由主控组合验收。
 本决定不等于提交、集成或accept，不授予flight生产、reload/DPS、晶体/特殊family、
 战斗/注册或完整产品资格；全部64位、字段集合/null、来源/顺序及真实断言保持。
