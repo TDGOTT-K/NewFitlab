@@ -15,6 +15,7 @@ from .environment import stored_environment
 from .processes import execute
 from .resources import ValidationSlot
 from .executables import suite_environment
+from .source_snapshot import SourceReads
 
 
 def file_hash(path):
@@ -122,25 +123,20 @@ def catalog(root, suites, *, discovery=None, result_ids=None):
     discovery.check_root(root)
     results = []
     sources = {}
-    source_digests = {}
-
-    def source_digest(path):
-        # One catalog source snapshot only; artifact hashes and subsequent calls stay fresh.
-        if path not in source_digests:
-            source_digests[path] = file_hash(path)
-        return source_digests[path]
-
-    for path in sorted((Path(root) / "evidence").glob("*/result.json")):
-        if result_ids is not None and path.parent.name not in result_ids:
-            continue
-        result = read_json(path)
-        spec = suites.get(result["suite"])
-        source = None
-        if spec:
-            key = (tuple(spec["inputs"]), json.dumps(spec.get("asset_inputs", []), sort_keys=True))
-            if key not in sources:
-                sources[key] = fingerprint(root, spec["inputs"], spec.get("asset_inputs", ()),
-                                           discovery=discovery, file_digest=source_digest)
-            source = sources[key]
-        results.append(_inspect(root, result, spec, source))
+    paths = [path for path in sorted((Path(root) / "evidence").glob("*/result.json"))
+             if result_ids is None or path.parent.name in result_ids]
+    plan_path = Path(root) / "docs/plan/tasks.json"
+    with SourceReads([plan_path, *paths], repeat_json_paths=[plan_path]) as source_snapshot:
+        for path in paths:
+            result = source_snapshot.read_json(path)
+            spec = suites.get(result["suite"])
+            source = None
+            if spec:
+                key = (tuple(spec["inputs"]), json.dumps(spec.get("asset_inputs", []), sort_keys=True))
+                if key not in sources:
+                    sources[key] = fingerprint(root, spec["inputs"], spec.get("asset_inputs", ()),
+                                               discovery=discovery, source_snapshot=source_snapshot)
+                source = sources[key]
+            # Each receipt still checks every artifact with its own fresh read, even when stale.
+            results.append(_inspect(root, result, spec, source))
     return results

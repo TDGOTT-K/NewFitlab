@@ -207,7 +207,9 @@ def _asset_files(root, declarations):
     return names
 
 
-def fingerprint(root, scopes, asset_inputs=(), *, discovery=None, file_digest=None):
+def fingerprint(root, scopes, asset_inputs=(), *, discovery=None, file_digest=None, source_snapshot=None):
+    if source_snapshot is not None and file_digest is not None:
+        raise ValueError("source snapshot and independent digest callback are exclusive")
     root = Path(root)
     result = {}
     candidates = set(files(root) if discovery is None else discovery.names(root))
@@ -225,22 +227,31 @@ def fingerprint(root, scopes, asset_inputs=(), *, discovery=None, file_digest=No
     # Saved machine declarations bind ignored fixtures without admitting ordinary build outputs.
     plan_path = root / "docs/plan/tasks.json"
     if plan_path.is_file():
-        for task in read_json(plan_path).get("tasks", []):
+        plan = read_json(plan_path) if source_snapshot is None else source_snapshot.read_json(plan_path)
+        for task in plan.get("tasks", []):
             for name in machine_files(root, task, required=False, discovery=discovery):
                 if any(contains(scope, name) for scope in scopes):
                     candidates.add(name)
-    for name in sorted(candidates):
-        if name not in assets and not any(contains(scope, name) for scope in scopes):
-            continue
+    selected = [name for name in sorted(candidates)
+                if name in assets or any(contains(scope, name) for scope in scopes)]
+    existing = []
+    for name in selected:
         path = root / name
         # A missing tracked file is part of the identity, not silently omitted.
         if path.is_file():
-            result[name] = (hashlib.sha256(path.read_bytes()).hexdigest() if file_digest is None
-                            else file_digest(path))
+            if source_snapshot is None:
+                result[name] = (hashlib.sha256(path.read_bytes()).hexdigest() if file_digest is None
+                                else file_digest(path))
+            else:
+                existing.append((name, path))
         else:
             result[name] = "DIRECTORY" if name in assets and path.is_dir() else "MISSING"
+    if source_snapshot is not None:
+        source_snapshot.hash_many(path for _, path in existing)
+    for name, path in existing:
+        result[name] = source_snapshot.digest(path)
     payload = json.dumps(result, sort_keys=True, separators=(",", ":")).encode()
-    return {"sha256": hashlib.sha256(payload).hexdigest(), "files": result}
+    return {"sha256": hashlib.sha256(payload).hexdigest(), "files": {name: result[name] for name in selected}}
 
 
 def load_plan(root, *, discovery=None):

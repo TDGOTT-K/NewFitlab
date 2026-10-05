@@ -2,7 +2,7 @@
 
 用户已明确恢复正式派工，execution_enabled=true；原树、原request、捕获和失败保留。
 持续主控goal、自动唤醒与执行者按WORKFLOW和board实际断点继续；已接受T150至T170不重派，
-当前推进T173默认Scope5与独立机库参考后继，不重做连接、不恢复T126。
+当前推进T173默认Scope5、T174独立机库参考与T175核心，不重做连接、不恢复T126。
 
 ## 产品方向
 
@@ -18,9 +18,7 @@ T201–T205/T110、战斗纵切、正式注册、大规模迁移及产品门控�
 
 ## 已有基线与证据边界
 
-T150/T151/T152、T153/T154、T155/T156/T157已由主控集成并接受，实际接受记录保留在board。
-最后产品基线31f2bb包含2358/2358数值断言（三TRX10/2205/143）、零警告构建及166项工具
-回归；这不是升级后自动current。当前工具/构建/交接证据由board核验，旧数值证据原样保留。
+T150至T172的实际接受与原验证记录保留在board、Git及evidence；current须由board核验。
 1081份原始/补丁参考未重建。historical只停止重派，不代表当前产品验证通过。
 
 | 能力 | 已有接法与当前材料 |
@@ -39,13 +37,12 @@ T126失败候选仍保留在原树，样本签名表与不成立的全图合同�
 
 ## 当前稳定产物与后继
 
-T150至T170已逐包审查、精确集成并正式接受；真实Sol/high恢复、消息/权限/提交返回已核。
+真实Sol/high恢复、消息/权限/提交返回已核；T150至T172已正式接受，完成卡不重派。
 原工作树、请求、提交、退出、捕获与失败保持；完成卡标historical，不因证据过期重派。
 T158原Scope2最终武器、T161有限Scope3 flight与T162局部reload继续保持旧行为。
 T163/T164底层、T165同session条件桥梁、T166原PairPlan静态前提及T167完整Scope4尾部均已接受。
 T166/T167按combined-final-acceptance同事务闭合，原pin/逐卡/候选门控不变。
-当前稳定组合2918/2918（三实际TRX10/2727/181）、零警告构建、317工具与交接通过；
-current由board核对，不用历史通过替代当前源码证据。
+历史稳定组合3071/3071（三实际TRX10/2880/181）；不用历史通过替代当前源码证据。
 
 Scope4沿同一图/session逐pair final→flight→静态前提→最终56→选中三读各即时unit→
 原reload→最后DPS→下一pair。不读跳过根，不以库存冒充trace，不预热128层缓存，
@@ -54,25 +51,28 @@ T168完整六例混合参考f66b3e8d已按board1223具体批准、完整机械�
 四成功/两精确拒绝、816输入/3648成员、80字段、全部来源/历史身份/原64位保持，不重捕获。
 原T157/T159/T160参考及失败身份继续保留，不强迫原版拒绝样本成功。
 
-1. T169默认数值/解释入口Scope4与T170完整普通JSON已逐包亲审、精确集成并正式接受。
-   原显式v1/Scope0至3保持，202定向及2918完整通过；原固定candidate/工作树/失败身份保持。
-   旧交错控制直接Evaluate条件图的唯一完整失败保留；按原图Begin/Consume/Complete迁移，
-   原所有Frozen/对象/顺序断言保持，相关63项及当前完整组合通过，不追认原完整失败。
+1. T169默认Scope4与T170完整普通JSON已接受，原显式v1/Scope0至3保持；固定candidate/
+   工作树/失败身份保留。旧交错控制沿原图Begin/Consume/Complete，全部实质断言保持。
 2. T171按ordinary-static-files-contract接五路径本地只读Files/CLI，严格queries-only，原错误/
    退出/完整字节与真实link保护保持。自然成功和原弹药拒绝已实际验证公开Host+T170可达，
-   消费169/170固定产物，不提前两层候选；T171现已亲审并精确集成。
+   消费169/170固定产物，T171已接受。
 3. T172最窄Scope5按ordinary-empty-drone-resource-suffix施工；T170接受已闭合共享pin。
    仅全部武器尾部后同session消费空drones三资源，不切默认Host；与T171分域并行。
-   T172现已亲审并精确集成，默认入口仍Scope4；只供固定开发产物，不称默认闭环。
+   T172已接受，main默认入口仍Scope4；Scope5等待默认闭环验收。
 4. T173沿同一共同Prepare单行接Scope5，并完成必要旧结构迁移及Host/JSON/Files/CLI真实验证。
-   171/172已正式接受；原已发布candidate及T173launch pin保持，其余38-owner闭包不变。
-   当前完整3071实际Passed（三TRX10/2880/181）；存盘失败与恢复身份见storage-recovery。
-   上游未接受时T173不能再发布给下一层或最终接受；不以候选放开产品/数值门控。
+   171/172已接受；T173固定返回待主控评审，原launch pin及38-owner闭包保持。
+   存盘失败与恢复身份见storage-recovery，不以定向候选放开产品/数值门控。
 
 T174独立两-Link Capture冻结空drones后段九例，按ordinary-empty-drone-bay-reference封完整
 编译/第三方/运行身份并经具体manifest批准；prior不追认，参考与T173并行。
 Scope6生产按ordinary-empty-drone-bay-contract沿原图/session接范围与Bay、默认Host及输出；
 共同Prepare须消费T173停止写入后的固定提交，不竞争在途文件。非空drones等门控保持。
+
+T175隔离实现Scope6 planner、同session Bay与条件JSON，消费19 accepted provider的63范围；
+与T173/T174写域不交叉，不等两者评审才能开发。因其改变T172共享pin，T175的main集成/
+候选发布须在T173正式接受后。T176消费T173固定产物、T175稳定产物与具体获批接受的T174，
+接默认共同Prepare及两模式/完整输出/Files/CLI九例；最终175+176真实生产链组合验收。
+不把裸producer称默认产品，不将兄弟任务175+173组合用来绕过173原pin。
 
 按WORKFLOW保持生产连续；固定未接受候选仅推进一层。独立模块/测试先做，共享Host
 接点统一处理；主控审查顺序不是施工依赖，真实接口缺口有界修正，不制造填槽卡。
