@@ -11,6 +11,7 @@ import probe_output_check
 import source_process
 import source_environment
 import source_probe
+import supervisor_failure_check
 
 
 HERE = Path(__file__).resolve().parent
@@ -125,6 +126,7 @@ def main():
         assert receipt["streams"]["stdout"]["sha256"] == hashlib.sha256(b"\xff").hexdigest()
         assert receipt["timed_out"] if label.endswith("timeout") else receipt["exit_code"] == 23
     checks.append("supervised original nonzero and partial timeout: exact target receipts retained then rejected")
+    checks.extend(supervisor_failure_check.check(output / "supervisor-failures", ROOT, save))
     files = ["source_probe.py", "build_identity.py", "compiler_runtime.py", "compiler_tools.py",
              "compiler_tasks.py", "source_environment.py", "source_process.py"]
     inventory = []
