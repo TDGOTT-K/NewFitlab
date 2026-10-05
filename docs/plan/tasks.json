@@ -3283,6 +3283,179 @@
     "machine_read": [
       "tests/fixtures/eve-static-data/"
     ]
+  },
+  {
+    "id": "T171",
+    "work_kind": "implementation",
+    "title": "普通配装只读文件与真实CLI出口",
+    "kind": "execution",
+    "depends": [
+      "T169",
+      "T170",
+      "T123",
+      "T119",
+      "T146",
+      "T113",
+      "T114",
+      "T168",
+      "T155",
+      "T147"
+    ],
+    "consumes": {
+      "T169": {
+        "paths": [
+          "src/NEngine.Host/Static/Ordinary/EveOrdinaryStaticService.cs",
+          "docs/specs/native-ordinary-weapon-tail-host.md"
+        ],
+        "allow_candidate": true
+      },
+      "T170": {
+        "paths": [
+          "src/NEngine.Host/Static/Ordinary/Output/",
+          "src/NEngine.Host/Static/Output/EveNativeStaticOutput.cs",
+          "src/NEngine.Host/Static/Explanation/Output/EveNativeStaticExplanationOutput.cs",
+          "docs/specs/native-ordinary-static-output.md"
+        ],
+        "allow_candidate": true
+      },
+      "T123": {
+        "paths": [
+          "src/NEngine.Host/Static/Files/EveNativeStaticFiles.cs",
+          "src/NEngine.Cli/Program.cs",
+          "src/NEngine.Cli/NativeStatic/NativeStaticCommand.cs",
+          "docs/specs/native-explanation-files.md",
+          "tests/NEngine.Integration.Tests/Host/Static/Files/Explanation/ExplanationProtocolTests.cs",
+          "tests/NEngine.Integration.Tests/Cli/Explanation/EveNativeStaticExplanationCliTests.cs"
+        ],
+        "allow_candidate": false
+      },
+      "T119": {
+        "paths": [
+          "src/NEngine.Host/Static/Files/FileInputs.cs",
+          "src/NEngine.Host/Static/Files/FileProtocol.cs",
+          "src/NEngine.Host/Static/Files/FileErrors.cs",
+          "tests/NEngine.Integration.Tests/Host/Static/Files/FileFixture.cs",
+          "tests/NEngine.Integration.Tests/Host/Static/Files/FilePathTests.cs",
+          "tests/NEngine.Integration.Tests/Host/Static/Files/FileProtocolTests.cs",
+          "tests/NEngine.Integration.Tests/Host/Static/Files/FileDataTests.cs",
+          "docs/specs/native-static-files.md",
+          "tests/NEngine.Integration.Tests/Cli/EveNativeStaticCliTests.cs"
+        ],
+        "allow_candidate": false
+      },
+      "T146": {
+        "paths": [
+          "src/NEngine.Host/Static/EveNativeStaticService.cs",
+          "src/NEngine.Host/Static/Explanation/EveNativeStaticExplanation.cs"
+        ],
+        "allow_candidate": false
+      },
+      "T113": {
+        "paths": [
+          "src/NEngine.Admission/EveStaticData/",
+          "tests/NEngine.Integration.Tests/EveStaticData/StaticDataFixture.cs",
+          "tests/fixtures/eve-static-data/"
+        ],
+        "allow_candidate": false
+      },
+      "T114": {
+        "paths": [
+          "tests/NEngine.Integration.Tests/NativeFitting/Input/InstanceFixture.cs"
+        ],
+        "allow_candidate": false
+      },
+      "T168": {
+        "paths": [
+          "tests/NEngine.Integration.Tests/NativeFitting/MixedTailReference/Capture/MixedTailCases.cs",
+          "tests/NEngine.Integration.Tests/NativeFitting/MixedTailReference/Consumer/MixedTailBundle.cs",
+          "tests/NEngine.Integration.Tests/NativeFitting/MixedTailReference/Approved/.bundle/",
+          "docs/specs/native-mixed-weapon-tail-reference.md"
+        ],
+        "allow_candidate": false
+      },
+      "T155": {
+        "paths": [
+          "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/WeaponCases.cs",
+          "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/WeaponFixture.cs",
+          "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/WeaponSourceAssertions.cs"
+        ],
+        "allow_candidate": false
+      },
+      "T147": {
+        "paths": [
+          "tests/NEngine.Integration.Tests/NativeFitting/HullReference/HullJson.cs"
+        ],
+        "allow_candidate": false
+      }
+    },
+    "card": "docs/tasks/T171.md",
+    "read": [
+      "AGENTS.md",
+      "LEDGER.json",
+      "docs/WORKFLOW.md",
+      "docs/ACCEPTANCE.md",
+      "docs/plan/next-wave.md",
+      "docs/requests/T900/ordinary-static-files-contract.md",
+      "docs/specs/native-static-files.md",
+      "docs/specs/native-explanation-files.md",
+      "docs/specs/native-ordinary-weapon-tail-host.md",
+      "docs/specs/native-ordinary-static-output.md",
+      "docs/requests/T900/ordinary-static-output-contract.md",
+      "src/NEngine.Host/Static/Files/EveNativeStaticFiles.cs",
+      "src/NEngine.Host/Static/Files/FileInputs.cs",
+      "src/NEngine.Host/Static/Files/FileProtocol.cs",
+      "src/NEngine.Host/Static/Files/FileErrors.cs",
+      "src/NEngine.Host/Static/Ordinary/EveOrdinaryStaticService.cs",
+      "src/NEngine.Host/Static/Ordinary/Output/EveOrdinaryStaticOutput.cs",
+      "src/NEngine.Host/Static/Ordinary/Output/EveOrdinaryStaticExplanationOutput.cs",
+      "src/NEngine.Host/Static/EveNativeStaticService.cs",
+      "src/NEngine.Host/Static/Explanation/EveNativeStaticExplanation.cs",
+      "src/NEngine.Cli/Program.cs",
+      "src/NEngine.Cli/NativeStatic/NativeStaticCommand.cs",
+      "tests/NEngine.Integration.Tests/Host/Static/Files/FileFixture.cs",
+      "tests/NEngine.Integration.Tests/Host/Static/Files/FilePathTests.cs",
+      "tests/NEngine.Integration.Tests/Host/Static/Files/FileProtocolTests.cs",
+      "tests/NEngine.Integration.Tests/Host/Static/Files/FileDataTests.cs",
+      "tests/NEngine.Integration.Tests/Host/Static/Files/Explanation/ExplanationProtocolTests.cs",
+      "tests/NEngine.Integration.Tests/Cli/EveNativeStaticCliTests.cs",
+      "tests/NEngine.Integration.Tests/Cli/Explanation/EveNativeStaticExplanationCliTests.cs",
+      "tests/NEngine.Integration.Tests/EveStaticData/StaticDataFixture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Input/InstanceFixture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/MixedTailReference/Capture/MixedTailCases.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/MixedTailReference/Consumer/MixedTailBundle.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/WeaponCases.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/WeaponFixture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/WeaponSourceAssertions.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/HullReference/HullJson.cs",
+      "docs/specs/native-mixed-weapon-tail-reference.md"
+    ],
+    "write": [
+      "src/NEngine.Host/Static/Files/EveNativeStaticFiles.cs",
+      "src/NEngine.Host/Static/Files/FileProtocol.cs",
+      "src/NEngine.Host/Static/Files/Ordinary/",
+      "src/NEngine.Cli/Program.cs",
+      "src/NEngine.Cli/NativeStatic/NativeStaticCommand.cs",
+      "src/NEngine.Cli/NativeStatic/Ordinary/",
+      "tests/NEngine.Integration.Tests/Host/Static/Files/Ordinary/",
+      "tests/NEngine.Integration.Tests/Cli/Ordinary/",
+      "docs/specs/native-ordinary-static-files.md",
+      "docs/requests/T171/"
+    ],
+    "outputs": [
+      "docs/specs/native-ordinary-static-files.md",
+      "tests/NEngine.Integration.Tests/Cli/Ordinary/EveOrdinaryStaticCliTests.cs",
+      "tests/NEngine.Integration.Tests/Host/Static/Files/Ordinary/OrdinaryFilesTests.cs"
+    ],
+    "read_budget_bytes": 260000,
+    "session_timeout_seconds": 18000,
+    "suites": [
+      "build",
+      "dotnet",
+      "handoff"
+    ],
+    "machine_read": [
+      "tests/fixtures/eve-static-data/"
+    ]
   }
 ],
 "suites": {

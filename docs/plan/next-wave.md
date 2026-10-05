@@ -49,17 +49,21 @@ current由board核对，不用历史通过替代当前源码证据。
 
 Scope4沿同一图/session逐pair final→flight→静态前提→最终56→选中三读各即时unit→
 原reload→最后DPS→下一pair。不读跳过根，不以库存冒充trace，不预热128层缓存，
-PlanOrdinal与实际ReadIndex分开，q/user独立，原Scope0至3和默认Host保持。
+PlanOrdinal与实际ReadIndex分开，q/user独立，原Scope0至3保持；默认Host按T169消费此scope。
 T168完整六例混合参考f66b3e8d已按board1223具体批准、完整机械发布并正式接受。
 四成功/两精确拒绝、816输入/3648成员、80字段、全部来源/历史身份/原64位保持，不重捕获。
 原T157/T159/T160参考及失败身份继续保留，不强迫原版拒绝样本成功。
 
-1. T169按ordinary-weapon-tail-consumption接普通默认数值/解释入口的一行Scope4选择；
-   指定旧六方法仅最窄迁移并保原实质断言，新增正式六例、原Scope2真实兼容及同对象/实际读验证。
-2. T170按ordinary-static-output-contract独立实现完整普通数值/解释JSON，修旧T121丢阶段引用。
-   与T169写域互斥，真实Scope4低层pipeline封原对象，不消费其在途树或另起计算器。
-3. 两卡真实稳定产物集成并接受或发布合规candidate后，主控核接口与可达性再落普通Files/CLI卡。
-   五路径本地只读、严格queries-only、原错误/退出/字节与真实link保护保持；不提前两层候选。
+1. T169默认数值/解释入口Scope4与T170完整普通JSON已逐包亲审、精确集成，当前202项定向通过。
+   原显式v1/Scope0至3保持，固定candidate只允许下一层开发；两卡仍待完整稳定组合正式接受。
+   旧交错控制直接Evaluate条件图的唯一完整失败保留；按原图Begin/Consume/Complete迁移，
+   原所有Frozen/对象/顺序断言保持，相关63项通过，不能用定向成功追认完整失败。
+2. T171按ordinary-static-files-contract接五路径本地只读Files/CLI，严格queries-only，原错误/
+   退出/完整字节与真实link保护保持。自然成功和原弹药拒绝已实际验证公开Host+T170可达，
+   消费169/170固定产物，不提前两层候选。实现与当前main完整验收独立并行。
+3. T172最窄Scope5后缀准备待T170正式接受，避免改变兄弟进行中验收的Qualification共享pin。
+   仅全部武器尾部后同session消费空drones三资源，不切默认Host；与T171分域并行。
+   171/172接受后另卡沿同一共同Prepare接新scope并验JSON/Files/CLI，不交裸规则即称闭环。
 
 普通完整资格尚有武器之后的空drones三资源后缀缺口；现固定Scope4/Host合同不因调查改变。
 主控先实测参考成功/拒绝、单位与首错，再审定最窄生产接点；不将只有源码定位当实测依据，
