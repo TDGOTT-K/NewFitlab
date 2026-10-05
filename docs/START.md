@@ -7,18 +7,19 @@ candidate、dependency-change/control/dependency-resolved、throughput使用按�
 
 主工作区 `D:/AI/Workspaces/NewFitlab`，代码主线 main。用户已明确恢复施工。
 自动派工、持续goal及newfitlab自动唤醒继续；执行者及独立审查只用6.1 Sol。
-T150至T168已有成果均已逐包审查、精确集成并正式接受，完成卡不重派。
+T150至T170已有成果均已逐包审查、精确集成并正式接受，完成卡不重派。
 真实Sol/high原树恢复、消息、权限与提交返回已核；旧request、退出、工作树与失败保留。
 T163/T164条件底层与T165同session条件接线已接受；T166静态reload前提及T167逐pair完整
 Scope4尾部已共同正式接受，保final→flight→条件reload→最后DPS及实际来源/顺序。
 T168完整六例混合参考f66b3e8d已具体批准、机械发布并接受，完整历史身份/字段/64位保持。
-最新稳定组合2786/2786（三TRX10/2595/181）、零警告构建、317工具回归与交接通过。
-证据定位为build-8f7f85232996、dotnet-05f588c1461a、tooling-cd24f160cab7；current由board核对。
+最新稳定组合2918/2918（三TRX10/2727/181）、零警告构建、317工具回归与交接通过。
+证据定位为build-1fb168144c26、dotnet-c45cbc2e20ff、tooling-cd24f160cab7；current由board核对。
 原Scope0至3保持；T169默认普通入口已消费完整尾部，T170完整普通计算/解释输出已精确集成。
-主控已亲审产物与当前202项定向断言，合法固定candidate只供T171一层开发；尚未正式接受。
-完整主线失败回执保留，旧交错控制已沿原图条件session最窄修正，完整验收仍待稳定组合。
+主控已亲审产物、当前202项定向和完整2918项断言，两个成果已正式接受；旧candidate身份保留。
+完整主线失败回执保留，旧交错控制已沿原图条件session最窄修正，原所有实质断言保持。
 自然成功及不兼容弹药拒绝的公开Host/完整输出已实际可达，T171接真实普通Files/CLI。
-T172空无人机三资源后缀准备完毕，T170接受并闭合共享pin后再施工，不改变当前Scope4。
+T171普通Files/CLI与T172空无人机三资源后缀按真实pin分域施工；T172不改变当前Scope4/default Host。
+171/172接受后另卡接默认Scope5，沿同图/session与完整输出验证，不将裸规则称为默认能力。
 不重捕获已有参考，不把定向通过、候选或局部闭环称完整产品。
 已完成代码与当前范围见 LEDGER.json；运行状态由 `python scripts/board.py coordinator` 核对。
 主控先读 docs/COORDINATOR.md、docs/plan/next-wave.md 和 T900，再定向读当前任务卡。
