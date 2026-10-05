@@ -2197,6 +2197,82 @@
     "machine_read": []
   },
   {
+    "id": "T163",
+    "work_kind": "implementation",
+    "title": "Kernel内部同一初态首次初始化与实际trace",
+    "kind": "execution",
+    "depends": [],
+    "consumes": {},
+    "card": "docs/tasks/T163.md",
+    "read": [
+      "AGENTS.md", "LEDGER.json", "docs/WORKFLOW.md", "docs/ACCEPTANCE.md",
+      "docs/plan/next-wave.md", "docs/requests/T900/conditional-root-bridge.md",
+      "docs/specs/attribute-runtime.md", "docs/specs/attribute-segmented-prefix.md",
+      "src/NEngine.Kernel/Attributes/", "src/NEngine.Kernel/NEngine.Kernel.csproj",
+      "tests/NEngine.Kernel.Tests/Attributes/Replay/",
+      "tests/NEngine.Kernel.Tests/Attributes/OracleCases.cs",
+      "tests/NEngine.Kernel.Tests/Attributes/OracleDifferentialTests.cs",
+      "tests/NEngine.Kernel.Tests/Attributes/AttributeSnapshotTests.cs"
+    ],
+    "write": [
+      "src/NEngine.Kernel/Attributes/AttributeState.cs",
+      "src/NEngine.Kernel/Attributes/AttributeState.Initial.cs",
+      "src/NEngine.Kernel/Attributes/AttributeReplayRecorder.cs",
+      "src/NEngine.Kernel/Attributes/AttributeInitialTrace.cs",
+      "tests/NEngine.Kernel.Tests/Attributes/DeferredInitial/",
+      "docs/specs/attribute-deferred-initial.md", "docs/requests/T163/"
+    ],
+    "outputs": [
+      "src/NEngine.Kernel/Attributes/AttributeState.Initial.cs",
+      "src/NEngine.Kernel/Attributes/AttributeInitialTrace.cs",
+      "tests/NEngine.Kernel.Tests/Attributes/DeferredInitial/DeferredInitialTests.cs",
+      "docs/specs/attribute-deferred-initial.md"
+    ],
+    "read_budget_bytes": 220000,
+    "session_timeout_seconds": 14400,
+    "suites": ["build", "dotnet", "handoff"]
+  },
+  {
+    "id": "T164",
+    "work_kind": "implementation",
+    "title": "条件根单次物理布局与实际资格游标",
+    "kind": "execution",
+    "depends": ["T134"],
+    "consumes": {
+      "T134": {
+        "paths": [
+          "src/NEngine.Dogma/DogmaProgramCompiler.cs",
+          "src/NEngine.Dogma/Segmented/", "docs/specs/attribute-segmented-prefix.md"
+        ],
+        "allow_candidate": true
+      }
+    },
+    "card": "docs/tasks/T164.md",
+    "read": [
+      "AGENTS.md", "LEDGER.json", "docs/WORKFLOW.md", "docs/ACCEPTANCE.md",
+      "docs/plan/next-wave.md", "docs/requests/T900/conditional-root-bridge.md",
+      "docs/specs/attribute-compiler.md", "docs/specs/attribute-segmented-prefix.md",
+      "src/NEngine.Dogma/DogmaProgramCompiler.cs", "src/NEngine.Dogma/DogmaModel.cs",
+      "src/NEngine.Dogma/GraphValidation.cs", "src/NEngine.Dogma/RootClosure.cs",
+      "src/NEngine.Dogma/Segmented/", "src/NEngine.Kernel/Attributes/AttributeProgramBuilder.cs",
+      "tests/NEngine.Integration.Tests/Dogma/Segmented/",
+      "tests/NEngine.Integration.Tests/Dogma/PrefixCompilerTests.cs",
+      "tests/NEngine.Integration.Tests/Dogma/GraphFixture.cs"
+    ],
+    "write": [
+      "src/NEngine.Dogma/Conditional/",
+      "tests/NEngine.Integration.Tests/Dogma/Conditional/",
+      "docs/specs/attribute-conditional-prefix.md", "docs/requests/T164/"
+    ],
+    "outputs": [
+      "tests/NEngine.Integration.Tests/Dogma/Conditional/ConditionalPrefixTests.cs",
+      "docs/specs/attribute-conditional-prefix.md"
+    ],
+    "read_budget_bytes": 180000,
+    "session_timeout_seconds": 14400,
+    "suites": ["build", "dotnet", "handoff"]
+  },
+  {
     "id": "T158",
     "work_kind": "implementation",
     "consumes": {"T156": {"paths": ["src/NEngine.Admission/NativeFitting/ChargeValidation/EveOrdinaryChargeValidation.cs", "src/NEngine.Admission/NativeFitting/ChargeValidation/EveOrdinaryChargeResult.cs", "src/NEngine.Host/Static/Ordinary/EveOrdinaryStaticService.cs", "docs/specs/native-ordinary-charge-validation.md", "docs/specs/native-ordinary-charge-host.md", "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceValidation/WeaponValidationAssertions.cs"], "allow_candidate": true}, "T157": {"paths": ["tests/NEngine.Integration.Tests/NativeFitting/FinalWeaponReference/FinalWeaponCases.cs", "tests/NEngine.Integration.Tests/NativeFitting/FinalWeaponReference/FinalWeaponSources.cs", "tests/NEngine.Integration.Tests/NativeFitting/FinalWeaponReference/FinalWeaponControls.cs", "tests/NEngine.Integration.Tests/NativeFitting/FinalWeaponReference/FinalWeaponObservation.cs", "tests/NEngine.Integration.Tests/NativeFitting/FinalWeaponReference/caracal-explosion-radius-zero.json", "tests/NEngine.Integration.Tests/NativeFitting/FinalWeaponReference/caracal-original.json", "tests/NEngine.Integration.Tests/NativeFitting/FinalWeaponReference/caracal-skill-damage-negative.json", "tests/NEngine.Integration.Tests/NativeFitting/FinalWeaponReference/identity.json", "tests/NEngine.Integration.Tests/NativeFitting/FinalWeaponReference/rifter-original.json", "tests/NEngine.Integration.Tests/NativeFitting/FinalWeaponReference/rifter-tracking-zero.json", "docs/specs/native-final-weapon-reference.md"], "allow_candidate": true}},

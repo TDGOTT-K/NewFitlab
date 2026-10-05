@@ -15,11 +15,14 @@ T157正式五项最终武器参考已逐包审查并精确集成原23产物；19
 工具升级的独立验证见workflow及当前tooling/build/handoff回执，不把历史数值证明自动称为current。
 工作流升级已另有247项工具回归、2358项数值回归和零警告构建；确切回执见LEDGER.workflow。
 T158/T159均已在原树rebase当前main后用协议2真实恢复；Sol/high连接与消息往返已核。
-T158已真实提交24产物，主控评审和主线验收按board继续，不重新派卡。
+T158原24产物已精确集成并正式接受；当前组合2446/2446、零警告构建及256工具回归通过。
+旧pilot故障控制与前置资格的边界见final-weapon-pilot-fault-boundary，原失败和断言保持。
 T159原37产物已精确集成并正式接受，当前组合2377/2377、零警告构建与handoff通过。
 正式round3六原文件、历史runtime/源码副本及原request/退出/失败保持，current由board核对。
 其消费者历史身份局部修复见ordinary-missile-flight-freeze；不因当前重编要求重捕获。
-T160独立普通换弹参考已真实启动，项目/完整锁核准prepare；正式bundle尚待具体manifest审批。
+T160完整round2 manifest323b294d已由主控亲审与独立Sol原件审计批准；原树/失败保持，
+获批完整发布和消费者验证按board继续，不重捕获。T161有限flight与T162局部reload独立施工；
+条件尾部尚缺实际桥梁与完整Host接线，不将有限模块或参考当完整产品。
 已完成代码与当前范围见 LEDGER.json；运行状态由 `python scripts/board.py coordinator` 核对。
 主控先读 docs/COORDINATOR.md、docs/plan/next-wave.md 和 T900，再定向读当前任务卡。
 

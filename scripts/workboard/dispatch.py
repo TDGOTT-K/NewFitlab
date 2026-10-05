@@ -11,6 +11,7 @@ from .model import contains, git, packet, read_json, write_json
 from .integration import changed_paths
 from .environment import prepare_environment
 from .dependencies import resolve, same_product_contract, snapshot
+from .resume_contracts import suite_source_extensions
 
 
 WORKER_MODEL = "gpt-6.1-sol"
@@ -58,8 +59,9 @@ def resumed_checkout(root, board, task, plan):
         old_plan = read_json(worktree / "docs/plan/tasks.json")
         frozen = next(t for t in old_plan["tasks"] if t["id"] == task_id)
         suites = {s: old_plan["suites"][s] for s in frozen["suites"]}
-    if not same_product_contract(frozen, task) or suites != {s: plan["suites"][s] for s in task["suites"]}:
+    if not same_product_contract(frozen, task):
         raise ValueError("resume task or suite contract changed; coordinator must reconcile it")
+    extensions = suite_source_extensions(suites, {s: plan["suites"][s] for s in task["suites"]})
     if git(worktree, "branch", "--show-current") != details["branch"]:
         raise ValueError("resume branch differs from the recorded worker branch")
     common = Path(git(worktree, "rev-parse", "--git-common-dir"))
@@ -68,7 +70,7 @@ def resumed_checkout(root, board, task, plan):
     if common.resolve() != board.path.parent.resolve():
         raise ValueError("resume checkout belongs to another Git repository")
     git(worktree, "merge-base", "--is-ancestor", details["base"], "HEAD")
-    return details
+    return {**details, "resume_source_extensions": extensions}
 
 
 def launch(root, plan, tasks, board, task_id, executable="codex", resume=False):
@@ -173,6 +175,8 @@ def launch(root, plan, tasks, board, task_id, executable="codex", resume=False):
     if previous:
         request["resumed_from"] = previous["claim"]["epoch"]
         request["previous_base"] = previous["base"]
+        if previous["resume_source_extensions"]:
+            request["resume_source_extensions"] = previous["resume_source_extensions"]
     write_json(run_dir / "request.json", request)
     # The actual launch identity is durable before preflight can be interrupted.
     with board.transaction():

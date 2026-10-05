@@ -83,6 +83,9 @@ coordinator --reason "核验结论"关闭修复。旧hold不自动解除；核�
 recover后launch --resume。新request重新绑定pin并记录previous_base/resumed_from，旧request不改。
 新基线为main与工人HEAD的共同祖先；基线后的改动仍须属于工人写域。旧产品合同/套件变化
 仍要求主控明确处理，不能借恢复扩大权限。consumes/work_kind工程元数据可迁移，写域不扩。
+来源指纹纯增补允许原树恢复：完整保旧inputs与asset selector对象，suite集合、command、
+预算与断言字段逐值/类型不变；删除/替换旧来源、改变既有排除范围均拒绝。新request记录
+本代resume_source_extensions，旧request/exit与捕获身份不改。这不是旧验证current或产品接受。
 新launch把当前操作规则按运行代次放本树.tools/workflow，并在prompt给出主控board入口及--root本树；
 旧树不必修改跟踪的工具代码就能用新dev/control命令。request保存入口和规则SHA，旧身份不改。
 协议2直接运行原生Codex可执行文件，保留全部模型/配置argv；桌面.cmd入口解析到其最新安装

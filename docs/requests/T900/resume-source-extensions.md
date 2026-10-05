@@ -1,0 +1,16 @@
+# 原树恢复的来源增补边界
+
+T160正式候选保持原字节；当前dotnet仅新增reference_source_policy.py、reference_bundle.py
+和Approved/.bundle的完整来源指纹，原command/900预算/min_tests/min_projects完全不变。
+这些来源增补不能要求重捕获或改旧request，也不能用来放开旧套件/任务产品合同。
+
+resumed_checkout只允许suite_source_extensions核准的来源纯增补：所有suite名字及所有
+非inputs/asset_inputs字段按JSON值/类型完全一致；每个旧来源按多重集完整保留，旧asset
+selector/exclude_dirs对象逐值原样保留，不许追加同旧asset path的不同selector。
+删除来源、缩范围、改command/timeout/断言或产品写域仍在认领/启动前确定拒绝。
+新request仅记录本代实际增补，resumed_from/previous_base和旧request/exit原字节保持。
+后继无新增补不能复制上代记录冒充本代变化。
+
+15新增真实helper/临时Git-Board恢复测试及7原恢复测试已实际通过；源码门控通过。
+模型替身只证明协议，实际Sol原树恢复及完整工具验收仍按board新回执核验。
+只修启动工具，不改任务产品合同/数值/冻结/捕获/权限；T160具体批准另见board1158及原树approval。
