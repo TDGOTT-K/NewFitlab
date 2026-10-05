@@ -108,7 +108,11 @@ public sealed class OrdinaryWorkflowTests(FrozenFitReference reference) : IClass
         Assert.NotSame(first.Explanation!.Evaluation.Results, repeated.Evaluation!.Results);
         OrdinaryAssertions.FrozenValues(expected, original, first.Explanation.Evaluation);
         ServiceAssertions.Evaluation(first.Explanation.Evaluation, repeated.Evaluation);
-        ServiceAssertions.Evaluation(first.Explanation.Evaluation, first.Explanation.Query.Evaluate());
+        var session = first.Explanation.Query.BeginQualifiedEvaluation();
+        var qualification = EveOrdinaryQualification.Consume(first.QualificationPlanning!.Plan!, session);
+        Assert.True(qualification.PermitsUserReads);
+        ServiceAssertions.Evaluation(first.Explanation.Evaluation,
+            session.CompleteUserEvaluation(qualification.PermitsUserReads));
         Assert.Same(service.Data, first.InstanceAdmission.Plan!.Data);
         Assert.Contains(first.Explanation.Events, e => e.Modifier?.Edge.Formula is not null
             && e.RelatedKey == new AttributeKey("pilot", 212));
