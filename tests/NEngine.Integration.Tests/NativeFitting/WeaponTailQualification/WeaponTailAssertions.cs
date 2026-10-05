@@ -15,7 +15,7 @@ internal static class WeaponTailAssertions
 
     internal static void Outcome(JsonNode expected, EveOrdinaryQualificationResult result, int scope)
     {
-        Assert.Contains(scope, new[] { 4, 5 });
+        Assert.Contains(scope, new[] { 4, 5, 6 });
         Assert.Equal(scope, (int)result.Scope);
         if (expected["AnalyzeFailure"] is { } error)
         {

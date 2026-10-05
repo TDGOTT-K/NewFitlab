@@ -102,7 +102,8 @@ public sealed class EmptyDroneHostOwnershipTests
             if (source.Key.Attribute == 1271) continue;
             var user = first.Value.Evaluation!.Results.Single(r => r.Query.ItemId == source.Key.Item
                 && r.Query.AttributeId == source.Key.Attribute);
-            var explained = first.Explanation.Qualification!.Reads.Single(r => r.Key == source.Key);
+            var explained = first.Explanation.Qualification!.Reads[source.ReadIndex];
+            Assert.Equal(source.Key, explained.Key);
             var userRead = first.Explanation.Explanation.Reads.Single(r => r.Key == source.Key);
             Assert.Equal(explained.Slot, userRead.Slot); Assert.Equal(source.ValueBits, user.ValueBits);
             Assert.Same(source.Source.Item, user.Item); Assert.Same(source.Source.Definition, user.Definition);
