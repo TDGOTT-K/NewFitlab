@@ -75,9 +75,7 @@ public sealed class NumericHostRuleTests
                     or "QUANTITY_LIMIT" or "ONLINE_GROUP_LIMIT" or "ACTIVE_GROUP_LIMIT");
             Equal(new JsonArray(errors.Select(e => e!.DeepClone()).ToArray()),
                 Serialize(result.Diagnostics.Select(d => new { d.Code, d.Message, d.InstanceId, d.Details })));
-            var resources = expected["Analysis"]!["Resources"]!.AsArray().Where(r =>
-                r!["Id"]!.GetValue<string>() is "cpu" or "powergrid" or "calibration"
-                    or "launcherHardpoints" or "turretHardpoints");
+            var resources = expected["Analysis"]!["Resources"]!.AsArray();
             Equal(new JsonArray(resources.Select(r => r!.DeepClone()).ToArray()),
                 Serialize(result.Resources.Select(r =>
                     new { r.Id, r.Unit, r.Used, r.Capacity, r.Remaining, r.WithinCapacity })));

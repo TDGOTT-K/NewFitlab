@@ -71,6 +71,7 @@ public sealed class NumericHostReferenceTests
         ordered.AddRange(expected["RigReadOrder"]!.AsArray().Select(r => r!.GetValue<string>()));
         ordered.Add("ship/1132");
         ordered.AddRange(WeaponTailHostLayout.Tail(request, plan.InstancePlan).Select(t => t.Key));
+        ordered.AddRange(["pilot/352", "ship/283", "ship/1271"]);
         Assert.Equal(ordered.Count, plan.RootPlan.Roots.Count);
         Assert.Equal(ordered, plan.RootPlan.Roots.Select(r => r.ItemId + "/" + r.AttributeId));
         WeaponTailHostLayout.Plan(plan, explained?.ChargeValidation ?? evaluated!.ChargeValidation!, request);
@@ -81,7 +82,7 @@ public sealed class NumericHostReferenceTests
         OrdinaryAssertions.Identity(query.InstancePlan == explained?.InstanceAdmission.Plan
             ? explained!.InstanceAdmission : evaluated!.InstanceAdmission, application, query);
         Assert.Same(plan, result.Plan); Assert.Same(plan.RootPlan, query.QualificationRootPlan);
-        Assert.Equal(4, (int)result.Scope);
+        Assert.Equal(5, (int)result.Scope);
         Assert.Same(groups, result.Plan.GroupPlan);
         OrdinaryAssertions.Pending(fixture.Plan);
         if (expected["AnalyzeFailure"] is { } failure)
@@ -100,10 +101,7 @@ public sealed class NumericHostReferenceTests
                     or "QUANTITY_LIMIT" or "ONLINE_GROUP_LIMIT" or "ACTIVE_GROUP_LIMIT");
             Equal(new JsonArray(errors.Select(e => e!.DeepClone()).ToArray()),
                 Serialize(result.Diagnostics.Select(d => new { d.Code, d.Message, d.InstanceId, d.Details })));
-            // Keep the complete frozen reference, including the unported drone resource rows.
-            var resources = analysis["Resources"]!.AsArray().Where(r =>
-                r!["Id"]!.GetValue<string>() is "cpu" or "powergrid" or "calibration"
-                    or "launcherHardpoints" or "turretHardpoints");
+            var resources = analysis["Resources"]!.AsArray();
             Equal(new JsonArray(resources.Select(r => r!.DeepClone()).ToArray()),
                 Serialize(result.Resources.Select(r =>
                     new { r.Id, r.Unit, r.Used, r.Capacity, r.Remaining, r.WithinCapacity })));

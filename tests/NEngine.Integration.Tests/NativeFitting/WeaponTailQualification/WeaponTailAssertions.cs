@@ -11,8 +11,12 @@ namespace NEngine.Integration.Tests.NativeFitting.WeaponTailQualification;
 internal static class WeaponTailAssertions
 {
     internal static void Outcome(JsonNode expected, EveOrdinaryQualificationResult result)
+        => Outcome(expected, result, 4);
+
+    internal static void Outcome(JsonNode expected, EveOrdinaryQualificationResult result, int scope)
     {
-        Assert.Equal(4, (int)result.Scope);
+        Assert.Contains(scope, new[] { 4, 5 });
+        Assert.Equal(scope, (int)result.Scope);
         if (expected["AnalyzeFailure"] is { } error)
         {
             Assert.Null(expected["Analysis"]); Assert.Null(expected["Compile"]);

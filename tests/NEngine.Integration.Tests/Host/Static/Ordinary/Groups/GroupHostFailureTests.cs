@@ -115,7 +115,7 @@ public sealed class GroupHostFailureTests
             .Prefix(plan).Length;
         Assert.Equal("ship/1132", $"{plan.RootPlan.Roots[oldEnd - 1].ItemId}/"
             + plan.RootPlan.Roots[oldEnd - 1].AttributeId);
-        Assert.Equal(oldEnd + 51, plan.RootPlan.Roots.Count);
+        Assert.Equal(oldEnd + 51 + 3, plan.RootPlan.Roots.Count);
         WeaponTailHostLayout.Plan(plan, replay?.ChargeValidation ?? value!.ChargeValidation!, GroupCases.Request(c));
         WeaponTailHostLayout.Actual(result, null);
         Assert.Empty(result.CompletedWeaponChecks);

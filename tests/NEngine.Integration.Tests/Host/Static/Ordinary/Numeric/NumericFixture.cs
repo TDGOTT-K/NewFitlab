@@ -21,11 +21,20 @@ internal static class NumericFixture
             if (unit.HasValue) row["unitID"] = unit.Value;
             if (row["defaultValue"] is null) row["defaultValue"] = value;
         }
+        foreach (var (id, unit) in new (int, int?)[] { (352, null), (283, 9), (1271, 128) })
+        {
+            if (attributes.Any(r => r["_key"]!.GetValue<int>() == id)) continue;
+            var row = InstanceFixture.Attribute(id, unit); row["defaultValue"] = 0.0;
+            attributes.Add(row);
+        }
         InstanceFixture.Rows(files, "dogmaAttributes", attributes.ToArray());
         var units = ApplicationFixture.Rows(files, "dogmaUnits");
         foreach (var id in new[] { 106, 107, 120 })
             if (units.All(r => r["_key"]!.GetValue<int>() != id))
                 units.Add(new JsonObject { ["_key"] = id, ["name"] = "Qualification unit " + id });
+        foreach (var (id, name) in new[] { (9, "m3"), (128, "Mbit/s") })
+            if (units.All(r => r["_key"]!.GetValue<int>() != id))
+                units.Add(new JsonObject { ["_key"] = id, ["name"] = name });
         InstanceFixture.Rows(files, "dogmaUnits", units.ToArray());
         return files;
     }

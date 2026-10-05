@@ -38,9 +38,10 @@ internal static class WeaponTailHostLayout
     {
         var prefix = FinalWeaponAssertions.Prefix(plan);
         var tail = Tail(request, plan.InstancePlan);
-        Assert.Equal(prefix.Concat(tail.Select(t => t.Key)),
+        (string Key, int? Unit)[] suffix = [("pilot/352", null), ("ship/283", 9), ("ship/1271", 128)];
+        Assert.Equal(prefix.Concat(tail.Select(t => t.Key)).Concat(suffix.Select(t => t.Key)),
             plan.RootPlan.Roots.Select(r => $"{r.ItemId}/{r.AttributeId}"));
-        Assert.Equal(prefix.Length + tail.Length, plan.RootPlan.Roots.Count);
+        Assert.Equal(prefix.Length + tail.Length + 3, plan.RootPlan.Roots.Count);
         var weapons = Assert.IsType<EveOrdinaryWeaponQualificationPlan>(plan.WeaponPlan);
         Assert.Same(charge, weapons.ChargeValidation); Assert.Same(charge.Plan, plan.InstancePlan);
         var selected = charge.CompletedPairs.Where(p => p.Pair.Module.Online).ToArray();
@@ -78,7 +79,13 @@ internal static class WeaponTailHostLayout
             if (selector) spans.Add(ordinal);
             Check(stage.Roots);
         }
-        Assert.Equal(plan.RootPlan.Roots.Count, ordinal);
+        Assert.Equal(prefix.Length + tail.Length, ordinal);
+        for (var i = 0; i < suffix.Length; i++)
+        {
+            var root = plan.RootPlan.Roots[ordinal + i];
+            Assert.Equal(suffix[i].Key, $"{root.ItemId}/{root.AttributeId}");
+        }
+        Assert.Equal(plan.RootPlan.Roots.Count, ordinal + 3);
         Assert.Equal(spans, plan.RootPlan.ReloadSpans.Select(s => s.SelectorOrdinal));
         ExplanationAssertions.ReadOnly(weapons.Pairs); ExplanationAssertions.ReadOnly(plan.TailPlan.Pairs);
 
