@@ -5,10 +5,10 @@ import os
 from pathlib import Path
 import re
 import shutil
-import subprocess
 import sys
 import compiler_tools
 import compiler_runtime
+from source_process import capture
 
 ROOT = Path(__file__).resolve().parents[3]
 HERE = Path(__file__).resolve().parent
@@ -18,6 +18,7 @@ PROJECTS = ["docs/requests/T174/Capture.csproj"] + [
 ROUND = sys.argv[1] if len(sys.argv) == 2 else "round2"
 assert re.fullmatch(r"round[1-9][0-9]*", ROUND)
 GENERATED = HERE / "generated" / ROUND
+COMMAND_INDEX = 0
 HELPERS = ["tests/NEngine.Integration.Tests/EveStaticData/StaticDataFixture.cs",
            "tests/NEngine.Integration.Tests/NativeFitting/Input/InstanceFixture.cs"]
 
@@ -40,10 +41,16 @@ def relative(path):
 
 
 def command(sdk, *args):
+    global COMMAND_INDEX
     argv = [str(sdk), "msbuild", *args, "-nologo", "-nr:false", "-p:Configuration=Release"]
     argv.append("-p:CustomAfterMicrosoftCommonTargets=" + str(HERE / "compiler-inputs.targets"))
-    result = subprocess.run(argv, cwd=ROOT, capture_output=True, text=True, encoding="utf-8", check=True)
-    return argv, result.stdout
+    label = "sdk-command-" + str(COMMAND_INDEX).zfill(3)
+    COMMAND_INDEX += 1
+    result = capture(argv, ROOT, GENERATED, label, save)
+    assert result.returncode == 0, "SDK query/preprocess failed: " + label
+    output = result.stdout if any(arg.startswith("-preprocess:") for arg in args) else \
+        result.stdout.decode("utf-8-sig")
+    return argv, output
 
 
 def retain_external(path, inventory):
@@ -90,8 +97,10 @@ def main():
     assert os.environ["NUGET_HTTP_CACHE_PATH"] == str(ROOT / ".tools/nuget-http")
     shutil.copyfile(ROOT / ".tools/environment/current.json", GENERATED / "prepare.json")
     # This AO investigation has no new board launch/request; never relabel old pins as current.
+    head = capture(["git", "rev-parse", "HEAD"], ROOT, GENERATED, "source-head", save)
+    assert head.returncode == 0, "Source HEAD query failed"
     save(GENERATED / "source-context.json", {
-        "head": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
+        "head": head.stdout.decode("ascii").strip(),
         "acceptance_evidence": False, "board_request": None})
     external = {}
     retain_external(sdk, external)
@@ -104,11 +113,7 @@ def main():
                   + str(HERE / "compiler-inputs.targets"), "-p:T174EvidenceDirectory=" + str(GENERATED)]
     build_env = compiler_runtime.trace_environment(compiler_tools.native_environment(),
                                                    GENERATED / "native-build-host.log")
-    build = subprocess.run(build_argv, cwd=ROOT, env=build_env,
-                           capture_output=True, text=True, encoding="utf-8")
-    (GENERATED / "build.log").write_text(build.stdout + build.stderr, encoding="utf-8")
-    save(GENERATED / "build.json", {"argv": build_argv, "exit_code": build.returncode,
-                                    "acceptance_evidence": False})
+    build = capture(build_argv, ROOT, GENERATED, "build", save, environment=build_env)
     assert build.returncode == 0, "Real build failed; preserve build.log"
     tools_proof = compiler_tools.bind(GENERATED, tool_inputs, PROJECTS, digest, save, ROOT)
     role_paths = {role: set() for role in ("capture", "auxiliary", "oracle", "input", "schema", "lock")}
@@ -244,6 +249,8 @@ def main():
                                   "docs/requests/T174/compiler_tools.py",
                                   "docs/requests/T174/compiler_runtime.py",
                                   "docs/requests/T174/compiler_tasks.py",
+                                  "docs/requests/T174/source_process.py",
+                                  "docs/requests/T174/source_environment.py",
                                   "docs/requests/T174/compiler_tool_versions.ps1",
                                   "scripts/workboard/reference_bundle.py",
                                   "docs/requests/T900/reference-bundle-contract.md",
@@ -306,6 +313,10 @@ def main():
     dependencies = {role: [{"path": path, "kind": "file"} for path in sorted(paths)]
                     for role, paths in role_paths.items()}
     dependencies["capture"].append({"path": relative(GENERATED), "kind": "tree"})
+    for name in ("prepare", "environment-boundaries"):
+        directory = HERE / "investigation" / ROUND / name
+        assert directory.is_dir(), "Delegated environment receipt directory missing"
+        dependencies["capture"].append({"path": relative(directory), "kind": "tree"})
     dependencies["input"].append({"path": "tests/fixtures/eve-static-data", "kind": "tree"})
     dependencies["input"].append({"path": "docs/requests/T174/controls", "kind": "tree"})
     save(HERE / "capture-plan.json", {"format": 1, "dependencies": dependencies, "runtime": runtime})

@@ -6,6 +6,7 @@ import subprocess
 import sys
 from unittest.mock import patch
 import compiler_runtime as runtime
+import source_process
 
 
 HERE = Path(__file__).resolve().parent
@@ -28,7 +29,7 @@ def main():
         def native_fixture(*args, **kwargs):
             Path(kwargs["env"]["DOTNET_HOST_TRACEFILE"]).write_bytes(b"synthetic mocked selection fixture")
             return result
-        with patch.object(runtime.subprocess, "run", side_effect=native_fixture) as run:
+        with patch.object(source_process.subprocess, "run", side_effect=native_fixture) as run:
             with patch.object(runtime, "selection", return_value={"fixture": True}):
                 runtime.probe(["mock"], output, label, {}, ROOT, save)
         assert run.call_args.kwargs.get("text") is None and "encoding" not in run.call_args.kwargs
@@ -46,7 +47,7 @@ def main():
              ("lost-output", subprocess.CompletedProcess(["mock"], 0, None, b""), AssertionError)]
     for label, result, expected in cases:
         kwargs = {"side_effect": result} if isinstance(result, BaseException) else {"return_value": result}
-        with patch.object(runtime.subprocess, "run", **kwargs), patch.object(runtime, "selection") as selected:
+        with patch.object(source_process.subprocess, "run", **kwargs), patch.object(runtime, "selection") as selected:
             try:
                 runtime.probe(["mock"], output, label, {}, ROOT, save)
             except expected:
@@ -69,7 +70,7 @@ def main():
     def missing_selection(*args, **kwargs):
         Path(kwargs["env"]["DOTNET_HOST_TRACEFILE"]).write_bytes(b"no native selection fields")
         return subprocess.CompletedProcess(["mock"], 0, b"\xff", b"")
-    with patch.object(runtime.subprocess, "run", side_effect=missing_selection):
+    with patch.object(source_process.subprocess, "run", side_effect=missing_selection):
         try:
             runtime.probe(["mock"], output, "missing-selection", {}, ROOT, save)
         except AssertionError as error:

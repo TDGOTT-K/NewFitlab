@@ -26,4 +26,9 @@ $records = foreach ($file in $inventoryValue.files) {
         PdbPresent = Test-Path -LiteralPath ([System.IO.Path]::ChangeExtension($path, '.pdb'))
     }
 }
-ConvertTo-Json -InputObject @($records) -Depth 5
+$json = ConvertTo-Json -InputObject @($records) -Depth 5
+# This collector's machine output has an explicit encoding, independent of the inherited console.
+$bytes = [System.Text.UTF8Encoding]::new($false, $true).GetBytes($json + "`n")
+$output = [System.Console]::OpenStandardOutput()
+$output.Write($bytes, 0, $bytes.Length)
+$output.Flush()
