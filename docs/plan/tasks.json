@@ -2597,7 +2597,6 @@
       "tests/NEngine.Integration.Tests/NativeFitting/ReloadReference/Consumer/ReloadFullJson.cs"
     ],
     "oracle_read": [
-      "oracle/raw/src/src/NEngine.Core/Dogma/EveFitting.cs",
       "oracle/raw/src/src/NEngine.Core/Dogma/EveReload.cs"
     ],
     "write": [
@@ -2615,7 +2614,7 @@
       "tests/NEngine.Integration.Tests/NativeFitting/WeaponTailQualification/WeaponTailQualificationTests.cs",
       "docs/specs/native-ordinary-weapon-tail-qualification.md"
     ],
-    "read_budget_bytes": 310000,
+    "read_budget_bytes": 300000,
     "session_timeout_seconds": 18000,
     "suites": ["build", "dotnet", "handoff"],
     "machine_read": [
