@@ -1,0 +1,58 @@
+[
+  {
+    "Kind": "CaptureAssembly",
+    "Path": "D:\\AI\\Workspaces\\NewFitlab\\.worktrees\\T159-1\\docs\\requests\\T159\\bin\\Release\\net10.0\\NEngine.Integration.Tests.dll",
+    "Name": "CaptureAssembly.dll",
+    "Bytes": 1562624,
+    "Sha256": "bb5acad2aa73cdae0d2c22a067bfec509afb427ded25dbd2988ceb0af7f7f4d0"
+  },
+  {
+    "Kind": "CaptureAssembly",
+    "Path": "D:\\AI\\Workspaces\\NewFitlab\\.worktrees\\T159-1\\docs\\requests\\T159\\bin\\Release\\net10.0\\NEngine.Integration.Tests.pdb",
+    "Name": "CaptureAssembly.pdb",
+    "Bytes": 337196,
+    "Sha256": "26d364ea9fc0dd8f8bb7b70f3bce43c0f7f1c41ef29a9aff89a0f40f8e41ba89"
+  },
+  {
+    "Kind": "ProbeAssembly",
+    "Path": "D:\\AI\\Workspaces\\NewFitlab\\.worktrees\\T159-1\\docs/requests/T159/bin/Release/net10.0/Probe.dll",
+    "Name": "ProbeAssembly.dll",
+    "Bytes": 6656,
+    "Sha256": "fb68d616eda16063078e535c06cec8a261b7dc935a930e27e498b46511752eb4"
+  },
+  {
+    "Kind": "ProbeAssembly",
+    "Path": "D:\\AI\\Workspaces\\NewFitlab\\.worktrees\\T159-1\\docs/requests/T159/bin/Release/net10.0/Probe.pdb",
+    "Name": "ProbeAssembly.pdb",
+    "Bytes": 14112,
+    "Sha256": "052ad129d5c81892dca9da97bb9c21477c9eba8936d034088df666c9635b9560"
+  },
+  {
+    "Kind": "RawCore",
+    "Path": "D:\\AI\\Workspaces\\NewFitlab\\.worktrees\\T159-1\\oracle/raw/bin/NEngine.Core.dll",
+    "Name": "RawCore.dll",
+    "Bytes": 7370240,
+    "Sha256": "6ffe406ff9278a4dee36c6cc1e60bf7dfbce9bedd0a7daa2bc86f46a89cff31f"
+  },
+  {
+    "Kind": "RawCore",
+    "Path": "D:\\AI\\Workspaces\\NewFitlab\\.worktrees\\T159-1\\oracle/raw/bin/NEngine.Core.pdb",
+    "Name": "RawCore.pdb",
+    "Bytes": 2355856,
+    "Sha256": "e153023c0dc941a3c6995e159ffaaef4775c63761b07b761ef3eaa6a05a88852"
+  },
+  {
+    "Kind": "LoadedCore",
+    "Path": "D:\\AI\\Workspaces\\NewFitlab\\.worktrees\\T159-1\\docs\\requests\\T159\\bin\\Release\\net10.0\\NEngine.Core.dll",
+    "Name": "LoadedCore.dll",
+    "Bytes": 7370240,
+    "Sha256": "6ffe406ff9278a4dee36c6cc1e60bf7dfbce9bedd0a7daa2bc86f46a89cff31f"
+  },
+  {
+    "Kind": "LoadedCore",
+    "Path": "D:\\AI\\Workspaces\\NewFitlab\\.worktrees\\T159-1\\docs\\requests\\T159\\bin\\Release\\net10.0\\NEngine.Core.pdb",
+    "Name": "LoadedCore.pdb",
+    "Bytes": 2355856,
+    "Sha256": "e153023c0dc941a3c6995e159ffaaef4775c63761b07b761ef3eaa6a05a88852"
+  }
+]
