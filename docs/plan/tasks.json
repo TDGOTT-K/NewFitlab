@@ -1928,7 +1928,7 @@
     ]
   },
   {
-    "id": "T159",
+    "id": "T159", "lifecycle": "historical",
     "work_kind": "reference",
     "consumes": {"T155": {"paths": ["tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/caracal-cycle-zero.json", "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/caracal-original.json", "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/identity.json", "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/rifter-charge-em-negative.json", "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/rifter-cycle-negative.json", "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/rifter-cycle-unit.json", "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/rifter-cycle-zero.json", "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/rifter-multiplier-negative.json", "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/rifter-original.json", "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/WeaponCapture.cs", "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/WeaponCases.cs", "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/WeaponFixture.cs", "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/WeaponSourceAssertions.cs", "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/WeaponSources.cs", "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/WeaponStore.cs", "docs/specs/native-weapon-source-reference.md"], "allow_candidate": true}},
     "title": "普通导弹flight的完整公开参考",
@@ -2273,7 +2273,7 @@
     "suites": ["build", "dotnet", "handoff"]
   },
   {
-    "id": "T158",
+    "id": "T158", "lifecycle": "historical",
     "work_kind": "implementation",
     "consumes": {"T156": {"paths": ["src/NEngine.Admission/NativeFitting/ChargeValidation/EveOrdinaryChargeValidation.cs", "src/NEngine.Admission/NativeFitting/ChargeValidation/EveOrdinaryChargeResult.cs", "src/NEngine.Host/Static/Ordinary/EveOrdinaryStaticService.cs", "docs/specs/native-ordinary-charge-validation.md", "docs/specs/native-ordinary-charge-host.md", "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceValidation/WeaponValidationAssertions.cs"], "allow_candidate": true}, "T157": {"paths": ["tests/NEngine.Integration.Tests/NativeFitting/FinalWeaponReference/FinalWeaponCases.cs", "tests/NEngine.Integration.Tests/NativeFitting/FinalWeaponReference/FinalWeaponSources.cs", "tests/NEngine.Integration.Tests/NativeFitting/FinalWeaponReference/FinalWeaponControls.cs", "tests/NEngine.Integration.Tests/NativeFitting/FinalWeaponReference/FinalWeaponObservation.cs", "tests/NEngine.Integration.Tests/NativeFitting/FinalWeaponReference/caracal-explosion-radius-zero.json", "tests/NEngine.Integration.Tests/NativeFitting/FinalWeaponReference/caracal-original.json", "tests/NEngine.Integration.Tests/NativeFitting/FinalWeaponReference/caracal-skill-damage-negative.json", "tests/NEngine.Integration.Tests/NativeFitting/FinalWeaponReference/identity.json", "tests/NEngine.Integration.Tests/NativeFitting/FinalWeaponReference/rifter-original.json", "tests/NEngine.Integration.Tests/NativeFitting/FinalWeaponReference/rifter-tracking-zero.json", "docs/specs/native-final-weapon-reference.md"], "allow_candidate": true}},
     "title": "同session最终常规武器伤害与参数资格",
