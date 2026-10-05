@@ -4223,7 +4223,7 @@
       "tests/NEngine.Integration.Tests/Cli/Ordinary/EmptyDroneResources/EmptyDroneResourceCliTests.cs",
       "docs/specs/native-ordinary-empty-drone-resource-host.md"
     ],
-    "read_budget_bytes": 320000,
+    "read_budget_bytes": 300000,
     "session_timeout_seconds": 18000,
     "suites": [
       "build",
