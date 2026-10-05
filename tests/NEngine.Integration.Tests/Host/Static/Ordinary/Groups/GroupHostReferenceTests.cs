@@ -3,6 +3,7 @@ using NEngine.Admission.NativeFitting;
 using NEngine.Admission.Static;
 using NEngine.Host.Static;
 using NEngine.Integration.Tests.Host.Static.Ordinary.Numeric;
+using NEngine.Integration.Tests.Host.Static.Ordinary.WeaponTails;
 using NEngine.Integration.Tests.NativeFitting.Effects.Declarative;
 using NEngine.Integration.Tests.NativeFitting.GroupReference;
 using NEngine.Integration.Tests.NativeFitting.Input;
@@ -67,12 +68,11 @@ public sealed class GroupHostReferenceTests
         var evaluation = replay?.Explanation?.Evaluation ?? value!.Evaluation!;
         var plan = planning.Plan!;
         OrdinaryAssertions.Identity(instances, app, query);
-        NumericHostAssertions.Ownership(app, planning, result, query, evaluation);
+        WeaponTailHostOwnership.Check(app, planning, result, query, evaluation);
         GroupHostAssertions.Plan(plan, expected["Sources"]!,
-            NEngine.Integration.Tests.NativeFitting.FinalWeaponQualification.FinalWeaponAssertions
-                .Tail(request, f.Data).Select(t => t.Key).ToArray());
-        NEngine.Integration.Tests.Host.Static.Ordinary.FinalWeapons.FinalWeaponGroupAssertions
-            .Compare(expected, result);
+            WeaponTailHostLayout.Tail(request, plan.InstancePlan).Select(t => t.Key).ToArray());
+        WeaponTailHostLayout.Plan(plan, replay?.ChargeValidation ?? value!.ChargeValidation!, request);
+        WeaponTailHostOutcome.Group(expected, result, JsonNode.Parse(full)!["Analysis"]!);
         NEngine.Integration.Tests.NativeFitting.FinalWeaponQualification.FinalWeaponAssertions
             .Sources(result, query, JsonNode.Parse(full)!["Analysis"], replay?.Explanation);
         Assert.Same(plan.GroupPlan, result.Plan.GroupPlan);

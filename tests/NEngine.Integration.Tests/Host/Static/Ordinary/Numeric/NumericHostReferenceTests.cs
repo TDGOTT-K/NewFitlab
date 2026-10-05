@@ -4,6 +4,7 @@ using NEngine.Integration.Tests.NativeFitting.Input;
 using NEngine.Admission.NativeFitting;
 using NEngine.Admission.Static;
 using NEngine.Integration.Tests.Host.Static.Ordinary;
+using NEngine.Integration.Tests.Host.Static.Ordinary.WeaponTails;
 using NEngine.Integration.Tests.NativeFitting.Effects.Declarative;
 using NEngine.Integration.Tests.NativeFitting.QualificationReference;
 using Xunit;
@@ -69,10 +70,10 @@ public sealed class NumericHostReferenceTests
         ordered.AddRange(["ship/49", "ship/48", "ship/15", "ship/11"]);
         ordered.AddRange(expected["RigReadOrder"]!.AsArray().Select(r => r!.GetValue<string>()));
         ordered.Add("ship/1132");
-        ordered.AddRange(NEngine.Integration.Tests.NativeFitting.FinalWeaponQualification.FinalWeaponAssertions
-            .Tail(request, fixture.Data).Select(t => t.Key));
+        ordered.AddRange(WeaponTailHostLayout.Tail(request, plan.InstancePlan).Select(t => t.Key));
         Assert.Equal(ordered.Count, plan.RootPlan.Roots.Count);
         Assert.Equal(ordered, plan.RootPlan.Roots.Select(r => r.ItemId + "/" + r.AttributeId));
+        WeaponTailHostLayout.Plan(plan, explained?.ChargeValidation ?? evaluated!.ChargeValidation!, request);
         var query = (explained?.GraphAdmission ?? evaluated!.GraphAdmission)!.Query!;
         var result = explained?.Qualification ?? evaluated!.Qualification!;
         var explanation = explained?.Explanation;
@@ -80,7 +81,7 @@ public sealed class NumericHostReferenceTests
         OrdinaryAssertions.Identity(query.InstancePlan == explained?.InstanceAdmission.Plan
             ? explained!.InstanceAdmission : evaluated!.InstanceAdmission, application, query);
         Assert.Same(plan, result.Plan); Assert.Same(plan.RootPlan, query.QualificationRootPlan);
-        Assert.Equal(2, (int)result.Scope);
+        Assert.Equal(4, (int)result.Scope);
         Assert.Same(groups, result.Plan.GroupPlan);
         OrdinaryAssertions.Pending(fixture.Plan);
         if (expected["AnalyzeFailure"] is { } failure)
@@ -109,7 +110,7 @@ public sealed class NumericHostReferenceTests
             Equal(analysis["Warnings"], Serialize(result.Warnings.Select(w =>
                 new { w.Code, w.Message, w.InstanceId, w.Details })));
             Assert.Equal(result.Diagnostics.Count == 0, result.PermitsUserReads);
-            Assert.Equal(plan.RootPlan.Roots.Count, result.Reads.Count);
+            WeaponTailHostLayout.Actual(result, JsonNode.Parse(full)!["Analysis"]);
             NEngine.Integration.Tests.NativeFitting.FinalWeaponQualification.FinalWeaponAssertions
                 .Sources(result, query, JsonNode.Parse(full)!["Analysis"], explanation);
         }
@@ -119,7 +120,7 @@ public sealed class NumericHostReferenceTests
         for (var i = 0; i < result.Reads.Count; i++)
         {
             Assert.Same(evaluation.Qualification.Reads[i], result.Reads[i]);
-            Assert.Equal(plan.RootPlan.Roots[i].Key, result.Reads[i].Key);
+            Assert.Equal(plan.RootPlan.Roots[result.Reads[i].PlanOrdinal ?? i].Key, result.Reads[i].Key);
             Assert.Equal(i, result.Reads[i].ReadIndex);
         }
         Assert.Equal(-1, evaluation.FirstFaultIndex);
@@ -131,6 +132,6 @@ public sealed class NumericHostReferenceTests
         }
         else Assert.Equal(new[] { 0, 1 }, evaluation.CompletedRootIndices);
         if (explanation is not null) OrdinaryAssertions.Explanation(explanation);
-        NumericHostAssertions.Ownership(application, planning, result, query, evaluation);
+        WeaponTailHostOwnership.Check(application, planning, result, query, evaluation);
     }
 }

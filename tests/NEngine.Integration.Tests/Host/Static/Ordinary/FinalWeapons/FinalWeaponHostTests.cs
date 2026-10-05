@@ -3,6 +3,7 @@ using NEngine.Admission.NativeFitting;
 using NEngine.Admission.Static;
 using NEngine.Host.Static;
 using NEngine.Integration.Tests.Host.Static.Ordinary.Numeric;
+using NEngine.Integration.Tests.Host.Static.Ordinary.WeaponTails;
 using NEngine.Integration.Tests.NativeFitting.FinalWeaponQualification;
 using NEngine.Integration.Tests.NativeFitting.FinalWeaponReference;
 using NEngine.Integration.Tests.NativeFitting.WeaponSourceReference;
@@ -33,9 +34,9 @@ public sealed class FinalWeaponHostTests
         var graph = replay?.GraphAdmission ?? value!.GraphAdmission!;
         var evaluation = replay?.Explanation?.Evaluation ?? value!.Evaluation!;
         Assert.Equal(EveOrdinaryChargeStatus.LimitedComplete, charge.Status);
-        FinalWeaponAssertions.Plan(result.Plan, charge, JsonNode.Parse(input)!.AsObject());
-        FinalWeaponAssertions.Outcome(FinalWeaponAssertions.Frozen(id), result);
-        NumericHostAssertions.Ownership(app, planning, result, graph.Query!, evaluation);
+        WeaponTailHostLayout.Plan(result.Plan, charge, JsonNode.Parse(input)!.AsObject());
+        WeaponTailHostOutcome.FinalReference(FinalWeaponAssertions.Frozen(id), result);
+        WeaponTailHostOwnership.Check(app, planning, result, graph.Query!, evaluation);
         FinalWeaponAssertions.Sources(result, graph.Query!, FinalWeaponAssertions.Frozen(id)["Analysis"],
             replay?.Explanation);
         Assert.Equal(result.PermitsUserReads ? EveNativeStaticState.Evaluated
