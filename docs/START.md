@@ -18,8 +18,9 @@ T168完整六例混合参考f66b3e8d已具体批准、机械发布并接受，�
 主控已亲审产物、当前202项定向和完整2918项断言，两个成果已正式接受；旧candidate身份保留。
 完整主线失败回执保留，旧交错控制已沿原图条件session最窄修正，原所有实质断言保持。
 自然成功及不兼容弹药拒绝的公开Host/完整输出已实际可达，T171接真实普通Files/CLI。
-T171普通Files/CLI与T172空无人机三资源后缀按真实pin分域施工；T172不改变当前Scope4/default Host。
-171/172接受后另卡接默认Scope5，沿同图/session与完整输出验证，不将裸规则称为默认能力。
+T171普通Files/CLI与T172空无人机三资源后缀已精确集成；当前默认Host仍Scope4。
+组合开发检查208实际Passed；固定候选只供T173下一层接默认Scope5，主线完整验收并行。
+原存盘失败保留、恢复身份见storage-recovery；不将定向通过或裸规则称为默认接受。
 不重捕获已有参考，不把定向通过、候选或局部闭环称完整产品。
 已完成代码与当前范围见 LEDGER.json；运行状态由 `python scripts/board.py coordinator` 核对。
 主控先读 docs/COORDINATOR.md、docs/plan/next-wave.md 和 T900，再定向读当前任务卡。
