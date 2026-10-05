@@ -1,0 +1,8 @@
+{
+  "manifest_sha256": "01cb8e941f0f0d4e5156860b69ade4b3c397952a30b8bc9d153694b40dbfc63d",
+  "consumer_only_capture_matches": true,
+  "current_runtime_matches": false,
+  "published_manifest_sha256": "01cb8e941f0f0d4e5156860b69ade4b3c397952a30b8bc9d153694b40dbfc63d",
+  "published_historical_dll_bytes": "historical runtime capture.dll",
+  "changed_capture_source_inspect_exit": 1
+}

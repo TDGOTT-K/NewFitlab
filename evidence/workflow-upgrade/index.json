@@ -1,0 +1,54 @@
+[
+  {
+    "kind": "dev-build",
+    "original": "artifacts/probes/29b87cec91494a27b410e4543364641f",
+    "archive": "evidence/workflow-upgrade/dev-build",
+    "acceptance_evidence": false
+  },
+  {
+    "kind": "dev-test",
+    "original": "artifacts/probes/90112ef611fd4b2caccda45c80fabc1f",
+    "archive": "evidence/workflow-upgrade/dev-test",
+    "acceptance_evidence": false
+  },
+  {
+    "kind": "reference-bundle",
+    "original": "artifacts/probes/10a127d98f6c4dc48350d355ecdc6fd4",
+    "archive": "evidence/workflow-upgrade/reference-bundle",
+    "acceptance_evidence": false
+  },
+  {
+    "kind": "reference-cli",
+    "original": "artifacts/probes/6edd9129e81546c8b3a31711f7815671",
+    "archive": "evidence/workflow-upgrade/reference-cli",
+    "acceptance_evidence": false
+  },
+  {
+    "kind": "worker-stop",
+    "original": "artifacts/probes/81bd9df0426b4372976b235ec30cf056",
+    "archive": "evidence/workflow-upgrade/worker-stop",
+    "acceptance_evidence": false
+  },
+  {
+    "limitations": [
+      "Developer receipts preserve their original run identities; copied receipts are archives, not new executions.",
+      "Worker lifecycle tested with actual Python process substitutes; native Codex tested with --version only.",
+      "Reference bundle uses small file and binary fixtures; no new EVE capture was performed.",
+      "Historical throughput uses approximate old worker timestamps; it is not a post-upgrade speed benchmark."
+    ]
+  },
+  {
+    "current_source_verification": {
+      "build": "evidence/build-5240961ca816/result.json",
+      "tooling": "evidence/tooling-4bde335b9e95/result.json",
+      "dotnet": "evidence/dotnet-b6ba84abc856/result.json"
+    },
+    "retained_failed_runs": [
+      "evidence/tooling-a1694e548d43",
+      "evidence/tooling-e8d34e8d1600",
+      "evidence/handoff-2eebcec0ca9e",
+      "evidence/build-3557761c2e8b"
+    ],
+    "failure_meaning": "Original failed/incomplete executions are retained, not rewritten as successful; later receipts record fixes."
+  }
+]

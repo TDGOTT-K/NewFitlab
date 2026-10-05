@@ -1,0 +1,1347 @@
+{
+  "schema": 1,
+  "window": {
+    "start": 1791136800.0,
+    "end": 1791154604,
+    "hours": 4.945555555555556
+  },
+  "workers": {
+    "concurrency": {
+      "peak": 3,
+      "mean_over_window": 1.074045,
+      "process_minutes": 318.704891,
+      "occupied_wall_minutes": 237.661,
+      "wall_minutes_by_concurrency": {
+        "0": 59.072333,
+        "1": 177.303557,
+        "2": 39.670996,
+        "3": 20.686448
+      }
+    },
+    "counts": {
+      "exit_missing": 2,
+      "unknown": 2,
+      "returned_success": 5,
+      "approximate": 7,
+      "returned_failure": 2
+    },
+    "process_minutes_by_work_kind": {
+      "implementation": 92.003349,
+      "reference": 192.183669,
+      "tooling": 34.517873,
+      "unknown": 0
+    },
+    "exact_process_minutes_by_work_kind": {
+      "implementation": 0,
+      "reference": 0,
+      "tooling": 0,
+      "unknown": 0
+    },
+    "approximate_process_minutes_by_work_kind": {
+      "implementation": 92.003349,
+      "reference": 192.183669,
+      "tooling": 34.517873,
+      "unknown": 0
+    },
+    "runs": [
+      {
+        "id": "directory:T103-reconcile",
+        "task": null,
+        "work_kind": "unknown",
+        "kind_source": "current_task",
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\workboard-runs\\T103-reconcile",
+        "state": "exit_missing",
+        "start": null,
+        "end": null,
+        "timing": "unknown",
+        "window_process_minutes": null
+      },
+      {
+        "id": "directory:T112-reconcile",
+        "task": null,
+        "work_kind": "unknown",
+        "kind_source": "current_task",
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\workboard-runs\\T112-reconcile",
+        "state": "exit_missing",
+        "start": null,
+        "end": null,
+        "timing": "unknown",
+        "window_process_minutes": null
+      },
+      {
+        "id": "T153:1",
+        "task": "T153",
+        "work_kind": "implementation",
+        "kind_source": "current_task",
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\workboard-runs\\T153-1",
+        "state": "returned_success",
+        "start": 1791136910.190851,
+        "end": 1791139318.6289115,
+        "timing": "approximate",
+        "claim_state": "accepted",
+        "window_process_minutes": 40.140634
+      },
+      {
+        "id": "T154:1",
+        "task": "T154",
+        "work_kind": "tooling",
+        "kind_source": "current_task",
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\workboard-runs\\T154-1",
+        "state": "returned_success",
+        "start": 1791136944.6958168,
+        "end": 1791139015.7681954,
+        "timing": "approximate",
+        "claim_state": "accepted",
+        "window_process_minutes": 34.517873
+      },
+      {
+        "id": "T155:1",
+        "task": "T155",
+        "work_kind": "reference",
+        "kind_source": "current_task",
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\workboard-runs\\T155-1",
+        "state": "returned_success",
+        "start": 1791137774.5813453,
+        "end": 1791141969.4650877,
+        "timing": "approximate",
+        "claim_state": "accepted",
+        "window_process_minutes": 69.914729
+      },
+      {
+        "id": "T156:1",
+        "task": "T156",
+        "work_kind": "implementation",
+        "kind_source": "current_task",
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\workboard-runs\\T156-1",
+        "state": "returned_success",
+        "start": 1791145279.4455483,
+        "end": 1791148299.8835344,
+        "timing": "approximate",
+        "claim_state": "accepted",
+        "window_process_minutes": 50.340633
+      },
+      {
+        "id": "T157:1",
+        "task": "T157",
+        "work_kind": "reference",
+        "kind_source": "current_task",
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\workboard-runs\\T157-1",
+        "state": "returned_success",
+        "start": 1791147143.6949446,
+        "end": 1791152456.3200796,
+        "timing": "approximate",
+        "claim_state": "accepted",
+        "window_process_minutes": 88.543752
+      },
+      {
+        "id": "T158:1",
+        "task": "T158",
+        "work_kind": "implementation",
+        "kind_source": "current_task",
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\workboard-runs\\T158-1",
+        "state": "returned_failure",
+        "start": 1791154512.6751003,
+        "end": 1791154698.8579571,
+        "timing": "approximate",
+        "claim_state": "blocked",
+        "window_process_minutes": 1.522082
+      },
+      {
+        "id": "T159:1",
+        "task": "T159",
+        "work_kind": "reference",
+        "kind_source": "current_task",
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\workboard-runs\\T159-1",
+        "state": "returned_failure",
+        "start": 1791152580.4887583,
+        "end": 1791154698.7308033,
+        "timing": "approximate",
+        "claim_state": "blocked",
+        "window_process_minutes": 33.725187
+      }
+    ],
+    "rows_truncated": false
+  },
+  "validation": {
+    "counts": {
+      "waiting": 0,
+      "running": 0,
+      "failed": 5,
+      "finished": 129,
+      "not_started": 1,
+      "orphan_running": 2,
+      "interrupted": 0,
+      "unknown": 0,
+      "finished_result_unknown": 127,
+      "wait_time_unknown": 0,
+      "run_time_unknown": 0,
+      "orphan_tail_unknown": 2
+    },
+    "wait": {
+      "peak": 2,
+      "mean_over_window": 0.103343,
+      "process_minutes": 30.665373,
+      "occupied_wall_minutes": 26.954118,
+      "wall_minutes_by_concurrency": {
+        "0": 269.779215,
+        "1": 23.242863,
+        "2": 3.711255
+      }
+    },
+    "run": {
+      "peak": 2,
+      "mean_over_window": 0.498644,
+      "process_minutes": 147.964367,
+      "occupied_wall_minutes": 134.689012,
+      "wall_minutes_by_concurrency": {
+        "0": 162.044322,
+        "1": 121.413657,
+        "2": 13.275355
+      }
+    },
+    "receipts": [
+      {
+        "id": "001f9b2b0f734413916b93d7a55369a5",
+        "name": "probe",
+        "lane": "light",
+        "state": "finished",
+        "failed": true,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\001f9b2b0f734413916b93d7a55369a5.json",
+        "requested": 1791137799.4821725,
+        "acquired": 1791137799.6005344,
+        "finished": 1791137808.6471567
+      },
+      {
+        "id": "0165dabe4fde4ce2b79ebaf85baab7c7",
+        "name": "probe",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\0165dabe4fde4ce2b79ebaf85baab7c7.json",
+        "requested": 1791137681.9644074,
+        "acquired": 1791137682.020523,
+        "finished": 1791137686.3969564
+      },
+      {
+        "id": "016f626d4c0348d998258929611fd0e0",
+        "name": "dotnet",
+        "lane": "heavy",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\016f626d4c0348d998258929611fd0e0.json",
+        "requested": 1791140711.6287498,
+        "acquired": 1791140711.6857011,
+        "finished": 1791141255.0817938
+      },
+      {
+        "id": "01a532e4571241e7b51d7a526bfaa95f",
+        "name": "probe",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\01a532e4571241e7b51d7a526bfaa95f.json",
+        "requested": 1791144679.0282242,
+        "acquired": 1791144679.1177294,
+        "finished": 1791144687.0943632
+      },
+      {
+        "id": "0340bf9405d545f99916a9e1262f7e8d",
+        "name": "build",
+        "lane": "heavy",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\0340bf9405d545f99916a9e1262f7e8d.json",
+        "requested": 1791149541.8136637,
+        "acquired": 1791149541.877935,
+        "finished": 1791149592.75407
+      },
+      {
+        "id": "07257e2eacca41468f382c4f77f4759f",
+        "name": "probe",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\07257e2eacca41468f382c4f77f4759f.json",
+        "requested": 1791141424.7078645,
+        "acquired": 1791141424.784074,
+        "finished": 1791141460.0370047
+      },
+      {
+        "id": "0cc8de76dea248fc99f847794c4552d2",
+        "name": "probe",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\0cc8de76dea248fc99f847794c4552d2.json",
+        "requested": 1791137696.9462628,
+        "acquired": 1791137697.0105436,
+        "finished": 1791137721.0570438
+      },
+      {
+        "id": "0e5b865d0f4e48ec82073ee898f910a5",
+        "name": "prepare",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\0e5b865d0f4e48ec82073ee898f910a5.json",
+        "requested": 1791149191.8769782,
+        "acquired": 1791149191.9496424,
+        "finished": 1791149204.4263132
+      },
+      {
+        "id": "10d6ae94d0e2429bb5537f9cf8b25f71",
+        "name": "probe",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\10d6ae94d0e2429bb5537f9cf8b25f71.json",
+        "requested": 1791147481.2855756,
+        "acquired": 1791147481.415997,
+        "finished": 1791147500.3970833
+      },
+      {
+        "id": "1136a0840d3d4e2f956d9ce0f8f4f2a9",
+        "name": "probe",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\1136a0840d3d4e2f956d9ce0f8f4f2a9.json",
+        "requested": 1791137480.4075496,
+        "acquired": 1791137480.4786255,
+        "finished": 1791137494.3362806
+      },
+      {
+        "id": "13ba93f0fdbd4b088ee6cddfec3dde97",
+        "name": "probe",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\13ba93f0fdbd4b088ee6cddfec3dde97.json",
+        "requested": 1791146753.0513992,
+        "acquired": 1791146753.1317248,
+        "finished": 1791146757.3321292
+      },
+      {
+        "id": "14a6336ea006455d8e0108d3ceef26ea",
+        "name": "probe",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\14a6336ea006455d8e0108d3ceef26ea.json",
+        "requested": 1791153679.5352762,
+        "acquired": 1791153679.673393,
+        "finished": 1791153705.5732696
+      },
+      {
+        "id": "14ea87d7940e4629b2ac908160724f3d",
+        "name": "build",
+        "lane": "heavy",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\14ea87d7940e4629b2ac908160724f3d.json",
+        "requested": 1791137726.1704123,
+        "acquired": 1791137726.2448356,
+        "finished": 1791137760.818523
+      },
+      {
+        "id": "1c72b4b4c050449aa421a07ec1218dfd",
+        "name": "probe",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\1c72b4b4c050449aa421a07ec1218dfd.json",
+        "requested": 1791137929.990083,
+        "acquired": 1791137930.127477,
+        "finished": 1791137974.5335743
+      },
+      {
+        "id": "1e71f834213541d0a098f0bbde0a4ac9",
+        "name": "prepare",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\1e71f834213541d0a098f0bbde0a4ac9.json",
+        "requested": 1791143100.2574756,
+        "acquired": 1791143100.308301,
+        "finished": 1791143110.105506
+      },
+      {
+        "id": "1ecf6e6023704a1788c9096f0827b209",
+        "name": "probe",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\1ecf6e6023704a1788c9096f0827b209.json",
+        "requested": 1791149649.1637719,
+        "acquired": 1791149649.236767,
+        "finished": 1791149654.93371
+      },
+      {
+        "id": "20fcc8d4428746869e4cb1b1228ad1fc",
+        "name": "handoff",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\20fcc8d4428746869e4cb1b1228ad1fc.json",
+        "requested": 1791139295.7641659,
+        "acquired": 1791139295.876514,
+        "finished": 1791139363.2888055
+      },
+      {
+        "id": "227b4d0470be4ad0aff002e7ea6b5b44",
+        "name": "build",
+        "lane": "heavy",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\227b4d0470be4ad0aff002e7ea6b5b44.json",
+        "requested": 1791146880.4225478,
+        "acquired": 1791146880.499255,
+        "finished": 1791146911.679258
+      },
+      {
+        "id": "265cfea01780448c8bbfc120560bae4d",
+        "name": "probe",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\265cfea01780448c8bbfc120560bae4d.json",
+        "requested": 1791153416.0131493,
+        "acquired": 1791153416.1565833,
+        "finished": 1791153423.5196903
+      },
+      {
+        "id": "26761f663dd749fc8b6f5fa40734e4da",
+        "name": "probe",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\26761f663dd749fc8b6f5fa40734e4da.json",
+        "requested": 1791138840.4583952,
+        "acquired": 1791138840.5396545,
+        "finished": 1791138844.2794132
+      },
+      {
+        "id": "29e5aa8107314f018b32ef33362786de",
+        "name": "tooling",
+        "lane": "heavy",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\29e5aa8107314f018b32ef33362786de.json",
+        "requested": 1791148442.4232104,
+        "acquired": 1791148477.0354116,
+        "finished": 1791148690.584552
+      },
+      {
+        "id": "2aefa4e8e69c44a2baacae90c9d300d7",
+        "name": "prepare",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\2aefa4e8e69c44a2baacae90c9d300d7.json",
+        "requested": 1791143954.7445421,
+        "acquired": 1791144168.2219484,
+        "finished": 1791144176.517546
+      },
+      {
+        "id": "2e54f4b9de3c4e718b08f0d869c574d4",
+        "name": "prepare",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\2e54f4b9de3c4e718b08f0d869c574d4.json",
+        "requested": 1791147117.5550916,
+        "acquired": 1791147117.7125828,
+        "finished": 1791147143.6924365
+      },
+      {
+        "id": "2fad234eeeed4a7ba927ec7f6d82c1bf",
+        "name": "tooling",
+        "lane": "heavy",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\2fad234eeeed4a7ba927ec7f6d82c1bf.json",
+        "requested": 1791139372.3194828,
+        "acquired": 1791139372.3783798,
+        "finished": 1791139551.5009856
+      },
+      {
+        "id": "307255c9b29d4c9888d454e121a83a6f",
+        "name": "probe",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\307255c9b29d4c9888d454e121a83a6f.json",
+        "requested": 1791149107.119898,
+        "acquired": 1791149107.1825728,
+        "finished": 1791149131.9775174
+      },
+      {
+        "id": "340d130cdac4438f887bc5a724248122",
+        "name": "probe",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\340d130cdac4438f887bc5a724248122.json",
+        "requested": 1791147536.977482,
+        "acquired": 1791147537.0706902,
+        "finished": 1791147546.0129378
+      },
+      {
+        "id": "35e999cc69f24b948128bff4eb13ba7e",
+        "name": "build",
+        "lane": "heavy",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\35e999cc69f24b948128bff4eb13ba7e.json",
+        "requested": 1791152994.0375566,
+        "acquired": 1791152994.1259973,
+        "finished": 1791153026.5784466
+      },
+      {
+        "id": "363c3b83fc994f699be328a21e5da30f",
+        "name": "prepare",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\363c3b83fc994f699be328a21e5da30f.json",
+        "requested": 1791153563.6841075,
+        "acquired": 1791153587.5903363,
+        "finished": 1791153602.1366262
+      },
+      {
+        "id": "37d5e86c904b4654aeaa0a3f9cc4cc5d",
+        "name": "probe",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\37d5e86c904b4654aeaa0a3f9cc4cc5d.json",
+        "requested": 1791144363.1693408,
+        "acquired": 1791144363.2323003,
+        "finished": 1791144371.3231454
+      },
+      {
+        "id": "381e8721e9614a809aab2986d66c01e8",
+        "name": "probe",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\381e8721e9614a809aab2986d66c01e8.json",
+        "requested": 1791142674.9331734,
+        "acquired": 1791142675.0000772,
+        "finished": 1791142685.6691637
+      },
+      {
+        "id": "38c15904f93a480680463e84a1717e06",
+        "name": "prepare",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\38c15904f93a480680463e84a1717e06.json",
+        "requested": 1791140513.671197,
+        "acquired": 1791140513.7400687,
+        "finished": 1791140523.6440613
+      },
+      {
+        "id": "39c5a51d8b7246019ff8fe8d51f486ab",
+        "name": "prepare",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\39c5a51d8b7246019ff8fe8d51f486ab.json",
+        "requested": 1791147791.524955,
+        "acquired": 1791147791.6151063,
+        "finished": 1791147801.5833225
+      },
+      {
+        "id": "3f15d0d83d9d45b6887b89310793056f",
+        "name": "probe",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\3f15d0d83d9d45b6887b89310793056f.json",
+        "requested": 1791148017.2562923,
+        "acquired": 1791148017.4023616,
+        "finished": 1791148021.8086011
+      },
+      {
+        "id": "3fe36f6733934317a7986c14118eae1b",
+        "name": "probe",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\3fe36f6733934317a7986c14118eae1b.json",
+        "requested": 1791154345.6723433,
+        "acquired": 1791154345.7579072,
+        "finished": 1791154358.0570369
+      },
+      {
+        "id": "423890675a7142299d2bed4331bb2159",
+        "name": "probe",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\423890675a7142299d2bed4331bb2159.json",
+        "requested": 1791153265.414213,
+        "acquired": 1791153265.5019646,
+        "finished": 1791153269.8435583
+      },
+      {
+        "id": "44075952a7db4b4f92a0e7ae051c3e28",
+        "name": "probe",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\44075952a7db4b4f92a0e7ae051c3e28.json",
+        "requested": 1791153530.0551274,
+        "acquired": 1791153530.2767308,
+        "finished": 1791153587.2634509
+      },
+      {
+        "id": "451c32c9f1d34eb0a13ebeefe2f7dce2",
+        "name": "probe",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\451c32c9f1d34eb0a13ebeefe2f7dce2.json",
+        "requested": 1791140106.0047867,
+        "acquired": 1791140106.1591017,
+        "finished": 1791140144.8724525
+      },
+      {
+        "id": "46af8142fb56487eb99cb7b26c8cb4c7",
+        "name": "probe",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\46af8142fb56487eb99cb7b26c8cb4c7.json",
+        "requested": 1791137517.1649845,
+        "acquired": 1791137517.2947023,
+        "finished": 1791137527.6681986
+      },
+      {
+        "id": "46f652b57cbe4bdcad93429c8ac01330",
+        "name": "build",
+        "lane": "heavy",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\46f652b57cbe4bdcad93429c8ac01330.json",
+        "requested": 1791143451.6278186,
+        "acquired": 1791143451.688207,
+        "finished": 1791143472.2486436
+      },
+      {
+        "id": "474a86cf8db74dce802d733885a1dd44",
+        "name": "prepare",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\474a86cf8db74dce802d733885a1dd44.json",
+        "requested": 1791152810.6963968,
+        "acquired": 1791152810.7587705,
+        "finished": 1791152821.6001034
+      },
+      {
+        "id": "489c377dfbc24135a4a2d5bfb52fa934",
+        "name": "prepare",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\489c377dfbc24135a4a2d5bfb52fa934.json",
+        "requested": 1791138513.4327433,
+        "acquired": 1791138513.491862,
+        "finished": 1791138522.5145261
+      },
+      {
+        "id": "4ca22c53514040d78a584765f5b44194",
+        "name": "dotnet",
+        "lane": "heavy",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\4ca22c53514040d78a584765f5b44194.json",
+        "requested": 1791149726.7441304,
+        "acquired": 1791149726.8188424,
+        "finished": 1791150370.8266015
+      },
+      {
+        "id": "4d4dc7075b7e436baab21bb112d44cbc",
+        "name": "probe",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\4d4dc7075b7e436baab21bb112d44cbc.json",
+        "requested": 1791148616.0543976,
+        "acquired": 1791148616.1636834,
+        "finished": 1791148621.531638
+      },
+      {
+        "id": "4de94acac180455d911dc0bcf2aa8f2d",
+        "name": "handoff",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\4de94acac180455d911dc0bcf2aa8f2d.json",
+        "requested": 1791146030.8783722,
+        "acquired": 1791146031.0073435,
+        "finished": 1791146102.1352077
+      },
+      {
+        "id": "53819500a67c4977badf9f0e87414645",
+        "name": "build",
+        "lane": "heavy",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\53819500a67c4977badf9f0e87414645.json",
+        "requested": 1791151043.8056512,
+        "acquired": 1791151352.0804617,
+        "finished": 1791151381.7556388
+      },
+      {
+        "id": "53930a8936dc40f38f5b0cf97ff67ddc",
+        "name": "build",
+        "lane": "heavy",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\53930a8936dc40f38f5b0cf97ff67ddc.json",
+        "requested": 1791150569.355841,
+        "acquired": 1791150569.441454,
+        "finished": 1791150591.7000196
+      },
+      {
+        "id": "5465aa6bc60d4c0ca29642db95a84ecc",
+        "name": "handoff",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\5465aa6bc60d4c0ca29642db95a84ecc.json",
+        "requested": 1791137529.8286717,
+        "acquired": 1791137529.917831,
+        "finished": 1791137594.1978781
+      },
+      {
+        "id": "5a6137ad8d134571adefb3ad30cf2ee6",
+        "name": "handoff",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\5a6137ad8d134571adefb3ad30cf2ee6.json",
+        "requested": 1791147072.3414383,
+        "acquired": 1791147627.988383,
+        "finished": 1791147702.603071
+      },
+      {
+        "id": "5b266e5b2f574f89b5549472bf8f695a",
+        "name": "probe",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\5b266e5b2f574f89b5549472bf8f695a.json",
+        "requested": 1791153739.1232584,
+        "acquired": 1791153739.2450736,
+        "finished": 1791153777.47323
+      },
+      {
+        "id": "62daa844157d47b2847a182a5e56d834",
+        "name": "probe",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\62daa844157d47b2847a182a5e56d834.json",
+        "requested": 1791144788.662625,
+        "acquired": 1791144806.4275398,
+        "finished": 1791144828.2348316
+      },
+      {
+        "id": "65ba01ca717944328c3a9220b97056c8",
+        "name": "probe",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\65ba01ca717944328c3a9220b97056c8.json",
+        "requested": 1791148593.5485451,
+        "acquired": 1791148593.6302226,
+        "finished": 1791148597.899589
+      },
+      {
+        "id": "668a931f9b7c488ababfedbee8d5b018",
+        "name": "prepare",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\668a931f9b7c488ababfedbee8d5b018.json",
+        "requested": 1791138393.958542,
+        "acquired": 1791138394.0647943,
+        "finished": 1791138417.6885097
+      },
+      {
+        "id": "675c37a998ab425f85799cbe0065cafe",
+        "name": "handoff",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\675c37a998ab425f85799cbe0065cafe.json",
+        "requested": 1791152329.5830896,
+        "acquired": 1791152329.6836364,
+        "finished": 1791152357.301703
+      },
+      {
+        "id": "6772bbd56c774003ad941936a7cec618",
+        "name": "dotnet",
+        "lane": "heavy",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\6772bbd56c774003ad941936a7cec618.json",
+        "requested": 1791153328.5176284,
+        "acquired": 1791153328.5911422,
+        "finished": 1791154046.288275
+      },
+      {
+        "id": "681e3f92585d478a868a6377e9c2dd9d",
+        "name": "dotnet",
+        "lane": "heavy",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\681e3f92585d478a868a6377e9c2dd9d.json",
+        "requested": 1791143472.2922368,
+        "acquired": 1791143472.3588674,
+        "finished": 1791143991.7805178
+      },
+      {
+        "id": "6827088e900b4169a8bf0765660deeca",
+        "name": "probe",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\6827088e900b4169a8bf0765660deeca.json",
+        "requested": 1791138800.5744092,
+        "acquired": 1791138800.6435738,
+        "finished": 1791138812.9788074
+      },
+      {
+        "id": "6979c0facad3405aaed3625c3f642463",
+        "name": "handoff",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\6979c0facad3405aaed3625c3f642463.json",
+        "requested": 1791141661.5321984,
+        "acquired": 1791141661.602466,
+        "finished": 1791141718.4414217
+      },
+      {
+        "id": "6d6c535b816449c0aca98fdeedaed925",
+        "name": "probe",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\6d6c535b816449c0aca98fdeedaed925.json",
+        "requested": 1791148053.3079908,
+        "acquired": 1791148053.3742924,
+        "finished": 1791148058.4213667
+      },
+      {
+        "id": "6eaa8293f7ac4ac083314fdca9473451",
+        "name": "dotnet",
+        "lane": "heavy",
+        "state": "orphan_running",
+        "failed": true,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\6eaa8293f7ac4ac083314fdca9473451.json",
+        "requested": 1791137802.4012873,
+        "acquired": 1791137802.4648771,
+        "finished": 1791138469.6737187
+      },
+      {
+        "id": "6fb626aa7f2e403e8008be8f3d4dc649",
+        "name": "probe",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\6fb626aa7f2e403e8008be8f3d4dc649.json",
+        "requested": 1791148265.1827,
+        "acquired": 1791148265.2553484,
+        "finished": 1791148271.9610012
+      },
+      {
+        "id": "76b5b6adb4d9446493049a1ee09f57fd",
+        "name": "probe",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\76b5b6adb4d9446493049a1ee09f57fd.json",
+        "requested": 1791145661.135985,
+        "acquired": 1791145661.2248435,
+        "finished": 1791145667.001163
+      },
+      {
+        "id": "76d339548f324dda8b6382ea336aa3fb",
+        "name": "probe",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\76d339548f324dda8b6382ea336aa3fb.json",
+        "requested": 1791137269.559622,
+        "acquired": 1791137269.635563,
+        "finished": 1791137273.5444913
+      },
+      {
+        "id": "77494e27a7b849c0963f72767620d57f",
+        "name": "probe",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\77494e27a7b849c0963f72767620d57f.json",
+        "requested": 1791141996.8559258,
+        "acquired": 1791141996.913758,
+        "finished": 1791142006.1923451
+      },
+      {
+        "id": "783ce5e37ca74392ae01508bc95b3deb",
+        "name": "handoff",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\783ce5e37ca74392ae01508bc95b3deb.json",
+        "requested": 1791146720.1729884,
+        "acquired": 1791146720.258116,
+        "finished": 1791146784.627277
+      },
+      {
+        "id": "79851cc4971a4c878488f10a35db9552",
+        "name": "probe",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\79851cc4971a4c878488f10a35db9552.json",
+        "requested": 1791149489.3424416,
+        "acquired": 1791149489.4304821,
+        "finished": 1791149503.49335
+      },
+      {
+        "id": "7b6636d6910a46308cb4911f34b46f0e",
+        "name": "probe",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\7b6636d6910a46308cb4911f34b46f0e.json",
+        "requested": 1791148604.074902,
+        "acquired": 1791148604.167231,
+        "finished": 1791148609.5628734
+      },
+      {
+        "id": "8164bba76146484d804de6974125f803",
+        "name": "probe",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\8164bba76146484d804de6974125f803.json",
+        "requested": 1791149164.970362,
+        "acquired": 1791149165.0777102,
+        "finished": 1791149178.1778893
+      },
+      {
+        "id": "821acfc0b6ec41ddbfe4af14f67aa6ab",
+        "name": "probe",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\821acfc0b6ec41ddbfe4af14f67aa6ab.json",
+        "requested": 1791150964.884906,
+        "acquired": 1791150965.1892245,
+        "finished": 1791151003.831366
+      },
+      {
+        "id": "8258c881f4474f498bb1602cdaffb4c5",
+        "name": "patched-oracle",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\8258c881f4474f498bb1602cdaffb4c5.json",
+        "requested": 1791138024.4975407,
+        "acquired": 1791138024.6045015,
+        "finished": 1791138059.309512
+      },
+      {
+        "id": "8277cf13b415480b8d9b124ab38b32d8",
+        "name": "probe",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\8277cf13b415480b8d9b124ab38b32d8.json",
+        "requested": 1791142240.1475723,
+        "acquired": 1791142240.216469,
+        "finished": 1791142249.41866
+      },
+      {
+        "id": "83d50bd0a3c149adb87739eb16e5f28f",
+        "name": "probe",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\83d50bd0a3c149adb87739eb16e5f28f.json",
+        "requested": 1791137432.004573,
+        "acquired": 1791137432.0817997,
+        "finished": 1791137534.9205527
+      },
+      {
+        "id": "86999b85501c43d8a0e3da67707bfae3",
+        "name": "probe",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\86999b85501c43d8a0e3da67707bfae3.json",
+        "requested": 1791139920.2456725,
+        "acquired": 1791139920.311116,
+        "finished": 1791139925.5988634
+      },
+      {
+        "id": "873d0d077bb64e11baa2b83816378d38",
+        "name": "probe",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\873d0d077bb64e11baa2b83816378d38.json",
+        "requested": 1791139848.6893184,
+        "acquired": 1791139848.7485673,
+        "finished": 1791139865.0143986
+      },
+      {
+        "id": "89d46ccf37ad472c857bd15121cd8e3f",
+        "name": "probe",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\89d46ccf37ad472c857bd15121cd8e3f.json",
+        "requested": 1791138571.6200678,
+        "acquired": 1791138571.674646,
+        "finished": 1791138575.968422
+      },
+      {
+        "id": "89f28a2785094d90ab74f08f37684c85",
+        "name": "prepare",
+        "lane": "light",
+        "state": "finished",
+        "failed": true,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\89f28a2785094d90ab74f08f37684c85.json",
+        "requested": 1791140117.2593403,
+        "acquired": 1791140117.3549023,
+        "finished": 1791140302.681637
+      },
+      {
+        "id": "8a5ff311b7934ca7a272fb7a48996f53",
+        "name": "prepare",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\8a5ff311b7934ca7a272fb7a48996f53.json",
+        "requested": 1791137758.2082753,
+        "acquired": 1791137758.3255877,
+        "finished": 1791137774.5803463
+      },
+      {
+        "id": "8cb409504cca4c42903b30382d037827",
+        "name": "prepare",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\8cb409504cca4c42903b30382d037827.json",
+        "requested": 1791152560.1164885,
+        "acquired": 1791152560.1911511,
+        "finished": 1791152580.4872494
+      },
+      {
+        "id": "8ee503a1d0204fd7bef7048d887e9092",
+        "name": "probe",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\8ee503a1d0204fd7bef7048d887e9092.json",
+        "requested": 1791149198.212848,
+        "acquired": 1791149198.3998003,
+        "finished": 1791149204.3524215
+      },
+      {
+        "id": "9144af1b56af4fc5aacacdea9844493a",
+        "name": "probe",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\9144af1b56af4fc5aacacdea9844493a.json",
+        "requested": 1791154422.863967,
+        "acquired": 1791154423.747357,
+        "finished": 1791154447.7752964
+      },
+      {
+        "id": "91efd3fe48344141b2a357570a487dcf",
+        "name": "probe",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\91efd3fe48344141b2a357570a487dcf.json",
+        "requested": 1791150421.4743738,
+        "acquired": 1791150421.5720844,
+        "finished": 1791150431.4090805
+      },
+      {
+        "id": "93e53178d0be4411a251915d1a7c1dea",
+        "name": "probe",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\93e53178d0be4411a251915d1a7c1dea.json",
+        "requested": 1791148138.537234,
+        "acquired": 1791148138.6038485,
+        "finished": 1791148187.3456726
+      },
+      {
+        "id": "9598cb49242f459f89bac89d1de5415c",
+        "name": "probe",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\9598cb49242f459f89bac89d1de5415c.json",
+        "requested": 1791146444.5770097,
+        "acquired": 1791146444.6459055,
+        "finished": 1791146511.825003
+      },
+      {
+        "id": "97593b93797b47b59a77d3e813468aaa",
+        "name": "probe",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\97593b93797b47b59a77d3e813468aaa.json",
+        "requested": 1791154078.1428216,
+        "acquired": 1791154078.2263463,
+        "finished": 1791154081.6061237
+      },
+      {
+        "id": "98bcb4aa1f1a4a0a85ef125376d0fbc2",
+        "name": "dotnet",
+        "lane": "heavy",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\98bcb4aa1f1a4a0a85ef125376d0fbc2.json",
+        "requested": 1791150689.0640259,
+        "acquired": 1791150689.1231337,
+        "finished": 1791151351.8488235
+      },
+      {
+        "id": "9e1ed0b31c1543c298e817104f91218e",
+        "name": "prepare",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\9e1ed0b31c1543c298e817104f91218e.json",
+        "requested": 1791154497.347607,
+        "acquired": 1791154497.4246116,
+        "finished": 1791154512.6631005
+      },
+      {
+        "id": "9eca998ea2e34665a45ecf62b4274594",
+        "name": "probe",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\9eca998ea2e34665a45ecf62b4274594.json",
+        "requested": 1791146477.3008394,
+        "acquired": 1791146511.9769216,
+        "finished": 1791146515.9709573
+      },
+      {
+        "id": "9ff7d5eefd9f49c998606cc20cf38f82",
+        "name": "tooling",
+        "lane": "heavy",
+        "state": "not_started",
+        "failed": true,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\9ff7d5eefd9f49c998606cc20cf38f82.json",
+        "requested": 1791138065.797738,
+        "acquired": null,
+        "finished": 1791138469.9841173
+      },
+      {
+        "id": "a01a2ddd09fb4a4b85cd3d5ffd9d0b6f",
+        "name": "probe",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\a01a2ddd09fb4a4b85cd3d5ffd9d0b6f.json",
+        "requested": 1791146811.5062973,
+        "acquired": 1791146811.5724454,
+        "finished": 1791146834.9355109
+      },
+      {
+        "id": "a3565802a3744d79a5967d4f1dcc0d6c",
+        "name": "probe",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\a3565802a3744d79a5967d4f1dcc0d6c.json",
+        "requested": 1791146297.8916776,
+        "acquired": 1791146297.961188,
+        "finished": 1791146346.3542588
+      },
+      {
+        "id": "a5829207cfc64801b7cd7d49c6a6af6c",
+        "name": "dotnet",
+        "lane": "heavy",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\a5829207cfc64801b7cd7d49c6a6af6c.json",
+        "requested": 1791146944.98016,
+        "acquired": 1791146945.0554187,
+        "finished": 1791147627.7422523
+      },
+      {
+        "id": "a9957ef6fdc34208909ea6ef162e511b",
+        "name": "probe",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\a9957ef6fdc34208909ea6ef162e511b.json",
+        "requested": 1791148627.6285903,
+        "acquired": 1791148627.7137005,
+        "finished": 1791148642.076539
+      },
+      {
+        "id": "acc596e798c94708b78041cf80143c11",
+        "name": "handoff",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\acc596e798c94708b78041cf80143c11.json",
+        "requested": 1791144747.0832021,
+        "acquired": 1791144747.1428034,
+        "finished": 1791144806.1462064
+      },
+      {
+        "id": "ad629d68519d4fcfa4909bb497b6c28f",
+        "name": "probe",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\ad629d68519d4fcfa4909bb497b6c28f.json",
+        "requested": 1791148808.1712565,
+        "acquired": 1791148821.7163968,
+        "finished": 1791148828.1734807
+      },
+      {
+        "id": "ae304693473f4826b0b7f57667874d34",
+        "name": "probe",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\ae304693473f4826b0b7f57667874d34.json",
+        "requested": 1791147708.850261,
+        "acquired": 1791147708.9268243,
+        "finished": 1791147714.958187
+      },
+      {
+        "id": "afea967ae7544946ac48c87913b83730",
+        "name": "probe",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\afea967ae7544946ac48c87913b83730.json",
+        "requested": 1791137422.7881758,
+        "acquired": 1791137422.8595517,
+        "finished": 1791137427.0434794
+      },
+      {
+        "id": "b0afc346c4b54909b8b18582ad2ff036",
+        "name": "prepare",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\b0afc346c4b54909b8b18582ad2ff036.json",
+        "requested": 1791136929.0684204,
+        "acquired": 1791136929.13626,
+        "finished": 1791136944.6938217
+      },
+      {
+        "id": "b23598c13dbf473f9e7aa122de8383d5",
+        "name": "prepare",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\b23598c13dbf473f9e7aa122de8383d5.json",
+        "requested": 1791151130.2837858,
+        "acquired": 1791151352.0804617,
+        "finished": 1791151361.914691
+      },
+      {
+        "id": "b23fbfd2022249c39cd26044f4f6bdb4",
+        "name": "probe",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\b23fbfd2022249c39cd26044f4f6bdb4.json",
+        "requested": 1791147747.4004066,
+        "acquired": 1791147747.5627909,
+        "finished": 1791147754.1646006
+      },
+      {
+        "id": "b2ba9acd5e5c49bfae1a763f58791d65",
+        "name": "probe",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\b2ba9acd5e5c49bfae1a763f58791d65.json",
+        "requested": 1791149553.5031075,
+        "acquired": 1791149553.5821335,
+        "finished": 1791149586.4156
+      },
+      {
+        "id": "b52ef1db4b4f41bca45ddfb15809a2d2",
+        "name": "handoff",
+        "lane": "light",
+        "state": "finished",
+        "failed": false,
+        "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\b52ef1db4b4f41bca45ddfb15809a2d2.json",
+        "requested": 1791148442.109433,
+        "acquired": 1791148442.209212,
+        "finished": 1791148476.8131177
+      }
+    ],
+    "rows_truncated": true
+  },
+  "review_queue": {
+    "count": 0,
+    "oldest_age_minutes": null,
+    "age_unknown": 0,
+    "tasks": [],
+    "rows_truncated": false
+  },
+  "coverage": {
+    "scan_limit_per_source": 4096,
+    "detail_limit": 100,
+    "scan_truncated": {
+      "workers": false,
+      "validation": false
+    },
+    "counts": {
+      "workers_entries_scanned": 72,
+      "missing_receipt": 2,
+      "worker_exit_missing": 2,
+      "worker_window_membership_unknown": 2,
+      "validation_entries_scanned": 180
+    },
+    "warnings_truncated": false
+  },
+  "warnings": [
+    {
+      "code": "missing_receipt",
+      "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\workboard-runs\\T103-reconcile\\request.json"
+    },
+    {
+      "code": "missing_receipt",
+      "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\workboard-runs\\T112-reconcile\\request.json"
+    }
+  ],
+  "meaning": "Process minutes count recorded process intervals, not coding time or accepted product work.",
+  "limitations": [
+    "Approximate timing aligns exit.seconds after preflight or request; launch gap unknown.",
+    "Missing end receipts do not prove liveness; recorded active states are unconfirmed.",
+    "Finished resources without outcome do not prove tests passed or expose all failures.",
+    "returned_proxy review age measures time since return, not the exact submission time.",
+    "Untimed receipts have unknown window membership; truncated scans omit records."
+  ]
+}

@@ -180,6 +180,18 @@
     "protocol": 2,
     "construction": "Pinned accepted artifacts or reviewed one-layer candidate; not final acceptance",
     "reference_tools": "docs/requests/T900/reference-bundle-contract.md",
-    "verification": "Current tooling/handoff evidence governs; actual new model lifecycle is not exercised by this upgrade"
+    "verification": {
+      "build": "evidence/build-5240961ca816/result.json",
+      "tooling": "evidence/tooling-4bde335b9e95/result.json",
+      "dotnet": "evidence/dotnet-b6ba84abc856/result.json",
+      "development_and_transport": "evidence/workflow-upgrade/index.json",
+      "handoff": "Inspect current handoff proof through board; this ledger does not self-reference its proof",
+      "limitations": [
+        "No formal model session was started/resumed by this upgrade.",
+        "Windows lifecycle exercised with real Python child/grandchild substitutes; native Codex only --version.",
+        "Reference bundle exercised with file/binary fixtures, not new EVE captures.",
+        "Actual production throughput after resuming the coordinator is not yet measured."
+      ]
+    }
   }
 }

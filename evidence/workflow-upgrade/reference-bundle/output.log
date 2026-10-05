@@ -1,0 +1,19 @@
+test_all_real_dependency_roles_change_invalidates_capture (test_reference_bundle.ReferenceBundleTests) ... ok
+test_candidate_cannot_be_inside_dependency_or_observation_tree (test_reference_bundle.ReferenceBundleTests) ... ok
+test_cli_identity_seal_inspect_publish_real_file_flow (test_reference_bundle.ReferenceBundleTests) ... ok
+test_consumers_and_rebuilt_dll_do_not_invalidate_capture_or_rewrite_history (test_reference_bundle.ReferenceBundleTests) ... ok
+test_dependency_tree_additions_and_deletions_are_detected (test_reference_bundle.ReferenceBundleTests) ... ok
+test_escaping_paths_are_rejected_before_writes (test_reference_bundle.ReferenceBundleTests) ... ok
+test_historical_evidence_changes_additions_and_deletions_are_rejected (test_reference_bundle.ReferenceBundleTests) ... ok
+test_outputs_changes_additions_and_deletions_invalidate_capture (test_reference_bundle.ReferenceBundleTests) ... ok
+test_publication_approval_corruption_is_rejected (test_reference_bundle.ReferenceBundleTests) ... ok
+test_publish_copies_every_byte_without_normalizing_json (test_reference_bundle.ReferenceBundleTests) ... ok
+test_removed_current_binaries_preserve_valid_history_and_capture (test_reference_bundle.ReferenceBundleTests) ... ok
+test_seal_and_publish_refuse_all_existing_destinations (test_reference_bundle.ReferenceBundleTests) ... ok
+test_seal_requires_matching_runtime_and_loaded_runtime_attestation (test_reference_bundle.ReferenceBundleTests) ... ok
+test_wrong_sha_target_or_author_cannot_publish (test_reference_bundle.ReferenceBundleTests) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 2.739s
+
+OK
