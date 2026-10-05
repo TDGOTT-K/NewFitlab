@@ -3789,6 +3789,7 @@
   },
   {
     "id": "T173",
+    "lifecycle": "historical",
     "title": "普通默认Scope5空无人机资源与Files/CLI闭环",
     "kind": "execution",
     "work_kind": "implementation",
@@ -4217,7 +4218,8 @@
       "tests/NEngine.Integration.Tests/Host/Static/Ordinary/Groups/GroupHostFailureTests.cs",
       "tests/NEngine.Integration.Tests/Host/Static/Ordinary/FinalWeapons/FinalWeaponHostTests.cs",
       "tests/NEngine.Integration.Tests/Host/Static/Ordinary/Numeric/NumericFixture.cs",
-      "tests/NEngine.Integration.Tests/NativeFitting/WeaponTailQualification/WeaponTailAssertions.cs"
+      "tests/NEngine.Integration.Tests/NativeFitting/WeaponTailQualification/WeaponTailAssertions.cs",
+      "tests/NEngine.Integration.Tests/Cli/Ordinary/EveOrdinaryStaticCliTests.cs"
     ],
     "outputs": [
       "tests/NEngine.Integration.Tests/Host/Static/Ordinary/EmptyDroneResources/EmptyDroneResourceHostTests.cs",
@@ -4598,6 +4600,270 @@
       "tests/NEngine.Integration.Tests/NativeFitting/EmptyDroneResourceQualification/EmptyDroneReachabilityTests.cs",
       "tests/NEngine.Integration.Tests/Host/Static/Ordinary/Output/OutputSchema.cs",
       "tests/NEngine.Integration.Tests/Host/Static/Ordinary/Output/OutputModelAssertions.cs"
+    ],
+    "read_budget_bytes": 300000,
+    "session_timeout_seconds": 18000,
+    "suites": [
+      "build",
+      "dotnet",
+      "handoff"
+    ]
+  },
+  {
+    "id": "T176",
+    "coordination": "ao",
+    "kind": "execution",
+    "work_kind": "implementation",
+    "title": "Scope6默认接线与独立Host/Files/CLI验证",
+    "card": "docs/tasks/T176.md",
+    "depends": [
+      "T173",
+      "T175",
+      "T174",
+      "T171",
+      "T170",
+      "T168",
+      "T119",
+      "T172",
+      "T169",
+      "T158",
+      "T146",
+      "T113",
+      "T114",
+      "T155",
+      "T147",
+      "T138",
+      "T120",
+      "T117",
+      "T129"
+    ],
+    "consumes": {
+      "T173": {
+        "allow_candidate": true,
+        "paths": [
+          "src/NEngine.Host/Static/Ordinary/EveOrdinaryStaticService.cs",
+          "docs/specs/native-ordinary-empty-drone-resource-host.md",
+          "docs/requests/T173/default-cli-scope-migration.md",
+          "tests/NEngine.Integration.Tests/Host/Static/Ordinary/WeaponTails/WeaponTailHostLayout.cs",
+          "tests/NEngine.Integration.Tests/Host/Static/Ordinary/WeaponTails/WeaponTailHostOutcome.cs",
+          "tests/NEngine.Integration.Tests/Host/Static/Ordinary/WeaponTails/WeaponTailHostTests.cs",
+          "tests/NEngine.Integration.Tests/Host/Static/Ordinary/WeaponTails/WeaponTailHostFailureTests.cs",
+          "tests/NEngine.Integration.Tests/Host/Static/Ordinary/Groups/GroupHostReferenceTests.cs",
+          "tests/NEngine.Integration.Tests/Host/Static/Ordinary/Groups/GroupHostBindingTests.cs",
+          "tests/NEngine.Integration.Tests/Host/Static/Ordinary/Groups/GroupHostFailureTests.cs",
+          "tests/NEngine.Integration.Tests/Host/Static/Ordinary/Numeric/NumericHostReferenceTests.cs",
+          "tests/NEngine.Integration.Tests/NativeFitting/WeaponTailQualification/WeaponTailAssertions.cs",
+          "tests/NEngine.Integration.Tests/Host/Static/Ordinary/Numeric/NumericFixture.cs",
+          "tests/NEngine.Integration.Tests/Host/Static/Ordinary/Numeric/NumericHostRuleTests.cs",
+          "tests/NEngine.Integration.Tests/Host/Static/Ordinary/EmptyDroneResources/",
+          "tests/NEngine.Integration.Tests/Host/Static/Files/Ordinary/EmptyDroneResources/",
+          "tests/NEngine.Integration.Tests/Cli/Ordinary/EmptyDroneResources/",
+          "tests/NEngine.Integration.Tests/Cli/Ordinary/EveOrdinaryStaticCliTests.cs"
+        ]
+      },
+      "T175": {
+        "allow_candidate": true,
+        "paths": [
+          "src/NEngine.Admission/NativeFitting/Qualification/EveOrdinaryQualificationPlan.cs",
+          "src/NEngine.Admission/NativeFitting/Qualification/EveOrdinaryQualificationModels.cs",
+          "src/NEngine.Admission/NativeFitting/Qualification/EmptyDroneResources/EveOrdinaryEmptyDroneResourceConsumption.cs",
+          "src/NEngine.Admission/NativeFitting/Qualification/EmptyDroneBay/",
+          "src/NEngine.Host/Static/Ordinary/Output/OrdinaryQualification.cs",
+          "src/NEngine.Host/Static/Ordinary/Output/OrdinaryEmptyDroneBay.cs",
+          "docs/specs/native-ordinary-empty-drone-bay.md",
+          "tests/NEngine.Integration.Tests/Host/Static/Ordinary/Output/OutputSchema.cs",
+          "tests/NEngine.Integration.Tests/Host/Static/Ordinary/Output/OutputModelAssertions.cs",
+          "tests/NEngine.Integration.Tests/NativeFitting/EmptyDroneBayQualification/",
+          "tests/NEngine.Integration.Tests/Host/Static/Ordinary/Output/EmptyDroneBay/",
+          "tests/NEngine.Integration.Tests/NativeFitting/EmptyDroneResourceQualification/EmptyDroneReachabilityTests.cs"
+        ]
+      },
+      "T174": {
+        "allow_candidate": false,
+        "paths": [
+          "tests/NEngine.Integration.Tests/NativeFitting/EmptyDroneBayReference/Approved/.bundle/",
+          "docs/specs/native-empty-drone-bay-reference.md"
+        ]
+      },
+      "T171": {
+        "allow_candidate": false,
+        "paths": [
+          "src/NEngine.Host/Static/Files/EveNativeStaticFiles.cs",
+          "src/NEngine.Host/Static/Files/FileProtocol.cs",
+          "src/NEngine.Cli/Program.cs",
+          "src/NEngine.Cli/NativeStatic/NativeStaticCommand.cs",
+          "tests/NEngine.Integration.Tests/Host/Static/Files/Ordinary/OrdinaryFileChecks.cs",
+          "docs/specs/native-ordinary-static-files.md"
+        ]
+      },
+      "T170": {
+        "allow_candidate": false,
+        "paths": [
+          "src/NEngine.Host/Static/Ordinary/Output/EveOrdinaryStaticOutput.cs",
+          "src/NEngine.Host/Static/Ordinary/Output/EveOrdinaryStaticExplanationOutput.cs",
+          "src/NEngine.Host/Static/Ordinary/Output/OrdinaryProjection.cs",
+          "src/NEngine.Host/Static/Ordinary/Output/OrdinaryPlans.cs",
+          "src/NEngine.Host/Static/Ordinary/Output/OrdinaryStages.cs",
+          "src/NEngine.Host/Static/Output/EveNativeStaticOutput.cs",
+          "src/NEngine.Host/Static/Explanation/Output/EveNativeStaticExplanationOutput.cs",
+          "tests/NEngine.Integration.Tests/Host/Static/Ordinary/Output/OutputPipeline.cs",
+          "docs/specs/native-ordinary-static-output.md"
+        ]
+      },
+      "T168": {
+        "allow_candidate": false,
+        "paths": [
+          "tests/NEngine.Integration.Tests/NativeFitting/MixedTailReference/Capture/MixedTailCases.cs",
+          "tests/NEngine.Integration.Tests/NativeFitting/MixedTailReference/Consumer/MixedTailBundle.cs",
+          "tests/NEngine.Integration.Tests/NativeFitting/MixedTailReference/Approved/.bundle/",
+          "docs/specs/native-mixed-weapon-tail-reference.md"
+        ]
+      },
+      "T119": {
+        "allow_candidate": false,
+        "paths": [
+          "src/NEngine.Host/Static/Files/FileInputs.cs",
+          "src/NEngine.Host/Static/Files/FileErrors.cs",
+          "tests/NEngine.Integration.Tests/Host/Static/Files/FileFixture.cs"
+        ]
+      },
+      "T172": {
+        "allow_candidate": false,
+        "paths": [
+          "tests/NEngine.Integration.Tests/NativeFitting/EmptyDroneResourceQualification/EmptyDroneFixture.cs",
+          "tests/NEngine.Integration.Tests/NativeFitting/EmptyDroneResourceQualification/EmptyDroneObservation.cs",
+          "docs/specs/native-ordinary-empty-drone-resources.md"
+        ]
+      },
+      "T169": {
+        "allow_candidate": false,
+        "paths": [
+          "tests/NEngine.Integration.Tests/Host/Static/Ordinary/WeaponTails/WeaponTailHostOwnership.cs",
+          "docs/specs/native-ordinary-weapon-tail-host.md"
+        ]
+      },
+      "T158": {
+        "allow_candidate": false,
+        "paths": [
+          "tests/NEngine.Integration.Tests/NativeFitting/FinalWeaponQualification/FinalWeaponAssertions.cs",
+          "tests/NEngine.Integration.Tests/Host/Static/Ordinary/Groups/GroupHostAssertions.cs"
+        ]
+      },
+      "T146": {
+        "allow_candidate": false,
+        "paths": [
+          "src/NEngine.Host/Static/EveNativeStaticService.cs",
+          "src/NEngine.Host/Static/Explanation/EveNativeStaticExplanation.cs"
+        ]
+      },
+      "T113": {
+        "allow_candidate": false,
+        "paths": [
+          "src/NEngine.Admission/EveStaticData/",
+          "tests/NEngine.Integration.Tests/EveStaticData/StaticDataFixture.cs",
+          "tests/fixtures/eve-static-data/"
+        ]
+      },
+      "T114": {
+        "allow_candidate": false,
+        "paths": [
+          "src/NEngine.Admission/NativeFitting/Input/",
+          "src/NEngine.Admission/NativeFitting/Instances/",
+          "tests/NEngine.Integration.Tests/NativeFitting/Input/InstanceFixture.cs"
+        ]
+      },
+      "T155": {
+        "allow_candidate": false,
+        "paths": [
+          "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/WeaponFixture.cs",
+          "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/WeaponCases.cs",
+          "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceReference/WeaponSourceAssertions.cs"
+        ]
+      },
+      "T147": {
+        "allow_candidate": false,
+        "paths": [
+          "tests/NEngine.Integration.Tests/NativeFitting/HullReference/HullJson.cs"
+        ]
+      },
+      "T138": {
+        "allow_candidate": false,
+        "paths": [
+          "tests/NEngine.Integration.Tests/NativeFitting/OrdinaryQualification/QualificationFixture.cs"
+        ]
+      },
+      "T120": {
+        "allow_candidate": false,
+        "paths": [
+          "tests/NEngine.Integration.Tests/NativeFitting/Graph/Explanation/ExplanationAssertions.cs"
+        ]
+      },
+      "T117": {
+        "allow_candidate": false,
+        "paths": [
+          "tests/NEngine.Integration.Tests/Host/Static/ServiceAssertions.cs"
+        ]
+      },
+      "T129": {
+        "allow_candidate": false,
+        "paths": [
+          "tests/NEngine.Integration.Tests/Host/Static/Ordinary/OrdinaryAssertions.cs"
+        ]
+      }
+    },
+    "read": [
+      "AGENTS.md",
+      "LEDGER.json",
+      "docs/WORKFLOW.md",
+      "docs/ACCEPTANCE.md",
+      "docs/plan/next-wave.md",
+      "docs/tasks/T176.md",
+      "docs/requests/T900/ordinary-empty-drone-bay-contract.md",
+      "docs/requests/T900/ordinary-empty-drone-bay-reference.md",
+      "docs/requests/T900/ordinary-empty-drone-bay-reference-sources.md",
+      "docs/requests/T900/reference-bundle-contract.md",
+      "src/NEngine.Host/Static/Ordinary/EveOrdinaryStaticService.cs",
+      "docs/specs/native-ordinary-empty-drone-resource-host.md",
+      "docs/specs/native-ordinary-empty-drone-bay.md",
+      "docs/requests/T173/default-cli-scope-migration.md"
+    ],
+    "oracle_read": [],
+    "machine_read": [
+      "tests/fixtures/eve-static-data/"
+    ],
+    "write": [
+      "src/NEngine.Host/Static/Ordinary/EveOrdinaryStaticService.cs",
+      "docs/requests/T176/production/",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/EmptyDroneBay/",
+      "tests/NEngine.Integration.Tests/Host/Static/Files/Ordinary/EmptyDroneBay/",
+      "tests/NEngine.Integration.Tests/Cli/Ordinary/EmptyDroneBay/",
+      "docs/requests/T176/testing/",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/WeaponTails/WeaponTailHostLayout.cs",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/WeaponTails/WeaponTailHostOutcome.cs",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/WeaponTails/WeaponTailHostTests.cs",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/WeaponTails/WeaponTailHostFailureTests.cs",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/Groups/GroupHostReferenceTests.cs",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/Groups/GroupHostBindingTests.cs",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/Groups/GroupHostFailureTests.cs",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/Numeric/NumericHostReferenceTests.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/WeaponTailQualification/WeaponTailAssertions.cs",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/EmptyDroneResources/EmptyDroneHostChecks.cs",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/EmptyDroneResources/EmptyDroneHostBoundaryTests.cs",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/EmptyDroneResources/EmptyDroneResourceHostTests.cs",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/EmptyDroneResources/EmptyDroneHostOwnershipTests.cs",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/EmptyDroneResources/EmptyDroneHostOutputTests.cs",
+      "tests/NEngine.Integration.Tests/Host/Static/Files/Ordinary/EmptyDroneResources/EmptyDroneFileChecks.cs",
+      "tests/NEngine.Integration.Tests/Cli/Ordinary/EveOrdinaryStaticCliTests.cs"
+    ],
+    "outputs": [
+      "src/NEngine.Host/Static/Ordinary/EveOrdinaryStaticService.cs",
+      "docs/requests/T176/production/composition.json",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/EmptyDroneBay/DefaultBayChecks.cs",
+      "tests/NEngine.Integration.Tests/Host/Static/Ordinary/EmptyDroneBay/DefaultBayHostTests.cs",
+      "tests/NEngine.Integration.Tests/Host/Static/Files/Ordinary/EmptyDroneBay/EmptyDroneBayFileTests.cs",
+      "tests/NEngine.Integration.Tests/Cli/Ordinary/EmptyDroneBay/EmptyDroneBayCliTests.cs",
+      "tests/NEngine.Integration.Tests/Cli/Ordinary/EmptyDroneBay/EmptyDroneBayProcess.cs",
+      "docs/requests/T176/testing/verdict.md"
     ],
     "read_budget_bytes": 300000,
     "session_timeout_seconds": 18000,
