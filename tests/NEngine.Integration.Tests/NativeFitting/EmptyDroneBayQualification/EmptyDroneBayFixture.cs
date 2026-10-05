@@ -25,8 +25,18 @@ internal static class EmptyDroneBayFixture
         var input = MixedTailCases.Input(mixed ?? new("gun-missile"));
         if (!empty)
         {
+            var identity = input;
+            if (mixed?.MissileFirst == true)
+            {
+                var canonical = JsonNode.Parse(input)!.AsObject();
+                var items = canonical["items"]!.AsArray(); Assert.Equal(2, items.Count);
+                canonical["items"] = new JsonArray(items[1]!.DeepClone(), items[0]!.DeepClone());
+                canonical["items"]![0]!["slotIndex"] = 0;
+                canonical["items"]![1]!["slotIndex"] = 1;
+                identity = Encoding.UTF8.GetBytes(canonical.ToJsonString());
+            }
             Assert.Equal("40f332eacb199af6147dc16332aadb93b8626d4a3ee762ba9f96158b01c64bad",
-                StaticDataFixture.Hash(input));
+                StaticDataFixture.Hash(identity));
             return input;
         }
         var request = JsonNode.Parse(input)!.AsObject(); request["items"] = new JsonArray();
