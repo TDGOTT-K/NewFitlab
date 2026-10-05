@@ -2273,6 +2273,120 @@
     "suites": ["build", "dotnet", "handoff"]
   },
   {
+    "id": "T165",
+    "work_kind": "implementation",
+    "title": "Admission同session条件根与实际读取backend",
+    "kind": "execution",
+    "depends": [
+      "T163",
+      "T164",
+      "T136",
+      "T138"
+    ],
+    "consumes": {
+      "T163": {
+        "paths": [
+          "src/NEngine.Kernel/Attributes/AttributeState.cs",
+          "src/NEngine.Kernel/Attributes/AttributeState.Initial.cs",
+          "src/NEngine.Kernel/Attributes/AttributeReplayRecorder.cs",
+          "src/NEngine.Kernel/Attributes/AttributeInitialTrace.cs",
+          "docs/specs/attribute-deferred-initial.md"
+        ],
+        "allow_candidate": true
+      },
+      "T164": {
+        "paths": [
+          "src/NEngine.Dogma/Conditional/",
+          "docs/specs/attribute-conditional-prefix.md"
+        ],
+        "allow_candidate": true
+      },
+      "T136": {
+        "paths": [
+          "src/NEngine.Admission/NativeFitting/Graph/EveNativeGraphAdmission.cs",
+          "src/NEngine.Admission/NativeFitting/Graph/EveNativeQuery.cs",
+          "src/NEngine.Admission/NativeFitting/Graph/EveNativeGraphModels.cs",
+          "src/NEngine.Admission/NativeFitting/Graph/Explanation/EveNativeQuery.Explain.cs",
+          "src/NEngine.Admission/NativeFitting/Graph/Explanation/EveNativeQueryExplanation.cs",
+          "docs/specs/native-qualified-root-consumption.md",
+          "src/NEngine.Admission/NativeFitting/Graph/Qualification/EveNativeQualificationRootPlan.cs",
+          "src/NEngine.Admission/NativeFitting/Graph/Qualification/EveNativeQuery.Qualification.cs"
+        ],
+        "allow_candidate": false
+      },
+      "T138": {
+        "paths": [
+          "src/NEngine.Admission/NativeFitting/Graph/Qualification/EveNativeQualificationSession.cs"
+        ],
+        "allow_candidate": false
+      }
+    },
+    "card": "docs/tasks/T165.md",
+    "read": [
+      "AGENTS.md",
+      "LEDGER.json",
+      "docs/WORKFLOW.md",
+      "docs/ACCEPTANCE.md",
+      "docs/plan/next-wave.md",
+      "docs/requests/T900/conditional-root-bridge.md",
+      "docs/requests/T900/conditional-admission-root-session.md",
+      "docs/specs/native-qualified-root-consumption.md",
+      "docs/specs/attribute-deferred-initial.md",
+      "docs/specs/attribute-conditional-prefix.md",
+      "docs/specs/attribute-segmented-prefix.md",
+      "src/NEngine.Admission/NativeFitting/Graph/",
+      "src/NEngine.Admission/NativeFitting/Instances/EveFitInstancePlan.cs",
+      "src/NEngine.Admission/NativeFitting/Instances/EveFitInstanceBuilder.cs",
+      "src/NEngine.Admission/NEngine.Admission.csproj",
+      "src/NEngine.Kernel/NEngine.Kernel.csproj",
+      "src/NEngine.Kernel/Attributes/AttributeState.Initial.cs",
+      "src/NEngine.Kernel/Attributes/AttributeReplayRecorder.cs",
+      "src/NEngine.Kernel/Attributes/AttributeInitialTrace.cs",
+      "src/NEngine.Kernel/Attributes/AttributeEvaluationReplay.cs",
+      "src/NEngine.Dogma/Conditional/",
+      "src/NEngine.Dogma/DogmaModel.cs",
+      "src/NEngine.Dogma/RootClosure.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Graph/NativeGraphFixture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Graph/NativeGraphOracle.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Graph/Explanation/ExplanationAssertions.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Effects/Declarative/EffectFixture.cs",
+      "tests/NEngine.Integration.Tests/Dogma/GraphFixture.cs",
+      "tests/NEngine.Integration.Tests/Dogma/Segmented/SegmentedChecks.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Graph/Qualification/QualificationAdmissionTests.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Graph/Qualification/QualificationBoundaryTests.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Graph/Qualification/QualificationCompatibilityTests.cs",
+      "tests/NEngine.Integration.Tests/Dogma/Conditional/ConditionalPrefixTests.cs"
+    ],
+    "oracle_read": [
+      "oracle/raw/src/src/NEngine.Core/Dogma/DogmaGraph.cs"
+    ],
+    "write": [
+      "src/NEngine.Admission/NativeFitting/Graph/Conditional/",
+      "src/NEngine.Admission/NativeFitting/Graph/Qualification/EveNativeQualificationRootPlan.cs",
+      "src/NEngine.Admission/NativeFitting/Graph/Qualification/EveNativeQualificationSession.cs",
+      "src/NEngine.Admission/NativeFitting/Graph/Qualification/EveNativeQuery.Qualification.cs",
+      "src/NEngine.Admission/NativeFitting/Graph/EveNativeQuery.cs",
+      "src/NEngine.Admission/NativeFitting/Graph/Explanation/EveNativeQuery.Explain.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Graph/ConditionalQualification/",
+      "docs/specs/native-conditional-root-consumption.md",
+      "docs/requests/T165/"
+    ],
+    "outputs": [
+      "tests/NEngine.Integration.Tests/NativeFitting/Graph/ConditionalQualification/ConditionalQualificationSessionTests.cs",
+      "docs/specs/native-conditional-root-consumption.md"
+    ],
+    "read_budget_bytes": 280000,
+    "session_timeout_seconds": 14400,
+    "suites": [
+      "build",
+      "dotnet",
+      "handoff"
+    ],
+    "machine_read": [
+      "tests/fixtures/eve-static-data/"
+    ]
+  },
+  {
     "id": "T158", "lifecycle": "historical",
     "work_kind": "implementation",
     "consumes": {"T156": {"paths": ["src/NEngine.Admission/NativeFitting/ChargeValidation/EveOrdinaryChargeValidation.cs", "src/NEngine.Admission/NativeFitting/ChargeValidation/EveOrdinaryChargeResult.cs", "src/NEngine.Host/Static/Ordinary/EveOrdinaryStaticService.cs", "docs/specs/native-ordinary-charge-validation.md", "docs/specs/native-ordinary-charge-host.md", "tests/NEngine.Integration.Tests/NativeFitting/WeaponSourceValidation/WeaponValidationAssertions.cs"], "allow_candidate": true}, "T157": {"paths": ["tests/NEngine.Integration.Tests/NativeFitting/FinalWeaponReference/FinalWeaponCases.cs", "tests/NEngine.Integration.Tests/NativeFitting/FinalWeaponReference/FinalWeaponSources.cs", "tests/NEngine.Integration.Tests/NativeFitting/FinalWeaponReference/FinalWeaponControls.cs", "tests/NEngine.Integration.Tests/NativeFitting/FinalWeaponReference/FinalWeaponObservation.cs", "tests/NEngine.Integration.Tests/NativeFitting/FinalWeaponReference/caracal-explosion-radius-zero.json", "tests/NEngine.Integration.Tests/NativeFitting/FinalWeaponReference/caracal-original.json", "tests/NEngine.Integration.Tests/NativeFitting/FinalWeaponReference/caracal-skill-damage-negative.json", "tests/NEngine.Integration.Tests/NativeFitting/FinalWeaponReference/identity.json", "tests/NEngine.Integration.Tests/NativeFitting/FinalWeaponReference/rifter-original.json", "tests/NEngine.Integration.Tests/NativeFitting/FinalWeaponReference/rifter-tracking-zero.json", "docs/specs/native-final-weapon-reference.md"], "allow_candidate": true}},

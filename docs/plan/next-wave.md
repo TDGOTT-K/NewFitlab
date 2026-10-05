@@ -47,23 +47,26 @@ T126失败候选仍保留在原树，样本签名表与不成立的全图合同�
 3. T159原37产物已精确集成并正式接受，组合2377/2377及零警告构建/交接通过。
    保round1/2/3及已知身份缺口、六获批原字节与历史副本，不因新工具/测试重编重捕获或追认。
    T160完整round2 manifest323b294d已按board1158具体批准，完整原件/身份/来源审计通过；
-   原树继续机械publish与实际消费者验证，未正式accept，不重捕获或追认首失败。
+   获批完整参考已机械发布，3721原件已精确集成，11消费者主线定向通过；
+   未正式accept，原树/捕获/失败保持，不重捕获或追认首失败。
 4. T158/T161/T162均已正式接受；T161已实施同pair final/read接点和有限Scope3 flight，
    冷规划/消费按pair final→flight拼接，保Scope0/1/2全部旧行为，不切换普通Host默认入口。
    T162已实现typed final和三实际read的局部reload数值规则，保原decimal/IEEE顺序；
    稳定组合2555/2555、零警告构建、277工具与交接通过，current由board核对。契约见
    ordinary-weapon-flight-qualification与ordinary-weapon-reload-projection。
    原完整顺序仍为每pair final→flight→crystal/reload→DPS，再下一pair；两卡不是完整尾部。
-   T160按ordinary-weapon-reload-reference正式捕获，预检不可冻结，不消费T158/T159。
+   T160按ordinary-weapon-reload-reference正式捕获并精确集成，预检不可冻结，不消费T158/T159。
 5. 真正普通reload Host接线尚缺最终56分支的条件根桥梁：T163实施Kernel内部首次初始化/
    实际trace，T164实施Dogma唯一物理布局/实际根游标，两者不消费flight/reload新接口，
-   可与T161/T162/T160独立施工。合同见conditional-root-bridge；模块稳定后拆Admission接线。
+   两卡原件已精确集成，主线104/56定向通过，固定候选按board发布、组合接受。
+   T165按conditional-admission-root-session消费两底层与T136/T138原接点，
+   实现独立q/user游标、一deferred state及最终56实际选择；不接普通业务或Host。
    不读取未选尾部、不被该尾部unsupported截断后pair、
    不预热128层缓存。原线性session只有固定前缀，单加Skip不成立；普通工程缺口由主控
    有界修正，不raw56预选、不无条件读取或新增第二图/程序，也不改变旧Scope0/1/2。
 
 主控审定共享接口并由T161精确写域单一实施，最终公共接线仍由主控串行集成；T162不写共享
-文件。条件根合同已审定，T163/T164待实际实现/证据，不用设计或派卡宣称能力通过。完整尾部与Host后继须按真实
+文件。条件根底层已实现并定向核验，Admission条件接线尚未完成。完整尾部与Host后继须按真实
 产物依赖、参考与原读序拆分，不把T161的有限范围或T162的局部规则冒充普通配装完整换弹。
 
 主控优先让生产保持连续。可以提前消费固定候选，候选未接受时只推进一层；不要以“主控还在

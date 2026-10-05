@@ -20,8 +20,10 @@ T158原24产物已精确集成并正式接受；当前组合2446/2446、零警�
 T159原37产物已精确集成并正式接受，当前组合2377/2377、零警告构建与handoff通过。
 正式round3六原文件、历史runtime/源码副本及原request/退出/失败保持，current由board核对。
 其消费者历史身份局部修复见ordinary-missile-flight-freeze；不因当前重编要求重捕获。
-T160完整round2 manifest323b294d已由主控亲审与独立Sol原件审计批准；原树/失败保持，
-获批完整发布和消费者验证按board继续，不重捕获。T161有限flight与T162局部reload已正式接受，
+T160完整round2 manifest323b294d已获批机械发布，3721原产物已精确集成，11消费者定向通过；
+T163/T164条件底层也已精确集成，104/56主线定向通过，正式组合接受按board继续。
+T165同session条件接线已准备，消费固定底层产物与T136/T138原接点；原树/失败保持，
+不重捕获。T161有限flight与T162局部reload已正式接受，
 稳定组合2555/2555、零警告构建、277工具与交接通过，current由board核对；
 条件尾部尚缺实际桥梁与完整Host接线，不将有限模块或参考当完整产品。
 已完成代码与当前范围见 LEDGER.json；运行状态由 `python scripts/board.py coordinator` 核对。
