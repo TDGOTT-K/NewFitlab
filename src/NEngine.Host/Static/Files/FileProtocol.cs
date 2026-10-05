@@ -50,6 +50,18 @@ internal static class FileProtocol
             selections.Add(new(Text(selection, "sourceId", path, field),
                 Integer(selection, "effectId", path, field)));
         }
+        return new(selections, QueryArray(root, path));
+    }
+
+    internal static FileQueries OrdinaryQueries(byte[] bytes, string path)
+    {
+        using var doc = Parse(bytes, path);
+        Object(doc.RootElement, path, "$", "queries");
+        return new([], QueryArray(doc.RootElement, path));
+    }
+
+    private static IReadOnlyList<StaticAttributeQuery> QueryArray(JsonElement root, string path)
+    {
         var queries = new List<StaticAttributeQuery>();
         foreach (var query in Array(root, "queries", path, "$").EnumerateArray())
         {
@@ -61,7 +73,7 @@ internal static class FileProtocol
             queries.Add(new(Text(query, "itemId", path, field), Integer(query, "attributeId", path, field),
                 allow.GetBoolean()));
         }
-        return new(selections, queries);
+        return queries;
     }
 
     private static JsonDocument Parse(byte[] bytes, string path)
