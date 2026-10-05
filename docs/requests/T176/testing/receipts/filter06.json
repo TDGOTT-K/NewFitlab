@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "production_head": "0cb7c8694cbf6144abeaf984d86b8b269d02c574",
+  "test_head": "834f603c5e7b9a2475bc98688ae8e124427b4680",
+  "head": "78c464174001606837019b505195de0490258d13",
+  "producer": "newfitlab-5",
+  "production_session": "newfitlab-5",
+  "tester": "newfitlab-4",
+  "test_session": "newfitlab-4",
+  "probe": {
+    "path": "C:\\AO-T176-newfitlab-4\\validation-round1\\artifacts\\probes\\7693ffb9f43841ee97a7ab790fd54eef\\result.json",
+    "sha256": "007107eadac65edaf70604482fe9caf4b3cb451c4f1d4931ddf5695ae26d94c2"
+  }
+}

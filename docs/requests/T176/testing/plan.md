@@ -1,6 +1,7 @@
 # T176 independent test boundaries
 
-Effective card: `7926d2aaaccb5ca5f74c302ca34e20bd5dd355fc:docs/tasks/T176.md`.
+Final governance: `471793b920fa02680f692262c615c3f783d7b538:docs/tasks/T176.md` and mandatory
+`docs/requests/T176/execution-contract.md`. Original coding card: `7926d2aaaccb5ca5f74c302ca34e20bd5dd355fc`.
 Production under test: `0cb7c8694cbf6144abeaf984d86b8b269d02c574`.
 Fixed T173: `5d959a1ffd8bf39cca044b51d6210ad0c781342c`.
 Fixed T175 production: `8c5bb3161c16637aa78185cc5e8785dc46bf638f`.

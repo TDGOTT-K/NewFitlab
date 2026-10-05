@@ -1,0 +1,446 @@
+{
+  "schema": 1,
+  "task": "T176",
+  "production_head": "0cb7c8694cbf6144abeaf984d86b8b269d02c574",
+  "test_base": "adc6003df1c3220d3b5811846b8058e1cb7c8681",
+  "test_head": "834f603c5e7b9a2475bc98688ae8e124427b4680",
+  "head": "78c464174001606837019b505195de0490258d13",
+  "producer": "newfitlab-5",
+  "production_session": "newfitlab-5",
+  "tester": "newfitlab-4",
+  "test_session": "newfitlab-4",
+  "governance": {
+    "commit": "471793b920fa02680f692262c615c3f783d7b538",
+    "card": "docs/tasks/T176.md",
+    "card_blob": "2256c89905a1f8ec6407db963b2b6f51d62fc955",
+    "mandatory_contract": "docs/requests/T176/execution-contract.md",
+    "contract_blob": "5d647aa36c76988da58506943962383172e8bc5a"
+  },
+  "lineage": {
+    "path": "C:\\AO-T176-newfitlab-4\\author\\docs\\requests\\T176\\testing\\lineage.json",
+    "sha256": "984d2c6197c07dfa500a0f4ac6a3e4a7768ce3d57e000e11fda7e7f0d40e2b67"
+  },
+  "validation_root": "C:/AO-T176-newfitlab-4/validation-round1",
+  "passed": true,
+  "acceptance_evidence": false,
+  "counts": {
+    "total": 377,
+    "passed": 377,
+    "failed": 0,
+    "notExecuted": 0
+  },
+  "filter_count": 12,
+  "timeout_seconds_per_filter": 120,
+  "source_identity": {
+    "tracked_file_count": 10076,
+    "tracked_changes": [],
+    "development_file_count": 8066,
+    "development_digest": "c4ff6ec7dc8c0ec0bd5d88efe57c495036122197f1e87312c90ade019a08e734",
+    "pre_post_equal": true,
+    "tracked_before": {
+      "path": "C:\\AO-T176-newfitlab-4\\validation-round1\\artifacts\\t176-round1\\tracked-before-corrected.json",
+      "sha256": "276ab1998067ca7a39a36adc06ea283d29f0b0282a8ea722c68b5ec208e708a4"
+    },
+    "tracked_after": {
+      "path": "C:\\AO-T176-newfitlab-4\\validation-round1\\artifacts\\t176-round1\\tracked-after.json",
+      "sha256": "9f088636990071b67c719a095eb8b3027576096d5aa5fe4155d68bf7380ed2cf"
+    }
+  },
+  "prepare": {
+    "passed": true,
+    "receipt": {
+      "path": "C:\\AO-T176-newfitlab-4\\validation-round1\\.tools\\environment\\66b7d6e0925d4c0d998348a8eb1e0965\\result.json",
+      "sha256": "a35e2727213fff529e6acd3df47cb4b5e4116e69f1aacab6549d470a17de986d"
+    },
+    "console": {
+      "path": "C:\\AO-T176-newfitlab-4\\validation-round1\\artifacts\\t176-round1\\prepare.console.log",
+      "sha256": "202cfca273b06db71d556a9121f36623f93af677e048d1469c5c2e7c1fd08424"
+    }
+  },
+  "local_cli_build": {
+    "probe": {
+      "path": "C:\\AO-T176-newfitlab-4\\validation-round1\\artifacts\\probes\\74ec07b79578475fb3d3da9ba23b905c\\result.json",
+      "sha256": "2f8b95a589b57c407f911be0862b32c5a9fbc4891e449ea09445245e728294b5"
+    },
+    "kind": "development_build",
+    "filter": null,
+    "counts": null,
+    "seconds": 17.703,
+    "head": "78c464174001606837019b505195de0490258d13",
+    "source_count": 8066,
+    "source_digest": "c4ff6ec7dc8c0ec0bd5d88efe57c495036122197f1e87312c90ade019a08e734",
+    "inspection": [],
+    "current": true,
+    "passed": true
+  },
+  "proof_inspection": {
+    "path": "C:\\AO-T176-newfitlab-4\\validation-round1\\artifacts\\t176-round1\\proof-inspection.json",
+    "sha256": "aef0654e5f5980289b31fce467cd230a5322c708328356ee77531ae2131c86fa"
+  },
+  "test_receipts": [
+    {
+      "path": "C:\\AO-T176-newfitlab-4\\author\\docs\\requests\\T176\\testing\\receipts\\filter01.json",
+      "sha256": "68fd1de288c829676823cf8fd370ee881ef78dcb5c5f99e12fe643f105668f2d"
+    },
+    {
+      "path": "C:\\AO-T176-newfitlab-4\\author\\docs\\requests\\T176\\testing\\receipts\\filter02.json",
+      "sha256": "878b25b935a812d8178aac98cb463c567c4305ab825a285ad8cb4b34aa191029"
+    },
+    {
+      "path": "C:\\AO-T176-newfitlab-4\\author\\docs\\requests\\T176\\testing\\receipts\\filter03.json",
+      "sha256": "dfdef7fc7990caf5eb17930b979f95af6c6f13800a391c50f051615bdae5e777"
+    },
+    {
+      "path": "C:\\AO-T176-newfitlab-4\\author\\docs\\requests\\T176\\testing\\receipts\\filter04.json",
+      "sha256": "7ae6ae1a075cd9fbb8ec865d64475cb6d8c0877d1c625371f3e31fed7643243f"
+    },
+    {
+      "path": "C:\\AO-T176-newfitlab-4\\author\\docs\\requests\\T176\\testing\\receipts\\filter05.json",
+      "sha256": "5eb405de67157bfa490a4a9fc207e7aaae1706dec49f86f35c3a28356b8ea9ec"
+    },
+    {
+      "path": "C:\\AO-T176-newfitlab-4\\author\\docs\\requests\\T176\\testing\\receipts\\filter06.json",
+      "sha256": "da0450cf2d6ace63b96127657c6e38beb8a50abb0c003ec08f4c372f79a7bdaf"
+    },
+    {
+      "path": "C:\\AO-T176-newfitlab-4\\author\\docs\\requests\\T176\\testing\\receipts\\filter07.json",
+      "sha256": "26135537d6e853a8cd6f72cd96697b042eba8649462981f8df8142417b76cd49"
+    },
+    {
+      "path": "C:\\AO-T176-newfitlab-4\\author\\docs\\requests\\T176\\testing\\receipts\\filter08.json",
+      "sha256": "782a00ae270d87efd107b35f19234150383ea84da83ed130ec241f75eca24683"
+    },
+    {
+      "path": "C:\\AO-T176-newfitlab-4\\author\\docs\\requests\\T176\\testing\\receipts\\filter09.json",
+      "sha256": "932263c1c8d3e3d204f6981e34484c69a38a3b4916f9fb8fc63127ffb0572aeb"
+    },
+    {
+      "path": "C:\\AO-T176-newfitlab-4\\author\\docs\\requests\\T176\\testing\\receipts\\filter10.json",
+      "sha256": "2172abef65453d5601c1dfb81312730a41ab546a6994f918b88f5e5d8e44c1a5"
+    },
+    {
+      "path": "C:\\AO-T176-newfitlab-4\\author\\docs\\requests\\T176\\testing\\receipts\\filter11.json",
+      "sha256": "4a43c9a2093cb81879e288f266a2ed2a942d50274bc9ef55ee78b60009db7fe0"
+    },
+    {
+      "path": "C:\\AO-T176-newfitlab-4\\author\\docs\\requests\\T176\\testing\\receipts\\filter12.json",
+      "sha256": "72c9c2ee63588f6cccbe1ef62d1b3e27d7f0eb22845f2d0fcdcd350d369cd479"
+    }
+  ],
+  "tests": [
+    {
+      "probe": {
+        "path": "C:\\AO-T176-newfitlab-4\\validation-round1\\artifacts\\probes\\18c8cf78239e44c999f3261b7b4055f4\\result.json",
+        "sha256": "4922cc85c25fccfd0a83b4529d9793144147708e799f18bf214c12079c0e1eeb"
+      },
+      "kind": "development_test",
+      "filter": "FullyQualifiedName~Host.Static.Ordinary.EmptyDroneBay",
+      "counts": {
+        "total": 23,
+        "passed": 23,
+        "failed": 0,
+        "notExecuted": 0
+      },
+      "seconds": 34.156,
+      "head": "78c464174001606837019b505195de0490258d13",
+      "source_count": 8066,
+      "source_digest": "c4ff6ec7dc8c0ec0bd5d88efe57c495036122197f1e87312c90ade019a08e734",
+      "inspection": [],
+      "current": true,
+      "passed": true,
+      "ordinal": 1,
+      "envelope": {
+        "path": "C:\\AO-T176-newfitlab-4\\author\\docs\\requests\\T176\\testing\\receipts\\filter01.json",
+        "sha256": "68fd1de288c829676823cf8fd370ee881ef78dcb5c5f99e12fe643f105668f2d"
+      }
+    },
+    {
+      "probe": {
+        "path": "C:\\AO-T176-newfitlab-4\\validation-round1\\artifacts\\probes\\0efb54bae41849ffaa10884dd15ef956\\result.json",
+        "sha256": "854c5acec9168068f97c8d226fe5f4b078107bed227c29591d9518cbb74e0790"
+      },
+      "kind": "development_test",
+      "filter": "FullyQualifiedName~Host.Static.Files.Ordinary.EmptyDroneBay",
+      "counts": {
+        "total": 15,
+        "passed": 15,
+        "failed": 0,
+        "notExecuted": 0
+      },
+      "seconds": 24.312,
+      "head": "78c464174001606837019b505195de0490258d13",
+      "source_count": 8066,
+      "source_digest": "c4ff6ec7dc8c0ec0bd5d88efe57c495036122197f1e87312c90ade019a08e734",
+      "inspection": [],
+      "current": true,
+      "passed": true,
+      "ordinal": 2,
+      "envelope": {
+        "path": "C:\\AO-T176-newfitlab-4\\author\\docs\\requests\\T176\\testing\\receipts\\filter02.json",
+        "sha256": "878b25b935a812d8178aac98cb463c567c4305ab825a285ad8cb4b34aa191029"
+      }
+    },
+    {
+      "probe": {
+        "path": "C:\\AO-T176-newfitlab-4\\validation-round1\\artifacts\\probes\\a945d28f24a14dc68dc5e6d626cb818f\\result.json",
+        "sha256": "b9d9c88d0fe31f3a167f4e14ab5e10eb1a8cbfa03cb4b821516dfff40bfed8fb"
+      },
+      "kind": "development_test",
+      "filter": "FullyQualifiedName~Cli.Ordinary.EmptyDroneBay",
+      "counts": {
+        "total": 17,
+        "passed": 17,
+        "failed": 0,
+        "notExecuted": 0
+      },
+      "seconds": 40.391,
+      "head": "78c464174001606837019b505195de0490258d13",
+      "source_count": 8066,
+      "source_digest": "c4ff6ec7dc8c0ec0bd5d88efe57c495036122197f1e87312c90ade019a08e734",
+      "inspection": [],
+      "current": true,
+      "passed": true,
+      "ordinal": 3,
+      "envelope": {
+        "path": "C:\\AO-T176-newfitlab-4\\author\\docs\\requests\\T176\\testing\\receipts\\filter03.json",
+        "sha256": "dfdef7fc7990caf5eb17930b979f95af6c6f13800a391c50f051615bdae5e777"
+      }
+    },
+    {
+      "probe": {
+        "path": "C:\\AO-T176-newfitlab-4\\validation-round1\\artifacts\\probes\\51911bd5e7874931a27a5a9efb99a83f\\result.json",
+        "sha256": "8cac840e95506411874aecb9bde701e648e372ff6ade69644bd42f865c573d95"
+      },
+      "kind": "development_test",
+      "filter": "FullyQualifiedName~Host.Static.Ordinary.EmptyDroneResources",
+      "counts": {
+        "total": 32,
+        "passed": 32,
+        "failed": 0,
+        "notExecuted": 0
+      },
+      "seconds": 33.078,
+      "head": "78c464174001606837019b505195de0490258d13",
+      "source_count": 8066,
+      "source_digest": "c4ff6ec7dc8c0ec0bd5d88efe57c495036122197f1e87312c90ade019a08e734",
+      "inspection": [],
+      "current": true,
+      "passed": true,
+      "ordinal": 4,
+      "envelope": {
+        "path": "C:\\AO-T176-newfitlab-4\\author\\docs\\requests\\T176\\testing\\receipts\\filter04.json",
+        "sha256": "7ae6ae1a075cd9fbb8ec865d64475cb6d8c0877d1c625371f3e31fed7643243f"
+      }
+    },
+    {
+      "probe": {
+        "path": "C:\\AO-T176-newfitlab-4\\validation-round1\\artifacts\\probes\\0c152baf646c4401bb05a7faa334b0ce\\result.json",
+        "sha256": "a2b3e5712211d355b34b59f1fbf457f070293c050c2357d85e72daf12a39fa04"
+      },
+      "kind": "development_test",
+      "filter": "FullyQualifiedName~Host.Static.Ordinary.WeaponTails",
+      "counts": {
+        "total": 47,
+        "passed": 47,
+        "failed": 0,
+        "notExecuted": 0
+      },
+      "seconds": 24.344,
+      "head": "78c464174001606837019b505195de0490258d13",
+      "source_count": 8066,
+      "source_digest": "c4ff6ec7dc8c0ec0bd5d88efe57c495036122197f1e87312c90ade019a08e734",
+      "inspection": [],
+      "current": true,
+      "passed": true,
+      "ordinal": 5,
+      "envelope": {
+        "path": "C:\\AO-T176-newfitlab-4\\author\\docs\\requests\\T176\\testing\\receipts\\filter05.json",
+        "sha256": "5eb405de67157bfa490a4a9fc207e7aaae1706dec49f86f35c3a28356b8ea9ec"
+      }
+    },
+    {
+      "probe": {
+        "path": "C:\\AO-T176-newfitlab-4\\validation-round1\\artifacts\\probes\\7693ffb9f43841ee97a7ab790fd54eef\\result.json",
+        "sha256": "007107eadac65edaf70604482fe9caf4b3cb451c4f1d4931ddf5695ae26d94c2"
+      },
+      "kind": "development_test",
+      "filter": "FullyQualifiedName~Host.Static.Ordinary.Groups",
+      "counts": {
+        "total": 48,
+        "passed": 48,
+        "failed": 0,
+        "notExecuted": 0
+      },
+      "seconds": 29.969,
+      "head": "78c464174001606837019b505195de0490258d13",
+      "source_count": 8066,
+      "source_digest": "c4ff6ec7dc8c0ec0bd5d88efe57c495036122197f1e87312c90ade019a08e734",
+      "inspection": [],
+      "current": true,
+      "passed": true,
+      "ordinal": 6,
+      "envelope": {
+        "path": "C:\\AO-T176-newfitlab-4\\author\\docs\\requests\\T176\\testing\\receipts\\filter06.json",
+        "sha256": "da0450cf2d6ace63b96127657c6e38beb8a50abb0c003ec08f4c372f79a7bdaf"
+      }
+    },
+    {
+      "probe": {
+        "path": "C:\\AO-T176-newfitlab-4\\validation-round1\\artifacts\\probes\\dfbdb20b930b46daa4ae218991accfa6\\result.json",
+        "sha256": "7e8be064eb0bd3c1f175b237600052fe0ee974f5ba1614cd4fe33df2e04bb12c"
+      },
+      "kind": "development_test",
+      "filter": "FullyQualifiedName~Host.Static.Ordinary.Numeric.NumericHostReferenceTests",
+      "counts": {
+        "total": 70,
+        "passed": 70,
+        "failed": 0,
+        "notExecuted": 0
+      },
+      "seconds": 49.75,
+      "head": "78c464174001606837019b505195de0490258d13",
+      "source_count": 8066,
+      "source_digest": "c4ff6ec7dc8c0ec0bd5d88efe57c495036122197f1e87312c90ade019a08e734",
+      "inspection": [],
+      "current": true,
+      "passed": true,
+      "ordinal": 7,
+      "envelope": {
+        "path": "C:\\AO-T176-newfitlab-4\\author\\docs\\requests\\T176\\testing\\receipts\\filter07.json",
+        "sha256": "26135537d6e853a8cd6f72cd96697b042eba8649462981f8df8142417b76cd49"
+      }
+    },
+    {
+      "probe": {
+        "path": "C:\\AO-T176-newfitlab-4\\validation-round1\\artifacts\\probes\\fadf842f0f6e45a29c48583e3734d77f\\result.json",
+        "sha256": "996037670edb43197aab21c8721c6818874b56bd94bafe8dcd04d6f363160889"
+      },
+      "kind": "development_test",
+      "filter": "FullyQualifiedName~Host.Static.Files.Ordinary.EmptyDroneResources",
+      "counts": {
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "notExecuted": 0
+      },
+      "seconds": 9.015,
+      "head": "78c464174001606837019b505195de0490258d13",
+      "source_count": 8066,
+      "source_digest": "c4ff6ec7dc8c0ec0bd5d88efe57c495036122197f1e87312c90ade019a08e734",
+      "inspection": [],
+      "current": true,
+      "passed": true,
+      "ordinal": 8,
+      "envelope": {
+        "path": "C:\\AO-T176-newfitlab-4\\author\\docs\\requests\\T176\\testing\\receipts\\filter08.json",
+        "sha256": "782a00ae270d87efd107b35f19234150383ea84da83ed130ec241f75eca24683"
+      }
+    },
+    {
+      "probe": {
+        "path": "C:\\AO-T176-newfitlab-4\\validation-round1\\artifacts\\probes\\250643b6b5b943f2a75be2a63472b5c6\\result.json",
+        "sha256": "d2532dd2cddce882ea811ec208e5fe64fa0b2633db244fa4b32dcfefb05c2004"
+      },
+      "kind": "development_test",
+      "filter": "FullyQualifiedName~Cli.Ordinary.EmptyDroneResources",
+      "counts": {
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "notExecuted": 0
+      },
+      "seconds": 12.313,
+      "head": "78c464174001606837019b505195de0490258d13",
+      "source_count": 8066,
+      "source_digest": "c4ff6ec7dc8c0ec0bd5d88efe57c495036122197f1e87312c90ade019a08e734",
+      "inspection": [],
+      "current": true,
+      "passed": true,
+      "ordinal": 9,
+      "envelope": {
+        "path": "C:\\AO-T176-newfitlab-4\\author\\docs\\requests\\T176\\testing\\receipts\\filter09.json",
+        "sha256": "932263c1c8d3e3d204f6981e34484c69a38a3b4916f9fb8fc63127ffb0572aeb"
+      }
+    },
+    {
+      "probe": {
+        "path": "C:\\AO-T176-newfitlab-4\\validation-round1\\artifacts\\probes\\bf8b9e41fca641c19ef68948299a8027\\result.json",
+        "sha256": "42d90509d61cd682685472ed2291c61435f5aff4da82119258f526e658304a60"
+      },
+      "kind": "development_test",
+      "filter": "FullyQualifiedName~Cli.Ordinary.EveOrdinaryStaticCliTests",
+      "counts": {
+        "total": 11,
+        "passed": 11,
+        "failed": 0,
+        "notExecuted": 0
+      },
+      "seconds": 17.531,
+      "head": "78c464174001606837019b505195de0490258d13",
+      "source_count": 8066,
+      "source_digest": "c4ff6ec7dc8c0ec0bd5d88efe57c495036122197f1e87312c90ade019a08e734",
+      "inspection": [],
+      "current": true,
+      "passed": true,
+      "ordinal": 10,
+      "envelope": {
+        "path": "C:\\AO-T176-newfitlab-4\\author\\docs\\requests\\T176\\testing\\receipts\\filter10.json",
+        "sha256": "2172abef65453d5601c1dfb81312730a41ab546a6994f918b88f5e5d8e44c1a5"
+      }
+    },
+    {
+      "probe": {
+        "path": "C:\\AO-T176-newfitlab-4\\validation-round1\\artifacts\\probes\\f2b265600c5d4e8d8ac5333310d7badf\\result.json",
+        "sha256": "42973f0c32ad2d14ac464f3730448cded05762b6932e349abc23f6e045c67047"
+      },
+      "kind": "development_test",
+      "filter": "FullyQualifiedName~Cli.Ordinary.OrdinaryPathTests",
+      "counts": {
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "notExecuted": 0
+      },
+      "seconds": 5.329,
+      "head": "78c464174001606837019b505195de0490258d13",
+      "source_count": 8066,
+      "source_digest": "c4ff6ec7dc8c0ec0bd5d88efe57c495036122197f1e87312c90ade019a08e734",
+      "inspection": [],
+      "current": true,
+      "passed": true,
+      "ordinal": 11,
+      "envelope": {
+        "path": "C:\\AO-T176-newfitlab-4\\author\\docs\\requests\\T176\\testing\\receipts\\filter11.json",
+        "sha256": "4a43c9a2093cb81879e288f266a2ed2a942d50274bc9ef55ee78b60009db7fe0"
+      }
+    },
+    {
+      "probe": {
+        "path": "C:\\AO-T176-newfitlab-4\\validation-round1\\artifacts\\probes\\4d9e4a752a6b4ac8ac8d0946026d6d81\\result.json",
+        "sha256": "474e7087e140925ee49f60372a2620c4072eae43b16861a0d159087d6f475121"
+      },
+      "kind": "development_test",
+      "filter": "FullyQualifiedName~Host.Static.Files.Ordinary.Ordinary",
+      "counts": {
+        "total": 98,
+        "passed": 98,
+        "failed": 0,
+        "notExecuted": 0
+      },
+      "seconds": 13.344,
+      "head": "78c464174001606837019b505195de0490258d13",
+      "source_count": 8066,
+      "source_digest": "c4ff6ec7dc8c0ec0bd5d88efe57c495036122197f1e87312c90ade019a08e734",
+      "inspection": [],
+      "current": true,
+      "passed": true,
+      "ordinal": 12,
+      "envelope": {
+        "path": "C:\\AO-T176-newfitlab-4\\author\\docs\\requests\\T176\\testing\\receipts\\filter12.json",
+        "sha256": "72c9c2ee63588f6cccbe1ef62d1b3e27d7f0eb22845f2d0fcdcd350d369cd479"
+      }
+    }
+  ],
+  "formal_reference_gap": "Exact independently approved/published/accepted T174 bundle remains required. Development tests are not formal nine-case differential or final acceptance.",
+  "notes": "Original receipts/raw streams and fixed combination checkout preserved; this index is evidence, not an ingestion manifest. No database/import/recompose/retest."
+}

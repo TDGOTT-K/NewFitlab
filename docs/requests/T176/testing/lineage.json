@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "task": "T176",
+  "governance": {
+    "commit": "471793b920fa02680f692262c615c3f783d7b538",
+    "card": "docs/tasks/T176.md",
+    "card_blob": "2256c89905a1f8ec6407db963b2b6f51d62fc955",
+    "mandatory_contract": "docs/requests/T176/execution-contract.md",
+    "contract_blob": "5d647aa36c76988da58506943962383172e8bc5a"
+  },
+  "production_head": "0cb7c8694cbf6144abeaf984d86b8b269d02c574",
+  "test_head": "834f603c5e7b9a2475bc98688ae8e124427b4680",
+  "head": "78c464174001606837019b505195de0490258d13",
+  "producer": "newfitlab-5",
+  "production_session": "newfitlab-5",
+  "tester": "newfitlab-4",
+  "test_session": "newfitlab-4",
+  "test_base": "adc6003df1c3220d3b5811846b8058e1cb7c8681",
+  "new_T176_roles": {
+    "production": {
+      "base": "fb5f5bef10df81c22a31e28dee8b3bcc96cdeb48",
+      "head": "0cb7c8694cbf6144abeaf984d86b8b269d02c574",
+      "paths": [
+        "src/NEngine.Host/Static/Ordinary/EveOrdinaryStaticService.cs",
+        "docs/requests/T176/production/composition.json"
+      ]
+    },
+    "test": {
+      "base": "adc6003df1c3220d3b5811846b8058e1cb7c8681",
+      "head": "834f603c5e7b9a2475bc98688ae8e124427b4680",
+      "validation_parent": "4c0f8dc079b436f088a27ca608642816693250f8",
+      "mapped_head": "78c464174001606837019b505195de0490258d13",
+      "scope": "Five new test files, sixteen exact legacy migrations, owned T176/testing evidence. No inherited T175 paths form new T176 writes."
+    }
+  },
+  "inherited_fixed_roles": {
+    "T173": {
+      "source": "5d959a1ffd8bf39cca044b51d6210ad0c781342c",
+      "accepted_main": "5a813f437131d4ab2134101866da7da025b728ad"
+    },
+    "T175": {
+      "authoritative_delivery": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/evidence/t175-delivery/delivery-validated.json",
+      "original_production": "8c5bb3161c16637aa78185cc5e8785dc46bf638f",
+      "production_mapping": "496ce1eb5c45866d891de9d84facba183f6f2370",
+      "original_test": "165a820ac4cd802275182daaa066c7e24f5fb6f4",
+      "author_test_mapping": "1d7c71b0c02ce307db61d0ac11886aefb26a4884",
+      "validation_test_mapping": "01301d21cbb52a0a5eea2f58fdf0bb9577922149",
+      "original_repaired_aggregate": "1a538db42234c60dac92c734086df06dc3fc3845",
+      "author_repair_mapping": "adc6003df1c3220d3b5811846b8058e1cb7c8681",
+      "validation_repair_mapping": "4c0f8dc079b436f088a27ca608642816693250f8",
+      "immutable_original_checkout": "C:/AO-T175-newfitlab-4/validation-round1"
+    }
+  },
+  "validation_ancestry": [
+    "fb5f5bef10df81c22a31e28dee8b3bcc96cdeb48",
+    "0cb7c8694cbf6144abeaf984d86b8b269d02c574",
+    "01301d21cbb52a0a5eea2f58fdf0bb9577922149",
+    "4c0f8dc079b436f088a27ca608642816693250f8",
+    "78c464174001606837019b505195de0490258d13"
+  ],
+  "acceptance_evidence": false,
+  "formal_reference_gap": "Exact independently approved/published/accepted T174 bundle remains required. Development tests are not formal nine-case differential or final acceptance.",
+  "ingestion": "Coordinator/supervisor owns importer/enrollment boundaries. No new role base, recompose, import or importer rehearsal."
+}

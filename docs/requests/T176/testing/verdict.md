@@ -1,14 +1,26 @@
 # T176 independent test evidence
 
-Status: tests authored; preparation and execution are pending the AO heavy queue. No passed claim.
+Status: fixed development validation passed. Twelve nonempty filters executed377 tests; all377 passed,
+with zero failures, skipped/notExecuted tests or timeouts. No test repair or production edit was required.
 This is development validation only; exact approved/accepted T174 remains required for formal differential/acceptance.
 
-Effective card: `7926d2aaaccb5ca5f74c302ca34e20bd5dd355fc:docs/tasks/T176.md`.
+Final governance: `471793b920fa02680f692262c615c3f783d7b538:docs/tasks/T176.md` and its mandatory
+`docs/requests/T176/execution-contract.md`. Original coding card remains `7926d2aaaccb5ca5f74c302ca34e20bd5dd355fc`.
 Fixed production: `0cb7c8694cbf6144abeaf984d86b8b269d02c574`.
 Composition: `fb5f5bef10df81c22a31e28dee8b3bcc96cdeb48`.
 Author test base after fixed T175 role consumption: `adc6003df1c3220d3b5811846b8058e1cb7c8681`.
+Test commit: `834f603c5e7b9a2475bc98688ae8e124427b4680`.
+Validated combination: `78c464174001606837019b505195de0490258d13`.
+Fixed checkout: `C:/AO-T176-newfitlab-4/validation-round1`; its HEAD and all tracked bytes remain unchanged.
 Fixed T173/T175 inputs and test import mappings are recorded in `plan.md`.
 The T175 validation tree, production/test commits, raw receipts and submitted delivery remain unchanged.
+
+`lineage.json` separates NEW T176 production `fb5f5be→0cb7c869` and test `adc6003→834f603` deltas
+from inherited fixed T175 roles. Original T175 production8c5bb316 maps to496ce1e; original test165a820
+maps to01301d2 and repaired aggregate1a538db maps to4c0f8dc in this validation tree. Author mappings
+are1d7c71b/adc6003. Original T175 delivery-validated.json remains authoritative for8c5/1a538.
+The preserved validation chain is fb5f5be→0cb7c869→01301d2→4c0f8dc→78c4641; imported T175 paths
+are inherited inputs, not new T176 writes. Coordinator/supervisor owns the importer/enrollment boundary.
 
 Expected range bits, count boundary, error fields and conversion order come from the Scope6 contract and
 frozen EveFitting 913–923 / EveCharacter 1–15; no new producer implementation supplies expected values.
@@ -42,7 +54,7 @@ Legacy migration map (all original samples and substantive checks retained):
 T175 tests/output schema and shared FileFixture.Process are imported unchanged; no production edits.
 Original explicit Scope0–5/v1 byte tests remain intact. No reference recapture or unapproved T174 consumption.
 
-Planned nonempty dev-test filters, each with the original Integration project and120-second board budget:
+Executed nonempty dev-test filters, each with the original Integration project and120-second board budget:
 
 1. FullyQualifiedName~Host.Static.Ordinary.EmptyDroneBay
 2. FullyQualifiedName~Host.Static.Files.Ordinary.EmptyDroneBay
@@ -57,5 +69,28 @@ Planned nonempty dev-test filters, each with the original Integration project an
 11. FullyQualifiedName~Cli.Ordinary.OrdinaryPathTests
 12. FullyQualifiedName~Host.Static.Files.Ordinary.Ordinary
 
-No unchanged T175 filter or competing full suite will be run. Producer minimum Host/Cli compiles passed
-at the fixed production SHA, but independent test compilation and actual counts are still pending.
+Actual filter counts in that order:23,15,17,32,47,48,70,5,5,11,6,98. Every filter exited0 with zero
+failures/skips/timeouts. These are55 new Bay tests plus322 legacy regressions. No unchanged T175 filter
+or full suite ran. No approved T174 bundle was consumed or reference capture performed.
+
+Validation-local prepare passed with pinned SDK10.0.401; its locked restore preserved all lock files.
+Validation-local CLI dev-build passed (exit0,17.703s, zero warnings/errors), independently of producer builds.
+All13 development receipts passed the unchanged inspect_development proof inspector after execution;
+original logs/TRX hashes are valid and all source-before/source-after maps agree on8066 files, digest
+`c4ff6ec7dc8c0ec0bd5d88efe57c495036122197f1e87312c90ade019a08e734`.
+Complete tracked-byte maps cover10076 files before/after with no changed, missing or added tracked file.
+Only the own CLI process evidence directory is untracked in the validation checkout.
+
+`receipt-index.json` pins actual prepare/build/test receipts, hashes, counts and full source-map pointers.
+`receipts/filter01.json` through `filter12.json` are attributed envelopes pointing to original board probes;
+the original receipts are untouched. Raw console output and aggregate proof inspection remain under
+`C:/AO-T176-newfitlab-4/validation-round1/artifacts/t176-round1/`; raw board logs/TRX/complete source maps
+remain under that checkout's `artifacts/probes/`. CLI stdout/stderr/exit evidence remains under its
+`docs/requests/T176/testing/process/`, including actual nonzero overflow exits and empty stdout for overflow.
+There are30 preserved child-process receipts. Both overflow modes actually exited-532462766 on this
+Windows run with empty stdout and stderr reporting `System.OverflowException: Arithmetic operation
+resulted in an overflow.`; the tests require nonzero exit rather than that observed platform-specific code.
+
+The first ancillary tracked-map attempt mishandled Git-quoted Unicode filenames; its partial map is retained.
+The corrected complete map uses one-command core.quotePath=false and matches every post-execution tracked byte.
+No test failure, failed production version, new role base, recompose, import or importer rehearsal occurred.
