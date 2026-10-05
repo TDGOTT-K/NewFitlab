@@ -42,6 +42,13 @@ main-after清单SHA为1d63b25a4bd0617077ddb509699bcf844b87d668537f6e8744019d572a
 
 ## 后续工程约束
 
+已停止且已接受的T127-1至T150-1，仅.tools/nuget-packages现可恢复归档于C根
+historical-nuget-0c03ebacbff64155a9ef261688682eec；24份缓存共51600成员、6739569216字节。
+全部成员长度/SHA、目录、mtime/attrs与各原清单核同，源码、树、捕获、参考、失败未搬移。
+该根receipt.json保存实际卷空间，mapping.json保存精确目标、逐树清单SHA及恢复命令；
+mapping SHA为c0636b3bfb68fd487867f43e2d59617cebb329520407d3b96cc6b3124e7a820d。
+恢复须确认原目标不存在并核归档SHA，不覆盖现有缓存，也不把空间变化全归因于搬移。
+
 完整verify及新launch前检查实际卷可用空间，不能只凭一次显示推断长期容量。
 只处理本项目明确生成缓存或已停树产物；保精确目标、可恢复副本及长度/SHA。
 不重复盲目压缩，不引入junction绕过来源安全，不改用户全局存储、服务、页面文件或快照。
