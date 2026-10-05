@@ -1,0 +1,27 @@
+{
+  "buildNumber": 3503375,
+  "originalArchiveSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+  "selection": "additional exact official records; merge with unchanged eve-static-3503375 fixture",
+  "tables": {
+    "types": {
+      "records": 9,
+      "sha256": "f24244688a7393be6eca89cdeb98143bb59ccf484dd5bb2935e69d2611ace2f7"
+    },
+    "typeDogma": {
+      "records": 9,
+      "sha256": "eb1c0f2c334e7c24716c62c6a3c3b3d056d78d036212acf19905fcc642eb0a60"
+    },
+    "groups": {
+      "records": 1,
+      "sha256": "8a67c41f9445365b72919d1c2b415b9cc9a701c21b1b8055b3be3b3978351d7d"
+    },
+    "dogmaAttributes": {
+      "records": 49,
+      "sha256": "b0cd2af5abacca44202423f3ce1acd91931d28bd0ab958f3cf7aea5019acaaee"
+    },
+    "dogmaEffects": {
+      "records": 26,
+      "sha256": "708b7a122d72e7ef7d486e5b25fff35a8e92e28b3a1e77ae0f1ddea75d009f7c"
+    }
+  }
+}

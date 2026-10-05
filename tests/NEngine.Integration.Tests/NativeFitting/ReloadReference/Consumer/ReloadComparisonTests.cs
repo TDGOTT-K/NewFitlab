@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using NEngine.Integration.Tests.NativeFitting.HullReference;
+using NEngine.Integration.Tests.NativeFitting.QualificationReference;
 using Xunit;
 using Xunit.Sdk;
 
@@ -34,10 +35,11 @@ public sealed class ReloadComparisonTests
                 break;
             case "array-order": Swap(actual["ReloadSources"]!.AsArray()); break;
             case "source-order":
+                // Trace dependency Sources are strings; raw record Sources carry RawLine objects.
                 var sources = Find(actual, "Sources", node => node is JsonArray a && a.Count >= 2)!.AsArray();
                 Swap(sources); break;
             case "source-field":
-                var source = Find(actual, "Sources", node => node is JsonArray a && a.Count > 0)!.AsArray()[0]!;
+                var source = Find(actual, "Sources", node => RecordSources(node, 1))!.AsArray()[0]!;
                 source["RawLine"] = source["RawLine"]!.GetValue<string>() + " "; break;
             case "raw-zero-sign":
                 var raw = Find(actual, "Raw", node => node is JsonObject o && o.Any(p => Zero(p.Value)))!.AsObject();
@@ -48,6 +50,7 @@ public sealed class ReloadComparisonTests
                 break;
         }
         Assert.ThrowsAny<XunitException>(() => HullJson.Equal(expected, actual, mutation));
+        RejectBytes(expected, actual, mutation);
     }
 
     [Fact]
@@ -57,6 +60,7 @@ public sealed class ReloadComparisonTests
         var actual = expected.DeepClone();
         actual["CompileFailure"]!["Message"] = "module.launcher2/1795";
         Assert.ThrowsAny<XunitException>(() => HullJson.Equal(expected, actual, "exception/message"));
+        RejectBytes(expected, actual, "exception/message");
     }
 
     [Fact]
@@ -70,7 +74,15 @@ public sealed class ReloadComparisonTests
             var hash = entry["sha256"]!.GetValue<string>();
             entry["sha256"] = (hash[0] == '0' ? "1" : "0") + hash[1..];
             Assert.ThrowsAny<XunitException>(() => HullJson.Equal(expected, altered, "historical/" + group));
+            RejectBytes(expected, altered, "historical/" + group);
         }
+    }
+
+    private static void RejectBytes(JsonNode expected, JsonNode actual, string mutation)
+    {
+        var bytes = JsonSerializer.SerializeToUtf8Bytes(expected, CalibrationCapture.Options);
+        using var original = new MemoryStream(bytes);
+        Assert.ThrowsAny<XunitException>(() => ReloadFullJson.Equal(original, actual, mutation));
     }
 
     private static bool Zero(JsonNode? node)
@@ -79,6 +91,10 @@ public sealed class ReloadComparisonTests
         using var doc = JsonDocument.Parse(node.ToJsonString());
         return doc.RootElement.GetDouble() == 0;
     }
+
+    private static bool RecordSources(JsonNode node, int minimum)
+        => node is JsonArray array && array.Count >= minimum
+            && array.All(item => item is JsonObject record && record["RawLine"] is not null);
 
     private static void Swap(JsonArray array)
     {
