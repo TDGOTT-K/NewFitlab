@@ -67,13 +67,15 @@ public sealed class TargetedEwarTests
             f.Admit();
             var actual = EveOrdinaryEffectApplication.CompileWithInstallation(f.Plan, f.Data); f.Actual = actual;
             Assert.Null(actual.Error); TargetedEwarComparisons.NoTargetEdges(f, actual.Plan!);
-            // Frozen evaluation applies the existing -100 attribute bound before Project.
+            // Frozen evaluation applies the source-declared minimum bound before Project.
             if (strength == -101d)
             {
                 var (bounded, plan, _) = TargetedEwarComparisons.Compare(f);
                 Assert.Empty(bounded.Analysis.Errors); Assert.Empty(bounded.Analysis.Warnings);
                 TargetedEwarComparisons.NoTargetEdges(f, plan);
-                EveStaticData.StaticDataFixture.Bits(-100d, bounded.Analysis.Ewar["ewar"].StrengthPercent);
+                Assert.Equal(2266, bounded.Definitions[f.Strength].MinAttributeId);
+                EveStaticData.StaticDataFixture.Bits(bounded.BaseTraces!["module.ewar/" + f.Strength].Value,
+                    bounded.Analysis.Ewar["ewar"].StrengthPercent);
             }
             else
             {
