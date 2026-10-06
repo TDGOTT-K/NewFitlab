@@ -34,6 +34,9 @@ against the frozen graph and public frozen edges; graph/query and application ob
 Wrong metadata/type/category and unsupported adapters retain ordered diagnostics and no partial Plan.
 Pilot skill/state priority and resource/pilot suffixes remain. Default Host evaluates/explains the same
 graph, qualifies the natural requests and serializes actual user bits without a new calculation path.
+State-priority control retains original default101 and charge209, requests active+overheated and removes
+only original overload references. Earlier all-defaults-removed control caused genuine public
+EVE_WEAPON_UNSUPPORTED before Analysis; its full dual-entry refusal is retained as a failed test version.
 
 OwnerId is always pilot in the current publicly admitted input. Assert actual owner identities and skill
 filters; do not claim a cross-owner public capability or manufacture an Admitted object.

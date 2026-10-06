@@ -29,3 +29,13 @@ First filter e3773c8eb7e2435eaae7fca47ab51595 again timed out at120.016s (no com
 with no logged assertion failure. Original round3 is preserved; remaining filters were not started.
 The next test-only schedule repair moves the unchanged18 six-type/level cases into a separate xUnit
 class matched by the same literal filter, preserving all29 cases and independent fixture/observer calls.
+
+Round4 actual50289c216f21117373b4cb76f979a117054bb1e6 builds successfully (28e26954,28.484s).
+First filterefd6b6bf663f42aa8c6222fe227942f3 passed29/29, zero failures/skips,86.437s.
+Boundary3e71d3986df64717be7715f9341f5bb9 executed12:11 passed,1 failed, zero skipped,28s/exit1.
+Its state control removed every weapon default, so both public entries refused EVE_WEAPON_UNSUPPORTED
+before an Analysis existed. All original observations/failure/checkout remain unchanged; Host did not run.
+Own repair preserves the default101 charged-weapon admission, requests active+overheated and removes
+only original overload references, making the intended unavailable-overheat state diagnostic observable.
+It retains all earlier assertions and additionally compares the original state message/instance/source.
+New execution is pending; production e59 is unchanged. New work routes to D to preserve full C proofs.

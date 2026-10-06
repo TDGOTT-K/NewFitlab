@@ -114,9 +114,15 @@ public sealed class MissileSpecializationBoundaryTests
         if (stateFailure)
         {
             request["items"]![0]!["active"] = true;
+            request["items"]![0]!["overheated"] = true;
+            var overloads = MissileSpecializationFixture.Rows(files, "dogmaEffects")
+                .Where(row => row["effectCategoryID"]!.GetValue<int>() == 5)
+                .Select(row => row["_key"]!.GetValue<int>()).ToHashSet();
             MissileSpecializationFixture.Mutate(files, "typeDogma", 2410, row =>
             {
-                foreach (var effect in row["dogmaEffects"]!.AsArray()) effect!["isDefault"] = false;
+                var effects = row["dogmaEffects"]!.AsArray();
+                for (var index = effects.Count - 1; index >= 0; index--)
+                    if (overloads.Contains(effects[index]!["effectID"]!.GetValue<int>())) effects.RemoveAt(index);
             });
         }
         var fixture = new MissileSpecializationFixture("precedence-" + stateFailure, files, request);
@@ -127,6 +133,15 @@ public sealed class MissileSpecializationBoundaryTests
         Assert.Equal(stateFailure ? EveOrdinaryEffectFailure.State : EveOrdinaryEffectFailure.Skill,
             native.Error!.Category);
         Assert.Equal(expected.Analysis.Errors[0].Code, native.Error.Code);
+        if (stateFailure)
+        {
+            var state = Assert.Single(native.StateDiagnostics);
+            Assert.Equal(expected.Analysis.Errors[0].Message, state.Message);
+            Assert.Equal(expected.Analysis.Errors[0].InstanceId, state.InstanceId);
+            Assert.Equal(EveOrdinaryStateDiagnosticKind.OverheatNotApplicable, state.Kind);
+            Assert.Same(fixture.Plan.Instances.Single(i => i.Id == "module.launcher1"), state.Module);
+            MissileSpecializationChecks.Sources(fixture, state.DogmaSource!);
+        }
         var publicSkills = expected.Analysis.Errors.Where(e => e.Code == "SKILL_REQUIRED").ToArray();
         Assert.Equal(publicSkills.Length, native.SkillDiagnostics.Count);
         for (var i = 0; i < publicSkills.Length; i++)
