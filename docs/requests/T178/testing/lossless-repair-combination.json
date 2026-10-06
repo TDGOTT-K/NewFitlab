@@ -1,0 +1,284 @@
+{
+  "source_base": "3ccbedbff2837b02625d25f5937d3890f9154d36",
+  "test_base": "3ccbedbff2837b02625d25f5937d3890f9154d36",
+  "production_head": "34e412ef1cac74bbd6c47b1b3e1eaf16d594aeb1",
+  "production_tree": "7a7f5f0548aa06cbce803d8f639a783401265b43",
+  "test_head": "15eb30cece6807ac9ec73b46b104208f4fe604ea",
+  "test_tree": "0ffcc7d8ba63961379a4c8a5ac0479901dd2cec7",
+  "combination_head": "c602eb47fc475b628dfaa629da0843ce35e9c55f",
+  "combination_tree": "0b33b42e16bb0cec90789fc8b84524687e13675d",
+  "combination_parent": "679057eaf09506981df13d707e09a442aac3fb0a",
+  "repair_paths": [
+    "docs/requests/T178/testing/plan.md",
+    "docs/requests/T178/testing/verdict.md",
+    "tests/NEngine.Integration.Tests/NativeFitting/Propulsion/PropulsionFixture.cs",
+    "tests/NEngine.Integration.Tests/NativeFitting/Propulsion/PropulsionReferenceTests.cs"
+  ],
+  "before": [
+    {
+      "path": "docs/requests/T178/testing/plan.md",
+      "mode": "100644",
+      "blob": "490d54069d9feb1de8e392637e1b292b2f50ec63"
+    },
+    {
+      "path": "docs/requests/T178/testing/verdict.md",
+      "mode": "100644",
+      "blob": "022771243773c961a39d9b9e2a18e2a2e20e4c46"
+    },
+    {
+      "path": "tests/NEngine.Integration.Tests/NativeFitting/Propulsion/PropulsionFixture.cs",
+      "mode": "100644",
+      "blob": "cd4543286c4fc62eb9092eee6fef26add2413b54"
+    },
+    {
+      "path": "tests/NEngine.Integration.Tests/NativeFitting/Propulsion/PropulsionReferenceTests.cs",
+      "mode": "100644",
+      "blob": "650a581ef91c09246245d783d279f593141a0e85"
+    }
+  ],
+  "after": [
+    {
+      "path": "docs/requests/T178/testing/plan.md",
+      "mode": "100644",
+      "blob": "4e1da791b25b6d731f7331c1b92d435b16fa9b85"
+    },
+    {
+      "path": "docs/requests/T178/testing/verdict.md",
+      "mode": "100644",
+      "blob": "004819758cb76787d19b48204992e0e20b341bf5"
+    },
+    {
+      "path": "tests/NEngine.Integration.Tests/NativeFitting/Propulsion/PropulsionFixture.cs",
+      "mode": "100644",
+      "blob": "ba74556a98f5b7a3f2813a2fb2b9188bd3a6b8d7"
+    },
+    {
+      "path": "tests/NEngine.Integration.Tests/NativeFitting/Propulsion/PropulsionReferenceTests.cs",
+      "mode": "100644",
+      "blob": "b0af161386ec7c9710d3182439889e6f11920c56"
+    }
+  ],
+  "production_role": [
+    {
+      "path": "docs/specs/native-ordinary-propulsion.md",
+      "mode": "100644",
+      "blob": "18d1ed87bf6b6298bf13abf2f78941573401185d"
+    },
+    {
+      "path": "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectApplication.cs",
+      "mode": "100644",
+      "blob": "5af696fcf178ff76969b20c3908ee4941edc9bef"
+    },
+    {
+      "path": "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectDispatch.cs",
+      "mode": "100644",
+      "blob": "01e69e52ba26d4a3bb9f232b6c47e57d8927a4e4"
+    },
+    {
+      "path": "src/NEngine.Admission/NativeFitting/Effects/Declarative/EveDeclarativeEffectModels.cs",
+      "mode": "100644",
+      "blob": "23e39eef0309aeca5444f66d13c05a7ff7039989"
+    },
+    {
+      "path": "src/NEngine.Admission/NativeFitting/Effects/Propulsion/EveOrdinaryPropulsion.cs",
+      "mode": "100644",
+      "blob": "3f53021fae59bbabcf9195d89907bda404bb3dc4"
+    },
+    {
+      "path": "src/NEngine.Admission/NativeFitting/Effects/Propulsion/EvePropulsionExpansion.cs",
+      "mode": "100644",
+      "blob": "e1e2211b4ff0362a388094029b7f8e42b04a9b10"
+    }
+  ],
+  "test_role": [
+    {
+      "path": "docs/requests/T178/testing/fixed-reference/.gitattributes",
+      "mode": "100644",
+      "blob": "660f15f1e6ad60c384fe89af454ac67abdee1a67"
+    },
+    {
+      "path": "docs/requests/T178/testing/fixed-reference/Probe.cs",
+      "mode": "100644",
+      "blob": "7d9b1601586c4a25d6da3112bb111b44e3b7b771"
+    },
+    {
+      "path": "docs/requests/T178/testing/fixed-reference/Probe.dll",
+      "mode": "100644",
+      "blob": "af2346dd7b8e5b48eb7cd7ea6002da031cbc3938"
+    },
+    {
+      "path": "docs/requests/T178/testing/fixed-reference/Probe.pdb",
+      "mode": "100644",
+      "blob": "00e9cca635fc876c1c42587f95055d0cd8e013ff"
+    },
+    {
+      "path": "docs/requests/T178/testing/fixed-reference/Probe.runtimeconfig.json",
+      "mode": "100644",
+      "blob": "0c1bfa3e52f6970467b768f4e6db2d47047b5f94"
+    },
+    {
+      "path": "docs/requests/T178/testing/fixed-reference/evidence-index.json",
+      "mode": "100644",
+      "blob": "ee05e57728c1e46e1ed1a5ee0bee27df09f8a5bb"
+    },
+    {
+      "path": "docs/requests/T178/testing/fixed-reference/evidence/failure.json",
+      "mode": "100644",
+      "blob": "bb9be4f091d2a8f4f271e343dc0ae18d93e2b428"
+    },
+    {
+      "path": "docs/requests/T178/testing/fixed-reference/evidence/preflight-run-original.py",
+      "mode": "100644",
+      "blob": "c1ca389981daf475e4af5329e20700f123bfa35f"
+    },
+    {
+      "path": "docs/requests/T178/testing/fixed-reference/evidence/resource-slot-pointer.json",
+      "mode": "100644",
+      "blob": "1c3678c6e650742181f90d293041140afa8b3b7c"
+    },
+    {
+      "path": "docs/requests/T178/testing/fixed-reference/evidence/supervisor.json",
+      "mode": "100644",
+      "blob": "147c4ea4073cda882c201637f06b9a0d672c6122"
+    },
+    {
+      "path": "docs/requests/T178/testing/fixed-reference/evidence/supervisor.log",
+      "mode": "100644",
+      "blob": "744c0f870b3e76658b19f897de145d85381583d4"
+    },
+    {
+      "path": "docs/requests/T178/testing/fixed-reference/probe-1/compile.json",
+      "mode": "100644",
+      "blob": "ba1211b6a508db4a0ea97c976640c617966d2114"
+    },
+    {
+      "path": "docs/requests/T178/testing/fixed-reference/probe-1/compile.log",
+      "mode": "100644",
+      "blob": "7c99fa0586d6c524b71f7386d03eb4d345a2ddec"
+    },
+    {
+      "path": "docs/requests/T178/testing/fixed-reference/probe-1/compile.stderr.bin",
+      "mode": "100644",
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/requests/T178/testing/fixed-reference/probe-1/compile.stdout.bin",
+      "mode": "100644",
+      "blob": "7c99fa0586d6c524b71f7386d03eb4d345a2ddec"
+    },
+    {
+      "path": "docs/requests/T178/testing/fixed-reference/probe-1/identity-after.json",
+      "mode": "100644",
+      "blob": "4e0a86b837dee95991005a8d80218e54e2b98027"
+    },
+    {
+      "path": "docs/requests/T178/testing/fixed-reference/probe-1/identity-before.json",
+      "mode": "100644",
+      "blob": "e1a6813212ae76a3f13be6ad685dcdc964debc4c"
+    },
+    {
+      "path": "docs/requests/T178/testing/fixed-reference/probe-1/public-helper.json",
+      "mode": "100644",
+      "blob": "3e99d162dc17c7ead03b4e969209483251ed5bd1"
+    },
+    {
+      "path": "docs/requests/T178/testing/fixed-reference/probe-1/public-helper.log",
+      "mode": "100644",
+      "blob": "c2362ad007235b684bf592391ec00197248cbf3b"
+    },
+    {
+      "path": "docs/requests/T178/testing/fixed-reference/probe-1/public-helper.stderr.bin",
+      "mode": "100644",
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/requests/T178/testing/fixed-reference/probe-1/public-helper.stdout.bin",
+      "mode": "100644",
+      "blob": "c2362ad007235b684bf592391ec00197248cbf3b"
+    },
+    {
+      "path": "docs/requests/T178/testing/fixed-reference/probe-1/resource-slot-pointer.json",
+      "mode": "100644",
+      "blob": "5a467d2745f2b2989aad13488e3fe52bba086e6b"
+    },
+    {
+      "path": "docs/requests/T178/testing/fixed-reference/probe-1/result.json",
+      "mode": "100644",
+      "blob": "e3a40c151911dfadcc63b4a73844c9d812d88552"
+    },
+    {
+      "path": "docs/requests/T178/testing/fixed-reference/probe-1/slot-release.json",
+      "mode": "100644",
+      "blob": "83b1d044787b385ba8185906c4b64926bd15b382"
+    },
+    {
+      "path": "docs/requests/T178/testing/fixed-reference/probe-1/supervisor.json",
+      "mode": "100644",
+      "blob": "2d120ce226e0be0fb7a44ced16add4dbf00e0cdb"
+    },
+    {
+      "path": "docs/requests/T178/testing/fixed-reference/probe-1/supervisor.log",
+      "mode": "100644",
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/requests/T178/testing/fixed-reference/rolling-successor-B.md",
+      "mode": "100644",
+      "blob": "c2a2935ed5fb42d730637bf8d03ed578e4d0109c"
+    },
+    {
+      "path": "docs/requests/T178/testing/fixed-reference/run.py",
+      "mode": "100644",
+      "blob": "4bccb6682937c0850baf37c8343b3ac3c0e3c09e"
+    },
+    {
+      "path": "docs/requests/T178/testing/freeze-reference.py",
+      "mode": "100644",
+      "blob": "82089c51cb3e6f9644f4413728402ca1777c545f"
+    },
+    {
+      "path": "docs/requests/T178/testing/plan.md",
+      "mode": "100644",
+      "blob": "4e1da791b25b6d731f7331c1b92d435b16fa9b85"
+    },
+    {
+      "path": "docs/requests/T178/testing/reference-input-index.json",
+      "mode": "100644",
+      "blob": "c5502f520239e940f47a0e7d42b55a8be22222a0"
+    },
+    {
+      "path": "docs/requests/T178/testing/verdict.md",
+      "mode": "100644",
+      "blob": "004819758cb76787d19b48204992e0e20b341bf5"
+    },
+    {
+      "path": "tests/NEngine.Integration.Tests/NativeFitting/Propulsion/PropulsionAdapterTests.cs",
+      "mode": "100644",
+      "blob": "f42f3e3a3af59bf059f9ae32a9f05f35883b291e"
+    },
+    {
+      "path": "tests/NEngine.Integration.Tests/NativeFitting/Propulsion/PropulsionFixture.cs",
+      "mode": "100644",
+      "blob": "ba74556a98f5b7a3f2813a2fb2b9188bd3a6b8d7"
+    },
+    {
+      "path": "tests/NEngine.Integration.Tests/NativeFitting/Propulsion/PropulsionFormulaTests.cs",
+      "mode": "100644",
+      "blob": "b38e714749e4987cfd36071e1cd6fef456fedf8c"
+    },
+    {
+      "path": "tests/NEngine.Integration.Tests/NativeFitting/Propulsion/PropulsionHostTests.cs",
+      "mode": "100644",
+      "blob": "6ca1831733555cbb5d165633388bc4bacc61cd9d"
+    },
+    {
+      "path": "tests/NEngine.Integration.Tests/NativeFitting/Propulsion/PropulsionReferenceTests.cs",
+      "mode": "100644",
+      "blob": "b0af161386ec7c9710d3182439889e6f11920c56"
+    }
+  ],
+  "actual_old_combination": "80f5dd9693fc9cdf3a3354321b03f3d046b05585",
+  "governance": "4937da09ca58576b9b34ace4426a83e5d6572122",
+  "state": "Stopped fixed code; NO checkout/prepare/build/test at new combination",
+  "acceptance_evidence": false
+}

@@ -1,0 +1,48 @@
+{
+  "kind": "NON-NATIVE exact original-byte expansion; new CSharp execution remains unproved",
+  "actual_original_head": "80f5dd9693fc9cdf3a3354321b03f3d046b05585",
+  "actual_original_root": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4",
+  "production_head": "34e412ef1cac74bbd6c47b1b3e1eaf16d594aeb1",
+  "test_head": "15eb30cece6807ac9ec73b46b104208f4fe604ea",
+  "new_unexecuted_combo": "c602eb47fc475b628dfaa629da0843ce35e9c55f",
+  "index": {
+    "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\docs\\requests\\T178\\testing\\positional-byte-span-index.json",
+    "bytes": 36217,
+    "sha256": "2b8cdfe01e1d422b76484accae3cdc35b6c2546c76c86ff970b3509baea999c7"
+  },
+  "auditor_helpers": [
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\docs\\requests\\T178\\testing\\audit-observer-byte-spans.py",
+      "bytes": 11250,
+      "sha256": "e6964c6e112b9e4dc0dcc1f29131e90f0da66f2b69c2eadbcedf6d8f1aeb5dda"
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\docs\\requests\\T178\\testing\\audit-positional-byte-spans.py",
+      "bytes": 4332,
+      "sha256": "3b929e594c8a289e100a8c076b91b8a097bfc70c2d32e4041f8d164b99a00b3e"
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\docs\\requests\\T178\\testing\\audit-all-positional-spans.py",
+      "bytes": 1685,
+      "sha256": "7a449d6236c8b5264a1c59228eb2af4f475979c5c8006197d0288d812b1dda5c"
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\docs\\requests\\T178\\testing\\complete-observer-preparation.py",
+      "bytes": 8184,
+      "sha256": "f3d4b550291882dd0addd20a4e9be6100a1a0cfceec0973bf28af0b8740978a7"
+    }
+  ],
+  "original_members": 8829,
+  "original_bytes": 19542098493,
+  "complete_observed_cases": 109,
+  "strict_corruption_negatives": 1342,
+  "exact_original_expanded_SHA_equal": true,
+  "original_public_Host_and_all_other_members_unchanged": true,
+  "schema": {
+    "data": "native-data.json, complete properties with verified per-record references",
+    "records": "native-records.json complete array in actual Data.Records order",
+    "index": "native-evidence-schema.json exact case/file SHA and every table/id/index/pointer/record SHA"
+  },
+  "prior_logical_and_v2_reports_preserved": true,
+  "acceptance_evidence": false
+}

@@ -1,0 +1,504 @@
+{
+  "case": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime\\helper-434-value-20-fff8000000000000-b82f937beb54459ba8ac4759b1a30a71",
+  "members": [
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime\\helper-434-value-20-fff8000000000000-b82f937beb54459ba8ac4759b1a30a71\\boundary-classification.json",
+      "original_bytes": 4395,
+      "original_sha256": "b82855906e6db9969a98cb38350faed9dc6322ef8b9b7ffb6a96181dd9687fb3",
+      "projected_bytes": 4395,
+      "unchanged": true
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime\\helper-434-value-20-fff8000000000000-b82f937beb54459ba8ac4759b1a30a71\\derived\\files\\tests\\fixtures\\carrier-static-3503375\\dogmaAttributes.jsonl",
+      "original_bytes": 19871,
+      "original_sha256": "b0cd2af5abacca44202423f3ce1acd91931d28bd0ab958f3cf7aea5019acaaee",
+      "projected_bytes": 19871,
+      "unchanged": true
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime\\helper-434-value-20-fff8000000000000-b82f937beb54459ba8ac4759b1a30a71\\derived\\files\\tests\\fixtures\\carrier-static-3503375\\dogmaEffects.jsonl",
+      "original_bytes": 16733,
+      "original_sha256": "708b7a122d72e7ef7d486e5b25fff35a8e92e28b3a1e77ae0f1ddea75d009f7c",
+      "projected_bytes": 16733,
+      "unchanged": true
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime\\helper-434-value-20-fff8000000000000-b82f937beb54459ba8ac4759b1a30a71\\derived\\files\\tests\\fixtures\\carrier-static-3503375\\groups.jsonl",
+      "original_bytes": 402,
+      "original_sha256": "8a67c41f9445365b72919d1c2b415b9cc9a701c21b1b8055b3be3b3978351d7d",
+      "projected_bytes": 402,
+      "unchanged": true
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime\\helper-434-value-20-fff8000000000000-b82f937beb54459ba8ac4759b1a30a71\\derived\\files\\tests\\fixtures\\carrier-static-3503375\\provenance.json",
+      "original_bytes": 639,
+      "original_sha256": "d41b75212715268f3eb6f99c275529cf7232ada9051e389529a87a209a1f39ca",
+      "projected_bytes": 639,
+      "unchanged": true
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime\\helper-434-value-20-fff8000000000000-b82f937beb54459ba8ac4759b1a30a71\\derived\\files\\tests\\fixtures\\carrier-static-3503375\\typeDogma.jsonl",
+      "original_bytes": 9542,
+      "original_sha256": "eb1c0f2c334e7c24716c62c6a3c3b3d056d78d036212acf19905fcc642eb0a60",
+      "projected_bytes": 9542,
+      "unchanged": true
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime\\helper-434-value-20-fff8000000000000-b82f937beb54459ba8ac4759b1a30a71\\derived\\files\\tests\\fixtures\\carrier-static-3503375\\types.jsonl",
+      "original_bytes": 19505,
+      "original_sha256": "f24244688a7393be6eca89cdeb98143bb59ccf484dd5bb2935e69d2611ace2f7",
+      "projected_bytes": 19505,
+      "unchanged": true
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime\\helper-434-value-20-fff8000000000000-b82f937beb54459ba8ac4759b1a30a71\\derived\\files\\tests\\fixtures\\dogma-bounds-3503375\\attributes.jsonl",
+      "original_bytes": 6572,
+      "original_sha256": "74b5c63aa1e2293d99c12b4c3d1e9553cbfff9aab85d7f07876dd9443e51f607",
+      "projected_bytes": 6572,
+      "unchanged": true
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime\\helper-434-value-20-fff8000000000000-b82f937beb54459ba8ac4759b1a30a71\\derived\\files\\tests\\fixtures\\dogma-bounds-3503375\\provenance.json",
+      "original_bytes": 285,
+      "original_sha256": "208717d3585da4f25ecfbc3c759a8104eac5a9dcfe45726fae72923e51a5966b",
+      "projected_bytes": 285,
+      "unchanged": true
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime\\helper-434-value-20-fff8000000000000-b82f937beb54459ba8ac4759b1a30a71\\derived\\files\\tests\\fixtures\\eve-static-3503375\\categories.jsonl",
+      "original_bytes": 1780,
+      "original_sha256": "79497c359125c0c7d29a2ee0207353cb3fc23a850db4a249ef1d982f965b82af",
+      "projected_bytes": 1780,
+      "unchanged": true
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime\\helper-434-value-20-fff8000000000000-b82f937beb54459ba8ac4759b1a30a71\\derived\\files\\tests\\fixtures\\eve-static-3503375\\dogmaAttributes.jsonl",
+      "original_bytes": 370029,
+      "original_sha256": "9dafe3ffb23172d44ba90213b15c3438047a3794a7fc7b6bd785346a71cdc542",
+      "projected_bytes": 370029,
+      "unchanged": true
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime\\helper-434-value-20-fff8000000000000-b82f937beb54459ba8ac4759b1a30a71\\derived\\files\\tests\\fixtures\\eve-static-3503375\\dogmaEffects.jsonl",
+      "original_bytes": 303798,
+      "original_sha256": "a5c42945e47eb397876f3077ebd0acd26bb2413bb77aa0c99e967b80873e1420",
+      "projected_bytes": 303798,
+      "unchanged": true
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime\\helper-434-value-20-fff8000000000000-b82f937beb54459ba8ac4759b1a30a71\\derived\\files\\tests\\fixtures\\eve-static-3503375\\dogmaUnits.jsonl",
+      "original_bytes": 15414,
+      "original_sha256": "1937c4b15b37ada999828ded8aaf8ecf0fd151088f65eb76c9ac9d8ef8ba394b",
+      "projected_bytes": 15414,
+      "unchanged": true
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime\\helper-434-value-20-fff8000000000000-b82f937beb54459ba8ac4759b1a30a71\\derived\\files\\tests\\fixtures\\eve-static-3503375\\dynamicItemAttributes.jsonl",
+      "original_bytes": 19593,
+      "original_sha256": "6186a911993b3fdd000704d0398840cd9b116646f14efb85b700dcab38d2ea10",
+      "projected_bytes": 19593,
+      "unchanged": true
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime\\helper-434-value-20-fff8000000000000-b82f937beb54459ba8ac4759b1a30a71\\derived\\files\\tests\\fixtures\\eve-static-3503375\\fighterAbilities.jsonl",
+      "original_bytes": 17570,
+      "original_sha256": "9fa2efb64f72754b94759b0fb15812f9d0265b7e233d9d86d8d5883090280fc1",
+      "projected_bytes": 17570,
+      "unchanged": true
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime\\helper-434-value-20-fff8000000000000-b82f937beb54459ba8ac4759b1a30a71\\derived\\files\\tests\\fixtures\\eve-static-3503375\\fighterAbilitiesByType.jsonl",
+      "original_bytes": 1705,
+      "original_sha256": "71df772fb2b5296a448d895ab1090a43a8a57b7b7faba344869b0bfb909090d5",
+      "projected_bytes": 1705,
+      "unchanged": true
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime\\helper-434-value-20-fff8000000000000-b82f937beb54459ba8ac4759b1a30a71\\derived\\files\\tests\\fixtures\\eve-static-3503375\\groups.jsonl",
+      "original_bytes": 46692,
+      "original_sha256": "78964397ae415a842baf71ee6a4a47a4fc2ca205758aeb1f4f4adcd16ea8d346",
+      "projected_bytes": 46692,
+      "unchanged": true
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime\\helper-434-value-20-fff8000000000000-b82f937beb54459ba8ac4759b1a30a71\\derived\\files\\tests\\fixtures\\eve-static-3503375\\metaGroups.jsonl",
+      "original_bytes": 5591,
+      "original_sha256": "74ab4d3432be6dc36aa6a072f2ea914aa9588fc4efe9dee9d8005f49d7bc6485",
+      "projected_bytes": 5591,
+      "unchanged": true
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime\\helper-434-value-20-fff8000000000000-b82f937beb54459ba8ac4759b1a30a71\\derived\\files\\tests\\fixtures\\eve-static-3503375\\provenance.json",
+      "original_bytes": 1402,
+      "original_sha256": "792f8feaf4258cfa45d550a1ec4b948dc695ac319bd85bbb0dc14bf13026e500",
+      "projected_bytes": 1402,
+      "unchanged": true
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime\\helper-434-value-20-fff8000000000000-b82f937beb54459ba8ac4759b1a30a71\\derived\\files\\tests\\fixtures\\eve-static-3503375\\typeBonus.jsonl",
+      "original_bytes": 207330,
+      "original_sha256": "d903f3285fe894a8079650e533c4c9cf4eec448680a1ff08a60fe7812e2c9d52",
+      "projected_bytes": 207330,
+      "unchanged": true
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime\\helper-434-value-20-fff8000000000000-b82f937beb54459ba8ac4759b1a30a71\\derived\\files\\tests\\fixtures\\eve-static-3503375\\typeDogma.jsonl",
+      "original_bytes": 691316,
+      "original_sha256": "52d0d6af94f2bd25525e0b11c8367caa16659805b89aca381f7fdb4f49385a5b",
+      "projected_bytes": 691316,
+      "unchanged": true
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime\\helper-434-value-20-fff8000000000000-b82f937beb54459ba8ac4759b1a30a71\\derived\\files\\tests\\fixtures\\eve-static-3503375\\types.jsonl",
+      "original_bytes": 2957857,
+      "original_sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+      "projected_bytes": 2957857,
+      "unchanged": true
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime\\helper-434-value-20-fff8000000000000-b82f937beb54459ba8ac4759b1a30a71\\derived\\files\\tests\\fixtures\\online-limit-3503375\\attributes.jsonl",
+      "original_bytes": 302,
+      "original_sha256": "b12ab306ce2bbcc785ee2f8d72254edbd6b211831ea3686929e499e400628de7",
+      "projected_bytes": 302,
+      "unchanged": true
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime\\helper-434-value-20-fff8000000000000-b82f937beb54459ba8ac4759b1a30a71\\derived\\files\\tests\\fixtures\\online-limit-3503375\\provenance.json",
+      "original_bytes": 202,
+      "original_sha256": "84c74bfcfdfcd783eabf3bccf8d61911db99a8e9ca8485b94651720778de7e81",
+      "projected_bytes": 202,
+      "unchanged": true
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime\\helper-434-value-20-fff8000000000000-b82f937beb54459ba8ac4759b1a30a71\\derived\\files\\tests\\fixtures\\static-skills-3503375-v1\\categories.jsonl",
+      "original_bytes": 510,
+      "original_sha256": "fb4df761369957e71e97b98ddecc99434a0204165ae13fe9db5f894c961e9f88",
+      "projected_bytes": 510,
+      "unchanged": true
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime\\helper-434-value-20-fff8000000000000-b82f937beb54459ba8ac4759b1a30a71\\derived\\files\\tests\\fixtures\\static-skills-3503375-v1\\dogmaAttributes.jsonl",
+      "original_bytes": 122057,
+      "original_sha256": "301111c714f86f63f2a3f53fe716bb0ca4a4a996736bfa0e9799d9d73a72a1b2",
+      "projected_bytes": 122057,
+      "unchanged": true
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime\\helper-434-value-20-fff8000000000000-b82f937beb54459ba8ac4759b1a30a71\\derived\\files\\tests\\fixtures\\static-skills-3503375-v1\\dogmaEffects.jsonl",
+      "original_bytes": 258768,
+      "original_sha256": "7141ac3afa4b15a9334986bd6e4ceb3c0dc2f1a712c7a152937923d40444e206",
+      "projected_bytes": 258768,
+      "unchanged": true
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime\\helper-434-value-20-fff8000000000000-b82f937beb54459ba8ac4759b1a30a71\\derived\\files\\tests\\fixtures\\static-skills-3503375-v1\\dogmaUnits.jsonl",
+      "original_bytes": 1261,
+      "original_sha256": "ec1d2448e811d81a3e037d1f441477bf495f20dee381becdfd6dfcf950245919",
+      "projected_bytes": 1261,
+      "unchanged": true
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime\\helper-434-value-20-fff8000000000000-b82f937beb54459ba8ac4759b1a30a71\\derived\\files\\tests\\fixtures\\static-skills-3503375-v1\\groups.jsonl",
+      "original_bytes": 22537,
+      "original_sha256": "7d4236f4173417a16f80467826c09cde54f6e4e142be624985c4d0bf9b605c0b",
+      "projected_bytes": 22537,
+      "unchanged": true
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime\\helper-434-value-20-fff8000000000000-b82f937beb54459ba8ac4759b1a30a71\\derived\\files\\tests\\fixtures\\static-skills-3503375-v1\\provenance.json",
+      "original_bytes": 852,
+      "original_sha256": "0117269a51e632d62cb45040b41abba753c81aa06a60b73dd8df3c9880143032",
+      "projected_bytes": 852,
+      "unchanged": true
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime\\helper-434-value-20-fff8000000000000-b82f937beb54459ba8ac4759b1a30a71\\derived\\files\\tests\\fixtures\\static-skills-3503375-v1\\typeDogma.jsonl",
+      "original_bytes": 207062,
+      "original_sha256": "2a8d600ea670770670f41360ed7d834bff9ac7e0e6afa5b19bdbb14003de4c85",
+      "projected_bytes": 207062,
+      "unchanged": true
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime\\helper-434-value-20-fff8000000000000-b82f937beb54459ba8ac4759b1a30a71\\derived\\files\\tests\\fixtures\\static-skills-3503375-v1\\types.jsonl",
+      "original_bytes": 878223,
+      "original_sha256": "48a9afa658da104c2a35c99e220a71f0e59366dfc6d156d0bd45c8dc2e16e7d1",
+      "projected_bytes": 878223,
+      "unchanged": true
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime\\helper-434-value-20-fff8000000000000-b82f937beb54459ba8ac4759b1a30a71\\derived-manifest.json",
+      "original_bytes": 6829,
+      "original_sha256": "4e250fe2f1113c8f47b5f10e668685e1b246a173217da57c57b27ba5930aa775",
+      "projected_bytes": 6829,
+      "unchanged": true
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime\\helper-434-value-20-fff8000000000000-b82f937beb54459ba8ac4759b1a30a71\\derived-request.json",
+      "original_bytes": 970,
+      "original_sha256": "9cc838dde0b806e5b581cfa67b8696175bc2eb37f7cdf289abb7708cf6c6766d",
+      "projected_bytes": 970,
+      "unchanged": true
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime\\helper-434-value-20-fff8000000000000-b82f937beb54459ba8ac4759b1a30a71\\input-provenance.json",
+      "original_bytes": 23198633,
+      "original_sha256": "f1049239a18cbe9c4aba0e20d19a40c534ffc7d370233a7cf782ec365797c852",
+      "projected_bytes": 23198633,
+      "unchanged": true
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime\\helper-434-value-20-fff8000000000000-b82f937beb54459ba8ac4759b1a30a71\\native-data-admission.json",
+      "original_bytes": 291,
+      "original_sha256": "75f910e956a6dc06e161be4ca7b003def8464e650aa9785464f8bb1b3eac433e",
+      "projected_bytes": 291,
+      "unchanged": true
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime\\helper-434-value-20-fff8000000000000-b82f937beb54459ba8ac4759b1a30a71\\original\\files\\tests\\fixtures\\carrier-static-3503375\\dogmaAttributes.jsonl",
+      "original_bytes": 19871,
+      "original_sha256": "b0cd2af5abacca44202423f3ce1acd91931d28bd0ab958f3cf7aea5019acaaee",
+      "projected_bytes": 19871,
+      "unchanged": true
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime\\helper-434-value-20-fff8000000000000-b82f937beb54459ba8ac4759b1a30a71\\original\\files\\tests\\fixtures\\carrier-static-3503375\\dogmaEffects.jsonl",
+      "original_bytes": 16733,
+      "original_sha256": "708b7a122d72e7ef7d486e5b25fff35a8e92e28b3a1e77ae0f1ddea75d009f7c",
+      "projected_bytes": 16733,
+      "unchanged": true
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime\\helper-434-value-20-fff8000000000000-b82f937beb54459ba8ac4759b1a30a71\\original\\files\\tests\\fixtures\\carrier-static-3503375\\groups.jsonl",
+      "original_bytes": 402,
+      "original_sha256": "8a67c41f9445365b72919d1c2b415b9cc9a701c21b1b8055b3be3b3978351d7d",
+      "projected_bytes": 402,
+      "unchanged": true
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime\\helper-434-value-20-fff8000000000000-b82f937beb54459ba8ac4759b1a30a71\\original\\files\\tests\\fixtures\\carrier-static-3503375\\provenance.json",
+      "original_bytes": 892,
+      "original_sha256": "f80c9e115b7ca0861ff812ac0884ec6f0237fb5c83e9e20fec748556f068d674",
+      "projected_bytes": 892,
+      "unchanged": true
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime\\helper-434-value-20-fff8000000000000-b82f937beb54459ba8ac4759b1a30a71\\original\\files\\tests\\fixtures\\carrier-static-3503375\\typeDogma.jsonl",
+      "original_bytes": 9542,
+      "original_sha256": "eb1c0f2c334e7c24716c62c6a3c3b3d056d78d036212acf19905fcc642eb0a60",
+      "projected_bytes": 9542,
+      "unchanged": true
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime\\helper-434-value-20-fff8000000000000-b82f937beb54459ba8ac4759b1a30a71\\original\\files\\tests\\fixtures\\carrier-static-3503375\\types.jsonl",
+      "original_bytes": 19505,
+      "original_sha256": "f24244688a7393be6eca89cdeb98143bb59ccf484dd5bb2935e69d2611ace2f7",
+      "projected_bytes": 19505,
+      "unchanged": true
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime\\helper-434-value-20-fff8000000000000-b82f937beb54459ba8ac4759b1a30a71\\original\\files\\tests\\fixtures\\dogma-bounds-3503375\\attributes.jsonl",
+      "original_bytes": 6572,
+      "original_sha256": "74b5c63aa1e2293d99c12b4c3d1e9553cbfff9aab85d7f07876dd9443e51f607",
+      "projected_bytes": 6572,
+      "unchanged": true
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime\\helper-434-value-20-fff8000000000000-b82f937beb54459ba8ac4759b1a30a71\\original\\files\\tests\\fixtures\\dogma-bounds-3503375\\provenance.json",
+      "original_bytes": 498,
+      "original_sha256": "b8531ec79778810fc6c821e78ddad950b9d7b983d6632ea9fd5ec7c7d1aaf736",
+      "projected_bytes": 498,
+      "unchanged": true
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime\\helper-434-value-20-fff8000000000000-b82f937beb54459ba8ac4759b1a30a71\\original\\files\\tests\\fixtures\\eve-static-3503375\\categories.jsonl",
+      "original_bytes": 1780,
+      "original_sha256": "79497c359125c0c7d29a2ee0207353cb3fc23a850db4a249ef1d982f965b82af",
+      "projected_bytes": 1780,
+      "unchanged": true
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime\\helper-434-value-20-fff8000000000000-b82f937beb54459ba8ac4759b1a30a71\\original\\files\\tests\\fixtures\\eve-static-3503375\\dogmaAttributes.jsonl",
+      "original_bytes": 370029,
+      "original_sha256": "9dafe3ffb23172d44ba90213b15c3438047a3794a7fc7b6bd785346a71cdc542",
+      "projected_bytes": 370029,
+      "unchanged": true
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime\\helper-434-value-20-fff8000000000000-b82f937beb54459ba8ac4759b1a30a71\\original\\files\\tests\\fixtures\\eve-static-3503375\\dogmaEffects.jsonl",
+      "original_bytes": 303798,
+      "original_sha256": "a5c42945e47eb397876f3077ebd0acd26bb2413bb77aa0c99e967b80873e1420",
+      "projected_bytes": 303798,
+      "unchanged": true
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime\\helper-434-value-20-fff8000000000000-b82f937beb54459ba8ac4759b1a30a71\\original\\files\\tests\\fixtures\\eve-static-3503375\\dogmaUnits.jsonl",
+      "original_bytes": 15414,
+      "original_sha256": "1937c4b15b37ada999828ded8aaf8ecf0fd151088f65eb76c9ac9d8ef8ba394b",
+      "projected_bytes": 15414,
+      "unchanged": true
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime\\helper-434-value-20-fff8000000000000-b82f937beb54459ba8ac4759b1a30a71\\original\\files\\tests\\fixtures\\eve-static-3503375\\dynamicItemAttributes.jsonl",
+      "original_bytes": 19593,
+      "original_sha256": "6186a911993b3fdd000704d0398840cd9b116646f14efb85b700dcab38d2ea10",
+      "projected_bytes": 19593,
+      "unchanged": true
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime\\helper-434-value-20-fff8000000000000-b82f937beb54459ba8ac4759b1a30a71\\original\\files\\tests\\fixtures\\eve-static-3503375\\fighterAbilities.jsonl",
+      "original_bytes": 17570,
+      "original_sha256": "9fa2efb64f72754b94759b0fb15812f9d0265b7e233d9d86d8d5883090280fc1",
+      "projected_bytes": 17570,
+      "unchanged": true
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime\\helper-434-value-20-fff8000000000000-b82f937beb54459ba8ac4759b1a30a71\\original\\files\\tests\\fixtures\\eve-static-3503375\\fighterAbilitiesByType.jsonl",
+      "original_bytes": 1705,
+      "original_sha256": "71df772fb2b5296a448d895ab1090a43a8a57b7b7faba344869b0bfb909090d5",
+      "projected_bytes": 1705,
+      "unchanged": true
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime\\helper-434-value-20-fff8000000000000-b82f937beb54459ba8ac4759b1a30a71\\original\\files\\tests\\fixtures\\eve-static-3503375\\groups.jsonl",
+      "original_bytes": 46692,
+      "original_sha256": "78964397ae415a842baf71ee6a4a47a4fc2ca205758aeb1f4f4adcd16ea8d346",
+      "projected_bytes": 46692,
+      "unchanged": true
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime\\helper-434-value-20-fff8000000000000-b82f937beb54459ba8ac4759b1a30a71\\original\\files\\tests\\fixtures\\eve-static-3503375\\metaGroups.jsonl",
+      "original_bytes": 5591,
+      "original_sha256": "74ab4d3432be6dc36aa6a072f2ea914aa9588fc4efe9dee9d8005f49d7bc6485",
+      "projected_bytes": 5591,
+      "unchanged": true
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime\\helper-434-value-20-fff8000000000000-b82f937beb54459ba8ac4759b1a30a71\\original\\files\\tests\\fixtures\\eve-static-3503375\\provenance.json",
+      "original_bytes": 1941,
+      "original_sha256": "05ac1f5ebc35a40f4bc4d68cfc30962b39094907e9949570cc0279de20b26d8d",
+      "projected_bytes": 1941,
+      "unchanged": true
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime\\helper-434-value-20-fff8000000000000-b82f937beb54459ba8ac4759b1a30a71\\original\\files\\tests\\fixtures\\eve-static-3503375\\typeBonus.jsonl",
+      "original_bytes": 207330,
+      "original_sha256": "d903f3285fe894a8079650e533c4c9cf4eec448680a1ff08a60fe7812e2c9d52",
+      "projected_bytes": 207330,
+      "unchanged": true
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime\\helper-434-value-20-fff8000000000000-b82f937beb54459ba8ac4759b1a30a71\\original\\files\\tests\\fixtures\\eve-static-3503375\\typeDogma.jsonl",
+      "original_bytes": 691423,
+      "original_sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+      "projected_bytes": 691423,
+      "unchanged": true
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime\\helper-434-value-20-fff8000000000000-b82f937beb54459ba8ac4759b1a30a71\\original\\files\\tests\\fixtures\\eve-static-3503375\\types.jsonl",
+      "original_bytes": 2957857,
+      "original_sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f",
+      "projected_bytes": 2957857,
+      "unchanged": true
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime\\helper-434-value-20-fff8000000000000-b82f937beb54459ba8ac4759b1a30a71\\original\\files\\tests\\fixtures\\online-limit-3503375\\attributes.jsonl",
+      "original_bytes": 302,
+      "original_sha256": "b12ab306ce2bbcc785ee2f8d72254edbd6b211831ea3686929e499e400628de7",
+      "projected_bytes": 302,
+      "unchanged": true
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime\\helper-434-value-20-fff8000000000000-b82f937beb54459ba8ac4759b1a30a71\\original\\files\\tests\\fixtures\\online-limit-3503375\\provenance.json",
+      "original_bytes": 897,
+      "original_sha256": "9b075b3bcc3b9273f7aec71d40bda3548c4c703e8b888a073c93170b80788621",
+      "projected_bytes": 897,
+      "unchanged": true
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime\\helper-434-value-20-fff8000000000000-b82f937beb54459ba8ac4759b1a30a71\\original\\files\\tests\\fixtures\\static-skills-3503375-v1\\categories.jsonl",
+      "original_bytes": 510,
+      "original_sha256": "fb4df761369957e71e97b98ddecc99434a0204165ae13fe9db5f894c961e9f88",
+      "projected_bytes": 510,
+      "unchanged": true
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime\\helper-434-value-20-fff8000000000000-b82f937beb54459ba8ac4759b1a30a71\\original\\files\\tests\\fixtures\\static-skills-3503375-v1\\dogmaAttributes.jsonl",
+      "original_bytes": 122057,
+      "original_sha256": "301111c714f86f63f2a3f53fe716bb0ca4a4a996736bfa0e9799d9d73a72a1b2",
+      "projected_bytes": 122057,
+      "unchanged": true
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime\\helper-434-value-20-fff8000000000000-b82f937beb54459ba8ac4759b1a30a71\\original\\files\\tests\\fixtures\\static-skills-3503375-v1\\dogmaEffects.jsonl",
+      "original_bytes": 258768,
+      "original_sha256": "7141ac3afa4b15a9334986bd6e4ceb3c0dc2f1a712c7a152937923d40444e206",
+      "projected_bytes": 258768,
+      "unchanged": true
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime\\helper-434-value-20-fff8000000000000-b82f937beb54459ba8ac4759b1a30a71\\original\\files\\tests\\fixtures\\static-skills-3503375-v1\\dogmaUnits.jsonl",
+      "original_bytes": 1261,
+      "original_sha256": "ec1d2448e811d81a3e037d1f441477bf495f20dee381becdfd6dfcf950245919",
+      "projected_bytes": 1261,
+      "unchanged": true
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime\\helper-434-value-20-fff8000000000000-b82f937beb54459ba8ac4759b1a30a71\\original\\files\\tests\\fixtures\\static-skills-3503375-v1\\groups.jsonl",
+      "original_bytes": 22537,
+      "original_sha256": "7d4236f4173417a16f80467826c09cde54f6e4e142be624985c4d0bf9b605c0b",
+      "projected_bytes": 22537,
+      "unchanged": true
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime\\helper-434-value-20-fff8000000000000-b82f937beb54459ba8ac4759b1a30a71\\original\\files\\tests\\fixtures\\static-skills-3503375-v1\\provenance.json",
+      "original_bytes": 7643,
+      "original_sha256": "3c29b5de90d71c7edf8c013a405c13bda1684f19de1c5d8d07f2c5da0031fd84",
+      "projected_bytes": 7643,
+      "unchanged": true
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime\\helper-434-value-20-fff8000000000000-b82f937beb54459ba8ac4759b1a30a71\\original\\files\\tests\\fixtures\\static-skills-3503375-v1\\typeDogma.jsonl",
+      "original_bytes": 207062,
+      "original_sha256": "2a8d600ea670770670f41360ed7d834bff9ac7e0e6afa5b19bdbb14003de4c85",
+      "projected_bytes": 207062,
+      "unchanged": true
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime\\helper-434-value-20-fff8000000000000-b82f937beb54459ba8ac4759b1a30a71\\original\\files\\tests\\fixtures\\static-skills-3503375-v1\\types.jsonl",
+      "original_bytes": 878223,
+      "original_sha256": "48a9afa658da104c2a35c99e220a71f0e59366dfc6d156d0bd45c8dc2e16e7d1",
+      "projected_bytes": 878223,
+      "unchanged": true
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime\\helper-434-value-20-fff8000000000000-b82f937beb54459ba8ac4759b1a30a71\\original-helper-control.json",
+      "original_bytes": 3724,
+      "original_sha256": "8bd0d2336c84de549adef1aa31baae70a227383412d32e2bdbe6f10f8dfba56f",
+      "projected_bytes": 3724,
+      "unchanged": true
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime\\helper-434-value-20-fff8000000000000-b82f937beb54459ba8ac4759b1a30a71\\original-manifest.json",
+      "original_bytes": 8165,
+      "original_sha256": "7dadca45d331a82fec6390dd93c9bdaed9fe55c72892129bf988de8a35ec9646",
+      "projected_bytes": 8165,
+      "unchanged": true
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime\\helper-434-value-20-fff8000000000000-b82f937beb54459ba8ac4759b1a30a71\\original-request.json",
+      "original_bytes": 1304,
+      "original_sha256": "41dc33c49d449d13bdc0338dccbf25ac0cddfd53ad9ea095a685074a513f4ecc",
+      "projected_bytes": 1304,
+      "unchanged": true
+    }
+  ],
+  "catalog_bytes": 0,
+  "projected_complete_case_bytes": 35643709,
+  "strict_corruption_negatives": 0,
+  "data_sha256": null,
+  "records_sha256": null,
+  "passed": true,
+  "acceptance_evidence": false,
+  "new_CSharp_execution_proved": false,
+  "schema": "t178-native-lossless-links-v1; exact root-array pointer and registered ordinal"
+}

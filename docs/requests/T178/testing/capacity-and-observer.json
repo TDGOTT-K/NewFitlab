@@ -1,0 +1,95 @@
+{
+  "measured_at_epoch": 1791276780.4765646,
+  "free_bytes": {
+    "C": 8607010816,
+    "D": 17673113600
+  },
+  "roots": [
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author",
+      "files": 16003,
+      "logical_bytes": 2318817781,
+      "measurement": "Directory entry logical lengths; no byte writes, deletions or relocations"
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round1",
+      "files": 19332,
+      "logical_bytes": 2634496156,
+      "measurement": "Directory entry logical lengths; no byte writes, deletions or relocations"
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round2",
+      "files": 19523,
+      "logical_bytes": 2646675159,
+      "measurement": "Directory entry logical lengths; no byte writes, deletions or relocations"
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round3",
+      "files": 20958,
+      "logical_bytes": 8880093865,
+      "measurement": "Directory entry logical lengths; no byte writes, deletions or relocations"
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4",
+      "files": 28550,
+      "logical_bytes": 22307272975,
+      "measurement": "Directory entry logical lengths; no byte writes, deletions or relocations"
+    }
+  ],
+  "actual_runtime": {
+    "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\docs\\requests\\T178\\testing\\runtime",
+    "files": 8829,
+    "logical_bytes": 19542098493,
+    "measurement": "Directory entry logical lengths; no byte writes, deletions or relocations"
+  },
+  "validation_regions": {
+    ".tools": {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\.tools",
+      "files": 2157,
+      "logical_bytes": 281806912,
+      "measurement": "Directory entry logical lengths; no byte writes, deletions or relocations"
+    },
+    "oracle": {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\oracle",
+      "files": 1081,
+      "logical_bytes": 31765919,
+      "measurement": "Directory entry logical lengths; no byte writes, deletions or relocations"
+    },
+    "artifacts": {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\artifacts",
+      "files": 41,
+      "logical_bytes": 97661267,
+      "measurement": "Directory entry logical lengths; no byte writes, deletions or relocations"
+    },
+    "src": {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\src",
+      "files": 411,
+      "logical_bytes": 6861083,
+      "measurement": "Directory entry logical lengths; no byte writes, deletions or relocations"
+    },
+    "tests": {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\tests",
+      "files": 13932,
+      "logical_bytes": 2088128731,
+      "measurement": "Directory entry logical lengths; no byte writes, deletions or relocations"
+    }
+  },
+  "next_combination": "69d29ff545020dda51493de8d86a18bf1d198929",
+  "next_execution": "Paused only for capacity; all13 original filters remain required",
+  "observed_runtime_lower_bound_bytes": 19542098493,
+  "next_full_run_increment_estimate_bytes": 22307272975,
+  "next_peak_basis": "New prepared checkout+observed full30-case runtime, plus unfinished MWD family cases",
+  "estimate_is_not_a_hard_upper_bound": true,
+  "inherited_checkout_cache_build_bytes": 2765174482,
+  "repeated_data": {
+    "per_case_original_derived_31_files": "Required retained bytes and occurrences; unchanged",
+    "per_case_native_data_admission": "Still serialized once per case, repeats admitted Data for successful admission",
+    "per_case_native_instance_admission": "Still serialized once per case, includes Plan/Data for successful admission",
+    "per_case_native_application": "Still serialized once per public comparison; Plan/Data repeats on success",
+    "host": "Fixed v1 wire result/explanation bytes; no generic reflected shared graph",
+    "store_import": "Only identical ZIP SHA shares immutable imported directory; each Store/observer is new",
+    "no_observer_or_assertion_reduction_authorized": true
+  },
+  "preservation": "Every previous checkout, raw failure and output remains untouched; no compression/deletion",
+  "acceptance_evidence": false
+}

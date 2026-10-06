@@ -1,0 +1,649 @@
+{
+  "actual_head": "80f5dd9693fc9cdf3a3354321b03f3d046b05585",
+  "actual_root": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4",
+  "counts": {
+    "total": 30,
+    "passed": 29,
+    "failed": 1,
+    "notExecuted": 0
+  },
+  "filters": 13,
+  "overall_passed": false,
+  "receipts": [
+    {
+      "receipt": {
+        "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\artifacts\\probes\\1be0d43797164918aa3b8844899d6f3c\\result.json",
+        "bytes": 6967912,
+        "sha256": "89b36556c0697cb90cab5aea04cde6255b62ce162cbc43f0dbea568bfa48161e"
+      },
+      "head": "80f5dd9693fc9cdf3a3354321b03f3d046b05585",
+      "root": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4",
+      "kind": "development_test",
+      "filter": "FullyQualifiedName~PropulsionReferenceTests",
+      "passed": true,
+      "tests": {
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "notExecuted": 0
+      },
+      "execution": {
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 39.25,
+        "executable": "D:\\AI\\GPT6\\N号引擎-维护-0.201-r45\\.tools\\dotnet\\dotnet.exe"
+      },
+      "source_before_count": 13756,
+      "source_after_count": 13756,
+      "source_before_digest": "cfd35b8686c009b1fb6a01f983f2445e3af9e6860d9d3795f5824274a3b7eed8",
+      "source_after_digest": "cfd35b8686c009b1fb6a01f983f2445e3af9e6860d9d3795f5824274a3b7eed8",
+      "source_maps_equal": true,
+      "artifacts": [
+        {
+          "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\artifacts\\probes\\1be0d43797164918aa3b8844899d6f3c\\23779_TDGOTT_2026-10-06_16_31_27_net10.0.trx",
+          "bytes": 12415,
+          "sha256": "7b8d18cb88c887b94c909ef282fd831e37c7969d5747639f45419938ca343817"
+        },
+        {
+          "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\artifacts\\probes\\1be0d43797164918aa3b8844899d6f3c\\output.log",
+          "bytes": 2479,
+          "sha256": "fb283bfc50f4c900a7180c2f66fcc9f6f0bcfc2bb563ba0c1bb80dcc5cd6a8c0"
+        }
+      ],
+      "finished_resource_slot": {
+        "path": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\fe34a8835765437195a2d9f7ab217ee5.json",
+        "bytes": 458,
+        "sha256": "525eaaba8d60dc222dc829cb3efd8dd5ebca8661d0549eca23466a9fbfa58689"
+      }
+    },
+    {
+      "receipt": {
+        "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\artifacts\\probes\\2d408994a7f640188c0392280cb83629\\result.json",
+        "bytes": 6967909,
+        "sha256": "4c0a546553de4383e35b0088867dc4c4e5323efcc02a9cf52a511f7fa9a09420"
+      },
+      "head": "80f5dd9693fc9cdf3a3354321b03f3d046b05585",
+      "root": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4",
+      "kind": "development_test",
+      "filter": "FullyQualifiedName~PropulsionFormulaTests",
+      "passed": true,
+      "tests": {
+        "total": 4,
+        "passed": 4,
+        "failed": 0,
+        "notExecuted": 0
+      },
+      "execution": {
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 19.563,
+        "executable": "D:\\AI\\GPT6\\N号引擎-维护-0.201-r45\\.tools\\dotnet\\dotnet.exe"
+      },
+      "source_before_count": 13756,
+      "source_after_count": 13756,
+      "source_before_digest": "cfd35b8686c009b1fb6a01f983f2445e3af9e6860d9d3795f5824274a3b7eed8",
+      "source_after_digest": "cfd35b8686c009b1fb6a01f983f2445e3af9e6860d9d3795f5824274a3b7eed8",
+      "source_maps_equal": true,
+      "artifacts": [
+        {
+          "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\artifacts\\probes\\2d408994a7f640188c0392280cb83629\\23779_TDGOTT_2026-10-06_16_33_52_net10.0.trx",
+          "bytes": 8650,
+          "sha256": "05e4978336e69f537e21b38bcc42de7a8ee0fee865ffdf3e27bf1f7b144b2ced"
+        },
+        {
+          "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\artifacts\\probes\\2d408994a7f640188c0392280cb83629\\output.log",
+          "bytes": 2479,
+          "sha256": "1b6f17de8bbec53fe065486217ab9f80c3ea692dc1b16110953baf22b89f3454"
+        }
+      ],
+      "finished_resource_slot": {
+        "path": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\59522988aaab4843b9a303b98a3882db.json",
+        "bytes": 458,
+        "sha256": "74df507b7ac102d5e886c5258d955f69c7b6cf8a8ba4ca93251db203b5412ca3"
+      }
+    },
+    {
+      "receipt": {
+        "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\artifacts\\probes\\4b35775e778b4d82a66f9e980ea0d2cb\\result.json",
+        "bytes": 6967218,
+        "sha256": "edd08a0302cfb268f70718a29b606dbfa04ee1adaaed1523db88777cb0c6c83b"
+      },
+      "head": "80f5dd9693fc9cdf3a3354321b03f3d046b05585",
+      "root": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4",
+      "kind": "development_build",
+      "filter": null,
+      "passed": true,
+      "tests": null,
+      "execution": {
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 31.515,
+        "executable": "D:\\AI\\GPT6\\N号引擎-维护-0.201-r45\\.tools\\dotnet\\dotnet.exe"
+      },
+      "source_before_count": 13756,
+      "source_after_count": 13756,
+      "source_before_digest": "cfd35b8686c009b1fb6a01f983f2445e3af9e6860d9d3795f5824274a3b7eed8",
+      "source_after_digest": "cfd35b8686c009b1fb6a01f983f2445e3af9e6860d9d3795f5824274a3b7eed8",
+      "source_maps_equal": true,
+      "artifacts": [
+        {
+          "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\artifacts\\probes\\4b35775e778b4d82a66f9e980ea0d2cb\\output.log",
+          "bytes": 1936,
+          "sha256": "c1a78069684fa5b1cbec9ee46835a84908e216de98585100fda5781b2235250f"
+        }
+      ],
+      "finished_resource_slot": {
+        "path": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\1a8f360256b543139201d26d6a3562f8.json",
+        "bytes": 457,
+        "sha256": "6f43e763b23be4e773da96b9d2eebd10a8f6b5ac6f1ef023f37ef6146aa24aee"
+      }
+    },
+    {
+      "receipt": {
+        "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\artifacts\\probes\\5f776ccea01449fab0736c17701e3cc4\\result.json",
+        "bytes": 6967977,
+        "sha256": "070d38886ddd438e7d5e52cb764353e902c13b264aad54dffd4fbbf014c7abe3"
+      },
+      "head": "80f5dd9693fc9cdf3a3354321b03f3d046b05585",
+      "root": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4",
+      "kind": "development_test",
+      "filter": "FullyQualifiedName~PropulsionAdapterTests.Recorded_attribute_796",
+      "passed": true,
+      "tests": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "notExecuted": 0
+      },
+      "execution": {
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 19.547,
+        "executable": "D:\\AI\\GPT6\\N号引擎-维护-0.201-r45\\.tools\\dotnet\\dotnet.exe"
+      },
+      "source_before_count": 13756,
+      "source_after_count": 13756,
+      "source_before_digest": "cfd35b8686c009b1fb6a01f983f2445e3af9e6860d9d3795f5824274a3b7eed8",
+      "source_after_digest": "cfd35b8686c009b1fb6a01f983f2445e3af9e6860d9d3795f5824274a3b7eed8",
+      "source_maps_equal": true,
+      "artifacts": [
+        {
+          "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\artifacts\\probes\\5f776ccea01449fab0736c17701e3cc4\\23779_TDGOTT_2026-10-06_16_37_42_net10.0.trx",
+          "bytes": 3242,
+          "sha256": "ee30d91e429917a4ec0bfd120c9961caa0117edc9edcf80fb10b435046d715e2"
+        },
+        {
+          "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\artifacts\\probes\\5f776ccea01449fab0736c17701e3cc4\\output.log",
+          "bytes": 2479,
+          "sha256": "a88db52712932ff2aff3cf092081415665fddd4a99ea151c4226c25fe61ec53e"
+        }
+      ],
+      "finished_resource_slot": {
+        "path": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\fe2fb6afb19f46cca3d827aef42cf4ed.json",
+        "bytes": 459,
+        "sha256": "fa535df73b193e482713acea3479cf2b9741db9279dcc9b905329a0341a32585"
+      }
+    },
+    {
+      "receipt": {
+        "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\artifacts\\probes\\6cee2a29db7d4fbebc6d79d9ffb9e28e\\result.json",
+        "bytes": 6967899,
+        "sha256": "fa5997eb0a564a7d50b36efd03dae6dc49fbf3920b890e2ee370ab0e10370a50"
+      },
+      "head": "80f5dd9693fc9cdf3a3354321b03f3d046b05585",
+      "root": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4",
+      "kind": "development_test",
+      "filter": "FullyQualifiedName~PropulsionHostTests",
+      "passed": true,
+      "tests": {
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "notExecuted": 0
+      },
+      "execution": {
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 26.844,
+        "executable": "D:\\AI\\GPT6\\N号引擎-维护-0.201-r45\\.tools\\dotnet\\dotnet.exe"
+      },
+      "source_before_count": 13756,
+      "source_after_count": 13756,
+      "source_before_digest": "cfd35b8686c009b1fb6a01f983f2445e3af9e6860d9d3795f5824274a3b7eed8",
+      "source_after_digest": "cfd35b8686c009b1fb6a01f983f2445e3af9e6860d9d3795f5824274a3b7eed8",
+      "source_maps_equal": true,
+      "artifacts": [
+        {
+          "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\artifacts\\probes\\6cee2a29db7d4fbebc6d79d9ffb9e28e\\23779_TDGOTT_2026-10-06_16_29_00_net10.0.trx",
+          "bytes": 11980,
+          "sha256": "07ca3ce3b2484f00bc90734ff8f72f09cf83456ef3df281c9ff83537455cc025"
+        },
+        {
+          "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\artifacts\\probes\\6cee2a29db7d4fbebc6d79d9ffb9e28e\\output.log",
+          "bytes": 2479,
+          "sha256": "afe3c7ee00eb7158257675211f59f536811b6ca470765ec6890b06d07c8503e1"
+        }
+      ],
+      "finished_resource_slot": {
+        "path": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\e1e4f50cf49a4b84bee026848978d965.json",
+        "bytes": 458,
+        "sha256": "32c0b4309e39c135a8a9655ac65382faccabf9c4f8ca7f1a097995b83ce3f16d"
+      }
+    },
+    {
+      "receipt": {
+        "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\artifacts\\probes\\80a1badbb0f84874b86a1892b0c978e1\\result.json",
+        "bytes": 6967973,
+        "sha256": "a757c52cb5e3cf3e100b055746785df35dec790c65ac2bc88b4116733dfaaef8"
+      },
+      "head": "80f5dd9693fc9cdf3a3354321b03f3d046b05585",
+      "root": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4",
+      "kind": "development_test",
+      "filter": "FullyQualifiedName~PropulsionAdapterTests.Nonempty_declarations",
+      "passed": true,
+      "tests": {
+        "total": 2,
+        "passed": 2,
+        "failed": 0,
+        "notExecuted": 0
+      },
+      "execution": {
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 16.281,
+        "executable": "D:\\AI\\GPT6\\N号引擎-维护-0.201-r45\\.tools\\dotnet\\dotnet.exe"
+      },
+      "source_before_count": 13756,
+      "source_after_count": 13756,
+      "source_before_digest": "cfd35b8686c009b1fb6a01f983f2445e3af9e6860d9d3795f5824274a3b7eed8",
+      "source_after_digest": "cfd35b8686c009b1fb6a01f983f2445e3af9e6860d9d3795f5824274a3b7eed8",
+      "source_maps_equal": true,
+      "artifacts": [
+        {
+          "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\artifacts\\probes\\80a1badbb0f84874b86a1892b0c978e1\\23779_TDGOTT_2026-10-06_16_50_02_net10.0.trx",
+          "bytes": 5111,
+          "sha256": "b657692a389504b484302f4202df3a08c2c7ca89cb83dbf644bf4f21fd1d29bd"
+        },
+        {
+          "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\artifacts\\probes\\80a1badbb0f84874b86a1892b0c978e1\\output.log",
+          "bytes": 2479,
+          "sha256": "ba045f8a26a36fec994149828e1c362df1d1c8264756acdf823f9d8c61cfc66f"
+        }
+      ],
+      "finished_resource_slot": {
+        "path": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\cc1202685c4e4cfc863479b89bf7b14b.json",
+        "bytes": 458,
+        "sha256": "650a6340641942a31d6b57dd5cecd24e3ddfd2d741f9a0550e7db262c75f010b"
+      }
+    },
+    {
+      "receipt": {
+        "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\artifacts\\probes\\817300cb4b1e463fa499b4b1bc781516\\result.json",
+        "bytes": 6968010,
+        "sha256": "f3e74344062adbed807c6033c5a60d3be2e038e8a4002f443919a9b54b0540e0"
+      },
+      "head": "80f5dd9693fc9cdf3a3354321b03f3d046b05585",
+      "root": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4",
+      "kind": "development_test",
+      "filter": "FullyQualifiedName~PropulsionAdapterTests.Original_natural_and_wrong_family",
+      "passed": false,
+      "tests": {
+        "total": 1,
+        "passed": 0,
+        "failed": 1,
+        "notExecuted": 0
+      },
+      "execution": {
+        "exit_code": 1,
+        "timed_out": false,
+        "seconds": 15.313,
+        "executable": "D:\\AI\\GPT6\\N号引擎-维护-0.201-r45\\.tools\\dotnet\\dotnet.exe"
+      },
+      "source_before_count": 13756,
+      "source_after_count": 13756,
+      "source_before_digest": "cfd35b8686c009b1fb6a01f983f2445e3af9e6860d9d3795f5824274a3b7eed8",
+      "source_after_digest": "cfd35b8686c009b1fb6a01f983f2445e3af9e6860d9d3795f5824274a3b7eed8",
+      "source_maps_equal": true,
+      "artifacts": [
+        {
+          "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\artifacts\\probes\\817300cb4b1e463fa499b4b1bc781516\\23779_TDGOTT_2026-10-06_16_44_53_net10.0.trx",
+          "bytes": 5795,
+          "sha256": "a304a0e22a2a91b06c1565bb31b7c5edf5a8019fb5f61d2a56b0404be273c72e"
+        },
+        {
+          "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\artifacts\\probes\\817300cb4b1e463fa499b4b1bc781516\\output.log",
+          "bytes": 3636,
+          "sha256": "c29a3a0e3902e0572eabb90d243dacc1ab3f1e92a06135a1b306d74a880428d2"
+        }
+      ],
+      "finished_resource_slot": {
+        "path": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\23c0aa5f320842ee9378dd9b36d305eb.json",
+        "bytes": 458,
+        "sha256": "ec32390a1a7b28aef533aba57eb75463fea697f2dd3f454f0241fae5b8a4a55e"
+      }
+    },
+    {
+      "receipt": {
+        "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\artifacts\\probes\\84545a1768c6402fb0ff23511e74b88d\\result.json",
+        "bytes": 6967978,
+        "sha256": "e74913ad9cefe0cd31f9f729843f59da36992289e91fb5aee9903d73a0095fe1"
+      },
+      "head": "80f5dd9693fc9cdf3a3354321b03f3d046b05585",
+      "root": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4",
+      "kind": "development_test",
+      "filter": "FullyQualifiedName~PropulsionAdapterTests.Recorded_attribute_554",
+      "passed": true,
+      "tests": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "notExecuted": 0
+      },
+      "execution": {
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 13.906,
+        "executable": "D:\\AI\\GPT6\\N号引擎-维护-0.201-r45\\.tools\\dotnet\\dotnet.exe"
+      },
+      "source_before_count": 13756,
+      "source_after_count": 13756,
+      "source_before_digest": "cfd35b8686c009b1fb6a01f983f2445e3af9e6860d9d3795f5824274a3b7eed8",
+      "source_after_digest": "cfd35b8686c009b1fb6a01f983f2445e3af9e6860d9d3795f5824274a3b7eed8",
+      "source_maps_equal": true,
+      "artifacts": [
+        {
+          "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\artifacts\\probes\\84545a1768c6402fb0ff23511e74b88d\\23779_TDGOTT_2026-10-06_16_41_58_net10.0.trx",
+          "bytes": 3242,
+          "sha256": "52f7cd1f43f378087dd883f7d32d5e0626e738d11165724890c6a549a76f9478"
+        },
+        {
+          "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\artifacts\\probes\\84545a1768c6402fb0ff23511e74b88d\\output.log",
+          "bytes": 2479,
+          "sha256": "95eb4856e165a70b179a55eee37b9ff3d6f0b2421d2ccacfca5cbcfcf825b323"
+        }
+      ],
+      "finished_resource_slot": {
+        "path": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\836f4ba90f494a0b853e20826ffe0823.json",
+        "bytes": 459,
+        "sha256": "76d1e98f3d2417788741feeb05c6f2abf317a5d0bf195d07b78984757a9b1e6c"
+      }
+    },
+    {
+      "receipt": {
+        "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\artifacts\\probes\\93ed7aa7bf644846aec371824b1a9d4e\\result.json",
+        "bytes": 6967975,
+        "sha256": "af060b68f6593a0ffbd640c5dfa0e3744de5ea9691a6a6174a4f0592fe85bbc4"
+      },
+      "head": "80f5dd9693fc9cdf3a3354321b03f3d046b05585",
+      "root": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4",
+      "kind": "development_test",
+      "filter": "FullyQualifiedName~PropulsionAdapterTests.Recorded_attribute_37",
+      "passed": true,
+      "tests": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "notExecuted": 0
+      },
+      "execution": {
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 19.828,
+        "executable": "D:\\AI\\GPT6\\N号引擎-维护-0.201-r45\\.tools\\dotnet\\dotnet.exe"
+      },
+      "source_before_count": 13756,
+      "source_after_count": 13756,
+      "source_before_digest": "cfd35b8686c009b1fb6a01f983f2445e3af9e6860d9d3795f5824274a3b7eed8",
+      "source_after_digest": "cfd35b8686c009b1fb6a01f983f2445e3af9e6860d9d3795f5824274a3b7eed8",
+      "source_maps_equal": true,
+      "artifacts": [
+        {
+          "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\artifacts\\probes\\93ed7aa7bf644846aec371824b1a9d4e\\23779_TDGOTT_2026-10-06_16_40_53_net10.0.trx",
+          "bytes": 3239,
+          "sha256": "fb4c77d5d3949475ae3465cd569218928173a1de72ffa909f130733cd7494b75"
+        },
+        {
+          "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\artifacts\\probes\\93ed7aa7bf644846aec371824b1a9d4e\\output.log",
+          "bytes": 2479,
+          "sha256": "52d98a1d1ca28f1d990e04d5dd4cfc8ed8905f02ae00a7756edfe1c5d63b0026"
+        }
+      ],
+      "finished_resource_slot": {
+        "path": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\fd8ffc58b5a0401d93aef9e74c3bd604.json",
+        "bytes": 458,
+        "sha256": "099623efcb09465e0d20b7826d600673c87ba75280a1ca4d8ae95f2797a71989"
+      }
+    },
+    {
+      "receipt": {
+        "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\artifacts\\probes\\abf6471894774ce098c0f7993a6ff3db\\result.json",
+        "bytes": 6967972,
+        "sha256": "3396fcb2aa63e7744f991cb4536c51d9aed36d12898e4fb2985de3ce06122500"
+      },
+      "head": "80f5dd9693fc9cdf3a3354321b03f3d046b05585",
+      "root": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4",
+      "kind": "development_test",
+      "filter": "FullyQualifiedName~PropulsionAdapterTests.Recorded_attribute_4",
+      "passed": true,
+      "tests": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "notExecuted": 0
+      },
+      "execution": {
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 17.578,
+        "executable": "D:\\AI\\GPT6\\N号引擎-维护-0.201-r45\\.tools\\dotnet\\dotnet.exe"
+      },
+      "source_before_count": 13756,
+      "source_after_count": 13756,
+      "source_before_digest": "cfd35b8686c009b1fb6a01f983f2445e3af9e6860d9d3795f5824274a3b7eed8",
+      "source_after_digest": "cfd35b8686c009b1fb6a01f983f2445e3af9e6860d9d3795f5824274a3b7eed8",
+      "source_maps_equal": true,
+      "artifacts": [
+        {
+          "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\artifacts\\probes\\abf6471894774ce098c0f7993a6ff3db\\23779_TDGOTT_2026-10-06_16_38_44_net10.0.trx",
+          "bytes": 3236,
+          "sha256": "05166a3e3532048a847352746a3ca6c8ca663722be43784b6bf6bbba8e860f57"
+        },
+        {
+          "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\artifacts\\probes\\abf6471894774ce098c0f7993a6ff3db\\output.log",
+          "bytes": 2479,
+          "sha256": "9437a627cf8d3ac95ff07878599275c284597f08d8281fbe1c8ea9ad0bea5a94"
+        }
+      ],
+      "finished_resource_slot": {
+        "path": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\ffc6973c8e7c437089f5a782bf68c16f.json",
+        "bytes": 459,
+        "sha256": "47b07bb10a5d09c3cccf5d59bc77b140b75c1ec5f2ded1fef45a7361058b4343"
+      }
+    },
+    {
+      "receipt": {
+        "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\artifacts\\probes\\b3df0c8057a74e6dbcf1bde6739f1e38\\result.json",
+        "bytes": 6967978,
+        "sha256": "1f51e5fe8e523aa92a68246e2bbbfeff387daef6e3a2948a321d1d920637a881"
+      },
+      "head": "80f5dd9693fc9cdf3a3354321b03f3d046b05585",
+      "root": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4",
+      "kind": "development_test",
+      "filter": "FullyQualifiedName~PropulsionAdapterTests.Recorded_attribute_552",
+      "passed": true,
+      "tests": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "notExecuted": 0
+      },
+      "execution": {
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 14.344,
+        "executable": "D:\\AI\\GPT6\\N号引擎-维护-0.201-r45\\.tools\\dotnet\\dotnet.exe"
+      },
+      "source_before_count": 13756,
+      "source_after_count": 13756,
+      "source_before_digest": "cfd35b8686c009b1fb6a01f983f2445e3af9e6860d9d3795f5824274a3b7eed8",
+      "source_after_digest": "cfd35b8686c009b1fb6a01f983f2445e3af9e6860d9d3795f5824274a3b7eed8",
+      "source_maps_equal": true,
+      "artifacts": [
+        {
+          "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\artifacts\\probes\\b3df0c8057a74e6dbcf1bde6739f1e38\\23779_TDGOTT_2026-10-06_16_43_38_net10.0.trx",
+          "bytes": 3242,
+          "sha256": "c94aeae0884377c4d39fdd0c4ff881a75705d5e323418e64b9fe882d5dd7d9a5"
+        },
+        {
+          "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\artifacts\\probes\\b3df0c8057a74e6dbcf1bde6739f1e38\\output.log",
+          "bytes": 2478,
+          "sha256": "40dd8c558910d052f77b2f893a18afff2834e087f41ef6d7c5fa15d609c3a7c3"
+        }
+      ],
+      "finished_resource_slot": {
+        "path": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\7c69c7aacc744d8f88d5fe9590f0cb82.json",
+        "bytes": 459,
+        "sha256": "cf1b9e320d2fd0894db88ee2b09a7712dc0ea8a966b8ade232150accbc3ab699"
+      }
+    },
+    {
+      "receipt": {
+        "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\artifacts\\probes\\c973ecdc1e7842d98c2b2f43937b2556\\result.json",
+        "bytes": 6967975,
+        "sha256": "e6c1676905f892c81900fa13567c178c576d4ec13c771d6ff7bb2adbcd5d0cf7"
+      },
+      "head": "80f5dd9693fc9cdf3a3354321b03f3d046b05585",
+      "root": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4",
+      "kind": "development_test",
+      "filter": "FullyQualifiedName~PropulsionAdapterTests.Recorded_attribute_20",
+      "passed": true,
+      "tests": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "notExecuted": 0
+      },
+      "execution": {
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 20.172,
+        "executable": "D:\\AI\\GPT6\\N号引擎-维护-0.201-r45\\.tools\\dotnet\\dotnet.exe"
+      },
+      "source_before_count": 13756,
+      "source_after_count": 13756,
+      "source_before_digest": "cfd35b8686c009b1fb6a01f983f2445e3af9e6860d9d3795f5824274a3b7eed8",
+      "source_after_digest": "cfd35b8686c009b1fb6a01f983f2445e3af9e6860d9d3795f5824274a3b7eed8",
+      "source_maps_equal": true,
+      "artifacts": [
+        {
+          "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\artifacts\\probes\\c973ecdc1e7842d98c2b2f43937b2556\\23779_TDGOTT_2026-10-06_16_35_36_net10.0.trx",
+          "bytes": 3239,
+          "sha256": "f044c645fcf8df327f2384d49ee72076d57b7a79077a619656992613efb21bf5"
+        },
+        {
+          "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\artifacts\\probes\\c973ecdc1e7842d98c2b2f43937b2556\\output.log",
+          "bytes": 2479,
+          "sha256": "7b2dd9ab076d75703dc6c4cfe07148774895eace7d89add275ed9309807c74ce"
+        }
+      ],
+      "finished_resource_slot": {
+        "path": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\5af297e77caa44cb9badde871aeabc4a.json",
+        "bytes": 459,
+        "sha256": "2e296d1ec1da3866d9f7a72de3c2b63738317ea1ef5758c41fb0e2072d8f4261"
+      }
+    },
+    {
+      "receipt": {
+        "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\artifacts\\probes\\d8c66a83e967477797230396ff06100e\\result.json",
+        "bytes": 6967977,
+        "sha256": "6a6f17ba184e2046050e97c6ed4df32e585e849e1ad0402bfe73969399efabef"
+      },
+      "head": "80f5dd9693fc9cdf3a3354321b03f3d046b05585",
+      "root": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4",
+      "kind": "development_test",
+      "filter": "FullyQualifiedName~PropulsionAdapterTests.Recorded_attribute_567",
+      "passed": true,
+      "tests": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "notExecuted": 0
+      },
+      "execution": {
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 19.265,
+        "executable": "D:\\AI\\GPT6\\N号引擎-维护-0.201-r45\\.tools\\dotnet\\dotnet.exe"
+      },
+      "source_before_count": 13756,
+      "source_after_count": 13756,
+      "source_before_digest": "cfd35b8686c009b1fb6a01f983f2445e3af9e6860d9d3795f5824274a3b7eed8",
+      "source_after_digest": "cfd35b8686c009b1fb6a01f983f2445e3af9e6860d9d3795f5824274a3b7eed8",
+      "source_maps_equal": true,
+      "artifacts": [
+        {
+          "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\artifacts\\probes\\d8c66a83e967477797230396ff06100e\\23779_TDGOTT_2026-10-06_16_36_39_net10.0.trx",
+          "bytes": 3242,
+          "sha256": "8faa4aef77cb14952ca5f3feed685b2ebed31b47071d07b91c8e1d5b02d48a49"
+        },
+        {
+          "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\artifacts\\probes\\d8c66a83e967477797230396ff06100e\\output.log",
+          "bytes": 2479,
+          "sha256": "d960ac531b5f825aa3460fb43006309440e2a635a52e17730fedcf9d69ae4134"
+        }
+      ],
+      "finished_resource_slot": {
+        "path": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\ff0f94d74fe2403cb943a5003f3cdf56.json",
+        "bytes": 458,
+        "sha256": "cd391d8ed575e22da8ab9c32f75863155d74e58e2d939ba35fd0ba7c35726843"
+      }
+    },
+    {
+      "receipt": {
+        "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\artifacts\\probes\\dc8f019cdab745c8a780681eef5c30ed\\result.json",
+        "bytes": 6967971,
+        "sha256": "baee779880be8d4df08d65fcbf7b092b354a5b800cb8d09cc3a287db55d78b0f"
+      },
+      "head": "80f5dd9693fc9cdf3a3354321b03f3d046b05585",
+      "root": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4",
+      "kind": "development_test",
+      "filter": "FullyQualifiedName~PropulsionAdapterTests.Admitted_wrong_units",
+      "passed": true,
+      "tests": {
+        "total": 4,
+        "passed": 4,
+        "failed": 0,
+        "notExecuted": 0
+      },
+      "execution": {
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 20.89,
+        "executable": "D:\\AI\\GPT6\\N号引擎-维护-0.201-r45\\.tools\\dotnet\\dotnet.exe"
+      },
+      "source_before_count": 13756,
+      "source_after_count": 13756,
+      "source_before_digest": "cfd35b8686c009b1fb6a01f983f2445e3af9e6860d9d3795f5824274a3b7eed8",
+      "source_after_digest": "cfd35b8686c009b1fb6a01f983f2445e3af9e6860d9d3795f5824274a3b7eed8",
+      "source_maps_equal": true,
+      "artifacts": [
+        {
+          "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\artifacts\\probes\\dc8f019cdab745c8a780681eef5c30ed\\23779_TDGOTT_2026-10-06_16_48_45_net10.0.trx",
+          "bytes": 8591,
+          "sha256": "d3746af870539808c04dee9d8d72ef1e82422af8fd975a858044456b3b406d66"
+        },
+        {
+          "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\validation-round4\\artifacts\\probes\\dc8f019cdab745c8a780681eef5c30ed\\output.log",
+          "bytes": 2479,
+          "sha256": "eb1133c807529142359aa82c8f4deda3a71a3eff0eeae8428bf016137a00a65d"
+        }
+      ],
+      "finished_resource_slot": {
+        "path": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\b2657926f0774fb4b7fdca610901fdfd.json",
+        "bytes": 458,
+        "sha256": "a7e48c0880d4a519ebd38ea40e92d20ab17a0e21f4ec7e6c547a70e776866867"
+      }
+    }
+  ],
+  "acceptance_evidence": false
+}
