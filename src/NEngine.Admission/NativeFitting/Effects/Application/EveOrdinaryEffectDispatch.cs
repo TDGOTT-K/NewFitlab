@@ -11,7 +11,8 @@ internal static class EveOrdinaryEffectDispatch
         EveDeclarativeEffectResult? LocalRepair = null, EveDeclarativeEffectResult? EnergySource = null,
         EveDeclarativeEffectResult? EwarSource = null, EveDeclarativeEffectResult? EcmSource = null,
         EveDeclarativeEffectResult? RemoteSensorBoost = null, EveDeclarativeEffectResult? DisruptionSource = null,
-        EveDeclarativeEffectResult? RemoteRepair = null, EveDeclarativeEffectResult? WarpDisruption = null);
+        EveDeclarativeEffectResult? RemoteRepair = null, EveDeclarativeEffectResult? WarpDisruption = null,
+        EveDeclarativeEffectResult? ScannerSource = null);
     private static Classification Unsupported(string code = "ORDINARY_SPECIAL_CAPABILITY_UNSUPPORTED")
         => new(EveOrdinaryEffectState.Unsupported, code);
 
@@ -133,6 +134,13 @@ internal static class EveOrdinaryEffectDispatch
                 && !(id is 2152 or 3674 && EveOrdinaryJumpPortal.Reviewed(data, item) == id)))
             return new(EveOrdinaryEffectState.InactiveState);
 
+        // Scanner validation follows the state gate: inactive/nondefault activations never reach it.
+        if (item.CategoryId == 7 && id is 46 or 47)
+        {
+            var error = EveOrdinaryScanners.Validate(plan, item, reference, effect);
+            return error is null ? new(EveOrdinaryEffectState.OutsideStaticProjection)
+                : new(EveOrdinaryEffectState.AppliedStatic, ScannerSource: new(null, error, []));
+        }
         if (item.CategoryId == 7 && AfterGate(id)) return Unsupported();
         if (item.CategoryId == 8 && category == 1
             && (item.GroupId is 394 or 395 or 396 && id == 104 && effect.Name == "fofMissileLaunching"
@@ -173,6 +181,6 @@ internal static class EveOrdinaryEffectDispatch
 
     private static bool AfterGate(int id)
         => id is 4921 or 6208 or 12126 or 6063 or 4928 or 6484 or 12916
-            or 67 or 2726 or 1738 or 2757 or 46 or 47 or 8364 or 54 or 55 or 2255
+            or 67 or 2726 or 1738 or 2757 or 8364 or 54 or 55 or 2255
             or 6476 or 6477 or 6478 or 6479 or 6481 or 6482 or 6513 or 6428 or 6714;
 }
