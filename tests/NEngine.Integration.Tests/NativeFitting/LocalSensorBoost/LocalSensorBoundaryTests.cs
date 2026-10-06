@@ -1,5 +1,6 @@
 using System.Text.Json.Nodes;
 using NEngine.Admission.NativeFitting;
+using NEngine.Host.Static;
 using Xunit;
 
 namespace NEngine.Integration.Tests.NativeFitting.LocalSensorBoost;
@@ -86,13 +87,29 @@ public sealed class LocalSensorBoundaryTests
         });
 
     [Theory]
-    [InlineData(29009)] [InlineData(29011)] [InlineData(41155)]
-    public void Script_loaded_sensor_retains_existing_charge_capability_barrier(int script)
+    [InlineData(29009, false)] [InlineData(29011, false)] [InlineData(41155, false)]
+    [InlineData(29009, true)] [InlineData(29011, true)] [InlineData(41155, true)]
+    public void Script_loaded_sensor_retains_existing_charge_capability_barrier(int script, bool explain)
         => new LocalSensorFixture(script: script).Check(f =>
         {
-            f.Admit(); var actual = EveOrdinaryEffectApplication.CompileWithInstallation(f.Plan, f.Data);
-            f.Actual = actual; Assert.Null(actual.Plan);
-            Assert.Equal("ORDINARY_CHARGE_CAPABILITY_UNSUPPORTED", actual.Error!.Code);
+            f.Admit(); var service = new EveNativeStaticService(f.Data);
+            EveOrdinaryChargeResult charge;
+            if (explain)
+            {
+                var result = service.ExplainOrdinaryInitialEvaluation(f.Input, [new("ship", 76, true)]);
+                Assert.Equal(EveNativeStaticState.ChargeRejected, result.State); charge = result.ChargeValidation!;
+                Assert.Null(result.Application); Assert.Null(result.GraphAdmission); Assert.Null(result.Explanation);
+                Assert.Null(result.Qualification);
+            }
+            else
+            {
+                var result = service.EvaluateOrdinary(f.Input, [new("ship", 76, true)]);
+                Assert.Equal(EveNativeStaticState.ChargeRejected, result.State); charge = result.ChargeValidation!;
+                Assert.Null(result.Application); Assert.Null(result.GraphAdmission); Assert.Null(result.Evaluation);
+                Assert.Null(result.Qualification);
+            }
+            Assert.Equal("ORDINARY_CHARGE_CAPABILITY_UNSUPPORTED", charge.Failure!.Code);
+            Assert.NotEqual(EveOrdinaryChargeStatus.LimitedComplete, charge.Status);
         });
 
     [Fact]
