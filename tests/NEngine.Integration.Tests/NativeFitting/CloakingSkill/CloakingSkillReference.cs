@@ -1,5 +1,8 @@
 using System.IO.Compression;
 using System.Text;
+using System.Security.Cryptography;
+using System.Reflection;
+using Xunit.v3;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.Json.Serialization;
@@ -9,6 +12,8 @@ using NEngine.Core.Data;
 using NEngine.Core.Dogma;
 using NEngine.Integration.Tests.EveStaticData;
 using Xunit;
+
+[assembly: NEngine.Integration.Tests.NativeFitting.CloakingSkill.CloakingSkillRecording]
 
 namespace NEngine.Integration.Tests.NativeFitting.CloakingSkill;
 
@@ -109,18 +114,135 @@ internal sealed class CloakingSkillReference
     };
 
     internal static string Json(object? value) => JsonSerializer.Serialize(value, Options());
+    private const string RecordingKey = "T179.CloakingSkill.Recording";
+
+    internal static void Begin(string output, Action saveInputs)
+        => Recordings().Add(output, new(output, saveInputs));
+
+    private static Dictionary<string, Recording> Recordings()
+    {
+        var storage = TestContext.Current.KeyValueStorage;
+        if (!storage.TryGetValue(RecordingKey, out var value))
+            storage[RecordingKey] = value = new Dictionary<string, Recording>(StringComparer.Ordinal);
+        return (Dictionary<string, Recording>)value;
+    }
+
+    internal static void Finish(TestResultState? state)
+    {
+        var recordings = Recordings();
+        try
+        {
+            foreach (var recording in recordings.Values)
+                if (state?.Result != TestResult.Passed
+                    || Environment.GetEnvironmentVariable("NENGINE_CAPTURE_SUCCESS") == "1")
+                    recording.Persist(state);
+        }
+        finally { recordings.Clear(); }
+    }
+
+    internal static void Bind(string output, AdmittedEveStaticData data)
+    {
+        var recording = Recordings()[output]; var hash = Hash(data);
+        recording.Data = data;
+        recording.Identity = JsonNode.Parse(Json(new
+        {
+            data.Binding, data.SubsetSha256, data.SourceManifestSha256, Path = "admitted-data.json", Sha256 = hash
+        }))!;
+        recording.Index = JsonNode.Parse(Json(new
+        {
+            Path = "admitted-data.json", Sha256 = hash,
+            Records = data.Records.Select((record, index) => new
+            {
+                record.Table, record.Id, Index = index, Pointer = "/Records/" + index,
+                Sha256 = Hash(record)
+            })
+        }))!;
+        Save(output, "admitted-data.json", data);
+        Save(output, "admitted-record-index.json", recording.Index);
+        Save(output, "admitted-data-identity.json", recording.Identity);
+    }
+
+    internal static string Hash(object? value)
+    {
+        using var hash = SHA256.Create();
+        using var stream = new CryptoStream(Stream.Null, hash, CryptoStreamMode.Write);
+        JsonSerializer.Serialize(stream, value, Options()); stream.FlushFinalBlock();
+        return Convert.ToHexStringLower(hash.Hash!);
+    }
+
     internal static void Save(string output, string name, object? value, AdmittedEveStaticData? data = null)
     {
-        var options = Options(); var identity = Path.Combine(output, "admitted-data-identity.json");
-        if (data is not null && File.Exists(identity))
+        var recording = Recordings()[output]; var options = Options();
+        if (data is not null)
         {
-            options.Converters.Add(new DataLink(JsonNode.Parse(File.ReadAllBytes(identity))!, data));
-            options.Converters.Add(new RecordLink(JsonNode.Parse(File.ReadAllBytes(
-                Path.Combine(output, "admitted-record-index.json")))!,
-                JsonNode.Parse(File.ReadAllBytes(identity))!, data));
+            try { Assert.Same(recording.Data, data); }
+            catch (Exception error) { recording.Reject(data, error); throw; }
+            Assert.NotNull(recording.Identity); Assert.NotNull(recording.Index);
+            options.Converters.Add(new CheckedLink<AdmittedEveStaticData>(
+                new DataLink(recording.Identity, data), recording.Reject));
+            options.Converters.Add(new CheckedLink<EveStaticRecord>(
+                new RecordLink(recording.Index, recording.Identity, data), recording.Reject));
         }
-        File.WriteAllText(Path.Combine(output, name),
-            JsonSerializer.Serialize(value, options), new UTF8Encoding(false));
+        // Run every converter and assertion regardless of the persistence switch.
+        JsonSerializer.Serialize(Stream.Null, value, options);
+        Action persist = () =>
+        {
+            Directory.CreateDirectory(output);
+            using var file = File.Create(Path.Combine(output, name));
+            JsonSerializer.Serialize(file, value, options);
+        };
+        recording.Pending.Add(persist);
+        // This small failure envelope is a live assertion input in the original boundary test.
+        if (name == "public-compile-failure.json") persist();
+    }
+
+    private sealed class Recording(string output, Action saveInputs)
+    {
+        internal AdmittedEveStaticData? Data;
+        internal JsonNode? Identity;
+        internal JsonNode? Index;
+        internal List<Action> Pending { get; } = [];
+        private readonly HashSet<object> rejected = new(ReferenceEqualityComparer.Instance);
+
+        internal void Reject(object value, Exception error)
+        {
+            if (!rejected.Add(value)) return;
+            var number = rejected.Count;
+            Pending.Add(() =>
+            {
+                using var file = File.Create(Path.Combine(output, "rejected-" + number + ".json"));
+                JsonSerializer.Serialize(file, value, Options());
+                using var failure = File.Create(Path.Combine(output, "rejected-" + number + "-failure.json"));
+                JsonSerializer.Serialize(failure, Failure(error), Options());
+            });
+        }
+
+        internal void Persist(TestResultState? state)
+        {
+            saveInputs();
+            using (var file = File.Create(Path.Combine(output, "test-result.json")))
+                JsonSerializer.Serialize(file, state, Options());
+            foreach (var save in Pending) save();
+        }
+    }
+
+    private sealed class CheckedLink<T>(JsonConverter<T> inner, Action<object, Exception> reject) : JsonConverter<T>
+        where T : class
+    {
+        public override T Read(ref Utf8JsonReader reader, Type type, JsonSerializerOptions options)
+            => throw new NotSupportedException();
+        public override void Write(Utf8JsonWriter writer, T value, JsonSerializerOptions options)
+        {
+            try { inner.Write(writer, value, options); }
+            catch (Exception error) { reject(value, error); throw; }
+        }
+    }
+
+    internal static void RetainFailure(string output, Exception error)
+    {
+        Recordings()[output].Persist(null);
+        using var file = File.Create(Path.Combine(output, "recorder-failure.json"));
+        JsonSerializer.Serialize(file, Failure(error), Options());
     }
     private static JsonSerializerOptions Options() => new() { Converters = { new Bits() } };
     // Retain complete admitted data once, rather than repeating it through every plan in a single observation.
@@ -190,3 +312,60 @@ internal sealed class CloakingSkillReference
 
 internal sealed record PublicOutcome(EveFitAnalysis Analysis, EveFittingGraphSnapshot? Snapshot,
     IReadOnlyDictionary<string, DogmaTrace>? Traces, string? Rejection);
+
+internal sealed class CloakingSkillRecordingAttribute : BeforeAfterTestAttribute
+{
+    public override void After(MethodInfo methodUnderTest, IXunitTest test)
+    {
+        if (methodUnderTest.DeclaringType?.Namespace == "NEngine.Integration.Tests.NativeFitting.CloakingSkill")
+            CloakingSkillReference.Finish(TestContext.Current.TestState);
+    }
+}
+
+public sealed class CloakingSkillRecorderTests
+{
+    [Fact]
+    public void Minimal_admitted_control_checks_same_objects_and_lossless_failure_retention_without_large_IO()
+    {
+        var files = new StaticDataFixture(control: true); var data = files.Admit();
+        var output = Path.Combine(StaticDataFixture.Root, "docs/requests/T179/testing/recorder-controls",
+            Guid.NewGuid().ToString("N"));
+        CloakingSkillReference.Begin(output, () =>
+        {
+            Directory.CreateDirectory(output);
+            File.WriteAllBytes(Path.Combine(output, "manifest.json"), files.ManifestBytes);
+            foreach (var (name, bytes) in files.Content)
+            {
+                var path = Path.Combine(output, "input", name);
+                Directory.CreateDirectory(Path.GetDirectoryName(path)!); File.WriteAllBytes(path, bytes);
+            }
+        });
+        CloakingSkillReference.Bind(output, data);
+        CloakingSkillReference.Save(output, "record-links.json", data.Records, data);
+        Assert.False(File.Exists(Path.Combine(output, "admitted-data.json")));
+        var other = files.Admit(); Assert.NotSame(data, other);
+        Assert.Equal(CloakingSkillReference.Hash(data), CloakingSkillReference.Hash(other));
+        Assert.ThrowsAny<Exception>(() => CloakingSkillReference.Save(output, "wrong-data.json", other, other));
+        var error = Assert.ThrowsAny<Exception>(() => CloakingSkillReference.Save(output,
+            "wrong-record.json", other.Records[0], data));
+        // This is a caught identity assertion from a small recorder control, not a historical native FAIL.
+        CloakingSkillReference.RetainFailure(output, error);
+        var complete = File.ReadAllBytes(Path.Combine(output, "admitted-data.json"));
+        var index = JsonNode.Parse(File.ReadAllBytes(Path.Combine(output, "admitted-record-index.json")))!;
+        Assert.Equal(StaticDataFixture.Hash(complete), index["Sha256"]!.GetValue<string>());
+        var records = JsonNode.Parse(complete)!["Records"]!.AsArray();
+        Assert.Equal(data.Records.Count, records.Count);
+        for (var i = 0; i < records.Count; i++)
+        {
+            var entry = index["Records"]![i]!;
+            Assert.Equal(i, entry["Index"]!.GetValue<int>());
+            Assert.Equal("/Records/" + i, entry["Pointer"]!.GetValue<string>());
+            Assert.Equal(CloakingSkillReference.Hash(data.Records[i]), entry["Sha256"]!.GetValue<string>());
+        }
+        Assert.True(File.Exists(Path.Combine(output, "recorder-failure.json")));
+        Assert.True(JsonNode.DeepEquals(JsonNode.Parse(CloakingSkillReference.Json(other.Records[0])),
+            JsonNode.Parse(File.ReadAllBytes(Path.Combine(output, "rejected-2.json")))));
+        Assert.True(Directory.EnumerateFiles(output, "*", SearchOption.AllDirectories)
+            .Sum(path => new FileInfo(path).Length) < 1024 * 1024);
+    }
+}

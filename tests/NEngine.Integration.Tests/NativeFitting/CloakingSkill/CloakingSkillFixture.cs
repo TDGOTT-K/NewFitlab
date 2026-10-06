@@ -24,6 +24,7 @@ internal sealed class CloakingSkillFixture
     internal CloakingSkillFixture(string name = "natural-single")
     {
         Original = Files.Content.ToDictionary(p => p.Key, p => p.Value, StringComparer.Ordinal);
+        CloakingSkillReference.Begin(Output, SaveInputs);
         var manifest = CloakingSkillIdentity.Json("derived-source-manifest.json");
         Assert.Equal(CloakingSkillIdentity.ManifestHash,
             StaticDataFixture.Hash(CloakingSkillIdentity.Read("derived-source-manifest.json")));
@@ -71,29 +72,9 @@ internal sealed class CloakingSkillFixture
     internal void Admit()
     {
         Files.Seal(); Data = Files.Admit();
+        CloakingSkillReference.Bind(Output, Data);
         var result = EveFitInstanceAdmission.Compile(Input, Data);
         Assert.Null(result.Error); Plan = Assert.IsType<EveFitInstancePlan>(result.Plan);
-        Directory.CreateDirectory(Output);
-        File.WriteAllBytes(Path.Combine(Output, "request.json"), Input);
-        File.WriteAllBytes(Path.Combine(Output, "request-original.json"), OriginalRequest);
-        File.WriteAllBytes(Path.Combine(Output, "manifest.json"), Files.ManifestBytes);
-        CloakingSkillReference.Save(Output, "admitted-data.json", Data);
-        CloakingSkillReference.Save(Output, "admitted-record-index.json", new
-        {
-            Path = "admitted-data.json",
-            Sha256 = StaticDataFixture.Hash(File.ReadAllBytes(Path.Combine(Output, "admitted-data.json"))),
-            Records = Data.Records.Select((record, index) => new
-            {
-                record.Table, record.Id, Index = index, Pointer = "/Records/" + index,
-                Sha256 = StaticDataFixture.Hash(Encoding.UTF8.GetBytes(CloakingSkillReference.Json(record)))
-            })
-        });
-        CloakingSkillReference.Save(Output, "admitted-data-identity.json", new
-        {
-            Data.Binding, Data.SubsetSha256, Data.SourceManifestSha256,
-            Path = "admitted-data.json",
-            Sha256 = StaticDataFixture.Hash(File.ReadAllBytes(Path.Combine(Output, "admitted-data.json")))
-        });
         CloakingSkillReference.Save(Output, "controls.json", new
         {
             ExternalPackage = CloakingSkillIdentity.Package, ExternalManifest = CloakingSkillIdentity.ManifestHash,
@@ -104,6 +85,25 @@ internal sealed class CloakingSkillFixture
             Provenance = "Test-derived 31-path packaging; exact original bytes remain in qualified external package"
         });
         CloakingSkillReference.Save(Output, "instances.json", Plan, Data);
+    }
+
+    private void SaveInputs()
+    {
+        Directory.CreateDirectory(Output);
+        if (Request is not null)
+        {
+            File.WriteAllBytes(Path.Combine(Output, "request.json"), Input);
+            File.WriteAllBytes(Path.Combine(Output, "request-original.json"), OriginalRequest);
+        }
+        File.WriteAllBytes(Path.Combine(Output, "manifest.json"), Files.ManifestBytes);
+        foreach (var (path, bytes) in Original) SaveRaw("original/files/" + path, bytes);
+        foreach (var (path, bytes) in Files.Content) SaveRaw("derived/files/" + path, bytes);
+    }
+
+    private void SaveRaw(string name, byte[] bytes)
+    {
+        var path = Path.Combine(Output, name); Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+        File.WriteAllBytes(path, bytes);
     }
 
     internal static void Value(JsonObject row, int attribute, double value)
