@@ -1,4 +1,5 @@
 """Read-only accounting of the fixed ten-row T191 execution; never invokes an engine or writes evidence."""
+import argparse
 import hashlib
 import json
 import re
@@ -6,7 +7,11 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
-RUN = ROOT / "artifacts/T191/test-c3ec4c7593374086a3f8b3b63af2a6e2"
+parser = argparse.ArgumentParser()
+parser.add_argument("--negative", action="store_true")
+args = parser.parse_args()
+RUN = ROOT / "artifacts/T191" / ("test-706d778118cf4bdfb86ebfd21d2873f0" if args.negative else
+                                "test-c3ec4c7593374086a3f8b3b63af2a6e2")
 RUNTIME = ROOT / "docs/requests/T191/testing/runtime"
 NS = {"t": "http://microsoft.com/schemas/VisualStudio/TeamTest/2010"}
 
@@ -33,7 +38,8 @@ for row in ET.parse(trx).findall(".//t:UnitTestResult", NS):
     pid, sample, before, after = match.groups()
     rows.append((int(before), int(after), int(pid), sample, row.get("testName")))
 rows.sort()
-assert len(rows) == 10 and len({r[2] for r in rows}) == 1
+expected = 4 if args.negative else 10
+assert len(rows) == expected and len({r[2] for r in rows}) == 1
 assert rows[-1][1] - rows[0][0] == result["runtime_new_bytes"]
 cases = []
 for i, (before, after, pid, sample, name) in enumerate(rows):
@@ -68,9 +74,12 @@ for i, (before, after, pid, sample, name) in enumerate(rows):
     target = next(r for r in native["Coverage"] if r["SourceId"] == "module.tackle" and r["EffectId"] == 5934)
     attribute = int(sample.split("-")[1])
     declaration = target["Error"]["Declaration"]
-    assert declaration["Code"] == native["Error"]["Code"] == "EVE_WARP_ATTRIBUTE"
+    code = "EVE_WARP_VALUE" if args.negative else "EVE_WARP_ATTRIBUTE"
+    assert declaration["Code"] == native["Error"]["Code"] == code
     assert declaration["Path"] == "module.tackle/" + str(attribute)
-    assert declaration["Detail"] == "Explicit source attribute with admitted unit required: " + declaration["Path"]
+    detail = ("Positive duration/scrambler strength and nonnegative disruptor strength/cost/range required."
+              if args.negative else "Explicit source attribute with admitted unit required: " + declaration["Path"])
+    assert declaration["Detail"] == detail
     failure = summary["compileDiagnostics"]
     assert failure["Code"] == "EVE_COMPILE_COVERAGE" and failure["Details"] is None and failure["Issues"] is None
     assert failure["Message"] == "Only admitted, resource-valid fixed fitting graphs can be compiled."
@@ -100,13 +109,13 @@ for i, (before, after, pid, sample, name) in enumerate(rows):
                   "public_rows": 56, "native_rows": 56, "public_errors_warnings": [0, 0],
                   "native_declared_states_all_present": True, "compile_code": failure["Code"],
                   "native_code": native["Error"]["Code"], "validate_declaration": declaration})
-assert len({c["sealed_content_key"] for c in cases}) == 10
+assert len({c["sealed_content_key"] for c in cases}) == expected
 output = {"execution_sha": result["actual_head"], "producer_sha": "39e421bb50c5b766e140db04808bb6a47b8ab8ef",
           "run": str(RUN.relative_to(ROOT)), "result": result, "actual_slot": slot,
           "result_sha256": sha(RUN / "result.json"), "log_sha256": sha(RUN / "command.log"),
           "trx": str(trx.relative_to(RUN)), "trx_sha256": sha(trx), "cases_in_execution_order": cases,
           "run_bytes_including_receipt": size(RUN), "total_new_bytes": result["runtime_new_bytes"] + size(RUN),
-          "actual_new_stores": 10, "new_complete_records_data_files": 0,
+          "actual_new_stores": expected, "new_complete_records_data_files": 0,
           "shared_blob_files_after": sum(1 for p in (RUNTIME / "shared/blobs").iterdir() if p.is_file()),
           "shared_blob_bytes_after": size(RUNTIME / "shared/blobs"),
           "actual_imported_bytes": sum(c["imported_bytes"] for c in cases),
@@ -118,11 +127,12 @@ output = {"execution_sha": result["actual_head"], "producer_sha": "39e421bb50c5b
                                       "NEngine.Integration.Tests.dll"),
           "compiled_admission_sha256": sha(ROOT / "src/NEngine.Admission/bin/Release/net10.0/"
                                            "NEngine.Admission.dll"),
-          "build_run": "artifacts/T191/build-01328755e2a34b1fa82094b06770af43",
+          "build_run": ("artifacts/T191/build-bc342d72d43749cfbbf617812a237ac4" if args.negative else
+                        "artifacts/T191/build-01328755e2a34b1fa82094b06770af43"),
           "no_production_change": True, "cancel_and_failure_capture_exercised": False,
           "absence_default_scope": "Pilot no-state/no-coverage ran. No original117 sample explicitly removes "
                                    "nonpilot TypeDogma; dedicated absence/all-default branch unverified",
-          "remaining_negative_rows": [[6, -1], [73, 0], [54, -1], [105, -1]],
+          "remaining_negative_rows": [] if args.negative else [[6, -1], [73, 0], [54, -1], [105, -1]],
           "remaining_scope": "Other original117 families and final-pin fullscope not executed by this batch; "
                              "no full117/199 grant; 196 belongs to worker3"}
 print(json.dumps(output, indent=2))

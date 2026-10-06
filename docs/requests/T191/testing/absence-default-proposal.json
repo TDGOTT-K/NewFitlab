@@ -1,0 +1,65 @@
+{
+  "status": "Prepared read-only plan; two new independent controls, not original117 and not engine-authorized",
+  "producer_sha": "39e421bb50c5b766e140db04808bb6a47b8ab8ef",
+  "original_inventory": {
+    "explicit_nonpilot_TypeDogma_removal_sample": null,
+    "all_definition_declared_default_sample": null,
+    "union_definition_count_read_from_original31": 1126,
+    "definitions_with_defaultValue": 1126,
+    "definitions_without_defaultValue": 0,
+    "related_existing": "Six missing-explicit attribute rows retain TypeDogma and only reject source Validate. metadata(default) changes effect IsDefault, not an attribute fallback. Neither exercises absent-TypeDogma/all-default branches"
+  },
+  "selection_reason": "Use trained skill3435, category16, group272, not the hull or fitted module. Builder Add accepts Types with no TypeDogma, retains request skillLevel280/type-derived volume161 and real Active=false/SlotIndex=null state. Frozen Add and Effects have matching explicit-attributes/optional-TypeDogma paths. Avoid removing hull resource inputs or fitted slot effects",
+  "original_raw": {
+    "typeDogma_path": "tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+    "original_file_bytes": 691423,
+    "original_file_sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+    "original_3435_raw_line_sha256_without_newline": "1ff09d7e4890ab3064c08e2fd19f47f3d77b4ebbbe11c182d8d78e16abd7e65a",
+    "original_3435_TypeDogma_occurrences": 1,
+    "original_3435_effect_order": [132, 225, 1410],
+    "original_types_3435_occurrences": 1,
+    "types_path_unchanged": "tests/fixtures/eve-static-3503375/types.jsonl",
+    "optional_second_definition_path": "tests/fixtures/eve-static-3503375/dogmaAttributes.jsonl",
+    "optional_second_definition": { "id": 317, "name": "capNeedBonus", "unitID": 105, "defaultValue": 0.0 }
+  },
+  "proposed_controls": [
+    {
+      "new_name": "Absent_trained_skill_TypeDogma_preserves_instance_and_all_declared_defaults",
+      "mutation": "Remove only every _key3435 TypeDogma original occurrence across original31. Read-only inventory found one occurrence; assert count before changing it. Preserve all untouched raw lines/bytes and all Types/definitions/effect records; seal derived provenance/manifest",
+      "request": "Original WarpSourceFixture.Request(files,447,active:true), existing3435 level5; build prerequisite training from original data before deletion; no new input API",
+      "data_queries": "For every actual original definition: frozen store.Attribute(3435,id,false) throws exact SDE_ATTRIBUTE_MISSING/code/message/nullDetailsIssues. Native Data.Attribute reports ValueMissing/null/None/unit/nullSource. Frozen true returns declared default and actual definition source table/id/line; native true preserves exact64bits/DeclaredDefault/unit and definition.Record Same"
+    },
+    {
+      "new_name": "Absent_trained_skill_TypeDogma_without_one_declared_default_preserves_null_contract",
+      "mutation": "Same exact _key3435 removal, plus remove only defaultValue property from every actual definition317 occurrence; preserve name/unit/type and remaining1125 definitions. Existing metadata OptionalNumber accepts absent default. This is a newly labelled mutation, not an original117 case",
+      "request": "Same original request and prerequisite levels as first control; distinct sealed key; do not substitute first case live Data/Records/source objects",
+      "data_queries": "All definitions tested as first control;317 frozen Attribute(true) now exact SDE_ATTRIBUTE_MISSING while native ValueMissing/null/None/unit105/nullSource. Other1125 fallbacks remain bit-identical and Same to this case definition record"
+    }
+  ],
+  "paths_read": [
+    "Frozen d45 src/NEngine.Core/Data/Sde.cs ExplicitAttributes:283/Attribute:285-300",
+    "Frozen d45 src/NEngine.Core/Dogma/EveFitting.cs skill Add:435-439/Effects:1033/Add:1034-1053",
+    "src/NEngine.Admission/NativeFitting/Instances/EveFitInstanceBuilder.cs Add:121-150",
+    "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectApplication.cs:49",
+    "src/NEngine.Admission/EveStaticData/EveStaticDataModels.cs Attribute:105-119",
+    "src/NEngine.Admission/EveStaticData/EveCoreMetadata.cs:65-66",
+    "tests/NEngine.Integration.Tests/NativeFitting/WarpSources/WarpSourceReference.cs Native absence branch and ordered actual-row checks"
+  ],
+  "mandatory_assertions": {
+    "instance": "ActualInstance skill3435 ordinal/type/group/category/owner/location/type-source Same; declared state exists exactly once and is Same, Activefalse/Slotnull. Its synthetic skillLevel280/type-property values are not confused with Data.Attribute explicit values. Pilot alone has no state and no coverage",
+    "absence": "Type3435 exists in native and frozen stores; TypeDogma3435 and record index entry absent. No public or native Coverage row for skill3435, no graph modifier sourced from that skill. Do not skip any other actual row",
+    "actual_rows": "Existing Native all-instance ordering, exact coverage count/effect ordinals/status/error/declaration/typeDogma/effect/DeclaredState Single+Same remain. Full ordered public/native Coverage, Errors, Warnings and diagnostics, not only target rows",
+    "public_route": "Fresh frozen Analyze/Compile without cache determines actual outcome. Do not preassign public success. Returned Analysis uses complete ordered comparison; Compile returned Plan graphs use all roots/AST/64bits and both public EvaluateBase. Coverage refusal uses exact Compile EVE_COMPILE_COVERAGE/nullDetailsIssues/noSnapshot and native noPlan. Unexpected public throws are retained with complete Code/Message/nullDetailsIssues and investigated; never weakened into success",
+    "source_records": "Whole original31 bytes and all ordered occurrences retained via existing lossless shared representation on failure. Each control uses actual independent Data/Records; cannot reuse base live objects as mutated source identities"
+  },
+  "budget_proposal_not_new_grant": {
+    "reuse": "Same prepared author/frozen Core/PDB and small original31 union; no fullstore copy, new checkout, oracle modification or public API",
+    "maximum_new_controls": 2, "capture_success": false,
+    "worst_new_distinct_stores": 2, "planned_second_temporary_reserve_bytes": 63800000,
+    "peak_formula": "8550000 + 1000000 + 54250000; estimate, actual imported union slightly smaller",
+    "fixture_bytes": 134217728, "whole_bytes": 268435456,
+    "whole_early_guard_bytes": 201326592, "run_guard_bytes": 33554432, "seconds": 120,
+    "cancellation_and_failure_capture_exercised": false,
+    "execution": "Review then explicit separate AO1 engine scope required; no controls implemented or launched by this plan; stop on specific API/reference/capacity blocker"
+  }
+}
