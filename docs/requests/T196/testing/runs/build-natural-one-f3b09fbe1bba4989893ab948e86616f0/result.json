@@ -1,0 +1,69 @@
+{
+  "execution_head": "4d1b44a694bf42503e985525f7425853321cdcfa",
+  "producer_pin": "14f47e0039ab96afe0b958cd202274b4b645b55b",
+  "source_before": {
+    "tests/NEngine.Integration.Tests/NativeFitting/BurstJammers/BurstJammerBoundaryTests.cs": "7a78501c9297da4e1da68db82c78c7b898c8bf2d3cf714cfdaa08d4ee7d73b99",
+    "tests/NEngine.Integration.Tests/NativeFitting/BurstJammers/BurstJammerComparisons.cs": "f6c94907a2a20499802487dd8f1de1c5a4c29047009f9632a0ef100faf8b11f8",
+    "tests/NEngine.Integration.Tests/NativeFitting/BurstJammers/BurstJammerFixture.cs": "0c95d80d94fd480d5a25d12859dd2e489c61470d93c9d22c330e898427b754c4",
+    "tests/NEngine.Integration.Tests/NativeFitting/BurstJammers/BurstJammerHostTests.cs": "2050684964df565eb5a43e4936fe72e50b45a37140b29b0defd28848b6a2ded8",
+    "tests/NEngine.Integration.Tests/NativeFitting/BurstJammers/BurstJammerTests.cs": "d6f990392f7cd04e83903da203c6900b7806eabdaaf30c755e6acd297617b280",
+    "src/NEngine.Admission/NativeFitting/Effects/BurstJammers/EveOrdinaryBurstJammers.cs": "12ffb9ebabdce706f757d93399d54c7522c1fa3b826392612e38800dd7ec3b2e",
+    "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectApplication.cs": "b0edd2cc3b778391242124b7dd41fafb296b25abd9c50cafea118a68dacc18d0",
+    "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectDispatch.cs": "fb1646eb27041fe6f1a4e21aabb1d25ee826d7b2889ddd3d9770efc4d6f1caa9",
+    "docs/specs/native-ordinary-burst-jammer-sources.md": "27d9890e1567dbaa1c6cf745bb7ec93ee87392bbd9da39060ca9a9d7e98de926",
+    "docs/requests/T196/testing/run-prepare.py": "675cd7cd3eb1a5a22cb881d39d4c39a0aa2ecea2d00b21b0b22b4548a1407d23"
+  },
+  "command": [
+    "D:\\AI\\GPT6\\N号引擎-维护-0.201-r45\\.tools\\dotnet\\dotnet.exe",
+    "build",
+    "tests/NEngine.Integration.Tests/NEngine.Integration.Tests.csproj",
+    "--no-restore",
+    "-c",
+    "Release",
+    "-m:1",
+    "-p:UseSharedCompilation=false",
+    "-nodeReuse:false"
+  ],
+  "sdk_version": "10.0.401",
+  "native_execution": false,
+  "passed": true,
+  "expected_discovery": null,
+  "prior_task_bytes": 117298160,
+  "budget_bytes": 268435456,
+  "sampled_guard_bytes": 16777216,
+  "previous_build_bytes": 19303464,
+  "stop_reserve_bytes": 67108864,
+  "poll_seconds": 0.1,
+  "guard_is_mathematical_upper_bound": false,
+  "cancellation_exercised": false,
+  "launch_free_bytes": 26026864640,
+  "slot": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\d63312350f7f4434bf3f7a299d3fb6a2.json",
+  "peak_measured_bytes": 125490868,
+  "execution": {
+    "exit_code": 0,
+    "timed_out": false,
+    "seconds": 11.719,
+    "executable": "D:\\AI\\GPT6\\N号引擎-维护-0.201-r45\\.tools\\dotnet\\dotnet.exe"
+  },
+  "source_after": {
+    "tests/NEngine.Integration.Tests/NativeFitting/BurstJammers/BurstJammerBoundaryTests.cs": "7a78501c9297da4e1da68db82c78c7b898c8bf2d3cf714cfdaa08d4ee7d73b99",
+    "tests/NEngine.Integration.Tests/NativeFitting/BurstJammers/BurstJammerComparisons.cs": "f6c94907a2a20499802487dd8f1de1c5a4c29047009f9632a0ef100faf8b11f8",
+    "tests/NEngine.Integration.Tests/NativeFitting/BurstJammers/BurstJammerFixture.cs": "0c95d80d94fd480d5a25d12859dd2e489c61470d93c9d22c330e898427b754c4",
+    "tests/NEngine.Integration.Tests/NativeFitting/BurstJammers/BurstJammerHostTests.cs": "2050684964df565eb5a43e4936fe72e50b45a37140b29b0defd28848b6a2ded8",
+    "tests/NEngine.Integration.Tests/NativeFitting/BurstJammers/BurstJammerTests.cs": "d6f990392f7cd04e83903da203c6900b7806eabdaaf30c755e6acd297617b280",
+    "src/NEngine.Admission/NativeFitting/Effects/BurstJammers/EveOrdinaryBurstJammers.cs": "12ffb9ebabdce706f757d93399d54c7522c1fa3b826392612e38800dd7ec3b2e",
+    "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectApplication.cs": "b0edd2cc3b778391242124b7dd41fafb296b25abd9c50cafea118a68dacc18d0",
+    "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectDispatch.cs": "fb1646eb27041fe6f1a4e21aabb1d25ee826d7b2889ddd3d9770efc4d6f1caa9",
+    "docs/specs/native-ordinary-burst-jammer-sources.md": "27d9890e1567dbaa1c6cf745bb7ec93ee87392bbd9da39060ca9a9d7e98de926",
+    "docs/requests/T196/testing/run-prepare.py": "675cd7cd3eb1a5a22cb881d39d4c39a0aa2ecea2d00b21b0b22b4548a1407d23"
+  },
+  "warning_error_summaries": [
+    "0",
+    "0"
+  ],
+  "task_output_bytes": 97996522,
+  "changed_build_bytes": 8888082,
+  "measured_bytes_excluding_own_receipt": 126188068,
+  "partial": false,
+  "free_after_bytes": 26026340352
+}

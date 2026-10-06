@@ -1,6 +1,7 @@
 # T196 bounded natural verification
 
-Repaired test pin: `f4c27b1a5e09b2a8620db64eda036f2d3e40623b`.
+Fixture repaired test pin: `f4c27b1a5e09b2a8620db64eda036f2d3e40623b`.
+Current precise Cloaking Reason mapping repair pin: `4d1b44a694bf42503e985525f7425853321cdcfa`.
 Repaired singleton execution: `8e982e2063bd8cec94ab3c054ca871921ef1c670`; runner exact `4757197`.
 Its effective repaironce card is `dd6b70cdb824ccaa00120bc8407a3908bbea52c3`.
 Next-four execution: `65bcbbad5d8218163ce9738f82aadf30f0c1a726`; runner exact `7c089b88`.
@@ -16,7 +17,7 @@ Helper mode100644/blob131a5ac434f220d3d5426f981ae5f024f1f52d6b and spec
 mode100644/blob4bc98424f1e73b971936d93c0f7278c239c8e5e7 match producer exactly.
 Current Application/Dispatch add only later T197 Nullifier hooks relative to producer; no worker src edit.
 
-Five dedicated mode100644 test blobs:
+Five dedicated mode100644 test blobs at fixture repair f4:
 
 | File | Git blob |
 | --- | --- |
@@ -134,4 +135,15 @@ no capture-error or incomplete marker occurred. Independent full restoration of 
 verified. Partial=true records the failed/incomplete six-test batch; quota/guard/cancellation did not trigger.
 Original44 matrix PASS and both failed rounds remain separate. No automatic retry or continuation;
 the three related PASS must not repeat. The two unexecuted related tests, Boundary/Host and T197 stay held.
+The exact comparer Reason repair recognizes type11579/category16/effect848/category0/exact name/empty
+modifierInfo and AppliedStatic or ResolvedNoTargets, then returns the frozen scope text. Original fallback
+and all ordered/identity/state/bit assertions remain. Only this C# file changed; production is read-only.
+Minimum build `runs/build-natural-one-f3b09fbe1bba4989893ab948e86616f0/result.json` at4d passed
+11.719s/exit0/zero warnings/errors/sourceSame, slotd63312350f7f4434bf3f7a299d3fb6a2 finished.
+It adds8,888,082B changed-build charges and its raw log/receipt to the preserved ledger, yielding126,192,606B
+before affected-runner/plan preparation. The task-local prepare runner used a16MiB incremental sampled
+output guard and64MiB stop reserve; neither triggered. Admission and Core binaries are unchanged.
+The repaired test DLL SHA is `17b566ca0128366f34b5a70eb7a6654156c698858ca3ddfd0d5e920a92bd76ae`.
+Only an affected hull22436 singleton is conditionally authorized after incremental review and forward scope;
+no repaired native test has run yet. The failed hull's graph/rootbits comparisons had not been reached.
 T197 B4/affected1/original failure/two capacity cases are preserved; Host/Metadata/Attribute stay held.
