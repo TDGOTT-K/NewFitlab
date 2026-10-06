@@ -102,6 +102,15 @@ public sealed class ApplicationStateTests
             Assert.Equal("Local sensor activation metadata differs from admitted rules.", detail.Detail);
             Assert.Same(row.EffectSource, detail.Source); Assert.Null(row.TargetCount);
         }
+        else if (effect == 8121)
+        {
+            // This malformed group20 control reaches the supported stabilizer's exact metadata rejection.
+            Assert.Equal("EVE_STABILIZER_METADATA", result.Error!.Code);
+            Assert.Equal(EveOrdinaryEffectFailure.Declaration, result.Error.Category);
+            var detail = Assert.IsType<EveDeclarativeEffectError>(result.Error.Declaration);
+            Assert.Equal("Exact conventional self stabilizer metadata required.", detail.Detail);
+            Assert.Same(row.EffectSource, detail.Source); Assert.Null(row.TargetCount);
+        }
         else Assert.Equal("ORDINARY_SPECIAL_CAPABILITY_UNSUPPORTED", result.Error!.Code);
     }
 
