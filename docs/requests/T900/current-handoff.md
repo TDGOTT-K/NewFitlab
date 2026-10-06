@@ -11,6 +11,18 @@ actualselected Importtemporary规划+日志/receipt余量重算，新build uniqu
 这不是现live账本或峰值证明，新增compile等费用和余量不足就缩二/一，review前不launch。
 遗漏行继续hold，不自动第二命令；
 其他19/Host9/full117/fullstage hold。carry122342136B及全部新prep/build/receipts，不reset或重controls/六PASS。
+T191当前fixed233f932a/C#90da三例selection增量review PASS：只falloffAttributeID/
+resistanceAttributeID/fittingUsageChanceAttributeID；group/direct-skill遗漏继续hold。
+selection6641B/SHA7cee41cf、discover8d53 exact3/2.406s/3112B/source代码对90da无diff，
+currentDLLc48bd7a4/Admission84cbae实核；raw31/manifest/ZIP/fullkeys重新只读审同，三keys cache0。
+Importupper54219976/54220000/54220064B，fresh独立sealedKeyEqual与原Boundary全部assert保持。
+九binobj实物唯一总8241994B，较上一高水位8236290仅增5704；非总写IO。
+实际prior122342136+prep3717+Pythonshrink260+build3103+discover3999+3112+unique5704+
+selection6641=122368672B。规划prior+temporary72350000=194718672B，额外log/receipt规划1000000
+合195718672B，距192guard余5607920B；temporary非live仪表或硬界。
+launch须再计所有新增输出/free1GiB，实际CLI prior不得低于122368672；不足即不launch或先收窄。
+沿6611有效scope与AO1既授一次subset<=3可正常queueexpected3/fixture3/capture0/120s原guards，
+不重build/discovery/旧PASS，不自动第二命令或retry，失败IOlimit保原partial；尚非本三enginePASS。
 T191首6 actuala049/C#5acf/index4dbfa593/testa33da935原result/log/TRX/index/audit已独立消费：
 slot4c9e9518finished/errornull，6/6PASS14.141s/exit0/non-timeout/zeroFailSkip/PID36828/head同。
 DLLb543a2cf/Admission84cbae前后同，原六exactnames/summary/ZIP/fullkeys/SHA/byte连续全核。
