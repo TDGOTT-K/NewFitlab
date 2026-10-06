@@ -1,5 +1,6 @@
 {
-  "effective_scope_sha": "0542c8ff6a9a27a8056b3e73326d4008256bc578",
+  "preparation_scope_sha": "0542c8ff6a9a27a8056b3e73326d4008256bc578",
+  "effective_execution_scope_sha": "85de1b3b0a8e9bf7acc6c152277ee45641b7a294",
   "compiled_cs_sha": "5acf50700f7315a4fd2d676a45c1a8e8836a1d0e",
   "producer_sha": "39e421bb50c5b766e140db04808bb6a47b8ab8ef",
   "source_context": "Read-only six source-context differences retained; warp helper223f82cc exact producer match, not whole39e sourceSame.",
