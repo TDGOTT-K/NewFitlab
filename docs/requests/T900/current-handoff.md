@@ -178,8 +178,8 @@ e49新增failure writer在未收到该增量前置reviewPASS时已执行；这�
 e49 writer事后有界审通过：逐write预留64MiB减64KiB，超限marker+IOException，保capture-error且
 重抛原测试异常；成功路径不触发writer，不影响该1PASS。B/Host仍停，原A3/1FAIL不追改、不补跑。
 写前quota/cancel未实触发；failure文本及fallback64KiB只规划，轮询非任意整run数学硬界。
-runner partial目前仅stop/marker，非quota capture-error或单独execution超时须补识别；已反馈3，
-该source-only缺口未影响本次成功，后继使用前补强，不回写原receipt或重复engine。
+runner partial补项97147c7已source-only核：capture-error/timed_out/cancelled/runnererror/executionerror
+与既有stop/quota进入incomplete，后继当前B版还含TRX/missingcounts/failed；不回写b92receipt或重复engine。
 128MiB failure余量仅规划，0.1s采样192guard留64MiB/free1GiB与Job取消未实测数学上界。
 Metadata42/Attribute49/196native仍hold；197不进191–195。
 T198/T200/新fullstage仍hold；新范围只消费各自真实回执，不把窄PASS推成全面恢复。
@@ -286,6 +286,19 @@ T191当前前瞻准备仅原剩30历史FAIL无laterPASS的metadata11/stop8/order
 单独保不擦；128fixture192whole+32run/120s/free1GiB，计划超额先缩、不retry/重PASS。
 写域/owner/tree不扩，full117/Host9/fullstage仍hold；本准备范围effective
 0542c8ff6a9a27a8056b3e73326d4008256bc578，非旧执行追认。
+T196原first580 actual23c7/testa6dadf41d9944d38a6e025b61d4efe58已独立消费：1executed0PASS1FAIL，
+24.078s/exit1/non-timeout/source+binariesSame/slot e57cfinished；冻结Compile EVE_COMPILE_COVERAGE，
+SKILL_REQUIRED有序3413level4/3418level3/3402level4，因已给28164未训练递归先修；未到Burst/Actual。
+非production缺陷；application/host JSON真实null，publicSnapshot/BaseTraces null、原错误保留。
+本capture48408565B/Records6423各一次、15836links/index/table/id/pointer/standalone+archiveSHA，
+Data/InstancePlan fileSHA links已只读核同，无capture-error；仅该层完整捕获，不推Host/cancel。
+新48421399B/cumulative58195386不含receipt8233，独立加回原receipt后为58203619B，后续修复build/
+log/receipt另入账。原input seed3427/28164各5，冻结StaticBurst Fit调用DroneCarrier.Train从
+已给skills+ship638+module580递归；真实closure12项均5：3427/28164/3426/3413/3418/3402/
+3338/3327/33096/3334/33092/3330。不盲加allskills，originalproducer/valueguard只读不改。
+T196卡/tasks现前瞻仅task-local真实递归训练修复+必要minbuild/增量review后affected580 exact1
+repaironce；原FAIL保、不清累计，shared64run+64stop+planning1MiB/256total/free1GiB/120s，
+失败partial停不auto retry，其他130/Host/196+stage及197Host均hold；effective由本提交固定。
 T175原round1只读消费已闭合：C:/AO-T175-newfitlab-4/validation-round1固定combo1a538db，
 producer8c5bb316/tests165a820；80181d9在producer上投影tests逐blob相同，1a仅fixture
 missile-first请求identity窄修，实际输入保留，src/spec对producer无diff。
