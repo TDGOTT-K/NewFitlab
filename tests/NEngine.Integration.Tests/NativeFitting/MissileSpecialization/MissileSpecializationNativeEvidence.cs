@@ -13,8 +13,10 @@ internal sealed class MissileSpecializationNativeEvidence
 {
     private readonly AdmittedEveStaticData data;
     private readonly string caseId;
-    private readonly string recordsSha256;
-    private readonly string dataSha256;
+    private string recordsSha256 = "";
+    private string dataSha256 = "";
+    private readonly Action<string, byte[]> save;
+    private bool initialized;
     private readonly Dictionary<EveStaticRecord, (int Index, string Sha256)> records =
         new(ReferenceEqualityComparer.Instance);
     private readonly RecordReference recordConverter;
@@ -22,15 +24,21 @@ internal sealed class MissileSpecializationNativeEvidence
     internal MissileSpecializationNativeEvidence(AdmittedEveStaticData data, string caseId,
         Action<string, byte[]> save)
     {
-        this.data = data; this.caseId = caseId;
+        this.data = data; this.caseId = caseId; this.save = save;
+        for (var i = 0; i < data.Records.Count; i++) records.Add(data.Records[i], (i, ""));
+        Assert.Equal(data.Records.Count, records.Count);
+        recordConverter = new(this);
+    }
+
+    private void Initialize()
+    {
+        if (initialized) return;
         var completeRecords = MissileSpecializationReference.Serialize(data.Records);
         recordsSha256 = StaticDataFixture.Hash(completeRecords);
         save("native-records.json", completeRecords);
         for (var i = 0; i < data.Records.Count; i++)
-            records.Add(data.Records[i],
-                (i, StaticDataFixture.Hash(MissileSpecializationReference.Serialize(data.Records[i]))));
-        Assert.Equal(data.Records.Count, records.Count);
-        recordConverter = new(this);
+            records[data.Records[i]] =
+                (i, StaticDataFixture.Hash(MissileSpecializationReference.Serialize(data.Records[i])));
         var completeData = MissileSpecializationReference.Serialize(data, recordConverter);
         dataSha256 = StaticDataFixture.Hash(completeData);
         save("native-data.json", completeData);
@@ -43,10 +51,40 @@ internal sealed class MissileSpecializationNativeEvidence
             reconstruction = "Verify case/file hashes; expand Data link then each ordered Record link recursively.",
             doubles = "Unchanged 16-digit binary64 hex strings; nulls and source occurrences remain complete."
         }));
+        initialized = true;
     }
 
     internal byte[] Serialize(object? value)
-        => MissileSpecializationReference.Serialize(value, recordConverter, new DataReference(this));
+    {
+        Initialize();
+        return MissileSpecializationReference.Serialize(value, recordConverter, new DataReference(this));
+    }
+
+    internal void Validate(object? value)
+        => MissileSpecializationReference.Validate(value, new RecordIdentity(this), new DataIdentity(this));
+
+    private sealed class RecordIdentity(MissileSpecializationNativeEvidence owner) : JsonConverter<EveStaticRecord>
+    {
+        public override EveStaticRecord Read(ref Utf8JsonReader reader, Type type, JsonSerializerOptions options)
+            => throw new NotSupportedException();
+        public override void Write(Utf8JsonWriter writer, EveStaticRecord value, JsonSerializerOptions options)
+        {
+            Assert.True(owner.records.TryGetValue(value, out var entry));
+            Assert.Same(owner.data.Records[entry.Index], value);
+            writer.WriteNullValue();
+        }
+    }
+
+    private sealed class DataIdentity(MissileSpecializationNativeEvidence owner) : JsonConverter<AdmittedEveStaticData>
+    {
+        public override AdmittedEveStaticData Read(ref Utf8JsonReader reader, Type type, JsonSerializerOptions options)
+            => throw new NotSupportedException();
+        public override void Write(Utf8JsonWriter writer, AdmittedEveStaticData value, JsonSerializerOptions options)
+        {
+            Assert.Same(owner.data, value);
+            writer.WriteNullValue();
+        }
+    }
 
     internal static byte[] Restore(byte[] bytes, string caseId, Func<string, byte[]> load)
     {

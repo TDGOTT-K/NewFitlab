@@ -15,7 +15,7 @@ public sealed class MissileSpecializationTests
     [InlineData(1)] [InlineData(0)] [InlineData(2)]
     public void Natural_public_single_no_target_and_two_targets_compare_whole_graph_and_all_roots(int targets)
     {
-        var fixture = new MissileSpecializationFixture("natural-" + targets, new StaticDataFixture(),
+        using var fixture = new MissileSpecializationFixture("natural-" + targets, new StaticDataFixture(),
             MissileSpecializationFixture.Natural(targets));
         var expected = MissileSpecializationReference.Run(fixture);
         var plan = MissileSpecializationChecks.Complete(fixture, expected);
@@ -23,6 +23,7 @@ public sealed class MissileSpecializationTests
         Assert.Equal(targets == 0 ? "resolved_no_targets" : "applied_static",
             Assert.Single(expected.Analysis.Coverage, c => c.EffectId == 1851).Status);
         Assert.Empty(fixture.Plan.Diagnostics);
+        fixture.Complete();
     }
 
     [Theory]
@@ -31,7 +32,7 @@ public sealed class MissileSpecializationTests
     {
         var files = new StaticDataFixture();
         MissileSpecializationFixture.LaterSourceDeclaration(files);
-        var fixture = new MissileSpecializationFixture("later-" + level, files,
+        using var fixture = new MissileSpecializationFixture("later-" + level, files,
             MissileSpecializationFixture.Natural(level: level));
         var expected = MissileSpecializationReference.Run(fixture);
         var plan = MissileSpecializationChecks.Complete(fixture, expected);
@@ -45,6 +46,7 @@ public sealed class MissileSpecializationTests
         StaticDataFixture.Bits(changedSource.Value, specialization.SourceValue);
         var query = MissileSpecializationChecks.Query(plan, [new("module.launcher1", 51), new("skill.20211", 293)]);
         ReferenceProjection.Roots(expected, query); MissileSpecializationChecks.Explain(query, expected);
+        fixture.Complete();
     }
 
     [Theory]
@@ -58,7 +60,7 @@ public sealed class MissileSpecializationTests
         request["skills"]!["3325"] = 5;
         request["items"]![0]!["id"] = "z2"; request["items"]![1]!["id"] = "z10";
         request["items"]![0]!["online"] = !offline;
-        var fixture = new MissileSpecializationFixture("selector-" + offline, files, request);
+        using var fixture = new MissileSpecializationFixture("selector-" + offline, files, request);
         var expected = MissileSpecializationReference.Run(fixture);
         var plan = MissileSpecializationChecks.Complete(fixture, expected);
         MissileSpecializationChecks.Specialization(fixture, plan, expected, 20211, 2);
@@ -70,6 +72,7 @@ public sealed class MissileSpecializationTests
         Assert.All(fixture.Plan.Instances, i => Assert.Equal("pilot", i.OwnerId));
         Assert.Equal(!offline, fixture.Plan.Instances.Single(i => i.Id == "module.z2").Online);
         Assert.DoesNotContain(specialization.Edges, e => e.TargetId == "module.launcher3");
+        fixture.Complete();
     }
 
     [Fact]
@@ -78,7 +81,8 @@ public sealed class MissileSpecializationTests
         var files = new StaticDataFixture();
         MissileSpecializationFixture.Mutate(files, "dogmaEffects", 1851, row => row["modifierInfo"] =
             new System.Text.Json.Nodes.JsonArray(EffectFixture.Modifier("itemID", "ItemModifier", 2, 280, 293)));
-        var fixture = new MissileSpecializationFixture("nonempty", files, MissileSpecializationFixture.Natural());
+        using var fixture = new MissileSpecializationFixture("nonempty", files,
+            MissileSpecializationFixture.Natural());
         var expected = MissileSpecializationReference.Run(fixture);
         var plan = MissileSpecializationChecks.Complete(fixture, expected);
         var expansion = plan.Expansions.Single(e => e.SourceId == "skill.20211" && e.EffectId == 1851);
@@ -89,12 +93,13 @@ public sealed class MissileSpecializationTests
         var explicitExpansion = EveDeclarativeEffectExpansion.Compile(fixture.Plan, fixture.Data, "skill.20211", 1851);
         Assert.Equal(EveDeclarativeEffectState.ResolvedTargets, explicitExpansion.Expansion!.State);
         Assert.Equal(expansion.Edges, explicitExpansion.Expansion.Edges);
+        fixture.Complete();
     }
 
     [Fact]
     public void Same_input_new_plan_cannot_borrow_trusted_expansions_and_identity_is_root_independent()
     {
-        var fixture = new MissileSpecializationFixture("identity", new StaticDataFixture(),
+        using var fixture = new MissileSpecializationFixture("identity", new StaticDataFixture(),
             MissileSpecializationFixture.Natural());
         var expected = MissileSpecializationReference.Run(fixture);
         var plan = MissileSpecializationChecks.Complete(fixture, expected);
@@ -107,12 +112,13 @@ public sealed class MissileSpecializationTests
         var rejected = EveNativeGraphAdmission.CompileExpanded(other, fixture.Data, plan.Expansions,
             [new("module.launcher1", 51)]);
         Assert.Null(rejected.Query); Assert.Equal(EveNativeGraphFailure.DataBinding, rejected.Error!.Category);
+        fixture.Complete();
     }
 
     [Fact]
     public void Independent_comparator_rejects_wrong_edge_metadata_order_null_formula_and_one_bit_value()
     {
-        var fixture = new MissileSpecializationFixture("comparator", new StaticDataFixture(),
+        using var fixture = new MissileSpecializationFixture("comparator", new StaticDataFixture(),
             MissileSpecializationFixture.Natural(2));
         var expected = MissileSpecializationReference.Run(fixture);
         var plan = MissileSpecializationChecks.Complete(fixture, expected);
@@ -138,6 +144,7 @@ public sealed class MissileSpecializationTests
         var wrong = expected with { BaseTraces = traces };
         Assert.ThrowsAny<XunitException>(() => ReferenceProjection.Roots(wrong, query));
         ReferenceProjection.Edges(expected.Snapshot, query); ReferenceProjection.Roots(expected, query);
+        fixture.Complete();
     }
 }
 
@@ -153,11 +160,12 @@ public sealed class MissileSpecializationTestsSkills
     {
         var files = new StaticDataFixture();
         var request = MissileSpecializationFixture.ForSkill(files, skill, level);
-        var fixture = new MissileSpecializationFixture($"six-{skill}-{level}", files, request);
+        using var fixture = new MissileSpecializationFixture($"six-{skill}-{level}", files, request);
         var expected = MissileSpecializationReference.Run(fixture);
         var plan = MissileSpecializationChecks.Complete(fixture, expected);
         MissileSpecializationChecks.Specialization(fixture, plan, expected, skill, 1);
         Assert.Equal(level, fixture.Plan.Instances.Single(i => i.TypeId == skill).Attributes[280].Value);
         Assert.Contains(expected.BaseTraces!["skill." + skill + "/293"].Steps, step => step.EffectId == 163);
+        fixture.Complete();
     }
 }
