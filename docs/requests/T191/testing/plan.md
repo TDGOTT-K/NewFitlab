@@ -20,4 +20,7 @@ Prewrite reservations bound fixture writes to192MiB including conservative froze
 The runner monitors new runtime/log/TRX bytes and stops the existing Job with16MiB safety margin.
 All other native/store methods, full117 and196/199 remain held pending the representative review.
 Absent TypeDogma explicitly means no coverage; attribute absence/defaults retain exact status/source/bits.
+Each actual row checks the original nullable declared-state object: absent ship/skill declaration means null;
+present ship/skill declaration retains inactive/null-slot defaults and present module declaration retains Same.
+Public refusals retain empty warnings; state-priority refusal compares the complete ordered two error objects.
 No EffectStopper execution, receiver, warp movement, target lifecycle, API/input or Models expansion.

@@ -222,7 +222,14 @@ public sealed class WarpSourceBoundaryTests
         Assert.Equal(state.Message, expected.Analysis.Errors[0].Message);
         Assert.Equal(state.InstanceId, expected.Analysis.Errors[0].InstanceId);
         Assert.Null(expected.Analysis.Errors[0].Details);
+        Assert.Equal(2, expected.Analysis.Errors.Count);
+        var skill = Assert.Single(native.SkillDiagnostics);
         Assert.Equal("SKILL_REQUIRED", expected.Analysis.Errors[1].Code);
+        Assert.Equal(skill.Code, expected.Analysis.Errors[1].Code);
+        Assert.Equal(skill.Message, expected.Analysis.Errors[1].Message);
+        Assert.Equal(skill.InstanceId, expected.Analysis.Errors[1].InstanceId);
+        Assert.Equal(PropulsionReference.Serialize(skill.Details),
+            PropulsionReference.Serialize(expected.Analysis.Errors[1].Details));
         WarpSourceReference.Application(fixture, expected); fixture.Complete();
     }
 

@@ -126,7 +126,7 @@ internal static class WarpSourceReference
             }
             Assert.DoesNotContain(fixture.Data.TypeDogma, t => t.Record.Id == item.TypeId);
             Assert.Same(fixture.Data.Types.Single(t => t.Record.Id == item.TypeId).Record, item.TypeSource);
-            Assert.Single(fixture.Plan.DeclaredStates, state => state.InstanceId == item.Id);
+            _ = DeclaredState(fixture, item);
             foreach (var definition in fixture.Data.Attributes)
             {
                 var missing = fixture.Data.Attribute(item.TypeId, definition.Record.Id);
@@ -161,7 +161,9 @@ internal static class WarpSourceReference
             Assert.Equal(module.Online, row.Online); Assert.Equal(module.Overheated, row.Overheated);
             Assert.Equal(declared.EffectId, row.EffectId); Assert.Equal(declared.IsDefault, row.IsDefault);
             Assert.Equal(effect.CategoryId, row.EffectCategoryId);
-            Assert.Same(fixture.Plan.DeclaredStates.Single(s => s.InstanceId == module.Id), row.DeclaredState);
+            var state = DeclaredState(fixture, module);
+            if (state is null) Assert.Null(row.DeclaredState);
+            else Assert.Same(state, row.DeclaredState);
             if (row.Error?.Declaration?.Source is { } source)
                 Assert.Same(fixture.Data.Records.Single(r => r.Table == source.Table && r.Id == source.Id), source);
             if (row.EffectId is 39 or 5934 && row.Error is not null)
@@ -170,10 +172,22 @@ internal static class WarpSourceReference
         return actual;
     }
 
+    private static EveFitDeclaredState? DeclaredState(WarpSourceFixture fixture, EveFitInstance item)
+    {
+        var state = fixture.Plan.DeclaredStates.SingleOrDefault(s => s.InstanceId == item.Id);
+        if (state is null) Assert.Contains(item.CategoryId, new[] { 6, 16 });
+        else if (item.CategoryId is 6 or 16)
+        {
+            Assert.False(state.Active); Assert.Null(state.SlotIndex);
+        }
+        return state;
+    }
+
     internal static void PublicRefusal(WarpSourceObserved expected, string code)
     {
         Assert.Null(expected.AnalyzeFailure); Assert.NotNull(expected.Analysis);
         Assert.False(expected.Analysis.StaticCoverageComplete);
+        Assert.Empty(expected.Analysis.Warnings);
         Assert.Null(expected.Snapshot); Assert.Null(expected.Traces);
         var row = Assert.Single(expected.Analysis.Coverage,
             c => c.SourceId == "module.tackle" && c.EffectId is 39 or 5934);
