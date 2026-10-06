@@ -1,0 +1,99 @@
+{
+  "execution_sha": "5ef06d22b466ac6e66c19b4be4518a7d43f0dd00",
+  "test_sha": "5ef06d22b466ac6e66c19b4be4518a7d43f0dd00",
+  "tree": "c479a5994c807a05822a31ae4b655a4136d15b6d",
+  "producer_sha": "39e421bb50c5b766e140db04808bb6a47b8ab8ef",
+  "frozen_source_sha": "d45e7547f6daba2a9d94707ac30d85b2e60b59c8",
+  "frozen_core_sha256": "6ffe406ff9278a4dee36c6cc1e60bf7dfbce9bedd0a7daa2bc86f46a89cff31f",
+  "frozen_pdb_sha256": "e153023c0dc941a3c6995e159ffaaef4775c63761b07b761ef3eaa6a05a88852",
+  "manifest_sha256": "7dadca45d331a82fec6390dd93c9bdaed9fe55c72892129bf988de8a35ec9646",
+  "derived_request_sha256": "35f1fc9f57fb0e153445b419d57bffe810dc54d9e4528580b5563c7a76b681b3",
+  "production_helper_blob": "223f82cc2801213f7772ad43bde7b3115a1e9fb3",
+  "production_scope": "Fixed helper equals producer; prepared combination is the execution SHA",
+  "sample": { "type": 447, "active": true, "overheated": true, "skill3435": 2 },
+  "filter": "FullyQualifiedName=NEngine.Integration.Tests.NativeFitting.WarpSources.WarpSourceRecordingTests.Natural447_active_overheated_level2_keeps_all_original_assertions",
+  "runner_argv": [
+    "python", "docs/requests/T191/testing/run-validation.py", "test",
+    "--head", "5ef06d22b466ac6e66c19b4be4518a7d43f0dd00",
+    "--filter", "FullyQualifiedName=NEngine.Integration.Tests.NativeFitting.WarpSources.WarpSourceRecordingTests.Natural447_active_overheated_level2_keeps_all_original_assertions",
+    "--expected-count", "1", "--fixture-cases", "1", "--capture-success"
+  ],
+  "actual": {
+    "total": 1, "executed": 1, "passed": 1, "failed": 0, "skipped": 0,
+    "exit_code": 0, "timed_out": false, "cancel_reason": null, "seconds": 7.078,
+    "head_before_and_after": "5ef06d22b466ac6e66c19b4be4518a7d43f0dd00",
+    "tracked_source_and_tests_clean": true
+  },
+  "run": "artifacts/T191/test-c721ef6a0e09415a9869530013bace9e",
+  "slot": "e2f0fa0c0ddc4a3dadcb15c60ab82ab3",
+  "slot_state": "finished/error=null; no active worker4 native command",
+  "log_sha256": "8e66ae6a7f78f7b3103e81090954613971861ac21c4b2ed1c61ad7dc3c481d35",
+  "trx": "trx/23779_TDGOTT_2026-10-07_02_39_58_net10.0.trx",
+  "trx_sha256": "4d1ef220991acbe78fe88a1abeec772cc611d5d67292c0072a158aa8769b9a04",
+  "result_sha256": "7755442a95fd5055d883236059134f10dcda7d3fcd832b1ba38b72c05f93b591",
+  "compiled": {
+    "test_dll_sha256": "1c62a45a54fe48378ab449593958b6335df8f5d992828e4e676d757d3c3bca5a",
+    "admission_dll_sha256": "84cbae3bcff1a7829e5ad290a24995a4d17eb9c832fa96ced1a07db7af293a70",
+    "build_run": "artifacts/T191/build-293e00c5a3234f979f06f5343a69b0e1",
+    "build_slot": "f9166992e78649c38c710a9dd5f8898d",
+    "build_seconds": 6.797, "build_exit": 0, "warnings": 0, "errors": 0,
+    "reused_without_rebuild": true
+  },
+  "storage": {
+    "case": "natural-447-True-2-c2e8f3cdce314d0ba22e92d799f83548",
+    "runtime_new_bytes": 68265538,
+    "run_log_trx_receipt_bytes": 6094,
+    "total_new_runtime_and_run_bytes": 68271632,
+    "case_file_count": 20, "case_bytes": 16286520,
+    "new_shared_blob_count": 2, "new_shared_blob_bytes": 43631465,
+    "records_file_count": 1, "records_count": 4656, "records_bytes": 35347631,
+    "records_sha256": "abfc62514aa2e7b45eed1d0df618d288c9959ee4bb1290d4404a69e04a61ed9a",
+    "data_file_count": 1, "data_with_record_links_bytes": 8283834,
+    "data_sha256": "440a4f7a5dc0c4a035daa438973934754dab58317efb3e5918b26889446e6b48",
+    "new_shared_store_bytes": 8347553, "imported_store_bytes": 7364362,
+    "archive_bytes": 982697,
+    "store_content_key": "e6b69463849e106cd3f41d977f8425a551af8f9141dc23577d67eb3f032d7b1f",
+    "store_archive_sha256": "e8928566636419b037882a352df68e15f12fe95ada83ea4b7ad11287470d98ab",
+    "source_files": 31, "new_source_blob_bytes": 0,
+    "free_before": 26949664768, "free_after": 26881327104,
+    "free_decrease_bytes": 68337664,
+    "source_and_store_reuse_limit": "Source blobs reused; this natural Data differs from old mutated Prestate",
+    "cross_case_same_data_reuse_proven": false
+  },
+  "runtime_assertions": [
+    "Original natural method executed in full through selector; both fresh public results agree",
+    "All 247 roots in original ordered batches, graph/AST identities, 64bit values and explanation agree",
+    "OutsideStaticProjection/no warp edges; all actual native rows retain source and declaration Same",
+    "No-TypeDogma has no row; absence/default status/unit/source/bits remain asserted",
+    "Every captured native Data/Record reference validated against this case's original objects"
+  ],
+  "read_only_reconstruction": {
+    "tool": "docs/requests/T191/testing/audit-capture.py",
+    "complete_records": 4656, "record_links": 27069, "data_links": 5,
+    "records_and_data_file_sha_and_lengths_equal": true,
+    "all_record_standalone_hashes_equal": true,
+    "all_relative_case_hash_index_pointer_table_id_links_equal": true,
+    "archived_data_all_fields_order_null_bitstrings_equal": true,
+    "archived_case": "C:/Users/23779/AppData/Local/Temp/NewFitlab-storage-recovery-20261007-0122/T191-testing-runtime/natural-447-True-2-70cd4b3b6cc54e9d9b58d9738fdaba96",
+    "archived_case_direct_file_bytes": 442402074,
+    "expanded_files_written": 0,
+    "scope": "Read-only in-memory restoration; separate from actual native TRX PASS"
+  },
+  "budget": {
+    "authorized_total_bytes": 268435456, "command_timeout_seconds": 120,
+    "fixture_prewrite_reservation_bytes": 134217728,
+    "monitor_interval_seconds": 0.2,
+    "monitor_total_stop_bytes": 201326592, "monitor_run_stop_bytes": 33554432,
+    "actual_budget_stop_triggered": false, "actual_cancel_path_tested": false,
+    "limitation": "Polling with safety margin does not prove arbitrary-output strict write-time cap"
+  },
+  "historical_results_unchanged": {
+    "7cbc_natural": "34/34 PASS at original pin",
+    "7cbc_boundary_6b22": "22/74 PASS, 52 public-expectation assertion FAIL; not native PASS",
+    "9c03_78ae": "Separate disk-full IO failure; no counts synthesized",
+    "7dea_prestate": "Separate 1/1 PASS, 6.875s, 63436095 bytes at original pin",
+    "0bf_storage_measure": "Separate NONNATIVE archived measurement, not current C# PASS",
+    "original_raw": "C recovery full 9523 files/26948118183 bytes remains read-only"
+  },
+  "remaining": "Single complete; AO1 next natural hot true/false pair requires 2 link and selector review first"
+}
