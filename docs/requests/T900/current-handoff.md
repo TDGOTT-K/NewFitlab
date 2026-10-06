@@ -320,7 +320,8 @@ T196 task-local run-repair4b35856增量review PASS：253lines/max117cols，精�
 fixedf4/b303源码+当前全部五DLL/PDB SHA逐项吻合；partial覆盖captureerror/quota/TRX/timeout/取消。
 当前实测ledger67881718+64run67108864+64stop67108864+planning1048576=203148022B，launch重测/free1GiB。
 runner native_scope要求明确f4pin，卡/tasks仅附此固定编译身份以消费既有dd6 repaironce，无新次数/
-写域/owner改变，无重复build/discovery；新binding effective由本提交固定，3可正常queueexact1一次。
+写域/owner改变，无重复build/discovery；新binding effective
+cc4aecc46f4b7c272da6be0e48d6147f37a42ca8，actual scope-only函数独立核PASS，3可正常queueexact1一次。
 T191首6 fixeda049/compiled5acf最终增量review PASS已直送4：六unique original keys/no-laterPASS，
 freshraw5934bool+1350zero/Seal/fullkeyEqual前置、调用原Boundary完整断言，src/Reference/runner未改。
 build2f230 actual5acf11.203s零warnerr/slotf4dbfinished，discover9a9fb exact6/3s/无assert；
