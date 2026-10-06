@@ -24,6 +24,7 @@ parser.add_argument("--filter")
 parser.add_argument("--expected-count", type=int)
 parser.add_argument("--capture-success", action="store_true")
 parser.add_argument("--fixture-cases", type=int)
+parser.add_argument("--prior-output-bytes", type=int, default=0)
 args = parser.parse_args()
 LIMIT = 256 * 1024 * 1024
 RUNTIME = ROOT / "docs/requests/T191/testing/runtime"
@@ -47,7 +48,7 @@ def bounded(command, run, environment, slot, baseline):
                     code = tree.wait(0.2)
                     break
                 except subprocess.TimeoutExpired:
-                    written = size(RUNTIME) - baseline + size(run)
+                    written = args.prior_output_bytes + size(RUNTIME) - baseline + size(run)
                     if (run / "budget-exceeded.txt").exists():
                         reason = "fixture_prewrite_budget"
                     elif written >= LIMIT - 64 * 1024 * 1024 or size(run) >= 32 * 1024 * 1024:
@@ -90,6 +91,7 @@ def counters_pass(counts, expected):
         return False
 
 assert head() == args.head
+assert 0 <= args.prior_output_bytes < LIMIT - 64 * 1024 * 1024
 if args.action == "test":
     assert args.filter and args.filter.strip()
     assert args.expected_count and 1 <= args.expected_count <= 12
@@ -123,6 +125,7 @@ result.update(actual_head=args.head, head_after=head(), command=command, root=st
               slot=str(slot.path), expected_count=args.expected_count, counts=counts,
               fixture_cases=args.fixture_cases, fixture_limit_bytes=128 * 1024 * 1024,
               capture_success=args.capture_success, output_limit_bytes=LIMIT,
+              prior_output_bytes=args.prior_output_bytes,
               runtime_new_bytes=size(RUNTIME) - baseline, run_bytes_before_receipt=size(run))
 (run / "result.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
 trx_errors = []
@@ -142,4 +145,5 @@ print(json.dumps({"run": str(run), "result": result}, indent=2), flush=True)
 print((run / "command.log").read_text(encoding="utf-8", errors="replace")[-10000:])
 sys.exit(0 if result["exit_code"] == 0 and not result["timed_out"] and count_ok
          and not result.get("cancel_reason") and not trx_errors
-         and head() == args.head and result["runtime_new_bytes"] + size(run) <= LIMIT else 1)
+         and head() == args.head
+         and args.prior_output_bytes + result["runtime_new_bytes"] + size(run) <= LIMIT else 1)

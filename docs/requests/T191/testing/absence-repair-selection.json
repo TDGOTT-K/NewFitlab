@@ -1,0 +1,30 @@
+{
+  "original_failure_execution_sha": "3b68897747d77382e8cda0f7c75d7a3993e5dd2d",
+  "original_run": "artifacts/T191/test-3db3ebfa330549069600bd9cafa49b9a",
+  "original_output_bytes_including_receipt": 54782104,
+  "filter": "FullyQualifiedName=NEngine.Integration.Tests.NativeFitting.WarpSources.WarpSourceAbsenceTests.Absent_skill_with_defaults_keeps_frozen_and_native_contracts",
+  "expected_count": 1,
+  "fixture_cases": 1,
+  "capture_success": false,
+  "case": "Original removeDefault=false only; calls the complete original method. True does not run.",
+  "identity_repair": "Official SourceManifest remains equal to pinned a02b4eca; binding manifest/subset/sealed content and exact per-file raw hash verify real mutation. Independent original/derived admitted Data and Records are NotSame. Crosscontrol comparison retains NotSame object/source assertions and distinct subset/binding/key/definition SHA.",
+  "mutation": "Same sole3435 TypeDogma removal/rawSHA, all other raw lines/bytes unchanged;1126 original defaults preserved. No production or oracle change.",
+  "budget": {
+    "whole_limit_bytes": 268435456,
+    "whole_guard_bytes": 201326592,
+    "run_guard_bytes": 33554432,
+    "fixture_limit_bytes": 134217728,
+    "seconds": 120,
+    "prior_bytes_for_build": 54782104,
+    "prior_bytes_for_test": "54782104 plus actual new build runtime+run including receipt; fixed before launch, never reset",
+    "remaining_total_before_build_bytes": 213653352,
+    "remaining_early_guard_before_build_bytes": 146544488,
+    "worst_new_store_keys": 1,
+    "estimated_import_upper_bytes": 54250000,
+    "estimated_success_output_bytes": 8600000,
+    "estimate_not_hard_upper_bound": true,
+    "existing_failed_case_raw_records_data_blobs": "Already persisted fullSHA files reused by exact bytes; actual writes charged, no double tree copy.",
+    "stop": "Cumulative prior+runtime increment+run polled every0.2s against192MiB guard; run32MiB guard and fixture128MiB prewrite unchanged. Quota/IO/failure stop without auto retry; any partial capture disclosed."
+  },
+  "authorization": "AO1 conditional affected False-only repair scope; requires forward card repair wording and worker2 new diff/build reviewPASS before engine. Third invocation over two unique controls, not original117 or retroactive twoPASS."
+}

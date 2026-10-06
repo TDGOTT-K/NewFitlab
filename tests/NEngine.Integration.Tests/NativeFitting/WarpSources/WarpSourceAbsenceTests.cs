@@ -12,7 +12,13 @@ namespace NEngine.Integration.Tests.NativeFitting.WarpSources;
 
 public sealed class WarpSourceAbsenceTests(ITestOutputHelper output)
 {
-    private static readonly ConcurrentDictionary<bool, EveFitInstancePlan> Observed = new();
+    private sealed record ObservedCase(EveFitInstancePlan Plan, string SealedKey,
+        string TypeDogmaSha256, string DefinitionsSha256);
+    private static readonly ConcurrentDictionary<bool, ObservedCase> Observed = new();
+
+    [Fact]
+    public void Absent_skill_with_defaults_keeps_frozen_and_native_contracts()
+        => Two_new_absent_skill_controls_keep_frozen_and_native_contracts(false);
 
     [Theory]
     [InlineData(false)] [InlineData(true)]
@@ -28,10 +34,25 @@ public sealed class WarpSourceAbsenceTests(ITestOutputHelper output)
             PropulsionFixture.Mutate(files, "dogmaAttributes", 317, row => Assert.True(row.Remove("defaultValue")));
         Assert.Equal(31, files.Content.Count);
         foreach (var (path, bytes) in original.Content)
-            if (Path.GetFileName(path) is not ("typeDogma.jsonl" or "dogmaAttributes.jsonl"))
+            if (path != StaticDataFixture.MainPath("typeDogma")
+                && (!removeDefault || path != StaticDataFixture.MainPath("dogmaAttributes")))
                 Assert.Equal(bytes, files.Content[path]);
+        var rawMutation = MutationIdentity(original, files, removeDefault);
         using var fixture = new WarpSourceFixture("new-absent-skill-" + removeDefault, files, request);
         Assert.Null(fixture.Admission.Error); Assert.Null(fixture.Instances!.Error);
+        var sealedKey = WarpSourceStorage.SealedContentKey(files);
+        Assert.Equal(StaticDataFixture.SourceHash, fixture.Plan.SourceManifestSha256);
+        Assert.Equal(StaticDataFixture.Hash(files.ManifestBytes), fixture.Plan.Binding.ManifestSha256);
+        Assert.Equal(files.Manifest["subsetSha256"]!.GetValue<string>(), fixture.Plan.SubsetSha256);
+        Assert.NotEqual(original.Binding.ManifestSha256, fixture.Plan.Binding.ManifestSha256);
+        var originalData = original.Admit();
+        Assert.NotSame(originalData, fixture.Data); Assert.NotSame(originalData.Records, fixture.Data.Records);
+        Assert.Equal(originalData.SourceManifestSha256, fixture.Data.SourceManifestSha256);
+        Assert.NotEqual(originalData.SubsetSha256, fixture.Data.SubsetSha256);
+        Assert.NotEqual(originalData.Binding.ManifestSha256, fixture.Data.Binding.ManifestSha256);
+        var observed = new ObservedCase(fixture.Plan, sealedKey,
+            StaticDataFixture.Hash(files.Content[StaticDataFixture.MainPath("typeDogma")]),
+            StaticDataFixture.Hash(files.Content[StaticDataFixture.MainPath("dogmaAttributes")]));
         var item = Assert.Single(fixture.Plan.Instances, i => i.Id == "skill.3435");
         Assert.Equal(3435, item.TypeId); Assert.Equal(272, item.GroupId); Assert.Equal(16, item.CategoryId);
         Assert.Equal("pilot", item.OwnerId); Assert.Equal("ship", item.ShipId); Assert.Equal("pilot", item.LocationId);
@@ -52,13 +73,18 @@ public sealed class WarpSourceAbsenceTests(ITestOutputHelper output)
             if (instance.CategoryId is 6 or 16)
             { Assert.False(actualState.Active); Assert.Null(actualState.SlotIndex); }
         }
-        Assert.True(Observed.TryAdd(removeDefault, fixture.Plan));
+        Assert.True(Observed.TryAdd(removeDefault, observed));
         if (Observed.TryGetValue(!removeDefault, out var other))
         {
-            Assert.NotSame(other, fixture.Plan); Assert.NotSame(other.Data, fixture.Data);
-            Assert.NotSame(other.Data.Records, fixture.Data.Records);
-            Assert.NotEqual(other.SourceManifestSha256, fixture.Plan.SourceManifestSha256);
-            Assert.NotSame(other.Instances.Single(i => i.Id == item.Id).TypeSource, item.TypeSource);
+            Assert.NotSame(other.Plan, fixture.Plan); Assert.NotSame(other.Plan.Data, fixture.Data);
+            Assert.NotSame(other.Plan.Data.Records, fixture.Data.Records);
+            Assert.Equal(other.Plan.SourceManifestSha256, fixture.Plan.SourceManifestSha256);
+            Assert.NotEqual(other.Plan.SubsetSha256, fixture.Plan.SubsetSha256);
+            Assert.NotEqual(other.Plan.Binding.ManifestSha256, fixture.Plan.Binding.ManifestSha256);
+            Assert.NotEqual(other.SealedKey, sealedKey);
+            Assert.Equal(other.TypeDogmaSha256, observed.TypeDogmaSha256);
+            Assert.NotEqual(other.DefinitionsSha256, observed.DefinitionsSha256);
+            Assert.NotSame(other.Plan.Instances.Single(i => i.Id == item.Id).TypeSource, item.TypeSource);
         }
         var expected = WarpSourceReference.Run(fixture);
         Assert.True(expected.Store.Contains("types", 3435)); Assert.False(expected.Store.Contains("typeDogma", 3435));
@@ -68,7 +94,9 @@ public sealed class WarpSourceAbsenceTests(ITestOutputHelper output)
         Assert.Same(state, fixture.Plan.DeclaredStates.Single(s => s.InstanceId == item.Id));
         fixture.Save("absence-contract.json", new
         {
-            removeDefault, definitions, item.Id, item.TypeId, item.GroupId, item.CategoryId,
+            removeDefault, definitions, rawMutation, sealedKey, fixture.Plan.SourceManifestSha256,
+            fixture.Plan.SubsetSha256, fixture.Plan.Binding.ManifestSha256,
+            item.Id, item.TypeId, item.GroupId, item.CategoryId,
             item.TypeSource, declaredState = state, instanceOrdinal = fixture.Plan.Instances.ToList().IndexOf(item),
             typeDogmaPresent = false, sourceCoverageRows = 0,
             AnalyzeFailure = PropulsionReference.Failure(expected.AnalyzeFailure),
@@ -103,6 +131,34 @@ public sealed class WarpSourceAbsenceTests(ITestOutputHelper output)
             + $"runtime_before={before}; native_rows={native.Coverage.Count}; "
             + $"public_rows={expected.Analysis.Coverage.Count}; definitions={fixture.Data.Attributes.Count}; "
             + $"roots={expected.Snapshot?.EvaluationKeys.Count}; has_plan={native.Plan is not null}");
+    }
+
+    private static object MutationIdentity(StaticDataFixture original, StaticDataFixture files, bool removed)
+    {
+        var dogma = StaticDataFixture.MainPath("typeDogma");
+        Assert.Equal("333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8",
+            StaticDataFixture.Hash(original.Content[dogma]));
+        Assert.Equal("ef0ce5faee685755172bc0ebce9dd08f85e22ace2820701b47e03dad1844052f",
+            StaticDataFixture.Hash(files.Content[dogma]));
+        var definitions = StaticDataFixture.MainPath("dogmaAttributes");
+        var before = StaticDataFixture.Lines(original.Content[definitions]);
+        var after = StaticDataFixture.Lines(files.Content[definitions]);
+        Assert.Equal(before.Count, after.Count);
+        var changes = 0;
+        for (var i = 0; i < before.Count; i++)
+        {
+            var row = JsonNode.Parse(before[i])!.AsObject();
+            if (removed && row["_key"]!.GetValue<int>() == 317)
+            {
+                Assert.True(row.Remove("defaultValue")); changes++;
+                Assert.True(JsonNode.DeepEquals(row, JsonNode.Parse(after[i])));
+            }
+            else Assert.Equal(before[i], after[i]);
+        }
+        Assert.Equal(removed ? 1 : 0, changes);
+        return new { typeDogma = StaticDataFixture.Hash(files.Content[dogma]),
+            definitions = StaticDataFixture.Hash(files.Content[definitions]), removedDefaultOccurrences = changes,
+            preservedAllOtherRawLines = true };
     }
 
     private static object Definitions(WarpSourceFixture fixture, WarpSourceObserved expected, bool removed)
