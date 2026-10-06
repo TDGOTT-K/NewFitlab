@@ -82,6 +82,19 @@ public sealed class EveDeclarativeEffectPlan
             : EveDeclarativeEffectState.ResolvedTargets;
     }
 
+    // Only ordinary dispatch's specialization decision selects this fixed internal edge producer.
+    internal static EveDeclarativeEffectPlan ImperativeMissileSpecialization(EveFitInstancePlan instances,
+        AdmittedEveStaticData data, EveFitInstance source, EveEffectMetadata effect)
+        => new(instances, data, source, effect, EveImperativeMissileSpecializations.Edges(instances, source, effect));
+
+    private EveDeclarativeEffectPlan(EveFitInstancePlan instances, AdmittedEveStaticData data,
+        EveFitInstance source, EveEffectMetadata effect, List<EveDeclarativeEdge> edges)
+        : this(instances, data, source, effect, edges, [])
+    {
+        State = edges.Count == 0 ? EveDeclarativeEffectState.ResolvedNoTargets
+            : EveDeclarativeEffectState.ResolvedTargets;
+    }
+
     internal static EveDeclarativeEffectPlan PilotMissileDamage(EveFitInstancePlan instances,
         AdmittedEveStaticData data, EveFitInstance module, EveEffectMetadata effect)
         => new(instances, data, module, effect,

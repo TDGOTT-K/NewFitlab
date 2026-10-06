@@ -65,6 +65,9 @@ public static class EveOrdinaryEffectApplication
                     var result = classification.MissileDamageAttribute is { } attribute
                         ? new EveDeclarativeEffectResult(EveDeclarativeEffectPlan.ImperativeMissileSkill(
                             instances, data, item, effect, attribute), null, [])
+                        : classification.MissileSpecialization
+                        ? new EveDeclarativeEffectResult(EveDeclarativeEffectPlan.ImperativeMissileSpecialization(
+                            instances, data, item, effect), null, [])
                         : EveDeclarativeEffectExpansion.Compile(instances, data, item.Id, reference.EffectId);
                     bindings.AddRange(result.SemanticBindings);
                     if (result.Expansion is { } expansion)
