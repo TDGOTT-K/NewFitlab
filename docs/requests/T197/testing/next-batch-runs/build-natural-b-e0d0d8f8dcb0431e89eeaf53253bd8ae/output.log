@@ -1,0 +1,16 @@
+  NEngine.Testing -> D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\validation\T181-newfitlab-3\author\tests\NEngine.Testing\bin\Release\net10.0\NEngine.Testing.dll
+  NEngine.Analyzers -> D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\validation\T181-newfitlab-3\author\src\NEngine.Analyzers\bin\Release\netstandard2.0\NEngine.Analyzers.dll
+  NEngine.Kernel -> D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\validation\T181-newfitlab-3\author\src\NEngine.Kernel\bin\Release\net10.0\NEngine.Kernel.dll
+  NEngine.Dogma -> D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\validation\T181-newfitlab-3\author\src\NEngine.Dogma\bin\Release\net10.0\NEngine.Dogma.dll
+  NEngine.Rules.Eve -> D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\validation\T181-newfitlab-3\author\src\NEngine.Rules.Eve\bin\Release\net10.0\NEngine.Rules.Eve.dll
+  NEngine.Admission -> D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\validation\T181-newfitlab-3\author\src\NEngine.Admission\bin\Release\net10.0\NEngine.Admission.dll
+  NEngine.Rules.Sample -> D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\validation\T181-newfitlab-3\author\src\NEngine.Rules.Sample\bin\Release\net10.0\NEngine.Rules.Sample.dll
+  NEngine.Scripting -> D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\validation\T181-newfitlab-3\author\src\NEngine.Scripting\bin\Release\net10.0\NEngine.Scripting.dll
+  NEngine.Host -> D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\validation\T181-newfitlab-3\author\src\NEngine.Host\bin\Release\net10.0\NEngine.Host.dll
+  NEngine.Integration.Tests -> D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\validation\T181-newfitlab-3\author\tests\NEngine.Integration.Tests\bin\Release\net10.0\NEngine.Integration.Tests.dll
+
+已成功生成。
+    0 个警告
+    0 个错误
+
+已用时间 00:00:07.10
