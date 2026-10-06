@@ -16,7 +16,7 @@ namespace NEngine.Integration.Tests.NativeFitting.WarpSources;
 
 internal sealed class WarpSourceFixture : IDisposable
 {
-    private sealed record Import(string Directory, string Archive, string Sha256);
+    private sealed record Import(string Directory, string Archive, string Sha256, bool Readonly = false);
     private static readonly ConcurrentDictionary<string, Lazy<Import>> Imports = new();
     private readonly List<Action> observations = [];
     private WarpSourceEvidence? evidence;
@@ -25,6 +25,7 @@ internal sealed class WarpSourceFixture : IDisposable
     private object? compileDiagnostics;
     private object? nativeDiagnostics;
     private object? absenceDiagnostics;
+    private object? storeDiagnostics;
     internal string DirectoryPath { get; }
     internal StaticDataFixture Files { get; }
     internal byte[] Input { get; }
@@ -86,7 +87,8 @@ internal sealed class WarpSourceFixture : IDisposable
         var contentKey = WarpSourceStorage.SealedContentKey(Files);
         var imported = Imports.GetOrAdd(contentKey, _ => new Lazy<Import>(() => ImportStore(contentKey))).Value;
         Assert.Equal(imported.Sha256, SdeCompiler.FileHash(imported.Archive));
-        Save("store-identity.json", new { contentKey, imported.Directory, imported.Archive, imported.Sha256 });
+        Save("store-identity.json", new { contentKey, imported.Directory, imported.Archive, imported.Sha256,
+            readonlyReuse = imported.Readonly, newStoreWriteBytes = imported.Readonly ? 0L : (long?)null });
         return new(imported.Directory);
     }
 
@@ -175,12 +177,13 @@ internal sealed class WarpSourceFixture : IDisposable
         Assert.Equal(source.Sha256, SdeCompiler.FileHash(archive));
         // Store() always constructs a fresh SdeStore, retaining every original table/index/coverage hash check.
         // Each fixture retains its own freshly admitted Data, Records, instances and live Same assertions.
-        return new(directory, archive, source.Sha256);
+        return new(directory, archive, source.Sha256, Readonly: true);
     }
 
     internal void Save(string name, object? value)
     {
         if (name == "absence-contract.json") absenceDiagnostics = value;
+        if (name == "store-identity.json") storeDiagnostics = value;
         if (name == "public-analysis.json" && value is EveFitAnalysis analysis)
             publicDiagnostics = new
                 { analysis.StaticCoverageComplete, analysis.Coverage, analysis.Errors, analysis.Warnings };
@@ -216,7 +219,7 @@ internal sealed class WarpSourceFixture : IDisposable
             {
                 caseId = Path.GetFileName(DirectoryPath), content = evidence?.ContentIdentity,
                 sealedContentKey = WarpSourceStorage.SealedContentKey(Files),
-                publicDiagnostics, compileDiagnostics, nativeDiagnostics, absenceDiagnostics
+                publicDiagnostics, compileDiagnostics, nativeDiagnostics, absenceDiagnostics, storeDiagnostics
             };
             Persist("recording-summary.json", evidence?.SerializeSummary(summary)
                 ?? PropulsionReference.Serialize(summary));
