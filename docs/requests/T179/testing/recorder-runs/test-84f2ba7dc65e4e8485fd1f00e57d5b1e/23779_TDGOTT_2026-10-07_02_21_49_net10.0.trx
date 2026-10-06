@@ -1,0 +1,52 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="6fab52b6-07bc-4ed2-b66a-ec31aee3e11a" name="23779@TDGOTT 2026-10-07 02:21:49" runUser="TDGOTT\23779" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-10-07T02:21:49.2121459+08:00" queuing="2026-10-07T02:21:49.2121464+08:00" start="2026-10-07T02:21:45.3449385+08:00" finish="2026-10-07T02:21:57.3069654+08:00" />
+  <TestSettings name="default" id="b331fc50-2dd8-4bb3-814d-4eb9857eb344">
+    <Deployment runDeploymentRoot="23779_TDGOTT_2026-10-07_02_21_49" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="b6dce9c1-1f15-422e-9782-04cf24fa18a4" testId="d3011457-d7e8-540e-4d7a-25f1cb381151" testName="NEngine.Integration.Tests.NativeFitting.CloakingSkill.CloakingSkillRecorderTests.Minimal_admitted_control_checks_same_objects_and_lossless_failure_retention_without_large_IO" computerName="TDGOTT" duration="00:00:00.2640970" startTime="2026-10-07T02:21:47.6984230+08:00" endTime="2026-10-07T02:21:47.9715782+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b6dce9c1-1f15-422e-9782-04cf24fa18a4" />
+    <UnitTestResult executionId="fde06957-ac25-4c6d-8f57-d9011006d3b0" testId="4475bb48-03eb-035e-8d15-fce1534224f1" testName="NEngine.Integration.Tests.NativeFitting.CloakingSkill.CloakingSkillTests.Natural_public_full_fitting_matches_all_roots_edges_sources_and_explanation(name: &quot;natural-two-targets&quot;, targets: 2, roots: 211)" computerName="TDGOTT" duration="00:00:02.5024690" startTime="2026-10-07T02:21:52.4576256+08:00" endTime="2026-10-07T02:21:54.9602277+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fde06957-ac25-4c6d-8f57-d9011006d3b0" />
+    <UnitTestResult executionId="69f59993-6ef6-4762-afb8-e865b466da35" testId="0b3412dd-32c6-a598-776b-775696715aa4" testName="NEngine.Integration.Tests.NativeFitting.CloakingSkill.CloakingSkillTests.Natural_public_full_fitting_matches_all_roots_edges_sources_and_explanation(name: &quot;natural-no-target&quot;, targets: 0, roots: 183)" computerName="TDGOTT" duration="00:00:02.2549423" startTime="2026-10-07T02:21:54.9619267+08:00" endTime="2026-10-07T02:21:57.2169823+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="69f59993-6ef6-4762-afb8-e865b466da35" />
+    <UnitTestResult executionId="d92bdb44-cbb7-489f-bf7d-28566d96e105" testId="ce936a4b-ebd9-60d9-b8e2-7046d8f8c9d2" testName="NEngine.Integration.Tests.NativeFitting.CloakingSkill.CloakingSkillTests.Natural_public_full_fitting_matches_all_roots_edges_sources_and_explanation(name: &quot;natural-single&quot;, targets: 1, roots: 197)" computerName="TDGOTT" duration="00:00:04.7511381" startTime="2026-10-07T02:21:47.6984229+08:00" endTime="2026-10-07T02:21:52.4563877+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d92bdb44-cbb7-489f-bf7d-28566d96e105" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="NEngine.Integration.Tests.NativeFitting.CloakingSkill.CloakingSkillTests.Natural_public_full_fitting_matches_all_roots_edges_sources_and_explanation(name: &quot;natural-no-target&quot;, targets: 0, roots: 183)" storage="d:\ai\workspaces\orchestratorpilot\newfitlab\state\validation\t181-newfitlab-3\author\tests\nengine.integration.tests\bin\release\net10.0\nengine.integration.tests.dll" id="0b3412dd-32c6-a598-776b-775696715aa4">
+      <Execution id="69f59993-6ef6-4762-afb8-e865b466da35" />
+      <TestMethod codeBase="D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\validation\T181-newfitlab-3\author\tests\NEngine.Integration.Tests\bin\Release\net10.0\NEngine.Integration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="NEngine.Integration.Tests.NativeFitting.CloakingSkill.CloakingSkillTests" name="Natural_public_full_fitting_matches_all_roots_edges_sources_and_explanation" />
+    </UnitTest>
+    <UnitTest name="NEngine.Integration.Tests.NativeFitting.CloakingSkill.CloakingSkillTests.Natural_public_full_fitting_matches_all_roots_edges_sources_and_explanation(name: &quot;natural-two-targets&quot;, targets: 2, roots: 211)" storage="d:\ai\workspaces\orchestratorpilot\newfitlab\state\validation\t181-newfitlab-3\author\tests\nengine.integration.tests\bin\release\net10.0\nengine.integration.tests.dll" id="4475bb48-03eb-035e-8d15-fce1534224f1">
+      <Execution id="fde06957-ac25-4c6d-8f57-d9011006d3b0" />
+      <TestMethod codeBase="D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\validation\T181-newfitlab-3\author\tests\NEngine.Integration.Tests\bin\Release\net10.0\NEngine.Integration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="NEngine.Integration.Tests.NativeFitting.CloakingSkill.CloakingSkillTests" name="Natural_public_full_fitting_matches_all_roots_edges_sources_and_explanation" />
+    </UnitTest>
+    <UnitTest name="NEngine.Integration.Tests.NativeFitting.CloakingSkill.CloakingSkillTests.Natural_public_full_fitting_matches_all_roots_edges_sources_and_explanation(name: &quot;natural-single&quot;, targets: 1, roots: 197)" storage="d:\ai\workspaces\orchestratorpilot\newfitlab\state\validation\t181-newfitlab-3\author\tests\nengine.integration.tests\bin\release\net10.0\nengine.integration.tests.dll" id="ce936a4b-ebd9-60d9-b8e2-7046d8f8c9d2">
+      <Execution id="d92bdb44-cbb7-489f-bf7d-28566d96e105" />
+      <TestMethod codeBase="D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\validation\T181-newfitlab-3\author\tests\NEngine.Integration.Tests\bin\Release\net10.0\NEngine.Integration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="NEngine.Integration.Tests.NativeFitting.CloakingSkill.CloakingSkillTests" name="Natural_public_full_fitting_matches_all_roots_edges_sources_and_explanation" />
+    </UnitTest>
+    <UnitTest name="NEngine.Integration.Tests.NativeFitting.CloakingSkill.CloakingSkillRecorderTests.Minimal_admitted_control_checks_same_objects_and_lossless_failure_retention_without_large_IO" storage="d:\ai\workspaces\orchestratorpilot\newfitlab\state\validation\t181-newfitlab-3\author\tests\nengine.integration.tests\bin\release\net10.0\nengine.integration.tests.dll" id="d3011457-d7e8-540e-4d7a-25f1cb381151">
+      <Execution id="b6dce9c1-1f15-422e-9782-04cf24fa18a4" />
+      <TestMethod codeBase="D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\validation\T181-newfitlab-3\author\tests\NEngine.Integration.Tests\bin\Release\net10.0\NEngine.Integration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="NEngine.Integration.Tests.NativeFitting.CloakingSkill.CloakingSkillRecorderTests" name="Minimal_admitted_control_checks_same_objects_and_lossless_failure_retention_without_large_IO" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="d3011457-d7e8-540e-4d7a-25f1cb381151" executionId="b6dce9c1-1f15-422e-9782-04cf24fa18a4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4475bb48-03eb-035e-8d15-fce1534224f1" executionId="fde06957-ac25-4c6d-8f57-d9011006d3b0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0b3412dd-32c6-a598-776b-775696715aa4" executionId="69f59993-6ef6-4762-afb8-e865b466da35" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ce936a4b-ebd9-60d9-b8e2-7046d8f8c9d2" executionId="d92bdb44-cbb7-489f-bf7d-28566d96e105" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="4" executed="4" passed="4" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.12)&#xD;
+[xUnit.net 00:00:00.29]   Discovering: NEngine.Integration.Tests&#xD;
+[xUnit.net 00:00:01.75]   Discovered:  NEngine.Integration.Tests&#xD;
+[xUnit.net 00:00:01.93]   Starting:    NEngine.Integration.Tests&#xD;
+[xUnit.net 00:00:11.52]   Finished:    NEngine.Integration.Tests (ID = 'f399883151c7bc1dd12298f7b3f5b89322673e62c22ef70a4cd70674130f8386')&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

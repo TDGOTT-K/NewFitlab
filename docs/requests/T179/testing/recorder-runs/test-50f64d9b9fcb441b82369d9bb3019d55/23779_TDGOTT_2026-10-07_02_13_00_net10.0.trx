@@ -1,0 +1,79 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="afbf4bf2-2606-4b2a-9bd5-442314b63879" name="23779@TDGOTT 2026-10-07 02:13:00" runUser="TDGOTT\23779" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-10-07T02:13:00.5069186+08:00" queuing="2026-10-07T02:13:00.5069189+08:00" start="2026-10-07T02:12:54.7102634+08:00" finish="2026-10-07T02:13:07.6631818+08:00" />
+  <TestSettings name="default" id="1dc0ff04-5fc3-4a9d-8df4-578cfc5e8b52">
+    <Deployment runDeploymentRoot="23779_TDGOTT_2026-10-07_02_13_00" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="f3788eb1-7137-419a-8a0f-047fe933e92e" testId="ce936a4b-ebd9-60d9-b8e2-7046d8f8c9d2" testName="NEngine.Integration.Tests.NativeFitting.CloakingSkill.CloakingSkillTests.Natural_public_full_fitting_matches_all_roots_edges_sources_and_explanation(name: &quot;natural-single&quot;, targets: 1, roots: 197)" computerName="TDGOTT" duration="00:00:01.0069648" startTime="2026-10-07T02:12:58.9752934+08:00" endTime="2026-10-07T02:12:59.9999629+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f3788eb1-7137-419a-8a0f-047fe933e92e">
+      <Output>
+        <ErrorInfo>
+          <Message>System.Collections.Generic.KeyNotFoundException : The given key 'D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\validation\T181-newfitlab-3\author\docs/requests/T179/testing/observations\4a305fc638d94a3885c9104c7667269b' was not present in the dictionary.</Message>
+          <StackTrace>   at System.Collections.Generic.Dictionary`2.get_Item(TKey key)&#xD;
+   at NEngine.Integration.Tests.NativeFitting.CloakingSkill.CloakingSkillReference.Bind(String output, AdmittedEveStaticData data) in D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\validation\T181-newfitlab-3\author\tests\NEngine.Integration.Tests\NativeFitting\CloakingSkill\CloakingSkillReference.cs:line 145&#xD;
+   at NEngine.Integration.Tests.NativeFitting.CloakingSkill.CloakingSkillFixture.Admit() in D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\validation\T181-newfitlab-3\author\tests\NEngine.Integration.Tests\NativeFitting\CloakingSkill\CloakingSkillFixture.cs:line 75&#xD;
+   at NEngine.Integration.Tests.NativeFitting.CloakingSkill.CloakingSkillChecks.Compare(CloakingSkillFixture f) in D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\validation\T181-newfitlab-3\author\tests\NEngine.Integration.Tests\NativeFitting\CloakingSkill\CloakingSkillChecks.cs:line 15&#xD;
+   at NEngine.Integration.Tests.NativeFitting.CloakingSkill.CloakingSkillTests.Natural_public_full_fitting_matches_all_roots_edges_sources_and_explanation(String name, Int32 targets, Int32 roots) in D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\validation\T181-newfitlab-3\author\tests\NEngine.Integration.Tests\NativeFitting\CloakingSkill\CloakingSkillTests.cs:line 23&#xD;
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="15ea0fcb-9887-4fab-aa7d-f88e5d6d47d2" testId="4475bb48-03eb-035e-8d15-fce1534224f1" testName="NEngine.Integration.Tests.NativeFitting.CloakingSkill.CloakingSkillTests.Natural_public_full_fitting_matches_all_roots_edges_sources_and_explanation(name: &quot;natural-two-targets&quot;, targets: 2, roots: 211)" computerName="TDGOTT" duration="00:00:04.8967424" startTime="2026-10-07T02:13:00.0015343+08:00" endTime="2026-10-07T02:13:04.8983572+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="15ea0fcb-9887-4fab-aa7d-f88e5d6d47d2" />
+    <UnitTestResult executionId="9bd03764-50cd-4ea6-9f92-c0ae8863c6c0" testId="d3011457-d7e8-540e-4d7a-25f1cb381151" testName="NEngine.Integration.Tests.NativeFitting.CloakingSkill.CloakingSkillRecorderTests.Minimal_admitted_control_checks_same_objects_and_lossless_failure_retention_without_large_IO" computerName="TDGOTT" duration="00:00:00.5464438" startTime="2026-10-07T02:12:58.9752858+08:00" endTime="2026-10-07T02:12:59.5302431+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9bd03764-50cd-4ea6-9f92-c0ae8863c6c0" />
+    <UnitTestResult executionId="4611fb06-e11b-47db-9a55-6b82dfaa9e0b" testId="0b3412dd-32c6-a598-776b-775696715aa4" testName="NEngine.Integration.Tests.NativeFitting.CloakingSkill.CloakingSkillTests.Natural_public_full_fitting_matches_all_roots_edges_sources_and_explanation(name: &quot;natural-no-target&quot;, targets: 0, roots: 183)" computerName="TDGOTT" duration="00:00:02.6782418" startTime="2026-10-07T02:13:04.8994271+08:00" endTime="2026-10-07T02:13:07.5777373+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4611fb06-e11b-47db-9a55-6b82dfaa9e0b" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="NEngine.Integration.Tests.NativeFitting.CloakingSkill.CloakingSkillTests.Natural_public_full_fitting_matches_all_roots_edges_sources_and_explanation(name: &quot;natural-no-target&quot;, targets: 0, roots: 183)" storage="d:\ai\workspaces\orchestratorpilot\newfitlab\state\validation\t181-newfitlab-3\author\tests\nengine.integration.tests\bin\release\net10.0\nengine.integration.tests.dll" id="0b3412dd-32c6-a598-776b-775696715aa4">
+      <Execution id="4611fb06-e11b-47db-9a55-6b82dfaa9e0b" />
+      <TestMethod codeBase="D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\validation\T181-newfitlab-3\author\tests\NEngine.Integration.Tests\bin\Release\net10.0\NEngine.Integration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="NEngine.Integration.Tests.NativeFitting.CloakingSkill.CloakingSkillTests" name="Natural_public_full_fitting_matches_all_roots_edges_sources_and_explanation" />
+    </UnitTest>
+    <UnitTest name="NEngine.Integration.Tests.NativeFitting.CloakingSkill.CloakingSkillTests.Natural_public_full_fitting_matches_all_roots_edges_sources_and_explanation(name: &quot;natural-two-targets&quot;, targets: 2, roots: 211)" storage="d:\ai\workspaces\orchestratorpilot\newfitlab\state\validation\t181-newfitlab-3\author\tests\nengine.integration.tests\bin\release\net10.0\nengine.integration.tests.dll" id="4475bb48-03eb-035e-8d15-fce1534224f1">
+      <Execution id="15ea0fcb-9887-4fab-aa7d-f88e5d6d47d2" />
+      <TestMethod codeBase="D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\validation\T181-newfitlab-3\author\tests\NEngine.Integration.Tests\bin\Release\net10.0\NEngine.Integration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="NEngine.Integration.Tests.NativeFitting.CloakingSkill.CloakingSkillTests" name="Natural_public_full_fitting_matches_all_roots_edges_sources_and_explanation" />
+    </UnitTest>
+    <UnitTest name="NEngine.Integration.Tests.NativeFitting.CloakingSkill.CloakingSkillTests.Natural_public_full_fitting_matches_all_roots_edges_sources_and_explanation(name: &quot;natural-single&quot;, targets: 1, roots: 197)" storage="d:\ai\workspaces\orchestratorpilot\newfitlab\state\validation\t181-newfitlab-3\author\tests\nengine.integration.tests\bin\release\net10.0\nengine.integration.tests.dll" id="ce936a4b-ebd9-60d9-b8e2-7046d8f8c9d2">
+      <Execution id="f3788eb1-7137-419a-8a0f-047fe933e92e" />
+      <TestMethod codeBase="D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\validation\T181-newfitlab-3\author\tests\NEngine.Integration.Tests\bin\Release\net10.0\NEngine.Integration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="NEngine.Integration.Tests.NativeFitting.CloakingSkill.CloakingSkillTests" name="Natural_public_full_fitting_matches_all_roots_edges_sources_and_explanation" />
+    </UnitTest>
+    <UnitTest name="NEngine.Integration.Tests.NativeFitting.CloakingSkill.CloakingSkillRecorderTests.Minimal_admitted_control_checks_same_objects_and_lossless_failure_retention_without_large_IO" storage="d:\ai\workspaces\orchestratorpilot\newfitlab\state\validation\t181-newfitlab-3\author\tests\nengine.integration.tests\bin\release\net10.0\nengine.integration.tests.dll" id="d3011457-d7e8-540e-4d7a-25f1cb381151">
+      <Execution id="9bd03764-50cd-4ea6-9f92-c0ae8863c6c0" />
+      <TestMethod codeBase="D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\validation\T181-newfitlab-3\author\tests\NEngine.Integration.Tests\bin\Release\net10.0\NEngine.Integration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="NEngine.Integration.Tests.NativeFitting.CloakingSkill.CloakingSkillRecorderTests" name="Minimal_admitted_control_checks_same_objects_and_lossless_failure_retention_without_large_IO" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="ce936a4b-ebd9-60d9-b8e2-7046d8f8c9d2" executionId="f3788eb1-7137-419a-8a0f-047fe933e92e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4475bb48-03eb-035e-8d15-fce1534224f1" executionId="15ea0fcb-9887-4fab-aa7d-f88e5d6d47d2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d3011457-d7e8-540e-4d7a-25f1cb381151" executionId="9bd03764-50cd-4ea6-9f92-c0ae8863c6c0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0b3412dd-32c6-a598-776b-775696715aa4" executionId="4611fb06-e11b-47db-9a55-6b82dfaa9e0b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="4" executed="4" passed="3" failed="1" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.12)&#xD;
+[xUnit.net 00:00:01.34]   Discovering: NEngine.Integration.Tests&#xD;
+[xUnit.net 00:00:02.75]   Discovered:  NEngine.Integration.Tests&#xD;
+[xUnit.net 00:00:02.95]   Starting:    NEngine.Integration.Tests&#xD;
+[xUnit.net 00:00:04.03]       System.Collections.Generic.KeyNotFoundException : The given key 'D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\validation\T181-newfitlab-3\author\docs/requests/T179/testing/observations\4a305fc638d94a3885c9104c7667269b' was not present in the dictionary.&#xD;
+[xUnit.net 00:00:04.03]       Stack Trace:&#xD;
+[xUnit.net 00:00:04.03]            at System.Collections.Generic.Dictionary`2.get_Item(TKey key)&#xD;
+[xUnit.net 00:00:04.03]         D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\validation\T181-newfitlab-3\author\tests\NEngine.Integration.Tests\NativeFitting\CloakingSkill\CloakingSkillReference.cs(145,0): at NEngine.Integration.Tests.NativeFitting.CloakingSkill.CloakingSkillReference.Bind(String output, AdmittedEveStaticData data)&#xD;
+[xUnit.net 00:00:04.04]         D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\validation\T181-newfitlab-3\author\tests\NEngine.Integration.Tests\NativeFitting\CloakingSkill\CloakingSkillFixture.cs(75,0): at NEngine.Integration.Tests.NativeFitting.CloakingSkill.CloakingSkillFixture.Admit()&#xD;
+[xUnit.net 00:00:04.04]         D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\validation\T181-newfitlab-3\author\tests\NEngine.Integration.Tests\NativeFitting\CloakingSkill\CloakingSkillChecks.cs(15,0): at NEngine.Integration.Tests.NativeFitting.CloakingSkill.CloakingSkillChecks.Compare(CloakingSkillFixture f)&#xD;
+[xUnit.net 00:00:04.04]         D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\validation\T181-newfitlab-3\author\tests\NEngine.Integration.Tests\NativeFitting\CloakingSkill\CloakingSkillTests.cs(23,0): at NEngine.Integration.Tests.NativeFitting.CloakingSkill.CloakingSkillTests.Natural_public_full_fitting_matches_all_roots_edges_sources_and_explanation(String name, Int32 targets, Int32 roots)&#xD;
+[xUnit.net 00:00:04.04]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+[xUnit.net 00:00:04.04]            at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)&#xD;
+[xUnit.net 00:00:11.61]   Finished:    NEngine.Integration.Tests (ID = 'f399883151c7bc1dd12298f7b3f5b89322673e62c22ef70a4cd70674130f8386')&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="TDGOTT" outcome="Error" timestamp="2026-10-07T02:13:00.0051369+08:00">
+        <Text>[xUnit.net 00:00:04.03]     NEngine.Integration.Tests.NativeFitting.CloakingSkill.CloakingSkillTests.Natural_public_full_fitting_matches_all_roots_edges_sources_and_explanation(name: "natural-single", targets: 1, roots: 197) [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

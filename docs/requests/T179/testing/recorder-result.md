@@ -2,6 +2,7 @@
 
 Baseline: `6db76c71d9ab4c7839a957ad24767575711487ed`.
 Fixed helper source: `6741628f839bb42253c6be9504bb35e7b7d4fb89`.
+Actual final execution HEAD: `b5193b3fedaeeb98d977f115c97dea28ac2973c4`, same helper blobs.
 Only the two CloakingSkill helper files change; production and existing tests/comparators are unchanged.
 
 | Helper | Baseline blob | Fixed blob |
@@ -35,18 +36,33 @@ No snapshot, new checkout, provider packaging or input copy is performed by the 
 | build-fe368d796739415eae074af948155ff3 | e057077 | PASS, zero warnings/errors | 7.266 | 10,006,564 |
 | test-50f64d9b9fcb441b82369d9bb3019d55 | e057077 | 3 PASS / 1 FAIL / 0 skip | 13.860 | 16,816,300 |
 | build-2e04b05a949946be8bc64bbf8bb7d6ca | 6741628 | PASS, zero warnings/errors | 7.406 | 9,228,396 |
+| test-84f2ba7dc65e4e8485fd1f00e57d5b1e | b5193b3 | 4 PASS / 0 FAIL / 0 skip | 12.828 | 25,170,483 |
 
 All receipts, logs and the original TRX remain under `recorder-runs/<command>/`. Source hashes before/after
-match. All slots finished. Cumulative counted output is 38,571,660 bytes plus receipt/source text; build
+match. All slots finished. Final cumulative counted output is 63,755,990 bytes plus final receipt/source text; build
 accounting conservatively includes rewritten binaries, not merely net disk growth.
 
-The single native invocation selected the original Natural_public_full_fitting_matches_all_roots_edges_sources
+Each native invocation selected the original Natural_public_full_fitting_matches_all_roots_edges_sources
 method (three samples) plus the new Minimal_admitted_control fact (one case). Its natural-single failure was
 a recorder pipeline-key collision, not a production numerical mismatch. The two passed natural cases kept
 only required reference inputs, 8,360,975 bytes each. The caught-error recorder control retained 78,115 bytes.
 The original failed natural case has its pinned input/qualification and real TRX stack; its recorder was
 cleared by the collision, so this run does not prove automatic failing-test retention.
 
-The fixed UniqueID version has compile PASS only. A narrow same-four-case retry has been requested from AO1;
-no second native invocation has started. Original T17932PASS is not rerun or attributed to this new pin.
-T197 native/store execution remains paused. No formal main changes or cleanup were performed.
+AO1 explicitly authorized the same-four-case correction retry. It completed 4/4 on the fixed UniqueID helpers,
+without another build because only the short runner changed. Launch free space was 27,019,649,024 bytes.
+The runner now measures only its new output leaves and build-product metadata every 0.1 seconds. It can stop
+the existing Windows Job at the cumulative 192 MiB guard, reserving 64 MiB below the 256 MiB total limit for
+cancellation/drain and receipts; it also stops below 1 GiB free. Neither guard fired in this actual run.
+Budget-monitor cancellation was not deliberately exercised. Actual output stayed below 256 MiB.
+
+The three successful natural observations contain source.zip plus store only, 8,360,975 bytes each. No default
+diagnostic Data/index/identity/instances/application/snapshot files are present. The recorder control retained
+78,115 bytes of complete small input/Data/index/identity/link output and two rejected same-byte objects/errors.
+This control explicitly calls RetainFailure; automatic After persistence on an actually failing test remains
+source-reviewed rather than separately executed on the fixed pin. No historical native FAIL was fabricated.
+
+Original T17932PASS is not rerun or attributed to this new pin. Two native invocations actually ran: the retained
+e057077 3/4 failure and the authorized b5193b3 4/4 correction. No formal main changes or cleanup were performed.
+T197 has only a conditional two-case capacity authorization after independent failure-storage review; its
+native/store execution has not started and this delivery does not claim T197 results.
