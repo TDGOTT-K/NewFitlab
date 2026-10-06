@@ -22,8 +22,19 @@ Project-only throws retain their separate frozen contract. No production defect 
 Sealed-content import sharing and lossless ordered Records/Data blobs retain complete bytes plus relative
 hash/index/table/id links. Live per-case DataSame/RecordSame validation runs independently of success capture.
 Existing TypeDogma coverage rows retain all declaration/effect/source fields; absent dogma generates no row.
-DeclaredStates.Single still requires correction to the production nullable TryGetValue contract for each
-actual row. The be81 runner has120s timeout but no whole-output256MiB enforcement; worker4 owns the pending
-budget/identity increment. Its final fixed pin and authorized representative output bytes are not yet consumed.
+Further direct builder review establishes that Add:150 creates DeclaredState for every ship/skill/module;
+only pilot has no state and produces no coverage. Thus actual coverage rows correctly retain Single/Same,
+despite Application's nullable lookup. No assertion relaxation is required for admitted plans.
+Increment7dea60f adds explicit absent-dogma/default checks and192MiB fixture prewrite reservations; shared
+imports reserve a conservative bound before Import. Runner checks whole runtime/log/TRX growth every0.2s
+with16MiB margin and120s timeout, then verifies actual output and count<=4. Monitoring is not a strict prewrite
+cap for external log/TRX writes.
+Representative metadata91573e4 binds original build638bc/test15c736: actual/head_after7dea60f, clean build
+6.203s/zero warnings/errors, one state-skill-source method1/1/zeroSkip/exit0/6.875s, finished/errornull slot.
+Independent physical size measurement is63430133 runtime +5962 run =63436095 bytes below256MiB.
+Schema has4656 ordered Records; complete35,347,060-byte Records and8,283,671-byte Data links resolve with
+matching SHA/length. This case executes complete ordered coverage/source identity, absent dogma/defaults,
+state-first/skill/source errors and exact frozen partial Analysis/Compile refusal. It does not demonstrate
+across-case reuse, the other116 samples or a complete117 run. No representative rerun is needed.
 Only worker4's scoped <=4case/120s/256MiB representative run is permitted. Other native/store/fullstage writes
 remain paused. Original failure runtime is preserved at the documented C recovery mapping, never copied back.
