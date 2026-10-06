@@ -143,7 +143,8 @@ try:
         receipt["discovered_names"] = names
         receipt["passed"] &= len(names) == expected and len(set(names)) == expected
     else:
-        receipt["warning_error_summaries"] = re.findall(r"\b(\d+) (?:Warning|Error)\(s\)", log)
+        receipt["warning_error_summaries"] = re.findall(
+            r"^\s*(\d+)\s+(?:Warning\(s\)|Error\(s\)|个警告|个错误)\s*$", log, re.MULTILINE)
         receipt["passed"] &= receipt["warning_error_summaries"] == ["0", "0"]
 except BaseException as error:
     receipt["error"] = repr(error)

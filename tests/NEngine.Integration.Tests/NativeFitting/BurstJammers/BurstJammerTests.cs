@@ -73,7 +73,7 @@ public sealed class BurstJammerTests
             StaticDataFixture.Bits(trace.Value, BitConverter.UInt64BitsToDouble(bits));
             Assert.ThrowsAny<Xunit.Sdk.XunitException>(() => StaticDataFixture.Bits(trace.Value,
                 BitConverter.UInt64BitsToDouble(bits ^ 1)));
-            var evaluation = compared.Query.EvaluateInitialValues();
+            var evaluation = compared.Query.Evaluate();
             var changed = evaluation.Results.ToArray();
             changed[0] = changed[0] with
                 { Value = BitConverter.Int64BitsToDouble(changed[0].ValueBits!.Value ^ 1) };
