@@ -85,7 +85,7 @@ internal static class CloakingSkillChecks
         EveOrdinaryEffectState.OutsideStaticProjection => "outside_static_projection",
         EveOrdinaryEffectState.AppliedStatic => "applied_static",
         EveOrdinaryEffectState.ResolvedNoTargets => "resolved_no_targets",
-        _ => "unsupported"
+        _ => "unsupported_static"
     };
 
     private static void Instances(CloakingSkillReference raw, EveFittingGraphSnapshot snapshot,
@@ -122,7 +122,7 @@ internal static class CloakingSkillChecks
     }
 
     internal static EveDeclarativeEffectPlan Cloak(EveOrdinaryEffectPlan plan)
-        => Assert.Single(plan.Expansions.Where(e => e.SourceId == "skill.11579" && e.EffectId == 848));
+        => Assert.Single(plan.Expansions, e => e.SourceId == "skill.11579" && e.EffectId == 848);
 
     internal static void CloakEdges(EveDeclarativeEffectPlan expansion, params string[] targets)
     {
