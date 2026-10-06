@@ -206,7 +206,8 @@ producer39e421bb read-only. T196=owner3 existing T181-newfitlab-3/author, tests 
 NativeFitting/BurstJammers plus docs/requests/T196/testing; producer14f47e00 read-only, preparation/min-build
 only and native not authorized. T197=owner3 same author tree, seven existing Nullifiers test/recording paths
 plus docs/requests/T197/testing; producerf8bb712 read-only, B4 complete and Host/Metadata/Attribute execution held.
-No source/API/runner/oracle/input/cache writes are granted; old evidence and failures are not retro-registered.
+No source/API/shared-runner/oracle/input/cache writes are granted; task-local capture/runner files stay in each
+testing write domain. Old evidence and failures are not retro-registered.
 JSON/schema/contracts/path checks passed; T19110/T1979 exact write files match their fixed Git trees.
 Bounded read packets stay below300000B; handoff check passed with largest packet295585B and old dispatch disabled.
 T191 only resumes the newabsence2 increment review before its existing two-case grant; no other117scope resumes.
