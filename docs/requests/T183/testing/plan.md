@@ -12,6 +12,10 @@ The existing31-file fixture contains both types, effect8121/group315 and source6
 derive from the original Rifter, replacing its items with one stabilizer and training the real3455 closure.
 No calculated value, new Plan or Capture Observe is an expected result. Natural public success is asserted
 but has not yet been executed by these tests.
+Missing-source tests preserve separate frozen layers: Validate checks explicit6/73/669/105 and rejects
+EVE_STABILIZER_ATTRIBUTE; subsequent unconditional Project can throw an overall public exception such
+as STABILIZER_STRENGTH. Both public entry exceptions are retained without replacing native coverage
+with the later Project error. Producer5 confirmed this distinction from the fixed frozen source.
 
 Five own C# files under NativeFitting/WarpStabilizer use existing public APIs and read-only comparators:
 StaticDataFixture, PropulsionFixture's mutation/skill helpers, PropulsionReference's byte/edge comparator,

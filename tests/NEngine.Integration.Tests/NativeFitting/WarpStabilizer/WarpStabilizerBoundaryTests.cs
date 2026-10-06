@@ -47,6 +47,7 @@ public sealed class WarpStabilizerBoundaryTests
         using var fixture = new WarpStabilizerFixture("metadata-" + field, files,
             WarpStabilizerFixture.Request(files, 10998));
         var expected = WarpStabilizerReference.Run(fixture);
+        Assert.Null(expected.AnalyzeFailure); Assert.NotNull(expected.Analysis);
         var publicCoverage = Assert.Single(expected.Analysis.Coverage,
             c => c.SourceId == "module.stab" && c.EffectId == 8121);
         Assert.Equal("unsupported_static", publicCoverage.Status);
@@ -68,6 +69,7 @@ public sealed class WarpStabilizerBoundaryTests
         using var fixture = new WarpStabilizerFixture("unit-" + attribute, files,
             WarpStabilizerFixture.Request(files, 10998));
         var expected = WarpStabilizerReference.Run(fixture);
+        Assert.Null(expected.AnalyzeFailure); Assert.NotNull(expected.Analysis);
         var publicCoverage = Assert.Single(expected.Analysis.Coverage, c => c.EffectId == 8121);
         Assert.Equal("EVE_STABILIZER_ATTRIBUTE", publicCoverage.Reason);
         var actual = WarpStabilizerReference.Application(fixture, expected);
@@ -84,6 +86,18 @@ public sealed class WarpStabilizerBoundaryTests
             WarpStabilizerFixture.Request(files, 10998));
         var expected = WarpStabilizerReference.Run(fixture);
         Assert.NotNull(expected.CompileFailure);
+        if (expected.AnalyzeFailure is EngineException failure)
+        {
+            Assert.Equal(failure.Code, Assert.IsType<EngineException>(expected.CompileFailure).Code);
+            var native = EveOrdinaryEffectApplication.CompileWithInstallation(fixture.Plan, fixture.Data);
+            fixture.Save("native-application.json", native);
+            // Frozen Validate rejects missing explicit sources before Project can throw a different code.
+            Assert.Null(native.Plan); Assert.Equal("EVE_STABILIZER_ATTRIBUTE", native.Error!.Code);
+            Assert.Equal("EVE_STABILIZER_ATTRIBUTE", Assert.Single(native.Coverage,
+                c => c.EffectId == 8121).Error!.Code);
+            fixture.Complete(); return;
+        }
+        Assert.Null(expected.AnalyzeFailure); Assert.NotNull(expected.Analysis);
         var actual = WarpStabilizerReference.Application(fixture, expected);
         Assert.Null(actual.Plan); Assert.NotNull(actual.Error);
         var publicCoverage = Assert.Single(expected.Analysis.Coverage, c => c.EffectId == 8121);
@@ -110,7 +124,9 @@ public sealed class WarpStabilizerBoundaryTests
         Assert.NotNull(expected.CompileFailure);
         if (fixture.Instances!.Plan is null)
         {
-            Assert.NotNull(fixture.Instances.Error); Assert.NotEmpty(expected.Analysis.Errors);
+            Assert.NotNull(fixture.Instances.Error);
+            if (expected.Analysis is { } analysis) Assert.NotEmpty(analysis.Errors);
+            else Assert.IsType<EngineException>(expected.AnalyzeFailure);
             fixture.Complete(); return;
         }
         var actual = WarpStabilizerReference.Application(fixture, expected);
@@ -130,6 +146,7 @@ public sealed class WarpStabilizerBoundaryTests
         using var fixture = new WarpStabilizerFixture($"value-{attribute}-{value}", files,
             WarpStabilizerFixture.Request(files, 10998));
         var expected = WarpStabilizerReference.Run(fixture);
+        Assert.Null(expected.AnalyzeFailure); Assert.NotNull(expected.Analysis);
         Assert.Equal(code, Assert.Single(expected.Analysis.Coverage, c => c.EffectId == 8121).Reason);
         var actual = WarpStabilizerReference.Application(fixture, expected);
         Assert.Equal(code, Assert.Single(actual.Coverage, c => c.EffectId == 8121).Error!.Code);
@@ -144,6 +161,7 @@ public sealed class WarpStabilizerBoundaryTests
         request["skills"]!["3455"] = 0; PropulsionFixture.Value(files, 10998, 105, 0);
         using var fixture = new WarpStabilizerFixture("priority", files, request);
         var expected = WarpStabilizerReference.Run(fixture);
+        Assert.Null(expected.AnalyzeFailure); Assert.NotNull(expected.Analysis);
         Assert.Equal("MODULE_OVERHEAT_NOT_APPLICABLE", expected.Analysis.Errors[0].Code);
         var actual = WarpStabilizerReference.Application(fixture, expected);
         Assert.Equal(EveOrdinaryEffectFailure.State, actual.Error!.Category); Assert.Null(actual.Plan);
