@@ -104,6 +104,11 @@ runtime33849870B+run12103B=33861973B；三refusal完整public/native56orderedrow
 Compile EVE_COMPILE_COVERAGE/nullDetailsIssues/Native原Reason与noPlan已达；civilian105zero原
 fullroots/graph/bits及absence/default/noSkill原断言执行。四mutation各独立storeKey/zipSHA核同；
 success记录完整RecordsData实际SHA/bytes但persisted=false，不冒raw还原或full117/取消/全52闭合。
+AO1仅追加最多12原剩unit/missing/negative样本，排除已完成4case及旧Prestate；新增fixed selector/
+discovery精确count<=12与峰值reserve预算经2审核后可一次120s/capture0/whole256MiB实时192guard。
+当前128MiB夹具预留需计Import临时upper：已核6165121 expanded至少49452040B加unionRows预算；
+若12distinct new stores，末段临时预留可能超过128MiB，即使实际stores仅约100MB。须按真实
+缓存keys/峰值预留选较少已存在样本或有界修预算，不为凑12启动必然budgetFAIL，不默认扩117。
 197新增hidden3+overlap9精确f572 mode/blob及physical12/12已独立核，99原审查不重复。
 8ef保producerf8bb/Recording1b98完整Plan/null/Data一次links；abf build6.984s零警告错误，
 两discovery各精准1。dc793 runner全executed计数门槛已审；实际8ef/a945两run原回执/TRX/slot实核：
@@ -113,5 +118,6 @@ natural只132B use；controlled一store8331560B+zip1120878B+use4653B，无Data/a
 累计256MiB实时192guard/64余量/free1GiB/120s范围仅两例，剩114/Host不冒PASS，不进191–195。
 原compileFAIL全保，197未集成/接受，不重复这两例。AO1下步仅授权3准备剩Natural8/Host16
 精准discovery及新增runner/预算，经2有界reviewPASS每命令120s/两组合计256MiB，预算不足仅Natural8；
-原twoPASS不重跑，Metadata42/Attribute49仍hold，197仍不进191–195。
+原twoPASS不重跑，Metadata42/Attribute49仍hold，197仍不进191–195。Host16中四metadata样本改SDE，
+须核sealed-byte缓存keys/actualstores及完整failure writers余量，不能按16全无store估算。
 T198/T200/新fullstage仍hold；新范围只消费各自真实回执，不把窄PASS推成全面恢复。
