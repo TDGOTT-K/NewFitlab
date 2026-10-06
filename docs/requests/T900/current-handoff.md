@@ -198,12 +198,8 @@ peak ledger136586196B、stop_reason=null；将独立result receipt计入当前�
 136595124B。1MiB日志/回执仍是规划reserve而非实际prewrite cap，56MiB整run guard与64MiB
 stop/failure quota未触发，不能由此证明失败采集或取消安全。
 未触quota/failure/cancel，不冒Host多Plan捕获；Host及其余范围仍hold，原A3PASS1FAIL保留。
-当前正式授权校准：4回到T175独立测试写域，不再touch/launch T191；既有T191结果仅只读消费。
-main docs/tasks及docs/plan/tasks.json无T191/T196/T197条目，T175写域不覆盖WarpSources/T191。
-全部T191新metadata/control（含3b688新absence2）暂停，之前条件grant不能替代正式任务写域。
-恢复须先建立前瞻性窄任务scope/owner及固定依赖，不追认旧执行；此轮未新建包或卡。
-196虽协调归3仍须先对齐正式卡权限，不凭旧树角色启动。历史源码/失败/receipt均保原身份。
-T900 forward-only task-scope repair effective at this commit: docs/tasks/T191.md, T196.md, T197.md and
+T900 forward-only task-scope repair effective commit 41fed3edee39aef93831423442a16c525e527c7e:
+docs/tasks/T191.md, T196.md, T197.md and
 matching docs/plan/tasks.json entries now define the sole current owners/write domains. T191=owner4 existing
 T178-newfitlab-4/author, tests only existing NativeFitting/WarpSources paths plus docs/requests/T191/testing;
 producer39e421bb read-only. T196=owner3 existing T181-newfitlab-3/author, tests only dedicated
@@ -211,6 +207,9 @@ NativeFitting/BurstJammers plus docs/requests/T196/testing; producer14f47e00 rea
 only and native not authorized. T197=owner3 same author tree, seven existing Nullifiers test/recording paths
 plus docs/requests/T197/testing; producerf8bb712 read-only, B4 complete and Host/Metadata/Attribute execution held.
 No source/API/runner/oracle/input/cache writes are granted; old evidence and failures are not retro-registered.
+JSON/schema/contracts/path checks passed; T19110/T1979 exact write files match their fixed Git trees.
+Bounded read packets stay below300000B; handoff check passed with largest packet295585B and old dispatch disabled.
+T191 only resumes the newabsence2 increment review before its existing two-case grant; no other117scope resumes.
 T175原round1只读消费已闭合：C:/AO-T175-newfitlab-4/validation-round1固定combo1a538db，
 producer8c5bb316/tests165a820；80181d9在producer上投影tests逐blob相同，1a仅fixture
 missile-first请求identity窄修，实际输入保留，src/spec对producer无diff。
