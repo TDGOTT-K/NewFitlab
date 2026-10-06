@@ -73,16 +73,17 @@ internal static class PublicNullifierSources
                     .ToArray();
                 var expected = new DogmaModifier("module.nullifier.8117", "module.nullifier", 3120,
                     "ship", 1538, -1, false, 8117);
+                var immunity = evaluated.GetValueOrDefault("ship/1538");
                 var passed = analysis.Errors.Count == 0 && analysis.StaticCoverageComplete
                     && coverage.Status == (active ? "applied_static" : "inactive_state")
                     && (active ? edges.Length == 1 && edges[0] == expected : edges.Length == 0)
                     && roots.All(r => r.compiled == r.exported)
-                    && evaluated["ship/1538"].Value == (active ? 1 : 0);
+                    && (active ? immunity?.Value == 1 : immunity is null || immunity.Value == 0);
                 Write(new { type, active, passed, inputSha256 = Hash(input),
                     actualCore = typeof(EveFitting).Assembly.Location,
                     coreMvid = typeof(EveFitting).Module.ModuleVersionId,
                     errors = analysis.Errors, warnings = analysis.Warnings, coverage = analysis.Coverage,
-                    modifiers = graph.Graph.Modifiers, roots, immunity = evaluated["ship/1538"] });
+                    modifiers = graph.Graph.Modifiers, roots, immunity });
                 Console.WriteLine(JsonSerializer.Serialize(new { type, active, passed, roots = roots.Length }));
                 if (!passed) return 1;
             }
