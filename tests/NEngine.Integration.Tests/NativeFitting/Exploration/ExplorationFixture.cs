@@ -279,10 +279,12 @@ internal sealed class ExplorationFixture
             Path = "admitted-data.json", Sha256 = dataHash,
             RecordsPath = "records.json", RecordsSha256 = archiveSha, Count = Data.Records.Count
         }));
+        options = new(options);
         options.Converters.Add(new FailureObjectLink<AdmittedEveStaticData>(Data, "admitted-data.json", dataHash));
         using (var file = File.Create(Path.Combine(Output, "instance-plan.json")))
             JsonSerializer.Serialize(file, Plan, options);
         var planHash = StaticDataFixture.Hash(File.ReadAllBytes(Path.Combine(Output, "instance-plan.json")));
+        options = new(options);
         options.Converters.Add(new FailureObjectLink<EveFitInstancePlan>(Plan, "instance-plan.json", planHash));
         return options;
     }
