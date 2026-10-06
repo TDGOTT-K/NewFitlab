@@ -1,5 +1,6 @@
 using System.Text.Json.Nodes;
 using NEngine.Admission.NativeFitting;
+using NEngine.Integration.Tests.NativeFitting.Effects.Declarative;
 using Xunit;
 
 namespace NEngine.Integration.Tests.NativeFitting.LocalRepairs;
@@ -19,7 +20,8 @@ public sealed class LocalRepairBoundaryTests
         => new LocalRepairFixture(type, active: false).Check(f =>
         {
             f.Edit("dogmaEffects", f.Effect, r =>
-                r[field] = field == "modifierInfo" ? new JsonArray(new JsonObject()) : JsonValue.Create(999));
+                r[field] = field == "modifierInfo"
+                    ? new JsonArray(EffectFixture.Modifier(from: f.Amount, target: 9)) : JsonValue.Create(999));
             f.Edit("typeDogma", type, r => Attribute(r, f.Amount)["value"] = -1d);
             Failure(f, "EVE_REPAIR_METADATA", Metadata);
         });

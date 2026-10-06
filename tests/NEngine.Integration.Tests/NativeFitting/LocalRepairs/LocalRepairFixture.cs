@@ -19,6 +19,7 @@ internal sealed class LocalRepairFixture
     internal const string FullStorePath =
         "D:/AI/GPT6/N号引擎-维护-0.201-r45/artifacts/sde-mutation-index-002";
     private static readonly Lazy<SdeStore> FrozenStore = new(() => new(FullStorePath));
+    private readonly Dictionary<(string Table, int Id), List<JsonNode>> known = [];
     internal StaticDataFixture Files { get; } = new();
     internal JsonObject Request { get; }
     internal List<object> Edits { get; } = [];
@@ -40,6 +41,19 @@ internal sealed class LocalRepairFixture
         var manifest = JsonNode.Parse(File.ReadAllBytes(Path.Combine(FullStorePath, "manifest.json")))!;
         Assert.Equal(StaticDataFixture.Archive, manifest["source"]!["sha256"]!.GetValue<string>());
         Assert.Equal(3503375, manifest["source"]!["buildNumber"]!.GetValue<int>());
+        foreach (var (path, bytes) in Files.Content)
+        {
+            if (!path.EndsWith(".jsonl", StringComparison.Ordinal)) continue;
+            var table = Path.GetFileNameWithoutExtension(path);
+            if (table == "attributes") table = "dogmaAttributes";
+            foreach (var line in StaticDataFixture.Lines(bytes))
+            {
+                var node = JsonNode.Parse(line)!; var key = (table, node["_key"]!.GetValue<int>());
+                if (!known.TryGetValue(key, out var occurrences)) known.Add(key, occurrences = []);
+                occurrences.Add(node);
+            }
+        }
+        CompleteDefinitions("dogmaAttributes"); CompleteDefinitions("dogmaUnits");
         Request = JsonNode.Parse(LocalSensorBoost.LocalSensorFixture.ReadQualified(
             "requests/baseline.json"))!.AsObject();
         Request["items"] = new JsonArray(new JsonObject
@@ -51,6 +65,20 @@ internal sealed class LocalRepairFixture
         foreach (var skill in Request["skills"]!.AsObject().Select(p => int.Parse(p.Key)).ToArray())
             Supplement(skill, false, []);
         Assert.Empty(Request["drones"]!.AsArray()); Assert.Empty(Request["fighters"]!.AsArray());
+    }
+
+    private void CompleteDefinitions(string table)
+    {
+        var extra = new StringBuilder();
+        foreach (var row in FrozenStore.Value.Records(table))
+        {
+            var node = JsonNode.Parse(row.GetRawText())!; var key = (table, row.GetProperty("_key").GetInt32());
+            if (known.TryGetValue(key, out var existing))
+                Assert.All(existing, old => Assert.True(JsonNode.DeepEquals(old, node)));
+            else { extra.Append(row.GetRawText()).Append('\n'); known.Add(key, [node]); }
+        }
+        var path = StaticDataFixture.MainPath(table);
+        Files.Content[path] = Encoding.UTF8.GetBytes(Encoding.UTF8.GetString(Files.Content[path]) + extra);
     }
 
     private void Supplement(int type, bool train, HashSet<int> visited)
@@ -78,14 +106,13 @@ internal sealed class LocalRepairFixture
     private void Add(string table, JsonElement row)
     {
         var id = row.GetProperty("_key").GetInt32();
-        var matching = Files.Content.Where(p => Path.GetFileName(p.Key) == table + ".jsonl")
-            .SelectMany(p => StaticDataFixture.Lines(p.Value)).Select(l => JsonNode.Parse(l)!)
-            .Where(r => r["_key"]!.GetValue<int>() == id).ToArray();
-        if (matching.Length > 0)
+        var node = JsonNode.Parse(row.GetRawText())!;
+        if (known.TryGetValue((table, id), out var matching))
         {
-            Assert.All(matching, old => Assert.True(JsonNode.DeepEquals(old, JsonNode.Parse(row.GetRawText()))));
+            Assert.All(matching, old => Assert.True(JsonNode.DeepEquals(old, node)));
             return;
         }
+        known.Add((table, id), [node]);
         var path = StaticDataFixture.MainPath(table);
         Files.Content[path] = Encoding.UTF8.GetBytes(Encoding.UTF8.GetString(Files.Content[path])
             + row.GetRawText() + "\n");
