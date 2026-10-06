@@ -1,0 +1,59 @@
+{
+  "head": "007c72f770fac664b43c0794b6a9a4690595e2a8",
+  "sdk_version": "10.0.401",
+  "command": [
+    "D:\\AI\\GPT6\\N号引擎-维护-0.201-r45\\.tools\\dotnet\\dotnet.exe",
+    "build",
+    "tests/NEngine.Integration.Tests/NEngine.Integration.Tests.csproj",
+    "--no-restore",
+    "-c",
+    "Release",
+    "-m:1",
+    "-p:UseSharedCompilation=false",
+    "-nodeReuse:false"
+  ],
+  "source_before": {
+    "tests/NEngine.Integration.Tests/NativeFitting/Nullifiers/NullifierAttributeTests.cs": "2c8a98d9f234b7184fd6c8b7c017e963a3f7e84873745d3641bb3af9a1e09cd7",
+    "tests/NEngine.Integration.Tests/NativeFitting/Nullifiers/NullifierComparisons.cs": "603d1c87c925bfb04af519acf37db9336c59a6adbf453dc288785401edab76ec",
+    "tests/NEngine.Integration.Tests/NativeFitting/Nullifiers/NullifierFixture.cs": "d2d5d7a5477af220720a098432596a7ab4a49434539a039a5ed2b933c2f7f66c",
+    "tests/NEngine.Integration.Tests/NativeFitting/Nullifiers/NullifierHostTests.cs": "1c8221c5ed0b4421f7b800d8ad67fb812498b5d353f6c2781af9c21a003aadb4",
+    "tests/NEngine.Integration.Tests/NativeFitting/Nullifiers/NullifierMetadataTests.cs": "39488c8664a77a0b47959929647bf6dea1f7e92f7923e853f8ec4605f04fb197",
+    "tests/NEngine.Integration.Tests/NativeFitting/Nullifiers/NullifierRecording.cs": "a5a5f0cce8c7a67b1482cef9a575f5fc3fa487b3d6510b07e01dee0d6ebefd69",
+    "tests/NEngine.Integration.Tests/NativeFitting/Nullifiers/NullifierSourceReference.cs": "869aadda33c681b9a54703f71dbfc627a356d33419311706884c68e04f922810",
+    "tests/NEngine.Integration.Tests/NativeFitting/Nullifiers/NullifierTests.cs": "9f40a6b7b495f17de416dcae09789c5c77e33583516265a7e1759d45a296a15c"
+  },
+  "free_before": 26959527936,
+  "capture_success": false,
+  "passed": false,
+  "sample": "natural",
+  "expected_count": null,
+  "discovery_only": false,
+  "prior_output_bytes": 0,
+  "budget_bytes": 268435456,
+  "stop_reserve_bytes": 67108864,
+  "slot": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\9152ab4dc2174d57baa108fee52fb77e.json",
+  "launch_free": 26959527936,
+  "peak_measured_cumulative_bytes": 2594521,
+  "execution": {
+    "exit_code": 1,
+    "timed_out": false,
+    "seconds": 9.687,
+    "executable": "D:\\AI\\GPT6\\N号引擎-维护-0.201-r45\\.tools\\dotnet\\dotnet.exe"
+  },
+  "source_after": {
+    "tests/NEngine.Integration.Tests/NativeFitting/Nullifiers/NullifierAttributeTests.cs": "2c8a98d9f234b7184fd6c8b7c017e963a3f7e84873745d3641bb3af9a1e09cd7",
+    "tests/NEngine.Integration.Tests/NativeFitting/Nullifiers/NullifierComparisons.cs": "603d1c87c925bfb04af519acf37db9336c59a6adbf453dc288785401edab76ec",
+    "tests/NEngine.Integration.Tests/NativeFitting/Nullifiers/NullifierFixture.cs": "d2d5d7a5477af220720a098432596a7ab4a49434539a039a5ed2b933c2f7f66c",
+    "tests/NEngine.Integration.Tests/NativeFitting/Nullifiers/NullifierHostTests.cs": "1c8221c5ed0b4421f7b800d8ad67fb812498b5d353f6c2781af9c21a003aadb4",
+    "tests/NEngine.Integration.Tests/NativeFitting/Nullifiers/NullifierMetadataTests.cs": "39488c8664a77a0b47959929647bf6dea1f7e92f7923e853f8ec4605f04fb197",
+    "tests/NEngine.Integration.Tests/NativeFitting/Nullifiers/NullifierRecording.cs": "a5a5f0cce8c7a67b1482cef9a575f5fc3fa487b3d6510b07e01dee0d6ebefd69",
+    "tests/NEngine.Integration.Tests/NativeFitting/Nullifiers/NullifierSourceReference.cs": "869aadda33c681b9a54703f71dbfc627a356d33419311706884c68e04f922810",
+    "tests/NEngine.Integration.Tests/NativeFitting/Nullifiers/NullifierTests.cs": "9f40a6b7b495f17de416dcae09789c5c77e33583516265a7e1759d45a296a15c"
+  },
+  "new_outputs": {},
+  "changed_build_bytes": 2592979,
+  "log_trx_bytes": 13910,
+  "output_bytes": 2606889,
+  "cumulative_output_bytes": 2606889,
+  "free_after": 26959003648
+}
