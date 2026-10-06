@@ -6,11 +6,11 @@ import shutil
 import sys
 import threading
 import uuid
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 sys.path.insert(0, "scripts")
 from workboard.environment import sdk_executable, stored_environment
-from workboard.evidence import trx_counts
 from workboard.model import git, write_json
 from workboard.processes import execute
 from workboard.resources import ValidationSlot
@@ -26,8 +26,20 @@ environment = stored_environment(root)
 environment["NENGINE_CAPTURE_SUCCESS"] = "0"
 head = git(root, "rev-parse", "HEAD").strip()
 scope = root / "tests/NEngine.Integration.Tests/NativeFitting/Nullifiers"
-sources = {p.relative_to(root).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
-           for p in scope.glob("*.cs")}
+producer_paths = ["Effects/Application/EveOrdinaryEffectApplication.cs",
+                  "Effects/Application/EveOrdinaryEffectDispatch.cs",
+                  "Effects/Declarative/EveDeclarativeEffectModels.cs",
+                  "Effects/Nullifiers/EveOrdinaryNullifier.cs"]
+source_paths = (list(scope.glob("*.cs"))
+                + [root / "src/NEngine.Admission/NativeFitting" / p for p in producer_paths]
+                + [root / "docs/specs/native-ordinary-nullifier.md"])
+
+
+def source_hashes():
+    return {p.relative_to(root).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in source_paths}
+
+
+sources = source_hashes()
 testing = root / "docs/requests/T197/testing"
 out = testing / "capacity-runs" / (args.kind + "-" + args.sample + "-" + uuid.uuid4().hex)
 parents = [testing / "runtime"]
@@ -81,8 +93,23 @@ def watch_budget(slot, stop):
             return
 
 
+def counters_pass(counts, expected):
+    successful = ("total", "executed", "passed")
+    zero = ("failed", "notExecuted", "error", "aborted", "timeout", "inconclusive", "passedButRunAborted",
+            "notRunnable", "disconnected", "warning", "inProgress", "pending")
+    if not counts:
+        return False
+    try:
+        return (all(sum(int(c.get(key, "-1")) for c in counts) == expected for key in successful)
+                and all(int(c.get(key, "-1")) >= 0 for c in counts for key in successful)
+                and all(int(c.get(key, "-1")) == 0 for c in counts for key in zero))
+    except (ValueError, TypeError):
+        return False
+
+
 out.mkdir(parents=True)
-command = [str(sdk), "build" if args.kind == "build" else "test", "tests/NEngine.Integration.Tests/NEngine.Integration.Tests.csproj",
+command = [str(sdk), "build" if args.kind == "build" else "test",
+           "tests/NEngine.Integration.Tests/NEngine.Integration.Tests.csproj",
            "--no-restore", "-c", "Release", "-m:1", "-p:UseSharedCompilation=false", "-nodeReuse:false"]
 filters = {
     "natural": "FullyQualifiedName=NEngine.Integration.Tests.NativeFitting.Nullifiers.NullifierTests."
@@ -98,7 +125,8 @@ if args.kind != "build":
     else:
         command += ["--logger", "trx", "--results-directory", str(out)]
 receipt = {"head": head, "sdk_version": version, "command": command, "source_before": sources,
-           "free_before": shutil.disk_usage(root).free, "capture_success": False, "passed": False, "sample": args.sample,
+           "free_before": shutil.disk_usage(root).free, "capture_success": False,
+           "passed": False, "sample": args.sample,
            "expected_count": 1 if args.kind == "test" else None, "discovery_only": args.kind == "list",
            "prior_output_bytes": prior, "budget_bytes": limit, "stop_reserve_bytes": reserve}
 try:
@@ -117,17 +145,23 @@ try:
         finally:
             stop.set()
             watcher.join()
-    receipt["source_after"] = {p.relative_to(root).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
-                               for p in scope.glob("*.cs")}
+    receipt["source_after"] = source_hashes()
     result = receipt["execution"]
     receipt["passed"] = result["exit_code"] == 0 and not result["timed_out"]
     receipt["passed"] &= not receipt.get("stop_reason")
     receipt["passed"] &= sources == receipt["source_after"]
     if args.kind == "test":
-        counts, projects = trx_counts(out)
+        counts, errors = [], []
+        for trx in out.glob("*.trx"):
+            try:
+                for node in ET.parse(trx).getroot().iter():
+                    if node.tag.rsplit("}", 1)[-1] == "Counters":
+                        counts.append(dict(node.attrib))
+            except ET.ParseError as error:
+                errors.append({"path": str(trx), "error": str(error)})
         receipt["counts"] = counts
-        receipt["passed"] &= (projects > 0 and counts["total"] == counts["passed"] == 1
-                              and counts["failed"] == counts["notExecuted"] == 0)
+        receipt["trx_errors"] = errors
+        receipt["passed"] &= counters_pass(counts, 1) and not errors
 except BaseException as error:
     receipt["error"] = str(error)
     receipt["cancelled"] = isinstance(error, KeyboardInterrupt)
