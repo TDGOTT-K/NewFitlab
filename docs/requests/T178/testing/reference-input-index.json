@@ -1,0 +1,288 @@
+{
+  "reference_head": "080de430ab3d987d2c6cbe444e902235e8300cfb",
+  "reference_base": "6e1ff663bc75b370c7f11a915f2a99dbb7b42cf7",
+  "reference_tree": "f579109f8c33792f9d7c5f7e6051c9eaefdb4aa0",
+  "scope": "Original bounded public helper; not full-fitting, capture or acceptance.",
+  "files": [
+    {
+      "original_commit": "080de430ab3d987d2c6cbe444e902235e8300cfb",
+      "path": "docs/requests/T900/rolling-source-preflight/B-propulsion/.gitattributes",
+      "mode": "100644",
+      "blob": "660f15f1e6ad60c384fe89af454ac67abdee1a67",
+      "bytes": 182,
+      "sha256": "a51533039ae1dbcd86e81b56c3c78efdce729f0041c6ad6f86749f6651924b52",
+      "physical_original": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\docs\\requests\\T900\\rolling-source-preflight\\B-propulsion\\.gitattributes",
+      "tester_copy": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\docs\\requests\\T178\\testing\\fixed-reference\\.gitattributes"
+    },
+    {
+      "original_commit": "080de430ab3d987d2c6cbe444e902235e8300cfb",
+      "path": "docs/requests/T900/rolling-source-preflight/B-propulsion/Probe.cs",
+      "mode": "100644",
+      "blob": "7d9b1601586c4a25d6da3112bb111b44e3b7b771",
+      "bytes": 11940,
+      "sha256": "f75286d082fe970f18cb4ba03dd185fbb35f1ca5c375fe000a68aa82db3c2764",
+      "physical_original": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\docs\\requests\\T900\\rolling-source-preflight\\B-propulsion\\Probe.cs",
+      "tester_copy": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\docs\\requests\\T178\\testing\\fixed-reference\\Probe.cs"
+    },
+    {
+      "original_commit": "080de430ab3d987d2c6cbe444e902235e8300cfb",
+      "path": "docs/requests/T900/rolling-source-preflight/B-propulsion/Probe.dll",
+      "mode": "100644",
+      "blob": "af2346dd7b8e5b48eb7cd7ea6002da031cbc3938",
+      "bytes": 34304,
+      "sha256": "ba620cedb08ca0489c0af4582498de569694de6daeb2ae6ed7d9c0b6574bd048",
+      "physical_original": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\docs\\requests\\T900\\rolling-source-preflight\\B-propulsion\\Probe.dll",
+      "tester_copy": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\docs\\requests\\T178\\testing\\fixed-reference\\Probe.dll"
+    },
+    {
+      "original_commit": "080de430ab3d987d2c6cbe444e902235e8300cfb",
+      "path": "docs/requests/T900/rolling-source-preflight/B-propulsion/Probe.pdb",
+      "mode": "100644",
+      "blob": "00e9cca635fc876c1c42587f95055d0cd8e013ff",
+      "bytes": 13988,
+      "sha256": "3a2d975f0c833e6bf6167a9c40b8d593204767f084007ef0f3b3c430e2ad11eb",
+      "physical_original": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\docs\\requests\\T900\\rolling-source-preflight\\B-propulsion\\Probe.pdb",
+      "tester_copy": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\docs\\requests\\T178\\testing\\fixed-reference\\Probe.pdb"
+    },
+    {
+      "original_commit": "080de430ab3d987d2c6cbe444e902235e8300cfb",
+      "path": "docs/requests/T900/rolling-source-preflight/B-propulsion/Probe.runtimeconfig.json",
+      "mode": "100644",
+      "blob": "0c1bfa3e52f6970467b768f4e6db2d47047b5f94",
+      "bytes": 183,
+      "sha256": "c1eea9511e6cc9c87b8b5f73475b250b0123536364f8c13f9ee597734fc0657b",
+      "physical_original": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\docs\\requests\\T900\\rolling-source-preflight\\B-propulsion\\Probe.runtimeconfig.json",
+      "tester_copy": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\docs\\requests\\T178\\testing\\fixed-reference\\Probe.runtimeconfig.json"
+    },
+    {
+      "original_commit": "080de430ab3d987d2c6cbe444e902235e8300cfb",
+      "path": "docs/requests/T900/rolling-source-preflight/B-propulsion/evidence-index.json",
+      "mode": "100644",
+      "blob": "ee05e57728c1e46e1ed1a5ee0bee27df09f8a5bb",
+      "bytes": 19466,
+      "sha256": "0060bbe1054cf271507ae63caeb830482c32688c6e0a92a1d36a8392d233f8b5",
+      "physical_original": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\docs\\requests\\T900\\rolling-source-preflight\\B-propulsion\\evidence-index.json",
+      "tester_copy": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\docs\\requests\\T178\\testing\\fixed-reference\\evidence-index.json"
+    },
+    {
+      "original_commit": "080de430ab3d987d2c6cbe444e902235e8300cfb",
+      "path": "docs/requests/T900/rolling-source-preflight/B-propulsion/evidence/failure.json",
+      "mode": "100644",
+      "blob": "bb9be4f091d2a8f4f271e343dc0ae18d93e2b428",
+      "bytes": 1178,
+      "sha256": "6fc160da6aa63d60e9e235489683c3ea1bf7c807aadd5a0e587d8a686f18c8c0",
+      "physical_original": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\docs\\requests\\T900\\rolling-source-preflight\\B-propulsion\\evidence\\failure.json",
+      "tester_copy": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\docs\\requests\\T178\\testing\\fixed-reference\\evidence\\failure.json"
+    },
+    {
+      "original_commit": "080de430ab3d987d2c6cbe444e902235e8300cfb",
+      "path": "docs/requests/T900/rolling-source-preflight/B-propulsion/evidence/preflight-run-original.py",
+      "mode": "100644",
+      "blob": "c1ca389981daf475e4af5329e20700f123bfa35f",
+      "bytes": 6747,
+      "sha256": "1b10224dd2b21bf6ae24218e930c655abf7a75ad1fd255e95ae8266747fe5443",
+      "physical_original": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\docs\\requests\\T900\\rolling-source-preflight\\B-propulsion\\evidence\\preflight-run-original.py",
+      "tester_copy": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\docs\\requests\\T178\\testing\\fixed-reference\\evidence\\preflight-run-original.py"
+    },
+    {
+      "original_commit": "080de430ab3d987d2c6cbe444e902235e8300cfb",
+      "path": "docs/requests/T900/rolling-source-preflight/B-propulsion/evidence/resource-slot-pointer.json",
+      "mode": "100644",
+      "blob": "1c3678c6e650742181f90d293041140afa8b3b7c",
+      "bytes": 112,
+      "sha256": "56cd50072c5f8783d49ce743ad72501e2d2191f5a5c8606731f90e18c1a9c281",
+      "physical_original": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\docs\\requests\\T900\\rolling-source-preflight\\B-propulsion\\evidence\\resource-slot-pointer.json",
+      "tester_copy": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\docs\\requests\\T178\\testing\\fixed-reference\\evidence\\resource-slot-pointer.json"
+    },
+    {
+      "original_commit": "080de430ab3d987d2c6cbe444e902235e8300cfb",
+      "path": "docs/requests/T900/rolling-source-preflight/B-propulsion/evidence/supervisor.json",
+      "mode": "100644",
+      "blob": "147c4ea4073cda882c201637f06b9a0d672c6122",
+      "bytes": 945,
+      "sha256": "69db9666c3d1717118a4ec089808b3a32a378a483d4ddcc9d4fca8152e1d91a8",
+      "physical_original": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\docs\\requests\\T900\\rolling-source-preflight\\B-propulsion\\evidence\\supervisor.json",
+      "tester_copy": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\docs\\requests\\T178\\testing\\fixed-reference\\evidence\\supervisor.json"
+    },
+    {
+      "original_commit": "080de430ab3d987d2c6cbe444e902235e8300cfb",
+      "path": "docs/requests/T900/rolling-source-preflight/B-propulsion/evidence/supervisor.log",
+      "mode": "100644",
+      "blob": "744c0f870b3e76658b19f897de145d85381583d4",
+      "bytes": 683,
+      "sha256": "041cab4c7a3cd5909533362171383ed3fd567d687cf239d237c8c5104c6f4c63",
+      "physical_original": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\docs\\requests\\T900\\rolling-source-preflight\\B-propulsion\\evidence\\supervisor.log",
+      "tester_copy": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\docs\\requests\\T178\\testing\\fixed-reference\\evidence\\supervisor.log"
+    },
+    {
+      "original_commit": "080de430ab3d987d2c6cbe444e902235e8300cfb",
+      "path": "docs/requests/T900/rolling-source-preflight/B-propulsion/probe-1/compile.json",
+      "mode": "100644",
+      "blob": "ba1211b6a508db4a0ea97c976640c617966d2114",
+      "bytes": 31807,
+      "sha256": "5854f60f22c60ffec9565c3945bf6544d6323d1ce8f44400076754e905a17127",
+      "physical_original": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\docs\\requests\\T900\\rolling-source-preflight\\B-propulsion\\probe-1\\compile.json",
+      "tester_copy": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\docs\\requests\\T178\\testing\\fixed-reference\\probe-1\\compile.json"
+    },
+    {
+      "original_commit": "080de430ab3d987d2c6cbe444e902235e8300cfb",
+      "path": "docs/requests/T900/rolling-source-preflight/B-propulsion/probe-1/compile.log",
+      "mode": "100644",
+      "blob": "7c99fa0586d6c524b71f7386d03eb4d345a2ddec",
+      "bytes": 150,
+      "sha256": "dfb52997d4b7d49f7105ba25248e895c06479bd8673e858b453ed7386d569529",
+      "physical_original": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\docs\\requests\\T900\\rolling-source-preflight\\B-propulsion\\probe-1\\compile.log",
+      "tester_copy": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\docs\\requests\\T178\\testing\\fixed-reference\\probe-1\\compile.log"
+    },
+    {
+      "original_commit": "080de430ab3d987d2c6cbe444e902235e8300cfb",
+      "path": "docs/requests/T900/rolling-source-preflight/B-propulsion/probe-1/compile.stderr.bin",
+      "mode": "100644",
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "physical_original": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\docs\\requests\\T900\\rolling-source-preflight\\B-propulsion\\probe-1\\compile.stderr.bin",
+      "tester_copy": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\docs\\requests\\T178\\testing\\fixed-reference\\probe-1\\compile.stderr.bin"
+    },
+    {
+      "original_commit": "080de430ab3d987d2c6cbe444e902235e8300cfb",
+      "path": "docs/requests/T900/rolling-source-preflight/B-propulsion/probe-1/compile.stdout.bin",
+      "mode": "100644",
+      "blob": "7c99fa0586d6c524b71f7386d03eb4d345a2ddec",
+      "bytes": 150,
+      "sha256": "dfb52997d4b7d49f7105ba25248e895c06479bd8673e858b453ed7386d569529",
+      "physical_original": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\docs\\requests\\T900\\rolling-source-preflight\\B-propulsion\\probe-1\\compile.stdout.bin",
+      "tester_copy": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\docs\\requests\\T178\\testing\\fixed-reference\\probe-1\\compile.stdout.bin"
+    },
+    {
+      "original_commit": "080de430ab3d987d2c6cbe444e902235e8300cfb",
+      "path": "docs/requests/T900/rolling-source-preflight/B-propulsion/probe-1/identity-after.json",
+      "mode": "100644",
+      "blob": "4e0a86b837dee95991005a8d80218e54e2b98027",
+      "bytes": 197238,
+      "sha256": "4a1d699f06f8ff2876d44832090d2591e6a4bb4d59dee49848b347ce024e69aa",
+      "physical_original": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\docs\\requests\\T900\\rolling-source-preflight\\B-propulsion\\probe-1\\identity-after.json",
+      "tester_copy": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\docs\\requests\\T178\\testing\\fixed-reference\\probe-1\\identity-after.json"
+    },
+    {
+      "original_commit": "080de430ab3d987d2c6cbe444e902235e8300cfb",
+      "path": "docs/requests/T900/rolling-source-preflight/B-propulsion/probe-1/identity-before.json",
+      "mode": "100644",
+      "blob": "e1a6813212ae76a3f13be6ad685dcdc964debc4c",
+      "bytes": 511071,
+      "sha256": "77a333c0c250dff5eac1ae60e4bad949510b3cf671784938c7fed2c25962f6fd",
+      "physical_original": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\docs\\requests\\T900\\rolling-source-preflight\\B-propulsion\\probe-1\\identity-before.json",
+      "tester_copy": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\docs\\requests\\T178\\testing\\fixed-reference\\probe-1\\identity-before.json"
+    },
+    {
+      "original_commit": "080de430ab3d987d2c6cbe444e902235e8300cfb",
+      "path": "docs/requests/T900/rolling-source-preflight/B-propulsion/probe-1/public-helper.json",
+      "mode": "100644",
+      "blob": "3e99d162dc17c7ead03b4e969209483251ed5bd1",
+      "bytes": 1552,
+      "sha256": "7b93f573961ab05db9f3601d003116d006aa6126b565177b30242b2fa8f92d31",
+      "physical_original": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\docs\\requests\\T900\\rolling-source-preflight\\B-propulsion\\probe-1\\public-helper.json",
+      "tester_copy": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\docs\\requests\\T178\\testing\\fixed-reference\\probe-1\\public-helper.json"
+    },
+    {
+      "original_commit": "080de430ab3d987d2c6cbe444e902235e8300cfb",
+      "path": "docs/requests/T900/rolling-source-preflight/B-propulsion/probe-1/public-helper.log",
+      "mode": "100644",
+      "blob": "c2362ad007235b684bf592391ec00197248cbf3b",
+      "bytes": 448672,
+      "sha256": "346b55b0372946295f96ddecd56aacca836b9fb7202f544d70f4e887738456aa",
+      "physical_original": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\docs\\requests\\T900\\rolling-source-preflight\\B-propulsion\\probe-1\\public-helper.log",
+      "tester_copy": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\docs\\requests\\T178\\testing\\fixed-reference\\probe-1\\public-helper.log"
+    },
+    {
+      "original_commit": "080de430ab3d987d2c6cbe444e902235e8300cfb",
+      "path": "docs/requests/T900/rolling-source-preflight/B-propulsion/probe-1/public-helper.stderr.bin",
+      "mode": "100644",
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "physical_original": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\docs\\requests\\T900\\rolling-source-preflight\\B-propulsion\\probe-1\\public-helper.stderr.bin",
+      "tester_copy": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\docs\\requests\\T178\\testing\\fixed-reference\\probe-1\\public-helper.stderr.bin"
+    },
+    {
+      "original_commit": "080de430ab3d987d2c6cbe444e902235e8300cfb",
+      "path": "docs/requests/T900/rolling-source-preflight/B-propulsion/probe-1/public-helper.stdout.bin",
+      "mode": "100644",
+      "blob": "c2362ad007235b684bf592391ec00197248cbf3b",
+      "bytes": 448672,
+      "sha256": "346b55b0372946295f96ddecd56aacca836b9fb7202f544d70f4e887738456aa",
+      "physical_original": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\docs\\requests\\T900\\rolling-source-preflight\\B-propulsion\\probe-1\\public-helper.stdout.bin",
+      "tester_copy": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\docs\\requests\\T178\\testing\\fixed-reference\\probe-1\\public-helper.stdout.bin"
+    },
+    {
+      "original_commit": "080de430ab3d987d2c6cbe444e902235e8300cfb",
+      "path": "docs/requests/T900/rolling-source-preflight/B-propulsion/probe-1/resource-slot-pointer.json",
+      "mode": "100644",
+      "blob": "5a467d2745f2b2989aad13488e3fe52bba086e6b",
+      "bytes": 112,
+      "sha256": "c8b5e936aaa6efef692f7ea4fe034bd4b53351f12f0e06a0b31683a8acca548e",
+      "physical_original": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\docs\\requests\\T900\\rolling-source-preflight\\B-propulsion\\probe-1\\resource-slot-pointer.json",
+      "tester_copy": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\docs\\requests\\T178\\testing\\fixed-reference\\probe-1\\resource-slot-pointer.json"
+    },
+    {
+      "original_commit": "080de430ab3d987d2c6cbe444e902235e8300cfb",
+      "path": "docs/requests/T900/rolling-source-preflight/B-propulsion/probe-1/result.json",
+      "mode": "100644",
+      "blob": "e3a40c151911dfadcc63b4a73844c9d812d88552",
+      "bytes": 3154,
+      "sha256": "6a5f3e455e6846c1a88da673948ed0ae995a656258c04097394f4bbd18007c3c",
+      "physical_original": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\docs\\requests\\T900\\rolling-source-preflight\\B-propulsion\\probe-1\\result.json",
+      "tester_copy": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\docs\\requests\\T178\\testing\\fixed-reference\\probe-1\\result.json"
+    },
+    {
+      "original_commit": "080de430ab3d987d2c6cbe444e902235e8300cfb",
+      "path": "docs/requests/T900/rolling-source-preflight/B-propulsion/probe-1/slot-release.json",
+      "mode": "100644",
+      "blob": "83b1d044787b385ba8185906c4b64926bd15b382",
+      "bytes": 1015,
+      "sha256": "90fb0667f60230b2dfc5028192c60ece535d5aa7b871268a1d5c057825561d66",
+      "physical_original": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\docs\\requests\\T900\\rolling-source-preflight\\B-propulsion\\probe-1\\slot-release.json",
+      "tester_copy": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\docs\\requests\\T178\\testing\\fixed-reference\\probe-1\\slot-release.json"
+    },
+    {
+      "original_commit": "080de430ab3d987d2c6cbe444e902235e8300cfb",
+      "path": "docs/requests/T900/rolling-source-preflight/B-propulsion/probe-1/supervisor.json",
+      "mode": "100644",
+      "blob": "2d120ce226e0be0fb7a44ced16add4dbf00e0cdb",
+      "bytes": 941,
+      "sha256": "8c32ee3e518fdffb81b799d28f81afaee34343d6330f58aece3bd0282c0f2397",
+      "physical_original": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\docs\\requests\\T900\\rolling-source-preflight\\B-propulsion\\probe-1\\supervisor.json",
+      "tester_copy": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\docs\\requests\\T178\\testing\\fixed-reference\\probe-1\\supervisor.json"
+    },
+    {
+      "original_commit": "080de430ab3d987d2c6cbe444e902235e8300cfb",
+      "path": "docs/requests/T900/rolling-source-preflight/B-propulsion/probe-1/supervisor.log",
+      "mode": "100644",
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "physical_original": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\docs\\requests\\T900\\rolling-source-preflight\\B-propulsion\\probe-1\\supervisor.log",
+      "tester_copy": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\docs\\requests\\T178\\testing\\fixed-reference\\probe-1\\supervisor.log"
+    },
+    {
+      "original_commit": "080de430ab3d987d2c6cbe444e902235e8300cfb",
+      "path": "docs/requests/T900/rolling-source-preflight/B-propulsion/run.py",
+      "mode": "100644",
+      "blob": "4bccb6682937c0850baf37c8343b3ac3c0e3c09e",
+      "bytes": 6747,
+      "sha256": "e849f896bc929cca457b8f819644d7da59bec7f2d8ca058f12f08064afce6e00",
+      "physical_original": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\docs\\requests\\T900\\rolling-source-preflight\\B-propulsion\\run.py",
+      "tester_copy": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\docs\\requests\\T178\\testing\\fixed-reference\\run.py"
+    },
+    {
+      "original_commit": "080de430ab3d987d2c6cbe444e902235e8300cfb",
+      "path": "docs/requests/T900/rolling-successor-B.md",
+      "mode": "100644",
+      "blob": "c2a2935ed5fb42d730637bf8d03ed578e4d0109c",
+      "bytes": 13308,
+      "sha256": "34619483515bf3aa11febb221a1b5daf9794a550bc73d3e0b29e61dd87aef602",
+      "physical_original": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\docs\\requests\\T900\\rolling-successor-B.md",
+      "tester_copy": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\docs\\requests\\T178\\testing\\fixed-reference\\rolling-successor-B.md"
+    }
+  ]
+}
