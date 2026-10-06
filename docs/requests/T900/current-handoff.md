@@ -137,7 +137,11 @@ union4656/实际Imported29457041B、事后重建temporary80591144B，明确非li
 defaultValue；冻结Import仅核unit引用，definition加载TryGetProperty默认可缺，NativeOptionalNumber同。
 skill实例由Types/原request生成真实state，双方Effects无dogma无row；所有其他ordered rows身份不省。
 1126defs的数据缺省查询与publicAnalyze/Compile真实结果须新独立controls验证，不预设public成功。
-两个newcase不计原117，63.8MB峰值仅规划；后续fixed/minbuild/独立engine scope未完成。
+两个newcase不计原117，63.8MB峰值仅规划。AO1已明示条件engine grant：fixed新增case/必要minbuild后
+2仅审新增mutation/assert/summary/精确计数预算，通过可expected2/120s/128fixture192whole+32run/
+256MiB/最多2store正常queue，无须再次grant；第一删3435dogma，第二继承删除并仅另删default317。
+Frozen SDE_ATTRIBUTE_MISSING与Native ValueMissing/None/unit分别核，不称跨层fallback相同或开allowlist。
+原metadata最多6既有grant优先；4自身不并发两个命令，不扩阶段或原117名额。
 197新增hidden3+overlap9精确f572 mode/blob及physical12/12已独立核，99原审查不重复。
 8ef保producerf8bb/Recording1b98完整Plan/null/Data一次links；abf build6.984s零警告错误，
 两discovery各精准1。dc793 runner全executed计数门槛已审；实际8ef/a945两run原回执/TRX/slot实核：
