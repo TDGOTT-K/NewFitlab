@@ -1,5 +1,6 @@
 Status: affected1 executed under AO1 single-case grant; new e49 writer review prerequisite was missed.
-Actual e49/b92ef331 is1PASS/5.969s/sourceSame; review of the new writer remains separate and pending.
+Actual e49/b92ef331 is1PASS/5.969s/sourceSame; worker2 completed incremental post-review PASS.
+This is after execution, not prior approval; the missed prerequisite remains explicitly recorded.
 No further native launch. This success did not exercise writer quota/failure/guard/cancellation.
 Natural-B/Host-first remain unstarted after Natural-A FAIL. Original proof c23a079 retains f287/7596
 three PASS plus one FAIL; no result is replaced. Producer f8bb712 unchanged.
@@ -58,5 +59,7 @@ leaving26074947B for logs/receipts within original256MiB, no new store planned o
 Actual new4147B (readonly store-use132B, log/TRX4015B), cumulative108146928B excluding its own
 result.json as in original receipt convention. Later launches must add that receipt's size too.
 Stop reason null, monitor peak108146928B; slot7a7f6721 finished, no active command. Original FAIL kept.
-The worker explicitly reported the missed e49 incremental review to AO1/2; old review is not claimed
-to cover e49, and actual PASS is not retroactive approval or failure-quota validation.
+Worker2 independently checked the e49 pre-write quota/exception/marker paths and original build,
+result/TRX/finished slots after execution. No effect on successful assertions or return semantics was found.
+The worker reported the missed prerequisite to AO1/2; post-review is not prior approval or dynamic
+failure-quota/cancellation validation. Original failure and unstarted B/Host remain unchanged.
