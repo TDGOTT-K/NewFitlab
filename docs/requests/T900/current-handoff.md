@@ -39,6 +39,9 @@ fc4f4bb旧67 control保原modifier输入，精确STATIC_UTILITY_EFFECT/detail/so
 195隔离tests固定b0482bd/src50418完整相同，buildc0a6零警告错误，自然21PASS/Boundary104PASS。
 Host030bd26日志显示12PASS，但磁盘满使result/TRX零字节，无正式完整回执，仍未闭合；原失败保留。
 191原6b22 Boundary22/74及52断言FAIL与后继78ae磁盘满IO失败分别保留，不冒阶段稳定。
+原6b22 TRX的52失败全部停PublicExceptions:138 Assert.Null(Analysis)，实际返回非空分析；
+属于公开层期望错误，未执行到的Native身份断言不冒PASS。修订仍须全ordered coverage/firsterror/
+sourceSame/noPlan，并精确区分缺TypeDogma无coverage及无DeclaredState的null契约。
 193独立actual0f1afc9/srcbd7caf同pin121/121（13/96/12），build41b0零警告错误，test28c4
 91.359s/zeroFailSkip，旧11/13、87/93与compile失败保留；不回填e76阶段，不重复该namespace。
 秘书已按已有授权删除旧T178 validation-round4；archive ref仅保源码身份，不含可读旧raw。
@@ -48,3 +51,6 @@ D回升不自动恢复，须先核增量存储/增长预算并由AO1明确恢复
 NewFitlab-storage-recovery-20261007-0122/T191-testing-runtime：9523files/26948118183bytes，
 逐路径长度mismatch0；旧D路径不存在，日志/TRX/源码/oracle原处不动，原回执不回写、不搬回D。
 195→198保持现prepared树，无新checkout/store副本；T198 productionprobe非native结果。
+当前4仅获准T191 fixture/minbuild及一个代表方法<=4case/120s/整轮新输出<=256MiB；
+3单独修T179 CloakingSkill成功完整Data重复落盘，默认成功按需/失败保全且身份断言全执行。
+两者fixed增量、真实输出增长及代表回执待审；上述窄范围不解除其他native/store/fullstage暂停。
