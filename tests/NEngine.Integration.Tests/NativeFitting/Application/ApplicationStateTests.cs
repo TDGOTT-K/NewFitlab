@@ -120,6 +120,19 @@ public sealed class ApplicationStateTests
             Assert.Equal("Energy effect differs from the admitted source binding.", detail.Detail);
             Assert.Same(row.EffectSource, detail.Source); Assert.Null(row.TargetCount);
         }
+        else if (effect is 6425 or 6427)
+        {
+            // The same malformed group20 controls now reach their precise source metadata refusals.
+            var expected = effect == 6425 ? "EVE_EWAR_METADATA" : "EVE_SENSOR_BOOST_METADATA";
+            Assert.Equal(expected, result.Error!.Code);
+            Assert.Equal(EveOrdinaryEffectFailure.Declaration, result.Error.Category);
+            var detail = Assert.IsType<EveDeclarativeEffectError>(result.Error.Declaration);
+            Assert.Equal(effect == 6425
+                ? "Targeted effect metadata differs from the current verified source binding."
+                : "Remote sensor source metadata differs from admitted rules.", detail.Detail);
+            Assert.Equal(expected, detail.Code); Assert.Equal($"effects[{effect}]", detail.Path);
+            Assert.Same(row.EffectSource, detail.Source); Assert.Null(row.TargetCount);
+        }
         else Assert.Equal("ORDINARY_SPECIAL_CAPABILITY_UNSUPPORTED", result.Error!.Code);
     }
 
