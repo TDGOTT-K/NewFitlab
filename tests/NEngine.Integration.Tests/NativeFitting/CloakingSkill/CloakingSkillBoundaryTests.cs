@@ -39,7 +39,12 @@ public sealed class CloakingSkillBoundaryTests
             Assert.Equal(error, row.Error!.Code);
             Assert.Equal(actual.Coverage.ToList().IndexOf(row), row.Error.CoverageIndex);
             Assert.Equal(EveOrdinaryEffectState.Unsupported, row.State);
-            Assert.Contains(observed.Analysis.Errors, e => e.Code == error);
+            var frozen = Assert.Single(observed.Analysis.Coverage, c => c.EffectId == 848);
+            Assert.Equal(error, frozen.Reason);
+            var failure = JsonNode.Parse(File.ReadAllBytes(Path.Combine(f.Output, "public-compile-failure.json")))!;
+            Assert.Equal("Only admitted, resource-valid fixed fitting graphs can be compiled.",
+                failure["Message"]!.GetValue<string>());
+            Assert.Null(failure["Details"]); Assert.Null(failure["Issues"]);
             Assert.Equal(actual.Coverage[^1].EffectId, observed.Analysis.Coverage[^1].EffectId);
             Assert.True(actual.Coverage.Count > actual.Error.CoverageIndex);
         }

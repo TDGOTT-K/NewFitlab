@@ -3,6 +3,7 @@ using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.Json.Serialization;
+using NEngine.Admission.EveStaticData;
 using NEngine.Core;
 using NEngine.Core.Data;
 using NEngine.Core.Dogma;
@@ -106,8 +107,26 @@ internal sealed class CloakingSkillReference
 
     internal static string Json(object? value) => JsonSerializer.Serialize(value, Options());
     internal static void Save(string output, string name, object? value)
-        => File.WriteAllText(Path.Combine(output, name), Json(value), new UTF8Encoding(false));
+    {
+        var options = Options(); var identity = Path.Combine(output, "admitted-data-identity.json");
+        if (name is not ("admitted-data.json" or "admitted-data-identity.json") && File.Exists(identity))
+            options.Converters.Add(new DataLink(JsonNode.Parse(File.ReadAllBytes(identity))!));
+        File.WriteAllText(Path.Combine(output, name), JsonSerializer.Serialize(value, options), new UTF8Encoding(false));
+    }
     private static JsonSerializerOptions Options() => new() { Converters = { new Bits() } };
+    // Retain complete admitted data once, rather than repeating it through every plan in a single observation.
+    private sealed class DataLink(JsonNode identity) : JsonConverter<AdmittedEveStaticData>
+    {
+        public override AdmittedEveStaticData Read(ref Utf8JsonReader reader, Type type, JsonSerializerOptions options)
+            => throw new NotSupportedException();
+        public override void Write(Utf8JsonWriter writer, AdmittedEveStaticData value, JsonSerializerOptions options)
+        {
+            Assert.True(JsonNode.DeepEquals(JsonNode.Parse(Json(value.Binding)), identity["Binding"]));
+            Assert.Equal(value.SubsetSha256, identity["SubsetSha256"]!.GetValue<string>());
+            Assert.Equal(value.SourceManifestSha256, identity["SourceManifestSha256"]!.GetValue<string>());
+            identity.WriteTo(writer, options);
+        }
+    }
     private sealed class Bits : JsonConverter<double>
     {
         public override double Read(ref Utf8JsonReader reader, Type type, JsonSerializerOptions options)
