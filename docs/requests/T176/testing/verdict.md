@@ -70,7 +70,7 @@ and repaired T175 mappings01301d21cbb52a0a5eea2f58fdf0bb9577922149/
 4c0f8dc079b436f088a27ca608642816693250f8 remain separate inherited roles.
 The original175 delivery8c5/1a538 lineage and both old93/377 proof trees remain untouched.
 
-Seven NEW literal files (all below the existing allowed Bay dirs):
+Eight NEW literal files (all below the existing allowed Bay dirs):
 
 - Host/Static/Ordinary/EmptyDroneBay/ApprovedEmptyDroneBayFixture.cs
 - Host/Static/Ordinary/EmptyDroneBay/ApprovedEmptyDroneBayChecks.cs
@@ -79,6 +79,7 @@ Seven NEW literal files (all below the existing allowed Bay dirs):
 - Host/Static/Ordinary/EmptyDroneBay/ApprovedEmptyDroneBaySessionTests.cs
 - Host/Static/Files/Ordinary/EmptyDroneBay/ApprovedEmptyDroneBayFileTests.cs
 - Cli/Ordinary/EmptyDroneBay/ApprovedEmptyDroneBayCliTests.cs
+- Cli/Ordinary/EmptyDroneBay/ApprovedEmptyDroneBayProcess.cs
 
 All have prefix tests/NEngine.Integration.Tests/. Original five Bay files/sixteen migrations remain exact objects.
 Own direct helper paths/APIs and fixed source identity are declared in approved-reference-plan.md before use.
@@ -98,4 +99,27 @@ New nonempty Integration filters, sequential timeout120 only after explicit AO g
 - FullyQualifiedName~EmptyDroneBay.ApprovedEmptyDroneBayCliTests (planned9, both commands each)
 
 Prepare, Integration dev-build and validation-local Cli dev-build are prerequisite bounded commands.
-New code/test/validation SHAs will be delivered after commit; source/code identity maps accompany the handoff.
+Original formal code/test HEADccce1738a6693ac770f785b4149b9a4dadb5dae8 remains preserved.
+approved-reference-lineage.json records full5829 reference composition, nine new role paths, both original/mapped
+T175 seventeen-path test roles, original/mapped T176 twenty-three-path roles and original two-path production role.
+Twelve exact inherited helper mode/blob consumes are recorded. Native execution has not started at this pin.
+Repaired code/test/validation HEAD672fd53577ade8e61ac3b48d2849ea5791bd3805, parent originalccce.
+Static review identified inherited helper text-decoding stderr as incompatible with raw-byte formal evidence.
+The NEW approved helper copies both binary BaseStreams, records actual exit/original raw hashes/runtime files,
+and checks persisted original bytes. Only the new approved CLI caller and own helper declaration changed;
+the old five Bay files, sixteen migrations and inherited EmptyDroneBayProcess remain exact objects.
+approved-reference-repaired-lineage.json separately records all ten new role paths, three-path repair,
+eleven actual inherited helper consumes plus the new helper object; the removed consume remains historical.
+
+Original diagnostic execution only (before source repair, no tests):
+
+- prepare PASS SDK10.0.401, .tools/environment/32b0ee9fbf854bb293108a745a256555/result.json
+  SHAed425dc7446b570f9332cecdaa932c9efd67220237b1522e48279d7502ff4c73.
+- Integration dev-build PASS exit0,35.891s, zero warnings/errors at originalccce:
+  artifacts/probes/224e3b8da94d4d2fbec6fccebacae4b4/result.json
+  SHA45067351f6d8d560439d4b72d202f3a8e2d9a3b21e2bd5fabf384abd4d8409c4.
+  Complete13735-file pre/post maps equal, digest482ba29b976ef399cada8310ebf2ac6d31759f39427c3f5d09e9d6587e2d93e7.
+
+All original diagnostics and versions remain; no original four filters ran or passed claim arose.
+All four formal filters will run together on the repaired pin after its explicit AO grant.
+Metadata-only evidence refs descend the actual code pin without switching the queued validation checkout.
