@@ -1,11 +1,15 @@
 # 当前引擎接手
 
 当前T191前瞻native范围只剩原Complete_metadata五keys：falloffAttributeID/resistanceAttributeID/
-fittingUsageChanceAttributeID/group/direct-skill。有效提交为本段及T191卡/tasks.native_scope的同一提交，
+fittingUsageChanceAttributeID/group/direct-skill。卡/tasks.native_scope有效提交6611a30068fe07f07d239821a5f05d5768a4b3f8，
 仅影响其后的动作；owner4/原T178author/十CS与自身testing写域不变。fixed selector/discovery/
 必要minbuild/实际raw31与contentkeys/Importtemporary及累计budget增量review PASS后可按AO1
-既授条件一次expected5/fixture5/capture0/120s/128fixture192whole+32run/256累计/free1GiB正常queue。
-若不fit先缩为reviewed subset且expected/fixture一致，遗漏行继续hold，不自动第二命令；
+既授条件仅一次reviewed subset<=3，expected/fixture等于实际selected，capture0/120s/
+128fixture192whole+32run/256累计/free1GiB正常queue；五/四不得launch。三也须以currentprior+
+actualselected Importtemporary规划+日志/receipt余量重算，新build unique增长/discovery/prep全计入。
+旧prior122342136+三例规划72350000=194692136B，距192guard201326592尚6634456B；
+这不是现live账本或峰值证明，新增compile等费用和余量不足就缩二/一，review前不launch。
+遗漏行继续hold，不自动第二命令；
 其他19/Host9/full117/fullstage hold。carry122342136B及全部新prep/build/receipts，不reset或重controls/六PASS。
 T191首6 actuala049/C#5acf/index4dbfa593/testa33da935原result/log/TRX/index/audit已独立消费：
 slot4c9e9518finished/errornull，6/6PASS14.141s/exit0/non-timeout/zeroFailSkip/PID36828/head同。
