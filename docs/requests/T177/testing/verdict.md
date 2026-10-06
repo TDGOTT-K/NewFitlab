@@ -9,5 +9,16 @@ artifacts/probes/37eb19169abe4b5282785e5267176816/result.json failed with exit1,
 zero warnings and eight test compilation errors. No tests ran on that version. The failure is preserved.
 
 Own test repair reads Scope from the public qualification result and uses predicate overloads of
-Assert.Single required by xUnit2031. No production defect is inferred. Repaired execution is pending;
-the fixed natural public preflight6894f15 demonstrates reference feasibility only. No product PASS is claimed.
+Assert.Single required by xUnit2031. Its author commit is cc95d7fc9a2f856aa0f46800a664290c0af8dcd4;
+round2 actual combination is ae3fe141df7762f8a2402b6487f47c34d5c92ef3. Prepare
+283da6ac75094ac6b177d9cda3ab7214 and Integration buildcdf3d013001b4598ad7822a5d7f21e30 passed;
+the build took24.375s with zero warnings/errors. First filter receipt
+2d7ce235df304867b6bf853f310c9183 timed out at120.016s, exit1, no complete TRX (actual counts zero).
+Its original log records a test comparator error on the nonempty declaration source280: Explain
+incorrectly assumed all1851 edges source293. Round2 and all its original raw evidence remain fixed.
+
+The next repair derives the explanation source key from the frozen public edge and reuses only
+SHA256-identical immutable task-local Store imports. Every case keeps all31 original/derived files,
+occurrences, archive, independent public calls and complete assertions. Remaining round2 filters were
+not started. No production defect is inferred; repaired execution is pending. The fixed natural public
+preflight6894f15 demonstrates reference feasibility only. No product PASS is claimed.

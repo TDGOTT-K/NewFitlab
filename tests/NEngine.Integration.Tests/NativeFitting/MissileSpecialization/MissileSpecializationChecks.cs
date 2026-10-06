@@ -213,8 +213,10 @@ internal static class MissileSpecializationChecks
             && e.ReplayEvent.Kind == AttributeReplayKind.Source))
         {
             var edge = action.Modifier!.Edge;
-            StaticDataFixture.Bits(expected.BaseTraces![edge.SourceId + "/293"].Value, action.ReplayEvent.Result);
-            Assert.Equal(new AttributeKey(edge.SourceId, 293), action.RelatedKey);
+            var publicEdge = expected.Snapshot!.Graph.Modifiers.Single(e => e.Id == edge.Id);
+            var key = publicEdge.SourceId + "/" + publicEdge.SourceAttribute;
+            StaticDataFixture.Bits(expected.BaseTraces![key].Value, action.ReplayEvent.Result);
+            Assert.Equal(new AttributeKey(publicEdge.SourceId, publicEdge.SourceAttribute), action.RelatedKey);
         }
     }
 }
