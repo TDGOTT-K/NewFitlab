@@ -9,6 +9,8 @@ Next-eight execution: `d5d31e7fd61310273c43d9b93a76f6793c743394`; runner exact `
 Its effective scope is `a78eb19a875dd08f35cc7786f460cbbc11a852ff`.
 Next-sixteen execution: `876c5d635a78003a3bdff89ad0cd1febe03e5184`; runner exact `995493aa`.
 Its effective scope is `5e50219f8c12eaa9abccd6aeea6cc7ba5286a44a`.
+Next-fifteen execution: `4fcd4d0dafb44ac1be001247573bd6d93aa8ec3a`; runner exact `8fc52193`.
+Its effective scope is `911450d799407c19f2571b44b15866f5429c7bbf`.
 Read-only producer: `14f47e0039ab96afe0b958cd202274b4b645b55b`.
 Helper mode100644/blob131a5ac434f220d3d5426f981ae5f024f1f52d6b and spec
 mode100644/blob4bc98424f1e73b971936d93c0f7278c239c8e5e7 match producer exactly.
@@ -49,7 +51,7 @@ Slot5be2382c805e4ac88db317142b577932 is finished; parent PID42316 and child49544
 Frozen public Compile/direct and exported EvaluateBase, native CompileExpanded plus Evaluate/Explain fullroots,
 64bits,AST/edges,source identity and repaired skill280/declared-state assertions executed. Success emitted no
 runtime diagnostic or store; frozen fullstore remained read-only.
-The additional four/eight/sixteen natural batches below passed independently. No boundary, controlled or Host native
+The additional four/eight/sixteen/fifteen natural batches below passed independently. No boundary, controlled or Host native
 case ran; these bounded results are not full candidate acceptance.
 
 The original first attempt23c7/a6dadf41 remains1FAIL/24.078s, frozen skill coverage rejected before Native.
@@ -98,6 +100,19 @@ Slot445dcc253a014f749cec120d2a4f7e18 is finished/errornull, parent PID47148/chil
 Launch ledger68,062,240B/free26,145,538,048B; runtime/store0+log638+TRX29378=30016B;
 receipt19380B is additional, giving68,111,636B before metadata. Sampled peak new bytes30016;
 guard/quota/failure capture/cancellation were not triggered. No C# changes or repeated build.
-The repaironce and next-four/eight/sixteen grants have been consumed. Twenty-nine distinct natural rows
-passed across separate original receipts; first FAIL remains. No automatic retry or additional native scope.
+Next-fifteen receipt is `next-fifteen-runs/test-fcd403cc9bbc495ebcd7ef6708e7f6ad/result.json`.
+Original types40691/40692/40693, hull638, each ran the same four original states as next-eight;
+the other three rows were `(580,true,true,true)`, `(580,false,false,false)` and `(40694,false,false,true)`.
+Strict total/executed/passed15, every failure/skip/error counter0, exact fifteen full names, exit0 in16.422s,
+no timeout/stop/partial; source and all five binaries unchanged. Preserved SHA/fullname bindings excluded
+all previous29 PASS rows; the disjoint union equals the original44-row Natural matrix. Fullroots/64bits/
+AST/edges/source identity/declared-state assertions executed unchanged, without a C# edit or repeated build.
+Slot e9148ceb03f64cd1ba90eca1b1f38cd9 is finished/errornull, parent PID15856/child40544.
+Launch ledger68,156,234B/free26,114,359,296B; runtime/store0+log638+TRX27657=28,295B;
+receipt19,074B is additional, yielding68,203,603B before verdict/plan metadata. Its physical SHA256 is
+`86a7d8cf7f25aeeacca6412c9d98021063c26f21b2fa04c5548ba8a87a5dd09e`.
+Peak sampled new bytes28,295; quota/guard/failure capture/cancellation were not triggered.
+The repaironce and next-four/eight/sixteen/fifteen grants are consumed. Forty-four distinct Natural matrix rows
+passed across separate original receipts; first FAIL remains. The six related tests, Boundary66 and Host14
+are unexecuted; no full130 or candidate acceptance. No automatic retry or additional native scope.
 T197 B4/affected1/original failure/two capacity cases are preserved; Host/Metadata/Attribute stay held.
