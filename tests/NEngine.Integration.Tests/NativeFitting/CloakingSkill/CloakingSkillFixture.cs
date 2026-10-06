@@ -78,6 +78,16 @@ internal sealed class CloakingSkillFixture
         File.WriteAllBytes(Path.Combine(Output, "request-original.json"), OriginalRequest);
         File.WriteAllBytes(Path.Combine(Output, "manifest.json"), Files.ManifestBytes);
         CloakingSkillReference.Save(Output, "admitted-data.json", Data);
+        CloakingSkillReference.Save(Output, "admitted-record-index.json", new
+        {
+            Path = "admitted-data.json",
+            Sha256 = StaticDataFixture.Hash(File.ReadAllBytes(Path.Combine(Output, "admitted-data.json"))),
+            Records = Data.Records.Select((record, index) => new
+            {
+                record.Table, record.Id, Index = index, Pointer = "/Records/" + index,
+                Sha256 = StaticDataFixture.Hash(Encoding.UTF8.GetBytes(CloakingSkillReference.Json(record)))
+            })
+        });
         CloakingSkillReference.Save(Output, "admitted-data-identity.json", new
         {
             Data.Binding, Data.SubsetSha256, Data.SourceManifestSha256,
