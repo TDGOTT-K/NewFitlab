@@ -177,7 +177,7 @@
       "正式AO已由新Sol主控接管，AO负责派工/队列，Sol负责监督/阻塞/串行集成/接受；旧board与旧自动化保持停用",
       "T150至T172已接受；历史3071（三TRX10/2880/181）不替代current，原树/失败/捕获保留",
       "T173已专项审查、精确集成并接受，main默认Scope5；build-7518d89ea756、dotnet-a84f2365cd7d3113/3113、handoff-5c19d423032f绑定真实接受记录",
-      "T174来源修复已交，完整实际SDK引用/Analyzer/运行身份与正式九例manifest仍须具体核验批准，prior不追认",
+      "T174 round16完整来源/九例/5749成员已独立审查，通过board1303批准并在AO参考树机械发布manifest6f41b0e6；独立Consumer与正式接受待闭合，prior不追认",
       "T175固定组合已登记submitted并精确集成，开发验证93次执行通过；T176正式卡/机器图已登记，175+176最终接受仍须具体获批接受174与完整主线证据",
       "只用gpt-6.1-sol，固定SDK/原锁/audit/64位/来源/门控不变；完整断点见board，存储恢复定位保留"
     ],
@@ -199,7 +199,7 @@
         "Original upgrade substitute records remain; later Sol runtime/transport is separately recorded by board.",
         "Frozen AO delivery tools passed 376 tests at ca2902f; current is checked by board.",
         "3071 numeric assertions are historical; later tooling changes do not imply new numeric validation.",
-        "T173 is accepted at its fixed main HEAD; later T175 integration remains unaccepted and T174 remains unapproved.",
+        "T173 is accepted; T175 integration remains unaccepted. T174 exact round16 reference is approved and published in its AO tree, with consumer/main acceptance pending.",
         "Actual production throughput and complete product performance are not measured."
       ]
     }
