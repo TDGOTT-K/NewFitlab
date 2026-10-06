@@ -157,7 +157,7 @@ public sealed class ApplicationStateTests
     [Theory]
     [InlineData(4921)] [InlineData(6063)] [InlineData(4928)] [InlineData(6484)]
     [InlineData(12916)] [InlineData(67)]
-    public void PostGateSpecialsAreInactiveUntilSelectedThenExplicitlyUnsupported(int effect)
+    public void PostGateSpecialsPreserveInactiveAndExactActiveRefusal(int effect)
     {
         var files = ApplicationFixture.Files(effect, 1);
         using var inactive = new EffectFixture(files, ApplicationFixture.Request());
@@ -168,7 +168,20 @@ public sealed class ApplicationStateTests
         using var active = new EffectFixture(ApplicationFixture.Files(effect, 1),
             ApplicationFixture.Request(active: true));
         var on = EveOrdinaryEffectApplication.Compile(active.Plan, active.Data);
-        Assert.Null(on.Plan); Assert.Equal("ORDINARY_SPECIAL_CAPABILITY_UNSUPPORTED", on.Error!.Code);
+        Assert.Null(on.Plan);
+        if (effect == 67)
+        {
+            Assert.Equal("STATIC_UTILITY_EFFECT", on.Error!.Code);
+            var row = Assert.Single(ApplicationFixture.OrdinaryCoverage(on));
+            Assert.Equal(EveOrdinaryEffectState.Unsupported, row.State); Assert.Null(row.TargetCount);
+            Assert.Equal("STATIC_UTILITY_EFFECT", row.Error!.Code);
+            var detail = Assert.IsType<EveDeclarativeEffectError>(row.Error.Declaration);
+            Assert.Equal("effects[67]", detail.Path);
+            Assert.Equal("A default module operation without static modifier metadata is required.", detail.Detail);
+            Assert.Same(row.EffectSource, detail.Source);
+            Assert.Same(active.Data.Effects.Single(e => e.Record.Id == 67).Record, row.EffectSource);
+        }
+        else Assert.Equal("ORDINARY_SPECIAL_CAPABILITY_UNSUPPORTED", on.Error!.Code);
     }
 
     [Fact]
