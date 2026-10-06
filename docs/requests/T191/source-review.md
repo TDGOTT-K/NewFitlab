@@ -96,9 +96,13 @@ Next four-case selector atbc5/ccb5 maps exactly to those original methods, prese
 Analysis diagnostics/Compile coverage and complete Native ordered rows/identity/noPlan. Import refund
 retains measured actual bytes and returns only unused reserved upper after successful import and store
 metadata writes; any exception retains the reservation. Unchanged55dc monitor/counter gate applies.
-Concrete prelaunch summary blocker remains atccb5: Save compares public-analysis/public-compile-exception/
-native-application without the .json suffix, while actual Reference calls contain .json, leaving all
-three diagnostics null. Worker4 has the exact correction request plus a bounded check that successful
-summary does not duplicate full record Sources. No four-case execution PASS is claimed here; await
-only that fixed delta and necessary compile, not a new scope permission. Original failure capture and
-all complete comparison assertions must remain intact.
+The original ccb5 summary blocker was Save's missing .json suffix, leaving all three diagnostics null.
+Fixed1828a455764e82840de3fcce3d93e12809065e82 now matches actual Reference filenames and serializes
+the complete ordered public Coverage/Errors/Warnings, Compile exception and native Coverage/Error/State/
+Skill without Plan/Data expansion. SuccessRecordIdentity checks real reference TryGet/Same, index/table/
+id/standaloneSHA/completeRecordsSHA, explicitly fullFilesPersisted=false with no fake file links or raw
+restoration claim. Complete failure capture and all assertions are unchanged; production, Boundary,
+Reference and monitor runner diff are empty. Original build08ad3f7f actual/head_after1828 exit0/7.140s,
+zero warnings/errors/runtime delta0 and slot5c002 finished/errornull independently read. Bounded review
+PASS sent directly to4 for AO1's exact four-row method selector/expected4/fixture4/capture0/120s/256MiB,
+192MiB total guard/32MiB run guard. No four-case native PASS, cancellation or full117 claim yet.
