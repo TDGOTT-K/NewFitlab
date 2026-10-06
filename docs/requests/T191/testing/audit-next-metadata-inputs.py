@@ -1,4 +1,5 @@
 """Read archived raw31/manifest/ZIP only; bind selected content without engine execution or large writes."""
+import argparse
 import hashlib
 import json
 import struct
@@ -9,6 +10,11 @@ ROOT = Path(__file__).resolve().parents[4]
 ARCHIVE = Path("C:/Users/23779/AppData/Local/Temp/NewFitlab-storage-recovery-20261007-0122/T191-testing-runtime")
 FIXTURE = ROOT / "tests/fixtures/eve-static-data"
 FIELDS = ("electronicChance", "propulsionChance", "disallowAutoRepeat", "isAssistance", "isWarpSafe", "isOffensive")
+parser = argparse.ArgumentParser()
+parser.add_argument("--last-five", action="store_true")
+args = parser.parse_args()
+if args.last_five:
+    FIELDS = ("falloffAttributeID", "resistanceAttributeID", "fittingUsageChanceAttributeID", "group", "direct-skill")
 MANIFEST = (FIXTURE / "manifest.json").read_bytes()
 original = json.loads(MANIFEST)
 
@@ -35,11 +41,16 @@ assert len(original["files"]) == 31
 results = []
 for field in FIELDS + ("name",):
     candidates = [p for p in ARCHIVE.glob("metadata-" + field + "-*") if (p / "derived-manifest.json").is_file()]
-    assert len(candidates) == 1, (field, candidates)
-    case = candidates[0]
+    assert candidates, field
+    case = sorted(candidates)[0]
     assert (case / "original-manifest.json").read_bytes() == MANIFEST
     derived_manifest = (case / "derived-manifest.json").read_bytes()
     entries = json.loads(derived_manifest)["files"]
+    for duplicate in candidates:
+        assert (duplicate / "derived-manifest.json").read_bytes() == derived_manifest
+        for entry in entries:
+            raw = (duplicate / "derived" / entry["path"]).read_bytes()
+            assert len(raw) == entry["bytes"] and sha(raw) == entry["sha256"]
     assert [e["path"] for e in entries] == [e["path"] for e in original["files"]]
     content = {}
     for entry, initial in zip(entries, original["files"]):
@@ -56,8 +67,18 @@ for field in FIELDS + ("name",):
             assert len(before) == len(after)
             for left, right in zip(before, after):
                 if path.endswith("eve-static-3503375/dogmaEffects.jsonl") and left["_key"] == 5934:
-                    left[field] = "differentWarpSource" if field == "name" else field != "isOffensive"
+                    if field == "name":
+                        left[field] = "differentWarpSource"
+                    elif field.endswith("ID"):
+                        left[field] = 105
+                    elif field not in ("group", "direct-skill"):
+                        left[field] = field != "isOffensive"
+                if field == "group" and path.endswith("eve-static-3503375/types.jsonl") and left["_key"] == 447:
+                    left["groupID"] = 208
                 if path.endswith("eve-static-3503375/typeDogma.jsonl") and left["_key"] == 447:
+                    if field == "direct-skill":
+                        remove = {182, 183, 184, 1285, 1289, 1290, 277, 278, 279, 1286, 1287, 1288}
+                        left["dogmaAttributes"] = [a for a in left["dogmaAttributes"] if a["attributeID"] not in remove]
                     attr = [a for a in left["dogmaAttributes"] if a["attributeID"] == 1350]
                     assert len(attr) == 1
                     attr[0]["value"] = 0
@@ -67,7 +88,8 @@ for field in FIELDS + ("name",):
         expanded = sum(e.file_size for e in packed.infolist())
         union_rows = sum(len(rows(packed.read(e))) for e in packed.infolist())
     cached = ROOT / "docs/requests/T191/testing/runtime/shared/stores" / key
-    results.append({"field": field, "archive_case": str(case), "sealed_content_key": key,
+    results.append({"field": field, "archive_case": str(case), "complete_raw_captures": len(candidates),
+                    "sealed_content_key": key,
                     "binding_manifest_sha256": sha(derived_manifest),
                     "subset_sha256": json.loads(derived_manifest)["subsetSha256"],
                     "raw31_bytes": sum(map(len, content.values())),
@@ -80,8 +102,8 @@ for field in FIELDS + ("name",):
         prior = json.loads((ROOT / "docs/requests/T191/testing/metadata-result.json").read_bytes())
         match = next(c for c in prior["cases_in_execution_order"] if c["sample"] == "metadata-name")
         assert match["sealed_content_key"] == key
-assert len({r["sealed_content_key"] for r in results[:6]}) == 6
+assert len({r["sealed_content_key"] for r in results[:len(FIELDS)]}) == len(FIELDS)
 print(json.dumps({"scope": "NONNATIVE archived raw31/manifest content audit; no engine or store writes",
-                  "cases": results[:6], "existing_name_calibration": results[-1],
+                  "cases": results[:len(FIELDS)], "existing_name_calibration": results[-1],
                   "limits": "No native PASS inferred; fresh selector must independently check each complete key."},
                  indent=2))

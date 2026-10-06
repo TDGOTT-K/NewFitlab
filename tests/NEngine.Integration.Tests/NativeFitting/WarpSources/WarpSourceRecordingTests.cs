@@ -114,6 +114,34 @@ public sealed class WarpSourceRecordingTests(ITestOutputHelper output)
             + $"sealed_key={expectedKey}; runtime_before={before}; runtime_after={Bytes(runtime)}");
     }
 
+    [Theory]
+    [InlineData("falloffAttributeID", "899f0692a58323020d9c96b2949e8da109f5135708fd1d8a0ba8290a1b7d88da")]
+    [InlineData("resistanceAttributeID", "822465901aa583abf10bde710c2ec8e1f41ec482e0bc3f4369dab745a9133b82")]
+    [InlineData("fittingUsageChanceAttributeID", "07e5b3704d3096c488f43b681aabdaccc14e5454013be7e33e44f5d4b41b63bd")]
+    [InlineData("group", "14cb8c08681b3630caa963a0306028a1cedd7c8bf5f909601a4289655a1cecd6")]
+    [InlineData("direct-skill", "2a25a061f091731cb4dc4db86a076203f0b97aa0ed81fab92d9a023d18320655")]
+    public void Last_five_unclosed_metadata_sources_keep_all_original_assertions(string field, string expectedKey)
+    {
+        var files = new StaticDataFixture();
+        if (field == "group") PropulsionFixture.Mutate(files, "types", 447, row => row["groupID"] = 208);
+        else if (field == "direct-skill") PropulsionFixture.Mutate(files, "typeDogma", 447, row =>
+        {
+            var attributes = row["dogmaAttributes"]!.AsArray();
+            for (var i = attributes.Count - 1; i >= 0; i--)
+                if (attributes[i]!["attributeID"]!.GetValue<int>() is 182 or 183 or 184 or 1285 or 1289 or 1290
+                    or 277 or 278 or 279 or 1286 or 1287 or 1288) attributes.RemoveAt(i);
+        });
+        else PropulsionFixture.Mutate(files, "dogmaEffects", 5934, row => row[field] = 105);
+        PropulsionFixture.Value(files, 447, 1350, 0);
+        files.Seal();
+        Assert.Equal(expectedKey, WarpSourceStorage.SealedContentKey(files));
+        var runtime = Path.Combine(StaticDataFixture.Root, "docs/requests/T191/testing/runtime");
+        var before = Bytes(runtime);
+        new WarpSourceBoundaryTests().Complete_metadata_refuses_inactive_before_invalid_explicit_source(field);
+        output.WriteLine($"T191_CAPTURE process={Environment.ProcessId}; sample=metadata-{field}; "
+            + $"sealed_key={expectedKey}; runtime_before={before}; runtime_after={Bytes(runtime)}");
+    }
+
     private static long Bytes(string directory)
         => Directory.Exists(directory)
             ? new DirectoryInfo(directory).EnumerateFiles("*", SearchOption.AllDirectories).Sum(f => f.Length) : 0;

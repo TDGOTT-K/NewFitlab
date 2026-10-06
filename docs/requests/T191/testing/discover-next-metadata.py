@@ -1,4 +1,5 @@
 """Discover only the first six unclosed metadata rows; no engine/test execution."""
+import argparse
 import json
 import shutil
 import subprocess
@@ -16,6 +17,13 @@ HEAD = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True
 METHOD = ("NEngine.Integration.Tests.NativeFitting.WarpSources.WarpSourceRecordingTests."
           "First_six_unclosed_metadata_sources_keep_all_original_assertions")
 FIELDS = ("electronicChance", "propulsionChance", "disallowAutoRepeat", "isAssistance", "isWarpSafe", "isOffensive")
+parser = argparse.ArgumentParser()
+parser.add_argument("--last-five", action="store_true")
+args = parser.parse_args()
+if args.last_five:
+    METHOD = ("NEngine.Integration.Tests.NativeFitting.WarpSources.WarpSourceRecordingTests."
+              "Last_five_unclosed_metadata_sources_keep_all_original_assertions")
+    FIELDS = ("falloffAttributeID", "resistanceAttributeID", "fittingUsageChanceAttributeID", "group", "direct-skill")
 sdk, version = sdk_executable(ROOT)
 environment = checkout_environment(ROOT, sdk)
 run = ROOT / "artifacts/T191" / ("discover-" + uuid.uuid4().hex)
@@ -30,11 +38,12 @@ with ValidationSlot(ROOT, "T191-discover", "heavy") as slot:
 names = [line.strip() for line in (run / "command.log").read_text(encoding="utf-8", errors="replace").splitlines()
          if line.strip().startswith(METHOD + "(")]
 assert result["exit_code"] == 0 and not result["timed_out"], result
-assert len(names) == 6 and all(sum('field: "' + field + '"' in n for n in names) == 1 for field in FIELDS), names
+assert len(names) == len(FIELDS)
+assert all(sum('field: "' + field + '"' in n for n in names) == 1 for field in FIELDS), names
 after = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
 assert after == HEAD
 result.update(command=command, actual_head=HEAD, head_after=after, sdk_version=version, names=names,
               slot=str(slot.path), free_before=free, free_after=shutil.disk_usage(ROOT).free,
-              scope="Discovery only; zero test assertions or engine calls", expected_count=6)
+              scope="Discovery only; zero test assertions or engine calls", expected_count=len(FIELDS))
 (run / "result.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
 print(json.dumps({"run": str(run), "result": result}, indent=2))
