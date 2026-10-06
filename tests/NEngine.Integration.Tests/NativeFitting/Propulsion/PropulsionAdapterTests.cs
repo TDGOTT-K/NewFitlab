@@ -166,7 +166,7 @@ public sealed class PropulsionAdapterTests
                 Assert.Equal(PropulsionReference.Serialize(first.Details),
                     PropulsionReference.Serialize(state.Details));
                 Assert.Same(fixture.Plan.Instances.Single(i => i.Id == "module.propulsion"), state.Module);
-                PropulsionReference.Sources(fixture, state.Module.TypeSource);
+                PropulsionReference.Sources(fixture, Assert.IsType<EveStaticRecord>(state.Module.TypeSource));
                 Assert.Equal("IMPERATIVE_EFFECT_ADAPTER_MISSING", Assert.Single(actual.Coverage,
                     c => c.SourceId == "module.propulsion" && c.EffectId == 1851).Error!.Code);
                 Assert.Equal("EVE_COMPILE_COVERAGE", Assert.IsType<EngineException>(expected.CompileFailure).Code);
