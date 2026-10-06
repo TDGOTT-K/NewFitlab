@@ -51,6 +51,14 @@ internal sealed class WarpSourceEvidence
     internal void Validate(object? value)
         => PropulsionReference.Validate(value, recordConverter, new DataReference(this));
 
+    internal object ContentIdentity => new
+    {
+        recordsCount = records.Count, recordsBytes = recordsFile.Bytes, recordsSha256,
+        dataBytes = dataFile.Bytes, dataSha256,
+        fullFilesPersisted = false,
+        scope = "Complete content hashed and live references validated; successful full capture is disabled."
+    };
+
     private sealed class RecordReference(WarpSourceEvidence owner, bool sharedData) : JsonConverter<EveStaticRecord>
     {
         public override EveStaticRecord Read(ref Utf8JsonReader reader, Type type, JsonSerializerOptions options)

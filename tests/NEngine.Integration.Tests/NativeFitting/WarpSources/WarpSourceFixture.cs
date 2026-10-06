@@ -5,6 +5,7 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using NEngine.Admission.EveStaticData;
 using NEngine.Admission.NativeFitting;
+using NEngine.Core;
 using NEngine.Core.Data;
 using NEngine.Integration.Tests.EveStaticData;
 using NEngine.Integration.Tests.NativeFitting.Input;
@@ -20,6 +21,9 @@ internal sealed class WarpSourceFixture : IDisposable
     private readonly List<Action> observations = [];
     private WarpSourceEvidence? evidence;
     private bool completed;
+    private object? publicDiagnostics;
+    private object? compileDiagnostics;
+    private object? nativeDiagnostics;
     internal string DirectoryPath { get; }
     internal StaticDataFixture Files { get; }
     internal byte[] Input { get; }
@@ -137,8 +141,9 @@ internal sealed class WarpSourceFixture : IDisposable
         var importBound = checked(8 * source.ExpandedBytes + 1024L * tables.Sum(t => t.Value.Count) + 131072);
         WarpSourceBudget.Reserve(importBound);
         SdeCompiler.Import(archive, source, directory);
-        Assert.InRange(new DirectoryInfo(directory).EnumerateFiles("*", SearchOption.AllDirectories)
-            .Sum(f => f.Length), 0, importBound);
+        var importedBytes = new DirectoryInfo(directory).EnumerateFiles("*", SearchOption.AllDirectories)
+            .Sum(f => f.Length);
+        WarpSourceBudget.RetainWrittenImport(importBound, importedBytes);
         WarpSourceBudget.Write(contentPath, Encoding.UTF8.GetBytes(contentKey));
         WarpSourceBudget.Write(sourcePath, JsonSerializer.SerializeToUtf8Bytes(source));
         return new(directory, archive, source.Sha256);
@@ -146,6 +151,13 @@ internal sealed class WarpSourceFixture : IDisposable
 
     internal void Save(string name, object? value)
     {
+        if (name == "public-analysis" && value is EveFitAnalysis analysis)
+            publicDiagnostics = new
+                { analysis.StaticCoverageComplete, analysis.Coverage, analysis.Errors, analysis.Warnings };
+        if (name == "public-compile-exception") compileDiagnostics = value;
+        if (name == "native-application" && value is EveOrdinaryEffectResult native)
+            nativeDiagnostics = new { hasPlan = native.Plan is not null, native.Error, native.Coverage,
+                native.StateDiagnostics, native.SkillDiagnostics };
         if ((name.StartsWith("native-", StringComparison.Ordinal)
             || name is "data-admission.json" or "instance-admission.json") && Admission?.Data is { } data)
         {
@@ -167,6 +179,16 @@ internal sealed class WarpSourceFixture : IDisposable
     {
         if (!completed || Environment.GetEnvironmentVariable("NENGINE_CAPTURE_SUCCESS") == "1")
             foreach (var save in observations) save();
+        else
+        {
+            Persist("derived-request.json", Input);
+            Persist("recording-summary.json", PropulsionReference.Serialize(new
+            {
+                caseId = Path.GetFileName(DirectoryPath), content = evidence?.ContentIdentity,
+                sealedContentKey = WarpSourceStorage.SealedContentKey(Files),
+                publicDiagnostics, compileDiagnostics, nativeDiagnostics
+            }));
+        }
         observations.Clear();
     }
     private void Persist(string name, byte[] bytes)

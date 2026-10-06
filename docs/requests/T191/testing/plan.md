@@ -16,15 +16,20 @@ Public output/definitions/roots/AST/explanation/bits and all original117 samples
 Shared files retain actual relative paths and hashes; each case checks its own Data/Records reference identity.
 Shared canonical Data links resolve from their containing blob; live plans/data remain per-case.
 The single natural447/active/overheated/level2 sample completed at5ef; its fixed index binds native and capture.
-AO1 next grants only existing Natural447 true/false hot states, level2, same process, expectedExecuted2.
-WarpSourceRecordingTests two-row selector invokes each original method without changing any assertion.
-Per-row process ID and runtime bytes measure sharing; two actual case objects keep independent Same assertions.
-Execution requires worker2 consumption of single-case links and review of selector/compiled bytes/monitor.
+The existing Natural447 true/false pair completed atd177: native2PASS/samePID/shared files each one.
+AO1 next grants only original metadata rangeAttributeID,1350unit,1470missing and legal civilian105=0 samples.
+WarpSourceRecordingTests four-row selector invokes each original boundary method with every assertion.
+Three refusals require returned Analysis/complete diagnostics/Compile coverage/Native ordered identity/noPlan.
+The existing civilian zero method retains complete public graph/roots/bits and absence/default identity checks.
+Execution requires worker2 review of fixed selector/storage diff, compiled bytes and unchanged runner monitor.
 The paired returned-Analysis method remains an unexecuted draft and is outside the current grant.
 Prewrite reservations bound fixture writes to128MiB including conservative frozen import metadata allowance.
 The runner monitors new runtime/log/TRX bytes, stopping the Job at192MiB total or32MiB run-only output.
 These thresholds retain64MiB aggregate headroom; actual cancellation remains unverified unless triggered.
-The granted two-row command retains<=120s/256MiB; all other native/store methods/full117/196/199 remain held.
+The granted four-row command retains<=120s/256MiB; all other native/store methods/full117/196/199 remain held.
+Successful capture defaults off: a short request/content-hash/ordered diagnostics summary is retained.
+Successful Import releases only unused conservative reservation; actual store bytes stay in the128MiB budget.
+Failed Import never releases its reservation; failure full capture remains unchanged.
 Absent TypeDogma explicitly means no coverage; attribute absence/defaults retain exact status/source/bits.
 EveFitInstanceBuilder.Add creates declarations for all nonpilot instances: actual coverage retains Single+Same.
 Only TypeId0 Pilot has no declaration and no coverage; ship/skill states retain inactive/null-slot defaults.

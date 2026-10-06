@@ -1,3 +1,5 @@
+using Xunit;
+
 namespace NEngine.Integration.Tests.NativeFitting.WarpSources;
 
 // Test evidence writes reserve bytes before touching disk; no assertion/result is discarded on exhaustion.
@@ -27,5 +29,11 @@ internal static class WarpSourceBudget
         Reserve(bytes.Length);
         Directory.CreateDirectory(Path.GetDirectoryName(path)!);
         File.WriteAllBytes(path, bytes);
+    }
+
+    internal static void RetainWrittenImport(long reservedUpper, long written)
+    {
+        Assert.InRange(written, 0, reservedUpper);
+        lock (Gate) reserved -= reservedUpper - written;
     }
 }
