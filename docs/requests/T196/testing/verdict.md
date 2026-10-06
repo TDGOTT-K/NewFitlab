@@ -134,7 +134,8 @@ failure text, raw inputs/public, complete serialized Actual/non-null Plan/Data/R
 no capture-error or incomplete marker occurred. Independent full restoration of this capture is not yet
 verified. Partial=true records the failed/incomplete six-test batch; quota/guard/cancellation did not trigger.
 Original44 matrix PASS and both failed rounds remain separate. No automatic retry or continuation;
-the three related PASS must not repeat. The two unexecuted related tests, Boundary/Host and T197 stay held.
+the three related PASS must not repeat. Its two unexecuted related tests have separate receipts below;
+Boundary/Host and T197 native remain held.
 The exact comparer Reason repair recognizes type11579/category16/effect848/category0/exact name/empty
 modifierInfo and AppliedStatic or ResolvedNoTargets, then returns the frozen scope text. Original fallback
 and all ordered/identity/state/bit assertions remain. Only this C# file changed; production is read-only.
@@ -156,7 +157,22 @@ Launch ledger126,227,309B/free26,015,842,304B; runtime/store0+log638+TRX3306=394
 receipt10,517B additional, yielding126,241,770B before metadata. Physical receipt SHA256 is
 `8a4d08c9ee21567858d14e88a28d36624cf69074729cc87f2b499b87d2b922eb`.
 Peak sampled new bytes3944; capture quota/guard/failure/cancellation were not triggered. Original first and
-related failure captures are unchanged. Forty-eight distinct Natural tests passed across separate rounds;
-Published-family and hull640 are unexecuted and held, as are Boundary66/Host14 and T197 native/fullstage.
+related failure captures are unchanged. That affected round established forty-eight distinct Natural PASS;
+the remaining Published-family and hull640 have since passed in the separate remaining-two round below.
 The affected grant is consumed; no automatic retry, repeated PASS or additional native scope.
+Remaining-two execution is `8c0415c665a6b6da4260f87e74f619c2bed54c9d`, test4d/runner2c70, forward effective
+`faf33f6409f024d0b72b5827f8680c0395403881`. Receipt is
+`remaining-two-runs/test-ef099ab7036f4f79a8adef79cbf5b982/result.json`.
+Only the original Published-family Fact and hull640 case executed: strict TRX total/executed/passed2,
+all failure/skip/error counters0, exact fullnames, exit0/9.391s, no timeout/stop/partial. Source and all five
+binaries stayed identical to4d/f3b09. Original48 PASS receipts/fullnames and both original FAIL rounds were
+bound and excluded. Family assertion and hull640 full ordered/graph/rootbits/AST/source/state comparisons ran.
+Slot774cc067e8894a9da2482660d82534d2 is finished/errornull, parent PID45216/child35624.
+Launch ledger126,288,624B/free26,012,340,224B; runtime/store0+log638+TRX4892=5530B,
+receipt20,562B additional, yielding126,314,716B before metadata. Physical receipt SHA256 is
+`f419ac0487173dcb4334d3d221af5894a8233818932c7ff335d8042cc33c19f3`.
+Peak sampled new bytes5530; quota/guard/failure/cancellation were not triggered. The remaining-two grant is
+consumed. Fifty distinct original Natural tests have PASS across separate repaired rounds; original first and
+related partial FAIL/captures remain unchanged. This is not full130 at one pin or candidate acceptance.
+Boundary66/Host14/T197 native/fullstage remain held; no automatic retry or additional command.
 T197 B4/affected1/original failure/two capacity cases are preserved; Host/Metadata/Attribute stay held.
