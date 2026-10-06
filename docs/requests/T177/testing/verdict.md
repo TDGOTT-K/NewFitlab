@@ -22,3 +22,10 @@ SHA256-identical immutable task-local Store imports. Every case keeps all31 orig
 occurrences, archive, independent public calls and complete assertions. Remaining round2 filters were
 not started. No production defect is inferred; repaired execution is pending. The fixed natural public
 preflight6894f15 demonstrates reference feasibility only. No product PASS is claimed.
+
+Round3 fixed combo b577610128660b03cf906abc224e505b47bdb605 built successfully:
+c2cd73562c604fdcadf210f0553307a7,24.703s, zero warnings/errors,13756 equal pre/post sources.
+First filter e3773c8eb7e2435eaae7fca47ab51595 again timed out at120.016s (no complete TRX/counts0),
+with no logged assertion failure. Original round3 is preserved; remaining filters were not started.
+The next test-only schedule repair moves the unchanged18 six-type/level cases into a separate xUnit
+class matched by the same literal filter, preserving all29 cases and independent fixture/observer calls.

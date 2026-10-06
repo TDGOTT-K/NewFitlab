@@ -11,9 +11,6 @@ namespace NEngine.Integration.Tests.NativeFitting.MissileSpecialization;
 
 public sealed class MissileSpecializationTests
 {
-    public static IEnumerable<object[]> Skills => new[] { 20209, 20210, 20211, 20212, 20213, 25718 }
-        .SelectMany(skill => new[] { 1, 3, 5 }.Select(level => new object[] { skill, level }));
-
     [Theory]
     [InlineData(1)] [InlineData(0)] [InlineData(2)]
     public void Natural_public_single_no_target_and_two_targets_compare_whole_graph_and_all_roots(int targets)
@@ -26,20 +23,6 @@ public sealed class MissileSpecializationTests
         Assert.Equal(targets == 0 ? "resolved_no_targets" : "applied_static",
             Assert.Single(expected.Analysis.Coverage, c => c.EffectId == 1851).Status);
         Assert.Empty(fixture.Plan.Diagnostics);
-    }
-
-    [Theory]
-    [MemberData(nameof(Skills))]
-    public void All_six_actual_specializations_read_graph_scaled293_at_levels1_3_5(int skill, int level)
-    {
-        var files = new StaticDataFixture();
-        var request = MissileSpecializationFixture.ForSkill(files, skill, level);
-        var fixture = new MissileSpecializationFixture($"six-{skill}-{level}", files, request);
-        var expected = MissileSpecializationReference.Run(fixture);
-        var plan = MissileSpecializationChecks.Complete(fixture, expected);
-        MissileSpecializationChecks.Specialization(fixture, plan, expected, skill, 1);
-        Assert.Equal(level, fixture.Plan.Instances.Single(i => i.TypeId == skill).Attributes[280].Value);
-        Assert.Contains(expected.BaseTraces!["skill." + skill + "/293"].Steps, step => step.EffectId == 163);
     }
 
     [Theory]
@@ -155,5 +138,26 @@ public sealed class MissileSpecializationTests
         var wrong = expected with { BaseTraces = traces };
         Assert.ThrowsAny<XunitException>(() => ReferenceProjection.Roots(wrong, query));
         ReferenceProjection.Edges(expected.Snapshot, query); ReferenceProjection.Roots(expected, query);
+    }
+}
+
+// A separate xUnit collection lets the same original bounded filter execute independent fixtures in parallel.
+public sealed class MissileSpecializationTestsSkills
+{
+    public static IEnumerable<object[]> Skills => new[] { 20209, 20210, 20211, 20212, 20213, 25718 }
+        .SelectMany(skill => new[] { 1, 3, 5 }.Select(level => new object[] { skill, level }));
+
+    [Theory]
+    [MemberData(nameof(Skills))]
+    public void All_six_actual_specializations_read_graph_scaled293_at_levels1_3_5(int skill, int level)
+    {
+        var files = new StaticDataFixture();
+        var request = MissileSpecializationFixture.ForSkill(files, skill, level);
+        var fixture = new MissileSpecializationFixture($"six-{skill}-{level}", files, request);
+        var expected = MissileSpecializationReference.Run(fixture);
+        var plan = MissileSpecializationChecks.Complete(fixture, expected);
+        MissileSpecializationChecks.Specialization(fixture, plan, expected, skill, 1);
+        Assert.Equal(level, fixture.Plan.Instances.Single(i => i.TypeId == skill).Attributes[280].Value);
+        Assert.Contains(expected.BaseTraces!["skill." + skill + "/293"].Steps, step => step.EffectId == 163);
     }
 }
