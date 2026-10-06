@@ -34,6 +34,8 @@ def bounded(command, run, environment, slot, baseline):
     started = time.monotonic()
     tree = WindowsJob()
     reason = None
+    failure = None
+    code = None
     try:
         with (run / "command.log").open("wb") as stream:
             slot.tree(tree.name)
@@ -57,13 +59,18 @@ def bounded(command, run, environment, slot, baseline):
                         checked(exit_code(tree.process, actual))
                         code = actual.value
                         break
-    except BaseException:
+    except BaseException as error:
+        failure = {"type": type(error).__name__, "message": str(error)}
+        reason = "supervisor_interrupted"
         tree.terminate()
-        raise
+        if tree.started:
+            actual = w.DWORD()
+            checked(exit_code(tree.process, actual))
+            code = actual.value
     finally:
         tree.close()
-    return {"exit_code": code, "timed_out": reason == "timeout", "cancel_reason": reason,
-            "seconds": round(time.monotonic() - started, 3), "executable": tree.executable}
+    return {"exit_code": code, "timed_out": reason == "timeout", "cancel_reason": reason, "error": failure,
+            "seconds": round(time.monotonic() - started, 3), "executable": getattr(tree, "executable", None)}
 
 def head():
     return subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
@@ -95,18 +102,28 @@ with ValidationSlot(ROOT, "T191-" + args.action, "heavy") as slot:
     result = (bounded(command, run, environment, slot, baseline) if args.action == "test" else
               execute(command, ROOT, run / "command.log", 120, environment=environment, slot=slot))
 counts = []
-for trx in (run / "trx").glob("*.trx"):
-    counters = ET.parse(trx).find(".//{http://microsoft.com/schemas/VisualStudio/TeamTest/2010}Counters")
-    assert counters is not None
-    counts.append(dict(counters.attrib))
+# Persist actual command/Job outcome first: interrupted TRX is evidence, not a reason to lose the receipt.
 result.update(actual_head=args.head, head_after=head(), command=command, root=str(ROOT),
               sdk_version=version, free_before=free_before, free_after=shutil.disk_usage(ROOT).free,
               slot=str(slot.path), expected_count=args.expected_count, counts=counts,
               capture_success=args.capture_success, output_limit_bytes=LIMIT,
               runtime_new_bytes=size(RUNTIME) - baseline, run_bytes_before_receipt=size(run))
 (run / "result.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+trx_errors = []
+for trx in (run / "trx").glob("*.trx"):
+    try:
+        counters = ET.parse(trx).find(".//{http://microsoft.com/schemas/VisualStudio/TeamTest/2010}Counters")
+        if counters is None:
+            trx_errors.append({"path": str(trx), "error": "Counters missing"})
+        else:
+            counts.append(dict(counters.attrib))
+    except ET.ParseError as error:
+        trx_errors.append({"path": str(trx), "error": str(error)})
+result.update(counts=counts, trx_errors=trx_errors)
+(run / "result.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
 print(json.dumps({"run": str(run), "result": result}, indent=2), flush=True)
 print((run / "command.log").read_text(encoding="utf-8", errors="replace")[-10000:])
 count_ok = args.action == "build" or sum(int(c["total"]) for c in counts) == args.expected_count
 sys.exit(0 if result["exit_code"] == 0 and not result["timed_out"] and count_ok
+         and not result.get("cancel_reason") and not trx_errors
          and head() == args.head and result["runtime_new_bytes"] + size(run) <= LIMIT else 1)
