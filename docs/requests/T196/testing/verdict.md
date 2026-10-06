@@ -1,8 +1,10 @@
 # T196 bounded natural verification
 
 Repaired test pin: `f4c27b1a5e09b2a8620db64eda036f2d3e40623b`.
-Execution: `8e982e2063bd8cec94ab3c054ca871921ef1c670`; runner is exact `4757197`.
-Effective repaironce card: `dd6b70cdb824ccaa00120bc8407a3908bbea52c3`.
+Repaired singleton execution: `8e982e2063bd8cec94ab3c054ca871921ef1c670`; runner exact `4757197`.
+Its effective repaironce card is `dd6b70cdb824ccaa00120bc8407a3908bbea52c3`.
+Next-four execution: `65bcbbad5d8218163ce9738f82aadf30f0c1a726`; runner exact `7c089b88`.
+Its effective scope is `281b791dede6f9841ec99746a1156bbf163a7835`.
 Read-only producer: `14f47e0039ab96afe0b958cd202274b4b645b55b`.
 Helper mode100644/blob131a5ac434f220d3d5426f981ae5f024f1f52d6b and spec
 mode100644/blob4bc98424f1e73b971936d93c0f7278c239c8e5e7 match producer exactly.
@@ -43,7 +45,8 @@ Slot5be2382c805e4ac88db317142b577932 is finished; parent PID42316 and child49544
 Frozen public Compile/direct and exported EvaluateBase, native CompileExpanded plus Evaluate/Explain fullroots,
 64bits,AST/edges,source identity and repaired skill280/declared-state assertions executed. Success emitted no
 runtime diagnostic or store; frozen fullstore remained read-only.
-No other natural, boundary, controlled or Host native case ran; this result is not full candidate acceptance.
+The additional four existing natural rows below passed independently. No boundary, controlled or Host native
+case ran; these bounded results are not full candidate acceptance.
 
 The original first attempt23c7/a6dadf41 remains1FAIL/24.078s, frozen skill coverage rejected before Native.
 It supplemented28164 requirements without training them. The minimal repair follows frozen
@@ -60,5 +63,18 @@ The1MiB receipt amount is planning, not a separate write cap; polling is not a m
 Success did not trigger shared quota, failure capture, timeout or Job cancellation. Nonnull ActualPlan/Host
 multiPlan failure capture remains untested. Git can normalize CRLF logs/JSON; physical originals are retained.
 
-The explicitly authorized repaironce has been consumed. No automatic third attempt or additional native scope.
+The next-four receipt is `next-four-runs/test-811c799de15b4f5ab2f0daa5ef0be43a/result.json`.
+Exact original rows `(type,active,hot,online)` with hull638 are `(580,false,false,true)`,
+`(40694,true,false,true)`, `(40694,true,true,true)`, `(40694,false,false,false)`; the earlier passed580
+active/cold/online row was excluded and its original receipt SHA stayed bound.
+Strict TRX total/executed/passed4, every failure/skip/error counter0, exact four full names, exit0 in8.516s,
+no timeout/stop/partial, source and all five binaries unchanged. Existing fullroot/64bit/AST/edge/source
+identity/ordered-state assertions executed in all four rows; active burst coverage remains Outside/noedge,
+inactive coverage remains Inactive/noedge. Slot1d594b07fbe0408898ff636a29bf6446 is finished/errornull,
+parent PID49168/child15640. No build was repeated and no mutated store or success diagnostic was written.
+Launch ledger67,933,415B/free26,190,917,632B; runtime0+log634+TRX8627=9261B, receipt11119B additional,
+giving67,953,795B before this verdict/plan update. Sampled peak new bytes265 differs from final9261B
+because final log/TRX writes are accounted after execution; guard/quota/cancellation did not trigger.
+The repaironce and next-four invocation grants have both been consumed. Five distinct natural rows passed
+across their separate receipts; original first FAIL remains. No automatic retry or additional native scope.
 T197 B4/affected1/original failure/two capacity cases are preserved; Host/Metadata/Attribute stay held.
