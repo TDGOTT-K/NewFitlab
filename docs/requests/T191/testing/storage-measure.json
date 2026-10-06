@@ -1,6 +1,6 @@
 {
-  "source_and_test": "bc50bb048f34ab6f85f95b5591f573a98fd2d4a9",
-  "tree": "54a4ac3ceb43296095832620d51783cbd38472fd",
+  "source_and_test": "0bf98d2aae3a8b7f0d99da899a30acbbcf152329",
+  "tree": "3831e0cbb4878c6597d7a1ba02a8bb723258f83d",
   "producer": "39e421bb50c5b766e140db04808bb6a47b8ab8ef",
   "original_samples": 117,
   "native_state": "Not rerun; capacity hold remains until AO1 explicit resume",
@@ -13,7 +13,9 @@
   },
   "changes": [
     "Ordered native rows skip absent TypeDogma, preserving exact ordinals and all Same assertions",
-    "Failure recording saves complete canonical Records once and complete Data once per case",
+    "Failure recording shares complete canonical Records/Data bytes across cases by full-content SHA",
+    "Source31 full bytes share blobs with exact original/derived path maps, retaining every occurrence",
+    "Store key covers sealed manifest and every ordered path/full byte before ZIP creation and import",
     "Typed record projections, instance Data and application Data use exact identity/hash/position links",
     "Public outputs, all fields/order/null/bits, source inputs and every original sample/assertion remain"
   ],
@@ -22,7 +24,7 @@
     "canonical_records": 4656,
     "record_links": 9200,
     "canonical_records_bytes": 33250111,
-    "projected_data_bytes": 8245207,
+    "projected_data_bytes": 8015319,
     "unchanged_other_file_bytes": 14140360,
     "logical_restore_equal": true,
     "scope": "Python logical JSON projection from one read-only archived case; not new C# execution",
@@ -36,14 +38,14 @@
     "budget_limit": "Planning allowance, not a verified hard ceiling; full native round remains unapproved"
   },
   "minimum_build": {
-    "run": "artifacts/T191/build-4efa880aedee4830b7023d632ad16eb2",
-    "slot": "d939da869e97464790ba8aeb2c83fb23",
-    "seconds": 7.969,
+    "run": "artifacts/T191/build-3d0f19f3630e420c8a2d47d58f9e5adb",
+    "slot": "520bb540f13144219645d8eff5f413f9",
+    "seconds": 6.296,
     "exit_code": 0,
     "warnings": 0,
     "errors": 0,
-    "free_before": 27184988160,
-    "free_after": 27184836608
+    "free_before": 27176456192,
+    "free_after": 27176112128
   },
   "prior_results": {
     "head_7cbc_natural": "34/34 PASS",
