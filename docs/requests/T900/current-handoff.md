@@ -251,7 +251,7 @@ binding/subset/rawSHA及全部原False断言保持。e342首build21c79415.938s�
 False Fact独立expected1/fixture1/capture0/120s，实际CLI prior63019215进入192whole及256total：
 原54782104+buildrun3103+3102+unique binobj8230906；同paths第二build只增长1088，非写IO总量。
 剩192guard138307377/total205416241，128fixture不抬；后续实际receipt另加。仅False1可按62748
-normalqueue，不重build/True/two/117；原1PASS1FAIL不改，此review不冒新enginePASS。
+normalqueue范围已执行完成如下；不重build/True/two/117，原1PASS1FAIL不改。
 T191 metadata6原receipt已独立消费：actual6b93fdc/indexc006991/testcd33de87/slot06da3b47finished，
 6/6PASS14.078s/exit0/non-timeout/zeroFailSkip，六exact字段及56ordered public/native原断言到达。
 runtime50785020+完整run15773=50800793B；六newstores/summary/archiveSHA及原result/log/TRX核同。
@@ -269,6 +269,22 @@ runner238lines/max117cols，严格TRX counters及exactnames/缺失畸形拒绝co
 1MiB仅规划余量，stop64MiB非额外写许可，采样不证明任意整run硬界；failure/cancel仍未实触发。
 T196卡/tasks前瞻effective52abd888c7b5bb7b990196d6a43f4dbf439a86cd，只exactexpected1可在review PASS后正常queue，
 不扩writes/其他130/Host/Boundary，不进191–195fullstage；原11冻结public不冒196nativePASS。
+T191 repairedFalse actualb1d8404/C#3922/indexacb363c/test569c9f4317dc4b4682f4c28b64b54d40已独立消费：
+slotc10ebb9finished/errornull，exact1executed1PASS9.125s/exit0/non-timeout/zeroFailSkip/PID30444，
+原result/log/TRX及summary/ZIP全SHA核同、head前后b1。runtime8456633+完整run6331=8462964B，
+receipt/实际prior63019215→71482179；新index/verdict8404保守另计，closedcontrols ledger71490583B。
+独立original/derivedkeys e6b69463/ea942179、officialconstantEqual、binding/subset/raw变化及NotSame
+实际断言到达；3435noCoverage/type/stateSame、53ordered public/native/Application/239roots，
+1126explicitmissing+1126declareddefault bits/source/unit，Analyze/Compile成功且NativePlan/Errornull。
+storeea94218files8346943B/ZIPe9b194b4、新Import7363757B；成功case两files109690B、persisted=false。
+Records17987/Data9d800摘要hash等原完整False-failure物理blobs；新完整写0，不冒失败reuse/取消实测。
+这是一例独立修复PASS，不拼原3b688成two-once2PASS或原117；True未重跑，原False未Native证据保留。
+T191当前前瞻准备仅原剩30历史FAIL无laterPASS的metadata11/stop8/order5/strength6精确uniquekeys，
+每组<=6、实际mutationcontentkeys/共享/Importtemporaryupper/每授权账本须有界review。
+卡/tasks仅允许单个已明确AO1-granted且reviewPASS的batch正常queue；首metadata最多6授权另给，
+不因本卡自动launch全部30。每授权256MiB会计含其prep/build/receipts/prior，旧controls71490583B
+单独保不擦；128fixture192whole+32run/120s/free1GiB，计划超额先缩、不retry/重PASS。
+写域/owner/tree不扩，full117/Host9/fullstage仍hold；本准备范围effective由本提交固定，非旧执行追认。
 T175原round1只读消费已闭合：C:/AO-T175-newfitlab-4/validation-round1固定combo1a538db，
 producer8c5bb316/tests165a820；80181d9在producer上投影tests逐blob相同，1a仅fixture
 missile-first请求identity窄修，实际输入保留，src/spec对producer无diff。
