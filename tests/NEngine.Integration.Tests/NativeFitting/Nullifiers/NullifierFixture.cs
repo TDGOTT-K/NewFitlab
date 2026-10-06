@@ -157,8 +157,8 @@ internal sealed class NullifierFixture
                 try
                 {
                     Directory.CreateDirectory(Output);
-                    File.WriteAllText(Path.Combine(Output, "failure.txt"), error.ToString());
-                    File.WriteAllText(Path.Combine(Output, "capture-error.txt"), captureError.ToString());
+                    NullifierCaptureFiles.Diagnostic(Output, "failure.txt", error.ToString());
+                    NullifierCaptureFiles.Diagnostic(Output, "capture-error.txt", captureError.ToString());
                 }
                 catch (Exception writeError)
                 {
@@ -285,7 +285,7 @@ internal sealed class NullifierFixture
     private void SaveFailure(Exception error)
     {
         Directory.CreateDirectory(Output);
-        File.WriteAllText(Path.Combine(Output, "failure.txt"), error.ToString());
+        NullifierCaptureFiles.Diagnostic(Output, "failure.txt", error.ToString());
         var capture = new NullifierCaptureFiles(Output);
         foreach (var (path, bytes) in Files.Content)
         {

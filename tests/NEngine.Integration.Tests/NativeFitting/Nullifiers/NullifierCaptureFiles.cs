@@ -5,6 +5,8 @@ namespace NEngine.Integration.Tests.NativeFitting.Nullifiers;
 internal sealed class NullifierCaptureFiles
 {
     private static readonly Budget SharedRun = new();
+    private static readonly Budget SharedDiagnostics = new();
+    private static readonly Budget SharedMarkers = new();
     private readonly string directory;
     private readonly long limit;
     private readonly Budget budget;
@@ -42,10 +44,32 @@ internal sealed class NullifierCaptureFiles
     {
         if (!budget.Reserve(count, limit))
         {
-            File.WriteAllText(Path.Combine(directory, "capture-incomplete.txt"),
-                "Pre-write failure capture quota reached; retained files may be incomplete.");
+            Incomplete(directory, "Pre-write failure capture quota reached; files may be incomplete.");
             throw new IOException("T197 pre-write failure capture quota reached.");
         }
+    }
+
+    internal static void Diagnostic(string directory, string name, string value)
+    {
+        Directory.CreateDirectory(directory);
+        var shared = Environment.GetEnvironmentVariable("NENGINE_T197_RUN_FAILURE_LIMIT_BYTES");
+        var configured = shared ?? Environment.GetEnvironmentVariable("NENGINE_T197_FAILURE_LIMIT_BYTES");
+        var allowance = configured is null ? long.MaxValue : (shared is null ? 64 : 256) * 1024L - 1024;
+        var bytes = Encoding.UTF8.GetBytes(value);
+        var count = SharedDiagnostics.ReserveAvailable(bytes.Length, allowance);
+        using (var file = File.Create(Path.Combine(directory, name))) file.Write(bytes.AsSpan(0, count));
+        if (count != bytes.Length)
+        {
+            Incomplete(directory, "Diagnostic text truncated by shared run quota; original exception is rethrown.");
+            Console.Error.WriteLine("T197 diagnostic text quota reached; capture is partial.");
+        }
+    }
+
+    private static void Incomplete(string directory, string reason)
+    {
+        var bytes = Encoding.UTF8.GetBytes(reason);
+        if (!SharedMarkers.Reserve(bytes.Length, 1024)) return;
+        File.WriteAllBytes(Path.Combine(directory, "capture-incomplete.txt"), bytes);
     }
 
     private sealed class Budget
@@ -58,6 +82,14 @@ internal sealed class NullifierCaptureFiles
             {
                 if (count > limit - written) return false;
                 written += count; return true;
+            }
+        }
+        internal int ReserveAvailable(int count, long limit)
+        {
+            lock (gate)
+            {
+                var available = (int)Math.Min(count, Math.Max(0, limit - written));
+                written += available; return available;
             }
         }
     }

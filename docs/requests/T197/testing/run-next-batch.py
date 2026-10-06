@@ -259,10 +259,19 @@ finally:
         execution = receipt.get("execution", {})
         receipt["failure_capture_may_be_incomplete"] = bool(
             receipt.get("stop_reason") or markers or capture_errors or execution.get("timed_out")
-            or receipt.get("cancelled") or receipt.get("error") or execution.get("error"))
+            or receipt.get("cancelled") or receipt.get("error") or execution.get("error")
+            or receipt.get("trx_errors") or not receipt.get("counts")
+            or not receipt.get("passed"))
         receipt["passed"] &= receipt["output_bytes"] < 64 * 1024 * 1024
     receipt["passed"] &= receipt["cumulative_output_bytes"] < limit
     receipt["free_after"] = shutil.disk_usage(root).free
-    write_json(out / "result.json", receipt)
+    try:
+        write_json(out / "result.json", receipt)
+    except BaseException as error:
+        receipt["passed"] = False
+        receipt["failure_capture_may_be_incomplete"] = True
+        receipt["receipt_write_error"] = repr(error)
+        print(json.dumps({"receipt": str(out / "result.json"), **receipt}, ensure_ascii=False), flush=True)
+        raise
     print(json.dumps({"receipt": str(out / "result.json"), **receipt}, ensure_ascii=False), flush=True)
 sys.exit(0 if receipt["passed"] else 1)
