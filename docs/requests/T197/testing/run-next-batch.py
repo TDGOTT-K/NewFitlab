@@ -26,6 +26,8 @@ environment = stored_environment(root)
 environment["NENGINE_CAPTURE_SUCCESS"] = "0"
 if args.group == "affected-default":
     environment["NENGINE_T197_FAILURE_LIMIT_BYTES"] = str(64 * 1024 * 1024)
+elif args.group == "natural-b":
+    environment["NENGINE_T197_RUN_FAILURE_LIMIT_BYTES"] = str(64 * 1024 * 1024)
 head = git(root, "rev-parse", "HEAD").strip()
 scope = root / "tests/NEngine.Integration.Tests/NativeFitting/Nullifiers"
 producer_paths = ["Effects/Application/EveOrdinaryEffectApplication.cs",
@@ -81,9 +83,9 @@ def watch_budget(slot, stop):
             receipt["peak_measured_cumulative_bytes"] = max(receipt.get("peak_measured_cumulative_bytes", 0), total)
             if total >= limit - reserve:
                 receipt["stop_reason"] = "output_budget_guard"
-            elif (args.kind == "test" and args.group == "affected-default"
+            elif (args.kind == "test" and args.group in {"affected-default", "natural-b"}
                   and total - prior >= 64 * 1024 * 1024):
-                receipt["stop_reason"] = "single_case_output_guard"
+                receipt["stop_reason"] = "run_output_guard"
             elif shutil.disk_usage(root).free < 1024 * 1024 * 1024:
                 receipt["stop_reason"] = "free_space_guard"
         except Exception as error:
@@ -171,7 +173,7 @@ assert not set(expected_names["natural-a"]) & set(expected_names["natural-b"])
 assert set(expected_names["natural-a"] + expected_names["natural-b"]) == set(all_names["remaining-natural"])
 expected = 1 if args.group == "affected-default" else 4
 assert len(expected_names[args.group]) == expected
-failure_reserve = (64 if args.group == "affected-default" else 128) * 1024 * 1024
+failure_reserve = (64 if args.group in {"affected-default", "natural-b"} else 128) * 1024 * 1024
 store_budget = 20 * 1024 * 1024 if args.group == "host-first" else 0
 out.mkdir(parents=True)
 command = [str(sdk), "build" if args.kind == "build" else "test",
@@ -190,7 +192,8 @@ receipt = {"head": head, "sdk_version": version, "command": command, "source_bef
            "expected_names": expected_names[args.group], "discovery_only": args.kind == "list",
            "prior_output_bytes": prior, "budget_bytes": limit, "stop_reserve_bytes": reserve,
            "failure_capture_reserve_bytes": failure_reserve, "planned_store_budget_bytes": store_budget,
-           "single_case_output_guard_bytes": 64 * 1024 * 1024 if args.group == "affected-default" else None,
+           "run_output_guard_bytes": failure_reserve if args.group in {"affected-default", "natural-b"} else None,
+           "failure_quota_scope": "shared process run" if args.group == "natural-b" else "single capture",
            "stop_on_first_failure": args.kind == "test"}
 
 try:
@@ -246,7 +249,7 @@ finally:
     receipt["output_bytes"] = (sum(receipt["new_outputs"].values()) + receipt["changed_build_bytes"]
                                + receipt["log_trx_bytes"])
     receipt["cumulative_output_bytes"] = prior + receipt["output_bytes"]
-    if args.kind == "test" and args.group == "affected-default":
+    if args.kind == "test" and args.group in {"affected-default", "natural-b"}:
         markers = [str(p.relative_to(root)) for parent in receipt["new_outputs"]
                    for p in (root / parent).rglob("capture-incomplete.txt")]
         capture_errors = [str(p.relative_to(root)) for parent in receipt["new_outputs"]

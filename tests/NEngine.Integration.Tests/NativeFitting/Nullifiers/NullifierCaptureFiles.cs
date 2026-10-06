@@ -4,19 +4,23 @@ namespace NEngine.Integration.Tests.NativeFitting.Nullifiers;
 
 internal sealed class NullifierCaptureFiles
 {
+    private static readonly Budget SharedRun = new();
     private readonly string directory;
     private readonly long limit;
-    private long written;
+    private readonly Budget budget;
 
     internal NullifierCaptureFiles(string directory)
     {
         this.directory = directory;
-        var configured = Environment.GetEnvironmentVariable("NENGINE_T197_FAILURE_LIMIT_BYTES");
+        var shared = Environment.GetEnvironmentVariable("NENGINE_T197_RUN_FAILURE_LIMIT_BYTES");
+        var configured = shared ?? Environment.GetEnvironmentVariable("NENGINE_T197_FAILURE_LIMIT_BYTES");
+        budget = shared is null ? new Budget() : SharedRun;
         limit = configured is null ? long.MaxValue : long.Parse(configured,
-            System.Globalization.CultureInfo.InvariantCulture) - 64 * 1024;
+            System.Globalization.CultureInfo.InvariantCulture) - (shared is null ? 64 : 256) * 1024;
         if (limit <= 0) throw new InvalidOperationException("Invalid T197 failure capture quota.");
-        written = Directory.EnumerateFiles(directory, "*", SearchOption.AllDirectories)
+        var existing = Directory.EnumerateFiles(directory, "*", SearchOption.AllDirectories)
             .Sum(path => new FileInfo(path).Length);
+        if (!budget.Reserve(existing, limit)) throw new IOException("T197 existing capture exceeds quota.");
     }
 
     internal Stream Open(string name)
@@ -36,13 +40,26 @@ internal sealed class NullifierCaptureFiles
 
     private void Reserve(int count)
     {
-        if (count > limit - written)
+        if (!budget.Reserve(count, limit))
         {
             File.WriteAllText(Path.Combine(directory, "capture-incomplete.txt"),
                 "Pre-write failure capture quota reached; retained files may be incomplete.");
             throw new IOException("T197 pre-write failure capture quota reached.");
         }
-        written += count;
+    }
+
+    private sealed class Budget
+    {
+        private readonly object gate = new();
+        private long written;
+        internal bool Reserve(long count, long limit)
+        {
+            lock (gate)
+            {
+                if (count > limit - written) return false;
+                written += count; return true;
+            }
+        }
     }
 
     private sealed class LimitedStream(Stream output, NullifierCaptureFiles files) : Stream
