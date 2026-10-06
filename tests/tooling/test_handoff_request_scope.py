@@ -56,7 +56,7 @@ class HandoffRequestScopeTests(unittest.TestCase):
         self.assertIn("docs/requests/T179/testing/", writes)
         self.assertTrue(handoff.has_request_directory("T179", writes))
 
-    def check_fixture(self, writes):
+    def check_fixture(self, writes, accepted):
         requirements = {"capabilities": [{"id": "R%02d" % i, "state": "not_accepted",
                                           "preparatory_tasks": []} for i in range(1, 28)]}
         task = {"kind": "execution", "outputs": ["unused-output"], "suites": ["handoff"],
@@ -72,7 +72,7 @@ class HandoffRequestScopeTests(unittest.TestCase):
                 patch.object(handoff, "coordinator_packet", return_value={
                     "requires_original_preparer": False, "reading": {"bytes": 1}}) as coordinator, \
                 patch("builtins.print"):
-            if handoff.has_request_directory("T179", writes):
+            if accepted:
                 handoff.check(None)
                 constructor.assert_called_once_with(handoff.ROOT)
                 coordinator.assert_called_once()
@@ -84,10 +84,10 @@ class HandoffRequestScopeTests(unittest.TestCase):
                 coordinator.assert_not_called()
 
     def test_full_check_uses_narrow_declaration_and_continues_to_coordinator(self):
-        self.check_fixture(["docs/requests/T179/production/", "docs/requests/T179/testing/"])
+        self.check_fixture(["docs/requests/T179/production/", "docs/requests/T179/testing/"], True)
 
     def test_full_check_keeps_own_evidence_obligation_before_board_access(self):
-        self.check_fixture(["docs/requests/T178/", "docs/requests/T179/testing/verdict.md"])
+        self.check_fixture(["docs/requests/T178/", "docs/requests/T179/testing/verdict.md"], False)
 
 
 if __name__ == "__main__":
