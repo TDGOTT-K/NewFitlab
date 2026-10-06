@@ -68,6 +68,9 @@ public static class EveOrdinaryEffectApplication
                         : classification.MissileSpecialization
                         ? new EveDeclarativeEffectResult(EveDeclarativeEffectPlan.ImperativeMissileSpecialization(
                             instances, data, item, effect), null, [])
+                        : classification.CloakingSkill
+                        ? new EveDeclarativeEffectResult(EveDeclarativeEffectPlan.ImperativeCloakingSkill(
+                            instances, data, item, effect), null, [])
                         : EveDeclarativeEffectExpansion.Compile(instances, data, item.Id, reference.EffectId));
                     bindings.AddRange(result.SemanticBindings);
                     if (result.Expansion is { } expansion)
