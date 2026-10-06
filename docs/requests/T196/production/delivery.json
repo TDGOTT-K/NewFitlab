@@ -1,0 +1,23 @@
+{
+  "production": "14f47e0039ab96afe0b958cd202274b4b645b55b",
+  "base": "45bfcb6732c37074e7fed56244ed273a2a020359",
+  "tree": "519b3adccea3e6e123498f2aba9edd32592a3683",
+  "worktree": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/validation/T180-newfitlab-5/author",
+  "source_stopped": true,
+  "public_cases": [580, 2117, 5361, 5363, 5365, 20581, 40690, 40691, 40692, 40693, 40694],
+  "public_hull": 638,
+  "public_roots": 3020,
+  "public_seconds": 1.938,
+  "public_receipt": "docs/requests/T900/burst-jammer-sources/public.receipt.json",
+  "compile_seconds": {"Admission": 4.859, "Host": 3.109},
+  "compile_warnings": 0,
+  "compile_errors": 0,
+  "original_physical_receipt_sha256": {
+    "public.receipt.json": "7b7e6d0224673c6aa87227ca9e0b1c00c52c219305fb43c33151e9805d2dc657",
+    "Admission.build.json": "2ef7d2a44efb1d8bac9c6516c1deef319a25beea3d807d9a238336f821cfa91d",
+    "Host.build.json": "708725dd00e5e31c9a7c1d43fa256da4f62d1682f6620a8c2d3fd904a7a7ad06"
+  },
+  "independent_native_tests": "pending tester4",
+  "runtime_projection": "not implemented",
+  "product_acceptance": false
+}
