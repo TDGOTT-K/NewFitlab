@@ -18,7 +18,7 @@ from workboard.windows_job import checked, close, open_job, terminate_job
 
 parser = argparse.ArgumentParser()
 parser.add_argument("kind", choices=["build", "list", "test"])
-parser.add_argument("--group", choices=["natural-a", "natural-b", "host-first"], required=True)
+parser.add_argument("--group", choices=["natural-a", "natural-b", "host-first", "affected-default"], required=True)
 args = parser.parse_args()
 root = Path.cwd()
 sdk, version = sdk_executable(root)
@@ -79,6 +79,9 @@ def watch_budget(slot, stop):
             receipt["peak_measured_cumulative_bytes"] = max(receipt.get("peak_measured_cumulative_bytes", 0), total)
             if total >= limit - reserve:
                 receipt["stop_reason"] = "output_budget_guard"
+            elif (args.kind == "test" and args.group == "affected-default"
+                  and total - prior >= 64 * 1024 * 1024):
+                receipt["stop_reason"] = "single_case_output_guard"
             elif shutil.disk_usage(root).free < 1024 * 1024 * 1024:
                 receipt["stop_reason"] = "free_space_guard"
         except Exception as error:
@@ -145,6 +148,7 @@ inactive = natural_class + "Inactive_omitted_public_root_and_explicit_default_po
 host_success = host_class + "Default_scope6_both_modes_preserve_all_roots"
 host_refusal = host_class + "Invalid_metadata_is_rejected_before_graph_or_evaluation"
 filters = {
+    "affected-default": "FullyQualifiedName=" + inactive + "&DisplayName~type: 58919",
     "natural-a": ("(FullyQualifiedName=" + natural_method
                   + "&(DisplayName!~type: 58919|DisplayName!~active: True))"
                   + "|(FullyQualifiedName=" + inactive + "&DisplayName~type: 58919)"),
@@ -159,12 +163,13 @@ filters = {
 }
 expected_names = {"natural-a": all_names["remaining-natural"][:4],
                   "natural-b": all_names["remaining-natural"][4:],
-                  "host-first": [all_names["host"][i] for i in [4, 7, 10, 13]]}
+                  "host-first": [all_names["host"][i] for i in [4, 7, 10, 13]],
+                  "affected-default": [inactive + "(type: 58919)"]}
 assert not set(expected_names["natural-a"]) & set(expected_names["natural-b"])
 assert set(expected_names["natural-a"] + expected_names["natural-b"]) == set(all_names["remaining-natural"])
-expected = 4
+expected = 1 if args.group == "affected-default" else 4
 assert len(expected_names[args.group]) == expected
-failure_reserve = 128 * 1024 * 1024
+failure_reserve = (64 if args.group == "affected-default" else 128) * 1024 * 1024
 store_budget = 20 * 1024 * 1024 if args.group == "host-first" else 0
 out.mkdir(parents=True)
 command = [str(sdk), "build" if args.kind == "build" else "test",
@@ -183,6 +188,7 @@ receipt = {"head": head, "sdk_version": version, "command": command, "source_bef
            "expected_names": expected_names[args.group], "discovery_only": args.kind == "list",
            "prior_output_bytes": prior, "budget_bytes": limit, "stop_reserve_bytes": reserve,
            "failure_capture_reserve_bytes": failure_reserve, "planned_store_budget_bytes": store_budget,
+           "single_case_output_guard_bytes": 64 * 1024 * 1024 if args.group == "affected-default" else None,
            "stop_on_first_failure": args.kind == "test"}
 
 try:
@@ -238,6 +244,9 @@ finally:
     receipt["output_bytes"] = (sum(receipt["new_outputs"].values()) + receipt["changed_build_bytes"]
                                + receipt["log_trx_bytes"])
     receipt["cumulative_output_bytes"] = prior + receipt["output_bytes"]
+    if args.kind == "test" and args.group == "affected-default":
+        receipt["failure_capture_may_be_incomplete"] = bool(receipt.get("stop_reason"))
+        receipt["passed"] &= receipt["output_bytes"] < 64 * 1024 * 1024
     receipt["passed"] &= receipt["cumulative_output_bytes"] < limit
     receipt["free_after"] = shutil.disk_usage(root).free
     write_json(out / "result.json", receipt)
