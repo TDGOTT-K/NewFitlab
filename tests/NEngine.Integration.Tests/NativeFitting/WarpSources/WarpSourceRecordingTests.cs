@@ -1,6 +1,5 @@
 using NEngine.Integration.Tests.EveStaticData;
 using Xunit;
-using Xunit.Abstractions;
 
 namespace NEngine.Integration.Tests.NativeFitting.WarpSources;
 
