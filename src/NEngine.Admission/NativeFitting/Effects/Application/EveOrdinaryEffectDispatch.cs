@@ -10,7 +10,7 @@ internal static class EveOrdinaryEffectDispatch
         EveDeclarativeEffectResult? LocalSensorBoost = null, EveDeclarativeEffectResult? WarpStabilizer = null,
         EveDeclarativeEffectResult? LocalRepair = null, EveDeclarativeEffectResult? EnergySource = null,
         EveDeclarativeEffectResult? EwarSource = null, EveDeclarativeEffectResult? EcmSource = null,
-        EveDeclarativeEffectResult? RemoteSensorBoost = null,
+        EveDeclarativeEffectResult? RemoteSensorBoost = null, EveDeclarativeEffectResult? DisruptionSource = null,
         EveDeclarativeEffectResult? RemoteRepair = null);
     private static Classification Unsupported(string code = "ORDINARY_SPECIAL_CAPABILITY_UNSUPPORTED")
         => new(EveOrdinaryEffectState.Unsupported, code);
@@ -70,7 +70,7 @@ internal static class EveOrdinaryEffectDispatch
                 : new(EveOrdinaryEffectState.AppliedStatic, EwarSource: new(null, error, []));
         }
 
-        // ECM qualifies only the fitted source; probability and target application remain outside this graph.
+        // ECM source validation retains its metadata/attribute precedence without target probability.
         if (item.CategoryId == 7 && id == 6470)
         {
             var error = EveOrdinaryEcm.Validate(plan, item, reference, effect);
@@ -84,6 +84,14 @@ internal static class EveOrdinaryEffectDispatch
             var error = EveOrdinaryRemoteSensorBoost.Validate(plan, item, reference, effect);
             return error is null ? new(EveOrdinaryEffectState.OutsideStaticProjection)
                 : new(EveOrdinaryEffectState.AppliedStatic, RemoteSensorBoost: new(null, error, []));
+        }
+
+        // Sensor/weapon disruptors qualify source channels; scripts and target effects remain separate.
+        if (item.CategoryId == 7 && id is 6422 or 6423 or 6424)
+        {
+            var error = EveOrdinaryDisruption.Validate(plan, item, reference, effect);
+            return error is null ? new(EveOrdinaryEffectState.OutsideStaticProjection)
+                : new(EveOrdinaryEffectState.AppliedStatic, DisruptionSource: new(null, error, []));
         }
 
         // Conventional remote repairs qualify amount/range sources without static HP restoration.
@@ -153,7 +161,7 @@ internal static class EveOrdinaryEffectDispatch
             || item.GroupId == 862 && id == 101 || item.GroupId == 76 && id == 48
             || item.GroupId == 1770 && id is 6732 or 6733 or 6734 or 6735 or 6736
             || id is 3380 or 8117
-                or 39 or 5934 or 6422 or 6423 or 6424
+                or 39 or 5934
                 or 7166 or 4936 or 5275 or 6651 or 6652);
 
     private static bool AfterGate(int id)
