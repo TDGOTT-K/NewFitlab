@@ -1,5 +1,34 @@
 # 当前引擎接手
 
+T191 readonly2 grant已消费，不再launch：execution7bbfc901/C#266/index513958e9原receipt/log/TRX/
+summary及readonlyresultaudit独立核同，testbc49b5e0/slotd4fa719cfinished/errornull。
+strict2/2PASS12.812s/exit0/non-timeout/noIOcancel/PID43240/head同，effectivef33/actualargvprior147818108。
+runtime233302全等两个case仅4files，完整run8913，新242215→148060323B，index7834/audit5045后
+closed148073202B。resultSHA81acb6ea/loga36c8a5f/TRX2d37228b/indexb10dd3c0全核。
+两summary实核approved exactC paths/key/archiveSHA/readonlyReuse=true/newStoreWriteBytes0，D两canonical
+stores仍不存在，Import/ZIP/完整DataRecords新增0；56双ordered coverage/ErrorsWarnings空、Compile
+EVE_COMPILE_COVERAGE exactMessage/nullDetailsIssues/noSnapshot/nativeMetadata effects5934/noPlan/liveSame
+原assert实际到达。freshZIP/full12lock/pinnedmanifest/SdeStore allhash实际PASS；不冒成功graph/root计算。
+index记录仅两旧store+ZIP共32paths长度/mtime前后同；本复核不重新hashC或大DataRecords。
+AO会话静态T175 branch不撤销正式author T191绑定，旧身份消息不重派T175或换树。
+当前前瞻仅stop6441四原rows name/category/duration/range：卡/native_scope同提交生效，owner4/
+原author/十CS/testing写域不扩。四exact旧C store/ZIP路径已列卡，存在性已核但content未审；先有界
+raw31/fullkeys/ZIP/manifest/index/coverage全审，再最小readonly route/必要build/discovery4增量review。
+任一不等或预算不fit不launch、不fallbackImport；PASS后既grant一次expected4/fixture4/capture0/120s。
+carry148073202+全部新费，128fixture192whole32run256不抬，不重旧PASS或将节省Import称失败完整保证。
+原失败保、failure/cancel/quota未触；其他15/Host9/full117/stagehold，不自动第二命令或retry。
+6441定位来源为四原case内classification.json实际label/source d45e7547及store-identity.json原D路径，
+仅同relativecase/store与store-input.zip移至卡内C root；index为各store/index.json，未猜GUID。
+只读这些小JSON与store/manifest定位，不读大DataRecords；旧identity不含sealedkey，新fullkeys须独立raw审。
+
+| Field | Exact relative case | store-identity.json SHA256 | store/manifest.json SHA256 |
+| --- | --- | --- | --- |
+| name | stop-6441-name-a3f810b0487e40ff968c14861dce6717 | e6e908f30dcb2fc093662dca23ad24271a1d339a88ff3fd0f5b742da49a214f5 | f53a8e1816657b241494380662527e0d3f8d87c1eef13fd04ba9719066536ec6 |
+| effectCategoryID | stop-6441-effectCategoryID-e0c5f3c0e4d544268dae693ed8bb9fa1 | 6fc13613926083b3c048a742392ff570256fa3674ce2b49f69aadbd4724214cd | 0d94ec45addb4e0c6b9c93f9b1e45e1b77cf113b12b98d52046a71925201e6da |
+| durationAttributeID | stop-6441-durationAttributeID-0dd01779407a47909c15e82f13c96ea0 | df9076bcc74c4dfd0d96bdd0aae5573d463540f4ff56d6742ee4b10ea6f19442 | ae467e202aa40dca3bf850ce8635668c9b2067dbbebabaac21d2ea615920dd8b |
+| rangeAttributeID | stop-6441-rangeAttributeID-19c46d2bff41479ca11a4a08de4bae32 | 0ba53b7f8d997b0fe598ef95c365e78796e0d68afd3f30575d96d8a7eeefee38 | 49d2fd5eef1f8e2807461855676e6f94a25d3b6b39ea969206a51b327775b390 |
+
+
 T191 shrunk3 grant已消费，不再launch：execution233f932a/C#90da/test4de24596/index
 3ee31650ea1c4aff2f2ea5fcf39893605ee2a1d1原receipt/log/TRX/summary/ZIP及readonlyaudit已独立核同。
 slot66372ebe finished/errornull，strict3/3PASS11.813s/exit0/non-timeout/noIOcancel/PID5916/head同。
@@ -72,24 +101,19 @@ strict16/16PASS15.672s/exit0/non-timeout/source五binariesSame，slot445dcc25fin
 runtime/store/capture0；launch68062240+log638+TRX29378+receipt19380=68111636B，
 verdict/plan净增1538后closed68113174B。resultSHA819a1cfb/log3ce1bdb2/TRX25652a57，
 原FAIL及13PASS收据fullSHA绑定保留，29unique Natural分轮PASS，不重next16；quota/cancel未触。
-AO1当前条件grant仅一次next15原Natural/hull638：40691/40692/40693各四states(active,hot,online)
-(true,false,true)/(true,true,true)/(false,false,true)/(false,false,false)，加580true/true/true、
-580false/false/false与40694false/false/true，exact15排除29PASS，union为原44矩阵。
-本次卡/tasks.native_scope同提交前瞻有效，owner3/原T181author/Burst五CS/testing写域不扩。
-复用f4/b303无C#修改/build；新tasklocalrunner/ORfilter/fullnames/discovery15/strict15/sharedquota/
-累计budget有界review PASS及真实effectivescope绑定后一次normalqueueexpected15/120s/free1GiB。
-carry68113174+全部新prep/discovery/receipt+shared64run67108864+64stop67108864+planning1048576，
-launch实测必须<=268435456B，不reset；body/diagnostic/marker全十五共享64MiB，非每case64。
-StopOnFail保原exception/captureerror/partial，失败/IO/quota/time/stop即停不retry或继续别批。
-planning1MiB非独立cap、采样非任意输出硬界；六related/Boundary/Host/197native/fullstage hold。
-next15 runner8fc52193/metadata4fcd4d0d SHAe29b1b39增量review PASS，303lines/max117，
-残留旧card-type字段已窄修；实际抽取scope函数接受911450d799407c19f2571b44b15866f5429c7bbf、
-拒旧5e。strict15缺失/畸形/失败/executed16/多TRX控制均拒；原d250 discovery exact15/
-3.344s/slotf6dcfinished/source五binariesSame，selector/C#不变，未重复build/discovery。
-原FAIL与29PASS原收据fullSHA/原next16 TRX/log及slot已独立核，15disjoint29/union44成立。
-current实测ledger68156234含旧buildcharge19303464+taskfiles；+64run/64stop/planning1MiB
-=203422538B<=268435456，余65012918B。review PASS已直送3沿911 scope一次normalqueue15，
-launch动态再测账本/free，metadata后继全计，不重29PASS/源码review/编译；仍非next15执行PASS。
+T196 final15 execution4fcd4d0d/testfcd403cc/metadataa7f2139d原receipt/TRX/log/slot已独立核：
+strict15/15PASS16.422s/exit0/non-timeout/source五binariesSame/slot e9148cebfinished/errornull。
+原911 once grant已消费；15disjoint29/union44，原44矩阵全部分轮PASS，原a6FAIL保，不冒full130。
+runtime/store/capture0，launch68156234+log638/TRX27657/receipt19074=68203603B；metadata后
+closed68206245B，后继新prep另计。resultSHA86a7d8cf/log0beb993c/TRX33f9c33a已实核。
+当前AO1仅一次related6：Published_family_matches_the_frozen_eleven_real_types Fact1、
+Real_direct_skill_levels_preserve_source_cycle_and_all_bits levels1/5、
+Real_source_hull_roles_preserve_all_graph_bits hull640/22436、Full_graph_comparison_detects_a_real_one_bit_control Fact1。
+卡/native_scope同提交前瞻生效，owner3/原author/Burst五CS/testing不扩；固定f4/b303复用无C#change/build。
+tasklocal精准ORrunner/discovery6/strict6/old44 receiptSHA排除/sharedquota/cumulative增量review PASS后
+既grant一次normalqueueexpected6/120s/free1GiB，carry68206245+所有新费+64run/64stop/1MiBplanning。
+六case共享body/diagnostic/marker64MiB，StopOnFail原exception/partial保、IO/quota/time/stop不retry。
+planning非独立硬cap，failure/cancel未触；仅Natural50分轮范围，Boundary66/Host14/197native/stagehold。
 
 当前代码含195 source/test独立合流及failure-only完整捕获增量，保留0190及177–190、192–194；
 e76阶段身份不变。191仍待闭合；下一191–195兼容构建/fullstage未启动。
