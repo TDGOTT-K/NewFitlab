@@ -107,6 +107,11 @@ public sealed class EveDeclarativeEffectPlan
         AdmittedEveStaticData data, EveFitInstance module, EveEffectMetadata effect)
         => new(instances, data, module, effect, EveOrdinaryWarpStabilizer.Edges(module));
 
+    // Only the validated pre-state nullifier branch binds this fixed nonpenalty ship assignment.
+    internal static EveDeclarativeEffectPlan Nullifier(EveFitInstancePlan instances,
+        AdmittedEveStaticData data, EveFitInstance module, EveEffectMetadata effect)
+        => new(instances, data, module, effect, EveOrdinaryNullifier.Edges(module));
+
     // Only ordinary dispatch's successful explicit propulsion binding selects this fixed producer.
     internal static EveDeclarativeEffectPlan Propulsion(EveFitInstancePlan instances, AdmittedEveStaticData data,
         EveFitInstance module, EveFitInstance ship, EveEffectMetadata effect)

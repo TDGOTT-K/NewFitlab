@@ -14,7 +14,7 @@ internal static class EveOrdinaryEffectDispatch
         EveDeclarativeEffectResult? RemoteRepair = null, EveDeclarativeEffectResult? WarpDisruption = null,
         EveDeclarativeEffectResult? ScannerSource = null, EveDeclarativeEffectResult? TargetingUtility = null,
         EveDeclarativeEffectResult? MiningSource = null, EveDeclarativeEffectResult? ExplorationSource = null,
-        EveDeclarativeEffectResult? BurstJammer = null);
+        EveDeclarativeEffectResult? BurstJammer = null, EveDeclarativeEffectResult? Nullifier = null);
     private static Classification Unsupported(string code = "ORDINARY_SPECIAL_CAPABILITY_UNSUPPORTED")
         => new(EveOrdinaryEffectState.Unsupported, code);
 
@@ -46,6 +46,17 @@ internal static class EveOrdinaryEffectDispatch
                 return new(EveOrdinaryEffectState.AppliedStatic, WarpStabilizer: new(null, error, []));
             return active ? new(EveOrdinaryEffectState.AppliedStatic,
                 WarpStabilizer: new(EveDeclarativeEffectPlan.WarpStabilizer(plan, data, item, effect), null, []))
+                : new(EveOrdinaryEffectState.InactiveState);
+        }
+
+        // Frozen nullifier validation precedes inactive handling and binds only its static immunity edge.
+        if (item.CategoryId == 7 && id == 8117)
+        {
+            var error = EveOrdinaryNullifier.Validate(plan, item, reference, effect);
+            if (error is not null)
+                return new(EveOrdinaryEffectState.AppliedStatic, Nullifier: new(null, error, []));
+            return active ? new(EveOrdinaryEffectState.AppliedStatic,
+                Nullifier: new(EveDeclarativeEffectPlan.Nullifier(plan, data, item, effect), null, []))
                 : new(EveOrdinaryEffectState.InactiveState);
         }
 
@@ -206,7 +217,7 @@ internal static class EveOrdinaryEffectDispatch
         || item.CategoryId == 7 && (item.GroupId == 53 && id == 10
             || item.GroupId == 862 && id == 101 || item.GroupId == 76 && id == 48
             || item.GroupId == 1770 && id is 6732 or 6733 or 6734 or 6735 or 6736
-            || id is 3380 or 8117
+            || id is 3380
                 or 7166 or 4936 or 5275 or 6651 or 6652);
 
     private static bool AfterGate(int id)
