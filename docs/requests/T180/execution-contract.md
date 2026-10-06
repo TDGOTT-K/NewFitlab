@@ -15,9 +15,24 @@ No budget, source, provider, assertion or evidence is removed. Read the initial 
 including BOTH full raw EveFitting/DogmaGraph files. Before any implementation or test authoring, read
 this complete second direct-dependency phase at fixeddfd, then the complete external D phase below:
 
-- src/NEngine.Admission/NativeFitting/Graph/EveNativeGraphAdmission.cs
-- src/NEngine.Dogma/GraphValidation.cs
-- tests/NEngine.Integration.Tests/NativeFitting/Reference/ReferenceProjection.cs
+- src/NEngine.Admission/NativeFitting/Graph/EveNativeGraphAdmission.cs:100644,
+  blobcc76eef121f23a2917784e40bf36ac3acec058bb,7320 bytes,
+  SHA256472049f4c419f28fb929dcee872d96425d087e80c6e41c693bed2a5a7967d63a;
+  purpose: trusted expansion admission and failure/no-query identity gates.
+- src/NEngine.Dogma/GraphValidation.cs:100644,
+  blobd9db7bc54d922bb8544aba0c6699304f129cd23b,4285 bytes,
+  SHA256555c2f184424af500a477be6de5fe19eadf5bf57f52844edc3ed3d5f7a3a1a86;
+  purpose: graph validation and no new edges/roots behavior.
+- tests/NEngine.Integration.Tests/NativeFitting/Reference/ReferenceProjection.cs:100644,
+  blob997ba310f281a5f754700767e64dc5a14e07b827,7373 bytes,
+  SHA2560d9069803c38df93ca219219867662ce28b4f512b0080ed33a207fe25648378f;
+  purpose: independent complete graph/AST/order comparison.
+
+Each qualified reference is the full fixed commit
+dfd33b40a03f961def88ddb8b47175c750c81789:<literal path above>.
+Read all three in the listed order. tasks.json mandatory_read_phases records these identical full
+objects, followed by the qualified external ownership-index closure. This field is explicit contract
+metadata; existing packet tooling reports the initial phase only and does not enforce phase completion.
 
 These three entire files total18978 physical checkout bytes and retain their exact fixed Git identities.
 They are mandatory material staged outside the initial packet, not machine fixtures or optional reads.

@@ -5719,6 +5719,46 @@
     "machine_read": [
       "tests/fixtures/eve-static-data/"
     ],
+    "mandatory_read_phases": [
+      {
+        "order": 2,
+        "required": true,
+        "commit": "dfd33b40a03f961def88ddb8b47175c750c81789",
+        "purpose": "Complete direct admission, graph validation and independent comparison; after initial packet, before authoring",
+        "files": [
+          {
+            "path": "src/NEngine.Admission/NativeFitting/Graph/EveNativeGraphAdmission.cs",
+            "mode": "100644", "blob": "cc76eef121f23a2917784e40bf36ac3acec058bb",
+            "bytes": 7320, "sha256": "472049f4c419f28fb929dcee872d96425d087e80c6e41c693bed2a5a7967d63a",
+            "purpose": "Trusted expansion admission and no-query identity gates"
+          },
+          {
+            "path": "src/NEngine.Dogma/GraphValidation.cs",
+            "mode": "100644", "blob": "d9db7bc54d922bb8544aba0c6699304f129cd23b",
+            "bytes": 4285, "sha256": "555c2f184424af500a477be6de5fe19eadf5bf57f52844edc3ed3d5f7a3a1a86",
+            "purpose": "Graph validation and no new edges/roots behavior"
+          },
+          {
+            "path": "tests/NEngine.Integration.Tests/NativeFitting/Reference/ReferenceProjection.cs",
+            "mode": "100644", "blob": "997ba310f281a5f754700767e64dc5a14e07b827",
+            "bytes": 7373, "sha256": "0d9069803c38df93ca219219867662ce28b4f512b0080ed33a207fe25648378f",
+            "purpose": "Independent complete graph/AST/order comparison"
+          }
+        ]
+      },
+      {
+        "order": 3,
+        "required": true,
+        "commit": "3ed5d78f1f42256eac7274022134992b1329c04e",
+        "prefix": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/",
+        "ownership_index": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/ownership-index.json",
+        "mode": "100644", "blob": "d82a193df66b0326a77575ed8f4b8c52bcb46fb7",
+        "sha256": "ccc80f6d58ae0cd9f3ea5eaba66640da65a07ac2239aec5773041fa4b6c1e76e",
+        "required_members": 146,
+        "purpose": "Read complete literal ownership-index members plus index itself, all raw sources, requests, observations, failures and receipts; after phase2, before authoring",
+        "closure": "Every full path/mode/blob/size/SHA in the qualified index remains mandatory; use original external Git/physical tree, no import or copies"
+      }
+    ],
     "write": [
       "src/NEngine.Admission/NativeFitting/Effects/ImperativeSkills/EveImperativeCombatDroneSkills.cs",
       "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectDispatch.cs",
