@@ -193,6 +193,10 @@ result在监控结束后写入，不能称整run数学硬界或取消实测。�
 actual653f/test8e6c5a0e原result/log/TRX/slot415f已独立核：exact4/4PASS7.531s/exit0/
 non-timeout/sourceSame/zeroFailSkip/finished，runtime396B+log/TRX8880B=9276B，
 receipt8928B另计；原receipt累计136586196B不含自身，未覆盖或回写旧结果。
+补充固定索引0e130d5仅记录该执行映射：PID45340/child6420、launch free26466549760B、
+peak ledger136586196B、stop_reason=null；将独立result receipt计入当前短handoff账本后为
+136595124B。1MiB日志/回执仍是规划reserve而非实际prewrite cap，56MiB整run guard与64MiB
+stop/failure quota未触发，不能由此证明失败采集或取消安全。
 未触quota/failure/cancel，不冒Host多Plan捕获；Host及其余范围仍hold，原A3PASS1FAIL保留。
 当前正式授权校准：4回到T175独立测试写域，不再touch/launch T191；既有T191结果仅只读消费。
 main docs/tasks及docs/plan/tasks.json无T191/T196/T197条目，T175写域不覆盖WarpSources/T191。
