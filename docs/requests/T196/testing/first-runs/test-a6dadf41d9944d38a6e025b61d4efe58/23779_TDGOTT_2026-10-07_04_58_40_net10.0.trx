@@ -1,0 +1,70 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="2f8fda40-1ffd-4b66-821f-08debf58b354" name="23779@TDGOTT 2026-10-07 04:58:40" runUser="TDGOTT\23779" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-10-07T04:58:40.6828611+08:00" queuing="2026-10-07T04:58:40.6828613+08:00" start="2026-10-07T04:58:32.4250340+08:00" finish="2026-10-07T04:58:55.7398498+08:00" />
+  <TestSettings name="default" id="45846eb7-c5c8-4073-bd2f-0adcc3f09a43">
+    <Deployment runDeploymentRoot="23779_TDGOTT_2026-10-07_04_58_40" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="21393cdc-de0a-48e5-bd6e-98a401c4cf81" testId="1b0f715c-d9bf-80fd-3001-d8ef88a29286" testName="NEngine.Integration.Tests.NativeFitting.BurstJammers.BurstJammerTests.Natural_both_public_entries_match_all_roots_bits_AST_and_sources(type: 580, active: True, hot: False, online: True)" computerName="TDGOTT" duration="00:00:05.9460497" startTime="2026-10-07T04:58:34.6798886+08:00" endTime="2026-10-07T04:58:40.6385160+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="21393cdc-de0a-48e5-bd6e-98a401c4cf81">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Null() Failure: Value is not null&#xD;
+Expected: null&#xD;
+Actual:   NEngine.Core.EngineException: Only admitted, resource-valid fixed fitting graphs can be compiled.&#xD;
+   at NEngine.Core.Dogma.EveFitting.CompileCore(EveFitRequest request, EveMetricContext metricContext, Boolean allowResourceOverflow) in D:\AI\Workspaces\NewFitlab\oracle\raw\src\src\NEngine.Core\Dogma\EveFitting.cs:line 256&#xD;
+   at NEngine.Core.Dogma.EveFitting.Compile(EveFitRequest request, EveMetricContext metricContext) in D:\AI\Workspaces\NewFitlab\oracle\raw\src\src\NEngine.Core\Dogma\EveFitting.cs:line 237&#xD;
+   at NEngine.Integration.Tests.NativeFitting.BurstJammers.BurstJammerFixture.Observe() in D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\validation\T181-newfitlab-3\author\tests\NEngine.Integration.Tests\NativeFitting\BurstJammers\BurstJammerFixture.cs:line 190</Message>
+          <StackTrace>   at NEngine.Integration.Tests.NativeFitting.BurstJammers.BurstJammerComparisons.Compare(BurstJammerFixture f) in D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\validation\T181-newfitlab-3\author\tests\NEngine.Integration.Tests\NativeFitting\BurstJammers\BurstJammerComparisons.cs:line 15&#xD;
+   at NEngine.Integration.Tests.NativeFitting.BurstJammers.BurstJammerTests.&lt;&gt;c__DisplayClass2_0.&lt;Natural_both_public_entries_match_all_roots_bits_AST_and_sources&gt;b__0(BurstJammerFixture f) in D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\validation\T181-newfitlab-3\author\tests\NEngine.Integration.Tests\NativeFitting\BurstJammers\BurstJammerTests.cs:line 27&#xD;
+   at NEngine.Integration.Tests.NativeFitting.BurstJammers.BurstJammerFixture.Check(Action`1 assertions) in D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\validation\T181-newfitlab-3\author\tests\NEngine.Integration.Tests\NativeFitting\BurstJammers\BurstJammerFixture.cs:line 137&#xD;
+   at NEngine.Integration.Tests.NativeFitting.BurstJammers.BurstJammerTests.Natural_both_public_entries_match_all_roots_bits_AST_and_sources(Int32 type, Boolean active, Boolean hot, Boolean online) in D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\validation\T181-newfitlab-3\author\tests\NEngine.Integration.Tests\NativeFitting\BurstJammers\BurstJammerTests.cs:line 25&#xD;
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="NEngine.Integration.Tests.NativeFitting.BurstJammers.BurstJammerTests.Natural_both_public_entries_match_all_roots_bits_AST_and_sources(type: 580, active: True, hot: False, online: True)" storage="d:\ai\workspaces\orchestratorpilot\newfitlab\state\validation\t181-newfitlab-3\author\tests\nengine.integration.tests\bin\release\net10.0\nengine.integration.tests.dll" id="1b0f715c-d9bf-80fd-3001-d8ef88a29286">
+      <Execution id="21393cdc-de0a-48e5-bd6e-98a401c4cf81" />
+      <TestMethod codeBase="D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\validation\T181-newfitlab-3\author\tests\NEngine.Integration.Tests\bin\Release\net10.0\NEngine.Integration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="NEngine.Integration.Tests.NativeFitting.BurstJammers.BurstJammerTests" name="Natural_both_public_entries_match_all_roots_bits_AST_and_sources" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="1b0f715c-d9bf-80fd-3001-d8ef88a29286" executionId="21393cdc-de0a-48e5-bd6e-98a401c4cf81" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="1" executed="1" passed="0" failed="1" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.12)&#xD;
+[xUnit.net 00:00:00.22]   Discovering: NEngine.Integration.Tests&#xD;
+[xUnit.net 00:00:01.62]   Discovered:  NEngine.Integration.Tests&#xD;
+[xUnit.net 00:00:01.84]   Starting:    NEngine.Integration.Tests&#xD;
+[xUnit.net 00:00:07.88]       Assert.Null() Failure: Value is not null&#xD;
+[xUnit.net 00:00:07.88]       Expected: null&#xD;
+[xUnit.net 00:00:07.88]       Actual:   NEngine.Core.EngineException: Only admitted, resource-valid fixed fitting graphs can be compiled.&#xD;
+[xUnit.net 00:00:07.88]          at NEngine.Core.Dogma.EveFitting.CompileCore(EveFitRequest request, EveMetricContext metricContext, Boolean allowResourceOverflow) in D:\AI\Workspaces\NewFitlab\oracle\raw\src\src\NEngine.Core\Dogma\EveFitting.cs:line 256&#xD;
+[xUnit.net 00:00:07.88]          at NEngine.Core.Dogma.EveFitting.Compile(EveFitRequest request, EveMetricContext metricContext) in D:\AI\Workspaces\NewFitlab\oracle\raw\src\src\NEngine.Core\Dogma\EveFitting.cs:line 237&#xD;
+[xUnit.net 00:00:07.88]          at NEngine.Integration.Tests.NativeFitting.BurstJammers.BurstJammerFixture.Observe() in D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\validation\T181-newfitlab-3\author\tests\NEngine.Integration.Tests\NativeFitting\BurstJammers\BurstJammerFixture.cs:line 190&#xD;
+[xUnit.net 00:00:07.88]       Stack Trace:&#xD;
+[xUnit.net 00:00:07.88]         D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\validation\T181-newfitlab-3\author\tests\NEngine.Integration.Tests\NativeFitting\BurstJammers\BurstJammerComparisons.cs(15,0): at NEngine.Integration.Tests.NativeFitting.BurstJammers.BurstJammerComparisons.Compare(BurstJammerFixture f)&#xD;
+[xUnit.net 00:00:07.88]         D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\validation\T181-newfitlab-3\author\tests\NEngine.Integration.Tests\NativeFitting\BurstJammers\BurstJammerTests.cs(27,0): at NEngine.Integration.Tests.NativeFitting.BurstJammers.BurstJammerTests.&lt;&gt;c__DisplayClass2_0.&lt;Natural_both_public_entries_match_all_roots_bits_AST_and_sources&gt;b__0(BurstJammerFixture f)&#xD;
+[xUnit.net 00:00:07.88]         D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\validation\T181-newfitlab-3\author\tests\NEngine.Integration.Tests\NativeFitting\BurstJammers\BurstJammerFixture.cs(137,0): at NEngine.Integration.Tests.NativeFitting.BurstJammers.BurstJammerFixture.Check(Action`1 assertions)&#xD;
+[xUnit.net 00:00:07.88]         D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\validation\T181-newfitlab-3\author\tests\NEngine.Integration.Tests\NativeFitting\BurstJammers\BurstJammerTests.cs(25,0): at NEngine.Integration.Tests.NativeFitting.BurstJammers.BurstJammerTests.Natural_both_public_entries_match_all_roots_bits_AST_and_sources(Int32 type, Boolean active, Boolean hot, Boolean online)&#xD;
+[xUnit.net 00:00:07.88]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+[xUnit.net 00:00:07.88]            at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)&#xD;
+[xUnit.net 00:00:07.91]   Finished:    NEngine.Integration.Tests (ID = 'f399883151c7bc1dd12298f7b3f5b89322673e62c22ef70a4cd70674130f8386')&#xD;
+[xUnit.net 00:00:22.93] Canceling due to test failure...&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="TDGOTT" outcome="Error" timestamp="2026-10-07T04:58:40.6437197+08:00">
+        <Text>[xUnit.net 00:00:07.88]     NEngine.Integration.Tests.NativeFitting.BurstJammers.BurstJammerTests.Natural_both_public_entries_match_all_roots_bits_AST_and_sources(type: 580, active: True, hot: False, online: True) [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

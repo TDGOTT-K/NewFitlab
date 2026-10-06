@@ -72,7 +72,7 @@ internal sealed class BurstJammerFixture
         Supplement(Request["shipTypeId"]!.GetValue<int>(), true, []);
         Supplement(type, true, []);
         foreach (var skill in Request["skills"]!.AsObject().Select(p => int.Parse(p.Key)).ToArray())
-            Supplement(skill, false, []);
+            Supplement(skill, true, []);
         Assert.Empty(Request["drones"]!.AsArray()); Assert.Empty(Request["fighters"]!.AsArray());
     }
 
@@ -102,19 +102,19 @@ internal sealed class BurstJammerFixture
             Add("dogmaEffects", store.Read("dogmaEffects", effect.GetProperty("effectID").GetInt32()));
         var values = dogma.GetProperty("dogmaAttributes").EnumerateArray().ToDictionary(
             a => a.GetProperty("attributeID").GetInt32(), a => a.GetProperty("value").GetDouble());
-        foreach (var (attribute, minimum) in new[] { (182, 277), (183, 278), (184, 279),
-            (1285, 1286), (1289, 1287), (1290, 1288) })
+        // Frozen DroneCarrierTests.Train starts at supplied skills as well as hull/module, training to5.
+        foreach (var attribute in new[] { 182, 183, 184, 1285, 1289, 1290 })
             if (values.TryGetValue(attribute, out var id) && id != 0)
             {
                 var key = ((int)id).ToString(); var skills = Request["skills"]!.AsObject();
-                if (train) skills[key] = Math.Max(skills[key]?.GetValue<int>() ?? 0, (int)values[minimum]);
+                if (train) skills[key] = 5;
                 Supplement((int)id, train, visited);
             }
     }
 
     internal void SkillLevel(int type, int level)
     {
-        Request["skills"]![type.ToString()] = level; Supplement(type, false, []);
+        Request["skills"]![type.ToString()] = level; Supplement(type, true, []);
     }
 
     private void Add(string table, JsonElement row)
@@ -172,6 +172,23 @@ internal sealed class BurstJammerFixture
         Files.Seal(); Data = Files.Admit();
         var result = EveFitInstanceAdmission.Compile(Input, Data);
         Assert.Null(result.Error); Plan = Assert.IsType<EveFitInstancePlan>(result.Plan);
+        Assert.Equal(Plan.Instances.Where(i => i.TypeId != 0).Select(i => i.Id),
+            Plan.DeclaredStates.Select(s => s.InstanceId));
+        foreach (var skill in Plan.Instances.Where(i => i.CategoryId == 16))
+        {
+            var requested = Request["skills"]![skill.TypeId.ToString()];
+            var expected = requested?.GetValue<int>() ?? 0;
+            Assert.Equal(BitConverter.DoubleToInt64Bits(expected),
+                BitConverter.DoubleToInt64Bits(skill.Attributes[280].Value));
+            Assert.Equal(requested is null ? "omitted_skill_policy_untrained" : "pilot_skill_level",
+                skill.Attributes[280].Origin);
+            Assert.Same(skill.TypeSource, skill.Attributes[280].Source);
+            var state = Assert.Single(Plan.DeclaredStates, s => s.InstanceId == skill.Id);
+            Assert.False(state.Active); Assert.Null(state.SlotIndex);
+        }
+        var burst = Assert.Single(Plan.DeclaredStates, s => s.InstanceId == "module.burst");
+        Assert.Equal(Request["items"]![0]!["active"]!.GetValue<bool>(), burst.Active);
+        Assert.Equal(Request["items"]![0]!["slotIndex"]!.GetValue<int>(), burst.SlotIndex);
     }
 
     internal BurstJammerObservation Observe()

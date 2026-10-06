@@ -1,0 +1,21 @@
+D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\validation\T181-newfitlab-3\author\tests\NEngine.Integration.Tests\bin\Release\net10.0\NEngine.Integration.Tests.dll (.NETCoreApp,Version=v10.0)的测试运行
+总共 1 个测试文件与指定模式相匹配。
+[xUnit.net 00:00:07.88]     NEngine.Integration.Tests.NativeFitting.BurstJammers.BurstJammerTests.Natural_both_public_entries_match_all_roots_bits_AST_and_sources(type: 580, active: True, hot: False, online: True) [FAIL]
+  失败 NEngine.Integration.Tests.NativeFitting.BurstJammers.BurstJammerTests.Natural_both_public_entries_match_all_roots_bits_AST_and_sources(type: 580, active: True, hot: False, online: True) [5 s]
+  错误消息:
+   Assert.Null() Failure: Value is not null
+Expected: null
+Actual:   NEngine.Core.EngineException: Only admitted, resource-valid fixed fitting graphs can be compiled.
+   at NEngine.Core.Dogma.EveFitting.CompileCore(EveFitRequest request, EveMetricContext metricContext, Boolean allowResourceOverflow) in D:\AI\Workspaces\NewFitlab\oracle\raw\src\src\NEngine.Core\Dogma\EveFitting.cs:line 256
+   at NEngine.Core.Dogma.EveFitting.Compile(EveFitRequest request, EveMetricContext metricContext) in D:\AI\Workspaces\NewFitlab\oracle\raw\src\src\NEngine.Core\Dogma\EveFitting.cs:line 237
+   at NEngine.Integration.Tests.NativeFitting.BurstJammers.BurstJammerFixture.Observe() in D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\validation\T181-newfitlab-3\author\tests\NEngine.Integration.Tests\NativeFitting\BurstJammers\BurstJammerFixture.cs:line 190
+  堆栈跟踪:
+     at NEngine.Integration.Tests.NativeFitting.BurstJammers.BurstJammerComparisons.Compare(BurstJammerFixture f) in D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\validation\T181-newfitlab-3\author\tests\NEngine.Integration.Tests\NativeFitting\BurstJammers\BurstJammerComparisons.cs:line 15
+   at NEngine.Integration.Tests.NativeFitting.BurstJammers.BurstJammerTests.<>c__DisplayClass2_0.<Natural_both_public_entries_match_all_roots_bits_AST_and_sources>b__0(BurstJammerFixture f) in D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\validation\T181-newfitlab-3\author\tests\NEngine.Integration.Tests\NativeFitting\BurstJammers\BurstJammerTests.cs:line 27
+   at NEngine.Integration.Tests.NativeFitting.BurstJammers.BurstJammerFixture.Check(Action`1 assertions) in D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\validation\T181-newfitlab-3\author\tests\NEngine.Integration.Tests\NativeFitting\BurstJammers\BurstJammerFixture.cs:line 137
+   at NEngine.Integration.Tests.NativeFitting.BurstJammers.BurstJammerTests.Natural_both_public_entries_match_all_roots_bits_AST_and_sources(Int32 type, Boolean active, Boolean hot, Boolean online) in D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\validation\T181-newfitlab-3\author\tests\NEngine.Integration.Tests\NativeFitting\BurstJammers\BurstJammerTests.cs:line 25
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+结果文件: D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\validation\T181-newfitlab-3\author\docs\requests\T196\testing\first-runs\test-a6dadf41d9944d38a6e025b61d4efe58\23779_TDGOTT_2026-10-07_04_58_40_net10.0.trx
+
+失败!  - 失败:     1，通过:     0，已跳过:     0，总计:     1，持续时间: 5 s - NEngine.Integration.Tests.dll (net10.0)
