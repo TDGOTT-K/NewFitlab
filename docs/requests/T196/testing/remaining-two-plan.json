@@ -1,0 +1,68 @@
+{
+  "phase": "conditional remaining2 grant; runner/discovery and forward effective scope review required before native",
+  "producer_pin": "14f47e0039ab96afe0b958cd202274b4b645b55b",
+  "test_pin": "4d1b44a694bf42503e985525f7425853321cdcfa",
+  "build_receipt": "runs/build-natural-one-f3b09fbe1bba4989893ab948e86616f0/result.json",
+  "runner": "run-remaining-two.py",
+  "runner_sha256": "40bbeb995de028b22c3e495ce9378d001a2675f20cbbbaf29f50626416219126",
+  "expected_rows": [
+    {
+      "method": "Published_family_matches_the_frozen_eleven_real_types",
+      "argument": null
+    },
+    {
+      "method": "Real_source_hull_roles_preserve_all_graph_bits",
+      "argument": {
+        "hull": 640
+      }
+    }
+  ],
+  "expected_count": 2,
+  "prior_distinct_natural_pass_count": 48,
+  "prior_matrix_count": 44,
+  "prior_related_three_passes": "one-bit Fact, directskill1, directskill5 from original partial related6",
+  "prior_related_failed_receipt": "related-six-runs/test-dbf08bbce41a4f6d989035e8db62dccc/result.json",
+  "prior_related_receipt_sha256": "e0a55e3f8417c218ff5de8855e5d446be7545d2f82e8b7c23fb887c577490b9e",
+  "prior_related_original_trx_sha256": "563a382ae7f17eff38b963fb0719f008764f142cb56e3f8db1789d9ee0e2d2e4",
+  "prior_affected22436_pass_receipt": "affected-hull-runs/test-005c4b43af3f41f48fcb4d1ef5447e3e/result.json",
+  "prior_affected22436_pass_receipt_sha256": "8a4d08c9ee21567858d14e88a28d36624cf69074729cc87f2b499b87d2b922eb",
+  "all_prior48_full_names_excluded": true,
+  "original50_union_checked": true,
+  "original_both_failures_preserved": true,
+  "unchanged_csharp": true,
+  "requires_new_build": false,
+  "source_hook_background": "Burst helper/spec exact14f; reviewed Application/Dispatch retain T197 hooks, no whole-source equality claim",
+  "all_original_assertions_preserved": "family assertion and hull640 fullroots/64bits/AST/edge/source identity/280 trained-level origin/ordered declared states",
+  "syntax_pass": true,
+  "lines": 347,
+  "max_columns": 118,
+  "strict_counter_controls": "complete2 accepted; missing/malformed/failed/executed1/executed6/duplicateTRX rejected",
+  "discovery_command": "python docs/requests/T196/testing/run-remaining-two.py discover",
+  "future_scope_tokens": [
+    "remaining2",
+    "expected2",
+    "4d1b44a6",
+    "Published_family_matches_the_frozen_eleven_real_types",
+    "Real_source_hull_roles_preserve_all_graph_bits"
+  ],
+  "prior_closed_ledger_bytes": 126244176,
+  "all_prior_build_charges_bytes": 28191546,
+  "shared_process_body_diagnostic_marker_bytes": 67108864,
+  "whole_new_run_sampled_guard_bytes": 67108864,
+  "stop_reserve_bytes": 67108864,
+  "additional_log_receipt_planning_bytes": 1048576,
+  "cumulative_budget_bytes": 268435456,
+  "minimum_launch_free_bytes": 1073741824,
+  "command_timeout_seconds": 120,
+  "accounting": "all original FAIL/captures,48 PASS, all preparation/runtime/logTRX/receipt and original/new binobj build charges; live remeasure without reset",
+  "planned_mutated_store_count": 0,
+  "planned_store_bytes": 0,
+  "store_policy": "read unchanged FrozenStore only; hull fixture admits its own Data/identity",
+  "failure_contract": "two share64MiB body/diagnostic/marker; original exception rethrow with capture-error/partial; family Fact retains original log/TRX failure, no fixture capture; StopOnFail/quota/IO/timeout/cancel/TRX errors stop without retry",
+  "native_remaining_two_executed": false,
+  "full_arbitrary_failure_capture_guaranteed": false,
+  "whole_polling_mathematical_upper_bound": false,
+  "independent_1MiB_log_receipt_cap": false,
+  "quota_cancel_exercised": false,
+  "boundary_host_t197_native_stage": "held"
+}
