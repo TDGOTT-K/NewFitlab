@@ -164,7 +164,9 @@ result["output_bytes"] = output_bytes(baseline, run)
 result["passed"] = (result["exit_code"] == 0 and not result["timed_out"] and not result["cancel_reason"]
                     and count_ok and not errors and result["head_after"] == head
                     and result["source_before"] == result["source_after"] and result["output_bytes"] < LIMIT)
+result["evidence_may_be_incomplete"] = bool(result["cancel_reason"] or errors)
 (run / "result.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
-print(json.dumps({"run": str(run), "result": result}, indent=2), flush=True)
+summary = {key: value for key, value in result.items() if key not in ("source_before", "source_after", "command")}
+print(json.dumps({"run": str(run), "result": summary}, indent=2), flush=True)
 print((run / "command.log").read_text(encoding="utf-8", errors="replace")[-6000:])
 sys.exit(0 if result["passed"] else 1)
