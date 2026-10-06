@@ -3,6 +3,7 @@ using NEngine.Admission.NativeFitting;
 using NEngine.Admission.Static;
 using NEngine.Host.Static;
 using NEngine.Host.Static.Output;
+using NEngine.Core.Dogma;
 using NEngine.Integration.Tests.EveStaticData;
 using Xunit;
 
@@ -40,10 +41,11 @@ public sealed class WarpStabilizerHostTests
             Assert.Same(result.Application.Plan.Expansions[i], result.GraphAdmission.Query.Expansions[i]);
         Assert.Equal(application.Plan!.Expansions.Select(e => (e.SourceId, e.EffectId)),
             result.Application.Plan.Expansions.Select(e => (e.SourceId, e.EffectId)));
+        var publicEvaluator = new DogmaEvaluator(expected.Snapshot.Graph);
         for (var i = 0; i < roots.Length; i++)
         {
-            var actual = result.Evaluation!.Results[i]; var trace = expected.Traces![roots[i].ItemId + "/"
-                + roots[i].AttributeId];
+            var actual = result.Evaluation!.Results[i];
+            var trace = publicEvaluator.Evaluate(roots[i].ItemId, roots[i].AttributeId);
             Assert.Equal(roots[i], actual.Query); Assert.Equal(i, actual.RequestIndex);
             Assert.Equal(StaticQueryStatus.Success, actual.Status);
             Assert.Equal(BitConverter.DoubleToInt64Bits(trace.Value), actual.ValueBits);

@@ -19,6 +19,7 @@ public sealed class WarpStabilizerBoundaryTests
     [InlineData("isWarpSafe")] [InlineData("rangeAttributeID")] [InlineData("falloffAttributeID")]
     [InlineData("default")] [InlineData("modifier-domain")] [InlineData("modifier-operation")]
     [InlineData("modifier-source")] [InlineData("modifier-target")] [InlineData("modifier-extra")]
+    [InlineData("modifier-func")]
     public void Exact_metadata_and_target_rule_refusals_match_unmodified_public_coverage(string field)
     {
         var files = new StaticDataFixture();
@@ -39,6 +40,7 @@ public sealed class WarpStabilizerBoundaryTests
                         case "modifier-operation": modifier["operation"] = 6; break;
                         case "modifier-source": modifier["modifyingAttributeID"] = 104; break;
                         case "modifier-target": modifier["modifiedAttributeID"] = 105; break;
+                        case "modifier-func": modifier["func"] = "LocationModifier"; break;
                         default: modifier["extra"] = false; break;
                     }
                 }
@@ -47,7 +49,7 @@ public sealed class WarpStabilizerBoundaryTests
                 else row[field] = true;
             });
         using var fixture = new WarpStabilizerFixture("metadata-" + field, files,
-            WarpStabilizerFixture.Request(files, 10998));
+            WarpStabilizerFixture.Request(files, 10998, active: field != "modifier-func"));
         var expected = WarpStabilizerReference.Run(fixture);
         Assert.Null(expected.AnalyzeFailure); Assert.NotNull(expected.Analysis);
         var publicCoverage = Assert.Single(expected.Analysis.Coverage,
@@ -62,14 +64,15 @@ public sealed class WarpStabilizerBoundaryTests
     }
 
     [Theory]
-    [InlineData(6)] [InlineData(73)] [InlineData(669)] [InlineData(105)]
-    public void Each_source_attribute_requires_its_exact_unit_before_application(int attribute)
+    [InlineData(6, true)] [InlineData(73, true)] [InlineData(669, true)] [InlineData(105, true)]
+    [InlineData(6, false)] [InlineData(73, false)] [InlineData(669, false)] [InlineData(105, false)]
+    public void Each_source_attribute_requires_its_exact_unit_before_application(int attribute, bool active)
     {
         var files = new StaticDataFixture();
         PropulsionFixture.Mutate(files, "dogmaAttributes", attribute,
             row => row["unitID"] = attribute == 6 ? 101 : 114);
-        using var fixture = new WarpStabilizerFixture("unit-" + attribute, files,
-            WarpStabilizerFixture.Request(files, 10998));
+        using var fixture = new WarpStabilizerFixture($"unit-{attribute}-{active}", files,
+            WarpStabilizerFixture.Request(files, 10998, active));
         var expected = WarpStabilizerReference.Run(fixture);
         WarpStabilizerReference.PublicExceptions(expected, "EVE_STABILIZER_ATTRIBUTE",
             "Sourced fitted attribute required.");
