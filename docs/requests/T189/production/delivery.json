@@ -1,0 +1,21 @@
+{
+  "production": "bb6890df04783b3c34971dcdb7c4e75b1ca7c58e",
+  "base": "3ca067d2bf8a50e92d884e2c7c989bc35b5686bd",
+  "tree": "105a0679733b1ef7cdec568ff0ad9f199ee03175",
+  "worktree": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/validation/T180-newfitlab-5/author",
+  "source_stopped": true,
+  "public_cases": [1968, 1969, 2108, 37543],
+  "public_roots": 836,
+  "public_seconds": 1.750,
+  "compile_seconds": {"Admission": 5.344, "Host": 3.312},
+  "compile_warnings": 0,
+  "compile_errors": 0,
+  "original_physical_receipt_sha256": {
+    "public.receipt.json": "648ab049c35ec0b13b740410eb7e55b8a50d5413d37c080ae5e135677bc97c26",
+    "Admission.build.json": "693b463a7e0dc4e0e147fc97c65a4099444300e39deecc927c261a54f2ce7eba",
+    "Host.build.json": "9eaf57a5761e2b27e52b2dfc67f5fac5cd754ffd75f9a30dd6b5d605fc05aebf"
+  },
+  "independent_native_tests": "pending tester4",
+  "runtime_projection": "not implemented",
+  "product_acceptance": false
+}
