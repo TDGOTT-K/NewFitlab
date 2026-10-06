@@ -99,8 +99,41 @@ consumes.T179.paths is exactly the three full shared source paths above, allow_c
 every accepted consumes entry has allow_candidate=false and its literal paths as below. ao_roles.producer
 is exactly four production files +new spec +production directory; ao_roles.tester is exactly five test
 files +testing directory below; write is their union, not the whole effect or test directory.
-outputs includes those concrete source/spec/test files, production/delivery.json, testing/plan.md,
-verdict.md, receipt-index.json, lineage.json and producer-evidence-binding.json under docs/requests/T180/.
+Combined machine outputs require the following complete literal list, not producer-only relative paths:
+
+1. `src/NEngine.Admission/NativeFitting/Effects/ImperativeSkills/EveImperativeCombatDroneSkills.cs`
+2. `src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectDispatch.cs`
+3. `src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectApplication.cs`
+4. `src/NEngine.Admission/NativeFitting/Effects/Declarative/EveDeclarativeEffectModels.cs`
+5. `docs/specs/native-imperative-combat-drone-skill-no-target.md`
+6. `tests/NEngine.Integration.Tests/NativeFitting/CombatDroneSkillNoTargets/CombatDroneNoTargetFixture.cs`
+7. `tests/NEngine.Integration.Tests/NativeFitting/CombatDroneSkillNoTargets/CombatDroneNoTargetReferenceTests.cs`
+8. `tests/NEngine.Integration.Tests/NativeFitting/CombatDroneSkillNoTargets/CombatDroneNoTargetBoundaryTests.cs`
+9. `tests/NEngine.Integration.Tests/NativeFitting/CombatDroneSkillNoTargets/CombatDroneNoTargetHostTests.cs`
+10. `tests/NEngine.Integration.Tests/NativeFitting/CombatDroneSkillNoTargets/CombatDroneNoTargetComparisons.cs`
+11. `docs/requests/T180/testing/producer-delivery.json`
+12. `docs/requests/T180/testing/producer-evidence-binding.json`
+13. `docs/requests/T180/testing/plan.md`
+14. `docs/requests/T180/testing/verdict.md`
+15. `docs/requests/T180/testing/receipt-index.json`
+16. `docs/requests/T180/testing/lineage.json`
+
+Producer still delivers original `docs/requests/T180/production/delivery.json` and
+`docs/requests/T180/production/source-index.json` on a SEPARATE fixed producer metadata commit after
+stopped code; these are external producer-role deliverables, not required relative combined outputs.
+Tester `testing/producer-delivery.json` is the EXACT original committed/physical delivery byte copy:
+check original producer metadata Git object == original producer physical bytes == tester physical copy
+== tester committed blob bytes, including mode/blob/size/SHA256. Do not rewrite its execution HEAD,
+dirty compile-byte identities, source/code/metadata pins, original receipts or paths as combination metadata.
+`testing/producer-evidence-binding.json` records those actual producer base/code/metadata pins, complete
+byte-copy checks and original source-index EXTERNAL qualified Git reference (metadata SHA +literal path +
+mode/blob/size/SHA256 +reviewed qualification). Preserve that original source-index and its full source/
+provider/receipt closure; do not invent a relative source-index path in the combo or make producer metadata
+look like tested code. Final tester nonconfig md/json `evidence_head` is an actual descendant of the frozen
+tested combo, with numerical receipts still bound to their original actual code/test/combo/map identities.
+Metadata-only binding/copy fixes do not justify a numerical rerun; real numerical/source changes require
+new fixed evidence. Producer and tester write scopes, input/card/case/filter/product limits remain unchanged.
+
 read includes current AGENTS/WORKFLOW/ACCEPTANCE/LEDGER, the frozen card/execution-contract, direct
 application/dispatch/models/input/builder/graph/Host objects and declared helper files; oracle_read is
 rawd45 EveFitting.cs and DogmaGraph.cs; machine_read retains complete original31 fixture directory.
