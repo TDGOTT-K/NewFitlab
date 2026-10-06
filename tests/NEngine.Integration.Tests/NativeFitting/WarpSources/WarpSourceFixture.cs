@@ -176,6 +176,18 @@ internal sealed class WarpSourceFixture : IDisposable
             "6caec3b386e8f8378d50eb5a12ff07fdd9b7f0e35e9147dbe65820bdc6f97945" =>
                 ("stop-6441-rangeAttributeID-19c46d2bff41479ca11a4a08de4bae32",
                  "49d2fd5eef1f8e2807461855676e6f94a25d3b6b39ea969206a51b327775b390"),
+            "b2dba700c9227d05cad00532217e8bb0bd8030038a52d82ba909af5c72c3c138" =>
+                ("stop-6442-name-3a1148fe02524351a247806d353042ca",
+                 "c61a4028af23c997ccc063291c429b5e4d6baec4f9eb1fd55729191e1b4ecb48"),
+            "3197ccad0a82e6c3c1bf42da29e1cc1dd9816825d9d11275af65fec5d324f702" =>
+                ("stop-6442-effectCategoryID-f3d7ff8789924209bb7944a7cbe7683f",
+                 "bcea60b09747d6082a83641712a13f18037ee271125965619ce17e97041ad2eb"),
+            "8a618c410dddf45425a5d3d296e068d47a8a2ef0c1d216c96c11a6e03ba1dfd2" =>
+                ("stop-6442-durationAttributeID-dbd80aae5e1a410a9e7eccdbabe22510",
+                 "6837b72c0e7096cf277e95a1feaffb8e0c62128c3e72b03c68f3b8932c659443"),
+            "419dfcc1b98559da64f71d9c69b183434fe783ef7bccbb80705fdb30b69e2c9b" =>
+                ("stop-6442-rangeAttributeID-facb8dd941a943968ec521bdea3417cf",
+                 "b3764f96d61532e24d6237ce58c1c54957a7dd85f263b2d68683e7050cd42a76"),
             _ => throw new InvalidOperationException("Readonly T191 store requires a reviewed full content key.")
         };
         var archived = Path.Combine(Path.GetFullPath(root), caseName);
