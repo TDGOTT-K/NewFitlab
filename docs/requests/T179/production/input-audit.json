@@ -1,0 +1,2045 @@
+{
+  "base": "e90bd5e2f73001bfa2b43293e2a8c32d12c01e6c",
+  "providers": [
+    {
+      "provider": "T178",
+      "head": "34e412ef1cac74bbd6c47b1b3e1eaf16d594aeb1",
+      "paths": [
+        "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectDispatch.cs",
+        "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectApplication.cs",
+        "src/NEngine.Admission/NativeFitting/Effects/Declarative/EveDeclarativeEffectModels.cs"
+      ],
+      "allow_candidate": true,
+      "leaves": [
+        {
+          "path": "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectApplication.cs",
+          "mode": "100644",
+          "blob": "5af696fcf178ff76969b20c3908ee4941edc9bef",
+          "bytes": 6278,
+          "sha256": "2ed129b69fed88ed18405ad06b7f2f5a2a17062526ae720ae28eb0f16da91bb2"
+        },
+        {
+          "path": "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectDispatch.cs",
+          "mode": "100644",
+          "blob": "01e69e52ba26d4a3bb9f232b6c47e57d8927a4e4",
+          "bytes": 4921,
+          "sha256": "89fb55f91b7f9d0837b9520a7f598a3857bb2c7734bbd0c0ac1ed0f0c77674c8"
+        },
+        {
+          "path": "src/NEngine.Admission/NativeFitting/Effects/Declarative/EveDeclarativeEffectModels.cs",
+          "mode": "100644",
+          "blob": "23e39eef0309aeca5444f66d13c05a7ff7039989",
+          "bytes": 8023,
+          "sha256": "899c7051a97afd01de930d1f61807c0f62a51506c5b73f11ada500c13ec664dd"
+        }
+      ]
+    },
+    {
+      "provider": "T113",
+      "head": "d6916b23cc03c8f788b9f28f993916923d672769",
+      "paths": [
+        "src/NEngine.Admission/EveStaticData/",
+        "tests/NEngine.Integration.Tests/EveStaticData/StaticDataFixture.cs",
+        "tests/fixtures/eve-static-data/"
+      ],
+      "allow_candidate": false,
+      "leaves": [
+        {
+          "path": "src/NEngine.Admission/EveStaticData/EveCoreMetadata.cs",
+          "mode": "100644",
+          "blob": "5ec3b8b625eab484264041d384bf901b54388cb9",
+          "bytes": 6799,
+          "sha256": "3dff74624ae6e2f45a9a00c6d8635b91250b0448a835eb96b9eec797867b4a36"
+        },
+        {
+          "path": "src/NEngine.Admission/EveStaticData/EveDataJson.cs",
+          "mode": "100644",
+          "blob": "965b4e553e5d5e0ac9a121847d5a36eb6ece8517",
+          "bytes": 5558,
+          "sha256": "001e0ed418de9808e5d6effe8a50c0e31d25d622056a66220557cbabe6e371a3"
+        },
+        {
+          "path": "src/NEngine.Admission/EveStaticData/EveDataManifest.cs",
+          "mode": "100644",
+          "blob": "c494feabc0ca90446c757457f27d1cc9840eb276",
+          "bytes": 5531,
+          "sha256": "b97bd307464274a3eb290c57866acf212be9551fa79591124045b7dc7395e60f"
+        },
+        {
+          "path": "src/NEngine.Admission/EveStaticData/EveStaticDataAdmission.cs",
+          "mode": "100644",
+          "blob": "40ff8a8421caad3cfde15e288ba070b68210b51d",
+          "bytes": 6399,
+          "sha256": "332ef5aa19fb7a834295833afe3adbc2f11ab36d7693635d9c2abd1545c66171"
+        },
+        {
+          "path": "src/NEngine.Admission/EveStaticData/EveStaticDataModels.cs",
+          "mode": "100644",
+          "blob": "1cf22a80bcab876891660e5d29155be0e2c062ac",
+          "bytes": 7060,
+          "sha256": "051f86a293eb17c8c0a44239e5c5ea1cbed37d593f00b04aca80585820aa3bc2"
+        },
+        {
+          "path": "tests/NEngine.Integration.Tests/EveStaticData/StaticDataFixture.cs",
+          "mode": "100644",
+          "blob": "ceaa50ca4509383b3a55ea4c98dfaf81460987cd",
+          "bytes": 6685,
+          "sha256": "e06e61b5cbfd2058021b83e46aba622dff500db8cdda75e8b136047629e0d962"
+        },
+        {
+          "path": "tests/fixtures/eve-static-data/files/tests/fixtures/carrier-static-3503375/dogmaAttributes.jsonl",
+          "mode": "100644",
+          "blob": "db2e0b41b8cf7449da296cd60f464fe54bcb9731",
+          "bytes": 19871,
+          "sha256": "b0cd2af5abacca44202423f3ce1acd91931d28bd0ab958f3cf7aea5019acaaee"
+        },
+        {
+          "path": "tests/fixtures/eve-static-data/files/tests/fixtures/carrier-static-3503375/dogmaEffects.jsonl",
+          "mode": "100644",
+          "blob": "4c1240b5cb7520f496bbaaaf38910e3776960afc",
+          "bytes": 16733,
+          "sha256": "708b7a122d72e7ef7d486e5b25fff35a8e92e28b3a1e77ae0f1ddea75d009f7c"
+        },
+        {
+          "path": "tests/fixtures/eve-static-data/files/tests/fixtures/carrier-static-3503375/groups.jsonl",
+          "mode": "100644",
+          "blob": "76ba75c22c358e7aaae85fa1fe108fc476e2a917",
+          "bytes": 402,
+          "sha256": "8a67c41f9445365b72919d1c2b415b9cc9a701c21b1b8055b3be3b3978351d7d"
+        },
+        {
+          "path": "tests/fixtures/eve-static-data/files/tests/fixtures/carrier-static-3503375/provenance.json",
+          "mode": "100644",
+          "blob": "35925f8118618c53e84c884944ce7afe9e3804f3",
+          "bytes": 892,
+          "sha256": "f80c9e115b7ca0861ff812ac0884ec6f0237fb5c83e9e20fec748556f068d674"
+        },
+        {
+          "path": "tests/fixtures/eve-static-data/files/tests/fixtures/carrier-static-3503375/typeDogma.jsonl",
+          "mode": "100644",
+          "blob": "3772e469ae34b04e293bffa93fed1d31194d4bb2",
+          "bytes": 9542,
+          "sha256": "eb1c0f2c334e7c24716c62c6a3c3b3d056d78d036212acf19905fcc642eb0a60"
+        },
+        {
+          "path": "tests/fixtures/eve-static-data/files/tests/fixtures/carrier-static-3503375/types.jsonl",
+          "mode": "100644",
+          "blob": "3e191d3591e4231d5432b4c096c898c1a46d291b",
+          "bytes": 19505,
+          "sha256": "f24244688a7393be6eca89cdeb98143bb59ccf484dd5bb2935e69d2611ace2f7"
+        },
+        {
+          "path": "tests/fixtures/eve-static-data/files/tests/fixtures/dogma-bounds-3503375/attributes.jsonl",
+          "mode": "100644",
+          "blob": "9378daf3fea640c3d87115511c0db56fd1b3eb96",
+          "bytes": 6572,
+          "sha256": "74b5c63aa1e2293d99c12b4c3d1e9553cbfff9aab85d7f07876dd9443e51f607"
+        },
+        {
+          "path": "tests/fixtures/eve-static-data/files/tests/fixtures/dogma-bounds-3503375/provenance.json",
+          "mode": "100644",
+          "blob": "9d1902c7b255e20039e75e45a534e31c05d3eb6c",
+          "bytes": 498,
+          "sha256": "b8531ec79778810fc6c821e78ddad950b9d7b983d6632ea9fd5ec7c7d1aaf736"
+        },
+        {
+          "path": "tests/fixtures/eve-static-data/files/tests/fixtures/eve-static-3503375/categories.jsonl",
+          "mode": "100644",
+          "blob": "b280c1735f7700071b7df96508a3c847fcbed60c",
+          "bytes": 1780,
+          "sha256": "79497c359125c0c7d29a2ee0207353cb3fc23a850db4a249ef1d982f965b82af"
+        },
+        {
+          "path": "tests/fixtures/eve-static-data/files/tests/fixtures/eve-static-3503375/dogmaAttributes.jsonl",
+          "mode": "100644",
+          "blob": "da33934f77721604dc14dd9fc16b5c9dbb930324",
+          "bytes": 370029,
+          "sha256": "9dafe3ffb23172d44ba90213b15c3438047a3794a7fc7b6bd785346a71cdc542"
+        },
+        {
+          "path": "tests/fixtures/eve-static-data/files/tests/fixtures/eve-static-3503375/dogmaEffects.jsonl",
+          "mode": "100644",
+          "blob": "820fedeb44d55e270f94e5c397de9ecef681e0d6",
+          "bytes": 303798,
+          "sha256": "a5c42945e47eb397876f3077ebd0acd26bb2413bb77aa0c99e967b80873e1420"
+        },
+        {
+          "path": "tests/fixtures/eve-static-data/files/tests/fixtures/eve-static-3503375/dogmaUnits.jsonl",
+          "mode": "100644",
+          "blob": "db01d23effd2b708e407447c254d63bf92056e49",
+          "bytes": 15414,
+          "sha256": "1937c4b15b37ada999828ded8aaf8ecf0fd151088f65eb76c9ac9d8ef8ba394b"
+        },
+        {
+          "path": "tests/fixtures/eve-static-data/files/tests/fixtures/eve-static-3503375/dynamicItemAttributes.jsonl",
+          "mode": "100644",
+          "blob": "1c7910fe95a0a81349fbc28080a709ee689c9449",
+          "bytes": 19593,
+          "sha256": "6186a911993b3fdd000704d0398840cd9b116646f14efb85b700dcab38d2ea10"
+        },
+        {
+          "path": "tests/fixtures/eve-static-data/files/tests/fixtures/eve-static-3503375/fighterAbilities.jsonl",
+          "mode": "100644",
+          "blob": "2ffc6d4fcd601c11f2141f94fc13d0840c9fa224",
+          "bytes": 17570,
+          "sha256": "9fa2efb64f72754b94759b0fb15812f9d0265b7e233d9d86d8d5883090280fc1"
+        },
+        {
+          "path": "tests/fixtures/eve-static-data/files/tests/fixtures/eve-static-3503375/fighterAbilitiesByType.jsonl",
+          "mode": "100644",
+          "blob": "be8e4dc1457e27e827f3ba7a99de0a1f61496b76",
+          "bytes": 1705,
+          "sha256": "71df772fb2b5296a448d895ab1090a43a8a57b7b7faba344869b0bfb909090d5"
+        },
+        {
+          "path": "tests/fixtures/eve-static-data/files/tests/fixtures/eve-static-3503375/groups.jsonl",
+          "mode": "100644",
+          "blob": "8a1992f62e0e497b3bbe13bbad04f2a878e16292",
+          "bytes": 46692,
+          "sha256": "78964397ae415a842baf71ee6a4a47a4fc2ca205758aeb1f4f4adcd16ea8d346"
+        },
+        {
+          "path": "tests/fixtures/eve-static-data/files/tests/fixtures/eve-static-3503375/metaGroups.jsonl",
+          "mode": "100644",
+          "blob": "83ee5baccc9ada986d3a32421a1b5e4d6e9552fa",
+          "bytes": 5591,
+          "sha256": "74ab4d3432be6dc36aa6a072f2ea914aa9588fc4efe9dee9d8005f49d7bc6485"
+        },
+        {
+          "path": "tests/fixtures/eve-static-data/files/tests/fixtures/eve-static-3503375/provenance.json",
+          "mode": "100644",
+          "blob": "862e643da44ff492e66feaa37b6b6518b2b9754d",
+          "bytes": 1941,
+          "sha256": "05ac1f5ebc35a40f4bc4d68cfc30962b39094907e9949570cc0279de20b26d8d"
+        },
+        {
+          "path": "tests/fixtures/eve-static-data/files/tests/fixtures/eve-static-3503375/typeBonus.jsonl",
+          "mode": "100644",
+          "blob": "6ee7f26f975bdf27be4c04a6d9e64549b067fef8",
+          "bytes": 207330,
+          "sha256": "d903f3285fe894a8079650e533c4c9cf4eec448680a1ff08a60fe7812e2c9d52"
+        },
+        {
+          "path": "tests/fixtures/eve-static-data/files/tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+          "mode": "100644",
+          "blob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d",
+          "bytes": 691423,
+          "sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8"
+        },
+        {
+          "path": "tests/fixtures/eve-static-data/files/tests/fixtures/eve-static-3503375/types.jsonl",
+          "mode": "100644",
+          "blob": "f38018ba8d44a309f2859ce78bb0da579278cebb",
+          "bytes": 2957857,
+          "sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f"
+        },
+        {
+          "path": "tests/fixtures/eve-static-data/files/tests/fixtures/online-limit-3503375/attributes.jsonl",
+          "mode": "100644",
+          "blob": "4dec26d49950eaf04bc7ab20e3b5afe74cc8e679",
+          "bytes": 302,
+          "sha256": "b12ab306ce2bbcc785ee2f8d72254edbd6b211831ea3686929e499e400628de7"
+        },
+        {
+          "path": "tests/fixtures/eve-static-data/files/tests/fixtures/online-limit-3503375/provenance.json",
+          "mode": "100644",
+          "blob": "976f9b295accb61e26da00a5d64ec2a6f1e509cd",
+          "bytes": 897,
+          "sha256": "9b075b3bcc3b9273f7aec71d40bda3548c4c703e8b888a073c93170b80788621"
+        },
+        {
+          "path": "tests/fixtures/eve-static-data/files/tests/fixtures/static-skills-3503375-v1/categories.jsonl",
+          "mode": "100644",
+          "blob": "6b1eca01f42b36a10a0a3457afb81b90d336143c",
+          "bytes": 510,
+          "sha256": "fb4df761369957e71e97b98ddecc99434a0204165ae13fe9db5f894c961e9f88"
+        },
+        {
+          "path": "tests/fixtures/eve-static-data/files/tests/fixtures/static-skills-3503375-v1/dogmaAttributes.jsonl",
+          "mode": "100644",
+          "blob": "27b6757b2cd44a01714a66ff36778613535131c9",
+          "bytes": 122057,
+          "sha256": "301111c714f86f63f2a3f53fe716bb0ca4a4a996736bfa0e9799d9d73a72a1b2"
+        },
+        {
+          "path": "tests/fixtures/eve-static-data/files/tests/fixtures/static-skills-3503375-v1/dogmaEffects.jsonl",
+          "mode": "100644",
+          "blob": "50acf519d2477149857aab09c6f87968bb34a248",
+          "bytes": 258768,
+          "sha256": "7141ac3afa4b15a9334986bd6e4ceb3c0dc2f1a712c7a152937923d40444e206"
+        },
+        {
+          "path": "tests/fixtures/eve-static-data/files/tests/fixtures/static-skills-3503375-v1/dogmaUnits.jsonl",
+          "mode": "100644",
+          "blob": "9975980bbe2de28c7458161f138c1374ce550d2d",
+          "bytes": 1261,
+          "sha256": "ec1d2448e811d81a3e037d1f441477bf495f20dee381becdfd6dfcf950245919"
+        },
+        {
+          "path": "tests/fixtures/eve-static-data/files/tests/fixtures/static-skills-3503375-v1/groups.jsonl",
+          "mode": "100644",
+          "blob": "4cd5ccc247be831a582ad8bff34f395ce3c88a97",
+          "bytes": 22537,
+          "sha256": "7d4236f4173417a16f80467826c09cde54f6e4e142be624985c4d0bf9b605c0b"
+        },
+        {
+          "path": "tests/fixtures/eve-static-data/files/tests/fixtures/static-skills-3503375-v1/provenance.json",
+          "mode": "100644",
+          "blob": "367437731959510d11d885d46b83db2c1ffea6aa",
+          "bytes": 7643,
+          "sha256": "3c29b5de90d71c7edf8c013a405c13bda1684f19de1c5d8d07f2c5da0031fd84"
+        },
+        {
+          "path": "tests/fixtures/eve-static-data/files/tests/fixtures/static-skills-3503375-v1/typeDogma.jsonl",
+          "mode": "100644",
+          "blob": "48e02d73c9994bdb8bc9e7827b347637c616db67",
+          "bytes": 207062,
+          "sha256": "2a8d600ea670770670f41360ed7d834bff9ac7e0e6afa5b19bdbb14003de4c85"
+        },
+        {
+          "path": "tests/fixtures/eve-static-data/files/tests/fixtures/static-skills-3503375-v1/types.jsonl",
+          "mode": "100644",
+          "blob": "43198a62917786be1f9cd64b33400c382249c2ce",
+          "bytes": 878223,
+          "sha256": "48a9afa658da104c2a35c99e220a71f0e59366dfc6d156d0bd45c8dc2e16e7d1"
+        },
+        {
+          "path": "tests/fixtures/eve-static-data/manifest.json",
+          "mode": "100644",
+          "blob": "dbb1bda7874720efb107898e77091af52a576463",
+          "bytes": 8165,
+          "sha256": "7dadca45d331a82fec6390dd93c9bdaed9fe55c72892129bf988de8a35ec9646"
+        },
+        {
+          "path": "tests/fixtures/eve-static-data/minimal-control.json",
+          "mode": "100644",
+          "blob": "4420da15856779674f6a98d8c577465fcec94727",
+          "bytes": 1704,
+          "sha256": "62b7115591fbb5d02308d3ec5d01e6354b621f38c40f271beebe21e2bd8d98c2"
+        }
+      ]
+    },
+    {
+      "provider": "T114",
+      "head": "d6916b23cc03c8f788b9f28f993916923d672769",
+      "paths": [
+        "src/NEngine.Admission/NativeFitting/Input/",
+        "src/NEngine.Admission/NativeFitting/Instances/",
+        "tests/NEngine.Integration.Tests/NativeFitting/Input/InstanceFixture.cs"
+      ],
+      "allow_candidate": false,
+      "leaves": [
+        {
+          "path": "src/NEngine.Admission/NativeFitting/Input/EveFitInput.cs",
+          "mode": "100644",
+          "blob": "4641ad417d523ef28244c8e6fa3fbfe81a930a44",
+          "bytes": 6882,
+          "sha256": "81dea07cbc9c1ee3205589122f311a96126871f29d96e2ac999a8d6c5e2ab8ef"
+        },
+        {
+          "path": "src/NEngine.Admission/NativeFitting/Input/EveFitInstanceAdmission.cs",
+          "mode": "100644",
+          "blob": "896cbbb17c9d2356ddcb04f0f910f701a42565a5",
+          "bytes": 1282,
+          "sha256": "4c890e66bfce069032de45a8446ecaff43c31e19dd50f432e75e69ac448b295b"
+        },
+        {
+          "path": "src/NEngine.Admission/NativeFitting/Input/EveFitJson.cs",
+          "mode": "100644",
+          "blob": "5c9ae06c47f42a6ee84bbca18a232fe67270a128",
+          "bytes": 4361,
+          "sha256": "02f4032422612eb20c5168c3ef91f7cf4d4f41e2c25d40841ed3392d2fb524a0"
+        },
+        {
+          "path": "src/NEngine.Admission/NativeFitting/Instances/EveFitInstanceBuilder.cs",
+          "mode": "100644",
+          "blob": "21d40aaec149630058571df060b7bd360a24ee5c",
+          "bytes": 9511,
+          "sha256": "b2f7d26a9688ed0bd286be6aca1350c3ddad040eef924d1cd5c803a43ee9f590"
+        },
+        {
+          "path": "src/NEngine.Admission/NativeFitting/Instances/EveFitInstancePlan.cs",
+          "mode": "100644",
+          "blob": "927e058c76a102dacce3d08fc08d30b46cda1fa1",
+          "bytes": 3816,
+          "sha256": "702404754252f2e1882c0ce751387922c970a54aa30a2b43a629b5789cb2b230"
+        },
+        {
+          "path": "tests/NEngine.Integration.Tests/NativeFitting/Input/InstanceFixture.cs",
+          "mode": "100644",
+          "blob": "a3c21a3117e97d24536892a6b66343b207df68ab",
+          "bytes": 6330,
+          "sha256": "e9a9a01f4ae309d30f02290850b1b07f92317e2bedd43d6c7a0cbcac89769f51"
+        }
+      ]
+    },
+    {
+      "provider": "T115",
+      "head": "d6916b23cc03c8f788b9f28f993916923d672769",
+      "paths": [
+        "src/NEngine.Admission/NativeFitting/Effects/Selectors/EveMissileSignatures.cs",
+        "tests/NEngine.Integration.Tests/NativeFitting/Effects/Declarative/EffectFixture.cs"
+      ],
+      "allow_candidate": false,
+      "leaves": [
+        {
+          "path": "src/NEngine.Admission/NativeFitting/Effects/Selectors/EveMissileSignatures.cs",
+          "mode": "100644",
+          "blob": "f80039cac0a7349bc276071fe4e501ebcbf18c81",
+          "bytes": 4382,
+          "sha256": "e2e716eda53f74df9cde123e7f53958beca31e928fcc27e4ae9f2cb9b8ff9a1e"
+        },
+        {
+          "path": "tests/NEngine.Integration.Tests/NativeFitting/Effects/Declarative/EffectFixture.cs",
+          "mode": "100644",
+          "blob": "34cb34d4e1785beafecb147c562370586abb43e7",
+          "bytes": 6999,
+          "sha256": "f5ccfaf3493f11829a6e01a4638f6d09a13a3a35577fb7d8cf781c3a36823db2"
+        }
+      ]
+    },
+    {
+      "provider": "T127",
+      "head": "3c621699a8c033c0509c55d174366ff7a747b9c8",
+      "paths": [
+        "tests/NEngine.Integration.Tests/NativeFitting/Reference/FrozenFitReference.cs"
+      ],
+      "allow_candidate": false,
+      "leaves": [
+        {
+          "path": "tests/NEngine.Integration.Tests/NativeFitting/Reference/FrozenFitReference.cs",
+          "mode": "100644",
+          "blob": "082076dd47f7508a0cfad26db58f3bc532b73335",
+          "bytes": 2971,
+          "sha256": "9ec88ca3019029e7beaa67d2bd3c97c05c3bf80da67332eaf91698e6016eaa37"
+        }
+      ]
+    },
+    {
+      "provider": "T130",
+      "head": "3c621699a8c033c0509c55d174366ff7a747b9c8",
+      "paths": [
+        "tests/NEngine.Integration.Tests/NativeFitting/Application/ApplicationFixture.cs"
+      ],
+      "allow_candidate": false,
+      "leaves": [
+        {
+          "path": "tests/NEngine.Integration.Tests/NativeFitting/Application/ApplicationFixture.cs",
+          "mode": "100644",
+          "blob": "7a1d7e9a185b6056dab22ad8f1e1b7ae3705ac49",
+          "bytes": 5859,
+          "sha256": "36a863320e204e2954c8849c9ea9b56d3fedf069ef78acf747f8c943a4bda469"
+        }
+      ]
+    },
+    {
+      "provider": "T131",
+      "head": "05698936bce0caf7ce111bb5d953133dfa5bdaef",
+      "paths": [
+        "src/NEngine.Admission/NativeFitting/Effects/Selectors/EveDeclarativeSelector.cs",
+        "src/NEngine.Admission/NativeFitting/Effects/ImperativeSkills/EveImperativeMissileSkills.cs",
+        "src/NEngine.Admission/NativeFitting/Graph/EveNativeGraphIdentity.cs",
+        "tests/NEngine.Integration.Tests/NativeFitting/Reference/ReferenceProjection.cs"
+      ],
+      "allow_candidate": false,
+      "leaves": [
+        {
+          "path": "src/NEngine.Admission/NativeFitting/Effects/ImperativeSkills/EveImperativeMissileSkills.cs",
+          "mode": "100644",
+          "blob": "9992ba6f71098986d7506fd81cbf39f28cded300",
+          "bytes": 1025,
+          "sha256": "345be13b35d1476c4a4c09432d85b670b94be0957bad04aee0e80bfce97003c5"
+        },
+        {
+          "path": "src/NEngine.Admission/NativeFitting/Effects/Selectors/EveDeclarativeSelector.cs",
+          "mode": "100644",
+          "blob": "3bd87ea44dfc517dbdf2bfd8cf627602588bceb2",
+          "bytes": 6942,
+          "sha256": "0e81f859bf9359d80af74988c077213ff6950201dec61566208085075e34a8b1"
+        },
+        {
+          "path": "src/NEngine.Admission/NativeFitting/Graph/EveNativeGraphIdentity.cs",
+          "mode": "100644",
+          "blob": "cf7e2be8ef19c9ebfd638f657e7fbdaac7edf4c5",
+          "bytes": 3764,
+          "sha256": "f224d64c273b49dc7aa92f05d7ca2fcf1a268216b78098220acf6ace8e66b04f"
+        },
+        {
+          "path": "tests/NEngine.Integration.Tests/NativeFitting/Reference/ReferenceProjection.cs",
+          "mode": "100644",
+          "blob": "997ba310f281a5f754700767e64dc5a14e07b827",
+          "bytes": 7373,
+          "sha256": "0d9069803c38df93ca219219867662ce28b4f512b0080ed33a207fe25648378f"
+        }
+      ]
+    },
+    {
+      "provider": "T151",
+      "head": "8b0b7f2d08eb04cdea76eebb2a80efe3b7f8662d",
+      "paths": [
+        "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinarySkillDiagnostics.cs"
+      ],
+      "allow_candidate": false,
+      "leaves": [
+        {
+          "path": "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinarySkillDiagnostics.cs",
+          "mode": "100644",
+          "blob": "e290aa1472bcb6fa65bfe1c6c3489bf5d06c6122",
+          "bytes": 2783,
+          "sha256": "5df7b4ddc9e00853cd2fcab6de3ab4ec2dc560af39b834e67e96bfe23ec4f788"
+        }
+      ]
+    },
+    {
+      "provider": "T153",
+      "head": "9a1c04f1e21a2b6072cd5db3d122fe3a4017ac3f",
+      "paths": [
+        "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectModels.cs"
+      ],
+      "allow_candidate": false,
+      "leaves": [
+        {
+          "path": "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectModels.cs",
+          "mode": "100644",
+          "blob": "c6aecba8bbdc829911c8c68454b2e8158f06c716",
+          "bytes": 4958,
+          "sha256": "3d94d33ccb003e32a6c54a210ce22bec58ca3cd21d69bb49ed4477a52150925d"
+        }
+      ]
+    },
+    {
+      "provider": "T136",
+      "head": "169ee0d90f2021a8b9f6ab0f9674ce7c056bcb10",
+      "paths": [
+        "src/NEngine.Admission/NativeFitting/Graph/EveNativeGraphAdmission.cs",
+        "src/NEngine.Admission/NativeFitting/Graph/EveNativeGraphModels.cs",
+        "src/NEngine.Admission/NativeFitting/Graph/Explanation/EveNativeQueryExplanation.cs"
+      ],
+      "allow_candidate": false,
+      "leaves": [
+        {
+          "path": "src/NEngine.Admission/NativeFitting/Graph/EveNativeGraphAdmission.cs",
+          "mode": "100644",
+          "blob": "cc76eef121f23a2917784e40bf36ac3acec058bb",
+          "bytes": 7320,
+          "sha256": "472049f4c419f28fb929dcee872d96425d087e80c6e41c693bed2a5a7967d63a"
+        },
+        {
+          "path": "src/NEngine.Admission/NativeFitting/Graph/EveNativeGraphModels.cs",
+          "mode": "100644",
+          "blob": "a35a93d60731d41383dc5b4d75b8bbcad24dcab3",
+          "bytes": 1892,
+          "sha256": "3d95d41c14c38b941501c6f073ae0c88de5c082815245d27073e27edec3c28f5"
+        },
+        {
+          "path": "src/NEngine.Admission/NativeFitting/Graph/Explanation/EveNativeQueryExplanation.cs",
+          "mode": "100644",
+          "blob": "119d390f29d43b85333e0867d69f9fcca906c86c",
+          "bytes": 2790,
+          "sha256": "94232c06ebbf3a2031818e898ff4aebf3dbf0de5a6d726602227a1df5da05388"
+        }
+      ]
+    },
+    {
+      "provider": "T134",
+      "head": "4e002d8b07d4dd96a1c60bdc3255b4bc793e8672",
+      "paths": [
+        "src/NEngine.Dogma/DogmaModel.cs"
+      ],
+      "allow_candidate": false,
+      "leaves": [
+        {
+          "path": "src/NEngine.Dogma/DogmaModel.cs",
+          "mode": "100644",
+          "blob": "1180654cf2c6de866f22f19c551752299dd2e5bb",
+          "bytes": 3155,
+          "sha256": "98b759ab96f346d4639f9c8d6a34ded5ee01636860db35e2b7a39a860800d9e9"
+        }
+      ]
+    },
+    {
+      "provider": "T165",
+      "head": "58186363c54552f3ca47ea1cc799f73c798353c9",
+      "paths": [
+        "src/NEngine.Admission/NativeFitting/Graph/Conditional/",
+        "src/NEngine.Admission/NativeFitting/Graph/EveNativeQuery.cs",
+        "src/NEngine.Admission/NativeFitting/Graph/Qualification/EveNativeQuery.Qualification.cs",
+        "src/NEngine.Admission/NativeFitting/Graph/Qualification/EveNativeQualificationRootPlan.cs",
+        "src/NEngine.Admission/NativeFitting/Graph/Qualification/EveNativeQualificationSession.cs",
+        "src/NEngine.Admission/NativeFitting/Graph/Explanation/EveNativeQuery.Explain.cs"
+      ],
+      "allow_candidate": false,
+      "leaves": [
+        {
+          "path": "src/NEngine.Admission/NativeFitting/Graph/Conditional/EveNativeConditionalSession.cs",
+          "mode": "100644",
+          "blob": "5f60ffa4d9b9a28210c1d2a181bd86f333629eab",
+          "bytes": 3870,
+          "sha256": "62577da15bb202c9b9a0e8da8570219b6a87b09d4945731e2aa56c8828734314"
+        },
+        {
+          "path": "src/NEngine.Admission/NativeFitting/Graph/Conditional/EveNativeQuery.Conditional.cs",
+          "mode": "100644",
+          "blob": "deb2e46436a55786bef12f288d3180809df7c6d2",
+          "bytes": 3265,
+          "sha256": "9e8c53b70d804864c4e39be7f2624748472150fa742c36140444cd01b0b8e614"
+        },
+        {
+          "path": "src/NEngine.Admission/NativeFitting/Graph/Conditional/EveNativeReloadRootSpan.cs",
+          "mode": "100644",
+          "blob": "b9630ea57eea404d6c03a35fb7a7048ae698687c",
+          "bytes": 2355,
+          "sha256": "6a9130c5da9cf6e81c30f36365f30f74b335f27ea8117d02e6aa99a2f8a86af4"
+        },
+        {
+          "path": "src/NEngine.Admission/NativeFitting/Graph/EveNativeQuery.cs",
+          "mode": "100644",
+          "blob": "da7e19a41f3b199812289e2d19c1be8a109be0d4",
+          "bytes": 10670,
+          "sha256": "f8ad7d328b01c8d3cacec2eddf94e027fcf2cd8563c82c8553e28306f2068faa"
+        },
+        {
+          "path": "src/NEngine.Admission/NativeFitting/Graph/Explanation/EveNativeQuery.Explain.cs",
+          "mode": "100644",
+          "blob": "72512dc9e0e82ec487e05c544b137c2b990894e7",
+          "bytes": 2929,
+          "sha256": "452feafb9089f5bf78ad1a7ba954c3d2713eff1b1817133dad311eea9ba320a4"
+        },
+        {
+          "path": "src/NEngine.Admission/NativeFitting/Graph/Qualification/EveNativeQualificationRootPlan.cs",
+          "mode": "100644",
+          "blob": "86813e474a4fc2c94283ef9a3d53c658760b016f",
+          "bytes": 5103,
+          "sha256": "124f30355f8d478603e05230a946ea1b2b8dd3ddf07ca1e1b59583d6d6a88beb"
+        },
+        {
+          "path": "src/NEngine.Admission/NativeFitting/Graph/Qualification/EveNativeQualificationSession.cs",
+          "mode": "100644",
+          "blob": "ee08a9708bdf8d67fd16b335873c78e6894bbc7b",
+          "bytes": 7900,
+          "sha256": "07413da08481646a94e1f4d69bfe216da727aeea096ec6822ad91ad653a33452"
+        },
+        {
+          "path": "src/NEngine.Admission/NativeFitting/Graph/Qualification/EveNativeQuery.Qualification.cs",
+          "mode": "100644",
+          "blob": "82fabdc958521bb6e7cbb9d39b473596f0f47b10",
+          "bytes": 2792,
+          "sha256": "4a9b1754abf5e7abb6ad1dabf8b909235828ce564c4be697cb374dc9b7aab14e"
+        }
+      ]
+    },
+    {
+      "provider": "T176",
+      "head": "7b773d4286adf03bffe733a382cbabbea79738c1",
+      "paths": [
+        "src/NEngine.Host/Static/Ordinary/EveOrdinaryStaticService.cs"
+      ],
+      "allow_candidate": false,
+      "leaves": [
+        {
+          "path": "src/NEngine.Host/Static/Ordinary/EveOrdinaryStaticService.cs",
+          "mode": "100644",
+          "blob": "88ea70a836a8d25d4bc8ec3dd74b97d068e77d76",
+          "bytes": 3189,
+          "sha256": "c080d449f94ea886534fd4bb4f1353c9a58d1bbf24f8ea00100aec59b095a780"
+        }
+      ]
+    },
+    {
+      "provider": "T170",
+      "head": "9fed045759d9924f07e77b9b4c6ac6f67335486d",
+      "paths": [
+        "src/NEngine.Host/Static/Ordinary/Output/EveOrdinaryStaticOutput.cs",
+        "src/NEngine.Host/Static/Ordinary/Output/EveOrdinaryStaticExplanationOutput.cs"
+      ],
+      "allow_candidate": false,
+      "leaves": [
+        {
+          "path": "src/NEngine.Host/Static/Ordinary/Output/EveOrdinaryStaticExplanationOutput.cs",
+          "mode": "100644",
+          "blob": "0949440b613a6043433dba9c0d567c61266adc16",
+          "bytes": 1108,
+          "sha256": "e2d2fd799063ab9a87245a11b40d6ab4ffddaac1d99dca41f2bf158f3eac7f90"
+        },
+        {
+          "path": "src/NEngine.Host/Static/Ordinary/Output/EveOrdinaryStaticOutput.cs",
+          "mode": "100644",
+          "blob": "2bb64aa5caba489b55fb430985a8a8e887fb6376",
+          "bytes": 1265,
+          "sha256": "bafe110f12b9f5c6f73ea31573fa769a7c4d2c8b09006471eabb53fcf8c7d860"
+        }
+      ]
+    }
+  ],
+  "accepted_leaf_count": 70,
+  "external_reference": {
+    "commit": "3685cac16cbfd378aacc4f47e263b9079cf31134",
+    "tree": "6796795ce8e24b076db84e318876db7d50285c06",
+    "original_root": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-5",
+    "files": [
+      {
+        "path": "docs/requests/T900/T179-contract-proposal.md",
+        "mode": "100644",
+        "blob": "6495e475856d3750e03d06f3dc8ebb511de22204",
+        "bytes": 4518,
+        "sha256": "6b9c48ef0f7fe0bd147086047fb81a9075f22fe1a4a73dcf12966447f7315f96"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/PublicCloaking.cs",
+        "mode": "100644",
+        "blob": "5dfd70a4e9bd429cca87ae5bb769f2433db5e193",
+        "bytes": 10145,
+        "sha256": "a58813ad29a66b879ad5d38df1656fc8b5a5e40e07a43e16ab6985a212b00119"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/__pycache__/inputs.cpython-39.pyc",
+        "mode": "100644",
+        "blob": "5a380ed9b9e3ea0ea7033459b85241b94cdace4e",
+        "bytes": 8206,
+        "sha256": "4f5f02b0ff3109d566f43ef36cc5e3203b95accbf7f80fa8cee30dab4dc4948d"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/audit.json",
+        "mode": "100644",
+        "blob": "a92a3bc2187da3b2a21c17b0126182feaffbe98f",
+        "bytes": 44982,
+        "sha256": "9b3313e31c8aa180fec808febb6156d1d2efdc7b63b24b1b2e3ff3ab372fa656"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/audit.py",
+        "mode": "100644",
+        "blob": "0016d33ae9c06ef7b9dd7a88ef206d9524c8c1f8",
+        "bytes": 6664,
+        "sha256": "605e77f00effacedae055f2d95eb8a814e4313d090008ed85b1060b104fd00fb"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/bookkeeping/first-finalize.py",
+        "mode": "100644",
+        "blob": "aec52c83fb35c11a49a76a6fd640e57370ee66ee",
+        "bytes": 5420,
+        "sha256": "e4be579c2fab935c6e99e7cfff16ab3a0a698888f462a7b81e1118d7e287f388"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/bookkeeping/refusal.json",
+        "mode": "100644",
+        "blob": "f72358a5fcaffbaae1bd28addf5ae70d0aff60b2",
+        "bytes": 407,
+        "sha256": "dee3136dc6e6968f06e1933951b5d5ca450fc2f6a7017ce982dbd0c53a4c0ab7"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/current-run.json",
+        "mode": "100644",
+        "blob": "aa9d0f63b339b171a26f6ec001ad9e5948593c57",
+        "bytes": 236,
+        "sha256": "02e742ae162fbf7203cb39e1760737efceed8af199207ed65d4d2a34833d8424"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/delivery.json",
+        "mode": "100644",
+        "blob": "134636e24910f12cccf76f357861ab471219f56a",
+        "bytes": 2020,
+        "sha256": "25d78cb87f8aa17a1c0f2b17d2a173a0ba254f7c76585ccac2d734e7fa4cbe2a"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/finalize_evidence.py",
+        "mode": "100644",
+        "blob": "26619d8734879780a06cf3d9b696540cc2ad5c98",
+        "bytes": 5450,
+        "sha256": "4410b1f98ec8c2a9bc081e9c3acf95a601a0ca0deb1b922530471e937010a09b"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/inputs.py",
+        "mode": "100644",
+        "blob": "af27b36b59b71c255083505a6b6ae5a58e1d3b02",
+        "bytes": 9062,
+        "sha256": "34f9ed14912fd51c2b1cc1e00d82be3e30449944fc9bfe370a47f15dea21147a"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/ownership-index.json",
+        "mode": "100644",
+        "blob": "e9dfe81ee394b1291da6a1b32b2e188052d2b66e",
+        "bytes": 52221,
+        "sha256": "d199a9e8a7c7c5775c17dd5f8d9eefd3ac3396c9faae11b2c8455c1ab26e209c"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/plan.md",
+        "mode": "100644",
+        "blob": "476377fd938b5c4fba7f3cd0773c5e4c841d4af7",
+        "bytes": 1798,
+        "sha256": "bd7024915a803b96225da79353dfccbeedf265557a0e12a467d2d2873c59d677"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/PublicCloaking.cs",
+        "mode": "100644",
+        "blob": "5dfd70a4e9bd429cca87ae5bb769f2433db5e193",
+        "bytes": 10145,
+        "sha256": "a58813ad29a66b879ad5d38df1656fc8b5a5e40e07a43e16ab6985a212b00119"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/assembly-loads.json",
+        "mode": "100644",
+        "blob": "15f1de2c3d655e7b54df65fa94d785fd5ba4efaa",
+        "bytes": 10480,
+        "sha256": "3b29992960c81066278f619bd94d8c5d68d872d40eac745194643307b171abcd"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/binary/NEngine.Core.deps.json",
+        "mode": "100644",
+        "blob": "2d749d8c1e2b44187e555fad421a00fce358e565",
+        "bytes": 430,
+        "sha256": "174e1a5e694c0b7bbe317d2578bd25cf300449789f1086f000ff60ea5853906f"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/binary/NEngine.Core.dll",
+        "mode": "100644",
+        "blob": "13b757ca44bf96bada9dbf07ebb9f69ad670be21",
+        "bytes": 7370240,
+        "sha256": "6ffe406ff9278a4dee36c6cc1e60bf7dfbce9bedd0a7daa2bc86f46a89cff31f"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/binary/NEngine.Core.pdb",
+        "mode": "100644",
+        "blob": "5111ae2ded0c680f210b39619b5589f5dda02627",
+        "bytes": 2355856,
+        "sha256": "e153023c0dc941a3c6995e159ffaaef4775c63761b07b761ef3eaa6a05a88852"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/binary/PublicCloaking.dll",
+        "mode": "100644",
+        "blob": "615a00d06a924b669f41c3d1809aeb736d8ae8f5",
+        "bytes": 27648,
+        "sha256": "3dd44723ed73c6dfdaeb099e336ae16fbee1a0e43b26f1d1bf9870f0417a3437"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/binary/PublicCloaking.pdb",
+        "mode": "100644",
+        "blob": "4b774cc3949f23232eea7e78d9a70eb6d0eb7239",
+        "bytes": 13196,
+        "sha256": "71b6b5b614b106588af3e05f8fa275ebe153b95330428917fc4dcd6b1f81779a"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/binary/PublicCloaking.runtimeconfig.json",
+        "mode": "100644",
+        "blob": "e431d27ce89080093386a082b276b54b14e0003b",
+        "bytes": 142,
+        "sha256": "ab20c6e50056e26fa0a23247870ac66dc23688ff3e4187399a8dfe436657fe0a"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/compiler.receipt.json",
+        "mode": "100644",
+        "blob": "2ba21223a4ae2cf55eced74d1c05691ddcd769e1",
+        "bytes": 29878,
+        "sha256": "9db8f398739510b82f2c4b5f739043e4d6b1c8aa10b8a37c27f3c3fbf0e32858"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/compiler.stderr.bin",
+        "mode": "100644",
+        "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/compiler.stdout.bin",
+        "mode": "100644",
+        "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/derived-source-manifest.json",
+        "mode": "100644",
+        "blob": "6e5ad387756d1e37d618de89bf4829c3301fe9d5",
+        "bytes": 36690,
+        "sha256": "644f714bd13a86ce294b7b18da16ce508f817bef77b1a397af408ec370a224c9"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/identity-before.json",
+        "mode": "100644",
+        "blob": "ce35ecdb2224fc16e90e8c951c99e6d5dd4deece",
+        "bytes": 46952,
+        "sha256": "72a3dd054798d00f3f7732209047f887fcd141a2ef8f012fd37785d0ff75ac31"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/natural-supplement-store.zip",
+        "mode": "100644",
+        "blob": "2ca3b96dba0d08e448f38782a409f02c84f2d74b",
+        "bytes": 985712,
+        "sha256": "fc3f3fa728523807f6ff70bdc4fabfc9aa6ab44c086d70bce2fd38a9de72efe4"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/observations.json",
+        "mode": "100644",
+        "blob": "e8225bcfa174bef1f68a015b9a0a54b88889973d",
+        "bytes": 1598,
+        "sha256": "cece23d6aba87fa238443d8f5909d0a2ff29a37340b676c8a868b8d996522319"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/observations/natural-no-target/848-coverage.json",
+        "mode": "100644",
+        "blob": "1ebb59c20eedc381e210236a228e667d79fce1cb",
+        "bytes": 345,
+        "sha256": "60bd6ad590ae73de02a4caceb2dfbdbe1619d629d468612d9ae45a98f5442e6d"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/observations/natural-no-target/848-edges.json",
+        "mode": "100644",
+        "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+        "bytes": 2,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/observations/natural-no-target/analysis.json",
+        "mode": "100644",
+        "blob": "b25caa460888a180daa4444ef7180286875e130e",
+        "bytes": 179446,
+        "sha256": "bccda8259ff5d105154b6e96dcb95d3c822d5586ac443562d11ee3bfcef6a151"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/observations/natural-no-target/base-traces.json",
+        "mode": "100644",
+        "blob": "1562209cfe8b4ae48ed860b7e0dda6d712ce64f1",
+        "bytes": 75886,
+        "sha256": "18da88662f4309466138e84430bcea75035e14f4491b862b8940093a7924a67e"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/observations/natural-no-target/compile-analysis.json",
+        "mode": "100644",
+        "blob": "b25caa460888a180daa4444ef7180286875e130e",
+        "bytes": 179446,
+        "sha256": "bccda8259ff5d105154b6e96dcb95d3c822d5586ac443562d11ee3bfcef6a151"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/observations/natural-no-target/export-failure.json",
+        "mode": "100644",
+        "blob": "ec747fa47ddb81e9bf2d282011ed32aa4c59f932",
+        "bytes": 4,
+        "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/observations/natural-no-target/exported-base-traces.json",
+        "mode": "100644",
+        "blob": "1562209cfe8b4ae48ed860b7e0dda6d712ce64f1",
+        "bytes": 75886,
+        "sha256": "18da88662f4309466138e84430bcea75035e14f4491b862b8940093a7924a67e"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/observations/natural-no-target/failures.json",
+        "mode": "100644",
+        "blob": "abdd0ca181aaf45635c47d33bf41ae69afebb1a0",
+        "bytes": 43,
+        "sha256": "467124b8db33979954c13be5aad674c2b16f2131b412a15a4cb5863aea7bd6cd"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/observations/natural-no-target/root-bits.json",
+        "mode": "100644",
+        "blob": "12446f348602ee865993ebadc37c23e4d1a6ad1b",
+        "bytes": 14372,
+        "sha256": "96d1c0af66d2171937e5ff8852f6333bcb44b7165ede3ee6994c249ee929f391"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/observations/natural-no-target/snapshot.json",
+        "mode": "100644",
+        "blob": "884876642b468d767edede08204c851a3816b366",
+        "bytes": 59886,
+        "sha256": "664bf6ef4f7b78e4c3255b11e9b4543b4067cae89332436cd74b7a024d8f4436"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/observations/natural-single/848-coverage.json",
+        "mode": "100644",
+        "blob": "5a51ca9d9a13acc5601563af57582a993ba325af",
+        "bytes": 340,
+        "sha256": "fc9d1752253e14ca5be04608f694024c3f1bbdac0252865477205ef2be1c00f7"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/observations/natural-single/848-edges.json",
+        "mode": "100644",
+        "blob": "5931e4122234a467ab6f6d4d29c1bda58ace058c",
+        "bytes": 309,
+        "sha256": "8ce0e922608c41323287691b2d2ecb16ec0a3e557a74bbd56e80892f7fe3a648"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/observations/natural-single/analysis.json",
+        "mode": "100644",
+        "blob": "f3d5a32f5cc2aacbbdbe25ba1cdd362c7f5a7f69",
+        "bytes": 185403,
+        "sha256": "1f55afaf12d9acb13d034349dbc92342856bfcc3b6cfe30069ac53c251c64331"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/observations/natural-single/base-traces.json",
+        "mode": "100644",
+        "blob": "7804a27e2989a63dfbe8801402af9441166bd95a",
+        "bytes": 80692,
+        "sha256": "55e096afe145a9600b909fac9c961134bade6e2d0ccc328e307dbec354dfa9d5"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/observations/natural-single/compile-analysis.json",
+        "mode": "100644",
+        "blob": "f3d5a32f5cc2aacbbdbe25ba1cdd362c7f5a7f69",
+        "bytes": 185403,
+        "sha256": "1f55afaf12d9acb13d034349dbc92342856bfcc3b6cfe30069ac53c251c64331"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/observations/natural-single/export-failure.json",
+        "mode": "100644",
+        "blob": "ec747fa47ddb81e9bf2d282011ed32aa4c59f932",
+        "bytes": 4,
+        "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/observations/natural-single/exported-base-traces.json",
+        "mode": "100644",
+        "blob": "7804a27e2989a63dfbe8801402af9441166bd95a",
+        "bytes": 80692,
+        "sha256": "55e096afe145a9600b909fac9c961134bade6e2d0ccc328e307dbec354dfa9d5"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/observations/natural-single/failures.json",
+        "mode": "100644",
+        "blob": "abdd0ca181aaf45635c47d33bf41ae69afebb1a0",
+        "bytes": 43,
+        "sha256": "467124b8db33979954c13be5aad674c2b16f2131b412a15a4cb5863aea7bd6cd"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/observations/natural-single/root-bits.json",
+        "mode": "100644",
+        "blob": "3d25016d135e70f0b7b9055e1e5ff159fa322ece",
+        "bytes": 15558,
+        "sha256": "1eda00bb4e09df7b1b2bae39a43e2dfe4ac80edd79b81f07aca97ede0fe36243"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/observations/natural-single/snapshot.json",
+        "mode": "100644",
+        "blob": "2e5e712be89508915b6db02314c2670b96c04c1e",
+        "bytes": 64175,
+        "sha256": "7043f98293f98ca319e1b10998557049424e02f92e38ffabac348ade19931567"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/observations/natural-two-targets/848-coverage.json",
+        "mode": "100644",
+        "blob": "11521ef1672a29821d4c6e2d865e1dded61450fa",
+        "bytes": 340,
+        "sha256": "2fcf58fa50ef538a7929c575f27cf22d06ac386339e78d9022adad5b2129c075"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/observations/natural-two-targets/848-edges.json",
+        "mode": "100644",
+        "blob": "16463c7437e52e34cb36c1e5fb20b627365b627c",
+        "bytes": 615,
+        "sha256": "6eff75421f41c81345b990cecfbb9b4f0f389325d1c6982924d06d5c967a162c"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/observations/natural-two-targets/analysis.json",
+        "mode": "100644",
+        "blob": "24231a6b7909f336c59ea693b52dd76b7838f655",
+        "bytes": 191351,
+        "sha256": "d53e271c18cf7baa6e279527b36b323f9ae50bf8382af832191ee687d1488d8c"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/observations/natural-two-targets/base-traces.json",
+        "mode": "100644",
+        "blob": "76cce437992415dc0e07582589cef501abcaf700",
+        "bytes": 85488,
+        "sha256": "dfcab2a93fbee0df28396e56bdae34c460bba0a91124c0a3850eede0307a29f6"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/observations/natural-two-targets/compile-analysis.json",
+        "mode": "100644",
+        "blob": "24231a6b7909f336c59ea693b52dd76b7838f655",
+        "bytes": 191351,
+        "sha256": "d53e271c18cf7baa6e279527b36b323f9ae50bf8382af832191ee687d1488d8c"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/observations/natural-two-targets/export-failure.json",
+        "mode": "100644",
+        "blob": "ec747fa47ddb81e9bf2d282011ed32aa4c59f932",
+        "bytes": 4,
+        "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/observations/natural-two-targets/exported-base-traces.json",
+        "mode": "100644",
+        "blob": "76cce437992415dc0e07582589cef501abcaf700",
+        "bytes": 85488,
+        "sha256": "dfcab2a93fbee0df28396e56bdae34c460bba0a91124c0a3850eede0307a29f6"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/observations/natural-two-targets/failures.json",
+        "mode": "100644",
+        "blob": "abdd0ca181aaf45635c47d33bf41ae69afebb1a0",
+        "bytes": 43,
+        "sha256": "467124b8db33979954c13be5aad674c2b16f2131b412a15a4cb5863aea7bd6cd"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/observations/natural-two-targets/root-bits.json",
+        "mode": "100644",
+        "blob": "c48cba7ae822c56c19478bf719175243f9807e33",
+        "bytes": 16744,
+        "sha256": "780c548bd3e7115b2ab06f22513a969aaa52cbb36a9602e07f5650ef464eec80"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/observations/natural-two-targets/snapshot.json",
+        "mode": "100644",
+        "blob": "902108ec02e2d52da7772d60aec3432f094424fd",
+        "bytes": 67193,
+        "sha256": "97c22af92cc145b253cfc36ef9d4430e1f228c34e85737e12525901298db33a2"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/original-files.json",
+        "mode": "100644",
+        "blob": "94e25278a1e06880a8e01c1e0ba7e87f637575db",
+        "bytes": 14441,
+        "sha256": "ce6f4263f51274e6d00e70baa7929b658ea02a60ad3ce9d01abe8f989b5f7591"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/original-occurrences.json",
+        "mode": "100644",
+        "blob": "ff5eed3ef30d990017196da107bfd8f3371411ac",
+        "bytes": 11829414,
+        "sha256": "ba32a2d9929eaf0b9f997c8beac7dcbb99e7ea061241b2e586e2d51a53ea90ce"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/original-receipts/ORACLE.json",
+        "mode": "100644",
+        "blob": "53c2e24553c1689239665eea7317660f7a38affb",
+        "bytes": 64616,
+        "sha256": "d83aa2d9a27181cc9f0a57896630c506e1318738a0ccef09d99facce4278db4b"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/original-receipts/prepare/resource.json",
+        "mode": "100644",
+        "blob": "c3a6407c320e0971fcb6512b31a429ccdddda612",
+        "bytes": 443,
+        "sha256": "20d41246e8a0fc7dad37f893a9be385e4fcd026e8cf9773f449751740cb9cbb0"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/original-receipts/prepare/restore.log",
+        "mode": "100644",
+        "blob": "16534031848220957b021f9f1099a7549d689f9c",
+        "bytes": 2350,
+        "sha256": "2cb6ecc70eb5835297d4d090139a7b100a6808caac296518e7c0e8a75b7c6abe"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/original-receipts/prepare/result.json",
+        "mode": "100644",
+        "blob": "e11ea0d1fcbaecaf3f1e06130ce32f5105472dd5",
+        "bytes": 154655,
+        "sha256": "5aeed5b8924ff9449e717d2c15a38b3821df72510973250ef49ab6b943c154fb"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/original-receipts/prepared.json",
+        "mode": "100644",
+        "blob": "e11ea0d1fcbaecaf3f1e06130ce32f5105472dd5",
+        "bytes": 154655,
+        "sha256": "5aeed5b8924ff9449e717d2c15a38b3821df72510973250ef49ab6b943c154fb"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/original-receipts/probe/output.log",
+        "mode": "100644",
+        "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/original-receipts/probe/resource.json",
+        "mode": "100644",
+        "blob": "802434a6de17dbd618eb11704bb3f89b187649e4",
+        "bytes": 442,
+        "sha256": "987ffa160b218ed9b04d7311db53c5f8171711f9c8838c16bb0d1b62a89a2ca8"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/original-receipts/probe/result.json",
+        "mode": "100644",
+        "blob": "51fbbbb28b51ec889752c510a5d8d374d308cd7b",
+        "bytes": 4022417,
+        "sha256": "1e4fdbc06b1c10065629deac32c88970d1bba195cb9da6daefb407f84ae03e06"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/original-receipts/receipt-origins.json",
+        "mode": "100644",
+        "blob": "5cc4424823a01198a00ef594170e7b71f8932ce7",
+        "bytes": 467,
+        "sha256": "91eba3842dd2d58bce3fa95ae90e2bcec13c2c46448573250342bb42666880fd"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/original/files/tests/fixtures/carrier-static-3503375/dogmaAttributes.jsonl",
+        "mode": "100644",
+        "blob": "db2e0b41b8cf7449da296cd60f464fe54bcb9731",
+        "bytes": 19871,
+        "sha256": "b0cd2af5abacca44202423f3ce1acd91931d28bd0ab958f3cf7aea5019acaaee"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/original/files/tests/fixtures/carrier-static-3503375/dogmaEffects.jsonl",
+        "mode": "100644",
+        "blob": "4c1240b5cb7520f496bbaaaf38910e3776960afc",
+        "bytes": 16733,
+        "sha256": "708b7a122d72e7ef7d486e5b25fff35a8e92e28b3a1e77ae0f1ddea75d009f7c"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/original/files/tests/fixtures/carrier-static-3503375/groups.jsonl",
+        "mode": "100644",
+        "blob": "76ba75c22c358e7aaae85fa1fe108fc476e2a917",
+        "bytes": 402,
+        "sha256": "8a67c41f9445365b72919d1c2b415b9cc9a701c21b1b8055b3be3b3978351d7d"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/original/files/tests/fixtures/carrier-static-3503375/provenance.json",
+        "mode": "100644",
+        "blob": "35925f8118618c53e84c884944ce7afe9e3804f3",
+        "bytes": 892,
+        "sha256": "f80c9e115b7ca0861ff812ac0884ec6f0237fb5c83e9e20fec748556f068d674"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/original/files/tests/fixtures/carrier-static-3503375/typeDogma.jsonl",
+        "mode": "100644",
+        "blob": "3772e469ae34b04e293bffa93fed1d31194d4bb2",
+        "bytes": 9542,
+        "sha256": "eb1c0f2c334e7c24716c62c6a3c3b3d056d78d036212acf19905fcc642eb0a60"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/original/files/tests/fixtures/carrier-static-3503375/types.jsonl",
+        "mode": "100644",
+        "blob": "3e191d3591e4231d5432b4c096c898c1a46d291b",
+        "bytes": 19505,
+        "sha256": "f24244688a7393be6eca89cdeb98143bb59ccf484dd5bb2935e69d2611ace2f7"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/original/files/tests/fixtures/dogma-bounds-3503375/attributes.jsonl",
+        "mode": "100644",
+        "blob": "9378daf3fea640c3d87115511c0db56fd1b3eb96",
+        "bytes": 6572,
+        "sha256": "74b5c63aa1e2293d99c12b4c3d1e9553cbfff9aab85d7f07876dd9443e51f607"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/original/files/tests/fixtures/dogma-bounds-3503375/provenance.json",
+        "mode": "100644",
+        "blob": "9d1902c7b255e20039e75e45a534e31c05d3eb6c",
+        "bytes": 498,
+        "sha256": "b8531ec79778810fc6c821e78ddad950b9d7b983d6632ea9fd5ec7c7d1aaf736"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/original/files/tests/fixtures/eve-static-3503375/categories.jsonl",
+        "mode": "100644",
+        "blob": "b280c1735f7700071b7df96508a3c847fcbed60c",
+        "bytes": 1780,
+        "sha256": "79497c359125c0c7d29a2ee0207353cb3fc23a850db4a249ef1d982f965b82af"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/original/files/tests/fixtures/eve-static-3503375/dogmaAttributes.jsonl",
+        "mode": "100644",
+        "blob": "da33934f77721604dc14dd9fc16b5c9dbb930324",
+        "bytes": 370029,
+        "sha256": "9dafe3ffb23172d44ba90213b15c3438047a3794a7fc7b6bd785346a71cdc542"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/original/files/tests/fixtures/eve-static-3503375/dogmaEffects.jsonl",
+        "mode": "100644",
+        "blob": "820fedeb44d55e270f94e5c397de9ecef681e0d6",
+        "bytes": 303798,
+        "sha256": "a5c42945e47eb397876f3077ebd0acd26bb2413bb77aa0c99e967b80873e1420"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/original/files/tests/fixtures/eve-static-3503375/dogmaUnits.jsonl",
+        "mode": "100644",
+        "blob": "db01d23effd2b708e407447c254d63bf92056e49",
+        "bytes": 15414,
+        "sha256": "1937c4b15b37ada999828ded8aaf8ecf0fd151088f65eb76c9ac9d8ef8ba394b"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/original/files/tests/fixtures/eve-static-3503375/dynamicItemAttributes.jsonl",
+        "mode": "100644",
+        "blob": "1c7910fe95a0a81349fbc28080a709ee689c9449",
+        "bytes": 19593,
+        "sha256": "6186a911993b3fdd000704d0398840cd9b116646f14efb85b700dcab38d2ea10"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/original/files/tests/fixtures/eve-static-3503375/fighterAbilities.jsonl",
+        "mode": "100644",
+        "blob": "2ffc6d4fcd601c11f2141f94fc13d0840c9fa224",
+        "bytes": 17570,
+        "sha256": "9fa2efb64f72754b94759b0fb15812f9d0265b7e233d9d86d8d5883090280fc1"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/original/files/tests/fixtures/eve-static-3503375/fighterAbilitiesByType.jsonl",
+        "mode": "100644",
+        "blob": "be8e4dc1457e27e827f3ba7a99de0a1f61496b76",
+        "bytes": 1705,
+        "sha256": "71df772fb2b5296a448d895ab1090a43a8a57b7b7faba344869b0bfb909090d5"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/original/files/tests/fixtures/eve-static-3503375/groups.jsonl",
+        "mode": "100644",
+        "blob": "8a1992f62e0e497b3bbe13bbad04f2a878e16292",
+        "bytes": 46692,
+        "sha256": "78964397ae415a842baf71ee6a4a47a4fc2ca205758aeb1f4f4adcd16ea8d346"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/original/files/tests/fixtures/eve-static-3503375/metaGroups.jsonl",
+        "mode": "100644",
+        "blob": "83ee5baccc9ada986d3a32421a1b5e4d6e9552fa",
+        "bytes": 5591,
+        "sha256": "74ab4d3432be6dc36aa6a072f2ea914aa9588fc4efe9dee9d8005f49d7bc6485"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/original/files/tests/fixtures/eve-static-3503375/provenance.json",
+        "mode": "100644",
+        "blob": "862e643da44ff492e66feaa37b6b6518b2b9754d",
+        "bytes": 1941,
+        "sha256": "05ac1f5ebc35a40f4bc4d68cfc30962b39094907e9949570cc0279de20b26d8d"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/original/files/tests/fixtures/eve-static-3503375/typeBonus.jsonl",
+        "mode": "100644",
+        "blob": "6ee7f26f975bdf27be4c04a6d9e64549b067fef8",
+        "bytes": 207330,
+        "sha256": "d903f3285fe894a8079650e533c4c9cf4eec448680a1ff08a60fe7812e2c9d52"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/original/files/tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+        "mode": "100644",
+        "blob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d",
+        "bytes": 691423,
+        "sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/original/files/tests/fixtures/eve-static-3503375/types.jsonl",
+        "mode": "100644",
+        "blob": "f38018ba8d44a309f2859ce78bb0da579278cebb",
+        "bytes": 2957857,
+        "sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/original/files/tests/fixtures/online-limit-3503375/attributes.jsonl",
+        "mode": "100644",
+        "blob": "4dec26d49950eaf04bc7ab20e3b5afe74cc8e679",
+        "bytes": 302,
+        "sha256": "b12ab306ce2bbcc785ee2f8d72254edbd6b211831ea3686929e499e400628de7"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/original/files/tests/fixtures/online-limit-3503375/provenance.json",
+        "mode": "100644",
+        "blob": "976f9b295accb61e26da00a5d64ec2a6f1e509cd",
+        "bytes": 897,
+        "sha256": "9b075b3bcc3b9273f7aec71d40bda3548c4c703e8b888a073c93170b80788621"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/original/files/tests/fixtures/static-skills-3503375-v1/categories.jsonl",
+        "mode": "100644",
+        "blob": "6b1eca01f42b36a10a0a3457afb81b90d336143c",
+        "bytes": 510,
+        "sha256": "fb4df761369957e71e97b98ddecc99434a0204165ae13fe9db5f894c961e9f88"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/original/files/tests/fixtures/static-skills-3503375-v1/dogmaAttributes.jsonl",
+        "mode": "100644",
+        "blob": "27b6757b2cd44a01714a66ff36778613535131c9",
+        "bytes": 122057,
+        "sha256": "301111c714f86f63f2a3f53fe716bb0ca4a4a996736bfa0e9799d9d73a72a1b2"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/original/files/tests/fixtures/static-skills-3503375-v1/dogmaEffects.jsonl",
+        "mode": "100644",
+        "blob": "50acf519d2477149857aab09c6f87968bb34a248",
+        "bytes": 258768,
+        "sha256": "7141ac3afa4b15a9334986bd6e4ceb3c0dc2f1a712c7a152937923d40444e206"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/original/files/tests/fixtures/static-skills-3503375-v1/dogmaUnits.jsonl",
+        "mode": "100644",
+        "blob": "9975980bbe2de28c7458161f138c1374ce550d2d",
+        "bytes": 1261,
+        "sha256": "ec1d2448e811d81a3e037d1f441477bf495f20dee381becdfd6dfcf950245919"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/original/files/tests/fixtures/static-skills-3503375-v1/groups.jsonl",
+        "mode": "100644",
+        "blob": "4cd5ccc247be831a582ad8bff34f395ce3c88a97",
+        "bytes": 22537,
+        "sha256": "7d4236f4173417a16f80467826c09cde54f6e4e142be624985c4d0bf9b605c0b"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/original/files/tests/fixtures/static-skills-3503375-v1/provenance.json",
+        "mode": "100644",
+        "blob": "367437731959510d11d885d46b83db2c1ffea6aa",
+        "bytes": 7643,
+        "sha256": "3c29b5de90d71c7edf8c013a405c13bda1684f19de1c5d8d07f2c5da0031fd84"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/original/files/tests/fixtures/static-skills-3503375-v1/typeDogma.jsonl",
+        "mode": "100644",
+        "blob": "48e02d73c9994bdb8bc9e7827b347637c616db67",
+        "bytes": 207062,
+        "sha256": "2a8d600ea670770670f41360ed7d834bff9ac7e0e6afa5b19bdbb14003de4c85"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/original/files/tests/fixtures/static-skills-3503375-v1/types.jsonl",
+        "mode": "100644",
+        "blob": "43198a62917786be1f9cd64b33400c382249c2ce",
+        "bytes": 878223,
+        "sha256": "48a9afa658da104c2a35c99e220a71f0e59366dfc6d156d0bd45c8dc2e16e7d1"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/original/manifest.json",
+        "mode": "100644",
+        "blob": "dbb1bda7874720efb107898e77091af52a576463",
+        "bytes": 8165,
+        "sha256": "7dadca45d331a82fec6390dd93c9bdaed9fe55c72892129bf988de8a35ec9646"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/originating-files.json",
+        "mode": "100644",
+        "blob": "0be4c2f2abadecf852cd328f193226d9ce953f2b",
+        "bytes": 2945,
+        "sha256": "dc79a25c6c9b8206e7d1f68fda0883339e543ee3d5428312921e986bdf585abf"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/originating-occurrences.json",
+        "mode": "100644",
+        "blob": "a3ae711f4f7aff85081ee3367f1a8d372f35306b",
+        "bytes": 265201,
+        "sha256": "9fe641f31368363eabb55d9a0b430fbd328d4db874fc831a8156913c4a2fac5d"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/originating/tests/fixtures/cloaking-3503375-v3/dogmaAttributes.jsonl",
+        "mode": "100644",
+        "blob": "3fb9b5bcc8906bb02f868489e9a49b83f7b3b7de",
+        "bytes": 12769,
+        "sha256": "8816500ec6e4491b6f02d3c6d50a8f772c5c5e2b09c3749792cdb829d3ac8486"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/originating/tests/fixtures/cloaking-3503375-v3/dogmaEffects.jsonl",
+        "mode": "100644",
+        "blob": "c6efa20c38eb5d570e8ba605f0becc22a779784f",
+        "bytes": 13098,
+        "sha256": "e36eab7454d9dea545e13eef71a211b7f40bef9617d14e68daf560c708e725d2"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/originating/tests/fixtures/cloaking-3503375-v3/dogmaUnits.jsonl",
+        "mode": "100644",
+        "blob": "d1ffb076f60a145395471495b993cb9480adee41",
+        "bytes": 1274,
+        "sha256": "7aa281cbb3e68811fdb51a81e8057bfd69a6e40ece3ddc61bc50d27c7612e57d"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/originating/tests/fixtures/cloaking-3503375-v3/groups.jsonl",
+        "mode": "100644",
+        "blob": "33538b8af8ba8458a0b2d6fe8dae8b401778be4a",
+        "bytes": 400,
+        "sha256": "19890263d721ade15ceb22f8b17ed7d60691139915939607d7ff483e19a432f5"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/originating/tests/fixtures/cloaking-3503375-v3/provenance.json",
+        "mode": "100644",
+        "blob": "738309dc9ead49d26ad8d16c10008c516414cc28",
+        "bytes": 1178,
+        "sha256": "f88148fa6c8a9ca18e467fe6fd83395ef88b598ee640dde413db501c2fc4665e"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/originating/tests/fixtures/cloaking-3503375-v3/typeDogma.jsonl",
+        "mode": "100644",
+        "blob": "b2915fe275162f5067b2c68c68116179e751be2f",
+        "bytes": 17748,
+        "sha256": "c0c151802a5907e87b3aa0194e2ee786c36dcc3cf82c58277b259f89f2e0f75b"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/originating/tests/fixtures/cloaking-3503375-v3/types.jsonl",
+        "mode": "100644",
+        "blob": "80c713c1118f648f057ff28a21f9303d6a6fbc59",
+        "bytes": 96910,
+        "sha256": "22e581aec91d47451b76b70c61be288ce63b6ff7d21468631803330ea9a3f143"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/public.receipt.json",
+        "mode": "100644",
+        "blob": "077f377310b0df26aac3fbbb9909836ff72df630",
+        "bytes": 1022,
+        "sha256": "3835a2dfed8d31d536442a2bf7479b5b440b4cfe86d31d2701e50ff7236bfaad"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/public.stderr.bin",
+        "mode": "100644",
+        "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/public.stdout.bin",
+        "mode": "100644",
+        "blob": "b7662a7ae4e8fe1ecc9fec6b16156c7bd1c4cd80",
+        "bytes": 48,
+        "sha256": "5174c8036031f32dd4fbd1b15316ab9c09e9bbdf1c0c0887b5bb0a7e5d8116a9"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/request-controls.json",
+        "mode": "100644",
+        "blob": "215bfdc5f9f19256ec432481bfc36f6736401911",
+        "bytes": 12982,
+        "sha256": "31e89c7d214b8836053b1f53765c24937cdbde569ef5fc4f283253195d23619b"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/requests/natural-no-target.json",
+        "mode": "100644",
+        "blob": "1759bfaef495a275cccb4b9bba8d4aa1d429c3e6",
+        "bytes": 364,
+        "sha256": "fc989bd19df1ca5eee5da47c6389c4d6cf5cb9bdd9a5961adebcb069ee2bf890"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/requests/natural-single.json",
+        "mode": "100644",
+        "blob": "38a8d08cf4c68ad1a8d5df8133c85ee00d8e871b",
+        "bytes": 490,
+        "sha256": "7a6ef7f508bc49433a9413fa7f447e6738e64c4a020e884a53ab7d478934fc7b"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/requests/natural-two-targets.json",
+        "mode": "100644",
+        "blob": "3165da6caf2644297be18c39ba47ff9a81fcbd18",
+        "bytes": 625,
+        "sha256": "4a6a69f1b6313723a3827131ab13012a97f68c2a2428d0e297df13603873f805"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/requests/original.json",
+        "mode": "100644",
+        "blob": "63ef9d2d40257af20091fad06413148bcdb68507",
+        "bytes": 1304,
+        "sha256": "41dc33c49d449d13bdc0338dccbf25ac0cddfd53ad9ea095a685074a513f4ecc"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/runtime-after.json",
+        "mode": "100644",
+        "blob": "07cc426798766538235c5cd3fb64225e9a0083fb",
+        "bytes": 17385,
+        "sha256": "e9c91c0ec2f3dfabcabc185af91282d9e4053c09065768756b9964aa0f519789"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/runtime-before.json",
+        "mode": "100644",
+        "blob": "08c2dfcfd565c198ed17c776bce4a343684f44a2",
+        "bytes": 7869,
+        "sha256": "51b0cd2d1f92b78c944a0d9b8e0f5afeb46d29fc6360a4e3fc18cf9b0888a3ce"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/source-after.json",
+        "mode": "100644",
+        "blob": "5e2dee7120ce9a3cef24700ed06bf2d72bc23082",
+        "bytes": 1984686,
+        "sha256": "7a71f1e06e5a53d038f206c9cf8fa64ebc6e82719574e7a7d1f6d23fbdad5ea9"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/source-before.json",
+        "mode": "100644",
+        "blob": "5e2dee7120ce9a3cef24700ed06bf2d72bc23082",
+        "bytes": 1984686,
+        "sha256": "7a71f1e06e5a53d038f206c9cf8fa64ebc6e82719574e7a7d1f6d23fbdad5ea9"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/store-manifest.json",
+        "mode": "100644",
+        "blob": "f54aade07e8a755b1b07557728e4a1c9e80efa72",
+        "bytes": 2856,
+        "sha256": "6694f7e33b6d0e82122f91f6477ff0dc1e0377529719f491c997ed17ddb45dd1"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/store/categories.jsonl",
+        "mode": "100644",
+        "blob": "74befe24335b321e99f9a3b3c05cd651a936ccc1",
+        "bytes": 2290,
+        "sha256": "29545c2aeda3af01d4394dfc4c60e0c2a5af04f63647e5019e8ae190e410427c"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/store/coverage.json",
+        "mode": "100644",
+        "blob": "b19b9ceb9ebdd05fd3e961155e7528e0c3c6a98f",
+        "bytes": 533419,
+        "sha256": "e89b3b86f68eecc95291eba87afd6a84388ae49c1fd7826e8e707ad830062279"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/store/dogmaAttributes.jsonl",
+        "mode": "100644",
+        "blob": "45049c8f279c80a388f2f3e0e9c5e4f5eae788bd",
+        "bytes": 506191,
+        "sha256": "8f08246d2a54652cec94d2c0a4ca184f7c6505b5587308c06dcbf3faf7a71848"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/store/dogmaEffects.jsonl",
+        "mode": "100644",
+        "blob": "b8a2bf28f09ad4dd66226da01102f45abdb58917",
+        "bytes": 569719,
+        "sha256": "9e92ae4423322b932a6f4eff40fed1995a50aaf4482c3e2a31e8d3d8c22c5e3e"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/store/dogmaUnits.jsonl",
+        "mode": "100644",
+        "blob": "edbeec67e596c28ea161593c320ad0714f1802df",
+        "bytes": 16968,
+        "sha256": "c7088f1fd6d15a65f44f208f0c418d05d56d86cff7b2f3ed218b512d9fb151ac"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/store/dynamicItemAttributes.jsonl",
+        "mode": "100644",
+        "blob": "1c7910fe95a0a81349fbc28080a709ee689c9449",
+        "bytes": 19593,
+        "sha256": "6186a911993b3fdd000704d0398840cd9b116646f14efb85b700dcab38d2ea10"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/store/fighterAbilities.jsonl",
+        "mode": "100644",
+        "blob": "2ffc6d4fcd601c11f2141f94fc13d0840c9fa224",
+        "bytes": 17570,
+        "sha256": "9fa2efb64f72754b94759b0fb15812f9d0265b7e233d9d86d8d5883090280fc1"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/store/fighterAbilitiesByType.jsonl",
+        "mode": "100644",
+        "blob": "be8e4dc1457e27e827f3ba7a99de0a1f61496b76",
+        "bytes": 1705,
+        "sha256": "71df772fb2b5296a448d895ab1090a43a8a57b7b7faba344869b0bfb909090d5"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/store/groups.jsonl",
+        "mode": "100644",
+        "blob": "f882bd6524af689c89d09b28604bf8460dfe230d",
+        "bytes": 70031,
+        "sha256": "7e5fc7c69011ef598646956e1753ffc94c0df23774e35480fdce848f4ed14361"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/store/index.json",
+        "mode": "100644",
+        "blob": "c7e70f6b9f36ff0d6d0499b6abcb4a34d2280a49",
+        "bytes": 669387,
+        "sha256": "aa425666fec6c760fe9c24bfa02c1b2f4d68aaa89026ee0322b140f1c5be322e"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/store/manifest.json",
+        "mode": "100644",
+        "blob": "d6360f2c89470caa86ac127936ea3fcbd5491b30",
+        "bytes": 2856,
+        "sha256": "960a36df6b709fc74b48080fbce1745fed12447d14011d4789b0a20a805c92da"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/store/metaGroups.jsonl",
+        "mode": "100644",
+        "blob": "83ee5baccc9ada986d3a32421a1b5e4d6e9552fa",
+        "bytes": 5591,
+        "sha256": "74ab4d3432be6dc36aa6a072f2ea914aa9588fc4efe9dee9d8005f49d7bc6485"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/store/typeBonus.jsonl",
+        "mode": "100644",
+        "blob": "6ee7f26f975bdf27be4c04a6d9e64549b067fef8",
+        "bytes": 207330,
+        "sha256": "d903f3285fe894a8079650e533c4c9cf4eec448680a1ff08a60fe7812e2c9d52"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/store/typeDogma.jsonl",
+        "mode": "100644",
+        "blob": "14de09d4ae2255ec122ac835b628622af8984f57",
+        "bytes": 904416,
+        "sha256": "764102a7bf4bf855c0b008ffca0833fd65aa2db1ef26546b835794327ae7eb2d"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/store/types.jsonl",
+        "mode": "100644",
+        "blob": "eee1f572ea483a7e15790c9e01f6accb3a04d3a6",
+        "bytes": 3848215,
+        "sha256": "fb4b74d073335257cdd90d7b2f628059f54a11f11cfedbb84ba59a3faa7bb81c"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/supplement-occurrences.json",
+        "mode": "100644",
+        "blob": "56d266a7d7dd3be5f1a716316e9a726e22b54d42",
+        "bytes": 18373,
+        "sha256": "99ec4ffd26599b9b429836c68884cb02545c476f699050637f34e4b02275533e"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/supplement/dogmaAttributes.jsonl",
+        "mode": "100644",
+        "blob": "4fad60b548ad884b20c84ad2a441c5d5874d6652",
+        "bytes": 1324,
+        "sha256": "1afae63029f321307537e47bf0201cd3067a48a84fcd966a380c88ab12540afb"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/supplement/dogmaEffects.jsonl",
+        "mode": "100644",
+        "blob": "3b6e1b26e9cecdb301a04bc73a206cc0c3f11f14",
+        "bytes": 883,
+        "sha256": "eec415ac478707ab1bdea8b55a6323742e975fabb3c936d7eb2681381097c007"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/supplement/dogmaUnits.jsonl",
+        "mode": "100644",
+        "blob": "5689e1d87e08d596a6db3d34b819089edf67da17",
+        "bytes": 293,
+        "sha256": "4cfa7a40f9a9ab6232e408c9ab6c095ef211d87d9a17671b8a5df737d9d1f3e8"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/supplement/groups.jsonl",
+        "mode": "100644",
+        "blob": "33538b8af8ba8458a0b2d6fe8dae8b401778be4a",
+        "bytes": 400,
+        "sha256": "19890263d721ade15ceb22f8b17ed7d60691139915939607d7ff483e19a432f5"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/supplement/typeDogma.jsonl",
+        "mode": "100644",
+        "blob": "2ed7366c52fb051cddc3a859e038f6b9019fcfcb",
+        "bytes": 654,
+        "sha256": "58b01a782e8d6465b737722743f7bf3c80fb2d0d26a4c9c655813bf8968bf207"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/supplement/types.jsonl",
+        "mode": "100644",
+        "blob": "06ec14b9e11b2179255695b0973fd7a8bd74a356",
+        "bytes": 5424,
+        "sha256": "842368d045e3211dd2c39fb69a26e06a6727eb2f25816efc904c24a74d1debf5"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/template/Public1851.cs",
+        "mode": "100644",
+        "blob": "99ca6d68b39bef7cd0982f4120af458680305f71",
+        "bytes": 10054,
+        "sha256": "d733f257865366d07dd64eac4cf6e6c49b193ac720738b6ad3f2f451e2e5d66d"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/template/identity-before.json",
+        "mode": "100644",
+        "blob": "9e0e1798ba1fcfd326dadb8941d7f97035566d4f",
+        "bytes": 185735,
+        "sha256": "259c5e4878bf13ba7a52180b5fb319f2c0c654a5baac6166307f8b062616dff5"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/template/pins.json",
+        "mode": "100644",
+        "blob": "e85480441cc0dada9ee93d6695e3d0a2384bb547",
+        "bytes": 716,
+        "sha256": "670a5d18f17e494cd78020c8b665decd5fe80a43953f3036788171911b0fcc0f"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/template/run_preflight.py",
+        "mode": "100644",
+        "blob": "1a6f0fb20f795cb95ed6efc3c6766c5843d73d36",
+        "bytes": 7433,
+        "sha256": "80c0f8ad65be37de7e8ed068a01751f9145c04ba5cceba476a461dfdf9f00e83"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run_preflight.py",
+        "mode": "100644",
+        "blob": "2b7963eb48d13272d4cd6b6ff5f05f984181dacd",
+        "bytes": 8946,
+        "sha256": "605da55d90d31acf7adffc53481eab3a73da161ade10f07950ede734ad344cb3"
+      },
+      {
+        "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/verdict.md",
+        "mode": "100644",
+        "blob": "db35a6c443f8feb3d99d2875a8c0dcc525b0b267",
+        "bytes": 3780,
+        "sha256": "be9d0380e19fc16739f7fdd6bca8d2734dfa25c6dc4fc42d8ce600672efd5539"
+      }
+    ],
+    "qualified_manifest": {
+      "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/derived-source-manifest.json",
+      "mode": "100644",
+      "blob": "6e5ad387756d1e37d618de89bf4829c3301fe9d5",
+      "bytes": 36690,
+      "sha256": "644f714bd13a86ce294b7b18da16ce508f817bef77b1a397af408ec370a224c9"
+    },
+    "review2_sha256": "f075c79a12af58fb57cee9ae159a98dd1006480f61b6cb07d18112d1fd5c0026"
+  },
+  "complete_reference_bytes_read_and_parsed": true,
+  "public_observations": {
+    "natural-no-target": {
+      "edges": [],
+      "coverage": [
+        {
+          "SourceId": "skill.11579",
+          "EffectId": 848,
+          "Name": "cloakingTargetingDelayBonusPostPercentCloakingTargetingDelayBonusForShipModulesRequiringCloaking",
+          "Status": "resolved_no_targets",
+          "Reason": "Cloaking skill targeting-delay attribute only; no invisibility or decloak runtime.",
+          "MatchedTargets": 0
+        }
+      ],
+      "roots": 183,
+      "errors": []
+    },
+    "natural-single": {
+      "edges": [
+        {
+          "Id": "skill.11579.848.module.cloak1",
+          "SourceId": "skill.11579",
+          "SourceAttribute": 619,
+          "TargetId": "module.cloak1",
+          "TargetAttribute": 560,
+          "Operation": 6,
+          "PenaltyEligible": false,
+          "EffectId": 848,
+          "PenaltyGroup": "default",
+          "Formula": null
+        }
+      ],
+      "coverage": [
+        {
+          "SourceId": "skill.11579",
+          "EffectId": 848,
+          "Name": "cloakingTargetingDelayBonusPostPercentCloakingTargetingDelayBonusForShipModulesRequiringCloaking",
+          "Status": "applied_static",
+          "Reason": "Cloaking skill targeting-delay attribute only; no invisibility or decloak runtime.",
+          "MatchedTargets": 1
+        }
+      ],
+      "roots": 197,
+      "errors": []
+    },
+    "natural-two-targets": {
+      "edges": [
+        {
+          "Id": "skill.11579.848.module.cloak1",
+          "SourceId": "skill.11579",
+          "SourceAttribute": 619,
+          "TargetId": "module.cloak1",
+          "TargetAttribute": 560,
+          "Operation": 6,
+          "PenaltyEligible": false,
+          "EffectId": 848,
+          "PenaltyGroup": "default",
+          "Formula": null
+        },
+        {
+          "Id": "skill.11579.848.module.cloak2",
+          "SourceId": "skill.11579",
+          "SourceAttribute": 619,
+          "TargetId": "module.cloak2",
+          "TargetAttribute": 560,
+          "Operation": 6,
+          "PenaltyEligible": false,
+          "EffectId": 848,
+          "PenaltyGroup": "default",
+          "Formula": null
+        }
+      ],
+      "coverage": [
+        {
+          "SourceId": "skill.11579",
+          "EffectId": 848,
+          "Name": "cloakingTargetingDelayBonusPostPercentCloakingTargetingDelayBonusForShipModulesRequiringCloaking",
+          "Status": "applied_static",
+          "Reason": "Cloaking skill targeting-delay attribute only; no invisibility or decloak runtime.",
+          "MatchedTargets": 2
+        }
+      ],
+      "roots": 211,
+      "errors": []
+    }
+  },
+  "mandatory_read_objects": [
+    {
+      "path": "AGENTS.md",
+      "mode": "100644",
+      "blob": "8043bf385dc3a3561ef34aa63a12637dd7cf1624",
+      "bytes": 10822,
+      "sha256": "8470a45e53a35dc929123b2b179a15385e7963ca9a60cf62eece5d84a990da78"
+    },
+    {
+      "path": "LEDGER.json",
+      "mode": "100644",
+      "blob": "4319959d2e3c675f7812fdd45ad27b04fc1d26ef",
+      "bytes": 29407,
+      "sha256": "624739763521b4146efc54f9dc15f96d5a4f16531925801e7a0f84a5f6d5b11c"
+    },
+    {
+      "path": "docs/ACCEPTANCE.md",
+      "mode": "100644",
+      "blob": "4fd5f3ae03781303fa0a33c323d08066bea3f833",
+      "bytes": 6943,
+      "sha256": "0d4bac762fde32d09abb8a3deeaddbda34845aa3b86f7b15b1983c32c099f46f"
+    },
+    {
+      "path": "docs/WORKFLOW.md",
+      "mode": "100644",
+      "blob": "15114a1730a907fddf97ef534b5113b07424209a",
+      "bytes": 11971,
+      "sha256": "8765e9bed55c6e89f6d2b297d34be18dd1c343a8459b19ce13d8a085ee3c5446"
+    },
+    {
+      "path": "docs/requests/T179/execution-contract.md",
+      "mode": "100644",
+      "blob": "136e0c3ce88dfb67920c52fa0c15e9e0dbb714f8",
+      "bytes": 12108,
+      "sha256": "087e8336650570704a55a33fd23b9cb05587db1cd530af2dd207703bd8d8c20a"
+    },
+    {
+      "path": "docs/specs/native-explicit-graph.md",
+      "mode": "100644",
+      "blob": "c832c3160d8402199912c9a271e828689ca79918",
+      "bytes": 5909,
+      "sha256": "4e97589e39ebbe0e37999947b8a28593848227555f2dd5968839969eadd80971"
+    },
+    {
+      "path": "docs/specs/native-ordinary-effect-application.md",
+      "mode": "100644",
+      "blob": "1c46e441077ba51d0dc7b553b26cf046df4b4169",
+      "bytes": 9132,
+      "sha256": "8b6c76cd70234c1700dfe4caa4a0fe7f3a994e9b090dbad592d795bab315af26"
+    },
+    {
+      "path": "docs/tasks/T179.md",
+      "mode": "100644",
+      "blob": "b1e67ee1a6df850be7161631b4643c081455d0e4",
+      "bytes": 7043,
+      "sha256": "0d45d0459037d725b160e0194719039c9da029f6040afcca46221ffa1396e742"
+    },
+    {
+      "path": "src/NEngine.Admission/EveStaticData/EveStaticDataModels.cs",
+      "mode": "100644",
+      "blob": "1cf22a80bcab876891660e5d29155be0e2c062ac",
+      "bytes": 7060,
+      "sha256": "051f86a293eb17c8c0a44239e5c5ea1cbed37d593f00b04aca80585820aa3bc2"
+    },
+    {
+      "path": "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectApplication.cs",
+      "mode": "100644",
+      "blob": "5af696fcf178ff76969b20c3908ee4941edc9bef",
+      "bytes": 6278,
+      "sha256": "2ed129b69fed88ed18405ad06b7f2f5a2a17062526ae720ae28eb0f16da91bb2"
+    },
+    {
+      "path": "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectDispatch.cs",
+      "mode": "100644",
+      "blob": "01e69e52ba26d4a3bb9f232b6c47e57d8927a4e4",
+      "bytes": 4921,
+      "sha256": "89fb55f91b7f9d0837b9520a7f598a3857bb2c7734bbd0c0ac1ed0f0c77674c8"
+    },
+    {
+      "path": "src/NEngine.Admission/NativeFitting/Effects/Declarative/EveDeclarativeEffectExpansion.cs",
+      "mode": "100644",
+      "blob": "c27d607d7bd877291c4a5c0c70df1fd11a5dc30e",
+      "bytes": 3884,
+      "sha256": "760b3fed2682f45a3532275e4adf07ba2386f5248a4981bb299b9d1ad84d2179"
+    },
+    {
+      "path": "src/NEngine.Admission/NativeFitting/Effects/Declarative/EveDeclarativeEffectModels.cs",
+      "mode": "100644",
+      "blob": "23e39eef0309aeca5444f66d13c05a7ff7039989",
+      "bytes": 8023,
+      "sha256": "899c7051a97afd01de930d1f61807c0f62a51506c5b73f11ada500c13ec664dd"
+    },
+    {
+      "path": "src/NEngine.Admission/NativeFitting/Effects/ImperativeSkills/EveImperativeMissileSkills.cs",
+      "mode": "100644",
+      "blob": "9992ba6f71098986d7506fd81cbf39f28cded300",
+      "bytes": 1025,
+      "sha256": "345be13b35d1476c4a4c09432d85b670b94be0957bad04aee0e80bfce97003c5"
+    },
+    {
+      "path": "src/NEngine.Admission/NativeFitting/Effects/Selectors/EveDeclarativeSelector.cs",
+      "mode": "100644",
+      "blob": "3bd87ea44dfc517dbdf2bfd8cf627602588bceb2",
+      "bytes": 6942,
+      "sha256": "0e81f859bf9359d80af74988c077213ff6950201dec61566208085075e34a8b1"
+    },
+    {
+      "path": "src/NEngine.Admission/NativeFitting/Graph/EveNativeGraphAdmission.cs",
+      "mode": "100644",
+      "blob": "cc76eef121f23a2917784e40bf36ac3acec058bb",
+      "bytes": 7320,
+      "sha256": "472049f4c419f28fb929dcee872d96425d087e80c6e41c693bed2a5a7967d63a"
+    },
+    {
+      "path": "src/NEngine.Admission/NativeFitting/Instances/EveFitInstanceBuilder.cs",
+      "mode": "100644",
+      "blob": "21d40aaec149630058571df060b7bd360a24ee5c",
+      "bytes": 9511,
+      "sha256": "b2f7d26a9688ed0bd286be6aca1350c3ddad040eef924d1cd5c803a43ee9f590"
+    },
+    {
+      "path": "src/NEngine.Admission/NativeFitting/Instances/EveFitInstancePlan.cs",
+      "mode": "100644",
+      "blob": "927e058c76a102dacce3d08fc08d30b46cda1fa1",
+      "bytes": 3816,
+      "sha256": "702404754252f2e1882c0ce751387922c970a54aa30a2b43a629b5789cb2b230"
+    },
+    {
+      "path": "src/NEngine.Dogma/DogmaModel.cs",
+      "mode": "100644",
+      "blob": "1180654cf2c6de866f22f19c551752299dd2e5bb",
+      "bytes": 3155,
+      "sha256": "98b759ab96f346d4639f9c8d6a34ded5ee01636860db35e2b7a39a860800d9e9"
+    },
+    {
+      "path": "src/NEngine.Dogma/GraphValidation.cs",
+      "mode": "100644",
+      "blob": "d9db7bc54d922bb8544aba0c6699304f129cd23b",
+      "bytes": 4285,
+      "sha256": "555c2f184424af500a477be6de5fe19eadf5bf57f52844edc3ed3d5f7a3a1a86"
+    },
+    {
+      "path": "src/NEngine.Host/Static/Ordinary/EveOrdinaryStaticService.cs",
+      "mode": "100644",
+      "blob": "88ea70a836a8d25d4bc8ec3dd74b97d068e77d76",
+      "bytes": 3189,
+      "sha256": "c080d449f94ea886534fd4bb4f1353c9a58d1bbf24f8ea00100aec59b095a780"
+    },
+    {
+      "path": "tests/NEngine.Integration.Tests/EveStaticData/StaticDataFixture.cs",
+      "mode": "100644",
+      "blob": "ceaa50ca4509383b3a55ea4c98dfaf81460987cd",
+      "bytes": 6685,
+      "sha256": "e06e61b5cbfd2058021b83e46aba622dff500db8cdda75e8b136047629e0d962"
+    },
+    {
+      "path": "tests/NEngine.Integration.Tests/NativeFitting/Application/ApplicationFixture.cs",
+      "mode": "100644",
+      "blob": "7a1d7e9a185b6056dab22ad8f1e1b7ae3705ac49",
+      "bytes": 5859,
+      "sha256": "36a863320e204e2954c8849c9ea9b56d3fedf069ef78acf747f8c943a4bda469"
+    },
+    {
+      "path": "tests/NEngine.Integration.Tests/NativeFitting/Input/InstanceFixture.cs",
+      "mode": "100644",
+      "blob": "a3c21a3117e97d24536892a6b66343b207df68ab",
+      "bytes": 6330,
+      "sha256": "e9a9a01f4ae309d30f02290850b1b07f92317e2bedd43d6c7a0cbcac89769f51"
+    },
+    {
+      "path": "tests/NEngine.Integration.Tests/NativeFitting/Reference/FrozenFitReference.cs",
+      "mode": "100644",
+      "blob": "082076dd47f7508a0cfad26db58f3bc532b73335",
+      "bytes": 2971,
+      "sha256": "9ec88ca3019029e7beaa67d2bd3c97c05c3bf80da67332eaf91698e6016eaa37"
+    }
+  ],
+  "role_scopes": {
+    "producer": [
+      "src/NEngine.Admission/NativeFitting/Effects/ImperativeSkills/EveImperativeCloakingSkill.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectDispatch.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectApplication.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/Declarative/EveDeclarativeEffectModels.cs",
+      "docs/specs/native-imperative-cloaking-skill.md",
+      "docs/requests/T179/production/"
+    ],
+    "tester": [
+      "tests/NEngine.Integration.Tests/NativeFitting/CloakingSkill/CloakingSkillTests.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/CloakingSkill/CloakingSkillBoundaryTests.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/CloakingSkill/CloakingSkillHostTests.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/CloakingSkill/CloakingSkillFixture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/CloakingSkill/CloakingSkillReference.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/CloakingSkill/CloakingSkillChecks.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/CloakingSkill/CloakingSkillIdentity.cs",
+      "docs/requests/T179/testing/"
+    ]
+  },
+  "frozen_source": [
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T179-newfitlab-5\\author\\oracle\\raw\\src\\src\\NEngine.Core\\Dogma\\EveFitting.cs",
+      "bytes": 97158,
+      "sha256": "e2e514aa649c1547957e8ea673a9acf9b27713d79ac77245732bae566a06ed16"
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T179-newfitlab-5\\author\\oracle\\raw\\src\\src\\NEngine.Core\\Dogma\\DogmaGraph.cs",
+      "bytes": 16744,
+      "sha256": "4e46675756f66e809feb691443eacdb69d9492d9fa32fc6154fa0c142bed07c9"
+    }
+  ],
+  "inherited_expansion_blob": "c27d607d7bd877291c4a5c0c70df1fd11a5dc30e",
+  "reference_rerun": false,
+  "acceptance_evidence": false
+}

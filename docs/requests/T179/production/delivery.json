@@ -1,0 +1,258 @@
+{
+  "task": "T179",
+  "producer": "newfitlab-5",
+  "base": "e90bd5e2f73001bfa2b43293e2a8c32d12c01e6c",
+  "code": "dfd33b40a03f961def88ddb8b47175c750c81789",
+  "tree": "82c23552d4725012532f3a754f50b08a08219acc",
+  "worktree": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T179-newfitlab-5\\author",
+  "source_writes": "STOPPED",
+  "source_scope": [
+    {
+      "path": "src/NEngine.Admission/NativeFitting/Effects/ImperativeSkills/EveImperativeCloakingSkill.cs",
+      "old": null,
+      "new": {
+        "path": "src/NEngine.Admission/NativeFitting/Effects/ImperativeSkills/EveImperativeCloakingSkill.cs",
+        "mode": "100644",
+        "blob": "3cdec3e9c131eea6746ba98227e933baab475ae8",
+        "bytes": 1183,
+        "sha256": "3329b48a5c8178d31042d17dd5e4550ea08c7fe954b2baec124e83ba931bc701"
+      },
+      "deleted": false
+    },
+    {
+      "path": "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectDispatch.cs",
+      "old": {
+        "path": "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectDispatch.cs",
+        "mode": "100644",
+        "blob": "01e69e52ba26d4a3bb9f232b6c47e57d8927a4e4",
+        "bytes": 4921,
+        "sha256": "89fb55f91b7f9d0837b9520a7f598a3857bb2c7734bbd0c0ac1ed0f0c77674c8"
+      },
+      "new": {
+        "path": "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectDispatch.cs",
+        "mode": "100644",
+        "blob": "6982953fb5002f45540c2ba928e80d988345fbaf",
+        "bytes": 5238,
+        "sha256": "6d1438d5494775f7ec13d13db52f66d32ac16ca95c55417803695bc4102b2456"
+      },
+      "deleted": false
+    },
+    {
+      "path": "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectApplication.cs",
+      "old": {
+        "path": "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectApplication.cs",
+        "mode": "100644",
+        "blob": "5af696fcf178ff76969b20c3908ee4941edc9bef",
+        "bytes": 6278,
+        "sha256": "2ed129b69fed88ed18405ad06b7f2f5a2a17062526ae720ae28eb0f16da91bb2"
+      },
+      "new": {
+        "path": "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectApplication.cs",
+        "mode": "100644",
+        "blob": "7cfab3ed69919c6971ccfe929018a9987a53cbc6",
+        "bytes": 6510,
+        "sha256": "030bf347968ee19e300f91d2963b8788e7a9b6bb2c3a11224cfe788f256446e4"
+      },
+      "deleted": false
+    },
+    {
+      "path": "src/NEngine.Admission/NativeFitting/Effects/Declarative/EveDeclarativeEffectModels.cs",
+      "old": {
+        "path": "src/NEngine.Admission/NativeFitting/Effects/Declarative/EveDeclarativeEffectModels.cs",
+        "mode": "100644",
+        "blob": "23e39eef0309aeca5444f66d13c05a7ff7039989",
+        "bytes": 8023,
+        "sha256": "899c7051a97afd01de930d1f61807c0f62a51506c5b73f11ada500c13ec664dd"
+      },
+      "new": {
+        "path": "src/NEngine.Admission/NativeFitting/Effects/Declarative/EveDeclarativeEffectModels.cs",
+        "mode": "100644",
+        "blob": "a93f1df3556116e332953e24eff80149ed714af2",
+        "bytes": 8417,
+        "sha256": "2c1873429448abb541fb2872bc30be70f06e099e342694ac419f73e3609884df"
+      },
+      "deleted": false
+    },
+    {
+      "path": "docs/specs/native-imperative-cloaking-skill.md",
+      "old": null,
+      "new": {
+        "path": "docs/specs/native-imperative-cloaking-skill.md",
+        "mode": "100644",
+        "blob": "0b12ac5281022ad1a208db675399153105062a69",
+        "bytes": 2754,
+        "sha256": "ce7a236cd54cb128df26e9532cc12319a7997892496c2314095fbb96adbbcb2e"
+      },
+      "deleted": false
+    }
+  ],
+  "compile_receipts": [
+    {
+      "kind": "prepare",
+      "files": [
+        {
+          "origin": {
+            "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T179-newfitlab-5\\author\\.tools\\environment\\0d90077410014bb78e4aee89de874fe3\\result.json",
+            "bytes": 156475,
+            "sha256": "237562736bca85147b2a0614ec2e8829152c8f2536d7c6d2fca5b65d691ebde0"
+          },
+          "copy": {
+            "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T179-newfitlab-5\\author\\docs\\requests\\T179\\production\\original-receipts\\prepare\\result.json",
+            "bytes": 156475,
+            "sha256": "237562736bca85147b2a0614ec2e8829152c8f2536d7c6d2fca5b65d691ebde0"
+          }
+        },
+        {
+          "origin": {
+            "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T179-newfitlab-5\\author\\.tools\\environment\\0d90077410014bb78e4aee89de874fe3\\restore.log",
+            "bytes": 2382,
+            "sha256": "077e1caaf3254c16a28daadcbe847ba106dbd6f2947caa6be7ca458c565cbd7c"
+          },
+          "copy": {
+            "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T179-newfitlab-5\\author\\docs\\requests\\T179\\production\\original-receipts\\prepare\\restore.log",
+            "bytes": 2382,
+            "sha256": "077e1caaf3254c16a28daadcbe847ba106dbd6f2947caa6be7ca458c565cbd7c"
+          }
+        },
+        {
+          "origin": {
+            "path": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\e7c26bdcf6e54b1d8e0de896fbcd7448.json",
+            "bytes": 448,
+            "sha256": "3da5f0937c7beba3edb4302bb9bf370b71fad40c81a7e8cabccb2544c6bcf9b8"
+          },
+          "copy": {
+            "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T179-newfitlab-5\\author\\docs\\requests\\T179\\production\\original-receipts\\prepare\\resource.json",
+            "bytes": 448,
+            "sha256": "3da5f0937c7beba3edb4302bb9bf370b71fad40c81a7e8cabccb2544c6bcf9b8"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "development_build",
+      "project": "src/NEngine.Host/NEngine.Host.csproj",
+      "actual_execution_head": "e90bd5e2f73001bfa2b43293e2a8c32d12c01e6c",
+      "seconds": 6.312,
+      "fingerprint": "598d1294ff9ce908b68a3976c86d23e8090e31c393936bde4842176cf6963d51",
+      "files": [
+        {
+          "origin": {
+            "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T179-newfitlab-5\\author\\artifacts\\probes\\07c90d45ef0049198c269e2fc0076bff\\result.json",
+            "bytes": 6965778,
+            "sha256": "2425e36465e2d44bc62e02460ba3b7a53fae3256b4726aa96f6716274ba4d613"
+          },
+          "copy": {
+            "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T179-newfitlab-5\\author\\docs\\requests\\T179\\production\\original-receipts\\07c90d45ef0049198c269e2fc0076bff\\result.json",
+            "bytes": 6965778,
+            "sha256": "2425e36465e2d44bc62e02460ba3b7a53fae3256b4726aa96f6716274ba4d613"
+          }
+        },
+        {
+          "origin": {
+            "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T179-newfitlab-5\\author\\artifacts\\probes\\07c90d45ef0049198c269e2fc0076bff\\output.log",
+            "bytes": 1456,
+            "sha256": "0a534b7dcfd21e7b24fa823c925a8d397f7fbf606399c1a8bd3b35fc7b433032"
+          },
+          "copy": {
+            "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T179-newfitlab-5\\author\\docs\\requests\\T179\\production\\original-receipts\\07c90d45ef0049198c269e2fc0076bff\\output.log",
+            "bytes": 1456,
+            "sha256": "0a534b7dcfd21e7b24fa823c925a8d397f7fbf606399c1a8bd3b35fc7b433032"
+          }
+        },
+        {
+          "origin": {
+            "path": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\559f439d211b4736a855eaf78a03de21.json",
+            "bytes": 447,
+            "sha256": "e72fa90f2e80965af386dddf1e4d00bd928a2e39cb87149433e9755faeda4dd0"
+          },
+          "copy": {
+            "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T179-newfitlab-5\\author\\docs\\requests\\T179\\production\\original-receipts\\07c90d45ef0049198c269e2fc0076bff\\resource.json",
+            "bytes": 447,
+            "sha256": "e72fa90f2e80965af386dddf1e4d00bd928a2e39cb87149433e9755faeda4dd0"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "development_build",
+      "project": "src/NEngine.Admission/NEngine.Admission.csproj",
+      "actual_execution_head": "e90bd5e2f73001bfa2b43293e2a8c32d12c01e6c",
+      "seconds": 18.266,
+      "fingerprint": "598d1294ff9ce908b68a3976c86d23e8090e31c393936bde4842176cf6963d51",
+      "files": [
+        {
+          "origin": {
+            "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T179-newfitlab-5\\author\\artifacts\\probes\\d2f5f0e949b74dc4bb244ffe2523dfa5\\result.json",
+            "bytes": 6965838,
+            "sha256": "b40fa33d22656d8a2fe31a0f216c6653f9fd86c599c33765a22819e74572d99f"
+          },
+          "copy": {
+            "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T179-newfitlab-5\\author\\docs\\requests\\T179\\production\\original-receipts\\d2f5f0e949b74dc4bb244ffe2523dfa5\\result.json",
+            "bytes": 6965838,
+            "sha256": "b40fa33d22656d8a2fe31a0f216c6653f9fd86c599c33765a22819e74572d99f"
+          }
+        },
+        {
+          "origin": {
+            "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T179-newfitlab-5\\author\\artifacts\\probes\\d2f5f0e949b74dc4bb244ffe2523dfa5\\output.log",
+            "bytes": 940,
+            "sha256": "2c7cf01dc46f8e21b258ffac7b58eec41b4f68a827a46570eb46e4e23eefc947"
+          },
+          "copy": {
+            "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T179-newfitlab-5\\author\\docs\\requests\\T179\\production\\original-receipts\\d2f5f0e949b74dc4bb244ffe2523dfa5\\output.log",
+            "bytes": 940,
+            "sha256": "2c7cf01dc46f8e21b258ffac7b58eec41b4f68a827a46570eb46e4e23eefc947"
+          }
+        },
+        {
+          "origin": {
+            "path": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\82911d73809d4fada311c0e83a14eaf4.json",
+            "bytes": 447,
+            "sha256": "3cf8b9c00822c2258a9554a46763346cd15e6e5feb8b830c1dbc37d87f4582db"
+          },
+          "copy": {
+            "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T179-newfitlab-5\\author\\docs\\requests\\T179\\production\\original-receipts\\d2f5f0e949b74dc4bb244ffe2523dfa5\\resource.json",
+            "bytes": 447,
+            "sha256": "3cf8b9c00822c2258a9554a46763346cd15e6e5feb8b830c1dbc37d87f4582db"
+          }
+        }
+      ]
+    }
+  ],
+  "source_index": {
+    "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T179-newfitlab-5\\author\\docs\\requests\\T179\\production\\source-index.json",
+    "bytes": 3537134,
+    "sha256": "129bb0914f4a18f245ca101d3bce41e393c8bef0ede742da08a230cd7fac91fe"
+  },
+  "input_audit": {
+    "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T179-newfitlab-5\\author\\docs\\requests\\T179\\production\\input-audit.json",
+    "bytes": 95319,
+    "sha256": "fbc350e0cd3f213e41e3501b4422dc8555f4f963a8123eca64f383ab311527e5"
+  },
+  "provider_code": "34e412ef1cac74bbd6c47b1b3e1eaf16d594aeb1",
+  "allow_candidate": true,
+  "qualified_reference_commit": "3685cac16cbfd378aacc4f47e263b9079cf31134",
+  "reference_review2_sha256": "f075c79a12af58fb57cee9ae159a98dd1006480f61b6cb07d18112d1fd5c0026",
+  "qualification": {
+    "path": "docs/requests/T900/rolling-source-preflight/C-cloaking/run-eb3462b2c41d498ca574a8442d78e34b/derived-source-manifest.json",
+    "mode": "100644",
+    "blob": "6e5ad387756d1e37d618de89bf4829c3301fe9d5",
+    "bytes": 36690,
+    "sha256": "644f714bd13a86ce294b7b18da16ce508f817bef77b1a397af408ec370a224c9"
+  },
+  "compiled_source_file_count": 13752,
+  "compiled_source_digest": "598d1294ff9ce908b68a3976c86d23e8090e31c393936bde4842176cf6963d51",
+  "interface_changes": [
+    "internal Classification.CloakingSkill flag",
+    "internal ImperativeCloakingSkill trusted factory",
+    "fixed skill11579/effect848 helper; no public API changes"
+  ],
+  "risks": [
+    "Independent production differential, boundary and Host tests pending",
+    "Review and formal dependency closure/acceptance pending"
+  ],
+  "tests_run_by_producer": false,
+  "acceptance_evidence": false,
+  "metadata_pin_transport": "Separate full metadata commit SHA delivered by AO; no self-pin",
+  "metadata_parent_code": "dfd33b40a03f961def88ddb8b47175c750c81789"
+}
