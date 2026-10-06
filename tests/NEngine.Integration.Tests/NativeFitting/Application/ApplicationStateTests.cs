@@ -111,6 +111,15 @@ public sealed class ApplicationStateTests
             Assert.Equal("Exact conventional self stabilizer metadata required.", detail.Detail);
             Assert.Same(row.EffectSource, detail.Source); Assert.Null(row.TargetCount);
         }
+        else if (effect == 6184)
+        {
+            // The original malformed group20 control now reaches precise energy source validation.
+            Assert.Equal("EVE_ENERGY_METADATA", result.Error!.Code);
+            Assert.Equal(EveOrdinaryEffectFailure.Declaration, result.Error.Category);
+            var detail = Assert.IsType<EveDeclarativeEffectError>(result.Error.Declaration);
+            Assert.Equal("Energy effect differs from the admitted source binding.", detail.Detail);
+            Assert.Same(row.EffectSource, detail.Source); Assert.Null(row.TargetCount);
+        }
         else Assert.Equal("ORDINARY_SPECIAL_CAPABILITY_UNSUPPORTED", result.Error!.Code);
     }
 
