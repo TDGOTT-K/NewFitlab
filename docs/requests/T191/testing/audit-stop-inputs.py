@@ -1,4 +1,4 @@
-"""Audit four explicitly named original stop6441 archives; no engine, parent scan or Data/Records reads."""
+"""Audit four explicitly named original stop archives; no engine, parent scan or Data/Records reads."""
 import argparse
 import hashlib
 import json
@@ -11,6 +11,7 @@ ARCHIVE = Path("C:/Users/23779/AppData/Local/Temp/NewFitlab-storage-recovery-202
 FIXTURE = ROOT / "tests/fixtures/eve-static-data"
 FIELDS = ("name", "effectCategoryID", "durationAttributeID", "rangeAttributeID")
 parser = argparse.ArgumentParser()
+parser.add_argument("--stopped", type=int, choices=(6441, 6442), default=6441)
 parser.add_argument("--case", action="append", required=True, help="Exact field=archived-relative-case-name")
 args = parser.parse_args()
 cases = dict(value.split("=", 1) for value in args.case)
@@ -47,7 +48,7 @@ assert len(original["files"]) == 31
 results = []
 for field in FIELDS:
     name = cases[field]
-    assert Path(name).name == name and name.startswith("stop-6441-" + field + "-")
+    assert Path(name).name == name and name.startswith("stop-" + str(args.stopped) + "-" + field + "-")
     case = ARCHIVE / name
     assert (case / "original-manifest.json").read_bytes() == manifest_bytes
     derived_manifest = (case / "derived-manifest.json").read_bytes()
@@ -73,7 +74,7 @@ for field in FIELDS:
         before, after = rows(base), rows(raw)
         assert len(before) == len(after)
         for left, right in zip(before, after):
-            if path.endswith("eve-static-3503375/dogmaEffects.jsonl") and left["_key"] == 6441:
+            if path.endswith("eve-static-3503375/dogmaEffects.jsonl") and left["_key"] == args.stopped:
                 left[field] = "ordinaryPropulsion" if field == "name" else 2 if field == "effectCategoryID" else 73
             if path.endswith("eve-static-3503375/typeDogma.jsonl") and left["_key"] == 447:
                 attribute = [a for a in left["dogmaAttributes"] if a["attributeID"] == 1350]
