@@ -62,13 +62,13 @@ public static class EveOrdinaryEffectApplication
                         $"instances[{i}]/effects[{j}]", coverage.Count);
                 else if (state == EveOrdinaryEffectState.AppliedStatic)
                 {
-                    var result = classification.MissileDamageAttribute is { } attribute
+                    var result = classification.Propulsion ?? (classification.MissileDamageAttribute is { } attribute
                         ? new EveDeclarativeEffectResult(EveDeclarativeEffectPlan.ImperativeMissileSkill(
                             instances, data, item, effect, attribute), null, [])
                         : classification.MissileSpecialization
                         ? new EveDeclarativeEffectResult(EveDeclarativeEffectPlan.ImperativeMissileSpecialization(
                             instances, data, item, effect), null, [])
-                        : EveDeclarativeEffectExpansion.Compile(instances, data, item.Id, reference.EffectId);
+                        : EveDeclarativeEffectExpansion.Compile(instances, data, item.Id, reference.EffectId));
                     bindings.AddRange(result.SemanticBindings);
                     if (result.Expansion is { } expansion)
                     {

@@ -87,6 +87,11 @@ public sealed class EveDeclarativeEffectPlan
         AdmittedEveStaticData data, EveFitInstance source, EveEffectMetadata effect)
         => new(instances, data, source, effect, EveImperativeMissileSpecializations.Edges(instances, source, effect));
 
+    // Only ordinary dispatch's successful explicit propulsion binding selects this fixed producer.
+    internal static EveDeclarativeEffectPlan Propulsion(EveFitInstancePlan instances, AdmittedEveStaticData data,
+        EveFitInstance module, EveFitInstance ship, EveEffectMetadata effect)
+        => new(instances, data, module, effect, EvePropulsionExpansion.Edges(module, ship, effect.Record.Id));
+
     private EveDeclarativeEffectPlan(EveFitInstancePlan instances, AdmittedEveStaticData data,
         EveFitInstance source, EveEffectMetadata effect, List<EveDeclarativeEdge> edges)
         : this(instances, data, source, effect, edges, [])
