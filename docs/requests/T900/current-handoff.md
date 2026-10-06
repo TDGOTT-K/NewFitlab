@@ -17,6 +17,10 @@ derivedtemporary72134507B只是事后重建，非live仪表或数学硬界，quo
 owner4/原T178author/十CS写域不变，producer39e helper pin/六背景sourcecontext限制保持，
 不称whole39e Same。剩group/direct-skill+stop8/order5/strength6共21及Host9/full117/fullstage均hold，
 不自动第二命令、build/discovery或原PASS重跑；原失败和分轮身份不改。
+T191当前只准备Import预算瓶颈方案，不新engine：147789401+54220000upper+983000ZIP+
+1000000log规划=203992401B，超过192guard2665809B。仅有界检查现完整sealedraw能否精确收紧
+预留或exact matched immutable store可只读复用；不扫C大目录、不复制删搬或重PASS。
+identity/sealedfullkey/Same/state/原assert不变，无可靠fit就报告差额与最小局部方案，不抬guard/reset。
 T191首6 actuala049/C#5acf/index4dbfa593/testa33da935原result/log/TRX/index/audit已独立消费：
 slot4c9e9518finished/errornull，6/6PASS14.141s/exit0/non-timeout/zeroFailSkip/PID36828/head同。
 DLLb543a2cf/Admission84cbae前后同，原六exactnames/summary/ZIP/fullkeys/SHA/byte连续全核。
@@ -35,19 +39,19 @@ exact4/4PASS8.516s/source五binariesSame/slot1d594bfinished/errornull，runtime/
 launch67933415+log634/TRX8627+receipt11119=67953795B，verdict/plan净增2074后67955869B。
 resultSHA70074a99/log0a9c1d58/TRX73e4c358，原a6FAIL/repairPASS的SHA绑定不变且分轮保留，
 quota/cancel/failure/guard未触，不推Host或完整candidatePASS，旧next4 grant已消费不重跑。
-T196当前AO1条件grant仅一次next8原Natural/hull638：types2117/5361各四states(active,hot,online)
-(true,false,true)/(true,true,true)/(false,false,true)/(false,false,false)，排除原五PASS。
+T196 next8实际executiond5d31e7f/testc5dfaa72/metadata0c9a42原result/log/TRX已独立消费：
+strict8/8PASS11.266s/source五binariesSame/slot5dde381finished/errornull，无runtime/store/capture。
+launch67989251+log635/TRX15535+receipt13980=68019401B，verdict/plan净增1618后closed68021019B。
+resultSHA8eefb2ee/log56691afd/TRX02753580，原a6FAIL/repair/next4 SHA绑定不变、13PASS分轮，
+quota/cancel/failure未触，旧a78 next8 grant已消费不重跑。
+T196当前AO1条件grant仅一次next16原Natural/hull638：types5363/5365/20581/40690各四states(active,hot,online)
+(true,false,true)/(true,true,true)/(false,false,true)/(false,false,false)，排除原13PASS。
 本次卡/tasks.native_scope同提交有效，owner3/原T181author/Burst五CS/testing写域不扩。
-复用f4/b303无C#修改或build，新tasklocalrunner/ORfilter/fullnames/discovery8/strict8/sharedquota/
-累计budget有界review PASS并真实effectivescope绑定后可一次normalqueueexpected8/120s/free1GiB。
-carry67955869+所有新增prep/discovery/receipt+shared64run67108864+64stop67108864+planning1048576，
-launch实测必须<=268435456B；preparation中的currentledger已超过closed67955869，不reset。
-next8 fixedrunner c2381851/metadata d5d31e7f/SHA2e324e9a增量review PASS：274lines/max117，
-strict8缺counter/畸形/失败/executed4/多TRX拒绝；d0c18b18真实discovery exact8/3.437s/
-slot8ecb602finished/errornull，八fullnames与原五PASS不重，current五binaries实核仍同f4/b303。
-src/五CS对b716无diff，不重build/discovery。当前taskfiles+buildcharges实测67989251B，
-加共享64run/64stop/1MiBplanning=203255555B，余65179901B；启动再次动态核ledger/free。
-body/diagnostic/marker全八共享64MiB，非每case64；StopOnFail保原exception/captureerror/partial，
+复用f4/b303无C#修改或build，新tasklocalrunner/ORfilter/fullnames/discovery16/strict16/sharedquota/
+累计budget有界review PASS并真实effectivescope绑定后可一次normalqueueexpected16/120s/free1GiB。
+carry68021019+所有新增prep/discovery/receipt+shared64run67108864+64stop67108864+planning1048576，
+launch实测必须<=268435456B；preparation中的currentledger已超过closed68021019，不reset。
+body/diagnostic/marker全十六共享64MiB，非每case64；StopOnFail保原exception/captureerror/partial，
 失败/IO/quota/time/stop即停不retry或继续别批，planning1MiB非独立cap、采样非任意输出硬界。
 Boundary/Host/其他Natural/197native/fullstage均hold，196不进入191–195阶段或candidate130PASS。
 
