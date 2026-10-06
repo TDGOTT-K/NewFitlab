@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-3\docs\requests\T900\rolling-source-preflight\B-propulsion\run.py", line 117, in <module>
+    child() if "--child" in sys.argv else main()
+  File "D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-3\docs\requests\T900\rolling-source-preflight\B-propulsion\run.py", line 51, in child
+    csc.with_suffix("deps.json"), csc.with_suffix("runtimeconfig.json")]
+  File "C:\Main\IT\Python\3.9\lib\pathlib.py", line 900, in with_suffix
+    raise ValueError("Invalid suffix %r" % (suffix))
+ValueError: Invalid suffix 'deps.json'

@@ -1,0 +1,54 @@
+{
+  "standalone_public_helper_passed": true,
+  "full_fitting_passed": null,
+  "acceptance_evidence": false,
+  "compile_cases": 92,
+  "formula_cases": 16,
+  "natural_cases": [
+    439,
+    434
+  ],
+  "stdout": {
+    "expected_path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\docs\\requests\\T900\\rolling-source-preflight\\B-propulsion\\probe-1\\public-helper.stdout.bin",
+    "available": true,
+    "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\docs\\requests\\T900\\rolling-source-preflight\\B-propulsion\\probe-1\\public-helper.stdout.bin",
+    "bytes": 448672,
+    "sha256": "346b55b0372946295f96ddecd56aacca836b9fb7202f544d70f4e887738456aa",
+    "exists": true
+  },
+  "receipts": [
+    {
+      "expected_path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\docs\\requests\\T900\\rolling-source-preflight\\B-propulsion\\probe-1\\compile.json",
+      "available": true,
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\docs\\requests\\T900\\rolling-source-preflight\\B-propulsion\\probe-1\\compile.json",
+      "bytes": 31807,
+      "sha256": "5854f60f22c60ffec9565c3945bf6544d6323d1ce8f44400076754e905a17127",
+      "exists": true
+    },
+    {
+      "expected_path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\docs\\requests\\T900\\rolling-source-preflight\\B-propulsion\\probe-1\\public-helper.json",
+      "available": true,
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\docs\\requests\\T900\\rolling-source-preflight\\B-propulsion\\probe-1\\public-helper.json",
+      "bytes": 1552,
+      "sha256": "7b93f573961ab05db9f3601d003116d006aa6126b565177b30242b2fa8f92d31",
+      "exists": true
+    }
+  ],
+  "before": {
+    "expected_path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\docs\\requests\\T900\\rolling-source-preflight\\B-propulsion\\probe-1\\identity-before.json",
+    "available": true,
+    "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\docs\\requests\\T900\\rolling-source-preflight\\B-propulsion\\probe-1\\identity-before.json",
+    "bytes": 511071,
+    "sha256": "77a333c0c250dff5eac1ae60e4bad949510b3cf671784938c7fed2c25962f6fd",
+    "exists": true
+  },
+  "after": {
+    "expected_path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\docs\\requests\\T900\\rolling-source-preflight\\B-propulsion\\probe-1\\identity-after.json",
+    "available": true,
+    "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\docs\\requests\\T900\\rolling-source-preflight\\B-propulsion\\probe-1\\identity-after.json",
+    "bytes": 197238,
+    "sha256": "4a1d699f06f8ff2876d44832090d2591e6a4bb4d59dee49848b347ce024e69aa",
+    "exists": true
+  },
+  "seconds": 6.1560000000172295
+}

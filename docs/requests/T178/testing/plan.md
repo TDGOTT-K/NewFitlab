@@ -1,0 +1,66 @@
+# Independent propulsion tests
+
+Author/test base is 3ccbedbff2837b02625d25f5937d3890f9154d36; stopped production code is
+34e412ef1cac74bbd6c47b1b3e1eaf16d594aeb1. Governance is fixed4937da09ca58576b9b34ace4426a83e5d6572122.
+Only five new Propulsion C# files and this testing directory are writable. Old proofs remain untouched.
+
+Literal test files under tests/NEngine.Integration.Tests/NativeFitting/Propulsion/:
+PropulsionFixture.cs, PropulsionAdapterTests.cs, PropulsionFormulaTests.cs,
+PropulsionReferenceTests.cs, PropulsionHostTests.cs. The required own verdict is testing/verdict.md.
+
+Fixed reference080de430ab3d987d2c6cbe444e902235e8300cfb is consumed as original byte objects, never
+as a live producer tree. freeze-reference.py copies its28 literal B paths into own testing/fixed-reference
+and records every original Git mode/blob/hash plus actual physical byte equivalence. Preserve all92
+Compile and16 formula observations, both raw streams,381-file identity maps, receipts and original failure.
+These are helper observations, not successful full fitting or approved capture. No reference execution occurs.
+
+PropulsionFixture builds a separate Store from original31 files, verifies their manifest hashes, and retains
+all original/derived bytes, full occurrence records, requests and altered row controls. Natural Rifter requests
+keep the original skill closure, add439/434 in mid0, and train3449/3450=3 plus3454=1 for MWD and real prerequisites.
+PropulsionReferenceTests supplies a fresh unmodified public Analyze and Compile observer, ExportGraph and
+both EvaluateBase paths. Full failures/type/code/Message/Details/Issues, loaded DLL/PDB/runtime, original
+Analysis/graph/all roots and exact bits are durable. A natural refusal stays a refusal. No newPlan, Capture,
+EffectOracle or hand-calculated velocity generates expectations.
+
+Successful full fits compare all ordered instances, full source definitions separately from pruned exports,
+all edge fields/formula AST/order, coverage and diagnostic ordering, every exported root in256-root batches,
+true query/application identity and direct explanations. AB/MWD inactive/active/overheated samples are kept.
+Adapter boundaries map each recorded helper control through real data/instance/application admission;
+invalid definitions/units/nonfinite JSON may be rejected earlier, with actual error/source preserved.
+Formula controls use the actual adapter-produced BoundFormula through the existing cold graph compiler;
+all16 expected bits/refusals come from fixed original helper observations. This focused compiler check is
+explicitly distinct from fitting admission, and never manufactures an Admitted instance or expansion.
+Final-mass/speedFactor declaration controls and nonempty declarations use public full-fitting observations.
+Host checks default Scope6 and same graph, original units/null/order, and retained specialization1851.
+
+Direct existing helper dependencies, all fixed at3cc: EveStaticData/StaticDataFixture.cs,
+NativeFitting/Input/InstanceFixture.cs, NativeFitting/Effects/Declarative/EffectFixture.cs,
+NativeFitting/Reference/FrozenFitReference.cs (record/root parser only), ReferenceProjection.cs (Roots only).
+Strict compound formula comparison
+is new task-local code; old ReferenceProjection supports only Slot and is not modified or used for compound AST.
+Read-only foundation: data/input admission, original selector/coverage/diagnostics, graph/query/explanation,
+AttributeFormula/DogmaProgramCompiler/Kernel attributes, default Host/output; provider scopes stay unchanged.
+
+Execution uses a separate detached fixed source+test combo, normal prepare and Integration dev-build120.
+Verbatim proposed Integration dev-test filters, each with --timeout120 and actual nonempty assertions:
+FullyQualifiedName~PropulsionReferenceTests
+FullyQualifiedName~PropulsionFormulaTests
+FullyQualifiedName~PropulsionHostTests
+FullyQualifiedName~PropulsionAdapterTests.Recorded_attribute_20
+FullyQualifiedName~PropulsionAdapterTests.Recorded_attribute_567
+FullyQualifiedName~PropulsionAdapterTests.Recorded_attribute_796
+FullyQualifiedName~PropulsionAdapterTests.Recorded_attribute_4
+FullyQualifiedName~PropulsionAdapterTests.Recorded_attribute_37
+FullyQualifiedName~PropulsionAdapterTests.Recorded_attribute_554
+FullyQualifiedName~PropulsionAdapterTests.Recorded_attribute_552
+FullyQualifiedName~PropulsionAdapterTests.Original_natural_and_wrong_family
+FullyQualifiedName~PropulsionAdapterTests.Admitted_wrong_units
+FullyQualifiedName~PropulsionAdapterTests.Nonempty_declarations
+
+Each recorded-attribute Fact asserts every matching original observation, including original refusals and
+the earlier admitted boundary; it does not turn the number of corpus rows into a passed test count.
+Native runs use the existing shared
+resource mechanism after current main diagnostic release; no full suite, old proof rerun or capture.
+Final metadata-only descendant contains own nonconfig md/json, exact producer delivery copy from1f2fae
+and qualified external source-index, actual code/test/combo/receipt identities and complete role maps.
+Independent committed/physical copy and binding audit is required before supervisor import/acceptance.
