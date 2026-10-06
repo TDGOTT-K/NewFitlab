@@ -49,9 +49,32 @@ public sealed class DisruptionTests
         using var fixture = new DisruptionFixture($"project-{type}-{attribute}-{value}", files,
             DisruptionFixture.Request(files, type));
         var expected = DisruptionReference.Run(fixture);
+        if (type == 2108 && attribute == 767 && value == -101)
+        {
+            Assert.Null(expected.AnalyzeFailure); Assert.Null(expected.CompileFailure);
+            var trace = expected.Traces!["module.disrupt/767"];
+            Assert.Equal(BitConverter.DoubleToInt64Bits(-101), BitConverter.DoubleToInt64Bits(trace.BaseValue));
+            Assert.Equal(BitConverter.DoubleToInt64Bits(-99), BitConverter.DoubleToInt64Bits(trace.Value));
+            Success(fixture, DisruptionReference.Application(fixture, expected), type);
+            fixture.Complete(); return;
+        }
         DisruptionReference.PublicExceptions(expected, "EVE_DISRUPTION_VALUE",
             "Disruption strength has an unsupported sign or magnitude.");
         Success(fixture, DisruptionReference.Native(fixture), type); fixture.Complete();
+    }
+
+    [Fact]
+    public void Actual_post_bound_strength_below_minus100_is_a_public_Project_error_only()
+    {
+        var files = new StaticDataFixture();
+        PropulsionFixture.Value(files, 2108, 767, -101);
+        PropulsionFixture.Value(files, 2108, 6205, -101);
+        using var fixture = new DisruptionFixture("project-effective-below-minus100", files,
+            DisruptionFixture.Request(files, 2108));
+        var expected = DisruptionReference.Run(fixture);
+        DisruptionReference.PublicExceptions(expected, "EVE_DISRUPTION_VALUE",
+            "Disruption strength has an unsupported sign or magnitude.");
+        Success(fixture, DisruptionReference.Native(fixture), 2108); fixture.Complete();
     }
 
     internal static int Effect(int type) => type switch { 1968 or 1969 => 6422, 2108 => 6424, _ => 6423 };
