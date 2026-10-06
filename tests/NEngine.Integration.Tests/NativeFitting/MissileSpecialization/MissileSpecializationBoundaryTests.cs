@@ -23,7 +23,7 @@ public sealed class MissileSpecializationBoundaryTests
         var files = new StaticDataFixture();
         MissileSpecializationFixture.Mutate(files, "dogmaEffects", 1851, row =>
         { row["name"] = name; row["effectCategoryID"] = category; });
-        var fixture = new MissileSpecializationFixture("metadata-" + category, files,
+        using var fixture = new MissileSpecializationFixture("metadata-" + category, files,
             MissileSpecializationFixture.Natural());
         var expected = MissileSpecializationReference.Run(fixture);
         var native = EveOrdinaryEffectApplication.Compile(fixture.Plan, fixture.Data);
@@ -47,6 +47,7 @@ public sealed class MissileSpecializationBoundaryTests
         }
         Assert.Null(coverage.TargetCount);
         fixture.Write("native-boundary.json", native);
+        fixture.Complete();
     }
 
     [Theory]
@@ -57,7 +58,7 @@ public sealed class MissileSpecializationBoundaryTests
         var files = new StaticDataFixture();
         MissileSpecializationFixture.Mutate(files, "typeDogma", type, row => row["dogmaEffects"]!.AsArray().Add(
             new JsonObject { ["effectID"] = 1851, ["isDefault"] = false }));
-        var fixture = new MissileSpecializationFixture("wrong-source-" + type, files,
+        using var fixture = new MissileSpecializationFixture("wrong-source-" + type, files,
             MissileSpecializationFixture.Natural());
         var expected = MissileSpecializationReference.Run(fixture);
         Assert.Equal("EVE_COMPILE_COVERAGE", expected.Rejection); Assert.Null(expected.Snapshot);
@@ -68,6 +69,7 @@ public sealed class MissileSpecializationBoundaryTests
         Assert.Equal(source, row.SourceId); Assert.Equal(1851, row.EffectId);
         Assert.Same(native.Error, row.Error);
         fixture.Write("native-boundary.json", native);
+        fixture.Complete();
     }
 
     [Fact]
@@ -87,7 +89,7 @@ public sealed class MissileSpecializationBoundaryTests
                 row["dogmaEffects"]!.AsArray().Add(new JsonObject
                 { ["effectID"] = effect, ["isDefault"] = false }));
         }
-        var fixture = new MissileSpecializationFixture("later-rejection", files,
+        using var fixture = new MissileSpecializationFixture("later-rejection", files,
             MissileSpecializationFixture.Natural());
         var expected = MissileSpecializationReference.Run(fixture);
         Assert.Equal("EVE_COMPILE_COVERAGE", expected.Rejection);
@@ -102,6 +104,7 @@ public sealed class MissileSpecializationBoundaryTests
         Assert.Equal(1730, native.Coverage[native.Error.CoverageIndex!.Value].EffectId);
         Assert.NotNull(skillRows.Single(c => c.EffectId == 999998).Error);
         fixture.Write("native-boundary.json", native);
+        fixture.Complete();
     }
 
     [Theory]
@@ -125,7 +128,7 @@ public sealed class MissileSpecializationBoundaryTests
                     if (overloads.Contains(effects[index]!["effectID"]!.GetValue<int>())) effects.RemoveAt(index);
             });
         }
-        var fixture = new MissileSpecializationFixture("precedence-" + stateFailure, files, request);
+        using var fixture = new MissileSpecializationFixture("precedence-" + stateFailure, files, request);
         var expected = MissileSpecializationReference.Run(fixture);
         Assert.Equal("EVE_COMPILE_COVERAGE", expected.Rejection);
         var native = EveOrdinaryEffectApplication.CompileWithInstallation(fixture.Plan, fixture.Data);
@@ -168,5 +171,6 @@ public sealed class MissileSpecializationBoundaryTests
         Assert.Equal("IMPERATIVE_EFFECT_ADAPTER_MISSING", capability.Error!.Code);
         Assert.NotSame(native.Error, capability.Error);
         fixture.Write("native-boundary.json", native);
+        fixture.Complete();
     }
 }

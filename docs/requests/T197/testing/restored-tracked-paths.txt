@@ -109,3 +109,16 @@ tests/NEngine.Integration.Tests/NativeFitting/TargetedEwar/TargetedEwarCompariso
 tests/NEngine.Integration.Tests/NativeFitting/TargetingUtilities/TargetingUtilityFixture.cs
 Latest Nullifiers b82 and producer f8bb files are separate and have not been restored over.
 No untracked runtime/input/failure files were moved or altered.
+
+Additional nine original overlapping legacy test paths restored to original f572 blobs:
+tests/NEngine.Integration.Tests/Host/Static/Ordinary/Output/OutputDiagnosticTests.cs
+tests/NEngine.Integration.Tests/Host/Static/Ordinary/Skills/SkillHostTests.cs
+tests/NEngine.Integration.Tests/NativeFitting/Application/ApplicationStateTests.cs
+tests/NEngine.Integration.Tests/NativeFitting/MissileSpecialization/MissileSpecializationBoundaryTests.cs
+tests/NEngine.Integration.Tests/NativeFitting/MissileSpecialization/MissileSpecializationFixture.cs
+tests/NEngine.Integration.Tests/NativeFitting/MissileSpecialization/MissileSpecializationHostTests.cs
+tests/NEngine.Integration.Tests/NativeFitting/MissileSpecialization/MissileSpecializationNativeEvidence.cs
+tests/NEngine.Integration.Tests/NativeFitting/MissileSpecialization/MissileSpecializationReference.cs
+tests/NEngine.Integration.Tests/NativeFitting/MissileSpecialization/MissileSpecializationTests.cs
+These had older b82 baseline blobs, incompatible with the retained original recorder and boundary tests.
+All preexisting test paths now match original f572; new Nullifiers tests remain separate.

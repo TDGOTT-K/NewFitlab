@@ -16,7 +16,7 @@ public sealed class MissileSpecializationHostTests
     public void Both_default_Host_modes_qualify_natural_specializations_on_same_graph_and_emit_public_cycle_bits(
         int targets)
     {
-        var fixture = new MissileSpecializationFixture("host-natural-" + targets, new StaticDataFixture(),
+        using var fixture = new MissileSpecializationFixture("host-natural-" + targets, new StaticDataFixture(),
             MissileSpecializationFixture.Natural(targets));
         var expected = MissileSpecializationReference.Run(fixture);
         Assert.Null(expected.Rejection);
@@ -72,12 +72,13 @@ public sealed class MissileSpecializationHostTests
         Assert.Equal(output, EveOrdinaryStaticOutput.Serialize(evaluated));
         Assert.Equal(explanationOutput, EveOrdinaryStaticExplanationOutput.Serialize(explained));
         Assert.True(JsonNode.DeepEquals(json, explanation["result"]));
+        fixture.Complete();
     }
 
     [Fact]
     public void Default_Host_rejection_keeps_real_skill_errors_and_no_downstream_graph_or_output_values()
     {
-        var fixture = new MissileSpecializationFixture("host-rejected", new StaticDataFixture(),
+        using var fixture = new MissileSpecializationFixture("host-rejected", new StaticDataFixture(),
             MissileSpecializationFixture.Natural(level: 0));
         var expected = MissileSpecializationReference.Run(fixture);
         Assert.Equal("EVE_COMPILE_COVERAGE", expected.Rejection); Assert.Null(expected.Snapshot);
@@ -94,6 +95,7 @@ public sealed class MissileSpecializationHostTests
         Assert.Null(evaluated.Evaluation); Assert.Null(explained.Explanation);
         fixture.WriteBytes("host-output.bin", EveOrdinaryStaticOutput.Serialize(evaluated));
         fixture.WriteBytes("host-explanation-output.bin", EveOrdinaryStaticExplanationOutput.Serialize(explained));
+        fixture.Complete();
     }
 
     private static StaticAttributeQuery[] Users() => new[] { "module.launcher1", "module.launcher2",

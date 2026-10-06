@@ -117,11 +117,20 @@ public sealed class SkillHostTests
         }
         if (id == "skill-adapter")
         {
-            var row = Assert.Single(app.Coverage, r => r.SourceId == "skill.25718" && r.EffectId == 1851);
-            Assert.Equal(EveOrdinaryEffectState.Unsupported, row.State);
-            Assert.Equal("IMPERATIVE_EFFECT_ADAPTER_MISSING", row.Error!.Code);
-            // The frozen old result resolves no targets; new unsupported remains an explicit capability boundary.
+            SpecializationNoTargets(check.Plan, app);
+            // Frozen no-target coverage coexists with the original missing3318 skill refusal.
             Assert.True(expected["Actual"]!["Analysis"]!["StaticCoverageComplete"]!.GetValue<bool>());
+            var frozen = Assert.Single(expected["Actual"]!["Analysis"]!["Coverage"]!.AsArray(),
+                r => r!["SourceId"]!.GetValue<string>() == "skill.25718"
+                    && r["EffectId"]!.GetValue<int>() == 1851)!;
+            Assert.Equal("resolved_no_targets", frozen["Status"]!.GetValue<string>());
+            Assert.Equal(0, frozen["MatchedTargets"]!.GetValue<int>());
+            Assert.Equal("Missile specialization cycle bonus only on modules requiring the specific skill.",
+                frozen["Reason"]!.GetValue<string>());
+            var refusal = expected["Compile"]!["Failure"]!;
+            Assert.Equal("Only admitted, resource-valid fixed fitting graphs can be compiled.",
+                refusal["Message"]!.GetValue<string>());
+            Assert.Null(refusal["Details"]); Assert.Null(refusal["Issues"]);
         }
         Assert.Equal("EVE_COMPILE_COVERAGE", expected["Compile"]!["Failure"]!["Code"]!.GetValue<string>());
     }
@@ -129,6 +138,19 @@ public sealed class SkillHostTests
     private static JsonArray Filter(JsonNode errors, params string[] prefixes) => new(errors.AsArray()
         .Where(e => prefixes.Any(p => e!["Code"]!.GetValue<string>().StartsWith(p, StringComparison.Ordinal)))
         .Select(e => e!.DeepClone()).ToArray());
+
+    internal static void SpecializationNoTargets(EveFitInstancePlan plan, EveOrdinaryEffectResult app)
+    {
+        var skill = Assert.Single(plan.Instances, i => i.Id == "skill.25718");
+        Assert.Equal(25718, skill.TypeId); Assert.Equal(16, skill.CategoryId);
+        var row = Assert.Single(app.Coverage, r => r.SourceId == skill.Id && r.EffectId == 1851);
+        Assert.Equal("selfRof", row.Name); Assert.Equal(0, row.EffectCategoryId);
+        Assert.Equal(EveOrdinaryEffectState.ResolvedNoTargets, row.State);
+        Assert.Equal(0, row.TargetCount); Assert.Null(row.Error);
+        Assert.Same(plan.Data.TypeDogma.Single(d => d.Record.Id == skill.TypeId).Record, row.TypeDogmaSource);
+        Assert.Same(plan.Data.Effects.Single(e => e.Record.Id == 1851).Record, row.EffectSource);
+        Assert.NotEmpty(row.EffectSource.Sources); Assert.NotEmpty(row.TypeDogmaSource.Sources);
+    }
 
     internal static void SkillError(EveFitInstancePlan plan, EveOrdinaryEffectResult app)
     {

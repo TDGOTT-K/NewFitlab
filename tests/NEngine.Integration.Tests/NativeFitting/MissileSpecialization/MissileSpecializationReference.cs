@@ -16,7 +16,7 @@ internal static class MissileSpecializationReference
     internal static FrozenQualification Run(MissileSpecializationFixture fixture)
     {
         var core = typeof(EveFitting).Assembly;
-        Write(fixture.DirectoryPath, "runtime-identity.json", new
+        fixture.WriteReference("runtime-identity.json", new
         {
             sourceCommit = StaticDataFixture.Commit,
             rawOracleManifest = Hash(File.ReadAllBytes(Path.Combine(StaticDataFixture.Root, "oracle/raw/ORACLE.json"))),
@@ -36,12 +36,12 @@ internal static class MissileSpecializationReference
         var snapshot = compiled?.ExportGraph();
         var traces = compiled?.EvaluateBase();
         var exported = snapshot?.EvaluateBase(snapshot.Source);
-        Write(fixture.DirectoryPath, "public-analysis.json", analysis);
-        Write(fixture.DirectoryPath, "public-compile-analysis.json", compiled?.Analysis);
-        Write(fixture.DirectoryPath, "public-export-graph.json", snapshot);
-        Write(fixture.DirectoryPath, "public-base-traces.json", traces);
-        Write(fixture.DirectoryPath, "public-exported-base-traces.json", exported);
-        Write(fixture.DirectoryPath, "public-errors.json", new
+        fixture.WriteReference("public-analysis.json", analysis);
+        fixture.WriteReference("public-compile-analysis.json", compiled?.Analysis);
+        fixture.WriteReference("public-export-graph.json", snapshot);
+        fixture.WriteReference("public-base-traces.json", traces);
+        fixture.WriteReference("public-exported-base-traces.json", exported);
+        fixture.WriteReference("public-errors.json", new
         {
             Analyze = Failure(analyzeFailure), Compile = Failure(compileFailure),
             publicAnalyzeExecuted = true, publicCompileExecuted = true
@@ -71,10 +71,18 @@ internal static class MissileSpecializationReference
 
     internal static byte[] Serialize(object? value, params JsonConverter[] converters)
     {
+        return JsonSerializer.SerializeToUtf8Bytes(value, Options(converters));
+    }
+
+    internal static void Validate(object? value, params JsonConverter[] converters)
+        => JsonSerializer.Serialize(Stream.Null, value, Options(converters));
+
+    private static JsonSerializerOptions Options(JsonConverter[] converters)
+    {
         var options = new JsonSerializerOptions { WriteIndented = true };
         options.Converters.Add(new ExactDouble());
         foreach (var converter in converters) options.Converters.Add(converter);
-        return JsonSerializer.SerializeToUtf8Bytes(value, options);
+        return options;
     }
 
     private static object Identity(Assembly assembly)

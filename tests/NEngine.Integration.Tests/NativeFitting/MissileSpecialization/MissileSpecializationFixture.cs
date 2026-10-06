@@ -12,7 +12,7 @@ using Xunit;
 
 namespace NEngine.Integration.Tests.NativeFitting.MissileSpecialization;
 
-internal sealed class MissileSpecializationFixture
+internal sealed class MissileSpecializationFixture : IDisposable
 {
     private sealed record ImportedStore(string Directory, string Archive, string Sha256);
     private static readonly ConcurrentDictionary<string, Lazy<ImportedStore>> Imports = new();
@@ -26,55 +26,67 @@ internal sealed class MissileSpecializationFixture
     internal byte[] Input { get; }
     internal string DirectoryPath { get; }
     private MissileSpecializationNativeEvidence? nativeEvidence;
+    private readonly List<Action> pending = [];
+    private readonly bool captureSuccess = Environment.GetEnvironmentVariable("NENGINE_CAPTURE_SUCCESS") == "1";
+    private bool completed;
+    private bool disposed;
 
     internal MissileSpecializationFixture(string id, StaticDataFixture files, JsonObject request)
     {
         DirectoryPath = Path.Combine(StaticDataFixture.Root, "docs/requests/T177/testing/runtime",
             id + "-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(DirectoryPath);
-        var original = new StaticDataFixture();
-        Assert.Equal(OriginalManifest, StaticDataFixture.Hash(original.ManifestBytes));
-        Assert.Equal(31, original.Content.Count);
-        foreach (var entry in original.Manifest["files"]!.AsArray())
+        try
         {
-            var path = entry!["path"]!.GetValue<string>();
-            Assert.Equal(entry["sha256"]!.GetValue<string>(), StaticDataFixture.Hash(original.Content[path]));
+            var original = new StaticDataFixture();
+            Assert.Equal(OriginalManifest, StaticDataFixture.Hash(original.ManifestBytes));
+            Assert.Equal(31, original.Content.Count);
+            foreach (var entry in original.Manifest["files"]!.AsArray())
+            {
+                var path = entry!["path"]!.GetValue<string>();
+                Assert.Equal(entry["sha256"]!.GetValue<string>(), StaticDataFixture.Hash(original.Content[path]));
+            }
+            var altered = original.Content.Keys.Where(path =>
+                !original.Content[path].AsSpan().SequenceEqual(files.Content[path])).ToArray();
+            var controlled = altered.Length != 0;
+            if (controlled) files.Seal();
+            Files = files;
+            Input = InstanceFixture.Bytes(request);
+            WriteBytes("original-manifest.json", original.ManifestBytes);
+            WriteBytes("derived-manifest.json", files.ManifestBytes);
+            WriteBytes("original-request.json", OriginalRequest());
+            WriteBytes("derived-request.json", Input);
+            var inventory = new List<object>();
+            foreach (var (path, bytes) in original.Content)
+            {
+                WriteBytes("original/files/" + path, bytes);
+                WriteBytes("derived/files/" + path, files.Content[path]);
+                inventory.Add(new { path, originalSha256 = StaticDataFixture.Hash(bytes),
+                    derivedSha256 = StaticDataFixture.Hash(files.Content[path]),
+                    altered = !bytes.AsSpan().SequenceEqual(files.Content[path]),
+                    originalOccurrences = Occurrences(path, bytes),
+                    derivedOccurrences = Occurrences(path, files.Content[path]) });
+            }
+            WriteReference("input-provenance.json", new
+            {
+                id, authorBase = Base, preflight = Preflight, source = StaticDataFixture.Commit,
+                label = controlled ? "ADMITTED CONTROLLED SDE; ALL DERIVED OCCURRENCES RETAINED"
+                    : "NATURAL ORIGINAL SDE; REQUEST-ONLY VARIANT",
+                originalRequestSha256 = StaticDataFixture.Hash(OriginalRequest()),
+                derivedRequestSha256 = StaticDataFixture.Hash(Input), originalChangedSdePaths = altered,
+                files = inventory
+            });
+            Data = files.Admit();
+            var admitted = EveFitInstanceAdmission.Compile(Input, Data);
+            Assert.Null(admitted.Error);
+            Plan = Assert.IsType<EveFitInstancePlan>(admitted.Plan);
+            Store = CreateStore();
         }
-        var altered = original.Content.Keys.Where(path =>
-            !original.Content[path].AsSpan().SequenceEqual(files.Content[path])).ToArray();
-        var controlled = altered.Length != 0;
-        if (controlled) files.Seal();
-        Files = files;
-        Input = InstanceFixture.Bytes(request);
-        WriteBytes("original-manifest.json", original.ManifestBytes);
-        WriteBytes("derived-manifest.json", files.ManifestBytes);
-        WriteBytes("original-request.json", OriginalRequest());
-        WriteBytes("derived-request.json", Input);
-        var inventory = new List<object>();
-        foreach (var (path, bytes) in original.Content)
+        catch
         {
-            WriteBytes("original/files/" + path, bytes);
-            WriteBytes("derived/files/" + path, files.Content[path]);
-            inventory.Add(new { path, originalSha256 = StaticDataFixture.Hash(bytes),
-                derivedSha256 = StaticDataFixture.Hash(files.Content[path]),
-                altered = !bytes.AsSpan().SequenceEqual(files.Content[path]),
-                originalOccurrences = Occurrences(path, bytes),
-                derivedOccurrences = Occurrences(path, files.Content[path]) });
+            Dispose();
+            throw;
         }
-        MissileSpecializationReference.Write(DirectoryPath, "input-provenance.json", new
-        {
-            id, authorBase = Base, preflight = Preflight, source = StaticDataFixture.Commit,
-            label = controlled ? "ADMITTED CONTROLLED SDE; ALL DERIVED OCCURRENCES RETAINED"
-                : "NATURAL ORIGINAL SDE; REQUEST-ONLY VARIANT",
-            originalRequestSha256 = StaticDataFixture.Hash(OriginalRequest()),
-            derivedRequestSha256 = StaticDataFixture.Hash(Input), originalChangedSdePaths = altered,
-            files = inventory
-        });
-        Data = files.Admit();
-        var admitted = EveFitInstanceAdmission.Compile(Input, Data);
-        Assert.Null(admitted.Error);
-        Plan = Assert.IsType<EveFitInstancePlan>(admitted.Plan);
-        Store = CreateStore();
     }
 
     internal static byte[] OriginalRequest() => File.ReadAllBytes(Path.Combine(StaticDataFixture.Root,
@@ -216,7 +228,7 @@ internal sealed class MissileSpecializationFixture
         })).Value;
         Assert.Equal(source.Sha256, imported.Sha256);
         Assert.Equal(imported.Sha256, SdeCompiler.FileHash(imported.Archive));
-        MissileSpecializationReference.Write(DirectoryPath, "store-import.json", new
+        WriteReference("store-import.json", new
         {
             caseArchive = archive, caseArchiveSha256 = source.Sha256, actualStore = imported.Directory,
             originalImportArchive = imported.Archive, originalImportArchiveSha256 = imported.Sha256,
@@ -235,11 +247,36 @@ internal sealed class MissileSpecializationFixture
 
     internal void Write(string name, object? value)
     {
-        nativeEvidence ??= new(Data, Path.GetFileName(DirectoryPath), WriteBytes);
-        WriteBytes(name, nativeEvidence.Serialize(value));
+        nativeEvidence ??= new(Data, Path.GetFileName(DirectoryPath), Persist);
+        nativeEvidence.Validate(value);
+        pending.Add(() => Persist(name, nativeEvidence.Serialize(value)));
     }
 
+    internal void WriteReference(string name, object? value)
+        => WriteBytes(name, MissileSpecializationReference.Serialize(value));
+
+    internal void Complete() => completed = true;
+
     internal void WriteBytes(string relative, byte[] bytes)
+        => pending.Add(() => Persist(relative, bytes));
+
+    public void Dispose()
+    {
+        if (disposed) return;
+        disposed = true;
+        if (!completed || captureSuccess)
+        {
+            foreach (var save in pending) save();
+        }
+        else
+        {
+            if (Directory.Exists(DirectoryPath) && !Directory.EnumerateFileSystemEntries(DirectoryPath).Any())
+                Directory.Delete(DirectoryPath);
+        }
+        pending.Clear();
+    }
+
+    private void Persist(string relative, byte[] bytes)
     {
         var path = Path.Combine(DirectoryPath, relative);
         Directory.CreateDirectory(Path.GetDirectoryName(path)!);
