@@ -93,9 +93,8 @@ public sealed class WarpStabilizerBoundaryTests
         Assert.NotNull(expected.CompileFailure);
         if (expected.AnalyzeFailure is EngineException)
         {
-            WarpStabilizerReference.PublicExceptions(expected, attribute == 105
-                ? "STABILIZER_STRENGTH" : "EVE_STABILIZER_ATTRIBUTE", attribute == 105
-                ? "Negative integral self stabilization required." : "Bounded duration, delay and cost required.");
+            WarpStabilizerReference.PublicExceptions(expected, "EVE_STABILIZER_ATTRIBUTE",
+                "Sourced fitted attribute required.");
             var native = WarpStabilizerReference.Native(fixture);
             // Frozen Validate rejects missing explicit sources before Project can throw a different code.
             Assert.Null(native.Plan); Assert.Equal("EVE_STABILIZER_ATTRIBUTE", native.Error!.Code);
