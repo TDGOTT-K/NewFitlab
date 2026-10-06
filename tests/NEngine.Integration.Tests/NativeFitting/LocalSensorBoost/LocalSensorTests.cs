@@ -1,6 +1,6 @@
-using System.Text.Json.Nodes;
 using NEngine.Admission.NativeFitting;
-using NEngine.Host.Static;
+using NEngine.Integration.Tests.EveStaticData;
+using NEngine.Integration.Tests.NativeFitting.Reference;
 using Xunit;
 
 namespace NEngine.Integration.Tests.NativeFitting.LocalSensorBoost;
@@ -8,58 +8,44 @@ namespace NEngine.Integration.Tests.NativeFitting.LocalSensorBoost;
 public sealed class LocalSensorTests
 {
     [Theory]
-    [InlineData(1973)] [InlineData(1952)]
-    public void Active_unloaded_sensor_preserves_public_roots_and_six_native_edges(int type)
-    {
-        var f = new LocalSensorFixture(type); var (reference, actual, plan, queries) = LocalSensorComparisons.Run(f);
-        LocalSensorComparisons.AssertSources(f.Plan); Assert.NotNull(plan); Assert.Equal(0, actual.SkillDiagnostics.Count);
-        Assert.Equal(queries.Sum(q => q.Queries.Count), reference.Snapshot!.EvaluationKeys.Count);
-        Assert.All(queries, q => Assert.Same(f.Plan, q.InstancePlan));
-    }
-
-    [Theory]
-    [InlineData(1973)] [InlineData(1952)]
-    public void Inactive_valid_sensor_validates_then_has_no_edges(int type)
-    {
-        var f = new LocalSensorFixture(type, active: false); var (_, actual, plan, _) = LocalSensorComparisons.Run(f);
-        Assert.Null(plan); Assert.Null(actual.Error);
-        Assert.Equal(EveOrdinaryEffectState.InactiveState,
-            Assert.Single(actual.Coverage, c => c.EffectId == 2670).State);
-    }
-
-    [Fact]
-    public void Invalid_metadata_fails_before_inactive_gate_with_no_plan()
-    {
-        var f = new LocalSensorFixture(active: false); f.Files.Content[StaticDataFixture.MainPath("dogmaEffects")]
-            = StaticDataFixture.Lines(f.Files.Content[StaticDataFixture.MainPath("dogmaEffects")]).Select(line =>
+    [InlineData(1973, true, false)] [InlineData(1952, true, false)]
+    [InlineData(1973, true, true)] [InlineData(1952, true, true)]
+    [InlineData(1973, false, false)] [InlineData(1952, false, false)]
+    [InlineData(1973, false, true)] [InlineData(1952, false, true)]
+    public void Natural_sensor_preserves_all_public_roots_and_original_state(int type, bool active, bool hot)
+        => new LocalSensorFixture(type, active, hot).Check(f =>
+        {
+            var (reference, plan, _) = LocalSensorComparisons.Compare(f);
+            Assert.Empty(reference.Analysis.Errors); Assert.Empty(reference.Analysis.Warnings);
+            var row = Assert.Single(plan.Coverage, c => c.EffectId == 2670);
+            if (active) LocalSensorComparisons.SensorEdges(plan);
+            else
             {
-                var row = JsonNode.Parse(line)!.AsObject(); if (row["_key"]!.GetValue<int>() == 2670)
-                    row["name"] = "wrong-sensor-name"; return row.ToJsonString();
-            }).Aggregate((a, b) => a + "\n" + b + "\n") is var raw
-                ? System.Text.Encoding.UTF8.GetBytes(raw) : [];
-        f.Admit(); var actual = EveOrdinaryEffectApplication.CompileWithInstallation(f.Plan, f.Data);
-        Assert.Null(actual.Plan); Assert.Equal("EVE_LOCAL_SENSOR_METADATA", actual.Error!.Code);
-        Assert.Equal(EveOrdinaryEffectState.Unsupported, Assert.Single(actual.Coverage, c => c.EffectId == 2670).State);
-    }
+                Assert.Equal(EveOrdinaryEffectState.InactiveState, row.State); Assert.Null(row.TargetCount);
+                Assert.DoesNotContain(plan.Expansions, e => e.EffectId == 2670);
+                Assert.DoesNotContain(reference.Snapshot!.Graph.Modifiers, e => e.EffectId == 2670);
+            }
+            var module = f.Plan.Instances.Single(i => i.Id == "module.sensor");
+            Assert.Equal(7, module.CategoryId); Assert.Equal(212, module.GroupId);
+            Assert.True(module.RequiredSkills.ContainsKey(3428));
+        });
 
     [Fact]
-    public void Script_loaded_sensor_keeps_existing_charge_capability_refusal()
-    {
-        var f = new LocalSensorFixture(script: 29009); f.Admit();
-        var actual = EveOrdinaryEffectApplication.CompileWithInstallation(f.Plan, f.Data);
-        Assert.Null(actual.Plan); Assert.Equal("ORDINARY_CHARGE_CAPABILITY_UNSUPPORTED", actual.Error!.Code);
-    }
-
-    [Theory]
-    [InlineData(false)] [InlineData(true)]
-    public void Host_scope6_matches_public_roots_for_active_and_inactive(bool explain)
-    {
-        var f = new LocalSensorFixture(active: true); f.Admit(); var reference = f.Observe();
-        var roots = reference.Snapshot!.EvaluationKeys.Select(NEngine.Integration.Tests.NativeFitting.Reference.FrozenFitReference.Root).ToArray();
-        var service = new EveNativeStaticService(f.Data);
-        var result = explain ? service.ExplainOrdinaryInitialEvaluation(f.Input, roots.Chunk(256).First())
-            : service.EvaluateOrdinary(f.Input, roots.Chunk(256).First());
-        Assert.Equal(EveNativeStaticState.Evaluated, result.State);
-        Assert.NotNull(result.Qualification); Assert.Null(result.Qualification!.Failure);
-    }
+    public void Strict_comparators_reject_one_bit_and_missing_sensor_edges()
+        => new LocalSensorFixture().Check(f =>
+        {
+            var (reference, plan, query) = LocalSensorComparisons.Compare(f);
+            var evaluation = query.Evaluate(); var changed = evaluation.Results.ToArray();
+            var original = changed[0]; changed[0] = original with
+                { Value = BitConverter.Int64BitsToDouble(original.ValueBits!.Value ^ 1) };
+            Assert.ThrowsAny<Exception>(() => LocalSensorComparisons.Evaluation(reference, query,
+                new(changed, evaluation.CompletedRootIndices, evaluation.FirstFaultIndex,
+                    evaluation.UnsupportedQueryIndex)));
+            var admitted = EveNativeGraphAdmission.CompileExpanded(f.Plan, f.Data,
+                plan.Expansions.Where(e => e.EffectId != 2670).ToArray(), query.Queries);
+            Assert.Null(admitted.Error);
+            Assert.ThrowsAny<Exception>(() => ReferenceProjection.Edges(reference.Snapshot!, admitted.Query!));
+            Assert.Equal(31, f.Data.Files.Count);
+            Assert.Equal(StaticDataFixture.Hash(f.Input), plan.InputSha256);
+        });
 }

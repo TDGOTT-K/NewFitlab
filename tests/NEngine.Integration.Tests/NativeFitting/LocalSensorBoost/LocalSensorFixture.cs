@@ -2,10 +2,12 @@ using System.IO.Compression;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using System.Text.Json.Serialization;
 using NEngine.Admission.EveStaticData;
 using NEngine.Admission.NativeFitting;
 using NEngine.Core;
 using NEngine.Core.Data;
+using NEngine.Core.Dogma;
 using NEngine.Integration.Tests.EveStaticData;
 using NEngine.Integration.Tests.NativeFitting.Input;
 using Xunit;
@@ -14,28 +16,81 @@ namespace NEngine.Integration.Tests.NativeFitting.LocalSensorBoost;
 
 internal sealed class LocalSensorFixture
 {
+    internal const string Package = "3ed5d78f1f42256eac7274022134992b1329c04e";
+    private const string Prefix = "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/";
+    private const string Run = "run-6beda276907143e2a3b27e7910d0a182/";
+    private const string External =
+        "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-5/";
     internal StaticDataFixture Files { get; } = new();
     internal JsonObject Request { get; }
+    internal List<object> Edits { get; } = [];
+    internal byte[] Input => InstanceFixture.Bytes(Request);
     internal AdmittedEveStaticData Data { get; private set; } = null!;
     internal EveFitInstancePlan Plan { get; private set; } = null!;
+    internal LocalSensorObservation? Observed { get; private set; }
+    internal EveOrdinaryEffectResult? Actual { get; set; }
     internal string Output { get; } = Path.Combine(StaticDataFixture.Root,
         "docs/requests/T181/testing/runtime", Guid.NewGuid().ToString("N"));
+
     internal LocalSensorFixture(int type = 1973, bool active = true, bool hot = false, int? script = null)
     {
-        Request = new JsonObject
+        Assert.Equal(31, Files.Content.Count);
+        foreach (var (path, bytes) in Files.Content)
+            Assert.Equal(bytes, ReadQualified("original/files/" + path));
+        Request = JsonNode.Parse(ReadQualified("requests/baseline.json"))!.AsObject();
+        foreach (var skill in new[] { 3428, 3426, 3427, 19766, 3433 }) Request["skills"]![skill.ToString()] = 5;
+        Request["items"] = new JsonArray(new JsonObject
         {
-            ["id"] = "local-sensor", ["buildNumber"] = 3503375, ["shipTypeId"] = 587,
-            ["omittedSkills"] = "untrained", ["skills"] = new JsonObject { ["3428"] = 5 },
-            ["items"] = new JsonArray(new JsonObject
-            {
-                ["id"] = "sensor", ["typeId"] = type, ["chargeTypeId"] = script,
-                ["slotIndex"] = 0, ["online"] = true, ["active"] = active, ["overheated"] = hot
-            }),
-            ["subsystems"] = new JsonArray(), ["drones"] = new JsonArray(),
-            ["fighters"] = new JsonArray(), ["implants"] = new JsonArray(), ["boosters"] = new JsonArray()
-        };
+            ["id"] = "sensor", ["typeId"] = type, ["slotIndex"] = 0, ["chargeTypeId"] = script,
+            ["online"] = true, ["active"] = active, ["overheated"] = hot
+        });
+        Assert.Empty(Request["drones"]!.AsArray()); Assert.Empty(Request["fighters"]!.AsArray());
     }
-    internal byte[] Input => InstanceFixture.Bytes(Request);
+
+    internal static byte[] ReadQualified(string relative)
+    {
+        var index = File.ReadAllBytes(Path.Combine(External, Prefix, "ownership-index.json"));
+        Assert.Equal("ccc80f6d58ae0cd9f3ea5eaba66640da65a07ac2239aec5773041fa4b6c1e76e",
+            StaticDataFixture.Hash(index));
+        var path = Prefix + Run + relative;
+        var row = Assert.Single(JsonNode.Parse(index)!["files"]!.AsArray(),
+            r => r!["path"]!.GetValue<string>() == path)!;
+        var bytes = File.ReadAllBytes(Path.Combine(External, path));
+        Assert.Equal("100644", row["mode"]!.GetValue<string>());
+        Assert.Equal(row["bytes"]!.GetValue<int>(), bytes.Length);
+        Assert.Equal(row["sha256"]!.GetValue<string>(), StaticDataFixture.Hash(bytes));
+        Assert.Equal(row["blob"]!.GetValue<string>(), StaticDataFixture.Blob(bytes));
+        return bytes;
+    }
+
+    internal void Check(Action<LocalSensorFixture> assertions)
+    {
+        try { assertions(this); }
+        catch (Exception error)
+        {
+            SaveFailure(error);
+            throw;
+        }
+    }
+
+    internal void Edit(string table, int id, Action<JsonObject> change)
+    {
+        var count = 0;
+        foreach (var path in Files.Content.Keys.ToArray())
+        {
+            if (Path.GetFileName(path) != table + ".jsonl") continue;
+            var lines = StaticDataFixture.Lines(Files.Content[path]); var touched = false;
+            for (var i = 0; i < lines.Count; i++)
+            {
+                var row = JsonNode.Parse(lines[i])!.AsObject();
+                if (row["_key"]!.GetValue<int>() != id) continue;
+                var original = lines[i]; change(row); lines[i] = row.ToJsonString(); touched = true; count++;
+                Edits.Add(new { Path = path, Line = i + 1, Before = original, After = lines[i] });
+            }
+            if (touched) Files.Content[path] = Encoding.UTF8.GetBytes(string.Join("\n", lines) + "\n");
+        }
+        Assert.True(count > 0, "Control row absent: " + table + "/" + id);
+    }
 
     internal void Admit()
     {
@@ -44,19 +99,34 @@ internal sealed class LocalSensorFixture
         Assert.Null(result.Error); Plan = Assert.IsType<EveFitInstancePlan>(result.Plan);
     }
 
-    internal EveFitObservation Observe()
+    internal LocalSensorObservation Observe()
     {
         var store = Store(); var request = Wire.Parse<EveFitRequest>(Encoding.UTF8.GetString(Input));
-        var engine = new EveFitting(store, useAnalysisCache: false); var analysis = engine.Analyze(request);
+        Assert.Equal("6ffe406ff9278a4dee36c6cc1e60bf7dfbce9bedd0a7daa2bc86f46a89cff31f",
+            StaticDataFixture.Hash(File.ReadAllBytes(typeof(EveFitting).Assembly.Location)));
+        Assert.Equal("e153023c0dc941a3c6995e159ffaaef4775c63761b07b761ef3eaa6a05a88852",
+            StaticDataFixture.Hash(File.ReadAllBytes(Path.ChangeExtension(typeof(EveFitting).Assembly.Location,
+                ".pdb"))));
+        Assert.Equal("236ba53c-e223-43af-a570-0e34656a7f03",
+            typeof(EveFitting).Assembly.ManifestModule.ModuleVersionId.ToString());
+        var analysis = new EveFitting(store, useAnalysisCache: false).Analyze(request);
         EveCompiledFit compiled;
-        try { compiled = engine.Compile(request); }
-        catch (EngineException error) { return new(analysis, null, null, error); }
+        try { compiled = new EveFitting(store, useAnalysisCache: false).Compile(request); }
+        catch (EngineException error)
+        {
+            Assert.Equal("EVE_COMPILE_COVERAGE", error.Code);
+            Assert.Equal("Only admitted, resource-valid fixed fitting graphs can be compiled.", error.Message);
+            Assert.Null(error.Details); Assert.Null(error.Issues);
+            return Observed = new(analysis, null, null, error, EveDogmaAttributes.Load(store));
+        }
+        Assert.Equal(Json(analysis), Json(compiled.Analysis));
         var snapshot = compiled.ExportGraph(); var direct = compiled.EvaluateBase();
-        Assert.Equal(Json(direct), Json(snapshot.EvaluateBase(snapshot.Source)));
-        return new(analysis, snapshot, direct, null);
+        var exported = snapshot.EvaluateBase(snapshot.Source);
+        Assert.Equal(Json(direct), Json(exported));
+        return Observed = new(analysis, snapshot, direct, null, EveDogmaAttributes.Load(store));
     }
 
-    internal SdeStore Store()
+    private SdeStore Store()
     {
         var tables = new SortedDictionary<string, SortedDictionary<int, string>>(StringComparer.Ordinal);
         foreach (var (path, bytes) in Files.Content)
@@ -82,17 +152,64 @@ internal sealed class LocalSensorFixture
                 foreach (var line in rows.Values) writer.WriteLine(line);
             }
         using var read = ZipFile.OpenRead(archive);
-        var source = new SdeSourceLock { Dataset = "eve-online-sde", BuildNumber = 3503375,
-            ReleaseDate = "2026-09-10T11:09:04Z", Format = "jsonl-zip",
-            SourceUrl = "https://example.invalid/t181-independent-fixture",
+        var source = new SdeSourceLock
+        {
+            Dataset = "eve-online-sde", BuildNumber = 3503375, ReleaseDate = "2026-09-10T11:09:04Z",
+            Format = "jsonl-zip", SourceUrl = "https://example.invalid/t181-independent-fixture",
             ReleaseMetadataUrl = "https://example.invalid/fixture", Bytes = new FileInfo(archive).Length,
             Sha256 = SdeCompiler.FileHash(archive), ZipEntries = read.Entries.Count,
-            ExpandedBytes = read.Entries.Sum(e => e.Length), Sha256Provenance = "Test-only sealed fixture." };
-        var output = Path.Combine(Output, "store"); SdeCompiler.Import(archive, source, output);
-        return new(output);
+            ExpandedBytes = read.Entries.Sum(e => e.Length),
+            Sha256Provenance = "Test-only union of qualified original31 with explicit recorded controls."
+        };
+        var directory = Path.Combine(Output, "store"); SdeCompiler.Import(archive, source, directory);
+        return new(directory);
     }
-    internal static string Json(object value) => JsonSerializer.Serialize(value);
+
+    private void SaveFailure(Exception error)
+    {
+        Directory.CreateDirectory(Output);
+        foreach (var (path, bytes) in Files.Content)
+        {
+            var destination = Path.Combine(Output, "input", path);
+            Directory.CreateDirectory(Path.GetDirectoryName(destination)!); File.WriteAllBytes(destination, bytes);
+        }
+        File.WriteAllBytes(Path.Combine(Output, "request.json"), Input);
+        File.WriteAllBytes(Path.Combine(Output, "manifest.json"), Files.ManifestBytes);
+        File.WriteAllText(Path.Combine(Output, "failure.txt"), error.ToString());
+        File.WriteAllText(Path.Combine(Output, "public.json"), Json(new
+        {
+            Observed?.Analysis, Observed?.Snapshot, Observed?.BaseTraces,
+            Failure = Observed?.Failure is { } failure
+                ? new { failure.Code, failure.Message, failure.Details, failure.Issues } : null
+        }));
+        File.WriteAllText(Path.Combine(Output, "controls.json"), Json(Edits));
+        if (Actual is { } actual)
+            File.WriteAllText(Path.Combine(Output, "application.json"), Json(new
+            {
+                actual.Error, actual.Coverage, actual.SkillDiagnostics, actual.StateDiagnostics,
+                actual.SemanticBindings, HasPlan = actual.Plan is not null
+            }));
+    }
+
+    internal static string Json(object? value) => JsonSerializer.Serialize(value, new JsonSerializerOptions
+    {
+        NumberHandling = JsonNumberHandling.AllowNamedFloatingPointLiterals,
+        Converters = { new JsonStringEnumConverter() }
+    });
+
+    internal static string QualifiedJson(object value) => JsonSerializer.Serialize(value,
+        new JsonSerializerOptions { Converters = { new FrozenDoubleBits() } });
+
+    private sealed class FrozenDoubleBits : JsonConverter<double>
+    {
+        public override double Read(ref Utf8JsonReader reader, Type type, JsonSerializerOptions options)
+            => throw new NotSupportedException();
+        public override void Write(Utf8JsonWriter writer, double value, JsonSerializerOptions options)
+            => writer.WriteStringValue(BitConverter.DoubleToInt64Bits(value).ToString("x16",
+                System.Globalization.CultureInfo.InvariantCulture));
+    }
 }
 
-internal sealed record EveFitObservation(EveFitAnalysis Analysis, EveFittingGraphSnapshot? Snapshot,
-    IReadOnlyDictionary<string, DogmaTrace>? Traces, EngineException? Failure);
+internal sealed record LocalSensorObservation(EveFitAnalysis Analysis, EveFittingGraphSnapshot? Snapshot,
+    IReadOnlyDictionary<string, DogmaTrace>? BaseTraces, EngineException? Failure,
+    IReadOnlyDictionary<int, DogmaAttribute> Definitions);
