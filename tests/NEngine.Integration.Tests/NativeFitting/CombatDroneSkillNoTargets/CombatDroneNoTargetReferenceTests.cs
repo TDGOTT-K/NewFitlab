@@ -17,7 +17,7 @@ public sealed class CombatDroneNoTargetReferenceTests
             Assert.Empty(reference.Analysis.Errors); Assert.Empty(reference.Analysis.Warnings);
             Assert.Equal(344, query.Queries.Count); CombatDroneNoTargetComparisons.Empty(plan);
             Assert.DoesNotContain(reference.Snapshot!.Graph.Items, i => i.CategoryId == 18);
-            Assert.Empty(reference.Snapshot.Graph.Modifiers.Where(e => e.EffectId == 1730));
+            Assert.DoesNotContain(reference.Snapshot.Graph.Modifiers, e => e.EffectId == 1730);
             StaticDataFixture.Bits(final, reference.BaseTraces!["skill.24241/292"].Value);
             var levelEdge = Assert.Single(reference.Snapshot.Graph.Modifiers,
                 e => e.SourceId == "skill.24241" && e.EffectId == 146 && e.TargetAttribute == 292);
