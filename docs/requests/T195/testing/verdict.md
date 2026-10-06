@@ -1,0 +1,26 @@
+Independent exploration source validation is closed in separate actual rounds, not one final137 run.
+Producer50418f602441f444a08030226c7131b9ed9efcd0 remains byte-exact under src.
+Original test pinb0482bd2b87423a8acca25aa46d4e97779939170: Natural21/21 at test3b78bbe8 and
+Boundary104/104 at test75bfdf63; original buildc0a6 zero warnings/errors. Original Host030bd26 has
+a12PASS command log but zero-byte result/TRX due disk-full; those files remain unchanged and unclosed.
+
+Replacement execution27992ee3aea89c2a95a4aa7ad85ce04b6f50370c has four test/comparison CS equal
+b048; only Fixture failure capture changed atfcc954f, preserving complete input/request/public/application
+and lossless ordered Records/Data once with exact identity/table/id/index/pointer/SHA links. No test
+comparison changed. Failure writer and budget cancellation remain statically reviewed, not triggered.
+Original minbuild012ea28f0d5949fcbb22cdb4ef4d1fb0 executesfcc954f, exit0/non-timeout9.172s,
+zero warnings/errors, source before/after same. Later27992ee changes only runner/reporting documents.
+
+Only authorized Host12 runs at testb35e317c62cf4ddab9d923f7d61ebfae: exact class filter, types
+22175/22177/25861 times active true/false times explain true/false. Original result/nonempty TRX show
+total=executed=passed12, all fail/skip/abort/error counters0, exit0/non-timeout10.547s, head before/after
+27992ee and source hashes equal. Slotd68c8378598448ae90d24a885bcce0c0 finished/errornull.
+Runtime/store/ZIP/Import new output0; final physical run log/TRX/result84094B. Result recorded84009B
+before its final85B update; both values are disclosed rather than rewriting the actual receipt.
+Launch free26961944576B.192MiB monitor guard/64MiB stop reserve/256MiB limit not reached;
+no cancellation triggered and no strict arbitrary-output prewrite ceiling claimed. Assertions retained
+complete root batches/graph/resources/bits/coverage and original plan/source identities in both modes.
+
+All originals remain at artifacts/T195/<build-or-test>-<UUID> in worker2 prepared workspace.
+No Natural/Boundary rerun, new checkout/store/oracle copy, compatibility/fullstage or product acceptance.
+Final five CS project from27992ee; source/spec project only50418 delta, independently from test commit.
