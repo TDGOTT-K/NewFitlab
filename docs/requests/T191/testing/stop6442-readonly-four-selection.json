@@ -1,0 +1,186 @@
+{
+  "execution_scope_sha": "86156178665e042896b3557ca7923bb3916f915d",
+  "scope_status": "Forward card/tasks exact four C paths and fullkeys bound. AO1 grants once; final worker2 increment review required before native.",
+  "compiled_cs_runner_sha": "bdac7fa81306ee5e8b1f99b4d258ff2b5913ec81",
+  "producer_sha": "39e421bb50c5b766e140db04808bb6a47b8ab8ef",
+  "source_context": "Six prior production context differences retained read-only; warphelper223f82cc matches producer, not whole-srcSame39e.",
+  "filter": "FullyQualifiedName=NEngine.Integration.Tests.NativeFitting.WarpSources.WarpSourceBoundaryTests.Existing_stop_effect_metadata_rejects_before_source_reads&DisplayName~6442",
+  "expected_count": 4,
+  "fixture_cases": 4,
+  "capture_success": false,
+  "readonly_store_root": "C:/Users/23779/AppData/Local/Temp/NewFitlab-storage-recovery-20261007-0122/T191-testing-runtime",
+  "original_assertions": "Direct original Boundary unchanged, no wrapper. Full returned public Analysis/ErrorsWarnings/orderedcoverage/Compilecoverage exactMessage/nullDetailsIssues/noSnapshot, native orderedrows/Source-TypeDogma-Effect-DeclaredState-Same/exactSTOP_EFFECT reason effects6442/NoPlan. Fresh liveData/Records and fresh current sealedkey/ZIP/full12fieldSourceLock/pinnedmanifest/archiveSHA/fresh SdeStore allhash checks retained; no crosscase Same claim or graph/root evaluation implied on refusal.",
+  "readonly_route": "Only four new switch arms using proven fullkeys/relative C paths/pinnedmanifestSHA. Unconfigured original Import unchanged; configured mismatch stops before sharedZIP/Import, no fallback. No C writes/copy/move/parent scan/DataRecords read or permanent C path in main C#.",
+  "cases": [
+    {
+      "stopped": 6442,
+      "field": "name",
+      "archive_case": "stop-6442-name-3a1148fe02524351a247806d353042ca",
+      "sealed_content_key": "b2dba700c9227d05cad00532217e8bb0bd8030038a52d82ba909af5c72c3c138",
+      "binding_manifest_sha256": "a9251286ceb35a0cad714bdb269ac03cbcdeff3ab1b4667e83784fd21064588f",
+      "subset_sha256": "d1e9cf941c909f8f61075714b3df92d262ba0465f5c4fefad03c90012dbdd929",
+      "raw31_bytes": 6205369,
+      "zip_sha256": "4a9a0dab92eda74f6bcf7578b036dc057f889310c5b53c235ca28f8b5dc7ecd1",
+      "zip_bytes": 982909,
+      "expanded_bytes": 6165159,
+      "union_rows": 4656,
+      "old_import_upper_bytes": 54220088,
+      "readonly_store_manifest_sha256": "c61a4028af23c997ccc063291c429b5e4d6baec4f9eb1fd55729191e1b4ecb48",
+      "readonly_store_files": 15,
+      "readonly_store_bytes": 7364214,
+      "index_sha256": "e9df99e317e137a31238f9e0376bb4be550e89a374377d3b8322a3df248c7514",
+      "coverage_sha256": "55395f3177fe6bd363edcc28c90c5fa5134ff5883930d02a3529267e54238604"
+    },
+    {
+      "stopped": 6442,
+      "field": "effectCategoryID",
+      "archive_case": "stop-6442-effectCategoryID-f3d7ff8789924209bb7944a7cbe7683f",
+      "sealed_content_key": "3197ccad0a82e6c3c1bf42da29e1cc1dd9816825d9d11275af65fec5d324f702",
+      "binding_manifest_sha256": "32ef2f245567d4a6a5d4890e2dfd5b058706ff25ad00ecd64323ede14d36ec68",
+      "subset_sha256": "d1814515a175e89f2abac4787ab2777f65f121dfb5466a832313f682eae0298a",
+      "raw31_bytes": 6205379,
+      "zip_sha256": "8367056e17f3d9bbfeff4dce84e1478233757e992a3f5cef8d9398798ac93b5c",
+      "zip_bytes": 982896,
+      "expanded_bytes": 6165169,
+      "union_rows": 4656,
+      "old_import_upper_bytes": 54220168,
+      "readonly_store_manifest_sha256": "bcea60b09747d6082a83641712a13f18037ee271125965619ce17e97041ad2eb",
+      "readonly_store_files": 15,
+      "readonly_store_bytes": 7364234,
+      "index_sha256": "cfdb726f54d3c02fd9e91790f6e4ff221726fe2cf61163d457c5175bd5c0da85",
+      "coverage_sha256": "9df9182e437fdd50a30bd32af16e2cd1227dc7805ec9ca54ecc77be389ffaba1"
+    },
+    {
+      "stopped": 6442,
+      "field": "durationAttributeID",
+      "archive_case": "stop-6442-durationAttributeID-dbd80aae5e1a410a9e7eccdbabe22510",
+      "sealed_content_key": "8a618c410dddf45425a5d3d296e068d47a8a2ef0c1d216c96c11a6e03ba1dfd2",
+      "binding_manifest_sha256": "a84ad36dd673fca2e77628d6381819d4334580d47fa67c97527763367904ba76",
+      "subset_sha256": "e5b203beb16833b35ce0cf6e68ee9718305a8ecd20242529de72d79a97d9a7b6",
+      "raw31_bytes": 6205377,
+      "zip_sha256": "f250d226fe80f4a8a674ffa4e5cb244d3026efed6fd6e2c3f28ac360f4afb081",
+      "zip_bytes": 982899,
+      "expanded_bytes": 6165167,
+      "union_rows": 4656,
+      "old_import_upper_bytes": 54220152,
+      "readonly_store_manifest_sha256": "6837b72c0e7096cf277e95a1feaffb8e0c62128c3e72b03c68f3b8932c659443",
+      "readonly_store_files": 15,
+      "readonly_store_bytes": 7364232,
+      "index_sha256": "420b3a15e71187f298d4cdd64be6e6051fbd80ee77ba134ba599d41158bcb396",
+      "coverage_sha256": "73c88c42f18825e809040b01a06adeaee1e3860ab8665fa64bd24fdf8408636a"
+    },
+    {
+      "stopped": 6442,
+      "field": "rangeAttributeID",
+      "archive_case": "stop-6442-rangeAttributeID-facb8dd941a943968ec521bdea3417cf",
+      "sealed_content_key": "419dfcc1b98559da64f71d9c69b183434fe783ef7bccbb80705fdb30b69e2c9b",
+      "binding_manifest_sha256": "6a16ea0169855df5aec016362ea05691edbed29f29bb146a3b1d677ff6a8b8ba",
+      "subset_sha256": "6a5823eb8a225db9e1b943d58a0ab859a177de11fc6e6cec5623edc393f3ce0d",
+      "raw31_bytes": 6205377,
+      "zip_sha256": "a26487704b4ffd26ef08ab389ae4bf7f95a995b22dc6f7900da7bdc1c49a8fc8",
+      "zip_bytes": 982899,
+      "expanded_bytes": 6165167,
+      "union_rows": 4656,
+      "old_import_upper_bytes": 54220152,
+      "readonly_store_manifest_sha256": "b3764f96d61532e24d6237ce58c1c54957a7dd85f263b2d68683e7050cd42a76",
+      "readonly_store_files": 15,
+      "readonly_store_bytes": 7364232,
+      "index_sha256": "420b3a15e71187f298d4cdd64be6e6051fbd80ee77ba134ba599d41158bcb396",
+      "coverage_sha256": "73c88c42f18825e809040b01a06adeaee1e3860ab8665fa64bd24fdf8408636a"
+    }
+  ],
+  "source_lock_contract": "All12 fields checked as complete record: SchemaVersion/Dataset/BuildNumber/ReleaseDate/Format/SourceUrl/ReleaseMetadataUrl/Bytes/Sha256/Sha256Provenance/ZipEntries/ExpandedBytes. Per-case ZIP SHA/length/expanded/entries verified by audit; fresh memoryZIP must equal at native.",
+  "raw_store_audit": {
+    "script": "audit-stop-inputs.py",
+    "selector": "--stopped 6442 plus only four explicit --case paths",
+    "actual_exit_code": 0,
+    "syntax_lines_columns": "AST PASS/168lines/120cols",
+    "scope": "Complete31 original filebytes match pinned localraw; derived length/SHA/gitBlob/fullmanifest/subset/fullsealedkey exact6442 field and1350zero plus actual five Seal provenance records. Ordered union=ZIP=12LFtables/fullSHA/all4656indexspans/index/coverage/manifest/full12lock. Reads only exact paths, no parent scan, large DataRecords reads or C writes.",
+    "prior_audit_does_not_prove_native_PASS": true
+  },
+  "minimum_build": {
+    "run": "artifacts/T191/build-df05c73f20404c06aa0436a497d08ea3",
+    "slot": "0c65ed958c084107abc13fc9bc658cc0",
+    "actual_head_and_after": "bdac7fa81306ee5e8b1f99b4d258ff2b5913ec81",
+    "exit_code": 0,
+    "seconds": 8.266,
+    "warnings": 0,
+    "errors": 0,
+    "runtime_new_bytes": 0,
+    "run_bytes_including_receipt": 3135,
+    "test_dll_sha256": "ad7140e0d8bdcaaec6fefa1e4e694f4c4f39eb8e37fa0f48f1bb6bfbeeece99d",
+    "admission_dll_sha256": "84cbae3bcff1a7829e5ad290a24995a4d17eb9c832fa96ced1a07db7af293a70"
+  },
+  "discovery": {
+    "run": "artifacts/T191/discover-094eaaafe16b493293c6557af5993106",
+    "slot": "5631b1970acb4ca5a69584a3f3469368",
+    "actual_head_and_after": "bdac7fa81306ee5e8b1f99b4d258ff2b5913ec81",
+    "exit_code": 0,
+    "seconds": 3.031,
+    "run_bytes_including_receipt": 2883,
+    "selected_count": 4,
+    "assertions_executed": 0,
+    "nameset": "Exactly original Boundary stopped6442 fields name/effectCategoryID/durationAttributeID/rangeAttributeID each once; no6441/closed wrapper/controls."
+  },
+  "budget": {
+    "completed_inherited_ledger_bytes": 148602685,
+    "audit_script_net_growth_bytes": 104,
+    "discovery_script_net_growth_bytes": 178,
+    "fixture_net_growth_bytes": 983,
+    "build_run_bytes": 3135,
+    "discovery_run_bytes": 2883,
+    "bin_obj_unique_high_water_increment_bytes": 4144,
+    "bin_obj_eight_paths": [
+      {
+        "file": "tests\\NEngine.Integration.Tests\\bin\\Release\\net10.0\\NEngine.Integration.Tests.dll",
+        "bytes": 2736128
+      },
+      {
+        "file": "tests\\NEngine.Integration.Tests\\bin\\Release\\net10.0\\NEngine.Integration.Tests.pdb",
+        "bytes": 582564
+      },
+      {
+        "file": "tests\\NEngine.Integration.Tests\\bin\\Release\\net10.0\\NEngine.Integration.Tests.exe",
+        "bytes": 162304
+      },
+      {
+        "file": "tests\\NEngine.Integration.Tests\\obj\\Release\\net10.0\\NEngine.Integration.Tests.dll",
+        "bytes": 2736128
+      },
+      {
+        "file": "tests\\NEngine.Integration.Tests\\obj\\Release\\net10.0\\NEngine.Integration.Tests.pdb",
+        "bytes": 582564
+      },
+      {
+        "file": "tests\\NEngine.Integration.Tests\\obj\\Release\\net10.0\\apphost.exe",
+        "bytes": 162304
+      },
+      {
+        "file": "tests\\NEngine.Integration.Tests\\obj\\Release\\net10.0\\ref\\NEngine.Integration.Tests.dll",
+        "bytes": 640512
+      },
+      {
+        "file": "tests\\NEngine.Integration.Tests\\obj\\Release\\net10.0\\refint\\NEngine.Integration.Tests.dll",
+        "bytes": 640512
+      }
+    ],
+    "bin_obj_basis": "Eight paths8243016 vs8238872: DLL2048x2/PDB24x2, ref/exe/apphost unchanged; inherited ninth mapping12906 unchanged. Nine total8255922 vs8251778. Unique retained size high-water, not total build write-I/O or live telemetry.",
+    "prior_before_this_selection_bytes": 148614112,
+    "selection_bytes": 11159,
+    "required_test_prior_bytes": 148625271,
+    "new_store_import_archive_write_bytes": 0,
+    "planned_success_case_bytes_each": 200000,
+    "planned_log_receipts_allowance_bytes": 1000000,
+    "planned_success_new_bytes": 1800000,
+    "planned_success_cumulative_bytes": 150425271,
+    "fixture_prewrite_limit_bytes": 134217728,
+    "whole_guard_bytes": 201326592,
+    "run_guard_bytes": 33554432,
+    "whole_limit_bytes": 268435456,
+    "timeout_seconds": 120,
+    "minimum_live_free_bytes": 1073741824,
+    "limitations": "OldImportupper~54.22MB not used on readonly route. Success1.8MB only planning. Live0.2s polling actual cumulative runtime+run+prior/192MiB with64MiB margin and32run. Failure lossless capture may stop honestly partial; no quota raise/retry. Arbitrary formatter hardbound/fullfailure/cancel remain untriggered."
+  },
+  "verification_plan": "Only worker2 new diff/binary/discovery/current ledger review. With PASS, one normalqueue4 along existing AO1 grant, capture0 and exact approved root with inherited env cleared. Launch rechecks free/prior; snapshot exact64 C store/ZIP path-length-mtime before/after, no C rehash; report actual receipt/log/TRX/fullSHA/percase diagnostics/bytes/no new ImportZIP/fullDataRecords.",
+  "held": "All previously closed PASS/6441/metadata/absence; remainingorder5/strength6=11 plusHost9/full117/stage/T199 held. No automatic second invocation."
+}
