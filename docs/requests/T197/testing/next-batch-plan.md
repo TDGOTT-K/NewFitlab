@@ -1,3 +1,7 @@
+Execution stopped after Natural-A actual178125bf (3PASS/1FAIL); B4/Host4 were not started.
+See next-batch-failure.md and affected-default-plan.md. Affected1 is not native-authorized.
+The scope below describes the stopped batch.
+
 Producer remains f8bb71233744616339f0e9d57e9f7b697d97d839. NullifierRecording remains the
 independently reviewed4be611d actual-plan writer. This scope's service(f.Data) retains real same Data;
 Current selector and capture-error fix are7596f2789cb454cede27a7f4a13e0067dd7ed05b.
