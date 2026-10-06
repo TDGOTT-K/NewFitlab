@@ -94,9 +94,11 @@ store同key/zip，shared41blobs/94170826B未增；4656Records/27069+27064links/�
 true C全字段还原为4审计，false C旧Data不存在仅readonly auditFAIL，当前false links审计PASS。
 AO1只追加原rangeAttributeID/1350unit/1470missing/civilian105zero最多4case，待fixed selector和
 Import预算退款增量有界review后执行；不全117、不更改旧52FAIL/后继IO、不冒取消路径实测。
-新bc5/ccb5四selector及Import仅成功后退unused reserve已核；具体执行前缺口已回4：Save新增
-诊断摘要判断漏.json但Reference实际名称带.json，三diagnostics会全null。仅需任务局部修正/固定
-必要minbuild及summary来源去重审核，不等待另一次scope授权；四case尚未launch/PASS。
+新bc5/ccb5四selector及Import仅成功metadata后退unused reserve已核；原摘要漏.json缺口已在
+1828a45修复，SuccessRecordIdentity严格Same/index/table/id/SHA且明确persisted=false/无假file链接，
+public有序diagnostics/Compile拒绝/native有序诊断全保，无Plan/Data展开，失败完整capture不变。
+build08ad实际1828同head/7.140s/exit0/零warnerr/runtime0/slotfinished，2有界reviewPASS已直送4，
+仅原四row一次normalqueue/expected4/capture0/120s/256MiB实时192guard+32run；当前未冒nativePASS。
 197新增hidden3+overlap9精确f572 mode/blob及physical12/12已独立核，99原审查不重复。
 8ef保producerf8bb/Recording1b98完整Plan/null/Data一次links；abf build6.984s零警告错误，
 两discovery各精准1。dc793 runner全executed计数门槛已审；实际8ef/a945两run原回执/TRX/slot实核：
