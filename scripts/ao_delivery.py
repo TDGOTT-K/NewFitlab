@@ -25,7 +25,10 @@ def role_paths(root, base, head, task, role):
     paths = changed_paths(root, base, head)
     if not paths:
         raise ValueError(role + ' delivery has no changes')
-    if task.get('work_kind') == 'reference':
+    if 'ao_roles' in task:
+        from ao_composition import owns
+        allowed = lambda p: owns(task, role, p)
+    elif task.get('work_kind') == 'reference':
         from ao_reference import owns
         allowed = lambda p: owns(task, role, p)
     else:
@@ -92,6 +95,10 @@ def ingest(board, task, delivery):
     artifact_head = delivery.get('evidence_head', delivery['head'])
     production = role_paths(board.root, delivery['base'], delivery['production_head'], task, 'producer')
     tests = role_paths(board.root, delivery['test_base'], delivery['test_head'], task, 'tester')
+    inherited = []
+    if 'ao_composition' in task:
+        from ao_composition import inputs
+        tests, inherited = inputs(board.root, task, delivery)
     prelude = []
     if task.get('work_kind') == 'reference' and delivery['head'] != delivery['test_head']:
         prelude = evidence_paths(board.root, task, {'head': delivery['test_head'],
@@ -102,12 +109,15 @@ def ingest(board, task, delivery):
         raise ValueError('independent reference tests must start at the fixed source package')
     git(board.root, 'merge-base', '--is-ancestor', delivery['base'], delivery['test_base'])
     git(board.root, 'merge-base', '--is-ancestor', delivery['base'], delivery['head'])
+    fresh_tests = role_paths(board.root, delivery['test_base'], delivery['test_head'], task, 'tester')
     for expected, paths in ((delivery['production_head'], production),
-                            (delivery['test_head'], sorted(set(tests) - set(prelude)))):
+                            (delivery['test_head'], sorted(set(fresh_tests) - set(prelude)))):
         if tree_entries(board.root, delivery['head'], paths) != tree_entries(board.root, expected, paths):
             raise ValueError('combined commit differs from the delivered role artifacts')
     details = {'base': delivery['base'], 'head': artifact_head,
                'ao_submission': {'schema': 1, **delivery}, 'dependency_pins': []}
+    if inherited:
+        details['inherited_inputs'] = inherited
     if evidence or prelude:
         details['tested_head'] = delivery['head']
     if prelude:
@@ -118,7 +128,8 @@ def ingest(board, task, delivery):
         raise ValueError('combined submission is outside the task scope or empty')
     # The bounded review display is not the ownership proof, especially for sealed source bundles.
     code_paths = set(changed_paths(board.root, delivery['base'], delivery['head']))
-    if code_paths != set(production) | set(tests) | set(prelude):
+    readonly = {p for item in inherited for p in item['paths']}
+    if code_paths != set(production) | set(tests) | set(prelude) | readonly:
         raise ValueError('combined submission includes unowned changes')
     all_paths = set(changed_paths(board.root, delivery['base'], artifact_head))
     if all_paths != code_paths | set(evidence):
@@ -153,7 +164,14 @@ def ingest(board, task, delivery):
             spec = task.get('consumes', {}).get(provider)
             if spec is None:
                 raise ValueError('AO import requires explicit consumed paths for every dependency')
-            details['dependency_pins'].append(dependency_pin(board, provider, spec, delivery['base']))
+            anchor = task.get('ao_composition', {}).get('dependency_bases', {}).get(provider, delivery['base'])
+            pin = dependency_pin(board, provider, spec, anchor)
+            if anchor != delivery['base']:
+                pin['consumed_at'] = anchor
+            details['dependency_pins'].append(pin)
+        if inherited:
+            from ao_composition import pin_inputs
+            pin_inputs(board, task, details)
         stamp = time.time()
         board.db.execute('INSERT OR REPLACE INTO claims VALUES (?,?,?,?,?,?)',
                          (task['id'], delivery['producer'], epoch, 'submitted', 0,

@@ -44,7 +44,9 @@ def verify_integration(root, task, details, integrated_head=None):
         paths = changed_paths(root, base, worker)
         if not paths:
             raise ValueError("submission has no changes")
-        outside = [p for p in paths if not any(contains(s, p) for s in task["write"])]
+        from ao_composition import readonly_paths
+        readonly = readonly_paths(root, task, details)
+        outside = [p for p in paths if p not in readonly and not any(contains(s, p) for s in task["write"])]
         if outside:
             raise ValueError("submitted commit changes protected paths: " + ", ".join(outside))
         expected = tree_entries(root, worker, paths)
@@ -58,10 +60,13 @@ def review_packet(root, task, claim):
     details = json.loads(claim["details"])
     head, base = details.get("head"), details.get("base")
     paths = changed_paths(root, base, head) if head and base else []
-    outside = [p for p in paths if not any(contains(s, p) for s in task["write"])]
+    from ao_composition import readonly_paths
+    readonly = readonly_paths(root, task, details) if head and base else set()
+    outside = [p for p in paths if p not in readonly and not any(contains(s, p) for s in task["write"])]
     return {"task": task["id"], "state": claim["state"], "owner": claim["owner"], "epoch": claim["epoch"],
             "base": base, "worker_head": head, "worktree": details.get("worktree"),
             "card": task["card"], "outputs": task.get("outputs", []), "suites": task["suites"],
             "changed_count": len(paths), "changed_paths": paths[:100], "paths_truncated": len(paths) > 100,
+            "readonly_inherited_count": len(readonly),
             "outside_scope": outside[:100], "ready_for_review": bool(head and base and paths and not outside),
             "next": "Read the card and scoped diff; verify required outputs; integrate; rerun required suites; accept."}

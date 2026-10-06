@@ -75,12 +75,16 @@ def accept_batch(board, plan, tasks, members, reviewer, reason):
 def _closed(board, tasks, consumer, details, mappings, changes):
     result = []
     value = details[consumer]
-    for pin in value["dependency_pins"]:
+    from ao_composition import consumed_at
+    pins = [(p, False) for p in value["dependency_pins"]]
+    pins.extend((item['pin'], True) for item in value.get('inherited_inputs', []))
+    for pin, inherited in pins:
         provider, paths, expected = pin["task"], pin["paths"], pin["entries"]
         if affected_change(board, provider, paths):
             raise ValueError("dependency repair still open: " + provider)
         if (snapshot(board.root, pin["head"], paths) != expected
-                or snapshot(board.root, value["base"], paths) != expected):
+                or snapshot(board.root, consumed_at(tasks[consumer], value, pin,
+                                                   inherited=inherited), paths) != expected):
             raise ValueError("original dependency pin or consumer base differs: " + provider)
         literal = [":(literal)" + path for path in paths]
         if git(board.root, "ls-files", "--others", "--exclude-standard", "--", *literal):

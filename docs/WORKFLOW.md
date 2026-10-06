@@ -131,3 +131,11 @@ reference实际执行HEAD若在test_head之后包含原失败证据，同样按�
 tooling完整套件预算600秒，容纳现有391个真实Git/SQLite/进程树用例与正常调度波动；
 390用例实际439.534秒，450秒旧窗口在新增闭包用例末段超时，失败回执完整保留。
 只调整工具完整运行窗口，原command/minimum/全部断言/零跳过及dotnet900秒预算保持。
+
+固定组合可显式enroll ao_roles/ao_composition：身份、原独立test delta、只读上游delta和
+逐provider实际消费base均由主控固定，普通write不扩大。未enroll任务保原拒绝边界。
+import实核新生产/原测试/新测试/继承输入/最终证据全部Git对象与完整union；原回执仍绑定
+实际执行head，继承来源不能成为执行者写权限。review/integration重新核精确固定继承对象，
+final accept-batch同时核原consumes及完整继承pin的accepted/candidate闭合、实际消费锚点。
+原生产base未含稍后才加入的上游测试/参考时，不虚构消费于该base；保存真实独立锚点，
+当前main和最终稳定组合仍须逐对象匹配。原失败/证明树保持，不重组或重测原93/377迁就入口。

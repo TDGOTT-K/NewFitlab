@@ -4638,6 +4638,60 @@
   {
     "id": "T176",
     "coordination": "ao",
+    "ao_roles": {
+      "producer": [
+        "src/NEngine.Host/Static/Ordinary/EveOrdinaryStaticService.cs",
+        "docs/requests/T176/production/"
+      ],
+      "tester": [
+        "docs/requests/T176/testing/",
+        "tests/NEngine.Integration.Tests/Host/Static/Ordinary/EmptyDroneBay/",
+        "tests/NEngine.Integration.Tests/Host/Static/Files/Ordinary/EmptyDroneBay/",
+        "tests/NEngine.Integration.Tests/Cli/Ordinary/EmptyDroneBay/",
+        "tests/NEngine.Integration.Tests/Host/Static/Ordinary/WeaponTails/WeaponTailHostLayout.cs",
+        "tests/NEngine.Integration.Tests/Host/Static/Ordinary/WeaponTails/WeaponTailHostOutcome.cs",
+        "tests/NEngine.Integration.Tests/Host/Static/Ordinary/WeaponTails/WeaponTailHostTests.cs",
+        "tests/NEngine.Integration.Tests/Host/Static/Ordinary/WeaponTails/WeaponTailHostFailureTests.cs",
+        "tests/NEngine.Integration.Tests/Host/Static/Ordinary/Groups/GroupHostReferenceTests.cs",
+        "tests/NEngine.Integration.Tests/Host/Static/Ordinary/Groups/GroupHostBindingTests.cs",
+        "tests/NEngine.Integration.Tests/Host/Static/Ordinary/Groups/GroupHostFailureTests.cs",
+        "tests/NEngine.Integration.Tests/Host/Static/Ordinary/Numeric/NumericHostReferenceTests.cs",
+        "tests/NEngine.Integration.Tests/NativeFitting/WeaponTailQualification/WeaponTailAssertions.cs",
+        "tests/NEngine.Integration.Tests/Host/Static/Ordinary/EmptyDroneResources/EmptyDroneHostChecks.cs",
+        "tests/NEngine.Integration.Tests/Host/Static/Ordinary/EmptyDroneResources/EmptyDroneHostBoundaryTests.cs",
+        "tests/NEngine.Integration.Tests/Host/Static/Ordinary/EmptyDroneResources/EmptyDroneResourceHostTests.cs",
+        "tests/NEngine.Integration.Tests/Host/Static/Ordinary/EmptyDroneResources/EmptyDroneHostOwnershipTests.cs",
+        "tests/NEngine.Integration.Tests/Host/Static/Ordinary/EmptyDroneResources/EmptyDroneHostOutputTests.cs",
+        "tests/NEngine.Integration.Tests/Host/Static/Files/Ordinary/EmptyDroneResources/EmptyDroneFileChecks.cs",
+        "tests/NEngine.Integration.Tests/Cli/Ordinary/EveOrdinaryStaticCliTests.cs"
+      ]
+    },
+    "ao_composition": {
+      "identity": {
+        "base": "fb5f5bef10df81c22a31e28dee8b3bcc96cdeb48",
+        "production_head": "0cb7c8694cbf6144abeaf984d86b8b269d02c574",
+        "test_base": "fe648ce2e3ec64277696761b828cca980aa8e512",
+        "test_head": "672fd53577ade8e61ac3b48d2849ea5791bd3805",
+        "head": "672fd53577ade8e61ac3b48d2849ea5791bd3805",
+        "evidence_head": "9aba6f9854af9040f4bf585f5f364735d5381a2b",
+        "producer": "newfitlab-5",
+        "tester": "newfitlab-4",
+        "production_session": "newfitlab-5",
+        "test_session": "newfitlab-4"
+      },
+      "original_test": {
+        "base": "adc6003df1c3220d3b5811846b8058e1cb7c8681",
+        "head": "834f603c5e7b9a2475bc98688ae8e124427b4680"
+      },
+      "inherited_inputs": [
+        {"task": "T175", "base": "8c5bb3161c16637aa78185cc5e8785dc46bf638f", "head": "1a538db42234c60dac92c734086df06dc3fc3845"},
+        {"task": "T174", "base": "cf97c701e3f010a9d0c1eb2c99fde9bc50acc586", "head": "6e1ff663bc75b370c7f11a915f2a99dbb7b42cf7"}
+      ],
+      "dependency_bases": {
+        "T175": "adc6003df1c3220d3b5811846b8058e1cb7c8681",
+        "T174": "6e1ff663bc75b370c7f11a915f2a99dbb7b42cf7"
+      }
+    },
     "kind": "execution",
     "work_kind": "implementation",
     "title": "Scope6默认接线与独立Host/Files/CLI验证",
@@ -4935,7 +4989,7 @@
     "timeout_seconds": 60
   },
   "handoff": {
-    "inputs": ["docs/", "doc/", "AGENTS.md", "ARCHITECTURE.md", "README.md", "LEDGER.json", "scripts/board.py", "scripts/workboard/", "tools/check_handoff.py"],
+    "inputs": ["docs/", "doc/", "AGENTS.md", "ARCHITECTURE.md", "README.md", "LEDGER.json", "scripts/board.py", "scripts/workboard/", "scripts/ao_composition.py", "scripts/ao_delivery.py", "tools/check_handoff.py"],
     "command": ["python", "tools/check_handoff.py"],
     "timeout_seconds": 60
   },
