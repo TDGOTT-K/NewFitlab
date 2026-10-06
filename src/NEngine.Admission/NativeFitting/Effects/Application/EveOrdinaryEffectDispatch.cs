@@ -13,7 +13,8 @@ internal static class EveOrdinaryEffectDispatch
         EveDeclarativeEffectResult? RemoteSensorBoost = null, EveDeclarativeEffectResult? DisruptionSource = null,
         EveDeclarativeEffectResult? RemoteRepair = null, EveDeclarativeEffectResult? WarpDisruption = null,
         EveDeclarativeEffectResult? ScannerSource = null, EveDeclarativeEffectResult? TargetingUtility = null,
-        EveDeclarativeEffectResult? MiningSource = null, EveDeclarativeEffectResult? ExplorationSource = null);
+        EveDeclarativeEffectResult? MiningSource = null, EveDeclarativeEffectResult? ExplorationSource = null,
+        EveDeclarativeEffectResult? BurstJammer = null);
     private static Classification Unsupported(string code = "ORDINARY_SPECIAL_CAPABILITY_UNSUPPORTED")
         => new(EveOrdinaryEffectState.Unsupported, code);
 
@@ -163,6 +164,13 @@ internal static class EveOrdinaryEffectDispatch
             return error is null ? new(EveOrdinaryEffectState.OutsideStaticProjection)
                 : new(EveOrdinaryEffectState.AppliedStatic, ExplorationSource: new(null, error, []));
         }
+        // Burst-jammer source qualification emits no receiving ECM effect and follows the state gate.
+        if (item.CategoryId == 7 && id == 6714)
+        {
+            var error = EveOrdinaryBurstJammers.Validate(plan, item, reference, effect);
+            return error is null ? new(EveOrdinaryEffectState.OutsideStaticProjection)
+                : new(EveOrdinaryEffectState.AppliedStatic, BurstJammer: new(null, error, []));
+        }
         if (item.CategoryId == 7 && AfterGate(id)) return Unsupported();
         if (item.CategoryId == 8 && category == 1
             && (item.GroupId is 394 or 395 or 396 && id == 104 && effect.Name == "fofMissileLaunching"
@@ -204,5 +212,5 @@ internal static class EveOrdinaryEffectDispatch
     private static bool AfterGate(int id)
         => id is 4921 or 6208 or 12126 or 6063 or 4928 or 6484 or 12916
             or 8364
-            or 6476 or 6477 or 6478 or 6479 or 6481 or 6482 or 6513 or 6428 or 6714;
+            or 6476 or 6477 or 6478 or 6479 or 6481 or 6482 or 6513 or 6428;
 }
