@@ -71,6 +71,9 @@ public static class EveOrdinaryEffectApplication
                         : classification.CloakingSkill
                         ? new EveDeclarativeEffectResult(EveDeclarativeEffectPlan.ImperativeCloakingSkill(
                             instances, data, item, effect), null, [])
+                        : classification.CombatDroneSkill
+                        ? new EveDeclarativeEffectResult(EveDeclarativeEffectPlan.ImperativeCombatDroneSkill(
+                            instances, data, item, effect), null, [])
                         : EveDeclarativeEffectExpansion.Compile(instances, data, item.Id, reference.EffectId));
                     bindings.AddRange(result.SemanticBindings);
                     if (result.Expansion is { } expansion)
