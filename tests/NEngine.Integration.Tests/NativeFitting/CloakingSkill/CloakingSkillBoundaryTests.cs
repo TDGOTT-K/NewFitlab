@@ -25,7 +25,7 @@ public sealed class CloakingSkillBoundaryTests
         var actual = EveOrdinaryEffectApplication.CompileWithInstallation(f.Plan, f.Data);
         CloakingSkillReference.Save(f.Output, "native-failure-or-inactive.json", actual);
         CloakingSkillChecks.Coverage(observed.Analysis, actual);
-        var row = Assert.Single(actual.Coverage.Where(c => c.EffectId == 848));
+        var row = Assert.Single(actual.Coverage, c => c.EffectId == 848);
         if (error is null)
         {
             Assert.Null(actual.Error); Assert.NotNull(actual.Plan); Assert.Null(observed.Rejection);
@@ -85,11 +85,13 @@ public sealed class CloakingSkillBoundaryTests
         var empty = EveDeclarativeEffectExpansion.Compile(f.Plan, f.Data, "skill.11579", 848);
         Assert.Null(empty.Error); Assert.Equal(EveDeclarativeEffectState.RequiresAdapter, empty.Expansion!.State);
         Assert.Empty(empty.Expansion.Edges);
-        var rejected = EveNativeGraphAdmission.CompileExpanded(f.Plan, f.Data, [empty.Expansion], []);
+        var rejected = EveNativeGraphAdmission.CompileExpanded(f.Plan, f.Data, [empty.Expansion],
+            [new("module.cloak1", 560, true)]);
         Assert.Null(rejected.Query); Assert.Equal(EveNativeGraphFailure.RequiresAdapter, rejected.Error!.Category);
         var trusted = EveOrdinaryEffectApplication.Compile(f.Plan, f.Data).Plan!;
         CloakingSkillChecks.CloakEdges(CloakingSkillChecks.Cloak(trusted), "module.cloak1");
-        Assert.NotNull(EveNativeGraphAdmission.CompileExpanded(f.Plan, f.Data, trusted.Expansions, []).Query);
+        Assert.NotNull(EveNativeGraphAdmission.CompileExpanded(f.Plan, f.Data, trusted.Expansions,
+            [new("module.cloak1", 560, true)]).Query);
     }
 
     [Theory]
@@ -127,9 +129,9 @@ public sealed class CloakingSkillBoundaryTests
         CloakingSkillReference.Save(f.Output, "native-prerequisite.json", actual);
         Assert.Null(actual.Plan); Assert.Equal("SKILL_REQUIRED", actual.Error!.Code);
         Assert.Contains(actual.Coverage, c => c.Error?.Code == "EVE_CLOAK_SKILL_METADATA");
-        var native = Assert.Single(actual.SkillDiagnostics.Where(d => d.Details.SkillTypeId == 3426));
-        var old = Assert.Single(observed.Analysis.Errors.Where(e => e.Code == "SKILL_REQUIRED"
-            && e.Details!.SkillTypeId == 3426));
+        var native = Assert.Single(actual.SkillDiagnostics, d => d.Details.SkillTypeId == 3426);
+        var old = Assert.Single(observed.Analysis.Errors, e => e.Code == "SKILL_REQUIRED"
+            && e.Details!.SkillTypeId == 3426);
         Assert.Equal(old.Message, native.Message); Assert.Equal(old.InstanceId, native.InstanceId);
         Assert.Equal(old.Details!.FieldPath, native.Details.FieldPath);
         Assert.Equal(old.Details.Used, native.Details.Used); Assert.Equal(old.Details.Limit, native.Details.Limit);

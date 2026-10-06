@@ -24,7 +24,7 @@ internal static class CloakingSkillIdentity
         Assert.Equal(IndexHash, StaticDataFixture.Hash(indexBytes));
         var index = JsonNode.Parse(indexBytes)!;
         var path = Prefix + Run + relative;
-        var entry = Assert.Single(index["files"]!.AsArray().Where(f => f!["path"]!.GetValue<string>() == path))!;
+        var entry = Assert.Single(index["files"]!.AsArray(), f => f!["path"]!.GetValue<string>() == path)!;
         var bytes = File.ReadAllBytes(Path.Combine(ExternalRoot, path));
         Assert.Equal("100644", entry["mode"]!.GetValue<string>());
         Assert.Equal(entry["bytes"]!.GetValue<int>(), bytes.Length);

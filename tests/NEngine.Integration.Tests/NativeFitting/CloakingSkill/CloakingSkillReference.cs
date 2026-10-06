@@ -73,14 +73,20 @@ internal sealed class CloakingSkillReference
 
     internal PublicOutcome Observe()
     {
-        var analysis = Engine.Analyze(Request); Save(output, "public-analysis.json", analysis);
+        EveFitAnalysis? analysis = null; Exception? analyzeFailure = null;
+        try { analysis = Engine.Analyze(Request); }
+        catch (Exception error) { analyzeFailure = error; }
+        Save(output, "public-analysis.json", analysis);
+        Save(output, "public-analyze-failure.json", Failure(analyzeFailure));
         EveCompiledFit compiled;
         try { compiled = new EveFitting(Store, useAnalysisCache: false).Compile(Request); }
         catch (EngineException e)
         {
-            Save(output, "public-compile-failure.json", new { e.Code, e.Message, e.Details, e.Issues });
-            return new(analysis, null, null, e.Code);
+            Save(output, "public-compile-failure.json", Failure(e));
+            Assert.Null(analyzeFailure);
+            return new(Assert.IsType<EveFitAnalysis>(analysis), null, null, e.Code);
         }
+        Assert.Null(analyzeFailure); Assert.NotNull(analysis);
         Save(output, "public-compile-analysis.json", compiled.Analysis);
         Assert.Equal(Json(analysis), Json(compiled.Analysis));
         var snapshot = compiled.ExportGraph(); var direct = compiled.EvaluateBase();
@@ -90,6 +96,13 @@ internal sealed class CloakingSkillReference
         Assert.Equal(Json(direct), Json(exported));
         return new(analysis, snapshot, direct, null);
     }
+
+    private static object? Failure(Exception? error) => error switch
+    {
+        null => null,
+        EngineException e => new { Type = e.GetType().FullName, e.Code, e.Message, e.Details, e.Issues },
+        _ => new { Type = error.GetType().FullName, error.Message }
+    };
 
     internal static string Json(object? value) => JsonSerializer.Serialize(value, Options());
     internal static void Save(string output, string name, object? value)
