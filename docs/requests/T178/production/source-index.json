@@ -1,0 +1,804 @@
+{
+  "schema": 1,
+  "task": "T178",
+  "base": "3ccbedbff2837b02625d25f5937d3890f9154d36",
+  "production_sha": "34e412ef1cac74bbd6c47b1b3e1eaf16d594aeb1",
+  "production_tree": "7a7f5f0548aa06cbce803d8f639a783401265b43",
+  "complete_code_scope": [
+    {
+      "path": "docs/specs/native-ordinary-propulsion.md",
+      "before": [],
+      "after": [
+        "100644 blob 18d1ed87bf6b6298bf13abf2f78941573401185d\tdocs/specs/native-ordinary-propulsion.md"
+      ],
+      "sha256": "78d539e5935aea36915516fddd738bc518d9d4d8bd08c9122840b339668704de"
+    },
+    {
+      "path": "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectApplication.cs",
+      "before": [
+        "100644 blob 099f2caf77d0caf55c88a5c8b94fc07edffa7017\tsrc/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectApplication.cs"
+      ],
+      "after": [
+        "100644 blob 5af696fcf178ff76969b20c3908ee4941edc9bef\tsrc/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectApplication.cs"
+      ],
+      "sha256": "2ed129b69fed88ed18405ad06b7f2f5a2a17062526ae720ae28eb0f16da91bb2"
+    },
+    {
+      "path": "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectDispatch.cs",
+      "before": [
+        "100644 blob 2f4acdc1f1ef6fe592e6bda227fe5d60c6b3b9e2\tsrc/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectDispatch.cs"
+      ],
+      "after": [
+        "100644 blob 01e69e52ba26d4a3bb9f232b6c47e57d8927a4e4\tsrc/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectDispatch.cs"
+      ],
+      "sha256": "89fb55f91b7f9d0837b9520a7f598a3857bb2c7734bbd0c0ac1ed0f0c77674c8"
+    },
+    {
+      "path": "src/NEngine.Admission/NativeFitting/Effects/Declarative/EveDeclarativeEffectModels.cs",
+      "before": [
+        "100644 blob da91b4d6d582b570dd835642fb35d3fd2bac6fef\tsrc/NEngine.Admission/NativeFitting/Effects/Declarative/EveDeclarativeEffectModels.cs"
+      ],
+      "after": [
+        "100644 blob 23e39eef0309aeca5444f66d13c05a7ff7039989\tsrc/NEngine.Admission/NativeFitting/Effects/Declarative/EveDeclarativeEffectModels.cs"
+      ],
+      "sha256": "899c7051a97afd01de930d1f61807c0f62a51506c5b73f11ada500c13ec664dd"
+    },
+    {
+      "path": "src/NEngine.Admission/NativeFitting/Effects/Propulsion/EveOrdinaryPropulsion.cs",
+      "before": [],
+      "after": [
+        "100644 blob 3f53021fae59bbabcf9195d89907bda404bb3dc4\tsrc/NEngine.Admission/NativeFitting/Effects/Propulsion/EveOrdinaryPropulsion.cs"
+      ],
+      "sha256": "38e9d6cfbe0792ef44693467a48bd830c98fd2ff50385eac25229c399ab54074"
+    },
+    {
+      "path": "src/NEngine.Admission/NativeFitting/Effects/Propulsion/EvePropulsionExpansion.cs",
+      "before": [],
+      "after": [
+        "100644 blob e1e2211b4ff0362a388094029b7f8e42b04a9b10\tsrc/NEngine.Admission/NativeFitting/Effects/Propulsion/EvePropulsionExpansion.cs"
+      ],
+      "sha256": "d6df40b3ae068258d3beb9dc5355c2caf2f1b61e90476e638d40b2132be8ddfa"
+    }
+  ],
+  "inherited_consumes": [
+    {
+      "provider": "T177",
+      "allow_candidate": true,
+      "provider_code_pin": "e59ce0f856664efe3466970f2f3aea415788336e",
+      "selected_snapshot": "e59ce0f856664efe3466970f2f3aea415788336e",
+      "declared_scopes": [
+        "src/NEngine.Admission/NativeFitting/Effects/ImperativeSkills/EveImperativeMissileSpecializations.cs",
+        "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectDispatch.cs",
+        "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectApplication.cs",
+        "src/NEngine.Admission/NativeFitting/Effects/Declarative/EveDeclarativeEffectModels.cs"
+      ],
+      "files": [
+        {
+          "path": "src/NEngine.Admission/NativeFitting/Effects/ImperativeSkills/EveImperativeMissileSpecializations.cs",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "6d451f3ee094748fabba08357aaf8f25b9a66f40",
+          "inherited_at_base": true
+        },
+        {
+          "path": "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectDispatch.cs",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "2f4acdc1f1ef6fe592e6bda227fe5d60c6b3b9e2",
+          "inherited_at_base": true
+        },
+        {
+          "path": "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectApplication.cs",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "099f2caf77d0caf55c88a5c8b94fc07edffa7017",
+          "inherited_at_base": true
+        },
+        {
+          "path": "src/NEngine.Admission/NativeFitting/Effects/Declarative/EveDeclarativeEffectModels.cs",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "da91b4d6d582b570dd835642fb35d3fd2bac6fef",
+          "inherited_at_base": true
+        }
+      ],
+      "identity_note": "actual T177 code"
+    },
+    {
+      "provider": "T113",
+      "allow_candidate": false,
+      "provider_code_pin": null,
+      "selected_snapshot": "3ccbedbff2837b02625d25f5937d3890f9154d36",
+      "declared_scopes": [
+        "src/NEngine.Admission/EveStaticData/",
+        "tests/NEngine.Integration.Tests/EveStaticData/StaticDataFixture.cs",
+        "tests/fixtures/eve-static-data/"
+      ],
+      "files": [
+        {
+          "path": "src/NEngine.Admission/EveStaticData/EveCoreMetadata.cs",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "5ec3b8b625eab484264041d384bf901b54388cb9",
+          "inherited_at_base": true
+        },
+        {
+          "path": "src/NEngine.Admission/EveStaticData/EveDataJson.cs",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "965b4e553e5d5e0ac9a121847d5a36eb6ece8517",
+          "inherited_at_base": true
+        },
+        {
+          "path": "src/NEngine.Admission/EveStaticData/EveDataManifest.cs",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "c494feabc0ca90446c757457f27d1cc9840eb276",
+          "inherited_at_base": true
+        },
+        {
+          "path": "src/NEngine.Admission/EveStaticData/EveStaticDataAdmission.cs",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "40ff8a8421caad3cfde15e288ba070b68210b51d",
+          "inherited_at_base": true
+        },
+        {
+          "path": "src/NEngine.Admission/EveStaticData/EveStaticDataModels.cs",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "1cf22a80bcab876891660e5d29155be0e2c062ac",
+          "inherited_at_base": true
+        },
+        {
+          "path": "tests/NEngine.Integration.Tests/EveStaticData/StaticDataFixture.cs",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "ceaa50ca4509383b3a55ea4c98dfaf81460987cd",
+          "inherited_at_base": true
+        },
+        {
+          "path": "tests/fixtures/eve-static-data/files/tests/fixtures/carrier-static-3503375/dogmaAttributes.jsonl",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "db2e0b41b8cf7449da296cd60f464fe54bcb9731",
+          "inherited_at_base": true
+        },
+        {
+          "path": "tests/fixtures/eve-static-data/files/tests/fixtures/carrier-static-3503375/dogmaEffects.jsonl",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "4c1240b5cb7520f496bbaaaf38910e3776960afc",
+          "inherited_at_base": true
+        },
+        {
+          "path": "tests/fixtures/eve-static-data/files/tests/fixtures/carrier-static-3503375/groups.jsonl",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "76ba75c22c358e7aaae85fa1fe108fc476e2a917",
+          "inherited_at_base": true
+        },
+        {
+          "path": "tests/fixtures/eve-static-data/files/tests/fixtures/carrier-static-3503375/provenance.json",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "35925f8118618c53e84c884944ce7afe9e3804f3",
+          "inherited_at_base": true
+        },
+        {
+          "path": "tests/fixtures/eve-static-data/files/tests/fixtures/carrier-static-3503375/typeDogma.jsonl",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "3772e469ae34b04e293bffa93fed1d31194d4bb2",
+          "inherited_at_base": true
+        },
+        {
+          "path": "tests/fixtures/eve-static-data/files/tests/fixtures/carrier-static-3503375/types.jsonl",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "3e191d3591e4231d5432b4c096c898c1a46d291b",
+          "inherited_at_base": true
+        },
+        {
+          "path": "tests/fixtures/eve-static-data/files/tests/fixtures/dogma-bounds-3503375/attributes.jsonl",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "9378daf3fea640c3d87115511c0db56fd1b3eb96",
+          "inherited_at_base": true
+        },
+        {
+          "path": "tests/fixtures/eve-static-data/files/tests/fixtures/dogma-bounds-3503375/provenance.json",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "9d1902c7b255e20039e75e45a534e31c05d3eb6c",
+          "inherited_at_base": true
+        },
+        {
+          "path": "tests/fixtures/eve-static-data/files/tests/fixtures/eve-static-3503375/categories.jsonl",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "b280c1735f7700071b7df96508a3c847fcbed60c",
+          "inherited_at_base": true
+        },
+        {
+          "path": "tests/fixtures/eve-static-data/files/tests/fixtures/eve-static-3503375/dogmaAttributes.jsonl",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "da33934f77721604dc14dd9fc16b5c9dbb930324",
+          "inherited_at_base": true
+        },
+        {
+          "path": "tests/fixtures/eve-static-data/files/tests/fixtures/eve-static-3503375/dogmaEffects.jsonl",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "820fedeb44d55e270f94e5c397de9ecef681e0d6",
+          "inherited_at_base": true
+        },
+        {
+          "path": "tests/fixtures/eve-static-data/files/tests/fixtures/eve-static-3503375/dogmaUnits.jsonl",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "db01d23effd2b708e407447c254d63bf92056e49",
+          "inherited_at_base": true
+        },
+        {
+          "path": "tests/fixtures/eve-static-data/files/tests/fixtures/eve-static-3503375/dynamicItemAttributes.jsonl",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "1c7910fe95a0a81349fbc28080a709ee689c9449",
+          "inherited_at_base": true
+        },
+        {
+          "path": "tests/fixtures/eve-static-data/files/tests/fixtures/eve-static-3503375/fighterAbilities.jsonl",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "2ffc6d4fcd601c11f2141f94fc13d0840c9fa224",
+          "inherited_at_base": true
+        },
+        {
+          "path": "tests/fixtures/eve-static-data/files/tests/fixtures/eve-static-3503375/fighterAbilitiesByType.jsonl",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "be8e4dc1457e27e827f3ba7a99de0a1f61496b76",
+          "inherited_at_base": true
+        },
+        {
+          "path": "tests/fixtures/eve-static-data/files/tests/fixtures/eve-static-3503375/groups.jsonl",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "8a1992f62e0e497b3bbe13bbad04f2a878e16292",
+          "inherited_at_base": true
+        },
+        {
+          "path": "tests/fixtures/eve-static-data/files/tests/fixtures/eve-static-3503375/metaGroups.jsonl",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "83ee5baccc9ada986d3a32421a1b5e4d6e9552fa",
+          "inherited_at_base": true
+        },
+        {
+          "path": "tests/fixtures/eve-static-data/files/tests/fixtures/eve-static-3503375/provenance.json",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "862e643da44ff492e66feaa37b6b6518b2b9754d",
+          "inherited_at_base": true
+        },
+        {
+          "path": "tests/fixtures/eve-static-data/files/tests/fixtures/eve-static-3503375/typeBonus.jsonl",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "6ee7f26f975bdf27be4c04a6d9e64549b067fef8",
+          "inherited_at_base": true
+        },
+        {
+          "path": "tests/fixtures/eve-static-data/files/tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d",
+          "inherited_at_base": true
+        },
+        {
+          "path": "tests/fixtures/eve-static-data/files/tests/fixtures/eve-static-3503375/types.jsonl",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "f38018ba8d44a309f2859ce78bb0da579278cebb",
+          "inherited_at_base": true
+        },
+        {
+          "path": "tests/fixtures/eve-static-data/files/tests/fixtures/online-limit-3503375/attributes.jsonl",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "4dec26d49950eaf04bc7ab20e3b5afe74cc8e679",
+          "inherited_at_base": true
+        },
+        {
+          "path": "tests/fixtures/eve-static-data/files/tests/fixtures/online-limit-3503375/provenance.json",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "976f9b295accb61e26da00a5d64ec2a6f1e509cd",
+          "inherited_at_base": true
+        },
+        {
+          "path": "tests/fixtures/eve-static-data/files/tests/fixtures/static-skills-3503375-v1/categories.jsonl",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "6b1eca01f42b36a10a0a3457afb81b90d336143c",
+          "inherited_at_base": true
+        },
+        {
+          "path": "tests/fixtures/eve-static-data/files/tests/fixtures/static-skills-3503375-v1/dogmaAttributes.jsonl",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "27b6757b2cd44a01714a66ff36778613535131c9",
+          "inherited_at_base": true
+        },
+        {
+          "path": "tests/fixtures/eve-static-data/files/tests/fixtures/static-skills-3503375-v1/dogmaEffects.jsonl",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "50acf519d2477149857aab09c6f87968bb34a248",
+          "inherited_at_base": true
+        },
+        {
+          "path": "tests/fixtures/eve-static-data/files/tests/fixtures/static-skills-3503375-v1/dogmaUnits.jsonl",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "9975980bbe2de28c7458161f138c1374ce550d2d",
+          "inherited_at_base": true
+        },
+        {
+          "path": "tests/fixtures/eve-static-data/files/tests/fixtures/static-skills-3503375-v1/groups.jsonl",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "4cd5ccc247be831a582ad8bff34f395ce3c88a97",
+          "inherited_at_base": true
+        },
+        {
+          "path": "tests/fixtures/eve-static-data/files/tests/fixtures/static-skills-3503375-v1/provenance.json",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "367437731959510d11d885d46b83db2c1ffea6aa",
+          "inherited_at_base": true
+        },
+        {
+          "path": "tests/fixtures/eve-static-data/files/tests/fixtures/static-skills-3503375-v1/typeDogma.jsonl",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "48e02d73c9994bdb8bc9e7827b347637c616db67",
+          "inherited_at_base": true
+        },
+        {
+          "path": "tests/fixtures/eve-static-data/files/tests/fixtures/static-skills-3503375-v1/types.jsonl",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "43198a62917786be1f9cd64b33400c382249c2ce",
+          "inherited_at_base": true
+        },
+        {
+          "path": "tests/fixtures/eve-static-data/manifest.json",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "dbb1bda7874720efb107898e77091af52a576463",
+          "inherited_at_base": true
+        },
+        {
+          "path": "tests/fixtures/eve-static-data/minimal-control.json",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "4420da15856779674f6a98d8c577465fcec94727",
+          "inherited_at_base": true
+        }
+      ],
+      "identity_note": "unchanged accepted provider objects selected at integrated base; not new acceptance"
+    },
+    {
+      "provider": "T114",
+      "allow_candidate": false,
+      "provider_code_pin": null,
+      "selected_snapshot": "3ccbedbff2837b02625d25f5937d3890f9154d36",
+      "declared_scopes": [
+        "src/NEngine.Admission/NativeFitting/Input/",
+        "src/NEngine.Admission/NativeFitting/Instances/",
+        "tests/NEngine.Integration.Tests/NativeFitting/Input/InstanceFixture.cs"
+      ],
+      "files": [
+        {
+          "path": "src/NEngine.Admission/NativeFitting/Input/EveFitInput.cs",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "4641ad417d523ef28244c8e6fa3fbfe81a930a44",
+          "inherited_at_base": true
+        },
+        {
+          "path": "src/NEngine.Admission/NativeFitting/Input/EveFitInstanceAdmission.cs",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "896cbbb17c9d2356ddcb04f0f910f701a42565a5",
+          "inherited_at_base": true
+        },
+        {
+          "path": "src/NEngine.Admission/NativeFitting/Input/EveFitJson.cs",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "5c9ae06c47f42a6ee84bbca18a232fe67270a128",
+          "inherited_at_base": true
+        },
+        {
+          "path": "src/NEngine.Admission/NativeFitting/Instances/EveFitInstanceBuilder.cs",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "21d40aaec149630058571df060b7bd360a24ee5c",
+          "inherited_at_base": true
+        },
+        {
+          "path": "src/NEngine.Admission/NativeFitting/Instances/EveFitInstancePlan.cs",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "927e058c76a102dacce3d08fc08d30b46cda1fa1",
+          "inherited_at_base": true
+        },
+        {
+          "path": "tests/NEngine.Integration.Tests/NativeFitting/Input/InstanceFixture.cs",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "a3c21a3117e97d24536892a6b66343b207df68ab",
+          "inherited_at_base": true
+        }
+      ],
+      "identity_note": "unchanged accepted provider objects selected at integrated base; not new acceptance"
+    },
+    {
+      "provider": "T115",
+      "allow_candidate": false,
+      "provider_code_pin": null,
+      "selected_snapshot": "3ccbedbff2837b02625d25f5937d3890f9154d36",
+      "declared_scopes": [
+        "src/NEngine.Admission/NativeFitting/Effects/Selectors/EveMissileSignatures.cs",
+        "tests/NEngine.Integration.Tests/NativeFitting/Effects/Declarative/EffectFixture.cs"
+      ],
+      "files": [
+        {
+          "path": "src/NEngine.Admission/NativeFitting/Effects/Selectors/EveMissileSignatures.cs",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "f80039cac0a7349bc276071fe4e501ebcbf18c81",
+          "inherited_at_base": true
+        },
+        {
+          "path": "tests/NEngine.Integration.Tests/NativeFitting/Effects/Declarative/EffectFixture.cs",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "34cb34d4e1785beafecb147c562370586abb43e7",
+          "inherited_at_base": true
+        }
+      ],
+      "identity_note": "unchanged accepted provider objects selected at integrated base; not new acceptance"
+    },
+    {
+      "provider": "T127",
+      "allow_candidate": false,
+      "provider_code_pin": null,
+      "selected_snapshot": "3ccbedbff2837b02625d25f5937d3890f9154d36",
+      "declared_scopes": [
+        "tests/NEngine.Integration.Tests/NativeFitting/Reference/FrozenFitReference.cs"
+      ],
+      "files": [
+        {
+          "path": "tests/NEngine.Integration.Tests/NativeFitting/Reference/FrozenFitReference.cs",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "082076dd47f7508a0cfad26db58f3bc532b73335",
+          "inherited_at_base": true
+        }
+      ],
+      "identity_note": "unchanged accepted provider objects selected at integrated base; not new acceptance"
+    },
+    {
+      "provider": "T130",
+      "allow_candidate": false,
+      "provider_code_pin": null,
+      "selected_snapshot": "3ccbedbff2837b02625d25f5937d3890f9154d36",
+      "declared_scopes": [
+        "tests/NEngine.Integration.Tests/NativeFitting/Application/ApplicationFixture.cs"
+      ],
+      "files": [
+        {
+          "path": "tests/NEngine.Integration.Tests/NativeFitting/Application/ApplicationFixture.cs",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "7a1d7e9a185b6056dab22ad8f1e1b7ae3705ac49",
+          "inherited_at_base": true
+        }
+      ],
+      "identity_note": "unchanged accepted provider objects selected at integrated base; not new acceptance"
+    },
+    {
+      "provider": "T131",
+      "allow_candidate": false,
+      "provider_code_pin": null,
+      "selected_snapshot": "3ccbedbff2837b02625d25f5937d3890f9154d36",
+      "declared_scopes": [
+        "src/NEngine.Admission/NativeFitting/Effects/Selectors/EveDeclarativeSelector.cs",
+        "src/NEngine.Admission/NativeFitting/Effects/ImperativeSkills/EveImperativeMissileSkills.cs",
+        "src/NEngine.Admission/NativeFitting/Graph/EveNativeGraphIdentity.cs",
+        "tests/NEngine.Integration.Tests/NativeFitting/Reference/ReferenceProjection.cs"
+      ],
+      "files": [
+        {
+          "path": "src/NEngine.Admission/NativeFitting/Effects/Selectors/EveDeclarativeSelector.cs",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "3bd87ea44dfc517dbdf2bfd8cf627602588bceb2",
+          "inherited_at_base": true
+        },
+        {
+          "path": "src/NEngine.Admission/NativeFitting/Effects/ImperativeSkills/EveImperativeMissileSkills.cs",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "9992ba6f71098986d7506fd81cbf39f28cded300",
+          "inherited_at_base": true
+        },
+        {
+          "path": "src/NEngine.Admission/NativeFitting/Graph/EveNativeGraphIdentity.cs",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "cf7e2be8ef19c9ebfd638f657e7fbdaac7edf4c5",
+          "inherited_at_base": true
+        },
+        {
+          "path": "tests/NEngine.Integration.Tests/NativeFitting/Reference/ReferenceProjection.cs",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "997ba310f281a5f754700767e64dc5a14e07b827",
+          "inherited_at_base": true
+        }
+      ],
+      "identity_note": "unchanged accepted provider objects selected at integrated base; not new acceptance"
+    },
+    {
+      "provider": "T151",
+      "allow_candidate": false,
+      "provider_code_pin": null,
+      "selected_snapshot": "3ccbedbff2837b02625d25f5937d3890f9154d36",
+      "declared_scopes": [
+        "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinarySkillDiagnostics.cs"
+      ],
+      "files": [
+        {
+          "path": "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinarySkillDiagnostics.cs",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "e290aa1472bcb6fa65bfe1c6c3489bf5d06c6122",
+          "inherited_at_base": true
+        }
+      ],
+      "identity_note": "unchanged accepted provider objects selected at integrated base; not new acceptance"
+    },
+    {
+      "provider": "T153",
+      "allow_candidate": false,
+      "provider_code_pin": null,
+      "selected_snapshot": "3ccbedbff2837b02625d25f5937d3890f9154d36",
+      "declared_scopes": [
+        "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectModels.cs"
+      ],
+      "files": [
+        {
+          "path": "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectModels.cs",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "c6aecba8bbdc829911c8c68454b2e8158f06c716",
+          "inherited_at_base": true
+        }
+      ],
+      "identity_note": "unchanged accepted provider objects selected at integrated base; not new acceptance"
+    },
+    {
+      "provider": "T136",
+      "allow_candidate": false,
+      "provider_code_pin": null,
+      "selected_snapshot": "3ccbedbff2837b02625d25f5937d3890f9154d36",
+      "declared_scopes": [
+        "src/NEngine.Admission/NativeFitting/Graph/EveNativeGraphAdmission.cs",
+        "src/NEngine.Admission/NativeFitting/Graph/EveNativeGraphModels.cs",
+        "src/NEngine.Admission/NativeFitting/Graph/Explanation/EveNativeQueryExplanation.cs"
+      ],
+      "files": [
+        {
+          "path": "src/NEngine.Admission/NativeFitting/Graph/EveNativeGraphAdmission.cs",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "cc76eef121f23a2917784e40bf36ac3acec058bb",
+          "inherited_at_base": true
+        },
+        {
+          "path": "src/NEngine.Admission/NativeFitting/Graph/EveNativeGraphModels.cs",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "a35a93d60731d41383dc5b4d75b8bbcad24dcab3",
+          "inherited_at_base": true
+        },
+        {
+          "path": "src/NEngine.Admission/NativeFitting/Graph/Explanation/EveNativeQueryExplanation.cs",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "119d390f29d43b85333e0867d69f9fcca906c86c",
+          "inherited_at_base": true
+        }
+      ],
+      "identity_note": "unchanged accepted provider objects selected at integrated base; not new acceptance"
+    },
+    {
+      "provider": "T134",
+      "allow_candidate": false,
+      "provider_code_pin": null,
+      "selected_snapshot": "3ccbedbff2837b02625d25f5937d3890f9154d36",
+      "declared_scopes": [
+        "src/NEngine.Dogma/DogmaModel.cs"
+      ],
+      "files": [
+        {
+          "path": "src/NEngine.Dogma/DogmaModel.cs",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "1180654cf2c6de866f22f19c551752299dd2e5bb",
+          "inherited_at_base": true
+        }
+      ],
+      "identity_note": "unchanged accepted provider objects selected at integrated base; not new acceptance"
+    },
+    {
+      "provider": "T165",
+      "allow_candidate": false,
+      "provider_code_pin": null,
+      "selected_snapshot": "3ccbedbff2837b02625d25f5937d3890f9154d36",
+      "declared_scopes": [
+        "src/NEngine.Admission/NativeFitting/Graph/Conditional/",
+        "src/NEngine.Admission/NativeFitting/Graph/EveNativeQuery.cs",
+        "src/NEngine.Admission/NativeFitting/Graph/Qualification/EveNativeQuery.Qualification.cs",
+        "src/NEngine.Admission/NativeFitting/Graph/Qualification/EveNativeQualificationRootPlan.cs",
+        "src/NEngine.Admission/NativeFitting/Graph/Qualification/EveNativeQualificationSession.cs",
+        "src/NEngine.Admission/NativeFitting/Graph/Explanation/EveNativeQuery.Explain.cs"
+      ],
+      "files": [
+        {
+          "path": "src/NEngine.Admission/NativeFitting/Graph/Conditional/EveNativeConditionalSession.cs",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "5f60ffa4d9b9a28210c1d2a181bd86f333629eab",
+          "inherited_at_base": true
+        },
+        {
+          "path": "src/NEngine.Admission/NativeFitting/Graph/Conditional/EveNativeQuery.Conditional.cs",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "deb2e46436a55786bef12f288d3180809df7c6d2",
+          "inherited_at_base": true
+        },
+        {
+          "path": "src/NEngine.Admission/NativeFitting/Graph/Conditional/EveNativeReloadRootSpan.cs",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "b9630ea57eea404d6c03a35fb7a7048ae698687c",
+          "inherited_at_base": true
+        },
+        {
+          "path": "src/NEngine.Admission/NativeFitting/Graph/EveNativeQuery.cs",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "da7e19a41f3b199812289e2d19c1be8a109be0d4",
+          "inherited_at_base": true
+        },
+        {
+          "path": "src/NEngine.Admission/NativeFitting/Graph/Qualification/EveNativeQuery.Qualification.cs",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "82fabdc958521bb6e7cbb9d39b473596f0f47b10",
+          "inherited_at_base": true
+        },
+        {
+          "path": "src/NEngine.Admission/NativeFitting/Graph/Qualification/EveNativeQualificationRootPlan.cs",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "86813e474a4fc2c94283ef9a3d53c658760b016f",
+          "inherited_at_base": true
+        },
+        {
+          "path": "src/NEngine.Admission/NativeFitting/Graph/Qualification/EveNativeQualificationSession.cs",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "ee08a9708bdf8d67fd16b335873c78e6894bbc7b",
+          "inherited_at_base": true
+        },
+        {
+          "path": "src/NEngine.Admission/NativeFitting/Graph/Explanation/EveNativeQuery.Explain.cs",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "72512dc9e0e82ec487e05c544b137c2b990894e7",
+          "inherited_at_base": true
+        }
+      ],
+      "identity_note": "unchanged accepted provider objects selected at integrated base; not new acceptance"
+    },
+    {
+      "provider": "T176",
+      "allow_candidate": false,
+      "provider_code_pin": null,
+      "selected_snapshot": "3ccbedbff2837b02625d25f5937d3890f9154d36",
+      "declared_scopes": [
+        "src/NEngine.Host/Static/Ordinary/EveOrdinaryStaticService.cs"
+      ],
+      "files": [
+        {
+          "path": "src/NEngine.Host/Static/Ordinary/EveOrdinaryStaticService.cs",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "88ea70a836a8d25d4bc8ec3dd74b97d068e77d76",
+          "inherited_at_base": true
+        }
+      ],
+      "identity_note": "unchanged accepted provider objects selected at integrated base; not new acceptance"
+    },
+    {
+      "provider": "T170",
+      "allow_candidate": false,
+      "provider_code_pin": null,
+      "selected_snapshot": "3ccbedbff2837b02625d25f5937d3890f9154d36",
+      "declared_scopes": [
+        "src/NEngine.Host/Static/Ordinary/Output/EveOrdinaryStaticOutput.cs",
+        "src/NEngine.Host/Static/Ordinary/Output/EveOrdinaryStaticExplanationOutput.cs"
+      ],
+      "files": [
+        {
+          "path": "src/NEngine.Host/Static/Ordinary/Output/EveOrdinaryStaticOutput.cs",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "2bb64aa5caba489b55fb430985a8a8e887fb6376",
+          "inherited_at_base": true
+        },
+        {
+          "path": "src/NEngine.Host/Static/Ordinary/Output/EveOrdinaryStaticExplanationOutput.cs",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "0949440b613a6043433dba9c0d567c61266adc16",
+          "inherited_at_base": true
+        }
+      ],
+      "identity_note": "unchanged accepted provider objects selected at integrated base; not new acceptance"
+    }
+  ],
+  "compiled_outputs": [
+    {
+      "path": "C:\\AO-T178-newfitlab-3\\author\\src\\NEngine.Admission\\bin\\Release\\net10.0\\NEngine.Admission.deps.json",
+      "bytes": 1751,
+      "sha256": "d024d06b2dd8e6b2cb10f2ab4e33d1f30d3ccd47d624b0c60d89c464b5cdd55c"
+    },
+    {
+      "path": "C:\\AO-T178-newfitlab-3\\author\\src\\NEngine.Admission\\bin\\Release\\net10.0\\NEngine.Admission.dll",
+      "bytes": 446464,
+      "sha256": "720073f0933023fde95083de1b4e1987a2505521cdd93437c75f252f5c2e7787"
+    },
+    {
+      "path": "C:\\AO-T178-newfitlab-3\\author\\src\\NEngine.Admission\\bin\\Release\\net10.0\\NEngine.Admission.pdb",
+      "bytes": 112324,
+      "sha256": "e6ce53634565277c592506f133e2f23f8753aab21207196375713cc2a22ce843"
+    },
+    {
+      "path": "C:\\AO-T178-newfitlab-3\\author\\src\\NEngine.Host\\bin\\Release\\net10.0\\NEngine.Host.deps.json",
+      "bytes": 3083,
+      "sha256": "02df10ca6436548f6ba1df30f69df62fbf593a7af20adf8b8f993ba80e0c75d6"
+    },
+    {
+      "path": "C:\\AO-T178-newfitlab-3\\author\\src\\NEngine.Host\\bin\\Release\\net10.0\\NEngine.Host.dll",
+      "bytes": 147456,
+      "sha256": "8a5be834e74f8f98783c5ce527f54446d567639714fafc53c6608dcd68fb178f"
+    },
+    {
+      "path": "C:\\AO-T178-newfitlab-3\\author\\src\\NEngine.Host\\bin\\Release\\net10.0\\NEngine.Host.pdb",
+      "bytes": 26676,
+      "sha256": "2b12254880fe7445ab0cb54e02e6175974b385d27b17298c7915e77d082b42f8"
+    }
+  ],
+  "contract": "6d7462ed23d72cf5616ee522cad16ce9927bc9d2",
+  "mapping_scope": "all six production source/spec paths and every declared provider Git leaf; transport metadata excluded"
+}

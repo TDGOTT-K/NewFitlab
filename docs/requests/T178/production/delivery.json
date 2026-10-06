@@ -1,0 +1,223 @@
+{
+  "schema": 1,
+  "task": "T178",
+  "producer": "newfitlab-3",
+  "session_link": "ao://sessions/newfitlab/newfitlab-3",
+  "base": "3ccbedbff2837b02625d25f5937d3890f9154d36",
+  "production_sha": "34e412ef1cac74bbd6c47b1b3e1eaf16d594aeb1",
+  "production_tree": "7a7f5f0548aa06cbce803d8f639a783401265b43",
+  "worktree": "C:\\AO-T178-newfitlab-3\\author",
+  "branch": "ao/newfitlab-3/t178",
+  "contract": "6d7462ed23d72cf5616ee522cad16ce9927bc9d2",
+  "source_writes": "STOPPED",
+  "code_scope": [
+    {
+      "path": "docs/specs/native-ordinary-propulsion.md",
+      "before": [],
+      "after": [
+        "100644 blob 18d1ed87bf6b6298bf13abf2f78941573401185d\tdocs/specs/native-ordinary-propulsion.md"
+      ],
+      "sha256": "78d539e5935aea36915516fddd738bc518d9d4d8bd08c9122840b339668704de"
+    },
+    {
+      "path": "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectApplication.cs",
+      "before": [
+        "100644 blob 099f2caf77d0caf55c88a5c8b94fc07edffa7017\tsrc/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectApplication.cs"
+      ],
+      "after": [
+        "100644 blob 5af696fcf178ff76969b20c3908ee4941edc9bef\tsrc/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectApplication.cs"
+      ],
+      "sha256": "2ed129b69fed88ed18405ad06b7f2f5a2a17062526ae720ae28eb0f16da91bb2"
+    },
+    {
+      "path": "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectDispatch.cs",
+      "before": [
+        "100644 blob 2f4acdc1f1ef6fe592e6bda227fe5d60c6b3b9e2\tsrc/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectDispatch.cs"
+      ],
+      "after": [
+        "100644 blob 01e69e52ba26d4a3bb9f232b6c47e57d8927a4e4\tsrc/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectDispatch.cs"
+      ],
+      "sha256": "89fb55f91b7f9d0837b9520a7f598a3857bb2c7734bbd0c0ac1ed0f0c77674c8"
+    },
+    {
+      "path": "src/NEngine.Admission/NativeFitting/Effects/Declarative/EveDeclarativeEffectModels.cs",
+      "before": [
+        "100644 blob da91b4d6d582b570dd835642fb35d3fd2bac6fef\tsrc/NEngine.Admission/NativeFitting/Effects/Declarative/EveDeclarativeEffectModels.cs"
+      ],
+      "after": [
+        "100644 blob 23e39eef0309aeca5444f66d13c05a7ff7039989\tsrc/NEngine.Admission/NativeFitting/Effects/Declarative/EveDeclarativeEffectModels.cs"
+      ],
+      "sha256": "899c7051a97afd01de930d1f61807c0f62a51506c5b73f11ada500c13ec664dd"
+    },
+    {
+      "path": "src/NEngine.Admission/NativeFitting/Effects/Propulsion/EveOrdinaryPropulsion.cs",
+      "before": [],
+      "after": [
+        "100644 blob 3f53021fae59bbabcf9195d89907bda404bb3dc4\tsrc/NEngine.Admission/NativeFitting/Effects/Propulsion/EveOrdinaryPropulsion.cs"
+      ],
+      "sha256": "38e9d6cfbe0792ef44693467a48bd830c98fd2ff50385eac25229c399ab54074"
+    },
+    {
+      "path": "src/NEngine.Admission/NativeFitting/Effects/Propulsion/EvePropulsionExpansion.cs",
+      "before": [],
+      "after": [
+        "100644 blob e1e2211b4ff0362a388094029b7f8e42b04a9b10\tsrc/NEngine.Admission/NativeFitting/Effects/Propulsion/EvePropulsionExpansion.cs"
+      ],
+      "sha256": "d6df40b3ae068258d3beb9dc5355c2caf2f1b61e90476e638d40b2132be8ddfa"
+    }
+  ],
+  "source_index": {
+    "path": "docs/requests/T178/production/source-index.json",
+    "sha256": "a6c75f3ee9ba2e105c89f32a97bd82b348ce5043a921c056ff0890b082d8a058"
+  },
+  "prepare": {
+    "receipt": "C:\\AO-T178-newfitlab-3\\author\\.tools\\environment\\current.json",
+    "receipt_sha256": "5a1b942ea5d7d0533036e282555dca44ea76fbd380df0adcc5a316ce947fc84e",
+    "raw_receipt": "C:\\AO-T178-newfitlab-3\\author\\.tools\\environment\\644ee14c959f4e9ba64a9165148d1fc1\\result.json",
+    "raw_receipt_sha256": "5a1b942ea5d7d0533036e282555dca44ea76fbd380df0adcc5a316ce947fc84e",
+    "restore_log": "C:\\AO-T178-newfitlab-3\\author\\.tools\\environment\\644ee14c959f4e9ba64a9165148d1fc1\\restore.log",
+    "restore_log_sha256": "2f21b5e7dbf8bdda810ec55635dd0e3391bee8ba1df3c727186bd7f55e1a388e",
+    "sdk_version": "10.0.401",
+    "passed": true,
+    "locks_unchanged": true,
+    "execution": {
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 4.437,
+      "executable": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\dotnet.exe"
+    }
+  },
+  "compiles": [
+    {
+      "receipt": "C:\\AO-T178-newfitlab-3\\author\\artifacts\\probes\\8926943912ca4e76849cc50e5fef37c2\\result.json",
+      "receipt_sha256": "f8e024fcb0fe03fcf97a8c459771fada312613eb5e845386a1873db760f3138e",
+      "log": "C:\\AO-T178-newfitlab-3\\author\\artifacts\\probes\\8926943912ca4e76849cc50e5fef37c2\\output.log",
+      "log_sha256": "e6096cf7670001a055e6eb9fafe1ba8848cf304d608974406fdcfd8ca3a53cd1",
+      "log_hash_matches_receipt": true,
+      "streams": "original combined stdout/stderr preserved by existing Job runner",
+      "machine_log_decoding": "strict UTF-8 after original bytes/receipt retained",
+      "project": "src/NEngine.Host/NEngine.Host.csproj",
+      "command": [
+        "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\dotnet.exe",
+        "build",
+        "src/NEngine.Host/NEngine.Host.csproj",
+        "--no-restore",
+        "-c",
+        "Release",
+        "-m:1",
+        "-p:UseSharedCompilation=false",
+        "-nodeReuse:false"
+      ],
+      "actual_head": "34e412ef1cac74bbd6c47b1b3e1eaf16d594aeb1",
+      "passed": true,
+      "execution": {
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 6.828,
+        "executable": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\dotnet.exe"
+      },
+      "warnings": 0,
+      "errors": 0,
+      "source_before_digest": "50095171d55d8ce89ee0433788f05bfcd864dd23fb0a77d9da0d098f02061804",
+      "source_after_digest": "50095171d55d8ce89ee0433788f05bfcd864dd23fb0a77d9da0d098f02061804",
+      "source_files": 13751,
+      "pre_post_identical": true,
+      "resource_receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\a29d16fb54a44b1f909825866a3839db.json",
+      "resource_receipt_sha256": "c141f645897b3f49a66cd2e64a6d8715959f55d1349f2d1e949cd4193701cb28",
+      "resource_state": "finished",
+      "acceptance_evidence": false
+    },
+    {
+      "receipt": "C:\\AO-T178-newfitlab-3\\author\\artifacts\\probes\\c87c44d30d274ab18812c11c5eb27fc1\\result.json",
+      "receipt_sha256": "8def37767eee742d3907800fdb6463d3945fc7e75da0008fc6974371d6714c58",
+      "log": "C:\\AO-T178-newfitlab-3\\author\\artifacts\\probes\\c87c44d30d274ab18812c11c5eb27fc1\\output.log",
+      "log_sha256": "3e86574cbb8107573cbf8c3a4b3e332cda623641184b5ca2499ae1010e198049",
+      "log_hash_matches_receipt": true,
+      "streams": "original combined stdout/stderr preserved by existing Job runner",
+      "machine_log_decoding": "strict UTF-8 after original bytes/receipt retained",
+      "project": "src/NEngine.Admission/NEngine.Admission.csproj",
+      "command": [
+        "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\dotnet.exe",
+        "build",
+        "src/NEngine.Admission/NEngine.Admission.csproj",
+        "--no-restore",
+        "-c",
+        "Release",
+        "-m:1",
+        "-p:UseSharedCompilation=false",
+        "-nodeReuse:false"
+      ],
+      "actual_head": "34e412ef1cac74bbd6c47b1b3e1eaf16d594aeb1",
+      "passed": true,
+      "execution": {
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 12.344,
+        "executable": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\dotnet.exe"
+      },
+      "warnings": 0,
+      "errors": 0,
+      "source_before_digest": "50095171d55d8ce89ee0433788f05bfcd864dd23fb0a77d9da0d098f02061804",
+      "source_after_digest": "50095171d55d8ce89ee0433788f05bfcd864dd23fb0a77d9da0d098f02061804",
+      "source_files": 13751,
+      "pre_post_identical": true,
+      "resource_receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\30efe28c5b1c4b69a4800de6b31cb2da.json",
+      "resource_receipt_sha256": "2b415bf1cc9817cfe453a9cea35648f023b9af8c9e71f12c1c1ec7a5e1df14b3",
+      "resource_state": "finished",
+      "acceptance_evidence": false
+    }
+  ],
+  "tool_runtime_identity": {
+    "actual_build_executable": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\dotnet.exe",
+    "executable_bytes": 167208,
+    "executable_sha256": "21a46f1e5235cf4e844b9de5429f0e198b9c97a41f0503a66442f1d639ca3ee6",
+    "sdk_version": "10.0.401",
+    "msbuild_runtimeconfig": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\sdk\\10.0.401\\MSBuild.runtimeconfig.json",
+    "runtimeconfig_sha256": "c65e4823708bb8473a9933653e8f7b3114b6820aadcca88edf3fea57c7c033c7",
+    "declared_runtime": {
+      "runtimeOptions": {
+        "tfm": "net10.0",
+        "framework": {
+          "name": "Microsoft.NETCore.App",
+          "version": "10.0.12"
+        },
+        "configProperties": {
+          "System.Reflection.Metadata.MetadataUpdater.IsSupported": false,
+          "System.Runtime.Serialization.EnableUnsafeBinaryFormatterSerialization": false
+        }
+      }
+    },
+    "compiler_native_load_trace": "not collected by minimal project build; no new source-proof or loader claim"
+  },
+  "t177": {
+    "production_sha": "e59ce0f856664efe3466970f2f3aea415788336e",
+    "allow_candidate": true,
+    "original_helper_blob": "6d451f3ee094748fabba08357aaf8f25b9a66f40",
+    "helper_at_production": [
+      "100644 blob 6d451f3ee094748fabba08357aaf8f25b9a66f40\tsrc/NEngine.Admission/NativeFitting/Effects/ImperativeSkills/EveImperativeMissileSpecializations.cs"
+    ],
+    "consumed_base_objects_exactly_match": true,
+    "final_acceptance_not_required_for_development": true
+  },
+  "successor_interface": {
+    "classification": "EveDeclarativeEffectResult? Propulsion carries the same once-bound result",
+    "binder": "internal EveOrdinaryPropulsion.Bind(plan,data,module,effect): ordered explicit attribute/unit validation",
+    "factory": "internal EveDeclarativeEffectPlan.Propulsion(plan,data,module,ship,effect): original typed identities",
+    "edges": "original mass, velocity(post_multiply), optional MWD signature; 2/3 edges, ResolvedTargets",
+    "formula": "Add(1,Divide(Multiply(Slot(module,20),Slot(module,567)),Multiply(100,Slot(ship,4))))",
+    "references": "3 RequirePositive slots use final graph values; no public Formula/state authority",
+    "generic_empty": "RequiresAdapter preserved; specialization/damage/resource/pilot branches unchanged"
+  },
+  "reference": {
+    "b_package": "080de430ab3d987d2c6cbe444e902235e8300cfb",
+    "index_sha256": "0060bbe1054cf271507ae63caeb830482c32688c6e0a92a1d36a8392d233f8b5",
+    "boundary": "92 Compile/16 formula standalone helper observations; no full-fitting success/capture approval inferred"
+  },
+  "tests_authored": false,
+  "full_fitting_verified": false,
+  "capture_executed": false,
+  "published": false,
+  "accepted": false,
+  "independent_review_and_testing_required": true,
+  "metadata_lineage": "This delivery describes actual compiled code34e412; committing it makes a separate metadata descendant. Its actual commit/blob/SHA is reported externally, without a self-SHA cycle."
+}
