@@ -25,6 +25,7 @@ parser.add_argument("--expected-count", type=int)
 parser.add_argument("--capture-success", action="store_true")
 parser.add_argument("--fixture-cases", type=int)
 parser.add_argument("--prior-output-bytes", type=int, default=0)
+parser.add_argument("--readonly-store-root")
 args = parser.parse_args()
 LIMIT = 256 * 1024 * 1024
 RUNTIME = ROOT / "docs/requests/T191/testing/runtime"
@@ -99,6 +100,7 @@ if args.action == "test":
 sdk, version = sdk_executable(ROOT)
 environment = checkout_environment(ROOT, sdk)
 environment["NENGINE_CAPTURE_SUCCESS"] = "1" if args.capture_success else "0"
+environment["T191_READONLY_STORE_ROOT"] = args.readonly_store_root or ""
 run = ROOT / "artifacts/T191" / (args.action + "-" + uuid.uuid4().hex)
 run.mkdir(parents=True)
 environment["T191_OUTPUT_LIMIT"] = str(128 * 1024 * 1024)
@@ -124,6 +126,7 @@ result.update(actual_head=args.head, head_after=head(), command=command, root=st
               sdk_version=version, free_before=free_before, free_after=shutil.disk_usage(ROOT).free,
               slot=str(slot.path), expected_count=args.expected_count, counts=counts,
               fixture_cases=args.fixture_cases, fixture_limit_bytes=128 * 1024 * 1024,
+              readonly_store_root=args.readonly_store_root,
               capture_success=args.capture_success, output_limit_bytes=LIMIT,
               prior_output_bytes=args.prior_output_bytes,
               runtime_new_bytes=size(RUNTIME) - baseline, run_bytes_before_receipt=size(run))

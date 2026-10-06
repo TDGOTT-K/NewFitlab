@@ -20,15 +20,21 @@ FIELDS = ("electronicChance", "propulsionChance", "disallowAutoRepeat", "isAssis
 parser = argparse.ArgumentParser()
 parser.add_argument("--last-five", action="store_true")
 parser.add_argument("--first-three", action="store_true")
+parser.add_argument("--remaining-two", action="store_true")
 args = parser.parse_args()
 if args.last_five:
     METHOD = ("NEngine.Integration.Tests.NativeFitting.WarpSources.WarpSourceRecordingTests."
               "Last_five_unclosed_metadata_sources_keep_all_original_assertions")
     FIELDS = ("falloffAttributeID", "resistanceAttributeID", "fittingUsageChanceAttributeID", "group", "direct-skill")
 assert not args.first_three or args.last_five
+assert not args.remaining_two or args.last_five
+assert not (args.first_three and args.remaining_two)
 test_filter = "FullyQualifiedName=" + METHOD
 if args.first_three:
     FIELDS = FIELDS[:3]
+    test_filter += "&(" + "|".join("DisplayName~" + field for field in FIELDS) + ")"
+if args.remaining_two:
+    FIELDS = FIELDS[3:]
     test_filter += "&(" + "|".join("DisplayName~" + field for field in FIELDS) + ")"
 sdk, version = sdk_executable(ROOT)
 environment = checkout_environment(ROOT, sdk)

@@ -97,14 +97,14 @@ internal sealed class WarpSourceFixture : IDisposable
         var directory = Path.Combine(shared, "store");
         var sourcePath = Path.Combine(shared, "source-lock.json");
         var contentPath = Path.Combine(shared, "sealed-content.txt");
-        if (File.Exists(sourcePath))
+        var readonlyRoot = Environment.GetEnvironmentVariable("T191_READONLY_STORE_ROOT");
+        if (string.IsNullOrEmpty(readonlyRoot) && File.Exists(sourcePath))
         {
             var prior = JsonSerializer.Deserialize<SdeSourceLock>(File.ReadAllBytes(sourcePath))!;
             Assert.Equal(contentKey, File.ReadAllText(contentPath));
             Assert.Equal(prior.Sha256, SdeCompiler.FileHash(archive));
             return new(directory, archive, prior.Sha256);
         }
-        Directory.CreateDirectory(shared);
         var tables = new SortedDictionary<string, SortedDictionary<int, string>>(StringComparer.Ordinal);
         foreach (var (path, bytes) in Files.Content)
         {
@@ -129,14 +129,16 @@ internal sealed class WarpSourceFixture : IDisposable
                 using var writer = new StreamWriter(entry.Open(), new UTF8Encoding(false));
                 foreach (var line in rows.Values) writer.WriteLine(line);
             }
-        WarpSourceBudget.Write(archive, packed.ToArray());
-        using var read = ZipFile.OpenRead(archive);
+        var archiveBytes = packed.ToArray();
+        using var read = new ZipArchive(new MemoryStream(archiveBytes), ZipArchiveMode.Read);
         var source = new SdeSourceLock { Dataset = "eve-online-sde", BuildNumber = 3503375,
             ReleaseDate = "2026-09-10T11:09:04Z", Format = "jsonl-zip",
             SourceUrl = "https://example.invalid/t191-original-record-union",
-            ReleaseMetadataUrl = "https://example.invalid/fixture", Bytes = new FileInfo(archive).Length,
-            Sha256 = SdeCompiler.FileHash(archive), ZipEntries = read.Entries.Count,
+            ReleaseMetadataUrl = "https://example.invalid/fixture", Bytes = archiveBytes.Length,
+            Sha256 = StaticDataFixture.Hash(archiveBytes), ZipEntries = read.Entries.Count,
             ExpandedBytes = read.Entries.Sum(e => e.Length), Sha256Provenance = "Original31 or labelled variant." };
+        if (!string.IsNullOrEmpty(readonlyRoot)) return ReadonlyImport(readonlyRoot, contentKey, source);
+        WarpSourceBudget.Write(archive, archiveBytes);
         // Frozen Import writes normalized rows plus index/names/coverage. Reserve their conservative
         // bound: escaped source strings <=6x UTF8, normalized rows <=1x, and fixed metadata <=1KiB/row.
         var importBound = checked(8 * source.ExpandedBytes + 1024L * tables.Sum(t => t.Value.Count) + 131072);
@@ -147,6 +149,32 @@ internal sealed class WarpSourceFixture : IDisposable
         WarpSourceBudget.Write(contentPath, Encoding.UTF8.GetBytes(contentKey));
         WarpSourceBudget.Write(sourcePath, JsonSerializer.SerializeToUtf8Bytes(source));
         WarpSourceBudget.RetainWrittenImport(importBound, importedBytes);
+        return new(directory, archive, source.Sha256);
+    }
+
+    private static Import ReadonlyImport(string root, string contentKey, SdeSourceLock source)
+    {
+        var (caseName, manifestHash) = contentKey switch
+        {
+            "14cb8c08681b3630caa963a0306028a1cedd7c8bf5f909601a4289655a1cecd6" =>
+                ("metadata-group-7c4ffce6b38349c9ad174392a1616447",
+                 "6f673fd44b9e733153183124a35461180ae7f220a19d93077ca88dcd141aa212"),
+            "2a25a061f091731cb4dc4db86a076203f0b97aa0ed81fab92d9a023d18320655" =>
+                ("metadata-direct-skill-931c3f2828d94df5b158dfbbdae30540",
+                 "50c209bbf838f3f410f58d0c876319f528b7b013a0c5dab5520c8492646e22b1"),
+            _ => throw new InvalidOperationException("Readonly T191 store requires one of the two reviewed full keys.")
+        };
+        var archived = Path.Combine(Path.GetFullPath(root), caseName);
+        var directory = Path.Combine(archived, "store");
+        var archive = Path.Combine(archived, "store-input.zip");
+        var manifestPath = Path.Combine(directory, "manifest.json");
+        Assert.Equal(manifestHash, SdeCompiler.FileHash(manifestPath));
+        var manifest = NEngine.Core.Wire.Read<SdeManifest>(manifestPath);
+        Assert.Equal(source, manifest.Source);
+        Assert.Equal(source.Bytes, new FileInfo(archive).Length);
+        Assert.Equal(source.Sha256, SdeCompiler.FileHash(archive));
+        // Store() always constructs a fresh SdeStore, retaining every original table/index/coverage hash check.
+        // Each fixture retains its own freshly admitted Data, Records, instances and live Same assertions.
         return new(directory, archive, source.Sha256);
     }
 
