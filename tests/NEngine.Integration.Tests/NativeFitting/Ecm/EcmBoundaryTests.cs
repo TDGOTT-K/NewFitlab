@@ -4,6 +4,7 @@ using NEngine.Core;
 using NEngine.Core.Dogma;
 using NEngine.Integration.Tests.NativeFitting.Effects.Declarative;
 using NEngine.Integration.Tests.NativeFitting.Input;
+using NEngine.Integration.Tests.EveStaticData;
 using Xunit;
 
 namespace NEngine.Integration.Tests.NativeFitting.Ecm;
@@ -184,10 +185,19 @@ public sealed class EcmBoundaryTests
     [Fact]
     public void Unrecognized_empty_declaration_and_public_generic_adapter_stay_rejected()
     {
-        using var fixture = new EffectFixture(EffectFixture.Control(999998, []),
-            EffectFixture.Request());
+        var files = EffectFixture.Control(999998, []);
+        var rows = StaticDataFixture.Lines(files.Content[StaticDataFixture.MainPath("typeDogma")])
+            .Select(line => JsonNode.Parse(line)!.AsObject()).ToArray();
+        rows.Single(row => row["_key"]!.GetValue<int>() == 20)["dogmaEffects"] = new JsonArray(
+            new JsonObject { ["effectID"] = 999998, ["isDefault"] = true });
+        InstanceFixture.Rows(files, "typeDogma", rows);
+        using var fixture = new EffectFixture(files, InstanceFixture.BasicRequest());
         var result = EveOrdinaryEffectApplication.Compile(fixture.Plan, fixture.Data);
         Assert.Null(result.Plan); Assert.Equal("IMPERATIVE_EFFECT_ADAPTER_MISSING", result.Error!.Code);
+        var row = Assert.Single(result.Coverage, c => c.SourceId == "module.a" && c.EffectId == 999998);
+        Assert.Equal(EveOrdinaryEffectState.Unsupported, row.State); Assert.Null(row.TargetCount);
+        Assert.Same(result.Error, row.Error);
+        Assert.Same(fixture.Data.Effects.Single(e => e.Record.Id == 999998).Record, row.EffectSource);
         var generic = EveDeclarativeEffectExpansion.Compile(fixture.Plan, fixture.Data, "module.a", 999998);
         Assert.Null(generic.Error); Assert.Equal(EveDeclarativeEffectState.RequiresAdapter,
             generic.Expansion!.State); Assert.Empty(generic.Expansion.Edges);
