@@ -11,7 +11,7 @@ namespace NEngine.Integration.Tests.NativeFitting.Nullifiers;
 
 internal static class NullifierRecording
 {
-    internal static void Save(NullifierFixture fixture)
+    internal static void Save(NullifierFixture fixture, NullifierCaptureFiles files)
     {
         var data = fixture.Data;
         if (data is null) return; // Admission has not produced data; complete raw inputs are already saved.
@@ -19,7 +19,7 @@ internal static class NullifierRecording
         string Write(string name, object? value)
         {
             var path = Path.Combine(fixture.Output, name);
-            using (var file = File.Create(path)) JsonSerializer.Serialize(file, value, options);
+            using (var file = files.Open(name)) JsonSerializer.Serialize(file, value, options);
             using var read = File.OpenRead(path);
             return Convert.ToHexStringLower(SHA256.HashData(read));
         }

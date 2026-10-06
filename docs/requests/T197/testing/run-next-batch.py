@@ -24,6 +24,8 @@ root = Path.cwd()
 sdk, version = sdk_executable(root)
 environment = stored_environment(root)
 environment["NENGINE_CAPTURE_SUCCESS"] = "0"
+if args.group == "affected-default":
+    environment["NENGINE_T197_FAILURE_LIMIT_BYTES"] = str(64 * 1024 * 1024)
 head = git(root, "rev-parse", "HEAD").strip()
 scope = root / "tests/NEngine.Integration.Tests/NativeFitting/Nullifiers"
 producer_paths = ["Effects/Application/EveOrdinaryEffectApplication.cs",
@@ -245,7 +247,10 @@ finally:
                                + receipt["log_trx_bytes"])
     receipt["cumulative_output_bytes"] = prior + receipt["output_bytes"]
     if args.kind == "test" and args.group == "affected-default":
-        receipt["failure_capture_may_be_incomplete"] = bool(receipt.get("stop_reason"))
+        markers = [str(p.relative_to(root)) for parent in receipt["new_outputs"]
+                   for p in (root / parent).rglob("capture-incomplete.txt")]
+        receipt["capture_incomplete_markers"] = markers
+        receipt["failure_capture_may_be_incomplete"] = bool(receipt.get("stop_reason") or markers)
         receipt["passed"] &= receipt["output_bytes"] < 64 * 1024 * 1024
     receipt["passed"] &= receipt["cumulative_output_bytes"] < limit
     receipt["free_after"] = shutil.disk_usage(root).free

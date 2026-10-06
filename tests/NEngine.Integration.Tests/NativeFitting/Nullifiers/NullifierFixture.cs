@@ -286,23 +286,23 @@ internal sealed class NullifierFixture
     {
         Directory.CreateDirectory(Output);
         File.WriteAllText(Path.Combine(Output, "failure.txt"), error.ToString());
+        var capture = new NullifierCaptureFiles(Output);
         foreach (var (path, bytes) in Files.Content)
         {
-            var destination = Path.Combine(Output, "input", path);
-            Directory.CreateDirectory(Path.GetDirectoryName(destination)!); File.WriteAllBytes(destination, bytes);
+            capture.Bytes(Path.Combine("input", path), bytes);
         }
-        File.WriteAllBytes(Path.Combine(Output, "request.json"), Input);
-        File.WriteAllBytes(Path.Combine(Output, "manifest.json"), Files.ManifestBytes);
-        File.WriteAllText(Path.Combine(Output, "public.json"), Json(new
+        capture.Bytes("request.json", Input);
+        capture.Bytes("manifest.json", Files.ManifestBytes);
+        capture.Text("public.json", Json(new
         {
             Observed?.Analysis, Observed?.Snapshot, Observed?.BaseTraces,
             Failure = Observed?.Failure is { } failure
                 ? new { failure.Code, failure.Message, failure.Details, failure.Issues } : null
         }));
-        File.WriteAllText(Path.Combine(Output, "controls.json"), Json(Edits));
+        capture.Text("controls.json", Json(Edits));
         if (referenceStore is not null)
-            File.WriteAllText(Path.Combine(Output, "reference-store.json"), Json(referenceStore.Manifest));
-        NullifierRecording.Save(this);
+            capture.Text("reference-store.json", Json(referenceStore.Manifest));
+        NullifierRecording.Save(this, capture);
     }
 
     internal static string Json(object? value) => JsonSerializer.Serialize(value, new JsonSerializerOptions
