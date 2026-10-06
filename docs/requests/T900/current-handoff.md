@@ -27,11 +27,17 @@ be2c3c38零警告错误；完整.NET test3e3e1893 exit0/824.282s，3809/3809/零
 以上均exit0/non-timeout/零警告错误/失败跳过；无源码变化不重复兼容构建。
 
 下一功能阶段限定191–195：各候选固定source/test与真实独立结果闭合后稳定head交4full.NET；
-196+排除，不推迟该阶段。191/192/194的最终fixed tests/native回执待消费；195隔离tests已固定
-b0482bd/src50418完整相同，buildc0a6零警告错误，自然21PASS，Boundary/Host仍待真实结果。
+196+排除，不推迟该阶段。191/192最终fixed tests/native回执待闭合；194交付actuala5e5d00/
+test1c7ebe6/src7f58cc8，Native13+Boundary66+Host18=97/97，待有界审查与独立集成，不重复执行。
+195隔离tests固定b0482bd/src50418完整相同，buildc0a6零警告错误，自然21PASS/Boundary104PASS。
+Host030bd26日志显示12PASS，但磁盘满使result/TRX零字节，无正式完整回执，仍未闭合；原失败保留。
+191原6b22 Boundary22/74及52断言FAIL与后继78ae磁盘满IO失败分别保留，不冒阶段稳定。
 193独立actual0f1afc9/srcbd7caf同pin121/121（13/96/12），build41b0零警告错误，test28c4
 91.359s/zeroFailSkip，旧11/13、87/93与compile失败保留；不回填e76阶段，不重复该namespace。
 秘书已按已有授权删除旧T178 validation-round4；archive ref仅保源码身份，不含可读旧raw。
-当前authors/oracle/stage索引TRX保留；D空间已释放约26GiB，旧容量等待撤销。每次新fullstage
-仍按即时free与预计实际增长预检，不把旧free当保证。195→198在现prepared树推进，成功Data
-不重复落盘，失败完整保留，无新checkout/store副本；T198 STATIC/productionprobe非native结果。
+当前authors/oracle/stage索引TRX保留。容量事故局部暂停所有新native/store/fullstage写入；
+D回升不自动恢复，须先核增量存储/增长预算并由AO1明确恢复范围，不重复已完成阶段。
+秘书完整移191 runtime至C:/Users/23779/AppData/Local/Temp/
+NewFitlab-storage-recovery-20261007-0122/T191-testing-runtime：9523files/26948118183bytes，
+逐路径长度mismatch0；旧D路径不存在，日志/TRX/源码/oracle原处不动，原回执不回写、不搬回D。
+195→198保持现prepared树，无新checkout/store副本；T198 productionprobe非native结果。
