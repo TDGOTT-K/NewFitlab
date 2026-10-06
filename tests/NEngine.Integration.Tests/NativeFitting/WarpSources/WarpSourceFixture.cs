@@ -143,9 +143,9 @@ internal sealed class WarpSourceFixture : IDisposable
         SdeCompiler.Import(archive, source, directory);
         var importedBytes = new DirectoryInfo(directory).EnumerateFiles("*", SearchOption.AllDirectories)
             .Sum(f => f.Length);
-        WarpSourceBudget.RetainWrittenImport(importBound, importedBytes);
         WarpSourceBudget.Write(contentPath, Encoding.UTF8.GetBytes(contentKey));
         WarpSourceBudget.Write(sourcePath, JsonSerializer.SerializeToUtf8Bytes(source));
+        WarpSourceBudget.RetainWrittenImport(importBound, importedBytes);
         return new(directory, archive, source.Sha256);
     }
 
