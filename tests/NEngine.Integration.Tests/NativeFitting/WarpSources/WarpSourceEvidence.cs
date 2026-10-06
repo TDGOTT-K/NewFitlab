@@ -51,6 +51,9 @@ internal sealed class WarpSourceEvidence
     internal void Validate(object? value)
         => PropulsionReference.Validate(value, recordConverter, new DataReference(this));
 
+    internal byte[] SerializeSummary(object? value)
+        => PropulsionReference.Serialize(value, new SuccessRecordIdentity(this));
+
     internal object ContentIdentity => new
     {
         recordsCount = records.Count, recordsBytes = recordsFile.Bytes, recordsSha256,
@@ -58,6 +61,25 @@ internal sealed class WarpSourceEvidence
         fullFilesPersisted = false,
         scope = "Complete content hashed and live references validated; successful full capture is disabled."
     };
+
+    private sealed class SuccessRecordIdentity(WarpSourceEvidence owner) : JsonConverter<EveStaticRecord>
+    {
+        public override EveStaticRecord Read(ref Utf8JsonReader reader, Type type, JsonSerializerOptions options)
+            => throw new NotSupportedException();
+        public override void Write(Utf8JsonWriter writer, EveStaticRecord value, JsonSerializerOptions options)
+        {
+            Assert.True(owner.records.TryGetValue(value, out var entry));
+            Assert.Same(owner.data.Records[entry.Index], value);
+            writer.WriteStartObject(); writer.WriteString("format", "t191-success-record-identity");
+            writer.WriteString("caseId", owner.caseId); writer.WriteNumber("index", entry.Index);
+            writer.WriteNumber("table", (int)value.Table); writer.WriteNumber("id", value.Id);
+            writer.WriteString("recordSha256", entry.Sha256);
+            writer.WriteString("recordsSha256", owner.recordsSha256);
+            writer.WriteBoolean("fullFilesPersisted", false);
+            writer.WriteString("scope", "Identity metadata; no file reference or raw-data reconstruction claim.");
+            writer.WriteEndObject();
+        }
+    }
 
     private sealed class RecordReference(WarpSourceEvidence owner, bool sharedData) : JsonConverter<EveStaticRecord>
     {

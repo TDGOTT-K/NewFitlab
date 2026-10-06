@@ -151,11 +151,11 @@ internal sealed class WarpSourceFixture : IDisposable
 
     internal void Save(string name, object? value)
     {
-        if (name == "public-analysis" && value is EveFitAnalysis analysis)
+        if (name == "public-analysis.json" && value is EveFitAnalysis analysis)
             publicDiagnostics = new
                 { analysis.StaticCoverageComplete, analysis.Coverage, analysis.Errors, analysis.Warnings };
-        if (name == "public-compile-exception") compileDiagnostics = value;
-        if (name == "native-application" && value is EveOrdinaryEffectResult native)
+        if (name == "public-compile-exception.json") compileDiagnostics = value;
+        if (name == "native-application.json" && value is EveOrdinaryEffectResult native)
             nativeDiagnostics = new { hasPlan = native.Plan is not null, native.Error, native.Coverage,
                 native.StateDiagnostics, native.SkillDiagnostics };
         if ((name.StartsWith("native-", StringComparison.Ordinal)
@@ -182,12 +182,14 @@ internal sealed class WarpSourceFixture : IDisposable
         else
         {
             Persist("derived-request.json", Input);
-            Persist("recording-summary.json", PropulsionReference.Serialize(new
+            var summary = new
             {
                 caseId = Path.GetFileName(DirectoryPath), content = evidence?.ContentIdentity,
                 sealedContentKey = WarpSourceStorage.SealedContentKey(Files),
                 publicDiagnostics, compileDiagnostics, nativeDiagnostics
-            }));
+            };
+            Persist("recording-summary.json", evidence?.SerializeSummary(summary)
+                ?? PropulsionReference.Serialize(summary));
         }
         observations.Clear();
     }
