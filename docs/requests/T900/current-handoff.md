@@ -117,8 +117,13 @@ actual12db/testc3ec4原result/log/TRX/slot46f585已独立核：十个精确names
 十summary各56public/native有序rows，ErrorsWarnings空、Compile coverage/nullDetailsIssues、
 Native原EVE_WARP_ATTRIBUTE/path/noPlan；完整Records/Data只记内容SHA，persisted=false非raw还原。
 十ZIP SHA逐项等source-lock，store83477534B+case1149703B；actualImported73643613B。
-各Import upper54220128..54222688B，运行未记录reserved峰值，事后推导须注明而非采样实测。
-此10范围已闭合；negative4、专属非pilotabsence/default、失败fullcapture/取消及full117未验证。
+定稿7d96c30 ten-unit-missing-result.json及只读audit已消费；原receipt/TRX/十summary SHA核等，
+十source-lock创建在slot acquired..finished，distinctkeys/ZIPunion4656核明十newstore/cachemiss。
+Import upper54220128..54222688B，按顺序实际case增量/ZIP/metadata重建峰值131370293B，
+低于128MiB余2847435B；明确非live reserved字段采样，不证明任意失败写入数学上界。
+此10范围已闭合；AO1仅追加原negative(6,-1)/(73,0)/(54,-1)/(105,-1)，精准selector/discovery/
+临时upper增量待2审后一次原gate；不retry/stage。原117无explicitremove非pilotTypeDogma样本，
+专属absence/default最小frozen方案尚待评审，不冒老case覆盖；failurefullcapture/取消/full117未验证。
 197新增hidden3+overlap9精确f572 mode/blob及physical12/12已独立核，99原审查不重复。
 8ef保producerf8bb/Recording1b98完整Plan/null/Data一次links；abf build6.984s零警告错误，
 两discovery各精准1。dc793 runner全executed计数门槛已审；实际8ef/a945两run原回执/TRX/slot实核：
