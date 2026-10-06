@@ -222,7 +222,7 @@ def package(code):
         if path.is_file() and path.name != "ownership-index.json" and "__pycache__" not in path.parts:
             raw = path.read_bytes()
             own.append({"path": path.relative_to(ROOT).as_posix(), "mode": "100644",
-                        "blob": git("hash-object", str(path)).decode().strip(),
+                        "blob": git("hash-object", "--no-filters", str(path)).decode().strip(),
                         "bytes": len(raw), "sha256": sha(raw)})
     save("ownership-index.json", {"scope": "docs/requests/T179/production/", "files": own})
     print(json.dumps({"code": code, "source_index": file_identity(OWN / "source-index.json"),
