@@ -1,0 +1,1 @@
+{"_key": 978, "attributeCategoryID": 9, "dataType": 4, "defaultValue": 0.0, "description": "Maximum modules of same group that can be onlined at same time, 0 = no limit, 1 = 1", "displayWhenZero": false, "highIsGood": true, "iconID": 0, "name": "maxGroupOnline", "published": false, "stackable": true}

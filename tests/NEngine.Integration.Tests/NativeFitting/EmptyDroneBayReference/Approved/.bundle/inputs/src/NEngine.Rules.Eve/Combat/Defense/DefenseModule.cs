@@ -1,0 +1,157 @@
+using System;
+using NEngine.Kernel.Runtime;
+
+namespace NEngine.Rules.Eve.Combat.Defense;
+
+/// <summary>One ship's layers. Shield is an analytic recharge anchor; armor and hull are plain hitpoints.</summary>
+public readonly record struct DefenseRow(double ShieldAnchor, long ShieldAnchorUs, double Armor, double Hull);
+
+internal sealed class DefenseCodec : IRowCodec<DefenseRow>
+{
+    public void Write(StateWriter writer, in DefenseRow row)
+    {
+        writer.Double(row.ShieldAnchor);
+        writer.Int64(row.ShieldAnchorUs);
+        writer.Double(row.Armor);
+        writer.Double(row.Hull);
+    }
+}
+
+/// <summary>Read API. Damage and repair go through the separately bound DefenseCommands sender.</summary>
+public sealed class DefenseApi
+{
+    private readonly CombatDefinition definition;
+    private readonly ITableView<DefenseRow> rows;
+    private readonly DamageBatchCounters work;
+
+    internal DefenseApi(CombatDefinition definition, ITableView<DefenseRow> rows, DamageBatchCounters work)
+    {
+        this.definition = definition;
+        this.rows = rows;
+        this.work = work;
+    }
+
+    public DamageBatchWork Work => work.Read();
+
+    /// <summary>Frozen <c>DroneSystem.InSpace</c> for this slice: a ship is in space until its hull is gone.</summary>
+    public bool InSpace(EntityId ship) => rows.Read(ship).Hull != 0;
+
+    public LayerHitpoints Hitpoints(EntityId ship, long nowUs)
+    {
+        var row = rows.Read(ship);
+        var recharge = definition.Ships[ship.Index].ShieldRecharge;
+        var shield = Recharge.At(recharge.Capacity, recharge.RechargeSeconds, row.ShieldAnchor, row.ShieldAnchorUs,
+            nowUs);
+        return new(shield, row.Armor, row.Hull);
+    }
+
+    public double Capacity(EntityId ship, RepairLayer layer)
+    {
+        var s = definition.Ships[ship.Index];
+        return layer switch
+        {
+            RepairLayer.Shield => s.Shield.Capacity,
+            RepairLayer.Armor => s.Armor.Capacity,
+            _ => s.Hull.Capacity,
+        };
+    }
+
+}
+
+/// <summary>
+/// Owns ship layers. Cross-entity exemplar: weapons never touch hitpoints. They send Damage commands; this
+/// module buffers them and resolves the whole boundary at once in <see cref="EvePhase.DamageBatch"/>,
+/// grouped by target, against one pre-damage state (frozen Boundary.cs:385, no attacker-first advantage).
+/// </summary>
+public sealed class DefenseFactory(CombatDefinition definition) : IModuleFactory
+{
+    public ModuleId Id => EveModules.Id(EveModule.Defense);
+    public ISimulationModule Create() => new DefenseModule(definition);
+}
+
+internal sealed partial class DefenseModule(CombatDefinition definition) : ISimulationModule
+{
+    private readonly struct Hit(EntityId source, EntityId target, long cause, double amount, DamageVector profile,
+        int arrival)
+    {
+        public readonly EntityId Source = source;
+        public readonly EntityId Target = target;
+        public readonly long Cause = cause;
+        public readonly double Amount = amount;
+        public readonly DamageVector Profile = profile;
+        public readonly int Arrival = arrival;
+    }
+
+    // Boundary scratch: filled during activation, drained in DamageBatch of the same boundary, so it is
+    // always empty when the kernel captures or hashes state. One hit per weapon per boundary at most.
+    private BoundaryBuffer<Hit> hits = null!;
+    private readonly DamageBatchCounters work = new();
+    private TargetThenArrival targetOrder = null!;
+    private SourceThenCause sourceOrder = null!;
+    private TableWriter<DefenseRow> rows = null!;
+    private DefenseApi api = null!;
+
+    public void Initialize(ModuleContext context)
+    {
+        hits = context.CreateBoundaryBuffer<Hit>(Math.Max(1, definition.Modules.Length));
+        rows = context.CreateTable(new DefenseCodec());
+        for (var i = 0; i < definition.Ships.Length; i++)
+        {
+            var s = definition.Ships[i];
+            rows.Write(definition.Ship(i), new DefenseRow(s.Shield.Hitpoints, 0, s.Armor.Hitpoints, s.Hull.Hitpoints));
+        }
+        targetOrder = new TargetThenArrival(work);
+        sourceOrder = new SourceThenCause(work);
+        api = new DefenseApi(definition, rows.View, work);
+        context.Publish(api);
+    }
+
+    public void Bind(ModuleContext context) { }
+
+    public void Apply(in DeferredCommand command, ModuleContext context)
+    {
+        var data = command.Data;
+        switch ((DefenseCommand)data.Code)
+        {
+            case DefenseCommand.RepairShield: Repair(data, RepairLayer.Shield, context); return;
+            case DefenseCommand.RepairArmor: Repair(data, RepairLayer.Armor, context); return;
+            case DefenseCommand.RepairHull: Repair(data, RepairLayer.Hull, context); return;
+            case DefenseCommand.Damage: break;
+            default: throw new KernelFaultException(KernelFault.Registration);
+        }
+        if (hits.Count == 0)
+            context.Schedule(new(context.TimeUs, EvePhases.Id(EvePhase.DamageBatch), 0, context.Id, 0,
+                EntityId.None, 0, 0));
+        hits.Add(new Hit(data.Source, data.Target, data.Token, data.Value, DamageVector.Of(data), hits.Count));
+    }
+
+    public void Settle(ModuleContext context) { }
+
+    private void Repair(in CommandData data, RepairLayer layer, ModuleContext context)
+    {
+        var hp = api.Hitpoints(data.Target, context.TimeUs);
+        var current = layer switch
+        {
+            RepairLayer.Shield => hp.Shield,
+            RepairLayer.Armor => hp.Armor,
+            _ => hp.Hull,
+        };
+        var applied = Math.Min(data.Value, api.Capacity(data.Target, layer) - current);
+        AddHitpoints(data.Target, layer, applied, context.TimeUs);
+        context.Emit((int)EveEvent.RepairApplied, data.Source, data.Target, data.Subject, applied, data.Token);
+    }
+
+    /// <summary>Frozen RepairSystem.Resolve write; the shield re-anchors only when its value changed.</summary>
+    private void AddHitpoints(EntityId ship, RepairLayer layer, double applied, long nowUs)
+    {
+        if (applied == 0) return;
+        var now = api.Hitpoints(ship, nowUs);
+        var row = rows.Read(ship);
+        rows.Write(ship, layer switch
+        {
+            RepairLayer.Shield => row with { ShieldAnchor = now.Shield + applied, ShieldAnchorUs = nowUs },
+            RepairLayer.Armor => row with { Armor = now.Armor + applied },
+            _ => row with { Hull = now.Hull + applied },
+        });
+    }
+}

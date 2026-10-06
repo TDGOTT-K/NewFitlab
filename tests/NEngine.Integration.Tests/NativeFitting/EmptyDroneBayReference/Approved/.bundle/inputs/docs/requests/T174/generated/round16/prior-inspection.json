@@ -1,0 +1,6 @@
+{
+  "manifest_sha256": "f66b3e8d1ad5844e4688b5540a33fc72d93e499d7e01bce031e0f96a23a29786",
+  "historical_evidence_valid": true,
+  "runtime_evidence": "historical_capture_attestation",
+  "capture_matches": null
+}

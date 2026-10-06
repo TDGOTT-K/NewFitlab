@@ -1,0 +1,26 @@
+{
+  "Properties": {
+    "ContainerCustomTasksAssembly": "D:\\AI\\GPT6\\N\u53F7\u5F15\u64CE-\u7EF4\u62A4-0.201-r45\\.tools\\dotnet\\sdk\\10.0.401\\Containers\\build\\..\\tasks\\net10.0\\Microsoft.NET.Build.Containers.dll",
+    "Crossgen2TasksOverriden": "",
+    "CsWinRTGeneratorTasksOverriden": "",
+    "DisableOutOfProcTaskHost": "",
+    "DotNetApiCompatTaskAssembly": "D:\\AI\\GPT6\\N\u53F7\u5F15\u64CE-\u7EF4\u62A4-0.201-r45\\.tools\\dotnet\\sdk\\10.0.401\\Sdks\\Microsoft.NET.Sdk\\targets\\..\\tools\\net10.0\\Microsoft.DotNet.ApiCompat.Task.dll",
+    "MSBuildRuntimeType": "Core",
+    "MSBuildThisFileName": "",
+    "MSBuildToolsVersion": "Current",
+    "MicrosoftBuildTasksGitAssemblyFile": "D:\\AI\\GPT6\\N\u53F7\u5F15\u64CE-\u7EF4\u62A4-0.201-r45\\.tools\\dotnet\\sdk\\10.0.401\\Sdks\\Microsoft.Build.Tasks.Git\\build\\..\\tools\\net\\Microsoft.Build.Tasks.Git.dll",
+    "MicrosoftNETBuildTasksAssembly": "D:\\AI\\GPT6\\N\u53F7\u5F15\u64CE-\u7EF4\u62A4-0.201-r45\\.tools\\dotnet\\sdk\\10.0.401\\Sdks\\Microsoft.NET.Sdk\\targets\\..\\tools\\net10.0\\Microsoft.NET.Build.Tasks.dll",
+    "NuGetPackTaskAssemblyFile": "NuGet.Build.Tasks.Pack.dll",
+    "RestoreTaskAssemblyFile": "NuGet.Build.Tasks.dll",
+    "RoslynTargetsPath": "D:\\AI\\GPT6\\N\u53F7\u5F15\u64CE-\u7EF4\u62A4-0.201-r45\\.tools\\dotnet\\sdk\\10.0.401\\Sdks\\Microsoft.NET.Sdk\\targets\\..\\..\\..\\Roslyn",
+    "RoslynTasksAssembly": "D:\\AI\\GPT6\\N\u53F7\u5F15\u64CE-\u7EF4\u62A4-0.201-r45\\.tools\\dotnet\\sdk\\10.0.401\\Sdks\\Microsoft.NET.Sdk\\targets\\..\\..\\..\\Roslyn\\Microsoft.Build.Tasks.CodeAnalysis.dll",
+    "VSTestTaskAssemblyFile": "Microsoft.TestPlatform.Build.dll",
+    "_BuildTasksAssemblyName": "Microsoft.Build.Tasks.CodeAnalysis",
+    "_BuildTasksDirectory": "D:\\AI\\GPT6\\N\u53F7\u5F15\u64CE-\u7EF4\u62A4-0.201-r45\\.tools\\dotnet\\sdk\\10.0.401\\Sdks\\Microsoft.NET.Sdk\\targets\\..\\..\\..\\Roslyn\\",
+    "_MicrosoftSourceLinkCommonAssemblyFile": "D:\\AI\\GPT6\\N\u53F7\u5F15\u64CE-\u7EF4\u62A4-0.201-r45\\.tools\\dotnet\\sdk\\10.0.401\\Sdks\\Microsoft.SourceLink.Common\\build\\..\\tools\\net\\Microsoft.SourceLink.Common.dll",
+    "_SourceLinkAzureReposGitAssemblyFile": "D:\\AI\\GPT6\\N\u53F7\u5F15\u64CE-\u7EF4\u62A4-0.201-r45\\.tools\\dotnet\\sdk\\10.0.401\\Sdks\\Microsoft.SourceLink.AzureRepos.Git\\build\\..\\tools\\net\\Microsoft.SourceLink.AzureRepos.Git.dll",
+    "_SourceLinkBitbucketAssemblyFile": "D:\\AI\\GPT6\\N\u53F7\u5F15\u64CE-\u7EF4\u62A4-0.201-r45\\.tools\\dotnet\\sdk\\10.0.401\\Sdks\\Microsoft.SourceLink.Bitbucket.Git\\build\\..\\tools\\net\\Microsoft.SourceLink.Bitbucket.Git.dll",
+    "_SourceLinkGitHubAssemblyFile": "D:\\AI\\GPT6\\N\u53F7\u5F15\u64CE-\u7EF4\u62A4-0.201-r45\\.tools\\dotnet\\sdk\\10.0.401\\Sdks\\Microsoft.SourceLink.GitHub\\build\\..\\tools\\net\\Microsoft.SourceLink.GitHub.dll",
+    "_SourceLinkGitLabAssemblyFile": "D:\\AI\\GPT6\\N\u53F7\u5F15\u64CE-\u7EF4\u62A4-0.201-r45\\.tools\\dotnet\\sdk\\10.0.401\\Sdks\\Microsoft.SourceLink.GitLab\\build\\..\\tools\\net\\Microsoft.SourceLink.GitLab.dll"
+  }
+}

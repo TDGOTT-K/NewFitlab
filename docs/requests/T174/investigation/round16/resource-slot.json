@@ -1,0 +1,16 @@
+{
+  "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\3c6897958f8f4c3c9f18bb37f2ab5d62.json",
+  "checkout": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3",
+  "name": "T174-round16-source-proof",
+  "lane": "heavy",
+  "pid": 44964,
+  "child_pid": 27220,
+  "state": "finished",
+  "requested": 1791241169.3656168,
+  "waiting_for": null,
+  "acquired": 1791241181.8607788,
+  "job_name": "Local\\NewFitlab-validation-0c44efe94df64f279b811cd7511ee68f",
+  "finished": 1791241312.866015,
+  "error": null,
+  "acceptance_evidence": false
+}
