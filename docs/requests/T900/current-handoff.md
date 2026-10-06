@@ -315,13 +315,15 @@ source前后同/slotda3finished；DLL88e838f8/Admission6f290b92/Core6ffe406f实�
 当前ledger67865406+64run67108864+64stop67108864+planning1048576=203131710B，余65303746B；
 后续runner/discovery/receipt须另计。此为source+compile PASS，尚非repair执行前置全部通过：
 当前run-first仍旧36ba/978build并拒历史attempt；repair使用下述独立runner，不沿旧runnerlaunch。
-T196 task-local run-repair4b35856增量review PASS：253lines/max117cols，精确580samefilter expected1，
+T196 task-local run-repair当前8e982e（binary code4757197）增量review PASS：254lines/max117cols，精确580samefilter expected1，
 原a6receiptSHA96faee3a绑定及仅repair-runs一次attempt门槛，strictcounters/nameset/畸形拒绝control保持。
 fixedf4/b303源码+当前全部五DLL/PDB SHA逐项吻合；partial覆盖captureerror/quota/TRX/timeout/取消。
-当前实测ledger67881718+64run67108864+64stop67108864+planning1048576=203148022B，launch重测/free1GiB。
-runner native_scope要求明确f4pin，卡/tasks仅附此固定编译身份以消费既有dd6 repaironce，无新次数/
-写域/owner改变，无重复build/discovery；新binding effective
-cc4aecc46f4b7c272da6be0e48d6147f37a42ca8，actual scope-only函数独立核PASS，3可正常queueexact1一次。
+当前实测ledger67889730+64run67108864+64stop67108864+planning1048576=203156034B，launch重测/free1GiB。
+maincc4aecc46f4b7c272da6be0e48d6147f37a42ca8只附f4固定编译身份，不新增repaironce次数/写域。
+runner后继4757197移除f4字面scope检查并锁定原dd6；最初cc4 scope-only实际被拒，我误送PASS已纠正。
+当前实际scope-only函数以dd6b70cdb824ccaa00120bc8407a3908bbea52c3独立PASS，旧52拒绝。
+原discover8cab actual4757197精确1/2.797s/source+binariesSame，currentSHAfbde6c12核同，未native。
+最终PASS已直送3仅使用dd6 effective正常queueexact1一次，不重build/discovery，不填失败control为PASS。
 T191首6 fixeda049/compiled5acf最终增量review PASS已直送4：六unique original keys/no-laterPASS，
 freshraw5934bool+1350zero/Seal/fullkeyEqual前置、调用原Boundary完整断言，src/Reference/runner未改。
 build2f230 actual5acf11.203s零warnerr/slotf4dbfinished，discover9a9fb exact6/3s/无assert；
