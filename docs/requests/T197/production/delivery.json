@@ -1,0 +1,116 @@
+{
+  "task": "T197",
+  "production": "f8bb71233744616339f0e9d57e9f7b697d97d839",
+  "base": "85c2ecceef054ab4d2e8fb3e22f08d7698726cba",
+  "tree": "8de95a38005be4afa5dbf082380686e586068e57",
+  "worktree": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/validation/T180-newfitlab-5/author",
+  "source_status": "STOPPED",
+  "source_binding": "Minimum builds used uncommitted source over base; normalized physical Git blobs equal the production commit. No source changes after compilation.",
+  "reference": {
+    "git": "d45e7547f6daba2a9d94707ac30d85b2e60b59c8",
+    "evidence_commit": "85c2ecceef054ab4d2e8fb3e22f08d7698726cba",
+    "core_sha256": "6ffe406ff9278a4dee36c6cc1e60bf7dfbce9bedd0a7daa2bc86f46a89cff31f",
+    "pdb_sha256": "e153023c0dc941a3c6995e159ffaaef4775c63761b07b761ef3eaa6a05a88852",
+    "core_mvid": "236ba53c-e223-43af-a570-0e34656a7f03",
+    "public_seconds": 1.828,
+    "types": [
+      58919,
+      58972
+    ],
+    "hull": 652,
+    "active_roots": 222,
+    "inactive_roots": 220,
+    "cases": 4,
+    "total_roots": 884,
+    "initial_observer_failure": "6e6e53b2b67e5b7e726f8df59a91ccce7e1e47e1 preserves successful58919 active and observer KeyNotFound on inactive absent ship/1538. Round2 repairs recording only; no natural engine failure observed."
+  },
+  "compiles": {
+    "Admission": {
+      "seconds": 5.484,
+      "exit": 0,
+      "warnings": 0,
+      "errors": 0,
+      "slot": "d32e5240dc5e4e2992340f6392eda7c5"
+    },
+    "Host": {
+      "seconds": 3.203,
+      "exit": 0,
+      "warnings": 0,
+      "errors": 0,
+      "slot": "97cede0290ad4db68a0350e50aa8a4f6"
+    }
+  },
+  "receipts": [
+    {
+      "path": "docs/requests/T197/production/Admission.build.json",
+      "physicalSha256": "1b1e1b7254cebc00ebbdae2541b201aade86671033071d5e0970c892425b031f",
+      "bytes": 741
+    },
+    {
+      "path": "docs/requests/T197/production/Admission.build.log",
+      "physicalSha256": "1b2ed2bec26f4120a8ecee93564337b4767ded09a2c3c13fc9d8a7de90adb96a",
+      "bytes": 940
+    },
+    {
+      "path": "docs/requests/T197/production/Host.build.json",
+      "physicalSha256": "e518be819949609570d7917988aea550b2d61c7fde15265e8071514858b735a5",
+      "bytes": 731
+    },
+    {
+      "path": "docs/requests/T197/production/Host.build.log",
+      "physicalSha256": "871f5f7b64bec14c6191a51efa0613081b9c2f23865ec04e77e9aae39614a3c3",
+      "bytes": 1456
+    },
+    {
+      "path": "docs/requests/T900/nullifier-sources/round2/public.receipt.json",
+      "physicalSha256": "ab5b33efe9da7f33e287dbd8a137524a9a3f0157070f2568a5ee3a246201223e",
+      "bytes": 2967
+    },
+    {
+      "path": "docs/requests/T900/nullifier-sources/round2/public.receipt.log",
+      "physicalSha256": "032a5f8544c0f969a0409b84d07d0ec372e74820eb69c0fcb2874b7d0df16375",
+      "bytes": 226
+    },
+    {
+      "path": "docs/requests/T900/nullifier-sources/PublicNullifierSources.cs",
+      "physicalSha256": "bda0ff006dc312e2a46be24e333657ccaba4609a7dbb082b5934c9c00629054d",
+      "bytes": 5474
+    }
+  ],
+  "sources": [
+    {
+      "path": "src/NEngine.Admission/NativeFitting/Effects/Nullifiers/EveOrdinaryNullifier.cs",
+      "physicalSha256": "287e8ea09e599e0d1196fa4f0dee78a129b878984cd68fc3e1369e5616a7e5f1",
+      "modeblob": "100644 blob 1dd4ebd6476db837308d6e557a84968aface0075\tsrc/NEngine.Admission/NativeFitting/Effects/Nullifiers/EveOrdinaryNullifier.cs",
+      "normalizedPhysicalBlob": "1dd4ebd6476db837308d6e557a84968aface0075"
+    },
+    {
+      "path": "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectDispatch.cs",
+      "physicalSha256": "fb1646eb27041fe6f1a4e21aabb1d25ee826d7b2889ddd3d9770efc4d6f1caa9",
+      "modeblob": "100644 blob 62e7dd2dbb6513e94bc86ae82731ca5a75b485da\tsrc/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectDispatch.cs",
+      "normalizedPhysicalBlob": "62e7dd2dbb6513e94bc86ae82731ca5a75b485da"
+    },
+    {
+      "path": "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectApplication.cs",
+      "physicalSha256": "b0edd2cc3b778391242124b7dd41fafb296b25abd9c50cafea118a68dacc18d0",
+      "modeblob": "100644 blob 9c3e7eb3e293a3d9e93580c3f407d942a7a67e32\tsrc/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectApplication.cs",
+      "normalizedPhysicalBlob": "9c3e7eb3e293a3d9e93580c3f407d942a7a67e32"
+    },
+    {
+      "path": "src/NEngine.Admission/NativeFitting/Effects/Declarative/EveDeclarativeEffectModels.cs",
+      "physicalSha256": "fa542eed099a697ffa4b84c850942d0aef4a4dd22e54340d2ba9c4941dde5b37",
+      "modeblob": "100644 blob b0df4e59e47f48a70d6cf7cb963a47bbcdbc8b01\tsrc/NEngine.Admission/NativeFitting/Effects/Declarative/EveDeclarativeEffectModels.cs",
+      "normalizedPhysicalBlob": "b0df4e59e47f48a70d6cf7cb963a47bbcdbc8b01"
+    },
+    {
+      "path": "docs/specs/native-ordinary-nullifier.md",
+      "physicalSha256": "cbcfa7a361315991b3e95a65b59bb521fcc2e2e4d363aac4eb861f47a09ac063",
+      "modeblob": "100644 blob 08831a3fa2316155d7263245a580660b7d4132e8\tdocs/specs/native-ordinary-nullifier.md",
+      "normalizedPhysicalBlob": "08831a3fa2316155d7263245a580660b7d4132e8"
+    }
+  ],
+  "interface": "Internal Validate(plan,module,reference,effect)/Edges(module), Nullifier trusted factory and Classification.Nullifier. No public signature changes.",
+  "risks": "Independent native bitwise/boundary/Host tests pending; no runtime nullifier behavior implemented or accepted.",
+  "normalization": "Receipt hashes bind original physical bytes; Git may normalize CRLF to LF in committed text. Source normalized mode/blobs are explicitly bound above.",
+  "metadata": "Separate metadata commit; production code pin remains fixed independently."
+}
