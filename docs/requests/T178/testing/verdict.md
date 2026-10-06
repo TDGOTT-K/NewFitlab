@@ -8,7 +8,15 @@ The repair keeps all six cases/assertions and records the complete v1 output/exp
 Original build a039 two test compile errors and all64e results remain unchanged; no overall PASS is claimed.
 The original B reference remains helper-only evidence.
 
-Actual80f has23 passing cases before Family817300cb failed its overall-error expectation. Original public
+Actual80f completed all13 filters:30 samples,29 passed,1 failed,0 skipped. Family817300cb failed its
+overall-error expectation. Original public
 Analyze genuinely reports MODULE_ACTIVE_NOT_APPLICABLE before the retained adapter-missing coverage;
 the repair preserves the active control and asserts both layers with complete state/source details.
-The final two unaffected filters are diagnostic at the original80f pin; no overall PASS or splicing is claimed.
+Wrong-units4/4 and nonempty2/2 are unaffected diagnostics at the original80f pin. All14 probes retain equal
+13756-file source maps and finished slots; no overall PASS or splicing is claimed.
+The own expectation repair preserves all eight family rows, the fixture, request, production and assertions.
+The subsequent lossless native recorder preserves complete per-case Data and records once and replaces
+only repeated typed objects with checked identities/hashes/index references. All public/Host bytes, cases,
+filters and graph/binary64 assertions remain unchanged. Non-native old-byte expansion and conservative
+all113-fixture capacity evidence are separate from unexecuted new C# converter/runtime checks.
+Native validation is paused for capacity; all13 filters remain required at the eventual fixed repaired pin.

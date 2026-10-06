@@ -284,10 +284,12 @@ internal static class PropulsionReference
             version.FileVersion, version.ProductVersion };
     }
 
-    internal static byte[] Serialize(object? value)
+    internal static byte[] Serialize(object? value, params JsonConverter[] converters)
     {
         var options = new JsonSerializerOptions { WriteIndented = true };
-        options.Converters.Add(new ExactDouble()); return JsonSerializer.SerializeToUtf8Bytes(value, options);
+        options.Converters.Add(new ExactDouble());
+        foreach (var converter in converters) options.Converters.Add(converter);
+        return JsonSerializer.SerializeToUtf8Bytes(value, options);
     }
 
     private sealed class ExactDouble : JsonConverter<double>
