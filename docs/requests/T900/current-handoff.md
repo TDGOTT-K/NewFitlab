@@ -63,3 +63,7 @@ build6.203s零警告错误；新增runtime+run63436095bytes，完整Records/Data
 total/executed/passed精确expected、失败/跳过计数全0；缺失/畸形拒绝，无新native或取消路径验证。
 清理不扩扫描：1018白名单仅reserv，extra261仅精确叶候选，父root/evidence/unlisted全保；
 须另核已完成success/无reader，只有store+zip或无failurefile不能证明成功。本session未删/搬。
+179 fixed674两helper已静态审：Fixture28cf1f0/Reference8ec9683，默认成功不写Data诊断，
+Stream.Null无条件保原converters/Same/位置/SHA/bits，live失败JSON与reference store仍保。
+原e057四例3PASS/1FAIL实为Bind145 recorder key冲突，未改为PASS；674 build7.406s零警告错误。
+UniqueID修后四例尚未重试，自动failed-test保存尚未闭合；runner256MiB仅事后统计，不冒写前限额。
