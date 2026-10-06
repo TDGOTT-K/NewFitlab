@@ -1,0 +1,138 @@
+using System.Collections.Concurrent;
+using System.IO.Compression;
+using System.Text;
+using System.Text.Json.Nodes;
+using NEngine.Admission.EveStaticData;
+using NEngine.Admission.NativeFitting;
+using NEngine.Core.Data;
+using NEngine.Integration.Tests.EveStaticData;
+using NEngine.Integration.Tests.NativeFitting.Input;
+using NEngine.Integration.Tests.NativeFitting.Propulsion;
+using Xunit;
+
+namespace NEngine.Integration.Tests.NativeFitting.Energy;
+
+internal sealed class EnergyFixture : IDisposable
+{
+    private sealed record Import(string Directory, string Archive, string Sha256);
+    private static readonly ConcurrentDictionary<string, Lazy<Import>> Imports = new();
+    private readonly List<Action> observations = [];
+    private bool completed;
+    internal string DirectoryPath { get; }
+    internal StaticDataFixture Files { get; }
+    internal byte[] Input { get; }
+    internal EveStaticDataResult Admission { get; }
+    internal EveFitInstanceResult? Instances { get; }
+    internal AdmittedEveStaticData Data => Assert.IsType<AdmittedEveStaticData>(Admission.Data);
+    internal EveFitInstancePlan Plan => Assert.IsType<EveFitInstancePlan>(Instances?.Plan);
+
+    internal EnergyFixture(string label, StaticDataFixture files, JsonObject request)
+    {
+        Files = files; Input = InstanceFixture.Bytes(request);
+        DirectoryPath = Path.Combine(StaticDataFixture.Root, "docs/requests/T185/testing/runtime",
+            label + "-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(DirectoryPath);
+        var original = new StaticDataFixture();
+        Assert.Equal(31, original.Content.Count);
+        Assert.Equal("7dadca45d331a82fec6390dd93c9bdaed9fe55c72892129bf988de8a35ec9646",
+            StaticDataFixture.Hash(original.ManifestBytes));
+        foreach (var entry in original.Manifest["files"]!.AsArray())
+            Assert.Equal(entry!["sha256"]!.GetValue<string>(),
+                StaticDataFixture.Hash(original.Content[entry["path"]!.GetValue<string>()]));
+        if (original.Content.Any(p => !p.Value.AsSpan().SequenceEqual(files.Content[p.Key]))) files.Seal();
+        Bytes("original-request.json", PropulsionFixture.OriginalRequest()); Bytes("derived-request.json", Input);
+        Bytes("original-manifest.json", original.ManifestBytes); Bytes("derived-manifest.json", files.ManifestBytes);
+        foreach (var (path, bytes) in original.Content)
+        {
+            Bytes("original/" + path, bytes); Bytes("derived/" + path, files.Content[path]);
+        }
+        Save("classification.json", new { label, source = StaticDataFixture.Commit,
+            altered = original.Content.Keys.Where(p => !original.Content[p].AsSpan()
+                .SequenceEqual(files.Content[p])).ToArray(),
+            completeOccurrences = "Original and derived JSONL byte files retain every ordered occurrence." });
+        try
+        {
+            Admission = files.Compile(); Save("data-admission.json", Admission);
+            if (Admission.Data is { } data)
+            {
+                Instances = EveFitInstanceAdmission.Compile(Input, data);
+                Save("instance-admission.json", Instances);
+            }
+        }
+        catch { Dispose(); throw; }
+    }
+
+    internal static JsonObject Request(StaticDataFixture files, int type, bool active = true,
+        bool online = true, bool overheated = false)
+    {
+        var request = JsonNode.Parse(PropulsionFixture.OriginalRequest())!.AsObject();
+        request["items"] = new JsonArray(new JsonObject { ["id"] = "energy", ["typeId"] = type,
+            ["slotIndex"] = 0, ["chargeTypeId"] = null, ["online"] = online,
+            ["active"] = active, ["overheated"] = overheated });
+        PropulsionFixture.Train(request, files, 3423, 5);
+        PropulsionFixture.Train(request, files, 3413, 3); PropulsionFixture.Train(request, files, 3402, 2);
+        return request;
+    }
+
+    internal SdeStore Store()
+    {
+        var tables = new SortedDictionary<string, SortedDictionary<int, string>>(StringComparer.Ordinal);
+        foreach (var (path, bytes) in Files.Content)
+        {
+            if (!path.EndsWith(".jsonl", StringComparison.Ordinal)) continue;
+            var table = Path.GetFileNameWithoutExtension(path);
+            if (table == "attributes") table = "dogmaAttributes";
+            if (!tables.TryGetValue(table, out var rows)) tables.Add(table, rows = []);
+            foreach (var line in StaticDataFixture.Lines(bytes))
+            {
+                var id = JsonNode.Parse(line)!["_key"]!.GetValue<int>();
+                if (rows.TryGetValue(id, out var prior))
+                    Assert.True(JsonNode.DeepEquals(JsonNode.Parse(prior), JsonNode.Parse(line)));
+                else rows.Add(id, line);
+            }
+        }
+        var archive = Path.Combine(DirectoryPath, "store-input.zip");
+        using (var zip = ZipFile.Open(archive, ZipArchiveMode.Create))
+            foreach (var (table, rows) in tables)
+            {
+                var entry = zip.CreateEntry(table + ".jsonl");
+                entry.LastWriteTime = new DateTimeOffset(2026, 9, 10, 11, 9, 4, TimeSpan.Zero);
+                using var writer = new StreamWriter(entry.Open(), new UTF8Encoding(false));
+                foreach (var line in rows.Values) writer.WriteLine(line);
+            }
+        using var read = ZipFile.OpenRead(archive);
+        var source = new SdeSourceLock { Dataset = "eve-online-sde", BuildNumber = 3503375,
+            ReleaseDate = "2026-09-10T11:09:04Z", Format = "jsonl-zip",
+            SourceUrl = "https://example.invalid/t183-original-record-union",
+            ReleaseMetadataUrl = "https://example.invalid/fixture", Bytes = new FileInfo(archive).Length,
+            Sha256 = SdeCompiler.FileHash(archive), ZipEntries = read.Entries.Count,
+            ExpandedBytes = read.Entries.Sum(e => e.Length), Sha256Provenance = "Original31 or labelled variant." };
+        var imported = Imports.GetOrAdd(source.Sha256, _ => new Lazy<Import>(() =>
+        {
+            var directory = Path.Combine(DirectoryPath, "store");
+            SdeCompiler.Import(archive, source, directory); return new(directory, archive, source.Sha256);
+        })).Value;
+        Assert.Equal(source.Sha256, imported.Sha256);
+        Assert.Equal(imported.Sha256, SdeCompiler.FileHash(imported.Archive));
+        Save("store-identity.json", imported);
+        return new(imported.Directory);
+    }
+
+    internal void Save(string name, object? value) => observations.Add(() => Persist(name,
+        PropulsionReference.Serialize(value)));
+    internal void Bytes(string name, byte[] value) => observations.Add(() => Persist(name, value));
+    internal void Complete() => completed = true;
+    public void Dispose()
+    {
+        if (!completed || Environment.GetEnvironmentVariable("NENGINE_CAPTURE_SUCCESS") == "1")
+            foreach (var save in observations) save();
+        observations.Clear();
+    }
+    private void Persist(string name, byte[] bytes)
+    {
+        var path = Path.Combine(DirectoryPath, name);
+        Directory.CreateDirectory(Path.GetDirectoryName(path)!); File.WriteAllBytes(path, bytes);
+    }
+}
+
+
