@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from workboard.model import AssetDiscovery, load_plan, packet, read_json
+from workboard.model import AssetDiscovery, contains, load_plan, packet, read_json, safe_path
 from workboard.report import dispatch_plan
 from workboard.store import Board
 from workboard.evidence import catalog
@@ -15,6 +15,14 @@ from workboard.coordinator import coordinator_packet
 def main():
     with AssetDiscovery(ROOT) as discovery:
         check(discovery)
+
+
+def has_request_directory(task_id, writes):
+    if not safe_path(task_id) or len(Path(task_id).parts) != 1 or "/" in task_id:
+        return False
+    root = "docs/requests/" + task_id + "/"
+    return any(scope.endswith("/") and safe_path(scope) and contains(root, scope.rstrip("/"))
+               for scope in writes)
 
 
 def check(discovery):
@@ -41,7 +49,7 @@ def check(discovery):
         if task["kind"] == "preparation":
             assert all((ROOT / name).is_file() for name in task["outputs"]), task_id + " preparation output missing"
         else:
-            assert "docs/requests/" + task_id + "/" in task["write"]
+            assert has_request_directory(task_id, task["write"]), task_id + " has no own request directory"
     assert {item["id"] for item in ledger["preparation"]} == {"T010", "T020", "T030", "T040"}
     board = Board(ROOT)
     try:
