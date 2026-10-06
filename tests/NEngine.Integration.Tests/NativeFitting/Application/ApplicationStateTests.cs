@@ -120,6 +120,15 @@ public sealed class ApplicationStateTests
             Assert.Equal("Energy effect differs from the admitted source binding.", detail.Detail);
             Assert.Same(row.EffectSource, detail.Source); Assert.Null(row.TargetCount);
         }
+        else if (effect == 6422)
+        {
+            Assert.Equal("EVE_DISRUPTION_METADATA", result.Error!.Code);
+            Assert.Equal(EveOrdinaryEffectFailure.Declaration, result.Error.Category);
+            var detail = Assert.IsType<EveDeclarativeEffectError>(result.Error.Declaration);
+            Assert.Equal("Disruption metadata differs from admitted source rules.", detail.Detail);
+            Assert.Equal("EVE_DISRUPTION_METADATA", detail.Code); Assert.Equal("effects[6422]", detail.Path);
+            Assert.Same(row.EffectSource, detail.Source); Assert.Null(row.TargetCount);
+        }
         else if (effect == 6470)
         {
             Assert.Equal("EVE_ECM_METADATA", result.Error!.Code);
