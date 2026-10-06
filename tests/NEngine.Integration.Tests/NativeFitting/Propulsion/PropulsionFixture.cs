@@ -1,7 +1,9 @@
 using System.Collections.Concurrent;
 using System.IO.Compression;
 using System.Text;
+using System.Text.Json;
 using System.Text.Json.Nodes;
+using System.Text.Json.Serialization;
 using NEngine.Admission.EveStaticData;
 using NEngine.Admission.NativeFitting;
 using NEngine.Core.Data;
@@ -22,6 +24,7 @@ internal sealed class PropulsionFixture
     internal EveFitInstancePlan Plan => Assert.IsType<EveFitInstancePlan>(Instances?.Plan);
     internal byte[] Input { get; }
     internal string DirectoryPath { get; }
+    private NativeEvidence? nativeEvidence;
 
     internal PropulsionFixture(string label, StaticDataFixture files, JsonObject request, bool missile = false)
     {
@@ -204,10 +207,89 @@ internal sealed class PropulsionFixture
                 key = JsonNode.Parse(raw)!["_key"]!.GetValue<int>(),
                 utf8Sha256 = StaticDataFixture.Hash(Encoding.UTF8.GetBytes(raw)) }).ToArray();
 
-    internal void Write(string name, object? value) => Bytes(name, PropulsionReference.Serialize(value));
+    internal void Write(string name, object? value)
+    {
+        if ((name.StartsWith("native-", StringComparison.Ordinal) || name == "direct-formula-explanation.json")
+            && Admission.Data is { } data)
+        {
+            nativeEvidence ??= new NativeEvidence(data, Path.GetFileName(DirectoryPath), Bytes);
+            Bytes(name, nativeEvidence.Serialize(value));
+        }
+        else Bytes(name, PropulsionReference.Serialize(value));
+    }
     internal void Bytes(string name, byte[] value)
     {
         var path = Path.Combine(DirectoryPath, name);
         Directory.CreateDirectory(Path.GetDirectoryName(path)!); File.WriteAllBytes(path, value);
+    }
+
+    private sealed class NativeEvidence
+    {
+        private readonly AdmittedEveStaticData data;
+        private readonly string caseId;
+        private readonly string recordsSha256;
+        private readonly string dataSha256;
+        private readonly Dictionary<EveStaticRecord, (int Index, string Sha256)> records = new();
+        private readonly RecordReference recordConverter;
+
+        internal NativeEvidence(AdmittedEveStaticData data, string caseId, Action<string, byte[]> save)
+        {
+            this.data = data; this.caseId = caseId;
+            var completeRecords = PropulsionReference.Serialize(data.Records);
+            recordsSha256 = StaticDataFixture.Hash(completeRecords);
+            save("native-records.json", completeRecords);
+            for (var i = 0; i < data.Records.Count; i++)
+                records.Add(data.Records[i],
+                    (i, StaticDataFixture.Hash(PropulsionReference.Serialize(data.Records[i]))));
+            Assert.Equal(data.Records.Count, records.Count);
+            recordConverter = new(this);
+            var completeData = PropulsionReference.Serialize(data, recordConverter);
+            dataSha256 = StaticDataFixture.Hash(completeData);
+            save("native-data.json", completeData);
+            save("native-evidence-schema.json", PropulsionReference.Serialize(new
+            {
+                format = "t178-native-lossless-links-v1", caseId, recordsSha256, dataSha256,
+                records = data.Records.Select((r, i) => new
+                { index = i, pointer = "/" + i, table = r.Table, id = r.Id,
+                    recordSha256 = records[r].Sha256 }).ToArray(),
+                reconstruction = "Verify case/file hashes; expand Data link then each ordered Record link recursively."
+            }));
+        }
+
+        internal byte[] Serialize(object? value)
+            => PropulsionReference.Serialize(value, recordConverter, new DataReference(this));
+
+        private sealed class RecordReference(NativeEvidence owner) : JsonConverter<EveStaticRecord>
+        {
+            public override EveStaticRecord Read(ref Utf8JsonReader reader, Type type, JsonSerializerOptions options)
+                => throw new NotSupportedException();
+            public override void Write(Utf8JsonWriter writer, EveStaticRecord value, JsonSerializerOptions options)
+            {
+                Assert.True(owner.records.TryGetValue(value, out var entry));
+                Assert.Same(owner.data.Records[entry.Index], value);
+                Assert.Equal(owner.data.Records[entry.Index].Table, value.Table);
+                Assert.Equal(owner.data.Records[entry.Index].Id, value.Id);
+                writer.WriteStartObject(); writer.WritePropertyName("$t178Record"); writer.WriteStartObject();
+                writer.WriteString("caseId", owner.caseId); writer.WriteString("file", "native-records.json");
+                writer.WriteString("fileSha256", owner.recordsSha256); writer.WriteNumber("index", entry.Index);
+                writer.WriteString("pointer", "/" + entry.Index);
+                writer.WriteNumber("table", (int)value.Table); writer.WriteNumber("id", value.Id);
+                writer.WriteString("recordSha256", entry.Sha256); writer.WriteEndObject(); writer.WriteEndObject();
+            }
+        }
+
+        private sealed class DataReference(NativeEvidence owner) : JsonConverter<AdmittedEveStaticData>
+        {
+            public override AdmittedEveStaticData Read(ref Utf8JsonReader reader, Type type,
+                JsonSerializerOptions options) => throw new NotSupportedException();
+            public override void Write(Utf8JsonWriter writer, AdmittedEveStaticData value,
+                JsonSerializerOptions options)
+            {
+                Assert.Same(owner.data, value);
+                writer.WriteStartObject(); writer.WritePropertyName("$t178Data"); writer.WriteStartObject();
+                writer.WriteString("caseId", owner.caseId); writer.WriteString("file", "native-data.json");
+                writer.WriteString("fileSha256", owner.dataSha256); writer.WriteEndObject(); writer.WriteEndObject();
+            }
+        }
     }
 }

@@ -36,6 +36,18 @@ Host evidence uses the existing complete v1 output/explanation bytes, plus all d
 graph/bits assertions. Generic reflection of the entire shared internal object graph is not the wire observer:
 actual64e Host fb9fc61c failed4/6 with OutOfMemoryException while expanding that redundant object graph.
 Original full public Analysis/graph/definitions/traces and all31 original/derived source files remain retained.
+Native evidence uses a task-local per-case lossless catalog: native-records.json stores every complete
+EveStaticRecord once in original Data.Records order, and native-data.json stores every Data property once,
+with record references. native-evidence-schema.json binds the two exact file hashes and each record's
+table/id/index/root-serialized SHA. All other native properties are serialized in their original order.
+Every Data reference asserts the registered case Data identity; every record reference asserts identity
+with Data.Records[index]. There is no shared catalog or live graph between cases. Nulls remain null;
+full records retain Raw, every Source/File/Line/RawLine and Status. The existing binary64 converter is unchanged.
+Public original outputs, Host v1 bytes, all graph/AST/root/explanation assertions and fixtures are unchanged.
+Reconstruction verifies case/file hashes and record table/id/index/SHA, expands Data then record links,
+and preserves full logical schema/order/null/bits. The independent old-byte span audit additionally restores
+the original indentation and compares exact original/expanded SHA for each saved native member.
+This non-native audit is a representation check, not new fitting execution or converter runtime validation.
 The wrong-effect helper control keeps its original active request: replacing the sole activation effect
 with passive1851 genuinely yields public MODULE_ACTIVE_NOT_APPLICABLE first. Assert that ordered state
 diagnostic/message/instance/details/source and the separate retained adapter-missing coverage error.
@@ -67,7 +79,8 @@ FullyQualifiedName~PropulsionAdapterTests.Nonempty_declarations
 Each recorded-attribute Fact asserts every matching original observation, including original refusals and
 the earlier admitted boundary; it does not turn the number of corpus rows into a passed test count.
 Native runs use the existing shared
-resource mechanism after current main diagnostic release; no full suite, old proof rerun or capture.
+resource mechanism after explicit capacity routing and the other heavy run's finished receipt;
+no full suite, old proof rerun or capture. All13 filters must run at one new fixed repair combination.
 Final metadata-only descendant contains own nonconfig md/json, exact producer delivery copy from1f2fae
 and qualified external source-index, actual code/test/combo/receipt identities and complete role maps.
 Independent committed/physical copy and binding audit is required before supervisor import/acceptance.
