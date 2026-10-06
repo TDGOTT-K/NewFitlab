@@ -3,7 +3,7 @@
 This validation reuses the preserved T178 author and prepared oracle without a new checkout or reference copy.
 Producer5's fixed source is c5fb55568374dcf7aa8666de93ff741189670f83, based on14c6de9e, including182family.
 Independent test authoring started at70efa819 and was fixed at928e77c6 before source combination.
-The tested combination is02ce92dbcc45f7ed637c95c6061349f53704c994. Its production files match c5fb exactly;
+The tested combination is6f2a7fc17317690b4b0e0b7b18392cf05993c4c4. Its production files match c5fb exactly;
 fixed178 comparators come from26a1a44. Integration Release build and all55 samples passed at that combination.
 
 The expected path is the unmodified public Analyze/Compile/ExportGraph/EvaluateBase implementation in
@@ -31,10 +31,12 @@ They comprise9 natural,42 boundary and4 Host samples. Source/unit/value faults p
 overall exception separately from the earlier native Validate result. Invalid metadata attributes reference
 existing105, avoiding unrelated SDE missing-reference rejection. Hot-state priority uses frozen public discovery
 and exact original state messages while preserving Analyze/Compile's overall EVE_STABILIZER_INPUT exception.
-Host retains all five original queries. Inactive ship104 is DefaultNotAllowed by default, with null value/bits;
-a separate explicit AllowDeclaredDefault query matches the frozen public DogmaEvaluator bit for bit.
+Host retains all five original queries and every returned frozen trace. Only unenumerated inactive ship104
+uses the frozen public DogmaEvaluator. It is DefaultNotAllowed by default, with null value/bits; a separate
+explicit AllowDeclaredDefault query matches its public bits. Every native coverage row and rejection source
+is checked against its exact same-object canonical data, declaration, effect and typeDogma records.
 
 Actual commands, log/TRX paths, counts, fixed identities and retained failures are in results.json.
-Success runtime material is378087983 bytes of Store inputs/cache for55 cases; full captures remain optional.
+Success runtime material is370723621 bytes of Store inputs/cache for55 cases; full captures remain optional.
 The earlier62847fa stage full regression still has3 failed old1851 expectations, routed to reviewer2.
 T183's local PASS does not replace that stage failure or claim product acceptance.

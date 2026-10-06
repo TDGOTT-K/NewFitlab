@@ -3,9 +3,9 @@
   "production_base": "14c6de9e2eb9cde351ca58d34655240521401f42",
   "independent_test_base": "70efa8190d90b62b49b58d3351ceec9f0992268a",
   "initial_test": "928e77c6f7885a7ef829929118d1a2d68f0a4b9e",
-  "tested_head": "02ce92dbcc45f7ed637c95c6061349f53704c994",
-  "tested_tree": "b05aa8b6a4247566605c6c55302aecc4b2ac60aa",
-  "current_test_source": "02ce92dbcc45f7ed637c95c6061349f53704c994",
+  "tested_head": "6f2a7fc17317690b4b0e0b7b18392cf05993c4c4",
+  "tested_tree": "dbb940173a4f7596702c70c06f1ac8d3f9cd10e3",
+  "current_test_source": "6f2a7fc17317690b4b0e0b7b18392cf05993c4c4",
   "root": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/validation/T178-newfitlab-4/author",
   "project": "tests/NEngine.Integration.Tests/NEngine.Integration.Tests.csproj",
   "configuration": "Release",
@@ -16,39 +16,34 @@
   "original_manifest_sha256": "7dadca45d331a82fec6390dd93c9bdaed9fe55c72892129bf988de8a35ec9646",
   "reference_inputs": "Existing prepared original31 files and fixed178 comparators26a1a44; no new copy.",
   "build": {
-    "receipt": "artifacts/T183/build-47df7220c31645ba81e028253d9e57ca/result.json",
-    "log": "artifacts/T183/build-47df7220c31645ba81e028253d9e57ca/command.log",
-    "exit_code": 0, "seconds": 7.282, "warnings": 0, "errors": 0, "timed_out": false
+    "receipt": "artifacts/T183/build-99ee9966ea2442b1a8c71633a6904ae6/result.json",
+    "log": "artifacts/T183/build-99ee9966ea2442b1a8c71633a6904ae6/command.log",
+    "exit_code": 0, "seconds": 6.593, "warnings": 0, "errors": 0, "timed_out": false
   },
   "tests": [
     {
-      "filter": "FullyQualifiedName~WarpStabilizerHostTests",
-      "receipt": "artifacts/T183/test-4777bb9871f047808f80c04948e8550d/result.json",
-      "log": "artifacts/T183/test-4777bb9871f047808f80c04948e8550d/command.log",
-      "trx": "artifacts/T183/test-4777bb9871f047808f80c04948e8550d/trx/23779_TDGOTT_2026-10-06_20_41_44_net10.0.trx",
-      "total": 4, "passed": 4, "failed": 0, "skipped": 0,
-      "exit_code": 0, "timed_out": false, "seconds": 7.234,
-      "slot": "D:/AI/Workspaces/NewFitlab/.git/validation/runs/d4f8fddbcd944cd6b64752e5d1a0d3ba.json",
-      "slot_state": "finished"
-    },
-    {
-      "filter": "FullyQualifiedName~WarpStabilizerTests|FullyQualifiedName~WarpStabilizerBoundaryTests",
-      "receipt": "artifacts/T183/test-0c6de727b83c4ddb974346fc5bd5c536/result.json",
-      "log": "artifacts/T183/test-0c6de727b83c4ddb974346fc5bd5c536/command.log",
-      "trx": "artifacts/T183/test-0c6de727b83c4ddb974346fc5bd5c536/trx/23779_TDGOTT_2026-10-06_20_45_29_net10.0.trx",
-      "total": 51, "passed": 51, "failed": 0, "skipped": 0, "natural": 9, "boundary": 42,
-      "exit_code": 0, "timed_out": false, "seconds": 29.157,
-      "slot": "D:/AI/Workspaces/NewFitlab/.git/validation/runs/2293d2101cec4a779e8ed207ca1abe7a.json",
+      "filter": "FullyQualifiedName~NativeFitting.WarpStabilizer",
+      "receipt": "artifacts/T183/test-81e2bb14fee74380999a5c17125c9489/result.json",
+      "log": "artifacts/T183/test-81e2bb14fee74380999a5c17125c9489/command.log",
+      "trx": "artifacts/T183/test-81e2bb14fee74380999a5c17125c9489/trx/23779_TDGOTT_2026-10-06_21_40_38_net10.0.trx",
+      "total": 55, "passed": 55, "failed": 0, "skipped": 0, "natural": 9, "boundary": 42, "host": 4,
+      "exit_code": 0, "timed_out": false, "seconds": 29.312,
+      "slot": "D:/AI/Workspaces/NewFitlab/.git/validation/runs/7c2ab5e4875c47f0a0163ad11da13791.json",
       "slot_state": "finished"
     }
   ],
   "total": 55, "passed": 55, "failed": 0, "skipped": 0,
   "original_samples_retained": 50,
   "added_samples": "Four inactive unit gates and inactive five-field modifier func rejection.",
-  "success_runtime_cases": 55, "success_runtime_files": 715, "success_runtime_bytes": 378087983,
-  "all_runtime_bytes_including_failures": 6353347330,
-  "free_after_final_test": 37688180736,
-  "final_checks_net_volume_decrease_bytes": 379899904,
+  "prior_passed_head": "02ce92dbcc45f7ed637c95c6061349f53704c994",
+  "prior_passed_receipts": [
+    "artifacts/T183/test-4777bb9871f047808f80c04948e8550d/result.json",
+    "artifacts/T183/test-0c6de727b83c4ddb974346fc5bd5c536/result.json"
+  ],
+  "success_runtime_cases": 55, "success_runtime_files": 700, "success_runtime_bytes": 370723621,
+  "all_runtime_bytes_including_failures": 6724070951,
+  "free_after_final_test": 36641189888,
+  "final_checks_net_volume_decrease_bytes": 369033216,
   "space_note": "Volume delta includes concurrent activity. Measured success runtime bytes are separate.",
   "preserved_failures": [
     {"head": "eda5035ab6867dc2594c2861d4d7983f7d11368e",
