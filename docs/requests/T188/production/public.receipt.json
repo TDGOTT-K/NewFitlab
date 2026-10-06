@@ -1,0 +1,30 @@
+{
+  "command": [
+    "D:\\AI\\GPT6\\N号引擎-维护-0.201-r45\\.tools\\dotnet\\dotnet.exe",
+    "exec",
+    "--runtimeconfig",
+    "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-5\\docs\\requests\\T900\\rolling-source-preflight\\D-combat-drone-no-target\\run-6beda276907143e2a3b27e7910d0a182\\binary\\PublicCombatDrone.runtimeconfig.json",
+    "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T180-newfitlab-5\\author\\docs\\requests\\T188\\production\\PublicRemoteSensor.dll",
+    "D:\\AI\\GPT6\\N号引擎-维护-0.201-r45\\artifacts\\sde-mutation-index-002",
+    "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-5\\docs\\requests\\T900\\rolling-source-preflight\\D-combat-drone-no-target\\run-6beda276907143e2a3b27e7910d0a182\\requests\\original.json",
+    "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T180-newfitlab-5\\author\\docs\\requests\\T188\\production",
+    "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-5\\docs\\requests\\T900\\rolling-source-preflight\\D-combat-drone-no-target\\run-6beda276907143e2a3b27e7910d0a182\\binary\\NEngine.Core.dll"
+  ],
+  "result": {
+    "exit_code": 0,
+    "timed_out": false,
+    "seconds": 1.797,
+    "executable": "D:\\AI\\GPT6\\N号引擎-维护-0.201-r45\\.tools\\dotnet\\dotnet.exe"
+  },
+  "slot": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\7b10e1ff71ef47a6911f48ac4551d3e0.json",
+  "base": "f4255fcc58dc70eb09555f92749797e9bf6fa7f4",
+  "protected_hashes": {
+    "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-5\\docs\\requests\\T900\\rolling-source-preflight\\D-combat-drone-no-target\\run-6beda276907143e2a3b27e7910d0a182\\binary\\NEngine.Core.dll": "6ffe406ff9278a4dee36c6cc1e60bf7dfbce9bedd0a7daa2bc86f46a89cff31f",
+    "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-5\\docs\\requests\\T900\\rolling-source-preflight\\D-combat-drone-no-target\\run-6beda276907143e2a3b27e7910d0a182\\binary\\NEngine.Core.pdb": "e153023c0dc941a3c6995e159ffaaef4775c63761b07b761ef3eaa6a05a88852",
+    "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-5\\docs\\requests\\T900\\rolling-source-preflight\\D-combat-drone-no-target\\run-6beda276907143e2a3b27e7910d0a182\\requests\\original.json": "41dc33c49d449d13bdc0338dccbf25ac0cddfd53ad9ea095a685074a513f4ecc",
+    "D:\\AI\\GPT6\\N号引擎-维护-0.201-r45\\artifacts\\sde-mutation-index-002\\manifest.json": "053663989f5c02917327b96825fbeb0b7610fd8a63b982b5716b0b027afb1519"
+  },
+  "observer_source_sha256": "76674bd15a6a4832ca093ad2cccbc043b536947432ab6401f544a161eab1f4ec",
+  "observer_binary_sha256": "f73d789d7345272d0074f6edf981a6991241a8f8fac74b312f7e2c9af35e329a",
+  "protected_unchanged": true
+}
