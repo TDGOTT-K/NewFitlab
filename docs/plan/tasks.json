@@ -211,7 +211,7 @@
       "producer_pin": "39e421bb50c5b766e140db04808bb6a47b8ab8ef",
       "test_pin": "3b68897747d77382e8cda0f7c75d7a3993e5dd2d",
       "forward_only": true,
-      "native_scope": "two absence controls after bounded review; no original117/fullstage"
+        "native_scope": "only existing affected False absence control after task-local identity fix, necessary min-build and incremental review PASS; exact expected1/fixture1/capture0, <=120s, 128MiB fixture/192MiB whole+32MiB run guards, cumulative256MiB including original54782104B plus build/receipts; no True/two-row rerun/original117/fullstage"
     },
     "depends": [],
     "card": "docs/tasks/T191.md",

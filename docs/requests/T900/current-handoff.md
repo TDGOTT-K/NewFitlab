@@ -237,8 +237,13 @@ Records17987a79/35344062B、Data9d8002dd/8281816B各一文件，无expanded副�
 True compact summary实记1126explicitmissing/1125defaults/317missing、3435noCoverage/state/type identity、
 53ordered public/native rows及239roots、Analyze/Compile无异常/NativePlan存在，persisted=false；
 其Records02c38f82/Data be8d6c92与False内容不同，不冒完整成功raw还原或原117覆盖。
-已给4最小testlocal修正与affectedFalse精准入口要求；fixed/必要minbuild/预算增量复审后仅报
-False exact1复验方案，当前不启动，不重True或整two。失败/cancel预算路径仍未触发。
+当前T900前瞻限定scope补充：T191卡/tasks native_scope只允许既有affectedFalse身份断言修复，
+fixed/必要minbuild/独立selector expected1及增量review PASS后可沿AO1新条件grant正常queue一次。
+SourceManifestEqual官方constant，BindingManifest/subset/rawfileSHA/sealedfullkey证明内容变化，
+真实typedData.NotSame保留；False入口独立核original/derived，不重True或整two、不扩原117/写域。
+120s/capture0/128fixture192whole+32run/累计256MiB，原54782104B与后继build/receipt全计入，不reset。
+有效SHA绑定本次T191卡/tasks限定提交，提交后在此补全；旧3b688 FAIL不追认，新PASS只分轮消费。
+失败/cancel预算路径仍未触发，six背景src差异限制不变。
 T175原round1只读消费已闭合：C:/AO-T175-newfitlab-4/validation-round1固定combo1a538db，
 producer8c5bb316/tests165a820；80181d9在producer上投影tests逐blob相同，1a仅fixture
 missile-first请求identity窄修，实际输入保留，src/spec对producer无diff。
