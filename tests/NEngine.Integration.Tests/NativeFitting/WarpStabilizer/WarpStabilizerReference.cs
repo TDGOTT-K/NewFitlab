@@ -116,9 +116,14 @@ internal static class WarpStabilizerReference
             var module = fixture.Plan.Instances[row.InstanceOrdinal];
             var dogma = fixture.Data.TypeDogma.Single(t => t.Record.Id == module.TypeId);
             var effect = fixture.Data.Effects.Single(e => e.Record.Id == row.EffectId);
+            var declared = dogma.Effects[row.EffectOrdinal];
             Assert.Equal(module.Id, row.SourceId); Assert.Same(dogma.Record, row.TypeDogmaSource);
             Assert.Same(effect.Record, row.EffectSource);
-            Assert.Equal(dogma.Effects[row.EffectOrdinal].EffectId, row.EffectId);
+            Assert.Equal(module.TypeId, row.TypeId); Assert.Equal(module.GroupId, row.GroupId);
+            Assert.Equal(module.CategoryId, row.CategoryId); Assert.Equal(effect.Name, row.Name);
+            Assert.Equal(module.Online, row.Online); Assert.Equal(module.Overheated, row.Overheated);
+            Assert.Equal(declared.EffectId, row.EffectId); Assert.Equal(declared.IsDefault, row.IsDefault);
+            Assert.Equal(effect.CategoryId, row.EffectCategoryId);
             Assert.Same(fixture.Plan.DeclaredStates.Single(s => s.InstanceId == module.Id), row.DeclaredState);
             if (row.Error?.Declaration?.Source is { } source)
                 Assert.Same(fixture.Data.Records.Single(r => r.Table == source.Table && r.Id == source.Id), source);
