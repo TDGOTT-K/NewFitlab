@@ -97,7 +97,7 @@ def native_scope():
     assert "not authorized" not in value.casefold() and "prep only" not in value.casefold()
     card = git(root, "show", args.effective + ":" + entry["card"])
     assert "expected15" in card and "next15" in card.casefold()
-    assert all(str(type_id) in card for type_id in (5363, 5365, 20581, 40690))
+    assert all(str(type_id) in card for type_id in (580, 40691, 40692, 40693, 40694))
     assert entry["write"] == ["tests/NEngine.Integration.Tests/NativeFitting/BurstJammers/",
                               "docs/requests/T196/testing/"]
     return {"effective": args.effective, "native_scope": value,
