@@ -159,7 +159,8 @@ public sealed class PropulsionAdapterTests
                 Assert.Equal(EveOrdinaryEffectFailure.State, actual.Error.Category);
                 var state = Assert.Single(actual.StateDiagnostics);
                 Assert.Equal(first.Message, state.Message); Assert.Equal(first.InstanceId, state.InstanceId);
-                Assert.Equal(PropulsionReference.Serialize(first.Details), PropulsionReference.Serialize(state.Details));
+                Assert.Equal(PropulsionReference.Serialize(first.Details),
+                    PropulsionReference.Serialize(state.Details));
                 Assert.Same(fixture.Plan.Instances.Single(i => i.Id == "module.propulsion"), state.Module);
                 PropulsionReference.Sources(fixture, state.Module.TypeSource);
                 Assert.Equal("IMPERATIVE_EFFECT_ADAPTER_MISSING", Assert.Single(actual.Coverage,
