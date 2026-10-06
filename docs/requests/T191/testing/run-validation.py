@@ -92,8 +92,8 @@ def counters_pass(counts, expected):
 assert head() == args.head
 if args.action == "test":
     assert args.filter and args.filter.strip()
-    assert args.expected_count and 1 <= args.expected_count <= 4
-    assert args.fixture_cases and 1 <= args.fixture_cases <= 4
+    assert args.expected_count and 1 <= args.expected_count <= 12
+    assert args.fixture_cases == args.expected_count
 sdk, version = sdk_executable(ROOT)
 environment = checkout_environment(ROOT, sdk)
 environment["NENGINE_CAPTURE_SUCCESS"] = "1" if args.capture_success else "0"

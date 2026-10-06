@@ -49,6 +49,25 @@ public sealed class WarpSourceRecordingTests(ITestOutputHelper output)
             + $"runtime_before={before}; runtime_after={Bytes(runtime)}");
     }
 
+    [Theory]
+    [InlineData("unit", 6)] [InlineData("unit", 73)] [InlineData("unit", 54)]
+    [InlineData("unit", 105)] [InlineData("unit", 1470)]
+    [InlineData("missing", 6)] [InlineData("missing", 54)] [InlineData("missing", 73)]
+    [InlineData("missing", 105)] [InlineData("missing", 1350)]
+    public void Remaining_original_unit_and_missing_sources_keep_all_assertions(string kind, int attribute)
+    {
+        var runtime = Path.Combine(StaticDataFixture.Root, "docs/requests/T191/testing/runtime");
+        var before = Bytes(runtime);
+        var boundary = new WarpSourceBoundaryTests();
+        if (kind == "unit")
+            boundary.Exact_explicit_units_are_checked_before_inactive_and_value(attribute);
+        else if (kind == "missing")
+            boundary.Missing_explicit_sources_never_use_real_declared_defaults_for_Validate(attribute);
+        else throw new ArgumentOutOfRangeException(nameof(kind));
+        output.WriteLine($"T191_CAPTURE process={Environment.ProcessId}; sample={kind}-{attribute}; "
+            + $"runtime_before={before}; runtime_after={Bytes(runtime)}");
+    }
+
     private static long Bytes(string directory)
         => Directory.Exists(directory)
             ? new DirectoryInfo(directory).EnumerateFiles("*", SearchOption.AllDirectories).Sum(f => f.Length) : 0;

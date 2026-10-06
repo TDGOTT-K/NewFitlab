@@ -1,0 +1,41 @@
+{
+  "producer_sha": "39e421bb50c5b766e140db04808bb6a47b8ab8ef",
+  "base_test_sha": "329bbf2dd9c6c7ba6c3d7412427f25f988f2289f",
+  "filter": "FullyQualifiedName=NEngine.Integration.Tests.NativeFitting.WarpSources.WarpSourceRecordingTests.Remaining_original_unit_and_missing_sources_keep_all_assertions",
+  "expected_count": 10,
+  "fixture_cases": 10,
+  "capture_success": false,
+  "original_rows": {
+    "Exact_explicit_units_are_checked_before_inactive_and_value": [6, 73, 54, 105, 1470],
+    "Missing_explicit_sources_never_use_real_declared_defaults_for_Validate": [6, 54, 73, 105, 1350]
+  },
+  "excluded_completed": ["unit-1350", "missing-1470", "metadata-rangeAttributeID", "civilian-zero"],
+  "unchanged_original_assertions": "Original methods execute Refusal, full ordered public diagnostics, exact Compile coverage exception and Native all-row identity/declaration/noPlan; no new fixture or mutation",
+  "storage_plan": {
+    "cache_assumption": "Worst case all ten distinct sealed-content mutations miss; no planned cache credit",
+    "exact_new_keys": "Not discovered before execution; record actual sealed-content keys and archive hashes",
+    "measured_union_rows_each_of_four_prior_archives": 4656,
+    "measured_prior_expanded_bytes": [6165121, 6165145, 6165165, 6165291],
+    "measured_prior_import_upper_bytes": [54219784, 54219976, 54220136, 54221144],
+    "import_upper_formula": "8 * ExpandedBytes + 1024 * unionRows + 131072",
+    "prior_largest_actual_case_and_store_increment_bytes": 8464442,
+    "planned_case_and_store_increment_bytes": 8550000,
+    "planned_archive_bytes": 1000000,
+    "planned_import_upper_bytes": 54250000,
+    "planned_tenth_temporary_peak_bytes": 132200000,
+    "peak_formula": "9 * 8550000 + 1000000 + 54250000",
+    "fixture_limit_bytes_unchanged": 134217728,
+    "estimate_only": "New variants are not pre-executed. Actual rows/expanded/imported bytes and output are authoritative; stop on budget/IO/failure without retry",
+    "failure_capture": "Original lossless shared Records/Data capture remains budgeted; no guarantee every full failure fits"
+  },
+  "execution_limits": {
+    "seconds": 120, "all_new_output_bytes": 268435456,
+    "monitor_total_stop_bytes": 201326592, "monitor_run_stop_bytes": 33554432,
+    "poll_seconds": 0.2, "actual_cancel_path_verified": false,
+    "preflight_free_minimum_bytes": 1342177280
+  },
+  "remaining": {
+    "negative_rows_not_selected": [[6, -1], [73, 0], [54, -1], [105, -1]],
+    "scope": "Only ten selected existing rows; not full117, not all refusals or dedicated absent-TypeDogma/default paths; 196 reassigned to worker3, 199 held"
+  }
+}
