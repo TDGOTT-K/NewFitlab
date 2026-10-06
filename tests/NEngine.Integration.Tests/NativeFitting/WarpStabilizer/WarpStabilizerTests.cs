@@ -17,6 +17,7 @@ public sealed class WarpStabilizerTests
         using var fixture = new WarpStabilizerFixture($"natural-{type}-{active}", files,
             WarpStabilizerFixture.Request(files, type, active));
         var expected = WarpStabilizerReference.Run(fixture);
+        Assert.Null(expected.AnalyzeFailure); Assert.NotNull(expected.Analysis);
         Assert.True(expected.Analysis.StaticCoverageComplete); Assert.Empty(expected.Analysis.Errors);
         Assert.Null(expected.CompileFailure); Assert.NotNull(expected.Snapshot);
         var actual = WarpStabilizerReference.Application(fixture, expected);
@@ -55,6 +56,7 @@ public sealed class WarpStabilizerTests
         using var fixture = new WarpStabilizerFixture($"allowed-{attribute}-{value}", files,
             WarpStabilizerFixture.Request(files, 10998));
         var expected = WarpStabilizerReference.Run(fixture);
+        Assert.Null(expected.AnalyzeFailure); Assert.NotNull(expected.Analysis);
         Assert.Empty(expected.Analysis.Errors); Assert.Null(expected.CompileFailure);
         var actual = WarpStabilizerReference.Application(fixture, expected);
         Assert.Null(actual.Error); Assert.NotNull(actual.Plan); fixture.Complete();

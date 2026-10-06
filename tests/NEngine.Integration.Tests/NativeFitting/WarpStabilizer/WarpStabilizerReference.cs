@@ -10,8 +10,8 @@ using Xunit;
 
 namespace NEngine.Integration.Tests.NativeFitting.WarpStabilizer;
 
-internal sealed record WarpStabilizerObserved(EveFitAnalysis Analysis, EveFittingGraphSnapshot? Snapshot,
-    IReadOnlyDictionary<string, DogmaTrace>? Traces, Exception? CompileFailure);
+internal sealed record WarpStabilizerObserved(EveFitAnalysis? Analysis, EveFittingGraphSnapshot? Snapshot,
+    IReadOnlyDictionary<string, DogmaTrace>? Traces, Exception? AnalyzeFailure, Exception? CompileFailure);
 
 internal static class WarpStabilizerReference
 {
@@ -41,19 +41,20 @@ internal static class WarpStabilizerReference
         var exported = snapshot?.EvaluateBase(snapshot.Source);
         fixture.Save("public-export.json", snapshot); fixture.Save("public-base.json", traces);
         fixture.Save("public-export-base.json", exported);
-        Assert.Null(analyzeFailure); Assert.NotNull(analysis);
         if (compiled is not null)
         {
+            Assert.Null(analyzeFailure); Assert.NotNull(analysis);
             Assert.Equal(PropulsionReference.Serialize(analysis), PropulsionReference.Serialize(compiled.Analysis));
             Assert.Equal(PropulsionReference.Serialize(traces), PropulsionReference.Serialize(exported));
         }
-        return new(analysis, snapshot, traces, compileFailure);
+        return new(analysis, snapshot, traces, analyzeFailure, compileFailure);
     }
 
     internal static EveOrdinaryEffectResult Application(WarpStabilizerFixture fixture,
         WarpStabilizerObserved expected)
     {
         Assert.Null(fixture.Admission.Error); Assert.Null(fixture.Instances!.Error);
+        Assert.Null(expected.AnalyzeFailure); Assert.NotNull(expected.Analysis);
         var actual = EveOrdinaryEffectApplication.CompileWithInstallation(fixture.Plan, fixture.Data);
         fixture.Save("native-application.json", actual);
         Assert.Equal(expected.Analysis.Coverage.Count, actual.Coverage.Count);
