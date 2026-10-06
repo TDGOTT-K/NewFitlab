@@ -14,32 +14,34 @@ internal sealed class WarpSourceEvidence
     private readonly string caseId;
     private readonly string recordsSha256;
     private readonly string dataSha256;
+    private readonly WarpSourceSharedFile recordsFile;
+    private readonly WarpSourceSharedFile dataFile;
     private readonly Dictionary<EveStaticRecord, (int Index, string Sha256)> records
         = new(ReferenceEqualityComparer.Instance);
     private readonly RecordReference recordConverter;
 
-    internal WarpSourceEvidence(AdmittedEveStaticData data, string caseId, Action<string, byte[]> save)
+    internal WarpSourceEvidence(AdmittedEveStaticData data, string caseId, Action<string, byte[]> save,
+        Func<byte[], WarpSourceSharedFile> share)
     {
         this.data = data; this.caseId = caseId;
         var completeRecords = PropulsionReference.Serialize(data.Records);
-        recordsSha256 = StaticDataFixture.Hash(completeRecords);
-        save("native-records.json", completeRecords);
+        recordsFile = share(completeRecords); recordsSha256 = recordsFile.Sha256;
         for (var i = 0; i < data.Records.Count; i++)
             records.Add(data.Records[i], (i, StaticDataFixture.Hash(PropulsionReference.Serialize(data.Records[i]))));
         Assert.Equal(data.Records.Count, records.Count);
         Assert.Equal(data.Records.Count, data.Records.Select(r => (r.Table, r.Id)).Distinct().Count());
-        recordConverter = new(this);
-        var completeData = PropulsionReference.Serialize(data, recordConverter);
-        dataSha256 = StaticDataFixture.Hash(completeData);
-        save("native-data.json", completeData);
+        recordConverter = new(this, false);
+        var completeData = PropulsionReference.Serialize(data, new RecordReference(this, true));
+        dataFile = share(completeData); dataSha256 = dataFile.Sha256;
         save("native-evidence-schema.json", PropulsionReference.Serialize(new
         {
-            format = "t191-native-lossless-links-v1", caseId, recordsSha256, dataSha256,
+            format = "t191-native-lossless-links-v2", caseId, recordsFile, dataFile,
+            data.Binding, data.SubsetSha256, data.SourceManifestSha256, recordsSha256, dataSha256,
             records = data.Records.Select((r, i) => new
             {
                 index = i, pointer = "/" + i, table = r.Table, id = r.Id, recordSha256 = records[r].Sha256
             }).ToArray(),
-            reconstruction = "Verify case/file hashes; expand Data then each ordered Record link recursively."
+            reconstruction = "Resolve each relative link from its containing file; verify hashes and ordered index."
         }));
     }
 
@@ -49,7 +51,7 @@ internal sealed class WarpSourceEvidence
     internal void Validate(object? value)
         => PropulsionReference.Validate(value, recordConverter, new DataReference(this));
 
-    private sealed class RecordReference(WarpSourceEvidence owner) : JsonConverter<EveStaticRecord>
+    private sealed class RecordReference(WarpSourceEvidence owner, bool sharedData) : JsonConverter<EveStaticRecord>
     {
         public override EveStaticRecord Read(ref Utf8JsonReader reader, Type type, JsonSerializerOptions options)
             => throw new NotSupportedException();
@@ -60,7 +62,8 @@ internal sealed class WarpSourceEvidence
             Assert.Equal(owner.data.Records[entry.Index].Table, value.Table);
             Assert.Equal(owner.data.Records[entry.Index].Id, value.Id);
             writer.WriteStartObject(); writer.WritePropertyName("$t191Record"); writer.WriteStartObject();
-            writer.WriteString("caseId", owner.caseId); writer.WriteString("file", "native-records.json");
+            if (!sharedData) writer.WriteString("caseId", owner.caseId);
+            writer.WriteString("file", sharedData ? Path.GetFileName(owner.recordsFile.File) : owner.recordsFile.File);
             writer.WriteString("fileSha256", owner.recordsSha256); writer.WriteNumber("index", entry.Index);
             writer.WriteString("pointer", "/" + entry.Index);
             writer.WriteNumber("table", (int)value.Table); writer.WriteNumber("id", value.Id);
@@ -76,7 +79,7 @@ internal sealed class WarpSourceEvidence
         {
             Assert.Same(owner.data, value);
             writer.WriteStartObject(); writer.WritePropertyName("$t191Data"); writer.WriteStartObject();
-            writer.WriteString("caseId", owner.caseId); writer.WriteString("file", "native-data.json");
+            writer.WriteString("caseId", owner.caseId); writer.WriteString("file", owner.dataFile.File);
             writer.WriteString("fileSha256", owner.dataSha256); writer.WriteEndObject(); writer.WriteEndObject();
         }
     }

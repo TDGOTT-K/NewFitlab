@@ -30,7 +30,7 @@ def project(value):
             index = positions[(value["Table"], value["Id"])]
             assert value == records[index]
             references += 1
-            return {"$t191Record": {"caseId": case.name, "file": "native-records.json",
+            return {"$t191Record": {"file": records_sha + ".bin",
                     "fileSha256": records_sha, "index": index, "pointer": "/" + str(index),
                     "table": value["Table"], "id": value["Id"], "recordSha256": record_digests[index]}}
         return {key: project(child) for key, child in value.items()}
@@ -43,7 +43,7 @@ def expand(value):
         if set(value) == {"$t191Record"}:
             link = value["$t191Record"]
             index = link["index"]
-            assert link["caseId"] == case.name and link["fileSha256"] == records_sha
+            assert link["file"] == records_sha + ".bin" and link["fileSha256"] == records_sha
             assert link["pointer"] == "/" + str(index)
             record = records[index]
             assert (link["table"], link["id"]) == (record["Table"], record["Id"])

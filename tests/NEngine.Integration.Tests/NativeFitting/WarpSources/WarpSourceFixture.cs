@@ -1,6 +1,7 @@
 using System.Collections.Concurrent;
 using System.IO.Compression;
 using System.Text;
+using System.Text.Json;
 using System.Text.Json.Nodes;
 using NEngine.Admission.EveStaticData;
 using NEngine.Admission.NativeFitting;
@@ -43,10 +44,10 @@ internal sealed class WarpSourceFixture : IDisposable
         if (original.Content.Any(p => !p.Value.AsSpan().SequenceEqual(files.Content[p.Key]))) files.Seal();
         Bytes("original-request.json", PropulsionFixture.OriginalRequest()); Bytes("derived-request.json", Input);
         Bytes("original-manifest.json", original.ManifestBytes); Bytes("derived-manifest.json", files.ManifestBytes);
-        foreach (var (path, bytes) in original.Content)
+        Save("source-files.json", original.Content.Select(p => new
         {
-            Bytes("original/" + path, bytes); Bytes("derived/" + path, files.Content[path]);
-        }
+            path = p.Key, original = Share(p.Value), derived = Share(files.Content[p.Key])
+        }).ToArray());
         Save("classification.json", new { label, source = StaticDataFixture.Commit,
             altered = original.Content.Keys.Where(p => !original.Content[p].AsSpan()
                 .SequenceEqual(files.Content[p])).ToArray(),
@@ -77,6 +78,28 @@ internal sealed class WarpSourceFixture : IDisposable
 
     internal SdeStore Store()
     {
+        var contentKey = WarpSourceStorage.SealedContentKey(Files);
+        var imported = Imports.GetOrAdd(contentKey, _ => new Lazy<Import>(() => ImportStore(contentKey))).Value;
+        Assert.Equal(imported.Sha256, SdeCompiler.FileHash(imported.Archive));
+        Save("store-identity.json", new { contentKey, imported.Directory, imported.Archive, imported.Sha256 });
+        return new(imported.Directory);
+    }
+
+    private Import ImportStore(string contentKey)
+    {
+        var shared = Path.Combine(WarpSourceStorage.Root, "stores", contentKey);
+        var archive = Path.Combine(shared, "store-input.zip");
+        var directory = Path.Combine(shared, "store");
+        var sourcePath = Path.Combine(shared, "source-lock.json");
+        var contentPath = Path.Combine(shared, "sealed-content.txt");
+        if (File.Exists(sourcePath))
+        {
+            var prior = JsonSerializer.Deserialize<SdeSourceLock>(File.ReadAllBytes(sourcePath))!;
+            Assert.Equal(contentKey, File.ReadAllText(contentPath));
+            Assert.Equal(prior.Sha256, SdeCompiler.FileHash(archive));
+            return new(directory, archive, prior.Sha256);
+        }
+        Directory.CreateDirectory(shared);
         var tables = new SortedDictionary<string, SortedDictionary<int, string>>(StringComparer.Ordinal);
         foreach (var (path, bytes) in Files.Content)
         {
@@ -92,7 +115,6 @@ internal sealed class WarpSourceFixture : IDisposable
                 else rows.Add(id, line);
             }
         }
-        var archive = Path.Combine(DirectoryPath, "store-input.zip");
         using (var zip = ZipFile.Open(archive, ZipArchiveMode.Create))
             foreach (var (table, rows) in tables)
             {
@@ -108,15 +130,10 @@ internal sealed class WarpSourceFixture : IDisposable
             ReleaseMetadataUrl = "https://example.invalid/fixture", Bytes = new FileInfo(archive).Length,
             Sha256 = SdeCompiler.FileHash(archive), ZipEntries = read.Entries.Count,
             ExpandedBytes = read.Entries.Sum(e => e.Length), Sha256Provenance = "Original31 or labelled variant." };
-        var imported = Imports.GetOrAdd(source.Sha256, _ => new Lazy<Import>(() =>
-        {
-            var directory = Path.Combine(DirectoryPath, "store");
-            SdeCompiler.Import(archive, source, directory); return new(directory, archive, source.Sha256);
-        })).Value;
-        Assert.Equal(source.Sha256, imported.Sha256);
-        Assert.Equal(imported.Sha256, SdeCompiler.FileHash(imported.Archive));
-        Save("store-identity.json", imported);
-        return new(imported.Directory);
+        SdeCompiler.Import(archive, source, directory);
+        File.WriteAllText(contentPath, contentKey);
+        File.WriteAllBytes(sourcePath, JsonSerializer.SerializeToUtf8Bytes(source));
+        return new(directory, archive, source.Sha256);
     }
 
     internal void Save(string name, object? value)
@@ -124,13 +141,19 @@ internal sealed class WarpSourceFixture : IDisposable
         if ((name.StartsWith("native-", StringComparison.Ordinal)
             || name is "data-admission.json" or "instance-admission.json") && Admission?.Data is { } data)
         {
-            evidence ??= new(data, Path.GetFileName(DirectoryPath), Bytes);
+            evidence ??= new(data, Path.GetFileName(DirectoryPath), Bytes, Share);
             evidence.Validate(value);
             observations.Add(() => Persist(name, evidence.Serialize(value)));
         }
         else observations.Add(() => Persist(name, PropulsionReference.Serialize(value)));
     }
     internal void Bytes(string name, byte[] value) => observations.Add(() => Persist(name, value));
+    private WarpSourceSharedFile Share(byte[] value)
+    {
+        var identity = WarpSourceStorage.Identity(value);
+        observations.Add(() => WarpSourceStorage.Persist(identity, value));
+        return identity;
+    }
     internal void Complete() => completed = true;
     public void Dispose()
     {

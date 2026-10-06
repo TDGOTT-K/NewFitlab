@@ -9,8 +9,11 @@ ordered units/integral strengths and default Host are checked independently; Pro
 Success writes short logs/TRX; failed controls retain actual original/derived bytes and public/native observations.
 Producer39e is combined in the existing author; no production semantics are edited by the tester.
 Native coverage order skips absent typeDogma exactly as Application does; every actual row retains Same checks.
-Failure records preserve complete ordered Records and complete Data once, with per-case identity/hash links.
+Failure records share complete ordered Records and Data bytes by full SHA, with per-case identity/hash links.
+Source31 bytes use full-content shared blobs plus exact original/derived path maps retaining all occurrences.
+Store cache keys include sealed manifest and every ordered path/byte, before ZIP creation/import.
 Public output/definitions/roots/AST/explanation/bits and all original117 samples remain complete.
-The shared import cache stores immutable files by archive SHA; live plans/data remain per-case.
+Shared files retain actual relative paths and hashes; each case checks its own Data/Records reference identity.
+Shared canonical Data links resolve from their containing blob; live plans/data remain per-case.
 Capacity hold permits small source fixes and minimum compile only; native/store execution requires AO1 resume.
 No EffectStopper execution, receiver, warp movement, target lifecycle, API/input or Models expansion.
