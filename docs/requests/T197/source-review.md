@@ -40,4 +40,16 @@ all failure/skip/abort/error/pending counters must be present integer zero, malf
 Cancellation remains untriggered/unverified, polling is not an arbitrary-output strict prewrite bound.
 Bounded review PASS permits only AO1's original exact natural58919 activeTrue and controlled
 Missing_direct_sourced_skill methods, one each/120s/cumulative256MiB through normal queue. Native
-execution is still pending here; no116 execution and197 is excluded from191–195 stage.
+execution is bound below; no116 execution and197 is excluded from191–195 stage.
+
+Fixed shortverdicta945 binds actual8ef8b24 two separate runs, original result/log/nonemptyTRX and slots
+independently read: natural774ec0 exact1/1PASS6.000s and controlled213220 exact1/1PASS6.719s, both
+exit0/non-timeout/sourceSame, all strict counter failure/skip/abort/error fields0, finished/errornull.
+Natural writes only132B frozen-store-use evidence; controlled writes exactly one15file8331560B union
+store plus1120878B source.zip and4653B store-use evidence, total9457091B. Store cache miss is actual;
+no hit is claimed. Physical test runs10326B/10209B including final receipts plus runtime9457223B
+=9477758B new test output; cumulative22385730B includes retained prior builds/discoveries/receipts.
+No default Data/application diagnostic dump, no changed build products, no stop/cancellation occurred.
+Both original methods preserve full roots/AST/bits and native metadata/source/noPlan assertions.
+Remaining114 andHost unexecuted, automatic failed-test capture and cancellation untested; no full
+candidate/native acceptance or broader hold release follows from this two-case capacity result.
