@@ -1,0 +1,16 @@
+D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\validation\T181-newfitlab-3\author\tests\NEngine.Integration.Tests\bin\Release\net10.0\NEngine.Integration.Tests.dll (.NETCoreApp,Version=v10.0)的测试运行
+以下测试可用:
+    NEngine.Integration.Tests.NativeFitting.BurstJammers.BurstJammerHostTests.Default_scope6_both_modes_preserve_all_roots(type: 580, active: True, explain: False)
+    NEngine.Integration.Tests.NativeFitting.BurstJammers.BurstJammerHostTests.Default_scope6_both_modes_preserve_all_roots(type: 580, active: True, explain: True)
+    NEngine.Integration.Tests.NativeFitting.BurstJammers.BurstJammerHostTests.Default_scope6_both_modes_preserve_all_roots(type: 580, active: False, explain: False)
+    NEngine.Integration.Tests.NativeFitting.BurstJammers.BurstJammerHostTests.Default_scope6_both_modes_preserve_all_roots(type: 580, active: False, explain: True)
+    NEngine.Integration.Tests.NativeFitting.BurstJammers.BurstJammerHostTests.Default_scope6_both_modes_preserve_all_roots(type: 40694, active: True, explain: False)
+    NEngine.Integration.Tests.NativeFitting.BurstJammers.BurstJammerHostTests.Default_scope6_both_modes_preserve_all_roots(type: 40694, active: True, explain: True)
+    NEngine.Integration.Tests.NativeFitting.BurstJammers.BurstJammerHostTests.Default_scope6_both_modes_preserve_all_roots(type: 40694, active: False, explain: False)
+    NEngine.Integration.Tests.NativeFitting.BurstJammers.BurstJammerHostTests.Default_scope6_both_modes_preserve_all_roots(type: 40694, active: False, explain: True)
+    NEngine.Integration.Tests.NativeFitting.BurstJammers.BurstJammerHostTests.Real_rejections_preserve_application_noPlan_and_full_diagnostics(kind: "skill", explain: False)
+    NEngine.Integration.Tests.NativeFitting.BurstJammers.BurstJammerHostTests.Real_rejections_preserve_application_noPlan_and_full_diagnostics(kind: "skill", explain: True)
+    NEngine.Integration.Tests.NativeFitting.BurstJammers.BurstJammerHostTests.Real_rejections_preserve_application_noPlan_and_full_diagnostics(kind: "state", explain: False)
+    NEngine.Integration.Tests.NativeFitting.BurstJammers.BurstJammerHostTests.Real_rejections_preserve_application_noPlan_and_full_diagnostics(kind: "state", explain: True)
+    NEngine.Integration.Tests.NativeFitting.BurstJammers.BurstJammerHostTests.Real_rejections_preserve_application_noPlan_and_full_diagnostics(kind: "metadata", explain: False)
+    NEngine.Integration.Tests.NativeFitting.BurstJammers.BurstJammerHostTests.Real_rejections_preserve_application_noPlan_and_full_diagnostics(kind: "metadata", explain: True)
