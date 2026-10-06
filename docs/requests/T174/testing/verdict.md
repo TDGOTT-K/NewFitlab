@@ -1,8 +1,8 @@
 # Independent T174 Consumer evidence
 
-Status: original Consumer compiled; nine dual-entry replays and seventeen corruption cases passed.
-The original root artifact-index audit failed from a Consumer ordering defect; its corrected code is untested.
-No overall Consumer PASS or formal acceptance is claimed.
+Status: repaired Consumer PASS,27 actual tests/27 passed/0 failed/0 skipped.
+The original failed root artifact-index audit and its test defect remain preserved below.
+Published reference acceptance and product final acceptance remain supervisor gates.
 Effective role governance95d34823c6be0f1f4566edd62b6502337afa6ab6 and full T174/T900 contracts apply.
 Source/test base6e1ff663bc75b370c7f11a915f2a99dbb7b42cf7; original source-chain basecf97c701e3f010a9d0c1eb2c99fde9bc50acc586.
 Capture pindb7bf264c12d6cc8e570a7bd86d3032fe4ffea65; source treece86f0cc379deb6cf2db5c02dfc888aa2d63f643.
@@ -44,7 +44,7 @@ Proposed bounded commands in the clean fixed validation checkout after AO grants
 
 No old175/176 filter, Capture compile/run, publication, import, governance, main or accepted-record mutation.
 Fixed test/validation SHAs are supplied in the direct commit handoff; later evidence commits remain separate.
-Reference publication is real; Consumer execution, reference accepted and product final acceptance remain pending.
+Reference publication is real; reference accepted and product final acceptance remain pending.
 
 Original executed test/combination:16d2841bfccafec0b6e1648dcde026fba24945ed.
 Repair test/combination:a8450b0dcd8e9c254319cc2101f860bf847ef51d, parent16d2841; source base unchanged.
@@ -54,7 +54,7 @@ Every original source/bundle byte, test version, receipt and failed log/TRX rema
 
 Actual original execution, acceptance_evidence=false throughout:
 
-- prepare PASS SDK10.0.401, .tools/environment/current.json SHA
+- original prepare PASS SDK10.0.401, .tools/environment/283eb688f46b4c9da60c2f0534890f80/result.json SHA
   d92f3a2c8aa7f6371200f3294d9c0f85ff6b0def81de38e3a040ddfb5b61881a.
 - dev-build exit0,32.422s, zero warnings/errors: artifacts/probes/2e3c8addc1e8484099565dc9bb7e16ad/result.json.
 - reference filter exit1,30.734s,10 actual/9 passed/1 failed/0 skipped:
@@ -65,4 +65,25 @@ Actual original execution, acceptance_evidence=false throughout:
 All paths above are relative to C:/AO-T174-newfitlab-4/author. Each original receipt holds full13710-file
 pre/post maps, exactly equal, digestdd4525ba184037f3e5e2df9cf340d29c48d19198a0cd8639c8000b2f676bd5b2,
 the actual resource receipt and raw log/TRX hashes. receipt-index.json pins their original SHA256.
-All granted original processes finished. Bounded corrected validation needs the next explicit AO slot.
+All original and corrected granted processes finished; no resource receipt was deleted or rewritten.
+
+Corrected executable code is a8450b0dcd8e9c254319cc2101f860bf847ef51d.
+Actual tested checkout/receipt combination HEAD is b5fdae373a4d00e5a590226b4c02b0038ebac067.
+Its delta from a845 is evidence-only; all executable source/test objects match. HEAD remains b5fdae3.
+Final evidence commits use a separate evidence ref and never move the executed checkout HEAD.
+
+- repaired prepare PASS SDK10.0.401, current receipt SHA
+  e8e3d9ef8b99e2cfb0937fd98cfbea69536c27fc9a32c2634f97c6d6540dbf1c.
+- dev-build exit0,6.687s, zero warnings/errors: artifacts/probes/c7314cfba0b94e9fadbf9c1041992606/result.json.
+- reference filter exit0,28.156s,10 actual/10 passed/0 failed/0 skipped:
+  artifacts/probes/51540074d9d84043a638e036ecd3e096/result.json.
+- corruption filter exit0,4.766s,17 actual/17 passed/0 failed/0 skipped:
+  artifacts/probes/d3cd3a65f898420ca47a1f58110aabff/result.json.
+
+Every repaired receipt has actual HEADb5fdae3, full13710-file pre/post maps exactly equal,
+digestd4992a6deea6d8cc10c731875ebec8c7ed1f425af9dde83e1ad445b5efd10fde.
+Raw output/TRX, actual exit/counts and original resource receipts remain in artifacts/probes unchanged.
+delivery.json and receipt-1/2.json are attributed producer/production_session=newfitlab-3,
+tester/test_session=newfitlab-4; source6e1ff663/testa8450b0/headb5fdae3, all full SHAs.
+ownership.json contains full5829-path source role, complete Consumer delta and evidence-only actual-head mapping.
+No database/importer rehearsal/import, capture, main, accepted record, original93/377 proof or producer edits.
