@@ -150,7 +150,18 @@ internal sealed class NullifierFixture
         try { assertions(this); }
         catch (Exception error)
         {
-            SaveFailure(error);
+            try { SaveFailure(error); }
+            catch (Exception captureError)
+            {
+                Console.Error.WriteLine("T197 capture error; original test exception is rethrown:\n" + captureError);
+                try
+                {
+                    Directory.CreateDirectory(Output);
+                    File.WriteAllText(Path.Combine(Output, "failure.txt"), error.ToString());
+                    File.WriteAllText(Path.Combine(Output, "capture-error.txt"), captureError.ToString());
+                }
+                catch (Exception writeError) { Console.Error.WriteLine("T197 capture error persistence:\n" + writeError); }
+            }
             throw;
         }
     }
@@ -271,6 +282,7 @@ internal sealed class NullifierFixture
     private void SaveFailure(Exception error)
     {
         Directory.CreateDirectory(Output);
+        File.WriteAllText(Path.Combine(Output, "failure.txt"), error.ToString());
         foreach (var (path, bytes) in Files.Content)
         {
             var destination = Path.Combine(Output, "input", path);
@@ -278,7 +290,6 @@ internal sealed class NullifierFixture
         }
         File.WriteAllBytes(Path.Combine(Output, "request.json"), Input);
         File.WriteAllBytes(Path.Combine(Output, "manifest.json"), Files.ManifestBytes);
-        File.WriteAllText(Path.Combine(Output, "failure.txt"), error.ToString());
         File.WriteAllText(Path.Combine(Output, "public.json"), Json(new
         {
             Observed?.Analysis, Observed?.Snapshot, Observed?.BaseTraces,

@@ -1,4 +1,4 @@
-"""Remaining Natural8 and Host16 only; prior two capacity cases cannot be selected."""
+"""Disjoint Natural4+4 and first Host4; prior capacity cases and remaining Host12 cannot be selected."""
 import argparse
 import hashlib
 import json
@@ -18,7 +18,7 @@ from workboard.windows_job import checked, close, open_job, terminate_job
 
 parser = argparse.ArgumentParser()
 parser.add_argument("kind", choices=["build", "list", "test"])
-parser.add_argument("--group", choices=["remaining-natural", "host"], required=True)
+parser.add_argument("--group", choices=["natural-a", "natural-b", "host-first"], required=True)
 args = parser.parse_args()
 root = Path.cwd()
 sdk, version = sdk_executable(root)
@@ -113,13 +113,7 @@ prefix = "NEngine.Integration.Tests.NativeFitting.Nullifiers."
 natural_class = prefix + "NullifierTests."
 natural_method = natural_class + "Natural_entries_preserve_all_roots_bits_AST_and_exact_trusted_edge"
 host_class = prefix + "NullifierHostTests."
-filters = {
-    "remaining-natural": ("FullyQualifiedName~" + natural_class
-                          + "&(FullyQualifiedName!=" + natural_method
-                          + "|DisplayName!~type: 58919|DisplayName!~active: True)"),
-    "host": "FullyQualifiedName~" + host_class,
-}
-expected_names = {
+all_names = {
     "remaining-natural": [
         natural_method + f"(type: {type_id}, active: {active})"
         for type_id, active in [(58919, False), (58972, False), (58972, True)]
@@ -147,10 +141,31 @@ expected_names = {
         for type_id in [58919, 58972] for active in [False, True] for explain in [False, True]
     ],
 }
-expected = 8 if args.group == "remaining-natural" else 16
+inactive = natural_class + "Inactive_omitted_public_root_and_explicit_default_policy_are_separate"
+host_success = host_class + "Default_scope6_both_modes_preserve_all_roots"
+host_refusal = host_class + "Invalid_metadata_is_rejected_before_graph_or_evaluation"
+filters = {
+    "natural-a": ("(FullyQualifiedName=" + natural_method
+                  + "&(DisplayName!~type: 58919|DisplayName!~active: True))"
+                  + "|(FullyQualifiedName=" + inactive + "&DisplayName~type: 58919)"),
+    "natural-b": ("(FullyQualifiedName=" + inactive + "&DisplayName~type: 58972)|"
+                  + "|".join("FullyQualifiedName=" + name for name in all_names["remaining-natural"][5:])),
+    "host-first": ("(FullyQualifiedName=" + host_success
+                   + "&((DisplayName~type: 58919&DisplayName~active: True&DisplayName~explain: False)"
+                   + "|(DisplayName~type: 58972&DisplayName~active: False&DisplayName~explain: True)))"
+                   + "|(FullyQualifiedName=" + host_refusal
+                   + "&((DisplayName~type: 58919&DisplayName~explain: False)"
+                   + "|(DisplayName~type: 58972&DisplayName~explain: True)))"),
+}
+expected_names = {"natural-a": all_names["remaining-natural"][:4],
+                  "natural-b": all_names["remaining-natural"][4:],
+                  "host-first": [all_names["host"][i] for i in [4, 7, 10, 13]]}
+assert not set(expected_names["natural-a"]) & set(expected_names["natural-b"])
+assert set(expected_names["natural-a"] + expected_names["natural-b"]) == set(all_names["remaining-natural"])
+expected = 4
 assert len(expected_names[args.group]) == expected
 failure_reserve = 128 * 1024 * 1024
-store_budget = 0 if args.group == "remaining-natural" else 20 * 1024 * 1024
+store_budget = 20 * 1024 * 1024 if args.group == "host-first" else 0
 out.mkdir(parents=True)
 command = [str(sdk), "build" if args.kind == "build" else "test",
            "tests/NEngine.Integration.Tests/NEngine.Integration.Tests.csproj",

@@ -1,49 +1,43 @@
-Producer remains f8bb71233744616339f0e9d57e9f7b697d97d839; full failure recorder remains1b98c6e.
-Fixed selector is589d95d16a090e103a64af503cc6100ccfc1d013. Discovery-only receipts on that pin:
-next-batch-runs/list-remaining-natural-40b0972524544d038c213b46ad89c1c8/result.json
-(exact8 names, exit0/2.906s), and list-host-54eb28c9ca064e24a80ff03daf168eeb/result.json
-(exact16 names, exit0/2.781s). Both compare complete discovered sets to fixed expected names.
-No native case of this new batch has run; discovery is not numerical validation.
-Only NullifierRecording changes for the Host plan identity issue below; one minimum build is necessary.
-run-next-batch.py can select only remaining-natural or host; it has no
-capacity-case or arbitrary-filter option. Discovery and executed TRX names must equal the entire
-fixed expected-name set, not merely a count. The already-passed natural58919/activeTrue and
-Missing_direct_sourced_skill control are excluded. Metadata42 and Attribute49 cannot be selected.
+Producer remains f8bb71233744616339f0e9d57e9f7b697d97d839. NullifierRecording remains the
+independently reviewed4be611d actual-plan writer. This scope's service(f.Data) retains real same Data;
+Prepare admits independent InstancePlans over that Data. Fixture/application/expansion plan objects
+are registered by reference, each full plan once; Data/Records stay single representations. Distinct
+plans are not collapsed by equal bytes; original nullPlan remains null. Arbitrary foreign Data is not
+supported or falsely described as Same. A recording fault preserves capture-error and rethrows the
+original test exception; failure.txt is written before large captures. Only this fixture error path
+needs one new minimum build. Original product, bitwise, graph, source and Host assertions do not change.
 
-Remaining Natural8 comprises three remaining natural theory entries, two inactive/default-policy
-entries and three existing generic/comparison controls. None calls a mutated public store:
-the modified missing-declaration control only uses native generic admission. Store creation worst
-count0; successful output is seven short frozen-store-use files, about924B, with no Data/Plan dump.
+Current scope supersedes the prior8/16 execution plan: Natural A4, Natural B4, then Host-first4.
+The prior complete8/16 discovery receipts40b097/54eb28 remain real discovery, not native PASS.
+Current runner exposes only these three exact groups; no prior two-capacity-case, full Host16,
+Metadata42, Attribute49 or arbitrary-filter option. Discovery and actual TRX names must equal each
+entire fixed4-name set; strict counters require total/executed/passed4 and all failure/skip/error zero.
 
-Host16 comprises real skill/hull refusals4, invalid metadata4 and default Scope6 modes8.
-Skill/hull and valid modes use readonly frozen fullstore. Invalid metadata has two exact raw unions,
-one per module type, independent of Explain/Evaluate mode; per-process Lazy cache creates at most
-two stores, while every fixture still admits its own real Data/plan. Plan store+zip budget20MiB
-uses the prior measured one-store total9,457,091B as evidence, with allowance for the second type.
-Actual store count, files/bytes, keys and cache hits will be reported; no success Data/Plan dump.
-The prior single control actually measured one cache miss, not a hit; it does not dynamically prove
-reuse across Host modes. The two-key plan follows the exact fixture constructor/Edit/Seal path:
-Explain/Evaluate changes no Files.Content byte, while type changes the supplemented raw union.
+Natural A: remaining three natural theory entries plus inactive/default-policy58919.
+Natural B: inactive/default-policy58972 plus the original three generic/comparison controls.
+These sets are disjoint and union the remaining8, excluding the old58919 activeTrue capacity PASS.
+Neither group observes mutated public stores. Worst store creation0; expected success output is four
+then three short frozen-store-use files, about528B/396B, with no Data/Plan/public diagnostic dump.
 
-Host calls normal admission internally, producing its own real InstancePlan distinct from fixture.Plan.
-The updated recorder registers fixture, actual application and expansion plans by reference identity;
-each actual plan is complete once and has a distinct IdentityIndex/path/SHA link. Full Data/Records
-remain single representations. No bitwise/graph/test assertion is changed. Equal serialized plan
-contents do not collapse distinct object identities; real null application Plan stays null.
+Host-first4 selects the original success58919 activeTrue/Evaluate and58972 inactive/Explain, plus
+original invalid-metadata58919/Evaluate and58972/Explain. Thus both types, both public Host modes,
+real independent nonnull Host InstancePlans and real rejected null Plans are represented.
+Remaining Host12 is on hold. Two metadata mutations have two raw sealed-file keys, hence at most
+two controlled stores. Planned store+zip+use budget20MiB is based on prior actual one-store total
+9,457,091B plus allowance for the other type. This first4 has one case per key: cache hits are not
+expected or claimed as executed. Counts, keys, files and actual bytes will be reported.
 
-Each group reserves128MiB for one complete unexpected-failure capture, including complete31 raw
-inputs, request/manifest, public snapshot/analysis/traces, ordered Records once, complete Data once,
-each real instance plan once and complete application with lossless identity/position/SHA links.
-This is a planning allocation, not a dynamically measured failure upper bound. Nothing is truncated
-to fit it. xUnit.StopOnFail=true stops after that failing test finishes its original capture; collection
-parallelism is disabled. First-group failure prevents launching Host. Failure/IO/budget/timeout
-preserves the actual receipt and halts this batch; no automatic retry. Actual stop-on-fail and Job
-cancellation paths have not been deliberately exercised.
+Each group reserves128MiB for one complete unexpected failure: all31 raw inputs, request/manifest,
+public graph/analysis/traces, Records once, Data once, real instance plans once and full Actual.
+That is planning allocation, not a measured failure upper bound; no fields are truncated to fit it.
+xUnit.StopOnFail=true and collection parallelism=false are configured. First failure/IO/timeout/budget
+stop ends the batch and preserves its real receipt; no auto-retry or additional group.
 
-Both groups share the256MiB cumulative output limit. Accounting conservatively also includes the
-prior22,385,730B capacity/build/receipt output. Runtime+run/log/TRX+changed bin/obj metadata are
-sampled every0.1s; existing Windows Job stops at192MiB, leaving64MiB for drain/cancellation/receipt,
-or when live free falls below1GiB. Each normal-queue command has120s timeout. Launch also requires
-prior + planned store budget +128MiB failure allocation +64MiB reserve <256MiB. Thus Host is
-not launched if that reserve no longer fits. Monitoring remains sampled, not a mathematical bound.
-No new tree/fullstore copy/snapshot/cleanup or failure fabrication is involved.
+All three groups share256MiB cumulative new output. Accounting also conservatively includes prior
+capacity/build/discovery/receipt output, including original compileFAILs and necessary new compilation.
+Runtime+run/log/TRX+changed bin/obj metadata are sampled every0.1s. Existing Windows Job stops at
+192MiB with64MiB drain/receipt reserve, or live free below1GiB; each queued command <=120s.
+Before each native launch, prior + planned store budget +128MiB failure allocation +64MiB reserve
+must fit below256MiB. If Host no longer fits, only completed Natural8 is reported and Host4 is held.
+Sampling is not a mathematical bound; automatic failure capture/stop-on-fail/Job cancellation remain
+unexercised unless an actual run triggers them. No new tree/fullstore copy/snapshot/cleanup.
