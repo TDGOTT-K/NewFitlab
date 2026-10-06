@@ -6,7 +6,7 @@ internal static class EveOrdinaryEffectDispatch
 {
     internal readonly record struct Classification(EveOrdinaryEffectState State, string? Code = null,
         int? MissileDamageAttribute = null, bool MissileSpecialization = false,
-        EveDeclarativeEffectResult? Propulsion = null);
+        EveDeclarativeEffectResult? Propulsion = null, bool CloakingSkill = false);
     private static Classification Unsupported(string code = "ORDINARY_SPECIAL_CAPABILITY_UNSUPPORTED")
         => new(EveOrdinaryEffectState.Unsupported, code);
 
@@ -53,6 +53,10 @@ internal static class EveOrdinaryEffectDispatch
         if (category is not (0 or 1 or 2 or 4 or 5)) return Unsupported("EFFECT_CATEGORY");
         if (effect.Modifiers.Count == 0)
         {
+            if (EveImperativeCloakingSkill.Recognizes(item, effect))
+                return EveImperativeCloakingSkill.ValidMetadata(effect)
+                    ? new(EveOrdinaryEffectState.AppliedStatic, CloakingSkill: true)
+                    : Unsupported("EVE_CLOAK_SKILL_METADATA");
             if (id is 6730 or 6731)
                 return new(EveOrdinaryEffectState.AppliedStatic,
                     Propulsion: EveOrdinaryPropulsion.Bind(plan, data, item, effect));

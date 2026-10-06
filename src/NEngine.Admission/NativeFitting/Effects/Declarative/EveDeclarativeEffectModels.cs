@@ -87,6 +87,11 @@ public sealed class EveDeclarativeEffectPlan
         AdmittedEveStaticData data, EveFitInstance source, EveEffectMetadata effect)
         => new(instances, data, source, effect, EveImperativeMissileSpecializations.Edges(instances, source, effect));
 
+    // Only ordinary dispatch's reviewed cloaking skill decision selects this fixed edge producer.
+    internal static EveDeclarativeEffectPlan ImperativeCloakingSkill(EveFitInstancePlan instances,
+        AdmittedEveStaticData data, EveFitInstance source, EveEffectMetadata effect)
+        => new(instances, data, source, effect, EveImperativeCloakingSkill.Edges(instances, source, effect));
+
     // Only ordinary dispatch's successful explicit propulsion binding selects this fixed producer.
     internal static EveDeclarativeEffectPlan Propulsion(EveFitInstancePlan instances, AdmittedEveStaticData data,
         EveFitInstance module, EveFitInstance ship, EveEffectMetadata effect)
