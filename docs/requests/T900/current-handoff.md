@@ -17,10 +17,20 @@ derivedtemporary72134507B只是事后重建，非live仪表或数学硬界，quo
 owner4/原T178author/十CS写域不变，producer39e helper pin/六背景sourcecontext限制保持，
 不称whole39e Same。剩group/direct-skill+stop8/order5/strength6共21及Host9/full117/fullstage均hold，
 不自动第二命令、build/discovery或原PASS重跑；原失败和分轮身份不改。
-T191当前只准备Import预算瓶颈方案，不新engine：147789401+54220000upper+983000ZIP+
-1000000log规划=203992401B，超过192guard2665809B。仅有界检查现完整sealedraw能否精确收紧
-预留或exact matched immutable store可只读复用；不扫C大目录、不复制删搬或重PASS。
-identity/sealedfullkey/Same/state/原assert不变，无可靠fit就报告差额与最小局部方案，不抬guard/reset。
+T191 f52bc7e16 bounded readonly audit已独立PASS：只group/direct-skill原两exactC store15files，
+完整raw31/manifest/fullkeys/orderedunion=ZIP=store bytes/4656 indexspans/coverage全部SHA核同，
+无DataRecords/C大目录扫描。audit文件净增3498后currentprior147792899B，旧upper含ZIP/log
+分别204007110/203995067B均超过192guard；不可沿旧Importlaunch，不reset/抬guard。
+AO1现条件grant前瞻仅两原row expected2/fixture2/capture0/120s/128fixture192whole32run/
+256累计/free1GiB：允许tasklocal可选配置只读复用这两完整sealedkeys对应已审旧store/ZIP，
+未配置原Import保持；配置后key/path/fresh内存ZIP全SHA/fullSourceLock不匹配明确失败，不fallback。
+原SdeStore构造实际核全部table/index/coverage SHA，且每casefresh admittedData/liveSame/全部原
+Boundary/publicnative有序断言保，物理复用不冒跨case对象Same；不改搬复制旧store或新API。
+main不固定绝对C路径，临时输入路径只由tasklocal显式map引用f52已审两case。卡/tasks.native_scope
+与本段同提交生效，write/owner/tree不扩，只加冻结Sde.cs直接readpath。必要minbuild/discovery/
+新route+lock/identity/summary/count/budget增量review PASS后一次正常queue，不再等新grant。
+carry147792899+全部新prep/build/receipt/binobj；成功2*200000+1Mlog只是规划，failure/cancel未实证。
+此为复用方案source review和实现准备授权，尚非新代码review或enginePASS；其他19/Host9/stage hold。
 T191首6 actuala049/C#5acf/index4dbfa593/testa33da935原result/log/TRX/index/audit已独立消费：
 slot4c9e9518finished/errornull，6/6PASS14.141s/exit0/non-timeout/zeroFailSkip/PID36828/head同。
 DLLb543a2cf/Admission84cbae前后同，原六exactnames/summary/ZIP/fullkeys/SHA/byte连续全核。
