@@ -15,7 +15,8 @@ public sealed class CombatDroneNoTargetReferenceTests
         {
             var (reference, plan, query) = CombatDroneNoTargetComparisons.Compare(f);
             Assert.Empty(reference.Analysis.Errors); Assert.Empty(reference.Analysis.Warnings);
-            Assert.Equal(344, query.Queries.Count); CombatDroneNoTargetComparisons.Empty(plan);
+            Assert.Equal(344, reference.Snapshot!.EvaluationKeys.Count);
+            Assert.Equal(256, query.Queries.Count); CombatDroneNoTargetComparisons.Empty(plan);
             Assert.DoesNotContain(reference.Snapshot!.Graph.Items, i => i.CategoryId == 18);
             Assert.DoesNotContain(reference.Snapshot.Graph.Modifiers, e => e.EffectId == 1730);
             StaticDataFixture.Bits(final, reference.BaseTraces!["skill.24241/292"].Value);
@@ -27,15 +28,16 @@ public sealed class CombatDroneNoTargetReferenceTests
             Assert.Equal(1, f.Plan.Instances.Single(i => i.Id == "skill.24241").RequiredSkills[3436]);
             var old = JsonNode.Parse(CombatDroneNoTargetFixture.ReadQualified(
                 "observations/natural-level" + level + "/analysis.json"));
-            Assert.True(JsonNode.DeepEquals(old, JsonNode.Parse(CombatDroneNoTargetFixture.Json(reference.Analysis))));
+            Assert.True(JsonNode.DeepEquals(old,
+                JsonNode.Parse(CombatDroneNoTargetFixture.QualifiedJson(reference.Analysis))));
         });
 
     [Fact]
     public void Baseline_without_skill_retains_original_full_graph_and_roots()
         => new CombatDroneNoTargetFixture(0).Check(f =>
         {
-            var (_, plan, query) = CombatDroneNoTargetComparisons.Compare(f);
-            Assert.Equal(330, query.Queries.Count);
+            var (reference, plan, query) = CombatDroneNoTargetComparisons.Compare(f);
+            Assert.Equal(330, reference.Snapshot!.EvaluationKeys.Count); Assert.Equal(256, query.Queries.Count);
             Assert.DoesNotContain(plan.Coverage, c => c.EffectId == 1730);
             Assert.DoesNotContain(plan.InstancePlan.Instances, i => i.TypeId == 24241);
         });

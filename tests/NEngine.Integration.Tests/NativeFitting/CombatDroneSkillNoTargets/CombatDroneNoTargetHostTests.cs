@@ -18,26 +18,30 @@ public sealed class CombatDroneNoTargetHostTests
             f.Admit(); var reference = f.Observe(); Assert.Null(reference.Failure);
             var roots = reference.Snapshot!.EvaluationKeys.Select(FrozenFitReference.Root).ToArray();
             var service = new EveNativeStaticService(f.Data);
+            var completed = new List<string>();
+            foreach (var batch in roots.Chunk(256))
+            {
             EveOrdinaryQualificationResult qualification; AdmittedEveNativeQuery query;
             EveNativeQueryEvaluation evaluation;
             if (explain)
             {
-                var result = service.ExplainOrdinaryInitialEvaluation(f.Input, roots); f.Actual = result.Application;
+                var result = service.ExplainOrdinaryInitialEvaluation(f.Input, batch); f.Actual = result.Application;
                 Assert.Equal(EveNativeStaticState.Evaluated, result.State);
                 query = result.GraphAdmission!.Query!; evaluation = result.Explanation!.Evaluation;
                 qualification = result.Qualification!; Assert.Same(query, result.Explanation.Query);
-                Assert.Equal(roots.Length, result.Explanation.Reads.Count);
+                Assert.Equal(batch.Length, result.Explanation.Reads.Count);
                 CombatDroneNoTargetComparisons.Coverage(reference.Analysis, result.Application!);
             }
             else
             {
-                var result = service.EvaluateOrdinary(f.Input, roots); f.Actual = result.Application;
+                var result = service.EvaluateOrdinary(f.Input, batch); f.Actual = result.Application;
                 Assert.Equal(EveNativeStaticState.Evaluated, result.State);
                 query = result.GraphAdmission!.Query!; evaluation = result.Evaluation!;
                 qualification = result.Qualification!;
                 CombatDroneNoTargetComparisons.Coverage(reference.Analysis, result.Application!);
             }
-            Assert.Equal(344, evaluation.Results.Count);
+            Assert.Equal(batch.Length, evaluation.Results.Count);
+            completed.AddRange(query.Queries.Select(q => q.ItemId + "/" + q.AttributeId));
             CombatDroneNoTargetComparisons.Evaluation(reference, query, evaluation);
             ReferenceProjection.Edges(reference.Snapshot, query);
             CombatDroneNoTargetComparisons.Empty(f.Actual!.Plan!);
@@ -63,6 +67,8 @@ public sealed class CombatDroneNoTargetHostTests
             StaticDataFixture.Bits(reference.Analysis.DroneBay.BandwidthMegabitsPerSecond,
                 bay.BandwidthMegabitsPerSecond);
             Assert.Equal(reference.Analysis.DroneBay.MaximumActive, bay.MaximumActive);
+            }
+            Assert.Equal(344, completed.Count); Assert.Equal(reference.Snapshot.EvaluationKeys, completed);
         });
 
     [Theory]

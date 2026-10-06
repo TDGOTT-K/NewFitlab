@@ -27,14 +27,26 @@ internal static class CombatDroneNoTargetComparisons
             Assert.Same(f.Data.Effects.Single(e => e.Record.Id == expansion.EffectId).Record, expansion.EffectSource);
         }
         var snapshot = Assert.IsType<EveFittingGraphSnapshot>(reference.Snapshot);
-        var admitted = EveNativeGraphAdmission.CompileExpanded(f.Plan, f.Data, plan.Expansions,
-            snapshot.EvaluationKeys.Select(FrozenFitReference.Root).ToArray());
-        Assert.Null(admitted.Error); var query = Assert.IsType<AdmittedEveNativeQuery>(admitted.Query);
-        Instances(reference, f.Plan); ReferenceProjection.Edges(snapshot, query); Roots(reference, query);
+        Instances(reference, f.Plan);
+        var batches = snapshot.EvaluationKeys.Select(FrozenFitReference.Root).Chunk(256).Select(roots =>
+        {
+            var admitted = EveNativeGraphAdmission.CompileExpanded(f.Plan, f.Data, plan.Expansions, roots);
+            Assert.Null(admitted.Error); var query = Assert.IsType<AdmittedEveNativeQuery>(admitted.Query);
+            CheckQuery(reference, f, plan, query); return query;
+        }).ToArray();
+        Assert.Equal(snapshot.EvaluationKeys,
+            batches.SelectMany(q => q.Queries).Select(q => q.ItemId + "/" + q.AttributeId));
+        Assert.All(batches, q => Assert.Equal(batches[0].GraphSha256, q.GraphSha256));
+        return (reference, plan, batches[0]);
+    }
+
+    private static void CheckQuery(CombatDroneObservation reference, CombatDroneNoTargetFixture f,
+        EveOrdinaryEffectPlan plan, AdmittedEveNativeQuery query)
+    {
+        ReferenceProjection.Edges(reference.Snapshot!, query); Roots(reference, query);
         Assert.Same(f.Plan, query.InstancePlan); Assert.Equal(plan.InputSha256, query.InputSha256);
         Assert.Equal(plan.Binding, query.Binding); Assert.Equal(plan.SubsetSha256, query.SubsetSha256);
         Assert.Equal(plan.SourceManifestSha256, query.SourceManifestSha256);
-        Assert.Equal(snapshot.EvaluationKeys, query.Queries.Select(q => q.ItemId + "/" + q.AttributeId));
         Assert.Equal(64, query.GraphSha256.Length); Assert.Equal(64, query.SelectionSha256.Length);
         var explanation = query.ExplainInitialEvaluation(); Assert.Same(query, explanation.Query);
         Evaluation(reference, query, explanation.Evaluation);
@@ -51,7 +63,6 @@ internal static class CombatDroneNoTargetComparisons
             Assert.Same(f.Plan.Definitions.Single(d => d.Record.Id == slot.Key.Attribute), slot.Definition);
             if (slot.BaseSource is { } source) Assert.NotEmpty(source.Sources);
         }
-        return (reference, plan, query);
     }
 
     internal static void Roots(CombatDroneObservation reference, AdmittedEveNativeQuery query)

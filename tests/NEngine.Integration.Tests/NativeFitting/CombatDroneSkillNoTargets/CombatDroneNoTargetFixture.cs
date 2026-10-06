@@ -191,6 +191,18 @@ internal sealed class CombatDroneNoTargetFixture
         NumberHandling = JsonNumberHandling.AllowNamedFloatingPointLiterals,
         Converters = { new JsonStringEnumConverter() }
     });
+
+    internal static string QualifiedJson(object value) => JsonSerializer.Serialize(value,
+        new JsonSerializerOptions { Converters = { new FrozenDoubleBits() } });
+
+    private sealed class FrozenDoubleBits : JsonConverter<double>
+    {
+        public override double Read(ref Utf8JsonReader reader, Type type, JsonSerializerOptions options)
+            => throw new NotSupportedException();
+        public override void Write(Utf8JsonWriter writer, double value, JsonSerializerOptions options)
+            => writer.WriteStringValue(BitConverter.DoubleToInt64Bits(value).ToString("x16",
+                System.Globalization.CultureInfo.InvariantCulture));
+    }
 }
 
 internal sealed record CombatDroneObservation(EveFitAnalysis Analysis, EveFittingGraphSnapshot? Snapshot,

@@ -120,7 +120,8 @@ public sealed class CombatDroneNoTargetBoundaryTests
             Assert.Null(generic.Error);
             Assert.Equal(EveDeclarativeEffectState.RequiresAdapter, generic.Expansion!.State);
             Assert.Empty(generic.Expansion.Edges);
-            var rejected = EveNativeGraphAdmission.CompileExpanded(f.Plan, f.Data, [generic.Expansion], []);
+            var rejected = EveNativeGraphAdmission.CompileExpanded(f.Plan, f.Data, [generic.Expansion],
+                [new("skill.24241", 292, true)]);
             Assert.Null(rejected.Query); Assert.Equal(EveNativeGraphFailure.RequiresAdapter, rejected.Error!.Category);
             var actual = EveOrdinaryEffectApplication.CompileWithInstallation(f.Plan, f.Data); f.Actual = actual;
             Assert.Null(actual.Error); CombatDroneNoTargetComparisons.Empty(actual.Plan!);
