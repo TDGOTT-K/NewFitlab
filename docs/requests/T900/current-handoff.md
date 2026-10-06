@@ -183,3 +183,14 @@ runner partial目前仅stop/marker，非quota capture-error或单独execution超
 128MiB failure余量仅规划，0.1s采样192guard留64MiB/free1GiB与Job取消未实测数学上界。
 Metadata42/Attribute49/196native仍hold；197不进191–195。
 T198/T200/新fullstage仍hold；新范围只消费各自真实回执，不把窄PASS推成全面恢复。
+197 B4 runnerae4/metadata653f与C#02125有界增量已审；f1c必要build7.516s零warnerr，
+9e95 discovery精准四原names/2.766s/sourceSame，未重编或重跑A/affected1。
+原累计136576920B+56MiB58720256B整run+64MiB67108864B停止余量+1MiB1048576B
+日志回执规划=263454616B，低于原256MiB余4980840B；启动须重核ledger与free1GiB。
+四case正文/diagnostics共进程SharedRun写前余额，marker共享1KiB；runtime/binobj/log/TRX
+全部纳入0.1s整run56MiB监测。64MiB是停止余量非写许可，1MiB仅额外规划非实际写入上限；
+result在监控结束后写入，不能称整run数学硬界或取消实测。后到logcap纠正不倒填事前审查。
+actual653f/test8e6c5a0e原result/log/TRX/slot415f已独立核：exact4/4PASS7.531s/exit0/
+non-timeout/sourceSame/zeroFailSkip/finished，runtime396B+log/TRX8880B=9276B，
+receipt8928B另计；原receipt累计136586196B不含自身，未覆盖或回写旧结果。
+未触quota/failure/cancel，不冒Host多Plan捕获；Host及其余范围仍hold，原A3PASS1FAIL保留。
