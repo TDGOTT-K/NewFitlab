@@ -1,0 +1,54 @@
+{
+  "source_and_test": "bc50bb048f34ab6f85f95b5591f573a98fd2d4a9",
+  "tree": "54a4ac3ceb43296095832620d51783cbd38472fd",
+  "producer": "39e421bb50c5b766e140db04808bb6a47b8ab8ef",
+  "original_samples": 117,
+  "native_state": "Not rerun; capacity hold remains until AO1 explicit resume",
+  "archive": "C:/Users/23779/AppData/Local/Temp/NewFitlab-storage-recovery-20261007-0122/T191-testing-runtime",
+  "archive_preservation": { "files": 9523, "bytes": 26948118183, "path_length_mismatches": 0 },
+  "root_cause_bytes": {
+    "native-application.json": 9305470084,
+    "instance-admission.json": 8118297954,
+    "data-admission.json": 7301749843
+  },
+  "changes": [
+    "Ordered native rows skip absent TypeDogma, preserving exact ordinals and all Same assertions",
+    "Failure recording saves complete canonical Records once and complete Data once per case",
+    "Typed record projections, instance Data and application Data use exact identity/hash/position links",
+    "Public outputs, all fields/order/null/bits, source inputs and every original sample/assertion remain"
+  ],
+  "non_native_single_case_measurement": {
+    "case": "natural-447-True-2-70cd4b3b6cc54e9d9b58d9738fdaba96",
+    "canonical_records": 4656,
+    "record_links": 9200,
+    "canonical_records_bytes": 33250111,
+    "projected_data_bytes": 8245207,
+    "unchanged_other_file_bytes": 14140360,
+    "logical_restore_equal": true,
+    "scope": "Python logical JSON projection from one read-only archived case; not new C# execution",
+    "provisional_case_budget_bytes": 104857600
+  },
+  "next_validation_plan": {
+    "first": "After explicit grant, one representative case with on-demand capture measures actual C# output",
+    "second": "Only then affected metadata/source/prestate/Host representatives; observe free and growth",
+    "success_scope_estimate_bytes": 1073741824,
+    "all_117_captured_failure_planning_bytes": 13958643712,
+    "budget_limit": "Planning allowance, not a verified hard ceiling; full native round remains unapproved"
+  },
+  "minimum_build": {
+    "run": "artifacts/T191/build-4efa880aedee4830b7023d632ad16eb2",
+    "slot": "d939da869e97464790ba8aeb2c83fb23",
+    "seconds": 7.969,
+    "exit_code": 0,
+    "warnings": 0,
+    "errors": 0,
+    "free_before": 27184988160,
+    "free_after": 27184836608
+  },
+  "prior_results": {
+    "head_7cbc_natural": "34/34 PASS",
+    "head_7cbc_boundary_6b22": "22/74 PASS, 52 assertion failures, exit1/non-timeout82.797s",
+    "head_9c03_78ae": "Own ordered assertion failures followed by disk-full IO; result.json/TRX zero bytes",
+    "current_command_state": "All finished, no active command; no numeric PASS claimed"
+  }
+}
