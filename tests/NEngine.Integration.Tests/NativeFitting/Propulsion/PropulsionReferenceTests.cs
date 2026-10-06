@@ -73,7 +73,10 @@ internal static class PropulsionReference
             assemblies = AppDomain.CurrentDomain.GetAssemblies().Where(a => !a.IsDynamic).Select(Identity).ToArray(),
             nativeModules = System.Diagnostics.Process.GetCurrentProcess().Modules
                 .Cast<System.Diagnostics.ProcessModule>().Select(m => FileIdentity(m.FileName)).ToArray(),
-            sourceFiles = new[] { "Dogma/EvePropulsion.cs", "Dogma/EveFitting.cs", "Dogma/DogmaGraph.cs", "Attributes.cs" }
+            sourceFiles = new[]
+            {
+                "Dogma/EvePropulsion.cs", "Dogma/EveFitting.cs", "Dogma/DogmaGraph.cs", "Attributes.cs"
+            }
                 .Select(p => FileIdentity(Path.Combine(StaticDataFixture.Root, "oracle/raw/src/src/NEngine.Core", p)))
                 .ToArray() });
         Assert.Equal("6ffe406ff9278a4dee36c6cc1e60bf7dfbce9bedd0a7daa2bc86f46a89cff31f",
