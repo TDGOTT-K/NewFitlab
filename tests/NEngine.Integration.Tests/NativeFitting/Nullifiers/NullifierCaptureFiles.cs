@@ -5,7 +5,6 @@ namespace NEngine.Integration.Tests.NativeFitting.Nullifiers;
 internal sealed class NullifierCaptureFiles
 {
     private static readonly Budget SharedRun = new();
-    private static readonly Budget SharedDiagnostics = new();
     private static readonly Budget SharedMarkers = new();
     private readonly string directory;
     private readonly long limit;
@@ -16,7 +15,7 @@ internal sealed class NullifierCaptureFiles
         this.directory = directory;
         var shared = Environment.GetEnvironmentVariable("NENGINE_T197_RUN_FAILURE_LIMIT_BYTES");
         var configured = shared ?? Environment.GetEnvironmentVariable("NENGINE_T197_FAILURE_LIMIT_BYTES");
-        budget = shared is null ? new Budget() : SharedRun;
+        budget = configured is null ? new Budget() : SharedRun;
         limit = configured is null ? long.MaxValue : long.Parse(configured,
             System.Globalization.CultureInfo.InvariantCulture) - (shared is null ? 64 : 256) * 1024;
         if (limit <= 0) throw new InvalidOperationException("Invalid T197 failure capture quota.");
@@ -54,9 +53,10 @@ internal sealed class NullifierCaptureFiles
         Directory.CreateDirectory(directory);
         var shared = Environment.GetEnvironmentVariable("NENGINE_T197_RUN_FAILURE_LIMIT_BYTES");
         var configured = shared ?? Environment.GetEnvironmentVariable("NENGINE_T197_FAILURE_LIMIT_BYTES");
-        var allowance = configured is null ? long.MaxValue : (shared is null ? 64 : 256) * 1024L - 1024;
+        var allowance = configured is null ? long.MaxValue : long.Parse(configured,
+            System.Globalization.CultureInfo.InvariantCulture) - (shared is null ? 64 : 256) * 1024L;
         var bytes = Encoding.UTF8.GetBytes(value);
-        var count = SharedDiagnostics.ReserveAvailable(bytes.Length, allowance);
+        var count = SharedRun.ReserveAvailable(bytes.Length, allowance);
         using (var file = File.Create(Path.Combine(directory, name))) file.Write(bytes.AsSpan(0, count));
         if (count != bytes.Length)
         {
