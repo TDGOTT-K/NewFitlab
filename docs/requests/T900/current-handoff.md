@@ -314,8 +314,22 @@ bits/origin/TypeSourceSame、ordered declared states/skill inactive/slot及burst
 source前后同/slotda3finished；DLL88e838f8/Admission6f290b92/Core6ffe406f实际hash已核，无重复build。
 当前ledger67865406+64run67108864+64stop67108864+planning1048576=203131710B，余65303746B；
 后续runner/discovery/receipt须另计。此为source+compile PASS，尚非repair执行前置全部通过：
-当前run-first仍旧36ba/978build并拒历史attempt，须task-local明确dd6 repaironce/新f4+b303/
-actualbinary/exact1/不再第三attempt binder固定后独立增量审，不沿旧runnerlaunch。
+当前run-first仍旧36ba/978build并拒历史attempt；repair使用下述独立runner，不沿旧runnerlaunch。
+T196 task-local run-repair4b35856增量review PASS：253lines/max117cols，精确580samefilter expected1，
+原a6receiptSHA96faee3a绑定及仅repair-runs一次attempt门槛，strictcounters/nameset/畸形拒绝control保持。
+fixedf4/b303源码+当前全部五DLL/PDB SHA逐项吻合；partial覆盖captureerror/quota/TRX/timeout/取消。
+当前实测ledger67881718+64run67108864+64stop67108864+planning1048576=203148022B，launch重测/free1GiB。
+runner native_scope要求明确f4pin，卡/tasks仅附此固定编译身份以消费既有dd6 repaironce，无新次数/
+写域/owner改变，无重复build/discovery；新binding effective由本提交固定，3可正常queueexact1一次。
+T191首6 fixeda049/compiled5acf最终增量review PASS已直送4：六unique original keys/no-laterPASS，
+freshraw5934bool+1350zero/Seal/fullkeyEqual前置、调用原Boundary完整断言，src/Reference/runner未改。
+build2f230 actual5acf11.203s零warnerr/slotf4dbfinished，discover9a9fb exact6/3s/无assert；
+DLLb543a2cf/Admission84cbae实际hash绑定。独立readonly audit六archivedraw31/manifest/orderedobjects/
+fileSHA/gitBlob/fullkeys/ZIP/Importupper全核，6distinct cache0，未读大DataRecords或写C。
+audit第86行超宽仅拆行a049/87lines116cols/ASTPASS，净+17B；actualprior71525944包含controls71490583/
+prep13652/build3103/discovery4474/binobj uniquegrowth5384/selection8731/+17，无重复mtime收费。
+planned六临时98MB+prior=169525944<192guard201326592，非实测峰值/硬界；128fixture/32run/256/120保持。
+可沿85de仅exact6一次normalqueue，other24/Host9/full117hold，失败partial不retry，不重build/discovery/PASS。
 T175原round1只读消费已闭合：C:/AO-T175-newfitlab-4/validation-round1固定combo1a538db，
 producer8c5bb316/tests165a820；80181d9在producer上投影tests逐blob相同，1a仅fixture
 missile-first请求identity窄修，实际输入保留，src/spec对producer无diff。
