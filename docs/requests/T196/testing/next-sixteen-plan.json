@@ -1,5 +1,5 @@
 {
-  "phase": "conditional next16 grant; native waits for independent runner review and forward effective scope",
+  "phase": "authorized next16 invocation completed once; all additional native scope held",
   "producer_pin": "14f47e0039ab96afe0b958cd202274b4b645b55b",
   "test_pin": "f4c27b1a5e09b2a8620db64eda036f2d3e40623b",
   "compiled_build": "runs/build-natural-one-b303e9ce35d440a9b4c39d7e0df4fced/result.json",
@@ -60,6 +60,17 @@
   "whole_polling_mathematical_upper_bound": false,
   "independent_1MiB_log_receipt_cap": false,
   "quota_cancel_exercised": false,
-  "native_next_sixteen_executed": false,
+  "native_next_sixteen_executed": true,
+  "effective_next_sixteen": "5e50219f8c12eaa9abccd6aeea6cc7ba5286a44a",
+  "actual_execution": "876c5d635a78003a3bdff89ad0cd1febe03e5184",
+  "actual_receipt": "next-sixteen-runs/test-be676eb5fa554041bfbde3e50df94e52/result.json",
+  "actual_passed_count": 16,
+  "actual_seconds": 15.672,
+  "actual_source_binary_same": true,
+  "actual_runtime_store_bytes": 0,
+  "actual_log_trx_bytes": 30016,
+  "actual_own_receipt_bytes": 19380,
+  "actual_cumulative_before_metadata_bytes": 68111636,
+  "actual_partial_stop_timeout": false,
   "all_other_native_scope": "held"
 }
