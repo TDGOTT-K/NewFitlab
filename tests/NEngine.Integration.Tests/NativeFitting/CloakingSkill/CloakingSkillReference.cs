@@ -152,6 +152,13 @@ internal sealed class CloakingSkillReference
             records = index["Records"]!.AsArray().ToDictionary(
                 r => (r!["Table"]!.GetValue<int>(), r["Id"]!.GetValue<int>()), r => r!);
             original = data.Records.ToDictionary(r => ((int)r.Table, r.Id));
+            Assert.Equal(original.Count, records.Count);
+            for (var i = 0; i < data.Records.Count; i++)
+            {
+                var source = data.Records[i]; var entry = records[((int)source.Table, source.Id)];
+                Assert.Equal(i, entry["Index"]!.GetValue<int>());
+                Assert.Equal("/Records/" + i, entry["Pointer"]!.GetValue<string>());
+            }
         }
         public override EveStaticRecord Read(ref Utf8JsonReader reader, Type type, JsonSerializerOptions options)
             => throw new NotSupportedException();
