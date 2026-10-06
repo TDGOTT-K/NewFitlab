@@ -111,7 +111,8 @@ internal sealed class CloakingSkillReference
         var options = Options(); var identity = Path.Combine(output, "admitted-data-identity.json");
         if (name is not ("admitted-data.json" or "admitted-data-identity.json") && File.Exists(identity))
             options.Converters.Add(new DataLink(JsonNode.Parse(File.ReadAllBytes(identity))!));
-        File.WriteAllText(Path.Combine(output, name), JsonSerializer.Serialize(value, options), new UTF8Encoding(false));
+        File.WriteAllText(Path.Combine(output, name),
+            JsonSerializer.Serialize(value, options), new UTF8Encoding(false));
     }
     private static JsonSerializerOptions Options() => new() { Converters = { new Bits() } };
     // Retain complete admitted data once, rather than repeating it through every plan in a single observation.
