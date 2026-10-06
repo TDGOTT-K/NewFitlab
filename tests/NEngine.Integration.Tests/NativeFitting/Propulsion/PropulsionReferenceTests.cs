@@ -70,9 +70,16 @@ internal static class PropulsionReference
                 Path.Combine(StaticDataFixture.Root, "oracle/raw/ORACLE.json"))),
             runtime = System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription,
             process = Environment.ProcessPath, argv = Environment.GetCommandLineArgs(), core = Identity(core),
-            assemblies = AppDomain.CurrentDomain.GetAssemblies().Where(a => !a.IsDynamic).Select(Identity).ToArray() });
+            assemblies = AppDomain.CurrentDomain.GetAssemblies().Where(a => !a.IsDynamic).Select(Identity).ToArray(),
+            nativeModules = System.Diagnostics.Process.GetCurrentProcess().Modules
+                .Cast<System.Diagnostics.ProcessModule>().Select(m => FileIdentity(m.FileName)).ToArray(),
+            sourceFiles = new[] { "Dogma/EvePropulsion.cs", "Dogma/EveFitting.cs", "Dogma/DogmaGraph.cs", "Attributes.cs" }
+                .Select(p => FileIdentity(Path.Combine(StaticDataFixture.Root, "oracle/raw/src/src/NEngine.Core", p)))
+                .ToArray() });
         Assert.Equal("6ffe406ff9278a4dee36c6cc1e60bf7dfbce9bedd0a7daa2bc86f46a89cff31f",
             StaticDataFixture.Hash(File.ReadAllBytes(core.Location)));
+        Assert.Equal("e153023c0dc941a3c6995e159ffaaef4775c63761b07b761ef3eaa6a05a88852",
+            StaticDataFixture.Hash(File.ReadAllBytes(Path.ChangeExtension(core.Location, ".pdb"))));
         EveFitAnalysis? analysis = null; EveCompiledFit? compiled = null;
         Exception? analyzeFailure = null; Exception? compileFailure = null;
         try { analysis = new EveFitting(store, useAnalysisCache: false).Analyze(Request(fixture)); }
@@ -264,6 +271,14 @@ internal static class PropulsionReference
         return new { assembly.FullName, path, mvid = assembly.ManifestModule.ModuleVersionId,
             sha256 = File.Exists(path) ? StaticDataFixture.Hash(File.ReadAllBytes(path)) : null,
             pdb, pdbSha256 = File.Exists(pdb) ? StaticDataFixture.Hash(File.ReadAllBytes(pdb)) : null };
+    }
+
+    private static object FileIdentity(string path)
+    {
+        var bytes = File.ReadAllBytes(path);
+        var version = System.Diagnostics.FileVersionInfo.GetVersionInfo(path);
+        return new { path, bytes = bytes.Length, sha256 = StaticDataFixture.Hash(bytes),
+            version.FileVersion, version.ProductVersion };
     }
 
     internal static byte[] Serialize(object? value)
