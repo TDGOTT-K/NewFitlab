@@ -113,7 +113,12 @@ internal sealed class CloakingSkillReference
     {
         var options = Options(); var identity = Path.Combine(output, "admitted-data-identity.json");
         if (name is not ("admitted-data.json" or "admitted-data-identity.json") && File.Exists(identity))
+        {
             options.Converters.Add(new DataLink(JsonNode.Parse(File.ReadAllBytes(identity))!));
+            options.Converters.Add(new RecordLink(JsonNode.Parse(File.ReadAllBytes(
+                Path.Combine(output, "admitted-record-index.json")))!,
+                JsonNode.Parse(File.ReadAllBytes(identity))!));
+        }
         File.WriteAllText(Path.Combine(output, name),
             JsonSerializer.Serialize(value, options), new UTF8Encoding(false));
     }
@@ -129,6 +134,37 @@ internal sealed class CloakingSkillReference
             Assert.Equal(value.SubsetSha256, identity["SubsetSha256"]!.GetValue<string>());
             Assert.Equal(value.SourceManifestSha256, identity["SourceManifestSha256"]!.GetValue<string>());
             identity.WriteTo(writer, options);
+        }
+    }
+    // Full raw records and every occurrence remain at the hashed Records[index] in complete admitted data.
+    private sealed class RecordLink : JsonConverter<EveStaticRecord>
+    {
+        private readonly JsonNode identity;
+        private readonly Dictionary<(int, int), JsonNode> records;
+        private readonly HashSet<EveStaticRecord> verified = new(ReferenceEqualityComparer.Instance);
+        internal RecordLink(JsonNode index, JsonNode dataIdentity)
+        {
+            Assert.Equal(dataIdentity["Sha256"]!.GetValue<string>(), index["Sha256"]!.GetValue<string>());
+            Assert.Equal(dataIdentity["Path"]!.GetValue<string>(), index["Path"]!.GetValue<string>());
+            identity = dataIdentity;
+            records = index["Records"]!.AsArray().ToDictionary(
+                r => (r!["Table"]!.GetValue<int>(), r["Id"]!.GetValue<int>()), r => r!);
+        }
+        public override EveStaticRecord Read(ref Utf8JsonReader reader, Type type, JsonSerializerOptions options)
+            => throw new NotSupportedException();
+        public override void Write(Utf8JsonWriter writer, EveStaticRecord value, JsonSerializerOptions options)
+        {
+            var entry = records[((int)value.Table, value.Id)];
+            if (verified.Add(value))
+                Assert.Equal(entry["Sha256"]!.GetValue<string>(),
+                    StaticDataFixture.Hash(Encoding.UTF8.GetBytes(Json(value))));
+            writer.WriteStartObject(); writer.WriteNumber("Table", (int)value.Table); writer.WriteNumber("Id", value.Id);
+            writer.WriteNumber("Status", (int)value.Status); writer.WritePropertyName("CompleteRecord");
+            writer.WriteStartObject(); writer.WriteString("Path", identity["Path"]!.GetValue<string>());
+            writer.WriteString("DataSha256", identity["Sha256"]!.GetValue<string>());
+            writer.WriteString("Pointer", entry["Pointer"]!.GetValue<string>());
+            writer.WriteString("Sha256", entry["Sha256"]!.GetValue<string>());
+            writer.WriteEndObject(); writer.WriteEndObject();
         }
     }
     private sealed class Bits : JsonConverter<double>
