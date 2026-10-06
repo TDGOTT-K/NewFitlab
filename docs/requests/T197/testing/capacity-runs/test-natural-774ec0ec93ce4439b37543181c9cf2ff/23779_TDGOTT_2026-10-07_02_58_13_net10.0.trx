@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="8d1921d0-98aa-4875-9014-f8176d2849e4" name="23779@TDGOTT 2026-10-07 02:58:13" runUser="TDGOTT\23779" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-10-07T02:58:13.1842770+08:00" queuing="2026-10-07T02:58:13.1842774+08:00" start="2026-10-07T02:58:08.0078955+08:00" finish="2026-10-07T02:58:13.1881966+08:00" />
+  <TestSettings name="default" id="651d40de-d844-45cc-951a-818c6e503361">
+    <Deployment runDeploymentRoot="23779_TDGOTT_2026-10-07_02_58_13" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="8eff6e24-0ad1-4ee8-8eb7-e03acad80f99" testId="3f262190-983f-5774-2e09-83f9d55667d4" testName="NEngine.Integration.Tests.NativeFitting.Nullifiers.NullifierTests.Natural_entries_preserve_all_roots_bits_AST_and_exact_trusted_edge(type: 58919, active: True)" computerName="TDGOTT" duration="00:00:02.6969337" startTime="2026-10-07T02:58:10.3669527+08:00" endTime="2026-10-07T02:58:13.0713897+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8eff6e24-0ad1-4ee8-8eb7-e03acad80f99" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="NEngine.Integration.Tests.NativeFitting.Nullifiers.NullifierTests.Natural_entries_preserve_all_roots_bits_AST_and_exact_trusted_edge(type: 58919, active: True)" storage="d:\ai\workspaces\orchestratorpilot\newfitlab\state\validation\t181-newfitlab-3\author\tests\nengine.integration.tests\bin\release\net10.0\nengine.integration.tests.dll" id="3f262190-983f-5774-2e09-83f9d55667d4">
+      <Execution id="8eff6e24-0ad1-4ee8-8eb7-e03acad80f99" />
+      <TestMethod codeBase="D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\validation\T181-newfitlab-3\author\tests\NEngine.Integration.Tests\bin\Release\net10.0\NEngine.Integration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="NEngine.Integration.Tests.NativeFitting.Nullifiers.NullifierTests" name="Natural_entries_preserve_all_roots_bits_AST_and_exact_trusted_edge" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="3f262190-983f-5774-2e09-83f9d55667d4" executionId="8eff6e24-0ad1-4ee8-8eb7-e03acad80f99" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="1" executed="1" passed="1" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.12)&#xD;
+[xUnit.net 00:00:00.28]   Discovering: NEngine.Integration.Tests&#xD;
+[xUnit.net 00:00:01.72]   Discovered:  NEngine.Integration.Tests&#xD;
+[xUnit.net 00:00:01.91]   Starting:    NEngine.Integration.Tests&#xD;
+[xUnit.net 00:00:04.69]   Finished:    NEngine.Integration.Tests (ID = 'f399883151c7bc1dd12298f7b3f5b89322673e62c22ef70a4cd70674130f8386')&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>
