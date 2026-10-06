@@ -1,0 +1,6 @@
+docs\requests\T200\production\PublicPersonalMicroJump.cs(33,36): error CS0246: 未能找到类型或命名空间名“EveFitting”(是否缺少 using 指令或程序集引用?)
+docs\requests\T200\production\PublicPersonalMicroJump.cs(34,41): error CS0246: 未能找到类型或命名空间名“EveFitRequest”(是否缺少 using 指令或程序集引用?)
+docs\requests\T200\production\PublicPersonalMicroJump.cs(37,36): error CS0246: 未能找到类型或命名空间名“EveFitting”(是否缺少 using 指令或程序集引用?)
+docs\requests\T200\production\PublicPersonalMicroJump.cs(38,41): error CS0246: 未能找到类型或命名空间名“EveFitRequest”(是否缺少 using 指令或程序集引用?)
+docs\requests\T200\production\PublicPersonalMicroJump.cs(56,41): error CS0246: 未能找到类型或命名空间名“EveFitting”(是否缺少 using 指令或程序集引用?)
+docs\requests\T200\production\PublicPersonalMicroJump.cs(57,39): error CS0246: 未能找到类型或命名空间名“EveFitting”(是否缺少 using 指令或程序集引用?)
