@@ -17,6 +17,7 @@ internal sealed class WarpSourceFixture : IDisposable
     private sealed record Import(string Directory, string Archive, string Sha256);
     private static readonly ConcurrentDictionary<string, Lazy<Import>> Imports = new();
     private readonly List<Action> observations = [];
+    private WarpSourceEvidence? evidence;
     private bool completed;
     internal string DirectoryPath { get; }
     internal StaticDataFixture Files { get; }
@@ -118,8 +119,17 @@ internal sealed class WarpSourceFixture : IDisposable
         return new(imported.Directory);
     }
 
-    internal void Save(string name, object? value) => observations.Add(() => Persist(name,
-        PropulsionReference.Serialize(value)));
+    internal void Save(string name, object? value)
+    {
+        if ((name.StartsWith("native-", StringComparison.Ordinal)
+            || name is "data-admission.json" or "instance-admission.json") && Admission?.Data is { } data)
+        {
+            evidence ??= new(data, Path.GetFileName(DirectoryPath), Bytes);
+            evidence.Validate(value);
+            observations.Add(() => Persist(name, evidence.Serialize(value)));
+        }
+        else observations.Add(() => Persist(name, PropulsionReference.Serialize(value)));
+    }
     internal void Bytes(string name, byte[] value) => observations.Add(() => Persist(name, value));
     internal void Complete() => completed = true;
     public void Dispose()

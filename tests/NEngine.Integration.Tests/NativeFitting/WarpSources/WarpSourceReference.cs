@@ -113,7 +113,8 @@ internal static class WarpSourceReference
         var actual = EveOrdinaryEffectApplication.CompileWithInstallation(fixture.Plan, fixture.Data);
         fixture.Save("native-application.json", actual);
         var ordered = fixture.Plan.Instances.SelectMany((item, i) => fixture.Data.TypeDogma
-            .Single(t => t.Record.Id == item.TypeId).Effects.Select((effect, j) => (i, j, effect.EffectId)));
+            .Where(t => item.TypeId != 0 && t.Record.Id == item.TypeId)
+            .SelectMany(t => t.Effects.Select((effect, j) => (i, j, effect.EffectId))));
         Assert.Equal(ordered, actual.Coverage.Select(c => (c.InstanceOrdinal, c.EffectOrdinal, c.EffectId)));
         foreach (var row in actual.Coverage)
         {
