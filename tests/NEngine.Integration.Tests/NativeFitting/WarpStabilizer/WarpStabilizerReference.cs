@@ -53,10 +53,8 @@ internal static class WarpStabilizerReference
     internal static EveOrdinaryEffectResult Application(WarpStabilizerFixture fixture,
         WarpStabilizerObserved expected)
     {
-        Assert.Null(fixture.Admission.Error); Assert.Null(fixture.Instances!.Error);
         Assert.Null(expected.AnalyzeFailure); Assert.NotNull(expected.Analysis);
-        var actual = EveOrdinaryEffectApplication.CompileWithInstallation(fixture.Plan, fixture.Data);
-        fixture.Save("native-application.json", actual);
+        var actual = Native(fixture);
         Assert.Equal(expected.Analysis.Coverage.Count, actual.Coverage.Count);
         for (var i = 0; i < actual.Coverage.Count; i++)
         {
@@ -104,6 +102,25 @@ internal static class WarpStabilizerReference
         }
         Assert.Equal(snapshot.EvaluationKeys, all);
         return actual;
+    }
+
+    internal static EveOrdinaryEffectResult Native(WarpStabilizerFixture fixture)
+    {
+        Assert.Null(fixture.Admission.Error); Assert.Null(fixture.Instances!.Error);
+        var actual = EveOrdinaryEffectApplication.CompileWithInstallation(fixture.Plan, fixture.Data);
+        fixture.Save("native-application.json", actual);
+        return actual;
+    }
+
+    internal static void PublicExceptions(WarpStabilizerObserved expected, string code, string message)
+    {
+        Assert.Null(expected.Analysis); Assert.Null(expected.Snapshot); Assert.Null(expected.Traces);
+        foreach (var error in new[] { expected.AnalyzeFailure, expected.CompileFailure })
+        {
+            var failure = Assert.IsType<EngineException>(error);
+            Assert.Equal(code, failure.Code); Assert.Equal(message, failure.Message);
+            Assert.Null(failure.Details); Assert.Null(failure.Issues);
+        }
     }
 
     private static string Status(EveOrdinaryEffectState state) => state switch

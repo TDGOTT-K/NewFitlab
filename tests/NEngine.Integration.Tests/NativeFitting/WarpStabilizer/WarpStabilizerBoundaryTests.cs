@@ -1,8 +1,10 @@
 using System.Text.Json.Nodes;
 using NEngine.Admission.NativeFitting;
 using NEngine.Core;
+using NEngine.Core.Data;
 using NEngine.Integration.Tests.EveStaticData;
 using NEngine.Integration.Tests.NativeFitting.Propulsion;
+using NEngine.Integration.Tests.NativeFitting.StateValidation;
 using Xunit;
 
 namespace NEngine.Integration.Tests.NativeFitting.WarpStabilizer;
@@ -40,8 +42,8 @@ public sealed class WarpStabilizerBoundaryTests
                         default: modifier["extra"] = false; break;
                     }
                 }
-                else if (field.EndsWith("AttributeID", StringComparison.Ordinal)
-                    || field == "effectCategoryID") row[field] = 0;
+                else if (field.EndsWith("AttributeID", StringComparison.Ordinal)) row[field] = 105;
+                else if (field == "effectCategoryID") row[field] = 0;
                 else row[field] = true;
             });
         using var fixture = new WarpStabilizerFixture("metadata-" + field, files,
@@ -69,11 +71,11 @@ public sealed class WarpStabilizerBoundaryTests
         using var fixture = new WarpStabilizerFixture("unit-" + attribute, files,
             WarpStabilizerFixture.Request(files, 10998));
         var expected = WarpStabilizerReference.Run(fixture);
-        Assert.Null(expected.AnalyzeFailure); Assert.NotNull(expected.Analysis);
-        var publicCoverage = Assert.Single(expected.Analysis.Coverage, c => c.EffectId == 8121);
-        Assert.Equal("EVE_STABILIZER_ATTRIBUTE", publicCoverage.Reason);
-        var actual = WarpStabilizerReference.Application(fixture, expected);
-        Assert.Equal(publicCoverage.Reason, Assert.Single(actual.Coverage, c => c.EffectId == 8121).Error!.Code);
+        WarpStabilizerReference.PublicExceptions(expected, "EVE_STABILIZER_ATTRIBUTE",
+            "Sourced fitted attribute required.");
+        var actual = WarpStabilizerReference.Native(fixture);
+        Assert.Equal("EVE_STABILIZER_ATTRIBUTE", Assert.Single(actual.Coverage,
+            c => c.EffectId == 8121).Error!.Code);
         Assert.Null(actual.Plan); fixture.Complete();
     }
 
@@ -146,9 +148,9 @@ public sealed class WarpStabilizerBoundaryTests
         using var fixture = new WarpStabilizerFixture($"value-{attribute}-{value}", files,
             WarpStabilizerFixture.Request(files, 10998));
         var expected = WarpStabilizerReference.Run(fixture);
-        Assert.Null(expected.AnalyzeFailure); Assert.NotNull(expected.Analysis);
-        Assert.Equal(code, Assert.Single(expected.Analysis.Coverage, c => c.EffectId == 8121).Reason);
-        var actual = WarpStabilizerReference.Application(fixture, expected);
+        WarpStabilizerReference.PublicExceptions(expected, code, attribute == 105
+            ? "Negative integral self stabilization required." : "Bounded duration, delay and cost required.");
+        var actual = WarpStabilizerReference.Native(fixture);
         Assert.Equal(code, Assert.Single(actual.Coverage, c => c.EffectId == 8121).Error!.Code);
         Assert.Null(actual.Plan); fixture.Complete();
     }
@@ -161,16 +163,21 @@ public sealed class WarpStabilizerBoundaryTests
         request["skills"]!["3455"] = 0; PropulsionFixture.Value(files, 10998, 105, 0);
         using var fixture = new WarpStabilizerFixture("priority", files, request);
         var expected = WarpStabilizerReference.Run(fixture);
-        Assert.Null(expected.AnalyzeFailure); Assert.NotNull(expected.Analysis);
-        Assert.Equal("MODULE_OVERHEAT_NOT_APPLICABLE", expected.Analysis.Errors[0].Code);
-        var actual = WarpStabilizerReference.Application(fixture, expected);
+        WarpStabilizerReference.PublicExceptions(expected, "EVE_STABILIZER_INPUT",
+            "Unscripted cold conventional stabilizer required.");
+        var module = fixture.Plan.Instances.Single(i => i.Id == "module.stab");
+        var discovery = EveModuleConfigurations.Describe(fixture.Store(), module.TypeId, module.GroupId);
+        fixture.Save("public-state-discovery.json", discovery);
+        var actual = WarpStabilizerReference.Native(fixture);
         Assert.Equal(EveOrdinaryEffectFailure.State, actual.Error!.Category); Assert.Null(actual.Plan);
-        Assert.Equal(expected.Analysis.Errors[0].Code, actual.Error.Code);
+        Assert.Equal("MODULE_OVERHEAT_NOT_APPLICABLE", actual.Error.Code);
         var state = Assert.Single(actual.StateDiagnostics);
-        Assert.Equal(expected.Analysis.Errors[0].Message, state.Message);
-        Assert.Equal(expected.Analysis.Errors[0].InstanceId, state.InstanceId);
-        Assert.Equal(PropulsionReference.Serialize(expected.Analysis.Errors[0].Details),
-            PropulsionReference.Serialize(state.Details));
+        StateAssertions.Discovery(discovery, true, true, actual.StateDiagnostics);
+        StateAssertions.Origins(fixture.Plan, actual.StateDiagnostics);
+        Assert.Equal("Requested Overheated on a module with no declared overload effect.", state.Message);
+        Assert.Equal("stab", state.InstanceId); Assert.Null(state.Details);
+        Assert.Equal("EVE_STABILIZER_METADATA", Assert.Single(actual.Coverage,
+            c => c.EffectId == 8121).Error!.Code);
         Assert.NotEmpty(actual.SkillDiagnostics); fixture.Complete();
     }
 }
