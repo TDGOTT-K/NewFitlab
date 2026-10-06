@@ -52,3 +52,6 @@ Its optional ship/skill declaration assertion was unnecessary: subsequent fixed3
 nonpilot Single/Same while checking ship/skill inactive/null-slot defaults. This matches builder Add:150.
 The final source increment is statically reviewed; these additional assertions have not been executed natively
 and are not attributed to the earlier7dea1/1 receipt. The runner exact zeroSkip counter gate remains pending.
+Original3df build851350 receipt/log and slot050739aa were independently read: actual/head_after3df,
+exit0/non-timeout6.781s/zero warnings/errors/runtime_new_bytes0, slot finished/errornull.
+The earlier observed52-message/log/TRX lengths do not establish a bound on arbitrary assertion formatting.
