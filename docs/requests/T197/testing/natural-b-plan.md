@@ -50,9 +50,15 @@ are unchanged, and partial markers use the shared run quota.
 Actual B execution: test-natural-b-8e6c5a0e029b4a5280d14d58f6e26711, HEAD653f1bf,
 slot415fdde9cf364131bb139ec7d1d9e76c (PID45340, child6420), command completed7.531s,
 exit0/non-timeout/sourceSame. Four exact names executed, counters total/executed/passed4 and all
-failure/error/skip/timeout/abort fields0. New output9276B (readonly store-use leaves132B each,
-output.log645B, TRX8235B, result receipt8928B), cumulative136586196B; launch free26466549760B,
+failure/error/skip/timeout/abort fields0. New output9276B (three readonly store-use leaves132B each,
+output.log645B, TRX8235B); result receipt8928B is additional and not included in that output number.
+Reported cumulative136586196B likewise excludes this receipt; next ledger136595124B includes it.
+Launch free26466549760B,
 free after26466287616B, monitor peak136586196B, stop_reason null, no marker/capture-error.
 The 1MiB log/receipt value was a planning reserve only, not an independently enforced pre-write cap;
 this completed run must not be described as proving that cap. Shared56MiB writer/64MiB stop guard
 was also not exercised by a failure. No Host or retry followed.
+The worker launched after worker2's initial increment review PASS; the later1MiB-cap clarification
+arrived after the command finished. Actual source/time/receipt were reported immediately, without
+retroactive cap claims, cancellation, rebuild or rerun. Worker2 independently consumed this completed
+four-case result/finished slot and accepted the explicit planning-only1MiB wording. Host remains held.
