@@ -1,5 +1,12 @@
 # 当前引擎接手
 
+T191 stop6441四例最终增量review PASS绑定author d12d96fa/compiledf0a29326/effectived0e891d1。
+原buildff0 receipt/log/finishedslot独立核17.688s/0warnerr/exit0，discover305独立核4.422s/exact4，
+当前DLL57e58c98/Admission84cbae同build；源码仅四readonly arms及未知key文字，AST/400/120 PASS。
+selection真实10214B/SHA1f517f00，actualprior148092702+10214=148102916B，计划success1800000
+仅规划，launch重读累计/free；已直送4沿既grant仅一次expected4/fixture4/capture0/120s原guards。
+不重build/discovery/C hash，若实际已启动不重复；其他15/Host9/full117/stage held，失败partial不retry。
+
 T191 readonly2 grant已消费，不再launch：execution7bbfc901/C#266/index513958e9原receipt/log/TRX/
 summary及readonlyresultaudit独立核同，testbc49b5e0/slotd4fa719cfinished/errornull。
 strict2/2PASS12.812s/exit0/non-timeout/noIOcancel/PID43240/head同，effectivef33/actualargvprior147818108。
@@ -112,20 +119,18 @@ strict15/15PASS16.422s/exit0/non-timeout/source五binariesSame/slot e9148cebfini
 原911 once grant已消费；15disjoint29/union44，原44矩阵全部分轮PASS，原a6FAIL保，不冒full130。
 runtime/store/capture0，launch68156234+log638/TRX27657/receipt19074=68203603B；metadata后
 closed68206245B，后继新prep另计。resultSHA86a7d8cf/log0beb993c/TRX33f9c33a已实核。
-当前AO1仅一次related6：Published_family_matches_the_frozen_eleven_real_types Fact1、
-Real_direct_skill_levels_preserve_source_cycle_and_all_bits levels1/5、
-Real_source_hull_roles_preserve_all_graph_bits hull640/22436、Full_graph_comparison_detects_a_real_one_bit_control Fact1。
-卡/native_scope同提交前瞻生效，owner3/原author/Burst五CS/testing不扩；固定f4/b303复用无C#change/build。
-tasklocal精准ORrunner/discovery6/strict6/old44 receiptSHA排除/sharedquota/cumulative增量review PASS后
-既grant一次normalqueueexpected6/120s/free1GiB，carry68206245+所有新费+64run/64stop/1MiBplanning。
-六case共享body/diagnostic/marker64MiB，StopOnFail原exception/partial保、IO/quota/time/stop不retry。
-planning非独立硬cap，failure/cancel未触；仅Natural50分轮范围，Boundary66/Host14/197native/stagehold。
-related6前瞻effective3410e6e763640647c0788958bd5d7c7efb9f350c，runner39ef1752/metadata05ad9546
-SHA77e68a49增量review PASS：316lines/max117，实际scope接受3410/拒旧911，strict6缺失/畸形/
-failed/executed15/多TRX控制拒；727b discovery exact6/2.969s/slotf713finished/source五binariesSame。
-六fullnames disjoint44，五原PASS收据fullSHA及矩阵排除实核，source/五CS无diff、不重compile/discovery。
-currentledger68240847+64run/64stop/1MiBplanning=203507151B，余64928305B；PASS已直送3既grant
-一次normalqueue6，launch重读liveledger/free并追加后继费。尚非related6实际PASS；其他hold不变。
+related6 grant已消费：execution05ad9546/testdbf08bbc/effective3410原receipt/log/TRX/finishedslot
+已独立核4exec3PASS1FAIL26.875s/exit1/non-timeout/source五binariesSame，expected6故partial。
+onebit/directskill1/5 PASS；hull22436 Reason pos54 FAIL，family Fact/hull640未执行且hold。
+capture49021273B/noCaptureError，launch68240847+output49040429+receipt12182=117293458B。
+resultSHAe0a55e3f/log26bdccc8/TRX563a382a；原a6FAIL及44matrixPASS分轮保，现47PASS不冒50。
+小public/application row54独立核skill11579/category16/effect848/category0/ResolvedNoTargets0/Errornull，
+frozen EveFitting635-641规定scopeReason，nativeCoverage无Reason；comparer fallback遗漏，非生产缺陷。
+failedhull后续graph/rootbits未到达。只准exact成功Cloaking分支补冻结文字，不删nonBurst/放宽ordered。
+当前卡/native_scope前瞻仅hull22436 repaironce，owner3/原author/Burst写域不扩；必要minbuild/
+actualnewbinary/exact1runner/discovery/累计预算增量review PASS后直接一次expected1/120s/free1GiB。
+carry117293458及全部新费+shared64run/64stop/1MiBplanning，planning非cap；原exception/partial保，
+不重三PASS/完整六或自动补未执行两行，不retry；其他Natural/Boundary66/Host14/197native/stage held。
 
 当前代码含195 source/test独立合流及failure-only完整捕获增量，保留0190及177–190、192–194；
 e76阶段身份不变。191仍待闭合；下一191–195兼容构建/fullstage未启动。
