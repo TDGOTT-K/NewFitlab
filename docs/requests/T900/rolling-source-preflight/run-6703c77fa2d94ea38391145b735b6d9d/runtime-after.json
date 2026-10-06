@@ -1,0 +1,218 @@
+{
+  "process": "D:\\AI\\GPT6\\N\u53F7\u5F15\u64CE-\u7EF4\u62A4-0.201-r45\\.tools\\dotnet\\dotnet.exe",
+  "argv": [
+    "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-4\\docs\\requests\\T900\\rolling-source-preflight\\run-6703c77fa2d94ea38391145b735b6d9d\\binary\\Public1851.dll",
+    "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-4\\docs\\requests\\T900\\rolling-source-preflight\\run-6703c77fa2d94ea38391145b735b6d9d"
+  ],
+  "runtime": ".NET 10.0.12",
+  "core": {
+    "FullName": "NEngine.Core, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+    "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-4\\docs\\requests\\T900\\rolling-source-preflight\\run-6703c77fa2d94ea38391145b735b6d9d\\binary\\NEngine.Core.dll",
+    "moduleVersionId": "236ba53c-e223-43af-a570-0e34656a7f03",
+    "sha256": "6ffe406ff9278a4dee36c6cc1e60bf7dfbce9bedd0a7daa2bc86f46a89cff31f",
+    "pdb": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-4\\docs\\requests\\T900\\rolling-source-preflight\\run-6703c77fa2d94ea38391145b735b6d9d\\binary\\NEngine.Core.pdb",
+    "pdbSha256": "e153023c0dc941a3c6995e159ffaaef4775c63761b07b761ef3eaa6a05a88852"
+  },
+  "assemblies": [
+    {
+      "FullName": "System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e",
+      "path": "D:\\AI\\GPT6\\N\u53F7\u5F15\u64CE-\u7EF4\u62A4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Private.CoreLib.dll",
+      "moduleVersionId": "77d2994f-32f8-4ff2-8313-7ebf44feba98",
+      "sha256": "1125acc8106c43fc8bad2d203c4c4485df6182d292846c2fff415c1040c54678",
+      "pdb": "D:\\AI\\GPT6\\N\u53F7\u5F15\u64CE-\u7EF4\u62A4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Private.CoreLib.pdb",
+      "pdbSha256": null
+    },
+    {
+      "FullName": "Public1851, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-4\\docs\\requests\\T900\\rolling-source-preflight\\run-6703c77fa2d94ea38391145b735b6d9d\\binary\\Public1851.dll",
+      "moduleVersionId": "3eb70973-3a69-4bfd-9c2a-6e500e1c1ce4",
+      "sha256": "a5bee87b30449564ddfde4a61784e04dfb77c2b95bc11c6ac6dcc2278d797fa4",
+      "pdb": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-4\\docs\\requests\\T900\\rolling-source-preflight\\run-6703c77fa2d94ea38391145b735b6d9d\\binary\\Public1851.pdb",
+      "pdbSha256": "d9a6d33faac1f7e3fa642b6ad952408d1ff54091c0dee4f2c9805056384d7bac"
+    },
+    {
+      "FullName": "System.Runtime, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "path": "D:\\AI\\GPT6\\N\u53F7\u5F15\u64CE-\u7EF4\u62A4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Runtime.dll",
+      "moduleVersionId": "bf5d1aff-3be7-460d-b7f3-d09d77d3ef18",
+      "sha256": "76be53624f64b23d0249dfa0bbe85390086de7c44bfd490642ea86c6faaf44af",
+      "pdb": "D:\\AI\\GPT6\\N\u53F7\u5F15\u64CE-\u7EF4\u62A4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Runtime.pdb",
+      "pdbSha256": null
+    },
+    {
+      "FullName": "NEngine.Core, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-4\\docs\\requests\\T900\\rolling-source-preflight\\run-6703c77fa2d94ea38391145b735b6d9d\\binary\\NEngine.Core.dll",
+      "moduleVersionId": "236ba53c-e223-43af-a570-0e34656a7f03",
+      "sha256": "6ffe406ff9278a4dee36c6cc1e60bf7dfbce9bedd0a7daa2bc86f46a89cff31f",
+      "pdb": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-4\\docs\\requests\\T900\\rolling-source-preflight\\run-6703c77fa2d94ea38391145b735b6d9d\\binary\\NEngine.Core.pdb",
+      "pdbSha256": "e153023c0dc941a3c6995e159ffaaef4775c63761b07b761ef3eaa6a05a88852"
+    },
+    {
+      "FullName": "System.Collections, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "path": "D:\\AI\\GPT6\\N\u53F7\u5F15\u64CE-\u7EF4\u62A4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Collections.dll",
+      "moduleVersionId": "24041caa-9aaf-4066-918f-696c30ef331d",
+      "sha256": "df6f2037eabee28100184e92f7536427ba2f086c1110629804d466b124bc4d54",
+      "pdb": "D:\\AI\\GPT6\\N\u53F7\u5F15\u64CE-\u7EF4\u62A4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Collections.pdb",
+      "pdbSha256": null
+    },
+    {
+      "FullName": "System.Linq, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "path": "D:\\AI\\GPT6\\N\u53F7\u5F15\u64CE-\u7EF4\u62A4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Linq.dll",
+      "moduleVersionId": "97873af1-4849-430d-9ded-e9a460a2a88a",
+      "sha256": "284d38945b6e92e847129bd28af458b19818d0f2181f79882888ab2003f4c519",
+      "pdb": "D:\\AI\\GPT6\\N\u53F7\u5F15\u64CE-\u7EF4\u62A4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Linq.pdb",
+      "pdbSha256": null
+    },
+    {
+      "FullName": "System.Text.Json, Version=10.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51",
+      "path": "D:\\AI\\GPT6\\N\u53F7\u5F15\u64CE-\u7EF4\u62A4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Text.Json.dll",
+      "moduleVersionId": "2aaaf149-a6ae-4634-be1f-f86dca2ee497",
+      "sha256": "fa99f413be21ed5f484a09093fe5f0beba7de3062cf9cc9f847dbf8108dba55a",
+      "pdb": "D:\\AI\\GPT6\\N\u53F7\u5F15\u64CE-\u7EF4\u62A4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Text.Json.pdb",
+      "pdbSha256": null
+    },
+    {
+      "FullName": "System.Console, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "path": "D:\\AI\\GPT6\\N\u53F7\u5F15\u64CE-\u7EF4\u62A4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Console.dll",
+      "moduleVersionId": "aaf146d0-4986-45a7-bfc8-18300c2e26b4",
+      "sha256": "3b85daf02a3d9ed99b84bb1c639fe8b1ced46d8d157fa56f525f6b8c5be43b3e",
+      "pdb": "D:\\AI\\GPT6\\N\u53F7\u5F15\u64CE-\u7EF4\u62A4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Console.pdb",
+      "pdbSha256": null
+    },
+    {
+      "FullName": "System.Security.Cryptography, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "path": "D:\\AI\\GPT6\\N\u53F7\u5F15\u64CE-\u7EF4\u62A4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Security.Cryptography.dll",
+      "moduleVersionId": "09415519-de27-4c5d-b503-38d7d02621fc",
+      "sha256": "e0a839a540e47343b53a936b32d91599a3470005228d50fd0b896f8bbdcc65b0",
+      "pdb": "D:\\AI\\GPT6\\N\u53F7\u5F15\u64CE-\u7EF4\u62A4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Security.Cryptography.pdb",
+      "pdbSha256": null
+    },
+    {
+      "FullName": "System.Memory, Version=10.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51",
+      "path": "D:\\AI\\GPT6\\N\u53F7\u5F15\u64CE-\u7EF4\u62A4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Memory.dll",
+      "moduleVersionId": "0ae2e4aa-3f9f-4b49-9642-22f30e4a0303",
+      "sha256": "f8f9d38efd6b0de30954d6bf1f353e9617bfb36d3d245c013a3b12be9f6bd88a",
+      "pdb": "D:\\AI\\GPT6\\N\u53F7\u5F15\u64CE-\u7EF4\u62A4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Memory.pdb",
+      "pdbSha256": null
+    },
+    {
+      "FullName": "System.Text.Encoding.Extensions, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "path": "D:\\AI\\GPT6\\N\u53F7\u5F15\u64CE-\u7EF4\u62A4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Text.Encoding.Extensions.dll",
+      "moduleVersionId": "03eb955f-de3e-4620-8d57-adac11dcadc6",
+      "sha256": "8f51b9535db64fe027a40d6076200b1a6b0889bf05f62bb8e68c3eb083c7f113",
+      "pdb": "D:\\AI\\GPT6\\N\u53F7\u5F15\u64CE-\u7EF4\u62A4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Text.Encoding.Extensions.pdb",
+      "pdbSha256": null
+    },
+    {
+      "FullName": "System.Text.Encodings.Web, Version=10.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51",
+      "path": "D:\\AI\\GPT6\\N\u53F7\u5F15\u64CE-\u7EF4\u62A4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Text.Encodings.Web.dll",
+      "moduleVersionId": "4a1c9816-e83a-43f9-9af2-5433ed423581",
+      "sha256": "d20431f20d992e71a4e82e5f25c822474e2f4097d8527972d3d78ea1f26e47c3",
+      "pdb": "D:\\AI\\GPT6\\N\u53F7\u5F15\u64CE-\u7EF4\u62A4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Text.Encodings.Web.pdb",
+      "pdbSha256": null
+    },
+    {
+      "FullName": "System.Numerics.Vectors, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "path": "D:\\AI\\GPT6\\N\u53F7\u5F15\u64CE-\u7EF4\u62A4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Numerics.Vectors.dll",
+      "moduleVersionId": "6cf7553e-16ec-49b5-a464-2fa8e1c04e4f",
+      "sha256": "a9a980ee33ed0c798a5e1960c4557521f465ac9e0987dfd2c3049d53b1f2fa5a",
+      "pdb": "D:\\AI\\GPT6\\N\u53F7\u5F15\u64CE-\u7EF4\u62A4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Numerics.Vectors.pdb",
+      "pdbSha256": null
+    },
+    {
+      "FullName": "System.Threading, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "path": "D:\\AI\\GPT6\\N\u53F7\u5F15\u64CE-\u7EF4\u62A4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Threading.dll",
+      "moduleVersionId": "3426fe22-55df-4fb4-b705-00d121b1f6d8",
+      "sha256": "6c32ed1bf8067e4169e8feddd15e6489b89d19d1c7aae1520a551b57745d0a60",
+      "pdb": "D:\\AI\\GPT6\\N\u53F7\u5F15\u64CE-\u7EF4\u62A4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Threading.pdb",
+      "pdbSha256": null
+    },
+    {
+      "FullName": "System.Collections.Concurrent, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "path": "D:\\AI\\GPT6\\N\u53F7\u5F15\u64CE-\u7EF4\u62A4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Collections.Concurrent.dll",
+      "moduleVersionId": "93bf2b84-4609-4e8a-b841-65ce7d052071",
+      "sha256": "082f4bc0da1141eb65111b6da633d75624adfb7bb067d7ee90c5622c8b30885b",
+      "pdb": "D:\\AI\\GPT6\\N\u53F7\u5F15\u64CE-\u7EF4\u62A4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Collections.Concurrent.pdb",
+      "pdbSha256": null
+    },
+    {
+      "FullName": "System.Private.Uri, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "path": "D:\\AI\\GPT6\\N\u53F7\u5F15\u64CE-\u7EF4\u62A4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Private.Uri.dll",
+      "moduleVersionId": "6dad39ba-b976-4c1b-ad45-d828664d94e2",
+      "sha256": "b15c84d2120e1ec9612c66ba59bc3d7e67d841e2bce7b7d0478cb212537539b4",
+      "pdb": "D:\\AI\\GPT6\\N\u53F7\u5F15\u64CE-\u7EF4\u62A4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Private.Uri.pdb",
+      "pdbSha256": null
+    },
+    {
+      "FullName": "System.Reflection.Emit.Lightweight, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "path": "D:\\AI\\GPT6\\N\u53F7\u5F15\u64CE-\u7EF4\u62A4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Reflection.Emit.Lightweight.dll",
+      "moduleVersionId": "7077b08e-ad19-4200-a0f8-d454edc40a17",
+      "sha256": "d2724a2b7b46146877ec1f6e400c49ea05f84bdd31f3bba52ae139ee68a4f779",
+      "pdb": "D:\\AI\\GPT6\\N\u53F7\u5F15\u64CE-\u7EF4\u62A4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Reflection.Emit.Lightweight.pdb",
+      "pdbSha256": null
+    },
+    {
+      "FullName": "System.Reflection.Primitives, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "path": "D:\\AI\\GPT6\\N\u53F7\u5F15\u64CE-\u7EF4\u62A4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Reflection.Primitives.dll",
+      "moduleVersionId": "81059e26-2fc1-4947-bd53-c49d90bf21ea",
+      "sha256": "c2bbd885d03da5e880667c228ac1f56a5f3a72ea37d43f010ada000adc33da28",
+      "pdb": "D:\\AI\\GPT6\\N\u53F7\u5F15\u64CE-\u7EF4\u62A4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Reflection.Primitives.pdb",
+      "pdbSha256": null
+    },
+    {
+      "FullName": "System.Reflection.Emit.ILGeneration, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "path": "D:\\AI\\GPT6\\N\u53F7\u5F15\u64CE-\u7EF4\u62A4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Reflection.Emit.ILGeneration.dll",
+      "moduleVersionId": "49312b23-5a45-4108-8dc2-798485cb176b",
+      "sha256": "6b42ddd05b0ca1c7342d73ea9f401fe588044215d65c67b756deb780f0894a26",
+      "pdb": "D:\\AI\\GPT6\\N\u53F7\u5F15\u64CE-\u7EF4\u62A4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Reflection.Emit.ILGeneration.pdb",
+      "pdbSha256": null
+    },
+    {
+      "FullName": "System.IO.Pipelines, Version=10.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51",
+      "path": "D:\\AI\\GPT6\\N\u53F7\u5F15\u64CE-\u7EF4\u62A4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.IO.Pipelines.dll",
+      "moduleVersionId": "cfa4b5bc-310d-4eda-8e48-eb30a180c386",
+      "sha256": "ee9f0fd6c659f50799afd103c6ed9c5e408967e28dfa059bddf4b0a3fd2557dd",
+      "pdb": "D:\\AI\\GPT6\\N\u53F7\u5F15\u64CE-\u7EF4\u62A4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.IO.Pipelines.pdb",
+      "pdbSha256": null
+    },
+    {
+      "FullName": "System.IO.Compression, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+      "path": "D:\\AI\\GPT6\\N\u53F7\u5F15\u64CE-\u7EF4\u62A4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.IO.Compression.dll",
+      "moduleVersionId": "d4061549-42bf-458d-9038-1d4dfb0b37a1",
+      "sha256": "c942747f84b730887090f5e0cf86d164c0ee402e524dce2750e06a6df48513fb",
+      "pdb": "D:\\AI\\GPT6\\N\u53F7\u5F15\u64CE-\u7EF4\u62A4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.IO.Compression.pdb",
+      "pdbSha256": null
+    },
+    {
+      "FullName": "System.IO.Compression.ZipFile, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+      "path": "D:\\AI\\GPT6\\N\u53F7\u5F15\u64CE-\u7EF4\u62A4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.IO.Compression.ZipFile.dll",
+      "moduleVersionId": "2c7df275-e7da-4617-89bf-54b43a2b7900",
+      "sha256": "2da76eb281740be485b5637da8c60fe0ce12bc2848d1a1a81ce144fa74313e18",
+      "pdb": "D:\\AI\\GPT6\\N\u53F7\u5F15\u64CE-\u7EF4\u62A4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.IO.Compression.ZipFile.pdb",
+      "pdbSha256": null
+    },
+    {
+      "FullName": "System.Runtime.InteropServices, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "path": "D:\\AI\\GPT6\\N\u53F7\u5F15\u64CE-\u7EF4\u62A4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Runtime.InteropServices.dll",
+      "moduleVersionId": "3078d135-981d-498f-9176-af5897038c37",
+      "sha256": "e5eb1679f3579c9141e2bb9dbdce62624a623f38d299805cc1de07bacd21841f",
+      "pdb": "D:\\AI\\GPT6\\N\u53F7\u5F15\u64CE-\u7EF4\u62A4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Runtime.InteropServices.pdb",
+      "pdbSha256": null
+    },
+    {
+      "FullName": "System.Text.RegularExpressions, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "path": "D:\\AI\\GPT6\\N\u53F7\u5F15\u64CE-\u7EF4\u62A4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Text.RegularExpressions.dll",
+      "moduleVersionId": "f8d612b9-533c-4358-8f89-e8794a47e616",
+      "sha256": "060bcc88a688e687ff1404b83b5fb5cf17e19ec57f33d5b8a48ab494da83c134",
+      "pdb": "D:\\AI\\GPT6\\N\u53F7\u5F15\u64CE-\u7EF4\u62A4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Text.RegularExpressions.pdb",
+      "pdbSha256": null
+    },
+    {
+      "FullName": "System.Collections.NonGeneric, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "path": "D:\\AI\\GPT6\\N\u53F7\u5F15\u64CE-\u7EF4\u62A4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Collections.NonGeneric.dll",
+      "moduleVersionId": "b93e913f-358c-41ca-a56e-5841a81efa61",
+      "sha256": "aa4d5216d066c91cb489f63c6cbfcaf1f47b6e74e070db45639d3460454fc60b",
+      "pdb": "D:\\AI\\GPT6\\N\u53F7\u5F15\u64CE-\u7EF4\u62A4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Collections.NonGeneric.pdb",
+      "pdbSha256": null
+    }
+  ]
+}

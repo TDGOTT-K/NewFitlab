@@ -1,0 +1,19 @@
+{
+  "kind": "development_probe",
+  "acceptance_evidence": false,
+  "command": [
+    "python",
+    "docs/requests/T900/rolling-source-preflight/run_preflight.py"
+  ],
+  "head": "165a820ac4cd802275182daaa066c7e24f5fb6f4",
+  "started": 1791267160.9064167,
+  "passed": false,
+  "execution": {
+    "exit_code": 1,
+    "timed_out": false,
+    "seconds": 7.438,
+    "executable": "C:\\Main\\IT\\Python\\3.9\\python.EXE"
+  },
+  "resource_receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\456e27a334754bd49f41996b2dedb7a4.json",
+  "finished": 1791267175.9492128
+}

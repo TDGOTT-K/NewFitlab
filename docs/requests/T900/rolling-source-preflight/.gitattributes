@@ -1,0 +1,5 @@
+* -text -diff
+*.cs diff whitespace=cr-at-eol
+*.py diff whitespace=cr-at-eol
+*.md diff whitespace=cr-at-eol
+.gitattributes diff

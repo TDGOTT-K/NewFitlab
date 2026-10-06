@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-4\docs\requests\T900\rolling-source-preflight\run_preflight.py", line 123, in <module>
+    compile_result = run_child(argv, ROOT, run / "compiler", 45)
+  File "D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-4\docs\requests\T900\rolling-source-preflight\run_preflight.py", line 45, in run_child
+    save(stem.with_suffix("receipt.json"), result)
+  File "C:\Main\IT\Python\3.9\lib\pathlib.py", line 900, in with_suffix
+    raise ValueError("Invalid suffix %r" % (suffix))
+ValueError: Invalid suffix 'receipt.json'

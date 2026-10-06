@@ -1,0 +1,84 @@
+{
+  "SchemaVersion": 1,
+  "CompilerVersion": "sde-index-v3",
+  "Verification": "source_index_only",
+  "Source": {
+    "SchemaVersion": 1,
+    "Dataset": "eve-online-sde",
+    "BuildNumber": 3503375,
+    "ReleaseDate": "2026-09-10T11:09:04Z",
+    "Format": "jsonl-zip",
+    "SourceUrl": "https://example.invalid/rolling-original-record-fixture",
+    "ReleaseMetadataUrl": "https://example.invalid/fixture",
+    "Bytes": 982697,
+    "Sha256": "e8928566636419b037882a352df68e15f12fe95ada83ea4b7ad11287470d98ab",
+    "Sha256Provenance": "Task-local merged original 31-file bytes; not the official complete archive.",
+    "ZipEntries": 12,
+    "ExpandedBytes": 6165297
+  },
+  "Tables": {
+    "types": {
+      "Records": 1117,
+      "Bytes": 3842791,
+      "Sha256": "5b6c0ee18fb8b4d47fc9d803c07c5d437adc73cf38deefadc54610b3e7589bc9"
+    },
+    "typeDogma": {
+      "Records": 1045,
+      "Bytes": 903762,
+      "Sha256": "6864aeda87a0298fc9aa06c75c5f26787a11f02e94fe563e4c6588af8abbf0be"
+    },
+    "dogmaAttributes": {
+      "Records": 1126,
+      "Bytes": 504867,
+      "Sha256": "9e466d402b0607159c9f938db472ddd30f9fe8365eaeb2956a5f12087c09bcd1"
+    },
+    "dogmaEffects": {
+      "Records": 1048,
+      "Bytes": 568836,
+      "Sha256": "90dafb100dad4e66224b8b81f1715ac65d7061ebdae1fe0cb84eab889a0413a8"
+    },
+    "dogmaUnits": {
+      "Records": 37,
+      "Bytes": 16675,
+      "Sha256": "efcdada19c390588fce4f336d52a7f9e2e00a47e7366a683465ff1ea4441ea52"
+    },
+    "groups": {
+      "Records": 160,
+      "Bytes": 69631,
+      "Sha256": "a9bbbc47390ba000dbecb356f261e7093e67fd02d08738bea4a0297cb477052d"
+    },
+    "categories": {
+      "Records": 11,
+      "Bytes": 2290,
+      "Sha256": "29545c2aeda3af01d4394dfc4c60e0c2a5af04f63647e5019e8ae190e410427c"
+    },
+    "typeBonus": {
+      "Records": 30,
+      "Bytes": 207330,
+      "Sha256": "d903f3285fe894a8079650e533c4c9cf4eec448680a1ff08a60fe7812e2c9d52"
+    },
+    "metaGroups": {
+      "Records": 13,
+      "Bytes": 5591,
+      "Sha256": "74ab4d3432be6dc36aa6a072f2ea914aa9588fc4efe9dee9d8005f49d7bc6485"
+    },
+    "fighterAbilities": {
+      "Records": 18,
+      "Bytes": 17570,
+      "Sha256": "9fa2efb64f72754b94759b0fb15812f9d0265b7e233d9d86d8d5883090280fc1"
+    },
+    "fighterAbilitiesByType": {
+      "Records": 11,
+      "Bytes": 1705,
+      "Sha256": "71df772fb2b5296a448d895ab1090a43a8a57b7b7faba344869b0bfb909090d5"
+    },
+    "dynamicItemAttributes": {
+      "Records": 40,
+      "Bytes": 19593,
+      "Sha256": "6186a911993b3fdd000704d0398840cd9b116646f14efb85b700dcab38d2ea10"
+    }
+  },
+  "IndexSha256": "755c643f2534b067a97a537fd24d0d02ff85e29f8c8625d6b72b8ee0970e74b6",
+  "CoverageSha256": "73c88c42f18825e809040b01a06adeaee1e3860ab8665fa64bd24fdf8408636a",
+  "OmittedEntries": []
+}

@@ -1,0 +1,750 @@
+{
+  "acceptance_evidence": false,
+  "run": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-4\\docs\\requests\\T900\\rolling-source-preflight\\run-6703c77fa2d94ea38391145b735b6d9d",
+  "cases": [
+    {
+      "name": "natural-single",
+      "coverage": [
+        {
+          "SourceId": "skill.20211",
+          "EffectId": 1851,
+          "Name": "selfRof",
+          "Status": "applied_static",
+          "Reason": "Missile specialization cycle bonus only on modules requiring the specific skill.",
+          "MatchedTargets": 1
+        }
+      ],
+      "edges": [
+        {
+          "Id": "skill.20211.1851.module.launcher1",
+          "SourceId": "skill.20211",
+          "SourceAttribute": 293,
+          "TargetId": "module.launcher1",
+          "TargetAttribute": 51,
+          "Operation": 6,
+          "PenaltyEligible": false,
+          "EffectId": 1851,
+          "PenaltyGroup": "default",
+          "Formula": null
+        }
+      ],
+      "errors": [],
+      "warnings": [],
+      "analyze_equals_compile_analysis": true,
+      "both_evaluate_base_equal": true,
+      "selected_traces": {
+        "module.launcher1/51": {
+          "Key": "module.launcher1/51",
+          "AttributeId": 51,
+          "Name": "speed",
+          "UnitId": 101,
+          "BaseValue": "40c7700000000000",
+          "Origin": "typeDogma:2410:51",
+          "Value": "40bf020000000000",
+          "Dependencies": [
+            "ship/487",
+            "skill.20211/293",
+            "skill.3319/293"
+          ],
+          "Steps": [
+            {
+              "ModifierId": "ship.5131.1.module.launcher1",
+              "EffectId": 5131,
+              "SourceId": "ship",
+              "Operation": 6,
+              "SourceValue": "c039000000000000",
+              "Penalty": "3ff0000000000000",
+              "Before": "40c7700000000000",
+              "After": "40c1940000000000"
+            },
+            {
+              "ModifierId": "skill.20211.1851.module.launcher1",
+              "EffectId": 1851,
+              "SourceId": "skill.20211",
+              "Operation": 6,
+              "SourceValue": "c000000000000000",
+              "Penalty": "3ff0000000000000",
+              "Before": "40c1940000000000",
+              "After": "40c13a0000000000"
+            },
+            {
+              "ModifierId": "skill.3319.1763.0.module.launcher1",
+              "EffectId": 1763,
+              "SourceId": "skill.3319",
+              "Operation": 6,
+              "SourceValue": "c024000000000000",
+              "Penalty": "3ff0000000000000",
+              "Before": "40c13a0000000000",
+              "After": "40bf020000000000"
+            }
+          ]
+        },
+        "module.launcher2/51": {
+          "Key": "module.launcher2/51",
+          "AttributeId": 51,
+          "Name": "speed",
+          "UnitId": 101,
+          "BaseValue": "40cd4c0000000000",
+          "Origin": "typeDogma:501:51",
+          "Value": "40c3c68000000000",
+          "Dependencies": [
+            "ship/487",
+            "skill.3319/293"
+          ],
+          "Steps": [
+            {
+              "ModifierId": "ship.5131.1.module.launcher2",
+              "EffectId": 5131,
+              "SourceId": "ship",
+              "Operation": 6,
+              "SourceValue": "c039000000000000",
+              "Penalty": "3ff0000000000000",
+              "Before": "40cd4c0000000000",
+              "After": "40c5f90000000000"
+            },
+            {
+              "ModifierId": "skill.3319.1763.0.module.launcher2",
+              "EffectId": 1763,
+              "SourceId": "skill.3319",
+              "Operation": 6,
+              "SourceValue": "c024000000000000",
+              "Penalty": "3ff0000000000000",
+              "Before": "40c5f90000000000",
+              "After": "40c3c68000000000"
+            }
+          ]
+        },
+        "module.launcher3/51": {
+          "Key": "module.launcher3/51",
+          "AttributeId": 51,
+          "Name": "speed",
+          "UnitId": 101,
+          "BaseValue": "40cd4c0000000000",
+          "Origin": "typeDogma:501:51",
+          "Value": "40c3c68000000000",
+          "Dependencies": [
+            "ship/487",
+            "skill.3319/293"
+          ],
+          "Steps": [
+            {
+              "ModifierId": "ship.5131.1.module.launcher3",
+              "EffectId": 5131,
+              "SourceId": "ship",
+              "Operation": 6,
+              "SourceValue": "c039000000000000",
+              "Penalty": "3ff0000000000000",
+              "Before": "40cd4c0000000000",
+              "After": "40c5f90000000000"
+            },
+            {
+              "ModifierId": "skill.3319.1763.0.module.launcher3",
+              "EffectId": 1763,
+              "SourceId": "skill.3319",
+              "Operation": 6,
+              "SourceValue": "c024000000000000",
+              "Penalty": "3ff0000000000000",
+              "Before": "40c5f90000000000",
+              "After": "40c3c68000000000"
+            }
+          ]
+        },
+        "module.launcher4/51": {
+          "Key": "module.launcher4/51",
+          "AttributeId": 51,
+          "Name": "speed",
+          "UnitId": 101,
+          "BaseValue": "40cd4c0000000000",
+          "Origin": "typeDogma:501:51",
+          "Value": "40c3c68000000000",
+          "Dependencies": [
+            "ship/487",
+            "skill.3319/293"
+          ],
+          "Steps": [
+            {
+              "ModifierId": "ship.5131.1.module.launcher4",
+              "EffectId": 5131,
+              "SourceId": "ship",
+              "Operation": 6,
+              "SourceValue": "c039000000000000",
+              "Penalty": "3ff0000000000000",
+              "Before": "40cd4c0000000000",
+              "After": "40c5f90000000000"
+            },
+            {
+              "ModifierId": "skill.3319.1763.0.module.launcher4",
+              "EffectId": 1763,
+              "SourceId": "skill.3319",
+              "Operation": 6,
+              "SourceValue": "c024000000000000",
+              "Penalty": "3ff0000000000000",
+              "Before": "40c5f90000000000",
+              "After": "40c3c68000000000"
+            }
+          ]
+        },
+        "module.launcher5/51": {
+          "Key": "module.launcher5/51",
+          "AttributeId": 51,
+          "Name": "speed",
+          "UnitId": 101,
+          "BaseValue": "40cd4c0000000000",
+          "Origin": "typeDogma:501:51",
+          "Value": "40c3c68000000000",
+          "Dependencies": [
+            "ship/487",
+            "skill.3319/293"
+          ],
+          "Steps": [
+            {
+              "ModifierId": "ship.5131.1.module.launcher5",
+              "EffectId": 5131,
+              "SourceId": "ship",
+              "Operation": 6,
+              "SourceValue": "c039000000000000",
+              "Penalty": "3ff0000000000000",
+              "Before": "40cd4c0000000000",
+              "After": "40c5f90000000000"
+            },
+            {
+              "ModifierId": "skill.3319.1763.0.module.launcher5",
+              "EffectId": 1763,
+              "SourceId": "skill.3319",
+              "Operation": 6,
+              "SourceValue": "c024000000000000",
+              "Penalty": "3ff0000000000000",
+              "Before": "40c5f90000000000",
+              "After": "40c3c68000000000"
+            }
+          ]
+        },
+        "skill.20211/293": {
+          "Key": "skill.20211/293",
+          "AttributeId": 293,
+          "Name": "rofBonus",
+          "UnitId": 105,
+          "BaseValue": "c000000000000000",
+          "Origin": "typeDogma:20211:293",
+          "Value": "c000000000000000",
+          "Dependencies": [
+            "skill.20211/280"
+          ],
+          "Steps": [
+            {
+              "ModifierId": "skill.20211.163.0.skill.20211",
+              "EffectId": 163,
+              "SourceId": "skill.20211",
+              "Operation": 0,
+              "SourceValue": "3ff0000000000000",
+              "Penalty": "3ff0000000000000",
+              "Before": "c000000000000000",
+              "After": "c000000000000000"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "natural-no-target",
+      "coverage": [
+        {
+          "SourceId": "skill.20211",
+          "EffectId": 1851,
+          "Name": "selfRof",
+          "Status": "resolved_no_targets",
+          "Reason": "Missile specialization cycle bonus only on modules requiring the specific skill.",
+          "MatchedTargets": 0
+        }
+      ],
+      "edges": [],
+      "errors": [],
+      "warnings": [],
+      "analyze_equals_compile_analysis": true,
+      "both_evaluate_base_equal": true,
+      "selected_traces": {
+        "module.launcher1/51": {
+          "Key": "module.launcher1/51",
+          "AttributeId": 51,
+          "Name": "speed",
+          "UnitId": 101,
+          "BaseValue": "40cd4c0000000000",
+          "Origin": "typeDogma:501:51",
+          "Value": "40c3c68000000000",
+          "Dependencies": [
+            "ship/487",
+            "skill.3319/293"
+          ],
+          "Steps": [
+            {
+              "ModifierId": "ship.5131.1.module.launcher1",
+              "EffectId": 5131,
+              "SourceId": "ship",
+              "Operation": 6,
+              "SourceValue": "c039000000000000",
+              "Penalty": "3ff0000000000000",
+              "Before": "40cd4c0000000000",
+              "After": "40c5f90000000000"
+            },
+            {
+              "ModifierId": "skill.3319.1763.0.module.launcher1",
+              "EffectId": 1763,
+              "SourceId": "skill.3319",
+              "Operation": 6,
+              "SourceValue": "c024000000000000",
+              "Penalty": "3ff0000000000000",
+              "Before": "40c5f90000000000",
+              "After": "40c3c68000000000"
+            }
+          ]
+        },
+        "module.launcher2/51": {
+          "Key": "module.launcher2/51",
+          "AttributeId": 51,
+          "Name": "speed",
+          "UnitId": 101,
+          "BaseValue": "40cd4c0000000000",
+          "Origin": "typeDogma:501:51",
+          "Value": "40c3c68000000000",
+          "Dependencies": [
+            "ship/487",
+            "skill.3319/293"
+          ],
+          "Steps": [
+            {
+              "ModifierId": "ship.5131.1.module.launcher2",
+              "EffectId": 5131,
+              "SourceId": "ship",
+              "Operation": 6,
+              "SourceValue": "c039000000000000",
+              "Penalty": "3ff0000000000000",
+              "Before": "40cd4c0000000000",
+              "After": "40c5f90000000000"
+            },
+            {
+              "ModifierId": "skill.3319.1763.0.module.launcher2",
+              "EffectId": 1763,
+              "SourceId": "skill.3319",
+              "Operation": 6,
+              "SourceValue": "c024000000000000",
+              "Penalty": "3ff0000000000000",
+              "Before": "40c5f90000000000",
+              "After": "40c3c68000000000"
+            }
+          ]
+        },
+        "module.launcher3/51": {
+          "Key": "module.launcher3/51",
+          "AttributeId": 51,
+          "Name": "speed",
+          "UnitId": 101,
+          "BaseValue": "40cd4c0000000000",
+          "Origin": "typeDogma:501:51",
+          "Value": "40c3c68000000000",
+          "Dependencies": [
+            "ship/487",
+            "skill.3319/293"
+          ],
+          "Steps": [
+            {
+              "ModifierId": "ship.5131.1.module.launcher3",
+              "EffectId": 5131,
+              "SourceId": "ship",
+              "Operation": 6,
+              "SourceValue": "c039000000000000",
+              "Penalty": "3ff0000000000000",
+              "Before": "40cd4c0000000000",
+              "After": "40c5f90000000000"
+            },
+            {
+              "ModifierId": "skill.3319.1763.0.module.launcher3",
+              "EffectId": 1763,
+              "SourceId": "skill.3319",
+              "Operation": 6,
+              "SourceValue": "c024000000000000",
+              "Penalty": "3ff0000000000000",
+              "Before": "40c5f90000000000",
+              "After": "40c3c68000000000"
+            }
+          ]
+        },
+        "module.launcher4/51": {
+          "Key": "module.launcher4/51",
+          "AttributeId": 51,
+          "Name": "speed",
+          "UnitId": 101,
+          "BaseValue": "40cd4c0000000000",
+          "Origin": "typeDogma:501:51",
+          "Value": "40c3c68000000000",
+          "Dependencies": [
+            "ship/487",
+            "skill.3319/293"
+          ],
+          "Steps": [
+            {
+              "ModifierId": "ship.5131.1.module.launcher4",
+              "EffectId": 5131,
+              "SourceId": "ship",
+              "Operation": 6,
+              "SourceValue": "c039000000000000",
+              "Penalty": "3ff0000000000000",
+              "Before": "40cd4c0000000000",
+              "After": "40c5f90000000000"
+            },
+            {
+              "ModifierId": "skill.3319.1763.0.module.launcher4",
+              "EffectId": 1763,
+              "SourceId": "skill.3319",
+              "Operation": 6,
+              "SourceValue": "c024000000000000",
+              "Penalty": "3ff0000000000000",
+              "Before": "40c5f90000000000",
+              "After": "40c3c68000000000"
+            }
+          ]
+        },
+        "module.launcher5/51": {
+          "Key": "module.launcher5/51",
+          "AttributeId": 51,
+          "Name": "speed",
+          "UnitId": 101,
+          "BaseValue": "40cd4c0000000000",
+          "Origin": "typeDogma:501:51",
+          "Value": "40c3c68000000000",
+          "Dependencies": [
+            "ship/487",
+            "skill.3319/293"
+          ],
+          "Steps": [
+            {
+              "ModifierId": "ship.5131.1.module.launcher5",
+              "EffectId": 5131,
+              "SourceId": "ship",
+              "Operation": 6,
+              "SourceValue": "c039000000000000",
+              "Penalty": "3ff0000000000000",
+              "Before": "40cd4c0000000000",
+              "After": "40c5f90000000000"
+            },
+            {
+              "ModifierId": "skill.3319.1763.0.module.launcher5",
+              "EffectId": 1763,
+              "SourceId": "skill.3319",
+              "Operation": 6,
+              "SourceValue": "c024000000000000",
+              "Penalty": "3ff0000000000000",
+              "Before": "40c5f90000000000",
+              "After": "40c3c68000000000"
+            }
+          ]
+        },
+        "skill.20211/293": {
+          "Key": "skill.20211/293",
+          "AttributeId": 293,
+          "Name": "rofBonus",
+          "UnitId": 105,
+          "BaseValue": "c000000000000000",
+          "Origin": "typeDogma:20211:293",
+          "Value": "c000000000000000",
+          "Dependencies": [
+            "skill.20211/280"
+          ],
+          "Steps": [
+            {
+              "ModifierId": "skill.20211.163.0.skill.20211",
+              "EffectId": 163,
+              "SourceId": "skill.20211",
+              "Operation": 0,
+              "SourceValue": "3ff0000000000000",
+              "Penalty": "3ff0000000000000",
+              "Before": "c000000000000000",
+              "After": "c000000000000000"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "natural-two-targets",
+      "coverage": [
+        {
+          "SourceId": "skill.20211",
+          "EffectId": 1851,
+          "Name": "selfRof",
+          "Status": "applied_static",
+          "Reason": "Missile specialization cycle bonus only on modules requiring the specific skill.",
+          "MatchedTargets": 2
+        }
+      ],
+      "edges": [
+        {
+          "Id": "skill.20211.1851.module.launcher1",
+          "SourceId": "skill.20211",
+          "SourceAttribute": 293,
+          "TargetId": "module.launcher1",
+          "TargetAttribute": 51,
+          "Operation": 6,
+          "PenaltyEligible": false,
+          "EffectId": 1851,
+          "PenaltyGroup": "default",
+          "Formula": null
+        },
+        {
+          "Id": "skill.20211.1851.module.launcher2",
+          "SourceId": "skill.20211",
+          "SourceAttribute": 293,
+          "TargetId": "module.launcher2",
+          "TargetAttribute": 51,
+          "Operation": 6,
+          "PenaltyEligible": false,
+          "EffectId": 1851,
+          "PenaltyGroup": "default",
+          "Formula": null
+        }
+      ],
+      "errors": [],
+      "warnings": [],
+      "analyze_equals_compile_analysis": true,
+      "both_evaluate_base_equal": true,
+      "selected_traces": {
+        "module.launcher1/51": {
+          "Key": "module.launcher1/51",
+          "AttributeId": 51,
+          "Name": "speed",
+          "UnitId": 101,
+          "BaseValue": "40c7700000000000",
+          "Origin": "typeDogma:2410:51",
+          "Value": "40bf020000000000",
+          "Dependencies": [
+            "ship/487",
+            "skill.20211/293",
+            "skill.3319/293"
+          ],
+          "Steps": [
+            {
+              "ModifierId": "ship.5131.1.module.launcher1",
+              "EffectId": 5131,
+              "SourceId": "ship",
+              "Operation": 6,
+              "SourceValue": "c039000000000000",
+              "Penalty": "3ff0000000000000",
+              "Before": "40c7700000000000",
+              "After": "40c1940000000000"
+            },
+            {
+              "ModifierId": "skill.20211.1851.module.launcher1",
+              "EffectId": 1851,
+              "SourceId": "skill.20211",
+              "Operation": 6,
+              "SourceValue": "c000000000000000",
+              "Penalty": "3ff0000000000000",
+              "Before": "40c1940000000000",
+              "After": "40c13a0000000000"
+            },
+            {
+              "ModifierId": "skill.3319.1763.0.module.launcher1",
+              "EffectId": 1763,
+              "SourceId": "skill.3319",
+              "Operation": 6,
+              "SourceValue": "c024000000000000",
+              "Penalty": "3ff0000000000000",
+              "Before": "40c13a0000000000",
+              "After": "40bf020000000000"
+            }
+          ]
+        },
+        "module.launcher2/51": {
+          "Key": "module.launcher2/51",
+          "AttributeId": 51,
+          "Name": "speed",
+          "UnitId": 101,
+          "BaseValue": "40c7700000000000",
+          "Origin": "typeDogma:2410:51",
+          "Value": "40bf020000000000",
+          "Dependencies": [
+            "ship/487",
+            "skill.20211/293",
+            "skill.3319/293"
+          ],
+          "Steps": [
+            {
+              "ModifierId": "ship.5131.1.module.launcher2",
+              "EffectId": 5131,
+              "SourceId": "ship",
+              "Operation": 6,
+              "SourceValue": "c039000000000000",
+              "Penalty": "3ff0000000000000",
+              "Before": "40c7700000000000",
+              "After": "40c1940000000000"
+            },
+            {
+              "ModifierId": "skill.20211.1851.module.launcher2",
+              "EffectId": 1851,
+              "SourceId": "skill.20211",
+              "Operation": 6,
+              "SourceValue": "c000000000000000",
+              "Penalty": "3ff0000000000000",
+              "Before": "40c1940000000000",
+              "After": "40c13a0000000000"
+            },
+            {
+              "ModifierId": "skill.3319.1763.0.module.launcher2",
+              "EffectId": 1763,
+              "SourceId": "skill.3319",
+              "Operation": 6,
+              "SourceValue": "c024000000000000",
+              "Penalty": "3ff0000000000000",
+              "Before": "40c13a0000000000",
+              "After": "40bf020000000000"
+            }
+          ]
+        },
+        "module.launcher3/51": {
+          "Key": "module.launcher3/51",
+          "AttributeId": 51,
+          "Name": "speed",
+          "UnitId": 101,
+          "BaseValue": "40cd4c0000000000",
+          "Origin": "typeDogma:501:51",
+          "Value": "40c3c68000000000",
+          "Dependencies": [
+            "ship/487",
+            "skill.3319/293"
+          ],
+          "Steps": [
+            {
+              "ModifierId": "ship.5131.1.module.launcher3",
+              "EffectId": 5131,
+              "SourceId": "ship",
+              "Operation": 6,
+              "SourceValue": "c039000000000000",
+              "Penalty": "3ff0000000000000",
+              "Before": "40cd4c0000000000",
+              "After": "40c5f90000000000"
+            },
+            {
+              "ModifierId": "skill.3319.1763.0.module.launcher3",
+              "EffectId": 1763,
+              "SourceId": "skill.3319",
+              "Operation": 6,
+              "SourceValue": "c024000000000000",
+              "Penalty": "3ff0000000000000",
+              "Before": "40c5f90000000000",
+              "After": "40c3c68000000000"
+            }
+          ]
+        },
+        "module.launcher4/51": {
+          "Key": "module.launcher4/51",
+          "AttributeId": 51,
+          "Name": "speed",
+          "UnitId": 101,
+          "BaseValue": "40cd4c0000000000",
+          "Origin": "typeDogma:501:51",
+          "Value": "40c3c68000000000",
+          "Dependencies": [
+            "ship/487",
+            "skill.3319/293"
+          ],
+          "Steps": [
+            {
+              "ModifierId": "ship.5131.1.module.launcher4",
+              "EffectId": 5131,
+              "SourceId": "ship",
+              "Operation": 6,
+              "SourceValue": "c039000000000000",
+              "Penalty": "3ff0000000000000",
+              "Before": "40cd4c0000000000",
+              "After": "40c5f90000000000"
+            },
+            {
+              "ModifierId": "skill.3319.1763.0.module.launcher4",
+              "EffectId": 1763,
+              "SourceId": "skill.3319",
+              "Operation": 6,
+              "SourceValue": "c024000000000000",
+              "Penalty": "3ff0000000000000",
+              "Before": "40c5f90000000000",
+              "After": "40c3c68000000000"
+            }
+          ]
+        },
+        "module.launcher5/51": {
+          "Key": "module.launcher5/51",
+          "AttributeId": 51,
+          "Name": "speed",
+          "UnitId": 101,
+          "BaseValue": "40cd4c0000000000",
+          "Origin": "typeDogma:501:51",
+          "Value": "40c3c68000000000",
+          "Dependencies": [
+            "ship/487",
+            "skill.3319/293"
+          ],
+          "Steps": [
+            {
+              "ModifierId": "ship.5131.1.module.launcher5",
+              "EffectId": 5131,
+              "SourceId": "ship",
+              "Operation": 6,
+              "SourceValue": "c039000000000000",
+              "Penalty": "3ff0000000000000",
+              "Before": "40cd4c0000000000",
+              "After": "40c5f90000000000"
+            },
+            {
+              "ModifierId": "skill.3319.1763.0.module.launcher5",
+              "EffectId": 1763,
+              "SourceId": "skill.3319",
+              "Operation": 6,
+              "SourceValue": "c024000000000000",
+              "Penalty": "3ff0000000000000",
+              "Before": "40c5f90000000000",
+              "After": "40c3c68000000000"
+            }
+          ]
+        },
+        "skill.20211/293": {
+          "Key": "skill.20211/293",
+          "AttributeId": 293,
+          "Name": "rofBonus",
+          "UnitId": 105,
+          "BaseValue": "c000000000000000",
+          "Origin": "typeDogma:20211:293",
+          "Value": "c000000000000000",
+          "Dependencies": [
+            "skill.20211/280"
+          ],
+          "Steps": [
+            {
+              "ModifierId": "skill.20211.163.0.skill.20211",
+              "EffectId": 163,
+              "SourceId": "skill.20211",
+              "Operation": 0,
+              "SourceValue": "3ff0000000000000",
+              "Penalty": "3ff0000000000000",
+              "Before": "c000000000000000",
+              "After": "c000000000000000"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "actual_loaded_core": {
+    "FullName": "NEngine.Core, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+    "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-4\\docs\\requests\\T900\\rolling-source-preflight\\run-6703c77fa2d94ea38391145b735b6d9d\\binary\\NEngine.Core.dll",
+    "moduleVersionId": "236ba53c-e223-43af-a570-0e34656a7f03",
+    "sha256": "6ffe406ff9278a4dee36c6cc1e60bf7dfbce9bedd0a7daa2bc86f46a89cff31f",
+    "pdb": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-4\\docs\\requests\\T900\\rolling-source-preflight\\run-6703c77fa2d94ea38391145b735b6d9d\\binary\\NEngine.Core.pdb",
+    "pdbSha256": "e153023c0dc941a3c6995e159ffaaef4775c63761b07b761ef3eaa6a05a88852"
+  },
+  "runtime": ".NET 10.0.12",
+  "complete_raw_oracle_manifest_members_verified": 530,
+  "original_file_count": 31,
+  "original_occurrences": 4729,
+  "raw_source_before_after_equal": true,
+  "original_file_bytes_unchanged": true,
+  "first_failure": "6a98b593: own receipt suffix ValueError after compiler; no public execution",
+  "first_child_exit_not_durably_recorded": true
+}

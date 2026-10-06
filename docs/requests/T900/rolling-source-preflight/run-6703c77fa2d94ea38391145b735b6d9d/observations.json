@@ -1,0 +1,47 @@
+[
+  {
+    "id": "natural-single",
+    "inputSha256": "6083230fda52252cc9d82e611172409bf5a0b8030d03e3ef8c3b809435801c47",
+    "label": "NATURAL SDE; REQUEST-ONLY VARIANT",
+    "publicAnalyzeExecuted": true,
+    "publicCompileExecuted": true,
+    "analysisPresent": true,
+    "compiledPresent": true,
+    "analyzeFailure": null,
+    "compileFailure": null,
+    "exportFailure": null,
+    "actualEdgeCount": 1,
+    "expectedBoundaryTargetCount": 1,
+    "observedBoundary": true
+  },
+  {
+    "id": "natural-no-target",
+    "inputSha256": "1d303c9d0dca39f4ac80b0e8c3ab0d6d722faa51d1020d34822320d5fbaef1dd",
+    "label": "NATURAL SDE; REQUEST-ONLY VARIANT",
+    "publicAnalyzeExecuted": true,
+    "publicCompileExecuted": true,
+    "analysisPresent": true,
+    "compiledPresent": true,
+    "analyzeFailure": null,
+    "compileFailure": null,
+    "exportFailure": null,
+    "actualEdgeCount": 0,
+    "expectedBoundaryTargetCount": 0,
+    "observedBoundary": true
+  },
+  {
+    "id": "natural-two-targets",
+    "inputSha256": "a7d518c5ad541f5c1e19a5a068b4b34219e8e9acbc022e82e103aad4b9b518c4",
+    "label": "NATURAL SDE; REQUEST-ONLY VARIANT",
+    "publicAnalyzeExecuted": true,
+    "publicCompileExecuted": true,
+    "analysisPresent": true,
+    "compiledPresent": true,
+    "analyzeFailure": null,
+    "compileFailure": null,
+    "exportFailure": null,
+    "actualEdgeCount": 2,
+    "expectedBoundaryTargetCount": 2,
+    "observedBoundary": true
+  }
+]

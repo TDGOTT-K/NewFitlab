@@ -1,0 +1,59 @@
+[
+  {
+    "id": "natural-single",
+    "label": "NATURAL SDE; REQUEST-ONLY VARIANT",
+    "altered_sde": [],
+    "original_request_sha256": "0662a7d80ee6e3f100e2316b717b6b1c2c1d80bb4c09e27bebea0d8d8be709bb",
+    "request_sha256": "6083230fda52252cc9d82e611172409bf5a0b8030d03e3ef8c3b809435801c47",
+    "changes": [
+      {
+        "path": "/skills/20211",
+        "before": null,
+        "after": 1
+      },
+      {
+        "path": "/items/0/typeId",
+        "before": 501,
+        "after": 2410
+      }
+    ]
+  },
+  {
+    "id": "natural-no-target",
+    "label": "NATURAL SDE; REQUEST-ONLY VARIANT",
+    "altered_sde": [],
+    "original_request_sha256": "0662a7d80ee6e3f100e2316b717b6b1c2c1d80bb4c09e27bebea0d8d8be709bb",
+    "request_sha256": "1d303c9d0dca39f4ac80b0e8c3ab0d6d722faa51d1020d34822320d5fbaef1dd",
+    "changes": [
+      {
+        "path": "/skills/20211",
+        "before": null,
+        "after": 1
+      }
+    ]
+  },
+  {
+    "id": "natural-two-targets",
+    "label": "NATURAL SDE; REQUEST-ONLY VARIANT",
+    "altered_sde": [],
+    "original_request_sha256": "0662a7d80ee6e3f100e2316b717b6b1c2c1d80bb4c09e27bebea0d8d8be709bb",
+    "request_sha256": "a7d518c5ad541f5c1e19a5a068b4b34219e8e9acbc022e82e103aad4b9b518c4",
+    "changes": [
+      {
+        "path": "/skills/20211",
+        "before": null,
+        "after": 1
+      },
+      {
+        "path": "/items/0/typeId",
+        "before": 501,
+        "after": 2410
+      },
+      {
+        "path": "/items/1/typeId",
+        "before": 501,
+        "after": 2410
+      }
+    ]
+  }
+]

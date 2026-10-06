@@ -1,0 +1,26 @@
+[
+  {
+    "Id": "skill.20211.1851.module.launcher1",
+    "SourceId": "skill.20211",
+    "SourceAttribute": 293,
+    "TargetId": "module.launcher1",
+    "TargetAttribute": 51,
+    "Operation": 6,
+    "PenaltyEligible": false,
+    "EffectId": 1851,
+    "PenaltyGroup": "default",
+    "Formula": null
+  },
+  {
+    "Id": "skill.20211.1851.module.launcher2",
+    "SourceId": "skill.20211",
+    "SourceAttribute": 293,
+    "TargetId": "module.launcher2",
+    "TargetAttribute": 51,
+    "Operation": 6,
+    "PenaltyEligible": false,
+    "EffectId": 1851,
+    "PenaltyGroup": "default",
+    "Formula": null
+  }
+]

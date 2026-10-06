@@ -1,0 +1,10 @@
+[
+  {
+    "SourceId": "skill.20211",
+    "EffectId": 1851,
+    "Name": "selfRof",
+    "Status": "applied_static",
+    "Reason": "Missile specialization cycle bonus only on modules requiring the specific skill.",
+    "MatchedTargets": 1
+  }
+]
