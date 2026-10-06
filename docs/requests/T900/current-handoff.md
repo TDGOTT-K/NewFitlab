@@ -267,7 +267,7 @@ runner238lines/max117cols，严格TRX counters及exactnames/缺失畸形拒绝co
 余123395165B；launch重测全taskfiles+既有build费用/free>=1GiB，后续receipt不得漏计或reset。
 64MiB capture正文/diagnostic/marker共享预写；runtime/logTRX/binobj纳入64MiB采样guard，receipt另计。
 1MiB仅规划余量，stop64MiB非额外写许可，采样不证明任意整run硬界；failure/cancel仍未实触发。
-T196卡/tasks前瞻effective由本范围提交固定，只exactexpected1可在review PASS后正常queue，
+T196卡/tasks前瞻effective52abd888c7b5bb7b990196d6a43f4dbf439a86cd，只exactexpected1可在review PASS后正常queue，
 不扩writes/其他130/Host/Boundary，不进191–195fullstage；原11冻结public不冒196nativePASS。
 T175原round1只读消费已闭合：C:/AO-T175-newfitlab-4/validation-round1固定combo1a538db，
 producer8c5bb316/tests165a820；80181d9在producer上投影tests逐blob相同，1a仅fixture
