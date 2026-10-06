@@ -83,4 +83,5 @@ for field in FIELDS + ("name",):
 assert len({r["sealed_content_key"] for r in results[:6]}) == 6
 print(json.dumps({"scope": "NONNATIVE archived raw31/manifest content audit; no engine or store writes",
                   "cases": results[:6], "existing_name_calibration": results[-1],
-                  "limits": "No native PASS inferred; fresh selector must independently check each complete key."}, indent=2))
+                  "limits": "No native PASS inferred; fresh selector must independently check each complete key."},
+                 indent=2))
