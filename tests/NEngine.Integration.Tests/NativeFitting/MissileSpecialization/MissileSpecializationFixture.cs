@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using System.IO.Compression;
 using System.Text;
 using System.Text.Json.Nodes;
@@ -13,6 +14,8 @@ namespace NEngine.Integration.Tests.NativeFitting.MissileSpecialization;
 
 internal sealed class MissileSpecializationFixture
 {
+    private sealed record ImportedStore(string Directory, string Archive, string Sha256);
+    private static readonly ConcurrentDictionary<string, Lazy<ImportedStore>> Imports = new();
     internal const string Base = "91348d00addd96081930c5e1f23a3bea02920416";
     internal const string Preflight = "6894f15ad5139566279b7325974977d4e39f77e7";
     internal const string OriginalManifest = "7dadca45d331a82fec6390dd93c9bdaed9fe55c72892129bf988de8a35ec9646";
@@ -203,8 +206,22 @@ internal sealed class MissileSpecializationFixture
             Sha256Provenance = "Task-local original31 record union or explicitly recorded controlled variant."
         };
         var store = Path.Combine(DirectoryPath, "store");
-        SdeCompiler.Import(archive, source, store);
-        return new(store);
+        // Reuse only an immutable import of the exact same independently assembled archive bytes.
+        // Each case still preserves its own original/derived31 files, occurrences and archive.
+        var imported = Imports.GetOrAdd(source.Sha256, _ => new Lazy<ImportedStore>(() =>
+        {
+            SdeCompiler.Import(archive, source, store);
+            return new(store, archive, source.Sha256);
+        })).Value;
+        Assert.Equal(source.Sha256, imported.Sha256);
+        Assert.Equal(imported.Sha256, SdeCompiler.FileHash(imported.Archive));
+        MissileSpecializationReference.Write(DirectoryPath, "store-import.json", new
+        {
+            caseArchive = archive, caseArchiveSha256 = source.Sha256, actualStore = imported.Directory,
+            originalImportArchive = imported.Archive, originalImportArchiveSha256 = imported.Sha256,
+            reusedIdenticalImport = imported.Directory != store
+        });
+        return new(imported.Directory);
     }
 
     private static object[] Occurrences(string path, byte[] bytes)

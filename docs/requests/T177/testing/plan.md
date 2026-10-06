@@ -18,6 +18,9 @@ built original-record Store. No producer Plan, EffectOracle, Capture observer or
 used to generate expected values. The fixed original31 files and full raw occurrence lineage are retained;
 controlled variants record every changed file and original/derived raw rows and request bytes. Natural
 single/no-target/two-target requests retain charges209 and prerequisite3319=5/3324=5.
+Byte-identical independently assembled archives share an immutable task-local Store import; each case
+retains its own complete archive and records/verifies the original import archive SHA and actual Store path.
+Each public reference call uses a fresh SdeStore and EveFitting instance; all graph/root checks remain.
 
 Checks cover all six exact source types and levels1/3/5, a declaration after1851 changing293, same real
 instances/effect source and binding, category7-only required-skill targets including offline and ordinal
