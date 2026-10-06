@@ -70,6 +70,7 @@ public static class EveOrdinaryEffectApplication
                         ?? classification.TargetingUtility ?? classification.MiningSource
                         ?? classification.ExplorationSource ?? classification.BurstJammer ?? classification.Nullifier
                         ?? classification.SmartbombSource ?? classification.RemoteTracking
+                        ?? classification.PersonalMicroJump
                         ?? (classification.MissileDamageAttribute is { } attribute
                         ? new EveDeclarativeEffectResult(EveDeclarativeEffectPlan.ImperativeMissileSkill(
                             instances, data, item, effect, attribute), null, [])

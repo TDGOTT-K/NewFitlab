@@ -112,6 +112,11 @@ public sealed class EveDeclarativeEffectPlan
         AdmittedEveStaticData data, EveFitInstance module, EveEffectMetadata effect)
         => new(instances, data, module, effect, EveOrdinaryNullifier.Edges(module));
 
+    // Only validated post-state personal MJD dispatch binds this nonpenalty signature snapshot.
+    internal static EveDeclarativeEffectPlan PersonalMicroJump(EveFitInstancePlan instances,
+        AdmittedEveStaticData data, EveFitInstance module, EveEffectMetadata effect)
+        => new(instances, data, module, effect, EveOrdinaryPersonalMicroJump.Edges(module));
+
     // Only ordinary dispatch's successful explicit propulsion binding selects this fixed producer.
     internal static EveDeclarativeEffectPlan Propulsion(EveFitInstancePlan instances, AdmittedEveStaticData data,
         EveFitInstance module, EveFitInstance ship, EveEffectMetadata effect)

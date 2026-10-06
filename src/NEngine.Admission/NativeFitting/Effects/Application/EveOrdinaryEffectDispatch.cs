@@ -15,7 +15,8 @@ internal static class EveOrdinaryEffectDispatch
         EveDeclarativeEffectResult? ScannerSource = null, EveDeclarativeEffectResult? TargetingUtility = null,
         EveDeclarativeEffectResult? MiningSource = null, EveDeclarativeEffectResult? ExplorationSource = null,
         EveDeclarativeEffectResult? BurstJammer = null, EveDeclarativeEffectResult? Nullifier = null,
-        EveDeclarativeEffectResult? SmartbombSource = null, EveDeclarativeEffectResult? RemoteTracking = null);
+        EveDeclarativeEffectResult? SmartbombSource = null, EveDeclarativeEffectResult? RemoteTracking = null,
+        EveDeclarativeEffectResult? PersonalMicroJump = null);
     private static Classification Unsupported(string code = "ORDINARY_SPECIAL_CAPABILITY_UNSUPPORTED")
         => new(EveOrdinaryEffectState.Unsupported, code);
 
@@ -197,6 +198,14 @@ internal static class EveOrdinaryEffectDispatch
             var error = EveOrdinaryRemoteTracking.Validate(plan, item, reference, effect);
             return error is null ? new(EveOrdinaryEffectState.OutsideStaticProjection)
                 : new(EveOrdinaryEffectState.AppliedStatic, RemoteTracking: new(null, error, []));
+        }
+        // Only conventional personal MJD signatures are admitted; capital and field variants remain unsupported.
+        if (item.CategoryId == 7 && id == 4921 && item.GroupId != 4769)
+        {
+            var error = EveOrdinaryPersonalMicroJump.Validate(plan, item, reference, effect);
+            return new(EveOrdinaryEffectState.AppliedStatic, PersonalMicroJump: error is null
+                ? new(EveDeclarativeEffectPlan.PersonalMicroJump(plan, data, item, effect), null, [])
+                : new(null, error, []));
         }
         if (item.CategoryId == 7 && AfterGate(id)) return Unsupported();
         if (item.CategoryId == 8 && category == 1
