@@ -30,5 +30,21 @@ Actual rather than the previous selected-field envelope. Full InstancePlan/Data 
 linked with strict Same/path/SHA; complete ordered Records and links remain. Application.Plan null is
 preserved, not replaced by a fabricated plan. Success and all comparison assertions remain unchanged.
 Its new C# minbuildb8657af1393f42bd99b7291a6c74c508 actually executes eaf0d40, exit0/6.469s,
-zero warnings/errors/sourceSame. This increment has no new native execution and is not retrospectively
-attributed to279 Host12; successful results remain125 atb048 plus12 at279 in separate rounds.
+zero warnings/errors/sourceSame. Reviewer5 identified a real capture-path blocker: serializer options
+were modified after Data/Plan serialization froze them. The original eaf increment remains compile-only;
+it is not retrospectively attributed to279 Host12. Functional results remain125 atb048 plus12 at279.
+
+Fixed6be5c070823802de10e0bc0aeb5bfe73b2ba7c44 copies options before each later converter registration;
+Fixture blob106c21a8924d5bce565c8307b4afa7b7ac729092. Reviewer5 independently STATIC PASSed complete
+Actual fields, null application Plan, separate real InstancePlan, ordered Records/Data once and strict
+identity/table/id/index/pointer/fullSHA links. Minbuildb1271dc4 exit0/6.141s/zero warnings/errors.
+
+Non-engine recording control at7af4a6d87321a5eacefad5a40bd1600c318ff39b directly exercises SaveFailure
+with minimal admitted objects for null and present application Plan, no EveFitting/Store/Import. Complete
+ordered Actual/Data/InstancePlan fields and all lossless links are restored and compared. Actual build
+abbb091f exit0/6.469s/zero warnings/errors; test532ba02f exit0/non-timeout4.109s, exact2/2 executed/passed,
+all failure/skip/abort/error counters0, samehead/source, slotf7e01042 finished/errornull. Output158660B
+in two controls plus67953B original log/TRX/result =226613B, below1MiB. Original receipt226527B precedes
+its final86B update; neither value is rewritten. All original artifacts remain in worker2's prepared tree.
+This verifies the staged serializer and link restoration, not a real failing engine run or budget
+cancellation. No original21/104/12 rerun, no new store/Import, no stage or acceptance claim.

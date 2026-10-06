@@ -45,7 +45,13 @@ slotd68c finished/errornull/head与src前后同。三type×active两态×explain
 无新runtime/store/ZIP/Import，whole新run84094B；原receipt84009B与最后85B增长已披露。
 main四test/comparison CS等b048，Fixture仅failure去重fcc/eaf增量；成功路径/全部断言不变。
 fcc build012ea9.172s及eaf完整Actual/InstancePlan/Data links新buildb8656.469s均zeroWarnErr。
-完整failure捕获/预算取消未实际触发；eaf增量不追记279执行，原125+新12为分轮而非一次137PASS。
+eaf/main34fb存在Serialize后修改已冻结options的实际capture阻断；6be两处复制options已修复，
+5独立STATIC PASS，buildb1276.141s零警告错误。main9f423a9逐blob投影6be Fixture及7af control。
+actual7af非engine null/non-null Plan两个最小admitted对象直接调用完整SaveFailure阶段链，
+buildabbb6.469s零警告错误/test532ba02f完整2/2 exit0/non-timeout4.109s/sourceSame/slotfinished。
+完整Actual/Data/InstancePlan ordered字段/null及SHA/位置links可还原；两control158660B+run67953B
+=226613B，原receipt226527B与最后86B增长保留。无EveFitting/Import/store/原137重复执行。
+真实engine失败完整capture及预算取消仍未实触发；增量不追记279，原125+新12为分轮非一次137PASS。
 短verdict docs/requests/T195/testing/verdict.md；未导combo191+source/runner/raw，兼容/fullstage等待191稳定。
 191原6b22 Boundary22/74及52断言FAIL与后继78ae磁盘满IO失败分别保留，不冒阶段稳定。
 原6b22 TRX的52失败全部停PublicExceptions:138 Assert.Null(Analysis)，实际返回非空分析；
@@ -61,12 +67,12 @@ D回升不自动恢复，须先核增量存储/增长预算并由AO1明确恢复
 NewFitlab-storage-recovery-20261007-0122/T191-testing-runtime：9523files/26948118183bytes，
 逐路径长度mismatch0；旧D路径不存在，日志/TRX/源码/oracle原处不动，原回执不回写、不搬回D。
 195→198保持现prepared树，无新checkout/store副本；T198 productionprobe非native结果。
-当前4仅获准T191 fixture/minbuild及一个代表方法<=4case/120s/整轮新输出<=256MiB；
-3单独修T179 CloakingSkill成功完整Data重复落盘，默认成功按需/失败保全且身份断言全执行。
+当前4的T191准许范围见末段固定single/pair及新4case条件授权，其他native/store不默认恢复；
+3的T179成功Data重复落盘修复已精确合流，默认成功按需/失败保全且身份断言全执行。
 191 fixed7dea/metadata91573代表原build638bc与test15c736已核：1/1/6.875s/零失败跳过，
 build6.203s零警告错误；新增runtime+run63436095bytes，完整Records/Data链接SHA/长度相同。
 只消费此一例；跨case复用、其余116例与完整117未验证。179两helper已精确集成07e7235；
-上述窄范围不解除其他native/store/fullstage暂停。195 Host零Edits复用原store，runner输出预算待落实。
+上述窄范围不解除其他native/store/fullstage暂停。195 Host12已按授权闭合，原store未新增字节。
 191 c1完整warnings/2Errors增量、3df恢复非pilot声明Single/Same已静态审；c1 build7.312s零警告错误，
 这些额外assert未native，不拼入7dea代表。Runner e341计数门槛已独立内存核：非空TRX、
 total/executed/passed精确expected、失败/跳过计数全0；缺失/畸形拒绝，无新native或取消路径验证。
@@ -81,5 +87,15 @@ UniqueID修后actualb5193b3四例原result/TRX实核4/4零失败跳过，12.828s
 原e0573/4FAIL保留；未重跑32。自动After真实failed-test留存及预算取消分支仍未实际触发。
 runnerb519每0.1s统计新增runtime/run/bin/obj，192MiB guard留64MiB并可停既有Job、free1GiB门槛；
 采样不证明任意输出严格硬界，本轮未触发取消，不宣称取消安全已测。
-195仅Host12获AO1单次恢复：120s、expected12、复用FrozenStore，先核failure去重与整run256MiB监测；
-192MiB提前停留64MiB，livefree至少1GiB。Natural21/Boundary104原pin不重跑，其余hold保持。
+191 natural single actual5ef/c721/index705aec5：1/1PASS/7.078s/68271632B；Records/Data完整各一。
+pair actuald177/c4f360/index343578原result/log/TRX/slot及两case links已独立核：2/2PASS/8.079s，
+两rowPID43052，第二case新增16294122B，全run32588724B。两caseRecords/Data同path/fullSHA各一，
+store同key/zip，shared41blobs/94170826B未增；4656Records/27069+27064links/各5Datalinks全核同。
+true C全字段还原为4审计，false C旧Data不存在仅readonly auditFAIL，当前false links审计PASS。
+AO1只追加原rangeAttributeID/1350unit/1470missing/civilian105zero最多4case，待fixed selector和
+Import预算退款增量有界review后执行；不全117、不更改旧52FAIL/后继IO、不冒取消路径实测。
+197新增hidden3+overlap9精确f572 mode/blob及physical12/12已独立核，99原审查不重复。
+8ef保producerf8bb/Recording1b98完整Plan/null/Data一次links；abf build6.984s零警告错误，
+两discovery各精准1。dc793 runner全executed计数门槛已审，已给3原natural1+controlled1条件PASS；
+累计256MiB实时192guard/64余量/free1GiB/120s，不116且不进191–195。原compileFAIL全保。
+T198/T200/新fullstage仍hold；新范围只消费各自真实回执，不把窄PASS推成全面恢复。
