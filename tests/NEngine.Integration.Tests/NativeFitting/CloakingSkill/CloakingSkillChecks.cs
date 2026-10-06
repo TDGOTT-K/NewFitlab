@@ -98,10 +98,7 @@ internal static class CloakingSkillChecks
     {
         Assert.Equal(reference.Coverage.Select(c => (c.SourceId, c.EffectId, c.Name, c.Status, c.MatchedTargets)),
             actual.Coverage.Select(c => (c.SourceId, c.EffectId, c.Name, Status(c.State), c.TargetCount)));
-        Assert.Equal(reference.Coverage.Select(c => c.Reason), actual.Coverage.Select(c =>
-            c.State == EveOrdinaryEffectState.ExternalSkillState
-                ? "Trained level is an explicit pilot input; training progression is outside this projection."
-                : c.Error?.Code));
+        Assert.Equal(reference.Coverage.Select(c => c.Reason), actual.Coverage.Select(Reason));
         Assert.Equal(reference.Errors.Count, actual.SkillDiagnostics.Count);
         for (var i = 0; i < reference.Errors.Count; i++)
         {
@@ -124,6 +121,19 @@ internal static class CloakingSkillChecks
             Assert.NotEmpty(c.EffectSource.Sources); Assert.NotEmpty(c.TypeDogmaSource.Sources);
         }
         Assert.Equal(reference.SemanticBindings.Count, actual.SemanticBindings.Count);
+    }
+
+    private static string? Reason(EveOrdinaryEffectCoverage c)
+    {
+        if (c.State == EveOrdinaryEffectState.ExternalSkillState)
+            return "Trained level is an explicit pilot input; training progression is outside this projection.";
+        // Frozen EveFitting:639; a scope description of successful empty848, not an Analysis.Errors entry.
+        if (c.EffectId == 848 && c.TypeId == 11579 && c.CategoryId == 16
+            && c.State is EveOrdinaryEffectState.AppliedStatic or EveOrdinaryEffectState.ResolvedNoTargets
+            && (!c.EffectSource.Raw.TryGetProperty("modifierInfo", out var modifiers)
+                || modifiers.GetArrayLength() == 0))
+            return "Cloaking skill targeting-delay attribute only; no invisibility or decloak runtime.";
+        return c.Error?.Code;
     }
 
     private static string Status(EveOrdinaryEffectState state) => state switch
