@@ -143,9 +143,11 @@ internal static class ApprovedBayReplay
     }
     private static string[] Names(string root) => Directory.GetFiles(root, "*", SearchOption.AllDirectories)
         .Select(p => Path.GetRelativePath(root, p).Replace('\\', '/')).Order(StringComparer.Ordinal).ToArray();
-    private static JsonArray Index(string root) => new(Names(root).Select(p => (JsonNode?)new JsonObject
-    { ["Path"] = p, ["Bytes"] = new FileInfo(Path.Combine(root, p)).Length,
-        ["Sha256"] = ApprovedBayBundle.Hash(Path.Combine(root, p)) }).ToArray());
+    // The frozen Windows index orders native paths before replacing separators for JSON.
+    private static JsonArray Index(string root) => new(Directory.GetFiles(root, "*", SearchOption.AllDirectories)
+        .Order(StringComparer.Ordinal).Select(p => (JsonNode?)new JsonObject
+        { ["Path"] = Path.GetRelativePath(root, p).Replace('\\', '/'), ["Bytes"] = new FileInfo(p).Length,
+            ["Sha256"] = ApprovedBayBundle.Hash(p) }).ToArray());
     internal static void VerifyArtifactIndex(string directory)
     {
         var actual = Index(directory); actual.RemoveAt(actual.Select((p, i) => (p, i)).Single(pair =>
