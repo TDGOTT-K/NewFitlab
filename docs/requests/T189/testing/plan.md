@@ -8,4 +8,5 @@ Metadata middle2138 must precede flags/modifiers; earlier metadata skips2138; wr
 Channels keep596unit121 versus105 and exact explicit definition/value order; activation73 is positive.
 Later Project sign/magnitude exceptions are compared separately; no extra static Validate gate is inferred.
 Script/charge capability stays refused; Host uses default service and exact root order/permission semantics.
-Success short logs/TRX; failures retain original/derived31, request and public/native diagnosis. No numeric run yet.
+Success short logs/TRX; failures retain original/derived31, request and public/native diagnosis.
+Final90 cases and actual attributed runs are recorded in results.json; integrated full regression remains separate.

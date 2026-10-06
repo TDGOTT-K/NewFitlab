@@ -1,0 +1,36 @@
+{
+  "producer": "bb6890df04783b3c34971dcdb7c4e75b1ca7c58e",
+  "test_draft": "22d686a358080fe1e0d082a4843e91e53df51e1d",
+  "final_test_and_combination": "1ea05e13c10fba9a462d90e176fcb427afdd26bb",
+  "tree": "8eba3f6d2c944117ac6ff4f7478721d1e0deb589",
+  "root": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/validation/T178-newfitlab-4/author",
+  "source_note": "Fixed producer helper/spec objects unchanged. Shared hooks project only T189 onto prepared 181-185 source; unrelated 186-188 branches remain absent.",
+  "final_case_inventory": { "NaturalAndProject": 22, "Boundary": 56, "Host": 12, "total": 90 },
+  "builds": [
+    { "head": "c114cd79ae278edac80693480cbef0585b118287",
+      "run": "artifacts/T189/build-19429df45123481193c9d4bda7f40b9c", "seconds": 16.609 },
+    { "head": "1ea05e13c10fba9a462d90e176fcb427afdd26bb",
+      "run": "artifacts/T189/build-6d006b61972b42aab1bea351e9dc913d", "seconds": 7.187 }
+  ],
+  "build_result": "Both Release builds exit0, zero warnings/errors, non-timeout.",
+  "runs": [
+    { "head": "c114cd79ae278edac80693480cbef0585b118287", "scope": "NaturalAndProject",
+      "run": "artifacts/T189/test-abde5695aee24ff59897b29956eea96b",
+      "total": 21, "passed": 20, "failed": 1, "skipped": 0, "seconds": 20.625,
+      "failure": "Tester incorrectly expected raw767=-101 to imply effective Project value below -100; frozen maximum6205 clamps it to -99. Original failure retained." },
+    { "head": "c114cd79ae278edac80693480cbef0585b118287", "scope": "Boundary",
+      "run": "artifacts/T189/test-32ab9e14e1244973b0a76c6314e57f02",
+      "total": 56, "passed": 56, "failed": 0, "skipped": 0, "seconds": 39.578 },
+    { "head": "c114cd79ae278edac80693480cbef0585b118287", "scope": "Host",
+      "run": "artifacts/T189/test-c0f9f34027674b3c822f434ff5989df3",
+      "total": 12, "passed": 12, "failed": 0, "skipped": 0, "seconds": 10.953 },
+    { "head": "1ea05e13c10fba9a462d90e176fcb427afdd26bb", "scope": "AffectedProjectMethods",
+      "run": "artifacts/T189/test-238d1c55627f42768f339c9a31e06b35",
+      "total": 6, "passed": 6, "failed": 0, "skipped": 0, "seconds": 9.047,
+      "repair": "Original raw-101 case now compares full graph and exact public -99 bits. Added actual post-bound -101 control requires exact public exception while native Validate succeeds." }
+  ],
+  "receipts": "Each run directory contains original result.json (argv, head, SDK, slot, exit, timeout, free space), command.log and TRX. All slots finished.",
+  "runtime_files": 1283,
+  "runtime_bytes": 818363208,
+  "limits": "Results are attributed rounds; no claim that all90 ran at final1ea. Integrated 186-190 full regression will execute final test sources. No receiver, target or runtime qualification."
+}
