@@ -47,6 +47,26 @@ public sealed class WarpStabilizerHostTests
             var actual = result.Evaluation!.Results[i];
             var trace = publicEvaluator.Evaluate(roots[i].ItemId, roots[i].AttributeId);
             Assert.Equal(roots[i], actual.Query); Assert.Equal(i, actual.RequestIndex);
+            if (!active && roots[i].AttributeId == 104)
+            {
+                Assert.False(actual.Query.AllowDeclaredDefault);
+                Assert.Equal(StaticQueryStatus.DefaultNotAllowed, actual.Status);
+                Assert.Null(actual.Value); Assert.Null(actual.ValueBits);
+                Assert.Equal(NEngine.Kernel.Attributes.AttributeFault.None, actual.Fault);
+                Assert.Equal(trace.Origin, actual.Origin);
+                var explained = explanation.Explanation.Evaluation.Results[i];
+                Assert.Equal(actual.Status, explained.Status); Assert.Null(explained.ValueBits);
+                var allowedRoot = new StaticAttributeQuery("ship", 104, AllowDeclaredDefault: true);
+                var allowed = service.EvaluateOrdinary(fixture.Input, [allowedRoot]);
+                fixture.Bytes("host-explicit-default.json", EveOrdinaryStaticOutput.Serialize(allowed));
+                Assert.Equal(EveNativeStaticState.Evaluated, allowed.State);
+                var read = Assert.Single(allowed.Evaluation!.Results);
+                Assert.Equal(allowedRoot, read.Query); Assert.Equal(0, read.RequestIndex);
+                Assert.Equal(StaticQueryStatus.Success, read.Status);
+                Assert.Equal(BitConverter.DoubleToInt64Bits(trace.Value), read.ValueBits);
+                Assert.Equal(trace.UnitId, read.Definition!.UnitId); Assert.Equal(trace.Origin, read.Origin);
+                continue;
+            }
             Assert.Equal(StaticQueryStatus.Success, actual.Status);
             Assert.Equal(BitConverter.DoubleToInt64Bits(trace.Value), actual.ValueBits);
             Assert.Equal(actual.ValueBits, explanation.Explanation.Evaluation.Results[i].ValueBits);
