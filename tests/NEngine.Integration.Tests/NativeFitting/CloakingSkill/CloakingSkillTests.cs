@@ -89,7 +89,8 @@ public sealed class CloakingSkillTests
             Id = id, LocationId = location, ShipId = "ship", CategoryId = category, OwnerId = owner, Online = false,
             RequiredSkills = required ? new Dictionary<int, int> { [11579] = 1 } : new Dictionary<int, int>()
         };
-        var selected = DogmaScope.Select(new[] { Target("z", "ship", true, 8, "other"),
+        var selected = DogmaScope.Select(new[] { new DogmaItem { Id = "ship", ShipId = "ship", OwnerId = "pilot" },
+            Target("z", "ship", true, 8, "other"),
             Target("a", "ship", true, 6, "pilot"), Target("remote", "elsewhere", true, 7, "pilot"),
             Target("missing", "ship", false, 7, "pilot") }, source, "shipID",
             "LocationRequiredSkillModifier", skillId: 11579);
