@@ -1,5 +1,10 @@
 Producer remains f8bb71233744616339f0e9d57e9f7b697d97d839. NullifierRecording remains the
 independently reviewed4be611d actual-plan writer. This scope's service(f.Data) retains real same Data;
+Current selector and capture-error fix are7596f2789cb454cede27a7f4a13e0067dd7ed05b.
+Necessary build receipt build-natural-a-9ad4657dc1bb47e19d80c4e35487c6d8 is exit0/7.156s/zero warnings/errors.
+Discovery-only lists cb6dd230(natural-a), e2eff8ff(natural-b), d6773130(host-first) each contain exactly
+the four fixed names; Natural sets disjoint, all exclude the old capacity samples. Source hashes match.
+These three lists are discovery, not native results. All receipts are under next-batch-runs/.
 Prepare admits independent InstancePlans over that Data. Fixture/application/expansion plan objects
 are registered by reference, each full plan once; Data/Records stay single representations. Distinct
 plans are not collapsed by equal bytes; original nullPlan remains null. Arbitrary foreign Data is not
