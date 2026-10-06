@@ -42,8 +42,7 @@ public sealed class WarpSourceBoundaryTests
         PropulsionFixture.Value(files, 447, 1350, 0);
         using var fixture = new WarpSourceFixture("metadata-" + field, files,
             WarpSourceFixture.Request(files, 447, active: false));
-        Refusal(fixture, "EVE_WARP_METADATA", Metadata, "effects[5934]",
-            field == "default" ? null : "EVE_WARP_STRENGTH", field == "default" ? null : Integral);
+        Refusal(fixture, "EVE_WARP_METADATA", Metadata, "effects[5934]");
         fixture.Complete();
     }
 
@@ -100,8 +99,8 @@ public sealed class WarpSourceBoundaryTests
         using var fixture = new WarpSourceFixture($"stop-{stopped}-{field}", files,
             WarpSourceFixture.Request(files, 447, active: false));
         Refusal(fixture, "EVE_WARP_STOP_EFFECT",
-            "Referenced fighter propulsion effect identity or timing metadata differs.", $"effects[{stopped}]",
-            "EVE_WARP_STRENGTH", Integral); fixture.Complete();
+            "Referenced fighter propulsion effect identity or timing metadata differs.", $"effects[{stopped}]");
+        fixture.Complete();
     }
 
     [Theory]
@@ -115,24 +114,21 @@ public sealed class WarpSourceBoundaryTests
             WarpSourceFixture.Request(files, 447, active: false));
         Refusal(fixture, "EVE_WARP_ATTRIBUTE",
             "Explicit source attribute with admitted unit required: module.tackle/" + attribute,
-            "module.tackle/" + attribute, "EVE_WARP_UNIT", "module.tackle/" + attribute);
+            "module.tackle/" + attribute);
         fixture.Complete();
     }
 
     [Theory]
-    [InlineData(6, null, null)] [InlineData(54, null, null)]
-    [InlineData(73, "EVE_WARP_VALUE", "Bounded fitted timing, cost and range required.")]
-    [InlineData(105, "EVE_WARP_STRENGTH", Integral)] [InlineData(1350, "EVE_WARP_STRENGTH", Integral)]
-    [InlineData(1470, "EVE_WARP_VALUE", "Unsupported fitted target velocity reset.")]
-    public void Missing_explicit_sources_never_use_real_declared_defaults_for_Validate(
-        int attribute, string? publicCode, string? publicMessage)
+    [InlineData(6)] [InlineData(54)] [InlineData(73)] [InlineData(105)]
+    [InlineData(1350)] [InlineData(1470)]
+    public void Missing_explicit_sources_never_use_real_declared_defaults_for_Validate(int attribute)
     {
         var files = new StaticDataFixture(); PropulsionFixture.Value(files, 447, attribute, null);
         using var fixture = new WarpSourceFixture("missing-" + attribute, files,
             WarpSourceFixture.Request(files, 447, active: false));
         Refusal(fixture, "EVE_WARP_ATTRIBUTE",
             "Explicit source attribute with admitted unit required: module.tackle/" + attribute,
-            "module.tackle/" + attribute, publicCode, publicMessage); fixture.Complete();
+            "module.tackle/" + attribute); fixture.Complete();
     }
 
     [Theory]
@@ -142,9 +138,7 @@ public sealed class WarpSourceBoundaryTests
         var files = new StaticDataFixture(); PropulsionFixture.Value(files, 447, attribute, value);
         using var fixture = new WarpSourceFixture("value-" + attribute, files,
             WarpSourceFixture.Request(files, 447, active: false));
-        Refusal(fixture, "EVE_WARP_VALUE", Positive, "module.tackle/" + attribute,
-            attribute == 105 ? "EVE_WARP_STRENGTH" : "EVE_WARP_VALUE",
-            attribute == 105 ? Integral : "Bounded fitted timing, cost and range required."); fixture.Complete();
+        Refusal(fixture, "EVE_WARP_VALUE", Positive, "module.tackle/" + attribute); fixture.Complete();
     }
 
     [Theory]
@@ -156,11 +150,9 @@ public sealed class WarpSourceBoundaryTests
         PropulsionFixture.Mutate(files, "dogmaAttributes", later, row => row["unitID"] = 113);
         using var fixture = new WarpSourceFixture($"order-{first}-{later}", files,
             WarpSourceFixture.Request(files, 447, active: false));
-        var wholeFirst = first is 105 or 1350;
         Refusal(fixture, "EVE_WARP_ATTRIBUTE",
             "Explicit source attribute with admitted unit required: module.tackle/" + first,
-            "module.tackle/" + first, wholeFirst ? "EVE_WARP_STRENGTH" : "EVE_WARP_UNIT",
-            wholeFirst ? Integral : "module.tackle/" + later); fixture.Complete();
+            "module.tackle/" + first); fixture.Complete();
     }
 
     [Theory]
@@ -174,8 +166,8 @@ public sealed class WarpSourceBoundaryTests
         var files = new StaticDataFixture(); PropulsionFixture.Value(files, 447, attribute, value);
         using var fixture = new WarpSourceFixture($"whole-{attribute}-{value}", files,
             WarpSourceFixture.Request(files, 447, active: false));
-        Refusal(fixture, code, code == "EVE_WARP_VALUE" ? Positive : Integral, "module.tackle/" + attribute,
-            "EVE_WARP_STRENGTH", Integral); fixture.Complete();
+        Refusal(fixture, code, code == "EVE_WARP_VALUE" ? Positive : Integral, "module.tackle/" + attribute);
+        fixture.Complete();
     }
 
     [Theory]
@@ -225,7 +217,13 @@ public sealed class WarpSourceBoundaryTests
         StateAssertions.Origins(fixture.Plan, native.StateDiagnostics);
         Assert.Equal("EVE_WARP_STRENGTH", Assert.Single(native.Coverage, c => c.EffectId == 5934).Error!.Code);
         var expected = WarpSourceReference.Run(fixture);
-        WarpSourceReference.PublicExceptions(expected, "EVE_WARP_STRENGTH", Integral); fixture.Complete();
+        WarpSourceReference.PublicRefusal(expected, "EVE_WARP_STRENGTH");
+        Assert.Equal("MODULE_OVERHEAT_NOT_APPLICABLE", expected.Analysis!.Errors[0].Code);
+        Assert.Equal(state.Message, expected.Analysis.Errors[0].Message);
+        Assert.Equal(state.InstanceId, expected.Analysis.Errors[0].InstanceId);
+        Assert.Null(expected.Analysis.Errors[0].Details);
+        Assert.Equal("SKILL_REQUIRED", expected.Analysis.Errors[1].Code);
+        WarpSourceReference.Application(fixture, expected); fixture.Complete();
     }
 
     private static void RemoveSkills(StaticDataFixture files, int type)
@@ -237,23 +235,11 @@ public sealed class WarpSourceBoundaryTests
                     or 277 or 278 or 279 or 1286 or 1287 or 1288) attributes.RemoveAt(i);
         });
 
-    private static void Refusal(WarpSourceFixture fixture, string code, string detail, string path,
-        string? publicCode = null, string? publicMessage = null)
+    private static void Refusal(WarpSourceFixture fixture, string code, string detail, string path)
     {
         var expected = WarpSourceReference.Run(fixture);
-        if (publicCode is not null) WarpSourceReference.PublicExceptions(expected, publicCode, publicMessage!);
-        else
-        {
-            Assert.Null(expected.AnalyzeFailure); Assert.NotNull(expected.Analysis);
-            var row = Assert.Single(expected.Analysis.Coverage,
-                c => c.SourceId == "module.tackle" && c.EffectId is 39 or 5934);
-            Assert.Equal("unsupported_static", row.Status); Assert.Equal(code, row.Reason);
-            var failure = Assert.IsType<EngineException>(expected.CompileFailure);
-            Assert.Equal("EVE_COMPILE_COVERAGE", failure.Code);
-            Assert.Equal("Only admitted, resource-valid fixed fitting graphs can be compiled.", failure.Message);
-            Assert.Null(failure.Details); Assert.Null(failure.Issues);
-        }
-        var native = WarpSourceReference.Native(fixture); Assert.Null(native.Plan);
+        WarpSourceReference.PublicRefusal(expected, code); Assert.Empty(expected.Analysis!.Errors);
+        var native = WarpSourceReference.Application(fixture, expected); Assert.Null(native.Plan);
         var sourceRow = Assert.Single(native.Coverage, c => c.SourceId == "module.tackle" && c.EffectId is 39 or 5934);
         Assert.Equal(code, sourceRow.Error!.Code);
         Assert.Equal(EveOrdinaryEffectFailure.Declaration, sourceRow.Error.Category);

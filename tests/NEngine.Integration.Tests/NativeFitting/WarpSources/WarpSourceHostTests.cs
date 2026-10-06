@@ -65,8 +65,8 @@ public sealed class WarpSourceHostTests
         using var fixture = new WarpSourceFixture("host-invalid-inactive", files,
             WarpSourceFixture.Request(files, 447, active: false));
         var expected = WarpSourceReference.Run(fixture);
-        WarpSourceReference.PublicExceptions(expected, "EVE_WARP_UNIT", "module.tackle/105");
-        var native = WarpSourceReference.Native(fixture); Assert.Null(native.Plan);
+        WarpSourceReference.PublicRefusal(expected, "EVE_WARP_ATTRIBUTE");
+        var native = WarpSourceReference.Application(fixture, expected); Assert.Null(native.Plan);
         var result = new EveNativeStaticService(fixture.Data).EvaluateOrdinary(fixture.Input,
             [new StaticAttributeQuery("module.tackle", 105)]);
         fixture.Bytes("host-refusal.json", EveOrdinaryStaticOutput.Serialize(result));

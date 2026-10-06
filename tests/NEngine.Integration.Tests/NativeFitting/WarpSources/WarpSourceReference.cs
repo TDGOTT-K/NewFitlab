@@ -64,6 +64,7 @@ internal static class WarpSourceReference
             Assert.Equal(left.SourceId, right.SourceId); Assert.Equal(left.EffectId, right.EffectId);
             Assert.Equal(left.Name, right.Name); Assert.Equal(left.MatchedTargets, right.TargetCount);
             Assert.Equal(left.Status, Status(right.State));
+            if (right.Error is not null) Assert.Equal(left.Reason, right.Error.Code);
             var module = fixture.Plan.Instances[right.InstanceOrdinal];
             var declared = fixture.Data.TypeDogma.Single(t => t.Record.Id == module.TypeId)
                 .Effects[right.EffectOrdinal];
@@ -111,6 +112,9 @@ internal static class WarpSourceReference
         Assert.Null(fixture.Admission.Error); Assert.Null(fixture.Instances!.Error);
         var actual = EveOrdinaryEffectApplication.CompileWithInstallation(fixture.Plan, fixture.Data);
         fixture.Save("native-application.json", actual);
+        var ordered = fixture.Plan.Instances.SelectMany((item, i) => fixture.Data.TypeDogma
+            .Single(t => t.Record.Id == item.TypeId).Effects.Select((effect, j) => (i, j, effect.EffectId)));
+        Assert.Equal(ordered, actual.Coverage.Select(c => (c.InstanceOrdinal, c.EffectOrdinal, c.EffectId)));
         foreach (var row in actual.Coverage)
         {
             var module = fixture.Plan.Instances[row.InstanceOrdinal];
@@ -131,6 +135,21 @@ internal static class WarpSourceReference
                 Assert.NotNull(row.Error.Declaration!.Source);
         }
         return actual;
+    }
+
+    internal static void PublicRefusal(WarpSourceObserved expected, string code)
+    {
+        Assert.Null(expected.AnalyzeFailure); Assert.NotNull(expected.Analysis);
+        Assert.False(expected.Analysis.StaticCoverageComplete);
+        Assert.Null(expected.Snapshot); Assert.Null(expected.Traces);
+        var row = Assert.Single(expected.Analysis.Coverage,
+            c => c.SourceId == "module.tackle" && c.EffectId is 39 or 5934);
+        Assert.Equal("unsupported_static", row.Status); Assert.Equal(code, row.Reason);
+        Assert.Null(row.MatchedTargets); Assert.Empty(expected.Analysis.WarpDisruption);
+        var failure = Assert.IsType<EngineException>(expected.CompileFailure);
+        Assert.Equal("EVE_COMPILE_COVERAGE", failure.Code);
+        Assert.Equal("Only admitted, resource-valid fixed fitting graphs can be compiled.", failure.Message);
+        Assert.Null(failure.Details); Assert.Null(failure.Issues);
     }
 
     internal static void PublicExceptions(WarpSourceObserved expected, string code, string message)
