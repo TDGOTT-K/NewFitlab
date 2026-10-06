@@ -1,7 +1,7 @@
 {
-  "execution_scope_sha": null,
-  "scope_status": "AO1 conditional new group/direct-skill grant; await forward card/readpath binding and worker2 incremental PASS. Original shrunk3 grant consumed.",
-  "prepared_cs_runner_sha": "9ef7d1dffc8f35becadf333389aaefc84c1efc58",
+  "execution_scope_sha": "cb2082e0ec74b7d52c094a8f213dc0db678506c1",
+  "scope_status": "Forward card/tasks and frozen Sde.cs readpath bound; AO1 new group/direct-skill conditional grant awaits worker2 incremental PASS. Original shrunk3 grant consumed.",
+  "prepared_cs_runner_sha": "266461add1fa2fe798cdfdc72bb7a02b357e1a2a",
   "readonly_raw_store_audit_sha": "f52bc7e16f24015d88230d7d020f477b0dfa11b5",
   "producer_sha": "39e421bb50c5b766e140db04808bb6a47b8ab8ef",
   "source_context": "Six source-context differences retained read-only; warphelper223f82cc exact producer match, not whole39e sourceSame.",
@@ -44,17 +44,26 @@
     }
   ],
   "minimum_build": {
-    "run": "artifacts/T191/build-f6a929e383074a148f99adbf3e48d96d",
-    "slot": "58db3adaa69646f6bc39ea0d48526a70",
-    "actual_head_and_after": "9ef7d1dffc8f35becadf333389aaefc84c1efc58",
+    "run": "artifacts/T191/build-1aaddeb57fc54795beb5f480d30cee7d",
+    "slot": "df5f0cf689034d9ab3652b986c50c3d5",
+    "actual_head_and_after": "266461add1fa2fe798cdfdc72bb7a02b357e1a2a",
     "exit_code": 0,
-    "seconds": 17.704,
+    "seconds": 7.422,
     "warnings": 0,
     "errors": 0,
     "runtime_new_bytes": 0,
-    "run_bytes_including_receipt": 3136,
-    "test_dll_sha256": "b9da66e99754cdbb6465e3fe805ca6a77ae6f39e1a2060faf20fd5d65b433a84",
+    "run_bytes_including_receipt": 3135,
+    "test_dll_sha256": "4b33f8c7cb4924a26a39f509c4e23521c0d352b22ab107ec5a975868f1a292ad",
     "admission_dll_sha256": "84cbae3bcff1a7829e5ad290a24995a4d17eb9c832fa96ced1a07db7af293a70"
+  },
+  "initial_route_build": {
+    "run": "artifacts/T191/build-f6a929e383074a148f99adbf3e48d96d",
+    "actual_head_and_after": "9ef7d1dffc8f35becadf333389aaefc84c1efc58",
+    "seconds": 17.704,
+    "exit_code": 0,
+    "warnings_errors": 0,
+    "runtime_new_bytes": 0,
+    "run_bytes_including_receipt": 3136
   },
   "discovery": {
     "run": "artifacts/T191/discover-5d0d744cca704b09a298d5333d79d6da",
@@ -64,20 +73,22 @@
     "seconds": 2.781,
     "run_bytes_including_receipt": 2465,
     "selected_count": 2,
-    "assertions_executed": 0
+    "assertions_executed": 0,
+    "binder": "Selector/InlineData/RecordingTests unchanged from9ef to266; only storeDiagnostics summary/readonly flag added, so exact2 discovery not repeated."
   },
   "budget": {
     "completed_inherited_ledger_bytes": 147789401,
     "readonly_audit_unique_growth_bytes": 3498,
-    "readonly_route_fixture_unique_growth_bytes": 1923,
+    "readonly_route_fixture_unique_growth_bytes": 2193,
     "runner_unique_growth_bytes": 178,
     "discovery_unique_growth_bytes": 293,
-    "new_build_run_bytes": 3136,
+    "initial_route_build_run_bytes": 3136,
+    "summary_build_run_bytes": 3135,
     "new_discovery_run_bytes": 2465,
-    "bin_obj_unique_high_water_increment_bytes": 3424,
-    "bin_obj_basis": "Nine physical paths8245418 vs8241994: DLL1536x2/PDB176x2; ref/exe/apphost/mapping unchanged. Unique retained high-water size, not total write-I/O.",
-    "prior_before_this_selection_bytes": 147804318,
-    "required_test_prior": "147804318 + actual byte length of this selection and all further new output/forward-binding changes. Keep prior and every original failure; no reset or charge same binaries in full again.",
+    "bin_obj_unique_high_water_increment_bytes": 6664,
+    "bin_obj_basis": "Nine physical paths8248658 vs8241994: DLL3072x2/PDB260x2; ref/exe/apphost/mapping unchanged. First build growth3424, necessary summary build growth3240. Unique high-water size, not total write-I/O.",
+    "prior_before_this_selection_bytes": 147810963,
+    "required_test_prior": "147810963 + actual byte length of this selection and all further new output. Selection same-path growth counted once; prior failures and both real build receipts retained, no reset or charge same binaries in full again.",
     "new_store_import_and_archive_write_bytes": 0,
     "basis": "Both existing stores matched complete raw input. Approved explicit readonly route returns before WarpSourceBudget.Write(archive) and Import; no new store or archive files. This is a static route/write budget, not a native PASS.",
     "planned_success_case_bytes_each": 200000,
@@ -91,6 +102,6 @@
     "minimum_live_free_bytes": 1073741824,
     "limitations": "200k summaries/log allowance are planning, not arbitrary output upper bounds. On failure existing full lossless deduplicated capture runs within budget; quota may preserve honest partial evidence. Full capture/cancel stop unexercised; no retry or increased guards."
   },
-  "verification_plan": "Worker2 reviews only new readonly Fixture route/runner/config/exact2/discovery/current ledger and formal readpaths. With new effective card and PASS, one normalqueue2 performs fresh key, fullsource-lock/ZIP and original public/native ordered coverage/Compile/error/Same assertions; report actual original receipts and zero new Import/ZIP. No mutation of prior results or claim of native PASS from read-only audit.",
+  "verification_plan": "Worker2 reviews only new readonly Fixture route/runner/config/exact2/discovery/current ledger and formal readpaths. With PASS, one normalqueue2 performs fresh key, fullsource-lock/ZIP and original public/native ordered coverage/Compile/error/Same assertions; success summary includes actual storeDiagnostics paths/hash/readonlyReuse=true/newStoreWriteBytes=0 without claiming crosscase Same. Report actual receipts and physical zero new Import/ZIP. No prior result rewrite or native PASS inferred from readonly audit.",
   "held": "All other19 originals, old PASS/controls, Host9/full117/stage/T199; no automatic second command."
 }
