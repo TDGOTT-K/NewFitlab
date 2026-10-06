@@ -4239,6 +4239,27 @@
     "id": "T174",
     "kind": "execution",
     "work_kind": "reference",
+    "coordination": "ao",
+    "ao_reference": {
+      "target": "tests/NEngine.Integration.Tests/NativeFitting/EmptyDroneBayReference/Approved/.bundle",
+      "source_write": [
+        "docs/requests/T174/",
+        "docs/specs/native-empty-drone-bay-reference.md",
+        "tests/NEngine.Integration.Tests/NativeFitting/EmptyDroneBayReference/Capture/",
+        "tests/NEngine.Integration.Tests/NativeFitting/EmptyDroneBayReference/Approved/.bundle/",
+        "tests/NEngine.Integration.Tests/NativeFitting/EmptyDroneBayReference/.gitattributes"
+      ],
+      "source_exclude": ["docs/requests/T174/testing/"],
+      "test_write": [
+        "tests/NEngine.Integration.Tests/NativeFitting/EmptyDroneBayReference/Consumer/",
+        "docs/requests/T174/testing/"
+      ],
+      "manifest_sha256": "6f41b0e6ba3bff39ec113d1698bded4ce26fb9bef239792c75411c1e8745cd7d",
+      "approval_sha256": "3b1e60b8d30d1e77c31790b140f0baa39d7211fd29d7524d9be8b351322766ec",
+      "publication_sha256": "9cb1a6a337289574bbf2a793f5a2453041fc38c978f0e95d64db48c585d8acb5",
+      "decision": 1303,
+      "released_claim_sha256": "1d9fab2fd1507a8ee32749ee51f5eabd686649b2c838459cf511c333b764dbd9"
+    },
     "title": "普通空无人机Bay后段九例完整公开参考",
     "depends": ["T113", "T114", "T168"],
     "consumes": {
@@ -4276,6 +4297,7 @@
     },
     "card": "docs/tasks/T174.md",
     "read": [
+      "docs/tasks/T174-ao-roles.md",
       "AGENTS.md",
       "LEDGER.json",
       "docs/WORKFLOW.md",
@@ -4324,6 +4346,10 @@
       "docs/requests/T174/capture-plan.json",
       "docs/requests/T174/observation-schema.json",
       "tests/NEngine.Integration.Tests/NativeFitting/EmptyDroneBayReference/Consumer/EmptyDroneBayReferenceTests.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/EmptyDroneBayReference/Approved/.bundle/manifest.json",
+      "tests/NEngine.Integration.Tests/NativeFitting/EmptyDroneBayReference/Approved/.bundle/approval.json",
+      "tests/NEngine.Integration.Tests/NativeFitting/EmptyDroneBayReference/Approved/.bundle/publication.json",
+      "docs/requests/T174/testing/verdict.md",
       "docs/specs/native-empty-drone-bay-reference.md"
     ],
     "read_budget_bytes": 200000,

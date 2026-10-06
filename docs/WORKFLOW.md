@@ -115,3 +115,9 @@ AO短断点说明可开发路径与真实阻塞，无生产工作时优先解阻
 任务卡与tasks.json的角色写域、outputs/read/suites须同步；旧调度门控保持关闭，产品suite不缩减。
 新AO固定测试树与既有verify重槽、旧交付登记/accept兼容性须先在隔离副本实测；未实测不称接通，
 禁止直接写SQLite伪造接受。现有共同Git重槽直接复用，不外套同锁。旧门控源码未因本文自动改变。
+
+ao_delivery对显式enrolled reference使用tasks.json的ao_reference窄角色策略；producer键仅传输
+真实来源owner/session，独立Consumer从该固定来源提交起步。完整Git归属不使用展示截断。
+三份已批准发布控制文件SHA、真实独立decision及全部历史成员保持；不重捕获或自动批准。
+旧released行仅在主控精确固定完整digest且无hold时事务迁移为新epoch submitted，整行保留。
+其他旧状态或不同交包仍拒绝；实际包仍须DB副本演练，最终接受沿用现有完整证据与accept-batch。

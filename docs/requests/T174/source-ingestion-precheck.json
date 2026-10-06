@@ -1,0 +1,14 @@
+{
+  "source_base": "cf97c701e3f010a9d0c1eb2c99fde9bc50acc586",
+  "source_head": "6e1ff663bc75b370c7f11a915f2a99dbb7b42cf7",
+  "changed_paths": 5829,
+  "existing_changed_git_entries": 5829,
+  "source_role_scope_passed": true,
+  "manifest_sha256": "6f41b0e6ba3bff39ec113d1698bded4ce26fb9bef239792c75411c1e8745cd7d",
+  "approval_sha256": "3b1e60b8d30d1e77c31790b140f0baa39d7211fd29d7524d9be8b351322766ec",
+  "publication_sha256": "9cb1a6a337289574bbf2a793f5a2453041fc38c978f0e95d64db48c585d8acb5",
+  "control_hashes_match_enrolled_policy": true,
+  "registered": false,
+  "accepted": false,
+  "remaining": "Independent Consumer package, attributed actual receipts, combined-object proof and real delivery DB-backup rehearsal."
+}

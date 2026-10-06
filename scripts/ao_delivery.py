@@ -25,10 +25,14 @@ def role_paths(root, base, head, task, role):
     paths = changed_paths(root, base, head)
     if not paths:
         raise ValueError(role + ' delivery has no changes')
-    prefixes = ('src/', 'docs/specs/') if role == 'producer' else (
-        'tests/', 'docs/requests/' + task['id'] + '/')
-    outside = [p for p in paths if not p.startswith(prefixes)
-               or not any(contains(s, p) for s in task['write'])]
+    if task.get('work_kind') == 'reference':
+        from ao_reference import owns
+        allowed = lambda p: owns(task, role, p)
+    else:
+        prefixes = ('src/', 'docs/specs/') if role == 'producer' else (
+            'tests/', 'docs/requests/' + task['id'] + '/')
+        allowed = lambda p: p.startswith(prefixes)
+    outside = [p for p in paths if not allowed(p) or not any(contains(s, p) for s in task['write'])]
     if outside:
         raise ValueError(role + ' delivery changes protected paths: ' + ', '.join(outside))
     return paths
@@ -63,7 +67,7 @@ def dependency_pin(board, provider, spec, base):
 
 
 def ingest(board, task, delivery):
-    from workboard.integration import review_packet, tree_entries
+    from workboard.integration import changed_paths, review_packet, tree_entries
     from workboard.dependencies import require_unheld
     from workboard.model import git
     if (task.get('coordination') != 'ao' or task.get('kind') != 'execution'
@@ -82,6 +86,10 @@ def ingest(board, task, delivery):
         exact(board.root, delivery[name])
     production = role_paths(board.root, delivery['base'], delivery['production_head'], task, 'producer')
     tests = role_paths(board.root, delivery['test_base'], delivery['test_head'], task, 'tester')
+    if set(production) & set(tests):
+        raise ValueError('AO role changes overlap')
+    if task.get('work_kind') == 'reference' and delivery['test_base'] != delivery['production_head']:
+        raise ValueError('independent reference tests must start at the fixed source package')
     git(board.root, 'merge-base', '--is-ancestor', delivery['base'], delivery['test_base'])
     git(board.root, 'merge-base', '--is-ancestor', delivery['base'], delivery['head'])
     for expected, paths in ((delivery['production_head'], production), (delivery['test_head'], tests)):
@@ -93,35 +101,49 @@ def ingest(board, task, delivery):
     review = review_packet(board.root, task, probe)
     if not review['ready_for_review'] or review['outside_scope']:
         raise ValueError('combined submission is outside the task scope or empty')
-    all_paths = set(review['changed_paths'])
-    if review['paths_truncated'] or all_paths != set(production) | set(tests):
+    # The bounded review display is not the ownership proof, especially for sealed source bundles.
+    all_paths = set(changed_paths(board.root, delivery['base'], delivery['head']))
+    if all_paths != set(production) | set(tests):
         raise ValueError('combined submission includes unowned changes')
     if any(not tree_entries(board.root, delivery['head'], [p]) for p in task.get('outputs', [])):
         raise ValueError('combined submission lacks a required task output')
     verify_receipts(delivery)
+    if task.get('work_kind') == 'reference':
+        from ao_reference import verify_publication
+        details['reference_publication'] = verify_publication(board, task, delivery)
     with board.transaction():
         prior = board.claims().get(task['id'])
+        epoch = 1
         if prior:
             prior_details = json.loads(prior['details'])
             if (prior['state'] in ('submitted', 'accepted')
                     and prior_details.get('ao_submission') == details['ao_submission']):
                 return {'task': task['id'], 'state': prior['state'], 'epoch': prior['epoch'], 'duplicate': True}
-            raise ValueError('task already has a legacy or different delivery; explicit review/recovery required')
+            if task.get('work_kind') != 'reference':
+                raise ValueError('task already has a legacy or different delivery; explicit review/recovery required')
+            from ao_reference import released_claim
+            details['legacy_released_claim'] = released_claim(task, prior)
+            require_unheld(board, task['id'], prior['epoch'])
+            epoch = prior['epoch'] + 1
+        elif (task.get('work_kind') == 'reference'
+              and task['ao_reference']['released_claim_sha256'] is not None):
+            raise ValueError('supervisor-enrolled released claim is missing')
         if board.db.execute('SELECT 1 FROM acceptances WHERE task=?', (task['id'],)).fetchone():
             raise ValueError('task already has an acceptance record')
-        require_unheld(board, task['id'], 1)
+        require_unheld(board, task['id'], epoch)
         for provider in task['depends']:
             spec = task.get('consumes', {}).get(provider)
             if spec is None:
                 raise ValueError('AO import requires explicit consumed paths for every dependency')
             details['dependency_pins'].append(dependency_pin(board, provider, spec, delivery['base']))
         stamp = time.time()
-        board.db.execute('INSERT INTO claims VALUES (?,?,?,?,?,?)',
-                         (task['id'], delivery['producer'], 1, 'submitted', 0, json.dumps(details, ensure_ascii=False)))
-        board.db.execute('INSERT INTO submission_times VALUES (?,?,?)', (task['id'], 1, stamp))
+        board.db.execute('INSERT OR REPLACE INTO claims VALUES (?,?,?,?,?,?)',
+                         (task['id'], delivery['producer'], epoch, 'submitted', 0,
+                          json.dumps(details, ensure_ascii=False)))
+        board.db.execute('INSERT INTO submission_times VALUES (?,?,?)', (task['id'], epoch, stamp))
         board.message(task['id'], delivery['producer'], 'handoff',
                       'AO fixed production/test combination: ' + delivery['head'])
-    return {'task': task['id'], 'state': 'submitted', 'epoch': 1, 'duplicate': False,
+    return {'task': task['id'], 'state': 'submitted', 'epoch': epoch, 'duplicate': False,
             'head': delivery['head'], 'review': review, 'dependency_count': len(details['dependency_pins'])}
 
 
