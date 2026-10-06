@@ -153,7 +153,17 @@ public sealed class PropulsionAdapterTests
             var actual = PropulsionReference.Application(fixture, expected);
             if (label == "wrong-effect")
             {
-                Assert.Equal("IMPERATIVE_EFFECT_ADAPTER_MISSING", actual.Error!.Code); Assert.Null(actual.Plan);
+                var first = Assert.Single(expected.Analysis!.Errors);
+                Assert.Equal("MODULE_ACTIVE_NOT_APPLICABLE", first.Code);
+                Assert.Equal(first.Code, actual.Error!.Code); Assert.Null(actual.Plan);
+                Assert.Equal(EveOrdinaryEffectFailure.State, actual.Error.Category);
+                var state = Assert.Single(actual.StateDiagnostics);
+                Assert.Equal(first.Message, state.Message); Assert.Equal(first.InstanceId, state.InstanceId);
+                Assert.Equal(PropulsionReference.Serialize(first.Details), PropulsionReference.Serialize(state.Details));
+                Assert.Same(fixture.Plan.Instances.Single(i => i.Id == "module.propulsion"), state.Module);
+                PropulsionReference.Sources(fixture, state.Module.TypeSource);
+                Assert.Equal("IMPERATIVE_EFFECT_ADAPTER_MISSING", Assert.Single(actual.Coverage,
+                    c => c.SourceId == "module.propulsion" && c.EffectId == 1851).Error!.Code);
                 Assert.Equal("EVE_COMPILE_COVERAGE", Assert.IsType<EngineException>(expected.CompileFailure).Code);
             }
             else Assert.NotNull(actual.Plan);

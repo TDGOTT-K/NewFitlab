@@ -36,6 +36,9 @@ Host evidence uses the existing complete v1 output/explanation bytes, plus all d
 graph/bits assertions. Generic reflection of the entire shared internal object graph is not the wire observer:
 actual64e Host fb9fc61c failed4/6 with OutOfMemoryException while expanding that redundant object graph.
 Original full public Analysis/graph/definitions/traces and all31 original/derived source files remain retained.
+The wrong-effect helper control keeps its original active request: replacing the sole activation effect
+with passive1851 genuinely yields public MODULE_ACTIVE_NOT_APPLICABLE first. Assert that ordered state
+diagnostic/message/instance/details/source and the separate retained adapter-missing coverage error.
 
 Direct existing helper dependencies, all fixed at3cc: EveStaticData/StaticDataFixture.cs,
 NativeFitting/Input/InstanceFixture.cs, NativeFitting/Effects/Declarative/EffectFixture.cs,

@@ -7,3 +7,8 @@ OutOfMemoryException in the test's generic reflection observer, before existing 
 The repair keeps all six cases/assertions and records the complete v1 output/explanation bytes instead.
 Original build a039 two test compile errors and all64e results remain unchanged; no overall PASS is claimed.
 The original B reference remains helper-only evidence.
+
+Actual80f has23 passing cases before Family817300cb failed its overall-error expectation. Original public
+Analyze genuinely reports MODULE_ACTIVE_NOT_APPLICABLE before the retained adapter-missing coverage;
+the repair preserves the active control and asserts both layers with complete state/source details.
+The final two unaffected filters are diagnostic at the original80f pin; no overall PASS or splicing is claimed.
