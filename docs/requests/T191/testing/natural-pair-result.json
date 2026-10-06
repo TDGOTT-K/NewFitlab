@@ -1,0 +1,106 @@
+{
+  "execution_sha": "d177aa9341696b7610531ab64031129d85ba43b2",
+  "test_sha": "d177aa9341696b7610531ab64031129d85ba43b2",
+  "tree": "c0728b1df729b2b84b51e94378311d48843862f1",
+  "producer_sha": "39e421bb50c5b766e140db04808bb6a47b8ab8ef",
+  "production_helper_blob": "223f82cc2801213f7772ad43bde7b3115a1e9fb3",
+  "filter": "FullyQualifiedName=NEngine.Integration.Tests.NativeFitting.WarpSources.WarpSourceRecordingTests.Existing_natural447_hot_states_share_capture_in_one_process",
+  "runner_options": { "expected_count": 2, "fixture_cases": 2, "capture_success": true },
+  "actual": {
+    "total": 2, "executed": 2, "passed": 2, "failed": 0, "skipped": 0,
+    "exit_code": 0, "timed_out": false, "cancel_reason": null, "seconds": 8.079,
+    "head_before_and_after": "d177aa9341696b7610531ab64031129d85ba43b2",
+    "tracked_source_and_tests_clean": true
+  },
+  "run": "artifacts/T191/test-c4f3601fc1114faf88734ac08198550a",
+  "slot": "5e5ab9c5c4844d7d99942b3d211ede9d",
+  "slot_state": "finished/error=null; no active worker4 native command",
+  "log_sha256": "7ef64fcfbaa8d69ad4cd387fea224de23c9fe9855e4917972a33eac193d0a5b0",
+  "trx": "trx/23779_TDGOTT_2026-10-07_02_50_01_net10.0.trx",
+  "trx_sha256": "116f1f573273224acaa35e945713b641cac4f7b9dc485b2e4cf8d63906743bed",
+  "result_sha256": "99fb985e656183ccd3aa2f7d848c521d5539daccc7199ecd33b81a037be8b6a2",
+  "compiled": {
+    "test_dll_sha256": "290473ae32ed302e7af963be00f2266a91120ce97d106468c36a84aecaa31c10",
+    "admission_dll_sha256": "84cbae3bcff1a7829e5ad290a24995a4d17eb9c832fa96ced1a07db7af293a70",
+    "build_run": "artifacts/T191/build-7cb16d2e1dba4a70b71bcfe37d7a057f",
+    "build_slot": "68705991373b423ca91891ce072d78dc",
+    "build_seconds": 8.031, "build_exit": 0, "warnings": 0, "errors": 0,
+    "prior_failed_build": "artifacts/T191/build-6a4eb1bacc194b2b9d54d054b0f54a3d",
+    "prior_failed_build_sha": "97f03248143ed5160f7fc36b7a3b2a97dc489dd8",
+    "prior_failed_build_actual": "exit1/non-timeout3.031s/CS0234 Xunit.Abstractions; runtime new0",
+    "pre_job_argument_failure": "Short --head97f0324 rejected before Job; full SHA used for actual build"
+  },
+  "cases_in_actual_execution_order": [
+    {
+      "case": "natural-447-True-2-84a39becfbe547b59a92d0ddcf922da8",
+      "type": 447, "active": true, "overheated": true, "skill3435": 2,
+      "process_id": 43052, "runtime_before": 131695671, "runtime_after": 147982191,
+      "runtime_new_bytes": 16286520, "case_bytes": 16286520, "case_file_count": 20,
+      "roots": 247, "record_links": 27069, "data_links": 5
+    },
+    {
+      "case": "natural-447-False-2-5f07bbcf1f5c4cdcbac25ffb7853f542",
+      "type": 447, "active": true, "overheated": false, "skill3435": 2,
+      "process_id": 43052, "runtime_before": 147982191, "runtime_after": 164276313,
+      "runtime_new_bytes": 16294122, "case_bytes": 16294122, "case_file_count": 20,
+      "roots": 247, "record_links": 27064, "data_links": 5
+    }
+  ],
+  "shared_storage": {
+    "same_process_proven_by_both_trx_outputs": true,
+    "same_sealed_source_bytes": true, "mutated_paths_each_case": [], "source_files": 31,
+    "manifest_sha256": "7dadca45d331a82fec6390dd93c9bdaed9fe55c72892129bf988de8a35ec9646",
+    "source_files_map_sha256_both": "989ea7e4afeaccf7f98c349dc7a449e1740042c816a5d1098e8d213035027dea",
+    "records_physical_file_count": 1, "records_count": 4656, "records_bytes": 35347631,
+    "records_sha256_both": "abfc62514aa2e7b45eed1d0df618d288c9959ee4bb1290d4404a69e04a61ed9a",
+    "data_physical_file_count": 1, "data_bytes": 8283834,
+    "data_sha256_both": "440a4f7a5dc0c4a035daa438973934754dab58317efb3e5918b26889446e6b48",
+    "sealed_store_directory_count": 1,
+    "store_content_key_both": "e6b69463849e106cd3f41d977f8425a551af8f9141dc23577d67eb3f032d7b1f",
+    "store_archive_sha256_both": "e8928566636419b037882a352df68e15f12fe95ada83ea4b7ad11287470d98ab",
+    "same_records_data_paths_and_store_directory_and_archive_paths": true,
+    "before_and_after_shared_blob_count": 41,
+    "before_and_after_shared_blob_bytes": 94170826,
+    "new_shared_records_data_source_store_bytes": 0,
+    "scope": "Both cases reuse prior natural single's complete files; no duplicate trees are written",
+    "live_identity": "Each original method freshly admits its own fixture; all per-case Data/Record Same execute",
+    "cross_case_live_object_NotSame_assertion": false
+  },
+  "output_budget": {
+    "runtime_new_bytes": 32580642, "run_log_trx_receipt_bytes": 8082,
+    "total_new_runtime_and_run_bytes": 32588724,
+    "free_before": 26869788672, "free_after": 26837139456, "free_decrease_bytes": 32649216,
+    "authorized_total_bytes": 268435456, "timeout_seconds": 120,
+    "fixture_prewrite_reservation_bytes": 134217728,
+    "monitor_interval_seconds": 0.2,
+    "monitor_total_stop_bytes": 201326592, "monitor_run_stop_bytes": 33554432,
+    "actual_budget_stop_triggered": false, "actual_cancel_path_tested": false,
+    "limitation": "Polling with safety margin does not prove arbitrary-output strict write-time cap"
+  },
+  "read_only_link_audits": {
+    "both_complete_records_data_sha_length_and_record_standalone_hashes_equal": true,
+    "both_case_relative_path_hash_index_pointer_table_id_links_equal": true,
+    "true_data_all_fields_order_null_bitstrings_equal_archived_true_data": true,
+    "false_data_is_exact_same_shared_file_as_true_data": true,
+    "false_archived_case_data_comparison": null,
+    "optional_archived_false_audit_error": {
+      "type": "FileNotFoundError", "exit_code": 1,
+      "path": "C:/Users/23779/AppData/Local/Temp/NewFitlab-storage-recovery-20261007-0122/T191-testing-runtime/natural-447-False-2-300df4ec174a4dd889f768dfadf180ff/data-admission.json",
+      "scope": "Old directory has only store-input.zip; independent current link-only audit passes",
+      "native_or_store_retry": false
+    },
+    "expanded_files_written": 0,
+    "scope": "Read-only restoration audit remains separate from actual native TRX assertions"
+  },
+  "executed_assertions": [
+    "Both existing original natural methods execute in full; independent fresh public Analyze/Compile",
+    "Each public Export/both EvaluateBase, all 247 roots/order/graph/AST/64bits/explanation comparisons",
+    "Each complete ordered coverage/source/definition/declaration/instance identities and no warp edges",
+    "Each fixture evidence Validate preserves its own DataSame/RecordSame and original ordered record indexes"
+  ],
+  "scope_limits": [
+    "Two natural rows do not establish coverage of absent TypeDogma/default/refusal paths",
+    "Original 7cbc34PASS/6b22 22PASS52assertFAIL, separate78ae IO and7dea1PASS remain at their original pins",
+    "No paired refusals, Host, full117,196 or199 native execution; no whole-round capacity claim"
+  ]
+}
