@@ -2,6 +2,7 @@ using System.Text;
 using NEngine.Admission.NativeFitting;
 using NEngine.Admission.Static;
 using NEngine.Core;
+using NEngine.Core.Data;
 using NEngine.Core.Dogma;
 using NEngine.Integration.Tests.EveStaticData;
 using NEngine.Integration.Tests.NativeFitting.Propulsion;
@@ -11,7 +12,8 @@ using Xunit;
 namespace NEngine.Integration.Tests.NativeFitting.WarpStabilizer;
 
 internal sealed record WarpStabilizerObserved(EveFitAnalysis? Analysis, EveFittingGraphSnapshot? Snapshot,
-    IReadOnlyDictionary<string, DogmaTrace>? Traces, Exception? AnalyzeFailure, Exception? CompileFailure);
+    IReadOnlyDictionary<string, DogmaTrace>? Traces, Exception? AnalyzeFailure, Exception? CompileFailure,
+    SdeStore Store);
 
 internal static class WarpStabilizerReference
 {
@@ -47,7 +49,7 @@ internal static class WarpStabilizerReference
             Assert.Equal(PropulsionReference.Serialize(analysis), PropulsionReference.Serialize(compiled.Analysis));
             Assert.Equal(PropulsionReference.Serialize(traces), PropulsionReference.Serialize(exported));
         }
-        return new(analysis, snapshot, traces, analyzeFailure, compileFailure);
+        return new(analysis, snapshot, traces, analyzeFailure, compileFailure, store);
     }
 
     internal static EveOrdinaryEffectResult Application(WarpStabilizerFixture fixture,

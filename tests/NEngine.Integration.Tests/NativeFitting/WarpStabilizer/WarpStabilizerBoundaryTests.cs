@@ -166,7 +166,7 @@ public sealed class WarpStabilizerBoundaryTests
         WarpStabilizerReference.PublicExceptions(expected, "EVE_STABILIZER_INPUT",
             "Unscripted cold conventional stabilizer required.");
         var module = fixture.Plan.Instances.Single(i => i.Id == "module.stab");
-        var discovery = EveModuleConfigurations.Describe(fixture.Store(), module.TypeId, module.GroupId);
+        var discovery = EveModuleConfigurations.Describe(expected.Store, module.TypeId, module.GroupId);
         fixture.Save("public-state-discovery.json", discovery);
         var actual = WarpStabilizerReference.Native(fixture);
         Assert.Equal(EveOrdinaryEffectFailure.State, actual.Error!.Category); Assert.Null(actual.Plan);
