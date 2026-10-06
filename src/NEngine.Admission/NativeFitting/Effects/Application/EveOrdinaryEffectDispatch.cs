@@ -7,7 +7,8 @@ internal static class EveOrdinaryEffectDispatch
     internal readonly record struct Classification(EveOrdinaryEffectState State, string? Code = null,
         int? MissileDamageAttribute = null, bool MissileSpecialization = false,
         EveDeclarativeEffectResult? Propulsion = null, bool CloakingSkill = false, bool CombatDroneSkill = false,
-        EveDeclarativeEffectResult? LocalSensorBoost = null, EveDeclarativeEffectResult? WarpStabilizer = null);
+        EveDeclarativeEffectResult? LocalSensorBoost = null, EveDeclarativeEffectResult? WarpStabilizer = null,
+        EveDeclarativeEffectResult? LocalRepair = null);
     private static Classification Unsupported(string code = "ORDINARY_SPECIAL_CAPABILITY_UNSUPPORTED")
         => new(EveOrdinaryEffectState.Unsupported, code);
 
@@ -40,6 +41,14 @@ internal static class EveOrdinaryEffectDispatch
             return active ? new(EveOrdinaryEffectState.AppliedStatic,
                 WarpStabilizer: new(EveDeclarativeEffectPlan.WarpStabilizer(plan, data, item, effect), null, []))
                 : new(EveOrdinaryEffectState.InactiveState);
+        }
+
+        // Conventional local repairs validate their sources before the state gate, but emit no static HP edge.
+        if (item.CategoryId == 7 && id is 4 or 26 or 27)
+        {
+            var error = EveOrdinaryLocalRepairs.Validate(plan, item, reference, effect);
+            return error is null ? new(EveOrdinaryEffectState.OutsideStaticProjection)
+                : new(EveOrdinaryEffectState.AppliedStatic, LocalRepair: new(null, error, []));
         }
 
         // Frozen dispatch performs these validations BEFORE the ordinary state gate.
@@ -102,7 +111,7 @@ internal static class EveOrdinaryEffectDispatch
             || item.GroupId == 1770 && id is 6732 or 6733 or 6734 or 6735 or 6736
             || id is 6184 or 6187 or 6197 or 6425 or 6426 or 3380 or 8117
                 or 39 or 5934 or 6422 or 6423 or 6424 or 6427 or 6470
-                or 7166 or 4 or 26 or 27 or 6185 or 6186 or 6188 or 4936 or 5275 or 6651 or 6652);
+                or 7166 or 6185 or 6186 or 6188 or 4936 or 5275 or 6651 or 6652);
 
     private static bool AfterGate(int id)
         => id is 4921 or 6208 or 12126 or 6063 or 4928 or 6484 or 12916
