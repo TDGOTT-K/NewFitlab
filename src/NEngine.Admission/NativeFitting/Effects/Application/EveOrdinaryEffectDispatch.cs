@@ -9,7 +9,7 @@ internal static class EveOrdinaryEffectDispatch
         EveDeclarativeEffectResult? Propulsion = null, bool CloakingSkill = false, bool CombatDroneSkill = false,
         EveDeclarativeEffectResult? LocalSensorBoost = null, EveDeclarativeEffectResult? WarpStabilizer = null,
         EveDeclarativeEffectResult? LocalRepair = null, EveDeclarativeEffectResult? EnergySource = null,
-        EveDeclarativeEffectResult? EwarSource = null);
+        EveDeclarativeEffectResult? EwarSource = null, EveDeclarativeEffectResult? RemoteSensorBoost = null);
     private static Classification Unsupported(string code = "ORDINARY_SPECIAL_CAPABILITY_UNSUPPORTED")
         => new(EveOrdinaryEffectState.Unsupported, code);
 
@@ -66,6 +66,14 @@ internal static class EveOrdinaryEffectDispatch
             var error = EveOrdinaryEwar.Validate(plan, item, reference, effect);
             return error is null ? new(EveOrdinaryEffectState.OutsideStaticProjection)
                 : new(EveOrdinaryEffectState.AppliedStatic, EwarSource: new(null, error, []));
+        }
+
+        // Remote sensor assistance qualifies only fitted source inputs, without receiver edges.
+        if (item.CategoryId == 7 && id == 6427)
+        {
+            var error = EveOrdinaryRemoteSensorBoost.Validate(plan, item, reference, effect);
+            return error is null ? new(EveOrdinaryEffectState.OutsideStaticProjection)
+                : new(EveOrdinaryEffectState.AppliedStatic, RemoteSensorBoost: new(null, error, []));
         }
 
         // Frozen dispatch performs these validations BEFORE the ordinary state gate.
@@ -127,7 +135,7 @@ internal static class EveOrdinaryEffectDispatch
             || item.GroupId == 862 && id == 101 || item.GroupId == 76 && id == 48
             || item.GroupId == 1770 && id is 6732 or 6733 or 6734 or 6735 or 6736
             || id is 3380 or 8117
-                or 39 or 5934 or 6422 or 6423 or 6424 or 6427 or 6470
+                or 39 or 5934 or 6422 or 6423 or 6424 or 6470
                 or 7166 or 6185 or 6186 or 6188 or 4936 or 5275 or 6651 or 6652);
 
     private static bool AfterGate(int id)
