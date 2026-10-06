@@ -1,0 +1,2283 @@
+{
+  "type": 17482,
+  "effect": 67,
+  "passed": true,
+  "inputSha256": "fa14c717ed203aa72e7fca723c6c8b8ec723ff2f308fff384697ea004d4d6c64",
+  "actualCore": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-5\\docs\\requests\\T900\\rolling-source-preflight\\D-combat-drone-no-target\\run-6beda276907143e2a3b27e7910d0a182\\binary\\NEngine.Core.dll",
+  "coreMvid": "236ba53c-e223-43af-a570-0e34656a7f03",
+  "errors": [],
+  "warnings": [],
+  "coverage": [
+    {
+      "SourceId": "ship",
+      "EffectId": 5067,
+      "Name": "miningBargeBonusGeneralMiningHoldCapacity",
+      "Status": "applied_static",
+      "Reason": null,
+      "MatchedTargets": 1
+    },
+    {
+      "SourceId": "ship",
+      "EffectId": 8223,
+      "Name": "shipRoleBonusOreMiningYield",
+      "Status": "applied_static",
+      "Reason": null,
+      "MatchedTargets": 1
+    },
+    {
+      "SourceId": "ship",
+      "EffectId": 8224,
+      "Name": "shipRoleBonusIceHarvestingDuration",
+      "Status": "resolved_no_targets",
+      "Reason": null,
+      "MatchedTargets": 0
+    },
+    {
+      "SourceId": "ship",
+      "EffectId": 8227,
+      "Name": "miningBargeBonusOreMiningYield",
+      "Status": "applied_static",
+      "Reason": null,
+      "MatchedTargets": 1
+    },
+    {
+      "SourceId": "ship",
+      "EffectId": 8228,
+      "Name": "miningBargeBonusIceHarvestingDuration",
+      "Status": "resolved_no_targets",
+      "Reason": null,
+      "MatchedTargets": 0
+    },
+    {
+      "SourceId": "ship",
+      "EffectId": 8229,
+      "Name": "miningBargeBonusGasHarvestingDuration",
+      "Status": "resolved_no_targets",
+      "Reason": null,
+      "MatchedTargets": 0
+    },
+    {
+      "SourceId": "ship",
+      "EffectId": 8300,
+      "Name": "shipRoleBonusGasHarvestingDuration",
+      "Status": "resolved_no_targets",
+      "Reason": null,
+      "MatchedTargets": 0
+    },
+    {
+      "SourceId": "module.miner",
+      "EffectId": 12,
+      "Name": "hiPower",
+      "Status": "installation_marker",
+      "Reason": null,
+      "MatchedTargets": null
+    },
+    {
+      "SourceId": "module.miner",
+      "EffectId": 16,
+      "Name": "online",
+      "Status": "installation_marker",
+      "Reason": null,
+      "MatchedTargets": null
+    },
+    {
+      "SourceId": "module.miner",
+      "EffectId": 67,
+      "Name": "miningLaser",
+      "Status": "outside_static_projection",
+      "Reason": "static-utility-activation-v7: local parameters and assumed-cycle capacitor only; target outcome requires runtime.",
+      "MatchedTargets": null
+    },
+    {
+      "SourceId": "skill.3327",
+      "EffectId": 132,
+      "Name": "skillEffect",
+      "Status": "external_skill_state",
+      "Reason": "Trained level is an explicit pilot input; training progression is outside this projection.",
+      "MatchedTargets": null
+    },
+    {
+      "SourceId": "skill.3327",
+      "EffectId": 232,
+      "Name": "evasiveManuveringSkillBoostAgilityBonus",
+      "Status": "applied_static",
+      "Reason": null,
+      "MatchedTargets": 1
+    },
+    {
+      "SourceId": "skill.3327",
+      "EffectId": 395,
+      "Name": "evasiveManeuveringAgilityBonusPostPercentAgilityShip",
+      "Status": "applied_static",
+      "Reason": null,
+      "MatchedTargets": 1
+    },
+    {
+      "SourceId": "skill.3329",
+      "EffectId": 132,
+      "Name": "skillEffect",
+      "Status": "external_skill_state",
+      "Reason": "Trained level is an explicit pilot input; training progression is outside this projection.",
+      "MatchedTargets": null
+    },
+    {
+      "SourceId": "skill.3329",
+      "EffectId": 453,
+      "Name": "minmatarFrigateSkillLevelPreMulShipBonusMFShip",
+      "Status": "applied_static",
+      "Reason": null,
+      "MatchedTargets": 1
+    },
+    {
+      "SourceId": "skill.3329",
+      "EffectId": 762,
+      "Name": "minmatarFrigateSkillLevelPreMulShipBonusMF2Ship",
+      "Status": "applied_static",
+      "Reason": null,
+      "MatchedTargets": 1
+    },
+    {
+      "SourceId": "skill.3329",
+      "EffectId": 4601,
+      "Name": "minmatarFrigateSkillLevelPreMulShipBonus3MFShip",
+      "Status": "applied_static",
+      "Reason": null,
+      "MatchedTargets": 1
+    },
+    {
+      "SourceId": "skill.3300",
+      "EffectId": 132,
+      "Name": "skillEffect",
+      "Status": "external_skill_state",
+      "Reason": "Trained level is an explicit pilot input; training progression is outside this projection.",
+      "MatchedTargets": null
+    },
+    {
+      "SourceId": "skill.3300",
+      "EffectId": 413,
+      "Name": "gunnerySkillBoostTurretSpeeBonus",
+      "Status": "applied_static",
+      "Reason": null,
+      "MatchedTargets": 1
+    },
+    {
+      "SourceId": "skill.3300",
+      "EffectId": 414,
+      "Name": "gunneryTurretSpeeBonusPostPercentSpeedLocationShipModulesRequiringGunnery",
+      "Status": "resolved_no_targets",
+      "Reason": null,
+      "MatchedTargets": 0
+    },
+    {
+      "SourceId": "skill.3302",
+      "EffectId": 132,
+      "Name": "skillEffect",
+      "Status": "external_skill_state",
+      "Reason": "Trained level is an explicit pilot input; training progression is outside this projection.",
+      "MatchedTargets": null
+    },
+    {
+      "SourceId": "skill.3302",
+      "EffectId": 152,
+      "Name": "skillBoostDamageMultiplierBonus",
+      "Status": "applied_static",
+      "Reason": null,
+      "MatchedTargets": 1
+    },
+    {
+      "SourceId": "skill.3302",
+      "EffectId": 174,
+      "Name": "smallProjectileTurretDamageMultiplierBonusPostPercentDamageMultiplierLocationShipModulesRequiringSmallProjectileTurret",
+      "Status": "resolved_no_targets",
+      "Reason": null,
+      "MatchedTargets": 0
+    },
+    {
+      "SourceId": "skill.3310",
+      "EffectId": 132,
+      "Name": "skillEffect",
+      "Status": "external_skill_state",
+      "Reason": "Trained level is an explicit pilot input; training progression is outside this projection.",
+      "MatchedTargets": null
+    },
+    {
+      "SourceId": "skill.3310",
+      "EffectId": 163,
+      "Name": "rapidFiringSkillBoostRofBonus",
+      "Status": "applied_static",
+      "Reason": null,
+      "MatchedTargets": 1
+    },
+    {
+      "SourceId": "skill.3310",
+      "EffectId": 582,
+      "Name": "rapidFiringRofBonusPostPercentSpeedLocationShipModulesRequiringGunnery",
+      "Status": "resolved_no_targets",
+      "Reason": null,
+      "MatchedTargets": 0
+    },
+    {
+      "SourceId": "skill.3315",
+      "EffectId": 132,
+      "Name": "skillEffect",
+      "Status": "external_skill_state",
+      "Reason": "Trained level is an explicit pilot input; training progression is outside this projection.",
+      "MatchedTargets": null
+    },
+    {
+      "SourceId": "skill.3315",
+      "EffectId": 152,
+      "Name": "skillBoostDamageMultiplierBonus",
+      "Status": "applied_static",
+      "Reason": null,
+      "MatchedTargets": 1
+    },
+    {
+      "SourceId": "skill.3315",
+      "EffectId": 587,
+      "Name": "surgicalStrikeDamageMultiplierBonusPostPercentDamageMultiplierLocationShipGroupEnergyWeapon",
+      "Status": "resolved_no_targets",
+      "Reason": null,
+      "MatchedTargets": 0
+    },
+    {
+      "SourceId": "skill.3315",
+      "EffectId": 588,
+      "Name": "surgicalStrikeDamageMultiplierBonusPostPercentDamageMultiplierLocationShipGroupProjectileWeapon",
+      "Status": "resolved_no_targets",
+      "Reason": null,
+      "MatchedTargets": 0
+    },
+    {
+      "SourceId": "skill.3315",
+      "EffectId": 589,
+      "Name": "surgicalStrikeDamageMultiplierBonusPostPercentDamageMultiplierLocationShipGroupHybridWeapon",
+      "Status": "resolved_no_targets",
+      "Reason": null,
+      "MatchedTargets": 0
+    },
+    {
+      "SourceId": "skill.3315",
+      "EffectId": 7097,
+      "Name": "surgicalStrikeDamageMultiplierBonusPostPercentDamageMultiplierLocationShipGroupPrecursorTurret",
+      "Status": "resolved_no_targets",
+      "Reason": null,
+      "MatchedTargets": 0
+    },
+    {
+      "SourceId": "skill.3318",
+      "EffectId": 132,
+      "Name": "skillEffect",
+      "Status": "external_skill_state",
+      "Reason": "Trained level is an explicit pilot input; training progression is outside this projection.",
+      "MatchedTargets": null
+    },
+    {
+      "SourceId": "skill.3318",
+      "EffectId": 211,
+      "Name": "sensorUpgradesSkillBoostCpuNeedBonus",
+      "Status": "applied_static",
+      "Reason": null,
+      "MatchedTargets": 1
+    },
+    {
+      "SourceId": "skill.3318",
+      "EffectId": 581,
+      "Name": "weaponUpgradesCpuNeedBonusPostPercentCpuLocationShipModulesRequiringGunnery",
+      "Status": "resolved_no_targets",
+      "Reason": null,
+      "MatchedTargets": 0
+    },
+    {
+      "SourceId": "skill.3318",
+      "EffectId": 672,
+      "Name": "weaponUpgradesSkillBoostCpu",
+      "Status": "applied_static",
+      "Reason": null,
+      "MatchedTargets": 1
+    },
+    {
+      "SourceId": "skill.3318",
+      "EffectId": 675,
+      "Name": "weaponUpgradesCpuNeedBonusPostPercentCpuLocationShipModulesRequiringEnergyPulseWeapons",
+      "Status": "resolved_no_targets",
+      "Reason": null,
+      "MatchedTargets": 0
+    },
+    {
+      "SourceId": "skill.3318",
+      "EffectId": 677,
+      "Name": "weaponUpgradesCpuNeedBonusPostPercentCpuLocationShipModulesRequiringMissileLauncherOperation",
+      "Status": "resolved_no_targets",
+      "Reason": null,
+      "MatchedTargets": 0
+    },
+    {
+      "SourceId": "skill.3318",
+      "EffectId": 3519,
+      "Name": "weaponUpgradesCpuNeedBonusPostPercentCpuLocationShipModulesRequiringBombLauncher",
+      "Status": "resolved_no_targets",
+      "Reason": null,
+      "MatchedTargets": 0
+    },
+    {
+      "SourceId": "skill.3386",
+      "EffectId": 132,
+      "Name": "skillEffect",
+      "Status": "external_skill_state",
+      "Reason": "Trained level is an explicit pilot input; training progression is outside this projection.",
+      "MatchedTargets": null
+    },
+    {
+      "SourceId": "skill.3386",
+      "EffectId": 389,
+      "Name": "astrogeologySkillBoostMiningAmountBonus",
+      "Status": "applied_static",
+      "Reason": null,
+      "MatchedTargets": 1
+    },
+    {
+      "SourceId": "skill.3386",
+      "EffectId": 391,
+      "Name": "astrogeologyMiningAmountBonusPostPercentMiningAmountLocationShipModulesRequiringMining",
+      "Status": "applied_static",
+      "Reason": null,
+      "MatchedTargets": 1
+    },
+    {
+      "SourceId": "skill.3410",
+      "EffectId": 132,
+      "Name": "skillEffect",
+      "Status": "external_skill_state",
+      "Reason": "Trained level is an explicit pilot input; training progression is outside this projection.",
+      "MatchedTargets": null
+    },
+    {
+      "SourceId": "skill.3410",
+      "EffectId": 389,
+      "Name": "astrogeologySkillBoostMiningAmountBonus",
+      "Status": "applied_static",
+      "Reason": null,
+      "MatchedTargets": 1
+    },
+    {
+      "SourceId": "skill.3410",
+      "EffectId": 391,
+      "Name": "astrogeologyMiningAmountBonusPostPercentMiningAmountLocationShipModulesRequiringMining",
+      "Status": "applied_static",
+      "Reason": null,
+      "MatchedTargets": 1
+    },
+    {
+      "SourceId": "skill.3402",
+      "EffectId": 132,
+      "Name": "skillEffect",
+      "Status": "external_skill_state",
+      "Reason": "Trained level is an explicit pilot input; training progression is outside this projection.",
+      "MatchedTargets": null
+    },
+    {
+      "SourceId": "skill.3402",
+      "EffectId": 430,
+      "Name": "scienceSkillBoostCopySpeedBonus",
+      "Status": "applied_static",
+      "Reason": null,
+      "MatchedTargets": 1
+    },
+    {
+      "SourceId": "skill.3402",
+      "EffectId": 431,
+      "Name": "scienceCopySpeedBonusPostPercentCopySpeedPercentChar",
+      "Status": "applied_static",
+      "Reason": null,
+      "MatchedTargets": 1
+    },
+    {
+      "SourceId": "skill.17940",
+      "EffectId": 132,
+      "Name": "skillEffect",
+      "Status": "external_skill_state",
+      "Reason": "Trained level is an explicit pilot input; training progression is outside this projection.",
+      "MatchedTargets": null
+    },
+    {
+      "SourceId": "skill.17940",
+      "EffectId": 8232,
+      "Name": "miningBargeSkillLevelOreMiningYield",
+      "Status": "applied_static",
+      "Reason": null,
+      "MatchedTargets": 1
+    },
+    {
+      "SourceId": "skill.17940",
+      "EffectId": 8233,
+      "Name": "miningBargeSkillLevelIceHarvestingDuration",
+      "Status": "applied_static",
+      "Reason": null,
+      "MatchedTargets": 1
+    },
+    {
+      "SourceId": "skill.17940",
+      "EffectId": 8234,
+      "Name": "miningBargeSkillLevelGasHarvestingDuration",
+      "Status": "applied_static",
+      "Reason": null,
+      "MatchedTargets": 1
+    },
+    {
+      "SourceId": "skill.17940",
+      "EffectId": 8235,
+      "Name": "miningBargeSkillLevelOreMiningRange",
+      "Status": "applied_static",
+      "Reason": null,
+      "MatchedTargets": 1
+    },
+    {
+      "SourceId": "skill.17940",
+      "EffectId": 8236,
+      "Name": "miningBargeSkillLevelIceHarvestingRange",
+      "Status": "applied_static",
+      "Reason": null,
+      "MatchedTargets": 1
+    },
+    {
+      "SourceId": "skill.17940",
+      "EffectId": 8240,
+      "Name": "miningBargeSkillLevelGeneralMiningHoldCapacity",
+      "Status": "applied_static",
+      "Reason": null,
+      "MatchedTargets": 1
+    },
+    {
+      "SourceId": "skill.17940",
+      "EffectId": 8241,
+      "Name": "miningBargeSkillLevelShieldCapacity",
+      "Status": "applied_static",
+      "Reason": null,
+      "MatchedTargets": 1
+    },
+    {
+      "SourceId": "skill.17940",
+      "EffectId": 8242,
+      "Name": "miningBargeSkillLevelArmorHP",
+      "Status": "applied_static",
+      "Reason": null,
+      "MatchedTargets": 1
+    },
+    {
+      "SourceId": "skill.3380",
+      "EffectId": 132,
+      "Name": "skillEffect",
+      "Status": "external_skill_state",
+      "Reason": "Trained level is an explicit pilot input; training progression is outside this projection.",
+      "MatchedTargets": null
+    },
+    {
+      "SourceId": "skill.3380",
+      "EffectId": 412,
+      "Name": "industrySkillBoostManufacturingTimeBonus",
+      "Status": "applied_static",
+      "Reason": null,
+      "MatchedTargets": 1
+    },
+    {
+      "SourceId": "skill.3380",
+      "EffectId": 425,
+      "Name": "industryManufacturingTimeBonusPostPercentManufactureTimeMultiplierChar",
+      "Status": "applied_static",
+      "Reason": null,
+      "MatchedTargets": 1
+    },
+    {
+      "SourceId": "skill.32918",
+      "EffectId": 132,
+      "Name": "skillEffect",
+      "Status": "external_skill_state",
+      "Reason": "Trained level is an explicit pilot input; training progression is outside this projection.",
+      "MatchedTargets": null
+    },
+    {
+      "SourceId": "skill.32918",
+      "EffectId": 5137,
+      "Name": "miningFrigateSkillLevelOreMiningYieldBonus",
+      "Status": "applied_static",
+      "Reason": null,
+      "MatchedTargets": 1
+    },
+    {
+      "SourceId": "skill.32918",
+      "EffectId": 8314,
+      "Name": "miningFrigateSkillLevelGasCloudHarvesting",
+      "Status": "applied_static",
+      "Reason": null,
+      "MatchedTargets": 1
+    },
+    {
+      "SourceId": "skill.32918",
+      "EffectId": 8318,
+      "Name": "miningFrigateSkillLevelIceHarvestingDuration",
+      "Status": "applied_static",
+      "Reason": null,
+      "MatchedTargets": 1
+    },
+    {
+      "SourceId": "skill.32918",
+      "EffectId": 12562,
+      "Name": "miningFrigateSkillLevelPreMulShipBonusOreFrigateShieldBoosterbonus",
+      "Status": "applied_static",
+      "Reason": null,
+      "MatchedTargets": 1
+    }
+  ],
+  "modifiers": [
+    {
+      "Id": "ship.5067.0.ship",
+      "SourceId": "ship",
+      "SourceAttribute": 3187,
+      "TargetId": "ship",
+      "TargetAttribute": 1556,
+      "Operation": 6,
+      "PenaltyEligible": false,
+      "EffectId": 5067,
+      "PenaltyGroup": "default",
+      "Formula": null
+    },
+    {
+      "Id": "ship.8223.0.module.miner",
+      "SourceId": "ship",
+      "SourceAttribute": 3177,
+      "TargetId": "module.miner",
+      "TargetAttribute": 77,
+      "Operation": 6,
+      "PenaltyEligible": false,
+      "EffectId": 8223,
+      "PenaltyGroup": "default",
+      "Formula": null
+    },
+    {
+      "Id": "ship.8227.0.module.miner",
+      "SourceId": "ship",
+      "SourceAttribute": 3181,
+      "TargetId": "module.miner",
+      "TargetAttribute": 77,
+      "Operation": 6,
+      "PenaltyEligible": false,
+      "EffectId": 8227,
+      "PenaltyGroup": "default",
+      "Formula": null
+    },
+    {
+      "Id": "skill.3327.232.0.skill.3327",
+      "SourceId": "skill.3327",
+      "SourceAttribute": 280,
+      "TargetId": "skill.3327",
+      "TargetAttribute": 151,
+      "Operation": 0,
+      "PenaltyEligible": false,
+      "EffectId": 232,
+      "PenaltyGroup": "default",
+      "Formula": null
+    },
+    {
+      "Id": "skill.3327.395.0.ship",
+      "SourceId": "skill.3327",
+      "SourceAttribute": 151,
+      "TargetId": "ship",
+      "TargetAttribute": 70,
+      "Operation": 6,
+      "PenaltyEligible": false,
+      "EffectId": 395,
+      "PenaltyGroup": "default",
+      "Formula": null
+    },
+    {
+      "Id": "skill.3329.453.0.ship",
+      "SourceId": "skill.3329",
+      "SourceAttribute": 280,
+      "TargetId": "ship",
+      "TargetAttribute": 460,
+      "Operation": 0,
+      "PenaltyEligible": false,
+      "EffectId": 453,
+      "PenaltyGroup": "default",
+      "Formula": null
+    },
+    {
+      "Id": "skill.3329.762.0.ship",
+      "SourceId": "skill.3329",
+      "SourceAttribute": 280,
+      "TargetId": "ship",
+      "TargetAttribute": 587,
+      "Operation": 0,
+      "PenaltyEligible": false,
+      "EffectId": 762,
+      "PenaltyGroup": "default",
+      "Formula": null
+    },
+    {
+      "Id": "skill.3329.4601.0.ship",
+      "SourceId": "skill.3329",
+      "SourceAttribute": 280,
+      "TargetId": "ship",
+      "TargetAttribute": 1626,
+      "Operation": 0,
+      "PenaltyEligible": false,
+      "EffectId": 4601,
+      "PenaltyGroup": "default",
+      "Formula": null
+    },
+    {
+      "Id": "skill.3300.413.0.skill.3300",
+      "SourceId": "skill.3300",
+      "SourceAttribute": 280,
+      "TargetId": "skill.3300",
+      "TargetAttribute": 441,
+      "Operation": 0,
+      "PenaltyEligible": false,
+      "EffectId": 413,
+      "PenaltyGroup": "default",
+      "Formula": null
+    },
+    {
+      "Id": "skill.3302.152.0.skill.3302",
+      "SourceId": "skill.3302",
+      "SourceAttribute": 280,
+      "TargetId": "skill.3302",
+      "TargetAttribute": 292,
+      "Operation": 0,
+      "PenaltyEligible": false,
+      "EffectId": 152,
+      "PenaltyGroup": "default",
+      "Formula": null
+    },
+    {
+      "Id": "skill.3310.163.0.skill.3310",
+      "SourceId": "skill.3310",
+      "SourceAttribute": 280,
+      "TargetId": "skill.3310",
+      "TargetAttribute": 293,
+      "Operation": 0,
+      "PenaltyEligible": false,
+      "EffectId": 163,
+      "PenaltyGroup": "default",
+      "Formula": null
+    },
+    {
+      "Id": "skill.3315.152.0.skill.3315",
+      "SourceId": "skill.3315",
+      "SourceAttribute": 280,
+      "TargetId": "skill.3315",
+      "TargetAttribute": 292,
+      "Operation": 0,
+      "PenaltyEligible": false,
+      "EffectId": 152,
+      "PenaltyGroup": "default",
+      "Formula": null
+    },
+    {
+      "Id": "skill.3318.211.0.skill.3318",
+      "SourceId": "skill.3318",
+      "SourceAttribute": 280,
+      "TargetId": "skill.3318",
+      "TargetAttribute": 310,
+      "Operation": 0,
+      "PenaltyEligible": false,
+      "EffectId": 211,
+      "PenaltyGroup": "default",
+      "Formula": null
+    },
+    {
+      "Id": "skill.3318.672.0.skill.3318",
+      "SourceId": "skill.3318",
+      "SourceAttribute": 280,
+      "TargetId": "skill.3318",
+      "TargetAttribute": 50,
+      "Operation": 0,
+      "PenaltyEligible": false,
+      "EffectId": 672,
+      "PenaltyGroup": "default",
+      "Formula": null
+    },
+    {
+      "Id": "skill.3386.389.0.skill.3386",
+      "SourceId": "skill.3386",
+      "SourceAttribute": 280,
+      "TargetId": "skill.3386",
+      "TargetAttribute": 434,
+      "Operation": 0,
+      "PenaltyEligible": false,
+      "EffectId": 389,
+      "PenaltyGroup": "default",
+      "Formula": null
+    },
+    {
+      "Id": "skill.3386.391.0.module.miner",
+      "SourceId": "skill.3386",
+      "SourceAttribute": 434,
+      "TargetId": "module.miner",
+      "TargetAttribute": 77,
+      "Operation": 6,
+      "PenaltyEligible": false,
+      "EffectId": 391,
+      "PenaltyGroup": "default",
+      "Formula": null
+    },
+    {
+      "Id": "skill.3410.389.0.skill.3410",
+      "SourceId": "skill.3410",
+      "SourceAttribute": 280,
+      "TargetId": "skill.3410",
+      "TargetAttribute": 434,
+      "Operation": 0,
+      "PenaltyEligible": false,
+      "EffectId": 389,
+      "PenaltyGroup": "default",
+      "Formula": null
+    },
+    {
+      "Id": "skill.3410.391.0.module.miner",
+      "SourceId": "skill.3410",
+      "SourceAttribute": 434,
+      "TargetId": "module.miner",
+      "TargetAttribute": 77,
+      "Operation": 6,
+      "PenaltyEligible": false,
+      "EffectId": 391,
+      "PenaltyGroup": "default",
+      "Formula": null
+    },
+    {
+      "Id": "skill.3402.430.0.skill.3402",
+      "SourceId": "skill.3402",
+      "SourceAttribute": 280,
+      "TargetId": "skill.3402",
+      "TargetAttribute": 452,
+      "Operation": 0,
+      "PenaltyEligible": false,
+      "EffectId": 430,
+      "PenaltyGroup": "default",
+      "Formula": null
+    },
+    {
+      "Id": "skill.3402.431.0.pilot",
+      "SourceId": "skill.3402",
+      "SourceAttribute": 452,
+      "TargetId": "pilot",
+      "TargetAttribute": 387,
+      "Operation": 6,
+      "PenaltyEligible": false,
+      "EffectId": 431,
+      "PenaltyGroup": "default",
+      "Formula": null
+    },
+    {
+      "Id": "skill.17940.8232.0.ship",
+      "SourceId": "skill.17940",
+      "SourceAttribute": 280,
+      "TargetId": "ship",
+      "TargetAttribute": 3181,
+      "Operation": 4,
+      "PenaltyEligible": false,
+      "EffectId": 8232,
+      "PenaltyGroup": "default",
+      "Formula": null
+    },
+    {
+      "Id": "skill.17940.8233.0.ship",
+      "SourceId": "skill.17940",
+      "SourceAttribute": 280,
+      "TargetId": "ship",
+      "TargetAttribute": 3182,
+      "Operation": 4,
+      "PenaltyEligible": false,
+      "EffectId": 8233,
+      "PenaltyGroup": "default",
+      "Formula": null
+    },
+    {
+      "Id": "skill.17940.8234.0.ship",
+      "SourceId": "skill.17940",
+      "SourceAttribute": 280,
+      "TargetId": "ship",
+      "TargetAttribute": 3183,
+      "Operation": 4,
+      "PenaltyEligible": false,
+      "EffectId": 8234,
+      "PenaltyGroup": "default",
+      "Formula": null
+    },
+    {
+      "Id": "skill.17940.8235.0.ship",
+      "SourceId": "skill.17940",
+      "SourceAttribute": 280,
+      "TargetId": "ship",
+      "TargetAttribute": 3184,
+      "Operation": 4,
+      "PenaltyEligible": false,
+      "EffectId": 8235,
+      "PenaltyGroup": "default",
+      "Formula": null
+    },
+    {
+      "Id": "skill.17940.8236.0.ship",
+      "SourceId": "skill.17940",
+      "SourceAttribute": 280,
+      "TargetId": "ship",
+      "TargetAttribute": 3185,
+      "Operation": 4,
+      "PenaltyEligible": false,
+      "EffectId": 8236,
+      "PenaltyGroup": "default",
+      "Formula": null
+    },
+    {
+      "Id": "skill.17940.8240.0.ship",
+      "SourceId": "skill.17940",
+      "SourceAttribute": 280,
+      "TargetId": "ship",
+      "TargetAttribute": 3187,
+      "Operation": 4,
+      "PenaltyEligible": false,
+      "EffectId": 8240,
+      "PenaltyGroup": "default",
+      "Formula": null
+    },
+    {
+      "Id": "skill.17940.8241.0.ship",
+      "SourceId": "skill.17940",
+      "SourceAttribute": 280,
+      "TargetId": "ship",
+      "TargetAttribute": 3188,
+      "Operation": 4,
+      "PenaltyEligible": false,
+      "EffectId": 8241,
+      "PenaltyGroup": "default",
+      "Formula": null
+    },
+    {
+      "Id": "skill.17940.8242.0.ship",
+      "SourceId": "skill.17940",
+      "SourceAttribute": 280,
+      "TargetId": "ship",
+      "TargetAttribute": 3189,
+      "Operation": 4,
+      "PenaltyEligible": false,
+      "EffectId": 8242,
+      "PenaltyGroup": "default",
+      "Formula": null
+    },
+    {
+      "Id": "skill.3380.412.0.skill.3380",
+      "SourceId": "skill.3380",
+      "SourceAttribute": 280,
+      "TargetId": "skill.3380",
+      "TargetAttribute": 440,
+      "Operation": 0,
+      "PenaltyEligible": false,
+      "EffectId": 412,
+      "PenaltyGroup": "default",
+      "Formula": null
+    },
+    {
+      "Id": "skill.3380.425.0.pilot",
+      "SourceId": "skill.3380",
+      "SourceAttribute": 440,
+      "TargetId": "pilot",
+      "TargetAttribute": 219,
+      "Operation": 6,
+      "PenaltyEligible": false,
+      "EffectId": 425,
+      "PenaltyGroup": "default",
+      "Formula": null
+    },
+    {
+      "Id": "skill.32918.5137.0.ship",
+      "SourceId": "skill.32918",
+      "SourceAttribute": 280,
+      "TargetId": "ship",
+      "TargetAttribute": 1842,
+      "Operation": 4,
+      "PenaltyEligible": false,
+      "EffectId": 5137,
+      "PenaltyGroup": "default",
+      "Formula": null
+    },
+    {
+      "Id": "skill.32918.8314.0.ship",
+      "SourceId": "skill.32918",
+      "SourceAttribute": 280,
+      "TargetId": "ship",
+      "TargetAttribute": 3237,
+      "Operation": 4,
+      "PenaltyEligible": false,
+      "EffectId": 8314,
+      "PenaltyGroup": "default",
+      "Formula": null
+    },
+    {
+      "Id": "skill.32918.8318.0.ship",
+      "SourceId": "skill.32918",
+      "SourceAttribute": 280,
+      "TargetId": "ship",
+      "TargetAttribute": 3240,
+      "Operation": 4,
+      "PenaltyEligible": false,
+      "EffectId": 8318,
+      "PenaltyGroup": "default",
+      "Formula": null
+    },
+    {
+      "Id": "skill.32918.12562.0.ship",
+      "SourceId": "skill.32918",
+      "SourceAttribute": 280,
+      "TargetId": "ship",
+      "TargetAttribute": 5955,
+      "Operation": 0,
+      "PenaltyEligible": false,
+      "EffectId": 12562,
+      "PenaltyGroup": "default",
+      "Formula": null
+    },
+    {
+      "Id": "module.miner.cpu-load",
+      "SourceId": "module.miner",
+      "SourceAttribute": 50,
+      "TargetId": "ship",
+      "TargetAttribute": 49,
+      "Operation": 2,
+      "PenaltyEligible": false,
+      "EffectId": 16,
+      "PenaltyGroup": "default",
+      "Formula": null
+    },
+    {
+      "Id": "module.miner.power-load",
+      "SourceId": "module.miner",
+      "SourceAttribute": 30,
+      "TargetId": "ship",
+      "TargetAttribute": 15,
+      "Operation": 2,
+      "PenaltyEligible": false,
+      "EffectId": 16,
+      "PenaltyGroup": "default",
+      "Formula": null
+    }
+  ],
+  "roots": [
+    {
+      "key": "module.miner/1298",
+      "compiled": "407cf00000000000",
+      "exported": "407cf00000000000"
+    },
+    {
+      "key": "module.miner/1299",
+      "compiled": "4080f80000000000",
+      "exported": "4080f80000000000"
+    },
+    {
+      "key": "module.miner/1544",
+      "compiled": "0000000000000000",
+      "exported": "0000000000000000"
+    },
+    {
+      "key": "module.miner/161",
+      "compiled": "4014000000000000",
+      "exported": "4014000000000000"
+    },
+    {
+      "key": "module.miner/1768",
+      "compiled": "40c6290000000000",
+      "exported": "40c6290000000000"
+    },
+    {
+      "key": "module.miner/182",
+      "compiled": "40aa740000000000",
+      "exported": "40aa740000000000"
+    },
+    {
+      "key": "module.miner/183",
+      "compiled": "40aaa40000000000",
+      "exported": "40aaa40000000000"
+    },
+    {
+      "key": "module.miner/2623",
+      "compiled": "0000000000000000",
+      "exported": "0000000000000000"
+    },
+    {
+      "key": "module.miner/277",
+      "compiled": "4010000000000000",
+      "exported": "4010000000000000"
+    },
+    {
+      "key": "module.miner/278",
+      "compiled": "3ff0000000000000",
+      "exported": "3ff0000000000000"
+    },
+    {
+      "key": "module.miner/30",
+      "compiled": "4024000000000000",
+      "exported": "4024000000000000"
+    },
+    {
+      "key": "module.miner/3153",
+      "compiled": "0000000000000000",
+      "exported": "0000000000000000"
+    },
+    {
+      "key": "module.miner/3154",
+      "compiled": "0000000000000000",
+      "exported": "0000000000000000"
+    },
+    {
+      "key": "module.miner/422",
+      "compiled": "3ff0000000000000",
+      "exported": "3ff0000000000000"
+    },
+    {
+      "key": "module.miner/50",
+      "compiled": "404e000000000000",
+      "exported": "404e000000000000"
+    },
+    {
+      "key": "module.miner/54",
+      "compiled": "40cd4c0000000000",
+      "exported": "40cd4c0000000000"
+    },
+    {
+      "key": "module.miner/5967",
+      "compiled": "3f847ae147ae147b",
+      "exported": "3f847ae147ae147b"
+    },
+    {
+      "key": "module.miner/5968",
+      "compiled": "3ff0000000000000",
+      "exported": "3ff0000000000000"
+    },
+    {
+      "key": "module.miner/5969",
+      "compiled": "4000000000000000",
+      "exported": "4000000000000000"
+    },
+    {
+      "key": "module.miner/6",
+      "compiled": "4037000000000000",
+      "exported": "4037000000000000"
+    },
+    {
+      "key": "module.miner/633",
+      "compiled": "0000000000000000",
+      "exported": "0000000000000000"
+    },
+    {
+      "key": "module.miner/73",
+      "compiled": "40e5f90000000000",
+      "exported": "40e5f90000000000"
+    },
+    {
+      "key": "module.miner/763",
+      "compiled": "0000000000000000",
+      "exported": "0000000000000000"
+    },
+    {
+      "key": "module.miner/77",
+      "compiled": "406d50fdf3b645a2",
+      "exported": "406d50fdf3b645a2"
+    },
+    {
+      "key": "module.miner/9",
+      "compiled": "4044000000000000",
+      "exported": "4044000000000000"
+    },
+    {
+      "key": "module.miner/978",
+      "compiled": "0000000000000000",
+      "exported": "0000000000000000"
+    },
+    {
+      "key": "pilot/1267",
+      "compiled": "4024000000000000",
+      "exported": "4024000000000000"
+    },
+    {
+      "key": "pilot/1277",
+      "compiled": "3fe0000000000000",
+      "exported": "3fe0000000000000"
+    },
+    {
+      "key": "pilot/192",
+      "compiled": "4000000000000000",
+      "exported": "4000000000000000"
+    },
+    {
+      "key": "pilot/219",
+      "compiled": "3fe999999999999a",
+      "exported": "3fe999999999999a"
+    },
+    {
+      "key": "pilot/352",
+      "compiled": "0000000000000000",
+      "exported": "0000000000000000"
+    },
+    {
+      "key": "pilot/387",
+      "compiled": "3fe999999999999a",
+      "exported": "3fe999999999999a"
+    },
+    {
+      "key": "pilot/458",
+      "compiled": "40d3880000000000",
+      "exported": "40d3880000000000"
+    },
+    {
+      "key": "ship/101",
+      "compiled": "0000000000000000",
+      "exported": "0000000000000000"
+    },
+    {
+      "key": "ship/102",
+      "compiled": "0000000000000000",
+      "exported": "0000000000000000"
+    },
+    {
+      "key": "ship/109",
+      "compiled": "3fe570a3d70a3d71",
+      "exported": "3fe570a3d70a3d71"
+    },
+    {
+      "key": "ship/11",
+      "compiled": "4054c00000000000",
+      "exported": "4054c00000000000"
+    },
+    {
+      "key": "ship/110",
+      "compiled": "3fe570a3d70a3d71",
+      "exported": "3fe570a3d70a3d71"
+    },
+    {
+      "key": "ship/111",
+      "compiled": "3fe570a3d70a3d71",
+      "exported": "3fe570a3d70a3d71"
+    },
+    {
+      "key": "ship/113",
+      "compiled": "3fe570a3d70a3d71",
+      "exported": "3fe570a3d70a3d71"
+    },
+    {
+      "key": "ship/1132",
+      "compiled": "4079000000000000",
+      "exported": "4079000000000000"
+    },
+    {
+      "key": "ship/1137",
+      "compiled": "4008000000000000",
+      "exported": "4008000000000000"
+    },
+    {
+      "key": "ship/1154",
+      "compiled": "4008000000000000",
+      "exported": "4008000000000000"
+    },
+    {
+      "key": "ship/1178",
+      "compiled": "4059000000000000",
+      "exported": "4059000000000000"
+    },
+    {
+      "key": "ship/1179",
+      "compiled": "3f847ae147ae147b",
+      "exported": "3f847ae147ae147b"
+    },
+    {
+      "key": "ship/1196",
+      "compiled": "3f847ae147ae147b",
+      "exported": "3f847ae147ae147b"
+    },
+    {
+      "key": "ship/1198",
+      "compiled": "3f847ae147ae147b",
+      "exported": "3f847ae147ae147b"
+    },
+    {
+      "key": "ship/1199",
+      "compiled": "4059000000000000",
+      "exported": "4059000000000000"
+    },
+    {
+      "key": "ship/12",
+      "compiled": "4008000000000000",
+      "exported": "4008000000000000"
+    },
+    {
+      "key": "ship/1200",
+      "compiled": "4059000000000000",
+      "exported": "4059000000000000"
+    },
+    {
+      "key": "ship/1224",
+      "compiled": "3fe8000000000000",
+      "exported": "3fe8000000000000"
+    },
+    {
+      "key": "ship/124",
+      "compiled": "416fffffe0000000",
+      "exported": "416fffffe0000000"
+    },
+    {
+      "key": "ship/1259",
+      "compiled": "3fd0000000000000",
+      "exported": "3fd0000000000000"
+    },
+    {
+      "key": "ship/1261",
+      "compiled": "3fd0000000000000",
+      "exported": "3fd0000000000000"
+    },
+    {
+      "key": "ship/1262",
+      "compiled": "3fe0000000000000",
+      "exported": "3fe0000000000000"
+    },
+    {
+      "key": "ship/1271",
+      "compiled": "4049000000000000",
+      "exported": "4049000000000000"
+    },
+    {
+      "key": "ship/1281",
+      "compiled": "3ff0000000000000",
+      "exported": "3ff0000000000000"
+    },
+    {
+      "key": "ship/129",
+      "compiled": "4000000000000000",
+      "exported": "4000000000000000"
+    },
+    {
+      "key": "ship/13",
+      "compiled": "4000000000000000",
+      "exported": "4000000000000000"
+    },
+    {
+      "key": "ship/136",
+      "compiled": "3ff0000000000000",
+      "exported": "3ff0000000000000"
+    },
+    {
+      "key": "ship/14",
+      "compiled": "4000000000000000",
+      "exported": "4000000000000000"
+    },
+    {
+      "key": "ship/15",
+      "compiled": "4024000000000000",
+      "exported": "4024000000000000"
+    },
+    {
+      "key": "ship/1527",
+      "compiled": "3ff0000000000000",
+      "exported": "3ff0000000000000"
+    },
+    {
+      "key": "ship/1528",
+      "compiled": "3ff0000000000000",
+      "exported": "3ff0000000000000"
+    },
+    {
+      "key": "ship/153",
+      "compiled": "3e9658e57cfa851f",
+      "exported": "3e9658e57cfa851f"
+    },
+    {
+      "key": "ship/1547",
+      "compiled": "4000000000000000",
+      "exported": "4000000000000000"
+    },
+    {
+      "key": "ship/1555",
+      "compiled": "4049000000000000",
+      "exported": "4049000000000000"
+    },
+    {
+      "key": "ship/1556",
+      "compiled": "40dc32c000000000",
+      "exported": "40dc32c000000000"
+    },
+    {
+      "key": "ship/161",
+      "compiled": "41024f8000000000",
+      "exported": "41024f8000000000"
+    },
+    {
+      "key": "ship/1626",
+      "compiled": "0000000000000000",
+      "exported": "0000000000000000"
+    },
+    {
+      "key": "ship/1768",
+      "compiled": "40c6290000000000",
+      "exported": "40c6290000000000"
+    },
+    {
+      "key": "ship/182",
+      "compiled": "40d1850000000000",
+      "exported": "40d1850000000000"
+    },
+    {
+      "key": "ship/183",
+      "compiled": "40aaa40000000000",
+      "exported": "40aaa40000000000"
+    },
+    {
+      "key": "ship/1842",
+      "compiled": "0000000000000000",
+      "exported": "0000000000000000"
+    },
+    {
+      "key": "ship/188",
+      "compiled": "0000000000000000",
+      "exported": "0000000000000000"
+    },
+    {
+      "key": "ship/1891",
+      "compiled": "3ff0000000000000",
+      "exported": "3ff0000000000000"
+    },
+    {
+      "key": "ship/19",
+      "compiled": "3ff0000000000000",
+      "exported": "3ff0000000000000"
+    },
+    {
+      "key": "ship/192",
+      "compiled": "4018000000000000",
+      "exported": "4018000000000000"
+    },
+    {
+      "key": "ship/2033",
+      "compiled": "412e848000000000",
+      "exported": "412e848000000000"
+    },
+    {
+      "key": "ship/2045",
+      "compiled": "3ff0000000000000",
+      "exported": "3ff0000000000000"
+    },
+    {
+      "key": "ship/208",
+      "compiled": "0000000000000000",
+      "exported": "0000000000000000"
+    },
+    {
+      "key": "ship/209",
+      "compiled": "0000000000000000",
+      "exported": "0000000000000000"
+    },
+    {
+      "key": "ship/21",
+      "compiled": "0000000000000000",
+      "exported": "0000000000000000"
+    },
+    {
+      "key": "ship/210",
+      "compiled": "4022000000000000",
+      "exported": "4022000000000000"
+    },
+    {
+      "key": "ship/211",
+      "compiled": "0000000000000000",
+      "exported": "0000000000000000"
+    },
+    {
+      "key": "ship/2112",
+      "compiled": "3ff0000000000000",
+      "exported": "3ff0000000000000"
+    },
+    {
+      "key": "ship/2113",
+      "compiled": "3ff0000000000000",
+      "exported": "3ff0000000000000"
+    },
+    {
+      "key": "ship/2114",
+      "compiled": "3ff0000000000000",
+      "exported": "3ff0000000000000"
+    },
+    {
+      "key": "ship/2115",
+      "compiled": "3ff0000000000000",
+      "exported": "3ff0000000000000"
+    },
+    {
+      "key": "ship/2116",
+      "compiled": "3ff0000000000000",
+      "exported": "3ff0000000000000"
+    },
+    {
+      "key": "ship/2135",
+      "compiled": "3ff0000000000000",
+      "exported": "3ff0000000000000"
+    },
+    {
+      "key": "ship/217",
+      "compiled": "4078d00000000000",
+      "exported": "4078d00000000000"
+    },
+    {
+      "key": "ship/2189",
+      "compiled": "3fa999999999999a",
+      "exported": "3fa999999999999a"
+    },
+    {
+      "key": "ship/2253",
+      "compiled": "3ff0000000000000",
+      "exported": "3ff0000000000000"
+    },
+    {
+      "key": "ship/246",
+      "compiled": "4078d00000000000",
+      "exported": "4078d00000000000"
+    },
+    {
+      "key": "ship/2464",
+      "compiled": "3ff0000000000000",
+      "exported": "3ff0000000000000"
+    },
+    {
+      "key": "ship/263",
+      "compiled": "40af400000000000",
+      "exported": "40af400000000000"
+    },
+    {
+      "key": "ship/265",
+      "compiled": "40a7700000000000",
+      "exported": "40a7700000000000"
+    },
+    {
+      "key": "ship/267",
+      "compiled": "3fd999999999999a",
+      "exported": "3fd999999999999a"
+    },
+    {
+      "key": "ship/268",
+      "compiled": "3feccccccccccccd",
+      "exported": "3feccccccccccccd"
+    },
+    {
+      "key": "ship/269",
+      "compiled": "3fe8000000000000",
+      "exported": "3fe8000000000000"
+    },
+    {
+      "key": "ship/270",
+      "compiled": "3fe4cccccccccccd",
+      "exported": "3fe4cccccccccccd"
+    },
+    {
+      "key": "ship/271",
+      "compiled": "3ff0000000000000",
+      "exported": "3ff0000000000000"
+    },
+    {
+      "key": "ship/272",
+      "compiled": "3fe0000000000000",
+      "exported": "3fe0000000000000"
+    },
+    {
+      "key": "ship/273",
+      "compiled": "3fe3333333333333",
+      "exported": "3fe3333333333333"
+    },
+    {
+      "key": "ship/274",
+      "compiled": "3fe999999999999a",
+      "exported": "3fe999999999999a"
+    },
+    {
+      "key": "ship/2768",
+      "compiled": "3ff0000000000000",
+      "exported": "3ff0000000000000"
+    },
+    {
+      "key": "ship/2769",
+      "compiled": "3ff0000000000000",
+      "exported": "3ff0000000000000"
+    },
+    {
+      "key": "ship/277",
+      "compiled": "3ff0000000000000",
+      "exported": "3ff0000000000000"
+    },
+    {
+      "key": "ship/2770",
+      "compiled": "3ff0000000000000",
+      "exported": "3ff0000000000000"
+    },
+    {
+      "key": "ship/2771",
+      "compiled": "3ff0000000000000",
+      "exported": "3ff0000000000000"
+    },
+    {
+      "key": "ship/278",
+      "compiled": "4008000000000000",
+      "exported": "4008000000000000"
+    },
+    {
+      "key": "ship/283",
+      "compiled": "4049000000000000",
+      "exported": "4049000000000000"
+    },
+    {
+      "key": "ship/3",
+      "compiled": "0000000000000000",
+      "exported": "0000000000000000"
+    },
+    {
+      "key": "ship/3177",
+      "compiled": "4024000000000000",
+      "exported": "4024000000000000"
+    },
+    {
+      "key": "ship/3178",
+      "compiled": "c029000000000000",
+      "exported": "c029000000000000"
+    },
+    {
+      "key": "ship/3181",
+      "compiled": "4008000000000000",
+      "exported": "4008000000000000"
+    },
+    {
+      "key": "ship/3182",
+      "compiled": "c000000000000000",
+      "exported": "c000000000000000"
+    },
+    {
+      "key": "ship/3183",
+      "compiled": "c000000000000000",
+      "exported": "c000000000000000"
+    },
+    {
+      "key": "ship/3184",
+      "compiled": "0000000000000000",
+      "exported": "0000000000000000"
+    },
+    {
+      "key": "ship/3185",
+      "compiled": "0000000000000000",
+      "exported": "0000000000000000"
+    },
+    {
+      "key": "ship/3187",
+      "compiled": "4014000000000000",
+      "exported": "4014000000000000"
+    },
+    {
+      "key": "ship/3188",
+      "compiled": "0000000000000000",
+      "exported": "0000000000000000"
+    },
+    {
+      "key": "ship/3189",
+      "compiled": "0000000000000000",
+      "exported": "0000000000000000"
+    },
+    {
+      "key": "ship/3225",
+      "compiled": "c029000000000000",
+      "exported": "c029000000000000"
+    },
+    {
+      "key": "ship/3237",
+      "compiled": "0000000000000000",
+      "exported": "0000000000000000"
+    },
+    {
+      "key": "ship/3240",
+      "compiled": "0000000000000000",
+      "exported": "0000000000000000"
+    },
+    {
+      "key": "ship/3324",
+      "compiled": "3ff0000000000000",
+      "exported": "3ff0000000000000"
+    },
+    {
+      "key": "ship/3325",
+      "compiled": "3ff0000000000000",
+      "exported": "3ff0000000000000"
+    },
+    {
+      "key": "ship/37",
+      "compiled": "405f400000000000",
+      "exported": "405f400000000000"
+    },
+    {
+      "key": "ship/38",
+      "compiled": "407c200000000000",
+      "exported": "407c200000000000"
+    },
+    {
+      "key": "ship/4",
+      "compiled": "4170b07600000000",
+      "exported": "4170b07600000000"
+    },
+    {
+      "key": "ship/422",
+      "compiled": "3ff0000000000000",
+      "exported": "3ff0000000000000"
+    },
+    {
+      "key": "ship/460",
+      "compiled": "0000000000000000",
+      "exported": "0000000000000000"
+    },
+    {
+      "key": "ship/479",
+      "compiled": "4136e36000000000",
+      "exported": "4136e36000000000"
+    },
+    {
+      "key": "ship/48",
+      "compiled": "4070400000000000",
+      "exported": "4070400000000000"
+    },
+    {
+      "key": "ship/482",
+      "compiled": "4075e00000000000",
+      "exported": "4075e00000000000"
+    },
+    {
+      "key": "ship/484",
+      "compiled": "3fe8000000000000",
+      "exported": "3fe8000000000000"
+    },
+    {
+      "key": "ship/49",
+      "compiled": "404e000000000000",
+      "exported": "404e000000000000"
+    },
+    {
+      "key": "ship/511",
+      "compiled": "0000000000000000",
+      "exported": "0000000000000000"
+    },
+    {
+      "key": "ship/524",
+      "compiled": "3fe8000000000000",
+      "exported": "3fe8000000000000"
+    },
+    {
+      "key": "ship/525",
+      "compiled": "3ff0000000000000",
+      "exported": "3ff0000000000000"
+    },
+    {
+      "key": "ship/55",
+      "compiled": "4106e36000000000",
+      "exported": "4106e36000000000"
+    },
+    {
+      "key": "ship/552",
+      "compiled": "4069000000000000",
+      "exported": "4069000000000000"
+    },
+    {
+      "key": "ship/564",
+      "compiled": "4081300000000000",
+      "exported": "4081300000000000"
+    },
+    {
+      "key": "ship/5682",
+      "compiled": "0000000000000000",
+      "exported": "0000000000000000"
+    },
+    {
+      "key": "ship/5796",
+      "compiled": "427f3fffffc18000",
+      "exported": "427f3fffffc18000"
+    },
+    {
+      "key": "ship/587",
+      "compiled": "0000000000000000",
+      "exported": "0000000000000000"
+    },
+    {
+      "key": "ship/5955",
+      "compiled": "0000000000000000",
+      "exported": "0000000000000000"
+    },
+    {
+      "key": "ship/5978",
+      "compiled": "3ff0000000000000",
+      "exported": "3ff0000000000000"
+    },
+    {
+      "key": "ship/600",
+      "compiled": "400c000000000000",
+      "exported": "400c000000000000"
+    },
+    {
+      "key": "ship/6186",
+      "compiled": "3ff0000000000000",
+      "exported": "3ff0000000000000"
+    },
+    {
+      "key": "ship/633",
+      "compiled": "0000000000000000",
+      "exported": "0000000000000000"
+    },
+    {
+      "key": "ship/661",
+      "compiled": "40a7700000000000",
+      "exported": "40a7700000000000"
+    },
+    {
+      "key": "ship/662",
+      "compiled": "3fa999999999999a",
+      "exported": "3fa999999999999a"
+    },
+    {
+      "key": "ship/70",
+      "compiled": "3fe428f5c28f5c29",
+      "exported": "3fe428f5c28f5c29"
+    },
+    {
+      "key": "ship/76",
+      "compiled": "40e3880000000000",
+      "exported": "40e3880000000000"
+    },
+    {
+      "key": "ship/79",
+      "compiled": "4097700000000000",
+      "exported": "4097700000000000"
+    },
+    {
+      "key": "ship/797",
+      "compiled": "41124f8000000000",
+      "exported": "41124f8000000000"
+    },
+    {
+      "key": "ship/854",
+      "compiled": "0000000000000000",
+      "exported": "0000000000000000"
+    },
+    {
+      "key": "ship/872",
+      "compiled": "0000000000000000",
+      "exported": "0000000000000000"
+    },
+    {
+      "key": "ship/9",
+      "compiled": "40af400000000000",
+      "exported": "40af400000000000"
+    },
+    {
+      "key": "skill.17940/1047",
+      "compiled": "3ff0000000000000",
+      "exported": "3ff0000000000000"
+    },
+    {
+      "key": "skill.17940/161",
+      "compiled": "3f847ae147ae147b",
+      "exported": "3f847ae147ae147b"
+    },
+    {
+      "key": "skill.17940/180",
+      "compiled": "4064e00000000000",
+      "exported": "4064e00000000000"
+    },
+    {
+      "key": "skill.17940/181",
+      "compiled": "4065000000000000",
+      "exported": "4065000000000000"
+    },
+    {
+      "key": "skill.17940/182",
+      "compiled": "40aaa40000000000",
+      "exported": "40aaa40000000000"
+    },
+    {
+      "key": "skill.17940/183",
+      "compiled": "40aa680000000000",
+      "exported": "40aa680000000000"
+    },
+    {
+      "key": "skill.17940/184",
+      "compiled": "40e012c000000000",
+      "exported": "40e012c000000000"
+    },
+    {
+      "key": "skill.17940/275",
+      "compiled": "4010000000000000",
+      "exported": "4010000000000000"
+    },
+    {
+      "key": "skill.17940/277",
+      "compiled": "4008000000000000",
+      "exported": "4008000000000000"
+    },
+    {
+      "key": "skill.17940/278",
+      "compiled": "4014000000000000",
+      "exported": "4014000000000000"
+    },
+    {
+      "key": "skill.17940/279",
+      "compiled": "4008000000000000",
+      "exported": "4008000000000000"
+    },
+    {
+      "key": "skill.17940/280",
+      "compiled": "3ff0000000000000",
+      "exported": "3ff0000000000000"
+    },
+    {
+      "key": "skill.32918/1047",
+      "compiled": "0000000000000000",
+      "exported": "0000000000000000"
+    },
+    {
+      "key": "skill.32918/161",
+      "compiled": "3f847ae147ae147b",
+      "exported": "3f847ae147ae147b"
+    },
+    {
+      "key": "skill.32918/180",
+      "compiled": "4064e00000000000",
+      "exported": "4064e00000000000"
+    },
+    {
+      "key": "skill.32918/181",
+      "compiled": "4065000000000000",
+      "exported": "4065000000000000"
+    },
+    {
+      "key": "skill.32918/182",
+      "compiled": "40a9fe0000000000",
+      "exported": "40a9fe0000000000"
+    },
+    {
+      "key": "skill.32918/275",
+      "compiled": "4000000000000000",
+      "exported": "4000000000000000"
+    },
+    {
+      "key": "skill.32918/277",
+      "compiled": "3ff0000000000000",
+      "exported": "3ff0000000000000"
+    },
+    {
+      "key": "skill.32918/280",
+      "compiled": "4008000000000000",
+      "exported": "4008000000000000"
+    },
+    {
+      "key": "skill.3300/161",
+      "compiled": "3f847ae147ae147b",
+      "exported": "3f847ae147ae147b"
+    },
+    {
+      "key": "skill.3300/180",
+      "compiled": "4064e00000000000",
+      "exported": "4064e00000000000"
+    },
+    {
+      "key": "skill.3300/181",
+      "compiled": "4065000000000000",
+      "exported": "4065000000000000"
+    },
+    {
+      "key": "skill.3300/275",
+      "compiled": "3ff0000000000000",
+      "exported": "3ff0000000000000"
+    },
+    {
+      "key": "skill.3300/280",
+      "compiled": "4014000000000000",
+      "exported": "4014000000000000"
+    },
+    {
+      "key": "skill.3300/441",
+      "compiled": "c024000000000000",
+      "exported": "c024000000000000"
+    },
+    {
+      "key": "skill.3302/161",
+      "compiled": "3f847ae147ae147b",
+      "exported": "3f847ae147ae147b"
+    },
+    {
+      "key": "skill.3302/180",
+      "compiled": "4064e00000000000",
+      "exported": "4064e00000000000"
+    },
+    {
+      "key": "skill.3302/181",
+      "compiled": "4065000000000000",
+      "exported": "4065000000000000"
+    },
+    {
+      "key": "skill.3302/182",
+      "compiled": "40a9c80000000000",
+      "exported": "40a9c80000000000"
+    },
+    {
+      "key": "skill.3302/275",
+      "compiled": "3ff0000000000000",
+      "exported": "3ff0000000000000"
+    },
+    {
+      "key": "skill.3302/277",
+      "compiled": "3ff0000000000000",
+      "exported": "3ff0000000000000"
+    },
+    {
+      "key": "skill.3302/280",
+      "compiled": "4014000000000000",
+      "exported": "4014000000000000"
+    },
+    {
+      "key": "skill.3302/292",
+      "compiled": "4039000000000000",
+      "exported": "4039000000000000"
+    },
+    {
+      "key": "skill.3310/161",
+      "compiled": "3f847ae147ae147b",
+      "exported": "3f847ae147ae147b"
+    },
+    {
+      "key": "skill.3310/180",
+      "compiled": "4064e00000000000",
+      "exported": "4064e00000000000"
+    },
+    {
+      "key": "skill.3310/181",
+      "compiled": "4065000000000000",
+      "exported": "4065000000000000"
+    },
+    {
+      "key": "skill.3310/182",
+      "compiled": "40a9c80000000000",
+      "exported": "40a9c80000000000"
+    },
+    {
+      "key": "skill.3310/275",
+      "compiled": "4000000000000000",
+      "exported": "4000000000000000"
+    },
+    {
+      "key": "skill.3310/277",
+      "compiled": "4000000000000000",
+      "exported": "4000000000000000"
+    },
+    {
+      "key": "skill.3310/280",
+      "compiled": "4014000000000000",
+      "exported": "4014000000000000"
+    },
+    {
+      "key": "skill.3310/293",
+      "compiled": "c034000000000000",
+      "exported": "c034000000000000"
+    },
+    {
+      "key": "skill.3315/161",
+      "compiled": "3f847ae147ae147b",
+      "exported": "3f847ae147ae147b"
+    },
+    {
+      "key": "skill.3315/180",
+      "compiled": "4064e00000000000",
+      "exported": "4064e00000000000"
+    },
+    {
+      "key": "skill.3315/181",
+      "compiled": "4065000000000000",
+      "exported": "4065000000000000"
+    },
+    {
+      "key": "skill.3315/182",
+      "compiled": "40a9c80000000000",
+      "exported": "40a9c80000000000"
+    },
+    {
+      "key": "skill.3315/275",
+      "compiled": "4010000000000000",
+      "exported": "4010000000000000"
+    },
+    {
+      "key": "skill.3315/277",
+      "compiled": "4010000000000000",
+      "exported": "4010000000000000"
+    },
+    {
+      "key": "skill.3315/280",
+      "compiled": "4014000000000000",
+      "exported": "4014000000000000"
+    },
+    {
+      "key": "skill.3315/292",
+      "compiled": "402e000000000000",
+      "exported": "402e000000000000"
+    },
+    {
+      "key": "skill.3318/161",
+      "compiled": "3f847ae147ae147b",
+      "exported": "3f847ae147ae147b"
+    },
+    {
+      "key": "skill.3318/180",
+      "compiled": "4064e00000000000",
+      "exported": "4064e00000000000"
+    },
+    {
+      "key": "skill.3318/181",
+      "compiled": "4064c00000000000",
+      "exported": "4064c00000000000"
+    },
+    {
+      "key": "skill.3318/182",
+      "compiled": "40a9c80000000000",
+      "exported": "40a9c80000000000"
+    },
+    {
+      "key": "skill.3318/275",
+      "compiled": "4000000000000000",
+      "exported": "4000000000000000"
+    },
+    {
+      "key": "skill.3318/277",
+      "compiled": "4000000000000000",
+      "exported": "4000000000000000"
+    },
+    {
+      "key": "skill.3318/280",
+      "compiled": "4014000000000000",
+      "exported": "4014000000000000"
+    },
+    {
+      "key": "skill.3318/310",
+      "compiled": "c039000000000000",
+      "exported": "c039000000000000"
+    },
+    {
+      "key": "skill.3318/50",
+      "compiled": "0000000000000000",
+      "exported": "0000000000000000"
+    },
+    {
+      "key": "skill.3327/151",
+      "compiled": "c024000000000000",
+      "exported": "c024000000000000"
+    },
+    {
+      "key": "skill.3327/161",
+      "compiled": "3f847ae147ae147b",
+      "exported": "3f847ae147ae147b"
+    },
+    {
+      "key": "skill.3327/180",
+      "compiled": "4064e00000000000",
+      "exported": "4064e00000000000"
+    },
+    {
+      "key": "skill.3327/181",
+      "compiled": "4065000000000000",
+      "exported": "4065000000000000"
+    },
+    {
+      "key": "skill.3327/193",
+      "compiled": "3ff0000000000000",
+      "exported": "3ff0000000000000"
+    },
+    {
+      "key": "skill.3327/275",
+      "compiled": "3ff0000000000000",
+      "exported": "3ff0000000000000"
+    },
+    {
+      "key": "skill.3327/280",
+      "compiled": "4014000000000000",
+      "exported": "4014000000000000"
+    },
+    {
+      "key": "skill.3329/161",
+      "compiled": "3f847ae147ae147b",
+      "exported": "3f847ae147ae147b"
+    },
+    {
+      "key": "skill.3329/180",
+      "compiled": "4064e00000000000",
+      "exported": "4064e00000000000"
+    },
+    {
+      "key": "skill.3329/181",
+      "compiled": "4065000000000000",
+      "exported": "4065000000000000"
+    },
+    {
+      "key": "skill.3329/182",
+      "compiled": "40a9fe0000000000",
+      "exported": "40a9fe0000000000"
+    },
+    {
+      "key": "skill.3329/275",
+      "compiled": "4000000000000000",
+      "exported": "4000000000000000"
+    },
+    {
+      "key": "skill.3329/277",
+      "compiled": "3ff0000000000000",
+      "exported": "3ff0000000000000"
+    },
+    {
+      "key": "skill.3329/280",
+      "compiled": "4014000000000000",
+      "exported": "4014000000000000"
+    },
+    {
+      "key": "skill.3380/161",
+      "compiled": "3f847ae147ae147b",
+      "exported": "3f847ae147ae147b"
+    },
+    {
+      "key": "skill.3380/180",
+      "compiled": "4064c00000000000",
+      "exported": "4064c00000000000"
+    },
+    {
+      "key": "skill.3380/181",
+      "compiled": "4064a00000000000",
+      "exported": "4064a00000000000"
+    },
+    {
+      "key": "skill.3380/275",
+      "compiled": "3ff0000000000000",
+      "exported": "3ff0000000000000"
+    },
+    {
+      "key": "skill.3380/280",
+      "compiled": "4014000000000000",
+      "exported": "4014000000000000"
+    },
+    {
+      "key": "skill.3380/440",
+      "compiled": "c034000000000000",
+      "exported": "c034000000000000"
+    },
+    {
+      "key": "skill.3386/161",
+      "compiled": "3f847ae147ae147b",
+      "exported": "3f847ae147ae147b"
+    },
+    {
+      "key": "skill.3386/180",
+      "compiled": "4064c00000000000",
+      "exported": "4064c00000000000"
+    },
+    {
+      "key": "skill.3386/181",
+      "compiled": "4064a00000000000",
+      "exported": "4064a00000000000"
+    },
+    {
+      "key": "skill.3386/275",
+      "compiled": "3ff0000000000000",
+      "exported": "3ff0000000000000"
+    },
+    {
+      "key": "skill.3386/280",
+      "compiled": "4010000000000000",
+      "exported": "4010000000000000"
+    },
+    {
+      "key": "skill.3386/434",
+      "compiled": "4034000000000000",
+      "exported": "4034000000000000"
+    },
+    {
+      "key": "skill.3402/161",
+      "compiled": "3f847ae147ae147b",
+      "exported": "3f847ae147ae147b"
+    },
+    {
+      "key": "skill.3402/180",
+      "compiled": "4064a00000000000",
+      "exported": "4064a00000000000"
+    },
+    {
+      "key": "skill.3402/181",
+      "compiled": "4064c00000000000",
+      "exported": "4064c00000000000"
+    },
+    {
+      "key": "skill.3402/275",
+      "compiled": "3ff0000000000000",
+      "exported": "3ff0000000000000"
+    },
+    {
+      "key": "skill.3402/280",
+      "compiled": "4010000000000000",
+      "exported": "4010000000000000"
+    },
+    {
+      "key": "skill.3402/452",
+      "compiled": "c034000000000000",
+      "exported": "c034000000000000"
+    },
+    {
+      "key": "skill.3410/161",
+      "compiled": "3f847ae147ae147b",
+      "exported": "3f847ae147ae147b"
+    },
+    {
+      "key": "skill.3410/180",
+      "compiled": "4064a00000000000",
+      "exported": "4064a00000000000"
+    },
+    {
+      "key": "skill.3410/181",
+      "compiled": "4064c00000000000",
+      "exported": "4064c00000000000"
+    },
+    {
+      "key": "skill.3410/182",
+      "compiled": "40aa940000000000",
+      "exported": "40aa940000000000"
+    },
+    {
+      "key": "skill.3410/183",
+      "compiled": "40aa740000000000",
+      "exported": "40aa740000000000"
+    },
+    {
+      "key": "skill.3410/275",
+      "compiled": "4008000000000000",
+      "exported": "4008000000000000"
+    },
+    {
+      "key": "skill.3410/277",
+      "compiled": "4010000000000000",
+      "exported": "4010000000000000"
+    },
+    {
+      "key": "skill.3410/278",
+      "compiled": "4010000000000000",
+      "exported": "4010000000000000"
+    },
+    {
+      "key": "skill.3410/280",
+      "compiled": "4008000000000000",
+      "exported": "4008000000000000"
+    },
+    {
+      "key": "skill.3410/434",
+      "compiled": "402e000000000000",
+      "exported": "402e000000000000"
+    }
+  ]
+}

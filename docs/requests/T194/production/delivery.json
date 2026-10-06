@@ -1,0 +1,30 @@
+{
+  "production": "7f58cc84f4f353d15c7084ab7f792be21e60c6f3",
+  "base": "a899085ca2b20e9102c53bfe8bc1015ae596176b",
+  "tree": "8ee326f74c6dd0facbdf9b364d3abbaca97715d3",
+  "worktree": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/validation/T180-newfitlab-5/author",
+  "source_stopped": true,
+  "public_cases": [483, 17482, 25266],
+  "public_hulls": [587, 17478, 587],
+  "public_roots": 662,
+  "public_seconds": 1.875,
+  "public_receipt": "docs/requests/T900/mining-sources/round2/public.receipt.json",
+  "compile_seconds": {"Admission": 5.187, "Host": 3.156},
+  "compile_warnings": 0,
+  "compile_errors": 0,
+  "original_physical_receipt_sha256": {
+    "public.receipt.json": "3882ac9b81bec62973a16fc5b7f7b7c4ea7b405fda76f81dc3e6a67231864e01",
+    "Admission.build.round2.json": "a7b82922ee5ae52b1c45b476e00e3b73ad7d175ac2e9e5e211f0577dce5a95cc",
+    "Host.build.round2.json": "de2fb6e0eba47951355ccbca46e825f0f87e4081288ad4a891f825be6b2baeeb"
+  },
+  "preserved_original_compile_failure": {
+    "receipt": "Admission.build.json",
+    "errors": "5 CS0246 from missing static-data namespace import",
+    "helper_blob": "624050807bed356ca44051cff97965063a758ab9",
+    "reachable_ref": "refs/ao/newfitlab-5/t194-first-compile-source",
+    "repair": "add using NEngine.Admission.EveStaticData only"
+  },
+  "independent_native_tests": "pending tester3",
+  "runtime_projection": "not implemented",
+  "product_acceptance": false
+}
