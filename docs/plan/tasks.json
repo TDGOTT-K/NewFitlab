@@ -5555,6 +5555,210 @@
       "handoff"
     ]
   }
+,
+  {
+    "id": "T180",
+    "coordination": "ao",
+    "kind": "execution",
+    "work_kind": "implementation",
+    "title": "Ordinary24241 combat-drone skill no-target closure",
+    "card": "docs/tasks/T180.md",
+    "depends": [
+      "T179",
+      "T113",
+      "T114",
+      "T127",
+      "T131",
+      "T151",
+      "T153",
+      "T136",
+      "T134",
+      "T165",
+      "T176",
+      "T170"
+    ],
+    "consumes": {
+      "T113": {
+        "paths": [
+          "src/NEngine.Admission/EveStaticData/",
+          "tests/NEngine.Integration.Tests/EveStaticData/StaticDataFixture.cs",
+          "tests/fixtures/eve-static-data/"
+        ],
+        "allow_candidate": false
+      },
+      "T114": {
+        "paths": [
+          "src/NEngine.Admission/NativeFitting/Input/",
+          "src/NEngine.Admission/NativeFitting/Instances/",
+          "tests/NEngine.Integration.Tests/NativeFitting/Input/InstanceFixture.cs"
+        ],
+        "allow_candidate": false
+      },
+      "T127": {
+        "paths": [
+          "tests/NEngine.Integration.Tests/NativeFitting/Reference/FrozenFitReference.cs"
+        ],
+        "allow_candidate": false
+      },
+      "T131": {
+        "paths": [
+          "src/NEngine.Admission/NativeFitting/Effects/Selectors/EveDeclarativeSelector.cs",
+          "src/NEngine.Admission/NativeFitting/Effects/ImperativeSkills/EveImperativeMissileSkills.cs",
+          "src/NEngine.Admission/NativeFitting/Graph/EveNativeGraphIdentity.cs",
+          "tests/NEngine.Integration.Tests/NativeFitting/Reference/ReferenceProjection.cs"
+        ],
+        "allow_candidate": false
+      },
+      "T151": {
+        "paths": [
+          "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinarySkillDiagnostics.cs"
+        ],
+        "allow_candidate": false
+      },
+      "T153": {
+        "paths": [
+          "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectModels.cs"
+        ],
+        "allow_candidate": false
+      },
+      "T136": {
+        "paths": [
+          "src/NEngine.Admission/NativeFitting/Graph/EveNativeGraphAdmission.cs",
+          "src/NEngine.Admission/NativeFitting/Graph/EveNativeGraphModels.cs",
+          "src/NEngine.Admission/NativeFitting/Graph/Explanation/EveNativeQueryExplanation.cs"
+        ],
+        "allow_candidate": false
+      },
+      "T134": {
+        "paths": [
+          "src/NEngine.Dogma/DogmaModel.cs"
+        ],
+        "allow_candidate": false
+      },
+      "T165": {
+        "paths": [
+          "src/NEngine.Admission/NativeFitting/Graph/Conditional/",
+          "src/NEngine.Admission/NativeFitting/Graph/EveNativeQuery.cs",
+          "src/NEngine.Admission/NativeFitting/Graph/Qualification/EveNativeQuery.Qualification.cs",
+          "src/NEngine.Admission/NativeFitting/Graph/Qualification/EveNativeQualificationRootPlan.cs",
+          "src/NEngine.Admission/NativeFitting/Graph/Qualification/EveNativeQualificationSession.cs",
+          "src/NEngine.Admission/NativeFitting/Graph/Explanation/EveNativeQuery.Explain.cs"
+        ],
+        "allow_candidate": false
+      },
+      "T176": {
+        "paths": [
+          "src/NEngine.Host/Static/Ordinary/EveOrdinaryStaticService.cs"
+        ],
+        "allow_candidate": false
+      },
+      "T170": {
+        "paths": [
+          "src/NEngine.Host/Static/Ordinary/Output/EveOrdinaryStaticOutput.cs",
+          "src/NEngine.Host/Static/Ordinary/Output/EveOrdinaryStaticExplanationOutput.cs"
+        ],
+        "allow_candidate": false
+      },
+      "T179": {
+        "paths": [
+          "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectDispatch.cs",
+          "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectApplication.cs",
+          "src/NEngine.Admission/NativeFitting/Effects/Declarative/EveDeclarativeEffectModels.cs"
+        ],
+        "allow_candidate": true
+      }
+    },
+    "ao_roles": {
+      "producer": [
+        "src/NEngine.Admission/NativeFitting/Effects/ImperativeSkills/EveImperativeCombatDroneSkills.cs",
+        "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectDispatch.cs",
+        "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectApplication.cs",
+        "src/NEngine.Admission/NativeFitting/Effects/Declarative/EveDeclarativeEffectModels.cs",
+        "docs/specs/native-imperative-combat-drone-skill-no-target.md",
+        "docs/requests/T180/production/"
+      ],
+      "tester": [
+        "tests/NEngine.Integration.Tests/NativeFitting/CombatDroneSkillNoTargets/CombatDroneNoTargetFixture.cs",
+        "tests/NEngine.Integration.Tests/NativeFitting/CombatDroneSkillNoTargets/CombatDroneNoTargetReferenceTests.cs",
+        "tests/NEngine.Integration.Tests/NativeFitting/CombatDroneSkillNoTargets/CombatDroneNoTargetBoundaryTests.cs",
+        "tests/NEngine.Integration.Tests/NativeFitting/CombatDroneSkillNoTargets/CombatDroneNoTargetHostTests.cs",
+        "tests/NEngine.Integration.Tests/NativeFitting/CombatDroneSkillNoTargets/CombatDroneNoTargetComparisons.cs",
+        "docs/requests/T180/testing/"
+      ]
+    },
+    "read": [
+      "AGENTS.md",
+      "LEDGER.json",
+      "docs/WORKFLOW.md",
+      "docs/ACCEPTANCE.md",
+      "docs/tasks/T180.md",
+      "docs/requests/T180/execution-contract.md",
+      "docs/specs/native-ordinary-effect-application.md",
+      "docs/specs/native-explicit-graph.md",
+      "src/NEngine.Admission/EveStaticData/EveStaticDataModels.cs",
+      "src/NEngine.Admission/NativeFitting/Instances/EveFitInstancePlan.cs",
+      "src/NEngine.Admission/NativeFitting/Instances/EveFitInstanceBuilder.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectDispatch.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectApplication.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/Declarative/EveDeclarativeEffectModels.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/Declarative/EveDeclarativeEffectExpansion.cs",
+      "src/NEngine.Dogma/DogmaModel.cs",
+      "src/NEngine.Host/Static/Ordinary/EveOrdinaryStaticService.cs",
+      "tests/NEngine.Integration.Tests/EveStaticData/StaticDataFixture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Input/InstanceFixture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Reference/FrozenFitReference.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/Selectors/EveDeclarativeSelector.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/ImperativeSkills/EveImperativeMissileSkills.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinarySkillDiagnostics.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectModels.cs"
+    ],
+    "oracle_read": [
+      "oracle/raw/src/src/NEngine.Core/Dogma/EveFitting.cs",
+      "oracle/raw/src/src/NEngine.Core/Dogma/DogmaGraph.cs"
+    ],
+    "machine_read": [
+      "tests/fixtures/eve-static-data/"
+    ],
+    "write": [
+      "src/NEngine.Admission/NativeFitting/Effects/ImperativeSkills/EveImperativeCombatDroneSkills.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectDispatch.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectApplication.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/Declarative/EveDeclarativeEffectModels.cs",
+      "docs/specs/native-imperative-combat-drone-skill-no-target.md",
+      "docs/requests/T180/production/",
+      "tests/NEngine.Integration.Tests/NativeFitting/CombatDroneSkillNoTargets/CombatDroneNoTargetFixture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/CombatDroneSkillNoTargets/CombatDroneNoTargetReferenceTests.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/CombatDroneSkillNoTargets/CombatDroneNoTargetBoundaryTests.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/CombatDroneSkillNoTargets/CombatDroneNoTargetHostTests.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/CombatDroneSkillNoTargets/CombatDroneNoTargetComparisons.cs",
+      "docs/requests/T180/testing/"
+    ],
+    "outputs": [
+      "src/NEngine.Admission/NativeFitting/Effects/ImperativeSkills/EveImperativeCombatDroneSkills.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectDispatch.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectApplication.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/Declarative/EveDeclarativeEffectModels.cs",
+      "docs/specs/native-imperative-combat-drone-skill-no-target.md",
+      "tests/NEngine.Integration.Tests/NativeFitting/CombatDroneSkillNoTargets/CombatDroneNoTargetFixture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/CombatDroneSkillNoTargets/CombatDroneNoTargetReferenceTests.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/CombatDroneSkillNoTargets/CombatDroneNoTargetBoundaryTests.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/CombatDroneSkillNoTargets/CombatDroneNoTargetHostTests.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/CombatDroneSkillNoTargets/CombatDroneNoTargetComparisons.cs",
+      "docs/requests/T180/testing/plan.md",
+      "docs/requests/T180/testing/verdict.md",
+      "docs/requests/T180/testing/receipt-index.json",
+      "docs/requests/T180/testing/lineage.json",
+      "docs/requests/T180/testing/producer-delivery.json",
+      "docs/requests/T180/testing/producer-evidence-binding.json"
+    ],
+    "read_budget_bytes": 300000,
+    "session_timeout_seconds": 18000,
+    "suites": [
+      "build",
+      "dotnet",
+      "handoff"
+    ]
+  }
 ],
 "suites": {
   "build": {
