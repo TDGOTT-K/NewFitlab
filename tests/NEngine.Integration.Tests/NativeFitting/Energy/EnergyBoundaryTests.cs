@@ -37,7 +37,11 @@ public sealed class EnergyBoundaryTests
         {
             if (field == "name") row[field] = "differentEnergy";
             else if (field.EndsWith("ID", StringComparison.Ordinal)) row[field] = 105;
-            else if (field == "modifierInfo") row[field] = new JsonArray(new JsonObject());
+            else if (field == "modifierInfo") row[field] = new JsonArray(new JsonObject
+            {
+                ["domain"] = "itemID", ["func"] = "ItemModifier", ["modifyingAttributeID"] = 97,
+                ["modifiedAttributeID"] = 97, ["operation"] = 2
+            });
             else if (field == "isOffensive") row[field] = false;
             else row[field] = true;
         });
