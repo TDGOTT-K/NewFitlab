@@ -67,11 +67,22 @@ public sealed class TargetedEwarTests
             f.Admit();
             var actual = EveOrdinaryEffectApplication.CompileWithInstallation(f.Plan, f.Data); f.Actual = actual;
             Assert.Null(actual.Error); TargetedEwarComparisons.NoTargetEdges(f, actual.Plan!);
-            // Full fitting deliberately has the distinct, frozen Project value policy.
-            var error = Assert.Throws<EngineException>(() => f.Observe());
-            Assert.Equal("EVE_EWAR_VALUE", error.Code);
-            Assert.Equal("Invalid fitted targeted-effect parameters.", error.Message);
-            Assert.Null(error.Details); Assert.Null(error.Issues);
+            // Frozen evaluation applies the existing -100 attribute bound before Project.
+            if (strength == -101d)
+            {
+                var (bounded, plan, _) = TargetedEwarComparisons.Compare(f);
+                Assert.Empty(bounded.Analysis.Errors); Assert.Empty(bounded.Analysis.Warnings);
+                TargetedEwarComparisons.NoTargetEdges(f, plan);
+                EveStaticData.StaticDataFixture.Bits(-100d, bounded.Analysis.Ewar["ewar"].StrengthPercent);
+            }
+            else
+            {
+                // Other finite source-valid controls violate the distinct later Project value policy.
+                var error = Assert.Throws<EngineException>(() => f.Observe());
+                Assert.Equal("EVE_EWAR_VALUE", error.Code);
+                Assert.Equal("Invalid fitted targeted-effect parameters.", error.Message);
+                Assert.Null(error.Details); Assert.Null(error.Issues);
+            }
         });
 
     [Fact]
