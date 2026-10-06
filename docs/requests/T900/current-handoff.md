@@ -58,3 +58,7 @@ NewFitlab-storage-recovery-20261007-0122/T191-testing-runtime：9523files/269481
 build6.203s零警告错误；新增runtime+run63436095bytes，完整Records/Data链接SHA/长度相同。
 只消费此一例；跨case复用、其余116例与完整117未验证。179增量/代表仍待审；
 上述窄范围不解除其他native/store/fullstage暂停。195 Host零Edits复用原store，runner输出预算待落实。
+191 c1完整warnings/2Errors增量、3df恢复非pilot声明Single/Same已静态审；c1 build7.312s零警告错误，
+这些额外assert未native，不拼入7dea代表。Runner total-only计数门槛需补passed/executed/zeroSkip。
+清理不扩扫描：1018白名单仅reserv，extra261仅精确叶候选，父root/evidence/unlisted全保；
+须另核已完成success/无reader，只有store+zip或无failurefile不能证明成功。本session未删/搬。
