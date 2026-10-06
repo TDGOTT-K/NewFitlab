@@ -40,7 +40,20 @@ public sealed class ScannerBoundaryTests
                 else r[field] = 999;
             });
             f.Edit("typeDogma", type, r => Attribute(r, 6)["value"] = -1d);
-            Failure(f, "STATIC_SCANNER_METADATA", Metadata);
+            if (field == "effectCategoryID")
+            {
+                f.Admit(); var reference = f.Observe();
+                var actual = EveOrdinaryEffectApplication.CompileWithInstallation(f.Plan, f.Data);
+                f.Actual = actual;
+                Assert.Null(actual.Plan); Assert.Equal("MODULE_ACTIVE_STATE_UNRESOLVED", actual.Error!.Code);
+                Assert.Equal("EVE_COMPILE_COVERAGE", reference.Failure!.Code);
+                ScannerComparisons.Coverage(reference.Analysis, actual);
+                var scanner = Assert.Single(actual.Coverage,
+                    c => c.SourceId == "module.scanner" && c.EffectId == f.Effect);
+                Assert.Equal(EveOrdinaryEffectState.InactiveState, scanner.State);
+                Assert.Null(scanner.Error);
+            }
+            else Failure(f, "STATIC_SCANNER_METADATA", Metadata);
         });
 
     [Theory]
@@ -123,7 +136,9 @@ public sealed class ScannerBoundaryTests
     public void Module_group_is_part_of_the_source_signature(int type)
         => new ScannerFixture(type).Check(f =>
         {
-            f.Edit("types", type, r => r["groupID"] = type == 442 ? 48 : 47);
+            var group = type == 442 ? 48 : 47;
+            f.IncludeGroup(group);
+            f.Edit("types", type, r => r["groupID"] = group);
             Failure(f, "STATIC_SCANNER_METADATA", Metadata);
         });
 

@@ -122,6 +122,14 @@ internal sealed class ScannerFixture
             + row.GetRawText() + "\n");
     }
 
+    internal void IncludeGroup(int id)
+    {
+        var store = FrozenStore.Value;
+        var group = store.Read("groups", id);
+        Add("groups", group);
+        Add("categories", store.Read("categories", group.GetProperty("categoryID").GetInt32()));
+    }
+
     internal void Check(Action<ScannerFixture> assertions)
     {
         try { assertions(this); }
