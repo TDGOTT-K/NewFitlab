@@ -1,0 +1,44 @@
+{
+  "command": [
+    "D:\\AI\\GPT6\\N号引擎-维护-0.201-r45\\.tools\\dotnet\\dotnet.exe",
+    "exec",
+    "--runtimeconfig",
+    "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-5\\docs\\requests\\T900\\rolling-source-preflight\\D-combat-drone-no-target\\run-6beda276907143e2a3b27e7910d0a182\\binary\\PublicCombatDrone.runtimeconfig.json",
+    "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T180-newfitlab-5\\author\\docs\\requests\\T185\\production\\PublicEnergy.dll",
+    "D:\\AI\\GPT6\\N号引擎-维护-0.201-r45\\artifacts\\sde-mutation-index-002",
+    "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-5\\docs\\requests\\T900\\rolling-source-preflight\\D-combat-drone-no-target\\run-6beda276907143e2a3b27e7910d0a182\\requests\\original.json",
+    "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T180-newfitlab-5\\author\\docs\\requests\\T185\\production",
+    "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-5\\docs\\requests\\T900\\rolling-source-preflight\\D-combat-drone-no-target\\run-6beda276907143e2a3b27e7910d0a182\\binary\\NEngine.Core.dll"
+  ],
+  "result": {
+    "exit_code": 0,
+    "timed_out": false,
+    "seconds": 1.625,
+    "executable": "D:\\AI\\GPT6\\N号引擎-维护-0.201-r45\\.tools\\dotnet\\dotnet.exe"
+  },
+  "slot": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\5d114cd69933452c9339f4922a6c7431.json",
+  "base": "77c913598b15ce7326c68ea47a7e791ce047c726",
+  "protected_hashes": {
+    "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-5\\docs\\requests\\T900\\rolling-source-preflight\\D-combat-drone-no-target\\run-6beda276907143e2a3b27e7910d0a182\\binary\\NEngine.Core.dll": "6ffe406ff9278a4dee36c6cc1e60bf7dfbce9bedd0a7daa2bc86f46a89cff31f",
+    "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-5\\docs\\requests\\T900\\rolling-source-preflight\\D-combat-drone-no-target\\run-6beda276907143e2a3b27e7910d0a182\\binary\\NEngine.Core.pdb": "e153023c0dc941a3c6995e159ffaaef4775c63761b07b761ef3eaa6a05a88852",
+    "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-5\\docs\\requests\\T900\\rolling-source-preflight\\D-combat-drone-no-target\\run-6beda276907143e2a3b27e7910d0a182\\requests\\original.json": "41dc33c49d449d13bdc0338dccbf25ac0cddfd53ad9ea095a685074a513f4ecc",
+    "D:\\AI\\GPT6\\N号引擎-维护-0.201-r45\\artifacts\\sde-mutation-index-002\\manifest.json": "053663989f5c02917327b96825fbeb0b7610fd8a63b982b5716b0b027afb1519"
+  },
+  "observer_source_sha256": "35afe47f2812b199e99adcfa12a03d09f16a4fac9692cde3ef7b681777ae3c28",
+  "observer_binary_sha256": "7b8d1d3093549e369988a3b55d15b17dccc86b5e6ead58b1ddc8a2668e65329b",
+  "store_source": {
+    "schemaVersion": 1,
+    "dataset": "eve-online-sde",
+    "buildNumber": 3503375,
+    "releaseDate": "2026-09-10T11:09:04Z",
+    "format": "jsonl-zip",
+    "sourceUrl": "https://developers.eveonline.com/static-data/tranquility/eve-online-static-data-3503375-jsonl.zip",
+    "releaseMetadataUrl": "https://developers.eveonline.com/static-data/tranquility/latest.jsonl",
+    "bytes": 99102935,
+    "sha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+    "sha256Provenance": "locally computed from the complete download; not a publisher signature",
+    "zipEntries": 102,
+    "expandedBytes": 579121977
+  },
+  "protected_unchanged": true
+}

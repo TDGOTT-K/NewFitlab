@@ -1,0 +1,32 @@
+{
+  "task": "T185",
+  "production": "3329d315e232776fad5cf821edfd14ad81069eed",
+  "base": "77c913598b15ce7326c68ea47a7e791ce047c726",
+  "tree": "9bf855a65a06cdb407ce7980441ab0d09363bd03",
+  "worktree": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/validation/T180-newfitlab-5/author",
+  "source_stopped": true,
+  "production_paths": [
+    "src/NEngine.Admission/NativeFitting/Effects/Energy/EveOrdinaryEnergy.cs",
+    "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectDispatch.cs",
+    "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectApplication.cs",
+    "docs/specs/native-ordinary-energy-sources.md"
+  ],
+  "compiled_source_state": "uncommitted T185 delta on base; identical bytes committed as production",
+  "public_cases": [529, 533, 530],
+  "public_roots": 642,
+  "public_seconds": 1.625,
+  "compile_seconds": {"Admission": 5.281, "Host": 3.468},
+  "compile_warnings": 0,
+  "compile_errors": 0,
+  "receipt_sha256": {
+    "public.receipt.json": "98cb4a2743817f1a69ba8d15bad8f62d9bf374dcdce05f263e647f32d0fc3f5d",
+    "public.receipt.log": "f9e38f06f0f5b6879ec88ee6d4d567162758e97a5e8066daedcc2188d43e22c5",
+    "Admission.build.round2.json": "8099021e792653f1e77249d6145bd71ee668dc20b840569616b4a0fe73753cb1",
+    "Admission.build.round2.log": "05139d1a06a33cc194f00383ea18f913a1de641a6c7e21bc614f653c2b0f0d7e",
+    "Host.build.round2.json": "ddec1ae14c69e602a63e9480408985c2e3d49034823716ff6de71920ecf34216",
+    "Host.build.round2.log": "fea7ca19dc8241de1089228fcce989d25351ccae9f0a602fd2fb3c5f611bf7fd"
+  },
+  "independent_native_tests": "pending tester4",
+  "runtime_projection": "not implemented",
+  "product_acceptance": false
+}
