@@ -1,0 +1,100 @@
+using NEngine.Kernel.Determinism;
+using NEngine.Kernel.Runtime;
+
+namespace NEngine.Rules.Eve.Combat;
+
+/// <summary>
+/// Immutable admitted combat world. Entities are numbered by Admission: ships first in ordinal order of
+/// their external id, then fitted modules in (ship, module id) ordinal order. That numbering IS the frozen
+/// iteration order, so rules use entity indices as order keys and never sort strings at runtime.
+/// Shared by every module; never copied or mutated after admission. Only NEngine.Admission constructs it.
+/// </summary>
+public sealed class CombatDefinition
+{
+    private readonly ShipDefinition[] ships;
+    private readonly FittedModule[] modules;
+
+    internal CombatDefinition(ulong seed, ShipDefinition[] ships, FittedModule[] modules)
+    {
+        Seed = seed;
+        this.ships = ships;
+        this.modules = modules;
+    }
+
+    public ulong Seed { get; }
+    public ReadOnlySpan<ShipDefinition> Ships => ships;
+    public ReadOnlySpan<FittedModule> Modules => modules;
+    public int EntityCount => Ships.Length + Modules.Length;
+    public EntityId Ship(int ordinal) => new(ordinal, 0);
+    public EntityId Module(int ordinal) => new(Ships.Length + ordinal, 0);
+    public bool IsShip(EntityId entity) => entity.Index < Ships.Length;
+    public ref readonly FittedModule ModuleOf(EntityId entity) => ref Modules[entity.Index - Ships.Length];
+
+    /// <summary>External identity for outputs and projections (cold path).</summary>
+    public string Name(EntityId entity) => entity == EntityId.None ? ""
+        : IsShip(entity) ? Ships[entity.Index].Id : ModuleOf(entity).Id;
+}
+
+/// <summary>Initial and static per-ship values, already compiled from the fitting by the static pipeline.</summary>
+public sealed class ShipDefinition
+{
+    private readonly int[] lockedTargets;
+
+    internal ShipDefinition(string id, string team, Vec3 position, Vec3 velocity,
+        double signatureRadius, double lockRange, double damageTakenMultiplier,
+        RechargeDefinition capacitor, double capacitorAmount, RechargeDefinition shieldRecharge,
+        LayerDefinition shield, LayerDefinition armor, LayerDefinition hull, int[] lockedTargets)
+    {
+        Id = id;
+        Team = team;
+        Position = position;
+        Velocity = velocity;
+        SignatureRadius = signatureRadius;
+        LockRange = lockRange;
+        DamageTakenMultiplier = damageTakenMultiplier;
+        Capacitor = capacitor;
+        CapacitorAmount = capacitorAmount;
+        ShieldRecharge = shieldRecharge;
+        Shield = shield;
+        Armor = armor;
+        Hull = hull;
+        this.lockedTargets = lockedTargets;
+    }
+
+    public string Id { get; }
+    public string Team { get; }
+    public Vec3 Position { get; }
+    public Vec3 Velocity { get; }
+    public double SignatureRadius { get; }
+    public double LockRange { get; }
+    public double DamageTakenMultiplier { get; }
+    public RechargeDefinition Capacitor { get; }
+    public double CapacitorAmount { get; }
+    public RechargeDefinition ShieldRecharge { get; }
+    public LayerDefinition Shield { get; }
+    public LayerDefinition Armor { get; }
+    public LayerDefinition Hull { get; }
+    public ReadOnlySpan<int> LockedTargets => lockedTargets;
+}
+
+public readonly record struct RechargeDefinition(double Capacity, double RechargeSeconds);
+
+public readonly record struct LayerDefinition(double Capacity, double Hitpoints, DamageVector Resonances);
+
+public enum ModuleKind : byte { Turret, LocalRepair }
+
+/// <summary>
+/// One fitted module. Kind-specific fields are only read by the owning module. Values are the frozen
+/// engine's sampled capabilities (Capabilities.Abilities[id]) because no effects modify them in this slice.
+/// </summary>
+public readonly record struct FittedModule(
+    string Id, int Ship, ModuleKind Kind, bool Active, int Target,
+    double Damage, long CycleUs, double Range, double CapacitorCost,
+    DamageVector Profile, double Tracking, double SignatureResolution, double Falloff,
+    int Ammo, int AmmoPerActivation, int ReloadCapacity, long ReloadDurationUs, bool AutomaticReload,
+    int ReloadReserve, RepairLayer RepairLayer, double RepairAmount, bool RepairAtEnd, CompiledSampleKey? HitSample)
+{
+    public bool HasTarget => Target >= 0;
+}
+
+public enum RepairLayer : byte { Shield, Armor, Hull }

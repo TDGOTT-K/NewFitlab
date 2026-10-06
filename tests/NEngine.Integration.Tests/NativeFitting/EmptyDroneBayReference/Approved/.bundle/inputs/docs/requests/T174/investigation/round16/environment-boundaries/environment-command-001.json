@@ -1,0 +1,33 @@
+{
+  "argv": [
+    "git",
+    "-C",
+    "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3",
+    "rev-parse",
+    "--git-common-dir"
+  ],
+  "exit_code": 0,
+  "timed_out": false,
+  "streams": {
+    "stdout": {
+      "available": true,
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\docs\\requests\\T174\\investigation\\round16\\environment-boundaries\\environment-command-001.stdout.bin",
+      "bytes": 32,
+      "sha256": "042e38bafc4953a806ff7919ca15833e8f819b14e85a0d6fea668833e2c2fe92"
+    },
+    "stderr": {
+      "available": true,
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\docs\\requests\\T174\\investigation\\round16\\environment-boundaries\\environment-command-001.stderr.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "log_encoding": null,
+  "log_stream_order": [
+    "stdout",
+    "stderr"
+  ],
+  "log_complete": true,
+  "seconds": 0.016,
+  "acceptance_evidence": false
+}

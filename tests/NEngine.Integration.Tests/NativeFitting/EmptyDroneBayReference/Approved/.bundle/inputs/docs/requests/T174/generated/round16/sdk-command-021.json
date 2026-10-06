@@ -1,0 +1,36 @@
+{
+  "argv": [
+    "D:\\AI\\GPT6\\N号引擎-维护-0.201-r45\\.tools\\dotnet\\dotnet.exe",
+    "msbuild",
+    "src/NEngine.Admission/NEngine.Admission.csproj",
+    "-preprocess:D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\docs\\requests\\T174\\generated\\round16\\preprocess-1.xml",
+    "-nologo",
+    "-nr:false",
+    "-p:Configuration=Release",
+    "-p:CustomAfterMicrosoftCommonTargets=D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\docs\\requests\\T174\\compiler-inputs.targets"
+  ],
+  "exit_code": 0,
+  "timed_out": false,
+  "streams": {
+    "stdout": {
+      "available": true,
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\docs\\requests\\T174\\generated\\round16\\sdk-command-021.stdout.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "available": true,
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\docs\\requests\\T174\\generated\\round16\\sdk-command-021.stderr.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "log_encoding": null,
+  "log_stream_order": [
+    "stdout",
+    "stderr"
+  ],
+  "log_complete": true,
+  "seconds": 0.469,
+  "acceptance_evidence": false
+}

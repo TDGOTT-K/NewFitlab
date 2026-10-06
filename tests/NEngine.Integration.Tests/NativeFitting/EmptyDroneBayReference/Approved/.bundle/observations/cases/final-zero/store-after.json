@@ -1,0 +1,82 @@
+[
+  {
+    "Path": "data/categories.jsonl",
+    "Bytes": 2290,
+    "Sha256": "29545c2aeda3af01d4394dfc4c60e0c2a5af04f63647e5019e8ae190e410427c"
+  },
+  {
+    "Path": "data/coverage.json",
+    "Bytes": 532519,
+    "Sha256": "73c88c42f18825e809040b01a06adeaee1e3860ab8665fa64bd24fdf8408636a"
+  },
+  {
+    "Path": "data/dogmaAttributes.jsonl",
+    "Bytes": 504890,
+    "Sha256": "bc5fbbb30818ddd87c440fd4a819b89ccd08acee458acea70d5926eb10002334"
+  },
+  {
+    "Path": "data/dogmaEffects.jsonl",
+    "Bytes": 568836,
+    "Sha256": "90dafb100dad4e66224b8b81f1715ac65d7061ebdae1fe0cb84eab889a0413a8"
+  },
+  {
+    "Path": "data/dogmaUnits.jsonl",
+    "Bytes": 16675,
+    "Sha256": "efcdada19c390588fce4f336d52a7f9e2e00a47e7366a683465ff1ea4441ea52"
+  },
+  {
+    "Path": "data/dynamicItemAttributes.jsonl",
+    "Bytes": 19593,
+    "Sha256": "6186a911993b3fdd000704d0398840cd9b116646f14efb85b700dcab38d2ea10"
+  },
+  {
+    "Path": "data/fighterAbilities.jsonl",
+    "Bytes": 17570,
+    "Sha256": "9fa2efb64f72754b94759b0fb15812f9d0265b7e233d9d86d8d5883090280fc1"
+  },
+  {
+    "Path": "data/fighterAbilitiesByType.jsonl",
+    "Bytes": 1705,
+    "Sha256": "71df772fb2b5296a448d895ab1090a43a8a57b7b7faba344869b0bfb909090d5"
+  },
+  {
+    "Path": "data/groups.jsonl",
+    "Bytes": 69631,
+    "Sha256": "a9bbbc47390ba000dbecb356f261e7093e67fd02d08738bea4a0297cb477052d"
+  },
+  {
+    "Path": "data/index.json",
+    "Bytes": 668412,
+    "Sha256": "e94aa614a672e9e31a2607bca98a46e7666c49a7caad6914227ee4bb49ac11cf"
+  },
+  {
+    "Path": "data/manifest.json",
+    "Bytes": 2796,
+    "Sha256": "64d8e2e34be436ce5a9042b7ef27ff1ec28fc2d841032105616d73dd4aa8755d"
+  },
+  {
+    "Path": "data/metaGroups.jsonl",
+    "Bytes": 5591,
+    "Sha256": "74ab4d3432be6dc36aa6a072f2ea914aa9588fc4efe9dee9d8005f49d7bc6485"
+  },
+  {
+    "Path": "data/typeBonus.jsonl",
+    "Bytes": 207330,
+    "Sha256": "d903f3285fe894a8079650e533c4c9cf4eec448680a1ff08a60fe7812e2c9d52"
+  },
+  {
+    "Path": "data/typeDogma.jsonl",
+    "Bytes": 903762,
+    "Sha256": "6864aeda87a0298fc9aa06c75c5f26787a11f02e94fe563e4c6588af8abbf0be"
+  },
+  {
+    "Path": "data/types.jsonl",
+    "Bytes": 3842791,
+    "Sha256": "5b6c0ee18fb8b4d47fc9d803c07c5d437adc73cf38deefadc54610b3e7589bc9"
+  },
+  {
+    "Path": "fixture.zip",
+    "Bytes": 982700,
+    "Sha256": "1fc2ccb38adb2bb5d2d78b0960bd79b4ff1aa1699ebcb49f8ff6bcf2a630b880"
+  }
+]
