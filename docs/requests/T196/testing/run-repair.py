@@ -70,6 +70,7 @@ def task_bytes():
 
 def native_scope():
     assert args.effective, "No effective repair1 scope supplied; native execution is held."
+    assert args.effective == "dd6b70cdb824ccaa00120bc8407a3908bbea52c3", "Wrong repaironce effective scope."
     entries = json.loads(git(root, "show", args.effective + ":docs/plan/tasks.json"))["tasks"]
     entry = next(e for e in entries if e["id"] == "T196")
     binding = entry["ao_scope"]
@@ -77,7 +78,7 @@ def native_scope():
     assert Path(binding["author_tree"]).resolve() == root.resolve()
     value = binding["native_scope"]
     assert isinstance(value, str) and "580" in value and "expected1" in value
-    assert "repair" in value.casefold() and "f4c27b1" in value and "a6dadf41" in value
+    assert "repaironce" in value.casefold() and "a6dadf41" in value
     assert "not authorized" not in value.casefold() and "prep only" not in value.casefold()
     card = git(root, "show", args.effective + ":" + entry["card"])
     assert "580" in card and "expected1" in card and "repair" in card.casefold()
