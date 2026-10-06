@@ -24,8 +24,18 @@ T196 repaired580 actual8e982e2/tests f4c27b1/runner4757197/effective dd6/indexme
 source与五binaries前后同，580True/cold/online/hull638；原23c7/a6FAIL原SHA保留并分轮。
 prior67889730+log/TRX4067+receipt8653=67902450B；metadata verdict另1537B后67903987B。
 runtime/store/capture新增0，guard/failure/quota/cancel均未触；不推其他130/Host/boundary或196全PASS。
-T196后继至多4原Natural未PASS代表目前仅准备exactkeys/discovery/累计预算，尚未native授权，
-197保持hold，196不进入191–195阶段。
+T196当前AO1条件grant仅一次next4原Natural/hull638：(580,false,false,true)/(40694,true,false,true)/
+(40694,true,true,true)/(40694,false,false,false)，排除已PASS580True/False/True。卡/tasks.native_scope
+与本段的同一有效提交仅开放未来该四例；owner3/原T181author/Burst五CS与自身testing写域不变。
+fixed runner7c089b88/metadata65bcbbad、discoveryb884 exact4/2.750s/source五binariesSame，复用f4/b303。
+incrementreview PASS并真实effectivescope绑定后可正常queue一次expected4/120s/free1GiB/256累计，
+carry67933415+shared64run67108864+64stop67108864+planning1048576=203199719B，launch再次实测。
+7c runnerSHA3537d3f2增量review PASS：266lines/max117，strict4缺counter/畸形/失败/多TRX拒绝，
+b884四exactnames排除已PASS580True/False/True；current五binary实SHA逐项同b303。
+实测taskfiles+旧buildcharges19303464=67933415B，规划余65235737B；source五CS对f4无diff。
+body/diagnostic/marker全四共享64MiB，非每case64；StopOnFail保原exception/captureerror/partial，
+失败/IO/quota/time/stop即停不retry或继续别批，planning1MiB非独立cap、采样非任意输出硬界。
+Boundary/Host/其他Natural/197native/fullstage均hold，196不进入191–195阶段或candidate130PASS。
 
 当前代码含195 source/test独立合流及failure-only完整捕获增量，保留0190及177–190、192–194；
 e76阶段身份不变。191仍待闭合；下一191–195兼容构建/fullstage未启动。
