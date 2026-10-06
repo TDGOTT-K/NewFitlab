@@ -169,8 +169,17 @@ queries[1]；冻结InspectAttributes同样拒duplicate(ItemId,AttributeId)。保
 不能删测试或放宽断言；修复后重新明确窄执行范围，不推production缺陷或自动续B/Host。
 真实失败eac9目录48598337B/45files，无capture-error；完整Actual九字段、一InstancePlan/Data/Records，
 6420records及三个物理fileSHA/PlanData link已核等。此次捕获单Plan，不冒Host独立多Plan实测。
-累计89.21MB不能清零；再加128MiB failure规划及64MiB reserve已超256MiB，后继单case范围须
-重核受控写入余量/预算停incomplete标记并由AO1明确恢复，不按旧规划自动再launch。
+累计89.21MB不能清零；128MiB failure规划加64MiB reserve已超256MiB，AO1已准修后的58919
+exactaffected1，64MiB本轮guard+64MiB停止余量并核累计。a6保duplicatequeries[1]拒绝及两独立
+false/true全部status/bits/origin/identity/order断言，b98 build7.781s/6afd discovery精确1已核。
+e49新增failure writer在未收到该增量前置reviewPASS时已执行；这是前置遗漏，不回写为事前通过。
+原cffd buildactuale49/8.015s/零warnerr/sourceSame/slot9badfinished；actuale49/b92ef331精准58919
+1/1PASS、5.969s/exit0/non-timeout/sourceSame/slot7a7finished，新4147B/累计108146928B已独立核。
+e49 writer事后有界审通过：逐write预留64MiB减64KiB，超限marker+IOException，保capture-error且
+重抛原测试异常；成功路径不触发writer，不影响该1PASS。B/Host仍停，原A3/1FAIL不追改、不补跑。
+写前quota/cancel未实触发；failure文本及fallback64KiB只规划，轮询非任意整run数学硬界。
+runner partial目前仅stop/marker，非quota capture-error或单独execution超时须补识别；已反馈3，
+该source-only缺口未影响本次成功，后继使用前补强，不回写原receipt或重复engine。
 128MiB failure余量仅规划，0.1s采样192guard留64MiB/free1GiB与Job取消未实测数学上界。
 Metadata42/Attribute49/196native仍hold；197不进191–195。
 T198/T200/新fullstage仍hold；新范围只消费各自真实回执，不把窄PASS推成全面恢复。
