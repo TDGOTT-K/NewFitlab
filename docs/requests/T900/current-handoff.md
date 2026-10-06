@@ -31,6 +31,19 @@ main不固定绝对C路径，临时输入路径只由tasklocal显式map引用f52
 新route+lock/identity/summary/count/budget增量review PASS后一次正常queue，不再等新grant。
 carry147792899+全部新prep/build/receipt/binobj；成功2*200000+1Mlog只是规划，failure/cancel未实证。
 此为复用方案source review和实现准备授权，尚非新代码review或enginePASS；其他19/Host9/stage hold。
+T191最终266461add1fa2fe798cdfdc72bb7a02b357e1a2a/selectiondc635c0c接线增量source review PASS：
+仅两个fullsealedkeys显式map，fresh内存ZIP/full12-field SdeSourceLock equal+pinnedmanifest/archiveSHA，
+配置错key/path/hash在Write/Import前失败无fallback；无配置原Import保，fresh SdeStore全部hash验保。
+Admission/liveSame/原Boundary/Reference/publicnative有序断言无diff，实际readonlyReuse/paths/hash/
+newStoreWriteBytes0写summary；普通Import的写字节null，不虚报零。静态PASS不冒engine/取消捕获PASS。
+initialbuildf6a929 actual9ef17.704s，summarybuild1aad actual2667.422s，均exit0/零warnerr/runtime0，
+原两receipt/slots保留；currentDLL4b33f8c7/Admission84cbae绑定。9ef discovery5d0d精确group/directskill2/
+2.781s，selector/InlineData无diff，复用不重discovery/build。任务文件均400/120内、AST及diffcheck通过。
+scope原cb2082两row授权不增加次数；本次卡/native_scope补tasklocal两个精确只读store/ZIP路径，
+effective同提交前瞻生效。priorbeforeselection147810963含closed147789401/audit3498/fixture2193/
+runner178/discoverycode293/build3136+3135/discovery2465/binobjuniquegrowth6664；selection及后继
+净增长按真实bytes另计，success+1400000只是规划，launch再次核账本/free，192whole/32run/256不抬。
+增量review与effective绑定闭合后仅一次expected2/fixture2/capture0/120s正常queue；其他19/Host9/stagehold。
 T191首6 actuala049/C#5acf/index4dbfa593/testa33da935原result/log/TRX/index/audit已独立消费：
 slot4c9e9518finished/errornull，6/6PASS14.141s/exit0/non-timeout/zeroFailSkip/PID36828/head同。
 DLLb543a2cf/Admission84cbae前后同，原六exactnames/summary/ZIP/fullkeys/SHA/byte连续全核。
