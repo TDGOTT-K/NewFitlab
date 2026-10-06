@@ -124,7 +124,7 @@ internal sealed class CloakingSkillReference
         var storage = TestContext.Current.KeyValueStorage;
         if (!storage.TryGetValue(RecordingKey, out var value))
             storage[RecordingKey] = value = new Dictionary<string, Recording>(StringComparer.Ordinal);
-        return (Dictionary<string, Recording>)value;
+        return (Dictionary<string, Recording>)value!;
     }
 
     internal static void Finish(TestResultState? state)
