@@ -6,7 +6,8 @@ internal static class EveOrdinaryEffectDispatch
 {
     internal readonly record struct Classification(EveOrdinaryEffectState State, string? Code = null,
         int? MissileDamageAttribute = null, bool MissileSpecialization = false,
-        EveDeclarativeEffectResult? Propulsion = null, bool CloakingSkill = false, bool CombatDroneSkill = false);
+        EveDeclarativeEffectResult? Propulsion = null, bool CloakingSkill = false, bool CombatDroneSkill = false,
+        EveDeclarativeEffectResult? LocalSensorBoost = null);
     private static Classification Unsupported(string code = "ORDINARY_SPECIAL_CAPABILITY_UNSUPPORTED")
         => new(EveOrdinaryEffectState.Unsupported, code);
 
@@ -18,6 +19,17 @@ internal static class EveOrdinaryEffectDispatch
         if (id == 132 && item.CategoryId == 16) return new(EveOrdinaryEffectState.ExternalSkillState);
         if (id is 12 or 13 or 11 or 2663 or 16 or 40 or 42)
             return new(EveOrdinaryEffectState.InstallationMarker);
+
+        // Frozen local sensor validation precedes inactive handling and uses its own fixed edge producer.
+        if (item.CategoryId == 7 && id == 2670)
+        {
+            var error = EveOrdinaryLocalSensorBoost.Validate(plan, item, reference, effect);
+            if (error is not null)
+                return new(EveOrdinaryEffectState.AppliedStatic, LocalSensorBoost: new(null, error, []));
+            return active ? new(EveOrdinaryEffectState.AppliedStatic,
+                LocalSensorBoost: new(EveDeclarativeEffectPlan.LocalSensorBoost(plan, data, item, effect), null, []))
+                : new(EveOrdinaryEffectState.InactiveState);
+        }
 
         // Frozen dispatch performs these validations BEFORE the ordinary state gate.
         // Until their adapters are implemented, even an inactive source is a capability rejection.
@@ -77,7 +89,7 @@ internal static class EveOrdinaryEffectDispatch
         || item.CategoryId == 7 && (item.GroupId == 53 && id == 10
             || item.GroupId == 862 && id == 101 || item.GroupId == 76 && id == 48
             || item.GroupId == 1770 && id is 6732 or 6733 or 6734 or 6735 or 6736
-            || id is 2670 or 6184 or 6187 or 6197 or 6425 or 6426 or 3380 or 8117 or 8121
+            || id is 6184 or 6187 or 6197 or 6425 or 6426 or 3380 or 8117 or 8121
                 or 39 or 5934 or 6422 or 6423 or 6424 or 6427 or 6470
                 or 7166 or 4 or 26 or 27 or 6185 or 6186 or 6188 or 4936 or 5275 or 6651 or 6652);
 
