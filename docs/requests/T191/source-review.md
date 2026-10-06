@@ -105,4 +105,19 @@ restoration claim. Complete failure capture and all assertions are unchanged; pr
 Reference and monitor runner diff are empty. Original build08ad3f7f actual/head_after1828 exit0/7.140s,
 zero warnings/errors/runtime delta0 and slot5c002 finished/errornull independently read. Bounded review
 PASS sent directly to4 for AO1's exact four-row method selector/expected4/fixture4/capture0/120s/256MiB,
-192MiB total guard/32MiB run guard. No four-case native PASS, cancellation or full117 claim yet.
+192MiB total guard/32MiB run guard. Cancellation and full117 remain unverified.
+
+Actual1828 test8735c527e1e448daaa27043aa2c0f9bd original result/log/nonemptyTRX and slot732023 were
+independently consumed: head_after1828, exact4 executed/passed, all failure/skip/abort/error counters0,
+exit0/non-timeout12.766s, finished/errornull. Four StdOut rows share PID48328 and byte boundaries
+164276313→172740755→181200697→189663623→198126183. Runtime33849870B plus physical run12103B
+=33861973B. Each two-file successful summary/request independently read; all public/native coverage
+counts56 and complete diagnostics are present. Three refusals preserve empty public Errors/Warnings,
+unsupported_static original metadata/attribute Reasons, exact Compile EVE_COMPILE_COVERAGE message/
+nullDetailsIssues and Native noPlan/all-row Source/DeclaredState Same assertions. Civilian zero executes
+the original full public graph/roots/bits success and no-direct-skill/absence/default identity assertions.
+Four distinct real mutations retain independent sealed-content store keys, each one15-file store plus
+zip/seal metadata; current archive SHA matches source lock on all4. Complete Records/Data were hashed
+with strict live identities, explicitly not persisted by successful capture0: no reconstructible full
+raw evidence claim. The previous same-content pair reuse is separately proved, not inferred from these
+different mutations. Four successes do not close remaining original52, full117 or global output bounds.
