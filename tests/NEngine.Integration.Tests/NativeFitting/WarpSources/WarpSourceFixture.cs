@@ -164,7 +164,19 @@ internal sealed class WarpSourceFixture : IDisposable
             "2a25a061f091731cb4dc4db86a076203f0b97aa0ed81fab92d9a023d18320655" =>
                 ("metadata-direct-skill-931c3f2828d94df5b158dfbbdae30540",
                  "50c209bbf838f3f410f58d0c876319f528b7b013a0c5dab5520c8492646e22b1"),
-            _ => throw new InvalidOperationException("Readonly T191 store requires one of the two reviewed full keys.")
+            "e31b4e90eefb8af7f76bba86d60922dbca10969b7243e195ca049e7c14e4a7d6" =>
+                ("stop-6441-name-a3f810b0487e40ff968c14861dce6717",
+                 "f53a8e1816657b241494380662527e0d3f8d87c1eef13fd04ba9719066536ec6"),
+            "dd049c29372ab312c3b1f7dcae4f5543dacb888647989a800e7f1d15a8ee92d2" =>
+                ("stop-6441-effectCategoryID-e0c5f3c0e4d544268dae693ed8bb9fa1",
+                 "0d94ec45addb4e0c6b9c93f9b1e45e1b77cf113b12b98d52046a71925201e6da"),
+            "f98a199bdbba52bd4a397e3a6417e96ef02d5481c463f9ff193da184fbb3f55e" =>
+                ("stop-6441-durationAttributeID-0dd01779407a47909c15e82f13c96ea0",
+                 "ae467e202aa40dca3bf850ce8635668c9b2067dbbebabaac21d2ea615920dd8b"),
+            "6caec3b386e8f8378d50eb5a12ff07fdd9b7f0e35e9147dbe65820bdc6f97945" =>
+                ("stop-6441-rangeAttributeID-19c46d2bff41479ca11a4a08de4bae32",
+                 "49d2fd5eef1f8e2807461855676e6f94a25d3b6b39ea969206a51b327775b390"),
+            _ => throw new InvalidOperationException("Readonly T191 store requires a reviewed full content key.")
         };
         var archived = Path.Combine(Path.GetFullPath(root), caseName);
         var directory = Path.Combine(archived, "store");

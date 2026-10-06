@@ -67,7 +67,8 @@ for field in FIELDS:
         if base != raw:
             changed.append(path)
         if not path.endswith(".jsonl"):
-            assert base == raw
+            if not path.endswith("provenance.json"):
+                assert base == raw
             continue
         before, after = rows(base), rows(raw)
         assert len(before) == len(after)
@@ -79,7 +80,26 @@ for field in FIELDS:
                 assert len(attribute) == 1
                 attribute[0]["value"] = 0
             assert left == right, (field, path, left["_key"])
-    assert len(changed) == 2
+    assert sum(path.endswith(".jsonl") for path in changed) == 2
+    for path, raw in content.items():
+        if not path.endswith("provenance.json"):
+            continue
+        prefix = path[:path.rfind("/") + 1]
+        siblings = [p for p in content if p.startswith(prefix) and p.endswith(".jsonl")]
+        provenance = {"buildNumber": 3503375,
+                      "originalArchiveSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2"}
+        if len(siblings) == 1:
+            provenance.update(ids=[row["_key"] for row in rows(content[siblings[0]])], sha256=sha(content[siblings[0]]))
+        else:
+            provenance["tables"] = {Path(p).stem: {"records": len(rows(content[p])), "sha256": sha(content[p])}
+                                    for p in siblings}
+        assert json.loads(raw) == provenance, path
+    expected_manifest = json.loads(manifest_bytes)
+    expected_manifest["files"] = entries
+    material = "".join(e["path"] + "\0" + str(e["bytes"]) + "\0" + e["sha256"] + "\n"
+                       for e in sorted(entries, key=lambda e: e["path"]))
+    expected_manifest["subsetSha256"] = sha(material.encode())
+    assert json.loads(derived_manifest) == expected_manifest
     union = {}
     for path, raw in content.items():
         if not path.endswith(".jsonl"):
