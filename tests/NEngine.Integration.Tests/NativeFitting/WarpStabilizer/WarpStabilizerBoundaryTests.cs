@@ -91,15 +91,23 @@ public sealed class WarpStabilizerBoundaryTests
             WarpStabilizerFixture.Request(files, 10998));
         var expected = WarpStabilizerReference.Run(fixture);
         Assert.NotNull(expected.CompileFailure);
-        if (expected.AnalyzeFailure is EngineException failure)
+        if (expected.AnalyzeFailure is EngineException)
         {
-            Assert.Equal(failure.Code, Assert.IsType<EngineException>(expected.CompileFailure).Code);
-            var native = EveOrdinaryEffectApplication.CompileWithInstallation(fixture.Plan, fixture.Data);
-            fixture.Save("native-application.json", native);
+            WarpStabilizerReference.PublicExceptions(expected, attribute == 105
+                ? "STABILIZER_STRENGTH" : "EVE_STABILIZER_ATTRIBUTE", attribute == 105
+                ? "Negative integral self stabilization required." : "Bounded duration, delay and cost required.");
+            var native = WarpStabilizerReference.Native(fixture);
             // Frozen Validate rejects missing explicit sources before Project can throw a different code.
             Assert.Null(native.Plan); Assert.Equal("EVE_STABILIZER_ATTRIBUTE", native.Error!.Code);
-            Assert.Equal("EVE_STABILIZER_ATTRIBUTE", Assert.Single(native.Coverage,
-                c => c.EffectId == 8121).Error!.Code);
+            var row = Assert.Single(native.Coverage, c => c.EffectId == 8121);
+            Assert.Equal("EVE_STABILIZER_ATTRIBUTE", row.Error!.Code);
+            Assert.Equal(EveOrdinaryEffectFailure.Declaration, row.Error.Category);
+            var declaration = row.Error.Declaration!;
+            Assert.Equal(EveDeclarativeFailure.Source, declaration.Category);
+            Assert.Equal(row.Error.Code, declaration.Code);
+            Assert.Equal("module.stab/" + attribute, declaration.Path); Assert.Null(declaration.ModifierIndex);
+            Assert.Equal("Explicit source attribute and unit required.", declaration.Detail);
+            Assert.Same(fixture.Plan.Instances.Single(i => i.Id == "module.stab").TypeSource, declaration.Source);
             fixture.Complete(); return;
         }
         Assert.Null(expected.AnalyzeFailure); Assert.NotNull(expected.Analysis);
