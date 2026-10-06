@@ -1,0 +1,6 @@
+# Retain original subprocess and probe bytes; no line-ending conversion.
+* -text whitespace=cr-at-eol
+*.bin binary
+*.dll binary
+*.pdb binary
+*.log whitespace=cr-at-eol,-blank-at-eof

@@ -1,0 +1,27 @@
+{
+  "type": "AssertionError",
+  "error": "Actual probe failed",
+  "notes": [],
+  "diagnostic": {
+    "expected_path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\docs\\requests\\T900\\rolling-source-preflight\\B-propulsion\\evidence\\supervisor.log",
+    "available": true,
+    "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\docs\\requests\\T900\\rolling-source-preflight\\B-propulsion\\evidence\\supervisor.log",
+    "bytes": 683,
+    "sha256": "041cab4c7a3cd5909533362171383ed3fd567d687cf239d237c8c5104c6f4c63",
+    "exists": true
+  },
+  "slot": {
+    "checkout": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3",
+    "name": "T900-B-public-propulsion-helper",
+    "lane": "heavy",
+    "pid": 6160,
+    "child_pid": 12236,
+    "state": "finished",
+    "requested": 1791267301.6351676,
+    "waiting_for": null,
+    "acquired": 1791267301.754012,
+    "job_name": "Local\\NewFitlab-validation-73091ce50ac744939992c7b49af5c827",
+    "finished": 1791267302.0513718,
+    "error": "Actual probe failed"
+  }
+}

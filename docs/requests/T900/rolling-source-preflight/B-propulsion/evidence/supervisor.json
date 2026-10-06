@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "C:\\Main\\IT\\Python\\3.9\\python.exe",
+    "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\docs\\requests\\T900\\rolling-source-preflight\\B-propulsion\\run.py",
+    "--child"
+  ],
+  "exit_code": 1,
+  "timed_out": false,
+  "seconds": 0.266,
+  "executable": "C:\\Main\\IT\\Python\\3.9\\python.exe",
+  "diagnostic": {
+    "expected_path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\docs\\requests\\T900\\rolling-source-preflight\\B-propulsion\\evidence\\supervisor.log",
+    "available": true,
+    "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\docs\\requests\\T900\\rolling-source-preflight\\B-propulsion\\evidence\\supervisor.log",
+    "bytes": 683,
+    "sha256": "041cab4c7a3cd5909533362171383ed3fd567d687cf239d237c8c5104c6f4c63",
+    "exists": true
+  }
+}
