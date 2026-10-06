@@ -50,8 +50,10 @@ public sealed class ScannerBoundaryTests
                 ScannerComparisons.Coverage(reference.Analysis, actual);
                 var scanner = Assert.Single(actual.Coverage,
                     c => c.SourceId == "module.scanner" && c.EffectId == f.Effect);
-                Assert.Equal(EveOrdinaryEffectState.InactiveState, scanner.State);
-                Assert.Null(scanner.Error);
+                var expected = Assert.Single(reference.Analysis.Coverage,
+                    c => c.SourceId == "module.scanner" && c.EffectId == f.Effect);
+                Assert.Equal("unsupported_static", expected.Status);
+                Assert.Equal(EveOrdinaryEffectState.Unsupported, scanner.State);
             }
             else Failure(f, "STATIC_SCANNER_METADATA", Metadata);
         });
