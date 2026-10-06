@@ -158,7 +158,8 @@ internal sealed class CloakingSkillReference
             if (verified.Add(value))
                 Assert.Equal(entry["Sha256"]!.GetValue<string>(),
                     StaticDataFixture.Hash(Encoding.UTF8.GetBytes(Json(value))));
-            writer.WriteStartObject(); writer.WriteNumber("Table", (int)value.Table); writer.WriteNumber("Id", value.Id);
+            writer.WriteStartObject(); writer.WriteNumber("Table", (int)value.Table);
+            writer.WriteNumber("Id", value.Id);
             writer.WriteNumber("Status", (int)value.Status); writer.WritePropertyName("CompleteRecord");
             writer.WriteStartObject(); writer.WriteString("Path", identity["Path"]!.GetValue<string>());
             writer.WriteString("DataSha256", identity["Sha256"]!.GetValue<string>());
