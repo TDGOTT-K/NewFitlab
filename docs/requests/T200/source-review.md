@@ -23,3 +23,9 @@ compiles, not independent native results. Frozen public receipt records1.562s/pr
 Core/PDB/storemanifest/two original requests bound; reference435roots is not native acceptance.
 Original own CS0246/public-not-started failure remains separate. No new build, native test, store or snapshot
 was launched. Independent tests remain after198, subject to AO1 storage recovery scope; no main integration.
+
+Separate metadata01c97b60a4f4c5dd5b70735d5e9fb00084191469 retains productiond8f/base6dd unchanged.
+All12 committed receipt/result/log blobs were independently compared with current physical raw bytes using
+unfiltered Git object hashes, including the empty repaired observer log; every object is identical.
+Source/spec diff against productiond8f is empty. Metadata preserves the original observer CS0246 failure
+separately from its repair and public execution. It adds no native result or permission to resume store writes.
