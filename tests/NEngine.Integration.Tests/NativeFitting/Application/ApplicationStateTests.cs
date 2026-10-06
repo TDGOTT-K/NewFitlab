@@ -120,6 +120,15 @@ public sealed class ApplicationStateTests
             Assert.Equal("Energy effect differs from the admitted source binding.", detail.Detail);
             Assert.Same(row.EffectSource, detail.Source); Assert.Null(row.TargetCount);
         }
+        else if (effect == 6470)
+        {
+            Assert.Equal("EVE_ECM_METADATA", result.Error!.Code);
+            Assert.Equal(EveOrdinaryEffectFailure.Declaration, result.Error.Category);
+            var detail = Assert.IsType<EveDeclarativeEffectError>(result.Error.Declaration);
+            Assert.Equal("ECM source metadata differs from admitted rules.", detail.Detail);
+            Assert.Equal("EVE_ECM_METADATA", detail.Code); Assert.Equal("effects[6470]", detail.Path);
+            Assert.Same(row.EffectSource, detail.Source); Assert.Null(row.TargetCount);
+        }
         else if (effect is 6425 or 6427)
         {
             // The same malformed group20 controls now reach their precise source metadata refusals.
