@@ -54,22 +54,22 @@ strict8/8PASS11.266s/source五binariesSame/slot5dde381finished/errornull，无ru
 launch67989251+log635/TRX15535+receipt13980=68019401B，verdict/plan净增1618后closed68021019B。
 resultSHA8eefb2ee/log56691afd/TRX02753580，原a6FAIL/repair/next4 SHA绑定不变、13PASS分轮，
 quota/cancel/failure未触，旧a78 next8 grant已消费不重跑。
-T196当前AO1条件grant仅一次next16原Natural/hull638：types5363/5365/20581/40690各四states(active,hot,online)
-(true,false,true)/(true,true,true)/(false,false,true)/(false,false,false)，排除原13PASS。
-本次卡/tasks.native_scope同提交有效，owner3/原T181author/Burst五CS/testing写域不扩。
-复用f4/b303无C#修改或build，新tasklocalrunner/ORfilter/fullnames/discovery16/strict16/sharedquota/
-累计budget有界review PASS并真实effectivescope绑定后可一次normalqueueexpected16/120s/free1GiB。
-carry68021019+所有新增prep/discovery/receipt+shared64run67108864+64stop67108864+planning1048576，
-launch实测必须<=268435456B；preparation中的currentledger已超过closed68021019，不reset。
-next16 effective5e50219f8c12eaa9abccd6aeea6cc7ba5286a44a，runner995493aa/metadata876c5d63
-SHAecff2b30增量review PASS：285lines/max117，strict16缺counter/畸形/失败/executed8/多TRX拒绝。
-8c3b3893 discovery exact16/3.703s/slot e33b668finished/errornull，16fullnames不重原13PASS，
-current五binaries逐SHA同f4/b303，src/五CS对0c9a无diff。actual scope函数接受5e50、拒旧a78。
-实测currentledger68062240+shared64run/64stop/1MiBplanning=203328544B，余65106912B；
-已可按既授once条件正常queueexpected16，launch动态再测账本/free，不重C# build/discovery。
-body/diagnostic/marker全十六共享64MiB，非每case64；StopOnFail保原exception/captureerror/partial，
-失败/IO/quota/time/stop即停不retry或继续别批，planning1MiB非独立cap、采样非任意输出硬界。
-Boundary/Host/其他Natural/197native/fullstage均hold，196不进入191–195阶段或candidate130PASS。
+T196 next16实际execution876c5d63/testbe676eb5/indexddf51362原result/log/TRX/slot及SHA已独立消费：
+strict16/16PASS15.672s/exit0/non-timeout/source五binariesSame，slot445dcc25finished/errornull。
+runtime/store/capture0；launch68062240+log638+TRX29378+receipt19380=68111636B，
+verdict/plan净增1538后closed68113174B。resultSHA819a1cfb/log3ce1bdb2/TRX25652a57，
+原FAIL及13PASS收据fullSHA绑定保留，29unique Natural分轮PASS，不重next16；quota/cancel未触。
+AO1当前条件grant仅一次next15原Natural/hull638：40691/40692/40693各四states(active,hot,online)
+(true,false,true)/(true,true,true)/(false,false,true)/(false,false,false)，加580true/true/true、
+580false/false/false与40694false/false/true，exact15排除29PASS，union为原44矩阵。
+本次卡/tasks.native_scope同提交前瞻有效，owner3/原T181author/Burst五CS/testing写域不扩。
+复用f4/b303无C#修改/build；新tasklocalrunner/ORfilter/fullnames/discovery15/strict15/sharedquota/
+累计budget有界review PASS及真实effectivescope绑定后一次normalqueueexpected15/120s/free1GiB。
+carry68113174+全部新prep/discovery/receipt+shared64run67108864+64stop67108864+planning1048576，
+launch实测必须<=268435456B，不reset；body/diagnostic/marker全十五共享64MiB，非每case64。
+StopOnFail保原exception/captureerror/partial，失败/IO/quota/time/stop即停不retry或继续别批。
+planning1MiB非独立cap、采样非任意输出硬界；六related/Boundary/Host/197native/fullstage hold。
+当前runner范围校验残留旧type字段已给3具体小修；修后scope函数及ledger增量闭合前不launch。
 
 当前代码含195 source/test独立合流及failure-only完整捕获增量，保留0190及177–190、192–194；
 e76阶段身份不变。191仍待闭合；下一191–195兼容构建/fullstage未启动。
