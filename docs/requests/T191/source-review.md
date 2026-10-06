@@ -91,3 +91,14 @@ execute; no cross-case live NotSame assertion or cancellation was tested.
 AO1's next conditional scope is only the existing rangeAttributeID metadata,1350unit,1470missing and
 civilian105zero cases, with exact selector/monitor/storage-delta review before execution. Full117,
 remaining refusal/absence paths and stage191–195 remain unclosed; no broader native/store resume.
+
+Next four-case selector atbc5/ccb5 maps exactly to those original methods, preserving Refusal public
+Analysis diagnostics/Compile coverage and complete Native ordered rows/identity/noPlan. Import refund
+retains measured actual bytes and returns only unused reserved upper after successful import and store
+metadata writes; any exception retains the reservation. Unchanged55dc monitor/counter gate applies.
+Concrete prelaunch summary blocker remains atccb5: Save compares public-analysis/public-compile-exception/
+native-application without the .json suffix, while actual Reference calls contain .json, leaving all
+three diagnostics null. Worker4 has the exact correction request plus a bounded check that successful
+summary does not duplicate full record Sources. No four-case execution PASS is claimed here; await
+only that fixed delta and necessary compile, not a new scope permission. Original failure capture and
+all complete comparison assertions must remain intact.
