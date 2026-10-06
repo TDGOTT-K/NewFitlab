@@ -28,6 +28,12 @@ carry148073202+全部新费，128fixture192whole32run256不抬，不重旧PASS�
 | durationAttributeID | stop-6441-durationAttributeID-0dd01779407a47909c15e82f13c96ea0 | df9076bcc74c4dfd0d96bdd0aae5573d463540f4ff56d6742ee4b10ea6f19442 | ae467e202aa40dca3bf850ce8635668c9b2067dbbebabaac21d2ea615920dd8b |
 | rangeAttributeID | stop-6441-rangeAttributeID-19c46d2bff41479ca11a4a08de4bae32 | 0ba53b7f8d997b0fe598ef95c365e78796e0d68afd3f30575d96d8a7eeefee38 | 49d2fd5eef1f8e2807461855676e6f94a25d3b6b39ea969206a51b327775b390 |
 
+f0a29326 audit-stop-inputs.py已独立只读执行PASS，仅这四原raw31/manifest/ZIP/12tables/4656spans/
+index/coverage/full12lock，未读大DataRecords/父扫描/写C或启动engine。四sealedfullkeys及精确路径
+已追加卡/native_scope，manifestpins同上表；Fixture增量只加四switch arms+未知key错误文字，
+原defaultImport/freshZIP/lock/allhash/Same/asserts不变，尚待新实际build/discovery/binder/budget闭合。
+旧Import upper四个54220104/54220184/54220168/54220360B不作新Import预算；只readonly匹配路线。
+
 
 T191 shrunk3 grant已消费，不再launch：execution233f932a/C#90da/test4de24596/index
 3ee31650ea1c4aff2f2ea5fcf39893605ee2a1d1原receipt/log/TRX/summary/ZIP及readonlyaudit已独立核同。
