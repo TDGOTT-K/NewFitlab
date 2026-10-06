@@ -111,6 +111,20 @@ internal static class WarpStabilizerReference
         Assert.Null(fixture.Admission.Error); Assert.Null(fixture.Instances!.Error);
         var actual = EveOrdinaryEffectApplication.CompileWithInstallation(fixture.Plan, fixture.Data);
         fixture.Save("native-application.json", actual);
+        foreach (var row in actual.Coverage)
+        {
+            var module = fixture.Plan.Instances[row.InstanceOrdinal];
+            var dogma = fixture.Data.TypeDogma.Single(t => t.Record.Id == module.TypeId);
+            var effect = fixture.Data.Effects.Single(e => e.Record.Id == row.EffectId);
+            Assert.Equal(module.Id, row.SourceId); Assert.Same(dogma.Record, row.TypeDogmaSource);
+            Assert.Same(effect.Record, row.EffectSource);
+            Assert.Equal(dogma.Effects[row.EffectOrdinal].EffectId, row.EffectId);
+            Assert.Same(fixture.Plan.DeclaredStates.Single(s => s.InstanceId == module.Id), row.DeclaredState);
+            if (row.Error?.Declaration?.Source is { } source)
+                Assert.Same(fixture.Data.Records.Single(r => r.Table == source.Table && r.Id == source.Id), source);
+            if (row.EffectId == 8121 && row.Error is not null)
+                Assert.NotNull(row.Error.Declaration!.Source);
+        }
         return actual;
     }
 

@@ -45,7 +45,14 @@ public sealed class WarpStabilizerHostTests
         for (var i = 0; i < roots.Length; i++)
         {
             var actual = result.Evaluation!.Results[i];
-            var trace = publicEvaluator.Evaluate(roots[i].ItemId, roots[i].AttributeId);
+            var key = roots[i].ItemId + "/" + roots[i].AttributeId;
+            var hasReturnedValue = expected.Traces!.TryGetValue(key, out var trace);
+            if (!hasReturnedValue)
+            {
+                Assert.False(active); Assert.Equal("ship/104", key);
+                trace = publicEvaluator.Evaluate(roots[i].ItemId, roots[i].AttributeId);
+            }
+            Assert.NotNull(trace);
             Assert.Equal(roots[i], actual.Query); Assert.Equal(i, actual.RequestIndex);
             if (!active && roots[i].AttributeId == 104)
             {
