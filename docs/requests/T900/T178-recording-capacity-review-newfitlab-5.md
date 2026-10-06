@@ -171,6 +171,23 @@ AO1 has separately granted tester3 serial7GiB normal prepare/build/all3 filters 
 checks; reviewer5 launches none. Tester4's next heavy run remains held pending its independent lossless
 projection and113-fixture/schema/cache/packing envelope, not T179 final acceptance.
 
+Next narrow positional-binding increment is STATIC PASS: tester3 test
+`987a241a7e57e7ffc091b7b5b69c2d5f5453b9ae`, parent2701, tree
+`331ec2566653f8032d3fc41527b1de8a2f619387`; actual combo
+`6be813ddfb11f888bd73ee8e2a12210d7a04f6e3`, tree `16d0463a9dc7f4b566728f9811a8ffa1ea54b0ff`.
+Exactly one C# file changes by seven added lines at Reference:155-161. Removing only this exact block
+recovers the entire original2701 file content. The block checks canonical index count against actual
+registered records, then checks every actual data.Records[i]'s Index==i and Pointer==/Records/i via its
+Table/id key. A byte-equal record at a wrong position cannot satisfy those assertions; missing keys or
+duplicate keys do not silently resolve. Original Data/Record Same and full-record SHA checks remain.
+No output schema, serializer, assertion, sample, fixture, filter or source identity is removed or changed.
+Reference192/max119 meets400/120; other source blobs are unchanged. Fixed combo CloakingSkill bytes
+equal987a. These are direct source checks, not execution of the added assertions or old expansion audit.
+AO1 reports the old2963 had prepare PASS3.953s only, with no build/test; that receipt is not transplanted
+to6be. Its new normal prepare/build/all3 execution remains under the separate original serial7GiB grant.
+Prior2701 narrow PASS and old numerical/recording evidence retain their original pins; T178's new
+recorder/projection review and heavy-run capacity hold are unchanged.
+
 Original worker HEAD0cb7 and dirty T176 composition SHA
 f6568dccdcec8566928ebb2d622b706696157c1928b800acc2aea1c72e44e81d are preserved.
 T179dfd/da49, all old failed trees and original raw outputs are untouched. These own review artifacts
