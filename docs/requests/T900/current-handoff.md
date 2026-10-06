@@ -125,6 +125,10 @@ Import upper54220128..54222688B，按顺序实际case增量/ZIP/metadata重建�
 runner/Reference/producer不变；buildbc342d同head/6.734s/零warnerr/runtime0/slot43b947finished。
 2有界reviewPASS已送4，仅此4/capture0/120s/128fixture/192whole+32run/256MiB一次原gate不retry/stage；
 第四temporary80.9MB为最坏四cachemiss估计，实际TRX names/store/Import/output待核。
+actual59658/test706d原result/log/TRX/slotafad实核四精确names4/4零failSkip、11.547s/exit0/
+non-timeout/noCancel/head同/PID48532，runtime33849931B+run11813B=33861744B。
+四summary各56public/native orderedrows、ErrorsWarnings空、Compile coverage/nullDetailsIssues、
+Native原EVE_WARP_VALUE/path/noPlan/persisted=false；失败fullcapture/取消未触发，原失败不追改。
 原117无explicitremove非pilotTypeDogma样本；AO1准最多2新control方案准备/minbuild，尚未engine准许。
 专属absence/default不冒老case覆盖；failurefullcapture/取消/full117未验证。
 197新增hidden3+overlap9精确f572 mode/blob及physical12/12已独立核，99原审查不重复。
@@ -146,6 +150,13 @@ slotsfinished已核；两Natural集合不重叠且union剩8，Host只两type成�
 build9ad465 actual7596/7.156s/零warnerr/sourceSame/slotfinished，metadataf287无源码差异。
 2增量reviewPASS已送3，顺序A4成功→B4成功→预算fitsHost4各120s/累计256MiB；失败/IO/预算停不retry。
 当前累计约40.60MB，启动各组须重核128MiB failure规划+64MiB reserve+Host20MiB store余量。
+actualf287/test-natural-a178125原result/log/TRX/slot6746实核4executed3PASS1FAIL/26.141s/exit1/
+non-timeout/sourceSame/noBudgetStop；48613193B本轮/累计89210526B。B4/Host4在失败后停止，不retry。
+失败inactive58919原控制同批重复ship/1538只AllowDefault不同，GraphAdmission按query.Key拒绝
+queries[1]；测试Assert.Null期望错误，先source-only修两个独立compile及全部原bits/origin/status断言，
+不能删测试或放宽断言；修复后重新明确窄执行范围，不推production缺陷或自动续B/Host。
+真实失败eac9目录48598337B/45files，无capture-error；完整Actual九字段、一InstancePlan/Data/Records，
+6420records及三个物理fileSHA/PlanData link已核等。此次捕获单Plan，不冒Host独立多Plan实测。
 128MiB failure余量仅规划，0.1s采样192guard留64MiB/free1GiB与Job取消未实测数学上界。
 Metadata42/Attribute49/196native仍hold；197不进191–195。
 T198/T200/新fullstage仍hold；新范围只消费各自真实回执，不把窄PASS推成全面恢复。
