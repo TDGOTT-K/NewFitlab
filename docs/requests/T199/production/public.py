@@ -29,6 +29,8 @@ def digest(path):
 
 def run(name, command, extra=None):
     with ValidationSlot(root, "T199-remote-tracking-" + name, "heavy") as slot:
+        free = shutil.disk_usage(root).free
+        print(json.dumps({"launch": name, "free_bytes": free}), flush=True)
         result = execute([str(arg) for arg in command], root, output / (name + ".log"), 120,
                          environment=environment, slot=slot)
     receipt = {"command": [str(arg) for arg in command], "result": result, "slot": str(slot.path),

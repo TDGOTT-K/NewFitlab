@@ -1,0 +1,97 @@
+{
+  "task": "T199",
+  "production": "bcd8eb36a7e1e83a57ef41a4681f3eafbef27f92",
+  "base": "739d6ca79c343bbd10ee0e6b0563f20d1c0d4cf7",
+  "tree": "859691136c8cdafb3f13d73441f27f6e86fa2d6e",
+  "worktree": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/validation/T180-newfitlab-5/author",
+  "source_status": "STOPPED",
+  "source_binding": "Built over base plus uncommitted production delta. Current normalized physical source/spec blobs equal the fixed production; source unchanged after builds.",
+  "reference": {
+    "git": "d45e7547f6daba2a9d94707ac30d85b2e60b59c8",
+    "hull": 638,
+    "types": [
+      2103,
+      2104,
+      5339,
+      5340,
+      5342,
+      14240,
+      15967,
+      22937
+    ],
+    "seconds": 1.922,
+    "roots": 2163,
+    "launch_free_bytes": 27765866496,
+    "original_driver_failure": "739d6ca preserves NameError in receipt construction; no frozen public call executed. Original slot b636ab8b662144ebbc3293d10b8a431a finished. Corrected public driver measures free before every launch."
+  },
+  "compiles": {
+    "Admission": {
+      "seconds": 5.485,
+      "exit": 0,
+      "warnings": 0,
+      "errors": 0,
+      "launch_free_bytes": 27752710144,
+      "slot": "8e38d8c885614e7a9130a2b58cf499db"
+    },
+    "Host": {
+      "seconds": 3.547,
+      "exit": 0,
+      "warnings": 0,
+      "errors": 0,
+      "launch_free_bytes": 27752693760,
+      "slot": "d80285c06999450dbb22c5d3a69e64df"
+    }
+  },
+  "sources": [
+    {
+      "path": "src/NEngine.Admission/NativeFitting/Effects/RemoteTracking/EveOrdinaryRemoteTracking.cs",
+      "modeblob": "100644 blob 4457e320fb57f184bd602eaf5e164a29cb374d0e\tsrc/NEngine.Admission/NativeFitting/Effects/RemoteTracking/EveOrdinaryRemoteTracking.cs",
+      "normalizedPhysicalBlob": "4457e320fb57f184bd602eaf5e164a29cb374d0e"
+    },
+    {
+      "path": "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectDispatch.cs",
+      "modeblob": "100644 blob 97e21d88fd54bbb41f49e25591ad91abe86d6cd3\tsrc/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectDispatch.cs",
+      "normalizedPhysicalBlob": "97e21d88fd54bbb41f49e25591ad91abe86d6cd3"
+    },
+    {
+      "path": "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectApplication.cs",
+      "modeblob": "100644 blob 53ea8a08bb59e12975e99e649b0503f0cfd02526\tsrc/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectApplication.cs",
+      "normalizedPhysicalBlob": "53ea8a08bb59e12975e99e649b0503f0cfd02526"
+    },
+    {
+      "path": "docs/specs/native-ordinary-remote-tracking-sources.md",
+      "modeblob": "100644 blob 4bb4f78b1366b1451670a2742731705f40122689\tdocs/specs/native-ordinary-remote-tracking-sources.md",
+      "normalizedPhysicalBlob": "4bb4f78b1366b1451670a2742731705f40122689"
+    }
+  ],
+  "receipts": [
+    {
+      "path": "docs/requests/T199/production/Admission.build.json",
+      "sha256": "f3e2ceae5888f742d7125d9e84f52eca011c70160621a0f9824e24ed8cbdd003"
+    },
+    {
+      "path": "docs/requests/T199/production/Admission.build.log",
+      "sha256": "33918d09403105aee32809b48d6d7b7c1b94a77f020e11b991c0600afaaae527"
+    },
+    {
+      "path": "docs/requests/T199/production/Host.build.json",
+      "sha256": "c7680dc8035698d0db047aef74864f6a61f015b733bcd3c7f5813077da8f13e1"
+    },
+    {
+      "path": "docs/requests/T199/production/Host.build.log",
+      "sha256": "6022bf71e5c855a1178890feb7a77fb8e9eb42e24449fb84df842c2fe97ba7d5"
+    },
+    {
+      "path": "docs/requests/T199/production/public.receipt.json",
+      "sha256": "226d9f0cbbc3cbc644e437a48974f444a2e2cf091b037eb8e2453c93f16c0115"
+    },
+    {
+      "path": "docs/requests/T199/production/public.receipt.log",
+      "sha256": "964164be039d022ff402fc4297d96e3475d24a0b073eed27a7594be232309823"
+    }
+  ],
+  "interface": "Internal EveOrdinaryRemoteTracking.Validate and Classification.RemoteTracking. No public API/Models changes. POST-state, error-only source qualification.",
+  "validation": "Independent native bitwise/boundary/Host tests pending with tester4; reviewer2 owns source review/integration. No product acceptance.",
+  "normalization": "Receipt hashes bind original physical bytes; committed text may normalize CRLF to LF.",
+  "metadata": "Separate evidence commit; code remains pinned independently."
+}
