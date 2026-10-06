@@ -19,17 +19,23 @@ METHOD = ("NEngine.Integration.Tests.NativeFitting.WarpSources.WarpSourceRecordi
 FIELDS = ("electronicChance", "propulsionChance", "disallowAutoRepeat", "isAssistance", "isWarpSafe", "isOffensive")
 parser = argparse.ArgumentParser()
 parser.add_argument("--last-five", action="store_true")
+parser.add_argument("--first-three", action="store_true")
 args = parser.parse_args()
 if args.last_five:
     METHOD = ("NEngine.Integration.Tests.NativeFitting.WarpSources.WarpSourceRecordingTests."
               "Last_five_unclosed_metadata_sources_keep_all_original_assertions")
     FIELDS = ("falloffAttributeID", "resistanceAttributeID", "fittingUsageChanceAttributeID", "group", "direct-skill")
+assert not args.first_three or args.last_five
+test_filter = "FullyQualifiedName=" + METHOD
+if args.first_three:
+    FIELDS = FIELDS[:3]
+    test_filter += "&(" + "|".join("DisplayName~" + field for field in FIELDS) + ")"
 sdk, version = sdk_executable(ROOT)
 environment = checkout_environment(ROOT, sdk)
 run = ROOT / "artifacts/T191" / ("discover-" + uuid.uuid4().hex)
 run.mkdir(parents=True)
 command = [str(sdk), "test", "tests/NEngine.Integration.Tests/NEngine.Integration.Tests.csproj", "-c", "Release",
-           "--no-build", "--no-restore", "--list-tests", "--filter", "FullyQualifiedName=" + METHOD,
+           "--no-build", "--no-restore", "--list-tests", "--filter", test_filter,
            "--nologo", "-v:minimal", "-m:1", "-p:UseSharedCompilation=false", "-nodeReuse:false"]
 with ValidationSlot(ROOT, "T191-discover", "heavy") as slot:
     free = shutil.disk_usage(ROOT).free
