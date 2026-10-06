@@ -20,7 +20,7 @@ internal sealed class NullifierFixture
     internal const string FullStorePath =
         "D:/AI/GPT6/N号引擎-维护-0.201-r45/artifacts/sde-mutation-index-002";
     private static readonly Lazy<SdeStore> FrozenStore = new(() => new(FullStorePath));
-    private static readonly ConcurrentDictionary<string, Lazy<SdeStore>> ControlledStores = new();
+    private static readonly ConcurrentDictionary<string, Lazy<(SdeStore Store, string Path)>> ControlledStores = new();
     private SdeStore? referenceStore;
     private readonly Dictionary<(string Table, int Id), List<JsonNode>> known = [];
     internal StaticDataFixture Files { get; } = new();
@@ -184,6 +184,12 @@ internal sealed class NullifierFixture
     internal NullifierObservation Observe()
     {
         var store = Edits.Count == 0 ? FrozenStore.Value : Store();
+        if (Edits.Count == 0)
+        {
+            Directory.CreateDirectory(Output);
+            File.WriteAllText(Path.Combine(Output, "reference-store-use.json"), Json(new
+                { Kind = "readonly frozen fullstore", Path = FullStorePath }));
+        }
         var request = Wire.Parse<EveFitRequest>(Encoding.UTF8.GetString(Input));
         Assert.Equal("6ffe406ff9278a4dee36c6cc1e60bf7dfbce9bedd0a7daa2bc86f46a89cff31f",
             StaticDataFixture.Hash(File.ReadAllBytes(typeof(EveFitting).Assembly.Location)));
@@ -215,7 +221,12 @@ internal sealed class NullifierFixture
         var content = Files.Content.OrderBy(p => p.Key, StringComparer.Ordinal)
             .Select(p => new { Path = p.Key, Sha256 = StaticDataFixture.Hash(p.Value) });
         var key = StaticDataFixture.Hash(Encoding.UTF8.GetBytes(Json(content)));
-        return referenceStore = ControlledStores.GetOrAdd(key, _ => new Lazy<SdeStore>(CreateStore)).Value;
+        var candidate = new Lazy<(SdeStore Store, string Path)>(() => (CreateStore(), Path.Combine(Output, "store")));
+        var shared = ControlledStores.GetOrAdd(key, candidate); var actual = shared.Value;
+        Directory.CreateDirectory(Output);
+        File.WriteAllText(Path.Combine(Output, "reference-store-use.json"), Json(new
+            { Key = key, CacheHit = !ReferenceEquals(candidate, shared), actual.Path, Files = content }));
+        return referenceStore = actual.Store;
     }
 
     private SdeStore CreateStore()
