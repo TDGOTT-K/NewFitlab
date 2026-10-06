@@ -160,7 +160,10 @@ internal sealed class NullifierFixture
                     File.WriteAllText(Path.Combine(Output, "failure.txt"), error.ToString());
                     File.WriteAllText(Path.Combine(Output, "capture-error.txt"), captureError.ToString());
                 }
-                catch (Exception writeError) { Console.Error.WriteLine("T197 capture error persistence:\n" + writeError); }
+                catch (Exception writeError)
+                {
+                    Console.Error.WriteLine("T197 capture error persistence:\n" + writeError);
+                }
             }
             throw;
         }
