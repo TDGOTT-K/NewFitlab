@@ -1,0 +1,29 @@
+{
+  "source_head": "6e1ff663bc75b370c7f11a915f2a99dbb7b42cf7",
+  "test_base": "6e1ff663bc75b370c7f11a915f2a99dbb7b42cf7",
+  "executed_test_head": "16d2841bfccafec0b6e1648dcde026fba24945ed",
+  "executed_combination_head": "16d2841bfccafec0b6e1648dcde026fba24945ed",
+  "untested_repair_head": "a8450b0dcd8e9c254319cc2101f860bf847ef51d",
+  "acceptance_evidence": false,
+  "source_file_count": 13710,
+  "original_pre_post_digest": "dd4525ba184037f3e5e2df9cf340d29c48d19198a0cd8639c8000b2f676bd5b2",
+  "receipts": [
+    {
+      "path": "C:/AO-T174-newfitlab-4/author/artifacts/probes/2e3c8addc1e8484099565dc9bb7e16ad/result.json",
+      "sha256": "95e714d9028e56f5ab5ab9f81353f0e9746a5e0daca6530a4d29a3049dc28bd3",
+      "kind": "development_build", "exit_code": 0, "passed": true
+    },
+    {
+      "path": "C:/AO-T174-newfitlab-4/author/artifacts/probes/b58eb7d3196240feb3342ec5496ecdf6/result.json",
+      "sha256": "306fa5aad3d4f5d6969736d46cbcb94aaa25d2f0d38be598c886517ab7c2a4cc",
+      "kind": "development_test", "exit_code": 1, "passed": false,
+      "tests": { "total": 10, "passed": 9, "failed": 1, "notExecuted": 0 }
+    },
+    {
+      "path": "C:/AO-T174-newfitlab-4/author/artifacts/probes/724d12bf6fb943f298daafbae1417113/result.json",
+      "sha256": "b0295d8b3658ba97949ec2ff425c77659f0e8656e99d3d592dff1e5a373e2a92",
+      "kind": "development_test", "exit_code": 0, "passed": true,
+      "tests": { "total": 17, "passed": 17, "failed": 0, "notExecuted": 0 }
+    }
+  ]
+}
