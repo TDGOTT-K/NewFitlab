@@ -103,7 +103,7 @@ internal sealed class CloakingSkillFixture
                 Sha256 = StaticDataFixture.Hash(p.Value) }),
             Provenance = "Test-derived 31-path packaging; exact original bytes remain in qualified external package"
         });
-        CloakingSkillReference.Save(Output, "instances.json", Plan);
+        CloakingSkillReference.Save(Output, "instances.json", Plan, Data);
     }
 
     internal static void Value(JsonObject row, int attribute, double value)

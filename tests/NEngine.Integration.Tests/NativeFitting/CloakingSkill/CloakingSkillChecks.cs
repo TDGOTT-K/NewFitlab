@@ -15,7 +15,7 @@ internal static class CloakingSkillChecks
         f.Admit(); Sources(f); var raw = new CloakingSkillReference(f); var reference = raw.Observe();
         Assert.Null(reference.Rejection); var snapshot = Assert.IsType<EveFittingGraphSnapshot>(reference.Snapshot);
         var result = EveOrdinaryEffectApplication.CompileWithInstallation(f.Plan, f.Data);
-        CloakingSkillReference.Save(f.Output, "application.json", result);
+        CloakingSkillReference.Save(f.Output, "application.json", result, f.Data);
         Assert.Null(result.Error); var plan = Assert.IsType<EveOrdinaryEffectPlan>(result.Plan);
         Assert.Same(f.Plan, plan.InstancePlan); Assert.Equal(f.Plan.InputSha256, plan.InputSha256);
         Assert.Equal(f.Data.Binding, plan.Binding); Assert.Equal(f.Data.SubsetSha256, plan.SubsetSha256);
@@ -48,8 +48,8 @@ internal static class CloakingSkillChecks
             Assert.Same(f.Plan.Definitions.Single(d => d.Record.Id == slot.Key.Attribute), slot.Definition);
             if (slot.BaseSource is { } source) Assert.NotEmpty(source.Sources);
         }
-        CloakingSkillReference.Save(f.Output, "native-evaluation.json", query.Evaluate());
-        CloakingSkillReference.Save(f.Output, "native-explanation.json", explanation);
+        CloakingSkillReference.Save(f.Output, "native-evaluation.json", query.Evaluate(), f.Data);
+        CloakingSkillReference.Save(f.Output, "native-explanation.json", explanation, f.Data);
         return (reference, plan, query);
     }
 

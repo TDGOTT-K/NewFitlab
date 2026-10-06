@@ -23,7 +23,7 @@ public sealed class CloakingSkillBoundaryTests
         });
         f.Admit(); var observed = new CloakingSkillReference(f).Observe();
         var actual = EveOrdinaryEffectApplication.CompileWithInstallation(f.Plan, f.Data);
-        CloakingSkillReference.Save(f.Output, "native-failure-or-inactive.json", actual);
+        CloakingSkillReference.Save(f.Output, "native-failure-or-inactive.json", actual, f.Data);
         CloakingSkillChecks.Coverage(observed.Analysis, actual);
         var row = Assert.Single(actual.Coverage, c => c.EffectId == 848);
         if (error is null)
@@ -74,7 +74,7 @@ public sealed class CloakingSkillBoundaryTests
         f.Edit("dogmaEffects", 854, r => r["modifierInfo"] = new JsonArray());
         f.Admit(); var observed = new CloakingSkillReference(f).Observe();
         var actual = EveOrdinaryEffectApplication.CompileWithInstallation(f.Plan, f.Data);
-        CloakingSkillReference.Save(f.Output, "native-unknown.json", actual);
+        CloakingSkillReference.Save(f.Output, "native-unknown.json", actual, f.Data);
         Assert.Null(actual.Plan); Assert.Equal("IMPERATIVE_EFFECT_ADAPTER_MISSING", actual.Error!.Code);
         Assert.Equal("EVE_COMPILE_COVERAGE", observed.Rejection);
         CloakingSkillChecks.Coverage(observed.Analysis, actual);
@@ -131,7 +131,7 @@ public sealed class CloakingSkillBoundaryTests
         f.Edit("dogmaEffects", 848, r => r["name"] = "metadata-failure"); f.Admit();
         var observed = new CloakingSkillReference(f).Observe();
         var actual = EveOrdinaryEffectApplication.CompileWithInstallation(f.Plan, f.Data);
-        CloakingSkillReference.Save(f.Output, "native-prerequisite.json", actual);
+        CloakingSkillReference.Save(f.Output, "native-prerequisite.json", actual, f.Data);
         Assert.Null(actual.Plan); Assert.Equal("SKILL_REQUIRED", actual.Error!.Code);
         Assert.Contains(actual.Coverage, c => c.Error?.Code == "EVE_CLOAK_SKILL_METADATA");
         var native = Assert.Single(actual.SkillDiagnostics);
