@@ -1,8 +1,16 @@
 # Independent propulsion tests
 
 Author/test base is 3ccbedbff2837b02625d25f5937d3890f9154d36; stopped production code is
-34e412ef1cac74bbd6c47b1b3e1eaf16d594aeb1. Governance is fixed4937da09ca58576b9b34ace4426a83e5d6572122.
+34e412ef1cac74bbd6c47b1b3e1eaf16d594aeb1. Current workflow is fixed7a5c75b and AO1's resumed instructions.
 Only five new Propulsion C# files and this testing directory are writable. Old proofs remain untouched.
+All 113 fixtures, 30 samples and 13 filters remain. Successful cases retain routine logs/TRX by default;
+NENGINE_CAPTURE_SUCCESS=1 also saves complete observations. Each fixture is disposed after assertions:
+only Complete marks success, otherwise all queued original/derived/public/native/Host material is saved.
+Native record/Data identity assertions still execute through the same converters into Stream.Null.
+Full per-case Data/record catalogs are retained in memory until the case finishes; no cross-case mutable
+observer is shared. Store ZIP/import files needed by the public engine remain actual files.
+Validation uses locked restore with the repository shared package cache from 0190c4d, then Integration
+Release build and the original 13 filters. No routine source snapshots or producer metadata ceremony.
 
 Literal test files under tests/NEngine.Integration.Tests/NativeFitting/Propulsion/:
 PropulsionFixture.cs, PropulsionAdapterTests.cs, PropulsionFormulaTests.cs,

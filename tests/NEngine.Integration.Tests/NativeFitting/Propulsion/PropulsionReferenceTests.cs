@@ -22,7 +22,7 @@ public sealed class PropulsionReferenceTests
         int type, bool active, bool overheated)
     {
         var files = new StaticDataFixture();
-        var fixture = new PropulsionFixture($"natural-{type}-{active}-{overheated}", files,
+        using var fixture = new PropulsionFixture($"natural-{type}-{active}-{overheated}", files,
             PropulsionFixture.Natural(files, type, active, overheated));
         var expected = PropulsionReference.Run(fixture);
         Assert.NotNull(expected.Analysis); Assert.Null(expected.AnalyzeFailure);
@@ -52,6 +52,7 @@ public sealed class PropulsionReferenceTests
             Assert.Equal(fixture.Data.SubsetSha256, expansion.SubsetSha256);
             Assert.Equal(fixture.Data.SourceManifestSha256, expansion.SourceManifestSha256);
         }
+        fixture.Complete();
     }
 }
 
@@ -285,11 +286,17 @@ internal static class PropulsionReference
     }
 
     internal static byte[] Serialize(object? value, params JsonConverter[] converters)
+        => JsonSerializer.SerializeToUtf8Bytes(value, Options(converters));
+
+    internal static void Validate(object? value, params JsonConverter[] converters)
+        => JsonSerializer.Serialize(Stream.Null, value, Options(converters));
+
+    private static JsonSerializerOptions Options(JsonConverter[] converters)
     {
         var options = new JsonSerializerOptions { WriteIndented = true };
         options.Converters.Add(new ExactDouble());
         foreach (var converter in converters) options.Converters.Add(converter);
-        return JsonSerializer.SerializeToUtf8Bytes(value, options);
+        return options;
     }
 
     private sealed class ExactDouble : JsonConverter<double>

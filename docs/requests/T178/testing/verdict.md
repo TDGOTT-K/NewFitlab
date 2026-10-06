@@ -19,4 +19,8 @@ The subsequent lossless native recorder preserves complete per-case Data and rec
 only repeated typed objects with checked identities/hashes/index references. All public/Host bytes, cases,
 filters and graph/binary64 assertions remain unchanged. Non-native old-byte expansion and conservative
 all113-fixture capacity evidence are separate from unexecuted new C# converter/runtime checks.
-Native validation is paused for capacity; all13 filters remain required at the eventual fixed repaired pin.
+AO1 resumed native validation under the simplified fixed7a5c75b workflow. Successful observations are
+optional (NENGINE_CAPTURE_SUCCESS=1); failure observations are queued and saved when a fixture fails
+before Complete. The same native converters validate registered Data/record identity on every run.
+All 113 fixtures, 30 samples and 13 filters remain required. The new recorder/build/runtime results are
+pending; original80f failure is preserved, and no old passes are spliced into the new execution.

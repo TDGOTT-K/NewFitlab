@@ -15,7 +15,7 @@ public sealed class PropulsionHostTests
     public void Default_Host_both_modes_use_same_Scope6_graph_and_public_motion_bits(int type, bool active)
     {
         var files = new StaticDataFixture();
-        var fixture = new PropulsionFixture($"host-{type}-{active}", files,
+        using var fixture = new PropulsionFixture($"host-{type}-{active}", files,
             PropulsionFixture.Natural(files, type, active));
         var expected = PropulsionReference.Run(fixture);
         Assert.Null(expected.AnalyzeFailure); Assert.NotNull(expected.Analysis);
@@ -38,7 +38,7 @@ public sealed class PropulsionHostTests
         {
             Assert.NotEqual(EveNativeStaticState.Evaluated, evaluated.State);
             Assert.Null(evaluated.Evaluation); Assert.Null(explained.Explanation);
-            Assert.NotNull(expected.CompileFailure); return;
+            Assert.NotNull(expected.CompileFailure); fixture.Complete(); return;
         }
         Assert.Equal(EveNativeStaticState.Evaluated, evaluated.State);
         Assert.True(evaluated.Qualification!.PermitsUserReads);
@@ -72,13 +72,14 @@ public sealed class PropulsionHostTests
             var value = json["result"]!["evaluation"]!["results"]![i]!;
             Assert.Equal(actual.ValueBits!.Value.ToString("x16"), value["valueBits"]!.GetValue<string>());
         }
+        fixture.Complete();
     }
 
     [Fact]
     public void Propulsion_and_retained_missile_specialization_share_original_application_and_cycle_bits()
     {
         var files = new StaticDataFixture();
-        var fixture = new PropulsionFixture("host-specialization", files,
+        using var fixture = new PropulsionFixture("host-specialization", files,
             PropulsionFixture.Natural(files, 439, missile: true), missile: true);
         var expected = PropulsionReference.Run(fixture);
         Assert.Null(expected.CompileFailure); Assert.NotNull(expected.Snapshot);
@@ -100,6 +101,7 @@ public sealed class PropulsionHostTests
                 expected.Traces![roots[i].ItemId + "/" + roots[i].AttributeId].Value),
                 host.Evaluation!.Results[i].ValueBits);
         fixture.Bytes("host-output.bin", EveOrdinaryStaticOutput.Serialize(host));
+        fixture.Complete();
     }
 
     [Fact]
@@ -117,7 +119,7 @@ public sealed class PropulsionHostTests
                 if (overload.Contains(effects[i]!["effectID"]!.GetValue<int>())) effects.RemoveAt(i);
         });
         PropulsionFixture.Value(files, 439, 20, 0);
-        var fixture = new PropulsionFixture("host-priority", files, request);
+        using var fixture = new PropulsionFixture("host-priority", files, request);
         var expected = PropulsionReference.Run(fixture);
         Assert.Null(expected.AnalyzeFailure); Assert.NotNull(expected.CompileFailure);
         Assert.Equal("MODULE_OVERHEAT_NOT_APPLICABLE", expected.Analysis!.Errors[0].Code);
@@ -138,6 +140,7 @@ public sealed class PropulsionHostTests
         Assert.Null(host.Evaluation); Assert.Null(explained.Explanation);
         fixture.Bytes("host-output.bin", EveOrdinaryStaticOutput.Serialize(host));
         fixture.Bytes("host-explanation-output.bin", EveOrdinaryStaticExplanationOutput.Serialize(explained));
+        fixture.Complete();
     }
 
     private static StaticAttributeQuery[] Roots() => [new("ship", 4), new("ship", 37), new("ship", 552),

@@ -57,7 +57,7 @@ public sealed class PropulsionAdapterTests
                     early = true;
                 }
             }
-            var fixture = new PropulsionFixture($"helper-{type}-{label}", files,
+            using var fixture = new PropulsionFixture($"helper-{type}-{label}", files,
                 PropulsionFixture.Natural(files, type));
             fixture.Write("original-helper-control.json", row);
             if (label.StartsWith("unit-", StringComparison.Ordinal)
@@ -71,6 +71,7 @@ public sealed class PropulsionAdapterTests
                 fixture.Write("boundary-classification.json", new { originalHelper = row,
                     actual = fixture.Admission.Error,
                     boundary = "Earlier real data admission; no fabricated instance" });
+                fixture.Complete();
                 continue;
             }
             Assert.Null(fixture.Admission.Error);
@@ -80,6 +81,7 @@ public sealed class PropulsionAdapterTests
                 Assert.Equal(EveFitInstanceFailure.DataSource, fixture.Instances.Error!.Category);
                 Assert.Equal("/data/types/587/mass", fixture.Instances.Error.Path);
                 PropulsionReference.Sources(fixture, fixture.Instances.Error.Source!);
+                fixture.Complete();
                 continue;
             }
             Assert.Null(fixture.Instances!.Error);
@@ -112,6 +114,7 @@ public sealed class PropulsionAdapterTests
                 Assert.Equal((attribute is 4 or 37 or 552 ? "ship/" : "module.propulsion/") + attribute, error.Path);
                 Assert.Null(error.ModifierIndex); PropulsionReference.Sources(fixture, error.Source!);
             }
+            fixture.Complete();
         }
     }
 
@@ -139,7 +142,7 @@ public sealed class PropulsionAdapterTests
                         e!["effectID"]!.GetValue<int>() == (type == 439 ? 6731 : 6730));
                     propulsion!["effectID"] = 1851;
                 });
-            var fixture = new PropulsionFixture($"family-{type}-{label}", files, request);
+            using var fixture = new PropulsionFixture($"family-{type}-{label}", files, request);
             fixture.Write("original-helper-control.json", row);
             Assert.Null(fixture.Admission.Error);
             if (label is "wrong-category" or "wrong-group")
@@ -147,6 +150,7 @@ public sealed class PropulsionAdapterTests
                 Assert.Null(fixture.Instances!.Plan);
                 Assert.Equal(EveFitInstanceFailure.Reference, fixture.Instances.Error!.Category);
                 Assert.Equal("/items/4/typeId", fixture.Instances.Error.Path);
+                fixture.Complete();
                 continue;
             }
             var expected = PropulsionReference.Run(fixture);
@@ -168,6 +172,7 @@ public sealed class PropulsionAdapterTests
                 Assert.Equal("EVE_COMPILE_COVERAGE", Assert.IsType<EngineException>(expected.CompileFailure).Code);
             }
             else Assert.NotNull(actual.Plan);
+            fixture.Complete();
         }
     }
 
@@ -178,7 +183,7 @@ public sealed class PropulsionAdapterTests
         var files = new StaticDataFixture();
         PropulsionFixture.Mutate(files, "dogmaAttributes", 20, row => row["unitID"] = 125);
         PropulsionFixture.Mutate(files, "dogmaAttributes", 567, row => row["unitID"] = 124);
-        var fixture = new PropulsionFixture($"units-{type}-{active}", files,
+        using var fixture = new PropulsionFixture($"units-{type}-{active}", files,
             PropulsionFixture.Natural(files, type, active));
         var expected = PropulsionReference.Run(fixture);
         var actual = PropulsionReference.Application(fixture, expected);
@@ -196,6 +201,7 @@ public sealed class PropulsionAdapterTests
             Assert.Equal(EveOrdinaryEffectState.InactiveState,
                 Assert.Single(actual.Coverage, c => c.EffectId == (type == 439 ? 6731 : 6730)).State);
         }
+        fixture.Complete();
     }
 
     [Theory]
@@ -205,7 +211,7 @@ public sealed class PropulsionAdapterTests
         var files = new StaticDataFixture(); var effect = type == 439 ? 6731 : 6730;
         PropulsionFixture.Mutate(files, "dogmaEffects", effect, row => row["modifierInfo"] = new JsonArray(
             EffectFixture.Modifier("shipID", "ItemModifier", 6, 20, 37)));
-        var fixture = new PropulsionFixture("nonempty-" + type, files, PropulsionFixture.Natural(files, type));
+        using var fixture = new PropulsionFixture("nonempty-" + type, files, PropulsionFixture.Natural(files, type));
         var expected = PropulsionReference.Run(fixture);
         Assert.Null(expected.CompileFailure);
         var actual = PropulsionReference.Application(fixture, expected);
@@ -215,5 +221,6 @@ public sealed class PropulsionAdapterTests
         Assert.Equal(EveDeclarativeEffectState.ResolvedTargets, expansion.State);
         var direct = EveDeclarativeEffectExpansion.Compile(fixture.Plan, fixture.Data, expansion.SourceId, effect);
         Assert.Null(direct.Error); Assert.Equal(expansion.Edges, direct.Expansion!.Edges);
+        fixture.Complete();
     }
 }

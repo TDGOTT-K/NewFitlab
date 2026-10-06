@@ -13,7 +13,7 @@ using Xunit;
 
 namespace NEngine.Integration.Tests.NativeFitting.Propulsion;
 
-internal sealed class PropulsionFixture
+internal sealed class PropulsionFixture : IDisposable
 {
     private sealed record Import(string Directory, string Archive, string Hash);
     private static readonly ConcurrentDictionary<string, Lazy<Import>> Imports = new();
@@ -25,6 +25,9 @@ internal sealed class PropulsionFixture
     internal byte[] Input { get; }
     internal string DirectoryPath { get; }
     private NativeEvidence? nativeEvidence;
+    private readonly List<Action> pending = [];
+    private bool completed;
+    private readonly bool captureSuccess = Environment.GetEnvironmentVariable("NENGINE_CAPTURE_SUCCESS") == "1";
 
     internal PropulsionFixture(string label, StaticDataFixture files, JsonObject request, bool missile = false)
     {
@@ -59,12 +62,16 @@ internal sealed class PropulsionFixture
                 : "CONTROLLED DERIVED SDE; ALL ORIGINAL AND DERIVED OCCURRENCES RETAINED",
             altered, originalRequestSha256 = StaticDataFixture.Hash(OriginalRequest(missile)),
             derivedRequestSha256 = StaticDataFixture.Hash(Input), files = inventory });
-        Admission = files.Compile(); Write("native-data-admission.json", Admission);
-        if (Admission.Data is { } data)
+        try
         {
-            Instances = EveFitInstanceAdmission.Compile(Input, data);
-            Write("native-instance-admission.json", Instances);
+            Admission = files.Compile(); Write("native-data-admission.json", Admission);
+            if (Admission.Data is { } data)
+            {
+                Instances = EveFitInstanceAdmission.Compile(Input, data);
+                Write("native-instance-admission.json", Instances);
+            }
         }
+        catch { Dispose(); throw; }
     }
 
     internal static byte[] OriginalRequest(bool missile = false) => File.ReadAllBytes(Path.Combine(
@@ -213,11 +220,24 @@ internal sealed class PropulsionFixture
             && Admission.Data is { } data)
         {
             nativeEvidence ??= new NativeEvidence(data, Path.GetFileName(DirectoryPath), Bytes);
-            Bytes(name, nativeEvidence.Serialize(value));
+            nativeEvidence.Validate(value);
+            pending.Add(() => Persist(name, nativeEvidence.Serialize(value)));
         }
-        else Bytes(name, PropulsionReference.Serialize(value));
+        else pending.Add(() => Persist(name, PropulsionReference.Serialize(value)));
     }
     internal void Bytes(string name, byte[] value)
+        => pending.Add(() => Persist(name, value));
+
+    internal void Complete() => completed = true;
+
+    public void Dispose()
+    {
+        if (!completed || captureSuccess)
+            foreach (var save in pending) save();
+        pending.Clear();
+    }
+
+    private void Persist(string name, byte[] value)
     {
         var path = Path.Combine(DirectoryPath, name);
         Directory.CreateDirectory(Path.GetDirectoryName(path)!); File.WriteAllBytes(path, value);
@@ -258,6 +278,9 @@ internal sealed class PropulsionFixture
 
         internal byte[] Serialize(object? value)
             => PropulsionReference.Serialize(value, recordConverter, new DataReference(this));
+
+        internal void Validate(object? value)
+            => PropulsionReference.Validate(value, recordConverter, new DataReference(this));
 
         private sealed class RecordReference(NativeEvidence owner) : JsonConverter<EveStaticRecord>
         {

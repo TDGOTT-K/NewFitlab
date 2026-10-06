@@ -18,7 +18,7 @@ public sealed class PropulsionFormulaTests
     {
         using var reference = Corpus();
         var files = new StaticDataFixture();
-        var fixture = new PropulsionFixture("formula-corpus", files, PropulsionFixture.Natural(files));
+        using var fixture = new PropulsionFixture("formula-corpus", files, PropulsionFixture.Natural(files));
         var application = EveOrdinaryEffectApplication.Compile(fixture.Plan, fixture.Data);
         fixture.Write("native-application.json", application); Assert.Null(application.Error);
         var expansion = Assert.Single(application.Plan!.Expansions, e => e.EffectId == 6731);
@@ -65,6 +65,7 @@ public sealed class PropulsionFormulaTests
             observations.Add(new { original = row, compiled.Error, fault = state.FaultOf(slot) });
         }
         fixture.Write("formula-corpus-results.json", observations);
+        fixture.Complete();
     }
 
     [Theory]
@@ -81,7 +82,8 @@ public sealed class PropulsionFormulaTests
         PropulsionFixture.Value(files, type, 554, 17);
         PropulsionFixture.Mutate(files, "typeDogma", type, row => row["dogmaEffects"]!.AsArray().Add(
             new System.Text.Json.Nodes.JsonObject { ["effectID"] = 999997, ["isDefault"] = false }));
-        var fixture = new PropulsionFixture("final-values-" + type, files, PropulsionFixture.Natural(files, type));
+        using var fixture = new PropulsionFixture("final-values-" + type, files,
+            PropulsionFixture.Natural(files, type));
         var expected = PropulsionReference.Run(fixture);
         Assert.Null(expected.CompileFailure); Assert.NotNull(expected.Snapshot);
         var native = PropulsionReference.Application(fixture, expected);
@@ -95,6 +97,7 @@ public sealed class PropulsionFormulaTests
         Assert.Contains(explanation.Events, e => e.RelatedKey == new AttributeKey("ship", 4));
         Assert.Contains(explanation.Events, e => e.RelatedKey == new AttributeKey("module.propulsion", 567));
         fixture.Write("direct-formula-explanation.json", explanation);
+        fixture.Complete();
     }
 
     [Fact]
