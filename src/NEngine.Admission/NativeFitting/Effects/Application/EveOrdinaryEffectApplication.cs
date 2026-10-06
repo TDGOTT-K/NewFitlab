@@ -64,6 +64,7 @@ public static class EveOrdinaryEffectApplication
                 {
                     var result = classification.Propulsion ?? classification.LocalSensorBoost
                         ?? classification.WarpStabilizer ?? classification.LocalRepair ?? classification.EnergySource
+                        ?? classification.DisruptionSource
                         ?? (classification.MissileDamageAttribute is { } attribute
                         ? new EveDeclarativeEffectResult(EveDeclarativeEffectPlan.ImperativeMissileSkill(
                             instances, data, item, effect, attribute), null, [])
