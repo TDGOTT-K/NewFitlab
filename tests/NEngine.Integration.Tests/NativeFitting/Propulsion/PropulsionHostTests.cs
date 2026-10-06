@@ -70,7 +70,7 @@ public sealed class PropulsionHostTests
             Assert.Equal(BitConverter.DoubleToInt64Bits(reference.Value), actual.ValueBits);
             Assert.Equal(reference.UnitId, actual.Definition!.UnitId); Assert.Equal(reference.Origin, actual.Origin);
             var value = json["result"]!["evaluation"]!["results"]![i]!;
-            Assert.Equal(actual.ValueBits.ToString("x16"), value["valueBits"]!.GetValue<string>());
+            Assert.Equal(actual.ValueBits!.Value.ToString("x16"), value["valueBits"]!.GetValue<string>());
         }
     }
 

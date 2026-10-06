@@ -45,7 +45,7 @@ public sealed class PropulsionReferenceTests
             Assert.Equal(coverage.TargetCount, expansion.Edges.Count);
             Assert.Equal(new[] { "mass", "velocity" }.Concat(type == 434 ? ["signature"] : []),
                 expansion.Edges.Select(e => e.Id[(e.Id.LastIndexOf('.') + 1)..]));
-            Assert.Same(fixture.Plan, expansion.InstancePlan);
+            Assert.Same(fixture.Plan, native.Plan.InstancePlan);
             Assert.Same(coverage.EffectSource, expansion.EffectSource);
             Assert.Equal(fixture.Plan.InputSha256, expansion.InputSha256);
             Assert.Equal(fixture.Data.Binding, expansion.Binding);
