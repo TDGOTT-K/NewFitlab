@@ -1,4 +1,6 @@
-Status: source/compile/discovery only; native affected1 awaits explicit AO1 authorization.
+Status: affected1 executed under AO1 single-case grant; new e49 writer review prerequisite was missed.
+Actual e49/b92ef331 is1PASS/5.969s/sourceSame; review of the new writer remains separate and pending.
+No further native launch. This success did not exercise writer quota/failure/guard/cancellation.
 Natural-B/Host-first remain unstarted after Natural-A FAIL. Original proof c23a079 retains f287/7596
 three PASS plus one FAIL; no result is replaced. Producer f8bb712 unchanged.
 
@@ -25,7 +27,7 @@ affected-default expected1 selection (blob d9dceab0bd5ffb91149879a129dcdbced86ee
 Discovery4fe50c8d: exit0/3.063s/sourceSame, exactly the original inactive/default58919 name.
 This is discovery, not test PASS. No unchanged C# rebuild is needed for the selector-only commit.
 
-Proposed command after review AND new authorization:
+Exact single-case command used (no later group):
 python docs/requests/T197/testing/run-next-batch.py test --group affected-default
 One original case, readonly frozen store, no mutation/store/snapshot; success132B store-use plus
 original log/TRX/result. Full public/roots/graph/bits/identity comparisons still execute.
@@ -41,3 +43,20 @@ Sampling/drain reserves are not a mathematical filesystem bound. Cancellation re
 If interrupted, receipt marks failure_capture_may_be_incomplete; retain partial files and original
 exception, never declare complete/PASS. Timeout/IO/capture error needs actual file inspection too.
 No automatic retry, quota increase, cleanup, later group or full116 execution is permitted.
+
+Current writer e49a56148f03f77ab443286658907d9fd79ae2bd routes raw/public and all recorded
+objects through one shared LimitedStream budget, preserving the reviewed identity/link converters.
+Affected selector sets NENGINE_T197_FAILURE_LIMIT_BYTES=67108864. Each buffer reserves quota
+before disk write;64KiB is withheld for failure/capture-error/incomplete markers. Unconfigured runs
+retain the original unlimited contract. Quota throws and preserves original test exception; partial
+capture is explicitly marked incomplete, not converted to a complete snapshot or passing result.
+This bounds normal capture writes, not arbitrary exception text, external logs or filesystem overhead.
+Whole-output runtime monitor remains required. The threshold branch was not dynamically triggered.
+Necessary e49 build cffd7686 exit0/8.015s/zero warnings/errors/sourceSame counted9456246B more.
+The single-case launch ledger was108142781B; free26544799744B. Prior+64MiB+64MiB=242360509B,
+leaving26074947B for logs/receipts within original256MiB, no new store planned or created.
+Actual new4147B (readonly store-use132B, log/TRX4015B), cumulative108146928B excluding its own
+result.json as in original receipt convention. Later launches must add that receipt's size too.
+Stop reason null, monitor peak108146928B; slot7a7f6721 finished, no active command. Original FAIL kept.
+The worker explicitly reported the missed e49 incremental review to AO1/2; old review is not claimed
+to cover e49, and actual PASS is not retroactive approval or failure-quota validation.
