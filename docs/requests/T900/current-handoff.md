@@ -25,8 +25,10 @@ T183源码994174c：与T184合流接线精确等于c95公共blobs，保留0190�
 8121/group20旧control仅更新精确EVE_STABILIZER_METADATA/sourceSame/noPlan，
 原PreGateValidationCannotHideBehindInactive18/18，exit0/19.563s，原receipt8845266f。
 此dev-test含当前Integration Release兼容编译，未重复183/184候选整轮。
-T183测试6f全55/55及0e0增量19/19是真实分轮；四个earlyAnalyzeFailure样本尚绕过Native
-身份检查且仅比异常Code，已交4最小修复；完整测试仍未集成。T185源已审，独立native待4。
-下一步：消费T183四例修复及T185固定结果，独立提交测试/源码；不导历史巨大raw或metadata。
+T183五test18e64a7逐blob等于最终d2：6f全55/55、0e0增量19/19、d2四例4/4为实际分轮。
+d2四个earlyAnalyzeFailure样本均route Native完整身份，公开异常按冻结Project精确Code/Message/
+nullDetails/Issues断言；build3a4cb/testf71368已核。未宣称最终d2重跑全55，原失败保留。
+下一步：T185源已审，独立native待4；消费其最终fixed结果后分别集成并检查当前组合兼容。
+不导历史巨大raw或metadata，不重复183/184候选测试。
 181–185当前能力稳定合流后固定main，由4阶段完整.NET回归；186及后继不进入该阶段。
 旧完整阶段未通过；新阶段尚未运行。冻结oracle、失败/currentcache保留，无旧round运行依赖。
