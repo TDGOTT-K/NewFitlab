@@ -1,0 +1,11 @@
+{
+  "command": ["C:/Main/IT/Python/3.9/python.exe", "-B", "docs/requests/T900/handoff-readonly-timeout/request-scope-fix/run_targeted.py"],
+  "exit_code": 1,
+  "stage": "runner import before run_probe or child launch",
+  "error_type": "ModuleNotFoundError",
+  "error": "No module named 'workboard'",
+  "cause": "runner selected parents[6] instead of author parents[5]",
+  "native_probe_launched": false,
+  "raw_streams_saved": false,
+  "scope": "original tool output remains in session; this is a failure note, not reconstructed stream bytes"
+}

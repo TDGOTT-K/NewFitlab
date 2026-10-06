@@ -1,0 +1,148 @@
+{
+  "producer": "newfitlab-3",
+  "session": "ao://sessions/newfitlab/newfitlab-3",
+  "base": "e90bd5e2f73001bfa2b43293e2a8c32d12c01e6c",
+  "code_head": "a16ddbff35e0a516be88c4bc12b591efba0b9798",
+  "code_tree": "dd5990ad43c4d4e47d80f98d47c4f4e522b914fa",
+  "author": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/validation/T900-handoff-scope-newfitlab-3/author",
+  "source_stopped": true,
+  "changed_source": [
+    {
+      "path": "tests/tooling/test_handoff_request_scope.py",
+      "status": "A",
+      "old_mode": "000000",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "new_blob": "b4c72beef8eda2b34ab00cc071cb28acda6d378e",
+      "physical_sha256": "464fbd982054407e26ca25b89d1ea4c09c4391d0cfa3e42a598f6123ef41e191"
+    },
+    {
+      "path": "tools/check_handoff.py",
+      "status": "M",
+      "old_mode": "100644",
+      "new_mode": "100644",
+      "old_blob": "012a5e1f96d9a89bc97f98497bf410cf30bc3377",
+      "new_blob": "5aa84bad64f339b1bcf75eee08f54614c4b8906c",
+      "physical_sha256": "635c5d2dfffc092dceadc993155cff58c6e8ded012c2219d381ac355acf480c1"
+    }
+  ],
+  "test": {
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0,
+    "actual_exit": 0,
+    "timed_out": false,
+    "seconds": 0.219,
+    "acceptance_evidence": false,
+    "input_count": 31,
+    "pre_post_identical": true,
+    "actual_head": "a16ddbff35e0a516be88c4bc12b591efba0b9798",
+    "slot_state": "finished",
+    "slot_error": null,
+    "command": [
+      "C:/Main/IT/Python/3.9/python.exe",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests/tooling",
+      "-p",
+      "test_handoff_request_scope.py",
+      "-v"
+    ],
+    "python_sha256": "07c96337729e3c4c986e8f5660a97cb475c4c04842606be2654b37892af57de9",
+    "runtime_claim": "Python process only; no SDK/compiler/build/native oracle launch",
+    "receipt": {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T900-handoff-scope-newfitlab-3\\author\\artifacts\\probes\\8a30240b4d9f470c889dba1932e9a809\\result.json",
+      "size": 11182,
+      "sha256": "b69b0cf30e9d104e8436a2b0bf021965718702c216ded28b51546a1c47036089"
+    },
+    "slot_receipt": {
+      "path": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\f96b58fcb2ca40fe91956302ef4add24.json",
+      "size": 461,
+      "sha256": "81c655a725ea4208bbd84d8425c8ff54791ee9e48eef8631299d9d7889debb79"
+    }
+  },
+  "artifacts": [
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T900-handoff-scope-newfitlab-3\\author\\artifacts\\probes\\676f3d6b3c514d15990de8cfd7cbd5c9\\result.json",
+      "size": 11180,
+      "sha256": "6215b0890b9271c10ff56cc0f1b32c61e49b7a798f717c76688613550ec62425"
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T900-handoff-scope-newfitlab-3\\author\\artifacts\\probes\\676f3d6b3c514d15990de8cfd7cbd5c9\\output.log",
+      "size": 1213,
+      "sha256": "f0f6b121b2c808ac50a4c2a22f5680f4374e50a185127633bede6617e2bf8a10"
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\39f420a39ec24f5e9cc15f62a4d69d30.json",
+      "size": 462,
+      "sha256": "5440152074e56977e102473bb3bbec120188667fe517c516fc2b4b3896b1121a"
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\NewFitlab\\artifacts\\probes\\1a57a4d6c5f344ef9a86ddb7f579efee\\result.json",
+      "size": 692692,
+      "sha256": "ff5c753257414b0ebbdc1d98ed7a8948a410f01e90a38aab23bdefad304728d3"
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\NewFitlab\\artifacts\\probes\\1a57a4d6c5f344ef9a86ddb7f579efee\\output.log",
+      "size": 1185,
+      "sha256": "9d381d112340f727afb9f2c94cf3ee1d29b534ba1b9e30cf1d336f66417bd183"
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\NewFitlab\\evidence\\handoff-1a1e1208e4ee\\result.json",
+      "size": 347690,
+      "sha256": "2ec463afaab0ea6a143c2ae8e20bd5c66bbc42c5fe7f47a7608ac913bc6613a2"
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\NewFitlab\\evidence\\handoff-1a1e1208e4ee\\output.log",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T900-handoff-scope-newfitlab-3\\author\\artifacts\\probes\\8a30240b4d9f470c889dba1932e9a809\\result.json",
+      "size": 11182,
+      "sha256": "b69b0cf30e9d104e8436a2b0bf021965718702c216ded28b51546a1c47036089"
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T900-handoff-scope-newfitlab-3\\author\\artifacts\\probes\\8a30240b4d9f470c889dba1932e9a809\\output.log",
+      "size": 1213,
+      "sha256": "f0f6b121b2c808ac50a4c2a22f5680f4374e50a185127633bede6617e2bf8a10"
+    },
+    {
+      "path": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\f96b58fcb2ca40fe91956302ef4add24.json",
+      "size": 461,
+      "sha256": "81c655a725ea4208bbd84d8425c8ff54791ee9e48eef8631299d9d7889debb79"
+    }
+  ],
+  "original_failure": {
+    "low_overhead": {
+      "head": "e90bd5e2f73001bfa2b43293e2a8c32d12c01e6c",
+      "exit": 1,
+      "timed_out": false,
+      "seconds": 50.172,
+      "cause": "original check_handoff.py:44 exact root membership rejected T179 narrow production/testing writes"
+    },
+    "official_original": {
+      "head": "4937da09ca58576b9b34ace4426a83e5d6572122",
+      "exit": 1,
+      "timed_out": true,
+      "seconds": 60.032
+    },
+    "preserved": true,
+    "reconstructed_streams": false
+  },
+  "pending": [
+    "independent fixed source review",
+    "coordinator exact main integration",
+    "full tooling600",
+    "formal current handoff"
+  ],
+  "no_task_write_expansion": true,
+  "no_main_or_db_edits": true,
+  "source_commits": [
+    "7dfe3c453427eeb28b4a48442081b4807daa5edc",
+    "a16ddbff35e0a516be88c4bc12b591efba0b9798"
+  ]
+}
