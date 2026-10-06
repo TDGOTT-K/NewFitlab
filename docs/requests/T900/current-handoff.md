@@ -242,7 +242,7 @@ fixed/必要minbuild/独立selector expected1及增量review PASS后可沿AO1新
 SourceManifestEqual官方constant，BindingManifest/subset/rawfileSHA/sealedfullkey证明内容变化，
 真实typedData.NotSame保留；False入口独立核original/derived，不重True或整two、不扩原117/写域。
 120s/capture0/128fixture192whole+32run/累计256MiB，原54782104B与后继build/receipt全计入，不reset。
-有效SHA绑定本次T191卡/tasks限定提交，提交后在此补全；旧3b688 FAIL不追认，新PASS只分轮消费。
+本限定effectiveSHA62748e01d0b496ad4a0dd27f7eabd5ee13ede06f；旧3b688 FAIL不追认，新PASS只分轮消费。
 失败/cancel预算路径仍未触发，six背景src差异限制不变。
 T175原round1只读消费已闭合：C:/AO-T175-newfitlab-4/validation-round1固定combo1a538db，
 producer8c5bb316/tests165a820；80181d9在producer上投影tests逐blob相同，1a仅fixture
