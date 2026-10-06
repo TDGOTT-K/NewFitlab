@@ -24,10 +24,11 @@ root = Path.cwd()
 sdk, version = sdk_executable(root)
 environment = stored_environment(root)
 environment["NENGINE_CAPTURE_SUCCESS"] = "0"
+run_guard = (56 if args.group == "natural-b" else 64) * 1024 * 1024
 if args.group == "affected-default":
-    environment["NENGINE_T197_FAILURE_LIMIT_BYTES"] = str(64 * 1024 * 1024)
+    environment["NENGINE_T197_FAILURE_LIMIT_BYTES"] = str(run_guard)
 elif args.group == "natural-b":
-    environment["NENGINE_T197_RUN_FAILURE_LIMIT_BYTES"] = str(64 * 1024 * 1024)
+    environment["NENGINE_T197_RUN_FAILURE_LIMIT_BYTES"] = str(run_guard)
 head = git(root, "rev-parse", "HEAD").strip()
 scope = root / "tests/NEngine.Integration.Tests/NativeFitting/Nullifiers"
 producer_paths = ["Effects/Application/EveOrdinaryEffectApplication.cs",
@@ -84,7 +85,7 @@ def watch_budget(slot, stop):
             if total >= limit - reserve:
                 receipt["stop_reason"] = "output_budget_guard"
             elif (args.kind == "test" and args.group in {"affected-default", "natural-b"}
-                  and total - prior >= 64 * 1024 * 1024):
+                  and total - prior >= run_guard):
                 receipt["stop_reason"] = "run_output_guard"
             elif shutil.disk_usage(root).free < 1024 * 1024 * 1024:
                 receipt["stop_reason"] = "free_space_guard"
@@ -173,7 +174,8 @@ assert not set(expected_names["natural-a"]) & set(expected_names["natural-b"])
 assert set(expected_names["natural-a"] + expected_names["natural-b"]) == set(all_names["remaining-natural"])
 expected = 1 if args.group == "affected-default" else 4
 assert len(expected_names[args.group]) == expected
-failure_reserve = (64 if args.group in {"affected-default", "natural-b"} else 128) * 1024 * 1024
+failure_reserve = run_guard if args.group in {"affected-default", "natural-b"} else 128 * 1024 * 1024
+log_reserve = 1024 * 1024 if args.group == "natural-b" else 0
 store_budget = 20 * 1024 * 1024 if args.group == "host-first" else 0
 out.mkdir(parents=True)
 command = [str(sdk), "build" if args.kind == "build" else "test",
@@ -194,6 +196,7 @@ receipt = {"head": head, "sdk_version": version, "command": command, "source_bef
            "failure_capture_reserve_bytes": failure_reserve, "planned_store_budget_bytes": store_budget,
            "run_output_guard_bytes": failure_reserve if args.group in {"affected-default", "natural-b"} else None,
            "failure_quota_scope": "shared process run" if args.group == "natural-b" else "single capture",
+           "planned_log_receipt_reserve_bytes": log_reserve,
            "stop_on_first_failure": args.kind == "test"}
 
 try:
@@ -202,7 +205,7 @@ try:
         assert shutil.disk_usage(root).free > 1024 * 1024 * 1024
         assert prior < limit - reserve
         if args.kind == "test":
-            assert prior + store_budget + failure_reserve + reserve < limit
+            assert prior + store_budget + failure_reserve + reserve + log_reserve < limit
         receipt["slot"] = str(slot.path)
         receipt["launch_free"] = shutil.disk_usage(root).free
         stop = threading.Event()
@@ -262,7 +265,7 @@ finally:
             or receipt.get("cancelled") or receipt.get("error") or execution.get("error")
             or receipt.get("trx_errors") or not receipt.get("counts")
             or not receipt.get("passed"))
-        receipt["passed"] &= receipt["output_bytes"] < 64 * 1024 * 1024
+        receipt["passed"] &= receipt["output_bytes"] < run_guard
     receipt["passed"] &= receipt["cumulative_output_bytes"] < limit
     receipt["free_after"] = shutil.disk_usage(root).free
     try:
