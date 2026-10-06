@@ -65,9 +65,24 @@ internal static class CombatDroneNoTargetComparisons
         }
     }
 
-    internal static void Roots(CombatDroneObservation reference, AdmittedEveNativeQuery query)
-        => ReferenceProjection.Roots(new(reference.Analysis, reference.Snapshot, reference.BaseTraces,
-            reference.Failure?.Code), query);
+    internal static void Roots(CombatDroneObservation reference, AdmittedEveNativeQuery query,
+        EveNativeQueryEvaluation? evaluated = null)
+    {
+        if (evaluated is null)
+            ReferenceProjection.Roots(new(reference.Analysis, reference.Snapshot, reference.BaseTraces,
+                reference.Failure?.Code), query);
+        else
+        {
+            // Host has already made the ordered reload/session decisions; compare that released result.
+            Evaluation(reference, query, evaluated);
+            for (var i = 0; i < evaluated.Results.Count; i++)
+            {
+                var root = query.Queries[i]; var key = root.ItemId + "/" + root.AttributeId;
+                Assert.Contains(key, reference.Snapshot!.EvaluationKeys);
+                Assert.Equal(reference.BaseTraces![key].AttributeId, evaluated.Results[i].Definition!.Record.Id);
+            }
+        }
+    }
 
     internal static void Evaluation(CombatDroneObservation reference, AdmittedEveNativeQuery query,
         EveNativeQueryEvaluation actual)

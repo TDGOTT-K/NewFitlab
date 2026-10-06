@@ -97,7 +97,7 @@ public sealed class CombatDroneFamilyTests
                 CombatDroneNoTargetComparisons.Coverage(reference.Analysis, f.Actual!);
                 CombatDroneNoTargetComparisons.Empty(f.Actual!.Plan!, "skill." + type);
                 ReferenceProjection.Edges(reference.Snapshot, query);
-                CombatDroneNoTargetComparisons.Roots(reference, query);
+                CombatDroneNoTargetComparisons.Roots(reference, query, evaluation);
                 CombatDroneNoTargetComparisons.Evaluation(reference, query, evaluation);
                 Assert.Equal(StaticDataFixture.Hash(f.Input), query.InputSha256);
                 Assert.Equal(f.Data.Binding, query.Binding); Assert.Equal(f.Data.SubsetSha256, query.SubsetSha256);
