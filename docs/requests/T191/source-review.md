@@ -45,3 +45,10 @@ Remaining gate gap: total==expected alone permits exit0 with skipped tests. Requ
 equal expected and all failure/skip/abort/error counters zero; the concrete minimum correction is with worker4.
 This does not invalidate the already independently read1/1/zeroSkip representative TRX. Neither cancellation
 nor the output-limit branch has been executed; no additional native run is authorized by this runner review.
+
+Fixedc1e02ab added empty warnings and complete ordered state/skill diagnostics count/message/instance/details;
+its physical build152206 receipt/log reports7.312s/exit0/zero warnings/errors/runtime_new_bytes0.
+Its optional ship/skill declaration assertion was unnecessary: subsequent fixed3df2a078 restores admitted
+nonpilot Single/Same while checking ship/skill inactive/null-slot defaults. This matches builder Add:150.
+The final source increment is statically reviewed; these additional assertions have not been executed natively
+and are not attributed to the earlier7dea1/1 receipt. The runner exact zeroSkip counter gate remains pending.
