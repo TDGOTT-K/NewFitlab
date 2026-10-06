@@ -1,9 +1,10 @@
 # Independent missile specialization tests
 
 Author base: 91348d00addd96081930c5e1f23a3bea02920416.
-Write only NativeFitting/MissileSpecialization and this testing directory. Production is not consumed
-until producer5 supplies a stopped exact SHA; a separate validation checkout will bind actual production,
-test, combined and evidence roles. The public preflight remains fixed at6894f15ad5139566279b7325974977d4e39f77e7
+Write only NativeFitting/MissileSpecialization and this testing directory. Stopped production code is
+e59ce0f856664efe3466970f2f3aea415788336e, based on the same91348d contract. Separate fixed validation
+checkouts bind actual production, test, combined and evidence roles. The public preflight is
+6894f15ad5139566279b7325974977d4e39f77e7
 with actual execution165a820, fixture7b773d and raw oracle d45e7547. It is not rerun or recaptured.
 
 Literal new code paths beneath tests/NEngine.Integration.Tests/NativeFitting/MissileSpecialization/:

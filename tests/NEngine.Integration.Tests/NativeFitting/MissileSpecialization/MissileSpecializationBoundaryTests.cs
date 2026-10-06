@@ -28,7 +28,7 @@ public sealed class MissileSpecializationBoundaryTests
         var expected = MissileSpecializationReference.Run(fixture);
         var native = EveOrdinaryEffectApplication.Compile(fixture.Plan, fixture.Data);
         MissileSpecializationChecks.Coverage(fixture, expected.Analysis, native);
-        var coverage = Assert.Single(native.Coverage.Where(c => c.SourceId == "skill.20211" && c.EffectId == 1851));
+        var coverage = Assert.Single(native.Coverage, c => c.SourceId == "skill.20211" && c.EffectId == 1851);
         if (rejection is null)
         {
             Assert.Null(expected.Rejection); Assert.Null(native.Error); Assert.NotNull(native.Plan);
@@ -149,7 +149,7 @@ public sealed class MissileSpecializationBoundaryTests
             Assert.Same(actual.Origin.Target.Attributes[actual.Origin.AttributeId], actual.Origin.RequiredSkill);
             MissileSpecializationChecks.Sources(fixture, actual.Origin.RequiredSkill.Source);
         }
-        var capability = Assert.Single(native.Coverage.Where(c => c.EffectId == 1851));
+        var capability = Assert.Single(native.Coverage, c => c.EffectId == 1851);
         Assert.Equal("IMPERATIVE_EFFECT_ADAPTER_MISSING", capability.Error!.Code);
         Assert.NotSame(native.Error, capability.Error);
         MissileSpecializationReference.Write(fixture.DirectoryPath, "native-boundary.json", native);

@@ -68,7 +68,7 @@ internal static class MissileSpecializationChecks
         FrozenQualification expected, int skill, int targets)
     {
         var source = "skill." + skill;
-        var expansion = Assert.Single(plan.Expansions.Where(e => e.SourceId == source && e.EffectId == 1851));
+        var expansion = Assert.Single(plan.Expansions, e => e.SourceId == source && e.EffectId == 1851);
         Assert.Equal(targets == 0 ? EveDeclarativeEffectState.ResolvedNoTargets
             : EveDeclarativeEffectState.ResolvedTargets, expansion.State);
         Assert.Empty(expansion.SemanticBindings);
@@ -94,7 +94,7 @@ internal static class MissileSpecializationChecks
             Assert.Equal(7, target.CategoryId); Assert.Equal(skillInstance.OwnerId, target.OwnerId);
             Assert.Contains(skill, target.RequiredSkills.Keys);
         }
-        var coverage = Assert.Single(plan.Coverage.Where(c => c.SourceId == source && c.EffectId == 1851));
+        var coverage = Assert.Single(plan.Coverage, c => c.SourceId == source && c.EffectId == 1851);
         Assert.Equal(targets, coverage.TargetCount); Assert.Null(coverage.Error);
         Assert.Throws<NotSupportedException>(() => ((IList<EveDeclarativeEdge>)expansion.Edges).Clear());
         var declaration = EveDeclarativeEffectExpansion.Compile(fixture.Plan, fixture.Data, source, 1851);
