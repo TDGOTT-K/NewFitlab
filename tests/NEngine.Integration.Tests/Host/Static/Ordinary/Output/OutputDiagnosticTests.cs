@@ -1,6 +1,7 @@
 using NEngine.Admission.NativeFitting;
 using NEngine.Host.Static;
 using NEngine.Integration.Tests.EveStaticData;
+using NEngine.Integration.Tests.Host.Static.Ordinary.Skills;
 using NEngine.Integration.Tests.NativeFitting.HullHostReference;
 using NEngine.Integration.Tests.NativeFitting.HullReference;
 using NEngine.Integration.Tests.NativeFitting.Input;
@@ -40,8 +41,15 @@ public sealed class OutputDiagnosticTests
             if (id.StartsWith("skill-state-", StringComparison.Ordinal)) Assert.Equal(2, app.StateDiagnostics.Count);
             if (id is "skill-occupied" or "skill-offline-rig")
                 Assert.NotEmpty(app.InstallationValidation!.Diagnostics);
-            if (id is "skill-declaration" or "skill-adapter")
+            if (id == "skill-declaration")
                 Assert.Contains(app.Coverage, r => r.Error is not null);
+            if (id == "skill-adapter")
+            {
+                SkillHostTests.SpecializationNoTargets(run.Value.InstanceAdmission.Plan!, app);
+                Assert.All(app.Coverage, r => Assert.Null(r.Error));
+                Assert.Equal("SKILL_REQUIRED", app.Error!.Code);
+                Assert.Equal(EveOrdinaryEffectFailure.Skill, app.Error.Category);
+            }
         }
     }
 
