@@ -1,41 +1,28 @@
 # T177 independent testing
 
-Author base is91348d00addd96081930c5e1f23a3bea02920416. Stopped production is
-e59ce0f856664efe3466970f2f3aea415788336e. Original independent test commit is
-e2372d9e9587f8bb909a363f284ae66d981059ef; actual original combination is
-c21f1f98788dc064cba93483fe801c5c5a022588 in C:/AO-T177-newfitlab-4/validation-round1.
-Its prepare455517c274454112b88b375fd662bb9b passed. Integration build
-artifacts/probes/37eb19169abe4b5282785e5267176816/result.json failed with exit1, no timeout,
-zero warnings and eight test compilation errors. No tests ran on that version. The failure is preserved.
+All three actual bounded filters passed: 45/45, zero failed/skipped, on fixed combination
+b66efc68899354435561abf9d19408263d815310. Production code is e59ce0f856664efe3466970f2f3aea415788336e; independent test head is 341236b0ad9594e6af423fb5924d79d33dd608d5;
+both original bases are 91348d00addd96081930c5e1f23a3bea02920416. The separate execution checkout remains D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\validation\T177-repair-newfitlab-4.
+Final governance is4937da09ca58576b9b34ace4426a83e5d6572122; original author/code bases are unchanged.
+Prepare and Integration build passed; execution.json pins original receipts/logs/TRX/resource slots,
+complete equal pre/post maps and actual command exits. This is development evidence, not product acceptance.
 
-Own test repair reads Scope from the public qualification result and uses predicate overloads of
-Assert.Single required by xUnit2031. Its author commit is cc95d7fc9a2f856aa0f46800a664290c0af8dcd4;
-round2 actual combination is ae3fe141df7762f8a2402b6487f47c34d5c92ef3. Prepare
-283da6ac75094ac6b177d9cda3ab7214 and Integration buildcdf3d013001b4598ad7822a5d7f21e30 passed;
-the build took24.375s with zero warnings/errors. First filter receipt
-2d7ce235df304867b6bf853f310c9183 timed out at120.016s, exit1, no complete TRX (actual counts zero).
-Its original log records a test comparator error on the nonempty declaration source280: Explain
-incorrectly assumed all1851 edges source293. Round2 and all its original raw evidence remain fixed.
+Expected graphs, edges, order, source reads and binary64 values came from unmodified public frozen
+Analyze/Compile/ExportGraph and both EvaluateBase paths. All natural1/0/2 cases, six types at1/3/5,
+later source293 declarations, selection/offline, nonempty declarations, metadata/type/state/skill failures,
+true graph identity, direct explanation and default Host assertions executed. Full original/derived31 files,
+raw occurrences, requests, Store archive/import lineage and full observations remain indexed by runtime-index.json.
 
-The next repair derives the explanation source key from the frozen public edge and reuses only
-SHA256-identical immutable task-local Store imports. Every case keeps all31 original/derived files,
-occurrences, archive, independent public calls and complete assertions. Remaining round2 filters were
-not started. No production defect is inferred; repaired execution is pending. The fixed natural public
-preflight6894f15 demonstrates reference feasibility only. No product PASS is claimed.
+Original c21 compile failure, ae3fe14 timeout/comparator failure and b577 timeout remain unchanged. Repair reads Scope
+from qualification results, uses xUnit predicate overloads, derives explanation keys from frozen edges,
+and reuses only identical-archive immutable imports without reducing inputs, observers or assertions.
+The29 first-filter cases use two independent xUnit classes inside the same bounded Job and literal filter.
+Preserved50289c first29/29 PASS and boundary11/12 failure remain in their original C checkout.
+The state-control repair retains original weapon default101 and charge209, removing only overload refs;
+the unavailable-overheat message/instance/source and earlier diagnostic assertions all execute.
 
-Round3 fixed combo b577610128660b03cf906abc224e505b47bdb605 built successfully:
-c2cd73562c604fdcadf210f0553307a7,24.703s, zero warnings/errors,13756 equal pre/post sources.
-First filter e3773c8eb7e2435eaae7fca47ab51595 again timed out at120.016s (no complete TRX/counts0),
-with no logged assertion failure. Original round3 is preserved; remaining filters were not started.
-The next test-only schedule repair moves the unchanged18 six-type/level cases into a separate xUnit
-class matched by the same literal filter, preserving all29 cases and independent fixture/observer calls.
-
-Round4 actual50289c216f21117373b4cb76f979a117054bb1e6 builds successfully (28e26954,28.484s).
-First filterefd6b6bf663f42aa8c6222fe227942f3 passed29/29, zero failures/skips,86.437s.
-Boundary3e71d3986df64717be7715f9341f5bb9 executed12:11 passed,1 failed, zero skipped,28s/exit1.
-Its state control removed every weapon default, so both public entries refused EVE_WEAPON_UNSUPPORTED
-before an Analysis existed. All original observations/failure/checkout remain unchanged; Host did not run.
-Own repair preserves the default101 charged-weapon admission, requests active+overheated and removes
-only original overload references, making the intended unavailable-overheat state diagnostic observable.
-It retains all earlier assertions and additionally compares the original state message/instance/source.
-New execution is pending; production e59 is unchanged. New work routes to D to preserve full C proofs.
+producer-delivery.json is an exact committed-byte copy of producer metadata fad3; producer-evidence-binding.json
+qualifies its original Git mode/blob/hash and external source index. Producer compiles honestly ran on
+base+dirty source with matching fixed code bytes. ownership.json and lineage.json preserve separate roles.
+Final metadata-only evidence ref is a separate descendant of the actual tested head; the delivery intentionally
+omits an optional circular self-pin. No main/import/acceptance/capture or old proof rerun occurred.

@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "production_head": "e59ce0f856664efe3466970f2f3aea415788336e",
+  "test_head": "341236b0ad9594e6af423fb5924d79d33dd608d5",
+  "head": "b66efc68899354435561abf9d19408263d815310",
+  "producer": "newfitlab-5",
+  "production_session": "newfitlab-5",
+  "tester": "newfitlab-4",
+  "test_session": "newfitlab-4",
+  "probe": {
+    "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T177-repair-newfitlab-4\\artifacts\\probes\\2c9b998c091d42a48557309079c182d1\\result.json",
+    "sha256": "754fb3b44fa5078872421835cb47aa017127d52d4fadc3bb37f2257401493144"
+  }
+}

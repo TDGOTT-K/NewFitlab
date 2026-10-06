@@ -1,0 +1,225 @@
+{
+  "base": "91348d00addd96081930c5e1f23a3bea02920416",
+  "production_head": "e59ce0f856664efe3466970f2f3aea415788336e",
+  "test_head": "341236b0ad9594e6af423fb5924d79d33dd608d5",
+  "head": "b66efc68899354435561abf9d19408263d815310",
+  "producer": "newfitlab-5",
+  "production_session": "newfitlab-5",
+  "tester": "newfitlab-4",
+  "test_session": "newfitlab-4",
+  "production_metadata_head": "fad3a57d6074a9255d7e98c81a73e005c591329b",
+  "final_governance": "4937da09ca58576b9b34ace4426a83e5d6572122",
+  "actual_validation_tree": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T177-repair-newfitlab-4",
+  "actual_combination_tree": "660a17f15df9888f8664f15ac2c71c2ad3025d41",
+  "original_test_head": "e2372d9e9587f8bb909a363f284ae66d981059ef",
+  "compile_repair_test_head": "cc95d7fc9a2f856aa0f46800a664290c0af8dcd4",
+  "preserved_original_combination": "c21f1f98788dc064cba93483fe801c5c5a022588",
+  "preserved_timeout_combination": "ae3fe141df7762f8a2402b6487f47c34d5c92ef3",
+  "preserved_import_repair_combination": "b577610128660b03cf906abc224e505b47bdb605",
+  "preserved_schedule_repair_combination": "50289c216f21117373b4cb76f979a117054bb1e6",
+  "fixed_public_preflight": "6894f15ad5139566279b7325974977d4e39f77e7",
+  "actual_preflight_checkout": "165a820ac4cd802275182daaa066c7e24f5fb6f4",
+  "fixture_source": "7b773d4286adf03bffe733a382cbabbea79738c1",
+  "raw_oracle": "d45e7547f6daba2a9d94707ac30d85b2e60b59c8",
+  "helper_consumes": [
+    {
+      "path": "tests/NEngine.Integration.Tests/EveStaticData/StaticDataFixture.cs",
+      "mode": "100644",
+      "blob": "ceaa50ca4509383b3a55ea4c98dfaf81460987cd"
+    },
+    {
+      "path": "tests/NEngine.Integration.Tests/NativeFitting/Effects/Declarative/EffectFixture.cs",
+      "mode": "100644",
+      "blob": "34cb34d4e1785beafecb147c562370586abb43e7"
+    },
+    {
+      "path": "tests/NEngine.Integration.Tests/NativeFitting/Input/InstanceFixture.cs",
+      "mode": "100644",
+      "blob": "a3c21a3117e97d24536892a6b66343b207df68ab"
+    },
+    {
+      "path": "tests/NEngine.Integration.Tests/NativeFitting/Reference/FrozenFitReference.cs",
+      "mode": "100644",
+      "blob": "082076dd47f7508a0cfad26db58f3bc532b73335"
+    },
+    {
+      "path": "tests/NEngine.Integration.Tests/NativeFitting/Reference/ReferenceProjection.cs",
+      "mode": "100644",
+      "blob": "997ba310f281a5f754700767e64dc5a14e07b827"
+    }
+  ],
+  "fixture_consumes": [
+    {
+      "path": "tests/NEngine.Integration.Tests/Dogma/Fixtures/caracal-heavy-example-skills.request.json",
+      "mode": "100644",
+      "blob": "54d7200918c4350d7a6830509d427f50ddbf2ea1"
+    },
+    {
+      "path": "tests/fixtures/eve-static-data/files/tests/fixtures/carrier-static-3503375/dogmaAttributes.jsonl",
+      "mode": "100644",
+      "blob": "db2e0b41b8cf7449da296cd60f464fe54bcb9731"
+    },
+    {
+      "path": "tests/fixtures/eve-static-data/files/tests/fixtures/carrier-static-3503375/dogmaEffects.jsonl",
+      "mode": "100644",
+      "blob": "4c1240b5cb7520f496bbaaaf38910e3776960afc"
+    },
+    {
+      "path": "tests/fixtures/eve-static-data/files/tests/fixtures/carrier-static-3503375/groups.jsonl",
+      "mode": "100644",
+      "blob": "76ba75c22c358e7aaae85fa1fe108fc476e2a917"
+    },
+    {
+      "path": "tests/fixtures/eve-static-data/files/tests/fixtures/carrier-static-3503375/provenance.json",
+      "mode": "100644",
+      "blob": "35925f8118618c53e84c884944ce7afe9e3804f3"
+    },
+    {
+      "path": "tests/fixtures/eve-static-data/files/tests/fixtures/carrier-static-3503375/typeDogma.jsonl",
+      "mode": "100644",
+      "blob": "3772e469ae34b04e293bffa93fed1d31194d4bb2"
+    },
+    {
+      "path": "tests/fixtures/eve-static-data/files/tests/fixtures/carrier-static-3503375/types.jsonl",
+      "mode": "100644",
+      "blob": "3e191d3591e4231d5432b4c096c898c1a46d291b"
+    },
+    {
+      "path": "tests/fixtures/eve-static-data/files/tests/fixtures/dogma-bounds-3503375/attributes.jsonl",
+      "mode": "100644",
+      "blob": "9378daf3fea640c3d87115511c0db56fd1b3eb96"
+    },
+    {
+      "path": "tests/fixtures/eve-static-data/files/tests/fixtures/dogma-bounds-3503375/provenance.json",
+      "mode": "100644",
+      "blob": "9d1902c7b255e20039e75e45a534e31c05d3eb6c"
+    },
+    {
+      "path": "tests/fixtures/eve-static-data/files/tests/fixtures/eve-static-3503375/categories.jsonl",
+      "mode": "100644",
+      "blob": "b280c1735f7700071b7df96508a3c847fcbed60c"
+    },
+    {
+      "path": "tests/fixtures/eve-static-data/files/tests/fixtures/eve-static-3503375/dogmaAttributes.jsonl",
+      "mode": "100644",
+      "blob": "da33934f77721604dc14dd9fc16b5c9dbb930324"
+    },
+    {
+      "path": "tests/fixtures/eve-static-data/files/tests/fixtures/eve-static-3503375/dogmaEffects.jsonl",
+      "mode": "100644",
+      "blob": "820fedeb44d55e270f94e5c397de9ecef681e0d6"
+    },
+    {
+      "path": "tests/fixtures/eve-static-data/files/tests/fixtures/eve-static-3503375/dogmaUnits.jsonl",
+      "mode": "100644",
+      "blob": "db01d23effd2b708e407447c254d63bf92056e49"
+    },
+    {
+      "path": "tests/fixtures/eve-static-data/files/tests/fixtures/eve-static-3503375/dynamicItemAttributes.jsonl",
+      "mode": "100644",
+      "blob": "1c7910fe95a0a81349fbc28080a709ee689c9449"
+    },
+    {
+      "path": "tests/fixtures/eve-static-data/files/tests/fixtures/eve-static-3503375/fighterAbilities.jsonl",
+      "mode": "100644",
+      "blob": "2ffc6d4fcd601c11f2141f94fc13d0840c9fa224"
+    },
+    {
+      "path": "tests/fixtures/eve-static-data/files/tests/fixtures/eve-static-3503375/fighterAbilitiesByType.jsonl",
+      "mode": "100644",
+      "blob": "be8e4dc1457e27e827f3ba7a99de0a1f61496b76"
+    },
+    {
+      "path": "tests/fixtures/eve-static-data/files/tests/fixtures/eve-static-3503375/groups.jsonl",
+      "mode": "100644",
+      "blob": "8a1992f62e0e497b3bbe13bbad04f2a878e16292"
+    },
+    {
+      "path": "tests/fixtures/eve-static-data/files/tests/fixtures/eve-static-3503375/metaGroups.jsonl",
+      "mode": "100644",
+      "blob": "83ee5baccc9ada986d3a32421a1b5e4d6e9552fa"
+    },
+    {
+      "path": "tests/fixtures/eve-static-data/files/tests/fixtures/eve-static-3503375/provenance.json",
+      "mode": "100644",
+      "blob": "862e643da44ff492e66feaa37b6b6518b2b9754d"
+    },
+    {
+      "path": "tests/fixtures/eve-static-data/files/tests/fixtures/eve-static-3503375/typeBonus.jsonl",
+      "mode": "100644",
+      "blob": "6ee7f26f975bdf27be4c04a6d9e64549b067fef8"
+    },
+    {
+      "path": "tests/fixtures/eve-static-data/files/tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+      "mode": "100644",
+      "blob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d"
+    },
+    {
+      "path": "tests/fixtures/eve-static-data/files/tests/fixtures/eve-static-3503375/types.jsonl",
+      "mode": "100644",
+      "blob": "f38018ba8d44a309f2859ce78bb0da579278cebb"
+    },
+    {
+      "path": "tests/fixtures/eve-static-data/files/tests/fixtures/online-limit-3503375/attributes.jsonl",
+      "mode": "100644",
+      "blob": "4dec26d49950eaf04bc7ab20e3b5afe74cc8e679"
+    },
+    {
+      "path": "tests/fixtures/eve-static-data/files/tests/fixtures/online-limit-3503375/provenance.json",
+      "mode": "100644",
+      "blob": "976f9b295accb61e26da00a5d64ec2a6f1e509cd"
+    },
+    {
+      "path": "tests/fixtures/eve-static-data/files/tests/fixtures/static-skills-3503375-v1/categories.jsonl",
+      "mode": "100644",
+      "blob": "6b1eca01f42b36a10a0a3457afb81b90d336143c"
+    },
+    {
+      "path": "tests/fixtures/eve-static-data/files/tests/fixtures/static-skills-3503375-v1/dogmaAttributes.jsonl",
+      "mode": "100644",
+      "blob": "27b6757b2cd44a01714a66ff36778613535131c9"
+    },
+    {
+      "path": "tests/fixtures/eve-static-data/files/tests/fixtures/static-skills-3503375-v1/dogmaEffects.jsonl",
+      "mode": "100644",
+      "blob": "50acf519d2477149857aab09c6f87968bb34a248"
+    },
+    {
+      "path": "tests/fixtures/eve-static-data/files/tests/fixtures/static-skills-3503375-v1/dogmaUnits.jsonl",
+      "mode": "100644",
+      "blob": "9975980bbe2de28c7458161f138c1374ce550d2d"
+    },
+    {
+      "path": "tests/fixtures/eve-static-data/files/tests/fixtures/static-skills-3503375-v1/groups.jsonl",
+      "mode": "100644",
+      "blob": "4cd5ccc247be831a582ad8bff34f395ce3c88a97"
+    },
+    {
+      "path": "tests/fixtures/eve-static-data/files/tests/fixtures/static-skills-3503375-v1/provenance.json",
+      "mode": "100644",
+      "blob": "367437731959510d11d885d46b83db2c1ffea6aa"
+    },
+    {
+      "path": "tests/fixtures/eve-static-data/files/tests/fixtures/static-skills-3503375-v1/typeDogma.jsonl",
+      "mode": "100644",
+      "blob": "48e02d73c9994bdb8bc9e7827b347637c616db67"
+    },
+    {
+      "path": "tests/fixtures/eve-static-data/files/tests/fixtures/static-skills-3503375-v1/types.jsonl",
+      "mode": "100644",
+      "blob": "43198a62917786be1f9cd64b33400c382249c2ce"
+    },
+    {
+      "path": "tests/fixtures/eve-static-data/manifest.json",
+      "mode": "100644",
+      "blob": "dbb1bda7874720efb107898e77091af52a576463"
+    },
+    {
+      "path": "tests/fixtures/eve-static-data/minimal-control.json",
+      "mode": "100644",
+      "blob": "4420da15856779674f6a98d8c577465fcec94727"
+    }
+  ],
+  "expected_values": "Unmodified frozen public Analyze/Compile/ExportGraph/EvaluateBase; full binary64.",
+  "acceptance_evidence": false
+}
