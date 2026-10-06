@@ -9,7 +9,10 @@ internal static class EveOrdinaryEffectDispatch
         EveDeclarativeEffectResult? Propulsion = null, bool CloakingSkill = false, bool CombatDroneSkill = false,
         EveDeclarativeEffectResult? LocalSensorBoost = null, EveDeclarativeEffectResult? WarpStabilizer = null,
         EveDeclarativeEffectResult? LocalRepair = null, EveDeclarativeEffectResult? EnergySource = null,
-        EveDeclarativeEffectResult? EwarSource = null, EveDeclarativeEffectResult? EcmSource = null);
+        EveDeclarativeEffectResult? EwarSource = null, EveDeclarativeEffectResult? EcmSource = null,
+        EveDeclarativeEffectResult? RemoteSensorBoost = null, EveDeclarativeEffectResult? DisruptionSource = null,
+        EveDeclarativeEffectResult? RemoteRepair = null, EveDeclarativeEffectResult? WarpDisruption = null,
+        EveDeclarativeEffectResult? ScannerSource = null, EveDeclarativeEffectResult? TargetingUtility = null);
     private static Classification Unsupported(string code = "ORDINARY_SPECIAL_CAPABILITY_UNSUPPORTED")
         => new(EveOrdinaryEffectState.Unsupported, code);
 
@@ -76,6 +79,38 @@ internal static class EveOrdinaryEffectDispatch
                 : new(EveOrdinaryEffectState.AppliedStatic, EcmSource: new(null, error, []));
         }
 
+        // Remote sensor assistance qualifies only fitted source inputs, without receiver edges.
+        if (item.CategoryId == 7 && id == 6427)
+        {
+            var error = EveOrdinaryRemoteSensorBoost.Validate(plan, item, reference, effect);
+            return error is null ? new(EveOrdinaryEffectState.OutsideStaticProjection)
+                : new(EveOrdinaryEffectState.AppliedStatic, RemoteSensorBoost: new(null, error, []));
+        }
+
+        // Sensor/weapon disruptors qualify source channels; scripts and target effects remain separate.
+        if (item.CategoryId == 7 && id is 6422 or 6423 or 6424)
+        {
+            var error = EveOrdinaryDisruption.Validate(plan, item, reference, effect);
+            return error is null ? new(EveOrdinaryEffectState.OutsideStaticProjection)
+                : new(EveOrdinaryEffectState.AppliedStatic, DisruptionSource: new(null, error, []));
+        }
+
+        // Conventional remote repairs qualify amount/range sources without static HP restoration.
+        if (item.CategoryId == 7 && id is 6185 or 6186 or 6188)
+        {
+            var error = EveOrdinaryRemoteRepairs.Validate(plan, item, reference, effect);
+            return error is null ? new(EveOrdinaryEffectState.OutsideStaticProjection)
+                : new(EveOrdinaryEffectState.AppliedStatic, RemoteRepair: new(null, error, []));
+        }
+
+        // Warp target-rule signatures qualify source inputs only; no target rule or stopper is executed.
+        if (item.CategoryId == 7 && id is 39 or 5934)
+        {
+            var error = EveOrdinaryWarpDisruption.Validate(plan, data, item, reference, effect);
+            return error is null ? new(EveOrdinaryEffectState.OutsideStaticProjection)
+                : new(EveOrdinaryEffectState.AppliedStatic, WarpDisruption: new(null, error, []));
+        }
+
         // Frozen dispatch performs these validations BEFORE the ordinary state gate.
         // Until their adapters are implemented, even an inactive source is a capability rejection.
         if (BeforeGate(item, id)) return Unsupported();
@@ -99,6 +134,20 @@ internal static class EveOrdinaryEffectDispatch
                 && !(id is 2152 or 3674 && EveOrdinaryJumpPortal.Reviewed(data, item) == id)))
             return new(EveOrdinaryEffectState.InactiveState);
 
+        // Scanner validation follows the state gate: inactive/nondefault activations never reach it.
+        if (item.CategoryId == 7 && id is 46 or 47)
+        {
+            var error = EveOrdinaryScanners.Validate(plan, item, reference, effect);
+            return error is null ? new(EveOrdinaryEffectState.OutsideStaticProjection)
+                : new(EveOrdinaryEffectState.AppliedStatic, ScannerSource: new(null, error, []));
+        }
+        // Other targeting utilities likewise validate only after the ordinary state gate.
+        if (item.CategoryId == 7 && id is 54 or 55 or 2255)
+        {
+            var error = EveOrdinaryTargetingUtilities.Validate(plan, item, reference, effect);
+            return error is null ? new(EveOrdinaryEffectState.OutsideStaticProjection)
+                : new(EveOrdinaryEffectState.AppliedStatic, TargetingUtility: new(null, error, []));
+        }
         if (item.CategoryId == 7 && AfterGate(id)) return Unsupported();
         if (item.CategoryId == 8 && category == 1
             && (item.GroupId is 394 or 395 or 396 && id == 104 && effect.Name == "fofMissileLaunching"
@@ -135,11 +184,10 @@ internal static class EveOrdinaryEffectDispatch
             || item.GroupId == 862 && id == 101 || item.GroupId == 76 && id == 48
             || item.GroupId == 1770 && id is 6732 or 6733 or 6734 or 6735 or 6736
             || id is 3380 or 8117
-                or 39 or 5934 or 6422 or 6423 or 6424 or 6427
-                or 7166 or 6185 or 6186 or 6188 or 4936 or 5275 or 6651 or 6652);
+                or 7166 or 4936 or 5275 or 6651 or 6652);
 
     private static bool AfterGate(int id)
         => id is 4921 or 6208 or 12126 or 6063 or 4928 or 6484 or 12916
-            or 67 or 2726 or 1738 or 2757 or 46 or 47 or 8364 or 54 or 55 or 2255
+            or 67 or 2726 or 1738 or 2757 or 8364
             or 6476 or 6477 or 6478 or 6479 or 6481 or 6482 or 6513 or 6428 or 6714;
 }
