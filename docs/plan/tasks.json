@@ -269,7 +269,7 @@
       "author_tree": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/validation/T181-newfitlab-3/author",
       "producer_pin": "14f47e0039ab96afe0b958cd202274b4b645b55b",
       "forward_only": true,
-      "native_scope": "not authorized; tests and necessary minbuild only"
+      "native_scope": "only existing Natural type580/activeTrue/hotFalse/onlineTrue hull638 after fixed source/test/runner review PASS; exact expected1, <=120s normal ValidationSlot/Job, no-build/no-restore, free>=1GiB, cumulative256MiB includes preparation/build/failures/logs/TRX/receipts/binobj, shared run/capture64MiB plus stop64MiB and planning1MiB; failure/IO/timeout/budget stop preserves partial and forbids automatic retry; no other130/boundary/Host/controlled execution"
     },
     "depends": [],
     "card": "docs/tasks/T196.md",

@@ -203,8 +203,8 @@ docs/tasks/T191.md, T196.md, T197.md and
 matching docs/plan/tasks.json entries now define the sole current owners/write domains. T191=owner4 existing
 T178-newfitlab-4/author, tests only existing NativeFitting/WarpSources paths plus docs/requests/T191/testing;
 producer39e421bb read-only. T196=owner3 existing T181-newfitlab-3/author, tests only dedicated
-NativeFitting/BurstJammers plus docs/requests/T196/testing; producer14f47e00 read-only, preparation/min-build
-only and native not authorized. T197=owner3 same author tree, seven existing Nullifiers test/recording paths
+NativeFitting/BurstJammers plus docs/requests/T196/testing; producer14f47e00 read-only, only the prospective
+exact580 first case described below. T197=owner3 same author tree, seven existing Nullifiers test/recording paths
 plus docs/requests/T197/testing; producerf8bb712 read-only, B4 complete and Host/Metadata/Attribute execution held.
 No source/API/shared-runner/oracle/input/cache writes are granted; task-local capture/runner files stay in each
 testing write domain. Old evidence and failures are not retro-registered.
@@ -244,6 +244,31 @@ SourceManifestEqual官方constant，BindingManifest/subset/rawfileSHA/sealedfull
 120s/capture0/128fixture192whole+32run/累计256MiB，原54782104B与后继build/receipt全计入，不reset。
 本限定effectiveSHA62748e01d0b496ad4a0dd27f7eabd5ee13ede06f；旧3b688 FAIL不追认，新PASS只分轮消费。
 失败/cancel预算路径仍未触发，six背景src差异限制不变。
+T191 repair current metadata b1d8404/C#3922e2e增量review PASS已直送4：officialSourceHash Equal，
+独立original/derived完整sealedKey NotEqual及双key摘要，不依赖True同进程；Data/Records NotSame、
+binding/subset/rawSHA及全部原False断言保持。e342首build21c79415.938s及3922新builda81c90de
+6.579s均exit0/零warnerr，currentDLLf5220042/Admission84cbae，metadata与3922代码diff空。
+False Fact独立expected1/fixture1/capture0/120s，实际CLI prior63019215进入192whole及256total：
+原54782104+buildrun3103+3102+unique binobj8230906；同paths第二build只增长1088，非写IO总量。
+剩192guard138307377/total205416241，128fixture不抬；后续实际receipt另加。仅False1可按62748
+normalqueue，不重build/True/two/117；原1PASS1FAIL不改，此review不冒新enginePASS。
+T191 metadata6原receipt已独立消费：actual6b93fdc/indexc006991/testcd33de87/slot06da3b47finished，
+6/6PASS14.078s/exit0/non-timeout/zeroFailSkip，六exact字段及56ordered public/native原断言到达。
+runtime50785020+完整run15773=50800793B；六newstores/summary/archiveSHA及原result/log/TRX核同。
+Imported44185090B，temporary97524240B为事后重建非live采样；persisted=false，不冒完整失败捕获。
+T196 first case source/test36ba6fd及task-local runner5432040/metadata23c7c23增量review PASS：
+只existing580/True/False/True/hull638，discovery3be38607精确1/2.703s/source+binariesSame，无native。
+build97851909 actual36ba6fd/7.203s/零warnerr，首2CS失败及两build保留；当前DLLbbb448d5/
+Admission6f290b92/Core6ffe406f与固定discovery一致，src/tests对36ba无diff，无需重复build。
+producer14f helper/spec mode/blob精确；实际36ba背景197 Nullifier hooks未消费580/6714分支，
+不称wholeSourceSame，不投影source。完整graph/roots/AST/bits/ordered来源identity断言保持。
+runner238lines/max117cols，严格TRX counters及exactnames/缺失畸形拒绝control已核；普通Slot/Job120s。
+当前实测ledger9773987+run67108864+stop67108864+planning1048576=145040291B<=268435456，
+余123395165B；launch重测全taskfiles+既有build费用/free>=1GiB，后续receipt不得漏计或reset。
+64MiB capture正文/diagnostic/marker共享预写；runtime/logTRX/binobj纳入64MiB采样guard，receipt另计。
+1MiB仅规划余量，stop64MiB非额外写许可，采样不证明任意整run硬界；failure/cancel仍未实触发。
+T196卡/tasks前瞻effective由本范围提交固定，只exactexpected1可在review PASS后正常queue，
+不扩writes/其他130/Host/Boundary，不进191–195fullstage；原11冻结public不冒196nativePASS。
 T175原round1只读消费已闭合：C:/AO-T175-newfitlab-4/validation-round1固定combo1a538db，
 producer8c5bb316/tests165a820；80181d9在producer上投影tests逐blob相同，1a仅fixture
 missile-first请求identity窄修，实际输入保留，src/spec对producer无diff。
