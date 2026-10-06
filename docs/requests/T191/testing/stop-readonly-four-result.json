@@ -1,0 +1,272 @@
+{
+  "execution_sha": "d12d96faa47b9c7eb5514e4b24c4c5b7a501596f",
+  "compiled_cs_runner_sha": "f0a2932638760d4d6d9b110d83f8194b0b86a62b",
+  "producer_sha": "39e421bb50c5b766e140db04808bb6a47b8ab8ef",
+  "execution_scope_sha": "d0e891d1734273873e54d21d7ab4219628deece6",
+  "source_context": "Six original prepared production context differences remain read-only; warphelper223f82cc exact producer match. No whole-srcSame39e claim.",
+  "run": "artifacts/T191/test-bc90690634a64e14a791eec34cc1bdcf",
+  "slot": "76a81848d60f4453a9e908359a08e074",
+  "selection": "stop-readonly-four-selection.json",
+  "strict_outcome": {
+    "total": 4,
+    "executed": 4,
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "all_remaining_failure_counters": 0,
+    "exit_code": 0,
+    "seconds": 12.125,
+    "timed_out": false,
+    "cancel_reason": null,
+    "error": null,
+    "head_before_after_same": true,
+    "capture_success": false,
+    "fixture_cases": 4
+  },
+  "job_child_pid": 43516,
+  "job_wrapper_pid": 46008,
+  "testhost_pid": "Not emitted by the direct original Boundary tests; no testhost PID or crosscase object Same inferred from Job child PID.",
+  "fixed_test_dll_sha256": "57e58c98cd1bb7fc7d3f36b5f1b6b1411d94b3d9ede1b9119a7f8fb5f87f9007",
+  "admission_dll_sha256": "84cbae3bcff1a7829e5ad290a24995a4d17eb9c832fa96ced1a07db7af293a70",
+  "bytes": {
+    "actual_argv_prior": 148102916,
+    "runtime_new_bytes": 469435,
+    "full_run_including_receipt": 11494,
+    "receipt_included_bytes": 2294,
+    "invocation_new_bytes": 480929,
+    "before_index_audit": 148583845,
+    "result_audit_bytes": 6563,
+    "result_index_bytes": 12277,
+    "index_and_audit_bytes": 18840,
+    "final_ledger": 148602685
+  },
+  "original_run_files": [
+    {
+      "file": "command.log",
+      "bytes": 611,
+      "sha256": "5623a546c58979659a9f5c8ca9f4aa00bd8042b0d696517932d0ffd3402d5726"
+    },
+    {
+      "file": "result.json",
+      "bytes": 2294,
+      "sha256": "9db058e2453bb6f7c40a171413251bee37ef8561cf279d106a1094772d9a5d68"
+    },
+    {
+      "file": "trx\\23779_TDGOTT_2026-10-07_06_37_01_net10.0.trx",
+      "bytes": 8589,
+      "sha256": "acc5b38f18ddb0cf8b0459b286eb73908036de19b51d79c81d0a60eeb3736c3d"
+    }
+  ],
+  "actual_budget": {
+    "fixture_prewrite_limit_bytes": 134217728,
+    "whole_early_guard_bytes": 201326592,
+    "run_guard_bytes": 33554432,
+    "cumulative_limit_bytes": 268435456,
+    "timeout_seconds": 120,
+    "free_before": 26022440960,
+    "free_after": 26021629952,
+    "stop_triggered": false,
+    "reserved_import_peak": "Not applicable: readonly return before reserve/Import; actual new Import/ZIP/stores=0.",
+    "limitations": "Success1.8MB was planning only. Supervisor polled actual runtime+run+prior every0.2s with64MiB whole margin and32MiB run guard; no quota/cancel/timeout/failure-fullcapture triggered. No arbitrary formatter mathematical hard bound proved."
+  },
+  "c_readonly_observation": {
+    "root": "C:/Users/23779/AppData/Local/Temp/NewFitlab-storage-recovery-20261007-0122/T191-testing-runtime",
+    "files_observed_before": 64,
+    "files_observed_after": 64,
+    "existing_store_zip_bytes": 33388525,
+    "exact_paths_lengths_mtime_ticks_unchanged": true,
+    "basis": "Supervisor compared sorted path/length/LastWriteTimeUtc.Ticks only for the four exact15-file stores and sibling ZIPs before/after. No C writes/copy/move/parent scan/postrun rehash or DataRecords read.",
+    "runtime_checks": "Four PASS paths reached fresh memoryZIP SHA/full12field SourceLock/pinnedmanifest/archiveSHA and original fresh SdeStore alltable/index/coverage hash validation."
+  },
+  "all_four_actual_contracts": {
+    "returned_analysis": true,
+    "static_coverage_complete": false,
+    "public_ordered_rows": 56,
+    "native_ordered_rows": 56,
+    "public_errors": [],
+    "public_warnings": [],
+    "compile_code": "EVE_COMPILE_COVERAGE",
+    "compile_message": "Only admitted, resource-valid fixed fitting graphs can be compiled.",
+    "compile_details": null,
+    "compile_issues": null,
+    "snapshot": null,
+    "native_plan": null,
+    "native_code": "EVE_WARP_STOP_EFFECT",
+    "native_path": "effects[6441]",
+    "native_detail": "Referenced fighter propulsion effect identity or timing metadata differs.",
+    "native_declaration_modifier_index": null,
+    "native_error_source_table": 3,
+    "native_error_source_id": 6441,
+    "native_error_source_index": 4014,
+    "live_allrow_typeDogma_effect_declared_state_declaration_source_Same_assertions_executed": true,
+    "fresh_percase_live_Data_and_Records_identity_assertions_preserved": true,
+    "metadata_before_invalid1350_source_assertions_executed": true,
+    "success_full_Data_Records_new_files": 0,
+    "new_Import_and_ZIP_files": 0,
+    "new_shared_canonical_stores": 0,
+    "scope_limit": "NoSnapshot refusal path has complete original diagnostic/source assertions; no successful graph/root evaluation, failure capture stop or crosscase Same claim."
+  },
+  "cases_in_execution_order": [
+    {
+      "field": "rangeAttributeID",
+      "original_case_key": "Existing_stop_effect_metadata_rejects_before_source_reads(6441,rangeAttributeID)",
+      "trx_name": "NEngine.Integration.Tests.NativeFitting.WarpSources.WarpSourceBoundaryTests.Existing_stop_effect_metadata_rejects_before_source_reads(stopped: 6441, field: \"rangeAttributeID\")",
+      "directory": "stop-6441-rangeAttributeID-4f7bf6fb2e3b4800b7569808cfb2a01c",
+      "new_bytes": 117622,
+      "new_files": 2,
+      "sealed_content_key": "6caec3b386e8f8378d50eb5a12ff07fdd9b7f0e35e9147dbe65820bdc6f97945",
+      "summary_sha256": "ee1ef21b5abbeaf74cbe3f07a1bc8f8099bfb0b25c05bc4638a0f0f974c6d0b4",
+      "records_sha256": "dd119ab1e62259aa0f9a172a43710a2d4a451c0ddf0af7474ac5586e20980176",
+      "data_sha256": "3721d0c09be220fdaeab32df8575fad8986c70bd78ab45b1c849968105a594bc",
+      "logical_records_bytes": 35347599,
+      "logical_data_bytes": 8283831,
+      "records_count": 4656,
+      "full_files_persisted": false,
+      "readonly_archive": "C:\\Users\\23779\\AppData\\Local\\Temp\\NewFitlab-storage-recovery-20261007-0122\\T191-testing-runtime\\stop-6441-rangeAttributeID-19c46d2bff41479ca11a4a08de4bae32\\store-input.zip",
+      "readonly_archive_sha256": "83fe9a8c49a1e3e517a53bbe2ce1767b8eac21dfb640537dfa26ce306bd940bf",
+      "new_store_write_bytes": 0
+    },
+    {
+      "field": "name",
+      "original_case_key": "Existing_stop_effect_metadata_rejects_before_source_reads(6441,name)",
+      "trx_name": "NEngine.Integration.Tests.NativeFitting.WarpSources.WarpSourceBoundaryTests.Existing_stop_effect_metadata_rejects_before_source_reads(stopped: 6441, field: \"name\")",
+      "directory": "stop-6441-name-60464795fd04468db0292734da344cd9",
+      "new_bytes": 116218,
+      "new_files": 2,
+      "sealed_content_key": "e31b4e90eefb8af7f76bba86d60922dbca10969b7243e195ca049e7c14e4a7d6",
+      "summary_sha256": "1809497aea879529c06aeb5b9f9eb2d89d90d589e2e25acde9a5f5adbe4d5369",
+      "records_sha256": "92c52409e616910d56d02830d3f087b581c82387bdf878dc30246e32641e54c7",
+      "data_sha256": "5d5202eada725b1ed7a44179f0f5d43e586da92b55bd4e6eadec5d7267fc5b4c",
+      "logical_records_bytes": 35347471,
+      "logical_data_bytes": 8283823,
+      "records_count": 4656,
+      "full_files_persisted": false,
+      "readonly_archive": "C:\\Users\\23779\\AppData\\Local\\Temp\\NewFitlab-storage-recovery-20261007-0122\\T191-testing-runtime\\stop-6441-name-a3f810b0487e40ff968c14861dce6717\\store-input.zip",
+      "readonly_archive_sha256": "01f3b874a97571231d72f6812166ae9a6535f1c4cf2335e67090a6db70784a6d",
+      "new_store_write_bytes": 0
+    },
+    {
+      "field": "durationAttributeID",
+      "original_case_key": "Existing_stop_effect_metadata_rejects_before_source_reads(6441,durationAttributeID)",
+      "trx_name": "NEngine.Integration.Tests.NativeFitting.WarpSources.WarpSourceBoundaryTests.Existing_stop_effect_metadata_rejects_before_source_reads(stopped: 6441, field: \"durationAttributeID\")",
+      "directory": "stop-6441-durationAttributeID-a937094a32e34b9ab4ab2f3cc2bde847",
+      "new_bytes": 117973,
+      "new_files": 2,
+      "sealed_content_key": "f98a199bdbba52bd4a397e3a6417e96ef02d5481c463f9ff193da184fbb3f55e",
+      "summary_sha256": "147b6a01e3dc1fe7be394dc9e8a30d551078ec8ff20f38e38f2f8e5c3d01317b",
+      "records_sha256": "63b24957d9db6351637b2e551b2bdb9bb000ba78e61aa96df112fd7465f1329e",
+      "data_sha256": "f87a392b461abbf7070b211ee81d99588237bf9e7c6fc63b14a03c36aab5c935",
+      "logical_records_bytes": 35347495,
+      "logical_data_bytes": 8283831,
+      "records_count": 4656,
+      "full_files_persisted": false,
+      "readonly_archive": "C:\\Users\\23779\\AppData\\Local\\Temp\\NewFitlab-storage-recovery-20261007-0122\\T191-testing-runtime\\stop-6441-durationAttributeID-0dd01779407a47909c15e82f13c96ea0\\store-input.zip",
+      "readonly_archive_sha256": "64dfaf9496dc9cb985f71494c363f458d072cf791438e4bb763fee358254aef7",
+      "new_store_write_bytes": 0
+    },
+    {
+      "field": "effectCategoryID",
+      "original_case_key": "Existing_stop_effect_metadata_rejects_before_source_reads(6441,effectCategoryID)",
+      "trx_name": "NEngine.Integration.Tests.NativeFitting.WarpSources.WarpSourceBoundaryTests.Existing_stop_effect_metadata_rejects_before_source_reads(stopped: 6441, field: \"effectCategoryID\")",
+      "directory": "stop-6441-effectCategoryID-30d6d6eb19ec4ed28c9599f103e10102",
+      "new_bytes": 117622,
+      "new_files": 2,
+      "sealed_content_key": "dd049c29372ab312c3b1f7dcae4f5543dacb888647989a800e7f1d15a8ee92d2",
+      "summary_sha256": "e521c540331cebd1f8d81c1d1e87e609ee57218d381b7c375912ee7b9ba04875",
+      "records_sha256": "824186251ade04bc40df010e8cca3804bc7cd48f819f97bfff5ee9b15a40d3e0",
+      "data_sha256": "92235c26676d4f47e3ddf7e6a591d6d27c65c1456d685e275bed26502d2468ba",
+      "logical_records_bytes": 35347501,
+      "logical_data_bytes": 8283833,
+      "records_count": 4656,
+      "full_files_persisted": false,
+      "readonly_archive": "C:\\Users\\23779\\AppData\\Local\\Temp\\NewFitlab-storage-recovery-20261007-0122\\T191-testing-runtime\\stop-6441-effectCategoryID-e0c5f3c0e4d544268dae693ed8bb9fa1\\store-input.zip",
+      "readonly_archive_sha256": "f1bfb68369e69da2f16029580a7961ed9c47731b7d172e9936fb2b7a944745bc",
+      "new_store_write_bytes": 0
+    }
+  ],
+  "read_only_result_audit": {
+    "script": "audit-stop-four-result.py",
+    "actual_exit_code": 0,
+    "syntax_lines_columns": "AST PASS/93lines/119cols",
+    "scope": "Actual strict4 receipt/finishedslot/TRX exact original names, full run/summary SHAs, complete ordered public/native diagnostics and approved readonly paths/hash/fullkey/actual bytes. No C rehash or engine execution."
+  },
+  "remaining_original_failed_scope_held": {
+    "count": 15,
+    "stop4": {
+      "method": "Existing_stop_effect_metadata_rejects_before_source_reads",
+      "args": [
+        [
+          6442,
+          "name"
+        ],
+        [
+          6442,
+          "effectCategoryID"
+        ],
+        [
+          6442,
+          "durationAttributeID"
+        ],
+        [
+          6442,
+          "rangeAttributeID"
+        ]
+      ]
+    },
+    "order5": {
+      "method": "Earlier_source_failure_wins_native_order_without_rewriting_public_Project_order",
+      "args": [
+        [
+          6,
+          73
+        ],
+        [
+          73,
+          54
+        ],
+        [
+          54,
+          105
+        ],
+        [
+          105,
+          1350
+        ],
+        [
+          1350,
+          1470
+        ]
+      ]
+    },
+    "strength6": {
+      "method": "Raw_integral_strength_gate_is_preserved_separately_from_Project",
+      "args": [
+        [
+          105,
+          0
+        ],
+        [
+          105,
+          2.5
+        ],
+        [
+          105,
+          1000000001
+        ],
+        [
+          1350,
+          0
+        ],
+        [
+          1350,
+          1.5
+        ],
+        [
+          1350,
+          1000000001
+        ]
+      ]
+    }
+  },
+  "limitations": "This original6441 four once grant consumed. No second command/retry/build/discovery/oldPASS repeat or automatic additional scope. Old6b22 22PASS52FAIL/later IO/controls/metadata remain separate fixed outcomes. Host9/full117/stage/T199 held; T196 belongs to3."
+}
