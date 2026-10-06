@@ -1,0 +1,49 @@
+{
+  "head": "6741628f839bb42253c6be9504bb35e7b7d4fb89",
+  "sdk_version": "10.0.401",
+  "command": [
+    "D:\\AI\\GPT6\\N号引擎-维护-0.201-r45\\.tools\\dotnet\\dotnet.exe",
+    "build",
+    "tests/NEngine.Integration.Tests/NEngine.Integration.Tests.csproj",
+    "--no-restore",
+    "-c",
+    "Release",
+    "-m:1",
+    "-p:UseSharedCompilation=false",
+    "-nodeReuse:false"
+  ],
+  "source_before": {
+    "tests/NEngine.Integration.Tests/NativeFitting/CloakingSkill/CloakingSkillBoundaryTests.cs": "20987007d9a596fc187792d9e8fb4efbfcf6ceeb61bbfce52c3f73e867764c51",
+    "tests/NEngine.Integration.Tests/NativeFitting/CloakingSkill/CloakingSkillChecks.cs": "a737ae6984cebe8e82c0262bc4646cd4e4db812c79ee599d8f9840c4413eb164",
+    "tests/NEngine.Integration.Tests/NativeFitting/CloakingSkill/CloakingSkillFixture.cs": "ab770f7961c054795bee9b2580e61691617625cea211da2abf4f3556e5ecce1b",
+    "tests/NEngine.Integration.Tests/NativeFitting/CloakingSkill/CloakingSkillHostTests.cs": "5c4bfed8288fccbc212df1ec444f7f743fde9e1ceaec6fbbdb1c744656e64436",
+    "tests/NEngine.Integration.Tests/NativeFitting/CloakingSkill/CloakingSkillIdentity.cs": "0a1c59d638ab7f43e20948cd9662c2d3e187a56ba3e27373118152207c81e8c1",
+    "tests/NEngine.Integration.Tests/NativeFitting/CloakingSkill/CloakingSkillReference.cs": "29a8f5c51fd5e997518b77bcfaed294eecc420da937d96a0119c330384b531d8",
+    "tests/NEngine.Integration.Tests/NativeFitting/CloakingSkill/CloakingSkillTests.cs": "b51ab62c52c73185eabf4081283d2816d357d6a16917c992265bc161dd72a789"
+  },
+  "free_before": 27033538560,
+  "capture_success": false,
+  "passed": true,
+  "slot": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\866cd4b4a8014b7ebf5ee807001fe012.json",
+  "launch_free": 27033538560,
+  "execution": {
+    "exit_code": 0,
+    "timed_out": false,
+    "seconds": 7.406,
+    "executable": "D:\\AI\\GPT6\\N号引擎-维护-0.201-r45\\.tools\\dotnet\\dotnet.exe"
+  },
+  "source_after": {
+    "tests/NEngine.Integration.Tests/NativeFitting/CloakingSkill/CloakingSkillBoundaryTests.cs": "20987007d9a596fc187792d9e8fb4efbfcf6ceeb61bbfce52c3f73e867764c51",
+    "tests/NEngine.Integration.Tests/NativeFitting/CloakingSkill/CloakingSkillChecks.cs": "a737ae6984cebe8e82c0262bc4646cd4e4db812c79ee599d8f9840c4413eb164",
+    "tests/NEngine.Integration.Tests/NativeFitting/CloakingSkill/CloakingSkillFixture.cs": "ab770f7961c054795bee9b2580e61691617625cea211da2abf4f3556e5ecce1b",
+    "tests/NEngine.Integration.Tests/NativeFitting/CloakingSkill/CloakingSkillHostTests.cs": "5c4bfed8288fccbc212df1ec444f7f743fde9e1ceaec6fbbdb1c744656e64436",
+    "tests/NEngine.Integration.Tests/NativeFitting/CloakingSkill/CloakingSkillIdentity.cs": "0a1c59d638ab7f43e20948cd9662c2d3e187a56ba3e27373118152207c81e8c1",
+    "tests/NEngine.Integration.Tests/NativeFitting/CloakingSkill/CloakingSkillReference.cs": "29a8f5c51fd5e997518b77bcfaed294eecc420da937d96a0119c330384b531d8",
+    "tests/NEngine.Integration.Tests/NativeFitting/CloakingSkill/CloakingSkillTests.cs": "b51ab62c52c73185eabf4081283d2816d357d6a16917c992265bc161dd72a789"
+  },
+  "new_outputs": {},
+  "changed_build_bytes": 9226570,
+  "log_trx_bytes": 1826,
+  "output_bytes": 9228396,
+  "free_after": 27032915968
+}
