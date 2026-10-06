@@ -114,6 +114,12 @@ tasklocal精准ORrunner/discovery6/strict6/old44 receiptSHA排除/sharedquota/cu
 既grant一次normalqueueexpected6/120s/free1GiB，carry68206245+所有新费+64run/64stop/1MiBplanning。
 六case共享body/diagnostic/marker64MiB，StopOnFail原exception/partial保、IO/quota/time/stop不retry。
 planning非独立硬cap，failure/cancel未触；仅Natural50分轮范围，Boundary66/Host14/197native/stagehold。
+related6前瞻effective3410e6e763640647c0788958bd5d7c7efb9f350c，runner39ef1752/metadata05ad9546
+SHA77e68a49增量review PASS：316lines/max117，实际scope接受3410/拒旧911，strict6缺失/畸形/
+failed/executed15/多TRX控制拒；727b discovery exact6/2.969s/slotf713finished/source五binariesSame。
+六fullnames disjoint44，五原PASS收据fullSHA及矩阵排除实核，source/五CS无diff、不重compile/discovery。
+currentledger68240847+64run/64stop/1MiBplanning=203507151B，余64928305B；PASS已直送3既grant
+一次normalqueue6，launch重读liveledger/free并追加后继费。尚非related6实际PASS；其他hold不变。
 
 当前代码含195 source/test独立合流及failure-only完整捕获增量，保留0190及177–190、192–194；
 e76阶段身份不变。191仍待闭合；下一191–195兼容构建/fullstage未启动。
