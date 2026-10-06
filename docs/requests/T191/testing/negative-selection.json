@@ -1,0 +1,32 @@
+{
+  "base_test_sha": "7d96c3098b0086ac3c09c3eb9e4b8f291f21cd64",
+  "producer_sha": "39e421bb50c5b766e140db04808bb6a47b8ab8ef",
+  "filter": "FullyQualifiedName=NEngine.Integration.Tests.NativeFitting.WarpSources.WarpSourceRecordingTests.Remaining_original_negative_sources_keep_all_assertions",
+  "original_method": "Original_negative_and_zero_activation_gate_keeps_exact_layered_errors",
+  "original_rows": [[6, -1], [73, 0], [54, -1], [105, -1]],
+  "expected_count": 4, "fixture_cases": 4, "capture_success": false,
+  "assertions": "Original method unchanged: real frozen returned Analysis, complete ordered Coverage/Errors/Warnings, Compile EVE_COMPILE_COVERAGE with exact Message/nullDetailsIssues/noSnapshot; Native EVE_WARP_VALUE/positive detail/declaration/sourceSame/ordered rows/DeclaredState Same/noPlan. Project-only case not selected",
+  "budget": {
+    "content_keys": "Four distinct typeDogma447 value mutations; exact sealed hashes discovered during execution; worst-case four new keys/no cache credit",
+    "measured_prior_union_rows": 4656,
+    "measured_prior_import_upper_bytes": [54220128, 54222688],
+    "planned_case_increment_bytes": 8550000,
+    "planned_archive_bytes": 1000000,
+    "planned_import_upper_bytes": 54250000,
+    "planned_fourth_temporary_reserve_peak_bytes": 80900000,
+    "formula": "3 * 8550000 + 1000000 + 54250000; estimate, not runtime telemetry",
+    "fixture_limit_bytes": 134217728, "whole_limit_bytes": 268435456,
+    "total_guard_bytes": 201326592, "run_guard_bytes": 33554432,
+    "timeout_seconds": 120, "poll_seconds": 0.2,
+    "failure_io_budget_action": "Preserve actual result; no retry, scope expansion or quota increase"
+  },
+  "absence_default_readonly_inventory": {
+    "original117": "WarpSourceTests34 + WarpSourceBoundaryTests74 + WarpSourceHostTests9; additional recording selectors and paired Fact excluded",
+    "explicit_nonpilot_TypeDogma_removal_existing_sample": null,
+    "explicit_all_definition_declared_default_existing_sample": null,
+    "existing_related_samples": "Missing_explicit_sources...(6,54,73,105,1350,1470) are missing individual source values with TypeDogma present, already executed; metadata(default) changes effect IsDefault, not attribute defaults. Prestate and pilot absence are separate prior scopes",
+    "unexecuted_investigation_proposal": "Separate new 1-2 cases only after authorization: retain all original Types/definitions and request identities, omit one existing trained nonpilot skill3435 TypeDogma record across all original occurrences. First fresh frozen Analyze/Compile records actual public outcome without inventing expected success; native admission checks real instance/type source/state, no fabricated coverage, every definition missing-source and allowDeclaredDefault null/unit/origin/64bits contract. Optional second case uses same sealed data and another original request state to retain each case live identities. No production changes, no new probe or case implemented now",
+    "status": "Proposal only, unverified; public and admission behavior must be established by actual frozen investigation before expecting a PASS"
+  },
+  "excluded": "No old single/pair/four/ten/Prestate rerun; no other original families, absence probe, full117, 196 or 199 launch"
+}

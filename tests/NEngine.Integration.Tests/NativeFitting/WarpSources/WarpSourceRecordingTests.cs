@@ -68,6 +68,18 @@ public sealed class WarpSourceRecordingTests(ITestOutputHelper output)
             + $"runtime_before={before}; runtime_after={Bytes(runtime)}");
     }
 
+    [Theory]
+    [InlineData(6, -1)] [InlineData(73, 0)] [InlineData(54, -1)] [InlineData(105, -1)]
+    public void Remaining_original_negative_sources_keep_all_assertions(int attribute, double value)
+    {
+        var runtime = Path.Combine(StaticDataFixture.Root, "docs/requests/T191/testing/runtime");
+        var before = Bytes(runtime);
+        new WarpSourceBoundaryTests().Original_negative_and_zero_activation_gate_keeps_exact_layered_errors(
+            attribute, value);
+        output.WriteLine($"T191_CAPTURE process={Environment.ProcessId}; sample=value-{attribute}; "
+            + $"runtime_before={before}; runtime_after={Bytes(runtime)}");
+    }
+
     private static long Bytes(string directory)
         => Directory.Exists(directory)
             ? new DirectoryInfo(directory).EnumerateFiles("*", SearchOption.AllDirectories).Sum(f => f.Length) : 0;
