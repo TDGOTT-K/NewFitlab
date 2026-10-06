@@ -308,6 +308,14 @@ fixture6/capture0/120s/128fixture192whole+32run/256total/free1GiB正常queue。�
 manifest/contentkey实际SHA固定后审；noCache6keys temporary98MB/success51.3MB只是估计，
 保原ordered public/native/Compile firsterror/noPlan/liveSame全断言；计划触限先缩、partial停止不retry。
 本首6前瞻effective85de1b3b0a8e9bf7acc6c152277ee45641b7a294，写域/owner/tree与已完成controls原身份不改变。
+T196 repair Fixture固定f4c27b1增量source/minbuild review PASS：仅真实递归Train至5与新增skill280
+bits/origin/TypeSourceSame、ordered declared states/skill inactive/slot及burst active-slot断言。
+其余src/tests对23c7无diff；Fixture311lines/max118cols。buildb303e9 actualf4/8.688s/零warnerr/
+source前后同/slotda3finished；DLL88e838f8/Admission6f290b92/Core6ffe406f实际hash已核，无重复build。
+当前ledger67865406+64run67108864+64stop67108864+planning1048576=203131710B，余65303746B；
+后续runner/discovery/receipt须另计。此为source+compile PASS，尚非repair执行前置全部通过：
+当前run-first仍旧36ba/978build并拒历史attempt，须task-local明确dd6 repaironce/新f4+b303/
+actualbinary/exact1/不再第三attempt binder固定后独立增量审，不沿旧runnerlaunch。
 T175原round1只读消费已闭合：C:/AO-T175-newfitlab-4/validation-round1固定combo1a538db，
 producer8c5bb316/tests165a820；80181d9在producer上投影tests逐blob相同，1a仅fixture
 missile-first请求identity窄修，实际输入保留，src/spec对producer无diff。
