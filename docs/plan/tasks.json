@@ -211,7 +211,7 @@
       "producer_pin": "39e421bb50c5b766e140db04808bb6a47b8ab8ef",
       "test_pin": "3b68897747d77382e8cda0f7c75d7a3993e5dd2d",
       "forward_only": true,
-        "native_scope": "prepare exact unique original remaining30 historicalFAIL without laterPASS: metadata11/stop8/order5/strength6; only an individually AO1-granted exact batch<=6 after bounded selector/discovery/content-key/Import-budget review PASS may execute, capture0/<=120s/128MiB fixture/192MiB whole+32MiB run/free>=1GiB/256MiB per explicit grant accounting including its preparation/build/receipts/prior; preserve separate closedcontrols ledger71490583B, no reset/repeatPASS/auto retry; first metadata<=6 grant separate, no automatic all30/full117/Host9/fullstage"
+        "native_scope": "prepare original remaining30 unique historicalFAIL without laterPASS metadata11/stop8/order5/strength6; AO1 grants only first6 existing Complete_metadata_refuses_inactive_before_invalid_explicit_source keys electronicChance/propulsionChance/disallowAutoRepeat/isAssistance/isWarpSafe/isOffensive after exact selector/discovery/necessary minbuild/content-key/Import-budget incremental review PASS, expected6/fixture6/capture0/<=120s/128MiB fixture/192MiB whole+32MiB run/free>=1GiB/cumulative256MiB explicitly includes controls71490583B plus all new prep/build/runtime/logTRX/receipts; no reset/repeatPASS/automatic retry; other24/full117/Host9/fullstage held"
     },
     "depends": [],
     "card": "docs/tasks/T191.md",

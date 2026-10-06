@@ -298,7 +298,16 @@ log/receipt另入账。原input seed3427/28164各5，冻结StaticBurst Fit调用
 3338/3327/33096/3334/33092/3330。不盲加allskills，originalproducer/valueguard只读不改。
 T196卡/tasks现前瞻仅task-local真实递归训练修复+必要minbuild/增量review后affected580 exact1
 repaironce；原FAIL保、不清累计，shared64run+64stop+planning1MiB/256total/free1GiB/120s，
-失败partial停不auto retry，其他130/Host/196+stage及197Host均hold；effective由本提交固定。
+失败partial停不auto retry，其他130/Host/196+stage及197Host均hold；effective
+dd6b70cdb824ccaa00120bc8407a3908bbea52c3。固定repair/build/runner/ledger未最终review前不launch。
+T191 AO1现明确首6 metadata条件nativegrant：原Complete_metadata electronicChance/propulsionChance/
+disallowAutoRepeat/isAssistance/isWarpSafe/isOffensive；源码原InlineData及inventory keys有界核实。
+T900卡/tasks只此6可准备精准selector/discovery/必要minbuild，增量reviewPASS后一次expected6/
+fixture6/capture0/120s/128fixture192whole+32run/256total/free1GiB正常queue。其他24/full117/Host9hold。
+当前累计explicitprior包含旧controls71490583+新uniquecompile/run/receipt，六不同sealed raw31/
+manifest/contentkey实际SHA固定后审；noCache6keys temporary98MB/success51.3MB只是估计，
+保原ordered public/native/Compile firsterror/noPlan/liveSame全断言；计划触限先缩、partial停止不retry。
+本首6前瞻effective由本提交固定，写域/owner/tree与已完成controls原身份不改变。
 T175原round1只读消费已闭合：C:/AO-T175-newfitlab-4/validation-round1固定combo1a538db，
 producer8c5bb316/tests165a820；80181d9在producer上投影tests逐blob相同，1a仅fixture
 missile-first请求identity窄修，实际输入保留，src/spec对producer无diff。
