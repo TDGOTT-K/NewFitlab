@@ -35,14 +35,33 @@ public sealed class NullifierTests
         {
             var (reference, plan, _) = NullifierComparisons.Compare(f);
             Assert.DoesNotContain("ship/1538", reference.Snapshot!.EvaluationKeys);
-            var result = EveNativeGraphAdmission.CompileExpanded(f.Plan, f.Data, plan.Expansions,
-                [new("ship", 1538), new("ship", 1538, true)]);
-            Assert.Null(result.Error); var values = result.Query!.Evaluate().Results;
-            Assert.Equal(StaticQueryStatus.DefaultNotAllowed, values[0].Status); Assert.Null(values[0].ValueBits);
-            Assert.Equal(StaticQueryStatus.Success, values[1].Status);
+            StaticAttributeQuery[] policies = [new("ship", 1538), new("ship", 1538, true)];
+            var duplicate = EveNativeGraphAdmission.CompileExpanded(f.Plan, f.Data, plan.Expansions, policies);
+            Assert.Null(duplicate.Query); Assert.Equal(EveNativeGraphFailure.Queries, duplicate.Error!.Category);
+            Assert.Equal("queries[1]", duplicate.Error.Path);
             var trace = new DogmaEvaluator(reference.Snapshot.Graph).Evaluate("ship", 1538);
-            Assert.Equal("declared_dogma_default", trace.Origin); Assert.Equal(trace.Origin, values[1].Origin);
-            StaticDataFixture.Bits(trace.Value, values[1].Value);
+            Assert.Equal("declared_dogma_default", trace.Origin);
+            foreach (var policy in policies)
+            {
+                var admitted = EveNativeGraphAdmission.CompileExpanded(f.Plan, f.Data, plan.Expansions, [policy]);
+                Assert.Null(admitted.Error); var query = Assert.IsType<AdmittedEveNativeQuery>(admitted.Query);
+                Assert.Same(f.Plan, query.InstancePlan); Assert.Equal(policy, Assert.Single(query.Queries));
+                var evaluation = query.Evaluate(); var value = Assert.Single(evaluation.Results);
+                Assert.Equal(0, value.RequestIndex); Assert.Equal(policy, value.Query);
+                Assert.Equal(-1, evaluation.FirstFaultIndex); Assert.Equal(-1, evaluation.UnsupportedQueryIndex);
+                Assert.Equal(trace.Origin, value.Origin);
+                if (policy.AllowDeclaredDefault)
+                {
+                    Assert.Equal(StaticQueryStatus.Success, value.Status);
+                    Assert.Equal(0, Assert.Single(evaluation.CompletedRootIndices));
+                    StaticDataFixture.Bits(trace.Value, value.Value);
+                }
+                else
+                {
+                    Assert.Equal(StaticQueryStatus.DefaultNotAllowed, value.Status); Assert.Null(value.ValueBits);
+                    Assert.Empty(evaluation.CompletedRootIndices);
+                }
+            }
         });
 
     [Fact]
