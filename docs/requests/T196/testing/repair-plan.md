@@ -39,3 +39,12 @@ source repair and necessary minbuild output remain in the256MiB ledger. No clean
 Native cannot retry automatically. The existing first runner still binds old36ba build and refuses changed
 source/retry; a prospective repaired exact1 scope and independent review must bind any later execution.
 No other Natural, boundary, Host or controlled native scope is authorized.
+
+Repaired fixture source is fixed at f4c27b1a5e09b2a8620db64eda036f2d3e40623b, Fixture Git blob
+11ba8db and physical SHA256 0c95d80d94fd480d5a25d12859dd2e489c61470d93c9d22c330e898427b754c4.
+Necessary ordinary minbuild `runs/build-natural-one-b303e9ce35d440a9b4c39d7e0df4fced/result.json`
+completed exit0 in8.688s, zero warnings/errors, no timeout/stop and exact source-before/after equality.
+Slot da3daddad1e8426d8f6e3c55a5d7ba97 is finished. This is compile evidence only; repaired native0.
+Its changed-build charge9,647,226B plus the prior9,656,238B are retained. The ledger measured after its
+own receipt is67,865,406B; adding64MiB shared run,64MiB stop and1MiB planning yields203,131,710B.
+These figures precede later runner/metadata bytes; launch must recalculate them without resetting history.
