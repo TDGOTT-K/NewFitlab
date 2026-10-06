@@ -28,8 +28,8 @@ public sealed class MissileSpecializationHostTests
         Assert.Equal(EveNativeStaticState.Evaluated, evaluated.State);
         Assert.Equal(EveNativeStaticState.Evaluated, explained.State);
         Assert.True(evaluated.Qualification!.PermitsUserReads); Assert.True(explained.Qualification!.PermitsUserReads);
-        Assert.Equal((EveOrdinaryQualificationScope)6, evaluated.QualificationPlanning!.Plan!.Scope);
-        Assert.Equal((EveOrdinaryQualificationScope)6, explained.QualificationPlanning!.Plan!.Scope);
+        Assert.Equal((EveOrdinaryQualificationScope)6, evaluated.Qualification!.Scope);
+        Assert.Equal((EveOrdinaryQualificationScope)6, explained.Qualification!.Scope);
         foreach (var pair in new[] { (evaluated.InstanceAdmission.Plan!, evaluated.Application!,
             evaluated.GraphAdmission!.Query!), (explained.InstanceAdmission.Plan!, explained.Application!,
             explained.GraphAdmission!.Query!) })
