@@ -28,7 +28,8 @@ public sealed class NullifierHostTests
                 Assert.Equal(EveNativeStaticState.ApplicationRejected, result.State); f.Actual = result.Application;
                 Assert.Null(result.GraphAdmission); Assert.Null(result.Evaluation); Assert.Null(result.Qualification);
             }
-            Assert.Null(f.Actual!.Plan); Assert.Equal(skill ? "SKILL_REQUIRED" : "NULLIFIER_HULL", f.Actual.Error!.Code);
+            Assert.Null(f.Actual!.Plan);
+            Assert.Equal(skill ? "SKILL_REQUIRED" : "NULLIFIER_HULL", f.Actual.Error!.Code);
             NullifierComparisons.Coverage(reference.Analysis, f.Actual);
         });
 
