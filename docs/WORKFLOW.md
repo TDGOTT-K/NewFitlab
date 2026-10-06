@@ -70,11 +70,15 @@ exit、捕获或失败。旧产品合同/套件变化须明确处理，不能借
 ## 环境与参考不重复审批
 
 AO 不自动运行旧 board launch 预检。生产/测试执行前在各自工作树显式使用
-`python scripts/board.py prepare` 校验固定 SDK10.0.401、原生 locked restore、本树缓存与所需
+`python scripts/board.py prepare` 校验固定 SDK10.0.401、原生 locked restore、仓库共享包缓存与所需
 raw/patched参考；失败留原始 preflight/restore 日志并停止受影响施工，不改锁/audit/TLS。
 默认禁MSBuild节点复用；已有树用board prepare，新Probe用prepare --project 相对路径。
 与已审定模板完全同依赖图的Probe项目/锁可按完整内容机械核对后自主prepare，换行差异如实记，
 不逐份等待主控再批；新增包/版本/构建行为才审查。库包来源、版本、contentHash不能忽略。
+同仓库工作树通过 Git common-dir 定位共享 NuGet 包，HTTP 缓存与构建输出仍在各工作树。
+已回收重复缓存的旧树再次使用前运行 prepare，重新绑定共享包；历史回执及旧失败保持原样。
+验证输出中的重复数据可保存为带哈希与身份的无损引用，须有完整还原检查；数值断言和原始
+公开参考输出保持。大型验证先用代表性单例测量存储量，再按案例数量与余量安排运行规模。
 成功prepare的环境receipt已是完整参考封存基线，probe自动前后核验；新工作不再重复建立
 T127专用Seal。旧捕获的原封存链继续保留，不回写历史。
 

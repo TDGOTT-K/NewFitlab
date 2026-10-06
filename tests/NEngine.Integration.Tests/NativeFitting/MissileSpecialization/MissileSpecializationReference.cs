@@ -69,10 +69,11 @@ internal static class MissileSpecializationReference
     internal static void Write(string directory, string name, object? value)
         => File.WriteAllBytes(Path.Combine(directory, name), Serialize(value));
 
-    internal static byte[] Serialize(object? value)
+    internal static byte[] Serialize(object? value, params JsonConverter[] converters)
     {
         var options = new JsonSerializerOptions { WriteIndented = true };
         options.Converters.Add(new ExactDouble());
+        foreach (var converter in converters) options.Converters.Add(converter);
         return JsonSerializer.SerializeToUtf8Bytes(value, options);
     }
 

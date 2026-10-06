@@ -25,6 +25,7 @@ internal sealed class MissileSpecializationFixture
     internal SdeStore Store { get; }
     internal byte[] Input { get; }
     internal string DirectoryPath { get; }
+    private MissileSpecializationNativeEvidence? nativeEvidence;
 
     internal MissileSpecializationFixture(string id, StaticDataFixture files, JsonObject request)
     {
@@ -231,6 +232,12 @@ internal sealed class MissileSpecializationFixture
                 line = index + 1, key = JsonNode.Parse(line)!["_key"]!.GetValue<int>(), raw = line,
                 utf8Sha256 = StaticDataFixture.Hash(Encoding.UTF8.GetBytes(line))
             }).ToArray();
+
+    internal void Write(string name, object? value)
+    {
+        nativeEvidence ??= new(Data, Path.GetFileName(DirectoryPath), WriteBytes);
+        WriteBytes(name, nativeEvidence.Serialize(value));
+    }
 
     internal void WriteBytes(string relative, byte[] bytes)
     {

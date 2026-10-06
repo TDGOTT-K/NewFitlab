@@ -1,4 +1,4 @@
-"""Pinned SDK, checkout-local NuGet caches and reference readiness before the first model process."""
+"""Pinned SDK, repository-shared packages and checkout-local reference readiness."""
 import os
 import shutil
 import subprocess
@@ -34,15 +34,18 @@ def sdk_executable(root):
 
 def checkout_environment(root, sdk):
     root = Path(root).resolve()
+    packages = common_dir(root).parent / ".tools/nuget-packages"
     return {"NENGINE_DOTNET_ROOT": str(sdk.parent), "DOTNET_ROOT": str(sdk.parent),
             "PATH": str(sdk.parent) + os.pathsep + os.environ.get("PATH", ""),
-            "NUGET_PACKAGES": str(root / ".tools/nuget-packages"),
+            "NUGET_PACKAGES": str(packages),
             "NUGET_HTTP_CACHE_PATH": str(root / ".tools/nuget-http"),
             "MSBUILDDISABLENODEREUSE": "1",
             "UseSharedCompilation": "false", "DOTNET_CLI_TELEMETRY_OPTOUT": "1"}
 
 
 def stored_environment(root):
+    if (Path(root) / ".tools/nuget-packages/.pruned-rebuild-required").exists():
+        raise ValueError("Duplicate cache reclaimed; run board prepare to bind shared packages before reuse")
     path = Path(root) / ".tools/environment/current.json"
     if not path.is_file():
         return {}
@@ -101,10 +104,7 @@ def prepare_environment(source, root, profile, *, project=None, output=None):
             receipt["environment"] = {k: v for k, v in environment.items() if k != "PATH"}
             if profile.get("references"):
                 receipt["references"] = prepare_references(source, root, version)
-            seed = source / ".tools/worker-dependency-packages"
             destination = Path(environment["NUGET_PACKAGES"])
-            if not destination.exists() and seed.is_dir():
-                shutil.copytree(seed, destination)
             destination.mkdir(parents=True, exist_ok=True)
             Path(environment["NUGET_HTTP_CACHE_PATH"]).mkdir(parents=True, exist_ok=True)
             target = project_path(root, project or profile.get("restore_project", "NEngine.slnx"))
@@ -129,6 +129,8 @@ def prepare_environment(source, root, profile, *, project=None, output=None):
                 if check["files"] != receipt["references"]["files"]:
                     raise ValueError("Reference inputs changed during restore")
             receipt["passed"] = True
+            marker = root / ".tools/nuget-packages/.pruned-rebuild-required"
+            marker.unlink(missing_ok=True)
         receipt["finished"] = time.time()
         write_json(root / ".tools/environment/current.json", receipt)
     except BaseException as error:

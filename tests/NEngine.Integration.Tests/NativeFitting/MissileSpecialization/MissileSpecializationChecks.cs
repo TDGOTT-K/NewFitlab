@@ -19,7 +19,7 @@ internal static class MissileSpecializationChecks
         Assert.True(expected.Analysis.StaticCoverageComplete);
         var snapshot = Assert.IsType<EveFittingGraphSnapshot>(expected.Snapshot);
         var result = EveOrdinaryEffectApplication.Compile(fixture.Plan, fixture.Data);
-        MissileSpecializationReference.Write(fixture.DirectoryPath, "native-application.json", result);
+        fixture.Write("native-application.json", result);
         Assert.Null(result.Error);
         var plan = Assert.IsType<EveOrdinaryEffectPlan>(result.Plan);
         Assert.Same(fixture.Plan, plan.InstancePlan);

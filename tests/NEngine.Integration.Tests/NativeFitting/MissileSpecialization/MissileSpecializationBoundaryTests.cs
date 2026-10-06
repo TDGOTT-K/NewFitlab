@@ -46,7 +46,7 @@ public sealed class MissileSpecializationBoundaryTests
             Assert.Equal($"instances[{coverage.InstanceOrdinal}]/effects[{coverage.EffectOrdinal}]", native.Error.Path);
         }
         Assert.Null(coverage.TargetCount);
-        MissileSpecializationReference.Write(fixture.DirectoryPath, "native-boundary.json", native);
+        fixture.Write("native-boundary.json", native);
     }
 
     [Theory]
@@ -67,7 +67,7 @@ public sealed class MissileSpecializationBoundaryTests
         var row = native.Coverage[native.Error.CoverageIndex!.Value];
         Assert.Equal(source, row.SourceId); Assert.Equal(1851, row.EffectId);
         Assert.Same(native.Error, row.Error);
-        MissileSpecializationReference.Write(fixture.DirectoryPath, "native-boundary.json", native);
+        fixture.Write("native-boundary.json", native);
     }
 
     [Fact]
@@ -101,7 +101,7 @@ public sealed class MissileSpecializationBoundaryTests
         Assert.Equal(1, skillRows.Single(c => c.EffectId == 1851).TargetCount);
         Assert.Equal(1730, native.Coverage[native.Error.CoverageIndex!.Value].EffectId);
         Assert.NotNull(skillRows.Single(c => c.EffectId == 999998).Error);
-        MissileSpecializationReference.Write(fixture.DirectoryPath, "native-boundary.json", native);
+        fixture.Write("native-boundary.json", native);
     }
 
     [Theory]
@@ -167,6 +167,6 @@ public sealed class MissileSpecializationBoundaryTests
         var capability = Assert.Single(native.Coverage, c => c.EffectId == 1851);
         Assert.Equal("IMPERATIVE_EFFECT_ADAPTER_MISSING", capability.Error!.Code);
         Assert.NotSame(native.Error, capability.Error);
-        MissileSpecializationReference.Write(fixture.DirectoryPath, "native-boundary.json", native);
+        fixture.Write("native-boundary.json", native);
     }
 }
