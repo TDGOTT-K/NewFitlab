@@ -41,6 +41,8 @@ public sealed class WarpSourceAbsenceTests(ITestOutputHelper output)
         using var fixture = new WarpSourceFixture("new-absent-skill-" + removeDefault, files, request);
         Assert.Null(fixture.Admission.Error); Assert.Null(fixture.Instances!.Error);
         var sealedKey = WarpSourceStorage.SealedContentKey(files);
+        var originalSealedKey = WarpSourceStorage.SealedContentKey(original);
+        Assert.NotEqual(originalSealedKey, sealedKey);
         Assert.Equal(StaticDataFixture.SourceHash, fixture.Plan.SourceManifestSha256);
         Assert.Equal(StaticDataFixture.Hash(files.ManifestBytes), fixture.Plan.Binding.ManifestSha256);
         Assert.Equal(files.Manifest["subsetSha256"]!.GetValue<string>(), fixture.Plan.SubsetSha256);
@@ -94,7 +96,7 @@ public sealed class WarpSourceAbsenceTests(ITestOutputHelper output)
         Assert.Same(state, fixture.Plan.DeclaredStates.Single(s => s.InstanceId == item.Id));
         fixture.Save("absence-contract.json", new
         {
-            removeDefault, definitions, rawMutation, sealedKey, fixture.Plan.SourceManifestSha256,
+            removeDefault, definitions, rawMutation, originalSealedKey, sealedKey, fixture.Plan.SourceManifestSha256,
             fixture.Plan.SubsetSha256, fixture.Plan.Binding.ManifestSha256,
             item.Id, item.TypeId, item.GroupId, item.CategoryId,
             item.TypeSource, declaredState = state, instanceOrdinal = fixture.Plan.Instances.ToList().IndexOf(item),
