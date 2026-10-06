@@ -55,7 +55,7 @@ command = [sdk, "exec", sdk_root / "sdk/10.0.401/Roslyn/bincore/csc.dll", "-nolo
            "-langversion:preview", "-nullable:enable", "-out:" + str(binary), "-r:" + str(core)]
 command += ["-r:" + str(path) for path in sorted((sdk_root / "packs/Microsoft.NETCore.App.Ref/10.0.12"
                                               / "ref/net10.0").glob("*.dll"))]
-run("public-observer.build", command + [source])
+run("public-observer.build-repair", command + [source])
 command = [sdk, "exec", "--runtimeconfig", reference / "binary/PublicCombatDrone.runtimeconfig.json",
            binary, store, frozen, output, core]
 run("public.receipt", command, {"protected_hashes": before, "observer_source_sha256": digest(source),

@@ -7,6 +7,7 @@ using System.Security.Cryptography;
 using System.Text.Json;
 using NEngine.Core;
 using NEngine.Core.Data;
+using NEngine.Core.Dogma;
 
 internal static class PublicPersonalMicroJump
 {

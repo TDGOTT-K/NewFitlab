@@ -1,0 +1,39 @@
+{
+  "production": "d8f1aefedf44e5a6306a1d487d9988b94611e584",
+  "base": "6dd9e63bb738d97b6df249ee2a67e8be98be293b",
+  "tree": "1478ee8a98ca52376df9324d8e52a2df105d4126",
+  "worktree": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/validation/T180-newfitlab-5/author",
+  "source_stopped": true,
+  "public_cases": [4383, 33915],
+  "public_roots": [222, 213],
+  "public_seconds": 1.562,
+  "public_result_bytes": 90512,
+  "public_launch_free_bytes": 27181309952,
+  "public_ownership": "Original two frozen fit objects in memory; existing store/Core; no import, copy or Data dump",
+  "compile_seconds": {"Admission": 5.109, "Host": 3.125},
+  "compile_warnings": 0,
+  "compile_errors": 0,
+  "compiled_source_state": "base6dd9e63 plus uncommitted T200 production delta, identical to production commit",
+  "original_observer_failure": {
+    "commit": "6dd9e63bb738d97b6df249ee2a67e8be98be293b",
+    "slot": "498937f5df184eef999a27936dfa15db",
+    "exit": 1,
+    "seconds": 0.782,
+    "cause": "Own observer missing Dogma using; sixCS0246; public not started"
+  },
+  "original_physical_sha256": {
+    "public-observer.build.json": "30c30a4f78e5e20305ffeeeef40863d0bcdb521045f18a86fb5ffab3d2766efc",
+    "public-observer.build.log": "651dc0fa89108977878dd859345f3a43bf17b2fc1f3e4d2da10aa6de1b5c9602",
+    "public-observer.build-repair.json": "2e669397861a7669ee2c9234c4a4e781b02fe1bd1ce45c8faf15d001652a6672",
+    "public.receipt.json": "b97690d80e209561ba8c05062d371a266f143f5640892bba08b4b79fd5f77bef",
+    "public.receipt.log": "a60077052aa57ec25178954f48f0b42b45d278f0fabd7932a55ae649db768167",
+    "4383.result.json": "4a232676915452590e01ac83e7d9075e1b604f510d5bc344355ba5937aa6555f",
+    "33915.result.json": "175d8d82175e70d1094a1aba26719b9b53f429f2c5916c932a310b3c7bbd3fbb",
+    "Admission.build.json": "506009f7fc8bb9b595046914eff844f60c9ed921c2737de82deb783c311247fe",
+    "Admission.build.log": "9d52437e4c6494286e701c24704079ca0d31fc0e7d767bc92166e5bd72562d8c",
+    "Host.build.json": "b518748bd5be5abdb3cae6113e728db6040e37061d27b4046bb8cef8ce1ea990",
+    "Host.build.log": "df060d7d1e49d23ef07d5a921dc4fa613002e1ca6b5e4d65cf477678b446652a"
+  },
+  "independent_native_tests": "pending tester2, subject to AO1 capacity release",
+  "product_acceptance": false
+}

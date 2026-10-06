@@ -1,0 +1,32 @@
+{
+  "command": [
+    "D:\\AI\\GPT6\\N号引擎-维护-0.201-r45\\.tools\\dotnet\\dotnet.exe",
+    "exec",
+    "--runtimeconfig",
+    "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-5\\docs\\requests\\T900\\rolling-source-preflight\\D-combat-drone-no-target\\run-6beda276907143e2a3b27e7910d0a182\\binary\\PublicCombatDrone.runtimeconfig.json",
+    "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T180-newfitlab-5\\author\\docs\\requests\\T200\\production\\PublicPersonalMicroJump.dll",
+    "D:\\AI\\GPT6\\N号引擎-维护-0.201-r45\\artifacts\\sde-mutation-index-002",
+    "D:\\AI\\GPT6\\N号引擎-维护-0.201-r45",
+    "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T180-newfitlab-5\\author\\docs\\requests\\T200\\production",
+    "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-5\\docs\\requests\\T900\\rolling-source-preflight\\D-combat-drone-no-target\\run-6beda276907143e2a3b27e7910d0a182\\binary\\NEngine.Core.dll"
+  ],
+  "result": {
+    "exit_code": 0,
+    "timed_out": false,
+    "seconds": 1.562,
+    "executable": "D:\\AI\\GPT6\\N号引擎-维护-0.201-r45\\.tools\\dotnet\\dotnet.exe"
+  },
+  "slot": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\13f5ee36197e4bcfa00b9fd79c427304.json",
+  "base": "6dd9e63bb738d97b6df249ee2a67e8be98be293b",
+  "launch_free_bytes": 27181309952,
+  "protected_hashes": {
+    "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-5\\docs\\requests\\T900\\rolling-source-preflight\\D-combat-drone-no-target\\run-6beda276907143e2a3b27e7910d0a182\\binary\\NEngine.Core.dll": "6ffe406ff9278a4dee36c6cc1e60bf7dfbce9bedd0a7daa2bc86f46a89cff31f",
+    "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-5\\docs\\requests\\T900\\rolling-source-preflight\\D-combat-drone-no-target\\run-6beda276907143e2a3b27e7910d0a182\\binary\\NEngine.Core.pdb": "e153023c0dc941a3c6995e159ffaaef4775c63761b07b761ef3eaa6a05a88852",
+    "D:\\AI\\GPT6\\N号引擎-维护-0.201-r45\\artifacts\\sde-mutation-index-002\\manifest.json": "053663989f5c02917327b96825fbeb0b7610fd8a63b982b5716b0b027afb1519",
+    "D:\\AI\\GPT6\\N号引擎-维护-0.201-r45\\experiments\\ship-mjd-inputs\\4383-level5.request.json": "98df6bbd329b9a70b6f65d9e62b063999d9803c224ea687056751e75d999a975",
+    "D:\\AI\\GPT6\\N号引擎-维护-0.201-r45\\experiments\\ship-mjd-inputs\\33915-level5.request.json": "5eae7d413fa4b4f54e99274805ea7e5ddb361dc90143594ae4000cf28dc33de4"
+  },
+  "observer_source_sha256": "d4f7eae24714c7bf25151a68a16922f556a1095c09c532a2968ccdef2cf554f9",
+  "observer_binary_sha256": "8f738e85f09cbfc991c0eaa9ceead686857c6acd53b2402910a5466ef23be6e2",
+  "protected_unchanged": true
+}
