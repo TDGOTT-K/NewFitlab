@@ -1,0 +1,25 @@
+{
+  "base_test_sha": "c006991f1a3bfb01a7dc08d0352c22a64bfd9fa0",
+  "producer_sha": "39e421bb50c5b766e140db04808bb6a47b8ab8ef",
+  "filter": "FullyQualifiedName=NEngine.Integration.Tests.NativeFitting.WarpSources.WarpSourceAbsenceTests.Two_new_absent_skill_controls_keep_frozen_and_native_contracts",
+  "new_rows": [false, true], "expected_count": 2, "fixture_cases": 2, "capture_success": false,
+  "mutations": {
+    "false": "Remove sole original TypeDogma3435 rawlineSHA1ff09d7e...; Types/all1126definition defaults remain",
+    "true": "Same TypeDogma3435 removal AND delete only optionaldefaultValue fromdefinition317 with sameTypes/prereq/request/state;1125defaults/oneabsentdefault"
+  },
+  "raw_bytes": "All untouched TypeDogma lines retained including separators; count/hash guards bind exact removal. Original31 unchanged files compared before fixture.Seal; derived provenance/manifest retained by original fixture",
+  "mandatory_actual": "Each actual Type/TypeSource/state identity;3435 no TypeDogma/record/effects/coverage;1126 frozen missing-explicit exceptions with completeCodeMessage/nullDetailsIssues and1126 native ValueMissing/None/unit/nullSource; fallbacks exact64bits/definitionSame or317 nofallback. Original Native allrow/ordinals/declaration/DeclaredStateSame plus Application fullpublicordered graph/AST/allrootsbits execute. Unexpected Analyze throw staysFAIL/fullcapture, not guessedPASS; Compile success and coverage-refusal branches separate",
+  "summary": "Task-local absenceDiagnostics in recording-summary adds actual instance/source ordinal/state, definitions1126/fallback counts, completeAnalyze/Compile failures and roots/nativePlan flags; strict record converter marks persistedfalse/no fictitiousrawlinks",
+  "distinct_identity": "Two separate fixture Data/Records/plan/source objects; sameprocess Observed dictionary asserts distinct objects and manifest when secondrow executes; no baseData substitution",
+  "budget": {
+    "worst_distinct_new_stores": 2, "cache_credit": 0,
+    "estimated_case_increment_bytes": 8600000,
+    "estimated_archive_bytes": 1000000, "estimated_import_upper_bytes": 54250000,
+    "estimated_second_temporary_peak_bytes": 63850000,
+    "fixture_bytes": 134217728, "whole_bytes": 268435456,
+    "whole_guard_bytes": 201326592, "run_guard_bytes": 33554432, "seconds": 120,
+    "poll_seconds": 0.2, "cancel_and_failurecapture_actual_unverified": true,
+    "failure_action": "Stop actualJob/budget no automatic retry/fullscope; lossless failure capture within quota, if incomplete say so"
+  },
+  "scope": "Two NEW independent controls, not original117 counts; metadata6 completed before own nextengine. Fixedincrementreview required; noAPI/oracle/production change/fullstorecopy"
+}

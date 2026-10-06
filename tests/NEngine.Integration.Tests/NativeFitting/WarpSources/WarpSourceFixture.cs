@@ -24,6 +24,7 @@ internal sealed class WarpSourceFixture : IDisposable
     private object? publicDiagnostics;
     private object? compileDiagnostics;
     private object? nativeDiagnostics;
+    private object? absenceDiagnostics;
     internal string DirectoryPath { get; }
     internal StaticDataFixture Files { get; }
     internal byte[] Input { get; }
@@ -151,6 +152,7 @@ internal sealed class WarpSourceFixture : IDisposable
 
     internal void Save(string name, object? value)
     {
+        if (name == "absence-contract.json") absenceDiagnostics = value;
         if (name == "public-analysis.json" && value is EveFitAnalysis analysis)
             publicDiagnostics = new
                 { analysis.StaticCoverageComplete, analysis.Coverage, analysis.Errors, analysis.Warnings };
@@ -186,7 +188,7 @@ internal sealed class WarpSourceFixture : IDisposable
             {
                 caseId = Path.GetFileName(DirectoryPath), content = evidence?.ContentIdentity,
                 sealedContentKey = WarpSourceStorage.SealedContentKey(Files),
-                publicDiagnostics, compileDiagnostics, nativeDiagnostics
+                publicDiagnostics, compileDiagnostics, nativeDiagnostics, absenceDiagnostics
             };
             Persist("recording-summary.json", evidence?.SerializeSummary(summary)
                 ?? PropulsionReference.Serialize(summary));
