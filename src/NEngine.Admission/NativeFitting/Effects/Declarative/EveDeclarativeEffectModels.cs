@@ -102,6 +102,11 @@ public sealed class EveDeclarativeEffectPlan
         AdmittedEveStaticData data, EveFitInstance module, EveEffectMetadata effect)
         => new(instances, data, module, effect, EveLocalSensorBoostExpansion.Edges(module));
 
+    // Only the validated pre-state stabilizer branch binds this fixed ship edge.
+    internal static EveDeclarativeEffectPlan WarpStabilizer(EveFitInstancePlan instances,
+        AdmittedEveStaticData data, EveFitInstance module, EveEffectMetadata effect)
+        => new(instances, data, module, effect, EveOrdinaryWarpStabilizer.Edges(module));
+
     // Only ordinary dispatch's successful explicit propulsion binding selects this fixed producer.
     internal static EveDeclarativeEffectPlan Propulsion(EveFitInstancePlan instances, AdmittedEveStaticData data,
         EveFitInstance module, EveFitInstance ship, EveEffectMetadata effect)
