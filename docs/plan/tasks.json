@@ -5132,7 +5132,8 @@
     "outputs": [
       "src/NEngine.Admission/NativeFitting/Effects/ImperativeSkills/EveImperativeMissileSpecializations.cs",
       "docs/specs/native-imperative-missile-specialization.md",
-      "docs/requests/T177/production/delivery.json",
+      "docs/requests/T177/testing/producer-delivery.json",
+      "docs/requests/T177/testing/producer-evidence-binding.json",
       "tests/NEngine.Integration.Tests/NativeFitting/MissileSpecialization/MissileSpecializationTests.cs",
       "docs/requests/T177/testing/verdict.md"
     ],
@@ -5313,7 +5314,9 @@
       "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectDispatch.cs",
       "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectApplication.cs",
       "src/NEngine.Admission/NativeFitting/Effects/Declarative/EveDeclarativeEffectModels.cs",
-      "docs/specs/native-ordinary-propulsion.md", "docs/requests/T178/production/delivery.json",
+      "docs/specs/native-ordinary-propulsion.md",
+      "docs/requests/T178/testing/producer-delivery.json",
+      "docs/requests/T178/testing/producer-evidence-binding.json",
       "tests/NEngine.Integration.Tests/NativeFitting/Propulsion/PropulsionFixture.cs",
       "tests/NEngine.Integration.Tests/NativeFitting/Propulsion/PropulsionAdapterTests.cs",
       "tests/NEngine.Integration.Tests/NativeFitting/Propulsion/PropulsionFormulaTests.cs",

@@ -148,7 +148,22 @@ do not force full source definitions equal to a pruned exported graph. Validate 
 uses the same plan/graph and unchangedScope0-6/output units/null/order; no duplicate speed calculator.
 
 Production delivery records actual base/source SHA, complete five-source/spec modes/blobs, minimal
-Admission/Host compile receipts and stopped interface. Testing plan/verdict/receipt-index/lineage plus
+Admission/Host compile receipts and stopped interface in producer-owned production/delivery.json.
+Required combined evidence instead includes docs/requests/T178/testing/producer-delivery.json and
+docs/requests/T178/testing/producer-evidence-binding.json. Tester preserves the untouched original Git
+bytes and original producer ownership, qualifying the actual stopped metadata commit/path/mode/blob/
+size/SHA256 and external original source-index Git path/mode/blob/size/SHA256. Metadata SHA is PENDING
+until source3 returns its actual fixed evidence package; never invent a pin or use code/governance HEAD.
+Existing relative metadata references resolve against that qualified external producer Git package or
+its byte-verified original tree, not nonexistent production files in the tested combo.
+Binding also records actual source/base/test/combined execution pins and real prepare/build/test receipt
+paths and SHA256, retaining any genuine precommit dirty-source attribution. Mandatory independent audit
+BEFORE import rehashes both committed and physical copy/binding bytes, original qualified source-index,
+complete role maps and real receipts. Output existence alone is insufficient. Final evidence_head is a
+descendant of actual tested head containing only own testing nonconfig md/json; no metadata insertion
+into tested checkout, source pin relabeling or numerical rerun solely for metadata. Preserve all original
+absence failures/probes, source/provider/suite/ownership gates and independent role separation.
+Testing plan/verdict/receipt-index/lineage plus
 original streams/TRX/control maps bind production/test/actual combo separately from optional metadata
 evidence head. Card suites remain final current build/dotnet/handoff with zero warnings/failures/skips,
 exact dependency closure and full package mappings. Preserve original93/377/27/37 proofs and failures.
