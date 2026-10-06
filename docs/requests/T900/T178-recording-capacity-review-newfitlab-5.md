@@ -1,9 +1,10 @@
 # T178 native recording and capacity review
 
-Result: the fixed53f family repair is statically sound; unchanged recording cannot fit another complete
-round on either available volume. Complete per-case Data AND static-record reference recording is the
-smallest justified lossless repair. This is read-only advice, not launch permission or a measured new upper
-bound. No native/build/test, deletion, relocation, cleanup, capture or source change was performed.
+Result: fixed15eb per-case Data/record recording is STATIC PASS. The complete109-case old-byte
+projection has consistent fixed receipts; new C# execution remains unproved. Its113-fixture capacity
+proposal requests14GiB including reserve, above the observed D free space. This is read-only review,
+not launch permission or a guaranteed runtime upper bound. No native/build/test, audit rerun, deletion,
+relocation, cleanup, capture or source change was performed.
 
 ## Fixed inputs and actual measurements
 
@@ -210,6 +211,74 @@ Original6be Main receipt15a444feacf243b787e19b02e6226f61 was directly read: exit
 Checks:101 expected frozen successful848 Reason versus null in the old projection. Old Boundary12 PASS
 belongs only to6be, and Host was unexecuted; neither becomes new5a9/cbe runtime evidence. Reviewer5
 performed no build/test/audit rerun and makes no production-defect or numerical-PASS conclusion.
+
+## Fixed T178 lossless recorder and preparation evidence
+
+Test `15eb30cece6807ac9ec73b46b104208f4fe604ea`, parent53f,
+tree `0ffcc7d8ba63961379a4c8a5ac0479901dd2cec7`; Git-only combo
+`c602eb47fc475b628dfaa629da0843ce35e9c55f`, tree
+`0b33b42e16bb0cec90789fc8b84524687e13675d`. Increment changes exactly Fixture, Reference,
+own plan and verdict. Adapter/Formula/Host source blobs are unchanged; Fixture's constructor, original31/
+derived31/request/occurrence mutations, Store import/cache and all original assertions are unchanged.
+Reference changes only its serializer signature/options to append optional typed converters; existing
+ExactDouble and WriteIndented remain. Calls without converters, independent public observer and Host
+v1 serialization remain unchanged. All13 filters,30 samples,113 fixture constructions and eight family
+controls remain required. Five C# line/max bounds are Adapter219/118, Fixture295/119, Formula217/116,
+Host145/118 and Reference302/119. Combo test-directory bytes equal15eb; all six production-role
+mode/blob entries equal fixed34e, with no src delta from34e.
+
+Fixture:210-293 adds an instance-owned catalog, first initialized only after actual Admission.Data exists.
+Full native-records.json serializes the entire actual Data.Records array, preserving ordinal and complete
+Raw/Sources/File/Line/RawLine/Status. EveStaticDataModels.cs defines EveStaticRecord as a sealed class
+without value equality; registry dictionary keys therefore use object identity. Each record is registered
+from actual data.Records[i], with a full standalone-record SHA and complete count assertion. The writer
+requires membership and Assert.Same(data.Records[index],value), then Table/id equality. Links include
+case/file/fileSHA/index/exact root-array pointer/table/id/recordSHA. Data links assert Same(actual Data,
+value). Full native-data.json retains every Data property, replacing only typed records; schema binds
+both catalog file hashes and every ordered record. Missing/foreign objects fail rather than silently
+falling back. No cross-case live Data or record catalog is shared. Failed Data=null paths keep their
+original full serializer. Graph/AST/root/explanation/error/null/binary64 assertions and public outputs
+are retained. This static identity/schema finding does not prove C# converter execution.
+
+Separate preparation metadata is `4b0d88d12708c00e4a4dfeb4248c8adbfa594f42`, tree
+`ccde9c8751edd3fea4ebb4f636991a03f2ce4b61`, parentc602; it is not a tested code pin.
+Physical lossless-preparation-pin.json SHA
+`fa9ba20021698ba21c2ee49648ed5c458240922fd6b3cfb8ec7affcd28dbfebb` maps116 own JSON files.
+All116 physical length/SHA/Git blob/mode bindings were checked against this fixed tree, with no mismatch.
+All four physically retained auditor source hashes match the fixed audit's declarations. They are own
+analysis helpers, not compiled test inputs or code implicitly covered by a native receipt.
+
+Bounded review read the complete audit-observer-byte-spans.py, positional wrapper, sequential driver
+and preparation aggregator. The model verifies full normalized record/Data fragments before replacing
+them, restores original indentation/CRLF and hashes every complete original/expanded member. Final
+resolver verifies case/file/hash, record index/table/id/hash and pointer==/index. Its negative controls
+reject wrong or missing fields, foreign case and wrong position. This reviewer checked all109 small
+report hashes against positional-byte-span-index.json and all member/flag/total fields, without reading
+or rehashing the old19.5GB outputs:109 distinct cases,8829 members,19,542,098,493 original bytes;
+177 replaced members have matching declared original/expanded SHA,8652 unchanged members retain
+length and unchanged flags;1342 strict negative controls. All reports mark new C# execution unproved.
+This is independent inspection of complete representation receipts, not an independently rerun audit
+or evidence of new native/numerical success.
+
+Fixed audit SHA `80e167914dd1095ce8ea1f6f5babe394ede7c10c63933515e06b9aa4a192403b`;
+final109 index SHA `2b8cdfe01e1d422b76484accae3cdc35b6c2546c76c86ff970b3509baea999c7`;
+capacity SHA `91dd83c14e2115a2475813994f86d298836516e3a9e1f0dfb875dccbf5926f89`.
+All are under tester4 author docs/requests/T178/testing. Old80f29/30 and prior failures retain their
+original pins; no earlier PASS is assigned to15eb/c602.
+
+The full113 inventory is consistent:84 attribute controls +8 family +6 reference +3 formula fixture
+constructions +6 Host +4 units +2 nonempty. All six Host old cases are included. The complete109
+projection sums7,180,559,299 bytes, largest98,331,890. The four unobserved434 family controls reserve
+4x2x98,331,890=786,655,120; these are an explicit conservative planning allowance, not measured
+missing-case peaks. Add inherited checkout/cache/build2,765,174,482, restore/transient1GiB,
+evidence packing512MiB and machine reserve2GiB:14,490,485,285 bytes, rounded14GiB=15,032,385,536.
+Arithmetic and fixture coverage are sound. Neither twice-largest unobserved-case allowance nor
+512MiB packing allowance establishes a hard maximum; extra raw copies or larger packaging must be
+charged separately. New C# serializer overhead and memory peaks remain unmeasured. Current independent
+free-space read was D13,098,627,072/C8,611,573,760: neither alone meets14GiB; D is short1,933,758,464.
+Existing179 permanent growth remains charged to real free space and cannot be borrowed or counted
+twice. AO1 owns routing/allocation; retain native hold and recheck finished slots/free bytes before
+checkout and each gate, stopping subsequent gates on unexpected growth. No launch is granted here.
 
 Original worker HEAD0cb7 and dirty T176 composition SHA
 f6568dccdcec8566928ebb2d622b706696157c1928b800acc2aea1c72e44e81d are preserved.
