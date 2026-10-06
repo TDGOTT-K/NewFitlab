@@ -11,7 +11,7 @@ Missing_declaration_retains_generic_requires_adapter_rejection
 One_changed_bit_and_missing_nullifier_edge_are_hard_comparison_failures
 These exclude old capacity samples, the three Natural-A PASS rows and affected58919. Readonly frozen
 public store only, zero mutation/store/zip; success uses three132B reference-store-use files plus logs.
-Latest discovery47bb3317 actual02125ab, exit0/2.931s/sourceSame, exact full four-name set.
+Latest discovery47bb3317 actual02125ab, exit0/2.859s/sourceSame, exact full four-name set.
 Discovery is not native PASS. Earlier25ba20aa discovery was against working source differing from
 compiled de694ca; it is retained honestly but not used to bind the current compilation.
 
