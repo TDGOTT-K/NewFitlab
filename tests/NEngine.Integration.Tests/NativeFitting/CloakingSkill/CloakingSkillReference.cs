@@ -114,7 +114,7 @@ internal sealed class CloakingSkillReference
     };
 
     internal static string Json(object? value) => JsonSerializer.Serialize(value, Options());
-    private const string RecordingKey = "T179.CloakingSkill.Recording";
+    private static string RecordingKey => "T179.CloakingSkill.Recording." + TestContext.Current.Test!.UniqueID;
 
     internal static void Begin(string output, Action saveInputs)
         => Recordings().Add(output, new(output, saveInputs));
@@ -122,8 +122,9 @@ internal sealed class CloakingSkillReference
     private static Dictionary<string, Recording> Recordings()
     {
         var storage = TestContext.Current.KeyValueStorage;
-        if (!storage.TryGetValue(RecordingKey, out var value))
-            storage[RecordingKey] = value = new Dictionary<string, Recording>(StringComparer.Ordinal);
+        var key = RecordingKey;
+        if (!storage.TryGetValue(key, out var value))
+            storage[key] = value = new Dictionary<string, Recording>(StringComparer.Ordinal);
         return (Dictionary<string, Recording>)value!;
     }
 
