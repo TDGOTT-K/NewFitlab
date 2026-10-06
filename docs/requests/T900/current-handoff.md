@@ -12,6 +12,20 @@ source4014id6441/noPlan及原liveSame全assert到达，不冒成功graph/rootbit
 指定author当前175fa223，3b688仅historical test_pin；已直交4有效d0卡/tasks[id=T191]line203/十CS及testing写域，
 不退旧树/重absence/T175/重6441。下一仅AO1新grant6442四原rows，待精确小mapping/readonlyinputreview及forwardscope；
 order5/strength6/Host9/full117/stage held。
+6442定位已闭合：fixedf0 Boundary label=stop-{stopped}-{field}；AO1授权一次C恢复根一级Directory Name查询
+匹配四exactcase，无递归/全fileinventory/大DataRecords。各小classification d45/原store-identity Drelativepath
+实核，四store/index/manifest/ZIP存在；explicit stopped6442 rawaudit168lines/120cols已独立只读PASS，
+raw31/fullsealedkeys/ZIP/full12lock/12tables/全部4656spans/manifest/coverage核合，未engine/写C。
+四完整keys/manifest pins/精确relativepaths已前瞻列卡/native_scope，owner4/原author/十CS/testing不扩。
+必要最小四route arms/build/discovery4及新账本增量review后沿既oncegrant；carry148602685+所有新费。
+四manifest pins分别name c61a4028/category bcea60b0/duration6837b72c/range b3764f96，完整值在卡。
+
+T196 remaining2 runner2c70f916/metadata8c0415c6增量review PASS，effectivefaf33f64已直送3一次expected2。
+原8fc31discovery exact familyFact/hull640/2.937s/finishedslot/source五binarySame，receipt954208ee/logdd3dbbb3；
+runnerSHA40bbeb99/347lines/max118/ASTPASS，实际binder接受faf拒旧2d422，strict2missing/malformed/
+failed/count1或6/多TRX拒；原48PASS fullreceiptSHA/原relatedTRX与排除/五binary复用均核合，无C#变更。
+live126288624B+shared64run64stop/1MiBplanning=261554928B，余6880528B，launch动态测不足停；
+不重build/discovery/旧48PASS/failed22436。实际新结果尚未消费，Boundary66/Host14/197native/stagehold。
 
 T196 affected22436有效scope2d422bfc9ac93cd028b6a5c0115442c31db750f2已消费，卡/native_scope
 仅此原hull一例/owner3/原author/原write不扩，JSON/schema/path/directhandoff静态PASS。
