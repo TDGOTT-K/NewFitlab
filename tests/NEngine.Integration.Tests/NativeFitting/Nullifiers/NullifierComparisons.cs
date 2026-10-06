@@ -103,7 +103,9 @@ internal static class NullifierComparisons
             return;
         }
         var expansion = Assert.Single(plan.Expansions, e => e.SourceId == module.Id && e.EffectId == 8117);
-        Assert.Same(f.Plan, expansion.InstancePlan); Assert.Same(row.EffectSource, expansion.EffectSource);
+        var instances = typeof(EveDeclarativeEffectPlan).GetProperty("InstancePlan",
+            System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!;
+        Assert.Same(f.Plan, instances.GetValue(expansion)); Assert.Same(row.EffectSource, expansion.EffectSource);
         Assert.Equal(EveDeclarativeEffectState.ResolvedTargets, expansion.State);
         Assert.Empty(expansion.SemanticBindings);
         var edge = Assert.Single(expansion.Edges);
