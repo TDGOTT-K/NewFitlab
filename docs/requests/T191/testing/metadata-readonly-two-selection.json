@@ -1,6 +1,6 @@
 {
-  "execution_scope_sha": "cb2082e0ec74b7d52c094a8f213dc0db678506c1",
-  "scope_status": "Forward card/tasks and frozen Sde.cs readpath bound; AO1 new group/direct-skill conditional grant awaits worker2 incremental PASS. Original shrunk3 grant consumed.",
+  "execution_scope_sha": "f33e7733b1a867b0f88a8b147528e4bd266ac3ef",
+  "scope_status": "Forward card/tasks/exact C readpaths bound. AO1 grants new group/direct-skill once; worker2 final incremental PASS received for C#266/selectiondc635. Original shrunk3 grant consumed.",
   "prepared_cs_runner_sha": "266461add1fa2fe798cdfdc72bb7a02b357e1a2a",
   "readonly_raw_store_audit_sha": "f52bc7e16f24015d88230d7d020f477b0dfa11b5",
   "producer_sha": "39e421bb50c5b766e140db04808bb6a47b8ab8ef",
