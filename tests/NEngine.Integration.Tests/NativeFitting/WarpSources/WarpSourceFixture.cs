@@ -115,7 +115,8 @@ internal sealed class WarpSourceFixture : IDisposable
                 else rows.Add(id, line);
             }
         }
-        using (var zip = ZipFile.Open(archive, ZipArchiveMode.Create))
+        using var packed = new MemoryStream();
+        using (var zip = new ZipArchive(packed, ZipArchiveMode.Create, leaveOpen: true))
             foreach (var (table, rows) in tables)
             {
                 var entry = zip.CreateEntry(table + ".jsonl");
@@ -123,6 +124,7 @@ internal sealed class WarpSourceFixture : IDisposable
                 using var writer = new StreamWriter(entry.Open(), new UTF8Encoding(false));
                 foreach (var line in rows.Values) writer.WriteLine(line);
             }
+        WarpSourceBudget.Write(archive, packed.ToArray());
         using var read = ZipFile.OpenRead(archive);
         var source = new SdeSourceLock { Dataset = "eve-online-sde", BuildNumber = 3503375,
             ReleaseDate = "2026-09-10T11:09:04Z", Format = "jsonl-zip",
@@ -130,9 +132,15 @@ internal sealed class WarpSourceFixture : IDisposable
             ReleaseMetadataUrl = "https://example.invalid/fixture", Bytes = new FileInfo(archive).Length,
             Sha256 = SdeCompiler.FileHash(archive), ZipEntries = read.Entries.Count,
             ExpandedBytes = read.Entries.Sum(e => e.Length), Sha256Provenance = "Original31 or labelled variant." };
+        // Frozen Import writes normalized rows plus index/names/coverage. Reserve their conservative
+        // bound: escaped source strings <=6x UTF8, normalized rows <=1x, and fixed metadata <=1KiB/row.
+        var importBound = checked(8 * source.ExpandedBytes + 1024L * tables.Sum(t => t.Value.Count) + 131072);
+        WarpSourceBudget.Reserve(importBound);
         SdeCompiler.Import(archive, source, directory);
-        File.WriteAllText(contentPath, contentKey);
-        File.WriteAllBytes(sourcePath, JsonSerializer.SerializeToUtf8Bytes(source));
+        Assert.InRange(new DirectoryInfo(directory).EnumerateFiles("*", SearchOption.AllDirectories)
+            .Sum(f => f.Length), 0, importBound);
+        WarpSourceBudget.Write(contentPath, Encoding.UTF8.GetBytes(contentKey));
+        WarpSourceBudget.Write(sourcePath, JsonSerializer.SerializeToUtf8Bytes(source));
         return new(directory, archive, source.Sha256);
     }
 
@@ -164,6 +172,6 @@ internal sealed class WarpSourceFixture : IDisposable
     private void Persist(string name, byte[] bytes)
     {
         var path = Path.Combine(DirectoryPath, name);
-        Directory.CreateDirectory(Path.GetDirectoryName(path)!); File.WriteAllBytes(path, bytes);
+        WarpSourceBudget.Write(path, bytes);
     }
 }

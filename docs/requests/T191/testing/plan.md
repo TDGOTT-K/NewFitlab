@@ -15,5 +15,9 @@ Store cache keys include sealed manifest and every ordered path/byte, before ZIP
 Public output/definitions/roots/AST/explanation/bits and all original117 samples remain complete.
 Shared files retain actual relative paths and hashes; each case checks its own Data/Records reference identity.
 Shared canonical Data links resolve from their containing blob; live plans/data remain per-case.
-Capacity hold permits small source fixes and minimum compile only; native/store execution requires AO1 resume.
+AO1 permits one representative Prestate_failure method (one case), <=120s and <=256MiB new output.
+Prewrite reservations bound fixture writes to192MiB including conservative frozen import metadata allowance.
+The runner monitors new runtime/log/TRX bytes and stops the existing Job with16MiB safety margin.
+All other native/store methods, full117 and196/199 remain held pending the representative review.
+Absent TypeDogma explicitly means no coverage; attribute absence/defaults retain exact status/source/bits.
 No EffectStopper execution, receiver, warp movement, target lifecycle, API/input or Models expansion.

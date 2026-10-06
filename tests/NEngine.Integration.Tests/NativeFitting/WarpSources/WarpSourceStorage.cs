@@ -27,7 +27,7 @@ internal static class WarpSourceStorage
         var written = Written.GetOrAdd(identity.Sha256, _ => new Lazy<string>(() =>
         {
             Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-            if (!File.Exists(path)) File.WriteAllBytes(path, bytes);
+            if (!File.Exists(path)) WarpSourceBudget.Write(path, bytes);
             Assert.Equal(identity.Bytes, new FileInfo(path).Length);
             Assert.Equal(identity.Sha256, StaticDataFixture.Hash(File.ReadAllBytes(path)));
             return path;

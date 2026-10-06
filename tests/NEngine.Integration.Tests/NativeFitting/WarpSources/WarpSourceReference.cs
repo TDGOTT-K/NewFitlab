@@ -1,4 +1,5 @@
 using System.Text;
+using NEngine.Admission.EveStaticData;
 using NEngine.Admission.NativeFitting;
 using NEngine.Admission.Static;
 using NEngine.Core;
@@ -112,6 +113,37 @@ internal static class WarpSourceReference
         Assert.Null(fixture.Admission.Error); Assert.Null(fixture.Instances!.Error);
         var actual = EveOrdinaryEffectApplication.CompileWithInstallation(fixture.Plan, fixture.Data);
         fixture.Save("native-application.json", actual);
+        Assert.Same(fixture.Data, fixture.Plan.Data); Assert.Same(fixture.Data.Attributes, fixture.Plan.Definitions);
+        foreach (var (item, ordinal) in fixture.Plan.Instances.Select((item, i) => (item, i)))
+        {
+            if (item.TypeId != 0 && fixture.Data.TypeDogma.Any(t => t.Record.Id == item.TypeId)) continue;
+            Assert.DoesNotContain(actual.Coverage, row => row.InstanceOrdinal == ordinal);
+            if (item.TypeId == 0)
+            {
+                Assert.Null(item.TypeSource); Assert.Equal("pilot", item.Id);
+                Assert.DoesNotContain(fixture.Plan.DeclaredStates, state => state.InstanceId == item.Id);
+                continue;
+            }
+            Assert.DoesNotContain(fixture.Data.TypeDogma, t => t.Record.Id == item.TypeId);
+            Assert.Same(fixture.Data.Types.Single(t => t.Record.Id == item.TypeId).Record, item.TypeSource);
+            Assert.Single(fixture.Plan.DeclaredStates, state => state.InstanceId == item.Id);
+            foreach (var definition in fixture.Data.Attributes)
+            {
+                var missing = fixture.Data.Attribute(item.TypeId, definition.Record.Id);
+                Assert.Equal(EveAttributeValueStatus.ValueMissing, missing.Status);
+                Assert.Null(missing.Value); Assert.Null(missing.Source);
+                Assert.Equal(EveAttributeValueOrigin.None, missing.Origin);
+                Assert.Equal(definition.UnitId, missing.UnitId);
+                var fallback = fixture.Data.Attribute(item.TypeId, definition.Record.Id, allowDeclaredDefault: true);
+                Assert.Equal(definition.DefaultValue.HasValue ? EveAttributeValueStatus.Available
+                    : EveAttributeValueStatus.ValueMissing, fallback.Status);
+                StaticDataFixture.Bits(definition.DefaultValue, fallback.Value);
+                Assert.Equal(definition.UnitId, fallback.UnitId);
+                Assert.Equal(definition.DefaultValue.HasValue ? EveAttributeValueOrigin.DeclaredDefault
+                    : EveAttributeValueOrigin.None, fallback.Origin);
+                Assert.Same(definition.DefaultValue.HasValue ? definition.Record : null, fallback.Source);
+            }
+        }
         var ordered = fixture.Plan.Instances.SelectMany((item, i) => fixture.Data.TypeDogma
             .Where(t => item.TypeId != 0 && t.Record.Id == item.TypeId)
             .SelectMany(t => t.Effects.Select((effect, j) => (i, j, effect.EffectId))));
