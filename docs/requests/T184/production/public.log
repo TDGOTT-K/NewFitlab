@@ -1,0 +1,7 @@
+{"type":399,"effect":4,"passed":true,"roots":201}
+{"type":523,"effect":27,"passed":true,"roots":204}
+Unhandled exception. NEngine.Core.EngineException: typeDogma:524
+   at NEngine.Core.Data.SdeStore.Read(String table, Int32 id) in D:\AI\Workspaces\NewFitlab\oracle\raw\src\src\NEngine.Core\Data\Sde.cs:line 272
+   at PublicLocalRepairs.<Observe>g__Require|2_0(Int32 id, <>c__DisplayClass2_0&, <>c__DisplayClass2_2&)
+   at PublicLocalRepairs.Observe(String[] args)
+   at PublicLocalRepairs.Main(String[] args)

@@ -1,0 +1,24 @@
+{
+  "command": [
+    "D:\\AI\\GPT6\\N号引擎-维护-0.201-r45\\.tools\\dotnet\\dotnet.exe",
+    "build",
+    "src/NEngine.Admission/NEngine.Admission.csproj",
+    "-c",
+    "Release",
+    "--no-restore",
+    "-m:1",
+    "--nologo",
+    "-v:minimal",
+    "-p:UseSharedCompilation=false",
+    "-p:RestoreLockedMode=true"
+  ],
+  "result": {
+    "exit_code": 0,
+    "timed_out": false,
+    "seconds": 5.859,
+    "executable": "D:\\AI\\GPT6\\N号引擎-维护-0.201-r45\\.tools\\dotnet\\dotnet.exe"
+  },
+  "slot": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\c05e3d7800cd4f7e8523bdcad3f5ad01.json",
+  "base": "b0c2d0007c5f61f83150686dc659605c2948a0fa",
+  "source_state": "uncommitted T184 production delta"
+}
