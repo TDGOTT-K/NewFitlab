@@ -5143,6 +5143,188 @@
       "dotnet",
       "handoff"
     ]
+  },
+  {
+    "id": "T178",
+    "coordination": "ao",
+    "kind": "execution",
+    "work_kind": "implementation",
+    "title": "Ordinary AB/MWD static propulsion adapter",
+    "card": "docs/tasks/T178.md",
+    "depends": [
+      "T177", "T113", "T114", "T115", "T127", "T130", "T131",
+      "T151", "T153", "T136", "T134", "T165", "T176", "T170"
+    ],
+    "consumes": {
+      "T177": {
+        "paths": [
+          "src/NEngine.Admission/NativeFitting/Effects/ImperativeSkills/EveImperativeMissileSpecializations.cs",
+          "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectDispatch.cs",
+          "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectApplication.cs",
+          "src/NEngine.Admission/NativeFitting/Effects/Declarative/EveDeclarativeEffectModels.cs"
+        ],
+        "allow_candidate": true
+      },
+      "T113": {
+        "paths": [
+          "src/NEngine.Admission/EveStaticData/",
+          "tests/NEngine.Integration.Tests/EveStaticData/StaticDataFixture.cs",
+          "tests/fixtures/eve-static-data/"
+        ],
+        "allow_candidate": false
+      },
+      "T114": {
+        "paths": [
+          "src/NEngine.Admission/NativeFitting/Input/",
+          "src/NEngine.Admission/NativeFitting/Instances/",
+          "tests/NEngine.Integration.Tests/NativeFitting/Input/InstanceFixture.cs"
+        ],
+        "allow_candidate": false
+      },
+      "T115": {
+        "paths": [
+          "src/NEngine.Admission/NativeFitting/Effects/Selectors/EveMissileSignatures.cs",
+          "tests/NEngine.Integration.Tests/NativeFitting/Effects/Declarative/EffectFixture.cs"
+        ],
+        "allow_candidate": false
+      },
+      "T127": {
+        "paths": ["tests/NEngine.Integration.Tests/NativeFitting/Reference/FrozenFitReference.cs"],
+        "allow_candidate": false
+      },
+      "T130": {
+        "paths": ["tests/NEngine.Integration.Tests/NativeFitting/Application/ApplicationFixture.cs"],
+        "allow_candidate": false
+      },
+      "T131": {
+        "paths": [
+          "src/NEngine.Admission/NativeFitting/Effects/Selectors/EveDeclarativeSelector.cs",
+          "src/NEngine.Admission/NativeFitting/Effects/ImperativeSkills/EveImperativeMissileSkills.cs",
+          "src/NEngine.Admission/NativeFitting/Graph/EveNativeGraphIdentity.cs",
+          "tests/NEngine.Integration.Tests/NativeFitting/Reference/ReferenceProjection.cs"
+        ],
+        "allow_candidate": false
+      },
+      "T151": {
+        "paths": ["src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinarySkillDiagnostics.cs"],
+        "allow_candidate": false
+      },
+      "T153": {
+        "paths": ["src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectModels.cs"],
+        "allow_candidate": false
+      },
+      "T136": {
+        "paths": [
+          "src/NEngine.Admission/NativeFitting/Graph/EveNativeGraphAdmission.cs",
+          "src/NEngine.Admission/NativeFitting/Graph/EveNativeGraphModels.cs",
+          "src/NEngine.Admission/NativeFitting/Graph/Explanation/EveNativeQueryExplanation.cs"
+        ],
+        "allow_candidate": false
+      },
+      "T134": {
+        "paths": ["src/NEngine.Dogma/DogmaModel.cs"],
+        "allow_candidate": false
+      },
+      "T165": {
+        "paths": [
+          "src/NEngine.Admission/NativeFitting/Graph/Conditional/",
+          "src/NEngine.Admission/NativeFitting/Graph/EveNativeQuery.cs",
+          "src/NEngine.Admission/NativeFitting/Graph/Qualification/EveNativeQuery.Qualification.cs",
+          "src/NEngine.Admission/NativeFitting/Graph/Qualification/EveNativeQualificationRootPlan.cs",
+          "src/NEngine.Admission/NativeFitting/Graph/Qualification/EveNativeQualificationSession.cs",
+          "src/NEngine.Admission/NativeFitting/Graph/Explanation/EveNativeQuery.Explain.cs"
+        ],
+        "allow_candidate": false
+      },
+      "T176": {
+        "paths": ["src/NEngine.Host/Static/Ordinary/EveOrdinaryStaticService.cs"],
+        "allow_candidate": false
+      },
+      "T170": {
+        "paths": [
+          "src/NEngine.Host/Static/Ordinary/Output/EveOrdinaryStaticOutput.cs",
+          "src/NEngine.Host/Static/Ordinary/Output/EveOrdinaryStaticExplanationOutput.cs"
+        ],
+        "allow_candidate": false
+      }
+    },
+    "ao_roles": {
+      "producer": [
+        "src/NEngine.Admission/NativeFitting/Effects/Propulsion/EveOrdinaryPropulsion.cs",
+        "src/NEngine.Admission/NativeFitting/Effects/Propulsion/EvePropulsionExpansion.cs",
+        "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectDispatch.cs",
+        "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectApplication.cs",
+        "src/NEngine.Admission/NativeFitting/Effects/Declarative/EveDeclarativeEffectModels.cs",
+        "docs/specs/native-ordinary-propulsion.md",
+        "docs/requests/T178/production/"
+      ],
+      "tester": [
+        "tests/NEngine.Integration.Tests/NativeFitting/Propulsion/PropulsionFixture.cs",
+        "tests/NEngine.Integration.Tests/NativeFitting/Propulsion/PropulsionAdapterTests.cs",
+        "tests/NEngine.Integration.Tests/NativeFitting/Propulsion/PropulsionFormulaTests.cs",
+        "tests/NEngine.Integration.Tests/NativeFitting/Propulsion/PropulsionReferenceTests.cs",
+        "tests/NEngine.Integration.Tests/NativeFitting/Propulsion/PropulsionHostTests.cs",
+        "docs/requests/T178/testing/"
+      ]
+    },
+    "read": [
+      "AGENTS.md", "LEDGER.json", "docs/WORKFLOW.md", "docs/ACCEPTANCE.md",
+      "docs/tasks/T178.md", "docs/requests/T178/execution-contract.md",
+      "docs/specs/native-ordinary-effect-application.md", "docs/specs/native-explicit-graph.md",
+      "src/NEngine.Admission/EveStaticData/EveStaticDataModels.cs",
+      "src/NEngine.Admission/NativeFitting/Instances/EveFitInstancePlan.cs",
+      "src/NEngine.Admission/NativeFitting/Instances/EveFitInstanceBuilder.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/ImperativeSkills/EveImperativeMissileSpecializations.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectDispatch.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectApplication.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/Declarative/EveDeclarativeEffectModels.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/Declarative/EveDeclarativeEffectExpansion.cs",
+      "src/NEngine.Admission/NativeFitting/Graph/EveNativeGraphAdmission.cs",
+      "src/NEngine.Dogma/DogmaModel.cs", "src/NEngine.Dogma/GraphValidation.cs",
+      "src/NEngine.Host/Static/Ordinary/EveOrdinaryStaticService.cs",
+      "tests/NEngine.Integration.Tests/EveStaticData/StaticDataFixture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Input/InstanceFixture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Reference/FrozenFitReference.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Application/ApplicationFixture.cs"
+    ],
+    "oracle_read": [
+      "oracle/raw/src/src/NEngine.Core/Dogma/EvePropulsion.cs",
+      "oracle/raw/src/src/NEngine.Core/Dogma/EveFitting.cs",
+      "oracle/raw/src/src/NEngine.Core/Dogma/DogmaGraph.cs"
+    ],
+    "machine_read": ["tests/fixtures/eve-static-data/"],
+    "write": [
+      "src/NEngine.Admission/NativeFitting/Effects/Propulsion/EveOrdinaryPropulsion.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/Propulsion/EvePropulsionExpansion.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectDispatch.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectApplication.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/Declarative/EveDeclarativeEffectModels.cs",
+      "docs/specs/native-ordinary-propulsion.md", "docs/requests/T178/production/",
+      "tests/NEngine.Integration.Tests/NativeFitting/Propulsion/PropulsionFixture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Propulsion/PropulsionAdapterTests.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Propulsion/PropulsionFormulaTests.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Propulsion/PropulsionReferenceTests.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Propulsion/PropulsionHostTests.cs",
+      "docs/requests/T178/testing/", "docs/requests/T178/"
+    ],
+    "outputs": [
+      "src/NEngine.Admission/NativeFitting/Effects/Propulsion/EveOrdinaryPropulsion.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/Propulsion/EvePropulsionExpansion.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectDispatch.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectApplication.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/Declarative/EveDeclarativeEffectModels.cs",
+      "docs/specs/native-ordinary-propulsion.md", "docs/requests/T178/production/delivery.json",
+      "tests/NEngine.Integration.Tests/NativeFitting/Propulsion/PropulsionFixture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Propulsion/PropulsionAdapterTests.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Propulsion/PropulsionFormulaTests.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Propulsion/PropulsionReferenceTests.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Propulsion/PropulsionHostTests.cs",
+      "docs/requests/T178/testing/plan.md", "docs/requests/T178/testing/verdict.md",
+      "docs/requests/T178/testing/receipt-index.json", "docs/requests/T178/testing/lineage.json"
+    ],
+    "read_budget_bytes": 300000,
+    "session_timeout_seconds": 18000,
+    "suites": ["build", "dotnet", "handoff"]
   }
 ],
 "suites": {
