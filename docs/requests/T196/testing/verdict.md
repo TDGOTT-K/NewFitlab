@@ -29,7 +29,7 @@ All commands used the ordinary heavy queue, Windows Job, <=120s timeout and live
 
 Initial pin15c22d8 build-de7b9ea796794a4db001760519e1594b failed6.984s with two compiler
 errors from a nonexistent query method and dependent overload resolution. Its original log/receipt remains.
-The corrected build uses the existing Evaluate method and executes the original one-bit negative assertion.
+The corrected source uses the existing Evaluate method and retains the one-bit negative assertion.
 
 No native test ran, no TRX test count or product PASS is claimed, and no controlled store was created.
 The preparation ledger after all receipts is 9,747,592B: task files91,354B plus both changed-build charges
