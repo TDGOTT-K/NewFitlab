@@ -281,9 +281,9 @@ Records17987/Data9d800摘要hash等原完整False-failure物理blobs；新完整
 这是一例独立修复PASS，不拼原3b688成two-once2PASS或原117；True未重跑，原False未Native证据保留。
 T191当前前瞻准备仅原剩30历史FAIL无laterPASS的metadata11/stop8/order5/strength6精确uniquekeys，
 每组<=6、实际mutationcontentkeys/共享/Importtemporaryupper/每授权账本须有界review。
-卡/tasks仅允许单个已明确AO1-granted且reviewPASS的batch正常queue；首metadata最多6授权另给，
-不因本卡自动launch全部30。每授权256MiB会计含其prep/build/receipts/prior，旧controls71490583B
-单独保不擦；128fixture192whole+32run/120s/free1GiB，计划超额先缩、不retry/重PASS。
+卡/tasks仅允许下述已明确AO1-granted且reviewPASS的首metadata6正常queue，不自动launch全部30。
+当前256MiB累计会计含其prep/build/receipts/prior，旧controls71490583B保原账本且显式计入首批；
+128fixture192whole+32run/120s/free1GiB，计划超额先缩、不retry/重PASS。
 写域/owner/tree不扩，full117/Host9/fullstage仍hold；本准备范围effective
 0542c8ff6a9a27a8056b3e73326d4008256bc578，非旧执行追认。
 T196原first580 actual23c7/testa6dadf41d9944d38a6e025b61d4efe58已独立消费：1executed0PASS1FAIL，
@@ -307,7 +307,7 @@ fixture6/capture0/120s/128fixture192whole+32run/256total/free1GiB正常queue。�
 当前累计explicitprior包含旧controls71490583+新uniquecompile/run/receipt，六不同sealed raw31/
 manifest/contentkey实际SHA固定后审；noCache6keys temporary98MB/success51.3MB只是估计，
 保原ordered public/native/Compile firsterror/noPlan/liveSame全断言；计划触限先缩、partial停止不retry。
-本首6前瞻effective由本提交固定，写域/owner/tree与已完成controls原身份不改变。
+本首6前瞻effective85de1b3b0a8e9bf7acc6c152277ee45641b7a294，写域/owner/tree与已完成controls原身份不改变。
 T175原round1只读消费已闭合：C:/AO-T175-newfitlab-4/validation-round1固定combo1a538db，
 producer8c5bb316/tests165a820；80181d9在producer上投影tests逐blob相同，1a仅fixture
 missile-first请求identity窄修，实际输入保留，src/spec对producer无diff。
