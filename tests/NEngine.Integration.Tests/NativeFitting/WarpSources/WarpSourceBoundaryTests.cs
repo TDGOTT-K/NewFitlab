@@ -120,6 +120,50 @@ public sealed class WarpSourceBoundaryTests
     }
 
     [Theory]
+    [InlineData(6, null, null)] [InlineData(54, null, null)]
+    [InlineData(73, "EVE_WARP_VALUE", "Bounded fitted timing, cost and range required.")]
+    [InlineData(105, "EVE_WARP_STRENGTH", Integral)] [InlineData(1350, "EVE_WARP_STRENGTH", Integral)]
+    [InlineData(1470, "EVE_WARP_VALUE", "Unsupported fitted target velocity reset.")]
+    public void Missing_explicit_sources_never_use_real_declared_defaults_for_Validate(
+        int attribute, string? publicCode, string? publicMessage)
+    {
+        var files = new StaticDataFixture(); PropulsionFixture.Value(files, 447, attribute, null);
+        using var fixture = new WarpSourceFixture("missing-" + attribute, files,
+            WarpSourceFixture.Request(files, 447, active: false));
+        Refusal(fixture, "EVE_WARP_ATTRIBUTE",
+            "Explicit source attribute with admitted unit required: module.tackle/" + attribute,
+            "module.tackle/" + attribute, publicCode, publicMessage); fixture.Complete();
+    }
+
+    [Theory]
+    [InlineData(6, -1)] [InlineData(73, 0)] [InlineData(54, -1)] [InlineData(105, -1)]
+    public void Original_negative_and_zero_activation_gate_keeps_exact_layered_errors(int attribute, double value)
+    {
+        var files = new StaticDataFixture(); PropulsionFixture.Value(files, 447, attribute, value);
+        using var fixture = new WarpSourceFixture("value-" + attribute, files,
+            WarpSourceFixture.Request(files, 447, active: false));
+        Refusal(fixture, "EVE_WARP_VALUE", Positive, "module.tackle/" + attribute,
+            attribute == 105 ? "EVE_WARP_STRENGTH" : "EVE_WARP_VALUE",
+            attribute == 105 ? Integral : "Bounded fitted timing, cost and range required."); fixture.Complete();
+    }
+
+    [Theory]
+    [InlineData(6, 73)] [InlineData(73, 54)] [InlineData(54, 105)]
+    [InlineData(105, 1350)] [InlineData(1350, 1470)]
+    public void Earlier_source_failure_wins_native_order_without_rewriting_public_Project_order(int first, int later)
+    {
+        var files = new StaticDataFixture(); PropulsionFixture.Value(files, 447, first, null);
+        PropulsionFixture.Mutate(files, "dogmaAttributes", later, row => row["unitID"] = 113);
+        using var fixture = new WarpSourceFixture($"order-{first}-{later}", files,
+            WarpSourceFixture.Request(files, 447, active: false));
+        var wholeFirst = first is 105 or 1350;
+        Refusal(fixture, "EVE_WARP_ATTRIBUTE",
+            "Explicit source attribute with admitted unit required: module.tackle/" + first,
+            "module.tackle/" + first, wholeFirst ? "EVE_WARP_STRENGTH" : "EVE_WARP_UNIT",
+            wholeFirst ? Integral : "module.tackle/" + later); fixture.Complete();
+    }
+
+    [Theory]
     [InlineData(105, 0, "EVE_WARP_VALUE")] [InlineData(105, 2.5, "EVE_WARP_STRENGTH")]
     [InlineData(105, 1000000001, "EVE_WARP_STRENGTH")]
     [InlineData(1350, 0, "EVE_WARP_STRENGTH")] [InlineData(1350, 1.5, "EVE_WARP_STRENGTH")]
