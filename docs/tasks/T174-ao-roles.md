@@ -8,7 +8,8 @@ manifest SHA6f41b0e6ba3bff39ec113d1698bded4ce26fb9bef239792c75411c1e8745cd7d。
 唯一目标tests/NEngine.Integration.Tests/NativeFitting/EmptyDroneBayReference/Approved/.bundle。
 approval SHA3b1e60b8d30d1e77c31790b140f0baa39d7211fd29d7524d9be8b351322766ec；
 publication SHA9cb1a6a337289574bbf2a793f5a2453041fc38c978f0e95d64db48c585d8acb5。
-完整5749成员、九例已机械发布；未集成、未接受。旧捕获及首发拒绝全部保留，不重捕获。
+完整5749成员、九例已机械发布，来源与Consumer已精确集成；接受以真实board记录为准。
+旧捕获及首发拒绝全部保留，不重捕获。
 
 reference3来源角色只能写自身docs/requests/T174/但排除testing/、精确参考规格、
 EmptyDroneBayReference/Capture/及Approved/.bundle/和本参考目录.gitattributes。
