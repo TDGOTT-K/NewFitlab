@@ -1,0 +1,19 @@
+{
+  "source_base": "cf97c701e3f010a9d0c1eb2c99fde9bc50acc586",
+  "source_head": "6e1ff663bc75b370c7f11a915f2a99dbb7b42cf7",
+  "integrated_head": "1c5b03b42c6986e64d75d431b01cbc5e5e8346a0",
+  "source_commits": 10,
+  "changed_paths": 5829,
+  "all_path_modes_blobs_deletions_match": true,
+  "tracked_tree_clean_after_integration": true,
+  "independent_source_review": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-2/docs/requests/T174/source-package-review.md",
+  "independent_source_review_sha256": "5fb531e5804d0372ef944b5bb658fc1b5621a156e9460638dca4566f4ffa9c9b",
+  "manifest_sha256": "6f41b0e6ba3bff39ec113d1698bded4ce26fb9bef239792c75411c1e8745cd7d",
+  "main_historical_evidence_valid": true,
+  "capture_matches": null,
+  "editable_source_gates_passed": true,
+  "consumer_integrated": false,
+  "registered": false,
+  "accepted": false,
+  "remaining": "Independent Consumer/negative receipts and review, evidence-only fixed delivery adaptation/rehearsal/import, full current main acceptance."
+}

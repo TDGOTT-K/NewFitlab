@@ -13,7 +13,10 @@
   "cases": 9,
   "approved": true,
   "published": true,
-  "main_integrated": false,
+  "main_integrated": true,
+  "source_package_head": "6e1ff663bc75b370c7f11a915f2a99dbb7b42cf7",
+  "main_source_head": "1c5b03b42c6986e64d75d431b01cbc5e5e8346a0",
+  "consumer_integrated": false,
   "accepted": false,
-  "remaining": "Independent consumer replay/corruption negatives, reference package ingestion, main combination integration and full current acceptance."
+  "remaining": "Independent consumer replay/corruption negatives, fixed delivery ingestion and consumer integration, full current acceptance."
 }

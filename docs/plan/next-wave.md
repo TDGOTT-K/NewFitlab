@@ -2,8 +2,8 @@
 
 用户已批准正式 AO 切换与当前接入包自动施工；旧board execution_enabled=false与旧自动唤醒
 保持停用，原树、request、捕获和失败保留。已接受T150至T172不重派，不重做试运行、不恢复T126。
-T173已专项审查、精确集成并正式接受；T174 round16完整参考已按board1303批准并在AO树发布，
-独立Consumer与主线正式接受仍未闭合；manifest6f41b0e6，5749成员/九例完整保留。
+T173已专项审查、精确集成并正式接受；T174 round16完整参考已按board1303批准、发布并精确
+集成来源包6e1ff663至main1c5b03b。独立Consumer与主线正式接受未闭合；5749成员/九例完整保留。
 T175固定生产/独立测试组合已登记submitted并精确集成，尚未接受；T176有效卡已登记，AO继续开发。
 
 ## 产品方向
@@ -64,10 +64,11 @@ T168完整六例混合参考f66b3e8d已按board1223具体批准、完整机械�
    原launch pin及38-owner证据保持。
    存盘失败与恢复身份见storage-recovery，不以定向候选放开产品/数值门控。
 
-T174独立两-Link Capture拟冻结空drones后段九例，按ordinary-empty-drone-bay-reference封完整
-编译/第三方/运行身份并经具体manifest批准；prior不追认，参考与T173并行。
-原round5审查发现167 SDK实际ReferencePath与Analyzer DLL/PDB未封，新轮次须核完整原字节/
-明确项目输出映射及真实新runtime身份，不混用重编前后。没有正式捕获、批准或接受。
+T174独立两-Link Capture已冻结空drones后段九例及完整编译/第三方/运行身份；正式round16
+manifest6f41b0e6已独立核验、board1303批准并机械发布。固定来源包6e1ff663经独立审查后
+精确集成main1c5b03b，5829路径模式/对象及全部历史成员实核通过，映射见main-source-integration。
+独立Consumer固定16d2841b已作者完成，实际编译/九例重放/损坏反例及最终接受仍待闭合。
+旧原字节/失败/prior保留，不追认旧轮次，不重捕获或混用重编身份。
 Scope6生产按ordinary-empty-drone-bay-contract沿原图/session接范围与Bay、默认Host及输出；
 共同Prepare须消费T173停止写入后的固定提交，不竞争在途文件。非空drones等门控保持。
 
