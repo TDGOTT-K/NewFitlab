@@ -1,0 +1,129 @@
+{
+  "task": "T198",
+  "production": "589ec8bfc87157748c86257e53ad625cf901df0a",
+  "base": "95e3e0ef446fc935bae07735004be2c5b912464a",
+  "tree": "4909d6074d5e60bdd815861704e8bb01f5652550",
+  "worktree": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/validation/T180-newfitlab-5/author",
+  "source_status": "STOPPED",
+  "source_binding": "Minimum compiles used base plus uncommitted T198 source. Normalized physical blobs match fixed production; no source edits after compiles.",
+  "reference": {
+    "git": "d45e7547f6daba2a9d94707ac30d85b2e60b59c8",
+    "directory": "docs/requests/T900/smartbomb-sources",
+    "public_seconds": 1.859,
+    "cases": [
+      {
+        "type": 1563,
+        "hull": 587,
+        "roots": 214
+      },
+      {
+        "type": 1547,
+        "hull": 587,
+        "roots": 214
+      },
+      {
+        "type": 1551,
+        "hull": 587,
+        "roots": 214
+      },
+      {
+        "type": 1557,
+        "hull": 587,
+        "roots": 214
+      },
+      {
+        "type": 3953,
+        "hull": 621,
+        "roots": 249
+      }
+    ],
+    "total_roots": 1105,
+    "core_sha256": "6ffe406ff9278a4dee36c6cc1e60bf7dfbce9bedd0a7daa2bc86f46a89cff31f",
+    "pdb_sha256": "e153023c0dc941a3c6995e159ffaaef4775c63761b07b761ef3eaa6a05a88852",
+    "core_mvid": "236ba53c-e223-43af-a570-0e34656a7f03",
+    "original_gate_failure": "95e3e0ef446fc935bae07735004be2c5b912464a records not_started TimeoutError after900s heavy queue, receipt221104374efe4a0d986981b72d472172; no child/native call. Successful fresh attempt retains original failure."
+  },
+  "compiles": {
+    "Admission": {
+      "seconds": 5.781,
+      "exit": 0,
+      "warnings": 0,
+      "errors": 0,
+      "slot": "e7570a75a7f64cd38aead860c02130ba"
+    },
+    "Host": {
+      "seconds": 3.344,
+      "exit": 0,
+      "warnings": 0,
+      "errors": 0,
+      "slot": "df82498aeef746c98bfc0efb8b34b17d"
+    }
+  },
+  "sources": [
+    {
+      "path": "src/NEngine.Admission/NativeFitting/Effects/Smartbombs/EveOrdinarySmartbombs.cs",
+      "physicalSha256": "35d8cadc10747fd63aa3f244dc89272fe9098fd2c567db46ad2e46ba9793bafd",
+      "modeblob": "100644 blob a91b3c9cc1e698271987b4d5f90b673299addb7b\tsrc/NEngine.Admission/NativeFitting/Effects/Smartbombs/EveOrdinarySmartbombs.cs",
+      "normalizedPhysicalBlob": "a91b3c9cc1e698271987b4d5f90b673299addb7b"
+    },
+    {
+      "path": "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectDispatch.cs",
+      "physicalSha256": "eb37c17e6a9979199c0ab697f9be3c1f61ca387d552d24c619a317dabaad8132",
+      "modeblob": "100644 blob 4d7546a892066e81e383a77dc913738d3505b0a5\tsrc/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectDispatch.cs",
+      "normalizedPhysicalBlob": "4d7546a892066e81e383a77dc913738d3505b0a5"
+    },
+    {
+      "path": "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectApplication.cs",
+      "physicalSha256": "4c80705c91f644624c16e7a668e844ef2c6565a0dc27c3343a429eb297b2a8e8",
+      "modeblob": "100644 blob 1b4d3165ec197f827c159899223d6257809b18c2\tsrc/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectApplication.cs",
+      "normalizedPhysicalBlob": "1b4d3165ec197f827c159899223d6257809b18c2"
+    },
+    {
+      "path": "docs/specs/native-ordinary-smartbomb-sources.md",
+      "physicalSha256": "1d18c7aff41e46a7a01813c09d623211162265b55126ac1371b5be6d75cf1883",
+      "modeblob": "100644 blob 5a795a38aafe934cc2940662fd102ca1cefa9f6c\tdocs/specs/native-ordinary-smartbomb-sources.md",
+      "normalizedPhysicalBlob": "5a795a38aafe934cc2940662fd102ca1cefa9f6c"
+    }
+  ],
+  "receipts": [
+    {
+      "path": "docs/requests/T198/production/Admission.build.json",
+      "physicalSha256": "6c989bf190e92b2eada019f8c24a1562f10dede33b4a95742178ad876303d4be",
+      "bytes": 741
+    },
+    {
+      "path": "docs/requests/T198/production/Admission.build.log",
+      "physicalSha256": "b36bfd6ebd68fc3f3d95418f1ee89507f072c1817c8e75f04c5b2f5d3b68bdd4",
+      "bytes": 940
+    },
+    {
+      "path": "docs/requests/T198/production/Host.build.json",
+      "physicalSha256": "72ffc4048ed9b6eb57b5891fe25a6b6715e24b649a9a8256e048383bfb77973f",
+      "bytes": 731
+    },
+    {
+      "path": "docs/requests/T198/production/Host.build.log",
+      "physicalSha256": "b71199d181b18d81472f55ae872455f8f0e1adca873885e75e24ec1fdcf64fcf",
+      "bytes": 1456
+    },
+    {
+      "path": "docs/requests/T900/smartbomb-sources/public.receipt.json",
+      "physicalSha256": "8591151f4b1c776578a1bde4a5cd58f304d8bf55f0fd36d73e876fda197c13d9",
+      "bytes": 2951
+    },
+    {
+      "path": "docs/requests/T900/smartbomb-sources/public.receipt.log",
+      "physicalSha256": "ccc1af9e0c9c5451cb46e43f91d4309e296a24d9e51c98bd545f89db42ef1735",
+      "bytes": 265
+    },
+    {
+      "path": "docs/requests/T900/smartbomb-sources/PublicSmartbombSources.cs",
+      "physicalSha256": "4338dc10818b07df2099b5e4532cbbe56effee8f97ec78e0abdd6836cc3bf394",
+      "bytes": 5052
+    }
+  ],
+  "interface": "Internal EveOrdinarySmartbombs.Validate(plan,module,reference,effect), Classification.SmartbombSource. Error-only OutsideStaticProjection success; Models/factory/public signatures unchanged.",
+  "risks": "Independent native bitwise/boundary/Host tests pending with tester2. No delivery/HP/pulse/battle runtime implemented or product acceptance claimed.",
+  "normalization": "Receipt SHA values bind original physical bytes; Git text normalization may change CRLF to LF. Production normalized mode/blob equality is recorded.",
+  "metadata": "Separate metadata commit; actual production code pin remains independently fixed."
+}
