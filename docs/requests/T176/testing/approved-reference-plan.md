@@ -53,5 +53,5 @@ Proposed nonempty filters (Integration project, each timeout120):
 - FullyQualifiedName~EmptyDroneBay.ApprovedEmptyDroneBayFileTests
 - FullyQualifiedName~EmptyDroneBay.ApprovedEmptyDroneBayCliTests
 
-Prepare and local Cli dev-build are prerequisites only after AO grants this package its own heavy slot.
-T174 processes stopped. Original ccce prepare/diagnostic build are preserved; new tests await a repaired-pin grant.
+AO-granted repaired672 validation completed prepare, Integration/Cli builds and all four filters sequentially.
+T174 processes stopped. Original ccce prepare/diagnostic build are preserved; final actual results are in verdict.md.
