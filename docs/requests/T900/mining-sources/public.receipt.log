@@ -1,0 +1,5 @@
+{"type":483,"effect":67,"passed":true,"roots":197}
+NEngine.Core.EngineException: Only admitted, resource-valid fixed fitting graphs can be compiled.
+   at NEngine.Core.Dogma.EveFitting.CompileCore(EveFitRequest request, EveMetricContext metricContext, Boolean allowResourceOverflow) in D:\AI\Workspaces\NewFitlab\oracle\raw\src\src\NEngine.Core\Dogma\EveFitting.cs:line 256
+   at NEngine.Core.Dogma.EveFitting.Compile(EveFitRequest request, EveMetricContext metricContext) in D:\AI\Workspaces\NewFitlab\oracle\raw\src\src\NEngine.Core\Dogma\EveFitting.cs:line 237
+   at PublicMiningSources.Observe(String[] args)
