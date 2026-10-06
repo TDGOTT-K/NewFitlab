@@ -1,4 +1,4 @@
-"""Discover only the first six unclosed metadata rows; no engine/test execution."""
+"""Discover an exact bounded original metadata nameset; no engine/test execution."""
 import argparse
 import json
 import shutil
@@ -21,7 +21,9 @@ parser = argparse.ArgumentParser()
 parser.add_argument("--last-five", action="store_true")
 parser.add_argument("--first-three", action="store_true")
 parser.add_argument("--remaining-two", action="store_true")
+parser.add_argument("--stop6441", action="store_true")
 args = parser.parse_args()
+assert not args.stop6441 or not (args.last_five or args.first_three or args.remaining_two)
 if args.last_five:
     METHOD = ("NEngine.Integration.Tests.NativeFitting.WarpSources.WarpSourceRecordingTests."
               "Last_five_unclosed_metadata_sources_keep_all_original_assertions")
@@ -36,6 +38,11 @@ if args.first_three:
 if args.remaining_two:
     FIELDS = FIELDS[3:]
     test_filter += "&(" + "|".join("DisplayName~" + field for field in FIELDS) + ")"
+if args.stop6441:
+    METHOD = ("NEngine.Integration.Tests.NativeFitting.WarpSources.WarpSourceBoundaryTests."
+              "Existing_stop_effect_metadata_rejects_before_source_reads")
+    FIELDS = ("name", "effectCategoryID", "durationAttributeID", "rangeAttributeID")
+    test_filter = "FullyQualifiedName=" + METHOD + "&DisplayName~6441"
 sdk, version = sdk_executable(ROOT)
 environment = checkout_environment(ROOT, sdk)
 run = ROOT / "artifacts/T191" / ("discover-" + uuid.uuid4().hex)
@@ -52,6 +59,7 @@ names = [line.strip() for line in (run / "command.log").read_text(encoding="utf-
 assert result["exit_code"] == 0 and not result["timed_out"], result
 assert len(names) == len(FIELDS)
 assert all(sum('field: "' + field + '"' in n for n in names) == 1 for field in FIELDS), names
+assert not args.stop6441 or all("stopped: 6441," in name for name in names)
 after = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
 assert after == HEAD
 result.update(command=command, actual_head=HEAD, head_after=after, sdk_version=version, names=names,
