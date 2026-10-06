@@ -84,16 +84,25 @@ public sealed class ApplicationStateTests
     [InlineData(3380, 20)] [InlineData(8117, 20)] [InlineData(8121, 20)]
     [InlineData(39, 20)] [InlineData(6422, 20)] [InlineData(6427, 20)]
     [InlineData(6470, 20)] [InlineData(4936, 20)]
-    public void UnimplementedPreGateValidationCannotHideBehindInactive(int effect, int group)
+    public void PreGateValidationCannotHideBehindInactive(int effect, int group)
     {
         var files = ApplicationFixture.Files(effect, 1);
         ApplicationFixture.Group(files, 20, group, 7);
         using var fixture = new EffectFixture(files, ApplicationFixture.Request(false));
         var result = EveOrdinaryEffectApplication.Compile(fixture.Plan, fixture.Data);
         Assert.False(result.Succeeded); Assert.Null(result.Plan);
-        Assert.Equal("ORDINARY_SPECIAL_CAPABILITY_UNSUPPORTED", result.Error!.Code);
-        Assert.Equal(EveOrdinaryEffectState.Unsupported,
-            Assert.Single(ApplicationFixture.OrdinaryCoverage(result)).State);
+        var row = Assert.Single(ApplicationFixture.OrdinaryCoverage(result));
+        Assert.Equal(EveOrdinaryEffectState.Unsupported, row.State); Assert.Same(result.Error, row.Error);
+        if (effect == 2670)
+        {
+            // This deliberately malformed group20 control now reaches the supported sensor validator.
+            Assert.Equal("EVE_LOCAL_SENSOR_METADATA", result.Error!.Code);
+            Assert.Equal(EveOrdinaryEffectFailure.Declaration, result.Error.Category);
+            var detail = Assert.IsType<EveDeclarativeEffectError>(result.Error.Declaration);
+            Assert.Equal("Local sensor activation metadata differs from admitted rules.", detail.Detail);
+            Assert.Same(row.EffectSource, detail.Source); Assert.Null(row.TargetCount);
+        }
+        else Assert.Equal("ORDINARY_SPECIAL_CAPABILITY_UNSUPPORTED", result.Error!.Code);
     }
 
     [Theory]
