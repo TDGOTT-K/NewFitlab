@@ -38,3 +38,10 @@ state-first/skill/source errors and exact frozen partial Analysis/Compile refusa
 across-case reuse, the other116 samples or a complete117 run. No representative rerun is needed.
 Only worker4's scoped <=4case/120s/256MiB representative run is permitted. Other native/store/fullstage writes
 remain paused. Original failure runtime is preserved at the documented C recovery mapping, never copied back.
+
+Runner-onlyeb958b81 review: actual Job outcome is persisted before potentially truncated TRX parsing;
+parse errors and cancellation reject success. Independent AST syntax check passed without execution.
+Remaining gate gap: total==expected alone permits exit0 with skipped tests. Require total/executed/passed
+equal expected and all failure/skip/abort/error counters zero; the concrete minimum correction is with worker4.
+This does not invalidate the already independently read1/1/zeroSkip representative TRX. Neither cancellation
+nor the output-limit branch has been executed; no additional native run is authorized by this runner review.
