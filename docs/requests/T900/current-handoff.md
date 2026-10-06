@@ -1,6 +1,7 @@
 # 当前引擎接手
 
-当前代码fc4f4bb：保留0190及177–190，新增192/193/194 source/test独立集成；e76阶段身份不变。
+当前代码含195 source/test独立合流及failure-only完整捕获增量，保留0190及177–190、192–194；
+e76阶段身份不变。191仍待闭合；下一191–195兼容构建/fullstage未启动。
 193 source8b96f9b仅bd7caf helper/spec与必要接线，test2c0bae8五CS逐blob等于实际0f1afc9。
 未导入其combo的191/192源码或raw；组合兼容检查随191–195实际稳定合流安排。
 固定e76da59ddd72951b8f4464eddf64a1a268d60955的186–190阶段实际PASS：Release build
@@ -36,8 +37,16 @@ Native13+Boundary66+Host18=97/97零失败跳过，buildeb356 12.938s零警告错
 source前后相等/slotsfinished已读。只helper/spec+本地接线，不导candidate整树或raw。
 fc4f4bb旧67 control保原modifier输入，精确STATIC_UTILITY_EFFECT/detail/sourceSame/nullTarget/noPlan；
 其他拒绝不变，该小兼容测试修改尚待定向。当前组合兼容构建/fullstage未启动，待191/195稳定。
-195隔离tests固定b0482bd/src50418完整相同，buildc0a6零警告错误，自然21PASS/Boundary104PASS。
-Host030bd26日志显示12PASS，但磁盘满使result/TRX零字节，无正式完整回执，仍未闭合；原失败保留。
+195 sourceebb7cc3/testde81a5f独立合流：helper/spec逐blob等producer50418，接线仅本地195增量。
+原b048/src50418 buildc0a6零警告错误，Natural21PASS/Boundary104PASS不重跑。
+原Host030bd26日志12PASS但磁盘满使result/TRX零字节，原文件保留不伪补；新Host缺口已闭合。
+actual27992ee/testb35e317c完整非空TRX12/12 executed/passed、全fail/skip0，exit0/non-timeout10.547s，
+slotd68c finished/errornull/head与src前后同。三type×active两态×explain两模式全部完整roots/graph/bits。
+无新runtime/store/ZIP/Import，whole新run84094B；原receipt84009B与最后85B增长已披露。
+main四test/comparison CS等b048，Fixture仅failure去重fcc/eaf增量；成功路径/全部断言不变。
+fcc build012ea9.172s及eaf完整Actual/InstancePlan/Data links新buildb8656.469s均zeroWarnErr。
+完整failure捕获/预算取消未实际触发；eaf增量不追记279执行，原125+新12为分轮而非一次137PASS。
+短verdict docs/requests/T195/testing/verdict.md；未导combo191+source/runner/raw，兼容/fullstage等待191稳定。
 191原6b22 Boundary22/74及52断言FAIL与后继78ae磁盘满IO失败分别保留，不冒阶段稳定。
 原6b22 TRX的52失败全部停PublicExceptions:138 Assert.Null(Analysis)，实际返回非空分析；
 属于公开层期望错误，未执行到的Native身份断言不冒PASS。修订仍须全ordered coverage/firsterror/
