@@ -7,6 +7,17 @@ selection真实10214B/SHA1f517f00，actualprior148092702+10214=148102916B，计�
 仅规划，launch重读累计/free；已直送4沿既grant仅一次expected4/fixture4/capture0/120s原guards。
 不重build/discovery/C hash，若实际已启动不重复；其他15/Host9/full117/stage held，失败partial不retry。
 
+T196 affected22436前瞻effective2d422bfc9ac93cd028b6a5c0115442c31db750f2，卡/native_scope
+仅此原hull一例/owner3/原author/原write不扩，JSON/schema/path/directhandoff静态PASS。
+comparer4d1b44a6精确848成功分支/冻结Reason映射增量source PASS，生产及原assert/fallback不改。
+必要buildf3b09实际4d1/11.719s/0warnerr/finishedslot/sourceSame，原logb9396dee/receipt43eb0364；
+当前testDLL17b566ca/PDBf4d81d5a、Admission6f290b92/Core6ffe实核。runner4f22/metadata d7fc26a3
+323lines/max118/ASTPASS，binder实际接受2d422/拒旧3410；strict1缺失/畸形/fail/多TRX/count4拒。
+5eef原discovery精确hull22436一行/3.187s/source五binarySame/slotfinished，SHAe3173ea1/log7d8dfd2c。
+live累计126227309B含原FAIL/本次buildcharge8888082/全部prep；加64run64stop/1MiBplanning
+=261493613B，规划余6941843B，不是硬cap。incrementPASS已直送3既grant一次expected1/120s，
+launch再测新增账本/free；不重build/discovery/三PASS/完整六，其他hold及失败partial/no retry保。
+
 T191 readonly2 grant已消费，不再launch：execution7bbfc901/C#266/index513958e9原receipt/log/TRX/
 summary及readonlyresultaudit独立核同，testbc49b5e0/slotd4fa719cfinished/errornull。
 strict2/2PASS12.812s/exit0/non-timeout/noIOcancel/PID43240/head同，effectivef33/actualargvprior147818108。
@@ -19,8 +30,8 @@ EVE_COMPILE_COVERAGE exactMessage/nullDetailsIssues/noSnapshot/nativeMetadata ef
 index记录仅两旧store+ZIP共32paths长度/mtime前后同；本复核不重新hashC或大DataRecords。
 AO会话静态T175 branch不撤销正式author T191绑定，旧身份消息不重派T175或换树。
 当前前瞻仅stop6441四原rows name/category/duration/range：卡/native_scope同提交生效，owner4/
-原author/十CS/testing写域不扩。四exact旧C store/ZIP路径已列卡，存在性已核但content未审；先有界
-raw31/fullkeys/ZIP/manifest/index/coverage全审，再最小readonly route/必要build/discovery4增量review。
+原author/十CS/testing写域不扩。四exact旧C store/ZIP路径已列卡，原raw31/fullkeys/ZIP/manifest/
+index/coverage独立audit PASS，最小readonly route及原build/discovery4增量review已闭合。
 任一不等或预算不fit不launch、不fallbackImport；PASS后既grant一次expected4/fixture4/capture0/120s。
 carry148073202+全部新费，128fixture192whole32run256不抬，不重旧PASS或将节省Import称失败完整保证。
 原失败保、failure/cancel/quota未触；其他15/Host9/full117/stagehold，不自动第二命令或retry。
@@ -38,7 +49,7 @@ carry148073202+全部新费，128fixture192whole32run256不抬，不重旧PASS�
 f0a29326 audit-stop-inputs.py已独立只读执行PASS，仅这四原raw31/manifest/ZIP/12tables/4656spans/
 index/coverage/full12lock，未读大DataRecords/父扫描/写C或启动engine。四sealedfullkeys及精确路径
 已追加卡/native_scope，manifestpins同上表；Fixture增量只加四switch arms+未知key错误文字，
-原defaultImport/freshZIP/lock/allhash/Same/asserts不变，尚待新实际build/discovery/binder/budget闭合。
+原defaultImport/freshZIP/lock/allhash/Same/asserts不变，新实际build/discovery/binder/budget review PASS。
 旧Import upper四个54220104/54220184/54220168/54220360B不作新Import预算；只readonly匹配路线。
 
 
