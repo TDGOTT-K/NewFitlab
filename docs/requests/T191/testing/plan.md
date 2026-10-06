@@ -20,7 +20,9 @@ Prewrite reservations bound fixture writes to192MiB including conservative froze
 The runner monitors new runtime/log/TRX bytes and stops the existing Job with16MiB safety margin.
 All other native/store methods, full117 and196/199 remain held pending the representative review.
 Absent TypeDogma explicitly means no coverage; attribute absence/defaults retain exact status/source/bits.
-Each actual row checks the original nullable declared-state object: absent ship/skill declaration means null;
-present ship/skill declaration retains inactive/null-slot defaults and present module declaration retains Same.
+EveFitInstanceBuilder.Add creates declarations for all nonpilot instances: actual coverage retains Single+Same.
+Only TypeId0 Pilot has no declaration and no coverage; ship/skill states retain inactive/null-slot defaults.
 Public refusals retain empty warnings; state-priority refusal compares the complete ordered two error objects.
+Log/TRX monitoring with margin does not prove a strict write-time upper bound for arbitrary assertion output.
+The successful single-case measured total remains below256MiB; no full-round permission follows from it.
 No EffectStopper execution, receiver, warp movement, target lifecycle, API/input or Models expansion.

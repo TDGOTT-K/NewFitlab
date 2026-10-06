@@ -24,6 +24,7 @@
     "total_new_runtime_and_run_bytes": 63436095,
     "hard_limit_bytes": 268435456,
     "fixture_prewrite_reservation_limit_bytes": 201326592,
+    "whole_output_enforcement_limit": "Log/TRX use polling and margin; strict arbitrary-output ceiling unproven",
     "free_before": 27143143424,
     "free_after": 27079364608,
     "net_free_decrease_bytes": 63778816,
