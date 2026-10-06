@@ -148,6 +148,29 @@ allocation decision; T178's new lossless projection is still missing and cannot 
 budget or the same free-space balance as if already independently reserved. No heavy launch is granted
 by this review. The original own633660 review pin remains preserved alongside this evidence supplement.
 
+The exact registered-object concern in the earlier tester3 snapshot is closed by its fixed incremental
+test `2701d123219913e2f04d408d0718e725db28ecb9`, parent1de, tree
+`9dfb82e8efc4e0d26730d7f8598424ea79a4c81f`; actual combo
+`2963e5273f09965ef807191b2aef6f0d66e31239`, tree `71696e8736c5c23e230058da5c56c16917f03baa`.
+Bounded direct-object inspection confirms exactly five C# delta paths: native Save calls carry the
+fixture's actual Data; DataLink checks Assert.Same(data,value); RecordLink registers actual data.Records
+and checks Assert.Same(original[(Table,Id)],value) before the retained full-record SHA verification.
+Complete Data/index/identity writes and the independent public observer omit the optional Data argument,
+so their serializer remains unchanged; Host v1 raw serializer calls also remain unchanged. The Host
+service is constructed with the same f.Data, and its native qualification recording uses that same
+per-case record registry. No cross-case live-object sharing is added.
+
+All original assertion lines in those five files are byte-identical after excluding the two newly added
+Same assertions; case/fixture mutations and sample declarations are unchanged. Five changed-file
+line/max bounds are Boundary149/116, Checks189/119, Fixture116/116, Host89/120, Reference185/119.
+The combo's CloakingSkill directory bytes equal the fixed2701 objects. This is a narrow static repair
+audit, not the independent reviewer2's complete T179 review or C# execution/numerical proof. Correct
+count distinction:32 xUnit samples Main12/Boundary12/Host8;32 admitted fixture constructions
+Main11/Boundary13/Host8. No old24-fixture projection is relabeled as new-combo runtime evidence.
+AO1 has separately granted tester3 serial7GiB normal prepare/build/all3 filters with per-gate capacity
+checks; reviewer5 launches none. Tester4's next heavy run remains held pending its independent lossless
+projection and113-fixture/schema/cache/packing envelope, not T179 final acceptance.
+
 Original worker HEAD0cb7 and dirty T176 composition SHA
 f6568dccdcec8566928ebb2d622b706696157c1928b800acc2aea1c72e44e81d are preserved.
 T179dfd/da49, all old failed trees and original raw outputs are untouched. These own review artifacts
