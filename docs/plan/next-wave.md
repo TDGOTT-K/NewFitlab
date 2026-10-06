@@ -4,7 +4,8 @@
 保持停用，原树、request、捕获和失败保留。已接受T150至T172不重派，不重做试运行、不恢复T126。
 T173已专项审查、精确集成并正式接受；T174 round16完整参考已按board1303批准、发布并精确
 集成来源包6e1ff663至main1c5b03b；独立Consumer证据8c92b9a3已精确集成maina72f94d6，
-正式submitted epoch3。接受以当前主线完整证据与board记录为准；5749成员/九例完整保留。
+已在main33e0ef1按真实epoch3/accept-batch正式接受，完整3210/3210与零警告构建/交接通过。
+5749成员/九例完整保留；默认Host仍Scope5，参考接受不等于Scope6默认产品接受。
 T175固定生产/独立测试组合已登记submitted并精确集成，尚未接受；T176有效卡已登记，AO继续开发。
 
 ## 产品方向
@@ -71,7 +72,11 @@ manifest6f41b0e6已独立核验、board1303批准并机械发布。固定来源�
 独立Consumer修复代码a8450b0d、实际执行b5fdae37，参考10/10与反例17/17开发通过；
 原失败/拒绝证据d22保留，最终证据8c92b9a3经独立审查PASS；测试原树保持b5fdae37。
 真实DB副本演练后已登记epoch3，完整5843路径模式/对象/删除匹配maina72f94d6。
-映射见main-consumer-integration；开发回执不代替主线完整验收或board接受记录。
+映射与真实接受batch4a2d24ec见main-consumer-integration；主线build-4fa81b830fb1、
+dotnet-a31bd4514692完整3210/3210及handoff-cc625891914e绑定实际接受记录。
+数值运行新增336份T175原输出使早期handoff过期，按完整新指纹重跑交接后才接受；原失败保留。
+T176实际正式差分672fd535开发37/37、最终证据9aba6f98已专项审查PASS，尚未登记/集成/接受；
+监督主控处理5887路径中的176自身41与只读继承5846，不能把继承来源冒充176写域。
 旧原字节/失败/prior保留，不追认旧轮次，不重捕获或混用重编身份。
 Scope6生产按ordinary-empty-drone-bay-contract沿原图/session接范围与Bay、默认Host及输出；
 共同Prepare须消费T173停止写入后的固定提交，不竞争在途文件。非空drones等门控保持。
