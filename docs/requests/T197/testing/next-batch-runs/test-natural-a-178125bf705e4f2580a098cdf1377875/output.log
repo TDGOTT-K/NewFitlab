@@ -1,0 +1,17 @@
+D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\validation\T181-newfitlab-3\author\tests\NEngine.Integration.Tests\bin\Release\net10.0\NEngine.Integration.Tests.dll (.NETCoreApp,Version=v10.0)的测试运行
+总共 1 个测试文件与指定模式相匹配。
+[xUnit.net 00:00:09.91]     NEngine.Integration.Tests.NativeFitting.Nullifiers.NullifierTests.Inactive_omitted_public_root_and_explicit_default_policy_are_separate(type: 58919) [FAIL]
+  失败 NEngine.Integration.Tests.NativeFitting.Nullifiers.NullifierTests.Inactive_omitted_public_root_and_explicit_default_policy_are_separate(type: 58919) [3 s]
+  错误消息:
+   Assert.Null() Failure: Value is not null
+Expected: null
+Actual:   EveNativeGraphError { Category = Queries, Path = queries[1], SelectionIndex = , EffectError = , GraphError = None, Location =  }
+  堆栈跟踪:
+     at NEngine.Integration.Tests.NativeFitting.Nullifiers.NullifierTests.<>c.<Inactive_omitted_public_root_and_explicit_default_policy_are_separate>b__1_0(NullifierFixture f) in D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\validation\T181-newfitlab-3\author\tests\NEngine.Integration.Tests\NativeFitting\Nullifiers\NullifierTests.cs:line 38
+   at NEngine.Integration.Tests.NativeFitting.Nullifiers.NullifierFixture.Check(Action`1 assertions) in D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\validation\T181-newfitlab-3\author\tests\NEngine.Integration.Tests\NativeFitting\Nullifiers\NullifierFixture.cs:line 150
+   at NEngine.Integration.Tests.NativeFitting.Nullifiers.NullifierTests.Inactive_omitted_public_root_and_explicit_default_policy_are_separate(Int32 type) in D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\validation\T181-newfitlab-3\author\tests\NEngine.Integration.Tests\NativeFitting\Nullifiers\NullifierTests.cs:line 34
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+结果文件: D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\validation\T181-newfitlab-3\author\docs\requests\T197\testing\next-batch-runs\test-natural-a-178125bf705e4f2580a098cdf1377875\23779_TDGOTT_2026-10-07_03_34_09_net10.0.trx
+
+失败!  - 失败:     1，通过:     3，已跳过:     0，总计:     4，持续时间: 7 s - NEngine.Integration.Tests.dll (net10.0)
