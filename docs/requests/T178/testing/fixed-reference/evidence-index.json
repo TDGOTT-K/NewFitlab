@@ -1,0 +1,801 @@
+{
+  "producer": "newfitlab-3",
+  "source_package_head": "6e1ff663bc75b370c7f11a915f2a99dbb7b42cf7",
+  "source_package_unchanged": true,
+  "scope": "one original public helper execution; standalone projected natural graph, not full fitting, capture or production",
+  "result_sha256": "6a5f3e455e6846c1a88da673948ed0ae995a656258c04097394f4bbd18007c3c",
+  "compile_cases": 92,
+  "formula_cases": 16,
+  "compile_refusals": 87,
+  "cases": [
+    {
+      "type": 439,
+      "effect": 6731,
+      "label": "natural",
+      "actual_code": null,
+      "edges": [
+        "module.6731.mass",
+        "module.6731.velocity"
+      ]
+    },
+    {
+      "type": 439,
+      "effect": 6731,
+      "label": "missing-20",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 439,
+      "effect": 6731,
+      "label": "unit-20",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 439,
+      "effect": 6731,
+      "label": "definition-20",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 439,
+      "effect": 6731,
+      "label": "value-20-0000000000000000",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 439,
+      "effect": 6731,
+      "label": "value-20-bff0000000000000",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 439,
+      "effect": 6731,
+      "label": "value-20-fff8000000000000",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 439,
+      "effect": 6731,
+      "label": "value-20-7ff0000000000000",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 439,
+      "effect": 6731,
+      "label": "missing-567",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 439,
+      "effect": 6731,
+      "label": "unit-567",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 439,
+      "effect": 6731,
+      "label": "definition-567",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 439,
+      "effect": 6731,
+      "label": "value-567-0000000000000000",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 439,
+      "effect": 6731,
+      "label": "value-567-bff0000000000000",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 439,
+      "effect": 6731,
+      "label": "value-567-fff8000000000000",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 439,
+      "effect": 6731,
+      "label": "value-567-7ff0000000000000",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 439,
+      "effect": 6731,
+      "label": "missing-796",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 439,
+      "effect": 6731,
+      "label": "unit-796",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 439,
+      "effect": 6731,
+      "label": "definition-796",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 439,
+      "effect": 6731,
+      "label": "value-796-0000000000000000",
+      "actual_code": null,
+      "edges": [
+        "module.6731.mass",
+        "module.6731.velocity"
+      ]
+    },
+    {
+      "type": 439,
+      "effect": 6731,
+      "label": "value-796-bff0000000000000",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 439,
+      "effect": 6731,
+      "label": "value-796-fff8000000000000",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 439,
+      "effect": 6731,
+      "label": "value-796-7ff0000000000000",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 439,
+      "effect": 6731,
+      "label": "missing-4",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 439,
+      "effect": 6731,
+      "label": "unit-4",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 439,
+      "effect": 6731,
+      "label": "definition-4",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 439,
+      "effect": 6731,
+      "label": "value-4-0000000000000000",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 439,
+      "effect": 6731,
+      "label": "value-4-bff0000000000000",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 439,
+      "effect": 6731,
+      "label": "value-4-fff8000000000000",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 439,
+      "effect": 6731,
+      "label": "value-4-7ff0000000000000",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 439,
+      "effect": 6731,
+      "label": "missing-37",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 439,
+      "effect": 6731,
+      "label": "unit-37",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 439,
+      "effect": 6731,
+      "label": "definition-37",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 439,
+      "effect": 6731,
+      "label": "value-37-0000000000000000",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 439,
+      "effect": 6731,
+      "label": "value-37-bff0000000000000",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 439,
+      "effect": 6731,
+      "label": "value-37-fff8000000000000",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 439,
+      "effect": 6731,
+      "label": "value-37-7ff0000000000000",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 439,
+      "effect": 6731,
+      "label": "wrong-category",
+      "actual_code": "EVE_PROPULSION_UNSUPPORTED",
+      "edges": null
+    },
+    {
+      "type": 439,
+      "effect": 6731,
+      "label": "wrong-group",
+      "actual_code": "EVE_PROPULSION_UNSUPPORTED",
+      "edges": null
+    },
+    {
+      "type": 439,
+      "effect": 1851,
+      "label": "wrong-effect",
+      "actual_code": "EVE_PROPULSION_UNSUPPORTED",
+      "edges": null
+    },
+    {
+      "type": 434,
+      "effect": 6730,
+      "label": "natural",
+      "actual_code": null,
+      "edges": [
+        "module.6730.mass",
+        "module.6730.velocity",
+        "module.6730.signature"
+      ]
+    },
+    {
+      "type": 434,
+      "effect": 6730,
+      "label": "missing-20",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 434,
+      "effect": 6730,
+      "label": "unit-20",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 434,
+      "effect": 6730,
+      "label": "definition-20",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 434,
+      "effect": 6730,
+      "label": "value-20-0000000000000000",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 434,
+      "effect": 6730,
+      "label": "value-20-bff0000000000000",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 434,
+      "effect": 6730,
+      "label": "value-20-fff8000000000000",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 434,
+      "effect": 6730,
+      "label": "value-20-7ff0000000000000",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 434,
+      "effect": 6730,
+      "label": "missing-567",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 434,
+      "effect": 6730,
+      "label": "unit-567",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 434,
+      "effect": 6730,
+      "label": "definition-567",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 434,
+      "effect": 6730,
+      "label": "value-567-0000000000000000",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 434,
+      "effect": 6730,
+      "label": "value-567-bff0000000000000",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 434,
+      "effect": 6730,
+      "label": "value-567-fff8000000000000",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 434,
+      "effect": 6730,
+      "label": "value-567-7ff0000000000000",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 434,
+      "effect": 6730,
+      "label": "missing-796",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 434,
+      "effect": 6730,
+      "label": "unit-796",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 434,
+      "effect": 6730,
+      "label": "definition-796",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 434,
+      "effect": 6730,
+      "label": "value-796-0000000000000000",
+      "actual_code": null,
+      "edges": [
+        "module.6730.mass",
+        "module.6730.velocity",
+        "module.6730.signature"
+      ]
+    },
+    {
+      "type": 434,
+      "effect": 6730,
+      "label": "value-796-bff0000000000000",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 434,
+      "effect": 6730,
+      "label": "value-796-fff8000000000000",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 434,
+      "effect": 6730,
+      "label": "value-796-7ff0000000000000",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 434,
+      "effect": 6730,
+      "label": "missing-4",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 434,
+      "effect": 6730,
+      "label": "unit-4",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 434,
+      "effect": 6730,
+      "label": "definition-4",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 434,
+      "effect": 6730,
+      "label": "value-4-0000000000000000",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 434,
+      "effect": 6730,
+      "label": "value-4-bff0000000000000",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 434,
+      "effect": 6730,
+      "label": "value-4-fff8000000000000",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 434,
+      "effect": 6730,
+      "label": "value-4-7ff0000000000000",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 434,
+      "effect": 6730,
+      "label": "missing-37",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 434,
+      "effect": 6730,
+      "label": "unit-37",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 434,
+      "effect": 6730,
+      "label": "definition-37",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 434,
+      "effect": 6730,
+      "label": "value-37-0000000000000000",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 434,
+      "effect": 6730,
+      "label": "value-37-bff0000000000000",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 434,
+      "effect": 6730,
+      "label": "value-37-fff8000000000000",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 434,
+      "effect": 6730,
+      "label": "value-37-7ff0000000000000",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 434,
+      "effect": 6730,
+      "label": "missing-554",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 434,
+      "effect": 6730,
+      "label": "unit-554",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 434,
+      "effect": 6730,
+      "label": "definition-554",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 434,
+      "effect": 6730,
+      "label": "value-554-0000000000000000",
+      "actual_code": null,
+      "edges": [
+        "module.6730.mass",
+        "module.6730.velocity",
+        "module.6730.signature"
+      ]
+    },
+    {
+      "type": 434,
+      "effect": 6730,
+      "label": "value-554-bff0000000000000",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 434,
+      "effect": 6730,
+      "label": "value-554-fff8000000000000",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 434,
+      "effect": 6730,
+      "label": "value-554-7ff0000000000000",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 434,
+      "effect": 6730,
+      "label": "missing-552",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 434,
+      "effect": 6730,
+      "label": "unit-552",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 434,
+      "effect": 6730,
+      "label": "definition-552",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 434,
+      "effect": 6730,
+      "label": "value-552-0000000000000000",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 434,
+      "effect": 6730,
+      "label": "value-552-bff0000000000000",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 434,
+      "effect": 6730,
+      "label": "value-552-fff8000000000000",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 434,
+      "effect": 6730,
+      "label": "value-552-7ff0000000000000",
+      "actual_code": "EVE_PROPULSION_ATTRIBUTE",
+      "edges": null
+    },
+    {
+      "type": 434,
+      "effect": 6730,
+      "label": "wrong-category",
+      "actual_code": "EVE_PROPULSION_UNSUPPORTED",
+      "edges": null
+    },
+    {
+      "type": 434,
+      "effect": 6730,
+      "label": "wrong-group",
+      "actual_code": "EVE_PROPULSION_UNSUPPORTED",
+      "edges": null
+    },
+    {
+      "type": 434,
+      "effect": 1851,
+      "label": "wrong-effect",
+      "actual_code": "EVE_PROPULSION_UNSUPPORTED",
+      "edges": null
+    }
+  ],
+  "files": [
+    {
+      "path": "evidence/failure.json",
+      "bytes": 1178,
+      "sha256": "6fc160da6aa63d60e9e235489683c3ea1bf7c807aadd5a0e587d8a686f18c8c0"
+    },
+    {
+      "path": "evidence/preflight-run-original.py",
+      "bytes": 6747,
+      "sha256": "1b10224dd2b21bf6ae24218e930c655abf7a75ad1fd255e95ae8266747fe5443"
+    },
+    {
+      "path": "evidence/resource-slot-pointer.json",
+      "bytes": 112,
+      "sha256": "56cd50072c5f8783d49ce743ad72501e2d2191f5a5c8606731f90e18c1a9c281"
+    },
+    {
+      "path": "evidence/supervisor.json",
+      "bytes": 945,
+      "sha256": "69db9666c3d1717118a4ec089808b3a32a378a483d4ddcc9d4fca8152e1d91a8"
+    },
+    {
+      "path": "evidence/supervisor.log",
+      "bytes": 683,
+      "sha256": "041cab4c7a3cd5909533362171383ed3fd567d687cf239d237c8c5104c6f4c63"
+    },
+    {
+      "path": "probe-1/compile.json",
+      "bytes": 31807,
+      "sha256": "5854f60f22c60ffec9565c3945bf6544d6323d1ce8f44400076754e905a17127"
+    },
+    {
+      "path": "probe-1/compile.log",
+      "bytes": 150,
+      "sha256": "dfb52997d4b7d49f7105ba25248e895c06479bd8673e858b453ed7386d569529"
+    },
+    {
+      "path": "probe-1/compile.stderr.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "probe-1/compile.stdout.bin",
+      "bytes": 150,
+      "sha256": "dfb52997d4b7d49f7105ba25248e895c06479bd8673e858b453ed7386d569529"
+    },
+    {
+      "path": "probe-1/identity-after.json",
+      "bytes": 197238,
+      "sha256": "4a1d699f06f8ff2876d44832090d2591e6a4bb4d59dee49848b347ce024e69aa"
+    },
+    {
+      "path": "probe-1/identity-before.json",
+      "bytes": 511071,
+      "sha256": "77a333c0c250dff5eac1ae60e4bad949510b3cf671784938c7fed2c25962f6fd"
+    },
+    {
+      "path": "probe-1/public-helper.json",
+      "bytes": 1552,
+      "sha256": "7b93f573961ab05db9f3601d003116d006aa6126b565177b30242b2fa8f92d31"
+    },
+    {
+      "path": "probe-1/public-helper.log",
+      "bytes": 448672,
+      "sha256": "346b55b0372946295f96ddecd56aacca836b9fb7202f544d70f4e887738456aa"
+    },
+    {
+      "path": "probe-1/public-helper.stderr.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "probe-1/public-helper.stdout.bin",
+      "bytes": 448672,
+      "sha256": "346b55b0372946295f96ddecd56aacca836b9fb7202f544d70f4e887738456aa"
+    },
+    {
+      "path": "probe-1/resource-slot-pointer.json",
+      "bytes": 112,
+      "sha256": "c8b5e936aaa6efef692f7ea4fe034bd4b53351f12f0e06a0b31683a8acca548e"
+    },
+    {
+      "path": "probe-1/result.json",
+      "bytes": 3154,
+      "sha256": "6a5f3e455e6846c1a88da673948ed0ae995a656258c04097394f4bbd18007c3c"
+    },
+    {
+      "path": "probe-1/slot-release.json",
+      "bytes": 1015,
+      "sha256": "90fb0667f60230b2dfc5028192c60ece535d5aa7b871268a1d5c057825561d66"
+    },
+    {
+      "path": "probe-1/supervisor.json",
+      "bytes": 941,
+      "sha256": "8c32ee3e518fdffb81b799d28f81afaee34343d6330f58aece3bd0282c0f2397"
+    },
+    {
+      "path": "probe-1/supervisor.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Probe.cs",
+      "bytes": 11940,
+      "sha256": "f75286d082fe970f18cb4ba03dd185fbb35f1ca5c375fe000a68aa82db3c2764"
+    },
+    {
+      "path": "Probe.dll",
+      "bytes": 34304,
+      "sha256": "ba620cedb08ca0489c0af4582498de569694de6daeb2ae6ed7d9c0b6574bd048"
+    },
+    {
+      "path": "Probe.pdb",
+      "bytes": 13988,
+      "sha256": "3a2d975f0c833e6bf6167a9c40b8d593204767f084007ef0f3b3c430e2ad11eb"
+    },
+    {
+      "path": "Probe.runtimeconfig.json",
+      "bytes": 183,
+      "sha256": "c1eea9511e6cc9c87b8b5f73475b250b0123536364f8c13f9ee597734fc0657b"
+    },
+    {
+      "path": "run.py",
+      "bytes": 6747,
+      "sha256": "e849f896bc929cca457b8f819644d7da59bec7f2d8ca058f12f08064afce6e00"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "path": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\a4a330d6d37f4d44b38407f70c44bbe9.json",
+  "receipt": {
+    "checkout": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3",
+    "name": "T900-B-public-propulsion-helper",
+    "lane": "heavy",
+    "pid": 46076,
+    "child_pid": 35816,
+    "state": "finished",
+    "requested": 1791267339.7460852,
+    "waiting_for": null,
+    "acquired": 1791267339.8602006,
+    "job_name": "Local\\NewFitlab-validation-327882d27ed64fee9bbfcfbcea678c89",
+    "finished": 1791267346.1188357,
+    "error": null
+  },
+  "file": {
+    "expected_path": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\a4a330d6d37f4d44b38407f70c44bbe9.json",
+    "available": true,
+    "path": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\a4a330d6d37f4d44b38407f70c44bbe9.json",
+    "bytes": 471,
+    "sha256": "ae98c471a01c114e18dca38e3ae00db210aa3032b388ade46b709014d23eddf3",
+    "exists": true
+  }
+}
