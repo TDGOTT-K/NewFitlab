@@ -277,12 +277,7 @@ internal sealed class NullifierFixture
         File.WriteAllText(Path.Combine(Output, "controls.json"), Json(Edits));
         if (referenceStore is not null)
             File.WriteAllText(Path.Combine(Output, "reference-store.json"), Json(referenceStore.Manifest));
-        if (Actual is { } actual)
-            File.WriteAllText(Path.Combine(Output, "application.json"), Json(new
-            {
-                actual.Error, actual.Coverage, actual.SkillDiagnostics, actual.StateDiagnostics,
-                actual.SemanticBindings, HasPlan = actual.Plan is not null
-            }));
+        NullifierRecording.Save(this);
     }
 
     internal static string Json(object? value) => JsonSerializer.Serialize(value, new JsonSerializerOptions
