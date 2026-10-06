@@ -121,9 +121,12 @@ Native原EVE_WARP_ATTRIBUTE/path/noPlan；完整Records/Data只记内容SHA，pe
 十source-lock创建在slot acquired..finished，distinctkeys/ZIPunion4656核明十newstore/cachemiss。
 Import upper54220128..54222688B，按顺序实际case增量/ZIP/metadata重建峰值131370293B，
 低于128MiB余2847435B；明确非live reserved字段采样，不证明任意失败写入数学上界。
-此10范围已闭合；AO1仅追加原negative(6,-1)/(73,0)/(54,-1)/(105,-1)，精准selector/discovery/
-临时upper增量待2审后一次原gate；不retry/stage。原117无explicitremove非pilotTypeDogma样本，
-专属absence/default最小frozen方案尚待评审，不冒老case覆盖；failurefullcapture/取消/full117未验证。
+此10范围已闭合；59658c2精准selector仅原negative(6,-1)/(73,0)/(54,-1)/(105,-1)，直调原Boundary，
+runner/Reference/producer不变；buildbc342d同head/6.734s/零warnerr/runtime0/slot43b947finished。
+2有界reviewPASS已送4，仅此4/capture0/120s/128fixture/192whole+32run/256MiB一次原gate不retry/stage；
+第四temporary80.9MB为最坏四cachemiss估计，实际TRX names/store/Import/output待核。
+原117无explicitremove非pilotTypeDogma样本；AO1准最多2新control方案准备/minbuild，尚未engine准许。
+专属absence/default不冒老case覆盖；failurefullcapture/取消/full117未验证。
 197新增hidden3+overlap9精确f572 mode/blob及physical12/12已独立核，99原审查不重复。
 8ef保producerf8bb/Recording1b98完整Plan/null/Data一次links；abf build6.984s零警告错误，
 两discovery各精准1。dc793 runner全executed计数门槛已审；实际8ef/a945两run原回执/TRX/slot实核：
@@ -136,8 +139,13 @@ natural只132B use；controlled一store8331560B+zip1120878B+use4653B，无Data/a
 完整Actual/nullPlan保留；本Host原cases均service(f.Data)，service/Prepare/Plan直接保该Data/Records，
 不会用同bytes冒Same。此前1b98未覆盖Host独立Plan捕获，4be source-only+compile审PASS非失败运行PASS。
 buildcf8366 actual4be/7.328s/零warnerr/sourceSame/slotfinished，累计输出31855731B已核。
-AO1最新收窄Host先最多4原代表、其余12hold；Natural8可分两个<=4 disjoint批次，旧two不重跑。
-3须固定精确selectors/strictnames/counters/预算供2审后才launch，每命令120s/总新增256MiB。
+AO1最新收窄Host先最多4原代表、其余12hold；Natural8分两个4 disjoint批次，旧two不重跑。
+最新f28724d(源码7596f27)runner仅natural-a/b/host-first各4，三discoverycb6/e2/d677精确names/sourceSame/
+slotsfinished已核；两Natural集合不重叠且union剩8，Host只两type成功nonnullPlan及metadata拒绝nullPlan。
+新增Fixture捕获错误保存capture-error并重抛原测试异常，不改变成功/比较断言或4be记录合同。
+build9ad465 actual7596/7.156s/零warnerr/sourceSame/slotfinished，metadataf287无源码差异。
+2增量reviewPASS已送3，顺序A4成功→B4成功→预算fitsHost4各120s/累计256MiB；失败/IO/预算停不retry。
+当前累计约40.60MB，启动各组须重核128MiB failure规划+64MiB reserve+Host20MiB store余量。
 128MiB failure余量仅规划，0.1s采样192guard留64MiB/free1GiB与Job取消未实测数学上界。
 Metadata42/Attribute49/196native仍hold；197不进191–195。
 T198/T200/新fullstage仍hold；新范围只消费各自真实回执，不把窄PASS推成全面恢复。
