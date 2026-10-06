@@ -29,7 +29,8 @@ OrdinaryEmptyDroneBay输出及native-ordinary-empty-drone-bay规格，均allow_c
 准确角色路径/证据取OrchestratorPilot/newfitlab/evidence/t175-delivery/delivery-validated.json及固定Git对象；
 保原C盘验证树/五回执，不能切换该树使既有证明失效，也不重测未变化T175实现。
 T174 Approved/.bundle及参考规格仅在具体manifest获批/发布/接受后消费，allow_candidate=false；
-当前manifest尚缺，不将round11来源证明或raw-oracle开发差分当作正式九例参考。
+具体round16 manifest6f41b0e6已获board1303批准、发布及T174正式接受；固定来源6e1ff663。
+不将round11来源证明或raw-oracle开发差分当作正式九例参考，不改变原批准或捕获身份。
 
 ## 生产范围与交包
 

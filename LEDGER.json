@@ -176,9 +176,9 @@
     "resume_actions": [
       "正式AO已由新Sol主控接管，AO负责派工/队列，Sol负责监督/阻塞/串行集成/接受；旧board与旧自动化保持停用",
       "T150至T172已接受；历史3071（三TRX10/2880/181）不替代current，原树/失败/捕获保留",
-      "T173已专项审查、精确集成并接受，main默认Scope5；build-7518d89ea756、dotnet-a84f2365cd7d3113/3113、handoff-5c19d423032f绑定真实接受记录",
+      "T173已专项审查、精确集成并接受；原Scope5基线build-7518d89ea756/dotnet-a84f2365cd7d3113/3113/handoff-5c19d423032f接受身份保留，后继默认源码Scope6",
       "T174 round16完整来源/九例/5749成员已独立审查、批准、发布；来源与Consumer证据8c92b9a3精确集成maina72f94d6，5843路径实核，main33e0ef1完整3210/3210/零警告构建/交接绑定epoch3真实accept-batch4a2d24ec，已接受，prior不追认",
-      "T175固定组合已登记submitted并精确集成，开发验证93次执行通过；T176正式卡/机器图已登记，175+176最终接受仍须具体获批接受174与完整主线证据",
+      "T175/T176固定包已审查、登记并精确集成mainb4a128f1，17525/1765887路径全部对象一致，默认源码Scope6；397工具回归通过，联合接受以真实board/current主线完整证据为准，原93/377/27及失败/树保持",
       "只用gpt-6.1-sol，固定SDK/原锁/audit/64位/来源/门控不变；完整断点见board，存储恢复定位保留"
     ],
     "product_gates": "T201-T205/T110及正式注册不变；完整安装/资源/弹药兼容、技能adapter、跨平台/性能仍未验收"
@@ -199,7 +199,7 @@
         "Original upgrade substitute records remain; later Sol runtime/transport is separately recorded by board.",
         "Frozen AO delivery tools passed 376 tests at ca2902f; current is checked by board.",
         "3071 numeric assertions are historical; later tooling changes do not imply new numeric validation.",
-        "T173 and T174 are accepted; T175 integration remains unaccepted. T174 exact5843-path integration closes via epoch3/batch4a2d24ec at main33e0ef1 with3210/3210, zero-warning build and current handoff. T176 final9aba package review PASS is not registration/integration/acceptance; default remainsScope5.",
+        "T173/T174 acceptance identities stay intact. T175/T176 fixed9aba package is registered and exactly integrated at mainb4a128f1; source defaultsScope6, only actual current full suites and175+176 accept-batch establish joint acceptance. Domain development93/377/27/37 does not replace it;397 tooling proves transport only.",
         "Actual production throughput and complete product performance are not measured."
       ]
     }

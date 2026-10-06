@@ -24,8 +24,10 @@ T171普通Files/CLI与T172空无人机三资源后缀已精确集成并接受；
 默认Host已Scope5；T173绑定3113次完整执行、零警告构建与交接检查正式接受。
 T174九例完整round16参考已按board1303批准、发布；来源与独立Consumer已精确集成，
 已按真实epoch3/accept-batch正式接受；main33e0ef1完整3210/3210、零警告构建与交接通过，
-映射与接受身份见main-consumer-integration；默认Host仍Scope5。
-T175固定组合已submitted并精确集成，尚未接受；T176正式参考开发验证37/37，最终包审查中。
+映射与接受身份见main-consumer-integration。
+T175/T176固定生产与独立测试包已登记、精确集成；默认Host源码Scope6，共同Prepare/图/session
+及两模式/输出/Files/CLI沿原链。映射见T176/main-integration，397工具回归及包/适配专项审查通过。
+联合接受以真实175+176 accept-batch/current完整主线证据为准，开发37/377不代替正式接受。
 T174原ReferencePath/Analyzer/历史原字节保持，新编译身份不追认原缺口或prior。
 工具冻结ca2902f已376/376通过并有真实暂停恢复证据；current仍由board核验。
 原存盘失败保留、恢复身份见storage-recovery；不将定向通过或裸规则称为默认接受。
