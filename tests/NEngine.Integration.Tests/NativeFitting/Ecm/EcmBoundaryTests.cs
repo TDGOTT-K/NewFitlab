@@ -149,7 +149,7 @@ public sealed class EcmBoundaryTests
             var graph = new DogmaGraph { Definitions = EveDogmaAttributes.Load(store).ToDictionary(p => p.Key,
                 p => p.Value), Items = [module] };
             EveEcm.Validate(graph, module, store.Read("dogmaEffects", 6470), true);
-            var input = NEngine.Core.Data.Wire.Parse<EveFitRequest>(System.Text.Encoding.UTF8.GetString(f.Input));
+            var input = Wire.Parse<EveFitRequest>(System.Text.Encoding.UTF8.GetString(f.Input));
             foreach (var compile in new[] { false, true })
             {
                 var engine = new EveFitting(store, useAnalysisCache: false);
