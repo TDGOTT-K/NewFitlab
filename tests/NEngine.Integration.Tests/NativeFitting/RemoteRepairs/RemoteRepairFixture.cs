@@ -12,7 +12,7 @@ using NEngine.Integration.Tests.EveStaticData;
 using NEngine.Integration.Tests.NativeFitting.Input;
 using Xunit;
 
-namespace NEngine.Integration.Tests.NativeFitting.RemoteRepair;
+namespace NEngine.Integration.Tests.NativeFitting.RemoteRepairs;
 
 internal sealed class RemoteRepairFixture
 {
