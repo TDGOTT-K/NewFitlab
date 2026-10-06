@@ -284,7 +284,8 @@ T191当前前瞻准备仅原剩30历史FAIL无laterPASS的metadata11/stop8/order
 卡/tasks仅允许单个已明确AO1-granted且reviewPASS的batch正常queue；首metadata最多6授权另给，
 不因本卡自动launch全部30。每授权256MiB会计含其prep/build/receipts/prior，旧controls71490583B
 单独保不擦；128fixture192whole+32run/120s/free1GiB，计划超额先缩、不retry/重PASS。
-写域/owner/tree不扩，full117/Host9/fullstage仍hold；本准备范围effective由本提交固定，非旧执行追认。
+写域/owner/tree不扩，full117/Host9/fullstage仍hold；本准备范围effective
+0542c8ff6a9a27a8056b3e73326d4008256bc578，非旧执行追认。
 T175原round1只读消费已闭合：C:/AO-T175-newfitlab-4/validation-round1固定combo1a538db，
 producer8c5bb316/tests165a820；80181d9在producer上投影tests逐blob相同，1a仅fixture
 missile-first请求identity窄修，实际输入保留，src/spec对producer无diff。
