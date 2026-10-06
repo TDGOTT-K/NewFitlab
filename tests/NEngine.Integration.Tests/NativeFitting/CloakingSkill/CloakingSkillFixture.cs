@@ -14,6 +14,7 @@ internal sealed class CloakingSkillFixture
     internal Dictionary<string, byte[]> Original { get; }
     internal List<object> Edits { get; } = [];
     internal JsonObject Request { get; }
+    internal byte[] OriginalRequest { get; }
     internal byte[] Input => InstanceFixture.Bytes(Request);
     internal AdmittedEveStaticData Data { get; private set; } = null!;
     internal EveFitInstancePlan Plan { get; private set; } = null!;
@@ -42,7 +43,8 @@ internal sealed class CloakingSkillFixture
                     Before = StaticDataFixture.Hash(Original[target]), Supplement = StaticDataFixture.Hash(raw) });
             }
         }
-        Request = CloakingSkillIdentity.Json("requests/" + name + ".json").AsObject();
+        OriginalRequest = CloakingSkillIdentity.Read("requests/" + name + ".json");
+        Request = JsonNode.Parse(OriginalRequest)!.AsObject();
     }
 
     internal void Edit(string table, int id, Action<JsonObject> change)
@@ -73,6 +75,7 @@ internal sealed class CloakingSkillFixture
         Assert.Null(result.Error); Plan = Assert.IsType<EveFitInstancePlan>(result.Plan);
         Directory.CreateDirectory(Output);
         File.WriteAllBytes(Path.Combine(Output, "request.json"), Input);
+        File.WriteAllBytes(Path.Combine(Output, "request-original.json"), OriginalRequest);
         File.WriteAllBytes(Path.Combine(Output, "manifest.json"), Files.ManifestBytes);
         CloakingSkillReference.Save(Output, "controls.json", new
         {

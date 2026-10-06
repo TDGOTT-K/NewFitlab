@@ -12,7 +12,7 @@ internal static class CloakingSkillChecks
     internal static (PublicOutcome Reference, EveOrdinaryEffectPlan Application, AdmittedEveNativeQuery Query)
         Compare(CloakingSkillFixture f)
     {
-        f.Admit(); var raw = new CloakingSkillReference(f); var reference = raw.Observe();
+        f.Admit(); Sources(f); var raw = new CloakingSkillReference(f); var reference = raw.Observe();
         Assert.Null(reference.Rejection); var snapshot = Assert.IsType<EveFittingGraphSnapshot>(reference.Snapshot);
         var result = EveOrdinaryEffectApplication.CompileWithInstallation(f.Plan, f.Data);
         CloakingSkillReference.Save(f.Output, "application.json", result);
@@ -20,6 +20,13 @@ internal static class CloakingSkillChecks
         Assert.Same(f.Plan, plan.InstancePlan); Assert.Equal(f.Plan.InputSha256, plan.InputSha256);
         Assert.Equal(f.Data.Binding, plan.Binding); Assert.Equal(f.Data.SubsetSha256, plan.SubsetSha256);
         Assert.Equal(f.Data.SourceManifestSha256, plan.SourceManifestSha256);
+        foreach (var expansion in plan.Expansions)
+        {
+            Assert.Equal(f.Plan.InputSha256, expansion.InputSha256);
+            Assert.Equal(f.Data.Binding, expansion.Binding); Assert.Equal(f.Data.SubsetSha256, expansion.SubsetSha256);
+            Assert.Equal(f.Data.SourceManifestSha256, expansion.SourceManifestSha256);
+            Assert.Same(f.Data.Effects.Single(e => e.Record.Id == expansion.EffectId).Record, expansion.EffectSource);
+        }
         var admitted = EveNativeGraphAdmission.CompileExpanded(f.Plan, f.Data, plan.Expansions,
             snapshot.EvaluationKeys.Select(FrozenFitReference.Root).ToArray());
         Assert.Null(admitted.Error); var query = Assert.IsType<AdmittedEveNativeQuery>(admitted.Query);
@@ -63,6 +70,24 @@ internal static class CloakingSkillChecks
             Assert.Equal(expected.Origin, value.Origin); Assert.Equal(expected.Name, value.Definition!.Name);
             Assert.Equal(expected.UnitId, value.Definition.UnitId);
         }
+    }
+
+    internal static void Sources(CloakingSkillFixture f)
+    {
+        Assert.Equal(31, f.Data.Files.Count);
+        var lines = f.Files.Content.Where(p => p.Key.EndsWith(".jsonl", StringComparison.Ordinal))
+            .ToDictionary(p => p.Key, p => StaticDataFixture.Lines(p.Value), StringComparer.Ordinal);
+        Assert.Equal(lines.Values.Sum(v => v.Count), f.Data.Records.Sum(r => r.Sources.Count));
+        foreach (var record in f.Data.Records)
+            foreach (var source in record.Sources)
+            {
+                var raw = f.Files.Content[source.File.Path];
+                Assert.Equal(raw.Length, source.File.Bytes);
+                Assert.Equal(StaticDataFixture.Hash(raw), source.File.Sha256);
+                Assert.Equal(StaticDataFixture.Blob(raw), source.File.GitBlob);
+                Assert.Equal(lines[source.File.Path][source.Line - 1], source.RawLine);
+                Assert.Equal(record.Id, source.Raw.GetProperty("_key").GetInt32());
+            }
     }
 
     internal static void Coverage(EveFitAnalysis reference, EveOrdinaryEffectResult actual)
