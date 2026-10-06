@@ -51,6 +51,12 @@ T196当前AO1条件grant仅一次next16原Natural/hull638：types5363/5365/20581
 累计budget有界review PASS并真实effectivescope绑定后可一次normalqueueexpected16/120s/free1GiB。
 carry68021019+所有新增prep/discovery/receipt+shared64run67108864+64stop67108864+planning1048576，
 launch实测必须<=268435456B；preparation中的currentledger已超过closed68021019，不reset。
+next16 effective5e50219f8c12eaa9abccd6aeea6cc7ba5286a44a，runner995493aa/metadata876c5d63
+SHAecff2b30增量review PASS：285lines/max117，strict16缺counter/畸形/失败/executed8/多TRX拒绝。
+8c3b3893 discovery exact16/3.703s/slot e33b668finished/errornull，16fullnames不重原13PASS，
+current五binaries逐SHA同f4/b303，src/五CS对0c9a无diff。actual scope函数接受5e50、拒旧a78。
+实测currentledger68062240+shared64run/64stop/1MiBplanning=203328544B，余65106912B；
+已可按既授once条件正常queueexpected16，launch动态再测账本/free，不重C# build/discovery。
 body/diagnostic/marker全十六共享64MiB，非每case64；StopOnFail保原exception/captureerror/partial，
 失败/IO/quota/time/stop即停不retry或继续别批，planning1MiB非独立cap、采样非任意输出硬界。
 Boundary/Host/其他Natural/197native/fullstage均hold，196不进入191–195阶段或candidate130PASS。
