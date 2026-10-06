@@ -38,7 +38,7 @@ public sealed class TargetingUtilityTests
             f.Request["skills"]!["3429"] = level;
             var (_, plan, _) = TargetingUtilityComparisons.Compare(f);
             TargetingUtilityComparisons.NoTargetEdges(f, plan);
-            Assert.Single(plan.Expansions.Where(e => e.SourceId == "module.utility" && e.EffectId == 118));
+            Assert.Single(plan.Expansions, e => e.SourceId == "module.utility" && e.EffectId == 118);
         });
 
     [Fact]
