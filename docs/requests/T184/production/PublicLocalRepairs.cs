@@ -37,7 +37,8 @@ internal static class PublicLocalRepairs
             {
                 if (!seen.Add(id)) return;
                 var values = store.Read("typeDogma", id).GetProperty("dogmaAttributes").EnumerateArray()
-                    .ToDictionary(a => a.GetProperty("attributeID").GetInt32(), a => a.GetProperty("value").GetDouble());
+                    .ToDictionary(a => a.GetProperty("attributeID").GetInt32(),
+                        a => a.GetProperty("value").GetDouble());
                 foreach (var (attribute, minimum) in new[] { (182, 277), (183, 278), (184, 279),
                     (1285, 1286), (1289, 1287), (1290, 1288) })
                     if (values.TryGetValue(attribute, out var skill) && skill != 0)
