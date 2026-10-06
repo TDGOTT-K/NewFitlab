@@ -112,7 +112,13 @@ discovery精确count<=12与峰值reserve预算经2审核后可一次120s/capture
 build013287 actual/head_after12db/6.718s/零warnerr/runtime0/slotfinished已核，2有界reviewPASS已送4。
 最坏十个cachemiss估计峰值132200000B<128MiB，含九个已写case/store及下一ZIP/Import upper，
 余2017728B是规划而非实测保证；实际预算/IO失败停且不重试，须报告各case/store与Import峰值。
-仅此10/120s/capture0/whole256MiB/实时192guard+32run已准；negative4及其他117未执行。
+actual12db/testc3ec4原result/log/TRX/slot46f585已独立核：十个精确names10/10、零failSkip、
+18.594s/exit0/non-timeout/noCancel/head同/PID46628，runtime84627237B+run23444B=84650681B。
+十summary各56public/native有序rows，ErrorsWarnings空、Compile coverage/nullDetailsIssues、
+Native原EVE_WARP_ATTRIBUTE/path/noPlan；完整Records/Data只记内容SHA，persisted=false非raw还原。
+十ZIP SHA逐项等source-lock，store83477534B+case1149703B；actualImported73643613B。
+各Import upper54220128..54222688B，运行未记录reserved峰值，事后推导须注明而非采样实测。
+此10范围已闭合；negative4、专属非pilotabsence/default、失败fullcapture/取消及full117未验证。
 197新增hidden3+overlap9精确f572 mode/blob及physical12/12已独立核，99原审查不重复。
 8ef保producerf8bb/Recording1b98完整Plan/null/Data一次links；abf build6.984s零警告错误，
 两discovery各精准1。dc793 runner全executed计数门槛已审；实际8ef/a945两run原回执/TRX/slot实核：
