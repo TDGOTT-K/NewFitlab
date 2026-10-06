@@ -144,6 +144,19 @@ It adds8,888,082B changed-build charges and its raw log/receipt to the preserved
 before affected-runner/plan preparation. The task-local prepare runner used a16MiB incremental sampled
 output guard and64MiB stop reserve; neither triggered. Admission and Core binaries are unchanged.
 The repaired test DLL SHA is `17b566ca0128366f34b5a70eb7a6654156c698858ca3ddfd0d5e920a92bd76ae`.
-Only an affected hull22436 singleton is conditionally authorized after incremental review and forward scope;
-no repaired native test has run yet. The failed hull's graph/rootbits comparisons had not been reached.
+The affected hull22436 singleton ran once after incremental review and forward effective
+`2d422bfc9ac93cd028b6a5c0115442c31db750f2`. Actual execution is
+`d7fc26a3613adcceb4914361bf407f27083fb955`, test4d/runner4f22; raw receipt is
+`affected-hull-runs/test-005c4b43af3f41f48fcb4d1ef5447e3e/result.json`.
+Strict TRX total/executed/passed1, all failure/skip/error counters0, exact original hull22436 name, exit0 in6.281s,
+no timeout/stop/partial, source and five binaries unchanged. Full ordered coverage plus graph/rootbits/AST/
+source identity and declared-state assertions now executed successfully; the original failed round remains FAIL.
+Slot656c707b958945569a0f232c3e01c175 is finished/errornull, parent PID35980/child37276.
+Launch ledger126,227,309B/free26,015,842,304B; runtime/store0+log638+TRX3306=3944B,
+receipt10,517B additional, yielding126,241,770B before metadata. Physical receipt SHA256 is
+`8a4d08c9ee21567858d14e88a28d36624cf69074729cc87f2b499b87d2b922eb`.
+Peak sampled new bytes3944; capture quota/guard/failure/cancellation were not triggered. Original first and
+related failure captures are unchanged. Forty-eight distinct Natural tests passed across separate rounds;
+Published-family and hull640 are unexecuted and held, as are Boundary66/Host14 and T197 native/fullstage.
+The affected grant is consumed; no automatic retry, repeated PASS or additional native scope.
 T197 B4/affected1/original failure/two capacity cases are preserved; Host/Metadata/Attribute stay held.
