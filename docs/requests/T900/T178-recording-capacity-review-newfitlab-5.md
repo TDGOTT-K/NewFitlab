@@ -188,6 +188,29 @@ to6be. Its new normal prepare/build/all3 execution remains under the separate or
 Prior2701 narrow PASS and old numerical/recording evidence retain their original pins; T178's new
 recorder/projection review and heavy-run capacity hold are unchanged.
 
+T179's narrow Coverage.Reason expectation correction is STATIC PASS at test
+`5a9e427103053cc7ddc9cc39eaf26098318c2f86`, parent987, tree
+`3e6fe9ce81220cb12b6a641ddb7711cc1372decf`; actual new combo
+`cbe4da25b324739ab8665777002c9a93277b0f8f`, tree `84da4c5e3f5e6e42c8ca59eb2b98fe0ffd532e93`.
+Only Checks changes14 additions/4 removals,199/max119. Removing the new Reason helper and the one
+changed coverage projection recovers all other original file bytes. Independent expectation source is
+frozen d45e7547f6daba2a9d94707ac30d85b2e60b59c8 EveFitting.cs, mode100644,
+blob26e934078ff1b80c2de4f77cb3894f00c920b731,97,158 bytes/SHA
+e2e514aa649c1547957e8ea673a9acf9b27713d79ac77245732bae566a06ed16, matching physical bytes and
+the original committed3ed frozen-source-index. The bounded original631-641 window admits category0
+and exact name for empty848/category16/type11579, selects ship-location-required targets, and writes
+the exact successful scope Reason at :641, rather than an Analysis.Errors entry. Test helper126-137
+projects that exact constant only for matching source/effect, empty declaration and AppliedStatic or
+ResolvedNoTargets. Existing ordered coverage status/count/error reasons, external-skill Reason, null
+fallback, full ordered Errors/details, Compile exceptions, roots/bits/identity assertions remain unchanged.
+No producer implementation supplied an expected value. New combo's CloakingSkill bytes equal5a9.
+
+Original6be Main receipt15a444feacf243b787e19b02e6226f61 was directly read: exit1/no timeout26.328s,
+2/12 passed,10 failed,zero skipped, finished slot7af85917f60c45ef9ab39a576d655496. Its raw log shows
+Checks:101 expected frozen successful848 Reason versus null in the old projection. Old Boundary12 PASS
+belongs only to6be, and Host was unexecuted; neither becomes new5a9/cbe runtime evidence. Reviewer5
+performed no build/test/audit rerun and makes no production-defect or numerical-PASS conclusion.
+
 Original worker HEAD0cb7 and dirty T176 composition SHA
 f6568dccdcec8566928ebb2d622b706696157c1928b800acc2aea1c72e44e81d are preserved.
 T179dfd/da49, all old failed trees and original raw outputs are untouched. These own review artifacts
