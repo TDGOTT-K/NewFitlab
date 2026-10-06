@@ -1,0 +1,22 @@
+{
+  "production": "648cba673e44dbf972b9c43b0fb1e9607e6f7ffe",
+  "base": "0e3633605f589a85e9f3926577994d4f7c0eb2a9",
+  "tree": "56c5c31b3d8ed3f44fe6e15a678fd2b0706f9f03",
+  "worktree": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/validation/T180-newfitlab-5/author",
+  "source_stopped": true,
+  "public_cases": [442, 443, 1855, 2038, 6131, 6135, 6527],
+  "public_roots": 1329,
+  "public_seconds": 1.625,
+  "public_receipt": "docs/requests/T900/scanner-family/public.receipt.json",
+  "compile_seconds": {"Admission": 5.516, "Host": 3.187},
+  "compile_warnings": 0,
+  "compile_errors": 0,
+  "original_physical_receipt_sha256": {
+    "public.receipt.json": "c89cc5487e594dc80b6bcf3fd17d94aa9bbcdb4912bb0a0bba1b39b8f71c4cfe",
+    "Admission.build.json": "637430ad0dbc4f5e219fb97713922ff8a210820145d9cfe75bd9eabaefac0065",
+    "Host.build.json": "0feeb5e91e52ea829526f7137b9e309768212ab5639b4ee968747502966f56e8"
+  },
+  "independent_native_tests": "pending tester3",
+  "runtime_projection": "not implemented",
+  "product_acceptance": false
+}
