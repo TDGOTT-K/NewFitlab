@@ -1,0 +1,28 @@
+{
+  "base_test_sha": "95efb3c5da204a7571b0f15385ae7efca096451f",
+  "producer_sha": "39e421bb50c5b766e140db04808bb6a47b8ab8ef",
+  "filter": "FullyQualifiedName=NEngine.Integration.Tests.NativeFitting.WarpSources.WarpSourceRecordingTests.Six_remaining_original_metadata_sources_keep_all_assertions",
+  "original_method": "Complete_metadata_refuses_inactive_before_invalid_explicit_source",
+  "original_rows": ["name", "effectCategoryID", "durationAttributeID", "dischargeAttributeID", "distribution", "rangeChance"],
+  "expected_count": 6, "fixture_cases": 6, "capture_success": false,
+  "exclusions": "rangeAttributeID already passed at1828; no four/ten/negative/single/pair/Prestate/Host or new absence control",
+  "previous_execution": "Each selected original row failed in old7cbc/6b22 at public Analysis null assertion; none has a later successful corrected-pin execution. Original failure unchanged",
+  "assertions": "All original method assertions retained: metadata5934 mutation+invalid1350 source, inactive request; full frozen returnedAnalysis/ordered diagnostics+Compile EVE_COMPILE_COVERAGE exactMessage/nullDetailsIssues/noSnapshot and Native allactualrow ordinal/declaration/sourceSame/DeclaredStateSame/noPlan/metadata-before-value reason",
+  "content_key_plan": {
+    "sealed_input_mutations": "Different dogmaEffects5934 field per case plus1350=0 for all; each sealed manifest+all31pathbytes hashed independently. Actual exact keys and ZIP hashes discovered during real execution, never invented",
+    "cache_credit": 0, "worst_new_distinct_stores": 6,
+    "prior_union_rows": 4656, "prior_import_upper_bytes_max": 54222688,
+    "planned_case_increment_bytes": 8550000, "planned_archive_bytes": 1000000,
+    "planned_import_upper_bytes": 54250000,
+    "planned_sixth_temporary_peak_bytes": 98000000,
+    "formula": "5 * 8550000 + 1000000 + 54250000; planning estimate, not live measurement"
+  },
+  "unchanged_limits": {
+    "fixture_bytes": 134217728, "whole_output_bytes": 268435456,
+    "whole_guard_bytes": 201326592, "run_guard_bytes": 33554432,
+    "poll_seconds": 0.2, "seconds": 120,
+    "action_on_failure_io_budget": "Preserve actual outcome and lossless failure material within existing budget; no retry or quota change",
+    "cancel_failurecapture_not_verified": true
+  },
+  "scope": "Six selected original117 casekeys only; no full117/196/199/absence-control execution"
+}

@@ -1,0 +1,2076 @@
+{
+  "counts_by_distinct_evidence_scope_not_combined_final_PASS": {
+    "original_unique_cases": 117,
+    "later_bounded_unique_pass_cases": 20,
+    "old_prestate_only_pass_cases": 1,
+    "historical_only_pass_cases": 51,
+    "historical_failed_without_later_pass_cases": 36,
+    "never_executed_original_cases": 9
+  },
+  "cases": [
+    {
+      "class": "WarpSourceTests",
+      "method": "Natural_sources_match_full_public_graph_and_bits",
+      "args": [
+        3242,
+        false,
+        2
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-a89d3cf5546f40f1b3c17a3ec63941cb",
+          "outcome": "Passed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_only_pass_cases"
+    },
+    {
+      "class": "WarpSourceTests",
+      "method": "Natural_sources_match_full_public_graph_and_bits",
+      "args": [
+        3242,
+        true,
+        2
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-a89d3cf5546f40f1b3c17a3ec63941cb",
+          "outcome": "Passed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_only_pass_cases"
+    },
+    {
+      "class": "WarpSourceTests",
+      "method": "Natural_sources_match_full_public_graph_and_bits",
+      "args": [
+        3242,
+        false,
+        5
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-a89d3cf5546f40f1b3c17a3ec63941cb",
+          "outcome": "Passed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_only_pass_cases"
+    },
+    {
+      "class": "WarpSourceTests",
+      "method": "Natural_sources_match_full_public_graph_and_bits",
+      "args": [
+        3242,
+        true,
+        5
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-a89d3cf5546f40f1b3c17a3ec63941cb",
+          "outcome": "Passed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_only_pass_cases"
+    },
+    {
+      "class": "WarpSourceTests",
+      "method": "Natural_sources_match_full_public_graph_and_bits",
+      "args": [
+        3244,
+        false,
+        2
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-a89d3cf5546f40f1b3c17a3ec63941cb",
+          "outcome": "Passed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_only_pass_cases"
+    },
+    {
+      "class": "WarpSourceTests",
+      "method": "Natural_sources_match_full_public_graph_and_bits",
+      "args": [
+        3244,
+        true,
+        2
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-a89d3cf5546f40f1b3c17a3ec63941cb",
+          "outcome": "Passed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_only_pass_cases"
+    },
+    {
+      "class": "WarpSourceTests",
+      "method": "Natural_sources_match_full_public_graph_and_bits",
+      "args": [
+        3244,
+        false,
+        5
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-a89d3cf5546f40f1b3c17a3ec63941cb",
+          "outcome": "Passed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_only_pass_cases"
+    },
+    {
+      "class": "WarpSourceTests",
+      "method": "Natural_sources_match_full_public_graph_and_bits",
+      "args": [
+        3244,
+        true,
+        5
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-a89d3cf5546f40f1b3c17a3ec63941cb",
+          "outcome": "Passed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_only_pass_cases"
+    },
+    {
+      "class": "WarpSourceTests",
+      "method": "Natural_sources_match_full_public_graph_and_bits",
+      "args": [
+        447,
+        false,
+        2
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-a89d3cf5546f40f1b3c17a3ec63941cb",
+          "outcome": "Passed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        },
+        {
+          "execution_pin": "d177aa9341696b7610531ab64031129d85ba43b2",
+          "run": "artifacts/T191/test-c4f3601fc1114faf88734ac08198550a",
+          "outcome": "Passed",
+          "scope": "Later exact selector; capacity repetitions remain one unique original case"
+        }
+      ],
+      "scope_status": "later_bounded_unique_pass_cases"
+    },
+    {
+      "class": "WarpSourceTests",
+      "method": "Natural_sources_match_full_public_graph_and_bits",
+      "args": [
+        447,
+        true,
+        2
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-a89d3cf5546f40f1b3c17a3ec63941cb",
+          "outcome": "Passed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        },
+        {
+          "execution_pin": "5ef06d22b466ac6e66c19b4be4518a7d43f0dd00",
+          "run": "artifacts/T191/test-c721ef6a0e09415a9869530013bace9e",
+          "outcome": "Passed",
+          "scope": "Later exact selector; capacity repetitions remain one unique original case"
+        },
+        {
+          "execution_pin": "d177aa9341696b7610531ab64031129d85ba43b2",
+          "run": "artifacts/T191/test-c4f3601fc1114faf88734ac08198550a",
+          "outcome": "Passed",
+          "scope": "Later exact selector; capacity repetitions remain one unique original case"
+        }
+      ],
+      "scope_status": "later_bounded_unique_pass_cases"
+    },
+    {
+      "class": "WarpSourceTests",
+      "method": "Natural_sources_match_full_public_graph_and_bits",
+      "args": [
+        447,
+        false,
+        5
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-a89d3cf5546f40f1b3c17a3ec63941cb",
+          "outcome": "Passed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_only_pass_cases"
+    },
+    {
+      "class": "WarpSourceTests",
+      "method": "Natural_sources_match_full_public_graph_and_bits",
+      "args": [
+        447,
+        true,
+        5
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-a89d3cf5546f40f1b3c17a3ec63941cb",
+          "outcome": "Passed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_only_pass_cases"
+    },
+    {
+      "class": "WarpSourceTests",
+      "method": "Natural_sources_match_full_public_graph_and_bits",
+      "args": [
+        448,
+        false,
+        2
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-a89d3cf5546f40f1b3c17a3ec63941cb",
+          "outcome": "Passed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_only_pass_cases"
+    },
+    {
+      "class": "WarpSourceTests",
+      "method": "Natural_sources_match_full_public_graph_and_bits",
+      "args": [
+        448,
+        true,
+        2
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-a89d3cf5546f40f1b3c17a3ec63941cb",
+          "outcome": "Passed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_only_pass_cases"
+    },
+    {
+      "class": "WarpSourceTests",
+      "method": "Natural_sources_match_full_public_graph_and_bits",
+      "args": [
+        448,
+        false,
+        5
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-a89d3cf5546f40f1b3c17a3ec63941cb",
+          "outcome": "Passed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_only_pass_cases"
+    },
+    {
+      "class": "WarpSourceTests",
+      "method": "Natural_sources_match_full_public_graph_and_bits",
+      "args": [
+        448,
+        true,
+        5
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-a89d3cf5546f40f1b3c17a3ec63941cb",
+          "outcome": "Passed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_only_pass_cases"
+    },
+    {
+      "class": "WarpSourceTests",
+      "method": "Inactive_and_offline_sources_keep_original_public_potential_and_graph",
+      "args": [
+        3242,
+        true
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-a89d3cf5546f40f1b3c17a3ec63941cb",
+          "outcome": "Passed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_only_pass_cases"
+    },
+    {
+      "class": "WarpSourceTests",
+      "method": "Inactive_and_offline_sources_keep_original_public_potential_and_graph",
+      "args": [
+        3244,
+        true
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-a89d3cf5546f40f1b3c17a3ec63941cb",
+          "outcome": "Passed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_only_pass_cases"
+    },
+    {
+      "class": "WarpSourceTests",
+      "method": "Inactive_and_offline_sources_keep_original_public_potential_and_graph",
+      "args": [
+        447,
+        true
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-a89d3cf5546f40f1b3c17a3ec63941cb",
+          "outcome": "Passed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_only_pass_cases"
+    },
+    {
+      "class": "WarpSourceTests",
+      "method": "Inactive_and_offline_sources_keep_original_public_potential_and_graph",
+      "args": [
+        448,
+        true
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-a89d3cf5546f40f1b3c17a3ec63941cb",
+          "outcome": "Passed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_only_pass_cases"
+    },
+    {
+      "class": "WarpSourceTests",
+      "method": "Inactive_and_offline_sources_keep_original_public_potential_and_graph",
+      "args": [
+        3242,
+        false
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-a89d3cf5546f40f1b3c17a3ec63941cb",
+          "outcome": "Passed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_only_pass_cases"
+    },
+    {
+      "class": "WarpSourceTests",
+      "method": "Inactive_and_offline_sources_keep_original_public_potential_and_graph",
+      "args": [
+        3244,
+        false
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-a89d3cf5546f40f1b3c17a3ec63941cb",
+          "outcome": "Passed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_only_pass_cases"
+    },
+    {
+      "class": "WarpSourceTests",
+      "method": "Inactive_and_offline_sources_keep_original_public_potential_and_graph",
+      "args": [
+        447,
+        false
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-a89d3cf5546f40f1b3c17a3ec63941cb",
+          "outcome": "Passed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_only_pass_cases"
+    },
+    {
+      "class": "WarpSourceTests",
+      "method": "Inactive_and_offline_sources_keep_original_public_potential_and_graph",
+      "args": [
+        448,
+        false
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-a89d3cf5546f40f1b3c17a3ec63941cb",
+          "outcome": "Passed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_only_pass_cases"
+    },
+    {
+      "class": "WarpSourceTests",
+      "method": "Legal_integral_strength_and_activation_boundaries_preserve_all_roots",
+      "args": [
+        3242,
+        105,
+        0
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-a89d3cf5546f40f1b3c17a3ec63941cb",
+          "outcome": "Passed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_only_pass_cases"
+    },
+    {
+      "class": "WarpSourceTests",
+      "method": "Legal_integral_strength_and_activation_boundaries_preserve_all_roots",
+      "args": [
+        3242,
+        105,
+        1000000000
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-a89d3cf5546f40f1b3c17a3ec63941cb",
+          "outcome": "Passed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_only_pass_cases"
+    },
+    {
+      "class": "WarpSourceTests",
+      "method": "Legal_integral_strength_and_activation_boundaries_preserve_all_roots",
+      "args": [
+        447,
+        105,
+        1
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-a89d3cf5546f40f1b3c17a3ec63941cb",
+          "outcome": "Passed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_only_pass_cases"
+    },
+    {
+      "class": "WarpSourceTests",
+      "method": "Legal_integral_strength_and_activation_boundaries_preserve_all_roots",
+      "args": [
+        447,
+        105,
+        1000000000
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-a89d3cf5546f40f1b3c17a3ec63941cb",
+          "outcome": "Passed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_only_pass_cases"
+    },
+    {
+      "class": "WarpSourceTests",
+      "method": "Legal_integral_strength_and_activation_boundaries_preserve_all_roots",
+      "args": [
+        447,
+        1350,
+        1
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-a89d3cf5546f40f1b3c17a3ec63941cb",
+          "outcome": "Passed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_only_pass_cases"
+    },
+    {
+      "class": "WarpSourceTests",
+      "method": "Legal_integral_strength_and_activation_boundaries_preserve_all_roots",
+      "args": [
+        447,
+        1350,
+        1000000000
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-a89d3cf5546f40f1b3c17a3ec63941cb",
+          "outcome": "Passed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_only_pass_cases"
+    },
+    {
+      "class": "WarpSourceTests",
+      "method": "Legal_integral_strength_and_activation_boundaries_preserve_all_roots",
+      "args": [
+        447,
+        1470,
+        1
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-a89d3cf5546f40f1b3c17a3ec63941cb",
+          "outcome": "Passed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_only_pass_cases"
+    },
+    {
+      "class": "WarpSourceTests",
+      "method": "Legal_integral_strength_and_activation_boundaries_preserve_all_roots",
+      "args": [
+        3242,
+        6,
+        0
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-a89d3cf5546f40f1b3c17a3ec63941cb",
+          "outcome": "Passed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_only_pass_cases"
+    },
+    {
+      "class": "WarpSourceTests",
+      "method": "Legal_integral_strength_and_activation_boundaries_preserve_all_roots",
+      "args": [
+        3242,
+        54,
+        0
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-a89d3cf5546f40f1b3c17a3ec63941cb",
+          "outcome": "Passed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_only_pass_cases"
+    },
+    {
+      "class": "WarpSourceTests",
+      "method": "Project_timing_bound_is_separate_from_positive_raw_Validate_duration",
+      "args": [],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-a89d3cf5546f40f1b3c17a3ec63941cb",
+          "outcome": "Passed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_only_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Complete_metadata_refuses_inactive_before_invalid_explicit_source",
+      "args": [
+        "name"
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Failed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_failed_without_later_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Complete_metadata_refuses_inactive_before_invalid_explicit_source",
+      "args": [
+        "effectCategoryID"
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Failed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_failed_without_later_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Complete_metadata_refuses_inactive_before_invalid_explicit_source",
+      "args": [
+        "durationAttributeID"
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Failed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_failed_without_later_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Complete_metadata_refuses_inactive_before_invalid_explicit_source",
+      "args": [
+        "dischargeAttributeID"
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Failed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_failed_without_later_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Complete_metadata_refuses_inactive_before_invalid_explicit_source",
+      "args": [
+        "rangeAttributeID"
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Failed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        },
+        {
+          "execution_pin": "1828a455764e82840de3fcce3d93e12809065e82",
+          "run": "artifacts/T191/test-8735c527e1e448daaa27043aa2c0f9bd",
+          "outcome": "Passed",
+          "scope": "Later exact four selector/all original assertions"
+        }
+      ],
+      "scope_status": "later_bounded_unique_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Complete_metadata_refuses_inactive_before_invalid_explicit_source",
+      "args": [
+        "distribution"
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Failed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_failed_without_later_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Complete_metadata_refuses_inactive_before_invalid_explicit_source",
+      "args": [
+        "rangeChance"
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Failed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_failed_without_later_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Complete_metadata_refuses_inactive_before_invalid_explicit_source",
+      "args": [
+        "electronicChance"
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Failed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_failed_without_later_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Complete_metadata_refuses_inactive_before_invalid_explicit_source",
+      "args": [
+        "propulsionChance"
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Failed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_failed_without_later_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Complete_metadata_refuses_inactive_before_invalid_explicit_source",
+      "args": [
+        "disallowAutoRepeat"
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Failed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_failed_without_later_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Complete_metadata_refuses_inactive_before_invalid_explicit_source",
+      "args": [
+        "isAssistance"
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Failed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_failed_without_later_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Complete_metadata_refuses_inactive_before_invalid_explicit_source",
+      "args": [
+        "isWarpSafe"
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Failed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_failed_without_later_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Complete_metadata_refuses_inactive_before_invalid_explicit_source",
+      "args": [
+        "isOffensive"
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Failed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_failed_without_later_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Complete_metadata_refuses_inactive_before_invalid_explicit_source",
+      "args": [
+        "falloffAttributeID"
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Failed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_failed_without_later_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Complete_metadata_refuses_inactive_before_invalid_explicit_source",
+      "args": [
+        "resistanceAttributeID"
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Failed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_failed_without_later_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Complete_metadata_refuses_inactive_before_invalid_explicit_source",
+      "args": [
+        "fittingUsageChanceAttributeID"
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Failed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_failed_without_later_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Complete_metadata_refuses_inactive_before_invalid_explicit_source",
+      "args": [
+        "default"
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Passed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_only_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Complete_metadata_refuses_inactive_before_invalid_explicit_source",
+      "args": [
+        "group"
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Failed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_failed_without_later_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Complete_metadata_refuses_inactive_before_invalid_explicit_source",
+      "args": [
+        "direct-skill"
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Failed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_failed_without_later_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Entire_one_or_five_modifier_objects_and_order_are_metadata",
+      "args": [
+        3242,
+        0,
+        "domain"
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Passed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_only_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Entire_one_or_five_modifier_objects_and_order_are_metadata",
+      "args": [
+        3242,
+        0,
+        "func"
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Passed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_only_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Entire_one_or_five_modifier_objects_and_order_are_metadata",
+      "args": [
+        3242,
+        0,
+        "modifyingAttributeID"
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Passed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_only_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Entire_one_or_five_modifier_objects_and_order_are_metadata",
+      "args": [
+        3242,
+        0,
+        "modifiedAttributeID"
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Passed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_only_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Entire_one_or_five_modifier_objects_and_order_are_metadata",
+      "args": [
+        3242,
+        0,
+        "operation"
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Passed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_only_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Entire_one_or_five_modifier_objects_and_order_are_metadata",
+      "args": [
+        3242,
+        0,
+        "extra"
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Passed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_only_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Entire_one_or_five_modifier_objects_and_order_are_metadata",
+      "args": [
+        447,
+        0,
+        "domain"
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Passed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_only_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Entire_one_or_five_modifier_objects_and_order_are_metadata",
+      "args": [
+        447,
+        1,
+        "skillTypeID"
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Passed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_only_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Entire_one_or_five_modifier_objects_and_order_are_metadata",
+      "args": [
+        447,
+        1,
+        "func"
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Passed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_only_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Entire_one_or_five_modifier_objects_and_order_are_metadata",
+      "args": [
+        447,
+        2,
+        "operation"
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Passed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_only_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Entire_one_or_five_modifier_objects_and_order_are_metadata",
+      "args": [
+        447,
+        3,
+        "domain"
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Passed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_only_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Entire_one_or_five_modifier_objects_and_order_are_metadata",
+      "args": [
+        447,
+        3,
+        "effectID"
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Passed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_only_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Entire_one_or_five_modifier_objects_and_order_are_metadata",
+      "args": [
+        447,
+        4,
+        "func"
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Passed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_only_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Entire_one_or_five_modifier_objects_and_order_are_metadata",
+      "args": [
+        447,
+        4,
+        "extra"
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Passed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_only_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Entire_one_or_five_modifier_objects_and_order_are_metadata",
+      "args": [
+        447,
+        4,
+        "missing"
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Passed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_only_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Entire_one_or_five_modifier_objects_and_order_are_metadata",
+      "args": [
+        447,
+        3,
+        "order"
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Passed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_only_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Existing_stop_effect_metadata_rejects_before_source_reads",
+      "args": [
+        6441,
+        "name"
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Failed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_failed_without_later_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Existing_stop_effect_metadata_rejects_before_source_reads",
+      "args": [
+        6441,
+        "effectCategoryID"
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Failed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_failed_without_later_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Existing_stop_effect_metadata_rejects_before_source_reads",
+      "args": [
+        6441,
+        "durationAttributeID"
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Failed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_failed_without_later_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Existing_stop_effect_metadata_rejects_before_source_reads",
+      "args": [
+        6441,
+        "rangeAttributeID"
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Failed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_failed_without_later_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Existing_stop_effect_metadata_rejects_before_source_reads",
+      "args": [
+        6442,
+        "name"
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Failed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_failed_without_later_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Existing_stop_effect_metadata_rejects_before_source_reads",
+      "args": [
+        6442,
+        "effectCategoryID"
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Failed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_failed_without_later_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Existing_stop_effect_metadata_rejects_before_source_reads",
+      "args": [
+        6442,
+        "durationAttributeID"
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Failed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_failed_without_later_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Existing_stop_effect_metadata_rejects_before_source_reads",
+      "args": [
+        6442,
+        "rangeAttributeID"
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Failed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_failed_without_later_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Exact_explicit_units_are_checked_before_inactive_and_value",
+      "args": [
+        6
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Failed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        },
+        {
+          "execution_pin": "12db1c4b4204ca8d5c698c66561ef6056a8e8543",
+          "run": "artifacts\\T191\\test-c3ec4c7593374086a3f8b3b63af2a6e2",
+          "outcome": "Passed",
+          "scope": "Later exact bounded selector/all original assertions"
+        }
+      ],
+      "scope_status": "later_bounded_unique_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Exact_explicit_units_are_checked_before_inactive_and_value",
+      "args": [
+        73
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Failed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        },
+        {
+          "execution_pin": "12db1c4b4204ca8d5c698c66561ef6056a8e8543",
+          "run": "artifacts\\T191\\test-c3ec4c7593374086a3f8b3b63af2a6e2",
+          "outcome": "Passed",
+          "scope": "Later exact bounded selector/all original assertions"
+        }
+      ],
+      "scope_status": "later_bounded_unique_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Exact_explicit_units_are_checked_before_inactive_and_value",
+      "args": [
+        54
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Failed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        },
+        {
+          "execution_pin": "12db1c4b4204ca8d5c698c66561ef6056a8e8543",
+          "run": "artifacts\\T191\\test-c3ec4c7593374086a3f8b3b63af2a6e2",
+          "outcome": "Passed",
+          "scope": "Later exact bounded selector/all original assertions"
+        }
+      ],
+      "scope_status": "later_bounded_unique_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Exact_explicit_units_are_checked_before_inactive_and_value",
+      "args": [
+        105
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Failed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        },
+        {
+          "execution_pin": "12db1c4b4204ca8d5c698c66561ef6056a8e8543",
+          "run": "artifacts\\T191\\test-c3ec4c7593374086a3f8b3b63af2a6e2",
+          "outcome": "Passed",
+          "scope": "Later exact bounded selector/all original assertions"
+        }
+      ],
+      "scope_status": "later_bounded_unique_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Exact_explicit_units_are_checked_before_inactive_and_value",
+      "args": [
+        1350
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Failed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        },
+        {
+          "execution_pin": "1828a455764e82840de3fcce3d93e12809065e82",
+          "run": "artifacts/T191/test-8735c527e1e448daaa27043aa2c0f9bd",
+          "outcome": "Passed",
+          "scope": "Later exact four selector/all original assertions"
+        }
+      ],
+      "scope_status": "later_bounded_unique_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Exact_explicit_units_are_checked_before_inactive_and_value",
+      "args": [
+        1470
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Failed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        },
+        {
+          "execution_pin": "12db1c4b4204ca8d5c698c66561ef6056a8e8543",
+          "run": "artifacts\\T191\\test-c3ec4c7593374086a3f8b3b63af2a6e2",
+          "outcome": "Passed",
+          "scope": "Later exact bounded selector/all original assertions"
+        }
+      ],
+      "scope_status": "later_bounded_unique_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Missing_explicit_sources_never_use_real_declared_defaults_for_Validate",
+      "args": [
+        6
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Passed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        },
+        {
+          "execution_pin": "12db1c4b4204ca8d5c698c66561ef6056a8e8543",
+          "run": "artifacts\\T191\\test-c3ec4c7593374086a3f8b3b63af2a6e2",
+          "outcome": "Passed",
+          "scope": "Later exact bounded selector/all original assertions"
+        }
+      ],
+      "scope_status": "later_bounded_unique_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Missing_explicit_sources_never_use_real_declared_defaults_for_Validate",
+      "args": [
+        54
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Passed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        },
+        {
+          "execution_pin": "12db1c4b4204ca8d5c698c66561ef6056a8e8543",
+          "run": "artifacts\\T191\\test-c3ec4c7593374086a3f8b3b63af2a6e2",
+          "outcome": "Passed",
+          "scope": "Later exact bounded selector/all original assertions"
+        }
+      ],
+      "scope_status": "later_bounded_unique_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Missing_explicit_sources_never_use_real_declared_defaults_for_Validate",
+      "args": [
+        73
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Failed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        },
+        {
+          "execution_pin": "12db1c4b4204ca8d5c698c66561ef6056a8e8543",
+          "run": "artifacts\\T191\\test-c3ec4c7593374086a3f8b3b63af2a6e2",
+          "outcome": "Passed",
+          "scope": "Later exact bounded selector/all original assertions"
+        }
+      ],
+      "scope_status": "later_bounded_unique_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Missing_explicit_sources_never_use_real_declared_defaults_for_Validate",
+      "args": [
+        105
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Failed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        },
+        {
+          "execution_pin": "12db1c4b4204ca8d5c698c66561ef6056a8e8543",
+          "run": "artifacts\\T191\\test-c3ec4c7593374086a3f8b3b63af2a6e2",
+          "outcome": "Passed",
+          "scope": "Later exact bounded selector/all original assertions"
+        }
+      ],
+      "scope_status": "later_bounded_unique_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Missing_explicit_sources_never_use_real_declared_defaults_for_Validate",
+      "args": [
+        1350
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Failed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        },
+        {
+          "execution_pin": "12db1c4b4204ca8d5c698c66561ef6056a8e8543",
+          "run": "artifacts\\T191\\test-c3ec4c7593374086a3f8b3b63af2a6e2",
+          "outcome": "Passed",
+          "scope": "Later exact bounded selector/all original assertions"
+        }
+      ],
+      "scope_status": "later_bounded_unique_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Missing_explicit_sources_never_use_real_declared_defaults_for_Validate",
+      "args": [
+        1470
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Failed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        },
+        {
+          "execution_pin": "1828a455764e82840de3fcce3d93e12809065e82",
+          "run": "artifacts/T191/test-8735c527e1e448daaa27043aa2c0f9bd",
+          "outcome": "Passed",
+          "scope": "Later exact four selector/all original assertions"
+        }
+      ],
+      "scope_status": "later_bounded_unique_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Original_negative_and_zero_activation_gate_keeps_exact_layered_errors",
+      "args": [
+        6,
+        -1
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Failed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        },
+        {
+          "execution_pin": "59658c27cbc4b3093e72f8cd150be72735f14cb4",
+          "run": "artifacts\\T191\\test-706d778118cf4bdfb86ebfd21d2873f0",
+          "outcome": "Passed",
+          "scope": "Later exact bounded selector/all original assertions"
+        }
+      ],
+      "scope_status": "later_bounded_unique_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Original_negative_and_zero_activation_gate_keeps_exact_layered_errors",
+      "args": [
+        73,
+        0
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Failed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        },
+        {
+          "execution_pin": "59658c27cbc4b3093e72f8cd150be72735f14cb4",
+          "run": "artifacts\\T191\\test-706d778118cf4bdfb86ebfd21d2873f0",
+          "outcome": "Passed",
+          "scope": "Later exact bounded selector/all original assertions"
+        }
+      ],
+      "scope_status": "later_bounded_unique_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Original_negative_and_zero_activation_gate_keeps_exact_layered_errors",
+      "args": [
+        54,
+        -1
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Failed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        },
+        {
+          "execution_pin": "59658c27cbc4b3093e72f8cd150be72735f14cb4",
+          "run": "artifacts\\T191\\test-706d778118cf4bdfb86ebfd21d2873f0",
+          "outcome": "Passed",
+          "scope": "Later exact bounded selector/all original assertions"
+        }
+      ],
+      "scope_status": "later_bounded_unique_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Original_negative_and_zero_activation_gate_keeps_exact_layered_errors",
+      "args": [
+        105,
+        -1
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Failed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        },
+        {
+          "execution_pin": "59658c27cbc4b3093e72f8cd150be72735f14cb4",
+          "run": "artifacts\\T191\\test-706d778118cf4bdfb86ebfd21d2873f0",
+          "outcome": "Passed",
+          "scope": "Later exact bounded selector/all original assertions"
+        }
+      ],
+      "scope_status": "later_bounded_unique_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Earlier_source_failure_wins_native_order_without_rewriting_public_Project_order",
+      "args": [
+        6,
+        73
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Failed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_failed_without_later_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Earlier_source_failure_wins_native_order_without_rewriting_public_Project_order",
+      "args": [
+        73,
+        54
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Failed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_failed_without_later_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Earlier_source_failure_wins_native_order_without_rewriting_public_Project_order",
+      "args": [
+        54,
+        105
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Failed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_failed_without_later_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Earlier_source_failure_wins_native_order_without_rewriting_public_Project_order",
+      "args": [
+        105,
+        1350
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Failed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_failed_without_later_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Earlier_source_failure_wins_native_order_without_rewriting_public_Project_order",
+      "args": [
+        1350,
+        1470
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Failed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_failed_without_later_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Raw_integral_strength_gate_is_preserved_separately_from_Project",
+      "args": [
+        105,
+        0,
+        "EVE_WARP_VALUE"
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Failed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_failed_without_later_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Raw_integral_strength_gate_is_preserved_separately_from_Project",
+      "args": [
+        105,
+        2.5,
+        "EVE_WARP_STRENGTH"
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Failed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_failed_without_later_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Raw_integral_strength_gate_is_preserved_separately_from_Project",
+      "args": [
+        105,
+        1000000001,
+        "EVE_WARP_STRENGTH"
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Failed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_failed_without_later_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Raw_integral_strength_gate_is_preserved_separately_from_Project",
+      "args": [
+        1350,
+        0,
+        "EVE_WARP_STRENGTH"
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Failed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_failed_without_later_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Raw_integral_strength_gate_is_preserved_separately_from_Project",
+      "args": [
+        1350,
+        1.5,
+        "EVE_WARP_STRENGTH"
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Failed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_failed_without_later_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Raw_integral_strength_gate_is_preserved_separately_from_Project",
+      "args": [
+        1350,
+        1000000001,
+        "EVE_WARP_STRENGTH"
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Failed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_failed_without_later_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Civilian_zero_skill_Explicit105_short_circuit_precedes_metadata",
+      "args": [
+        true,
+        "EVE_WARP_ATTRIBUTE"
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Passed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_only_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Civilian_zero_skill_Explicit105_short_circuit_precedes_metadata",
+      "args": [
+        false,
+        "EVE_WARP_METADATA"
+      ],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Passed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        }
+      ],
+      "scope_status": "historical_only_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Legal_civilian_zero_never_invents_a_direct_skill_requirement",
+      "args": [],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Passed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        },
+        {
+          "execution_pin": "1828a455764e82840de3fcce3d93e12809065e82",
+          "run": "artifacts/T191/test-8735c527e1e448daaa27043aa2c0f9bd",
+          "outcome": "Passed",
+          "scope": "Later exact four selector/all original assertions"
+        }
+      ],
+      "scope_status": "later_bounded_unique_pass_cases"
+    },
+    {
+      "class": "WarpSourceBoundaryTests",
+      "method": "Prestate_failure_keeps_priority_without_erasing_source_coverage",
+      "args": [],
+      "actual_evidence": [
+        {
+          "execution_pin": "7cbc704f40511f27594b7e740d7ecae4acde8198",
+          "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
+          "outcome": "Failed",
+          "scope": "Historical old assertions only; not updated-helper PASS"
+        },
+        {
+          "execution_pin": "7dea60f9afc0df9bc354e2cafbb6c2fd146ad1b3",
+          "run": "artifacts/T191/test-15c7362b109947f2b3ecbddd5a944bda",
+          "outcome": "Passed",
+          "scope": "Only original7dea assertions actually executed; later state/errors/identity additions unverified"
+        }
+      ],
+      "scope_status": "old_prestate_only_pass_cases"
+    },
+    {
+      "class": "WarpSourceHostTests",
+      "method": "Default_Host_reads_source_strength_without_target_edges_or_stopper_execution",
+      "args": [
+        3242,
+        true
+      ],
+      "actual_evidence": [],
+      "scope_status": "never_executed_original_cases"
+    },
+    {
+      "class": "WarpSourceHostTests",
+      "method": "Default_Host_reads_source_strength_without_target_edges_or_stopper_execution",
+      "args": [
+        3242,
+        false
+      ],
+      "actual_evidence": [],
+      "scope_status": "never_executed_original_cases"
+    },
+    {
+      "class": "WarpSourceHostTests",
+      "method": "Default_Host_reads_source_strength_without_target_edges_or_stopper_execution",
+      "args": [
+        3244,
+        true
+      ],
+      "actual_evidence": [],
+      "scope_status": "never_executed_original_cases"
+    },
+    {
+      "class": "WarpSourceHostTests",
+      "method": "Default_Host_reads_source_strength_without_target_edges_or_stopper_execution",
+      "args": [
+        3244,
+        false
+      ],
+      "actual_evidence": [],
+      "scope_status": "never_executed_original_cases"
+    },
+    {
+      "class": "WarpSourceHostTests",
+      "method": "Default_Host_reads_source_strength_without_target_edges_or_stopper_execution",
+      "args": [
+        447,
+        true
+      ],
+      "actual_evidence": [],
+      "scope_status": "never_executed_original_cases"
+    },
+    {
+      "class": "WarpSourceHostTests",
+      "method": "Default_Host_reads_source_strength_without_target_edges_or_stopper_execution",
+      "args": [
+        447,
+        false
+      ],
+      "actual_evidence": [],
+      "scope_status": "never_executed_original_cases"
+    },
+    {
+      "class": "WarpSourceHostTests",
+      "method": "Default_Host_reads_source_strength_without_target_edges_or_stopper_execution",
+      "args": [
+        448,
+        true
+      ],
+      "actual_evidence": [],
+      "scope_status": "never_executed_original_cases"
+    },
+    {
+      "class": "WarpSourceHostTests",
+      "method": "Default_Host_reads_source_strength_without_target_edges_or_stopper_execution",
+      "args": [
+        448,
+        false
+      ],
+      "actual_evidence": [],
+      "scope_status": "never_executed_original_cases"
+    },
+    {
+      "class": "WarpSourceHostTests",
+      "method": "Invalid_inactive_source_keeps_default_Host_no_plan_and_source_identity",
+      "args": [],
+      "actual_evidence": [],
+      "scope_status": "never_executed_original_cases"
+    }
+  ],
+  "exclusions": "Recording wrappers, paired draft Fact and proposed absence controls not counted. Same natural true repeated for capacity counts once. IO zero-byte runs not counts",
+  "final_pin_full117": "Not executed; old successes and later additions not retroactive"
+}
