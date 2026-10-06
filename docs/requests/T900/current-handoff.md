@@ -96,6 +96,10 @@ AO1只追加原rangeAttributeID/1350unit/1470missing/civilian105zero最多4case�
 Import预算退款增量有界review后执行；不全117、不更改旧52FAIL/后继IO、不冒取消路径实测。
 197新增hidden3+overlap9精确f572 mode/blob及physical12/12已独立核，99原审查不重复。
 8ef保producerf8bb/Recording1b98完整Plan/null/Data一次links；abf build6.984s零警告错误，
-两discovery各精准1。dc793 runner全executed计数门槛已审，已给3原natural1+controlled1条件PASS；
-累计256MiB实时192guard/64余量/free1GiB/120s，不116且不进191–195。原compileFAIL全保。
+两discovery各精准1。dc793 runner全executed计数门槛已审；实际8ef/a945两run原回执/TRX/slot实核：
+natural774ec1/1PASS6.000s+controlled2132201/1PASS6.719s/exit0/non-timeout/sourceSame/零failSkip。
+natural只132B use；controlled一store8331560B+zip1120878B+use4653B，无Data/app成功dump，
+两test总9477758B；含此前保留build/discovery/最终receipt累计22385730B。未guard/cancel/真实失败capture。
+累计256MiB实时192guard/64余量/free1GiB/120s范围仅两例，剩114/Host不冒PASS，不进191–195。
+原compileFAIL全保，197未集成/接受，不重复这两例。
 T198/T200/新fullstage仍hold；新范围只消费各自真实回执，不把窄PASS推成全面恢复。
