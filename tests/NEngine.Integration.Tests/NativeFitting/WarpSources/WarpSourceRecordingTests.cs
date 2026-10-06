@@ -1,4 +1,5 @@
 using NEngine.Integration.Tests.EveStaticData;
+using NEngine.Integration.Tests.NativeFitting.Propulsion;
 using Xunit;
 
 namespace NEngine.Integration.Tests.NativeFitting.WarpSources;
@@ -90,6 +91,27 @@ public sealed class WarpSourceRecordingTests(ITestOutputHelper output)
         new WarpSourceBoundaryTests().Complete_metadata_refuses_inactive_before_invalid_explicit_source(field);
         output.WriteLine($"T191_CAPTURE process={Environment.ProcessId}; sample=metadata-{field}; "
             + $"runtime_before={before}; runtime_after={Bytes(runtime)}");
+    }
+
+    [Theory]
+    [InlineData("electronicChance", "0b3b41c34389d11e52410ccdeca8721ff54dd2a4666811011a4ae30f9dfbba0f")]
+    [InlineData("propulsionChance", "b03cc9a253e6266b8d8d75eebcf783f0655c25e9288eba836ce307fd1adde553")]
+    [InlineData("disallowAutoRepeat", "9e097be360ca890c435ccdf1290e8aef5cdfbb1e55d0be913080d66b4cfa046a")]
+    [InlineData("isAssistance", "fe02d2913150d24e9e917a115959602db91eb449acf8c54281dcae565f9c920d")]
+    [InlineData("isWarpSafe", "758d22c9830da08cc1107bde77a899851e0a4a4177b3dedf0f7bb2d12221fe7f")]
+    [InlineData("isOffensive", "c53851f02448c52040ec86f4126bf332b8b419b64354c733ae5a541b9b785d17")]
+    public void First_six_unclosed_metadata_sources_keep_all_original_assertions(string field, string expectedKey)
+    {
+        var files = new StaticDataFixture();
+        PropulsionFixture.Mutate(files, "dogmaEffects", 5934, row => row[field] = field != "isOffensive");
+        PropulsionFixture.Value(files, 447, 1350, 0);
+        files.Seal();
+        Assert.Equal(expectedKey, WarpSourceStorage.SealedContentKey(files));
+        var runtime = Path.Combine(StaticDataFixture.Root, "docs/requests/T191/testing/runtime");
+        var before = Bytes(runtime);
+        new WarpSourceBoundaryTests().Complete_metadata_refuses_inactive_before_invalid_explicit_source(field);
+        output.WriteLine($"T191_CAPTURE process={Environment.ProcessId}; sample=metadata-{field}; "
+            + $"sealed_key={expectedKey}; runtime_before={before}; runtime_after={Bytes(runtime)}");
     }
 
     private static long Bytes(string directory)
