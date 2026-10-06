@@ -31,8 +31,9 @@ public sealed class LocalSensorBoundaryTests
         {
             f.Edit("dogmaAttributes", attribute, r => r["unitID"] = 1);
             Failure(f, "EVE_LOCAL_SENSOR_ATTRIBUTE", "Explicit sensor strength and activation inputs required.");
-            Assert.Equal("module.sensor/" + attribute, f.Actual.Error.Declaration!.Path);
-            Assert.Equal(attribute, f.Actual.Error.Declaration.Source!.Id);
+            var declaration = Assert.IsType<EveDeclarativeEffectError>(f.Actual!.Error!.Declaration);
+            Assert.Equal("module.sensor/" + attribute, declaration.Path);
+            Assert.Equal(attribute, declaration.Source!.Id);
         });
 
     [Theory]
