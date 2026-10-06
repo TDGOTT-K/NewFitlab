@@ -92,6 +92,11 @@ public sealed class EveDeclarativeEffectPlan
         AdmittedEveStaticData data, EveFitInstance source, EveEffectMetadata effect)
         => new(instances, data, source, effect, EveImperativeCloakingSkill.Edges(instances, source, effect));
 
+    // Ordinary instance admission excludes drone targets; only its reviewed skill decision trusts this empty plan.
+    internal static EveDeclarativeEffectPlan ImperativeCombatDroneSkill(EveFitInstancePlan instances,
+        AdmittedEveStaticData data, EveFitInstance source, EveEffectMetadata effect)
+        => new(instances, data, source, effect, new List<EveDeclarativeEdge>());
+
     // Only ordinary dispatch's successful explicit propulsion binding selects this fixed producer.
     internal static EveDeclarativeEffectPlan Propulsion(EveFitInstancePlan instances, AdmittedEveStaticData data,
         EveFitInstance module, EveFitInstance ship, EveEffectMetadata effect)
