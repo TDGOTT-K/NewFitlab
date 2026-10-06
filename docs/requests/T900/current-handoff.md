@@ -1,5 +1,28 @@
 # 当前引擎接手
 
+当前T191前瞻native范围只剩原Complete_metadata五keys：falloffAttributeID/resistanceAttributeID/
+fittingUsageChanceAttributeID/group/direct-skill。有效提交为本段及T191卡/tasks.native_scope的同一提交，
+仅影响其后的动作；owner4/原T178author/十CS与自身testing写域不变。fixed selector/discovery/
+必要minbuild/实际raw31与contentkeys/Importtemporary及累计budget增量review PASS后可按AO1
+既授条件一次expected5/fixture5/capture0/120s/128fixture192whole+32run/256累计/free1GiB正常queue。
+若不fit先缩为reviewed subset且expected/fixture一致，遗漏行继续hold，不自动第二命令；
+其他19/Host9/full117/fullstage hold。carry122342136B及全部新prep/build/receipts，不reset或重controls/六PASS。
+T191首6 actuala049/C#5acf/index4dbfa593/testa33da935原result/log/TRX/index/audit已独立消费：
+slot4c9e9518finished/errornull，6/6PASS14.141s/exit0/non-timeout/zeroFailSkip/PID36828/head同。
+DLLb543a2cf/Admission84cbae前后同，原六exactnames/summary/ZIP/fullkeys/SHA/byte连续全核。
+prior71525944+runtime50785363+run含receipt17364=122328671B，再加index8685/audit4780，
+最终保守账本122342136B。case699761/store50085602/Imported44185106B，六newkeys/cache0。
+56ordered public/native、Compile覆盖原firsterror/noSnapshot/nativeMetadata/noPlan/liveSame全断言实际到达，
+freshraw完整keyEqual全六执行；persisted=false，新完整DataRecords0。temporary97524660B仅derived，
+非live仪表或硬界；quota/cancel/failurecapture未触，不补跑、原失败不改。
+T196 repaired580 actual8e982e2/tests f4c27b1/runner4757197/effective dd6/indexmetadata4d2f3047
+原result/log/TRX已独立核同：teste2d585fe/slot5be238finished/errornull，exact1/1PASS5.703s，
+source与五binaries前后同，580True/cold/online/hull638；原23c7/a6FAIL原SHA保留并分轮。
+prior67889730+log/TRX4067+receipt8653=67902450B；metadata verdict另1537B后67903987B。
+runtime/store/capture新增0，guard/failure/quota/cancel均未触；不推其他130/Host/boundary或196全PASS。
+T196后继至多4原Natural未PASS代表目前仅准备exactkeys/discovery/累计预算，尚未native授权，
+197保持hold，196不进入191–195阶段。
+
 当前代码含195 source/test独立合流及failure-only完整捕获增量，保留0190及177–190、192–194；
 e76阶段身份不变。191仍待闭合；下一191–195兼容构建/fullstage未启动。
 193 source8b96f9b仅bd7caf helper/spec与必要接线，test2c0bae8五CS逐blob等于实际0f1afc9。
