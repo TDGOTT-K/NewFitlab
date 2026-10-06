@@ -56,7 +56,7 @@ NewFitlab-storage-recovery-20261007-0122/T191-testing-runtime：9523files/269481
 3单独修T179 CloakingSkill成功完整Data重复落盘，默认成功按需/失败保全且身份断言全执行。
 191 fixed7dea/metadata91573代表原build638bc与test15c736已核：1/1/6.875s/零失败跳过，
 build6.203s零警告错误；新增runtime+run63436095bytes，完整Records/Data链接SHA/长度相同。
-只消费此一例；跨case复用、其余116例与完整117未验证。179增量/代表仍待审；
+只消费此一例；跨case复用、其余116例与完整117未验证。179两helper已精确集成07e7235；
 上述窄范围不解除其他native/store/fullstage暂停。195 Host零Edits复用原store，runner输出预算待落实。
 191 c1完整warnings/2Errors增量、3df恢复非pilot声明Single/Same已静态审；c1 build7.312s零警告错误，
 这些额外assert未native，不拼入7dea代表。Runner e341计数门槛已独立内存核：非空TRX、
@@ -66,4 +66,11 @@ total/executed/passed精确expected、失败/跳过计数全0；缺失/畸形拒
 179 fixed674两helper已静态审：Fixture28cf1f0/Reference8ec9683，默认成功不写Data诊断，
 Stream.Null无条件保原converters/Same/位置/SHA/bits，live失败JSON与reference store仍保。
 原e057四例3PASS/1FAIL实为Bind145 recorder key冲突，未改为PASS；674 build7.406s零警告错误。
-UniqueID修后四例尚未重试，自动failed-test保存尚未闭合；runner256MiB仅事后统计，不冒写前限额。
+UniqueID修后actualb5193b3四例原result/TRX实核4/4零失败跳过，12.828s，slotaf62985 finished/errornull。
+新增输出25170483bytes，含前轮累计63755990bytes；三natural各8360975B只保必读store+zip，
+显式RetainFailure小control78115B。main两helper逐blob等674，不导combo生产、runner或raw。
+原e0573/4FAIL保留；未重跑32。自动After真实failed-test留存及预算取消分支仍未实际触发。
+runnerb519每0.1s统计新增runtime/run/bin/obj，192MiB guard留64MiB并可停既有Job、free1GiB门槛；
+采样不证明任意输出严格硬界，本轮未触发取消，不宣称取消安全已测。
+195仅Host12获AO1单次恢复：120s、expected12、复用FrozenStore，先核failure去重与整run256MiB监测；
+192MiB提前停留64MiB，livefree至少1GiB。Natural21/Boundary104原pin不重跑，其余hold保持。
