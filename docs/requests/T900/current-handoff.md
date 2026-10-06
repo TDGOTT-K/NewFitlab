@@ -210,7 +210,20 @@ No source/API/shared-runner/oracle/input/cache writes are granted; task-local ca
 testing write domain. Old evidence and failures are not retro-registered.
 JSON/schema/contracts/path checks passed; T19110/T1979 exact write files match their fixed Git trees.
 Bounded read packets stay below300000B; handoff check passed with largest packet295585B and old dispatch disabled.
-T191 only resumes the newabsence2 increment review before its existing two-case grant; no other117scope resumes.
+T191 newabsence2 fixed3b688增量有界review PASS已直接送4，沿41fed正式范围和既有两例grant。
+仅3435唯一TypeDogma原SHA删除；true另删definition317.defaultValue，1126冻结显式missing/
+1126或1125默认bits/source、真实type/state Same/noCoverage及其他全部ordered Native/Application
+identity/graph/roots断言保留；成功摘要persisted=false，不冒fullfailure还原。
+buildd1a794 actual/head_after3b688、7.187s/exit0/零warnerr/runtime0/slotf765finished已核；
+当前testDLLdadb0e28347770af9ed98b9da3fd82273affa1483a14f667eb25dedaa8919ca2，Admission84cbae同。
+producer39e仅Warp helper223f82cc逐blob相同，actualsourcecontext是3b688隔离组合，不称wholeSourceSame。
+六src差异为Application/Dispatch及四未投影families；本两例唯一module447的effects13/16/3174/5934，
+与差异中的Ewar/Ecm/RemoteSensor/RemoteRepair模块effect集合不相交。Warp分类/early-error/
+Application分支及ship/skill分类、ordered迭代同39e，故无需生产投影或新build。
+仅exactTwo_new_absent_skill_controls_keep_frozen_and_native_contracts expected2/fixture2/capture0/
+120s/最多2stores/128MiBfixture/192MiBwhole+32MiBrun guard/256MiBtotal可正常queue。
+63.85MBtemporary仅估计，轮询非任意输出数学硬界，failurequota/cancel仍未实触；任何失败/IO/
+budgetstop保实况不retry。此为执行前source review，不是enginePASS，其他117scope未恢复。
 T175原round1只读消费已闭合：C:/AO-T175-newfitlab-4/validation-round1固定combo1a538db，
 producer8c5bb316/tests165a820；80181d9在producer上投影tests逐blob相同，1a仅fixture
 missile-first请求identity窄修，实际输入保留，src/spec对producer无diff。
