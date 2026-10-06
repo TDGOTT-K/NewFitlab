@@ -28,6 +28,31 @@ def tree_entries(root, revision, paths):
     return sorted(selected)
 
 
+def untracked_paths(root, paths):
+    # Keep Git's literal filesystem semantics, including Windows directory casing, in bounded argv.
+    command = ["git", "-C", str(root), "ls-files", "--others", "--exclude-standard", "-z", "--"]
+    base_units = len(subprocess.list2cmdline(command).encode("utf-16-le")) // 2
+    pending, units, names = [], base_units, set()
+
+    def collect():
+        data = subprocess.check_output(command + pending)
+        names.update(p for p in data.decode("utf-8").split("\0") if p)
+
+    for path in paths:
+        literal = ":(literal)" + path
+        size = 1 + len(subprocess.list2cmdline([literal]).encode("utf-16-le")) // 2
+        if base_units + size > 16000:
+            raise ValueError("single untracked-input path exceeds bounded Git argv")
+        if pending and units + size > 16000:
+            collect()
+            pending, units = [], base_units
+        pending.append(literal)
+        units += size
+    if pending or not paths:
+        collect()
+    return sorted(names)
+
+
 def verify_integration(root, task, details, integrated_head=None):
     worker = details["head"]
     if integrated_head is not None and not details.get("base"):

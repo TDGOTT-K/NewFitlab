@@ -4,7 +4,7 @@ import uuid
 
 from .dependencies import accepted_pin, affected_change, snapshot, require_unheld
 from .evidence import catalog
-from .integration import changed_paths, verify_integration
+from .integration import changed_paths, untracked_paths, verify_integration
 from .model import git
 
 
@@ -86,8 +86,7 @@ def _closed(board, tasks, consumer, details, mappings, changes):
                 or snapshot(board.root, consumed_at(tasks[consumer], value, pin,
                                                    inherited=inherited), paths) != expected):
             raise ValueError("original dependency pin or consumer base differs: " + provider)
-        literal = [":(literal)" + path for path in paths]
-        if git(board.root, "ls-files", "--others", "--exclude-standard", "--", *literal):
+        if untracked_paths(board.root, paths):
             raise ValueError("untracked consumed input in final batch: " + provider)
         actual = snapshot(board.root, "HEAD", paths)
         if not accepted_pin(board, pin):
