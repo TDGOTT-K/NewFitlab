@@ -224,6 +224,21 @@ Application分支及ship/skill分类、ordered迭代同39e，故无需生产投�
 120s/最多2stores/128MiBfixture/192MiBwhole+32MiBrun guard/256MiBtotal可正常queue。
 63.85MBtemporary仅估计，轮询非任意输出数学硬界，failurequota/cancel仍未实触；任何失败/IO/
 budgetstop保实况不retry。此为执行前source review，不是enginePASS，其他117scope未恢复。
+absence2 actual3b688/test3db3ebfa330549069600bd9cafa49b9a原result/log/TRX已独立消费：
+2executed/True1PASS+False1FAIL，13.344s/exit1/non-timeout/noIOcancel/slot a730finished。
+runtime54770426B+完整run11678B=54782104B；原build/其他receipt须另计，累计不清零。
+False在Absence60错误NotEqual(SourceManifestSha256)停止，未Reference.Run/Native/Definitions；
+这是测试合同误用，我的前置review遗漏，不能登记为生产或False native失败。SourceManifestSha256
+由EveDataManifest12及Admission51固定为上游a02b4eca，非本case内容；mutation身份应核
+Binding.ManifestSha256/SubsetSha256/完整manifest与文件SHA/fullcontentkey及live对象NotSame。
+False已保admission/instance/input/schema九files，无未执行的public/native/application文件；
+只读capture audit实际4655Records/10555Recordlinks/2Data links、fullSHA/length/index/table/id全同，
+Records17987a79/35344062B、Data9d8002dd/8281816B各一文件，无expanded副本；不冒public证明。
+True compact summary实记1126explicitmissing/1125defaults/317missing、3435noCoverage/state/type identity、
+53ordered public/native rows及239roots、Analyze/Compile无异常/NativePlan存在，persisted=false；
+其Records02c38f82/Data be8d6c92与False内容不同，不冒完整成功raw还原或原117覆盖。
+已给4最小testlocal修正与affectedFalse精准入口要求；fixed/必要minbuild/预算增量复审后仅报
+False exact1复验方案，当前不启动，不重True或整two。失败/cancel预算路径仍未触发。
 T175原round1只读消费已闭合：C:/AO-T175-newfitlab-4/validation-round1固定combo1a538db，
 producer8c5bb316/tests165a820；80181d9在producer上投影tests逐blob相同，1a仅fixture
 missile-first请求identity窄修，实际输入保留，src/spec对producer无diff。
