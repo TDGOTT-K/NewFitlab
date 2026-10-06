@@ -1,0 +1,8 @@
+D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\validation\T181-newfitlab-3\author\tests\NEngine.Integration.Tests\bin\Release\net10.0\NEngine.Integration.Tests.dll (.NETCoreApp,Version=v10.0)的测试运行
+以下测试可用:
+    NEngine.Integration.Tests.NativeFitting.BurstJammers.BurstJammerTests.Published_family_matches_the_frozen_eleven_real_types
+    NEngine.Integration.Tests.NativeFitting.BurstJammers.BurstJammerTests.Real_direct_skill_levels_preserve_source_cycle_and_all_bits(level: 1)
+    NEngine.Integration.Tests.NativeFitting.BurstJammers.BurstJammerTests.Real_direct_skill_levels_preserve_source_cycle_and_all_bits(level: 5)
+    NEngine.Integration.Tests.NativeFitting.BurstJammers.BurstJammerTests.Real_source_hull_roles_preserve_all_graph_bits(hull: 640)
+    NEngine.Integration.Tests.NativeFitting.BurstJammers.BurstJammerTests.Real_source_hull_roles_preserve_all_graph_bits(hull: 22436)
+    NEngine.Integration.Tests.NativeFitting.BurstJammers.BurstJammerTests.Full_graph_comparison_detects_a_real_one_bit_control
