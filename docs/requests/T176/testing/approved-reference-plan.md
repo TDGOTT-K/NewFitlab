@@ -28,7 +28,10 @@ Literal direct helper/API consumes, declared before new code use and fixed at or
   tests/NEngine.Integration.Tests/Host/Static/Ordinary/OrdinaryAssertions.cs: real pipeline identities.
 - tests/NEngine.Integration.Tests/Host/Static/Files/Ordinary/OrdinaryFileChecks.cs and
   tests/NEngine.Integration.Tests/Host/Static/Files/FileFixture.cs: real five-path entrances, input snapshots/bytes.
-- tests/NEngine.Integration.Tests/Cli/Ordinary/EmptyDroneBay/EmptyDroneBayProcess.cs: actual bounded CLI streams.
+- NEW tests/NEngine.Integration.Tests/Cli/Ordinary/EmptyDroneBay/ApprovedEmptyDroneBayProcess.cs:
+  Run(caseId,arguments), returning actual exit/stdout bytes/stderr bytes; independently drains both BaseStreams,
+  hashes/preserves original binary streams and runtime files with a bounded process timeout.
+  Original EmptyDroneBayProcess.cs stays unchanged and is no longer consumed by the repaired formal caller.
 - src/NEngine.Admission/EveStaticData/, NativeFitting/Input/, Instances/, Effects/, Qualification/, Graph/;
   src/NEngine.Host/Static/Ordinary/, Files/, Output/; src/NEngine.Cli/Program.cs: public real entrances/models.
 - Entire fixed published EmptyDroneBayReference/Approved/.bundle: manifest/root approvals, nine original
@@ -51,4 +54,4 @@ Proposed nonempty filters (Integration project, each timeout120):
 - FullyQualifiedName~EmptyDroneBay.ApprovedEmptyDroneBayCliTests
 
 Prepare and local Cli dev-build are prerequisites only after AO grants this package its own heavy slot.
-The fixed T174 Consumer repair run occupies the current slot; no T176 native operation starts concurrently.
+T174 processes stopped. Original ccce prepare/diagnostic build are preserved; new tests await a repaired-pin grant.
