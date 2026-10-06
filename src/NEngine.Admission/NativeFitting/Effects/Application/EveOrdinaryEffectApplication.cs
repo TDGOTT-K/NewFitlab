@@ -63,7 +63,7 @@ public static class EveOrdinaryEffectApplication
                 else if (state == EveOrdinaryEffectState.AppliedStatic)
                 {
                     var result = classification.Propulsion ?? classification.LocalSensorBoost
-                        ?? classification.WarpStabilizer
+                        ?? classification.WarpStabilizer ?? classification.LocalRepair ?? classification.EnergySource
                         ?? (classification.MissileDamageAttribute is { } attribute
                         ? new EveDeclarativeEffectResult(EveDeclarativeEffectPlan.ImperativeMissileSkill(
                             instances, data, item, effect, attribute), null, [])
