@@ -17,6 +17,29 @@ public sealed class WarpSourceBoundaryTests
     private const string Integral =
         "Explicit bounded integral strength required; only disruptor source strength may be zero.";
 
+    [Fact]
+    public void Paired_returned_analysis_metadata_refusals_preserve_independent_case_identity()
+    {
+        static WarpSourceFixture Create(bool active)
+        {
+            var files = new StaticDataFixture();
+            PropulsionFixture.Mutate(files, "dogmaEffects", 5934, row => row["name"] = "differentWarpSource");
+            PropulsionFixture.Value(files, 447, 1350, 0);
+            return new WarpSourceFixture("paired-metadata-name-" + active, files,
+                WarpSourceFixture.Request(files, 447, active: active));
+        }
+        using var first = Create(false);
+        using var second = Create(true);
+        Assert.NotSame(first.Data, second.Data); Assert.NotSame(first.Plan, second.Plan);
+        Assert.NotSame(first.Data.Records, second.Data.Records);
+        Assert.Equal(first.Data.Binding, second.Data.Binding);
+        Assert.Equal(first.Data.SubsetSha256, second.Data.SubsetSha256);
+        Assert.NotEqual(first.Plan.InputSha256, second.Plan.InputSha256);
+        Refusal(first, "EVE_WARP_METADATA", Metadata, "effects[5934]");
+        Refusal(second, "EVE_WARP_METADATA", Metadata, "effects[5934]");
+        first.Complete(); second.Complete();
+    }
+
     [Theory]
     [InlineData("name")] [InlineData("effectCategoryID")] [InlineData("durationAttributeID")]
     [InlineData("dischargeAttributeID")] [InlineData("rangeAttributeID")] [InlineData("distribution")]

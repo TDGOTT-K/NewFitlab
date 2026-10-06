@@ -23,6 +23,7 @@ parser.add_argument("--head", required=True)
 parser.add_argument("--filter")
 parser.add_argument("--expected-count", type=int)
 parser.add_argument("--capture-success", action="store_true")
+parser.add_argument("--fixture-cases", type=int)
 args = parser.parse_args()
 LIMIT = 256 * 1024 * 1024
 RUNTIME = ROOT / "docs/requests/T191/testing/runtime"
@@ -49,7 +50,7 @@ def bounded(command, run, environment, slot, baseline):
                     written = size(RUNTIME) - baseline + size(run)
                     if (run / "budget-exceeded.txt").exists():
                         reason = "fixture_prewrite_budget"
-                    elif written >= LIMIT - 16 * 1024 * 1024:
+                    elif written >= LIMIT - 64 * 1024 * 1024 or size(run) >= 32 * 1024 * 1024:
                         reason = "output_budget_safety_margin"
                     elif time.monotonic() - started >= 120:
                         reason = "timeout"
@@ -92,12 +93,13 @@ assert head() == args.head
 if args.action == "test":
     assert args.filter and args.filter.strip()
     assert args.expected_count and 1 <= args.expected_count <= 4
+    assert args.fixture_cases and 1 <= args.fixture_cases <= 4
 sdk, version = sdk_executable(ROOT)
 environment = checkout_environment(ROOT, sdk)
 environment["NENGINE_CAPTURE_SUCCESS"] = "1" if args.capture_success else "0"
 run = ROOT / "artifacts/T191" / (args.action + "-" + uuid.uuid4().hex)
 run.mkdir(parents=True)
-environment["T191_OUTPUT_LIMIT"] = str(192 * 1024 * 1024)
+environment["T191_OUTPUT_LIMIT"] = str(128 * 1024 * 1024)
 environment["T191_BUDGET_SIGNAL"] = str(run / "budget-exceeded.txt")
 command = [str(sdk), args.action, "tests/NEngine.Integration.Tests/NEngine.Integration.Tests.csproj",
            "-c", "Release", "-m:1", "--no-restore", "--nologo", "-v:minimal",
@@ -119,6 +121,7 @@ counts = []
 result.update(actual_head=args.head, head_after=head(), command=command, root=str(ROOT),
               sdk_version=version, free_before=free_before, free_after=shutil.disk_usage(ROOT).free,
               slot=str(slot.path), expected_count=args.expected_count, counts=counts,
+              fixture_cases=args.fixture_cases, fixture_limit_bytes=128 * 1024 * 1024,
               capture_success=args.capture_success, output_limit_bytes=LIMIT,
               runtime_new_bytes=size(RUNTIME) - baseline, run_bytes_before_receipt=size(run))
 (run / "result.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
