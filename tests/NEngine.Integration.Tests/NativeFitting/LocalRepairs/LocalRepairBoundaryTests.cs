@@ -22,7 +22,10 @@ public sealed class LocalRepairBoundaryTests
             f.Edit("dogmaEffects", f.Effect, r =>
                 r[field] = field == "modifierInfo"
                     ? new JsonArray(EffectFixture.Modifier(from: f.Amount, target: 9)) : JsonValue.Create(999));
-            f.Edit("typeDogma", type, r => Attribute(r, f.Amount)["value"] = -1d);
+            // A declared modifier gives the frozen partial-output path a known dependency set.
+            // Keep its repair payload valid so the later unconditional Project call cannot mask Validate.
+            if (field != "modifierInfo")
+                f.Edit("typeDogma", type, r => Attribute(r, f.Amount)["value"] = -1d);
             Failure(f, "EVE_REPAIR_METADATA", Metadata);
         });
 
