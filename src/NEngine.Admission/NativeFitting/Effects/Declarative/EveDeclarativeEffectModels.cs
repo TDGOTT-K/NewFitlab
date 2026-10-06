@@ -97,6 +97,11 @@ public sealed class EveDeclarativeEffectPlan
         AdmittedEveStaticData data, EveFitInstance source, EveEffectMetadata effect)
         => new(instances, data, source, effect, new List<EveDeclarativeEdge>());
 
+    // Only the validated pre-state local sensor branch can bind these six ordered ship edges.
+    internal static EveDeclarativeEffectPlan LocalSensorBoost(EveFitInstancePlan instances,
+        AdmittedEveStaticData data, EveFitInstance module, EveEffectMetadata effect)
+        => new(instances, data, module, effect, EveLocalSensorBoostExpansion.Edges(module));
+
     // Only ordinary dispatch's successful explicit propulsion binding selects this fixed producer.
     internal static EveDeclarativeEffectPlan Propulsion(EveFitInstancePlan instances, AdmittedEveStaticData data,
         EveFitInstance module, EveFitInstance ship, EveEffectMetadata effect)

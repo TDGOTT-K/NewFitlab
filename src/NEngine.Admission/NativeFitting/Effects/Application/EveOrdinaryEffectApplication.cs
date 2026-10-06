@@ -62,7 +62,8 @@ public static class EveOrdinaryEffectApplication
                         $"instances[{i}]/effects[{j}]", coverage.Count);
                 else if (state == EveOrdinaryEffectState.AppliedStatic)
                 {
-                    var result = classification.Propulsion ?? (classification.MissileDamageAttribute is { } attribute
+                    var result = classification.Propulsion ?? classification.LocalSensorBoost
+                        ?? (classification.MissileDamageAttribute is { } attribute
                         ? new EveDeclarativeEffectResult(EveDeclarativeEffectPlan.ImperativeMissileSkill(
                             instances, data, item, effect, attribute), null, [])
                         : classification.MissileSpecialization
