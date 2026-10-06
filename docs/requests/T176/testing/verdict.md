@@ -1,9 +1,12 @@
 # T176 independent test evidence
 
-Status: tests authored; preparation and execution are pending the AO heavy queue. No passed claim.
-This is development validation only; exact approved/accepted T174 remains required for formal differential/acceptance.
+Status: new approved-reference differential authored; native preparation/compile/execution awaits its own AO slot.
+Original development validation377/377 passed with zero skips in the preserved C176 validation-round1 checkout.
+It is inherited evidence, not a run of the new differential. No new formal differential PASS is claimed.
+Reference published manifest6f41b0e6 is approved decision1303; reference accepted and product acceptance pending.
 
-Effective card: `7926d2aaaccb5ca5f74c302ca34e20bd5dd355fc:docs/tasks/T176.md`.
+Effective governance:471793b920fa02680f692262c615c3f783d7b538 T176 card plus execution-contract;
+additional approved-reference role card95d34823c6be0f1f4566edd62b6502337afa6ab6.
 Fixed production: `0cb7c8694cbf6144abeaf984d86b8b269d02c574`.
 Composition: `fb5f5bef10df81c22a31e28dee8b3bcc96cdeb48`.
 Author test base after fixed T175 role consumption: `adc6003df1c3220d3b5811846b8058e1cb7c8681`.
@@ -40,9 +43,9 @@ Legacy migration map (all original samples and substantive checks retained):
 | EveOrdinaryStaticCliTests.Two_real_commands_keep_six_frozen_outcomes_full_sources_and_exact_host_bytes | Literal scope6/outcome6; all six-case semantics retained from fixed T173 inputs |
 
 T175 tests/output schema and shared FileFixture.Process are imported unchanged; no production edits.
-Original explicit Scope0–5/v1 byte tests remain intact. No reference recapture or unapproved T174 consumption.
+Original explicit Scope0–5/v1 byte tests remain intact. No reference recapture or moving-tree consumption.
 
-Planned nonempty dev-test filters, each with the original Integration project and120-second board budget:
+Original development filters (already passed; will not be rerun), each with the original Integration project:
 
 1. FullyQualifiedName~Host.Static.Ordinary.EmptyDroneBay
 2. FullyQualifiedName~Host.Static.Files.Ordinary.EmptyDroneBay
@@ -57,5 +60,42 @@ Planned nonempty dev-test filters, each with the original Integration project an
 11. FullyQualifiedName~Cli.Ordinary.OrdinaryPathTests
 12. FullyQualifiedName~Host.Static.Files.Ordinary.Ordinary
 
-No unchanged T175 filter or competing full suite will be run. Producer minimum Host/Cli compiles passed
-at the fixed production SHA, but independent test compilation and actual counts are still pending.
+No unchanged T175/development filter or competing full suite will be run. Producer compiles remain original.
+
+New reference source6e1ff663bc75b370c7f11a915f2a99dbb7b42cf7/basecf97c701e3f010a9d0c1eb2c99fde9bc50acc586
+is composed as exact5829-path modes/blobs onto original combo78c464174001606837019b505195de0490258d13.
+New formal test_basefe648ce2e3ec64277696761b828cca980aa8e512 records that inherited composition.
+Original test834f603c5e7b9a2475bc98688ae8e124427b4680/baseadc6003df1c3220d3b5811846b8058e1cb7c8681
+and repaired T175 mappings01301d21cbb52a0a5eea2f58fdf0bb9577922149/
+4c0f8dc079b436f088a27ca608642816693250f8 remain separate inherited roles.
+The original175 delivery8c5/1a538 lineage and both old93/377 proof trees remain untouched.
+
+Seven NEW literal files (all below the existing allowed Bay dirs):
+
+- Host/Static/Ordinary/EmptyDroneBay/ApprovedEmptyDroneBayFixture.cs
+- Host/Static/Ordinary/EmptyDroneBay/ApprovedEmptyDroneBayChecks.cs
+- Host/Static/Ordinary/EmptyDroneBay/ApprovedEmptyDroneBayWeapons.cs
+- Host/Static/Ordinary/EmptyDroneBay/ApprovedEmptyDroneBayHostTests.cs
+- Host/Static/Ordinary/EmptyDroneBay/ApprovedEmptyDroneBaySessionTests.cs
+- Host/Static/Files/Ordinary/EmptyDroneBay/ApprovedEmptyDroneBayFileTests.cs
+- Cli/Ordinary/EmptyDroneBay/ApprovedEmptyDroneBayCliTests.cs
+
+All have prefix tests/NEngine.Integration.Tests/. Original five Bay files/sixteen migrations remain exact objects.
+Own direct helper paths/APIs and fixed source identity are declared in approved-reference-plan.md before use.
+No T174 Consumer API is used. All nine original requests/derived31/manifest/control/source occurrences are checked.
+Both default Host modes and both real Files/CLI entrances compare approved Bay four fields/resources/weapon
+prefix/error/null/64bits, then full normal JSON bytes. Separate session tests prove true public admission,
+application/planner/CompileExpandedQualified/one session/Complete with actual six reads, repeat283/1271,
+units/PlanOrdinal/ReadIndex/source/closed Bay references and original Count352; overflow keeps true type/Message.
+Range failures retain original prefix, null Bay, stop after458 and block user publication. Mixed first error remains.
+No unproven unit/nonfinite public reachability or whole80-field new-engine equivalence is asserted.
+
+New nonempty Integration filters, sequential timeout120 only after explicit AO grant:
+
+- FullyQualifiedName~EmptyDroneBay.ApprovedEmptyDroneBayHostTests (planned10, not an executed count)
+- FullyQualifiedName~EmptyDroneBay.ApprovedEmptyDroneBaySessionTests (planned9, both modes each)
+- FullyQualifiedName~EmptyDroneBay.ApprovedEmptyDroneBayFileTests (planned9, both entrances each)
+- FullyQualifiedName~EmptyDroneBay.ApprovedEmptyDroneBayCliTests (planned9, both commands each)
+
+Prepare, Integration dev-build and validation-local Cli dev-build are prerequisite bounded commands.
+New code/test/validation SHAs will be delivered after commit; source/code identity maps accompany the handoff.
