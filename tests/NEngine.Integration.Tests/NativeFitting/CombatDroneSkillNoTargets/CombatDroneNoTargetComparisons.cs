@@ -65,9 +65,24 @@ internal static class CombatDroneNoTargetComparisons
         }
     }
 
-    internal static void Roots(CombatDroneObservation reference, AdmittedEveNativeQuery query)
-        => ReferenceProjection.Roots(new(reference.Analysis, reference.Snapshot, reference.BaseTraces,
-            reference.Failure?.Code), query);
+    internal static void Roots(CombatDroneObservation reference, AdmittedEveNativeQuery query,
+        EveNativeQueryEvaluation? evaluated = null)
+    {
+        if (evaluated is null)
+            ReferenceProjection.Roots(new(reference.Analysis, reference.Snapshot, reference.BaseTraces,
+                reference.Failure?.Code), query);
+        else
+        {
+            // Host has already made the ordered reload/session decisions; compare that released result.
+            Evaluation(reference, query, evaluated);
+            for (var i = 0; i < evaluated.Results.Count; i++)
+            {
+                var root = query.Queries[i]; var key = root.ItemId + "/" + root.AttributeId;
+                Assert.Contains(key, reference.Snapshot!.EvaluationKeys);
+                Assert.Equal(reference.BaseTraces![key].AttributeId, evaluated.Results[i].Definition!.Record.Id);
+            }
+        }
+    }
 
     internal static void Evaluation(CombatDroneObservation reference, AdmittedEveNativeQuery query,
         EveNativeQueryEvaluation actual)
@@ -88,13 +103,13 @@ internal static class CombatDroneNoTargetComparisons
         }
     }
 
-    internal static EveDeclarativeEffectPlan Empty(EveOrdinaryEffectPlan plan)
+    internal static EveDeclarativeEffectPlan Empty(EveOrdinaryEffectPlan plan, string source = "skill.24241")
     {
-        var expansion = Assert.Single(plan.Expansions, e => e.SourceId == "skill.24241" && e.EffectId == 1730);
+        var expansion = Assert.Single(plan.Expansions, e => e.SourceId == source && e.EffectId == 1730);
         Assert.Equal(EveDeclarativeEffectState.ResolvedNoTargets, expansion.State);
         Assert.Empty(expansion.Edges); Assert.Empty(expansion.SemanticBindings);
         Assert.Equal(1730, expansion.EffectSource.Id); Assert.NotEmpty(expansion.EffectSource.Sources);
-        var coverage = Assert.Single(plan.Coverage, c => c.SourceId == "skill.24241" && c.EffectId == 1730);
+        var coverage = Assert.Single(plan.Coverage, c => c.SourceId == source && c.EffectId == 1730);
         Assert.Equal(EveOrdinaryEffectState.ResolvedNoTargets, coverage.State);
         Assert.Equal(0, coverage.TargetCount); Assert.Null(coverage.Error); Assert.Same(expansion.EffectSource,
             coverage.EffectSource); return expansion;
@@ -133,7 +148,8 @@ internal static class CombatDroneNoTargetComparisons
         if (c.State == EveOrdinaryEffectState.ExternalSkillState)
             return "Trained level is an explicit pilot input; training progression is outside this projection.";
         // Unmodified frozen EveFitting.cs:673: this is a successful coverage scope, not an error.
-        if (c.EffectId == 1730 && c.TypeId == 24241 && c.CategoryId == 16
+        if (c.EffectId == 1730 && c.TypeId is 24241 or 33699 or 3441 or 23594
+            or 12484 or 12485 or 12486 or 12487 or 60515 && c.CategoryId == 16
             && c.State == EveOrdinaryEffectState.ResolvedNoTargets
             && (!c.EffectSource.Raw.TryGetProperty("modifierInfo", out var modifiers)
                 || modifiers.GetArrayLength() == 0))

@@ -93,23 +93,12 @@ public sealed class CombatDroneNoTargetBoundaryTests
         });
 
     [Fact]
-    public void Other_natural_1730_skill_stays_outside_this_native_capability()
-        => new CombatDroneNoTargetFixture().Check(f =>
+    public void Newly_supported_natural_1730_skill_uses_the_same_trusted_empty_contract()
+        => new CombatDroneNoTargetFixture(1, 33699).Check(f =>
         {
-            f.Request["skills"]!.AsObject().Remove("24241");
-            f.Request["skills"]!["33699"] = 1; f.Request["skills"]!["3436"] = 3;
-            f.Admit(); var reference = f.Observe();
-            Assert.Null(reference.Failure); Assert.Empty(reference.Analysis.Errors);
-            var frozen = Assert.Single(reference.Analysis.Coverage, c => c.EffectId == 1730);
-            Assert.Equal("resolved_no_targets", frozen.Status); Assert.Equal(0, frozen.MatchedTargets);
-            var actual = EveOrdinaryEffectApplication.CompileWithInstallation(f.Plan, f.Data); f.Actual = actual;
-            Assert.Null(actual.Plan); Assert.Equal("IMPERATIVE_EFFECT_ADAPTER_MISSING", actual.Error!.Code);
-            var row = Assert.Single(actual.Coverage, c => c.EffectId == 1730);
-            Assert.Equal("skill.33699", row.SourceId); Assert.Equal(EveOrdinaryEffectState.Unsupported, row.State);
-            Assert.Equal(actual.Coverage.ToList().IndexOf(row), actual.Error.CoverageIndex);
-            // Native scope is deliberately narrower than the frozen engine; do not manufacture positive targets.
-            Assert.Equal(reference.Analysis.Coverage.Select(c => (c.SourceId, c.EffectId, c.Name)),
-                actual.Coverage.Select(c => (c.SourceId, c.EffectId, c.Name)));
+            var (reference, plan, _) = CombatDroneNoTargetComparisons.Compare(f);
+            Assert.Empty(reference.Analysis.Errors); Assert.Empty(reference.Analysis.Warnings);
+            CombatDroneNoTargetComparisons.Empty(plan, "skill.33699");
         });
 
     [Fact]

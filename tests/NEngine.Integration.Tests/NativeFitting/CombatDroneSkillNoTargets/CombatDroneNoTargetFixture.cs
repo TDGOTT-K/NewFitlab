@@ -30,16 +30,37 @@ internal sealed class CombatDroneNoTargetFixture
     internal CombatDroneObservation? Observed { get; private set; }
     internal EveOrdinaryEffectResult? Actual { get; set; }
     internal string Output { get; } = Path.Combine(StaticDataFixture.Root,
-        "docs/requests/T180/testing/runtime", Guid.NewGuid().ToString("N"));
+        "docs/requests/T182/testing/runtime", Guid.NewGuid().ToString("N"));
 
-    internal CombatDroneNoTargetFixture(int level = 3)
+    internal CombatDroneNoTargetFixture(int level = 3, int type = 24241)
     {
         Assert.Equal(31, Files.Content.Count);
         foreach (var (path, bytes) in Files.Content)
             Assert.Equal(bytes, ReadQualified("original/files/" + path));
         var name = level == 0 ? "baseline" : "natural-level" + level;
         Request = JsonNode.Parse(ReadQualified("requests/" + name + ".json"))!.AsObject();
+        if (type != 24241)
+        {
+            Request["skills"]!.AsObject().Remove("24241"); Train(type, level, []);
+        }
         Assert.Empty(Request["drones"]!.AsArray()); Assert.Empty(Request["fighters"]!.AsArray());
+    }
+
+    private void Train(int type, int level, HashSet<int> visited)
+    {
+        var skills = Request["skills"]!.AsObject(); var key = type.ToString();
+        skills[key] = Math.Max(skills[key]?.GetValue<int>() ?? 0, level);
+        if (!visited.Add(type)) return;
+        var rows = Files.Content.Where(p => Path.GetFileName(p.Key) == "typeDogma.jsonl")
+            .SelectMany(p => StaticDataFixture.Lines(p.Value)).Select(l => JsonNode.Parse(l)!.AsObject())
+            .Where(r => r["_key"]!.GetValue<int>() == type).ToArray();
+        Assert.NotEmpty(rows); Assert.All(rows, row => Assert.True(JsonNode.DeepEquals(rows[0], row)));
+        var values = rows[0]["dogmaAttributes"]!.AsArray().ToDictionary(
+            a => a!["attributeID"]!.GetValue<int>(), a => a!["value"]!.GetValue<double>());
+        foreach (var (required, minimum) in new[] { (182, 277), (183, 278), (184, 279),
+            (1285, 1286), (1289, 1287), (1290, 1288) })
+            if (values.TryGetValue(required, out var id) && id != 0)
+                Train((int)id, (int)values[minimum], visited);
     }
 
     internal static byte[] ReadQualified(string relative)
@@ -150,7 +171,7 @@ internal sealed class CombatDroneNoTargetFixture
         var source = new SdeSourceLock
         {
             Dataset = "eve-online-sde", BuildNumber = 3503375, ReleaseDate = "2026-09-10T11:09:04Z",
-            Format = "jsonl-zip", SourceUrl = "https://example.invalid/t180-independent-fixture",
+            Format = "jsonl-zip", SourceUrl = "https://example.invalid/t182-independent-fixture",
             ReleaseMetadataUrl = "https://example.invalid/fixture", Bytes = new FileInfo(archive).Length,
             Sha256 = SdeCompiler.FileHash(archive), ZipEntries = read.Entries.Count,
             ExpandedBytes = read.Entries.Sum(e => e.Length),
