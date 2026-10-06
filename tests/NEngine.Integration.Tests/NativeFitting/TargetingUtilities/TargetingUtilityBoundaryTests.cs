@@ -34,7 +34,8 @@ public sealed class TargetingUtilityBoundaryTests
             f.Edit("dogmaEffects", f.Effect, r => r[field] = field == "name" ? JsonValue.Create("wrong-name")
                 : field.EndsWith("Chance") || field.StartsWith("is") || field == "disallowAutoRepeat"
                     ? JsonValue.Create(true) : JsonValue.Create(999));
-            Value(f, 6, -1); Failure(f, "TARGETING_UTILITY_METADATA", Metadata);
+            Value(f, 6, -1); Failure(f, "TARGETING_UTILITY_METADATA", Metadata,
+                stateFailure: field == "effectCategoryID");
         });
 
     [Theory]
@@ -55,8 +56,23 @@ public sealed class TargetingUtilityBoundaryTests
     public void Direct_skill_and_family_are_required(int type)
         => new TargetingUtilityFixture(type).Check(f =>
         {
-            f.Edit("types", type, r => r["groupID"] = 20);
+            f.Edit("types", type, r => r["groupID"] = 38);
             f.Edit("dogmaEffects", f.Effect, r => r["name"] = "wrong-name");
+            Failure(f, "TARGETING_UTILITY_METADATA", Metadata);
+        });
+
+    [Theory]
+    [InlineData(581)] [InlineData(1182)] [InlineData(4250)]
+    public void Missing_direct_prerequisite_is_an_independent_admitted_control(int type)
+        => new TargetingUtilityFixture(type).Check(f =>
+        {
+            f.Edit("typeDogma", type, r =>
+            {
+                var attributes = r["dogmaAttributes"]!.AsArray();
+                var ids = new[] { 182, 183, 184, 1285, 1289, 1290 };
+                foreach (var value in attributes.Where(a => ids.Contains(a!["attributeID"]!.GetValue<int>())).ToArray())
+                    attributes.Remove(value);
+            });
             Failure(f, "TARGETING_UTILITY_METADATA", Metadata);
         });
 
@@ -168,17 +184,26 @@ public sealed class TargetingUtilityBoundaryTests
         => Failure(f, "TARGETING_UTILITY_ATTRIBUTE",
             "Explicit finite source parameter with correct unit required: module.utility/" + attribute, attribute);
 
-    private static void Failure(TargetingUtilityFixture f, string code, string detail, int? attribute = null)
+    private static void Failure(TargetingUtilityFixture f, string code, string detail, int? attribute = null,
+        bool stateFailure = false)
     {
         f.Admit(); var reference = f.Observe(); var actual = TargetingUtilityComparisons.Native(f);
         Assert.Equal("EVE_COMPILE_COVERAGE", reference.Failure!.Code);
-        Assert.Null(actual.Plan); Assert.Equal(code, actual.Error!.Code);
+        Assert.Null(actual.Plan);
         TargetingUtilityComparisons.Coverage(reference.Analysis, actual);
         var row = Assert.Single(actual.Coverage, c => c.SourceId == "module.utility" && c.EffectId == f.Effect);
         Assert.Equal(EveOrdinaryEffectState.Unsupported, row.State); Assert.Null(row.TargetCount);
-        Assert.Same(actual.Error, row.Error); Assert.Equal(actual.Coverage.ToList().IndexOf(row),
-            actual.Error.CoverageIndex); Assert.Equal(EveOrdinaryEffectFailure.Declaration, actual.Error.Category);
-        var declaration = Assert.IsType<EveDeclarativeEffectError>(actual.Error.Declaration);
+        var error = Assert.IsType<EveOrdinaryEffectError>(row.Error); Assert.Equal(code, error.Code);
+        if (stateFailure)
+        {
+            Assert.Equal("MODULE_ACTIVE_STATE_UNRESOLVED", actual.Error!.Code);
+            Assert.Equal(EveOrdinaryEffectFailure.State, actual.Error.Category);
+            Assert.Null(actual.Error.Declaration); Assert.Null(actual.Error.CoverageIndex);
+        }
+        else Assert.Same(actual.Error, error);
+        Assert.Equal(actual.Coverage.ToList().IndexOf(row), error.CoverageIndex);
+        Assert.Equal(EveOrdinaryEffectFailure.Declaration, error.Category);
+        var declaration = Assert.IsType<EveDeclarativeEffectError>(error.Declaration);
         Assert.Equal(code, declaration.Code); Assert.Equal(detail, declaration.Detail);
         Assert.Equal(attribute is null ? $"effects[{f.Effect}]" : "module.utility/" + attribute, declaration.Path);
         Assert.Null(declaration.ModifierIndex);

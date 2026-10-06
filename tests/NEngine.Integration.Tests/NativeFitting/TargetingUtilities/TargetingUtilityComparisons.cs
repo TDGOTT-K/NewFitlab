@@ -88,10 +88,11 @@ internal static class TargetingUtilityComparisons
         }
     }
 
-    internal static void NoTargetEdges(TargetingUtilityFixture f, EveOrdinaryEffectPlan plan)
+    internal static void NoTargetEdges(TargetingUtilityFixture f, EveOrdinaryEffectPlan plan, bool active = true)
     {
         var row = Assert.Single(plan.Coverage, c => c.SourceId == "module.utility" && c.EffectId == f.Effect);
-        Assert.Equal(EveOrdinaryEffectState.OutsideStaticProjection, row.State); Assert.Null(row.TargetCount);
+        Assert.Equal(active ? EveOrdinaryEffectState.OutsideStaticProjection
+            : EveOrdinaryEffectState.InactiveState, row.State); Assert.Null(row.TargetCount);
         Assert.Null(row.Error);
         Assert.DoesNotContain(plan.Expansions, e => e.SourceId == "module.utility" && e.EffectId == f.Effect);
         Assert.Same(f.Data.Effects.Single(e => e.Record.Id == f.Effect).Record, row.EffectSource);

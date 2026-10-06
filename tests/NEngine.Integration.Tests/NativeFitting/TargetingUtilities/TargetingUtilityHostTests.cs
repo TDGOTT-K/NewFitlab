@@ -43,7 +43,7 @@ public sealed class TargetingUtilityHostTests
                 TargetingUtilityComparisons.Evaluation(reference, query, evaluation);
                 ReferenceProjection.Edges(reference.Snapshot, query);
                 completed.AddRange(query.Queries.Select(q => q.ItemId + "/" + q.AttributeId));
-                TargetingUtilityComparisons.NoTargetEdges(f, f.Actual!.Plan!);
+                TargetingUtilityComparisons.NoTargetEdges(f, f.Actual!.Plan!, active);
                 Assert.Equal(StaticDataFixture.Hash(f.Input), query.InputSha256);
                 Assert.Equal(f.Data.Binding, query.Binding); Assert.Equal(f.Data.SubsetSha256, query.SubsetSha256);
                 Assert.Equal(f.Data.SourceManifestSha256, query.SourceManifestSha256);
