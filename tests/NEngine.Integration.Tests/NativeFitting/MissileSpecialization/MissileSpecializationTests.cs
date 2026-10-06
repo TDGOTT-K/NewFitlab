@@ -24,7 +24,7 @@ public sealed class MissileSpecializationTests
         var plan = MissileSpecializationChecks.Complete(fixture, expected);
         MissileSpecializationChecks.Specialization(fixture, plan, expected, 20211, targets);
         Assert.Equal(targets == 0 ? "resolved_no_targets" : "applied_static",
-            Assert.Single(expected.Analysis.Coverage.Where(c => c.EffectId == 1851)).Status);
+            Assert.Single(expected.Analysis.Coverage, c => c.EffectId == 1851).Status);
         Assert.Empty(fixture.Plan.Diagnostics);
     }
 
@@ -58,7 +58,7 @@ public sealed class MissileSpecializationTests
         var changedSource = expected.BaseTraces!["skill.20211/293"];
         Assert.Contains(changedSource.Steps, step => step.EffectId == 999999);
         var target = expected.BaseTraces["module.launcher1/51"];
-        var specialization = Assert.Single(target.Steps.Where(step => step.EffectId == 1851));
+        var specialization = Assert.Single(target.Steps, step => step.EffectId == 1851);
         StaticDataFixture.Bits(changedSource.Value, specialization.SourceValue);
         var query = MissileSpecializationChecks.Query(plan, [new("module.launcher1", 51), new("skill.20211", 293)]);
         ReferenceProjection.Roots(expected, query); MissileSpecializationChecks.Explain(query, expected);
