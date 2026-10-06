@@ -26,7 +26,18 @@ Exact restoration4a9875a delta has99 paths. Bounded literal Git tree comparisons
 4a9875a and current007c72f match all99 mode/type/blob entries; physical paths99/99 exist, mismatch0.
 Legitimate new197 source/test projection is outside these restored99 paths. No runtime scan/GB hash.
 
-Capacity runner007c uses monitored cumulative build/runtime/run/log/TRX with192MiB guard and64MiB
-stop reserve below256MiB, free1GiB and the existing Job. Cancellation remains untriggered/unverified.
-Its old four-field TRX helper needs exact executed1/all counters/missing-malformed rejection before
-the conditionally authorized natural1+controlled1, total2/120s/cumulative256MiB. No116 execution.
+Additional hidden3 paths restored at5c9edaa and overlap9 atabf636c were checked only within these12
+literal paths: f572 to8ef8b24 mode/type/blob equal12/12, physical existence12/12. Production src/spec
+remain exactlyf8bb; Recording remains1b98, with only previously reviewed cache/store-use evidence in
+NullifierFixture. No restored legacy helper overlaps Nullifiers. The earlier99-path review is retained.
+Actual abf build30d98c0 exit0/non-timeout6.984s, zero warnings/errors/sourceSame; two discovery-only
+receipts list-naturalbc838 and list-controlleddfc5 each select exactly one original method. Earlier
+007c missing-helper build and dc793 overlapping-helper build remain actual compile FAIL, not native.
+
+Capacity runnerdc793 monitors cumulative build/runtime/run/log/TRX every0.1s with192MiB guard and64MiB
+stop reserve below256MiB, free1GiB and the existing Job. Complete total/executed/passed must equal1;
+all failure/skip/abort/error/pending counters must be present integer zero, malformed/missing rejected.
+Cancellation remains untriggered/unverified, polling is not an arbitrary-output strict prewrite bound.
+Bounded review PASS permits only AO1's original exact natural58919 activeTrue and controlled
+Missing_direct_sourced_skill methods, one each/120s/cumulative256MiB through normal queue. Native
+execution is still pending here; no116 execution and197 is excluded from191–195 stage.

@@ -70,4 +70,24 @@ Latest5ef06d2 exact single Fact calls the original Natural_sources_match_full_pu
 current grant. AO1 authorizes only this natural1/capture/expected1/fixture-cases1/120s/256MiB run.
 Original build293e00 receipt/log independently read: actual/head_after5ef06d22, exit0/non-timeout6.797s,
 zero warnings/errors, runtime_new_bytes0. Selector fixed blob4e913fd34214296e3369416ecb28b989cd9872db.
-Static bounded delta PASS; actual natural measure remains pending, does not close cross-case or full117.
+Static bounded delta PASS. Actual5ef single c721/index705aec5 is1/1PASS/7.078s with68271632B output;
+independent read-only link audit passes4656Records/27069record links/5Data links, no expanded writes.
+
+Pair selectord177 invokes only two existing Natural(447,true/false,2) rows with full original assertions;
+minbuild7cb16d exit0/8.031s/zero warnings/errors. Metadata343578 binds original c4f360 test/result/log/TRX:
+actual/head_afterd177, exact2 executed/passed and all failure/skip/abort/error counters0, exit0/non-timeout
+8.079s, slot5e5ab9 finished/errornull. Both actual row outputs have ProcessId43052; runtime boundaries
+131695671→147982191→164276313 prove second-case increment16294122B after first16286520B.
+Physical case lengths independently equal those increments; runtime32580642B plus run8082B=32588724B.
+Read-only audit executed independently on both current cases:4656orderedRecords,27069/27064record links,
+fiveData links each, all SHA/length/index/pointer/table/id equal; no expanded files written. Records
+35347631B andData8283834B resolve to the same complete physical blobs, store identities use same
+directory/contentkey/archiveSHA. Shared current41blobs/94170826B match the fixed unchanged-before/after
+index. Worker4's archived-true comparison retains complete field/order/null/bits; worker2 does not claim
+an independent C comparison. The optional archived-false DataFileNotFound is a preserved read-only
+audit failure; current false link audit independently passes. Live per-case Data/Record Same assertions
+execute; no cross-case live NotSame assertion or cancellation was tested.
+
+AO1's next conditional scope is only the existing rangeAttributeID metadata,1350unit,1470missing and
+civilian105zero cases, with exact selector/monitor/storage-delta review before execution. Full117,
+remaining refusal/absence paths and stage191–195 remain unclosed; no broader native/store resume.
