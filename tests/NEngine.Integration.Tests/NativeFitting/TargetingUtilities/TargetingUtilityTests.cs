@@ -26,7 +26,9 @@ public sealed class TargetingUtilityTests
             {
                 var online = plan.Expansions.Where(e => e.SourceId == "module.utility" && e.EffectId == 118);
                 Assert.Equal(state != 0 ? 1 : 0, online.Count());
-                if (state != 0) Assert.Single(Assert.Single(online).Edges);
+                if (state != 0)
+                    Assert.Equal(new[] { (237, 76, 4), (242, 79, 4), (235, 192, 2) },
+                        Assert.Single(online).Edges.Select(e => (e.SourceAttribute, e.TargetAttribute, e.Operation)));
             }
         });
 
