@@ -1,6 +1,8 @@
-# T196 prepared tests
+# T196 bounded natural verification
 
-Test/source execution pin: `36ba6fd4039ced53e5b3509ca483afe3a93f740f`.
+Repaired test pin: `f4c27b1a5e09b2a8620db64eda036f2d3e40623b`.
+Execution: `8e982e2063bd8cec94ab3c054ca871921ef1c670`; runner is exact `4757197`.
+Effective repaironce card: `dd6b70cdb824ccaa00120bc8407a3908bbea52c3`.
 Read-only producer: `14f47e0039ab96afe0b958cd202274b4b645b55b`.
 Helper mode100644/blob131a5ac434f220d3d5426f981ae5f024f1f52d6b and spec
 mode100644/blob4bc98424f1e73b971936d93c0f7278c239c8e5e7 match producer exactly.
@@ -12,7 +14,7 @@ Five dedicated mode100644 test blobs:
 | --- | --- |
 | BurstJammerBoundaryTests.cs | c9d5059a8179e165c2dbd0124bb506d21b90b90e |
 | BurstJammerComparisons.cs | d3ed40944aca7c1bc14b3eae8043b8521a8f1ea1 |
-| BurstJammerFixture.cs | c44490a8315f2c9d0448fba90e7e147e3aabbf5f |
+| BurstJammerFixture.cs | 11ba8db28646a127247cbfc634e21a78e9b4d413 |
 | BurstJammerHostTests.cs | acdb593fcecb0ca18c0c82c0786b553f3a3db180 |
 | BurstJammerTests.cs | 224d6a8291333ee13a9502eda2e7bc8de79739f9 |
 
@@ -26,22 +28,37 @@ All commands used the ordinary heavy queue, Windows Job, <=120s timeout and live
 | discover-boundary-46cc65bb494645ddba4b5728a1506f71 | nonexecuting discovery66, 2.750s |
 | discover-host-f4a15892b81e4b6591917c3bce7f458f | nonexecuting discovery14, 2.734s |
 | discover-natural-one-9f0b34f9332b4eca9fd187fdd5f051ba | exact single-case discovery1, 2.672s |
+| build-natural-one-b303e9ce35d440a9b4c39d7e0df4fced | repaired f4 build exit0, 8.688s, zero warnings/errors |
+| ../repair-runs/discover-8cab384e87db40a5b84b85ff2b3da155 | nonexecuting repaired discovery1, 2.797s |
 
 Initial pin15c22d8 build-de7b9ea796794a4db001760519e1594b failed6.984s with two compiler
 errors from a nonexistent query method and dependent overload resolution. Its original log/receipt remains.
 The corrected source uses the existing Evaluate method and retains the one-bit negative assertion.
 
-No native test ran, no TRX test count or product PASS is claimed, and no controlled store was created.
-The preparation ledger after all receipts is 9,747,592B: task files91,354B plus both changed-build charges
-9,656,238B. This snapshot precedes this verdict's own bytes, which remain part of subsequent accounting.
-Successful discovery did not exercise failure serialization, shared quota, automatic exception capture,
-Host multiPlan capture or Job cancellation. Polling is a sampled guard, not a mathematical write bound.
-Git may normalize CRLF logs/JSON; their physical originals remain at the recorded paths.
+Actual repaired singleton receipt is `repair-runs/test-e2d585fe89ff4e248ff9210d0076b387/result.json`.
+The original Natural method executed type580/activeTrue/hotFalse/onlineTrue, hull638: strict TRX total,
+executed and passed each1, every failure/skip/error counter0, exact singleton name, exit0 in5.703s.
+Source and all five binary hashes are identical before/after; no timeout, stop, capture-error or incomplete marker.
+Slot5be2382c805e4ac88db317142b577932 is finished; parent PID42316 and child49544.
+Frozen public Compile/direct and exported EvaluateBase, native CompileExpanded plus Evaluate/Explain fullroots,
+64bits,AST/edges,source identity and repaired skill280/declared-state assertions executed. Success emitted no
+runtime diagnostic or store; frozen fullstore remained read-only.
+No other natural, boundary, controlled or Host native case ran; this result is not full candidate acceptance.
 
-Proposed first native scope, not yet granted: existing Natural method, type580/activeTrue/hotFalse/onlineTrue,
-original hull638, expected1. The precise selector already discovers only that case; unmodified fullstore is
-read-only and estimated new success store count0. A task-specific execution runner and budget review are
-still required before native. Proposed run output monitor64MiB, capture allocation64MiB shared process,
-stop/receipt reserve64MiB and total task ceiling256MiB; failure capture may be partial on quota/IO failure.
-Controlled/Host scope needs measured union-store accounting and separate authorization.
+The original first attempt23c7/a6dadf41 remains1FAIL/24.078s, frozen skill coverage rejected before Native.
+It supplemented28164 requirements without training them. The minimal repair follows frozen
+StaticBurstJammerTests.Fit580/638 and DroneCarrierTests.Train's real12-skill closure to5, described in
+`repair-plan.md`. No skill diagnostic, numerical comparison, query assertion or producer behavior was relaxed.
+The original48,408,565B capture and raw receipt remain unchanged. Its31 inputs/6423Records/15836links
+were independently checked; Actual and Host are null. That capture covers admission/public failure only.
+
+Repair launch ledger was67,889,730B, free26,178,277,376B. New runtime0B + log631B + TRX3436B =4067B;
+its receipt8653B is additional, yielding67,902,450B before this verdict update. Prior build charges19,303,464B,
+all original failures, logs and receipts remain counted; later task-local documentation also counts at launch.
+64MiB shared capture and sampled run guard,64MiB stop reserve and256MiB cumulative accounting were retained.
+The1MiB receipt amount is planning, not a separate write cap; polling is not a mathematical global upper bound.
+Success did not trigger shared quota, failure capture, timeout or Job cancellation. Nonnull ActualPlan/Host
+multiPlan failure capture remains untested. Git can normalize CRLF logs/JSON; physical originals are retained.
+
+The explicitly authorized repaironce has been consumed. No automatic third attempt or additional native scope.
 T197 B4/affected1/original failure/two capacity cases are preserved; Host/Metadata/Attribute stay held.

@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="5c5a1b75-c1cc-4df0-bab7-01b7acba9d3c" name="23779@TDGOTT 2026-10-07 05:17:49" runUser="TDGOTT\23779" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-10-07T05:17:49.2453147+08:00" queuing="2026-10-07T05:17:49.2453149+08:00" start="2026-10-07T05:17:44.2992269+08:00" finish="2026-10-07T05:17:49.2491196+08:00" />
+  <TestSettings name="default" id="6714878d-57fc-4e62-ab21-4ae2178f0491">
+    <Deployment runDeploymentRoot="23779_TDGOTT_2026-10-07_05_17_49" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="e5054666-77f3-460c-9d7d-1eea58ccde24" testId="1b0f715c-d9bf-80fd-3001-d8ef88a29286" testName="NEngine.Integration.Tests.NativeFitting.BurstJammers.BurstJammerTests.Natural_both_public_entries_match_all_roots_bits_AST_and_sources(type: 580, active: True, hot: False, online: True)" computerName="TDGOTT" duration="00:00:02.5721556" startTime="2026-10-07T05:17:46.5364816+08:00" endTime="2026-10-07T05:17:49.1174832+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e5054666-77f3-460c-9d7d-1eea58ccde24" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="NEngine.Integration.Tests.NativeFitting.BurstJammers.BurstJammerTests.Natural_both_public_entries_match_all_roots_bits_AST_and_sources(type: 580, active: True, hot: False, online: True)" storage="d:\ai\workspaces\orchestratorpilot\newfitlab\state\validation\t181-newfitlab-3\author\tests\nengine.integration.tests\bin\release\net10.0\nengine.integration.tests.dll" id="1b0f715c-d9bf-80fd-3001-d8ef88a29286">
+      <Execution id="e5054666-77f3-460c-9d7d-1eea58ccde24" />
+      <TestMethod codeBase="D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\validation\T181-newfitlab-3\author\tests\NEngine.Integration.Tests\bin\Release\net10.0\NEngine.Integration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="NEngine.Integration.Tests.NativeFitting.BurstJammers.BurstJammerTests" name="Natural_both_public_entries_match_all_roots_bits_AST_and_sources" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="1b0f715c-d9bf-80fd-3001-d8ef88a29286" executionId="e5054666-77f3-460c-9d7d-1eea58ccde24" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="1" executed="1" passed="1" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.12)&#xD;
+[xUnit.net 00:00:00.23]   Discovering: NEngine.Integration.Tests&#xD;
+[xUnit.net 00:00:01.61]   Discovered:  NEngine.Integration.Tests&#xD;
+[xUnit.net 00:00:01.81]   Starting:    NEngine.Integration.Tests&#xD;
+[xUnit.net 00:00:04.49]   Finished:    NEngine.Integration.Tests (ID = 'f399883151c7bc1dd12298f7b3f5b89322673e62c22ef70a4cd70674130f8386')&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>
