@@ -1,6 +1,7 @@
 using System.Text.Json.Nodes;
 using NEngine.Admission.NativeFitting;
 using NEngine.Core;
+using NEngine.Core.Data;
 using NEngine.Core.Dogma;
 using NEngine.Integration.Tests.EveStaticData;
 using NEngine.Integration.Tests.NativeFitting.Propulsion;
