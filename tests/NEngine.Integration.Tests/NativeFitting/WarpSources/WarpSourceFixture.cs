@@ -10,7 +10,7 @@ using NEngine.Integration.Tests.NativeFitting.Input;
 using NEngine.Integration.Tests.NativeFitting.Propulsion;
 using Xunit;
 
-namespace NEngine.Integration.Tests.NativeFitting.WarpSource;
+namespace NEngine.Integration.Tests.NativeFitting.WarpSources;
 
 internal sealed class WarpSourceFixture : IDisposable
 {

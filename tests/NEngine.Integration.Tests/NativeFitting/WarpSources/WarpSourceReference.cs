@@ -9,7 +9,7 @@ using NEngine.Integration.Tests.NativeFitting.Propulsion;
 using NEngine.Integration.Tests.NativeFitting.Reference;
 using Xunit;
 
-namespace NEngine.Integration.Tests.NativeFitting.WarpSource;
+namespace NEngine.Integration.Tests.NativeFitting.WarpSources;
 
 internal sealed record WarpSourceObserved(EveFitAnalysis? Analysis, EveFittingGraphSnapshot? Snapshot,
     IReadOnlyDictionary<string, DogmaTrace>? Traces, Exception? AnalyzeFailure, Exception? CompileFailure,
