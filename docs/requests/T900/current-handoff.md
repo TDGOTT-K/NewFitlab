@@ -98,7 +98,12 @@ Import预算退款增量有界review后执行；不全117、不更改旧52FAIL/�
 1828a45修复，SuccessRecordIdentity严格Same/index/table/id/SHA且明确persisted=false/无假file链接，
 public有序diagnostics/Compile拒绝/native有序诊断全保，无Plan/Data展开，失败完整capture不变。
 build08ad实际1828同head/7.140s/exit0/零warnerr/runtime0/slotfinished，2有界reviewPASS已直送4，
-仅原四row一次normalqueue/expected4/capture0/120s/256MiB实时192guard+32run；当前未冒nativePASS。
+仅原四row一次normalqueue/expected4/capture0/120s/256MiB实时192guard+32run；actual1828/test8735
+原result/log/TRX/slot实核4executed4PASS12.766s exit0/non-timeout/samehead/zeroFailSkip，PID48328。
+runtime33849870B+run12103B=33861973B；三refusal完整public/native56orderedrows/ErrorsWarnings空/
+Compile EVE_COMPILE_COVERAGE/nullDetailsIssues/Native原Reason与noPlan已达；civilian105zero原
+fullroots/graph/bits及absence/default/noSkill原断言执行。四mutation各独立storeKey/zipSHA核同；
+success记录完整RecordsData实际SHA/bytes但persisted=false，不冒raw还原或full117/取消/全52闭合。
 197新增hidden3+overlap9精确f572 mode/blob及physical12/12已独立核，99原审查不重复。
 8ef保producerf8bb/Recording1b98完整Plan/null/Data一次links；abf build6.984s零警告错误，
 两discovery各精准1。dc793 runner全executed计数门槛已审；实际8ef/a945两run原回执/TRX/slot实核：
@@ -106,5 +111,7 @@ natural774ec1/1PASS6.000s+controlled2132201/1PASS6.719s/exit0/non-timeout/source
 natural只132B use；controlled一store8331560B+zip1120878B+use4653B，无Data/app成功dump，
 两test总9477758B；含此前保留build/discovery/最终receipt累计22385730B。未guard/cancel/真实失败capture。
 累计256MiB实时192guard/64余量/free1GiB/120s范围仅两例，剩114/Host不冒PASS，不进191–195。
-原compileFAIL全保，197未集成/接受，不重复这两例。
+原compileFAIL全保，197未集成/接受，不重复这两例。AO1下步仅授权3准备剩Natural8/Host16
+精准discovery及新增runner/预算，经2有界reviewPASS每命令120s/两组合计256MiB，预算不足仅Natural8；
+原twoPASS不重跑，Metadata42/Attribute49仍hold，197仍不进191–195。
 T198/T200/新fullstage仍hold；新范围只消费各自真实回执，不把窄PASS推成全面恢复。
