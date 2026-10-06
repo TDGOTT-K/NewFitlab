@@ -203,6 +203,14 @@ main docs/tasks及docs/plan/tasks.json无T191/T196/T197条目，T175写域不覆
 全部T191新metadata/control（含3b688新absence2）暂停，之前条件grant不能替代正式任务写域。
 恢复须先建立前瞻性窄任务scope/owner及固定依赖，不追认旧执行；此轮未新建包或卡。
 196虽协调归3仍须先对齐正式卡权限，不凭旧树角色启动。历史源码/失败/receipt均保原身份。
+T900 forward-only task-scope repair effective at this commit: docs/tasks/T191.md, T196.md, T197.md and
+matching docs/plan/tasks.json entries now define the sole current owners/write domains. T191=owner4 existing
+T178-newfitlab-4/author, tests only existing NativeFitting/WarpSources paths plus docs/requests/T191/testing;
+producer39e421bb read-only. T196=owner3 existing T181-newfitlab-3/author, tests only dedicated
+NativeFitting/BurstJammers plus docs/requests/T196/testing; producer14f47e00 read-only, preparation/min-build
+only and native not authorized. T197=owner3 same author tree, seven existing Nullifiers test/recording paths
+plus docs/requests/T197/testing; producerf8bb712 read-only, B4 complete and Host/Metadata/Attribute execution held.
+No source/API/runner/oracle/input/cache writes are granted; old evidence and failures are not retro-registered.
 T175原round1只读消费已闭合：C:/AO-T175-newfitlab-4/validation-round1固定combo1a538db，
 producer8c5bb316/tests165a820；80181d9在producer上投影tests逐blob相同，1a仅fixture
 missile-first请求identity窄修，实际输入保留，src/spec对producer无diff。

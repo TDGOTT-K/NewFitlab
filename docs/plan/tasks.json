@@ -200,6 +200,170 @@
     "suites": ["build", "dotnet", "handoff"]
   },
   {
+    "id": "T191",
+    "coordination": "ao",
+    "kind": "execution",
+    "work_kind": "reference",
+    "title": "Warp source absence controls",
+    "ao_scope": {
+      "owner": "newfitlab-4",
+      "author_tree": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/validation/T178-newfitlab-4/author",
+      "producer_pin": "39e421bb50c5b766e140db04808bb6a47b8ab8ef",
+      "test_pin": "3b68897747d77382e8cda0f7c75d7a3993e5dd2d",
+      "forward_only": true,
+      "native_scope": "two absence controls after bounded review; no original117/fullstage"
+    },
+    "depends": [],
+    "card": "docs/tasks/T191.md",
+    "read": [
+      "AGENTS.md",
+      "LEDGER.json",
+      "docs/WORKFLOW.md",
+      "docs/START.md",
+      "docs/COORDINATOR.md",
+      "docs/tasks/T191.md",
+      "docs/tasks/T900-coordination.md",
+      "tests/NEngine.Integration.Tests/NativeFitting/WarpSources/WarpSourceAbsenceTests.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/WarpSources/WarpSourceReference.cs",
+      "docs/specs/native-ordinary-warp-disruption-sources.md",
+      "docs/specs/native-fit-instances.md",
+      "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectApplication.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectDispatch.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/Declarative/EveDeclarativeEffectModels.cs",
+      "docs/requests/T900/current-handoff.md"
+    ],
+    "oracle_read": [
+      "oracle/raw/src/src/NEngine.Core/Dogma/EveFitting.cs",
+      "oracle/raw/src/src/NEngine.Core/Dogma/EveDogmaAttributes.cs"
+    ],
+    "write": [
+      "tests/NEngine.Integration.Tests/NativeFitting/WarpSources/WarpSourceAbsenceTests.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/WarpSources/WarpSourceBoundaryTests.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/WarpSources/WarpSourceBudget.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/WarpSources/WarpSourceEvidence.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/WarpSources/WarpSourceFixture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/WarpSources/WarpSourceHostTests.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/WarpSources/WarpSourceRecordingTests.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/WarpSources/WarpSourceReference.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/WarpSources/WarpSourceStorage.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/WarpSources/WarpSourceTests.cs",
+      "docs/requests/T191/testing/"
+    ],
+    "outputs": [
+      "tests/NEngine.Integration.Tests/NativeFitting/WarpSources/WarpSourceAbsenceTests.cs",
+      "docs/requests/T191/testing/absence-selection.json",
+      "docs/requests/T191/testing/verdict.md"
+    ],
+    "read_budget_bytes": 300000,
+    "session_timeout_seconds": 18000,
+    "suites": ["build", "dotnet", "handoff"]
+  },
+  {
+    "id": "T196",
+    "coordination": "ao",
+    "kind": "execution",
+    "work_kind": "reference",
+    "title": "Burst jammer bounded test preparation",
+    "ao_scope": {
+      "owner": "newfitlab-3",
+      "author_tree": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/validation/T181-newfitlab-3/author",
+      "producer_pin": "14f47e0039ab96afe0b958cd202274b4b645b55b",
+      "forward_only": true,
+      "native_scope": "not authorized; tests and necessary minbuild only"
+    },
+    "depends": [],
+    "card": "docs/tasks/T196.md",
+    "read": [
+      "AGENTS.md",
+      "LEDGER.json",
+      "docs/WORKFLOW.md",
+      "docs/START.md",
+      "docs/COORDINATOR.md",
+      "docs/tasks/T196.md",
+      "docs/tasks/T900-coordination.md",
+      "src/NEngine.Admission/NativeFitting/Effects/BurstJammers/EveOrdinaryBurstJammers.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectApplication.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectDispatch.cs",
+      "docs/specs/native-ordinary-burst-jammer-sources.md",
+      "docs/requests/T900/current-handoff.md"
+    ],
+    "oracle_read": [
+      "oracle/raw/src/src/NEngine.Core/Dogma/EveFitting.cs",
+      "oracle/raw/src/src/NEngine.Core/Dogma/DogmaGraph.cs"
+    ],
+    "write": [
+      "tests/NEngine.Integration.Tests/NativeFitting/BurstJammers/",
+      "docs/requests/T196/testing/"
+    ],
+    "outputs": [
+      "tests/NEngine.Integration.Tests/NativeFitting/BurstJammers/",
+      "docs/requests/T196/testing/plan.md",
+      "docs/requests/T196/testing/verdict.md"
+    ],
+    "read_budget_bytes": 300000,
+    "session_timeout_seconds": 18000,
+    "suites": ["build", "dotnet", "handoff"]
+  },
+  {
+    "id": "T197",
+    "coordination": "ao",
+    "kind": "execution",
+    "work_kind": "reference",
+    "title": "Nullifier bounded validation",
+    "ao_scope": {
+      "owner": "newfitlab-3",
+      "author_tree": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/validation/T181-newfitlab-3/author",
+      "producer_pin": "f8bb71233744616339f0e9d57e9f7b697d97d839",
+      "forward_only": true,
+      "native_scope": "B4 complete; Host/Metadata/Attributes held pending budget review"
+    },
+    "depends": [],
+    "card": "docs/tasks/T197.md",
+    "read": [
+      "AGENTS.md",
+      "LEDGER.json",
+      "docs/WORKFLOW.md",
+      "docs/START.md",
+      "docs/COORDINATOR.md",
+      "docs/tasks/T197.md",
+      "docs/tasks/T900-coordination.md",
+      "tests/NEngine.Integration.Tests/NativeFitting/Nullifiers/NullifierCaptureFiles.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Nullifiers/NullifierFixture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Nullifiers/NullifierRecording.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Nullifiers/NullifierTests.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/Nullifiers/EveOrdinaryNullifier.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectApplication.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectDispatch.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/Declarative/EveDeclarativeEffectModels.cs",
+      "docs/specs/native-ordinary-nullifier.md",
+      "docs/requests/T900/current-handoff.md"
+    ],
+    "oracle_read": [
+      "oracle/raw/src/src/NEngine.Core/Dogma/EveFitting.cs",
+      "oracle/raw/src/src/NEngine.Core/Dogma/DogmaGraph.cs"
+    ],
+    "write": [
+      "tests/NEngine.Integration.Tests/NativeFitting/Nullifiers/NullifierAttributeTests.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Nullifiers/NullifierCaptureFiles.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Nullifiers/NullifierComparisons.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Nullifiers/NullifierFixture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Nullifiers/NullifierHostTests.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Nullifiers/NullifierMetadataTests.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Nullifiers/NullifierRecording.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Nullifiers/NullifierSourceReference.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Nullifiers/NullifierTests.cs",
+      "docs/requests/T197/testing/"
+    ],
+    "outputs": [
+      "tests/NEngine.Integration.Tests/NativeFitting/Nullifiers/NullifierTests.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/Nullifiers/NullifierCaptureFiles.cs",
+      "docs/requests/T197/testing/natural-b-plan.md"
+    ],
+    "read_budget_bytes": 300000,
+    "session_timeout_seconds": 18000,
+    "suites": ["build", "dotnet", "handoff"]
+  },
+  {
     "id": "T201",
     "title": "运动导航",
     "kind": "execution",

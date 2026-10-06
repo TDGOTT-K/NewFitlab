@@ -99,8 +99,15 @@ T175正式AO生产与独立测试按原卡拆分写域；隔离实现Scope6 plan
 
 本地旧T176草案仅溯源；T176正式卡/机器图已同步AO分角色写域、固定consumes与必需文件。
 局部停工与原树恢复按WORKFLOW；参考消费者改变不改历史捕获身份，具体合同见reference-bundle-contract。
-现有图/波次无T176后的有效生产卡；下一包缺具体合同/写域/consumes，producer5可复用。
-不得无卡扩展非空drones等门控；主控从真实产品缺口准备后继，AO独占派工。
+T176之后已有固定候选与测试积压，当前从T900/current-handoff及下列三张前瞻性卡接续，
+不回退T175循环。不得无卡扩展非空drones等门控；AO主控按真实产品缺口派工。
+
+当前有效前瞻性入口（forward-only，非历史执行登记）：T191由T178-newfitlab-4/author的owner4
+仅维护既有WarpSources测试与自身T191 testing证据，T196/T197由T181-newfitlab-3/author的owner3
+分别维护BurstJammers专属测试、Nullifiers既有测试与各自请求证据。生产源码、公共API、共享runner、
+oracle/input/cache均为只读；固定生产pin和历史receipt不因建卡而回写。T197 B4已完成不补跑，
+T191新absence controls仅按卡内门控，T196只准备/min-build且native未授权。任何超出卡内范围须由T900
+重新调整写域；不恢复旧provider登记或将局部证据冒充产品接受。
 
 ## 验收与报告
 
