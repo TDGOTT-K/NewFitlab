@@ -1,0 +1,140 @@
+using NEngine.Admission.NativeFitting;
+using NEngine.Admission.Static;
+using NEngine.Core.Dogma;
+using NEngine.Integration.Tests.EveStaticData;
+using NEngine.Integration.Tests.NativeFitting.Reference;
+using Xunit;
+
+namespace NEngine.Integration.Tests.NativeFitting.CloakingSkill;
+
+internal static class CloakingSkillChecks
+{
+    internal static (PublicOutcome Reference, EveOrdinaryEffectPlan Application, AdmittedEveNativeQuery Query)
+        Compare(CloakingSkillFixture f)
+    {
+        f.Admit(); var raw = new CloakingSkillReference(f); var reference = raw.Observe();
+        Assert.Null(reference.Rejection); var snapshot = Assert.IsType<EveFittingGraphSnapshot>(reference.Snapshot);
+        var result = EveOrdinaryEffectApplication.CompileWithInstallation(f.Plan, f.Data);
+        CloakingSkillReference.Save(f.Output, "application.json", result);
+        Assert.Null(result.Error); var plan = Assert.IsType<EveOrdinaryEffectPlan>(result.Plan);
+        Assert.Same(f.Plan, plan.InstancePlan); Assert.Equal(f.Plan.InputSha256, plan.InputSha256);
+        Assert.Equal(f.Data.Binding, plan.Binding); Assert.Equal(f.Data.SubsetSha256, plan.SubsetSha256);
+        Assert.Equal(f.Data.SourceManifestSha256, plan.SourceManifestSha256);
+        var admitted = EveNativeGraphAdmission.CompileExpanded(f.Plan, f.Data, plan.Expansions,
+            snapshot.EvaluationKeys.Select(FrozenFitReference.Root).ToArray());
+        Assert.Null(admitted.Error); var query = Assert.IsType<AdmittedEveNativeQuery>(admitted.Query);
+        Instances(raw, snapshot, f.Plan); Coverage(reference.Analysis, result);
+        ReferenceProjection.Edges(snapshot, query); Roots(reference, query, query.Evaluate());
+        CloakingSkillIdentity.Graph(f.Plan, query);
+        var explanation = query.ExplainInitialEvaluation();
+        Assert.Same(query, explanation.Query); Roots(reference, query, explanation.Evaluation);
+        Assert.Equal(query.Queries.Count, explanation.Reads.Count);
+        foreach (var read in explanation.Reads)
+        {
+            Assert.Equal(query.Queries[read.RequestIndex].ItemId, read.Key.Item);
+            Assert.Equal(query.Queries[read.RequestIndex].AttributeId, read.Key.Attribute);
+            Assert.Same(explanation.Evaluation.Results[read.RequestIndex], read.Result);
+        }
+        foreach (var slot in explanation.Slots)
+        {
+            Assert.Same(f.Plan.Instances.Single(i => i.Id == slot.Key.Item), slot.Item);
+            Assert.Same(f.Plan.Definitions.Single(d => d.Record.Id == slot.Key.Attribute), slot.Definition);
+            if (slot.BaseSource is { } source) Assert.NotEmpty(source.Sources);
+        }
+        CloakingSkillReference.Save(f.Output, "native-evaluation.json", query.Evaluate());
+        CloakingSkillReference.Save(f.Output, "native-explanation.json", explanation);
+        return (reference, plan, query);
+    }
+
+    internal static void Roots(PublicOutcome reference, AdmittedEveNativeQuery query,
+        EveNativeQueryEvaluation actual)
+    {
+        Assert.Equal(-1, actual.FirstFaultIndex); Assert.Equal(-1, actual.UnsupportedQueryIndex);
+        Assert.Equal(query.Queries.Count, actual.Results.Count);
+        Assert.Equal(Enumerable.Range(0, query.Queries.Count), actual.CompletedRootIndices);
+        for (var i = 0; i < actual.Results.Count; i++)
+        {
+            var value = actual.Results[i]; var root = query.Queries[i];
+            var expected = reference.Traces![root.ItemId + "/" + root.AttributeId];
+            Assert.Equal(i, value.RequestIndex); Assert.Equal(root, value.Query);
+            Assert.Equal(StaticQueryStatus.Success, value.Status);
+            Assert.Equal(NEngine.Kernel.Attributes.AttributeFault.None, value.Fault);
+            Assert.Equal(BitConverter.DoubleToInt64Bits(expected.Value), value.ValueBits);
+            Assert.Equal(expected.Origin, value.Origin); Assert.Equal(expected.Name, value.Definition!.Name);
+            Assert.Equal(expected.UnitId, value.Definition.UnitId);
+        }
+    }
+
+    internal static void Coverage(EveFitAnalysis reference, EveOrdinaryEffectResult actual)
+    {
+        Assert.Equal(reference.Coverage.Select(c => (c.SourceId, c.EffectId, c.Name, c.Status, c.MatchedTargets)),
+            actual.Coverage.Select(c => (c.SourceId, c.EffectId, c.Name, Status(c.State), c.TargetCount)));
+        foreach (var c in actual.Coverage)
+        {
+            Assert.Equal(c.EffectId, c.EffectSource.Id); Assert.Equal(c.TypeId, c.TypeDogmaSource.Id);
+            Assert.NotEmpty(c.EffectSource.Sources); Assert.NotEmpty(c.TypeDogmaSource.Sources);
+        }
+        Assert.Equal(reference.SemanticBindings.Count, actual.SemanticBindings.Count);
+    }
+
+    private static string Status(EveOrdinaryEffectState state) => state switch
+    {
+        EveOrdinaryEffectState.ExternalSkillState => "external_skill_state",
+        EveOrdinaryEffectState.InstallationMarker => "installation_marker",
+        EveOrdinaryEffectState.InactiveState => "inactive_state",
+        EveOrdinaryEffectState.OutsideStaticProjection => "outside_static_projection",
+        EveOrdinaryEffectState.AppliedStatic => "applied_static",
+        EveOrdinaryEffectState.ResolvedNoTargets => "resolved_no_targets",
+        _ => "unsupported"
+    };
+
+    private static void Instances(CloakingSkillReference raw, EveFittingGraphSnapshot snapshot,
+        EveFitInstancePlan plan)
+    {
+        Assert.Equal(raw.Definitions.Keys.Order(), plan.Definitions.Select(d => d.Record.Id).Order());
+        foreach (var d in plan.Definitions)
+        {
+            var expected = raw.Definitions[d.Record.Id];
+            Assert.Equal(expected.Name, d.Name); Assert.Equal(expected.UnitId, d.UnitId);
+            Assert.Equal(expected.Stackable, d.Stackable);
+            StaticDataFixture.Bits(expected.DefaultValue, d.DefaultValue);
+            Assert.Equal(expected.MinAttributeId, d.MinAttributeId);
+            Assert.Equal(expected.MaxAttributeId, d.MaxAttributeId); Assert.NotEmpty(d.Record.Sources);
+        }
+        Assert.Equal(snapshot.Graph.Items.Select(i => i.Id), plan.Instances.Select(i => i.Id));
+        foreach (var expected in snapshot.Graph.Items)
+        {
+            var item = plan.Instances.Single(i => i.Id == expected.Id);
+            Assert.Equal(expected.TypeId, item.TypeId); Assert.Equal(expected.GroupId, item.GroupId);
+            Assert.Equal(expected.CategoryId, item.CategoryId); Assert.Equal(expected.OwnerId, item.OwnerId);
+            Assert.Equal(expected.ShipId, item.ShipId); Assert.Equal(expected.LocationId, item.LocationId);
+            Assert.Equal(expected.OtherId, item.OtherId); Assert.Equal(expected.Online, item.Online);
+            Assert.Equal(expected.Overheated, item.Overheated);
+            Assert.Equal(expected.RequiredSkills.OrderBy(p => p.Key), item.RequiredSkills.OrderBy(p => p.Key));
+            Assert.Equal(expected.Attributes.Keys.Order(), item.Attributes.Keys.Order());
+            foreach (var (id, value) in expected.Attributes)
+            {
+                StaticDataFixture.Bits(value.Value, item.Attributes[id].Value);
+                Assert.Equal(value.Origin, item.Attributes[id].Origin);
+                Assert.NotEmpty(item.Attributes[id].Source.Sources);
+            }
+        }
+    }
+
+    internal static EveDeclarativeEffectPlan Cloak(EveOrdinaryEffectPlan plan)
+        => Assert.Single(plan.Expansions.Where(e => e.SourceId == "skill.11579" && e.EffectId == 848));
+
+    internal static void CloakEdges(EveDeclarativeEffectPlan expansion, params string[] targets)
+    {
+        Assert.Equal(targets, expansion.Edges.Select(e => e.TargetId));
+        Assert.Equal(targets.Length == 0 ? EveDeclarativeEffectState.ResolvedNoTargets
+            : EveDeclarativeEffectState.ResolvedTargets, expansion.State);
+        Assert.Equal(848, expansion.EffectSource.Id); Assert.NotEmpty(expansion.EffectSource.Sources);
+        foreach (var e in expansion.Edges)
+        {
+            Assert.Equal("skill.11579.848." + e.TargetId, e.Id); Assert.Equal("skill.11579", e.SourceId);
+            Assert.Equal(619, e.SourceAttribute); Assert.Equal(560, e.TargetAttribute); Assert.Equal(6, e.Operation);
+            Assert.False(e.PenaltyEligible); Assert.Equal("default", e.PenaltyGroup); Assert.Null(e.Formula);
+        }
+    }
+}
