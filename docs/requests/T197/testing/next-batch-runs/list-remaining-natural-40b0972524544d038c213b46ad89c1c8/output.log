@@ -1,0 +1,10 @@
+D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\validation\T181-newfitlab-3\author\tests\NEngine.Integration.Tests\bin\Release\net10.0\NEngine.Integration.Tests.dll (.NETCoreApp,Version=v10.0)的测试运行
+以下测试可用:
+    NEngine.Integration.Tests.NativeFitting.Nullifiers.NullifierTests.Natural_entries_preserve_all_roots_bits_AST_and_exact_trusted_edge(type: 58919, active: False)
+    NEngine.Integration.Tests.NativeFitting.Nullifiers.NullifierTests.Natural_entries_preserve_all_roots_bits_AST_and_exact_trusted_edge(type: 58972, active: False)
+    NEngine.Integration.Tests.NativeFitting.Nullifiers.NullifierTests.Natural_entries_preserve_all_roots_bits_AST_and_exact_trusted_edge(type: 58972, active: True)
+    NEngine.Integration.Tests.NativeFitting.Nullifiers.NullifierTests.Inactive_omitted_public_root_and_explicit_default_policy_are_separate(type: 58919)
+    NEngine.Integration.Tests.NativeFitting.Nullifiers.NullifierTests.Inactive_omitted_public_root_and_explicit_default_policy_are_separate(type: 58972)
+    NEngine.Integration.Tests.NativeFitting.Nullifiers.NullifierTests.Generic_declarative_ID_and_penalty_do_not_replace_trusted_nullifier_edge
+    NEngine.Integration.Tests.NativeFitting.Nullifiers.NullifierTests.Missing_declaration_retains_generic_requires_adapter_rejection
+    NEngine.Integration.Tests.NativeFitting.Nullifiers.NullifierTests.One_changed_bit_and_missing_nullifier_edge_are_hard_comparison_failures

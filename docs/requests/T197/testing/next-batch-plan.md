@@ -1,4 +1,9 @@
 Producer remains f8bb71233744616339f0e9d57e9f7b697d97d839; full failure recorder remains1b98c6e.
+Fixed selector is589d95d16a090e103a64af503cc6100ccfc1d013. Discovery-only receipts on that pin:
+next-batch-runs/list-remaining-natural-40b0972524544d038c213b46ad89c1c8/result.json
+(exact8 names, exit0/2.906s), and list-host-54eb28c9ca064e24a80ff03daf168eeb/result.json
+(exact16 names, exit0/2.781s). Both compare complete discovered sets to fixed expected names.
+No native case of this new batch has run; discovery is not numerical validation.
 No C# changes or rebuild. run-next-batch.py can select only remaining-natural or host; it has no
 capacity-case or arbitrary-filter option. Discovery and executed TRX names must equal the entire
 fixed expected-name set, not merely a count. The already-passed natural58919/activeTrue and
@@ -15,6 +20,9 @@ one per module type, independent of Explain/Evaluate mode; per-process Lazy cach
 two stores, while every fixture still admits its own real Data/plan. Plan store+zip budget20MiB
 uses the prior measured one-store total9,457,091B as evidence, with allowance for the second type.
 Actual store count, files/bytes, keys and cache hits will be reported; no success Data/Plan dump.
+The prior single control actually measured one cache miss, not a hit; it does not dynamically prove
+reuse across Host modes. The two-key plan follows the exact fixture constructor/Edit/Seal path:
+Explain/Evaluate changes no Files.Content byte, while type changes the supplemented raw union.
 
 Each group reserves128MiB for one complete unexpected-failure capture, including complete31 raw
 inputs, request/manifest, public snapshot/analysis/traces, ordered Records once, complete Data once,

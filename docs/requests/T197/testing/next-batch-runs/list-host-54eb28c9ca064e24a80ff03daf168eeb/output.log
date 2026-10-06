@@ -1,0 +1,18 @@
+D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\validation\T181-newfitlab-3\author\tests\NEngine.Integration.Tests\bin\Release\net10.0\NEngine.Integration.Tests.dll (.NETCoreApp,Version=v10.0)的测试运行
+以下测试可用:
+    NEngine.Integration.Tests.NativeFitting.Nullifiers.NullifierHostTests.Real_skill_or_hull_rejection_retains_noPlan_and_public_order(skill: False, explain: False)
+    NEngine.Integration.Tests.NativeFitting.Nullifiers.NullifierHostTests.Real_skill_or_hull_rejection_retains_noPlan_and_public_order(skill: False, explain: True)
+    NEngine.Integration.Tests.NativeFitting.Nullifiers.NullifierHostTests.Real_skill_or_hull_rejection_retains_noPlan_and_public_order(skill: True, explain: False)
+    NEngine.Integration.Tests.NativeFitting.Nullifiers.NullifierHostTests.Real_skill_or_hull_rejection_retains_noPlan_and_public_order(skill: True, explain: True)
+    NEngine.Integration.Tests.NativeFitting.Nullifiers.NullifierHostTests.Invalid_metadata_is_rejected_before_graph_or_evaluation(type: 58919, explain: False)
+    NEngine.Integration.Tests.NativeFitting.Nullifiers.NullifierHostTests.Invalid_metadata_is_rejected_before_graph_or_evaluation(type: 58919, explain: True)
+    NEngine.Integration.Tests.NativeFitting.Nullifiers.NullifierHostTests.Invalid_metadata_is_rejected_before_graph_or_evaluation(type: 58972, explain: False)
+    NEngine.Integration.Tests.NativeFitting.Nullifiers.NullifierHostTests.Invalid_metadata_is_rejected_before_graph_or_evaluation(type: 58972, explain: True)
+    NEngine.Integration.Tests.NativeFitting.Nullifiers.NullifierHostTests.Default_scope6_both_modes_preserve_all_roots(type: 58919, active: True, explain: False)
+    NEngine.Integration.Tests.NativeFitting.Nullifiers.NullifierHostTests.Default_scope6_both_modes_preserve_all_roots(type: 58919, active: True, explain: True)
+    NEngine.Integration.Tests.NativeFitting.Nullifiers.NullifierHostTests.Default_scope6_both_modes_preserve_all_roots(type: 58919, active: False, explain: False)
+    NEngine.Integration.Tests.NativeFitting.Nullifiers.NullifierHostTests.Default_scope6_both_modes_preserve_all_roots(type: 58919, active: False, explain: True)
+    NEngine.Integration.Tests.NativeFitting.Nullifiers.NullifierHostTests.Default_scope6_both_modes_preserve_all_roots(type: 58972, active: True, explain: False)
+    NEngine.Integration.Tests.NativeFitting.Nullifiers.NullifierHostTests.Default_scope6_both_modes_preserve_all_roots(type: 58972, active: True, explain: True)
+    NEngine.Integration.Tests.NativeFitting.Nullifiers.NullifierHostTests.Default_scope6_both_modes_preserve_all_roots(type: 58972, active: False, explain: False)
+    NEngine.Integration.Tests.NativeFitting.Nullifiers.NullifierHostTests.Default_scope6_both_modes_preserve_all_roots(type: 58972, active: False, explain: True)
