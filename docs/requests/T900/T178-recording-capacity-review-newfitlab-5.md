@@ -133,6 +133,21 @@ is a partial result, not its full all-filter maximum. No virtual4GiB target or p
 is justified. If only partial recorder measurements exist, report the upper bound as unknown and keep
 heavy execution queued until AO1 closes the actual capacity budget.
 
+Tester3's available final NON-NATIVE audit was independently read as a physical evidence snapshot:
+recorder-audit.json SHA `4a5b76867167f1cda61db8bebe6d0b20e1bc43352a8adfeb2869308a4f499391`,
+test1de33a56869e5867b6b79994044e139ad4b5ef68/combo240152151c5dcfbd55071efa71a063a65b16b985.
+Its559-member inventory sums11,305,533,590 old bytes; all replaced-member expansion hashes match
+the declared originals. It reports96 rejected invalid links,24 projected fixtures1,850,315,447 bytes,
+max89,195,941. This reviewer did not rerun that audit, hash11GB or execute the new C# converter.
+Its final plan is32 fixtures across Main11/Boundary13/Host8. capacity-plan.md's arithmetic is sound:
+32x128MiB +512MiB Host +512MiB cache +256MiB build +128MiB receipt/index +1GiB reserve =6.375GiB,
+requesting a serial7GiB. This is an explicit, useful allocation proposal with unchanged original byte
+retention; the plan honestly marks Host and new C# execution unproved and its total not a mathematical
+guarantee. The observed24-case max does not certify the remaining eight Host cases. AO1 owns the
+allocation decision; T178's new lossless projection is still missing and cannot reuse either this7GiB
+budget or the same free-space balance as if already independently reserved. No heavy launch is granted
+by this review. The original own633660 review pin remains preserved alongside this evidence supplement.
+
 Original worker HEAD0cb7 and dirty T176 composition SHA
 f6568dccdcec8566928ebb2d622b706696157c1928b800acc2aea1c72e44e81d are preserved.
 T179dfd/da49, all old failed trees and original raw outputs are untouched. These own review artifacts
