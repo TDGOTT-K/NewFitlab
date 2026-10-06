@@ -5,7 +5,8 @@ namespace NEngine.Admission.NativeFitting;
 internal static class EveOrdinaryEffectDispatch
 {
     internal readonly record struct Classification(EveOrdinaryEffectState State, string? Code = null,
-        int? MissileDamageAttribute = null, bool MissileSpecialization = false);
+        int? MissileDamageAttribute = null, bool MissileSpecialization = false,
+        EveDeclarativeEffectResult? Propulsion = null);
     private static Classification Unsupported(string code = "ORDINARY_SPECIAL_CAPABILITY_UNSUPPORTED")
         => new(EveOrdinaryEffectState.Unsupported, code);
 
@@ -52,6 +53,9 @@ internal static class EveOrdinaryEffectDispatch
         if (category is not (0 or 1 or 2 or 4 or 5)) return Unsupported("EFFECT_CATEGORY");
         if (effect.Modifiers.Count == 0)
         {
+            if (id is 6730 or 6731)
+                return new(EveOrdinaryEffectState.AppliedStatic,
+                    Propulsion: EveOrdinaryPropulsion.Bind(plan, data, item, effect));
             if (EveImperativeMissileSpecializations.Supports(item, effect))
                 return new(EveOrdinaryEffectState.AppliedStatic, MissileSpecialization: true);
             var attribute = EveImperativeMissileSkills.DamageAttribute(item, id);
