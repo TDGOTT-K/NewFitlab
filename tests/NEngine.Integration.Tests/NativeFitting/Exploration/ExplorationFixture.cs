@@ -252,11 +252,7 @@ internal sealed class ExplorationFixture
         {
             var options = FailureOptions();
             using var file = File.Create(Path.Combine(Output, "application.json"));
-            JsonSerializer.Serialize(file, new
-            {
-                actual.Error, actual.Coverage, actual.SkillDiagnostics, actual.StateDiagnostics,
-                actual.SemanticBindings, HasPlan = actual.Plan is not null
-            }, options);
+            JsonSerializer.Serialize(file, actual, options);
         }
     }
 
@@ -276,14 +272,31 @@ internal sealed class ExplorationFixture
         options.Converters.Add(new FailureRecordLinks(Data.Records, archiveSha));
         using (var file = File.Create(Path.Combine(Output, "admitted-data.json")))
             JsonSerializer.Serialize(file, Data, options);
+        var dataHash = StaticDataFixture.Hash(File.ReadAllBytes(Path.Combine(Output, "admitted-data.json")));
         File.WriteAllText(Path.Combine(Output, "admitted-data-identity.json"), Json(new
         {
             Data.Binding, Data.SubsetSha256, Data.SourceManifestSha256,
-            Path = "admitted-data.json",
-            Sha256 = StaticDataFixture.Hash(File.ReadAllBytes(Path.Combine(Output, "admitted-data.json"))),
+            Path = "admitted-data.json", Sha256 = dataHash,
             RecordsPath = "records.json", RecordsSha256 = archiveSha, Count = Data.Records.Count
         }));
+        options.Converters.Add(new FailureObjectLink<AdmittedEveStaticData>(Data, "admitted-data.json", dataHash));
+        using (var file = File.Create(Path.Combine(Output, "instance-plan.json")))
+            JsonSerializer.Serialize(file, Plan, options);
+        var planHash = StaticDataFixture.Hash(File.ReadAllBytes(Path.Combine(Output, "instance-plan.json")));
+        options.Converters.Add(new FailureObjectLink<EveFitInstancePlan>(Plan, "instance-plan.json", planHash));
         return options;
+    }
+
+    private sealed class FailureObjectLink<T>(T expected, string path, string hash) : JsonConverter<T> where T : class
+    {
+        public override T Read(ref Utf8JsonReader reader, Type type, JsonSerializerOptions options)
+            => throw new NotSupportedException();
+        public override void Write(Utf8JsonWriter writer, T value, JsonSerializerOptions options)
+        {
+            Assert.Same(expected, value);
+            writer.WriteStartObject(); writer.WriteString("Path", path); writer.WriteString("Sha256", hash);
+            writer.WriteEndObject();
+        }
     }
 
     private sealed class FailureRecordLinks : JsonConverter<EveStaticRecord>

@@ -24,3 +24,11 @@ complete root batches/graph/resources/bits/coverage and original plan/source ide
 All originals remain at artifacts/T195/<build-or-test>-<UUID> in worker2 prepared workspace.
 No Natural/Boundary rerun, new checkout/store/oracle copy, compatibility/fullstage or product acceptance.
 Final five CS project from27992ee; source/spec project only50418 delta, independently from test commit.
+
+Failure-only completeness increment eaf0d4075c1bc239ccee9385e9acdde4653e2d72 serializes complete
+Actual rather than the previous selected-field envelope. Full InstancePlan/Data are stored once and
+linked with strict Same/path/SHA; complete ordered Records and links remain. Application.Plan null is
+preserved, not replaced by a fabricated plan. Success and all comparison assertions remain unchanged.
+Its new C# minbuildb8657af1393f42bd99b7291a6c74c508 actually executes eaf0d40, exit0/6.469s,
+zero warnings/errors/sourceSame. This increment has no new native execution and is not retrospectively
+attributed to279 Host12; successful results remain125 atb048 plus12 at279 in separate rounds.
