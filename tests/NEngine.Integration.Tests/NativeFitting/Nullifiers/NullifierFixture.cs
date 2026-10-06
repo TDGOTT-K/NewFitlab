@@ -1,4 +1,5 @@
 using System.IO.Compression;
+using System.Collections.Concurrent;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
@@ -12,13 +13,15 @@ using NEngine.Integration.Tests.EveStaticData;
 using NEngine.Integration.Tests.NativeFitting.Input;
 using Xunit;
 
-namespace NEngine.Integration.Tests.NativeFitting.NullifierSources;
+namespace NEngine.Integration.Tests.NativeFitting.Nullifiers;
 
 internal sealed class NullifierFixture
 {
     internal const string FullStorePath =
         "D:/AI/GPT6/N号引擎-维护-0.201-r45/artifacts/sde-mutation-index-002";
     private static readonly Lazy<SdeStore> FrozenStore = new(() => new(FullStorePath));
+    private static readonly ConcurrentDictionary<string, Lazy<SdeStore>> ControlledStores = new();
+    private SdeStore? referenceStore;
     private readonly Dictionary<(string Table, int Id), List<JsonNode>> known = [];
     internal StaticDataFixture Files { get; } = new();
     internal JsonObject Request { get; }
@@ -208,6 +211,15 @@ internal sealed class NullifierFixture
 
     internal SdeStore Store()
     {
+        // The key binds every file byte and path; state-only variants reuse the same immutable controlled store.
+        var content = Files.Content.OrderBy(p => p.Key, StringComparer.Ordinal)
+            .Select(p => new { Path = p.Key, Sha256 = StaticDataFixture.Hash(p.Value) });
+        var key = StaticDataFixture.Hash(Encoding.UTF8.GetBytes(Json(content)));
+        return referenceStore = ControlledStores.GetOrAdd(key, _ => new Lazy<SdeStore>(CreateStore)).Value;
+    }
+
+    private SdeStore CreateStore()
+    {
         var tables = new SortedDictionary<string, SortedDictionary<int, string>>(StringComparer.Ordinal);
         foreach (var (path, bytes) in Files.Content)
         {
@@ -263,6 +275,8 @@ internal sealed class NullifierFixture
                 ? new { failure.Code, failure.Message, failure.Details, failure.Issues } : null
         }));
         File.WriteAllText(Path.Combine(Output, "controls.json"), Json(Edits));
+        if (referenceStore is not null)
+            File.WriteAllText(Path.Combine(Output, "reference-store.json"), Json(referenceStore.Manifest));
         if (Actual is { } actual)
             File.WriteAllText(Path.Combine(Output, "application.json"), Json(new
             {

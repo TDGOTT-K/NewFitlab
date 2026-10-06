@@ -5,7 +5,7 @@ using NEngine.Integration.Tests.EveStaticData;
 using NEngine.Integration.Tests.NativeFitting.Reference;
 using Xunit;
 
-namespace NEngine.Integration.Tests.NativeFitting.NullifierSources;
+namespace NEngine.Integration.Tests.NativeFitting.Nullifiers;
 
 internal static class NullifierComparisons
 {
