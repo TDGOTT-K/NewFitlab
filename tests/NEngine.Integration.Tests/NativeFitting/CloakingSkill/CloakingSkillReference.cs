@@ -85,6 +85,9 @@ internal sealed class CloakingSkillReference
         {
             Save(output, "public-compile-failure.json", Failure(e));
             Assert.Null(analyzeFailure);
+            Assert.Equal("EVE_COMPILE_COVERAGE", e.Code);
+            Assert.Equal("Only admitted, resource-valid fixed fitting graphs can be compiled.", e.Message);
+            Assert.Null(e.Details); Assert.Null(e.Issues);
             return new(Assert.IsType<EveFitAnalysis>(analysis), null, null, e.Code);
         }
         Assert.Null(analyzeFailure); Assert.NotNull(analysis);
