@@ -63,3 +63,9 @@ Worker2 independently checked the e49 pre-write quota/exception/marker paths and
 result/TRX/finished slots after execution. No effect on successful assertions or return semantics was found.
 The worker reported the missed prerequisite to AO1/2; post-review is not prior approval or dynamic
 failure-quota/cancellation validation. Original failure and unstarted B/Host remain unchanged.
+
+Source-only receipt follow-up checks capture-error.txt, timeout, cancellation and runner/execution
+errors as possible incomplete capture, in addition to quota markers and monitor stop reasons.
+Original b92 result is not rewritten or rerun. Normal capture buffers use pre-write quota;
+failure.txt/capture-error.txt fallback writes use planned64KiB headroom but are not individually
+quota-reserved. No claim of a strict pre-write cap over the entire run or arbitrary exception output.

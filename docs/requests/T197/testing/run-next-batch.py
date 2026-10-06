@@ -249,8 +249,14 @@ finally:
     if args.kind == "test" and args.group == "affected-default":
         markers = [str(p.relative_to(root)) for parent in receipt["new_outputs"]
                    for p in (root / parent).rglob("capture-incomplete.txt")]
+        capture_errors = [str(p.relative_to(root)) for parent in receipt["new_outputs"]
+                          for p in (root / parent).rglob("capture-error.txt")]
         receipt["capture_incomplete_markers"] = markers
-        receipt["failure_capture_may_be_incomplete"] = bool(receipt.get("stop_reason") or markers)
+        receipt["capture_error_files"] = capture_errors
+        execution = receipt.get("execution", {})
+        receipt["failure_capture_may_be_incomplete"] = bool(
+            receipt.get("stop_reason") or markers or capture_errors or execution.get("timed_out")
+            or receipt.get("cancelled") or receipt.get("error") or execution.get("error"))
         receipt["passed"] &= receipt["output_bytes"] < 64 * 1024 * 1024
     receipt["passed"] &= receipt["cumulative_output_bytes"] < limit
     receipt["free_after"] = shutil.disk_usage(root).free
