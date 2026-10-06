@@ -1,0 +1,22 @@
+{
+  "base": "f050579fe3e18d7f8dfcab0cb34859f10e9b787f",
+  "actual_gate": {
+    "path": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\221104374efe4a0d986981b72d472172.json",
+    "receipt": {
+      "checkout": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T180-newfitlab-5\\author",
+      "name": "smartbomb-sources-public-observer.build",
+      "lane": "heavy",
+      "pid": 48512,
+      "child_pid": null,
+      "state": "not_started",
+      "requested": 1791305100.827726,
+      "waiting_for": "heavy",
+      "finished": 1791306000.9558706,
+      "error": "Validation resource wait exceeded its budget: heavy.lock",
+      "error_type": "TimeoutError"
+    }
+  },
+  "observer_started": false,
+  "public_executed": false,
+  "production_defect_observed": false
+}
