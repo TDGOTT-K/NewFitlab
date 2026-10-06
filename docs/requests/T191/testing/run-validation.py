@@ -75,6 +75,19 @@ def bounded(command, run, environment, slot, baseline):
 def head():
     return subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
 
+def counters_pass(counts, expected):
+    successful = ("total", "executed", "passed")
+    zero = ("failed", "notExecuted", "error", "aborted", "timeout", "inconclusive", "passedButRunAborted",
+            "notRunnable", "disconnected", "warning", "inProgress", "pending")
+    if not counts:
+        return False
+    try:
+        return (all(sum(int(c.get(key, "-1")) for c in counts) == expected for key in successful)
+                and all(int(c.get(key, "-1")) >= 0 for c in counts for key in successful)
+                and all(int(c.get(key, "-1")) == 0 for c in counts for key in zero))
+    except (ValueError, TypeError):
+        return False
+
 assert head() == args.head
 if args.action == "test":
     assert args.filter and args.filter.strip()
@@ -119,11 +132,11 @@ for trx in (run / "trx").glob("*.trx"):
             counts.append(dict(counters.attrib))
     except ET.ParseError as error:
         trx_errors.append({"path": str(trx), "error": str(error)})
-result.update(counts=counts, trx_errors=trx_errors)
+count_ok = args.action == "build" or counters_pass(counts, args.expected_count)
+result.update(counts=counts, trx_errors=trx_errors, count_ok=count_ok)
 (run / "result.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
 print(json.dumps({"run": str(run), "result": result}, indent=2), flush=True)
 print((run / "command.log").read_text(encoding="utf-8", errors="replace")[-10000:])
-count_ok = args.action == "build" or sum(int(c["total"]) for c in counts) == args.expected_count
 sys.exit(0 if result["exit_code"] == 0 and not result["timed_out"] and count_ok
          and not result.get("cancel_reason") and not trx_errors
          and head() == args.head and result["runtime_new_bytes"] + size(run) <= LIMIT else 1)
