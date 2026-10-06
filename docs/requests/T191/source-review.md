@@ -62,3 +62,12 @@ Independent in-memory execution extracted only this function from the fixed Git 
 counters accepted; wrong expected count, noTRX, allskip, each missing/malformed key and each nonzero failure
 counter rejected. AST/400/120 checks pass. No runner, build, native, store or cancellation branch executed.
 The representative remains an earlier7dea run, not an e341 native result; hold remains unchanged.
+
+Latest55dc0f7 runner tightens fixture reservation to128MiB, runtime+run stop threshold to192MiB with
+64MiB headroom, and run-only stop threshold to32MiB. Polling remains0.2s; cancellation not yet triggered.
+Latest5ef06d2 exact single Fact calls the original Natural_sources_match_full_public_graph_and_bits
+(447,true,2), preserving all original assertions. Paired-refusal Fact remains unexecuted and outside the
+current grant. AO1 authorizes only this natural1/capture/expected1/fixture-cases1/120s/256MiB run.
+Original build293e00 receipt/log independently read: actual/head_after5ef06d22, exit0/non-timeout6.797s,
+zero warnings/errors, runtime_new_bytes0. Selector fixed blob4e913fd34214296e3369416ecb28b989cd9872db.
+Static bounded delta PASS; actual natural measure remains pending, does not close cross-case or full117.
