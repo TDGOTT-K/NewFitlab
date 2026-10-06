@@ -109,27 +109,28 @@ internal sealed class CloakingSkillReference
     };
 
     internal static string Json(object? value) => JsonSerializer.Serialize(value, Options());
-    internal static void Save(string output, string name, object? value)
+    internal static void Save(string output, string name, object? value, AdmittedEveStaticData? data = null)
     {
         var options = Options(); var identity = Path.Combine(output, "admitted-data-identity.json");
-        if (name is not ("admitted-data.json" or "admitted-data-identity.json") && File.Exists(identity))
+        if (data is not null && File.Exists(identity))
         {
-            options.Converters.Add(new DataLink(JsonNode.Parse(File.ReadAllBytes(identity))!));
+            options.Converters.Add(new DataLink(JsonNode.Parse(File.ReadAllBytes(identity))!, data));
             options.Converters.Add(new RecordLink(JsonNode.Parse(File.ReadAllBytes(
                 Path.Combine(output, "admitted-record-index.json")))!,
-                JsonNode.Parse(File.ReadAllBytes(identity))!));
+                JsonNode.Parse(File.ReadAllBytes(identity))!, data));
         }
         File.WriteAllText(Path.Combine(output, name),
             JsonSerializer.Serialize(value, options), new UTF8Encoding(false));
     }
     private static JsonSerializerOptions Options() => new() { Converters = { new Bits() } };
     // Retain complete admitted data once, rather than repeating it through every plan in a single observation.
-    private sealed class DataLink(JsonNode identity) : JsonConverter<AdmittedEveStaticData>
+    private sealed class DataLink(JsonNode identity, AdmittedEveStaticData data) : JsonConverter<AdmittedEveStaticData>
     {
         public override AdmittedEveStaticData Read(ref Utf8JsonReader reader, Type type, JsonSerializerOptions options)
             => throw new NotSupportedException();
         public override void Write(Utf8JsonWriter writer, AdmittedEveStaticData value, JsonSerializerOptions options)
         {
+            Assert.Same(data, value);
             Assert.True(JsonNode.DeepEquals(JsonNode.Parse(Json(value.Binding)), identity["Binding"]));
             Assert.Equal(value.SubsetSha256, identity["SubsetSha256"]!.GetValue<string>());
             Assert.Equal(value.SourceManifestSha256, identity["SourceManifestSha256"]!.GetValue<string>());
@@ -141,20 +142,23 @@ internal sealed class CloakingSkillReference
     {
         private readonly JsonNode identity;
         private readonly Dictionary<(int, int), JsonNode> records;
+        private readonly Dictionary<(int, int), EveStaticRecord> original;
         private readonly HashSet<EveStaticRecord> verified = new(ReferenceEqualityComparer.Instance);
-        internal RecordLink(JsonNode index, JsonNode dataIdentity)
+        internal RecordLink(JsonNode index, JsonNode dataIdentity, AdmittedEveStaticData data)
         {
             Assert.Equal(dataIdentity["Sha256"]!.GetValue<string>(), index["Sha256"]!.GetValue<string>());
             Assert.Equal(dataIdentity["Path"]!.GetValue<string>(), index["Path"]!.GetValue<string>());
             identity = dataIdentity;
             records = index["Records"]!.AsArray().ToDictionary(
                 r => (r!["Table"]!.GetValue<int>(), r["Id"]!.GetValue<int>()), r => r!);
+            original = data.Records.ToDictionary(r => ((int)r.Table, r.Id));
         }
         public override EveStaticRecord Read(ref Utf8JsonReader reader, Type type, JsonSerializerOptions options)
             => throw new NotSupportedException();
         public override void Write(Utf8JsonWriter writer, EveStaticRecord value, JsonSerializerOptions options)
         {
             var entry = records[((int)value.Table, value.Id)];
+            Assert.Same(original[((int)value.Table, value.Id)], value);
             if (verified.Add(value))
                 Assert.Equal(entry["Sha256"]!.GetValue<string>(),
                     StaticDataFixture.Hash(Encoding.UTF8.GetBytes(Json(value))));

@@ -58,7 +58,7 @@ public sealed class CloakingSkillHostTests
         StaticDataFixture.Bits(observed.Analysis.DroneBay.BandwidthMegabitsPerSecond,
             q.DroneBay.BandwidthMegabitsPerSecond);
         Assert.Equal(observed.Analysis.DroneBay.MaximumActive, q.DroneBay.MaximumActive);
-        CloakingSkillReference.Save(f.Output, "host-qualification.json", q);
+        CloakingSkillReference.Save(f.Output, "host-qualification.json", q, f.Data);
     }
 
     [Theory]
