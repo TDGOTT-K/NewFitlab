@@ -90,12 +90,12 @@ def bounded(command, run, environment, slot, baseline):
             "peak_measured_bytes": peak, "executable": getattr(job, "executable", None)}
 
 
-def counts_pass(counts):
+def counts_pass(counts, expected=12):
     success = ("total", "executed", "passed")
     zero = ("failed", "notExecuted", "error", "aborted", "timeout", "inconclusive", "passedButRunAborted",
             "notRunnable", "disconnected", "warning", "inProgress", "pending")
     try:
-        return (bool(counts) and all(sum(int(c[key]) for c in counts) == 12 for key in success)
+        return (bool(counts) and all(sum(int(c[key]) for c in counts) == expected for key in success)
                 and all(int(c[key]) >= 0 for c in counts for key in success)
                 and all(int(c[key]) == 0 for c in counts for key in zero))
     except (KeyError, ValueError, TypeError):
@@ -105,13 +105,21 @@ parser = argparse.ArgumentParser()
 parser.add_argument("action", choices=("restore", "build", "test"))
 parser.add_argument("--head", required=True)
 parser.add_argument("--filter")
+parser.add_argument("--recording-control", action="store_true")
 args = parser.parse_args()
+expected_count = 2 if args.recording_control else 12
+if args.recording_control:
+    assert args.action == "test", "Recording control is a no-build serialization check only"
+    LIMIT = 1024 * 1024
+    GUARD = 768 * 1024
 head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
 assert head == args.head, "Tester checkout changed"
 assert not subprocess.check_output(["git", "diff", "50418f602441f444a08030226c7131b9ed9efcd0",
                                    "--", "src"], cwd=ROOT), "Fixed producer source differs"
 if args.action == "test":
-    assert args.filter == "FullyQualifiedName~Exploration.ExplorationHostTests", "Only authorized Host12"
+    permitted = ("FullyQualifiedName~Exploration.ExplorationRecordingTests" if args.recording_control
+                 else "FullyQualifiedName~Exploration.ExplorationHostTests")
+    assert args.filter == permitted, "Only specifically authorized Host12 or nonengine recording control"
 sdk, version = sdk_executable(ROOT)
 environment = checkout_environment(ROOT, sdk)
 environment.update(NUGET_PACKAGES=str(MAIN / ".tools/nuget-packages"),
@@ -141,7 +149,8 @@ with ValidationSlot(ROOT, "T195-" + args.action, "heavy") as slot:
 result.update(actual_head=head, head_after=subprocess.check_output(
     ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(), command=command, root=str(ROOT),
     sdk_version=version, free_before=free_before, free_after=shutil.disk_usage(ROOT).free, slot=str(slot.path),
-    source_before=sources_before, source_after=source_hashes(), expected_count=12 if args.action == "test" else None,
+    source_before=sources_before, source_after=source_hashes(),
+    expected_count=expected_count if args.action == "test" else None,
     budget_bytes=LIMIT, guard_bytes=GUARD, stop_reserve_bytes=LIMIT-GUARD,
     output_bytes_before_receipt=output_bytes(baseline, run))
 # Save actual Job outcome before parsing potentially interrupted TRX; retain original empty Host files.
@@ -157,7 +166,7 @@ if args.action == "test":
             counts.append(dict(counter.attrib))
         except (ET.ParseError, ValueError, OSError) as error:
             errors.append({"path": str(trx), "error": str(error)})
-count_ok = args.action != "test" or counts_pass(counts)
+count_ok = args.action != "test" or counts_pass(counts, expected_count)
 result.update(counts=counts, trx_errors=errors, count_ok=count_ok)
 (run / "result.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
 result["output_bytes"] = output_bytes(baseline, run)
