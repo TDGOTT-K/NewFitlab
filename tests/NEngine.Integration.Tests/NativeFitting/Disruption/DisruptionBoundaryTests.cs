@@ -1,8 +1,10 @@
 using System.Text.Json.Nodes;
 using NEngine.Admission.NativeFitting;
 using NEngine.Core;
+using NEngine.Core.Data;
 using NEngine.Integration.Tests.EveStaticData;
 using NEngine.Integration.Tests.NativeFitting.Propulsion;
+using NEngine.Integration.Tests.NativeFitting.StateValidation;
 using Xunit;
 
 namespace NEngine.Integration.Tests.NativeFitting.Disruption;
@@ -120,6 +122,36 @@ public sealed class DisruptionBoundaryTests
         Refusal(fixture, explicitRead ? "EVE_DISRUPTION_ATTRIBUTE" : "EVE_DISRUPTION_VALUE", explicitRead
             ? "Explicit attribute with admitted unit required: module.disrupt/" + first
             : "Invalid activation or range input.", first); fixture.Complete();
+    }
+
+    [Fact]
+    public void Prestate_refusal_keeps_priority_over_skill_and_source_validation()
+    {
+        var files = new StaticDataFixture(); var request = DisruptionFixture.Request(files, 2108,
+            active: false, overheated: true);
+        request["skills"]!["3434"] = 0; PropulsionFixture.Value(files, 2108, 73, 0);
+        PropulsionFixture.Mutate(files, "typeDogma", 2108, row =>
+        {
+            var effects = row["dogmaEffects"]!.AsArray();
+            for (var i = effects.Count - 1; i >= 0; i--)
+                if (effects[i]!["effectID"]!.GetValue<int>() is not (6424 or 13)) effects.RemoveAt(i);
+        });
+        using var fixture = new DisruptionFixture("state-skill-source", files, request);
+        var expected = DisruptionReference.Run(fixture);
+        Assert.Null(expected.AnalyzeFailure); Assert.NotNull(expected.Analysis);
+        Assert.Equal("MODULE_OVERHEAT_NOT_APPLICABLE", expected.Analysis.Errors[0].Code);
+        Assert.Equal("EVE_COMPILE_COVERAGE", Assert.IsType<EngineException>(expected.CompileFailure).Code);
+        var actual = DisruptionReference.Native(fixture); Assert.Null(actual.Plan);
+        Assert.Equal("MODULE_OVERHEAT_NOT_APPLICABLE", actual.Error!.Code);
+        Assert.NotEmpty(actual.SkillDiagnostics); var state = Assert.Single(actual.StateDiagnostics);
+        Assert.Equal("disrupt", state.InstanceId); Assert.Null(state.Details);
+        Assert.Equal("Requested Overheated on a module with no declared overload effect.", state.Message);
+        StateAssertions.Origins(fixture.Plan, actual.StateDiagnostics);
+        var module = fixture.Plan.Instances.Single(i => i.Id == "module.disrupt");
+        StateAssertions.Discovery(EveModuleConfigurations.Describe(expected.Store, module.TypeId, module.GroupId),
+            false, true, actual.StateDiagnostics);
+        Assert.Equal("EVE_DISRUPTION_VALUE", Assert.Single(actual.Coverage, c => c.EffectId == 6424).Error!.Code);
+        fixture.Complete();
     }
 
     private static void Change(JsonObject row, string field)

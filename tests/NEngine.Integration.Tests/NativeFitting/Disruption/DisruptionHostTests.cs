@@ -23,7 +23,8 @@ public sealed class DisruptionHostTests
             DisruptionFixture.Request(files, type, active));
         var expected = DisruptionReference.Run(fixture); Assert.Null(expected.CompileFailure);
         var application = DisruptionReference.Application(fixture, expected);
-        var roots = new[] { new StaticAttributeQuery("module.disrupt", type is 1968 or 1969 ? 309 : type == 2108 ? 767 : 596),
+        var channel = type is 1968 or 1969 ? 309 : type == 2108 ? 767 : 596;
+        var roots = new[] { new StaticAttributeQuery("module.disrupt", channel),
             new("module.disrupt", 73), new("module.disrupt", 6), new("module.disrupt", 54),
             new("module.disrupt", 2044, AllowDeclaredDefault: true) };
         var service = new EveNativeStaticService(fixture.Data);
@@ -74,6 +75,31 @@ public sealed class DisruptionHostTests
             Assert.Single(result.Application.Coverage, c => c.EffectId == 6424).TypeDogmaSource);
         fixture.Complete();
     }
-}
 
+    [Theory]
+    [InlineData(1968, 29013)] [InlineData(2108, 29005)] [InlineData(37543, 40334)]
+    public void Valid_frozen_scripted_fit_still_stops_at_existing_Host_charge_capability(int type, int script)
+    {
+        var files = new StaticDataFixture(); var request = DisruptionFixture.Request(files, type);
+        request["items"]![0]!["chargeTypeId"] = script;
+        using var fixture = new DisruptionFixture($"script-{type}-{script}", files, request);
+        var expected = DisruptionReference.Run(fixture); Assert.Null(expected.CompileFailure);
+        var roots = new[] { new StaticAttributeQuery("module.disrupt", 73) };
+        var service = new EveNativeStaticService(fixture.Data);
+        var actual = service.EvaluateOrdinary(fixture.Input, roots);
+        var explained = service.ExplainOrdinaryInitialEvaluation(fixture.Input, roots);
+        fixture.Bytes("host-script.json", EveOrdinaryStaticOutput.Serialize(actual));
+        fixture.Bytes("host-script-explanation.json", EveOrdinaryStaticExplanationOutput.Serialize(explained));
+        Assert.Equal(EveNativeStaticState.ChargeRejected, actual.State); Assert.Equal(actual.State, explained.State);
+        Assert.Null(actual.Application); Assert.Null(actual.GraphAdmission); Assert.Null(actual.Evaluation);
+        var charge = actual.ChargeValidation!;
+        Assert.Equal(EveOrdinaryChargeStatus.Unsupported, charge.Status);
+        Assert.Equal("ORDINARY_CHARGE_CAPABILITY_UNSUPPORTED", charge.Failure!.Code);
+        Assert.Equal("Loaded pair is outside ordinary charge capability.", charge.Failure.Message);
+        Assert.Null(charge.Failure.Details); Assert.Null(charge.Failure.Issues);
+        Assert.Same(actual.InstanceAdmission.Plan!.Instances.Single(i => i.Id == "module.disrupt"),
+            charge.Failure.Pair.Module);
+        fixture.Complete();
+    }
+}
 
