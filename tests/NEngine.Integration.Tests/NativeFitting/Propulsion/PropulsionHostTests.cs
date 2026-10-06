@@ -23,9 +23,9 @@ public sealed class PropulsionHostTests
         var roots = Roots();
         var evaluated = service.EvaluateOrdinary(fixture.Input, roots);
         var explained = service.ExplainOrdinaryInitialEvaluation(fixture.Input, roots);
-        fixture.Write("host-result.json", evaluated); fixture.Write("host-explanation.json", explained);
         var output = EveOrdinaryStaticOutput.Serialize(evaluated);
         var explanationOutput = EveOrdinaryStaticExplanationOutput.Serialize(explained);
+        fixture.Bytes("host-result.json", output); fixture.Bytes("host-explanation.json", explanationOutput);
         fixture.Bytes("host-output.bin", output); fixture.Bytes("host-explanation-output.bin", explanationOutput);
         Assert.Equal(evaluated.State, explained.State);
         Assert.Equal(output, EveOrdinaryStaticOutput.Serialize(evaluated));

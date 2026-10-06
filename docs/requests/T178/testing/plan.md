@@ -32,6 +32,10 @@ all16 expected bits/refusals come from fixed original helper observations. This 
 explicitly distinct from fitting admission, and never manufactures an Admitted instance or expansion.
 Final-mass/speedFactor declaration controls and nonempty declarations use public full-fitting observations.
 Host checks default Scope6 and same graph, original units/null/order, and retained specialization1851.
+Host evidence uses the existing complete v1 output/explanation bytes, plus all direct typed identity/source/
+graph/bits assertions. Generic reflection of the entire shared internal object graph is not the wire observer:
+actual64e Host fb9fc61c failed4/6 with OutOfMemoryException while expanding that redundant object graph.
+Original full public Analysis/graph/definitions/traces and all31 original/derived source files remain retained.
 
 Direct existing helper dependencies, all fixed at3cc: EveStaticData/StaticDataFixture.cs,
 NativeFitting/Input/InstanceFixture.cs, NativeFitting/Effects/Declarative/EffectFixture.cs,
