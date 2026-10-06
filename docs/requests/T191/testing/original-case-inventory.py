@@ -65,10 +65,15 @@ for method, args in (("Complete_metadata_refuses_inactive_before_invalid_explici
                      ("Legal_civilian_zero_never_invents_a_direct_skill_requirement", [])):
     evidence(key("WarpSourceBoundaryTests", method, args), four["execution_sha"], four["run"], "Passed",
              "Later exact four selector/all original assertions")
-for filename in ("ten-unit-missing-result.json", "negative-result.json"):
+for filename in ("ten-unit-missing-result.json", "negative-result.json", "metadata-result.json"):
     data = json.loads((REQUESTS / filename).read_text(encoding="utf-8"))
     for case in data["cases_in_execution_order"]:
-        kind, attribute = case["sample"].split("-")
+        kind, attribute = case["sample"].split("-", 1)
+        if kind == "metadata":
+            method = "Complete_metadata_refuses_inactive_before_invalid_explicit_source"
+            evidence(key("WarpSourceBoundaryTests", method, [attribute]), data["execution_sha"],
+                     data["run"], "Passed", "Later exact bounded selector/all original assertions")
+            continue
         attribute = int(attribute)
         method = {"unit": "Exact_explicit_units_are_checked_before_inactive_and_value",
                   "missing": "Missing_explicit_sources_never_use_real_declared_defaults_for_Validate",

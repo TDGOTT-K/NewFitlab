@@ -1,10 +1,10 @@
 {
   "counts_by_distinct_evidence_scope_not_combined_final_PASS": {
     "original_unique_cases": 117,
-    "later_bounded_unique_pass_cases": 20,
+    "later_bounded_unique_pass_cases": 26,
     "old_prestate_only_pass_cases": 1,
     "historical_only_pass_cases": 51,
-    "historical_failed_without_later_pass_cases": 36,
+    "historical_failed_without_later_pass_cases": 30,
     "never_executed_original_cases": 9
   },
   "cases": [
@@ -638,9 +638,15 @@
           "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
           "outcome": "Failed",
           "scope": "Historical old assertions only; not updated-helper PASS"
+        },
+        {
+          "execution_pin": "6b93fdcf18329fb4aab398ae4ae8e5fb728b410d",
+          "run": "artifacts\\T191\\test-cd33de872c35488e899d8816ebb0d01b",
+          "outcome": "Passed",
+          "scope": "Later exact bounded selector/all original assertions"
         }
       ],
-      "scope_status": "historical_failed_without_later_pass_cases"
+      "scope_status": "later_bounded_unique_pass_cases"
     },
     {
       "class": "WarpSourceBoundaryTests",
@@ -654,9 +660,15 @@
           "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
           "outcome": "Failed",
           "scope": "Historical old assertions only; not updated-helper PASS"
+        },
+        {
+          "execution_pin": "6b93fdcf18329fb4aab398ae4ae8e5fb728b410d",
+          "run": "artifacts\\T191\\test-cd33de872c35488e899d8816ebb0d01b",
+          "outcome": "Passed",
+          "scope": "Later exact bounded selector/all original assertions"
         }
       ],
-      "scope_status": "historical_failed_without_later_pass_cases"
+      "scope_status": "later_bounded_unique_pass_cases"
     },
     {
       "class": "WarpSourceBoundaryTests",
@@ -670,9 +682,15 @@
           "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
           "outcome": "Failed",
           "scope": "Historical old assertions only; not updated-helper PASS"
+        },
+        {
+          "execution_pin": "6b93fdcf18329fb4aab398ae4ae8e5fb728b410d",
+          "run": "artifacts\\T191\\test-cd33de872c35488e899d8816ebb0d01b",
+          "outcome": "Passed",
+          "scope": "Later exact bounded selector/all original assertions"
         }
       ],
-      "scope_status": "historical_failed_without_later_pass_cases"
+      "scope_status": "later_bounded_unique_pass_cases"
     },
     {
       "class": "WarpSourceBoundaryTests",
@@ -686,9 +704,15 @@
           "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
           "outcome": "Failed",
           "scope": "Historical old assertions only; not updated-helper PASS"
+        },
+        {
+          "execution_pin": "6b93fdcf18329fb4aab398ae4ae8e5fb728b410d",
+          "run": "artifacts\\T191\\test-cd33de872c35488e899d8816ebb0d01b",
+          "outcome": "Passed",
+          "scope": "Later exact bounded selector/all original assertions"
         }
       ],
-      "scope_status": "historical_failed_without_later_pass_cases"
+      "scope_status": "later_bounded_unique_pass_cases"
     },
     {
       "class": "WarpSourceBoundaryTests",
@@ -724,9 +748,15 @@
           "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
           "outcome": "Failed",
           "scope": "Historical old assertions only; not updated-helper PASS"
+        },
+        {
+          "execution_pin": "6b93fdcf18329fb4aab398ae4ae8e5fb728b410d",
+          "run": "artifacts\\T191\\test-cd33de872c35488e899d8816ebb0d01b",
+          "outcome": "Passed",
+          "scope": "Later exact bounded selector/all original assertions"
         }
       ],
-      "scope_status": "historical_failed_without_later_pass_cases"
+      "scope_status": "later_bounded_unique_pass_cases"
     },
     {
       "class": "WarpSourceBoundaryTests",
@@ -740,9 +770,15 @@
           "run": "artifacts\\T191\\test-6b22e470d79e4d08851cc18681f8de3d",
           "outcome": "Failed",
           "scope": "Historical old assertions only; not updated-helper PASS"
+        },
+        {
+          "execution_pin": "6b93fdcf18329fb4aab398ae4ae8e5fb728b410d",
+          "run": "artifacts\\T191\\test-cd33de872c35488e899d8816ebb0d01b",
+          "outcome": "Passed",
+          "scope": "Later exact bounded selector/all original assertions"
         }
       ],
-      "scope_status": "historical_failed_without_later_pass_cases"
+      "scope_status": "later_bounded_unique_pass_cases"
     },
     {
       "class": "WarpSourceBoundaryTests",

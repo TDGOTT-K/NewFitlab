@@ -9,8 +9,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[4]
 parser = argparse.ArgumentParser()
 parser.add_argument("--negative", action="store_true")
+parser.add_argument("--metadata", action="store_true")
 args = parser.parse_args()
-RUN = ROOT / "artifacts/T191" / ("test-706d778118cf4bdfb86ebfd21d2873f0" if args.negative else
+RUN = ROOT / "artifacts/T191" / ("test-cd33de872c35488e899d8816ebb0d01b" if args.metadata else
+                                "test-706d778118cf4bdfb86ebfd21d2873f0" if args.negative else
                                 "test-c3ec4c7593374086a3f8b3b63af2a6e2")
 RUNTIME = ROOT / "docs/requests/T191/testing/runtime"
 NS = {"t": "http://microsoft.com/schemas/VisualStudio/TeamTest/2010"}
@@ -38,7 +40,7 @@ for row in ET.parse(trx).findall(".//t:UnitTestResult", NS):
     pid, sample, before, after = match.groups()
     rows.append((int(before), int(after), int(pid), sample, row.get("testName")))
 rows.sort()
-expected = 4 if args.negative else 10
+expected = 6 if args.metadata else 4 if args.negative else 10
 assert len(rows) == expected and len({r[2] for r in rows}) == 1
 assert rows[-1][1] - rows[0][0] == result["runtime_new_bytes"]
 cases = []
@@ -72,12 +74,14 @@ for i, (before, after, pid, sample, name) in enumerate(rows):
             assert right[field]["recordsSha256"] == summary["content"]["recordsSha256"]
             assert not right[field]["fullFilesPersisted"] and "File" not in right[field]
     target = next(r for r in native["Coverage"] if r["SourceId"] == "module.tackle" and r["EffectId"] == 5934)
-    attribute = int(sample.split("-")[1])
+    attribute = None if args.metadata else int(sample.split("-")[1])
     declaration = target["Error"]["Declaration"]
-    code = "EVE_WARP_VALUE" if args.negative else "EVE_WARP_ATTRIBUTE"
+    code = "EVE_WARP_METADATA" if args.metadata else "EVE_WARP_VALUE" if args.negative else "EVE_WARP_ATTRIBUTE"
     assert declaration["Code"] == native["Error"]["Code"] == code
-    assert declaration["Path"] == "module.tackle/" + str(attribute)
-    detail = ("Positive duration/scrambler strength and nonnegative disruptor strength/cost/range required."
+    assert declaration["Path"] == ("effects[5934]" if args.metadata else "module.tackle/" + str(attribute))
+    detail = ("Warp disruption activation or complete target modifier set differs from admitted metadata."
+              if args.metadata else
+              "Positive duration/scrambler strength and nonnegative disruptor strength/cost/range required."
               if args.negative else "Explicit source attribute with admitted unit required: " + declaration["Path"])
     assert declaration["Detail"] == detail
     failure = summary["compileDiagnostics"]
@@ -127,12 +131,13 @@ output = {"execution_sha": result["actual_head"], "producer_sha": "39e421bb50c5b
                                       "NEngine.Integration.Tests.dll"),
           "compiled_admission_sha256": sha(ROOT / "src/NEngine.Admission/bin/Release/net10.0/"
                                            "NEngine.Admission.dll"),
-          "build_run": ("artifacts/T191/build-bc342d72d43749cfbbf617812a237ac4" if args.negative else
+          "build_run": ("artifacts/T191/build-41daa5c0d8424f4aa48307290e13938d" if args.metadata else
+                        "artifacts/T191/build-bc342d72d43749cfbbf617812a237ac4" if args.negative else
                         "artifacts/T191/build-01328755e2a34b1fa82094b06770af43"),
           "no_production_change": True, "cancel_and_failure_capture_exercised": False,
           "absence_default_scope": "Pilot no-state/no-coverage ran. No original117 sample explicitly removes "
                                    "nonpilot TypeDogma; dedicated absence/all-default branch unverified",
-          "remaining_negative_rows": [] if args.negative else [[6, -1], [73, 0], [54, -1], [105, -1]],
+          "remaining_negative_rows": [] if args.negative or args.metadata else [[6, -1], [73, 0], [54, -1], [105, -1]],
           "remaining_scope": "Other original117 families and final-pin fullscope not executed by this batch; "
                              "no full117/199 grant; 196 belongs to worker3"}
 print(json.dumps(output, indent=2))
