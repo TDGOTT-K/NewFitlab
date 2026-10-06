@@ -41,7 +41,8 @@ Host030bd26日志显示12PASS，但磁盘满使result/TRX零字节，无正式�
 191原6b22 Boundary22/74及52断言FAIL与后继78ae磁盘满IO失败分别保留，不冒阶段稳定。
 原6b22 TRX的52失败全部停PublicExceptions:138 Assert.Null(Analysis)，实际返回非空分析；
 属于公开层期望错误，未执行到的Native身份断言不冒PASS。修订仍须全ordered coverage/firsterror/
-sourceSame/noPlan，并精确区分缺TypeDogma无coverage及无DeclaredState的null契约。
+sourceSame/noPlan，并精确断言缺TypeDogma无coverage。Builder为全部非pilot实例建立声明，
+pilot无声明且无coverage；实际coverage行保DeclaredState.Single/Same，不放宽其身份断言。
 193独立actual0f1afc9/srcbd7caf同pin121/121（13/96/12），build41b0零警告错误，test28c4
 91.359s/zeroFailSkip，旧11/13、87/93与compile失败保留；不回填e76阶段，不重复该namespace。
 秘书已按已有授权删除旧T178 validation-round4；archive ref仅保源码身份，不含可读旧raw。
@@ -53,4 +54,7 @@ NewFitlab-storage-recovery-20261007-0122/T191-testing-runtime：9523files/269481
 195→198保持现prepared树，无新checkout/store副本；T198 productionprobe非native结果。
 当前4仅获准T191 fixture/minbuild及一个代表方法<=4case/120s/整轮新输出<=256MiB；
 3单独修T179 CloakingSkill成功完整Data重复落盘，默认成功按需/失败保全且身份断言全执行。
-两者fixed增量、真实输出增长及代表回执待审；上述窄范围不解除其他native/store/fullstage暂停。
+191 fixed7dea/metadata91573代表原build638bc与test15c736已核：1/1/6.875s/零失败跳过，
+build6.203s零警告错误；新增runtime+run63436095bytes，完整Records/Data链接SHA/长度相同。
+只消费此一例；跨case复用、其余116例与完整117未验证。179增量/代表仍待审；
+上述窄范围不解除其他native/store/fullstage暂停。195 Host零Edits复用原store，runner输出预算待落实。
