@@ -31,6 +31,18 @@ T176正式参考差分另包；保留175/176原固定树、93/377开发证明及
 tasks.json的ao_reference明确窄写域、排除testing、真实decision及三SHA；默认实现写域不扩大。
 登记实核完整Git角色union/mode/blob、所有literal outputs、独立原回执和完整历史成员。
 bounded review只截展示；不能截断数千成员的真实归属核验。
+实际完成后的测试证据可另给evidence_head，必须继承真实已测试head且只改自身testing/的
+非配置md/json。代码head及其固定验证树/原回执保持；最终集成核证据artifact head，
+不把证据提交说成已执行代码SHA，不以未编译修复或旧成功过滤冒充当前组合通过。
+实际执行HEAD可包含code test_head后已固定的原失败证据；两者须真实祖先关系，之间只许
+同一testing/的非配置md/json，全部代码/配置/输入对象保持。登记另存pretest_evidence并
+逐值核实际执行HEAD的原回执；不能以代码对象相同伪造不存在的执行SHA。
+
+capture-plan必需输出绑定已批准bundle内的普通文件
+Approved/.bundle/inputs/docs/requests/T174/capture-plan.json；原97368字节、SHA
+14d30aebd07a8e7bc9a6ceddb8642467b9dff4ed41e646a422f776b525faff57完整保持。
+原顶层计划是.gitignore排除的捕获生成文件，不冒充固定包已含该副本；不重新生成或捕获。
+原路径与完整身份仍在manifest中，输出改绑定同一已封存原字节，不删除plan要求或改其内容。
 
 旧T174 released claim owner worker-T174/epoch2无接受记录，其完整行固定digest
 1d9fab2fd1507a8ee32749ee51f5eabd686649b2c838459cf511c333b764dbd9。

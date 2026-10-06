@@ -4343,7 +4343,7 @@
     "outputs": [
       "docs/requests/T174/Capture.csproj",
       "docs/requests/T174/packages.lock.json",
-      "docs/requests/T174/capture-plan.json",
+      "tests/NEngine.Integration.Tests/NativeFitting/EmptyDroneBayReference/Approved/.bundle/inputs/docs/requests/T174/capture-plan.json",
       "docs/requests/T174/observation-schema.json",
       "tests/NEngine.Integration.Tests/NativeFitting/EmptyDroneBayReference/Consumer/EmptyDroneBayReferenceTests.cs",
       "tests/NEngine.Integration.Tests/NativeFitting/EmptyDroneBayReference/Approved/.bundle/manifest.json",
@@ -4926,7 +4926,7 @@
   "tooling": {
     "inputs": ["scripts/", "tests/tooling/", "tools/check_source.py", "tools/reference_source_policy.py", "tools/run_tooling.py", ".gitignore"],
     "command": ["python", "tools/run_tooling.py", "{out}"],
-    "timeout_seconds": 450,
+    "timeout_seconds": 600,
     "min_python_tests": 35
   },
   "oracle": {

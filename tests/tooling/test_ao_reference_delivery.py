@@ -84,6 +84,27 @@ class ReferenceDeliveryTests(unittest.TestCase):
         self.assertTrue(ingest(self.board, self.task, self.delivery)['duplicate'])
         self.assertEqual(self.board.db.execute('SELECT COUNT(*) FROM acceptances').fetchone()[0], 0)
 
+    def test_actual_execution_can_include_prior_evidence_without_changing_delivered_code(self):
+        code = self.delivery['test_head']
+        self.write('docs/requests/T174/testing/verdict.md', 'Original failed execution, repair pending.\n')
+        self.git('add', 'docs/requests/T174/testing/verdict.md')
+        self.git('commit', '-qm', 'pretest historical evidence')
+        tested = self.git('rev-parse', 'HEAD')
+        self.delivery['head'] = tested
+        self.make_receipt(self.delivery)
+        self.write('docs/requests/T174/testing/verdict.md', 'Repaired execution passed; original failure retained.\n')
+        self.git('add', 'docs/requests/T174/testing/verdict.md')
+        self.git('commit', '-qm', 'final independent verdict')
+        self.delivery['evidence_head'] = self.git('rev-parse', 'HEAD')
+        self.git('checkout', '--detach', '-q', tested)
+        result = ingest(self.board, self.task, self.delivery)
+        details = json.loads(self.board.claims()['T174']['details'])
+        self.assertEqual(details['tested_head'], tested)
+        self.assertEqual(details['pretest_evidence']['base'], code)
+        self.assertEqual(result['head'], self.delivery['evidence_head'])
+        self.assertEqual(self.git('rev-parse', 'HEAD'), tested)
+        self.assertEqual(self.board.db.execute('SELECT COUNT(*) FROM acceptances').fetchone()[0], 0)
+
     def test_source_cannot_write_consumer_or_testing(self):
         for name in ('tests/Reference/Consumer/Bad.cs', 'docs/requests/T174/testing/verdict.md'):
             with self.subTest(path=name):

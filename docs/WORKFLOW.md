@@ -121,3 +121,13 @@ ao_delivery对显式enrolled reference使用tasks.json的ao_reference窄角色�
 三份已批准发布控制文件SHA、真实独立decision及全部历史成员保持；不重捕获或自动批准。
 旧released行仅在主控精确固定完整digest且无hold时事务迁移为新epoch submitted，整行保留。
 其他旧状态或不同交包仍拒绝；实际包仍须DB副本演练，最终接受沿用现有完整证据与accept-batch。
+
+交包可另给evidence_head：须为已测试head的真实后继，仅自身testing/内非配置md/json证据。
+production/test/head继续绑定实际执行代码与原回执；旧验证树不能移动，失败不能变通过。
+登记artifact head为evidence_head，保tested_head；所有最终输出/集成仍核真实完整对象，
+candidate依赖同时记录artifact与tested身份。不允许证据提交改源码、输入、锁或其他角色。
+reference实际执行HEAD若在test_head之后包含原失败证据，同样按窄证据差分/真实祖先核，
+另存pretest_evidence；独立代码pin、真实执行pin与最终证据pin分别保留，不捏造执行身份。
+tooling完整套件预算600秒，容纳现有391个真实Git/SQLite/进程树用例与正常调度波动；
+390用例实际439.534秒，450秒旧窗口在新增闭包用例末段超时，失败回执完整保留。
+只调整工具完整运行窗口，原command/minimum/全部断言/零跳过及dotnet900秒预算保持。

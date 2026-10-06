@@ -54,13 +54,16 @@ def dependency_pin(board, provider, spec, base):
     value = json.loads(row['details'])
     origin = value.get('ao_submission', {})
     if (origin.get('schema') != 1 or origin.get('task') != provider
-            or origin.get('head') != value.get('head') or origin.get('producer') != row['owner']):
+            or origin.get('evidence_head', origin.get('head')) != value.get('head')
+            or origin.get('producer') != row['owner']):
         raise ValueError('consumed dependency has no valid AO submission identity: ' + provider)
     require_unheld(board, provider, row['epoch'])
     head = exact(board.root, value['head'])
     if snapshot(board.root, head, spec['paths']) != entries:
         raise ValueError('consumer base differs from the fixed AO provider artifacts: ' + provider)
     source = {key: origin[key] for key in ('production_head', 'test_head', 'production_session', 'test_session')}
+    if 'evidence_head' in origin:
+        source['tested_head'] = origin['head']
     source.update(coordination='ao', owner=row['owner'], epoch=row['epoch'], head=head)
     return {**pin, 'kind': 'candidate', 'head': head,
             'candidate': 'ao:' + provider + ':' + str(row['epoch']) + ':' + head, 'source': source}
@@ -75,7 +78,7 @@ def ingest(board, task, delivery):
         raise ValueError('AO bridge only imports explicitly enrolled open execution tasks')
     keys = {'task', 'base', 'production_head', 'test_base', 'test_head', 'head',
             'producer', 'tester', 'production_session', 'test_session', 'test_receipts'}
-    if set(delivery) != keys or delivery['task'] != task['id']:
+    if set(delivery) not in (keys, keys | {'evidence_head'}) or delivery['task'] != task['id']:
         raise ValueError('delivery manifest has missing or unexpected identity fields')
     for name in ('producer', 'tester', 'production_session', 'test_session'):
         if not isinstance(delivery[name], str) or not delivery[name].strip():
@@ -84,28 +87,43 @@ def ingest(board, task, delivery):
         raise ValueError('AO production and testing require separate identities and sessions')
     for name in ('base', 'production_head', 'test_base', 'test_head', 'head'):
         exact(board.root, delivery[name])
+    from ao_evidence import evidence_paths
+    evidence = evidence_paths(board.root, task, delivery)
+    artifact_head = delivery.get('evidence_head', delivery['head'])
     production = role_paths(board.root, delivery['base'], delivery['production_head'], task, 'producer')
     tests = role_paths(board.root, delivery['test_base'], delivery['test_head'], task, 'tester')
+    prelude = []
+    if task.get('work_kind') == 'reference' and delivery['head'] != delivery['test_head']:
+        prelude = evidence_paths(board.root, task, {'head': delivery['test_head'],
+                                                  'evidence_head': delivery['head']})
     if set(production) & set(tests):
         raise ValueError('AO role changes overlap')
     if task.get('work_kind') == 'reference' and delivery['test_base'] != delivery['production_head']:
         raise ValueError('independent reference tests must start at the fixed source package')
     git(board.root, 'merge-base', '--is-ancestor', delivery['base'], delivery['test_base'])
     git(board.root, 'merge-base', '--is-ancestor', delivery['base'], delivery['head'])
-    for expected, paths in ((delivery['production_head'], production), (delivery['test_head'], tests)):
+    for expected, paths in ((delivery['production_head'], production),
+                            (delivery['test_head'], sorted(set(tests) - set(prelude)))):
         if tree_entries(board.root, delivery['head'], paths) != tree_entries(board.root, expected, paths):
             raise ValueError('combined commit differs from the delivered role artifacts')
-    details = {'base': delivery['base'], 'head': delivery['head'],
+    details = {'base': delivery['base'], 'head': artifact_head,
                'ao_submission': {'schema': 1, **delivery}, 'dependency_pins': []}
+    if evidence or prelude:
+        details['tested_head'] = delivery['head']
+    if prelude:
+        details['pretest_evidence'] = {'base': delivery['test_head'], 'head': delivery['head'], 'paths': prelude}
     probe = {'details': json.dumps(details), 'state': 'submitted', 'owner': delivery['producer'], 'epoch': 1}
     review = review_packet(board.root, task, probe)
     if not review['ready_for_review'] or review['outside_scope']:
         raise ValueError('combined submission is outside the task scope or empty')
     # The bounded review display is not the ownership proof, especially for sealed source bundles.
-    all_paths = set(changed_paths(board.root, delivery['base'], delivery['head']))
-    if all_paths != set(production) | set(tests):
+    code_paths = set(changed_paths(board.root, delivery['base'], delivery['head']))
+    if code_paths != set(production) | set(tests) | set(prelude):
         raise ValueError('combined submission includes unowned changes')
-    if any(not tree_entries(board.root, delivery['head'], [p]) for p in task.get('outputs', [])):
+    all_paths = set(changed_paths(board.root, delivery['base'], artifact_head))
+    if all_paths != code_paths | set(evidence):
+        raise ValueError('evidence submission loses or includes unowned changes')
+    if any(not tree_entries(board.root, artifact_head, [p]) for p in task.get('outputs', [])):
         raise ValueError('combined submission lacks a required task output')
     verify_receipts(delivery)
     if task.get('work_kind') == 'reference':
@@ -142,9 +160,9 @@ def ingest(board, task, delivery):
                           json.dumps(details, ensure_ascii=False)))
         board.db.execute('INSERT INTO submission_times VALUES (?,?,?)', (task['id'], epoch, stamp))
         board.message(task['id'], delivery['producer'], 'handoff',
-                      'AO fixed production/test combination: ' + delivery['head'])
+                      'AO fixed production/test combination: ' + delivery['head'] + '; artifacts: ' + artifact_head)
     return {'task': task['id'], 'state': 'submitted', 'epoch': epoch, 'duplicate': False,
-            'head': delivery['head'], 'review': review, 'dependency_count': len(details['dependency_pins'])}
+            'head': artifact_head, 'review': review, 'dependency_count': len(details['dependency_pins'])}
 
 
 def main():
