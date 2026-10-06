@@ -41,8 +41,7 @@ remain paused. Original failure runtime is preserved at the documented C recover
 
 Runner-onlyeb958b81 review: actual Job outcome is persisted before potentially truncated TRX parsing;
 parse errors and cancellation reject success. Independent AST syntax check passed without execution.
-Remaining gate gap: total==expected alone permits exit0 with skipped tests. Require total/executed/passed
-equal expected and all failure/skip/abort/error counters zero; the concrete minimum correction is with worker4.
+The total==expected-only gate allowed exit0 with skipped tests; its fix is reviewed below at e341dea.
 This does not invalidate the already independently read1/1/zeroSkip representative TRX. Neither cancellation
 nor the output-limit branch has been executed; no additional native run is authorized by this runner review.
 
@@ -51,7 +50,15 @@ its physical build152206 receipt/log reports7.312s/exit0/zero warnings/errors/ru
 Its optional ship/skill declaration assertion was unnecessary: subsequent fixed3df2a078 restores admitted
 nonpilot Single/Same while checking ship/skill inactive/null-slot defaults. This matches builder Add:150.
 The final source increment is statically reviewed; these additional assertions have not been executed natively
-and are not attributed to the earlier7dea1/1 receipt. The runner exact zeroSkip counter gate remains pending.
+and are not attributed to the earlier7dea1/1 receipt. Runner counters are qualified separately below.
 Original3df build851350 receipt/log and slot050739aa were independently read: actual/head_after3df,
 exit0/non-timeout6.781s/zero warnings/errors/runtime_new_bytes0, slot finished/errornull.
 The earlier observed52-message/log/TRX lengths do not establish a bound on arbitrary assertion formatting.
+
+Fixed runner-onlye341dea closes the count gate: nonempty parsed TRX, aggregate total/executed/passed equal
+expected, no negative/missing/malformed counters and all failure/skip/abort/error/pending counters zero.
+count_ok is persisted in the actual receipt; malformed TRX/cancellation still rejects success.
+Independent in-memory execution extracted only this function from the fixed Git AST: original7dea1PASS
+counters accepted; wrong expected count, noTRX, allskip, each missing/malformed key and each nonzero failure
+counter rejected. AST/400/120 checks pass. No runner, build, native, store or cancellation branch executed.
+The representative remains an earlier7dea run, not an e341 native result; hold remains unchanged.
