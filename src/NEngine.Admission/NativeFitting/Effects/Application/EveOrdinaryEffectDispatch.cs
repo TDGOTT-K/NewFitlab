@@ -14,7 +14,8 @@ internal static class EveOrdinaryEffectDispatch
         EveDeclarativeEffectResult? RemoteRepair = null, EveDeclarativeEffectResult? WarpDisruption = null,
         EveDeclarativeEffectResult? ScannerSource = null, EveDeclarativeEffectResult? TargetingUtility = null,
         EveDeclarativeEffectResult? MiningSource = null, EveDeclarativeEffectResult? ExplorationSource = null,
-        EveDeclarativeEffectResult? BurstJammer = null, EveDeclarativeEffectResult? Nullifier = null);
+        EveDeclarativeEffectResult? BurstJammer = null, EveDeclarativeEffectResult? Nullifier = null,
+        EveDeclarativeEffectResult? SmartbombSource = null);
     private static Classification Unsupported(string code = "ORDINARY_SPECIAL_CAPABILITY_UNSUPPORTED")
         => new(EveOrdinaryEffectState.Unsupported, code);
 
@@ -58,6 +59,14 @@ internal static class EveOrdinaryEffectDispatch
             return active ? new(EveOrdinaryEffectState.AppliedStatic,
                 Nullifier: new(EveDeclarativeEffectPlan.Nullifier(plan, data, item, effect), null, []))
                 : new(EveOrdinaryEffectState.InactiveState);
+        }
+
+        // Frozen smartbomb source validation precedes inactive handling, without spatial damage delivery.
+        if (id == 38)
+        {
+            var error = EveOrdinarySmartbombs.Validate(plan, item, reference, effect);
+            return error is null ? new(EveOrdinaryEffectState.OutsideStaticProjection)
+                : new(EveOrdinaryEffectState.AppliedStatic, SmartbombSource: new(null, error, []));
         }
 
         // Conventional local repairs validate their sources before the state gate, but emit no static HP edge.
@@ -212,7 +221,7 @@ internal static class EveOrdinaryEffectDispatch
     }
 
     private static bool BeforeGate(EveFitInstance item, int id)
-        => id is 38 or 8037 or 6995
+        => id is 8037 or 6995
         || item.CategoryId == 8 && item.GroupId == 908 && id is 6848 or 6849
         || item.CategoryId == 7 && (item.GroupId == 53 && id == 10
             || item.GroupId == 862 && id == 101 || item.GroupId == 76 && id == 48

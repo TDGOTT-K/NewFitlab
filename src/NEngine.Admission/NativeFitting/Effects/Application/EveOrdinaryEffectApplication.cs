@@ -69,6 +69,7 @@ public static class EveOrdinaryEffectApplication
                         ?? classification.RemoteRepair ?? classification.WarpDisruption ?? classification.ScannerSource
                         ?? classification.TargetingUtility ?? classification.MiningSource
                         ?? classification.ExplorationSource ?? classification.BurstJammer ?? classification.Nullifier
+                        ?? classification.SmartbombSource
                         ?? (classification.MissileDamageAttribute is { } attribute
                         ? new EveDeclarativeEffectResult(EveDeclarativeEffectPlan.ImperativeMissileSkill(
                             instances, data, item, effect, attribute), null, [])
