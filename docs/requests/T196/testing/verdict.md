@@ -113,6 +113,25 @@ receipt19,074B is additional, yielding68,203,603B before verdict/plan metadata. 
 `86a7d8cf7f25aeeacca6412c9d98021063c26f21b2fa04c5548ba8a87a5dd09e`.
 Peak sampled new bytes28,295; quota/guard/failure capture/cancellation were not triggered.
 The repaironce and next-four/eight/sixteen/fifteen grants are consumed. Forty-four distinct Natural matrix rows
-passed across separate original receipts; first FAIL remains. The six related tests, Boundary66 and Host14
-are unexecuted; no full130 or candidate acceptance. No automatic retry or additional native scope.
+passed across separate original receipts; first FAIL remains. That matrix scope does not cover the six related
+tests, Boundary66 or Host14; no full130 or candidate acceptance. No automatic retry or additional native scope.
+Related-six execution `05ad95464a7f85c54c92f230fe96f8daf946a47f`, runner `39ef1752`, effective
+`3410e6e763640647c0788958bd5d7c7efb9f350c`, stopped on the first failure. Receipt is
+`related-six-runs/test-dbf08bbce41a4f6d989035e8db62dccc/result.json`: executed4, passed3, failed1,
+zero skip, exit1/26.875s/non-timeout, source/five binaries unchanged. One-bit and direct skill1/5 passed;
+hull22436 failed; Published-family and hull640 did not execute. Full six PASS is not established.
+The original failure is CoverageRows line105 ordered Reason comparison at index54, skill.11579/effect848.
+Readonly comparison of all87 ordered coverage rows found no source/effect/name/status/target-count
+differences and only this Reason difference: frozen resolved_no_targets, target0, null Error and the exact
+Cloaking scope text, versus the test's null mapping. Native succeeded with a nonnull actual Plan.
+Frozen d45 EveFitting.cs:634-641 and the existing CloakingSkillChecks Reason mapping establish the omitted
+imperative848 reason branch; no production difference is demonstrated by this failure.
+Slot aadc446f88b74d9cbd6bbd8dbb7ed500 is finished/errornull, parent PID32288/child10956.
+Launch ledger68,240,847B/free26,087,956,480B; failure runtime49,021,273B+log3954+TRX15202=49,040,429B;
+receipt12,182B is additional, yielding117,293,458B before metadata. Capture runtime07ecde retains original
+failure text, raw inputs/public, complete serialized Actual/non-null Plan/Data/Records links, and null Host;
+no capture-error or incomplete marker occurred. Independent full restoration of this capture is not yet
+verified. Partial=true records the failed/incomplete six-test batch; quota/guard/cancellation did not trigger.
+Original44 matrix PASS and both failed rounds remain separate. No automatic retry or continuation;
+the three related PASS must not repeat. The two unexecuted related tests, Boundary/Host and T197 stay held.
 T197 B4/affected1/original failure/two capacity cases are preserved; Host/Metadata/Attribute stay held.

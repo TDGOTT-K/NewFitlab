@@ -63,7 +63,7 @@ environment["NENGINE_CAPTURE_SUCCESS"] = "0"
 environment["NENGINE_T196_CAPTURE_BYTES"] = str(64 * 1024 * 1024)
 before = products()
 limit = 256 * 1024 * 1024
-guard = 128 * 1024 * 1024
+guard = 16 * 1024 * 1024  # Incremental preparation output guard; cumulative ledger remains unchanged.
 reserve = 64 * 1024 * 1024
 out = testing / "runs" / (args.kind + "-" + args.group + "-" + uuid.uuid4().hex)
 # Only this task's small preparation output is measured; no historical runtime/fullstore traversal.
@@ -85,7 +85,7 @@ def monitor(slot, stop):
             task_bytes, built = sizes()
             measured = task_bytes + built + previous_build_bytes
             receipt["peak_measured_bytes"] = max(receipt.get("peak_measured_bytes", 0), measured)
-            if measured >= guard:
+            if measured - prior >= guard:
                 receipt["stop_reason"] = "sampled_output_guard"
             elif shutil.disk_usage(root).free < 1024 * 1024 * 1024:
                 receipt["stop_reason"] = "free_space_guard"
@@ -153,7 +153,7 @@ finally:
     receipt["task_output_bytes"], receipt["changed_build_bytes"] = sizes()
     receipt["measured_bytes_excluding_own_receipt"] = (receipt["task_output_bytes"]
                                                      + receipt["changed_build_bytes"] + previous_build_bytes)
-    receipt["passed"] &= receipt["measured_bytes_excluding_own_receipt"] < guard
+    receipt["passed"] &= receipt["measured_bytes_excluding_own_receipt"] - prior < guard
     receipt["partial"] = bool(receipt.get("stop_reason") or receipt.get("error")
                               or receipt.get("execution", {}).get("timed_out"))
     receipt["free_after_bytes"] = shutil.disk_usage(root).free

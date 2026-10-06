@@ -149,6 +149,14 @@ internal static class BurstJammerComparisons
     {
         if (c.State == EveOrdinaryEffectState.ExternalSkillState)
             return "Trained level is an explicit pilot input; training progression is outside this projection.";
+        // Frozen EveFitting:641 reports this scope reason for the imperative Cloaking skill branch.
+        if (c.EffectId == 848 && c.TypeId == 11579 && c.CategoryId == 16 && c.EffectCategoryId == 0
+            && c.Name == "cloakingTargetingDelayBonusPostPercent"
+                + "CloakingTargetingDelayBonusForShipModulesRequiringCloaking"
+            && c.State is EveOrdinaryEffectState.AppliedStatic or EveOrdinaryEffectState.ResolvedNoTargets
+            && (!c.EffectSource.Raw.TryGetProperty("modifierInfo", out var modifiers)
+                || modifiers.GetArrayLength() == 0))
+            return "Cloaking skill targeting-delay attribute only; no invisibility or decloak runtime.";
         // Exact frozen EveFitting burst jammer coverage reason; capability remains source validation only.
         if (c.EffectId == 6714 && c.CategoryId == 7
             && c.State == EveOrdinaryEffectState.OutsideStaticProjection)
@@ -244,5 +252,3 @@ internal static class BurstJammerComparisons
         }
     }
 }
-
-
