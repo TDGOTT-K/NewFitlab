@@ -1,4 +1,4 @@
-Status: remaining Natural-B4 preparation only. No B native or Host launch; narrowed budget awaits review.
+Status: Natural-B4 completed once under the narrowed grant; Host4/remaining12 remain held.
 Producer f8bb712 unchanged; a6 duplicate-query fix and original assertions retained. Current source
 02125abb88018257435e629d1feaf120d45c31e6 includes shared capture/diagnostic accounting and partial flags.
 Host4/remaining12/Metadata42/Attribute49 held. Original two PASS, Natural-A3PASS1FAIL and affected1PASS
@@ -45,4 +45,14 @@ Latest ledger including new discovery receipt136576920B; remaining131858536B of2
 Planned56MiB run58720256B+64MiB stop67108864B+1MiB logs/receipts1048576B=263454616B,
 headroom4980840B. Launch recomputes actual ledger/free; any increased outputs causing preflight
 failure block launch. No reset, quota increase, deletion or snapshot. Strict four executed names/counters
-are unchanged, and partial markers use the shared run quota. Await worker2 incremental runner review.
+are unchanged, and partial markers use the shared run quota.
+
+Actual B execution: test-natural-b-8e6c5a0e029b4a5280d14d58f6e26711, HEAD653f1bf,
+slot415fdde9cf364131bb139ec7d1d9e76c (PID45340, child6420), command completed7.531s,
+exit0/non-timeout/sourceSame. Four exact names executed, counters total/executed/passed4 and all
+failure/error/skip/timeout/abort fields0. New output9276B (readonly store-use leaves132B each,
+output.log645B, TRX8235B, result receipt8928B), cumulative136586196B; launch free26466549760B,
+free after26466287616B, monitor peak136586196B, stop_reason null, no marker/capture-error.
+The 1MiB log/receipt value was a planning reserve only, not an independently enforced pre-write cap;
+this completed run must not be described as proving that cap. Shared56MiB writer/64MiB stop guard
+was also not exercised by a failure. No Host or retry followed.

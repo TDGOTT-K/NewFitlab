@@ -1,0 +1,52 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="2f396ed3-c397-40aa-8391-886afdaac2c4" name="23779@TDGOTT 2026-10-07 03:58:42" runUser="TDGOTT\23779" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-10-07T03:58:42.7895840+08:00" queuing="2026-10-07T03:58:42.7895846+08:00" start="2026-10-07T03:58:38.8281347+08:00" finish="2026-10-07T03:58:45.5879768+08:00" />
+  <TestSettings name="default" id="c60ff0ac-40ad-4cb4-8508-5f806a9afe2f">
+    <Deployment runDeploymentRoot="23779_TDGOTT_2026-10-07_03_58_42" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="d4f92ea6-0b00-4ec9-a73f-ec473bd5203b" testId="ff399180-af19-7ff0-eee5-fdf3d4ef33f2" testName="NEngine.Integration.Tests.NativeFitting.Nullifiers.NullifierTests.Generic_declarative_ID_and_penalty_do_not_replace_trusted_nullifier_edge" computerName="TDGOTT" duration="00:00:01.3713586" startTime="2026-10-07T03:58:42.7706981+08:00" endTime="2026-10-07T03:58:44.1424027+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d4f92ea6-0b00-4ec9-a73f-ec473bd5203b" />
+    <UnitTestResult executionId="98a5ca97-6837-4302-9b83-143f2d4bbb89" testId="e59ed70f-a5ec-527d-35d6-2b2b48e84ddc" testName="NEngine.Integration.Tests.NativeFitting.Nullifiers.NullifierTests.Inactive_omitted_public_root_and_explicit_default_policy_are_separate(type: 58972)" computerName="TDGOTT" duration="00:00:00.7223648" startTime="2026-10-07T03:58:44.1456756+08:00" endTime="2026-10-07T03:58:44.8682204+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="98a5ca97-6837-4302-9b83-143f2d4bbb89" />
+    <UnitTestResult executionId="d8dd9105-f459-4504-8d36-690314321342" testId="5341b145-b426-071f-5a9c-cdf597b41cb6" testName="NEngine.Integration.Tests.NativeFitting.Nullifiers.NullifierTests.One_changed_bit_and_missing_nullifier_edge_are_hard_comparison_failures" computerName="TDGOTT" duration="00:00:00.6090204" startTime="2026-10-07T03:58:44.8700686+08:00" endTime="2026-10-07T03:58:45.4792791+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d8dd9105-f459-4504-8d36-690314321342" />
+    <UnitTestResult executionId="23403748-2ecf-46dd-b273-5d0f7757b446" testId="6f5282e5-dcef-617e-cb7d-d74ec371d2ac" testName="NEngine.Integration.Tests.NativeFitting.Nullifiers.NullifierTests.Missing_declaration_retains_generic_requires_adapter_rejection" computerName="TDGOTT" duration="00:00:01.7274783" startTime="2026-10-07T03:58:41.0110558+08:00" endTime="2026-10-07T03:58:42.7485763+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="23403748-2ecf-46dd-b273-5d0f7757b446" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="NEngine.Integration.Tests.NativeFitting.Nullifiers.NullifierTests.One_changed_bit_and_missing_nullifier_edge_are_hard_comparison_failures" storage="d:\ai\workspaces\orchestratorpilot\newfitlab\state\validation\t181-newfitlab-3\author\tests\nengine.integration.tests\bin\release\net10.0\nengine.integration.tests.dll" id="5341b145-b426-071f-5a9c-cdf597b41cb6">
+      <Execution id="d8dd9105-f459-4504-8d36-690314321342" />
+      <TestMethod codeBase="D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\validation\T181-newfitlab-3\author\tests\NEngine.Integration.Tests\bin\Release\net10.0\NEngine.Integration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="NEngine.Integration.Tests.NativeFitting.Nullifiers.NullifierTests" name="One_changed_bit_and_missing_nullifier_edge_are_hard_comparison_failures" />
+    </UnitTest>
+    <UnitTest name="NEngine.Integration.Tests.NativeFitting.Nullifiers.NullifierTests.Missing_declaration_retains_generic_requires_adapter_rejection" storage="d:\ai\workspaces\orchestratorpilot\newfitlab\state\validation\t181-newfitlab-3\author\tests\nengine.integration.tests\bin\release\net10.0\nengine.integration.tests.dll" id="6f5282e5-dcef-617e-cb7d-d74ec371d2ac">
+      <Execution id="23403748-2ecf-46dd-b273-5d0f7757b446" />
+      <TestMethod codeBase="D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\validation\T181-newfitlab-3\author\tests\NEngine.Integration.Tests\bin\Release\net10.0\NEngine.Integration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="NEngine.Integration.Tests.NativeFitting.Nullifiers.NullifierTests" name="Missing_declaration_retains_generic_requires_adapter_rejection" />
+    </UnitTest>
+    <UnitTest name="NEngine.Integration.Tests.NativeFitting.Nullifiers.NullifierTests.Inactive_omitted_public_root_and_explicit_default_policy_are_separate(type: 58972)" storage="d:\ai\workspaces\orchestratorpilot\newfitlab\state\validation\t181-newfitlab-3\author\tests\nengine.integration.tests\bin\release\net10.0\nengine.integration.tests.dll" id="e59ed70f-a5ec-527d-35d6-2b2b48e84ddc">
+      <Execution id="98a5ca97-6837-4302-9b83-143f2d4bbb89" />
+      <TestMethod codeBase="D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\validation\T181-newfitlab-3\author\tests\NEngine.Integration.Tests\bin\Release\net10.0\NEngine.Integration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="NEngine.Integration.Tests.NativeFitting.Nullifiers.NullifierTests" name="Inactive_omitted_public_root_and_explicit_default_policy_are_separate" />
+    </UnitTest>
+    <UnitTest name="NEngine.Integration.Tests.NativeFitting.Nullifiers.NullifierTests.Generic_declarative_ID_and_penalty_do_not_replace_trusted_nullifier_edge" storage="d:\ai\workspaces\orchestratorpilot\newfitlab\state\validation\t181-newfitlab-3\author\tests\nengine.integration.tests\bin\release\net10.0\nengine.integration.tests.dll" id="ff399180-af19-7ff0-eee5-fdf3d4ef33f2">
+      <Execution id="d4f92ea6-0b00-4ec9-a73f-ec473bd5203b" />
+      <TestMethod codeBase="D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\validation\T181-newfitlab-3\author\tests\NEngine.Integration.Tests\bin\Release\net10.0\NEngine.Integration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="NEngine.Integration.Tests.NativeFitting.Nullifiers.NullifierTests" name="Generic_declarative_ID_and_penalty_do_not_replace_trusted_nullifier_edge" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="ff399180-af19-7ff0-eee5-fdf3d4ef33f2" executionId="d4f92ea6-0b00-4ec9-a73f-ec473bd5203b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e59ed70f-a5ec-527d-35d6-2b2b48e84ddc" executionId="98a5ca97-6837-4302-9b83-143f2d4bbb89" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5341b145-b426-071f-5a9c-cdf597b41cb6" executionId="d8dd9105-f459-4504-8d36-690314321342" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6f5282e5-dcef-617e-cb7d-d74ec371d2ac" executionId="23403748-2ecf-46dd-b273-5d0f7757b446" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="4" executed="4" passed="4" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.12)&#xD;
+[xUnit.net 00:00:00.22]   Discovering: NEngine.Integration.Tests&#xD;
+[xUnit.net 00:00:01.58]   Discovered:  NEngine.Integration.Tests&#xD;
+[xUnit.net 00:00:01.76]   Starting:    NEngine.Integration.Tests&#xD;
+[xUnit.net 00:00:06.32]   Finished:    NEngine.Integration.Tests (ID = 'f399883151c7bc1dd12298f7b3f5b89322673e62c22ef70a4cd70674130f8386')&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>
