@@ -21,8 +21,14 @@ Preserve those original files unchanged; a future specifically authorized run co
 All12 Host cases have zero Edits and Observe selects the existing frozen store: no Store/Import/ZIP or
 controlled Data copy on this path. Success writes only command log/result/TRX; the fixture writes complete
 input/request/public/application evidence only on failure. All roots/graph/resources/bits assertions run.
-The current runner enforces120s but has no output-byte cap or free-space admission threshold. Thus zero
-expected store growth does not establish a hard failure-output ceiling. Proposed scoped budget reserves
-1GiB for failure/log/receipt growth, subject to actual free-space preflight and explicit AO1 release;
-runner output accounting and interruption must be fixed before using that budget. No launch is authorized
-by this proposal, the previous completion log, or the separate179/191 representative exceptions.
+AO1 specifically authorizes one replacement Host12 run,120s,256MiB whole new output, expectedExecuted12.
+Runner measures new runtime/run/log/TRX and changed bin/obj every0.1s, stops the existing Windows Job
+at192MiB with64MiB headroom or free space below1GiB; launch reserves1GiB plus the256MiB budget.
+The1GiB reserve is for stopping/failure/receipts, not an allowed write budget. Sampling cannot prove a
+strict ceiling on arbitrary assertion output; cancellation remains untested unless actually triggered.
+Original successful Natural21 run37988B and Boundary104 run181799B imply expected successful Host
+log/TRX/receipt20–40KiB, with64KiB planning reserve; this is not a proven failure bound.
+Failure capture preserves complete ordered Records once and admitted Data with exact Same/table/id/index/
+pointer/SHA links, all original input/request/public/application fields. Comparison assertions are unchanged.
+After fixture-only failure capture/minbuild, only Host12 executes at the actual new fixed head; original
+Natural21/Boundary104 remain separately attributed to b048. No full137 same-head PASS is claimed.

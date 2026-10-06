@@ -249,11 +249,68 @@ internal sealed class ExplorationFixture
         }));
         File.WriteAllText(Path.Combine(Output, "controls.json"), Json(Edits));
         if (Actual is { } actual)
-            File.WriteAllText(Path.Combine(Output, "application.json"), Json(new
+        {
+            var options = FailureOptions();
+            using var file = File.Create(Path.Combine(Output, "application.json"));
+            JsonSerializer.Serialize(file, new
             {
                 actual.Error, actual.Coverage, actual.SkillDiagnostics, actual.StateDiagnostics,
                 actual.SemanticBindings, HasPlan = actual.Plan is not null
-            }));
+            }, options);
+        }
+    }
+
+    private JsonSerializerOptions FailureOptions()
+    {
+        // Complete ordered records once; every typed/source occurrence uses an exact identity link.
+        var options = new JsonSerializerOptions
+        {
+            NumberHandling = JsonNumberHandling.AllowNamedFloatingPointLiterals,
+            Converters = { new JsonStringEnumConverter() }
+        };
+        if (Data is null) return options;
+        Assert.Same(Data, Plan.Data);
+        var records = Encoding.UTF8.GetBytes(Json(Data.Records));
+        File.WriteAllBytes(Path.Combine(Output, "records.json"), records);
+        var archiveSha = StaticDataFixture.Hash(records);
+        options.Converters.Add(new FailureRecordLinks(Data.Records, archiveSha));
+        using (var file = File.Create(Path.Combine(Output, "admitted-data.json")))
+            JsonSerializer.Serialize(file, Data, options);
+        File.WriteAllText(Path.Combine(Output, "admitted-data-identity.json"), Json(new
+        {
+            Data.Binding, Data.SubsetSha256, Data.SourceManifestSha256,
+            Path = "admitted-data.json",
+            Sha256 = StaticDataFixture.Hash(File.ReadAllBytes(Path.Combine(Output, "admitted-data.json"))),
+            RecordsPath = "records.json", RecordsSha256 = archiveSha, Count = Data.Records.Count
+        }));
+        return options;
+    }
+
+    private sealed class FailureRecordLinks : JsonConverter<EveStaticRecord>
+    {
+        private readonly Dictionary<(EveStaticTable, int), (EveStaticRecord Record, int Index, string Sha)> entries;
+        private readonly string archiveSha;
+        internal FailureRecordLinks(IReadOnlyList<EveStaticRecord> records, string archiveSha)
+        {
+            this.archiveSha = archiveSha;
+            entries = records.Select((record, index) => (record, index)).ToDictionary(
+                p => (p.record.Table, p.record.Id), p => (p.record, p.index,
+                    StaticDataFixture.Hash(Encoding.UTF8.GetBytes(Json(p.record)))));
+            Assert.Equal(records.Count, entries.Count);
+        }
+        public override EveStaticRecord Read(ref Utf8JsonReader reader, Type type, JsonSerializerOptions options)
+            => throw new NotSupportedException();
+        public override void Write(Utf8JsonWriter writer, EveStaticRecord value, JsonSerializerOptions options)
+        {
+            var entry = entries[(value.Table, value.Id)];
+            Assert.Same(entry.Record, value);
+            Assert.Equal(entry.Sha, StaticDataFixture.Hash(Encoding.UTF8.GetBytes(Json(value))));
+            writer.WriteStartObject(); writer.WriteNumber("Table", (int)value.Table);
+            writer.WriteNumber("Id", value.Id); writer.WriteNumber("Index", entry.Index);
+            writer.WriteString("Path", "records.json"); writer.WriteString("Pointer", "/" + entry.Index);
+            writer.WriteString("ArchiveSha256", archiveSha); writer.WriteString("Sha256", entry.Sha);
+            writer.WriteEndObject();
+        }
     }
 
     internal static string Json(object? value) => JsonSerializer.Serialize(value, new JsonSerializerOptions

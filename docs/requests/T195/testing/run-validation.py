@@ -2,18 +2,104 @@
 import argparse
 import hashlib
 import json
+import os
 import shutil
 import subprocess
 import sys
+import time
 import uuid
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
 MAIN = Path("D:/AI/Workspaces/NewFitlab")
 sys.path.insert(0, str(ROOT / "scripts"))
 from workboard.environment import checkout_environment, sdk_executable
-from workboard.processes import execute
 from workboard.resources import ValidationSlot
+from workboard.windows_job import WindowsJob, checked, exit_code, w
+
+LIMIT = 256 * 1024 * 1024
+GUARD = 192 * 1024 * 1024
+FREE_RESERVE = 1024 * 1024 * 1024
+RUNTIME = ROOT / "docs/requests/T195/testing/runtime"
+
+
+def inventory():
+    bases = [RUNTIME]
+    bases += [project / name for area in (ROOT / "src", ROOT / "tests")
+              for project in area.iterdir() if project.is_dir() for name in ("bin", "obj")]
+    return {p: (p.stat().st_size, p.stat().st_mtime_ns)
+            for base in bases if base.exists() for p in base.rglob("*") if p.is_file()}
+
+
+def output_bytes(baseline, run):
+    changed = sum(size for path, (size, stamp) in inventory().items()
+                  if baseline.get(path) != (size, stamp))
+    return changed + sum(p.stat().st_size for p in run.rglob("*") if p.is_file())
+
+
+def source_hashes():
+    paths = list((ROOT / "tests/NEngine.Integration.Tests/NativeFitting/Exploration").glob("*.cs"))
+    paths += list((ROOT / "src").rglob("*.cs"))
+    return {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
+            for p in paths if "bin" not in p.parts and "obj" not in p.parts}
+
+
+def bounded(command, run, environment, slot, baseline):
+    started = time.monotonic()
+    job = WindowsJob()
+    reason = None
+    failure = None
+    code = None
+    peak = 0
+    try:
+        with (run / "command.log").open("wb") as stream:
+            slot.tree(job.name)
+            job.start(command, ROOT, stream, {**os.environ, **environment})
+            slot.child(job.pid)
+            while True:
+                try:
+                    code = job.wait(0.1)
+                    break
+                except subprocess.TimeoutExpired:
+                    peak = max(peak, output_bytes(baseline, run))
+                    if peak >= GUARD:
+                        reason = "output_budget_guard"
+                    elif shutil.disk_usage(ROOT).free < FREE_RESERVE:
+                        reason = "free_space_guard"
+                    elif time.monotonic() - started >= 120:
+                        reason = "timeout"
+                    if reason:
+                        job.terminate()
+                        actual = w.DWORD()
+                        checked(exit_code(job.process, actual))
+                        code = actual.value
+                        break
+    except BaseException as error:
+        failure = {"type": type(error).__name__, "message": str(error)}
+        reason = "supervisor_interrupted"
+        job.terminate()
+        if job.started:
+            actual = w.DWORD()
+            checked(exit_code(job.process, actual))
+            code = actual.value
+    finally:
+        job.close()
+    return {"exit_code": code, "timed_out": reason == "timeout", "cancel_reason": reason,
+            "error": failure, "seconds": round(time.monotonic() - started, 3),
+            "peak_measured_bytes": peak, "executable": getattr(job, "executable", None)}
+
+
+def counts_pass(counts):
+    success = ("total", "executed", "passed")
+    zero = ("failed", "notExecuted", "error", "aborted", "timeout", "inconclusive", "passedButRunAborted",
+            "notRunnable", "disconnected", "warning", "inProgress", "pending")
+    try:
+        return (bool(counts) and all(sum(int(c[key]) for c in counts) == 12 for key in success)
+                and all(int(c[key]) >= 0 for c in counts for key in success)
+                and all(int(c[key]) == 0 for c in counts for key in zero))
+    except (KeyError, ValueError, TypeError):
+        return False
 
 parser = argparse.ArgumentParser()
 parser.add_argument("action", choices=("restore", "build", "test"))
@@ -25,7 +111,7 @@ assert head == args.head, "Tester checkout changed"
 assert not subprocess.check_output(["git", "diff", "50418f602441f444a08030226c7131b9ed9efcd0",
                                    "--", "src"], cwd=ROOT), "Fixed producer source differs"
 if args.action == "test":
-    assert args.filter and args.filter.strip(), "Require a nonempty bounded filter"
+    assert args.filter == "FullyQualifiedName~Exploration.ExplorationHostTests", "Only authorized Host12"
 sdk, version = sdk_executable(ROOT)
 environment = checkout_environment(ROOT, sdk)
 environment.update(NUGET_PACKAGES=str(MAIN / ".tools/nuget-packages"),
@@ -45,13 +131,40 @@ else:
 if args.action == "test":
     command += ["--no-build", "--filter", args.filter, "--logger", "trx",
                 "--results-directory", str(run / "trx")]
-free_before = shutil.disk_usage(ROOT).free
+sources_before = source_hashes()
 with ValidationSlot(ROOT, "T195-" + args.action, "heavy") as slot:
-    result = execute(command, ROOT, run / "command.log", 120, environment=environment, slot=slot)
+    assert head == subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    free_before = shutil.disk_usage(ROOT).free
+    assert free_before >= FREE_RESERVE + LIMIT, "Insufficient stop/failure/receipt reserve"
+    baseline = inventory()
+    result = bounded(command, run, environment, slot, baseline)
 result.update(actual_head=head, head_after=subprocess.check_output(
     ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(), command=command, root=str(ROOT),
-    sdk_version=version, free_before=free_before, free_after=shutil.disk_usage(ROOT).free, slot=str(slot.path))
+    sdk_version=version, free_before=free_before, free_after=shutil.disk_usage(ROOT).free, slot=str(slot.path),
+    source_before=sources_before, source_after=source_hashes(), expected_count=12 if args.action == "test" else None,
+    budget_bytes=LIMIT, guard_bytes=GUARD, stop_reserve_bytes=LIMIT-GUARD,
+    output_bytes_before_receipt=output_bytes(baseline, run))
+# Save actual Job outcome before parsing potentially interrupted TRX; retain original empty Host files.
+(run / "result.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+counts = []
+errors = []
+if args.action == "test":
+    for trx in (run / "trx").glob("*.trx"):
+        try:
+            counter = ET.parse(trx).find(".//{*}Counters")
+            if counter is None:
+                raise ValueError("Counters missing")
+            counts.append(dict(counter.attrib))
+        except (ET.ParseError, ValueError, OSError) as error:
+            errors.append({"path": str(trx), "error": str(error)})
+count_ok = args.action != "test" or counts_pass(counts)
+result.update(counts=counts, trx_errors=errors, count_ok=count_ok)
+(run / "result.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+result["output_bytes"] = output_bytes(baseline, run)
+result["passed"] = (result["exit_code"] == 0 and not result["timed_out"] and not result["cancel_reason"]
+                    and count_ok and not errors and result["head_after"] == head
+                    and result["source_before"] == result["source_after"] and result["output_bytes"] < LIMIT)
 (run / "result.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
 print(json.dumps({"run": str(run), "result": result}, indent=2), flush=True)
 print((run / "command.log").read_text(encoding="utf-8", errors="replace")[-6000:])
-sys.exit(0 if result["exit_code"] == 0 and not result["timed_out"] and result["head_after"] == head else 1)
+sys.exit(0 if result["passed"] else 1)
