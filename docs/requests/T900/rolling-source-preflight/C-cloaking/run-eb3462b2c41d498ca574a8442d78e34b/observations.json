@@ -1,0 +1,47 @@
+[
+  {
+    "id": "natural-no-target",
+    "inputSha256": "fc989bd19df1ca5eee5da47c6389c4d6cf5cb9bdd9a5961adebcb069ee2bf890",
+    "label": "NATURAL SDE; EIGHT UNMODIFIED RECORD SUPPLEMENT; REQUEST-ONLY VARIANT",
+    "publicAnalyzeExecuted": true,
+    "publicCompileExecuted": true,
+    "analysisPresent": true,
+    "compiledPresent": true,
+    "analyzeFailure": null,
+    "compileFailure": null,
+    "exportFailure": null,
+    "actualEdgeCount": 0,
+    "expectedBoundaryTargetCount": 0,
+    "observedBoundary": true
+  },
+  {
+    "id": "natural-single",
+    "inputSha256": "7a6ef7f508bc49433a9413fa7f447e6738e64c4a020e884a53ab7d478934fc7b",
+    "label": "NATURAL SDE; EIGHT UNMODIFIED RECORD SUPPLEMENT; REQUEST-ONLY VARIANT",
+    "publicAnalyzeExecuted": true,
+    "publicCompileExecuted": true,
+    "analysisPresent": true,
+    "compiledPresent": true,
+    "analyzeFailure": null,
+    "compileFailure": null,
+    "exportFailure": null,
+    "actualEdgeCount": 1,
+    "expectedBoundaryTargetCount": 1,
+    "observedBoundary": true
+  },
+  {
+    "id": "natural-two-targets",
+    "inputSha256": "4a6a69f1b6313723a3827131ab13012a97f68c2a2428d0e297df13603873f805",
+    "label": "NATURAL SDE; EIGHT UNMODIFIED RECORD SUPPLEMENT; REQUEST-ONLY VARIANT",
+    "publicAnalyzeExecuted": true,
+    "publicCompileExecuted": true,
+    "analysisPresent": true,
+    "compiledPresent": true,
+    "analyzeFailure": null,
+    "compileFailure": null,
+    "exportFailure": null,
+    "actualEdgeCount": 2,
+    "expectedBoundaryTargetCount": 2,
+    "observedBoundary": true
+  }
+]

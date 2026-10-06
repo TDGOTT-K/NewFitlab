@@ -1,0 +1,10 @@
+[
+  {
+    "SourceId": "skill.11579",
+    "EffectId": 848,
+    "Name": "cloakingTargetingDelayBonusPostPercentCloakingTargetingDelayBonusForShipModulesRequiringCloaking",
+    "Status": "resolved_no_targets",
+    "Reason": "Cloaking skill targeting-delay attribute only; no invisibility or decloak runtime.",
+    "MatchedTargets": 0
+  }
+]

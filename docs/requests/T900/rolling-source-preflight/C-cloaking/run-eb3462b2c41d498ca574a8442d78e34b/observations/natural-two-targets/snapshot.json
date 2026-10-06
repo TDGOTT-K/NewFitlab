@@ -1,0 +1,2511 @@
+{
+  "Version": "eve-fitting-graph-snapshot-v1",
+  "Source": {
+    "BuildNumber": 3503375,
+    "ArchiveSha256": "fc3f3fa728523807f6ff70bdc4fabfc9aa6ab44c086d70bce2fd38a9de72efe4",
+    "IndexSha256": "aa425666fec6c760fe9c24bfa02c1b2f4d68aaa89026ee0322b140f1c5be322e",
+    "RuleVersion": "eve-static-dogma-v130"
+  },
+  "FitHash": "6798a4d794725e1110f880b06defe3efd2aa7e079e1ecf2e207d35274f304ca2",
+  "GraphHash": "d87f0c176e0b61a1c26c0bdeb367aa4085dbdd85d0b73720e704231ecd311395",
+  "BaseTracesHash": "8ec088e41545303276c1baf65781372cd09963764c00a13bccf0f06b2872d932",
+  "EvaluationKeys": [
+    "module.cloak1/1544",
+    "module.cloak1/161",
+    "module.cloak1/182",
+    "module.cloak1/277",
+    "module.cloak1/30",
+    "module.cloak1/306",
+    "module.cloak1/3118",
+    "module.cloak1/422",
+    "module.cloak1/50",
+    "module.cloak1/560",
+    "module.cloak1/565",
+    "module.cloak1/633",
+    "module.cloak1/669",
+    "module.cloak1/9",
+    "module.cloak2/1544",
+    "module.cloak2/161",
+    "module.cloak2/182",
+    "module.cloak2/277",
+    "module.cloak2/30",
+    "module.cloak2/306",
+    "module.cloak2/3118",
+    "module.cloak2/422",
+    "module.cloak2/50",
+    "module.cloak2/560",
+    "module.cloak2/565",
+    "module.cloak2/633",
+    "module.cloak2/669",
+    "module.cloak2/9",
+    "pilot/1267",
+    "pilot/1277",
+    "pilot/192",
+    "pilot/352",
+    "pilot/458",
+    "ship/101",
+    "ship/102",
+    "ship/109",
+    "ship/11",
+    "ship/110",
+    "ship/111",
+    "ship/113",
+    "ship/1132",
+    "ship/1137",
+    "ship/1154",
+    "ship/1178",
+    "ship/1179",
+    "ship/1196",
+    "ship/1198",
+    "ship/1199",
+    "ship/12",
+    "ship/1200",
+    "ship/1224",
+    "ship/124",
+    "ship/1259",
+    "ship/1261",
+    "ship/1262",
+    "ship/1271",
+    "ship/1281",
+    "ship/129",
+    "ship/13",
+    "ship/136",
+    "ship/14",
+    "ship/15",
+    "ship/1527",
+    "ship/1528",
+    "ship/1529",
+    "ship/153",
+    "ship/1547",
+    "ship/1555",
+    "ship/161",
+    "ship/1626",
+    "ship/1768",
+    "ship/182",
+    "ship/188",
+    "ship/19",
+    "ship/192",
+    "ship/2033",
+    "ship/2045",
+    "ship/208",
+    "ship/209",
+    "ship/21",
+    "ship/210",
+    "ship/211",
+    "ship/2112",
+    "ship/2113",
+    "ship/2114",
+    "ship/2115",
+    "ship/2116",
+    "ship/2135",
+    "ship/217",
+    "ship/2189",
+    "ship/2253",
+    "ship/246",
+    "ship/263",
+    "ship/265",
+    "ship/267",
+    "ship/268",
+    "ship/269",
+    "ship/270",
+    "ship/271",
+    "ship/272",
+    "ship/273",
+    "ship/274",
+    "ship/2768",
+    "ship/2769",
+    "ship/277",
+    "ship/2770",
+    "ship/2771",
+    "ship/283",
+    "ship/3",
+    "ship/37",
+    "ship/38",
+    "ship/4",
+    "ship/422",
+    "ship/460",
+    "ship/479",
+    "ship/48",
+    "ship/482",
+    "ship/484",
+    "ship/49",
+    "ship/511",
+    "ship/524",
+    "ship/525",
+    "ship/55",
+    "ship/552",
+    "ship/564",
+    "ship/5796",
+    "ship/587",
+    "ship/600",
+    "ship/6186",
+    "ship/633",
+    "ship/661",
+    "ship/662",
+    "ship/70",
+    "ship/76",
+    "ship/79",
+    "ship/797",
+    "ship/854",
+    "ship/872",
+    "ship/9",
+    "ship/974",
+    "ship/975",
+    "ship/976",
+    "ship/977",
+    "skill.11579/1047",
+    "skill.11579/161",
+    "skill.11579/180",
+    "skill.11579/181",
+    "skill.11579/182",
+    "skill.11579/275",
+    "skill.11579/277",
+    "skill.11579/280",
+    "skill.11579/619",
+    "skill.3300/161",
+    "skill.3300/180",
+    "skill.3300/181",
+    "skill.3300/275",
+    "skill.3300/280",
+    "skill.3300/441",
+    "skill.3302/161",
+    "skill.3302/180",
+    "skill.3302/181",
+    "skill.3302/182",
+    "skill.3302/275",
+    "skill.3302/277",
+    "skill.3302/280",
+    "skill.3302/292",
+    "skill.3310/161",
+    "skill.3310/180",
+    "skill.3310/181",
+    "skill.3310/182",
+    "skill.3310/275",
+    "skill.3310/277",
+    "skill.3310/280",
+    "skill.3310/293",
+    "skill.3315/161",
+    "skill.3315/180",
+    "skill.3315/181",
+    "skill.3315/182",
+    "skill.3315/275",
+    "skill.3315/277",
+    "skill.3315/280",
+    "skill.3315/292",
+    "skill.3318/161",
+    "skill.3318/180",
+    "skill.3318/181",
+    "skill.3318/182",
+    "skill.3318/275",
+    "skill.3318/277",
+    "skill.3318/280",
+    "skill.3318/310",
+    "skill.3318/50",
+    "skill.3327/151",
+    "skill.3327/161",
+    "skill.3327/180",
+    "skill.3327/181",
+    "skill.3327/193",
+    "skill.3327/275",
+    "skill.3327/280",
+    "skill.3329/161",
+    "skill.3329/180",
+    "skill.3329/181",
+    "skill.3329/182",
+    "skill.3329/275",
+    "skill.3329/277",
+    "skill.3329/280",
+    "skill.3426/161",
+    "skill.3426/180",
+    "skill.3426/181",
+    "skill.3426/275",
+    "skill.3426/280",
+    "skill.3426/424"
+  ],
+  "Graph": {
+    "Definitions": {
+      "3": {
+        "Id": 3,
+        "Name": "damage",
+        "UnitId": 113,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "4": {
+        "Id": 4,
+        "Name": "mass",
+        "UnitId": 2,
+        "DefaultValue": "0000000000000000",
+        "Stackable": false
+      },
+      "6": {
+        "Id": 6,
+        "Name": "capacitorNeed",
+        "UnitId": 114,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "9": {
+        "Id": 9,
+        "Name": "hp",
+        "UnitId": 113,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "11": {
+        "Id": 11,
+        "Name": "powerOutput",
+        "UnitId": 107,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "12": {
+        "Id": 12,
+        "Name": "lowSlots",
+        "UnitId": 122,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "13": {
+        "Id": 13,
+        "Name": "medSlots",
+        "UnitId": 122,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "14": {
+        "Id": 14,
+        "Name": "hiSlots",
+        "UnitId": 122,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "15": {
+        "Id": 15,
+        "Name": "powerLoad",
+        "UnitId": 107,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "19": {
+        "Id": 19,
+        "Name": "powerToSpeed",
+        "UnitId": null,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "20": {
+        "Id": 20,
+        "Name": "speedFactor",
+        "UnitId": 124,
+        "DefaultValue": "3ff0000000000000",
+        "Stackable": false,
+        "MinAttributeId": 2266
+      },
+      "21": {
+        "Id": 21,
+        "Name": "warpFactor",
+        "UnitId": null,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "30": {
+        "Id": 30,
+        "Name": "power",
+        "UnitId": 107,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "37": {
+        "Id": 37,
+        "Name": "maxVelocity",
+        "UnitId": 11,
+        "DefaultValue": "0000000000000000",
+        "Stackable": false,
+        "MaxAttributeId": 2033
+      },
+      "38": {
+        "Id": 38,
+        "Name": "capacity",
+        "UnitId": 9,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "48": {
+        "Id": 48,
+        "Name": "cpuOutput",
+        "UnitId": 106,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "49": {
+        "Id": 49,
+        "Name": "cpuLoad",
+        "UnitId": 106,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "50": {
+        "Id": 50,
+        "Name": "cpu",
+        "UnitId": 106,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "55": {
+        "Id": 55,
+        "Name": "rechargeRate",
+        "UnitId": 101,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "70": {
+        "Id": 70,
+        "Name": "agility",
+        "UnitId": 104,
+        "DefaultValue": "0000000000000000",
+        "Stackable": false
+      },
+      "76": {
+        "Id": 76,
+        "Name": "maxTargetRange",
+        "UnitId": 1,
+        "DefaultValue": "0000000000000000",
+        "Stackable": false,
+        "MaxAttributeId": 797
+      },
+      "79": {
+        "Id": 79,
+        "Name": "scanSpeed",
+        "UnitId": 101,
+        "DefaultValue": "0000000000000000",
+        "Stackable": false
+      },
+      "101": {
+        "Id": 101,
+        "Name": "launcherSlotsLeft",
+        "UnitId": 141,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "102": {
+        "Id": 102,
+        "Name": "turretSlotsLeft",
+        "UnitId": 141,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "104": {
+        "Id": 104,
+        "Name": "warpScrambleStatus",
+        "UnitId": null,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "105": {
+        "Id": 105,
+        "Name": "warpScrambleStrength",
+        "UnitId": null,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "109": {
+        "Id": 109,
+        "Name": "kineticDamageResonance",
+        "UnitId": 108,
+        "DefaultValue": "3ff0000000000000",
+        "Stackable": false,
+        "MaxAttributeId": 2770
+      },
+      "110": {
+        "Id": 110,
+        "Name": "thermalDamageResonance",
+        "UnitId": 108,
+        "DefaultValue": "3ff0000000000000",
+        "Stackable": false,
+        "MaxAttributeId": 2769
+      },
+      "111": {
+        "Id": 111,
+        "Name": "explosiveDamageResonance",
+        "UnitId": 108,
+        "DefaultValue": "3ff0000000000000",
+        "Stackable": false,
+        "MaxAttributeId": 2771
+      },
+      "113": {
+        "Id": 113,
+        "Name": "emDamageResonance",
+        "UnitId": 108,
+        "DefaultValue": "3ff0000000000000",
+        "Stackable": false,
+        "MaxAttributeId": 2768
+      },
+      "124": {
+        "Id": 124,
+        "Name": "mainColor",
+        "UnitId": null,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "129": {
+        "Id": 129,
+        "Name": "maxPassengers",
+        "UnitId": null,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "136": {
+        "Id": 136,
+        "Name": "uniformity",
+        "UnitId": null,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "151": {
+        "Id": 151,
+        "Name": "agilityBonus",
+        "UnitId": 105,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "153": {
+        "Id": 153,
+        "Name": "warpCapacitorNeed",
+        "UnitId": null,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "161": {
+        "Id": 161,
+        "Name": "volume",
+        "UnitId": 9,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "180": {
+        "Id": 180,
+        "Name": "primaryAttribute",
+        "UnitId": 119,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "181": {
+        "Id": 181,
+        "Name": "secondaryAttribute",
+        "UnitId": 119,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "182": {
+        "Id": 182,
+        "Name": "requiredSkill1",
+        "UnitId": 116,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "188": {
+        "Id": 188,
+        "Name": "cargoScanResistance",
+        "UnitId": 127,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "192": {
+        "Id": 192,
+        "Name": "maxLockedTargets",
+        "UnitId": null,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "193": {
+        "Id": 193,
+        "Name": "maxAttackTargets",
+        "UnitId": null,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "208": {
+        "Id": 208,
+        "Name": "scanRadarStrength",
+        "UnitId": 120,
+        "DefaultValue": "0000000000000000",
+        "Stackable": false
+      },
+      "209": {
+        "Id": 209,
+        "Name": "scanLadarStrength",
+        "UnitId": 120,
+        "DefaultValue": "0000000000000000",
+        "Stackable": false
+      },
+      "210": {
+        "Id": 210,
+        "Name": "scanMagnetometricStrength",
+        "UnitId": 120,
+        "DefaultValue": "0000000000000000",
+        "Stackable": false
+      },
+      "211": {
+        "Id": 211,
+        "Name": "scanGravimetricStrength",
+        "UnitId": 120,
+        "DefaultValue": "0000000000000000",
+        "Stackable": false
+      },
+      "217": {
+        "Id": 217,
+        "Name": "propulsionGraphicID",
+        "UnitId": null,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "246": {
+        "Id": 246,
+        "Name": "gfxBoosterID",
+        "UnitId": null,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "263": {
+        "Id": 263,
+        "Name": "shieldCapacity",
+        "UnitId": 113,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "265": {
+        "Id": 265,
+        "Name": "armorHP",
+        "UnitId": 113,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "267": {
+        "Id": 267,
+        "Name": "armorEmDamageResonance",
+        "UnitId": 108,
+        "DefaultValue": "3ff0000000000000",
+        "Stackable": false,
+        "MaxAttributeId": 1527
+      },
+      "268": {
+        "Id": 268,
+        "Name": "armorExplosiveDamageResonance",
+        "UnitId": 108,
+        "DefaultValue": "3ff0000000000000",
+        "Stackable": false,
+        "MaxAttributeId": 1527
+      },
+      "269": {
+        "Id": 269,
+        "Name": "armorKineticDamageResonance",
+        "UnitId": 108,
+        "DefaultValue": "3ff0000000000000",
+        "Stackable": false,
+        "MaxAttributeId": 1527
+      },
+      "270": {
+        "Id": 270,
+        "Name": "armorThermalDamageResonance",
+        "UnitId": 108,
+        "DefaultValue": "3ff0000000000000",
+        "Stackable": false,
+        "MaxAttributeId": 1527
+      },
+      "271": {
+        "Id": 271,
+        "Name": "shieldEmDamageResonance",
+        "UnitId": 108,
+        "DefaultValue": "3ff0000000000000",
+        "Stackable": false,
+        "MaxAttributeId": 1528
+      },
+      "272": {
+        "Id": 272,
+        "Name": "shieldExplosiveDamageResonance",
+        "UnitId": 108,
+        "DefaultValue": "3ff0000000000000",
+        "Stackable": false,
+        "MaxAttributeId": 1528
+      },
+      "273": {
+        "Id": 273,
+        "Name": "shieldKineticDamageResonance",
+        "UnitId": 108,
+        "DefaultValue": "3ff0000000000000",
+        "Stackable": false,
+        "MaxAttributeId": 1528
+      },
+      "274": {
+        "Id": 274,
+        "Name": "shieldThermalDamageResonance",
+        "UnitId": 108,
+        "DefaultValue": "3ff0000000000000",
+        "Stackable": false,
+        "MaxAttributeId": 1528
+      },
+      "275": {
+        "Id": 275,
+        "Name": "skillTimeConstant",
+        "UnitId": 104,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "277": {
+        "Id": 277,
+        "Name": "requiredSkill1Level",
+        "UnitId": null,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "280": {
+        "Id": 280,
+        "Name": "skillLevel",
+        "UnitId": null,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "283": {
+        "Id": 283,
+        "Name": "droneCapacity",
+        "UnitId": 9,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "292": {
+        "Id": 292,
+        "Name": "damageMultiplierBonus",
+        "UnitId": 105,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "293": {
+        "Id": 293,
+        "Name": "rofBonus",
+        "UnitId": 105,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "306": {
+        "Id": 306,
+        "Name": "maxVelocityModifier",
+        "UnitId": 109,
+        "DefaultValue": "3ff0000000000000",
+        "Stackable": true
+      },
+      "310": {
+        "Id": 310,
+        "Name": "cpuNeedBonus",
+        "UnitId": 105,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "352": {
+        "Id": 352,
+        "Name": "maxActiveDrones",
+        "UnitId": null,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "422": {
+        "Id": 422,
+        "Name": "techLevel",
+        "UnitId": 140,
+        "DefaultValue": "3ff0000000000000",
+        "Stackable": true
+      },
+      "424": {
+        "Id": 424,
+        "Name": "cpuOutputBonus2",
+        "UnitId": 105,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "441": {
+        "Id": 441,
+        "Name": "turretSpeeBonus",
+        "UnitId": 121,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "458": {
+        "Id": 458,
+        "Name": "droneControlDistance",
+        "UnitId": 1,
+        "DefaultValue": "40d3880000000000",
+        "Stackable": true
+      },
+      "460": {
+        "Id": 460,
+        "Name": "shipBonusMF",
+        "UnitId": 105,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "479": {
+        "Id": 479,
+        "Name": "shieldRechargeRate",
+        "UnitId": 101,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "482": {
+        "Id": 482,
+        "Name": "capacitorCapacity",
+        "UnitId": 114,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "484": {
+        "Id": 484,
+        "Name": "shieldUniformity",
+        "UnitId": null,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "511": {
+        "Id": 511,
+        "Name": "shipScanResistance",
+        "UnitId": 121,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "524": {
+        "Id": 524,
+        "Name": "armorUniformity",
+        "UnitId": null,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "525": {
+        "Id": 525,
+        "Name": "structureUniformity",
+        "UnitId": null,
+        "DefaultValue": "3ff0000000000000",
+        "Stackable": true
+      },
+      "552": {
+        "Id": 552,
+        "Name": "signatureRadius",
+        "UnitId": 1,
+        "DefaultValue": "4059000000000000",
+        "Stackable": false
+      },
+      "554": {
+        "Id": 554,
+        "Name": "signatureRadiusBonus",
+        "UnitId": 124,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "560": {
+        "Id": 560,
+        "Name": "cloakingTargetingDelay",
+        "UnitId": 101,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "564": {
+        "Id": 564,
+        "Name": "scanResolution",
+        "UnitId": 102,
+        "DefaultValue": "0000000000000000",
+        "Stackable": false
+      },
+      "565": {
+        "Id": 565,
+        "Name": "scanResolutionMultiplier",
+        "UnitId": 109,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "587": {
+        "Id": 587,
+        "Name": "shipBonusMF2",
+        "UnitId": null,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "600": {
+        "Id": 600,
+        "Name": "warpSpeedMultiplier",
+        "UnitId": 104,
+        "DefaultValue": "4008000000000000",
+        "Stackable": false
+      },
+      "619": {
+        "Id": 619,
+        "Name": "cloakingTargetingDelayBonus",
+        "UnitId": 105,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "633": {
+        "Id": 633,
+        "Name": "metaLevelOld",
+        "UnitId": 140,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "661": {
+        "Id": 661,
+        "Name": "maxDirectionalVelocity",
+        "UnitId": null,
+        "DefaultValue": "3ff0000000000000",
+        "Stackable": true
+      },
+      "662": {
+        "Id": 662,
+        "Name": "minTargetVelDmgMultiplier",
+        "UnitId": null,
+        "DefaultValue": "3ff0000000000000",
+        "Stackable": true
+      },
+      "669": {
+        "Id": 669,
+        "Name": "moduleReactivationDelay",
+        "UnitId": 101,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "797": {
+        "Id": 797,
+        "Name": "maximumRangeCap",
+        "UnitId": 1,
+        "DefaultValue": "41124f8000000000",
+        "Stackable": true
+      },
+      "854": {
+        "Id": 854,
+        "Name": "disallowAssistance",
+        "UnitId": 137,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "872": {
+        "Id": 872,
+        "Name": "disallowOffensiveModifiers",
+        "UnitId": null,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "974": {
+        "Id": 974,
+        "Name": "hullEmDamageResonance",
+        "UnitId": 108,
+        "DefaultValue": "3ff0000000000000",
+        "Stackable": true,
+        "MaxAttributeId": 1529
+      },
+      "975": {
+        "Id": 975,
+        "Name": "hullExplosiveDamageResonance",
+        "UnitId": 108,
+        "DefaultValue": "3ff0000000000000",
+        "Stackable": true,
+        "MaxAttributeId": 1529
+      },
+      "976": {
+        "Id": 976,
+        "Name": "hullKineticDamageResonance",
+        "UnitId": 108,
+        "DefaultValue": "3ff0000000000000",
+        "Stackable": true,
+        "MaxAttributeId": 1529
+      },
+      "977": {
+        "Id": 977,
+        "Name": "hullThermalDamageResonance",
+        "UnitId": 108,
+        "DefaultValue": "3ff0000000000000",
+        "Stackable": true,
+        "MaxAttributeId": 1529
+      },
+      "1047": {
+        "Id": 1047,
+        "Name": "canNotBeTrainedOnTrial",
+        "UnitId": null,
+        "DefaultValue": "3ff0000000000000",
+        "Stackable": true
+      },
+      "1132": {
+        "Id": 1132,
+        "Name": "upgradeCapacity",
+        "UnitId": 120,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "1137": {
+        "Id": 1137,
+        "Name": "rigSlots",
+        "UnitId": 122,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "1154": {
+        "Id": 1154,
+        "Name": "upgradeSlotsLeft",
+        "UnitId": 122,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "1178": {
+        "Id": 1178,
+        "Name": "heatCapacityHi",
+        "UnitId": null,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "1179": {
+        "Id": 1179,
+        "Name": "heatDissipationRateHi",
+        "UnitId": null,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "1196": {
+        "Id": 1196,
+        "Name": "heatDissipationRateMed",
+        "UnitId": null,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "1198": {
+        "Id": 1198,
+        "Name": "heatDissipationRateLow",
+        "UnitId": null,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "1199": {
+        "Id": 1199,
+        "Name": "heatCapacityMed",
+        "UnitId": null,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "1200": {
+        "Id": 1200,
+        "Name": "heatCapacityLow",
+        "UnitId": null,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "1224": {
+        "Id": 1224,
+        "Name": "heatGenerationMultiplier",
+        "UnitId": null,
+        "DefaultValue": "3ff0000000000000",
+        "Stackable": true
+      },
+      "1259": {
+        "Id": 1259,
+        "Name": "heatAttenuationHi",
+        "UnitId": null,
+        "DefaultValue": "3ff0000000000000",
+        "Stackable": true
+      },
+      "1261": {
+        "Id": 1261,
+        "Name": "heatAttenuationMed",
+        "UnitId": null,
+        "DefaultValue": "3ff0000000000000",
+        "Stackable": true
+      },
+      "1262": {
+        "Id": 1262,
+        "Name": "heatAttenuationLow",
+        "UnitId": null,
+        "DefaultValue": "3ff0000000000000",
+        "Stackable": true
+      },
+      "1267": {
+        "Id": 1267,
+        "Name": "moduleRepairRate",
+        "UnitId": null,
+        "DefaultValue": "4024000000000000",
+        "Stackable": true
+      },
+      "1271": {
+        "Id": 1271,
+        "Name": "droneBandwidth",
+        "UnitId": 128,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "1277": {
+        "Id": 1277,
+        "Name": "shipBrokenModuleRepairCostMultiplier",
+        "UnitId": null,
+        "DefaultValue": "3fe0000000000000",
+        "Stackable": true
+      },
+      "1281": {
+        "Id": 1281,
+        "Name": "baseWarpSpeed",
+        "UnitId": 144,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "1349": {
+        "Id": 1349,
+        "Name": "activationBlocked",
+        "UnitId": null,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "1350": {
+        "Id": 1350,
+        "Name": "activationBlockedStrenght",
+        "UnitId": null,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "1470": {
+        "Id": 1470,
+        "Name": "maxVelocityMultiplier",
+        "UnitId": 104,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "1527": {
+        "Id": 1527,
+        "Name": "armorMaxDamageResonance",
+        "UnitId": null,
+        "DefaultValue": "3ff0000000000000",
+        "Stackable": true
+      },
+      "1528": {
+        "Id": 1528,
+        "Name": "shieldMaxDamageResonance",
+        "UnitId": null,
+        "DefaultValue": "3ff0000000000000",
+        "Stackable": true
+      },
+      "1529": {
+        "Id": 1529,
+        "Name": "hullMaxDamageResonance",
+        "UnitId": null,
+        "DefaultValue": "3ff0000000000000",
+        "Stackable": true
+      },
+      "1538": {
+        "Id": 1538,
+        "Name": "warpBubbleImmune",
+        "UnitId": null,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "1539": {
+        "Id": 1539,
+        "Name": "warpBubbleImmuneModifier",
+        "UnitId": null,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "1544": {
+        "Id": 1544,
+        "Name": "maxGroupFitted",
+        "UnitId": null,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "1547": {
+        "Id": 1547,
+        "Name": "rigSize",
+        "UnitId": 117,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "1555": {
+        "Id": 1555,
+        "Name": "fwLpKill",
+        "UnitId": null,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "1626": {
+        "Id": 1626,
+        "Name": "shipBonus3MF",
+        "UnitId": null,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "1768": {
+        "Id": 1768,
+        "Name": "typeColorScheme",
+        "UnitId": null,
+        "DefaultValue": "0000000000000000",
+        "Stackable": false
+      },
+      "1973": {
+        "Id": 1973,
+        "Name": "gateScrambleStatus",
+        "UnitId": null,
+        "DefaultValue": "c08f400000000000",
+        "Stackable": true
+      },
+      "2033": {
+        "Id": 2033,
+        "Name": "speedLimit",
+        "UnitId": 11,
+        "DefaultValue": "412e848000000000",
+        "Stackable": true
+      },
+      "2045": {
+        "Id": 2045,
+        "Name": "energyWarfareResistance",
+        "UnitId": 108,
+        "DefaultValue": "3ff0000000000000",
+        "Stackable": false
+      },
+      "2112": {
+        "Id": 2112,
+        "Name": "sensorDampenerResistance",
+        "UnitId": 108,
+        "DefaultValue": "3ff0000000000000",
+        "Stackable": true
+      },
+      "2113": {
+        "Id": 2113,
+        "Name": "weaponDisruptionResistance",
+        "UnitId": 108,
+        "DefaultValue": "3ff0000000000000",
+        "Stackable": true
+      },
+      "2114": {
+        "Id": 2114,
+        "Name": "targetPainterResistance",
+        "UnitId": 108,
+        "DefaultValue": "3ff0000000000000",
+        "Stackable": true
+      },
+      "2115": {
+        "Id": 2115,
+        "Name": "stasisWebifierResistance",
+        "UnitId": 108,
+        "DefaultValue": "3ff0000000000000",
+        "Stackable": true
+      },
+      "2116": {
+        "Id": 2116,
+        "Name": "remoteRepairImpedance",
+        "UnitId": 108,
+        "DefaultValue": "3ff0000000000000",
+        "Stackable": true
+      },
+      "2135": {
+        "Id": 2135,
+        "Name": "remoteAssistanceImpedance",
+        "UnitId": 108,
+        "DefaultValue": "3ff0000000000000",
+        "Stackable": true
+      },
+      "2189": {
+        "Id": 2189,
+        "Name": "fighterAbilityAntiFighterMissileResistance",
+        "UnitId": 108,
+        "DefaultValue": "3fa999999999999a",
+        "Stackable": true
+      },
+      "2253": {
+        "Id": 2253,
+        "Name": "ECMResistance",
+        "UnitId": 108,
+        "DefaultValue": "3ff0000000000000",
+        "Stackable": true
+      },
+      "2266": {
+        "Id": 2266,
+        "Name": "speedFactorFloor",
+        "UnitId": 124,
+        "DefaultValue": "c058c00000000000",
+        "Stackable": true
+      },
+      "2623": {
+        "Id": 2623,
+        "Name": "constantZero",
+        "UnitId": null,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "2768": {
+        "Id": 2768,
+        "Name": "emDamageResonanceMax",
+        "UnitId": null,
+        "DefaultValue": "3ff0000000000000",
+        "Stackable": true
+      },
+      "2769": {
+        "Id": 2769,
+        "Name": "thermalDamageResonanceMax",
+        "UnitId": null,
+        "DefaultValue": "3ff0000000000000",
+        "Stackable": true
+      },
+      "2770": {
+        "Id": 2770,
+        "Name": "kineticDamageResonanceMax",
+        "UnitId": null,
+        "DefaultValue": "3ff0000000000000",
+        "Stackable": true
+      },
+      "2771": {
+        "Id": 2771,
+        "Name": "explosiveDamageResonanceMax",
+        "UnitId": null,
+        "DefaultValue": "3ff0000000000000",
+        "Stackable": true
+      },
+      "3118": {
+        "Id": 3118,
+        "Name": "stabilizeCloakDuration",
+        "UnitId": 3,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true
+      },
+      "3120": {
+        "Id": 3120,
+        "Name": "warpBubbleImmuneBonus",
+        "UnitId": null,
+        "DefaultValue": "0000000000000000",
+        "Stackable": false
+      },
+      "5796": {
+        "Id": 5796,
+        "Name": "maxDirectionalScanRange",
+        "UnitId": 1,
+        "DefaultValue": "427f400000000000",
+        "Stackable": true
+      },
+      "5967": {
+        "Id": 5967,
+        "Name": "miningCritChance",
+        "UnitId": 127,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true,
+        "MinAttributeId": 2623,
+        "MaxAttributeId": 5968
+      },
+      "5968": {
+        "Id": 5968,
+        "Name": "constantOne",
+        "UnitId": null,
+        "DefaultValue": "3ff0000000000000",
+        "Stackable": true
+      },
+      "5969": {
+        "Id": 5969,
+        "Name": "miningCritBonusYield",
+        "UnitId": 127,
+        "DefaultValue": "0000000000000000",
+        "Stackable": true,
+        "MinAttributeId": 2623
+      },
+      "5985": {
+        "Id": 5985,
+        "Name": "constantTwo",
+        "UnitId": null,
+        "DefaultValue": "4000000000000000",
+        "Stackable": true
+      },
+      "6186": {
+        "Id": 6186,
+        "Name": "chainLightningDamageResistance",
+        "UnitId": 108,
+        "DefaultValue": "3ff0000000000000",
+        "Stackable": true
+      }
+    },
+    "Items": [
+      {
+        "Id": "pilot",
+        "TypeId": 0,
+        "GroupId": 0,
+        "CategoryId": 0,
+        "OwnerId": "pilot",
+        "ShipId": "ship",
+        "LocationId": null,
+        "OtherId": null,
+        "Online": true,
+        "Overheated": false,
+        "RequiredSkills": {},
+        "Attributes": {
+          "192": {
+            "Value": "4000000000000000",
+            "Origin": "sde_character_type_1373/192"
+          },
+          "1267": {
+            "Value": "4024000000000000",
+            "Origin": "sde_character_type_1373/1267"
+          },
+          "1277": {
+            "Value": "3fe0000000000000",
+            "Origin": "sde_character_type_1373/1277"
+          },
+          "458": {
+            "Value": "40d3880000000000",
+            "Origin": "sde_character_type_1373/458"
+          }
+        }
+      },
+      {
+        "Id": "ship",
+        "TypeId": 587,
+        "GroupId": 25,
+        "CategoryId": 6,
+        "OwnerId": "pilot",
+        "ShipId": "ship",
+        "LocationId": "pilot",
+        "OtherId": null,
+        "Online": true,
+        "Overheated": false,
+        "RequiredSkills": {
+          "3329": 1
+        },
+        "Attributes": {
+          "3": {
+            "Value": "0000000000000000",
+            "Origin": "typeDogma:587:3"
+          },
+          "9": {
+            "Value": "4075e00000000000",
+            "Origin": "typeDogma:587:9"
+          },
+          "11": {
+            "Value": "4044800000000000",
+            "Origin": "typeDogma:587:11"
+          },
+          "12": {
+            "Value": "4010000000000000",
+            "Origin": "typeDogma:587:12"
+          },
+          "13": {
+            "Value": "4008000000000000",
+            "Origin": "typeDogma:587:13"
+          },
+          "14": {
+            "Value": "4008000000000000",
+            "Origin": "typeDogma:587:14"
+          },
+          "15": {
+            "Value": "0000000000000000",
+            "Origin": "typeDogma:587:15"
+          },
+          "19": {
+            "Value": "3ff0000000000000",
+            "Origin": "typeDogma:587:19"
+          },
+          "21": {
+            "Value": "0000000000000000",
+            "Origin": "typeDogma:587:21"
+          },
+          "37": {
+            "Value": "4076d00000000000",
+            "Origin": "typeDogma:587:37"
+          },
+          "48": {
+            "Value": "4060400000000000",
+            "Origin": "typeDogma:587:48"
+          },
+          "49": {
+            "Value": "0000000000000000",
+            "Origin": "typeDogma:587:49"
+          },
+          "55": {
+            "Value": "40fe848000000000",
+            "Origin": "typeDogma:587:55"
+          },
+          "70": {
+            "Value": "400999999999999a",
+            "Origin": "typeDogma:587:70"
+          },
+          "76": {
+            "Value": "40d5f90000000000",
+            "Origin": "typeDogma:587:76"
+          },
+          "79": {
+            "Value": "4097700000000000",
+            "Origin": "typeDogma:587:79"
+          },
+          "101": {
+            "Value": "4000000000000000",
+            "Origin": "typeDogma:587:101"
+          },
+          "102": {
+            "Value": "4008000000000000",
+            "Origin": "typeDogma:587:102"
+          },
+          "109": {
+            "Value": "3fe570a3d70a3d71",
+            "Origin": "typeDogma:587:109"
+          },
+          "110": {
+            "Value": "3fe570a3d70a3d71",
+            "Origin": "typeDogma:587:110"
+          },
+          "111": {
+            "Value": "3fe570a3d70a3d71",
+            "Origin": "typeDogma:587:111"
+          },
+          "113": {
+            "Value": "3fe570a3d70a3d71",
+            "Origin": "typeDogma:587:113"
+          },
+          "124": {
+            "Value": "416fffffe0000000",
+            "Origin": "typeDogma:587:124"
+          },
+          "129": {
+            "Value": "4000000000000000",
+            "Origin": "typeDogma:587:129"
+          },
+          "136": {
+            "Value": "3ff0000000000000",
+            "Origin": "typeDogma:587:136"
+          },
+          "153": {
+            "Value": "3ec2ca5d05ea7ab3",
+            "Origin": "typeDogma:587:153"
+          },
+          "182": {
+            "Value": "40aa020000000000",
+            "Origin": "typeDogma:587:182"
+          },
+          "188": {
+            "Value": "0000000000000000",
+            "Origin": "typeDogma:587:188"
+          },
+          "192": {
+            "Value": "4010000000000000",
+            "Origin": "typeDogma:587:192"
+          },
+          "208": {
+            "Value": "0000000000000000",
+            "Origin": "typeDogma:587:208"
+          },
+          "209": {
+            "Value": "4020000000000000",
+            "Origin": "typeDogma:587:209"
+          },
+          "210": {
+            "Value": "0000000000000000",
+            "Origin": "typeDogma:587:210"
+          },
+          "211": {
+            "Value": "0000000000000000",
+            "Origin": "typeDogma:587:211"
+          },
+          "217": {
+            "Value": "4078d00000000000",
+            "Origin": "typeDogma:587:217"
+          },
+          "246": {
+            "Value": "4078d00000000000",
+            "Origin": "typeDogma:587:246"
+          },
+          "263": {
+            "Value": "407c200000000000",
+            "Origin": "typeDogma:587:263"
+          },
+          "265": {
+            "Value": "407c200000000000",
+            "Origin": "typeDogma:587:265"
+          },
+          "267": {
+            "Value": "3fd999999999999a",
+            "Origin": "typeDogma:587:267"
+          },
+          "268": {
+            "Value": "3feccccccccccccd",
+            "Origin": "typeDogma:587:268"
+          },
+          "269": {
+            "Value": "3fe8000000000000",
+            "Origin": "typeDogma:587:269"
+          },
+          "270": {
+            "Value": "3fe4cccccccccccd",
+            "Origin": "typeDogma:587:270"
+          },
+          "271": {
+            "Value": "3ff0000000000000",
+            "Origin": "typeDogma:587:271"
+          },
+          "272": {
+            "Value": "3fe0000000000000",
+            "Origin": "typeDogma:587:272"
+          },
+          "273": {
+            "Value": "3fe3333333333333",
+            "Origin": "typeDogma:587:273"
+          },
+          "274": {
+            "Value": "3fe999999999999a",
+            "Origin": "typeDogma:587:274"
+          },
+          "277": {
+            "Value": "3ff0000000000000",
+            "Origin": "typeDogma:587:277"
+          },
+          "283": {
+            "Value": "0000000000000000",
+            "Origin": "typeDogma:587:283"
+          },
+          "422": {
+            "Value": "3ff0000000000000",
+            "Origin": "typeDogma:587:422"
+          },
+          "460": {
+            "Value": "c01e000000000000",
+            "Origin": "typeDogma:587:460"
+          },
+          "479": {
+            "Value": "412312d000000000",
+            "Origin": "typeDogma:587:479"
+          },
+          "482": {
+            "Value": "406f400000000000",
+            "Origin": "typeDogma:587:482"
+          },
+          "484": {
+            "Value": "3fe8000000000000",
+            "Origin": "typeDogma:587:484"
+          },
+          "511": {
+            "Value": "0000000000000000",
+            "Origin": "typeDogma:587:511"
+          },
+          "524": {
+            "Value": "3fe8000000000000",
+            "Origin": "typeDogma:587:524"
+          },
+          "525": {
+            "Value": "3ff0000000000000",
+            "Origin": "typeDogma:587:525"
+          },
+          "552": {
+            "Value": "4041800000000000",
+            "Origin": "typeDogma:587:552"
+          },
+          "564": {
+            "Value": "4084a00000000000",
+            "Origin": "typeDogma:587:564"
+          },
+          "587": {
+            "Value": "4024000000000000",
+            "Origin": "typeDogma:587:587"
+          },
+          "600": {
+            "Value": "4014000000000000",
+            "Origin": "typeDogma:587:600"
+          },
+          "633": {
+            "Value": "0000000000000000",
+            "Origin": "typeDogma:587:633"
+          },
+          "661": {
+            "Value": "40a7700000000000",
+            "Origin": "typeDogma:587:661"
+          },
+          "662": {
+            "Value": "3fa999999999999a",
+            "Origin": "typeDogma:587:662"
+          },
+          "974": {
+            "Value": "3ff0000000000000",
+            "Origin": "typeDogma:587:974"
+          },
+          "975": {
+            "Value": "3ff0000000000000",
+            "Origin": "typeDogma:587:975"
+          },
+          "976": {
+            "Value": "3ff0000000000000",
+            "Origin": "typeDogma:587:976"
+          },
+          "977": {
+            "Value": "3ff0000000000000",
+            "Origin": "typeDogma:587:977"
+          },
+          "1132": {
+            "Value": "4079000000000000",
+            "Origin": "typeDogma:587:1132"
+          },
+          "1137": {
+            "Value": "4008000000000000",
+            "Origin": "typeDogma:587:1137"
+          },
+          "1154": {
+            "Value": "4008000000000000",
+            "Origin": "typeDogma:587:1154"
+          },
+          "1178": {
+            "Value": "4059000000000000",
+            "Origin": "typeDogma:587:1178"
+          },
+          "1179": {
+            "Value": "3f847ae147ae147b",
+            "Origin": "typeDogma:587:1179"
+          },
+          "1196": {
+            "Value": "3f847ae147ae147b",
+            "Origin": "typeDogma:587:1196"
+          },
+          "1198": {
+            "Value": "3f847ae147ae147b",
+            "Origin": "typeDogma:587:1198"
+          },
+          "1199": {
+            "Value": "4059000000000000",
+            "Origin": "typeDogma:587:1199"
+          },
+          "1200": {
+            "Value": "4059000000000000",
+            "Origin": "typeDogma:587:1200"
+          },
+          "1224": {
+            "Value": "3ff0000000000000",
+            "Origin": "typeDogma:587:1224"
+          },
+          "1259": {
+            "Value": "3fe0000000000000",
+            "Origin": "typeDogma:587:1259"
+          },
+          "1261": {
+            "Value": "3fe0000000000000",
+            "Origin": "typeDogma:587:1261"
+          },
+          "1262": {
+            "Value": "3fe428f5c28f5c29",
+            "Origin": "typeDogma:587:1262"
+          },
+          "1271": {
+            "Value": "0000000000000000",
+            "Origin": "typeDogma:587:1271"
+          },
+          "1281": {
+            "Value": "3ff0000000000000",
+            "Origin": "typeDogma:587:1281"
+          },
+          "1547": {
+            "Value": "3ff0000000000000",
+            "Origin": "typeDogma:587:1547"
+          },
+          "1555": {
+            "Value": "4039000000000000",
+            "Origin": "typeDogma:587:1555"
+          },
+          "1768": {
+            "Value": "40c6270000000000",
+            "Origin": "typeDogma:587:1768"
+          },
+          "2045": {
+            "Value": "3ff0000000000000",
+            "Origin": "typeDogma:587:2045"
+          },
+          "2112": {
+            "Value": "3ff0000000000000",
+            "Origin": "typeDogma:587:2112"
+          },
+          "2113": {
+            "Value": "3ff0000000000000",
+            "Origin": "typeDogma:587:2113"
+          },
+          "2115": {
+            "Value": "3ff0000000000000",
+            "Origin": "typeDogma:587:2115"
+          },
+          "5796": {
+            "Value": "427f3fffffc18000",
+            "Origin": "typeDogma:587:5796"
+          },
+          "38": {
+            "Value": "4061800000000000",
+            "Origin": "types:587:capacity"
+          },
+          "161": {
+            "Value": "40daa64000000000",
+            "Origin": "types:587:volume"
+          },
+          "4": {
+            "Value": "413047f800000000",
+            "Origin": "types:587:mass"
+          }
+        }
+      },
+      {
+        "Id": "module.cloak1",
+        "TypeId": 11370,
+        "GroupId": 330,
+        "CategoryId": 7,
+        "OwnerId": "pilot",
+        "ShipId": "ship",
+        "LocationId": "ship",
+        "OtherId": null,
+        "Online": false,
+        "Overheated": false,
+        "RequiredSkills": {
+          "11579": 1
+        },
+        "Attributes": {
+          "9": {
+            "Value": "4044000000000000",
+            "Origin": "typeDogma:11370:9"
+          },
+          "30": {
+            "Value": "3ff0000000000000",
+            "Origin": "typeDogma:11370:30"
+          },
+          "50": {
+            "Value": "403e000000000000",
+            "Origin": "typeDogma:11370:50"
+          },
+          "182": {
+            "Value": "40c69d8000000000",
+            "Origin": "typeDogma:11370:182"
+          },
+          "277": {
+            "Value": "3ff0000000000000",
+            "Origin": "typeDogma:11370:277"
+          },
+          "306": {
+            "Value": "3fb999999999999a",
+            "Origin": "typeDogma:11370:306"
+          },
+          "422": {
+            "Value": "3ff0000000000000",
+            "Origin": "typeDogma:11370:422"
+          },
+          "560": {
+            "Value": "40dd4c0000000000",
+            "Origin": "typeDogma:11370:560"
+          },
+          "565": {
+            "Value": "3fe0000000000000",
+            "Origin": "typeDogma:11370:565"
+          },
+          "633": {
+            "Value": "0000000000000000",
+            "Origin": "typeDogma:11370:633"
+          },
+          "669": {
+            "Value": "40dd4c0000000000",
+            "Origin": "typeDogma:11370:669"
+          },
+          "3118": {
+            "Value": "408c200000000000",
+            "Origin": "typeDogma:11370:3118"
+          },
+          "161": {
+            "Value": "4059000000000000",
+            "Origin": "types:11370:volume"
+          }
+        }
+      },
+      {
+        "Id": "module.cloak2",
+        "TypeId": 11370,
+        "GroupId": 330,
+        "CategoryId": 7,
+        "OwnerId": "pilot",
+        "ShipId": "ship",
+        "LocationId": "ship",
+        "OtherId": null,
+        "Online": false,
+        "Overheated": false,
+        "RequiredSkills": {
+          "11579": 1
+        },
+        "Attributes": {
+          "9": {
+            "Value": "4044000000000000",
+            "Origin": "typeDogma:11370:9"
+          },
+          "30": {
+            "Value": "3ff0000000000000",
+            "Origin": "typeDogma:11370:30"
+          },
+          "50": {
+            "Value": "403e000000000000",
+            "Origin": "typeDogma:11370:50"
+          },
+          "182": {
+            "Value": "40c69d8000000000",
+            "Origin": "typeDogma:11370:182"
+          },
+          "277": {
+            "Value": "3ff0000000000000",
+            "Origin": "typeDogma:11370:277"
+          },
+          "306": {
+            "Value": "3fb999999999999a",
+            "Origin": "typeDogma:11370:306"
+          },
+          "422": {
+            "Value": "3ff0000000000000",
+            "Origin": "typeDogma:11370:422"
+          },
+          "560": {
+            "Value": "40dd4c0000000000",
+            "Origin": "typeDogma:11370:560"
+          },
+          "565": {
+            "Value": "3fe0000000000000",
+            "Origin": "typeDogma:11370:565"
+          },
+          "633": {
+            "Value": "0000000000000000",
+            "Origin": "typeDogma:11370:633"
+          },
+          "669": {
+            "Value": "40dd4c0000000000",
+            "Origin": "typeDogma:11370:669"
+          },
+          "3118": {
+            "Value": "408c200000000000",
+            "Origin": "typeDogma:11370:3118"
+          },
+          "161": {
+            "Value": "4059000000000000",
+            "Origin": "types:11370:volume"
+          }
+        }
+      },
+      {
+        "Id": "skill.3327",
+        "TypeId": 3327,
+        "GroupId": 257,
+        "CategoryId": 16,
+        "OwnerId": "pilot",
+        "ShipId": "ship",
+        "LocationId": "pilot",
+        "OtherId": null,
+        "Online": true,
+        "Overheated": false,
+        "RequiredSkills": {},
+        "Attributes": {
+          "151": {
+            "Value": "c000000000000000",
+            "Origin": "typeDogma:3327:151"
+          },
+          "180": {
+            "Value": "4064e00000000000",
+            "Origin": "typeDogma:3327:180"
+          },
+          "181": {
+            "Value": "4065000000000000",
+            "Origin": "typeDogma:3327:181"
+          },
+          "193": {
+            "Value": "3ff0000000000000",
+            "Origin": "typeDogma:3327:193"
+          },
+          "275": {
+            "Value": "3ff0000000000000",
+            "Origin": "typeDogma:3327:275"
+          },
+          "280": {
+            "Value": "4014000000000000",
+            "Origin": "pilot_skill_level"
+          },
+          "161": {
+            "Value": "3f847ae147ae147b",
+            "Origin": "types:3327:volume"
+          }
+        }
+      },
+      {
+        "Id": "skill.3329",
+        "TypeId": 3329,
+        "GroupId": 257,
+        "CategoryId": 16,
+        "OwnerId": "pilot",
+        "ShipId": "ship",
+        "LocationId": "pilot",
+        "OtherId": null,
+        "Online": true,
+        "Overheated": false,
+        "RequiredSkills": {
+          "3327": 1
+        },
+        "Attributes": {
+          "180": {
+            "Value": "4064e00000000000",
+            "Origin": "typeDogma:3329:180"
+          },
+          "181": {
+            "Value": "4065000000000000",
+            "Origin": "typeDogma:3329:181"
+          },
+          "182": {
+            "Value": "40a9fe0000000000",
+            "Origin": "typeDogma:3329:182"
+          },
+          "275": {
+            "Value": "4000000000000000",
+            "Origin": "typeDogma:3329:275"
+          },
+          "277": {
+            "Value": "3ff0000000000000",
+            "Origin": "typeDogma:3329:277"
+          },
+          "280": {
+            "Value": "4014000000000000",
+            "Origin": "pilot_skill_level"
+          },
+          "161": {
+            "Value": "3f847ae147ae147b",
+            "Origin": "types:3329:volume"
+          }
+        }
+      },
+      {
+        "Id": "skill.3300",
+        "TypeId": 3300,
+        "GroupId": 255,
+        "CategoryId": 16,
+        "OwnerId": "pilot",
+        "ShipId": "ship",
+        "LocationId": "pilot",
+        "OtherId": null,
+        "Online": true,
+        "Overheated": false,
+        "RequiredSkills": {},
+        "Attributes": {
+          "180": {
+            "Value": "4064e00000000000",
+            "Origin": "typeDogma:3300:180"
+          },
+          "181": {
+            "Value": "4065000000000000",
+            "Origin": "typeDogma:3300:181"
+          },
+          "275": {
+            "Value": "3ff0000000000000",
+            "Origin": "typeDogma:3300:275"
+          },
+          "441": {
+            "Value": "c000000000000000",
+            "Origin": "typeDogma:3300:441"
+          },
+          "161": {
+            "Value": "3f847ae147ae147b",
+            "Origin": "types:3300:volume"
+          },
+          "280": {
+            "Value": "4014000000000000",
+            "Origin": "pilot_skill_level"
+          }
+        }
+      },
+      {
+        "Id": "skill.3302",
+        "TypeId": 3302,
+        "GroupId": 255,
+        "CategoryId": 16,
+        "OwnerId": "pilot",
+        "ShipId": "ship",
+        "LocationId": "pilot",
+        "OtherId": null,
+        "Online": true,
+        "Overheated": false,
+        "RequiredSkills": {
+          "3300": 1
+        },
+        "Attributes": {
+          "180": {
+            "Value": "4064e00000000000",
+            "Origin": "typeDogma:3302:180"
+          },
+          "181": {
+            "Value": "4065000000000000",
+            "Origin": "typeDogma:3302:181"
+          },
+          "182": {
+            "Value": "40a9c80000000000",
+            "Origin": "typeDogma:3302:182"
+          },
+          "275": {
+            "Value": "3ff0000000000000",
+            "Origin": "typeDogma:3302:275"
+          },
+          "277": {
+            "Value": "3ff0000000000000",
+            "Origin": "typeDogma:3302:277"
+          },
+          "292": {
+            "Value": "4014000000000000",
+            "Origin": "typeDogma:3302:292"
+          },
+          "161": {
+            "Value": "3f847ae147ae147b",
+            "Origin": "types:3302:volume"
+          },
+          "280": {
+            "Value": "4014000000000000",
+            "Origin": "pilot_skill_level"
+          }
+        }
+      },
+      {
+        "Id": "skill.3310",
+        "TypeId": 3310,
+        "GroupId": 255,
+        "CategoryId": 16,
+        "OwnerId": "pilot",
+        "ShipId": "ship",
+        "LocationId": "pilot",
+        "OtherId": null,
+        "Online": true,
+        "Overheated": false,
+        "RequiredSkills": {
+          "3300": 2
+        },
+        "Attributes": {
+          "180": {
+            "Value": "4064e00000000000",
+            "Origin": "typeDogma:3310:180"
+          },
+          "181": {
+            "Value": "4065000000000000",
+            "Origin": "typeDogma:3310:181"
+          },
+          "182": {
+            "Value": "40a9c80000000000",
+            "Origin": "typeDogma:3310:182"
+          },
+          "275": {
+            "Value": "4000000000000000",
+            "Origin": "typeDogma:3310:275"
+          },
+          "277": {
+            "Value": "4000000000000000",
+            "Origin": "typeDogma:3310:277"
+          },
+          "293": {
+            "Value": "c010000000000000",
+            "Origin": "typeDogma:3310:293"
+          },
+          "161": {
+            "Value": "3f847ae147ae147b",
+            "Origin": "types:3310:volume"
+          },
+          "280": {
+            "Value": "4014000000000000",
+            "Origin": "pilot_skill_level"
+          }
+        }
+      },
+      {
+        "Id": "skill.3315",
+        "TypeId": 3315,
+        "GroupId": 255,
+        "CategoryId": 16,
+        "OwnerId": "pilot",
+        "ShipId": "ship",
+        "LocationId": "pilot",
+        "OtherId": null,
+        "Online": true,
+        "Overheated": false,
+        "RequiredSkills": {
+          "3300": 4
+        },
+        "Attributes": {
+          "180": {
+            "Value": "4064e00000000000",
+            "Origin": "typeDogma:3315:180"
+          },
+          "181": {
+            "Value": "4065000000000000",
+            "Origin": "typeDogma:3315:181"
+          },
+          "182": {
+            "Value": "40a9c80000000000",
+            "Origin": "typeDogma:3315:182"
+          },
+          "275": {
+            "Value": "4010000000000000",
+            "Origin": "typeDogma:3315:275"
+          },
+          "277": {
+            "Value": "4010000000000000",
+            "Origin": "typeDogma:3315:277"
+          },
+          "292": {
+            "Value": "4008000000000000",
+            "Origin": "typeDogma:3315:292"
+          },
+          "161": {
+            "Value": "3f847ae147ae147b",
+            "Origin": "types:3315:volume"
+          },
+          "280": {
+            "Value": "4014000000000000",
+            "Origin": "pilot_skill_level"
+          }
+        }
+      },
+      {
+        "Id": "skill.3318",
+        "TypeId": 3318,
+        "GroupId": 1216,
+        "CategoryId": 16,
+        "OwnerId": "pilot",
+        "ShipId": "ship",
+        "LocationId": "pilot",
+        "OtherId": null,
+        "Online": true,
+        "Overheated": false,
+        "RequiredSkills": {
+          "3300": 2
+        },
+        "Attributes": {
+          "180": {
+            "Value": "4064e00000000000",
+            "Origin": "typeDogma:3318:180"
+          },
+          "181": {
+            "Value": "4064c00000000000",
+            "Origin": "typeDogma:3318:181"
+          },
+          "182": {
+            "Value": "40a9c80000000000",
+            "Origin": "typeDogma:3318:182"
+          },
+          "275": {
+            "Value": "4000000000000000",
+            "Origin": "typeDogma:3318:275"
+          },
+          "277": {
+            "Value": "4000000000000000",
+            "Origin": "typeDogma:3318:277"
+          },
+          "310": {
+            "Value": "c014000000000000",
+            "Origin": "typeDogma:3318:310"
+          },
+          "161": {
+            "Value": "3f847ae147ae147b",
+            "Origin": "types:3318:volume"
+          },
+          "280": {
+            "Value": "4014000000000000",
+            "Origin": "pilot_skill_level"
+          }
+        }
+      },
+      {
+        "Id": "skill.11579",
+        "TypeId": 11579,
+        "GroupId": 272,
+        "CategoryId": 16,
+        "OwnerId": "pilot",
+        "ShipId": "ship",
+        "LocationId": "pilot",
+        "OtherId": null,
+        "Online": true,
+        "Overheated": false,
+        "RequiredSkills": {
+          "3426": 4
+        },
+        "Attributes": {
+          "180": {
+            "Value": "4064a00000000000",
+            "Origin": "typeDogma:11579:180"
+          },
+          "181": {
+            "Value": "4064c00000000000",
+            "Origin": "typeDogma:11579:181"
+          },
+          "182": {
+            "Value": "40aac40000000000",
+            "Origin": "typeDogma:11579:182"
+          },
+          "275": {
+            "Value": "4018000000000000",
+            "Origin": "typeDogma:11579:275"
+          },
+          "277": {
+            "Value": "4010000000000000",
+            "Origin": "typeDogma:11579:277"
+          },
+          "280": {
+            "Value": "4008000000000000",
+            "Origin": "pilot_skill_level"
+          },
+          "619": {
+            "Value": "c024000000000000",
+            "Origin": "typeDogma:11579:619"
+          },
+          "1047": {
+            "Value": "3ff0000000000000",
+            "Origin": "typeDogma:11579:1047"
+          },
+          "161": {
+            "Value": "3f847ae147ae147b",
+            "Origin": "types:11579:volume"
+          }
+        }
+      },
+      {
+        "Id": "skill.3426",
+        "TypeId": 3426,
+        "GroupId": 1216,
+        "CategoryId": 16,
+        "OwnerId": "pilot",
+        "ShipId": "ship",
+        "LocationId": "pilot",
+        "OtherId": null,
+        "Online": true,
+        "Overheated": false,
+        "RequiredSkills": {},
+        "Attributes": {
+          "180": {
+            "Value": "4064a00000000000",
+            "Origin": "typeDogma:3426:180"
+          },
+          "181": {
+            "Value": "4064c00000000000",
+            "Origin": "typeDogma:3426:181"
+          },
+          "275": {
+            "Value": "3ff0000000000000",
+            "Origin": "typeDogma:3426:275"
+          },
+          "280": {
+            "Value": "4010000000000000",
+            "Origin": "pilot_skill_level"
+          },
+          "424": {
+            "Value": "4014000000000000",
+            "Origin": "typeDogma:3426:424"
+          },
+          "161": {
+            "Value": "3f847ae147ae147b",
+            "Origin": "types:3426:volume"
+          }
+        }
+      }
+    ],
+    "Modifiers": [
+      {
+        "Id": "module.cloak1.854.0.ship",
+        "SourceId": "module.cloak1",
+        "SourceAttribute": 565,
+        "TargetId": "ship",
+        "TargetAttribute": 564,
+        "Operation": 4,
+        "PenaltyEligible": true,
+        "EffectId": 854,
+        "PenaltyGroup": "default",
+        "Formula": null
+      },
+      {
+        "Id": "module.cloak2.854.0.ship",
+        "SourceId": "module.cloak2",
+        "SourceAttribute": 565,
+        "TargetId": "ship",
+        "TargetAttribute": 564,
+        "Operation": 4,
+        "PenaltyEligible": true,
+        "EffectId": 854,
+        "PenaltyGroup": "default",
+        "Formula": null
+      },
+      {
+        "Id": "skill.3327.232.0.skill.3327",
+        "SourceId": "skill.3327",
+        "SourceAttribute": 280,
+        "TargetId": "skill.3327",
+        "TargetAttribute": 151,
+        "Operation": 0,
+        "PenaltyEligible": false,
+        "EffectId": 232,
+        "PenaltyGroup": "default",
+        "Formula": null
+      },
+      {
+        "Id": "skill.3327.395.0.ship",
+        "SourceId": "skill.3327",
+        "SourceAttribute": 151,
+        "TargetId": "ship",
+        "TargetAttribute": 70,
+        "Operation": 6,
+        "PenaltyEligible": false,
+        "EffectId": 395,
+        "PenaltyGroup": "default",
+        "Formula": null
+      },
+      {
+        "Id": "skill.3329.453.0.ship",
+        "SourceId": "skill.3329",
+        "SourceAttribute": 280,
+        "TargetId": "ship",
+        "TargetAttribute": 460,
+        "Operation": 0,
+        "PenaltyEligible": false,
+        "EffectId": 453,
+        "PenaltyGroup": "default",
+        "Formula": null
+      },
+      {
+        "Id": "skill.3329.762.0.ship",
+        "SourceId": "skill.3329",
+        "SourceAttribute": 280,
+        "TargetId": "ship",
+        "TargetAttribute": 587,
+        "Operation": 0,
+        "PenaltyEligible": false,
+        "EffectId": 762,
+        "PenaltyGroup": "default",
+        "Formula": null
+      },
+      {
+        "Id": "skill.3329.4601.0.ship",
+        "SourceId": "skill.3329",
+        "SourceAttribute": 280,
+        "TargetId": "ship",
+        "TargetAttribute": 1626,
+        "Operation": 0,
+        "PenaltyEligible": false,
+        "EffectId": 4601,
+        "PenaltyGroup": "default",
+        "Formula": null
+      },
+      {
+        "Id": "skill.3300.413.0.skill.3300",
+        "SourceId": "skill.3300",
+        "SourceAttribute": 280,
+        "TargetId": "skill.3300",
+        "TargetAttribute": 441,
+        "Operation": 0,
+        "PenaltyEligible": false,
+        "EffectId": 413,
+        "PenaltyGroup": "default",
+        "Formula": null
+      },
+      {
+        "Id": "skill.3302.152.0.skill.3302",
+        "SourceId": "skill.3302",
+        "SourceAttribute": 280,
+        "TargetId": "skill.3302",
+        "TargetAttribute": 292,
+        "Operation": 0,
+        "PenaltyEligible": false,
+        "EffectId": 152,
+        "PenaltyGroup": "default",
+        "Formula": null
+      },
+      {
+        "Id": "skill.3310.163.0.skill.3310",
+        "SourceId": "skill.3310",
+        "SourceAttribute": 280,
+        "TargetId": "skill.3310",
+        "TargetAttribute": 293,
+        "Operation": 0,
+        "PenaltyEligible": false,
+        "EffectId": 163,
+        "PenaltyGroup": "default",
+        "Formula": null
+      },
+      {
+        "Id": "skill.3315.152.0.skill.3315",
+        "SourceId": "skill.3315",
+        "SourceAttribute": 280,
+        "TargetId": "skill.3315",
+        "TargetAttribute": 292,
+        "Operation": 0,
+        "PenaltyEligible": false,
+        "EffectId": 152,
+        "PenaltyGroup": "default",
+        "Formula": null
+      },
+      {
+        "Id": "skill.3318.211.0.skill.3318",
+        "SourceId": "skill.3318",
+        "SourceAttribute": 280,
+        "TargetId": "skill.3318",
+        "TargetAttribute": 310,
+        "Operation": 0,
+        "PenaltyEligible": false,
+        "EffectId": 211,
+        "PenaltyGroup": "default",
+        "Formula": null
+      },
+      {
+        "Id": "skill.3318.672.0.skill.3318",
+        "SourceId": "skill.3318",
+        "SourceAttribute": 280,
+        "TargetId": "skill.3318",
+        "TargetAttribute": 50,
+        "Operation": 0,
+        "PenaltyEligible": false,
+        "EffectId": 672,
+        "PenaltyGroup": "default",
+        "Formula": null
+      },
+      {
+        "Id": "skill.11579.848.module.cloak1",
+        "SourceId": "skill.11579",
+        "SourceAttribute": 619,
+        "TargetId": "module.cloak1",
+        "TargetAttribute": 560,
+        "Operation": 6,
+        "PenaltyEligible": false,
+        "EffectId": 848,
+        "PenaltyGroup": "default",
+        "Formula": null
+      },
+      {
+        "Id": "skill.11579.848.module.cloak2",
+        "SourceId": "skill.11579",
+        "SourceAttribute": 619,
+        "TargetId": "module.cloak2",
+        "TargetAttribute": 560,
+        "Operation": 6,
+        "PenaltyEligible": false,
+        "EffectId": 848,
+        "PenaltyGroup": "default",
+        "Formula": null
+      },
+      {
+        "Id": "skill.11579.850.0.skill.11579",
+        "SourceId": "skill.11579",
+        "SourceAttribute": 280,
+        "TargetId": "skill.11579",
+        "TargetAttribute": 619,
+        "Operation": 0,
+        "PenaltyEligible": false,
+        "EffectId": 850,
+        "PenaltyGroup": "default",
+        "Formula": null
+      },
+      {
+        "Id": "skill.3426.368.0.skill.3426",
+        "SourceId": "skill.3426",
+        "SourceAttribute": 280,
+        "TargetId": "skill.3426",
+        "TargetAttribute": 424,
+        "Operation": 0,
+        "PenaltyEligible": false,
+        "EffectId": 368,
+        "PenaltyGroup": "default",
+        "Formula": null
+      },
+      {
+        "Id": "skill.3426.397.0.ship",
+        "SourceId": "skill.3426",
+        "SourceAttribute": 424,
+        "TargetId": "ship",
+        "TargetAttribute": 48,
+        "Operation": 6,
+        "PenaltyEligible": false,
+        "EffectId": 397,
+        "PenaltyGroup": "default",
+        "Formula": null
+      }
+    ]
+  }
+}

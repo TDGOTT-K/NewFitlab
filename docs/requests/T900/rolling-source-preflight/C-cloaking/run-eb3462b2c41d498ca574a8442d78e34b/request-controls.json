@@ -1,0 +1,583 @@
+[
+  {
+    "id": "natural-no-target",
+    "label": "NATURAL ORIGINAL SDE; REQUEST-ONLY VARIANT",
+    "request": {
+      "path": "requests/natural-no-target.json",
+      "bytes": 364,
+      "sha256": "fc989bd19df1ca5eee5da47c6389c4d6cf5cb9bdd9a5961adebcb069ee2bf890"
+    },
+    "original": {
+      "commit": "91348d00addd96081930c5e1f23a3bea02920416",
+      "mode": "100644",
+      "blob": "63ef9d2d40257af20091fad06413148bcdb68507",
+      "path": "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json"
+    },
+    "original_sha256": "41dc33c49d449d13bdc0338dccbf25ac0cddfd53ad9ea095a685074a513f4ecc",
+    "changes": [
+      {
+        "path": "/id",
+        "before": "rifter-skill-chain",
+        "after": "cloaking-848-natural-no-target"
+      },
+      {
+        "path": "/items",
+        "before": [
+          {
+            "mutation": null,
+            "id": "gun1",
+            "typeId": 484,
+            "chargeTypeId": 178,
+            "slotIndex": 0,
+            "online": true,
+            "active": false,
+            "overheated": false
+          },
+          {
+            "mutation": null,
+            "id": "gun2",
+            "typeId": 484,
+            "chargeTypeId": 178,
+            "slotIndex": 1,
+            "online": true,
+            "active": false,
+            "overheated": false
+          },
+          {
+            "mutation": null,
+            "id": "gun3",
+            "typeId": 484,
+            "chargeTypeId": 178,
+            "slotIndex": 2,
+            "online": true,
+            "active": false,
+            "overheated": false
+          },
+          {
+            "mutation": null,
+            "id": "gyro1",
+            "typeId": 520,
+            "chargeTypeId": null,
+            "slotIndex": 0,
+            "online": true,
+            "active": false,
+            "overheated": false
+          }
+        ],
+        "after": []
+      },
+      {
+        "path": "/skills",
+        "before": {
+          "3327": 5,
+          "3329": 5,
+          "3300": 5,
+          "3302": 5,
+          "3310": 5,
+          "3315": 5,
+          "3318": 5
+        },
+        "after": {
+          "3327": 5,
+          "3329": 5,
+          "3300": 5,
+          "3302": 5,
+          "3310": 5,
+          "3315": 5,
+          "3318": 5,
+          "11579": 3,
+          "3426": 4
+        }
+      }
+    ],
+    "source_prerequisite": {
+      "_key": 11579,
+      "dogmaAttributes": [
+        {
+          "attributeID": 180,
+          "value": 165.0
+        },
+        {
+          "attributeID": 181,
+          "value": 166.0
+        },
+        {
+          "attributeID": 182,
+          "value": 3426.0
+        },
+        {
+          "attributeID": 275,
+          "value": 6.0
+        },
+        {
+          "attributeID": 277,
+          "value": 4.0
+        },
+        {
+          "attributeID": 280,
+          "value": 0.0
+        },
+        {
+          "attributeID": 619,
+          "value": -10.0
+        },
+        {
+          "attributeID": 1047,
+          "value": 1.0
+        }
+      ],
+      "dogmaEffects": [
+        {
+          "effectID": 132,
+          "isDefault": true
+        },
+        {
+          "effectID": 848,
+          "isDefault": false
+        },
+        {
+          "effectID": 850,
+          "isDefault": false
+        }
+      ]
+    },
+    "prerequisite_record": {
+      "_key": 3426,
+      "dogmaAttributes": [
+        {
+          "attributeID": 180,
+          "value": 165.0
+        },
+        {
+          "attributeID": 181,
+          "value": 166.0
+        },
+        {
+          "attributeID": 275,
+          "value": 1.0
+        },
+        {
+          "attributeID": 280,
+          "value": 0.0
+        },
+        {
+          "attributeID": 424,
+          "value": 5.0
+        }
+      ],
+      "dogmaEffects": [
+        {
+          "effectID": 132,
+          "isDefault": true
+        },
+        {
+          "effectID": 368,
+          "isDefault": false
+        },
+        {
+          "effectID": 397,
+          "isDefault": false
+        }
+      ]
+    },
+    "sde_record_edits": []
+  },
+  {
+    "id": "natural-single",
+    "label": "NATURAL ORIGINAL SDE; REQUEST-ONLY VARIANT",
+    "request": {
+      "path": "requests/natural-single.json",
+      "bytes": 490,
+      "sha256": "7a6ef7f508bc49433a9413fa7f447e6738e64c4a020e884a53ab7d478934fc7b"
+    },
+    "original": {
+      "commit": "91348d00addd96081930c5e1f23a3bea02920416",
+      "mode": "100644",
+      "blob": "63ef9d2d40257af20091fad06413148bcdb68507",
+      "path": "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json"
+    },
+    "original_sha256": "41dc33c49d449d13bdc0338dccbf25ac0cddfd53ad9ea095a685074a513f4ecc",
+    "changes": [
+      {
+        "path": "/id",
+        "before": "rifter-skill-chain",
+        "after": "cloaking-848-natural-single"
+      },
+      {
+        "path": "/items",
+        "before": [
+          {
+            "mutation": null,
+            "id": "gun1",
+            "typeId": 484,
+            "chargeTypeId": 178,
+            "slotIndex": 0,
+            "online": true,
+            "active": false,
+            "overheated": false
+          },
+          {
+            "mutation": null,
+            "id": "gun2",
+            "typeId": 484,
+            "chargeTypeId": 178,
+            "slotIndex": 1,
+            "online": true,
+            "active": false,
+            "overheated": false
+          },
+          {
+            "mutation": null,
+            "id": "gun3",
+            "typeId": 484,
+            "chargeTypeId": 178,
+            "slotIndex": 2,
+            "online": true,
+            "active": false,
+            "overheated": false
+          },
+          {
+            "mutation": null,
+            "id": "gyro1",
+            "typeId": 520,
+            "chargeTypeId": null,
+            "slotIndex": 0,
+            "online": true,
+            "active": false,
+            "overheated": false
+          }
+        ],
+        "after": [
+          {
+            "mutation": null,
+            "id": "cloak1",
+            "typeId": 11370,
+            "chargeTypeId": null,
+            "slotIndex": 0,
+            "online": false,
+            "active": false,
+            "overheated": false
+          }
+        ]
+      },
+      {
+        "path": "/skills",
+        "before": {
+          "3327": 5,
+          "3329": 5,
+          "3300": 5,
+          "3302": 5,
+          "3310": 5,
+          "3315": 5,
+          "3318": 5
+        },
+        "after": {
+          "3327": 5,
+          "3329": 5,
+          "3300": 5,
+          "3302": 5,
+          "3310": 5,
+          "3315": 5,
+          "3318": 5,
+          "11579": 3,
+          "3426": 4
+        }
+      }
+    ],
+    "source_prerequisite": {
+      "_key": 11579,
+      "dogmaAttributes": [
+        {
+          "attributeID": 180,
+          "value": 165.0
+        },
+        {
+          "attributeID": 181,
+          "value": 166.0
+        },
+        {
+          "attributeID": 182,
+          "value": 3426.0
+        },
+        {
+          "attributeID": 275,
+          "value": 6.0
+        },
+        {
+          "attributeID": 277,
+          "value": 4.0
+        },
+        {
+          "attributeID": 280,
+          "value": 0.0
+        },
+        {
+          "attributeID": 619,
+          "value": -10.0
+        },
+        {
+          "attributeID": 1047,
+          "value": 1.0
+        }
+      ],
+      "dogmaEffects": [
+        {
+          "effectID": 132,
+          "isDefault": true
+        },
+        {
+          "effectID": 848,
+          "isDefault": false
+        },
+        {
+          "effectID": 850,
+          "isDefault": false
+        }
+      ]
+    },
+    "prerequisite_record": {
+      "_key": 3426,
+      "dogmaAttributes": [
+        {
+          "attributeID": 180,
+          "value": 165.0
+        },
+        {
+          "attributeID": 181,
+          "value": 166.0
+        },
+        {
+          "attributeID": 275,
+          "value": 1.0
+        },
+        {
+          "attributeID": 280,
+          "value": 0.0
+        },
+        {
+          "attributeID": 424,
+          "value": 5.0
+        }
+      ],
+      "dogmaEffects": [
+        {
+          "effectID": 132,
+          "isDefault": true
+        },
+        {
+          "effectID": 368,
+          "isDefault": false
+        },
+        {
+          "effectID": 397,
+          "isDefault": false
+        }
+      ]
+    },
+    "sde_record_edits": []
+  },
+  {
+    "id": "natural-two-targets",
+    "label": "NATURAL ORIGINAL SDE; REQUEST-ONLY VARIANT",
+    "request": {
+      "path": "requests/natural-two-targets.json",
+      "bytes": 625,
+      "sha256": "4a6a69f1b6313723a3827131ab13012a97f68c2a2428d0e297df13603873f805"
+    },
+    "original": {
+      "commit": "91348d00addd96081930c5e1f23a3bea02920416",
+      "mode": "100644",
+      "blob": "63ef9d2d40257af20091fad06413148bcdb68507",
+      "path": "tests/NEngine.Integration.Tests/Dogma/Fixtures/rifter-example-skills.request.json"
+    },
+    "original_sha256": "41dc33c49d449d13bdc0338dccbf25ac0cddfd53ad9ea095a685074a513f4ecc",
+    "changes": [
+      {
+        "path": "/id",
+        "before": "rifter-skill-chain",
+        "after": "cloaking-848-natural-two-targets"
+      },
+      {
+        "path": "/items",
+        "before": [
+          {
+            "mutation": null,
+            "id": "gun1",
+            "typeId": 484,
+            "chargeTypeId": 178,
+            "slotIndex": 0,
+            "online": true,
+            "active": false,
+            "overheated": false
+          },
+          {
+            "mutation": null,
+            "id": "gun2",
+            "typeId": 484,
+            "chargeTypeId": 178,
+            "slotIndex": 1,
+            "online": true,
+            "active": false,
+            "overheated": false
+          },
+          {
+            "mutation": null,
+            "id": "gun3",
+            "typeId": 484,
+            "chargeTypeId": 178,
+            "slotIndex": 2,
+            "online": true,
+            "active": false,
+            "overheated": false
+          },
+          {
+            "mutation": null,
+            "id": "gyro1",
+            "typeId": 520,
+            "chargeTypeId": null,
+            "slotIndex": 0,
+            "online": true,
+            "active": false,
+            "overheated": false
+          }
+        ],
+        "after": [
+          {
+            "mutation": null,
+            "id": "cloak1",
+            "typeId": 11370,
+            "chargeTypeId": null,
+            "slotIndex": 0,
+            "online": false,
+            "active": false,
+            "overheated": false
+          },
+          {
+            "mutation": null,
+            "id": "cloak2",
+            "typeId": 11370,
+            "chargeTypeId": null,
+            "slotIndex": 1,
+            "online": false,
+            "active": false,
+            "overheated": false
+          }
+        ]
+      },
+      {
+        "path": "/skills",
+        "before": {
+          "3327": 5,
+          "3329": 5,
+          "3300": 5,
+          "3302": 5,
+          "3310": 5,
+          "3315": 5,
+          "3318": 5
+        },
+        "after": {
+          "3327": 5,
+          "3329": 5,
+          "3300": 5,
+          "3302": 5,
+          "3310": 5,
+          "3315": 5,
+          "3318": 5,
+          "11579": 3,
+          "3426": 4
+        }
+      }
+    ],
+    "source_prerequisite": {
+      "_key": 11579,
+      "dogmaAttributes": [
+        {
+          "attributeID": 180,
+          "value": 165.0
+        },
+        {
+          "attributeID": 181,
+          "value": 166.0
+        },
+        {
+          "attributeID": 182,
+          "value": 3426.0
+        },
+        {
+          "attributeID": 275,
+          "value": 6.0
+        },
+        {
+          "attributeID": 277,
+          "value": 4.0
+        },
+        {
+          "attributeID": 280,
+          "value": 0.0
+        },
+        {
+          "attributeID": 619,
+          "value": -10.0
+        },
+        {
+          "attributeID": 1047,
+          "value": 1.0
+        }
+      ],
+      "dogmaEffects": [
+        {
+          "effectID": 132,
+          "isDefault": true
+        },
+        {
+          "effectID": 848,
+          "isDefault": false
+        },
+        {
+          "effectID": 850,
+          "isDefault": false
+        }
+      ]
+    },
+    "prerequisite_record": {
+      "_key": 3426,
+      "dogmaAttributes": [
+        {
+          "attributeID": 180,
+          "value": 165.0
+        },
+        {
+          "attributeID": 181,
+          "value": 166.0
+        },
+        {
+          "attributeID": 275,
+          "value": 1.0
+        },
+        {
+          "attributeID": 280,
+          "value": 0.0
+        },
+        {
+          "attributeID": 424,
+          "value": 5.0
+        }
+      ],
+      "dogmaEffects": [
+        {
+          "effectID": 132,
+          "isDefault": true
+        },
+        {
+          "effectID": 368,
+          "isDefault": false
+        },
+        {
+          "effectID": 397,
+          "isDefault": false
+        }
+      ]
+    },
+    "sde_record_edits": []
+  }
+]

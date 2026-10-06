@@ -1,0 +1,26 @@
+[
+  {
+    "Id": "skill.11579.848.module.cloak1",
+    "SourceId": "skill.11579",
+    "SourceAttribute": 619,
+    "TargetId": "module.cloak1",
+    "TargetAttribute": 560,
+    "Operation": 6,
+    "PenaltyEligible": false,
+    "EffectId": 848,
+    "PenaltyGroup": "default",
+    "Formula": null
+  },
+  {
+    "Id": "skill.11579.848.module.cloak2",
+    "SourceId": "skill.11579",
+    "SourceAttribute": 619,
+    "TargetId": "module.cloak2",
+    "TargetAttribute": 560,
+    "Operation": 6,
+    "PenaltyEligible": false,
+    "EffectId": 848,
+    "PenaltyGroup": "default",
+    "Formula": null
+  }
+]

@@ -1,0 +1,47 @@
+{
+  "buildNumber": 3503375,
+  "archiveSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+  "cloakTypeIds": [
+    11370,
+    11577,
+    11578,
+    14234,
+    14776,
+    14778,
+    14780,
+    14782,
+    15790,
+    16126,
+    20561,
+    20563,
+    20565,
+    32260
+  ],
+  "selection": "all_published_cloaks_astero_required_skills_exact_original_records",
+  "tables": {
+    "types": {
+      "records": 18,
+      "sha256": "22e581aec91d47451b76b70c61be288ce63b6ff7d21468631803330ea9a3f143"
+    },
+    "typeDogma": {
+      "records": 20,
+      "sha256": "c0c151802a5907e87b3aa0194e2ee786c36dcc3cf82c58277b259f89f2e0f75b"
+    },
+    "groups": {
+      "records": 1,
+      "sha256": "19890263d721ade15ceb22f8b17ed7d60691139915939607d7ff483e19a432f5"
+    },
+    "dogmaEffects": {
+      "records": 27,
+      "sha256": "e36eab7454d9dea545e13eef71a211b7f40bef9617d14e68daf560c708e725d2"
+    },
+    "dogmaAttributes": {
+      "records": 23,
+      "sha256": "8816500ec6e4491b6f02d3c6d50a8f772c5c5e2b09c3749792cdb829d3ac8486"
+    },
+    "dogmaUnits": {
+      "records": 2,
+      "sha256": "7aa281cbb3e68811fdb51a81e8057bfd69a6e40ece3ddc61bc50d27c7612e57d"
+    }
+  }
+}

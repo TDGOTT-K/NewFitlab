@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "role": "T900 bounded reference investigation",
+  "result": "NATURAL PUBLIC FEASIBILITY PASS; NOT SOURCE APPROVAL OR PRODUCT ACCEPTANCE",
+  "actual_execution_head": "0cb7c8694cbf6144abeaf984d86b8b269d02c574",
+  "fixture_pin": "91348d00addd96081930c5e1f23a3bea02920416",
+  "raw_pin": "d45e7547f6daba2a9d94707ac30d85b2e60b59c8",
+  "template_pin": "6894f15ad5139566279b7325974977d4e39f77e7",
+  "run": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-5\\docs\\requests\\T900\\rolling-source-preflight\\C-cloaking\\run-eb3462b2c41d498ca574a8442d78e34b",
+  "actual_probe": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-5\\artifacts\\probes\\5ce27bb7d8fa45cd9965d5d34e7a4896\\result.json",
+  "probe_seconds": 16.609,
+  "probe_sha256": "1e4fdbc06b1c10065629deac32c88970d1bba195cb9da6daefb407f84ae03e06",
+  "derived_manifest_sha256": "644f714bd13a86ce294b7b18da16ce508f817bef77b1a397af408ec370a224c9",
+  "original_files": 31,
+  "original_occurrences": 4729,
+  "unchanged_supplement_rows": 8,
+  "actual_native_map": {
+    "files": 8052,
+    "digest": "f3f9ec2da8cd03aa78241202790e3ae1b2c5b009778455311aa4005d3ba50297"
+  },
+  "protected_t176_note_sha256": "f6568dccdcec8566928ebb2d622b706696157c1928b800acc2aea1c72e44e81d",
+  "stopped_t177_head": "fad3a57d6074a9255d7e98c81a73e005c591329b",
+  "source_writes": "NONE; T177 REMAINS STOPPED",
+  "acceptance_evidence": false,
+  "proposal": "docs/requests/T900/T179-contract-proposal.md",
+  "proposal_sha256": "6b9c48ef0f7fe0bd147086047fb81a9075f22fe1a4a73dcf12966447f7315f96",
+  "future_shared_provider": {
+    "task": "T178",
+    "code": "34e412ef1cac74bbd6c47b1b3e1eaf16d594aeb1",
+    "allow_candidate": true,
+    "activation": "NOT ASSIGNED"
+  },
+  "evidence_commit_rule": "Own snapshot on separate ref; actual execution was original HEAD plus own observer",
+  "ownership_index_rule": "Index covers every other own file; index self is bound by full Git tree and delivery SHA"
+}

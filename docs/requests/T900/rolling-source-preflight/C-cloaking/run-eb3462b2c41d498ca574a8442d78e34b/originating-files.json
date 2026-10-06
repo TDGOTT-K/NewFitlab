@@ -1,0 +1,79 @@
+[
+  {
+    "path": "originating/tests/fixtures/cloaking-3503375-v3/provenance.json",
+    "bytes": 1178,
+    "sha256": "f88148fa6c8a9ca18e467fe6fd83395ef88b598ee640dde413db501c2fc4665e",
+    "origin": {
+      "commit": "d45e7547f6daba2a9d94707ac30d85b2e60b59c8",
+      "mode": "100644",
+      "blob": "738309dc9ead49d26ad8d16c10008c516414cc28",
+      "path": "tests/fixtures/cloaking-3503375-v3/provenance.json"
+    }
+  },
+  {
+    "path": "originating/tests/fixtures/cloaking-3503375-v3/types.jsonl",
+    "bytes": 96910,
+    "sha256": "22e581aec91d47451b76b70c61be288ce63b6ff7d21468631803330ea9a3f143",
+    "origin": {
+      "commit": "d45e7547f6daba2a9d94707ac30d85b2e60b59c8",
+      "mode": "100644",
+      "blob": "80c713c1118f648f057ff28a21f9303d6a6fbc59",
+      "path": "tests/fixtures/cloaking-3503375-v3/types.jsonl"
+    }
+  },
+  {
+    "path": "originating/tests/fixtures/cloaking-3503375-v3/typeDogma.jsonl",
+    "bytes": 17748,
+    "sha256": "c0c151802a5907e87b3aa0194e2ee786c36dcc3cf82c58277b259f89f2e0f75b",
+    "origin": {
+      "commit": "d45e7547f6daba2a9d94707ac30d85b2e60b59c8",
+      "mode": "100644",
+      "blob": "b2915fe275162f5067b2c68c68116179e751be2f",
+      "path": "tests/fixtures/cloaking-3503375-v3/typeDogma.jsonl"
+    }
+  },
+  {
+    "path": "originating/tests/fixtures/cloaking-3503375-v3/groups.jsonl",
+    "bytes": 400,
+    "sha256": "19890263d721ade15ceb22f8b17ed7d60691139915939607d7ff483e19a432f5",
+    "origin": {
+      "commit": "d45e7547f6daba2a9d94707ac30d85b2e60b59c8",
+      "mode": "100644",
+      "blob": "33538b8af8ba8458a0b2d6fe8dae8b401778be4a",
+      "path": "tests/fixtures/cloaking-3503375-v3/groups.jsonl"
+    }
+  },
+  {
+    "path": "originating/tests/fixtures/cloaking-3503375-v3/dogmaEffects.jsonl",
+    "bytes": 13098,
+    "sha256": "e36eab7454d9dea545e13eef71a211b7f40bef9617d14e68daf560c708e725d2",
+    "origin": {
+      "commit": "d45e7547f6daba2a9d94707ac30d85b2e60b59c8",
+      "mode": "100644",
+      "blob": "c6efa20c38eb5d570e8ba605f0becc22a779784f",
+      "path": "tests/fixtures/cloaking-3503375-v3/dogmaEffects.jsonl"
+    }
+  },
+  {
+    "path": "originating/tests/fixtures/cloaking-3503375-v3/dogmaAttributes.jsonl",
+    "bytes": 12769,
+    "sha256": "8816500ec6e4491b6f02d3c6d50a8f772c5c5e2b09c3749792cdb829d3ac8486",
+    "origin": {
+      "commit": "d45e7547f6daba2a9d94707ac30d85b2e60b59c8",
+      "mode": "100644",
+      "blob": "3fb9b5bcc8906bb02f868489e9a49b83f7b3b7de",
+      "path": "tests/fixtures/cloaking-3503375-v3/dogmaAttributes.jsonl"
+    }
+  },
+  {
+    "path": "originating/tests/fixtures/cloaking-3503375-v3/dogmaUnits.jsonl",
+    "bytes": 1274,
+    "sha256": "7aa281cbb3e68811fdb51a81e8057bfd69a6e40ece3ddc61bc50d27c7612e57d",
+    "origin": {
+      "commit": "d45e7547f6daba2a9d94707ac30d85b2e60b59c8",
+      "mode": "100644",
+      "blob": "d1ffb076f60a145395471495b993cb9480adee41",
+      "path": "tests/fixtures/cloaking-3503375-v3/dogmaUnits.jsonl"
+    }
+  }
+]

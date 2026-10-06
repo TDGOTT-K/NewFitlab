@@ -1,0 +1,138 @@
+[
+  {
+    "file": "originating/tests/fixtures/cloaking-3503375-v3/types.jsonl",
+    "line": 2,
+    "table": "types",
+    "key": 11370,
+    "raw_line_sha256": "842368d045e3211dd2c39fb69a26e06a6727eb2f25816efc904c24a74d1debf5",
+    "raw_line": "{\"_key\": 11370, \"basePrice\": 802680.0, \"description\": {\"de\": \"Dieser Prototyp eines weiterentwickelten Tarnmechanismus war einer der letzten wichtigen technologischen Durchbr\u00fcche von Crielere Labs. Obwohl dieser funktioniert, ist er kein ausgereiftes Produkt und hat einige ernsthafte Nachteile. Vor allem erw\u00e4hnenswert ist die Tatsache, dass das Modul im montierten Zustand die Sensoren nachhaltig st\u00f6rt und zudem nur bei Minimalgeschwindigkeit funktioniert. Hinweis: Das Ausr\u00fcsten von zwei oder mehr Tarnmodulen st\u00f6rt deren Funktionalit\u00e4t, da asynchrone Kr\u00fcmmung des Lichts zu Interferenzen f\u00fchrt.\", \"en\": \"This prototype of an advanced cloaking mechanism was one of the last major technological breakthroughs to come out of Crielere Labs. Although it does work, it is not really a finished product and has some serious drawbacks, most notably the fact that the module creates high sensor disruption while fitted and cannot operate unless at minimum velocity.\\n\\nNote: Fitting two or more cloaking devices to a ship negates their use, as unsynchronized light deflection causes interference.\", \"es\": \"Este prototipo de mecanismo de camuflaje avanzado fue uno de los \u00faltimos grandes avances tecnol\u00f3gicos de Crielere Labs. Aunque funciona, no es un producto terminado y tiene una serie de importantes desventajas. La m\u00e1s notable es el hecho de que el m\u00f3dulo crea una alta disrupci\u00f3n de los sensores al equiparlo y solo puede operar a velocidad m\u00ednima.\\n\\nAviso: Si se equipa una nave con dos o m\u00e1s dispositivos de camuflaje, se anula su uso, ya que la desviaci\u00f3n de luz as\u00edncrona provoca interferencias.\", \"fr\": \"Ce prototype d'un dispositif de camouflage avanc\u00e9 est l'une des derni\u00e8res prouesses technologiques d\u00e9velopp\u00e9es par les laboratoires Crielere. Bien qu'il fonctionne, il n'est pas encore tout \u00e0 fait au point et pr\u00e9sente quelques points faibles. Le module cr\u00e9e notamment une perturbation importante des d\u00e9tecteurs \u00e0 son installation et n'est pas en mesure de fonctionner en de\u00e7\u00e0 d'une vitesse minimum.\\n\\nRemarque\u00a0: \u00e9quiper deux dispositifs de camouflage ou plus sur un vaisseau annule leurs effets, puisque la r\u00e9fraction asynchrone de la lumi\u00e8re provoque des interf\u00e9rences.\", \"ja\": \"\u9ad8\u6027\u80fd\u906e\u853d\u88c5\u7f6e\u306e\u30d7\u30ed\u30c8\u30bf\u30a4\u30d7\u3002\u30af\u30ea\u30a8\u30ec\u30fc\u30ec\u7814\u7a76\u6240\u304c\u751f\u307f\u51fa\u3057\u305f\u5091\u4f5c\u54c1\u306e\u4e00\u3064\u3002\u52d5\u4f5c\u53ef\u80fd\u3060\u304c\u3001\u307e\u3060\u5b8c\u6210\u54c1\u3067\u306f\u306a\u3044\u305f\u3081\u3001\u91cd\u5927\u306a\u6b20\u70b9\u304c\u3044\u304f\u3064\u304b\u3042\u308b\u3002\u6700\u3082\u9855\u8457\u306a\u6b20\u70b9\u306f\u3001\u88c5\u5099\u3059\u308b\u3068\u30bb\u30f3\u30b5\u30fc\u304c\u6df1\u523b\u306a\u59a8\u5bb3\u3092\u53d7\u3051\u308b\u3053\u3068\u3068\u3001\u52d5\u4f5c\u3055\u305b\u308b\u306b\u306f\u822a\u884c\u901f\u5ea6\u3092\u6700\u4f4e\u9650\u307e\u3067\u843d\u3068\u3055\u306a\u3051\u308c\u3070\u306a\u3089\u306a\u3044\u3053\u3068\u3067\u3042\u308b\u3002\\n\\n\u6ce8:\u8907\u6570\u306e\u906e\u853d\u88c5\u7f6e\u3092\u88c5\u5099\u3059\u308b\u3068\u3001\u5149\u306e\u5c48\u6298\u304c\u540c\u671f\u305b\u305a\u306b\u5e72\u6e09\u3092\u8d77\u3053\u3059\u305f\u3081\u3001\u52b9\u679c\u3092\u767a\u63ee\u3057\u306a\u304f\u306a\u308b\u3002\", \"ko\": \"\ud06c\ub9ac\uc5d8\ub808 \uc5f0\uad6c\uc2e4\uc5d0\uc11c \uac1c\ubc1c\ud55c \ucca8\ub2e8 \ud074\ub85c\ud0b9 \uc7a5\uce58\ub85c \ud06c\ub9ac\uc5d8\ub808\uac00 \ub9c8\uc9c0\ub9c9\uc73c\ub85c \uc774\ub8e9\ud55c \uacfc\ud559\uae30\uc220 \ubc1c\uc804 \uc911 \ud558\ub098\uc785\ub2c8\ub2e4. \uc791\ub3d9\uc740 \uac00\ub2a5 \ud558\uc9c0\ub9cc \uc2e4\uc6a9\uc131 \ud14c\uc2a4\ud2b8 \ubc0f \uc81c\ud488\uac1c\ubc1c\uc774 \uc644\ub8cc\ub418\uc9c0 \uc54a\uc740 \uc0c1\ud0dc\ub85c \ud504\ub85c\uc81d\ud2b8\uac00 \uc885\ub8cc\ub418\uc5b4 \uc2ec\uac01\ud55c \ubd80\uc791\uc6a9\ub4e4\uc774 \uc874\uc7ac\ud569\ub2c8\ub2e4. \ubaa8\ub4c8 \ucc29\uc6a9 \uc2dc \uc13c\uc11c \ubc29\ud574 \ud604\uc0c1\uc774 \ub192\uc73c\uba70 \ucd5c\uc18c \uc694\uad6c\uce58\uc758 \uc18d\ub3c4\ub85c \ud56d\ud574\ud558\uace0 \uc788\uc9c0 \uc54a\ub2e4\uba74 \uc0ac\uc6a9\ud560 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4. <br><br>\ucc38\uace0: \ub450 \uac1c \uc774\uc0c1\uc758 \ud074\ub85c\ud0b9 \uc7a5\uce58\ub97c \ud0d1\uc7ac\ud560 \uacbd\uc6b0 \uad11\ud3b8\ud5a5 \uc2f1\ud06c\ub85c\uc728\uc758 \ubd88\uc77c\uce58\ub85c \uc778\ud574 \uc740\ud3d0 \ud6a8\uacfc\uac00 \ubb34\ud6a8\ud654\ub429\ub2c8\ub2e4.\", \"ru\": \"\u042d\u0442\u043e\u0442 \u043f\u0440\u043e\u0442\u043e\u0442\u0438\u043f \u043f\u0435\u0440\u0435\u0434\u043e\u0432\u043e\u0433\u043e \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u0430 \u043c\u0430\u0441\u043a\u0438\u0440\u043e\u0432\u043a\u0438 \u0431\u044b\u043b \u043e\u0434\u043d\u0438\u043c \u0438\u0437 \u043f\u043e\u0441\u043b\u0435\u0434\u043d\u0438\u0445 \u0442\u0435\u0445\u043d\u043e\u043b\u043e\u0433\u0438\u0447\u0435\u0441\u043a\u0438\u0445 \u043f\u0440\u043e\u0440\u044b\u0432\u043e\u0432, \u0440\u043e\u0434\u0438\u0432\u0448\u0438\u0445\u0441\u044f \u0432 \u0441\u0442\u0435\u043d\u0430\u0445 Crielere Labs. \u0425\u043e\u0442\u044f \u043e\u043d \u0438 \u0440\u0430\u0431\u043e\u0442\u0430\u0435\u0442, \u044d\u0442\u043e \u043d\u0435 \u0441\u043e\u0432\u0441\u0435\u043c \u043f\u043e\u043b\u043d\u043e\u0446\u0435\u043d\u043d\u044b\u0439 \u043f\u0440\u043e\u0434\u0443\u043a\u0442, \u043e\u0431\u043b\u0430\u0434\u0430\u044e\u0449\u0438\u0439 \u0441\u0435\u0440\u044c\u0435\u0437\u043d\u044b\u043c\u0438 \u043d\u0435\u0434\u043e\u0441\u0442\u0430\u0442\u043a\u0430\u043c\u0438; \u0432 \u0447\u0430\u0441\u0442\u043d\u043e\u0441\u0442\u0438, \u0443\u0441\u0442\u0430\u043d\u043e\u0432\u043b\u0435\u043d\u043d\u0430\u044f \u0441\u0438\u0441\u0442\u0435\u043c\u0430 \u0441\u043e\u0437\u0434\u0430\u0435\u0442 \u0441\u0435\u0440\u044c\u0435\u0437\u043d\u044b\u0435 \u043f\u0440\u043e\u0431\u043b\u0435\u043c\u044b \u0432 \u0440\u0430\u0431\u043e\u0442\u0435 \u0441\u0435\u043d\u0441\u043e\u0440\u043e\u0432 \u0438 \u043c\u043e\u0436\u0435\u0442 \u0444\u0443\u043d\u043a\u0446\u0438\u043e\u043d\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u043b\u0438\u0448\u044c \u043d\u0430 \u043c\u0438\u043d\u0438\u043c\u0430\u043b\u044c\u043d\u043e\u0439 \u0441\u043a\u043e\u0440\u043e\u0441\u0442\u0438.\\n\\n\u041f\u0440\u0438\u043c\u0435\u0447\u0430\u043d\u0438\u0435: \u041e\u0434\u043d\u043e\u0432\u0440\u0435\u043c\u0435\u043d\u043d\u043e\u0435 \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u043d\u0438\u0435 \u043d\u0430 \u043a\u043e\u0440\u0430\u0431\u043b\u0435 \u0434\u0432\u0443\u0445 \u0438 \u0431\u043e\u043b\u0435\u0435 \u0441\u0438\u0441\u0442\u0435\u043c \u043c\u0430\u0441\u043a\u0438\u0440\u043e\u0432\u043a\u0438 \u043d\u0435\u0432\u043e\u0437\u043c\u043e\u0436\u043d\u043e, \u0442\u0430\u043a \u043a\u0430\u043a \u0432\u044b\u0437\u044b\u0432\u0430\u0435\u043c\u044b\u0435 \u043d\u0435\u0441\u0438\u043d\u0445\u0440\u043e\u043d\u043d\u044b\u043c \u043e\u0442\u0440\u0430\u0436\u0435\u043d\u0438\u0435\u043c \u0441\u0432\u0435\u0442\u043e\u0432\u044b\u0445 \u0432\u043e\u043b\u043d \u043f\u043e\u043c\u0435\u0445\u0438 \u043d\u0435\u0439\u0442\u0440\u0430\u043b\u0438\u0437\u0443\u044e\u0442 \u0438\u0445 \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435.\", \"zh\": \"\u8fd9\u662f\u4e00\u79cd\u9ad8\u7ea7\u9690\u5f62\u88c5\u7f6e\u7684\u539f\u578b\uff0c\u66fe\u662f\u514b\u83b1\u52d2\u745e\u5b9e\u9a8c\u5ba4\u7684\u6700\u540e\u51e0\u9879\u79d1\u6280\u7a81\u7834\u4e4b\u4e00\u3002\u5c3d\u7ba1\u5b83\u80fd\u591f\u53d1\u6325\u4f5c\u7528\uff0c\u4f46\u8fd8\u4e0d\u662f\u6700\u7ec8\u7684\u6210\u54c1\uff0c\u5176\u4e2d\u8fd8\u6709\u4e00\u4e9b\u4e25\u91cd\u7f3a\u9677\uff0c\u6700\u660e\u663e\u7684\u5c31\u662f\uff1a\u8be5\u88c5\u7f6e\u5728\u88c5\u914d\u540e\u4f1a\u4ea7\u751f\u5f88\u5f3a\u7684\u611f\u5e94\u5668\u6270\u4e71\u4fe1\u53f7\uff0c\u800c\u4e14\u53ea\u6709\u98de\u8239\u4ee5\u6700\u5c0f\u901f\u5ea6\u822a\u884c\u65f6\u624d\u53ef\u4f7f\u7528\u8be5\u88c5\u7f6e\u3002 \u6ce8\u610f\uff1a\u4f7f\u7528\u4e24\u4e2a\u6216\u8005\u591a\u4e2a\u9690\u5f62\u88c5\u7f6e\u5c06\u4f1a\u5bfc\u81f4\u5176\u4f5c\u7528\u62b5\u6d88\uff0c\u56e0\u4e3a\u4e0d\u540c\u6b65\u7684\u5149\u53cd\u5c04\u4f1a\u9020\u6210\u76f8\u4e92\u5e72\u6270\u3002\"}, \"groupID\": 330, \"iconID\": 2106, \"isRepackable\": true, \"marketGroupID\": 675, \"metaGroupID\": 1, \"metaLevel\": 0, \"name\": {\"de\": \"Prototype Cloaking Device I\", \"en\": \"Prototype Cloaking Device I\", \"es\": \"Dispositivo de camuflaje prototipo\u00a0I\", \"fr\": \"Prototype de dispositif de camouflage I\", \"ja\": \"\u30d7\u30ed\u30c8\u30bf\u30a4\u30d7\u906e\u853d\u88c5\u7f6eI\", \"ko\": \"\ud504\ub85c\ud1a0\ud0c0\uc785 \ud074\ub85c\ud0b9 \uc7a5\uce58 I\", \"ru\": \"Prototype Cloaking Device I\", \"zh\": \"\u5c16\u7aef\u578b\u9690\u5f62\u88c5\u7f6e I\"}, \"packagedVolume\": 100.0, \"portionSize\": 1, \"published\": true, \"techLevel\": 1, \"volume\": 100.0}\n",
+    "origin": {
+      "commit": "d45e7547f6daba2a9d94707ac30d85b2e60b59c8",
+      "mode": "100644",
+      "blob": "80c713c1118f648f057ff28a21f9303d6a6fbc59",
+      "path": "tests/fixtures/cloaking-3503375-v3/types.jsonl"
+    },
+    "selected": true,
+    "derived_line": 1,
+    "derived_file": "supplement/types.jsonl"
+  },
+  {
+    "file": "originating/tests/fixtures/cloaking-3503375-v3/typeDogma.jsonl",
+    "line": 3,
+    "table": "typeDogma",
+    "key": 11370,
+    "raw_line_sha256": "58b01a782e8d6465b737722743f7bf3c80fb2d0d26a4c9c655813bf8968bf207",
+    "raw_line": "{\"_key\": 11370, \"dogmaAttributes\": [{\"attributeID\": 9, \"value\": 40.0}, {\"attributeID\": 30, \"value\": 1.0}, {\"attributeID\": 50, \"value\": 30.0}, {\"attributeID\": 182, \"value\": 11579.0}, {\"attributeID\": 277, \"value\": 1.0}, {\"attributeID\": 306, \"value\": 0.1}, {\"attributeID\": 422, \"value\": 1.0}, {\"attributeID\": 560, \"value\": 30000.0}, {\"attributeID\": 565, \"value\": 0.5}, {\"attributeID\": 633, \"value\": 0.0}, {\"attributeID\": 669, \"value\": 30000.0}, {\"attributeID\": 3118, \"value\": 900.0}], \"dogmaEffects\": [{\"effectID\": 12, \"isDefault\": false}, {\"effectID\": 16, \"isDefault\": false}, {\"effectID\": 854, \"isDefault\": false}, {\"effectID\": 5945, \"isDefault\": true}]}\n",
+    "origin": {
+      "commit": "d45e7547f6daba2a9d94707ac30d85b2e60b59c8",
+      "mode": "100644",
+      "blob": "b2915fe275162f5067b2c68c68116179e751be2f",
+      "path": "tests/fixtures/cloaking-3503375-v3/typeDogma.jsonl"
+    },
+    "selected": true,
+    "derived_line": 1,
+    "derived_file": "supplement/typeDogma.jsonl"
+  },
+  {
+    "file": "originating/tests/fixtures/cloaking-3503375-v3/groups.jsonl",
+    "line": 1,
+    "table": "groups",
+    "key": 330,
+    "raw_line_sha256": "19890263d721ade15ceb22f8b17ed7d60691139915939607d7ff483e19a432f5",
+    "raw_line": "{\"_key\": 330, \"anchorable\": false, \"anchored\": false, \"categoryID\": 7, \"fittableNonSingleton\": false, \"iconID\": 0, \"name\": {\"de\": \"Tarnvorrichtung\", \"en\": \"Cloaking Device\", \"es\": \"Dispositivo de camuflaje\", \"fr\": \"Dispositif de camouflage\", \"ja\": \"\u906e\u853d\u88c5\u7f6e\", \"ko\": \"\ud074\ub85c\ud0b9 \uc7a5\uce58\", \"ru\": \"\u0421\u0438\u0441\u0442\u0435\u043c\u0430 \u043c\u0430\u0441\u043a\u0438\u0440\u043e\u0432\u043a\u0438\", \"zh\": \"\u9690\u8eab\u8bbe\u5907\"}, \"published\": true, \"useBasePrice\": false}\n",
+    "origin": {
+      "commit": "d45e7547f6daba2a9d94707ac30d85b2e60b59c8",
+      "mode": "100644",
+      "blob": "33538b8af8ba8458a0b2d6fe8dae8b401778be4a",
+      "path": "tests/fixtures/cloaking-3503375-v3/groups.jsonl"
+    },
+    "selected": true,
+    "derived_line": 1,
+    "derived_file": "supplement/groups.jsonl"
+  },
+  {
+    "file": "originating/tests/fixtures/cloaking-3503375-v3/dogmaEffects.jsonl",
+    "line": 7,
+    "table": "dogmaEffects",
+    "key": 854,
+    "raw_line_sha256": "65197483bf23b3eb1c4016dad5a395b6961c5811bb1ed962f1ab3a7fcd6bd161",
+    "raw_line": "{\"_key\": 854, \"disallowAutoRepeat\": false, \"effectCategoryID\": 0, \"electronicChance\": false, \"guid\": \"\", \"iconID\": 0, \"isAssistance\": false, \"isOffensive\": false, \"isWarpSafe\": false, \"modifierInfo\": [{\"domain\": \"shipID\", \"func\": \"ItemModifier\", \"modifiedAttributeID\": 564, \"modifyingAttributeID\": 565, \"operation\": 4}], \"name\": \"cloakingScanResolutionMultiplier\", \"propulsionChance\": false, \"published\": false, \"rangeChance\": false}\n",
+    "origin": {
+      "commit": "d45e7547f6daba2a9d94707ac30d85b2e60b59c8",
+      "mode": "100644",
+      "blob": "c6efa20c38eb5d570e8ba605f0becc22a779784f",
+      "path": "tests/fixtures/cloaking-3503375-v3/dogmaEffects.jsonl"
+    },
+    "selected": true,
+    "derived_line": 1,
+    "derived_file": "supplement/dogmaEffects.jsonl"
+  },
+  {
+    "file": "originating/tests/fixtures/cloaking-3503375-v3/dogmaEffects.jsonl",
+    "line": 27,
+    "table": "dogmaEffects",
+    "key": 5945,
+    "raw_line_sha256": "8f4b7d941382a95b16d1bfd02cf038ace558c1fe14eed44a0bd3682b232e2a4b",
+    "raw_line": "{\"_key\": 5945, \"disallowAutoRepeat\": false, \"distribution\": 2, \"effectCategoryID\": 1, \"electronicChance\": false, \"guid\": \"effects.CloakingPrototype\", \"isAssistance\": false, \"isOffensive\": false, \"isWarpSafe\": false, \"modifierInfo\": [{\"domain\": \"shipID\", \"func\": \"ItemModifier\", \"modifiedAttributeID\": 37, \"modifyingAttributeID\": 306, \"operation\": 4}], \"name\": \"cloakingPrototype\", \"propulsionChance\": false, \"published\": true, \"rangeChance\": false}\n",
+    "origin": {
+      "commit": "d45e7547f6daba2a9d94707ac30d85b2e60b59c8",
+      "mode": "100644",
+      "blob": "c6efa20c38eb5d570e8ba605f0becc22a779784f",
+      "path": "tests/fixtures/cloaking-3503375-v3/dogmaEffects.jsonl"
+    },
+    "selected": true,
+    "derived_line": 2,
+    "derived_file": "supplement/dogmaEffects.jsonl"
+  },
+  {
+    "file": "originating/tests/fixtures/cloaking-3503375-v3/dogmaAttributes.jsonl",
+    "line": 1,
+    "table": "dogmaAttributes",
+    "key": 306,
+    "raw_line_sha256": "64d084c8a2bddd20aa0a134a0c054025d398210670f031c63ceebb5b8c4fa937",
+    "raw_line": "{\"_key\": 306, \"attributeCategoryID\": 7, \"dataType\": 5, \"defaultValue\": 1.0, \"description\": \"Autogenerated skill attribute, mMaxVelocityBonus\", \"displayName\": {\"de\": \"Max. Geschwindigkeitsmodifikator\", \"en\": \"Maximum Velocity Modifier\", \"es\": \"Modificador de velocidad m\u00e1xima\", \"fr\": \"Modificateur de vitesse maximale\", \"ja\": \"\u6700\u9ad8\u901f\u5ea6\u4fee\u6b63\", \"ko\": \"\ucd5c\ub300 \uc18d\ub3c4 \ubcf4\uc815\uce58\", \"ru\": \"\u041a\u043e\u044d\u0444\u0444\u0438\u0446\u0438\u0435\u043d\u0442 \u0441\u043a\u043e\u0440\u043e\u0441\u0442\u0438 \u043f\u043e\u043b\u043d\u043e\u0433\u043e \u0445\u043e\u0434\u0430\", \"zh\": \"\u6700\u5927\u901f\u5ea6\u8c03\u6574\u7cfb\u6570\"}, \"displayWhenZero\": false, \"highIsGood\": true, \"iconID\": 1389, \"name\": \"maxVelocityModifier\", \"published\": true, \"stackable\": true, \"unitID\": 109}\n",
+    "origin": {
+      "commit": "d45e7547f6daba2a9d94707ac30d85b2e60b59c8",
+      "mode": "100644",
+      "blob": "3fb9b5bcc8906bb02f868489e9a49b83f7b3b7de",
+      "path": "tests/fixtures/cloaking-3503375-v3/dogmaAttributes.jsonl"
+    },
+    "selected": true,
+    "derived_line": 1,
+    "derived_file": "supplement/dogmaAttributes.jsonl"
+  },
+  {
+    "file": "originating/tests/fixtures/cloaking-3503375-v3/dogmaAttributes.jsonl",
+    "line": 22,
+    "table": "dogmaAttributes",
+    "key": 3118,
+    "raw_line_sha256": "633287eb690685a7fe289cd0f3bcd25710d513084df5ee9ce30a844db981acbe",
+    "raw_line": "{\"_key\": 3118, \"attributeCategoryID\": 7, \"dataType\": 2, \"defaultValue\": 0.0, \"description\": \"Duration of the cloak-stabilization dbuff provided by a cloak module\", \"displayName\": {\"de\": \"Tarnmoduldauer stabilisieren\", \"en\": \"Stabilize Cloak Duration\", \"es\": \"Estabilizar duraci\u00f3n de camuflaje\", \"fr\": \"Dur\u00e9e de stabilisation de camouflage\", \"ja\": \"\u30af\u30ed\u30fc\u30af\u6301\u7d9a\u6642\u9593\u3092\u5b89\u5b9a\u3055\u305b\u308b\", \"ko\": \"\ud074\ub85c\ud0b9 \uc548\uc815\ud654 \uc9c0\uc18d\uc2dc\uac04\", \"ru\": \"\u0421\u0442\u0430\u0431\u0438\u043b\u0438\u0437\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0434\u043b\u0438\u0442\u0435\u043b\u044c\u043d\u043e\u0441\u0442\u044c \u043c\u0430\u0441\u043a\u0438\u0440\u043e\u0432\u043a\u0438\", \"zh\": \"\u7a33\u5b9a\u9690\u5f62\u6301\u7eed\u65f6\u95f4\"}, \"displayWhenZero\": false, \"highIsGood\": true, \"name\": \"stabilizeCloakDuration\", \"published\": true, \"stackable\": true, \"unitID\": 3}\n",
+    "origin": {
+      "commit": "d45e7547f6daba2a9d94707ac30d85b2e60b59c8",
+      "mode": "100644",
+      "blob": "3fb9b5bcc8906bb02f868489e9a49b83f7b3b7de",
+      "path": "tests/fixtures/cloaking-3503375-v3/dogmaAttributes.jsonl"
+    },
+    "selected": true,
+    "derived_line": 2,
+    "derived_file": "supplement/dogmaAttributes.jsonl"
+  },
+  {
+    "file": "originating/tests/fixtures/cloaking-3503375-v3/dogmaUnits.jsonl",
+    "line": 1,
+    "table": "dogmaUnits",
+    "key": 3,
+    "raw_line_sha256": "4cfa7a40f9a9ab6232e408c9ab6c095ef211d87d9a17671b8a5df737d9d1f3e8",
+    "raw_line": "{\"_key\": 3, \"description\": {\"de\": \"Sekunde\", \"en\": \"Second\", \"es\": \"Segundo.\", \"fr\": \"Seconde\", \"ja\": \"\u79d2\", \"ko\": \"s\", \"ru\": \"\u0441\u0435\u043a\u0443\u043d\u0434\u0430\", \"zh\": \"\u79d2\"}, \"displayName\": {\"de\": \"s\", \"en\": \"sec\", \"es\": \"s\", \"fr\": \"sec\", \"ja\": \"sec\", \"ko\": \"\ucd08\", \"ru\": \"\u0441\u0435\u043a.\", \"zh\": \"s\"}, \"name\": \"Time\"}\n",
+    "origin": {
+      "commit": "d45e7547f6daba2a9d94707ac30d85b2e60b59c8",
+      "mode": "100644",
+      "blob": "d1ffb076f60a145395471495b993cb9480adee41",
+      "path": "tests/fixtures/cloaking-3503375-v3/dogmaUnits.jsonl"
+    },
+    "selected": true,
+    "derived_line": 1,
+    "derived_file": "supplement/dogmaUnits.jsonl"
+  }
+]

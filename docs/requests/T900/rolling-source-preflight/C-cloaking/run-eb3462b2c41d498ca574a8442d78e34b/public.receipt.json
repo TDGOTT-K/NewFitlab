@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\dotnet.exe",
+    "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-5\\docs\\requests\\T900\\rolling-source-preflight\\C-cloaking\\run-eb3462b2c41d498ca574a8442d78e34b\\binary\\PublicCloaking.dll",
+    "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-5\\docs\\requests\\T900\\rolling-source-preflight\\C-cloaking\\run-eb3462b2c41d498ca574a8442d78e34b"
+  ],
+  "cwd": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-5",
+  "pid": 12580,
+  "exit_code": 0,
+  "timed_out": false,
+  "seconds": 1.9306294918060303,
+  "stdout": {
+    "path": "public.stdout.bin",
+    "bytes": 48,
+    "sha256": "5174c8036031f32dd4fbd1b15316ab9c09e9bbdf1c0c0887b5bb0a7e5d8116a9"
+  },
+  "stderr": {
+    "path": "public.stderr.bin",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

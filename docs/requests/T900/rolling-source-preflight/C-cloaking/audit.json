@@ -1,0 +1,624 @@
+{
+  "acceptance_evidence": false,
+  "passed": true,
+  "run": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-5\\docs\\requests\\T900\\rolling-source-preflight\\C-cloaking\\run-eb3462b2c41d498ca574a8442d78e34b",
+  "cases": [
+    {
+      "case": "natural-no-target",
+      "edges": [],
+      "coverage": [
+        {
+          "SourceId": "skill.11579",
+          "EffectId": 848,
+          "Name": "cloakingTargetingDelayBonusPostPercentCloakingTargetingDelayBonusForShipModulesRequiringCloaking",
+          "Status": "resolved_no_targets",
+          "Reason": "Cloaking skill targeting-delay attribute only; no invisibility or decloak runtime.",
+          "MatchedTargets": 0
+        }
+      ],
+      "analysis_equal": true,
+      "all_exported_traces_equal": true,
+      "root_count": 183,
+      "source_trace": {
+        "Key": "skill.11579/619",
+        "AttributeId": 619,
+        "Name": "cloakingTargetingDelayBonus",
+        "UnitId": 105,
+        "BaseValue": "c024000000000000",
+        "Origin": "typeDogma:11579:619",
+        "Value": "c03e000000000000",
+        "Dependencies": [
+          "skill.11579/280"
+        ],
+        "Steps": [
+          {
+            "ModifierId": "skill.11579.850.0.skill.11579",
+            "EffectId": 850,
+            "SourceId": "skill.11579",
+            "Operation": 0,
+            "SourceValue": "4008000000000000",
+            "Penalty": "3ff0000000000000",
+            "Before": "c024000000000000",
+            "After": "c03e000000000000"
+          }
+        ]
+      },
+      "target_traces": {},
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case": "natural-single",
+      "edges": [
+        {
+          "Id": "skill.11579.848.module.cloak1",
+          "SourceId": "skill.11579",
+          "SourceAttribute": 619,
+          "TargetId": "module.cloak1",
+          "TargetAttribute": 560,
+          "Operation": 6,
+          "PenaltyEligible": false,
+          "EffectId": 848,
+          "PenaltyGroup": "default",
+          "Formula": null
+        }
+      ],
+      "coverage": [
+        {
+          "SourceId": "skill.11579",
+          "EffectId": 848,
+          "Name": "cloakingTargetingDelayBonusPostPercentCloakingTargetingDelayBonusForShipModulesRequiringCloaking",
+          "Status": "applied_static",
+          "Reason": "Cloaking skill targeting-delay attribute only; no invisibility or decloak runtime.",
+          "MatchedTargets": 1
+        }
+      ],
+      "analysis_equal": true,
+      "all_exported_traces_equal": true,
+      "root_count": 197,
+      "source_trace": {
+        "Key": "skill.11579/619",
+        "AttributeId": 619,
+        "Name": "cloakingTargetingDelayBonus",
+        "UnitId": 105,
+        "BaseValue": "c024000000000000",
+        "Origin": "typeDogma:11579:619",
+        "Value": "c03e000000000000",
+        "Dependencies": [
+          "skill.11579/280"
+        ],
+        "Steps": [
+          {
+            "ModifierId": "skill.11579.850.0.skill.11579",
+            "EffectId": 850,
+            "SourceId": "skill.11579",
+            "Operation": 0,
+            "SourceValue": "4008000000000000",
+            "Penalty": "3ff0000000000000",
+            "Before": "c024000000000000",
+            "After": "c03e000000000000"
+          }
+        ]
+      },
+      "target_traces": {
+        "module.cloak1/560": {
+          "Key": "module.cloak1/560",
+          "AttributeId": 560,
+          "Name": "cloakingTargetingDelay",
+          "UnitId": 101,
+          "BaseValue": "40dd4c0000000000",
+          "Origin": "typeDogma:11370:560",
+          "Value": "40d4820000000000",
+          "Dependencies": [
+            "skill.11579/619"
+          ],
+          "Steps": [
+            {
+              "ModifierId": "skill.11579.848.module.cloak1",
+              "EffectId": 848,
+              "SourceId": "skill.11579",
+              "Operation": 6,
+              "SourceValue": "c03e000000000000",
+              "Penalty": "3ff0000000000000",
+              "Before": "40dd4c0000000000",
+              "After": "40d4820000000000"
+            }
+          ]
+        }
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case": "natural-two-targets",
+      "edges": [
+        {
+          "Id": "skill.11579.848.module.cloak1",
+          "SourceId": "skill.11579",
+          "SourceAttribute": 619,
+          "TargetId": "module.cloak1",
+          "TargetAttribute": 560,
+          "Operation": 6,
+          "PenaltyEligible": false,
+          "EffectId": 848,
+          "PenaltyGroup": "default",
+          "Formula": null
+        },
+        {
+          "Id": "skill.11579.848.module.cloak2",
+          "SourceId": "skill.11579",
+          "SourceAttribute": 619,
+          "TargetId": "module.cloak2",
+          "TargetAttribute": 560,
+          "Operation": 6,
+          "PenaltyEligible": false,
+          "EffectId": 848,
+          "PenaltyGroup": "default",
+          "Formula": null
+        }
+      ],
+      "coverage": [
+        {
+          "SourceId": "skill.11579",
+          "EffectId": 848,
+          "Name": "cloakingTargetingDelayBonusPostPercentCloakingTargetingDelayBonusForShipModulesRequiringCloaking",
+          "Status": "applied_static",
+          "Reason": "Cloaking skill targeting-delay attribute only; no invisibility or decloak runtime.",
+          "MatchedTargets": 2
+        }
+      ],
+      "analysis_equal": true,
+      "all_exported_traces_equal": true,
+      "root_count": 211,
+      "source_trace": {
+        "Key": "skill.11579/619",
+        "AttributeId": 619,
+        "Name": "cloakingTargetingDelayBonus",
+        "UnitId": 105,
+        "BaseValue": "c024000000000000",
+        "Origin": "typeDogma:11579:619",
+        "Value": "c03e000000000000",
+        "Dependencies": [
+          "skill.11579/280"
+        ],
+        "Steps": [
+          {
+            "ModifierId": "skill.11579.850.0.skill.11579",
+            "EffectId": 850,
+            "SourceId": "skill.11579",
+            "Operation": 0,
+            "SourceValue": "4008000000000000",
+            "Penalty": "3ff0000000000000",
+            "Before": "c024000000000000",
+            "After": "c03e000000000000"
+          }
+        ]
+      },
+      "target_traces": {
+        "module.cloak1/560": {
+          "Key": "module.cloak1/560",
+          "AttributeId": 560,
+          "Name": "cloakingTargetingDelay",
+          "UnitId": 101,
+          "BaseValue": "40dd4c0000000000",
+          "Origin": "typeDogma:11370:560",
+          "Value": "40d4820000000000",
+          "Dependencies": [
+            "skill.11579/619"
+          ],
+          "Steps": [
+            {
+              "ModifierId": "skill.11579.848.module.cloak1",
+              "EffectId": 848,
+              "SourceId": "skill.11579",
+              "Operation": 6,
+              "SourceValue": "c03e000000000000",
+              "Penalty": "3ff0000000000000",
+              "Before": "40dd4c0000000000",
+              "After": "40d4820000000000"
+            }
+          ]
+        },
+        "module.cloak2/560": {
+          "Key": "module.cloak2/560",
+          "AttributeId": 560,
+          "Name": "cloakingTargetingDelay",
+          "UnitId": 101,
+          "BaseValue": "40dd4c0000000000",
+          "Origin": "typeDogma:11370:560",
+          "Value": "40d4820000000000",
+          "Dependencies": [
+            "skill.11579/619"
+          ],
+          "Steps": [
+            {
+              "ModifierId": "skill.11579.848.module.cloak2",
+              "EffectId": 848,
+              "SourceId": "skill.11579",
+              "Operation": 6,
+              "SourceValue": "c03e000000000000",
+              "Penalty": "3ff0000000000000",
+              "Before": "40dd4c0000000000",
+              "After": "40d4820000000000"
+            }
+          ]
+        }
+      },
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "original_files": 31,
+  "original_occurrences": 4729,
+  "complete_originating_files": 7,
+  "selected_unmodified_records": [
+    {
+      "file": "originating/tests/fixtures/cloaking-3503375-v3/types.jsonl",
+      "line": 2,
+      "table": "types",
+      "key": 11370,
+      "raw_line_sha256": "842368d045e3211dd2c39fb69a26e06a6727eb2f25816efc904c24a74d1debf5",
+      "raw_line": "{\"_key\": 11370, \"basePrice\": 802680.0, \"description\": {\"de\": \"Dieser Prototyp eines weiterentwickelten Tarnmechanismus war einer der letzten wichtigen technologischen Durchbr\u00fcche von Crielere Labs. Obwohl dieser funktioniert, ist er kein ausgereiftes Produkt und hat einige ernsthafte Nachteile. Vor allem erw\u00e4hnenswert ist die Tatsache, dass das Modul im montierten Zustand die Sensoren nachhaltig st\u00f6rt und zudem nur bei Minimalgeschwindigkeit funktioniert. Hinweis: Das Ausr\u00fcsten von zwei oder mehr Tarnmodulen st\u00f6rt deren Funktionalit\u00e4t, da asynchrone Kr\u00fcmmung des Lichts zu Interferenzen f\u00fchrt.\", \"en\": \"This prototype of an advanced cloaking mechanism was one of the last major technological breakthroughs to come out of Crielere Labs. Although it does work, it is not really a finished product and has some serious drawbacks, most notably the fact that the module creates high sensor disruption while fitted and cannot operate unless at minimum velocity.\\n\\nNote: Fitting two or more cloaking devices to a ship negates their use, as unsynchronized light deflection causes interference.\", \"es\": \"Este prototipo de mecanismo de camuflaje avanzado fue uno de los \u00faltimos grandes avances tecnol\u00f3gicos de Crielere Labs. Aunque funciona, no es un producto terminado y tiene una serie de importantes desventajas. La m\u00e1s notable es el hecho de que el m\u00f3dulo crea una alta disrupci\u00f3n de los sensores al equiparlo y solo puede operar a velocidad m\u00ednima.\\n\\nAviso: Si se equipa una nave con dos o m\u00e1s dispositivos de camuflaje, se anula su uso, ya que la desviaci\u00f3n de luz as\u00edncrona provoca interferencias.\", \"fr\": \"Ce prototype d'un dispositif de camouflage avanc\u00e9 est l'une des derni\u00e8res prouesses technologiques d\u00e9velopp\u00e9es par les laboratoires Crielere. Bien qu'il fonctionne, il n'est pas encore tout \u00e0 fait au point et pr\u00e9sente quelques points faibles. Le module cr\u00e9e notamment une perturbation importante des d\u00e9tecteurs \u00e0 son installation et n'est pas en mesure de fonctionner en de\u00e7\u00e0 d'une vitesse minimum.\\n\\nRemarque\u00a0: \u00e9quiper deux dispositifs de camouflage ou plus sur un vaisseau annule leurs effets, puisque la r\u00e9fraction asynchrone de la lumi\u00e8re provoque des interf\u00e9rences.\", \"ja\": \"\u9ad8\u6027\u80fd\u906e\u853d\u88c5\u7f6e\u306e\u30d7\u30ed\u30c8\u30bf\u30a4\u30d7\u3002\u30af\u30ea\u30a8\u30ec\u30fc\u30ec\u7814\u7a76\u6240\u304c\u751f\u307f\u51fa\u3057\u305f\u5091\u4f5c\u54c1\u306e\u4e00\u3064\u3002\u52d5\u4f5c\u53ef\u80fd\u3060\u304c\u3001\u307e\u3060\u5b8c\u6210\u54c1\u3067\u306f\u306a\u3044\u305f\u3081\u3001\u91cd\u5927\u306a\u6b20\u70b9\u304c\u3044\u304f\u3064\u304b\u3042\u308b\u3002\u6700\u3082\u9855\u8457\u306a\u6b20\u70b9\u306f\u3001\u88c5\u5099\u3059\u308b\u3068\u30bb\u30f3\u30b5\u30fc\u304c\u6df1\u523b\u306a\u59a8\u5bb3\u3092\u53d7\u3051\u308b\u3053\u3068\u3068\u3001\u52d5\u4f5c\u3055\u305b\u308b\u306b\u306f\u822a\u884c\u901f\u5ea6\u3092\u6700\u4f4e\u9650\u307e\u3067\u843d\u3068\u3055\u306a\u3051\u308c\u3070\u306a\u3089\u306a\u3044\u3053\u3068\u3067\u3042\u308b\u3002\\n\\n\u6ce8:\u8907\u6570\u306e\u906e\u853d\u88c5\u7f6e\u3092\u88c5\u5099\u3059\u308b\u3068\u3001\u5149\u306e\u5c48\u6298\u304c\u540c\u671f\u305b\u305a\u306b\u5e72\u6e09\u3092\u8d77\u3053\u3059\u305f\u3081\u3001\u52b9\u679c\u3092\u767a\u63ee\u3057\u306a\u304f\u306a\u308b\u3002\", \"ko\": \"\ud06c\ub9ac\uc5d8\ub808 \uc5f0\uad6c\uc2e4\uc5d0\uc11c \uac1c\ubc1c\ud55c \ucca8\ub2e8 \ud074\ub85c\ud0b9 \uc7a5\uce58\ub85c \ud06c\ub9ac\uc5d8\ub808\uac00 \ub9c8\uc9c0\ub9c9\uc73c\ub85c \uc774\ub8e9\ud55c \uacfc\ud559\uae30\uc220 \ubc1c\uc804 \uc911 \ud558\ub098\uc785\ub2c8\ub2e4. \uc791\ub3d9\uc740 \uac00\ub2a5 \ud558\uc9c0\ub9cc \uc2e4\uc6a9\uc131 \ud14c\uc2a4\ud2b8 \ubc0f \uc81c\ud488\uac1c\ubc1c\uc774 \uc644\ub8cc\ub418\uc9c0 \uc54a\uc740 \uc0c1\ud0dc\ub85c \ud504\ub85c\uc81d\ud2b8\uac00 \uc885\ub8cc\ub418\uc5b4 \uc2ec\uac01\ud55c \ubd80\uc791\uc6a9\ub4e4\uc774 \uc874\uc7ac\ud569\ub2c8\ub2e4. \ubaa8\ub4c8 \ucc29\uc6a9 \uc2dc \uc13c\uc11c \ubc29\ud574 \ud604\uc0c1\uc774 \ub192\uc73c\uba70 \ucd5c\uc18c \uc694\uad6c\uce58\uc758 \uc18d\ub3c4\ub85c \ud56d\ud574\ud558\uace0 \uc788\uc9c0 \uc54a\ub2e4\uba74 \uc0ac\uc6a9\ud560 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4. <br><br>\ucc38\uace0: \ub450 \uac1c \uc774\uc0c1\uc758 \ud074\ub85c\ud0b9 \uc7a5\uce58\ub97c \ud0d1\uc7ac\ud560 \uacbd\uc6b0 \uad11\ud3b8\ud5a5 \uc2f1\ud06c\ub85c\uc728\uc758 \ubd88\uc77c\uce58\ub85c \uc778\ud574 \uc740\ud3d0 \ud6a8\uacfc\uac00 \ubb34\ud6a8\ud654\ub429\ub2c8\ub2e4.\", \"ru\": \"\u042d\u0442\u043e\u0442 \u043f\u0440\u043e\u0442\u043e\u0442\u0438\u043f \u043f\u0435\u0440\u0435\u0434\u043e\u0432\u043e\u0433\u043e \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u0430 \u043c\u0430\u0441\u043a\u0438\u0440\u043e\u0432\u043a\u0438 \u0431\u044b\u043b \u043e\u0434\u043d\u0438\u043c \u0438\u0437 \u043f\u043e\u0441\u043b\u0435\u0434\u043d\u0438\u0445 \u0442\u0435\u0445\u043d\u043e\u043b\u043e\u0433\u0438\u0447\u0435\u0441\u043a\u0438\u0445 \u043f\u0440\u043e\u0440\u044b\u0432\u043e\u0432, \u0440\u043e\u0434\u0438\u0432\u0448\u0438\u0445\u0441\u044f \u0432 \u0441\u0442\u0435\u043d\u0430\u0445 Crielere Labs. \u0425\u043e\u0442\u044f \u043e\u043d \u0438 \u0440\u0430\u0431\u043e\u0442\u0430\u0435\u0442, \u044d\u0442\u043e \u043d\u0435 \u0441\u043e\u0432\u0441\u0435\u043c \u043f\u043e\u043b\u043d\u043e\u0446\u0435\u043d\u043d\u044b\u0439 \u043f\u0440\u043e\u0434\u0443\u043a\u0442, \u043e\u0431\u043b\u0430\u0434\u0430\u044e\u0449\u0438\u0439 \u0441\u0435\u0440\u044c\u0435\u0437\u043d\u044b\u043c\u0438 \u043d\u0435\u0434\u043e\u0441\u0442\u0430\u0442\u043a\u0430\u043c\u0438; \u0432 \u0447\u0430\u0441\u0442\u043d\u043e\u0441\u0442\u0438, \u0443\u0441\u0442\u0430\u043d\u043e\u0432\u043b\u0435\u043d\u043d\u0430\u044f \u0441\u0438\u0441\u0442\u0435\u043c\u0430 \u0441\u043e\u0437\u0434\u0430\u0435\u0442 \u0441\u0435\u0440\u044c\u0435\u0437\u043d\u044b\u0435 \u043f\u0440\u043e\u0431\u043b\u0435\u043c\u044b \u0432 \u0440\u0430\u0431\u043e\u0442\u0435 \u0441\u0435\u043d\u0441\u043e\u0440\u043e\u0432 \u0438 \u043c\u043e\u0436\u0435\u0442 \u0444\u0443\u043d\u043a\u0446\u0438\u043e\u043d\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u043b\u0438\u0448\u044c \u043d\u0430 \u043c\u0438\u043d\u0438\u043c\u0430\u043b\u044c\u043d\u043e\u0439 \u0441\u043a\u043e\u0440\u043e\u0441\u0442\u0438.\\n\\n\u041f\u0440\u0438\u043c\u0435\u0447\u0430\u043d\u0438\u0435: \u041e\u0434\u043d\u043e\u0432\u0440\u0435\u043c\u0435\u043d\u043d\u043e\u0435 \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u043d\u0438\u0435 \u043d\u0430 \u043a\u043e\u0440\u0430\u0431\u043b\u0435 \u0434\u0432\u0443\u0445 \u0438 \u0431\u043e\u043b\u0435\u0435 \u0441\u0438\u0441\u0442\u0435\u043c \u043c\u0430\u0441\u043a\u0438\u0440\u043e\u0432\u043a\u0438 \u043d\u0435\u0432\u043e\u0437\u043c\u043e\u0436\u043d\u043e, \u0442\u0430\u043a \u043a\u0430\u043a \u0432\u044b\u0437\u044b\u0432\u0430\u0435\u043c\u044b\u0435 \u043d\u0435\u0441\u0438\u043d\u0445\u0440\u043e\u043d\u043d\u044b\u043c \u043e\u0442\u0440\u0430\u0436\u0435\u043d\u0438\u0435\u043c \u0441\u0432\u0435\u0442\u043e\u0432\u044b\u0445 \u0432\u043e\u043b\u043d \u043f\u043e\u043c\u0435\u0445\u0438 \u043d\u0435\u0439\u0442\u0440\u0430\u043b\u0438\u0437\u0443\u044e\u0442 \u0438\u0445 \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435.\", \"zh\": \"\u8fd9\u662f\u4e00\u79cd\u9ad8\u7ea7\u9690\u5f62\u88c5\u7f6e\u7684\u539f\u578b\uff0c\u66fe\u662f\u514b\u83b1\u52d2\u745e\u5b9e\u9a8c\u5ba4\u7684\u6700\u540e\u51e0\u9879\u79d1\u6280\u7a81\u7834\u4e4b\u4e00\u3002\u5c3d\u7ba1\u5b83\u80fd\u591f\u53d1\u6325\u4f5c\u7528\uff0c\u4f46\u8fd8\u4e0d\u662f\u6700\u7ec8\u7684\u6210\u54c1\uff0c\u5176\u4e2d\u8fd8\u6709\u4e00\u4e9b\u4e25\u91cd\u7f3a\u9677\uff0c\u6700\u660e\u663e\u7684\u5c31\u662f\uff1a\u8be5\u88c5\u7f6e\u5728\u88c5\u914d\u540e\u4f1a\u4ea7\u751f\u5f88\u5f3a\u7684\u611f\u5e94\u5668\u6270\u4e71\u4fe1\u53f7\uff0c\u800c\u4e14\u53ea\u6709\u98de\u8239\u4ee5\u6700\u5c0f\u901f\u5ea6\u822a\u884c\u65f6\u624d\u53ef\u4f7f\u7528\u8be5\u88c5\u7f6e\u3002 \u6ce8\u610f\uff1a\u4f7f\u7528\u4e24\u4e2a\u6216\u8005\u591a\u4e2a\u9690\u5f62\u88c5\u7f6e\u5c06\u4f1a\u5bfc\u81f4\u5176\u4f5c\u7528\u62b5\u6d88\uff0c\u56e0\u4e3a\u4e0d\u540c\u6b65\u7684\u5149\u53cd\u5c04\u4f1a\u9020\u6210\u76f8\u4e92\u5e72\u6270\u3002\"}, \"groupID\": 330, \"iconID\": 2106, \"isRepackable\": true, \"marketGroupID\": 675, \"metaGroupID\": 1, \"metaLevel\": 0, \"name\": {\"de\": \"Prototype Cloaking Device I\", \"en\": \"Prototype Cloaking Device I\", \"es\": \"Dispositivo de camuflaje prototipo\u00a0I\", \"fr\": \"Prototype de dispositif de camouflage I\", \"ja\": \"\u30d7\u30ed\u30c8\u30bf\u30a4\u30d7\u906e\u853d\u88c5\u7f6eI\", \"ko\": \"\ud504\ub85c\ud1a0\ud0c0\uc785 \ud074\ub85c\ud0b9 \uc7a5\uce58 I\", \"ru\": \"Prototype Cloaking Device I\", \"zh\": \"\u5c16\u7aef\u578b\u9690\u5f62\u88c5\u7f6e I\"}, \"packagedVolume\": 100.0, \"portionSize\": 1, \"published\": true, \"techLevel\": 1, \"volume\": 100.0}\n",
+      "origin": {
+        "commit": "d45e7547f6daba2a9d94707ac30d85b2e60b59c8",
+        "mode": "100644",
+        "blob": "80c713c1118f648f057ff28a21f9303d6a6fbc59",
+        "path": "tests/fixtures/cloaking-3503375-v3/types.jsonl"
+      },
+      "selected": true,
+      "derived_line": 1,
+      "derived_file": "supplement/types.jsonl"
+    },
+    {
+      "file": "originating/tests/fixtures/cloaking-3503375-v3/typeDogma.jsonl",
+      "line": 3,
+      "table": "typeDogma",
+      "key": 11370,
+      "raw_line_sha256": "58b01a782e8d6465b737722743f7bf3c80fb2d0d26a4c9c655813bf8968bf207",
+      "raw_line": "{\"_key\": 11370, \"dogmaAttributes\": [{\"attributeID\": 9, \"value\": 40.0}, {\"attributeID\": 30, \"value\": 1.0}, {\"attributeID\": 50, \"value\": 30.0}, {\"attributeID\": 182, \"value\": 11579.0}, {\"attributeID\": 277, \"value\": 1.0}, {\"attributeID\": 306, \"value\": 0.1}, {\"attributeID\": 422, \"value\": 1.0}, {\"attributeID\": 560, \"value\": 30000.0}, {\"attributeID\": 565, \"value\": 0.5}, {\"attributeID\": 633, \"value\": 0.0}, {\"attributeID\": 669, \"value\": 30000.0}, {\"attributeID\": 3118, \"value\": 900.0}], \"dogmaEffects\": [{\"effectID\": 12, \"isDefault\": false}, {\"effectID\": 16, \"isDefault\": false}, {\"effectID\": 854, \"isDefault\": false}, {\"effectID\": 5945, \"isDefault\": true}]}\n",
+      "origin": {
+        "commit": "d45e7547f6daba2a9d94707ac30d85b2e60b59c8",
+        "mode": "100644",
+        "blob": "b2915fe275162f5067b2c68c68116179e751be2f",
+        "path": "tests/fixtures/cloaking-3503375-v3/typeDogma.jsonl"
+      },
+      "selected": true,
+      "derived_line": 1,
+      "derived_file": "supplement/typeDogma.jsonl"
+    },
+    {
+      "file": "originating/tests/fixtures/cloaking-3503375-v3/groups.jsonl",
+      "line": 1,
+      "table": "groups",
+      "key": 330,
+      "raw_line_sha256": "19890263d721ade15ceb22f8b17ed7d60691139915939607d7ff483e19a432f5",
+      "raw_line": "{\"_key\": 330, \"anchorable\": false, \"anchored\": false, \"categoryID\": 7, \"fittableNonSingleton\": false, \"iconID\": 0, \"name\": {\"de\": \"Tarnvorrichtung\", \"en\": \"Cloaking Device\", \"es\": \"Dispositivo de camuflaje\", \"fr\": \"Dispositif de camouflage\", \"ja\": \"\u906e\u853d\u88c5\u7f6e\", \"ko\": \"\ud074\ub85c\ud0b9 \uc7a5\uce58\", \"ru\": \"\u0421\u0438\u0441\u0442\u0435\u043c\u0430 \u043c\u0430\u0441\u043a\u0438\u0440\u043e\u0432\u043a\u0438\", \"zh\": \"\u9690\u8eab\u8bbe\u5907\"}, \"published\": true, \"useBasePrice\": false}\n",
+      "origin": {
+        "commit": "d45e7547f6daba2a9d94707ac30d85b2e60b59c8",
+        "mode": "100644",
+        "blob": "33538b8af8ba8458a0b2d6fe8dae8b401778be4a",
+        "path": "tests/fixtures/cloaking-3503375-v3/groups.jsonl"
+      },
+      "selected": true,
+      "derived_line": 1,
+      "derived_file": "supplement/groups.jsonl"
+    },
+    {
+      "file": "originating/tests/fixtures/cloaking-3503375-v3/dogmaEffects.jsonl",
+      "line": 7,
+      "table": "dogmaEffects",
+      "key": 854,
+      "raw_line_sha256": "65197483bf23b3eb1c4016dad5a395b6961c5811bb1ed962f1ab3a7fcd6bd161",
+      "raw_line": "{\"_key\": 854, \"disallowAutoRepeat\": false, \"effectCategoryID\": 0, \"electronicChance\": false, \"guid\": \"\", \"iconID\": 0, \"isAssistance\": false, \"isOffensive\": false, \"isWarpSafe\": false, \"modifierInfo\": [{\"domain\": \"shipID\", \"func\": \"ItemModifier\", \"modifiedAttributeID\": 564, \"modifyingAttributeID\": 565, \"operation\": 4}], \"name\": \"cloakingScanResolutionMultiplier\", \"propulsionChance\": false, \"published\": false, \"rangeChance\": false}\n",
+      "origin": {
+        "commit": "d45e7547f6daba2a9d94707ac30d85b2e60b59c8",
+        "mode": "100644",
+        "blob": "c6efa20c38eb5d570e8ba605f0becc22a779784f",
+        "path": "tests/fixtures/cloaking-3503375-v3/dogmaEffects.jsonl"
+      },
+      "selected": true,
+      "derived_line": 1,
+      "derived_file": "supplement/dogmaEffects.jsonl"
+    },
+    {
+      "file": "originating/tests/fixtures/cloaking-3503375-v3/dogmaEffects.jsonl",
+      "line": 27,
+      "table": "dogmaEffects",
+      "key": 5945,
+      "raw_line_sha256": "8f4b7d941382a95b16d1bfd02cf038ace558c1fe14eed44a0bd3682b232e2a4b",
+      "raw_line": "{\"_key\": 5945, \"disallowAutoRepeat\": false, \"distribution\": 2, \"effectCategoryID\": 1, \"electronicChance\": false, \"guid\": \"effects.CloakingPrototype\", \"isAssistance\": false, \"isOffensive\": false, \"isWarpSafe\": false, \"modifierInfo\": [{\"domain\": \"shipID\", \"func\": \"ItemModifier\", \"modifiedAttributeID\": 37, \"modifyingAttributeID\": 306, \"operation\": 4}], \"name\": \"cloakingPrototype\", \"propulsionChance\": false, \"published\": true, \"rangeChance\": false}\n",
+      "origin": {
+        "commit": "d45e7547f6daba2a9d94707ac30d85b2e60b59c8",
+        "mode": "100644",
+        "blob": "c6efa20c38eb5d570e8ba605f0becc22a779784f",
+        "path": "tests/fixtures/cloaking-3503375-v3/dogmaEffects.jsonl"
+      },
+      "selected": true,
+      "derived_line": 2,
+      "derived_file": "supplement/dogmaEffects.jsonl"
+    },
+    {
+      "file": "originating/tests/fixtures/cloaking-3503375-v3/dogmaAttributes.jsonl",
+      "line": 1,
+      "table": "dogmaAttributes",
+      "key": 306,
+      "raw_line_sha256": "64d084c8a2bddd20aa0a134a0c054025d398210670f031c63ceebb5b8c4fa937",
+      "raw_line": "{\"_key\": 306, \"attributeCategoryID\": 7, \"dataType\": 5, \"defaultValue\": 1.0, \"description\": \"Autogenerated skill attribute, mMaxVelocityBonus\", \"displayName\": {\"de\": \"Max. Geschwindigkeitsmodifikator\", \"en\": \"Maximum Velocity Modifier\", \"es\": \"Modificador de velocidad m\u00e1xima\", \"fr\": \"Modificateur de vitesse maximale\", \"ja\": \"\u6700\u9ad8\u901f\u5ea6\u4fee\u6b63\", \"ko\": \"\ucd5c\ub300 \uc18d\ub3c4 \ubcf4\uc815\uce58\", \"ru\": \"\u041a\u043e\u044d\u0444\u0444\u0438\u0446\u0438\u0435\u043d\u0442 \u0441\u043a\u043e\u0440\u043e\u0441\u0442\u0438 \u043f\u043e\u043b\u043d\u043e\u0433\u043e \u0445\u043e\u0434\u0430\", \"zh\": \"\u6700\u5927\u901f\u5ea6\u8c03\u6574\u7cfb\u6570\"}, \"displayWhenZero\": false, \"highIsGood\": true, \"iconID\": 1389, \"name\": \"maxVelocityModifier\", \"published\": true, \"stackable\": true, \"unitID\": 109}\n",
+      "origin": {
+        "commit": "d45e7547f6daba2a9d94707ac30d85b2e60b59c8",
+        "mode": "100644",
+        "blob": "3fb9b5bcc8906bb02f868489e9a49b83f7b3b7de",
+        "path": "tests/fixtures/cloaking-3503375-v3/dogmaAttributes.jsonl"
+      },
+      "selected": true,
+      "derived_line": 1,
+      "derived_file": "supplement/dogmaAttributes.jsonl"
+    },
+    {
+      "file": "originating/tests/fixtures/cloaking-3503375-v3/dogmaAttributes.jsonl",
+      "line": 22,
+      "table": "dogmaAttributes",
+      "key": 3118,
+      "raw_line_sha256": "633287eb690685a7fe289cd0f3bcd25710d513084df5ee9ce30a844db981acbe",
+      "raw_line": "{\"_key\": 3118, \"attributeCategoryID\": 7, \"dataType\": 2, \"defaultValue\": 0.0, \"description\": \"Duration of the cloak-stabilization dbuff provided by a cloak module\", \"displayName\": {\"de\": \"Tarnmoduldauer stabilisieren\", \"en\": \"Stabilize Cloak Duration\", \"es\": \"Estabilizar duraci\u00f3n de camuflaje\", \"fr\": \"Dur\u00e9e de stabilisation de camouflage\", \"ja\": \"\u30af\u30ed\u30fc\u30af\u6301\u7d9a\u6642\u9593\u3092\u5b89\u5b9a\u3055\u305b\u308b\", \"ko\": \"\ud074\ub85c\ud0b9 \uc548\uc815\ud654 \uc9c0\uc18d\uc2dc\uac04\", \"ru\": \"\u0421\u0442\u0430\u0431\u0438\u043b\u0438\u0437\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0434\u043b\u0438\u0442\u0435\u043b\u044c\u043d\u043e\u0441\u0442\u044c \u043c\u0430\u0441\u043a\u0438\u0440\u043e\u0432\u043a\u0438\", \"zh\": \"\u7a33\u5b9a\u9690\u5f62\u6301\u7eed\u65f6\u95f4\"}, \"displayWhenZero\": false, \"highIsGood\": true, \"name\": \"stabilizeCloakDuration\", \"published\": true, \"stackable\": true, \"unitID\": 3}\n",
+      "origin": {
+        "commit": "d45e7547f6daba2a9d94707ac30d85b2e60b59c8",
+        "mode": "100644",
+        "blob": "3fb9b5bcc8906bb02f868489e9a49b83f7b3b7de",
+        "path": "tests/fixtures/cloaking-3503375-v3/dogmaAttributes.jsonl"
+      },
+      "selected": true,
+      "derived_line": 2,
+      "derived_file": "supplement/dogmaAttributes.jsonl"
+    },
+    {
+      "file": "originating/tests/fixtures/cloaking-3503375-v3/dogmaUnits.jsonl",
+      "line": 1,
+      "table": "dogmaUnits",
+      "key": 3,
+      "raw_line_sha256": "4cfa7a40f9a9ab6232e408c9ab6c095ef211d87d9a17671b8a5df737d9d1f3e8",
+      "raw_line": "{\"_key\": 3, \"description\": {\"de\": \"Sekunde\", \"en\": \"Second\", \"es\": \"Segundo.\", \"fr\": \"Seconde\", \"ja\": \"\u79d2\", \"ko\": \"s\", \"ru\": \"\u0441\u0435\u043a\u0443\u043d\u0434\u0430\", \"zh\": \"\u79d2\"}, \"displayName\": {\"de\": \"s\", \"en\": \"sec\", \"es\": \"s\", \"fr\": \"sec\", \"ja\": \"sec\", \"ko\": \"\ucd08\", \"ru\": \"\u0441\u0435\u043a.\", \"zh\": \"s\"}, \"name\": \"Time\"}\n",
+      "origin": {
+        "commit": "d45e7547f6daba2a9d94707ac30d85b2e60b59c8",
+        "mode": "100644",
+        "blob": "d1ffb076f60a145395471495b993cb9480adee41",
+        "path": "tests/fixtures/cloaking-3503375-v3/dogmaUnits.jsonl"
+      },
+      "selected": true,
+      "derived_line": 1,
+      "derived_file": "supplement/dogmaUnits.jsonl"
+    }
+  ],
+  "native_source_files": 8052,
+  "native_source_digest": "f3f9ec2da8cd03aa78241202790e3ae1b2c5b009778455311aa4005d3ba50297",
+  "oracle_members": 535,
+  "source_prepost_equal": true,
+  "runtime": {
+    "process": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\dotnet.exe",
+    "argv": [
+      "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-5\\docs\\requests\\T900\\rolling-source-preflight\\C-cloaking\\run-eb3462b2c41d498ca574a8442d78e34b\\binary\\PublicCloaking.dll",
+      "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-5\\docs\\requests\\T900\\rolling-source-preflight\\C-cloaking\\run-eb3462b2c41d498ca574a8442d78e34b"
+    ],
+    "runtime": ".NET 10.0.12",
+    "core": {
+      "FullName": "NEngine.Core, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-5\\docs\\requests\\T900\\rolling-source-preflight\\C-cloaking\\run-eb3462b2c41d498ca574a8442d78e34b\\binary\\NEngine.Core.dll",
+      "moduleVersionId": "236ba53c-e223-43af-a570-0e34656a7f03",
+      "sha256": "6ffe406ff9278a4dee36c6cc1e60bf7dfbce9bedd0a7daa2bc86f46a89cff31f",
+      "pdb": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-5\\docs\\requests\\T900\\rolling-source-preflight\\C-cloaking\\run-eb3462b2c41d498ca574a8442d78e34b\\binary\\NEngine.Core.pdb",
+      "pdbSha256": "e153023c0dc941a3c6995e159ffaaef4775c63761b07b761ef3eaa6a05a88852"
+    },
+    "assemblies": [
+      {
+        "FullName": "System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e",
+        "path": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Private.CoreLib.dll",
+        "moduleVersionId": "77d2994f-32f8-4ff2-8313-7ebf44feba98",
+        "sha256": "1125acc8106c43fc8bad2d203c4c4485df6182d292846c2fff415c1040c54678",
+        "pdb": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Private.CoreLib.pdb",
+        "pdbSha256": null
+      },
+      {
+        "FullName": "PublicCloaking, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-5\\docs\\requests\\T900\\rolling-source-preflight\\C-cloaking\\run-eb3462b2c41d498ca574a8442d78e34b\\binary\\PublicCloaking.dll",
+        "moduleVersionId": "c9e4ea4e-ff18-4a6e-9d93-ea937957f761",
+        "sha256": "3dd44723ed73c6dfdaeb099e336ae16fbee1a0e43b26f1d1bf9870f0417a3437",
+        "pdb": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-5\\docs\\requests\\T900\\rolling-source-preflight\\C-cloaking\\run-eb3462b2c41d498ca574a8442d78e34b\\binary\\PublicCloaking.pdb",
+        "pdbSha256": "71b6b5b614b106588af3e05f8fa275ebe153b95330428917fc4dcd6b1f81779a"
+      },
+      {
+        "FullName": "System.Runtime, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+        "path": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Runtime.dll",
+        "moduleVersionId": "bf5d1aff-3be7-460d-b7f3-d09d77d3ef18",
+        "sha256": "76be53624f64b23d0249dfa0bbe85390086de7c44bfd490642ea86c6faaf44af",
+        "pdb": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Runtime.pdb",
+        "pdbSha256": null
+      },
+      {
+        "FullName": "NEngine.Core, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+        "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-5\\docs\\requests\\T900\\rolling-source-preflight\\C-cloaking\\run-eb3462b2c41d498ca574a8442d78e34b\\binary\\NEngine.Core.dll",
+        "moduleVersionId": "236ba53c-e223-43af-a570-0e34656a7f03",
+        "sha256": "6ffe406ff9278a4dee36c6cc1e60bf7dfbce9bedd0a7daa2bc86f46a89cff31f",
+        "pdb": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-5\\docs\\requests\\T900\\rolling-source-preflight\\C-cloaking\\run-eb3462b2c41d498ca574a8442d78e34b\\binary\\NEngine.Core.pdb",
+        "pdbSha256": "e153023c0dc941a3c6995e159ffaaef4775c63761b07b761ef3eaa6a05a88852"
+      },
+      {
+        "FullName": "System.Collections, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+        "path": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Collections.dll",
+        "moduleVersionId": "24041caa-9aaf-4066-918f-696c30ef331d",
+        "sha256": "df6f2037eabee28100184e92f7536427ba2f086c1110629804d466b124bc4d54",
+        "pdb": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Collections.pdb",
+        "pdbSha256": null
+      },
+      {
+        "FullName": "System.Linq, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+        "path": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Linq.dll",
+        "moduleVersionId": "97873af1-4849-430d-9ded-e9a460a2a88a",
+        "sha256": "284d38945b6e92e847129bd28af458b19818d0f2181f79882888ab2003f4c519",
+        "pdb": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Linq.pdb",
+        "pdbSha256": null
+      },
+      {
+        "FullName": "System.Text.Json, Version=10.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51",
+        "path": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Text.Json.dll",
+        "moduleVersionId": "2aaaf149-a6ae-4634-be1f-f86dca2ee497",
+        "sha256": "fa99f413be21ed5f484a09093fe5f0beba7de3062cf9cc9f847dbf8108dba55a",
+        "pdb": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Text.Json.pdb",
+        "pdbSha256": null
+      },
+      {
+        "FullName": "System.Console, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+        "path": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Console.dll",
+        "moduleVersionId": "aaf146d0-4986-45a7-bfc8-18300c2e26b4",
+        "sha256": "3b85daf02a3d9ed99b84bb1c639fe8b1ced46d8d157fa56f525f6b8c5be43b3e",
+        "pdb": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Console.pdb",
+        "pdbSha256": null
+      },
+      {
+        "FullName": "System.Security.Cryptography, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+        "path": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Security.Cryptography.dll",
+        "moduleVersionId": "09415519-de27-4c5d-b503-38d7d02621fc",
+        "sha256": "e0a839a540e47343b53a936b32d91599a3470005228d50fd0b896f8bbdcc65b0",
+        "pdb": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Security.Cryptography.pdb",
+        "pdbSha256": null
+      },
+      {
+        "FullName": "System.Memory, Version=10.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51",
+        "path": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Memory.dll",
+        "moduleVersionId": "0ae2e4aa-3f9f-4b49-9642-22f30e4a0303",
+        "sha256": "f8f9d38efd6b0de30954d6bf1f353e9617bfb36d3d245c013a3b12be9f6bd88a",
+        "pdb": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Memory.pdb",
+        "pdbSha256": null
+      },
+      {
+        "FullName": "System.Text.Encoding.Extensions, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+        "path": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Text.Encoding.Extensions.dll",
+        "moduleVersionId": "03eb955f-de3e-4620-8d57-adac11dcadc6",
+        "sha256": "8f51b9535db64fe027a40d6076200b1a6b0889bf05f62bb8e68c3eb083c7f113",
+        "pdb": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Text.Encoding.Extensions.pdb",
+        "pdbSha256": null
+      },
+      {
+        "FullName": "System.Text.Encodings.Web, Version=10.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51",
+        "path": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Text.Encodings.Web.dll",
+        "moduleVersionId": "4a1c9816-e83a-43f9-9af2-5433ed423581",
+        "sha256": "d20431f20d992e71a4e82e5f25c822474e2f4097d8527972d3d78ea1f26e47c3",
+        "pdb": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Text.Encodings.Web.pdb",
+        "pdbSha256": null
+      },
+      {
+        "FullName": "System.Numerics.Vectors, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+        "path": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Numerics.Vectors.dll",
+        "moduleVersionId": "6cf7553e-16ec-49b5-a464-2fa8e1c04e4f",
+        "sha256": "a9a980ee33ed0c798a5e1960c4557521f465ac9e0987dfd2c3049d53b1f2fa5a",
+        "pdb": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Numerics.Vectors.pdb",
+        "pdbSha256": null
+      },
+      {
+        "FullName": "System.Threading, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+        "path": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Threading.dll",
+        "moduleVersionId": "3426fe22-55df-4fb4-b705-00d121b1f6d8",
+        "sha256": "6c32ed1bf8067e4169e8feddd15e6489b89d19d1c7aae1520a551b57745d0a60",
+        "pdb": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Threading.pdb",
+        "pdbSha256": null
+      },
+      {
+        "FullName": "System.Collections.Concurrent, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+        "path": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Collections.Concurrent.dll",
+        "moduleVersionId": "93bf2b84-4609-4e8a-b841-65ce7d052071",
+        "sha256": "082f4bc0da1141eb65111b6da633d75624adfb7bb067d7ee90c5622c8b30885b",
+        "pdb": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Collections.Concurrent.pdb",
+        "pdbSha256": null
+      },
+      {
+        "FullName": "System.Private.Uri, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+        "path": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Private.Uri.dll",
+        "moduleVersionId": "6dad39ba-b976-4c1b-ad45-d828664d94e2",
+        "sha256": "b15c84d2120e1ec9612c66ba59bc3d7e67d841e2bce7b7d0478cb212537539b4",
+        "pdb": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Private.Uri.pdb",
+        "pdbSha256": null
+      },
+      {
+        "FullName": "System.Reflection.Emit.Lightweight, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+        "path": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Reflection.Emit.Lightweight.dll",
+        "moduleVersionId": "7077b08e-ad19-4200-a0f8-d454edc40a17",
+        "sha256": "d2724a2b7b46146877ec1f6e400c49ea05f84bdd31f3bba52ae139ee68a4f779",
+        "pdb": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Reflection.Emit.Lightweight.pdb",
+        "pdbSha256": null
+      },
+      {
+        "FullName": "System.Reflection.Primitives, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+        "path": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Reflection.Primitives.dll",
+        "moduleVersionId": "81059e26-2fc1-4947-bd53-c49d90bf21ea",
+        "sha256": "c2bbd885d03da5e880667c228ac1f56a5f3a72ea37d43f010ada000adc33da28",
+        "pdb": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Reflection.Primitives.pdb",
+        "pdbSha256": null
+      },
+      {
+        "FullName": "System.Reflection.Emit.ILGeneration, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+        "path": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Reflection.Emit.ILGeneration.dll",
+        "moduleVersionId": "49312b23-5a45-4108-8dc2-798485cb176b",
+        "sha256": "6b42ddd05b0ca1c7342d73ea9f401fe588044215d65c67b756deb780f0894a26",
+        "pdb": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Reflection.Emit.ILGeneration.pdb",
+        "pdbSha256": null
+      },
+      {
+        "FullName": "System.IO.Pipelines, Version=10.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51",
+        "path": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.IO.Pipelines.dll",
+        "moduleVersionId": "cfa4b5bc-310d-4eda-8e48-eb30a180c386",
+        "sha256": "ee9f0fd6c659f50799afd103c6ed9c5e408967e28dfa059bddf4b0a3fd2557dd",
+        "pdb": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.IO.Pipelines.pdb",
+        "pdbSha256": null
+      },
+      {
+        "FullName": "System.IO.Compression, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+        "path": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.IO.Compression.dll",
+        "moduleVersionId": "d4061549-42bf-458d-9038-1d4dfb0b37a1",
+        "sha256": "c942747f84b730887090f5e0cf86d164c0ee402e524dce2750e06a6df48513fb",
+        "pdb": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.IO.Compression.pdb",
+        "pdbSha256": null
+      },
+      {
+        "FullName": "System.IO.Compression.ZipFile, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+        "path": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.IO.Compression.ZipFile.dll",
+        "moduleVersionId": "2c7df275-e7da-4617-89bf-54b43a2b7900",
+        "sha256": "2da76eb281740be485b5637da8c60fe0ce12bc2848d1a1a81ce144fa74313e18",
+        "pdb": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.IO.Compression.ZipFile.pdb",
+        "pdbSha256": null
+      },
+      {
+        "FullName": "System.Runtime.InteropServices, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+        "path": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Runtime.InteropServices.dll",
+        "moduleVersionId": "3078d135-981d-498f-9176-af5897038c37",
+        "sha256": "e5eb1679f3579c9141e2bb9dbdce62624a623f38d299805cc1de07bacd21841f",
+        "pdb": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Runtime.InteropServices.pdb",
+        "pdbSha256": null
+      },
+      {
+        "FullName": "System.Text.RegularExpressions, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+        "path": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Text.RegularExpressions.dll",
+        "moduleVersionId": "f8d612b9-533c-4358-8f89-e8794a47e616",
+        "sha256": "060bcc88a688e687ff1404b83b5fb5cf17e19ec57f33d5b8a48ab494da83c134",
+        "pdb": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Text.RegularExpressions.pdb",
+        "pdbSha256": null
+      },
+      {
+        "FullName": "System.Collections.NonGeneric, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+        "path": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Collections.NonGeneric.dll",
+        "moduleVersionId": "b93e913f-358c-41ca-a56e-5841a81efa61",
+        "sha256": "aa4d5216d066c91cb489f63c6cbfcaf1f47b6e74e070db45639d3460454fc60b",
+        "pdb": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\shared\\Microsoft.NETCore.App\\10.0.12\\System.Collections.NonGeneric.pdb",
+        "pdbSha256": null
+      }
+    ]
+  },
+  "probe_result": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-5\\artifacts\\probes\\5ce27bb7d8fa45cd9965d5d34e7a4896\\result.json",
+  "original_manifest": {
+    "commit": "91348d00addd96081930c5e1f23a3bea02920416",
+    "mode": "100644",
+    "blob": "dbb1bda7874720efb107898e77091af52a576463",
+    "path": "tests/fixtures/eve-static-data/manifest.json"
+  },
+  "derived_manifest_sha256": "644f714bd13a86ce294b7b18da16ce508f817bef77b1a397af408ec370a224c9",
+  "raw_stdout_stderr_verified": true,
+  "board_original_receipts_verified": true
+}

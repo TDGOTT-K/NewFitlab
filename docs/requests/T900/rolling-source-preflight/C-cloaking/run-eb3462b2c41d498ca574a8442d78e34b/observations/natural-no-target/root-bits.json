@@ -1,0 +1,734 @@
+{
+  "pilot/1267": {
+    "valueBits": "4024000000000000",
+    "unitId": null
+  },
+  "pilot/1277": {
+    "valueBits": "3fe0000000000000",
+    "unitId": null
+  },
+  "pilot/192": {
+    "valueBits": "4000000000000000",
+    "unitId": null
+  },
+  "pilot/352": {
+    "valueBits": "0000000000000000",
+    "unitId": null
+  },
+  "pilot/458": {
+    "valueBits": "40d3880000000000",
+    "unitId": 1
+  },
+  "ship/101": {
+    "valueBits": "4000000000000000",
+    "unitId": 141
+  },
+  "ship/102": {
+    "valueBits": "4008000000000000",
+    "unitId": 141
+  },
+  "ship/109": {
+    "valueBits": "3fe570a3d70a3d71",
+    "unitId": 108
+  },
+  "ship/11": {
+    "valueBits": "4044800000000000",
+    "unitId": 107
+  },
+  "ship/110": {
+    "valueBits": "3fe570a3d70a3d71",
+    "unitId": 108
+  },
+  "ship/111": {
+    "valueBits": "3fe570a3d70a3d71",
+    "unitId": 108
+  },
+  "ship/113": {
+    "valueBits": "3fe570a3d70a3d71",
+    "unitId": 108
+  },
+  "ship/1132": {
+    "valueBits": "4079000000000000",
+    "unitId": 120
+  },
+  "ship/1137": {
+    "valueBits": "4008000000000000",
+    "unitId": 122
+  },
+  "ship/1154": {
+    "valueBits": "4008000000000000",
+    "unitId": 122
+  },
+  "ship/1178": {
+    "valueBits": "4059000000000000",
+    "unitId": null
+  },
+  "ship/1179": {
+    "valueBits": "3f847ae147ae147b",
+    "unitId": null
+  },
+  "ship/1196": {
+    "valueBits": "3f847ae147ae147b",
+    "unitId": null
+  },
+  "ship/1198": {
+    "valueBits": "3f847ae147ae147b",
+    "unitId": null
+  },
+  "ship/1199": {
+    "valueBits": "4059000000000000",
+    "unitId": null
+  },
+  "ship/12": {
+    "valueBits": "4010000000000000",
+    "unitId": 122
+  },
+  "ship/1200": {
+    "valueBits": "4059000000000000",
+    "unitId": null
+  },
+  "ship/1224": {
+    "valueBits": "3ff0000000000000",
+    "unitId": null
+  },
+  "ship/124": {
+    "valueBits": "416fffffe0000000",
+    "unitId": null
+  },
+  "ship/1259": {
+    "valueBits": "3fe0000000000000",
+    "unitId": null
+  },
+  "ship/1261": {
+    "valueBits": "3fe0000000000000",
+    "unitId": null
+  },
+  "ship/1262": {
+    "valueBits": "3fe428f5c28f5c29",
+    "unitId": null
+  },
+  "ship/1271": {
+    "valueBits": "0000000000000000",
+    "unitId": 128
+  },
+  "ship/1281": {
+    "valueBits": "3ff0000000000000",
+    "unitId": 144
+  },
+  "ship/129": {
+    "valueBits": "4000000000000000",
+    "unitId": null
+  },
+  "ship/13": {
+    "valueBits": "4008000000000000",
+    "unitId": 122
+  },
+  "ship/136": {
+    "valueBits": "3ff0000000000000",
+    "unitId": null
+  },
+  "ship/14": {
+    "valueBits": "4008000000000000",
+    "unitId": 122
+  },
+  "ship/15": {
+    "valueBits": "0000000000000000",
+    "unitId": 107
+  },
+  "ship/1527": {
+    "valueBits": "3ff0000000000000",
+    "unitId": null
+  },
+  "ship/1528": {
+    "valueBits": "3ff0000000000000",
+    "unitId": null
+  },
+  "ship/1529": {
+    "valueBits": "3ff0000000000000",
+    "unitId": null
+  },
+  "ship/153": {
+    "valueBits": "3ec2ca5d05ea7ab3",
+    "unitId": null
+  },
+  "ship/1547": {
+    "valueBits": "3ff0000000000000",
+    "unitId": 117
+  },
+  "ship/1555": {
+    "valueBits": "4039000000000000",
+    "unitId": null
+  },
+  "ship/161": {
+    "valueBits": "40daa64000000000",
+    "unitId": 9
+  },
+  "ship/1626": {
+    "valueBits": "0000000000000000",
+    "unitId": null
+  },
+  "ship/1768": {
+    "valueBits": "40c6270000000000",
+    "unitId": null
+  },
+  "ship/182": {
+    "valueBits": "40aa020000000000",
+    "unitId": 116
+  },
+  "ship/188": {
+    "valueBits": "0000000000000000",
+    "unitId": 127
+  },
+  "ship/19": {
+    "valueBits": "3ff0000000000000",
+    "unitId": null
+  },
+  "ship/192": {
+    "valueBits": "4010000000000000",
+    "unitId": null
+  },
+  "ship/2033": {
+    "valueBits": "412e848000000000",
+    "unitId": 11
+  },
+  "ship/2045": {
+    "valueBits": "3ff0000000000000",
+    "unitId": 108
+  },
+  "ship/208": {
+    "valueBits": "0000000000000000",
+    "unitId": 120
+  },
+  "ship/209": {
+    "valueBits": "4020000000000000",
+    "unitId": 120
+  },
+  "ship/21": {
+    "valueBits": "0000000000000000",
+    "unitId": null
+  },
+  "ship/210": {
+    "valueBits": "0000000000000000",
+    "unitId": 120
+  },
+  "ship/211": {
+    "valueBits": "0000000000000000",
+    "unitId": 120
+  },
+  "ship/2112": {
+    "valueBits": "3ff0000000000000",
+    "unitId": 108
+  },
+  "ship/2113": {
+    "valueBits": "3ff0000000000000",
+    "unitId": 108
+  },
+  "ship/2114": {
+    "valueBits": "3ff0000000000000",
+    "unitId": 108
+  },
+  "ship/2115": {
+    "valueBits": "3ff0000000000000",
+    "unitId": 108
+  },
+  "ship/2116": {
+    "valueBits": "3ff0000000000000",
+    "unitId": 108
+  },
+  "ship/2135": {
+    "valueBits": "3ff0000000000000",
+    "unitId": 108
+  },
+  "ship/217": {
+    "valueBits": "4078d00000000000",
+    "unitId": null
+  },
+  "ship/2189": {
+    "valueBits": "3fa999999999999a",
+    "unitId": 108
+  },
+  "ship/2253": {
+    "valueBits": "3ff0000000000000",
+    "unitId": 108
+  },
+  "ship/246": {
+    "valueBits": "4078d00000000000",
+    "unitId": null
+  },
+  "ship/263": {
+    "valueBits": "407c200000000000",
+    "unitId": 113
+  },
+  "ship/265": {
+    "valueBits": "407c200000000000",
+    "unitId": 113
+  },
+  "ship/267": {
+    "valueBits": "3fd999999999999a",
+    "unitId": 108
+  },
+  "ship/268": {
+    "valueBits": "3feccccccccccccd",
+    "unitId": 108
+  },
+  "ship/269": {
+    "valueBits": "3fe8000000000000",
+    "unitId": 108
+  },
+  "ship/270": {
+    "valueBits": "3fe4cccccccccccd",
+    "unitId": 108
+  },
+  "ship/271": {
+    "valueBits": "3ff0000000000000",
+    "unitId": 108
+  },
+  "ship/272": {
+    "valueBits": "3fe0000000000000",
+    "unitId": 108
+  },
+  "ship/273": {
+    "valueBits": "3fe3333333333333",
+    "unitId": 108
+  },
+  "ship/274": {
+    "valueBits": "3fe999999999999a",
+    "unitId": 108
+  },
+  "ship/2768": {
+    "valueBits": "3ff0000000000000",
+    "unitId": null
+  },
+  "ship/2769": {
+    "valueBits": "3ff0000000000000",
+    "unitId": null
+  },
+  "ship/277": {
+    "valueBits": "3ff0000000000000",
+    "unitId": null
+  },
+  "ship/2770": {
+    "valueBits": "3ff0000000000000",
+    "unitId": null
+  },
+  "ship/2771": {
+    "valueBits": "3ff0000000000000",
+    "unitId": null
+  },
+  "ship/283": {
+    "valueBits": "0000000000000000",
+    "unitId": 9
+  },
+  "ship/3": {
+    "valueBits": "0000000000000000",
+    "unitId": 113
+  },
+  "ship/37": {
+    "valueBits": "4076d00000000000",
+    "unitId": 11
+  },
+  "ship/38": {
+    "valueBits": "4061800000000000",
+    "unitId": 9
+  },
+  "ship/4": {
+    "valueBits": "413047f800000000",
+    "unitId": 2
+  },
+  "ship/422": {
+    "valueBits": "3ff0000000000000",
+    "unitId": 140
+  },
+  "ship/460": {
+    "valueBits": "c042c00000000000",
+    "unitId": 105
+  },
+  "ship/479": {
+    "valueBits": "412312d000000000",
+    "unitId": 101
+  },
+  "ship/48": {
+    "valueBits": "4063800000000000",
+    "unitId": 106
+  },
+  "ship/482": {
+    "valueBits": "406f400000000000",
+    "unitId": 114
+  },
+  "ship/484": {
+    "valueBits": "3fe8000000000000",
+    "unitId": null
+  },
+  "ship/49": {
+    "valueBits": "0000000000000000",
+    "unitId": 106
+  },
+  "ship/511": {
+    "valueBits": "0000000000000000",
+    "unitId": 121
+  },
+  "ship/524": {
+    "valueBits": "3fe8000000000000",
+    "unitId": null
+  },
+  "ship/525": {
+    "valueBits": "3ff0000000000000",
+    "unitId": null
+  },
+  "ship/55": {
+    "valueBits": "40fe848000000000",
+    "unitId": 101
+  },
+  "ship/552": {
+    "valueBits": "4041800000000000",
+    "unitId": 1
+  },
+  "ship/564": {
+    "valueBits": "4084a00000000000",
+    "unitId": 102
+  },
+  "ship/5796": {
+    "valueBits": "427f3fffffc18000",
+    "unitId": 1
+  },
+  "ship/587": {
+    "valueBits": "4049000000000000",
+    "unitId": null
+  },
+  "ship/600": {
+    "valueBits": "4014000000000000",
+    "unitId": 104
+  },
+  "ship/6186": {
+    "valueBits": "3ff0000000000000",
+    "unitId": 108
+  },
+  "ship/633": {
+    "valueBits": "0000000000000000",
+    "unitId": 140
+  },
+  "ship/661": {
+    "valueBits": "40a7700000000000",
+    "unitId": null
+  },
+  "ship/662": {
+    "valueBits": "3fa999999999999a",
+    "unitId": null
+  },
+  "ship/70": {
+    "valueBits": "40070a3d70a3d70b",
+    "unitId": 104
+  },
+  "ship/76": {
+    "valueBits": "40d5f90000000000",
+    "unitId": 1
+  },
+  "ship/79": {
+    "valueBits": "4097700000000000",
+    "unitId": 101
+  },
+  "ship/797": {
+    "valueBits": "41124f8000000000",
+    "unitId": 1
+  },
+  "ship/854": {
+    "valueBits": "0000000000000000",
+    "unitId": 137
+  },
+  "ship/872": {
+    "valueBits": "0000000000000000",
+    "unitId": null
+  },
+  "ship/9": {
+    "valueBits": "4075e00000000000",
+    "unitId": 113
+  },
+  "ship/974": {
+    "valueBits": "3ff0000000000000",
+    "unitId": 108
+  },
+  "ship/975": {
+    "valueBits": "3ff0000000000000",
+    "unitId": 108
+  },
+  "ship/976": {
+    "valueBits": "3ff0000000000000",
+    "unitId": 108
+  },
+  "ship/977": {
+    "valueBits": "3ff0000000000000",
+    "unitId": 108
+  },
+  "skill.11579/1047": {
+    "valueBits": "3ff0000000000000",
+    "unitId": null
+  },
+  "skill.11579/161": {
+    "valueBits": "3f847ae147ae147b",
+    "unitId": 9
+  },
+  "skill.11579/180": {
+    "valueBits": "4064a00000000000",
+    "unitId": 119
+  },
+  "skill.11579/181": {
+    "valueBits": "4064c00000000000",
+    "unitId": 119
+  },
+  "skill.11579/182": {
+    "valueBits": "40aac40000000000",
+    "unitId": 116
+  },
+  "skill.11579/275": {
+    "valueBits": "4018000000000000",
+    "unitId": 104
+  },
+  "skill.11579/277": {
+    "valueBits": "4010000000000000",
+    "unitId": null
+  },
+  "skill.11579/280": {
+    "valueBits": "4008000000000000",
+    "unitId": null
+  },
+  "skill.11579/619": {
+    "valueBits": "c03e000000000000",
+    "unitId": 105
+  },
+  "skill.3300/161": {
+    "valueBits": "3f847ae147ae147b",
+    "unitId": 9
+  },
+  "skill.3300/180": {
+    "valueBits": "4064e00000000000",
+    "unitId": 119
+  },
+  "skill.3300/181": {
+    "valueBits": "4065000000000000",
+    "unitId": 119
+  },
+  "skill.3300/275": {
+    "valueBits": "3ff0000000000000",
+    "unitId": 104
+  },
+  "skill.3300/280": {
+    "valueBits": "4014000000000000",
+    "unitId": null
+  },
+  "skill.3300/441": {
+    "valueBits": "c024000000000000",
+    "unitId": 121
+  },
+  "skill.3302/161": {
+    "valueBits": "3f847ae147ae147b",
+    "unitId": 9
+  },
+  "skill.3302/180": {
+    "valueBits": "4064e00000000000",
+    "unitId": 119
+  },
+  "skill.3302/181": {
+    "valueBits": "4065000000000000",
+    "unitId": 119
+  },
+  "skill.3302/182": {
+    "valueBits": "40a9c80000000000",
+    "unitId": 116
+  },
+  "skill.3302/275": {
+    "valueBits": "3ff0000000000000",
+    "unitId": 104
+  },
+  "skill.3302/277": {
+    "valueBits": "3ff0000000000000",
+    "unitId": null
+  },
+  "skill.3302/280": {
+    "valueBits": "4014000000000000",
+    "unitId": null
+  },
+  "skill.3302/292": {
+    "valueBits": "4039000000000000",
+    "unitId": 105
+  },
+  "skill.3310/161": {
+    "valueBits": "3f847ae147ae147b",
+    "unitId": 9
+  },
+  "skill.3310/180": {
+    "valueBits": "4064e00000000000",
+    "unitId": 119
+  },
+  "skill.3310/181": {
+    "valueBits": "4065000000000000",
+    "unitId": 119
+  },
+  "skill.3310/182": {
+    "valueBits": "40a9c80000000000",
+    "unitId": 116
+  },
+  "skill.3310/275": {
+    "valueBits": "4000000000000000",
+    "unitId": 104
+  },
+  "skill.3310/277": {
+    "valueBits": "4000000000000000",
+    "unitId": null
+  },
+  "skill.3310/280": {
+    "valueBits": "4014000000000000",
+    "unitId": null
+  },
+  "skill.3310/293": {
+    "valueBits": "c034000000000000",
+    "unitId": 105
+  },
+  "skill.3315/161": {
+    "valueBits": "3f847ae147ae147b",
+    "unitId": 9
+  },
+  "skill.3315/180": {
+    "valueBits": "4064e00000000000",
+    "unitId": 119
+  },
+  "skill.3315/181": {
+    "valueBits": "4065000000000000",
+    "unitId": 119
+  },
+  "skill.3315/182": {
+    "valueBits": "40a9c80000000000",
+    "unitId": 116
+  },
+  "skill.3315/275": {
+    "valueBits": "4010000000000000",
+    "unitId": 104
+  },
+  "skill.3315/277": {
+    "valueBits": "4010000000000000",
+    "unitId": null
+  },
+  "skill.3315/280": {
+    "valueBits": "4014000000000000",
+    "unitId": null
+  },
+  "skill.3315/292": {
+    "valueBits": "402e000000000000",
+    "unitId": 105
+  },
+  "skill.3318/161": {
+    "valueBits": "3f847ae147ae147b",
+    "unitId": 9
+  },
+  "skill.3318/180": {
+    "valueBits": "4064e00000000000",
+    "unitId": 119
+  },
+  "skill.3318/181": {
+    "valueBits": "4064c00000000000",
+    "unitId": 119
+  },
+  "skill.3318/182": {
+    "valueBits": "40a9c80000000000",
+    "unitId": 116
+  },
+  "skill.3318/275": {
+    "valueBits": "4000000000000000",
+    "unitId": 104
+  },
+  "skill.3318/277": {
+    "valueBits": "4000000000000000",
+    "unitId": null
+  },
+  "skill.3318/280": {
+    "valueBits": "4014000000000000",
+    "unitId": null
+  },
+  "skill.3318/310": {
+    "valueBits": "c039000000000000",
+    "unitId": 105
+  },
+  "skill.3318/50": {
+    "valueBits": "0000000000000000",
+    "unitId": 106
+  },
+  "skill.3327/151": {
+    "valueBits": "c024000000000000",
+    "unitId": 105
+  },
+  "skill.3327/161": {
+    "valueBits": "3f847ae147ae147b",
+    "unitId": 9
+  },
+  "skill.3327/180": {
+    "valueBits": "4064e00000000000",
+    "unitId": 119
+  },
+  "skill.3327/181": {
+    "valueBits": "4065000000000000",
+    "unitId": 119
+  },
+  "skill.3327/193": {
+    "valueBits": "3ff0000000000000",
+    "unitId": null
+  },
+  "skill.3327/275": {
+    "valueBits": "3ff0000000000000",
+    "unitId": 104
+  },
+  "skill.3327/280": {
+    "valueBits": "4014000000000000",
+    "unitId": null
+  },
+  "skill.3329/161": {
+    "valueBits": "3f847ae147ae147b",
+    "unitId": 9
+  },
+  "skill.3329/180": {
+    "valueBits": "4064e00000000000",
+    "unitId": 119
+  },
+  "skill.3329/181": {
+    "valueBits": "4065000000000000",
+    "unitId": 119
+  },
+  "skill.3329/182": {
+    "valueBits": "40a9fe0000000000",
+    "unitId": 116
+  },
+  "skill.3329/275": {
+    "valueBits": "4000000000000000",
+    "unitId": 104
+  },
+  "skill.3329/277": {
+    "valueBits": "3ff0000000000000",
+    "unitId": null
+  },
+  "skill.3329/280": {
+    "valueBits": "4014000000000000",
+    "unitId": null
+  },
+  "skill.3426/161": {
+    "valueBits": "3f847ae147ae147b",
+    "unitId": 9
+  },
+  "skill.3426/180": {
+    "valueBits": "4064a00000000000",
+    "unitId": 119
+  },
+  "skill.3426/181": {
+    "valueBits": "4064c00000000000",
+    "unitId": 119
+  },
+  "skill.3426/275": {
+    "valueBits": "3ff0000000000000",
+    "unitId": 104
+  },
+  "skill.3426/280": {
+    "valueBits": "4010000000000000",
+    "unitId": null
+  },
+  "skill.3426/424": {
+    "valueBits": "4034000000000000",
+    "unitId": 105
+  }
+}
