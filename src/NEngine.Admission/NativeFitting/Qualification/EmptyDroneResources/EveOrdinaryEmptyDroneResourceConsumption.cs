@@ -41,6 +41,9 @@ internal static class EveOrdinaryEmptyDroneResourceConsumption
             }
             resources.Insert(index++, row);
         }
+        if (plan.EmptyDroneBay)
+            return EveOrdinaryEmptyDroneBayConsumption.Consume(plan, session, count, diagnostics, warnings,
+                resources, finals, flights, tails);
         return Result();
 
         EveNativeQualificationRead Read(int? expectedUnit)

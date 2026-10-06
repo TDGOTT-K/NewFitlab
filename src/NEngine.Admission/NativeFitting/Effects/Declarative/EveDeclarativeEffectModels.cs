@@ -82,6 +82,44 @@ public sealed class EveDeclarativeEffectPlan
             : EveDeclarativeEffectState.ResolvedTargets;
     }
 
+    // Only ordinary dispatch's specialization decision selects this fixed internal edge producer.
+    internal static EveDeclarativeEffectPlan ImperativeMissileSpecialization(EveFitInstancePlan instances,
+        AdmittedEveStaticData data, EveFitInstance source, EveEffectMetadata effect)
+        => new(instances, data, source, effect, EveImperativeMissileSpecializations.Edges(instances, source, effect));
+
+    // Only ordinary dispatch's reviewed cloaking skill decision selects this fixed edge producer.
+    internal static EveDeclarativeEffectPlan ImperativeCloakingSkill(EveFitInstancePlan instances,
+        AdmittedEveStaticData data, EveFitInstance source, EveEffectMetadata effect)
+        => new(instances, data, source, effect, EveImperativeCloakingSkill.Edges(instances, source, effect));
+
+    // Ordinary instance admission excludes drone targets; only its reviewed skill decision trusts this empty plan.
+    internal static EveDeclarativeEffectPlan ImperativeCombatDroneSkill(EveFitInstancePlan instances,
+        AdmittedEveStaticData data, EveFitInstance source, EveEffectMetadata effect)
+        => new(instances, data, source, effect, new List<EveDeclarativeEdge>());
+
+    // Only the validated pre-state local sensor branch can bind these six ordered ship edges.
+    internal static EveDeclarativeEffectPlan LocalSensorBoost(EveFitInstancePlan instances,
+        AdmittedEveStaticData data, EveFitInstance module, EveEffectMetadata effect)
+        => new(instances, data, module, effect, EveLocalSensorBoostExpansion.Edges(module));
+
+    // Only the validated pre-state stabilizer branch binds this fixed ship edge.
+    internal static EveDeclarativeEffectPlan WarpStabilizer(EveFitInstancePlan instances,
+        AdmittedEveStaticData data, EveFitInstance module, EveEffectMetadata effect)
+        => new(instances, data, module, effect, EveOrdinaryWarpStabilizer.Edges(module));
+
+    // Only ordinary dispatch's successful explicit propulsion binding selects this fixed producer.
+    internal static EveDeclarativeEffectPlan Propulsion(EveFitInstancePlan instances, AdmittedEveStaticData data,
+        EveFitInstance module, EveFitInstance ship, EveEffectMetadata effect)
+        => new(instances, data, module, effect, EvePropulsionExpansion.Edges(module, ship, effect.Record.Id));
+
+    private EveDeclarativeEffectPlan(EveFitInstancePlan instances, AdmittedEveStaticData data,
+        EveFitInstance source, EveEffectMetadata effect, List<EveDeclarativeEdge> edges)
+        : this(instances, data, source, effect, edges, [])
+    {
+        State = edges.Count == 0 ? EveDeclarativeEffectState.ResolvedNoTargets
+            : EveDeclarativeEffectState.ResolvedTargets;
+    }
+
     internal static EveDeclarativeEffectPlan PilotMissileDamage(EveFitInstancePlan instances,
         AdmittedEveStaticData data, EveFitInstance module, EveEffectMetadata effect)
         => new(instances, data, module, effect,

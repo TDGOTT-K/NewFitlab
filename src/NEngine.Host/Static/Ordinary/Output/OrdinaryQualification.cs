@@ -5,7 +5,9 @@ namespace NEngine.Host.Static.Output;
 internal static partial class OrdinaryProjection
 {
     internal static object? Qualification(EveOrdinaryQualificationResult? r, EveNativeQueryEvaluation? evaluation)
-        => r is null ? null : J(("plan", J(("rootPlanSha256", r.Plan.RootPlan.RootPlanSha256),
+    {
+        if (r is null) return null;
+        var result = (Dictionary<string, object?>)J(("plan", J(("rootPlanSha256", r.Plan.RootPlan.RootPlanSha256),
             ("inputSha256", r.Plan.InstancePlan.InputSha256),
             ("binding", EveNativeStaticOutput.Binding(r.Plan.InstancePlan.Binding)),
             ("subsetSha256", r.Plan.InstancePlan.SubsetSha256),
@@ -22,6 +24,11 @@ internal static partial class OrdinaryProjection
             ("completedWeaponTails", r.CompletedWeaponTails.Select(Tail)),
             ("evaluationQualification", evaluation?.Qualification is { } h ? J(("status", h.Status),
                 ("reads", h.Reads.Select(Read)), ("capability", Capability(h.Capability))) : null));
+        if (r.Scope == EveOrdinaryQualificationScope
+            .SlotCapacityRigSizeHardpointsGroupsCpuPowergridCalibrationConventionalWeaponTailsAndEmptyDroneBay)
+            result.Add("droneBay", EmptyDroneBay(r.DroneBay));
+        return result;
+    }
     private static object? Failure(EveOrdinaryQualificationFailure? f) => f is null ? null : J(
         ("kind", f.Kind), ("code", f.Code), ("message", f.Message), ("readIndex", f.ReadIndex),
         ("attempt", f.Attempt is { } a ? Read(a) : null), ("capability", Capability(f.Capability)),

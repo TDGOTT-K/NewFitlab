@@ -5,7 +5,11 @@ namespace NEngine.Admission.NativeFitting;
 internal static class EveOrdinaryEffectDispatch
 {
     internal readonly record struct Classification(EveOrdinaryEffectState State, string? Code = null,
-        int? MissileDamageAttribute = null);
+        int? MissileDamageAttribute = null, bool MissileSpecialization = false,
+        EveDeclarativeEffectResult? Propulsion = null, bool CloakingSkill = false, bool CombatDroneSkill = false,
+        EveDeclarativeEffectResult? LocalSensorBoost = null, EveDeclarativeEffectResult? WarpStabilizer = null,
+        EveDeclarativeEffectResult? LocalRepair = null, EveDeclarativeEffectResult? EnergySource = null,
+        EveDeclarativeEffectResult? EwarSource = null, EveDeclarativeEffectResult? EcmSource = null);
     private static Classification Unsupported(string code = "ORDINARY_SPECIAL_CAPABILITY_UNSUPPORTED")
         => new(EveOrdinaryEffectState.Unsupported, code);
 
@@ -17,6 +21,60 @@ internal static class EveOrdinaryEffectDispatch
         if (id == 132 && item.CategoryId == 16) return new(EveOrdinaryEffectState.ExternalSkillState);
         if (id is 12 or 13 or 11 or 2663 or 16 or 40 or 42)
             return new(EveOrdinaryEffectState.InstallationMarker);
+
+        // Frozen local sensor validation precedes inactive handling and uses its own fixed edge producer.
+        if (item.CategoryId == 7 && id == 2670)
+        {
+            var error = EveOrdinaryLocalSensorBoost.Validate(plan, item, reference, effect);
+            if (error is not null)
+                return new(EveOrdinaryEffectState.AppliedStatic, LocalSensorBoost: new(null, error, []));
+            return active ? new(EveOrdinaryEffectState.AppliedStatic,
+                LocalSensorBoost: new(EveDeclarativeEffectPlan.LocalSensorBoost(plan, data, item, effect), null, []))
+                : new(EveOrdinaryEffectState.InactiveState);
+        }
+
+        // Frozen stabilizer source validation also precedes inactive handling.
+        if (item.CategoryId == 7 && id == 8121)
+        {
+            var error = EveOrdinaryWarpStabilizer.Validate(plan, item, reference, effect);
+            if (error is not null)
+                return new(EveOrdinaryEffectState.AppliedStatic, WarpStabilizer: new(null, error, []));
+            return active ? new(EveOrdinaryEffectState.AppliedStatic,
+                WarpStabilizer: new(EveDeclarativeEffectPlan.WarpStabilizer(plan, data, item, effect), null, []))
+                : new(EveOrdinaryEffectState.InactiveState);
+        }
+
+        // Conventional local repairs validate their sources before the state gate, but emit no static HP edge.
+        if (item.CategoryId == 7 && id is 4 or 26 or 27)
+        {
+            var error = EveOrdinaryLocalRepairs.Validate(plan, item, reference, effect);
+            return error is null ? new(EveOrdinaryEffectState.OutsideStaticProjection)
+                : new(EveOrdinaryEffectState.AppliedStatic, LocalRepair: new(null, error, []));
+        }
+
+        // Energy sources validate before inactive handling without applying energy to a target.
+        if (item.CategoryId == 7 && id is 6184 or 6187 or 6197)
+        {
+            var error = EveOrdinaryEnergy.Validate(plan, item, reference, effect);
+            return error is null ? new(EveOrdinaryEffectState.OutsideStaticProjection)
+                : new(EveOrdinaryEffectState.AppliedStatic, EnergySource: new(null, error, []));
+        }
+
+        // Targeted web/painter/grappler source qualification does not apply an effect to this fitted ship.
+        if (item.CategoryId == 7 && id is 6425 or 6426)
+        {
+            var error = EveOrdinaryEwar.Validate(plan, item, reference, effect);
+            return error is null ? new(EveOrdinaryEffectState.OutsideStaticProjection)
+                : new(EveOrdinaryEffectState.AppliedStatic, EwarSource: new(null, error, []));
+        }
+
+        // ECM source validation retains its metadata/attribute precedence without target probability.
+        if (item.CategoryId == 7 && id == 6470)
+        {
+            var error = EveOrdinaryEcm.Validate(plan, item, reference, effect);
+            return error is null ? new(EveOrdinaryEffectState.OutsideStaticProjection)
+                : new(EveOrdinaryEffectState.AppliedStatic, EcmSource: new(null, error, []));
+        }
 
         // Frozen dispatch performs these validations BEFORE the ordinary state gate.
         // Until their adapters are implemented, even an inactive source is a capability rejection.
@@ -52,6 +110,17 @@ internal static class EveOrdinaryEffectDispatch
         if (category is not (0 or 1 or 2 or 4 or 5)) return Unsupported("EFFECT_CATEGORY");
         if (effect.Modifiers.Count == 0)
         {
+            if (EveImperativeCombatDroneSkills.Supports(item, effect))
+                return new(EveOrdinaryEffectState.AppliedStatic, CombatDroneSkill: true);
+            if (EveImperativeCloakingSkill.Recognizes(item, effect))
+                return EveImperativeCloakingSkill.ValidMetadata(effect)
+                    ? new(EveOrdinaryEffectState.AppliedStatic, CloakingSkill: true)
+                    : Unsupported("EVE_CLOAK_SKILL_METADATA");
+            if (id is 6730 or 6731)
+                return new(EveOrdinaryEffectState.AppliedStatic,
+                    Propulsion: EveOrdinaryPropulsion.Bind(plan, data, item, effect));
+            if (EveImperativeMissileSpecializations.Supports(item, effect))
+                return new(EveOrdinaryEffectState.AppliedStatic, MissileSpecialization: true);
             var attribute = EveImperativeMissileSkills.DamageAttribute(item, id);
             return attribute.HasValue ? new(EveOrdinaryEffectState.AppliedStatic,
                 MissileDamageAttribute: attribute) : Unsupported("IMPERATIVE_EFFECT_ADAPTER_MISSING");
@@ -65,9 +134,9 @@ internal static class EveOrdinaryEffectDispatch
         || item.CategoryId == 7 && (item.GroupId == 53 && id == 10
             || item.GroupId == 862 && id == 101 || item.GroupId == 76 && id == 48
             || item.GroupId == 1770 && id is 6732 or 6733 or 6734 or 6735 or 6736
-            || id is 2670 or 6184 or 6187 or 6197 or 6425 or 6426 or 3380 or 8117 or 8121
-                or 39 or 5934 or 6422 or 6423 or 6424 or 6427 or 6470
-                or 7166 or 4 or 26 or 27 or 6185 or 6186 or 6188 or 4936 or 5275 or 6651 or 6652);
+            || id is 3380 or 8117
+                or 39 or 5934 or 6422 or 6423 or 6424 or 6427
+                or 7166 or 6185 or 6186 or 6188 or 4936 or 5275 or 6651 or 6652);
 
     private static bool AfterGate(int id)
         => id is 4921 or 6208 or 12126 or 6063 or 4928 or 6484 or 12916
