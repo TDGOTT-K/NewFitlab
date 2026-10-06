@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\dotnet.exe",
+    "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-5\\docs\\requests\\T900\\rolling-source-preflight\\D-combat-drone-no-target\\run-6beda276907143e2a3b27e7910d0a182\\binary\\PublicCombatDrone.dll",
+    "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-5\\docs\\requests\\T900\\rolling-source-preflight\\D-combat-drone-no-target\\run-6beda276907143e2a3b27e7910d0a182"
+  ],
+  "cwd": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-5",
+  "pid": 31192,
+  "exit_code": 0,
+  "timed_out": false,
+  "seconds": 9.715944290161133,
+  "stdout": {
+    "path": "public.stdout.bin",
+    "bytes": 49,
+    "sha256": "d9a6d31317df0dc32242b7080826038d072a5e3a23178a2acb14b6c52c9f0d65"
+  },
+  "stderr": {
+    "path": "public.stderr.bin",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

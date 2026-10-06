@@ -1,0 +1,169 @@
+{
+  "source": {
+    "Id": "skill.24241",
+    "TypeId": 24241,
+    "GroupId": 273,
+    "CategoryId": 16,
+    "OwnerId": "pilot",
+    "ShipId": "ship",
+    "LocationId": "pilot",
+    "OtherId": null,
+    "Online": true,
+    "Overheated": false,
+    "RequiredSkills": {
+      "3436": 1
+    },
+    "Attributes": {
+      "180": {
+        "Value": "4064c00000000000",
+        "Origin": "typeDogma:24241:180"
+      },
+      "181": {
+        "Value": "4064e00000000000",
+        "Origin": "typeDogma:24241:181"
+      },
+      "182": {
+        "Value": "40aad80000000000",
+        "Origin": "typeDogma:24241:182"
+      },
+      "275": {
+        "Value": "3ff0000000000000",
+        "Origin": "typeDogma:24241:275"
+      },
+      "277": {
+        "Value": "3ff0000000000000",
+        "Origin": "typeDogma:24241:277"
+      },
+      "280": {
+        "Value": "4008000000000000",
+        "Origin": "pilot_skill_level"
+      },
+      "292": {
+        "Value": "4014000000000000",
+        "Origin": "typeDogma:24241:292"
+      },
+      "161": {
+        "Value": "3f847ae147ae147b",
+        "Origin": "types:24241:volume"
+      }
+    }
+  },
+  "sourceTraces": {
+    "skill.24241/161": {
+      "Key": "skill.24241/161",
+      "AttributeId": 161,
+      "Name": "volume",
+      "UnitId": 9,
+      "BaseValue": "3f847ae147ae147b",
+      "Origin": "types:24241:volume",
+      "Value": "3f847ae147ae147b",
+      "Dependencies": [],
+      "Steps": []
+    },
+    "skill.24241/180": {
+      "Key": "skill.24241/180",
+      "AttributeId": 180,
+      "Name": "primaryAttribute",
+      "UnitId": 119,
+      "BaseValue": "4064c00000000000",
+      "Origin": "typeDogma:24241:180",
+      "Value": "4064c00000000000",
+      "Dependencies": [],
+      "Steps": []
+    },
+    "skill.24241/181": {
+      "Key": "skill.24241/181",
+      "AttributeId": 181,
+      "Name": "secondaryAttribute",
+      "UnitId": 119,
+      "BaseValue": "4064e00000000000",
+      "Origin": "typeDogma:24241:181",
+      "Value": "4064e00000000000",
+      "Dependencies": [],
+      "Steps": []
+    },
+    "skill.24241/182": {
+      "Key": "skill.24241/182",
+      "AttributeId": 182,
+      "Name": "requiredSkill1",
+      "UnitId": 116,
+      "BaseValue": "40aad80000000000",
+      "Origin": "typeDogma:24241:182",
+      "Value": "40aad80000000000",
+      "Dependencies": [],
+      "Steps": []
+    },
+    "skill.24241/275": {
+      "Key": "skill.24241/275",
+      "AttributeId": 275,
+      "Name": "skillTimeConstant",
+      "UnitId": 104,
+      "BaseValue": "3ff0000000000000",
+      "Origin": "typeDogma:24241:275",
+      "Value": "3ff0000000000000",
+      "Dependencies": [],
+      "Steps": []
+    },
+    "skill.24241/277": {
+      "Key": "skill.24241/277",
+      "AttributeId": 277,
+      "Name": "requiredSkill1Level",
+      "UnitId": null,
+      "BaseValue": "3ff0000000000000",
+      "Origin": "typeDogma:24241:277",
+      "Value": "3ff0000000000000",
+      "Dependencies": [],
+      "Steps": []
+    },
+    "skill.24241/280": {
+      "Key": "skill.24241/280",
+      "AttributeId": 280,
+      "Name": "skillLevel",
+      "UnitId": null,
+      "BaseValue": "4008000000000000",
+      "Origin": "pilot_skill_level",
+      "Value": "4008000000000000",
+      "Dependencies": [],
+      "Steps": []
+    },
+    "skill.24241/292": {
+      "Key": "skill.24241/292",
+      "AttributeId": 292,
+      "Name": "damageMultiplierBonus",
+      "UnitId": 105,
+      "BaseValue": "4014000000000000",
+      "Origin": "typeDogma:24241:292",
+      "Value": "402e000000000000",
+      "Dependencies": [
+        "skill.24241/280"
+      ],
+      "Steps": [
+        {
+          "ModifierId": "skill.24241.146.0.skill.24241",
+          "EffectId": 146,
+          "SourceId": "skill.24241",
+          "Operation": 0,
+          "SourceValue": "4008000000000000",
+          "Penalty": "3ff0000000000000",
+          "Before": "4014000000000000",
+          "After": "402e000000000000"
+        }
+      ]
+    }
+  },
+  "levelEdges": [
+    {
+      "Id": "skill.24241.146.0.skill.24241",
+      "SourceId": "skill.24241",
+      "SourceAttribute": 280,
+      "TargetId": "skill.24241",
+      "TargetAttribute": 292,
+      "Operation": 0,
+      "PenaltyEligible": false,
+      "EffectId": 146,
+      "PenaltyGroup": "default",
+      "Formula": null
+    }
+  ],
+  "label": "ACTUAL FINAL GRAPH AND PUBLIC TRACES; NO CALCULATED EXPECTATION"
+}

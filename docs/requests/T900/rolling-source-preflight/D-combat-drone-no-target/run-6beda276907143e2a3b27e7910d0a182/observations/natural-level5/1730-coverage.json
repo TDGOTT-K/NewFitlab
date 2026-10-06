@@ -1,0 +1,10 @@
+[
+  {
+    "SourceId": "skill.24241",
+    "EffectId": 1730,
+    "Name": "droneDmgBonus",
+    "Status": "resolved_no_targets",
+    "Reason": "Explicit combat drone operation/specialization damage adapter, selected by actual required skill.",
+    "MatchedTargets": 0
+  }
+]

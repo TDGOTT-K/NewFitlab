@@ -1,0 +1,10 @@
+{
+  "template": "6894f15ad5139566279b7325974977d4e39f77e7",
+  "identity": {
+    "commit": "6894f15ad5139566279b7325974977d4e39f77e7",
+    "mode": "100644",
+    "blob": "9e0e1798ba1fcfd326dadb8941d7f97035566d4f",
+    "path": "docs/requests/T900/rolling-source-preflight/run-6703c77fa2d94ea38391145b735b6d9d/identity-before.json"
+  },
+  "dependency_graph": "Same existing SDK compiler/reference pack/Core DLL; no new package or restore."
+}

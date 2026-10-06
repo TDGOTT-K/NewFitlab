@@ -1,0 +1,14 @@
+{
+  "checkout": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-5",
+  "name": "prepare",
+  "lane": "light",
+  "pid": 3796,
+  "child_pid": 39872,
+  "state": "finished",
+  "requested": 1791274417.395655,
+  "waiting_for": null,
+  "acquired": 1791274421.9187126,
+  "job_name": "Local\\NewFitlab-validation-a6db191fa08d493fa0432679c3fb3ac3",
+  "finished": 1791274439.8689,
+  "error": null
+}

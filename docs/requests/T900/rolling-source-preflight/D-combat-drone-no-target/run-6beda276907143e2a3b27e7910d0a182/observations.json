@@ -1,0 +1,89 @@
+[
+  {
+    "id": "baseline",
+    "inputSha256": "41dc33c49d449d13bdc0338dccbf25ac0cddfd53ad9ea095a685074a513f4ecc",
+    "publicAnalyzeExecuted": true,
+    "publicCompileExecuted": true,
+    "analyzeFailure": null,
+    "compileFailure": null,
+    "exportFailure": null,
+    "compiledPresent": true,
+    "actual1730Edges": 0,
+    "actual1730Coverage": [],
+    "rootCount": 330,
+    "fullTracesAgree": true,
+    "observedBoundary": true
+  },
+  {
+    "id": "natural-level1",
+    "inputSha256": "598b3e01dca0f87b3ec1e2f54f67007f575302923484d90f5ca625b8a2de4a9d",
+    "publicAnalyzeExecuted": true,
+    "publicCompileExecuted": true,
+    "analyzeFailure": null,
+    "compileFailure": null,
+    "exportFailure": null,
+    "compiledPresent": true,
+    "actual1730Edges": 0,
+    "actual1730Coverage": [
+      {
+        "SourceId": "skill.24241",
+        "EffectId": 1730,
+        "Name": "droneDmgBonus",
+        "Status": "resolved_no_targets",
+        "Reason": "Explicit combat drone operation/specialization damage adapter, selected by actual required skill.",
+        "MatchedTargets": 0
+      }
+    ],
+    "rootCount": 344,
+    "fullTracesAgree": true,
+    "observedBoundary": true
+  },
+  {
+    "id": "natural-level3",
+    "inputSha256": "0d5ea466e33b0866f60365ef6ff1582660bac9f3beccbc550e1a8530a4fcbbe4",
+    "publicAnalyzeExecuted": true,
+    "publicCompileExecuted": true,
+    "analyzeFailure": null,
+    "compileFailure": null,
+    "exportFailure": null,
+    "compiledPresent": true,
+    "actual1730Edges": 0,
+    "actual1730Coverage": [
+      {
+        "SourceId": "skill.24241",
+        "EffectId": 1730,
+        "Name": "droneDmgBonus",
+        "Status": "resolved_no_targets",
+        "Reason": "Explicit combat drone operation/specialization damage adapter, selected by actual required skill.",
+        "MatchedTargets": 0
+      }
+    ],
+    "rootCount": 344,
+    "fullTracesAgree": true,
+    "observedBoundary": true
+  },
+  {
+    "id": "natural-level5",
+    "inputSha256": "b34dfad3e92830ed56fcfa9dd8602c3922654f192874b5120a968b57736ec187",
+    "publicAnalyzeExecuted": true,
+    "publicCompileExecuted": true,
+    "analyzeFailure": null,
+    "compileFailure": null,
+    "exportFailure": null,
+    "compiledPresent": true,
+    "actual1730Edges": 0,
+    "actual1730Coverage": [
+      {
+        "SourceId": "skill.24241",
+        "EffectId": 1730,
+        "Name": "droneDmgBonus",
+        "Status": "resolved_no_targets",
+        "Reason": "Explicit combat drone operation/specialization damage adapter, selected by actual required skill.",
+        "MatchedTargets": 0
+      }
+    ],
+    "rootCount": 344,
+    "fullTracesAgree": true,
+    "observedBoundary": true
+  }
+]

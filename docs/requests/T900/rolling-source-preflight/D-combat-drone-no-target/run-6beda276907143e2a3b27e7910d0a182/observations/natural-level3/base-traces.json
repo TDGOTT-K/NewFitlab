@@ -1,0 +1,5326 @@
+{
+  "charge.gun1/114": {
+    "Key": "charge.gun1/114",
+    "AttributeId": 114,
+    "Name": "emDamage",
+    "UnitId": 113,
+    "BaseValue": "0000000000000000",
+    "Origin": "typeDogma:178:114",
+    "Value": "0000000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "charge.gun1/116": {
+    "Key": "charge.gun1/116",
+    "AttributeId": 116,
+    "Name": "explosiveDamage",
+    "UnitId": 113,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "typeDogma:178:116",
+    "Value": "3ff0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "charge.gun1/117": {
+    "Key": "charge.gun1/117",
+    "AttributeId": 117,
+    "Name": "kineticDamage",
+    "UnitId": 113,
+    "BaseValue": "4010000000000000",
+    "Origin": "typeDogma:178:117",
+    "Value": "4010000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "charge.gun1/118": {
+    "Key": "charge.gun1/118",
+    "AttributeId": 118,
+    "Name": "thermalDamage",
+    "UnitId": 113,
+    "BaseValue": "0000000000000000",
+    "Origin": "typeDogma:178:118",
+    "Value": "0000000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "charge.gun1/120": {
+    "Key": "charge.gun1/120",
+    "AttributeId": 120,
+    "Name": "weaponRangeMultiplier",
+    "UnitId": 109,
+    "BaseValue": "3ff999999999999a",
+    "Origin": "typeDogma:178:120",
+    "Value": "3ff999999999999a",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "charge.gun1/124": {
+    "Key": "charge.gun1/124",
+    "AttributeId": 124,
+    "Name": "mainColor",
+    "UnitId": null,
+    "BaseValue": "414f253380000000",
+    "Origin": "typeDogma:178:124",
+    "Value": "414f253380000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "charge.gun1/128": {
+    "Key": "charge.gun1/128",
+    "AttributeId": 128,
+    "Name": "chargeSize",
+    "UnitId": 117,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "typeDogma:178:128",
+    "Value": "3ff0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "charge.gun1/137": {
+    "Key": "charge.gun1/137",
+    "AttributeId": 137,
+    "Name": "launcherGroup",
+    "UnitId": 115,
+    "BaseValue": "404b800000000000",
+    "Origin": "typeDogma:178:137",
+    "Value": "404b800000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "charge.gun1/161": {
+    "Key": "charge.gun1/161",
+    "AttributeId": 161,
+    "Name": "volume",
+    "UnitId": 9,
+    "BaseValue": "3f647ae147ae147b",
+    "Origin": "types:178:volume",
+    "Value": "3f647ae147ae147b",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "charge.gun1/244": {
+    "Key": "charge.gun1/244",
+    "AttributeId": 244,
+    "Name": "trackingSpeedMultiplier",
+    "UnitId": 104,
+    "BaseValue": "3ff0cccccccccccd",
+    "Origin": "typeDogma:178:244",
+    "Value": "3ff0cccccccccccd",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "charge.gun1/4": {
+    "Key": "charge.gun1/4",
+    "AttributeId": 4,
+    "Name": "mass",
+    "UnitId": 2,
+    "BaseValue": "3f847ae147ae147b",
+    "Origin": "types:178:mass",
+    "Value": "3f847ae147ae147b",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "charge.gun1/422": {
+    "Key": "charge.gun1/422",
+    "AttributeId": 422,
+    "Name": "techLevel",
+    "UnitId": 140,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "typeDogma:178:422",
+    "Value": "3ff0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "charge.gun1/779": {
+    "Key": "charge.gun1/779",
+    "AttributeId": 779,
+    "Name": "entityFlyRangeMultiplier",
+    "UnitId": null,
+    "BaseValue": "3ff999999999999a",
+    "Origin": "typeDogma:178:779",
+    "Value": "3ff999999999999a",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "charge.gun2/114": {
+    "Key": "charge.gun2/114",
+    "AttributeId": 114,
+    "Name": "emDamage",
+    "UnitId": 113,
+    "BaseValue": "0000000000000000",
+    "Origin": "typeDogma:178:114",
+    "Value": "0000000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "charge.gun2/116": {
+    "Key": "charge.gun2/116",
+    "AttributeId": 116,
+    "Name": "explosiveDamage",
+    "UnitId": 113,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "typeDogma:178:116",
+    "Value": "3ff0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "charge.gun2/117": {
+    "Key": "charge.gun2/117",
+    "AttributeId": 117,
+    "Name": "kineticDamage",
+    "UnitId": 113,
+    "BaseValue": "4010000000000000",
+    "Origin": "typeDogma:178:117",
+    "Value": "4010000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "charge.gun2/118": {
+    "Key": "charge.gun2/118",
+    "AttributeId": 118,
+    "Name": "thermalDamage",
+    "UnitId": 113,
+    "BaseValue": "0000000000000000",
+    "Origin": "typeDogma:178:118",
+    "Value": "0000000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "charge.gun2/120": {
+    "Key": "charge.gun2/120",
+    "AttributeId": 120,
+    "Name": "weaponRangeMultiplier",
+    "UnitId": 109,
+    "BaseValue": "3ff999999999999a",
+    "Origin": "typeDogma:178:120",
+    "Value": "3ff999999999999a",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "charge.gun2/124": {
+    "Key": "charge.gun2/124",
+    "AttributeId": 124,
+    "Name": "mainColor",
+    "UnitId": null,
+    "BaseValue": "414f253380000000",
+    "Origin": "typeDogma:178:124",
+    "Value": "414f253380000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "charge.gun2/128": {
+    "Key": "charge.gun2/128",
+    "AttributeId": 128,
+    "Name": "chargeSize",
+    "UnitId": 117,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "typeDogma:178:128",
+    "Value": "3ff0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "charge.gun2/137": {
+    "Key": "charge.gun2/137",
+    "AttributeId": 137,
+    "Name": "launcherGroup",
+    "UnitId": 115,
+    "BaseValue": "404b800000000000",
+    "Origin": "typeDogma:178:137",
+    "Value": "404b800000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "charge.gun2/161": {
+    "Key": "charge.gun2/161",
+    "AttributeId": 161,
+    "Name": "volume",
+    "UnitId": 9,
+    "BaseValue": "3f647ae147ae147b",
+    "Origin": "types:178:volume",
+    "Value": "3f647ae147ae147b",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "charge.gun2/244": {
+    "Key": "charge.gun2/244",
+    "AttributeId": 244,
+    "Name": "trackingSpeedMultiplier",
+    "UnitId": 104,
+    "BaseValue": "3ff0cccccccccccd",
+    "Origin": "typeDogma:178:244",
+    "Value": "3ff0cccccccccccd",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "charge.gun2/4": {
+    "Key": "charge.gun2/4",
+    "AttributeId": 4,
+    "Name": "mass",
+    "UnitId": 2,
+    "BaseValue": "3f847ae147ae147b",
+    "Origin": "types:178:mass",
+    "Value": "3f847ae147ae147b",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "charge.gun2/422": {
+    "Key": "charge.gun2/422",
+    "AttributeId": 422,
+    "Name": "techLevel",
+    "UnitId": 140,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "typeDogma:178:422",
+    "Value": "3ff0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "charge.gun2/779": {
+    "Key": "charge.gun2/779",
+    "AttributeId": 779,
+    "Name": "entityFlyRangeMultiplier",
+    "UnitId": null,
+    "BaseValue": "3ff999999999999a",
+    "Origin": "typeDogma:178:779",
+    "Value": "3ff999999999999a",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "charge.gun3/114": {
+    "Key": "charge.gun3/114",
+    "AttributeId": 114,
+    "Name": "emDamage",
+    "UnitId": 113,
+    "BaseValue": "0000000000000000",
+    "Origin": "typeDogma:178:114",
+    "Value": "0000000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "charge.gun3/116": {
+    "Key": "charge.gun3/116",
+    "AttributeId": 116,
+    "Name": "explosiveDamage",
+    "UnitId": 113,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "typeDogma:178:116",
+    "Value": "3ff0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "charge.gun3/117": {
+    "Key": "charge.gun3/117",
+    "AttributeId": 117,
+    "Name": "kineticDamage",
+    "UnitId": 113,
+    "BaseValue": "4010000000000000",
+    "Origin": "typeDogma:178:117",
+    "Value": "4010000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "charge.gun3/118": {
+    "Key": "charge.gun3/118",
+    "AttributeId": 118,
+    "Name": "thermalDamage",
+    "UnitId": 113,
+    "BaseValue": "0000000000000000",
+    "Origin": "typeDogma:178:118",
+    "Value": "0000000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "charge.gun3/120": {
+    "Key": "charge.gun3/120",
+    "AttributeId": 120,
+    "Name": "weaponRangeMultiplier",
+    "UnitId": 109,
+    "BaseValue": "3ff999999999999a",
+    "Origin": "typeDogma:178:120",
+    "Value": "3ff999999999999a",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "charge.gun3/124": {
+    "Key": "charge.gun3/124",
+    "AttributeId": 124,
+    "Name": "mainColor",
+    "UnitId": null,
+    "BaseValue": "414f253380000000",
+    "Origin": "typeDogma:178:124",
+    "Value": "414f253380000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "charge.gun3/128": {
+    "Key": "charge.gun3/128",
+    "AttributeId": 128,
+    "Name": "chargeSize",
+    "UnitId": 117,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "typeDogma:178:128",
+    "Value": "3ff0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "charge.gun3/137": {
+    "Key": "charge.gun3/137",
+    "AttributeId": 137,
+    "Name": "launcherGroup",
+    "UnitId": 115,
+    "BaseValue": "404b800000000000",
+    "Origin": "typeDogma:178:137",
+    "Value": "404b800000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "charge.gun3/161": {
+    "Key": "charge.gun3/161",
+    "AttributeId": 161,
+    "Name": "volume",
+    "UnitId": 9,
+    "BaseValue": "3f647ae147ae147b",
+    "Origin": "types:178:volume",
+    "Value": "3f647ae147ae147b",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "charge.gun3/244": {
+    "Key": "charge.gun3/244",
+    "AttributeId": 244,
+    "Name": "trackingSpeedMultiplier",
+    "UnitId": 104,
+    "BaseValue": "3ff0cccccccccccd",
+    "Origin": "typeDogma:178:244",
+    "Value": "3ff0cccccccccccd",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "charge.gun3/4": {
+    "Key": "charge.gun3/4",
+    "AttributeId": 4,
+    "Name": "mass",
+    "UnitId": 2,
+    "BaseValue": "3f847ae147ae147b",
+    "Origin": "types:178:mass",
+    "Value": "3f847ae147ae147b",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "charge.gun3/422": {
+    "Key": "charge.gun3/422",
+    "AttributeId": 422,
+    "Name": "techLevel",
+    "UnitId": 140,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "typeDogma:178:422",
+    "Value": "3ff0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "charge.gun3/779": {
+    "Key": "charge.gun3/779",
+    "AttributeId": 779,
+    "Name": "entityFlyRangeMultiplier",
+    "UnitId": null,
+    "BaseValue": "3ff999999999999a",
+    "Origin": "typeDogma:178:779",
+    "Value": "3ff999999999999a",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun1/1180": {
+    "Key": "module.gun1/1180",
+    "AttributeId": 1180,
+    "Name": "heatAbsorbtionRateModifier",
+    "UnitId": null,
+    "BaseValue": "3f847ae147ae147b",
+    "Origin": "typeDogma:484:1180",
+    "Value": "3f847ae147ae147b",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun1/1210": {
+    "Key": "module.gun1/1210",
+    "AttributeId": 1210,
+    "Name": "overloadDamageModifier",
+    "UnitId": 105,
+    "BaseValue": "402e000000000000",
+    "Origin": "typeDogma:484:1210",
+    "Value": "402e000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun1/1211": {
+    "Key": "module.gun1/1211",
+    "AttributeId": 1211,
+    "Name": "heatDamage",
+    "UnitId": 113,
+    "BaseValue": "3fe999999999999a",
+    "Origin": "typeDogma:484:1211",
+    "Value": "3fe999999999999a",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun1/1212": {
+    "Key": "module.gun1/1212",
+    "AttributeId": 1212,
+    "Name": "requiredThermoDynamicsSkill",
+    "UnitId": 140,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "typeDogma:484:1212",
+    "Value": "3ff0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun1/128": {
+    "Key": "module.gun1/128",
+    "AttributeId": 128,
+    "Name": "chargeSize",
+    "UnitId": 117,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "typeDogma:484:128",
+    "Value": "3ff0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun1/1544": {
+    "Key": "module.gun1/1544",
+    "AttributeId": 1544,
+    "Name": "maxGroupFitted",
+    "UnitId": null,
+    "BaseValue": "0000000000000000",
+    "Origin": "declared_dogma_default",
+    "Value": "0000000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun1/158": {
+    "Key": "module.gun1/158",
+    "AttributeId": 158,
+    "Name": "falloff",
+    "UnitId": 1,
+    "BaseValue": "40b0cc0000000000",
+    "Origin": "typeDogma:484:158",
+    "Value": "40b9320000000000",
+    "Dependencies": [
+      "ship/587"
+    ],
+    "Steps": [
+      {
+        "ModifierId": "ship.5779.0.module.gun1",
+        "EffectId": 5779,
+        "SourceId": "ship",
+        "Operation": 6,
+        "SourceValue": "4049000000000000",
+        "Penalty": "3ff0000000000000",
+        "Before": "40b0cc0000000000",
+        "After": "40b9320000000000"
+      }
+    ]
+  },
+  "module.gun1/160": {
+    "Key": "module.gun1/160",
+    "AttributeId": 160,
+    "Name": "trackingSpeed",
+    "UnitId": null,
+    "BaseValue": "407a100000000000",
+    "Origin": "typeDogma:484:160",
+    "Value": "407b5d999999999a",
+    "Dependencies": [
+      "charge.gun1/244"
+    ],
+    "Steps": [
+      {
+        "ModifierId": "charge.gun1.600.0.module.gun1",
+        "EffectId": 600,
+        "SourceId": "charge.gun1",
+        "Operation": 4,
+        "SourceValue": "3ff0cccccccccccd",
+        "Penalty": "3ff0000000000000",
+        "Before": "407a100000000000",
+        "After": "407b5d999999999a"
+      }
+    ]
+  },
+  "module.gun1/161": {
+    "Key": "module.gun1/161",
+    "AttributeId": 161,
+    "Name": "volume",
+    "UnitId": 9,
+    "BaseValue": "4014000000000000",
+    "Origin": "types:484:volume",
+    "Value": "4014000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun1/1768": {
+    "Key": "module.gun1/1768",
+    "AttributeId": 1768,
+    "Name": "typeColorScheme",
+    "UnitId": null,
+    "BaseValue": "40c6270000000000",
+    "Origin": "typeDogma:484:1768",
+    "Value": "40c6270000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun1/1795": {
+    "Key": "module.gun1/1795",
+    "AttributeId": 1795,
+    "Name": "reloadTime",
+    "UnitId": 101,
+    "BaseValue": "40c3880000000000",
+    "Origin": "typeDogma:484:1795",
+    "Value": "40c3880000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun1/182": {
+    "Key": "module.gun1/182",
+    "AttributeId": 182,
+    "Name": "requiredSkill1",
+    "UnitId": 116,
+    "BaseValue": "40a9cc0000000000",
+    "Origin": "typeDogma:484:182",
+    "Value": "40a9cc0000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun1/183": {
+    "Key": "module.gun1/183",
+    "AttributeId": 183,
+    "Name": "requiredSkill2",
+    "UnitId": 116,
+    "BaseValue": "40a9c80000000000",
+    "Origin": "typeDogma:484:183",
+    "Value": "40a9c80000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun1/277": {
+    "Key": "module.gun1/277",
+    "AttributeId": 277,
+    "Name": "requiredSkill1Level",
+    "UnitId": null,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "typeDogma:484:277",
+    "Value": "3ff0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun1/278": {
+    "Key": "module.gun1/278",
+    "AttributeId": 278,
+    "Name": "requiredSkill2Level",
+    "UnitId": null,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "typeDogma:484:278",
+    "Value": "3ff0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun1/30": {
+    "Key": "module.gun1/30",
+    "AttributeId": 30,
+    "Name": "power",
+    "UnitId": 107,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "typeDogma:484:30",
+    "Value": "3ff0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun1/324": {
+    "Key": "module.gun1/324",
+    "AttributeId": 324,
+    "Name": "barrageDmgMutator",
+    "UnitId": null,
+    "BaseValue": "0000000000000000",
+    "Origin": "declared_dogma_default",
+    "Value": "0000000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun1/325": {
+    "Key": "module.gun1/325",
+    "AttributeId": 325,
+    "Name": "barrageFalloffMutator",
+    "UnitId": null,
+    "BaseValue": "0000000000000000",
+    "Origin": "declared_dogma_default",
+    "Value": "0000000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun1/326": {
+    "Key": "module.gun1/326",
+    "AttributeId": 326,
+    "Name": "barrageDmgMultiplier",
+    "UnitId": null,
+    "BaseValue": "0000000000000000",
+    "Origin": "declared_dogma_default",
+    "Value": "4009610a3d70a3d7",
+    "Dependencies": [
+      "module.gun1/324",
+      "module.gun1/64"
+    ],
+    "Steps": [
+      {
+        "ModifierId": "module.gun1.253.0.module.gun1",
+        "EffectId": 253,
+        "SourceId": "module.gun1",
+        "Operation": -1,
+        "SourceValue": "4009610a3d70a3d7",
+        "Penalty": "3ff0000000000000",
+        "Before": "0000000000000000",
+        "After": "4009610a3d70a3d7"
+      },
+      {
+        "ModifierId": "module.gun1.253.1.module.gun1",
+        "EffectId": 253,
+        "SourceId": "module.gun1",
+        "Operation": 6,
+        "SourceValue": "0000000000000000",
+        "Penalty": "3ff0000000000000",
+        "Before": "4009610a3d70a3d7",
+        "After": "4009610a3d70a3d7"
+      }
+    ]
+  },
+  "module.gun1/328": {
+    "Key": "module.gun1/328",
+    "AttributeId": 328,
+    "Name": "barrageFalloff",
+    "UnitId": null,
+    "BaseValue": "4052c00000000000",
+    "Origin": "declared_dogma_default",
+    "Value": "40b9320000000000",
+    "Dependencies": [
+      "module.gun1/158",
+      "module.gun1/325"
+    ],
+    "Steps": [
+      {
+        "ModifierId": "module.gun1.254.0.module.gun1",
+        "EffectId": 254,
+        "SourceId": "module.gun1",
+        "Operation": -1,
+        "SourceValue": "40b9320000000000",
+        "Penalty": "3ff0000000000000",
+        "Before": "4052c00000000000",
+        "After": "40b9320000000000"
+      },
+      {
+        "ModifierId": "module.gun1.254.1.module.gun1",
+        "EffectId": 254,
+        "SourceId": "module.gun1",
+        "Operation": 6,
+        "SourceValue": "0000000000000000",
+        "Penalty": "3ff0000000000000",
+        "Before": "40b9320000000000",
+        "After": "40b9320000000000"
+      }
+    ]
+  },
+  "module.gun1/38": {
+    "Key": "module.gun1/38",
+    "AttributeId": 38,
+    "Name": "capacity",
+    "UnitId": 9,
+    "BaseValue": "3fe0000000000000",
+    "Origin": "types:484:capacity",
+    "Value": "3fe0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun1/4": {
+    "Key": "module.gun1/4",
+    "AttributeId": 4,
+    "Name": "mass",
+    "UnitId": 2,
+    "BaseValue": "407f400000000000",
+    "Origin": "types:484:mass",
+    "Value": "407f400000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun1/416": {
+    "Key": "module.gun1/416",
+    "AttributeId": 416,
+    "Name": "entityFlyRange",
+    "UnitId": null,
+    "BaseValue": "407f400000000000",
+    "Origin": "declared_dogma_default",
+    "Value": "4089000000000000",
+    "Dependencies": [
+      "charge.gun1/779"
+    ],
+    "Steps": [
+      {
+        "ModifierId": "charge.gun1.1173.0.module.gun1",
+        "EffectId": 1173,
+        "SourceId": "charge.gun1",
+        "Operation": 0,
+        "SourceValue": "3ff999999999999a",
+        "Penalty": "3ff0000000000000",
+        "Before": "407f400000000000",
+        "After": "4089000000000000"
+      }
+    ]
+  },
+  "module.gun1/422": {
+    "Key": "module.gun1/422",
+    "AttributeId": 422,
+    "Name": "techLevel",
+    "UnitId": 140,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "typeDogma:484:422",
+    "Value": "3ff0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun1/47": {
+    "Key": "module.gun1/47",
+    "AttributeId": 47,
+    "Name": "slots",
+    "UnitId": null,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "typeDogma:484:47",
+    "Value": "3ff0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun1/50": {
+    "Key": "module.gun1/50",
+    "AttributeId": 50,
+    "Name": "cpu",
+    "UnitId": 106,
+    "BaseValue": "4008000000000000",
+    "Origin": "typeDogma:484:50",
+    "Value": "4002000000000000",
+    "Dependencies": [
+      "skill.3318/310"
+    ],
+    "Steps": [
+      {
+        "ModifierId": "skill.3318.581.0.module.gun1",
+        "EffectId": 581,
+        "SourceId": "skill.3318",
+        "Operation": 6,
+        "SourceValue": "c039000000000000",
+        "Penalty": "3ff0000000000000",
+        "Before": "4008000000000000",
+        "After": "4002000000000000"
+      }
+    ]
+  },
+  "module.gun1/51": {
+    "Key": "module.gun1/51",
+    "AttributeId": 51,
+    "Name": "speed",
+    "UnitId": 101,
+    "BaseValue": "40a7700000000000",
+    "Origin": "typeDogma:484:51",
+    "Value": "4093680000000000",
+    "Dependencies": [
+      "module.gyro1/204",
+      "ship/460",
+      "skill.3300/441",
+      "skill.3310/293"
+    ],
+    "Steps": [
+      {
+        "ModifierId": "module.gyro1.89.0.module.gun1",
+        "EffectId": 89,
+        "SourceId": "module.gyro1",
+        "Operation": 4,
+        "SourceValue": "3fed70a3d70a3d71",
+        "Penalty": "3ff0000000000000",
+        "Before": "40a7700000000000",
+        "After": "40a5900000000000"
+      },
+      {
+        "ModifierId": "ship.7248.0.module.gun1",
+        "EffectId": 7248,
+        "SourceId": "ship",
+        "Operation": 6,
+        "SourceValue": "c042c00000000000",
+        "Penalty": "3ff0000000000000",
+        "Before": "40a5900000000000",
+        "After": "409af40000000000"
+      },
+      {
+        "ModifierId": "skill.3300.414.0.module.gun1",
+        "EffectId": 414,
+        "SourceId": "skill.3300",
+        "Operation": 6,
+        "SourceValue": "c024000000000000",
+        "Penalty": "3ff0000000000000",
+        "Before": "409af40000000000",
+        "After": "4098420000000000"
+      },
+      {
+        "ModifierId": "skill.3310.582.0.module.gun1",
+        "EffectId": 582,
+        "SourceId": "skill.3310",
+        "Operation": 6,
+        "SourceValue": "c034000000000000",
+        "Penalty": "3ff0000000000000",
+        "Before": "4098420000000000",
+        "After": "4093680000000000"
+      }
+    ]
+  },
+  "module.gun1/54": {
+    "Key": "module.gun1/54",
+    "AttributeId": 54,
+    "Name": "maxRange",
+    "UnitId": 1,
+    "BaseValue": "4089000000000000",
+    "Origin": "typeDogma:484:54",
+    "Value": "4094000000000000",
+    "Dependencies": [
+      "charge.gun1/120"
+    ],
+    "Steps": [
+      {
+        "ModifierId": "charge.gun1.596.0.module.gun1",
+        "EffectId": 596,
+        "SourceId": "charge.gun1",
+        "Operation": 0,
+        "SourceValue": "3ff999999999999a",
+        "Penalty": "3ff0000000000000",
+        "Before": "4089000000000000",
+        "After": "4094000000000000"
+      }
+    ]
+  },
+  "module.gun1/56": {
+    "Key": "module.gun1/56",
+    "AttributeId": 56,
+    "Name": "chargeRate",
+    "UnitId": null,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "typeDogma:484:56",
+    "Value": "3ff0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun1/6": {
+    "Key": "module.gun1/6",
+    "AttributeId": 6,
+    "Name": "capacitorNeed",
+    "UnitId": 114,
+    "BaseValue": "0000000000000000",
+    "Origin": "typeDogma:484:6",
+    "Value": "0000000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun1/604": {
+    "Key": "module.gun1/604",
+    "AttributeId": 604,
+    "Name": "chargeGroup1",
+    "UnitId": 115,
+    "BaseValue": "4054c00000000000",
+    "Origin": "typeDogma:484:604",
+    "Value": "4054c00000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun1/620": {
+    "Key": "module.gun1/620",
+    "AttributeId": 620,
+    "Name": "optimalSigRadius",
+    "UnitId": 1,
+    "BaseValue": "40e3880000000000",
+    "Origin": "typeDogma:484:620",
+    "Value": "40e3880000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun1/63": {
+    "Key": "module.gun1/63",
+    "AttributeId": 63,
+    "Name": "accuracyBonus",
+    "UnitId": null,
+    "BaseValue": "0000000000000000",
+    "Origin": "typeDogma:484:63",
+    "Value": "0000000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun1/633": {
+    "Key": "module.gun1/633",
+    "AttributeId": 633,
+    "Name": "metaLevelOld",
+    "UnitId": 140,
+    "BaseValue": "0000000000000000",
+    "Origin": "typeDogma:484:633",
+    "Value": "0000000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun1/64": {
+    "Key": "module.gun1/64",
+    "AttributeId": 64,
+    "Name": "damageMultiplier",
+    "UnitId": 104,
+    "BaseValue": "4000800000000000",
+    "Origin": "typeDogma:484:64",
+    "Value": "4009610a3d70a3d7",
+    "Dependencies": [
+      "module.gyro1/64",
+      "skill.3302/292",
+      "skill.3315/292"
+    ],
+    "Steps": [
+      {
+        "ModifierId": "module.gyro1.92.0.module.gun1",
+        "EffectId": 92,
+        "SourceId": "module.gyro1",
+        "Operation": 4,
+        "SourceValue": "3ff11eb851eb851f",
+        "Penalty": "3ff0000000000000",
+        "Before": "4000800000000000",
+        "After": "4001a7ae147ae148"
+      },
+      {
+        "ModifierId": "skill.3302.174.0.module.gun1",
+        "EffectId": 174,
+        "SourceId": "skill.3302",
+        "Operation": 6,
+        "SourceValue": "4039000000000000",
+        "Penalty": "3ff0000000000000",
+        "Before": "4001a7ae147ae148",
+        "After": "400611999999999a"
+      },
+      {
+        "ModifierId": "skill.3315.588.0.module.gun1",
+        "EffectId": 588,
+        "SourceId": "skill.3315",
+        "Operation": 6,
+        "SourceValue": "402e000000000000",
+        "Penalty": "3ff0000000000000",
+        "Before": "400611999999999a",
+        "After": "4009610a3d70a3d7"
+      }
+    ]
+  },
+  "module.gun1/9": {
+    "Key": "module.gun1/9",
+    "AttributeId": 9,
+    "Name": "hp",
+    "UnitId": 113,
+    "BaseValue": "4044000000000000",
+    "Origin": "typeDogma:484:9",
+    "Value": "4044000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun1/978": {
+    "Key": "module.gun1/978",
+    "AttributeId": 978,
+    "Name": "maxGroupOnline",
+    "UnitId": null,
+    "BaseValue": "0000000000000000",
+    "Origin": "declared_dogma_default",
+    "Value": "0000000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun2/1180": {
+    "Key": "module.gun2/1180",
+    "AttributeId": 1180,
+    "Name": "heatAbsorbtionRateModifier",
+    "UnitId": null,
+    "BaseValue": "3f847ae147ae147b",
+    "Origin": "typeDogma:484:1180",
+    "Value": "3f847ae147ae147b",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun2/1210": {
+    "Key": "module.gun2/1210",
+    "AttributeId": 1210,
+    "Name": "overloadDamageModifier",
+    "UnitId": 105,
+    "BaseValue": "402e000000000000",
+    "Origin": "typeDogma:484:1210",
+    "Value": "402e000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun2/1211": {
+    "Key": "module.gun2/1211",
+    "AttributeId": 1211,
+    "Name": "heatDamage",
+    "UnitId": 113,
+    "BaseValue": "3fe999999999999a",
+    "Origin": "typeDogma:484:1211",
+    "Value": "3fe999999999999a",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun2/1212": {
+    "Key": "module.gun2/1212",
+    "AttributeId": 1212,
+    "Name": "requiredThermoDynamicsSkill",
+    "UnitId": 140,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "typeDogma:484:1212",
+    "Value": "3ff0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun2/128": {
+    "Key": "module.gun2/128",
+    "AttributeId": 128,
+    "Name": "chargeSize",
+    "UnitId": 117,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "typeDogma:484:128",
+    "Value": "3ff0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun2/1544": {
+    "Key": "module.gun2/1544",
+    "AttributeId": 1544,
+    "Name": "maxGroupFitted",
+    "UnitId": null,
+    "BaseValue": "0000000000000000",
+    "Origin": "declared_dogma_default",
+    "Value": "0000000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun2/158": {
+    "Key": "module.gun2/158",
+    "AttributeId": 158,
+    "Name": "falloff",
+    "UnitId": 1,
+    "BaseValue": "40b0cc0000000000",
+    "Origin": "typeDogma:484:158",
+    "Value": "40b9320000000000",
+    "Dependencies": [
+      "ship/587"
+    ],
+    "Steps": [
+      {
+        "ModifierId": "ship.5779.0.module.gun2",
+        "EffectId": 5779,
+        "SourceId": "ship",
+        "Operation": 6,
+        "SourceValue": "4049000000000000",
+        "Penalty": "3ff0000000000000",
+        "Before": "40b0cc0000000000",
+        "After": "40b9320000000000"
+      }
+    ]
+  },
+  "module.gun2/160": {
+    "Key": "module.gun2/160",
+    "AttributeId": 160,
+    "Name": "trackingSpeed",
+    "UnitId": null,
+    "BaseValue": "407a100000000000",
+    "Origin": "typeDogma:484:160",
+    "Value": "407b5d999999999a",
+    "Dependencies": [
+      "charge.gun2/244"
+    ],
+    "Steps": [
+      {
+        "ModifierId": "charge.gun2.600.0.module.gun2",
+        "EffectId": 600,
+        "SourceId": "charge.gun2",
+        "Operation": 4,
+        "SourceValue": "3ff0cccccccccccd",
+        "Penalty": "3ff0000000000000",
+        "Before": "407a100000000000",
+        "After": "407b5d999999999a"
+      }
+    ]
+  },
+  "module.gun2/161": {
+    "Key": "module.gun2/161",
+    "AttributeId": 161,
+    "Name": "volume",
+    "UnitId": 9,
+    "BaseValue": "4014000000000000",
+    "Origin": "types:484:volume",
+    "Value": "4014000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun2/1768": {
+    "Key": "module.gun2/1768",
+    "AttributeId": 1768,
+    "Name": "typeColorScheme",
+    "UnitId": null,
+    "BaseValue": "40c6270000000000",
+    "Origin": "typeDogma:484:1768",
+    "Value": "40c6270000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun2/1795": {
+    "Key": "module.gun2/1795",
+    "AttributeId": 1795,
+    "Name": "reloadTime",
+    "UnitId": 101,
+    "BaseValue": "40c3880000000000",
+    "Origin": "typeDogma:484:1795",
+    "Value": "40c3880000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun2/182": {
+    "Key": "module.gun2/182",
+    "AttributeId": 182,
+    "Name": "requiredSkill1",
+    "UnitId": 116,
+    "BaseValue": "40a9cc0000000000",
+    "Origin": "typeDogma:484:182",
+    "Value": "40a9cc0000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun2/183": {
+    "Key": "module.gun2/183",
+    "AttributeId": 183,
+    "Name": "requiredSkill2",
+    "UnitId": 116,
+    "BaseValue": "40a9c80000000000",
+    "Origin": "typeDogma:484:183",
+    "Value": "40a9c80000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun2/277": {
+    "Key": "module.gun2/277",
+    "AttributeId": 277,
+    "Name": "requiredSkill1Level",
+    "UnitId": null,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "typeDogma:484:277",
+    "Value": "3ff0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun2/278": {
+    "Key": "module.gun2/278",
+    "AttributeId": 278,
+    "Name": "requiredSkill2Level",
+    "UnitId": null,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "typeDogma:484:278",
+    "Value": "3ff0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun2/30": {
+    "Key": "module.gun2/30",
+    "AttributeId": 30,
+    "Name": "power",
+    "UnitId": 107,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "typeDogma:484:30",
+    "Value": "3ff0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun2/324": {
+    "Key": "module.gun2/324",
+    "AttributeId": 324,
+    "Name": "barrageDmgMutator",
+    "UnitId": null,
+    "BaseValue": "0000000000000000",
+    "Origin": "declared_dogma_default",
+    "Value": "0000000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun2/325": {
+    "Key": "module.gun2/325",
+    "AttributeId": 325,
+    "Name": "barrageFalloffMutator",
+    "UnitId": null,
+    "BaseValue": "0000000000000000",
+    "Origin": "declared_dogma_default",
+    "Value": "0000000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun2/326": {
+    "Key": "module.gun2/326",
+    "AttributeId": 326,
+    "Name": "barrageDmgMultiplier",
+    "UnitId": null,
+    "BaseValue": "0000000000000000",
+    "Origin": "declared_dogma_default",
+    "Value": "4009610a3d70a3d7",
+    "Dependencies": [
+      "module.gun2/324",
+      "module.gun2/64"
+    ],
+    "Steps": [
+      {
+        "ModifierId": "module.gun2.253.0.module.gun2",
+        "EffectId": 253,
+        "SourceId": "module.gun2",
+        "Operation": -1,
+        "SourceValue": "4009610a3d70a3d7",
+        "Penalty": "3ff0000000000000",
+        "Before": "0000000000000000",
+        "After": "4009610a3d70a3d7"
+      },
+      {
+        "ModifierId": "module.gun2.253.1.module.gun2",
+        "EffectId": 253,
+        "SourceId": "module.gun2",
+        "Operation": 6,
+        "SourceValue": "0000000000000000",
+        "Penalty": "3ff0000000000000",
+        "Before": "4009610a3d70a3d7",
+        "After": "4009610a3d70a3d7"
+      }
+    ]
+  },
+  "module.gun2/328": {
+    "Key": "module.gun2/328",
+    "AttributeId": 328,
+    "Name": "barrageFalloff",
+    "UnitId": null,
+    "BaseValue": "4052c00000000000",
+    "Origin": "declared_dogma_default",
+    "Value": "40b9320000000000",
+    "Dependencies": [
+      "module.gun2/158",
+      "module.gun2/325"
+    ],
+    "Steps": [
+      {
+        "ModifierId": "module.gun2.254.0.module.gun2",
+        "EffectId": 254,
+        "SourceId": "module.gun2",
+        "Operation": -1,
+        "SourceValue": "40b9320000000000",
+        "Penalty": "3ff0000000000000",
+        "Before": "4052c00000000000",
+        "After": "40b9320000000000"
+      },
+      {
+        "ModifierId": "module.gun2.254.1.module.gun2",
+        "EffectId": 254,
+        "SourceId": "module.gun2",
+        "Operation": 6,
+        "SourceValue": "0000000000000000",
+        "Penalty": "3ff0000000000000",
+        "Before": "40b9320000000000",
+        "After": "40b9320000000000"
+      }
+    ]
+  },
+  "module.gun2/38": {
+    "Key": "module.gun2/38",
+    "AttributeId": 38,
+    "Name": "capacity",
+    "UnitId": 9,
+    "BaseValue": "3fe0000000000000",
+    "Origin": "types:484:capacity",
+    "Value": "3fe0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun2/4": {
+    "Key": "module.gun2/4",
+    "AttributeId": 4,
+    "Name": "mass",
+    "UnitId": 2,
+    "BaseValue": "407f400000000000",
+    "Origin": "types:484:mass",
+    "Value": "407f400000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun2/416": {
+    "Key": "module.gun2/416",
+    "AttributeId": 416,
+    "Name": "entityFlyRange",
+    "UnitId": null,
+    "BaseValue": "407f400000000000",
+    "Origin": "declared_dogma_default",
+    "Value": "4089000000000000",
+    "Dependencies": [
+      "charge.gun2/779"
+    ],
+    "Steps": [
+      {
+        "ModifierId": "charge.gun2.1173.0.module.gun2",
+        "EffectId": 1173,
+        "SourceId": "charge.gun2",
+        "Operation": 0,
+        "SourceValue": "3ff999999999999a",
+        "Penalty": "3ff0000000000000",
+        "Before": "407f400000000000",
+        "After": "4089000000000000"
+      }
+    ]
+  },
+  "module.gun2/422": {
+    "Key": "module.gun2/422",
+    "AttributeId": 422,
+    "Name": "techLevel",
+    "UnitId": 140,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "typeDogma:484:422",
+    "Value": "3ff0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun2/47": {
+    "Key": "module.gun2/47",
+    "AttributeId": 47,
+    "Name": "slots",
+    "UnitId": null,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "typeDogma:484:47",
+    "Value": "3ff0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun2/50": {
+    "Key": "module.gun2/50",
+    "AttributeId": 50,
+    "Name": "cpu",
+    "UnitId": 106,
+    "BaseValue": "4008000000000000",
+    "Origin": "typeDogma:484:50",
+    "Value": "4002000000000000",
+    "Dependencies": [
+      "skill.3318/310"
+    ],
+    "Steps": [
+      {
+        "ModifierId": "skill.3318.581.0.module.gun2",
+        "EffectId": 581,
+        "SourceId": "skill.3318",
+        "Operation": 6,
+        "SourceValue": "c039000000000000",
+        "Penalty": "3ff0000000000000",
+        "Before": "4008000000000000",
+        "After": "4002000000000000"
+      }
+    ]
+  },
+  "module.gun2/51": {
+    "Key": "module.gun2/51",
+    "AttributeId": 51,
+    "Name": "speed",
+    "UnitId": 101,
+    "BaseValue": "40a7700000000000",
+    "Origin": "typeDogma:484:51",
+    "Value": "4093680000000000",
+    "Dependencies": [
+      "module.gyro1/204",
+      "ship/460",
+      "skill.3300/441",
+      "skill.3310/293"
+    ],
+    "Steps": [
+      {
+        "ModifierId": "module.gyro1.89.0.module.gun2",
+        "EffectId": 89,
+        "SourceId": "module.gyro1",
+        "Operation": 4,
+        "SourceValue": "3fed70a3d70a3d71",
+        "Penalty": "3ff0000000000000",
+        "Before": "40a7700000000000",
+        "After": "40a5900000000000"
+      },
+      {
+        "ModifierId": "ship.7248.0.module.gun2",
+        "EffectId": 7248,
+        "SourceId": "ship",
+        "Operation": 6,
+        "SourceValue": "c042c00000000000",
+        "Penalty": "3ff0000000000000",
+        "Before": "40a5900000000000",
+        "After": "409af40000000000"
+      },
+      {
+        "ModifierId": "skill.3300.414.0.module.gun2",
+        "EffectId": 414,
+        "SourceId": "skill.3300",
+        "Operation": 6,
+        "SourceValue": "c024000000000000",
+        "Penalty": "3ff0000000000000",
+        "Before": "409af40000000000",
+        "After": "4098420000000000"
+      },
+      {
+        "ModifierId": "skill.3310.582.0.module.gun2",
+        "EffectId": 582,
+        "SourceId": "skill.3310",
+        "Operation": 6,
+        "SourceValue": "c034000000000000",
+        "Penalty": "3ff0000000000000",
+        "Before": "4098420000000000",
+        "After": "4093680000000000"
+      }
+    ]
+  },
+  "module.gun2/54": {
+    "Key": "module.gun2/54",
+    "AttributeId": 54,
+    "Name": "maxRange",
+    "UnitId": 1,
+    "BaseValue": "4089000000000000",
+    "Origin": "typeDogma:484:54",
+    "Value": "4094000000000000",
+    "Dependencies": [
+      "charge.gun2/120"
+    ],
+    "Steps": [
+      {
+        "ModifierId": "charge.gun2.596.0.module.gun2",
+        "EffectId": 596,
+        "SourceId": "charge.gun2",
+        "Operation": 0,
+        "SourceValue": "3ff999999999999a",
+        "Penalty": "3ff0000000000000",
+        "Before": "4089000000000000",
+        "After": "4094000000000000"
+      }
+    ]
+  },
+  "module.gun2/56": {
+    "Key": "module.gun2/56",
+    "AttributeId": 56,
+    "Name": "chargeRate",
+    "UnitId": null,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "typeDogma:484:56",
+    "Value": "3ff0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun2/6": {
+    "Key": "module.gun2/6",
+    "AttributeId": 6,
+    "Name": "capacitorNeed",
+    "UnitId": 114,
+    "BaseValue": "0000000000000000",
+    "Origin": "typeDogma:484:6",
+    "Value": "0000000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun2/604": {
+    "Key": "module.gun2/604",
+    "AttributeId": 604,
+    "Name": "chargeGroup1",
+    "UnitId": 115,
+    "BaseValue": "4054c00000000000",
+    "Origin": "typeDogma:484:604",
+    "Value": "4054c00000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun2/620": {
+    "Key": "module.gun2/620",
+    "AttributeId": 620,
+    "Name": "optimalSigRadius",
+    "UnitId": 1,
+    "BaseValue": "40e3880000000000",
+    "Origin": "typeDogma:484:620",
+    "Value": "40e3880000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun2/63": {
+    "Key": "module.gun2/63",
+    "AttributeId": 63,
+    "Name": "accuracyBonus",
+    "UnitId": null,
+    "BaseValue": "0000000000000000",
+    "Origin": "typeDogma:484:63",
+    "Value": "0000000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun2/633": {
+    "Key": "module.gun2/633",
+    "AttributeId": 633,
+    "Name": "metaLevelOld",
+    "UnitId": 140,
+    "BaseValue": "0000000000000000",
+    "Origin": "typeDogma:484:633",
+    "Value": "0000000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun2/64": {
+    "Key": "module.gun2/64",
+    "AttributeId": 64,
+    "Name": "damageMultiplier",
+    "UnitId": 104,
+    "BaseValue": "4000800000000000",
+    "Origin": "typeDogma:484:64",
+    "Value": "4009610a3d70a3d7",
+    "Dependencies": [
+      "module.gyro1/64",
+      "skill.3302/292",
+      "skill.3315/292"
+    ],
+    "Steps": [
+      {
+        "ModifierId": "module.gyro1.92.0.module.gun2",
+        "EffectId": 92,
+        "SourceId": "module.gyro1",
+        "Operation": 4,
+        "SourceValue": "3ff11eb851eb851f",
+        "Penalty": "3ff0000000000000",
+        "Before": "4000800000000000",
+        "After": "4001a7ae147ae148"
+      },
+      {
+        "ModifierId": "skill.3302.174.0.module.gun2",
+        "EffectId": 174,
+        "SourceId": "skill.3302",
+        "Operation": 6,
+        "SourceValue": "4039000000000000",
+        "Penalty": "3ff0000000000000",
+        "Before": "4001a7ae147ae148",
+        "After": "400611999999999a"
+      },
+      {
+        "ModifierId": "skill.3315.588.0.module.gun2",
+        "EffectId": 588,
+        "SourceId": "skill.3315",
+        "Operation": 6,
+        "SourceValue": "402e000000000000",
+        "Penalty": "3ff0000000000000",
+        "Before": "400611999999999a",
+        "After": "4009610a3d70a3d7"
+      }
+    ]
+  },
+  "module.gun2/9": {
+    "Key": "module.gun2/9",
+    "AttributeId": 9,
+    "Name": "hp",
+    "UnitId": 113,
+    "BaseValue": "4044000000000000",
+    "Origin": "typeDogma:484:9",
+    "Value": "4044000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun2/978": {
+    "Key": "module.gun2/978",
+    "AttributeId": 978,
+    "Name": "maxGroupOnline",
+    "UnitId": null,
+    "BaseValue": "0000000000000000",
+    "Origin": "declared_dogma_default",
+    "Value": "0000000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun3/1180": {
+    "Key": "module.gun3/1180",
+    "AttributeId": 1180,
+    "Name": "heatAbsorbtionRateModifier",
+    "UnitId": null,
+    "BaseValue": "3f847ae147ae147b",
+    "Origin": "typeDogma:484:1180",
+    "Value": "3f847ae147ae147b",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun3/1210": {
+    "Key": "module.gun3/1210",
+    "AttributeId": 1210,
+    "Name": "overloadDamageModifier",
+    "UnitId": 105,
+    "BaseValue": "402e000000000000",
+    "Origin": "typeDogma:484:1210",
+    "Value": "402e000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun3/1211": {
+    "Key": "module.gun3/1211",
+    "AttributeId": 1211,
+    "Name": "heatDamage",
+    "UnitId": 113,
+    "BaseValue": "3fe999999999999a",
+    "Origin": "typeDogma:484:1211",
+    "Value": "3fe999999999999a",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun3/1212": {
+    "Key": "module.gun3/1212",
+    "AttributeId": 1212,
+    "Name": "requiredThermoDynamicsSkill",
+    "UnitId": 140,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "typeDogma:484:1212",
+    "Value": "3ff0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun3/128": {
+    "Key": "module.gun3/128",
+    "AttributeId": 128,
+    "Name": "chargeSize",
+    "UnitId": 117,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "typeDogma:484:128",
+    "Value": "3ff0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun3/1544": {
+    "Key": "module.gun3/1544",
+    "AttributeId": 1544,
+    "Name": "maxGroupFitted",
+    "UnitId": null,
+    "BaseValue": "0000000000000000",
+    "Origin": "declared_dogma_default",
+    "Value": "0000000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun3/158": {
+    "Key": "module.gun3/158",
+    "AttributeId": 158,
+    "Name": "falloff",
+    "UnitId": 1,
+    "BaseValue": "40b0cc0000000000",
+    "Origin": "typeDogma:484:158",
+    "Value": "40b9320000000000",
+    "Dependencies": [
+      "ship/587"
+    ],
+    "Steps": [
+      {
+        "ModifierId": "ship.5779.0.module.gun3",
+        "EffectId": 5779,
+        "SourceId": "ship",
+        "Operation": 6,
+        "SourceValue": "4049000000000000",
+        "Penalty": "3ff0000000000000",
+        "Before": "40b0cc0000000000",
+        "After": "40b9320000000000"
+      }
+    ]
+  },
+  "module.gun3/160": {
+    "Key": "module.gun3/160",
+    "AttributeId": 160,
+    "Name": "trackingSpeed",
+    "UnitId": null,
+    "BaseValue": "407a100000000000",
+    "Origin": "typeDogma:484:160",
+    "Value": "407b5d999999999a",
+    "Dependencies": [
+      "charge.gun3/244"
+    ],
+    "Steps": [
+      {
+        "ModifierId": "charge.gun3.600.0.module.gun3",
+        "EffectId": 600,
+        "SourceId": "charge.gun3",
+        "Operation": 4,
+        "SourceValue": "3ff0cccccccccccd",
+        "Penalty": "3ff0000000000000",
+        "Before": "407a100000000000",
+        "After": "407b5d999999999a"
+      }
+    ]
+  },
+  "module.gun3/161": {
+    "Key": "module.gun3/161",
+    "AttributeId": 161,
+    "Name": "volume",
+    "UnitId": 9,
+    "BaseValue": "4014000000000000",
+    "Origin": "types:484:volume",
+    "Value": "4014000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun3/1768": {
+    "Key": "module.gun3/1768",
+    "AttributeId": 1768,
+    "Name": "typeColorScheme",
+    "UnitId": null,
+    "BaseValue": "40c6270000000000",
+    "Origin": "typeDogma:484:1768",
+    "Value": "40c6270000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun3/1795": {
+    "Key": "module.gun3/1795",
+    "AttributeId": 1795,
+    "Name": "reloadTime",
+    "UnitId": 101,
+    "BaseValue": "40c3880000000000",
+    "Origin": "typeDogma:484:1795",
+    "Value": "40c3880000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun3/182": {
+    "Key": "module.gun3/182",
+    "AttributeId": 182,
+    "Name": "requiredSkill1",
+    "UnitId": 116,
+    "BaseValue": "40a9cc0000000000",
+    "Origin": "typeDogma:484:182",
+    "Value": "40a9cc0000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun3/183": {
+    "Key": "module.gun3/183",
+    "AttributeId": 183,
+    "Name": "requiredSkill2",
+    "UnitId": 116,
+    "BaseValue": "40a9c80000000000",
+    "Origin": "typeDogma:484:183",
+    "Value": "40a9c80000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun3/277": {
+    "Key": "module.gun3/277",
+    "AttributeId": 277,
+    "Name": "requiredSkill1Level",
+    "UnitId": null,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "typeDogma:484:277",
+    "Value": "3ff0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun3/278": {
+    "Key": "module.gun3/278",
+    "AttributeId": 278,
+    "Name": "requiredSkill2Level",
+    "UnitId": null,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "typeDogma:484:278",
+    "Value": "3ff0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun3/30": {
+    "Key": "module.gun3/30",
+    "AttributeId": 30,
+    "Name": "power",
+    "UnitId": 107,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "typeDogma:484:30",
+    "Value": "3ff0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun3/324": {
+    "Key": "module.gun3/324",
+    "AttributeId": 324,
+    "Name": "barrageDmgMutator",
+    "UnitId": null,
+    "BaseValue": "0000000000000000",
+    "Origin": "declared_dogma_default",
+    "Value": "0000000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun3/325": {
+    "Key": "module.gun3/325",
+    "AttributeId": 325,
+    "Name": "barrageFalloffMutator",
+    "UnitId": null,
+    "BaseValue": "0000000000000000",
+    "Origin": "declared_dogma_default",
+    "Value": "0000000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun3/326": {
+    "Key": "module.gun3/326",
+    "AttributeId": 326,
+    "Name": "barrageDmgMultiplier",
+    "UnitId": null,
+    "BaseValue": "0000000000000000",
+    "Origin": "declared_dogma_default",
+    "Value": "4009610a3d70a3d7",
+    "Dependencies": [
+      "module.gun3/324",
+      "module.gun3/64"
+    ],
+    "Steps": [
+      {
+        "ModifierId": "module.gun3.253.0.module.gun3",
+        "EffectId": 253,
+        "SourceId": "module.gun3",
+        "Operation": -1,
+        "SourceValue": "4009610a3d70a3d7",
+        "Penalty": "3ff0000000000000",
+        "Before": "0000000000000000",
+        "After": "4009610a3d70a3d7"
+      },
+      {
+        "ModifierId": "module.gun3.253.1.module.gun3",
+        "EffectId": 253,
+        "SourceId": "module.gun3",
+        "Operation": 6,
+        "SourceValue": "0000000000000000",
+        "Penalty": "3ff0000000000000",
+        "Before": "4009610a3d70a3d7",
+        "After": "4009610a3d70a3d7"
+      }
+    ]
+  },
+  "module.gun3/328": {
+    "Key": "module.gun3/328",
+    "AttributeId": 328,
+    "Name": "barrageFalloff",
+    "UnitId": null,
+    "BaseValue": "4052c00000000000",
+    "Origin": "declared_dogma_default",
+    "Value": "40b9320000000000",
+    "Dependencies": [
+      "module.gun3/158",
+      "module.gun3/325"
+    ],
+    "Steps": [
+      {
+        "ModifierId": "module.gun3.254.0.module.gun3",
+        "EffectId": 254,
+        "SourceId": "module.gun3",
+        "Operation": -1,
+        "SourceValue": "40b9320000000000",
+        "Penalty": "3ff0000000000000",
+        "Before": "4052c00000000000",
+        "After": "40b9320000000000"
+      },
+      {
+        "ModifierId": "module.gun3.254.1.module.gun3",
+        "EffectId": 254,
+        "SourceId": "module.gun3",
+        "Operation": 6,
+        "SourceValue": "0000000000000000",
+        "Penalty": "3ff0000000000000",
+        "Before": "40b9320000000000",
+        "After": "40b9320000000000"
+      }
+    ]
+  },
+  "module.gun3/38": {
+    "Key": "module.gun3/38",
+    "AttributeId": 38,
+    "Name": "capacity",
+    "UnitId": 9,
+    "BaseValue": "3fe0000000000000",
+    "Origin": "types:484:capacity",
+    "Value": "3fe0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun3/4": {
+    "Key": "module.gun3/4",
+    "AttributeId": 4,
+    "Name": "mass",
+    "UnitId": 2,
+    "BaseValue": "407f400000000000",
+    "Origin": "types:484:mass",
+    "Value": "407f400000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun3/416": {
+    "Key": "module.gun3/416",
+    "AttributeId": 416,
+    "Name": "entityFlyRange",
+    "UnitId": null,
+    "BaseValue": "407f400000000000",
+    "Origin": "declared_dogma_default",
+    "Value": "4089000000000000",
+    "Dependencies": [
+      "charge.gun3/779"
+    ],
+    "Steps": [
+      {
+        "ModifierId": "charge.gun3.1173.0.module.gun3",
+        "EffectId": 1173,
+        "SourceId": "charge.gun3",
+        "Operation": 0,
+        "SourceValue": "3ff999999999999a",
+        "Penalty": "3ff0000000000000",
+        "Before": "407f400000000000",
+        "After": "4089000000000000"
+      }
+    ]
+  },
+  "module.gun3/422": {
+    "Key": "module.gun3/422",
+    "AttributeId": 422,
+    "Name": "techLevel",
+    "UnitId": 140,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "typeDogma:484:422",
+    "Value": "3ff0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun3/47": {
+    "Key": "module.gun3/47",
+    "AttributeId": 47,
+    "Name": "slots",
+    "UnitId": null,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "typeDogma:484:47",
+    "Value": "3ff0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun3/50": {
+    "Key": "module.gun3/50",
+    "AttributeId": 50,
+    "Name": "cpu",
+    "UnitId": 106,
+    "BaseValue": "4008000000000000",
+    "Origin": "typeDogma:484:50",
+    "Value": "4002000000000000",
+    "Dependencies": [
+      "skill.3318/310"
+    ],
+    "Steps": [
+      {
+        "ModifierId": "skill.3318.581.0.module.gun3",
+        "EffectId": 581,
+        "SourceId": "skill.3318",
+        "Operation": 6,
+        "SourceValue": "c039000000000000",
+        "Penalty": "3ff0000000000000",
+        "Before": "4008000000000000",
+        "After": "4002000000000000"
+      }
+    ]
+  },
+  "module.gun3/51": {
+    "Key": "module.gun3/51",
+    "AttributeId": 51,
+    "Name": "speed",
+    "UnitId": 101,
+    "BaseValue": "40a7700000000000",
+    "Origin": "typeDogma:484:51",
+    "Value": "4093680000000000",
+    "Dependencies": [
+      "module.gyro1/204",
+      "ship/460",
+      "skill.3300/441",
+      "skill.3310/293"
+    ],
+    "Steps": [
+      {
+        "ModifierId": "module.gyro1.89.0.module.gun3",
+        "EffectId": 89,
+        "SourceId": "module.gyro1",
+        "Operation": 4,
+        "SourceValue": "3fed70a3d70a3d71",
+        "Penalty": "3ff0000000000000",
+        "Before": "40a7700000000000",
+        "After": "40a5900000000000"
+      },
+      {
+        "ModifierId": "ship.7248.0.module.gun3",
+        "EffectId": 7248,
+        "SourceId": "ship",
+        "Operation": 6,
+        "SourceValue": "c042c00000000000",
+        "Penalty": "3ff0000000000000",
+        "Before": "40a5900000000000",
+        "After": "409af40000000000"
+      },
+      {
+        "ModifierId": "skill.3300.414.0.module.gun3",
+        "EffectId": 414,
+        "SourceId": "skill.3300",
+        "Operation": 6,
+        "SourceValue": "c024000000000000",
+        "Penalty": "3ff0000000000000",
+        "Before": "409af40000000000",
+        "After": "4098420000000000"
+      },
+      {
+        "ModifierId": "skill.3310.582.0.module.gun3",
+        "EffectId": 582,
+        "SourceId": "skill.3310",
+        "Operation": 6,
+        "SourceValue": "c034000000000000",
+        "Penalty": "3ff0000000000000",
+        "Before": "4098420000000000",
+        "After": "4093680000000000"
+      }
+    ]
+  },
+  "module.gun3/54": {
+    "Key": "module.gun3/54",
+    "AttributeId": 54,
+    "Name": "maxRange",
+    "UnitId": 1,
+    "BaseValue": "4089000000000000",
+    "Origin": "typeDogma:484:54",
+    "Value": "4094000000000000",
+    "Dependencies": [
+      "charge.gun3/120"
+    ],
+    "Steps": [
+      {
+        "ModifierId": "charge.gun3.596.0.module.gun3",
+        "EffectId": 596,
+        "SourceId": "charge.gun3",
+        "Operation": 0,
+        "SourceValue": "3ff999999999999a",
+        "Penalty": "3ff0000000000000",
+        "Before": "4089000000000000",
+        "After": "4094000000000000"
+      }
+    ]
+  },
+  "module.gun3/56": {
+    "Key": "module.gun3/56",
+    "AttributeId": 56,
+    "Name": "chargeRate",
+    "UnitId": null,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "typeDogma:484:56",
+    "Value": "3ff0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun3/6": {
+    "Key": "module.gun3/6",
+    "AttributeId": 6,
+    "Name": "capacitorNeed",
+    "UnitId": 114,
+    "BaseValue": "0000000000000000",
+    "Origin": "typeDogma:484:6",
+    "Value": "0000000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun3/604": {
+    "Key": "module.gun3/604",
+    "AttributeId": 604,
+    "Name": "chargeGroup1",
+    "UnitId": 115,
+    "BaseValue": "4054c00000000000",
+    "Origin": "typeDogma:484:604",
+    "Value": "4054c00000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun3/620": {
+    "Key": "module.gun3/620",
+    "AttributeId": 620,
+    "Name": "optimalSigRadius",
+    "UnitId": 1,
+    "BaseValue": "40e3880000000000",
+    "Origin": "typeDogma:484:620",
+    "Value": "40e3880000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun3/63": {
+    "Key": "module.gun3/63",
+    "AttributeId": 63,
+    "Name": "accuracyBonus",
+    "UnitId": null,
+    "BaseValue": "0000000000000000",
+    "Origin": "typeDogma:484:63",
+    "Value": "0000000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun3/633": {
+    "Key": "module.gun3/633",
+    "AttributeId": 633,
+    "Name": "metaLevelOld",
+    "UnitId": 140,
+    "BaseValue": "0000000000000000",
+    "Origin": "typeDogma:484:633",
+    "Value": "0000000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun3/64": {
+    "Key": "module.gun3/64",
+    "AttributeId": 64,
+    "Name": "damageMultiplier",
+    "UnitId": 104,
+    "BaseValue": "4000800000000000",
+    "Origin": "typeDogma:484:64",
+    "Value": "4009610a3d70a3d7",
+    "Dependencies": [
+      "module.gyro1/64",
+      "skill.3302/292",
+      "skill.3315/292"
+    ],
+    "Steps": [
+      {
+        "ModifierId": "module.gyro1.92.0.module.gun3",
+        "EffectId": 92,
+        "SourceId": "module.gyro1",
+        "Operation": 4,
+        "SourceValue": "3ff11eb851eb851f",
+        "Penalty": "3ff0000000000000",
+        "Before": "4000800000000000",
+        "After": "4001a7ae147ae148"
+      },
+      {
+        "ModifierId": "skill.3302.174.0.module.gun3",
+        "EffectId": 174,
+        "SourceId": "skill.3302",
+        "Operation": 6,
+        "SourceValue": "4039000000000000",
+        "Penalty": "3ff0000000000000",
+        "Before": "4001a7ae147ae148",
+        "After": "400611999999999a"
+      },
+      {
+        "ModifierId": "skill.3315.588.0.module.gun3",
+        "EffectId": 588,
+        "SourceId": "skill.3315",
+        "Operation": 6,
+        "SourceValue": "402e000000000000",
+        "Penalty": "3ff0000000000000",
+        "Before": "400611999999999a",
+        "After": "4009610a3d70a3d7"
+      }
+    ]
+  },
+  "module.gun3/9": {
+    "Key": "module.gun3/9",
+    "AttributeId": 9,
+    "Name": "hp",
+    "UnitId": 113,
+    "BaseValue": "4044000000000000",
+    "Origin": "typeDogma:484:9",
+    "Value": "4044000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gun3/978": {
+    "Key": "module.gun3/978",
+    "AttributeId": 978,
+    "Name": "maxGroupOnline",
+    "UnitId": null,
+    "BaseValue": "0000000000000000",
+    "Origin": "declared_dogma_default",
+    "Value": "0000000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gyro1/1544": {
+    "Key": "module.gyro1/1544",
+    "AttributeId": 1544,
+    "Name": "maxGroupFitted",
+    "UnitId": null,
+    "BaseValue": "0000000000000000",
+    "Origin": "declared_dogma_default",
+    "Value": "0000000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gyro1/161": {
+    "Key": "module.gyro1/161",
+    "AttributeId": 161,
+    "Name": "volume",
+    "UnitId": 9,
+    "BaseValue": "4014000000000000",
+    "Origin": "types:520:volume",
+    "Value": "4014000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gyro1/182": {
+    "Key": "module.gyro1/182",
+    "AttributeId": 182,
+    "Name": "requiredSkill1",
+    "UnitId": 116,
+    "BaseValue": "40a9ec0000000000",
+    "Origin": "typeDogma:520:182",
+    "Value": "40a9ec0000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gyro1/204": {
+    "Key": "module.gyro1/204",
+    "AttributeId": 204,
+    "Name": "speedMultiplier",
+    "UnitId": 111,
+    "BaseValue": "3fed70a3d70a3d71",
+    "Origin": "typeDogma:520:204",
+    "Value": "3fed70a3d70a3d71",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gyro1/277": {
+    "Key": "module.gyro1/277",
+    "AttributeId": 277,
+    "Name": "requiredSkill1Level",
+    "UnitId": null,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "typeDogma:520:277",
+    "Value": "3ff0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gyro1/30": {
+    "Key": "module.gyro1/30",
+    "AttributeId": 30,
+    "Name": "power",
+    "UnitId": 107,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "typeDogma:520:30",
+    "Value": "3ff0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gyro1/422": {
+    "Key": "module.gyro1/422",
+    "AttributeId": 422,
+    "Name": "techLevel",
+    "UnitId": 140,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "typeDogma:520:422",
+    "Value": "3ff0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gyro1/50": {
+    "Key": "module.gyro1/50",
+    "AttributeId": 50,
+    "Name": "cpu",
+    "UnitId": 106,
+    "BaseValue": "403b000000000000",
+    "Origin": "typeDogma:520:50",
+    "Value": "403b000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gyro1/633": {
+    "Key": "module.gyro1/633",
+    "AttributeId": 633,
+    "Name": "metaLevelOld",
+    "UnitId": 140,
+    "BaseValue": "0000000000000000",
+    "Origin": "typeDogma:520:633",
+    "Value": "0000000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gyro1/64": {
+    "Key": "module.gyro1/64",
+    "AttributeId": 64,
+    "Name": "damageMultiplier",
+    "UnitId": 104,
+    "BaseValue": "3ff11eb851eb851f",
+    "Origin": "typeDogma:520:64",
+    "Value": "3ff11eb851eb851f",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gyro1/9": {
+    "Key": "module.gyro1/9",
+    "AttributeId": 9,
+    "Name": "hp",
+    "UnitId": 113,
+    "BaseValue": "4044000000000000",
+    "Origin": "typeDogma:520:9",
+    "Value": "4044000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "module.gyro1/978": {
+    "Key": "module.gyro1/978",
+    "AttributeId": 978,
+    "Name": "maxGroupOnline",
+    "UnitId": null,
+    "BaseValue": "0000000000000000",
+    "Origin": "declared_dogma_default",
+    "Value": "0000000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "pilot/1267": {
+    "Key": "pilot/1267",
+    "AttributeId": 1267,
+    "Name": "moduleRepairRate",
+    "UnitId": null,
+    "BaseValue": "4024000000000000",
+    "Origin": "sde_character_type_1373/1267",
+    "Value": "4024000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "pilot/1277": {
+    "Key": "pilot/1277",
+    "AttributeId": 1277,
+    "Name": "shipBrokenModuleRepairCostMultiplier",
+    "UnitId": null,
+    "BaseValue": "3fe0000000000000",
+    "Origin": "sde_character_type_1373/1277",
+    "Value": "3fe0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "pilot/192": {
+    "Key": "pilot/192",
+    "AttributeId": 192,
+    "Name": "maxLockedTargets",
+    "UnitId": null,
+    "BaseValue": "4000000000000000",
+    "Origin": "sde_character_type_1373/192",
+    "Value": "4000000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "pilot/352": {
+    "Key": "pilot/352",
+    "AttributeId": 352,
+    "Name": "maxActiveDrones",
+    "UnitId": null,
+    "BaseValue": "0000000000000000",
+    "Origin": "declared_dogma_default",
+    "Value": "3ff0000000000000",
+    "Dependencies": [
+      "skill.3436/353"
+    ],
+    "Steps": [
+      {
+        "ModifierId": "skill.3436.316.0.pilot",
+        "EffectId": 316,
+        "SourceId": "skill.3436",
+        "Operation": 2,
+        "SourceValue": "3ff0000000000000",
+        "Penalty": "3ff0000000000000",
+        "Before": "0000000000000000",
+        "After": "3ff0000000000000"
+      }
+    ]
+  },
+  "pilot/458": {
+    "Key": "pilot/458",
+    "AttributeId": 458,
+    "Name": "droneControlDistance",
+    "UnitId": 1,
+    "BaseValue": "40d3880000000000",
+    "Origin": "sde_character_type_1373/458",
+    "Value": "40d3880000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/101": {
+    "Key": "ship/101",
+    "AttributeId": 101,
+    "Name": "launcherSlotsLeft",
+    "UnitId": 141,
+    "BaseValue": "4000000000000000",
+    "Origin": "typeDogma:587:101",
+    "Value": "4000000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/102": {
+    "Key": "ship/102",
+    "AttributeId": 102,
+    "Name": "turretSlotsLeft",
+    "UnitId": 141,
+    "BaseValue": "4008000000000000",
+    "Origin": "typeDogma:587:102",
+    "Value": "4008000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/109": {
+    "Key": "ship/109",
+    "AttributeId": 109,
+    "Name": "kineticDamageResonance",
+    "UnitId": 108,
+    "BaseValue": "3fe570a3d70a3d71",
+    "Origin": "typeDogma:587:109",
+    "Value": "3fe570a3d70a3d71",
+    "Dependencies": [
+      "ship/2770"
+    ],
+    "Steps": [
+      {
+        "ModifierId": "attribute-bound:ship/109:minimum",
+        "EffectId": 0,
+        "SourceId": "ship",
+        "Operation": 7,
+        "SourceValue": "3fe570a3d70a3d71",
+        "Penalty": "3ff0000000000000",
+        "Before": "3fe570a3d70a3d71",
+        "After": "3fe570a3d70a3d71",
+        "Formula": {
+          "Operation": "minimum",
+          "Constant": null,
+          "ItemId": null,
+          "AttributeId": null,
+          "RequirePositive": false,
+          "Arguments": [
+            {
+              "Operation": "constant",
+              "Constant": "3fe570a3d70a3d71",
+              "ItemId": null,
+              "AttributeId": null,
+              "RequirePositive": false,
+              "Arguments": []
+            },
+            {
+              "Operation": "reference",
+              "Constant": null,
+              "ItemId": "ship",
+              "AttributeId": 2770,
+              "RequirePositive": false,
+              "Arguments": []
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "ship/11": {
+    "Key": "ship/11",
+    "AttributeId": 11,
+    "Name": "powerOutput",
+    "UnitId": 107,
+    "BaseValue": "4044800000000000",
+    "Origin": "typeDogma:587:11",
+    "Value": "4044800000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/110": {
+    "Key": "ship/110",
+    "AttributeId": 110,
+    "Name": "thermalDamageResonance",
+    "UnitId": 108,
+    "BaseValue": "3fe570a3d70a3d71",
+    "Origin": "typeDogma:587:110",
+    "Value": "3fe570a3d70a3d71",
+    "Dependencies": [
+      "ship/2769"
+    ],
+    "Steps": [
+      {
+        "ModifierId": "attribute-bound:ship/110:minimum",
+        "EffectId": 0,
+        "SourceId": "ship",
+        "Operation": 7,
+        "SourceValue": "3fe570a3d70a3d71",
+        "Penalty": "3ff0000000000000",
+        "Before": "3fe570a3d70a3d71",
+        "After": "3fe570a3d70a3d71",
+        "Formula": {
+          "Operation": "minimum",
+          "Constant": null,
+          "ItemId": null,
+          "AttributeId": null,
+          "RequirePositive": false,
+          "Arguments": [
+            {
+              "Operation": "constant",
+              "Constant": "3fe570a3d70a3d71",
+              "ItemId": null,
+              "AttributeId": null,
+              "RequirePositive": false,
+              "Arguments": []
+            },
+            {
+              "Operation": "reference",
+              "Constant": null,
+              "ItemId": "ship",
+              "AttributeId": 2769,
+              "RequirePositive": false,
+              "Arguments": []
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "ship/111": {
+    "Key": "ship/111",
+    "AttributeId": 111,
+    "Name": "explosiveDamageResonance",
+    "UnitId": 108,
+    "BaseValue": "3fe570a3d70a3d71",
+    "Origin": "typeDogma:587:111",
+    "Value": "3fe570a3d70a3d71",
+    "Dependencies": [
+      "ship/2771"
+    ],
+    "Steps": [
+      {
+        "ModifierId": "attribute-bound:ship/111:minimum",
+        "EffectId": 0,
+        "SourceId": "ship",
+        "Operation": 7,
+        "SourceValue": "3fe570a3d70a3d71",
+        "Penalty": "3ff0000000000000",
+        "Before": "3fe570a3d70a3d71",
+        "After": "3fe570a3d70a3d71",
+        "Formula": {
+          "Operation": "minimum",
+          "Constant": null,
+          "ItemId": null,
+          "AttributeId": null,
+          "RequirePositive": false,
+          "Arguments": [
+            {
+              "Operation": "constant",
+              "Constant": "3fe570a3d70a3d71",
+              "ItemId": null,
+              "AttributeId": null,
+              "RequirePositive": false,
+              "Arguments": []
+            },
+            {
+              "Operation": "reference",
+              "Constant": null,
+              "ItemId": "ship",
+              "AttributeId": 2771,
+              "RequirePositive": false,
+              "Arguments": []
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "ship/113": {
+    "Key": "ship/113",
+    "AttributeId": 113,
+    "Name": "emDamageResonance",
+    "UnitId": 108,
+    "BaseValue": "3fe570a3d70a3d71",
+    "Origin": "typeDogma:587:113",
+    "Value": "3fe570a3d70a3d71",
+    "Dependencies": [
+      "ship/2768"
+    ],
+    "Steps": [
+      {
+        "ModifierId": "attribute-bound:ship/113:minimum",
+        "EffectId": 0,
+        "SourceId": "ship",
+        "Operation": 7,
+        "SourceValue": "3fe570a3d70a3d71",
+        "Penalty": "3ff0000000000000",
+        "Before": "3fe570a3d70a3d71",
+        "After": "3fe570a3d70a3d71",
+        "Formula": {
+          "Operation": "minimum",
+          "Constant": null,
+          "ItemId": null,
+          "AttributeId": null,
+          "RequirePositive": false,
+          "Arguments": [
+            {
+              "Operation": "constant",
+              "Constant": "3fe570a3d70a3d71",
+              "ItemId": null,
+              "AttributeId": null,
+              "RequirePositive": false,
+              "Arguments": []
+            },
+            {
+              "Operation": "reference",
+              "Constant": null,
+              "ItemId": "ship",
+              "AttributeId": 2768,
+              "RequirePositive": false,
+              "Arguments": []
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "ship/1132": {
+    "Key": "ship/1132",
+    "AttributeId": 1132,
+    "Name": "upgradeCapacity",
+    "UnitId": 120,
+    "BaseValue": "4079000000000000",
+    "Origin": "typeDogma:587:1132",
+    "Value": "4079000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/1137": {
+    "Key": "ship/1137",
+    "AttributeId": 1137,
+    "Name": "rigSlots",
+    "UnitId": 122,
+    "BaseValue": "4008000000000000",
+    "Origin": "typeDogma:587:1137",
+    "Value": "4008000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/1154": {
+    "Key": "ship/1154",
+    "AttributeId": 1154,
+    "Name": "upgradeSlotsLeft",
+    "UnitId": 122,
+    "BaseValue": "4008000000000000",
+    "Origin": "typeDogma:587:1154",
+    "Value": "4008000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/1178": {
+    "Key": "ship/1178",
+    "AttributeId": 1178,
+    "Name": "heatCapacityHi",
+    "UnitId": null,
+    "BaseValue": "4059000000000000",
+    "Origin": "typeDogma:587:1178",
+    "Value": "4059000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/1179": {
+    "Key": "ship/1179",
+    "AttributeId": 1179,
+    "Name": "heatDissipationRateHi",
+    "UnitId": null,
+    "BaseValue": "3f847ae147ae147b",
+    "Origin": "typeDogma:587:1179",
+    "Value": "3f847ae147ae147b",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/1196": {
+    "Key": "ship/1196",
+    "AttributeId": 1196,
+    "Name": "heatDissipationRateMed",
+    "UnitId": null,
+    "BaseValue": "3f847ae147ae147b",
+    "Origin": "typeDogma:587:1196",
+    "Value": "3f847ae147ae147b",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/1198": {
+    "Key": "ship/1198",
+    "AttributeId": 1198,
+    "Name": "heatDissipationRateLow",
+    "UnitId": null,
+    "BaseValue": "3f847ae147ae147b",
+    "Origin": "typeDogma:587:1198",
+    "Value": "3f847ae147ae147b",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/1199": {
+    "Key": "ship/1199",
+    "AttributeId": 1199,
+    "Name": "heatCapacityMed",
+    "UnitId": null,
+    "BaseValue": "4059000000000000",
+    "Origin": "typeDogma:587:1199",
+    "Value": "4059000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/12": {
+    "Key": "ship/12",
+    "AttributeId": 12,
+    "Name": "lowSlots",
+    "UnitId": 122,
+    "BaseValue": "4010000000000000",
+    "Origin": "typeDogma:587:12",
+    "Value": "4010000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/1200": {
+    "Key": "ship/1200",
+    "AttributeId": 1200,
+    "Name": "heatCapacityLow",
+    "UnitId": null,
+    "BaseValue": "4059000000000000",
+    "Origin": "typeDogma:587:1200",
+    "Value": "4059000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/1224": {
+    "Key": "ship/1224",
+    "AttributeId": 1224,
+    "Name": "heatGenerationMultiplier",
+    "UnitId": null,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "typeDogma:587:1224",
+    "Value": "3ff0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/124": {
+    "Key": "ship/124",
+    "AttributeId": 124,
+    "Name": "mainColor",
+    "UnitId": null,
+    "BaseValue": "416fffffe0000000",
+    "Origin": "typeDogma:587:124",
+    "Value": "416fffffe0000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/1259": {
+    "Key": "ship/1259",
+    "AttributeId": 1259,
+    "Name": "heatAttenuationHi",
+    "UnitId": null,
+    "BaseValue": "3fe0000000000000",
+    "Origin": "typeDogma:587:1259",
+    "Value": "3fe0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/1261": {
+    "Key": "ship/1261",
+    "AttributeId": 1261,
+    "Name": "heatAttenuationMed",
+    "UnitId": null,
+    "BaseValue": "3fe0000000000000",
+    "Origin": "typeDogma:587:1261",
+    "Value": "3fe0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/1262": {
+    "Key": "ship/1262",
+    "AttributeId": 1262,
+    "Name": "heatAttenuationLow",
+    "UnitId": null,
+    "BaseValue": "3fe428f5c28f5c29",
+    "Origin": "typeDogma:587:1262",
+    "Value": "3fe428f5c28f5c29",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/1271": {
+    "Key": "ship/1271",
+    "AttributeId": 1271,
+    "Name": "droneBandwidth",
+    "UnitId": 128,
+    "BaseValue": "0000000000000000",
+    "Origin": "typeDogma:587:1271",
+    "Value": "0000000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/1281": {
+    "Key": "ship/1281",
+    "AttributeId": 1281,
+    "Name": "baseWarpSpeed",
+    "UnitId": 144,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "typeDogma:587:1281",
+    "Value": "3ff0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/129": {
+    "Key": "ship/129",
+    "AttributeId": 129,
+    "Name": "maxPassengers",
+    "UnitId": null,
+    "BaseValue": "4000000000000000",
+    "Origin": "typeDogma:587:129",
+    "Value": "4000000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/13": {
+    "Key": "ship/13",
+    "AttributeId": 13,
+    "Name": "medSlots",
+    "UnitId": 122,
+    "BaseValue": "4008000000000000",
+    "Origin": "typeDogma:587:13",
+    "Value": "4008000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/136": {
+    "Key": "ship/136",
+    "AttributeId": 136,
+    "Name": "uniformity",
+    "UnitId": null,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "typeDogma:587:136",
+    "Value": "3ff0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/14": {
+    "Key": "ship/14",
+    "AttributeId": 14,
+    "Name": "hiSlots",
+    "UnitId": 122,
+    "BaseValue": "4008000000000000",
+    "Origin": "typeDogma:587:14",
+    "Value": "4008000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/15": {
+    "Key": "ship/15",
+    "AttributeId": 15,
+    "Name": "powerLoad",
+    "UnitId": 107,
+    "BaseValue": "0000000000000000",
+    "Origin": "typeDogma:587:15",
+    "Value": "4010000000000000",
+    "Dependencies": [
+      "module.gun1/30",
+      "module.gun2/30",
+      "module.gun3/30",
+      "module.gyro1/30"
+    ],
+    "Steps": [
+      {
+        "ModifierId": "module.gun1.power-load",
+        "EffectId": 16,
+        "SourceId": "module.gun1",
+        "Operation": 2,
+        "SourceValue": "3ff0000000000000",
+        "Penalty": "3ff0000000000000",
+        "Before": "0000000000000000",
+        "After": "3ff0000000000000"
+      },
+      {
+        "ModifierId": "module.gun2.power-load",
+        "EffectId": 16,
+        "SourceId": "module.gun2",
+        "Operation": 2,
+        "SourceValue": "3ff0000000000000",
+        "Penalty": "3ff0000000000000",
+        "Before": "3ff0000000000000",
+        "After": "4000000000000000"
+      },
+      {
+        "ModifierId": "module.gun3.power-load",
+        "EffectId": 16,
+        "SourceId": "module.gun3",
+        "Operation": 2,
+        "SourceValue": "3ff0000000000000",
+        "Penalty": "3ff0000000000000",
+        "Before": "4000000000000000",
+        "After": "4008000000000000"
+      },
+      {
+        "ModifierId": "module.gyro1.power-load",
+        "EffectId": 16,
+        "SourceId": "module.gyro1",
+        "Operation": 2,
+        "SourceValue": "3ff0000000000000",
+        "Penalty": "3ff0000000000000",
+        "Before": "4008000000000000",
+        "After": "4010000000000000"
+      }
+    ]
+  },
+  "ship/1527": {
+    "Key": "ship/1527",
+    "AttributeId": 1527,
+    "Name": "armorMaxDamageResonance",
+    "UnitId": null,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "declared_dogma_default",
+    "Value": "3ff0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/1528": {
+    "Key": "ship/1528",
+    "AttributeId": 1528,
+    "Name": "shieldMaxDamageResonance",
+    "UnitId": null,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "declared_dogma_default",
+    "Value": "3ff0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/1529": {
+    "Key": "ship/1529",
+    "AttributeId": 1529,
+    "Name": "hullMaxDamageResonance",
+    "UnitId": null,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "declared_dogma_default",
+    "Value": "3ff0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/153": {
+    "Key": "ship/153",
+    "AttributeId": 153,
+    "Name": "warpCapacitorNeed",
+    "UnitId": null,
+    "BaseValue": "3ec2ca5d05ea7ab3",
+    "Origin": "typeDogma:587:153",
+    "Value": "3ec2ca5d05ea7ab3",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/1547": {
+    "Key": "ship/1547",
+    "AttributeId": 1547,
+    "Name": "rigSize",
+    "UnitId": 117,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "typeDogma:587:1547",
+    "Value": "3ff0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/1555": {
+    "Key": "ship/1555",
+    "AttributeId": 1555,
+    "Name": "fwLpKill",
+    "UnitId": null,
+    "BaseValue": "4039000000000000",
+    "Origin": "typeDogma:587:1555",
+    "Value": "4039000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/161": {
+    "Key": "ship/161",
+    "AttributeId": 161,
+    "Name": "volume",
+    "UnitId": 9,
+    "BaseValue": "40daa64000000000",
+    "Origin": "types:587:volume",
+    "Value": "40daa64000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/1626": {
+    "Key": "ship/1626",
+    "AttributeId": 1626,
+    "Name": "shipBonus3MF",
+    "UnitId": null,
+    "BaseValue": "0000000000000000",
+    "Origin": "declared_dogma_default",
+    "Value": "0000000000000000",
+    "Dependencies": [
+      "skill.3329/280"
+    ],
+    "Steps": [
+      {
+        "ModifierId": "skill.3329.4601.0.ship",
+        "EffectId": 4601,
+        "SourceId": "skill.3329",
+        "Operation": 0,
+        "SourceValue": "4014000000000000",
+        "Penalty": "3ff0000000000000",
+        "Before": "0000000000000000",
+        "After": "0000000000000000"
+      }
+    ]
+  },
+  "ship/1768": {
+    "Key": "ship/1768",
+    "AttributeId": 1768,
+    "Name": "typeColorScheme",
+    "UnitId": null,
+    "BaseValue": "40c6270000000000",
+    "Origin": "typeDogma:587:1768",
+    "Value": "40c6270000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/182": {
+    "Key": "ship/182",
+    "AttributeId": 182,
+    "Name": "requiredSkill1",
+    "UnitId": 116,
+    "BaseValue": "40aa020000000000",
+    "Origin": "typeDogma:587:182",
+    "Value": "40aa020000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/188": {
+    "Key": "ship/188",
+    "AttributeId": 188,
+    "Name": "cargoScanResistance",
+    "UnitId": 127,
+    "BaseValue": "0000000000000000",
+    "Origin": "typeDogma:587:188",
+    "Value": "0000000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/19": {
+    "Key": "ship/19",
+    "AttributeId": 19,
+    "Name": "powerToSpeed",
+    "UnitId": null,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "typeDogma:587:19",
+    "Value": "3ff0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/192": {
+    "Key": "ship/192",
+    "AttributeId": 192,
+    "Name": "maxLockedTargets",
+    "UnitId": null,
+    "BaseValue": "4010000000000000",
+    "Origin": "typeDogma:587:192",
+    "Value": "4010000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/2033": {
+    "Key": "ship/2033",
+    "AttributeId": 2033,
+    "Name": "speedLimit",
+    "UnitId": 11,
+    "BaseValue": "412e848000000000",
+    "Origin": "declared_dogma_default",
+    "Value": "412e848000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/2045": {
+    "Key": "ship/2045",
+    "AttributeId": 2045,
+    "Name": "energyWarfareResistance",
+    "UnitId": 108,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "typeDogma:587:2045",
+    "Value": "3ff0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/208": {
+    "Key": "ship/208",
+    "AttributeId": 208,
+    "Name": "scanRadarStrength",
+    "UnitId": 120,
+    "BaseValue": "0000000000000000",
+    "Origin": "typeDogma:587:208",
+    "Value": "0000000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/209": {
+    "Key": "ship/209",
+    "AttributeId": 209,
+    "Name": "scanLadarStrength",
+    "UnitId": 120,
+    "BaseValue": "4020000000000000",
+    "Origin": "typeDogma:587:209",
+    "Value": "4020000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/21": {
+    "Key": "ship/21",
+    "AttributeId": 21,
+    "Name": "warpFactor",
+    "UnitId": null,
+    "BaseValue": "0000000000000000",
+    "Origin": "typeDogma:587:21",
+    "Value": "0000000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/210": {
+    "Key": "ship/210",
+    "AttributeId": 210,
+    "Name": "scanMagnetometricStrength",
+    "UnitId": 120,
+    "BaseValue": "0000000000000000",
+    "Origin": "typeDogma:587:210",
+    "Value": "0000000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/211": {
+    "Key": "ship/211",
+    "AttributeId": 211,
+    "Name": "scanGravimetricStrength",
+    "UnitId": 120,
+    "BaseValue": "0000000000000000",
+    "Origin": "typeDogma:587:211",
+    "Value": "0000000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/2112": {
+    "Key": "ship/2112",
+    "AttributeId": 2112,
+    "Name": "sensorDampenerResistance",
+    "UnitId": 108,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "typeDogma:587:2112",
+    "Value": "3ff0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/2113": {
+    "Key": "ship/2113",
+    "AttributeId": 2113,
+    "Name": "weaponDisruptionResistance",
+    "UnitId": 108,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "typeDogma:587:2113",
+    "Value": "3ff0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/2114": {
+    "Key": "ship/2114",
+    "AttributeId": 2114,
+    "Name": "targetPainterResistance",
+    "UnitId": 108,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "declared_dogma_default",
+    "Value": "3ff0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/2115": {
+    "Key": "ship/2115",
+    "AttributeId": 2115,
+    "Name": "stasisWebifierResistance",
+    "UnitId": 108,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "typeDogma:587:2115",
+    "Value": "3ff0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/2116": {
+    "Key": "ship/2116",
+    "AttributeId": 2116,
+    "Name": "remoteRepairImpedance",
+    "UnitId": 108,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "declared_dogma_default",
+    "Value": "3ff0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/2135": {
+    "Key": "ship/2135",
+    "AttributeId": 2135,
+    "Name": "remoteAssistanceImpedance",
+    "UnitId": 108,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "declared_dogma_default",
+    "Value": "3ff0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/217": {
+    "Key": "ship/217",
+    "AttributeId": 217,
+    "Name": "propulsionGraphicID",
+    "UnitId": null,
+    "BaseValue": "4078d00000000000",
+    "Origin": "typeDogma:587:217",
+    "Value": "4078d00000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/2189": {
+    "Key": "ship/2189",
+    "AttributeId": 2189,
+    "Name": "fighterAbilityAntiFighterMissileResistance",
+    "UnitId": 108,
+    "BaseValue": "3fa999999999999a",
+    "Origin": "declared_dogma_default",
+    "Value": "3fa999999999999a",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/2253": {
+    "Key": "ship/2253",
+    "AttributeId": 2253,
+    "Name": "ECMResistance",
+    "UnitId": 108,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "declared_dogma_default",
+    "Value": "3ff0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/246": {
+    "Key": "ship/246",
+    "AttributeId": 246,
+    "Name": "gfxBoosterID",
+    "UnitId": null,
+    "BaseValue": "4078d00000000000",
+    "Origin": "typeDogma:587:246",
+    "Value": "4078d00000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/263": {
+    "Key": "ship/263",
+    "AttributeId": 263,
+    "Name": "shieldCapacity",
+    "UnitId": 113,
+    "BaseValue": "407c200000000000",
+    "Origin": "typeDogma:587:263",
+    "Value": "407c200000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/265": {
+    "Key": "ship/265",
+    "AttributeId": 265,
+    "Name": "armorHP",
+    "UnitId": 113,
+    "BaseValue": "407c200000000000",
+    "Origin": "typeDogma:587:265",
+    "Value": "407c200000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/267": {
+    "Key": "ship/267",
+    "AttributeId": 267,
+    "Name": "armorEmDamageResonance",
+    "UnitId": 108,
+    "BaseValue": "3fd999999999999a",
+    "Origin": "typeDogma:587:267",
+    "Value": "3fd999999999999a",
+    "Dependencies": [
+      "ship/1527"
+    ],
+    "Steps": [
+      {
+        "ModifierId": "attribute-bound:ship/267:minimum",
+        "EffectId": 0,
+        "SourceId": "ship",
+        "Operation": 7,
+        "SourceValue": "3fd999999999999a",
+        "Penalty": "3ff0000000000000",
+        "Before": "3fd999999999999a",
+        "After": "3fd999999999999a",
+        "Formula": {
+          "Operation": "minimum",
+          "Constant": null,
+          "ItemId": null,
+          "AttributeId": null,
+          "RequirePositive": false,
+          "Arguments": [
+            {
+              "Operation": "constant",
+              "Constant": "3fd999999999999a",
+              "ItemId": null,
+              "AttributeId": null,
+              "RequirePositive": false,
+              "Arguments": []
+            },
+            {
+              "Operation": "reference",
+              "Constant": null,
+              "ItemId": "ship",
+              "AttributeId": 1527,
+              "RequirePositive": false,
+              "Arguments": []
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "ship/268": {
+    "Key": "ship/268",
+    "AttributeId": 268,
+    "Name": "armorExplosiveDamageResonance",
+    "UnitId": 108,
+    "BaseValue": "3feccccccccccccd",
+    "Origin": "typeDogma:587:268",
+    "Value": "3feccccccccccccd",
+    "Dependencies": [
+      "ship/1527"
+    ],
+    "Steps": [
+      {
+        "ModifierId": "attribute-bound:ship/268:minimum",
+        "EffectId": 0,
+        "SourceId": "ship",
+        "Operation": 7,
+        "SourceValue": "3feccccccccccccd",
+        "Penalty": "3ff0000000000000",
+        "Before": "3feccccccccccccd",
+        "After": "3feccccccccccccd",
+        "Formula": {
+          "Operation": "minimum",
+          "Constant": null,
+          "ItemId": null,
+          "AttributeId": null,
+          "RequirePositive": false,
+          "Arguments": [
+            {
+              "Operation": "constant",
+              "Constant": "3feccccccccccccd",
+              "ItemId": null,
+              "AttributeId": null,
+              "RequirePositive": false,
+              "Arguments": []
+            },
+            {
+              "Operation": "reference",
+              "Constant": null,
+              "ItemId": "ship",
+              "AttributeId": 1527,
+              "RequirePositive": false,
+              "Arguments": []
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "ship/269": {
+    "Key": "ship/269",
+    "AttributeId": 269,
+    "Name": "armorKineticDamageResonance",
+    "UnitId": 108,
+    "BaseValue": "3fe8000000000000",
+    "Origin": "typeDogma:587:269",
+    "Value": "3fe8000000000000",
+    "Dependencies": [
+      "ship/1527"
+    ],
+    "Steps": [
+      {
+        "ModifierId": "attribute-bound:ship/269:minimum",
+        "EffectId": 0,
+        "SourceId": "ship",
+        "Operation": 7,
+        "SourceValue": "3fe8000000000000",
+        "Penalty": "3ff0000000000000",
+        "Before": "3fe8000000000000",
+        "After": "3fe8000000000000",
+        "Formula": {
+          "Operation": "minimum",
+          "Constant": null,
+          "ItemId": null,
+          "AttributeId": null,
+          "RequirePositive": false,
+          "Arguments": [
+            {
+              "Operation": "constant",
+              "Constant": "3fe8000000000000",
+              "ItemId": null,
+              "AttributeId": null,
+              "RequirePositive": false,
+              "Arguments": []
+            },
+            {
+              "Operation": "reference",
+              "Constant": null,
+              "ItemId": "ship",
+              "AttributeId": 1527,
+              "RequirePositive": false,
+              "Arguments": []
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "ship/270": {
+    "Key": "ship/270",
+    "AttributeId": 270,
+    "Name": "armorThermalDamageResonance",
+    "UnitId": 108,
+    "BaseValue": "3fe4cccccccccccd",
+    "Origin": "typeDogma:587:270",
+    "Value": "3fe4cccccccccccd",
+    "Dependencies": [
+      "ship/1527"
+    ],
+    "Steps": [
+      {
+        "ModifierId": "attribute-bound:ship/270:minimum",
+        "EffectId": 0,
+        "SourceId": "ship",
+        "Operation": 7,
+        "SourceValue": "3fe4cccccccccccd",
+        "Penalty": "3ff0000000000000",
+        "Before": "3fe4cccccccccccd",
+        "After": "3fe4cccccccccccd",
+        "Formula": {
+          "Operation": "minimum",
+          "Constant": null,
+          "ItemId": null,
+          "AttributeId": null,
+          "RequirePositive": false,
+          "Arguments": [
+            {
+              "Operation": "constant",
+              "Constant": "3fe4cccccccccccd",
+              "ItemId": null,
+              "AttributeId": null,
+              "RequirePositive": false,
+              "Arguments": []
+            },
+            {
+              "Operation": "reference",
+              "Constant": null,
+              "ItemId": "ship",
+              "AttributeId": 1527,
+              "RequirePositive": false,
+              "Arguments": []
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "ship/271": {
+    "Key": "ship/271",
+    "AttributeId": 271,
+    "Name": "shieldEmDamageResonance",
+    "UnitId": 108,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "typeDogma:587:271",
+    "Value": "3ff0000000000000",
+    "Dependencies": [
+      "ship/1528"
+    ],
+    "Steps": [
+      {
+        "ModifierId": "attribute-bound:ship/271:minimum",
+        "EffectId": 0,
+        "SourceId": "ship",
+        "Operation": 7,
+        "SourceValue": "3ff0000000000000",
+        "Penalty": "3ff0000000000000",
+        "Before": "3ff0000000000000",
+        "After": "3ff0000000000000",
+        "Formula": {
+          "Operation": "minimum",
+          "Constant": null,
+          "ItemId": null,
+          "AttributeId": null,
+          "RequirePositive": false,
+          "Arguments": [
+            {
+              "Operation": "constant",
+              "Constant": "3ff0000000000000",
+              "ItemId": null,
+              "AttributeId": null,
+              "RequirePositive": false,
+              "Arguments": []
+            },
+            {
+              "Operation": "reference",
+              "Constant": null,
+              "ItemId": "ship",
+              "AttributeId": 1528,
+              "RequirePositive": false,
+              "Arguments": []
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "ship/272": {
+    "Key": "ship/272",
+    "AttributeId": 272,
+    "Name": "shieldExplosiveDamageResonance",
+    "UnitId": 108,
+    "BaseValue": "3fe0000000000000",
+    "Origin": "typeDogma:587:272",
+    "Value": "3fe0000000000000",
+    "Dependencies": [
+      "ship/1528"
+    ],
+    "Steps": [
+      {
+        "ModifierId": "attribute-bound:ship/272:minimum",
+        "EffectId": 0,
+        "SourceId": "ship",
+        "Operation": 7,
+        "SourceValue": "3fe0000000000000",
+        "Penalty": "3ff0000000000000",
+        "Before": "3fe0000000000000",
+        "After": "3fe0000000000000",
+        "Formula": {
+          "Operation": "minimum",
+          "Constant": null,
+          "ItemId": null,
+          "AttributeId": null,
+          "RequirePositive": false,
+          "Arguments": [
+            {
+              "Operation": "constant",
+              "Constant": "3fe0000000000000",
+              "ItemId": null,
+              "AttributeId": null,
+              "RequirePositive": false,
+              "Arguments": []
+            },
+            {
+              "Operation": "reference",
+              "Constant": null,
+              "ItemId": "ship",
+              "AttributeId": 1528,
+              "RequirePositive": false,
+              "Arguments": []
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "ship/273": {
+    "Key": "ship/273",
+    "AttributeId": 273,
+    "Name": "shieldKineticDamageResonance",
+    "UnitId": 108,
+    "BaseValue": "3fe3333333333333",
+    "Origin": "typeDogma:587:273",
+    "Value": "3fe3333333333333",
+    "Dependencies": [
+      "ship/1528"
+    ],
+    "Steps": [
+      {
+        "ModifierId": "attribute-bound:ship/273:minimum",
+        "EffectId": 0,
+        "SourceId": "ship",
+        "Operation": 7,
+        "SourceValue": "3fe3333333333333",
+        "Penalty": "3ff0000000000000",
+        "Before": "3fe3333333333333",
+        "After": "3fe3333333333333",
+        "Formula": {
+          "Operation": "minimum",
+          "Constant": null,
+          "ItemId": null,
+          "AttributeId": null,
+          "RequirePositive": false,
+          "Arguments": [
+            {
+              "Operation": "constant",
+              "Constant": "3fe3333333333333",
+              "ItemId": null,
+              "AttributeId": null,
+              "RequirePositive": false,
+              "Arguments": []
+            },
+            {
+              "Operation": "reference",
+              "Constant": null,
+              "ItemId": "ship",
+              "AttributeId": 1528,
+              "RequirePositive": false,
+              "Arguments": []
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "ship/274": {
+    "Key": "ship/274",
+    "AttributeId": 274,
+    "Name": "shieldThermalDamageResonance",
+    "UnitId": 108,
+    "BaseValue": "3fe999999999999a",
+    "Origin": "typeDogma:587:274",
+    "Value": "3fe999999999999a",
+    "Dependencies": [
+      "ship/1528"
+    ],
+    "Steps": [
+      {
+        "ModifierId": "attribute-bound:ship/274:minimum",
+        "EffectId": 0,
+        "SourceId": "ship",
+        "Operation": 7,
+        "SourceValue": "3fe999999999999a",
+        "Penalty": "3ff0000000000000",
+        "Before": "3fe999999999999a",
+        "After": "3fe999999999999a",
+        "Formula": {
+          "Operation": "minimum",
+          "Constant": null,
+          "ItemId": null,
+          "AttributeId": null,
+          "RequirePositive": false,
+          "Arguments": [
+            {
+              "Operation": "constant",
+              "Constant": "3fe999999999999a",
+              "ItemId": null,
+              "AttributeId": null,
+              "RequirePositive": false,
+              "Arguments": []
+            },
+            {
+              "Operation": "reference",
+              "Constant": null,
+              "ItemId": "ship",
+              "AttributeId": 1528,
+              "RequirePositive": false,
+              "Arguments": []
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "ship/2768": {
+    "Key": "ship/2768",
+    "AttributeId": 2768,
+    "Name": "emDamageResonanceMax",
+    "UnitId": null,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "declared_dogma_default",
+    "Value": "3ff0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/2769": {
+    "Key": "ship/2769",
+    "AttributeId": 2769,
+    "Name": "thermalDamageResonanceMax",
+    "UnitId": null,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "declared_dogma_default",
+    "Value": "3ff0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/277": {
+    "Key": "ship/277",
+    "AttributeId": 277,
+    "Name": "requiredSkill1Level",
+    "UnitId": null,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "typeDogma:587:277",
+    "Value": "3ff0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/2770": {
+    "Key": "ship/2770",
+    "AttributeId": 2770,
+    "Name": "kineticDamageResonanceMax",
+    "UnitId": null,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "declared_dogma_default",
+    "Value": "3ff0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/2771": {
+    "Key": "ship/2771",
+    "AttributeId": 2771,
+    "Name": "explosiveDamageResonanceMax",
+    "UnitId": null,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "declared_dogma_default",
+    "Value": "3ff0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/283": {
+    "Key": "ship/283",
+    "AttributeId": 283,
+    "Name": "droneCapacity",
+    "UnitId": 9,
+    "BaseValue": "0000000000000000",
+    "Origin": "typeDogma:587:283",
+    "Value": "0000000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/3": {
+    "Key": "ship/3",
+    "AttributeId": 3,
+    "Name": "damage",
+    "UnitId": 113,
+    "BaseValue": "0000000000000000",
+    "Origin": "typeDogma:587:3",
+    "Value": "0000000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/37": {
+    "Key": "ship/37",
+    "AttributeId": 37,
+    "Name": "maxVelocity",
+    "UnitId": 11,
+    "BaseValue": "4076d00000000000",
+    "Origin": "typeDogma:587:37",
+    "Value": "4076d00000000000",
+    "Dependencies": [
+      "ship/2033"
+    ],
+    "Steps": [
+      {
+        "ModifierId": "attribute-bound:ship/37:minimum",
+        "EffectId": 0,
+        "SourceId": "ship",
+        "Operation": 7,
+        "SourceValue": "4076d00000000000",
+        "Penalty": "3ff0000000000000",
+        "Before": "4076d00000000000",
+        "After": "4076d00000000000",
+        "Formula": {
+          "Operation": "minimum",
+          "Constant": null,
+          "ItemId": null,
+          "AttributeId": null,
+          "RequirePositive": false,
+          "Arguments": [
+            {
+              "Operation": "constant",
+              "Constant": "4076d00000000000",
+              "ItemId": null,
+              "AttributeId": null,
+              "RequirePositive": false,
+              "Arguments": []
+            },
+            {
+              "Operation": "reference",
+              "Constant": null,
+              "ItemId": "ship",
+              "AttributeId": 2033,
+              "RequirePositive": false,
+              "Arguments": []
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "ship/38": {
+    "Key": "ship/38",
+    "AttributeId": 38,
+    "Name": "capacity",
+    "UnitId": 9,
+    "BaseValue": "4061800000000000",
+    "Origin": "types:587:capacity",
+    "Value": "4061800000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/4": {
+    "Key": "ship/4",
+    "AttributeId": 4,
+    "Name": "mass",
+    "UnitId": 2,
+    "BaseValue": "413047f800000000",
+    "Origin": "types:587:mass",
+    "Value": "413047f800000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/422": {
+    "Key": "ship/422",
+    "AttributeId": 422,
+    "Name": "techLevel",
+    "UnitId": 140,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "typeDogma:587:422",
+    "Value": "3ff0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/460": {
+    "Key": "ship/460",
+    "AttributeId": 460,
+    "Name": "shipBonusMF",
+    "UnitId": 105,
+    "BaseValue": "c01e000000000000",
+    "Origin": "typeDogma:587:460",
+    "Value": "c042c00000000000",
+    "Dependencies": [
+      "skill.3329/280"
+    ],
+    "Steps": [
+      {
+        "ModifierId": "skill.3329.453.0.ship",
+        "EffectId": 453,
+        "SourceId": "skill.3329",
+        "Operation": 0,
+        "SourceValue": "4014000000000000",
+        "Penalty": "3ff0000000000000",
+        "Before": "c01e000000000000",
+        "After": "c042c00000000000"
+      }
+    ]
+  },
+  "ship/479": {
+    "Key": "ship/479",
+    "AttributeId": 479,
+    "Name": "shieldRechargeRate",
+    "UnitId": 101,
+    "BaseValue": "412312d000000000",
+    "Origin": "typeDogma:587:479",
+    "Value": "412312d000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/48": {
+    "Key": "ship/48",
+    "AttributeId": 48,
+    "Name": "cpuOutput",
+    "UnitId": 106,
+    "BaseValue": "4060400000000000",
+    "Origin": "typeDogma:587:48",
+    "Value": "4060400000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/482": {
+    "Key": "ship/482",
+    "AttributeId": 482,
+    "Name": "capacitorCapacity",
+    "UnitId": 114,
+    "BaseValue": "406f400000000000",
+    "Origin": "typeDogma:587:482",
+    "Value": "406f400000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/484": {
+    "Key": "ship/484",
+    "AttributeId": 484,
+    "Name": "shieldUniformity",
+    "UnitId": null,
+    "BaseValue": "3fe8000000000000",
+    "Origin": "typeDogma:587:484",
+    "Value": "3fe8000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/49": {
+    "Key": "ship/49",
+    "AttributeId": 49,
+    "Name": "cpuLoad",
+    "UnitId": 106,
+    "BaseValue": "0000000000000000",
+    "Origin": "typeDogma:587:49",
+    "Value": "4040e00000000000",
+    "Dependencies": [
+      "module.gun1/50",
+      "module.gun2/50",
+      "module.gun3/50",
+      "module.gyro1/50"
+    ],
+    "Steps": [
+      {
+        "ModifierId": "module.gun1.cpu-load",
+        "EffectId": 16,
+        "SourceId": "module.gun1",
+        "Operation": 2,
+        "SourceValue": "4002000000000000",
+        "Penalty": "3ff0000000000000",
+        "Before": "0000000000000000",
+        "After": "4002000000000000"
+      },
+      {
+        "ModifierId": "module.gun2.cpu-load",
+        "EffectId": 16,
+        "SourceId": "module.gun2",
+        "Operation": 2,
+        "SourceValue": "4002000000000000",
+        "Penalty": "3ff0000000000000",
+        "Before": "4002000000000000",
+        "After": "4012000000000000"
+      },
+      {
+        "ModifierId": "module.gun3.cpu-load",
+        "EffectId": 16,
+        "SourceId": "module.gun3",
+        "Operation": 2,
+        "SourceValue": "4002000000000000",
+        "Penalty": "3ff0000000000000",
+        "Before": "4012000000000000",
+        "After": "401b000000000000"
+      },
+      {
+        "ModifierId": "module.gyro1.cpu-load",
+        "EffectId": 16,
+        "SourceId": "module.gyro1",
+        "Operation": 2,
+        "SourceValue": "403b000000000000",
+        "Penalty": "3ff0000000000000",
+        "Before": "401b000000000000",
+        "After": "4040e00000000000"
+      }
+    ]
+  },
+  "ship/511": {
+    "Key": "ship/511",
+    "AttributeId": 511,
+    "Name": "shipScanResistance",
+    "UnitId": 121,
+    "BaseValue": "0000000000000000",
+    "Origin": "typeDogma:587:511",
+    "Value": "0000000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/524": {
+    "Key": "ship/524",
+    "AttributeId": 524,
+    "Name": "armorUniformity",
+    "UnitId": null,
+    "BaseValue": "3fe8000000000000",
+    "Origin": "typeDogma:587:524",
+    "Value": "3fe8000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/525": {
+    "Key": "ship/525",
+    "AttributeId": 525,
+    "Name": "structureUniformity",
+    "UnitId": null,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "typeDogma:587:525",
+    "Value": "3ff0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/55": {
+    "Key": "ship/55",
+    "AttributeId": 55,
+    "Name": "rechargeRate",
+    "UnitId": 101,
+    "BaseValue": "40fe848000000000",
+    "Origin": "typeDogma:587:55",
+    "Value": "40fe848000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/552": {
+    "Key": "ship/552",
+    "AttributeId": 552,
+    "Name": "signatureRadius",
+    "UnitId": 1,
+    "BaseValue": "4041800000000000",
+    "Origin": "typeDogma:587:552",
+    "Value": "4041800000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/564": {
+    "Key": "ship/564",
+    "AttributeId": 564,
+    "Name": "scanResolution",
+    "UnitId": 102,
+    "BaseValue": "4084a00000000000",
+    "Origin": "typeDogma:587:564",
+    "Value": "4084a00000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/5796": {
+    "Key": "ship/5796",
+    "AttributeId": 5796,
+    "Name": "maxDirectionalScanRange",
+    "UnitId": 1,
+    "BaseValue": "427f3fffffc18000",
+    "Origin": "typeDogma:587:5796",
+    "Value": "427f3fffffc18000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/587": {
+    "Key": "ship/587",
+    "AttributeId": 587,
+    "Name": "shipBonusMF2",
+    "UnitId": null,
+    "BaseValue": "4024000000000000",
+    "Origin": "typeDogma:587:587",
+    "Value": "4049000000000000",
+    "Dependencies": [
+      "skill.3329/280"
+    ],
+    "Steps": [
+      {
+        "ModifierId": "skill.3329.762.0.ship",
+        "EffectId": 762,
+        "SourceId": "skill.3329",
+        "Operation": 0,
+        "SourceValue": "4014000000000000",
+        "Penalty": "3ff0000000000000",
+        "Before": "4024000000000000",
+        "After": "4049000000000000"
+      }
+    ]
+  },
+  "ship/600": {
+    "Key": "ship/600",
+    "AttributeId": 600,
+    "Name": "warpSpeedMultiplier",
+    "UnitId": 104,
+    "BaseValue": "4014000000000000",
+    "Origin": "typeDogma:587:600",
+    "Value": "4014000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/6186": {
+    "Key": "ship/6186",
+    "AttributeId": 6186,
+    "Name": "chainLightningDamageResistance",
+    "UnitId": 108,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "declared_dogma_default",
+    "Value": "3ff0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/633": {
+    "Key": "ship/633",
+    "AttributeId": 633,
+    "Name": "metaLevelOld",
+    "UnitId": 140,
+    "BaseValue": "0000000000000000",
+    "Origin": "typeDogma:587:633",
+    "Value": "0000000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/661": {
+    "Key": "ship/661",
+    "AttributeId": 661,
+    "Name": "maxDirectionalVelocity",
+    "UnitId": null,
+    "BaseValue": "40a7700000000000",
+    "Origin": "typeDogma:587:661",
+    "Value": "40a7700000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/662": {
+    "Key": "ship/662",
+    "AttributeId": 662,
+    "Name": "minTargetVelDmgMultiplier",
+    "UnitId": null,
+    "BaseValue": "3fa999999999999a",
+    "Origin": "typeDogma:587:662",
+    "Value": "3fa999999999999a",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/70": {
+    "Key": "ship/70",
+    "AttributeId": 70,
+    "Name": "agility",
+    "UnitId": 104,
+    "BaseValue": "400999999999999a",
+    "Origin": "typeDogma:587:70",
+    "Value": "40070a3d70a3d70b",
+    "Dependencies": [
+      "skill.3327/151"
+    ],
+    "Steps": [
+      {
+        "ModifierId": "skill.3327.395.0.ship",
+        "EffectId": 395,
+        "SourceId": "skill.3327",
+        "Operation": 6,
+        "SourceValue": "c024000000000000",
+        "Penalty": "3ff0000000000000",
+        "Before": "400999999999999a",
+        "After": "40070a3d70a3d70b"
+      }
+    ]
+  },
+  "ship/76": {
+    "Key": "ship/76",
+    "AttributeId": 76,
+    "Name": "maxTargetRange",
+    "UnitId": 1,
+    "BaseValue": "40d5f90000000000",
+    "Origin": "typeDogma:587:76",
+    "Value": "40d5f90000000000",
+    "Dependencies": [
+      "ship/797"
+    ],
+    "Steps": [
+      {
+        "ModifierId": "attribute-bound:ship/76:minimum",
+        "EffectId": 0,
+        "SourceId": "ship",
+        "Operation": 7,
+        "SourceValue": "40d5f90000000000",
+        "Penalty": "3ff0000000000000",
+        "Before": "40d5f90000000000",
+        "After": "40d5f90000000000",
+        "Formula": {
+          "Operation": "minimum",
+          "Constant": null,
+          "ItemId": null,
+          "AttributeId": null,
+          "RequirePositive": false,
+          "Arguments": [
+            {
+              "Operation": "constant",
+              "Constant": "40d5f90000000000",
+              "ItemId": null,
+              "AttributeId": null,
+              "RequirePositive": false,
+              "Arguments": []
+            },
+            {
+              "Operation": "reference",
+              "Constant": null,
+              "ItemId": "ship",
+              "AttributeId": 797,
+              "RequirePositive": false,
+              "Arguments": []
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "ship/79": {
+    "Key": "ship/79",
+    "AttributeId": 79,
+    "Name": "scanSpeed",
+    "UnitId": 101,
+    "BaseValue": "4097700000000000",
+    "Origin": "typeDogma:587:79",
+    "Value": "4097700000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/797": {
+    "Key": "ship/797",
+    "AttributeId": 797,
+    "Name": "maximumRangeCap",
+    "UnitId": 1,
+    "BaseValue": "41124f8000000000",
+    "Origin": "declared_dogma_default",
+    "Value": "41124f8000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/854": {
+    "Key": "ship/854",
+    "AttributeId": 854,
+    "Name": "disallowAssistance",
+    "UnitId": 137,
+    "BaseValue": "0000000000000000",
+    "Origin": "declared_dogma_default",
+    "Value": "0000000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/872": {
+    "Key": "ship/872",
+    "AttributeId": 872,
+    "Name": "disallowOffensiveModifiers",
+    "UnitId": null,
+    "BaseValue": "0000000000000000",
+    "Origin": "declared_dogma_default",
+    "Value": "0000000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/9": {
+    "Key": "ship/9",
+    "AttributeId": 9,
+    "Name": "hp",
+    "UnitId": 113,
+    "BaseValue": "4075e00000000000",
+    "Origin": "typeDogma:587:9",
+    "Value": "4075e00000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "ship/974": {
+    "Key": "ship/974",
+    "AttributeId": 974,
+    "Name": "hullEmDamageResonance",
+    "UnitId": 108,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "typeDogma:587:974",
+    "Value": "3ff0000000000000",
+    "Dependencies": [
+      "ship/1529"
+    ],
+    "Steps": [
+      {
+        "ModifierId": "attribute-bound:ship/974:minimum",
+        "EffectId": 0,
+        "SourceId": "ship",
+        "Operation": 7,
+        "SourceValue": "3ff0000000000000",
+        "Penalty": "3ff0000000000000",
+        "Before": "3ff0000000000000",
+        "After": "3ff0000000000000",
+        "Formula": {
+          "Operation": "minimum",
+          "Constant": null,
+          "ItemId": null,
+          "AttributeId": null,
+          "RequirePositive": false,
+          "Arguments": [
+            {
+              "Operation": "constant",
+              "Constant": "3ff0000000000000",
+              "ItemId": null,
+              "AttributeId": null,
+              "RequirePositive": false,
+              "Arguments": []
+            },
+            {
+              "Operation": "reference",
+              "Constant": null,
+              "ItemId": "ship",
+              "AttributeId": 1529,
+              "RequirePositive": false,
+              "Arguments": []
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "ship/975": {
+    "Key": "ship/975",
+    "AttributeId": 975,
+    "Name": "hullExplosiveDamageResonance",
+    "UnitId": 108,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "typeDogma:587:975",
+    "Value": "3ff0000000000000",
+    "Dependencies": [
+      "ship/1529"
+    ],
+    "Steps": [
+      {
+        "ModifierId": "attribute-bound:ship/975:minimum",
+        "EffectId": 0,
+        "SourceId": "ship",
+        "Operation": 7,
+        "SourceValue": "3ff0000000000000",
+        "Penalty": "3ff0000000000000",
+        "Before": "3ff0000000000000",
+        "After": "3ff0000000000000",
+        "Formula": {
+          "Operation": "minimum",
+          "Constant": null,
+          "ItemId": null,
+          "AttributeId": null,
+          "RequirePositive": false,
+          "Arguments": [
+            {
+              "Operation": "constant",
+              "Constant": "3ff0000000000000",
+              "ItemId": null,
+              "AttributeId": null,
+              "RequirePositive": false,
+              "Arguments": []
+            },
+            {
+              "Operation": "reference",
+              "Constant": null,
+              "ItemId": "ship",
+              "AttributeId": 1529,
+              "RequirePositive": false,
+              "Arguments": []
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "ship/976": {
+    "Key": "ship/976",
+    "AttributeId": 976,
+    "Name": "hullKineticDamageResonance",
+    "UnitId": 108,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "typeDogma:587:976",
+    "Value": "3ff0000000000000",
+    "Dependencies": [
+      "ship/1529"
+    ],
+    "Steps": [
+      {
+        "ModifierId": "attribute-bound:ship/976:minimum",
+        "EffectId": 0,
+        "SourceId": "ship",
+        "Operation": 7,
+        "SourceValue": "3ff0000000000000",
+        "Penalty": "3ff0000000000000",
+        "Before": "3ff0000000000000",
+        "After": "3ff0000000000000",
+        "Formula": {
+          "Operation": "minimum",
+          "Constant": null,
+          "ItemId": null,
+          "AttributeId": null,
+          "RequirePositive": false,
+          "Arguments": [
+            {
+              "Operation": "constant",
+              "Constant": "3ff0000000000000",
+              "ItemId": null,
+              "AttributeId": null,
+              "RequirePositive": false,
+              "Arguments": []
+            },
+            {
+              "Operation": "reference",
+              "Constant": null,
+              "ItemId": "ship",
+              "AttributeId": 1529,
+              "RequirePositive": false,
+              "Arguments": []
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "ship/977": {
+    "Key": "ship/977",
+    "AttributeId": 977,
+    "Name": "hullThermalDamageResonance",
+    "UnitId": 108,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "typeDogma:587:977",
+    "Value": "3ff0000000000000",
+    "Dependencies": [
+      "ship/1529"
+    ],
+    "Steps": [
+      {
+        "ModifierId": "attribute-bound:ship/977:minimum",
+        "EffectId": 0,
+        "SourceId": "ship",
+        "Operation": 7,
+        "SourceValue": "3ff0000000000000",
+        "Penalty": "3ff0000000000000",
+        "Before": "3ff0000000000000",
+        "After": "3ff0000000000000",
+        "Formula": {
+          "Operation": "minimum",
+          "Constant": null,
+          "ItemId": null,
+          "AttributeId": null,
+          "RequirePositive": false,
+          "Arguments": [
+            {
+              "Operation": "constant",
+              "Constant": "3ff0000000000000",
+              "ItemId": null,
+              "AttributeId": null,
+              "RequirePositive": false,
+              "Arguments": []
+            },
+            {
+              "Operation": "reference",
+              "Constant": null,
+              "ItemId": "ship",
+              "AttributeId": 1529,
+              "RequirePositive": false,
+              "Arguments": []
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "skill.24241/161": {
+    "Key": "skill.24241/161",
+    "AttributeId": 161,
+    "Name": "volume",
+    "UnitId": 9,
+    "BaseValue": "3f847ae147ae147b",
+    "Origin": "types:24241:volume",
+    "Value": "3f847ae147ae147b",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "skill.24241/180": {
+    "Key": "skill.24241/180",
+    "AttributeId": 180,
+    "Name": "primaryAttribute",
+    "UnitId": 119,
+    "BaseValue": "4064c00000000000",
+    "Origin": "typeDogma:24241:180",
+    "Value": "4064c00000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "skill.24241/181": {
+    "Key": "skill.24241/181",
+    "AttributeId": 181,
+    "Name": "secondaryAttribute",
+    "UnitId": 119,
+    "BaseValue": "4064e00000000000",
+    "Origin": "typeDogma:24241:181",
+    "Value": "4064e00000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "skill.24241/182": {
+    "Key": "skill.24241/182",
+    "AttributeId": 182,
+    "Name": "requiredSkill1",
+    "UnitId": 116,
+    "BaseValue": "40aad80000000000",
+    "Origin": "typeDogma:24241:182",
+    "Value": "40aad80000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "skill.24241/275": {
+    "Key": "skill.24241/275",
+    "AttributeId": 275,
+    "Name": "skillTimeConstant",
+    "UnitId": 104,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "typeDogma:24241:275",
+    "Value": "3ff0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "skill.24241/277": {
+    "Key": "skill.24241/277",
+    "AttributeId": 277,
+    "Name": "requiredSkill1Level",
+    "UnitId": null,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "typeDogma:24241:277",
+    "Value": "3ff0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "skill.24241/280": {
+    "Key": "skill.24241/280",
+    "AttributeId": 280,
+    "Name": "skillLevel",
+    "UnitId": null,
+    "BaseValue": "4008000000000000",
+    "Origin": "pilot_skill_level",
+    "Value": "4008000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "skill.24241/292": {
+    "Key": "skill.24241/292",
+    "AttributeId": 292,
+    "Name": "damageMultiplierBonus",
+    "UnitId": 105,
+    "BaseValue": "4014000000000000",
+    "Origin": "typeDogma:24241:292",
+    "Value": "402e000000000000",
+    "Dependencies": [
+      "skill.24241/280"
+    ],
+    "Steps": [
+      {
+        "ModifierId": "skill.24241.146.0.skill.24241",
+        "EffectId": 146,
+        "SourceId": "skill.24241",
+        "Operation": 0,
+        "SourceValue": "4008000000000000",
+        "Penalty": "3ff0000000000000",
+        "Before": "4014000000000000",
+        "After": "402e000000000000"
+      }
+    ]
+  },
+  "skill.3300/161": {
+    "Key": "skill.3300/161",
+    "AttributeId": 161,
+    "Name": "volume",
+    "UnitId": 9,
+    "BaseValue": "3f847ae147ae147b",
+    "Origin": "types:3300:volume",
+    "Value": "3f847ae147ae147b",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "skill.3300/180": {
+    "Key": "skill.3300/180",
+    "AttributeId": 180,
+    "Name": "primaryAttribute",
+    "UnitId": 119,
+    "BaseValue": "4064e00000000000",
+    "Origin": "typeDogma:3300:180",
+    "Value": "4064e00000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "skill.3300/181": {
+    "Key": "skill.3300/181",
+    "AttributeId": 181,
+    "Name": "secondaryAttribute",
+    "UnitId": 119,
+    "BaseValue": "4065000000000000",
+    "Origin": "typeDogma:3300:181",
+    "Value": "4065000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "skill.3300/275": {
+    "Key": "skill.3300/275",
+    "AttributeId": 275,
+    "Name": "skillTimeConstant",
+    "UnitId": 104,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "typeDogma:3300:275",
+    "Value": "3ff0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "skill.3300/280": {
+    "Key": "skill.3300/280",
+    "AttributeId": 280,
+    "Name": "skillLevel",
+    "UnitId": null,
+    "BaseValue": "4014000000000000",
+    "Origin": "pilot_skill_level",
+    "Value": "4014000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "skill.3300/441": {
+    "Key": "skill.3300/441",
+    "AttributeId": 441,
+    "Name": "turretSpeeBonus",
+    "UnitId": 121,
+    "BaseValue": "c000000000000000",
+    "Origin": "typeDogma:3300:441",
+    "Value": "c024000000000000",
+    "Dependencies": [
+      "skill.3300/280"
+    ],
+    "Steps": [
+      {
+        "ModifierId": "skill.3300.413.0.skill.3300",
+        "EffectId": 413,
+        "SourceId": "skill.3300",
+        "Operation": 0,
+        "SourceValue": "4014000000000000",
+        "Penalty": "3ff0000000000000",
+        "Before": "c000000000000000",
+        "After": "c024000000000000"
+      }
+    ]
+  },
+  "skill.3302/161": {
+    "Key": "skill.3302/161",
+    "AttributeId": 161,
+    "Name": "volume",
+    "UnitId": 9,
+    "BaseValue": "3f847ae147ae147b",
+    "Origin": "types:3302:volume",
+    "Value": "3f847ae147ae147b",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "skill.3302/180": {
+    "Key": "skill.3302/180",
+    "AttributeId": 180,
+    "Name": "primaryAttribute",
+    "UnitId": 119,
+    "BaseValue": "4064e00000000000",
+    "Origin": "typeDogma:3302:180",
+    "Value": "4064e00000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "skill.3302/181": {
+    "Key": "skill.3302/181",
+    "AttributeId": 181,
+    "Name": "secondaryAttribute",
+    "UnitId": 119,
+    "BaseValue": "4065000000000000",
+    "Origin": "typeDogma:3302:181",
+    "Value": "4065000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "skill.3302/182": {
+    "Key": "skill.3302/182",
+    "AttributeId": 182,
+    "Name": "requiredSkill1",
+    "UnitId": 116,
+    "BaseValue": "40a9c80000000000",
+    "Origin": "typeDogma:3302:182",
+    "Value": "40a9c80000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "skill.3302/275": {
+    "Key": "skill.3302/275",
+    "AttributeId": 275,
+    "Name": "skillTimeConstant",
+    "UnitId": 104,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "typeDogma:3302:275",
+    "Value": "3ff0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "skill.3302/277": {
+    "Key": "skill.3302/277",
+    "AttributeId": 277,
+    "Name": "requiredSkill1Level",
+    "UnitId": null,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "typeDogma:3302:277",
+    "Value": "3ff0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "skill.3302/280": {
+    "Key": "skill.3302/280",
+    "AttributeId": 280,
+    "Name": "skillLevel",
+    "UnitId": null,
+    "BaseValue": "4014000000000000",
+    "Origin": "pilot_skill_level",
+    "Value": "4014000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "skill.3302/292": {
+    "Key": "skill.3302/292",
+    "AttributeId": 292,
+    "Name": "damageMultiplierBonus",
+    "UnitId": 105,
+    "BaseValue": "4014000000000000",
+    "Origin": "typeDogma:3302:292",
+    "Value": "4039000000000000",
+    "Dependencies": [
+      "skill.3302/280"
+    ],
+    "Steps": [
+      {
+        "ModifierId": "skill.3302.152.0.skill.3302",
+        "EffectId": 152,
+        "SourceId": "skill.3302",
+        "Operation": 0,
+        "SourceValue": "4014000000000000",
+        "Penalty": "3ff0000000000000",
+        "Before": "4014000000000000",
+        "After": "4039000000000000"
+      }
+    ]
+  },
+  "skill.3310/161": {
+    "Key": "skill.3310/161",
+    "AttributeId": 161,
+    "Name": "volume",
+    "UnitId": 9,
+    "BaseValue": "3f847ae147ae147b",
+    "Origin": "types:3310:volume",
+    "Value": "3f847ae147ae147b",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "skill.3310/180": {
+    "Key": "skill.3310/180",
+    "AttributeId": 180,
+    "Name": "primaryAttribute",
+    "UnitId": 119,
+    "BaseValue": "4064e00000000000",
+    "Origin": "typeDogma:3310:180",
+    "Value": "4064e00000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "skill.3310/181": {
+    "Key": "skill.3310/181",
+    "AttributeId": 181,
+    "Name": "secondaryAttribute",
+    "UnitId": 119,
+    "BaseValue": "4065000000000000",
+    "Origin": "typeDogma:3310:181",
+    "Value": "4065000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "skill.3310/182": {
+    "Key": "skill.3310/182",
+    "AttributeId": 182,
+    "Name": "requiredSkill1",
+    "UnitId": 116,
+    "BaseValue": "40a9c80000000000",
+    "Origin": "typeDogma:3310:182",
+    "Value": "40a9c80000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "skill.3310/275": {
+    "Key": "skill.3310/275",
+    "AttributeId": 275,
+    "Name": "skillTimeConstant",
+    "UnitId": 104,
+    "BaseValue": "4000000000000000",
+    "Origin": "typeDogma:3310:275",
+    "Value": "4000000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "skill.3310/277": {
+    "Key": "skill.3310/277",
+    "AttributeId": 277,
+    "Name": "requiredSkill1Level",
+    "UnitId": null,
+    "BaseValue": "4000000000000000",
+    "Origin": "typeDogma:3310:277",
+    "Value": "4000000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "skill.3310/280": {
+    "Key": "skill.3310/280",
+    "AttributeId": 280,
+    "Name": "skillLevel",
+    "UnitId": null,
+    "BaseValue": "4014000000000000",
+    "Origin": "pilot_skill_level",
+    "Value": "4014000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "skill.3310/293": {
+    "Key": "skill.3310/293",
+    "AttributeId": 293,
+    "Name": "rofBonus",
+    "UnitId": 105,
+    "BaseValue": "c010000000000000",
+    "Origin": "typeDogma:3310:293",
+    "Value": "c034000000000000",
+    "Dependencies": [
+      "skill.3310/280"
+    ],
+    "Steps": [
+      {
+        "ModifierId": "skill.3310.163.0.skill.3310",
+        "EffectId": 163,
+        "SourceId": "skill.3310",
+        "Operation": 0,
+        "SourceValue": "4014000000000000",
+        "Penalty": "3ff0000000000000",
+        "Before": "c010000000000000",
+        "After": "c034000000000000"
+      }
+    ]
+  },
+  "skill.3315/161": {
+    "Key": "skill.3315/161",
+    "AttributeId": 161,
+    "Name": "volume",
+    "UnitId": 9,
+    "BaseValue": "3f847ae147ae147b",
+    "Origin": "types:3315:volume",
+    "Value": "3f847ae147ae147b",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "skill.3315/180": {
+    "Key": "skill.3315/180",
+    "AttributeId": 180,
+    "Name": "primaryAttribute",
+    "UnitId": 119,
+    "BaseValue": "4064e00000000000",
+    "Origin": "typeDogma:3315:180",
+    "Value": "4064e00000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "skill.3315/181": {
+    "Key": "skill.3315/181",
+    "AttributeId": 181,
+    "Name": "secondaryAttribute",
+    "UnitId": 119,
+    "BaseValue": "4065000000000000",
+    "Origin": "typeDogma:3315:181",
+    "Value": "4065000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "skill.3315/182": {
+    "Key": "skill.3315/182",
+    "AttributeId": 182,
+    "Name": "requiredSkill1",
+    "UnitId": 116,
+    "BaseValue": "40a9c80000000000",
+    "Origin": "typeDogma:3315:182",
+    "Value": "40a9c80000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "skill.3315/275": {
+    "Key": "skill.3315/275",
+    "AttributeId": 275,
+    "Name": "skillTimeConstant",
+    "UnitId": 104,
+    "BaseValue": "4010000000000000",
+    "Origin": "typeDogma:3315:275",
+    "Value": "4010000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "skill.3315/277": {
+    "Key": "skill.3315/277",
+    "AttributeId": 277,
+    "Name": "requiredSkill1Level",
+    "UnitId": null,
+    "BaseValue": "4010000000000000",
+    "Origin": "typeDogma:3315:277",
+    "Value": "4010000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "skill.3315/280": {
+    "Key": "skill.3315/280",
+    "AttributeId": 280,
+    "Name": "skillLevel",
+    "UnitId": null,
+    "BaseValue": "4014000000000000",
+    "Origin": "pilot_skill_level",
+    "Value": "4014000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "skill.3315/292": {
+    "Key": "skill.3315/292",
+    "AttributeId": 292,
+    "Name": "damageMultiplierBonus",
+    "UnitId": 105,
+    "BaseValue": "4008000000000000",
+    "Origin": "typeDogma:3315:292",
+    "Value": "402e000000000000",
+    "Dependencies": [
+      "skill.3315/280"
+    ],
+    "Steps": [
+      {
+        "ModifierId": "skill.3315.152.0.skill.3315",
+        "EffectId": 152,
+        "SourceId": "skill.3315",
+        "Operation": 0,
+        "SourceValue": "4014000000000000",
+        "Penalty": "3ff0000000000000",
+        "Before": "4008000000000000",
+        "After": "402e000000000000"
+      }
+    ]
+  },
+  "skill.3318/161": {
+    "Key": "skill.3318/161",
+    "AttributeId": 161,
+    "Name": "volume",
+    "UnitId": 9,
+    "BaseValue": "3f847ae147ae147b",
+    "Origin": "types:3318:volume",
+    "Value": "3f847ae147ae147b",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "skill.3318/180": {
+    "Key": "skill.3318/180",
+    "AttributeId": 180,
+    "Name": "primaryAttribute",
+    "UnitId": 119,
+    "BaseValue": "4064e00000000000",
+    "Origin": "typeDogma:3318:180",
+    "Value": "4064e00000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "skill.3318/181": {
+    "Key": "skill.3318/181",
+    "AttributeId": 181,
+    "Name": "secondaryAttribute",
+    "UnitId": 119,
+    "BaseValue": "4064c00000000000",
+    "Origin": "typeDogma:3318:181",
+    "Value": "4064c00000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "skill.3318/182": {
+    "Key": "skill.3318/182",
+    "AttributeId": 182,
+    "Name": "requiredSkill1",
+    "UnitId": 116,
+    "BaseValue": "40a9c80000000000",
+    "Origin": "typeDogma:3318:182",
+    "Value": "40a9c80000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "skill.3318/275": {
+    "Key": "skill.3318/275",
+    "AttributeId": 275,
+    "Name": "skillTimeConstant",
+    "UnitId": 104,
+    "BaseValue": "4000000000000000",
+    "Origin": "typeDogma:3318:275",
+    "Value": "4000000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "skill.3318/277": {
+    "Key": "skill.3318/277",
+    "AttributeId": 277,
+    "Name": "requiredSkill1Level",
+    "UnitId": null,
+    "BaseValue": "4000000000000000",
+    "Origin": "typeDogma:3318:277",
+    "Value": "4000000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "skill.3318/280": {
+    "Key": "skill.3318/280",
+    "AttributeId": 280,
+    "Name": "skillLevel",
+    "UnitId": null,
+    "BaseValue": "4014000000000000",
+    "Origin": "pilot_skill_level",
+    "Value": "4014000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "skill.3318/310": {
+    "Key": "skill.3318/310",
+    "AttributeId": 310,
+    "Name": "cpuNeedBonus",
+    "UnitId": 105,
+    "BaseValue": "c014000000000000",
+    "Origin": "typeDogma:3318:310",
+    "Value": "c039000000000000",
+    "Dependencies": [
+      "skill.3318/280"
+    ],
+    "Steps": [
+      {
+        "ModifierId": "skill.3318.211.0.skill.3318",
+        "EffectId": 211,
+        "SourceId": "skill.3318",
+        "Operation": 0,
+        "SourceValue": "4014000000000000",
+        "Penalty": "3ff0000000000000",
+        "Before": "c014000000000000",
+        "After": "c039000000000000"
+      }
+    ]
+  },
+  "skill.3318/50": {
+    "Key": "skill.3318/50",
+    "AttributeId": 50,
+    "Name": "cpu",
+    "UnitId": 106,
+    "BaseValue": "0000000000000000",
+    "Origin": "declared_dogma_default",
+    "Value": "0000000000000000",
+    "Dependencies": [
+      "skill.3318/280"
+    ],
+    "Steps": [
+      {
+        "ModifierId": "skill.3318.672.0.skill.3318",
+        "EffectId": 672,
+        "SourceId": "skill.3318",
+        "Operation": 0,
+        "SourceValue": "4014000000000000",
+        "Penalty": "3ff0000000000000",
+        "Before": "0000000000000000",
+        "After": "0000000000000000"
+      }
+    ]
+  },
+  "skill.3327/151": {
+    "Key": "skill.3327/151",
+    "AttributeId": 151,
+    "Name": "agilityBonus",
+    "UnitId": 105,
+    "BaseValue": "c000000000000000",
+    "Origin": "typeDogma:3327:151",
+    "Value": "c024000000000000",
+    "Dependencies": [
+      "skill.3327/280"
+    ],
+    "Steps": [
+      {
+        "ModifierId": "skill.3327.232.0.skill.3327",
+        "EffectId": 232,
+        "SourceId": "skill.3327",
+        "Operation": 0,
+        "SourceValue": "4014000000000000",
+        "Penalty": "3ff0000000000000",
+        "Before": "c000000000000000",
+        "After": "c024000000000000"
+      }
+    ]
+  },
+  "skill.3327/161": {
+    "Key": "skill.3327/161",
+    "AttributeId": 161,
+    "Name": "volume",
+    "UnitId": 9,
+    "BaseValue": "3f847ae147ae147b",
+    "Origin": "types:3327:volume",
+    "Value": "3f847ae147ae147b",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "skill.3327/180": {
+    "Key": "skill.3327/180",
+    "AttributeId": 180,
+    "Name": "primaryAttribute",
+    "UnitId": 119,
+    "BaseValue": "4064e00000000000",
+    "Origin": "typeDogma:3327:180",
+    "Value": "4064e00000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "skill.3327/181": {
+    "Key": "skill.3327/181",
+    "AttributeId": 181,
+    "Name": "secondaryAttribute",
+    "UnitId": 119,
+    "BaseValue": "4065000000000000",
+    "Origin": "typeDogma:3327:181",
+    "Value": "4065000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "skill.3327/193": {
+    "Key": "skill.3327/193",
+    "AttributeId": 193,
+    "Name": "maxAttackTargets",
+    "UnitId": null,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "typeDogma:3327:193",
+    "Value": "3ff0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "skill.3327/275": {
+    "Key": "skill.3327/275",
+    "AttributeId": 275,
+    "Name": "skillTimeConstant",
+    "UnitId": 104,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "typeDogma:3327:275",
+    "Value": "3ff0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "skill.3327/280": {
+    "Key": "skill.3327/280",
+    "AttributeId": 280,
+    "Name": "skillLevel",
+    "UnitId": null,
+    "BaseValue": "4014000000000000",
+    "Origin": "pilot_skill_level",
+    "Value": "4014000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "skill.3329/161": {
+    "Key": "skill.3329/161",
+    "AttributeId": 161,
+    "Name": "volume",
+    "UnitId": 9,
+    "BaseValue": "3f847ae147ae147b",
+    "Origin": "types:3329:volume",
+    "Value": "3f847ae147ae147b",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "skill.3329/180": {
+    "Key": "skill.3329/180",
+    "AttributeId": 180,
+    "Name": "primaryAttribute",
+    "UnitId": 119,
+    "BaseValue": "4064e00000000000",
+    "Origin": "typeDogma:3329:180",
+    "Value": "4064e00000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "skill.3329/181": {
+    "Key": "skill.3329/181",
+    "AttributeId": 181,
+    "Name": "secondaryAttribute",
+    "UnitId": 119,
+    "BaseValue": "4065000000000000",
+    "Origin": "typeDogma:3329:181",
+    "Value": "4065000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "skill.3329/182": {
+    "Key": "skill.3329/182",
+    "AttributeId": 182,
+    "Name": "requiredSkill1",
+    "UnitId": 116,
+    "BaseValue": "40a9fe0000000000",
+    "Origin": "typeDogma:3329:182",
+    "Value": "40a9fe0000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "skill.3329/275": {
+    "Key": "skill.3329/275",
+    "AttributeId": 275,
+    "Name": "skillTimeConstant",
+    "UnitId": 104,
+    "BaseValue": "4000000000000000",
+    "Origin": "typeDogma:3329:275",
+    "Value": "4000000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "skill.3329/277": {
+    "Key": "skill.3329/277",
+    "AttributeId": 277,
+    "Name": "requiredSkill1Level",
+    "UnitId": null,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "typeDogma:3329:277",
+    "Value": "3ff0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "skill.3329/280": {
+    "Key": "skill.3329/280",
+    "AttributeId": 280,
+    "Name": "skillLevel",
+    "UnitId": null,
+    "BaseValue": "4014000000000000",
+    "Origin": "pilot_skill_level",
+    "Value": "4014000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "skill.3436/161": {
+    "Key": "skill.3436/161",
+    "AttributeId": 161,
+    "Name": "volume",
+    "UnitId": 9,
+    "BaseValue": "3f847ae147ae147b",
+    "Origin": "types:3436:volume",
+    "Value": "3f847ae147ae147b",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "skill.3436/180": {
+    "Key": "skill.3436/180",
+    "AttributeId": 180,
+    "Name": "primaryAttribute",
+    "UnitId": 119,
+    "BaseValue": "4064c00000000000",
+    "Origin": "typeDogma:3436:180",
+    "Value": "4064c00000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "skill.3436/181": {
+    "Key": "skill.3436/181",
+    "AttributeId": 181,
+    "Name": "secondaryAttribute",
+    "UnitId": 119,
+    "BaseValue": "4064e00000000000",
+    "Origin": "typeDogma:3436:181",
+    "Value": "4064e00000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "skill.3436/275": {
+    "Key": "skill.3436/275",
+    "AttributeId": 275,
+    "Name": "skillTimeConstant",
+    "UnitId": 104,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "typeDogma:3436:275",
+    "Value": "3ff0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "skill.3436/280": {
+    "Key": "skill.3436/280",
+    "AttributeId": 280,
+    "Name": "skillLevel",
+    "UnitId": null,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "pilot_skill_level",
+    "Value": "3ff0000000000000",
+    "Dependencies": [],
+    "Steps": []
+  },
+  "skill.3436/353": {
+    "Key": "skill.3436/353",
+    "AttributeId": 353,
+    "Name": "maxActiveDroneBonus",
+    "UnitId": null,
+    "BaseValue": "3ff0000000000000",
+    "Origin": "typeDogma:3436:353",
+    "Value": "3ff0000000000000",
+    "Dependencies": [
+      "skill.3436/280"
+    ],
+    "Steps": [
+      {
+        "ModifierId": "skill.3436.315.0.skill.3436",
+        "EffectId": 315,
+        "SourceId": "skill.3436",
+        "Operation": 0,
+        "SourceValue": "3ff0000000000000",
+        "Penalty": "3ff0000000000000",
+        "Before": "3ff0000000000000",
+        "After": "3ff0000000000000"
+      }
+    ]
+  }
+}

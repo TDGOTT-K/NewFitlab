@@ -1,0 +1,1024 @@
+{
+  "source_pin": "4927e2db1276fac7825accfbc8591e39b207ebe0",
+  "parent_fixture_pin": "dfd33b40a03f961def88ddb8b47175c750c81789",
+  "scope": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/",
+  "index_self": "Excluded from its own hash list; bound separately by final Git tree and handoff SHA256.",
+  "files": [
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/.gitattributes",
+      "mode": "100644",
+      "blob": "396872f181611f73913287dc2502122c08de8dcc",
+      "bytes": 17,
+      "sha256": "1e1f89388215c331239129347ce584af3c8872dd9e77c025e8813fe7f430a7f6"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/current-run.json",
+      "mode": "100644",
+      "blob": "0b4f98c1ca609c8e12f34600feff15b8de3c4477",
+      "bytes": 250,
+      "sha256": "6932dd06785d5fd315c52829d6054012f7345bd565371b3473ec804db97b25e3"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/delivery.json",
+      "mode": "100644",
+      "blob": "c23381b4d5e9610b5106dad46eed55de056722a6",
+      "bytes": 35534,
+      "sha256": "206e5a817baf9943b9e2d18572cd076838dab02cdeae17c8c763958f6d6ed7b9"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/inputs.py",
+      "mode": "100644",
+      "blob": "85b68c14fb50620f25ea32d605a26722ec41fd2f",
+      "bytes": 5687,
+      "sha256": "97218bb97e3ec8fba5eb2d1bc26a3e87b768693993dc23e509dfdf7f414c413e"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/package.py",
+      "mode": "100644",
+      "blob": "fa973122f0a83eea8e6d008fd3cb3d34c4c0162c",
+      "bytes": 8462,
+      "sha256": "8c625ce7be0a4ec265b1140d6ffa19b1c8815daae2c6c4a1b7484225ccc544d4"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/plan.md",
+      "mode": "100644",
+      "blob": "7f35f5a35153a5dc6519e3f38d9d09b4a4478f1f",
+      "bytes": 1379,
+      "sha256": "0d67418bd81024fc77de4a55fd362206f3bf25229638f320d7e250ff9aa2971a"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/PublicCombatDrone.cs",
+      "mode": "100644",
+      "blob": "8d856488dece7d1dbea06a1dbc4b00785b2d1bf0",
+      "bytes": 12002,
+      "sha256": "ceb17537684c775734f847df6d66bb29b498315af0c9db9515b1c1a6e01c8bdd"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/assembly-loads.json",
+      "mode": "100644",
+      "blob": "4968d042acdd42be57721987fdd9f20213701301",
+      "bytes": 12349,
+      "sha256": "afa4ebe3ecf44c914e3c8b2857241413e3b89e6559688fb2eac88f43ccece9e7"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/binary/NEngine.Core.deps.json",
+      "mode": "100644",
+      "blob": "2d749d8c1e2b44187e555fad421a00fce358e565",
+      "bytes": 430,
+      "sha256": "174e1a5e694c0b7bbe317d2578bd25cf300449789f1086f000ff60ea5853906f"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/binary/NEngine.Core.dll",
+      "mode": "100644",
+      "blob": "13b757ca44bf96bada9dbf07ebb9f69ad670be21",
+      "bytes": 7370240,
+      "sha256": "6ffe406ff9278a4dee36c6cc1e60bf7dfbce9bedd0a7daa2bc86f46a89cff31f"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/binary/NEngine.Core.pdb",
+      "mode": "100644",
+      "blob": "5111ae2ded0c680f210b39619b5589f5dda02627",
+      "bytes": 2355856,
+      "sha256": "e153023c0dc941a3c6995e159ffaaef4775c63761b07b761ef3eaa6a05a88852"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/binary/PublicCombatDrone.dll",
+      "mode": "100644",
+      "blob": "3fe679c77410fd24f3b969939ae269f9f0560bee",
+      "bytes": 33792,
+      "sha256": "057a1be3531fcc8b37b512d3af5f3a85f3a6d81f6673a8ea2af25f6c4574a321"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/binary/PublicCombatDrone.pdb",
+      "mode": "100644",
+      "blob": "fb2e5d8f2e239616aee6e3b28a19ff8abcd57a6f",
+      "bytes": 13700,
+      "sha256": "5fa5090b42af1654e12b56d4ff0b7f9859b1914ef5b15a8381079629e0631b3c"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/binary/PublicCombatDrone.runtimeconfig.json",
+      "mode": "100644",
+      "blob": "e431d27ce89080093386a082b276b54b14e0003b",
+      "bytes": 142,
+      "sha256": "ab20c6e50056e26fa0a23247870ac66dc23688ff3e4187399a8dfe436657fe0a"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/compiler.receipt.json",
+      "mode": "100644",
+      "blob": "b26451bbf673325b29be9d899c5fb2c65684ee24",
+      "bytes": 29912,
+      "sha256": "0237349ff0d8a46879e81fae9f5cccbfa70dd16bec6deae5617edd4fc3e8c9dc"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/compiler.stderr.bin",
+      "mode": "100644",
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/compiler.stdout.bin",
+      "mode": "100644",
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/derived-source-manifest.json",
+      "mode": "100644",
+      "blob": "4b428a251ed35f81158f0650a01584560d356732",
+      "bytes": 17454,
+      "sha256": "a2bfb629a88b717be39d88fdeb5921cf0000688f2db815a9e92a93c751f4ccc0"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/frozen-source/DogmaGraph.cs",
+      "mode": "100644",
+      "blob": "91b3f771a73f2326dc5f4e06d73203ee8627570f",
+      "bytes": 16744,
+      "sha256": "4e46675756f66e809feb691443eacdb69d9492d9fa32fc6154fa0c142bed07c9"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/frozen-source/EveFitting.cs",
+      "mode": "100644",
+      "blob": "26e934078ff1b80c2de4f77cb3894f00c920b731",
+      "bytes": 97158,
+      "sha256": "e2e514aa649c1547957e8ea673a9acf9b27713d79ac77245732bae566a06ed16"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/frozen-source-index.json",
+      "mode": "100644",
+      "blob": "2c4166fb4bb9219164424b25def2c2633b4d9cc9",
+      "bytes": 202059,
+      "sha256": "c4d1bd22075bd2e95b527780dd07e0a305335077d8999535959ce25aea6c685d"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/identity-before.json",
+      "mode": "100644",
+      "blob": "6743fb7d7c3e282027dd63817f819465aead4cdd",
+      "bytes": 46952,
+      "sha256": "30d864afd9cd3440c8f6faa041070fc951a2ec814aad5edc95ec5e6974265014"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/observations/baseline/1730-coverage.json",
+      "mode": "100644",
+      "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/observations/baseline/1730-edges.json",
+      "mode": "100644",
+      "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/observations/baseline/292-scaling-observation.json",
+      "mode": "100644",
+      "blob": "6f85b00584cad4239c00ce1b32521b02457bf74a",
+      "bytes": 145,
+      "sha256": "b2b02e4c98e0b8b3390bb76ad3f0de462238ed758f4475dcf30eea32569e2e5e"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/observations/baseline/all-root-bits.json",
+      "mode": "100644",
+      "blob": "ec53874f84e9fb0ab65e66337c6287cd2d0383fd",
+      "bytes": 37096,
+      "sha256": "03a4fbfb4907ea794b0c198d81b9daf95c0cea57c83f72c83c6db966a41db4ad"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/observations/baseline/analysis.json",
+      "mode": "100644",
+      "blob": "d3632fc068ad7bda8dae9ee8b180c2141cc6efbd",
+      "bytes": 411038,
+      "sha256": "475bc59e52fc717d7f3b5357a277e96db11dccd2657a04f1ac4b94afcb048a90"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/observations/baseline/base-traces.json",
+      "mode": "100644",
+      "blob": "503cad81d62e5f0c7fc4fa3d940452ab7838fa66",
+      "bytes": 136302,
+      "sha256": "2427ee8969fbb0dd27a59a3d08ddd6ce89c6a6b4b4fbaa72a471c877e684cdc9"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/observations/baseline/compile-analysis.json",
+      "mode": "100644",
+      "blob": "d3632fc068ad7bda8dae9ee8b180c2141cc6efbd",
+      "bytes": 411038,
+      "sha256": "475bc59e52fc717d7f3b5357a277e96db11dccd2657a04f1ac4b94afcb048a90"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/observations/baseline/export-failure.json",
+      "mode": "100644",
+      "blob": "ec747fa47ddb81e9bf2d282011ed32aa4c59f932",
+      "bytes": 4,
+      "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/observations/baseline/exported-base-traces.json",
+      "mode": "100644",
+      "blob": "503cad81d62e5f0c7fc4fa3d940452ab7838fa66",
+      "bytes": 136302,
+      "sha256": "2427ee8969fbb0dd27a59a3d08ddd6ce89c6a6b4b4fbaa72a471c877e684cdc9"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/observations/baseline/failures.json",
+      "mode": "100644",
+      "blob": "abdd0ca181aaf45635c47d33bf41ae69afebb1a0",
+      "bytes": 43,
+      "sha256": "467124b8db33979954c13be5aad674c2b16f2131b412a15a4cb5863aea7bd6cd"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/observations/baseline/snapshot.json",
+      "mode": "100644",
+      "blob": "8a5e45958d230ecbc85d92d83bc33ac058f3ac00",
+      "bytes": 104123,
+      "sha256": "f752e791dc25aec5920264cac0bb3bea54b16c75467b5c8c7ab939bd95444b4c"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/observations/natural-level1/1730-coverage.json",
+      "mode": "100644",
+      "blob": "e0ab371923bc25c1278d52845ea929758f568ed7",
+      "bytes": 278,
+      "sha256": "49b724fddad17bbdac6007f1a218650b629f33e1cf3eefbb5bcbab80236361aa"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/observations/natural-level1/1730-edges.json",
+      "mode": "100644",
+      "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/observations/natural-level1/292-scaling-observation.json",
+      "mode": "100644",
+      "blob": "dd8bc6c184ba66b975ec18cff0f59c97cb52b37f",
+      "bytes": 4510,
+      "sha256": "6eaa25479f37b63fea756d0521d1c566d0e27f16a4b54f30c2090b5ab095fc21"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/observations/natural-level1/all-root-bits.json",
+      "mode": "100644",
+      "blob": "8bd97bed448196f883a033310f0153457faaaf1a",
+      "bytes": 38700,
+      "sha256": "cd2a5b3a17e2cdebeec8bb65554da8009f4442642f5b86ac81b605261f343131"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/observations/natural-level1/analysis.json",
+      "mode": "100644",
+      "blob": "1f89a28abc6b63252a6594a4e20cebe90c63f000",
+      "bytes": 418021,
+      "sha256": "a572063a141a8dfa6b7932bf6c3740ae048f4559546517b3f6a6f9c0f0819ae4"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/observations/natural-level1/base-traces.json",
+      "mode": "100644",
+      "blob": "a40f139a3f832274f56bbf25866ec20cdd58eb02",
+      "bytes": 141397,
+      "sha256": "88a7d616b1b7f5f841aa137eaf6460df4e6c8ee5bd876644261023abcb9297e0"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/observations/natural-level1/compile-analysis.json",
+      "mode": "100644",
+      "blob": "1f89a28abc6b63252a6594a4e20cebe90c63f000",
+      "bytes": 418021,
+      "sha256": "a572063a141a8dfa6b7932bf6c3740ae048f4559546517b3f6a6f9c0f0819ae4"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/observations/natural-level1/export-failure.json",
+      "mode": "100644",
+      "blob": "ec747fa47ddb81e9bf2d282011ed32aa4c59f932",
+      "bytes": 4,
+      "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/observations/natural-level1/exported-base-traces.json",
+      "mode": "100644",
+      "blob": "a40f139a3f832274f56bbf25866ec20cdd58eb02",
+      "bytes": 141397,
+      "sha256": "88a7d616b1b7f5f841aa137eaf6460df4e6c8ee5bd876644261023abcb9297e0"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/observations/natural-level1/failures.json",
+      "mode": "100644",
+      "blob": "abdd0ca181aaf45635c47d33bf41ae69afebb1a0",
+      "bytes": 43,
+      "sha256": "467124b8db33979954c13be5aad674c2b16f2131b412a15a4cb5863aea7bd6cd"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/observations/natural-level1/snapshot.json",
+      "mode": "100644",
+      "blob": "b172c7a108b88473581a15be44dc7579fc584c28",
+      "bytes": 108110,
+      "sha256": "9d998a31fba94c9473c38dc4e9ed00e25a7e329e9fdd3807416880fdb5e0d704"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/observations/natural-level3/1730-coverage.json",
+      "mode": "100644",
+      "blob": "e0ab371923bc25c1278d52845ea929758f568ed7",
+      "bytes": 278,
+      "sha256": "49b724fddad17bbdac6007f1a218650b629f33e1cf3eefbb5bcbab80236361aa"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/observations/natural-level3/1730-edges.json",
+      "mode": "100644",
+      "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/observations/natural-level3/292-scaling-observation.json",
+      "mode": "100644",
+      "blob": "c5d2cbc2483a86986cb176430c358a8a88ad0a42",
+      "bytes": 4510,
+      "sha256": "3f8c4160dee9bf2b064d4121bc6798c0715501ec0511f90daa139e3ab8659c5e"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/observations/natural-level3/all-root-bits.json",
+      "mode": "100644",
+      "blob": "d974f885337b7d78f2c4906f7bbd3ee99404914e",
+      "bytes": 38700,
+      "sha256": "e0054ac9ea68cca22e974f5a9996b65c8fbb201a9f1091fb6c34bad4d1602c3d"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/observations/natural-level3/analysis.json",
+      "mode": "100644",
+      "blob": "5ec0fcfd60f3abed0f7b9a408d9ed65e51a6d4fc",
+      "bytes": 418021,
+      "sha256": "b726d1ed2ee215b40d32fd3ded19aab6dfadd4129308c287486debb50a024177"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/observations/natural-level3/base-traces.json",
+      "mode": "100644",
+      "blob": "1be02ba1e40eabb779e67d9be9ef00354179b68c",
+      "bytes": 141397,
+      "sha256": "f80e7f2135fdeef359073005f62698f96e97e49709bfdf4754dc7b7dcb907ff8"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/observations/natural-level3/compile-analysis.json",
+      "mode": "100644",
+      "blob": "5ec0fcfd60f3abed0f7b9a408d9ed65e51a6d4fc",
+      "bytes": 418021,
+      "sha256": "b726d1ed2ee215b40d32fd3ded19aab6dfadd4129308c287486debb50a024177"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/observations/natural-level3/export-failure.json",
+      "mode": "100644",
+      "blob": "ec747fa47ddb81e9bf2d282011ed32aa4c59f932",
+      "bytes": 4,
+      "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/observations/natural-level3/exported-base-traces.json",
+      "mode": "100644",
+      "blob": "1be02ba1e40eabb779e67d9be9ef00354179b68c",
+      "bytes": 141397,
+      "sha256": "f80e7f2135fdeef359073005f62698f96e97e49709bfdf4754dc7b7dcb907ff8"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/observations/natural-level3/failures.json",
+      "mode": "100644",
+      "blob": "abdd0ca181aaf45635c47d33bf41ae69afebb1a0",
+      "bytes": 43,
+      "sha256": "467124b8db33979954c13be5aad674c2b16f2131b412a15a4cb5863aea7bd6cd"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/observations/natural-level3/snapshot.json",
+      "mode": "100644",
+      "blob": "d7a644953fd31c7a93ae5bf6044cd19f32705f27",
+      "bytes": 108110,
+      "sha256": "3f4a6f2d4b7b99b4718112fb9e4f403fd221d2782843ef16f317d5b9bae598aa"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/observations/natural-level5/1730-coverage.json",
+      "mode": "100644",
+      "blob": "e0ab371923bc25c1278d52845ea929758f568ed7",
+      "bytes": 278,
+      "sha256": "49b724fddad17bbdac6007f1a218650b629f33e1cf3eefbb5bcbab80236361aa"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/observations/natural-level5/1730-edges.json",
+      "mode": "100644",
+      "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/observations/natural-level5/292-scaling-observation.json",
+      "mode": "100644",
+      "blob": "b2ac7dc142803be99adf784364b5090f1f8fe960",
+      "bytes": 4510,
+      "sha256": "16b59740469517b9e79cf0ddb769c82e64c84d9a726113805ba66a0207796d30"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/observations/natural-level5/all-root-bits.json",
+      "mode": "100644",
+      "blob": "f0d84deeff69176b0c27474cd237f56ad99aa2bd",
+      "bytes": 38700,
+      "sha256": "9808c72ec86eecb2a0ae74d22334536c795eabd836cb71e507ff65ab7b4f79b2"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/observations/natural-level5/analysis.json",
+      "mode": "100644",
+      "blob": "c25d535e4c1e3813a2a4aa7509c86e09f6e4ff74",
+      "bytes": 418021,
+      "sha256": "d05f0621320f97b7eaae48d73decb15b9645fb28b6cf9f5f091851c80a27f5a5"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/observations/natural-level5/base-traces.json",
+      "mode": "100644",
+      "blob": "69bc677b70e439a5ff7817cd1fb1abb38ac4a4e9",
+      "bytes": 141397,
+      "sha256": "3409c31be90f88e69d8b07361965621a499db9163f31180cb2654cc130d473ae"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/observations/natural-level5/compile-analysis.json",
+      "mode": "100644",
+      "blob": "c25d535e4c1e3813a2a4aa7509c86e09f6e4ff74",
+      "bytes": 418021,
+      "sha256": "d05f0621320f97b7eaae48d73decb15b9645fb28b6cf9f5f091851c80a27f5a5"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/observations/natural-level5/export-failure.json",
+      "mode": "100644",
+      "blob": "ec747fa47ddb81e9bf2d282011ed32aa4c59f932",
+      "bytes": 4,
+      "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/observations/natural-level5/exported-base-traces.json",
+      "mode": "100644",
+      "blob": "69bc677b70e439a5ff7817cd1fb1abb38ac4a4e9",
+      "bytes": 141397,
+      "sha256": "3409c31be90f88e69d8b07361965621a499db9163f31180cb2654cc130d473ae"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/observations/natural-level5/failures.json",
+      "mode": "100644",
+      "blob": "abdd0ca181aaf45635c47d33bf41ae69afebb1a0",
+      "bytes": 43,
+      "sha256": "467124b8db33979954c13be5aad674c2b16f2131b412a15a4cb5863aea7bd6cd"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/observations/natural-level5/snapshot.json",
+      "mode": "100644",
+      "blob": "68fce3d4c3c8db62cbb06956caa60849a92aadaa",
+      "bytes": 108110,
+      "sha256": "55d47d036e5dede7044d0e4996949304e8b49ba2b155f381ccd7bc34fa3d221b"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/observations.json",
+      "mode": "100644",
+      "blob": "0e0ed31685a1d98a8162e3490b3e49a10946e915",
+      "bytes": 2761,
+      "sha256": "a0dd8ba09b463a97345774dd96efcc63e7afa250500d26e48a01a2b970a88f52"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/original/files/tests/fixtures/carrier-static-3503375/dogmaAttributes.jsonl",
+      "mode": "100644",
+      "blob": "db2e0b41b8cf7449da296cd60f464fe54bcb9731",
+      "bytes": 19871,
+      "sha256": "b0cd2af5abacca44202423f3ce1acd91931d28bd0ab958f3cf7aea5019acaaee"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/original/files/tests/fixtures/carrier-static-3503375/dogmaEffects.jsonl",
+      "mode": "100644",
+      "blob": "4c1240b5cb7520f496bbaaaf38910e3776960afc",
+      "bytes": 16733,
+      "sha256": "708b7a122d72e7ef7d486e5b25fff35a8e92e28b3a1e77ae0f1ddea75d009f7c"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/original/files/tests/fixtures/carrier-static-3503375/groups.jsonl",
+      "mode": "100644",
+      "blob": "76ba75c22c358e7aaae85fa1fe108fc476e2a917",
+      "bytes": 402,
+      "sha256": "8a67c41f9445365b72919d1c2b415b9cc9a701c21b1b8055b3be3b3978351d7d"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/original/files/tests/fixtures/carrier-static-3503375/provenance.json",
+      "mode": "100644",
+      "blob": "35925f8118618c53e84c884944ce7afe9e3804f3",
+      "bytes": 892,
+      "sha256": "f80c9e115b7ca0861ff812ac0884ec6f0237fb5c83e9e20fec748556f068d674"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/original/files/tests/fixtures/carrier-static-3503375/typeDogma.jsonl",
+      "mode": "100644",
+      "blob": "3772e469ae34b04e293bffa93fed1d31194d4bb2",
+      "bytes": 9542,
+      "sha256": "eb1c0f2c334e7c24716c62c6a3c3b3d056d78d036212acf19905fcc642eb0a60"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/original/files/tests/fixtures/carrier-static-3503375/types.jsonl",
+      "mode": "100644",
+      "blob": "3e191d3591e4231d5432b4c096c898c1a46d291b",
+      "bytes": 19505,
+      "sha256": "f24244688a7393be6eca89cdeb98143bb59ccf484dd5bb2935e69d2611ace2f7"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/original/files/tests/fixtures/dogma-bounds-3503375/attributes.jsonl",
+      "mode": "100644",
+      "blob": "9378daf3fea640c3d87115511c0db56fd1b3eb96",
+      "bytes": 6572,
+      "sha256": "74b5c63aa1e2293d99c12b4c3d1e9553cbfff9aab85d7f07876dd9443e51f607"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/original/files/tests/fixtures/dogma-bounds-3503375/provenance.json",
+      "mode": "100644",
+      "blob": "9d1902c7b255e20039e75e45a534e31c05d3eb6c",
+      "bytes": 498,
+      "sha256": "b8531ec79778810fc6c821e78ddad950b9d7b983d6632ea9fd5ec7c7d1aaf736"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/original/files/tests/fixtures/eve-static-3503375/categories.jsonl",
+      "mode": "100644",
+      "blob": "b280c1735f7700071b7df96508a3c847fcbed60c",
+      "bytes": 1780,
+      "sha256": "79497c359125c0c7d29a2ee0207353cb3fc23a850db4a249ef1d982f965b82af"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/original/files/tests/fixtures/eve-static-3503375/dogmaAttributes.jsonl",
+      "mode": "100644",
+      "blob": "da33934f77721604dc14dd9fc16b5c9dbb930324",
+      "bytes": 370029,
+      "sha256": "9dafe3ffb23172d44ba90213b15c3438047a3794a7fc7b6bd785346a71cdc542"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/original/files/tests/fixtures/eve-static-3503375/dogmaEffects.jsonl",
+      "mode": "100644",
+      "blob": "820fedeb44d55e270f94e5c397de9ecef681e0d6",
+      "bytes": 303798,
+      "sha256": "a5c42945e47eb397876f3077ebd0acd26bb2413bb77aa0c99e967b80873e1420"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/original/files/tests/fixtures/eve-static-3503375/dogmaUnits.jsonl",
+      "mode": "100644",
+      "blob": "db01d23effd2b708e407447c254d63bf92056e49",
+      "bytes": 15414,
+      "sha256": "1937c4b15b37ada999828ded8aaf8ecf0fd151088f65eb76c9ac9d8ef8ba394b"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/original/files/tests/fixtures/eve-static-3503375/dynamicItemAttributes.jsonl",
+      "mode": "100644",
+      "blob": "1c7910fe95a0a81349fbc28080a709ee689c9449",
+      "bytes": 19593,
+      "sha256": "6186a911993b3fdd000704d0398840cd9b116646f14efb85b700dcab38d2ea10"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/original/files/tests/fixtures/eve-static-3503375/fighterAbilities.jsonl",
+      "mode": "100644",
+      "blob": "2ffc6d4fcd601c11f2141f94fc13d0840c9fa224",
+      "bytes": 17570,
+      "sha256": "9fa2efb64f72754b94759b0fb15812f9d0265b7e233d9d86d8d5883090280fc1"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/original/files/tests/fixtures/eve-static-3503375/fighterAbilitiesByType.jsonl",
+      "mode": "100644",
+      "blob": "be8e4dc1457e27e827f3ba7a99de0a1f61496b76",
+      "bytes": 1705,
+      "sha256": "71df772fb2b5296a448d895ab1090a43a8a57b7b7faba344869b0bfb909090d5"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/original/files/tests/fixtures/eve-static-3503375/groups.jsonl",
+      "mode": "100644",
+      "blob": "8a1992f62e0e497b3bbe13bbad04f2a878e16292",
+      "bytes": 46692,
+      "sha256": "78964397ae415a842baf71ee6a4a47a4fc2ca205758aeb1f4f4adcd16ea8d346"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/original/files/tests/fixtures/eve-static-3503375/metaGroups.jsonl",
+      "mode": "100644",
+      "blob": "83ee5baccc9ada986d3a32421a1b5e4d6e9552fa",
+      "bytes": 5591,
+      "sha256": "74ab4d3432be6dc36aa6a072f2ea914aa9588fc4efe9dee9d8005f49d7bc6485"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/original/files/tests/fixtures/eve-static-3503375/provenance.json",
+      "mode": "100644",
+      "blob": "862e643da44ff492e66feaa37b6b6518b2b9754d",
+      "bytes": 1941,
+      "sha256": "05ac1f5ebc35a40f4bc4d68cfc30962b39094907e9949570cc0279de20b26d8d"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/original/files/tests/fixtures/eve-static-3503375/typeBonus.jsonl",
+      "mode": "100644",
+      "blob": "6ee7f26f975bdf27be4c04a6d9e64549b067fef8",
+      "bytes": 207330,
+      "sha256": "d903f3285fe894a8079650e533c4c9cf4eec448680a1ff08a60fe7812e2c9d52"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/original/files/tests/fixtures/eve-static-3503375/typeDogma.jsonl",
+      "mode": "100644",
+      "blob": "b1c3407927cbf08344f4b04cc884a5e9bbcec05d",
+      "bytes": 691423,
+      "sha256": "333654af989d7d4e4315235bad5345d46b46559a11783697af0b67461e19a5a8"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/original/files/tests/fixtures/eve-static-3503375/types.jsonl",
+      "mode": "100644",
+      "blob": "f38018ba8d44a309f2859ce78bb0da579278cebb",
+      "bytes": 2957857,
+      "sha256": "341e6d884a500b8528b077c2493882cce09aa6fa07f0c6f8cc2976e0ceceeb3f"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/original/files/tests/fixtures/online-limit-3503375/attributes.jsonl",
+      "mode": "100644",
+      "blob": "4dec26d49950eaf04bc7ab20e3b5afe74cc8e679",
+      "bytes": 302,
+      "sha256": "b12ab306ce2bbcc785ee2f8d72254edbd6b211831ea3686929e499e400628de7"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/original/files/tests/fixtures/online-limit-3503375/provenance.json",
+      "mode": "100644",
+      "blob": "976f9b295accb61e26da00a5d64ec2a6f1e509cd",
+      "bytes": 897,
+      "sha256": "9b075b3bcc3b9273f7aec71d40bda3548c4c703e8b888a073c93170b80788621"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/original/files/tests/fixtures/static-skills-3503375-v1/categories.jsonl",
+      "mode": "100644",
+      "blob": "6b1eca01f42b36a10a0a3457afb81b90d336143c",
+      "bytes": 510,
+      "sha256": "fb4df761369957e71e97b98ddecc99434a0204165ae13fe9db5f894c961e9f88"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/original/files/tests/fixtures/static-skills-3503375-v1/dogmaAttributes.jsonl",
+      "mode": "100644",
+      "blob": "27b6757b2cd44a01714a66ff36778613535131c9",
+      "bytes": 122057,
+      "sha256": "301111c714f86f63f2a3f53fe716bb0ca4a4a996736bfa0e9799d9d73a72a1b2"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/original/files/tests/fixtures/static-skills-3503375-v1/dogmaEffects.jsonl",
+      "mode": "100644",
+      "blob": "50acf519d2477149857aab09c6f87968bb34a248",
+      "bytes": 258768,
+      "sha256": "7141ac3afa4b15a9334986bd6e4ceb3c0dc2f1a712c7a152937923d40444e206"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/original/files/tests/fixtures/static-skills-3503375-v1/dogmaUnits.jsonl",
+      "mode": "100644",
+      "blob": "9975980bbe2de28c7458161f138c1374ce550d2d",
+      "bytes": 1261,
+      "sha256": "ec1d2448e811d81a3e037d1f441477bf495f20dee381becdfd6dfcf950245919"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/original/files/tests/fixtures/static-skills-3503375-v1/groups.jsonl",
+      "mode": "100644",
+      "blob": "4cd5ccc247be831a582ad8bff34f395ce3c88a97",
+      "bytes": 22537,
+      "sha256": "7d4236f4173417a16f80467826c09cde54f6e4e142be624985c4d0bf9b605c0b"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/original/files/tests/fixtures/static-skills-3503375-v1/provenance.json",
+      "mode": "100644",
+      "blob": "367437731959510d11d885d46b83db2c1ffea6aa",
+      "bytes": 7643,
+      "sha256": "3c29b5de90d71c7edf8c013a405c13bda1684f19de1c5d8d07f2c5da0031fd84"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/original/files/tests/fixtures/static-skills-3503375-v1/typeDogma.jsonl",
+      "mode": "100644",
+      "blob": "48e02d73c9994bdb8bc9e7827b347637c616db67",
+      "bytes": 207062,
+      "sha256": "2a8d600ea670770670f41360ed7d834bff9ac7e0e6afa5b19bdbb14003de4c85"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/original/files/tests/fixtures/static-skills-3503375-v1/types.jsonl",
+      "mode": "100644",
+      "blob": "43198a62917786be1f9cd64b33400c382249c2ce",
+      "bytes": 878223,
+      "sha256": "48a9afa658da104c2a35c99e220a71f0e59366dfc6d156d0bd45c8dc2e16e7d1"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/original/manifest.json",
+      "mode": "100644",
+      "blob": "dbb1bda7874720efb107898e77091af52a576463",
+      "bytes": 8165,
+      "sha256": "7dadca45d331a82fec6390dd93c9bdaed9fe55c72892129bf988de8a35ec9646"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/original-files.json",
+      "mode": "100644",
+      "blob": "d84e1168b3c099ccfb40499cb85eb755dc423742",
+      "bytes": 16022,
+      "sha256": "d3648cd3ecb4e47fd5ca13eb2c6bf445fe5361393a5c999fb660dc6748bd32a6"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/original-occurrences.json",
+      "mode": "100644",
+      "blob": "a3388b76d056495cb1e7c58ff83458f162556ece",
+      "bytes": 11829414,
+      "sha256": "41c48a231ee63007de5eab3d90955d4f41450037f095f58bd3eb8dbc62b16073"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/original-receipts/ORACLE.json",
+      "mode": "100644",
+      "blob": "53c2e24553c1689239665eea7317660f7a38affb",
+      "bytes": 64616,
+      "sha256": "d83aa2d9a27181cc9f0a57896630c506e1318738a0ccef09d99facce4278db4b"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/original-receipts/prepare/resource.json",
+      "mode": "100644",
+      "blob": "8875638ee753f5f341c16a88cc4b18c21d63f1c2",
+      "bytes": 442,
+      "sha256": "a356fee00f3b7720b9fbcbea774126f619ed3daa31e8d3c634b5e7c5181d6706"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/original-receipts/prepare/restore.log",
+      "mode": "100644",
+      "blob": "a80274df3d65dcfb083b3335fdd905d175df4715",
+      "bytes": 2348,
+      "sha256": "e190293efea17c48552a4a29e13dfbf12fe505708d041fb3ba4a93f43612608c"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/original-receipts/prepare/result.json",
+      "mode": "100644",
+      "blob": "625e7817e712899b4a4122e6297cdbf31e0570a0",
+      "bytes": 154654,
+      "sha256": "592f5f4255c0d1cf2de0282d8373e1b6a2e816cb56d3bfce5003a1b11f4748d6"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/original-receipts/prepared.json",
+      "mode": "100644",
+      "blob": "625e7817e712899b4a4122e6297cdbf31e0570a0",
+      "bytes": 154654,
+      "sha256": "592f5f4255c0d1cf2de0282d8373e1b6a2e816cb56d3bfce5003a1b11f4748d6"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/original-receipts/probe/output.log",
+      "mode": "100644",
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/original-receipts/probe/resource.json",
+      "mode": "100644",
+      "blob": "a77e7d54e0ee1a10b9cb7e87fd26c63b5f027d55",
+      "bytes": 444,
+      "sha256": "7377fdfb75f1f1e80ef4f35eaa1f12b258022cbbbc850bf1a169836d21c2f501"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/original-receipts/probe/result.json",
+      "mode": "100644",
+      "blob": "9921fa6c8f62c269244c5f31cfe7e40cd230bd4a",
+      "bytes": 4303017,
+      "sha256": "32b673d182c99f4662d3b7eadd6b87fd1d00cf367dda6830874cd99c24cbbee9"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/original-receipts/receipt-origins.json",
+      "mode": "100644",
+      "blob": "d0b06da668a8053cc9d5f35a68cbe130770e65fa",
+      "bytes": 467,
+      "sha256": "1c97056a978c1e217add8c860e686bd131505e23fd035589c3e37b8477b90d52"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/original-record-union.zip",
+      "mode": "100644",
+      "blob": "ff6fc5c5788ab3ac64c6d9672768f192620d7e87",
+      "bytes": 982697,
+      "sha256": "e8928566636419b037882a352df68e15f12fe95ada83ea4b7ad11287470d98ab"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/public.receipt.json",
+      "mode": "100644",
+      "blob": "10de3ace4576299a91696adb9c869761ec00ead5",
+      "bytes": 1052,
+      "sha256": "e10491808817388e6ccd74e472acee32dce87cd8c1bbc30196ce7064dafa43c8"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/public.stderr.bin",
+      "mode": "100644",
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/public.stdout.bin",
+      "mode": "100644",
+      "blob": "9a2c712c84e419f7838197cefd4759654a825773",
+      "bytes": 49,
+      "sha256": "d9a6d31317df0dc32242b7080826038d072a5e3a23178a2acb14b6c52c9f0d65"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/PublicCombatDrone.cs",
+      "mode": "100644",
+      "blob": "8d856488dece7d1dbea06a1dbc4b00785b2d1bf0",
+      "bytes": 12002,
+      "sha256": "ceb17537684c775734f847df6d66bb29b498315af0c9db9515b1c1a6e01c8bdd"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/request-controls.json",
+      "mode": "100644",
+      "blob": "44cbf96b189ba31245333fd777ef23f5c25561d5",
+      "bytes": 9698,
+      "sha256": "ed0bd3f070a2d3db3d36541817dc4972f3a21299c9e059eb6d145d18192010c8"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/requests/baseline.json",
+      "mode": "100644",
+      "blob": "63ef9d2d40257af20091fad06413148bcdb68507",
+      "bytes": 1304,
+      "sha256": "41dc33c49d449d13bdc0338dccbf25ac0cddfd53ad9ea095a685074a513f4ecc"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/requests/natural-level1.json",
+      "mode": "100644",
+      "blob": "c9a07f0d62a2548ecb23b3da8b4564227267e013",
+      "bytes": 849,
+      "sha256": "598b3e01dca0f87b3ec1e2f54f67007f575302923484d90f5ca625b8a2de4a9d"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/requests/natural-level3.json",
+      "mode": "100644",
+      "blob": "2f448e31c0fc975c3ada1dc572dd28e58b7c706e",
+      "bytes": 849,
+      "sha256": "0d5ea466e33b0866f60365ef6ff1582660bac9f3beccbc550e1a8530a4fcbbe4"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/requests/natural-level5.json",
+      "mode": "100644",
+      "blob": "49bdac16ef7cff5d2a9095247b2597705879fc46",
+      "bytes": 849,
+      "sha256": "b34dfad3e92830ed56fcfa9dd8602c3922654f192874b5120a968b57736ec187"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/requests/original.json",
+      "mode": "100644",
+      "blob": "63ef9d2d40257af20091fad06413148bcdb68507",
+      "bytes": 1304,
+      "sha256": "41dc33c49d449d13bdc0338dccbf25ac0cddfd53ad9ea095a685074a513f4ecc"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/runtime-after.json",
+      "mode": "100644",
+      "blob": "10107a35a33300eef9fb9a832992572cd483462c",
+      "bytes": 32852,
+      "sha256": "5ce81e0243be59a66e37553396d91aa88226b68b034b0b2513121a52c7b2426a"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/runtime-before.json",
+      "mode": "100644",
+      "blob": "8ad5a0d885223da8cc517754933895a969d7f55b",
+      "bytes": 19344,
+      "sha256": "a9e932ca5b8e89f8e99b31d8755b2c4efb50f359feab00043616a5689b76add9"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/source-after.json",
+      "mode": "100644",
+      "blob": "de44ca911e3184ec7d8ed4c6d780208cd23b19d3",
+      "bytes": 2126516,
+      "sha256": "a1cb97b0b6ba64c78d87888f33bb1d1ce5d16bee4b11307163a1a58f24b7a07f"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/source-before.json",
+      "mode": "100644",
+      "blob": "de44ca911e3184ec7d8ed4c6d780208cd23b19d3",
+      "bytes": 2126516,
+      "sha256": "a1cb97b0b6ba64c78d87888f33bb1d1ce5d16bee4b11307163a1a58f24b7a07f"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/store/categories.jsonl",
+      "mode": "100644",
+      "blob": "74befe24335b321e99f9a3b3c05cd651a936ccc1",
+      "bytes": 2290,
+      "sha256": "29545c2aeda3af01d4394dfc4c60e0c2a5af04f63647e5019e8ae190e410427c"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/store/coverage.json",
+      "mode": "100644",
+      "blob": "6fe2159a8c5ad23cd63777598ce68141d311296e",
+      "bytes": 532519,
+      "sha256": "73c88c42f18825e809040b01a06adeaee1e3860ab8665fa64bd24fdf8408636a"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/store/dogmaAttributes.jsonl",
+      "mode": "100644",
+      "blob": "4812fbb75df782de7f7a1aace97e4038ecba6092",
+      "bytes": 504867,
+      "sha256": "9e466d402b0607159c9f938db472ddd30f9fe8365eaeb2956a5f12087c09bcd1"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/store/dogmaEffects.jsonl",
+      "mode": "100644",
+      "blob": "54ce59eba6467758f03572a10c79ddb07cfb42c7",
+      "bytes": 568836,
+      "sha256": "90dafb100dad4e66224b8b81f1715ac65d7061ebdae1fe0cb84eab889a0413a8"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/store/dogmaUnits.jsonl",
+      "mode": "100644",
+      "blob": "e35b67a5d0d6b53f3fe7118adba784e2929389a7",
+      "bytes": 16675,
+      "sha256": "efcdada19c390588fce4f336d52a7f9e2e00a47e7366a683465ff1ea4441ea52"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/store/dynamicItemAttributes.jsonl",
+      "mode": "100644",
+      "blob": "1c7910fe95a0a81349fbc28080a709ee689c9449",
+      "bytes": 19593,
+      "sha256": "6186a911993b3fdd000704d0398840cd9b116646f14efb85b700dcab38d2ea10"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/store/fighterAbilities.jsonl",
+      "mode": "100644",
+      "blob": "2ffc6d4fcd601c11f2141f94fc13d0840c9fa224",
+      "bytes": 17570,
+      "sha256": "9fa2efb64f72754b94759b0fb15812f9d0265b7e233d9d86d8d5883090280fc1"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/store/fighterAbilitiesByType.jsonl",
+      "mode": "100644",
+      "blob": "be8e4dc1457e27e827f3ba7a99de0a1f61496b76",
+      "bytes": 1705,
+      "sha256": "71df772fb2b5296a448d895ab1090a43a8a57b7b7faba344869b0bfb909090d5"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/store/groups.jsonl",
+      "mode": "100644",
+      "blob": "3a298d75d08ae8db248082552b58c9fd7c9a66f6",
+      "bytes": 69631,
+      "sha256": "a9bbbc47390ba000dbecb356f261e7093e67fd02d08738bea4a0297cb477052d"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/store/index.json",
+      "mode": "100644",
+      "blob": "0a16f7c6f0673e3476126b9941bba10bffb682d2",
+      "bytes": 668412,
+      "sha256": "755c643f2534b067a97a537fd24d0d02ff85e29f8c8625d6b72b8ee0970e74b6"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/store/manifest.json",
+      "mode": "100644",
+      "blob": "5c24a2abeeba7ec70e15a81d756d2d72b4913f0a",
+      "bytes": 2836,
+      "sha256": "7b7657da4b95ab33e15fcb8cfd88e7cacf85571e5b4aada4ed08c2eb0b69fe80"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/store/metaGroups.jsonl",
+      "mode": "100644",
+      "blob": "83ee5baccc9ada986d3a32421a1b5e4d6e9552fa",
+      "bytes": 5591,
+      "sha256": "74ab4d3432be6dc36aa6a072f2ea914aa9588fc4efe9dee9d8005f49d7bc6485"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/store/typeBonus.jsonl",
+      "mode": "100644",
+      "blob": "6ee7f26f975bdf27be4c04a6d9e64549b067fef8",
+      "bytes": 207330,
+      "sha256": "d903f3285fe894a8079650e533c4c9cf4eec448680a1ff08a60fe7812e2c9d52"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/store/typeDogma.jsonl",
+      "mode": "100644",
+      "blob": "0c0a45437821502fed9e07c0445a9e3746dd1207",
+      "bytes": 903762,
+      "sha256": "6864aeda87a0298fc9aa06c75c5f26787a11f02e94fe563e4c6588af8abbf0be"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/store/types.jsonl",
+      "mode": "100644",
+      "blob": "e13396df587252748f418c7cc5ee67a66b98b5ad",
+      "bytes": 3842791,
+      "sha256": "5b6c0ee18fb8b4d47fc9d803c07c5d437adc73cf38deefadc54610b3e7589bc9"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/store-manifest.json",
+      "mode": "100644",
+      "blob": "71175f5cfb31f44110204c2ba026ca0af9fd12f5",
+      "bytes": 2836,
+      "sha256": "4f422f9d4042e54e7ecaa980f30219bb14043243e2435d5cf00edd1459dec407"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/template/identity-before.json",
+      "mode": "100644",
+      "blob": "9e0e1798ba1fcfd326dadb8941d7f97035566d4f",
+      "bytes": 185735,
+      "sha256": "259c5e4878bf13ba7a52180b5fb319f2c0c654a5baac6166307f8b062616dff5"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run-6beda276907143e2a3b27e7910d0a182/template/pins.json",
+      "mode": "100644",
+      "blob": "a8a0fcc8c4a4d02d02ca421a486dd0bb0468b5f0",
+      "bytes": 438,
+      "sha256": "6e286f74413ad555a3195fb624e9919ca5fd3757c4af32e3ce834fc8a93383b4"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/run_preflight.py",
+      "mode": "100644",
+      "blob": "1b2298d36fbf5e09bb87ef9d42550730abeff561",
+      "bytes": 9523,
+      "sha256": "b5df946e1eaccc41cbc3341e1b705320757b42fec2b4c6c62b242a3b8e6eb487"
+    },
+    {
+      "path": "docs/requests/T900/rolling-source-preflight/D-combat-drone-no-target/verdict.md",
+      "mode": "100644",
+      "blob": "5fbf1d0bde546056f0477cf0ee370a7cb6422850",
+      "bytes": 3797,
+      "sha256": "1e26595cc286c2fac7aab52c3d4aa38216c3f112848804ca72d7ac59968db9f6"
+    }
+  ],
+  "acceptance_evidence": false
+}
