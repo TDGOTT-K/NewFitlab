@@ -12,7 +12,7 @@ using NEngine.Integration.Tests.EveStaticData;
 using NEngine.Integration.Tests.NativeFitting.Input;
 using Xunit;
 
-namespace NEngine.Integration.Tests.NativeFitting.TargetingUtility;
+namespace NEngine.Integration.Tests.NativeFitting.TargetingUtilities;
 
 internal sealed class TargetingUtilityFixture
 {
