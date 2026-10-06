@@ -58,6 +58,18 @@ public sealed class EnergyTests
     }
 
     internal static int Effect(int type) => type switch { 529 => 6184, 533 => 6187, _ => 6197 };
+
+    [Fact]
+    public void Later_public_NOS_projection_rejection_does_not_become_a_static_Validate_gate()
+    {
+        var files = new StaticDataFixture(); PropulsionFixture.Value(files, 530, 1945, 2);
+        using var fixture = new EnergyFixture("project-override", files, EnergyFixture.Request(files, 530));
+        var expected = EnergyReference.Run(fixture);
+        EnergyReference.PublicExceptions(expected, "EVE_ENERGY_OVERRIDE", "Boolean NOS override required.");
+        Success(fixture, EnergyReference.Native(fixture), 530);
+        fixture.Complete();
+    }
+
     internal static void Success(EnergyFixture fixture, EveOrdinaryEffectResult actual, int type)
     {
         Assert.Null(actual.Error); Assert.NotNull(actual.Plan);
