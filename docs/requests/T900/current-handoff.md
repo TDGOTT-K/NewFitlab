@@ -203,3 +203,13 @@ main docs/tasks及docs/plan/tasks.json无T191/T196/T197条目，T175写域不覆
 全部T191新metadata/control（含3b688新absence2）暂停，之前条件grant不能替代正式任务写域。
 恢复须先建立前瞻性窄任务scope/owner及固定依赖，不追认旧执行；此轮未新建包或卡。
 196虽协调归3仍须先对齐正式卡权限，不凭旧树角色启动。历史源码/失败/receipt均保原身份。
+T175原round1只读消费已闭合：C:/AO-T175-newfitlab-4/validation-round1固定combo1a538db，
+producer8c5bb316/tests165a820；80181d9在producer上投影tests逐blob相同，1a仅fixture
+missile-first请求identity窄修，实际输入保留，src/spec对producer无diff。
+五原result/log/TRX独立核32+38+7+9+7=93/93、零failSkip/编译warnings、exit0/non-timeout，
+各35.015/17.954/13.234/5.500/31.281s<=120；raw artifact SHA及source前后digest均相同。
+短verdict/receipt-audit位于该树docs/requests/T175/validation-round1；完整来源清单前后
+SHA a97a644dd091deb62a4824a0db9f72ea2847984347d74666d27460bf4e7d3b3f一致。
+这是acceptance_evidence=false的T175开发93/93PASS，不是T174正式参考批准或T176闭环。
+原combo80181d9/test6a7f30仍30/32+2FAIL，prepare c4a584失败回执保持；不重跑prepare/filters/
+全套，不动T191或清理runtime，不以历史dev证据替代当前组合正式接受。
