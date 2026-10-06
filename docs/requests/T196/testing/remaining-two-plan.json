@@ -4,6 +4,7 @@
   "test_pin": "4d1b44a694bf42503e985525f7425853321cdcfa",
   "build_receipt": "runs/build-natural-one-f3b09fbe1bba4989893ab948e86616f0/result.json",
   "runner": "run-remaining-two.py",
+  "runner_pin": "2c70f9162e04c67fc6571bef1db1b7d7b37f83f7",
   "runner_sha256": "40bbeb995de028b22c3e495ce9378d001a2675f20cbbbaf29f50626416219126",
   "expected_rows": [
     {
@@ -38,6 +39,18 @@
   "max_columns": 118,
   "strict_counter_controls": "complete2 accepted; missing/malformed/failed/executed1/executed6/duplicateTRX rejected",
   "discovery_command": "python docs/requests/T196/testing/run-remaining-two.py discover",
+  "discovery_receipt": "remaining-two-runs/discover-8fc31c3cdffd471b86501cd6b9271a0a/result.json",
+  "discovery_exact_names_count": 2,
+  "discovery_seconds": 2.937,
+  "discovery_source_five_binaries_same": true,
+  "discovery_native_execution": false,
+  "discovery_finished_slot": "7e6c004778964e28b28bc73b8322f0f5",
+  "discovery_log_bytes": 495,
+  "discovery_receipt_bytes_additional": 18184,
+  "discovery_runtime_store_changed_build_bytes": 0,
+  "ledger_including_discovery_before_plan_update_bytes": 126287932,
+  "planned_total_before_plan_update_bytes": 261554236,
+  "remaining_planned_budget_before_plan_update_bytes": 6881220,
   "future_scope_tokens": [
     "remaining2",
     "expected2",
