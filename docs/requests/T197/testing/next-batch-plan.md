@@ -4,7 +4,8 @@ next-batch-runs/list-remaining-natural-40b0972524544d038c213b46ad89c1c8/result.j
 (exact8 names, exit0/2.906s), and list-host-54eb28c9ca064e24a80ff03daf168eeb/result.json
 (exact16 names, exit0/2.781s). Both compare complete discovered sets to fixed expected names.
 No native case of this new batch has run; discovery is not numerical validation.
-No C# changes or rebuild. run-next-batch.py can select only remaining-natural or host; it has no
+Only NullifierRecording changes for the Host plan identity issue below; one minimum build is necessary.
+run-next-batch.py can select only remaining-natural or host; it has no
 capacity-case or arbitrary-filter option. Discovery and executed TRX names must equal the entire
 fixed expected-name set, not merely a count. The already-passed natural58919/activeTrue and
 Missing_direct_sourced_skill control are excluded. Metadata42 and Attribute49 cannot be selected.
@@ -24,9 +25,15 @@ The prior single control actually measured one cache miss, not a hit; it does no
 reuse across Host modes. The two-key plan follows the exact fixture constructor/Edit/Seal path:
 Explain/Evaluate changes no Files.Content byte, while type changes the supplemented raw union.
 
+Host calls normal admission internally, producing its own real InstancePlan distinct from fixture.Plan.
+The updated recorder registers fixture, actual application and expansion plans by reference identity;
+each actual plan is complete once and has a distinct IdentityIndex/path/SHA link. Full Data/Records
+remain single representations. No bitwise/graph/test assertion is changed. Equal serialized plan
+contents do not collapse distinct object identities; real null application Plan stays null.
+
 Each group reserves128MiB for one complete unexpected-failure capture, including complete31 raw
 inputs, request/manifest, public snapshot/analysis/traces, ordered Records once, complete Data once,
-complete instance plan once and complete application with lossless identity/position/SHA links.
+each real instance plan once and complete application with lossless identity/position/SHA links.
 This is a planning allocation, not a dynamically measured failure upper bound. Nothing is truncated
 to fit it. xUnit.StopOnFail=true stops after that failing test finishes its original capture; collection
 parallelism is disabled. First-group failure prevents launching Host. Failure/IO/budget/timeout

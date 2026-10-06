@@ -17,7 +17,7 @@ from workboard.resources import ValidationSlot
 from workboard.windows_job import checked, close, open_job, terminate_job
 
 parser = argparse.ArgumentParser()
-parser.add_argument("kind", choices=["list", "test"])
+parser.add_argument("kind", choices=["build", "list", "test"])
 parser.add_argument("--group", choices=["remaining-natural", "host"], required=True)
 args = parser.parse_args()
 root = Path.cwd()
@@ -152,12 +152,14 @@ assert len(expected_names[args.group]) == expected
 failure_reserve = 128 * 1024 * 1024
 store_budget = 0 if args.group == "remaining-natural" else 20 * 1024 * 1024
 out.mkdir(parents=True)
-command = [str(sdk), "test", "tests/NEngine.Integration.Tests/NEngine.Integration.Tests.csproj",
-           "--no-restore", "--no-build", "-c", "Release", "-m:1",
-           "-p:UseSharedCompilation=false", "-nodeReuse:false", "--filter", filters[args.group]]
+command = [str(sdk), "build" if args.kind == "build" else "test",
+           "tests/NEngine.Integration.Tests/NEngine.Integration.Tests.csproj",
+           "--no-restore", "-c", "Release", "-m:1", "-p:UseSharedCompilation=false", "-nodeReuse:false"]
+if args.kind != "build":
+    command += ["--no-build", "--filter", filters[args.group]]
 if args.kind == "list":
     command += ["--list-tests"]
-else:
+elif args.kind == "test":
     command += ["--logger", "trx", "--results-directory", str(out),
                 "--", "xUnit.StopOnFail=true", "xUnit.ParallelizeTestCollections=false"]
 receipt = {"head": head, "sdk_version": version, "command": command, "source_before": sources,
@@ -207,7 +209,7 @@ try:
         receipt["executed_names"] = names
         receipt["passed"] &= counters_pass(counts, expected) and not errors
         receipt["passed"] &= len(names) == expected and set(names) == set(expected_names[args.group])
-    else:
+    elif args.kind == "list":
         names = [line.strip() for line in (out / "output.log").read_text(encoding="utf-8").splitlines()
                  if line.strip().startswith(prefix)]
         receipt["discovered_names"] = names

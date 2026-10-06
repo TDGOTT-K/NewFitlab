@@ -68,28 +68,42 @@ internal static class NullifierRecording
             Assert.Same(data, actual); return identity;
         }));
 
-        if (fixture.Plan is { } plan)
+        var property = typeof(EveDeclarativeEffectPlan).GetProperty("InstancePlan",
+            BindingFlags.Instance | BindingFlags.NonPublic)!;
+        var plans = new List<EveFitInstancePlan>();
+        void AddPlan(EveFitInstancePlan? plan)
         {
+            if (plan is not null && !plans.Any(original => ReferenceEquals(original, plan))) plans.Add(plan);
+        }
+        AddPlan(fixture.Plan);
+        AddPlan(fixture.Actual?.Plan?.InstancePlan);
+        if (fixture.Actual?.Plan is { } effects)
+            foreach (var expansion in effects.Expansions) AddPlan((EveFitInstancePlan?)property.GetValue(expansion));
+        var planLinks = new Dictionary<EveFitInstancePlan, JsonNode>(ReferenceEqualityComparer.Instance);
+        for (var i = 0; i < plans.Count; i++)
+        {
+            var plan = plans[i];
             Assert.Same(data, plan.Data);
-            var planHash = Write("instance-plan.json", plan);
+            var name = i == 0 ? "instance-plan.json" : "instance-plan-" + i + ".json";
+            var planHash = Write(name, plan);
             var planIdentity = JsonSerializer.SerializeToNode(new
             {
-                Path = "instance-plan.json", Sha256 = planHash,
+                IdentityIndex = i, Path = name, Sha256 = planHash,
                 plan.InputSha256, plan.Binding, plan.SubsetSha256, plan.SourceManifestSha256
             }, options)!;
-            Write("instance-plan-identity.json", planIdentity);
-            options = new(options);
-            options.Converters.Add(new Link<EveFitInstancePlan>(actual =>
-            {
-                Assert.Same(plan, actual); Assert.Same(data, actual.Data); return planIdentity;
-            }));
+            planLinks.Add(plan, planIdentity);
         }
+        Write("instance-plan-identities.json", plans.Select(plan => planLinks[plan]));
+        options = new(options);
+        options.Converters.Add(new Link<EveFitInstancePlan>(actual =>
+        {
+            var link = planLinks[actual]; var index = link["IdentityIndex"]!.GetValue<int>();
+            Assert.Same(plans[index], actual); Assert.Same(data, actual.Data); return link;
+        }));
         // Keep the complete result, including Plan, installation/hull results and every ordered diagnostic.
         Write("application.json", fixture.Actual);
         if (fixture.Actual?.Plan is { } application)
         {
-            var property = typeof(EveDeclarativeEffectPlan).GetProperty("InstancePlan",
-                BindingFlags.Instance | BindingFlags.NonPublic)!;
             Write("expansion-instance-identities.json", application.Expansions.Select(expansion => new
             {
                 expansion.SourceId, expansion.EffectId, InstancePlan = property.GetValue(expansion)
