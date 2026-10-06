@@ -77,14 +77,18 @@ internal static class CloakingSkillChecks
         Assert.Equal(31, f.Data.Files.Count);
         var lines = f.Files.Content.Where(p => p.Key.EndsWith(".jsonl", StringComparison.Ordinal))
             .ToDictionary(p => p.Key, p => StaticDataFixture.Lines(p.Value), StringComparer.Ordinal);
+        var identities = f.Data.Files.ToDictionary(i => i.Path, StringComparer.Ordinal);
+        foreach (var identity in identities.Values)
+        {
+            var raw = f.Files.Content[identity.Path]; Assert.Equal(raw.Length, identity.Bytes);
+            Assert.Equal(StaticDataFixture.Hash(raw), identity.Sha256);
+            Assert.Equal(StaticDataFixture.Blob(raw), identity.GitBlob);
+        }
         Assert.Equal(lines.Values.Sum(v => v.Count), f.Data.Records.Sum(r => r.Sources.Count));
         foreach (var record in f.Data.Records)
             foreach (var source in record.Sources)
             {
-                var raw = f.Files.Content[source.File.Path];
-                Assert.Equal(raw.Length, source.File.Bytes);
-                Assert.Equal(StaticDataFixture.Hash(raw), source.File.Sha256);
-                Assert.Equal(StaticDataFixture.Blob(raw), source.File.GitBlob);
+                Assert.Equal(identities[source.File.Path], source.File);
                 Assert.Equal(lines[source.File.Path][source.Line - 1], source.RawLine);
                 Assert.Equal(record.Id, source.Raw.GetProperty("_key").GetInt32());
             }
