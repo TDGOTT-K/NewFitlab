@@ -98,6 +98,26 @@ internal static class CloakingSkillChecks
     {
         Assert.Equal(reference.Coverage.Select(c => (c.SourceId, c.EffectId, c.Name, c.Status, c.MatchedTargets)),
             actual.Coverage.Select(c => (c.SourceId, c.EffectId, c.Name, Status(c.State), c.TargetCount)));
+        Assert.Equal(reference.Coverage.Select(c => c.Reason), actual.Coverage.Select(c =>
+            c.State == EveOrdinaryEffectState.ExternalSkillState
+                ? "Trained level is an explicit pilot input; training progression is outside this projection."
+                : c.Error?.Code));
+        Assert.Equal(reference.Errors.Count, actual.SkillDiagnostics.Count);
+        for (var i = 0; i < reference.Errors.Count; i++)
+        {
+            var expected = reference.Errors[i]; var diagnostic = actual.SkillDiagnostics[i];
+            Assert.Equal(expected.Code, diagnostic.Code); Assert.Equal(expected.Message, diagnostic.Message);
+            Assert.Equal(expected.InstanceId, diagnostic.InstanceId); Assert.NotNull(expected.Details);
+            var details = diagnostic.Details;
+            Assert.Equal(expected.Details.FieldPath, details.FieldPath);
+            Assert.Equal(expected.Details.TypeId, details.TypeId);
+            Assert.Equal(expected.Details.InstanceId, details.InstanceId);
+            Assert.Equal(expected.Details.ResourceId, details.ResourceId);
+            StaticDataFixture.Bits(expected.Details.Used, details.Used);
+            StaticDataFixture.Bits(expected.Details.Limit, details.Limit);
+            Assert.Equal(expected.Details.SkillTypeId, details.SkillTypeId);
+            Assert.Equal(expected.Details.Dependencies, details.Dependencies);
+        }
         foreach (var c in actual.Coverage)
         {
             Assert.Equal(c.EffectId, c.EffectSource.Id); Assert.Equal(c.TypeId, c.TypeDogmaSource.Id);

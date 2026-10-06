@@ -134,9 +134,9 @@ public sealed class CloakingSkillBoundaryTests
         CloakingSkillReference.Save(f.Output, "native-prerequisite.json", actual);
         Assert.Null(actual.Plan); Assert.Equal("SKILL_REQUIRED", actual.Error!.Code);
         Assert.Contains(actual.Coverage, c => c.Error?.Code == "EVE_CLOAK_SKILL_METADATA");
-        var native = Assert.Single(actual.SkillDiagnostics, d => d.Details.SkillTypeId == 3426);
-        var old = Assert.Single(observed.Analysis.Errors, e => e.Code == "SKILL_REQUIRED"
-            && e.Details!.SkillTypeId == 3426);
+        var native = Assert.Single(actual.SkillDiagnostics);
+        var old = Assert.Single(observed.Analysis.Errors);
+        Assert.Equal("SKILL_REQUIRED", old.Code); Assert.Equal(3426, old.Details!.SkillTypeId);
         Assert.Equal(old.Message, native.Message); Assert.Equal(old.InstanceId, native.InstanceId);
         Assert.Equal(old.Details!.FieldPath, native.Details.FieldPath);
         Assert.Equal(old.Details.Used, native.Details.Used); Assert.Equal(old.Details.Limit, native.Details.Limit);
