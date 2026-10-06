@@ -82,7 +82,14 @@ carry68113174+全部新prep/discovery/receipt+shared64run67108864+64stop67108864
 launch实测必须<=268435456B，不reset；body/diagnostic/marker全十五共享64MiB，非每case64。
 StopOnFail保原exception/captureerror/partial，失败/IO/quota/time/stop即停不retry或继续别批。
 planning1MiB非独立cap、采样非任意输出硬界；六related/Boundary/Host/197native/fullstage hold。
-当前runner范围校验残留旧type字段已给3具体小修；修后scope函数及ledger增量闭合前不launch。
+next15 runner8fc52193/metadata4fcd4d0d SHAe29b1b39增量review PASS，303lines/max117，
+残留旧card-type字段已窄修；实际抽取scope函数接受911450d799407c19f2571b44b15866f5429c7bbf、
+拒旧5e。strict15缺失/畸形/失败/executed16/多TRX控制均拒；原d250 discovery exact15/
+3.344s/slotf6dcfinished/source五binariesSame，selector/C#不变，未重复build/discovery。
+原FAIL与29PASS原收据fullSHA/原next16 TRX/log及slot已独立核，15disjoint29/union44成立。
+current实测ledger68156234含旧buildcharge19303464+taskfiles；+64run/64stop/planning1MiB
+=203422538B<=268435456，余65012918B。review PASS已直送3沿911 scope一次normalqueue15，
+launch动态再测账本/free，metadata后继全计，不重29PASS/源码review/编译；仍非next15执行PASS。
 
 当前代码含195 source/test独立合流及failure-only完整捕获增量，保留0190及177–190、192–194；
 e76阶段身份不变。191仍待闭合；下一191–195兼容构建/fullstage未启动。
