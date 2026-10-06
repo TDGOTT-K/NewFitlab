@@ -27,7 +27,7 @@ public sealed class WarpStabilizerTests
             Assert.Equal(EveOrdinaryEffectState.AppliedStatic, coverage.State); Assert.Equal(1, coverage.TargetCount);
             var expansion = Assert.Single(actual.Plan!.Expansions, e => e.EffectId == 8121);
             Assert.Equal(EveDeclarativeEffectState.ResolvedTargets, expansion.State);
-            Assert.Same(fixture.Plan, expansion.InstancePlan);
+            Assert.Same(fixture.Plan, expansion.Plan.InstancePlan);
             Assert.Same(coverage.EffectSource, expansion.EffectSource);
             Assert.Equal(fixture.Data.Binding, expansion.Binding); Assert.Equal(fixture.Plan.InputSha256,
                 expansion.InputSha256); Assert.Equal(fixture.Data.SubsetSha256, expansion.SubsetSha256);
