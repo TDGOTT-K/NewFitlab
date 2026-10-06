@@ -25,7 +25,7 @@ public sealed class ApprovedEmptyDroneBayCliTests
         var before = files.Snapshot();
         foreach (var explain in new[] { false, true })
         {
-            var actual = await EmptyDroneBayProcess.Run("approved-" + id + (explain ? "-explain" : "-value"),
+            var actual = await ApprovedEmptyDroneBayProcess.Run("approved-" + id + (explain ? "-explain" : "-value"),
                 OrdinaryFileChecks.Arguments(files, explain));
             if (fixture.Overflow)
             {
@@ -33,11 +33,11 @@ public sealed class ApprovedEmptyDroneBayCliTests
                 Assert.Equal("System.OverflowException",
                     fixture.Observed[explain ? "CompileFailure" : "AnalyzeFailure"]!["ThrowType"]!
                         .GetValue<string>());
-                // Actual platform exit and stderr bytes stay in the fixed Process helper's own evidence.
+                // Actual platform exit and raw stderr stay in the new binary observer's own evidence.
             }
             else
             {
-                Assert.Equal("", actual.Error);
+                Assert.Empty(actual.Error);
                 OrdinaryFileChecks.CheckBytes(actual.ExitCode, actual.Output, host!, explain);
                 Assert.Equal(DefaultBayChecks.Bytes(host!, explain), actual.Output);
             }
