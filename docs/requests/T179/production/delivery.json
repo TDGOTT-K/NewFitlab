@@ -240,6 +240,130 @@
     "bytes": 36690,
     "sha256": "644f714bd13a86ce294b7b18da16ce508f817bef77b1a397af408ec370a224c9"
   },
+  "runtime_identity": {
+    "sdk_version": "10.0.401",
+    "actual_dotnet": {
+      "path": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\dotnet.exe",
+      "bytes": 167208,
+      "sha256": "21a46f1e5235cf4e844b9de5429f0e198b9c97a41f0503a66442f1d639ca3ee6"
+    },
+    "prepared_environment": {
+      "NENGINE_DOTNET_ROOT": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet",
+      "DOTNET_ROOT": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet",
+      "NUGET_PACKAGES": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T179-newfitlab-5\\author\\.tools\\nuget-packages",
+      "NUGET_HTTP_CACHE_PATH": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T179-newfitlab-5\\author\\.tools\\nuget-http",
+      "MSBUILDDISABLENODEREUSE": "1",
+      "UseSharedCompilation": "false",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1"
+    },
+    "runtime_configs": [
+      {
+        "path": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\sdk\\10.0.401\\datacollector.runtimeconfig.json",
+        "bytes": 372,
+        "sha256": "5b992cf13eb5b32a0919175e585546c9b1aef063bcec6ab7c80839f0a8e69b81"
+      },
+      {
+        "path": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\sdk\\10.0.401\\dotnet.runtimeconfig.json",
+        "bytes": 343,
+        "sha256": "c65e4823708bb8473a9933653e8f7b3114b6820aadcca88edf3fea57c7c033c7"
+      },
+      {
+        "path": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\sdk\\10.0.401\\MSBuild.runtimeconfig.json",
+        "bytes": 343,
+        "sha256": "c65e4823708bb8473a9933653e8f7b3114b6820aadcca88edf3fea57c7c033c7"
+      },
+      {
+        "path": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\sdk\\10.0.401\\NuGet.Build.Tasks.Console.runtimeconfig.json",
+        "bytes": 411,
+        "sha256": "82de6ea4ce9b614059fa2931fafd2fe96e2420e276db9d9c41d568f00b925a2f"
+      },
+      {
+        "path": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\sdk\\10.0.401\\NuGet.CommandLine.XPlat.runtimeconfig.json",
+        "bytes": 343,
+        "sha256": "c65e4823708bb8473a9933653e8f7b3114b6820aadcca88edf3fea57c7c033c7"
+      },
+      {
+        "path": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\sdk\\10.0.401\\redist.runtimeconfig.json",
+        "bytes": 343,
+        "sha256": "c65e4823708bb8473a9933653e8f7b3114b6820aadcca88edf3fea57c7c033c7"
+      },
+      {
+        "path": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\sdk\\10.0.401\\testhost-1.0.runtimeconfig.json",
+        "bytes": 164,
+        "sha256": "037d3b51c7a2f301626380c84b6e23d9b050d493e90bfe54ab32455c355a9ee9"
+      },
+      {
+        "path": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\sdk\\10.0.401\\testhost-1.1.runtimeconfig.json",
+        "bytes": 164,
+        "sha256": "bf0b3cb702643f6e553755c310a63468d2a0751ef831ac21f5adda00e1f0b36b"
+      },
+      {
+        "path": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\sdk\\10.0.401\\testhost-10.0.runtimeconfig.json",
+        "bytes": 161,
+        "sha256": "a6f998dbb80aa2e71a6fafd5f2868b16309fc26c8504e80510ea91930a674b66"
+      },
+      {
+        "path": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\sdk\\10.0.401\\testhost-11.0.runtimeconfig.json",
+        "bytes": 161,
+        "sha256": "1c844ddcd84e090e553a15e3da82c1e9e37d7a53cabf6ec823c8a1238055f475"
+      },
+      {
+        "path": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\sdk\\10.0.401\\testhost-2.0.runtimeconfig.json",
+        "bytes": 164,
+        "sha256": "de525c53c884c591edfc2208e4730d561fd0b846a5b50bf01fada0d1039ca6ce"
+      },
+      {
+        "path": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\sdk\\10.0.401\\testhost-2.1.runtimeconfig.json",
+        "bytes": 164,
+        "sha256": "dc32e86f9ccb90d75d8146a14deb5780a68c207974f910850b7fa59576e23c38"
+      },
+      {
+        "path": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\sdk\\10.0.401\\testhost-3.0.runtimeconfig.json",
+        "bytes": 164,
+        "sha256": "0a41dad578e8b52e86671f54246dd0c0c39c5f61bd88c9d0f02cabb36de40d3f"
+      },
+      {
+        "path": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\sdk\\10.0.401\\testhost-3.1.runtimeconfig.json",
+        "bytes": 164,
+        "sha256": "239613d9a4d4958e6223e5ce1ff965ea938277aad892691fc8e07465a761a4be"
+      },
+      {
+        "path": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\sdk\\10.0.401\\testhost-5.0.runtimeconfig.json",
+        "bytes": 157,
+        "sha256": "ae11dad82a7aea55e4808a5d6095590e82e02de0cb093a7caefa3bf9fbe17349"
+      },
+      {
+        "path": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\sdk\\10.0.401\\testhost-6.0.runtimeconfig.json",
+        "bytes": 157,
+        "sha256": "1d74e4e2ff7aa24203e15b5fd70a436619fff56bc0a4395bb57c4e9eabda4a68"
+      },
+      {
+        "path": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\sdk\\10.0.401\\testhost-7.0.runtimeconfig.json",
+        "bytes": 157,
+        "sha256": "d5f1746763e6edc1e7a06ef86063d7e6f1b12d1080a51952ecac2f9877d5b345"
+      },
+      {
+        "path": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\sdk\\10.0.401\\testhost-8.0.runtimeconfig.json",
+        "bytes": 159,
+        "sha256": "ed22f7f4799df6e577620e8fab4887b6eb4f70e3ea69b5a166689b6af902dff1"
+      },
+      {
+        "path": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\sdk\\10.0.401\\testhost-9.0.runtimeconfig.json",
+        "bytes": 159,
+        "sha256": "5f359464c979fb15baf6ca52b54d907e101c365f73ee74f24d78f4c0b65d1f0f"
+      },
+      {
+        "path": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\sdk\\10.0.401\\testhost-latest.runtimeconfig.json",
+        "bytes": 309,
+        "sha256": "53727e54b3bfd49f1b3d80fcac4b687cef4655bb245de868ad461e5de92aef47"
+      },
+      {
+        "path": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet\\sdk\\10.0.401\\vstest.console.runtimeconfig.json",
+        "bytes": 372,
+        "sha256": "5b992cf13eb5b32a0919175e585546c9b1aef063bcec6ab7c80839f0a8e69b81"
+      }
+    ]
+  },
   "compiled_source_file_count": 13752,
   "compiled_source_digest": "598d1294ff9ce908b68a3976c86d23e8090e31c393936bde4842176cf6963d51",
   "interface_changes": [

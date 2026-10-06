@@ -125,7 +125,7 @@ def copy_receipt(path, relative):
 
 
 def package(code):
-    assert git("rev-parse", "HEAD").decode().strip() == code
+    subprocess.check_call(["git", "merge-base", "--is-ancestor", code, "HEAD"], cwd=ROOT)
     assert git("rev-parse", code + "^").decode().strip() == BASE
     task = next(t for t in json.loads(git("show", BASE + ":docs/plan/tasks.json"))["tasks"]
                 if t["id"] == "T179")
@@ -202,6 +202,11 @@ def package(code):
          "qualified_reference_commit": C_PIN,
          "reference_review2_sha256": inputs["external_reference"]["review2_sha256"],
          "qualification": inputs["external_reference"]["qualified_manifest"],
+         "runtime_identity": {"sdk_version": prepare["sdk_version"],
+                              "actual_dotnet": file_identity(Path(prepare["sdk"])),
+                              "prepared_environment": prepare["environment"],
+                              "runtime_configs": [file_identity(p) for p in sorted(
+                                  Path(prepare["sdk"]).parent.glob("sdk/10.0.401/*.runtimeconfig.json"))]},
          "compiled_source_file_count": len(all_sources),
          "compiled_source_digest": builds[0]["source_before"]["digest"],
          "interface_changes": ["internal Classification.CloakingSkill flag",

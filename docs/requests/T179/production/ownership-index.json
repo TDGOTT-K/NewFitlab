@@ -4,9 +4,9 @@
     {
       "path": "docs/requests/T179/production/delivery.json",
       "mode": "100644",
-      "blob": "f568f80a8a14074b865d9a6878993022260fd488",
-      "bytes": 12483,
-      "sha256": "934122f5c44342e8589e7aa5e813c7eea81d16f64158bbe17e0370ff31d54dd1"
+      "blob": "c2cb14896ddeefa74dc54a1e3524f10cc9d05d61",
+      "bytes": 19020,
+      "sha256": "8e06d2190a30d3c13da320204430b4ca36899d359b3b544155844afc4ca3d92b"
     },
     {
       "path": "docs/requests/T179/production/input-audit.json",
@@ -14,6 +14,13 @@
       "blob": "860e37096b7f97307bec3e0e942e7d2c18809265",
       "bytes": 95319,
       "sha256": "fbc350e0cd3f213e41e3501b4422dc8555f4f963a8123eca64f383ab311527e5"
+    },
+    {
+      "path": "docs/requests/T179/production/original-receipts/.gitattributes",
+      "mode": "100644",
+      "blob": "396872f181611f73913287dc2502122c08de8dcc",
+      "bytes": 17,
+      "sha256": "1e1f89388215c331239129347ce584af3c8872dd9e77c025e8813fe7f430a7f6"
     },
     {
       "path": "docs/requests/T179/production/original-receipts/07c90d45ef0049198c269e2fc0076bff/output.log",
@@ -81,9 +88,9 @@
     {
       "path": "docs/requests/T179/production/package.py",
       "mode": "100644",
-      "blob": "9b268fdd9e09b9f332338ffc949cca2f468b99b7",
-      "bytes": 12834,
-      "sha256": "17d8c933fb0aa2fbbd1f657fbce07d4c7c54809ad1bea517029b3bd56c4aad05"
+      "blob": "2ea24b538bddb69949f46807e90080a8d049de54",
+      "bytes": 13286,
+      "sha256": "6528ce9fe10278be37774afbffab3eb661a18c4623bf112abf237be342ea676d"
     },
     {
       "path": "docs/requests/T179/production/plan.md",
