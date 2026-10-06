@@ -120,4 +120,5 @@ Four distinct real mutations retain independent sealed-content store keys, each 
 zip/seal metadata; current archive SHA matches source lock on all4. Complete Records/Data were hashed
 with strict live identities, explicitly not persisted by successful capture0: no reconstructible full
 raw evidence claim. The previous same-content pair reuse is separately proved, not inferred from these
-different mutations. Four successes do not close remaining original52, full117 or global output bounds.
+different mutations. Four successes do not rewrite the original52FAIL, close all remaining refusal
+paths, or establish full117/global output bounds.
