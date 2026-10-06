@@ -102,13 +102,17 @@ build08ad实际1828同head/7.140s/exit0/零warnerr/runtime0/slotfinished，2有�
 原result/log/TRX/slot实核4executed4PASS12.766s exit0/non-timeout/samehead/zeroFailSkip，PID48328。
 runtime33849870B+run12103B=33861973B；三refusal完整public/native56orderedrows/ErrorsWarnings空/
 Compile EVE_COMPILE_COVERAGE/nullDetailsIssues/Native原Reason与noPlan已达；civilian105zero原
-fullroots/graph/bits及absence/default/noSkill原断言执行。四mutation各独立storeKey/zipSHA核同；
+fullroots/graph/bits/noSkill原断言执行；pilot无state/coverage已核，专属非pilot缺TypeDogma/
+全部definitions缺省分支尚未实跑，不用civilian105zero推该分支PASS。四mutation各独立storeKey/zipSHA核同；
 success记录完整RecordsData实际SHA/bytes但persisted=false，不冒raw还原或full117/取消/全52闭合。
 AO1仅追加最多12原剩unit/missing/negative样本，排除已完成4case及旧Prestate；新增fixed selector/
 discovery精确count<=12与峰值reserve预算经2审核后可一次120s/capture0/whole256MiB实时192guard。
-当前128MiB夹具预留需计Import临时upper：已核6165121 expanded至少49452040B加unionRows预算；
-若12distinct new stores，末段临时预留可能超过128MiB，即使实际stores仅约100MB。须按真实
-缓存keys/峰值预留选较少已存在样本或有界修预算，不为凑12启动必然budgetFAIL，不默认扩117。
+最新12db1c4精确选择原unit6/73/54/105/1470及missing6/54/73/105/1350，共10row；
+只新增Recording selector与runner最多12且fixture==expected，Boundary/Reference/producer未变。
+build013287 actual/head_after12db/6.718s/零warnerr/runtime0/slotfinished已核，2有界reviewPASS已送4。
+最坏十个cachemiss估计峰值132200000B<128MiB，含九个已写case/store及下一ZIP/Import upper，
+余2017728B是规划而非实测保证；实际预算/IO失败停且不重试，须报告各case/store与Import峰值。
+仅此10/120s/capture0/whole256MiB/实时192guard+32run已准；negative4及其他117未执行。
 197新增hidden3+overlap9精确f572 mode/blob及physical12/12已独立核，99原审查不重复。
 8ef保producerf8bb/Recording1b98完整Plan/null/Data一次links；abf build6.984s零警告错误，
 两discovery各精准1。dc793 runner全executed计数门槛已审；实际8ef/a945两run原回执/TRX/slot实核：
@@ -116,8 +120,13 @@ natural774ec1/1PASS6.000s+controlled2132201/1PASS6.719s/exit0/non-timeout/source
 natural只132B use；controlled一store8331560B+zip1120878B+use4653B，无Data/app成功dump，
 两test总9477758B；含此前保留build/discovery/最终receipt累计22385730B。未guard/cancel/真实失败capture。
 累计256MiB实时192guard/64余量/free1GiB/120s范围仅两例，剩114/Host不冒PASS，不进191–195。
-原compileFAIL全保，197未集成/接受，不重复这两例。AO1下步仅授权3准备剩Natural8/Host16
-精准discovery及新增runner/预算，经2有界reviewPASS每命令120s/两组合计256MiB，预算不足仅Natural8；
-原twoPASS不重跑，Metadata42/Attribute49仍hold，197仍不进191–195。Host16中四metadata样本改SDE，
-须核sealed-byte缓存keys/actualstores及完整failure writers余量，不能按16全无store估算。
+原compileFAIL全保，197未集成/接受，不重复这两例。589d95d discovery精确Natural8/Host16原names已核。
+4be611d修Host实际新admission的独立InstancePlan：按引用identity各保存一次/各独立links，
+完整Actual/nullPlan保留；本Host原cases均service(f.Data)，service/Prepare/Plan直接保该Data/Records，
+不会用同bytes冒Same。此前1b98未覆盖Host独立Plan捕获，4be source-only+compile审PASS非失败运行PASS。
+buildcf8366 actual4be/7.328s/零warnerr/sourceSame/slotfinished，累计输出31855731B已核。
+AO1最新收窄Host先最多4原代表、其余12hold；Natural8可分两个<=4 disjoint批次，旧two不重跑。
+3须固定精确selectors/strictnames/counters/预算供2审后才launch，每命令120s/总新增256MiB。
+128MiB failure余量仅规划，0.1s采样192guard留64MiB/free1GiB与Job取消未实测数学上界。
+Metadata42/Attribute49/196native仍hold；197不进191–195。
 T198/T200/新fullstage仍hold；新范围只消费各自真实回执，不把窄PASS推成全面恢复。
