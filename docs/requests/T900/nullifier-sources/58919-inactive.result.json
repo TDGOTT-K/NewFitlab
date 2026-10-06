@@ -1,0 +1,8 @@
+{
+  "type": 58919,
+  "active": false,
+  "passed": false,
+  "error": "System.Collections.Generic.KeyNotFoundException: The given key \u0027ship/1538\u0027 was not present in the dictionary.\r\n   at System.Collections.Generic.Dictionary\u00602.get_Item(TKey key)\r\n   at PublicNullifierSources.Observe(String[] args)",
+  "code": null,
+  "details": null
+}
