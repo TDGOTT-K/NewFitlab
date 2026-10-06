@@ -194,3 +194,8 @@ actual653f/test8e6c5a0e原result/log/TRX/slot415f已独立核：exact4/4PASS7.53
 non-timeout/sourceSame/zeroFailSkip/finished，runtime396B+log/TRX8880B=9276B，
 receipt8928B另计；原receipt累计136586196B不含自身，未覆盖或回写旧结果。
 未触quota/failure/cancel，不冒Host多Plan捕获；Host及其余范围仍hold，原A3PASS1FAIL保留。
+当前正式授权校准：4回到T175独立测试写域，不再touch/launch T191；既有T191结果仅只读消费。
+main docs/tasks及docs/plan/tasks.json无T191/T196/T197条目，T175写域不覆盖WarpSources/T191。
+全部T191新metadata/control（含3b688新absence2）暂停，之前条件grant不能替代正式任务写域。
+恢复须先建立前瞻性窄任务scope/owner及固定依赖，不追认旧执行；此轮未新建包或卡。
+196虽协调归3仍须先对齐正式卡权限，不凭旧树角色启动。历史源码/失败/receipt均保原身份。
