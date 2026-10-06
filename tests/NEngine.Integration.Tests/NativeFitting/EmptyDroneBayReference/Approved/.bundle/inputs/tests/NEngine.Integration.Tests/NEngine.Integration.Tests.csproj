@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsTestProject>true</IsTestProject>
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- Oracle (frozen old engine) build output, produced by ./ne.ps1 oracle. Differential tests fail without it. -->
+    <NEngineOracleDir Condition="'$(NEngineOracleDir)' == ''">$(MSBuildThisFileDirectory)../../oracle/raw/bin</NEngineOracleDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" Version="3.2.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.10.1" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../NEngine.Testing/NEngine.Testing.csproj" />
+    <ProjectReference Include="../../src/NEngine.Kernel/NEngine.Kernel.csproj" />
+    <ProjectReference Include="../../src/NEngine.Admission/NEngine.Admission.csproj" />
+    <ProjectReference Include="../../src/NEngine.Host/NEngine.Host.csproj" />
+    <ProjectReference Include="../../src/NEngine.Rules.Sample/NEngine.Rules.Sample.csproj" />
+    <ProjectReference Include="../../src/NEngine.Rules.Eve/NEngine.Rules.Eve.csproj" />
+    <Reference Include="NEngine.Core">
+      <HintPath>$(NEngineOracleDir)/NEngine.Core.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

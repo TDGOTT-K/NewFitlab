@@ -1,0 +1,34 @@
+{
+  "argv": [
+    "C:\\Main\\IT\\Python\\3.9\\python.exe",
+    "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\tools\\reference_bundle.py",
+    "--root",
+    "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3",
+    "inspect",
+    "docs/requests/T174/candidates/capture-round16"
+  ],
+  "exit_code": 0,
+  "timed_out": false,
+  "streams": {
+    "stdout": {
+      "available": true,
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\docs\\requests\\T174\\investigation\\capture-round16\\inspect-run.stdout.bin",
+      "bytes": 416,
+      "sha256": "23d665ac3b64adb43600fcd23c832ea0e2999d9497689f485d5fb99b78fade51"
+    },
+    "stderr": {
+      "available": true,
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\docs\\requests\\T174\\investigation\\capture-round16\\inspect-run.stderr.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "log_encoding": null,
+  "log_stream_order": [
+    "stdout",
+    "stderr"
+  ],
+  "log_complete": true,
+  "seconds": 19.594,
+  "acceptance_evidence": false
+}

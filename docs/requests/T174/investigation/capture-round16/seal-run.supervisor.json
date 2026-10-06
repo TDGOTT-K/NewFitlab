@@ -1,0 +1,31 @@
+{
+  "argv": [
+    "C:\\Main\\IT\\Python\\3.9\\python.exe",
+    "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\docs\\requests\\T174\\source_process.py",
+    "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3",
+    "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\docs\\requests\\T174\\investigation\\capture-round16\\seal-run.json",
+    "180",
+    "C:\\Main\\IT\\Python\\3.9\\python.exe",
+    "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\tools\\reference_bundle.py",
+    "--root",
+    "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3",
+    "seal",
+    "docs/requests/T174/capture-plan.json",
+    "docs/requests/T174/observations/capture-round16",
+    "docs/requests/T174/candidates/capture-round16"
+  ],
+  "exit_code": 0,
+  "timed_out": false,
+  "seconds": 79.656,
+  "executable": "C:\\Main\\IT\\Python\\3.9\\python.exe",
+  "acceptance_evidence": false,
+  "diagnostic_log": {
+    "expected_path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\docs\\requests\\T174\\investigation\\capture-round16\\seal-run.supervisor.log",
+    "available": true,
+    "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\docs\\requests\\T174\\investigation\\capture-round16\\seal-run.supervisor.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "exists": true,
+    "streams_separated": false
+  }
+}

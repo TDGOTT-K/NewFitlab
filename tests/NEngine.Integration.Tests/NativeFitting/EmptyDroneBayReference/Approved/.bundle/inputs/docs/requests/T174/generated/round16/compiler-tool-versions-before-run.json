@@ -1,0 +1,34 @@
+{
+  "argv": [
+    "C:\\Users\\23779\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell\\pwsh.EXE",
+    "-NoProfile",
+    "-File",
+    "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\docs\\requests\\T174\\compiler_tool_versions.ps1",
+    "-Inventory",
+    "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\docs\\requests\\T174\\generated\\round16\\compiler-tools-before.json"
+  ],
+  "exit_code": 0,
+  "timed_out": false,
+  "streams": {
+    "stdout": {
+      "available": true,
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\docs\\requests\\T174\\generated\\round16\\compiler-tool-versions-before.stdout.bin",
+      "bytes": 541352,
+      "sha256": "333e37d8108d0ce330d0024ece09c312747eccc2e1c347732c260796b6f77957"
+    },
+    "stderr": {
+      "available": true,
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\docs\\requests\\T174\\generated\\round16\\compiler-tool-versions-before.stderr.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "log_encoding": null,
+  "log_stream_order": [
+    "stdout",
+    "stderr"
+  ],
+  "log_complete": true,
+  "seconds": 2.141,
+  "acceptance_evidence": false
+}

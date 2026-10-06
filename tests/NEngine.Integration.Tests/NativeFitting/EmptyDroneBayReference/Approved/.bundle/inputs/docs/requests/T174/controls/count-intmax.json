@@ -1,0 +1,7 @@
+{
+  "Id": "count-intmax",
+  "ExplicitRange": null,
+  "Count": "2147483647",
+  "Bound": false,
+  "Final": null
+}

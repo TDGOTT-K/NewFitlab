@@ -1,0 +1,42 @@
+{
+  "argv": [
+    "D:\\AI\\GPT6\\N号引擎-维护-0.201-r45\\.tools\\dotnet\\dotnet.exe",
+    "build",
+    "docs/requests/T174/Capture.csproj",
+    "--no-restore",
+    "-t:Rebuild",
+    "-c",
+    "Release",
+    "-m:1",
+    "-nr:false",
+    "-p:UseSharedCompilation=false",
+    "-v:diag",
+    "-p:ProvideCommandLineArgs=true",
+    "-p:CustomAfterMicrosoftCommonTargets=D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\docs\\requests\\T174\\compiler-inputs.targets",
+    "-p:T174EvidenceDirectory=D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\docs\\requests\\T174\\generated\\round16"
+  ],
+  "exit_code": 0,
+  "timed_out": false,
+  "streams": {
+    "stdout": {
+      "available": true,
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\docs\\requests\\T174\\generated\\round16\\build.stdout.bin",
+      "bytes": 25861589,
+      "sha256": "1eb0228cce44101024f96fdb7c0f721dd2ab49ef9de12f222f1011364ff729d0"
+    },
+    "stderr": {
+      "available": true,
+      "path": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\docs\\requests\\T174\\generated\\round16\\build.stderr.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "log_encoding": null,
+  "log_stream_order": [
+    "stdout",
+    "stderr"
+  ],
+  "log_complete": true,
+  "seconds": 22.938,
+  "acceptance_evidence": false
+}
