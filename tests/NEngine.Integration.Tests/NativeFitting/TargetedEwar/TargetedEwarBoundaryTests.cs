@@ -208,7 +208,7 @@ public sealed class TargetedEwarBoundaryTests
             TargetedEwarComparisons.CoverageRows(reference.Analysis, actual);
             var errors = actual.HullValidation!.Diagnostics;
             Assert.Equal(reference.Analysis.Errors.Select(e => (e.Code, e.Message, e.InstanceId)),
-                errors.Select(e => (e.Code, e.Message, e.InstanceId)));
+                errors.Select(e => (e.Code, e.Message, (string?)e.InstanceId)));
             for (var i = 0; i < errors.Count; i++)
             {
                 var old = reference.Analysis.Errors[i].Details!; var expected = errors[i].Details;
