@@ -1,0 +1,85 @@
+{
+  "phase": "conditional related6 grant; fixed runner/discovery and independent review plus forward effective scope required before native",
+  "producer_pin": "14f47e0039ab96afe0b958cd202274b4b645b55b",
+  "test_pin": "f4c27b1a5e09b2a8620db64eda036f2d3e40623b",
+  "compiled_build": "runs/build-natural-one-b303e9ce35d440a9b4c39d7e0df4fced/result.json",
+  "runner": "run-related-six.py",
+  "runner_sha256": "77e68a49e39601a01ab1bfab43cba7810f88aadf2d614da3df409a30c1236aca",
+  "rows": [
+    {
+      "method": "Published_family_matches_the_frozen_eleven_real_types",
+      "argument": null
+    },
+    {
+      "method": "Real_direct_skill_levels_preserve_source_cycle_and_all_bits",
+      "argument": {
+        "level": 1
+      }
+    },
+    {
+      "method": "Real_direct_skill_levels_preserve_source_cycle_and_all_bits",
+      "argument": {
+        "level": 5
+      }
+    },
+    {
+      "method": "Real_source_hull_roles_preserve_all_graph_bits",
+      "argument": {
+        "hull": 640
+      }
+    },
+    {
+      "method": "Real_source_hull_roles_preserve_all_graph_bits",
+      "argument": {
+        "hull": 22436
+      }
+    },
+    {
+      "method": "Full_graph_comparison_detects_a_real_one_bit_control",
+      "argument": null
+    }
+  ],
+  "expected_count": 6,
+  "excluded_natural_matrix_count": 44,
+  "prior_pass_receipt_shas": [
+    "f12283bce9158c9c76115168bcd691957bfc9bcc7c1f278dec6a79d1b3dcc104",
+    "70074a990ac75797d755a5ba290058f8e8cd27808e4fb81d9c8b7b5e026f907f",
+    "8eefb2eec053c6a19441b9e2f64afe551c8197ebe2bb9d81dd9ae7180429e6c7",
+    "819a1cfbd7c99c3898f538b3697bfa36c62d3ac43bf5e3649019f6c853c7d250",
+    "86a7d8cf7f25aeeacca6412c9d98021063c26f21b2fa04c5548ba8a87a5dd09e"
+  ],
+  "unchanged_csharp": true,
+  "requires_new_build": false,
+  "source_hook_background": "Burst helper/spec exact14f; reviewed Application/Dispatch retain T197 hooks, no whole-source equality claim",
+  "all_original_assertions_preserved": "fullroots/64bits/AST/edge/source identity/280 trained-level origin and ordered declared states; original one-bit negative controls",
+  "syntax_pass": true,
+  "lines": 316,
+  "max_columns": 117,
+  "strict_counter_controls": "complete6 accepted; missing/malformed/failed/executed15/duplicateTRX rejected",
+  "discovery_command": "python docs/requests/T196/testing/run-related-six.py discover",
+  "discovery_native_execution": false,
+  "native_related_six_executed": false,
+  "prior_closed_ledger_bytes": 68206245,
+  "ledger_after_runner_before_plan_bytes": 68225095,
+  "planned_total_after_runner_before_plan_bytes": 203491399,
+  "original_failure_preserved": true,
+  "original_build_charge_bytes": 19303464,
+  "shared_process_body_diagnostic_marker_bytes": 67108864,
+  "whole_new_run_sampled_guard_bytes": 67108864,
+  "stop_reserve_bytes": 67108864,
+  "additional_log_receipt_planning_bytes": 1048576,
+  "cumulative_budget_bytes": 268435456,
+  "minimum_launch_free_bytes": 1073741824,
+  "command_timeout_seconds": 120,
+  "accounting": "all original FAIL/capture,44 separate PASS rows, preparation/runtime/logTRX/receipt and previous binobj build charges; live launch remeasure without reset",
+  "planned_mutated_store_count": 0,
+  "planned_store_bytes": 0,
+  "store_policy": "read unchanged FrozenStore only; each real fixture admits its own Data/identity",
+  "capture_contract": "all six share process body64MiB minus65KiB, diagnostic64KiB, marker1KiB; not six allocations",
+  "failure_contract": "fixture failure keeps original text first; separate capture-error/marker and original exception rethrow; family Fact uses original command/TRX assertion failure, no fixture diagnostic writer; StopOnFail/quota/IO/timeout/cancel/TRX errors yield honest partial, stop without retry or next batch",
+  "full_arbitrary_failure_capture_guaranteed": false,
+  "whole_polling_mathematical_upper_bound": false,
+  "independent_1MiB_log_receipt_cap": false,
+  "quota_cancel_exercised": false,
+  "boundary_host_t197_native_stage": "held"
+}
