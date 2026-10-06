@@ -98,4 +98,8 @@ New nonempty Integration filters, sequential timeout120 only after explicit AO g
 - FullyQualifiedName~EmptyDroneBay.ApprovedEmptyDroneBayCliTests (planned9, both commands each)
 
 Prepare, Integration dev-build and validation-local Cli dev-build are prerequisite bounded commands.
-New code/test/validation SHAs will be delivered after commit; source/code identity maps accompany the handoff.
+Fixed new code/test/validation HEADccce1738a6693ac770f785b4149b9a4dadb5dae8, clean executable source tree.
+approved-reference-lineage.json records full5829 reference composition, nine new role paths, both original/mapped
+T175 seventeen-path test roles, original/mapped T176 twenty-three-path roles and original two-path production role.
+Twelve exact inherited helper mode/blob consumes are recorded. Native execution has not started at this pin.
+Metadata-only evidence refs descend this actual code pin without switching the queued validation checkout.
