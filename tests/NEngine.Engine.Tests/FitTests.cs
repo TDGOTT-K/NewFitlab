@@ -125,6 +125,53 @@ public sealed class FitTests(ITestOutputHelper output)
     }
 
     [Theory]
+    [InlineData(587, 31788, 31790)]
+    [InlineData(626, 31790, 26088)]
+    [InlineData(638, 26088, 31792)]
+    [InlineData(19720, 31792, 31788)]
+    [InlineData(35832, 37146, 37258)]
+    [InlineData(35833, 37258, 37178)]
+    [InlineData(35834, 37178, 37146)]
+    public void RigSizesAdmitMatchesAndRejectMismatches(int hull, int matching, int mismatching)
+    {
+        var fit = new FitInput(hull, [new(Rack.Rig, 0, matching, ModuleState.Online)], [], [], [],
+            SkillProfile.AllFive);
+        Assert.Contains(FitCompiler.Compile(Shared.Data, fit).Items, i => i.Path == "rig:0");
+        fit = fit with { Modules = [new(Rack.Rig, 0, mismatching, ModuleState.Offline)] };
+        var compiled = FitCompiler.Compile(Shared.Data, fit);
+        var issue = Assert.Single(compiled.Issues, i => i.Code == "RIG_SIZE_MISMATCH");
+        Assert.Equal((IssueSeverity.Error, "rig:0"), (issue.Severity, issue.Path));
+        Assert.DoesNotContain(compiled.Evaluate().Items.Keys, p => p == "rig:0");
+    }
+
+    [Fact]
+    public void RejectedRigsLeaveValidPathsStatsAndExplanationsUnchanged()
+    {
+        var fit = Eft.Parse(Shared.Data, "[Rifter, rigs]\nSmall Core Defense Field Extender I\n" +
+            "Medium Core Defense Field Extender I\nSmall Core Defense Field Extender I\n" +
+            "Large Core Defense Field Extender I\n200mm AutoCannon II,Hail S", SkillProfile.AllFive).Fit!;
+        var compiled = FitCompiler.Compile(Shared.Data, fit);
+        var baseline = FitCompiler.Compile(Shared.Data, fit with
+            { Modules = fit.Modules.Where(m => m.Rack != Rack.Rig || m.Index % 2 == 0).ToArray() });
+        var result = compiled.Evaluate();
+        var expected = baseline.Evaluate();
+        Assert.Equal(["rig:1", "rig:3"], result.Issues.Where(i => i.Code == "RIG_SIZE_MISMATCH")
+            .Select(i => i.Path));
+        Assert.Equal(expected.Items.Keys, result.Items.Keys);
+        foreach (var (path, attributes) in expected.Items) Assert.Equal(attributes, result.Items[path]);
+        Assert.Equal(expected.Stats, result.Stats);
+        Assert.Equal(100, result.Stats["calibration.used"]);
+        Assert.Equal(baseline.Items.Select(i => (i.Index, i.Path, i.TypeId, i.Other)),
+            compiled.Items.Select(i => (i.Index, i.Path, i.TypeId, i.Other)));
+        Assert.Equal(baseline.Edges.Select(e => e with { Formula = null }),
+            compiled.Edges.Select(e => e with { Formula = null }));
+        Assert.Equal(baseline.Edges.SelectMany(e => e.Formula ?? []),
+            compiled.Edges.SelectMany(e => e.Formula ?? []));
+        Assert.Equal(baseline.Slots, compiled.Slots);
+        Assert.Equal(compiled.Issues, FitCompiler.Compile(Shared.Data, fit).Issues);
+    }
+
+    [Theory]
     [InlineData(0, -1, 9)]
     [InlineData(0, 1, 5)]
     [InlineData(0, 2, 5)]
