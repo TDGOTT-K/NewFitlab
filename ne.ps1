@@ -61,6 +61,8 @@ try {
       }
       & python tools/check_trx.py $Results
       if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      & $exe tools/NEngine.DataTool/bin/Release/net10.0/NEngine.DataTool.dll load-benchmark
+      if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       & $PSCommandPath bench
     }
     'oracle' { & pwsh -NoProfile -File tools/build-oracle.ps1 @Rest }
