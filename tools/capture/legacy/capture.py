@@ -205,6 +205,7 @@ def main():
     parser.add_argument("--commit")
     parser.add_argument("--reuse-capture", type=Path)
     parser.add_argument("--output", type=Path, default=ROOT / "cases/ref/legacy")
+    parser.add_argument("--case", action="append", help="Case id without .json; repeat for a targeted batch")
     parser.add_argument("--workers", type=int, default=4)
     args = parser.parse_args()
     previous = None
@@ -238,9 +239,11 @@ def main():
         raise ValueError("CACHE_GENERATOR: commit, DLL or SDE differs from the previous capture")
     source_tables = tables(args.data)
     failures, successes = [], []
+    files = (sorted((ROOT / "cases/fits").glob("*.json")) if not args.case
+             else [ROOT / f"cases/fits/{case}.json" for case in args.case])
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
         jobs = {pool.submit(capture, p, args, cli, dotnet, env, work, generator, source_tables): p
-                for p in sorted((ROOT / "cases/fits").glob("*.json"))}
+                for p in files}
         for job in as_completed(jobs):
             case = jobs[job].stem
             try:

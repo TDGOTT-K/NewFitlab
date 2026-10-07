@@ -1,0 +1,9 @@
+{
+  "id": "ehe-revelation-enduring-active",
+  "source": "GitHub issue #9: pinned SDE 3503375 emergencyHullEnergizer (6484) static fitting",
+  "eft": "[Revelation, ehe-revelation-enduring-active]\nCapital Indefatigable Enduring Emergency Hull Energizer\n",
+  "skills": "all5",
+  "states": {
+    "low:0": "active"
+  }
+}

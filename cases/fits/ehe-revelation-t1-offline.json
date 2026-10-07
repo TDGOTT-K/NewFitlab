@@ -1,0 +1,9 @@
+{
+  "id": "ehe-revelation-t1-offline",
+  "source": "GitHub issue #9: pinned SDE 3503375 emergencyHullEnergizer (6484) static fitting",
+  "eft": "[Revelation, ehe-revelation-t1-offline]\nCapital Emergency Hull Energizer I\n",
+  "skills": "all5",
+  "states": {
+    "low:0": "offline"
+  }
+}

@@ -25,6 +25,7 @@ public static class SpecialEffects
         [3774] = SubsystemSlots,
         [3773] = SubsystemHardpoints,
         [16] = Online,
+        [6484] = EmergencyHullEnergizer,
         // Skills that boost what requires them. The skill's bonus attribute is already multiplied by skillLevel
         // through its own modifierInfo, so it is used as is.
         [1730] = SelfSkill(ItemKind.Drone, 64, 292),      // droneDmgBonus: damageMultiplier += damageMultiplierBonus%
@@ -55,6 +56,15 @@ public static class SpecialEffects
     {
         sink.Add(FitItems.Hull, 49, ModifierOperation.ModAdd, 50, penalized: false);  // cpuLoad += cpu
         sink.Add(FitItems.Hull, 15, ModifierOperation.ModAdd, 30, penalized: false);  // powerLoad += power
+    }
+
+    /// <summary>Active hull resistances use the module's SDE attributes in the normal post-mul group.</summary>
+    private static void EmergencyHullEnergizer(StaticData data, EdgeSink sink)
+    {
+        sink.Add(FitItems.Hull, 113, ModifierOperation.PostMultiply, 974); // EM
+        sink.Add(FitItems.Hull, 111, ModifierOperation.PostMultiply, 975); // explosive
+        sink.Add(FitItems.Hull, 109, ModifierOperation.PostMultiply, 976); // kinetic
+        sink.Add(FitItems.Hull, 110, ModifierOperation.PostMultiply, 977); // thermal
     }
 
     /// <summary>Prop mods: mass is added first, then maxVelocity grows by speedFactor * thrust / final mass.

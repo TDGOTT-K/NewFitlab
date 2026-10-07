@@ -18,3 +18,4 @@
 | Pyfa 未实现的效果 | 受其影响的属性（含传递影响）不按 Pyfa 比较，只按另一个参考比较 | 名单由 `tools/capture/pyfa/effect_handlers.py` 从 Pyfa 源码生成 |
 | 只乘技能等级的效果 | 不算参考缺口 | 例如技能自身的 `skillLevel` PreMul；Pyfa 在使用处乘等级，结果相同 |
 | 两个参考给出不同值 | 列为争议，不判定通过或失败 | `ne check --disputes` 列出；需要时由人裁定并在本表加一行 |
+| Revelation 的 advancedCapitalAgility（6484 专项案例） | 待判定，沿用参考争议规则 | Pyfa v2.68.0 为 1，冻结旧引擎为 0.75；四种船体共振及 EHP 两参考一致，不在此项工作中改变技能规则 |

@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using NEngine.Dogma.Fit;
+using NEngine.Kernel.Attributes;
 using Xunit;
 
 namespace NEngine.Engine.Tests;
@@ -79,6 +80,21 @@ public sealed class FitTests
         Assert.Contains("POWER_OVERLOAD", codes);
         Assert.Contains("SLOT_OVERFLOW", codes); // four mids on a three-mid hull
         Assert.True(result.Stats["ehp.omni"] > 0); // still computed
+    }
+
+    [Fact]
+    public void HullEnergizerEdgesPreserveEffectAndAttributeSources()
+    {
+        var parsed = Eft.Parse(Shared.Data, "[Revelation, test]\nCapital Emergency Hull Energizer I",
+            SkillProfile.AllFive).Fit!;
+        var active = parsed with { Modules = [parsed.Modules[0] with { State = ModuleState.Active }] };
+        var compiled = FitCompiler.Compile(Shared.Data, active);
+        var edges = compiled.Edges.Where(e => e.EffectId == 6484).ToList();
+        Assert.Equal([113, 111, 109, 110], edges.Select(e => e.Target.Attribute));
+        Assert.Equal([974, 975, 976, 977], edges.Select(e => e.Source.Attribute));
+        Assert.All(edges, e => Assert.Equal(compiled.Items.Single(i => i.Path == "ship").Index, e.Target.Item));
+        Assert.All(edges, e => Assert.Equal(compiled.Items.Single(i => i.Path == "low:0").Index, e.Source.Item));
+        Assert.All(edges, e => Assert.Equal(ModifierOperation.PostMultiply, e.Operation));
     }
 
     [Fact]
