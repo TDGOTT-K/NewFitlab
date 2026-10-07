@@ -54,7 +54,31 @@ public sealed class World
 
     public WorldSnapshot Capture() => new(TimeUs, nextGlobal, nextMail,
         partitions.ToDictionary(kv => kv.Key, kv => kv.Value.Capture()),
-        Affiliation.Pairs().ToList(), Affiliation.Default);
+        Affiliation.Pairs().ToList(), Affiliation.Default, CaptureDirectors());
+
+    private PartyId[] CaptureDirectors()
+    {
+        // A checkpoint owns its permissions, independent of later grants and restores.
+        var captured = new PartyId[directors.Count];
+        directors.CopyTo(captured);
+        Array.Sort(captured);
+        return captured;
+    }
+
+    private void RestoreDirectors(PartyId[] captured)
+    {
+        // Replace authority rather than merging it with grants made after capture.
+        directors.Clear();
+        foreach (var party in captured) directors.Add(party);
+    }
+
+    private void HashDirectors(CanonicalWriter writer)
+    {
+        // Frame the set and order by PartyId, never by HashSet insertion order.
+        var ordered = CaptureDirectors();
+        writer.Int(ordered.Length);
+        foreach (var party in ordered) writer.Int(party.Value);
+    }
 
     public void Restore(WorldSnapshot s)
     {
@@ -64,6 +88,7 @@ public sealed class World
         TimeUs = s.TimeUs;
         nextGlobal = s.NextGlobal;
         nextMail = s.NextMail;
+        RestoreDirectors(s.Directors);
         Affiliation.Default = s.DefaultStance;
         Affiliation.Clear();
         foreach (var (a, b, stance) in s.Stances) Affiliation.Set(a, b, stance);
@@ -73,8 +98,9 @@ public sealed class World
     public string StateHash()
     {
         using var w = new CanonicalWriter();
-        w.Int(1); // world hash format
+        w.Int(2); // world hash format: includes director permissions
         w.Long(TimeUs); w.Long(nextGlobal); w.Long(nextMail); w.Int((int)Affiliation.Default);
+        HashDirectors(w);
         foreach (var (a, b, s) in Affiliation.Pairs()) { w.Int(a.Value); w.Int(b.Value); w.Int((int)s); }
         foreach (var p in partitions.Values) p.Hash(w);
         return w.Digest();
@@ -86,10 +112,11 @@ public sealed class WorldSnapshot
 {
     internal WorldSnapshot(long timeUs, long nextGlobal, long nextMail,
         Dictionary<PartitionId, PartitionSnapshot> partitions, List<(PartyId, PartyId, Stance)> stances,
-        Stance defaultStance)
+        Stance defaultStance, PartyId[] directors)
     {
         TimeUs = timeUs; NextGlobal = nextGlobal; NextMail = nextMail; Partitions = partitions;
         Stances = stances; DefaultStance = defaultStance;
+        Directors = directors;
     }
 
     public long TimeUs { get; }
@@ -98,6 +125,7 @@ public sealed class WorldSnapshot
     internal Dictionary<PartitionId, PartitionSnapshot> Partitions { get; }
     internal List<(PartyId, PartyId, Stance)> Stances { get; }
     internal Stance DefaultStance { get; }
+    internal PartyId[] Directors { get; }
 }
 
 internal sealed class CanonicalWriter : IDisposable
