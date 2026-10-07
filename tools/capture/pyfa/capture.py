@@ -221,7 +221,7 @@ def main():
     parser.add_argument("--sde", type=Path, default=Path(DEFAULT_SDE))
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--all", action="store_true")
-    mode.add_argument("--case", help="Case id without .json")
+    mode.add_argument("--case", action="append", help="Case id without .json; repeat for a targeted batch")
     mode.add_argument("--build-db", action="store_true")
     args = parser.parse_args()
     version = bootstrap(args.pyfa, args.build_db)
@@ -244,7 +244,8 @@ def main():
         metadata = json.loads(archive.open("_sde.jsonl").readline())
     if metadata.get("buildNumber") != 3503375:
         raise ValueError(f"Expected SDE build 3503375, got {metadata}")
-    files = sorted((ROOT / "cases/fits").glob("*.json")) if args.all else [ROOT / f"cases/fits/{args.case}.json"]
+    files = (sorted((ROOT / "cases/fits").glob("*.json")) if args.all
+             else [ROOT / f"cases/fits/{case}.json" for case in args.case])
     output = ROOT / "cases/ref/pyfa"
     output.mkdir(parents=True, exist_ok=True)
     success = failed = different = 0

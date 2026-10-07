@@ -1,0 +1,9 @@
+{
+  "id": "ehe-revelation-sisters-active",
+  "source": "GitHub issue #9: pinned SDE 3503375 emergencyHullEnergizer (6484) static fitting",
+  "eft": "[Revelation, ehe-revelation-sisters-active]\nSisters Capital Emergency Hull Energizer\n",
+  "skills": "all5",
+  "states": {
+    "low:0": "active"
+  }
+}
