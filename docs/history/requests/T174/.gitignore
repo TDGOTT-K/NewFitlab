@@ -1,9 +1,0 @@
-bin/
-obj/
-generated/
-observations/
-candidates/
-identity.json
-investigation/
-capture-plan.json
-compile-closure.json

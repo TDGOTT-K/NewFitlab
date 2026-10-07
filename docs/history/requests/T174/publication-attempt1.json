@@ -1,9 +1,0 @@
-{
-  "candidate_manifest_sha256": "6f41b0e6ba3bff39ec113d1698bded4ce26fb9bef239792c75411c1e8745cd7d",
-  "approval_commit": "0ed70af",
-  "exit_code": 1,
-  "error": "Independent coordinator approval must identify this manifest SHA256 and exact target",
-  "cause": "Publisher schema requires literal author coordinator; actual supervisor identity belongs in decision",
-  "destination_created": false,
-  "capture_repeated": false
-}

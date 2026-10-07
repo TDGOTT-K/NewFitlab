@@ -135,7 +135,7 @@ public sealed class TrigTests
     }
 
     // Original, unmodified Netlib C, x64 SSE2, -O0 -ffp-contract=off -fno-builtin.
-    // Reproduce with python docs/requests/T108/check_reference.py.
+    // Reproduce with python main-old:docs/history/requests/T108/check_reference.py.
     private static readonly (ulong Input, ulong Sin, ulong Cos)[] ReferenceRows =
     [
         (0x0000000000000000UL, 0x0000000000000000UL, 0x3FF0000000000000UL),

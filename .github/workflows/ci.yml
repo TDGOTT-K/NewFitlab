@@ -1,0 +1,78 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+      DOTNET_NOLOGO: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Cache SDK
+        uses: actions/cache@v4
+        with:
+          path: .tools/dotnet
+          key: dotnet-${{ hashFiles('global.json', 'scripts/bootstrap.py') }}
+
+      - name: Cache SDE zip
+        uses: actions/cache@v4
+        with:
+          path: .cache/sde
+          key: sde-${{ hashFiles('data/source-lock.json') }}
+
+      - name: Cache NuGet
+        uses: actions/cache@v4
+        with:
+          path: ~/.nuget/packages
+          key: nuget-${{ hashFiles('**/packages.lock.json') }}
+
+      - name: SDK
+        run: python scripts/bootstrap.py
+
+      - name: Static data
+        shell: pwsh
+        run: ./ne.ps1 data
+
+      - name: Build and test (no oracle)
+        shell: pwsh
+        run: ./ne.ps1 ci
+
+      - name: ne check
+        shell: pwsh
+        run: ./ne.ps1 check --json "$env:RUNNER_TEMP/check-head.json"
+
+      - name: ne check on base
+        if: github.event_name == 'pull_request'
+        shell: pwsh
+        run: |
+          git worktree add "$env:RUNNER_TEMP/base" "${{ github.event.pull_request.base.sha }}"
+          $env:NENGINE_DOTNET_ROOT = "$pwd/.tools/dotnet"
+          $env:NENGINE_STATIC = "$pwd/.cache/static/current.bin"
+          & "$env:RUNNER_TEMP/base/ne.ps1" check --json "$env:RUNNER_TEMP/check-base.json"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: PR quotas
+        if: github.event_name == 'pull_request'
+        shell: pwsh
+        env:
+          LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+        run: >-
+          python tools/check_budget.py "${{ github.event.pull_request.base.sha }}" --labels "$env:LABELS"
+          --check "$env:RUNNER_TEMP/check-base.json" "$env:RUNNER_TEMP/check-head.json"
