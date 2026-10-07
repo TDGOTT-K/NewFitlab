@@ -34,6 +34,7 @@ public static class FitCompiler
         var items = FitItems.Build(data, fit);
         var edges = new List<Edge>();
         var issues = new List<FitIssue>();
+        FitSkills.Check(data, items, fit.Skills, issues);
         var targets = new List<int>();
         var targetItems = new TargetItems(items);
         foreach (var item in items)

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using NEngine.Data;
 using NEngine.Kernel.Attributes;
 
 namespace NEngine.Dogma.Fit;
@@ -13,6 +14,12 @@ public sealed record FitIssue(IssueSeverity Severity, string Code, string? Path,
 {
     internal static FitIssue Unsupported(FitItem item, string what)
         => new(IssueSeverity.Warning, "UNSUPPORTED", item.Path, what);
+
+    /// <summary>Keep identity and both levels in the existing message field without changing the issue shape.</summary>
+    internal static FitIssue MissingSkill(FitItem item, SkillRequirement requirement, string name, int actual)
+        => new(IssueSeverity.Warning, "SKILL_REQUIREMENT", item.Path,
+            FormattableString.Invariant($"skill {requirement.SkillTypeId} ({name}): ") +
+                FormattableString.Invariant($"required level {requirement.Level}, actual level {actual}"));
 }
 
 /// <summary>Final attributes per item path, derived stats, and issues.</summary>
