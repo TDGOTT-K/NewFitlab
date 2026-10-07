@@ -1,0 +1,7 @@
+{
+  "id": "breach-rifter-active",
+  "source": "issue #14: active Breach Control adds pod damage resistance without changing four-channel EHP",
+  "eft": "[Rifter, Breach Control active]\nBreach Control\n",
+  "skills": "all5",
+  "states": { "low:0": "active" }
+}

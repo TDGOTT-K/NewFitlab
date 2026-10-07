@@ -1,0 +1,7 @@
+{
+  "id": "breach-rifter-offline",
+  "source": "issue #14: Breach Control offline, no active pod resistance or ordinary resistances",
+  "eft": "[Rifter, Breach Control offline]\nBreach Control\n",
+  "skills": "all5",
+  "states": { "low:0": "offline" }
+}
