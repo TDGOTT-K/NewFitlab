@@ -17,8 +17,14 @@ internal interface IBoundaryBuffer
 public sealed class BoundaryBuffer<T> : IBoundaryBuffer where T : unmanaged
 {
     private readonly T[] items;
+    private readonly Comparison<T> comparison;
+    private IComparer<T> sortingComparer = null!;
 
-    internal BoundaryBuffer(int capacity) => items = new T[capacity];
+    internal BoundaryBuffer(int capacity)
+    {
+        items = new T[capacity];
+        comparison = Compare;
+    }
     public int Count { get; private set; }
     public int Capacity => items.Length;
     public ReadOnlySpan<T> Items => items.AsSpan(0, Count);
@@ -31,8 +37,15 @@ public sealed class BoundaryBuffer<T> : IBoundaryBuffer where T : unmanaged
         items[Count++] = item;
     }
 
-    public void Sort(IComparer<T> comparer) => ItemsToSort(0, Count).Sort(comparer);
-    public void Sort(int start, int length, IComparer<T> comparer) => ItemsToSort(start, length).Sort(comparer);
+    public void Sort(IComparer<T> comparer) => Sort(0, Count, comparer);
+    public void Sort(int start, int length, IComparer<T> comparer)
+    {
+        sortingComparer = comparer;
+        // Span.Sort(IComparer<T>) creates a comparison delegate on every call. Cache that adapter once,
+        // retaining the same sorting algorithm and comparer ordering for full buffers and target slices.
+        ItemsToSort(start, length).Sort(comparison);
+    }
+    private int Compare(T a, T b) => sortingComparer.Compare(a, b);
     private Span<T> ItemsToSort(int start, int length) => items.AsSpan(0, Count).Slice(start, length);
 
     // Unmanaged values retain no objects. Clearing the valid prefix is sufficient.

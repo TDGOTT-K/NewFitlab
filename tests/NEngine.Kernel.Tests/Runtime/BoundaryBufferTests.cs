@@ -6,6 +6,30 @@ namespace NEngine.Kernel.Tests.Runtime;
 public sealed class BoundaryBufferTests
 {
     [Fact]
+    public void Repeated_full_and_slice_sorts_with_different_comparers_allocate_nothing()
+    {
+        var buffer = new BoundaryBuffer<int>(128);
+        for (var i = 0; i < 128; i++) buffer.Add(127 - i);
+        var ascending = Comparer<int>.Create((a, b) => a.CompareTo(b));
+        var descending = Comparer<int>.Create((a, b) => b.CompareTo(a));
+        buffer.Sort(ascending);
+        buffer.Sort(16, 96, descending);
+        var allocated = GC.GetAllocatedBytesForCurrentThread();
+        for (var repeat = 0; repeat < 100; repeat++)
+        {
+            buffer.Sort(ascending);
+            buffer.Sort(16, 96, descending);
+        }
+        Assert.Equal(allocated, GC.GetAllocatedBytesForCurrentThread());
+        Assert.Equal(0, buffer[0]);
+        Assert.Equal(15, buffer[15]);
+        Assert.Equal(111, buffer[16]);
+        Assert.Equal(16, buffer[111]);
+        Assert.Equal(112, buffer[112]);
+        Assert.Equal(127, buffer[127]);
+    }
+
+    [Fact]
     public void Buffer_capacity_and_active_prefix_are_explicit()
     {
         var buffer = new BoundaryBuffer<int>(3);
