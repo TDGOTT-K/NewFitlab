@@ -12,6 +12,60 @@ public sealed class WorldTests
     private const int Move = 1, Restock = 7, Jump = 9;
 
     [Fact]
+    public void ControlAndInventoryWithIdenticalRowBytesHaveDifferentHashes()
+    {
+        var (controlled, controlPartition, ship) = OneShip();
+        var (stocked, inventoryPartition, sameShip) = OneShip();
+        Assert.Equal(ship, sameShip);
+        controlPartition.SetControl(ship, new(new(7), Alice, ControlSource.Manual));
+        inventoryPartition.Unmap(sameShip);
+        inventoryPartition.Map(sameShip, new(0, 0));
+        inventoryPartition.Inventory.Add(sameShip, 7, 4_294_967_297);
+        Assert.NotEqual(controlled.StateHash(), stocked.StateHash());
+    }
+
+    [Fact]
+    public void HashesIgnoreSetupOrderButPreserveQueuedOrderAndRestore()
+    {
+        var (first, a, ship) = OneShip();
+        var (second, b, _) = OneShip();
+        foreach (var id in new[] { 2, 3 })
+        {
+            a.Map(new(id), new(id, 0));
+            a.SetControl(new(id), new(Alice, Bob, ControlSource.Ai));
+            a.Inventory.Add(ship, id, id);
+            first.Affiliation.Set(Alice, new(id), Stance.Hostile);
+        }
+        foreach (var id in new[] { 3, 2 })
+        {
+            b.Map(new(id), new(id, 0));
+            b.SetControl(new(id), new(Alice, Bob, ControlSource.Ai));
+            b.Inventory.Add(ship, id, id);
+            second.Affiliation.Set(new(id), Alice, Stance.Hostile);
+        }
+        var beforeCommands = second.Capture();
+        a.Submit(new(Alice, ship, Move, Value: 1));
+        a.Submit(new(Alice, ship, Move, Value: 2));
+        b.Submit(new(Alice, ship, Move, Value: 2));
+        b.Submit(new(Alice, ship, Move, Value: 1));
+        Assert.NotEqual(first.StateHash(), second.StateHash());
+        second.Restore(beforeCommands);
+        b.Submit(new(Alice, ship, Move, Value: 1));
+        b.Submit(new(Alice, ship, Move, Value: 2));
+        Assert.Equal(first.StateHash(), second.StateHash());
+        var queuedHash = first.StateHash();
+        var queued = first.Capture();
+        first.AdvanceTo(1_000_000);
+        var after = first.StateHash();
+        first.Restore(queued);
+        Assert.Equal(queuedHash, first.StateHash());
+        first.AdvanceTo(1_000_000);
+        second.AdvanceTo(1_000_000);
+        Assert.Equal(after, first.StateHash());
+        Assert.Equal(after, second.StateHash());
+    }
+
+    [Fact]
     public void TakeoverChangesControllerAndDropsTheOldControllersQueuedCommand()
     {
         var (world, p, ship) = OneShip();
