@@ -60,9 +60,12 @@ public sealed class WorldTests
         var (world, p, ship) = OneShip();
         var before = world.StateHash();
         var snapshot = world.Capture();
+        world.AddDirector(Bob);
+        var authorized = world.StateHash();
+        var granted = world.Capture();
         void Play()
         {
-            p.Submit(new(Alice, ship, Move, Value: 3));
+            Assert.Equal(CommandResult.Queued, p.Submit(new(Bob, ship, Move, Value: 3)));
             p.Schedule(Restock, Alice, ship, 2_000_000, a: 1, b: 5);
             world.AdvanceTo(world.TimeUs + 3_000_000);
         }
@@ -71,8 +74,30 @@ public sealed class WorldTests
         Assert.NotEqual(before, after);
         world.Restore(snapshot);
         Assert.Equal(before, world.StateHash());
-        Play();
-        Assert.Equal(after, world.StateHash());
+        Assert.Equal(CommandResult.NotController, p.Submit(new(Bob, ship, Move, Value: 3)));
+        for (var replay = 0; replay < 2; replay++)
+        {
+            world.AddDirector(new(10));
+            world.Restore(granted);
+            Assert.Equal(authorized, world.StateHash());
+            Assert.Equal(CommandResult.NotController, p.Submit(new(new(10), ship, Move)));
+            Play();
+            Assert.Equal(after, world.StateHash());
+        }
+    }
+
+    [Fact]
+    public void DirectorHashesDependOnPermissionsRatherThanGrantOrder()
+    {
+        var (first, _, _) = OneShip();
+        var (second, _, _) = OneShip();
+        first.AddDirector(Bob);
+        Assert.NotEqual(first.StateHash(), second.StateHash());
+        first.AddDirector(Alice);
+        second.AddDirector(Alice);
+        second.AddDirector(Bob);
+        second.AddDirector(Bob);
+        Assert.Equal(first.StateHash(), second.StateHash());
     }
 
     [Fact]
