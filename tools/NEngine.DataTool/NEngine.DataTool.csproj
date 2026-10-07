@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Developer/CI tool: SDE zip to the engine's binary static file. Invoked by ./ne.ps1 data. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/NEngine.Data/NEngine.Data.csproj" />
+  </ItemGroup>
+</Project>

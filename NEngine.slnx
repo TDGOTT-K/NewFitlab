@@ -1,5 +1,6 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="src/NEngine.Data/NEngine.Data.csproj" />
     <Project Path="src/NEngine.Dogma/NEngine.Dogma.csproj" />
     <Project Path="src/NEngine.Admission/NEngine.Admission.csproj" />
     <Project Path="src/NEngine.Rules.Eve/NEngine.Rules.Eve.csproj" />
@@ -16,6 +17,10 @@
     <Project Path="tests/NEngine.Testing/NEngine.Testing.csproj" />
     <Project Path="tests/NEngine.Integration.Tests/NEngine.Integration.Tests.csproj" />
     <Project Path="tests/NEngine.Kernel.Tests/NEngine.Kernel.Tests.csproj" />
+    <Project Path="tests/NEngine.Engine.Tests/NEngine.Engine.Tests.csproj" />
     <Project Path="tests/NEngine.Architecture.Tests/NEngine.Architecture.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/NEngine.DataTool/NEngine.DataTool.csproj" />
   </Folder>
 </Solution>

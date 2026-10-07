@@ -47,6 +47,26 @@ try {
         --filter 'FullyQualifiedName~KernelApi' -p:RestoreLockedMode=true -p:UseSharedCompilation=false
     }
     'demo' { & $exe run --project src/NEngine.Cli -c Release --no-build -- foundation-demo }
+    'data' {
+      # SDE zip -> .cache/static/<build>.bin, and current.bin pointing at it. Zip from NENGINE_SDE_ZIP or downloaded.
+      $lock = Get-Content data/source-lock.json -Raw | ConvertFrom-Json
+      $zip = $env:NENGINE_SDE_ZIP
+      if (!$zip) {
+        $zip = Join-Path $PSScriptRoot ".cache/sde/$(Split-Path $lock.sourceUrl -Leaf)"
+        if (!(Test-Path -LiteralPath $zip)) {
+          New-Item -ItemType Directory -Force (Split-Path $zip) | Out-Null
+          Invoke-WebRequest $lock.sourceUrl -OutFile $zip
+        }
+      }
+      if ((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToLower() -ne $lock.sha256) {
+        throw "SDE zip sha256 does not match data/source-lock.json: $zip"
+      }
+      $out = Join-Path $PSScriptRoot ".cache/static/$($lock.buildNumber).bin"
+      & $exe run --project tools/NEngine.DataTool -c Release -- import $zip $lock.buildNumber $out
+      if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      Copy-Item -LiteralPath $out (Join-Path $PSScriptRoot '.cache/static/current.bin') -Force
+      & $exe run --project tools/NEngine.DataTool -c Release --no-build -- stats $out
+    }
     default { throw "Unknown command: $Command" }
   }
   if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

@@ -9,3 +9,4 @@ oracle/
 .worktrees/
 __pycache__/
 *.pyc
+.cache/

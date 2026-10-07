@@ -1,0 +1,21 @@
+namespace NEngine.Data;
+
+/// <summary>The raw tables, in file order. Produced by the importer, consumed by <see cref="StaticData"/>.</summary>
+internal sealed class StaticTables
+{
+    public int Build;
+    public string SourceSha256 = "";
+    public TypeRow[] Types = [];
+    public TypeAttribute[] TypeAttributes = [];
+    public TypeEffect[] TypeEffects = [];
+    public SkillRequirement[] Skills = [];
+    public GroupRow[] Groups = [];
+    public AttributeDef[] Attributes = [];
+    public EffectDef[] Effects = [];
+    public Modifier[] Modifiers = [];
+    public MutaplasmidRow[] Mutaplasmids = [];
+    public MutaRange[] MutaRanges = [];
+    public MutaMapping[] MutaMappings = [];
+    /// <summary>UTF-8 English names of types, groups, attributes and effects.</summary>
+    public byte[] Names = [];
+}
