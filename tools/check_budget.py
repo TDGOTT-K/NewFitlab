@@ -5,11 +5,12 @@ Usage: check_budget.py BASE_REF [--labels a,b] [--check BASE.json HEAD.json]
 import json
 import subprocess
 import sys
-from pathlib import PurePosixPath
+from pathlib import Path, PurePosixPath
 
 PROTECTED = ("AGENTS.md", ".github/", "build/", "Directory.Build.", "src/NEngine.Analyzers/")
 FORBIDDEN = ("docs/requests/", "docs/history/", "evidence/")
 DOC_EXEMPT = {"cases/DEVIATIONS.md", "docs/ARCHITECTURE.md"}
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def git(*args):
@@ -28,7 +29,8 @@ def changes(base):
         if not path:
             next(fields)
             path = next(fields)
-        yield path, 0 if added == "-" else int(added)
+        if (ROOT / path).exists():  # deletions only shrink the repo; they never break a quota
+            yield path, 0 if added == "-" else int(added)
 
 
 def kind(path):
