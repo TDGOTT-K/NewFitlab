@@ -9,7 +9,9 @@ NewFitlab 是 EVE 配装与战斗引擎。进度只看两样：`ne check` 的通
 - 不写进度报告、交接文档、收据、任务卡、状态文件。PR 描述写清改了什么、`ne check` 前后数字即可。
 - 不等人。需要用户决定或缺少输入时，把问题和所需证据写进 issue 的一条评论，加 `needs-user` 标签，结束本会话；
   coordinator 会跳过这类 issue 去做别的，用户下次来时回答。不要为绕开阻塞去加工具或流程。
-- GitHub 返回 5xx 或网络错误是临时故障：等一会儿重试，最多 30 分钟后才算阻塞。
+- GitHub 返回 5xx 或网络错误是临时故障：等一会儿重试。30 分钟后仍写不进 GitHub（评论、标签、push 都算），就运行
+  `ao report --stuck "GitHub 不可用：<本该写进 issue 的内容>"` 并结束本轮；`ao report` 只走本地 AO，不需要 GitHub。
+  本地提交留在分支上不要丢，GitHub 恢复后 coordinator 会让你接着 push 或补记评论。
 - 改产品行为、游戏规则理解或公共接口拿不准时，按上面的方式在 issue 里问，不要猜。
 
 ## 命令
