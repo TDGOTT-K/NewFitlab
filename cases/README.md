@@ -53,6 +53,16 @@
   数值按 JSON double 原样写出，不四舍五入。只写参考实际算出的属性，不补默认值。
 - `stats`：派生数值，名称取自下表。参考算不出的统计量不写，不写 null。
 - `generator.data`：参考所用静态数据的版本标识（Pyfa 数据版本或 SDE build）。
+- `dataMismatch`：可选数组，每条为
+  `{ "type": <typeId>, "attribute": <attributeId>, "pyfa": <基础值>, "sde": <基础值> }`。
+  对比 Pyfa 与 SDE 3503375 的基础属性，包含质量、容量、体积、半径，尚未应用配装修饰。
+  单边未显式写出的属性采用该数据源的属性默认值；连属性定义也不存在时写 null。
+  同一类型在案例内去重，包含 EFT 货舱物品；没有差异时省略字段。
+- Pyfa 的角色没有独立属性字典，`items.char` 输出空对象；技能效果仍按内置 All 5 角色应用。
+- Pyfa 采集先运行 `tools/capture/pyfa/setup.ps1`，再用
+  `.tools/pyfa-venv/Scripts/python.exe tools/capture/pyfa/capture.py --all`。
+  空 EFT 或缺少变异数据的案例失败，不生成参考；eos 原始错误日志保存在
+  `.tools/pyfa-venv/capture-eos.log`，保留 Pyfa 对未实现效果使用空处理器的行为。
 - 文件由 `tools/capture/` 下的脚本生成，不手改。
 
 ## 统计量名称
