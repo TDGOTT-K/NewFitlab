@@ -31,6 +31,23 @@ public sealed class FitTests
         Assert.Equal(ModuleState.Offline, fit.Modules[1].State);
         Assert.NotNull(fit.Modules[4].ChargeTypeId);
         Assert.Equal(2, Assert.Single(fit.Drones).Count);
+        Assert.DoesNotContain(FitCompiler.Compile(Shared.Data, fit).Items, i => i.Kind == ItemKind.Mode);
+    }
+
+    [Theory]
+    [InlineData("Confessor", 34319)]
+    [InlineData("Svipul", 34564)]
+    [InlineData("Jackdaw", 35676)]
+    [InlineData("Hecate", 35686)]
+    public void DefaultTacticalModeIsAnOutputItemAndModifierSource(string hull, int modeTypeId)
+    {
+        var fit = Eft.Parse(Shared.Data, $"[{hull}, test]", SkillProfile.AllFive).Fit!;
+        var compiled = FitCompiler.Compile(Shared.Data, fit);
+        var mode = Assert.Single(compiled.Items, i => i.Kind == ItemKind.Mode);
+        Assert.Equal(modeTypeId, mode.TypeId);
+        Assert.Equal("mode", mode.Path);
+        Assert.Contains("mode", compiled.Evaluate().Items.Keys);
+        Assert.Contains(compiled.Edges, e => e.SourceItem == mode.Index);
     }
 
     [Fact]

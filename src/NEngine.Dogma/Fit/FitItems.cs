@@ -3,7 +3,7 @@ using NEngine.Data;
 
 namespace NEngine.Dogma.Fit;
 
-public enum ItemKind : byte { Character, Hull, Module, Charge, Drone, Implant, Booster, Skill }
+public enum ItemKind : byte { Character, Hull, Module, Charge, Drone, Implant, Booster, Skill, Mode }
 
 /// <summary>One item of a compiled fit. <see cref="Other"/> links a module and its charge both ways.
 /// <see cref="Skills"/> are the item's own direct required skills.</summary>
@@ -11,7 +11,7 @@ public sealed record FitItem(int Index, ItemKind Kind, int TypeId, int CategoryI
     ModuleState State, int Other, int SkillLevel, IReadOnlySet<int> Skills)
 {
     /// <summary>Located in the hull: what shipID Location* modifiers reach.</summary>
-    public bool InHull => Kind is ItemKind.Module or ItemKind.Charge;
+    public bool InHull => Kind is ItemKind.Module or ItemKind.Charge or ItemKind.Mode;
 
     /// <summary>Located on the character: what charID Location* modifiers reach.</summary>
     public bool OnCharacter => Kind is ItemKind.Implant or ItemKind.Booster or ItemKind.Skill;
@@ -26,10 +26,10 @@ internal static class FitItems
     public const int Character = 0, Hull = 1;
     /// <summary>SDE "CharacterType": base character attributes such as maxLockedTargets.</summary>
     public const int CharacterType = 1373;
-    private const int CategorySkill = 16;
+    private const int CategorySkill = 16, TacticalDestroyerGroup = 1305;
 
     /// <summary>Character, hull, modules each followed by its charge, drones, implants, boosters, then every
-    /// published skill. The order is fixed so compiled programs are reproducible.</summary>
+    /// published skill, then the default tactical mode. The order is fixed so programs are reproducible.</summary>
     public static List<FitItem> Build(StaticData data, FitInput fit)
     {
         var items = new List<FitItem>();
@@ -56,7 +56,20 @@ internal static class FitItems
             var level = fit.Skills.Level(type.TypeId);
             if (level > 0) Add(items, data, ItemKind.Skill, type.TypeId, null, ModuleState.Online, -1, level);
         }
+        AddDefaultMode(items, data, fit.HullTypeId);
         return items;
+    }
+
+    /// <summary>EFT omits tactical modes. Use Defense Mode, matching the reference's default;
+    /// SDE names associate modes with hulls, and their modifierInfo supplies all bonuses.</summary>
+    private static void AddDefaultMode(List<FitItem> items, StaticData data, int hullTypeId)
+    {
+        ref readonly var hull = ref data.Type(hullTypeId);
+        if (hull.GroupId != TacticalDestroyerGroup) return;
+        var name = data.Name(hull) + " Defense Mode";
+        if (!data.TryFindType(name, out var mode))
+            throw new KeyNotFoundException($"Missing tactical mode in static data: {name}.");
+        Add(items, data, ItemKind.Mode, mode, "mode", ModuleState.Online, -1, 0);
     }
 
     private static void Add(List<FitItem> items, StaticData data, ItemKind kind, int typeId, string? path,
