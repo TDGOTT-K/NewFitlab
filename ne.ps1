@@ -53,9 +53,11 @@ try {
         if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       }
       # Wall-clock limits are nightly benchmarks (ARCHITECTURE section 8); shared runners are ~2x slower.
+      # FrozenBoundaryTests reads oracle/raw sources, so it stays with the local oracle suite.
+      $ciFilter='FullyQualifiedName!~CompilingAFitIsFast&FullyQualifiedName!~FrozenBoundaryTests'
       foreach ($project in $projects | Where-Object { $_ -like 'tests/*.Tests/*' }) {
         & $exe test $project -c Release --no-build --nologo -v:minimal --logger trx --results-directory $Results `
-          --filter 'FullyQualifiedName!~CompilingAFitIsFast'
+          --filter $ciFilter
         if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       }
       & python tools/check_trx.py $Results
