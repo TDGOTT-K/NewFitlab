@@ -97,6 +97,10 @@ public static class EffectCoverage
         6439 or 6440 or 6441 or 6442 => "fighter movement abilities require an independent runtime entity",
         6476 or 6477 or 6478 or 6479 or 6481 or 6482 or 6513 or 6714
             => "area electronic warfare is applied to combat targets at runtime",
+        // Pyfa Effect6732 emits already-calculated source values; legacy requires runtime receivers.
+        // Loaded-charge/skill/hull source bonuses are generic effects 6737/6776/5572, not this effect.
+        6732 => "armor command burst applies bonuses to recipients; receiver application is not implemented; "
+            + "module-local source values are calculated by charge, skill and hull modifiers",
         6733 => "shield burst receiver application is unimplemented; "
             + "source charge/skill/hull modifiers are generic (6737/6777/5573)",
         6734 => "skirmish burst receiver application is unimplemented; "
