@@ -35,6 +35,7 @@ public static class FitCompiler
         var edges = new List<Edge>();
         var issues = new List<FitIssue>();
         var targets = new List<int>();
+        var targetItems = new TargetItems(items);
         foreach (var item in items)
         {
             if (item.TypeId < 0) continue;
@@ -60,7 +61,7 @@ public static class FitCompiler
                         sink.Skip();
                         continue;
                     }
-                    Targets.Resolve(m, item, items, targets);
+                    Targets.Resolve(m, item, targetItems, targets);
                     foreach (var t in targets)
                         sink.Add(t, m.ModifiedAttributeId, (ModifierOperation)m.Operation, m.ModifyingAttributeId);
                     if (targets.Count == 0) sink.Skip();

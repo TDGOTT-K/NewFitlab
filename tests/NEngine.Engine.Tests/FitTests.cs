@@ -6,7 +6,7 @@ using Xunit;
 namespace NEngine.Engine.Tests;
 
 /// <summary>Pipeline mechanics that cases do not pin down. Attribute values are covered by ./ne.ps1 check.</summary>
-public sealed class FitTests
+public sealed class FitTests(ITestOutputHelper output)
 {
     private const string Rifter = """
         [Rifter, test]
@@ -116,11 +116,14 @@ public sealed class FitTests
     [Fact]
     public void CompilingAFitIsFast()
     {
-        var fit = Eft.Parse(Shared.Data, Rifter, SkillProfile.AllFive).Fit!;
-        FitCompiler.Compile(Shared.Data, fit).Evaluate();
+        var data = Shared.Data; // Static loading and EFT parsing stay outside the timed region.
+        var fit = Eft.Parse(data, Rifter, SkillProfile.AllFive).Fit!;
+        FitCompiler.Compile(data, fit).Evaluate();
         var clock = Stopwatch.StartNew();
-        for (var i = 0; i < 20; i++) FitCompiler.Compile(Shared.Data, fit).Evaluate();
-        var limit = double.Parse(Environment.GetEnvironmentVariable("NENGINE_FIT_MS") ?? "10"); // ARCHITECTURE 8
+        for (var i = 0; i < 20; i++) FitCompiler.Compile(data, fit).Evaluate();
+        clock.Stop();
+        const double limit = 10; // ARCHITECTURE 8; acceptance cannot be overridden by the environment.
+        output.WriteLine($"Compile + Evaluate: {clock.Elapsed.TotalMilliseconds / 20:F3} ms/fit; limit={limit} ms");
         Assert.True(clock.Elapsed.TotalMilliseconds / 20 < limit, $"{clock.Elapsed.TotalMilliseconds / 20:F1} ms/fit");
     }
 }
