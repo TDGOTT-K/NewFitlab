@@ -50,6 +50,7 @@ public sealed class EffectCoverageTests
     [InlineData(6734, EffectCoverageCategory.Runtime)] // skirmish receivers; source modifiers are generic
     [InlineData(6735, EffectCoverageCategory.Runtime)] // information receivers; source modifiers are generic
     [InlineData(6736, EffectCoverageCategory.Runtime)] // mining receivers; source modifiers are generic
+    [InlineData(6753, EffectCoverageCategory.Runtime)] // phenomena receivers; duration is generic 6765
     public void RepresentativeEffectsExposeRealSupport(int id, EffectCoverageCategory expected)
     {
         var entries = EffectCoverage.Generate(Shared.Data);
