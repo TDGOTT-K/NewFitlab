@@ -37,7 +37,9 @@ public static class EffectCoverage
     public static EffectCoverageCategory Classify(StaticData data, in EffectDef effect, out string reason)
     {
         if (SpecialEffects.Handlers.ContainsKey(effect.EffectId))
-            return Verdict(EffectCoverageCategory.Handler, "registered SpecialEffects handler", out reason);
+            return Verdict(EffectCoverageCategory.Handler, effect.EffectId == 4928
+                ? "initial static armor resistances only; runtime adaptation is not implemented"
+                : "registered SpecialEffects handler", out reason);
         if (SpecialEffects.Ignored.Contains(effect.EffectId))
             return Verdict(EffectCoverageCategory.Marker,
                 "skill points conversion is replaced by the explicit skill profile", out reason);

@@ -1,0 +1,7 @@
+{
+  "id": "reactive-armor-xarasier-stacking",
+  "source": "issue #13: initial Xarasier reactive armor with damage control and two ordinary resistance modules",
+  "eft": "[Vexor, initial reactive armor]\nXarasier Reactive Armor Hardener\nDamage Control II\nMultispectrum Energized Membrane II\nMultispectrum Energized Membrane II",
+  "skills": "all5",
+  "states": { "low:0": "active" }
+}

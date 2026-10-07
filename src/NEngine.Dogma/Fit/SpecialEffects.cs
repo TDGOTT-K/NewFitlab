@@ -27,6 +27,7 @@ public static class SpecialEffects
         [16] = Online,
         [6484] = EmergencyHullEnergizer,
         [12916] = BreacherPodDamageControl,
+        [4928] = ReactiveArmorInitial,
         // Skills that boost what requires them. The skill's bonus attribute is already multiplied by skillLevel
         // through its own modifierInfo, so it is used as is.
         [1730] = SelfSkill(ItemKind.Drone, 64, 292),      // droneDmgBonus: damageMultiplier += damageMultiplierBonus%
@@ -74,6 +75,16 @@ public static class SpecialEffects
     private static void BreacherPodDamageControl(StaticData data, EdgeSink sink)
     {
         sink.Add(FitItems.Hull, 6255, ModifierOperation.PostPercent, 6257);
+    }
+
+    /// <summary>Initial, unadapted armor distribution only. The active effect uses the module's own
+    /// resonances in the pre-mul group shared with Damage Control; no cycles or damage history.</summary>
+    private static void ReactiveArmorInitial(StaticData data, EdgeSink sink)
+    {
+        sink.Add(FitItems.Hull, 267, ModifierOperation.PreMultiply, 267); // EM
+        sink.Add(FitItems.Hull, 268, ModifierOperation.PreMultiply, 268); // explosive
+        sink.Add(FitItems.Hull, 269, ModifierOperation.PreMultiply, 269); // kinetic
+        sink.Add(FitItems.Hull, 270, ModifierOperation.PreMultiply, 270); // thermal
     }
 
     /// <summary>Prop mods: mass is added first, then maxVelocity grows by speedFactor * thrust / final mass.

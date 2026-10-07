@@ -167,7 +167,10 @@ def capture(case_path, args, cli, dotnet, env, work, generator, source_tables):
                              overheated=state == "overload")
     fit_path = directory / "fit-all5.json"
     save(fit_path, fit)
-    analysis = command("sde-fit", "--fit", fit_path)
+    # The legacy evaluator requires an explicit initial RAH snapshot; adaptation is outside static fitting.
+    metrics_path = directory / "metrics.json"
+    save(metrics_path, {"reactiveArmorMode": "initial"})
+    analysis = command("sde-fit", "--fit", fit_path, "--metrics", metrics_path)
     if not analysis["staticCoverageComplete"]:
         blockers = [c for c in analysis["coverage"] if c["status"] == "unsupported_static"]
         raise ValueError("STATIC_INCOMPLETE: " + json.dumps(blockers, ensure_ascii=False))
@@ -234,7 +237,7 @@ def main():
         raise ValueError("SDE_BUILD: expected 3503375")
     generator = {"tool": "legacy", "version": commit, "data": "3503375",
                  "coreDllSha256": hashlib.sha256((cli.parent / "NEngine.Core.dll").read_bytes()).hexdigest(),
-                 "sourceSha256": manifest["source"]["sha256"]}
+                 "sourceSha256": manifest["source"]["sha256"], "reactiveArmorMode": "initial"}
     if previous and generator != previous["generator"]:
         raise ValueError("CACHE_GENERATOR: commit, DLL or SDE differs from the previous capture")
     source_tables = tables(args.data)

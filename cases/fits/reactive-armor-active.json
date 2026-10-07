@@ -1,0 +1,7 @@
+{
+  "id": "reactive-armor-active",
+  "source": "issue #13: initial reactive armor hardener, active without adaptation (type 4403)",
+  "eft": "[Vexor, initial reactive armor]\nReactive Armor Hardener",
+  "skills": "all5",
+  "states": { "low:0": "active" }
+}

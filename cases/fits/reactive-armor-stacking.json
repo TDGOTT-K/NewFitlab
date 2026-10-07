@@ -1,0 +1,7 @@
+{
+  "id": "reactive-armor-stacking",
+  "source": "issue #13: initial reactive armor with damage control and two ordinary resistance modules",
+  "eft": "[Vexor, initial reactive armor]\nReactive Armor Hardener\nDamage Control II\nMultispectrum Energized Membrane II\nMultispectrum Energized Membrane II",
+  "skills": "all5",
+  "states": { "low:0": "active" }
+}

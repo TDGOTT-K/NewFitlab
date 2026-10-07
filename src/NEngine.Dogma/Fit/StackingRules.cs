@@ -20,7 +20,8 @@ public static class StackingRules
                or ModifierOperation.PostDivide or ModifierOperation.PostPercent;
 
     /// <summary>Modifiers stack-penalize each other only within the same group. Default: one group per
-    /// multiplicative stage (pre, post, percent).</summary>
+    /// multiplicative stage (pre, post, percent). Initial reactive armor and Damage Control share pre;
+    /// ordinary armor resistance modules use post/percent and do not penalize reactive armor.</summary>
     public static int Group(ModifierOperation op) => op switch
     {
         ModifierOperation.PreMultiply or ModifierOperation.PreDivide => 0,
