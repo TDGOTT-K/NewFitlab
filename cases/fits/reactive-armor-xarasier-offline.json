@@ -1,0 +1,7 @@
+{
+  "id": "reactive-armor-xarasier-offline",
+  "source": "issue #13: initial reactive armor hardener, offline (type 88709)",
+  "eft": "[Vexor, initial reactive armor]\nXarasier Reactive Armor Hardener",
+  "skills": "all5",
+  "states": { "low:0": "offline" }
+}

@@ -144,6 +144,9 @@ def parse_fit(case):
         path = f"{rack}:{counters[rack]}"
         counters[rack] += 1
         if isinstance(entity, Module):
+            # Static fitting captures the initial RAH distribution, without simulating damage history.
+            if base.group.ID == 1150:
+                entity.rahPatternOverride = "disable"
             state_name = case.get("states", {}).get(path, "offline" if offline else "online")
             state = states[state_name]
             if not entity.isValidState(state):
@@ -264,7 +267,8 @@ def main():
                     items[p + "/charge"] = export_attrs(entity.chargeModifiedAttributes, ids)
             differences = mismatch(input_types, sde, known, (pyfa_defaults, sde_defaults))
             data = {"case": case["id"],
-                    "generator": {"tool": "pyfa", "version": version, "data": str(eos.config.gamedata_version)},
+                    "generator": {"tool": "pyfa", "version": version, "data": str(eos.config.gamedata_version),
+                                  "reactiveArmorMode": "initial"},
                     "items": items, "stats": derived}
             if differences:
                 data["dataMismatch"] = differences

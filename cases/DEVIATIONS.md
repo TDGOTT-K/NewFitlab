@@ -20,3 +20,4 @@
 | 两个参考给出不同值 | 列为争议，不判定通过或失败 | `ne check --disputes` 列出；需要时由人裁定并在本表加一行 |
 | Revelation 的 advancedCapitalAgility（6484 专项案例） | 待判定，沿用参考争议规则 | Pyfa v2.68.0 为 1，冻结旧引擎为 0.75；四种船体共振及 EHP 两参考一致，不在此项工作中改变技能规则 |
 | Breach Control（12916）的静态加成 | 激活时以模块 6257 对舰体 6255 做 PostPercent；不改变四通道 EHP | SDE 3503375 的 6257=-90、6255 缺省值为 1；Pyfa v2.68.0 Effect12916 与冻结旧引擎 EveBreachControl 及专项采集一致。伤害投递、持续时间与单次烧毁不在静态支持范围；与普通损伤控制同组，专项交互用同舰体的 EM 装甲增强器对照配装，不同时装两个损伤控制 |
+| Reactive Armor Hardener 初始静态抗性（4928） | 仅激活时使用模块 267–270；与 Damage Control 共用 pre-mul 叠加组，独立于普通抗性模块；不模拟适应 | SDE 3503375；Pyfa v2.68.0 的 rahPatternOverride=disable 与冻结旧引擎 reactiveArmorMode=initial 的 8 个案例一致（#13） |

@@ -43,7 +43,7 @@ public sealed class EffectCoverageTests
     [InlineData(132, EffectCoverageCategory.Marker)] // skill profile replaces operation 9
     [InlineData(4, EffectCoverageCategory.Runtime)] // shield repair cycles
     [InlineData(6848, EffectCoverageCategory.Runtime)] // target modifiers and EffectStopper
-    [InlineData(4928, EffectCoverageCategory.Gap)] // adaptive armor hardener has no handler
+    [InlineData(4928, EffectCoverageCategory.Handler)] // initial static armor only; no runtime adaptation
     [InlineData(6732, EffectCoverageCategory.Gap)] // warfare link bonuses need special handling
     public void RepresentativeEffectsExposeRealSupport(int id, EffectCoverageCategory expected)
     {

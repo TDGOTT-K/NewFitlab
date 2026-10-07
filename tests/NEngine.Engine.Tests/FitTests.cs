@@ -97,6 +97,22 @@ public sealed class FitTests
         Assert.All(edges, e => Assert.Equal(ModifierOperation.PostMultiply, e.Operation));
     }
 
+    [Theory]
+    [InlineData("Reactive Armor Hardener")]
+    [InlineData("Xarasier Reactive Armor Hardener")]
+    public void ReactiveArmorEdgesPreserveEffectAndAttributeSources(string module)
+    {
+        var fit = Eft.Parse(Shared.Data, $"[Vexor, test]\n{module}", SkillProfile.AllFive).Fit!;
+        var active = fit with { Modules = [fit.Modules[0] with { State = ModuleState.Active }] };
+        var compiled = FitCompiler.Compile(Shared.Data, active);
+        var edges = compiled.Edges.Where(e => e.EffectId == 4928).ToList();
+        Assert.Equal([267, 268, 269, 270], edges.Select(e => e.Source.Attribute));
+        Assert.All(edges, e => Assert.Equal(e.Source.Attribute, e.Target.Attribute));
+        Assert.All(edges, e => Assert.Equal(compiled.Items.Single(i => i.Path == "ship").Index, e.Target.Item));
+        Assert.All(edges, e => Assert.Equal(compiled.Items.Single(i => i.Path == "low:0").Index, e.Source.Item));
+        Assert.All(edges, e => Assert.Equal(ModifierOperation.PreMultiply, e.Operation));
+    }
+
     [Fact]
     public void CompilingAFitIsFast()
     {
