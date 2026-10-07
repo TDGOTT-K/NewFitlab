@@ -12,7 +12,7 @@ public sealed class DependencyTests
         {
             ["Kernel"] = ["Analyzers"], ["Data"] = [], ["Dogma"] = ["Kernel", "Data"], ["Analyzers"] = [],
             ["World"] = ["Kernel"],
-            ["Admission"] = ["Kernel", "Dogma", "Rules.Eve"], ["Rules.Eve"] = ["Kernel", "Dogma", "Analyzers"],
+            ["Admission"] = ["Kernel", "Rules.Eve"], ["Rules.Eve"] = ["Kernel", "Dogma", "Analyzers"],
             ["Rules.Sample"] = ["Kernel", "Analyzers"], ["Scripting"] = ["Kernel"],
             ["Host"] = ["Kernel", "Admission", "Rules.Sample", "Scripting"], ["Cli"] = ["Host"], ["Mcp"] = ["Host"]
         };

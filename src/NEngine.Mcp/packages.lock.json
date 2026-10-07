@@ -11,14 +11,17 @@
       "nengine.admission": {
         "type": "Project",
         "dependencies": {
-          "NEngine.Dogma": "[0.1.0, )",
           "NEngine.Kernel": "[0.1.0, )",
           "NEngine.Rules.Eve": "[0.1.0, )"
         }
       },
+      "nengine.data": {
+        "type": "Project"
+      },
       "nengine.dogma": {
         "type": "Project",
         "dependencies": {
+          "NEngine.Data": "[0.1.0, )",
           "NEngine.Kernel": "[0.1.0, )"
         }
       },

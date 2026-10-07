@@ -1,1 +1,0 @@
-<Project Sdk="Microsoft.NET.Sdk"><ItemGroup><EmbeddedResource Include="../../tests/fixtures/mining-crystals-3503375/typeLists.jsonl" LogicalName="NEngine.MiningTypeLists.jsonl" /><EmbeddedResource Include="../../tests/fixtures/command-burst-complete-dbuffs-3542233/dbuffs.json" LogicalName="NEngine.CommandBurstDefinitions.json" /></ItemGroup></Project>

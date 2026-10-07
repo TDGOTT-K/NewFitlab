@@ -1,3 +1,4 @@
+using NEngine.Admission;
 using NEngine.Kernel.Runtime;
 using NEngine.Rules.Eve.Combat;
 using NEngine.Rules.Eve.Combat.Capacitor;

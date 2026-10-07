@@ -1,7 +1,0 @@
-{
-  "Id": "count-over-final-negative",
-  "ExplicitRange": null,
-  "Count": "2147483648",
-  "Bound": true,
-  "Final": "-1.0"
-}

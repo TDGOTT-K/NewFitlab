@@ -33,7 +33,7 @@ $refs += '-r:' + (Join-Path $roslyn 'Microsoft.CodeAnalysis.dll')
 $refs += '-r:' + (Join-Path $roslyn 'Microsoft.CodeAnalysis.CSharp.dll')
 $syntax = Join-Path $work 'OracleSyntax.dll'
 & $Dotnet (Join-Path $roslyn 'csc.dll') -nologo -target:exe -nullable:enable -warnaserror+ `
-  -out:$syntax @refs (Join-Path $root 'docs/requests/T105/OracleSyntax.cs')
+  -out:$syntax @refs (Join-Path $PSScriptRoot 'oracle-support/OracleSyntax.cs')
 if ($LASTEXITCODE -ne 0) { throw 'Oracle syntax tool compilation failed.' }
 Copy-Item -LiteralPath (Join-Path $roslyn 'Microsoft.CodeAnalysis.dll') -Destination $work -Force
 Copy-Item -LiteralPath (Join-Path $roslyn 'Microsoft.CodeAnalysis.CSharp.dll') -Destination $work -Force
@@ -42,5 +42,5 @@ $config = '{"runtimeOptions":{"tfm":"net10.0","framework":{"name":"Microsoft.NET
 $arguments = @($Action, '--root', $root, '--raw', $Raw, '--destination', $Destination,
   '--dotnet', $Dotnet, '--syntax', $syntax)
 if ($RequireOutputs) { $arguments += '--require-outputs' }
-& python (Join-Path $root 'docs/requests/T105/oracle_patch.py') @arguments
+& python (Join-Path $PSScriptRoot 'oracle-support/oracle_patch.py') @arguments
 if ($LASTEXITCODE -ne 0) { throw "Oracle patch $Action failed; original assets were not overwritten." }

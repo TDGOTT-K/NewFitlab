@@ -8,7 +8,7 @@ using NEngine.Core;
 using NEngine.Core.Data;
 using NEngine.Core.Dogma;
 using NEngine.Integration.Tests.Combat.Fixtures;
-using NEngine.Integration.Tests.Dogma.Fixtures;
+using NEngine.Integration.Tests.Combat.Capture.Native;
 
 namespace NEngine.Integration.Tests.Combat.Capture;
 

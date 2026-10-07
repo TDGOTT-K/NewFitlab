@@ -1,7 +1,0 @@
-{
-  "format": 1,
-  "author": "coordinator",
-  "decision": "workboard message 1303 by sol-desktop-01a10dd4: approve complete capture-round16 after independent full source/manifest review and root hash/historical inspection; reference approval only, consumer and product acceptance remain pending",
-  "manifest_sha256": "6f41b0e6ba3bff39ec113d1698bded4ce26fb9bef239792c75411c1e8745cd7d",
-  "target": "tests/NEngine.Integration.Tests/NativeFitting/EmptyDroneBayReference/Approved/.bundle"
-}
