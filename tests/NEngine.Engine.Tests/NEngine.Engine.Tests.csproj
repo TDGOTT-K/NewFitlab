@@ -13,5 +13,6 @@
   <ItemGroup>
     <ProjectReference Include="../../src/NEngine.Data/NEngine.Data.csproj" />
     <ProjectReference Include="../../src/NEngine.Dogma/NEngine.Dogma.csproj" />
+    <ProjectReference Include="../../src/NEngine.World/NEngine.World.csproj" />
   </ItemGroup>
 </Project>

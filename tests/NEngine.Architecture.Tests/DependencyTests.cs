@@ -11,6 +11,7 @@ public sealed class DependencyTests
         var allowed = new Dictionary<string, string[]>
         {
             ["Kernel"] = ["Analyzers"], ["Data"] = [], ["Dogma"] = ["Kernel", "Data"], ["Analyzers"] = [],
+            ["World"] = ["Kernel"],
             ["Admission"] = ["Kernel", "Dogma", "Rules.Eve"], ["Rules.Eve"] = ["Kernel", "Dogma", "Analyzers"],
             ["Rules.Sample"] = ["Kernel", "Analyzers"], ["Scripting"] = ["Kernel"],
             ["Host"] = ["Kernel", "Admission", "Rules.Sample", "Scripting"], ["Cli"] = ["Host"], ["Mcp"] = ["Host"]

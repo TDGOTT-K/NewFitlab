@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- World skeleton: partitions, identity, ownership/control, commands, observation, inventory, service jobs.
+       Ruleset-agnostic; rules plug in through IPartitionRules. See docs/ARCHITECTURE.md section 7. -->
+  <PropertyGroup>
+    <NEngineHotPath>false</NEngineHotPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="NEngine.Engine.Tests" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../NEngine.Kernel/NEngine.Kernel.csproj" />
+  </ItemGroup>
+</Project>

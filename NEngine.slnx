@@ -1,6 +1,7 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/NEngine.Data/NEngine.Data.csproj" />
+    <Project Path="src/NEngine.World/NEngine.World.csproj" />
     <Project Path="src/NEngine.Dogma/NEngine.Dogma.csproj" />
     <Project Path="src/NEngine.Admission/NEngine.Admission.csproj" />
     <Project Path="src/NEngine.Rules.Eve/NEngine.Rules.Eve.csproj" />

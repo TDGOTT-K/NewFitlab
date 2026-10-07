@@ -41,12 +41,14 @@
 ```
 NEngine.Data      SDE jsonl → 二进制静态库；唯一允许接触 JSON 的项目
 NEngine.Kernel    属性程序、DetMath、事件内核；不含任何 EVE 名词
-NEngine.Dogma     EVE 配装管线：配装 → 实例 → 效果 → 修饰 → 属性程序 → 派生数值
+NEngine.Dogma     EVE 配装管线（`Dogma/Fit`）：配装 → 实例 → 效果 → 修饰 → 属性程序 → 派生数值
+NEngine.World     世界骨架：分区、全局身份、归属与控制、命令、观察、库存、服务作业；与规则无关
 NEngine.Rules.Eve 战斗模块：电容、防御、运动、锁定、武器、维修、EWAR……
 NEngine.Host      EngineSession、CLI、MCP；只做输入输出投影
 ```
 
-依赖只向下。Kernel 不引用 Data/Dogma/Rules；Rules.Eve 通过 Dogma 的编译结果拿属性，
+依赖只向下。Kernel 不引用 Data/Dogma/World/Rules；World 只引用 Kernel，规则通过 `IPartitionRules` 接入；
+Rules.Eve 通过 Dogma 的编译结果拿属性，
 不自己从静态数据算属性。现有 `NEngine.Admission` 拆掉：静态数据进 Data，配装管线进 Dogma，
 战斗场景准入并入 Rules.Eve（见第 10 节）。
 ## 4. 静态数据（NEngine.Data）
