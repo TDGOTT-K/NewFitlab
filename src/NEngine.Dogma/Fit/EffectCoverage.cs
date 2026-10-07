@@ -101,6 +101,14 @@ public static class EffectCoverage
         // Loaded-charge/skill/hull source bonuses are generic effects 6737/6776/5572, not this effect.
         6732 => "armor command burst applies bonuses to recipients; receiver application is not implemented; "
             + "module-local source values are calculated by charge, skill and hull modifiers",
+        6733 => "shield burst receiver application is unimplemented; "
+            + "source charge/skill/hull modifiers are generic (6737/6777/5573)",
+        6734 => "skirmish burst receiver application is unimplemented; "
+            + "source charge/skill/hull modifiers are generic (6737/6779/5574)",
+        6735 => "information burst receiver application is unimplemented; "
+            + "source charge/skill/hull modifiers are generic (6737/6778/5575)",
+        6736 => "mining burst receiver application is unimplemented; "
+            + "source charge/skill/hull modifiers are generic (6737/6780/3744)",
         7120 => "cyno jammer service changes system behavior at runtime",
         8093 or 8364 => "clone/compression service requires a runtime service job",
         _ => null,
