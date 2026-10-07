@@ -143,8 +143,9 @@ public sealed class Partition : IPartitionContext
 
     public GlobalId NewGlobalId() => world.NewGlobalId();
 
+    // Copy the outgoing list so later sends and boundary drains cannot change this checkpoint.
     internal PartitionSnapshot Capture() => new(Simulation.Capture(), new(locals), new(globals), new(controls),
-        new(jobs), [.. pending], [.. inbox], Inventory.Copy(), nextCommand, nextJob);
+        new(jobs), [.. pending], [.. inbox], [.. Outbox], Inventory.Copy(), nextCommand, nextJob);
 
     internal void Restore(PartitionSnapshot s)
     {
@@ -158,7 +159,9 @@ public sealed class Partition : IPartitionContext
         Inventory = s.Inventory.Copy();
         nextCommand = s.NextCommand;
         nextJob = s.NextJob;
+        // Replace later mail; AddRange keeps the checkpoint reusable after the next boundary drains it.
         Outbox.Clear();
+        Outbox.AddRange(s.Outbox);
     }
 
     internal void Hash(CanonicalWriter w)
@@ -188,10 +191,29 @@ public sealed class Partition : IPartitionContext
         }
         w.Long(nextCommand);
         w.Long(nextJob);
+        HashOutbox(w);
+    }
+
+    private void HashOutbox(CanonicalWriter w)
+    {
+        // Frame the queue and retain send order: the world assigns sequences in this order.
+        w.Int(Outbox.Count);
+        foreach (var mail in Outbox)
+        {
+            w.Int(mail.From.Value);
+            w.Int(mail.To.Value);
+            w.Long(mail.Sequence);
+            w.Long(mail.Subject.Value);
+            w.Long(mail.ArriveUs);
+            w.Int(mail.Kind);
+            w.Long(mail.A);
+            w.Long(mail.B);
+            w.Double(mail.Value);
+        }
     }
 }
 
 internal sealed record PartitionSnapshot(object Simulation, SortedDictionary<GlobalId, EntityId> Locals,
     Dictionary<EntityId, GlobalId> Globals, SortedDictionary<GlobalId, Control> Controls,
-    SortedDictionary<(long, long), ServiceJob> Jobs, List<(long, Command)> Pending, List<Mail> Inbox,
+    SortedDictionary<(long, long), ServiceJob> Jobs, List<(long, Command)> Pending, List<Mail> Inbox, List<Mail> Outbox,
     Inventory Inventory, long NextCommand, long NextJob);

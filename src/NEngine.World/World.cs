@@ -98,7 +98,8 @@ public sealed class World
     public string StateHash()
     {
         using var w = new CanonicalWriter();
-        w.Int(2); // world hash format: includes director permissions
+        // Pending outgoing queues change futures even before the first boundary.
+        w.Int(3); // world hash format: includes pending outgoing mail
         w.Long(TimeUs); w.Long(nextGlobal); w.Long(nextMail); w.Int((int)Affiliation.Default);
         HashDirectors(w);
         foreach (var (a, b, s) in Affiliation.Pairs()) { w.Int(a.Value); w.Int(b.Value); w.Int((int)s); }
