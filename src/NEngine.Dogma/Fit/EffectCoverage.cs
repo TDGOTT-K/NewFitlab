@@ -97,6 +97,14 @@ public static class EffectCoverage
         6439 or 6440 or 6441 or 6442 => "fighter movement abilities require an independent runtime entity",
         6476 or 6477 or 6478 or 6479 or 6481 or 6482 or 6513 or 6714
             => "area electronic warfare is applied to combat targets at runtime",
+        6733 => "shield burst receiver application is unimplemented; "
+            + "source charge/skill/hull modifiers are generic (6737/6777/5573)",
+        6734 => "skirmish burst receiver application is unimplemented; "
+            + "source charge/skill/hull modifiers are generic (6737/6779/5574)",
+        6735 => "information burst receiver application is unimplemented; "
+            + "source charge/skill/hull modifiers are generic (6737/6778/5575)",
+        6736 => "mining burst receiver application is unimplemented; "
+            + "source charge/skill/hull modifiers are generic (6737/6780/3744)",
         7120 => "cyno jammer service changes system behavior at runtime",
         8093 or 8364 => "clone/compression service requires a runtime service job",
         _ => null,

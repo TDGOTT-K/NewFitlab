@@ -1,0 +1,6 @@
+{
+  "id": "burst-info-sensor-myrmidon",
+  "source": "issue #20 inactive information command burst source coverage, SDE 3503375",
+  "eft": "[Myrmidon, Information source I]\nInformation Command Burst I, Sensor Optimization Charge\n",
+  "skills": "all5"
+}
