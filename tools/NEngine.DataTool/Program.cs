@@ -4,7 +4,9 @@ using NEngine.Data.Import;
 using NEngine.Data.Export;
 using NEngine.Dogma.Fit;
 
-// Usage: import <sde.zip> <build> <out.bin> | stats <file.bin> | coverage <out.json>
+// Usage: import <sde.zip> <build> <out.bin> | stats <file.bin> | coverage <out.json> | load-benchmark
+if (args is ["load-benchmark"])
+    return StaticLoadBenchmark.Run(Environment.CurrentDirectory, Console.Out);
 if (args is ["coverage", var json])
 {
     var data = StaticData.LoadDefault(Environment.CurrentDirectory);
@@ -35,5 +37,6 @@ if (args is ["stats", var file])
         + $"{clock.Elapsed.TotalMilliseconds:F0} ms");
     return 0;
 }
-Console.Error.WriteLine("usage: import <sde.zip> <build> <out.bin> | stats <file.bin> | coverage <out.json>");
+Console.Error.WriteLine("usage: import <sde.zip> <build> <out.bin> | stats <file.bin> | coverage <out.json> " +
+    "| load-benchmark");
 return 2;
