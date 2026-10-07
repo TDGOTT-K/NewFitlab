@@ -1,0 +1,95 @@
+using System.Collections.Generic;
+using NEngine.Data;
+using NEngine.Kernel.Attributes;
+
+namespace NEngine.Dogma.Fit;
+
+/// <summary>Effects that modifierInfo cannot express, keyed by effect id. A handler only adds edges;
+/// the SDE is trusted, so handlers do not validate their inputs. Keep each one short.</summary>
+public static class SpecialEffects
+{
+    private const int Mass = 4, MaxVelocity = 37, SpeedFactor = 20, SpeedBoostFactor = 567, MassAddition = 796,
+        SignatureRadius = 552, SignatureRadiusBonus = 554, HiSlots = 14, MedSlots = 13, LowSlots = 12,
+        TurretSlots = 102, LauncherSlots = 101;
+
+    /// <summary>Effects that are deliberately ignored in static fitting.</summary>
+    public static readonly IReadOnlySet<int> Ignored = new HashSet<int>
+    {
+        132, // skillEffect: derives skillLevel from skill points; the skill profile sets skillLevel directly
+    };
+
+    public static readonly IReadOnlyDictionary<int, EffectHandler> Handlers = new Dictionary<int, EffectHandler>
+    {
+        [6731] = Afterburner,
+        [6730] = Microwarpdrive,
+        [3774] = SubsystemSlots,
+        [3773] = SubsystemHardpoints,
+        [16] = Online,
+        // Skills that boost what requires them. The skill's bonus attribute is already multiplied by skillLevel
+        // through its own modifierInfo, so it is used as is.
+        [1730] = SelfSkill(ItemKind.Drone, 64, 292),      // droneDmgBonus: damageMultiplier += damageMultiplierBonus%
+        [1851] = SelfSkill(ItemKind.Module, 51, 293),     // selfRof: speed += rofBonus%
+        [660] = SelfSkill(ItemKind.Charge, 114, 292),     // missileEMDmgBonus
+        [661] = SelfSkill(ItemKind.Charge, 116, 292),     // missileExplosiveDmgBonus
+        [662] = SelfSkill(ItemKind.Charge, 118, 292),     // missileThermalDmgBonus
+        [668] = SelfSkill(ItemKind.Charge, 117, 292),     // missileKineticDmgBonus2
+        [848] = RequiringSkill(11579, ItemKind.Module, 560, 619), // cloaking targeting delay, Cloaking skill
+    };
+
+    /// <summary>PostPercent on every item of <paramref name="kind"/> that requires the source skill.</summary>
+    private static EffectHandler SelfSkill(ItemKind kind, int target, int bonus) => (data, sink) =>
+        BoostRequiring(sink, sink.Source.TypeId, kind, target, bonus);
+
+    private static EffectHandler RequiringSkill(int skill, ItemKind kind, int target, int bonus) => (data, sink) =>
+        BoostRequiring(sink, skill, kind, target, bonus);
+
+    private static void BoostRequiring(EdgeSink sink, int skill, ItemKind kind, int target, int bonus)
+    {
+        foreach (var item in sink.Items)
+            if (item.Kind == kind && item.Skills.Contains(skill))
+                sink.Add(item.Index, target, ModifierOperation.PostPercent, bonus);
+    }
+
+    /// <summary>An online module loads the hull's CPU and powergrid with its own cpu and power need.</summary>
+    private static void Online(StaticData data, EdgeSink sink)
+    {
+        sink.Add(FitItems.Hull, 49, ModifierOperation.ModAdd, 50, penalized: false);  // cpuLoad += cpu
+        sink.Add(FitItems.Hull, 15, ModifierOperation.ModAdd, 30, penalized: false);  // powerLoad += power
+    }
+
+    /// <summary>Prop mods: mass is added first, then maxVelocity grows by speedFactor * thrust / final mass.
+    /// The velocity bonus stacks only with other prop-mod bonuses.</summary>
+    private static void Afterburner(StaticData data, EdgeSink sink)
+    {
+        var module = sink.Source.Index;
+        sink.Add(FitItems.Hull, Mass, ModifierOperation.ModAdd, MassAddition, penalized: false);
+        sink.AddFormula(FitItems.Hull, MaxVelocity, ModifierOperation.PostPercent,
+        [
+            new(FormulaOp.Slot, Ref: new(module, SpeedFactor)),
+            new(FormulaOp.Slot, Ref: new(module, SpeedBoostFactor)),
+            new(FormulaOp.Multiply),
+            new(FormulaOp.Slot, Ref: new(FitItems.Hull, Mass)),
+            new(FormulaOp.Divide),
+        ], penalized: true, penaltyGroup: StackingRules.PropulsionGroup);
+    }
+
+    private static void Microwarpdrive(StaticData data, EdgeSink sink)
+    {
+        Afterburner(data, sink);
+        sink.Add(FitItems.Hull, SignatureRadius, ModifierOperation.PostPercent, SignatureRadiusBonus,
+            penalized: true);
+    }
+
+    private static void SubsystemSlots(StaticData data, EdgeSink sink)
+    {
+        sink.Add(FitItems.Hull, HiSlots, ModifierOperation.ModAdd, 1374, penalized: false);
+        sink.Add(FitItems.Hull, MedSlots, ModifierOperation.ModAdd, 1375, penalized: false);
+        sink.Add(FitItems.Hull, LowSlots, ModifierOperation.ModAdd, 1376, penalized: false);
+    }
+
+    private static void SubsystemHardpoints(StaticData data, EdgeSink sink)
+    {
+        sink.Add(FitItems.Hull, TurretSlots, ModifierOperation.ModAdd, 1368, penalized: false);
+        sink.Add(FitItems.Hull, LauncherSlots, ModifierOperation.ModAdd, 1369, penalized: false);
+    }
+}

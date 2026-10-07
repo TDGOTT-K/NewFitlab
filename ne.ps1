@@ -47,6 +47,11 @@ try {
         --filter 'FullyQualifiedName~KernelApi' -p:RestoreLockedMode=true -p:UseSharedCompilation=false
     }
     'demo' { & $exe run --project src/NEngine.Cli -c Release --no-build -- foundation-demo }
+    'check' {
+      # Every case against the references; see docs/ARCHITECTURE.md section 9.
+      & $exe build tools/NEngine.Check -c Release -v:q --nologo
+      if ($LASTEXITCODE -eq 0) { & $exe tools/NEngine.Check/bin/Release/net10.0/NEngine.Check.dll @Rest }
+    }
     'data' {
       # SDE zip -> .cache/static/<build>.bin, and current.bin pointing at it. Zip from NENGINE_SDE_ZIP or downloaded.
       $lock = Get-Content data/source-lock.json -Raw | ConvertFrom-Json

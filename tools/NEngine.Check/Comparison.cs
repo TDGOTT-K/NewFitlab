@@ -1,0 +1,152 @@
+using System.Globalization;
+using NEngine.Data;
+using NEngine.Dogma.Fit;
+using NEngine.Kernel.Attributes;
+
+namespace NEngine.Check;
+
+/// <summary>One compared value: our result against the agreed reference value.</summary>
+internal sealed record Finding(string Cluster, string Detail);
+
+internal sealed record Outcome(List<Finding> Mismatches, List<Finding> Disputes, int Gaps,
+    Dictionary<string, (int Agree, int Total)> Agreement);
+
+/// <summary>Judges one case against all references. A value both references give and agree on is the standard;
+/// if they disagree it is disputed and not judged. A value only one reference gives is judged against it.
+/// Each reference first drops what it does not implement (gaps) and is mapped into SDE dogma representation.</summary>
+internal sealed class Comparer(StaticData data, Tolerance tolerance, HashSet<int> carriers)
+{
+    private const int SkillLevel = 280;
+
+    public Outcome Judge(CompiledFit fit, FitResult ours, IReadOnlyList<(string Source, Reference Ref, Quirks Q)> refs)
+    {
+        var byPath = fit.Items.Where(i => i.Path is not null).ToDictionary(i => i.Path!, StringComparer.Ordinal);
+        var expected = new SortedDictionary<string, Dictionary<string, double>>(StringComparer.Ordinal);
+        var labels = new Dictionary<string, (string Cluster, string Path, int Attribute)>(StringComparer.Ordinal);
+        var gaps = 0;
+        foreach (var (source, reference, q) in refs)
+        {
+            var tainted = Tainted(fit, q);
+            foreach (var (path, attributes) in reference.Items)
+            {
+                if (!byPath.TryGetValue(path, out var item)) continue;
+                var kind = item.Kind.ToString();
+                foreach (var (attribute, raw) in attributes)
+                {
+                    if (Skip(item, attribute, reference, q, kind)) continue;
+                    if (tainted.Contains(new(item.Index, attribute))) { gaps++; continue; }
+                    var target = q.Moved.TryGetValue(path, out var m) && m.TryGetValue(attribute, out var to)
+                        ? to : path;
+                    var value = Unfold(raw, item, attribute, q, ours);
+                    var key = $"{target}|{attribute}";
+                    Add(expected, key, source, value);
+                    labels[key] = ($"{kind}/g{byPath[target].GroupId} {AttributeName(attribute)}", target, attribute);
+                }
+            }
+            foreach (var (stat, value) in reference.Stats)
+            {
+                Add(expected, "stat|" + stat, source, value);
+                labels["stat|" + stat] = ("stat " + stat, "stat", -1);
+            }
+        }
+
+        var mismatches = new List<Finding>();
+        var disputes = new List<Finding>();
+        var agreement = refs.ToDictionary(r => r.Source, _ => (0, 0), StringComparer.Ordinal);
+        foreach (var (key, values) in expected)
+        {
+            var (cluster, path, attribute) = labels[key];
+            var toleranceKey = attribute < 0 ? key[5..] : attribute.ToString(CultureInfo.InvariantCulture);
+            double actual;
+            if (attribute < 0)
+            {
+                if (!ours.Stats.TryGetValue(key[5..], out actual)) continue;
+            }
+            else actual = Ours(ours, path, attribute);
+            var shown = string.Join(" ", values.Select(v => $"{v.Key}={v.Value}"));
+            if (values.Count > 1 && !values.Values.All(v => tolerance.Close(toleranceKey, values.Values.First(), v)))
+            {
+                disputes.Add(new(cluster, $"{path} {cluster}: ours={actual} {shown}"));
+                continue;
+            }
+            foreach (var source in values.Keys)
+            {
+                var (agree, total) = agreement[source];
+                var same = tolerance.Close(toleranceKey, values[source], actual) ? 1 : 0;
+                agreement[source] = (agree + same, total + 1);
+            }
+            if (!tolerance.Close(toleranceKey, values.Values.First(), actual))
+                mismatches.Add(new(cluster, $"{path} {cluster}: ours={actual} {shown}"));
+        }
+        return new(mismatches, disputes, gaps, agreement);
+    }
+
+    private bool Skip(FitItem item, int attribute, Reference reference, Quirks q, string kind)
+        => (q.SkillScaledCarriers && item.Kind == ItemKind.Hull && carriers.Contains(attribute))
+           || reference.DataMismatch.Contains((item.TypeId, attribute))
+           || (q.NotModeled.TryGetValue(kind, out var not) && not.Contains(attribute))
+           || (q.NotModeled.TryGetValue($"{kind}/g{item.GroupId}", out var notGroup) && notGroup.Contains(attribute))
+           || (q.OnlyCompare.TryGetValue(kind, out var only) && !only.Contains(attribute))
+           || (q.DeclaredOnly.Contains(kind) && !data.TryGetTypeAttribute(data.Type(item.TypeId), attribute, out _));
+
+    /// <summary>Maps a reference value back into SDE representation where the reference folded a factor in.</summary>
+    private static double Unfold(double raw, FitItem item, int attribute, Quirks q, FitResult ours)
+    {
+        if (q.Fold is not { } f || item.Kind != ItemKind.Charge || !f.Attributes.Contains(attribute)
+            || !item.Skills.Overlaps(f.Skills)) return raw;
+        var factor = ours.Items[f.FactorPath].GetValueOrDefault(f.FactorAttribute, 1);
+        return factor == 0 ? raw : raw / factor;
+    }
+
+    private double Ours(FitResult ours, string path, int attribute)
+        => ours.Items.TryGetValue(path, out var item) && item.TryGetValue(attribute, out var v) ? v
+            : data.TryGetAttribute(attribute, out var def) ? def.DefaultValue : 0;
+
+    private string AttributeName(int attribute)
+        => data.TryGetAttribute(attribute, out var def) ? data.Name(def)
+            : attribute.ToString(CultureInfo.InvariantCulture);
+
+    private static void Add(SortedDictionary<string, Dictionary<string, double>> map, string key, string source,
+        double v)
+    {
+        if (!map.TryGetValue(key, out var values)) map[key] = values = new(StringComparer.Ordinal);
+        values[source] = v;
+    }
+
+    /// <summary>Attributes reached, directly or through other attributes, by an effect the reference does not
+    /// implement or implements differently. Effects that only pre-multiply by skillLevel are not gaps: the
+    /// reference applies the level where the attribute is used.</summary>
+    private HashSet<ItemAttribute> Tainted(CompiledFit fit, Quirks q)
+    {
+        var tainted = new HashSet<ItemAttribute>();
+        var dependents = new Dictionary<ItemAttribute, List<ItemAttribute>>();
+        var pending = new Stack<ItemAttribute>();
+        foreach (var e in fit.Edges)
+        {
+            var sources = e.Formula is null ? [e.Source]
+                : e.Formula.Where(t => t.Op == FormulaOp.Slot).Select(t => t.Ref);
+            foreach (var source in sources)
+            {
+                if (!dependents.TryGetValue(source, out var list)) dependents[source] = list = [];
+                list.Add(e.Target);
+            }
+            var gap = q.DifferentEffects.Contains(e.EffectId) || (q.Handlers is { } h && !h.Contains(e.EffectId)
+                && !SpecialEffects.Handlers.ContainsKey(e.EffectId) && !SkillLevelScaling(e.EffectId));
+            if (gap && tainted.Add(e.Target)) pending.Push(e.Target);
+        }
+        while (pending.Count > 0)
+            foreach (var next in dependents.GetValueOrDefault(pending.Pop()) ?? [])
+                if (tainted.Add(next)) pending.Push(next);
+        return tainted;
+    }
+
+    private bool SkillLevelScaling(int effectId)
+    {
+        var mods = data.Modifiers(data.Effect(effectId));
+        if (mods.IsEmpty) return false;
+        foreach (var m in mods)
+            if (m.Func != ModifierFunc.ItemModifier || m.Operation != 0 || m.ModifyingAttributeId != SkillLevel)
+                return false;
+        return true;
+    }
+}

@@ -1,0 +1,114 @@
+using System.Text.Json;
+using NEngine.Data;
+using NEngine.Dogma.Fit;
+
+namespace NEngine.Check;
+
+/// <summary>Case and reference files, formats per cases/README.md.</summary>
+internal sealed record Case(string Id, string Eft, IReadOnlyDictionary<string, string> States);
+
+internal sealed record Reference(string Source, Dictionary<string, Dictionary<int, double>> Items,
+    Dictionary<string, double> Stats, HashSet<(int Type, int Attribute)> DataMismatch);
+
+/// <summary>Per-source representation differences, from cases/quirks.json; see cases/DEVIATIONS.md.</summary>
+internal sealed record Quirks(bool SkillScaledCarriers, HashSet<int> DifferentEffects,
+    Dictionary<string, HashSet<int>> NotModeled, Dictionary<string, HashSet<int>> OnlyCompare,
+    Dictionary<string, Dictionary<int, string>> Moved, ChargeDamageFold? Fold, HashSet<int>? Handlers,
+    HashSet<string> DeclaredOnly);
+
+/// <summary>The reference multiplies charge damage by a character attribute that the engine keeps separate.</summary>
+internal sealed record ChargeDamageFold(HashSet<int> Skills, HashSet<int> Attributes, string FactorPath,
+    int FactorAttribute);
+
+internal sealed record Tolerance(double Default, Dictionary<string, (double Rel, double Abs)> Overrides)
+{
+    public bool Close(string key, double expected, double actual)
+    {
+        var (rel, abs) = Overrides.TryGetValue(key, out var o) ? o : (Default, 1e-12);
+        return Math.Abs(expected - actual) <= Math.Max(abs, rel * Math.Max(Math.Abs(expected), Math.Abs(actual)));
+    }
+}
+
+internal static class CaseFiles
+{
+    public static Case ReadCase(string path)
+    {
+        using var doc = JsonDocument.Parse(File.ReadAllText(path));
+        var r = doc.RootElement;
+        var states = new Dictionary<string, string>(StringComparer.Ordinal);
+        if (r.TryGetProperty("states", out var s))
+            foreach (var p in s.EnumerateObject()) states[p.Name] = p.Value.GetString()!;
+        return new(r.GetProperty("id").GetString()!, r.GetProperty("eft").GetString() ?? "", states);
+    }
+
+    public static Reference? ReadReference(string root, string source, string id)
+    {
+        var path = Path.Combine(root, "cases", "ref", source, id + ".json");
+        if (!File.Exists(path)) return null;
+        using var doc = JsonDocument.Parse(File.ReadAllText(path));
+        var r = doc.RootElement;
+        var items = new Dictionary<string, Dictionary<int, double>>(StringComparer.Ordinal);
+        foreach (var item in r.GetProperty("items").EnumerateObject())
+            items[item.Name] = item.Value.EnumerateObject().ToDictionary(a => int.Parse(a.Name,
+                System.Globalization.CultureInfo.InvariantCulture), a => a.Value.GetDouble());
+        var stats = new Dictionary<string, double>(StringComparer.Ordinal);
+        if (r.TryGetProperty("stats", out var st))
+            foreach (var p in st.EnumerateObject()) stats[p.Name] = p.Value.GetDouble();
+        var mismatch = new HashSet<(int, int)>();
+        if (r.TryGetProperty("dataMismatch", out var dm))
+            foreach (var m in dm.EnumerateArray())
+                mismatch.Add((m.GetProperty("type").GetInt32(), m.GetProperty("attribute").GetInt32()));
+        return new(source, items, stats, mismatch);
+    }
+
+    public static Tolerance ReadTolerance(string root)
+    {
+        var path = Path.Combine(root, "cases", "tolerance.json");
+        if (!File.Exists(path)) return new(1e-9, []);
+        using var doc = JsonDocument.Parse(File.ReadAllText(path));
+        var r = doc.RootElement;
+        var overrides = new Dictionary<string, (double, double)>(StringComparer.Ordinal);
+        foreach (var p in r.GetProperty("overrides").EnumerateObject())
+            overrides[p.Name] = (p.Value.TryGetProperty("rel", out var rel) ? rel.GetDouble() : 0,
+                p.Value.TryGetProperty("abs", out var abs) ? abs.GetDouble() : 0);
+        return new(r.GetProperty("default").GetDouble(), overrides);
+    }
+
+    public static Quirks ReadQuirks(string root, string source)
+    {
+        using var doc = JsonDocument.Parse(File.ReadAllText(Path.Combine(root, "cases", "quirks.json")));
+        var q = doc.RootElement.GetProperty(source);
+        static HashSet<int> Ints(JsonElement e) => e.EnumerateArray().Select(v => v.GetInt32()).ToHashSet();
+        static Dictionary<string, HashSet<int>> ByKey(JsonElement e) =>
+            e.EnumerateObject().ToDictionary(p => p.Name, p => Ints(p.Value), StringComparer.Ordinal);
+        var moved = q.GetProperty("moved").EnumerateObject().ToDictionary(p => p.Name,
+            p => p.Value.EnumerateObject().ToDictionary(a => int.Parse(a.Name,
+                System.Globalization.CultureInfo.InvariantCulture), a => a.Value.GetString()!), StringComparer.Ordinal);
+        ChargeDamageFold? fold = null;
+        if (q.TryGetProperty("chargeDamageFold", out var f))
+        {
+            var factor = f.GetProperty("factor").GetString()!.Split(':');
+            fold = new(Ints(f.GetProperty("skills")), Ints(f.GetProperty("attributes")), factor[0],
+                int.Parse(factor[1], System.Globalization.CultureInfo.InvariantCulture));
+        }
+        HashSet<int>? handlers = null;
+        var list = Path.Combine(root, "cases", "ref", source, "handlers.json");
+        if (File.Exists(list))
+        {
+            using var h = JsonDocument.Parse(File.ReadAllText(list));
+            handlers = Ints(h.RootElement.GetProperty("effects"));
+        }
+        return new(q.GetProperty("skillScaledCarriers").GetBoolean(), Ints(q.GetProperty("differentEffects")),
+            ByKey(q.GetProperty("notModeled")), ByKey(q.GetProperty("onlyCompare")), moved, fold, handlers,
+            q.TryGetProperty("declaredOnly", out var d)
+                ? d.EnumerateArray().Select(v => v.GetString()!).ToHashSet() : []);
+    }
+
+    public static FitInput WithStates(FitInput fit, IReadOnlyDictionary<string, string> states)
+    {
+        if (states.Count == 0) return fit;
+        var modules = fit.Modules.Select(m => states.TryGetValue(FitInput.Path(m), out var s)
+            ? m with { State = Enum.Parse<ModuleState>(s, ignoreCase: true) } : m).ToList();
+        return fit with { Modules = modules };
+    }
+}

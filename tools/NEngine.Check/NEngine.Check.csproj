@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- ./ne.ps1 check: runs every case through the engine and compares with the references in cases/ref. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/NEngine.Dogma/NEngine.Dogma.csproj" />
+  </ItemGroup>
+</Project>

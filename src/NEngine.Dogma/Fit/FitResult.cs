@@ -1,0 +1,54 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using NEngine.Kernel.Attributes;
+
+namespace NEngine.Dogma.Fit;
+
+public enum IssueSeverity : byte { Warning, Error }
+
+/// <summary>A fitting problem. Errors mean an item could not be fitted; warnings still compute.
+/// All issues are reported together; there is no "first error".</summary>
+public sealed record FitIssue(IssueSeverity Severity, string Code, string? Path, string Message)
+{
+    internal static FitIssue Unsupported(FitItem item, string what)
+        => new(IssueSeverity.Warning, "UNSUPPORTED", item.Path, what);
+}
+
+/// <summary>Final attributes per item path, derived stats, and issues.</summary>
+public sealed class FitResult
+{
+    private FitResult(Dictionary<string, Dictionary<int, double>> items, Dictionary<string, double> stats,
+        List<FitIssue> issues)
+    {
+        Items = items; Stats = stats; Issues = issues;
+    }
+
+    public IReadOnlyDictionary<string, Dictionary<int, double>> Items { get; }
+    public IReadOnlyDictionary<string, double> Stats { get; }
+    public IReadOnlyList<FitIssue> Issues { get; }
+
+    public double Attribute(string path, int attribute) => Items[path][attribute];
+
+    internal static FitResult From(CompiledFit fit)
+    {
+        var issues = new List<FitIssue>(fit.Issues);
+        var items = new Dictionary<string, Dictionary<int, double>>(StringComparer.Ordinal);
+        if (fit.Program is null) return new(items, [], issues);
+        var state = new AttributeState(fit.Program);
+        foreach (var item in fit.Items)
+            if (item.Path is not null) items[item.Path] = [];
+        foreach (var (key, slot) in fit.Slots.OrderBy(kv => kv.Value))
+        {
+            var item = fit.Items[key.Item];
+            if (item.Path is null) continue;
+            var fault = state.FaultOf(slot);
+            if (fault == AttributeFault.None) items[item.Path][key.Attribute] = state.Get(slot);
+            else issues.Add(new(IssueSeverity.Warning, "ATTRIBUTE_FAULT", item.Path,
+                $"attribute {key.Attribute}: {fault}"));
+        }
+        var stats = FitStats.Compute(fit, items);
+        FitStats.CheckResources(fit, items, issues);
+        return new(items, stats, issues);
+    }
+}

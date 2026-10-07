@@ -1,0 +1,76 @@
+using System.Diagnostics;
+using NEngine.Dogma.Fit;
+using Xunit;
+
+namespace NEngine.Engine.Tests;
+
+/// <summary>Pipeline mechanics that cases do not pin down. Attribute values are covered by ./ne.ps1 check.</summary>
+public sealed class FitTests
+{
+    private const string Rifter = """
+        [Rifter, test]
+        Damage Control II
+        [Empty Low slot]
+        Overdrive Injector System II /offline
+
+        1MN Afterburner II
+        Medium Shield Extender II
+
+        200mm AutoCannon II,Republic Fleet EMP S
+
+        Hobgoblin II x2
+        """;
+
+    [Fact]
+    public void EftAssignsRacksBySlotEffectAndCountsEmptySlots()
+    {
+        var parsed = Eft.Parse(Shared.Data, Rifter, SkillProfile.AllFive);
+        Assert.Empty(parsed.Errors);
+        var fit = parsed.Fit!;
+        Assert.Equal(["low:0", "low:2", "med:0", "med:1", "high:0"], fit.Modules.Select(FitInput.Path));
+        Assert.Equal(ModuleState.Offline, fit.Modules[1].State);
+        Assert.NotNull(fit.Modules[4].ChargeTypeId);
+        Assert.Equal(2, Assert.Single(fit.Drones).Count);
+    }
+
+    [Fact]
+    public void ActivatingAPropModAddsMassAndSpeedAndOfflineModulesDoNothing()
+    {
+        var fit = Eft.Parse(Shared.Data, Rifter, SkillProfile.AllFive).Fit!;
+        var online = FitCompiler.Compile(Shared.Data, fit).Evaluate();
+        var active = FitCompiler.Compile(Shared.Data, fit with
+        {
+            Modules = fit.Modules
+                .Select(m => m.Rack == Rack.Med && m.Index == 0 ? m with { State = ModuleState.Active } : m)
+                .ToList(),
+        }).Evaluate();
+        Assert.True(active.Stats["speed.max"] > 2 * online.Stats["speed.max"]); // exact values: case act-rifter-ab
+        Assert.True(active.Attribute("ship", 4) > online.Attribute("ship", 4)); // mass
+        // The offline overdrive must not raise base speed: Rifter 365 m/s, with Navigation V +25% and nothing else.
+        Assert.Equal(365 * 1.25, online.Stats["speed.max"], 9);
+    }
+
+    [Fact]
+    public void ReportsEveryOverloadInsteadOfTheFirst()
+    {
+        var text = "[Rifter, heavy]\n" + string.Concat(Enumerable.Repeat("Large Shield Extender II\n", 4))
+            + "\n" + string.Concat(Enumerable.Repeat("1400mm Howitzer Artillery II\n", 3));
+        var fit = Eft.Parse(Shared.Data, text, SkillProfile.AllFive).Fit!;
+        var result = FitCompiler.Compile(Shared.Data, fit).Evaluate();
+        var codes = result.Issues.Select(i => i.Code).ToHashSet();
+        Assert.Contains("CPU_OVERLOAD", codes);
+        Assert.Contains("POWER_OVERLOAD", codes);
+        Assert.Contains("SLOT_OVERFLOW", codes); // four mids on a three-mid hull
+        Assert.True(result.Stats["ehp.omni"] > 0); // still computed
+    }
+
+    [Fact]
+    public void CompilingAFitIsFast()
+    {
+        var fit = Eft.Parse(Shared.Data, Rifter, SkillProfile.AllFive).Fit!;
+        FitCompiler.Compile(Shared.Data, fit).Evaluate();
+        var clock = Stopwatch.StartNew();
+        for (var i = 0; i < 20; i++) FitCompiler.Compile(Shared.Data, fit).Evaluate();
+        Assert.True(clock.Elapsed.TotalMilliseconds / 20 < 10, $"{clock.Elapsed.TotalMilliseconds / 20:F1} ms per fit");
+    }
+}

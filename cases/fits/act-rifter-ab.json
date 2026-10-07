@@ -1,0 +1,10 @@
+{
+  "id": "act-rifter-ab",
+  "source": "handwritten: active/overload module states",
+  "eft": "[Rifter, act]\nOverdrive Injector System II\nOverdrive Injector System II\nDamage Control II\n\n1MN Afterburner II\nMedium Shield Extender II\nMultispectrum Shield Hardener II\n\n200mm AutoCannon II,Republic Fleet EMP S\n200mm AutoCannon II,Republic Fleet EMP S\n200mm AutoCannon II,Republic Fleet EMP S\n\nSmall Polycarbon Engine Housing I\nSmall Polycarbon Engine Housing I\nSmall Core Defense Field Extender I",
+  "skills": "all5",
+  "states": {
+    "med:0": "active",
+    "med:2": "active"
+  }
+}

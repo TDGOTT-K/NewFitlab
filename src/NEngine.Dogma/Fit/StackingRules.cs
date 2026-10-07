@@ -1,0 +1,30 @@
+using NEngine.Kernel.Attributes;
+
+namespace NEngine.Dogma.Fit;
+
+/// <summary>Who is stacking-penalized and which modifiers penalize each other. All of the policy lives here;
+/// calibrate it against cases, and record each change in cases/DEVIATIONS.md.</summary>
+public static class StackingRules
+{
+    private const int CategoryModule = 7, CategoryDrone = 18, CategoryFighter = 87;
+
+    /// <summary>Prop-mod velocity bonuses only stack against each other.</summary>
+    public const int PropulsionGroup = 100;
+
+    /// <summary>Only modules, drones and fighters are penalized; hulls, skills, implants, boosters,
+    /// subsystems and charges are not. Applies to multiplicative operations on non-stackable attributes
+    /// (the kernel checks stackability).</summary>
+    public static bool Penalized(FitItem source, ModifierOperation op)
+        => source.CategoryId is CategoryModule or CategoryDrone or CategoryFighter
+           && op is ModifierOperation.PreMultiply or ModifierOperation.PreDivide or ModifierOperation.PostMultiply
+               or ModifierOperation.PostDivide or ModifierOperation.PostPercent;
+
+    /// <summary>Modifiers stack-penalize each other only within the same group. Default: one group per
+    /// multiplicative stage (pre, post, percent).</summary>
+    public static int Group(ModifierOperation op) => op switch
+    {
+        ModifierOperation.PreMultiply or ModifierOperation.PreDivide => 0,
+        ModifierOperation.PostMultiply or ModifierOperation.PostDivide => 1,
+        _ => 2,
+    };
+}

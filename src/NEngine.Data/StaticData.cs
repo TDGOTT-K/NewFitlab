@@ -104,6 +104,8 @@ public sealed class StaticData
 
     public string Name(int start, int length) => Encoding.UTF8.GetString(t.Names, start, length);
     public string Name(in TypeRow type) => Name(type.NameStart, type.NameLength);
+    public string Name(in AttributeDef attribute) => Name(attribute.NameStart, attribute.NameLength);
+    public string Name(in EffectDef effect) => Name(effect.NameStart, effect.NameLength);
 
     /// <summary>English type name to id, case-insensitive. On duplicate names a published type wins,
     /// then the lower id.</summary>

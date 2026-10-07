@@ -1,0 +1,75 @@
+using System.Collections.Generic;
+using NEngine.Data;
+
+namespace NEngine.Dogma.Fit;
+
+public enum ItemKind : byte { Character, Hull, Module, Charge, Drone, Implant, Booster, Skill }
+
+/// <summary>One item of a compiled fit. <see cref="Other"/> links a module and its charge both ways.
+/// <see cref="Skills"/> are the item's own direct required skills.</summary>
+public sealed record FitItem(int Index, ItemKind Kind, int TypeId, int CategoryId, int GroupId, string? Path,
+    ModuleState State, int Other, int SkillLevel, IReadOnlySet<int> Skills)
+{
+    /// <summary>Located in the hull: what shipID Location* modifiers reach.</summary>
+    public bool InHull => Kind is ItemKind.Module or ItemKind.Charge;
+
+    /// <summary>Located on the character: what charID Location* modifiers reach.</summary>
+    public bool OnCharacter => Kind is ItemKind.Implant or ItemKind.Booster or ItemKind.Skill;
+
+    /// <summary>What OwnerRequiredSkillModifier reaches: charges, drones and fighters. Fitted modules and the hull
+    /// are reached through the hull location instead.</summary>
+    public bool Owned => Kind is ItemKind.Charge or ItemKind.Drone;
+}
+
+internal static class FitItems
+{
+    public const int Character = 0, Hull = 1;
+    /// <summary>SDE "CharacterType": base character attributes such as maxLockedTargets.</summary>
+    public const int CharacterType = 1373;
+    private const int CategorySkill = 16;
+
+    /// <summary>Character, hull, modules each followed by its charge, drones, implants, boosters, then every
+    /// published skill. The order is fixed so compiled programs are reproducible.</summary>
+    public static List<FitItem> Build(StaticData data, FitInput fit)
+    {
+        var items = new List<FitItem>();
+        Add(items, data, ItemKind.Character, CharacterType, "char", ModuleState.Online, -1, 0);
+        Add(items, data, ItemKind.Hull, fit.HullTypeId, "ship", ModuleState.Online, -1, 0);
+        foreach (var m in fit.Modules)
+        {
+            var module = items.Count;
+            var path = FitInput.Path(m);
+            Add(items, data, ItemKind.Module, m.TypeId, path, m.State, m.ChargeTypeId is null ? -1 : module + 1, 0);
+            if (m.ChargeTypeId is { } charge)
+                Add(items, data, ItemKind.Charge, charge, path + "/charge", m.State, module, 0);
+        }
+        foreach (var d in fit.Drones)
+            Add(items, data, ItemKind.Drone, d.TypeId, $"drone:{d.Index}",
+                d.Active > 0 ? ModuleState.Active : ModuleState.Online, -1, 0);
+        for (var i = 0; i < fit.Implants.Count; i++)
+            Add(items, data, ItemKind.Implant, fit.Implants[i], $"implant:{i}", ModuleState.Online, -1, 0);
+        for (var i = 0; i < fit.Boosters.Count; i++)
+            Add(items, data, ItemKind.Booster, fit.Boosters[i], $"booster:{i}", ModuleState.Online, -1, 0);
+        foreach (var type in data.Types)
+        {
+            if (type.CategoryId != CategorySkill || !type.Published) continue;
+            var level = fit.Skills.Level(type.TypeId);
+            if (level > 0) Add(items, data, ItemKind.Skill, type.TypeId, null, ModuleState.Online, -1, level);
+        }
+        return items;
+    }
+
+    private static void Add(List<FitItem> items, StaticData data, ItemKind kind, int typeId, string? path,
+        ModuleState state, int other, int level)
+    {
+        if (typeId < 0)
+        {
+            items.Add(new(items.Count, kind, -1, -1, -1, path, state, other, level, new HashSet<int>()));
+            return;
+        }
+        ref readonly var type = ref data.Type(typeId);
+        var skills = new HashSet<int>();
+        foreach (var s in data.RequiredSkills(type)) skills.Add(s.SkillTypeId);
+        items.Add(new(items.Count, kind, typeId, type.CategoryId, type.GroupId, path, state, other, level, skills));
+    }
+}

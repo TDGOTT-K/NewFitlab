@@ -1,0 +1,96 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
+
+namespace NEngine.Dogma.Fit;
+
+/// <summary>Derived stats: pure functions of final attributes. Names and definitions follow cases/README.md.</summary>
+internal static class FitStats
+{
+    private const int Cpu = 50, Power = 30, CpuOutput = 48, PowerOutput = 11, UpgradeCost = 1153,
+        UpgradeCapacity = 1132, ShieldHp = 263, ArmorHp = 265, HullHp = 9, CapCapacity = 482, Recharge = 55,
+        MaxVelocity = 37, Agility = 70, Mass = 4, Signature = 552, LockRange = 76, ScanRes = 564, MaxLocked = 192;
+
+    private static readonly (string Layer, int Hp, int[] Resonances)[] Layers =
+    [
+        ("shield", ShieldHp, [271, 274, 273, 272]),
+        ("armor", ArmorHp, [267, 270, 269, 268]),
+        ("hull", HullHp, [113, 110, 109, 111]),
+    ];
+
+    private static readonly string[] DamageTypes = ["em", "thermal", "kinetic", "explosive"];
+
+    private static readonly (string Rack, int SlotsAttribute)[] Racks =
+        [("low", 12), ("med", 13), ("high", 14), ("rig", 1137), ("sub", 1367)];
+
+    public static Dictionary<string, double> Compute(CompiledFit fit,
+        IReadOnlyDictionary<string, Dictionary<int, double>> items)
+    {
+        var ship = items["ship"];
+        double Ship(int a) => ship.GetValueOrDefault(a);
+        var stats = new Dictionary<string, double>(StringComparer.Ordinal)
+        {
+            ["cpu.used"] = Sum(fit, items, Cpu, onlineOnly: true),
+            ["cpu.total"] = Ship(CpuOutput),
+            ["pg.used"] = Sum(fit, items, Power, onlineOnly: true),
+            ["pg.total"] = Ship(PowerOutput),
+            ["calibration.used"] = Sum(fit, items, UpgradeCost, onlineOnly: false),
+            ["calibration.total"] = Ship(UpgradeCapacity),
+            ["cap.capacity"] = Ship(CapCapacity),
+            ["cap.recharge_s"] = Ship(Recharge) / 1000,
+            ["speed.max"] = Ship(MaxVelocity),
+            ["align_s"] = -Math.Log(0.25) * Ship(Agility) * Ship(Mass) / 1_000_000,
+            ["signature"] = Ship(Signature),
+            ["lock.range"] = Ship(LockRange),
+            ["lock.scanres"] = Ship(ScanRes),
+            ["lock.max_targets"] = Math.Min(Ship(MaxLocked), items["char"].GetValueOrDefault(MaxLocked)),
+        };
+        var ehp = 0.0;
+        foreach (var (layer, hp, resonances) in Layers)
+        {
+            stats[$"hp.{layer}"] = Ship(hp);
+            var average = 0.0;
+            for (var i = 0; i < 4; i++)
+            {
+                stats[$"resist.{layer}.{DamageTypes[i]}"] = 1 - Ship(resonances[i]);
+                average += Ship(resonances[i]) / 4;
+            }
+            ehp += Ship(hp) / average;
+        }
+        stats["ehp.omni"] = ehp;
+        return stats;
+    }
+
+    public static void CheckResources(CompiledFit fit, IReadOnlyDictionary<string, Dictionary<int, double>> items,
+        List<FitIssue> issues)
+    {
+        var ship = items["ship"];
+        void Over(string code, double used, int total)
+        {
+            if (used > ship.GetValueOrDefault(total))
+                issues.Add(new(IssueSeverity.Warning, code, "ship", $"{used} used of {ship.GetValueOrDefault(total)}"));
+        }
+        Over("CPU_OVERLOAD", Sum(fit, items, Cpu, true), CpuOutput);
+        Over("POWER_OVERLOAD", Sum(fit, items, Power, true), PowerOutput);
+        Over("CALIBRATION_OVERLOAD", Sum(fit, items, UpgradeCost, false), UpgradeCapacity);
+        foreach (var (rack, attribute) in Racks)
+        {
+            var slots = (int)ship.GetValueOrDefault(attribute);
+            foreach (var item in fit.Items.Where(i => i.Kind == ItemKind.Module && i.Path!.StartsWith(rack + ":",
+                         StringComparison.Ordinal)))
+                if (int.Parse(item.Path![(rack.Length + 1)..], CultureInfo.InvariantCulture) >= slots)
+                    issues.Add(new(IssueSeverity.Error, "SLOT_OVERFLOW", item.Path, $"hull has {slots} {rack} slots"));
+        }
+    }
+
+    private static double Sum(CompiledFit fit, IReadOnlyDictionary<string, Dictionary<int, double>> items,
+        int attribute, bool onlineOnly)
+    {
+        var total = 0.0;
+        foreach (var item in fit.Items)
+            if (item.Kind == ItemKind.Module && (!onlineOnly || item.State >= ModuleState.Online))
+                total += items[item.Path!].GetValueOrDefault(attribute);
+        return total;
+    }
+}
