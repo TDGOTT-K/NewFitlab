@@ -3,6 +3,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
   <ItemGroup>
+    <ProjectReference Include="../NEngine.Data/NEngine.Data.csproj" />
+    <ProjectReference Include="../NEngine.Dogma/NEngine.Dogma.csproj" />
     <ProjectReference Include="../NEngine.Kernel/NEngine.Kernel.csproj" />
     <ProjectReference Include="../NEngine.Admission/NEngine.Admission.csproj" />
     <ProjectReference Include="../NEngine.Rules.Sample/NEngine.Rules.Sample.csproj" />
