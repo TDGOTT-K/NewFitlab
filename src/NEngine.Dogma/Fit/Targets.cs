@@ -22,7 +22,7 @@ internal static class Targets
         _ => false,
     };
 
-    public static void Resolve(in Modifier m, FitItem source, IReadOnlyList<FitItem> items, List<int> result)
+    public static void Resolve(in Modifier m, FitItem source, TargetItems items, List<int> result)
     {
         result.Clear();
         var domain = DomainItem(m.Domain, source);
@@ -35,13 +35,13 @@ internal static class Targets
             case ModifierFunc.LocationModifier:
             case ModifierFunc.LocationGroupModifier:
             case ModifierFunc.LocationRequiredSkillModifier:
-                foreach (var item in items)
-                    if (LocatedIn(item, domain) && Matches(m, item)) result.Add(item.Index);
+                foreach (var item in items.Location(domain))
+                    if (Matches(m, item)) result.Add(item.Index);
                 return;
             case ModifierFunc.OwnerRequiredSkillModifier:
                 if (domain != FitItems.Character) return;
-                foreach (var item in items)
-                    if (item.Owned && item.Skills.Contains(m.Filter)) result.Add(item.Index);
+                foreach (var item in items.Owned)
+                    if (item.Skills.Contains(m.Filter)) result.Add(item.Index);
                 return;
             default:
                 return; // EffectStopper acts on runtime effects only
@@ -57,13 +57,34 @@ internal static class Targets
         _ => -1, // Target: stage 2
     };
 
-    private static bool LocatedIn(FitItem item, int domain)
-        => domain == FitItems.Hull ? item.InHull : domain == FitItems.Character && item.OnCharacter;
-
     private static bool Matches(in Modifier m, FitItem item) => m.Func switch
     {
         ModifierFunc.LocationGroupModifier => item.GroupId == m.Filter,
         ModifierFunc.LocationRequiredSkillModifier => item.Skills.Contains(m.Filter),
         _ => true,
+    };
+}
+
+/// <summary>Resolve location membership once per compilation, retaining original item/edge order.</summary>
+internal sealed class TargetItems
+{
+    private readonly List<FitItem> hull = [], character = [], empty = [];
+    public List<FitItem> Owned { get; } = [];
+
+    public TargetItems(IReadOnlyList<FitItem> items)
+    {
+        foreach (var item in items)
+        {
+            if (item.InHull) hull.Add(item);
+            if (item.OnCharacter) character.Add(item);
+            if (item.Owned) Owned.Add(item);
+        }
+    }
+
+    public IReadOnlyList<FitItem> Location(int domain) => domain switch
+    {
+        FitItems.Hull => hull,
+        FitItems.Character => character,
+        _ => empty,
     };
 }

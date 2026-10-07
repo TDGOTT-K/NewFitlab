@@ -52,8 +52,6 @@ try {
           -p:UseSharedCompilation=false
         if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       }
-      # Shared runners are ~2x slower than the 10 ms target machine; a 2.5x limit still catches real regressions.
-      if (!$env:NENGINE_FIT_MS) { $env:NENGINE_FIT_MS='25' }
       # FrozenBoundaryTests reads oracle/raw sources, so it stays with the local oracle suite.
       $ciFilter='FullyQualifiedName!~FrozenBoundaryTests'
       foreach ($project in $projects | Where-Object { $_ -like 'tests/*.Tests/*' }) {
