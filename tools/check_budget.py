@@ -29,8 +29,8 @@ def changes(base):
         if not path:
             next(fields)
             path = next(fields)
-        if (ROOT / path).exists():  # deletions only shrink the repo; they never break a quota
-            yield path, 0 if added == "-" else int(added)
+        # Deletions add no lines, but they still go through the protected and forbidden path checks.
+        yield path, 0 if added == "-" or not (ROOT / path).exists() else int(added)
 
 
 def kind(path):
