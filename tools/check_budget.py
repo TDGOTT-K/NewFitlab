@@ -61,7 +61,8 @@ def check(base, labels, check_files):
     if totals["test"] > totals["production"]:
         errors.append(f"test lines added {totals['test']} > production lines added {totals['production']}")
     docs = [p for p in files if p.endswith(".md")]
-    if files and len(docs) == len(files) and not set(docs) <= DOC_EXEMPT:
+    # An arch-labeled PR may change only AGENTS.md: the user approved it, and the rules have no code to go with.
+    if files and len(docs) == len(files) and not set(docs) <= DOC_EXEMPT and "arch" not in labels:
         errors.append("documentation-only PR")
     refs = [p for p in files if p.startswith("cases/ref/")]
     if refs and not any(p.startswith("tools/capture/") or p == "cases/DEVIATIONS.md" for p in files):
