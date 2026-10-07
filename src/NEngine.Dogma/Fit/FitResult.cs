@@ -15,6 +15,10 @@ public sealed record FitIssue(IssueSeverity Severity, string Code, string? Path,
     internal static FitIssue Unsupported(FitItem item, string what)
         => new(IssueSeverity.Warning, "UNSUPPORTED", item.Path, what);
 
+    internal static FitIssue RigSize(string path, int hull, double hullSize, int rig, double rigSize)
+        => new(IssueSeverity.Error, "RIG_SIZE_MISMATCH", path,
+            FormattableString.Invariant($"rig {rig}: size {rigSize}, hull {hull}: size {hullSize}"));
+
     /// <summary>Keep identity and both levels in the existing message field without changing the issue shape.</summary>
     internal static FitIssue MissingSkill(FitItem item, SkillRequirement requirement, string name, int actual)
         => new(IssueSeverity.Warning, "SKILL_REQUIREMENT", item.Path,
