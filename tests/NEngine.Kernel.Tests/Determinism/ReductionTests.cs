@@ -20,7 +20,7 @@ public sealed class ReductionTests
     private const string SweepDigest = "78024272430EB260C087311763A3C1CEC2D41C07FA0A8C4970E834125E4DE8CA";
 
     // Original Netlib C, GCC 8.3 x64 SSE2, -O0 -ffp-contract=off -fno-strict-aliasing -fno-builtin.
-    // Reproduce with docs/requests/T104/check_reference.py; all fields are raw bits, never tolerances.
+    // Reproduce with main-old:docs/history/requests/T104/check_reference.py; all fields are raw bits, never tolerances.
     private static readonly (ulong X, int N, ulong High, ulong Low)[] Fixtures =
     [
         (0x0000000000000000UL, 0, 0x0000000000000000UL, 0x0000000000000000UL),

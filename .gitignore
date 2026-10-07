@@ -10,3 +10,6 @@ oracle/
 __pycache__/
 *.pyc
 .cache/
+docs/requests/
+docs/history/
+evidence/

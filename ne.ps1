@@ -40,6 +40,24 @@ try {
       if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       & python tools/check_trx.py $Results @reportOptions
     }
+    'ci' {
+      # Everything that does not need the local frozen oracle (projects that reference NEngineOracleDir).
+      & python tools/check_source.py
+      if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      if (!$Results) { $Results=Join-Path $PSScriptRoot ("artifacts/tests/"+[guid]::NewGuid().ToString('N')) }
+      $projects=([xml](Get-Content NEngine.slnx)).SelectNodes('//Project') | ForEach-Object { $_.Path } |
+        Where-Object { !(Select-String -LiteralPath $_ -Pattern 'NEngineOracleDir' -Quiet) }
+      foreach ($project in $projects) {
+        & $exe build $project -c Release -m:1 --nologo -v:minimal -p:RestoreLockedMode=true `
+          -p:UseSharedCompilation=false
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      }
+      foreach ($project in $projects | Where-Object { $_ -like 'tests/*.Tests/*' }) {
+        & $exe test $project -c Release --no-build --nologo -v:minimal --logger trx --results-directory $Results
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      }
+      & python tools/check_trx.py $Results
+    }
     'oracle' { & pwsh -NoProfile -File tools/build-oracle.ps1 @Rest }
     'api' {
       $env:NENGINE_UPDATE_API='1'

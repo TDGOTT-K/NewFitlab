@@ -1,8 +1,0 @@
-{
-  "preparation_tasks": 4,
-  "execution_cards": 15,
-  "capabilities_not_accepted": 27,
-  "execution_enabled": true,
-  "coordinator_packet_bytes": 86867,
-  "largest_packet_bytes": 256649
-}

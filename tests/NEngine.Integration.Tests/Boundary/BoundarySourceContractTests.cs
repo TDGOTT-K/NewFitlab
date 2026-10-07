@@ -40,7 +40,7 @@ public sealed class BoundarySourceContractTests
                         && f.GetProperty("status").GetString() == "reference_record_and_hit_assertions_passed");
         }
         using var candidateDocument = JsonDocument.Parse(File.ReadAllText(
-            Path.Combine(root, "docs", "requests", "T102", "nested-anchor-candidates.json")));
+            Path.Combine(root, "tests", "fixtures", "boundary", "nested-anchor-candidates.json")));
         var candidates = candidateDocument.RootElement;
         Assert.Equal("unexecuted_candidates_not_phase_contract", candidates.GetProperty("status").GetString());
         foreach (var source in candidates.GetProperty("source_sha256").EnumerateObject())

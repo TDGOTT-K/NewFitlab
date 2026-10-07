@@ -1,14 +1,14 @@
 # NewFitlab
 
-已建立可运行基础框架，由新主控组织首批基础施工；EVE 产品能力尚未迁移验收。
+EVE Online 配装与战斗引擎：静态配装数值（DPS、EHP、电容、速度……）对 Pyfa 和旧引擎比对，之后是确定性的单星系战斗。
 
-- 接手与复验：[docs/START.md](docs/START.md)
-- 架构与契约：[ARCHITECTURE.md](ARCHITECTURE.md)
-- 协作与独立报告：[docs/COORDINATION.md](docs/COORDINATION.md)
-- 验收范围：[docs/ACCEPTANCE.md](docs/ACCEPTANCE.md)
-- 当前事实：`python scripts/board.py status`
-- 构建、测试、框架样板：`./ne.ps1 build`、`./ne.ps1 test`、`./ne.ps1 demo`
+- 怎么干活：[AGENTS.md](AGENTS.md)
+- 设计：[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+- 案例与参考格式：[cases/README.md](cases/README.md)
 
-冻结 oracle 由 `./ne.ps1 oracle` 从指定提交生成，旧仓库只读。
-`execution_enabled=true` 对应用户已授权的首批基础施工；先验证一张真实任务，再按依赖调度。
-纵切契约门控保持关闭，准备成果不代表完整产品可用。
+```
+python scripts/bootstrap.py   # 固定版本 .NET SDK
+./ne.ps1 data                 # SDE → .cache/static
+./ne.ps1 build
+./ne.ps1 check
+```
