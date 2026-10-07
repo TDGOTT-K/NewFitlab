@@ -14,7 +14,7 @@ DOC_EXEMPT = {"cases/DEVIATIONS.md", "docs/ARCHITECTURE.md"}
 
 def changes(base):
     # -z: "added\tremoved\tpath\0", or for renames "added\tremoved\t\0old\0new\0".
-    out = subprocess.check_output(["git", "diff", "--numstat", "-z", "--find-renames", base + "...HEAD"], text=True)
+    out = subprocess.check_output(["git", "diff", "--numstat", "-z", "--find-renames", base + "...HEAD"], text=True, encoding="utf-8")
     fields = iter(out.split("\0"))
     for field in fields:
         if not field:
@@ -40,7 +40,7 @@ def check(base, labels, check_files):
     errors = []
     files = dict(changes(base))
     added_paths = set(subprocess.check_output(
-        ["git", "diff", "--name-only", "--diff-filter=A", base + "...HEAD"], text=True).split())
+        ["git", "diff", "--name-only", "--diff-filter=A", base + "...HEAD"], text=True, encoding="utf-8").split("text=True, encoding="utf-8").split())"))
     totals = {"test": 0, "production": 0}
     for path, added in files.items():
         if kind(path) in totals:
