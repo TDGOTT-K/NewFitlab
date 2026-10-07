@@ -1,0 +1,7 @@
+{
+  "id": "panic-rorqual-hardener",
+  "source": "issue #21 ordinary shield resistance comparison; SDE 3503375",
+  "eft": "[Rorqual, PANIC boundary hardener control]\nEM Shield Hardener II\n",
+  "skills": "all5",
+  "states": { "med:0": "active" }
+}
