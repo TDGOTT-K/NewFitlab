@@ -97,6 +97,12 @@ public static class EffectCoverage
         6439 or 6440 or 6441 or 6442 => "fighter movement abilities require an independent runtime entity",
         6476 or 6477 or 6478 or 6479 or 6481 or 6482 or 6513 or 6714
             => "area electronic warfare is applied to combat targets at runtime",
+        // SDE 3503375 type 42522 describes PANIC bonuses on the source hull and fleet recipients.
+        // No modifierInfo or reference adapter establishes a separate local transformation.
+        // Module duration attributes are already modified by generic skill effect 6807.
+        6719 => "PANIC invulnerability and shield/motion bonuses apply to runtime recipients, including source hull; "
+            + "recipient application and activation gameplay are not implemented; "
+            + "module duration bonuses are calculated by generic skill modifiers",
         // Pyfa Effect6732 emits already-calculated source values; legacy requires runtime receivers.
         // Loaded-charge/skill/hull source bonuses are generic effects 6737/6776/5572, not this effect.
         6732 => "armor command burst applies bonuses to recipients; receiver application is not implemented; "

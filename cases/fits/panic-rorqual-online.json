@@ -1,0 +1,7 @@
+{
+  "id": "panic-rorqual-online",
+  "source": "issue #21 bounded PANIC boundary capture; SDE 3503375; no industrial core gameplay",
+  "eft": "[Rorqual, PANIC boundary online]\nPulse Activated Nexus Invulnerability Core\n",
+  "skills": "all5",
+  "states": { "high:0": "online" }
+}
