@@ -1,0 +1,9 @@
+{
+  "id": "armor-burst-ii-damnation",
+  "source": "Issue #17: module-local armor command burst evidence, SDE 3503375",
+  "eft": "[Damnation, armor-burst-ii-damnation]\nArmor Command Burst II, Armor Energizing Charge\n",
+  "skills": "all5",
+  "states": {
+    "high:0": "online"
+  }
+}

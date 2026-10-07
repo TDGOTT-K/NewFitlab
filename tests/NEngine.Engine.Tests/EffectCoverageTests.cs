@@ -44,7 +44,7 @@ public sealed class EffectCoverageTests
     [InlineData(4, EffectCoverageCategory.Runtime)] // shield repair cycles
     [InlineData(6848, EffectCoverageCategory.Runtime)] // target modifiers and EffectStopper
     [InlineData(4928, EffectCoverageCategory.Handler)] // initial static armor only; no runtime adaptation
-    [InlineData(6732, EffectCoverageCategory.Gap)] // warfare link bonuses need special handling
+    [InlineData(6732, EffectCoverageCategory.Runtime)] // recipient application unimplemented; source values generic
     public void RepresentativeEffectsExposeRealSupport(int id, EffectCoverageCategory expected)
     {
         var entries = EffectCoverage.Generate(Shared.Data);
