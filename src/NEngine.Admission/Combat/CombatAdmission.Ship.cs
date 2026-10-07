@@ -10,9 +10,10 @@ public static partial class CombatAdmission
         definition = null;
         location = $"ships[{s.Id}]";
         if (string.IsNullOrEmpty(s.Team)) return CombatAdmissionError.Identity;
-        // Motion is not migrated (T201); moving ships would silently diverge from the oracle.
-        if (s.Velocity != Vec3.Zero) return CombatAdmissionError.UnsupportedMotion;
-        if (!Finite(s.Position) || !Positive(s.SignatureRadius) || !NonNegative(s.LockRange)
+        if (s.Motion is null && s.Velocity != Vec3.Zero) return CombatAdmissionError.UnsupportedMotion;
+        var motionError = Motion(s.Motion, out var motion);
+        if (motionError != CombatAdmissionError.None) return motionError;
+        if (!Finite(s.Position) || !Finite(s.Velocity) || !Positive(s.SignatureRadius) || !NonNegative(s.LockRange)
             || !Positive(s.DamageTakenMultiplier) || !NonNegative(s.CapacitorCapacity)
             || !Positive(s.CapacitorRechargeSeconds) || !NonNegative(s.Capacitor)
             || s.Capacitor > s.CapacitorCapacity
@@ -40,7 +41,7 @@ public static partial class CombatAdmission
         definition = new ShipDefinition(s.Id, s.Team, s.Position, s.Velocity, s.SignatureRadius, s.LockRange,
             s.DamageTakenMultiplier, new(s.CapacitorCapacity, s.CapacitorRechargeSeconds), s.Capacitor,
             new(s.Shield.Capacity, s.ShieldRechargeSeconds), LayerOf(s.Shield), LayerOf(s.Armor), LayerOf(s.Hull),
-            locks);
+            locks, motion);
         return CombatAdmissionError.None;
     }
 
