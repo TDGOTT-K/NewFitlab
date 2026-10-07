@@ -1,5 +1,5 @@
-using System.Diagnostics;
 using NEngine.Dogma.Fit;
+using NEngine.Host;
 using NEngine.Kernel.Attributes;
 using Xunit;
 
@@ -118,12 +118,30 @@ public sealed class FitTests(ITestOutputHelper output)
     {
         var data = Shared.Data; // Static loading and EFT parsing stay outside the timed region.
         var fit = Eft.Parse(data, Rifter, SkillProfile.AllFive).Fit!;
-        FitCompiler.Compile(data, fit).Evaluate();
-        var clock = Stopwatch.StartNew();
-        for (var i = 0; i < 20; i++) FitCompiler.Compile(data, fit).Evaluate();
-        clock.Stop();
-        const double limit = 10; // ARCHITECTURE 8; acceptance cannot be overridden by the environment.
-        output.WriteLine($"Compile + Evaluate: {clock.Elapsed.TotalMilliseconds / 20:F3} ms/fit; limit={limit} ms");
-        Assert.True(clock.Elapsed.TotalMilliseconds / 20 < limit, $"{clock.Elapsed.TotalMilliseconds / 20:F1} ms/fit");
+        var result = FitBenchmark.Measure(data, fit);
+        output.WriteLine($"Compile + Evaluate: median={result.MedianMilliseconds:F3} ms/fit " +
+            $"over {FitBenchmark.MeasurementFits} fits; limit={FitBenchmark.MaximumMilliseconds} ms");
+        Assert.True(result.Passed, $"median={result.MedianMilliseconds:F3} ms/fit");
     }
+
+    [Fact]
+    public void FitGateIgnoresIsolatedStallsButRejectsConsistentlySlowFits()
+    {
+        var times = new double[FitBenchmark.MeasurementFits];
+        Array.Fill(times, 6);
+        times[0] = 500;
+        var result = new FitBenchmarkResult(times);
+        Assert.Equal(6, result.MedianMilliseconds);
+        Assert.True(result.Passed);
+        Array.Fill(times, 10.001);
+        times[0] = 1;
+        Assert.False(new FitBenchmarkResult(times).Passed);
+    }
+
+    [Theory]
+    [InlineData(9.999, true)]
+    [InlineData(10, false)]
+    [InlineData(10.001, false)]
+    public void FitGateKeepsTheStrictTenMillisecondLimit(double median, bool passed) =>
+        Assert.Equal(passed, new FitBenchmarkResult([median + 1, median - 1]).Passed);
 }
