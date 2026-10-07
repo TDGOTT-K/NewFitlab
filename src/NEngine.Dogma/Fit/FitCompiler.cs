@@ -31,9 +31,9 @@ public static class FitCompiler
 {
     public static CompiledFit Compile(StaticData data, FitInput fit)
     {
-        var items = FitItems.Build(data, fit);
-        var edges = new List<Edge>();
         var issues = new List<FitIssue>();
+        var items = FitItems.Build(data, fit, issues);
+        var edges = new List<Edge>();
         var targets = new List<int>();
         var targetItems = new TargetItems(items);
         foreach (var item in items)

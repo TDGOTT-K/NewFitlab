@@ -9,7 +9,7 @@ namespace NEngine.Dogma.Fit;
 public static class SpecialEffects
 {
     private const int Mass = 4, MaxVelocity = 37, SpeedFactor = 20, SpeedBoostFactor = 567, MassAddition = 796,
-        SignatureRadius = 552, SignatureRadiusBonus = 554, HiSlots = 14, MedSlots = 13, LowSlots = 12,
+        SignatureRadius = 552, SignatureRadiusBonus = 554,
         TurretSlots = 102, LauncherSlots = 101;
 
     /// <summary>Effects that are deliberately ignored in static fitting.</summary>
@@ -22,7 +22,7 @@ public static class SpecialEffects
     {
         [6731] = Afterburner,
         [6730] = Microwarpdrive,
-        [3774] = SubsystemSlots,
+        [FitSlots.SubsystemSlotEffect] = SubsystemSlots,
         [3773] = SubsystemHardpoints,
         [16] = Online,
         [6484] = EmergencyHullEnergizer,
@@ -112,9 +112,12 @@ public static class SpecialEffects
 
     private static void SubsystemSlots(StaticData data, EdgeSink sink)
     {
-        sink.Add(FitItems.Hull, HiSlots, ModifierOperation.ModAdd, 1374, penalized: false);
-        sink.Add(FitItems.Hull, MedSlots, ModifierOperation.ModAdd, 1375, penalized: false);
-        sink.Add(FitItems.Hull, LowSlots, ModifierOperation.ModAdd, 1376, penalized: false);
+        // Keep the existing high/med/low edge order (and therefore modifier IDs).
+        for (var i = (int)Rack.High; i >= (int)Rack.Low; i--)
+        {
+            var rack = FitSlots.Racks[i];
+            sink.Add(FitItems.Hull, rack.Attribute, ModifierOperation.ModAdd, rack.SubsystemBonus, penalized: false);
+        }
     }
 
     private static void SubsystemHardpoints(StaticData data, EdgeSink sink)
