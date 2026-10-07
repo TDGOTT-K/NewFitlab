@@ -36,22 +36,46 @@ public sealed class WorldTests
     }
 
     [Fact]
-    public void MailArrivesInAnotherPartitionAtItsTimeInAFixedOrder()
+    public void PendingMailSnapshotsPreserveBoundaryDeliveryAndReplayOrder()
     {
         var world = new WorldModel();
         var a = world.Add(new(1), new FakeSimulation(), new FakeRules());
         var b = world.Add(new(2), new FakeSimulation(), new FakeRules());
         var first = world.NewGlobalId();
         var second = world.NewGlobalId();
+        var third = world.NewGlobalId();
+        var empty = world.Capture();
+        var emptyHash = world.StateHash();
         b.Send(new(1), second, 5_000_000, Jump, a: Bob.Value); // sent "first" by the later partition
         a.Send(new(1), first, 5_000_000, Jump, a: Alice.Value);
+        a.Send(new(1), third, 5_000_000, Jump, a: Alice.Value);
+        var queued = world.Capture();
+        var queuedHash = world.StateHash();
+        Assert.NotEqual(emptyHash, queuedHash);
         world.AdvanceTo(1_000_000);
         Assert.False(a.TryLocal(first, out _));
         world.AdvanceTo(6_000_000);
         Assert.True(a.TryLocal(first, out var l1));
         Assert.True(a.TryLocal(second, out var l2));
-        Assert.True(l1.Index < l2.Index); // partition 1's mail is delivered before partition 2's
+        Assert.True(a.TryLocal(third, out var l3));
+        Assert.True(l1.Index < l3.Index && l3.Index < l2.Index); // retain send order within each partition
         Assert.Equal(Bob, a.ControlOf(second).Controller);
+        var deliveredHash = world.StateHash();
+        for (var replay = 0; replay < 2; replay++)
+        {
+            a.Send(new(2), new(99), 6_000_000, Jump);
+            world.Restore(queued);
+            Assert.Equal(queuedHash, world.StateHash());
+            a.Send(new(2), new(99), 5_000_000, Jump);
+            Assert.NotEqual(queuedHash, world.StateHash());
+            world.Restore(queued);
+            world.AdvanceTo(1_000_000);
+            world.AdvanceTo(6_000_000);
+            Assert.Equal(deliveredHash, world.StateHash());
+        }
+        a.Send(new(2), new(99), 6_000_000, Jump);
+        world.Restore(empty);
+        Assert.Equal(emptyHash, world.StateHash());
     }
 
     [Fact]
