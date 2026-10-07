@@ -98,11 +98,17 @@ public sealed class World
     public string StateHash()
     {
         using var w = new CanonicalWriter();
-        // Pending outgoing queues change futures even before the first boundary.
-        w.Int(3); // world hash format: includes pending outgoing mail
+        w.Int(4); // world hash format: every variable-length collection has a count prefix
         w.Long(TimeUs); w.Long(nextGlobal); w.Long(nextMail); w.Int((int)Affiliation.Default);
         HashDirectors(w);
-        foreach (var (a, b, s) in Affiliation.Pairs()) { w.Int(a.Value); w.Int(b.Value); w.Int((int)s); }
+        w.Int(Affiliation.Pairs().Count());
+        foreach (var (a, b, s) in Affiliation.Pairs())
+        {
+            w.Int(a.Value);
+            w.Int(b.Value);
+            w.Int((int)s);
+        }
+        w.Int(partitions.Count);
         foreach (var p in partitions.Values) p.Hash(w);
         return w.Digest();
     }

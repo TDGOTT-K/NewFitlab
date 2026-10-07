@@ -168,26 +168,65 @@ public sealed class Partition : IPartitionContext
     {
         w.Int(Id.Value);
         w.Text(Simulation.StateHash());
-        foreach (var (id, local) in locals) { w.Long(id.Value); w.Int(local.Index); w.Int(local.Generation); }
+        // Counts delimit fixed-width rows, including empty collections, in the format's field order.
+        w.Int(locals.Count);
+        foreach (var (id, local) in locals)
+        {
+            w.Long(id.Value);
+            w.Int(local.Index);
+            w.Int(local.Generation);
+        }
+        w.Int(controls.Count);
         foreach (var (id, c) in controls)
         {
-            w.Long(id.Value); w.Int(c.Owner.Value); w.Int(c.Controller.Value); w.Int((int)c.Source);
+            w.Long(id.Value);
+            w.Int(c.Owner.Value);
+            w.Int(c.Controller.Value);
+            w.Int((int)c.Source);
         }
-        foreach (var (container, type, q) in Inventory.All()) { w.Long(container.Value); w.Int(type); w.Long(q); }
+        w.Int(Inventory.All().Count());
+        foreach (var (container, type, q) in Inventory.All())
+        {
+            w.Long(container.Value);
+            w.Int(type);
+            w.Long(q);
+        }
+        w.Int(jobs.Count);
         foreach (var job in jobs.Values)
         {
-            w.Long(job.Id); w.Int(job.Kind); w.Int(job.Requester.Value); w.Long(job.Subject.Value);
-            w.Long(job.StartUs); w.Long(job.EndUs); w.Long(job.A); w.Long(job.B); w.Double(job.Value);
+            w.Long(job.Id);
+            w.Int(job.Kind);
+            w.Int(job.Requester.Value);
+            w.Long(job.Subject.Value);
+            w.Long(job.StartUs);
+            w.Long(job.EndUs);
+            w.Long(job.A);
+            w.Long(job.B);
+            w.Double(job.Value);
         }
+        w.Int(pending.Count);
         foreach (var (sequence, c) in pending)
         {
-            w.Long(sequence); w.Int(c.Issuer.Value); w.Long(c.Subject.Value); w.Int(c.Code);
-            w.Long(c.Target.Value); w.Long(c.A); w.Long(c.B); w.Double(c.Value);
+            w.Long(sequence);
+            w.Int(c.Issuer.Value);
+            w.Long(c.Subject.Value);
+            w.Int(c.Code);
+            w.Long(c.Target.Value);
+            w.Long(c.A);
+            w.Long(c.B);
+            w.Double(c.Value);
         }
+        w.Int(inbox.Count);
         foreach (var m in inbox)
         {
-            w.Int(m.From.Value); w.Long(m.Sequence); w.Long(m.Subject.Value); w.Long(m.ArriveUs); w.Int(m.Kind);
-            w.Long(m.A); w.Long(m.B); w.Double(m.Value);
+            w.Int(m.From.Value);
+            w.Long(m.Sequence);
+            w.Long(m.Subject.Value);
+            w.Long(m.ArriveUs);
+            w.Int(m.Kind);
+            w.Long(m.A);
+            w.Long(m.B);
+            w.Double(m.Value);
         }
         w.Long(nextCommand);
         w.Long(nextJob);
