@@ -1,0 +1,7 @@
+{
+  "id": "breach-rifter-dc-hardened",
+  "source": "issue #14: ordinary Damage Control II counterpart, same hull and hardener; only one group-60 module",
+  "eft": "[Rifter, Damage Control with hardener]\nDamage Control II\nEM Armor Hardener II\n",
+  "skills": "all5",
+  "states": { "low:1": "active" }
+}

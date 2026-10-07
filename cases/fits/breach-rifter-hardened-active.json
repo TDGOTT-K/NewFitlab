@@ -1,0 +1,7 @@
+{
+  "id": "breach-rifter-hardened-active",
+  "source": "issue #14: active Breach Control ordinary resistances interact with an active armor hardener",
+  "eft": "[Rifter, Breach Control with hardener]\nBreach Control\nEM Armor Hardener II\n",
+  "skills": "all5",
+  "states": { "low:0": "active", "low:1": "active" }
+}

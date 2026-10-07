@@ -26,6 +26,7 @@ public static class SpecialEffects
         [3773] = SubsystemHardpoints,
         [16] = Online,
         [6484] = EmergencyHullEnergizer,
+        [12916] = BreacherPodDamageControl,
         // Skills that boost what requires them. The skill's bonus attribute is already multiplied by skillLevel
         // through its own modifierInfo, so it is used as is.
         [1730] = SelfSkill(ItemKind.Drone, 64, 292),      // droneDmgBonus: damageMultiplier += damageMultiplierBonus%
@@ -65,6 +66,14 @@ public static class SpecialEffects
         sink.Add(FitItems.Hull, 111, ModifierOperation.PostMultiply, 975); // explosive
         sink.Add(FitItems.Hull, 109, ModifierOperation.PostMultiply, 976); // kinetic
         sink.Add(FitItems.Hull, 110, ModifierOperation.PostMultiply, 977); // thermal
+    }
+
+    /// <summary>Pyfa Effect12916 and frozen legacy EveBreachControl agree on this active self bonus.
+    /// SDE 6257 modifies the hull's damage-received multiplier (6255), independent of four-channel EHP.
+    /// Pod damage delivery, activation duration and single-use burnout remain runtime behavior.</summary>
+    private static void BreacherPodDamageControl(StaticData data, EdgeSink sink)
+    {
+        sink.Add(FitItems.Hull, 6255, ModifierOperation.PostPercent, 6257);
     }
 
     /// <summary>Prop mods: mass is added first, then maxVelocity grows by speedFactor * thrust / final mass.

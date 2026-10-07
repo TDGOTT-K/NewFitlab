@@ -38,6 +38,7 @@ public sealed class EffectCoverageTests
     [InlineData(1730, EffectCoverageCategory.Handler)] // droneDmgBonus
     [InlineData(6731, EffectCoverageCategory.Handler)] // Afterburner
     [InlineData(6484, EffectCoverageCategory.Handler)] // emergencyHullEnergizer
+    [InlineData(12916, EffectCoverageCategory.Handler)] // active breacher pod damage-received multiplier
     [InlineData(11, EffectCoverageCategory.Marker)] // low slot
     [InlineData(132, EffectCoverageCategory.Marker)] // skill profile replaces operation 9
     [InlineData(4, EffectCoverageCategory.Runtime)] // shield repair cycles
