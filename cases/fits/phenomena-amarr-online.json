@@ -1,0 +1,7 @@
+{
+  "id": "phenomena-amarr-online",
+  "source": "issue #25 titan effect 6753 boundary; SDE 3503375; ordinary Damage Control II control",
+  "eft": "[Avatar, Phenomena boundary online]\nDamage Control II\nAmarr Phenomena Generator\n",
+  "skills": "all5",
+  "states": { "high:0": "online" }
+}

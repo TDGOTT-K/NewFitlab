@@ -1,0 +1,6 @@
+[
+  {
+    "case": "phenomena-amarr-active",
+    "reason": "STATIC_INCOMPLETE: [{\"sourceId\": \"module.eft-3\", \"effectId\": 6753, \"name\": \"moduleTitanEffectGenerator\", \"status\": \"unsupported_static\", \"reason\": \"IMPERATIVE_EFFECT_ADAPTER_MISSING\", \"matchedTargets\": null}]"
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "id": "phenomena-caldari-online",
+  "source": "issue #25 titan effect 6753 boundary; SDE 3503375; ordinary Damage Control II control",
+  "eft": "[Leviathan, Phenomena boundary online]\nDamage Control II\nCaldari Phenomena Generator\n",
+  "skills": "all5",
+  "states": { "high:0": "online" }
+}
