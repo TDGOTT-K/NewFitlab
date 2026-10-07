@@ -1,9 +1,0 @@
-{
-  "Properties": {
-    "RoslynTargetsPath": "D:\\AI\\GPT6\\N\u53F7\u5F15\u64CE-\u7EF4\u62A4-0.201-r45\\.tools\\dotnet\\sdk\\10.0.401\\Sdks\\Microsoft.NET.Sdk\\targets\\..\\..\\..\\Roslyn",
-    "CscToolPath": "",
-    "CscToolExe": "",
-    "MSBuildBinPath": "D:\\AI\\GPT6\\N\u53F7\u5F15\u64CE-\u7EF4\u62A4-0.201-r45\\.tools\\dotnet\\sdk\\10.0.401",
-    "UseSharedCompilation": "false"
-  }
-}

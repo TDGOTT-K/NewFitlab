@@ -3,6 +3,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
   <ItemGroup>
+    <!-- These sources still need Kernel's NEngine.Admission friend access. -->
+    <Compile Remove="Admission/*.cs" />
     <ProjectReference Include="../NEngine.Kernel/NEngine.Kernel.csproj" />
     <ProjectReference Include="../NEngine.Admission/NEngine.Admission.csproj" />
     <ProjectReference Include="../NEngine.Rules.Sample/NEngine.Rules.Sample.csproj" />

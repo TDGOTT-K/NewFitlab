@@ -1,4 +1,4 @@
-using NEngine.Admission;
+using NEngine.Host.Admission;
 using NEngine.Kernel.Runtime;
 using NEngine.Kernel.Attributes;
 

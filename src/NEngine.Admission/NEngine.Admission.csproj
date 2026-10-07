@@ -4,7 +4,8 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../NEngine.Kernel/NEngine.Kernel.csproj" />
-    <ProjectReference Include="../NEngine.Dogma/NEngine.Dogma.csproj" />
     <ProjectReference Include="../NEngine.Rules.Eve/NEngine.Rules.Eve.csproj" />
+    <!-- Keep Kernel's existing friend assembly until its migration is authorized. -->
+    <Compile Include="../NEngine.Host/Admission/*.cs" Link="Admission/%(Filename)%(Extension)" />
   </ItemGroup>
 </Project>

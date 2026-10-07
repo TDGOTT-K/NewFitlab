@@ -1,4 +1,4 @@
-using NEngine.Admission;
+using NEngine.Host.Admission;
 using NEngine.Core;
 using Xunit;
 
