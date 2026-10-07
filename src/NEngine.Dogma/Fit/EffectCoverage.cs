@@ -1,0 +1,108 @@
+using System.Collections.Generic;
+using NEngine.Data;
+using NEngine.Data.Export;
+
+namespace NEngine.Dogma.Fit;
+
+/// <summary>Inventory of effects on published fitting types, including structures and their modules.
+/// Runtime means deliberately outside static fitting, not an assertion of combat implementation.</summary>
+public static class EffectCoverage
+{
+    public static bool Includes(in TypeRow type) => type.Published
+        && type.CategoryId is 6 or 7 or 8 or 16 or 18 or 20 or 32 or 65 or 66 or 87;
+
+    public static IReadOnlyList<EffectCoverageEntry> Generate(StaticData data)
+    {
+        var used = new SortedDictionary<int, SortedSet<int>>();
+        foreach (var type in data.Types)
+        {
+            if (!Includes(type)) continue;
+            foreach (var effect in data.TypeEffects(type))
+            {
+                if (!used.TryGetValue(effect.EffectId, out var types))
+                    used.Add(effect.EffectId, types = []);
+                types.Add(type.TypeId);
+            }
+        }
+        var entries = new List<EffectCoverageEntry>(used.Count);
+        foreach (var (id, types) in used)
+        {
+            ref readonly var effect = ref data.Effect(id);
+            var category = Classify(data, effect, out var reason);
+            entries.Add(new(id, data.Name(effect), category, reason, [.. types]));
+        }
+        return entries;
+    }
+
+    public static EffectCoverageCategory Classify(StaticData data, in EffectDef effect, out string reason)
+    {
+        if (SpecialEffects.Handlers.ContainsKey(effect.EffectId))
+            return Verdict(EffectCoverageCategory.Handler, "registered SpecialEffects handler", out reason);
+        if (SpecialEffects.Ignored.Contains(effect.EffectId))
+            return Verdict(EffectCoverageCategory.Marker,
+                "skill points conversion is replaced by the explicit skill profile", out reason);
+
+        var modifiers = data.Modifiers(effect);
+        var runtime = false;
+        foreach (var modifier in modifiers)
+        {
+            var support = ModifierSupport.Classify(modifier, out var detail);
+            if (support == EffectCoverageCategory.Gap)
+                return Verdict(support, detail, out reason);
+            runtime |= support == EffectCoverageCategory.Runtime;
+            if (support == EffectCoverageCategory.Generic
+                && (!data.TryGetAttribute(modifier.ModifiedAttributeId, out _)
+                    || !data.TryGetAttribute(modifier.ModifyingAttributeId, out _)))
+                return Verdict(EffectCoverageCategory.Gap, "modifier references an unknown attribute", out reason);
+        }
+        if (effect.Category is EffectCategory.Target or EffectCategory.Area or EffectCategory.Dungeon)
+            return Verdict(EffectCoverageCategory.Runtime,
+                $"{effect.Category} category is excluded from static fitting", out reason);
+        if (effect.Category is not (EffectCategory.Passive or EffectCategory.Active or EffectCategory.Online
+            or EffectCategory.Overload or EffectCategory.System))
+            return Verdict(EffectCoverageCategory.Gap, $"unknown effect category {(int)effect.Category}", out reason);
+        if (runtime)
+            return Verdict(EffectCoverageCategory.Gap,
+                "static effect contains target modifiers or EffectStopper requiring runtime support", out reason);
+        if (!modifiers.IsEmpty)
+            return Verdict(EffectCoverageCategory.Generic,
+                "all modifiers supported by the generic compiler", out reason);
+        if (MarkerReason(effect.EffectId) is { } marker)
+            return Verdict(EffectCoverageCategory.Marker, marker, out reason);
+        if (RuntimeReason(effect.EffectId) is { } behavior)
+            return Verdict(EffectCoverageCategory.Runtime, behavior, out reason);
+        return Verdict(EffectCoverageCategory.Gap, "no modifierInfo, registered handler or deliberate exclusion",
+            out reason);
+    }
+
+    private static string? MarkerReason(int effectId) => effectId switch
+    {
+        11 or 12 or 13 or 2663 or 3772 or 6306 => "slot marker; fitting placement does not add attribute edges",
+        40 or 42 => "launcher/turret hardpoint marker; no attribute transformation",
+        _ => null,
+    };
+
+    private static string? RuntimeReason(int effectId) => effectId switch
+    {
+        4 or 26 or 27 or 4936 or 5275 => "repair cycles consume capacitor or charges and change current hitpoints",
+        48 => "capacitor booster consumes charges and changes current capacitor",
+        38 or 101 or 103 or 104 or 127 or 2971 or 6443 or 6472 or 6473 or 6474 or 6485 or 11691
+            => "weapon firing/damage delivery is a runtime action",
+        55 => "automatic targeting acquires combat targets at runtime",
+        3380 => "warp disruption sphere is a spatial runtime action",
+        3793 => "probe launching is a runtime action",
+        4921 or 6208 or 12126 => "micro jump movement is a runtime action",
+        6439 or 6440 or 6441 or 6442 => "fighter movement abilities require an independent runtime entity",
+        6476 or 6477 or 6478 or 6479 or 6481 or 6482 or 6513 or 6714
+            => "area electronic warfare is applied to combat targets at runtime",
+        7120 => "cyno jammer service changes system behavior at runtime",
+        8093 or 8364 => "clone/compression service requires a runtime service job",
+        _ => null,
+    };
+
+    private static EffectCoverageCategory Verdict(EffectCoverageCategory category, string message, out string reason)
+    {
+        reason = message;
+        return category;
+    }
+}

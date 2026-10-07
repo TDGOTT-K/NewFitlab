@@ -6,5 +6,6 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../../src/NEngine.Data/NEngine.Data.csproj" />
+    <ProjectReference Include="../../src/NEngine.Dogma/NEngine.Dogma.csproj" />
   </ItemGroup>
 </Project>

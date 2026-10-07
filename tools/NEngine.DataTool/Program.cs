@@ -1,8 +1,22 @@
 using System.Diagnostics;
 using NEngine.Data;
 using NEngine.Data.Import;
+using NEngine.Data.Export;
+using NEngine.Dogma.Fit;
 
-// Usage: import <sde.zip> <build> <out.bin>   |   stats <file.bin>
+// Usage: import <sde.zip> <build> <out.bin> | stats <file.bin> | coverage <out.json>
+if (args is ["coverage", var json])
+{
+    var data = StaticData.LoadDefault(Environment.CurrentDirectory);
+    var entries = EffectCoverage.Generate(data);
+    Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(json))!);
+    using (var stream = File.Create(json)) EffectCoverageJson.Write(stream, data, entries);
+    Console.WriteLine($"build {data.Build}: {entries.Count} distinct effects; " + string.Join("  ",
+        EffectCoverageJson.Categories.Select(c =>
+            $"{EffectCoverageJson.Name(c)} {entries.Count(e => e.Category == c)}")));
+    Console.WriteLine(Path.GetFullPath(json));
+    return 0;
+}
 if (args is ["import", var zip, var build, var output])
 {
     var clock = Stopwatch.StartNew();
@@ -21,5 +35,5 @@ if (args is ["stats", var file])
         + $"{clock.Elapsed.TotalMilliseconds:F0} ms");
     return 0;
 }
-Console.Error.WriteLine("usage: import <sde.zip> <build> <out.bin> | stats <file.bin>");
+Console.Error.WriteLine("usage: import <sde.zip> <build> <out.bin> | stats <file.bin> | coverage <out.json>");
 return 2;

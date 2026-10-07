@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using NEngine.Data;
+using NEngine.Data.Export;
 using NEngine.Kernel.Attributes;
 
 namespace NEngine.Dogma.Fit;
@@ -51,10 +52,11 @@ public static class FitCompiler
                 }
                 foreach (var m in data.Modifiers(effect))
                 {
-                    if (m.Func == ModifierFunc.EffectStopper) { sink.Skip(); continue; }
-                    if (m.Operation is < -1 or > 7)
+                    var support = ModifierSupport.Classify(m, out var reason);
+                    if (support != EffectCoverageCategory.Generic)
                     {
-                        issues.Add(FitIssue.Unsupported(item, $"effect {te.EffectId} uses operation {m.Operation}"));
+                        if (support == EffectCoverageCategory.Gap)
+                            issues.Add(FitIssue.Unsupported(item, $"effect {te.EffectId}: {reason}"));
                         sink.Skip();
                         continue;
                     }
