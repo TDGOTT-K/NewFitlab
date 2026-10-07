@@ -124,6 +124,51 @@ public sealed class FitTests(ITestOutputHelper output)
         Assert.True(result.Passed, $"median={result.MedianMilliseconds:F3} ms/fit");
     }
 
+    [Theory]
+    [InlineData(0, -1, 9)]
+    [InlineData(0, 1, 5)]
+    [InlineData(0, 2, 5)]
+    [InlineData(1, -1, 4)]
+    [InlineData(2, -1, 2)]
+    [InlineData(5, 0, 4)]
+    [InlineData(5, 1, 0)]
+    [InlineData(5, 2, 0)]
+    [InlineData(5, -1, 0)]
+    public void DirectSkillWarningsPreserveOrderAndNumerics(int defaultLevel, int explicitLevel, int count)
+    {
+        var profile = explicitLevel < 0 ? new SkillProfile(new Dictionary<int, int>(), defaultLevel)
+            : new SkillProfile(new Dictionary<int, int> { [11084] = explicitLevel }, defaultLevel);
+        var parsed = Eft.Parse(Shared.Data, "[Rifter, skills]\n200mm AutoCannon II,Hail S\n" +
+            "200mm AutoCannon II,Hail S /offline\nHobgoblin II x1", profile);
+        Assert.Empty(parsed.Errors);
+        var fit = parsed.Fit!;
+        var compiled = FitCompiler.Compile(Shared.Data, fit);
+        var result = compiled.Evaluate();
+        var warnings = result.Issues.Where(i => i.Code == "SKILL_REQUIREMENT").ToArray();
+        (string Path, int Skill, int Level)[] direct =
+        [
+            ("ship", 3329, 1), ("high:0", 3302, 5), ("high:0", 3300, 2), ("high:0", 11084, 1),
+            ("high:0/charge", 11084, 1), ("high:1", 3302, 5), ("high:1", 3300, 2),
+            ("high:1", 11084, 1), ("high:1/charge", 11084, 1),
+        ];
+        var expected = direct.Where(r => profile.Level(r.Skill) < r.Level).Select(r =>
+            new FitIssue(IssueSeverity.Warning, "SKILL_REQUIREMENT", r.Path,
+                $"skill {r.Skill} ({Shared.Data.Name(Shared.Data.Type(r.Skill))}): " +
+                $"required level {r.Level}, actual level {profile.Level(r.Skill)}"));
+        Assert.Equal(count, warnings.Length);
+        Assert.Equal(expected, warnings);
+        Assert.Equal(warnings, FitCompiler.Compile(Shared.Data, fit).Evaluate().Issues
+            .Where(i => i.Code == "SKILL_REQUIREMENT"));
+        var prior = new CompiledFit(compiled.Data, compiled.Items, compiled.Edges,
+            (Dictionary<ItemAttribute, int>)compiled.Slots, compiled.Program, []).Evaluate();
+        Assert.Equal(prior.Items.Keys, result.Items.Keys);
+        foreach (var (path, attributes) in prior.Items)
+            Assert.Equal(attributes.Select(a => (a.Key, BitConverter.DoubleToInt64Bits(a.Value))),
+                result.Items[path].Select(a => (a.Key, BitConverter.DoubleToInt64Bits(a.Value))));
+        Assert.Equal(prior.Stats.Select(s => (s.Key, BitConverter.DoubleToInt64Bits(s.Value))),
+            result.Stats.Select(s => (s.Key, BitConverter.DoubleToInt64Bits(s.Value))));
+    }
+
     [Fact]
     public void FitGateIgnoresIsolatedStallsButRejectsConsistentlySlowFits()
     {
