@@ -1,6 +1,6 @@
 using NEngine.Kernel.Runtime;
 
-namespace NEngine.Host.Admission;
+namespace NEngine.Admission;
 
 public sealed record EventBatchResult(AdmittedEventBatch? Value, AdmissionError Error, string Location);
 

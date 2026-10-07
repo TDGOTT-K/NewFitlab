@@ -8,7 +8,7 @@ using NEngine.Core;
 using NEngine.Core.Data;
 using NEngine.Core.Dogma;
 
-namespace NEngine.Integration.Tests.Dogma.Fixtures;
+namespace NEngine.Integration.Tests.Combat.Capture.Native;
 
 // Dedicated fixture tool. The launcher compiles these two sources separately; no product dependency.
 internal static class NativeFixtureExporter

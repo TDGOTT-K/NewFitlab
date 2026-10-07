@@ -7,7 +7,7 @@ using System.Text;
 using System.Text.Json.Nodes;
 using NEngine.Core.Data;
 
-namespace NEngine.Integration.Tests.Dogma.Fixtures;
+namespace NEngine.Integration.Tests.Combat.Capture.Native;
 
 internal sealed class NativeFixtureSource(string repository)
 {

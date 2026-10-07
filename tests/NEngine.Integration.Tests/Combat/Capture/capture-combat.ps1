@@ -20,7 +20,7 @@ $assembly = Join-Path $work 'CombatCapture.dll'
 $compiler = Join-Path $sdk 'sdk/10.0.401/Roslyn/bincore/csc.dll'
 $tests = Join-Path $root 'tests/NEngine.Integration.Tests'
 $sources = @(
-  'Dogma/Fixtures/NativeFixtureSource.cs', 'Dogma/Fixtures/NativeFixtureExporter.cs',
+  'Combat/Capture/Native/NativeFixtureSource.cs', 'Combat/Capture/Native/NativeFixtureExporter.cs',
   'Combat/Fixtures/CombatFixtureCases.cs', 'Combat/Capture/CombatCapture.cs',
   'Combat/Capture/CombatCaptureInput.cs', 'Combat/Capture/CombatCaptureProjection.cs'
 ) | ForEach-Object { Join-Path $tests $_ }

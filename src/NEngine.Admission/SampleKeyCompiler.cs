@@ -2,7 +2,7 @@ using System.Buffers;
 using System.Text.Json;
 using NEngine.Kernel.Determinism;
 
-namespace NEngine.Host.Admission;
+namespace NEngine.Admission;
 
 public readonly record struct SampleField(
     string Name, string? Text = null, ulong? Unsigned = null, long? Signed = null);

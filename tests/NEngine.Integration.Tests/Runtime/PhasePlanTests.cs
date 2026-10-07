@@ -1,4 +1,4 @@
-using NEngine.Host.Admission;
+using NEngine.Admission;
 using NEngine.Kernel.Runtime;
 using System.Text.Json;
 using Xunit;

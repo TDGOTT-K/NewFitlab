@@ -1,6 +1,6 @@
 using NEngine.Kernel.Runtime;
 
-namespace NEngine.Host.Admission;
+namespace NEngine.Admission;
 
 public sealed record SimulationInput(
     int EntityCapacity, int InitialEntities, int PhaseCount, int MaxEvents, int BoundaryBudget,
