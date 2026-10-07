@@ -62,6 +62,12 @@
 - Pyfa 的角色没有独立属性字典，`items.char` 输出空对象；技能效果仍按内置 All 5 角色应用。
 - Pyfa 采集先运行 `tools/capture/pyfa/setup.ps1`，再用
   `.tools/pyfa-venv/Scripts/python.exe tools/capture/pyfa/capture.py --all`。
+  setup 下载 Pyfa v2.68.0 到 `.tools/Pyfa-2.68.0/`，从 `data/source-lock.json` 下载并校验 SDE，
+  将其转换为 Pyfa `db_update` 的输入后重建
+  `eve.db`；保持 v2.68.0 代码和数据库后处理不变，不使用其自带的旧版计算数据。
+  可用 setup 的 `-Sde` 和 capture 的 `--sde` 指定同一份锁定 zip；默认位于 `.cache/sde/`。
+  已有 Pyfa checkout 可分别用 `-Pyfa`/`--pyfa` 指定；采集拒绝其他版本或旧数据数据库。
+  全量采集同时重新生成 `handlers.json`；`generator.data` 为 3503375。
   空 EFT 或缺少变异数据的案例失败，不生成参考；eos 原始错误日志保存在
   `.tools/pyfa-venv/capture-eos.log`，保留 Pyfa 对未实现效果使用空处理器的行为。
 - 文件由 `tools/capture/` 下的脚本生成，不手改。

@@ -8,7 +8,7 @@
 | 舰体上被技能 PreMul 的加成属性（如 shipBonusMF） | 不直接比较 | SDE 用 `skillLevel` 对舰体属性做 PreMul，这些属性的值是"已乘等级"的；Pyfa 保留原值、在使用处乘等级。使用处的结果照常比较 |
 | cpu、power、cpuOutput、powerOutput 的取整 | 不取整，比较时容差 0.005 | Pyfa 显示用的两位小数取整，不是 dogma 规则 |
 | 属性缺省值 | 物品没有声明、也没有修饰的属性，取属性定义的默认值 | SDE 属性定义的 defaultValue |
-| Pyfa 与 SDE 3503375 基础数据不一致的案例 | 计为 data-drift，不参与通过/失败 | Pyfa 自带数据是 build 3424810；半径差异（属性 162）单独排除，不影响配装数值 |
+| Pyfa 与 SDE 3503375 基础数据不一致的案例 | 计为 data-drift，不参与通过/失败 | #50 采集已改用锁定 SDE 3503375，保持 mismatch 检查；半径差异（属性 162）仍单独排除。剩余 kb-29984/29986/29988/29990 的 maxSubSystems（1367）为 Pyfa 4、SDE 5，来自 v2.68.0 db_update 的显式 T3 子系统数量后处理，不是旧数据漂移；四份仍按原规则整体排除 |
 | OwnerRequiredSkillModifier 的作用范围 | 只作用于弹药、无人机、铁骑 | 与 Pyfa 一致。旧引擎把它也作用到已装配模块（例如 Drone Durability 改了无人机伤害放大器自身的 hp），模块的这类属性对配装数值没有影响，旧引擎这部分不比较 |
 | online 效果（16） | 在线模块把自身 cpu/power 加到舰体 cpuLoad/powerLoad | SDE 把它登记为激活类效果但没有 modifierInfo；旧引擎同样计入。Pyfa 不维护这两个属性，不比较 |
 | 导弹伤害倍率 | 弹道控制系统等改角色的 missileDamageMultiplier，弹药伤害属性本身不乘 | SDE 修饰目标是角色属性；Pyfa 和旧引擎都把它折算进弹药伤害，比较前按角色倍率还原 |
@@ -18,6 +18,11 @@
 | Pyfa 未实现的效果 | 受其影响的属性（含传递影响）不按 Pyfa 比较，只按另一个参考比较 | 名单由 `tools/capture/pyfa/effect_handlers.py` 从 Pyfa 源码生成 |
 | 只乘技能等级的效果 | 不算参考缺口 | 例如技能自身的 `skillLevel` PreMul；Pyfa 在使用处乘等级，结果相同 |
 | 两个参考给出不同值 | 列为争议，不判定通过或失败 | `ne check --disputes` 列出；需要时由人裁定并在本表加一行 |
+| #50 数据对齐后新增的首都舰属性表示分歧 | 保留 advancedCapitalAgility（874）的既有争议规则，不改技能规则 | 恢复参考新增 34 个值（含 Reaper 配装），Pyfa 1、旧引擎/本引擎 0.75；与既有 Revelation/PANIC/Phenomena 的属性表示分歧同组 |
+| #50 恢复的隐形 CPU 参考 | 沿用隐形 CPU 的既有 0 值判定，比较仍保留两参考争议 | kb-12729 high:1、kb-12735 high:0 的 Pyfa CPU=100、旧引擎/本引擎=0；连同 cpu.used 新增 4 个争议值，不新增过滤 |
+| #50 恢复的扫描分辨率分歧 | 保留既有争议，不改变叠加规则 | kb-12731 的 ship:564 与 lock.scanres 新增 2 个争议值，Pyfa 39.752700467990316、旧引擎/本引擎 53.1847624354511；Pyfa Effect854 给隐形减益独立 penaltyGroup，Effect2645 给稳定器/拦截失效器默认组，本引擎把这些 PostMul 放在同组，与原 kb-12747 分歧同类 |
+| #50 恢复的 PANIC 时长分歧 | 沿用 #21 的既有争议，不新增运行期判定 | kb-28352 high:3 的 panicDuration（2788）新增 1 个争议值：Pyfa 240000、旧引擎/本引擎 360000；Pyfa Effect6807 只改 buffDuration，SDE 6807 同时改 2535/2788 |
+| #50 工业核心燃料量（714） | SDE/旧引擎的 937.5，Pyfa 1250 漏掉舰体加成；比较仍保留争议 | kb-28352 high:1 新增 1 个争议值；SDE 3264 先减 Capital Industrial Reconfiguration 技能消耗，再由 3267 对要求技能 28585 的模块做 PostPercent（Rorqual 1239=-5，all5 为 -25%）。Pyfa v2.68.0 Effect3267 按旧名称 Industrial Reconfiguration（58956）过滤，未命中要求 Capital Industrial Reconfiguration（28585）的 Capital Industrial Core II；不修改 Pyfa 代码、过滤或容差 |
 | Revelation 的 advancedCapitalAgility（6484 专项案例） | 待判定，沿用参考争议规则 | Pyfa v2.68.0 为 1，冻结旧引擎为 0.75；四种船体共振及 EHP 两参考一致，不在此项工作中改变技能规则 |
 | Breach Control（12916）的静态加成 | 激活时以模块 6257 对舰体 6255 做 PostPercent；不改变四通道 EHP | SDE 3503375 的 6257=-90、6255 缺省值为 1；Pyfa v2.68.0 Effect12916 与冻结旧引擎 EveBreachControl 及专项采集一致。伤害投递、持续时间与单次烧毁不在静态支持范围；与普通损伤控制同组，专项交互用同舰体的 EM 装甲增强器对照配装，不同时装两个损伤控制 |
 | Reactive Armor Hardener 初始静态抗性（4928） | 仅激活时使用模块 267–270；与 Damage Control 共用 pre-mul 叠加组，独立于普通抗性模块；不模拟适应 | SDE 3503375；Pyfa v2.68.0 的 rahPatternOverride=disable 与冻结旧引擎 reactiveArmorMode=initial 的 8 个案例一致（#13） |

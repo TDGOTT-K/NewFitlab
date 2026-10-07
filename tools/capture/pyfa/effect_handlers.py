@@ -7,17 +7,21 @@ import re
 import sys
 from pathlib import Path
 
-PYFA = Path(r"D:\AI\GPT6\EVE-FitLab\output\audit-reference-pyfa")
+PYFA = Path(__file__).resolve().parents[3] / ".tools/Pyfa-2.68.0"
 OUT = Path(__file__).resolve().parents[3] / "cases" / "ref" / "pyfa" / "handlers.json"
 
 
-def main() -> int:
-    text = (PYFA / "eos" / "effects.py").read_text(encoding="utf-8")
+def generate(source, version):
+    text = (source / "eos" / "effects.py").read_text(encoding="utf-8")
     ids = sorted({int(m) for m in re.findall(r"^class Effect(\d+)\(", text, re.M)})
     with OUT.open("w", encoding="utf-8", newline="\n") as f:
-        json.dump({"pyfa": "v2.68.0", "effects": ids}, f)
+        json.dump({"pyfa": version, "effects": ids}, f)
         f.write("\n")
     print(f"{len(ids)} Pyfa effect handlers -> {OUT}")
+
+
+def main() -> int:
+    generate(PYFA, "v2.68.0")
     return 0
 
 
