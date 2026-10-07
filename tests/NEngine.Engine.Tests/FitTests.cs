@@ -88,6 +88,7 @@ public sealed class FitTests
         FitCompiler.Compile(Shared.Data, fit).Evaluate();
         var clock = Stopwatch.StartNew();
         for (var i = 0; i < 20; i++) FitCompiler.Compile(Shared.Data, fit).Evaluate();
-        Assert.True(clock.Elapsed.TotalMilliseconds / 20 < 10, $"{clock.Elapsed.TotalMilliseconds / 20:F1} ms per fit");
+        var limit = double.Parse(Environment.GetEnvironmentVariable("NENGINE_FIT_MS") ?? "10"); // ARCHITECTURE 8
+        Assert.True(clock.Elapsed.TotalMilliseconds / 20 < limit, $"{clock.Elapsed.TotalMilliseconds / 20:F1} ms/fit");
     }
 }

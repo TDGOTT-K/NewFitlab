@@ -52,9 +52,10 @@ try {
           -p:UseSharedCompilation=false
         if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       }
-      # Wall-clock limits are nightly benchmarks (ARCHITECTURE section 8); shared runners are ~2x slower.
+      # Shared runners are ~2x slower than the 10 ms target machine; a 2.5x limit still catches real regressions.
+      if (!$env:NENGINE_FIT_MS) { $env:NENGINE_FIT_MS='25' }
       # FrozenBoundaryTests reads oracle/raw sources, so it stays with the local oracle suite.
-      $ciFilter='FullyQualifiedName!~CompilingAFitIsFast&FullyQualifiedName!~FrozenBoundaryTests'
+      $ciFilter='FullyQualifiedName!~FrozenBoundaryTests'
       foreach ($project in $projects | Where-Object { $_ -like 'tests/*.Tests/*' }) {
         & $exe test $project -c Release --no-build --nologo -v:minimal --logger trx --results-directory $Results `
           --filter $ciFilter
