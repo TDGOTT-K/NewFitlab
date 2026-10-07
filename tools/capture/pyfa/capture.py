@@ -2,21 +2,25 @@
 import argparse
 import builtins
 from collections import defaultdict
+from contextlib import closing
 import json
 from pathlib import Path
 import re
+import sqlite3
 import sys
 import traceback
 import types
 import zipfile
 
+from sde_data import DEFAULT_SDE, LOCK, convert, verify_sde
+from effect_handlers import generate
+
 ROOT = Path(__file__).resolve().parents[3]
-DEFAULT_PYFA = r"D:\AI\GPT6\EVE-FitLab\output\audit-reference-pyfa"
-DEFAULT_SDE = r"D:\AI\GPT6\N号引擎\artifacts\sde-research-001\eve-online-static-data-3503375-jsonl.zip"
+DEFAULT_PYFA = ROOT / ".tools/Pyfa-2.68.0"
 DB = ROOT / ".tools/pyfa-venv/eve.db"
 
 
-def bootstrap(source, build):
+def bootstrap(source, build, sde):
     version = (source / "version.yml").read_text(encoding="utf-8").strip().split()[-1]
     if version != "v2.68.0":
         raise ValueError(f"Expected Pyfa v2.68.0, got {version}")
@@ -31,16 +35,17 @@ def bootstrap(source, build):
         import db_update
         DB.parent.mkdir(parents=True, exist_ok=True)
         db_update.DB_PATH = str(DB)
-        db_update.JSON_DIR = str(source / "staticdata")
-        # Reuse verified database on reruns; updater otherwise deletes its DB unconditionally.
-        needed = db_update.db_needs_update()
-        if needed is None:
-            raise FileNotFoundError("Pyfa staticdata/phobos/metadata.0.json is required")
-        if needed:
-            db_update.update_db()
+        db_update.JSON_DIR = str(convert(sde, DB.parent / "sde-staticdata"))
+        # Rebuild on setup so converter changes cannot leave a stale same-build database.
+        db_update.update_db()
         return version
     if not DB.is_file():
         raise FileNotFoundError("Run tools/capture/pyfa/setup.ps1 first")
+    verify_sde(sde)
+    with closing(sqlite3.connect(DB)) as connection:
+        metadata = dict(connection.execute("SELECT field_name, field_value FROM metadata"))
+    if int(metadata["client_build"]) != LOCK["buildNumber"] or metadata.get("sde_sha256") != LOCK["sha256"]:
+        raise ValueError("eve.db is not built from the pinned SDE; rerun tools/capture/pyfa/setup.ps1")
     import eos.db
     return version
 
@@ -227,9 +232,11 @@ def main():
     mode.add_argument("--case", action="append", help="Case id without .json; repeat for a targeted batch")
     mode.add_argument("--build-db", action="store_true")
     args = parser.parse_args()
-    version = bootstrap(args.pyfa, args.build_db)
+    version = bootstrap(args.pyfa, args.build_db, args.sde)
     if args.build_db:
         return 0
+    if args.all:
+        generate(args.pyfa, version)
     from logbook import FileHandler
     # Preserve upstream missing-handler diagnostics; eos itself treats such effects as dummy handlers.
     log = FileHandler(str(DB.parent / "capture-eos.log"), mode="w", level="ERROR", encoding="utf-8")
@@ -274,7 +281,8 @@ def main():
                 data["dataMismatch"] = differences
             # Reject NaN/Infinity instead of writing non-JSON or silently clamping reference values.
             text = json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
-            dest.write_text(text, encoding="utf-8")
+            with dest.open("w", encoding="utf-8", newline="\n") as stream:
+                stream.write(text)
             success += 1
             different += bool(differences)
             print(f"OK {path.stem} dataMismatch={len(differences)}", flush=True)
