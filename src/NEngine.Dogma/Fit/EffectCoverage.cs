@@ -94,6 +94,11 @@ public static class EffectCoverage
         3380 => "warp disruption sphere is a spatial runtime action",
         3793 => "probe launching is a runtime action",
         4921 or 6208 or 12126 => "micro jump movement is a runtime action",
+        // SDE 3503375 Reaper descriptions/2428/2427 specify timed restrictions after firing.
+        // #24 excludes Pyfa Effect6201's active speed/warp snapshot from static fitting.
+        6201 => "Reaper firing, swept spatial targeting, damage and capacitor wave are not implemented; "
+            + "post-firing 30 s immobility and 300 s dock/tether/cloak/jump restrictions are runtime "
+            + "and are not implemented; static fitting does not apply self speed/warp changes",
         6439 or 6440 or 6441 or 6442 => "fighter movement abilities require an independent runtime entity",
         6476 or 6477 or 6478 or 6479 or 6481 or 6482 or 6513 or 6714
             => "area electronic warfare is applied to combat targets at runtime",

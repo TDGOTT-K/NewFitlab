@@ -1,0 +1,9 @@
+{
+  "id": "reaper-erebus-online",
+  "source": "zkillboard_inferred_fit, kb-representative-fits-v1, https://zkillboard.com/fits/detail/aa9719cb6e2b8434/; #24 controlled complete kb-671 variant: high:0 weapon replaced only",
+  "eft": "[Erebus, Merl's Erebus]\nCONCORD 25000mm Steel Plates\nCONCORD 25000mm Steel Plates\nCentum A-Type Explosive Energized Membrane\nCentum A-Type Kinetic Energized Membrane\nCentum B-Type Multispectrum Energized Membrane\nCentum B-Type Multispectrum Energized Membrane\nSyndicate Damage Control\n\n10000MN Afterburner II\n50000MN Quad LiF Restrained Microwarpdrive\nCap Recharger II\nCap Recharger II\nCapital Compact Pb-Acid Cap Battery\nCapital F-RX Compact Capacitor Booster,Cap Booster 3200\n\n'Guillotine' Thermal Reaper\nDread Guristas Cloaking Device\nImperial Navy Large EMP Smartbomb\nJump Portal Generator I\nDual 1000mm Railgun II,Shadow Antimatter Charge XL\nDual 1000mm Railgun II,Shadow Antimatter Charge XL\nDual 1000mm Railgun II,Shadow Antimatter Charge XL\nDual 1000mm Railgun II,Shadow Antimatter Charge XL\n\nCapital Trimark Armor Pump II\nCapital Trimark Armor Pump II\nCapital Trimark Armor Pump II",
+  "skills": "all5",
+  "states": {
+    "high:0": "online"
+  }
+}
