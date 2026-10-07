@@ -61,6 +61,8 @@ try {
         if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       }
       & python tools/check_trx.py $Results
+      if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      & $PSCommandPath bench
     }
     'oracle' { & pwsh -NoProfile -File tools/build-oracle.ps1 @Rest }
     'api' {
@@ -69,6 +71,16 @@ try {
         --filter 'FullyQualifiedName~KernelApi' -p:RestoreLockedMode=true -p:UseSharedCompilation=false
     }
     'demo' { & $exe run --project src/NEngine.Cli -c Release --no-build -- foundation-demo }
+    'bench' {
+      if ($Rest.Count -gt 1 -or ($Rest.Count -eq 1 -and $Rest[0] -ne '--smoke')) {
+        throw 'Usage: ./ne.ps1 bench [--smoke]'
+      }
+      & $exe build src/NEngine.Cli -c Release -m:1 --nologo -v:minimal `
+        -p:RestoreLockedMode=true -p:UseSharedCompilation=false
+      if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      Write-Output "sdk=$((& $exe --version).Trim()) engine_commit=$((& git rev-parse HEAD).Trim())"
+      & $exe src/NEngine.Cli/bin/Release/net10.0/NEngine.Cli.dll combat-benchmark @Rest
+    }
     'check' {
       # Every case against the references; see docs/ARCHITECTURE.md section 9.
       & $exe build tools/NEngine.Check -c Release -v:q --nologo

@@ -7,5 +7,7 @@ if (args.Length == 1 && args[0] == "foundation-demo")
     Console.WriteLine(JsonSerializer.Serialize(demo));
     return demo.Equal && demo.Value == 5 ? 0 : 1;
 }
-Console.Error.WriteLine("Expected foundation-demo.");
+if (args.Length is 1 or 2 && args[0] == "combat-benchmark" && (args.Length == 1 || args[1] == "--smoke"))
+    return CombatBenchmark.Run(Environment.CurrentDirectory, args.Length == 2);
+Console.Error.WriteLine("Expected foundation-demo or combat-benchmark [--smoke].");
 return 2;
