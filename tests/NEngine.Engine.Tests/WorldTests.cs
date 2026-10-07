@@ -87,6 +87,38 @@ public sealed class WorldTests
         Assert.Empty((IReadOnlyList<GlobalId>)p.Observe(Bob));
     }
 
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void FactionObservationsUseCurrentOwnersAndKeepMappedIdentitiesOrdered(bool omniscient)
+    {
+        var world = new WorldModel();
+        var p = world.Add(new(1), new FakeSimulation(), new FakeRules(),
+            omniscient ? AllVisible.Instance : FactionVisible.Instance);
+        PartyId hostile = new(3), neutral = new(4);
+        world.Affiliation.Set(Bob, Alice, Stance.Friendly);
+        world.Affiliation.Set(Alice, hostile, Stance.Hostile);
+        Control[] controls = [new(Alice, hostile, ControlSource.Manual), new(Bob, hostile, ControlSource.Ai),
+            new(hostile, Bob, ControlSource.Script), new(neutral, Bob, ControlSource.Script),
+            new(hostile, Alice, ControlSource.Manual), new(hostile, hostile, ControlSource.Ai)];
+        for (var i = controls.Length - 1; i >= 0; i--)
+        {
+            p.Map(new(i + 1), new(i, 0));
+            p.SetControl(new(i + 1), controls[i]);
+        }
+        p.Map(new(7), new(6, 0)); // no control: neutral default owner
+        p.SetControl(new(8), new(Bob, Alice, ControlSource.Manual)); // unmapped friendly owner + own control
+        IReadOnlyList<GlobalId> Read() => (IReadOnlyList<GlobalId>)p.Observe(Alice);
+        GlobalId[] all = [new(1), new(2), new(3), new(4), new(5), new(6), new(7)];
+        Assert.Equal(omniscient ? all : [new(1), new(2), new(5)], Read());
+        world.Affiliation.Set(Alice, Bob, Stance.Hostile);
+        Assert.Equal(omniscient ? all : [new(1), new(5)], Read());
+        world.Affiliation.Set(neutral, Alice, Stance.Friendly);
+        Assert.Equal(omniscient ? all : [new(1), new(4), new(5)], Read());
+        p.Unmap(new(1));
+        Assert.Equal(omniscient ? all[1..] : [new(4), new(5)], Read());
+    }
+
     private static (WorldModel, Partition, GlobalId) OneShip()
     {
         var world = new WorldModel();
