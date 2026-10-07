@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Static Dogma layer: graph DTOs (same wire shape as the old engine) and the Dogma -> AttributeProgram
+       compiler. Not hot path: it runs at admission. Later milestones migrate SDE/fitting/reference evaluator here. -->
+  <PropertyGroup>
+    <RootNamespace>NEngine.Dogma</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../NEngine.Kernel/NEngine.Kernel.csproj" />
+    <ProjectReference Include="../NEngine.Data/NEngine.Data.csproj" />
+    <InternalsVisibleTo Include="NEngine.Kernel.Tests" />
+    <InternalsVisibleTo Include="NEngine.Engine.Tests" />
+  </ItemGroup>
+</Project>

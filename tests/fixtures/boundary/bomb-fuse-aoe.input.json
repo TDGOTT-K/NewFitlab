@@ -1,0 +1,43 @@
+{
+  "id": "bomb-fuse-aoe",
+  "boundariesUs": [0, 1000000],
+  "world": {
+    "seed": 102,
+    "ships": [
+      {
+        "id": "bomber", "team": "red",
+        "position": { "x": 0, "y": 0, "z": 0 },
+        "velocity": { "x": 0, "y": 0, "z": 0 },
+        "hitpoints": 1000, "capacitor": 100, "maxSpeed": 0,
+        "abilities": [
+          { "id": "fragile", "mechanism": "bomb", "damage": 50, "cycleUs": 2000000,
+            "range": 10, "ammo": 1, "active": true,
+            "bombDirection": { "x": 1, "y": 0, "z": 0 },
+            "damageProfile": { "em": 1, "explosive": 0, "kinetic": 0, "thermal": 0 },
+            "bomb": { "speed": 100, "fuseUs": 1000000, "hitpoints": 10,
+              "resonances": { "em": 1, "explosive": 1, "kinetic": 1, "thermal": 1 },
+              "initialDirection": { "x": 1, "y": 0, "z": 0 } } },
+          { "id": "survivor", "mechanism": "bomb", "damage": 50, "cycleUs": 2000000,
+            "range": 10, "ammo": 1, "active": true,
+            "bombDirection": { "x": 1, "y": 0, "z": 0 },
+            "damageProfile": { "em": 1, "explosive": 0, "kinetic": 0, "thermal": 0 },
+            "bomb": { "speed": 100, "fuseUs": 1000000, "hitpoints": 2000,
+              "resonances": { "em": 1, "explosive": 1, "kinetic": 1, "thermal": 1 },
+              "initialDirection": { "x": 1, "y": 0, "z": 0 } } }
+        ]
+      },
+      {
+        "id": "receiver", "team": "blue",
+        "position": { "x": 100, "y": 0, "z": 0 },
+        "velocity": { "x": 0, "y": 0, "z": 0 },
+        "hitpoints": 1000, "capacitor": 100, "maxSpeed": 0,
+        "abilities": [
+          { "id": "pulse", "mechanism": "pulse", "damage": 1000, "cycleUs": 2000000,
+            "range": 10, "ammo": 1, "active": true, "readyAtUs": 1000000,
+            "damageProfile": { "em": 1, "explosive": 0, "kinetic": 0, "thermal": 0 } }
+        ]
+      }
+    ]
+  },
+  "controllers": {}
+}

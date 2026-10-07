@@ -1,0 +1,232 @@
+{
+  "schema": 1,
+  "task": "T177",
+  "producer": "newfitlab-5",
+  "session_link": "ao://sessions/newfitlab/newfitlab-5",
+  "base": "91348d00addd96081930c5e1f23a3bea02920416",
+  "production_sha": "e59ce0f856664efe3466970f2f3aea415788336e",
+  "production_tree": "08fef3b7fec3186466bdbc74478f72a222e2a5ef",
+  "worktree": "C:/AO-T177-newfitlab-5/author",
+  "branch": "ao/newfitlab-5/t177",
+  "source_writes": "STOPPED",
+  "code_scope": [
+    {
+      "path": "docs/specs/native-imperative-missile-specialization.md",
+      "before": [],
+      "after": [
+        "100644 blob e3a8ae978af9b76dc7fd69eef240b9dae2459b04\tdocs/specs/native-imperative-missile-specialization.md"
+      ],
+      "sha256": "2be397f5b9772b2e856f90719414a9a0aa894cce1e5c3b10640934db329177ce"
+    },
+    {
+      "path": "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectApplication.cs",
+      "before": [
+        "100644 blob d4ddeac2e18cfa3a8ef43ea9c1bcda4f7b97d16d\tsrc/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectApplication.cs"
+      ],
+      "after": [
+        "100644 blob 099f2caf77d0caf55c88a5c8b94fc07edffa7017\tsrc/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectApplication.cs"
+      ],
+      "sha256": "5b28b0d8096b003ca7de81758d88f6f3e97ee769301b4c22206b5a4ab2cdfb7d"
+    },
+    {
+      "path": "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectDispatch.cs",
+      "before": [
+        "100644 blob abc167206ac738d4fa72a7533edeb1e8376ff0ba\tsrc/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectDispatch.cs"
+      ],
+      "after": [
+        "100644 blob 2f4acdc1f1ef6fe592e6bda227fe5d60c6b3b9e2\tsrc/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectDispatch.cs"
+      ],
+      "sha256": "f8d28ebeb0ba8118c21e0126d3564a7db4d0858458e36dbc959459412e1373fe"
+    },
+    {
+      "path": "src/NEngine.Admission/NativeFitting/Effects/Declarative/EveDeclarativeEffectModels.cs",
+      "before": [
+        "100644 blob 7f0c1f4d07c3cf186df42bbaa596ef2f68b51e08\tsrc/NEngine.Admission/NativeFitting/Effects/Declarative/EveDeclarativeEffectModels.cs"
+      ],
+      "after": [
+        "100644 blob da91b4d6d582b570dd835642fb35d3fd2bac6fef\tsrc/NEngine.Admission/NativeFitting/Effects/Declarative/EveDeclarativeEffectModels.cs"
+      ],
+      "sha256": "3ef21bcfe90ad9c96fb62020eb968a868a28829315fdc0724aacb57734cefa27"
+    },
+    {
+      "path": "src/NEngine.Admission/NativeFitting/Effects/ImperativeSkills/EveImperativeMissileSpecializations.cs",
+      "before": [],
+      "after": [
+        "100644 blob 6d451f3ee094748fabba08357aaf8f25b9a66f40\tsrc/NEngine.Admission/NativeFitting/Effects/ImperativeSkills/EveImperativeMissileSpecializations.cs"
+      ],
+      "sha256": "e78c51cea16054a5fea2eed7ad5f364a8385aac8b2e01500e9b8b1ef3322d5df"
+    }
+  ],
+  "prepare": {
+    "receipt": "C:\\AO-T177-newfitlab-5\\author\\.tools\\environment\\current.json",
+    "receipt_sha256": "7317cc6f5bbc2d032632316e15d8591aead73f3d91d1fb272b613df1869c1afa",
+    "raw_receipt": "C:/AO-T177-newfitlab-5/author/.tools/environment/f3ca13b138704e44a6d5c246464fefd0/result.json",
+    "restore_log": "C:/AO-T177-newfitlab-5/author/.tools/environment/f3ca13b138704e44a6d5c246464fefd0/restore.log",
+    "restore_log_sha256": "464d456235d670f2a37e10d618f9b6a71cd7a3693cd15c5bb293af18cb88e80a",
+    "sdk_version": "10.0.401",
+    "passed": true,
+    "locks_unchanged": true,
+    "execution": {
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 5.922,
+      "executable": "D:\\AI\\GPT6\\N号引擎-维护-0.201-r45\\.tools\\dotnet\\dotnet.exe"
+    }
+  },
+  "compiles": [
+    {
+      "receipt": "C:\\AO-T177-newfitlab-5\\author\\artifacts\\probes\\fa3da7e3a62a46228954856a0214b136\\result.json",
+      "receipt_sha256": "ab651e06905ec286b4881cd1cb3439483e35b6616cfb5a334b811370af5b3045",
+      "log": "C:\\AO-T177-newfitlab-5\\author\\artifacts\\probes\\fa3da7e3a62a46228954856a0214b136\\output.log",
+      "log_sha256": "a3449a1dc5fb0908fe43ac92696fb34e231cdfdfe9669f369ae9c246d01c92d7",
+      "log_hash_matches_receipt": true,
+      "project": "src/NEngine.Admission/NEngine.Admission.csproj",
+      "command": [
+        "D:\\AI\\GPT6\\N号引擎-维护-0.201-r45\\.tools\\dotnet\\dotnet.exe",
+        "build",
+        "src/NEngine.Admission/NEngine.Admission.csproj",
+        "--no-restore",
+        "-c",
+        "Release",
+        "-m:1",
+        "-p:UseSharedCompilation=false",
+        "-nodeReuse:false"
+      ],
+      "passed": true,
+      "head_at_compile": "91348d00addd96081930c5e1f23a3bea02920416",
+      "execution": {
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 16.125,
+        "executable": "D:\\AI\\GPT6\\N号引擎-维护-0.201-r45\\.tools\\dotnet\\dotnet.exe"
+      },
+      "acceptance_evidence": false,
+      "source_digest_before": "86797ea201bd2b2f56098b5ea780adec7a4b6a46be8596e4049d2b3cc12eeeb6",
+      "source_digest_after": "86797ea201bd2b2f56098b5ea780adec7a4b6a46be8596e4049d2b3cc12eeeb6",
+      "source_count": 13749,
+      "changed_source_hashes": [
+        {
+          "path": "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectApplication.cs",
+          "hash": "5b28b0d8096b003ca7de81758d88f6f3e97ee769301b4c22206b5a4ab2cdfb7d",
+          "matches_before_and_after": true
+        },
+        {
+          "path": "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectDispatch.cs",
+          "hash": "f8d28ebeb0ba8118c21e0126d3564a7db4d0858458e36dbc959459412e1373fe",
+          "matches_before_and_after": true
+        },
+        {
+          "path": "src/NEngine.Admission/NativeFitting/Effects/Declarative/EveDeclarativeEffectModels.cs",
+          "hash": "3ef21bcfe90ad9c96fb62020eb968a868a28829315fdc0724aacb57734cefa27",
+          "matches_before_and_after": true
+        },
+        {
+          "path": "src/NEngine.Admission/NativeFitting/Effects/ImperativeSkills/EveImperativeMissileSpecializations.cs",
+          "hash": "e78c51cea16054a5fea2eed7ad5f364a8385aac8b2e01500e9b8b1ef3322d5df",
+          "matches_before_and_after": true
+        }
+      ],
+      "warnings": 0,
+      "errors": 0,
+      "log_tail": [
+        "  NEngine.Admission -> C:\\AO-T177-newfitlab-5\\author\\src\\NEngine.Admission\\bin\\Release\\net10.0\\NEngine.Admission.dll",
+        "",
+        "已成功生成。",
+        "    0 个警告",
+        "    0 个错误",
+        "",
+        "已用时间 00:00:15.84"
+      ]
+    },
+    {
+      "receipt": "C:\\AO-T177-newfitlab-5\\author\\artifacts\\probes\\1660b60e83954d81a9be2ed93ded88ff\\result.json",
+      "receipt_sha256": "afac73bd2019096b478b96323d391e030a53ccb8cb908a932487b9a8eaf0eb17",
+      "log": "C:\\AO-T177-newfitlab-5\\author\\artifacts\\probes\\1660b60e83954d81a9be2ed93ded88ff\\output.log",
+      "log_sha256": "f585141ecd14fad95a0278ce5659ff303edc3a25e78770bb82eb33ad1891aab1",
+      "log_hash_matches_receipt": true,
+      "project": "src/NEngine.Host/NEngine.Host.csproj",
+      "command": [
+        "D:\\AI\\GPT6\\N号引擎-维护-0.201-r45\\.tools\\dotnet\\dotnet.exe",
+        "build",
+        "src/NEngine.Host/NEngine.Host.csproj",
+        "--no-restore",
+        "-c",
+        "Release",
+        "-m:1",
+        "-p:UseSharedCompilation=false",
+        "-nodeReuse:false"
+      ],
+      "passed": true,
+      "head_at_compile": "91348d00addd96081930c5e1f23a3bea02920416",
+      "execution": {
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 6.407,
+        "executable": "D:\\AI\\GPT6\\N号引擎-维护-0.201-r45\\.tools\\dotnet\\dotnet.exe"
+      },
+      "acceptance_evidence": false,
+      "source_digest_before": "86797ea201bd2b2f56098b5ea780adec7a4b6a46be8596e4049d2b3cc12eeeb6",
+      "source_digest_after": "86797ea201bd2b2f56098b5ea780adec7a4b6a46be8596e4049d2b3cc12eeeb6",
+      "source_count": 13749,
+      "changed_source_hashes": [
+        {
+          "path": "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectApplication.cs",
+          "hash": "5b28b0d8096b003ca7de81758d88f6f3e97ee769301b4c22206b5a4ab2cdfb7d",
+          "matches_before_and_after": true
+        },
+        {
+          "path": "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectDispatch.cs",
+          "hash": "f8d28ebeb0ba8118c21e0126d3564a7db4d0858458e36dbc959459412e1373fe",
+          "matches_before_and_after": true
+        },
+        {
+          "path": "src/NEngine.Admission/NativeFitting/Effects/Declarative/EveDeclarativeEffectModels.cs",
+          "hash": "3ef21bcfe90ad9c96fb62020eb968a868a28829315fdc0724aacb57734cefa27",
+          "matches_before_and_after": true
+        },
+        {
+          "path": "src/NEngine.Admission/NativeFitting/Effects/ImperativeSkills/EveImperativeMissileSpecializations.cs",
+          "hash": "e78c51cea16054a5fea2eed7ad5f364a8385aac8b2e01500e9b8b1ef3322d5df",
+          "matches_before_and_after": true
+        }
+      ],
+      "warnings": 0,
+      "errors": 0,
+      "log_tail": [
+        "  NEngine.Host -> C:\\AO-T177-newfitlab-5\\author\\src\\NEngine.Host\\bin\\Release\\net10.0\\NEngine.Host.dll",
+        "",
+        "已成功生成。",
+        "    0 个警告",
+        "    0 个错误",
+        "",
+        "已用时间 00:00:06.18"
+      ]
+    }
+  ],
+  "source_index": "docs/requests/T177/production/source-index.json",
+  "source_index_sha256": "8e0546dbcf86d209591f3e3f1f39c7b20c178ba1a4c2d70d584b5e1ce3bfb0f0",
+  "source_identity_binding": "Receipts record base HEAD with the uncommitted production sources. Complete before/after maps are unchanged, both digests agree, and all four changed source hashes match committed production bytes. The later evidence-only commit is not a new compiled code pin.",
+  "successor_interface": [
+    "EveImperativeMissileSpecializations.Supports(EveFitInstance,EveEffectMetadata) -> bool, called only after state/category gates and empty declarations.",
+    "EveImperativeMissileSpecializations.Edges(EveFitInstancePlan,EveFitInstance,EveEffectMetadata) -> List<EveDeclarativeEdge>; module-only OwnerRequiresSkill ordinal targets,293->51.",
+    "Classification adds internal bool MissileSpecialization=false; unchanged MissileDamageAttribute remains separate. Application consumes the decision once.",
+    "EveDeclarativeEffectPlan.ImperativeMissileSpecialization(instances,data,source,effect) -> trusted original-plan-bound expansion via private typed-edge constructor; external empty declaration retains RequiresAdapter. No public/API change."
+  ],
+  "pending_validation": [
+    "Independent T177 tests and frozen binary64 differential owned by tester4",
+    "Sol review, formal-main integration and final build/dotnet/handoff/acceptance",
+    "T178 may consume exact fixed production candidate under AO1-approved consumes/allow_candidate, no propulsion code in this candidate"
+  ],
+  "risks": [
+    "Only exact six specialization source types/category0/selfRof/empty modifiers gain support",
+    "Public admitted instances currently have one owner; no new multi-owner capability",
+    "No claim of broader fitting qualification, action/runtime/battle or product gate completion"
+  ],
+  "preserved": {
+    "original_t176_worktree": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-5",
+    "original_head": "0cb7c8694cbf6144abeaf984d86b8b269d02c574",
+    "original_dirty": "docs/requests/T176/production/composition.json",
+    "old_validation": "All original93/377/27/37 proofs, failures and tester checkouts retained unchanged"
+  },
+  "metadata_identity": "This delivery and adjacent production documents belong to a subsequent evidence-only descendant of production_sha. The exact evidence SHA is delivered separately after commit."
+}

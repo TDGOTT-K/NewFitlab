@@ -1,0 +1,28 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/NEngine.Data/NEngine.Data.csproj" />
+    <Project Path="src/NEngine.World/NEngine.World.csproj" />
+    <Project Path="src/NEngine.Dogma/NEngine.Dogma.csproj" />
+    <Project Path="src/NEngine.Admission/NEngine.Admission.csproj" />
+    <Project Path="src/NEngine.Rules.Eve/NEngine.Rules.Eve.csproj" />
+    <Project Path="src/NEngine.Rules.Sample/NEngine.Rules.Sample.csproj" />
+    <Project Path="src/NEngine.Scripting/NEngine.Scripting.csproj" />
+    <Project Path="src/NEngine.Host/NEngine.Host.csproj" />
+    <Project Path="src/NEngine.Cli/NEngine.Cli.csproj" />
+    <Project Path="src/NEngine.Mcp/NEngine.Mcp.csproj" />
+
+    <Project Path="src/NEngine.Analyzers/NEngine.Analyzers.csproj" />
+    <Project Path="src/NEngine.Kernel/NEngine.Kernel.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/NEngine.Testing/NEngine.Testing.csproj" />
+    <Project Path="tests/NEngine.Integration.Tests/NEngine.Integration.Tests.csproj" />
+    <Project Path="tests/NEngine.Kernel.Tests/NEngine.Kernel.Tests.csproj" />
+    <Project Path="tests/NEngine.Engine.Tests/NEngine.Engine.Tests.csproj" />
+    <Project Path="tests/NEngine.Architecture.Tests/NEngine.Architecture.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/NEngine.DataTool/NEngine.DataTool.csproj" />
+    <Project Path="tools/NEngine.Check/NEngine.Check.csproj" />
+  </Folder>
+</Solution>

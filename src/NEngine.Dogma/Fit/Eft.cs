@@ -1,0 +1,116 @@
+using System;
+using System.Collections.Generic;
+using System.Text.RegularExpressions;
+using NEngine.Data;
+
+namespace NEngine.Dogma.Fit;
+
+/// <summary>EFT text import. Racks are decided by each module's slot effect, not by section order;
+/// indexes count items (and [Empty X slot] lines) per rack in input order. Modules start online.</summary>
+public static partial class Eft
+{
+    private const int CategoryModule = 7, CategoryDrone = 18, CategoryImplant = 20, CategorySubsystem = 32,
+        CategoryFighter = 87, AttributeBoosterness = 1087;
+
+    public sealed record Result(FitInput? Fit, IReadOnlyList<string> Errors);
+
+    public static Result Parse(StaticData data, string text, SkillProfile skills)
+    {
+        var errors = new List<string>();
+        var lines = text.Replace("\r", "", StringComparison.Ordinal).Split('\n');
+        var header = Header().Match(lines[0].Trim());
+        if (!header.Success || !data.TryFindType(header.Groups[1].Value, out var hull))
+            return new(null, [$"line 1: unknown hull '{lines[0].Trim()}'"]);
+
+        var modules = new List<FitModule>();
+        var drones = new List<FitDrone>();
+        var implants = new List<int>();
+        var boosters = new List<int>();
+        var next = new int[5];
+        for (var n = 1; n < lines.Length; n++)
+        {
+            var line = lines[n].Trim();
+            if (line.Length == 0) continue;
+            var empty = EmptySlot().Match(line);
+            if (empty.Success)
+            {
+                next[(int)RackOf(empty.Groups[1].Value)]++;
+                continue;
+            }
+            var state = ModuleState.Online;
+            if (line.EndsWith("/offline", StringComparison.OrdinalIgnoreCase))
+            {
+                state = ModuleState.Offline;
+                line = line[..^"/offline".Length].TrimEnd();
+            }
+            var quantity = Quantity().Match(line);
+            var count = quantity.Success ? int.Parse(quantity.Groups[2].Value,
+                System.Globalization.CultureInfo.InvariantCulture) : 1;
+            var name = quantity.Success ? quantity.Groups[1].Value : line;
+            var comma = name.IndexOf(',', StringComparison.Ordinal);
+            var itemName = comma < 0 ? name : name[..comma];
+            if (!data.TryFindType(itemName, out var typeId))
+            {
+                errors.Add($"line {n + 1}: unknown item '{itemName}'");
+                continue;
+            }
+            ref readonly var type = ref data.Type(typeId);
+            switch (type.CategoryId)
+            {
+                case CategoryDrone or CategoryFighter:
+                    drones.Add(new(drones.Count, typeId, count));
+                    break;
+                case CategoryImplant:
+                    if (data.TryGetTypeAttribute(type, AttributeBoosterness, out _)) boosters.Add(typeId);
+                    else implants.Add(typeId);
+                    break;
+                case CategoryModule or CategorySubsystem when !quantity.Success:
+                    if (SlotRack(data, type) is not { } rack)
+                    {
+                        errors.Add($"line {n + 1}: '{itemName}' has no slot effect");
+                        break;
+                    }
+                    int? charge = null;
+                    if (comma >= 0)
+                    {
+                        var chargeName = name[(comma + 1)..];
+                        if (data.TryFindType(chargeName, out var chargeId)) charge = chargeId;
+                        else errors.Add($"line {n + 1}: unknown charge '{chargeName.Trim()}'");
+                    }
+                    modules.Add(new(rack, next[(int)rack]++, typeId, state, charge));
+                    break;
+                default:
+                    break; // cargo: not part of the fit
+            }
+        }
+        return new(new FitInput(hull, modules, drones, implants, boosters, skills), errors);
+    }
+
+    internal static Rack? SlotRack(StaticData data, in TypeRow type)
+    {
+        foreach (var e in data.TypeEffects(type))
+            switch (e.EffectId)
+            {
+                case 11: return Rack.Low;
+                case 13: return Rack.Med;
+                case 12: return Rack.High;
+                case 2663: return Rack.Rig;
+                case 3772: return Rack.Sub;
+            }
+        return null;
+    }
+
+    private static Rack RackOf(string word) => word.ToLowerInvariant() switch
+    {
+        "low" => Rack.Low, "med" => Rack.Med, "high" => Rack.High, "rig" => Rack.Rig, _ => Rack.Sub,
+    };
+
+    [GeneratedRegex(@"^\[([^,\]]+)(?:,.*)?\]$")]
+    private static partial Regex Header();
+
+    [GeneratedRegex(@"^\[Empty (Low|Med|High|Rig|Subsystem) slot\]$", RegexOptions.IgnoreCase)]
+    private static partial Regex EmptySlot();
+
+    [GeneratedRegex(@"^(.+) x(\d+)$")]
+    private static partial Regex Quantity();
+}

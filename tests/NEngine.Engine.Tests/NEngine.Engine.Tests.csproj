@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Unit tests for Data and Dogma. Needs .cache/static/current.bin (./ne.ps1 data) or NENGINE_STATIC. -->
+  <PropertyGroup>
+    <IsTestProject>true</IsTestProject>
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" Version="3.2.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.10.1" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/NEngine.Data/NEngine.Data.csproj" />
+    <ProjectReference Include="../../src/NEngine.Dogma/NEngine.Dogma.csproj" />
+    <ProjectReference Include="../../src/NEngine.World/NEngine.World.csproj" />
+  </ItemGroup>
+</Project>

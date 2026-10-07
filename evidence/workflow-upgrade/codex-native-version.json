@@ -1,0 +1,14 @@
+{
+  "command": [
+    "C:\\Users\\23779\\AppData\\Local\\OpenAI\\Codex\\bin\\d375f7df50d3b421\\codex.exe",
+    "--version"
+  ],
+  "execution": {
+    "exit_code": 0,
+    "timed_out": false,
+    "seconds": 0.094,
+    "executable": "C:\\Users\\23779\\AppData\\Local\\OpenAI\\Codex\\bin\\d375f7df50d3b421\\codex.exe"
+  },
+  "model_session_started": false,
+  "version": "codex-cli 0.155.0-alpha.16"
+}

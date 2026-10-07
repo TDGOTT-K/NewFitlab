@@ -1,0 +1,20 @@
+# 参考判定表
+
+一行一条：哪个机制或属性、采用哪边、依据。格式和用法见 `docs/ARCHITECTURE.md` 第 2 节。
+
+| 机制或属性 | 采用 | 依据 |
+|---|---|---|
+| 运算阶段顺序 | EVE dogma 顺序：PreAssign、PreMul、PreDiv、ModAdd、ModSub、PostMul、PostDiv、PostPercent、PostAssign | SDE 运算码的定义。Pyfa 把 ModAdd 放在全部乘法之前，两者在同一属性同时有 PreMul 和 ModAdd 时会不同 |
+| 舰体上被技能 PreMul 的加成属性（如 shipBonusMF） | 不直接比较 | SDE 用 `skillLevel` 对舰体属性做 PreMul，这些属性的值是"已乘等级"的；Pyfa 保留原值、在使用处乘等级。使用处的结果照常比较 |
+| cpu、power、cpuOutput、powerOutput 的取整 | 不取整，比较时容差 0.005 | Pyfa 显示用的两位小数取整，不是 dogma 规则 |
+| 属性缺省值 | 物品没有声明、也没有修饰的属性，取属性定义的默认值 | SDE 属性定义的 defaultValue |
+| Pyfa 与 SDE 3503375 基础数据不一致的案例 | 计为 data-drift，不参与通过/失败 | Pyfa 自带数据是 build 3424810；半径差异（属性 162）单独排除，不影响配装数值 |
+| OwnerRequiredSkillModifier 的作用范围 | 只作用于弹药、无人机、铁骑 | 与 Pyfa 一致。旧引擎把它也作用到已装配模块（例如 Drone Durability 改了无人机伤害放大器自身的 hp），模块的这类属性对配装数值没有影响，旧引擎这部分不比较 |
+| online 效果（16） | 在线模块把自身 cpu/power 加到舰体 cpuLoad/powerLoad | SDE 把它登记为激活类效果但没有 modifierInfo；旧引擎同样计入。Pyfa 不维护这两个属性，不比较 |
+| 导弹伤害倍率 | 弹道控制系统等改角色的 missileDamageMultiplier，弹药伤害属性本身不乘 | SDE 修饰目标是角色属性；Pyfa 和旧引擎都把它折算进弹药伤害，比较前按角色倍率还原 |
+| 指挥脉冲强度技能 | 技能加到模块的 warfareBuffNValue | SDE 修饰目标是模块；Pyfa 改加到弹药的 warfareBuffNMultiplier（且只处理前 3 项），这几项不按 Pyfa 比较 |
+| 隐形装置 CPU（隐秘行动舰） | 0 | 旧引擎与 SDE 一致；Pyfa 给 100，列为争议 |
+| Nanite Repair Paste 的三倍维修量 | 不写进 armorDamageAmount，留给战斗期的循环计算 | 与 Pyfa 一致；旧引擎写进了属性，这一项不按旧引擎比较 |
+| Pyfa 未实现的效果 | 受其影响的属性（含传递影响）不按 Pyfa 比较，只按另一个参考比较 | 名单由 `tools/capture/pyfa/effect_handlers.py` 从 Pyfa 源码生成 |
+| 只乘技能等级的效果 | 不算参考缺口 | 例如技能自身的 `skillLevel` PreMul；Pyfa 在使用处乘等级，结果相同 |
+| 两个参考给出不同值 | 列为争议，不判定通过或失败 | `ne check --disputes` 列出；需要时由人裁定并在本表加一行 |

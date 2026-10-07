@@ -1,0 +1,7 @@
+The fixed test command completed with three TRX reports: 10/1906/125, all 2041 Passed.
+The outer board.py verify dotnet command exited 1 before writing result.json.
+Original finalization error:
+machine material must be in a test fixture directory: tests/NEngine.Integration.Tests/NativeFitting/SkillReference/original.json
+The coordinator had added an invalid T151 machine_read declaration during this run.
+This directory is preserved as incomplete evidence and is not a current acceptance receipt.
+The invalid declaration was removed; a separate fixed verification is required.

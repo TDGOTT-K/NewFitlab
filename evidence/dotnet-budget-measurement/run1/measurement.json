@@ -1,0 +1,90 @@
+{
+  "diagnosticOnly": true,
+  "head": "7353cc21c28e32623b87610cca5a46b90c4e2d44",
+  "sdk": "10.0.401",
+  "startedUtc": "2026-10-04T02:32:59.2019253Z",
+  "finishedUtc": "2026-10-04T02:36:58.7443044Z",
+  "command": [
+    "D:/AI/GPT6/N号引擎-维护-0.201-r45/.tools/dotnet/dotnet.exe",
+    "test",
+    "NEngine.slnx",
+    "-c",
+    "Release",
+    "-m:1",
+    "--no-build",
+    "--no-restore",
+    "--nologo",
+    "-v:minimal",
+    "--logger",
+    "trx",
+    "--results-directory",
+    "D:\\AI\\Workspaces\\NewFitlab\\evidence\\dotnet-budget-measurement\\run1"
+  ],
+  "exitCode": 0,
+  "timedOut": false,
+  "wallSeconds": 239.3420434,
+  "total": 1437,
+  "passed": 1437,
+  "unsortedSampleBeforeSortingFix": [
+    {
+      "name": "NEngine.Architecture.Tests.AnalyzerTests.ForbiddenPatternsProduceErrors(member: \"void F(Dictionary<int,int> d) { foreach(var p in d\"···, expected: \"NE0003\")",
+      "outcome": "Passed",
+      "seconds": 3.2206038
+    },
+    {
+      "name": "NEngine.Integration.Tests.Host.Static.Files.FilePathTests.Manifest_paths_cannot_use_root_escape_stream_or_alias(path: \"a./file\")",
+      "outcome": "Passed",
+      "seconds": 0.1198696
+    },
+    {
+      "name": "NEngine.Integration.Tests.NativeFitting.InstallationValidation.InstallationMarkerTests.RigOccupancyPrecedesOfflineAndRetainsBothDescriptions(firstOffline: False, secondOffline: False)",
+      "outcome": "Passed",
+      "seconds": 1.2580181
+    },
+    {
+      "name": "NEngine.Integration.Tests.EveStaticData.EveStaticDataRejectionTests.ExactUniqueFileSetIsRequired(change: \"duplicate\")",
+      "outcome": "Passed",
+      "seconds": 0.0257681
+    },
+    {
+      "name": "NEngine.Integration.Tests.Dogma.Segmented.SegmentedPrefixTests.Empty_qualification_preserves_original_prefix_branches(scenario: \"prefix-invalid\")",
+      "outcome": "Passed",
+      "seconds": 0.0197402
+    },
+    {
+      "name": "NEngine.Integration.Tests.NativeFitting.Input.InstanceInputRejectionTests.ItemFailuresHaveActualFieldPath(field: \"unknown\", value: \"1\", category: Capability)",
+      "outcome": "Passed",
+      "seconds": 0.0007292
+    },
+    {
+      "name": "NEngine.Integration.Tests.Host.Static.Files.FileProtocolTests.Strict_control_schema_is_reported_at_actual_field(target: \"queries\", text: \"{\\\"selections\\\":[{\\\"sourceId\\\":\\\"s\\\",\\\"effectId\\\":\"···, category: \"Schema\", field: \"$.selections[0].effectId\")",
+      "outcome": "Passed",
+      "seconds": 0.030686
+    },
+    {
+      "name": "NEngine.Integration.Tests.NativeFitting.StateValidation.DeclaredStateValidationTests.TwelveLegalAndTwoRealGyroRejectionsMatchAnalyze(name: \"caracal-heavy-example-skills\", variant: Original)",
+      "outcome": "Passed",
+      "seconds": 0.3316408
+    },
+    {
+      "name": "NEngine.Integration.Tests.Combat.CombatRecordTests.Incomplete_captures_cannot_choose_their_own_acceptance_scope(mutation: \"event-prefix\")",
+      "outcome": "Passed",
+      "seconds": 0.0268335
+    },
+    {
+      "name": "NEngine.Integration.Tests.Host.Static.Ordinary.OrdinaryBoundaryTests.InstanceFailurePrecedesApplicationAndQueries(failure: \"json\", category: Json)",
+      "outcome": "Passed",
+      "seconds": 0.0583345
+    },
+    {
+      "name": "NEngine.Integration.Tests.NativeFitting.Effects.Selectors.EveDeclarativeSelectorTests.EveryFrozenSignatureMatchesFullBindingAndEdges(effect: 6582, from: 2306, target: 118, skill: 21668, op: 6)",
+      "outcome": "Passed",
+      "seconds": 0.2535516
+    },
+    {
+      "name": "NEngine.Integration.Tests.Host.Static.Files.Explanation.ExplanationProtocolTests.Strict_protocol_keeps_original_bytes_and_fields(target: \"queries\", text: \"{\\\"selections\\\":[],\\\"queries\\\":[{\\\"itemId\\\":\\\"s\\\",\"···, category: \"Schema\", field: \"$.queries[0].allowDeclaredDefault\")",
+      "outcome": "Passed",
+      "seconds": 0.063248
+    }
+  ]
+}

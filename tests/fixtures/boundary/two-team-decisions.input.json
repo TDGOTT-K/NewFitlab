@@ -1,0 +1,41 @@
+{
+  "id": "two-team-decisions",
+  "boundariesUs": [0, 1000000],
+  "world": {
+    "seed": 102,
+    "ships": [
+      {
+        "id": "alpha-blue",
+        "team": "Z-blue",
+        "position": { "x": 100, "y": 0, "z": 0 },
+        "velocity": { "x": 0, "y": 0, "z": 0 },
+        "hitpoints": 1000,
+        "capacitor": 100,
+        "maxSpeed": 100
+      },
+      {
+        "id": "zeta-red",
+        "team": "A-red",
+        "position": { "x": 0, "y": 0, "z": 0 },
+        "velocity": { "x": 0, "y": 0, "z": 0 },
+        "hitpoints": 1000,
+        "capacitor": 100,
+        "maxSpeed": 100
+      }
+    ]
+  },
+  "controllers": {
+    "Z-blue": [
+      { "timeUs": 0, "intents": [
+        { "kind": "SetVelocity", "entityId": "alpha-blue", "commandId": "blue-move",
+          "velocity": { "x": 10, "y": 0, "z": 0 } }
+      ] }
+    ],
+    "A-red": [
+      { "timeUs": 0, "intents": [
+        { "kind": "SetVelocity", "entityId": "zeta-red", "commandId": "red-move",
+          "velocity": { "x": 20, "y": 0, "z": 0 } }
+      ] }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "manifest_sha256": "6f41b0e6ba3bff39ec113d1698bded4ce26fb9bef239792c75411c1e8745cd7d",
+  "source_head": "db7bf264c12d6cc8e570a7bd86d3032fe4ffea65",
+  "independent_review_sha256": "eb63b8830b7b0ccec4597a63c11095dfedb1c4e738d3ff5daafee15394b2350b",
+  "board_decision": 1303,
+  "approval_sha256": "3b1e60b8d30d1e77c31790b140f0baa39d7211fd29d7524d9be8b351322766ec",
+  "publication_root": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3",
+  "target": "tests/NEngine.Integration.Tests/NativeFitting/EmptyDroneBayReference/Approved/.bundle",
+  "publisher_exit_code": 0,
+  "historical_evidence_valid": true,
+  "capture_matches": null,
+  "sealed_members": 5749,
+  "cases": 9,
+  "approved": true,
+  "published": true,
+  "main_integrated": true,
+  "source_package_head": "6e1ff663bc75b370c7f11a915f2a99dbb7b42cf7",
+  "main_source_head": "1c5b03b42c6986e64d75d431b01cbc5e5e8346a0",
+  "consumer_integrated": false,
+  "accepted": false,
+  "remaining": "Independent consumer replay/corruption negatives, fixed delivery ingestion and consumer integration, full current acceptance."
+}

@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "id": "tooling-0c710b66fec7",
+  "suite": "tooling",
+  "suite_spec": {
+    "inputs": [
+      "scripts/",
+      "tests/tooling/",
+      "tools/check_source.py",
+      "tools/reference_source_policy.py",
+      "tools/run_tooling.py",
+      ".gitignore"
+    ],
+    "command": [
+      "python",
+      "tools/run_tooling.py",
+      "{out}"
+    ],
+    "timeout_seconds": 300,
+    "min_python_tests": 35
+  },
+  "head": "e9591eb61be4f31050cc212edada459eddcf520d",
+  "started_utc": 1791181597.8767512,
+  "working_tree_dirty": true,
+  "duration_seconds": 250.856,
+  "command": [
+    "python",
+    "tools/run_tooling.py",
+    "D:\\AI\\Workspaces\\NewFitlab\\evidence\\tooling-0c710b66fec7"
+  ],
+  "resource": {
+    "lane": "heavy",
+    "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\b5ee72be8a9a4f85b0677c8cd861eec3.json",
+    "wait_seconds": 0.099
+  },
+  "exit_code": 0,
+  "checks": {
+    "exit_zero": true,
+    "not_timed_out": true,
+    "inputs_unchanged": true,
+    "python_report_present": true,
+    "python_tests_executed": true,
+    "python_no_failures_or_skips": true
+  },
+  "passed": true,
+  "execution": {
+    "exit_code": 0,
+    "timed_out": false,
+    "seconds": 242.157,
+    "executable": "C:\\Main\\IT\\Python\\3.9\\python.EXE"
+  },
+  "environment": {
+    "platform": "Windows-10-10.0.22631-SP0",
+    "machine": "AMD64",
+    "python": "3.9.13 (tags/v3.9.13:6de2ca5, May 17 2022, 16:36:42) [MSC v.1929 64 bit (AMD64)]"
+  },
+  "source": {
+    "sha256": "c8309c9c52713aed3f67716b639e1d1803e3175339516a85587b4bbaeeee0061",
+    "files": {
+      ".gitignore": "3b0e9555392fe4b55083b2d3f7c27af79ca641fd198736fe87d75217e53b2437",
+      "scripts/board.py": "b022b297fdb9685bb9d4808c9712ce9f475af5377c46150f4dd1094949e1ef7f",
+      "scripts/bootstrap.py": "65cbd3f05154c7f9096c9824d8b2013374b2d652ae716704db7b36717590ac93",
+      "scripts/workboard/__init__.py": "035bc1e274d5a48c29a156a8226605de1b90a7e428b4ab759b36b7f3bf4f0a81",
+      "scripts/workboard/candidates.py": "9df3498daf4b45a8296dfa243d01c96fcb738d3cad4b1c016090fda73a171ca8",
+      "scripts/workboard/coordinator.py": "61df41642baddf1fadd504d31b9e5f07baa00beaccb90420912a14346225ce99",
+      "scripts/workboard/dependencies.py": "46c0ed97e72a21d383d0442925b5ef6b112f5f5d4da8edddb829c6e706b7567d",
+      "scripts/workboard/development.py": "9a6d78588903925eb116a481a2ed23b2ff307269072518a53543e1dc042c6f12",
+      "scripts/workboard/dispatch.py": "96ec884e68e2a8036b2900427b12fe641f43399272ac1471d10877c2586dfda2",
+      "scripts/workboard/environment.py": "75f9958426f7237a2b5bdfdcfcbbac72446c8edab288e5dcfbe62556869a346a",
+      "scripts/workboard/evidence.py": "5c22778ded8233802ccb8500e74725e8100f03b9a28fcaed7261dd2b71bbaf59",
+      "scripts/workboard/executables.py": "9fb9e16aabdb3dca3d25a53eab2ead54ddfd4ed503f51aa9c359f9dc4115db2d",
+      "scripts/workboard/flow_cli.py": "549c474279532fbfc9bea9d4966f66daeb6c157f470e647879664df135e2490a",
+      "scripts/workboard/integration.py": "81b1099abaaaa3ae4ae0e6657ddccc9cdcfb21980307b0607c06045162251a07",
+      "scripts/workboard/model.py": "e3b70766df003861000ea16f89bcaeeaee08198c0ea2579bbf97505aedab6f5e",
+      "scripts/workboard/planning.py": "beccd3e415bd3b4826eea16da8ebe07ea77ce54be08353f320630b41eb807b27",
+      "scripts/workboard/probes.py": "5801cdb049188d90e3f9672cccb950e78ad4576e7cdf3de9f00a3e408d9f727d",
+      "scripts/workboard/processes.py": "80c2bc95dc4696702c7a7ff107e86d615cc4c24dc572e41c42ef447cedf258d8",
+      "scripts/workboard/reference_assets.py": "b23a5768b1819711ee8cfeb6b0c058851f0db4e315b12715145e3fc92d608314",
+      "scripts/workboard/reference_bundle.py": "887e1b4e1fd0524bddc79c142097214243435346ab9f0f8ccd26961fa3de6837",
+      "scripts/workboard/report.py": "9f02969c7761b31534e8b912a5e266b728ea34df432140763b533142eb875d45",
+      "scripts/workboard/resources.py": "4d435dbef40307aa72d5a91f586e42ea3e5974a27134a85d856c3d9c6dbcc7ff",
+      "scripts/workboard/resume_contracts.py": "4247058c81af63059b9da3a5cb45deb1cd3c2641a45a88268fc44912e146ff74",
+      "scripts/workboard/scope.py": "9a57f6d6e0b36cdb184f6c0ae0b39c2b700ce976aa36ac8ddf7a401d966b3583",
+      "scripts/workboard/store.py": "04776238f28e3351edc8d946ca3a2e2221e136b2d2d3ec3b242c45bdbbdf8be5",
+      "scripts/workboard/throughput.py": "2f9523f67a0bbc2ea8411130dcb0368d00f8c2672157f149a820d474a27f22a0",
+      "scripts/workboard/windows_job.py": "bc06bde351eb0d540f59ca56dba54ffd27cc4b18b07684bcd107ee4950829f59",
+      "scripts/workboard/worker_control.py": "abbc5e57177eecbe959d1ca458560424f6917ad7f6dbae5aa1e2c9c86511ec80",
+      "scripts/worker_process.py": "bfe40abc83463ed8b7105a1fe388cad1fa208e9d25344b4bb9bf549108edd937",
+      "tests/tooling/support.py": "c53bb2b19f5e32293e78ffd85da62517ed1fe11baccd3b45e5b45af920216003",
+      "tests/tooling/test_acceptance_stale_proofs.py": "72a2f2cd11f588cf1ea9d77045dbb14e5b313c2a7fc96a51e680ae845c3f18a1",
+      "tests/tooling/test_asset_discovery_snapshot.py": "0558d014c870882d1e091cfe2d796607eb50e94c2624f5d94598c31f2a0701dd",
+      "tests/tooling/test_asset_inputs.py": "038931b2ef0d3de408438f0119767fcce8646095138f8490ff4b520e31551a9f",
+      "tests/tooling/test_atomic_receipts.py": "71e2c24fb16f1be1e2671b35f4953081908f257532dfb24e2e5ada1396c8084a",
+      "tests/tooling/test_board.py": "e21f44ccc32b129f742c1ec02d23d945039c00bb0d56c1595bfa83b849e3ca20",
+      "tests/tooling/test_catalog_memo.py": "5787517b0a6f3290a00a099a3398fa1b642cfd5bcf4c2ad354d9955d116050c2",
+      "tests/tooling/test_claim_evidence_scope.py": "2a85d9da19a6c28bd53cd12e7de4d899c8cd5ab3379ecea109ba51eadd0cbe90",
+      "tests/tooling/test_construction_dependencies.py": "1adc4908311a35fec30238a3d07e13025a10f17e509e375d5c26266128a47c8a",
+      "tests/tooling/test_coordinator.py": "e147134a6c462e9f27dda702d9e04904fea72991a51e4240146850e608135b65",
+      "tests/tooling/test_dependency_recovery.py": "b7380e4a8779af7fb96ae90cad00b8b4f45ea267d08cce1f9be55f1edd476e73",
+      "tests/tooling/test_development_checks.py": "728bc8254bd6e40d975c0454055f580466867b75cb2679a75ba7e891d7a0f274",
+      "tests/tooling/test_evidence.py": "f72f4afc29cf92f0fdb9adbf788e388ccee8809b5c4af2f1ebcb0b156729a764",
+      "tests/tooling/test_large_path_integration.py": "0bf011ba611ebb87147cbbd7dd88c81bce26b8521807ad46d776f320fd0eaf7b",
+      "tests/tooling/test_machine_packets.py": "04bfe0750315d282bd1ea01cae821ce82c21bbb66de415082b68e1163afb71a8",
+      "tests/tooling/test_native_executables.py": "f4672c21f8f52517bd551405bc338252092e8dc4a37bb80f8d10dacbd211d021",
+      "tests/tooling/test_read_snapshot.py": "badf71f1f342758394a8af7cab36bc027ee24045badd08fff679d1a603749ab7",
+      "tests/tooling/test_ready_lifecycle.py": "54f87f87fb76f634b50044d00155a7f45120e11c33b61fcf7e3ea2597fe2c35a",
+      "tests/tooling/test_reference_bundle.py": "4fb6af545b48b837b556d4f9eef605ae754db5795ed1900dca6d629357641f87",
+      "tests/tooling/test_reference_source_policy.py": "165efc70f40efc2158971428f933ec6407898da1f3113d01f53812890e0b540a",
+      "tests/tooling/test_reference_source_policy_mixed_tail.py": "a8cc7175aeb9a8b476229f21f932523259d1fd053a53e888aa90507089540692",
+      "tests/tooling/test_resume_contracts.py": "8abc02e9af686cc7ec8b87968b17b0c0170b9a5b1144dcca52befc0f62a8434b",
+      "tests/tooling/test_scope_evidence.py": "4aeac638d064cebe2c23954653fe5b74752a245f01c3c68edf63444b49337577",
+      "tests/tooling/test_submission_identity.py": "6fbbfab3d46afdcf76ebd2f9bd3f3507572166c89eff4fb9d12d7f275ec06a34",
+      "tests/tooling/test_throughput.py": "f27dc362f1d34772fe36e00976b0cbec976299fc82c3c33f1c37d2224d6e12bd",
+      "tests/tooling/test_transport.py": "1ae0f829b7bc35eab105bef501f9cf9406fc8f84e5d050d7b2a0b359c082f203",
+      "tests/tooling/test_worker_dependency_stop.py": "586aa06f5eb8a79c6702cbac2bd46f6d73ab1960179f66e6cf660b2758d919c5",
+      "tests/tooling/test_workflow_environment.py": "989b3d0df51f92cae06bb971bd93af872d9096e4efd95ed99d204c95caba77ed",
+      "tests/tooling/test_workflow_native_restore.py": "1d3b6658c8060b873d58f37c794c4a76fe9ab8d44a411c56b7334444c1c850e8",
+      "tests/tooling/test_workflow_planning.py": "a2fec32f88f3e77bf3c026f9bf1c65bb984b3253c26282ab534004157017ba11",
+      "tests/tooling/test_workflow_process_tree.py": "edec038c1a3b811843268f1b773e7c89ce38b7a1a47b6534ce5f789e36cb5df4",
+      "tests/tooling/test_workflow_recovery.py": "044eb871ccc6565c062b8232358fa9100a4a334ff2fb617ebaa8baa4aa0522a6",
+      "tests/tooling/test_workflow_resources.py": "5b1b545de0cbe0b2259db805774331e8966589175778e22230c1407d0ab92b0f",
+      "tools/check_source.py": "95bf69b66015d7c4315cdf9201fa3f4d4fc2b3d27f2e5c9b70d665c84e14fe60",
+      "tools/reference_source_policy.py": "53560471b48f90fc5f2b7a6b5a1bdc5fa296e553e9408c0bbbffd3b5b62b7198",
+      "tools/run_tooling.py": "54e1cd8a52b7b874370ff3dac030ca975a367cee26138ee23774575d21d39424"
+    }
+  },
+  "artifacts": {
+    "evidence/tooling-0c710b66fec7/output.log": "0fe64117f4bf79a7bef8b318e185c5f7abda73ecbc56ac3d45d0a4c37a9948b5",
+    "evidence/tooling-0c710b66fec7/python-tests.json": "6d91cf38c18c416d054a2872222155cf2c6b1d468c243c377ef461b03075f304"
+  },
+  "tests": {
+    "total": 295,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  }
+}

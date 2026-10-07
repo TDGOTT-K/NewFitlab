@@ -1,0 +1,88 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="167b56e2-ce11-47a8-aa16-25a0ec448cc5" name="23779@TDGOTT 2026-10-02 13:01:50" runUser="TDGOTT\23779" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-10-02T13:01:50.2926810+08:00" queuing="2026-10-02T13:01:50.2926815+08:00" start="2026-10-02T13:01:48.1752656+08:00" finish="2026-10-02T13:01:51.3101676+08:00" />
+  <TestSettings name="default" id="93d09b4b-198a-4a5d-a449-d18ffffecbd9">
+    <Deployment runDeploymentRoot="23779_TDGOTT_2026-10-02_13_01_50" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="3f5c6261-30a3-46bd-9547-ff0afa269f6d" testId="f6544a63-45ad-a139-3fd7-416ea2f2f3bf" testName="NEngine.Architecture.Tests.AnalyzerTests.ForbiddenPatternsProduceErrors(member: &quot;int[] F(List&lt;int&gt; x) =&gt; x.ToArray();&quot;, expected: &quot;NE0005&quot;)" computerName="TDGOTT" duration="00:00:00.1073679" startTime="2026-10-02T13:01:50.9725487+08:00" endTime="2026-10-02T13:01:51.0799816+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3f5c6261-30a3-46bd-9547-ff0afa269f6d" />
+    <UnitTestResult executionId="c3b4e625-3a82-405f-b3da-e0685e00e164" testId="9cc08050-8db6-c168-fec1-2b3610cbb96b" testName="NEngine.Architecture.Tests.AnalyzerTests.DeterministicArrayLoopIsAllowed" computerName="TDGOTT" duration="00:00:00.1219355" startTime="2026-10-02T13:01:51.0814371+08:00" endTime="2026-10-02T13:01:51.2034046+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c3b4e625-3a82-405f-b3da-e0685e00e164" />
+    <UnitTestResult executionId="a3d5ac62-e6bb-4487-9e05-6660c4b046a7" testId="e90e1a63-2144-e860-f9b7-7ee110258c32" testName="NEngine.Architecture.Tests.DependencyTests.OrdinaryProjectsCannotDisableWarningsOrHotPathAnalyzers" computerName="TDGOTT" duration="00:00:00.0088580" startTime="2026-10-02T13:01:49.5738958+08:00" endTime="2026-10-02T13:01:49.5828098+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a3d5ac62-e6bb-4487-9e05-6660c4b046a7" />
+    <UnitTestResult executionId="5588394e-ffd9-4e36-894f-fc61c0e51b65" testId="8161f82d-830d-b258-ea4e-8fcb89388079" testName="NEngine.Architecture.Tests.KernelApiTests.KernelApiMatchesReviewedSnapshot" computerName="TDGOTT" duration="00:00:00.0339942" startTime="2026-10-02T13:01:49.5216448+08:00" endTime="2026-10-02T13:01:49.5661603+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5588394e-ffd9-4e36-894f-fc61c0e51b65" />
+    <UnitTestResult executionId="66b04ebb-7ba5-4243-be93-e09df73c52fc" testId="777bd4f2-e25c-c833-c443-2e78ccce97b6" testName="NEngine.Architecture.Tests.FrozenBoundaryTests.PhaseSkeletonAnchorsMatchFrozenBoundarySourceAndRemainEvidenceOnly" computerName="TDGOTT" duration="00:00:00.2663735" startTime="2026-10-02T13:01:49.5216494+08:00" endTime="2026-10-02T13:01:49.7953726+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="66b04ebb-7ba5-4243-be93-e09df73c52fc" />
+    <UnitTestResult executionId="12f69dc2-e7f3-48aa-8201-40377cba3474" testId="407430a9-a9c1-96f2-bd4b-5ee90221a3f0" testName="NEngine.Architecture.Tests.AnalyzerTests.ForbiddenPatternsProduceErrors(member: &quot;void F() { try {} catch {} }&quot;, expected: &quot;NE0001&quot;)" computerName="TDGOTT" duration="00:00:00.0791310" startTime="2026-10-02T13:01:50.7680558+08:00" endTime="2026-10-02T13:01:50.8472287+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="12f69dc2-e7f3-48aa-8201-40377cba3474" />
+    <UnitTestResult executionId="2f75e71b-6f1e-4c1b-8fbd-b0df26495ac1" testId="816a8058-b992-759c-418e-b08947620d15" testName="NEngine.Architecture.Tests.AnalyzerTests.ForbiddenPatternsProduceErrors(member: &quot;void F(Dictionary&lt;int,int&gt; d) { foreach(var p in d&quot;···, expected: &quot;NE0003&quot;)" computerName="TDGOTT" duration="00:00:01.1176775" startTime="2026-10-02T13:01:49.5216397+08:00" endTime="2026-10-02T13:01:50.6477620+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2f75e71b-6f1e-4c1b-8fbd-b0df26495ac1" />
+    <UnitTestResult executionId="3dfec300-ff09-4c22-a408-10c30367ba43" testId="65d11519-ce42-b8d6-d085-bf35ab1deac0" testName="NEngine.Architecture.Tests.AnalyzerTests.ForbiddenPatternsProduceErrors(member: &quot;static int state;&quot;, expected: &quot;NE0002&quot;)" computerName="TDGOTT" duration="00:00:00.1171511" startTime="2026-10-02T13:01:50.6497596+08:00" endTime="2026-10-02T13:01:50.7669726+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3dfec300-ff09-4c22-a408-10c30367ba43" />
+    <UnitTestResult executionId="00f63803-800a-4107-8f0c-4bf46342770d" testId="e20cb0a1-aac4-95c4-e59b-aad24c45e3c1" testName="NEngine.Architecture.Tests.AnalyzerTests.ForbiddenPatternsProduceErrors(member: &quot;bool F(string x) =&gt; x == \&quot;active\&quot;;&quot;, expected: &quot;NE0004&quot;)" computerName="TDGOTT" duration="00:00:00.1243282" startTime="2026-10-02T13:01:50.8475281+08:00" endTime="2026-10-02T13:01:50.9718862+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="00f63803-800a-4107-8f0c-4bf46342770d" />
+    <UnitTestResult executionId="58085add-dc2c-4be5-8b09-b8ccb6cccf61" testId="e689bacf-fa99-87c1-b620-2e4759b3e7d1" testName="NEngine.Architecture.Tests.DependencyTests.ProjectsFollowDeclaredLayerDirectionAndAllAreInSolution" computerName="TDGOTT" duration="00:00:00.0369603" startTime="2026-10-02T13:01:49.5216383+08:00" endTime="2026-10-02T13:01:49.5661691+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="58085add-dc2c-4be5-8b09-b8ccb6cccf61" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="NEngine.Architecture.Tests.AnalyzerTests.ForbiddenPatternsProduceErrors(member: &quot;bool F(string x) =&gt; x == \&quot;active\&quot;;&quot;, expected: &quot;NE0004&quot;)" storage="d:\ai\workspaces\newfitlab\tests\nengine.architecture.tests\bin\release\net10.0\nengine.architecture.tests.dll" id="e20cb0a1-aac4-95c4-e59b-aad24c45e3c1">
+      <Execution id="00f63803-800a-4107-8f0c-4bf46342770d" />
+      <TestMethod codeBase="D:\AI\Workspaces\NewFitlab\tests\NEngine.Architecture.Tests\bin\Release\net10.0\NEngine.Architecture.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="NEngine.Architecture.Tests.AnalyzerTests" name="ForbiddenPatternsProduceErrors" />
+    </UnitTest>
+    <UnitTest name="NEngine.Architecture.Tests.DependencyTests.ProjectsFollowDeclaredLayerDirectionAndAllAreInSolution" storage="d:\ai\workspaces\newfitlab\tests\nengine.architecture.tests\bin\release\net10.0\nengine.architecture.tests.dll" id="e689bacf-fa99-87c1-b620-2e4759b3e7d1">
+      <Execution id="58085add-dc2c-4be5-8b09-b8ccb6cccf61" />
+      <TestMethod codeBase="D:\AI\Workspaces\NewFitlab\tests\NEngine.Architecture.Tests\bin\Release\net10.0\NEngine.Architecture.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="NEngine.Architecture.Tests.DependencyTests" name="ProjectsFollowDeclaredLayerDirectionAndAllAreInSolution" />
+    </UnitTest>
+    <UnitTest name="NEngine.Architecture.Tests.AnalyzerTests.ForbiddenPatternsProduceErrors(member: &quot;static int state;&quot;, expected: &quot;NE0002&quot;)" storage="d:\ai\workspaces\newfitlab\tests\nengine.architecture.tests\bin\release\net10.0\nengine.architecture.tests.dll" id="65d11519-ce42-b8d6-d085-bf35ab1deac0">
+      <Execution id="3dfec300-ff09-4c22-a408-10c30367ba43" />
+      <TestMethod codeBase="D:\AI\Workspaces\NewFitlab\tests\NEngine.Architecture.Tests\bin\Release\net10.0\NEngine.Architecture.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="NEngine.Architecture.Tests.AnalyzerTests" name="ForbiddenPatternsProduceErrors" />
+    </UnitTest>
+    <UnitTest name="NEngine.Architecture.Tests.AnalyzerTests.ForbiddenPatternsProduceErrors(member: &quot;int[] F(List&lt;int&gt; x) =&gt; x.ToArray();&quot;, expected: &quot;NE0005&quot;)" storage="d:\ai\workspaces\newfitlab\tests\nengine.architecture.tests\bin\release\net10.0\nengine.architecture.tests.dll" id="f6544a63-45ad-a139-3fd7-416ea2f2f3bf">
+      <Execution id="3f5c6261-30a3-46bd-9547-ff0afa269f6d" />
+      <TestMethod codeBase="D:\AI\Workspaces\NewFitlab\tests\NEngine.Architecture.Tests\bin\Release\net10.0\NEngine.Architecture.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="NEngine.Architecture.Tests.AnalyzerTests" name="ForbiddenPatternsProduceErrors" />
+    </UnitTest>
+    <UnitTest name="NEngine.Architecture.Tests.FrozenBoundaryTests.PhaseSkeletonAnchorsMatchFrozenBoundarySourceAndRemainEvidenceOnly" storage="d:\ai\workspaces\newfitlab\tests\nengine.architecture.tests\bin\release\net10.0\nengine.architecture.tests.dll" id="777bd4f2-e25c-c833-c443-2e78ccce97b6">
+      <Execution id="66b04ebb-7ba5-4243-be93-e09df73c52fc" />
+      <TestMethod codeBase="D:\AI\Workspaces\NewFitlab\tests\NEngine.Architecture.Tests\bin\Release\net10.0\NEngine.Architecture.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="NEngine.Architecture.Tests.FrozenBoundaryTests" name="PhaseSkeletonAnchorsMatchFrozenBoundarySourceAndRemainEvidenceOnly" />
+    </UnitTest>
+    <UnitTest name="NEngine.Architecture.Tests.DependencyTests.OrdinaryProjectsCannotDisableWarningsOrHotPathAnalyzers" storage="d:\ai\workspaces\newfitlab\tests\nengine.architecture.tests\bin\release\net10.0\nengine.architecture.tests.dll" id="e90e1a63-2144-e860-f9b7-7ee110258c32">
+      <Execution id="a3d5ac62-e6bb-4487-9e05-6660c4b046a7" />
+      <TestMethod codeBase="D:\AI\Workspaces\NewFitlab\tests\NEngine.Architecture.Tests\bin\Release\net10.0\NEngine.Architecture.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="NEngine.Architecture.Tests.DependencyTests" name="OrdinaryProjectsCannotDisableWarningsOrHotPathAnalyzers" />
+    </UnitTest>
+    <UnitTest name="NEngine.Architecture.Tests.AnalyzerTests.ForbiddenPatternsProduceErrors(member: &quot;void F(Dictionary&lt;int,int&gt; d) { foreach(var p in d&quot;···, expected: &quot;NE0003&quot;)" storage="d:\ai\workspaces\newfitlab\tests\nengine.architecture.tests\bin\release\net10.0\nengine.architecture.tests.dll" id="816a8058-b992-759c-418e-b08947620d15">
+      <Execution id="2f75e71b-6f1e-4c1b-8fbd-b0df26495ac1" />
+      <TestMethod codeBase="D:\AI\Workspaces\NewFitlab\tests\NEngine.Architecture.Tests\bin\Release\net10.0\NEngine.Architecture.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="NEngine.Architecture.Tests.AnalyzerTests" name="ForbiddenPatternsProduceErrors" />
+    </UnitTest>
+    <UnitTest name="NEngine.Architecture.Tests.AnalyzerTests.DeterministicArrayLoopIsAllowed" storage="d:\ai\workspaces\newfitlab\tests\nengine.architecture.tests\bin\release\net10.0\nengine.architecture.tests.dll" id="9cc08050-8db6-c168-fec1-2b3610cbb96b">
+      <Execution id="c3b4e625-3a82-405f-b3da-e0685e00e164" />
+      <TestMethod codeBase="D:\AI\Workspaces\NewFitlab\tests\NEngine.Architecture.Tests\bin\Release\net10.0\NEngine.Architecture.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="NEngine.Architecture.Tests.AnalyzerTests" name="DeterministicArrayLoopIsAllowed" />
+    </UnitTest>
+    <UnitTest name="NEngine.Architecture.Tests.KernelApiTests.KernelApiMatchesReviewedSnapshot" storage="d:\ai\workspaces\newfitlab\tests\nengine.architecture.tests\bin\release\net10.0\nengine.architecture.tests.dll" id="8161f82d-830d-b258-ea4e-8fcb89388079">
+      <Execution id="5588394e-ffd9-4e36-894f-fc61c0e51b65" />
+      <TestMethod codeBase="D:\AI\Workspaces\NewFitlab\tests\NEngine.Architecture.Tests\bin\Release\net10.0\NEngine.Architecture.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="NEngine.Architecture.Tests.KernelApiTests" name="KernelApiMatchesReviewedSnapshot" />
+    </UnitTest>
+    <UnitTest name="NEngine.Architecture.Tests.AnalyzerTests.ForbiddenPatternsProduceErrors(member: &quot;void F() { try {} catch {} }&quot;, expected: &quot;NE0001&quot;)" storage="d:\ai\workspaces\newfitlab\tests\nengine.architecture.tests\bin\release\net10.0\nengine.architecture.tests.dll" id="407430a9-a9c1-96f2-bd4b-5ee90221a3f0">
+      <Execution id="12f69dc2-e7f3-48aa-8201-40377cba3474" />
+      <TestMethod codeBase="D:\AI\Workspaces\NewFitlab\tests\NEngine.Architecture.Tests\bin\Release\net10.0\NEngine.Architecture.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="NEngine.Architecture.Tests.AnalyzerTests" name="ForbiddenPatternsProduceErrors" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="f6544a63-45ad-a139-3fd7-416ea2f2f3bf" executionId="3f5c6261-30a3-46bd-9547-ff0afa269f6d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9cc08050-8db6-c168-fec1-2b3610cbb96b" executionId="c3b4e625-3a82-405f-b3da-e0685e00e164" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e90e1a63-2144-e860-f9b7-7ee110258c32" executionId="a3d5ac62-e6bb-4487-9e05-6660c4b046a7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8161f82d-830d-b258-ea4e-8fcb89388079" executionId="5588394e-ffd9-4e36-894f-fc61c0e51b65" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="777bd4f2-e25c-c833-c443-2e78ccce97b6" executionId="66b04ebb-7ba5-4243-be93-e09df73c52fc" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="407430a9-a9c1-96f2-bd4b-5ee90221a3f0" executionId="12f69dc2-e7f3-48aa-8201-40377cba3474" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="816a8058-b992-759c-418e-b08947620d15" executionId="2f75e71b-6f1e-4c1b-8fbd-b0df26495ac1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="65d11519-ce42-b8d6-d085-bf35ab1deac0" executionId="3dfec300-ff09-4c22-a408-10c30367ba43" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e20cb0a1-aac4-95c4-e59b-aad24c45e3c1" executionId="00f63803-800a-4107-8f0c-4bf46342770d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e689bacf-fa99-87c1-b620-2e4759b3e7d1" executionId="58085add-dc2c-4be5-8b09-b8ccb6cccf61" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="10" executed="10" passed="10" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.12)&#xD;
+[xUnit.net 00:00:00.22]   Discovering: NEngine.Architecture.Tests&#xD;
+[xUnit.net 00:00:00.46]   Discovered:  NEngine.Architecture.Tests&#xD;
+[xUnit.net 00:00:00.66]   Starting:    NEngine.Architecture.Tests&#xD;
+[xUnit.net 00:00:02.42]   Finished:    NEngine.Architecture.Tests (ID = '4b49ca2f10091a0275ce398e65a63bb86d9d409e93bd31d00ff442be3ac6ee58')&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

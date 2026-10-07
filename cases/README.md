@@ -1,0 +1,91 @@
+# 案例库格式
+
+总体设计见 `docs/ARCHITECTURE.md` 第 9 节。本页规定各类文件的格式，采集脚本和 `ne check` 都按这里读写。
+
+## 静态配装案例 `cases/fits/<id>.json`
+
+```json
+{
+  "id": "kb-582-bantam",
+  "source": "zkillboard inferred fit, kb-representative-fits-v1",
+  "eft": "[Bantam, Name]\nDamage Control II\n...",
+  "skills": "all5",
+  "states": { "high:0": "active" }
+}
+```
+
+- `id`：文件名，只用小写字母、数字和连字符。
+- `eft`：标准 EFT 文本，Pyfa、旧引擎和新引擎都从它导入。
+- `skills`：现在只有 `all5`（全部技能 5 级）。以后加具体技能档案时再扩展。
+- `states`：可选；未写的模块默认 online，能激活的不自动激活。键是物品路径（见下）。
+- 需要 EFT 表达不了的输入（深渊变异、增效剂副作用、舰队加成）时，再加字段，先改本页。
+
+## 物品路径
+
+三方（Pyfa、旧引擎、新引擎）用同一套路径标识物品：
+
+| 路径 | 物品 |
+|---|---|
+| `ship` | 舰体 |
+| `char` | 角色 |
+| `low:0`、`med:2`、`high:1`、`rig:0`、`sub:0` | 该类槽位的第 n 个模块，按 EFT 里的出现顺序，从 0 起 |
+| `high:1/charge` | 该模块装填的弹药 |
+| `drone:0` | 第 n 组无人机，按 EFT 顺序 |
+| `implant:0`、`booster:0` | 植入体、增效剂，按 EFT 顺序 |
+
+## 参考输出 `cases/ref/<source>/<id>.json`
+
+`<source>` 是 `pyfa` 或 `legacy`。
+
+```json
+{
+  "case": "kb-582-bantam",
+  "generator": { "tool": "pyfa", "version": "v2.68.0", "data": "..." },
+  "items": {
+    "ship": { "263": 1250.0, "265": 300.5 },
+    "low:0": { "...": 0.0 }
+  },
+  "stats": { "ehp.omni": 4321.5 }
+}
+```
+
+- `items`：每个物品经过全部修饰后的属性值，键是属性 ID 的十进制字符串。
+  数值按 JSON double 原样写出，不四舍五入。只写参考实际算出的属性，不补默认值。
+- `stats`：派生数值，名称取自下表。参考算不出的统计量不写，不写 null。
+- `generator.data`：参考所用静态数据的版本标识（Pyfa 数据版本或 SDE build）。
+- `dataMismatch`：可选数组，每条为
+  `{ "type": <typeId>, "attribute": <attributeId>, "pyfa": <基础值>, "sde": <基础值> }`。
+  对比 Pyfa 与 SDE 3503375 的基础属性，包含质量、容量、体积、半径，尚未应用配装修饰。
+  单边未显式写出的属性采用该数据源的属性默认值；连属性定义也不存在时写 null。
+  同一类型在案例内去重，包含 EFT 货舱物品；没有差异时省略字段。
+- Pyfa 的角色没有独立属性字典，`items.char` 输出空对象；技能效果仍按内置 All 5 角色应用。
+- Pyfa 采集先运行 `tools/capture/pyfa/setup.ps1`，再用
+  `.tools/pyfa-venv/Scripts/python.exe tools/capture/pyfa/capture.py --all`。
+  空 EFT 或缺少变异数据的案例失败，不生成参考；eos 原始错误日志保存在
+  `.tools/pyfa-venv/capture-eos.log`，保留 Pyfa 对未实现效果使用空处理器的行为。
+- 文件由 `tools/capture/` 下的脚本生成，不手改。
+
+## 统计量名称
+
+先只定下面这些；新增统计量时先在这里加一行，写清定义。
+
+| 名称 | 定义 |
+|---|---|
+| `cpu.used` / `cpu.total` | 已用 / 总 CPU |
+| `pg.used` / `pg.total` | 已用 / 总能量栅格 |
+| `calibration.used` / `calibration.total` | 已用 / 总校准值 |
+| `hp.shield` / `hp.armor` / `hp.hull` | 各层 HP |
+| `resist.<layer>.<em\|thermal\|kinetic\|explosive>` | 抗性，0～1 |
+| `ehp.omni` | 四种伤害各 25% 时三层 EHP 之和 |
+| `cap.capacity` / `cap.recharge_s` | 电容容量 / 回充时间（秒） |
+| `speed.max` | 最大速度（m/s），按当前模块状态 |
+| `align_s` | 起跳时间（秒），未取整 |
+| `signature` | 信号半径（m） |
+| `lock.range` / `lock.scanres` / `lock.max_targets` | 锁定距离 / 扫描分辨率 / 最大锁定数 |
+
+DPS、电容稳定性、持续坦度这类有多种口径的统计量，等第一批属性比对跑通后再定义，避免口径争论。
+
+## 判定表与容差
+
+- `cases/DEVIATIONS.md`：一行一条，`| 机制或属性 | 采用 | 依据 |`。
+- `cases/tolerance.json`：`{ "default": 1e-9, "overrides": { "<统计量或属性ID>": { "rel": 1e-6, "why": "..." } } }`。

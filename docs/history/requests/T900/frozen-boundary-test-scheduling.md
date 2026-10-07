@@ -1,0 +1,25 @@
+# 冻结公开边界测试的执行隔离
+
+主控按T900处理完整验证中的真实调度问题，不变更原参考、边界、字段、逐位或超时断言。
+main b79c5c0的dotnet-96d492940070真实637.121秒失败：2339项执行，2338通过、1失败、零跳过。
+唯一失败是ProjectionCoverageTests的Nested_payloads反例，28.008秒方法耗时，
+在CatalogFixtures.CaptureFresh的原DifferentialRun十秒边界预算处抛TimeoutException。
+不是外层900秒超时，也不是数值差分。原回执、日志、三TRX及整个作业结束身份保留。
+
+未改源的同程序集定向probe0077dbed8a334a62a86e62ee603c2b2c真实5.782秒完成，
+原ProjectionCoverageTests四项全部执行并通过。该链调用原raw Core仿真，
+不调用新增Kernel标量算术；源码/参考/原五与十秒限时均未变。完整测试同时并行执行大量
+静态参考源码/数据构建与序列化，定向与整套的耗时差说明此限时对并行资源竞争敏感；
+尚不能仅靠这两次观察把具体耗时全部归因于CPU、GC或磁盘。
+
+最窄修正只给这一个测试类追加独立xUnit collection及DisableParallelization。
+四个原测试在并行collection结束后串行执行，全部105字段、七嵌套叶、十三必需集合和
+累计事件断言及每fixture原时间预算继续执行。其它测试、生产、oracle、manifest、
+DifferentialRun以及容差不改；这不是扩大预算或把失败追认为通过。
+新增collection只影响验证调度，不是产品性能证据。完整build/dotnet必须按当前源码重验，
+零失败、零跳过、原测试身份与当前证据成立后才accept。若仍失败停止该修复路线并保留证据。
+
+当前main修正后build-a795b656e73f真实16.488秒、零警告错误；
+dotnet-472a99c18ae4真实656.649秒，2339/2339实际Passed，三TRX10/2186/143，零失败跳过。
+原四ProjectionCoverage身份与所有断言实际执行；失败96及未改源定向0077不改写。
+工具回归166/166的原输入保持，当前性与完整产物哈希由board及主控独核。

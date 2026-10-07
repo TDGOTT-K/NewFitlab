@@ -1,0 +1,282 @@
+# Frozen reading windows
+
+Source: src/NEngine.Core/Dogma/EveFitting.cs
+Commit: d45e7547f6daba2a9d94707ac30d85b2e60b59c8
+Source SHA-256: e2e514aa649c1547957e8ea673a9acf9b27713d79ac77245732bae566a06ed16
+Source Git blob: 26e934078ff1b80c2de4f77cb3894f00c920b731
+
+# Lines 1-40
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using NEngine.Core.Data;
+using NEngine.Core.Fitting;
+
+namespace NEngine.Core.Dogma;
+
+public sealed record EveFitItem
+{
+    public EveItemMutation? Mutation { get; init; }
+    public required string Id { get; init; }
+    public int TypeId { get; init; }
+    public int? ChargeTypeId { get; init; }
+    public int SlotIndex { get; init; }
+    public bool Online { get; init; } = true;
+    public bool Active { get; init; }
+    public bool Overheated { get; init; }
+}
+public sealed record EveFitRequest
+{
+    public EveFitInventory? Inventory { get; init; }
+    public int SchemaVersion { get; init; } = 1;
+    public required string Id { get; init; }
+    public required int BuildNumber { get; init; }
+    public string? Name { get; init; }
+    public List<string> Tags { get; init; } = [];
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)]
+    public string? Notes { get; init; }
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)]
+    public string? FolderId { get; init; }
+    public required int ShipTypeId { get; init; }
+    public int? TacticalModeTypeId { get; init; }
+    public required string OmittedSkills { get; init; }
+    public Dictionary<int, int> Skills { get; init; } = [];
+    public List<EveFitItem> Items { get; init; } = [];
+    public List<EveFitSubsystem> Subsystems { get; init; } = [];
+    public List<EveFitDrone> Drones { get; init; } = [];
+    public List<EveFitFighter> Fighters { get; init; } = [];
+    public List<EveFitImplant> Implants { get; init; } = [];
+    public List<EveFitBooster> Boosters { get; init; } = [];
+
+# Lines 241-446
+        =>CompileCore(request,null,true);
+    private EveCompiledFit CompileCore(EveFitRequest request,EveMetricContext? metricContext,bool allowResourceOverflow)
+    {
+        if(metricContext?.AreaEffectMode is not null)throw new EngineException("EVE_COMPILE_STATIC_CONTEXT","Assumed self reception cannot grant runtime graph admission.");
+        if(metricContext?.ReactiveArmorMode is not null)throw new EngineException("EVE_COMPILE_STATIC_CONTEXT","Initial reactive armor is a static query assumption, not a runtime graph state.");
+        if(metricContext?.CommandBurstSources is {Count:>0})throw new EngineException("EVE_COMPILE_STATIC_CONTEXT","Assumed static command burst reception cannot grant runtime graph admission.");
+        if(metricContext?.PhenomenaSources is {Count:>0})throw new EngineException("EVE_COMPILE_STATIC_CONTEXT","Assumed phenomena reception cannot grant runtime graph admission.");
+        if(metricContext?.EcmSources is {Count:>0})throw new EngineException("EVE_COMPILE_STATIC_CONTEXT","Fixed-target ECM probability is static query context, not runtime graph state.");
+        if(metricContext?.RemoteRepairSources is {Count:>0}||metricContext?.RemoteRepairDroneSources is {Count:>0})throw new EngineException("EVE_COMPILE_STATIC_CONTEXT","Received remote repair rates are static query context, not runtime delivery.");
+        if(metricContext?.RemoteTrackingSources is {Count:>0} || metricContext?.WeaponDisruptionSources is {Count:>0})throw new EngineException("EVE_COMPILE_STATIC_CONTEXT","Weapon interaction overlays are static-analysis context, not runtime graph state.");
+        if(metricContext?.RemoteSensorSources is {Count:>0}||metricContext?.SensorDampeningSources is {Count:>0}||metricContext?.EwarSources is {Count:>0})
+            throw new EngineException("EVE_COMPILE_STATIC_CONTEXT","Incoming sensor and EWAR effects are static query assumptions, not runtime graph state.");
+        DogmaGraph? graph=null;
+        var analysis=AnalyzeCore(request,metricContext,g=>graph=g);
+        if(!analysis.StaticCoverageComplete||analysis.Errors.Count!=0||!allowResourceOverflow&&analysis.Warnings.Any(w=>w.Code=="RESOURCE_EXCEEDED"))
+            throw new EngineException("EVE_COMPILE_COVERAGE","Only admitted, resource-valid fixed fitting graphs can be compiled.");
+        return new(graph!,analysis,new(store.Manifest.Source.BuildNumber,store.Manifest.Source.Sha256,store.Manifest.IndexSha256,RuleVersion));
+    }
+    private EveFitAnalysis AnalyzeCore(EveFitRequest request,EveMetricContext? metricContext,Action<DogmaGraph>? capture)
+    {
+        request=Wire.Clone(request);
+        static void Collection<T>(IReadOnlyList<T>? values,string path,int maximum,string code="EVE_FIT_INPUT"){
+            if(values is null||values.Count>maximum)throw new EngineException(code,"Use an explicit non-null collection with at most "+maximum+" entries.",new(FieldPath:path));
+            for(var i=0;i<values.Count;i++)if(values[i] is null)throw new EngineException(code,"Collection entries must not be null.",new(FieldPath:path+"/"+i));
+        }
+        Collection(request.Items,"/items",128);Collection(request.Drones,"/drones",128);
+        Collection(request.Fighters,"/fighters",128);Collection(request.Implants,"/implants",32);Collection(request.Boosters,"/boosters",32);
+        EveBoosters.ValidateInput(request.Boosters);
+        Collection(request.Subsystems,"/subsystems",4,"EVE_SUBSYSTEM_INPUT");Collection(request.Tags,"/tags",32,"EVE_FIT_METADATA");
+        if(request.Skills is null||request.Skills.Count>1000)throw new EngineException("EVE_FIT_INPUT","Use an explicit non-null skill map with at most 1000 entries.",new(FieldPath:"/skills"));
+        for(var i=0;i<request.Fighters.Count;i++){
+            var fighter=request.Fighters[i];var path="/fighters/"+i+"/memberIds";
+            if(fighter.MemberIds is null||fighter.MemberIds.Count is <1 or >12||fighter.MemberIds.Distinct(StringComparer.Ordinal).Count()!=fighter.MemberIds.Count)
+                throw new EngineException("EVE_FIGHTER_MEMBERS","One to twelve distinct, stable member identities required.",new(path,fighter.TypeId,fighter.Id));
+            for(var j=0;j<fighter.MemberIds.Count;j++){
+                try{FittingCompiler.CheckId(fighter.MemberIds[j]);}
+                catch(EngineException e) when(e.Code=="INVALID_ID"){
+                    throw new EngineException(e.Code,e.Message,new(path+"/"+j,fighter.TypeId,fighter.Id));
+                }
+            }
+        }
+        for(var i=0;i<request.Items.Count;i++)MutationShape(request.Items[i].Mutation,"/items/"+i+"/mutation",request.Items[i].TypeId,request.Items[i].Id);
+        for(var i=0;i<request.Drones.Count;i++)MutationShape(request.Drones[i].Mutation,"/drones/"+i+"/mutation",request.Drones[i].TypeId,request.Drones[i].Id);
+        if(request.Inventory is {} inputInventory){
+            Collection(inputInventory.Cargo,"/inventory/cargo",512,"FIT_INVENTORY_INPUT");
+            Collection(inputInventory.Magazines,"/inventory/magazines",128,"FIT_INVENTORY_INPUT");
+            Collection(inputInventory.Crystals,"/inventory/crystals",512,"FIT_INVENTORY_INPUT");
+            if(inputInventory.SpecialHolds is {} specialHolds){
+                Collection(specialHolds,"/inventory/specialHolds",3,"FIT_INVENTORY_SPECIAL_HOLD");
+                for(var i=0;i<specialHolds.Count;i++)Collection(specialHolds[i].Cargo,"/inventory/specialHolds/"+i+"/cargo",512,"FIT_INVENTORY_SPECIAL_HOLD");
+            }
+            if(inputInventory.SpareModules is {} spareModules){
+                Collection(spareModules,"/inventory/spareModules",128,"FIT_INVENTORY_INPUT");
+                for(var i=0;i<spareModules.Count;i++)MutationShape(spareModules[i].Mutation,"/inventory/spareModules/"+i+"/mutation",spareModules[i].TypeId,spareModules[i].Id);
+            }
+        }
+        static void MutationShape(EveItemMutation? mutation,string path,int typeId,string id){
+            if(mutation is not null&&mutation.Attributes is null)
+                throw new EngineException("EVE_MUTATION_INPUT","Versioned finite absolute rolled attributes required.",new(path+"/attributes",typeId,id));
+        }
+        var context=(metricContext??new EveMetricContext()).Normalize();
+        if (request.SchemaVersion != 1 || request.BuildNumber != store.Manifest.Source.BuildNumber
+            || request.OmittedSkills != "untrained"
+            || request.Skills.Any(s => s.Value is < 0 or > 5)) throw new EngineException("EVE_FIT_INPUT", "Use a pinned build and explicit untrained policy for omitted skills.");
+        FittingCompiler.CheckId(request.Id);
+        EveFitMetadata.Validate(request);
+        if(request.Name is not null&&(string.IsNullOrWhiteSpace(request.Name)||request.Name.Length>120)
+            ||request.Tags.Count>32||request.Tags.Distinct().Count()!=request.Tags.Count||request.Tags.Any(t=>string.IsNullOrWhiteSpace(t)||t.Length>80))
+            throw new EngineException("EVE_FIT_METADATA","Invalid display name or tags.");
+        var identities=request.Items.Select(i=>i.Id).Concat(request.Drones.Select(i=>i.Id)).Concat(request.Fighters.Select(i=>i.Id)).Concat(request.Implants.Select(i=>i.Id)).Concat(request.Boosters.Select(i=>i.Id)).ToArray();
+        identities=identities.Concat(request.Subsystems.Select(s=>s.Id)).ToArray();
+        if (identities.Distinct().Count()!=identities.Length) throw new EngineException("INSTANCE_ID", "Repeated fitting instance.");
+        var definitions = EveSourceTemplates.For(store).Definitions(()=>EveDogmaAttributes.Load(store));
+        var graph = new DogmaGraph { Definitions = definitions };
+        var active = new Dictionary<string,bool>();
+        graph.Items.Add(new() { Id="pilot",OwnerId="pilot",ShipId="ship",Attributes=new(){[192]=EveTargetCounts.CharacterBase(store,graph),[1267]=EveCharacter.Base(store,graph,1267),[1277]=EveCharacter.Base(store,graph,1277),[458]=EveCharacter.Base(store,graph,458)} });
+        var source = store.Manifest.Source;
+        var result = new EveFitAnalysis { BuildNumber=source.BuildNumber,SourceSha256=source.Sha256,FitHash=Wire.Hash(request),MetricContext=context };
+        var ship = Add("ship",request.ShipTypeId,"pilot",true,false,false);
+        if (ship.CategoryId != 6) throw new EngineException("EVE_SHIP_CATEGORY", "A ship hull is required.");
+        try{EveSubsystems.ValidateHull(store,ship,request.Subsystems);}
+        catch(EngineException e) when(e.Code=="EVE_SUBSYSTEM_REQUIRED" && request.Subsystems.Count<4){
+            result.Errors.Add(new(e.Code,e.Message,"ship"));
+        }
+        var subsystemSlots=new HashSet<int>();
+        foreach(var input in request.Subsystems){
+            FittingCompiler.CheckId(input.Id);
+            var node=Add("subsystem."+input.Id,input.TypeId,"ship",true,false,false);
+            result.Subsystems.Add(EveSubsystems.Validate(store,ship,node,input.Id,subsystemSlots));
+        }
+        EveTacticalModes.Validate(store,ship,request.TacticalModeTypeId);
+        if(request.TacticalModeTypeId is int modeType)Add("mode",modeType,"ship",true,false,false);
+        var modules = new Dictionary<string, (EveFitItem Input, DogmaItem Node, int[] Effects)>();
+        foreach (var item in request.Items)
+        {
+            FittingCompiler.CheckId(item.Id);
+            if (item.SlotIndex < 0 || item.SlotIndex > 31 || item.Overheated && !item.Online || item.Active && !item.Online)
+                throw new EngineException("EVE_ITEM_STATE", item.Id);
+            var module = Add("module."+item.Id,item.TypeId,"ship",item.Online,item.Active,item.Overheated);
+            if (module.CategoryId != 7) throw new EngineException("EVE_MODULE_CATEGORY", item.Id);
+            if(EveHullInstallation.Check(graph,ship,module,item.Id,request.Items.IndexOf(item)) is {} hullIssue)result.Errors.Add(hullIssue);
+            if(module.GroupId==589)EveDeployedProbeLoading.ValidateHull(graph,module,ship);
+            if(item.Mutation is null&&store.Read("types",item.TypeId).TryGetProperty("isDynamicType",out var dynamic)&&dynamic.ValueKind==JsonValueKind.True)
+                throw new EngineException("EVE_MUTATION_REQUIRED","A dynamic module type requires its original item, mutaplasmid and complete rolled values.");
+            if(item.Mutation is not null)result.Mutations.Add(item.Id,EveMutations.Apply(store,module,item));
+            var effects = Effects(module).Select(e => SdeCompiler.Integer(e,"effectID")).ToArray();
+            if(item.Active||item.Overheated){
+                var stateDiscovery=EveModuleConfigurations.Describe(store,item.TypeId,module.GroupId);
+                if(item.Active&&stateDiscovery.States["active"].State=="not_applicable")
+                    result.Errors.Add(new("MODULE_ACTIVE_NOT_APPLICABLE","Requested Active on a module with no declared activation effect.",item.Id));
+                if(item.Active&&stateDiscovery.States["active"].State=="unknown")
+                    result.Errors.Add(new("MODULE_ACTIVE_STATE_UNRESOLVED","Requested Active has ambiguous or unresolved activation metadata.",item.Id));
+                if(item.Overheated&&stateDiscovery.States["overheated"].State=="not_applicable")
+                    result.Errors.Add(new("MODULE_OVERHEAT_NOT_APPLICABLE","Requested Overheated on a module with no declared overload effect.",item.Id));
+            }
+            modules.Add(item.Id,(item,module,effects));
+            if (item.ChargeTypeId is int chargeId)
+            {
+                var charge = Add("charge."+item.Id,chargeId,module.Id,item.Online,item.Active,item.Overheated);
+                if (charge.CategoryId != 8) throw new EngineException("EVE_CHARGE_CATEGORY", item.Id);
+                module.OtherId=charge.Id; charge.OtherId=module.Id;
+                if(EveDefenderStock.Candidate(module,charge))EveDefenderStock.ValidatePair(store,module,charge);
+                else if(effects.Any(EveDisruption.Recognized))EveDisruption.ValidateScript(store,graph,module,charge,effects.First(EveDisruption.Recognized));
+                else if(effects.Any(EveSensorBoost.Recognized)||effects.Any(EveLocalSensorBoost.Recognized))EveSensorBoost.ValidateScript(store,graph,module,charge);
+                else if(effects.Any(EveTrackingScripts.Recognized))EveTrackingScripts.ValidatePair(store,module,charge);
+                else if(EveFlexScripts.Group(module.GroupId))EveFlexScripts.ValidatePair(store,module,charge);
+                else if(module.GroupId==4807)EveBreacherPodLoading.ValidatePair(store,module,charge);
+                else if(module.GroupId==862)EveBombInputs.ValidatePair(store,graph,module,charge);
+                else if(module.GroupId==76)EveCapacitorInjector.ValidatePair(store,module,charge);
+                else if(EveAncillaryRepairs.Group(module.GroupId))EveAncillaryRepairs.ValidatePair(store,module,charge);
+                else if(module.GroupId==899)EveFocusedInterdiction.ValidatePair(store,module,charge);
+                else if(module.GroupId==1770)EveCommandBurst.ValidateSourcePair(store,module,charge);
+                else if(module.GroupId==481)EveProbeLoading.ValidatePair(store,module,charge);
+                else if(module.GroupId==589)EveDeployedProbeLoading.ValidatePair(store,module,charge);
+                else if(module.GroupId==483)MiningCrystals.ValidatePair(store,module,charge);
+                else EveWeaponBaseline.Analyze(store,item.TypeId,chargeId); // Weapon ammunition admission, never the final fit value.
+            }
+        }
+        // Fitting activation is a declared state, not a guarantee of runtime fuel/payment.
+        // An active compressor still needs an active industrial core on this same fitted ship.
+        var activeIndustrialCore=modules.Values.Any(m=>m.Input.Online&&m.Input.Active&&m.Node.GroupId==515&&m.Effects.Any(e=>e is 4575 or 8119));
+        foreach(var m in modules.Values.Where(m=>m.Input.Online&&m.Input.Active&&m.Node.GroupId==4174&&m.Effects.Contains(EveCompressor.EffectId)))
+            if(m.Node.Attributes.TryGetValue(3265,out var requirement)&&requirement.Value==1&&!activeIndustrialCore)
+                result.Errors.Add(new("COMPRESSOR_ACTIVE_CORE_REQUIRED","Active compressor requires an active industrial core on the fitted ship.",m.Input.Id){Details=new("/items/"+request.Items.IndexOf(m.Input)+"/active",m.Input.TypeId,m.Input.Id,Dependencies:[m.Node.Id+"/3265"])});
+        var drones=new Dictionary<string,(EveFitDrone Input,DogmaItem Node)>();
+        var utilityDrones=new Dictionary<string,EveDroneRole>();
+        foreach(var input in request.Drones){
+            // Controlled drones are owner-scoped entities, not modules fitted at ship location.
+            // ShipId retains the carrier binding; inventory/deployment resources are explicit below.
+            // This prevents module-only LocationRequiredSkill modifiers (e.g. Mining) leaking into drones.
+            FittingCompiler.CheckId(input.Id);var node=Add("drone."+input.Id,input.TypeId,null,true,input.Deployed,false);
+            if(EveUtilityDrones.Validate(store,node) is {} role)utilityDrones.Add(input.Id,role);
+            if(input.Mutation is null&&store.Read("types",input.TypeId).TryGetProperty("isDynamicType",out var dynamic)&&dynamic.ValueKind==JsonValueKind.True)
+                throw new EngineException("EVE_MUTATION_REQUIRED","A dynamic drone type requires its original item, mutaplasmid and complete rolled values.");
+            if(input.Mutation is not null)result.Mutations.Add(input.Id,EveMutations.Apply(store,node,input.Id,input.TypeId,input.Mutation));
+            drones.Add(input.Id,(input,node));
+        }
+        var fighters=new Dictionary<string,(EveFitFighter Input,DogmaItem Node)>();
+        var fighterBombs=new Dictionary<string,(DogmaItem Node,EveFighterBombResult Source)>();
+        foreach(var input in request.Fighters){
+            EveFighters.ValidateInput(input);var node=Add("fighter."+input.Id,input.TypeId,null,true,input.Deployed,false);
+            _=EveFighterEntities.Validate(store,input.TypeId);fighters.Add(input.Id,(input,node));
+            if(node.Attributes.ContainsKey(2324)){
+                var bomb=EveFighterBomb.Analyze(store,input.TypeId);
+                var charge=Add("fighterBomb."+input.Id,bomb.BombTypeId,node.Id,true,false,false);
+                node.OtherId=charge.Id;charge.OtherId=node.Id;
+                fighterBombs.Add(input.Id,(charge,bomb));
+            }
+        }
+        var implantSlots=new HashSet<int>();
+        foreach(var implant in request.Implants){
+            FittingCompiler.CheckId(implant.Id);var node=Add("implant."+implant.Id,implant.TypeId,"pilot",true,false,false);
+            var slot=EveImplants.Slot(graph,node);result.Implants.Add(new(implant.Id,implant.TypeId,slot));
+            if(!implantSlots.Add(slot))result.Errors.Add(new("IMPLANT_SLOT_OCCUPIED",$"Implant slot {slot} is already occupied.",implant.Id));
+        }
+        var boosters=new Dictionary<string,(EveFitBooster Input,DogmaItem Node,int Slot,Dictionary<int,int> Chances)>();
+        var boosterSlots=new HashSet<int>();
+        foreach(var input in request.Boosters){
+            FittingCompiler.CheckId(input.Id);var node=Add("booster."+input.Id,input.TypeId,"pilot",true,false,false);
+            var slot=EveBoosters.Slot(graph,node);var chances=new Dictionary<int,int>();
+            foreach(var reference in Effects(node)){
+                var eid=SdeCompiler.Integer(reference,"effectID");var effect=store.Read("dogmaEffects",eid);
+                if(EveBoosters.ChanceAttribute(effect) is int chance)chances.Add(eid,chance);
+            }
+            EveBoosters.ValidateSelection(input,request.Boosters.IndexOf(input),chances);
+            if(!boosterSlots.Add(slot))result.Errors.Add(new("BOOSTER_SLOT_OCCUPIED",$"Booster slot {slot} is already occupied.",input.Id));
+            boosters.Add(node.Id,(input,node,slot,chances));
+        }
+        // Required skills enter even at zero so per-level hull attributes cannot retain an accidental one-level bonus.
+        var pending = new Queue<int>(request.Skills.Keys.Concat(graph.Items.SelectMany(i=>i.RequiredSkills.Keys)).Distinct());
+        var seen = new HashSet<int>();
+        while (pending.TryDequeue(out var id))
+        {
+            if (!seen.Add(id)) continue;
+            if (seen.Count > 1000) throw new EngineException("EVE_SKILL_GRAPH", "Skill dependency budget exceeded.");
+            var skill = Add("skill."+id,id,"pilot",true,false,false);
+            if (skill.CategoryId != 16) throw new EngineException("EVE_SKILL_CATEGORY", id.ToString());
+            skill.Attributes[280] = new(request.Skills.GetValueOrDefault(id),request.Skills.ContainsKey(id)?"pilot_skill_level":"omitted_skill_policy_untrained");
+            foreach (var prerequisite in skill.RequiredSkills.Keys) pending.Enqueue(prerequisite);
+        }
+        // Internal ability payloads retain selector skills but are not pilot-installed ammunition.
+        foreach (var item in graph.Items.Where(i=>i.TypeId!=0 && !fighterBombs.Values.Any(b=>b.Node.Id==i.Id) && (i.CategoryId!=16 || request.Skills.GetValueOrDefault(i.TypeId)>0)))
+            foreach (var (skill,level) in item.RequiredSkills)
+                if (request.Skills.GetValueOrDefault(skill)<level) result.Errors.Add(new("SKILL_REQUIRED",$"{item.Id} requires {skill} level {level}.",item.Id){
+                    Details=new("/skills/"+skill,item.TypeId,item.Id,"skill_level",request.Skills.GetValueOrDefault(skill),level,skill,[item.Id,"skill."+skill])});
+
+
+# Lines 1033-1055
+        IEnumerable<JsonElement> Effects(DogmaItem node)=>store.Contains("typeDogma",node.TypeId)?SdeCompiler.Array(store.Read("typeDogma",node.TypeId),"dogmaEffects"):[];
+        DogmaItem Add(string id,int type,string? location,bool online,bool activated,bool overheated)
+        {
+            var node=EveSourceTemplates.For(store).Item(type,()=>{
+            var raw=store.Read("types",type); var group=SdeCompiler.Integer(raw,"groupID"); var category=SdeCompiler.Integer(store.Read("groups",group),"categoryID");
+            var values=store.ExplicitAttributes(type); var required=EveRequiredSkills.Read(values,type);
+            var template=new DogmaItem{Id=id,TypeId=type,GroupId=group,CategoryId=category,OwnerId="pilot",ShipId="ship",LocationId=location,
+                Online=online,Overheated=overheated,RequiredSkills=required,
+                Attributes=values.ToDictionary(a=>a.Key,a=>new DogmaValue(a.Value,$"typeDogma:{type}:{a.Key}"))};
+            foreach(var (field,attribute) in new[]{("capacity",38),("volume",161),("mass",4)})
+                if(raw.TryGetProperty(field,out var value)){
+                    var number=value.GetDouble();
+                    if(!double.IsFinite(number)||number<0)throw new EngineException("EVE_TYPE_PROPERTY",$"{type}:{field}");
+                    if(template.Attributes.TryGetValue(attribute,out var explicitValue)&&explicitValue.Value!=number)
+                        throw new EngineException("EVE_TYPE_PROPERTY_CONFLICT",$"{type}:{field}");
+                    if(!template.Attributes.ContainsKey(attribute))template.Attributes[attribute]=new(number,$"types:{type}:{field}");
+                }
+            return template;
+            }) with{Id=id,LocationId=location,Online=online,Overheated=overheated};
+            active[id]=activated; graph.Items.Add(node); return node;
+        }
+    }
+}
+

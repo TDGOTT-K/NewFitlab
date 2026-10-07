@@ -1,0 +1,16 @@
+{
+  "receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\f752f7db806941258e8c5085807762a1.json",
+  "checkout": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3",
+  "name": "T174-capture-round16",
+  "lane": "heavy",
+  "pid": 29900,
+  "child_pid": 21728,
+  "state": "finished",
+  "requested": 1791243026.7501316,
+  "waiting_for": null,
+  "acquired": 1791243026.8470757,
+  "job_name": "Local\\NewFitlab-validation-e177b605677646879a35e01648b22054",
+  "finished": 1791243161.5335116,
+  "error": null,
+  "acceptance_evidence": false
+}

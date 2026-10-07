@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../NEngine.Kernel/NEngine.Kernel.csproj" />
+    <ProjectReference Include="../NEngine.Admission/NEngine.Admission.csproj" />
+    <ProjectReference Include="../NEngine.Rules.Sample/NEngine.Rules.Sample.csproj" />
+    <ProjectReference Include="../NEngine.Scripting/NEngine.Scripting.csproj" />
+  </ItemGroup>
+</Project>

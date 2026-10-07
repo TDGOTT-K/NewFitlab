@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "role": "user_designated_coordinator",
+  "context_target": "approximately 250k; operational target, not an app setting",
+  "requires_original_preparer": false,
+  "role_card": "docs/tasks/T900-coordination.md",
+  "read_budget_bytes": 150000,
+  "read": [
+    "AGENTS.md",
+    "ARCHITECTURE.md",
+    "LEDGER.json",
+    "docs/START.md",
+    "docs/COORDINATOR.md",
+    "docs/COORDINATION.md",
+    "docs/ACCEPTANCE.md",
+    "docs/plan/next-wave.md",
+    "docs/requests/T900/architecture-realignment.md",
+    "docs/WORKFLOW.md"
+  ],
+  "first_wave_priority": [
+    "T156",
+    "T157",
+    "T153",
+    "T154",
+    "T155",
+    "T127",
+    "T128",
+    "T130",
+    "T132",
+    "T131",
+    "T129"
+  ],
+  "pilot": "T101 completed; only repeat transport checks after a concrete environment change",
+  "unverified_transport": []
+}

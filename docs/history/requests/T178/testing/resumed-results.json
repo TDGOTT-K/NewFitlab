@@ -1,0 +1,145 @@
+{
+  "actual_tested_head": "1b7b98e0f50bc28d92e216932e609f1700ae03a6",
+  "production": "34e412ef1cac74bbd6c47b1b3e1eaf16d594aeb1",
+  "base": "3ccbedbff2837b02625d25f5937d3890f9154d36",
+  "root": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author",
+  "tests": 30,
+  "passed": 30,
+  "failed": 0,
+  "skipped": 0,
+  "fixture_count": 113,
+  "runtime_bytes": 351587311,
+  "filters": [
+    {
+      "filter": "FullyQualifiedName~PropulsionAdapterTests.Nonempty_declarations",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 13.843,
+      "receipt": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\artifacts\\resumed178\\test-28b8142eb2cd445c8d881d94597708c0\\result.json",
+      "trx": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\artifacts\\resumed178\\test-28b8142eb2cd445c8d881d94597708c0\\trx\\23779_TDGOTT_2026-10-06_18_56_10_net10.0.trx",
+      "log": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\artifacts\\resumed178\\test-28b8142eb2cd445c8d881d94597708c0\\command.log"
+    },
+    {
+      "filter": "FullyQualifiedName~PropulsionReferenceTests",
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 28.437,
+      "receipt": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\artifacts\\resumed178\\test-28c3c17844c348789898884c9753d241\\result.json",
+      "trx": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\artifacts\\resumed178\\test-28c3c17844c348789898884c9753d241\\trx\\23779_TDGOTT_2026-10-06_18_53_02_net10.0.trx",
+      "log": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\artifacts\\resumed178\\test-28c3c17844c348789898884c9753d241\\command.log"
+    },
+    {
+      "filter": "FullyQualifiedName~PropulsionFormulaTests",
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 14.016,
+      "receipt": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\artifacts\\resumed178\\test-2a3943a5e48e4928a13444bd8d149186\\result.json",
+      "trx": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\artifacts\\resumed178\\test-2a3943a5e48e4928a13444bd8d149186\\trx\\23779_TDGOTT_2026-10-06_18_53_31_net10.0.trx",
+      "log": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\artifacts\\resumed178\\test-2a3943a5e48e4928a13444bd8d149186\\command.log"
+    },
+    {
+      "filter": "FullyQualifiedName~PropulsionAdapterTests.Recorded_attribute_4",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 14.875,
+      "receipt": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\artifacts\\resumed178\\test-31cb49e1488f4b20b7ec45ac5fa9b4ba\\result.json",
+      "trx": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\artifacts\\resumed178\\test-31cb49e1488f4b20b7ec45ac5fa9b4ba\\trx\\23779_TDGOTT_2026-10-06_18_55_04_net10.0.trx",
+      "log": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\artifacts\\resumed178\\test-31cb49e1488f4b20b7ec45ac5fa9b4ba\\command.log"
+    },
+    {
+      "filter": "FullyQualifiedName~PropulsionAdapterTests.Recorded_attribute_567",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 16.969,
+      "receipt": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\artifacts\\resumed178\\test-43af3d4a09fc48dea86aff24dca10bdb\\result.json",
+      "trx": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\artifacts\\resumed178\\test-43af3d4a09fc48dea86aff24dca10bdb\\trx\\23779_TDGOTT_2026-10-06_18_54_31_net10.0.trx",
+      "log": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\artifacts\\resumed178\\test-43af3d4a09fc48dea86aff24dca10bdb\\command.log"
+    },
+    {
+      "filter": "FullyQualifiedName~PropulsionAdapterTests.Original_natural_and_wrong_family",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 21.641,
+      "receipt": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\artifacts\\resumed178\\test-4c44e94adea845e09cd66d24d39d91fe\\result.json",
+      "trx": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\artifacts\\resumed178\\test-4c44e94adea845e09cd66d24d39d91fe\\trx\\23779_TDGOTT_2026-10-06_18_52_24_net10.0.trx",
+      "log": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\artifacts\\resumed178\\test-4c44e94adea845e09cd66d24d39d91fe\\command.log"
+    },
+    {
+      "filter": "FullyQualifiedName~PropulsionAdapterTests.Recorded_attribute_796",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 17.015,
+      "receipt": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\artifacts\\resumed178\\test-7987c1a166c043eba6f62dc643ed7c0a\\result.json",
+      "trx": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\artifacts\\resumed178\\test-7987c1a166c043eba6f62dc643ed7c0a\\trx\\23779_TDGOTT_2026-10-06_18_54_49_net10.0.trx",
+      "log": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\artifacts\\resumed178\\test-7987c1a166c043eba6f62dc643ed7c0a\\command.log"
+    },
+    {
+      "filter": "FullyQualifiedName~PropulsionAdapterTests.Admitted_wrong_units",
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 15.953,
+      "receipt": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\artifacts\\resumed178\\test-95450de070854c1dbb5ab4985f0515a8\\result.json",
+      "trx": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\artifacts\\resumed178\\test-95450de070854c1dbb5ab4985f0515a8\\trx\\23779_TDGOTT_2026-10-06_18_55_54_net10.0.trx",
+      "log": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\artifacts\\resumed178\\test-95450de070854c1dbb5ab4985f0515a8\\command.log"
+    },
+    {
+      "filter": "FullyQualifiedName~PropulsionHostTests",
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 19.438,
+      "receipt": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\artifacts\\resumed178\\test-9901e94bcf7a4c19958d003fdce91763\\result.json",
+      "trx": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\artifacts\\resumed178\\test-9901e94bcf7a4c19958d003fdce91763\\trx\\23779_TDGOTT_2026-10-06_18_53_44_net10.0.trx",
+      "log": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\artifacts\\resumed178\\test-9901e94bcf7a4c19958d003fdce91763\\command.log"
+    },
+    {
+      "filter": "FullyQualifiedName~PropulsionAdapterTests.Recorded_attribute_20",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 17.328,
+      "receipt": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\artifacts\\resumed178\\test-c53bba5f344f4a39ac89ea65d61b316c\\result.json",
+      "trx": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\artifacts\\resumed178\\test-c53bba5f344f4a39ac89ea65d61b316c\\trx\\23779_TDGOTT_2026-10-06_18_54_14_net10.0.trx",
+      "log": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\artifacts\\resumed178\\test-c53bba5f344f4a39ac89ea65d61b316c\\command.log"
+    },
+    {
+      "filter": "FullyQualifiedName~PropulsionAdapterTests.Recorded_attribute_552",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 11.125,
+      "receipt": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\artifacts\\resumed178\\test-e750a01bca2d4ca2a38b8bf7895cba05\\result.json",
+      "trx": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\artifacts\\resumed178\\test-e750a01bca2d4ca2a38b8bf7895cba05\\trx\\23779_TDGOTT_2026-10-06_18_55_44_net10.0.trx",
+      "log": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\artifacts\\resumed178\\test-e750a01bca2d4ca2a38b8bf7895cba05\\command.log"
+    },
+    {
+      "filter": "FullyQualifiedName~PropulsionAdapterTests.Recorded_attribute_37",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 15.703,
+      "receipt": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\artifacts\\resumed178\\test-eba9e74ef2a545d693cb7398b5eb4739\\result.json",
+      "trx": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\artifacts\\resumed178\\test-eba9e74ef2a545d693cb7398b5eb4739\\trx\\23779_TDGOTT_2026-10-06_18_55_20_net10.0.trx",
+      "log": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\artifacts\\resumed178\\test-eba9e74ef2a545d693cb7398b5eb4739\\command.log"
+    },
+    {
+      "filter": "FullyQualifiedName~PropulsionAdapterTests.Recorded_attribute_554",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 12.062,
+      "receipt": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\artifacts\\resumed178\\test-f37f9cbc104f4c9db7c9c66f35bb7921\\result.json",
+      "trx": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\artifacts\\resumed178\\test-f37f9cbc104f4c9db7c9c66f35bb7921\\trx\\23779_TDGOTT_2026-10-06_18_55_33_net10.0.trx",
+      "log": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\validation\\T178-newfitlab-4\\author\\artifacts\\resumed178\\test-f37f9cbc104f4c9db7c9c66f35bb7921\\command.log"
+    }
+  ],
+  "remaining": "Fixed integrated main Release build and complete .NET regression."
+}

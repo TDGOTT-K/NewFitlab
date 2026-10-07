@@ -1,0 +1,51 @@
+{
+  "id": "paid-effect-renewal",
+  "boundariesUs": [0, 1000000, 2000000],
+  "world": {
+    "seed": 102,
+    "ships": [
+      {
+        "id": "renewing",
+        "team": "red",
+        "position": { "x": 0, "y": 0, "z": 0 },
+        "velocity": { "x": 0, "y": 0, "z": 0 },
+        "hitpoints": 1000,
+        "capacitor": 30,
+        "maxSpeed": 100,
+        "abilities": [
+          {
+            "id": "paid",
+            "mechanism": "selfEffect",
+            "cycleUs": 1000000,
+            "capacitorCost": 20,
+            "ammo": 3,
+            "active": true,
+            "effects": [
+              {
+                "ruleId": "cost",
+                "channel": "ActivationCost",
+                "durationUs": 1000000,
+                "chance": 1,
+                "percent": -50,
+                "stackingGroup": null,
+                "maintainRange": false,
+                "durationMode": "paid_cycle"
+              },
+              {
+                "ruleId": "speed",
+                "channel": "MaxSpeed",
+                "durationUs": 1000000,
+                "chance": 1,
+                "percent": 100,
+                "stackingGroup": null,
+                "maintainRange": false,
+                "durationMode": "paid_cycle"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "controllers": {}
+}

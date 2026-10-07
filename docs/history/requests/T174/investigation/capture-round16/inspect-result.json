@@ -1,0 +1,17 @@
+{
+  "manifest_sha256": "6f41b0e6ba3bff39ec113d1698bded4ce26fb9bef239792c75411c1e8745cd7d",
+  "historical_evidence_valid": true,
+  "runtime_evidence": "historical_capture_attestation",
+  "capture_matches": true,
+  "inputs": {
+    "added": [],
+    "removed": [],
+    "changed": []
+  },
+  "observations": {
+    "added": [],
+    "removed": [],
+    "changed": []
+  },
+  "current_runtime_matches": true
+}

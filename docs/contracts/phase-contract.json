@@ -1,0 +1,373 @@
+{
+  "schema": 1,
+  "source_commit": "d45e7547f6daba2a9d94707ac30d85b2e60b59c8",
+  "source": "oracle/raw/src/src/NEngine.Core/Simulation.cs",
+  "source_sha256": "6f4f6ca2f36c0033c813caa6091ff5883af257a78d2288b9e4458e78ae6cb930",
+  "status": "source_order_skeleton_not_eve_acceptance",
+  "runtime_registration_enabled": false,
+  "reference_baseline_task": "T102",
+  "new_eve_equivalence_task": "T110",
+  "runtime_registration_requires": ["T102", "T103", "T105", "T106", "T110"],
+  "scope": "Boundary 的主干与部分条件屏障。行序可机械核验；不是完整执行调用图。",
+  "stages": [
+    {
+      "name": "lifecycle",
+      "after": [],
+      "line": 159,
+      "anchor": "LockLifecycles.Seed(World);"
+    },
+    {
+      "name": "presence",
+      "after": [
+        "lifecycle"
+      ],
+      "line": 166,
+      "anchor": "ResolveSpatialTransit();"
+    },
+    {
+      "name": "heat",
+      "after": [
+        "presence"
+      ],
+      "line": 168,
+      "anchor": "var dueHeat=WeaponOverload.Due(World).ToArray();"
+    },
+    {
+      "name": "special-renewals",
+      "after": [
+        "heat"
+      ],
+      "line": 180,
+      "anchor": "if(reactiveRenewals.Count>0){ReconcileEffectsAndLocks();ActivateDueAbilities(reactiveRenewals);}"
+    },
+    {
+      "name": "effect-renewals",
+      "after": [
+        "special-renewals"
+      ],
+      "line": 189,
+      "anchor": "var renewals=World.Ships.Where(DroneSystem.InSpace).SelectMany(ship=>ship.Abilities"
+    },
+    {
+      "name": "renewal-settle",
+      "after": [
+        "effect-renewals"
+      ],
+      "line": 196,
+      "anchor": "ReconcileEffectsAndLocks();"
+    },
+    {
+      "name": "renewal-activation",
+      "after": [
+        "renewal-settle"
+      ],
+      "line": 197,
+      "anchor": "ActivateDueAbilities(renewals);"
+    },
+    {
+      "name": "settled-effects",
+      "after": [
+        "renewal-activation"
+      ],
+      "line": 200,
+      "anchor": "ReconcileEffectsAndLocks();"
+    },
+    {
+      "name": "warp-entry",
+      "after": [
+        "settled-effects"
+      ],
+      "line": 205,
+      "anchor": "PrepareWarpEntries();"
+    },
+    {
+      "name": "pre-decision-repair",
+      "after": [
+        "warp-entry"
+      ],
+      "line": 208,
+      "anchor": "ResolveRepairs();"
+    },
+    {
+      "name": "pre-decision-reload",
+      "after": [
+        "pre-decision-repair"
+      ],
+      "line": 209,
+      "anchor": "ResolveReloads();"
+    },
+    {
+      "name": "delayed-damage",
+      "after": [
+        "pre-decision-reload"
+      ],
+      "line": 210,
+      "anchor": "var doomsdayDamage=ResolveDoomsdays();"
+    },
+    {
+      "name": "decisions",
+      "after": [
+        "delayed-damage"
+      ],
+      "line": 216,
+      "anchor": "if (World.TimeUs >= World.NextDecisionUs)"
+    },
+    {
+      "name": "decision-settle",
+      "after": [
+        "decisions"
+      ],
+      "line": 249,
+      "anchor": "ReconcileEffectsAndLocks();"
+    },
+    {
+      "name": "navigation",
+      "after": [
+        "decision-settle"
+      ],
+      "line": 255,
+      "anchor": "UpdateDroneTasks();"
+    },
+    {
+      "name": "navigation-settle",
+      "after": [
+        "navigation"
+      ],
+      "line": 258,
+      "anchor": "ReconcileEffectsAndLocks();"
+    },
+    {
+      "name": "ordinary-activation",
+      "after": [
+        "navigation-settle"
+      ],
+      "line": 263,
+      "anchor": "var (damage,pulses) = ActivateDueAbilities();"
+    },
+    {
+      "name": "initial-pulses",
+      "after": [
+        "ordinary-activation"
+      ],
+      "line": 317,
+      "anchor": "ApplyPulses(pulses);"
+    },
+    {
+      "name": "initial-interception",
+      "after": [
+        "initial-pulses"
+      ],
+      "line": 319,
+      "anchor": "ResolveDefenderProjectiles(projectileDamage,bombDamage);ResolveBombDamage();"
+    },
+    {
+      "name": "bomb-fuses",
+      "after": [
+        "initial-interception"
+      ],
+      "line": 321,
+      "anchor": "foreach(var bomb in World.Bombs.Where(b=>b.Status==\"inFlight\"&&b.DetonateAtUs<=World.TimeUs).OrderBy(b=>b.Id,StringComparer.Ordinal)){"
+    },
+    {
+      "name": "bomb-blasts",
+      "after": [
+        "bomb-fuses"
+      ],
+      "line": 350,
+      "anchor": "ApplyPulses(blasts);ResolveDefenderProjectiles(projectileDamage,bombDamage);ResolveBombDamage();"
+    },
+    {
+      "name": "missile-arrivals",
+      "after": [
+        "bomb-blasts"
+      ],
+      "line": 351,
+      "anchor": "foreach (var missile in World.Missiles.Where(m => m.Status == \"inFlight\"&&m.Defender is null))"
+    },
+    {
+      "name": "damage-batch",
+      "after": [
+        "missile-arrivals"
+      ],
+      "line": 385,
+      "anchor": "foreach (var group in damage.GroupBy(d => d.TargetId).OrderBy(g => g.Key, StringComparer.Ordinal))"
+    },
+    {
+      "name": "breacher-damage",
+      "after": [
+        "damage-batch"
+      ],
+      "line": 430,
+      "anchor": "ResolveBreacherDamage();"
+    },
+    {
+      "name": "deaths",
+      "after": [
+        "breacher-damage"
+      ],
+      "line": 431,
+      "anchor": "foreach (var ship in World.Ships.Where(s => !s.Destroyed && (DroneSystem.InSpace(s)||s.SpatialPresence==\"inTransit\") && (s.Defense?.Destroyed ?? s.Hitpoints <= 0)))"
+    },
+    {
+      "name": "post-damage-reload",
+      "after": [
+        "deaths"
+      ],
+      "line": 446,
+      "anchor": "ResolveReloads();"
+    },
+    {
+      "name": "post-damage-settle",
+      "after": [
+        "post-damage-reload"
+      ],
+      "line": 450,
+      "anchor": "ReconcileEffectsAndLocks();"
+    },
+    {
+      "name": "post-damage-repair",
+      "after": [
+        "post-damage-settle"
+      ],
+      "line": 452,
+      "anchor": "ResolveRepairs();"
+    },
+    {
+      "name": "late-jumps",
+      "after": [
+        "post-damage-repair"
+      ],
+      "line": 453,
+      "anchor": "ResolveFighterJumps();"
+    },
+    {
+      "name": "late-observation",
+      "after": [
+        "late-jumps"
+      ],
+      "line": 461,
+      "anchor": "if(ResolveObservatories())ReconcileEffectsAndLocks();"
+    }
+  ],
+  "nested_contracts": [
+    {
+      "id": "renewal-private-expiry-view",
+      "source": "oracle/raw/src/src/NEngine.Core/Simulation.cs",
+      "line": 194,
+      "anchor": "pendingRenewalEffects=World.Effects.Where(e=>e.Status==\"active\"&&e.ExpiresAtUs==World.TimeUs",
+      "meaning": "本夹具同刻到期的旧成本效果仍参与续费取样，随后旧效果结束。",
+      "fixture_ids": ["paid-effect-renewal"],
+      "hit_assertion": "Paid_expiry_is_protected_for_cost_sampling_then_published_as_ended",
+      "observed": "0s支付20；1s旧效果到期而续费支付10；旧效果最后为EXPIRED。",
+      "evidence_kind": "source_condition_with_fixture_outcome",
+      "limits": "证明该输入的成本取样结果，不是内部调用插桩轨迹；不覆盖其他结束条件。"
+    },
+    {
+      "id": "reconcile-ended-event-publication",
+      "source": "oracle/raw/src/src/NEngine.Core/Simulation.cs",
+      "line": 755,
+      "anchor": "foreach (var effect in World.Effects.Where(e => e.Status == \"ended\" && e.EndEventSequence is null))",
+      "meaning": "旧效果状态结束与结束事件发布不能合并为直觉上的旧结束、新开始序列。",
+      "fixture_ids": ["paid-effect-renewal"],
+      "hit_assertion": "Paid_expiry_is_protected_for_cost_sampling_then_published_as_ended",
+      "observed": "1s新EffectStarted序号10/12，旧EffectEnded序号13/14。",
+      "evidence_kind": "source_condition_with_fixture_outcome",
+      "limits": "只绑定可见事件顺序，不以源码行序推断私有状态赋值时刻。"
+    },
+    {
+      "id": "renewal-resource-failure-priority",
+      "source": "oracle/raw/src/src/NEngine.Core/Simulation.cs",
+      "line": 534,
+      "anchor": "string? failure = a.FighterJump is not null&&!FighterJump.DirectionValid(a.FighterJumpDirection)?\"FIGHTER_JUMP_DIRECTION\":!NativeAncillaryRepair.Is(a)&&!AmmunitionSystem.HasEnough(a) ? \"NO_AMMO\" : ship.Capacitor < stats.CapacitorCost ? \"INSUFFICIENT_CAPACITOR\"",
+      "meaning": "普通selfEffect续费同时弹药、电容不足时先报告NO_AMMO。",
+      "fixture_ids": ["paid-effect-renewal-no-ammo"],
+      "hit_assertion": "No_ammo_precedes_insufficient_capacitor_in_the_same_renewal",
+      "observed": "ammo0/cap0，1s ActivationFailed类别NO_AMMO且能力停用。",
+      "evidence_kind": "source_condition_with_fixture_outcome",
+      "limits": "未涵盖FighterJump、ancillary repair及后续资格条件。"
+    },
+    {
+      "id": "decisions-capture-before-apply",
+      "source": "oracle/raw/src/src/NEngine.Core/Simulation.cs",
+      "line": 229,
+      "anchor": "decisions.Add((team,decision));",
+      "meaning": "两队观察和决策采集完成后，才按队名ordinal应用命令。",
+      "fixture_ids": ["two-team-decisions"],
+      "hit_assertion": "Both_teams_observe_before_either_team_action_is_applied",
+      "observed": "A-red/Z-blue各自观察的目标速度仍0，应用来源zeta-red/alpha-blue。",
+      "evidence_kind": "source_condition_with_fixture_outcome",
+      "limits": "固定SetVelocity动作场景；不泛化为控制权或全部命令事务。"
+    },
+    {
+      "id": "missile-aoe-before-expiry-and-impact",
+      "source": "oracle/raw/src/src/NEngine.Core/Simulation.cs",
+      "line": 359,
+      "anchor": "missile.Status = \"destroyed\"; missile.ReadyToImpact = false;",
+      "meaning": "同刻已到达弹体先受到AOE损伤；被摧毁后清除命中标志，不再命中。",
+      "fixture_ids": ["aoe-missile-arrival"],
+      "hit_assertion": "Aoe_destroys_a_ready_missile_before_same_time_impact",
+      "observed": "物理推进后ReadyToImpact=true；Boundary后destroyed/false且无MissileImpacted。",
+      "evidence_kind": "source_condition_with_fixture_outcome",
+      "limits": "只命中AOE摧毁分支，未验证寿命到期或defender优先级。"
+    },
+    {
+      "id": "warp-guidance-after-settled-renewal",
+      "source": "oracle/raw/src/src/NEngine.Core/Simulation.cs",
+      "line": 204,
+      "anchor": "UpdateWarpGuidance();",
+      "meaning": "本夹具同刻续费失败后，已结算的速度上限100用于跃迁引导和进入取样。",
+      "fixture_ids": ["renewal-warp-entry"],
+      "hit_assertion": "Renewal_speed_change_reaches_real_warp_payment_and_departure",
+      "observed": "0s上限200且preparing；1s续费失败、旧效果EXPIRED，Entry.MaximumSpeed为100。",
+      "evidence_kind": "source_condition_with_fixture_outcome",
+      "limits": "只绑定本夹具可见的结算与进入取样，不是内部调用插桩轨迹。"
+    },
+    {
+      "id": "warp-entry-settled-qualification",
+      "source": "oracle/raw/src/src/NEngine.Core/Simulation.WarpEntry.cs",
+      "line": 52,
+      "anchor": "if(sample.MicroJumpRestriction is not null||sample.TransportRestriction is not null||sample.ReceiverRestriction is not null||sample.WarpStatus.Value>0||sample.Interdiction!.Blocked||!WarpEntry.KinematicReady(World.WarpEntry!,sample.Velocity,WarpEntry.Destination(World,request).Direction,sample.MaximumSpeed))continue;",
+      "meaning": "本夹具进入取样使用已结算速度；无受扰或其他限制，非免疫但未覆盖拦截场。",
+      "fixture_ids": ["renewal-warp-entry"],
+      "hit_assertion": "Renewal_speed_change_reaches_real_warp_payment_and_departure",
+      "observed": "1s进入速度位模式40544C6AD2A71CD2满足上限100的75%，但低于旧上限200的75%。",
+      "evidence_kind": "source_condition_with_fixture_outcome",
+      "limits": "只证明此输入的允许进入分支，不覆盖受扰、限制或拦截拒绝分支。"
+    },
+    {
+      "id": "warp-payment-before-spatial-departure",
+      "source": "oracle/raw/src/src/NEngine.Core/Simulation.cs",
+      "line": 135,
+      "anchor": "Emit(CombatEventKind.WarpPaid,ship.Id,entity:trip.Plan.Id,amount:payment.Budget.ProjectedSpentGJ,reason:WarpPayment.RuleVersion);",
+      "meaning": "真实支付扣除资源后发布WarpPaid，再发布真实SpatialDeparture并进入inTransit。",
+      "fixture_ids": ["renewal-warp-entry"],
+      "hit_assertion": "Renewal_speed_change_reaches_real_warp_payment_and_departure",
+      "observed": "1s EntryReady12→WarpPaid13→SpatialDeparture14；费用位模式3F2185F352B66F39，余额4013FFDCF4195A93。",
+      "evidence_kind": "source_condition_with_fixture_outcome",
+      "limits": "实际支付和离场的事件顺序，不泛化为所有空间行程分支。"
+    }
+  ],
+  "remaining": [
+    "未命中的嵌套 ActivateDueAbilities/Reconcile 条件与完整内部结算顺序",
+    "T110 paid-effect-renewal: oracle/独立新EVE adapter逐位差分",
+    "T110 renewal-warp-entry: oracle/独立新EVE adapter逐位差分",
+    "T110 two-team-decisions: oracle/独立新EVE adapter逐位差分",
+    "T110 aoe-missile-arrival: oracle/独立新EVE adapter逐位差分",
+    "T110 bomb-fuse-aoe: oracle/独立新EVE adapter逐位差分",
+    "T110 mutual-lethal-tail: oracle/独立新EVE adapter逐位差分",
+    "领域排序绑定、defender拦截与维修尾分支",
+    "具体模块数据/动作资格和控制权政策",
+    "物理 Advance 与首次/重复 RunUntil 端点语义"
+  ],
+  "fixture_evidence": {
+    "manifest": "tests/fixtures/boundary/manifest.json",
+    "comparison_kind": "reference_record_regression",
+    "status": "complete_reference_record_regression",
+    "required_categories": 6,
+    "completed_reference_categories": 6,
+    "completed_reference_fixtures": 7,
+    "compared_boundaries": 15,
+    "new_eve_equivalence": false,
+    "acceptance_complete": true
+  }
+}

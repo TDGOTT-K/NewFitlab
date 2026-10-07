@@ -1,0 +1,9 @@
+{
+  "id": "act-vexor-overload",
+  "source": "handwritten: active/overload module states",
+  "eft": "[Vexor, act]\nDrone Damage Amplifier II\nDrone Damage Amplifier II\n1600mm Steel Plates II\nMultispectrum Energized Membrane II\nDamage Control II\n\n50MN Microwarpdrive II\nCap Recharger II\nCap Recharger II\n\nHeavy Neutron Blaster II,Void M\nHeavy Neutron Blaster II,Void M\nHeavy Neutron Blaster II,Void M\nHeavy Neutron Blaster II,Void M\n\nMedium Trimark Armor Pump I\nMedium Trimark Armor Pump I\nMedium Trimark Armor Pump I\n\nHammerhead II x5",
+  "skills": "all5",
+  "states": {
+    "med:0": "overload"
+  }
+}

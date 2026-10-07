@@ -1,0 +1,24 @@
+# 弹药Host定向实际失败的局部输入修正
+
+T146 focused1真实exit1，265项258Passed/7Failed/零跳过，68新增中66Passed。
+原日志/TRX/输入、数字前首次1081Seal与数字后Check保留，不把此失败追记通过。
+主控亲读失败及相关测试/规划源，七失败均为控制未触达原目的，不改生产规则或原断言。
+
+OrdinaryBoundary的UnsupportedAdapter及RequestedStateWithMissingDogma两方法，仅在自己的
+派生请求去无关default9000合成charge，保原adapter分类/coverage位置/完整typed缺数据与null。
+ExplicitEntry原显式请求及全部断言保持，末尾普通辅助控制用独立局部请求去charge；
+不改原显式bytes以免弱化loaded输入兼容检查。新charge测试已另核坏pair显式入口。
+
+InstallationBoundaryTests仅MissingDogmaStaysTypedAndPreservesLaterSlots方法局部去type484
+模块的charge。缺typeDogma484使配对DefaultEffect Unsupported提前停止，此控制的目的仍为
+安装缺数据/原offline/离线rig/四诊断/二Slots及全部来源。其余方法不授权，不改公共fixture。
+当前卡及机器写域增加该精确文件；旧树卡是溯源，主控按当前main合同独立scope。
+
+新Successful_charge_survives_planning_or_graph_rejection中planningFailure分支只有重命名1547，
+原Rifter无rig；CreateCore只有rigCount非零检查rigSize，所以实际GraphRejected正确。
+该分支自己的request追加原31680、rigZ、slot0、online=true且无charge的rig，保1547重命名，
+QualificationRejected/RigSizeDefinition、无图及原三pair/九attempt断言不变；graph分支原样。
+独立6.1 Sol有界只读调查同核该根因，不新增数值计算或特殊绕过。
+
+修后最多一次定向复验，完整build/dotnet/handoff另预约唯一窗口，主控main统一验收优先。
+不改冻结期望/比较器、共享数据、旧失败、资格或产品门控，不覆盖原Seal或捕获。

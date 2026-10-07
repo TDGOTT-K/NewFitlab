@@ -1,0 +1,25 @@
+{
+  "kind": "development_probe",
+  "acceptance_evidence": false,
+  "command": [
+    "python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests/tooling",
+    "-p",
+    "test_reference_bundle.py",
+    "-v"
+  ],
+  "head": "57402c581e23821b8a697a7ba2ed3b0d26e498fd",
+  "started": 1791156295.2508037,
+  "passed": true,
+  "execution": {
+    "exit_code": 0,
+    "timed_out": false,
+    "seconds": 2.844
+  },
+  "resource_receipt": "D:\\AI\\Workspaces\\NewFitlab\\.git\\validation\\runs\\b71d3f0d7ab44b1da58f58185fefda05.json",
+  "finished": 1791156301.246149
+}

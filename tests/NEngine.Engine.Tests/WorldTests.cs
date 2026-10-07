@@ -1,0 +1,159 @@
+using NEngine.Kernel.Runtime;
+using NEngine.World;
+using Xunit;
+using WorldModel = NEngine.World.World;
+
+namespace NEngine.Engine.Tests;
+
+/// <summary>World skeleton rules: control, ordering, jobs, mail, snapshots. Uses a stand-in kernel.</summary>
+public sealed class WorldTests
+{
+    private static readonly PartyId Alice = new(1), Bob = new(2), Referee = new(9);
+    private const int Move = 1, Restock = 7, Jump = 9;
+
+    [Fact]
+    public void TakeoverChangesControllerAndDropsTheOldControllersQueuedCommand()
+    {
+        var (world, p, ship) = OneShip();
+        Assert.Equal(CommandResult.NotController, p.Submit(new(Bob, ship, Move, Value: 5)));
+        Assert.Equal(CommandResult.Queued, p.Submit(new(Alice, ship, Move, Value: 1)));
+        p.SetControl(ship, p.ControlOf(ship) with { Controller = Bob, Source = ControlSource.Manual });
+        Assert.Equal(CommandResult.Queued, p.Submit(new(Bob, ship, Move, Value: 10)));
+        world.AdvanceTo(1_000_000);
+        Assert.Equal(10, ((FakeSimulation)p.Simulation).Total); // Alice's command lost control before it applied
+        Assert.Equal(Alice, p.ControlOf(ship).Owner);
+    }
+
+    [Fact]
+    public void ServiceJobsCompleteAtTheirEndTime()
+    {
+        var (world, p, ship) = OneShip();
+        p.Schedule(Restock, Alice, ship, 60_000_000, a: 34, b: 1000);
+        world.AdvanceTo(30_000_000);
+        Assert.Equal(0, p.Inventory.Quantity(ship, 34));
+        world.AdvanceTo(61_000_000);
+        Assert.Equal(1000, p.Inventory.Quantity(ship, 34));
+    }
+
+    [Fact]
+    public void MailArrivesInAnotherPartitionAtItsTimeInAFixedOrder()
+    {
+        var world = new WorldModel();
+        var a = world.Add(new(1), new FakeSimulation(), new FakeRules());
+        var b = world.Add(new(2), new FakeSimulation(), new FakeRules());
+        var first = world.NewGlobalId();
+        var second = world.NewGlobalId();
+        b.Send(new(1), second, 5_000_000, Jump, a: Bob.Value); // sent "first" by the later partition
+        a.Send(new(1), first, 5_000_000, Jump, a: Alice.Value);
+        world.AdvanceTo(1_000_000);
+        Assert.False(a.TryLocal(first, out _));
+        world.AdvanceTo(6_000_000);
+        Assert.True(a.TryLocal(first, out var l1));
+        Assert.True(a.TryLocal(second, out var l2));
+        Assert.True(l1.Index < l2.Index); // partition 1's mail is delivered before partition 2's
+        Assert.Equal(Bob, a.ControlOf(second).Controller);
+    }
+
+    [Fact]
+    public void RestoringASnapshotReproducesTheSameFuture()
+    {
+        var (world, p, ship) = OneShip();
+        var before = world.StateHash();
+        var snapshot = world.Capture();
+        void Play()
+        {
+            p.Submit(new(Alice, ship, Move, Value: 3));
+            p.Schedule(Restock, Alice, ship, 2_000_000, a: 1, b: 5);
+            world.AdvanceTo(world.TimeUs + 3_000_000);
+        }
+        Play();
+        var after = world.StateHash();
+        Assert.NotEqual(before, after);
+        world.Restore(snapshot);
+        Assert.Equal(before, world.StateHash());
+        Play();
+        Assert.Equal(after, world.StateHash());
+    }
+
+    [Fact]
+    public void ObserversAlwaysSeeWhatTheyControl()
+    {
+        var world = new WorldModel();
+        var p = world.Add(new(1), new FakeSimulation(), new FakeRules(), new SeeNothing());
+        var ship = world.NewGlobalId();
+        p.Map(ship, new(0, 0));
+        p.SetControl(ship, new(Alice, Alice, ControlSource.Script));
+        Assert.Equal([ship], (IReadOnlyList<GlobalId>)p.Observe(Alice));
+        Assert.Empty((IReadOnlyList<GlobalId>)p.Observe(Bob));
+    }
+
+    private static (WorldModel, Partition, GlobalId) OneShip()
+    {
+        var world = new WorldModel();
+        world.AddDirector(Referee);
+        var p = world.Add(new(1), new FakeSimulation(), new FakeRules());
+        var ship = world.NewGlobalId();
+        p.Map(ship, new(0, 0));
+        p.SetControl(ship, new(Alice, Alice, ControlSource.Script));
+        return (world, p, ship);
+    }
+
+    private sealed class SeeNothing : IVisibility
+    {
+        public IEnumerable<GlobalId> Visible(IPartitionContext context, PartyId observer) => [];
+    }
+
+    private sealed class FakeRules : IPartitionRules
+    {
+        public IReadOnlyList<EventSeed>? Translate(IPartitionContext context, Command command)
+        {
+            context.TryLocal(command.Subject, out var local);
+            return [new(context.TimeUs + 1, new PhaseId(0), 0, new ModuleId(0), command.Code, local, 0, command.Value)];
+        }
+
+        public object Observe(IPartitionContext context, PartyId observer, IReadOnlyList<GlobalId> visible) => visible;
+
+        public void Complete(IPartitionContext context, ServiceJob job) =>
+            context.Inventory.Add(job.Subject, (int)job.A, job.B);
+
+        public void Receive(IPartitionContext context, Mail mail)
+        {
+            var sim = (FakeSimulation)context.Simulation;
+            context.Map(mail.Subject, new(sim.NextEntity++, 0));
+            context.SetControl(mail.Subject, new(new((int)mail.A), new((int)mail.A), ControlSource.Script));
+        }
+    }
+
+    /// <summary>Applies each event by adding its value to a total at the event's time.</summary>
+    private sealed class FakeSimulation : IPartitionSimulation
+    {
+        private List<EventSeed> queue = [];
+        public long TimeUs { get; private set; }
+        public double Total { get; private set; }
+        public int NextEntity { get; set; } = 1;
+
+        public void AdvanceTo(long timeUs)
+        {
+            foreach (var e in queue.Where(e => e.TimeUs <= timeUs).OrderBy(e => e.TimeUs)) Total += e.Value;
+            queue.RemoveAll(e => e.TimeUs <= timeUs);
+            TimeUs = timeUs;
+        }
+
+        public bool Enqueue(IReadOnlyList<EventSeed> seeds)
+        {
+            Assert.All(seeds, s => Assert.True(s.TimeUs > TimeUs));
+            queue.AddRange(seeds);
+            return true;
+        }
+
+        public object Capture() => (TimeUs, Total, NextEntity, queue.ToList());
+
+        public void Restore(object snapshot)
+        {
+            (TimeUs, Total, NextEntity, var q) = ((long, double, int, List<EventSeed>))snapshot;
+            queue = [.. q];
+        }
+
+        public string StateHash() => $"{TimeUs}|{Total}|{NextEntity}|{string.Join(",", queue)}";
+    }
+}

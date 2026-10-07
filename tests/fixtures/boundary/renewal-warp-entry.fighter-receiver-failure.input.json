@@ -1,0 +1,599 @@
+{
+  "id": "renewal-warp-entry",
+  "boundariesUs": [
+    0,
+    1000000
+  ],
+  "world": {
+    "burstProjectorShots": [],
+    "defenderActivations": [],
+    "breacherAttachments": [],
+    "breacherClocks": {},
+    "breacherTicks": [],
+    "stasisProbeLaunchers": {},
+    "warpProbeLaunchers": {},
+    "probeLaunchers": {},
+    "stasisProbes": [],
+    "warpProbes": [],
+    "probeEntities": [],
+    "directionalScanPolicy": null,
+    "miningSurveyPolicy": null,
+    "collectionEnvironment": null,
+    "hackingEnvironment": null,
+    "hackingModules": {},
+    "salvageModules": {},
+    "miningModules": {},
+    "collectionHolds": {},
+    "hackingSessions": [],
+    "hackingSites": [],
+    "directionalScans": [],
+    "miningSurveys": [],
+    "collectionSites": [],
+    "collectionCycles": [],
+    "replayJournal": null,
+    "collectionResourceCargo": {},
+    "collectedCargo": {},
+    "collectionTransfers": [],
+    "collectionPayloads": {},
+    "reloadLifecycles": {},
+    "activeReloadLifecycles": {},
+    "crystalLifecycles": {},
+    "scriptLifecycles": {},
+    "lockLifecycles": {},
+    "activeLockLifecycles": {},
+    "shipDestructions": [],
+    "shipJumps": [],
+    "cycleModes": [],
+    "bastionCycles": [],
+    "battleFuelAccounts": {},
+    "modeResourceAccounts": {},
+    "scriptExecutions": {},
+    "scriptExecutionOrigins": {},
+    "scriptFeedback": {},
+    "scriptCommandOutcomes": {},
+    "scriptActivationOrigins": {},
+    "remoteRepairEnvironment": null,
+    "cloakHistory": [],
+    "jumpCloakHistory": [],
+    "observatoryPulses": [],
+    "observatoryDeployments": [],
+    "interdictionEmitters": [],
+    "interdictionFields": [],
+    "warpEntry": {
+      "speedFraction": 0.75,
+      "maximumAngleDegrees": 5,
+      "destinations": [
+        {
+          "id": "away",
+          "direction": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "distanceMeters": 200000,
+          "arrivalPosition": {
+            "x": 200000,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "localDestinations": [],
+      "ruleVersion": "scripted-native-warp-entry-experiment-v4",
+      "interceptionPolicy": null
+    },
+    "carriedEntityWarpPolicy": null,
+    "warpEntryCheckedAtUs": null,
+    "warpRequests": [],
+    "spatialTrips": [],
+    "sensors": {
+      "mode": "full-space-experiment",
+      "rangeMeters": null,
+      "ruleVersion": "team-sensors-experiment-v1"
+    },
+    "thermalDamageRolls": [],
+    "naniteBindings": {},
+    "naniteRepairs": [],
+    "beamDoomsdayBindings": {},
+    "beamDoomsdayFuel": {},
+    "beamDoomsdayShots": [],
+    "transportDoomsdayBindings": {},
+    "transportDoomsdayFuel": {},
+    "transportDoomsdayShots": [],
+    "doomsdayBindings": {},
+    "doomsdayFuel": {},
+    "doomsdayShots": [],
+    "moduleBurnouts": [],
+    "overloadRequests": [],
+    "weaponHeatCycles": [],
+    "scriptChanges": [],
+    "ecmAttempts": [],
+    "chargeChanges": [],
+    "fittingGraphs": {
+      "warper": {
+        "snapshot": {
+          "version": "eve-fitting-graph-snapshot-v1",
+          "source": {
+            "buildNumber": 0,
+            "archiveSha256": "cdc1eb6fb98a257e1606ce03e9dd8add140109172e921bed14f13a1b3d8c5636",
+            "indexSha256": "cdc1eb6fb98a257e1606ce03e9dd8add140109172e921bed14f13a1b3d8c5636",
+            "ruleVersion": "controlled-fixture-no-SDE"
+          },
+          "fitHash": "cdc1eb6fb98a257e1606ce03e9dd8add140109172e921bed14f13a1b3d8c5636",
+          "graphHash": "cdc1eb6fb98a257e1606ce03e9dd8add140109172e921bed14f13a1b3d8c5636",
+          "baseTracesHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "evaluationKeys": [],
+          "graph": {
+            "definitions": {
+              "4": {
+                "id": 4,
+                "name": "fixture-4",
+                "unitId": null,
+                "defaultValue": 0,
+                "stackable": true
+              },
+              "70": {
+                "id": 70,
+                "name": "fixture-70",
+                "unitId": null,
+                "defaultValue": 0,
+                "stackable": true
+              },
+              "37": {
+                "id": 37,
+                "name": "fixture-37",
+                "unitId": null,
+                "defaultValue": 0,
+                "stackable": true
+              },
+              "552": {
+                "id": 552,
+                "name": "fixture-552",
+                "unitId": null,
+                "defaultValue": 0,
+                "stackable": true
+              },
+              "76": {
+                "id": 76,
+                "name": "fixture-76",
+                "unitId": null,
+                "defaultValue": 0,
+                "stackable": true
+              },
+              "2116": {
+                "id": 2116,
+                "name": "fixture-2116",
+                "unitId": null,
+                "defaultValue": 0,
+                "stackable": true
+              },
+              "2045": {
+                "id": 2045,
+                "name": "fixture-2045",
+                "unitId": null,
+                "defaultValue": 0,
+                "stackable": true
+              },
+              "104": {
+                "id": 104,
+                "name": "fixture-104",
+                "unitId": null,
+                "defaultValue": 0,
+                "stackable": true
+              },
+              "153": {
+                "id": 153,
+                "name": "fixture-153",
+                "unitId": null,
+                "defaultValue": 0,
+                "stackable": true
+              },
+              "600": {
+                "id": 600,
+                "name": "fixture-600",
+                "unitId": null,
+                "defaultValue": 0,
+                "stackable": true
+              },
+              "854": {
+                "id": 854,
+                "name": "fixture-854",
+                "unitId": null,
+                "defaultValue": 0,
+                "stackable": true
+              },
+              "1985": {
+                "id": 1985,
+                "name": "fixture-1985",
+                "unitId": null,
+                "defaultValue": 0,
+                "stackable": true
+              },
+              "2112": {
+                "id": 2112,
+                "name": "fixture-2112",
+                "unitId": null,
+                "defaultValue": 0,
+                "stackable": true
+              },
+              "2113": {
+                "id": 2113,
+                "name": "fixture-2113",
+                "unitId": null,
+                "defaultValue": 0,
+                "stackable": true
+              },
+              "6186": {
+                "id": 6186,
+                "name": "chainLightningDamageResistance",
+                "unitId": 108,
+                "defaultValue": 0,
+                "stackable": true
+              },
+              "2189": {
+                "id": 2189,
+                "name": "fixture-2189",
+                "unitId": null,
+                "defaultValue": 0,
+                "stackable": true
+              }
+            },
+            "items": [
+              {
+                "id": "ship",
+                "typeId": 0,
+                "groupId": 0,
+                "categoryId": 0,
+                "ownerId": "owner",
+                "shipId": "ship",
+                "locationId": null,
+                "otherId": null,
+                "online": true,
+                "overheated": false,
+                "requiredSkills": {},
+                "attributes": {
+                  "4": {
+                    "value": 100000000,
+                    "origin": "controlled-fixture"
+                  },
+                  "70": {
+                    "value": 1,
+                    "origin": "controlled-fixture"
+                  },
+                  "37": {
+                    "value": 100,
+                    "origin": "controlled-fixture"
+                  },
+                  "552": {
+                    "value": 100,
+                    "origin": "controlled-fixture"
+                  },
+                  "76": {
+                    "value": 100000,
+                    "origin": "controlled-fixture"
+                  },
+                  "2116": {
+                    "value": 1,
+                    "origin": "controlled-fixture"
+                  },
+                  "2045": {
+                    "value": 1,
+                    "origin": "controlled-fixture"
+                  },
+                  "104": {
+                    "value": 0,
+                    "origin": "controlled-fixture"
+                  },
+                  "153": {
+                    "value": 1E-06,
+                    "origin": "controlled-fixture"
+                  },
+                  "600": {
+                    "value": 3,
+                    "origin": "controlled-fixture"
+                  },
+                  "854": {
+                    "value": 0,
+                    "origin": "controlled-fixture"
+                  },
+                  "1985": {
+                    "value": 0,
+                    "origin": "controlled-fixture"
+                  },
+                  "2112": {
+                    "value": 0,
+                    "origin": "controlled-fixture"
+                  },
+                  "2113": {
+                    "value": 0,
+                    "origin": "controlled-fixture"
+                  },
+                  "6186": {
+                    "value": 1,
+                    "origin": "controlled-fixture"
+                  },
+                  "2189": {
+                    "value": 1,
+                    "origin": "controlled-fixture"
+                  }
+                }
+              }
+            ],
+            "modifiers": []
+          }
+        },
+        "propulsion": {},
+        "ancillaryRepairs": {},
+        "ancillaryRepairPolicy": null,
+        "mutadaptiveRepairs": {},
+        "mutadaptiveRepairPolicy": null,
+        "reactiveArmor": {},
+        "reactiveArmorPolicy": null,
+        "defenders": {},
+        "defenderExperiment": null,
+        "autoTargetingPolicy": null,
+        "breacherPods": {},
+        "breacherPolicy": null,
+        "breachControl": {},
+        "commandBursts": {},
+        "phenomena": {},
+        "burstProjectors": {},
+        "burstProjectorPolicy": null,
+        "focusedInterdiction": {},
+        "cycleModes": {},
+        "bastions": {},
+        "shipJumps": {},
+        "cloaking": null,
+        "crystalInventory": null,
+        "tacticalModes": null,
+        "entropicPolicy": null,
+        "smartbombPolicy": null,
+        "vortonPolicy": null,
+        "bombs": null,
+        "burstJammerPolicy": null,
+        "emergencyHull": {},
+        "weaponHeat": null,
+        "activationCosts": {},
+        "chargeVariants": {},
+        "scriptVariants": {},
+        "ammoCargo": null
+      }
+    },
+    "nativeFighters": {},
+    "nativeDrones": {},
+    "fighterServices": [],
+    "fighterJumps": [],
+    "fighterAbilityStops": [],
+    "fighterActivations": [],
+    "fighterDamageHistory": [],
+    "fighterShieldChanges": [],
+    "modeHistory": [],
+    "bombLockbreakAttempts": [],
+    "burstJammerAttempts": [],
+    "phenomenaEmissions": [],
+    "detachedEnergyDeliveries": [],
+    "nativeBombLaunches": [],
+    "nativeSpoolHistory": [],
+    "mutadaptiveRepairHistory": [],
+    "reactiveArmorCycles": [],
+    "timeLimitUs": null,
+    "bombs": [],
+    "repairs": [],
+    "seed": 102,
+    "timeUs": 0,
+    "revision": 0,
+    "nextDecisionUs": 0,
+    "eventSequence": 0,
+    "ships": [
+      {
+        "facing": null,
+        "observatory": null,
+        "jumpCloak": null,
+        "cloaks": {},
+        "crystalLedger": null,
+        "spatialPresence": "local",
+        "moduleThermal": {},
+        "weaponOverload": {},
+        "rackHeat": {},
+        "scriptSelections": {},
+        "targetCountLimits": null,
+        "targetSlots": null,
+        "ecmReceiver": null,
+        "sensorStrengths": null,
+        "sensorBoostReceiver": null,
+        "sensorDampeningReceiver": null,
+        "targeting": null,
+        "lockTimings": {},
+        "ammoCargo": {},
+        "energyWarfareMultiplier": 1,
+        "fighterBay": null,
+        "fighter": null,
+        "remoteAssistance": {
+          "allowed": true,
+          "multiplier": 1
+        },
+        "physicalMotion": {
+          "massKilograms": 100000000,
+          "inertiaModifier": 1,
+          "responseSeconds": 100
+        },
+        "droneBay": null,
+        "drone": null,
+        "entityKind": "ship",
+        "droneTask": null,
+        "pointGuidance": null,
+        "navigation": null,
+        "inertiaSeconds": 100,
+        "motion": null,
+        "signatureRadiusMeters": null,
+        "capacitorRecharge": null,
+        "shieldRecharge": null,
+        "defense": null,
+        "id": "warper",
+        "team": "red",
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "velocity": {
+          "x": 80,
+          "y": 0,
+          "z": 0
+        },
+        "hitpoints": 1000,
+        "capacitor": 15,
+        "maxSpeed": 100,
+        "baseLockRange": 100000,
+        "baseLockDurationSeconds": 1,
+        "commandedVelocity": null,
+        "capabilities": null,
+        "effectImmunities": [],
+        "effectResistances": {},
+        "abilities": [
+          {
+            "defender": null,
+            "defenderLaunches": 0,
+            "autoTargetingPolicy": null,
+            "breacher": null,
+            "burstJammer": null,
+            "cycleMode": null,
+            "bastion": null,
+            "shipJump": null,
+            "crystal": null,
+            "crystalWear": null,
+            "crystalStatus": null,
+            "reactivationReadyAtUs": 0,
+            "missileSignatureRadiusMeters": null,
+            "fighterJump": null,
+            "fighterJumpDirection": null,
+            "retry": null,
+            "chargeChangeId": null,
+            "ammoConsumedByPool": {},
+            "fighterAttack": null,
+            "fighterAbility": null,
+            "reloadSettings": null,
+            "reload": {
+              "reserve": 0,
+              "reserved": 0,
+              "startedAtUs": null,
+              "dueAtUs": null,
+              "cargoBefore": null
+            },
+            "vorton": null,
+            "bomb": null,
+            "bombDirection": null,
+            "beamAim": null,
+            "beamEndAim": null,
+            "bombAimPoint": null,
+            "missileApplication": null,
+            "turret": null,
+            "energy": null,
+            "repair": null,
+            "damageProfile": null,
+            "id": "speed",
+            "mechanism": "selfEffect",
+            "damage": 0,
+            "cycleUs": 1000000,
+            "capacitorCost": 10,
+            "range": 0,
+            "missileSpeed": 0,
+            "missileHp": 0,
+            "flightLifetimeUs": 0,
+            "ammo": 2,
+            "ammoPerActivation": 1,
+            "readyAtUs": 0,
+            "active": true,
+            "targetId": null,
+            "activations": 0,
+            "effects": [
+              {
+                "ruleId": "speed",
+                "channel": "MaxSpeed",
+                "durationUs": 1000000,
+                "chance": 1,
+                "percent": 100,
+                "stackingGroup": null,
+                "maintainRange": false,
+                "durationMode": "paid_cycle",
+                "propulsion": null,
+                "falloffMeters": null,
+                "commandBurst": null,
+                "intrinsicSourceRestriction": false,
+                "fighterSupportControl": false,
+                "fighterInterception": false,
+                "focusedInterdiction": null,
+                "emitter": null,
+                "bubbleImmunity": null,
+                "scrambler": null,
+                "moduleBlock": null,
+                "warpStrength": null,
+                "localWeaponBoost": false,
+                "localSensorBoost": false,
+                "ecm": null,
+                "remoteSensorBoost": false,
+                "remoteTrackingBoost": false,
+                "sensorDampening": false
+              }
+            ],
+            "spoolSettings": null,
+            "spool": {
+              "targetId": null,
+              "completedCycles": 0,
+              "lastShotAtUs": null
+            }
+          }
+        ],
+        "modes": [],
+        "currentModeId": null,
+        "initialModeId": null,
+        "modeSwitchCooldownUs": 0,
+        "modeReadyAtUs": 0,
+        "modeChangedAtUs": 0,
+        "modeSwitches": 0,
+        "destroyed": false,
+        "locks": {},
+        "lockProgress": {},
+        "completedLocks": []
+      }
+    ],
+    "missiles": [],
+    "effects": [],
+    "memory": {},
+    "commands": {}
+  },
+  "controllers": {
+    "red": [
+      {
+        "timeUs": 0,
+        "intents": [
+          {
+            "directionalScan": null,
+            "moduleTargetHitpoints": null,
+            "crystalDestinations": null,
+            "crystalInventoryRevision": null,
+            "crystalExchangeId": null,
+            "hackingNodeId": null,
+            "hackingUtilityId": null,
+            "destinationId": "away",
+            "overheated": null,
+            "scriptKey": null,
+            "chargeKey": null,
+            "navigation": null,
+            "direction": null,
+            "aimPoint": null,
+            "endAimPoint": null,
+            "kind": "RequestWarp",
+            "entityId": "warper",
+            "commandId": "warp",
+            "observedRevision": 0,
+            "abilityId": null,
+            "targetId": null,
+            "velocity": null,
+            "modeId": null
+          }
+        ]
+      }
+    ]
+  }
+}

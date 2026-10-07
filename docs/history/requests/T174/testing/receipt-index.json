@@ -1,0 +1,50 @@
+{
+  "source_head": "6e1ff663bc75b370c7f11a915f2a99dbb7b42cf7",
+  "test_base": "6e1ff663bc75b370c7f11a915f2a99dbb7b42cf7",
+  "executed_test_head": "16d2841bfccafec0b6e1648dcde026fba24945ed",
+  "executed_combination_head": "16d2841bfccafec0b6e1648dcde026fba24945ed",
+  "validated_repair_code_head": "a8450b0dcd8e9c254319cc2101f860bf847ef51d",
+  "validated_actual_combination_head": "b5fdae373a4d00e5a590226b4c02b0038ebac067",
+  "repaired_pre_post_digest": "d4992a6deea6d8cc10c731875ebec8c7ed1f425af9dde83e1ad445b5efd10fde",
+  "repaired_receipts": [
+    {
+      "path": "C:/AO-T174-newfitlab-4/author/artifacts/probes/c7314cfba0b94e9fadbf9c1041992606/result.json",
+      "sha256": "5e0994e96a08d5a8bb4c741faff1cd6da56d413f8f25d9ed15d88665d0d3b147",
+      "kind": "development_build", "exit_code": 0, "passed": true
+    },
+    {
+      "path": "C:/AO-T174-newfitlab-4/author/artifacts/probes/51540074d9d84043a638e036ecd3e096/result.json",
+      "sha256": "3fa2c789ab6eb4b095a429408eeb9e3bd2f8149948984e29bf313a241178a21f",
+      "kind": "development_test", "exit_code": 0, "passed": true,
+      "tests": { "total": 10, "passed": 10, "failed": 0, "notExecuted": 0 }
+    },
+    {
+      "path": "C:/AO-T174-newfitlab-4/author/artifacts/probes/d3cd3a65f898420ca47a1f58110aabff/result.json",
+      "sha256": "8ef3059fee9395dd44f0bdb23bf8c370ec88337cd333f35740d0c2e3d9954615",
+      "kind": "development_test", "exit_code": 0, "passed": true,
+      "tests": { "total": 17, "passed": 17, "failed": 0, "notExecuted": 0 }
+    }
+  ],
+  "acceptance_evidence": false,
+  "source_file_count": 13710,
+  "original_pre_post_digest": "dd4525ba184037f3e5e2df9cf340d29c48d19198a0cd8639c8000b2f676bd5b2",
+  "receipts": [
+    {
+      "path": "C:/AO-T174-newfitlab-4/author/artifacts/probes/2e3c8addc1e8484099565dc9bb7e16ad/result.json",
+      "sha256": "95e714d9028e56f5ab5ab9f81353f0e9746a5e0daca6530a4d29a3049dc28bd3",
+      "kind": "development_build", "exit_code": 0, "passed": true
+    },
+    {
+      "path": "C:/AO-T174-newfitlab-4/author/artifacts/probes/b58eb7d3196240feb3342ec5496ecdf6/result.json",
+      "sha256": "306fa5aad3d4f5d6969736d46cbcb94aaa25d2f0d38be598c886517ab7c2a4cc",
+      "kind": "development_test", "exit_code": 1, "passed": false,
+      "tests": { "total": 10, "passed": 9, "failed": 1, "notExecuted": 0 }
+    },
+    {
+      "path": "C:/AO-T174-newfitlab-4/author/artifacts/probes/724d12bf6fb943f298daafbae1417113/result.json",
+      "sha256": "b0295d8b3658ba97949ec2ff425c77659f0e8656e99d3d592dff1e5a373e2a92",
+      "kind": "development_test", "exit_code": 0, "passed": true,
+      "tests": { "total": 17, "passed": 17, "failed": 0, "notExecuted": 0 }
+    }
+  ]
+}

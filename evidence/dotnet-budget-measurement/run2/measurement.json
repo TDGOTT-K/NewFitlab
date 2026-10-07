@@ -1,0 +1,36 @@
+{
+  "diagnosticOnly": true,
+  "decision": "main_and_new_launch_dotnet_600_seconds",
+  "sdk": "10.0.401",
+  "preservedWorkerTimeoutSeconds": 480,
+  "workerFullSuite": {
+    "task": "T140",
+    "path": ".worktrees/T140-1/evidence/dotnet-688b8475ed85/result.json",
+    "bytes": 217723,
+    "sha256": "1606985711d6abcbc654cb41010bd7dc0cf4fc72e579fac73de1456bbe6fc114",
+    "wallSeconds": 458.168,
+    "total": 1698,
+    "passed": 1698,
+    "failed": 0,
+    "notExecuted": 0,
+    "projects": { "Architecture": 10, "Integration": 1563, "Kernel": 125 },
+    "artifactHashesIndependentlyMatched": true
+  },
+  "independentAdditionalControls": {
+    "task": "T141",
+    "path": ".worktrees/T141-1/.tools/T141-focused3/23779_TDGOTT_2026-10-04_13_27_47_net10.0.trx",
+    "bytes": 104246,
+    "sha256": "25e61b771ebba50b82a7e352f7067562057b3a29638f8c9acea9569a5c85697e",
+    "started": "2026-10-04T13:27:43.1780141+08:00",
+    "finished": "2026-10-04T13:28:29.1189144+08:00",
+    "wallSeconds": 45.941,
+    "total": 62,
+    "passed": 62,
+    "failed": 0,
+    "notExecuted": 0
+  },
+  "anticipatedCombinedTestCount": 1760,
+  "parallelTestDurationsAreNotWallClock": true,
+  "doesNotReplaceMainAcceptance": true,
+  "assertionsAndProductTickUnchanged": true
+}

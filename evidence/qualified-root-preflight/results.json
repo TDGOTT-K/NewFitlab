@@ -1,0 +1,36 @@
+{
+  "ObservedMain": "0716aca909d342ece59657e9577f21beba4fa4a0",
+  "Scenario": "129-node assignment chain; optional prefix reads leaf probe/1",
+  "FrozenCommit": "d45e7547f6daba2a9d94707ac30d85b2e60b59c8",
+  "RawCoreSha256": "6ffe406ff9278a4dee36c6cc1e60bf7dfbce9bedd0a7daa2bc86f46a89cff31f",
+  "LoadedCoreSha256": "6ffe406ff9278a4dee36c6cc1e60bf7dfbce9bedd0a7daa2bc86f46a89cff31f",
+  "NativeDogmaSha256": "109117ca404b559c1dc57dcf5ed14bed7f0ec7fc8c4bd29662b7fa995db11507",
+  "NativeKernelSha256": "da3b1d9172ebe255c4b812c84e0c93b1fabad7b2f74d403f1ce1ef09c3e92db8",
+  "RootClosureSha256": "db831f4402b0176b11d80b902e23698826153bd8830daac4d4ffed614bbedd75",
+  "RawUnprimed": {
+    "Accepted": false,
+    "Bits": null,
+    "Code": "DOGMA_CYCLE",
+    "Location": "probe/1"
+  },
+  "RawPrimed": {
+    "Accepted": true,
+    "Bits": 4607182418800017408,
+    "Code": null,
+    "Location": null
+  },
+  "NativeUnprimed": {
+    "StoppedRootIndex": 0,
+    "Error": "UnsupportedQueryDepth",
+    "Location": "AttributeKey { Item = probe, Attribute = 1 }",
+    "AcceptedRoots": 0,
+    "Bits": null
+  },
+  "NativePrimed": {
+    "StoppedRootIndex": -1,
+    "Error": "None",
+    "Location": "",
+    "AcceptedRoots": 2,
+    "Bits": 4607182418800017408
+  }
+}

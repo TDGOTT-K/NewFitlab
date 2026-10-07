@@ -1,0 +1,88 @@
+using System;
+using System.IO;
+using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
+using System.Text;
+
+namespace NEngine.Data;
+
+/// <summary>Binary layout: magic, version, build, source sha256, then each table as (count, raw rows).</summary>
+internal static class StaticFormat
+{
+    public const int Version = 1;
+    private const uint Magic = 0x4453464E; // "NFSD"
+
+    public static void Write(StaticTables t, Stream stream)
+    {
+        using var w = new BinaryWriter(stream, Encoding.UTF8, leaveOpen: true);
+        w.Write(Magic);
+        w.Write(Version);
+        w.Write(t.Build);
+        w.Write(t.SourceSha256);
+        Table(w, t.Types);
+        Table(w, t.TypeAttributes);
+        Table(w, t.TypeEffects);
+        Table(w, t.Skills);
+        Table(w, t.Groups);
+        Table(w, t.Attributes);
+        Table(w, t.Effects);
+        Table(w, t.Modifiers);
+        Table(w, t.Mutaplasmids);
+        Table(w, t.MutaRanges);
+        Table(w, t.MutaMappings);
+        Table(w, t.Names);
+    }
+
+    public static StaticTables Read(ReadOnlySpan<byte> bytes)
+    {
+        var r = new SpanReader(bytes);
+        if (r.UInt32() != Magic) throw new InvalidDataException("Not a NewFitlab static data file.");
+        var version = r.Int32();
+        if (version != Version)
+            throw new InvalidDataException($"Static data format {version}, engine expects {Version}. Re-run import.");
+        return new StaticTables
+        {
+            Build = r.Int32(), SourceSha256 = r.String(),
+            Types = r.Table<TypeRow>(), TypeAttributes = r.Table<TypeAttribute>(),
+            TypeEffects = r.Table<TypeEffect>(), Skills = r.Table<SkillRequirement>(),
+            Groups = r.Table<GroupRow>(), Attributes = r.Table<AttributeDef>(), Effects = r.Table<EffectDef>(),
+            Modifiers = r.Table<Modifier>(), Mutaplasmids = r.Table<MutaplasmidRow>(),
+            MutaRanges = r.Table<MutaRange>(), MutaMappings = r.Table<MutaMapping>(), Names = r.Table<byte>(),
+        };
+    }
+
+    private static void Table<T>(BinaryWriter w, T[] rows) where T : unmanaged
+    {
+        w.Write(rows.Length);
+        w.Write(MemoryMarshal.AsBytes(rows.AsSpan()));
+    }
+
+    private ref struct SpanReader(ReadOnlySpan<byte> bytes)
+    {
+        private readonly ReadOnlySpan<byte> bytes = bytes;
+        private int at;
+
+        public uint UInt32() { var v = BitConverter.ToUInt32(bytes[at..]); at += 4; return v; }
+        public int Int32() { var v = BitConverter.ToInt32(bytes[at..]); at += 4; return v; }
+
+        public string String()
+        {
+            // BinaryWriter.Write(string) prefixes a 7-bit encoded length.
+            int length = 0, shift = 0;
+            byte b;
+            do { b = bytes[at++]; length |= (b & 0x7F) << shift; shift += 7; } while ((b & 0x80) != 0);
+            var s = Encoding.UTF8.GetString(bytes.Slice(at, length));
+            at += length;
+            return s;
+        }
+
+        public T[] Table<T>() where T : unmanaged
+        {
+            var count = Int32();
+            var size = count * Unsafe.SizeOf<T>();
+            var rows = MemoryMarshal.Cast<byte, T>(bytes.Slice(at, size)).ToArray();
+            at += size;
+            return rows;
+        }
+    }
+}

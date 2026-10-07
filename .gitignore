@@ -1,0 +1,12 @@
+bin/
+obj/
+artifacts/
+.tools/
+*.user
+.vs/
+TestResults/
+oracle/
+.worktrees/
+__pycache__/
+*.pyc
+.cache/

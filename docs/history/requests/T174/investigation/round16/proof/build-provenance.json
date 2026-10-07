@@ -1,0 +1,2007 @@
+{
+  "AcceptanceEvidence": false,
+  "CaptureExecuted": false,
+  "Projects": [
+    {
+      "Slot": "build-Capture",
+      "Dll": "docs/requests/T174/bin/Release/net10.0/Capture.dll",
+      "DllSha256": "723b02407cf8311f70bab61735769bfd8bb137aabf146fcf6d4a54e34a9be640",
+      "Pdb": "docs/requests/T174/bin/Release/net10.0/Capture.pdb",
+      "PdbSha256": "8922a7d6163b0492b14ae883821cf1f70e98c5bbe3566f504067f8be47dffe46",
+      "CodeViewGuid": "69d78e06-d389-4fc0-8133-d8dbf8d51949",
+      "CodeViewStamp": 3292610775,
+      "Age": 1,
+      "PortablePdbGuid": "69d78e06-d389-4fc0-8133-d8dbf8d51949",
+      "PortablePdbStamp": 3292610775,
+      "Documents": [
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/docs/requests/T174/Program.cs",
+          "Source": "docs/requests/T174/Program.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "7b974ca7516bb878af81011adad4ea2f4fb1576533484aad8071492a3d940521",
+          "Bytes": 1478,
+          "Sha256": "7b974ca7516bb878af81011adad4ea2f4fb1576533484aad8071492a3d940521",
+          "SavedPath": "runtime-sources/build-Capture/docs/requests/T174/Program.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/tests/NEngine.Integration.Tests/NativeFitting/EmptyDroneBayReference/Capture/BayBuildProof.cs",
+          "Source": "tests/NEngine.Integration.Tests/NativeFitting/EmptyDroneBayReference/Capture/BayBuildProof.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "e7968fa64448a6f44e807326daa727fa02488f6b78355eb288d91b1a652cb056",
+          "Bytes": 7726,
+          "Sha256": "e7968fa64448a6f44e807326daa727fa02488f6b78355eb288d91b1a652cb056",
+          "SavedPath": "runtime-sources/build-Capture/tests/NEngine.Integration.Tests/NativeFitting/EmptyDroneBayReference/Capture/BayBuildProof.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/tests/NEngine.Integration.Tests/NativeFitting/EmptyDroneBayReference/Capture/BayJson.cs",
+          "Source": "tests/NEngine.Integration.Tests/NativeFitting/EmptyDroneBayReference/Capture/BayJson.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "042944a1c084843cb130dba87d5d4db953024244689923ce77b715871dcc03da",
+          "Bytes": 2467,
+          "Sha256": "042944a1c084843cb130dba87d5d4db953024244689923ce77b715871dcc03da",
+          "SavedPath": "runtime-sources/build-Capture/tests/NEngine.Integration.Tests/NativeFitting/EmptyDroneBayReference/Capture/BayJson.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/tests/NEngine.Integration.Tests/NativeFitting/EmptyDroneBayReference/Capture/BayCases.cs",
+          "Source": "tests/NEngine.Integration.Tests/NativeFitting/EmptyDroneBayReference/Capture/BayCases.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "418161c36593a958036f80ad0ad795ff801bffdeaa3ad62c85f6ca3d8acc078e",
+          "Bytes": 7826,
+          "Sha256": "418161c36593a958036f80ad0ad795ff801bffdeaa3ad62c85f6ca3d8acc078e",
+          "SavedPath": "runtime-sources/build-Capture/tests/NEngine.Integration.Tests/NativeFitting/EmptyDroneBayReference/Capture/BayCases.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/tests/NEngine.Integration.Tests/NativeFitting/EmptyDroneBayReference/Capture/BayCapture.cs",
+          "Source": "tests/NEngine.Integration.Tests/NativeFitting/EmptyDroneBayReference/Capture/BayCapture.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "2e4e455c1befa879ddbcb9227a6fcc43b04d073a362119465e4f540c584f8451",
+          "Bytes": 5361,
+          "Sha256": "2e4e455c1befa879ddbcb9227a6fcc43b04d073a362119465e4f540c584f8451",
+          "SavedPath": "runtime-sources/build-Capture/tests/NEngine.Integration.Tests/NativeFitting/EmptyDroneBayReference/Capture/BayCapture.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/tests/NEngine.Integration.Tests/NativeFitting/EmptyDroneBayReference/Capture/BayObservation.cs",
+          "Source": "tests/NEngine.Integration.Tests/NativeFitting/EmptyDroneBayReference/Capture/BayObservation.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "e7e385fe8c47cce8fed2d6a06f9588845546da3e949a138838ad221cceca3473",
+          "Bytes": 2505,
+          "Sha256": "e7e385fe8c47cce8fed2d6a06f9588845546da3e949a138838ad221cceca3473",
+          "SavedPath": "runtime-sources/build-Capture/tests/NEngine.Integration.Tests/NativeFitting/EmptyDroneBayReference/Capture/BayObservation.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/tests/NEngine.Integration.Tests/NativeFitting/EmptyDroneBayReference/Capture/BayShape.cs",
+          "Source": "tests/NEngine.Integration.Tests/NativeFitting/EmptyDroneBayReference/Capture/BayShape.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "a839d539b3ac563f9fafc2d90fbcd3a50c7f1555e86a058430a892b5bdba01df",
+          "Bytes": 3964,
+          "Sha256": "a839d539b3ac563f9fafc2d90fbcd3a50c7f1555e86a058430a892b5bdba01df",
+          "SavedPath": "runtime-sources/build-Capture/tests/NEngine.Integration.Tests/NativeFitting/EmptyDroneBayReference/Capture/BayShape.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/tests/NEngine.Integration.Tests/NativeFitting/EmptyDroneBayReference/Capture/BayRuntime.cs",
+          "Source": "tests/NEngine.Integration.Tests/NativeFitting/EmptyDroneBayReference/Capture/BayRuntime.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "f46b3329079fdd4699f10c065fc83f84f547a01e55382efa6a3c6b44403af3de",
+          "Bytes": 7711,
+          "Sha256": "f46b3329079fdd4699f10c065fc83f84f547a01e55382efa6a3c6b44403af3de",
+          "SavedPath": "runtime-sources/build-Capture/tests/NEngine.Integration.Tests/NativeFitting/EmptyDroneBayReference/Capture/BayRuntime.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/tests/NEngine.Integration.Tests/NativeFitting/EmptyDroneBayReference/Capture/BayPdb.cs",
+          "Source": "tests/NEngine.Integration.Tests/NativeFitting/EmptyDroneBayReference/Capture/BayPdb.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "ee8daa67045e9df9742deb4391cc225b3c1085a9ebe8572c8bacebe6dcb7d02c",
+          "Bytes": 6003,
+          "Sha256": "ee8daa67045e9df9742deb4391cc225b3c1085a9ebe8572c8bacebe6dcb7d02c",
+          "SavedPath": "runtime-sources/build-Capture/tests/NEngine.Integration.Tests/NativeFitting/EmptyDroneBayReference/Capture/BayPdb.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/tests/NEngine.Integration.Tests/EveStaticData/StaticDataFixture.cs",
+          "Source": "tests/NEngine.Integration.Tests/EveStaticData/StaticDataFixture.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "e06e61b5cbfd2058021b83e46aba622dff500db8cdda75e8b136047629e0d962",
+          "Bytes": 6685,
+          "Sha256": "e06e61b5cbfd2058021b83e46aba622dff500db8cdda75e8b136047629e0d962",
+          "SavedPath": "runtime-sources/build-Capture/tests/NEngine.Integration.Tests/EveStaticData/StaticDataFixture.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/tests/NEngine.Integration.Tests/NativeFitting/Input/InstanceFixture.cs",
+          "Source": "tests/NEngine.Integration.Tests/NativeFitting/Input/InstanceFixture.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "e9a9a01f4ae309d30f02290850b1b07f92317e2bedd43d6c7a0cbcac89769f51",
+          "Bytes": 6330,
+          "Sha256": "e9a9a01f4ae309d30f02290850b1b07f92317e2bedd43d6c7a0cbcac89769f51",
+          "SavedPath": "runtime-sources/build-Capture/tests/NEngine.Integration.Tests/NativeFitting/Input/InstanceFixture.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/docs/requests/T174/obj/Release/net10.0/Capture.GlobalUsings.g.cs",
+          "Source": "docs/requests/T174/obj/Release/net10.0/Capture.GlobalUsings.g.cs",
+          "Embedded": true,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "a3c6048bb4d922b1799a9977f84362a3787b68810cac67aa86ac3aa23295f227",
+          "Bytes": 239,
+          "Sha256": "a3c6048bb4d922b1799a9977f84362a3787b68810cac67aa86ac3aa23295f227",
+          "SavedPath": "runtime-sources/build-Capture/docs/requests/T174/obj/Release/net10.0/Capture.GlobalUsings.g.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/docs/requests/T174/obj/Release/net10.0/.NETCoreApp,Version=v10.0.AssemblyAttributes.cs",
+          "Source": "docs/requests/T174/obj/Release/net10.0/.NETCoreApp,Version=v10.0.AssemblyAttributes.cs",
+          "Embedded": true,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "93d67476196ebfc80d1d7d8844b91146cfd678d105f5ce635eb900ca40610c9b",
+          "Bytes": 200,
+          "Sha256": "93d67476196ebfc80d1d7d8844b91146cfd678d105f5ce635eb900ca40610c9b",
+          "SavedPath": "runtime-sources/build-Capture/docs/requests/T174/obj/Release/net10.0/.NETCoreApp,Version=v10.0.AssemblyAttributes.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/docs/requests/T174/obj/Release/net10.0/Capture.AssemblyInfo.cs",
+          "Source": "docs/requests/T174/obj/Release/net10.0/Capture.AssemblyInfo.cs",
+          "Embedded": true,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "450dc2112a1377f06a7757212c0ff0aa3cf60fd2c46677148f8a4d246cffaa73",
+          "Bytes": 956,
+          "Sha256": "450dc2112a1377f06a7757212c0ff0aa3cf60fd2c46677148f8a4d246cffaa73",
+          "SavedPath": "runtime-sources/build-Capture/docs/requests/T174/obj/Release/net10.0/Capture.AssemblyInfo.cs"
+        }
+      ]
+    },
+    {
+      "Slot": "build-NEngine.Admission",
+      "Dll": "src/NEngine.Admission/bin/Release/net10.0/NEngine.Admission.dll",
+      "DllSha256": "0bc69e92953dfee4004ff0ce807d526f99ce7763abfae6d25b1d8c2469c4180d",
+      "Pdb": "src/NEngine.Admission/bin/Release/net10.0/NEngine.Admission.pdb",
+      "PdbSha256": "28cb632ca6c65f404f3be4e932d3cb7e25319ed07dadaa76c905c461c65dd29d",
+      "CodeViewGuid": "fae5e2ed-8dd9-4675-ade9-355b353c4fa8",
+      "CodeViewStamp": 2709252404,
+      "Age": 1,
+      "PortablePdbGuid": "fae5e2ed-8dd9-4675-ade9-355b353c4fa8",
+      "PortablePdbStamp": 2709252404,
+      "Documents": [
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/Combat/CombatAdmission.cs",
+          "Source": "src/NEngine.Admission/Combat/CombatAdmission.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "23135c97a28a260d4e28e6bbbf4b5bf314c25553228b91e820c28973fc67f1e5",
+          "Bytes": 3168,
+          "Sha256": "23135c97a28a260d4e28e6bbbf4b5bf314c25553228b91e820c28973fc67f1e5",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/Combat/CombatAdmission.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/Combat/CombatAdmission.Module.cs",
+          "Source": "src/NEngine.Admission/Combat/CombatAdmission.Module.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "8c43d885de25a5e91f46e969a022acaa31ed6b01043dc5f3d66d6e4b7117d496",
+          "Bytes": 3145,
+          "Sha256": "8c43d885de25a5e91f46e969a022acaa31ed6b01043dc5f3d66d6e4b7117d496",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/Combat/CombatAdmission.Module.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/Combat/CombatAdmission.Ship.cs",
+          "Source": "src/NEngine.Admission/Combat/CombatAdmission.Ship.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "4546ba3d76b6898a8e6821e40e5775d79f466aee2ad2b29d9d990999e50d9527",
+          "Bytes": 3345,
+          "Sha256": "4546ba3d76b6898a8e6821e40e5775d79f466aee2ad2b29d9d990999e50d9527",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/Combat/CombatAdmission.Ship.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/Combat/CombatScenario.cs",
+          "Source": "src/NEngine.Admission/Combat/CombatScenario.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "9f8dad58a9d24be9ddf71496213cce8f3299be3ace9df4c150829a93159e7ffb",
+          "Bytes": 2015,
+          "Sha256": "9f8dad58a9d24be9ddf71496213cce8f3299be3ace9df4c150829a93159e7ffb",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/Combat/CombatScenario.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/EveStaticData/EveCoreMetadata.cs",
+          "Source": "src/NEngine.Admission/EveStaticData/EveCoreMetadata.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "3dff74624ae6e2f45a9a00c6d8635b91250b0448a835eb96b9eec797867b4a36",
+          "Bytes": 6799,
+          "Sha256": "3dff74624ae6e2f45a9a00c6d8635b91250b0448a835eb96b9eec797867b4a36",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/EveStaticData/EveCoreMetadata.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/EveStaticData/EveDataJson.cs",
+          "Source": "src/NEngine.Admission/EveStaticData/EveDataJson.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "001e0ed418de9808e5d6effe8a50c0e31d25d622056a66220557cbabe6e371a3",
+          "Bytes": 5558,
+          "Sha256": "001e0ed418de9808e5d6effe8a50c0e31d25d622056a66220557cbabe6e371a3",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/EveStaticData/EveDataJson.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/EveStaticData/EveDataManifest.cs",
+          "Source": "src/NEngine.Admission/EveStaticData/EveDataManifest.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "b97bd307464274a3eb290c57866acf212be9551fa79591124045b7dc7395e60f",
+          "Bytes": 5531,
+          "Sha256": "b97bd307464274a3eb290c57866acf212be9551fa79591124045b7dc7395e60f",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/EveStaticData/EveDataManifest.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/EveStaticData/EveStaticDataAdmission.cs",
+          "Source": "src/NEngine.Admission/EveStaticData/EveStaticDataAdmission.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "332ef5aa19fb7a834295833afe3adbc2f11ab36d7693635d9c2abd1545c66171",
+          "Bytes": 6399,
+          "Sha256": "332ef5aa19fb7a834295833afe3adbc2f11ab36d7693635d9c2abd1545c66171",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/EveStaticData/EveStaticDataAdmission.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/EveStaticData/EveStaticDataModels.cs",
+          "Source": "src/NEngine.Admission/EveStaticData/EveStaticDataModels.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "051f86a293eb17c8c0a44239e5c5ea1cbed37d593f00b04aca80585820aa3bc2",
+          "Bytes": 7060,
+          "Sha256": "051f86a293eb17c8c0a44239e5c5ea1cbed37d593f00b04aca80585820aa3bc2",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/EveStaticData/EveStaticDataModels.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/FutureInputAdmission.cs",
+          "Source": "src/NEngine.Admission/FutureInputAdmission.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "a444b567294b9aca2d75916a9f1818bdcb28e5bcf972bc4cf38f171c32a12eac",
+          "Bytes": 1526,
+          "Sha256": "a444b567294b9aca2d75916a9f1818bdcb28e5bcf972bc4cf38f171c32a12eac",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/FutureInputAdmission.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/NativeFitting/ChargeValidation/EveOrdinaryChargeClassification.cs",
+          "Source": "src/NEngine.Admission/NativeFitting/ChargeValidation/EveOrdinaryChargeClassification.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "e9590902687e8932a4c22b67aff7ac77d2d6ae5b3a0e1207ccbf4fa8d469605f",
+          "Bytes": 2383,
+          "Sha256": "e9590902687e8932a4c22b67aff7ac77d2d6ae5b3a0e1207ccbf4fa8d469605f",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/NativeFitting/ChargeValidation/EveOrdinaryChargeClassification.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/NativeFitting/ChargeValidation/EveOrdinaryChargeResult.cs",
+          "Source": "src/NEngine.Admission/NativeFitting/ChargeValidation/EveOrdinaryChargeResult.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "8053359072b8961102613faaac92df6afc51520707d27506e7d1f20106286616",
+          "Bytes": 3627,
+          "Sha256": "8053359072b8961102613faaac92df6afc51520707d27506e7d1f20106286616",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/NativeFitting/ChargeValidation/EveOrdinaryChargeResult.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/NativeFitting/ChargeValidation/EveOrdinaryChargeValidation.cs",
+          "Source": "src/NEngine.Admission/NativeFitting/ChargeValidation/EveOrdinaryChargeValidation.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "36fb86a48eb2f257f658ec446fc9f8e29e1b9e2ef3a2ca3d281ffb1bc2436806",
+          "Bytes": 6369,
+          "Sha256": "36fb86a48eb2f257f658ec446fc9f8e29e1b9e2ef3a2ca3d281ffb1bc2436806",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/NativeFitting/ChargeValidation/EveOrdinaryChargeValidation.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectApplication.cs",
+          "Source": "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectApplication.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "b3d4d4b6994e60a6d77799c63caaedf31486a2f1d33d8cdfabdf02e44f48b115",
+          "Bytes": 5999,
+          "Sha256": "b3d4d4b6994e60a6d77799c63caaedf31486a2f1d33d8cdfabdf02e44f48b115",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectApplication.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectDispatch.cs",
+          "Source": "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectDispatch.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "60eee2706e91934910bffb46cf8ba4fd6f1f742a6b666724588444285100ba38",
+          "Bytes": 4471,
+          "Sha256": "60eee2706e91934910bffb46cf8ba4fd6f1f742a6b666724588444285100ba38",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectDispatch.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectModels.cs",
+          "Source": "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectModels.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "3d94d33ccb003e32a6c54a210ce22bec58ca3cd21d69bb49ed4477a52150925d",
+          "Bytes": 4958,
+          "Sha256": "3d94d33ccb003e32a6c54a210ce22bec58ca3cd21d69bb49ed4477a52150925d",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectModels.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryJumpPortal.cs",
+          "Source": "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryJumpPortal.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "37865fe1e7291c46790f127504f43eb3b28a2c7c076142ac7a93a031b58d67a4",
+          "Bytes": 3278,
+          "Sha256": "37865fe1e7291c46790f127504f43eb3b28a2c7c076142ac7a93a031b58d67a4",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryJumpPortal.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinarySkillDiagnostics.cs",
+          "Source": "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinarySkillDiagnostics.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "5df7b4ddc9e00853cd2fcab6de3ab4ec2dc560af39b834e67e96bfe23ec4f788",
+          "Bytes": 2783,
+          "Sha256": "5df7b4ddc9e00853cd2fcab6de3ab4ec2dc560af39b834e67e96bfe23ec4f788",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinarySkillDiagnostics.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/NativeFitting/Effects/Declarative/EveDeclarativeEffectExpansion.cs",
+          "Source": "src/NEngine.Admission/NativeFitting/Effects/Declarative/EveDeclarativeEffectExpansion.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "760b3fed2682f45a3532275e4adf07ba2386f5248a4981bb299b9d1ad84d2179",
+          "Bytes": 3884,
+          "Sha256": "760b3fed2682f45a3532275e4adf07ba2386f5248a4981bb299b9d1ad84d2179",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/NativeFitting/Effects/Declarative/EveDeclarativeEffectExpansion.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/NativeFitting/Effects/Declarative/EveDeclarativeEffectModels.cs",
+          "Source": "src/NEngine.Admission/NativeFitting/Effects/Declarative/EveDeclarativeEffectModels.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "3ace9c080a497b2806b9ada3cc254ae04f23c1bb5c556a0e00a9ebfcbaa0b37e",
+          "Bytes": 6816,
+          "Sha256": "3ace9c080a497b2806b9ada3cc254ae04f23c1bb5c556a0e00a9ebfcbaa0b37e",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/NativeFitting/Effects/Declarative/EveDeclarativeEffectModels.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/NativeFitting/Effects/ImperativeSkills/EveImperativeMissileSkills.cs",
+          "Source": "src/NEngine.Admission/NativeFitting/Effects/ImperativeSkills/EveImperativeMissileSkills.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "345be13b35d1476c4a4c09432d85b670b94be0957bad04aee0e80bfce97003c5",
+          "Bytes": 1025,
+          "Sha256": "345be13b35d1476c4a4c09432d85b670b94be0957bad04aee0e80bfce97003c5",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/NativeFitting/Effects/ImperativeSkills/EveImperativeMissileSkills.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/NativeFitting/Effects/InstallationValidation/EveOrdinaryInstallationValidation.cs",
+          "Source": "src/NEngine.Admission/NativeFitting/Effects/InstallationValidation/EveOrdinaryInstallationValidation.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "e303d344e0f1fa2e002ae0e89d052f2cae61e30c83eb9bd5fa74083ca1b26fd9",
+          "Bytes": 5061,
+          "Sha256": "e303d344e0f1fa2e002ae0e89d052f2cae61e30c83eb9bd5fa74083ca1b26fd9",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/NativeFitting/Effects/InstallationValidation/EveOrdinaryInstallationValidation.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/NativeFitting/Effects/OnlineResources/EveOnlineResourceEdges.cs",
+          "Source": "src/NEngine.Admission/NativeFitting/Effects/OnlineResources/EveOnlineResourceEdges.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "756b79dfb9681bd801529d7f956fe2695a9832fd5b728ca3d9a17a96817b41e4",
+          "Bytes": 2112,
+          "Sha256": "756b79dfb9681bd801529d7f956fe2695a9832fd5b728ca3d9a17a96817b41e4",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/NativeFitting/Effects/OnlineResources/EveOnlineResourceEdges.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/NativeFitting/Effects/PilotMissileDamage/EvePilotMissileDamage.cs",
+          "Source": "src/NEngine.Admission/NativeFitting/Effects/PilotMissileDamage/EvePilotMissileDamage.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "309ddf191df631e48c3c9b73ce5cd51af35a0ec4cd1fe0ddebc33619e341755c",
+          "Bytes": 1925,
+          "Sha256": "309ddf191df631e48c3c9b73ce5cd51af35a0ec4cd1fe0ddebc33619e341755c",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/NativeFitting/Effects/PilotMissileDamage/EvePilotMissileDamage.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/NativeFitting/Effects/Selectors/EveDeclarativeSelector.cs",
+          "Source": "src/NEngine.Admission/NativeFitting/Effects/Selectors/EveDeclarativeSelector.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "0e81f859bf9359d80af74988c077213ff6950201dec61566208085075e34a8b1",
+          "Bytes": 6942,
+          "Sha256": "0e81f859bf9359d80af74988c077213ff6950201dec61566208085075e34a8b1",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/NativeFitting/Effects/Selectors/EveDeclarativeSelector.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/NativeFitting/Effects/Selectors/EveMissileSignatures.cs",
+          "Source": "src/NEngine.Admission/NativeFitting/Effects/Selectors/EveMissileSignatures.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "e2e716eda53f74df9cde123e7f53958beca31e928fcc27e4ae9f2cb9b8ff9a1e",
+          "Bytes": 4382,
+          "Sha256": "e2e716eda53f74df9cde123e7f53958beca31e928fcc27e4ae9f2cb9b8ff9a1e",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/NativeFitting/Effects/Selectors/EveMissileSignatures.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/NativeFitting/Effects/StateValidation/EveOrdinaryStateValidation.cs",
+          "Source": "src/NEngine.Admission/NativeFitting/Effects/StateValidation/EveOrdinaryStateValidation.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "d9402fd87fb1407071f711228b77aa2461df7b6ccf6a3d6f424958017c035a0b",
+          "Bytes": 4842,
+          "Sha256": "d9402fd87fb1407071f711228b77aa2461df7b6ccf6a3d6f424958017c035a0b",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/NativeFitting/Effects/StateValidation/EveOrdinaryStateValidation.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/NativeFitting/Graph/Conditional/EveNativeConditionalSession.cs",
+          "Source": "src/NEngine.Admission/NativeFitting/Graph/Conditional/EveNativeConditionalSession.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "62577da15bb202c9b9a0e8da8570219b6a87b09d4945731e2aa56c8828734314",
+          "Bytes": 3870,
+          "Sha256": "62577da15bb202c9b9a0e8da8570219b6a87b09d4945731e2aa56c8828734314",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/NativeFitting/Graph/Conditional/EveNativeConditionalSession.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/NativeFitting/Graph/Conditional/EveNativeQuery.Conditional.cs",
+          "Source": "src/NEngine.Admission/NativeFitting/Graph/Conditional/EveNativeQuery.Conditional.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "9e8c53b70d804864c4e39be7f2624748472150fa742c36140444cd01b0b8e614",
+          "Bytes": 3265,
+          "Sha256": "9e8c53b70d804864c4e39be7f2624748472150fa742c36140444cd01b0b8e614",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/NativeFitting/Graph/Conditional/EveNativeQuery.Conditional.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/NativeFitting/Graph/Conditional/EveNativeReloadRootSpan.cs",
+          "Source": "src/NEngine.Admission/NativeFitting/Graph/Conditional/EveNativeReloadRootSpan.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "6a9130c5da9cf6e81c30f36365f30f74b335f27ea8117d02e6aa99a2f8a86af4",
+          "Bytes": 2355,
+          "Sha256": "6a9130c5da9cf6e81c30f36365f30f74b335f27ea8117d02e6aa99a2f8a86af4",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/NativeFitting/Graph/Conditional/EveNativeReloadRootSpan.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/NativeFitting/Graph/EveNativeGraphAdmission.cs",
+          "Source": "src/NEngine.Admission/NativeFitting/Graph/EveNativeGraphAdmission.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "472049f4c419f28fb929dcee872d96425d087e80c6e41c693bed2a5a7967d63a",
+          "Bytes": 7320,
+          "Sha256": "472049f4c419f28fb929dcee872d96425d087e80c6e41c693bed2a5a7967d63a",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/NativeFitting/Graph/EveNativeGraphAdmission.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/NativeFitting/Graph/EveNativeGraphIdentity.cs",
+          "Source": "src/NEngine.Admission/NativeFitting/Graph/EveNativeGraphIdentity.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "f224d64c273b49dc7aa92f05d7ca2fcf1a268216b78098220acf6ace8e66b04f",
+          "Bytes": 3764,
+          "Sha256": "f224d64c273b49dc7aa92f05d7ca2fcf1a268216b78098220acf6ace8e66b04f",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/NativeFitting/Graph/EveNativeGraphIdentity.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/NativeFitting/Graph/EveNativeGraphModels.cs",
+          "Source": "src/NEngine.Admission/NativeFitting/Graph/EveNativeGraphModels.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "3d95d41c14c38b941501c6f073ae0c88de5c082815245d27073e27edec3c28f5",
+          "Bytes": 1892,
+          "Sha256": "3d95d41c14c38b941501c6f073ae0c88de5c082815245d27073e27edec3c28f5",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/NativeFitting/Graph/EveNativeGraphModels.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/NativeFitting/Graph/EveNativeQuery.cs",
+          "Source": "src/NEngine.Admission/NativeFitting/Graph/EveNativeQuery.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "f8ad7d328b01c8d3cacec2eddf94e027fcf2cd8563c82c8553e28306f2068faa",
+          "Bytes": 10670,
+          "Sha256": "f8ad7d328b01c8d3cacec2eddf94e027fcf2cd8563c82c8553e28306f2068faa",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/NativeFitting/Graph/EveNativeQuery.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/NativeFitting/Graph/Explanation/EveNativeQuery.Explain.cs",
+          "Source": "src/NEngine.Admission/NativeFitting/Graph/Explanation/EveNativeQuery.Explain.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "452feafb9089f5bf78ad1a7ba954c3d2713eff1b1817133dad311eea9ba320a4",
+          "Bytes": 2929,
+          "Sha256": "452feafb9089f5bf78ad1a7ba954c3d2713eff1b1817133dad311eea9ba320a4",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/NativeFitting/Graph/Explanation/EveNativeQuery.Explain.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/NativeFitting/Graph/Explanation/EveNativeQueryExplanation.cs",
+          "Source": "src/NEngine.Admission/NativeFitting/Graph/Explanation/EveNativeQueryExplanation.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "94232c06ebbf3a2031818e898ff4aebf3dbf0de5a6d726602227a1df5da05388",
+          "Bytes": 2790,
+          "Sha256": "94232c06ebbf3a2031818e898ff4aebf3dbf0de5a6d726602227a1df5da05388",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/NativeFitting/Graph/Explanation/EveNativeQueryExplanation.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/NativeFitting/Graph/Qualification/EveNativeQualificationRootPlan.cs",
+          "Source": "src/NEngine.Admission/NativeFitting/Graph/Qualification/EveNativeQualificationRootPlan.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "124f30355f8d478603e05230a946ea1b2b8dd3ddf07ca1e1b59583d6d6a88beb",
+          "Bytes": 5103,
+          "Sha256": "124f30355f8d478603e05230a946ea1b2b8dd3ddf07ca1e1b59583d6d6a88beb",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/NativeFitting/Graph/Qualification/EveNativeQualificationRootPlan.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/NativeFitting/Graph/Qualification/EveNativeQualificationSession.cs",
+          "Source": "src/NEngine.Admission/NativeFitting/Graph/Qualification/EveNativeQualificationSession.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "07413da08481646a94e1f4d69bfe216da727aeea096ec6822ad91ad653a33452",
+          "Bytes": 7900,
+          "Sha256": "07413da08481646a94e1f4d69bfe216da727aeea096ec6822ad91ad653a33452",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/NativeFitting/Graph/Qualification/EveNativeQualificationSession.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/NativeFitting/Graph/Qualification/EveNativeQuery.Qualification.cs",
+          "Source": "src/NEngine.Admission/NativeFitting/Graph/Qualification/EveNativeQuery.Qualification.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "4a9b1754abf5e7abb6ad1dabf8b909235828ce564c4be697cb374dc9b7aab14e",
+          "Bytes": 2792,
+          "Sha256": "4a9b1754abf5e7abb6ad1dabf8b909235828ce564c4be697cb374dc9b7aab14e",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/NativeFitting/Graph/Qualification/EveNativeQuery.Qualification.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/NativeFitting/HullValidation/EveOrdinaryHullResult.cs",
+          "Source": "src/NEngine.Admission/NativeFitting/HullValidation/EveOrdinaryHullResult.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "e60719418feb5deb3adce49b5071fb5cb26dceb8b0e318e16be129a23d4c6cef",
+          "Bytes": 4495,
+          "Sha256": "e60719418feb5deb3adce49b5071fb5cb26dceb8b0e318e16be129a23d4c6cef",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/NativeFitting/HullValidation/EveOrdinaryHullResult.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/NativeFitting/HullValidation/EveOrdinaryHullValidation.cs",
+          "Source": "src/NEngine.Admission/NativeFitting/HullValidation/EveOrdinaryHullValidation.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "20fafa4eca2d55ea8d1d1f2d7be6238188a00e47df788747ecec82e152ddb050",
+          "Bytes": 2678,
+          "Sha256": "20fafa4eca2d55ea8d1d1f2d7be6238188a00e47df788747ecec82e152ddb050",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/NativeFitting/HullValidation/EveOrdinaryHullValidation.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/NativeFitting/Input/EveFitInput.cs",
+          "Source": "src/NEngine.Admission/NativeFitting/Input/EveFitInput.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "81dea07cbc9c1ee3205589122f311a96126871f29d96e2ac999a8d6c5e2ab8ef",
+          "Bytes": 6882,
+          "Sha256": "81dea07cbc9c1ee3205589122f311a96126871f29d96e2ac999a8d6c5e2ab8ef",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/NativeFitting/Input/EveFitInput.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/NativeFitting/Input/EveFitInstanceAdmission.cs",
+          "Source": "src/NEngine.Admission/NativeFitting/Input/EveFitInstanceAdmission.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "4c890e66bfce069032de45a8446ecaff43c31e19dd50f432e75e69ac448b295b",
+          "Bytes": 1282,
+          "Sha256": "4c890e66bfce069032de45a8446ecaff43c31e19dd50f432e75e69ac448b295b",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/NativeFitting/Input/EveFitInstanceAdmission.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/NativeFitting/Input/EveFitJson.cs",
+          "Source": "src/NEngine.Admission/NativeFitting/Input/EveFitJson.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "02f4032422612eb20c5168c3ef91f7cf4d4f41e2c25d40841ed3392d2fb524a0",
+          "Bytes": 4361,
+          "Sha256": "02f4032422612eb20c5168c3ef91f7cf4d4f41e2c25d40841ed3392d2fb524a0",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/NativeFitting/Input/EveFitJson.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/NativeFitting/Instances/EveFitInstanceBuilder.cs",
+          "Source": "src/NEngine.Admission/NativeFitting/Instances/EveFitInstanceBuilder.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "b2f7d26a9688ed0bd286be6aca1350c3ddad040eef924d1cd5c803a43ee9f590",
+          "Bytes": 9511,
+          "Sha256": "b2f7d26a9688ed0bd286be6aca1350c3ddad040eef924d1cd5c803a43ee9f590",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/NativeFitting/Instances/EveFitInstanceBuilder.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/NativeFitting/Instances/EveFitInstancePlan.cs",
+          "Source": "src/NEngine.Admission/NativeFitting/Instances/EveFitInstancePlan.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "702404754252f2e1882c0ce751387922c970a54aa30a2b43a629b5789cb2b230",
+          "Bytes": 3816,
+          "Sha256": "702404754252f2e1882c0ce751387922c970a54aa30a2b43a629b5789cb2b230",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/NativeFitting/Instances/EveFitInstancePlan.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/NativeFitting/Qualification/EmptyDroneResources/EveOrdinaryEmptyDroneResourceConsumption.cs",
+          "Source": "src/NEngine.Admission/NativeFitting/Qualification/EmptyDroneResources/EveOrdinaryEmptyDroneResourceConsumption.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "0d98f87e171f17249d95a4983263b560b9837f1e52ca50481f9e4604b469c5bf",
+          "Bytes": 3152,
+          "Sha256": "0d98f87e171f17249d95a4983263b560b9837f1e52ca50481f9e4604b469c5bf",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/NativeFitting/Qualification/EmptyDroneResources/EveOrdinaryEmptyDroneResourceConsumption.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/NativeFitting/Qualification/EveOrdinaryQualification.cs",
+          "Source": "src/NEngine.Admission/NativeFitting/Qualification/EveOrdinaryQualification.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "2bcc4c02c0b81e70b6a1b4e5c5c960d549c07a08aef9504e20a5c63f398232bb",
+          "Bytes": 9037,
+          "Sha256": "2bcc4c02c0b81e70b6a1b4e5c5c960d549c07a08aef9504e20a5c63f398232bb",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/NativeFitting/Qualification/EveOrdinaryQualification.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/NativeFitting/Qualification/EveOrdinaryQualification.Flights.cs",
+          "Source": "src/NEngine.Admission/NativeFitting/Qualification/EveOrdinaryQualification.Flights.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "4a8ae9afb657c7be3987459e3e9aa9d8d23a52d21471c5a09644efeba498cfdb",
+          "Bytes": 3047,
+          "Sha256": "4a8ae9afb657c7be3987459e3e9aa9d8d23a52d21471c5a09644efeba498cfdb",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/NativeFitting/Qualification/EveOrdinaryQualification.Flights.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/NativeFitting/Qualification/EveOrdinaryQualification.Weapons.cs",
+          "Source": "src/NEngine.Admission/NativeFitting/Qualification/EveOrdinaryQualification.Weapons.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "2046eb9a08332be414e7ea975a6b236fa1674536406510998941eff7459f2e4e",
+          "Bytes": 6037,
+          "Sha256": "2046eb9a08332be414e7ea975a6b236fa1674536406510998941eff7459f2e4e",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/NativeFitting/Qualification/EveOrdinaryQualification.Weapons.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/NativeFitting/Qualification/EveOrdinaryQualificationModels.cs",
+          "Source": "src/NEngine.Admission/NativeFitting/Qualification/EveOrdinaryQualificationModels.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "a3377ea80171b80b4a66cca7286bbd3143675f21987179ab64e719e57d184f29",
+          "Bytes": 6667,
+          "Sha256": "a3377ea80171b80b4a66cca7286bbd3143675f21987179ab64e719e57d184f29",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/NativeFitting/Qualification/EveOrdinaryQualificationModels.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/NativeFitting/Qualification/EveOrdinaryQualificationPlan.cs",
+          "Source": "src/NEngine.Admission/NativeFitting/Qualification/EveOrdinaryQualificationPlan.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "b0acf40afcd48b25002202f45d5aa9b4df6c93b7dc21e0c2450c6a8b391bef4c",
+          "Bytes": 9907,
+          "Sha256": "b0acf40afcd48b25002202f45d5aa9b4df6c93b7dc21e0c2450c6a8b391bef4c",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/NativeFitting/Qualification/EveOrdinaryQualificationPlan.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/NativeFitting/Qualification/Groups/EveOrdinaryGroupQualificationPlan.cs",
+          "Source": "src/NEngine.Admission/NativeFitting/Qualification/Groups/EveOrdinaryGroupQualificationPlan.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "3164ae87435b770a065b3b6ced0c8ae6974bf4c8e11a4b92993bdaea325c39dc",
+          "Bytes": 3809,
+          "Sha256": "3164ae87435b770a065b3b6ced0c8ae6974bf4c8e11a4b92993bdaea325c39dc",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/NativeFitting/Qualification/Groups/EveOrdinaryGroupQualificationPlan.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/NativeFitting/Qualification/Weapons/EveOrdinaryWeaponModels.cs",
+          "Source": "src/NEngine.Admission/NativeFitting/Qualification/Weapons/EveOrdinaryWeaponModels.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "5d1f4f1786a8d29d95720682dd607be645b95e55622e56e0b4938426401b87a9",
+          "Bytes": 2516,
+          "Sha256": "5d1f4f1786a8d29d95720682dd607be645b95e55622e56e0b4938426401b87a9",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/NativeFitting/Qualification/Weapons/EveOrdinaryWeaponModels.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/NativeFitting/Qualification/Weapons/EveOrdinaryWeaponPairReader.cs",
+          "Source": "src/NEngine.Admission/NativeFitting/Qualification/Weapons/EveOrdinaryWeaponPairReader.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "1e9a3bb6b922bbb6181a938958144c38fcc49c3ae81b0896ce16a423615422bf",
+          "Bytes": 1321,
+          "Sha256": "1e9a3bb6b922bbb6181a938958144c38fcc49c3ae81b0896ce16a423615422bf",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/NativeFitting/Qualification/Weapons/EveOrdinaryWeaponPairReader.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/NativeFitting/Qualification/Weapons/EveOrdinaryWeaponQualificationPlan.cs",
+          "Source": "src/NEngine.Admission/NativeFitting/Qualification/Weapons/EveOrdinaryWeaponQualificationPlan.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "e527b5de9bc96bcd2d3b9715de7dad5e2a26571ffce17c287404813ed681642e",
+          "Bytes": 3955,
+          "Sha256": "e527b5de9bc96bcd2d3b9715de7dad5e2a26571ffce17c287404813ed681642e",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/NativeFitting/Qualification/Weapons/EveOrdinaryWeaponQualificationPlan.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/NativeFitting/Qualification/Weapons/Flight/EveOrdinaryMissileFlightModels.cs",
+          "Source": "src/NEngine.Admission/NativeFitting/Qualification/Weapons/Flight/EveOrdinaryMissileFlightModels.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "e3a14a95c5ab6355ca6b176469039450004e991523dd8601739e34d428013b46",
+          "Bytes": 1782,
+          "Sha256": "e3a14a95c5ab6355ca6b176469039450004e991523dd8601739e34d428013b46",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/NativeFitting/Qualification/Weapons/Flight/EveOrdinaryMissileFlightModels.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/NativeFitting/Qualification/Weapons/Flight/EveOrdinaryMissileFlightQualificationPlan.cs",
+          "Source": "src/NEngine.Admission/NativeFitting/Qualification/Weapons/Flight/EveOrdinaryMissileFlightQualificationPlan.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "adf5c88602f073df0e753fedf7b9d246e75b021ab8c542e4860c50120dfd75d5",
+          "Bytes": 1572,
+          "Sha256": "adf5c88602f073df0e753fedf7b9d246e75b021ab8c542e4860c50120dfd75d5",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/NativeFitting/Qualification/Weapons/Flight/EveOrdinaryMissileFlightQualificationPlan.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/NativeFitting/Qualification/Weapons/ReloadPreconditions/EveOrdinaryWeaponReloadPreconditions.cs",
+          "Source": "src/NEngine.Admission/NativeFitting/Qualification/Weapons/ReloadPreconditions/EveOrdinaryWeaponReloadPreconditions.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "d59d9c77c5443a7628221ff7a957d80dabd4ba4f071c50ba66af1a5a37bd939c",
+          "Bytes": 2033,
+          "Sha256": "d59d9c77c5443a7628221ff7a957d80dabd4ba4f071c50ba66af1a5a37bd939c",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/NativeFitting/Qualification/Weapons/ReloadPreconditions/EveOrdinaryWeaponReloadPreconditions.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/NativeFitting/Qualification/Weapons/Reload/EveOrdinaryWeaponReload.cs",
+          "Source": "src/NEngine.Admission/NativeFitting/Qualification/Weapons/Reload/EveOrdinaryWeaponReload.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "386c023c539bfc304b2af90296cbc38e51423381fbe88948994be1b632f33510",
+          "Bytes": 2834,
+          "Sha256": "386c023c539bfc304b2af90296cbc38e51423381fbe88948994be1b632f33510",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/NativeFitting/Qualification/Weapons/Reload/EveOrdinaryWeaponReload.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/NativeFitting/Qualification/Weapons/Reload/EveOrdinaryWeaponReloadModels.cs",
+          "Source": "src/NEngine.Admission/NativeFitting/Qualification/Weapons/Reload/EveOrdinaryWeaponReloadModels.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "b303200bff2118997360643629f43d9fe1295ac61b24cfcbe5a2d98c0c709137",
+          "Bytes": 3617,
+          "Sha256": "b303200bff2118997360643629f43d9fe1295ac61b24cfcbe5a2d98c0c709137",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/NativeFitting/Qualification/Weapons/Reload/EveOrdinaryWeaponReloadModels.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/NativeFitting/Qualification/Weapons/Tails/EveOrdinaryWeaponTailConsumption.cs",
+          "Source": "src/NEngine.Admission/NativeFitting/Qualification/Weapons/Tails/EveOrdinaryWeaponTailConsumption.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "2a8693bcc5bb3ae005c912bf079c64cb892d28874e4f9a97b3f90767b74579c9",
+          "Bytes": 4902,
+          "Sha256": "2a8693bcc5bb3ae005c912bf079c64cb892d28874e4f9a97b3f90767b74579c9",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/NativeFitting/Qualification/Weapons/Tails/EveOrdinaryWeaponTailConsumption.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/NativeFitting/Qualification/Weapons/Tails/EveOrdinaryWeaponTailModels.cs",
+          "Source": "src/NEngine.Admission/NativeFitting/Qualification/Weapons/Tails/EveOrdinaryWeaponTailModels.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "52e60d9a8012d668b222c32fd8ea58802044b83ec27b1e4b35232b8cd73d829f",
+          "Bytes": 1310,
+          "Sha256": "52e60d9a8012d668b222c32fd8ea58802044b83ec27b1e4b35232b8cd73d829f",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/NativeFitting/Qualification/Weapons/Tails/EveOrdinaryWeaponTailModels.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/NativeFitting/Qualification/Weapons/Tails/EveOrdinaryWeaponTailQualificationPlan.cs",
+          "Source": "src/NEngine.Admission/NativeFitting/Qualification/Weapons/Tails/EveOrdinaryWeaponTailQualificationPlan.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "9b2ee0ac2f34b77a2cf32d194bce8a84e9a55f7a6183a08d3f4cb8d301ebf7ad",
+          "Bytes": 1962,
+          "Sha256": "9b2ee0ac2f34b77a2cf32d194bce8a84e9a55f7a6183a08d3f4cb8d301ebf7ad",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/NativeFitting/Qualification/Weapons/Tails/EveOrdinaryWeaponTailQualificationPlan.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/PhasePlanCompiler.cs",
+          "Source": "src/NEngine.Admission/PhasePlanCompiler.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "89860b4f267e6026fdec8fa10b7a654462105dabdfe00d55405c3b12525b6640",
+          "Bytes": 3556,
+          "Sha256": "89860b4f267e6026fdec8fa10b7a654462105dabdfe00d55405c3b12525b6640",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/PhasePlanCompiler.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/SampleKeyCompiler.cs",
+          "Source": "src/NEngine.Admission/SampleKeyCompiler.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "ba4d843a7e07a24f8cbca13a17a53381daa715e3a364dd7d8aff11c96a7e18da",
+          "Bytes": 2488,
+          "Sha256": "ba4d843a7e07a24f8cbca13a17a53381daa715e3a364dd7d8aff11c96a7e18da",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/SampleKeyCompiler.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/SimulationAdmission.cs",
+          "Source": "src/NEngine.Admission/SimulationAdmission.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "53a11a4c5d7ef0b334a4f012f25ac0a97b9060fee39daa7a4a605574e7d6229e",
+          "Bytes": 3183,
+          "Sha256": "53a11a4c5d7ef0b334a4f012f25ac0a97b9060fee39daa7a4a605574e7d6229e",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/SimulationAdmission.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/Static/StaticAttributeState.cs",
+          "Source": "src/NEngine.Admission/Static/StaticAttributeState.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "cab22572e4884a823252cf2d4eff67c89064b710888378e7adfb96aea5ac261b",
+          "Bytes": 834,
+          "Sha256": "cab22572e4884a823252cf2d4eff67c89064b710888378e7adfb96aea5ac261b",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/Static/StaticAttributeState.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/Static/StaticSnapshotAdmission.cs",
+          "Source": "src/NEngine.Admission/Static/StaticSnapshotAdmission.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "253edb3bf546a5a0ead4fc731f99a3ee1090aea65932a0224b429281b1da4337",
+          "Bytes": 4034,
+          "Sha256": "253edb3bf546a5a0ead4fc731f99a3ee1090aea65932a0224b429281b1da4337",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/Static/StaticSnapshotAdmission.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/Static/StaticSnapshotEvaluation.cs",
+          "Source": "src/NEngine.Admission/Static/StaticSnapshotEvaluation.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "a2fb8ddab8d8f4dbb01fccfc122b7d3d09f3081a8450807659f958602fa24627",
+          "Bytes": 7912,
+          "Sha256": "a2fb8ddab8d8f4dbb01fccfc122b7d3d09f3081a8450807659f958602fa24627",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/Static/StaticSnapshotEvaluation.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/Static/StaticSnapshotTypes.cs",
+          "Source": "src/NEngine.Admission/Static/StaticSnapshotTypes.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "1f4c18d5acbdebde5e5d408c6e233402ec58593a78faef72c3b393a44e088a9b",
+          "Bytes": 7324,
+          "Sha256": "1f4c18d5acbdebde5e5d408c6e233402ec58593a78faef72c3b393a44e088a9b",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/Static/StaticSnapshotTypes.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/Static/StaticSnapshotWire.cs",
+          "Source": "src/NEngine.Admission/Static/StaticSnapshotWire.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "497d2007c97e17693194409361a827224fce17f4c2e097d5646645ce8b554467",
+          "Bytes": 16334,
+          "Sha256": "497d2007c97e17693194409361a827224fce17f4c2e097d5646645ce8b554467",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/Static/StaticSnapshotWire.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/Static/StaticSnapshotWireHash.cs",
+          "Source": "src/NEngine.Admission/Static/StaticSnapshotWireHash.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "e84311697f21de9a3153cf798de3fde376ba8d8e3c229b9b957b00afca13756a",
+          "Bytes": 9173,
+          "Sha256": "e84311697f21de9a3153cf798de3fde376ba8d8e3c229b9b957b00afca13756a",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/Static/StaticSnapshotWireHash.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/Static/StaticSnapshotWireValues.cs",
+          "Source": "src/NEngine.Admission/Static/StaticSnapshotWireValues.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "3c14ca35d8a5f2fc9f8f400acd1bd5fb698473b4aaf3fb1a298bf97d907ab8b3",
+          "Bytes": 3584,
+          "Sha256": "3c14ca35d8a5f2fc9f8f400acd1bd5fb698473b4aaf3fb1a298bf97d907ab8b3",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/Static/StaticSnapshotWireValues.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/obj/Release/net10.0/NEngine.Admission.GlobalUsings.g.cs",
+          "Source": "src/NEngine.Admission/obj/Release/net10.0/NEngine.Admission.GlobalUsings.g.cs",
+          "Embedded": true,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "a3c6048bb4d922b1799a9977f84362a3787b68810cac67aa86ac3aa23295f227",
+          "Bytes": 239,
+          "Sha256": "a3c6048bb4d922b1799a9977f84362a3787b68810cac67aa86ac3aa23295f227",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/obj/Release/net10.0/NEngine.Admission.GlobalUsings.g.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/obj/Release/net10.0/.NETCoreApp,Version=v10.0.AssemblyAttributes.cs",
+          "Source": "src/NEngine.Admission/obj/Release/net10.0/.NETCoreApp,Version=v10.0.AssemblyAttributes.cs",
+          "Embedded": true,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "93d67476196ebfc80d1d7d8844b91146cfd678d105f5ce635eb900ca40610c9b",
+          "Bytes": 200,
+          "Sha256": "93d67476196ebfc80d1d7d8844b91146cfd678d105f5ce635eb900ca40610c9b",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/obj/Release/net10.0/.NETCoreApp,Version=v10.0.AssemblyAttributes.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Admission/obj/Release/net10.0/NEngine.Admission.AssemblyInfo.cs",
+          "Source": "src/NEngine.Admission/obj/Release/net10.0/NEngine.Admission.AssemblyInfo.cs",
+          "Embedded": true,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "26331bfeac71bb28e12d3b20078bbcde18a38d229b11dd9994e7f1ee23262bd2",
+          "Bytes": 986,
+          "Sha256": "26331bfeac71bb28e12d3b20078bbcde18a38d229b11dd9994e7f1ee23262bd2",
+          "SavedPath": "runtime-sources/build-NEngine.Admission/src/NEngine.Admission/obj/Release/net10.0/NEngine.Admission.AssemblyInfo.cs"
+        }
+      ]
+    },
+    {
+      "Slot": "build-NEngine.Kernel",
+      "Dll": "src/NEngine.Kernel/bin/Release/net10.0/NEngine.Kernel.dll",
+      "DllSha256": "d30af04847848003e1f743f4fcf1b7dd143427507f5880eb72593a88cf6588cb",
+      "Pdb": "src/NEngine.Kernel/bin/Release/net10.0/NEngine.Kernel.pdb",
+      "PdbSha256": "36ed48b6a1e8b5075e852f6c1d58f24580d7f19c6cd96eeed07c7e7b24e0a5a4",
+      "CodeViewGuid": "19ee0e41-4497-4578-ab2b-7373539dd5ce",
+      "CodeViewStamp": 2337951594,
+      "Age": 1,
+      "PortablePdbGuid": "19ee0e41-4497-4578-ab2b-7373539dd5ce",
+      "PortablePdbStamp": 2337951594,
+      "Documents": [
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Kernel/Attributes/AttributeEvaluationReplay.cs",
+          "Source": "src/NEngine.Kernel/Attributes/AttributeEvaluationReplay.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "e09ce577699ed4c157a3a0a3f680fb2d0d544144cfe3788ace18930145ba4d37",
+          "Bytes": 1546,
+          "Sha256": "e09ce577699ed4c157a3a0a3f680fb2d0d544144cfe3788ace18930145ba4d37",
+          "SavedPath": "runtime-sources/build-NEngine.Kernel/src/NEngine.Kernel/Attributes/AttributeEvaluationReplay.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Kernel/Attributes/AttributeFaultException.cs",
+          "Source": "src/NEngine.Kernel/Attributes/AttributeFaultException.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "7ba334939fb8ea0294e136aa53ef546e5ae4cf705382f32112092880eb7d8208",
+          "Bytes": 616,
+          "Sha256": "7ba334939fb8ea0294e136aa53ef546e5ae4cf705382f32112092880eb7d8208",
+          "SavedPath": "runtime-sources/build-NEngine.Kernel/src/NEngine.Kernel/Attributes/AttributeFaultException.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Kernel/Attributes/AttributeInitialTrace.cs",
+          "Source": "src/NEngine.Kernel/Attributes/AttributeInitialTrace.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "cf40b43809ddd741be071afe78868206ca5e0f71e7b008bd3edec2cd0d53c028",
+          "Bytes": 482,
+          "Sha256": "cf40b43809ddd741be071afe78868206ca5e0f71e7b008bd3edec2cd0d53c028",
+          "SavedPath": "runtime-sources/build-NEngine.Kernel/src/NEngine.Kernel/Attributes/AttributeInitialTrace.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Kernel/Attributes/AttributeProgram.cs",
+          "Source": "src/NEngine.Kernel/Attributes/AttributeProgram.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "88bfdf6ec60737148148131b49054b685c01417995c9b089ac06a3dcbd68c027",
+          "Bytes": 3475,
+          "Sha256": "88bfdf6ec60737148148131b49054b685c01417995c9b089ac06a3dcbd68c027",
+          "SavedPath": "runtime-sources/build-NEngine.Kernel/src/NEngine.Kernel/Attributes/AttributeProgram.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Kernel/Attributes/AttributeProgram.Identity.cs",
+          "Source": "src/NEngine.Kernel/Attributes/AttributeProgram.Identity.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "1bf96c0fa1d1c3a13f3d58d60b893ae4031322bd23bdf4a94f75fc804c1705b8",
+          "Bytes": 1740,
+          "Sha256": "1bf96c0fa1d1c3a13f3d58d60b893ae4031322bd23bdf4a94f75fc804c1705b8",
+          "SavedPath": "runtime-sources/build-NEngine.Kernel/src/NEngine.Kernel/Attributes/AttributeProgram.Identity.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Kernel/Attributes/AttributeProgramBuilder.cs",
+          "Source": "src/NEngine.Kernel/Attributes/AttributeProgramBuilder.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "9aa911d1d9c66b5b689662d37de199185197f5cb90ab0e0a367dcada48d30b77",
+          "Bytes": 10549,
+          "Sha256": "9aa911d1d9c66b5b689662d37de199185197f5cb90ab0e0a367dcada48d30b77",
+          "SavedPath": "runtime-sources/build-NEngine.Kernel/src/NEngine.Kernel/Attributes/AttributeProgramBuilder.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Kernel/Attributes/AttributeReplayRecorder.cs",
+          "Source": "src/NEngine.Kernel/Attributes/AttributeReplayRecorder.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "d969ec731fe9ca815aeb3edc11c9d88bf2268c32cf149f839f9401330c3be223",
+          "Bytes": 3391,
+          "Sha256": "d969ec731fe9ca815aeb3edc11c9d88bf2268c32cf149f839f9401330c3be223",
+          "SavedPath": "runtime-sources/build-NEngine.Kernel/src/NEngine.Kernel/Attributes/AttributeReplayRecorder.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Kernel/Attributes/AttributeScalarArithmetic.cs",
+          "Source": "src/NEngine.Kernel/Attributes/AttributeScalarArithmetic.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "3774b0c8fd59aba18f239f066b9244980efaf27987eec89c36519d41b0d47eb6",
+          "Bytes": 1073,
+          "Sha256": "3774b0c8fd59aba18f239f066b9244980efaf27987eec89c36519d41b0d47eb6",
+          "SavedPath": "runtime-sources/build-NEngine.Kernel/src/NEngine.Kernel/Attributes/AttributeScalarArithmetic.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Kernel/Attributes/AttributeState.cs",
+          "Source": "src/NEngine.Kernel/Attributes/AttributeState.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "26f60e64e286ca473c346c282813a9a270eccf715cc66ebbe68e6f16eb17bbb2",
+          "Bytes": 9011,
+          "Sha256": "26f60e64e286ca473c346c282813a9a270eccf715cc66ebbe68e6f16eb17bbb2",
+          "SavedPath": "runtime-sources/build-NEngine.Kernel/src/NEngine.Kernel/Attributes/AttributeState.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Kernel/Attributes/AttributeState.Evaluate.cs",
+          "Source": "src/NEngine.Kernel/Attributes/AttributeState.Evaluate.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "5409e61947d6172f6cfa661276f7ae6d97acef07497637574468fd490e8705c4",
+          "Bytes": 13121,
+          "Sha256": "5409e61947d6172f6cfa661276f7ae6d97acef07497637574468fd490e8705c4",
+          "SavedPath": "runtime-sources/build-NEngine.Kernel/src/NEngine.Kernel/Attributes/AttributeState.Evaluate.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Kernel/Attributes/AttributeState.Initial.cs",
+          "Source": "src/NEngine.Kernel/Attributes/AttributeState.Initial.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "1a9b7c3596c8bca67b69f22eb19b8986551cc4929ff1e88876b8e55e37d60bb1",
+          "Bytes": 1239,
+          "Sha256": "1a9b7c3596c8bca67b69f22eb19b8986551cc4929ff1e88876b8e55e37d60bb1",
+          "SavedPath": "runtime-sources/build-NEngine.Kernel/src/NEngine.Kernel/Attributes/AttributeState.Initial.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Kernel/Attributes/AttributeState.Scratch.cs",
+          "Source": "src/NEngine.Kernel/Attributes/AttributeState.Scratch.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "9351980003d64feba4cad35945913355a0336cf42ef748b820656df257400b0b",
+          "Bytes": 2297,
+          "Sha256": "9351980003d64feba4cad35945913355a0336cf42ef748b820656df257400b0b",
+          "SavedPath": "runtime-sources/build-NEngine.Kernel/src/NEngine.Kernel/Attributes/AttributeState.Scratch.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Kernel/Attributes/AttributeState.Snapshot.cs",
+          "Source": "src/NEngine.Kernel/Attributes/AttributeState.Snapshot.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "b871c80c7a5b7f982f8e505e229114e5c2ad488577b61a78ab7c36431e1bcd3e",
+          "Bytes": 4033,
+          "Sha256": "b871c80c7a5b7f982f8e505e229114e5c2ad488577b61a78ab7c36431e1bcd3e",
+          "SavedPath": "runtime-sources/build-NEngine.Kernel/src/NEngine.Kernel/Attributes/AttributeState.Snapshot.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Kernel/Attributes/AttributeTableWriter.cs",
+          "Source": "src/NEngine.Kernel/Attributes/AttributeTableWriter.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "3236fdc4a3ce4e54b168bdcbdb32ba4059a020861db20c44b84fb121eec37dbb",
+          "Bytes": 5070,
+          "Sha256": "3236fdc4a3ce4e54b168bdcbdb32ba4059a020861db20c44b84fb121eec37dbb",
+          "SavedPath": "runtime-sources/build-NEngine.Kernel/src/NEngine.Kernel/Attributes/AttributeTableWriter.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Kernel/Attributes/AttributeTypes.cs",
+          "Source": "src/NEngine.Kernel/Attributes/AttributeTypes.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "6e0779c9c6cae07937f4d220ef03933c0f25095a9838d6d30fa97d70a41b2d97",
+          "Bytes": 2656,
+          "Sha256": "6e0779c9c6cae07937f4d220ef03933c0f25095a9838d6d30fa97d70a41b2d97",
+          "SavedPath": "runtime-sources/build-NEngine.Kernel/src/NEngine.Kernel/Attributes/AttributeTypes.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Kernel/Collections/MinHeap.cs",
+          "Source": "src/NEngine.Kernel/Collections/MinHeap.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "4e61b947c31caafdb74405195f62d2aa1a2091f27bf77f257026b97d8972bec6",
+          "Bytes": 1087,
+          "Sha256": "4e61b947c31caafdb74405195f62d2aa1a2091f27bf77f257026b97d8972bec6",
+          "SavedPath": "runtime-sources/build-NEngine.Kernel/src/NEngine.Kernel/Collections/MinHeap.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Kernel/Determinism/CompiledSampleKey.cs",
+          "Source": "src/NEngine.Kernel/Determinism/CompiledSampleKey.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "8b92f731f864ec3dd6a3668488017a7c232061e13409af5c05a8abb563d6c651",
+          "Bytes": 1162,
+          "Sha256": "8b92f731f864ec3dd6a3668488017a7c232061e13409af5c05a8abb563d6c651",
+          "SavedPath": "runtime-sources/build-NEngine.Kernel/src/NEngine.Kernel/Determinism/CompiledSampleKey.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Kernel/Determinism/DetMath.cs",
+          "Source": "src/NEngine.Kernel/Determinism/DetMath.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "04fa0c52053b7ff96b81af695bb409faa5fa7554d10d97557026dbdec0fe408f",
+          "Bytes": 1912,
+          "Sha256": "04fa0c52053b7ff96b81af695bb409faa5fa7554d10d97557026dbdec0fe408f",
+          "SavedPath": "runtime-sources/build-NEngine.Kernel/src/NEngine.Kernel/Determinism/DetMath.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Kernel/Determinism/DetMath.Exp.cs",
+          "Source": "src/NEngine.Kernel/Determinism/DetMath.Exp.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "c2ac375dcf9226afc9c2bd7ca7a002f3ff73d3695ff92b076e91c2e3e72b89eb",
+          "Bytes": 2918,
+          "Sha256": "c2ac375dcf9226afc9c2bd7ca7a002f3ff73d3695ff92b076e91c2e3e72b89eb",
+          "SavedPath": "runtime-sources/build-NEngine.Kernel/src/NEngine.Kernel/Determinism/DetMath.Exp.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Kernel/Determinism/DetMath.Log.cs",
+          "Source": "src/NEngine.Kernel/Determinism/DetMath.Log.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "84f273f45431f46759a8d37cbc49c1ef0ba53573abc65547d21f6bda507e2cb0",
+          "Bytes": 4110,
+          "Sha256": "84f273f45431f46759a8d37cbc49c1ef0ba53573abc65547d21f6bda507e2cb0",
+          "SavedPath": "runtime-sources/build-NEngine.Kernel/src/NEngine.Kernel/Determinism/DetMath.Log.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Kernel/Determinism/DetMath.Pow.cs",
+          "Source": "src/NEngine.Kernel/Determinism/DetMath.Pow.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "e537e07cc97b2ef0541fc110b94edf8c0ccf49baeb5dbe7f035536a8693488f2",
+          "Bytes": 7587,
+          "Sha256": "e537e07cc97b2ef0541fc110b94edf8c0ccf49baeb5dbe7f035536a8693488f2",
+          "SavedPath": "runtime-sources/build-NEngine.Kernel/src/NEngine.Kernel/Determinism/DetMath.Pow.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Kernel/Determinism/Hyperbolic/DetMath.Asinh.cs",
+          "Source": "src/NEngine.Kernel/Determinism/Hyperbolic/DetMath.Asinh.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "9df3716d716bd6741f845d3471d251dabddebc0342ce43a9a5d692ed6887b213",
+          "Bytes": 1529,
+          "Sha256": "9df3716d716bd6741f845d3471d251dabddebc0342ce43a9a5d692ed6887b213",
+          "SavedPath": "runtime-sources/build-NEngine.Kernel/src/NEngine.Kernel/Determinism/Hyperbolic/DetMath.Asinh.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Kernel/Determinism/Hyperbolic/DetMath.Log1p.cs",
+          "Source": "src/NEngine.Kernel/Determinism/Hyperbolic/DetMath.Log1p.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "46ab1978cb4766380d0ac6725c5d4396df35b3f237218396278a19a5525454af",
+          "Bytes": 4023,
+          "Sha256": "46ab1978cb4766380d0ac6725c5d4396df35b3f237218396278a19a5525454af",
+          "SavedPath": "runtime-sources/build-NEngine.Kernel/src/NEngine.Kernel/Determinism/Hyperbolic/DetMath.Log1p.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Kernel/Determinism/InverseTrig/DetMath.InverseTrig.cs",
+          "Source": "src/NEngine.Kernel/Determinism/InverseTrig/DetMath.InverseTrig.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "e6050e0055a9c610fecdae7739f9d36baa91140ffc6fbf8baaa3d88c9adf762a",
+          "Bytes": 7993,
+          "Sha256": "e6050e0055a9c610fecdae7739f9d36baa91140ffc6fbf8baaa3d88c9adf762a",
+          "SavedPath": "runtime-sources/build-NEngine.Kernel/src/NEngine.Kernel/Determinism/InverseTrig/DetMath.InverseTrig.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Kernel/Determinism/Reduction/ArgumentReduction.Constants.cs",
+          "Source": "src/NEngine.Kernel/Determinism/Reduction/ArgumentReduction.Constants.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "9d05799a048d17f9b84c89be18f20ece05b376c7fe5b11cff71ed4640747a46b",
+          "Bytes": 2665,
+          "Sha256": "9d05799a048d17f9b84c89be18f20ece05b376c7fe5b11cff71ed4640747a46b",
+          "SavedPath": "runtime-sources/build-NEngine.Kernel/src/NEngine.Kernel/Determinism/Reduction/ArgumentReduction.Constants.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Kernel/Determinism/Reduction/ArgumentReduction.cs",
+          "Source": "src/NEngine.Kernel/Determinism/Reduction/ArgumentReduction.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "9d9792ea8a78b35b2c7d76cf07a03bbd8807958c102bfc604f7415613c45d168",
+          "Bytes": 4086,
+          "Sha256": "9d9792ea8a78b35b2c7d76cf07a03bbd8807958c102bfc604f7415613c45d168",
+          "SavedPath": "runtime-sources/build-NEngine.Kernel/src/NEngine.Kernel/Determinism/Reduction/ArgumentReduction.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Kernel/Determinism/Reduction/ArgumentReduction.Large.cs",
+          "Source": "src/NEngine.Kernel/Determinism/Reduction/ArgumentReduction.Large.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "26b4049abc09793ccc5ad74c59170b3aade142fbb11a79fda46f93c26a10a7a9",
+          "Bytes": 4538,
+          "Sha256": "26b4049abc09793ccc5ad74c59170b3aade142fbb11a79fda46f93c26a10a7a9",
+          "SavedPath": "runtime-sources/build-NEngine.Kernel/src/NEngine.Kernel/Determinism/Reduction/ArgumentReduction.Large.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Kernel/Determinism/StackingPenalty.cs",
+          "Source": "src/NEngine.Kernel/Determinism/StackingPenalty.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "b62d571bc8873aad52da6e3d4b760742c65de03c87d1ff72cf8070cffefb8901",
+          "Bytes": 2574,
+          "Sha256": "b62d571bc8873aad52da6e3d4b760742c65de03c87d1ff72cf8070cffefb8901",
+          "SavedPath": "runtime-sources/build-NEngine.Kernel/src/NEngine.Kernel/Determinism/StackingPenalty.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Kernel/Determinism/Trigonometry/DetMath.Trig.cs",
+          "Source": "src/NEngine.Kernel/Determinism/Trigonometry/DetMath.Trig.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "0d1dacf343b6f86ac31aa66aee9644dd082f6e31649d968674ccdc8e7b6429e8",
+          "Bytes": 3359,
+          "Sha256": "0d1dacf343b6f86ac31aa66aee9644dd082f6e31649d968674ccdc8e7b6429e8",
+          "SavedPath": "runtime-sources/build-NEngine.Kernel/src/NEngine.Kernel/Determinism/Trigonometry/DetMath.Trig.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Kernel/Diagnostics/Invariant.cs",
+          "Source": "src/NEngine.Kernel/Diagnostics/Invariant.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "717b3e73779d167684d7ad5c41f6dff9b48ca5fcd8c7deade1780d11a5bbe1de",
+          "Bytes": 635,
+          "Sha256": "717b3e73779d167684d7ad5c41f6dff9b48ca5fcd8c7deade1780d11a5bbe1de",
+          "SavedPath": "runtime-sources/build-NEngine.Kernel/src/NEngine.Kernel/Diagnostics/Invariant.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Kernel/GlobalUsings.cs",
+          "Source": "src/NEngine.Kernel/GlobalUsings.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "8eebde2ad2fe41c1d5d373659634a23ba443ce36283aea6fed8961bf009e6ac0",
+          "Bytes": 145,
+          "Sha256": "8eebde2ad2fe41c1d5d373659634a23ba443ce36283aea6fed8961bf009e6ac0",
+          "SavedPath": "runtime-sources/build-NEngine.Kernel/src/NEngine.Kernel/GlobalUsings.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Kernel/Runtime/AdmittedEventBatch.cs",
+          "Source": "src/NEngine.Kernel/Runtime/AdmittedEventBatch.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "ab9f6830c2c4d1d7d7bdb914c9c67aae9bfed888a622532c22487bed06d36167",
+          "Bytes": 580,
+          "Sha256": "ab9f6830c2c4d1d7d7bdb914c9c67aae9bfed888a622532c22487bed06d36167",
+          "SavedPath": "runtime-sources/build-NEngine.Kernel/src/NEngine.Kernel/Runtime/AdmittedEventBatch.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Kernel/Runtime/BoundaryBuffer.cs",
+          "Source": "src/NEngine.Kernel/Runtime/BoundaryBuffer.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "a68d12875d55373c2f0d4b6cb482f8c2934725d7f37188b9ae41b2d9a354b801",
+          "Bytes": 1531,
+          "Sha256": "a68d12875d55373c2f0d4b6cb482f8c2934725d7f37188b9ae41b2d9a354b801",
+          "SavedPath": "runtime-sources/build-NEngine.Kernel/src/NEngine.Kernel/Runtime/BoundaryBuffer.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Kernel/Runtime/ComponentTable.cs",
+          "Source": "src/NEngine.Kernel/Runtime/ComponentTable.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "e40739c22b50b2ef5161853f1af0e372e8a38f92628653c78e3485054955f34f",
+          "Bytes": 2252,
+          "Sha256": "e40739c22b50b2ef5161853f1af0e372e8a38f92628653c78e3485054955f34f",
+          "SavedPath": "runtime-sources/build-NEngine.Kernel/src/NEngine.Kernel/Runtime/ComponentTable.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Kernel/Runtime/DomainEvents.cs",
+          "Source": "src/NEngine.Kernel/Runtime/DomainEvents.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "4f0cd3f7fc748c0c1fdc0950075526f38a0c1bf453d62bfcb6d3bba388a4ad0b",
+          "Bytes": 3193,
+          "Sha256": "4f0cd3f7fc748c0c1fdc0950075526f38a0c1bf453d62bfcb6d3bba388a4ad0b",
+          "SavedPath": "runtime-sources/build-NEngine.Kernel/src/NEngine.Kernel/Runtime/DomainEvents.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Kernel/Runtime/EntityRegistry.cs",
+          "Source": "src/NEngine.Kernel/Runtime/EntityRegistry.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "861b93dd4062e2a7c6fb567fe011e899afe57211be36518162752a7531bb777f",
+          "Bytes": 2069,
+          "Sha256": "861b93dd4062e2a7c6fb567fe011e899afe57211be36518162752a7531bb777f",
+          "SavedPath": "runtime-sources/build-NEngine.Kernel/src/NEngine.Kernel/Runtime/EntityRegistry.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Kernel/Runtime/EventQueue.cs",
+          "Source": "src/NEngine.Kernel/Runtime/EventQueue.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "6dfaa1f7c0aa7170c57bb45295cabaae7cb8d8c3b50712845c0de715d23470c7",
+          "Bytes": 5305,
+          "Sha256": "6dfaa1f7c0aa7170c57bb45295cabaae7cb8d8c3b50712845c0de715d23470c7",
+          "SavedPath": "runtime-sources/build-NEngine.Kernel/src/NEngine.Kernel/Runtime/EventQueue.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Kernel/Runtime/ModuleContext.cs",
+          "Source": "src/NEngine.Kernel/Runtime/ModuleContext.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "73ecbd1d47348cbd5e754a6f44c7a27b8c4a47931805f4041dde61e797c27c16",
+          "Bytes": 4091,
+          "Sha256": "73ecbd1d47348cbd5e754a6f44c7a27b8c4a47931805f4041dde61e797c27c16",
+          "SavedPath": "runtime-sources/build-NEngine.Kernel/src/NEngine.Kernel/Runtime/ModuleContext.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Kernel/Runtime/RuntimeTypes.cs",
+          "Source": "src/NEngine.Kernel/Runtime/RuntimeTypes.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "dacc62fd66be5886e8a9f510de7c0d0eaaca04b4afd6b69f35751fcb638db1e9",
+          "Bytes": 3419,
+          "Sha256": "dacc62fd66be5886e8a9f510de7c0d0eaaca04b4afd6b69f35751fcb638db1e9",
+          "SavedPath": "runtime-sources/build-NEngine.Kernel/src/NEngine.Kernel/Runtime/RuntimeTypes.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Kernel/Runtime/Simulation.cs",
+          "Source": "src/NEngine.Kernel/Runtime/Simulation.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "76cfacf9338726c33cf6913797d8a8e076f073fc3c8e4fb9aca2b3cff31de954",
+          "Bytes": 11189,
+          "Sha256": "76cfacf9338726c33cf6913797d8a8e076f073fc3c8e4fb9aca2b3cff31de954",
+          "SavedPath": "runtime-sources/build-NEngine.Kernel/src/NEngine.Kernel/Runtime/Simulation.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Kernel/Runtime/StateWriter.cs",
+          "Source": "src/NEngine.Kernel/Runtime/StateWriter.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "0c2bdf99c16846bab9825123746fe7b5a68c8557bb3185a889604c754d9cd160",
+          "Bytes": 1302,
+          "Sha256": "0c2bdf99c16846bab9825123746fe7b5a68c8557bb3185a889604c754d9cd160",
+          "SavedPath": "runtime-sources/build-NEngine.Kernel/src/NEngine.Kernel/Runtime/StateWriter.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Kernel/Runtime/WorldSnapshot.cs",
+          "Source": "src/NEngine.Kernel/Runtime/WorldSnapshot.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "910a9792c90f47f1de7add6e8d46ab96e932494615df5886bbbdac5390f1f2d6",
+          "Bytes": 958,
+          "Sha256": "910a9792c90f47f1de7add6e8d46ab96e932494615df5886bbbdac5390f1f2d6",
+          "SavedPath": "runtime-sources/build-NEngine.Kernel/src/NEngine.Kernel/Runtime/WorldSnapshot.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Kernel/obj/Release/net10.0/.NETCoreApp,Version=v10.0.AssemblyAttributes.cs",
+          "Source": "src/NEngine.Kernel/obj/Release/net10.0/.NETCoreApp,Version=v10.0.AssemblyAttributes.cs",
+          "Embedded": true,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "93d67476196ebfc80d1d7d8844b91146cfd678d105f5ce635eb900ca40610c9b",
+          "Bytes": 200,
+          "Sha256": "93d67476196ebfc80d1d7d8844b91146cfd678d105f5ce635eb900ca40610c9b",
+          "SavedPath": "runtime-sources/build-NEngine.Kernel/src/NEngine.Kernel/obj/Release/net10.0/.NETCoreApp,Version=v10.0.AssemblyAttributes.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Kernel/obj/Release/net10.0/NEngine.Kernel.AssemblyInfo.cs",
+          "Source": "src/NEngine.Kernel/obj/Release/net10.0/NEngine.Kernel.AssemblyInfo.cs",
+          "Embedded": true,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "3069521b0b54aa0ca8dea11c83ba9109d3834627fc4dc35ed52b1368485dda15",
+          "Bytes": 1150,
+          "Sha256": "3069521b0b54aa0ca8dea11c83ba9109d3834627fc4dc35ed52b1368485dda15",
+          "SavedPath": "runtime-sources/build-NEngine.Kernel/src/NEngine.Kernel/obj/Release/net10.0/NEngine.Kernel.AssemblyInfo.cs"
+        }
+      ]
+    },
+    {
+      "Slot": "build-NEngine.Dogma",
+      "Dll": "src/NEngine.Dogma/bin/Release/net10.0/NEngine.Dogma.dll",
+      "DllSha256": "3fe71b9c1c47b364cd2a153e8177b703b18e7c70078a3be0b75e30912394853b",
+      "Pdb": "src/NEngine.Dogma/bin/Release/net10.0/NEngine.Dogma.pdb",
+      "PdbSha256": "5b276cc0ee926078421187bcc2d68a78d01695b18d0b9348b763418d4bdb8ad4",
+      "CodeViewGuid": "4bbbc6be-c7ba-4159-b29f-31910eea8cf6",
+      "CodeViewStamp": 2387873081,
+      "Age": 1,
+      "PortablePdbGuid": "4bbbc6be-c7ba-4159-b29f-31910eea8cf6",
+      "PortablePdbStamp": 2387873081,
+      "Documents": [
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Dogma/Conditional/ConditionalDependencyTable.cs",
+          "Source": "src/NEngine.Dogma/Conditional/ConditionalDependencyTable.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "26a0fd014562c30eb943c6f0b618554470d93bb638b6022006a20fed1f7ef7ad",
+          "Bytes": 4394,
+          "Sha256": "26a0fd014562c30eb943c6f0b618554470d93bb638b6022006a20fed1f7ef7ad",
+          "SavedPath": "runtime-sources/build-NEngine.Dogma/src/NEngine.Dogma/Conditional/ConditionalDependencyTable.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Dogma/Conditional/ConditionalPrefixCompiler.cs",
+          "Source": "src/NEngine.Dogma/Conditional/ConditionalPrefixCompiler.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "732b10f56b094c26a6b6b88d413dd4a2d3ce8bb4268ff698a6751ba0a83f9cda",
+          "Bytes": 1854,
+          "Sha256": "732b10f56b094c26a6b6b88d413dd4a2d3ce8bb4268ff698a6751ba0a83f9cda",
+          "SavedPath": "runtime-sources/build-NEngine.Dogma/src/NEngine.Dogma/Conditional/ConditionalPrefixCompiler.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Dogma/Conditional/ConditionalPrefixDescriptor.cs",
+          "Source": "src/NEngine.Dogma/Conditional/ConditionalPrefixDescriptor.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "b36627ed3ebc24157ce9529d97d0282fed7d516dc911b0f05518c4915d09e3fc",
+          "Bytes": 2299,
+          "Sha256": "b36627ed3ebc24157ce9529d97d0282fed7d516dc911b0f05518c4915d09e3fc",
+          "SavedPath": "runtime-sources/build-NEngine.Dogma/src/NEngine.Dogma/Conditional/ConditionalPrefixDescriptor.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Dogma/Conditional/ConditionalRootCursor.cs",
+          "Source": "src/NEngine.Dogma/Conditional/ConditionalRootCursor.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "df16da55a2fad96b4e91033435d67b7c519fc45b586b6e34275ee87a55fe443f",
+          "Bytes": 2682,
+          "Sha256": "df16da55a2fad96b4e91033435d67b7c519fc45b586b6e34275ee87a55fe443f",
+          "SavedPath": "runtime-sources/build-NEngine.Dogma/src/NEngine.Dogma/Conditional/ConditionalRootCursor.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Dogma/DogmaModel.cs",
+          "Source": "src/NEngine.Dogma/DogmaModel.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "98b759ab96f346d4639f9c8d6a34ded5ee01636860db35e2b7a39a860800d9e9",
+          "Bytes": 3155,
+          "Sha256": "98b759ab96f346d4639f9c8d6a34ded5ee01636860db35e2b7a39a860800d9e9",
+          "SavedPath": "runtime-sources/build-NEngine.Dogma/src/NEngine.Dogma/DogmaModel.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Dogma/DogmaProgramCompiler.cs",
+          "Source": "src/NEngine.Dogma/DogmaProgramCompiler.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "b6c72e78bb496b938718e696a500dd6150a695e0d725fea2b2414e6384d53f67",
+          "Bytes": 5304,
+          "Sha256": "b6c72e78bb496b938718e696a500dd6150a695e0d725fea2b2414e6384d53f67",
+          "SavedPath": "runtime-sources/build-NEngine.Dogma/src/NEngine.Dogma/DogmaProgramCompiler.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Dogma/GlobalUsings.cs",
+          "Source": "src/NEngine.Dogma/GlobalUsings.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "02d5024a826d5522aee635db399ddf6723a935add057eaf5f1909181cfb577db",
+          "Bytes": 88,
+          "Sha256": "02d5024a826d5522aee635db399ddf6723a935add057eaf5f1909181cfb577db",
+          "SavedPath": "runtime-sources/build-NEngine.Dogma/src/NEngine.Dogma/GlobalUsings.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Dogma/GraphValidation.cs",
+          "Source": "src/NEngine.Dogma/GraphValidation.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "555c2f184424af500a477be6de5fe19eadf5bf57f52844edc3ed3d5f7a3a1a86",
+          "Bytes": 4285,
+          "Sha256": "555c2f184424af500a477be6de5fe19eadf5bf57f52844edc3ed3d5f7a3a1a86",
+          "SavedPath": "runtime-sources/build-NEngine.Dogma/src/NEngine.Dogma/GraphValidation.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Dogma/Import/FrozenGraphAdapter.cs",
+          "Source": "src/NEngine.Dogma/Import/FrozenGraphAdapter.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "9e6624f785278133af38a4a90b39b337608d07facf0346af5f57a1aef9b80c1b",
+          "Bytes": 397,
+          "Sha256": "9e6624f785278133af38a4a90b39b337608d07facf0346af5f57a1aef9b80c1b",
+          "SavedPath": "runtime-sources/build-NEngine.Dogma/src/NEngine.Dogma/Import/FrozenGraphAdapter.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Dogma/Import/FrozenGraphDocument.cs",
+          "Source": "src/NEngine.Dogma/Import/FrozenGraphDocument.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "0a91758b961e68dc6c48be9f9177b2184e0ff5ec6bedabb732e27fde95f715b0",
+          "Bytes": 2235,
+          "Sha256": "0a91758b961e68dc6c48be9f9177b2184e0ff5ec6bedabb732e27fde95f715b0",
+          "SavedPath": "runtime-sources/build-NEngine.Dogma/src/NEngine.Dogma/Import/FrozenGraphDocument.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Dogma/Import/FrozenGraphJson.cs",
+          "Source": "src/NEngine.Dogma/Import/FrozenGraphJson.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "d1a5df98baae1034d158feb892339b74b483d7f8cb34fd1e8eb79b6f710c4eb1",
+          "Bytes": 5651,
+          "Sha256": "d1a5df98baae1034d158feb892339b74b483d7f8cb34fd1e8eb79b6f710c4eb1",
+          "SavedPath": "runtime-sources/build-NEngine.Dogma/src/NEngine.Dogma/Import/FrozenGraphJson.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Dogma/RootClosure.cs",
+          "Source": "src/NEngine.Dogma/RootClosure.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "db831f4402b0176b11d80b902e23698826153bd8830daac4d4ffed614bbedd75",
+          "Bytes": 2418,
+          "Sha256": "db831f4402b0176b11d80b902e23698826153bd8830daac4d4ffed614bbedd75",
+          "SavedPath": "runtime-sources/build-NEngine.Dogma/src/NEngine.Dogma/RootClosure.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Dogma/Segmented/GraphSegmentedPrefixCompileResult.cs",
+          "Source": "src/NEngine.Dogma/Segmented/GraphSegmentedPrefixCompileResult.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "15e3eb55c20ec9ea63146e5da6d1e6d424babcd058b19cfca5b18304d5efd8a4",
+          "Bytes": 1056,
+          "Sha256": "15e3eb55c20ec9ea63146e5da6d1e6d424babcd058b19cfca5b18304d5efd8a4",
+          "SavedPath": "runtime-sources/build-NEngine.Dogma/src/NEngine.Dogma/Segmented/GraphSegmentedPrefixCompileResult.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Dogma/Segmented/SegmentedPrefixCompiler.cs",
+          "Source": "src/NEngine.Dogma/Segmented/SegmentedPrefixCompiler.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "9a4d64d18f22b520e832e7a4b9b6d9d63fda01a71e75a6cf7c4bc73b3e46016f",
+          "Bytes": 2457,
+          "Sha256": "9a4d64d18f22b520e832e7a4b9b6d9d63fda01a71e75a6cf7c4bc73b3e46016f",
+          "SavedPath": "runtime-sources/build-NEngine.Dogma/src/NEngine.Dogma/Segmented/SegmentedPrefixCompiler.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Dogma/obj/Release/net10.0/.NETCoreApp,Version=v10.0.AssemblyAttributes.cs",
+          "Source": "src/NEngine.Dogma/obj/Release/net10.0/.NETCoreApp,Version=v10.0.AssemblyAttributes.cs",
+          "Embedded": true,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "93d67476196ebfc80d1d7d8844b91146cfd678d105f5ce635eb900ca40610c9b",
+          "Bytes": 200,
+          "Sha256": "93d67476196ebfc80d1d7d8844b91146cfd678d105f5ce635eb900ca40610c9b",
+          "SavedPath": "runtime-sources/build-NEngine.Dogma/src/NEngine.Dogma/obj/Release/net10.0/.NETCoreApp,Version=v10.0.AssemblyAttributes.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Dogma/obj/Release/net10.0/NEngine.Dogma.AssemblyInfo.cs",
+          "Source": "src/NEngine.Dogma/obj/Release/net10.0/NEngine.Dogma.AssemblyInfo.cs",
+          "Embedded": true,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "3129be8f15725d78a3f2822b27cd334c89f2d4d1759386d383b731a834d33ffe",
+          "Bytes": 1062,
+          "Sha256": "3129be8f15725d78a3f2822b27cd334c89f2d4d1759386d383b731a834d33ffe",
+          "SavedPath": "runtime-sources/build-NEngine.Dogma/src/NEngine.Dogma/obj/Release/net10.0/NEngine.Dogma.AssemblyInfo.cs"
+        }
+      ]
+    },
+    {
+      "Slot": "build-NEngine.Rules.Eve",
+      "Dll": "src/NEngine.Rules.Eve/bin/Release/net10.0/NEngine.Rules.Eve.dll",
+      "DllSha256": "b49d855627308f741e8b2ddf44c32a4448550e2e376d72821c8134dbaf39c237",
+      "Pdb": "src/NEngine.Rules.Eve/bin/Release/net10.0/NEngine.Rules.Eve.pdb",
+      "PdbSha256": "4e8504035e77c68a2433702bb3e7e55db2c81d0365774034e157bdf16664d6e2",
+      "CodeViewGuid": "daeefa52-7394-4d32-85ec-1254980f1f07",
+      "CodeViewStamp": 4220592832,
+      "Age": 1,
+      "PortablePdbGuid": "daeefa52-7394-4d32-85ec-1254980f1f07",
+      "PortablePdbStamp": 4220592832,
+      "Documents": [
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Rules.Eve/Capabilities.cs",
+          "Source": "src/NEngine.Rules.Eve/Capabilities.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "c850e567c587a80681e5613f0c0d9136c2e71bef452a6c681f3475c348ec30eb",
+          "Bytes": 222,
+          "Sha256": "c850e567c587a80681e5613f0c0d9136c2e71bef452a6c681f3475c348ec30eb",
+          "SavedPath": "runtime-sources/build-NEngine.Rules.Eve/src/NEngine.Rules.Eve/Capabilities.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Rules.Eve/Combat/Capacitor/CapacitorCommands.cs",
+          "Source": "src/NEngine.Rules.Eve/Combat/Capacitor/CapacitorCommands.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "6913ab07a2e6837e1573e536b9922ec0d39309b3148e83bc41a31f3de08fd5bb",
+          "Bytes": 924,
+          "Sha256": "6913ab07a2e6837e1573e536b9922ec0d39309b3148e83bc41a31f3de08fd5bb",
+          "SavedPath": "runtime-sources/build-NEngine.Rules.Eve/src/NEngine.Rules.Eve/Combat/Capacitor/CapacitorCommands.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Rules.Eve/Combat/Capacitor/CapacitorModule.cs",
+          "Source": "src/NEngine.Rules.Eve/Combat/Capacitor/CapacitorModule.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "ec7ed08a96f28a6c02affc304ae9bce57f86a4cd6e7ed4bc3baf1130b3e00d20",
+          "Bytes": 2879,
+          "Sha256": "ec7ed08a96f28a6c02affc304ae9bce57f86a4cd6e7ed4bc3baf1130b3e00d20",
+          "SavedPath": "runtime-sources/build-NEngine.Rules.Eve/src/NEngine.Rules.Eve/Combat/Capacitor/CapacitorModule.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Rules.Eve/Combat/CombatDefinition.cs",
+          "Source": "src/NEngine.Rules.Eve/Combat/CombatDefinition.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "551adc792689938b105444e43d0cc5254b5a93c74a050e3a817ff837339dc130",
+          "Bytes": 4315,
+          "Sha256": "551adc792689938b105444e43d0cc5254b5a93c74a050e3a817ff837339dc130",
+          "SavedPath": "runtime-sources/build-NEngine.Rules.Eve/src/NEngine.Rules.Eve/Combat/CombatDefinition.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Rules.Eve/Combat/Cycles/ModuleCycle.cs",
+          "Source": "src/NEngine.Rules.Eve/Combat/Cycles/ModuleCycle.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "701bc1b5cef3d60b156d7b7a8cc3d460254f9d7515a87d3b81ecc52c7179835d",
+          "Bytes": 1412,
+          "Sha256": "701bc1b5cef3d60b156d7b7a8cc3d460254f9d7515a87d3b81ecc52c7179835d",
+          "SavedPath": "runtime-sources/build-NEngine.Rules.Eve/src/NEngine.Rules.Eve/Combat/Cycles/ModuleCycle.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Rules.Eve/Combat/DamageVector.cs",
+          "Source": "src/NEngine.Rules.Eve/Combat/DamageVector.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "342a0ab560ceada9df933fcaa4ee0d3baebea71cca1e05a54b465df29ab5778c",
+          "Bytes": 1707,
+          "Sha256": "342a0ab560ceada9df933fcaa4ee0d3baebea71cca1e05a54b465df29ab5778c",
+          "SavedPath": "runtime-sources/build-NEngine.Rules.Eve/src/NEngine.Rules.Eve/Combat/DamageVector.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Rules.Eve/Combat/Defense/DamageBatchWork.cs",
+          "Source": "src/NEngine.Rules.Eve/Combat/Defense/DamageBatchWork.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "c71e96d2466a51cecbd1772bbc95bf752caca71fe9c3a07bfc9a438d25b7b18d",
+          "Bytes": 493,
+          "Sha256": "c71e96d2466a51cecbd1772bbc95bf752caca71fe9c3a07bfc9a438d25b7b18d",
+          "SavedPath": "runtime-sources/build-NEngine.Rules.Eve/src/NEngine.Rules.Eve/Combat/Defense/DamageBatchWork.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Rules.Eve/Combat/Defense/DefenseCommands.cs",
+          "Source": "src/NEngine.Rules.Eve/Combat/Defense/DefenseCommands.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "498d982aa75cdea4a9d9fa21af6425cd2ade9d5a69b2654fb72c0c14472f1968",
+          "Bytes": 1624,
+          "Sha256": "498d982aa75cdea4a9d9fa21af6425cd2ade9d5a69b2654fb72c0c14472f1968",
+          "SavedPath": "runtime-sources/build-NEngine.Rules.Eve/src/NEngine.Rules.Eve/Combat/Defense/DefenseCommands.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Rules.Eve/Combat/Defense/DefenseModule.Batch.cs",
+          "Source": "src/NEngine.Rules.Eve/Combat/Defense/DefenseModule.Batch.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "16a1265d589d5477304bb9cbd0fa4384fea58e7733bf67319b520c3e91bddd3f",
+          "Bytes": 3725,
+          "Sha256": "16a1265d589d5477304bb9cbd0fa4384fea58e7733bf67319b520c3e91bddd3f",
+          "SavedPath": "runtime-sources/build-NEngine.Rules.Eve/src/NEngine.Rules.Eve/Combat/Defense/DefenseModule.Batch.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Rules.Eve/Combat/Defense/DefenseModule.cs",
+          "Source": "src/NEngine.Rules.Eve/Combat/Defense/DefenseModule.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "5562652b615fea3f455f93786203ba3c267e7391aabb50b67f9281aa2871405f",
+          "Bytes": 6463,
+          "Sha256": "5562652b615fea3f455f93786203ba3c267e7391aabb50b67f9281aa2871405f",
+          "SavedPath": "runtime-sources/build-NEngine.Rules.Eve/src/NEngine.Rules.Eve/Combat/Defense/DefenseModule.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Rules.Eve/Combat/Defense/LayeredDamage.cs",
+          "Source": "src/NEngine.Rules.Eve/Combat/Defense/LayeredDamage.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "a237f87cc15b54d076cd335f4fe5871ece74f048bc1e3fa14ff6c7cb6d331db2",
+          "Bytes": 1752,
+          "Sha256": "a237f87cc15b54d076cd335f4fe5871ece74f048bc1e3fa14ff6c7cb6d331db2",
+          "SavedPath": "runtime-sources/build-NEngine.Rules.Eve/src/NEngine.Rules.Eve/Combat/Defense/LayeredDamage.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Rules.Eve/Combat/EveCodes.cs",
+          "Source": "src/NEngine.Rules.Eve/Combat/EveCodes.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "a9c824f62c58857a37dd6f8c6fc66f7d55764f5816370e4f5a7b764bd9eea164",
+          "Bytes": 2763,
+          "Sha256": "a9c824f62c58857a37dd6f8c6fc66f7d55764f5816370e4f5a7b764bd9eea164",
+          "SavedPath": "runtime-sources/build-NEngine.Rules.Eve/src/NEngine.Rules.Eve/Combat/EveCodes.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Rules.Eve/Combat/EvePhase.cs",
+          "Source": "src/NEngine.Rules.Eve/Combat/EvePhase.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "44c6edd63c3daed27de592f40d8952092edc8cbf5478b4e28d291475512fbba3",
+          "Bytes": 2125,
+          "Sha256": "44c6edd63c3daed27de592f40d8952092edc8cbf5478b4e28d291475512fbba3",
+          "SavedPath": "runtime-sources/build-NEngine.Rules.Eve/src/NEngine.Rules.Eve/Combat/EvePhase.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Rules.Eve/Combat/Recharge.cs",
+          "Source": "src/NEngine.Rules.Eve/Combat/Recharge.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "226904590d95273b381bfa7fb15b7d37d38b90790b5b8ebcd3d78e3693b53d60",
+          "Bytes": 1274,
+          "Sha256": "226904590d95273b381bfa7fb15b7d37d38b90790b5b8ebcd3d78e3693b53d60",
+          "SavedPath": "runtime-sources/build-NEngine.Rules.Eve/src/NEngine.Rules.Eve/Combat/Recharge.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Rules.Eve/Combat/Repairs/RepairModule.cs",
+          "Source": "src/NEngine.Rules.Eve/Combat/Repairs/RepairModule.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "47dd43ffff90d88658f3e57e228eaa2a3d8816921c55d1d7544df48aa038200b",
+          "Bytes": 3372,
+          "Sha256": "47dd43ffff90d88658f3e57e228eaa2a3d8816921c55d1d7544df48aa038200b",
+          "SavedPath": "runtime-sources/build-NEngine.Rules.Eve/src/NEngine.Rules.Eve/Combat/Repairs/RepairModule.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Rules.Eve/Combat/Repairs/RepairModule.Cycle.cs",
+          "Source": "src/NEngine.Rules.Eve/Combat/Repairs/RepairModule.Cycle.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "441a60ece493f240c8df7b3ab80736cd0980e5dae441dd786d5ccd985d064efa",
+          "Bytes": 3243,
+          "Sha256": "441a60ece493f240c8df7b3ab80736cd0980e5dae441dd786d5ccd985d064efa",
+          "SavedPath": "runtime-sources/build-NEngine.Rules.Eve/src/NEngine.Rules.Eve/Combat/Repairs/RepairModule.Cycle.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Rules.Eve/Combat/Space/SpaceModule.cs",
+          "Source": "src/NEngine.Rules.Eve/Combat/Space/SpaceModule.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "4795d3260758798887cf82039aa5b0842065bff43ef955add86deea9f5f28d93",
+          "Bytes": 2031,
+          "Sha256": "4795d3260758798887cf82039aa5b0842065bff43ef955add86deea9f5f28d93",
+          "SavedPath": "runtime-sources/build-NEngine.Rules.Eve/src/NEngine.Rules.Eve/Combat/Space/SpaceModule.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Rules.Eve/Combat/Targeting/TargetingModule.cs",
+          "Source": "src/NEngine.Rules.Eve/Combat/Targeting/TargetingModule.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "31f748e525cfa3c1db45114750b783e782d72cceb8696d38e3a6bfdccdf2f1fa",
+          "Bytes": 3512,
+          "Sha256": "31f748e525cfa3c1db45114750b783e782d72cceb8696d38e3a6bfdccdf2f1fa",
+          "SavedPath": "runtime-sources/build-NEngine.Rules.Eve/src/NEngine.Rules.Eve/Combat/Targeting/TargetingModule.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Rules.Eve/Combat/Turrets/TurretMath.cs",
+          "Source": "src/NEngine.Rules.Eve/Combat/Turrets/TurretMath.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "5f013865a5b6d5c252cd497458784da654e02768e60c34523bff191de0dc55ac",
+          "Bytes": 1810,
+          "Sha256": "5f013865a5b6d5c252cd497458784da654e02768e60c34523bff191de0dc55ac",
+          "SavedPath": "runtime-sources/build-NEngine.Rules.Eve/src/NEngine.Rules.Eve/Combat/Turrets/TurretMath.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Rules.Eve/Combat/Turrets/TurretModule.Activate.cs",
+          "Source": "src/NEngine.Rules.Eve/Combat/Turrets/TurretModule.Activate.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "78696cd114058d0607bc31be71b60234c96c4e46dbfd56b99c0e092b768837a9",
+          "Bytes": 4769,
+          "Sha256": "78696cd114058d0607bc31be71b60234c96c4e46dbfd56b99c0e092b768837a9",
+          "SavedPath": "runtime-sources/build-NEngine.Rules.Eve/src/NEngine.Rules.Eve/Combat/Turrets/TurretModule.Activate.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Rules.Eve/Combat/Turrets/TurretModule.cs",
+          "Source": "src/NEngine.Rules.Eve/Combat/Turrets/TurretModule.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "f9bd3f1c7aa2907782213aa1aaa3b427d17f011a81e7f8e3cdc6453b6287700a",
+          "Bytes": 4140,
+          "Sha256": "f9bd3f1c7aa2907782213aa1aaa3b427d17f011a81e7f8e3cdc6453b6287700a",
+          "SavedPath": "runtime-sources/build-NEngine.Rules.Eve/src/NEngine.Rules.Eve/Combat/Turrets/TurretModule.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Rules.Eve/Combat/Turrets/TurretModule.Reload.cs",
+          "Source": "src/NEngine.Rules.Eve/Combat/Turrets/TurretModule.Reload.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "7f59eb339160628dedac6782121bcd920362b5189465a6b1b1df31b7454f8153",
+          "Bytes": 1933,
+          "Sha256": "7f59eb339160628dedac6782121bcd920362b5189465a6b1b1df31b7454f8153",
+          "SavedPath": "runtime-sources/build-NEngine.Rules.Eve/src/NEngine.Rules.Eve/Combat/Turrets/TurretModule.Reload.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Rules.Eve/Combat/Vec3.cs",
+          "Source": "src/NEngine.Rules.Eve/Combat/Vec3.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "cf0cb6b0af9519aa4e31836d2280cdf7fa191733d8a97f5415ddd417078ec635",
+          "Bytes": 2116,
+          "Sha256": "cf0cb6b0af9519aa4e31836d2280cdf7fa191733d8a97f5415ddd417078ec635",
+          "SavedPath": "runtime-sources/build-NEngine.Rules.Eve/src/NEngine.Rules.Eve/Combat/Vec3.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Rules.Eve/obj/Release/net10.0/NEngine.Rules.Eve.GlobalUsings.g.cs",
+          "Source": "src/NEngine.Rules.Eve/obj/Release/net10.0/NEngine.Rules.Eve.GlobalUsings.g.cs",
+          "Embedded": true,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "a3c6048bb4d922b1799a9977f84362a3787b68810cac67aa86ac3aa23295f227",
+          "Bytes": 239,
+          "Sha256": "a3c6048bb4d922b1799a9977f84362a3787b68810cac67aa86ac3aa23295f227",
+          "SavedPath": "runtime-sources/build-NEngine.Rules.Eve/src/NEngine.Rules.Eve/obj/Release/net10.0/NEngine.Rules.Eve.GlobalUsings.g.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Rules.Eve/obj/Release/net10.0/.NETCoreApp,Version=v10.0.AssemblyAttributes.cs",
+          "Source": "src/NEngine.Rules.Eve/obj/Release/net10.0/.NETCoreApp,Version=v10.0.AssemblyAttributes.cs",
+          "Embedded": true,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "93d67476196ebfc80d1d7d8844b91146cfd678d105f5ce635eb900ca40610c9b",
+          "Bytes": 200,
+          "Sha256": "93d67476196ebfc80d1d7d8844b91146cfd678d105f5ce635eb900ca40610c9b",
+          "SavedPath": "runtime-sources/build-NEngine.Rules.Eve/src/NEngine.Rules.Eve/obj/Release/net10.0/.NETCoreApp,Version=v10.0.AssemblyAttributes.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Rules.Eve/obj/Release/net10.0/NEngine.Rules.Eve.AssemblyInfo.cs",
+          "Source": "src/NEngine.Rules.Eve/obj/Release/net10.0/NEngine.Rules.Eve.AssemblyInfo.cs",
+          "Embedded": true,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "9ffa51f4f050f3236b91c6ba22fca6b86a68c04c3d052eee64c69562fe5cba8e",
+          "Bytes": 1071,
+          "Sha256": "9ffa51f4f050f3236b91c6ba22fca6b86a68c04c3d052eee64c69562fe5cba8e",
+          "SavedPath": "runtime-sources/build-NEngine.Rules.Eve/src/NEngine.Rules.Eve/obj/Release/net10.0/NEngine.Rules.Eve.AssemblyInfo.cs"
+        }
+      ]
+    },
+    {
+      "Slot": "build-NEngine.Analyzers",
+      "Dll": "src/NEngine.Analyzers/bin/Release/netstandard2.0/NEngine.Analyzers.dll",
+      "DllSha256": "b8af3ec2cd73d6cdc4156dfa42b6e6441f00dd6de138d045bfffdaffdf853992",
+      "Pdb": "src/NEngine.Analyzers/bin/Release/netstandard2.0/NEngine.Analyzers.pdb",
+      "PdbSha256": "2a1b649fdea35d36c6f9eb4a117819ee50f7d429eff4b461d6b5277f18045432",
+      "CodeViewGuid": "46c5aa98-a1e1-4a0a-b7dc-192dd31c82fb",
+      "CodeViewStamp": 3915438156,
+      "Age": 1,
+      "PortablePdbGuid": "46c5aa98-a1e1-4a0a-b7dc-192dd31c82fb",
+      "PortablePdbStamp": 3915438156,
+      "Documents": [
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Analyzers/HotPathAnalyzer.cs",
+          "Source": "src/NEngine.Analyzers/HotPathAnalyzer.cs",
+          "Embedded": false,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "a1db10d89b990347dbdf2536f72da27f39195ee45e907d681f8b9083829408de",
+          "Bytes": 5738,
+          "Sha256": "a1db10d89b990347dbdf2536f72da27f39195ee45e907d681f8b9083829408de",
+          "SavedPath": "runtime-sources/build-NEngine.Analyzers/src/NEngine.Analyzers/HotPathAnalyzer.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Analyzers/obj/Release/netstandard2.0/.NETStandard,Version=v2.0.AssemblyAttributes.cs",
+          "Source": "src/NEngine.Analyzers/obj/Release/netstandard2.0/.NETStandard,Version=v2.0.AssemblyAttributes.cs",
+          "Embedded": true,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "024d53b28a9ade66887280d5dc398a1e1b10c3172df3573f01c67fda2d7b673b",
+          "Bytes": 208,
+          "Sha256": "024d53b28a9ade66887280d5dc398a1e1b10c3172df3573f01c67fda2d7b673b",
+          "SavedPath": "runtime-sources/build-NEngine.Analyzers/src/NEngine.Analyzers/obj/Release/netstandard2.0/.NETStandard,Version=v2.0.AssemblyAttributes.cs"
+        },
+        {
+          "Name": "D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-3/src/NEngine.Analyzers/obj/Release/netstandard2.0/NEngine.Analyzers.AssemblyInfo.cs",
+          "Source": "src/NEngine.Analyzers/obj/Release/netstandard2.0/NEngine.Analyzers.AssemblyInfo.cs",
+          "Embedded": true,
+          "Algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+          "Checksum": "6c71a59b7da9e54ee7d7e9e9aad1ac6dcd4583096d9af66b5575e128aab1f916",
+          "Bytes": 986,
+          "Sha256": "6c71a59b7da9e54ee7d7e9e9aad1ac6dcd4583096d9af66b5575e128aab1f916",
+          "SavedPath": "runtime-sources/build-NEngine.Analyzers/src/NEngine.Analyzers/obj/Release/netstandard2.0/NEngine.Analyzers.AssemblyInfo.cs"
+        }
+      ]
+    }
+  ],
+  "ProjectReferenceMappings": [
+    {
+      "Consumer": "docs/requests/T174/Capture.csproj",
+      "SourceProject": "src/NEngine.Admission/NEngine.Admission.csproj",
+      "CompilerReference": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\src\\NEngine.Admission\\obj\\Release\\net10.0\\ref\\NEngine.Admission.dll",
+      "CompilerReferenceSha256": "e49d0c051e6563d766e1fc3aaf34270b486d09d6c9b6f230bdbc6972cdd6520c",
+      "Implementation": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\src\\NEngine.Admission\\bin\\Release\\net10.0\\NEngine.Admission.dll",
+      "ImplementationSha256": "0bc69e92953dfee4004ff0ce807d526f99ce7763abfae6d25b1d8c2469c4180d",
+      "ReferenceAssembly": true,
+      "RuntimeCopy": "docs/requests/T174/bin/Release/net10.0/NEngine.Admission.dll"
+    },
+    {
+      "Consumer": "docs/requests/T174/Capture.csproj",
+      "SourceProject": "src/NEngine.Dogma/NEngine.Dogma.csproj",
+      "CompilerReference": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\src\\NEngine.Dogma\\obj\\Release\\net10.0\\ref\\NEngine.Dogma.dll",
+      "CompilerReferenceSha256": "078f386eeb58db74de1f5a75eb1f238baba0957ca078e7bbe0b57e6e07449bb1",
+      "Implementation": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\src\\NEngine.Dogma\\bin\\Release\\net10.0\\NEngine.Dogma.dll",
+      "ImplementationSha256": "3fe71b9c1c47b364cd2a153e8177b703b18e7c70078a3be0b75e30912394853b",
+      "ReferenceAssembly": true,
+      "RuntimeCopy": "docs/requests/T174/bin/Release/net10.0/NEngine.Dogma.dll"
+    },
+    {
+      "Consumer": "docs/requests/T174/Capture.csproj",
+      "SourceProject": "src/NEngine.Kernel/NEngine.Kernel.csproj",
+      "CompilerReference": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\src\\NEngine.Kernel\\obj\\Release\\net10.0\\ref\\NEngine.Kernel.dll",
+      "CompilerReferenceSha256": "c30822b2f2f7b273761f321e12d8d86d4569cc59d2a2a9b10d1dc416c47f6f76",
+      "Implementation": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\src\\NEngine.Kernel\\bin\\Release\\net10.0\\NEngine.Kernel.dll",
+      "ImplementationSha256": "d30af04847848003e1f743f4fcf1b7dd143427507f5880eb72593a88cf6588cb",
+      "ReferenceAssembly": true,
+      "RuntimeCopy": "docs/requests/T174/bin/Release/net10.0/NEngine.Kernel.dll"
+    },
+    {
+      "Consumer": "docs/requests/T174/Capture.csproj",
+      "SourceProject": "src/NEngine.Rules.Eve/NEngine.Rules.Eve.csproj",
+      "CompilerReference": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\src\\NEngine.Rules.Eve\\obj\\Release\\net10.0\\ref\\NEngine.Rules.Eve.dll",
+      "CompilerReferenceSha256": "e6edaab85f25b8d1009faa0095b00a06eaf629fee2c3548b042bed3ae300eeaa",
+      "Implementation": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\src\\NEngine.Rules.Eve\\bin\\Release\\net10.0\\NEngine.Rules.Eve.dll",
+      "ImplementationSha256": "b49d855627308f741e8b2ddf44c32a4448550e2e376d72821c8134dbaf39c237",
+      "ReferenceAssembly": true,
+      "RuntimeCopy": "docs/requests/T174/bin/Release/net10.0/NEngine.Rules.Eve.dll"
+    },
+    {
+      "Consumer": "src/NEngine.Admission/NEngine.Admission.csproj",
+      "SourceProject": "src/NEngine.Dogma/NEngine.Dogma.csproj",
+      "CompilerReference": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\src\\NEngine.Dogma\\obj\\Release\\net10.0\\ref\\NEngine.Dogma.dll",
+      "CompilerReferenceSha256": "078f386eeb58db74de1f5a75eb1f238baba0957ca078e7bbe0b57e6e07449bb1",
+      "Implementation": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\src\\NEngine.Dogma\\bin\\Release\\net10.0\\NEngine.Dogma.dll",
+      "ImplementationSha256": "3fe71b9c1c47b364cd2a153e8177b703b18e7c70078a3be0b75e30912394853b",
+      "ReferenceAssembly": true,
+      "RuntimeCopy": "docs/requests/T174/bin/Release/net10.0/NEngine.Dogma.dll"
+    },
+    {
+      "Consumer": "src/NEngine.Admission/NEngine.Admission.csproj",
+      "SourceProject": "src/NEngine.Kernel/NEngine.Kernel.csproj",
+      "CompilerReference": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\src\\NEngine.Kernel\\obj\\Release\\net10.0\\ref\\NEngine.Kernel.dll",
+      "CompilerReferenceSha256": "c30822b2f2f7b273761f321e12d8d86d4569cc59d2a2a9b10d1dc416c47f6f76",
+      "Implementation": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\src\\NEngine.Kernel\\bin\\Release\\net10.0\\NEngine.Kernel.dll",
+      "ImplementationSha256": "d30af04847848003e1f743f4fcf1b7dd143427507f5880eb72593a88cf6588cb",
+      "ReferenceAssembly": true,
+      "RuntimeCopy": "docs/requests/T174/bin/Release/net10.0/NEngine.Kernel.dll"
+    },
+    {
+      "Consumer": "src/NEngine.Admission/NEngine.Admission.csproj",
+      "SourceProject": "src/NEngine.Rules.Eve/NEngine.Rules.Eve.csproj",
+      "CompilerReference": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\src\\NEngine.Rules.Eve\\obj\\Release\\net10.0\\ref\\NEngine.Rules.Eve.dll",
+      "CompilerReferenceSha256": "e6edaab85f25b8d1009faa0095b00a06eaf629fee2c3548b042bed3ae300eeaa",
+      "Implementation": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\src\\NEngine.Rules.Eve\\bin\\Release\\net10.0\\NEngine.Rules.Eve.dll",
+      "ImplementationSha256": "b49d855627308f741e8b2ddf44c32a4448550e2e376d72821c8134dbaf39c237",
+      "ReferenceAssembly": true,
+      "RuntimeCopy": "docs/requests/T174/bin/Release/net10.0/NEngine.Rules.Eve.dll"
+    },
+    {
+      "Consumer": "src/NEngine.Dogma/NEngine.Dogma.csproj",
+      "SourceProject": "src/NEngine.Kernel/NEngine.Kernel.csproj",
+      "CompilerReference": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\src\\NEngine.Kernel\\obj\\Release\\net10.0\\ref\\NEngine.Kernel.dll",
+      "CompilerReferenceSha256": "c30822b2f2f7b273761f321e12d8d86d4569cc59d2a2a9b10d1dc416c47f6f76",
+      "Implementation": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\src\\NEngine.Kernel\\bin\\Release\\net10.0\\NEngine.Kernel.dll",
+      "ImplementationSha256": "d30af04847848003e1f743f4fcf1b7dd143427507f5880eb72593a88cf6588cb",
+      "ReferenceAssembly": true,
+      "RuntimeCopy": "docs/requests/T174/bin/Release/net10.0/NEngine.Kernel.dll"
+    },
+    {
+      "Consumer": "src/NEngine.Rules.Eve/NEngine.Rules.Eve.csproj",
+      "SourceProject": "src/NEngine.Dogma/NEngine.Dogma.csproj",
+      "CompilerReference": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\src\\NEngine.Dogma\\obj\\Release\\net10.0\\ref\\NEngine.Dogma.dll",
+      "CompilerReferenceSha256": "078f386eeb58db74de1f5a75eb1f238baba0957ca078e7bbe0b57e6e07449bb1",
+      "Implementation": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\src\\NEngine.Dogma\\bin\\Release\\net10.0\\NEngine.Dogma.dll",
+      "ImplementationSha256": "3fe71b9c1c47b364cd2a153e8177b703b18e7c70078a3be0b75e30912394853b",
+      "ReferenceAssembly": true,
+      "RuntimeCopy": "docs/requests/T174/bin/Release/net10.0/NEngine.Dogma.dll"
+    },
+    {
+      "Consumer": "src/NEngine.Rules.Eve/NEngine.Rules.Eve.csproj",
+      "SourceProject": "src/NEngine.Kernel/NEngine.Kernel.csproj",
+      "CompilerReference": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\src\\NEngine.Kernel\\obj\\Release\\net10.0\\ref\\NEngine.Kernel.dll",
+      "CompilerReferenceSha256": "c30822b2f2f7b273761f321e12d8d86d4569cc59d2a2a9b10d1dc416c47f6f76",
+      "Implementation": "D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\src\\NEngine.Kernel\\bin\\Release\\net10.0\\NEngine.Kernel.dll",
+      "ImplementationSha256": "d30af04847848003e1f743f4fcf1b7dd143427507f5880eb72593a88cf6588cb",
+      "ReferenceAssembly": true,
+      "RuntimeCopy": "docs/requests/T174/bin/Release/net10.0/NEngine.Kernel.dll"
+    }
+  ],
+  "AnalyzerUsages": 2,
+  "NegativeChecks": [
+    {
+      "Kind": "omitted-sdk-reference",
+      "Error": "Xunit.Sdk.EqualException: Assert.Equal() Failure: Values differ\r\nExpected: 2730\r\nActual:   2731\r\n   at Xunit.Assert.Equal[T](T expected, T actual, IEqualityComparer\u00601 comparer) in /_/src/xunit.v3.assert/Asserts/EqualityAsserts.cs:line 102\r\n   at Xunit.Assert.Equal[T](T expected, T actual) in /_/src/xunit.v3.assert/Asserts/EqualityAsserts.cs:line 36\r\n   at NEngine.Integration.Tests.NativeFitting.EmptyDroneBayReference.BayJson.Equal(JsonNode expected, JsonNode actual, String path) in D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\tests\\NEngine.Integration.Tests\\NativeFitting\\EmptyDroneBayReference\\Capture\\BayJson.cs:line 44\r\n   at NEngine.Integration.Tests.NativeFitting.EmptyDroneBayReference.BayRuntime.CheckInputs(String root, String planPath, JsonObject identity) in D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\tests\\NEngine.Integration.Tests\\NativeFitting\\EmptyDroneBayReference\\Capture\\BayRuntime.cs:line 55\r\n   at NEngine.Integration.Tests.NativeFitting.EmptyDroneBayReference.BayBuildProof.\u003C\u003Ec__DisplayClass1_0.\u003CNegatives\u003Eb__3() in D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\tests\\NEngine.Integration.Tests\\NativeFitting\\EmptyDroneBayReference\\Capture\\BayBuildProof.cs:line 91\r\n   at Xunit.Assert.RecordException(Action testCode) in /_/src/xunit.v3.assert/Asserts/Record.cs:line 50"
+    },
+    {
+      "Kind": "analyzer-pdb-mismatch",
+      "Error": "Xunit.Sdk.EqualException: Assert.Equal() Failure: Values differ\r\nExpected: 19ee0e41-4497-4578-ab2b-7373539dd5ce\r\nActual:   46c5aa98-a1e1-4a0a-b7dc-192dd31c82fb\r\n   at Xunit.Assert.Equal[T](T expected, T actual, IEqualityComparer\u00601 comparer) in /_/src/xunit.v3.assert/Asserts/EqualityAsserts.cs:line 102\r\n   at Xunit.Assert.Equal[T](T expected, T actual) in /_/src/xunit.v3.assert/Asserts/EqualityAsserts.cs:line 36\r\n   at NEngine.Integration.Tests.NativeFitting.EmptyDroneBayReference.BayPdb.Proof(String root, String dll, String slot, JsonObject identity, String output) in D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\tests\\NEngine.Integration.Tests\\NativeFitting\\EmptyDroneBayReference\\Capture\\BayPdb.cs:line 23\r\n   at NEngine.Integration.Tests.NativeFitting.EmptyDroneBayReference.BayBuildProof.\u003C\u003Ec__DisplayClass1_0.\u003CNegatives\u003Eb__5() in D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\tests\\NEngine.Integration.Tests\\NativeFitting\\EmptyDroneBayReference\\Capture\\BayBuildProof.cs:line 101\r\n   at Xunit.Assert.RecordException(Func\u00601 testCode, String asyncMethodName) in /_/src/xunit.v3.assert/Asserts/Record.cs:line 89"
+    },
+    {
+      "Kind": "analyzer-source-checksum-mismatch",
+      "Error": "Xunit.Sdk.EqualException: Assert.Equal() Failure: Collections differ\r\n           \u2193 (pos 0)\r\nExpected: [161, 219, 16, 216, 155, \u00B7\u00B7\u00B7]\r\nActual:   [236, 24, 106, 10, 38, \u00B7\u00B7\u00B7]\r\n           \u2191 (pos 0)\r\n   at Xunit.Assert.Equal[T](T expected, T actual, IEqualityComparer\u00601 comparer) in /_/src/xunit.v3.assert/Asserts/EqualityAsserts.cs:line 233\r\n   at Xunit.Assert.Equal[T](T expected, T actual) in /_/src/xunit.v3.assert/Asserts/EqualityAsserts.cs:line 36\r\n   at Xunit.Assert.Equal[T](T[] expected, T[] actual) in /_/src/xunit.v3.assert/Asserts/EqualityAsserts_reflection.cs:line 57\r\n   at NEngine.Integration.Tests.NativeFitting.EmptyDroneBayReference.BayPdb.Proof(String root, String dll, String slot, JsonObject identity, String output) in D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\tests\\NEngine.Integration.Tests\\NativeFitting\\EmptyDroneBayReference\\Capture\\BayPdb.cs:line 47\r\n   at NEngine.Integration.Tests.NativeFitting.EmptyDroneBayReference.BayBuildProof.\u003C\u003Ec__DisplayClass1_0.\u003CNegatives\u003Eb__7() in D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-3\\tests\\NEngine.Integration.Tests\\NativeFitting\\EmptyDroneBayReference\\Capture\\BayBuildProof.cs:line 116\r\n   at Xunit.Assert.RecordException(Func\u00601 testCode, String asyncMethodName) in /_/src/xunit.v3.assert/Asserts/Record.cs:line 89"
+    }
+  ]
+}

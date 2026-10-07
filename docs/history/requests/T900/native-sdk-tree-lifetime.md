@@ -1,0 +1,24 @@
+# 原生SDK构建节点生命周期
+
+当前Windows整树控制要求命令的全部后代结束；MSBuild后台节点复用不适用于受控验证。
+主线prepare的588aa4525ebe4c18979a3787c58cb99d实际180秒超时，原生还原日志有十四项目成功，
+但直接根退出后十三个MSBuild /nodemode:1 /nodeReuse:true后代仍在原job中。
+新整树控制保真实失败、实际清树和finished回执，不能把还原日志当完整preflight通过。
+原目录/result/restore.log及89f28a2785094d90ab74f08f37684c85资源回执保持。
+
+checkout_environment固定MSBUILDDISABLENODEREUSE=1，prepare、封存环境、probe/verify与新launch
+均使用同一checkout局部设置；stored_environment按当前代码重建环境，不改旧request身份。
+不改用户全局环境、SDK/锁/audit/参考，不放宽180秒/整树等待。
+清除调用shell该变量后，main默认prepare实际4.157秒exit0、未超时、原锁及参考保持；
+原成功目录为.tools/environment/886749d0506046fc9d1070adb7d19a0f，current.json指向同次事实。
+
+真实SDK回归test_workflow_native_restore分别执行默认prepare及launch预检，仅替代模型启动。
+四项目locked restore实际产生多个原生job成员，completion-port保实际NEW_PROCESS通知，
+原WindowsJob.wait仍执行，关闭作业前查询active=0；后继立即取得同树验证槽。
+清调用shell变量、封存/启动环境及原锁断言保持，9abce44497d345debbdb7f36e9220245
+开发probe实际两项Passed、6.812秒exit0、不超时。此定向证据不替代完整tooling验收。
+
+原43de684及1733cd2179fa47f1abad4b36c055b6fd开发失败保留。草案使用未获准的
+System.Environment::ProcessId属性引发MSB4185；修复删除该目标，以真实job事件观察多进程，
+不放宽多进程/整树归零/后继槽断言。后一次原失败日志在probe output.log保留。
+原候选的整树控制及来源/进程规则不削弱；此设置处理有意驻留的SDK工作节点，而非忽略后代。

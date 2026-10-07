@@ -1,0 +1,148 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using NEngine.Data;
+using NEngine.Kernel.Attributes;
+
+namespace NEngine.Dogma.Fit;
+
+/// <summary>A fit compiled to one attribute program. Shared read-only; evaluate with <see cref="Evaluate"/>.</summary>
+public sealed class CompiledFit
+{
+    internal CompiledFit(StaticData data, IReadOnlyList<FitItem> items, IReadOnlyList<Edge> edges,
+        Dictionary<ItemAttribute, int> slots, AttributeProgram? program, IReadOnlyList<FitIssue> issues)
+    {
+        Data = data; Items = items; Edges = edges; Slots = slots; Program = program; Issues = issues;
+    }
+
+    public StaticData Data { get; }
+    public IReadOnlyList<FitItem> Items { get; }
+    public IReadOnlyList<Edge> Edges { get; }
+    public IReadOnlyDictionary<ItemAttribute, int> Slots { get; }
+    /// <summary>Null only when compilation failed; <see cref="Issues"/> says why.</summary>
+    public AttributeProgram? Program { get; }
+    public IReadOnlyList<FitIssue> Issues { get; }
+
+    public FitResult Evaluate() => FitResult.From(this);
+}
+
+public static class FitCompiler
+{
+    public static CompiledFit Compile(StaticData data, FitInput fit)
+    {
+        var items = FitItems.Build(data, fit);
+        var edges = new List<Edge>();
+        var issues = new List<FitIssue>();
+        var targets = new List<int>();
+        foreach (var item in items)
+        {
+            if (item.TypeId < 0) continue;
+            ref readonly var type = ref data.Type(item.TypeId);
+            foreach (var te in data.TypeEffects(type))
+            {
+                if (SpecialEffects.Ignored.Contains(te.EffectId) || !data.TryGetEffect(te.EffectId, out var effect))
+                    continue;
+                if (!Targets.EffectLive(effect, item)) continue;
+                var sink = new EdgeSink(edges, items, item.Index, te.EffectId);
+                if (SpecialEffects.Handlers.TryGetValue(te.EffectId, out var handler))
+                {
+                    handler(data, sink);
+                    continue;
+                }
+                foreach (var m in data.Modifiers(effect))
+                {
+                    if (m.Func == ModifierFunc.EffectStopper) { sink.Skip(); continue; }
+                    if (m.Operation is < -1 or > 7)
+                    {
+                        issues.Add(FitIssue.Unsupported(item, $"effect {te.EffectId} uses operation {m.Operation}"));
+                        sink.Skip();
+                        continue;
+                    }
+                    Targets.Resolve(m, item, items, targets);
+                    foreach (var t in targets)
+                        sink.Add(t, m.ModifiedAttributeId, (ModifierOperation)m.Operation, m.ModifyingAttributeId);
+                    if (targets.Count == 0) sink.Skip();
+                }
+            }
+        }
+        var slots = AllocateSlots(data, items, edges);
+        var program = Build(data, items, edges, slots, issues);
+        return new CompiledFit(data, items, edges, slots, program, issues);
+    }
+
+    /// <summary>Slots for every declared attribute of output items, every edge endpoint, and attribute bounds.
+    /// Sorted by (item, attribute) so slot numbers are reproducible.</summary>
+    private static Dictionary<ItemAttribute, int> AllocateSlots(StaticData data, List<FitItem> items, List<Edge> edges)
+    {
+        var needed = new HashSet<ItemAttribute>();
+        foreach (var item in items)
+        {
+            if (item.Path is null || item.TypeId < 0) continue;
+            foreach (var a in data.TypeAttributes(data.Type(item.TypeId))) needed.Add(new(item.Index, a.AttributeId));
+        }
+        foreach (var e in edges)
+        {
+            needed.Add(e.Target);
+            if (e.Formula is null) needed.Add(e.Source);
+            else foreach (var t in e.Formula) if (t.Op == FormulaOp.Slot) needed.Add(t.Ref);
+        }
+        var pending = new Stack<ItemAttribute>(needed);
+        while (pending.Count > 0)
+        {
+            var key = pending.Pop();
+            if (!data.TryGetAttribute(key.Attribute, out var def)) continue;
+            foreach (var bound in new[] { def.MinAttributeId, def.MaxAttributeId })
+                if (bound >= 0 && needed.Add(new(key.Item, bound))) pending.Push(new(key.Item, bound));
+        }
+        var ordered = needed.Where(k => data.TryGetAttribute(k.Attribute, out _))
+            .OrderBy(k => k.Item).ThenBy(k => k.Attribute).ToList();
+        var slots = new Dictionary<ItemAttribute, int>(ordered.Count);
+        for (var i = 0; i < ordered.Count; i++) slots.Add(ordered[i], i);
+        return slots;
+    }
+
+    private static AttributeProgram? Build(StaticData data, List<FitItem> items, List<Edge> edges,
+        Dictionary<ItemAttribute, int> slots, List<FitIssue> issues)
+    {
+        const int SkillLevel = 280;
+        var builder = new AttributeProgramBuilder();
+        foreach (var (key, _) in slots.OrderBy(kv => kv.Value))
+        {
+            var item = items[key.Item];
+            ref readonly var def = ref data.Attribute(key.Attribute);
+            var value = def.DefaultValue;
+            if (item.Kind == ItemKind.Skill && key.Attribute == SkillLevel) value = item.SkillLevel;
+            else if (item.TypeId >= 0 && data.TryGetTypeAttribute(data.Type(item.TypeId), key.Attribute, out var own))
+                value = own;
+            builder.AddSlot(value, true, def.Stackable);
+        }
+        foreach (var (key, slot) in slots)
+        {
+            ref readonly var def = ref data.Attribute(key.Attribute);
+            builder.SetBounds(slot, Bound(key.Item, def.MinAttributeId), Bound(key.Item, def.MaxAttributeId));
+        }
+        foreach (var e in edges)
+        {
+            if (!slots.TryGetValue(e.Target, out var target)) continue; // unknown attribute id in the SDE
+            var penalized = e.Penalized ?? StackingRules.Penalized(items[e.SourceItem], e.Operation);
+            var group = e.PenaltyGroup ?? StackingRules.Group(e.Operation);
+            if (e.Formula is null)
+            {
+                if (slots.TryGetValue(e.Source, out var source))
+                    builder.AddSlotModifier(target, e.Id, e.Operation, penalized, group, source);
+                continue;
+            }
+            var nodes = e.Formula.Select(t => new FormulaNode(t.Op, t.Constant,
+                t.Op == FormulaOp.Slot ? slots[t.Ref] : 0, false)).ToList();
+            builder.AddFormulaModifier(target, e.Id, e.Operation, penalized, group, nodes);
+        }
+        var built = builder.Build();
+        if (built.Error != AttributeBuildError.None)
+            issues.Add(FitIssue.Unsupported(items[slots.First(kv => kv.Value == built.Slot).Key.Item],
+                "attribute dependency cycle"));
+        return built.Program;
+
+        int Bound(int item, int attribute) => attribute >= 0 && slots.TryGetValue(new(item, attribute), out var s)
+            ? s : -1;
+    }
+}

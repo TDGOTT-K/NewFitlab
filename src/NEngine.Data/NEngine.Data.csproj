@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Static data layer. The importer is the only code in the engine allowed to read JSON;
+       the runtime reads a compact binary file produced from the official SDE zip. -->
+  <PropertyGroup>
+    <RootNamespace>NEngine.Data</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="NEngine.Engine.Tests" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "id": "handoff-ddc7948dd719",
+  "suite": "handoff",
+  "suite_spec": {
+    "inputs": [
+      "docs/",
+      "doc/",
+      "AGENTS.md",
+      "ARCHITECTURE.md",
+      "README.md",
+      "LEDGER.json",
+      "scripts/board.py",
+      "scripts/workboard/",
+      "tools/check_handoff.py"
+    ],
+    "command": [
+      "python",
+      "tools/check_handoff.py"
+    ],
+    "timeout_seconds": 60
+  },
+  "head": "012f1def0e3ca376e6e5a64279e2f14bca63e922",
+  "started_utc": 1790913565.057371,
+  "working_tree_dirty": true,
+  "duration_seconds": 3.044,
+  "command": [
+    "python",
+    "tools/check_handoff.py"
+  ],
+  "exit_code": 0,
+  "checks": {
+    "exit_zero": true,
+    "not_timed_out": true,
+    "inputs_unchanged": true
+  },
+  "passed": true,
+  "environment": {
+    "platform": "Windows-10-10.0.22631-SP0",
+    "machine": "AMD64",
+    "python": "3.9.13 (tags/v3.9.13:6de2ca5, May 17 2022, 16:36:42) [MSC v.1929 64 bit (AMD64)]"
+  },
+  "source": {
+    "sha256": "ac4f043b3097807a87f0aa92aed69b6e8c06d37cea1ec325dde03728cfd6b55f",
+    "files": {
+      "AGENTS.md": "108e54c6e681913f9105a6ebc4ef3e2b382b8065dde095f3a03d358b06cc3e93",
+      "ARCHITECTURE.md": "1ead57ad5495a6227e4a3c2ab3c7d50c23d43cb493c0778c32ed0b50ad28aafb",
+      "LEDGER.json": "88b85c9e4c0abc76d10ad9ee64e4e84edf11160acf0b1a893916ea1b6a6f1381",
+      "README.md": "84378215348606f501a117757fd4383d8b3cd24646fc23c0c083eeef3762398e",
+      "doc/Astra-架构与施工要求.md": "54870fe9027af6381f49d8843546407af49c16c10bfb519751ed072dbe72ef22",
+      "doc/ClaudeCode-上下文交接.md": "9de417df79862311c746850f20839acb06b04e0071af8dc899cbec41cb84cfae",
+      "doc/N号引擎-新内核架构草案-v0.md": "1fe72c82ee23a88cd01827307794750678bf36e667afb966df29342f545e74cd",
+      "doc/协作工作台设计.md": "e3d700b6f88f9d9ccdda61b1233e21de430acab5ba7b4fd00d4f6dba00a7a550",
+      "doc/客户沟通与需求澄清规范.md": "6f8a5150f1c31cae64885eb7a496eddde86195ba2f8a0ea9cc47cb88a71a8ed2",
+      "docs/ACCEPTANCE.md": "8b4975feeb925a32baa216bf651b30eaa7c1ce76d059dfc0c93a55247f7589a4",
+      "docs/COORDINATION.md": "2db5999d188a001fcd70f532e5babe4c9c7f8754932dd7335d24221169426074",
+      "docs/START.md": "a3227aab4016e0c37dc3cb3dccd3d0cf23f06b0f6ebd08fec007beff1ea63890",
+      "docs/archive/architecture-v0.md": "1fe72c82ee23a88cd01827307794750678bf36e667afb966df29342f545e74cd",
+      "docs/contracts/phase-contract.json": "5018c40ed4f41bd202ba0494d644cf1c0059feedb3aceb4048d5f7b9bf6182ef",
+      "docs/plan/requirements.json": "95c1a82c893696ad54f990e612de579666b7e09379e73cf56ec9dee2765b1d46",
+      "docs/plan/tasks.json": "bf0b90ffe035c43f04eb49c074160bd1c94750b428f3e978f613b3cad0b05b3f",
+      "docs/requests/README.md": "cf2a97376de2e26cc136dac181924f6dc59138bb408f683fc91eb976fd0e85cc",
+      "docs/specs/attribute-compiler.md": "7e9b94bd5eee064e8fc8bf222fe4d7ab92d0b08c02c306aa06894bf1935ef730",
+      "docs/specs/attribute-runtime.md": "3ae542423dbf040d2a6ba19ddcc16d47a90b0190423bcfc2fb644e3b4aa4fdfa",
+      "docs/specs/boundary.md": "655826de032a3c1dfaa3a83ce0d1163a3b3f44695108e1a3c90a2b0c93d65843",
+      "docs/specs/differential-framework.md": "f28e21687131b1af3f7537b8c01a32ea7aec16c13f01c9b0d73809c37d00bbc4",
+      "docs/specs/phase-timers.md": "696825c6a47d072404def0593852c4b6d4615bad326ed6d23cee24491517caa0",
+      "docs/specs/session-replay.md": "042301147e77d081e3b71b5babc6deec1808c83b2c55496701509c3e7702c64f",
+      "docs/tasks/T000-preparation.md": "031e215fa3596d3f0dd46c33bbd9ee492bb68818af9ecc5711e7ac6944c2891f",
+      "docs/tasks/T010.md": "c2a36035c8170c56371d0301903be42ba98e628105299c008e82a1abc8952186",
+      "docs/tasks/T020.md": "a740dccee73f0ca9bd629e6489a73fc9d50a472250f99379fadfc9870fa0b235",
+      "docs/tasks/T030.md": "cd40fa8970c244bc32d5b54c676b655506ee02e08edc608c0ccbcdf317625980",
+      "docs/tasks/T040.md": "97a3c1dc22d8c25e85aefc78ab50b0874880db2cc23faf5977f068aa17180d44",
+      "docs/tasks/T101.md": "c4d6acde302770b7bb061aaed19e65cfb0f17d320837fd4eccd68f46fbaef798",
+      "docs/tasks/T102.md": "a6e09b9b2ff639ba2941d5ff85c39fbbeddb2cc5e5f31554997e85c2ccd79fb5",
+      "docs/tasks/T103.md": "6a6c39f7b0780fc41c75ee7d79f5a42dee61851c0af901c2db777437665d07af",
+      "docs/tasks/T104.md": "c9d05f66ebcb9b432bda2b06ea723f395d960403cba6e8a416cbf3fc7ca4ab9d",
+      "docs/tasks/T105.md": "573a45e34e1790a360a4aec38035c8244ba44324b05366ef0927365eb59ade61",
+      "docs/tasks/T106.md": "8599659be55bf5afa55e6bffb5c4ca43699f1d215169fb550c745ace42cf6395",
+      "docs/tasks/T107.md": "a713b833d76d3e7eb96431a8d14a3a35bba5403983792fe7f3f11b0d8ec5c663",
+      "docs/tasks/T108.md": "e7bcb28689223b19ee513dcbb429caae6247bba8656dd8e35835c968d0c8098c",
+      "docs/tasks/T109.md": "8f44924ebfdfabb883634703920a661f220ba97c11bc5c7d8dd5db3312380610",
+      "docs/tasks/T201.md": "da957c299f0c60aed360b32d078fb51fd9eb51329e284cc6ced3fe819efb5e23",
+      "docs/tasks/T202.md": "1d9c6f2f3e0147837b9dd25d9922e8e28df5fd3b23c1ad935d84b312a8c68b24",
+      "docs/tasks/T203.md": "fb1caad745cf1ae71540f3845435df7fb9b59bb60175c8a0201b27fe6a9ef0b8",
+      "docs/tasks/T204.md": "f3f076634df16190e192cf8c479ea8cab5af0da21b65a3215df511b9272cff34",
+      "docs/tasks/T205.md": "dac80ad31a313faa2bdf1f21b9307727a476f7d265ca1727d1b17103ba885617",
+      "docs/templates/SPEC.md": "e5c4a16be1192b6905764ff3396262b519927e84c288a3a7f67180b7e1fed970",
+      "docs/templates/TASK-CARD.md": "49c21c3590d674bf336325c02b81eea0d16b434dd9f608f1d020146b2d0878f0",
+      "scripts/board.py": "aa0f97780c9c51fcf8c09df8769907bcfed2fed00ae8514dcbbe43b36d10677c",
+      "scripts/workboard/__init__.py": "035bc1e274d5a48c29a156a8226605de1b90a7e428b4ab759b36b7f3bf4f0a81",
+      "scripts/workboard/dispatch.py": "59693fcf11b83c636c9c65da639a96026684cf74a2208cde4c23335dfedb67d4",
+      "scripts/workboard/evidence.py": "1de6d0f8aa048b51d8ef7acdcff9875773ed23830d979e6f02173847c20d0ee7",
+      "scripts/workboard/model.py": "6aebff7aef6551f7dd2a63888474bc93d1ec2b0fc4798f8cff1c75aaf157975e",
+      "scripts/workboard/report.py": "e3dd1a58921c126f2d6d97553908deaa069995f537fefd7c120cfc78d0e95240",
+      "scripts/workboard/scope.py": "647946b23502469503f8b4846c71b00142faa49561a4d17f51773377f3f8c653",
+      "scripts/workboard/store.py": "df6182249336eb801842c04c022487791e688f5fe782054cbbade3b3d54ff5c8",
+      "tools/check_handoff.py": "093f19d210ece11b2c11ecfc2e73c5369c5b6a143f20d296f4072585bbd57b30"
+    }
+  },
+  "artifacts": {
+    "evidence/handoff-ddc7948dd719/output.log": "77093cbbb1e3d3a838db15430ff0fc0ef23bd2d607d8e0faef9303aaf7185878"
+  },
+  "tests": null
+}

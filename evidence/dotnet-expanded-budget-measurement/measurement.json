@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "kind": "read_only_saved_trx_timeout_diagnosis",
+  "acceptance_evidence": false,
+  "baseline": {
+    "receipt": "evidence/dotnet-431e7723d52a/result.json",
+    "sha256": "37b78a856277bda3d51cc572b562f4bbb8da18523d43b542ad8a9cc993f41d94",
+    "duration_seconds": 562.921,
+    "tests": 2137,
+    "projects_passed": [10, 2002, 125],
+    "integration_result_span_seconds": 534.492
+  },
+  "original_failed_worker": {
+    "worktree": ".worktrees/T153-1",
+    "run": "evidence/dotnet-b8d42778a84d",
+    "verify_timeout_seconds": 600,
+    "cleanup_timeout_seconds": 30,
+    "result_json_generated": false,
+    "verify_passed": false,
+    "eventually_passed_after_deadline": [10, 2069, 125],
+    "eventually_total": 2204,
+    "integration_result_span_seconds": 656.665,
+    "architecture_result_span_seconds": 5.19,
+    "kernel_result_span_seconds": 0.952,
+    "new_hull_classes": [
+      {"tests": 60, "wall_span_seconds": 182.721},
+      {"tests": 7, "wall_span_seconds": 92.968}
+    ],
+    "artifacts": {
+      "output.log": "0fb6ff3f0b32f7be46b280b7c27d1eab8aebcdf2b94669245815e2eb30e587f9",
+      "23779_TDGOTT_2026-10-05_02_16_59_net10.0.trx": "1d13a6c80761d59f44a7c27514bb35ad4a304aa5dffef8e2858f68773b6aae3c",
+      "23779_TDGOTT_2026-10-05_02_17_08_net10.0.trx": "567bfadfacc44847d4a3effae24006585ce4844db418159e96f74f89e867385a",
+      "23779_TDGOTT_2026-10-05_02_28_13_net10.0.trx": "1001253af7e1128ab6b7feea2bfebe4157cc8326e500d2081717ecd01b7d10f0"
+    },
+    "resource_receipt": ".git/validation/runs/6eaa8293f7ac4ac083314fdca9473451.json",
+    "resource_sha256_at_diagnosis": "7f3d731cfa939ae1c6143f56b57e5fde8280ef12af86e57bb2be31eb30836496"
+  },
+  "decision": {"future_dotnet_timeout_seconds": 900, "original_failures_preserved": true},
+  "limits": [
+    "TRX Passed after timeout is not a successful fixed-suite receipt",
+    "Parallel test durations overlap and must not be summed as suite wall time",
+    "No second numeric diagnostic was run",
+    "Old launched request/spec identities remain unchanged"
+  ]
+}

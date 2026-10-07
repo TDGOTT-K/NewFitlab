@@ -1,0 +1,31 @@
+test_cannot_self_accept (test_board.CoordinationTests) ... ok
+test_cycle_unknown_dependency_and_unsafe_paths_are_rejected (test_board.CoordinationTests) ... ok
+test_dependencies_are_unlocked_by_reviewed_output (test_board.CoordinationTests) ... ok
+test_expired_worker_is_not_silently_reassigned (test_board.CoordinationTests) ... ok
+test_fresh_process_reads_status_as_utf8_on_windows (test_board.CoordinationTests) ... ok
+test_messages_and_claims_survive_coordinator_replacement (test_board.CoordinationTests) ... ok
+test_missing_accepted_evidence_invalidates_verification (test_board.CoordinationTests) ... ok
+test_new_session_can_report_unfinished_and_verified_separately (test_board.CoordinationTests) ... ok
+test_overlapping_paths_block_and_disjoint_paths_can_run (test_board.CoordinationTests) ... ok
+test_preparation_mode_never_dispatches_execution (test_board.CoordinationTests) ... ok
+test_read_packet_has_enforced_budget (test_board.CoordinationTests) ... ok
+test_scope_catches_committed_deletion_and_untracked_addition (test_board.CoordinationTests) ... ok
+test_two_concurrent_claimers_only_one_wins (test_board.CoordinationTests) ... ok
+test_unmerged_commit_cannot_be_accepted_using_mainline_tests (test_board.CoordinationTests) ... ok
+test_added_input_file_invalidates_evidence (test_evidence.EvidenceTests) ... ok
+test_changed_log_invalidates_evidence (test_evidence.EvidenceTests) ... ok
+test_changed_suite_invalidates_old_pass (test_evidence.EvidenceTests) ... ok
+test_check_cannot_change_its_own_inputs (test_evidence.EvidenceTests) ... ok
+test_content_change_invalidates_evidence_even_with_same_commit (test_evidence.EvidenceTests) ... ok
+test_failing_command_preserves_nonzero_exit (test_evidence.EvidenceTests) ... ok
+test_skipped_test_cannot_count_as_pass (test_evidence.EvidenceTests) ... ok
+test_zero_exit_without_tests_is_not_verification (test_evidence.EvidenceTests) ... ok
+test_fake_process_completion_is_durable_without_model_call (test_transport.TransportTests) ... ok
+test_missing_transport_produces_failure_receipt (test_transport.TransportTests) ... ok
+test_preparation_refuses_real_transport_before_side_effects (test_transport.TransportTests) ... ok
+test_timeout_receipt_cannot_be_submitted_even_if_child_exited_zero (test_transport.TransportTests) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 13.670s
+
+OK

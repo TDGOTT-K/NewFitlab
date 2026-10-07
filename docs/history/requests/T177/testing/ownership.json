@@ -1,0 +1,229 @@
+{
+  "production": {
+    "base": "91348d00addd96081930c5e1f23a3bea02920416",
+    "head": "e59ce0f856664efe3466970f2f3aea415788336e",
+    "paths": [
+      "docs/specs/native-imperative-missile-specialization.md",
+      "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectApplication.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectDispatch.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/Declarative/EveDeclarativeEffectModels.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/ImperativeSkills/EveImperativeMissileSpecializations.cs"
+    ],
+    "before": [
+      {
+        "path": "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectApplication.cs",
+        "mode": "100644",
+        "blob": "d4ddeac2e18cfa3a8ef43ea9c1bcda4f7b97d16d"
+      },
+      {
+        "path": "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectDispatch.cs",
+        "mode": "100644",
+        "blob": "abc167206ac738d4fa72a7533edeb1e8376ff0ba"
+      },
+      {
+        "path": "src/NEngine.Admission/NativeFitting/Effects/Declarative/EveDeclarativeEffectModels.cs",
+        "mode": "100644",
+        "blob": "7f0c1f4d07c3cf186df42bbaa596ef2f68b51e08"
+      }
+    ],
+    "after": [
+      {
+        "path": "docs/specs/native-imperative-missile-specialization.md",
+        "mode": "100644",
+        "blob": "e3a8ae978af9b76dc7fd69eef240b9dae2459b04"
+      },
+      {
+        "path": "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectApplication.cs",
+        "mode": "100644",
+        "blob": "099f2caf77d0caf55c88a5c8b94fc07edffa7017"
+      },
+      {
+        "path": "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectDispatch.cs",
+        "mode": "100644",
+        "blob": "2f4acdc1f1ef6fe592e6bda227fe5d60c6b3b9e2"
+      },
+      {
+        "path": "src/NEngine.Admission/NativeFitting/Effects/Declarative/EveDeclarativeEffectModels.cs",
+        "mode": "100644",
+        "blob": "da91b4d6d582b570dd835642fb35d3fd2bac6fef"
+      },
+      {
+        "path": "src/NEngine.Admission/NativeFitting/Effects/ImperativeSkills/EveImperativeMissileSpecializations.cs",
+        "mode": "100644",
+        "blob": "6d451f3ee094748fabba08357aaf8f25b9a66f40"
+      }
+    ]
+  },
+  "independent_tests": {
+    "base": "91348d00addd96081930c5e1f23a3bea02920416",
+    "head": "341236b0ad9594e6af423fb5924d79d33dd608d5",
+    "paths": [
+      "docs/requests/T177/testing/plan.md",
+      "docs/requests/T177/testing/verdict.md",
+      "tests/NEngine.Integration.Tests/NativeFitting/MissileSpecialization/MissileSpecializationBoundaryTests.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/MissileSpecialization/MissileSpecializationChecks.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/MissileSpecialization/MissileSpecializationFixture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/MissileSpecialization/MissileSpecializationHostTests.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/MissileSpecialization/MissileSpecializationIdentity.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/MissileSpecialization/MissileSpecializationReference.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/MissileSpecialization/MissileSpecializationTests.cs"
+    ],
+    "before": [],
+    "after": [
+      {
+        "path": "docs/requests/T177/testing/plan.md",
+        "mode": "100644",
+        "blob": "93a9d34091b9d7ab2b482a0dc75d9a6d5d1ba256"
+      },
+      {
+        "path": "docs/requests/T177/testing/verdict.md",
+        "mode": "100644",
+        "blob": "2b484f1e1133864dca7d9fd8feb31fe9e6ef41b1"
+      },
+      {
+        "path": "tests/NEngine.Integration.Tests/NativeFitting/MissileSpecialization/MissileSpecializationBoundaryTests.cs",
+        "mode": "100644",
+        "blob": "315b21508c57dde56a3c268cd272682a28cb4c69"
+      },
+      {
+        "path": "tests/NEngine.Integration.Tests/NativeFitting/MissileSpecialization/MissileSpecializationChecks.cs",
+        "mode": "100644",
+        "blob": "ee0d38bd40091712b7105a9b69b25ee6ee9d6c03"
+      },
+      {
+        "path": "tests/NEngine.Integration.Tests/NativeFitting/MissileSpecialization/MissileSpecializationFixture.cs",
+        "mode": "100644",
+        "blob": "970fb592118e7e504a229fd3e58b42709d653f1c"
+      },
+      {
+        "path": "tests/NEngine.Integration.Tests/NativeFitting/MissileSpecialization/MissileSpecializationHostTests.cs",
+        "mode": "100644",
+        "blob": "35b288f8810cebcd08dcbaf2486385b242d55ca3"
+      },
+      {
+        "path": "tests/NEngine.Integration.Tests/NativeFitting/MissileSpecialization/MissileSpecializationIdentity.cs",
+        "mode": "100644",
+        "blob": "d66c3016d1f4050321af1a1d4e37d69a1fdcf64b"
+      },
+      {
+        "path": "tests/NEngine.Integration.Tests/NativeFitting/MissileSpecialization/MissileSpecializationReference.cs",
+        "mode": "100644",
+        "blob": "3857aef2f4b56810996af704a4e185306512932c"
+      },
+      {
+        "path": "tests/NEngine.Integration.Tests/NativeFitting/MissileSpecialization/MissileSpecializationTests.cs",
+        "mode": "100644",
+        "blob": "25ecff84f2fd5eafc2f09313d50fabe616c49643"
+      }
+    ]
+  },
+  "actual_combination": {
+    "base": "91348d00addd96081930c5e1f23a3bea02920416",
+    "head": "b66efc68899354435561abf9d19408263d815310",
+    "paths": [
+      "docs/requests/T177/testing/plan.md",
+      "docs/requests/T177/testing/verdict.md",
+      "docs/specs/native-imperative-missile-specialization.md",
+      "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectApplication.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectDispatch.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/Declarative/EveDeclarativeEffectModels.cs",
+      "src/NEngine.Admission/NativeFitting/Effects/ImperativeSkills/EveImperativeMissileSpecializations.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/MissileSpecialization/MissileSpecializationBoundaryTests.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/MissileSpecialization/MissileSpecializationChecks.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/MissileSpecialization/MissileSpecializationFixture.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/MissileSpecialization/MissileSpecializationHostTests.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/MissileSpecialization/MissileSpecializationIdentity.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/MissileSpecialization/MissileSpecializationReference.cs",
+      "tests/NEngine.Integration.Tests/NativeFitting/MissileSpecialization/MissileSpecializationTests.cs"
+    ],
+    "before": [
+      {
+        "path": "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectApplication.cs",
+        "mode": "100644",
+        "blob": "d4ddeac2e18cfa3a8ef43ea9c1bcda4f7b97d16d"
+      },
+      {
+        "path": "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectDispatch.cs",
+        "mode": "100644",
+        "blob": "abc167206ac738d4fa72a7533edeb1e8376ff0ba"
+      },
+      {
+        "path": "src/NEngine.Admission/NativeFitting/Effects/Declarative/EveDeclarativeEffectModels.cs",
+        "mode": "100644",
+        "blob": "7f0c1f4d07c3cf186df42bbaa596ef2f68b51e08"
+      }
+    ],
+    "after": [
+      {
+        "path": "docs/requests/T177/testing/plan.md",
+        "mode": "100644",
+        "blob": "93a9d34091b9d7ab2b482a0dc75d9a6d5d1ba256"
+      },
+      {
+        "path": "docs/requests/T177/testing/verdict.md",
+        "mode": "100644",
+        "blob": "2b484f1e1133864dca7d9fd8feb31fe9e6ef41b1"
+      },
+      {
+        "path": "docs/specs/native-imperative-missile-specialization.md",
+        "mode": "100644",
+        "blob": "e3a8ae978af9b76dc7fd69eef240b9dae2459b04"
+      },
+      {
+        "path": "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectApplication.cs",
+        "mode": "100644",
+        "blob": "099f2caf77d0caf55c88a5c8b94fc07edffa7017"
+      },
+      {
+        "path": "src/NEngine.Admission/NativeFitting/Effects/Application/EveOrdinaryEffectDispatch.cs",
+        "mode": "100644",
+        "blob": "2f4acdc1f1ef6fe592e6bda227fe5d60c6b3b9e2"
+      },
+      {
+        "path": "src/NEngine.Admission/NativeFitting/Effects/Declarative/EveDeclarativeEffectModels.cs",
+        "mode": "100644",
+        "blob": "da91b4d6d582b570dd835642fb35d3fd2bac6fef"
+      },
+      {
+        "path": "src/NEngine.Admission/NativeFitting/Effects/ImperativeSkills/EveImperativeMissileSpecializations.cs",
+        "mode": "100644",
+        "blob": "6d451f3ee094748fabba08357aaf8f25b9a66f40"
+      },
+      {
+        "path": "tests/NEngine.Integration.Tests/NativeFitting/MissileSpecialization/MissileSpecializationBoundaryTests.cs",
+        "mode": "100644",
+        "blob": "315b21508c57dde56a3c268cd272682a28cb4c69"
+      },
+      {
+        "path": "tests/NEngine.Integration.Tests/NativeFitting/MissileSpecialization/MissileSpecializationChecks.cs",
+        "mode": "100644",
+        "blob": "ee0d38bd40091712b7105a9b69b25ee6ee9d6c03"
+      },
+      {
+        "path": "tests/NEngine.Integration.Tests/NativeFitting/MissileSpecialization/MissileSpecializationFixture.cs",
+        "mode": "100644",
+        "blob": "970fb592118e7e504a229fd3e58b42709d653f1c"
+      },
+      {
+        "path": "tests/NEngine.Integration.Tests/NativeFitting/MissileSpecialization/MissileSpecializationHostTests.cs",
+        "mode": "100644",
+        "blob": "35b288f8810cebcd08dcbaf2486385b242d55ca3"
+      },
+      {
+        "path": "tests/NEngine.Integration.Tests/NativeFitting/MissileSpecialization/MissileSpecializationIdentity.cs",
+        "mode": "100644",
+        "blob": "d66c3016d1f4050321af1a1d4e37d69a1fdcf64b"
+      },
+      {
+        "path": "tests/NEngine.Integration.Tests/NativeFitting/MissileSpecialization/MissileSpecializationReference.cs",
+        "mode": "100644",
+        "blob": "3857aef2f4b56810996af704a4e185306512932c"
+      },
+      {
+        "path": "tests/NEngine.Integration.Tests/NativeFitting/MissileSpecialization/MissileSpecializationTests.cs",
+        "mode": "100644",
+        "blob": "25ecff84f2fd5eafc2f09313d50fabe616c49643"
+      }
+    ]
+  }
+}

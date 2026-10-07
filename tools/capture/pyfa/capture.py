@@ -1,0 +1,289 @@
+"""Headless Pyfa v2.68.0 capture. Run setup.ps1 first, then capture.py --all."""
+import argparse
+import builtins
+from collections import defaultdict
+import json
+from pathlib import Path
+import re
+import sys
+import traceback
+import types
+import zipfile
+
+ROOT = Path(__file__).resolve().parents[3]
+DEFAULT_PYFA = r"D:\AI\GPT6\EVE-FitLab\output\audit-reference-pyfa"
+DEFAULT_SDE = r"D:\AI\GPT6\N号引擎\artifacts\sde-research-001\eve-online-static-data-3503375-jsonl.zip"
+DB = ROOT / ".tools/pyfa-venv/eve.db"
+
+
+def bootstrap(source, build):
+    version = (source / "version.yml").read_text(encoding="utf-8").strip().split()[-1]
+    if version != "v2.68.0":
+        raise ValueError(f"Expected Pyfa v2.68.0, got {version}")
+    sys.path.insert(0, str(source))
+    # eos migration imports GUI config only for backup paths; in-memory saveddata needs neither.
+    sys.modules["config"] = types.ModuleType("config")
+    builtins._t = lambda text: text
+    import eos.config
+    eos.config.gamedata_connectionstring = "sqlite:///" + DB.as_posix()
+    eos.config.saveddata_connectionstring = "sqlite:///:memory:"
+    if build:
+        import db_update
+        DB.parent.mkdir(parents=True, exist_ok=True)
+        db_update.DB_PATH = str(DB)
+        db_update.JSON_DIR = str(source / "staticdata")
+        # Reuse verified database on reruns; updater otherwise deletes its DB unconditionally.
+        needed = db_update.db_needs_update()
+        if needed is None:
+            raise FileNotFoundError("Pyfa staticdata/phobos/metadata.0.json is required")
+        if needed:
+            db_update.update_db()
+        return version
+    if not DB.is_file():
+        raise FileNotFoundError("Run tools/capture/pyfa/setup.ps1 first")
+    import eos.db
+    return version
+
+
+def load_sde(path):
+    attrs, known = {}, set()
+    with zipfile.ZipFile(path) as archive:
+        for raw in archive.open("typeDogma.jsonl"):
+            row = json.loads(raw)
+            attrs[row["_key"]] = {a["attributeID"]: a["value"] for a in row.get("dogmaAttributes", [])}
+        # Pyfa merges these invtypes fields into its dogma attribute dictionary.
+        for raw in archive.open("types.jsonl"):
+            row = json.loads(raw)
+            tid = row["_key"]
+            known.add(tid)
+            dest = attrs.setdefault(tid, {})
+            for name, aid in (("mass", 4), ("capacity", 38), ("volume", 161), ("radius", 162)):
+                if name in row:
+                    dest.setdefault(aid, row[name])
+    return attrs, known
+
+
+def parse_fit(case):
+    import eos.db
+    from eos.const import FittingModuleState, FittingSlot
+    from eos.saveddata.booster import Booster
+    from eos.saveddata.character import Character
+    from eos.saveddata.drone import Drone
+    from eos.saveddata.fit import Fit
+    from eos.saveddata.implant import Implant
+    from eos.saveddata.module import Module
+    from eos.saveddata.ship import Ship
+
+    if not case.get("eft"):
+        raise ValueError("missing EFT (eft is null or empty)")
+    if case["skills"] != "all5":
+        raise ValueError("Only all5 skills are supported")
+    lines = case["eft"].strip().splitlines()
+    header = re.fullmatch(r"\[([^,]+),\s*(.*)\]", lines[0].strip())
+    if header is None:
+        raise ValueError("Invalid EFT header")
+
+    input_types = {}
+
+    def item(name):
+        result = eos.db.getItem(name.strip())
+        if result is None:
+            raise ValueError(f"Unknown Pyfa item: {name.strip()}")
+        input_types[result.ID] = result
+        return result
+
+    fit = Fit(Ship(item(header[1])), header[2])
+    fit.character = Character.getAll5()
+    paths = {"ship": fit.ship}
+    counters = defaultdict(int)
+    slots = {FittingSlot.LOW: "low", FittingSlot.MED: "med", FittingSlot.HIGH: "high",
+             FittingSlot.RIG: "rig", FittingSlot.SUBSYSTEM: "sub"}
+    states = {"offline": FittingModuleState.OFFLINE, "online": FittingModuleState.ONLINE,
+              "active": FittingModuleState.ACTIVE, "overload": FittingModuleState.OVERHEATED}
+    used_states = set()
+    for raw in lines[1:]:
+        line = raw.strip()
+        if not line:
+            continue
+        empty = re.fullmatch(r"\[Empty (Low|Med|High|Rig|Subsystem) slot\]", line, re.I)
+        if empty:
+            counters[{"subsystem": "sub"}.get(empty[1].lower(), empty[1].lower())] += 1
+            continue
+        # EFT suffix is honored unless the explicit case.states overrides it.
+        offline = line.lower().endswith(" /offline")
+        if offline:
+            line = line[:-9].rstrip()
+        quantity = re.fullmatch(r"(.+) x(\d+)", line)
+        if quantity:
+            name, count = quantity[1], int(quantity[2])
+        else:
+            name, count = line, 1
+        parts = name.split(",", 1)
+        base = item(parts[0])
+        category = base.category.name
+        if base.isAbyssal:
+            raise ValueError(f"Mutated item lacks base type and mutation values: {base.name}")
+        if category == "Drone":
+            entity, rack, collection = Drone(base), "drone", fit.drones
+            entity.amount = count
+            entity.amountActive = 0
+        elif category == "Implant":
+            is_booster = base.group.name == "Booster"
+            entity = Booster(base) if is_booster else Implant(base)
+            rack, collection = ("booster", fit.boosters) if is_booster else ("implant", fit.implants)
+        elif category in ("Module", "Subsystem"):
+            if quantity:
+                # EFT quantities on modules designate cargo; there is no cargo item path in the schema.
+                continue
+            entity = Module(base)
+            rack, collection = slots[entity.slot], fit.modules
+        elif quantity:
+            continue  # EFT cargo: still included in the data comparison, never fitted.
+        else:
+            raise ValueError(f"Unsupported EFT item category: {base.name} ({category})")
+        path = f"{rack}:{counters[rack]}"
+        counters[rack] += 1
+        if isinstance(entity, Module):
+            state_name = case.get("states", {}).get(path, "offline" if offline else "online")
+            state = states[state_name]
+            if not entity.isValidState(state):
+                raise ValueError(f"Invalid state {state_name} for {path}: {base.name}")
+            entity.state = state
+            if path in case.get("states", {}):
+                used_states.add(path)
+            if len(parts) == 2:
+                charge = item(parts[1])
+                if not entity.isValidCharge(charge):
+                    raise ValueError(f"Incompatible charge at {path}: {charge.name}")
+                entity.charge = charge
+        elif len(parts) != 1:
+            raise ValueError(f"Unexpected charge on {path}")
+        collection.append(entity)
+        if entity not in collection:
+            raise ValueError(f"Pyfa rejected {path}: {base.name}")
+        paths[path] = entity
+    unused = set(case.get("states", {})) - used_states
+    if unused:
+        raise ValueError(f"Unresolved module states: {sorted(unused)}")
+    fit.calculateModifiedAttributes()
+    return fit, paths, input_types
+
+
+def export_attrs(values, ids):
+    # ModifiedAttributeDict.__iter__ includes original and modified, but misses intermediary keys.
+    names = set(values) | set(values._ModifiedAttributeDict__intermediary)
+    return {str(ids[name]): float(values[name]) for name in sorted(names, key=lambda n: ids.get(n, -1))
+            if name in ids and values[name] is not None}
+
+
+def stats(fit):
+    get = fit.ship.getModifiedItemAttr
+    result = {"cpu.used": fit.getItemAttrOnlineSum(fit.modules, "cpu"), "cpu.total": get("cpuOutput"),
+              "pg.used": fit.getItemAttrOnlineSum(fit.modules, "power"), "pg.total": get("powerOutput"),
+              "calibration.used": fit.calibrationUsed, "calibration.total": get("upgradeCapacity"),
+              "cap.capacity": get("capacitorCapacity"), "cap.recharge_s": get("rechargeRate") / 1000,
+              "speed.max": fit.maxSpeed, "align_s": fit.alignTime, "signature": get("signatureRadius"),
+              "lock.range": fit.maxTargetRange, "lock.scanres": get("scanResolution"),
+              "lock.max_targets": fit.maxTargets}
+    for layer, hp in fit.hp.items():
+        result[f"hp.{layer}"] = hp
+        prefix = "" if layer == "hull" else layer
+        for label, suffix in (("em", "Em"), ("thermal", "Thermal"),
+                              ("kinetic", "Kinetic"), ("explosive", "Explosive")):
+            attr = prefix + suffix + "DamageResonance" if prefix else suffix[0].lower() + suffix[1:] + "DamageResonance"
+            result[f"resist.{layer}.{label}"] = 1 - get(attr)
+    from eos.saveddata.damagePattern import DamagePattern
+    fit.damagePattern = DamagePattern.getBuiltinById(-1)  # four equal damage weights
+    result["ehp.omni"] = sum(fit.ehp.values())
+    return {key: float(value) for key, value in result.items() if value is not None}
+
+
+def mismatch(input_types, sde, known, defaults):
+    result = []
+    for tid, base in sorted(input_types.items()):
+        if tid not in known:
+            raise ValueError(f"Type {tid} ({base.name}) missing in SDE")
+        pyfa = {a.ID: a.value for a in base.attributes.values()}
+        other = sde[tid]
+        # Absent attributes use their own database's dogma default, never invented zeroes.
+        for aid in sorted(pyfa.keys() | other.keys()):
+            x = pyfa.get(aid, defaults[0].get(aid))
+            y = other.get(aid, defaults[1].get(aid))
+            if x != y:
+                result.append({"type": tid, "attribute": aid, "pyfa": x, "sde": y})
+    return result
+
+
+def main():
+    sys.stdout.reconfigure(encoding="utf-8")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--pyfa", type=Path, default=Path(DEFAULT_PYFA))
+    parser.add_argument("--sde", type=Path, default=Path(DEFAULT_SDE))
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--all", action="store_true")
+    mode.add_argument("--case", help="Case id without .json")
+    mode.add_argument("--build-db", action="store_true")
+    args = parser.parse_args()
+    version = bootstrap(args.pyfa, args.build_db)
+    if args.build_db:
+        return 0
+    from logbook import FileHandler
+    # Preserve upstream missing-handler diagnostics; eos itself treats such effects as dummy handlers.
+    log = FileHandler(str(DB.parent / "capture-eos.log"), mode="w", level="ERROR", encoding="utf-8")
+    log.push_application()
+    import eos.config
+    import eos.db
+    from eos.gamedata import AttributeInfo
+    definitions = eos.db.get_gamedata_session().query(AttributeInfo).all()
+    ids = {a.name: a.ID for a in definitions}
+    pyfa_defaults = {a.ID: a.defaultValue for a in definitions}
+    sde, known = load_sde(args.sde)
+    with zipfile.ZipFile(args.sde) as archive:
+        sde_defaults = {r["_key"]: r.get("defaultValue")
+                        for r in map(json.loads, archive.open("dogmaAttributes.jsonl"))}
+        metadata = json.loads(archive.open("_sde.jsonl").readline())
+    if metadata.get("buildNumber") != 3503375:
+        raise ValueError(f"Expected SDE build 3503375, got {metadata}")
+    files = sorted((ROOT / "cases/fits").glob("*.json")) if args.all else [ROOT / f"cases/fits/{args.case}.json"]
+    output = ROOT / "cases/ref/pyfa"
+    output.mkdir(parents=True, exist_ok=True)
+    success = failed = different = 0
+    for path in files:
+        dest = output / path.name
+        try:
+            case = json.loads(path.read_text(encoding="utf-8"))
+            if case["id"] != path.stem:
+                raise ValueError("Case id does not match filename")
+            fit, entities, input_types = parse_fit(case)
+            derived = stats(fit)
+            items = {p: export_attrs(e.itemModifiedAttributes, ids) for p, e in entities.items()}
+            items["char"] = {}  # eos has no standalone character attribute dictionary.
+            for p, entity in entities.items():
+                if getattr(entity, "charge", None) is not None and p.startswith(("low:", "med:", "high:")):
+                    items[p + "/charge"] = export_attrs(entity.chargeModifiedAttributes, ids)
+            differences = mismatch(input_types, sde, known, (pyfa_defaults, sde_defaults))
+            data = {"case": case["id"],
+                    "generator": {"tool": "pyfa", "version": version, "data": str(eos.config.gamedata_version)},
+                    "items": items, "stats": derived}
+            if differences:
+                data["dataMismatch"] = differences
+            # Reject NaN/Infinity instead of writing non-JSON or silently clamping reference values.
+            text = json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
+            dest.write_text(text, encoding="utf-8")
+            success += 1
+            different += bool(differences)
+            print(f"OK {path.stem} dataMismatch={len(differences)}", flush=True)
+        except Exception as error:
+            # Per-case failures continue the batch and leave no stale reference from an earlier run.
+            dest.unlink(missing_ok=True)
+            failed += 1
+            print(f"FAIL {path.stem}: {type(error).__name__}: {error}", flush=True)
+            traceback.print_exc(file=sys.stdout)
+    log.pop_application()
+    log.close()
+    print(f"成功数={success} 失败数={failed} 有 dataMismatch 的案例数={different}", flush=True)
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

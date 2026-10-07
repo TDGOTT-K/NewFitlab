@@ -1,0 +1,13 @@
+# Frozen reading windows
+
+Source: src/NEngine.Core/TargetCounts.cs
+Commit: d45e7547f6daba2a9d94707ac30d85b2e60b59c8
+Source SHA-256: 8c2ae73db35526dacc937f1bd3334db8b6d9a699039ea4a9d222c0c154ba1825
+Source Git blob: 3f368eea7e0761c265674f6dee69ec6681b6e5ab
+
+# Lines 14-17
+    public static int Count(double value){
+        if(!double.IsFinite(value)||value is <0 or >100000||Math.Truncate(value)!=value)throw new EngineException("TARGET_COUNT_VALUE","A bounded nonnegative integer target count is required; fractional counts are not silently rounded.");
+        return (int)value;
+    }
+

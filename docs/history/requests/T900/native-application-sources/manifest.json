@@ -1,0 +1,28 @@
+{
+  "schema": "frozen-reading-windows-v1",
+  "sourceCommit": "d45e7547f6daba2a9d94707ac30d85b2e60b59c8",
+  "files": [
+    {
+      "Path": "docs/requests/T900/native-application-sources/eve-fitting.txt",
+      "Source": "src/NEngine.Core/Dogma/EveFitting.cs",
+      "SourceSha256": "e2e514aa649c1547957e8ea673a9acf9b27713d79ac77245732bae566a06ed16",
+      "GitBlob": "26e934078ff1b80c2de4f77cb3894f00c920b731",
+      "Ranges": [
+        {
+          "First": 447,
+          "Last": 692,
+          "Bytes": 23164,
+          "Sha256": "7a7199bd9553de6e1a1e3940cef1280f3440fda4c1b13ff16f88c13b877293be"
+        },
+        {
+          "First": 1033,
+          "Last": 1033,
+          "Bytes": 172,
+          "Sha256": "f20b70187a42a09db251929de567c8250e27e9ce36732b21c46f9d6a57cd705e"
+        }
+      ],
+      "Bytes": 23452,
+      "Sha256": "8369b99857595ac6caaa1efb4c35fcd1a9ad3da268aea277fc147aec8c666dd3"
+    }
+  ]
+}

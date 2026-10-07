@@ -1,0 +1,46 @@
+# 普通应用绑定独立安装前置检查
+
+范围T135：消费T129已审Host闭环和T133独立检查，将三个非数值安装诊断接入现有主路径。
+不绑定数值资格，不构造另一张图，不等待T134，不扩大完整Installation或Resources。
+主控已核当前应用结果/构造真实签名、Prepare和T133结果、冻结安装窗口及已实测参考。
+
+新增CompileWithInstallation(instances, data)，沿同一应用核心接入安装检查；原二参Compile仍保原
+声明/效果检查合同，不让旧纯机制控制因未承诺的安装资格被重新解释。Host普通Prepare改用新增方法，
+不另造服务/图或先Compile再检查。两入口用同一核心，不能复制完整效果分派。
+数据绑定先于任何状态/安装检查，失败结果两项检查均不执行。绑定通过后仍状态验证一次，
+追加EveOrdinaryInstallationValidation.Validate(instances)一次，保原完整检查结果引用。
+应用结果新增可空InstallationValidation；数据绑定失败为null，普通合法调用为原检查对象。
+该对象含同一Instances、全部Slots和Diagnostics；typed DataMissing与冻结安装FitIssue保持区别。
+不复制诊断、重建来源或把失败Slots当可执行Plan。显式Host仍不运行普通应用。
+
+状态首诊断仍最高优先；无状态错误时安装首诊断优先于effect及后置资源/角色错误。
+EveOrdinaryEffectFailure追加Installation，不改DataBinding/Capability/Declaration/State旧值。
+安装Error.Code保首诊断.Code，Path=instances[Origin.InstanceIndex]/installation，CoverageIndex=null。
+仍收齐全部effect coverage/semantic及原状态诊断；任一状态/安装/effect错误均不发布Plan。
+旧SLOT_UNSUPPORTED在线后置错误来源不能盖掉完整安装诊断；该机制自己的coverage/错误仍保留。
+Host沿原ApplicationRejected返回同一应用对象、GraphAdmission和Evaluation/Explanation=null；
+不再调安装检查，不新增Host状态或结果族、JSON/CLI协议。合法输入链条仍一次准入/应用/CompileExpanded。
+
+原应用internal四/五参真实构造均保留；新六参构造接入安装结果，旧重载委托传null。
+新参数不采用可选默认值替换旧签名，Host三/四参构造与旧反射/序列化测试不改。
+五Pending、原状态/来源/事件/边次序与256用户预算保持。本检查成功不证明槽容量、rigSize、
+hardpoint、数量、CPU/PG/calibration或弹药合法；不匹配rigSize输入不能误报完整资格成功。
+
+独立安装诊断已封存参考和T133控制保持；新主路径应验证在线/离线同槽冲突、重复rig离线的完整顺序、
+模块重排/省略index、零/多marker、缺typeDogma，以及状态+安装+effect错误同时存在仍全收且无Plan。
+状态发现与三个安装诊断分别对冻结公开来源；含其他资格错误时保留并单独核，不裁完整参考输出。
+原十二合法图/全部根及两状态拒绝由既有T129完整测试保持，求值/解释和所有原构造兼容继续通过。
+安装前置与效果的此组合顺序是明确的新有界接法，不声称完整Analyze全机制首故障已等价。
+
+写入限定当前两应用文件、Host/Static/Ordinary/EveOrdinaryStaticService.cs、独立Installation测试、
+native-ordinary-installation-binding规格及requests/T135；不改其他Host实现、Graph或T133/T134源码。
+另精确允许OrdinaryBoundaryTests.cs中FullGraphFaultCannotBeHiddenByUnknownRoot的合成四模块输入
+声明不同slotIndex，保原ID/metadata/图构造缺陷、未知根和全部GraphRejected断言；原控制未承诺
+安装有效，默认全slot0会被新前置占位拒绝。不得删除该控制或把Graph错误断言改为安装错误。
+其他旧纯机制测试沿原Compile不改；新增回归证明老API保原行为、新Host拒绝实际安装错误。
+同类精确允许OrdinaryFaultTests.cs的PilotFormulaFaultUsesTheSameExplanationAndOriginalTrigger：
+先取得原PilotDamageFixture.Request，在该方法两模块分别声明slotIndex=0/1，fixture与Host同时消费
+同一request；保scalar=0/-1、原FormulaDomain/位置/成功前缀/未计算后缀/101触发与全部断言。
+不改共享PilotDamageFixture或冻结数据，不绕过安装，不把故障预期改成ApplicationRejected。
+原76项定向74过/2失败回执保留。新增允许路径不重写原launch task_spec/指纹；本树旧scope保留，
+按主线当前任务授权独立核worker差分，不能为通过旧本树scope私改其任务图或原返回身份。
