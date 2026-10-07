@@ -1,5 +1,6 @@
 using NEngine.Kernel.Determinism;
 using NEngine.Kernel.Runtime;
+using NEngine.Rules.Eve.Combat.Space;
 
 namespace NEngine.Rules.Eve.Combat;
 
@@ -43,7 +44,8 @@ public sealed class ShipDefinition
     internal ShipDefinition(string id, string team, Vec3 position, Vec3 velocity,
         double signatureRadius, double lockRange, double damageTakenMultiplier,
         RechargeDefinition capacitor, double capacitorAmount, RechargeDefinition shieldRecharge,
-        LayerDefinition shield, LayerDefinition armor, LayerDefinition hull, int[] lockedTargets)
+        LayerDefinition shield, LayerDefinition armor, LayerDefinition hull, int[] lockedTargets,
+        MotionDefinition? motion)
     {
         Id = id;
         Team = team;
@@ -59,6 +61,7 @@ public sealed class ShipDefinition
         Armor = armor;
         Hull = hull;
         this.lockedTargets = lockedTargets;
+        Motion = motion;
     }
 
     public string Id { get; }
@@ -75,6 +78,7 @@ public sealed class ShipDefinition
     public LayerDefinition Armor { get; }
     public LayerDefinition Hull { get; }
     public ReadOnlySpan<int> LockedTargets => lockedTargets;
+    public MotionDefinition? Motion { get; }
 }
 
 public readonly record struct RechargeDefinition(double Capacity, double RechargeSeconds);

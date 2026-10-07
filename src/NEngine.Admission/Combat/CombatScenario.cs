@@ -1,3 +1,4 @@
+using NEngine.Dogma.Fit;
 using NEngine.Rules.Eve.Combat;
 
 namespace NEngine.Admission.Combat;
@@ -13,7 +14,12 @@ public sealed record CombatShipInput(
     double SignatureRadius, double LockRange, double DamageTakenMultiplier,
     double CapacitorCapacity, double CapacitorRechargeSeconds, double Capacitor,
     double ShieldRechargeSeconds, CombatLayerInput Shield, CombatLayerInput Armor, CombatLayerInput Hull,
-    IReadOnlyList<string> LockedTargets, IReadOnlyList<CombatModuleInput> Modules);
+    IReadOnlyList<string> LockedTargets, IReadOnlyList<CombatModuleInput> Modules,
+    CombatMotionInput? Motion = null);
+
+/// <summary>Compiled fitting and desired velocity as a fraction of settled maximum speed.
+/// A zero vector brakes; a unit vector requests full speed in that direction.</summary>
+public sealed record CombatMotionInput(CompiledFit Fit, Vec3 Thrust);
 
 public sealed record CombatLayerInput(double Capacity, double Hitpoints, DamageVector Resonances);
 

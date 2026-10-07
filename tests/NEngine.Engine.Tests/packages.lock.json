@@ -163,6 +163,13 @@
           "xunit.v3.runner.common": "[3.2.2]"
         }
       },
+      "nengine.admission": {
+        "type": "Project",
+        "dependencies": {
+          "NEngine.Kernel": "[0.1.0, )",
+          "NEngine.Rules.Eve": "[0.1.0, )"
+        }
+      },
       "nengine.data": {
         "type": "Project"
       },
@@ -175,6 +182,13 @@
       },
       "nengine.kernel": {
         "type": "Project"
+      },
+      "nengine.rules.eve": {
+        "type": "Project",
+        "dependencies": {
+          "NEngine.Dogma": "[0.1.0, )",
+          "NEngine.Kernel": "[0.1.0, )"
+        }
       },
       "nengine.world": {
         "type": "Project",
