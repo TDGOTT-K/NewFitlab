@@ -139,7 +139,8 @@ public static class CombatBenchmark
         Console.WriteLine($"sde_build={data.Build} sde_source_sha256={data.SourceSha256}");
         Console.WriteLine($"machine={Environment.MachineName} os={RuntimeInformation.OSDescription} " +
             $"architecture={RuntimeInformation.ProcessArchitecture} processors={Environment.ProcessorCount} " +
-            $"runtime={RuntimeInformation.FrameworkDescription} server_gc={System.Runtime.GCSettings.IsServerGC}");
+            $"runtime={RuntimeInformation.FrameworkDescription} server_gc={System.Runtime.GCSettings.IsServerGC} " +
+            $"gc_latency={System.Runtime.GCSettings.LatencyMode}");
         var cpu = Environment.GetEnvironmentVariable("PROCESSOR_IDENTIFIER") ?? "see runner inventory";
         Console.WriteLine($"cpu={cpu}");
         Type[] types = [typeof(CombatBenchmark), typeof(Simulation), typeof(CombatAdmission),

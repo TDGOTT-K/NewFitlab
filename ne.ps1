@@ -80,7 +80,24 @@ try {
         -p:RestoreLockedMode=true -p:UseSharedCompilation=false
       if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       Write-Output "sdk=$((& $exe --version).Trim()) engine_commit=$((& git rev-parse HEAD).Trim())"
-      & $exe src/NEngine.Cli/bin/Release/net10.0/NEngine.Cli.dll combat-benchmark @Rest
+      $benchmarkStart=[System.Diagnostics.ProcessStartInfo]::new($exe)
+      $benchmarkStart.UseShellExecute=$false
+      $benchmarkStart.CreateNoWindow=$true
+      $benchmarkStart.RedirectStandardOutput=$true
+      $benchmarkStart.RedirectStandardError=$true
+      $benchmarkStart.ArgumentList.Add('src/NEngine.Cli/bin/Release/net10.0/NEngine.Cli.dll')
+      $benchmarkStart.ArgumentList.Add('combat-benchmark')
+      foreach ($argument in $Rest) { $benchmarkStart.ArgumentList.Add($argument) }
+      # Benchmark-only: avoid background-GC counter tail artifacts; https://github.com/dotnet/runtime/issues/134724
+      $benchmarkStart.Environment['DOTNET_gcConcurrent']='0'
+      $benchmarkProcess=[System.Diagnostics.Process]::Start($benchmarkStart)
+      $benchmarkOutput=$benchmarkProcess.StandardOutput.ReadToEndAsync()
+      $benchmarkError=$benchmarkProcess.StandardError.ReadToEndAsync()
+      $benchmarkProcess.WaitForExit()
+      Write-Output $benchmarkOutput.GetAwaiter().GetResult()
+      [Console]::Error.Write($benchmarkError.GetAwaiter().GetResult())
+      $LASTEXITCODE=$benchmarkProcess.ExitCode
+      $benchmarkProcess.Dispose()
     }
     'check' {
       # Every case against the references; see docs/ARCHITECTURE.md section 9.
