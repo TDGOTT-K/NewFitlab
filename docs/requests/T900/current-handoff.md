@@ -25,7 +25,17 @@ T196 remaining2 runner2c70f916/metadata8c0415c6增量review PASS，effectivefaf3
 runnerSHA40bbeb99/347lines/max118/ASTPASS，实际binder接受faf拒旧2d422，strict2missing/malformed/
 failed/count1或6/多TRX拒；原48PASS fullreceiptSHA/原relatedTRX与排除/五binary复用均核合，无C#变更。
 live126288624B+shared64run64stop/1MiBplanning=261554928B，余6880528B，launch动态测不足停；
-不重build/discovery/旧48PASS/failed22436。实际新结果尚未消费，Boundary66/Host14/197native/stagehold。
+remaining2已消费：execution8c0415c6/testef099ab7/metadata d72856ce/effectivefaf33f64，原receipt/
+TRX/log/source五binarySame/slot774ccfinished/errornull独立核strict2/2PASS9.391s/exit0/non-timeout。
+两exact原familyFact/hull640与原48PASS disjoint，50distinctNatural分轮PASS，不130/accept；原两FAIL保。
+runtime/store0，launch126288624+log638/TRX4892/receipt20562=126314716B，metadata后closed126317351B。
+receiptSHAf419ac04/log243bf2d0/TRX31969edb，capture/quota/cancel未触，不重旧结果。
+当前AO1仅Boundary原Complete_signature_precedes_bad_source_value(field=name) exact1条件grant；
+卡/native_scope前瞻owner3/原树/写域不扩，复用4d1/f3b09，tasklocal精准runner/discovery与controlledinputstore/
+raw31 fullsealedlock/contentkey/definitionsunits/type补充/共享store和新ZIP费/失败预算增量review后一次。
+carry126317351+全部新prep/64sharedrun64stop/1MiBplanning/256累计/120s/free1GiB，store纳入sharedrun
+而非额外case64，实测fits才执行，不reset/抬guard；49MB历史fail非hardbound，不retry。
+OtherBoundary65/Host14/197native/stagehold，未审新sample不engine，不冒66已开。
 
 T196 affected22436有效scope2d422bfc9ac93cd028b6a5c0115442c31db750f2已消费，卡/native_scope
 仅此原hull一例/owner3/原author/原write不扩，JSON/schema/path/directhandoff静态PASS。
