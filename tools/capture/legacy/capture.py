@@ -1,0 +1,258 @@
+"""Capture cases/README.md references using the unchanged legacy CLI (Python standard library).
+
+Run: python tools/capture/legacy/capture.py
+Builds the frozen commit in the legacy repository's ignored artifacts directory. --cli requires
+--commit for an existing build. The default commit is pinned even if the ignored oracle record moves.
+Raw CLI outputs and failures remain in the printed artifacts directory; failed cases have no reference.
+--reuse-capture reuses verified raw outputs from a previous run, retrying missing CLI results.
+"""
+
+import argparse
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor, as_completed
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import tarfile
+import tempfile
+
+
+ROOT = Path(__file__).resolve().parents[3]
+LEGACY = Path("D:/AI/GPT6/N号引擎-维护-0.201-r45")
+# Read from D:/AI/Workspaces/NewFitlab/oracle/ORACLE.json when this card was started.
+FROZEN_COMMIT = "53ac75391ce1673a2fb591e676a351d10ef51c26"
+METRICS = {
+    "cpu.used": "resources.cpu.used", "cpu.total": "resources.cpu.capacity",
+    "pg.used": "resources.powergrid.used", "pg.total": "resources.powergrid.capacity",
+    "calibration.used": "resources.calibration.used",
+    "calibration.total": "resources.calibration.capacity",
+    "ehp.omni": "defense.effectiveHitpoints",
+    "cap.capacity": "capacitorRecharge.capacity",
+    "cap.recharge_s": "capacitorRecharge.nominalRechargeSeconds",
+    "speed.max": "motion.maximumSpeedMetersPerSecond",
+    "align_s": "motion.fromRestTo75PercentSeconds", "signature": "signatureRadiusMeters",
+    "lock.range": "lockingRangeMeters", "lock.scanres": "scanResolution",
+    "lock.max_targets": "targetCountLimits.maximum",
+}
+for layer in ("shield", "armor", "hull"):
+    METRICS[f"hp.{layer}"] = f"defense.layers.{layer}.hitpoints"
+    for damage in ("em", "thermal", "kinetic", "explosive"):
+        METRICS[f"resist.{layer}.{damage}"] = f"defense.layers.{layer}.resonances.{damage}"
+
+
+def read(path):
+    return json.loads(path.read_text(encoding="utf-8-sig"))
+
+
+def save(path, value):
+    path.write_text(json.dumps(value, ensure_ascii=False, allow_nan=False, indent=2) + "\n", encoding="utf-8")
+
+
+def run(command, cwd, env=None):
+    result = subprocess.run(command, cwd=cwd, env=env, capture_output=True, timeout=300)
+    if result.returncode:
+        message = (result.stderr + result.stdout).decode("utf-8-sig", "replace").strip()
+        raise RuntimeError(message)
+    return result.stdout.decode("utf-8-sig")
+
+
+def build(args, dotnet, env, work):
+    commit = args.commit or FROZEN_COMMIT
+    commit = run(["git", "rev-parse", f"{commit}^{{commit}}"], args.legacy_root).strip()
+    if args.cli:
+        return args.cli.resolve(), commit
+    archive = work / "source.tar"
+    run(["git", "archive", "--format=tar", f"--output={archive}", commit,
+         "src", "Directory.Build.props", "global.json", "NuGet.Config", "tests/fixtures"], args.legacy_root)
+    source = work / "source"
+    source.mkdir()
+    with tarfile.open(archive) as stream:
+        for member in stream.getmembers():
+            if not (source / member.name).resolve().is_relative_to(source) or not (member.isfile() or member.isdir()):
+                raise ValueError("SOURCE_ARCHIVE: unexpected path or link in git archive")
+        stream.extractall(source)
+    output = work / "build"
+    log = run([str(dotnet), "build", str(source / "src/NEngine.Cli/NEngine.Cli.csproj"),
+               "-c", "Release", "-m:1", "--artifacts-path", str(output),
+               "-p:UseSharedCompilation=false", "-nr:false"], args.legacy_root, env)
+    (work / "build.log").write_text(log, encoding="utf-8")
+    return output / "bin/NEngine.Cli/release/NEngine.Cli.dll", commit
+
+
+def tables(data):
+    # Used only to identify paths and enumerate all *published* skills, never to calculate values.
+    def load(name):
+        with (data / f"{name}.jsonl").open(encoding="utf-8") as stream:
+            return {row["_key"]: row for row in map(json.loads, stream)}
+    types, groups, dogma = load("types"), load("groups"), load("typeDogma")
+    skills = {str(t): 5 for t, row in types.items()
+              if row.get("published") and groups[row["groupID"]]["categoryID"] == 16}
+    racks = {}
+    for t, row in dogma.items():
+        slots = [e["effectID"] for e in row.get("dogmaEffects", []) if e["effectID"] in (11, 12, 13, 2663)]
+        if len(slots) == 1:
+            racks[t] = {11: "low", 12: "high", 13: "med", 2663: "rig"}[slots[0]]
+    return skills, racks
+
+
+def paths(fit, racks):
+    # Native module identities use EFT line numbers; counters must ignore empty slot placeholders.
+    result = {"ship": "ship", "pilot": "char"}
+    counters = Counter()
+    module_paths = {}
+    for item in fit["items"]:
+        rack = racks[item["typeId"]]
+        path = f"{rack}:{counters[rack]}"
+        counters[rack] += 1
+        module_paths[path] = item
+        result["module." + item["id"]] = path
+        if item.get("chargeTypeId") is not None:
+            result["charge." + item["id"]] = path + "/charge"
+    for collection, prefix, label in (("subsystems", "subsystem.", "sub"),
+                                      ("implants", "implant.", "implant"), ("boosters", "booster.", "booster")):
+        for index, item in enumerate(fit[collection]):
+            result[prefix + item["id"]] = f"{label}:{index}"
+    drone_groups = {}
+    for item in fit["drones"]:
+        # One group per EFT line, not one per type: repeated same-type lines remain distinct.
+        line = item["id"].rsplit("-", 1)[0]
+        index = drone_groups.setdefault(line, len(drone_groups))
+        result["drone." + item["id"]] = f"drone:{index}"
+    if fit["fighters"]:
+        raise ValueError("FIGHTER_PATH_UNDEFINED: README does not define fighter paths")
+    return result, module_paths
+
+
+def capture(case_path, args, cli, dotnet, env, work, generator, source_tables):
+    case = read(case_path)
+    if not isinstance(case.get("eft"), str) or not case["eft"].strip():
+        raise ValueError("NO_EFT: case EFT is null or empty")
+    if case["skills"] != "all5" or case["id"] != case_path.stem:
+        raise ValueError("CASE_FORMAT: expected filename id and all5 skills")
+    directory = work / case["id"]
+    directory.mkdir()
+    text = directory / "source.eft"
+    text.write_text(case["eft"], encoding="utf-8")
+
+    def command(name, *options):
+        output = directory / (name + ".json")
+        if args.reuse_capture:
+            previous = args.reuse_capture / case["id"]
+            cached = previous / output.name
+            if cached.is_file():
+                if (previous / "source.eft").read_text(encoding="utf-8") != case["eft"]:
+                    raise ValueError("CACHE_INPUT: EFT differs from the previous capture")
+                if name == "sde-fit" and read(previous / "fit-all5.json") != read(directory / "fit-all5.json"):
+                    raise ValueError("CACHE_INPUT: native fit differs from the previous capture")
+                value = read(cached)
+                save(output, value)
+                return value
+        run([str(dotnet), str(cli), name, "--data", str(args.data), *map(str, options),
+             "--out", str(output)], args.legacy_root, env)
+        return read(output)
+
+    imported = command("sde-eft-import", "--id", case["id"], "--text", text)
+    if imported["state"] != "converted" or not imported.get("fit"):
+        raise ValueError("EFT_REJECTED: " + json.dumps(imported["issues"], ensure_ascii=False))
+    skills, racks = source_tables
+    fit = imported["fit"]
+    fit["skills"] = skills
+    native_paths, modules = paths(fit, racks)
+    for path, state in case.get("states", {}).items():
+        if path not in modules or state not in ("offline", "online", "active", "overload"):
+            raise ValueError(f"MODULE_STATE: unsupported {path}={state}")
+        modules[path].update(online=state != "offline", active=state in ("active", "overload"),
+                             overheated=state == "overload")
+    fit_path = directory / "fit-all5.json"
+    save(fit_path, fit)
+    analysis = command("sde-fit", "--fit", fit_path)
+    if not analysis["staticCoverageComplete"]:
+        blockers = [c for c in analysis["coverage"] if c["status"] == "unsupported_static"]
+        raise ValueError("STATIC_INCOMPLETE: " + json.dumps(blockers, ensure_ascii=False))
+    # sde-fit invokes EvaluateAll: explicit typeDogma attributes, mass/volume/capacity and
+    # every modified target. Keep only traces computed by that evaluator; do not fill defaults.
+    # Installation issues do not invalidate a complete numerical capture of legacy behavior.
+    items = {path: {} for path in native_paths.values()}
+    for trace in analysis["attributes"].values():
+        native, attr = trace["key"].rsplit("/", 1)
+        if native not in native_paths:
+            continue
+        values = items[native_paths[native]]
+        value = float(trace["value"])
+        if attr in values and values[attr] != value:
+            raise ValueError("DRONE_GROUP_ATTRIBUTES: group members have different attributes")
+        values[attr] = value
+    if any(not values for values in items.values()):
+        raise ValueError("ITEM_ATTRIBUTES_MISSING: expected item has no evaluated attributes")
+    stats = {}
+    for name, metric in METRICS.items():
+        reading = analysis["metricReadouts"]["readings"].get(metric)
+        if reading and reading["state"] == "available":
+            value = float(reading["value"])
+            stats[name] = 1.0 - value if name.startswith("resist.") else value
+    reference = {"case": case["id"], "generator": generator, "items": items, "stats": stats}
+    save(args.output / f"{case['id']}.json", reference)
+    return case["id"]
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--legacy-root", type=Path, default=LEGACY)
+    parser.add_argument("--data", type=Path)
+    parser.add_argument("--cli", type=Path)
+    parser.add_argument("--commit")
+    parser.add_argument("--reuse-capture", type=Path)
+    parser.add_argument("--output", type=Path, default=ROOT / "cases/ref/legacy")
+    parser.add_argument("--workers", type=int, default=4)
+    args = parser.parse_args()
+    previous = None
+    if args.reuse_capture:
+        args.reuse_capture = args.reuse_capture.resolve()
+        previous = read(args.reuse_capture / "capture.json")
+        args.cli = args.cli or args.reuse_capture / "build/bin/NEngine.Cli/release/NEngine.Cli.dll"
+        args.commit = args.commit or previous["generator"]["version"]
+    if (args.cli and not args.commit) or args.workers < 1:
+        parser.error("--cli requires --commit; --workers must be positive")
+    args.legacy_root = args.legacy_root.resolve()
+    args.data = (args.data or args.legacy_root / "artifacts/sde-mutation-index-002").resolve()
+    args.output = args.output.resolve()
+    args.output.mkdir(parents=True, exist_ok=True)
+    if any(args.output.iterdir()):
+        parser.error("output directory must be empty; preserve earlier captures in a separate directory")
+    work = Path(tempfile.mkdtemp(prefix="s2-legacy-", dir=args.legacy_root / "artifacts"))
+    print(f"Raw capture: {work}", flush=True)
+    dotnet = args.legacy_root / ".tools/dotnet/dotnet.exe"
+    env = dict(os.environ, DOTNET_ROOT=str(dotnet.parent), DOTNET_CLI_TELEMETRY_OPTOUT="1", DOTNET_NOLOGO="1")
+    # Bound each child GC heap on shared Windows hosts; concurrency must not exhaust commit memory.
+    env["DOTNET_GCHeapHardLimit"] = "30000000"
+    cli, commit = build(args, dotnet, env, work)
+    manifest = read(args.data / "manifest.json")
+    if manifest["source"]["buildNumber"] != 3503375:
+        raise ValueError("SDE_BUILD: expected 3503375")
+    generator = {"tool": "legacy", "version": commit, "data": "3503375",
+                 "coreDllSha256": hashlib.sha256((cli.parent / "NEngine.Core.dll").read_bytes()).hexdigest(),
+                 "sourceSha256": manifest["source"]["sha256"]}
+    if previous and generator != previous["generator"]:
+        raise ValueError("CACHE_GENERATOR: commit, DLL or SDE differs from the previous capture")
+    source_tables = tables(args.data)
+    failures, successes = [], []
+    with ThreadPoolExecutor(max_workers=args.workers) as pool:
+        jobs = {pool.submit(capture, p, args, cli, dotnet, env, work, generator, source_tables): p
+                for p in sorted((ROOT / "cases/fits").glob("*.json"))}
+        for job in as_completed(jobs):
+            case = jobs[job].stem
+            try:
+                successes.append(job.result())
+                print(f"OK {case} ({len(successes) + len(failures)}/{len(jobs)})", flush=True)
+            except (ValueError, RuntimeError, subprocess.TimeoutExpired, OSError, KeyError) as error:
+                failures.append({"case": case, "reason": str(error)})
+                print(f"FAIL {case}: {error}", flush=True)
+    save(work / "failures.json", sorted(failures, key=lambda f: f["case"]))
+    save(work / "capture.json", {"generator": generator, "successes": sorted(successes), "failures": failures})
+    print(f"成功数：{len(successes)}，失败数：{len(failures)}", flush=True)
+
+
+if __name__ == "__main__":
+    main()
