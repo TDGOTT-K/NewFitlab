@@ -75,6 +75,12 @@ try {
       if ($LASTEXITCODE -eq 0) { & $exe tools/NEngine.Check/bin/Release/net10.0/NEngine.Check.dll @Rest }
     }
     'data' {
+      if ($Rest.Count -gt 0 -and $Rest[0] -eq 'coverage') {
+        if ($Rest.Count -gt 2) { throw 'Usage: ./ne.ps1 data coverage [out.json]' }
+        $coverageOut = if ($Rest.Count -eq 2) { $Rest[1] } else { 'artifacts/effects-coverage.json' }
+        & $exe run --project tools/NEngine.DataTool -c Release -- coverage $coverageOut
+        break
+      }
       # SDE zip -> .cache/static/<build>.bin, and current.bin pointing at it. Zip from NENGINE_SDE_ZIP or downloaded.
       $lock = Get-Content data/source-lock.json -Raw | ConvertFrom-Json
       $zip = $env:NENGINE_SDE_ZIP

@@ -1,0 +1,81 @@
+using NEngine.Data;
+using NEngine.Data.Export;
+using NEngine.Dogma.Fit;
+using Xunit;
+
+namespace NEngine.Engine.Tests;
+
+public sealed class EffectCoverageTests
+{
+    [Fact]
+    public void InventoryContainsEveryUsedEffectOnceWithExactlyItsPublishedFittingTypes()
+    {
+        int[] categories = [6, 7, 8, 16, 18, 20, 32, 65, 66, 87];
+        var expected = new SortedDictionary<int, SortedSet<int>>();
+        foreach (var type in Shared.Data.Types)
+        {
+            if (!type.Published || !categories.Contains(type.CategoryId)) continue;
+            foreach (var effect in Shared.Data.TypeEffects(type))
+            {
+                if (!expected.TryGetValue(effect.EffectId, out var types)) expected.Add(effect.EffectId, types = []);
+                types.Add(type.TypeId);
+            }
+        }
+        var entries = EffectCoverage.Generate(Shared.Data);
+        Assert.Equal(2832, entries.Count); // Full pinned SDE, including structures and structure modules.
+        Assert.Equal(expected.Keys, entries.Select(e => e.EffectId));
+        foreach (var entry in entries)
+        {
+            Assert.Equal(expected[entry.EffectId], entry.TypeIds);
+            Assert.Equal(Shared.Data.Name(Shared.Data.Effect(entry.EffectId)), entry.Name);
+            Assert.False(string.IsNullOrWhiteSpace(entry.Reason));
+        }
+    }
+
+    [Theory]
+    [InlineData(21, EffectCoverageCategory.Generic)] // shieldCapacityBonusOnline
+    [InlineData(16, EffectCoverageCategory.Handler)] // online is active, but already has a handler
+    [InlineData(1730, EffectCoverageCategory.Handler)] // droneDmgBonus
+    [InlineData(6731, EffectCoverageCategory.Handler)] // Afterburner
+    [InlineData(11, EffectCoverageCategory.Marker)] // low slot
+    [InlineData(132, EffectCoverageCategory.Marker)] // skill profile replaces operation 9
+    [InlineData(4, EffectCoverageCategory.Runtime)] // shield repair cycles
+    [InlineData(6848, EffectCoverageCategory.Runtime)] // target modifiers and EffectStopper
+    [InlineData(4928, EffectCoverageCategory.Gap)] // adaptive armor hardener has no handler
+    [InlineData(6732, EffectCoverageCategory.Gap)] // warfare link bonuses need special handling
+    public void RepresentativeEffectsExposeRealSupport(int id, EffectCoverageCategory expected)
+    {
+        var entries = EffectCoverage.Generate(Shared.Data);
+        Assert.Equal(expected, Assert.Single(entries, e => e.EffectId == id).Category);
+    }
+
+    [Fact]
+    public void UnsupportedModifiersAndUnknownEffectsAreNeverGenericOrMarkers()
+    {
+        var modifier = Shared.Data.Modifiers(Shared.Data.Effect(21))[0];
+        Assert.Equal(EffectCoverageCategory.Gap,
+            ModifierSupport.Classify(modifier with { Func = (ModifierFunc)255 }, out _));
+        Assert.Equal(EffectCoverageCategory.Gap,
+            ModifierSupport.Classify(modifier with { Operation = 9 }, out _));
+        Assert.Equal(EffectCoverageCategory.Gap,
+            ModifierSupport.Classify(modifier with { Domain = (ModifierDomain)255 }, out _));
+        var unknown = Shared.Data.Effect(11) with { EffectId = -1 };
+        Assert.Equal(EffectCoverageCategory.Gap, EffectCoverage.Classify(Shared.Data, unknown, out _));
+        var unhandled = Shared.Data.Effect(132) with { EffectId = -1 };
+        Assert.Equal(EffectCoverageCategory.Gap, EffectCoverage.Classify(Shared.Data, unhandled, out var reason));
+        Assert.Contains("operation 9", reason);
+    }
+
+    [Fact]
+    public void JsonExportIsByteReproducibleAndIdentifiesTheSource()
+    {
+        using var first = new MemoryStream();
+        using var second = new MemoryStream();
+        EffectCoverageJson.Write(first, Shared.Data, EffectCoverage.Generate(Shared.Data));
+        EffectCoverageJson.Write(second, Shared.Data, EffectCoverage.Generate(Shared.Data));
+        Assert.Equal(first.ToArray(), second.ToArray());
+        var text = System.Text.Encoding.UTF8.GetString(first.ToArray());
+        Assert.Contains(Shared.Data.SourceSha256, text);
+        Assert.Contains("\"build\": 3503375", text);
+    }
+}
