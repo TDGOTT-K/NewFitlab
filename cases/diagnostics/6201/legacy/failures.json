@@ -1,0 +1,6 @@
+[
+  {
+    "case": "reaper-avatar-active",
+    "reason": "STATIC_INCOMPLETE: [{\"sourceId\": \"module.eft-17\", \"effectId\": 6201, \"name\": \"doomsdaySlash\", \"status\": \"unsupported_static\", \"reason\": \"IMPERATIVE_EFFECT_ADAPTER_MISSING\", \"matchedTargets\": null}]"
+  }
+]

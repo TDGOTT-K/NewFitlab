@@ -1,0 +1,9 @@
+{
+  "id": "reaper-leviathan-online",
+  "source": "zkillboard_inferred_fit, kb-representative-fits-v1, https://zkillboard.com/fits/detail/4ab5d5874206ccdc/; #24 controlled complete kb-3764 variant: high:0 weapon replaced only",
+  "eft": "[Leviathan, Ary Todako's Leviathan]\nCaldari Navy Power Diagnostic System\nCaldari Navy Power Diagnostic System\nCaldari Navy Power Diagnostic System\nCaldari Navy Power Diagnostic System\nShadow Serpentis Damage Control\n\n50000MN Microwarpdrive II\nCONCORD Capital Shield Extender\nCONCORD Capital Shield Extender\nCONCORD Capital Shield Extender\nPith X-Type EM Shield Hardener\nPithum A-Type Multispectrum Shield Hardener\nPithum A-Type Multispectrum Shield Hardener\nCapital Capacitor Booster II,Navy Cap Booster 3200\n\n'Cold Wind' Kinetic Reaper\nCaldari Navy Cloaking Device\nCaldari Phenomena Generator\nXL Cruise Missile Launcher II,Scourge Fury XL Cruise Missile\nXL Cruise Missile Launcher II,Scourge Fury XL Cruise Missile\nXL Cruise Missile Launcher II,Scourge Fury XL Cruise Missile\nXL Cruise Missile Launcher II,Scourge Fury XL Cruise Missile\nXL Cruise Missile Launcher II,Scourge Fury XL Cruise Missile\n\nCapital Core Defense Field Extender II\nCapital Core Defense Field Extender II\nCapital Core Defense Field Extender II",
+  "skills": "all5",
+  "states": {
+    "high:0": "online"
+  }
+}

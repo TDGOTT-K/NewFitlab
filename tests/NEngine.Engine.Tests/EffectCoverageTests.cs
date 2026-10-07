@@ -42,6 +42,7 @@ public sealed class EffectCoverageTests
     [InlineData(11, EffectCoverageCategory.Marker)] // low slot
     [InlineData(132, EffectCoverageCategory.Marker)] // skill profile replaces operation 9
     [InlineData(4, EffectCoverageCategory.Runtime)] // shield repair cycles
+    [InlineData(6201, EffectCoverageCategory.Runtime)] // Reaper firing and timed self restrictions unimplemented
     [InlineData(6848, EffectCoverageCategory.Runtime)] // target modifiers and EffectStopper
     [InlineData(4928, EffectCoverageCategory.Handler)] // initial static armor only; no runtime adaptation
     [InlineData(6719, EffectCoverageCategory.Runtime)] // PANIC source/recipient gameplay unimplemented
