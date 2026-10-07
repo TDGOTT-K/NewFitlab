@@ -6,7 +6,7 @@ using System.Text.Json;
 namespace NEngine.Data;
 
 /// <summary>Bounded full-library load gate; each sample owns newly deserialized tables and indexes.</summary>
-public static class StaticLoadBenchmark
+internal static class StaticLoadBenchmark
 {
     public const double MaximumMilliseconds = 1000;
     private const int Samples = 5;
