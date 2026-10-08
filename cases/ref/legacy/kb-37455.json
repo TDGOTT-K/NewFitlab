@@ -954,6 +954,8 @@
     "resist.hull.kinetic": 0.0,
     "resist.hull.explosive": 0.0,
     "dps.turret": 0.0,
-    "volley.turret": 0.0
+    "volley.turret": 0.0,
+    "dps.missile": 0.0,
+    "volley.missile": 0.0
   }
 }

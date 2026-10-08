@@ -57,6 +57,9 @@ internal static class FitStats
         TurretOutput(fit, items, out var dps, out var volley);
         stats["dps.turret"] = dps;
         stats["volley.turret"] = volley;
+        MissileOutput(fit, items, out dps, out volley);
+        stats["dps.missile"] = dps;
+        stats["volley.missile"] = volley;
         return stats;
     }
 
@@ -73,6 +76,27 @@ internal static class FitStats
             var module = items[item.Path!];
             var charge = items[fit.Items[item.Other].Path!];
             var damage = module[64] * (charge.GetValueOrDefault(114) + charge.GetValueOrDefault(116)
+                + charge.GetValueOrDefault(117) + charge.GetValueOrDefault(118));
+            volley += damage;
+            dps += damage / (module[51] / 1000);
+        }
+    }
+
+    private static void MissileOutput(CompiledFit fit,
+        IReadOnlyDictionary<string, Dictionary<int, double>> items, out double dps, out double volley)
+    {
+        dps = 0;
+        volley = 0;
+        foreach (var item in fit.Items)
+        {
+            // Conventional SDE missile launcher groups, including rockets, rapid and XL launchers.
+            if (item.Kind != ItemKind.Module || item.GroupId is not
+                (506 or 507 or 508 or 509 or 510 or 511 or 524 or 771 or 1245 or 1327 or 1562 or 1673 or 1674)
+                || item.State < ModuleState.Active || item.Other < 0) continue;
+            var module = items[item.Path!];
+            var charge = items[fit.Items[item.Other].Path!];
+            // Dogma keeps the character scalar separate; captures fold it into charge HP (quirks.json).
+            var damage = items["char"][212] * (charge.GetValueOrDefault(114) + charge.GetValueOrDefault(116)
                 + charge.GetValueOrDefault(117) + charge.GetValueOrDefault(118));
             volley += damage;
             dps += damage / (module[51] / 1000);
