@@ -45,7 +45,6 @@ public sealed class ModuleOccupancyTests
 
     [Theory]
     [InlineData("Covert Ops Cloaking Device II", "HULL_RESTRICTION")]
-    [InlineData("Medium Trimark Armor Pump I", "RIG_SIZE_MISMATCH")]
     [InlineData("Light Missile Launcher I", "LAUNCHER_OVERFLOW")]
     public void RejectedInputsDoNotOccupyPosition(string rejected, string code)
     {
@@ -58,15 +57,20 @@ public sealed class ModuleOccupancyTests
     }
 
     [Theory]
-    [InlineData(0, "Tengu", "MODULE_SLOT_OCCUPIED")]
-    [InlineData(5, "Tengu", "SLOT_OVERFLOW")]
-    [InlineData(0, "Loki", "HULL_RESTRICTION")]
-    public void OnlyAdmittedSubsystemSuppliesSlotsHardpointsAndModifiers(int index, string hull, string code)
+    [InlineData(0, "Tengu", "MODULE_SLOT_OCCUPIED", Rack.Sub)]
+    [InlineData(5, "Tengu", "SLOT_OVERFLOW", Rack.Sub)]
+    [InlineData(0, "Loki", "HULL_RESTRICTION", Rack.Sub)]
+    [InlineData(0, "Tengu", "MODULE_RACK_MISMATCH", Rack.Low)]
+    [InlineData(0, "Tengu", "MODULE_RACK_MISMATCH", Rack.Med)]
+    [InlineData(0, "Tengu", "MODULE_RACK_MISMATCH", Rack.High)]
+    [InlineData(0, "Tengu", "MODULE_RACK_MISMATCH", Rack.Rig)]
+    public void OnlyAdmittedSubsystemSuppliesSlotsHardpointsAndModifiers(int index, string hull, string code,
+        Rack rack)
     {
         var fit = Parse("[Tengu, test]\nLight Missile Launcher I,Inferno Light Missile\n"
             + "Tengu Offensive - Accelerated Ejection Bay/offline");
         var valid = fit.Modules[1];
-        var loser = valid with { Index = index };
+        var loser = valid with { Index = index, Rack = rack };
         if (hull == "Loki") loser = Parse("[Loki, test]\nLoki Offensive - Launcher Efficiency Configuration")
             .Modules[0];
         var weapons = Enumerable.Range(0, 8).Select(i => fit.Modules[0] with { Index = i }).ToArray();
@@ -78,6 +82,45 @@ public sealed class ModuleOccupancyTests
         if (code != "MODULE_SLOT_OCCUPIED")
             Same(Compile(fit with { Modules = [.. weapons, valid] }),
                 Compile(fit with { Modules = [loser, .. weapons, valid] }));
+    }
+
+    [Theory]
+    [InlineData("Damage Control II", "Tracking Computer II", Rack.Low, Rack.Med)]
+    [InlineData("Tracking Computer II,Tracking Speed Script", "Damage Control II", Rack.Med, Rack.Low)]
+    [InlineData("200mm AutoCannon II,EMP M", "Tracking Computer II", Rack.High, Rack.Med)]
+    [InlineData("200mm AutoCannon II,EMP S", "Tracking Computer II", Rack.High, Rack.Med)]
+    [InlineData("Small Trimark Armor Pump I", "Damage Control II", Rack.Rig, Rack.Low)]
+    [InlineData("Medium Trimark Armor Pump I", "Small Trimark Armor Pump I", Rack.Rig, Rack.Rig)]
+    public void RackAdmissionExcludesSourcesAndLeavesLaterOccupant(string rejected, string later,
+        Rack declared, Rack requested)
+    {
+        var fit = Parse($"[Rifter, test]\n{rejected}/offline\n{later}\n"
+            + "200mm AutoCannon II,EMP S\n200mm AutoCannon II,EMP S\n200mm AutoCannon II,EMP S");
+        Assert.Equal(declared, fit.Modules[0].Rack);
+        Assert.Equal(requested, fit.Modules[1].Rack);
+        var loser = fit.Modules[0] with { Rack = requested, Index = fit.Modules[1].Index };
+        var valid = fit.Modules.Skip(1).Select((m, i) => m.Rack == Rack.High ? m with { Index = i - 1 } : m).ToArray();
+        foreach (var state in Enum.GetValues<ModuleState>())
+        {
+            var actual = Compile(fit with { Modules = [loser with { State = state }, .. valid] });
+            var code = declared == requested ? "RIG_SIZE_MISMATCH" : "MODULE_RACK_MISMATCH";
+            var error = Assert.Single(actual.Issues, i => i.Severity == IssueSeverity.Error);
+            Assert.Equal((code, FitInput.Path(loser)), (error.Code, error.Path));
+            if (declared != requested)
+                Assert.Equal($"module {loser.TypeId}: declared rack {declared}, requested rack {requested}",
+                    error.Message);
+            Same(Compile(fit with { Modules = valid }), actual);
+        }
+    }
+
+    [Theory]
+    [InlineData(-1)]
+    [InlineData(34319)] // Confessor Defense Mode has no rack marker.
+    public void UndeclaredAndUnresolvedTypesKeepExistingAdmission(int type)
+    {
+        var fit = Parse("[Rifter, test]") with { Modules = [new(Rack.Low, 0, type, ModuleState.Online)] };
+        if (type >= 0) Assert.Null(FitModuleRacks.Declared(Shared.Data, Shared.Data.Type(type)));
+        Assert.Contains(Compile(fit).Items, i => i.Path == "low:0" && i.TypeId == type);
     }
 
     private static FitInput Parse(string eft)

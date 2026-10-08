@@ -65,7 +65,7 @@ public static partial class Eft
                     else implants.Add(typeId);
                     break;
                 case CategoryModule or CategorySubsystem when !quantity.Success:
-                    if (SlotRack(data, type) is not { } rack)
+                    if (FitModuleRacks.Declared(data, type) is not { } rack)
                     {
                         errors.Add($"line {n + 1}: '{itemName}' has no slot effect");
                         break;
@@ -84,20 +84,6 @@ public static partial class Eft
             }
         }
         return new(new FitInput(hull, modules, drones, implants, boosters, skills), errors);
-    }
-
-    internal static Rack? SlotRack(StaticData data, in TypeRow type)
-    {
-        foreach (var e in data.TypeEffects(type))
-            switch (e.EffectId)
-            {
-                case 11: return Rack.Low;
-                case 13: return Rack.Med;
-                case 12: return Rack.High;
-                case 2663: return Rack.Rig;
-                case 3772: return Rack.Sub;
-            }
-        return null;
     }
 
     private static Rack RackOf(string word) => word.ToLowerInvariant() switch

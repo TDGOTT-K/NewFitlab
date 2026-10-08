@@ -21,7 +21,7 @@ internal static class FitRigSizes
         // Preserve the instance builder's unresolved-type sentinel.
         if (moduleTypeId < 0) return true;
         ref readonly var rig = ref data.Type(moduleTypeId);
-        if (Eft.SlotRack(data, rig) != Rack.Rig) return true;
+        if (FitModuleRacks.Declared(data, rig) != Rack.Rig) return true;
         ref readonly var hull = ref data.Type(hullTypeId);
         if (!data.TryGetTypeAttribute(hull, RigSizeAttribute, out var hullSize)) return true;
         if (!data.TryGetTypeAttribute(rig, RigSizeAttribute, out var rigSize)) return true;
