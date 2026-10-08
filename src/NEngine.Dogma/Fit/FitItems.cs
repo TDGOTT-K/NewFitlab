@@ -70,8 +70,13 @@ internal static class FitItems
             Add(items, data, ItemKind.Drone, d.TypeId, $"drone:{d.Index}",
                 d.Active > 0 ? ModuleState.Active : ModuleState.Online, -1, 0, activeDrones: d.Active);
         }
+        var implantSlots = new FitImplantSlots();
         for (var i = 0; i < fit.Implants.Count; i++)
+        {
+            // Exclude conflicts before instances and modifier edges; keep paths in original input order.
+            if (!implantSlots.Admit(data, fit.Implants[i], i, issues)) continue;
             Add(items, data, ItemKind.Implant, fit.Implants[i], $"implant:{i}", ModuleState.Online, -1, 0);
+        }
         for (var i = 0; i < fit.Boosters.Count; i++)
             Add(items, data, ItemKind.Booster, fit.Boosters[i], $"booster:{i}", ModuleState.Online, -1, 0);
         foreach (var type in data.Types)
