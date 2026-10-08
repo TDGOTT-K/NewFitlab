@@ -9,7 +9,7 @@ internal static class FitStats
     private const int Cpu = 50, Power = 30, CpuOutput = 48, PowerOutput = 11, UpgradeCost = 1153,
         UpgradeCapacity = 1132, ShieldHp = 263, ArmorHp = 265, HullHp = 9, CapCapacity = 482, Recharge = 55,
         MaxVelocity = 37, Agility = 70, Mass = 4, Signature = 552, LockRange = 76, ScanRes = 564, MaxLocked = 192,
-        Radar = 208, Ladar = 209, Magnetometric = 210, Gravimetric = 211;
+        Radar = 208, Ladar = 209, Magnetometric = 210, Gravimetric = 211, ShieldRecharge = 479;
 
     private static readonly (string Layer, int Hp, int[] Resonances)[] Layers =
     [
@@ -36,6 +36,7 @@ internal static class FitStats
             ["cap.capacity"] = Ship(CapCapacity),
             ["cap.recharge_s"] = Ship(Recharge) / 1000,
             ["cap.recharge_peak_gj_s"] = 2.5 * ship[CapCapacity] / (ship[Recharge] / 1000),
+            ["shield.recharge_peak_hp_s"] = 2.5 * ship[ShieldHp] / (ship[ShieldRecharge] / 1000),
             ["speed.max"] = Ship(MaxVelocity),
             ["align_s"] = -Math.Log(0.25) * Ship(Agility) * Ship(Mass) / 1_000_000,
             ["signature"] = Ship(Signature),

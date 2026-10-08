@@ -32,6 +32,7 @@ METRICS = {
     "cap.capacity": "capacitorRecharge.capacity",
     "cap.recharge_s": "capacitorRecharge.nominalRechargeSeconds",
     "cap.recharge_peak_gj_s": "capacitorRecharge.peakRecharge",
+    "shield.recharge_peak_hp_s": "shieldRecharge.peakRecharge",
     "speed.max": "motion.maximumSpeedMetersPerSecond",
     "align_s": "motion.fromRestTo75PercentSeconds", "signature": "signatureRadiusMeters",
     "lock.range": "lockingRangeMeters", "lock.scanres": "scanResolution",

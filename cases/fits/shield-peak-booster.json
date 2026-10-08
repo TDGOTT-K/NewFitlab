@@ -1,0 +1,7 @@
+{
+  "id": "shield-peak-booster",
+  "source": "issue #89 active local shield booster control separate from passive shield peak",
+  "eft": "[Drake, Passive shield peak active booster control]\nMedium Shield Booster II",
+  "skills": "all5",
+  "states": { "med:0": "active" }
+}

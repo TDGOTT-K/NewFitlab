@@ -1,0 +1,6 @@
+{
+  "id": "shield-peak-stacking",
+  "source": "issue #89 repeated capacity and recharge time modifiers without stacking penalty",
+  "eft": "[Drake, Passive shield peak stacking]\nShield Power Relay II\nShield Power Relay II\n\nLarge Shield Extender II\nLarge Shield Extender II\nShield Recharger II\nShield Recharger II\n\nMedium Core Defense Field Purger I\nMedium Core Defense Field Purger I",
+  "skills": "all5"
+}
