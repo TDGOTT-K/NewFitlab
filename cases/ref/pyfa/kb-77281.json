@@ -796,6 +796,8 @@
     "volley.turret": 0.0,
     "dps.missile": 0.0,
     "volley.missile": 0.0,
+    "dps.drone": 0.0,
+    "volley.drone": 0.0,
     "hp.shield": 106250.0,
     "resist.shield.em": 0.14,
     "resist.shield.thermal": 0.398,
@@ -812,5 +814,9 @@
     "resist.hull.kinetic": 0.7110624999999999,
     "resist.hull.explosive": 0.7110624999999999,
     "ehp.omni": 2099884.2178728413
+  },
+  "comparisonExclusions": {
+    "dps.total": "unsupported damage component: 'Sarissa' Thermal Disruptive Lance (group 588)",
+    "volley.total": "unsupported damage component: 'Sarissa' Thermal Disruptive Lance (group 588)"
   }
 }

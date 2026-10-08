@@ -1,0 +1,14 @@
+{
+  "id": "drone-typhoon-mixed",
+  "source": "issue #69 static drone and total damage capture",
+  "eft": "[Typhoon, mixed components]\n800mm Repeating Cannon II,Republic Fleet EMP L\nTorpedo Launcher II,Scourge Torpedo\nHobgoblin II x3\nHammerhead II x3",
+  "skills": "all5",
+  "states": {
+    "high:0": "active",
+    "high:1": "active"
+  },
+  "droneActive": {
+    "drone:0": 2,
+    "drone:1": 3
+  }
+}

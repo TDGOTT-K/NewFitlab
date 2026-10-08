@@ -53,7 +53,8 @@ public sealed class FitResult
     {
         var issues = new List<FitIssue>(fit.Issues);
         var items = new Dictionary<string, Dictionary<int, double>>(StringComparer.Ordinal);
-        if (fit.Program is null) return new(items, [], issues);
+        if (fit.Program is null)
+            return new(items, new(StringComparer.Ordinal) { ["dps.total"] = 0, ["volley.total"] = 0 }, issues);
         var state = new AttributeState(fit.Program);
         foreach (var item in fit.Items)
             if (item.Path is not null) items[item.Path] = [];
@@ -66,7 +67,7 @@ public sealed class FitResult
             else issues.Add(new(IssueSeverity.Warning, "ATTRIBUTE_FAULT", item.Path,
                 $"attribute {key.Attribute}: {fault}"));
         }
-        var stats = FitStats.Compute(fit, items);
+        var stats = FitStats.Compute(fit, items, issues);
         FitStats.CheckResources(fit, items, issues);
         return new(items, stats, issues);
     }

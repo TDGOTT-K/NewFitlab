@@ -795,6 +795,8 @@
     "volley.turret": 0.0,
     "dps.missile": 0.0,
     "volley.missile": 0.0,
+    "dps.drone": 0.0,
+    "volley.drone": 0.0,
     "hp.shield": 337500.0,
     "resist.shield.em": 0.14,
     "resist.shield.thermal": 0.31199999999999994,
@@ -811,5 +813,9 @@
     "resist.hull.kinetic": 0.61475,
     "resist.hull.explosive": 0.61475,
     "ehp.omni": 19573815.809485618
+  },
+  "comparisonExclusions": {
+    "dps.total": "unsupported damage component: 'Guillotine' Thermal Reaper (group 588); unsupported damage component: Imperial Navy Large EMP Smartbomb (group 72)",
+    "volley.total": "unsupported damage component: 'Guillotine' Thermal Reaper (group 588); unsupported damage component: Imperial Navy Large EMP Smartbomb (group 72)"
   }
 }

@@ -53,8 +53,16 @@ internal static class FitItems
                 Add(items, data, ItemKind.Charge, m.ChargeTypeId!.Value, path + "/charge", m.State, module, 0);
         }
         foreach (var d in fit.Drones)
+        {
+            if (d.Count < 0 || d.Active < 0 || d.Active > d.Count)
+            {
+                issues.Add(new(IssueSeverity.Error, "DRONE_ACTIVE_COUNT", $"drone:{d.Index}",
+                    $"requested {d.Active} active of {d.Count} drones"));
+                continue;
+            }
             Add(items, data, ItemKind.Drone, d.TypeId, $"drone:{d.Index}",
                 d.Active > 0 ? ModuleState.Active : ModuleState.Online, -1, 0);
+        }
         for (var i = 0; i < fit.Implants.Count; i++)
             Add(items, data, ItemKind.Implant, fit.Implants[i], $"implant:{i}", ModuleState.Online, -1, 0);
         for (var i = 0; i < fit.Boosters.Count; i++)

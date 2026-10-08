@@ -719,6 +719,8 @@
     "volley.turret": 0.0,
     "dps.missile": 0.0,
     "volley.missile": 0.0,
+    "dps.drone": 0.0,
+    "volley.drone": 0.0,
     "hp.shield": 1875.0,
     "resist.shield.em": 0.35,
     "resist.shield.thermal": 0.48,
@@ -735,5 +737,9 @@
     "resist.hull.kinetic": 0.32999999999999996,
     "resist.hull.explosive": 0.32999999999999996,
     "ehp.omni": 6612.422469152037
+  },
+  "comparisonExclusions": {
+    "dps.total": "unsupported damage component: Small Breacher Pod Launcher (group 4807)",
+    "volley.total": "unsupported damage component: Small Breacher Pod Launcher (group 4807)"
   }
 }

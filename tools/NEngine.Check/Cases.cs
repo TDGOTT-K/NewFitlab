@@ -5,7 +5,8 @@ using NEngine.Dogma.Fit;
 namespace NEngine.Check;
 
 /// <summary>Case and reference files, formats per cases/README.md.</summary>
-internal sealed record Case(string Id, string Eft, IReadOnlyDictionary<string, string> States);
+internal sealed record Case(string Id, string Eft, IReadOnlyDictionary<string, string> States,
+    IReadOnlyDictionary<string, int> DroneActive);
 
 internal sealed record Reference(string Source, Dictionary<string, Dictionary<int, double>> Items,
     Dictionary<string, double> Stats, HashSet<(int Type, int Attribute)> DataMismatch);
@@ -38,7 +39,10 @@ internal static class CaseFiles
         var states = new Dictionary<string, string>(StringComparer.Ordinal);
         if (r.TryGetProperty("states", out var s))
             foreach (var p in s.EnumerateObject()) states[p.Name] = p.Value.GetString()!;
-        return new(r.GetProperty("id").GetString()!, r.GetProperty("eft").GetString() ?? "", states);
+        var drones = new Dictionary<string, int>(StringComparer.Ordinal);
+        if (r.TryGetProperty("droneActive", out var d))
+            foreach (var p in d.EnumerateObject()) drones[p.Name] = p.Value.GetInt32();
+        return new(r.GetProperty("id").GetString()!, r.GetProperty("eft").GetString() ?? "", states, drones);
     }
 
     public static Reference? ReadReference(string root, string source, string id)
@@ -104,11 +108,15 @@ internal static class CaseFiles
                 ? d.EnumerateArray().Select(v => v.GetString()!).ToHashSet() : []);
     }
 
-    public static FitInput WithStates(FitInput fit, IReadOnlyDictionary<string, string> states)
+    public static FitInput WithStates(FitInput fit, IReadOnlyDictionary<string, string> states,
+        IReadOnlyDictionary<string, int> droneActive)
     {
-        if (states.Count == 0) return fit;
         var modules = fit.Modules.Select(m => states.TryGetValue(FitInput.Path(m), out var s)
             ? m with { State = Enum.Parse<ModuleState>(s, ignoreCase: true) } : m).ToList();
-        return fit with { Modules = modules };
+        var drones = fit.Drones.Select(d => droneActive.TryGetValue($"drone:{d.Index}", out var active)
+            ? d with { Active = active } : d).ToList();
+        if (droneActive.Keys.Any(p => !drones.Any(d => p == $"drone:{d.Index}")))
+            throw new InvalidDataException("Unresolved droneActive path");
+        return fit with { Modules = modules, Drones = drones };
     }
 }

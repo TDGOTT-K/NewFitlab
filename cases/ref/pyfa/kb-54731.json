@@ -330,6 +330,8 @@
     "volley.turret": 0.0,
     "dps.missile": 0.0,
     "volley.missile": 0.0,
+    "dps.drone": 0.0,
+    "volley.drone": 0.0,
     "hp.shield": 902.5,
     "resist.shield.em": 0.44000000000000006,
     "resist.shield.thermal": 0.636,
@@ -346,5 +348,9 @@
     "resist.hull.kinetic": 0.32999999999999996,
     "resist.hull.explosive": 0.32999999999999996,
     "ehp.omni": 3514.9998025623267
+  },
+  "comparisonExclusions": {
+    "dps.total": "unsupported damage component: Small Vorton Projector II (group 4060)",
+    "volley.total": "unsupported damage component: Small Vorton Projector II (group 4060)"
   }
 }

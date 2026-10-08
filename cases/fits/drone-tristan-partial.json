@@ -1,0 +1,11 @@
+{
+  "id": "drone-tristan-partial",
+  "source": "issue #69 static drone and total damage capture",
+  "eft": "[Tristan, mixed launched and bay]\nHobgoblin II x3\nWarrior II x3\nHobgoblin II x2",
+  "skills": "all5",
+  "states": {},
+  "droneActive": {
+    "drone:0": 1,
+    "drone:1": 2
+  }
+}

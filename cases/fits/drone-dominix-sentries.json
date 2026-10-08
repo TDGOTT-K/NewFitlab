@@ -1,0 +1,10 @@
+{
+  "id": "drone-dominix-sentries",
+  "source": "issue #69 static drone and total damage capture",
+  "eft": "[Dominix, sentry output]\nDrone Damage Amplifier II\nBouncer II x5",
+  "skills": "all5",
+  "states": {},
+  "droneActive": {
+    "drone:0": 5
+  }
+}

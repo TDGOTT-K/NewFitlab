@@ -871,6 +871,8 @@
     "volley.turret": 0.0,
     "dps.missile": 0.0,
     "volley.missile": 0.0,
+    "dps.drone": 0.0,
+    "volley.drone": 0.0,
     "hp.shield": 5660057.904860161,
     "resist.shield.em": 0.14,
     "resist.shield.thermal": 0.31199999999999994,
@@ -887,5 +889,9 @@
     "resist.hull.kinetic": 0.61475,
     "resist.hull.explosive": 0.61475,
     "ehp.omni": 10878841.770136867
+  },
+  "comparisonExclusions": {
+    "dps.total": "unsupported damage component: 'Cold Wind' Kinetic Reaper (group 588)",
+    "volley.total": "unsupported damage component: 'Cold Wind' Kinetic Reaper (group 588)"
   }
 }

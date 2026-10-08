@@ -648,6 +648,8 @@
     "volley.turret": 0.0,
     "dps.missile": 0.0,
     "volley.missile": 0.0,
+    "dps.drone": 0.0,
+    "volley.drone": 0.0,
     "hp.shield": 68750.0,
     "resist.shield.em": 0.14,
     "resist.shield.thermal": 0.742,
@@ -664,5 +666,9 @@
     "resist.hull.kinetic": 0.61475,
     "resist.hull.explosive": 0.61475,
     "ehp.omni": 2288165.0431870082
+  },
+  "comparisonExclusions": {
+    "dps.total": "unsupported damage component: Federation Navy Large Plasma Smartbomb (group 72)",
+    "volley.total": "unsupported damage component: Federation Navy Large Plasma Smartbomb (group 72)"
   }
 }
