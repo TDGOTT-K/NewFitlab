@@ -1,0 +1,9 @@
+{
+  "id": "inventory-chain-lightning-54740-active",
+  "source": "issue #177 effect8037 loaded source control; no receiver",
+  "eft": "[Skybreaker, ChainLightning source control]\nSmall Compact Vorton Projector, GalvaSurge Condenser Pack S",
+  "skills": "all5",
+  "states": {
+    "high:0": "active"
+  }
+}

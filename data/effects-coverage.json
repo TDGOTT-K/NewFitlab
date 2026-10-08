@@ -29992,8 +29992,8 @@
   ],
   "counts": {
     "implemented": 2107,
-    "no static attribute effect": 43,
-    "unimplemented": 76
+    "no static attribute effect": 44,
+    "unimplemented": 75
   },
   "effects": [
     {
@@ -78208,6 +78208,30 @@
       ]
     },
     {
+      "effectId": 8037,
+      "name": "ChainLightning",
+      "category": "runtime",
+      "status": "no static attribute effect",
+      "reason": "SDE 3503375 ChainLightning has no modifierInfo; discharge 6, duration 51 and range 54 bind activation parameters, not attribute transformations; all 15 published references are default group4060 modules; Pyfa Effect8037 inherits BaseEffect.handler and frozen legacy EveVorton validates/projects final source parameters without static writes; loaded online/active controls on the three eligible hulls preserve source attributes, including independent charge 596/804, skill 8034/8035/8036/8039/8041/8042/8044/8045/8046/8065 and hull 8048/8053/8054/8056 modifiers; target damage/application and arcs remain unimplemented; existing exclusions of unsupported total damage remain unchanged",
+      "typeIds": [
+        54739,
+        54740,
+        54741,
+        54742,
+        54743,
+        54745,
+        54746,
+        54747,
+        54748,
+        54749,
+        54750,
+        54751,
+        54752,
+        54753,
+        54754
+      ]
+    },
+    {
       "effectId": 8093,
       "name": "cloneRespawnBay",
       "category": "runtime",
@@ -79359,30 +79383,6 @@
         90622,
         93143,
         93145
-      ]
-    },
-    {
-      "effectId": 8037,
-      "name": "ChainLightning",
-      "category": "runtime",
-      "status": "unimplemented",
-      "reason": "no static attribute implementation established for this runtime exclusion; Target category is excluded from static fitting",
-      "typeIds": [
-        54739,
-        54740,
-        54741,
-        54742,
-        54743,
-        54745,
-        54746,
-        54747,
-        54748,
-        54749,
-        54750,
-        54751,
-        54752,
-        54753,
-        54754
       ]
     },
     {
