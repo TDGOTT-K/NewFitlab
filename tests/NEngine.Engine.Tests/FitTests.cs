@@ -6,6 +6,7 @@ using Xunit;
 namespace NEngine.Engine.Tests;
 
 /// <summary>Pipeline mechanics that cases do not pin down. Attribute values are covered by ./ne.ps1 check.</summary>
+[Collection(typeof(FitPerformanceCollection))]
 public sealed class FitTests(ITestOutputHelper output)
 {
     private const string Rifter = """
@@ -120,8 +121,9 @@ public sealed class FitTests(ITestOutputHelper output)
         var fit = Eft.Parse(data, Rifter, SkillProfile.AllFive).Fit!;
         var result = FitBenchmark.Measure(data, fit);
         output.WriteLine($"Compile + Evaluate: trimmed mean={result.TrimmedMeanMilliseconds:F3} ms/fit " +
+            $"retained max={result.RetainedMaximumMilliseconds:F3} ms/fit " +
             $"over {FitBenchmark.MeasurementFits} fits; limit={FitBenchmark.MaximumMilliseconds} ms");
-        Assert.True(result.Passed, $"trimmed mean={result.TrimmedMeanMilliseconds:F3} ms/fit");
+        Assert.True(result.Passed, $"retained max={result.RetainedMaximumMilliseconds:F3} ms/fit");
     }
 
     [Theory]
@@ -218,6 +220,7 @@ public sealed class FitTests(ITestOutputHelper output)
 
     [Theory]
     [InlineData(1, 1, true)]
+    [InlineData(2, 5.95, false)]
     [InlineData(10, 45.55, false)]
     [InlineData(21, 100, false)]
     public void FitGateIgnoresOneStallButRejectsRepeatedSlowFits(int slowSamples, double mean, bool passed)
@@ -237,3 +240,5 @@ public sealed class FitTests(ITestOutputHelper output)
     public void FitGateKeepsTheStrictTenMillisecondLimit(double mean, bool passed) =>
         Assert.Equal(passed, new FitBenchmarkResult([mean + 1, mean]).Passed);
 }
+[CollectionDefinition(DisableParallelization = true)]
+public sealed class FitPerformanceCollection;

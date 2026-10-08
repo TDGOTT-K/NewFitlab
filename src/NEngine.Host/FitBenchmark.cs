@@ -26,7 +26,7 @@ public static class FitBenchmark
     }
 }
 
-/// <summary>Mean after discarding at most one slowest sample; repeated stalls still contribute to the gate.</summary>
+/// <summary>Discard at most one slowest sample; gate the mean and maximum of the retained measurements.</summary>
 public sealed class FitBenchmarkResult
 {
     public FitBenchmarkResult(double[] times)
@@ -41,9 +41,13 @@ public sealed class FitBenchmarkResult
             total += times[i];
         }
         TrimmedMeanMilliseconds = total / retained;
+        RetainedMaximumMilliseconds = times[retained - 1];
     }
 
     /// <summary>Average milliseconds per fit with only the slowest sample excluded.</summary>
     public double TrimmedMeanMilliseconds { get; }
-    public bool Passed => TrimmedMeanMilliseconds < FitBenchmark.MaximumMilliseconds;
+    /// <summary>The slowest retained fit prevents a second over-limit sample from being averaged away.</summary>
+    public double RetainedMaximumMilliseconds { get; }
+    public bool Passed => TrimmedMeanMilliseconds < FitBenchmark.MaximumMilliseconds
+        && RetainedMaximumMilliseconds < FitBenchmark.MaximumMilliseconds;
 }
