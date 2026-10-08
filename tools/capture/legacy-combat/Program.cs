@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using NEngine.Core;
 using NEngine.Core.Data;
 using NEngine.Core.Dogma;
@@ -9,6 +10,7 @@ var request = Wire.Read<EveBattleRequest>(args[1]);
 var world = WorldFactory.Create(EveBattleAssembler.Create(new SdeStore(args[0]), request).Scenario);
 using var seed = JsonDocument.Parse(File.ReadAllText(args[2]));
 var setup = seed.RootElement;
+var version = setup.TryGetProperty("schemaVersion", out var schema) ? schema.GetInt32() : 1;
 foreach (var s in world.Ships)
 {
     var targets = setup.GetProperty("locks").GetProperty(s.Id).EnumerateArray()
@@ -76,7 +78,7 @@ var input = new
 };
 var simulation = new Simulation(world, new Dictionary<string, IController>());
 var stats = new SortedDictionary<string, double>(StringComparer.Ordinal);
-var kinds = CombatEventObservations.Kinds(1);
+var kinds = CombatEventObservations.Kinds(version);
 foreach (var time in setup.GetProperty("observeAtUs").EnumerateArray().Select(t => t.GetInt64()))
 {
     simulation.RunUntil(time);
@@ -87,6 +89,25 @@ foreach (var time in setup.GetProperty("observeAtUs").EnumerateArray().Select(t 
     var counts = simulation.Events.GroupBy(e => e.Kind)
         .ToDictionary(g => g.Key, g => g.Count(), StringComparer.Ordinal);
     CombatEventObservations.Project(kinds, prefix, counts, stats);
+    if (version == 2)
+    {
+        var ordinals = new Dictionary<(string, string), int>();
+        foreach (var e in simulation.Events.Where(e => e.Kind == "TurretResolved"))
+        {
+            var key = (e.SourceId!, e.EntityId!);
+            var ordinal = ordinals.GetValueOrDefault(key) + 1;
+            ordinals[key] = ordinal;
+            var path = e.TimeUs.ToString(System.Globalization.CultureInfo.InvariantCulture)
+                + "/shots/" + e.SourceId + "/" + e.EntityId + "/" + ordinal + "/";
+            var shot = e.Turret!;
+            stats[path + "chance"] = shot.Chance.HitChance;
+            stats[path + "sample"] = shot.Sample;
+            stats[path + "hit"] = shot.Hit ? 1 : 0;
+            stats[path + "wrecking"] = shot.Wrecking ? 1 : 0;
+            stats[path + "multiplier"] = shot.Multiplier;
+            stats[path + "damage"] = shot.AppliedBeforeResistances;
+        }
+    }
     foreach (var s in world.Ships)
     {
         var path = prefix + "ships/" + s.Id + "/";
@@ -106,5 +127,10 @@ foreach (var time in setup.GetProperty("observeAtUs").EnumerateArray().Select(t 
         }
     }
 }
-Console.WriteLine(JsonSerializer.Serialize(new { input, stats, events = simulation.Events },
-    new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase }));
+var output = JsonSerializer.SerializeToNode(new { input, stats, events = simulation.Events },
+    new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase })!;
+if (version == 2)
+    foreach (var ship in output["input"]!["ships"]!.AsArray())
+        if (setup.GetProperty("motionFits").TryGetProperty(ship!["id"]!.GetValue<string>(), out var eft))
+            ship["motionEft"] = eft.GetString();
+Console.WriteLine(output.ToJsonString());

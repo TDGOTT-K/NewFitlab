@@ -31,7 +31,7 @@ internal static class CombatCases
                 || generator.GetProperty("data").GetString() != "3503375" || reference.Stats.Count == 0)
                 throw new InvalidDataException("Invalid combat legacy provenance: " + scenario.Id);
             CombatProvenance.Validate(file, root, scenario.Id, doc.RootElement);
-            var outcome = comparer.JudgeStats(CombatCaseRunner.Run(scenario), [reference]);
+            var outcome = comparer.JudgeStats(CombatCaseRunner.Run(scenario, comparer.Data), [reference]);
             yield return new(scenario.Id, scenario.Group, outcome.Mismatches.Count == 0 ? "pass" : "fail", outcome);
         }
     }

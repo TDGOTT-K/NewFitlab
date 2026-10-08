@@ -1,4 +1,4 @@
-"""Capture C1 fixtures from the unchanged frozen legacy assembler and simulation.
+"""Capture combat fixtures from the unchanged frozen legacy assembler and simulation.
 
 python tools/capture/combat/capture.py [--validate]
 Builds the pinned legacy source via the existing capture utility; raw evidence is committed per scenario.
@@ -40,6 +40,7 @@ def main():
     parser.add_argument("--legacy-root", type=Path, default=legacy.LEGACY)
     parser.add_argument("--data", type=Path)
     parser.add_argument("--validate", action="store_true")
+    parser.add_argument("--case", action="append", help="Capture only these scenario ids; repeatable")
     args = parser.parse_args()
     args.cli, args.commit = None, legacy.FROZEN_COMMIT
     args.data = args.data or args.legacy_root / "artifacts/sde-mutation-index-002"
@@ -59,8 +60,13 @@ def main():
     manifest = legacy.read(args.data / "manifest.json")
     if manifest["source"]["buildNumber"] != 3503375:
         raise ValueError("Expected pinned SDE 3503375")
-    for config in legacy.read(Path(__file__).with_name("scenarios.json")):
+    configs = legacy.read(Path(__file__).with_name("scenarios.json"))
+    if args.case and set(args.case) - {c["id"] for c in configs}:
+        raise ValueError("Unknown combat case")
+    for config in configs:
         case_id = config["id"]
+        if args.case and case_id not in args.case:
+            continue
         directory = work / case_id
         directory.mkdir()
         participants = []
@@ -77,20 +83,28 @@ def main():
                 item["active"] = True
             participants.append({"id": pilot["id"], "team": pilot["id"], "fit": fit,
                                  "position": {"x": pilot["x"], "y": 0, "z": 0},
-                                 "velocity": {"x": 0, "y": 0, "z": 0}, "lockDurationSeconds": 1,
+                                 "velocity": pilot.get("velocity", {"x": 0, "y": 0, "z": 0}),
+                                 "lockDurationSeconds": 1,
                                  "shieldFraction": pilot["shield"], "armorFraction": pilot["armor"],
                                  "hullFraction": 1, "capacitorFraction": 1,
                                  "supplies": {m["id"]: {"loaded": 100, "reserve": 0, "automaticReload": False}
                                               for m in fit["items"] if m.get("chargeTypeId") is not None}})
-        request = {"id": case_id, "seed": 17, "horizonSeconds": 12, "participants": participants}
+        times = config.get("observeAtUs", [0, 1000000, 4000000, 8000000, 12000000])
+        horizon = max(1, (times[-1] + 999999) // 1000000)
+        request = {"id": case_id, "seed": config.get("seed", 17),
+                   "horizonSeconds": horizon, "participants": participants}
         request_path, setup_path = directory / "request.json", directory / "setup.json"
         legacy.save(request_path, request)
-        setup = {"locks": config["locks"], "observeAtUs": [0, 1000000, 4000000, 8000000, 12000000]}
+        setup = {"locks": config["locks"], "observeAtUs": times}
+        version = config.get("schemaVersion", 1)
+        if version == 2:
+            setup["schemaVersion"] = version
+            setup["motionFits"] = {p["id"]: p["eft"] for p in config["pilots"] if "velocity" in p}
         legacy.save(setup_path, setup)
         raw = legacy.run([str(dotnet), str(adapter), str(args.data), str(request_path), str(setup_path)], ROOT, env)
         (directory / "raw.json").write_text(raw, encoding="utf-8")
         captured = json.loads(raw)
-        case = {"schemaVersion": 1, "id": case_id, "group": config["group"],
+        case = {"schemaVersion": version, "id": case_id, "group": config["group"],
                 "ruleset": "eve-sde-3503375-combat-slice-v1", "partition": 0,
                 "input": captured["input"], "observeAtUs": setup["observeAtUs"]}
         # Semantic JSON hash is stable across indentation and platform newline differences.
