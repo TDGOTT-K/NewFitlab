@@ -47,6 +47,20 @@ public sealed class Simulation
     public long TimeUs { get; private set; }
     public PhaseId Phase { get; private set; } = new(-1);
     public long ProcessedEvents { get; private set; }
+
+    /// <summary>Boundary diagnostics; total row capacity includes component and attribute tables.</summary>
+    public (int PendingEvents, int Tables, int TableRows) Footprint()
+    {
+        RequireBoundary();
+        int tables = 0, rows = 0;
+        for (var m = 0; m < contexts.Length; m++)
+            for (var t = 0; t < contexts[m].Tables.Count; t++)
+            {
+                tables++;
+                rows += contexts[m].Tables[t].Capacity;
+            }
+        return (queue.Count, tables, rows);
+    }
     internal EntityRegistry Entities { get; }
     internal ModuleContext Context(ModuleId id) => contexts[id.Value];
 

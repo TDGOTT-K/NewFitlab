@@ -649,6 +649,7 @@ type NEngine.Kernel.Runtime.Simulation : System.Object [] Public, Sealed, Before
   Method NEngine.Kernel.Runtime.PhaseId get_Phase() Public, HideBySig, SpecialName
   Method NEngine.Kernel.Runtime.WorldSnapshot Capture() Public, HideBySig
   Method System.String StateHash() Public, HideBySig
+  Method System.ValueTuple`3[System.Int32,System.Int32,System.Int32] Footprint() Public, HideBySig
   Method T Api[T](NEngine.Kernel.Runtime.ModuleId) Public, HideBySig owner:None:required
   Constructor Void .ctor(NEngine.Kernel.Runtime.AdmittedSimulation) Public, HideBySig, SpecialName, RTSpecialName definition:None:required
   Method Void AdvanceTo(Int64) Public, HideBySig timeUs:None:required

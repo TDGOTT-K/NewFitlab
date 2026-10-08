@@ -11,6 +11,7 @@ public interface ITableView<T> where T : unmanaged
 
 internal interface ITableState
 {
+    int Capacity { get; }
     void Settle() { }
     object Capture();
     void Restore(object state);
@@ -54,6 +55,7 @@ public sealed class TableWriter<T> where T : unmanaged
 
     private sealed class Storage(TableWriter<T> table) : ITableState
     {
+        public int Capacity => table.rows.Length;
         public object Capture() => table.rows.Clone();
         public void Clear(int index) => table.rows[index] = default;
         public void Restore(object state) => Array.Copy((T[])state, table.rows, table.rows.Length);
