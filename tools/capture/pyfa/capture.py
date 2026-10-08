@@ -205,6 +205,8 @@ def stats(fit):
               "cap.capacity": get("capacitorCapacity"), "cap.recharge_s": get("rechargeRate") / 1000,
               "cap.recharge_peak_gj_s": fit.calculateCapRecharge(),
               "shield.recharge_peak_hp_s": fit.calculateShieldRecharge(),
+              "drone.bay_m3": get("droneCapacity"),
+              "drone.bandwidth_total_mbit_s": get("droneBandwidth"),
               "speed.max": fit.maxSpeed, "align_s": fit.alignTime, "signature": get("signatureRadius"),
               "lock.range": fit.maxTargetRange, "lock.scanres": get("scanResolution"),
               "lock.max_targets": fit.maxTargets}

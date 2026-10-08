@@ -102,6 +102,8 @@
 | `dps.missile` / `volley.missile` | active/overload 的已装填常规导弹发射器（含火箭、快速及 XL）输出：弹药最终 114/116/117/118 之和 × 角色最终 212 为单发齐射 HP；累加齐射为 volley，累加各齐射 ÷ 对应发射器最终 51/1000 秒为 DPS。online/offline/未装填为 0。不含装填时间、爆炸速度/半径应用、飞行时间、炸弹、反导或持续伤害弹头。参考已将角色乘数折入弹药通道，不重复相乘 |
 
 | `dps.drone` / `volley.drone` | 仅已放出的常规战斗无人机（含岗哨）：各组可放出数量 × 最终 64 × 最终 114/116/117/118 之和为齐射；各组齐射 ÷ 最终 51/1000 秒为 DPS。不含追踪、飞行、应用或铁骑；非伤害无人机也占用放出数量和带宽 |
+| `drone.bay_m3` | 最终舰体 283 `droneCapacity`：常规无人机舱总容量（m³），含当前状态启用的配装修饰；不是已占用体积、无人机数量或铁骑舱容量。无无人机舱为 0，与无人机是否放出无关 |
+| `drone.bandwidth_total_mbit_s` | 最终舰体 1271 `droneBandwidth`：常规无人机总带宽容量（Mbit/s），含当前状态启用的配装修饰；不是请求或已接受放出无人机的带宽用量、最大放出数量或铁骑容量。无带宽为 0，与无人机是否放出无关 |
 | `dps.total` / `volley.total` | 炮台、导弹和无人机三个分量之和，始终存在（无输出时 0）。Pyfa 参考使用 getTotalDps()/getTotalVolley()；装有未支持伤害组件（如智能炸弹、Vorton、熵增、铁骑）时不比对总输出并记录原因 |
 | `repair.armor_hp_s` / `repair.shield_hp_s` | 常规非旗舰本地装甲维修器 / 护盾回充增量器的初始周期输出 HP/s：逐模块累加最终 84 `armorDamageAmount` / 68 `shieldBonus` ÷ 最终 73 `duration`/1000 秒。只有 active/overload 贡献输出，online/offline 为 0；未指定状态仍默认 online。两项始终存在，无受支持输出时为 0 |
 
@@ -125,6 +127,26 @@ SDE 3503375 的 1281 默认 0、`stackable=true`，600 默认 3、`stackable=fal
 默认 online / 显式 active 对照）、`warp-raven`（不同舰体速度）、`warp-prowler-skills`
 （Transport Ships V 与舰体角色加成）、`warp-rig`（单 T2 改装件）、`warp-stacking-implant`
 （三个 T1 改装件与 WS-615）。旧输入及全部既有参考字段保持不变，不做无关重采集。
+
+无人机容量参考：SDE 3503375 的 283 `droneCapacity` 单位为 9 `Volume`（m³），
+1271 `droneBandwidth` 单位为 128 `Drone bandwidth`（Mbit/s）；两者默认 0、`stackable=true`。
+Pyfa v2.68.0 的 `fit.ship.getModifiedItemAttr("droneCapacity"/"droneBandwidth")` 读取最终舰体总容量；
+`eos/saveddata/fit.py` 的 `getStoreLimitForDrone` / `getReleaseLimitForDrone` 也使用这些属性，
+但采集不取其取整后的数量上限，也不读取 `droneBayUsed` / `droneBandwidthUsed`。
+冻结旧引擎 `53ac75391ce1673a2fb591e676a351d10ef51c26` 的 `EveFitting.cs` 将
+最终 `ship/283`、`ship/1271` 投影为资源容量；`EveMetricReadouts.cs` 的实际读数
+`resources.droneBay.capacity`（`m3`）和 `resources.droneBandwidth.capacity`（`Mbit/s`）
+均标注 `fitted_capacity_attribute`，采集直接读取这两项，不从放出结果推算容量。
+#95 仅新增六个完整双参考输入：`drone-capacity-kestrel`（0/0）、`drone-capacity-tristan`（40/25）、
+`drone-capacity-dominix`（375/125）、`drone-capacity-inactive` / `drone-capacity-active`
+（同一 Vexor、五架 Hobgoblin II，默认收回 / 显式放出；总容量均 125/75），
+`drone-capacity-modified`（Vexor + 默认 online 的 Warp Core Stabilizer I；125/37.5）。
+修饰来自已发布类型 10998 的 SDE 效果 8123 `droneBandWidthPenaltyOnline`，
+以属性 3124 对最终舰体 1271 作百分比修饰；283 不变。SDE 还包含进攻子系统的容量加法效果
+3797 / 3799；本批采用常规模块的单一带宽修饰，不涉及叠加争议、准入、放出或伤害行为。
+既有输入、参考字段与数值不重生成，未指定模块状态仍默认 online，无人机仍默认收回。
+合入 #94 后，仅此六例双参考用 `--warp-speed` 重新采集以加入 `warp.speed_au_s`；
+与原 #95 参考逐字段精确比对，物品属性、生成器信息与全部既有统计量保持不变。
 
 电容峰值参考直接读取 Pyfa v2.68.0 `Fit.calculateCapRecharge()` 的默认峰值输出；
 `eos/saveddata/fit.py` 的 `Fit.PEAK_RECHARGE=0.25`，公式为

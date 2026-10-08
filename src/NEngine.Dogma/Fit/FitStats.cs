@@ -11,7 +11,8 @@ internal static class FitStats
         UpgradeCapacity = 1132, ShieldHp = 263, ArmorHp = 265, HullHp = 9, CapCapacity = 482, Recharge = 55,
         MaxVelocity = 37, Agility = 70, Mass = 4, Signature = 552, LockRange = 76, ScanRes = 564, MaxLocked = 192,
         Radar = 208, Ladar = 209, Magnetometric = 210, Gravimetric = 211, ShieldRecharge = 479,
-        BaseWarpSpeed = 1281, WarpSpeedMultiplier = 600;
+        BaseWarpSpeed = 1281, WarpSpeedMultiplier = 600,
+        DroneCapacity = 283, DroneBandwidth = 1271;
 
     private static readonly (string Layer, int Hp, int[] Resonances)[] Layers =
     [
@@ -49,6 +50,8 @@ internal static class FitStats
             ["sensor.ladar"] = Ship(Ladar),
             ["sensor.magnetometric"] = Ship(Magnetometric),
             ["sensor.gravimetric"] = Ship(Gravimetric),
+            ["drone.bay_m3"] = Ship(DroneCapacity),
+            ["drone.bandwidth_total_mbit_s"] = Ship(DroneBandwidth),
         };
         // Structures have no nominal warp speed; this statistic belongs to the ship fitting slice.
         if (fit.Items[FitItems.Hull].CategoryId == CategoryShip)

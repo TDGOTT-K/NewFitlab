@@ -1,0 +1,7 @@
+{
+  "id": "drone-capacity-active",
+  "source": "issue #95: identical cruiser capacities with five launched drones",
+  "eft": "[Vexor, Drone capacity launch control]\n\nHobgoblin II x5\n",
+  "skills": "all5",
+  "droneActive": { "drone:0": 5 }
+}
