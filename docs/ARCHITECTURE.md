@@ -38,7 +38,7 @@
 ## 3. 分层与依赖
 
 ```
-NEngine.Data      SDE jsonl → 二进制静态库；唯一允许接触 JSON 的项目
+NEngine.Data      SDE jsonl → 二进制静态库；JSON 仅用于 Data 导入及 Host/Cli/Mcp 序列化边界
 NEngine.Kernel    属性程序、DetMath、事件内核、通用模拟输入准入；不含任何 EVE 名词
 NEngine.Dogma     EVE 配装管线（`Dogma/Fit`）：配装 → 实例 → 效果 → 修饰 → 属性程序 → 派生数值
 NEngine.World     世界骨架：分区、全局身份、归属与控制、命令、观察、库存、服务作业；与规则无关
@@ -207,7 +207,7 @@ Admission 的静态配装替换与通用、战斗准入迁移均已完成。
 | 规则 | 怎么查 |
 |---|---|
 | 零构建警告 | CI 构建 |
-| JSON 只出现在 `NEngine.Data` 的导入器里 | 分析器禁止其他项目引用 `System.Text.Json` |
+| JSON 仅在 `NEngine.Data` 导入及 `NEngine.Host/Cli/Mcp` 序列化边界 | 编译程序集命名空间检查与热路径 JSON 禁用 |
 | Kernel 不含 EVE 名词，依赖只向下 | 项目引用 |
 | 战斗热路径不分配 | 现有 `HotPathAnalyzer` 加每晚基准 |
 | `ne check` 通过数不低于 main（棘轮） | CI 比较 main 的结果 |
