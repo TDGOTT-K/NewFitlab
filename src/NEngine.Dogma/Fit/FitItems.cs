@@ -43,6 +43,7 @@ internal static class FitItems
             // Reject before allocating either the module or its attached charge.
             // Input rack indexes retain gaps; accepted instance indexes remain dense.
             // Remaining admission errors follow input order, after rack-first overflow diagnostics.
+            if (!FitHullCompatibility.Admit(data, fit.HullTypeId, m.TypeId, path, issues)) continue;
             if (!FitRigSizes.Admit(data, fit.HullTypeId, m.TypeId, path, issues)) continue;
             if (m.Index >= slots[(int)m.Rack]) continue;
             if (!hardpoints.Admit(data, m, path, issues)) continue;

@@ -84,12 +84,12 @@ public sealed class FitTests(ITestOutputHelper output)
     }
 
     [Theory]
-    [InlineData("Light Missile Launcher II,Scourge Fury Light Missile")]
-    [InlineData("Light Entropic Disintegrator I,Baryon Exotic Plasma S")]
-    [InlineData("Small Vorton Projector I,GalvaSurge Condenser Pack S")]
-    public void ActiveNonConventionalWeaponsAndDronesDoNotEnterTurretOutput(string weapon)
+    [InlineData("Rifter", "Light Missile Launcher II,Scourge Fury Light Missile")]
+    [InlineData("Damavik", "Light Entropic Disintegrator I,Baryon Exotic Plasma S")]
+    [InlineData("Skybreaker", "Small Vorton Projector I,GalvaSurge Condenser Pack S")]
+    public void ActiveNonConventionalWeaponsAndDronesDoNotEnterTurretOutput(string hull, string weapon)
     {
-        var fit = Eft.Parse(Shared.Data, $"[Rifter, scope]\n{weapon}\nHobgoblin II x1",
+        var fit = Eft.Parse(Shared.Data, $"[{hull}, scope]\n{weapon}\nHobgoblin II x1",
             SkillProfile.AllFive).Fit!;
         fit = fit with { Modules = [fit.Modules[0] with { State = ModuleState.Active }],
             Drones = [fit.Drones[0] with { Active = 1 }] };

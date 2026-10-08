@@ -22,7 +22,8 @@ internal sealed class FitHardpoints
     /// <summary>SDE 3503375 has no modifierInfo dependencies on 101/102 or subsystem bonuses 1368/1369.
     /// Effect 3773 is passive and adds the subsystem's declared bonuses, including while offline.
     /// Resolve accepted subsystems first, irrespective of their position in the module input.
-    /// Pinned subsystems have no rig-size or hardpoint-use markers; rack admission decides acceptance.</summary>
+    /// Pinned subsystems have no rig-size or hardpoint-use markers;
+    /// rack and hull admission decide acceptance.</summary>
     public static FitHardpoints Resolve(StaticData data, FitInput fit, int[] slots)
     {
         ref readonly var type = ref data.Type(fit.HullTypeId);
@@ -31,6 +32,7 @@ internal sealed class FitHardpoints
         foreach (var module in fit.Modules)
         {
             if (module.Rack != Rack.Sub || module.Index >= slots[(int)Rack.Sub] || module.TypeId < 0) continue;
+            if (!FitHullCompatibility.Allows(data, fit.HullTypeId, module.TypeId)) continue;
             ref readonly var subsystem = ref data.Type(module.TypeId);
             foreach (var effect in data.TypeEffects(subsystem))
             {
