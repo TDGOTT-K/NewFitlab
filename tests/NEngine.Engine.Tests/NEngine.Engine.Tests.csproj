@@ -11,6 +11,8 @@
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.10.1" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="../../tools/NEngine.Check/Cases.cs" Link="Check/Cases.cs" />
+    <Compile Include="../../tools/NEngine.Check/Comparison.cs" Link="Check/Comparison.cs" />
     <ProjectReference Include="../../src/NEngine.Data/NEngine.Data.csproj" />
     <ProjectReference Include="../../src/NEngine.Dogma/NEngine.Dogma.csproj" />
     <ProjectReference Include="../../src/NEngine.World/NEngine.World.csproj" />

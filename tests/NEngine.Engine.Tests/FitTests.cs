@@ -1,3 +1,4 @@
+using NEngine.Check;
 using NEngine.Dogma.Fit;
 using NEngine.Host;
 using NEngine.Kernel.Attributes;
@@ -9,6 +10,33 @@ namespace NEngine.Engine.Tests;
 [Collection(typeof(FitPerformanceCollection))]
 public sealed class FitTests(ITestOutputHelper output)
 {
+    [Theory]
+    [InlineData("speed.max", true, true, false, false, 1)]
+    [InlineData("dps.total", true, true, false, false, 1)]
+    [InlineData("speed.max", true, false, false, false, 1)]
+    [InlineData("speed.max", true, true, true, false, 0)]
+    [InlineData("speed.max", false, true, false, false, 0)]
+    [InlineData("speed.max", true, true, false, true, 0)]
+    public void ComparerJudgesMissingStats(string stat, bool required, bool dual, bool disputed, bool present,
+        int failures)
+    {
+        var input = Eft.Parse(Shared.Data, "[Rifter, check]", SkillProfile.AllFive).Fit!;
+        var fit = FitCompiler.Compile(Shared.Data, input);
+        var result = fit.Evaluate();
+        var expected = result.Stats[stat];
+        if (!present) Assert.True(((Dictionary<string, double>)result.Stats).Remove(stat));
+        var q = new Quirks(false, [], [], [], [], null, null, []);
+        var refs = new List<(string, Reference, Quirks)> { ("pyfa", new("pyfa", [],
+            required ? new() { [stat] = expected } : [], []), q) };
+        if (dual) refs.Add(("legacy", new("legacy", [], required ? new() { [stat] = expected +
+            (disputed ? 10 : 0) } : [], []), q));
+        var outcome = new Comparer(Shared.Data, new(1e-9, []), []).Judge(fit, result, refs);
+        Assert.Equal(failures, outcome.Mismatches.Count);
+        Assert.Equal(disputed ? 1 : 0, outcome.Disputes.Count);
+        if (failures > 0) Assert.Contains("missing statistic", Assert.Single(outcome.Mismatches).Detail);
+        Assert.Equal((present ? 1 : 0, required && !disputed ? 1 : 0), outcome.Agreement["pyfa"]);
+    }
+
     private const string Rifter = """
         [Rifter, test]
         Damage Control II
