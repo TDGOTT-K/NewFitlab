@@ -62,6 +62,22 @@ C1 仅静止舰船、预先完成锁定、常规炮台和本地装甲维修，�
 `--json` 保留 `verdicts/cases` 并增加 `staticVerdicts/combatGroups`。
 单船打靶是单艘开火舰加惰性靶舰；双船对射双向开火；维修对抗为两艘受伤舰同时本地维修和开火。
 
+C2 使用 `schemaVersion: 2`，保留版本 1 的全部观测，增加实际每次炮台事件的
+`<eventTimeUs>/shots/<ship>/<module>/<activation>/{chance,sample,hit,wrecking,multiplier,damage}`。
+采集直接读取冻结旧引擎 `TurretResolved.turret`，不在采集器中计算公式。
+runner 的 chance/sample 使用现有炮台机制，hit/wrecking/damage 来自实际模拟事件，
+multiplier 为实际伤害与标称伤害之比；所有值仍经 `JudgeStats` / `JudgeValue` 比对。
+版本 2 的观察时间固定为 `[0]`，验证初始几何的首次齐射和防御层结算；
+旧引擎公开检查点要求整秒边界，0 秒观察保留高横向速度且不推进后续运动。
+非零速度舰的可选 `motionEft` 来自采集设置，以同一 SDE、All 5 编译真实配装，沿用现有运动准入。
+不修改准入规则，也不声明后续运动、毁灭或完整战斗支持。
+`combat-turret-near`（500 m、零横向速度）、`combat-turret-far`（12693.75 m、1.5 倍失准）、
+`combat-turret-transversal`（500 m、200 m/s 横向速度）分别分组。
+三例同配装、同种子 839、三门炮台：自然随机样本覆盖 wrecking、普通质量，以及远/高速档 miss；
+受伤靶舰让每例的真实伤害穿过护盾、装甲并损伤结构，观察结束时目标仍存活。
+`--case ID` 可重复指定，只采集指定场景；新增 C2 时不重写既有 C1 输入、参考或原始证据。
+重采所有场景可用 `python tools/capture/combat/capture.py --validate`。
+
 ## 物品路径
 
 三方（Pyfa、旧引擎、新引擎）用同一套路径标识物品：

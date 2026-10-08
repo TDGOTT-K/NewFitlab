@@ -16,6 +16,7 @@ internal sealed record Outcome(List<Finding> Mismatches, List<Finding> Disputes,
 /// Each reference first drops what it does not implement (gaps) and is mapped into SDE dogma representation.</summary>
 internal sealed class Comparer(StaticData data, Tolerance tolerance, HashSet<int> carriers)
 {
+    internal StaticData Data => data;
     private const int SkillLevel = 280;
 
     // Combat projections use the same reference-disagreement and missing-value semantics as fit values.

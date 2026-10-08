@@ -27,5 +27,37 @@
       { "id": "zeta", "x": 1000, "shield": 0, "armor": 0.5,
         "eft": "[Rifter, C1 repair contest]\nSmall Armor Repairer II\n\n\n125mm Gatling AutoCannon II, EMP S\n" }
     ]
+  },
+  {
+    "id": "combat-turret-near", "group": "C2 near / low transversal", "schemaVersion": 2,
+    "seed": 839, "observeAtUs": [0],
+    "locks": { "alpha": ["zeta"], "zeta": [] },
+    "pilots": [
+      { "id": "alpha", "x": 0, "shield": 1, "armor": 1,
+        "eft": "[Rifter, C2 turret]\n\n\n125mm Gatling AutoCannon II, EMP S\n125mm Gatling AutoCannon II, EMP S\n125mm Gatling AutoCannon II, EMP S\n" },
+      { "id": "zeta", "x": 500, "shield": 0.03, "armor": 0.08, "eft": "[Rifter, C2 target]\n" }
+    ]
+  },
+  {
+    "id": "combat-turret-far", "group": "C2 far / high falloff", "schemaVersion": 2,
+    "seed": 839, "observeAtUs": [0],
+    "locks": { "alpha": ["zeta"], "zeta": [] },
+    "pilots": [
+      { "id": "alpha", "x": 0, "shield": 1, "armor": 1,
+        "eft": "[Rifter, C2 turret]\n\n\n125mm Gatling AutoCannon II, EMP S\n125mm Gatling AutoCannon II, EMP S\n125mm Gatling AutoCannon II, EMP S\n" },
+      { "id": "zeta", "x": 12693.75, "shield": 0.03, "armor": 0.08,
+        "eft": "[Rifter, C2 target]\n" }
+    ]
+  },
+  {
+    "id": "combat-turret-transversal", "group": "C2 high transversal", "schemaVersion": 2,
+    "seed": 839, "observeAtUs": [0],
+    "locks": { "alpha": ["zeta"], "zeta": [] },
+    "pilots": [
+      { "id": "alpha", "x": 0, "shield": 1, "armor": 1,
+        "eft": "[Rifter, C2 turret]\n\n\n125mm Gatling AutoCannon II, EMP S\n125mm Gatling AutoCannon II, EMP S\n125mm Gatling AutoCannon II, EMP S\n" },
+      { "id": "zeta", "x": 500, "shield": 0.03, "armor": 0.08,
+        "velocity": { "x": 0, "y": 200, "z": 0 }, "eft": "[Rifter, C2 target]\n" }
+    ]
   }
 ]

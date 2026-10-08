@@ -26,10 +26,11 @@ public sealed class CombatCaseTests
     public void Every_combat_case_is_executed_and_grouped()
     {
         var results = CombatCases.Run(Root, null, Judge).ToArray();
-        Assert.Equal(3, results.Length);
-        Assert.Equal(3, results.Select(c => c.Group).Distinct().Count());
+        Assert.Equal(6, results.Length);
+        Assert.Equal(6, results.Select(c => c.Group).Distinct().Count());
         Assert.All(results, c => Assert.Equal("pass", c.Verdict));
-        Assert.Equal(420, results.Sum(c => c.Outcome!.Agreement["legacy"].Total));
+        Assert.Equal(420, results.Where(c => !c.Group.StartsWith("C2", StringComparison.Ordinal))
+            .Sum(c => c.Outcome!.Agreement["legacy"].Total));
         Assert.Single(CombatCases.Run(Root, "combat-exchange", Judge));
     }
 
@@ -82,7 +83,7 @@ public sealed class CombatCaseTests
         var output = CombatCaseRunner.Run(scenario);
         Assert.Equal(scenario.ObserveAtUs.Length * kinds.Count, output.Keys.Count(k => k.Contains("/events/")));
         Assert.All(after, p => Assert.Contains(p.Key, output.Keys));
-        Assert.Throws<InvalidDataException>(() => CombatCaseRunner.Run(scenario with { SchemaVersion = 2 }));
+        Assert.Throws<InvalidDataException>(() => CombatCaseRunner.Run(scenario with { SchemaVersion = 3 }));
     }
 
     [Fact]
@@ -99,5 +100,54 @@ public sealed class CombatCaseTests
             Assert.Throws<InvalidDataException>(() => CombatProvenance.Validate(file, Root, id, reference.RootElement));
         }
         finally { File.Delete(file); }
+    }
+
+    [Theory]
+    [InlineData("combat-turret-near", 0.99, 1, 3)]
+    [InlineData("combat-turret-far", 0.2, 0.22, 2)]
+    [InlineData("combat-turret-transversal", 0.58, 0.6, 2)]
+    public void C2_captures_wrecking_quality_misses_and_all_defense_layers(
+        string id, double minimumChance, double maximumChance, int hits)
+    {
+        var scenario = CombatCase.Read(Path.Combine(Root, "cases/combat", id + ".json"));
+        var output = CombatCaseRunner.Run(scenario, Shared.Data);
+        var reference = CaseFiles.ReadReference(Root, "legacy", id)!;
+        Assert.Empty(Judge.JudgeStats(output, [reference]).Mismatches);
+        Assert.Equal(3, output["0/events/TurretResolved"]);
+        Assert.Equal(hits, output.Where(p => p.Key.EndsWith("/hit", StringComparison.Ordinal)).Sum(p => p.Value));
+        Assert.Equal(1, output["0/shots/alpha/eft-4/1/wrecking"]);
+        Assert.Equal(3, output["0/shots/alpha/eft-4/1/multiplier"]);
+        Assert.InRange(output["0/shots/alpha/eft-6/1/multiplier"], 0.5, 1.5);
+        Assert.InRange(output["0/shots/alpha/eft-4/1/chance"], minimumChance, maximumChance);
+        Assert.Equal(0, output["0/ships/zeta/shield"]);
+        Assert.Equal(0, output["0/ships/zeta/armor"]);
+        Assert.InRange(output["0/ships/zeta/hull"], 1, scenario.Input.Ships[1].Hull.Hitpoints - 1);
+        var changed = scenario with { Input = scenario.Input with { Seed = scenario.Input.Seed + 1 } };
+        Assert.NotEmpty(Judge.JudgeStats(CombatCaseRunner.Run(changed, Shared.Data), [reference]).Mismatches);
+        var ships = scenario.Input.Ships.Select(s => s with
+        {
+            Modules = s.Modules.Select(m => m with { Damage = m.Damage * 0.5 }).ToArray(),
+        }).ToArray();
+        changed = scenario with { Input = scenario.Input with { Ships = ships } };
+        Assert.NotEmpty(Judge.JudgeStats(CombatCaseRunner.Run(changed, Shared.Data), [reference]).Mismatches);
+    }
+
+    [Theory]
+    [InlineData("combat-turret-far")]
+    [InlineData("combat-turret-transversal")]
+    public void C2_rejects_changed_range_or_tracking_application(string id)
+    {
+        var scenario = CombatCase.Read(Path.Combine(Root, "cases/combat", id + ".json"));
+        var ships = scenario.Input.Ships.Select(s => s with
+        {
+            Modules = s.Modules.Select(m => m with
+            {
+                Tracking = m.Tracking * 0.5, Falloff = m.Falloff * 0.5,
+            }).ToArray(),
+        }).ToArray();
+        var changed = scenario with { Input = scenario.Input with { Ships = ships } };
+        var outcome = Judge.JudgeStats(CombatCaseRunner.Run(changed, Shared.Data),
+            [CaseFiles.ReadReference(Root, "legacy", id)!]);
+        Assert.Contains(outcome.Mismatches, m => m.Detail.Contains("/chance", StringComparison.Ordinal));
     }
 }
