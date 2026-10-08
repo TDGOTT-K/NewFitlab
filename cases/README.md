@@ -91,6 +91,7 @@
 | `ehp.em` / `ehp.thermal` / `ehp.kinetic` / `ehp.explosive` | 100% 指定伤害类型时，按 shield、armor、hull 顺序累加各层最终 HP ÷ 该层对应最终共振；伤害顺序为 EM、thermal、kinetic、explosive。不含维修、回充、伤害应用或运行期效果 |
 | `cap.capacity` / `cap.recharge_s` | 电容容量 / 回充时间（秒） |
 | `cap.recharge_peak_gj_s` | 电容自然回充峰值 GJ/s：最终舰体 482 `capacitorCapacity`（GJ）× 2.5 ÷（最终 55 `rechargeRate`（ms）/1000）。峰值位于容量的 25%；含技能和当前状态启用的容量/回充修饰，不减激活模块耗电，不含注电、电容稳定性、持续坦度或运行期回充 |
+| `shield.recharge_peak_hp_s` | 被动护盾峰值回充 HP/s：最终舰体 263 `shieldCapacity`（HP）× 2.5 ÷（最终 479 `shieldRechargeRate`（毫秒）/1000）。峰值在护盾比例 25%，含技能、舰体及当前状态启用的容量与回充时间修饰；不含当前护盾比例的瞬时回充、抗性换算、持续坦度或主动护盾回充器维修量 |
 | `speed.max` | 最大速度（m/s），按当前模块状态 |
 | `align_s` | 起跳时间（秒），未取整 |
 | `signature` | 信号半径（m） |
@@ -118,6 +119,20 @@
 `cap-peak-stacking`、`cap-peak-online`、`cap-peak-active`。全部使用 All 5，覆盖容量电池、
 回充模块/改装件、多模块叠加（按 SDE 叠加规则），以及同配装维修器 online/active 的耗电对照。
 默认模块状态仍为 online；旧输入及已有参考数值不重生成，电容峰值与护盾被动回充分别输出。
+
+被动护盾峰值参考：SDE 3503375 的 263 单位为 113 `Hitpoints`，479 单位为 101 `Milliseconds`。
+Pyfa v2.68.0（`075d5c4585b48de6401cb52f74c679c6f994cf19`）`eos/saveddata/fit.py` 的
+`calculateShieldRecharge(percent=PEAK_RECHARGE)` 默认 `PEAK_RECHARGE=0.25`，直接用最终容量与毫秒转秒的
+回充时间计算 `10/T * sqrt(percent) * (1-sqrt(percent)) * C`；采集直接调用此 API。
+冻结旧引擎 `53ac75391ce1673a2fb591e676a351d10ef51c26` 的 `ShipMetrics.Analyze` 将
+`ship/263`、`ship/479 / 1000` 传入 `RechargeMath.Describe`，其 `PeakRecharge` 取比例 0.25 的速率。
+采集直接读取 `EveDefenseRechargeReadouts.cs` 的 `shieldRecharge.peakRecharge`（`hp/s`，
+`recharge_peak_at_quarter_fraction`），不读取 `instantaneousRecharge` 或维修输出。
+#89 的双参考批次仅六例：`shield-peak-rifter`、`shield-peak-drake`（all5 裸船技能/舰体对照）、
+`shield-peak-capacity`（扩展器与容量改装件）、`shield-peak-recharge`（回充模块与改装件）、
+`shield-peak-stacking`（重复容量与回充修饰；263、479 的 SDE `stackable=true`，无叠加惩罚）、
+`shield-peak-booster`（主动回充器对照，被动峰值与裸 Drake 相同，主动维修单独输出）。
+此批次只新增完整参考，不刷新任何既有参考文件。
 
 本地维修切片采用 SDE 3503375 的默认效果 27 `armorRepair`（组 62）与
 4 `shieldBoosting`（组 40），模块须显式声明维修量与周期属性，并直接要求
