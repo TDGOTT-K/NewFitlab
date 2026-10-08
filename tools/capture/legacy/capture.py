@@ -99,7 +99,15 @@ def tables(data):
     turrets = {t for t, row in types.items() if row["groupID"] in (53, 55, 74)}
     launchers = {t for t, row in types.items() if row["groupID"] in
                  (506, 507, 508, 509, 510, 511, 524, 771, 1245, 1327, 1562, 1673, 1674)}
-    return skills, racks, turrets, launchers
+    repairs = {}
+    for t, row in dogma.items():
+        attrs = {a["attributeID"]: a["value"] for a in row.get("dogmaAttributes", [])}
+        required = {attrs.get(a) for a in (182, 183, 184, 1285, 1289, 1290)}
+        for effect, group, skill, amount, layer in ((27, 62, 3393, 84, "armor"), (4, 40, 3416, 68, "shield")):
+            if (types[t]["groupID"] == group and skill in required and amount in attrs and 73 in attrs
+                    and any(e["effectID"] == effect and e["isDefault"] for e in row.get("dogmaEffects", []))):
+                repairs[t] = layer
+    return skills, racks, turrets, launchers, repairs
 
 
 def paths(fit, racks):
@@ -161,7 +169,7 @@ def capture(case_path, args, cli, dotnet, env, work, generator, source_tables):
     imported = command("sde-eft-import", "--id", case["id"], "--text", text)
     if imported["state"] != "converted" or not imported.get("fit"):
         raise ValueError("EFT_REJECTED: " + json.dumps(imported["issues"], ensure_ascii=False))
-    skills, racks, turrets, launchers = source_tables
+    skills, racks, turrets, launchers, repairs = source_tables
     fit = imported["fit"]
     fit["skills"] = skills
     native_paths, modules = paths(fit, racks)
@@ -221,6 +229,7 @@ def capture(case_path, args, cli, dotnet, env, work, generator, source_tables):
     stats.update(weapon_output(analysis, modules, turrets, "turret"))
     stats.update(weapon_output(analysis, modules, launchers, "missile"))
     stats.update(drone_output(analysis, fit["drones"]))
+    stats.update(repair_output(analysis, modules, repairs))
     # Frozen ShipMetrics.Analyze sums Layer.EffectiveHitpoints under context.IncomingDamage.
     # Supply named components: the legacy record's positional order differs from the case order.
     for damage in ("em", "thermal", "kinetic", "explosive"):
@@ -255,6 +264,20 @@ def capture(case_path, args, cli, dotnet, env, work, generator, source_tables):
             reference["stats"] = {k: stats[k] for k in stats if k in previous["stats"] or k.startswith("sensor.")}
     save(args.output / f"{case['id']}.json", reference)
     return case["id"]
+
+
+def repair_output(analysis, modules, types):
+    result = {"repair.armor_hp_s": 0.0, "repair.shield_hp_s": 0.0}
+    readings = analysis["metricReadouts"]["readings"]
+    for module in modules.values():
+        if (module["typeId"] not in types or not module["active"] or not module["online"]
+                or module.get("chargeTypeId") is not None):
+            continue
+        reading = readings[f"repairs/{module['id']}/activeHpPerSecond"]
+        if reading["state"] != "available":
+            raise ValueError(f"REPAIR_OUTPUT_UNAVAILABLE: {module['id']}")
+        result[f"repair.{types[module['typeId']]}_hp_s"] += float(reading["value"])
+    return result
 
 
 def drone_output(analysis, drones):

@@ -1,0 +1,7 @@
+{
+  "id": "repair-control",
+  "source": "#86 conventional local repair: active remote and hull repair plus passive shield control",
+  "eft": "[Rifter, Repair control]\nSmall Hull Repairer II\nShield Recharger II\n\nSmall Remote Armor Repairer II\nSmall Remote Shield Booster II",
+  "skills": "all5",
+  "states": { "med:0": "active", "high:0": "active", "high:1": "active" }
+}

@@ -1,0 +1,7 @@
+{
+  "id": "repair-inactive",
+  "source": "#86 conventional local repair: default online and explicit offline contribute zero",
+  "eft": "[Rifter, Inactive repairs]\nSmall Armor Repairer II\nSmall Armor Repairer I\n\nSmall Shield Booster II\nSmall Shield Booster I",
+  "skills": "all5",
+  "states": { "low:1": "offline", "med:1": "offline" }
+}

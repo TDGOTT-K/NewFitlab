@@ -1,0 +1,7 @@
+{
+  "id": "repair-shield-overload",
+  "source": "#86 conventional local repair: overloaded shield with hull bonus",
+  "eft": "[Maelstrom, Heated shield]\nLarge Shield Booster II",
+  "skills": "all5",
+  "states": { "med:0": "overload" }
+}

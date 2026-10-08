@@ -15,6 +15,7 @@ import zipfile
 from sde_data import DEFAULT_SDE, LOCK, convert, verify_sde
 from effect_handlers import generate
 from damage import damage_stats, total_exclusions
+from repair import repair_stats
 
 ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_PYFA = ROOT / ".tools/Pyfa-2.68.0"
@@ -291,6 +292,8 @@ def main():
                 raise ValueError("Case id does not match filename")
             fit, entities, input_types = parse_fit(case)
             derived = stats(fit)
+            repair, repair_excluded = repair_stats(fit)
+            derived.update(repair)
             items = {p: export_attrs(e.itemModifiedAttributes, ids) for p, e in entities.items()}
             items["char"] = {}  # eos has no standalone character attribute dictionary.
             for p, entity in entities.items():
@@ -302,6 +305,7 @@ def main():
                                   "reactiveArmorMode": "initial"},
                     "items": items, "stats": derived}
             excluded = total_exclusions(fit, input_types)
+            excluded.update(repair_excluded)
             if excluded:
                 data["comparisonExclusions"] = excluded
                 for name in excluded:

@@ -1,0 +1,7 @@
+{
+  "id": "repair-armor-overload",
+  "source": "#86 conventional local repair: overloaded armor with hull repair bonus",
+  "eft": "[Incursus, Heated armor]\nSmall Armor Repairer II",
+  "skills": "all5",
+  "states": { "low:0": "overload" }
+}

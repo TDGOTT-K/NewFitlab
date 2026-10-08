@@ -78,6 +78,7 @@ internal static class FitStats
         stats["volley.drone"] = volley;
         stats["dps.total"] = stats["dps.turret"] + stats["dps.missile"] + dps;
         stats["volley.total"] = stats["volley.turret"] + stats["volley.missile"] + volley;
+        FitRepairStats.Add(fit, items, stats);
         return stats;
     }
 
