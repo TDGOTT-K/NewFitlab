@@ -38,12 +38,12 @@ internal static class FitItems
         Add(items, data, ItemKind.Hull, fit.HullTypeId, "ship", ModuleState.Online, -1, 0);
         foreach (var m in fit.Modules)
         {
-            if (m.Index >= slots[(int)m.Rack]) continue;
             var path = FitInput.Path(m);
             // Reject before allocating either the module or its attached charge.
             // Input rack indexes retain gaps; accepted instance indexes remain dense.
             // Remaining admission errors follow input order, after rack-first overflow diagnostics.
             if (!FitRigSizes.Admit(data, fit.HullTypeId, m.TypeId, path, issues)) continue;
+            if (m.Index >= slots[(int)m.Rack]) continue;
             var module = items.Count;
             var loaded = m.ChargeTypeId is { } charge
                 && FitCharges.Admit(data, m.TypeId, charge, path + "/charge", issues);
