@@ -7,6 +7,20 @@ namespace NEngine.Engine.Tests;
 
 public sealed class StaticEffectCoverageTests
 {
+    [Fact]
+    public void DebuffLanceHasOnlyActivationBindingsAndKeepsItsPublishedReferences()
+    {
+        var effect = Shared.Data.Effect(11691);
+        Assert.Equal(("debuffLance", NEngine.Data.EffectCategory.Active, true, 6, 73),
+            (Shared.Data.Name(effect), effect.Category, effect.IsOffensive,
+                effect.DischargeAttributeId, effect.DurationAttributeId));
+        Assert.True(Shared.Data.Modifiers(effect).IsEmpty);
+        var entry = Assert.Single(EffectCoverage.Generate(Shared.Data), e => e.EffectId == 11691);
+        Assert.Equal((EffectCoverageCategory.Runtime, EffectCoverageStatus.NoStaticAttributeEffect),
+            (entry.Category, entry.Status));
+        Assert.Contains("no modifierInfo; discharge 6 and duration 73", entry.Reason);
+        Assert.Equal(new[] { 77398, 77399, 77400, 77401 }, entry.TypeIds);
+    }
     [Theory]
     [InlineData(21, EffectCoverageStatus.Implemented)]
     [InlineData(16, EffectCoverageStatus.Implemented)]

@@ -29992,8 +29992,8 @@
   ],
   "counts": {
     "implemented": 2107,
-    "no static attribute effect": 36,
-    "unimplemented": 83
+    "no static attribute effect": 37,
+    "unimplemented": 82
   },
   "effects": [
     {
@@ -77678,6 +77678,19 @@
       ]
     },
     {
+      "effectId": 11691,
+      "name": "debuffLance",
+      "category": "runtime",
+      "status": "no static attribute effect",
+      "reason": "SDE 3503375 debuffLance has no modifierInfo; discharge 6 and duration 73 bind activation parameters, not static attribute writes; published lance descriptions place damage, capacitor wave, recipient debuffs and timed self restrictions after firing; these runtime actions are not implemented; the separate passive effect 11714 applies fitted cloaking modifier 5425 -\u003E ship/2454 through the generic compiler",
+      "typeIds": [
+        77398,
+        77399,
+        77400,
+        77401
+      ]
+    },
+    {
       "effectId": 12126,
       "name": "microJumpPortalDriveCapital",
       "category": "runtime",
@@ -79869,19 +79882,6 @@
         43660,
         43662,
         43664
-      ]
-    },
-    {
-      "effectId": 11691,
-      "name": "debuffLance",
-      "category": "runtime",
-      "status": "unimplemented",
-      "reason": "no static attribute implementation established for this runtime exclusion; weapon firing/damage delivery is a runtime action",
-      "typeIds": [
-        77398,
-        77399,
-        77400,
-        77401
       ]
     },
     {

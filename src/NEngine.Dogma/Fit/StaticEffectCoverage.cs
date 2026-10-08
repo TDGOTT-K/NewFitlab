@@ -57,6 +57,21 @@ public static class StaticEffectCoverage
                 + "damage output uses final attributes via existing derived statistics";
             return EffectCoverageStatus.NoStaticAttributeEffect;
         }
+        // Complete SDE 3503375 dogmaEffects: debuffLance is offensive/active, with no modifierInfo.
+        // Its only attribute bindings are capacitorNeed (6) and duration (73), both activation inputs.
+        // Type descriptions place damage, capacitor waves, recipient debuffs and self restrictions after firing.
+        // The four published lances separately reference passive effect 11714: 5425 -> ship/2454.
+        // That fitted cloaking write belongs to the generic compiler, not to firing effect 11691.
+        if (effect.EffectId == 11691 && data.Modifiers(effect).IsEmpty)
+        {
+            reason = "SDE 3503375 debuffLance has no modifierInfo; discharge 6 and duration 73 "
+                + "bind activation parameters, not static attribute writes; "
+                + "published lance descriptions place damage, capacitor wave, recipient debuffs and timed "
+                + "self restrictions after firing; these runtime actions are not implemented; "
+                + "the separate passive effect 11714 applies fitted cloaking modifier 5425 -> ship/2454 "
+                + "through the generic compiler";
+            return EffectCoverageStatus.NoStaticAttributeEffect;
+        }
         // Only explicit action-only exclusions establish absence of static attribute transformations.
         // Target/area/dungeon category alone says nothing about recipient attributes.
         if (effect.EffectId is 4 or 26 or 27 or 4936 or 5275 or 48 or 38 or 101 or 103 or 104 or 127
