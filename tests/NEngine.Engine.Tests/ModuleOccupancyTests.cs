@@ -59,6 +59,8 @@ public sealed class ModuleOccupancyTests
     [Theory]
     [InlineData(0, "Tengu", "MODULE_SLOT_OCCUPIED", Rack.Sub)]
     [InlineData(5, "Tengu", "SLOT_OVERFLOW", Rack.Sub)]
+    [InlineData(-1, "Tengu", "MODULE_INDEX_NEGATIVE", Rack.Sub)]
+    [InlineData(int.MinValue, "Tengu", "MODULE_INDEX_NEGATIVE", Rack.Sub)]
     [InlineData(0, "Loki", "HULL_RESTRICTION", Rack.Sub)]
     [InlineData(0, "Tengu", "MODULE_RACK_MISMATCH", Rack.Low)]
     [InlineData(0, "Tengu", "MODULE_RACK_MISMATCH", Rack.Med)]
@@ -82,6 +84,12 @@ public sealed class ModuleOccupancyTests
         if (code != "MODULE_SLOT_OCCUPIED")
             Same(Compile(fit with { Modules = [.. weapons, valid] }),
                 Compile(fit with { Modules = [loser, .. weapons, valid] }));
+        if (index < 0)
+        {
+            var alone = Compile(fit with { Modules = [.. weapons, loser] });
+            Assert.Contains(alone.Issues, i => i.Code == "SLOT_OVERFLOW" && i.Path == "high:0");
+            Same(Compile(fit with { Modules = weapons }), alone);
+        }
     }
 
     [Theory]
@@ -114,6 +122,38 @@ public sealed class ModuleOccupancyTests
     }
 
     [Theory]
+    [InlineData(Rack.Low, -1, null)]
+    [InlineData(Rack.Med, -1, null)]
+    [InlineData(Rack.High, int.MinValue, null)]
+    [InlineData(Rack.Rig, -1, null)]
+    [InlineData(Rack.Sub, -1, null)]
+    [InlineData((Rack)5, 2, null)]
+    [InlineData((Rack)255, 2, -1)]
+    [InlineData((Rack)255, 2, 34319)]
+    [InlineData((Rack)255, -1, int.MaxValue)]
+    public void MalformedPositionsAreExcludedBeforeTypeRackAndInstanceAdmission(Rack rack, int index, int? type)
+    {
+        var fit = Parse("[Rifter, test]\n200mm AutoCannon II,EMP S\n200mm AutoCannon II,EMP S\n"
+            + "200mm AutoCannon II,EMP S");
+        var rejected = fit.Modules[0] with { Rack = rack, Index = index, TypeId = type ?? fit.Modules[0].TypeId };
+        foreach (var state in Enum.GetValues<ModuleState>())
+        {
+            var actual = Compile(fit with { Modules = [rejected with { State = state }, .. fit.Modules] });
+            var codes = new List<string>();
+            if (!Enum.IsDefined(rack)) codes.Add("MODULE_RACK_INVALID");
+            if (index < 0) codes.Add("MODULE_INDEX_NEGATIVE");
+            Assert.Equal(codes, actual.Issues.Select(i => i.Code));
+            Assert.All(actual.Issues, i =>
+            {
+                Assert.Equal((IssueSeverity.Error, FitInput.Path(rejected)), (i.Severity, i.Path));
+                Assert.StartsWith($"input 0, module {rejected.TypeId}, requested rack {rack}, requested index {index}",
+                    i.Message);
+            });
+            Same(Compile(fit), actual);
+        }
+    }
+
+    [Theory]
     [InlineData(-1)]
     [InlineData(34319)] // Confessor Defense Mode has no rack marker.
     public void UndeclaredAndUnresolvedTypesKeepExistingAdmission(int type)
@@ -132,6 +172,7 @@ public sealed class ModuleOccupancyTests
     private static CompiledFit Compile(FitInput fit) => FitCompiler.Compile(Shared.Data, fit);
     private static void Same(CompiledFit expected, CompiledFit actual)
     {
+        Assert.Equal(Enumerable.Range(0, actual.Items.Count), actual.Items.Select(i => i.Index));
         Assert.Equal(expected.Items.Select(i => (i.Index, i.Kind, i.Path, i.TypeId, i.State, i.Other)),
             actual.Items.Select(i => (i.Index, i.Kind, i.Path, i.TypeId, i.State, i.Other)));
         Assert.Equal(expected.Slots, actual.Slots);
@@ -140,7 +181,11 @@ public sealed class ModuleOccupancyTests
         Assert.Equal(expected.Edges.SelectMany(e => e.Formula ?? []), actual.Edges.SelectMany(e => e.Formula ?? []));
         var baseline = expected.Evaluate();
         var result = actual.Evaluate();
-        foreach (var (path, attributes) in baseline.Items) Assert.Equal(attributes, result.Items[path]);
-        Assert.Equal(baseline.Stats, result.Stats);
+        Assert.Equal(baseline.Items.Keys, result.Items.Keys);
+        foreach (var (path, attributes) in baseline.Items) Assert.Equal(
+            attributes.Select(a => (a.Key, BitConverter.DoubleToInt64Bits(a.Value))),
+            result.Items[path].Select(a => (a.Key, BitConverter.DoubleToInt64Bits(a.Value))));
+        Assert.Equal(baseline.Stats.Select(s => (s.Key, BitConverter.DoubleToInt64Bits(s.Value))),
+            result.Stats.Select(s => (s.Key, BitConverter.DoubleToInt64Bits(s.Value))));
     }
 }

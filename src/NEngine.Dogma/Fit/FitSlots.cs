@@ -21,7 +21,8 @@ internal static class FitSlots
     /// <summary>SDE 3503375: only passive slotModifier changes rack capacities; neither capacities nor
     /// its bonus attributes have modifierInfo dependencies. Subsystem capacity itself comes from the hull.
     /// Use the shared admission decisions, including for offline subsystems; never reselect occupants.</summary>
-    public static int[] Resolve(StaticData data, FitInput fit, bool[] subsystems, List<FitIssue> issues)
+    public static int[] Resolve(StaticData data, FitInput fit, bool[] positions, bool[] subsystems,
+        List<FitIssue> issues)
     {
         var capacity = new double[Racks.Length];
         ref readonly var hull = ref data.Type(fit.HullTypeId);
@@ -49,8 +50,12 @@ internal static class FitSlots
         {
             var count = (int)capacity[(int)rack];
             slots[(int)rack] = count;
-            foreach (var module in fit.Modules)
+            // Upper overflow remains independent of physical eligibility, but malformed positions
+            // never enter capacity admission. Use the original input ordinals rather than filtering.
+            for (var i = 0; i < fit.Modules.Count; i++)
             {
+                if (!positions[i]) continue;
+                var module = fit.Modules[i];
                 if (module.Rack != rack || module.Index < count) continue;
                 var name = rack.ToString().ToLowerInvariant();
                 issues.Add(new(IssueSeverity.Error, "SLOT_OVERFLOW", FitInput.Path(module),
