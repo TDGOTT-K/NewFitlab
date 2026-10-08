@@ -54,6 +54,8 @@ public sealed class StaticEffectCoverageTests
     [InlineData(263, EffectCoverageStatus.NoStaticAttributeEffect)]
     [InlineData(6188, EffectCoverageStatus.NoStaticAttributeEffect)] // #156 source-fit paired captures.
     [InlineData(6186, EffectCoverageStatus.NoStaticAttributeEffect)]
+    [InlineData(39, EffectCoverageStatus.NoStaticAttributeEffect)] // #169 includes native Abyssal source captures.
+    [InlineData(5934, EffectCoverageStatus.Unimplemented)] // Scrambler target writes are not part of #169.
     [InlineData(1022, EffectCoverageStatus.Unimplemented)] // Starbase effect without static implementation.
     public void StaticStatusUsesAttributeEvidence(int id, EffectCoverageStatus expected)
     {
@@ -61,6 +63,21 @@ public sealed class StaticEffectCoverageTests
         var category = EffectCoverage.Classify(Shared.Data, effect, out var detail);
         Assert.Equal(expected, StaticEffectCoverage.Classify(Shared.Data, effect, category, detail, out var reason));
         Assert.False(string.IsNullOrWhiteSpace(reason));
+    }
+
+    [Fact]
+    public void WarpDisruptKeepsItsRecipientWriteAndEveryPublishedBearer()
+    {
+        var effect = Shared.Data.Effect(39);
+        var modifier = Assert.Single(Shared.Data.Modifiers(effect).ToArray());
+        Assert.Equal((105, 104, NEngine.Data.ModifierDomain.Target),
+            (modifier.ModifyingAttributeId, modifier.ModifiedAttributeId, modifier.Domain));
+        var entry = Assert.Single(EffectCoverage.Generate(Shared.Data), e => e.EffectId == 39);
+        Assert.Equal((EffectCoverageCategory.Runtime, EffectCoverageStatus.NoStaticAttributeEffect, 29),
+            (entry.Category, entry.Status, entry.TypeIds.Count));
+        Assert.Contains(32459, entry.TypeIds);
+        Assert.Contains(47736, entry.TypeIds);
+        Assert.Contains(56304, entry.TypeIds);
     }
 
     [Fact]
