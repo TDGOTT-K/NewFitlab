@@ -58,6 +58,25 @@ public sealed class ModuleLimitTests
         Same(Compile(fit with { Modules = peers }), actual);
     }
 
+    [Theory]
+    [InlineData(ModuleState.Offline)]
+    [InlineData(ModuleState.Online)]
+    [InlineData(ModuleState.Active)]
+    [InlineData(ModuleState.Overload)]
+    public void QuantityRejectedDeclarersLeaveLaterUndeclaringPeersUnrestricted(ModuleState state)
+    {
+        var fit = Parse("[Revelation, test]\nMedium Ancillary Shield Booster,Navy Cap Booster 50\n"
+            + "Capital Ancillary Shield Booster,Navy Cap Booster 3200\n"
+            + "Medium Ancillary Shield Booster,Navy Cap Booster 50");
+        var declarer = fit.Modules[1] with { State = state };
+        var actual = Compile(fit with { Modules = [fit.Modules[0], declarer, fit.Modules[2],
+            declarer with { Index = 3 }] });
+        Assert.Equal(new[] { "med:1", "med:3" }, actual.Issues
+            .Where(i => i.Code == "MODULE_GROUP_LIMIT").Select(i => i.Path));
+        Same(Compile(fit with { Modules = [fit.Modules[0], fit.Modules[2]] }), actual);
+        Assert.DoesNotContain(actual.Items, i => i.Path is "med:1/charge" or "med:3/charge");
+    }
+
     private static FitInput Parse(string eft) => Eft.Parse(Shared.Data, eft, SkillProfile.AllFive).Fit!;
     private static CompiledFit Compile(FitInput fit) => FitCompiler.Compile(Shared.Data, fit);
     private static void Same(CompiledFit expected, CompiledFit actual)

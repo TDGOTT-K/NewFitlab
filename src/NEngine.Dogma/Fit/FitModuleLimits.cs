@@ -10,64 +10,82 @@ internal static class FitModuleLimits
     private const int MaxGroupFitted = 1544, MaxTypeFitted = 2431;
 
     /// <summary>
-    /// Resolve declarations only from physically admitted modules, never from unrelated types in the SDE.
-    /// All admitted peers of a declaring module share its group allowance, even distinct/undeclaring types.
+    /// Resolve declarations only from retained modules, never from unrelated types in the SDE.
+    /// All retained peers of a declaring module share its group allowance, even distinct/undeclaring types.
     /// SDE 3503375's positive group declarations agree within each group; the minimum expresses their scope.
     /// Type allowances are separate and apply only to identical type IDs. Missing/zero means no declaration.
     /// Use raw declarations: hull-modified maxGroupFitted (e.g. FAX capacitor boosters) is not a fit limit.
+    /// A candidate checks retained peers and its own limit in input order.
+    /// If earlier undeclaring peers fill that limit, the declaring candidate is rejected.
+    /// Rejected declarers leave later undeclaring peers unrestricted.
+    /// Counts and declarations are committed together only after both constraints pass.
     /// </summary>
     public static void Apply(StaticData data, FitModuleAdmission.Decision[] modules)
     {
-        var groupLimits = new Dictionary<int, double>();
-        var typeLimits = new Dictionary<int, double>();
+        var groups = new Dictionary<int, Allowance>();
+        var types = new Dictionary<int, Allowance>();
         foreach (var decision in modules)
         {
             if (decision.Module is not { TypeId: >= 0 } module) continue;
             ref readonly var type = ref data.Type(module.TypeId);
-            Declare(data, type, MaxGroupFitted, type.GroupId, groupLimits);
-            Declare(data, type, MaxTypeFitted, type.TypeId, typeLimits);
+            Track(data, type, MaxGroupFitted, type.GroupId, groups);
+            Track(data, type, MaxTypeFitted, type.TypeId, types);
         }
 
-        // Most fits declare no count limits. Avoid counters and the second traversal for that common case.
-        if (groupLimits.Count == 0 && typeLimits.Count == 0) return;
-        var groups = new Dictionary<int, int>();
-        var types = new Dictionary<int, int>();
+        // Track potential domains, including peers before their declarer, without activating its limit.
+        // Most fits declare no count limits. Avoid the second traversal for that common case.
+        if (groups.Count == 0 && types.Count == 0) return;
         for (var i = 0; i < modules.Length; i++)
         {
             var decision = modules[i];
             if (decision.Module is not { TypeId: >= 0 } module) continue;
             ref readonly var type = ref data.Type(module.TypeId);
-            var groupCount = groups.GetValueOrDefault(type.GroupId) + 1;
-            var typeCount = types.GetValueOrDefault(type.TypeId) + 1;
-            // Check both independently, but commit neither counter when either limit rejects the module.
-            var admitted = Within(groupLimits, type.GroupId, groupCount, "MODULE_GROUP_LIMIT", "group",
+            var group = Propose(data, type, MaxGroupFitted, type.GroupId, groups);
+            var identical = Propose(data, type, MaxTypeFitted, type.TypeId, types);
+            // Check both independently. Rejection commits neither counts nor the candidate's declarations.
+            var admitted = Within(group, type.GroupId, "MODULE_GROUP_LIMIT", "group",
                 module, decision.Issues);
-            admitted &= Within(typeLimits, type.TypeId, typeCount, "MODULE_TYPE_LIMIT", "type",
+            admitted &= Within(identical, type.TypeId, "MODULE_TYPE_LIMIT", "type",
                 module, decision.Issues);
             if (!admitted)
             {
                 modules[i] = decision with { Module = null };
                 continue;
             }
-            // A declaration-free group/type cannot affect any later decision in this fit.
-            if (groupLimits.ContainsKey(type.GroupId)) groups[type.GroupId] = groupCount;
-            if (typeLimits.ContainsKey(type.TypeId)) types[type.TypeId] = typeCount;
+            if (groups.ContainsKey(type.GroupId)) groups[type.GroupId] = group;
+            if (types.ContainsKey(type.TypeId)) types[type.TypeId] = identical;
         }
     }
 
-    private static void Declare(StaticData data, in TypeRow type, int attribute, int key,
-        Dictionary<int, double> limits)
+    private readonly record struct Allowance(int Fitted, double? Limit);
+
+    private static double? Declaration(StaticData data, in TypeRow type, int attribute)
+        => data.TryGetTypeAttribute(type, attribute, out var value) && value > 0 ? value : null;
+
+    private static void Track(StaticData data, in TypeRow type, int attribute, int key,
+        Dictionary<int, Allowance> allowances)
     {
-        if (!data.TryGetTypeAttribute(type, attribute, out var limit) || limit <= 0) return;
-        if (!limits.TryGetValue(key, out var previous) || limit < previous) limits[key] = limit;
+        // This scan selects counters only. No limit exists until its declaring module is retained.
+        if (Declaration(data, type, attribute) is not null) allowances.TryAdd(key, default);
     }
 
-    private static bool Within(Dictionary<int, double> limits, int key, int count, string code, string kind,
+    private static Allowance Propose(StaticData data, in TypeRow type, int attribute, int key,
+        Dictionary<int, Allowance> allowances)
+    {
+        if (!allowances.TryGetValue(key, out var previous)) return default;
+        var limit = previous.Limit;
+        if (Declaration(data, type, attribute) is { } declaration)
+            limit = limit is { } retained ? Math.Min(retained, declaration) : declaration;
+        return new(previous.Fitted + 1, limit);
+    }
+
+    private static bool Within(Allowance allowance, int key, string code, string kind,
         FitModule module, List<FitIssue> issues)
     {
-        if (!limits.TryGetValue(key, out var limit) || count <= limit) return true;
+        if (allowance.Limit is not { } limit || allowance.Fitted <= limit) return true;
         issues.Add(new(IssueSeverity.Error, code, FitInput.Path(module),
-            FormattableString.Invariant($"module {module.TypeId}: {kind} {key}, fitted {count}, limit {limit}")));
+            FormattableString.Invariant($"module {module.TypeId}: {kind} {key}, ")
+                + FormattableString.Invariant($"fitted {allowance.Fitted}, limit {limit}")));
         return false;
     }
 }
