@@ -14,6 +14,7 @@ import zipfile
 
 from sde_data import DEFAULT_SDE, LOCK, convert, verify_sde
 from effect_handlers import generate
+from damage import damage_stats, total_exclusions
 
 ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_PYFA = ROOT / ".tools/Pyfa-2.68.0"
@@ -131,7 +132,7 @@ def parse_fit(case):
         if category == "Drone":
             entity, rack, collection = Drone(base), "drone", fit.drones
             entity.amount = count
-            entity.amountActive = 0
+            entity.amountActive = case.get("droneActive", {}).get(f"drone:{counters['drone']}", 0)
         elif category == "Implant":
             is_booster = base.group.name == "Booster"
             entity = Booster(base) if is_booster else Implant(base)
@@ -173,7 +174,15 @@ def parse_fit(case):
     unused = set(case.get("states", {})) - used_states
     if unused:
         raise ValueError(f"Unresolved module states: {sorted(unused)}")
+    unused = set(case.get("droneActive", {})) - {p for p in paths if p.startswith("drone:")}
+    if unused:
+        raise ValueError(f"Unresolved droneActive paths: {sorted(unused)}")
     fit.calculateModifiedAttributes()
+    requested = sum(d.amountActive for d in fit.drones)
+    bandwidth = sum(d.amountActive * d.getModifiedItemAttr("droneBandwidthUsed") for d in fit.drones)
+    if (requested > fit.extraAttributes["maxActiveDrones"]
+            or bandwidth > fit.ship.getModifiedItemAttr("droneBandwidth", 0)):
+        raise ValueError("Drone request exceeds final active count or bandwidth; cannot capture a legal total")
     return fit, paths, input_types
 
 
@@ -193,17 +202,7 @@ def stats(fit):
               "speed.max": fit.maxSpeed, "align_s": fit.alignTime, "signature": get("signatureRadius"),
               "lock.range": fit.maxTargetRange, "lock.scanres": get("scanResolution"),
               "lock.max_targets": fit.maxTargets}
-    turrets = [m for m in fit.modules if m.item.group.ID in (53, 55, 74) and m.charge is not None]
-    for module in turrets:
-        module.forceReload = False  # Initial-cycle output, not sustained damage with reload.
-    result["dps.turret"] = sum(m.getDps().total for m in turrets)
-    result["volley.turret"] = sum(m.getVolley().total for m in turrets)
-    launchers = [m for m in fit.modules if m.item.group.ID in
-                 (506, 507, 508, 509, 510, 511, 524, 771, 1245, 1327, 1562, 1673, 1674) and m.charge is not None]
-    for module in launchers:
-        module.forceReload = False
-    result["dps.missile"] = sum(m.getDps().total for m in launchers)
-    result["volley.missile"] = sum(m.getVolley().total for m in launchers)
+    result.update(damage_stats(fit))
     for layer, hp in fit.hp.items():
         result[f"hp.{layer}"] = hp
         prefix = "" if layer == "hull" else layer
@@ -294,6 +293,11 @@ def main():
                     "generator": {"tool": "pyfa", "version": version, "data": str(eos.config.gamedata_version),
                                   "reactiveArmorMode": "initial"},
                     "items": items, "stats": derived}
+            excluded = total_exclusions(fit, input_types)
+            if excluded:
+                data["comparisonExclusions"] = excluded
+                for name in excluded:
+                    derived.pop(name, None)
             if differences:
                 data["dataMismatch"] = differences
             # Reject NaN/Infinity instead of writing non-JSON or silently clamping reference values.

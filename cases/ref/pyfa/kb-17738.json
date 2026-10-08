@@ -683,6 +683,8 @@
     "volley.turret": 0.0,
     "dps.missile": 0.0,
     "volley.missile": 0.0,
+    "dps.drone": 0.0,
+    "volley.drone": 0.0,
     "hp.shield": 23815.0,
     "resist.shield.em": 0.0,
     "resist.shield.thermal": 0.19999999999999996,
@@ -699,5 +701,9 @@
     "resist.hull.kinetic": 0.32999999999999996,
     "resist.hull.explosive": 0.32999999999999996,
     "ehp.omni": 62539.823678542154
+  },
+  "comparisonExclusions": {
+    "dps.total": "unsupported damage component: Large EMP Smartbomb II (group 72)",
+    "volley.total": "unsupported damage component: Large EMP Smartbomb II (group 72)"
   }
 }

@@ -688,6 +688,8 @@
     "volley.turret": 0.0,
     "dps.missile": 0.0,
     "volley.missile": 0.0,
+    "dps.drone": 0.0,
+    "volley.drone": 0.0,
     "hp.shield": 119375.0,
     "resist.shield.em": 0.43125,
     "resist.shield.thermal": 0.29999999999999993,
@@ -704,5 +706,9 @@
     "resist.hull.kinetic": 0.598,
     "resist.hull.explosive": 0.598,
     "ehp.omni": 719019.3407379535
+  },
+  "comparisonExclusions": {
+    "dps.total": "unsupported damage component: 'Notos' Compact Large Proton Smartbomb (group 72)",
+    "volley.total": "unsupported damage component: 'Notos' Compact Large Proton Smartbomb (group 72)"
   }
 }

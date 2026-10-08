@@ -163,6 +163,19 @@ def capture(case_path, args, cli, dotnet, env, work, generator, source_tables):
     fit = imported["fit"]
     fit["skills"] = skills
     native_paths, modules = paths(fit, racks)
+    drone_active = case.get("droneActive", {})
+    drone_paths = {p for p in native_paths.values() if p.startswith("drone:")}
+    if set(drone_active) - drone_paths:
+        raise ValueError("DRONE_STATE: unresolved droneActive path")
+    group_members = Counter()
+    group_counts = Counter(native_paths["drone." + d["id"]] for d in fit["drones"])
+    for drone in fit["drones"]:
+        path = native_paths["drone." + drone["id"]]
+        active = drone_active.get(path, 0)
+        if not isinstance(active, int) or not 0 <= active <= group_counts[path]:
+            raise ValueError(f"DRONE_STATE: invalid active count at {path}")
+        drone["deployed"] = group_members[path] < active
+        group_members[path] += 1
     for path, state in case.get("states", {}).items():
         if path not in modules or state not in ("offline", "online", "active", "overload"):
             raise ValueError(f"MODULE_STATE: unsupported {path}={state}")
@@ -200,6 +213,7 @@ def capture(case_path, args, cli, dotnet, env, work, generator, source_tables):
             stats[name] = 1.0 - value if name.startswith("resist.") else value
     stats.update(weapon_output(analysis, modules, turrets, "turret"))
     stats.update(weapon_output(analysis, modules, launchers, "missile"))
+    stats.update(drone_output(analysis, fit["drones"]))
     # Frozen ShipMetrics.Analyze sums Layer.EffectiveHitpoints under context.IncomingDamage.
     # Supply named components: the legacy record's positional order differs from the case order.
     for damage in ("em", "thermal", "kinetic", "explosive"):
@@ -213,8 +227,34 @@ def capture(case_path, args, cli, dotnet, env, work, generator, source_tables):
             raise ValueError(f"EHP_UNAVAILABLE: {damage}: {reading}")
         stats[f"ehp.{damage}"] = float(reading["value"])
     reference = {"case": case["id"], "generator": generator, "items": items, "stats": stats}
+    unsupported = [m["id"] for m in modules.values()
+                   if m["id"] in analysis["weapons"] and m["typeId"] not in turrets | launchers]
+    unsupported.extend(analysis["smartbombs"])
+    unsupported.extend(analysis["bombLaunchers"])
+    unsupported.extend(analysis["fighters"])
+    if unsupported:
+        reason = "unsupported damage components: " + ", ".join(unsupported)
+        reference["comparisonExclusions"] = {"dps.total": reason, "volley.total": reason}
+    else:
+        for kind in ("dps", "volley"):
+            stats[f"{kind}.total"] = sum(stats[f"{kind}.{c}"] for c in ("turret", "missile", "drone"))
     save(args.output / f"{case['id']}.json", reference)
     return case["id"]
+
+
+def drone_output(analysis, drones):
+    result = {"dps.drone": 0.0, "volley.drone": 0.0}
+    readings = analysis["metricReadouts"]["readings"]
+    for drone in drones:
+        # Legacy's per-drone readouts include stowed drones. Aggregate only the input's launched members.
+        if not drone["deployed"] or drone["id"] not in analysis["drones"]:
+            continue
+        for kind, metric in (("dps", "nominalDps"), ("volley", "volleyDamage")):
+            reading = readings[f"drones/{drone['id']}/{metric}"]
+            if reading["state"] != "available":
+                raise ValueError(f"DRONE_OUTPUT_UNAVAILABLE: {drone['id']}/{metric}")
+            result[f"{kind}.drone"] += float(reading["value"])
+    return result
 
 
 def weapon_output(analysis, modules, types, kind):

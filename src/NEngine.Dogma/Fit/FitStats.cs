@@ -20,7 +20,7 @@ internal static class FitStats
     private static readonly string[] DamageTypes = ["em", "thermal", "kinetic", "explosive"];
 
     public static Dictionary<string, double> Compute(CompiledFit fit,
-        IReadOnlyDictionary<string, Dictionary<int, double>> items)
+        IReadOnlyDictionary<string, Dictionary<int, double>> items, List<FitIssue> issues)
     {
         var ship = items["ship"];
         double Ship(int a) => ship.GetValueOrDefault(a);
@@ -68,6 +68,11 @@ internal static class FitStats
         MissileOutput(fit, items, out dps, out volley);
         stats["dps.missile"] = dps;
         stats["volley.missile"] = volley;
+        FitDroneStats.Output(fit, items, issues, out dps, out volley);
+        stats["dps.drone"] = dps;
+        stats["volley.drone"] = volley;
+        stats["dps.total"] = stats["dps.turret"] + stats["dps.missile"] + dps;
+        stats["volley.total"] = stats["volley.turret"] + stats["volley.missile"] + volley;
         return stats;
     }
 
