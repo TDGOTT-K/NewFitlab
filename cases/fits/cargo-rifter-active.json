@@ -1,0 +1,7 @@
+{
+  "id": "cargo-rifter-active",
+  "source": "issue #102 same ordinary cargo capacity with active propulsion",
+  "eft": "[Rifter, Ordinary cargo active control]\n1MN Afterburner II",
+  "skills": "all5",
+  "states": { "med:0": "active" }
+}

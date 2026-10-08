@@ -104,6 +104,7 @@
 | `dps.drone` / `volley.drone` | 仅已放出的常规战斗无人机（含岗哨）：各组可放出数量 × 最终 64 × 最终 114/116/117/118 之和为齐射；各组齐射 ÷ 最终 51/1000 秒为 DPS。不含追踪、飞行、应用或铁骑；非伤害无人机也占用放出数量和带宽 |
 | `drone.bay_m3` | 最终舰体 283 `droneCapacity`：常规无人机舱总容量（m³），含当前状态启用的配装修饰；不是已占用体积、无人机数量或铁骑舱容量。无无人机舱为 0，与无人机是否放出无关 |
 | `drone.bandwidth_total_mbit_s` | 最终舰体 1271 `droneBandwidth`：常规无人机总带宽容量（Mbit/s），含当前状态启用的配装修饰；不是请求或已接受放出无人机的带宽用量、最大放出数量或铁骑容量。无带宽为 0，与无人机是否放出无关 |
+| `cargo.capacity_m3` | 最终舰体 38 `capacity`：普通货舱总容量（m³），含技能、舰体与当前状态启用的扩容装备和改装件修饰；不是占用量或剩余空间。仅舰船（category 6），不含无人机舱、专用舱、舰队机库、舰船维护舱或建筑存储；不表示库存准入或操作支持 |
 | `dps.total` / `volley.total` | 炮台、导弹和无人机三个分量之和，始终存在（无输出时 0）。Pyfa 参考使用 getTotalDps()/getTotalVolley()；装有未支持伤害组件（如智能炸弹、Vorton、熵增、铁骑）时不比对总输出并记录原因 |
 | `repair.armor_hp_s` / `repair.shield_hp_s` | 常规非旗舰本地装甲维修器 / 护盾回充增量器的初始周期输出 HP/s：逐模块累加最终 84 `armorDamageAmount` / 68 `shieldBonus` ÷ 最终 73 `duration`/1000 秒。只有 active/overload 贡献输出，online/offline 为 0；未指定状态仍默认 online。两项始终存在，无受支持输出时为 0 |
 
@@ -147,6 +148,23 @@ Pyfa v2.68.0 的 `fit.ship.getModifiedItemAttr("droneCapacity"/"droneBandwidth")
 既有输入、参考字段与数值不重生成，未指定模块状态仍默认 online，无人机仍默认收回。
 合入 #94 后，仅此六例双参考用 `--warp-speed` 重新采集以加入 `warp.speed_au_s`；
 与原 #95 参考逐字段精确比对，物品属性、生成器信息与全部既有统计量保持不变。
+
+普通货舱参考：SDE 3503375 的 38 `capacity` 单位为 9 `Volume`（m³），默认 0、`stackable=true`。
+舰体基础容量来自 `types.jsonl` 的 `capacity`，由数据导入器并入属性 38；读取最终舰体属性而非基础值。
+Pyfa v2.68.0（`075d5c4585b48de6401cb52f74c679c6f994cf19`）实际总容量 API 为
+`fit.ship.getModifiedItemAttr("capacity")`，`gui/builtinStatsViews/resourcesViewFull.py` 的
+`TotalCargoBay` 同样读取此项，不使用 `Fit.cargoBayUsed` 或剩余空间。
+冻结旧引擎 `53ac75391ce1673a2fb591e676a351d10ef51c26` 的 `EveStaticInventory.Project`
+读取最终 `ship/38` 并检查单位 9；`EveFitting.cs` 将 `inventory.Capacity.Value` 投影为 cargo 资源容量，
+`EveMetricReadouts.cs` 提供 `resources.cargo.capacity`（`m3`，`fitted_capacity_attribute`）。
+两采集脚本用 `--cargo-capacity` 显式开启；旧引擎提交空 `inventory` 请求使该真实读数可用，
+直接采集其总容量，保留原始 CLI 输出，不从占用量、剩余量或修饰公式推算。
+#102 仅新增六个完整双参考输入：`cargo-rifter-online` / `cargo-rifter-active`（同一加力燃烧器
+默认 online / 显式 active 对照）、`cargo-raven`（不同舰体及独立无人机舱）、`cargo-expander`
+（单 T2 扩容）、`cargo-rig`（单 T1 改装件）、`cargo-stacking`（两个扩容与三个改装件）。
+扩容效果 59 `cargoCapacityMultiply` 和改装件效果 836 `skillFreightBonus` 分别用属性 149 乘数和
+614 百分比修饰最终 38；重复修饰按现有规则不惩罚，不改变模块、叠加、库存准入或运行期行为。
+旧输入、既有参考字段与数值均不重生成，所有现有统计量保留，未指定模块状态仍默认 online。
 
 电容峰值参考直接读取 Pyfa v2.68.0 `Fit.calculateCapRecharge()` 的默认峰值输出；
 `eos/saveddata/fit.py` 的 `Fit.PEAK_RECHARGE=0.25`，公式为
