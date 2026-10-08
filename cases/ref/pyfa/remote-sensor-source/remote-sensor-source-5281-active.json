@@ -1,0 +1,40 @@
+{
+  "generator": {
+    "tool": "pyfa",
+    "version": "v2.68.0",
+    "data": "3503375",
+    "reactiveArmorMode": "initial"
+  },
+  "input": {
+    "id": "remote-sensor-source-5281-active",
+    "source": "#188 fitted source; no recipient projection",
+    "eft": "[Rifter, remote sensor source]\nCoadjunct Scoped Remote Sensor Booster\n\n",
+    "skills": "all5",
+    "states": {
+      "med:0": "active"
+    }
+  },
+  "actualHandler": "Effect6427.handler",
+  "dispatch": [
+    {
+      "handler": "Effect6427.handler",
+      "typeId": 5281,
+      "context": [
+        "module"
+      ],
+      "state": 1
+    }
+  ],
+  "sourceAttributes": {
+    "capacitorNeed": 15.0,
+    "maxRange": 41250.0,
+    "duration": 10000.0,
+    "maxTargetRangeBonus": 36.0,
+    "scanResolutionBonus": 30.0,
+    "scanGravimetricStrengthPercent": 55.0,
+    "scanLadarStrengthPercent": 55.0,
+    "scanMagnetometricStrengthPercent": 55.0,
+    "scanRadarStrengthPercent": 55.0,
+    "falloffEffectiveness": 82500.0
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "id": "remote-sensor-source-modified-active",
+  "source": "#188 fitted source; no recipient projection",
+  "eft": "[Celestis, remote sensor source]\nRemote Sensor Booster II, ECCM Script\nMedium Particle Dispersion Projector II\nZainou 'Gypsy' Sensor Linking SL-903\n",
+  "skills": "all5",
+  "states": {
+    "med:0": "active"
+  }
+}

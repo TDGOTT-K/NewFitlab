@@ -40,6 +40,20 @@ public static class StaticEffectCoverage
         if (category == EffectCoverageCategory.Gap)
             return EffectCoverageStatus.Unimplemented;
 
+        // #188: all 11 SDE bearers audited; all eight published variants and three scripts
+        // have real paired source captures. Script/skill/rig/implant writes are independent effects.
+        if (effect.EffectId == 6427)
+        {
+            reason = "SDE 3503375 remoteSensorBoostFalloff binds fitted source 6/73/54/2044; "
+                + "all eight published bearers have unchanged Pyfa Effect6427 and legacy EveSensorBoost "
+                + "source dispatch; 24 legitimate online/active controls preserve fitted attributes; "
+                + "scripts 3597/3598/6488, skills/rigs/implants 1360/1445/1449 and overload 5757 "
+                + "independently modify source attributes through the generic compiler; "
+                + "hull effect 12277 has no SDE bearer; recipient range/scan/sensor assistance, "
+                + "falloff, resistance, immunity, payment and lifecycle remain unimplemented runtime";
+            return EffectCoverageStatus.NoStaticAttributeEffect;
+        }
+
         // #169: all 35 bearers, real source dispatch and nine genuine paired controls,
         // including both source-bound Abyssal families. The Target write still needs C7.
         if (effect.EffectId == 39)
