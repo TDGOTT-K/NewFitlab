@@ -13,6 +13,7 @@ public static class CombatCaseRunner
 {
     public static IReadOnlyDictionary<string, double> Run(CombatCase scenario)
     {
+        var eventKinds = CombatEventObservations.Kinds(scenario.SchemaVersion);
         var admitted = CombatAdmission.Compile(scenario.Input.Scenario());
         var session = admitted.Value
             ?? throw new InvalidDataException($"{admitted.Error}: {admitted.Location}");
@@ -23,18 +24,17 @@ public static class CombatCaseRunner
         var turrets = simulation.Api<TurretApi>(EveModules.Id(EveModule.Turrets));
         var repairs = simulation.Api<RepairApi>(EveModules.Id(EveModule.Repairs));
         var result = new SortedDictionary<string, double>(StringComparer.Ordinal);
-        var eventCounts = new Dictionary<EveEvent, int>();
+        var eventCounts = new Dictionary<string, int>(StringComparer.Ordinal);
         foreach (var time in scenario.ObserveAtUs)
         {
             simulation.AdvanceTo(time);
             foreach (var e in simulation.DrainEvents())
             {
-                var kind = (EveEvent)e.Code;
+                var kind = ((EveEvent)e.Code).ToString();
                 eventCounts[kind] = eventCounts.GetValueOrDefault(kind) + 1;
             }
             var prefix = time.ToString(System.Globalization.CultureInfo.InvariantCulture) + "/";
-            foreach (var kind in Enum.GetValues<EveEvent>())
-                if (kind != EveEvent.None) result[prefix + "events/" + kind] = eventCounts.GetValueOrDefault(kind);
+            CombatEventObservations.Project(eventKinds, prefix, eventCounts, result);
             for (var i = 0; i < definition.Ships.Length; i++)
             {
                 var ship = definition.Ship(i);

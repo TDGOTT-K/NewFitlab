@@ -4,6 +4,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="../../../src/NEngine.Host/CombatEventObservations.cs" Link="CombatEventObservations.cs" />
     <Reference Include="NEngine.Core"><HintPath>$(LegacyCore)</HintPath></Reference>
   </ItemGroup>
 </Project>

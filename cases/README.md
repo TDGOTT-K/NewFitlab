@@ -53,7 +53,10 @@ C1 仅静止舰船、预先完成锁定、常规炮台和本地装甲维修，�
 战斗参考沿用 legacy 的 `items: {}` / `stats`；本批不需要公开公式参考，不改变 #134 的来源契约。
 `stats` 键为 `<timeUs>/ships/<id>/{shield,armor,hull,capacitor}`、
 `<timeUs>/modules/<ship>/<module>/{activations,readyAtUs,ammo,pendingDueUs}`（按模块种类），
-以及 `<timeUs>/events/<kind>` 的累计事件数。不存在的事件种类也写真实计数 0。
+以及 `<timeUs>/events/<kind>` 的累计事件数。`schemaVersion: 1` 的事件种类由
+`src/NEngine.Host/CombatEventObservations.cs` 的固定列表声明，runner 和冻结采集适配器共享该契约。
+仅声明的种类输出（未发生时为 0）；新增 `EveEvent` 成员不会扩展既有观察，扩展必须使用新格式版本。
+完整原始事件流仍保留；既有场景、参考及来源哈希无需因集中声明而重采。
 每个观测值经现有容差与参考判定逻辑比对；缺失任一观测值不能算通过。
 `ne check` 保留总计，同时分别报告 static 和三个 combat 分组；`--case ID` 可单独执行，
 `--json` 保留 `verdicts/cases` 并增加 `staticVerdicts/combatGroups`。

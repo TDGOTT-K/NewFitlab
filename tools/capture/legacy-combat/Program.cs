@@ -2,6 +2,7 @@ using System.Text.Json;
 using NEngine.Core;
 using NEngine.Core.Data;
 using NEngine.Core.Dogma;
+using NEngine.Host;
 
 // Adapter links the unchanged frozen assembly; only seeds explicit initial locks and active modules.
 var request = Wire.Read<EveBattleRequest>(args[1]);
@@ -75,9 +76,7 @@ var input = new
 };
 var simulation = new Simulation(world, new Dictionary<string, IController>());
 var stats = new SortedDictionary<string, double>(StringComparer.Ordinal);
-string[] kinds = ["Activated", "ActivationFailed", "AmmunitionConsumed", "WeaponSampled", "TurretResolved",
-    "ReloadStarted", "ReloadCompleted", "RepairScheduled", "RepairApplied", "RepairCancelled",
-    "DamageRequested", "DamageAdjusted", "LayeredDamageResolved"];
+var kinds = CombatEventObservations.Kinds(1);
 foreach (var time in setup.GetProperty("observeAtUs").EnumerateArray().Select(t => t.GetInt64()))
 {
     simulation.RunUntil(time);
@@ -85,7 +84,9 @@ foreach (var time in setup.GetProperty("observeAtUs").EnumerateArray().Select(t 
     if (simulation.Events.Any(e => !kinds.Contains(e.Kind) && !(e.Kind == "LockCompleted" && e.TimeUs == 0)))
         throw new NotSupportedException("Event outside C1 slice.");
     var prefix = time.ToString(System.Globalization.CultureInfo.InvariantCulture) + "/";
-    foreach (var kind in kinds) stats[prefix + "events/" + kind] = simulation.Events.Count(e => e.Kind == kind);
+    var counts = simulation.Events.GroupBy(e => e.Kind)
+        .ToDictionary(g => g.Key, g => g.Count(), StringComparer.Ordinal);
+    CombatEventObservations.Project(kinds, prefix, counts, stats);
     foreach (var s in world.Ships)
     {
         var path = prefix + "ships/" + s.Id + "/";
