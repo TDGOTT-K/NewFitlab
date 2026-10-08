@@ -13,6 +13,7 @@
   <ItemGroup>
     <Compile Include="../../tools/NEngine.Check/Cases.cs" Link="Check/Cases.cs" />
     <Compile Include="../../tools/NEngine.Check/Comparison.cs" Link="Check/Comparison.cs" />
+    <Compile Include="../../tools/NEngine.Check/DiagnosticAttribution.cs" Link="Check/DiagnosticAttribution.cs" />
     <ProjectReference Include="../../src/NEngine.Data/NEngine.Data.csproj" />
     <ProjectReference Include="../../src/NEngine.Dogma/NEngine.Dogma.csproj" />
     <ProjectReference Include="../../src/NEngine.World/NEngine.World.csproj" />

@@ -15,8 +15,8 @@ var comparer = new Comparer(data, CaseFiles.ReadTolerance(root), SkillScaledCarr
 string[] sources = ["pyfa", "legacy"];
 var quirks = sources.ToDictionary(s => s, s => CaseFiles.ReadQuirks(root, s));
 var verdicts = new Dictionary<string, int>(StringComparer.Ordinal);
-var clusters = new Dictionary<string, SortedSet<string>>(StringComparer.Ordinal);
-var disputeClusters = new Dictionary<string, SortedSet<string>>(StringComparer.Ordinal);
+var clusters = new DiagnosticClusters();
+var disputeClusters = new DiagnosticClusters();
 var agreement = sources.ToDictionary(s => s, _ => (Agree: 0, Total: 0));
 var perCase = new SortedDictionary<string, string>(StringComparer.Ordinal);
 int gaps = 0, disputes = 0, drifted = 0;
@@ -41,14 +41,14 @@ foreach (var file in Directory.GetFiles(Path.Combine(root, "cases", "fits"), "*.
     {
         var fit = FitCompiler.Compile(data, CaseFiles.WithStates(parsed.Fit, c.States, c.DroneActive));
         var result = fit.Evaluate();
-        var outcome = comparer.Judge(fit, result, refs);
+        var outcome = DiagnosticAttribution.Attribute(fit, comparer.Judge(fit, result, refs));
         verdict = outcome.Mismatches.Count == 0 ? "pass" : "fail";
         gaps += outcome.Gaps;
         disputes += outcome.Disputes.Count;
         foreach (var (source, (agree, total)) in outcome.Agreement)
             agreement[source] = (agreement[source].Agree + agree, agreement[source].Total + total);
-        Collect(clusters, outcome.Mismatches, c.Id);
-        Collect(disputeClusters, outcome.Disputes, c.Id);
+        clusters.Collect(outcome.Mismatches, c.Id);
+        disputeClusters.Collect(outcome.Disputes, c.Id);
         if (only is not null)
         {
             foreach (var f in outcome.Mismatches) Console.WriteLine("  MISMATCH " + f.Detail);
@@ -68,21 +68,12 @@ Console.WriteLine(string.Join("  ", new[] { "pass", "fail", "input-error", "no-r
 Console.WriteLine("agreement with engine: " + string.Join("  ", agreement.Select(a =>
     $"{a.Key} {a.Value.Agree}/{a.Value.Total}")));
 var shown = Arg("--disputes") is not null || args.Contains("--disputes") ? disputeClusters : clusters;
-foreach (var (key, cases) in shown.OrderByDescending(kv => kv.Value.Count).ThenBy(kv => kv.Key).Take(top))
-    Console.WriteLine($"  {cases.Count,4} cases  {key}  (e.g. {cases.Min})");
+foreach (var (key, count, example) in shown.Top(top))
+    Console.WriteLine($"  {count,4} cases  {key}  (e.g. {example})");
 Console.WriteLine($"{perCase.Count} cases in {clock.Elapsed.TotalSeconds:F1} s");
 if (Arg("--json") is { } jsonOut)
     File.WriteAllText(jsonOut, JsonSerializer.Serialize(new { verdicts, cases = perCase }));
 return verdicts.GetValueOrDefault("fail") > 0 || verdicts.GetValueOrDefault("input-error") > 0 ? 1 : 0;
-
-static void Collect(Dictionary<string, SortedSet<string>> into, List<Finding> findings, string id)
-{
-    foreach (var f in findings)
-    {
-        if (!into.TryGetValue(f.Cluster, out var set)) into[f.Cluster] = set = new(StringComparer.Ordinal);
-        set.Add(id);
-    }
-}
 
 // Hull attributes that skills pre-multiply by skillLevel (e.g. shipBonusMF). In SDE dogma the multiplied value
 // lives on the hull; Pyfa keeps the raw value and multiplies where it is used. Uses are still compared.
