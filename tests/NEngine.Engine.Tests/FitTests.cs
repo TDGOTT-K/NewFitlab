@@ -11,6 +11,32 @@ namespace NEngine.Engine.Tests;
 public sealed class FitTests(ITestOutputHelper output)
 {
     [Theory]
+    [InlineData("ship", 208, false, false, 1)]
+    [InlineData("ship", 600, false, false, 1)]
+    [InlineData("ship", 37, false, false, 1)]
+    [InlineData("ship", 208, true, false, 0)]
+    [InlineData("ship", 208, false, true, 0)]
+    [InlineData("rig:0", 208, false, false, 0)]
+    public void ComparerDistinguishesMissingItems(string path, int attribute, bool sparse, bool disputed, int fails)
+    {
+        var input = Eft.Parse(Shared.Data, "[Rifter, check]\nMedium Core Defense Field Extender I",
+            SkillProfile.AllFive).Fit!;
+        var fit = FitCompiler.Compile(Shared.Data, input);
+        var result = fit.Evaluate();
+        var expected = result.Items["ship"].GetValueOrDefault(attribute, Shared.Data.Attribute(attribute).DefaultValue);
+        if (sparse) result.Items[path].Remove(attribute);
+        else ((Dictionary<string, Dictionary<int, double>>)result.Items).Remove(path);
+        var q = new Quirks(false, [], [], [], [], null, null, []);
+        var refs = new[] { "pyfa", "legacy" }.Select((source, index) => (source, new Reference(source,
+            new() { [path] = new() { [attribute] = expected + (disputed ? index * 10 : 0) } }, [], []), q)).ToArray();
+        var outcome = new Comparer(Shared.Data, new(1e-9, []), []).Judge(fit, result, refs);
+        Assert.Equal((fails, disputed ? 1 : 0), (outcome.Mismatches.Count, outcome.Disputes.Count));
+        if (fails > 0) Assert.Contains("ours=missing (missing item)", Assert.Single(outcome.Mismatches).Detail);
+        foreach (var source in new[] { "pyfa", "legacy" })
+            Assert.Equal((sparse ? 1 : 0, path == "ship" && !disputed ? 1 : 0), outcome.Agreement[source]);
+    }
+
+    [Theory]
     [InlineData("speed.max", true, true, false, false, 1)]
     [InlineData("dps.total", true, true, false, false, 1)]
     [InlineData("speed.max", true, false, false, false, 1)]

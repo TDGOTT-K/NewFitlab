@@ -57,23 +57,21 @@ internal sealed class Comparer(StaticData data, Tolerance tolerance, HashSet<int
         {
             var (cluster, path, attribute) = labels[key];
             var toleranceKey = attribute < 0 ? key[5..] : attribute.ToString(CultureInfo.InvariantCulture);
-            double? actual = attribute < 0
-                ? ours.Stats.TryGetValue(key[5..], out var stat) ? stat : null
-                : Ours(ours, path, attribute);
-            JudgeValue(toleranceKey, cluster, path, values, actual, mismatches, disputes, agreement);
+            var (actual, missingKind) = Ours(ours, path, attribute, toleranceKey);
+            JudgeValue(toleranceKey, cluster, path, values, actual, missingKind, mismatches, disputes, agreement);
         }
         return new(mismatches, disputes, gaps, agreement);
     }
 
-    /// <summary>Reference disagreement takes precedence over an absent engine statistic.
-    /// Absence contributes a failed agreement, including when the agreed reference is zero.</summary>
+    /// <summary>Reference disagreement takes precedence over an absent engine item or statistic.
+    /// Absence contributes a failed agreement, including when the agreed reference is zero or an SDE default.</summary>
     private void JudgeValue(string key, string cluster, string path, Dictionary<string, double> values,
-        double? actual, List<Finding> mismatches, List<Finding> disputes,
+        double? actual, string? missingKind, List<Finding> mismatches, List<Finding> disputes,
         Dictionary<string, (int Agree, int Total)> agreement)
     {
         var expected = values.Values.First();
         var shown = string.Join(" ", values.Select(v => $"{v.Key}={v.Value}"));
-        var result = actual is { } value ? $"ours={value}" : "ours=missing (missing statistic)";
+        var result = actual is { } value ? $"ours={value}" : $"ours=missing ({missingKind})";
         var detail = $"{path} {cluster}: {result} {shown}";
         if (values.Count > 1 && !values.Values.All(v => tolerance.Close(key, expected, v)))
         {
@@ -108,9 +106,26 @@ internal sealed class Comparer(StaticData data, Tolerance tolerance, HashSet<int
         return factor == 0 ? raw : raw / factor;
     }
 
-    private double Ours(FitResult ours, string path, int attribute)
-        => ours.Items.TryGetValue(path, out var item) && item.TryGetValue(attribute, out var v) ? v
-            : data.TryGetAttribute(attribute, out var def) ? def.DefaultValue : 0;
+    /// <summary>Reads a retained comparison target. Judge has already restricted references to admitted
+    /// inputs and applied taint, gaps, drift and representation moves; this read does not broaden that boundary.
+    /// Only an existing evaluated item can supply an implicit attribute default.</summary>
+    private (double? Value, string? MissingKind) Ours(FitResult ours, string path, int attribute, string key)
+    {
+        if (attribute < 0)
+        {
+            if (ours.Stats.TryGetValue(key, out var stat)) return (stat, null);
+            return (null, "missing statistic");
+        }
+
+        // A retained admitted target must exist even if all its reference values equal SDE defaults.
+        // Do not turn a missing output item into a fabricated numeric result.
+        if (!ours.Items.TryGetValue(path, out var item)) return (null, "missing item");
+        if (item.TryGetValue(attribute, out var value)) return (value, null);
+
+        // Sparse attributes on a present item still use the existing SDE default (or zero for an unknown ID).
+        var fallback = data.TryGetAttribute(attribute, out var definition) ? definition.DefaultValue : 0;
+        return (fallback, null);
+    }
 
     private string AttributeName(int attribute)
         => data.TryGetAttribute(attribute, out var def) ? data.Name(def)
