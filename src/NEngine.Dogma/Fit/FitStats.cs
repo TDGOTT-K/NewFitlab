@@ -35,6 +35,7 @@ internal static class FitStats
             ["calibration.total"] = Ship(UpgradeCapacity),
             ["cap.capacity"] = Ship(CapCapacity),
             ["cap.recharge_s"] = Ship(Recharge) / 1000,
+            ["cap.recharge_peak_gj_s"] = 2.5 * ship[CapCapacity] / (ship[Recharge] / 1000),
             ["speed.max"] = Ship(MaxVelocity),
             ["align_s"] = -Math.Log(0.25) * Ship(Agility) * Ship(Mass) / 1_000_000,
             ["signature"] = Ship(Signature),
