@@ -194,6 +194,7 @@ def main():
         flags = ["--warp-speed", "--cargo-capacity", "--lock-times"]
         subprocess.run([str(args.python), str(ROOT / "tools/capture/pyfa/capture.py"),
                         "--pyfa", str(args.pyfa), "--sde", str(args.sde), *flags, *cases], check=True)
+        (ROOT / ".cache").mkdir(exist_ok=True)
         with tempfile.TemporaryDirectory(prefix="remote-cap-", dir=ROOT / ".cache") as output:
             capture = subprocess.run([sys.executable, str(ROOT / "tools/capture/legacy/capture.py"),
                                       "--legacy-root", str(args.legacy_root), "--output", output,
