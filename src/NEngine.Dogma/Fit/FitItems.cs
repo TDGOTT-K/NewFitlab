@@ -33,6 +33,7 @@ internal static class FitItems
     public static List<FitItem> Build(StaticData data, FitInput fit, List<FitIssue> issues)
     {
         var slots = FitSlots.Resolve(data, fit, issues);
+        var hardpoints = FitHardpoints.Resolve(data, fit, slots);
         var items = new List<FitItem>();
         Add(items, data, ItemKind.Character, CharacterType, "char", ModuleState.Online, -1, 0);
         Add(items, data, ItemKind.Hull, fit.HullTypeId, "ship", ModuleState.Online, -1, 0);
@@ -44,6 +45,7 @@ internal static class FitItems
             // Remaining admission errors follow input order, after rack-first overflow diagnostics.
             if (!FitRigSizes.Admit(data, fit.HullTypeId, m.TypeId, path, issues)) continue;
             if (m.Index >= slots[(int)m.Rack]) continue;
+            if (!hardpoints.Admit(data, m, path, issues)) continue;
             var module = items.Count;
             var loaded = m.ChargeTypeId is { } charge
                 && FitCharges.Admit(data, m.TypeId, charge, path + "/charge", issues);
