@@ -1,0 +1,7 @@
+{
+  "id": "sensor-kestrel-stacking",
+  "source": "issue #81 sensor strength: two active ECCM-scripted boosters, stacking",
+  "eft": "[Kestrel, sensor stacking]\nSensor Booster II,ECCM Script\nSensor Booster II,ECCM Script",
+  "skills": "all5",
+  "states": { "med:0": "active", "med:1": "active" }
+}

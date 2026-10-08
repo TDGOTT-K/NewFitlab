@@ -94,6 +94,7 @@
 | `align_s` | 起跳时间（秒），未取整 |
 | `signature` | 信号半径（m） |
 | `lock.range` / `lock.scanres` / `lock.max_targets` | 锁定距离 / 扫描分辨率 / 最大锁定数 |
+| `sensor.radar` / `sensor.ladar` / `sensor.magnetometric` / `sensor.gravimetric` | 舰体最终雷达 / 光雷达 / 磁力 / 引力传感器强度，分别直接读取 SDE 3503375 的 208 `scanRadarStrength` / 209 `scanLadarStrength` / 210 `scanMagnetometricStrength` / 211 `scanGravimetricStrength`（单位 120，默认 0）。保留全部四通道，不按种族推断，也不取最大值；含技能及当前状态启用的配装修饰，不含 ECM 或运行期应用 |
 | `dps.turret` / `volley.turret` | active/overload 的已装填常规能量/射弹/混合炮台输出：各炮最终模块 64 × 弹药 114/116/117/118 之和为该炮齐射 HP；累加各炮齐射为 volley，累加各炮齐射 ÷ 最终模块 51/1000 秒为 DPS。online/offline/未装填为 0。不含装填时间、命中应用、导弹/无人机/铁骑、熵增或 Vorton |
 | `dps.missile` / `volley.missile` | active/overload 的已装填常规导弹发射器（含火箭、快速及 XL）输出：弹药最终 114/116/117/118 之和 × 角色最终 212 为单发齐射 HP；累加齐射为 volley，累加各齐射 ÷ 对应发射器最终 51/1000 秒为 DPS。online/offline/未装填为 0。不含装填时间、爆炸速度/半径应用、飞行时间、炸弹、反导或持续伤害弹头。参考已将角色乘数折入弹药通道，不重复相乘 |
 
@@ -101,6 +102,15 @@
 | `dps.total` / `volley.total` | 炮台、导弹和无人机三个分量之和，始终存在（无输出时 0）。Pyfa 参考使用 getTotalDps()/getTotalVolley()；装有未支持伤害组件（如智能炸弹、Vorton、熵增、铁骑）时不比对总输出并记录原因 |
 
 电容稳定性、持续坦度这类有多种口径的统计量，等第一批属性比对跑通后再定义，避免口径争论。
+
+传感器四通道参考：Pyfa v2.68.0 逐项调用 `fit.ship.getModifiedItemAttr` 读取上述具名属性；
+冻结旧引擎 `53ac75391ce1673a2fb591e676a351d10ef51c26` 的 `EveMetricReadouts.cs` 将
+`sensorStrengths.radar/ladar/magnetometric/gravimetric` 分别绑定到 `ship/208/209/210/211`。
+#81 的双参考批次仅六例：`turret-rifter-active`、`missile-kestrel-active`、`drone-vexor-bonused`、
+`sensor-punisher-radar`、`sensor-kestrel-stacking`、`sensor-kestrel-inactive`。后两例使用相同的两个
+ECCM Script 装填 Sensor Booster II，分别 active 与 online，覆盖修饰叠加和未激活对照。
+两个采集脚本均可用 `--preserve-stats-from <旧参考目录>` 有界刷新：仍由参考引擎重算全部值，
+要求已存在的物品属性和统计量与旧参考精确一致，只增加四个 sensor 统计量；新案例照常完整输出。
 
 单伤害 EHP 参考直接调用参考引擎：Pyfa v2.68.0 的
 [`DamagePattern.BUILTINS` / `calculateEhp` / `effectivify`](https://github.com/pyfa-org/Pyfa/blob/075d5c4585b48de6401cb52f74c679c6f994cf19/eos/saveddata/damagePattern.py)
