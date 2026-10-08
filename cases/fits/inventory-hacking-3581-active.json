@@ -1,0 +1,9 @@
+{
+  "id": "inventory-hacking-3581-active",
+  "source": "issue #180 effect1738 fitted analyzer control; no hacking site",
+  "eft": "[Echelon, Analyzer source control]\nPurloined Sansha Data Analyzer",
+  "skills": "all5",
+  "states": {
+    "med:0": "active"
+  }
+}

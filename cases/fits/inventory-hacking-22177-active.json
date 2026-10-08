@@ -1,0 +1,9 @@
+{
+  "id": "inventory-hacking-22177-active",
+  "source": "issue #180 effect1738 fitted analyzer control; no hacking site",
+  "eft": "[Heron, Analyzer source control]\nRelic Analyzer I",
+  "skills": "all5",
+  "states": {
+    "med:0": "active"
+  }
+}

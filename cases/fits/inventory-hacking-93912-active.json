@@ -1,0 +1,9 @@
+{
+  "id": "inventory-hacking-93912-active",
+  "source": "issue #180 effect1738 fitted analyzer control; no hacking site",
+  "eft": "[Heron, Analyzer source control]\nRevelli\u2019s Modified Integrated Analyzer",
+  "skills": "all5",
+  "states": {
+    "med:0": "active"
+  }
+}
