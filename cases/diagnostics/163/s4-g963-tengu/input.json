@@ -1,0 +1,10 @@
+{
+  "id": "s4-g963-tengu",
+  "source": "issue #163 partial S4 published ship group 963 representative",
+  "eft": "[Tengu, S4 group 963 representative]\nDamage Control II\n10MN Afterburner II\nLarge Shield Extender II\nHeavy Missile Launcher II, Scourge Heavy Missile\nTengu Core - Electronic Efficiency Gate\nTengu Defensive - Supplemental Screening\nTengu Offensive - Accelerated Ejection Bay\nTengu Propulsion - Fuel Catalyst",
+  "skills": "all5",
+  "states": {
+    "med:0": "active",
+    "high:0": "active"
+  }
+}

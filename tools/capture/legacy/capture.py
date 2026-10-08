@@ -50,10 +50,8 @@ for layer in ("shield", "armor", "hull"):
 def read(path):
     return json.loads(path.read_text(encoding="utf-8-sig"))
 
-
 def save(path, value):
     path.write_text(json.dumps(value, ensure_ascii=False, allow_nan=False, indent=2) + "\n", encoding="utf-8")
-
 
 def run(command, cwd, env=None):
     result = subprocess.run(command, cwd=cwd, env=env, capture_output=True, timeout=300)
@@ -61,7 +59,6 @@ def run(command, cwd, env=None):
         message = (result.stderr + result.stdout).decode("utf-8-sig", "replace").strip()
         raise RuntimeError(message)
     return result.stdout.decode("utf-8-sig")
-
 
 def build(args, dotnet, env, work):
     commit = args.commit or FROZEN_COMMIT
@@ -84,7 +81,6 @@ def build(args, dotnet, env, work):
                "-p:UseSharedCompilation=false", "-nr:false"], args.legacy_root, env)
     (work / "build.log").write_text(log, encoding="utf-8")
     return output / "bin/NEngine.Cli/release/NEngine.Cli.dll", commit
-
 
 def tables(data):
     # Used only to identify paths and enumerate all *published* skills, never to calculate values.
@@ -112,10 +108,11 @@ def tables(data):
                 repairs[t] = layer
     return skills, racks, turrets, launchers, repairs, {t: groups[r["groupID"]]["categoryID"] for t, r in types.items()}
 
-
 def paths(fit, racks):
     # Native module identities use EFT line numbers; counters must ignore empty slot placeholders.
     result = {"ship": "ship", "pilot": "char"}
+    if fit.get("tacticalModeTypeId") is not None:
+        result["mode"] = "mode"
     counters = Counter()
     module_paths = {}
     for item in fit["items"]:
@@ -175,6 +172,8 @@ def capture(case_path, args, cli, dotnet, env, work, generator, source_tables):
     skills, racks, turrets, launchers, repairs, categories = source_tables
     fit = imported["fit"]
     fit["skills"] = skills
+    if args.tactical_mode is not None:
+        fit["tacticalModeTypeId"] = args.tactical_mode
     if args.cargo_capacity:
         # The frozen fitted-capacity readout requires an inventory request; no stock is needed.
         fit["inventory"] = {}
@@ -343,6 +342,7 @@ def main():
     parser.add_argument("--warp-speed", action="store_true", help="Capture fitted maximumWarpAuPerSecond")
     parser.add_argument("--cargo-capacity", action="store_true", help="Capture fitted ordinary hold capacity in m3")
     parser.add_argument("--lock-times", action="store_true", help="Capture actual frozen TargetLocking.Duration")
+    parser.add_argument("--tactical-mode", type=int, help="Explicit native mode type; validated by frozen legacy")
     parser.add_argument("--workers", type=int, default=4)
     args = parser.parse_args()
     previous = None

@@ -1,0 +1,9 @@
+{
+  "id": "s4-g4902-odysseus",
+  "source": "issue #163 partial S4 published ship group 4902 representative",
+  "eft": "[Odysseus, S4 group 4902 representative]\nDamage Control II\n100MN Afterburner II\nLarge Shield Extender II\nDrone Link Augmentor II",
+  "skills": "all5",
+  "states": {
+    "med:0": "active"
+  }
+}

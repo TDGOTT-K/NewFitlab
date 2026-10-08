@@ -1,0 +1,9 @@
+{
+  "id": "s4-g1538-apostle",
+  "source": "issue #163 partial S4 published ship group 1538 representative",
+  "eft": "[Apostle, S4 group 1538 representative]\nDamage Control II\nCapital Compact Pb-Acid Cap Battery\nCapital Coaxial Compact Remote Armor Repairer",
+  "skills": "all5",
+  "states": {
+    "high:0": "active"
+  }
+}
