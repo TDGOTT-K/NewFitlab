@@ -1,0 +1,6 @@
+{
+  "id": "inventory-remote-armor-bonused-online",
+  "source": "issue #156 effect 6188 paired source static control; no recipient",
+  "eft": "[Augoror, Remote repair static control]\nMedium Remote Armor Repairer II",
+  "skills": "all5"
+}

@@ -78,6 +78,19 @@ public static class StaticEffectCoverage
                 + "no barrage damage formula or runtime attack support is added";
             return EffectCoverageStatus.NoStaticAttributeEffect;
         }
+        // #156: complete pinned records, actual source/projected dispatch and paired static captures.
+        if (effect.EffectId is 6188 or 6186)
+        {
+            reason = "SDE 3503375 has no modifierInfo; discharge 6, duration 73, range 54, falloff 2044 "
+                + "and recipient resistance 2116 bind remote repair parameters, not attribute writes; "
+                + "45 armor / 44 shield published module references are default actions; "
+                + "Pyfa v2.68.0 Effect6188/6186 return outside projected context and only append recipient "
+                + "repair readouts there; frozen legacy EveRepairs reads final source amount 84/68 and "
+                + "activation/range parameters without static writes; paired online/active source captures "
+                + "retain static attributes and zero local repair output, including generic skill/hull bonuses; "
+                + "recipient HP restoration, range application and repair lifecycle remain unimplemented C8";
+            return EffectCoverageStatus.NoStaticAttributeEffect;
+        }
         // Complete SDE 3503375 dogmaEffects: debuffLance is offensive/active, with no modifierInfo.
         // Its only attribute bindings are capacitorNeed (6) and duration (73), both activation inputs.
         // Type descriptions place damage, capacitor waves, recipient debuffs and self restrictions after firing.

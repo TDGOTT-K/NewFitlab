@@ -1,0 +1,6 @@
+{
+  "id": "inventory-remote-armor-small-online",
+  "source": "issue #156 effect 6188 paired source static control; no recipient",
+  "eft": "[Rifter, Remote repair static control]\nSmall Remote Armor Repairer II",
+  "skills": "all5"
+}
