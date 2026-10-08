@@ -13,7 +13,8 @@ public sealed class FittingSessionTests
     {
         var root = new DirectoryInfo(AppContext.BaseDirectory);
         while (!File.Exists(Path.Combine(root.FullName, "NEngine.slnx"))) root = root.Parent!;
-        var session = FittingSession.LoadStatic(root.FullName);
+        var session = FittingSession.LoadStatic(3503375, root.FullName);
+        Assert.Equal(3503375, session.Data.Build);
         var data = session.Data;
         var fit = Eft.Parse(data, "[Rifter, Host]\n200mm AutoCannon II,Hail S\n1MN Afterburner II",
             new SkillProfile(new Dictionary<int, int>(), level)).Fit!;
@@ -37,5 +38,16 @@ public sealed class FittingSessionTests
         Assert.Equal(actual.Stats, session.EvaluateFit(fit).Stats);
         session.EvaluateFit(fit with { Modules = [] }, out var next);
         Assert.Same(data, next.Data);
+    }
+
+    [Fact]
+    public void LoadStaticRejectsMismatchedBuild()
+    {
+        var root = new DirectoryInfo(AppContext.BaseDirectory);
+        while (!File.Exists(Path.Combine(root.FullName, "NEngine.slnx"))) root = root.Parent!;
+        var requested = Shared.Data.Build + 1;
+        var error = Assert.Throws<InvalidDataException>(() => FittingSession.LoadStatic(requested, root.FullName));
+        Assert.Contains($"Requested SDE build {requested}, but loaded build {Shared.Data.Build}.", error.Message);
+        Assert.Contains("NENGINE_STATIC", error.Message);
     }
 }
