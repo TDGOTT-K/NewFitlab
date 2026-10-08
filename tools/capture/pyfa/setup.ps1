@@ -12,6 +12,11 @@ if (!$Pyfa) {
         New-Item -ItemType Directory -Force (Join-Path $root '.tools') | Out-Null
         $sourceZip = Join-Path $root '.tools/pyfa-v2.68.0.zip'
         Invoke-WebRequest 'https://github.com/pyfa-org/Pyfa/archive/refs/tags/v2.68.0.zip' -OutFile $sourceZip
+        # v2.68.0 at commit 075d5c4585b48de6401cb52f74c679c6f994cf19; reject retargeted tags.
+        $sourceSha256 = '72dc648184c57a9b89338ab4139c9c083645a0c81e78e39a12ab85a27d324944'
+        if ((Get-FileHash -LiteralPath $sourceZip -Algorithm SHA256).Hash -ne $sourceSha256) {
+            throw "Pyfa v2.68.0 source archive SHA-256 mismatch: $sourceZip"
+        }
         Expand-Archive -LiteralPath $sourceZip -DestinationPath (Join-Path $root '.tools')
     }
 }
