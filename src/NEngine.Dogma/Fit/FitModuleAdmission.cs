@@ -29,7 +29,7 @@ internal static class FitModuleAdmission
 
         // Subsystem slots come only from the hull. Select their occupants before resolving other racks,
         // including when subsystems follow weapons in the input. Pinned subsystem bonus sources have
-        // neither rig-size restrictions nor hardpoint-use markers.
+        // neither rig-size restrictions, hardpoint-use markers nor quantity-limit declarations.
         var subsystems = new bool[fit.Modules.Count];
         var occupants = new Dictionary<(Rack Rack, int Index), int>();
         ref readonly var hull = ref data.Type(fit.HullTypeId);
@@ -45,6 +45,7 @@ internal static class FitModuleAdmission
         // Keep existing rack-first overflow diagnostics, followed by other errors in input order.
         var slots = FitSlots.Resolve(data, fit, positions, subsystems, issues);
         var hardpoints = FitHardpoints.Resolve(data, fit, subsystems);
+        var limits = FitModuleLimits.Resolve(data, fit, eligible);
         var admitted = new Decision[fit.Modules.Count];
         for (var i = 0; i < fit.Modules.Count; i++)
         {
@@ -58,6 +59,10 @@ internal static class FitModuleAdmission
             }
             else if (Conflict(fit, i, occupants, errors)) continue;
             if (!hardpoints.Admit(data, module, FitInput.Path(module), errors)) continue;
+            // Pinned quantity-limited types have no turretFitted/launcherFitted markers (42/40),
+            // so quantity rejection cannot reserve a hardpoint. It must not reserve a position either.
+            // Check after physical admission so rejected physical candidates consume no allowance.
+            if (!limits.Admit(module, errors)) continue;
             if (module.Rack != Rack.Sub) occupants.Add((module.Rack, module.Index), i);
             admitted[i] = new(module, errors);
         }
