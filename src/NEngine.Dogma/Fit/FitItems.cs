@@ -10,6 +10,9 @@ public enum ItemKind : byte { Character, Hull, Module, Charge, Drone, Implant, B
 public sealed record FitItem(int Index, ItemKind Kind, int TypeId, int CategoryId, int GroupId, string? Path,
     ModuleState State, int Other, int SkillLevel, IReadOnlySet<int> Skills)
 {
+    public WeaponOutputKind OutputKind { get; init; }
+    internal int ActiveDrones { get; init; }
+
     /// <summary>Located in the hull: what shipID Location* modifiers reach.</summary>
     public bool InHull => Kind is ItemKind.Module or ItemKind.Charge or ItemKind.Mode;
 
@@ -51,7 +54,8 @@ internal static class FitItems
             var loaded = m.ChargeTypeId is { } charge
                 && FitCharges.Admit(data, m.TypeId, charge, path + "/charge", issues);
             // Rejected charges leave their module unloaded; later instances still have dense indexes.
-            Add(items, data, ItemKind.Module, m.TypeId, path, m.State, loaded ? module + 1 : -1, 0);
+            Add(items, data, ItemKind.Module, m.TypeId, path, m.State, loaded ? module + 1 : -1, 0,
+                charge: loaded ? m.ChargeTypeId : null);
             if (loaded)
                 Add(items, data, ItemKind.Charge, m.ChargeTypeId!.Value, path + "/charge", m.State, module, 0);
         }
@@ -64,7 +68,7 @@ internal static class FitItems
                 continue;
             }
             Add(items, data, ItemKind.Drone, d.TypeId, $"drone:{d.Index}",
-                d.Active > 0 ? ModuleState.Active : ModuleState.Online, -1, 0);
+                d.Active > 0 ? ModuleState.Active : ModuleState.Online, -1, 0, activeDrones: d.Active);
         }
         for (var i = 0; i < fit.Implants.Count; i++)
             Add(items, data, ItemKind.Implant, fit.Implants[i], $"implant:{i}", ModuleState.Online, -1, 0);
@@ -93,7 +97,7 @@ internal static class FitItems
     }
 
     private static void Add(List<FitItem> items, StaticData data, ItemKind kind, int typeId, string? path,
-        ModuleState state, int other, int level)
+        ModuleState state, int other, int level, int? charge = null, int activeDrones = 0)
     {
         if (typeId < 0)
         {
@@ -103,6 +107,10 @@ internal static class FitItems
         ref readonly var type = ref data.Type(typeId);
         var skills = new HashSet<int>();
         foreach (var s in data.RequiredSkills(type)) skills.Add(s.SkillTypeId);
-        items.Add(new(items.Count, kind, typeId, type.CategoryId, type.GroupId, path, state, other, level, skills));
+        items.Add(new(items.Count, kind, typeId, type.CategoryId, type.GroupId, path, state, other, level, skills)
+        {
+            OutputKind = FitWeaponOutput.Classify(data, type, kind, charge),
+            ActiveDrones = activeDrones,
+        });
     }
 }

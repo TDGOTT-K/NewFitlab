@@ -11,11 +11,9 @@ namespace NEngine.Dogma.Fit;
 public sealed class CompiledFit
 {
     internal CompiledFit(StaticData data, IReadOnlyList<FitItem> items, IReadOnlyList<Edge> edges,
-        Dictionary<ItemAttribute, int> slots, AttributeProgram? program, IReadOnlyList<FitIssue> issues,
-        IReadOnlyList<FitDrone>? drones = null)
+        Dictionary<ItemAttribute, int> slots, AttributeProgram? program, IReadOnlyList<FitIssue> issues)
     {
         Data = data; Items = items; Edges = edges; Slots = slots; Program = program; Issues = issues;
-        Drones = drones ?? [];
     }
 
     public StaticData Data { get; }
@@ -25,7 +23,6 @@ public sealed class CompiledFit
     /// <summary>Null only when compilation failed; <see cref="Issues"/> says why.</summary>
     public AttributeProgram? Program { get; }
     public IReadOnlyList<FitIssue> Issues { get; }
-    internal IReadOnlyList<FitDrone> Drones { get; }
 
     public FitResult Evaluate() => FitResult.From(this);
 }
@@ -74,7 +71,7 @@ public static class FitCompiler
         }
         var slots = AllocateSlots(data, items, edges);
         var program = Build(data, items, edges, slots, issues);
-        return new CompiledFit(data, items, edges, slots, program, issues, fit.Drones);
+        return new CompiledFit(data, items, edges, slots, program, issues);
     }
 
     /// <summary>Slots for every declared attribute of output items, every edge endpoint, and attribute bounds.
