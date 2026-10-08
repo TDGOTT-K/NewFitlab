@@ -3,6 +3,16 @@ using Xunit;
 namespace NEngine.Engine.Tests;
 public sealed class DroneAdmissionTests
 {
+    [Fact]
+    public void PositionAndCountDiagnosticsRemainSeparate()
+    {
+        var fit = Eft.Parse(Shared.Data, "[Tristan, test]\nHobgoblin II x1", SkillProfile.AllFive).Fit!;
+        var actual = FitCompiler.Compile(Shared.Data, fit with
+            { Drones = [fit.Drones[0] with { Index = -1, Count = -1 }] });
+        Assert.Equal(["DRONE_GROUP_INDEX_NEGATIVE", "DRONE_ACTIVE_COUNT"], actual.Issues.Select(i => i.Code));
+        Assert.DoesNotContain(actual.Items, i => i.Kind == ItemKind.Drone);
+    }
+
     [Theory]
     [InlineData("Hobgoblin II", "Hobgoblin II", 1, 1, 7, "DRONE_GROUP_INDEX_OCCUPIED")]
     [InlineData("Hobgoblin II", "Hammerhead II", 1, 1, 7, "DRONE_GROUP_INDEX_OCCUPIED")]
@@ -15,6 +25,10 @@ public sealed class DroneAdmissionTests
     [InlineData("Hobgoblin II", "Hammerhead II", 2, -1, 7, "DRONE_ACTIVE_COUNT")]
     [InlineData("Hobgoblin II", "Hammerhead II", 2, 3, 7, "DRONE_ACTIVE_COUNT")]
     [InlineData("Hobgoblin II", "Hobgoblin II", 1, 1, 11, null)]
+    [InlineData("Hobgoblin II", "Hobgoblin II", 1, 1, -1, "DRONE_GROUP_INDEX_NEGATIVE")]
+    [InlineData("Hobgoblin II", "Hammerhead II", 1, 0, int.MinValue, "DRONE_GROUP_INDEX_NEGATIVE")]
+    [InlineData("Hobgoblin II", "Hornet EC-300", 1, 1, -1, "DRONE_GROUP_INDEX_NEGATIVE")]
+    [InlineData("Hobgoblin II", "Firbolg I", 1, 1, -1, "DRONE_GROUP_INDEX_NEGATIVE")]
     public void FirstAdmittedGroupOwnsIndexWithoutChangingOtherContributions(string first, string later,
         int count, int active, int laterIndex, string? code)
     {
@@ -32,7 +46,11 @@ public sealed class DroneAdmissionTests
         if (code is not null)
         {
             var issue = Assert.Single(actual.Issues, i => i.Code == code);
-            Assert.Equal((IssueSeverity.Error, "drone:7"), (issue.Severity, issue.Path));
+            Assert.Equal((IssueSeverity.Error, $"drone:{(code == "DRONE_GROUP_INDEX_NEGATIVE" ? laterIndex : 7)}"),
+                (issue.Severity, issue.Path));
+            if (code == "DRONE_GROUP_INDEX_NEGATIVE") Assert.Equal(
+                $"input 1, drone {loser.TypeId}, requested index {laterIndex}: drone group index must be nonnegative",
+                issue.Message);
             if (code == "DRONE_GROUP_INDEX_OCCUPIED") Assert.Equal(
                 $"input 1, drone {loser.TypeId}: group index already occupied by input 0, drone {winner.TypeId}",
                 issue.Message);
