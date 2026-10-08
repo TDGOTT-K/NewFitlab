@@ -6,7 +6,7 @@ using NEngine.Kernel.Attributes;
 namespace NEngine.Check;
 
 /// <summary>One compared value: our result against the agreed reference value.</summary>
-internal sealed record Finding(string Cluster, string Detail);
+internal sealed record Finding(string Cluster, string Detail, ItemAttribute? Target = null);
 
 internal sealed record Outcome(List<Finding> Mismatches, List<Finding> Disputes, int Gaps,
     Dictionary<string, (int Agree, int Total)> Agreement);
@@ -56,11 +56,12 @@ internal sealed class Comparer(StaticData data, Tolerance tolerance, HashSet<int
         foreach (var (key, values) in expected)
         {
             var (cluster, path, attribute) = labels[key];
+            ItemAttribute? target = attribute < 0 ? null : new(byPath[path].Index, attribute);
             var toleranceKey = attribute < 0 ? key[5..] : attribute.ToString(CultureInfo.InvariantCulture);
             double? actual = attribute < 0
                 ? ours.Stats.TryGetValue(key[5..], out var stat) ? stat : null
                 : Ours(ours, path, attribute);
-            JudgeValue(toleranceKey, cluster, path, values, actual, mismatches, disputes, agreement);
+            JudgeValue(toleranceKey, cluster, path, values, actual, mismatches, disputes, agreement, target);
         }
         return new(mismatches, disputes, gaps, agreement);
     }
@@ -69,7 +70,7 @@ internal sealed class Comparer(StaticData data, Tolerance tolerance, HashSet<int
     /// Absence contributes a failed agreement, including when the agreed reference is zero.</summary>
     private void JudgeValue(string key, string cluster, string path, Dictionary<string, double> values,
         double? actual, List<Finding> mismatches, List<Finding> disputes,
-        Dictionary<string, (int Agree, int Total)> agreement)
+        Dictionary<string, (int Agree, int Total)> agreement, ItemAttribute? target)
     {
         var expected = values.Values.First();
         var shown = string.Join(" ", values.Select(v => $"{v.Key}={v.Value}"));
@@ -77,7 +78,7 @@ internal sealed class Comparer(StaticData data, Tolerance tolerance, HashSet<int
         var detail = $"{path} {cluster}: {result} {shown}";
         if (values.Count > 1 && !values.Values.All(v => tolerance.Close(key, expected, v)))
         {
-            disputes.Add(new(cluster, detail));
+            disputes.Add(new(cluster, detail, target));
             return;
         }
 
@@ -88,7 +89,7 @@ internal sealed class Comparer(StaticData data, Tolerance tolerance, HashSet<int
             agreement[source] = (agree + same, total + 1);
         }
         if (actual is not { } number || !tolerance.Close(key, expected, number))
-            mismatches.Add(new(cluster, detail));
+            mismatches.Add(new(cluster, detail, target));
     }
 
     private bool Skip(FitItem item, int attribute, Reference reference, Quirks q, string kind)
