@@ -86,6 +86,7 @@ public sealed class AttributeTableWriter
 
     private sealed class Storage(AttributeTableWriter table) : ITableState
     {
+        public int Capacity => table.rows.Length;
         public void Settle()
         {
             while (table.pending.Count > 0)
