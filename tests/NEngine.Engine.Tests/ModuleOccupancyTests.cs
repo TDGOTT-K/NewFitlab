@@ -66,25 +66,29 @@ public sealed class ModuleOccupancyTests
     [InlineData(0, "Tengu", "MODULE_RACK_MISMATCH", Rack.Med)]
     [InlineData(0, "Tengu", "MODULE_RACK_MISMATCH", Rack.High)]
     [InlineData(0, "Tengu", "MODULE_RACK_MISMATCH", Rack.Rig)]
+    [InlineData(0, "Tengu", "MODULE_STATE_INVALID", Rack.Sub, (ModuleState)4)]
+    [InlineData(0, "Tengu", "MODULE_STATE_INVALID", Rack.Sub, (ModuleState)255)]
     public void OnlyAdmittedSubsystemSuppliesSlotsHardpointsAndModifiers(int index, string hull, string code,
-        Rack rack)
+        Rack rack, ModuleState? state = null)
     {
         var fit = Parse("[Tengu, test]\nLight Missile Launcher I,Inferno Light Missile\n"
             + "Tengu Offensive - Accelerated Ejection Bay/offline");
         var valid = fit.Modules[1];
-        var loser = valid with { Index = index, Rack = rack };
+        var loser = valid with { Index = index, Rack = rack, State = state ?? valid.State };
         if (hull == "Loki") loser = Parse("[Loki, test]\nLoki Offensive - Launcher Efficiency Configuration")
             .Modules[0];
         var weapons = Enumerable.Range(0, 8).Select(i => fit.Modules[0] with { Index = i }).ToArray();
         var actual = Compile(fit with { Modules = [.. weapons, valid, loser] });
         Assert.Contains(actual.Issues, i => i.Code == code && i.Path == FitInput.Path(loser));
+        if (state is not null) Assert.StartsWith($"input 9, module {loser.TypeId}, requested state {(byte)state}",
+            Assert.Single(actual.Issues, i => i.Code == code).Message);
         Assert.Contains(actual.Issues, i => i.Code == "SLOT_OVERFLOW" && i.Path == "high:7");
         Assert.Contains(actual.Issues, i => i.Code == "LAUNCHER_OVERFLOW" && i.Path == "high:6");
         Same(Compile(fit with { Modules = [.. weapons, valid] }), actual);
         if (code != "MODULE_SLOT_OCCUPIED")
             Same(Compile(fit with { Modules = [.. weapons, valid] }),
                 Compile(fit with { Modules = [loser, .. weapons, valid] }));
-        if (index < 0)
+        if (index < 0 || state is not null)
         {
             var alone = Compile(fit with { Modules = [.. weapons, loser] });
             Assert.Contains(alone.Issues, i => i.Code == "SLOT_OVERFLOW" && i.Path == "high:0");
@@ -131,23 +135,32 @@ public sealed class ModuleOccupancyTests
     [InlineData((Rack)255, 2, -1)]
     [InlineData((Rack)255, 2, 34319)]
     [InlineData((Rack)255, -1, int.MaxValue)]
-    public void MalformedPositionsAreExcludedBeforeTypeRackAndInstanceAdmission(Rack rack, int index, int? type)
+    [InlineData(Rack.High, 0, null, (ModuleState)4)]
+    [InlineData(Rack.High, 3, null, (ModuleState)255)]
+    [InlineData(Rack.High, int.MaxValue, null, (ModuleState)4)]
+    [InlineData(Rack.High, 0, int.MaxValue, (ModuleState)255)]
+    [InlineData((Rack)255, -1, int.MaxValue, (ModuleState)255)]
+    public void MalformedInputsAreExcludedBeforeTypeRackAndInstanceAdmission(Rack rack, int index, int? type,
+        ModuleState? malformed = null)
     {
         var fit = Parse("[Rifter, test]\n200mm AutoCannon II,EMP S\n200mm AutoCannon II,EMP S\n"
             + "200mm AutoCannon II,EMP S");
         var rejected = fit.Modules[0] with { Rack = rack, Index = index, TypeId = type ?? fit.Modules[0].TypeId };
-        foreach (var state in Enum.GetValues<ModuleState>())
+        foreach (var state in malformed is { } value ? [value] : Enum.GetValues<ModuleState>())
         {
             var actual = Compile(fit with { Modules = [rejected with { State = state }, .. fit.Modules] });
             var codes = new List<string>();
             if (!Enum.IsDefined(rack)) codes.Add("MODULE_RACK_INVALID");
             if (index < 0) codes.Add("MODULE_INDEX_NEGATIVE");
+            if (!Enum.IsDefined(state)) codes.Add("MODULE_STATE_INVALID");
             Assert.Equal(codes, actual.Issues.Select(i => i.Code));
             Assert.All(actual.Issues, i =>
             {
                 Assert.Equal((IssueSeverity.Error, FitInput.Path(rejected)), (i.Severity, i.Path));
-                Assert.StartsWith($"input 0, module {rejected.TypeId}, requested rack {rack}, requested index {index}",
-                    i.Message);
+                if (i.Code == "MODULE_STATE_INVALID")
+                    Assert.StartsWith($"input 0, module {rejected.TypeId}, requested state {(byte)state}", i.Message);
+                else Assert.StartsWith(
+                    $"input 0, module {rejected.TypeId}, requested rack {rack}, requested index {index}", i.Message);
             });
             Same(Compile(fit), actual);
         }
