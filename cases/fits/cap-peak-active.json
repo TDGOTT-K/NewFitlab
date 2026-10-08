@@ -1,0 +1,7 @@
+{
+  "id": "cap-peak-active",
+  "source": "#91 peak capacitor recharge: same fit with active cap consumer, peak is not net stability",
+  "eft": "[Punisher, Peak capacitor consumer control]\nSmall Armor Repairer II\nSmall Cap Battery II\nCap Recharger II",
+  "skills": "all5",
+  "states": { "low:0": "active" }
+}

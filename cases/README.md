@@ -90,6 +90,7 @@
 | `ehp.omni` | 四种伤害各 25% 时三层 EHP 之和 |
 | `ehp.em` / `ehp.thermal` / `ehp.kinetic` / `ehp.explosive` | 100% 指定伤害类型时，按 shield、armor、hull 顺序累加各层最终 HP ÷ 该层对应最终共振；伤害顺序为 EM、thermal、kinetic、explosive。不含维修、回充、伤害应用或运行期效果 |
 | `cap.capacity` / `cap.recharge_s` | 电容容量 / 回充时间（秒） |
+| `cap.recharge_peak_gj_s` | 电容自然回充峰值 GJ/s：最终舰体 482 `capacitorCapacity`（GJ）× 2.5 ÷（最终 55 `rechargeRate`（ms）/1000）。峰值位于容量的 25%；含技能和当前状态启用的容量/回充修饰，不减激活模块耗电，不含注电、电容稳定性、持续坦度或运行期回充 |
 | `speed.max` | 最大速度（m/s），按当前模块状态 |
 | `align_s` | 起跳时间（秒），未取整 |
 | `signature` | 信号半径（m） |
@@ -103,6 +104,20 @@
 | `repair.armor_hp_s` / `repair.shield_hp_s` | 常规非旗舰本地装甲维修器 / 护盾回充增量器的初始周期输出 HP/s：逐模块累加最终 84 `armorDamageAmount` / 68 `shieldBonus` ÷ 最终 73 `duration`/1000 秒。只有 active/overload 贡献输出，online/offline 为 0；未指定状态仍默认 online。两项始终存在，无受支持输出时为 0 |
 
 电容稳定性、持续坦度这类有多种口径的统计量，等第一批属性比对跑通后再定义，避免口径争论。
+
+电容峰值参考直接读取 Pyfa v2.68.0 `Fit.calculateCapRecharge()` 的默认峰值输出；
+`eos/saveddata/fit.py` 的 `Fit.PEAK_RECHARGE=0.25`，公式为
+`10 / recharge_seconds × sqrt(fraction) × (1 - sqrt(fraction)) × capacity`。
+不用包含额外注电的 `capRecharge` 或扣耗电的 `capDelta`。
+冻结旧引擎 `53ac75391ce1673a2fb591e676a351d10ef51c26` 的 `RechargeMath.Describe`
+在 0.25 容量比例读取 `Rate`，`EveDefenseRechargeReadouts` 将该值绑定为
+`capacitorRecharge.peakRecharge`（`gj/s`），来源为 `ship/482` 和 `ship/55`。
+两参考使用 SDE 3503375：482 单位 114（Giga Joule），55 单位 101（Milliseconds）；
+两属性均 `stackable=true`，重复容量/回充修饰不受叠加惩罚。
+#91 仅新增六个完整双参考输入：`cap-peak-skills`、`cap-peak-capacity`、`cap-peak-recharge`、
+`cap-peak-stacking`、`cap-peak-online`、`cap-peak-active`。全部使用 All 5，覆盖容量电池、
+回充模块/改装件、多模块叠加（按 SDE 叠加规则），以及同配装维修器 online/active 的耗电对照。
+默认模块状态仍为 online；旧输入及已有参考数值不重生成，电容峰值与护盾被动回充分别输出。
 
 本地维修切片采用 SDE 3503375 的默认效果 27 `armorRepair`（组 62）与
 4 `shieldBoosting`（组 40），模块须显式声明维修量与周期属性，并直接要求

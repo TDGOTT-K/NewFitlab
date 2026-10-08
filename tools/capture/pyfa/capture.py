@@ -203,6 +203,7 @@ def stats(fit):
               "pg.used": fit.getItemAttrOnlineSum(fit.modules, "power"), "pg.total": get("powerOutput"),
               "calibration.used": fit.calibrationUsed, "calibration.total": get("upgradeCapacity"),
               "cap.capacity": get("capacitorCapacity"), "cap.recharge_s": get("rechargeRate") / 1000,
+              "cap.recharge_peak_gj_s": fit.calculateCapRecharge(),
               "speed.max": fit.maxSpeed, "align_s": fit.alignTime, "signature": get("signatureRadius"),
               "lock.range": fit.maxTargetRange, "lock.scanres": get("scanResolution"),
               "lock.max_targets": fit.maxTargets}

@@ -31,6 +31,7 @@ METRICS = {
     "ehp.omni": "defense.effectiveHitpoints",
     "cap.capacity": "capacitorRecharge.capacity",
     "cap.recharge_s": "capacitorRecharge.nominalRechargeSeconds",
+    "cap.recharge_peak_gj_s": "capacitorRecharge.peakRecharge",
     "speed.max": "motion.maximumSpeedMetersPerSecond",
     "align_s": "motion.fromRestTo75PercentSeconds", "signature": "signatureRadiusMeters",
     "lock.range": "lockingRangeMeters", "lock.scanres": "scanResolution",
@@ -221,6 +222,9 @@ def capture(case_path, args, cli, dotnet, env, work, generator, source_tables):
     if any(not values for values in items.values()):
         raise ValueError("ITEM_ATTRIBUTES_MISSING: expected item has no evaluated attributes")
     stats = {}
+    peak = analysis["metricReadouts"]["readings"]["capacitorRecharge.peakRecharge"]
+    if peak["state"] != "available":
+        raise ValueError(f"CAP_RECHARGE_PEAK_UNAVAILABLE: {peak}")
     for name, metric in METRICS.items():
         reading = analysis["metricReadouts"]["readings"].get(metric)
         if reading and reading["state"] == "available":
