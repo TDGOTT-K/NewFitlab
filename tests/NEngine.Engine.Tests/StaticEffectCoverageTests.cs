@@ -52,6 +52,8 @@ public sealed class StaticEffectCoverageTests
     [InlineData(6753, EffectCoverageStatus.Unimplemented)]
     [InlineData(9, EffectCoverageStatus.NoStaticAttributeEffect)] // #151 pinned dispatch and paired captures.
     [InlineData(263, EffectCoverageStatus.NoStaticAttributeEffect)]
+    [InlineData(6188, EffectCoverageStatus.NoStaticAttributeEffect)] // #156 source-fit paired captures.
+    [InlineData(6186, EffectCoverageStatus.NoStaticAttributeEffect)]
     [InlineData(1022, EffectCoverageStatus.Unimplemented)] // Starbase effect without static implementation.
     public void StaticStatusUsesAttributeEvidence(int id, EffectCoverageStatus expected)
     {

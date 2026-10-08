@@ -1,0 +1,6 @@
+{
+  "id": "inventory-remote-shield-bonused-online",
+  "source": "issue #156 effect 6186 paired source static control; no recipient",
+  "eft": "[Osprey, Remote repair static control]\nMedium Remote Shield Booster II",
+  "skills": "all5"
+}
