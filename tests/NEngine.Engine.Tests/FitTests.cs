@@ -22,6 +22,8 @@ public sealed class FitTests(ITestOutputHelper output)
             Eft.Parse(Shared.Data, c.Eft, SkillProfile.AllFive).Fit!, c.States, c.DroneActive));
         var refs = new[] { "pyfa", "legacy" }.Select(s =>
             (s, CaseFiles.ReadReference(root, s, id)!, CaseFiles.ReadQuirks(root, s))).ToArray();
+        Assert.Equal(0, refs[0].Item2.Items[path][116]);
+        Assert.True(refs[0].Item2.Items[path][118] > 0);
         if (disputed) refs[1].Item2.Items[path][118] += 100;
         var comparer = new Comparer(Shared.Data, CaseFiles.ReadTolerance(root), []);
         var result = fit.Evaluate();
@@ -29,8 +31,8 @@ public sealed class FitTests(ITestOutputHelper output)
         var carrier = refs[0].Item3.Fold!.FactorPath;
         Assert.True(((Dictionary<string, Dictionary<int, double>>)result.Items).Remove(carrier));
         var outcome = comparer.Judge(fit, result, refs);
-        Assert.Contains(outcome.Mismatches, f => f.Detail.StartsWith(path, StringComparison.Ordinal)
-            && f.Detail.Contains("missing item " + carrier, StringComparison.Ordinal));
+        Assert.Equal(disputed ? 3 : 4, outcome.Mismatches.Count(f => f.Detail.StartsWith(path, StringComparison.Ordinal)
+            && f.Detail.Contains("missing item " + carrier, StringComparison.Ordinal)));
         Assert.DoesNotContain(carrier, result.Items.Keys);
         Assert.Equal((baseline.Gaps, baseline.Disputes.Count), (outcome.Gaps, outcome.Disputes.Count));
         Assert.Equal(baseline.Disputes.Select(f => (f.Cluster, f.Detail.Split(" pyfa=")[1])),
@@ -38,7 +40,6 @@ public sealed class FitTests(ITestOutputHelper output)
         foreach (var source in new[] { "pyfa", "legacy" })
             Assert.Equal(baseline.Agreement[source].Total, outcome.Agreement[source].Total);
     }
-
     [Theory]
     [InlineData("ship", 208, false, false, 1)]
     [InlineData("ship", 600, false, false, 1)]

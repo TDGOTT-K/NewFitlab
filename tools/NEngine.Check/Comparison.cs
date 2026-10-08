@@ -24,7 +24,7 @@ internal sealed class Comparer(StaticData data, Tolerance tolerance, HashSet<int
         var expected = new SortedDictionary<string, Dictionary<string, double>>(StringComparer.Ordinal);
         var labels = new Dictionary<string, (string Cluster, string Path, int Attribute)>(StringComparer.Ordinal);
         var missingCarriers = new Dictionary<string, string>(StringComparer.Ordinal);
-        AttributeState? normalizationState = null;
+        AttributeEvaluationReplay? normalizationReplay = null;
         var gaps = 0;
         foreach (var (source, reference, q) in refs)
         {
@@ -40,7 +40,7 @@ internal sealed class Comparer(StaticData data, Tolerance tolerance, HashSet<int
                     var target = q.Moved.TryGetValue(path, out var m) && m.TryGetValue(attribute, out var to)
                         ? to : path;
                     var (value, missingCarrier) = Unfold(raw, item, attribute, q, ours, fit, byPath,
-                        ref normalizationState);
+                        ref normalizationReplay);
                     var key = $"{target}|{attribute}";
                     Add(expected, key, source, value);
                     if (missingCarrier is not null) missingCarriers[key] = missingCarrier;
@@ -107,11 +107,11 @@ internal sealed class Comparer(StaticData data, Tolerance tolerance, HashSet<int
            || (q.DeclaredOnly.Contains(kind) && !data.TryGetTypeAttribute(data.Type(item.TypeId), attribute, out _));
 
     /// <summary>Maps a reference value back into SDE representation where the reference folded a factor in.
-    /// An absent carrier is a missing output, not an implicit factor. Its canonical program value is used only
+    /// An absent carrier is a missing output, not an implicit factor. Its settled canonical replay value is used only
     /// to keep reference disagreement/tolerance in the same representation; it never supplies our verdict.</summary>
     private static (double Value, string? MissingCarrier) Unfold(double raw, FitItem item, int attribute,
         Quirks q, FitResult ours, CompiledFit fit, Dictionary<string, FitItem> byPath,
-        ref AttributeState? normalizationState)
+        ref AttributeEvaluationReplay? normalizationReplay)
     {
         if (q.Fold is not { } f || item.Kind != ItemKind.Charge || !f.Attributes.Contains(attribute)
             || !item.Skills.Overlaps(f.Skills)) return (raw, null);
@@ -122,9 +122,10 @@ internal sealed class Comparer(StaticData data, Tolerance tolerance, HashSet<int
         else
         {
             missingCarrier = f.FactorPath;
-            normalizationState ??= new AttributeState(fit.Program!);
+            normalizationReplay ??= AttributeEvaluationReplay.ReplayInitialEvaluation(fit.Program!);
             var slot = fit.Slots[new(byPath[f.FactorPath].Index, f.FactorAttribute)];
-            factor = normalizationState.Get(slot);
+            var settled = normalizationReplay.Slots[slot];
+            factor = settled.Value ?? throw new AttributeFaultException(slot, settled.Fault);
         }
         return (factor == 0 ? raw : raw / factor, missingCarrier);
     }
