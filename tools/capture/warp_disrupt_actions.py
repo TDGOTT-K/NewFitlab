@@ -114,6 +114,50 @@ def fixed_inputs():
             save(ROOT / f"cases/fits/{case['id']}.json", case)
 
 
+def bound_module(sde, result, base, muta, rolls):
+    import eos.db
+    from eos.saveddata.module import Module
+    with zipfile.ZipFile(sde) as archive:
+        rule = next(r for r in map(json.loads, archive.open("dynamicItemAttributes.jsonl")) if r["_key"] == muta)
+        basis = next(r for r in map(json.loads, archive.open("typeDogma.jsonl")) if r["_key"] == base)
+        output = next(r for r in map(json.loads, archive.open("typeDogma.jsonl")) if r["_key"] == result)
+        applicable = {t for m in rule["inputOutputMapping"] for t in m["applicableTypes"]}
+        published = {r["_key"] for r in map(json.loads, archive.open("types.jsonl")) if r.get("published")}
+    mappings = [m for m in rule["inputOutputMapping"] if base in m["applicableTypes"]]
+    assert len(mappings) == 1 and mappings[0]["resultingType"] == result
+    assert sorted(basis["dogmaEffects"], key=lambda e: e["effectID"]) == sorted(
+        output["dogmaEffects"], key=lambda e: e["effectID"])
+    official = {a["_key"]: a for a in rule["attributeIDs"]}
+    base_values = {a["attributeID"]: a["value"] for a in basis["dogmaAttributes"]}
+    assert set(rolls) == set(official)
+    mutaplasmid = eos.db.getMutaplasmid(muta)
+    assert mutaplasmid.ID == muta and mutaplasmid.resultingTypeID == result
+    # The unchanged Pyfa updater omits unpublished types (5401/15431 for 47734).
+    assert {i.ID for i in mutaplasmid.applicableItems} == applicable & published
+    assert base in {i.ID for i in mutaplasmid.applicableItems}
+    assert {a.attributeID for a in mutaplasmid.attributes} == set(official)
+    module = Module(eos.db.getItem(result), baseItem=eos.db.getItem(base), mutaplasmid=mutaplasmid)
+    assert module.itemID == result and module.baseItemID == base and module.mutaplasmidID == muta
+    assert module.item.groupID == module.baseItem.groupID == 52
+    assert set(module.mutators) == set(official)
+    receipt = []
+    for aid, value in rolls.items():
+        native, source = module.mutators[aid], official[aid]
+        assert native.baseValue == base_values[aid]
+        assert (native.dynamicAttribute.min, native.dynamicAttribute.max) == (source["min"], source["max"])
+        assert (native.minMod, native.maxMod) == (source["min"], source["max"])
+        assert native.minValue <= value <= native.maxValue
+        native.value = value
+        # Pyfa clamps out-of-range rolls: equality is required, not constructor acceptance.
+        assert native.value == value and not native.isInvalid
+        receipt.append({"attributeId": aid, "baseValue": native.baseValue,
+                        "sdeMinMultiplier": native.dynamicAttribute.min,
+                        "sdeMaxMultiplier": native.dynamicAttribute.max,
+                        "minimumValue": native.minValue, "maximumValue": native.maxValue, "value": native.value})
+    assert module.isMutated and not module.isInvalid
+    return module, receipt
+
+
 def fixed_capture(args):
     fixed_inputs()
     cases = [a for f, _, _ in FIXED for s in ("online", "active") for a in ("--case", name(f, s))]
@@ -153,7 +197,6 @@ def bound_capture(args, raw, pyfa):
     from eos.gamedata import AttributeInfo
     from eos.saveddata.character import Character
     from eos.saveddata.fit import Fit
-    from eos.saveddata.module import Module
     from eos.saveddata.ship import Ship
     ids = {a.name: a.ID for a in eos.db.get_gamedata_session().query(AttributeInfo).all()}
     cli = raw / "build/bin/NEngine.Cli/release/NEngine.Cli.dll"
@@ -164,12 +207,7 @@ def bound_capture(args, raw, pyfa):
             case_id = name(family, state)
             fit = Fit(Ship(eos.db.getItem(hull)), case_id)
             fit.character = Character.getAll5()
-            module = Module(eos.db.getItem(result), baseItem=eos.db.getItem(base),
-                            mutaplasmid=eos.db.getMutaplasmid(muta))
-            assert set(module.mutators) == set(rolls)
-            for aid, value in rolls.items():
-                module.mutators[aid].value = value
-                assert module.mutators[aid].value == value
+            module, _ = bound_module(args.sde, result, base, muta, rolls)
             module.state = {"online": FittingModuleState.ONLINE, "active": FittingModuleState.ACTIVE}[state]
             fit.modules.append(module)
             assert module in fit.modules and module.isMutated and not module.isInvalid
@@ -223,7 +261,7 @@ def source_proof(proof):
         assert not default["steps"] and not default["dependencies"]
 
 
-def validate():
+def validate(sde):
     for family, _, _ in FIXED:
         online, active = [read(ROOT / f"cases/fits/{name(family, s)}.json") for s in ("online", "active")]
         assert "states" not in online
@@ -242,6 +280,14 @@ def validate():
             assert math.isclose(refs["pyfa"][0]["items"]["med:0"][str(aid)],
                                 refs["legacy"][0]["items"]["med:0"][str(aid)], rel_tol=1e-9)
         print(family, "genuine paired source controls agree")
+    import eos.db
+    from eos.const import FittingModuleState
+    from eos.gamedata import AttributeInfo
+    from eos.saveddata.character import Character
+    from eos.saveddata.fit import Fit
+    from eos.saveddata.ship import Ship
+    pyfa = collector("pyfa")
+    ids = {a.name: a.ID for a in eos.db.get_gamedata_session().query(AttributeInfo).all()}
     for family, hull, result, base, muta, rolls, _ in BOUND:
         pyfa_pair, legacy_pair = [], []
         for state in ("online", "active"):
@@ -261,7 +307,24 @@ def validate():
                 "ruleVersion": "native-mutated-instance-v2"}
             assert a["mutations"]["eft-2"]["resultTypeId"] == result
             receipt = a["mutations"]["eft-2"]["attributes"]
+            assert len(receipt) == len(rolls)
             assert {r["attributeId"]: r["value"] for r in receipt} == rolls
+            module, native_receipt = bound_module(sde, result, base, muta, rolls)
+            mutation = a["mutations"]["eft-2"]
+            assert (mutation["baseTypeId"], mutation["mutaplasmidTypeId"]) == (base, muta)
+            assert mutation["source"]["id"] == muta and mutation["source"]["table"] == "dynamicItemAttributes"
+            assert mutation["source"]["sourceSha256"] == l["generator"]["sourceSha256"]
+            assert [{k: r[k] for k in n} for r, n in zip(receipt, native_receipt)] == native_receipt
+            fit = Fit(Ship(eos.db.getItem(hull)), case_id)
+            fit.character = Character.getAll5()
+            module.state = {"online": FittingModuleState.ONLINE, "active": FittingModuleState.ACTIVE}[state]
+            fit.modules.append(module)
+            assert module in fit.modules
+            fit.calculateModifiedAttributes()
+            assert p["items"] == {"ship": pyfa.export_attrs(fit.ship.itemModifiedAttributes, ids),
+                                  "med:0": pyfa.export_attrs(module.itemModifiedAttributes, ids)}
+            assert p["stats"] == pyfa.stats(fit)
+            print(family, state, "official mapping and both native receipts agree", native_receipt)
             values = {k.rsplit("/", 1)[1]: v["value"] for k, v in a["attributes"].items()
                       if k.startswith("module.eft-2/")}
             for aid in (*PARAMS, 50):
@@ -295,7 +358,7 @@ def main():
         effect = eos.db.getItem(tid).effects["warpDisrupt"]
         assert effect.handler.__qualname__ == "Effect39.handler" and effect.activeByDefault
         print(tid, "actual handler", effect.handler.__qualname__)
-    validate()
+    validate(args.sde)
 
 
 if __name__ == "__main__":
