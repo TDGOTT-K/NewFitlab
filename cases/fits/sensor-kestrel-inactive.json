@@ -1,0 +1,7 @@
+{
+  "id": "sensor-kestrel-inactive",
+  "source": "issue #81 sensor strength: same scripted boosters online but inactive",
+  "eft": "[Kestrel, sensor inactive]\nSensor Booster II,ECCM Script\nSensor Booster II,ECCM Script",
+  "skills": "all5",
+  "states": { "med:0": "online", "med:1": "online" }
+}

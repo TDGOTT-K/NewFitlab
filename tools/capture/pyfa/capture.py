@@ -205,6 +205,9 @@ def stats(fit):
               "speed.max": fit.maxSpeed, "align_s": fit.alignTime, "signature": get("signatureRadius"),
               "lock.range": fit.maxTargetRange, "lock.scanres": get("scanResolution"),
               "lock.max_targets": fit.maxTargets}
+    for channel, attr in (("radar", "scanRadarStrength"), ("ladar", "scanLadarStrength"),
+                          ("magnetometric", "scanMagnetometricStrength"), ("gravimetric", "scanGravimetricStrength")):
+        result[f"sensor.{channel}"] = get(attr)
     result.update(damage_stats(fit))
     for layer, hp in fit.hp.items():
         result[f"hp.{layer}"] = hp
@@ -246,6 +249,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pyfa", type=Path, default=Path(DEFAULT_PYFA))
     parser.add_argument("--sde", type=Path, default=Path(DEFAULT_SDE))
+    parser.add_argument("--preserve-stats-from", type=Path,
+                        help="Verify old items/stats against this reference directory; add only sensor stats")
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--all", action="store_true")
     mode.add_argument("--case", action="append", help="Case id without .json; repeat for a targeted batch")
@@ -303,6 +308,15 @@ def main():
                     derived.pop(name, None)
             if differences:
                 data["dataMismatch"] = differences
+            if args.preserve_stats_from:
+                previous_path = args.preserve_stats_from / path.name
+                if previous_path.is_file():
+                    previous = json.loads(previous_path.read_text(encoding="utf-8"))
+                    if items != previous["items"] or any(derived.get(k) != v for k, v in previous["stats"].items()):
+                        raise ValueError("REFRESH_CHANGED: existing attributes or statistics changed")
+                    # Values all come from this eos run; the old reference selects the existing statistic names.
+                    data["stats"] = {k: derived[k] for k in derived
+                                     if k in previous["stats"] or k.startswith("sensor.")}
             # Reject NaN/Infinity instead of writing non-JSON or silently clamping reference values.
             text = json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
             with dest.open("w", encoding="utf-8", newline="\n") as stream:

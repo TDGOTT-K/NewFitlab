@@ -35,6 +35,8 @@ METRICS = {
     "align_s": "motion.fromRestTo75PercentSeconds", "signature": "signatureRadiusMeters",
     "lock.range": "lockingRangeMeters", "lock.scanres": "scanResolution",
     "lock.max_targets": "targetCountLimits.maximum",
+    "sensor.radar": "sensorStrengths.radar", "sensor.ladar": "sensorStrengths.ladar",
+    "sensor.magnetometric": "sensorStrengths.magnetometric", "sensor.gravimetric": "sensorStrengths.gravimetric",
 }
 for layer in ("shield", "armor", "hull"):
     METRICS[f"hp.{layer}"] = f"defense.layers.{layer}.hitpoints"
@@ -243,6 +245,14 @@ def capture(case_path, args, cli, dotnet, env, work, generator, source_tables):
     else:
         for kind in ("dps", "volley"):
             stats[f"{kind}.total"] = sum(stats[f"{kind}.{c}"] for c in ("turret", "missile", "drone"))
+    if args.preserve_stats_from:
+        previous_path = args.preserve_stats_from / case_path.name
+        if previous_path.is_file():
+            previous = read(previous_path)
+            if items != previous["items"] or any(stats.get(k) != v for k, v in previous["stats"].items()):
+                raise ValueError("REFRESH_CHANGED: existing attributes or statistics changed")
+            # Values all come from this CLI run; preserve the old statistic set and add the four sensors.
+            reference["stats"] = {k: stats[k] for k in stats if k in previous["stats"] or k.startswith("sensor.")}
     save(args.output / f"{case['id']}.json", reference)
     return case["id"]
 
@@ -287,6 +297,8 @@ def main():
     parser.add_argument("--commit")
     parser.add_argument("--reuse-capture", type=Path)
     parser.add_argument("--output", type=Path, default=ROOT / "cases/ref/legacy")
+    parser.add_argument("--preserve-stats-from", type=Path,
+                        help="Verify old items/stats against this reference directory; add only sensor stats")
     parser.add_argument("--case", action="append", help="Case id without .json; repeat for a targeted batch")
     parser.add_argument("--workers", type=int, default=4)
     args = parser.parse_args()
