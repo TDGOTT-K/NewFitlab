@@ -51,13 +51,11 @@ internal sealed class FitHardpoints
     {
         if (module.TypeId < 0) return true;
         var admitted = true;
-        foreach (var effect in data.TypeEffects(data.Type(module.TypeId)))
-        {
-            if (effect.EffectId == 42)
-                admitted &= Within(++turrets, turretCapacity, "TURRET_OVERFLOW", "turret");
-            if (effect.EffectId == 40)
-                admitted &= Within(++launchers, launcherCapacity, "LAUNCHER_OVERFLOW", "launcher");
-        }
+        var markers = FitWeaponOutput.Hardpoints(data, data.Type(module.TypeId));
+        if (markers.Turret)
+            admitted &= Within(++turrets, turretCapacity, "TURRET_OVERFLOW", "turret");
+        if (markers.Launcher)
+            admitted &= Within(++launchers, launcherCapacity, "LAUNCHER_OVERFLOW", "launcher");
         return admitted;
 
         bool Within(int fitted, double capacity, string code, string kind)

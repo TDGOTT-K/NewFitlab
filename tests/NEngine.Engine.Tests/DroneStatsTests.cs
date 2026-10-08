@@ -29,7 +29,10 @@ public sealed class DroneStatsTests
         var fit = Eft.Parse(Shared.Data, "[Tristan, groups]\nHornet EC-300 x5\nHobgoblin II x2\n"
             + "Firbolg I x1", SkillProfile.AllFive).Fit!;
         fit = fit with { Drones = fit.Drones.Select(d => d with { Active = d.Count }).ToArray() };
-        var result = FitCompiler.Compile(Shared.Data, fit).Evaluate();
+        var compiled = FitCompiler.Compile(Shared.Data, fit);
+        Assert.Equal(new[] { WeaponOutputKind.Drone, WeaponOutputKind.Drone, WeaponOutputKind.None },
+            compiled.Items.Where(i => i.Kind == ItemKind.Drone).Select(i => i.OutputKind));
+        var result = compiled.Evaluate();
         Assert.Contains(result.Issues, i => i.Code == "DRONE_ACTIVE_LIMIT");
         Assert.Equal(0, result.Stats["dps.drone"]);
         Assert.Equal(0, result.Stats["volley.total"]);
