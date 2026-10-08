@@ -1,0 +1,40 @@
+{
+  "generator": {
+    "tool": "pyfa",
+    "version": "v2.68.0",
+    "data": "3503375",
+    "reactiveArmorMode": "initial"
+  },
+  "input": {
+    "id": "remote-sensor-source-22925-active",
+    "source": "#188 fitted source; no recipient projection",
+    "eft": "[Rifter, remote sensor source]\n'Bootleg' Remote Sensor Booster\n\n",
+    "skills": "all5",
+    "states": {
+      "med:0": "active"
+    }
+  },
+  "actualHandler": "Effect6427.handler",
+  "dispatch": [
+    {
+      "handler": "Effect6427.handler",
+      "typeId": 22925,
+      "context": [
+        "module"
+      ],
+      "state": 1
+    }
+  ],
+  "sourceAttributes": {
+    "capacitorNeed": 10.5,
+    "maxRange": 45000.0,
+    "duration": 10000.0,
+    "maxTargetRangeBonus": 40.0,
+    "scanResolutionBonus": 33.0,
+    "scanGravimetricStrengthPercent": 60.0,
+    "scanLadarStrengthPercent": 60.0,
+    "scanMagnetometricStrengthPercent": 60.0,
+    "scanRadarStrengthPercent": 60.0,
+    "falloffEffectiveness": 90000.0
+  }
+}

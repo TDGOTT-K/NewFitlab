@@ -1,0 +1,40 @@
+{
+  "generator": {
+    "tool": "pyfa",
+    "version": "v2.68.0",
+    "data": "3503375",
+    "reactiveArmorMode": "initial"
+  },
+  "input": {
+    "id": "remote-sensor-source-41198-active",
+    "source": "#188 fitted source; no recipient projection",
+    "eft": "[Rifter, remote sensor source]\nSentient Remote Sensor Booster\n\n",
+    "skills": "all5",
+    "states": {
+      "med:0": "active"
+    }
+  },
+  "actualHandler": "Effect6427.handler",
+  "dispatch": [
+    {
+      "handler": "Effect6427.handler",
+      "typeId": 41198,
+      "context": [
+        "module"
+      ],
+      "state": 1
+    }
+  ],
+  "sourceAttributes": {
+    "capacitorNeed": 12.0,
+    "maxRange": 52500.0,
+    "duration": 10000.0,
+    "maxTargetRangeBonus": 44.0,
+    "scanResolutionBonus": 34.0,
+    "scanGravimetricStrengthPercent": 65.0,
+    "scanLadarStrengthPercent": 65.0,
+    "scanMagnetometricStrengthPercent": 65.0,
+    "scanRadarStrengthPercent": 65.0,
+    "falloffEffectiveness": 105000.0
+  }
+}

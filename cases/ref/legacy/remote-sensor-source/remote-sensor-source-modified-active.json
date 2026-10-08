@@ -1,0 +1,2213 @@
+{
+  "generator": {
+    "tool": "legacy",
+    "version": "53ac75391ce1673a2fb591e676a351d10ef51c26",
+    "data": "3503375",
+    "coreDllSha256": "0c519c59f93c951fa2c867ecd75c0f0535dfebba45d302eed3d275fd3054f9a7",
+    "sourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+    "reactiveArmorMode": "initial"
+  },
+  "input": {
+    "inventory": null,
+    "schemaVersion": 1,
+    "id": "remote-sensor-source-modified-active",
+    "buildNumber": 3503375,
+    "name": "remote sensor source",
+    "tags": [],
+    "shipTypeId": 633,
+    "tacticalModeTypeId": null,
+    "omittedSkills": "untrained",
+    "skills": {
+      "2403": 5,
+      "2406": 5,
+      "2495": 5,
+      "2505": 5,
+      "3184": 5,
+      "3300": 5,
+      "3301": 5,
+      "3302": 5,
+      "3303": 5,
+      "3304": 5,
+      "3305": 5,
+      "3306": 5,
+      "3307": 5,
+      "3308": 5,
+      "3309": 5,
+      "3310": 5,
+      "3311": 5,
+      "3312": 5,
+      "3315": 5,
+      "3316": 5,
+      "3317": 5,
+      "3318": 5,
+      "3319": 5,
+      "3320": 5,
+      "3321": 5,
+      "3322": 5,
+      "3323": 5,
+      "3324": 5,
+      "3325": 5,
+      "3326": 5,
+      "3327": 5,
+      "3328": 5,
+      "3329": 5,
+      "3330": 5,
+      "3331": 5,
+      "3332": 5,
+      "3333": 5,
+      "3334": 5,
+      "3335": 5,
+      "3336": 5,
+      "3337": 5,
+      "3338": 5,
+      "3339": 5,
+      "3340": 5,
+      "3341": 5,
+      "3342": 5,
+      "3343": 5,
+      "3344": 5,
+      "3345": 5,
+      "3346": 5,
+      "3347": 5,
+      "3348": 5,
+      "3349": 5,
+      "3350": 5,
+      "3351": 5,
+      "3352": 5,
+      "3354": 5,
+      "3355": 5,
+      "3356": 5,
+      "3357": 5,
+      "3358": 5,
+      "3359": 5,
+      "3361": 5,
+      "3363": 5,
+      "3368": 5,
+      "3373": 5,
+      "3380": 5,
+      "3385": 5,
+      "3386": 5,
+      "3387": 5,
+      "3388": 5,
+      "3389": 5,
+      "3392": 5,
+      "3393": 5,
+      "3394": 5,
+      "3395": 5,
+      "3396": 5,
+      "3397": 5,
+      "3398": 5,
+      "3400": 5,
+      "3402": 5,
+      "3403": 5,
+      "3405": 5,
+      "3406": 5,
+      "3408": 5,
+      "3409": 5,
+      "3410": 5,
+      "3411": 5,
+      "3412": 5,
+      "3413": 5,
+      "3416": 5,
+      "3417": 5,
+      "3418": 5,
+      "3419": 5,
+      "3420": 5,
+      "3421": 5,
+      "3422": 5,
+      "3423": 5,
+      "3424": 5,
+      "3425": 5,
+      "3426": 5,
+      "3427": 5,
+      "3428": 5,
+      "3429": 5,
+      "3430": 5,
+      "3431": 5,
+      "3432": 5,
+      "3433": 5,
+      "3434": 5,
+      "3435": 5,
+      "3436": 5,
+      "3437": 5,
+      "3438": 5,
+      "3439": 5,
+      "3440": 5,
+      "3441": 5,
+      "3442": 5,
+      "3443": 5,
+      "3444": 5,
+      "3446": 5,
+      "3447": 5,
+      "3449": 5,
+      "3450": 5,
+      "3451": 5,
+      "3452": 5,
+      "3453": 5,
+      "3454": 5,
+      "3455": 5,
+      "3456": 5,
+      "3551": 5,
+      "3731": 5,
+      "3732": 5,
+      "3893": 5,
+      "3894": 5,
+      "3895": 5,
+      "4385": 5,
+      "4411": 5,
+      "11082": 5,
+      "11083": 5,
+      "11084": 5,
+      "11207": 5,
+      "11395": 5,
+      "11433": 5,
+      "11441": 5,
+      "11442": 5,
+      "11443": 5,
+      "11444": 5,
+      "11445": 5,
+      "11446": 5,
+      "11447": 5,
+      "11448": 5,
+      "11449": 5,
+      "11450": 5,
+      "11451": 5,
+      "11452": 5,
+      "11453": 5,
+      "11454": 5,
+      "11455": 5,
+      "11487": 5,
+      "11529": 5,
+      "11566": 5,
+      "11569": 5,
+      "11572": 5,
+      "11574": 5,
+      "11579": 5,
+      "11584": 5,
+      "12092": 5,
+      "12093": 5,
+      "12095": 5,
+      "12096": 5,
+      "12098": 5,
+      "12179": 5,
+      "12189": 5,
+      "12196": 5,
+      "12201": 5,
+      "12202": 5,
+      "12203": 5,
+      "12204": 5,
+      "12205": 5,
+      "12206": 5,
+      "12207": 5,
+      "12208": 5,
+      "12209": 5,
+      "12210": 5,
+      "12211": 5,
+      "12212": 5,
+      "12213": 5,
+      "12214": 5,
+      "12215": 5,
+      "12241": 5,
+      "12305": 5,
+      "12365": 5,
+      "12366": 5,
+      "12367": 5,
+      "12441": 5,
+      "12442": 5,
+      "12484": 5,
+      "12485": 5,
+      "12486": 5,
+      "12487": 5,
+      "13278": 5,
+      "13279": 5,
+      "16069": 5,
+      "16281": 5,
+      "16591": 5,
+      "16594": 5,
+      "16595": 5,
+      "16596": 5,
+      "16597": 5,
+      "16598": 5,
+      "16622": 5,
+      "17940": 5,
+      "18025": 5,
+      "18580": 5,
+      "19719": 5,
+      "19759": 5,
+      "19760": 5,
+      "19761": 5,
+      "19766": 5,
+      "19767": 5,
+      "19921": 5,
+      "19922": 5,
+      "20209": 5,
+      "20210": 5,
+      "20211": 5,
+      "20212": 5,
+      "20213": 5,
+      "20312": 5,
+      "20314": 5,
+      "20315": 5,
+      "20327": 5,
+      "20342": 5,
+      "20433": 5,
+      "20494": 5,
+      "20495": 5,
+      "20524": 5,
+      "20525": 5,
+      "20526": 5,
+      "20527": 5,
+      "20528": 5,
+      "20530": 5,
+      "20531": 5,
+      "20532": 5,
+      "20533": 5,
+      "21059": 5,
+      "21071": 5,
+      "21603": 5,
+      "21610": 5,
+      "21611": 5,
+      "21666": 5,
+      "21667": 5,
+      "21668": 5,
+      "21718": 5,
+      "21789": 5,
+      "21790": 5,
+      "21791": 5,
+      "21802": 5,
+      "21803": 5,
+      "22043": 5,
+      "22242": 5,
+      "22536": 5,
+      "22541": 5,
+      "22551": 5,
+      "22552": 5,
+      "22578": 5,
+      "22761": 5,
+      "22806": 5,
+      "22807": 5,
+      "22808": 5,
+      "22809": 5,
+      "23069": 5,
+      "23087": 5,
+      "23121": 5,
+      "23123": 5,
+      "23124": 5,
+      "23566": 5,
+      "23594": 5,
+      "23606": 5,
+      "23618": 5,
+      "23950": 5,
+      "24241": 5,
+      "24242": 5,
+      "24268": 5,
+      "24270": 5,
+      "24311": 5,
+      "24312": 5,
+      "24313": 5,
+      "24314": 5,
+      "24562": 5,
+      "24563": 5,
+      "24568": 5,
+      "24571": 5,
+      "24572": 5,
+      "24606": 5,
+      "24613": 5,
+      "24624": 5,
+      "24625": 5,
+      "24764": 5,
+      "25233": 5,
+      "25235": 5,
+      "25530": 5,
+      "25538": 5,
+      "25544": 5,
+      "25718": 5,
+      "25719": 5,
+      "25739": 5,
+      "25810": 5,
+      "25811": 5,
+      "25863": 5,
+      "26224": 5,
+      "26252": 5,
+      "26253": 5,
+      "26254": 5,
+      "26255": 5,
+      "26256": 5,
+      "26257": 5,
+      "26258": 5,
+      "26259": 5,
+      "26260": 5,
+      "26261": 5,
+      "27902": 5,
+      "27906": 5,
+      "27911": 5,
+      "27936": 5,
+      "28073": 5,
+      "28164": 5,
+      "28374": 5,
+      "28585": 5,
+      "28609": 5,
+      "28615": 5,
+      "28656": 5,
+      "28667": 5,
+      "28879": 5,
+      "28880": 5,
+      "29029": 5,
+      "29637": 5,
+      "30324": 5,
+      "30325": 5,
+      "30327": 5,
+      "30532": 5,
+      "30537": 5,
+      "30538": 5,
+      "30539": 5,
+      "30540": 5,
+      "30544": 5,
+      "30545": 5,
+      "30546": 5,
+      "30547": 5,
+      "30548": 5,
+      "30549": 5,
+      "30550": 5,
+      "30551": 5,
+      "30552": 5,
+      "30553": 5,
+      "30554": 5,
+      "30650": 5,
+      "30651": 5,
+      "30652": 5,
+      "30653": 5,
+      "30788": 5,
+      "32339": 5,
+      "32435": 5,
+      "32797": 5,
+      "32918": 5,
+      "32999": 5,
+      "33000": 5,
+      "33001": 5,
+      "33002": 5,
+      "33078": 5,
+      "33091": 5,
+      "33092": 5,
+      "33093": 5,
+      "33094": 5,
+      "33095": 5,
+      "33096": 5,
+      "33097": 5,
+      "33098": 5,
+      "33399": 5,
+      "33407": 5,
+      "33467": 5,
+      "33699": 5,
+      "33856": 5,
+      "34327": 5,
+      "34390": 5,
+      "34533": 5,
+      "35680": 5,
+      "35685": 5,
+      "37615": 5,
+      "37796": 5,
+      "37797": 5,
+      "37798": 5,
+      "37799": 5,
+      "40328": 5,
+      "40572": 5,
+      "40573": 5,
+      "41403": 5,
+      "41404": 5,
+      "41405": 5,
+      "41406": 5,
+      "41407": 5,
+      "41408": 5,
+      "41409": 5,
+      "41410": 5,
+      "41537": 5,
+      "43702": 5,
+      "43703": 5,
+      "43728": 5,
+      "44067": 5,
+      "45746": 5,
+      "45748": 5,
+      "45749": 5,
+      "45750": 5,
+      "46152": 5,
+      "46153": 5,
+      "46154": 5,
+      "46155": 5,
+      "46156": 5,
+      "47445": 5,
+      "47867": 5,
+      "47868": 5,
+      "47869": 5,
+      "47870": 5,
+      "47871": 5,
+      "47872": 5,
+      "47873": 5,
+      "47874": 5,
+      "47875": 5,
+      "49742": 5,
+      "49743": 5,
+      "52307": 5,
+      "52308": 5,
+      "52997": 5,
+      "52998": 5,
+      "54794": 5,
+      "54826": 5,
+      "54827": 5,
+      "54828": 5,
+      "54829": 5,
+      "54840": 5,
+      "54841": 5,
+      "55025": 5,
+      "55031": 5,
+      "55032": 5,
+      "55033": 5,
+      "55034": 5,
+      "55035": 5,
+      "55511": 5,
+      "57164": 5,
+      "57317": 5,
+      "57318": 5,
+      "58956": 5,
+      "60377": 5,
+      "60378": 5,
+      "60379": 5,
+      "60380": 5,
+      "60381": 5,
+      "60515": 5,
+      "62450": 5,
+      "62451": 5,
+      "62452": 5,
+      "62453": 5,
+      "73910": 5,
+      "73912": 5,
+      "77725": 5,
+      "77738": 5,
+      "77739": 5,
+      "81032": 5,
+      "81044": 5,
+      "81050": 5,
+      "81364": 5,
+      "81365": 5,
+      "81366": 5,
+      "81367": 5,
+      "81368": 5,
+      "81369": 5,
+      "81370": 5,
+      "81371": 5,
+      "81372": 5,
+      "81373": 5,
+      "81374": 5,
+      "81375": 5,
+      "81377": 5,
+      "81896": 5,
+      "83094": 5,
+      "83464": 5,
+      "84217": 5,
+      "84218": 5,
+      "84220": 5,
+      "85233": 5,
+      "86260": 5,
+      "86261": 5,
+      "86262": 5,
+      "86263": 5,
+      "86264": 5,
+      "88377": 5,
+      "89241": 5,
+      "89609": 5,
+      "89610": 5,
+      "89611": 5,
+      "89689": 5,
+      "90040": 5,
+      "90398": 5,
+      "90727": 5,
+      "90728": 5,
+      "91017": 5,
+      "92397": 5,
+      "92398": 5,
+      "92399": 5,
+      "92400": 5,
+      "92541": 5,
+      "93983": 5
+    },
+    "items": [
+      {
+        "mutation": null,
+        "id": "eft-2",
+        "typeId": 1964,
+        "chargeTypeId": 41155,
+        "slotIndex": 0,
+        "online": true,
+        "active": true,
+        "overheated": false
+      },
+      {
+        "mutation": null,
+        "id": "eft-3",
+        "typeId": 31306,
+        "chargeTypeId": null,
+        "slotIndex": 0,
+        "online": true,
+        "active": false,
+        "overheated": false
+      }
+    ],
+    "subsystems": [],
+    "drones": [],
+    "fighters": [],
+    "implants": [
+      {
+        "id": "eft-4",
+        "typeId": 13235
+      }
+    ],
+    "boosters": []
+  },
+  "coverage": [
+    {
+      "sourceId": "module.eft-2",
+      "effectId": 6427,
+      "name": "remoteSensorBoostFalloff",
+      "status": "outside_static_projection",
+      "reason": "Verified remote sensor assistance source and fixed script inputs; target application belongs to runtime.",
+      "matchedTargets": null
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "sensorBoosts": {
+    "eft-2": {
+      "instanceId": "eft-2",
+      "typeId": 1964,
+      "scriptTypeId": 41155,
+      "active": true,
+      "strengths": {
+        "LockRange": 0,
+        "ScanResolution": 0,
+        "RadarStrength": 120,
+        "LadarStrength": 120,
+        "MagnetometricStrength": 120,
+        "GravimetricStrength": 120
+      },
+      "cycleSeconds": 10,
+      "capacitorPerCycle": 17.46,
+      "optimalMeters": 56250,
+      "falloffMeters": 90000,
+      "attributeKeys": [
+        "module.eft-2/309",
+        "module.eft-2/566",
+        "module.eft-2/1030",
+        "module.eft-2/1028",
+        "module.eft-2/1029",
+        "module.eft-2/1027",
+        "module.eft-2/2138",
+        "module.eft-2/1798",
+        "module.eft-2/73",
+        "module.eft-2/6",
+        "module.eft-2/54",
+        "module.eft-2/2044"
+      ],
+      "ruleVersion": "eve-remote-sensor-boost-input-v1",
+      "fullCombatSupported": false,
+      "targetResistanceAttributeId": 2135,
+      "disallowAgainstEwImmuneTarget": true,
+      "scope": "fitted_remote_sensor_source_and_fixed_scripts_no_runtime_policy"
+    }
+  },
+  "attributes": {
+    "charge.eft-2/124": {
+      "key": "charge.eft-2/124",
+      "attributeId": 124,
+      "name": "mainColor",
+      "unitId": null,
+      "baseValue": 11646664,
+      "origin": "typeDogma:41155:124",
+      "value": 11646664,
+      "dependencies": [],
+      "steps": []
+    },
+    "charge.eft-2/128": {
+      "key": "charge.eft-2/128",
+      "attributeId": 128,
+      "name": "chargeSize",
+      "unitId": 117,
+      "baseValue": 1,
+      "origin": "typeDogma:41155:128",
+      "value": 1,
+      "dependencies": [],
+      "steps": []
+    },
+    "charge.eft-2/1313": {
+      "key": "charge.eft-2/1313",
+      "attributeId": 1313,
+      "name": "maxTargetRangeBonusBonus",
+      "unitId": 105,
+      "baseValue": -100,
+      "origin": "typeDogma:41155:1313",
+      "value": -100,
+      "dependencies": [],
+      "steps": []
+    },
+    "charge.eft-2/1314": {
+      "key": "charge.eft-2/1314",
+      "attributeId": 1314,
+      "name": "scanResolutionBonusBonus",
+      "unitId": 105,
+      "baseValue": -100,
+      "origin": "typeDogma:41155:1314",
+      "value": -100,
+      "dependencies": [],
+      "steps": []
+    },
+    "charge.eft-2/137": {
+      "key": "charge.eft-2/137",
+      "attributeId": 137,
+      "name": "launcherGroup",
+      "unitId": 115,
+      "baseValue": 212,
+      "origin": "typeDogma:41155:137",
+      "value": 212,
+      "dependencies": [],
+      "steps": []
+    },
+    "charge.eft-2/161": {
+      "key": "charge.eft-2/161",
+      "attributeId": 161,
+      "name": "volume",
+      "unitId": 9,
+      "baseValue": 1,
+      "origin": "types:41155:volume",
+      "value": 1,
+      "dependencies": [],
+      "steps": []
+    },
+    "charge.eft-2/2282": {
+      "key": "charge.eft-2/2282",
+      "attributeId": 2282,
+      "name": "sensorStrengthBonusBonus",
+      "unitId": 105,
+      "baseValue": 100,
+      "origin": "typeDogma:41155:2282",
+      "value": 100,
+      "dependencies": [],
+      "steps": []
+    },
+    "charge.eft-2/4": {
+      "key": "charge.eft-2/4",
+      "attributeId": 4,
+      "name": "mass",
+      "unitId": 2,
+      "baseValue": 1,
+      "origin": "types:41155:mass",
+      "value": 1,
+      "dependencies": [],
+      "steps": []
+    },
+    "charge.eft-2/422": {
+      "key": "charge.eft-2/422",
+      "attributeId": 422,
+      "name": "techLevel",
+      "unitId": 140,
+      "baseValue": 1,
+      "origin": "typeDogma:41155:422",
+      "value": 1,
+      "dependencies": [],
+      "steps": []
+    },
+    "charge.eft-2/602": {
+      "key": "charge.eft-2/602",
+      "attributeId": 602,
+      "name": "launcherGroup2",
+      "unitId": 115,
+      "baseValue": 290,
+      "origin": "typeDogma:41155:602",
+      "value": 290,
+      "dependencies": [],
+      "steps": []
+    },
+    "module.eft-2/1027": {
+      "key": "module.eft-2/1027",
+      "attributeId": 1027,
+      "name": "scanGravimetricStrengthPercent",
+      "unitId": 105,
+      "baseValue": 60,
+      "origin": "typeDogma:1964:1027",
+      "value": 120,
+      "dependencies": [
+        "charge.eft-2/2282"
+      ],
+      "steps": [
+        {
+          "modifierId": "charge.eft-2.6488.3.module.eft-2",
+          "effectId": 6488,
+          "sourceId": "charge.eft-2",
+          "operation": 6,
+          "sourceValue": 100,
+          "penalty": 1,
+          "before": 60,
+          "after": 120
+        }
+      ]
+    },
+    "module.eft-2/1028": {
+      "key": "module.eft-2/1028",
+      "attributeId": 1028,
+      "name": "scanLadarStrengthPercent",
+      "unitId": 105,
+      "baseValue": 60,
+      "origin": "typeDogma:1964:1028",
+      "value": 120,
+      "dependencies": [
+        "charge.eft-2/2282"
+      ],
+      "steps": [
+        {
+          "modifierId": "charge.eft-2.6488.2.module.eft-2",
+          "effectId": 6488,
+          "sourceId": "charge.eft-2",
+          "operation": 6,
+          "sourceValue": 100,
+          "penalty": 1,
+          "before": 60,
+          "after": 120
+        }
+      ]
+    },
+    "module.eft-2/1029": {
+      "key": "module.eft-2/1029",
+      "attributeId": 1029,
+      "name": "scanMagnetometricStrengthPercent",
+      "unitId": 105,
+      "baseValue": 60,
+      "origin": "typeDogma:1964:1029",
+      "value": 120,
+      "dependencies": [
+        "charge.eft-2/2282"
+      ],
+      "steps": [
+        {
+          "modifierId": "charge.eft-2.6488.1.module.eft-2",
+          "effectId": 6488,
+          "sourceId": "charge.eft-2",
+          "operation": 6,
+          "sourceValue": 100,
+          "penalty": 1,
+          "before": 60,
+          "after": 120
+        }
+      ]
+    },
+    "module.eft-2/1030": {
+      "key": "module.eft-2/1030",
+      "attributeId": 1030,
+      "name": "scanRadarStrengthPercent",
+      "unitId": 105,
+      "baseValue": 60,
+      "origin": "typeDogma:1964:1030",
+      "value": 120,
+      "dependencies": [
+        "charge.eft-2/2282"
+      ],
+      "steps": [
+        {
+          "modifierId": "charge.eft-2.6488.0.module.eft-2",
+          "effectId": 6488,
+          "sourceId": "charge.eft-2",
+          "operation": 6,
+          "sourceValue": 100,
+          "penalty": 1,
+          "before": 60,
+          "after": 120
+        }
+      ]
+    },
+    "module.eft-2/1180": {
+      "key": "module.eft-2/1180",
+      "attributeId": 1180,
+      "name": "heatAbsorbtionRateModifier",
+      "unitId": null,
+      "baseValue": 0.02,
+      "origin": "typeDogma:1964:1180",
+      "value": 0.02,
+      "dependencies": [],
+      "steps": []
+    },
+    "module.eft-2/1211": {
+      "key": "module.eft-2/1211",
+      "attributeId": 1211,
+      "name": "heatDamage",
+      "unitId": 113,
+      "baseValue": 3.4,
+      "origin": "typeDogma:1964:1211",
+      "value": 2.55,
+      "dependencies": [
+        "skill.28164/1229"
+      ],
+      "steps": [
+        {
+          "modifierId": "skill.28164.3196.0.module.eft-2",
+          "effectId": 3196,
+          "sourceId": "skill.28164",
+          "operation": 6,
+          "sourceValue": -25,
+          "penalty": 1,
+          "before": 3.4,
+          "after": 2.55
+        }
+      ]
+    },
+    "module.eft-2/1212": {
+      "key": "module.eft-2/1212",
+      "attributeId": 1212,
+      "name": "requiredThermoDynamicsSkill",
+      "unitId": 140,
+      "baseValue": 1,
+      "origin": "typeDogma:1964:1212",
+      "value": 1,
+      "dependencies": [],
+      "steps": []
+    },
+    "module.eft-2/128": {
+      "key": "module.eft-2/128",
+      "attributeId": 128,
+      "name": "chargeSize",
+      "unitId": 117,
+      "baseValue": 1,
+      "origin": "typeDogma:1964:128",
+      "value": 1,
+      "dependencies": [],
+      "steps": []
+    },
+    "module.eft-2/1544": {
+      "key": "module.eft-2/1544",
+      "attributeId": 1544,
+      "name": "maxGroupFitted",
+      "unitId": null,
+      "baseValue": 0,
+      "origin": "declared_dogma_default",
+      "value": 0,
+      "dependencies": [],
+      "steps": []
+    },
+    "module.eft-2/161": {
+      "key": "module.eft-2/161",
+      "attributeId": 161,
+      "name": "volume",
+      "unitId": 9,
+      "baseValue": 5,
+      "origin": "types:1964:volume",
+      "value": 5,
+      "dependencies": [],
+      "steps": []
+    },
+    "module.eft-2/1795": {
+      "key": "module.eft-2/1795",
+      "attributeId": 1795,
+      "name": "reloadTime",
+      "unitId": 101,
+      "baseValue": 0.01,
+      "origin": "typeDogma:1964:1795",
+      "value": 0.01,
+      "dependencies": [],
+      "steps": []
+    },
+    "module.eft-2/1798": {
+      "key": "module.eft-2/1798",
+      "attributeId": 1798,
+      "name": "disallowAgainstEwImmuneTarget",
+      "unitId": 137,
+      "baseValue": 1,
+      "origin": "typeDogma:1964:1798",
+      "value": 1,
+      "dependencies": [],
+      "steps": []
+    },
+    "module.eft-2/182": {
+      "key": "module.eft-2/182",
+      "attributeId": 182,
+      "name": "requiredSkill1",
+      "unitId": 116,
+      "baseValue": 3433,
+      "origin": "typeDogma:1964:182",
+      "value": 3433,
+      "dependencies": [],
+      "steps": []
+    },
+    "module.eft-2/1936": {
+      "key": "module.eft-2/1936",
+      "attributeId": 1936,
+      "name": "overloadSensorModuleStrengthBonus",
+      "unitId": 105,
+      "baseValue": 15,
+      "origin": "typeDogma:1964:1936",
+      "value": 15,
+      "dependencies": [],
+      "steps": []
+    },
+    "module.eft-2/2044": {
+      "key": "module.eft-2/2044",
+      "attributeId": 2044,
+      "name": "falloffEffectiveness",
+      "unitId": 1,
+      "baseValue": 60000,
+      "origin": "typeDogma:1964:2044",
+      "value": 90000,
+      "dependencies": [
+        "skill.19760/349"
+      ],
+      "steps": [
+        {
+          "modifierId": "skill.19760.1449.0.module.eft-2",
+          "effectId": 1449,
+          "sourceId": "skill.19760",
+          "operation": 6,
+          "sourceValue": 50,
+          "penalty": 1,
+          "before": 60000,
+          "after": 90000
+        }
+      ]
+    },
+    "module.eft-2/2138": {
+      "key": "module.eft-2/2138",
+      "attributeId": 2138,
+      "name": "remoteResistanceID",
+      "unitId": 119,
+      "baseValue": 2135,
+      "origin": "typeDogma:1964:2138",
+      "value": 2135,
+      "dependencies": [],
+      "steps": []
+    },
+    "module.eft-2/277": {
+      "key": "module.eft-2/277",
+      "attributeId": 277,
+      "name": "requiredSkill1Level",
+      "unitId": null,
+      "baseValue": 4,
+      "origin": "typeDogma:1964:277",
+      "value": 4,
+      "dependencies": [],
+      "steps": []
+    },
+    "module.eft-2/30": {
+      "key": "module.eft-2/30",
+      "attributeId": 30,
+      "name": "power",
+      "unitId": 107,
+      "baseValue": 1,
+      "origin": "typeDogma:1964:30",
+      "value": 1,
+      "dependencies": [],
+      "steps": []
+    },
+    "module.eft-2/309": {
+      "key": "module.eft-2/309",
+      "attributeId": 309,
+      "name": "maxTargetRangeBonus",
+      "unitId": 105,
+      "baseValue": 40,
+      "origin": "typeDogma:1964:309",
+      "value": 0,
+      "dependencies": [
+        "charge.eft-2/1313",
+        "module.eft-2/6205"
+      ],
+      "steps": [
+        {
+          "modifierId": "charge.eft-2.3598.0.module.eft-2",
+          "effectId": 3598,
+          "sourceId": "charge.eft-2",
+          "operation": 6,
+          "sourceValue": -100,
+          "penalty": 1,
+          "before": 40,
+          "after": 0
+        },
+        {
+          "modifierId": "attribute-bound:module.eft-2/309:maximum",
+          "effectId": 0,
+          "sourceId": "module.eft-2",
+          "operation": 7,
+          "sourceValue": 0,
+          "penalty": 1,
+          "before": 0,
+          "after": 0,
+          "formula": {
+            "operation": "maximum",
+            "constant": null,
+            "itemId": null,
+            "attributeId": null,
+            "requirePositive": false,
+            "arguments": [
+              {
+                "operation": "constant",
+                "constant": 0,
+                "itemId": null,
+                "attributeId": null,
+                "requirePositive": false,
+                "arguments": []
+              },
+              {
+                "operation": "reference",
+                "constant": null,
+                "itemId": "module.eft-2",
+                "attributeId": 6205,
+                "requirePositive": false,
+                "arguments": []
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "module.eft-2/38": {
+      "key": "module.eft-2/38",
+      "attributeId": 38,
+      "name": "capacity",
+      "unitId": 9,
+      "baseValue": 1,
+      "origin": "types:1964:capacity",
+      "value": 1,
+      "dependencies": [],
+      "steps": []
+    },
+    "module.eft-2/422": {
+      "key": "module.eft-2/422",
+      "attributeId": 422,
+      "name": "techLevel",
+      "unitId": 140,
+      "baseValue": 2,
+      "origin": "typeDogma:1964:422",
+      "value": 2,
+      "dependencies": [],
+      "steps": []
+    },
+    "module.eft-2/50": {
+      "key": "module.eft-2/50",
+      "attributeId": 50,
+      "name": "cpu",
+      "unitId": 106,
+      "baseValue": 36,
+      "origin": "typeDogma:1964:50",
+      "value": 36,
+      "dependencies": [],
+      "steps": []
+    },
+    "module.eft-2/54": {
+      "key": "module.eft-2/54",
+      "attributeId": 54,
+      "name": "maxRange",
+      "unitId": 1,
+      "baseValue": 30000,
+      "origin": "typeDogma:1964:54",
+      "value": 56250,
+      "dependencies": [
+        "module.eft-3/294",
+        "skill.19759/294"
+      ],
+      "steps": [
+        {
+          "modifierId": "module.eft-3.1445.0.module.eft-2",
+          "effectId": 1445,
+          "sourceId": "module.eft-3",
+          "operation": 6,
+          "sourceValue": 25,
+          "penalty": 1,
+          "before": 30000,
+          "after": 37500
+        },
+        {
+          "modifierId": "skill.19759.1445.0.module.eft-2",
+          "effectId": 1445,
+          "sourceId": "skill.19759",
+          "operation": 6,
+          "sourceValue": 50,
+          "penalty": 1,
+          "before": 37500,
+          "after": 56250
+        }
+      ]
+    },
+    "module.eft-2/566": {
+      "key": "module.eft-2/566",
+      "attributeId": 566,
+      "name": "scanResolutionBonus",
+      "unitId": 105,
+      "baseValue": 33,
+      "origin": "typeDogma:1964:566",
+      "value": 0,
+      "dependencies": [
+        "charge.eft-2/1314",
+        "module.eft-2/6205"
+      ],
+      "steps": [
+        {
+          "modifierId": "charge.eft-2.3597.0.module.eft-2",
+          "effectId": 3597,
+          "sourceId": "charge.eft-2",
+          "operation": 6,
+          "sourceValue": -100,
+          "penalty": 1,
+          "before": 33,
+          "after": 0
+        },
+        {
+          "modifierId": "attribute-bound:module.eft-2/566:maximum",
+          "effectId": 0,
+          "sourceId": "module.eft-2",
+          "operation": 7,
+          "sourceValue": 0,
+          "penalty": 1,
+          "before": 0,
+          "after": 0,
+          "formula": {
+            "operation": "maximum",
+            "constant": null,
+            "itemId": null,
+            "attributeId": null,
+            "requirePositive": false,
+            "arguments": [
+              {
+                "operation": "constant",
+                "constant": 0,
+                "itemId": null,
+                "attributeId": null,
+                "requirePositive": false,
+                "arguments": []
+              },
+              {
+                "operation": "reference",
+                "constant": null,
+                "itemId": "module.eft-2",
+                "attributeId": 6205,
+                "requirePositive": false,
+                "arguments": []
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "module.eft-2/6": {
+      "key": "module.eft-2/6",
+      "attributeId": 6,
+      "name": "capacitorNeed",
+      "unitId": 114,
+      "baseValue": 24,
+      "origin": "typeDogma:1964:6",
+      "value": 17.46,
+      "dependencies": [
+        "implant.eft-4/317",
+        "skill.3433/317"
+      ],
+      "steps": [
+        {
+          "modifierId": "implant.eft-4.1360.0.module.eft-2",
+          "effectId": 1360,
+          "sourceId": "implant.eft-4",
+          "operation": 6,
+          "sourceValue": -3,
+          "penalty": 1,
+          "before": 24,
+          "after": 23.28
+        },
+        {
+          "modifierId": "skill.3433.1360.0.module.eft-2",
+          "effectId": 1360,
+          "sourceId": "skill.3433",
+          "operation": 6,
+          "sourceValue": -25,
+          "penalty": 1,
+          "before": 23.28,
+          "after": 17.46
+        }
+      ]
+    },
+    "module.eft-2/604": {
+      "key": "module.eft-2/604",
+      "attributeId": 604,
+      "name": "chargeGroup1",
+      "unitId": 115,
+      "baseValue": 910,
+      "origin": "typeDogma:1964:604",
+      "value": 910,
+      "dependencies": [],
+      "steps": []
+    },
+    "module.eft-2/6205": {
+      "key": "module.eft-2/6205",
+      "attributeId": 6205,
+      "name": "ConstantMinusNinetyNine",
+      "unitId": null,
+      "baseValue": -99,
+      "origin": "declared_dogma_default",
+      "value": -99,
+      "dependencies": [],
+      "steps": []
+    },
+    "module.eft-2/633": {
+      "key": "module.eft-2/633",
+      "attributeId": 633,
+      "name": "metaLevelOld",
+      "unitId": 140,
+      "baseValue": 5,
+      "origin": "typeDogma:1964:633",
+      "value": 5,
+      "dependencies": [],
+      "steps": []
+    },
+    "module.eft-2/73": {
+      "key": "module.eft-2/73",
+      "attributeId": 73,
+      "name": "duration",
+      "unitId": 101,
+      "baseValue": 10000,
+      "origin": "typeDogma:1964:73",
+      "value": 10000,
+      "dependencies": [],
+      "steps": []
+    },
+    "module.eft-2/763": {
+      "key": "module.eft-2/763",
+      "attributeId": 763,
+      "name": "maxGroupActive",
+      "unitId": null,
+      "baseValue": 0,
+      "origin": "declared_dogma_default",
+      "value": 0,
+      "dependencies": [],
+      "steps": []
+    },
+    "module.eft-2/9": {
+      "key": "module.eft-2/9",
+      "attributeId": 9,
+      "name": "hp",
+      "unitId": 113,
+      "baseValue": 40,
+      "origin": "typeDogma:1964:9",
+      "value": 40,
+      "dependencies": [],
+      "steps": []
+    },
+    "module.eft-2/978": {
+      "key": "module.eft-2/978",
+      "attributeId": 978,
+      "name": "maxGroupOnline",
+      "unitId": null,
+      "baseValue": 0,
+      "origin": "declared_dogma_default",
+      "value": 0,
+      "dependencies": [],
+      "steps": []
+    },
+    "module.eft-3/1138": {
+      "key": "module.eft-3/1138",
+      "attributeId": 1138,
+      "name": "drawback",
+      "unitId": 105,
+      "baseValue": -10,
+      "origin": "typeDogma:31306:1138",
+      "value": -5,
+      "dependencies": [
+        "skill.26256/1139"
+      ],
+      "steps": [
+        {
+          "modifierId": "skill.26256.6700.1.module.eft-3",
+          "effectId": 6700,
+          "sourceId": "skill.26256",
+          "operation": 6,
+          "sourceValue": -50,
+          "penalty": 1,
+          "before": -10,
+          "after": -5
+        }
+      ]
+    },
+    "module.eft-3/1153": {
+      "key": "module.eft-3/1153",
+      "attributeId": 1153,
+      "name": "upgradeCost",
+      "unitId": null,
+      "baseValue": 150,
+      "origin": "typeDogma:31306:1153",
+      "value": 150,
+      "dependencies": [],
+      "steps": []
+    },
+    "module.eft-3/1211": {
+      "key": "module.eft-3/1211",
+      "attributeId": 1211,
+      "name": "heatDamage",
+      "unitId": 113,
+      "baseValue": 0,
+      "origin": "declared_dogma_default",
+      "value": 0,
+      "dependencies": [
+        "skill.28164/1229"
+      ],
+      "steps": [
+        {
+          "modifierId": "skill.28164.3196.0.module.eft-3",
+          "effectId": 3196,
+          "sourceId": "skill.28164",
+          "operation": 6,
+          "sourceValue": -25,
+          "penalty": 1,
+          "before": 0,
+          "after": 0
+        }
+      ]
+    },
+    "module.eft-3/1544": {
+      "key": "module.eft-3/1544",
+      "attributeId": 1544,
+      "name": "maxGroupFitted",
+      "unitId": null,
+      "baseValue": 0,
+      "origin": "declared_dogma_default",
+      "value": 0,
+      "dependencies": [],
+      "steps": []
+    },
+    "module.eft-3/1547": {
+      "key": "module.eft-3/1547",
+      "attributeId": 1547,
+      "name": "rigSize",
+      "unitId": 117,
+      "baseValue": 2,
+      "origin": "typeDogma:31306:1547",
+      "value": 2,
+      "dependencies": [],
+      "steps": []
+    },
+    "module.eft-3/161": {
+      "key": "module.eft-3/161",
+      "attributeId": 161,
+      "name": "volume",
+      "unitId": 9,
+      "baseValue": 10,
+      "origin": "types:31306:volume",
+      "value": 10,
+      "dependencies": [],
+      "steps": []
+    },
+    "module.eft-3/294": {
+      "key": "module.eft-3/294",
+      "attributeId": 294,
+      "name": "rangeSkillBonus",
+      "unitId": 121,
+      "baseValue": 25,
+      "origin": "typeDogma:31306:294",
+      "value": 25,
+      "dependencies": [],
+      "steps": []
+    },
+    "module.eft-3/30": {
+      "key": "module.eft-3/30",
+      "attributeId": 30,
+      "name": "power",
+      "unitId": 107,
+      "baseValue": 0,
+      "origin": "declared_dogma_default",
+      "value": 0,
+      "dependencies": [],
+      "steps": []
+    },
+    "module.eft-3/4": {
+      "key": "module.eft-3/4",
+      "attributeId": 4,
+      "name": "mass",
+      "unitId": 2,
+      "baseValue": 200,
+      "origin": "types:31306:mass",
+      "value": 200,
+      "dependencies": [],
+      "steps": []
+    },
+    "module.eft-3/422": {
+      "key": "module.eft-3/422",
+      "attributeId": 422,
+      "name": "techLevel",
+      "unitId": 140,
+      "baseValue": 2,
+      "origin": "typeDogma:31306:422",
+      "value": 2,
+      "dependencies": [],
+      "steps": []
+    },
+    "module.eft-3/50": {
+      "key": "module.eft-3/50",
+      "attributeId": 50,
+      "name": "cpu",
+      "unitId": 106,
+      "baseValue": 0,
+      "origin": "declared_dogma_default",
+      "value": 0,
+      "dependencies": [],
+      "steps": []
+    },
+    "module.eft-3/633": {
+      "key": "module.eft-3/633",
+      "attributeId": 633,
+      "name": "metaLevelOld",
+      "unitId": 140,
+      "baseValue": 5,
+      "origin": "typeDogma:31306:633",
+      "value": 5,
+      "dependencies": [],
+      "steps": []
+    },
+    "module.eft-3/9": {
+      "key": "module.eft-3/9",
+      "attributeId": 9,
+      "name": "hp",
+      "unitId": 113,
+      "baseValue": 40,
+      "origin": "typeDogma:31306:9",
+      "value": 40,
+      "dependencies": [],
+      "steps": []
+    },
+    "module.eft-3/978": {
+      "key": "module.eft-3/978",
+      "attributeId": 978,
+      "name": "maxGroupOnline",
+      "unitId": null,
+      "baseValue": 0,
+      "origin": "declared_dogma_default",
+      "value": 0,
+      "dependencies": [],
+      "steps": []
+    },
+    "ship/208": {
+      "key": "ship/208",
+      "attributeId": 208,
+      "name": "scanRadarStrength",
+      "unitId": 120,
+      "baseValue": 0,
+      "origin": "typeDogma:633:208",
+      "value": 0,
+      "dependencies": [
+        "skill.33002/1851"
+      ],
+      "steps": [
+        {
+          "modifierId": "skill.33002.5183.0.ship",
+          "effectId": 5183,
+          "sourceId": "skill.33002",
+          "operation": 6,
+          "sourceValue": 20,
+          "penalty": 1,
+          "before": 0,
+          "after": 0
+        }
+      ]
+    },
+    "ship/209": {
+      "key": "ship/209",
+      "attributeId": 209,
+      "name": "scanLadarStrength",
+      "unitId": 120,
+      "baseValue": 0,
+      "origin": "typeDogma:633:209",
+      "value": 0,
+      "dependencies": [
+        "skill.33001/1851"
+      ],
+      "steps": [
+        {
+          "modifierId": "skill.33001.5181.0.ship",
+          "effectId": 5181,
+          "sourceId": "skill.33001",
+          "operation": 6,
+          "sourceValue": 20,
+          "penalty": 1,
+          "before": 0,
+          "after": 0
+        }
+      ]
+    },
+    "ship/210": {
+      "key": "ship/210",
+      "attributeId": 210,
+      "name": "scanMagnetometricStrength",
+      "unitId": 120,
+      "baseValue": 18,
+      "origin": "typeDogma:633:210",
+      "value": 21.599999999999998,
+      "dependencies": [
+        "skill.32999/1851"
+      ],
+      "steps": [
+        {
+          "modifierId": "skill.32999.5182.0.ship",
+          "effectId": 5182,
+          "sourceId": "skill.32999",
+          "operation": 6,
+          "sourceValue": 20,
+          "penalty": 1,
+          "before": 18,
+          "after": 21.599999999999998
+        }
+      ]
+    },
+    "ship/211": {
+      "key": "ship/211",
+      "attributeId": 211,
+      "name": "scanGravimetricStrength",
+      "unitId": 120,
+      "baseValue": 0,
+      "origin": "typeDogma:633:211",
+      "value": 0,
+      "dependencies": [
+        "skill.33000/1851"
+      ],
+      "steps": [
+        {
+          "modifierId": "skill.33000.5180.0.ship",
+          "effectId": 5180,
+          "sourceId": "skill.33000",
+          "operation": 6,
+          "sourceValue": 20,
+          "penalty": 1,
+          "before": 0,
+          "after": 0
+        }
+      ]
+    },
+    "ship/564": {
+      "key": "ship/564",
+      "attributeId": 564,
+      "name": "scanResolution",
+      "unitId": 102,
+      "baseValue": 290,
+      "origin": "typeDogma:633:564",
+      "value": 362.5,
+      "dependencies": [
+        "skill.3431/566"
+      ],
+      "steps": [
+        {
+          "modifierId": "skill.3431.699.0.ship",
+          "effectId": 699,
+          "sourceId": "skill.3431",
+          "operation": 6,
+          "sourceValue": 25,
+          "penalty": 1,
+          "before": 290,
+          "after": 362.5
+        }
+      ]
+    },
+    "ship/76": {
+      "key": "ship/76",
+      "attributeId": 76,
+      "name": "maxTargetRange",
+      "unitId": 1,
+      "baseValue": 75000,
+      "origin": "typeDogma:633:76",
+      "value": 93750,
+      "dependencies": [
+        "ship/797",
+        "skill.3428/309"
+      ],
+      "steps": [
+        {
+          "modifierId": "skill.3428.507.0.ship",
+          "effectId": 507,
+          "sourceId": "skill.3428",
+          "operation": 6,
+          "sourceValue": 25,
+          "penalty": 1,
+          "before": 75000,
+          "after": 93750
+        },
+        {
+          "modifierId": "attribute-bound:ship/76:minimum",
+          "effectId": 0,
+          "sourceId": "ship",
+          "operation": 7,
+          "sourceValue": 93750,
+          "penalty": 1,
+          "before": 93750,
+          "after": 93750,
+          "formula": {
+            "operation": "minimum",
+            "constant": null,
+            "itemId": null,
+            "attributeId": null,
+            "requirePositive": false,
+            "arguments": [
+              {
+                "operation": "constant",
+                "constant": 93750,
+                "itemId": null,
+                "attributeId": null,
+                "requirePositive": false,
+                "arguments": []
+              },
+              {
+                "operation": "reference",
+                "constant": null,
+                "itemId": "ship",
+                "attributeId": 797,
+                "requirePositive": false,
+                "arguments": []
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "skill.3428/309": {
+      "key": "skill.3428/309",
+      "attributeId": 309,
+      "name": "maxTargetRangeBonus",
+      "unitId": 105,
+      "baseValue": 5,
+      "origin": "typeDogma:3428:309",
+      "value": 25,
+      "dependencies": [
+        "skill.3428/280",
+        "skill.3428/6205"
+      ],
+      "steps": [
+        {
+          "modifierId": "skill.3428.206.0.skill.3428",
+          "effectId": 206,
+          "sourceId": "skill.3428",
+          "operation": 0,
+          "sourceValue": 5,
+          "penalty": 1,
+          "before": 5,
+          "after": 25
+        },
+        {
+          "modifierId": "attribute-bound:skill.3428/309:maximum",
+          "effectId": 0,
+          "sourceId": "skill.3428",
+          "operation": 7,
+          "sourceValue": 25,
+          "penalty": 1,
+          "before": 25,
+          "after": 25,
+          "formula": {
+            "operation": "maximum",
+            "constant": null,
+            "itemId": null,
+            "attributeId": null,
+            "requirePositive": false,
+            "arguments": [
+              {
+                "operation": "constant",
+                "constant": 25,
+                "itemId": null,
+                "attributeId": null,
+                "requirePositive": false,
+                "arguments": []
+              },
+              {
+                "operation": "reference",
+                "constant": null,
+                "itemId": "skill.3428",
+                "attributeId": 6205,
+                "requirePositive": false,
+                "arguments": []
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "skill.3428/6205": {
+      "key": "skill.3428/6205",
+      "attributeId": 6205,
+      "name": "ConstantMinusNinetyNine",
+      "unitId": null,
+      "baseValue": -99,
+      "origin": "declared_dogma_default",
+      "value": -99,
+      "dependencies": [],
+      "steps": []
+    },
+    "skill.3428/280": {
+      "key": "skill.3428/280",
+      "attributeId": 280,
+      "name": "skillLevel",
+      "unitId": null,
+      "baseValue": 5,
+      "origin": "pilot_skill_level",
+      "value": 5,
+      "dependencies": [],
+      "steps": []
+    },
+    "ship/797": {
+      "key": "ship/797",
+      "attributeId": 797,
+      "name": "maximumRangeCap",
+      "unitId": 1,
+      "baseValue": 300000,
+      "origin": "declared_dogma_default",
+      "value": 300000,
+      "dependencies": [],
+      "steps": []
+    },
+    "skill.3431/566": {
+      "key": "skill.3431/566",
+      "attributeId": 566,
+      "name": "scanResolutionBonus",
+      "unitId": 105,
+      "baseValue": 5,
+      "origin": "typeDogma:3431:566",
+      "value": 25,
+      "dependencies": [
+        "skill.3431/280",
+        "skill.3431/6205"
+      ],
+      "steps": [
+        {
+          "modifierId": "skill.3431.698.0.skill.3431",
+          "effectId": 698,
+          "sourceId": "skill.3431",
+          "operation": 0,
+          "sourceValue": 5,
+          "penalty": 1,
+          "before": 5,
+          "after": 25
+        },
+        {
+          "modifierId": "attribute-bound:skill.3431/566:maximum",
+          "effectId": 0,
+          "sourceId": "skill.3431",
+          "operation": 7,
+          "sourceValue": 25,
+          "penalty": 1,
+          "before": 25,
+          "after": 25,
+          "formula": {
+            "operation": "maximum",
+            "constant": null,
+            "itemId": null,
+            "attributeId": null,
+            "requirePositive": false,
+            "arguments": [
+              {
+                "operation": "constant",
+                "constant": 25,
+                "itemId": null,
+                "attributeId": null,
+                "requirePositive": false,
+                "arguments": []
+              },
+              {
+                "operation": "reference",
+                "constant": null,
+                "itemId": "skill.3431",
+                "attributeId": 6205,
+                "requirePositive": false,
+                "arguments": []
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "skill.3431/6205": {
+      "key": "skill.3431/6205",
+      "attributeId": 6205,
+      "name": "ConstantMinusNinetyNine",
+      "unitId": null,
+      "baseValue": -99,
+      "origin": "declared_dogma_default",
+      "value": -99,
+      "dependencies": [],
+      "steps": []
+    },
+    "skill.3431/280": {
+      "key": "skill.3431/280",
+      "attributeId": 280,
+      "name": "skillLevel",
+      "unitId": null,
+      "baseValue": 5,
+      "origin": "pilot_skill_level",
+      "value": 5,
+      "dependencies": [],
+      "steps": []
+    },
+    "skill.33000/1851": {
+      "key": "skill.33000/1851",
+      "attributeId": 1851,
+      "name": "sensorStrengthBonus",
+      "unitId": 105,
+      "baseValue": 4,
+      "origin": "typeDogma:33000:1851",
+      "value": 20,
+      "dependencies": [
+        "skill.33000/280"
+      ],
+      "steps": [
+        {
+          "modifierId": "skill.33000.5172.0.skill.33000",
+          "effectId": 5172,
+          "sourceId": "skill.33000",
+          "operation": 0,
+          "sourceValue": 5,
+          "penalty": 1,
+          "before": 4,
+          "after": 20
+        }
+      ]
+    },
+    "skill.33000/280": {
+      "key": "skill.33000/280",
+      "attributeId": 280,
+      "name": "skillLevel",
+      "unitId": null,
+      "baseValue": 5,
+      "origin": "pilot_skill_level",
+      "value": 5,
+      "dependencies": [],
+      "steps": []
+    },
+    "skill.32999/1851": {
+      "key": "skill.32999/1851",
+      "attributeId": 1851,
+      "name": "sensorStrengthBonus",
+      "unitId": 105,
+      "baseValue": 4,
+      "origin": "typeDogma:32999:1851",
+      "value": 20,
+      "dependencies": [
+        "skill.32999/280"
+      ],
+      "steps": [
+        {
+          "modifierId": "skill.32999.5172.0.skill.32999",
+          "effectId": 5172,
+          "sourceId": "skill.32999",
+          "operation": 0,
+          "sourceValue": 5,
+          "penalty": 1,
+          "before": 4,
+          "after": 20
+        }
+      ]
+    },
+    "skill.32999/280": {
+      "key": "skill.32999/280",
+      "attributeId": 280,
+      "name": "skillLevel",
+      "unitId": null,
+      "baseValue": 5,
+      "origin": "pilot_skill_level",
+      "value": 5,
+      "dependencies": [],
+      "steps": []
+    },
+    "skill.33001/1851": {
+      "key": "skill.33001/1851",
+      "attributeId": 1851,
+      "name": "sensorStrengthBonus",
+      "unitId": 105,
+      "baseValue": 4,
+      "origin": "typeDogma:33001:1851",
+      "value": 20,
+      "dependencies": [
+        "skill.33001/280"
+      ],
+      "steps": [
+        {
+          "modifierId": "skill.33001.5172.0.skill.33001",
+          "effectId": 5172,
+          "sourceId": "skill.33001",
+          "operation": 0,
+          "sourceValue": 5,
+          "penalty": 1,
+          "before": 4,
+          "after": 20
+        }
+      ]
+    },
+    "skill.33001/280": {
+      "key": "skill.33001/280",
+      "attributeId": 280,
+      "name": "skillLevel",
+      "unitId": null,
+      "baseValue": 5,
+      "origin": "pilot_skill_level",
+      "value": 5,
+      "dependencies": [],
+      "steps": []
+    },
+    "skill.33002/1851": {
+      "key": "skill.33002/1851",
+      "attributeId": 1851,
+      "name": "sensorStrengthBonus",
+      "unitId": 105,
+      "baseValue": 4,
+      "origin": "typeDogma:33002:1851",
+      "value": 20,
+      "dependencies": [
+        "skill.33002/280"
+      ],
+      "steps": [
+        {
+          "modifierId": "skill.33002.5172.0.skill.33002",
+          "effectId": 5172,
+          "sourceId": "skill.33002",
+          "operation": 0,
+          "sourceValue": 5,
+          "penalty": 1,
+          "before": 4,
+          "after": 20
+        }
+      ]
+    },
+    "skill.33002/280": {
+      "key": "skill.33002/280",
+      "attributeId": 280,
+      "name": "skillLevel",
+      "unitId": null,
+      "baseValue": 5,
+      "origin": "pilot_skill_level",
+      "value": 5,
+      "dependencies": [],
+      "steps": []
+    },
+    "skill.28164/1229": {
+      "key": "skill.28164/1229",
+      "attributeId": 1229,
+      "name": "thermodynamicsHeatDamage",
+      "unitId": 105,
+      "baseValue": -5,
+      "origin": "typeDogma:28164:1229",
+      "value": -25,
+      "dependencies": [
+        "skill.28164/280"
+      ],
+      "steps": [
+        {
+          "modifierId": "skill.28164.3195.0.skill.28164",
+          "effectId": 3195,
+          "sourceId": "skill.28164",
+          "operation": 0,
+          "sourceValue": 5,
+          "penalty": 1,
+          "before": -5,
+          "after": -25
+        }
+      ]
+    },
+    "skill.28164/280": {
+      "key": "skill.28164/280",
+      "attributeId": 280,
+      "name": "skillLevel",
+      "unitId": null,
+      "baseValue": 5,
+      "origin": "pilot_skill_level",
+      "value": 5,
+      "dependencies": [],
+      "steps": []
+    },
+    "skill.26256/1139": {
+      "key": "skill.26256/1139",
+      "attributeId": 1139,
+      "name": "rigDrawbackBonus",
+      "unitId": 105,
+      "baseValue": -10,
+      "origin": "typeDogma:26256:1139",
+      "value": -50,
+      "dependencies": [
+        "skill.26256/280"
+      ],
+      "steps": [
+        {
+          "modifierId": "skill.26256.2725.0.skill.26256",
+          "effectId": 2725,
+          "sourceId": "skill.26256",
+          "operation": 0,
+          "sourceValue": 5,
+          "penalty": 1,
+          "before": -10,
+          "after": -50
+        }
+      ]
+    },
+    "skill.26256/280": {
+      "key": "skill.26256/280",
+      "attributeId": 280,
+      "name": "skillLevel",
+      "unitId": null,
+      "baseValue": 5,
+      "origin": "pilot_skill_level",
+      "value": 5,
+      "dependencies": [],
+      "steps": []
+    },
+    "skill.3433/317": {
+      "key": "skill.3433/317",
+      "attributeId": 317,
+      "name": "capNeedBonus",
+      "unitId": 105,
+      "baseValue": -5,
+      "origin": "typeDogma:3433:317",
+      "value": -25,
+      "dependencies": [
+        "skill.3433/280"
+      ],
+      "steps": [
+        {
+          "modifierId": "skill.3433.225.0.skill.3433",
+          "effectId": 225,
+          "sourceId": "skill.3433",
+          "operation": 0,
+          "sourceValue": 5,
+          "penalty": 1,
+          "before": -5,
+          "after": -25
+        }
+      ]
+    },
+    "skill.3433/280": {
+      "key": "skill.3433/280",
+      "attributeId": 280,
+      "name": "skillLevel",
+      "unitId": null,
+      "baseValue": 5,
+      "origin": "pilot_skill_level",
+      "value": 5,
+      "dependencies": [],
+      "steps": []
+    },
+    "implant.eft-4/317": {
+      "key": "implant.eft-4/317",
+      "attributeId": 317,
+      "name": "capNeedBonus",
+      "unitId": 105,
+      "baseValue": -3,
+      "origin": "typeDogma:13235:317",
+      "value": -3,
+      "dependencies": [],
+      "steps": []
+    },
+    "skill.19759/294": {
+      "key": "skill.19759/294",
+      "attributeId": 294,
+      "name": "rangeSkillBonus",
+      "unitId": 121,
+      "baseValue": 10,
+      "origin": "typeDogma:19759:294",
+      "value": 50,
+      "dependencies": [
+        "skill.19759/280"
+      ],
+      "steps": [
+        {
+          "modifierId": "skill.19759.167.0.skill.19759",
+          "effectId": 167,
+          "sourceId": "skill.19759",
+          "operation": 0,
+          "sourceValue": 5,
+          "penalty": 1,
+          "before": 10,
+          "after": 50
+        }
+      ]
+    },
+    "skill.19759/280": {
+      "key": "skill.19759/280",
+      "attributeId": 280,
+      "name": "skillLevel",
+      "unitId": null,
+      "baseValue": 5,
+      "origin": "pilot_skill_level",
+      "value": 5,
+      "dependencies": [],
+      "steps": []
+    },
+    "skill.19760/349": {
+      "key": "skill.19760/349",
+      "attributeId": 349,
+      "name": "falloffBonus",
+      "unitId": 105,
+      "baseValue": 10,
+      "origin": "typeDogma:19760:349",
+      "value": 50,
+      "dependencies": [
+        "skill.19760/280",
+        "skill.19760/6205"
+      ],
+      "steps": [
+        {
+          "modifierId": "skill.19760.297.0.skill.19760",
+          "effectId": 297,
+          "sourceId": "skill.19760",
+          "operation": 0,
+          "sourceValue": 5,
+          "penalty": 1,
+          "before": 10,
+          "after": 50
+        },
+        {
+          "modifierId": "attribute-bound:skill.19760/349:maximum",
+          "effectId": 0,
+          "sourceId": "skill.19760",
+          "operation": 7,
+          "sourceValue": 50,
+          "penalty": 1,
+          "before": 50,
+          "after": 50,
+          "formula": {
+            "operation": "maximum",
+            "constant": null,
+            "itemId": null,
+            "attributeId": null,
+            "requirePositive": false,
+            "arguments": [
+              {
+                "operation": "constant",
+                "constant": 50,
+                "itemId": null,
+                "attributeId": null,
+                "requirePositive": false,
+                "arguments": []
+              },
+              {
+                "operation": "reference",
+                "constant": null,
+                "itemId": "skill.19760",
+                "attributeId": 6205,
+                "requirePositive": false,
+                "arguments": []
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "skill.19760/6205": {
+      "key": "skill.19760/6205",
+      "attributeId": 6205,
+      "name": "ConstantMinusNinetyNine",
+      "unitId": null,
+      "baseValue": -99,
+      "origin": "declared_dogma_default",
+      "value": -99,
+      "dependencies": [],
+      "steps": []
+    },
+    "skill.19760/280": {
+      "key": "skill.19760/280",
+      "attributeId": 280,
+      "name": "skillLevel",
+      "unitId": null,
+      "baseValue": 5,
+      "origin": "pilot_skill_level",
+      "value": 5,
+      "dependencies": [],
+      "steps": []
+    }
+  }
+}

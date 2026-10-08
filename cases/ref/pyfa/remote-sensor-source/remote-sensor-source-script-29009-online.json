@@ -1,0 +1,31 @@
+{
+  "generator": {
+    "tool": "pyfa",
+    "version": "v2.68.0",
+    "data": "3503375",
+    "reactiveArmorMode": "initial"
+  },
+  "input": {
+    "id": "remote-sensor-source-script-29009-online",
+    "source": "#188 fitted source; no recipient projection",
+    "eft": "[Celestis, remote sensor source]\nRemote Sensor Booster II, Targeting Range Script\n\n",
+    "skills": "all5",
+    "states": {
+      "med:0": "online"
+    }
+  },
+  "actualHandler": "Effect6427.handler",
+  "dispatch": [],
+  "sourceAttributes": {
+    "capacitorNeed": 18.0,
+    "maxRange": 45000.0,
+    "duration": 10000.0,
+    "maxTargetRangeBonus": 80.0,
+    "scanResolutionBonus": 0.0,
+    "scanGravimetricStrengthPercent": 0.0,
+    "scanLadarStrengthPercent": 0.0,
+    "scanMagnetometricStrengthPercent": 0.0,
+    "scanRadarStrengthPercent": 0.0,
+    "falloffEffectiveness": 90000.0
+  }
+}
