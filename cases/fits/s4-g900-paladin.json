@@ -1,0 +1,11 @@
+{
+  "id": "s4-g900-paladin",
+  "source": "issue #160 partial S4 published ship group 900 representative",
+  "eft": "[Paladin, S4 group 900 representative]\nDamage Control II\nLarge Armor Repairer II\n100MN Afterburner II\nMega Pulse Laser II, Multifrequency L",
+  "skills": "all5",
+  "states": {
+    "low:1": "active",
+    "med:0": "active",
+    "high:0": "active"
+  }
+}
