@@ -214,6 +214,12 @@ def stats(fit):
     from eos.saveddata.damagePattern import DamagePattern
     fit.damagePattern = DamagePattern.getBuiltinById(-1)  # four equal damage weights
     result["ehp.omni"] = sum(fit.ehp.values())
+    # v2.68.0 damagePattern.py BUILTINS -2..-5 are pure EM/thermal/kinetic/explosive.
+    # Fit.damagePattern invalidates its EHP cache; fit.ehp calls calculateEhp(ship).
+    for damage, profile in (("em", -2), ("thermal", -3), ("kinetic", -4), ("explosive", -5)):
+        fit.damagePattern = DamagePattern.getBuiltinById(profile)
+        result[f"ehp.{damage}"] = sum(fit.ehp.values())
+    fit.damagePattern = DamagePattern.getBuiltinById(-1)
     return {key: float(value) for key, value in result.items() if value is not None}
 
 

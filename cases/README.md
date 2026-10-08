@@ -84,6 +84,7 @@
 | `hp.shield` / `hp.armor` / `hp.hull` | 各层 HP |
 | `resist.<layer>.<em\|thermal\|kinetic\|explosive>` | 抗性，0～1 |
 | `ehp.omni` | 四种伤害各 25% 时三层 EHP 之和 |
+| `ehp.em` / `ehp.thermal` / `ehp.kinetic` / `ehp.explosive` | 100% 指定伤害类型时，按 shield、armor、hull 顺序累加各层最终 HP ÷ 该层对应最终共振；伤害顺序为 EM、thermal、kinetic、explosive。不含维修、回充、伤害应用或运行期效果 |
 | `cap.capacity` / `cap.recharge_s` | 电容容量 / 回充时间（秒） |
 | `speed.max` | 最大速度（m/s），按当前模块状态 |
 | `align_s` | 起跳时间（秒），未取整 |
@@ -93,6 +94,17 @@
 | `dps.missile` / `volley.missile` | active/overload 的已装填常规导弹发射器（含火箭、快速及 XL）输出：弹药最终 114/116/117/118 之和 × 角色最终 212 为单发齐射 HP；累加齐射为 volley，累加各齐射 ÷ 对应发射器最终 51/1000 秒为 DPS。online/offline/未装填为 0。不含装填时间、爆炸速度/半径应用、飞行时间、炸弹、反导或持续伤害弹头。参考已将角色乘数折入弹药通道，不重复相乘 |
 
 电容稳定性、持续坦度这类有多种口径的统计量，等第一批属性比对跑通后再定义，避免口径争论。
+
+单伤害 EHP 参考直接调用参考引擎：Pyfa v2.68.0 的
+[`DamagePattern.BUILTINS` / `calculateEhp` / `effectivify`](https://github.com/pyfa-org/Pyfa/blob/075d5c4585b48de6401cb52f74c679c6f994cf19/eos/saveddata/damagePattern.py)
+中 -2、-3、-4、-5 分别是 (1,0,0,0)、(0,1,0,0)、(0,0,1,0)、(0,0,0,1)，
+顺序为 EM、thermal、kinetic、explosive；设置 `fit.damagePattern` 后读取 `fit.ehp` 三层之和。
+冻结旧引擎提交 `53ac75391ce1673a2fb591e676a351d10ef51c26` 的
+`src/NEngine.Core/Dogma/ShipMetrics.cs` 中 `ShipMetrics.Analyze` / `Layer` 定义相同的 paper EHP；
+采集用 `sde-fit --metrics` 传入具名 `incomingDamage` 单通道权重，读取
+`defense.effectiveHitpoints`，保留每个 profile 的原始 CLI 输出。
+普通 omni 输出仍单独采集。#64 的有界双参考批次为 `ehp-shield`、`ehp-armor`、`ehp-hull`、
+`ehp-resist-stacking`、`turret-rifter-active`、`missile-kestrel-active`；每例都采集四种单伤害 profile。
 
 ## 判定表与容差
 

@@ -4,7 +4,7 @@
     "tool": "legacy",
     "version": "53ac75391ce1673a2fb591e676a351d10ef51c26",
     "data": "3503375",
-    "coreDllSha256": "0c519c59f93c951fa2c867ecd75c0f0535dfebba45d302eed3d275fd3054f9a7",
+    "coreDllSha256": "e676698b9e9cbc8f00d9c75fb85a33a4086a74ec5f1abddccf58f4d6397c3284",
     "sourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
     "reactiveArmorMode": "initial"
   },
@@ -956,6 +956,10 @@
     "dps.turret": 131.68720670391062,
     "volley.turret": 198.888834375,
     "dps.missile": 0.0,
-    "volley.missile": 0.0
+    "volley.missile": 0.0,
+    "ehp.em": 7165.306708217156,
+    "ehp.thermal": 5192.435829096276,
+    "ehp.kinetic": 4998.640041550489,
+    "ehp.explosive": 4714.9098828203305
   }
 }
