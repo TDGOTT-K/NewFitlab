@@ -1,0 +1,11 @@
+{
+  "id": "s4-g1305-confessor",
+  "source": "issue #163 partial S4 published ship group 1305 representative",
+  "eft": "[Confessor, S4 group 1305 representative]\nDamage Control II\nSmall Armor Repairer II\n1MN Afterburner II\nDual Light Beam Laser II, Multifrequency S",
+  "skills": "all5",
+  "states": {
+    "low:1": "active",
+    "med:0": "active",
+    "high:0": "active"
+  }
+}

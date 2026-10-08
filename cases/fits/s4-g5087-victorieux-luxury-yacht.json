@@ -1,0 +1,9 @@
+{
+  "id": "s4-g5087-victorieux-luxury-yacht",
+  "source": "issue #163 partial S4 published ship group 5087 representative",
+  "eft": "[Victorieux Luxury Yacht, S4 group 5087 representative]\nDamage Control II\n10MN Afterburner II\nCovert Ops Cloaking Device II",
+  "skills": "all5",
+  "states": {
+    "med:0": "active"
+  }
+}

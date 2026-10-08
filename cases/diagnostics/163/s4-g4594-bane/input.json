@@ -1,0 +1,9 @@
+{
+  "id": "s4-g4594-bane",
+  "source": "issue #163 partial S4 published ship group 4594 representative",
+  "eft": "[Bane, S4 group 4594 representative]\nDamage Control II\nCapital Compact Pb-Acid Cap Battery\nXL Cruise Missile Launcher II, Mjolnir XL Cruise Missile",
+  "skills": "all5",
+  "states": {
+    "high:0": "active"
+  }
+}

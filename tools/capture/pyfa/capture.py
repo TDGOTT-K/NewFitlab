@@ -261,6 +261,7 @@ def main():
     parser.add_argument("--warp-speed", action="store_true", help="Capture Fit.warpSpeed in AU/s")
     parser.add_argument("--cargo-capacity", action="store_true", help="Capture fitted ordinary hold capacity in m3")
     parser.add_argument("--lock-times", action="store_true", help="Capture genuine fixed-signature lock times")
+    parser.add_argument("--include-mode", action="store_true", help="Capture Pyfa's actual default tactical mode")
     parser.add_argument("--preserve-stats-from", type=Path,
                         help="Verify old items/stats against this reference directory; add only sensor stats")
     mode = parser.add_mutually_exclusive_group(required=True)
@@ -302,6 +303,9 @@ def main():
             if case["id"] != path.stem:
                 raise ValueError("Case id does not match filename")
             fit, entities, input_types = parse_fit(case)
+            if args.include_mode and fit.mode is not None:
+                entities["mode"] = fit.mode
+                input_types[fit.mode.item.ID] = fit.mode.item
             derived = stats(fit)
             if args.warp_speed:
                 derived["warp.speed_au_s"] = float(fit.warpSpeed)
