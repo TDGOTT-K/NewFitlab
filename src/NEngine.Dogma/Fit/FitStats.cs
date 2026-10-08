@@ -54,6 +54,14 @@ internal static class FitStats
             ehp += Ship(hp) / average;
         }
         stats["ehp.omni"] = ehp;
+        // The resonance arrays use the same explicit EM, thermal, kinetic, explosive order.
+        for (var i = 0; i < DamageTypes.Length; i++)
+        {
+            var singleDamageEhp = 0.0;
+            foreach (var (_, hp, resonances) in Layers)
+                singleDamageEhp += ship[hp] / ship[resonances[i]];
+            stats[$"ehp.{DamageTypes[i]}"] = singleDamageEhp;
+        }
         TurretOutput(fit, items, out var dps, out var volley);
         stats["dps.turret"] = dps;
         stats["volley.turret"] = volley;
