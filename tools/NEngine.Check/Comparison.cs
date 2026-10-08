@@ -23,6 +23,8 @@ internal sealed class Comparer(StaticData data, Tolerance tolerance, HashSet<int
         var byPath = fit.Items.Where(i => i.Path is not null).ToDictionary(i => i.Path!, StringComparer.Ordinal);
         var expected = new SortedDictionary<string, Dictionary<string, double>>(StringComparer.Ordinal);
         var labels = new Dictionary<string, (string Cluster, string Path, int Attribute)>(StringComparer.Ordinal);
+        var missingCarriers = new Dictionary<string, string>(StringComparer.Ordinal);
+        AttributeState? normalizationState = null;
         var gaps = 0;
         foreach (var (source, reference, q) in refs)
         {
@@ -37,9 +39,11 @@ internal sealed class Comparer(StaticData data, Tolerance tolerance, HashSet<int
                     if (tainted.Contains(new(item.Index, attribute))) { gaps++; continue; }
                     var target = q.Moved.TryGetValue(path, out var m) && m.TryGetValue(attribute, out var to)
                         ? to : path;
-                    var value = Unfold(raw, item, attribute, q, ours);
+                    var (value, missingCarrier) = Unfold(raw, item, attribute, q, ours, fit, byPath,
+                        ref normalizationState);
                     var key = $"{target}|{attribute}";
                     Add(expected, key, source, value);
+                    if (missingCarrier is not null) missingCarriers[key] = missingCarrier;
                     labels[key] = ($"{kind}/g{byPath[target].GroupId} {AttributeName(attribute)}", target, attribute);
                 }
             }
@@ -58,6 +62,11 @@ internal sealed class Comparer(StaticData data, Tolerance tolerance, HashSet<int
             var (cluster, path, attribute) = labels[key];
             var toleranceKey = attribute < 0 ? key[5..] : attribute.ToString(CultureInfo.InvariantCulture);
             var (actual, missingKind) = Ours(ours, path, attribute, toleranceKey);
+            if (missingCarriers.TryGetValue(key, out var carrier))
+            {
+                actual = null;
+                missingKind = $"missing item {carrier}; charge fold carrier";
+            }
             JudgeValue(toleranceKey, cluster, path, values, actual, missingKind, mismatches, disputes, agreement);
         }
         return new(mismatches, disputes, gaps, agreement);
@@ -97,13 +106,27 @@ internal sealed class Comparer(StaticData data, Tolerance tolerance, HashSet<int
            || (q.OnlyCompare.TryGetValue(kind, out var only) && !only.Contains(attribute))
            || (q.DeclaredOnly.Contains(kind) && !data.TryGetTypeAttribute(data.Type(item.TypeId), attribute, out _));
 
-    /// <summary>Maps a reference value back into SDE representation where the reference folded a factor in.</summary>
-    private static double Unfold(double raw, FitItem item, int attribute, Quirks q, FitResult ours)
+    /// <summary>Maps a reference value back into SDE representation where the reference folded a factor in.
+    /// An absent carrier is a missing output, not an implicit factor. Its canonical program value is used only
+    /// to keep reference disagreement/tolerance in the same representation; it never supplies our verdict.</summary>
+    private static (double Value, string? MissingCarrier) Unfold(double raw, FitItem item, int attribute,
+        Quirks q, FitResult ours, CompiledFit fit, Dictionary<string, FitItem> byPath,
+        ref AttributeState? normalizationState)
     {
         if (q.Fold is not { } f || item.Kind != ItemKind.Charge || !f.Attributes.Contains(attribute)
-            || !item.Skills.Overlaps(f.Skills)) return raw;
-        var factor = ours.Items[f.FactorPath].GetValueOrDefault(f.FactorAttribute, 1);
-        return factor == 0 ? raw : raw / factor;
+            || !item.Skills.Overlaps(f.Skills)) return (raw, null);
+        double factor;
+        string? missingCarrier = null;
+        if (ours.Items.TryGetValue(f.FactorPath, out var carrier))
+            factor = carrier.GetValueOrDefault(f.FactorAttribute, 1);
+        else
+        {
+            missingCarrier = f.FactorPath;
+            normalizationState ??= new AttributeState(fit.Program!);
+            var slot = fit.Slots[new(byPath[f.FactorPath].Index, f.FactorAttribute)];
+            factor = normalizationState.Get(slot);
+        }
+        return (factor == 0 ? raw : raw / factor, missingCarrier);
     }
 
     /// <summary>Reads a retained comparison target. Judge has already restricted references to admitted
