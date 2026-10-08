@@ -11,15 +11,16 @@ import argparse
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import hashlib
+import importlib.util
 import json
 import os
 from pathlib import Path
 import subprocess
 import tarfile
 import tempfile
-from locking import build_adapter, lock_times
-
-
+spec = importlib.util.spec_from_file_location("legacy_locking", Path(__file__).with_name("locking.py"))
+locking = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(locking)
 ROOT = Path(__file__).resolve().parents[3]
 LEGACY = Path("D:/AI/GPT6/N号引擎-维护-0.201-r45")
 FROZEN_COMMIT = "53ac75391ce1673a2fb591e676a351d10ef51c26"
@@ -46,8 +47,6 @@ for layer in ("shield", "armor", "hull"):
     METRICS[f"hp.{layer}"] = f"defense.layers.{layer}.hitpoints"
     for damage in ("em", "thermal", "kinetic", "explosive"):
         METRICS[f"resist.{layer}.{damage}"] = f"defense.layers.{layer}.resonances.{damage}"
-
-
 def read(path):
     return json.loads(path.read_text(encoding="utf-8-sig"))
 
@@ -246,8 +245,8 @@ def capture(case_path, args, cli, dotnet, env, work, generator, source_tables):
             value = float(reading["value"])
             stats[name] = 1.0 - value if name.startswith("resist.") else value
     if args.lock_times:
-        stats.update(lock_times(args.lock_adapter, cli, dotnet, env, directory, stats["lock.scanres"],
-                                categories[fit["shipTypeId"]]))
+        stats.update(locking.lock_times(args.lock_adapter, cli, dotnet, env, directory, stats["lock.scanres"],
+                                        categories[fit["shipTypeId"]]))
     stats.update(weapon_output(analysis, modules, turrets, "turret"))
     stats.update(weapon_output(analysis, modules, launchers, "missile"))
     stats.update(drone_output(analysis, fit["drones"]))
@@ -368,7 +367,7 @@ def main():
     env["DOTNET_GCHeapHardLimit"] = "30000000"
     cli, commit = build(args, dotnet, env, work)
     if args.lock_times:
-        args.lock_adapter = build_adapter(dotnet, env, work)
+        args.lock_adapter = locking.build_adapter(dotnet, env, work)
     manifest = read(args.data / "manifest.json")
     if manifest["source"]["buildNumber"] != 3503375:
         raise ValueError("SDE_BUILD: expected 3503375")
