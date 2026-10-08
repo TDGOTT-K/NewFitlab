@@ -35,7 +35,7 @@ public sealed class DependencyTests
             foreach (var friend in project.Descendants("InternalsVisibleTo"))
             {
                 var target = friend.Attribute("Include")!.Value;
-                var path = Assert.Single(listed.Where(p => Path.GetFileNameWithoutExtension(p) == target));
+                var path = Assert.Single(listed, p => Path.GetFileNameWithoutExtension(p) == target);
                 Assert.True(File.Exists(Path.Combine(Repository.Root, path)), "missing friend: " + target);
                 if (path.StartsWith("src/", StringComparison.Ordinal))
                     Assert.Contains(name, allowed[target["NEngine.".Length..]]);
