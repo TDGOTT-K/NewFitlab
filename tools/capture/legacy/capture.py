@@ -17,11 +17,11 @@ from pathlib import Path
 import subprocess
 import tarfile
 import tempfile
+from locking import build_adapter, lock_times
 
 
 ROOT = Path(__file__).resolve().parents[3]
 LEGACY = Path("D:/AI/GPT6/N号引擎-维护-0.201-r45")
-# Read from D:/AI/Workspaces/NewFitlab/oracle/ORACLE.json when this card was started.
 FROZEN_COMMIT = "53ac75391ce1673a2fb591e676a351d10ef51c26"
 METRICS = {
     "cpu.used": "resources.cpu.used", "cpu.total": "resources.cpu.capacity",
@@ -111,7 +111,7 @@ def tables(data):
             if (types[t]["groupID"] == group and skill in required and amount in attrs and 73 in attrs
                     and any(e["effectID"] == effect and e["isDefault"] for e in row.get("dogmaEffects", []))):
                 repairs[t] = layer
-    return skills, racks, turrets, launchers, repairs
+    return skills, racks, turrets, launchers, repairs, {t: groups[r["groupID"]]["categoryID"] for t, r in types.items()}
 
 
 def paths(fit, racks):
@@ -173,7 +173,7 @@ def capture(case_path, args, cli, dotnet, env, work, generator, source_tables):
     imported = command("sde-eft-import", "--id", case["id"], "--text", text)
     if imported["state"] != "converted" or not imported.get("fit"):
         raise ValueError("EFT_REJECTED: " + json.dumps(imported["issues"], ensure_ascii=False))
-    skills, racks, turrets, launchers, repairs = source_tables
+    skills, racks, turrets, launchers, repairs, categories = source_tables
     fit = imported["fit"]
     fit["skills"] = skills
     if args.cargo_capacity:
@@ -245,6 +245,9 @@ def capture(case_path, args, cli, dotnet, env, work, generator, source_tables):
         if reading and reading["state"] == "available":
             value = float(reading["value"])
             stats[name] = 1.0 - value if name.startswith("resist.") else value
+    if args.lock_times:
+        stats.update(lock_times(args.lock_adapter, cli, dotnet, env, directory, stats["lock.scanres"],
+                                categories[fit["shipTypeId"]]))
     stats.update(weapon_output(analysis, modules, turrets, "turret"))
     stats.update(weapon_output(analysis, modules, launchers, "missile"))
     stats.update(drone_output(analysis, fit["drones"]))
@@ -284,7 +287,6 @@ def capture(case_path, args, cli, dotnet, env, work, generator, source_tables):
     save(args.output / f"{case['id']}.json", reference)
     return case["id"]
 
-
 def repair_output(analysis, modules, types):
     result = {"repair.armor_hp_s": 0.0, "repair.shield_hp_s": 0.0}
     readings = analysis["metricReadouts"]["readings"]
@@ -297,7 +299,6 @@ def repair_output(analysis, modules, types):
             raise ValueError(f"REPAIR_OUTPUT_UNAVAILABLE: {module['id']}")
         result[f"repair.{types[module['typeId']]}_hp_s"] += float(reading["value"])
     return result
-
 
 def drone_output(analysis, drones):
     result = {"dps.drone": 0.0, "volley.drone": 0.0}
@@ -312,7 +313,6 @@ def drone_output(analysis, drones):
                 raise ValueError(f"DRONE_OUTPUT_UNAVAILABLE: {drone['id']}/{metric}")
             result[f"{kind}.drone"] += float(reading["value"])
     return result
-
 
 def weapon_output(analysis, modules, types, kind):
     result = {f"dps.{kind}": 0.0, f"volley.{kind}": 0.0}
@@ -330,7 +330,6 @@ def weapon_output(analysis, modules, types, kind):
             result[stat] += float(reading["value"])
     return result
 
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--legacy-root", type=Path, default=LEGACY)
@@ -344,6 +343,7 @@ def main():
     parser.add_argument("--case", action="append", help="Case id without .json; repeat for a targeted batch")
     parser.add_argument("--warp-speed", action="store_true", help="Capture fitted maximumWarpAuPerSecond")
     parser.add_argument("--cargo-capacity", action="store_true", help="Capture fitted ordinary hold capacity in m3")
+    parser.add_argument("--lock-times", action="store_true", help="Capture actual frozen TargetLocking.Duration")
     parser.add_argument("--workers", type=int, default=4)
     args = parser.parse_args()
     previous = None
@@ -367,6 +367,8 @@ def main():
     # Bound each child GC heap on shared Windows hosts; concurrency must not exhaust commit memory.
     env["DOTNET_GCHeapHardLimit"] = "30000000"
     cli, commit = build(args, dotnet, env, work)
+    if args.lock_times:
+        args.lock_adapter = build_adapter(dotnet, env, work)
     manifest = read(args.data / "manifest.json")
     if manifest["source"]["buildNumber"] != 3503375:
         raise ValueError("SDE_BUILD: expected 3503375")
@@ -393,7 +395,6 @@ def main():
     save(work / "failures.json", sorted(failures, key=lambda f: f["case"]))
     save(work / "capture.json", {"generator": generator, "successes": sorted(successes), "failures": failures})
     print(f"成功数：{len(successes)}，失败数：{len(failures)}", flush=True)
-
 
 if __name__ == "__main__":
     main()

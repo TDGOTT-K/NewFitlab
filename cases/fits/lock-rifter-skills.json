@@ -1,0 +1,6 @@
+{
+  "id": "lock-rifter-skills",
+  "source": "issue #110: fast frigate, final scan with All 5 targeting skills",
+  "eft": "[Rifter, fixed signature lock times]",
+  "skills": "all5"
+}

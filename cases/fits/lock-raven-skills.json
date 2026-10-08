@@ -1,0 +1,6 @@
+{
+  "id": "lock-raven-skills",
+  "source": "issue #110: slow battleship, final scan with All 5 targeting skills",
+  "eft": "[Raven, fixed signature lock times]",
+  "skills": "all5"
+}

@@ -1,0 +1,7 @@
+{
+  "id": "lock-stacking",
+  "source": "issue #110: two active scan-resolution-scripted sensor boosters, repeated modifiers",
+  "eft": "[Raven, repeated scripted boosters]\nSensor Booster II,Scan Resolution Script\nSensor Booster II,Scan Resolution Script",
+  "skills": "all5",
+  "states": { "med:0": "active", "med:1": "active" }
+}
