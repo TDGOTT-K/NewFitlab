@@ -90,6 +90,7 @@
 | `signature` | 信号半径（m） |
 | `lock.range` / `lock.scanres` / `lock.max_targets` | 锁定距离 / 扫描分辨率 / 最大锁定数 |
 | `dps.turret` / `volley.turret` | active/overload 的已装填常规能量/射弹/混合炮台输出：各炮最终模块 64 × 弹药 114/116/117/118 之和为该炮齐射 HP；累加各炮齐射为 volley，累加各炮齐射 ÷ 最终模块 51/1000 秒为 DPS。online/offline/未装填为 0。不含装填时间、命中应用、导弹/无人机/铁骑、熵增或 Vorton |
+| `dps.missile` / `volley.missile` | active/overload 的已装填常规导弹发射器（含火箭、快速及 XL）输出：弹药最终 114/116/117/118 之和 × 角色最终 212 为单发齐射 HP；累加齐射为 volley，累加各齐射 ÷ 对应发射器最终 51/1000 秒为 DPS。online/offline/未装填为 0。不含装填时间、爆炸速度/半径应用、飞行时间、炸弹、反导或持续伤害弹头。参考已将角色乘数折入弹药通道，不重复相乘 |
 
 电容稳定性、持续坦度这类有多种口径的统计量，等第一批属性比对跑通后再定义，避免口径争论。
 

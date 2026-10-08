@@ -198,6 +198,12 @@ def stats(fit):
         module.forceReload = False  # Initial-cycle output, not sustained damage with reload.
     result["dps.turret"] = sum(m.getDps().total for m in turrets)
     result["volley.turret"] = sum(m.getVolley().total for m in turrets)
+    launchers = [m for m in fit.modules if m.item.group.ID in
+                 (506, 507, 508, 509, 510, 511, 524, 771, 1245, 1327, 1562, 1673, 1674) and m.charge is not None]
+    for module in launchers:
+        module.forceReload = False
+    result["dps.missile"] = sum(m.getDps().total for m in launchers)
+    result["volley.missile"] = sum(m.getVolley().total for m in launchers)
     for layer, hp in fit.hp.items():
         result[f"hp.{layer}"] = hp
         prefix = "" if layer == "hull" else layer

@@ -1,0 +1,11 @@
+{
+  "id": "missile-rifter-control",
+  "source": "#68 complete variant of turret-rifter-active; #58 complete variant of kb-587; zkillboard_inferred_fit, kb-representative-fits-v1, https://zkillboard.com/fits/detail/5b0ef34da8ca7c3d/",
+  "eft": "[Rifter, MajorNut's Rifter]\n400mm Rolled Tungsten Compact Plates\nGyrostabilizer II\nIFFA Compact Damage Control\nSmall Ancillary Armor Repairer,Nanite Repair Paste\n\n1MN Monopropellant Enduring Afterburner\nFleeting Compact Stasis Webifier\nInitiated Compact Warp Scrambler\n\n200mm AutoCannon II,Barrage S\n200mm AutoCannon II,Barrage S\n200mm AutoCannon II,Barrage S\n\nSmall Ancillary Current Router I\nSmall Ancillary Current Router I\nSmall Auxiliary Nano Pump I",
+  "skills": "all5",
+  "states": {
+    "high:0": "active",
+    "high:1": "active",
+    "high:2": "active"
+  }
+}

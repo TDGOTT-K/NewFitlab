@@ -743,6 +743,8 @@
     "lock.max_targets": 7.0,
     "dps.turret": 0.0,
     "volley.turret": 0.0,
+    "dps.missile": 0.0,
+    "volley.missile": 0.0,
     "hp.shield": 6210.0,
     "resist.shield.em": 0.4496,
     "resist.shield.thermal": 0.45820000000000005,

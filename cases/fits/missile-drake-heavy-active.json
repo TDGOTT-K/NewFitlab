@@ -1,0 +1,14 @@
+{
+  "id": "missile-drake-heavy-active",
+  "source": "#68 complete variant of kb-24698; zkillboard_inferred_fit, kb-representative-fits-v1, https://zkillboard.com/fits/detail/fbfcd10e3412aa62/",
+  "eft": "[Drake, QlockArtz Hellbourne's Drake]\nBallistic Control System II\nBallistic Control System II\nBallistic Control System II\nDamage Control II\n\n10MN Afterburner II\nEM Shield Amplifier II\nEM Shield Amplifier II\nKinetic Shield Amplifier II\nLarge Shield Extender II\nThermal Shield Amplifier II\n\nMedium Energy Neutralizer II\nHeavy Missile Launcher II,Scourge Fury Heavy Missile\nHeavy Missile Launcher II,Scourge Fury Heavy Missile\nHeavy Missile Launcher II,Scourge Fury Heavy Missile\nHeavy Missile Launcher II,Scourge Fury Heavy Missile\nHeavy Missile Launcher II,Scourge Fury Heavy Missile\nHeavy Missile Launcher II,Scourge Fury Heavy Missile\n\nMedium Core Defense Field Extender I\nMedium Core Defense Field Extender I\nMedium Bay Loading Accelerator I",
+  "skills": "all5",
+  "states": {
+    "high:1": "active",
+    "high:2": "active",
+    "high:3": "active",
+    "high:4": "active",
+    "high:5": "active",
+    "high:6": "active"
+  }
+}

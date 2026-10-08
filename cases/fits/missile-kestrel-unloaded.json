@@ -1,0 +1,12 @@
+{
+  "id": "missile-kestrel-unloaded",
+  "source": "#68 complete variant of kb-602; zkillboard_inferred_fit, kb-representative-fits-v1, https://zkillboard.com/fits/detail/3cffe73c5f87cbfd/",
+  "eft": "[Kestrel, LLALA's Kestrel]\nBallistic Control System II\nOverdrive Injector System II\n\n5MN Quad LiF Restrained Microwarpdrive\nF-90 Compact Sensor Booster\nMissile Guidance Computer I\nMissile Guidance Computer I\n\nTE-2100 Ample Light Missile Launcher\nTE-2100 Ample Light Missile Launcher\nTE-2100 Ample Light Missile Launcher\nTE-2100 Ample Light Missile Launcher\n\nSmall Hydraulic Bay Thrusters I\nSmall Ionic Field Projector I\nSmall Rocket Fuel Cache Partition I",
+  "skills": "all5",
+  "states": {
+    "high:0": "active",
+    "high:1": "active",
+    "high:2": "active",
+    "high:3": "active"
+  }
+}
