@@ -1,0 +1,9 @@
+{
+  "id": "inventory-hybrid-active",
+  "source": "issue #142 effect 34 paired static attribute control",
+  "eft": "[Merlin, inventory action control]\n125mm Railgun I,Antimatter Charge S",
+  "skills": "all5",
+  "states": {
+    "high:0": "active"
+  }
+}

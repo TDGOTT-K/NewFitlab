@@ -47,6 +47,16 @@ public static class StaticEffectCoverage
                 + $"in {modifier.Domain} domain is excluded from static fitting; {detail}";
             return EffectCoverageStatus.Unimplemented;
         }
+        // SDE 3503375: no modifierInfo; 6/51/54/158/160 bind firing parameters, not attribute writes.
+        // Pyfa Effect10/34 only set reload metadata; frozen legacy excludes attack lifecycles.
+        if (effect.EffectId is 10 or 34)
+        {
+            reason = "SDE 3503375 has no modifierInfo; discharge/duration/range/falloff/tracking "
+                + "bind firing parameters, not attribute transformations; Pyfa Effect10/34 set reload metadata "
+                + "without attribute writes; frozen legacy excludes weapon/drone attack lifecycles; "
+                + "damage output uses final attributes via existing derived statistics";
+            return EffectCoverageStatus.NoStaticAttributeEffect;
+        }
         // Only explicit action-only exclusions establish absence of static attribute transformations.
         // Target/area/dungeon category alone says nothing about recipient attributes.
         if (effect.EffectId is 4 or 26 or 27 or 4936 or 5275 or 48 or 38 or 101 or 103 or 104 or 127

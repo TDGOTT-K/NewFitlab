@@ -13,6 +13,8 @@ public sealed class StaticEffectCoverageTests
     [InlineData(132, EffectCoverageStatus.Implemented)] // Profile substitutes an actual attribute write.
     [InlineData(11, EffectCoverageStatus.NoStaticAttributeEffect)]
     [InlineData(4, EffectCoverageStatus.NoStaticAttributeEffect)]
+    [InlineData(10, EffectCoverageStatus.NoStaticAttributeEffect)]
+    [InlineData(34, EffectCoverageStatus.NoStaticAttributeEffect)]
     [InlineData(6201, EffectCoverageStatus.NoStaticAttributeEffect)] // Existing explicit static exclusion.
     [InlineData(6848, EffectCoverageStatus.Unimplemented)] // Runtime label hides attribute modifiers.
     [InlineData(6719, EffectCoverageStatus.Unimplemented)] // PANIC includes source/recipient bonuses.
