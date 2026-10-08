@@ -190,6 +190,11 @@ def capture(case_path, args, cli, dotnet, env, work, generator, source_tables):
     if not analysis["staticCoverageComplete"]:
         blockers = [c for c in analysis["coverage"] if c["status"] == "unsupported_static"]
         raise ValueError("STATIC_INCOMPLETE: " + json.dumps(blockers, ensure_ascii=False))
+    launched = [d for d in analysis["droneEntities"].values() if d["deployed"]]
+    bandwidth = sum(d["bandwidthMegabitsPerSecond"] for d in launched)
+    bay = analysis["droneBay"]
+    if len(launched) > bay["maximumActive"] or bandwidth > bay["bandwidthMegabitsPerSecond"]:
+        raise ValueError("DRONE_STATE: request exceeds final active count or bandwidth")
     # sde-fit invokes EvaluateAll: explicit typeDogma attributes, mass/volume/capacity and
     # every modified target. Keep only traces computed by that evaluator; do not fill defaults.
     # Installation issues do not invalidate a complete numerical capture of legacy behavior.
