@@ -20,6 +20,8 @@ internal static class FitModuleAdmission
             var errors = diagnostics[i] = [];
             eligible[i] = FitHullCompatibility.Admit(data, fit.HullTypeId, module.TypeId, path, errors)
                 && FitRigSizes.Admit(data, fit.HullTypeId, module.TypeId, path, errors);
+            // Evaluate rack declarations independently so existing physical diagnostics are retained.
+            eligible[i] &= FitModuleRacks.Admit(data, module, path, errors);
         }
 
         // Subsystem slots come only from the hull. Select their occupants before resolving other racks,
