@@ -1,0 +1,10 @@
+{
+  "id": "s4-g833-falcon",
+  "source": "issue #160 partial S4 published ship group 833 representative",
+  "eft": "[Falcon, S4 group 833 representative]\nDamage Control II\n10MN Afterburner II\nLarge Shield Extender II\n200mm Railgun II, Antimatter Charge M",
+  "skills": "all5",
+  "states": {
+    "med:0": "active",
+    "high:0": "active"
+  }
+}
