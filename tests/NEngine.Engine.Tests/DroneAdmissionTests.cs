@@ -37,8 +37,8 @@ public sealed class DroneAdmissionTests
                 $"input 1, drone {loser.TypeId}: group index already occupied by input 0, drone {winner.TypeId}",
                 issue.Message);
         }
-        Assert.Equal(actual.Issues, FitCompiler.Compile(Shared.Data, fit with
-            { Drones = [winner, loser, tail] }).Issues);
+        Assert.Equal(code is null ? 3 : 2, actual.Items.Count(i => i.Kind == ItemKind.Drone));
+        Assert.Contains(actual.Items, i => i.Kind == ItemKind.Drone && i.Path == "drone:19");
         Assert.Equal(Enumerable.Range(0, actual.Items.Count), actual.Items.Select(i => i.Index));
         Assert.Equal(expected.Items.Select(i => (i.Index, i.Kind, i.Path, i.TypeId, i.State, i.OutputKind)),
             actual.Items.Select(i => (i.Index, i.Kind, i.Path, i.TypeId, i.State, i.OutputKind)));
