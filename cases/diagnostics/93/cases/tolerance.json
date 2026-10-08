@@ -1,0 +1,13 @@
+{
+  "default": 1e-9,
+  "overrides": {
+    "11": { "abs": 0.0051, "why": "Pyfa rounds powerOutput to 2 decimals" },
+    "48": { "abs": 0.0051, "why": "Pyfa rounds cpuOutput to 2 decimals" },
+    "30": { "abs": 0.005, "why": "Pyfa rounds module power to 2 decimals" },
+    "50": { "abs": 0.005, "why": "Pyfa rounds module cpu to 2 decimals" },
+    "pg.total": { "abs": 0.0051, "why": "Pyfa rounds powerOutput to 2 decimals" },
+    "cpu.total": { "abs": 0.0051, "why": "Pyfa rounds cpuOutput to 2 decimals" },
+    "pg.used": { "abs": 0.05, "why": "sum of values Pyfa rounds to 2 decimals" },
+    "cpu.used": { "abs": 0.05, "why": "sum of values Pyfa rounds to 2 decimals" }
+  }
+}

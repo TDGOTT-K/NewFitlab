@@ -1,0 +1,7 @@
+{
+  "id": "repair-stacking-shield-active",
+  "source": "#93 exact shield stacking diagnostic; active control",
+  "eft": "[Maelstrom, Repair stacking diagnostic]\nLarge Shield Booster II\nShield Boost Amplifier II",
+  "skills": "all5",
+  "states": { "med:0": "active" }
+}
