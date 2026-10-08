@@ -1,7 +1,7 @@
-using NEngine.Admission;
+using NEngine.Kernel.Admission;
 using NEngine.Rules.Eve.Combat;
 
-namespace NEngine.Admission.Combat;
+namespace NEngine.Rules.Eve.Combat.Admission;
 
 public static partial class CombatAdmission
 {

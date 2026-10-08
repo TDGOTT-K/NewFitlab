@@ -8,7 +8,7 @@ namespace NEngine.Rules.Eve.Combat;
 /// Immutable admitted combat world. Entities are numbered by Admission: ships first in ordinal order of
 /// their external id, then fitted modules in (ship, module id) ordinal order. That numbering IS the frozen
 /// iteration order, so rules use entity indices as order keys and never sort strings at runtime.
-/// Shared by every module; never copied or mutated after admission. Only NEngine.Admission constructs it.
+/// Shared by every module; never copied or mutated after admission. Only CombatAdmission constructs it.
 /// </summary>
 public sealed class CombatDefinition
 {

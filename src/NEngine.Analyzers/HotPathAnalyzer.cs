@@ -9,7 +9,8 @@ namespace NEngine.Analyzers;
 /// <summary>
 /// Hot-path rules (AGENTS.md §1-2). Only runs in projects that set NEngineHotPath=true.
 /// NE0001 no try/catch, NE0002 no mutable static fields, NE0003 no foreach over hash collections,
-/// NE0004 no string equality against literals (use enums), NE0005 no ToArray/ToList copies.
+/// NE0004 no string equality against literals (use enums), NE0005 no ToArray/ToList copies,
+/// NE0006 no Enumerable outside the exact cold phase-plan compiler.
 /// </summary>
 [DiagnosticAnalyzer(LanguageNames.CSharp)]
 public sealed class HotPathAnalyzer : DiagnosticAnalyzer
@@ -41,8 +42,14 @@ public sealed class HotPathAnalyzer : DiagnosticAnalyzer
         "'{0}' copies a collection; compiled data is immutable and tables own state",
         Category, DiagnosticSeverity.Error, isEnabledByDefault: true);
 
+    public static readonly DiagnosticDescriptor NoEnumerable = new(
+        "NE0006", "Enumerable is not allowed in hot-path code",
+        "Enumerable is allowed only in PhasePlanCompiler.Compile; runtime code must use ordered loops",
+        Category, DiagnosticSeverity.Error, isEnabledByDefault: true);
+
     public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics =>
-        ImmutableArray.Create(NoTryCatch, NoMutableStatic, NoHashIteration, NoStringStatus, NoDefensiveCopy);
+        ImmutableArray.Create(NoTryCatch, NoMutableStatic, NoHashIteration, NoStringStatus,
+            NoDefensiveCopy, NoEnumerable);
 
     public override void Initialize(AnalysisContext context)
     {
@@ -57,6 +64,8 @@ public sealed class HotPathAnalyzer : DiagnosticAnalyzer
         context.RegisterSyntaxNodeAction(AnalyzeEquality, SyntaxKind.EqualsExpression, SyntaxKind.NotEqualsExpression);
         context.RegisterSyntaxNodeAction(AnalyzeStringSwitch, SyntaxKind.SwitchStatement);
         context.RegisterSyntaxNodeAction(AnalyzeInvocation, SyntaxKind.InvocationExpression);
+        context.RegisterSyntaxNodeAction(AnalyzeEnumerable, SyntaxKind.IdentifierName, SyntaxKind.GenericName);
+        context.RegisterSyntaxNodeAction(AnalyzeQuery, SyntaxKind.QueryExpression);
     }
 
     private static void AnalyzeField(SymbolAnalysisContext c)
@@ -103,10 +112,77 @@ public sealed class HotPathAnalyzer : DiagnosticAnalyzer
     private static void AnalyzeInvocation(SyntaxNodeAnalysisContext c)
     {
         var node = (InvocationExpressionSyntax)c.Node;
-        if (node.Expression is not MemberAccessExpressionSyntax access) return;
-        var name = access.Name.Identifier.ValueText;
-        if (name is "ToArray" or "ToList" or "ToHashSet" or "ToDictionary")
-            c.ReportDiagnostic(Diagnostic.Create(NoDefensiveCopy, access.Name.GetLocation(), name));
+        var access = node.Expression as MemberAccessExpressionSyntax;
+        var identifier = access?.Name ?? node.Expression as SimpleNameSyntax;
+        if (identifier is null) return;
+        var name = identifier.Identifier.ValueText;
+        if (name is not ("ToArray" or "ToList" or "ToHashSet" or "ToDictionary")) return;
+        if (IsColdCompile(c, "PhasePlanCompiler") || IsColdCompile(c, "SampleKeyCompiler")
+            || IsColdCompile(c, "CombatAdmission")) return;
+        c.ReportDiagnostic(Diagnostic.Create(NoDefensiveCopy, identifier.GetLocation(), name));
+    }
+
+    private static void AnalyzeEnumerable(SyntaxNodeAnalysisContext c)
+    {
+        if (c.Node.FirstAncestorOrSelf<UsingDirectiveSyntax>() is not null) return;
+        var symbol = c.SemanticModel.GetSymbolInfo(c.Node, c.CancellationToken).Symbol;
+        var type = symbol is IMethodSymbol method ? (method.ReducedFrom ?? method).ContainingType
+            : symbol as INamedTypeSymbol;
+        var enumerable = c.Compilation.GetTypeByMetadataName("System.Linq.Enumerable");
+        if (enumerable is null || !SymbolEqualityComparer.Default.Equals(type, enumerable)
+            || IsColdCompile(c, "PhasePlanCompiler")) return;
+        c.ReportDiagnostic(Diagnostic.Create(NoEnumerable, c.Node.GetLocation()));
+    }
+
+    private static void AnalyzeQuery(SyntaxNodeAnalysisContext c)
+    {
+        if (IsColdCompile(c, "PhasePlanCompiler")) return;
+        var enumerable = c.Compilation.GetTypeByMetadataName("System.Linq.Enumerable");
+        if (enumerable is null) return;
+        foreach (var node in c.Node.DescendantNodes())
+        {
+            var symbol = c.SemanticModel.GetSymbolInfo(node, c.CancellationToken).Symbol;
+            if (node is QueryClauseSyntax clause)
+            {
+                var info = c.SemanticModel.GetQueryClauseInfo(clause, c.CancellationToken);
+                symbol = info.OperationInfo.Symbol ?? info.CastInfo.Symbol ?? symbol;
+            }
+            if (symbol is not IMethodSymbol method || !SymbolEqualityComparer.Default.Equals(
+                    (method.ReducedFrom ?? method).ContainingType, enumerable)) continue;
+            c.ReportDiagnostic(Diagnostic.Create(NoEnumerable, c.Node.GetLocation()));
+            return;
+        }
+    }
+
+    private static bool IsColdCompile(SyntaxNodeAnalysisContext c, string compiler)
+    {
+        // Compare the direct enclosing method: local functions and lambdas do not inherit the exemption.
+        var enclosing = c.SemanticModel.GetEnclosingSymbol(c.Node.SpanStart, c.CancellationToken);
+        var assembly = compiler == "CombatAdmission" ? "NEngine.Rules.Eve" : "NEngine.Kernel";
+        var ns = compiler == "CombatAdmission" ? "Combat.Admission" : "Admission";
+        var type = c.Compilation.GetTypeByMetadataName(assembly + "." + ns + "." + compiler);
+        if (type is null || type.ContainingAssembly.Name != assembly) return false;
+        var result = compiler == "PhasePlanCompiler" ? "NEngine.Kernel.Admission.PhasePlanResult"
+            : compiler == "SampleKeyCompiler" ? "NEngine.Kernel.Determinism.CompiledSampleKey"
+            : "NEngine.Rules.Eve.Combat.Admission.CombatAdmissionResult";
+        var parameter = compiler == "PhasePlanCompiler"
+            ? "System.Collections.Generic.IReadOnlyList<NEngine.Kernel.Admission.PhaseSpec>"
+            : compiler == "SampleKeyCompiler"
+                ? "System.Collections.Generic.IReadOnlyList<NEngine.Kernel.Admission.SampleField>"
+                : "NEngine.Rules.Eve.Combat.Admission.CombatScenario";
+        foreach (var member in type.GetMembers("Compile"))
+        {
+            if (member is not IMethodSymbol method || !method.IsStatic || method.Arity != 0
+                || method.DeclaredAccessibility != Accessibility.Public
+                || method.ReturnType.ToDisplayString() != result
+                || method.Parameters.Length != (compiler == "SampleKeyCompiler" ? 2 : 1)
+                || method.Parameters[0].RefKind != RefKind.None
+                || method.Parameters[0].Type.ToDisplayString() != parameter) continue;
+            if (compiler == "SampleKeyCompiler" && (method.Parameters[1].RefKind != RefKind.None
+                || method.Parameters[1].Type.SpecialType != SpecialType.System_String)) continue;
+            if (SymbolEqualityComparer.Default.Equals(enclosing, method)) return true;
+        }
+        return false;
     }
 
     private static bool IsStringLiteral(ExpressionSyntax e) =>

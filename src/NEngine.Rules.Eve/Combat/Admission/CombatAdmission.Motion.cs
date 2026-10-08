@@ -2,7 +2,7 @@ using NEngine.Dogma.Fit;
 using NEngine.Kernel.Attributes;
 using NEngine.Rules.Eve.Combat.Space;
 
-namespace NEngine.Admission.Combat;
+namespace NEngine.Rules.Eve.Combat.Admission;
 
 public static partial class CombatAdmission
 {

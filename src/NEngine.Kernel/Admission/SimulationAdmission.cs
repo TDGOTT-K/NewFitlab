@@ -1,6 +1,8 @@
+using System;
+using System.Collections.Generic;
 using NEngine.Kernel.Runtime;
 
-namespace NEngine.Admission;
+namespace NEngine.Kernel.Admission;
 
 public sealed record SimulationInput(
     int EntityCapacity, int InitialEntities, int PhaseCount, int MaxEvents, int BoundaryBudget,

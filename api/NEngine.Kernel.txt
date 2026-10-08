@@ -1,3 +1,173 @@
+type NEngine.Kernel.Admission.AdmissionError : System.Enum [System.IComparable,System.IConvertible,System.IFormattable,System.ISpanFormattable] Public, Sealed
+  Field Byte value__ Public, SpecialName, RTSpecialName
+  Field NEngine.Kernel.Admission.AdmissionError Capacity Public, Static, Literal, HasDefault = 1
+  Field NEngine.Kernel.Admission.AdmissionError EventTarget Public, Static, Literal, HasDefault = 4
+  Field NEngine.Kernel.Admission.AdmissionError EventTime Public, Static, Literal, HasDefault = 3
+  Field NEngine.Kernel.Admission.AdmissionError EventValue Public, Static, Literal, HasDefault = 5
+  Field NEngine.Kernel.Admission.AdmissionError ModuleIdentity Public, Static, Literal, HasDefault = 2
+  Field NEngine.Kernel.Admission.AdmissionError None Public, Static, Literal, HasDefault = 0
+  Field NEngine.Kernel.Admission.AdmissionError PhasePolicy Public, Static, Literal, HasDefault = 6
+type NEngine.Kernel.Admission.AdmissionResult : System.Object [System.IEquatable`1[NEngine.Kernel.Admission.AdmissionResult]] Public, Sealed, BeforeFieldInit
+  Property Boolean Accepted
+  Method Boolean Equals(NEngine.Kernel.Admission.AdmissionResult) Public, Final, Virtual, HideBySig, VtableLayoutMask other:None:required
+  Method Boolean Equals(System.Object) Public, Virtual, HideBySig obj:None:required
+  Method Boolean get_Accepted() Public, HideBySig, SpecialName
+  Method Boolean op_Equality(NEngine.Kernel.Admission.AdmissionResult, NEngine.Kernel.Admission.AdmissionResult) Public, Static, HideBySig, SpecialName left:None:required;right:None:required
+  Method Boolean op_Inequality(NEngine.Kernel.Admission.AdmissionResult, NEngine.Kernel.Admission.AdmissionResult) Public, Static, HideBySig, SpecialName left:None:required;right:None:required
+  Method Int32 GetHashCode() Public, Virtual, HideBySig
+  Property NEngine.Kernel.Admission.AdmissionError Error
+  Method NEngine.Kernel.Admission.AdmissionError get_Error() Public, HideBySig, SpecialName
+  Method NEngine.Kernel.Admission.AdmissionResult <Clone>$() Public, HideBySig
+  Property NEngine.Kernel.Runtime.AdmittedSimulation Value
+  Method NEngine.Kernel.Runtime.AdmittedSimulation get_Value() Public, HideBySig, SpecialName
+  Property System.String Location
+  Method System.String ToString() Public, Virtual, HideBySig
+  Method System.String get_Location() Public, HideBySig, SpecialName
+  Constructor Void .ctor(NEngine.Kernel.Runtime.AdmittedSimulation, NEngine.Kernel.Admission.AdmissionError, System.String) Public, HideBySig, SpecialName, RTSpecialName Value:None:required;Error:None:required;Location:None:required
+  Method Void Deconstruct(NEngine.Kernel.Runtime.AdmittedSimulation ByRef, NEngine.Kernel.Admission.AdmissionError ByRef, System.String ByRef) Public, HideBySig Value:Out:required;Error:Out:required;Location:Out:required
+  Method Void set_Error(NEngine.Kernel.Admission.AdmissionError) Public, HideBySig, SpecialName value:None:required
+  Method Void set_Location(System.String) Public, HideBySig, SpecialName value:None:required
+  Method Void set_Value(NEngine.Kernel.Runtime.AdmittedSimulation) Public, HideBySig, SpecialName value:None:required
+type NEngine.Kernel.Admission.CompiledPhasePlan : System.Object [] Public, Sealed, BeforeFieldInit
+  Method Boolean TryResolve(System.String, NEngine.Kernel.Runtime.PhaseId ByRef) Public, HideBySig name:None:required;phase:Out:required
+  Property System.Collections.Generic.IReadOnlyList`1[NEngine.Kernel.Runtime.PhasePolicy] Policies
+  Method System.Collections.Generic.IReadOnlyList`1[NEngine.Kernel.Runtime.PhasePolicy] get_Policies() Public, HideBySig, SpecialName
+  Property System.Collections.Generic.IReadOnlyList`1[System.String] Names
+  Method System.Collections.Generic.IReadOnlyList`1[System.String] get_Names() Public, HideBySig, SpecialName
+type NEngine.Kernel.Admission.EventBatchResult : System.Object [System.IEquatable`1[NEngine.Kernel.Admission.EventBatchResult]] Public, Sealed, BeforeFieldInit
+  Method Boolean Equals(NEngine.Kernel.Admission.EventBatchResult) Public, Final, Virtual, HideBySig, VtableLayoutMask other:None:required
+  Method Boolean Equals(System.Object) Public, Virtual, HideBySig obj:None:required
+  Method Boolean op_Equality(NEngine.Kernel.Admission.EventBatchResult, NEngine.Kernel.Admission.EventBatchResult) Public, Static, HideBySig, SpecialName left:None:required;right:None:required
+  Method Boolean op_Inequality(NEngine.Kernel.Admission.EventBatchResult, NEngine.Kernel.Admission.EventBatchResult) Public, Static, HideBySig, SpecialName left:None:required;right:None:required
+  Method Int32 GetHashCode() Public, Virtual, HideBySig
+  Property NEngine.Kernel.Admission.AdmissionError Error
+  Method NEngine.Kernel.Admission.AdmissionError get_Error() Public, HideBySig, SpecialName
+  Method NEngine.Kernel.Admission.EventBatchResult <Clone>$() Public, HideBySig
+  Property NEngine.Kernel.Runtime.AdmittedEventBatch Value
+  Method NEngine.Kernel.Runtime.AdmittedEventBatch get_Value() Public, HideBySig, SpecialName
+  Property System.String Location
+  Method System.String ToString() Public, Virtual, HideBySig
+  Method System.String get_Location() Public, HideBySig, SpecialName
+  Constructor Void .ctor(NEngine.Kernel.Runtime.AdmittedEventBatch, NEngine.Kernel.Admission.AdmissionError, System.String) Public, HideBySig, SpecialName, RTSpecialName Value:None:required;Error:None:required;Location:None:required
+  Method Void Deconstruct(NEngine.Kernel.Runtime.AdmittedEventBatch ByRef, NEngine.Kernel.Admission.AdmissionError ByRef, System.String ByRef) Public, HideBySig Value:Out:required;Error:Out:required;Location:Out:required
+  Method Void set_Error(NEngine.Kernel.Admission.AdmissionError) Public, HideBySig, SpecialName value:None:required
+  Method Void set_Location(System.String) Public, HideBySig, SpecialName value:None:required
+  Method Void set_Value(NEngine.Kernel.Runtime.AdmittedEventBatch) Public, HideBySig, SpecialName value:None:required
+type NEngine.Kernel.Admission.FutureInputAdmission : System.Object [] Public, Abstract, Sealed, BeforeFieldInit
+  Method NEngine.Kernel.Admission.EventBatchResult Compile(NEngine.Kernel.Runtime.AdmittedSimulation, Int64, System.Collections.Generic.IReadOnlyList`1[NEngine.Kernel.Runtime.EventSeed]) Public, Static, HideBySig definition:None:required;nowUs:None:required;events:None:required
+type NEngine.Kernel.Admission.PhasePlanCompiler : System.Object [] Public, Abstract, Sealed, BeforeFieldInit
+  Method NEngine.Kernel.Admission.PhasePlanResult Compile(System.Collections.Generic.IReadOnlyList`1[NEngine.Kernel.Admission.PhaseSpec]) Public, Static, HideBySig phases:None:required
+type NEngine.Kernel.Admission.PhasePlanError : System.Enum [System.IComparable,System.IConvertible,System.IFormattable,System.ISpanFormattable] Public, Sealed
+  Field Byte value__ Public, SpecialName, RTSpecialName
+  Field NEngine.Kernel.Admission.PhasePlanError Cycle Public, Static, Literal, HasDefault = 4
+  Field NEngine.Kernel.Admission.PhasePlanError DuplicateName Public, Static, Literal, HasDefault = 1
+  Field NEngine.Kernel.Admission.PhasePlanError Empty Public, Static, Literal, HasDefault = 5
+  Field NEngine.Kernel.Admission.PhasePlanError InvalidPolicy Public, Static, Literal, HasDefault = 2
+  Field NEngine.Kernel.Admission.PhasePlanError MissingDependency Public, Static, Literal, HasDefault = 3
+  Field NEngine.Kernel.Admission.PhasePlanError None Public, Static, Literal, HasDefault = 0
+type NEngine.Kernel.Admission.PhasePlanResult : System.Object [System.IEquatable`1[NEngine.Kernel.Admission.PhasePlanResult]] Public, Sealed, BeforeFieldInit
+  Method Boolean Equals(NEngine.Kernel.Admission.PhasePlanResult) Public, Final, Virtual, HideBySig, VtableLayoutMask other:None:required
+  Method Boolean Equals(System.Object) Public, Virtual, HideBySig obj:None:required
+  Method Boolean op_Equality(NEngine.Kernel.Admission.PhasePlanResult, NEngine.Kernel.Admission.PhasePlanResult) Public, Static, HideBySig, SpecialName left:None:required;right:None:required
+  Method Boolean op_Inequality(NEngine.Kernel.Admission.PhasePlanResult, NEngine.Kernel.Admission.PhasePlanResult) Public, Static, HideBySig, SpecialName left:None:required;right:None:required
+  Method Int32 GetHashCode() Public, Virtual, HideBySig
+  Property NEngine.Kernel.Admission.CompiledPhasePlan Value
+  Method NEngine.Kernel.Admission.CompiledPhasePlan get_Value() Public, HideBySig, SpecialName
+  Property NEngine.Kernel.Admission.PhasePlanError Error
+  Method NEngine.Kernel.Admission.PhasePlanError get_Error() Public, HideBySig, SpecialName
+  Method NEngine.Kernel.Admission.PhasePlanResult <Clone>$() Public, HideBySig
+  Property System.String Location
+  Method System.String ToString() Public, Virtual, HideBySig
+  Method System.String get_Location() Public, HideBySig, SpecialName
+  Constructor Void .ctor(NEngine.Kernel.Admission.CompiledPhasePlan, NEngine.Kernel.Admission.PhasePlanError, System.String) Public, HideBySig, SpecialName, RTSpecialName Value:None:required;Error:None:required;Location:None:required
+  Method Void Deconstruct(NEngine.Kernel.Admission.CompiledPhasePlan ByRef, NEngine.Kernel.Admission.PhasePlanError ByRef, System.String ByRef) Public, HideBySig Value:Out:required;Error:Out:required;Location:Out:required
+  Method Void set_Error(NEngine.Kernel.Admission.PhasePlanError) Public, HideBySig, SpecialName value:None:required
+  Method Void set_Location(System.String) Public, HideBySig, SpecialName value:None:required
+  Method Void set_Value(NEngine.Kernel.Admission.CompiledPhasePlan) Public, HideBySig, SpecialName value:None:required
+type NEngine.Kernel.Admission.PhaseSpec : System.Object [System.IEquatable`1[NEngine.Kernel.Admission.PhaseSpec]] Public, Sealed, BeforeFieldInit
+  Method Boolean Equals(NEngine.Kernel.Admission.PhaseSpec) Public, Final, Virtual, HideBySig, VtableLayoutMask other:None:required
+  Method Boolean Equals(System.Object) Public, Virtual, HideBySig obj:None:required
+  Method Boolean op_Equality(NEngine.Kernel.Admission.PhaseSpec, NEngine.Kernel.Admission.PhaseSpec) Public, Static, HideBySig, SpecialName left:None:required;right:None:required
+  Method Boolean op_Inequality(NEngine.Kernel.Admission.PhaseSpec, NEngine.Kernel.Admission.PhaseSpec) Public, Static, HideBySig, SpecialName left:None:required;right:None:required
+  Method Int32 GetHashCode() Public, Virtual, HideBySig
+  Property Int32 Priority
+  Method Int32 get_Priority() Public, HideBySig, SpecialName
+  Method NEngine.Kernel.Admission.PhaseSpec <Clone>$() Public, HideBySig
+  Property NEngine.Kernel.Runtime.PhasePolicy Policy
+  Method NEngine.Kernel.Runtime.PhasePolicy get_Policy() Public, HideBySig, SpecialName
+  Property System.Collections.Generic.IReadOnlyList`1[System.String] After
+  Method System.Collections.Generic.IReadOnlyList`1[System.String] get_After() Public, HideBySig, SpecialName
+  Property System.String Name
+  Method System.String ToString() Public, Virtual, HideBySig
+  Method System.String get_Name() Public, HideBySig, SpecialName
+  Constructor Void .ctor(System.String, NEngine.Kernel.Runtime.PhasePolicy, System.Collections.Generic.IReadOnlyList`1[System.String], Int32) Public, HideBySig, SpecialName, RTSpecialName Name:None:required;Policy:None:required;After:None:required;Priority:Optional, HasDefault:0
+  Method Void Deconstruct(System.String ByRef, NEngine.Kernel.Runtime.PhasePolicy ByRef, System.Collections.Generic.IReadOnlyList`1[System.String] ByRef, Int32 ByRef) Public, HideBySig Name:Out:required;Policy:Out:required;After:Out:required;Priority:Out:required
+  Method Void set_After(System.Collections.Generic.IReadOnlyList`1[System.String]) Public, HideBySig, SpecialName value:None:required
+  Method Void set_Name(System.String) Public, HideBySig, SpecialName value:None:required
+  Method Void set_Policy(NEngine.Kernel.Runtime.PhasePolicy) Public, HideBySig, SpecialName value:None:required
+  Method Void set_Priority(Int32) Public, HideBySig, SpecialName value:None:required
+type NEngine.Kernel.Admission.SampleField : System.ValueType [System.IEquatable`1[NEngine.Kernel.Admission.SampleField]] Public, SequentialLayout, Sealed, BeforeFieldInit
+  Method Boolean Equals(NEngine.Kernel.Admission.SampleField) Public, Final, Virtual, HideBySig, VtableLayoutMask other:None:required
+  Method Boolean Equals(System.Object) Public, Virtual, HideBySig obj:None:required
+  Method Boolean op_Equality(NEngine.Kernel.Admission.SampleField, NEngine.Kernel.Admission.SampleField) Public, Static, HideBySig, SpecialName left:None:required;right:None:required
+  Method Boolean op_Inequality(NEngine.Kernel.Admission.SampleField, NEngine.Kernel.Admission.SampleField) Public, Static, HideBySig, SpecialName left:None:required;right:None:required
+  Method Int32 GetHashCode() Public, Virtual, HideBySig
+  Property System.Nullable`1[System.Int64] Signed
+  Method System.Nullable`1[System.Int64] get_Signed() Public, HideBySig, SpecialName
+  Property System.Nullable`1[System.UInt64] Unsigned
+  Method System.Nullable`1[System.UInt64] get_Unsigned() Public, HideBySig, SpecialName
+  Property System.String Name
+  Property System.String Text
+  Method System.String ToString() Public, Virtual, HideBySig
+  Method System.String get_Name() Public, HideBySig, SpecialName
+  Method System.String get_Text() Public, HideBySig, SpecialName
+  Constructor Void .ctor(System.String, System.String, System.Nullable`1[System.UInt64], System.Nullable`1[System.Int64]) Public, HideBySig, SpecialName, RTSpecialName Name:None:required;Text:Optional, HasDefault:;Unsigned:Optional, HasDefault:;Signed:Optional, HasDefault:
+  Method Void Deconstruct(System.String ByRef, System.String ByRef, System.Nullable`1[System.UInt64] ByRef, System.Nullable`1[System.Int64] ByRef) Public, HideBySig Name:Out:required;Text:Out:required;Unsigned:Out:required;Signed:Out:required
+  Method Void set_Name(System.String) Public, HideBySig, SpecialName value:None:required
+  Method Void set_Signed(System.Nullable`1[System.Int64]) Public, HideBySig, SpecialName value:None:required
+  Method Void set_Text(System.String) Public, HideBySig, SpecialName value:None:required
+  Method Void set_Unsigned(System.Nullable`1[System.UInt64]) Public, HideBySig, SpecialName value:None:required
+type NEngine.Kernel.Admission.SampleKeyCompiler : System.Object [] Public, Abstract, Sealed, BeforeFieldInit
+  Method NEngine.Kernel.Determinism.CompiledSampleKey Compile(System.Collections.Generic.IReadOnlyList`1[NEngine.Kernel.Admission.SampleField], System.String) Public, Static, HideBySig fields:None:required;ordinalName:None:required
+type NEngine.Kernel.Admission.SimulationAdmission : System.Object [] Public, Abstract, Sealed, BeforeFieldInit
+  Method NEngine.Kernel.Admission.AdmissionResult Compile(NEngine.Kernel.Admission.SimulationInput) Public, Static, HideBySig input:None:required
+type NEngine.Kernel.Admission.SimulationInput : System.Object [System.IEquatable`1[NEngine.Kernel.Admission.SimulationInput]] Public, Sealed, BeforeFieldInit
+  Method Boolean Equals(NEngine.Kernel.Admission.SimulationInput) Public, Final, Virtual, HideBySig, VtableLayoutMask other:None:required
+  Method Boolean Equals(System.Object) Public, Virtual, HideBySig obj:None:required
+  Method Boolean op_Equality(NEngine.Kernel.Admission.SimulationInput, NEngine.Kernel.Admission.SimulationInput) Public, Static, HideBySig, SpecialName left:None:required;right:None:required
+  Method Boolean op_Inequality(NEngine.Kernel.Admission.SimulationInput, NEngine.Kernel.Admission.SimulationInput) Public, Static, HideBySig, SpecialName left:None:required;right:None:required
+  Property Int32 BoundaryBudget
+  Property Int32 EntityCapacity
+  Method Int32 GetHashCode() Public, Virtual, HideBySig
+  Property Int32 InitialEntities
+  Property Int32 MaxBufferedEvents
+  Property Int32 MaxEvents
+  Property Int32 PhaseCount
+  Method Int32 get_BoundaryBudget() Public, HideBySig, SpecialName
+  Method Int32 get_EntityCapacity() Public, HideBySig, SpecialName
+  Method Int32 get_InitialEntities() Public, HideBySig, SpecialName
+  Method Int32 get_MaxBufferedEvents() Public, HideBySig, SpecialName
+  Method Int32 get_MaxEvents() Public, HideBySig, SpecialName
+  Method Int32 get_PhaseCount() Public, HideBySig, SpecialName
+  Method NEngine.Kernel.Admission.SimulationInput <Clone>$() Public, HideBySig
+  Property System.Collections.Generic.IReadOnlyList`1[NEngine.Kernel.Runtime.EventSeed] Seeds
+  Method System.Collections.Generic.IReadOnlyList`1[NEngine.Kernel.Runtime.EventSeed] get_Seeds() Public, HideBySig, SpecialName
+  Property System.Collections.Generic.IReadOnlyList`1[NEngine.Kernel.Runtime.IModuleFactory] Modules
+  Method System.Collections.Generic.IReadOnlyList`1[NEngine.Kernel.Runtime.IModuleFactory] get_Modules() Public, HideBySig, SpecialName
+  Property System.Collections.Generic.IReadOnlyList`1[NEngine.Kernel.Runtime.PhasePolicy] Phases
+  Method System.Collections.Generic.IReadOnlyList`1[NEngine.Kernel.Runtime.PhasePolicy] get_Phases() Public, HideBySig, SpecialName
+  Method System.String ToString() Public, Virtual, HideBySig
+  Constructor Void .ctor(Int32, Int32, Int32, Int32, Int32, System.Collections.Generic.IReadOnlyList`1[NEngine.Kernel.Runtime.IModuleFactory], System.Collections.Generic.IReadOnlyList`1[NEngine.Kernel.Runtime.EventSeed], System.Collections.Generic.IReadOnlyList`1[NEngine.Kernel.Runtime.PhasePolicy], Int32) Public, HideBySig, SpecialName, RTSpecialName EntityCapacity:None:required;InitialEntities:None:required;PhaseCount:None:required;MaxEvents:None:required;BoundaryBudget:None:required;Modules:None:required;Seeds:None:required;Phases:Optional, HasDefault:;MaxBufferedEvents:Optional, HasDefault:4096
+  Method Void Deconstruct(Int32 ByRef, Int32 ByRef, Int32 ByRef, Int32 ByRef, Int32 ByRef, System.Collections.Generic.IReadOnlyList`1[NEngine.Kernel.Runtime.IModuleFactory] ByRef, System.Collections.Generic.IReadOnlyList`1[NEngine.Kernel.Runtime.EventSeed] ByRef, System.Collections.Generic.IReadOnlyList`1[NEngine.Kernel.Runtime.PhasePolicy] ByRef, Int32 ByRef) Public, HideBySig EntityCapacity:Out:required;InitialEntities:Out:required;PhaseCount:Out:required;MaxEvents:Out:required;BoundaryBudget:Out:required;Modules:Out:required;Seeds:Out:required;Phases:Out:required;MaxBufferedEvents:Out:required
+  Method Void set_BoundaryBudget(Int32) Public, HideBySig, SpecialName value:None:required
+  Method Void set_EntityCapacity(Int32) Public, HideBySig, SpecialName value:None:required
+  Method Void set_InitialEntities(Int32) Public, HideBySig, SpecialName value:None:required
+  Method Void set_MaxBufferedEvents(Int32) Public, HideBySig, SpecialName value:None:required
+  Method Void set_MaxEvents(Int32) Public, HideBySig, SpecialName value:None:required
+  Method Void set_Modules(System.Collections.Generic.IReadOnlyList`1[NEngine.Kernel.Runtime.IModuleFactory]) Public, HideBySig, SpecialName value:None:required
+  Method Void set_PhaseCount(Int32) Public, HideBySig, SpecialName value:None:required
+  Method Void set_Phases(System.Collections.Generic.IReadOnlyList`1[NEngine.Kernel.Runtime.PhasePolicy]) Public, HideBySig, SpecialName value:None:required
+  Method Void set_Seeds(System.Collections.Generic.IReadOnlyList`1[NEngine.Kernel.Runtime.EventSeed]) Public, HideBySig, SpecialName value:None:required
 type NEngine.Kernel.Attributes.AttributeBuildError : System.Enum [System.IComparable,System.IConvertible,System.IFormattable,System.ISpanFormattable] Public, Sealed
   Field Byte value__ Public, SpecialName, RTSpecialName
   Field NEngine.Kernel.Attributes.AttributeBuildError Cycle Public, Static, Literal, HasDefault = 1

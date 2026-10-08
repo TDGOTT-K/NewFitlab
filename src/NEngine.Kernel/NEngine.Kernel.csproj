@@ -6,6 +6,5 @@
   </PropertyGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="NEngine.Kernel.Tests" />
-    <InternalsVisibleTo Include="NEngine.Admission" />
   </ItemGroup>
 </Project>

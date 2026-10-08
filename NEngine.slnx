@@ -3,7 +3,6 @@
     <Project Path="src/NEngine.Data/NEngine.Data.csproj" />
     <Project Path="src/NEngine.World/NEngine.World.csproj" />
     <Project Path="src/NEngine.Dogma/NEngine.Dogma.csproj" />
-    <Project Path="src/NEngine.Admission/NEngine.Admission.csproj" />
     <Project Path="src/NEngine.Rules.Eve/NEngine.Rules.Eve.csproj" />
     <Project Path="src/NEngine.Rules.Sample/NEngine.Rules.Sample.csproj" />
     <Project Path="src/NEngine.Scripting/NEngine.Scripting.csproj" />
