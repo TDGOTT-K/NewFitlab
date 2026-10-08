@@ -10,7 +10,7 @@ internal sealed class FitDroneAdmission
 
     /// <summary>
     /// A group index names one output path, independently of its type, count or launch state.
-    /// Count/active errors retain their existing precedence and never reserve an identity.
+    /// Position and count/active errors are independent and never reserve an identity.
     /// The first otherwise-admitted group owns the index, including stowed and zero-count groups.
     /// Category classification and final launch capacity remain downstream of this decision;
     /// fighters retain their existing classification and do not enter ordinary drone damage.
@@ -18,7 +18,10 @@ internal sealed class FitDroneAdmission
     public bool Admit(FitInput fit, int input, List<FitIssue> issues)
     {
         var drone = fit.Drones[input];
-        if (!ValidCounts(drone, issues)) return false;
+        // Retain count diagnostics even when the raw group position is rejected.
+        var position = FitPositions.Drone(fit, input, issues);
+        var counts = ValidCounts(drone, issues);
+        if (!position || !counts) return false;
 
         if (occupants.TryGetValue(drone.Index, out var first))
         {

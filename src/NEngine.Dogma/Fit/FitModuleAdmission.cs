@@ -12,12 +12,15 @@ internal static class FitModuleAdmission
     public static Decision[] Resolve(StaticData data, FitInput fit, List<FitIssue> issues)
     {
         var eligible = new bool[fit.Modules.Count];
+        var positions = new bool[fit.Modules.Count];
         var diagnostics = new List<FitIssue>[fit.Modules.Count];
         for (var i = 0; i < fit.Modules.Count; i++)
         {
             var module = fit.Modules[i];
             var path = FitInput.Path(module);
             var errors = diagnostics[i] = [];
+            positions[i] = FitPositions.Module(fit, i, errors);
+            if (!positions[i]) continue;
             eligible[i] = FitHullCompatibility.Admit(data, fit.HullTypeId, module.TypeId, path, errors)
                 && FitRigSizes.Admit(data, fit.HullTypeId, module.TypeId, path, errors);
             // Evaluate rack declarations independently so existing physical diagnostics are retained.
@@ -40,7 +43,7 @@ internal static class FitModuleAdmission
         }
 
         // Keep existing rack-first overflow diagnostics, followed by other errors in input order.
-        var slots = FitSlots.Resolve(data, fit, subsystems, issues);
+        var slots = FitSlots.Resolve(data, fit, positions, subsystems, issues);
         var hardpoints = FitHardpoints.Resolve(data, fit, subsystems);
         var admitted = new Decision[fit.Modules.Count];
         for (var i = 0; i < fit.Modules.Count; i++)
