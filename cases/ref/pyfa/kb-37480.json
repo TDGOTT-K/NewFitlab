@@ -667,6 +667,8 @@
     "volley.turret": 0.0,
     "dps.missile": 0.0,
     "volley.missile": 0.0,
+    "dps.drone": 0.0,
+    "volley.drone": 0.0,
     "hp.shield": 4845.0,
     "resist.shield.em": 0.6499999999999999,
     "resist.shield.thermal": 0.5800000000000001,
@@ -683,5 +685,9 @@
     "resist.hull.kinetic": 0.598,
     "resist.hull.explosive": 0.598,
     "ehp.omni": 16332.337073228207
+  },
+  "comparisonExclusions": {
+    "dps.total": "unsupported damage component: Defender Launcher I (group 512)",
+    "volley.total": "unsupported damage component: Defender Launcher I (group 512)"
   }
 }

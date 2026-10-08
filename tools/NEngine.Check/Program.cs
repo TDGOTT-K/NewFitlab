@@ -39,7 +39,7 @@ foreach (var file in Directory.GetFiles(Path.Combine(root, "cases", "fits"), "*.
     else if (parsed.Fit is null || parsed.Errors.Count > 0) verdict = "input-error";
     else
     {
-        var fit = FitCompiler.Compile(data, CaseFiles.WithStates(parsed.Fit, c.States));
+        var fit = FitCompiler.Compile(data, CaseFiles.WithStates(parsed.Fit, c.States, c.DroneActive));
         var result = fit.Evaluate();
         var outcome = comparer.Judge(fit, result, refs);
         verdict = outcome.Mismatches.Count == 0 ? "pass" : "fail";

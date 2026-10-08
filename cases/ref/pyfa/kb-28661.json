@@ -748,6 +748,8 @@
     "volley.turret": 0.0,
     "dps.missile": 0.0,
     "volley.missile": 0.0,
+    "dps.drone": 0.0,
+    "volley.drone": 0.0,
     "hp.shield": 9125.0,
     "resist.shield.em": 0.0,
     "resist.shield.thermal": 0.30000000000000004,
@@ -764,5 +766,9 @@
     "resist.hull.kinetic": 0.32999999999999996,
     "resist.hull.explosive": 0.32999999999999996,
     "ehp.omni": 161273.60366783728
+  },
+  "comparisonExclusions": {
+    "dps.total": "unsupported damage component: Imperial Navy Large EMP Smartbomb (group 72)",
+    "volley.total": "unsupported damage component: Imperial Navy Large EMP Smartbomb (group 72)"
   }
 }

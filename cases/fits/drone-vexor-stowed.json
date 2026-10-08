@@ -1,0 +1,8 @@
+{
+  "id": "drone-vexor-stowed",
+  "source": "issue #69 static drone and total damage capture",
+  "eft": "[Vexor, no active output]\n200mm Railgun II,Antimatter Charge M\nHobgoblin II x5",
+  "skills": "all5",
+  "states": {},
+  "droneActive": {}
+}

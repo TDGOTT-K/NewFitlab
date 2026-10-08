@@ -582,6 +582,8 @@
     "volley.turret": 0.0,
     "dps.missile": 0.0,
     "volley.missile": 0.0,
+    "dps.drone": 0.0,
+    "volley.drone": 0.0,
     "hp.shield": 279841.0,
     "resist.shield.em": 0.19999999999999996,
     "resist.shield.thermal": 0.3599999999999999,
@@ -598,5 +600,9 @@
     "resist.hull.kinetic": 0.32999999999999996,
     "resist.hull.explosive": 0.32999999999999996,
     "ehp.omni": 724925.057661882
+  },
+  "comparisonExclusions": {
+    "dps.total": "unsupported damage component: Large Graviton Smartbomb I (group 72)",
+    "volley.total": "unsupported damage component: Large Graviton Smartbomb I (group 72)"
   }
 }

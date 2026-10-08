@@ -619,6 +619,8 @@
     "volley.turret": 0.0,
     "dps.missile": 0.0,
     "volley.missile": 0.0,
+    "dps.drone": 0.0,
+    "volley.drone": 0.0,
     "hp.shield": 25885.054863281246,
     "resist.shield.em": 0.329375,
     "resist.shield.thermal": 0.329375,
@@ -635,5 +637,9 @@
     "resist.hull.kinetic": 0.531,
     "resist.hull.explosive": 0.531,
     "ehp.omni": 72366.84162424413
+  },
+  "comparisonExclusions": {
+    "dps.total": "unsupported damage component: 'Concussion' Compact Large Graviton Smartbomb (group 72); unsupported damage component: 'Notos' Compact Large Proton Smartbomb (group 72); unsupported damage component: 'Vehemence' Compact Large EMP Smartbomb (group 72); unsupported damage component: 'YF-12a' Compact Large Plasma Smartbomb (group 72)",
+    "volley.total": "unsupported damage component: 'Concussion' Compact Large Graviton Smartbomb (group 72); unsupported damage component: 'Notos' Compact Large Proton Smartbomb (group 72); unsupported damage component: 'Vehemence' Compact Large EMP Smartbomb (group 72); unsupported damage component: 'YF-12a' Compact Large Plasma Smartbomb (group 72)"
   }
 }
