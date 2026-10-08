@@ -1,0 +1,9 @@
+{
+  "id": "inventory-warp-disrupt-heavy-faction-active",
+  "source": "issue #169 effect39 source control; no recipient",
+  "eft": "[Raven, Warp disrupt source control]\nShadow Serpentis Heavy Warp Disruptor",
+  "skills": "all5",
+  "states": {
+    "med:0": "active"
+  }
+}
