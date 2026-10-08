@@ -33,6 +33,8 @@ METRICS = {
     "cap.recharge_s": "capacitorRecharge.nominalRechargeSeconds",
     "cap.recharge_peak_gj_s": "capacitorRecharge.peakRecharge",
     "shield.recharge_peak_hp_s": "shieldRecharge.peakRecharge",
+    "drone.bay_m3": "resources.droneBay.capacity",
+    "drone.bandwidth_total_mbit_s": "resources.droneBandwidth.capacity",
     "speed.max": "motion.maximumSpeedMetersPerSecond",
     "align_s": "motion.fromRestTo75PercentSeconds", "signature": "signatureRadiusMeters",
     "lock.range": "lockingRangeMeters", "lock.scanres": "scanResolution",
