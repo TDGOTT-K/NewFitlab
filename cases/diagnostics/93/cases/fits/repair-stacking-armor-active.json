@@ -1,0 +1,7 @@
+{
+  "id": "repair-stacking-armor-active",
+  "source": "#93 exact armor stacking diagnostic; active control",
+  "eft": "[Incursus, Repair stacking diagnostic]\nSmall Armor Repairer II\nSmall Auxiliary Nano Pump I",
+  "skills": "all5",
+  "states": { "low:0": "active" }
+}
