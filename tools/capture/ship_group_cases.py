@@ -5,7 +5,7 @@ Generate: this script --inputs. Capture only the printed IDs with both capture.p
 using --warp-speed --cargo-capacity --lock-times. Validate: --validate --legacy-raw <raw capture>.
 For #163 the default supported batch is 1022,1305,4902,5087; --group selects diagnostic probes too.
 963 has subsystem-count drift; 1538/4594 have disputed advancedCapitalAgility. See issue evidence.
-Confessor needs Pyfa --include-mode and legacy --tactical-mode 34319 (its actual Defense Mode).
+Confessor needs Pyfa --include-mode and legacy --defense-mode (actual hull-specific Defense Mode).
 """
 import argparse
 from collections import defaultdict

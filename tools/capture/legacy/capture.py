@@ -18,6 +18,7 @@ from pathlib import Path
 import subprocess
 import tarfile
 import tempfile
+from modes import defense_modes
 spec = importlib.util.spec_from_file_location("legacy_locking", Path(__file__).with_name("locking.py"))
 locking = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(locking)
@@ -172,8 +173,8 @@ def capture(case_path, args, cli, dotnet, env, work, generator, source_tables):
     skills, racks, turrets, launchers, repairs, categories = source_tables
     fit = imported["fit"]
     fit["skills"] = skills
-    if args.tactical_mode is not None:
-        fit["tacticalModeTypeId"] = args.tactical_mode
+    if fit["shipTypeId"] in args.tactical_modes:
+        fit["tacticalModeTypeId"] = args.tactical_modes[fit["shipTypeId"]]
     if args.cargo_capacity:
         # The frozen fitted-capacity readout requires an inventory request; no stock is needed.
         fit["inventory"] = {}
@@ -342,7 +343,7 @@ def main():
     parser.add_argument("--warp-speed", action="store_true", help="Capture fitted maximumWarpAuPerSecond")
     parser.add_argument("--cargo-capacity", action="store_true", help="Capture fitted ordinary hold capacity in m3")
     parser.add_argument("--lock-times", action="store_true", help="Capture actual frozen TargetLocking.Duration")
-    parser.add_argument("--tactical-mode", type=int, help="Explicit native mode type; validated by frozen legacy")
+    parser.add_argument("--defense-mode", action="store_true", help="Select each tactical hull's real Defense Mode")
     parser.add_argument("--workers", type=int, default=4)
     args = parser.parse_args()
     previous = None
@@ -355,6 +356,7 @@ def main():
         parser.error("--cli requires --commit; --workers must be positive")
     args.legacy_root = args.legacy_root.resolve()
     args.data = (args.data or args.legacy_root / "artifacts/sde-mutation-index-002").resolve()
+    args.tactical_modes = defense_modes(args.data) if args.defense_mode else {}
     args.output = args.output.resolve()
     args.output.mkdir(parents=True, exist_ok=True)
     if any(args.output.iterdir()):
@@ -394,6 +396,5 @@ def main():
     save(work / "failures.json", sorted(failures, key=lambda f: f["case"]))
     save(work / "capture.json", {"generator": generator, "successes": sorted(successes), "failures": failures})
     print(f"成功数：{len(successes)}，失败数：{len(failures)}", flush=True)
-
 if __name__ == "__main__":
     main()
