@@ -1,0 +1,9 @@
+{
+  "id": "inventory-mining-cloud-odysseus-active",
+  "source": "issue #182 fitted gas source; no cloud or extraction",
+  "eft": "[Odysseus, Gas source control]\nGas Cloud Scoop II",
+  "skills": "all5",
+  "states": {
+    "high:0": "active"
+  }
+}

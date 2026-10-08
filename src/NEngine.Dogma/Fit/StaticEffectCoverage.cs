@@ -146,6 +146,21 @@ public static class StaticEffectCoverage
                 + "unimplemented; existing exclusions of unsupported total damage remain unchanged";
             return EffectCoverageStatus.NoStaticAttributeEffect;
         }
+        // #182: all ten bearers, legal paired controls and both officially bound Abyssal families.
+        if (effect.EffectId == 2726)
+        {
+            reason = "SDE 3503375 miningClouds binds discharge 6, duration 73 and range 54; "
+                + "all ten published references are default gas scoop/harvester modules, including two "
+                + "Abyssal outputs; actual Pyfa Effect2726 inherits BaseEffect.handler and frozen legacy "
+                + "EveStaticUtilityActivation validates the retained gas source without attribute writes; "
+                + "legal online/active controls for every ordinary variant and both native bound mutations "
+                + "preserve fitted source values; independent 2727/8313/8315/8229/8300/8301/12331/12557/12538/12541 "
+                + "calculate skill/hull source bonuses; Pyfa mining-rate and legacy assumed-cycle capacitor "
+                + "readouts are derived source outputs, not cloud extraction, payment or delivery; "
+                + "gas sites, range eligibility, residue, critical yields and extraction lifecycle "
+                + "remain unimplemented";
+            return EffectCoverageStatus.NoStaticAttributeEffect;
+        }
         // Complete SDE 3503375 dogmaEffects: debuffLance is offensive/active, with no modifierInfo.
         // Its only attribute bindings are capacitorNeed (6) and duration (73), both activation inputs.
         // Type descriptions place damage, capacitor waves, recipient debuffs and self restrictions after firing.

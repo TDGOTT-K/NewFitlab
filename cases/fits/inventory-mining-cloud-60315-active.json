@@ -1,0 +1,9 @@
+{
+  "id": "inventory-mining-cloud-60315-active",
+  "source": "issue #182 fitted gas source; no cloud or extraction",
+  "eft": "[Covetor, Gas source control]\nORE Gas Cloud Harvester",
+  "skills": "all5",
+  "states": {
+    "high:0": "active"
+  }
+}
