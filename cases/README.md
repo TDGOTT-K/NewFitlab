@@ -36,6 +36,11 @@
 | `drone:0` | 第 n 组无人机，按 EFT 顺序 |
 | `implant:0`、`booster:0` | 植入体、增效剂，按 EFT 顺序 |
 
+增效剂槽位占用只检查 SDE 显式声明：category 20 / group 303、属性 1087 `boosterness` 为整数 1–3。
+包括显式声明这些槽位的活动类型，不按名称推断；槽位 4 及以上保持原行为，不在 #100 范围内。
+同槽按 `FitInput.Boosters` 顺序保留首个，后续项（包括相同类型）报 Error `BOOSTER_SLOT_OCCUPIED`，
+在创建实例和修饰边前排除。路径仍为原输入位置，实例索引保持密集；植入体占用独立计算。
+
 ## 参考输出 `cases/ref/<source>/<id>.json`
 
 `<source>` 是 `pyfa` 或 `legacy`。

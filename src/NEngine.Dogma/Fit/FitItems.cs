@@ -69,8 +69,13 @@ internal static class FitItems
             if (!implantSlots.Admit(data, fit.Implants[i], i, issues)) continue;
             Add(items, data, ItemKind.Implant, fit.Implants[i], $"implant:{i}", ModuleState.Online, -1, 0);
         }
+        var boosterSlots = new FitBoosterSlots();
         for (var i = 0; i < fit.Boosters.Count; i++)
+        {
+            // Booster occupancy is independent of implant slots and retains original input paths.
+            if (!boosterSlots.Admit(data, fit.Boosters[i], i, issues)) continue;
             Add(items, data, ItemKind.Booster, fit.Boosters[i], $"booster:{i}", ModuleState.Online, -1, 0);
+        }
         foreach (var type in data.Types)
         {
             if (type.CategoryId != CategorySkill || !type.Published) continue;
