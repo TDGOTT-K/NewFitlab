@@ -1,0 +1,9 @@
+{
+  "id": "inventory-remote-cap-basilisk-active",
+  "source": "issue #159 effect 6184 paired source static control; no recipient",
+  "eft": "[Basilisk, Remote capacitor static control]\nLarge Remote Capacitor Transmitter II",
+  "skills": "all5",
+  "states": {
+    "high:0": "active"
+  }
+}
