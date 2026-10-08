@@ -25,7 +25,7 @@
 | 两个参考给出不同值 | 列为争议，不判定通过或失败 | `ne check --disputes` 列出；需要时由人裁定并在本表加一行 |
 | #50 数据对齐后新增的首都舰属性表示分歧 | 保留 advancedCapitalAgility（874）的既有争议规则，不改技能规则 | 恢复参考新增 34 个值（含 Reaper 配装），Pyfa 1、旧引擎/本引擎 0.75；与既有 Revelation/PANIC/Phenomena 的属性表示分歧同组 |
 | #50 恢复的隐形 CPU 参考 | 沿用隐形 CPU 的既有 0 值判定，比较仍保留两参考争议 | kb-12729 high:1、kb-12735 high:0 的 Pyfa CPU=100、旧引擎/本引擎=0；连同 cpu.used 新增 4 个争议值，不新增过滤 |
-| #50 恢复的扫描分辨率分歧 | 保留既有争议，不改变叠加规则 | kb-12731 的 ship:564 与 lock.scanres 新增 2 个争议值，Pyfa 39.752700467990316、旧引擎/本引擎 53.1847624354511；Pyfa Effect854 给隐形减益独立 penaltyGroup，Effect2645 给稳定器/拦截失效器默认组，本引擎把这些 PostMul 放在同组，与原 kb-12747 分歧同类 |
+| #50 恢复的扫描分辨率分歧 | 采用旧引擎（Pyfa 错） | 用户在 #122 评论 6062556124 判定：Pyfa Effect854 将隐形减益放入独立 cloakingScanResolutionMultiplier penaltyGroup，与同配装另一条作用于 564 的 PostMul 冲突时，ship:564 与 lock.scanres 只由旧引擎判定；旧引擎/本引擎将这些修饰同组叠加。仅 kb-12731、kb-12747、kb-650、kb-652 共 8 个值受影响，隐形单独及无隐形的稳定器比较保留 |
 | #50 恢复的 PANIC 时长分歧 | 沿用 #21 的既有争议，不新增运行期判定 | kb-28352 high:3 的 panicDuration（2788）新增 1 个争议值：Pyfa 240000、旧引擎/本引擎 360000；Pyfa Effect6807 只改 buffDuration，SDE 6807 同时改 2535/2788 |
 | #50 工业核心燃料量（714） | SDE/旧引擎的 937.5，Pyfa 1250 漏掉舰体加成；比较仍保留争议 | kb-28352 high:1 新增 1 个争议值；SDE 3264 先减 Capital Industrial Reconfiguration 技能消耗，再由 3267 对要求技能 28585 的模块做 PostPercent（Rorqual 1239=-5，all5 为 -25%）。Pyfa v2.68.0 Effect3267 按旧名称 Industrial Reconfiguration（58956）过滤，未命中要求 Capital Industrial Reconfiguration（28585）的 Capital Industrial Core II；不修改 Pyfa 代码、过滤或容差 |
 | Revelation 的 advancedCapitalAgility（6484 专项案例） | 待判定，沿用参考争议规则 | Pyfa v2.68.0 为 1，冻结旧引擎为 0.75；四种船体共振及 EHP 两参考一致，不在此项工作中改变技能规则 |
