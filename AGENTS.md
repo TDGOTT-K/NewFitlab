@@ -7,12 +7,15 @@ NewFitlab 是 EVE 配装与战斗引擎。进度只看两样：`ne check` 的通
 
 - 一项工作 = 一个 GitHub issue = 一个分支 = 一个 PR。CI 绿才算完成。
 - 不写进度报告、交接文档、收据、任务卡、状态文件。PR 描述写清改了什么、`ne check` 前后数字即可。
-- 不等人。需要用户决定或缺少输入时，把问题和所需证据写进 issue 的一条评论，加 `needs-user` 标签，结束本会话；
-  coordinator 会跳过这类 issue 去做别的，用户下次来时回答。不要为绕开阻塞去加工具或流程。
+- 不等人。游戏规则拿不准（旧引擎和 Pyfa 不一致，或都没有）时，把问题和已有证据写进 issue 的一条评论，加
+  `needs-research` 标签，结束本会话；研究会话按 ARCHITECTURE 第 12.1 节查资料判定。只有查不到、或需要用户本人
+  才有的输入（偏好、范围、外部账号）时才加 `needs-user`。coordinator 会跳过这两类 issue 去做别的。
+- 可以撤回的实现选择（命名、结构、内部数据格式、测试写法）自己决定，在 PR 描述里写明假设，不要问。
+- 做 issue 时发现范围外的真问题，开一个新 issue（加 `ready`，写清现象和复现），不要塞进当前 PR，也不要忽略。
 - GitHub 返回 5xx 或网络错误是临时故障：等一会儿重试。30 分钟后仍写不进 GitHub（评论、标签、push 都算），就运行
   `ao report --stuck "GitHub 不可用：<本该写进 issue 的内容>"` 并结束本轮；`ao report` 只走本地 AO，不需要 GitHub。
   本地提交留在分支上不要丢，GitHub 恢复后 coordinator 会让你接着 push，并补上没写成的评论和标签（包括 `needs-user`）。
-- 改产品行为、游戏规则理解或公共接口拿不准时，按上面的方式在 issue 里问，不要猜。
+- 改公共接口（Kernel API 快照、CLI/MCP 协议）前在 issue 里写明，按上面的方式处理，不要猜。
 
 ## 命令
 
@@ -28,7 +31,7 @@ SDK 版本由 `global.json` 固定，`python scripts/bootstrap.py` 安装到 `.t
 ## 什么算对
 
 - 静态数值：对 `cases/ref/` 的参考答案做容差比对，容差在 `cases/tolerance.json`。
-- 参考之间或参考与我们不一致时，判定写进 `cases/DEVIATIONS.md`，一行一条。改变游戏规则理解的条目在 issue 里请用户确认。
+- 参考之间或参考与我们不一致时，判定写进 `cases/DEVIATIONS.md`，一行一条。改变游戏规则理解的条目按 ARCHITECTURE 第 12.1 节判定。
 - `cases/ref/` 只能由 `tools/capture/` 的采集脚本生成，不手改。
 - Kernel、DetMath 和现有战斗差分测试是逐位比较，保持逐位；不得放宽容差、跳过测试或把失败改成警告。
 
