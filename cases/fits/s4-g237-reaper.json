@@ -1,0 +1,11 @@
+{
+  "id": "s4-g237-reaper",
+  "source": "issue #160 partial S4 published ship group 237 representative",
+  "eft": "[Reaper, S4 group 237 representative]\nDamage Control II\n1MN Afterburner II\nSmall Shield Booster II\n150mm Light AutoCannon II, Republic Fleet EMP S",
+  "skills": "all5",
+  "states": {
+    "med:0": "active",
+    "med:1": "active",
+    "high:0": "active"
+  }
+}
