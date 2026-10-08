@@ -1,0 +1,28 @@
+{
+  "case": "inventory-remote-tracking-oneiros-active",
+  "typeId": 2104,
+  "state": "active",
+  "handler": "Effect6428.handler",
+  "contexts": [
+    [
+      "module"
+    ]
+  ],
+  "generator": {
+    "tool": "pyfa",
+    "version": "v2.68.0",
+    "data": "3503375",
+    "reactiveArmorMode": "initial"
+  },
+  "sourceArchiveSha256": "72dc648184c57a9b89338ab4139c9c083645a0c81e78e39a12ab85a27d324944",
+  "sourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+  "parameters": {
+    "6": 18.0,
+    "73": 12000.0,
+    "54": 72000.0,
+    "2044": 45000.0,
+    "349": 0.0,
+    "351": 0.0,
+    "767": 45.0
+  }
+}

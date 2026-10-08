@@ -92,6 +92,22 @@ public static class StaticEffectCoverage
                 + "no barrage damage formula or runtime attack support is added";
             return EffectCoverageStatus.NoStaticAttributeEffect;
         }
+        // #189: all ten bearers audited; twelve genuine paired controls cover all eight published variants.
+        if (effect.EffectId == 6428)
+        {
+            reason = "SDE 3503375 shipModuleRemoteTrackingComputer has no modifierInfo; "
+                + "6/73/54/2044 bind source activation/range, 2135 binds recipient assistance impedance; "
+                + "all eight published references are default group209 modules (two unpublished bearers); "
+                + "actual Pyfa Effect6428 returns in fitted module context and frozen legacy "
+                + "EveStaticUtilityActivation/EveRemoteTracking validates final source parameters without writes; "
+                + "twelve genuine online/active pairs cover every published variant, both scripts and "
+                + "Scimitar/Oneiros bonuses; common source attributes and statistics remain unchanged; "
+                + "legacy activation additionally reads unchanged declared default maxGroupActive=0; "
+                + "separate generic 1360/1445/1449 skill, 3599/3600/3686 script, "
+                + "2489/2490/3568/3569/3570/3571/4576/4577 hull and 5754 overload effects supply source bonuses; "
+                + "recipient Gunnery tracking/optimal/falloff application, range and lifecycle remain unimplemented C7";
+            return EffectCoverageStatus.NoStaticAttributeEffect;
+        }
         // #178: all 12 bearers and 14 genuine online/active source pairs; no recipient simulation.
         if (effect.EffectId == 6714)
         {

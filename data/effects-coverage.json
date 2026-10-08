@@ -29992,8 +29992,8 @@
   ],
   "counts": {
     "implemented": 2107,
-    "no static attribute effect": 46,
-    "unimplemented": 73
+    "no static attribute effect": 47,
+    "unimplemented": 72
   },
   "effects": [
     {
@@ -78173,6 +78173,23 @@
       ]
     },
     {
+      "effectId": 6428,
+      "name": "shipModuleRemoteTrackingComputer",
+      "category": "runtime",
+      "status": "no static attribute effect",
+      "reason": "SDE 3503375 shipModuleRemoteTrackingComputer has no modifierInfo; 6/73/54/2044 bind source activation/range, 2135 binds recipient assistance impedance; all eight published references are default group209 modules (two unpublished bearers); actual Pyfa Effect6428 returns in fitted module context and frozen legacy EveStaticUtilityActivation/EveRemoteTracking validates final source parameters without writes; twelve genuine online/active pairs cover every published variant, both scripts and Scimitar/Oneiros bonuses; common source attributes and statistics remain unchanged; legacy activation additionally reads unchanged declared default maxGroupActive=0; separate generic 1360/1445/1449 skill, 3599/3600/3686 script, 2489/2490/3568/3569/3570/3571/4576/4577 hull and 5754 overload effects supply source bonuses; recipient Gunnery tracking/optimal/falloff application, range and lifecycle remain unimplemented C7",
+      "typeIds": [
+        2103,
+        2104,
+        5339,
+        5340,
+        5342,
+        14240,
+        15967,
+        22937
+      ]
+    },
+    {
       "effectId": 6443,
       "name": "pointDefense",
       "category": "runtime",
@@ -79529,23 +79546,6 @@
         22925,
         41198,
         41199
-      ]
-    },
-    {
-      "effectId": 6428,
-      "name": "shipModuleRemoteTrackingComputer",
-      "category": "runtime",
-      "status": "unimplemented",
-      "reason": "no static attribute implementation established for this runtime exclusion; Target category is excluded from static fitting",
-      "typeIds": [
-        2103,
-        2104,
-        5339,
-        5340,
-        5342,
-        14240,
-        15967,
-        22937
       ]
     },
     {

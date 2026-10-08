@@ -1,0 +1,9 @@
+{
+  "id": "inventory-remote-tracking-2104-active",
+  "source": "issue #189 effect6428 genuine paired static source control",
+  "eft": "[Rifter, Remote tracking static control]\nRemote Tracking Computer II",
+  "skills": "all5",
+  "states": {
+    "med:0": "active"
+  }
+}
