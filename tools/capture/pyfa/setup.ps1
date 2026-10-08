@@ -8,17 +8,23 @@ $root = (Resolve-Path (Join-Path $PSScriptRoot '../../..')).Path
 $venv = Join-Path $root '.tools/pyfa-venv'
 if (!$Pyfa) {
     $Pyfa = Join-Path $root '.tools/Pyfa-2.68.0'
-    if (!(Test-Path -LiteralPath $Pyfa)) {
-        New-Item -ItemType Directory -Force (Join-Path $root '.tools') | Out-Null
-        $sourceZip = Join-Path $root '.tools/pyfa-v2.68.0.zip'
+    New-Item -ItemType Directory -Force (Join-Path $root '.tools') | Out-Null
+    $sourceZip = Join-Path $root '.tools/pyfa-v2.68.0.zip'
+    if (!(Test-Path -LiteralPath $sourceZip)) {
         Invoke-WebRequest 'https://github.com/pyfa-org/Pyfa/archive/refs/tags/v2.68.0.zip' -OutFile $sourceZip
-        # v2.68.0 at commit 075d5c4585b48de6401cb52f74c679c6f994cf19; reject retargeted tags.
-        $sourceSha256 = '72dc648184c57a9b89338ab4139c9c083645a0c81e78e39a12ab85a27d324944'
-        if ((Get-FileHash -LiteralPath $sourceZip -Algorithm SHA256).Hash -ne $sourceSha256) {
-            throw "Pyfa v2.68.0 source archive SHA-256 mismatch: $sourceZip"
-        }
-        Expand-Archive -LiteralPath $sourceZip -DestinationPath (Join-Path $root '.tools')
     }
+    # v2.68.0 at commit 075d5c4585b48de6401cb52f74c679c6f994cf19; reject retargeted tags.
+    $sourceSha256 = '72dc648184c57a9b89338ab4139c9c083645a0c81e78e39a12ab85a27d324944'
+    if ((Get-FileHash -LiteralPath $sourceZip -Algorithm SHA256).Hash -ne $sourceSha256) {
+        throw "Pyfa v2.68.0 source archive SHA-256 mismatch: $sourceZip"
+    }
+    # Replace previously unverified or modified caches; preserve local changes in a backup.
+    if (Test-Path -LiteralPath $Pyfa) {
+        $backup = "$Pyfa.backup-$([guid]::NewGuid().ToString('N'))"
+        Move-Item -LiteralPath $Pyfa -Destination $backup
+        Write-Host "Previous Pyfa source preserved at '$backup'"
+    }
+    Expand-Archive -LiteralPath $sourceZip -DestinationPath (Join-Path $root '.tools')
 }
 if (!$Sde) {
     $lock = Get-Content (Join-Path $root 'data/source-lock.json') -Raw | ConvertFrom-Json
