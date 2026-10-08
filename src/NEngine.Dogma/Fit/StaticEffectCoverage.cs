@@ -57,6 +57,27 @@ public static class StaticEffectCoverage
                 + "damage output uses final attributes via existing derived statistics";
             return EffectCoverageStatus.NoStaticAttributeEffect;
         }
+        // #151: complete pinned records and reference dispatch, not inference from Target category or names.
+        if (effect.EffectId == 9)
+        {
+            reason = "SDE 3503375 missileLaunching has no modifierInfo or attribute bindings; "
+                + "184 published missile charges reference this deployment action; Pyfa v2.68.0 uses "
+                + "DummyEffect without attribute writes; frozen legacy excludes weapon activation lifecycle; "
+                + "paired loaded-launcher captures preserve static attributes and existing damage readouts; "
+                + "missile flight timing, acceleration, arrival and expiry remain unresolved in #147";
+            return EffectCoverageStatus.NoStaticAttributeEffect;
+        }
+        if (effect.EffectId == 263)
+        {
+            reason = "SDE 3503375 barrage has no modifierInfo; discharge 6, duration 51, range 54, "
+                + "falloff 328 and tracking 160 bind attack parameters, not attribute transformations; "
+                + "all 168 published references are non-default (167 projectile weapons and one energy weapon); "
+                + "Pyfa v2.68.0 uses DummyEffect without attribute writes; frozen legacy leaves the "
+                + "non-default action inactive; paired captures preserve static attributes; "
+                + "separate passive effects 253/254 write barrage aliases through the generic compiler; "
+                + "no barrage damage formula or runtime attack support is added";
+            return EffectCoverageStatus.NoStaticAttributeEffect;
+        }
         // Complete SDE 3503375 dogmaEffects: debuffLance is offensive/active, with no modifierInfo.
         // Its only attribute bindings are capacitorNeed (6) and duration (73), both activation inputs.
         // Type descriptions place damage, capacitor waves, recipient debuffs and self restrictions after firing.

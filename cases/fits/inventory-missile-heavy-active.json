@@ -1,0 +1,9 @@
+{
+  "id": "inventory-missile-heavy-active",
+  "source": "issue #151 effect 9 paired static attribute control",
+  "eft": "[Caracal, static action control]\nHeavy Missile Launcher I,Scourge Heavy Missile",
+  "skills": "all5",
+  "states": {
+    "high:0": "active"
+  }
+}
