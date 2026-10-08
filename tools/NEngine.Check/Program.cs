@@ -73,7 +73,7 @@ foreach (var (key, cases) in shown.OrderByDescending(kv => kv.Value.Count).ThenB
 Console.WriteLine($"{perCase.Count} cases in {clock.Elapsed.TotalSeconds:F1} s");
 if (Arg("--json") is { } jsonOut)
     File.WriteAllText(jsonOut, JsonSerializer.Serialize(new { verdicts, cases = perCase }));
-return 0;
+return verdicts.GetValueOrDefault("fail") > 0 || verdicts.GetValueOrDefault("input-error") > 0 ? 1 : 0;
 
 static void Collect(Dictionary<string, SortedSet<string>> into, List<Finding> findings, string id)
 {
