@@ -1,6 +1,7 @@
 """Small repository gates. Generated assets and frozen oracle source are outside editable-source policy."""
 import re
 import subprocess
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -32,4 +33,6 @@ def check(root):
 if __name__ == "__main__":
     violations = check(ROOT)
     print("\n".join(violations) if violations else "Editable source gates passed.")
+    if not violations:
+        subprocess.run([sys.executable, "-I", str(ROOT / "tools/capture/check_imports.py")], check=True)
     raise SystemExit(1 if violations else 0)

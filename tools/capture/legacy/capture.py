@@ -18,7 +18,10 @@ from pathlib import Path
 import subprocess
 import tarfile
 import tempfile
-from modes import defense_modes
+spec = importlib.util.spec_from_file_location("legacy_modes", Path(__file__).with_name("modes.py"))
+modes = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(modes)
+defense_modes = modes.defense_modes
 spec = importlib.util.spec_from_file_location("legacy_locking", Path(__file__).with_name("locking.py"))
 locking = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(locking)
@@ -50,10 +53,8 @@ for layer in ("shield", "armor", "hull"):
         METRICS[f"resist.{layer}.{damage}"] = f"defense.layers.{layer}.resonances.{damage}"
 def read(path):
     return json.loads(path.read_text(encoding="utf-8-sig"))
-
 def save(path, value):
     path.write_text(json.dumps(value, ensure_ascii=False, allow_nan=False, indent=2) + "\n", encoding="utf-8")
-
 def run(command, cwd, env=None):
     result = subprocess.run(command, cwd=cwd, env=env, capture_output=True, timeout=300)
     if result.returncode:
@@ -137,7 +138,6 @@ def paths(fit, racks):
     if fit["fighters"]:
         raise ValueError("FIGHTER_PATH_UNDEFINED: README does not define fighter paths")
     return result, module_paths
-
 
 def capture(case_path, args, cli, dotnet, env, work, generator, source_tables):
     case = read(case_path)
