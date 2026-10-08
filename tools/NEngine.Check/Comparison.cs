@@ -18,6 +18,27 @@ internal sealed class Comparer(StaticData data, Tolerance tolerance, HashSet<int
 {
     private const int SkillLevel = 280;
 
+    // Combat projections use the same reference-disagreement and missing-value semantics as fit values.
+    public Outcome JudgeStats(IReadOnlyDictionary<string, double> ours, IReadOnlyList<Reference> refs)
+    {
+        var mismatches = new List<Finding>();
+        var disputes = new List<Finding>();
+        var agreement = refs.ToDictionary(r => r.Source, _ => (0, 0), StringComparer.Ordinal);
+        foreach (var key in refs.SelectMany(r => r.Stats.Keys).Distinct().Order(StringComparer.Ordinal))
+        {
+            var values = refs.Where(r => r.Stats.ContainsKey(key))
+                .ToDictionary(r => r.Source, r => r.Stats[key], StringComparer.Ordinal);
+            var parts = key.Split('/');
+            var cluster = "combat " + parts[1] + "/" + parts[^1];
+            JudgeValue(key, cluster, key, values, ours.TryGetValue(key, out var v) ? v : null,
+                "missing statistic", mismatches, disputes, agreement, null);
+        }
+        foreach (var key in ours.Keys)
+            if (!refs.Any(r => r.Stats.ContainsKey(key)))
+                mismatches.Add(new("combat reference coverage", "No reference observation for " + key));
+        return new(mismatches, disputes, 0, agreement);
+    }
+
     public Outcome Judge(CompiledFit fit, FitResult ours, IReadOnlyList<(string Source, Reference Ref, Quirks Q)> refs)
     {
         var byPath = fit.Items.Where(i => i.Path is not null).ToDictionary(i => i.Path!, StringComparer.Ordinal);

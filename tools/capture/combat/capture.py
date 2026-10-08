@@ -1,0 +1,114 @@
+"""Capture C1 fixtures from the unchanged frozen legacy assembler and simulation.
+
+python tools/capture/combat/capture.py [--validate]
+Builds the pinned legacy source via the existing capture utility; raw evidence is committed per scenario.
+"""
+import argparse
+import hashlib
+import importlib.util
+import json
+import os
+from pathlib import Path
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[3]
+spec = importlib.util.spec_from_file_location("legacy_capture", Path(__file__).parents[1] / "legacy/capture.py")
+legacy = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(legacy)
+
+
+def digest(value):
+    return hashlib.sha256(value).hexdigest()
+
+
+def write(path, value, validate):
+    if validate:
+        previous = legacy.read(path)
+        if "generator" in value:
+            # Legacy embeds build-path information: fresh builds have different DLL bytes.
+            # Keep the original binary fingerprint; require the same pinned source and captured answers.
+            previous["generator"].pop("coreDllSha256")
+            value["generator"].pop("coreDllSha256")
+        if previous != value:
+            raise ValueError(f"CAPTURE_CHANGED: {path}")
+    else:
+        legacy.save(path, value)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--legacy-root", type=Path, default=legacy.LEGACY)
+    parser.add_argument("--data", type=Path)
+    parser.add_argument("--validate", action="store_true")
+    args = parser.parse_args()
+    args.cli, args.commit = None, legacy.FROZEN_COMMIT
+    args.data = args.data or args.legacy_root / "artifacts/sde-mutation-index-002"
+    work = Path(tempfile.mkdtemp(prefix="c1-combat-", dir=args.legacy_root / "artifacts"))
+    print(f"Raw capture: {work}", flush=True)
+    dotnet = args.legacy_root / ".tools/dotnet/dotnet.exe"
+    env = dict(os.environ, DOTNET_ROOT=str(dotnet.parent), DOTNET_NOLOGO="1", DOTNET_CLI_TELEMETRY_OPTOUT="1")
+    cli, commit = legacy.build(args, dotnet, env, work)
+    core = cli.parent / "NEngine.Core.dll"
+    adapter_project = Path(__file__).parents[1] / "legacy-combat/legacy-combat.csproj"
+    adapter_out = work / "adapter"
+    legacy.run([str(dotnet), "build", str(adapter_project), "-c", "Release", "-m:1",
+                f"-p:LegacyCore={core}", "--artifacts-path", str(adapter_out),
+                "-p:UseSharedCompilation=false"], ROOT, env)
+    adapter = adapter_out / "bin/legacy-combat/release/legacy-combat.dll"
+    skills, _, _, _, _, _ = legacy.tables(args.data)
+    manifest = legacy.read(args.data / "manifest.json")
+    if manifest["source"]["buildNumber"] != 3503375:
+        raise ValueError("Expected pinned SDE 3503375")
+    for config in legacy.read(Path(__file__).with_name("scenarios.json")):
+        case_id = config["id"]
+        directory = work / case_id
+        directory.mkdir()
+        participants = []
+        for pilot in config["pilots"]:
+            text = directory / f"{pilot['id']}.eft"
+            text.write_text(pilot["eft"], encoding="utf-8")
+            imported = json.loads(legacy.run([str(dotnet), str(cli), "sde-eft-import", "--data", str(args.data),
+                                             "--id", pilot["id"], "--text", str(text)], ROOT, env))
+            if imported["state"] != "converted":
+                raise ValueError(imported["issues"])
+            fit = imported["fit"]
+            fit["skills"] = skills
+            for item in fit["items"]:
+                item["active"] = True
+            participants.append({"id": pilot["id"], "team": pilot["id"], "fit": fit,
+                                 "position": {"x": pilot["x"], "y": 0, "z": 0},
+                                 "velocity": {"x": 0, "y": 0, "z": 0}, "lockDurationSeconds": 1,
+                                 "shieldFraction": pilot["shield"], "armorFraction": pilot["armor"],
+                                 "hullFraction": 1, "capacitorFraction": 1,
+                                 "supplies": {m["id"]: {"loaded": 100, "reserve": 0, "automaticReload": False}
+                                              for m in fit["items"] if m.get("chargeTypeId") is not None}})
+        request = {"id": case_id, "seed": 17, "horizonSeconds": 12, "participants": participants}
+        request_path, setup_path = directory / "request.json", directory / "setup.json"
+        legacy.save(request_path, request)
+        setup = {"locks": config["locks"], "observeAtUs": [0, 1000000, 4000000, 8000000, 12000000]}
+        legacy.save(setup_path, setup)
+        raw = legacy.run([str(dotnet), str(adapter), str(args.data), str(request_path), str(setup_path)], ROOT, env)
+        (directory / "raw.json").write_text(raw, encoding="utf-8")
+        captured = json.loads(raw)
+        case = {"schemaVersion": 1, "id": case_id, "group": config["group"],
+                "ruleset": "eve-sde-3503375-combat-slice-v1", "partition": 0,
+                "input": captured["input"], "observeAtUs": setup["observeAtUs"]}
+        # Semantic JSON hash is stable across indentation and platform newline differences.
+        case_hash = digest(json.dumps(case, sort_keys=True, separators=(",", ":")).encode())
+        evidence = {"request": request, "setup": setup, "capture": captured}
+        evidence_hash = digest(json.dumps(evidence, sort_keys=True, separators=(",", ":")).encode())
+        reference = {"case": case_id, "generator": {"tool": "legacy", "version": commit, "data": "3503375",
+                     "coreDllSha256": digest(core.read_bytes()), "sourceSha256": manifest["source"]["sha256"],
+                     "adapter": "tools/capture/legacy-combat/Program.cs",
+                     "scenarioSha256": case_hash, "evidenceSha256": evidence_hash},
+                     "items": {}, "stats": captured["stats"]}
+        (ROOT / "cases/combat").mkdir(exist_ok=True)
+        (ROOT / "cases/ref/legacy/combat-raw").mkdir(exist_ok=True)
+        write(ROOT / f"cases/combat/{case_id}.json", case, args.validate)
+        write(ROOT / f"cases/ref/legacy/{case_id}.json", reference, args.validate)
+        write(ROOT / f"cases/ref/legacy/combat-raw/{case_id}.json", evidence, args.validate)
+        print(f"{case_id}: {len(captured['stats'])} legacy observations; DLL {digest(core.read_bytes())}", flush=True)
+
+
+if __name__ == "__main__":
+    main()

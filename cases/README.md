@@ -22,6 +22,43 @@
   数量须在 0 到该组总数之间；超出最终角色放出上限或舰体带宽时报告装配问题，输出按 EFT 组顺序取可放出数量。
 - 需要 EFT 表达不了的输入（深渊变异、增效剂副作用、舰队加成）时，再加字段，先改本页。
 
+## 战斗案例 `cases/combat/<id>.json`（C1）
+
+`schemaVersion: 1`，`id` 与文件名相同，`group` 为场景报告分组；`ruleset` 固定为
+`eve-sde-3503375-combat-slice-v1`，`partition: 0` 表示当前单星系分区。
+`input` 是 `{ "seed": 17, "ships": [...] }`；`observeAtUs` 为从 0 开始严格递增的整数微秒时间。
+舰船稳定外部 `id` 和 `team` 在输入中保留；准入映射为分区内密集实体索引，不用索引作外部身份。
+本格式是已编译场景切片，不包含脚本、控制器或 World 身份/归属绑定；这些可经独立宿主投影接入，
+不改战斗参数。尚不声明跨分区、动态配装或完整 EVE 战斗支持。
+
+每艘舰包含位置/速度（`{x,y,z}`）、签名半径、锁定距离、受伤乘数、电容容量/回充秒数/初值、
+护盾回充秒数、三层防御 `{capacity,hitpoints,resonances}`、已完成的 `lockedTargets` 和 `modules`。
+抗性及伤害权重通道具名为 `em,explosive,kinetic,thermal`。模块采用现有 `CombatModuleInput`：
+`turret` 的伤害、周期微秒、射程、耗电、追踪、签名分辨率、失准、弹药/装填参数，或
+`localRepair` 的维修层、量及周期结束交付标记。不新增或推断机制，未知字段/版本拒绝。
+C1 仅静止舰船、预先完成锁定、常规炮台和本地装甲维修，观察在毁灭前结束。
+
+采集：`python tools/capture/combat/capture.py`；重现验证：加 `--validate`（不写既有文件）。
+可用 `--legacy-root` / `--data` 指定冻结仓库和 SDE 索引；使用同一 SDE 3503375。
+`tools/capture/combat/scenarios.json` 定义 EFT 和初始条件；脚本从固定提交
+`53ac75391ce1673a2fb591e676a351d10ef51c26` 构建未修改的旧引擎，调用实际 EFT 导入、
+`EveBattleAssembler`、`Simulation`，同时生成场景输入和 `cases/ref/legacy/<id>.json`。
+适配器只设置场景已完成锁定和激活状态，不实现公式。每例保留完整 all5 配装请求、设置、
+捕获输入、每次观察的数值和完整原始事件流于 `cases/ref/legacy/combat-raw/<id>.json`。
+生成器记录提交、SDE 与 DLL 指纹、适配器路径及场景/原始证据的规范 JSON SHA256；
+规范形式按对象键排序、紧凑分隔、保持数组顺序。`ne check` 校验证据与场景/参考值一致。
+旧引擎 DLL 带构建目录信息，跨目录重建指纹会变；`--validate` 输出新指纹，保留原始指纹，
+要求提交/SDE、全部场景、数值和原始证据一致，既有答案不被验证流程重写。
+
+战斗参考沿用 legacy 的 `items: {}` / `stats`；本批不需要公开公式参考，不改变 #134 的来源契约。
+`stats` 键为 `<timeUs>/ships/<id>/{shield,armor,hull,capacitor}`、
+`<timeUs>/modules/<ship>/<module>/{activations,readyAtUs,ammo,pendingDueUs}`（按模块种类），
+以及 `<timeUs>/events/<kind>` 的累计事件数。不存在的事件种类也写真实计数 0。
+每个观测值经现有容差与参考判定逻辑比对；缺失任一观测值不能算通过。
+`ne check` 保留总计，同时分别报告 static 和三个 combat 分组；`--case ID` 可单独执行，
+`--json` 保留 `verdicts/cases` 并增加 `staticVerdicts/combatGroups`。
+单船打靶是单艘开火舰加惰性靶舰；双船对射双向开火；维修对抗为两艘受伤舰同时本地维修和开火。
+
 ## 物品路径
 
 三方（Pyfa、旧引擎、新引擎）用同一套路径标识物品：
