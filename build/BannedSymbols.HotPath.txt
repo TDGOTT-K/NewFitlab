@@ -30,8 +30,7 @@ T:System.Guid;Non-deterministic. Ids come from Admission.
 T:System.Environment;Non-deterministic environment access is Host-only.
 T:System.Diagnostics.Stopwatch;Timing belongs to Host/bench code.
 T:System.HashCode;Randomized per process.
-T:System.Text.Json.JsonSerializer;JSON belongs to Host/Admission boundaries.
-T:System.Text.Json.JsonDocument;JSON belongs to Host/Admission boundaries.
+N:System.Text.Json;JSON belongs to Data/Host/Cli/Mcp serialization boundaries.
 T:System.Threading.Thread;Threading is owned by the kernel scheduler.
 M:System.Runtime.Intrinsics.X86.Fma.MultiplyAdd(System.Runtime.Intrinsics.Vector128{System.Double},System.Runtime.Intrinsics.Vector128{System.Double},System.Runtime.Intrinsics.Vector128{System.Double});FMA changes rounding.
 M:System.Double.Exp(System.Double);Platform libm differs across machines. Use DetMath.
