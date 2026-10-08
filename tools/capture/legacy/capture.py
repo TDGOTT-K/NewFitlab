@@ -172,7 +172,7 @@ def capture(case_path, args, cli, dotnet, env, work, generator, source_tables):
     for drone in fit["drones"]:
         path = native_paths["drone." + drone["id"]]
         active = drone_active.get(path, 0)
-        if not isinstance(active, int) or not 0 <= active <= group_counts[path]:
+        if type(active) is not int or not 0 <= active <= group_counts[path]:
             raise ValueError(f"DRONE_STATE: invalid active count at {path}")
         drone["deployed"] = group_members[path] < active
         group_members[path] += 1
