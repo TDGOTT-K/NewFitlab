@@ -1,0 +1,81 @@
+using System.Text.Json;
+using NEngine.Data.Export;
+using NEngine.Dogma.Fit;
+using Xunit;
+
+namespace NEngine.Engine.Tests;
+
+public sealed class StaticEffectCoverageTests
+{
+    [Theory]
+    [InlineData(21, EffectCoverageStatus.Implemented)]
+    [InlineData(16, EffectCoverageStatus.Implemented)]
+    [InlineData(132, EffectCoverageStatus.Implemented)] // Profile substitutes an actual attribute write.
+    [InlineData(11, EffectCoverageStatus.NoStaticAttributeEffect)]
+    [InlineData(4, EffectCoverageStatus.NoStaticAttributeEffect)]
+    [InlineData(6201, EffectCoverageStatus.NoStaticAttributeEffect)] // Existing explicit static exclusion.
+    [InlineData(6848, EffectCoverageStatus.Unimplemented)] // Runtime label hides attribute modifiers.
+    [InlineData(6719, EffectCoverageStatus.Unimplemented)] // PANIC includes source/recipient bonuses.
+    [InlineData(6732, EffectCoverageStatus.Unimplemented)]
+    [InlineData(6753, EffectCoverageStatus.Unimplemented)]
+    [InlineData(9, EffectCoverageStatus.Unimplemented)] // Category alone does not establish attribute-free status.
+    [InlineData(1022, EffectCoverageStatus.Unimplemented)] // Starbase effect without static implementation.
+    public void StaticStatusUsesAttributeEvidence(int id, EffectCoverageStatus expected)
+    {
+        var effect = Shared.Data.Effect(id);
+        var category = EffectCoverage.Classify(Shared.Data, effect, out var detail);
+        Assert.Equal(expected, StaticEffectCoverage.Classify(Shared.Data, effect, category, detail, out var reason));
+        Assert.False(string.IsNullOrWhiteSpace(reason));
+    }
+
+    [Fact]
+    public void ScopeIncludesAllPublishedTypesEvenWhenTheyHaveNoEffects()
+    {
+        int[] categories = [6, 7, 8, 18, 20, 23, 32, 65, 66];
+        var expected = Shared.Data.Types.ToArray().Where(t => t.Published && categories.Contains(t.CategoryId));
+        var types = StaticEffectCoverage.Types(Shared.Data);
+        Assert.Equal(7475, types.Count);
+        Assert.Equal(expected.Select(t => new EffectCoverageType(t.TypeId, t.CategoryId)), types);
+        Assert.Contains(expected, t => t.EffectCount == 0);
+        foreach (var type in Shared.Data.Types)
+            Assert.Equal(type.Published && categories.Contains(type.CategoryId), EffectCoverage.Includes(type));
+        Assert.Contains(types, t => t.TypeId == 12235); // Starbase control tower.
+        Assert.Contains(types, t => t.TypeId == 15457); // Booster shares Implant category 20.
+    }
+
+    [Fact]
+    public void OrderingUsesDescendingReferenceCountAndEffectIdTies()
+    {
+        EffectCoverageEntry[] entries =
+        [
+            new(30, "three", EffectCoverageCategory.Gap, "unknown", [3, 1, 2]),
+            new(20, "two", EffectCoverageCategory.Gap, "unknown", [2, 1]),
+            new(10, "one", EffectCoverageCategory.Gap, "unknown", [4, 3]),
+        ];
+        using var stream = new MemoryStream();
+        EffectCoverageJson.Write(stream, Shared.Data, entries, [], []);
+        using var json = JsonDocument.Parse(stream.ToArray());
+        var effects = json.RootElement.GetProperty("effects").EnumerateArray().ToArray();
+        Assert.Equal(new[] { 30, 10, 20 }, effects.Select(e => e.GetProperty("effectId").GetInt32()));
+        Assert.Equal(new[] { 1, 2, 3 }, effects[0].GetProperty("typeIds").EnumerateArray().Select(e => e.GetInt32()));
+    }
+
+    [Fact]
+    public void CommittedInventoryIsFreshAndChangedOrTruncatedInventoriesFail()
+    {
+        var root = Path.GetFullPath("../../../../..", AppContext.BaseDirectory);
+        var path = Path.Combine(root, "data/effects-coverage.json");
+        var entries = EffectCoverage.Generate(Shared.Data);
+        var types = StaticEffectCoverage.Types(Shared.Data);
+        var scope = StaticEffectCoverage.Scope;
+        using var inventory = File.OpenRead(path);
+        Assert.True(EffectCoverageJson.IsFresh(inventory, Shared.Data, entries, types, scope));
+        inventory.Position = 0;
+        Assert.False(EffectCoverageJson.IsFresh(inventory, Shared.Data,
+            entries.Select(e => e with { Reason = "stale reason" }).ToArray(), types, scope));
+        using var empty = new MemoryStream();
+        Assert.False(EffectCoverageJson.IsFresh(empty, Shared.Data, entries, types, scope));
+        using var trailing = new MemoryStream([.. File.ReadAllBytes(path), 32]);
+        Assert.False(EffectCoverageJson.IsFresh(trailing, Shared.Data, entries, types, scope));
+    }
+}

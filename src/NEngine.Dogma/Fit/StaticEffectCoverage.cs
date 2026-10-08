@@ -1,0 +1,68 @@
+using System.Collections.Generic;
+using NEngine.Data;
+using NEngine.Data.Export;
+
+namespace NEngine.Dogma.Fit;
+
+/// <summary>S1 static attribute coverage, distinct from the compiler's runtime exclusions.</summary>
+public static class StaticEffectCoverage
+{
+    /// <summary>Pinned SDE category names; #136 scope decision, not gameplay admission rules.</summary>
+    public static IReadOnlyList<EffectCoverageScope> Scope { get; } =
+    [
+        new(6, "Ship", true, "S1 ships"),
+        new(7, "Module", true, "S1 modules"),
+        new(8, "Charge", true, "S1 charges"),
+        new(16, "Skill", false, "section 5 historical inventory; not in the explicit S1 fitting class list"),
+        new(18, "Drone", true, "S1 drones"),
+        new(20, "Implant", true, "S1 implants and boosters (group 303) share category 20"),
+        new(22, "Deployable", false, "non-fitting deployable/world objects outside S1 building fits"),
+        new(23, "Starbase", true, "S1 buildings, including control towers and starbase fitting types"),
+        new(32, "Subsystem", true, "S1 subsystems"),
+        new(40, "Sovereignty Structures", false, "non-fitting deployable/world objects outside S1 building fits"),
+        new(46, "Orbitals", false, "non-fitting deployable/world objects outside S1 building fits"),
+        new(65, "Structure", true, "S1 Upwell structures"),
+        new(66, "Structure Module", true, "S1 structure modules"),
+        new(87, "Fighter", false, "section 5 historical inventory; not in the explicit S1 fitting class list"),
+    ];
+
+    public static EffectCoverageStatus Classify(StaticData data, in EffectDef effect,
+        EffectCoverageCategory category, string detail, out string reason)
+    {
+        reason = detail;
+        if (category is EffectCoverageCategory.Generic or EffectCoverageCategory.Handler)
+            return EffectCoverageStatus.Implemented;
+        // skillEffect is a substitution, not an attribute-free marker (SDE writes skillLevel).
+        if (category == EffectCoverageCategory.Marker && effect.EffectId == 132)
+            return EffectCoverageStatus.Implemented;
+        if (category == EffectCoverageCategory.Marker)
+            return EffectCoverageStatus.NoStaticAttributeEffect;
+        if (category == EffectCoverageCategory.Gap)
+            return EffectCoverageStatus.Unimplemented;
+
+        foreach (var modifier in data.Modifiers(effect))
+        {
+            if (modifier.Func == ModifierFunc.EffectStopper) continue;
+            reason = $"attribute modifier {modifier.ModifyingAttributeId} -> {modifier.ModifiedAttributeId} "
+                + $"in {modifier.Domain} domain is excluded from static fitting; {detail}";
+            return EffectCoverageStatus.Unimplemented;
+        }
+        // Only explicit action-only exclusions establish absence of static attribute transformations.
+        // Target/area/dungeon category alone says nothing about recipient attributes.
+        if (effect.EffectId is 4 or 26 or 27 or 4936 or 5275 or 48 or 38 or 101 or 103 or 104 or 127
+            or 2971 or 6443 or 6472 or 6473 or 6474 or 6485 or 55 or 3380 or 3793 or 4921 or 6208
+            or 12126 or 6201 or 7120 or 8093 or 8364)
+            return EffectCoverageStatus.NoStaticAttributeEffect;
+        reason = "no static attribute implementation established for this runtime exclusion; " + detail;
+        return EffectCoverageStatus.Unimplemented;
+    }
+
+    public static IReadOnlyList<EffectCoverageType> Types(StaticData data)
+    {
+        var types = new List<EffectCoverageType>();
+        foreach (var type in data.Types)
+            if (EffectCoverage.Includes(type)) types.Add(new(type.TypeId, type.CategoryId));
+        types.Sort((a, b) => a.TypeId.CompareTo(b.TypeId));
+        return types;
+    }
+}
