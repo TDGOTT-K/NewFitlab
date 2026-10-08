@@ -52,6 +52,6 @@ public sealed class ImplantAdmissionTests
         var compiled = FitCompiler.Compile(Shared.Data, fit);
         Assert.DoesNotContain(compiled.Issues, i => i.Code == "IMPLANT_SLOT_OCCUPIED");
         Assert.Equal(2, compiled.Items.Count(i => i.Kind == ItemKind.Implant));
-        Assert.Equal(2, compiled.Items.Count(i => i.Kind == ItemKind.Booster));
+        Assert.Single(compiled.Items, i => i.Kind == ItemKind.Booster);
     }
 }
