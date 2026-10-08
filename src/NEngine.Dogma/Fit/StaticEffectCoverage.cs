@@ -118,6 +118,19 @@ public static class StaticEffectCoverage
                 + "recipient capacitor delivery, distance application and lifecycle remain unimplemented C8";
             return EffectCoverageStatus.NoStaticAttributeEffect;
         }
+        // #177: complete pinned 15-bearer audit and loaded, legal paired source captures for every type.
+        if (effect.EffectId == 8037)
+        {
+            reason = "SDE 3503375 ChainLightning has no modifierInfo; discharge 6, duration 51 and range 54 "
+                + "bind activation parameters, not attribute transformations; all 15 published references "
+                + "are default group4060 modules; Pyfa Effect8037 inherits BaseEffect.handler and frozen "
+                + "legacy EveVorton validates/projects final source parameters without static writes; "
+                + "loaded online/active controls on the three eligible hulls preserve source attributes, "
+                + "including independent charge 596/804, skill 8034/8035/8036/8039/8041/8042/8044/8045/8046/8065 "
+                + "and hull 8048/8053/8054/8056 modifiers; target damage/application and arcs remain "
+                + "unimplemented; existing exclusions of unsupported total damage remain unchanged";
+            return EffectCoverageStatus.NoStaticAttributeEffect;
+        }
         // Complete SDE 3503375 dogmaEffects: debuffLance is offensive/active, with no modifierInfo.
         // Its only attribute bindings are capacitorNeed (6) and duration (73), both activation inputs.
         // Type descriptions place damage, capacitor waves, recipient debuffs and self restrictions after firing.

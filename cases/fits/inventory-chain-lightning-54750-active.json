@@ -1,0 +1,9 @@
+{
+  "id": "inventory-chain-lightning-54750-active",
+  "source": "issue #177 effect8037 loaded source control; no receiver",
+  "eft": "[Thunderchild, ChainLightning source control]\nLarge Vorton Projector I, GalvaSurge Condenser Pack L",
+  "skills": "all5",
+  "states": {
+    "high:0": "active"
+  }
+}
