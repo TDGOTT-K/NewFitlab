@@ -218,6 +218,7 @@
     "calibration.total": 400.0,
     "cap.capacity": 3125.0,
     "cap.recharge_s": 854.2968750000002,
+    "cap.recharge_peak_gj_s": 9.144947416552352,
     "shield.recharge_peak_hp_s": 122.43459475293382,
     "speed.max": 187.5,
     "align_s": 8.211194787708253,

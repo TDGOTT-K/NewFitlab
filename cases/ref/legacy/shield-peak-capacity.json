@@ -557,6 +557,7 @@
     "ehp.omni": 33090.21820971769,
     "cap.capacity": 3125.0,
     "cap.recharge_s": 468.75,
+    "cap.recharge_peak_gj_s": 16.666666666666668,
     "shield.recharge_peak_hp_s": 27.723214285714285,
     "speed.max": 187.5,
     "align_s": 8.211194787708253,
