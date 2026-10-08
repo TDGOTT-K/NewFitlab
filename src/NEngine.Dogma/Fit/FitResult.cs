@@ -19,6 +19,14 @@ public sealed record FitIssue(IssueSeverity Severity, string Code, string? Path,
         => new(IssueSeverity.Error, "RIG_SIZE_MISMATCH", path,
             FormattableString.Invariant($"rig {rig}: size {rigSize}, hull {hull}: size {hullSize}"));
 
+    internal static FitIssue ChargeGroup(string path, int module, int charge, int group)
+        => new(IssueSeverity.Error, "CHARGE_GROUP_MISMATCH", path,
+            FormattableString.Invariant($"module {module} does not support charge {charge}: group {group}"));
+
+    internal static FitIssue ChargeSize(string path, int module, double moduleSize, int charge, double chargeSize)
+        => new(IssueSeverity.Error, "CHARGE_SIZE_MISMATCH", path,
+            FormattableString.Invariant($"charge {charge}: size {chargeSize}, module {module}: size {moduleSize}"));
+
     /// <summary>Keep identity and both levels in the existing message field without changing the issue shape.</summary>
     internal static FitIssue MissingSkill(FitItem item, SkillRequirement requirement, string name, int actual)
         => new(IssueSeverity.Warning, "SKILL_REQUIREMENT", item.Path,

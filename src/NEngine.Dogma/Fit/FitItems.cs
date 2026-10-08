@@ -43,9 +43,12 @@ internal static class FitItems
             // Admission errors follow module input order, before skill/effect issues.
             if (!FitRigSizes.Admit(data, fit.HullTypeId, m.TypeId, path, issues)) continue;
             var module = items.Count;
-            Add(items, data, ItemKind.Module, m.TypeId, path, m.State, m.ChargeTypeId is null ? -1 : module + 1, 0);
-            if (m.ChargeTypeId is { } charge)
-                Add(items, data, ItemKind.Charge, charge, path + "/charge", m.State, module, 0);
+            var loaded = m.ChargeTypeId is { } charge
+                && FitCharges.Admit(data, m.TypeId, charge, path + "/charge", issues);
+            // Rejected charges leave their module unloaded; later instances still have dense indexes.
+            Add(items, data, ItemKind.Module, m.TypeId, path, m.State, loaded ? module + 1 : -1, 0);
+            if (loaded)
+                Add(items, data, ItemKind.Charge, m.ChargeTypeId!.Value, path + "/charge", m.State, module, 0);
         }
         foreach (var d in fit.Drones)
             Add(items, data, ItemKind.Drone, d.TypeId, $"drone:{d.Index}",
