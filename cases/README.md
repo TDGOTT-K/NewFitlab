@@ -145,6 +145,8 @@ Pyfa v2.68.0 的 `fit.ship.getModifiedItemAttr("droneCapacity"/"droneBandwidth")
 以属性 3124 对最终舰体 1271 作百分比修饰；283 不变。SDE 还包含进攻子系统的容量加法效果
 3797 / 3799；本批采用常规模块的单一带宽修饰，不涉及叠加争议、准入、放出或伤害行为。
 既有输入、参考字段与数值不重生成，未指定模块状态仍默认 online，无人机仍默认收回。
+合入 #94 后，仅此六例双参考用 `--warp-speed` 重新采集以加入 `warp.speed_au_s`；
+与原 #95 参考逐字段精确比对，物品属性、生成器信息与全部既有统计量保持不变。
 
 电容峰值参考直接读取 Pyfa v2.68.0 `Fit.calculateCapRecharge()` 的默认峰值输出；
 `eos/saveddata/fit.py` 的 `Fit.PEAK_RECHARGE=0.25`，公式为

@@ -242,6 +242,7 @@
     "ehp.thermal": 9296.247129735935,
     "ehp.kinetic": 9869.163796402603,
     "ehp.explosive": 9259.121061359867,
+    "warp.speed_au_s": 4.0,
     "repair.armor_hp_s": 0.0,
     "repair.shield_hp_s": 0.0
   }

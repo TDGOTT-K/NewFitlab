@@ -614,6 +614,7 @@
     }
   },
   "stats": {
+    "warp.speed_au_s": 4.0,
     "cpu.used": 30.0,
     "cpu.total": 375.0,
     "pg.used": 1.0,
