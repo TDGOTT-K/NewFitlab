@@ -3,6 +3,8 @@ using System.Text.Json.Serialization;
 using System.Text.Json.Serialization.Metadata;
 using NEngine.Rules.Eve.Combat.Admission;
 using NEngine.Rules.Eve.Combat;
+using NEngine.Data;
+using NEngine.Dogma.Fit;
 
 namespace NEngine.Host;
 
@@ -34,28 +36,41 @@ public sealed record CombatCase(int SchemaVersion, string Id, string Group, stri
     {
         var result = JsonSerializer.Deserialize<CombatCase>(File.ReadAllText(path), JsonOptions)
             ?? throw new InvalidDataException("Missing combat scenario.");
-        if (result.SchemaVersion != 1 || result.Ruleset != "eve-sde-3503375-combat-slice-v1"
+        if (result.SchemaVersion is not (1 or 2) || result.Ruleset != "eve-sde-3503375-combat-slice-v1"
             || result.Partition != 0 || result.Id != Path.GetFileNameWithoutExtension(path)
             || result.ObserveAtUs.Length == 0 || result.ObserveAtUs[0] != 0
+            || (result.SchemaVersion == 2 && result.ObserveAtUs.Length != 1)
+            || (result.SchemaVersion == 1 && result.Input.Ships.Any(s => s.MotionEft is not null))
             || result.ObserveAtUs.Zip(result.ObserveAtUs.Skip(1)).Any(p => p.First >= p.Second))
             throw new InvalidDataException("Invalid combat case envelope.");
         return result;
     }
 }
 
-// The wire schema excludes live CompiledFit/Motion objects; C1 captures stationary, settled capabilities.
+// The wire schema excludes live CompiledFit objects; C2 carries EFT for existing motion admission.
 public sealed record CombatCaseInput(ulong Seed, CombatCaseShip[] Ships)
 {
-    public CombatScenario Scenario() => new(Seed, Ships.Select(s => s.Input()).ToArray());
+    public CombatScenario Scenario(StaticData? data = null) => new(Seed, Ships.Select(s => s.Input(data)).ToArray());
 }
 
 public sealed record CombatCaseShip(string Id, string Team, Vec3 Position, Vec3 Velocity,
     double SignatureRadius, double LockRange, double DamageTakenMultiplier,
     double CapacitorCapacity, double CapacitorRechargeSeconds, double Capacitor,
     double ShieldRechargeSeconds, CombatLayerInput Shield, CombatLayerInput Armor, CombatLayerInput Hull,
-    string[] LockedTargets, CombatModuleInput[] Modules)
+    string[] LockedTargets, CombatModuleInput[] Modules, string? MotionEft = null)
 {
-    public CombatShipInput Input() => new(Id, Team, Position, Velocity, SignatureRadius, LockRange,
+    public CombatShipInput Input(StaticData? data = null) => new(
+        Id, Team, Position, Velocity, SignatureRadius, LockRange,
         DamageTakenMultiplier, CapacitorCapacity, CapacitorRechargeSeconds, Capacitor, ShieldRechargeSeconds,
-        Shield, Armor, Hull, LockedTargets, Modules);
+        Shield, Armor, Hull, LockedTargets, Modules, Motion(data));
+
+    private CombatMotionInput? Motion(StaticData? data)
+    {
+        if (MotionEft is null) return null;
+        var parsed = Eft.Parse(data ?? throw new InvalidDataException("Motion fitting requires static data."),
+            MotionEft, SkillProfile.AllFive);
+        if (parsed.Fit is null || parsed.Errors.Count != 0)
+            throw new InvalidDataException(string.Join("; ", parsed.Errors));
+        return new(FitCompiler.Compile(data, parsed.Fit), Vec3.Zero);
+    }
 }

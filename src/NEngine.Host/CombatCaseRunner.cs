@@ -5,16 +5,17 @@ using NEngine.Rules.Eve.Combat.Capacitor;
 using NEngine.Rules.Eve.Combat.Defense;
 using NEngine.Rules.Eve.Combat.Repairs;
 using NEngine.Rules.Eve.Combat.Turrets;
+using NEngine.Data;
 
 namespace NEngine.Host;
 
 /// <summary>Cold projection of existing combat APIs. Does not introduce combat mechanics.</summary>
 public static class CombatCaseRunner
 {
-    public static IReadOnlyDictionary<string, double> Run(CombatCase scenario)
+    public static IReadOnlyDictionary<string, double> Run(CombatCase scenario, StaticData? data = null)
     {
         var eventKinds = CombatEventObservations.Kinds(scenario.SchemaVersion);
-        var admitted = CombatAdmission.Compile(scenario.Input.Scenario());
+        var admitted = CombatAdmission.Compile(scenario.Input.Scenario(data));
         var session = admitted.Value
             ?? throw new InvalidDataException($"{admitted.Error}: {admitted.Location}");
         var definition = session.Definition;
@@ -25,6 +26,7 @@ public static class CombatCaseRunner
         var repairs = simulation.Api<RepairApi>(EveModules.Id(EveModule.Repairs));
         var result = new SortedDictionary<string, double>(StringComparer.Ordinal);
         var eventCounts = new Dictionary<string, int>(StringComparer.Ordinal);
+        var shotCounts = new Dictionary<int, long>();
         foreach (var time in scenario.ObserveAtUs)
         {
             simulation.AdvanceTo(time);
@@ -32,6 +34,8 @@ public static class CombatCaseRunner
             {
                 var kind = ((EveEvent)e.Code).ToString();
                 eventCounts[kind] = eventCounts.GetValueOrDefault(kind) + 1;
+                if (scenario.SchemaVersion == 2 && e.Code == (int)EveEvent.TurretResolved)
+                    CombatShotObservations.Project(definition, e, shotCounts, result);
             }
             var prefix = time.ToString(System.Globalization.CultureInfo.InvariantCulture) + "/";
             CombatEventObservations.Project(eventKinds, prefix, eventCounts, result);

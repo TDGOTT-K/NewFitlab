@@ -7,6 +7,7 @@ public static class CombatEventObservations
     public static IReadOnlyList<string> Kinds(int schemaVersion) => schemaVersion switch
     {
         1 => Version1,
+        2 => Version1,
         _ => throw new InvalidDataException("Unsupported combat observation schema."),
     };
 
