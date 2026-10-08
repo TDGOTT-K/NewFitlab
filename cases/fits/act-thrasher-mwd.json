@@ -1,7 +1,7 @@
 {
   "id": "act-thrasher-mwd",
   "source": "handwritten: active/overload module states",
-  "eft": "[Thrasher, act]\nDamage Control II\nGyrostabilizer II\nGyrostabilizer II\n\n5MN Microwarpdrive II\nMedium Shield Extender II\nMultispectrum Shield Hardener II\n\n280mm Howitzer Artillery II,Republic Fleet Phased Plasma S\n280mm Howitzer Artillery II,Republic Fleet Phased Plasma S\n280mm Howitzer Artillery II,Republic Fleet Phased Plasma S\n280mm Howitzer Artillery II,Republic Fleet Phased Plasma S\n\nSmall Core Defense Field Extender I\nSmall Core Defense Field Extender I\nSmall Core Defense Field Extender I",
+  "eft": "[Thrasher, act]\nDamage Control II\nGyrostabilizer II\n\n5MN Microwarpdrive II\nMedium Shield Extender II\nMultispectrum Shield Hardener II\n\n280mm Howitzer Artillery II,Republic Fleet Phased Plasma S\n280mm Howitzer Artillery II,Republic Fleet Phased Plasma S\n280mm Howitzer Artillery II,Republic Fleet Phased Plasma S\n280mm Howitzer Artillery II,Republic Fleet Phased Plasma S\n\nSmall Core Defense Field Extender I\nSmall Core Defense Field Extender I\nSmall Core Defense Field Extender I",
   "skills": "all5",
   "states": {
     "med:0": "active",

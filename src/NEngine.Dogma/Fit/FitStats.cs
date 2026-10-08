@@ -1,7 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Globalization;
-using System.Linq;
 
 namespace NEngine.Dogma.Fit;
 
@@ -20,9 +18,6 @@ internal static class FitStats
     ];
 
     private static readonly string[] DamageTypes = ["em", "thermal", "kinetic", "explosive"];
-
-    private static readonly (string Rack, int SlotsAttribute)[] Racks =
-        [("low", 12), ("med", 13), ("high", 14), ("rig", 1137), ("sub", 1367)];
 
     public static Dictionary<string, double> Compute(CompiledFit fit,
         IReadOnlyDictionary<string, Dictionary<int, double>> items)
@@ -74,14 +69,6 @@ internal static class FitStats
         Over("CPU_OVERLOAD", Sum(fit, items, Cpu, true), CpuOutput);
         Over("POWER_OVERLOAD", Sum(fit, items, Power, true), PowerOutput);
         Over("CALIBRATION_OVERLOAD", Sum(fit, items, UpgradeCost, false), UpgradeCapacity);
-        foreach (var (rack, attribute) in Racks)
-        {
-            var slots = (int)ship.GetValueOrDefault(attribute);
-            foreach (var item in fit.Items.Where(i => i.Kind == ItemKind.Module && i.Path!.StartsWith(rack + ":",
-                         StringComparison.Ordinal)))
-                if (int.Parse(item.Path![(rack.Length + 1)..], CultureInfo.InvariantCulture) >= slots)
-                    issues.Add(new(IssueSeverity.Error, "SLOT_OVERFLOW", item.Path, $"hull has {slots} {rack} slots"));
-        }
     }
 
     private static double Sum(CompiledFit fit, IReadOnlyDictionary<string, Dictionary<int, double>> items,

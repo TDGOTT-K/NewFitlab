@@ -32,15 +32,17 @@ internal static class FitItems
     /// published skill, then the default tactical mode. The order is fixed so programs are reproducible.</summary>
     public static List<FitItem> Build(StaticData data, FitInput fit, List<FitIssue> issues)
     {
+        var slots = FitSlots.Resolve(data, fit, issues);
         var items = new List<FitItem>();
         Add(items, data, ItemKind.Character, CharacterType, "char", ModuleState.Online, -1, 0);
         Add(items, data, ItemKind.Hull, fit.HullTypeId, "ship", ModuleState.Online, -1, 0);
         foreach (var m in fit.Modules)
         {
+            if (m.Index >= slots[(int)m.Rack]) continue;
             var path = FitInput.Path(m);
             // Reject before allocating either the module or its attached charge.
             // Input rack indexes retain gaps; accepted instance indexes remain dense.
-            // Admission errors follow module input order, before skill/effect issues.
+            // Remaining admission errors follow input order, after rack-first overflow diagnostics.
             if (!FitRigSizes.Admit(data, fit.HullTypeId, m.TypeId, path, issues)) continue;
             var module = items.Count;
             var loaded = m.ChargeTypeId is { } charge
