@@ -1,0 +1,13 @@
+{
+  "id": "turret-omen-active",
+  "source": "#58 complete variant of kb-2006; zkillboard_inferred_fit, kb-representative-fits-v1, https://zkillboard.com/fits/detail/e528a58b2e5c1b40/",
+  "eft": "[Omen, Kup Chaser's Omen]\nCapacitor Power Relay II\nDamage Control II\nHeat Sink II\nHeat Sink II\nHeat Sink II\nNanofiber Internal Structure II\n\n10MN Monopropellant Enduring Afterburner\nLarge Shield Extender II\nMultispectrum Shield Hardener II\n\nFocused Medium Pulse Laser II,Conflagration M\nFocused Medium Pulse Laser II,Conflagration M\nFocused Medium Pulse Laser II,Conflagration M\nFocused Medium Pulse Laser II,Conflagration M\nFocused Medium Pulse Laser II,Conflagration M\n\nMedium Capacitor Control Circuit I\nMedium Core Defense Field Extender I\nMedium EM Shield Reinforcer I",
+  "skills": "all5",
+  "states": {
+    "high:0": "active",
+    "high:1": "active",
+    "high:2": "active",
+    "high:3": "active",
+    "high:4": "active"
+  }
+}

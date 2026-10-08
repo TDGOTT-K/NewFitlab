@@ -636,6 +636,8 @@
     "resist.hull.em": 0.32999999999999996,
     "resist.hull.thermal": 0.32999999999999996,
     "resist.hull.kinetic": 0.32999999999999996,
-    "resist.hull.explosive": 0.32999999999999996
+    "resist.hull.explosive": 0.32999999999999996,
+    "dps.turret": 0.0,
+    "volley.turret": 0.0
   }
 }

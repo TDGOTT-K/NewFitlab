@@ -193,6 +193,11 @@ def stats(fit):
               "speed.max": fit.maxSpeed, "align_s": fit.alignTime, "signature": get("signatureRadius"),
               "lock.range": fit.maxTargetRange, "lock.scanres": get("scanResolution"),
               "lock.max_targets": fit.maxTargets}
+    turrets = [m for m in fit.modules if m.item.group.ID in (53, 55, 74) and m.charge is not None]
+    for module in turrets:
+        module.forceReload = False  # Initial-cycle output, not sustained damage with reload.
+    result["dps.turret"] = sum(m.getDps().total for m in turrets)
+    result["volley.turret"] = sum(m.getVolley().total for m in turrets)
     for layer, hp in fit.hp.items():
         result[f"hp.{layer}"] = hp
         prefix = "" if layer == "hull" else layer

@@ -713,6 +713,8 @@
     "lock.range": 88250.0,
     "lock.scanres": 178.75,
     "lock.max_targets": 7.0,
+    "dps.turret": 0.0,
+    "volley.turret": 0.0,
     "hp.shield": 5468.75,
     "resist.shield.em": 0.0,
     "resist.shield.thermal": 0.19999999999999996,
