@@ -1,0 +1,7 @@
+{
+  "id": "ehp-resist-stacking",
+  "source": "issue #64 complete-input same-type active resist stacking coverage",
+  "eft": "[Rifter, EHP resist stacking]\nDamage Control II\n\nEM Shield Hardener II\nEM Shield Hardener II\nEM Shield Hardener II",
+  "skills": "all5",
+  "states": { "med:0": "active", "med:1": "active", "med:2": "active" }
+}

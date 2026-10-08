@@ -139,8 +139,8 @@ def capture(case_path, args, cli, dotnet, env, work, generator, source_tables):
     text = directory / "source.eft"
     text.write_text(case["eft"], encoding="utf-8")
 
-    def command(name, *options):
-        output = directory / (name + ".json")
+    def command(name, *options, capture_name=None):
+        output = directory / ((capture_name or name) + ".json")
         if args.reuse_capture:
             previous = args.reuse_capture / case["id"]
             cached = previous / output.name
@@ -219,6 +219,18 @@ def capture(case_path, args, cli, dotnet, env, work, generator, source_tables):
     stats.update(weapon_output(analysis, modules, turrets, "turret"))
     stats.update(weapon_output(analysis, modules, launchers, "missile"))
     stats.update(drone_output(analysis, fit["drones"]))
+    # Frozen ShipMetrics.Analyze sums Layer.EffectiveHitpoints under context.IncomingDamage.
+    # Supply named components: the legacy record's positional order differs from the case order.
+    for damage in ("em", "thermal", "kinetic", "explosive"):
+        profile_path = directory / f"metrics-ehp-{damage}.json"
+        save(profile_path, {"reactiveArmorMode": "initial", "incomingDamage":
+                            {d: int(d == damage) for d in ("em", "thermal", "kinetic", "explosive")}})
+        profile = command("sde-fit", "--fit", fit_path, "--metrics", profile_path,
+                          capture_name=f"sde-fit-ehp-{damage}")
+        reading = profile["metricReadouts"]["readings"]["defense.effectiveHitpoints"]
+        if reading["state"] != "available":
+            raise ValueError(f"EHP_UNAVAILABLE: {damage}: {reading}")
+        stats[f"ehp.{damage}"] = float(reading["value"])
     reference = {"case": case["id"], "generator": generator, "items": items, "stats": stats}
     unsupported = [m["id"] for m in modules.values()
                    if m["id"] in analysis["weapons"] and m["typeId"] not in turrets | launchers]

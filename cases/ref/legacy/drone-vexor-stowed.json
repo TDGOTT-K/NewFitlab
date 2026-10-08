@@ -681,6 +681,10 @@
     "volley.missile": 0.0,
     "dps.drone": 0.0,
     "volley.drone": 0.0,
+    "ehp.em": 10106.34328358209,
+    "ehp.thermal": 9296.247129735935,
+    "ehp.kinetic": 9869.163796402603,
+    "ehp.explosive": 9259.121061359867,
     "dps.total": 0.0,
     "volley.total": 0.0
   }

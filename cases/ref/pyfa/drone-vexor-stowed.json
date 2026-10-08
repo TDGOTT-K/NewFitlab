@@ -262,6 +262,10 @@
     "resist.hull.thermal": 0.32999999999999996,
     "resist.hull.kinetic": 0.32999999999999996,
     "resist.hull.explosive": 0.32999999999999996,
-    "ehp.omni": 9331.598711423725
+    "ehp.omni": 9331.598711423725,
+    "ehp.em": 10106.34328358209,
+    "ehp.thermal": 9296.247129735935,
+    "ehp.kinetic": 9869.163796402603,
+    "ehp.explosive": 9259.121061359867
   }
 }

@@ -651,7 +651,11 @@
     "dps.missile": 0.0,
     "volley.missile": 0.0,
     "dps.drone": 148.49999999999997,
-    "volley.drone": 593.9999999999999
+    "volley.drone": 593.9999999999999,
+    "ehp.em": 10106.34328358209,
+    "ehp.thermal": 9296.247129735935,
+    "ehp.kinetic": 9869.163796402603,
+    "ehp.explosive": 9259.121061359867
   },
   "comparisonExclusions": {
     "dps.total": "unsupported damage components: eft-2",
