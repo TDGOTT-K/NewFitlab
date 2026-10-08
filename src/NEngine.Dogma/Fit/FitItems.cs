@@ -54,14 +54,11 @@ internal static class FitItems
             if (loaded)
                 Add(items, data, ItemKind.Charge, m.ChargeTypeId!.Value, path + "/charge", m.State, module, 0);
         }
-        foreach (var d in fit.Drones)
+        var droneAdmission = new FitDroneAdmission();
+        for (var i = 0; i < fit.Drones.Count; i++)
         {
-            if (d.Count < 0 || d.Active < 0 || d.Active > d.Count)
-            {
-                issues.Add(new(IssueSeverity.Error, "DRONE_ACTIVE_COUNT", $"drone:{d.Index}",
-                    $"requested {d.Active} active of {d.Count} drones"));
-                continue;
-            }
+            if (!droneAdmission.Admit(fit, i, issues)) continue;
+            var d = fit.Drones[i];
             Add(items, data, ItemKind.Drone, d.TypeId, $"drone:{d.Index}",
                 d.Active > 0 ? ModuleState.Active : ModuleState.Online, -1, 0, activeDrones: d.Active);
         }
