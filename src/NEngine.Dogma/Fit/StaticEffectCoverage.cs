@@ -92,6 +92,21 @@ public static class StaticEffectCoverage
                 + "no barrage damage formula or runtime attack support is added";
             return EffectCoverageStatus.NoStaticAttributeEffect;
         }
+        // #178: all 12 bearers and 14 genuine online/active source pairs; no recipient simulation.
+        if (effect.EffectId == 6714)
+        {
+            reason = "SDE 3503375 ECMBurstJammer has no modifierInfo; discharge 6, duration 73 and radius 142 "
+                + "bind source activation parameters, resistance 2253 binds the recipient; "
+                + "all 11 published references are default group80 modules, with one unpublished bearer; "
+                + "actual Pyfa Effect6714 returns outside projected context, while frozen legacy "
+                + "EveBurstJammer validates final source parameters without attribute writes; "
+                + "genuine online/active captures of every published variant and skill/hull/rig/implant "
+                + "controls preserve fitted source attributes and statistics; separate generic effects "
+                + "1318/2491/2492/1434/2812/4799 provide source bonuses, 3182 supplies overload strength "
+                + "and 6660 writes fitted bubble immunity; area ECM recipients and lock breaking remain "
+                + "unimplemented C7, and the source cycle is not a recipient jam duration";
+            return EffectCoverageStatus.NoStaticAttributeEffect;
+        }
         // #156: complete pinned records, actual source/projected dispatch and paired static captures.
         if (effect.EffectId is 6188 or 6186)
         {

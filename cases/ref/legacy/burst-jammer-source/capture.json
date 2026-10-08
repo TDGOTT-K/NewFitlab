@@ -1,0 +1,41 @@
+{
+  "generator": {
+    "tool": "legacy",
+    "version": "53ac75391ce1673a2fb591e676a351d10ef51c26",
+    "data": "3503375",
+    "coreDllSha256": "92c8ad35157f3ffa211d9bc1c487766898cb7fb77fc996a71108fc63e7ddc0da",
+    "sourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+    "reactiveArmorMode": "initial"
+  },
+  "successes": [
+    "inventory-burst-jammer-20581-active",
+    "inventory-burst-jammer-20581-online",
+    "inventory-burst-jammer-2117-active",
+    "inventory-burst-jammer-2117-online",
+    "inventory-burst-jammer-40690-active",
+    "inventory-burst-jammer-40690-online",
+    "inventory-burst-jammer-40691-active",
+    "inventory-burst-jammer-40691-online",
+    "inventory-burst-jammer-40692-active",
+    "inventory-burst-jammer-40692-online",
+    "inventory-burst-jammer-40693-active",
+    "inventory-burst-jammer-40693-online",
+    "inventory-burst-jammer-40694-active",
+    "inventory-burst-jammer-40694-online",
+    "inventory-burst-jammer-5361-active",
+    "inventory-burst-jammer-5361-online",
+    "inventory-burst-jammer-5363-active",
+    "inventory-burst-jammer-5363-online",
+    "inventory-burst-jammer-5365-active",
+    "inventory-burst-jammer-5365-online",
+    "inventory-burst-jammer-580-active",
+    "inventory-burst-jammer-580-online",
+    "inventory-burst-jammer-modified-active",
+    "inventory-burst-jammer-modified-online",
+    "inventory-burst-jammer-scorpion-active",
+    "inventory-burst-jammer-scorpion-online",
+    "inventory-burst-jammer-widow-active",
+    "inventory-burst-jammer-widow-online"
+  ],
+  "failures": []
+}

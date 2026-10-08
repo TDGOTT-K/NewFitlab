@@ -1,0 +1,540 @@
+{
+  "buildNumber": 3503375,
+  "sourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+  "fitHash": "a2711ee1553df8dabc380dfb0c9513b85391dc72e58d6077d5187b20f1914cfa",
+  "staticCoverageComplete": true,
+  "errors": [],
+  "warnings": [],
+  "capacitorContributions": [
+    {
+      "instanceId": "eft-2",
+      "effectId": 6714,
+      "state": "available",
+      "reason": null,
+      "consumer": {
+        "instanceId": "eft-2",
+        "effectId": 6714,
+        "capacitorPerCycle": 135,
+        "cycleSeconds": 30,
+        "averageDrain": 4.5,
+        "effectDurationSeconds": null,
+        "reactivationDelaySeconds": null,
+        "timingPolicy": null
+      },
+      "attributeKeys": [
+        "module.eft-2/73",
+        "module.eft-2/6"
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "sourceId": "ship",
+      "effectId": 891,
+      "name": "shipCruiseMissileVelocityBonusCB3",
+      "status": "applied_static",
+      "reason": null,
+      "matchedTargets": 2
+    },
+    {
+      "sourceId": "ship",
+      "effectId": 892,
+      "name": "shipTorpedosVelocityBonusCB3",
+      "status": "applied_static",
+      "reason": null,
+      "matchedTargets": 2
+    },
+    {
+      "sourceId": "ship",
+      "effectId": 1885,
+      "name": "shipCruiseLauncherROFBonus2CB",
+      "status": "resolved_no_targets",
+      "reason": null,
+      "matchedTargets": 0
+    },
+    {
+      "sourceId": "ship",
+      "effectId": 1886,
+      "name": "shipSiegeLauncherROFBonus2CB",
+      "status": "resolved_no_targets",
+      "reason": null,
+      "matchedTargets": 0
+    },
+    {
+      "sourceId": "ship",
+      "effectId": 5618,
+      "name": "shipBonusRHMLROF2CB",
+      "status": "resolved_no_targets",
+      "reason": null,
+      "matchedTargets": 0
+    },
+    {
+      "sourceId": "ship",
+      "effectId": 8377,
+      "name": "BattleshipRoleBonusArmorPlate&ShieldExtenderHP",
+      "status": "resolved_no_targets",
+      "reason": null,
+      "matchedTargets": 0
+    },
+    {
+      "sourceId": "module.eft-2",
+      "effectId": 13,
+      "name": "medPower",
+      "status": "installation_marker",
+      "reason": null,
+      "matchedTargets": null
+    },
+    {
+      "sourceId": "module.eft-2",
+      "effectId": 16,
+      "name": "online",
+      "status": "installation_marker",
+      "reason": null,
+      "matchedTargets": null
+    },
+    {
+      "sourceId": "module.eft-2",
+      "effectId": 3182,
+      "name": "overloadSelfECMStrenghtBonus",
+      "status": "inactive_state",
+      "reason": null,
+      "matchedTargets": null
+    },
+    {
+      "sourceId": "module.eft-2",
+      "effectId": 6660,
+      "name": "higgsWarpBubbleImmuneRemoval",
+      "status": "applied_static",
+      "reason": null,
+      "matchedTargets": 1
+    },
+    {
+      "sourceId": "module.eft-2",
+      "effectId": 6714,
+      "name": "ECMBurstJammer",
+      "status": "outside_static_projection",
+      "reason": "static-utility-activation-v7: local parameters and assumed-cycle capacitor only; target outcome requires runtime.",
+      "matchedTargets": null
+    },
+    {
+      "sourceId": "skill.3427",
+      "effectId": 132,
+      "name": "skillEffect",
+      "status": "external_skill_state",
+      "reason": "Trained level is an explicit pilot input; training progression is outside this projection.",
+      "matchedTargets": null
+    },
+    {
+      "sourceId": "skill.3427",
+      "effectId": 225,
+      "name": "accerationControlSkillBoostCapNeedBonus",
+      "status": "applied_static",
+      "reason": null,
+      "matchedTargets": 1
+    },
+    {
+      "sourceId": "skill.3427",
+      "effectId": 1372,
+      "name": "ewSkillEwCapNeedSkillLevel",
+      "status": "resolved_no_targets",
+      "reason": null,
+      "matchedTargets": 0
+    },
+    {
+      "sourceId": "skill.3427",
+      "effectId": 2492,
+      "name": "ewSkillEcmBurstCapNeedBonus",
+      "status": "applied_static",
+      "reason": null,
+      "matchedTargets": 1
+    },
+    {
+      "sourceId": "skill.19759",
+      "effectId": 132,
+      "name": "skillEffect",
+      "status": "external_skill_state",
+      "reason": "Trained level is an explicit pilot input; training progression is outside this projection.",
+      "matchedTargets": null
+    },
+    {
+      "sourceId": "skill.19759",
+      "effectId": 167,
+      "name": "sharpshooterSkillBoostRangeSkillBonus",
+      "status": "applied_static",
+      "reason": null,
+      "matchedTargets": 1
+    },
+    {
+      "sourceId": "skill.19759",
+      "effectId": 1445,
+      "name": "ewSkillRsdMaxRangeBonus",
+      "status": "resolved_no_targets",
+      "reason": null,
+      "matchedTargets": 0
+    },
+    {
+      "sourceId": "skill.19759",
+      "effectId": 1446,
+      "name": "ewSkillTpMaxRangeBonus",
+      "status": "resolved_no_targets",
+      "reason": null,
+      "matchedTargets": 0
+    },
+    {
+      "sourceId": "skill.19759",
+      "effectId": 1448,
+      "name": "ewSkillTdMaxRangeBonus",
+      "status": "resolved_no_targets",
+      "reason": null,
+      "matchedTargets": 0
+    },
+    {
+      "sourceId": "skill.19759",
+      "effectId": 1452,
+      "name": "ewSkillEwMaxRangeBonus",
+      "status": "resolved_no_targets",
+      "reason": null,
+      "matchedTargets": 0
+    },
+    {
+      "sourceId": "skill.19759",
+      "effectId": 2491,
+      "name": "ewSkillEcmBurstRangeBonus",
+      "status": "applied_static",
+      "reason": null,
+      "matchedTargets": 1
+    },
+    {
+      "sourceId": "skill.19761",
+      "effectId": 132,
+      "name": "skillEffect",
+      "status": "external_skill_state",
+      "reason": "Trained level is an explicit pilot input; training progression is outside this projection.",
+      "matchedTargets": null
+    },
+    {
+      "sourceId": "skill.19761",
+      "effectId": 1318,
+      "name": "ewSkillScanStrengthBonus",
+      "status": "applied_static",
+      "reason": null,
+      "matchedTargets": 4
+    },
+    {
+      "sourceId": "skill.19761",
+      "effectId": 1321,
+      "name": "ewSkillScanStrengthBonusSkillLevel",
+      "status": "applied_static",
+      "reason": null,
+      "matchedTargets": 1
+    }
+  ],
+  "attributes": {
+    "module.eft-2/142": {
+      "key": "module.eft-2/142",
+      "attributeId": 142,
+      "name": "ecmBurstRange",
+      "unitId": 1,
+      "baseValue": 13000,
+      "origin": "typeDogma:40690:142",
+      "value": 19500,
+      "dependencies": [
+        "skill.19759/294"
+      ],
+      "steps": [
+        {
+          "modifierId": "skill.19759.2491.0.module.eft-2",
+          "effectId": 2491,
+          "sourceId": "skill.19759",
+          "operation": 6,
+          "sourceValue": 50,
+          "penalty": 1,
+          "before": 13000,
+          "after": 19500
+        }
+      ]
+    },
+    "module.eft-2/1539": {
+      "key": "module.eft-2/1539",
+      "attributeId": 1539,
+      "name": "warpBubbleImmuneModifier",
+      "unitId": null,
+      "baseValue": 0,
+      "origin": "typeDogma:40690:1539",
+      "value": 0,
+      "dependencies": [],
+      "steps": []
+    },
+    "module.eft-2/238": {
+      "key": "module.eft-2/238",
+      "attributeId": 238,
+      "name": "scanGravimetricStrengthBonus",
+      "unitId": null,
+      "baseValue": 8,
+      "origin": "typeDogma:40690:238",
+      "value": 10,
+      "dependencies": [
+        "skill.19761/828"
+      ],
+      "steps": [
+        {
+          "modifierId": "skill.19761.1318.0.module.eft-2",
+          "effectId": 1318,
+          "sourceId": "skill.19761",
+          "operation": 6,
+          "sourceValue": 25,
+          "penalty": 1,
+          "before": 8,
+          "after": 10
+        }
+      ]
+    },
+    "module.eft-2/239": {
+      "key": "module.eft-2/239",
+      "attributeId": 239,
+      "name": "scanLadarStrengthBonus",
+      "unitId": null,
+      "baseValue": 8,
+      "origin": "typeDogma:40690:239",
+      "value": 10,
+      "dependencies": [
+        "skill.19761/828"
+      ],
+      "steps": [
+        {
+          "modifierId": "skill.19761.1318.1.module.eft-2",
+          "effectId": 1318,
+          "sourceId": "skill.19761",
+          "operation": 6,
+          "sourceValue": 25,
+          "penalty": 1,
+          "before": 8,
+          "after": 10
+        }
+      ]
+    },
+    "module.eft-2/240": {
+      "key": "module.eft-2/240",
+      "attributeId": 240,
+      "name": "scanMagnetometricStrengthBonus",
+      "unitId": null,
+      "baseValue": 8,
+      "origin": "typeDogma:40690:240",
+      "value": 10,
+      "dependencies": [
+        "skill.19761/828"
+      ],
+      "steps": [
+        {
+          "modifierId": "skill.19761.1318.2.module.eft-2",
+          "effectId": 1318,
+          "sourceId": "skill.19761",
+          "operation": 6,
+          "sourceValue": 25,
+          "penalty": 1,
+          "before": 8,
+          "after": 10
+        }
+      ]
+    },
+    "module.eft-2/241": {
+      "key": "module.eft-2/241",
+      "attributeId": 241,
+      "name": "scanRadarStrengthBonus",
+      "unitId": null,
+      "baseValue": 8,
+      "origin": "typeDogma:40690:241",
+      "value": 10,
+      "dependencies": [
+        "skill.19761/828"
+      ],
+      "steps": [
+        {
+          "modifierId": "skill.19761.1318.3.module.eft-2",
+          "effectId": 1318,
+          "sourceId": "skill.19761",
+          "operation": 6,
+          "sourceValue": 25,
+          "penalty": 1,
+          "before": 8,
+          "after": 10
+        }
+      ]
+    },
+    "module.eft-2/6": {
+      "key": "module.eft-2/6",
+      "attributeId": 6,
+      "name": "capacitorNeed",
+      "unitId": 114,
+      "baseValue": 180,
+      "origin": "typeDogma:40690:6",
+      "value": 135,
+      "dependencies": [
+        "skill.3427/317"
+      ],
+      "steps": [
+        {
+          "modifierId": "skill.3427.2492.0.module.eft-2",
+          "effectId": 2492,
+          "sourceId": "skill.3427",
+          "operation": 6,
+          "sourceValue": -25,
+          "penalty": 1,
+          "before": 180,
+          "after": 135
+        }
+      ]
+    },
+    "module.eft-2/73": {
+      "key": "module.eft-2/73",
+      "attributeId": 73,
+      "name": "duration",
+      "unitId": 101,
+      "baseValue": 30000,
+      "origin": "typeDogma:40690:73",
+      "value": 30000,
+      "dependencies": [],
+      "steps": []
+    },
+    "module.eft-2/763": {
+      "key": "module.eft-2/763",
+      "attributeId": 763,
+      "name": "maxGroupActive",
+      "unitId": null,
+      "baseValue": 1,
+      "origin": "typeDogma:40690:763",
+      "value": 1,
+      "dependencies": [],
+      "steps": []
+    },
+    "ship/1538": {
+      "key": "ship/1538",
+      "attributeId": 1538,
+      "name": "warpBubbleImmune",
+      "unitId": null,
+      "baseValue": 0,
+      "origin": "declared_dogma_default",
+      "value": 0,
+      "dependencies": [
+        "module.eft-2/1539"
+      ],
+      "steps": [
+        {
+          "modifierId": "module.eft-2.6660.0.ship",
+          "effectId": 6660,
+          "sourceId": "module.eft-2",
+          "operation": 7,
+          "sourceValue": 0,
+          "penalty": 1,
+          "before": 0,
+          "after": 0
+        }
+      ]
+    },
+    "skill.19759/280": {
+      "key": "skill.19759/280",
+      "attributeId": 280,
+      "name": "skillLevel",
+      "unitId": null,
+      "baseValue": 5,
+      "origin": "pilot_skill_level",
+      "value": 5,
+      "dependencies": [],
+      "steps": []
+    },
+    "skill.19759/294": {
+      "key": "skill.19759/294",
+      "attributeId": 294,
+      "name": "rangeSkillBonus",
+      "unitId": 121,
+      "baseValue": 10,
+      "origin": "typeDogma:19759:294",
+      "value": 50,
+      "dependencies": [
+        "skill.19759/280"
+      ],
+      "steps": [
+        {
+          "modifierId": "skill.19759.167.0.skill.19759",
+          "effectId": 167,
+          "sourceId": "skill.19759",
+          "operation": 0,
+          "sourceValue": 5,
+          "penalty": 1,
+          "before": 10,
+          "after": 50
+        }
+      ]
+    },
+    "skill.19761/280": {
+      "key": "skill.19761/280",
+      "attributeId": 280,
+      "name": "skillLevel",
+      "unitId": null,
+      "baseValue": 5,
+      "origin": "pilot_skill_level",
+      "value": 5,
+      "dependencies": [],
+      "steps": []
+    },
+    "skill.19761/828": {
+      "key": "skill.19761/828",
+      "attributeId": 828,
+      "name": "scanSkillEwStrengthBonus",
+      "unitId": 105,
+      "baseValue": 5,
+      "origin": "typeDogma:19761:828",
+      "value": 25,
+      "dependencies": [
+        "skill.19761/280"
+      ],
+      "steps": [
+        {
+          "modifierId": "skill.19761.1321.0.skill.19761",
+          "effectId": 1321,
+          "sourceId": "skill.19761",
+          "operation": 0,
+          "sourceValue": 5,
+          "penalty": 1,
+          "before": 5,
+          "after": 25
+        }
+      ]
+    },
+    "skill.3427/280": {
+      "key": "skill.3427/280",
+      "attributeId": 280,
+      "name": "skillLevel",
+      "unitId": null,
+      "baseValue": 5,
+      "origin": "pilot_skill_level",
+      "value": 5,
+      "dependencies": [],
+      "steps": []
+    },
+    "skill.3427/317": {
+      "key": "skill.3427/317",
+      "attributeId": 317,
+      "name": "capNeedBonus",
+      "unitId": 105,
+      "baseValue": -5,
+      "origin": "typeDogma:3427:317",
+      "value": -25,
+      "dependencies": [
+        "skill.3427/280"
+      ],
+      "steps": [
+        {
+          "modifierId": "skill.3427.225.0.skill.3427",
+          "effectId": 225,
+          "sourceId": "skill.3427",
+          "operation": 0,
+          "sourceValue": 5,
+          "penalty": 1,
+          "before": -5,
+          "after": -25
+        }
+      ]
+    }
+  }
+}

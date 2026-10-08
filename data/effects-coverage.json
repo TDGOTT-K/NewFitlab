@@ -29992,8 +29992,8 @@
   ],
   "counts": {
     "implemented": 2107,
-    "no static attribute effect": 44,
-    "unimplemented": 75
+    "no static attribute effect": 45,
+    "unimplemented": 74
   },
   "effects": [
     {
@@ -78198,6 +78198,26 @@
       ]
     },
     {
+      "effectId": 6714,
+      "name": "ECMBurstJammer",
+      "category": "runtime",
+      "status": "no static attribute effect",
+      "reason": "SDE 3503375 ECMBurstJammer has no modifierInfo; discharge 6, duration 73 and radius 142 bind source activation parameters, resistance 2253 binds the recipient; all 11 published references are default group80 modules, with one unpublished bearer; actual Pyfa Effect6714 returns outside projected context, while frozen legacy EveBurstJammer validates final source parameters without attribute writes; genuine online/active captures of every published variant and skill/hull/rig/implant controls preserve fitted source attributes and statistics; separate generic effects 1318/2491/2492/1434/2812/4799 provide source bonuses, 3182 supplies overload strength and 6660 writes fitted bubble immunity; area ECM recipients and lock breaking remain unimplemented C7, and the source cycle is not a recipient jam duration",
+      "typeIds": [
+        580,
+        2117,
+        5361,
+        5363,
+        5365,
+        20581,
+        40690,
+        40691,
+        40692,
+        40693,
+        40694
+      ]
+    },
+    {
       "effectId": 7120,
       "name": "structureCynoJammerOnline",
       "category": "runtime",
@@ -79383,26 +79403,6 @@
         90622,
         93143,
         93145
-      ]
-    },
-    {
-      "effectId": 6714,
-      "name": "ECMBurstJammer",
-      "category": "runtime",
-      "status": "unimplemented",
-      "reason": "no static attribute implementation established for this runtime exclusion; area electronic warfare is applied to combat targets at runtime",
-      "typeIds": [
-        580,
-        2117,
-        5361,
-        5363,
-        5365,
-        20581,
-        40690,
-        40691,
-        40692,
-        40693,
-        40694
       ]
     },
     {
