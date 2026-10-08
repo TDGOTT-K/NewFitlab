@@ -61,10 +61,33 @@ foreach (var file in Directory.GetFiles(Path.Combine(root, "cases", "fits"), "*.
     perCase[c.Id] = verdict;
 }
 
+var staticVerdicts = new Dictionary<string, int>(verdicts, StringComparer.Ordinal);
+var combatGroups = new SortedDictionary<string, Dictionary<string, int>>(StringComparer.Ordinal);
+foreach (var c in CombatCases.Run(root, only, comparer))
+{
+    if (!combatGroups.TryGetValue(c.Group, out var group)) combatGroups[c.Group] = group = new();
+    group[c.Verdict] = group.GetValueOrDefault(c.Verdict) + 1;
+    verdicts[c.Verdict] = verdicts.GetValueOrDefault(c.Verdict) + 1;
+    perCase[c.Id] = c.Verdict;
+    if (c.Outcome is not { } outcome) continue;
+    disputes += outcome.Disputes.Count;
+    clusters.Collect(outcome.Mismatches, c.Id);
+    disputeClusters.Collect(outcome.Disputes, c.Id);
+    foreach (var (source, (agree, total)) in outcome.Agreement)
+        agreement[source] = (agreement[source].Agree + agree, agreement[source].Total + total);
+    if (only is not null)
+        foreach (var finding in outcome.Mismatches) Console.WriteLine("  MISMATCH " + finding.Detail);
+}
+
 Console.WriteLine(string.Join("  ", new[] { "pass", "fail", "input-error", "no-ref" }
         .Select(v => $"{v} {verdicts.GetValueOrDefault(v)}"))
     + $"   (values: {disputes} disputed, {gaps} reference gaps; " +
     $"{drifted} pyfa refs dropped for data drift)");
+Console.WriteLine($"static: pass {staticVerdicts.GetValueOrDefault("pass")} "
+    + $"fail {staticVerdicts.GetValueOrDefault("fail")}");
+foreach (var (name, group) in combatGroups)
+    Console.WriteLine($"combat {name}: pass {group.GetValueOrDefault("pass")} "
+        + $"fail {group.GetValueOrDefault("fail")} no-ref {group.GetValueOrDefault("no-ref")}");
 Console.WriteLine("agreement with engine: " + string.Join("  ", agreement.Select(a =>
     $"{a.Key} {a.Value.Agree}/{a.Value.Total}")));
 var shown = Arg("--disputes") is not null || args.Contains("--disputes") ? disputeClusters : clusters;
@@ -72,7 +95,8 @@ foreach (var (key, count, example) in shown.Top(top))
     Console.WriteLine($"  {count,4} cases  {key}  (e.g. {example})");
 Console.WriteLine($"{perCase.Count} cases in {clock.Elapsed.TotalSeconds:F1} s");
 if (Arg("--json") is { } jsonOut)
-    File.WriteAllText(jsonOut, JsonSerializer.Serialize(new { verdicts, cases = perCase }));
+    File.WriteAllText(jsonOut,
+        JsonSerializer.Serialize(new { verdicts, cases = perCase, staticVerdicts, combatGroups }));
 return verdicts.GetValueOrDefault("fail") > 0 || verdicts.GetValueOrDefault("input-error") > 0 ? 1 : 0;
 
 // Hull attributes that skills pre-multiply by skillLevel (e.g. shipBonusMF). In SDE dogma the multiplied value

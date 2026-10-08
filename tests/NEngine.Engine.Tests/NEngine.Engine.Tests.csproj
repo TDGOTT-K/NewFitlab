@@ -12,6 +12,8 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="../../tools/NEngine.Check/Cases.cs" Link="Check/Cases.cs" />
+    <Compile Include="../../tools/NEngine.Check/CombatCases.cs" Link="Check/CombatCases.cs" />
+    <Compile Include="../../tools/NEngine.Check/CombatProvenance.cs" Link="Check/CombatProvenance.cs" />
     <Compile Include="../../tools/NEngine.Check/Comparison.cs" Link="Check/Comparison.cs" />
     <Compile Include="../../tools/NEngine.Check/DiagnosticAttribution.cs" Link="Check/DiagnosticAttribution.cs" />
     <Compile Include="../../tools/NEngine.Check/ExplainTrace.cs" Link="Check/ExplainTrace.cs" />

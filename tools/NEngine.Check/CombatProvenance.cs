@@ -1,0 +1,55 @@
+using System.Security.Cryptography;
+using System.Text.Json;
+
+namespace NEngine.Check;
+
+/// <summary>Verifies the captured input and raw frozen output, without trusting an engine-generated answer.</summary>
+internal static class CombatProvenance
+{
+    public static void Validate(string file, string root, string id, JsonElement reference)
+    {
+        using var scenario = JsonDocument.Parse(File.ReadAllText(file));
+        using var evidence = JsonDocument.Parse(File.ReadAllText(
+            Path.Combine(root, "cases", "ref", "legacy", "combat-raw", id + ".json")));
+        var generator = reference.GetProperty("generator");
+        var raw = evidence.RootElement;
+        using var source = JsonDocument.Parse(File.ReadAllText(Path.Combine(root, "data", "source-lock.json")));
+        if (Hash(scenario.RootElement) != generator.GetProperty("scenarioSha256").GetString()
+            || Hash(raw) != generator.GetProperty("evidenceSha256").GetString()
+            || Hash(scenario.RootElement.GetProperty("input")) != Hash(raw.GetProperty("capture").GetProperty("input"))
+            || Hash(reference.GetProperty("stats")) != Hash(raw.GetProperty("capture").GetProperty("stats"))
+            || generator.GetProperty("adapter").GetString() != "tools/capture/legacy-combat/Program.cs"
+            || generator.GetProperty("coreDllSha256").GetString()?.Length != 64
+            || generator.GetProperty("sourceSha256").GetString()
+                != source.RootElement.GetProperty("sha256").GetString())
+            throw new InvalidDataException("Combat capture provenance differs: " + id);
+    }
+
+    private static string Hash(JsonElement element)
+    {
+        using var stream = new MemoryStream();
+        using (var writer = new Utf8JsonWriter(stream)) Write(writer, element);
+        return Convert.ToHexStringLower(SHA256.HashData(stream.ToArray()));
+    }
+
+    private static void Write(Utf8JsonWriter writer, JsonElement element)
+    {
+        if (element.ValueKind == JsonValueKind.Object)
+        {
+            writer.WriteStartObject();
+            foreach (var p in element.EnumerateObject().OrderBy(p => p.Name, StringComparer.Ordinal))
+            {
+                writer.WritePropertyName(p.Name);
+                Write(writer, p.Value);
+            }
+            writer.WriteEndObject();
+        }
+        else if (element.ValueKind == JsonValueKind.Array)
+        {
+            writer.WriteStartArray();
+            foreach (var item in element.EnumerateArray()) Write(writer, item);
+            writer.WriteEndArray();
+        }
+        else element.WriteTo(writer);
+    }
+}
