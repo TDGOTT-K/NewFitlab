@@ -159,7 +159,7 @@ def capture(case_path, args, cli, dotnet, env, work, generator, source_tables):
             if cached.is_file():
                 if (previous / "source.eft").read_text(encoding="utf-8") != case["eft"]:
                     raise ValueError("CACHE_INPUT: EFT differs from the previous capture")
-                if name == "sde-fit" and read(previous / "fit-all5.json") != read(directory / "fit-all5.json"):
+                if name in ("sde-fit", "sde-warp-time") and read(previous / "fit-all5.json") != read(fit_path):
                     raise ValueError("CACHE_INPUT: native fit differs from the previous capture")
                 value = read(cached)
                 save(output, value)
@@ -223,6 +223,10 @@ def capture(case_path, args, cli, dotnet, env, work, generator, source_tables):
     if any(not values for values in items.values()):
         raise ValueError("ITEM_ATTRIBUTES_MISSING: expected item has no evaluated attributes")
     stats = {}
+    if args.warp_speed:
+        # Read the frozen CLI's fitted nominal maximum, never its distance-dependent timing/peak.
+        warp = command("sde-warp-time", "--fit", fit_path, "--distance-au", 10)
+        stats["warp.speed_au_s"] = float(warp["parameters"]["maximumWarpAuPerSecond"])
     peak = analysis["metricReadouts"]["readings"]["capacitorRecharge.peakRecharge"]
     if peak["state"] != "available":
         raise ValueError(f"CAP_RECHARGE_PEAK_UNAVAILABLE: {peak}")
@@ -328,6 +332,7 @@ def main():
     parser.add_argument("--preserve-stats-from", type=Path,
                         help="Verify old items/stats against this reference directory; add only sensor stats")
     parser.add_argument("--case", action="append", help="Case id without .json; repeat for a targeted batch")
+    parser.add_argument("--warp-speed", action="store_true", help="Capture fitted maximumWarpAuPerSecond")
     parser.add_argument("--workers", type=int, default=4)
     args = parser.parse_args()
     previous = None

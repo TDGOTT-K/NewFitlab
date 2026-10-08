@@ -1,0 +1,7 @@
+{
+  "id": "warp-rifter-active",
+  "source": "issue #94 same frigate with active subwarp propulsion; nominal warp must stay unchanged",
+  "eft": "[Rifter, Nominal warp active control]\n1MN Afterburner II",
+  "skills": "all5",
+  "states": { "med:0": "active" }
+}

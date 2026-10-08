@@ -159,7 +159,10 @@ public sealed class FitTests(ITestOutputHelper output)
         var compiled = FitCompiler.Compile(Shared.Data, fit);
         var issue = Assert.Single(compiled.Issues, i => i.Code == "RIG_SIZE_MISMATCH");
         Assert.Equal((IssueSeverity.Error, "rig:0"), (issue.Severity, issue.Path));
-        Assert.DoesNotContain(compiled.Evaluate().Items.Keys, p => p == "rig:0");
+        var result = compiled.Evaluate();
+        Assert.DoesNotContain(result.Items.Keys, p => p == "rig:0");
+        if (hull is 35832 or 35833 or 35834)
+            Assert.DoesNotContain("warp.speed_au_s", result.Stats.Keys);
     }
 
     [Fact]
