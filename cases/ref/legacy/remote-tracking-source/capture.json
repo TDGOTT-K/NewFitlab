@@ -1,0 +1,37 @@
+{
+  "generator": {
+    "tool": "legacy",
+    "version": "53ac75391ce1673a2fb591e676a351d10ef51c26",
+    "data": "3503375",
+    "coreDllSha256": "6bc9ff8a932bd4052bd47caab4dadb4021011c24d8e4aca920543ce2dfaf3efd",
+    "sourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+    "reactiveArmorMode": "initial"
+  },
+  "successes": [
+    "inventory-remote-tracking-14240-active",
+    "inventory-remote-tracking-14240-online",
+    "inventory-remote-tracking-15967-active",
+    "inventory-remote-tracking-15967-online",
+    "inventory-remote-tracking-2103-active",
+    "inventory-remote-tracking-2103-online",
+    "inventory-remote-tracking-2104-active",
+    "inventory-remote-tracking-2104-online",
+    "inventory-remote-tracking-22937-active",
+    "inventory-remote-tracking-22937-online",
+    "inventory-remote-tracking-5339-active",
+    "inventory-remote-tracking-5339-online",
+    "inventory-remote-tracking-5340-active",
+    "inventory-remote-tracking-5340-online",
+    "inventory-remote-tracking-5342-active",
+    "inventory-remote-tracking-5342-online",
+    "inventory-remote-tracking-oneiros-active",
+    "inventory-remote-tracking-oneiros-online",
+    "inventory-remote-tracking-optimal-active",
+    "inventory-remote-tracking-optimal-online",
+    "inventory-remote-tracking-scimitar-active",
+    "inventory-remote-tracking-scimitar-online",
+    "inventory-remote-tracking-tracking-active",
+    "inventory-remote-tracking-tracking-online"
+  ],
+  "failures": []
+}

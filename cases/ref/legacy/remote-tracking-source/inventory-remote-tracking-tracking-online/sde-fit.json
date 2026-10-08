@@ -1,0 +1,672 @@
+{
+  "buildNumber": 3503375,
+  "sourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+  "fitHash": "562b6e023233e4cc99c952cc7f1e61a2b38358baaed369152110281cfca95d78",
+  "staticCoverageComplete": true,
+  "errors": [],
+  "warnings": [],
+  "capacitorContributions": [],
+  "coverage": [
+    {
+      "sourceId": "module.eft-2",
+      "effectId": 13,
+      "name": "medPower",
+      "status": "installation_marker",
+      "reason": null,
+      "matchedTargets": null
+    },
+    {
+      "sourceId": "module.eft-2",
+      "effectId": 16,
+      "name": "online",
+      "status": "installation_marker",
+      "reason": null,
+      "matchedTargets": null
+    },
+    {
+      "sourceId": "module.eft-2",
+      "effectId": 5754,
+      "name": "overloadSelfTrackingModuleBonus",
+      "status": "inactive_state",
+      "reason": null,
+      "matchedTargets": null
+    },
+    {
+      "sourceId": "module.eft-2",
+      "effectId": 6428,
+      "name": "shipModuleRemoteTrackingComputer",
+      "status": "inactive_state",
+      "reason": null,
+      "matchedTargets": null
+    },
+    {
+      "sourceId": "charge.eft-2",
+      "effectId": 3599,
+      "name": "scriptTrackingComputerTrackingSpeedBonusBonus",
+      "status": "applied_static",
+      "reason": null,
+      "matchedTargets": 1
+    },
+    {
+      "sourceId": "charge.eft-2",
+      "effectId": 3600,
+      "name": "scriptTrackingComputerMaxRangeBonusBonus",
+      "status": "applied_static",
+      "reason": null,
+      "matchedTargets": 1
+    },
+    {
+      "sourceId": "charge.eft-2",
+      "effectId": 3686,
+      "name": "scriptTrackingComputerFalloffBonusBonus",
+      "status": "applied_static",
+      "reason": null,
+      "matchedTargets": 1
+    },
+    {
+      "sourceId": "charge.eft-2",
+      "effectId": 6128,
+      "name": "scriptMissileGuidanceComputerAOECloudSizeBonusBonus",
+      "status": "applied_static",
+      "reason": null,
+      "matchedTargets": 1
+    },
+    {
+      "sourceId": "charge.eft-2",
+      "effectId": 6129,
+      "name": "scriptMissileGuidanceComputerAOEVelocityBonusBonus",
+      "status": "applied_static",
+      "reason": null,
+      "matchedTargets": 1
+    },
+    {
+      "sourceId": "skill.3433",
+      "effectId": 132,
+      "name": "skillEffect",
+      "status": "external_skill_state",
+      "reason": "Trained level is an explicit pilot input; training progression is outside this projection.",
+      "matchedTargets": null
+    },
+    {
+      "sourceId": "skill.3433",
+      "effectId": 225,
+      "name": "accerationControlSkillBoostCapNeedBonus",
+      "status": "applied_static",
+      "reason": null,
+      "matchedTargets": 1
+    },
+    {
+      "sourceId": "skill.3433",
+      "effectId": 1360,
+      "name": "ewSkillRsdCapNeedBonusSkillLevel",
+      "status": "applied_static",
+      "reason": null,
+      "matchedTargets": 1
+    },
+    {
+      "sourceId": "skill.19759",
+      "effectId": 132,
+      "name": "skillEffect",
+      "status": "external_skill_state",
+      "reason": "Trained level is an explicit pilot input; training progression is outside this projection.",
+      "matchedTargets": null
+    },
+    {
+      "sourceId": "skill.19759",
+      "effectId": 167,
+      "name": "sharpshooterSkillBoostRangeSkillBonus",
+      "status": "applied_static",
+      "reason": null,
+      "matchedTargets": 1
+    },
+    {
+      "sourceId": "skill.19759",
+      "effectId": 1445,
+      "name": "ewSkillRsdMaxRangeBonus",
+      "status": "applied_static",
+      "reason": null,
+      "matchedTargets": 1
+    },
+    {
+      "sourceId": "skill.19759",
+      "effectId": 1446,
+      "name": "ewSkillTpMaxRangeBonus",
+      "status": "resolved_no_targets",
+      "reason": null,
+      "matchedTargets": 0
+    },
+    {
+      "sourceId": "skill.19759",
+      "effectId": 1448,
+      "name": "ewSkillTdMaxRangeBonus",
+      "status": "resolved_no_targets",
+      "reason": null,
+      "matchedTargets": 0
+    },
+    {
+      "sourceId": "skill.19759",
+      "effectId": 1452,
+      "name": "ewSkillEwMaxRangeBonus",
+      "status": "resolved_no_targets",
+      "reason": null,
+      "matchedTargets": 0
+    },
+    {
+      "sourceId": "skill.19759",
+      "effectId": 2491,
+      "name": "ewSkillEcmBurstRangeBonus",
+      "status": "resolved_no_targets",
+      "reason": null,
+      "matchedTargets": 0
+    },
+    {
+      "sourceId": "skill.19760",
+      "effectId": 132,
+      "name": "skillEffect",
+      "status": "external_skill_state",
+      "reason": "Trained level is an explicit pilot input; training progression is outside this projection.",
+      "matchedTargets": null
+    },
+    {
+      "sourceId": "skill.19760",
+      "effectId": 297,
+      "name": "skillBoostFalloffBonus",
+      "status": "applied_static",
+      "reason": null,
+      "matchedTargets": 1
+    },
+    {
+      "sourceId": "skill.19760",
+      "effectId": 1449,
+      "name": "ewSkillRsdFallOffBonus",
+      "status": "applied_static",
+      "reason": null,
+      "matchedTargets": 1
+    },
+    {
+      "sourceId": "skill.19760",
+      "effectId": 1450,
+      "name": "ewSkillTpFallOffBonus",
+      "status": "resolved_no_targets",
+      "reason": null,
+      "matchedTargets": 0
+    },
+    {
+      "sourceId": "skill.19760",
+      "effectId": 1451,
+      "name": "ewSkillTdFallOffBonus",
+      "status": "resolved_no_targets",
+      "reason": null,
+      "matchedTargets": 0
+    },
+    {
+      "sourceId": "skill.19760",
+      "effectId": 1453,
+      "name": "ewSkillEwFallOffBonus",
+      "status": "resolved_no_targets",
+      "reason": null,
+      "matchedTargets": 0
+    }
+  ],
+  "attributes": {
+    "charge.eft-2/1315": {
+      "key": "charge.eft-2/1315",
+      "attributeId": 1315,
+      "name": "maxRangeBonusBonus",
+      "unitId": 105,
+      "baseValue": -100,
+      "origin": "typeDogma:29001:1315",
+      "value": -100,
+      "dependencies": [],
+      "steps": []
+    },
+    "charge.eft-2/1316": {
+      "key": "charge.eft-2/1316",
+      "attributeId": 1316,
+      "name": "trackingSpeedBonusBonus",
+      "unitId": 105,
+      "baseValue": 100,
+      "origin": "typeDogma:29001:1316",
+      "value": 100,
+      "dependencies": [],
+      "steps": []
+    },
+    "charge.eft-2/1332": {
+      "key": "charge.eft-2/1332",
+      "attributeId": 1332,
+      "name": "falloffBonusBonus",
+      "unitId": 105,
+      "baseValue": -100,
+      "origin": "typeDogma:29001:1332",
+      "value": -100,
+      "dependencies": [],
+      "steps": []
+    },
+    "module.eft-2/2044": {
+      "key": "module.eft-2/2044",
+      "attributeId": 2044,
+      "name": "falloffEffectiveness",
+      "unitId": 1,
+      "baseValue": 24000,
+      "origin": "typeDogma:2104:2044",
+      "value": 36000,
+      "dependencies": [
+        "skill.19760/349"
+      ],
+      "steps": [
+        {
+          "modifierId": "skill.19760.1449.0.module.eft-2",
+          "effectId": 1449,
+          "sourceId": "skill.19760",
+          "operation": 6,
+          "sourceValue": 50,
+          "penalty": 1,
+          "before": 24000,
+          "after": 36000
+        }
+      ]
+    },
+    "module.eft-2/349": {
+      "key": "module.eft-2/349",
+      "attributeId": 349,
+      "name": "falloffBonus",
+      "unitId": 105,
+      "baseValue": 15,
+      "origin": "typeDogma:2104:349",
+      "value": 0,
+      "dependencies": [
+        "charge.eft-2/1332",
+        "module.eft-2/6205"
+      ],
+      "steps": [
+        {
+          "modifierId": "charge.eft-2.3686.0.module.eft-2",
+          "effectId": 3686,
+          "sourceId": "charge.eft-2",
+          "operation": 6,
+          "sourceValue": -100,
+          "penalty": 1,
+          "before": 15,
+          "after": 0
+        },
+        {
+          "modifierId": "attribute-bound:module.eft-2/349:maximum",
+          "effectId": 0,
+          "sourceId": "module.eft-2",
+          "operation": 7,
+          "sourceValue": 0,
+          "penalty": 1,
+          "before": 0,
+          "after": 0,
+          "formula": {
+            "operation": "maximum",
+            "constant": null,
+            "itemId": null,
+            "attributeId": null,
+            "requirePositive": false,
+            "arguments": [
+              {
+                "operation": "constant",
+                "constant": 0,
+                "itemId": null,
+                "attributeId": null,
+                "requirePositive": false,
+                "arguments": []
+              },
+              {
+                "operation": "reference",
+                "constant": null,
+                "itemId": "module.eft-2",
+                "attributeId": 6205,
+                "requirePositive": false,
+                "arguments": []
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "module.eft-2/351": {
+      "key": "module.eft-2/351",
+      "attributeId": 351,
+      "name": "maxRangeBonus",
+      "unitId": 105,
+      "baseValue": 7.5,
+      "origin": "typeDogma:2104:351",
+      "value": 0,
+      "dependencies": [
+        "charge.eft-2/1315",
+        "module.eft-2/6205"
+      ],
+      "steps": [
+        {
+          "modifierId": "charge.eft-2.3600.0.module.eft-2",
+          "effectId": 3600,
+          "sourceId": "charge.eft-2",
+          "operation": 6,
+          "sourceValue": -100,
+          "penalty": 1,
+          "before": 7.5,
+          "after": 0
+        },
+        {
+          "modifierId": "attribute-bound:module.eft-2/351:maximum",
+          "effectId": 0,
+          "sourceId": "module.eft-2",
+          "operation": 7,
+          "sourceValue": 0,
+          "penalty": 1,
+          "before": 0,
+          "after": 0,
+          "formula": {
+            "operation": "maximum",
+            "constant": null,
+            "itemId": null,
+            "attributeId": null,
+            "requirePositive": false,
+            "arguments": [
+              {
+                "operation": "constant",
+                "constant": 0,
+                "itemId": null,
+                "attributeId": null,
+                "requirePositive": false,
+                "arguments": []
+              },
+              {
+                "operation": "reference",
+                "constant": null,
+                "itemId": "module.eft-2",
+                "attributeId": 6205,
+                "requirePositive": false,
+                "arguments": []
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "module.eft-2/54": {
+      "key": "module.eft-2/54",
+      "attributeId": 54,
+      "name": "maxRange",
+      "unitId": 1,
+      "baseValue": 48000,
+      "origin": "typeDogma:2104:54",
+      "value": 72000,
+      "dependencies": [
+        "skill.19759/294"
+      ],
+      "steps": [
+        {
+          "modifierId": "skill.19759.1445.0.module.eft-2",
+          "effectId": 1445,
+          "sourceId": "skill.19759",
+          "operation": 6,
+          "sourceValue": 50,
+          "penalty": 1,
+          "before": 48000,
+          "after": 72000
+        }
+      ]
+    },
+    "module.eft-2/6": {
+      "key": "module.eft-2/6",
+      "attributeId": 6,
+      "name": "capacitorNeed",
+      "unitId": 114,
+      "baseValue": 24,
+      "origin": "typeDogma:2104:6",
+      "value": 18,
+      "dependencies": [
+        "skill.3433/317"
+      ],
+      "steps": [
+        {
+          "modifierId": "skill.3433.1360.0.module.eft-2",
+          "effectId": 1360,
+          "sourceId": "skill.3433",
+          "operation": 6,
+          "sourceValue": -25,
+          "penalty": 1,
+          "before": 24,
+          "after": 18
+        }
+      ]
+    },
+    "module.eft-2/6205": {
+      "key": "module.eft-2/6205",
+      "attributeId": 6205,
+      "name": "ConstantMinusNinetyNine",
+      "unitId": null,
+      "baseValue": -99,
+      "origin": "declared_dogma_default",
+      "value": -99,
+      "dependencies": [],
+      "steps": []
+    },
+    "module.eft-2/73": {
+      "key": "module.eft-2/73",
+      "attributeId": 73,
+      "name": "duration",
+      "unitId": 101,
+      "baseValue": 12000,
+      "origin": "typeDogma:2104:73",
+      "value": 12000,
+      "dependencies": [],
+      "steps": []
+    },
+    "module.eft-2/767": {
+      "key": "module.eft-2/767",
+      "attributeId": 767,
+      "name": "trackingSpeedBonus",
+      "unitId": 105,
+      "baseValue": 15,
+      "origin": "typeDogma:2104:767",
+      "value": 30,
+      "dependencies": [
+        "charge.eft-2/1316",
+        "module.eft-2/6205"
+      ],
+      "steps": [
+        {
+          "modifierId": "charge.eft-2.3599.0.module.eft-2",
+          "effectId": 3599,
+          "sourceId": "charge.eft-2",
+          "operation": 6,
+          "sourceValue": 100,
+          "penalty": 1,
+          "before": 15,
+          "after": 30
+        },
+        {
+          "modifierId": "attribute-bound:module.eft-2/767:maximum",
+          "effectId": 0,
+          "sourceId": "module.eft-2",
+          "operation": 7,
+          "sourceValue": 30,
+          "penalty": 1,
+          "before": 30,
+          "after": 30,
+          "formula": {
+            "operation": "maximum",
+            "constant": null,
+            "itemId": null,
+            "attributeId": null,
+            "requirePositive": false,
+            "arguments": [
+              {
+                "operation": "constant",
+                "constant": 30,
+                "itemId": null,
+                "attributeId": null,
+                "requirePositive": false,
+                "arguments": []
+              },
+              {
+                "operation": "reference",
+                "constant": null,
+                "itemId": "module.eft-2",
+                "attributeId": 6205,
+                "requirePositive": false,
+                "arguments": []
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "skill.19759/280": {
+      "key": "skill.19759/280",
+      "attributeId": 280,
+      "name": "skillLevel",
+      "unitId": null,
+      "baseValue": 5,
+      "origin": "pilot_skill_level",
+      "value": 5,
+      "dependencies": [],
+      "steps": []
+    },
+    "skill.19759/294": {
+      "key": "skill.19759/294",
+      "attributeId": 294,
+      "name": "rangeSkillBonus",
+      "unitId": 121,
+      "baseValue": 10,
+      "origin": "typeDogma:19759:294",
+      "value": 50,
+      "dependencies": [
+        "skill.19759/280"
+      ],
+      "steps": [
+        {
+          "modifierId": "skill.19759.167.0.skill.19759",
+          "effectId": 167,
+          "sourceId": "skill.19759",
+          "operation": 0,
+          "sourceValue": 5,
+          "penalty": 1,
+          "before": 10,
+          "after": 50
+        }
+      ]
+    },
+    "skill.19760/280": {
+      "key": "skill.19760/280",
+      "attributeId": 280,
+      "name": "skillLevel",
+      "unitId": null,
+      "baseValue": 5,
+      "origin": "pilot_skill_level",
+      "value": 5,
+      "dependencies": [],
+      "steps": []
+    },
+    "skill.19760/349": {
+      "key": "skill.19760/349",
+      "attributeId": 349,
+      "name": "falloffBonus",
+      "unitId": 105,
+      "baseValue": 10,
+      "origin": "typeDogma:19760:349",
+      "value": 50,
+      "dependencies": [
+        "skill.19760/280",
+        "skill.19760/6205"
+      ],
+      "steps": [
+        {
+          "modifierId": "skill.19760.297.0.skill.19760",
+          "effectId": 297,
+          "sourceId": "skill.19760",
+          "operation": 0,
+          "sourceValue": 5,
+          "penalty": 1,
+          "before": 10,
+          "after": 50
+        },
+        {
+          "modifierId": "attribute-bound:skill.19760/349:maximum",
+          "effectId": 0,
+          "sourceId": "skill.19760",
+          "operation": 7,
+          "sourceValue": 50,
+          "penalty": 1,
+          "before": 50,
+          "after": 50,
+          "formula": {
+            "operation": "maximum",
+            "constant": null,
+            "itemId": null,
+            "attributeId": null,
+            "requirePositive": false,
+            "arguments": [
+              {
+                "operation": "constant",
+                "constant": 50,
+                "itemId": null,
+                "attributeId": null,
+                "requirePositive": false,
+                "arguments": []
+              },
+              {
+                "operation": "reference",
+                "constant": null,
+                "itemId": "skill.19760",
+                "attributeId": 6205,
+                "requirePositive": false,
+                "arguments": []
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "skill.19760/6205": {
+      "key": "skill.19760/6205",
+      "attributeId": 6205,
+      "name": "ConstantMinusNinetyNine",
+      "unitId": null,
+      "baseValue": -99,
+      "origin": "declared_dogma_default",
+      "value": -99,
+      "dependencies": [],
+      "steps": []
+    },
+    "skill.3433/280": {
+      "key": "skill.3433/280",
+      "attributeId": 280,
+      "name": "skillLevel",
+      "unitId": null,
+      "baseValue": 5,
+      "origin": "pilot_skill_level",
+      "value": 5,
+      "dependencies": [],
+      "steps": []
+    },
+    "skill.3433/317": {
+      "key": "skill.3433/317",
+      "attributeId": 317,
+      "name": "capNeedBonus",
+      "unitId": 105,
+      "baseValue": -5,
+      "origin": "typeDogma:3433:317",
+      "value": -25,
+      "dependencies": [
+        "skill.3433/280"
+      ],
+      "steps": [
+        {
+          "modifierId": "skill.3433.225.0.skill.3433",
+          "effectId": 225,
+          "sourceId": "skill.3433",
+          "operation": 0,
+          "sourceValue": 5,
+          "penalty": 1,
+          "before": -5,
+          "after": -25
+        }
+      ]
+    }
+  }
+}
