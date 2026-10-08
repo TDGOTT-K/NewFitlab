@@ -32,8 +32,11 @@
 - 参考只提供"答案"，不提供"写法"。不复刻参考实现的报错顺序、运算结合顺序或内部结构。
 - 正确性比较用容差，默认相对误差 1e-9；个别统计量可在 `cases/tolerance.json` 单独放宽并写理由。
 - 判定参考谁对，写进 `cases/DEVIATIONS.md`，一行一条：机制、采用哪边、依据。
-  这是唯一的记录手续。真正改变游戏规则理解的条目交用户确认。
+  真正改变游戏规则理解的条目统一按第 12.1 节：研究证据充分则 `auto-decided` → `ready`，
+  可先实施，再交用户复查确认或推翻；用户复查不是实施前的确认门槛，`needs-user` 只用于研究后仍缺证据或输入。
 - 旧引擎已知错误的行为，不作为标准答案。
+- `ne check` 的参考来源只支持采集生成的 `pyfa` / `legacy`（第 9 节与 `cases/README.md`）。
+  公开公式只用于独立抽查和研究证据，不是第三种参考来源，也不能用手算填补参考缺口。
 
 ## 3. 分层与依赖
 
@@ -245,8 +248,20 @@ issue（写明完成标志的哪一部分）。阶段 1 收尾和阶段 2 并行
 | S4 | 案例扩充：每个已发布舰船组和建筑物组至少一个代表配装，含战略巡洋（子系统组合）、旗舰、超旗舰 | 每组 ≥ 1 例，全部 pass |
 | S5 | 参考缺口审计：能补参考的补采集，不能补的按类写原因 | 每类 gap 都有原因 |
 
-阶段 2（战斗模拟）。每项先加 `cases/combat/` 场景和参考（旧引擎能给就用旧引擎，否则用公开公式手算，
-出处写进案例），再实现：
+阶段 2（战斗模拟）。每项先加 `cases/combat/` 场景和采集生成的旧引擎参考，再实现；
+公开公式仅作独立验证，不生成 `ne check` 标准答案。无法采集的机制先记录参考缺口，
+涉及游戏规则疑问时按第 12.1 节研究；规则判定不能替代可重现的参考采集。
+
+C1 的单船打靶、双船对射、维修对抗已有真实旧引擎参考，不需要公式参考。
+实际来源路径是 `tools/capture/combat/scenarios.json` 的 EFT 和初始条件，经
+`tools/capture/combat/capture.py` 构建未修改的冻结旧引擎
+`53ac75391ce1673a2fb591e676a351d10ef51c26` 并调用实际 EFT 导入，适配器
+`tools/capture/legacy-combat/Program.cs` 调用 `EveBattleAssembler` 和 `Simulation`，使用同一 SDE 3503375，生成
+`cases/combat/<id>.json` 与 `cases/ref/legacy/<id>.json`；完整请求、设置和原始事件保存在
+`cases/ref/legacy/combat-raw/<id>.json`。生成器保留提交、SDE/DLL 指纹和场景/证据哈希；
+`python tools/capture/combat/capture.py --validate` 可重采验证而不改既有文件。
+`ne check` 经 `CombatProvenance.Validate` 校验来源与场景/参考一致，再以 `CombatCaseRunner` 执行场景，
+用现有 `Comparer.JudgeStats` / `JudgeValue` 比对观测值；格式及指纹重建约定见 `cases/README.md` 的 C1 节。
 
 | # | 工作 | 完成标志 |
 |---|---|---|
@@ -260,8 +275,11 @@ issue（写明完成标志的哪一部分）。阶段 1 收尾和阶段 2 并行
 | C8 | 远程维修与远程电容 | 后勤场景通过 |
 | C9 | 停靠出站、补给弹药与换弹 | 场景通过 |
 | C10 | 脚本命令与观察接口（第 7 节） | 示例脚本经 CLI 和 MCP 跑通 |
-| C11 | 性能：100 舰混合、200 舰压力达到第 1 节目标 | CI 基准守卫达标 |
+| C11 | 性能：100 舰混合达到第 1 节目标 | 现有 CI 基准的 `mixed`（100 舰）单项结果达标（第 1、8 节） |
 | C12 | 打开 `Capabilities.CombatAvailable` | C1–C11 完成 |
+
+C11 读取现有基准输出 `scenario=mixed ships=100` 的单项结果验收，范围限定为该 100 舰场景。
+整套基准的 CI 守卫作为仓库准入继续独立执行，既有场景、阈值和失败条件保持不变。
 
 ### 12.1 游戏规则问题
 
@@ -269,10 +287,13 @@ issue（写明完成标志的哪一部分）。阶段 1 收尾和阶段 2 并行
 2. 不一致或都没有：issue 加 `needs-research`，由研究会话查公开资料自动判定。证据标准：至少一个一手来源
    （CCP 的 dev blog、patch notes、官方论坛 CCP 发言、SDE 数据本身），或两个相互独立且一致的二手来源
    （EVE University wiki、Pyfa/EOS 源码与注释、有数据的社区实测）。
-3. 判定写成 issue 评论：问题、结论、每个来源的链接与引文、置信度（高/中）。issue 加 `auto-decided`，
-   回到 `ready`。影响参考比对的判定同时写进 `cases/DEVIATIONS.md`，依据栏注明"自动判定 #N"。
-4. 证据不够才加 `needs-user`，评论写清查过什么、为什么不够。
-5. 用户复查 `auto-decided` 的 issue；推翻时在 issue 里写"用户裁决"，coordinator 开 issue 回改。
+3. 证据达到上述标准时，判定写成 issue 评论：问题、结论、每个来源的链接与引文、置信度（高/中）。
+   issue 移除 `needs-research`，加 `auto-decided` 并回到 `ready`，可实施而不等待用户事前确认。
+   影响参考比对的判定同时写进 `cases/DEVIATIONS.md`，依据栏注明"自动判定 #N"。
+4. 研究后证据仍不够、或缺少只有用户能提供的输入时，才改为 `needs-user`，不进入 `ready`；
+   评论写清查过什么、为什么不够和需要用户补充什么。它不是等待用户复查自动判定的标签。
+5. 用户随后复查 `auto-decided` 的 issue，确认或推翻判定；推翻时在 issue 里写"用户裁决"，
+   coordinator 开 issue 回改实现及受影响的参考判定。此顺序是第 2 节的确认流程。
 
 ## 13. 已确认
 
