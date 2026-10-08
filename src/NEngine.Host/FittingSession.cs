@@ -1,3 +1,4 @@
+using System.IO;
 using NEngine.Data;
 using NEngine.Dogma.Fit;
 
@@ -19,12 +20,25 @@ public sealed class FittingSession
     public StaticData Data { get; }
 
     /// <summary>
-    /// Load the existing binary library using the Data boundary's default path and environment override.
+    /// Load the requested SDE build using the Data boundary's default path and environment override.
+    /// The selected library must match the requested build before a session can evaluate any fits.
     /// Importing the pinned SDE remains the responsibility of <c>ne data</c>.
     /// </summary>
+    /// <param name="build">The SDE build identity required by the caller's ruleset.</param>
     /// <param name="repositoryRoot">Root containing <c>.cache/static/current.bin</c>.</param>
-    public static FittingSession LoadStatic(string repositoryRoot)
-        => new(StaticData.LoadDefault(repositoryRoot));
+    /// <returns>A session bound to the requested build.</returns>
+    /// <exception cref="InvalidDataException">The selected library belongs to a different SDE build.</exception>
+    public static FittingSession LoadStatic(int build, string repositoryRoot)
+    {
+        var data = StaticData.LoadDefault(repositoryRoot);
+        if (data.Build != build)
+        {
+            throw new InvalidDataException(
+                $"Requested SDE build {build}, but loaded build {data.Build}. " +
+                $"Select the matching library with {StaticData.PathVariable} or .cache/static/current.bin.");
+        }
+        return new FittingSession(data);
+    }
 
     /// <summary>Compile and evaluate a typed fit, returning Dogma's attributes, stats and issues.</summary>
     /// <param name="input">The complete fit, including module states, charges and skill levels.</param>
