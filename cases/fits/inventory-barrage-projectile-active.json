@@ -1,0 +1,9 @@
+{
+  "id": "inventory-barrage-projectile-active",
+  "source": "issue #151 effect 263 paired static attribute control",
+  "eft": "[Rifter, static action control]\n125mm Gatling AutoCannon I,EMP S",
+  "skills": "all5",
+  "states": {
+    "high:0": "active"
+  }
+}

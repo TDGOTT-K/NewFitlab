@@ -1,0 +1,9 @@
+{
+  "id": "inventory-barrage-energy-active",
+  "source": "issue #151 effect 263 paired static attribute control",
+  "eft": "[Punisher, static action control]\nDual Afocal Light Laser I,Multifrequency S",
+  "skills": "all5",
+  "states": {
+    "high:0": "active"
+  }
+}

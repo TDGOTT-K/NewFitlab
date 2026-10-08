@@ -7,6 +7,22 @@ namespace NEngine.Engine.Tests;
 
 public sealed class StaticEffectCoverageTests
 {
+    [Theory]
+    [InlineData(9, 184, -1)]
+    [InlineData(263, 168, 328)]
+    public void MissileAndBarrageCoverageRetainsPinnedActionMetadata(int id, int count, int falloff)
+    {
+        var effect = Shared.Data.Effect(id);
+        Assert.Equal(NEngine.Data.EffectCategory.Target, effect.Category);
+        Assert.True(effect.IsOffensive);
+        Assert.True(Shared.Data.Modifiers(effect).IsEmpty);
+        Assert.Equal(falloff, effect.FalloffAttributeId);
+        var entry = Assert.Single(EffectCoverage.Generate(Shared.Data), e => e.EffectId == id);
+        Assert.Equal(count, entry.TypeIds.Count);
+        Assert.Equal((EffectCoverageCategory.Runtime, EffectCoverageStatus.NoStaticAttributeEffect),
+            (entry.Category, entry.Status));
+    }
+
     [Fact]
     public void DebuffLanceHasOnlyActivationBindingsAndKeepsItsPublishedReferences()
     {
@@ -34,7 +50,8 @@ public sealed class StaticEffectCoverageTests
     [InlineData(6719, EffectCoverageStatus.Unimplemented)] // PANIC includes source/recipient bonuses.
     [InlineData(6732, EffectCoverageStatus.Unimplemented)]
     [InlineData(6753, EffectCoverageStatus.Unimplemented)]
-    [InlineData(9, EffectCoverageStatus.Unimplemented)] // Category alone does not establish attribute-free status.
+    [InlineData(9, EffectCoverageStatus.NoStaticAttributeEffect)] // #151 pinned dispatch and paired captures.
+    [InlineData(263, EffectCoverageStatus.NoStaticAttributeEffect)]
     [InlineData(1022, EffectCoverageStatus.Unimplemented)] // Starbase effect without static implementation.
     public void StaticStatusUsesAttributeEvidence(int id, EffectCoverageStatus expected)
     {

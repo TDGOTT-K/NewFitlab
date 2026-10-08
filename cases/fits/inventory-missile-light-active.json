@@ -1,0 +1,9 @@
+{
+  "id": "inventory-missile-light-active",
+  "source": "issue #151 effect 9 paired static attribute control",
+  "eft": "[Kestrel, static action control]\nLight Missile Launcher I,Mjolnir Light Missile",
+  "skills": "all5",
+  "states": {
+    "high:0": "active"
+  }
+}
