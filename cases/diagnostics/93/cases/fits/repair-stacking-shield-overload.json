@@ -1,0 +1,7 @@
+{
+  "id": "repair-stacking-shield-overload",
+  "source": "#93 exact shield stacking diagnostic; overload",
+  "eft": "[Maelstrom, Repair stacking diagnostic]\nLarge Shield Booster II\nShield Boost Amplifier II",
+  "skills": "all5",
+  "states": { "med:0": "overload" }
+}

@@ -1,0 +1,546 @@
+{
+  "affectedBy": {
+    "ship": {
+      "agility": {
+        "base": 0.111,
+        "final": 0.074925,
+        "afflictions": [
+          {
+            "sourceType": 3327,
+            "sourceName": "Spaceship Command",
+            "operation": "Operator.MULTIPLY",
+            "stackingGroup": null,
+            "preResistanceAmount": 0.9,
+            "postResistanceAmount": 0.9,
+            "used": true
+          },
+          {
+            "sourceType": 3453,
+            "sourceName": "Evasive Maneuvering",
+            "operation": "Operator.MULTIPLY",
+            "stackingGroup": null,
+            "preResistanceAmount": 0.75,
+            "postResistanceAmount": 0.75,
+            "used": true
+          }
+        ]
+      },
+      "hp": {
+        "base": 7700.0,
+        "final": 9625.0,
+        "afflictions": [
+          {
+            "sourceType": 3392,
+            "sourceName": "Mechanics",
+            "operation": "Operator.MULTIPLY",
+            "stackingGroup": null,
+            "preResistanceAmount": 1.25,
+            "postResistanceAmount": 1.25,
+            "used": true
+          }
+        ]
+      },
+      "armorHP": {
+        "base": 8250.0,
+        "final": 10312.5,
+        "afflictions": [
+          {
+            "sourceType": 3394,
+            "sourceName": "Hull Upgrades",
+            "operation": "Operator.MULTIPLY",
+            "stackingGroup": null,
+            "preResistanceAmount": 1.25,
+            "postResistanceAmount": 1.25,
+            "used": true
+          }
+        ]
+      },
+      "powerOutput": {
+        "base": 18000.0,
+        "final": 22500.0,
+        "afflictions": [
+          {
+            "sourceType": 3413,
+            "sourceName": "Power Grid Management",
+            "operation": "Operator.MULTIPLY",
+            "stackingGroup": null,
+            "preResistanceAmount": 1.25,
+            "postResistanceAmount": 1.25,
+            "used": true
+          }
+        ]
+      },
+      "shieldRechargeRate": {
+        "base": 2500000.0,
+        "final": 1875000.0,
+        "afflictions": [
+          {
+            "sourceType": 3416,
+            "sourceName": "Shield Operation",
+            "operation": "Operator.MULTIPLY",
+            "stackingGroup": null,
+            "preResistanceAmount": 0.75,
+            "postResistanceAmount": 0.75,
+            "used": true
+          }
+        ]
+      },
+      "rechargeRate": {
+        "base": 1250000.0,
+        "final": 937500.0,
+        "afflictions": [
+          {
+            "sourceType": 3417,
+            "sourceName": "Capacitor Systems Operation",
+            "operation": "Operator.MULTIPLY",
+            "stackingGroup": null,
+            "preResistanceAmount": 0.75,
+            "postResistanceAmount": 0.75,
+            "used": true
+          }
+        ]
+      },
+      "capacitorCapacity": {
+        "base": 6000.0,
+        "final": 7500.0,
+        "afflictions": [
+          {
+            "sourceType": 3418,
+            "sourceName": "Capacitor Management",
+            "operation": "Operator.MULTIPLY",
+            "stackingGroup": null,
+            "preResistanceAmount": 1.25,
+            "postResistanceAmount": 1.25,
+            "used": true
+          }
+        ]
+      },
+      "shieldCapacity": {
+        "base": 8800.0,
+        "final": 11000.0,
+        "afflictions": [
+          {
+            "sourceType": 3419,
+            "sourceName": "Shield Management",
+            "operation": "Operator.MULTIPLY",
+            "stackingGroup": null,
+            "preResistanceAmount": 1.25,
+            "postResistanceAmount": 1.25,
+            "used": true
+          }
+        ]
+      },
+      "shieldUniformity": {
+        "base": 0.75,
+        "final": 1.0,
+        "afflictions": [
+          {
+            "sourceType": 3420,
+            "sourceName": "Tactical Shield Manipulation",
+            "operation": "Operator.PREINCREASE",
+            "stackingGroup": null,
+            "preResistanceAmount": 0.25,
+            "postResistanceAmount": 0.25,
+            "used": true
+          }
+        ]
+      },
+      "cpuOutput": {
+        "base": 640.0,
+        "final": 800.0,
+        "afflictions": [
+          {
+            "sourceType": 3426,
+            "sourceName": "CPU Management",
+            "operation": "Operator.MULTIPLY",
+            "stackingGroup": null,
+            "preResistanceAmount": 1.25,
+            "postResistanceAmount": 1.25,
+            "used": true
+          }
+        ]
+      },
+      "maxTargetRange": {
+        "base": 90000.0,
+        "final": 112500.0,
+        "afflictions": [
+          {
+            "sourceType": 3428,
+            "sourceName": "Long Range Targeting",
+            "operation": "Operator.MULTIPLY",
+            "stackingGroup": null,
+            "preResistanceAmount": 1.25,
+            "postResistanceAmount": 1.25,
+            "used": true
+          }
+        ]
+      },
+      "maxTargetsLockedFromSkills": {
+        "base": 2,
+        "final": 12.0,
+        "afflictions": [
+          {
+            "sourceType": 3429,
+            "sourceName": "Target Management",
+            "operation": "Operator.PREINCREASE",
+            "stackingGroup": null,
+            "preResistanceAmount": 5.0,
+            "postResistanceAmount": 5.0,
+            "used": true
+          },
+          {
+            "sourceType": 3430,
+            "sourceName": "Advanced Target Management",
+            "operation": "Operator.PREINCREASE",
+            "stackingGroup": null,
+            "preResistanceAmount": 5.0,
+            "postResistanceAmount": 5.0,
+            "used": true
+          }
+        ]
+      },
+      "scanResolution": {
+        "base": 125.0,
+        "final": 156.25,
+        "afflictions": [
+          {
+            "sourceType": 3431,
+            "sourceName": "Signature Analysis",
+            "operation": "Operator.MULTIPLY",
+            "stackingGroup": null,
+            "preResistanceAmount": 1.25,
+            "postResistanceAmount": 1.25,
+            "used": true
+          }
+        ]
+      },
+      "maxActiveDrones": {
+        "base": 0,
+        "final": 5.0,
+        "afflictions": [
+          {
+            "sourceType": 3436,
+            "sourceName": "Drones",
+            "operation": "Operator.PREINCREASE",
+            "stackingGroup": null,
+            "preResistanceAmount": 5.0,
+            "postResistanceAmount": 5.0,
+            "used": true
+          }
+        ]
+      },
+      "droneControlRange": {
+        "base": 20000,
+        "final": 60000.0,
+        "afflictions": [
+          {
+            "sourceType": 3437,
+            "sourceName": "Drone Avionics",
+            "operation": "Operator.PREINCREASE",
+            "stackingGroup": null,
+            "preResistanceAmount": 25000.0,
+            "postResistanceAmount": 25000.0,
+            "used": true
+          },
+          {
+            "sourceType": 23566,
+            "sourceName": "Advanced Drone Avionics",
+            "operation": "Operator.PREINCREASE",
+            "stackingGroup": null,
+            "preResistanceAmount": 15000.0,
+            "postResistanceAmount": 15000.0,
+            "used": true
+          }
+        ]
+      },
+      "maxVelocity": {
+        "base": 120.0,
+        "final": 150.0,
+        "afflictions": [
+          {
+            "sourceType": 3449,
+            "sourceName": "Navigation",
+            "operation": "Operator.MULTIPLY",
+            "stackingGroup": null,
+            "preResistanceAmount": 1.25,
+            "postResistanceAmount": 1.25,
+            "used": true
+          }
+        ]
+      },
+      "warpCapacitorNeed": {
+        "base": 1.38e-07,
+        "final": 6.9e-08,
+        "afflictions": [
+          {
+            "sourceType": 3455,
+            "sourceName": "Warp Drive Operation",
+            "operation": "Operator.MULTIPLY",
+            "stackingGroup": null,
+            "preResistanceAmount": 0.5,
+            "postResistanceAmount": 0.5,
+            "used": true
+          }
+        ]
+      },
+      "jumpDriveCapacitorNeed": {
+        "base": 1.0,
+        "final": 0.75,
+        "afflictions": [
+          {
+            "sourceType": 3456,
+            "sourceName": "Jump Drive Operation",
+            "operation": "Operator.MULTIPLY",
+            "stackingGroup": null,
+            "preResistanceAmount": 0.75,
+            "postResistanceAmount": 0.75,
+            "used": true
+          }
+        ]
+      },
+      "jumpDriveConsumptionAmount": {
+        "base": 2000.0,
+        "final": 1000.0,
+        "afflictions": [
+          {
+            "sourceType": 21610,
+            "sourceName": "Jump Fuel Conservation",
+            "operation": "Operator.MULTIPLY",
+            "stackingGroup": null,
+            "preResistanceAmount": 0.5,
+            "postResistanceAmount": 0.5,
+            "used": true
+          }
+        ]
+      },
+      "jumpDriveRange": {
+        "base": 0.0,
+        "final": 0.0,
+        "afflictions": [
+          {
+            "sourceType": 21611,
+            "sourceName": "Jump Drive Calibration",
+            "operation": "Operator.MULTIPLY",
+            "stackingGroup": null,
+            "preResistanceAmount": 2.0,
+            "postResistanceAmount": 2.0,
+            "used": true
+          }
+        ]
+      },
+      "maxJumpClones": {
+        "base": 0.0,
+        "final": 0.0,
+        "afflictions": [
+          {
+            "sourceType": 24606,
+            "sourceName": "Cloning Facility Operation",
+            "operation": "Operator.MULTIPLY",
+            "stackingGroup": null,
+            "preResistanceAmount": 1.75,
+            "postResistanceAmount": 1.75,
+            "used": true
+          }
+        ]
+      },
+      "fighterCapacity": {
+        "base": 0.0,
+        "final": 0.0,
+        "afflictions": [
+          {
+            "sourceType": 24613,
+            "sourceName": "Fighter Hangar Management",
+            "operation": "Operator.MULTIPLY",
+            "stackingGroup": null,
+            "preResistanceAmount": 1.25,
+            "postResistanceAmount": 1.25,
+            "used": true
+          }
+        ]
+      },
+      "scanMagnetometricStrength": {
+        "base": 0.0,
+        "final": 0.0,
+        "afflictions": [
+          {
+            "sourceType": 32999,
+            "sourceName": "Magnetometric Sensor Compensation",
+            "operation": "Operator.MULTIPLY",
+            "stackingGroup": null,
+            "preResistanceAmount": 1.2,
+            "postResistanceAmount": 1.2,
+            "used": true
+          }
+        ]
+      },
+      "scanGravimetricStrength": {
+        "base": 0.0,
+        "final": 0.0,
+        "afflictions": [
+          {
+            "sourceType": 33000,
+            "sourceName": "Gravimetric Sensor Compensation",
+            "operation": "Operator.MULTIPLY",
+            "stackingGroup": null,
+            "preResistanceAmount": 1.2,
+            "postResistanceAmount": 1.2,
+            "used": true
+          }
+        ]
+      },
+      "scanLadarStrength": {
+        "base": 21.0,
+        "final": 25.2,
+        "afflictions": [
+          {
+            "sourceType": 33001,
+            "sourceName": "Ladar Sensor Compensation",
+            "operation": "Operator.MULTIPLY",
+            "stackingGroup": null,
+            "preResistanceAmount": 1.2,
+            "postResistanceAmount": 1.2,
+            "used": true
+          }
+        ]
+      },
+      "scanRadarStrength": {
+        "base": 0.0,
+        "final": 0.0,
+        "afflictions": [
+          {
+            "sourceType": 33002,
+            "sourceName": "Radar Sensor Compensation",
+            "operation": "Operator.MULTIPLY",
+            "stackingGroup": null,
+            "preResistanceAmount": 1.2,
+            "postResistanceAmount": 1.2,
+            "used": true
+          }
+        ]
+      },
+      "shieldRepair": {
+        "base": 0,
+        "final": 179.9926268820546,
+        "afflictions": [
+          {
+            "sourceType": 10858,
+            "sourceName": "Large Shield Booster II",
+            "operation": "Operator.PREINCREASE",
+            "stackingGroup": null,
+            "preResistanceAmount": 179.9926268820546,
+            "postResistanceAmount": 179.9926268820546,
+            "used": true
+          }
+        ]
+      }
+    },
+    "med:0": {
+      "capacitorNeed": {
+        "base": 160.0,
+        "final": 144.0,
+        "afflictions": [
+          {
+            "sourceType": 21059,
+            "sourceName": "Shield Compensation",
+            "operation": "Operator.MULTIPLY",
+            "stackingGroup": null,
+            "preResistanceAmount": 0.9,
+            "postResistanceAmount": 0.9,
+            "used": true
+          }
+        ]
+      },
+      "heatDamage": {
+        "base": 1.3,
+        "final": 1.9500000000000002,
+        "afflictions": [
+          {
+            "sourceType": 28164,
+            "sourceName": "Thermodynamics",
+            "operation": "Operator.MULTIPLY",
+            "stackingGroup": null,
+            "preResistanceAmount": 0.75,
+            "postResistanceAmount": 0.75,
+            "used": true
+          },
+          {
+            "sourceType": 24443,
+            "sourceName": "Shield Boost Amplifier II",
+            "operation": "Operator.MULTIPLY",
+            "stackingGroup": null,
+            "preResistanceAmount": 2.0,
+            "postResistanceAmount": 2.0,
+            "used": true
+          }
+        ]
+      },
+      "shieldBonus": {
+        "base": 276.0,
+        "final": 611.9749313989856,
+        "afflictions": [
+          {
+            "sourceType": 3337,
+            "sourceName": "Minmatar Battleship",
+            "operation": "Operator.MULTIPLY",
+            "stackingGroup": null,
+            "preResistanceAmount": 1.5,
+            "postResistanceAmount": 1.5,
+            "used": true
+          },
+          {
+            "sourceType": 10858,
+            "sourceName": "Large Shield Booster II",
+            "operation": "Operator.MULTIPLY",
+            "stackingGroup": "default",
+            "preResistanceAmount": 1.1,
+            "postResistanceAmount": 1.1,
+            "used": true
+          },
+          {
+            "sourceType": 24443,
+            "sourceName": "Shield Boost Amplifier II",
+            "operation": "Operator.MULTIPLY",
+            "stackingGroup": "default",
+            "preResistanceAmount": 1.3599999999999999,
+            "postResistanceAmount": 1.3599999999999999,
+            "used": true
+          }
+        ]
+      },
+      "duration": {
+        "base": 4000.0,
+        "final": 3400.0,
+        "afflictions": [
+          {
+            "sourceType": 10858,
+            "sourceName": "Large Shield Booster II",
+            "operation": "Operator.MULTIPLY",
+            "stackingGroup": null,
+            "preResistanceAmount": 0.85,
+            "postResistanceAmount": 0.85,
+            "used": true
+          }
+        ]
+      }
+    },
+    "med:1": {}
+  },
+  "penaltyCalls": [
+    {
+      "attribute": "shieldBonus",
+      "group": "default",
+      "rank": 0,
+      "factor": 1.3599999999999999,
+      "before": 414.0,
+      "penalty": 1.0
+    },
+    {
+      "attribute": "shieldBonus",
+      "group": "default",
+      "rank": 1,
+      "factor": 1.1,
+      "before": 563.04,
+      "penalty": 0.8691199808003975
+    }
+  ]
+}
