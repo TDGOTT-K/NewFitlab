@@ -1,0 +1,9 @@
+{
+  "id": "inventory-mining-cloud-25540-active",
+  "source": "issue #182 fitted gas source; no cloud or extraction",
+  "eft": "[Venture, Gas source control]\n'Crop' Gas Cloud Scoop",
+  "skills": "all5",
+  "states": {
+    "high:0": "active"
+  }
+}
