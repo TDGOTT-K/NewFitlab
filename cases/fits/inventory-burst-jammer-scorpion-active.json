@@ -1,0 +1,9 @@
+{
+  "id": "inventory-burst-jammer-scorpion-active",
+  "source": "issue #178 effect6714 paired static source; no recipient",
+  "eft": "[Scorpion, Burst jammer static control]\nBurst Jammer II",
+  "skills": "all5",
+  "states": {
+    "med:0": "active"
+  }
+}
