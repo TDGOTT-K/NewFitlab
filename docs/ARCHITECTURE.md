@@ -39,17 +39,17 @@
 
 ```
 NEngine.Data      SDE jsonl → 二进制静态库；唯一允许接触 JSON 的项目
-NEngine.Kernel    属性程序、DetMath、事件内核；不含任何 EVE 名词
+NEngine.Kernel    属性程序、DetMath、事件内核、通用模拟输入准入；不含任何 EVE 名词
 NEngine.Dogma     EVE 配装管线（`Dogma/Fit`）：配装 → 实例 → 效果 → 修饰 → 属性程序 → 派生数值
 NEngine.World     世界骨架：分区、全局身份、归属与控制、命令、观察、库存、服务作业；与规则无关
-NEngine.Rules.Eve 战斗模块：电容、防御、运动、锁定、武器、维修、EWAR……
+NEngine.Rules.Eve 战斗场景准入与战斗模块：电容、防御、运动、锁定、武器、维修、EWAR……
 NEngine.Host      EngineSession、CLI、MCP；只做输入输出投影
 ```
 
 依赖只向下。Kernel 不引用 Data/Dogma/World/Rules；World 只引用 Kernel，规则通过 `IPartitionRules` 接入；
-Rules.Eve 通过 Dogma 的编译结果拿属性，
-不自己从静态数据算属性。现有 `NEngine.Admission` 拆掉：静态数据进 Data，配装管线进 Dogma，
-战斗场景准入并入 Rules.Eve（见第 10 节）。
+Host 直接引用 Data、Dogma、Kernel 和 Rules.Eve；Rules.Eve 通过 Dogma 的编译结果拿属性，
+不自己从静态数据算属性。`NEngine.Admission` 已移除：静态数据归 Data，配装管线归 Dogma，
+战斗场景准入归 Rules.Eve，通用模拟输入准入归 Kernel（见第 10 节）。
 ## 4. 静态数据（NEngine.Data）
 
 - 来源：官方 SDE jsonl zip，当前锁定 build 3503375，URL 和 sha256 见 `data/source-lock.json`。
@@ -178,11 +178,12 @@ tools/capture/        生成参考的脚本（Pyfa 在独立 Python 环境里跑
 | `Kernel/Attributes`、`Kernel/Determinism`、`Kernel/Runtime` | 保留 | 通用、确定、已支持 guard/动态修饰/增量重算 |
 | `Dogma` 通用编译器（`DogmaProgramCompiler`、`GraphValidation`、`RootClosure`） | 保留，迁入新 Dogma | 是修饰边到属性程序的通用桥 |
 | `Dogma/Conditional`、`Dogma/Segmented`、`Dogma/Import` | 删除 | 只为复刻旧引擎"按根序报首错"的语义 |
-| `Admission/EveStaticData` | 由 `NEngine.Data` 重写 | 绑定 31 个固定子集文件 |
-| `Admission/NativeFitting` 中 Selector、DeclarativeExpansion、InstanceBuilder | 精简后迁入新 Dogma | 这部分是真正的通用逻辑 |
-| `Admission/NativeFitting` 其余（逐效果 Validate、Qualification、Hull/Charge Validation、Graph/Qualification） | 删除 | 复刻旧引擎报错顺序；由第 5 节第 3、5、6 步替代 |
-| `Admission/Static`（快照 wire/hash） | 删除 | 自造协议，无消费者价值 |
-| `Admission/Combat` | 并入 Rules.Eve，改为消费 `FitResult` | 战斗场景准入 |
+| `Admission/EveStaticData` | 已由 `NEngine.Data` 重写 | 绑定 31 个固定子集文件 |
+| `Admission/NativeFitting` 中 Selector、DeclarativeExpansion、InstanceBuilder | 已精简并迁入新 Dogma | 这部分是真正的通用逻辑 |
+| `Admission/NativeFitting` 其余（逐效果 Validate、Qualification、Hull/Charge Validation、Graph/Qualification） | 已删除 | 复刻旧引擎报错顺序；由第 5 节第 3、5、6 步替代 |
+| `Admission/Static`（快照 wire/hash） | 已删除 | 自造协议，无消费者价值 |
+| `Admission/Combat` | 已并入 Rules.Eve，保留 Dogma 编译配装及 `FitResult` 求值 | 战斗场景准入；纯迁移，不改输入行为 |
+| `Admission` 通用准入（Simulation、PhasePlan、SampleKey、FutureInput） | 已并入 Kernel，Admission 项目已删除 | 通用模拟输入边界，不含 EVE 名词 |
 | `Rules.Eve/Combat` | 保留，按第 6 节修订 | 战斗样板 |
 | `Host/Static` | 按第 8 节重写 | 绑定旧投影 |
 | `tests/NEngine.Integration.Tests/NativeFitting`（13483 个文件，含 `.bundle`） | 删除 | 由案例库替代；`.bundle` 是 oracle 源码副本，改为只记提交号 |
@@ -191,7 +192,7 @@ tools/capture/        生成参考的脚本（Pyfa 在独立 Python 环境里跑
 | `docs/specs`、`requests`、`tasks`、`plan`、`archive`、`contracts`、`templates` | 移到 `docs/history/`，agent 不读 | 历史留在 Git |
 | `.worktrees/` 下约 80 个旧任务工作树 | 核对无未提交改动后清理 | 占盘 |
 
-删除放在新 Data 层接入的同一个 PR 里完成，Combat 准入同时改接新数据层。
+Admission 的静态配装替换与通用、战斗准入迁移均已完成。
 旧代码都在 Git 历史里，需要时可以找回。
 
 ## 11. 用程序守住的规则

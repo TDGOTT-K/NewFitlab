@@ -1,6 +1,9 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using NEngine.Kernel.Runtime;
 
-namespace NEngine.Admission;
+namespace NEngine.Kernel.Admission;
 
 public sealed record PhaseSpec(string Name, PhasePolicy Policy, IReadOnlyList<string> After, int Priority = 0);
 public enum PhasePlanError : byte { None, DuplicateName, InvalidPolicy, MissingDependency, Cycle, Empty }

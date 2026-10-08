@@ -1,6 +1,6 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using NEngine.Admission.Combat;
+using NEngine.Rules.Eve.Combat.Admission;
 using NEngine.Integration.Tests.Combat.Capture;
 using NEngine.Rules.Eve.Combat;
 

@@ -1,7 +1,7 @@
 using NEngine.Dogma.Fit;
 using NEngine.Rules.Eve.Combat;
 
-namespace NEngine.Admission.Combat;
+namespace NEngine.Rules.Eve.Combat.Admission;
 
 /// <summary>
 /// External combat input with string identities, as produced by the static fitting pipeline (or, until

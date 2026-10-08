@@ -1,8 +1,10 @@
+using System;
+using System.Collections.Generic;
 using System.Buffers;
 using System.Text.Json;
 using NEngine.Kernel.Determinism;
 
-namespace NEngine.Admission;
+namespace NEngine.Kernel.Admission;
 
 public readonly record struct SampleField(
     string Name, string? Text = null, ulong? Unsigned = null, long? Signed = null);

@@ -1,6 +1,6 @@
 using System.Text.Json;
-using NEngine.Admission;
-using NEngine.Admission.Combat;
+using NEngine.Kernel.Admission;
+using NEngine.Rules.Eve.Combat.Admission;
 using NEngine.Dogma.Fit;
 using NEngine.Kernel.Runtime;
 using NEngine.Rules.Eve.Combat;

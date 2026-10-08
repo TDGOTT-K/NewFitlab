@@ -8,13 +8,6 @@
         "resolved": "4.14.0",
         "contentHash": "gSWJlDWwmDhtbrEJGiHqvEjz9KthIiFD0qYB8zZ6a7z+xpMSPEtM9yTYELSa58iFWYlzSRqP9FXO6KoT3+ZMtg=="
       },
-      "nengine.admission": {
-        "type": "Project",
-        "dependencies": {
-          "NEngine.Kernel": "[0.1.0, )",
-          "NEngine.Rules.Eve": "[0.1.0, )"
-        }
-      },
       "nengine.data": {
         "type": "Project"
       },
@@ -28,10 +21,10 @@
       "nengine.host": {
         "type": "Project",
         "dependencies": {
-          "NEngine.Admission": "[0.1.0, )",
           "NEngine.Data": "[0.1.0, )",
           "NEngine.Dogma": "[0.1.0, )",
           "NEngine.Kernel": "[0.1.0, )",
+          "NEngine.Rules.Eve": "[0.1.0, )",
           "NEngine.Rules.Sample": "[0.1.0, )",
           "NEngine.Scripting": "[0.1.0, )"
         }

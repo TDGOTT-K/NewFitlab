@@ -18,7 +18,7 @@
     <ProjectReference Include="../../src/NEngine.Data/NEngine.Data.csproj" />
     <ProjectReference Include="../../src/NEngine.Dogma/NEngine.Dogma.csproj" />
     <ProjectReference Include="../../src/NEngine.World/NEngine.World.csproj" />
-    <ProjectReference Include="../../src/NEngine.Admission/NEngine.Admission.csproj" />
+    <ProjectReference Include="../../src/NEngine.Rules.Eve/NEngine.Rules.Eve.csproj" />
     <ProjectReference Include="../../src/NEngine.Host/NEngine.Host.csproj" />
   </ItemGroup>
 </Project>
