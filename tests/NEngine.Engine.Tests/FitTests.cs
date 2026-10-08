@@ -119,9 +119,9 @@ public sealed class FitTests(ITestOutputHelper output)
         var data = Shared.Data; // Static loading and EFT parsing stay outside the timed region.
         var fit = Eft.Parse(data, Rifter, SkillProfile.AllFive).Fit!;
         var result = FitBenchmark.Measure(data, fit);
-        output.WriteLine($"Compile + Evaluate: median={result.MedianMilliseconds:F3} ms/fit " +
+        output.WriteLine($"Compile + Evaluate: trimmed mean={result.TrimmedMeanMilliseconds:F3} ms/fit " +
             $"over {FitBenchmark.MeasurementFits} fits; limit={FitBenchmark.MaximumMilliseconds} ms");
-        Assert.True(result.Passed, $"median={result.MedianMilliseconds:F3} ms/fit");
+        Assert.True(result.Passed, $"trimmed mean={result.TrimmedMeanMilliseconds:F3} ms/fit");
     }
 
     [Theory]
@@ -216,24 +216,24 @@ public sealed class FitTests(ITestOutputHelper output)
             result.Stats.Select(s => (s.Key, BitConverter.DoubleToInt64Bits(s.Value))));
     }
 
-    [Fact]
-    public void FitGateIgnoresIsolatedStallsButRejectsConsistentlySlowFits()
+    [Theory]
+    [InlineData(1, 1, true)]
+    [InlineData(10, 45.55, false)]
+    [InlineData(21, 100, false)]
+    public void FitGateIgnoresOneStallButRejectsRepeatedSlowFits(int slowSamples, double mean, bool passed)
     {
         var times = new double[FitBenchmark.MeasurementFits];
-        Array.Fill(times, 6);
-        times[0] = 500;
+        Array.Fill(times, 1);
+        Array.Fill(times, 100, 0, slowSamples);
         var result = new FitBenchmarkResult(times);
-        Assert.Equal(6, result.MedianMilliseconds);
-        Assert.True(result.Passed);
-        Array.Fill(times, 10.001);
-        times[0] = 1;
-        Assert.False(new FitBenchmarkResult(times).Passed);
+        Assert.Equal(mean, result.TrimmedMeanMilliseconds, 9);
+        Assert.Equal(passed, result.Passed);
     }
 
     [Theory]
     [InlineData(9.999, true)]
     [InlineData(10, false)]
     [InlineData(10.001, false)]
-    public void FitGateKeepsTheStrictTenMillisecondLimit(double median, bool passed) =>
-        Assert.Equal(passed, new FitBenchmarkResult([median + 1, median - 1]).Passed);
+    public void FitGateKeepsTheStrictTenMillisecondLimit(double mean, bool passed) =>
+        Assert.Equal(passed, new FitBenchmarkResult([mean + 1, mean]).Passed);
 }

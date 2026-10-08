@@ -9,6 +9,7 @@ public static class FitBenchmark
 {
     public const int WarmupFits = 5;
     public const int MeasurementFits = 21;
+    public const int MaximumDiscardedSamples = 1;
     public const double MaximumMilliseconds = 10; // ARCHITECTURE 8; no environment override.
 
     public static FitBenchmarkResult Measure(StaticData data, FitInput fit)
@@ -25,18 +26,24 @@ public static class FitBenchmark
     }
 }
 
-/// <summary>The median rejects isolated scheduler stalls; consistently slow fits still fail.</summary>
+/// <summary>Mean after discarding at most one slowest sample; repeated stalls still contribute to the gate.</summary>
 public sealed class FitBenchmarkResult
 {
     public FitBenchmarkResult(double[] times)
     {
         Array.Sort(times);
-        var middle = times.Length / 2;
-        MedianMilliseconds = times.Length % 2 == 0
-            ? (times[middle - 1] + times[middle]) / 2
-            : times[middle];
+        // Retain at least one measurement for short sample sets.
+        var discarded = Math.Min(FitBenchmark.MaximumDiscardedSamples, times.Length - 1);
+        var retained = times.Length - discarded;
+        var total = 0.0;
+        for (var i = 0; i < retained; i++)
+        {
+            total += times[i];
+        }
+        TrimmedMeanMilliseconds = total / retained;
     }
 
-    public double MedianMilliseconds { get; }
-    public bool Passed => MedianMilliseconds < FitBenchmark.MaximumMilliseconds;
+    /// <summary>Average milliseconds per fit with only the slowest sample excluded.</summary>
+    public double TrimmedMeanMilliseconds { get; }
+    public bool Passed => TrimmedMeanMilliseconds < FitBenchmark.MaximumMilliseconds;
 }
