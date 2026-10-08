@@ -130,9 +130,12 @@ def parse_fit(case):
         if base.isAbyssal:
             raise ValueError(f"Mutated item lacks base type and mutation values: {base.name}")
         if category == "Drone":
+            active = case.get("droneActive", {}).get(f"drone:{counters['drone']}", 0)
+            if type(active) is not int or not 0 <= active <= count:
+                raise ValueError(f"DRONE_STATE: invalid active count at drone:{counters['drone']}")
             entity, rack, collection = Drone(base), "drone", fit.drones
             entity.amount = count
-            entity.amountActive = case.get("droneActive", {}).get(f"drone:{counters['drone']}", 0)
+            entity.amountActive = active
         elif category == "Implant":
             is_booster = base.group.name == "Booster"
             entity = Booster(base) if is_booster else Implant(base)
