@@ -8,7 +8,7 @@ internal static class FitPositions
 {
     /// <summary>
     /// Rack membership and the index lower bound are independent of SDE rack compatibility and capacity.
-    /// Preserve both diagnostics when both fields are malformed. Neither field is inferred or rewritten.
+    /// Preserve independent diagnostics for malformed rack, index and state; none is inferred or rewritten.
     /// The caller excludes rejected inputs before subsystem selection and any rack array lookup.
     /// </summary>
     public static bool Module(FitInput fit, int input, List<FitIssue> issues)
@@ -27,6 +27,8 @@ internal static class FitPositions
                 ModuleIdentity(input, module) + ": module index must be nonnegative"));
             admitted = false;
         }
+        // Do not short circuit: malformed positions must still report an independently invalid state.
+        admitted &= FitModuleStates.Admit(module, input, issues);
         return admitted;
     }
 
