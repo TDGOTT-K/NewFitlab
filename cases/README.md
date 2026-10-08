@@ -98,6 +98,7 @@
 | `cap.recharge_peak_gj_s` | 电容自然回充峰值 GJ/s：最终舰体 482 `capacitorCapacity`（GJ）× 2.5 ÷（最终 55 `rechargeRate`（ms）/1000）。峰值位于容量的 25%；含技能和当前状态启用的容量/回充修饰，不减激活模块耗电，不含注电、电容稳定性、持续坦度或运行期回充 |
 | `shield.recharge_peak_hp_s` | 被动护盾峰值回充 HP/s：最终舰体 263 `shieldCapacity`（HP）× 2.5 ÷（最终 479 `shieldRechargeRate`（毫秒）/1000）。峰值在护盾比例 25%，含技能、舰体及当前状态启用的容量与回充时间修饰；不含当前护盾比例的瞬时回充、抗性换算、持续坦度或主动护盾回充器维修量 |
 | `speed.max` | 最大速度（m/s），按当前模块状态 |
+| `lock.time_40m_s` / `lock.time_400m_s` | 固定 40 m / 400 m 签名目标的未取整锁定时间（秒）；公式、共同范围及排除项见下文 |
 | `warp.speed_au_s` | 标称最大跃迁速度（AU/s）：最终舰体 1281 `baseWarpSpeed`（单位 144，AU/s）× 最终 600 `warpSpeedMultiplier`（单位 104，无量纲乘数）。含技能、舰体及配装的跃迁速度修饰，与亚光速 `speed.max`、起跳时间 `align_s` 分开；不含加速/减速、航行时间、跃迁准入、拦截泡或运行期状态 |
 | `align_s` | 起跳时间（秒），未取整 |
 | `signature` | 信号半径（m） |
@@ -243,6 +244,31 @@ ECCM Script 装填 Sensor Booster II，分别 active 与 online，覆盖修饰�
 `ehp-resist-stacking`、`turret-rifter-active`、`missile-kestrel-active`；每例都采集四种单伤害 profile。
 
 ## 判定表与容差
+
+固定签名锁定时间：`lock.time_40m_s` / `lock.time_400m_s` 是对假想目标恰好 40 m / 400 m
+签名半径的未取整持续时间（秒），公式 `40000 / scan / asinh(radius)^2`。
+`scan` 读取最终舰体 564 `scanResolution` 的原生毫米值；目标签名用米，不能把扫描分辨率换算成米。
+本引擎使用 `DetMath.Log(r + DetMath.Sqrt(r*r + 1))` 计算这两个固定正半径的 asinh。
+仅对舰船（category 6）且最终 `0 < scan <= 1e9` mm、两个未取整时长均在 `[0.001, 1800]` s
+的共同范围内输出整对字段。其余只省略这两个新键，保留所有既有统计量；不回退到 scanSpeed、不夹紧。
+这不是目标舰种推断；不含距离、射程、服务器 tick 取整、获取调度、传感器强度、目标数量、
+锁定恢复、隐形后延迟或运行期目标状态。
+
+Pyfa v2.68.0（`075d5c4585b48de6401cb52f74c679c6f994cf19`）实际 API 是
+`eos/saveddata/fit.py` 的 `Fit.calculateLockTime(radius)`，调用 `eos/calc.py.calculateLockTime`。
+正扫描分辨率路径在 1800 s 夹紧；无扫描分辨率时采用 scanSpeed 回退，均不扩展本切片范围。
+冻结旧引擎 `53ac75391ce1673a2fb591e676a351d10ef51c26` 的实际公开 API
+`TargetLocking.Duration(scan, signature, multiplier=1)` 无夹紧，接受 `[0.001, 3600]` s。
+共同边界由 #110 的批准决定限定，不选择两参考在边界外的不同语义。
+旧引擎先读取 `EveMetricReadouts` 的最终 `scanResolution`（`ship/564`，`native_unit_102`），
+再由 `tools/capture/legacy-lock-times` 反射调用未修改的冻结 `NEngine.Core.dll`，保留 API 原始输出。
+采集器不重写持续时间公式；Pyfa 仅用原始 40 m 上界的扫描分辨率不等式选域，答案仍取实际 API。
+SDE 3503375 的 564 单位为 102 `Millimeters`，默认 0、`stackable=false`；重复增效沿用既有叠加规则。
+两脚本用 `--lock-times` 显式开启；本批同时开启 `--warp-speed --cargo-capacity` 采集全部既有数值。
+#110 仅新增六个完整双参考：`lock-rifter-skills`、`lock-raven-skills`（快慢舰体与 All 5），
+`lock-booster-online` / `lock-booster-active`（同一 Scan Resolution Script、默认 online / 显式 active），
+`lock-stacking`（两个 active 脚本增效器）、`lock-amplifier`（online Signal Amplifier II）。
+不刷新任何既有输入或参考；默认状态、既有锁定统计量、运行期锁定模块均不变。
 
 - `cases/DEVIATIONS.md`：一行一条，`| 机制或属性 | 采用 | 依据 |`。
 - `cases/tolerance.json`：`{ "default": 1e-9, "overrides": { "<统计量或属性ID>": { "rel": 1e-6, "why": "..." } } }`。

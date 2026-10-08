@@ -1,0 +1,7 @@
+{
+  "id": "lock-booster-active",
+  "source": "issue #110: scan-resolution-scripted sensor booster, active control",
+  "eft": "[Raven, scripted booster active]\nSensor Booster II,Scan Resolution Script",
+  "skills": "all5",
+  "states": { "med:0": "active" }
+}

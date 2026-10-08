@@ -3,6 +3,7 @@ import argparse
 import builtins
 from collections import defaultdict
 from contextlib import closing
+import importlib.util
 import json
 from pathlib import Path
 import re
@@ -16,6 +17,9 @@ from sde_data import DEFAULT_SDE, LOCK, convert, verify_sde
 from effect_handlers import generate
 from damage import damage_stats, total_exclusions
 from repair import repair_stats
+spec = importlib.util.spec_from_file_location("pyfa_locking", Path(__file__).with_name("locking.py"))
+locking = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(locking)
 
 ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_PYFA = ROOT / ".tools/Pyfa-2.68.0"
@@ -256,6 +260,7 @@ def main():
     parser.add_argument("--sde", type=Path, default=Path(DEFAULT_SDE))
     parser.add_argument("--warp-speed", action="store_true", help="Capture Fit.warpSpeed in AU/s")
     parser.add_argument("--cargo-capacity", action="store_true", help="Capture fitted ordinary hold capacity in m3")
+    parser.add_argument("--lock-times", action="store_true", help="Capture genuine fixed-signature lock times")
     parser.add_argument("--preserve-stats-from", type=Path,
                         help="Verify old items/stats against this reference directory; add only sensor stats")
     mode = parser.add_mutually_exclusive_group(required=True)
@@ -302,6 +307,8 @@ def main():
                 derived["warp.speed_au_s"] = float(fit.warpSpeed)
             if args.cargo_capacity:
                 derived["cargo.capacity_m3"] = float(fit.ship.getModifiedItemAttr("capacity"))
+            if args.lock_times:
+                derived.update(locking.lock_times(fit))
             repair, repair_excluded = repair_stats(fit)
             derived.update(repair)
             items = {p: export_attrs(e.itemModifiedAttributes, ids) for p, e in entities.items()}

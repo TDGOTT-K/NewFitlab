@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using NEngine.Kernel.Determinism;
 
 namespace NEngine.Dogma.Fit;
 
@@ -58,6 +59,7 @@ internal static class FitStats
         {
             stats["warp.speed_au_s"] = ship[BaseWarpSpeed] * ship[WarpSpeedMultiplier];
             stats["cargo.capacity_m3"] = Ship(CargoCapacity);
+            AddLockTimes(Ship(ScanRes), stats);
         }
         var ehp = 0.0;
         foreach (var (layer, hp, resonances) in Layers)
@@ -93,6 +95,20 @@ internal static class FitStats
         stats["volley.total"] = stats["volley.turret"] + stats["volley.missile"] + volley;
         FitRepairStats.Add(fit, items, stats);
         return stats;
+    }
+
+    internal static void AddLockTimes(double scan, Dictionary<string, double> stats)
+    {
+        if (!(scan > 0 && scan <= 1e9)) return;
+        // asinh(r) = log(r + sqrt(r*r + 1)); these two fixed positive radii need no general branch.
+        var small = DetMath.Log(40 + DetMath.Sqrt(40 * 40 + 1));
+        var large = DetMath.Log(400 + DetMath.Sqrt(400 * 400 + 1));
+        var time40 = 40000 / scan / (small * small);
+        var time400 = 40000 / scan / (large * large);
+        // Admit the pair together using unrounded seconds, without a fallback or clamp.
+        if (!(time40 >= 0.001 && time40 <= 1800 && time400 >= 0.001 && time400 <= 1800)) return;
+        stats["lock.time_40m_s"] = time40;
+        stats["lock.time_400m_s"] = time400;
     }
 
     private static void TurretOutput(CompiledFit fit,
