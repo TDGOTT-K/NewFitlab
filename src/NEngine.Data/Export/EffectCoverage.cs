@@ -26,7 +26,7 @@ public static class EffectCoverageJson
     public static void Write(Stream output, StaticData data, IReadOnlyList<EffectCoverageEntry> entries,
         IReadOnlyList<EffectCoverageType> types, IReadOnlyList<EffectCoverageScope> scope)
     {
-        using var writer = new Utf8JsonWriter(output, new JsonWriterOptions { Indented = true });
+        using var writer = new Utf8JsonWriter(output, new JsonWriterOptions { Indented = true, NewLine = "\n" });
         writer.WriteStartObject();
         writer.WriteNumber("schemaVersion", 1);
         writer.WriteNumber("build", data.Build);

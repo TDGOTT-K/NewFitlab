@@ -86,6 +86,7 @@ public sealed class EffectCoverageTests
             StaticEffectCoverage.Scope.Reverse().ToArray());
         Assert.Equal(first.ToArray(), second.ToArray());
         var text = System.Text.Encoding.UTF8.GetString(first.ToArray());
+        Assert.DoesNotContain("\r", text); // Git LF checkout and Windows/Linux generation must agree.
         Assert.Contains(Shared.Data.SourceSha256, text);
         Assert.Contains("\"build\": 3503375", text);
     }
