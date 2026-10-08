@@ -278,23 +278,27 @@ public sealed class FitTests(ITestOutputHelper output)
     }
 
     [Theory]
-    [InlineData(0, -1, 9)]
-    [InlineData(0, 1, 5)]
-    [InlineData(0, 2, 5)]
-    [InlineData(1, -1, 4)]
-    [InlineData(2, -1, 2)]
-    [InlineData(5, 0, 4)]
-    [InlineData(5, 1, 0)]
-    [InlineData(5, 2, 0)]
+    [InlineData(0, -1, 14)]
+    [InlineData(0, 1, 7)]
+    [InlineData(0, 2, 7)]
+    [InlineData(1, -1, 6)]
+    [InlineData(2, -1, 4)]
+    [InlineData(5, 0, 9)]
+    [InlineData(5, 1, 2)]
+    [InlineData(0, 5, 5)]
+    [InlineData(0, 6, 5)]
     [InlineData(5, -1, 0)]
     public void DirectSkillWarningsPreserveOrderAndNumerics(int defaultLevel, int explicitLevel, int count)
     {
         var profile = explicitLevel < 0 ? new SkillProfile(new Dictionary<int, int>(), defaultLevel)
-            : new SkillProfile(new Dictionary<int, int> { [11084] = explicitLevel }, defaultLevel);
+            : new SkillProfile(new[] { 11084, 24241, 12486, 3436, 3411, 3405 }
+                .ToDictionary(skill => skill, _ => explicitLevel), defaultLevel);
         var parsed = Eft.Parse(Shared.Data, "[Rifter, skills]\n200mm AutoCannon II,Hail S\n" +
             "200mm AutoCannon II,Hail S /offline\nHobgoblin II x1", profile);
         Assert.Empty(parsed.Errors);
-        var fit = parsed.Fit!;
+        var fit = parsed.Fit! with { Implants = [9899, 9899], Boosters = [9950, 9950],
+            Drones = [new(0, 2456, 1, explicitLevel < 0 ? 0 : 1), new(-1, 2456, 1),
+                new(7, 2456, -1), new(0, 2456, 1)] };
         var compiled = FitCompiler.Compile(Shared.Data, fit);
         var result = compiled.Evaluate();
         var warnings = result.Issues.Where(i => i.Code == "SKILL_REQUIREMENT").ToArray();
@@ -303,6 +307,8 @@ public sealed class FitTests(ITestOutputHelper output)
             ("ship", 3329, 1), ("high:0", 3302, 5), ("high:0", 3300, 2), ("high:0", 11084, 1),
             ("high:0/charge", 11084, 1), ("high:1", 3302, 5), ("high:1", 3300, 2),
             ("high:1", 11084, 1), ("high:1/charge", 11084, 1),
+            ("drone:0", 24241, 5), ("drone:0", 12486, 1), ("drone:0", 3436, 5),
+            ("implant:0", 3411, 1), ("booster:0", 3405, 1),
         ];
         var expected = direct.Where(r => profile.Level(r.Skill) < r.Level).Select(r =>
             new FitIssue(IssueSeverity.Warning, "SKILL_REQUIREMENT", r.Path,

@@ -7,8 +7,10 @@ namespace NEngine.Dogma.Fit;
 internal static class FitSkills
 {
     /// <summary>
-    /// Visit hull, modules and loaded charges in the compiled item order. Requirements retain the pinned
-    /// SDE requiredSkillN order; do not enumerate FitItem.Skills, which loses levels and is a set.
+    /// Visit retained fitting instances in compiled item order, including stowed and active drone groups.
+    /// Admission has already excluded slot, count and position conflicts; do not inspect raw input lists.
+    /// Requirements retain the pinned SDE requiredSkillN order; do not enumerate FitItem.Skills,
+    /// which loses levels and is a set.
     /// Only requirements declared on each fitted type are checked, never prerequisites of its skills.
     /// </summary>
     public static void Check(StaticData data, IReadOnlyList<FitItem> items, SkillProfile profile,
@@ -16,10 +18,20 @@ internal static class FitSkills
     {
         foreach (var item in items)
         {
-            if (item.Kind is not (ItemKind.Hull or ItemKind.Module or ItemKind.Charge)) continue;
             // Unresolved EFT items already use the pipeline's negative type sentinel.
             if (item.TypeId < 0) continue;
-            CheckItem(data, item, profile, issues);
+            // Character, skills and tactical modes are not fitted requirement subjects.
+            switch (item.Kind)
+            {
+                case ItemKind.Hull:
+                case ItemKind.Module:
+                case ItemKind.Charge:
+                case ItemKind.Drone:
+                case ItemKind.Implant:
+                case ItemKind.Booster:
+                    CheckItem(data, item, profile, issues);
+                    break;
+            }
         }
     }
 
