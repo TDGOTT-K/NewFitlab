@@ -1,6 +1,7 @@
 using System.Text.Json;
 using NEngine.Check;
 using NEngine.Host;
+using NEngine.Rules.Eve.Combat;
 using Xunit;
 
 namespace NEngine.Engine.Tests;
@@ -47,14 +48,41 @@ public sealed class CombatCaseTests
         Assert.Equal(0, ours["12000000/events/Activated"]);
     }
 
-    [Fact]
-    public void Missing_zero_observation_and_missing_reference_observation_both_fail()
+    [Theory]
+    [InlineData(0)]
+    [InlineData(2)]
+    public void Missing_declared_observation_and_missing_reference_observation_both_fail(double count)
     {
         const string key = "0/events/RepairApplied";
-        var reference = new Reference("legacy", [], new() { [key] = 0 }, []);
+        var reference = new Reference("legacy", [], new() { [key] = count }, []);
+        var ours = new Dictionary<string, double> { [key] = count };
+        Assert.Empty(Judge.JudgeStats(ours, [reference]).Mismatches);
         Assert.Single(Judge.JudgeStats(new Dictionary<string, double>(), [reference]).Mismatches);
-        Assert.Single(Judge.JudgeStats(new Dictionary<string, double> { [key] = 0 },
+        Assert.Single(Judge.JudgeStats(ours,
             [reference with { Stats = [] }]).Mismatches);
+    }
+
+    [Fact]
+    public void Schema_one_projects_only_declared_kinds_even_with_future_event_codes()
+    {
+        var kinds = CombatEventObservations.Kinds(1);
+        Assert.Equal(new[] { "Activated", "ActivationFailed", "AmmunitionConsumed", "WeaponSampled",
+            "TurretResolved", "ReloadStarted", "ReloadCompleted", "RepairScheduled", "RepairApplied",
+            "RepairCancelled", "DamageRequested", "DamageAdjusted", "LayeredDamageResolved" }, kinds);
+        var counts = new Dictionary<string, int> { [EveEvent.Activated.ToString()] = 2 };
+        var before = new SortedDictionary<string, double>(StringComparer.Ordinal);
+        var after = new SortedDictionary<string, double>(StringComparer.Ordinal);
+        CombatEventObservations.Project(kinds, "0/", counts, before);
+        counts[((EveEvent)int.MaxValue).ToString()] = 7;
+        counts["FutureEvent"] = 9;
+        CombatEventObservations.Project(kinds, "0/", counts, after);
+        Assert.Equal(before, after);
+        Assert.Equal(0, after["0/events/RepairApplied"]);
+        var scenario = CombatCase.Read(Path.Combine(Root, "cases/combat/combat-exchange.json"));
+        var output = CombatCaseRunner.Run(scenario);
+        Assert.Equal(scenario.ObserveAtUs.Length * kinds.Count, output.Keys.Count(k => k.Contains("/events/")));
+        Assert.All(after, p => Assert.Contains(p.Key, output.Keys));
+        Assert.Throws<InvalidDataException>(() => CombatCaseRunner.Run(scenario with { SchemaVersion = 2 }));
     }
 
     [Fact]
