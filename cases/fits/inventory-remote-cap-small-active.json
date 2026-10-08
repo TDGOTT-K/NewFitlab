@@ -1,0 +1,9 @@
+{
+  "id": "inventory-remote-cap-small-active",
+  "source": "issue #159 effect 6184 paired source static control; no recipient",
+  "eft": "[Rifter, Remote capacitor static control]\nSmall Remote Capacitor Transmitter II",
+  "skills": "all5",
+  "states": {
+    "high:0": "active"
+  }
+}

@@ -91,6 +91,19 @@ public static class StaticEffectCoverage
                 + "recipient HP restoration, range application and repair lifecycle remain unimplemented C8";
             return EffectCoverageStatus.NoStaticAttributeEffect;
         }
+        // #159: complete pinned records, genuine handlers and paired hull/skill source controls.
+        if (effect.EffectId == 6184)
+        {
+            reason = "SDE 3503375 has no modifierInfo; discharge 6, duration 73, range 54, falloff 2044 "
+                + "and recipient resistance 2116 bind remote capacitor transfer parameters, not attribute writes; "
+                + "all 37 published module references are default actions; Pyfa v2.68.0 Effect6184 returns "
+                + "outside projected context and only adds a recipient capacitor drain/fill readout there; "
+                + "frozen legacy EveEnergy reads final source amount 90 and activation/range parameters "
+                + "without static writes; paired online/active source captures preserve static attributes "
+                + "and statistics, including generic skill/hull bonuses 5607/5121/2133/1181/1182/1183/1184; "
+                + "recipient capacitor delivery, distance application and lifecycle remain unimplemented C8";
+            return EffectCoverageStatus.NoStaticAttributeEffect;
+        }
         // Complete SDE 3503375 dogmaEffects: debuffLance is offensive/active, with no modifierInfo.
         // Its only attribute bindings are capacitorNeed (6) and duration (73), both activation inputs.
         // Type descriptions place damage, capacitor waves, recipient debuffs and self restrictions after firing.
