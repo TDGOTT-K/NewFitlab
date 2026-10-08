@@ -59,7 +59,29 @@ internal static class FitStats
             ehp += Ship(hp) / average;
         }
         stats["ehp.omni"] = ehp;
+        TurretOutput(fit, items, out var dps, out var volley);
+        stats["dps.turret"] = dps;
+        stats["volley.turret"] = volley;
         return stats;
+    }
+
+    private static void TurretOutput(CompiledFit fit,
+        IReadOnlyDictionary<string, Dictionary<int, double>> items, out double dps, out double volley)
+    {
+        dps = 0;
+        volley = 0;
+        foreach (var item in fit.Items)
+        {
+            // SDE groups: energy, projectile, hybrid. Entropic and Vorton weapons are separate groups.
+            if (item.Kind != ItemKind.Module || item.GroupId is not (53 or 55 or 74)
+                || item.State < ModuleState.Active || item.Other < 0) continue;
+            var module = items[item.Path!];
+            var charge = items[fit.Items[item.Other].Path!];
+            var damage = module[64] * (charge.GetValueOrDefault(114) + charge.GetValueOrDefault(116)
+                + charge.GetValueOrDefault(117) + charge.GetValueOrDefault(118));
+            volley += damage;
+            dps += damage / (module[51] / 1000);
+        }
     }
 
     public static void CheckResources(CompiledFit fit, IReadOnlyDictionary<string, Dictionary<int, double>> items,

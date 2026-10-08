@@ -94,7 +94,8 @@ def tables(data):
         slots = [e["effectID"] for e in row.get("dogmaEffects", []) if e["effectID"] in (11, 12, 13, 2663)]
         if len(slots) == 1:
             racks[t] = {11: "low", 12: "high", 13: "med", 2663: "rig"}[slots[0]]
-    return skills, racks
+    turrets = {t for t, row in types.items() if row["groupID"] in (53, 55, 74)}
+    return skills, racks, turrets
 
 
 def paths(fit, racks):
@@ -156,7 +157,7 @@ def capture(case_path, args, cli, dotnet, env, work, generator, source_tables):
     imported = command("sde-eft-import", "--id", case["id"], "--text", text)
     if imported["state"] != "converted" or not imported.get("fit"):
         raise ValueError("EFT_REJECTED: " + json.dumps(imported["issues"], ensure_ascii=False))
-    skills, racks = source_tables
+    skills, racks, turrets = source_tables
     fit = imported["fit"]
     fit["skills"] = skills
     native_paths, modules = paths(fit, racks)
@@ -195,9 +196,27 @@ def capture(case_path, args, cli, dotnet, env, work, generator, source_tables):
         if reading and reading["state"] == "available":
             value = float(reading["value"])
             stats[name] = 1.0 - value if name.startswith("resist.") else value
+    stats.update(turret_output(analysis, modules, turrets))
     reference = {"case": case["id"], "generator": generator, "items": items, "stats": stats}
     save(args.output / f"{case['id']}.json", reference)
     return case["id"]
+
+
+def turret_output(analysis, modules, turrets):
+    result = {"dps.turret": 0.0, "volley.turret": 0.0}
+    readings = analysis["metricReadouts"]["readings"]
+    for module in modules.values():
+        # The frozen evaluator's per-weapon nominal output includes online inactive modules.
+        # Use the actual input state to implement #58's explicit active-output decision.
+        if (module["typeId"] not in turrets or not module["active"] or not module["online"]
+                or module.get("chargeTypeId") is None):
+            continue
+        for stat, metric in (("dps.turret", "nominalDps"), ("volley.turret", "volleyDamage")):
+            reading = readings[f"weapons/{module['id']}/{metric}"]
+            if reading["state"] != "available":
+                raise ValueError(f"TURRET_OUTPUT_UNAVAILABLE: {module['id']}/{metric}")
+            result[stat] += float(reading["value"])
+    return result
 
 
 def main():

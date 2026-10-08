@@ -4,6 +4,10 @@
 
 | 机制或属性 | 采用 | 依据 |
 |---|---|---|
+| 常规炮台 DPS/volley 的模块状态（#58） | 用户确认 option 2：仅已装填的 active/overload 能量（53）/射弹（55）/混合（74）炮台；online/offline/未装填为 0，默认保持 online | SDE 3503375 的最终模块 64 × 弹药 114/116/117/118 之和为 volley，除以模块 51/1000 为 DPS；Pyfa v2.68.0 正常 getDps/getVolley、forceReload=False（不使用 ignoreState），冻结 legacy 53ac75391ce1673a2fb591e676a351d10ef51c26 的逐武器 nominalDps/volleyDamage 读数按显式输入 active 状态筛选。不计装填、命中应用、导弹/无人机/铁骑、熵增或 Vorton |
+| #58 完整炮台专项配装 | 六个输入由 tools/capture/turret_cases.py 从未改的 kb-587/603/2006/582 生成，两参考的 DPS/volley 一致 | 三炮 Barrage Rifter active：131.68720670391062/198.888834375；Republic Fleet EMP Rifter offline/online/overload：只有第三炮贡献；Merlin Void 三炮与两磁稳、Omen Conflagration 五炮与三散热器覆盖技能/舰体/叠加；active 未装填 Rifter 与普通 Bantam control 均为 0。Pyfa 代码 v2.68.0、重建数据 3503375；legacy 原始输出 artifacts/s2-legacy-m88iayy7，Core DLL sha256=0c519c59f93c951fa2c867ecd75c0f0535dfebba45d302eed3d275fd3054f9a7，SDE sha256=ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2，未改参考源码或输入状态默认值 |
+| #58 offline 已装填炮台的 maxRange（54） | 待判定，保留两参考原值和既有争议规则；不影响 active-output DPS/volley | turret-rifter-states high:0 的 Pyfa=1500、legacy/本引擎=750。冻结 legacy trace：模块基础 1200 × 弹药效果 596 的 weaponRangeMultiplier（120）0.5 × Sharpshooter V 的 1.25；Pyfa offline 模块未应用弹药效果 596，保留 1200 × 1.25。不删模块、不改过滤/容差、不据此新增离线属性规则 |
+| #58 既有参考扩展 | 仅新增 dps.turret/volley.turret，不改变既有输入、属性、统计量、参考过滤或容差 | Pyfa 347 份既有参考（另有未变的 handlers.json）原内容完全不变，既有 59 个无参考输入仍未生成参考；legacy 335 份既有参考用同一冻结 commit 真正重采（原始输出 artifacts/s2-legacy-94_xbyzf），除 generator 重新记录本次 DLL 指纹及 initial RAH 选项外原内容完全不变。既有炮台均未显式 active，新统计量均为 0；实际 main c5bfa9b7 的 347 pass/0 fail 增至 353 pass/0 fail（412 案例），只新增上述离线射程争议值 |
 | 运算阶段顺序 | EVE dogma 顺序：PreAssign、PreMul、PreDiv、ModAdd、ModSub、PostMul、PostDiv、PostPercent、PostAssign | SDE 运算码的定义。Pyfa 把 ModAdd 放在全部乘法之前，两者在同一属性同时有 PreMul 和 ModAdd 时会不同 |
 | 舰体上被技能 PreMul 的加成属性（如 shipBonusMF） | 不直接比较 | SDE 用 `skillLevel` 对舰体属性做 PreMul，这些属性的值是"已乘等级"的；Pyfa 保留原值、在使用处乘等级。使用处的结果照常比较 |
 | cpu、power、cpuOutput、powerOutput 的取整 | 不取整，比较时容差 0.005 | Pyfa 显示用的两位小数取整，不是 dogma 规则 |

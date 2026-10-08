@@ -83,6 +83,22 @@ public sealed class FitTests(ITestOutputHelper output)
         Assert.True(result.Stats["ehp.omni"] > 0); // still computed
     }
 
+    [Theory]
+    [InlineData("Light Missile Launcher II,Scourge Fury Light Missile")]
+    [InlineData("Light Entropic Disintegrator I,Baryon Exotic Plasma S")]
+    [InlineData("Small Vorton Projector I,GalvaSurge Condenser Pack S")]
+    public void ActiveNonConventionalWeaponsAndDronesDoNotEnterTurretOutput(string weapon)
+    {
+        var fit = Eft.Parse(Shared.Data, $"[Rifter, scope]\n{weapon}\nHobgoblin II x1",
+            SkillProfile.AllFive).Fit!;
+        fit = fit with { Modules = [fit.Modules[0] with { State = ModuleState.Active }],
+            Drones = [fit.Drones[0] with { Active = 1 }] };
+        var result = FitCompiler.Compile(Shared.Data, fit).Evaluate();
+        Assert.Contains("high:0/charge", result.Items.Keys);
+        Assert.Equal(0, result.Stats["dps.turret"]);
+        Assert.Equal(0, result.Stats["volley.turret"]);
+    }
+
     [Fact]
     public void HullEnergizerEdgesPreserveEffectAndAttributeSources()
     {
