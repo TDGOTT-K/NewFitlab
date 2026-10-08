@@ -23,7 +23,7 @@ public static class SpecialEffects
         [6731] = Afterburner,
         [6730] = Microwarpdrive,
         [FitSlots.SubsystemSlotEffect] = SubsystemSlots,
-        [3773] = SubsystemHardpoints,
+        [FitHardpoints.SubsystemHardpointEffect] = SubsystemHardpoints,
         [16] = Online,
         [6484] = EmergencyHullEnergizer,
         [12916] = BreacherPodDamageControl,
