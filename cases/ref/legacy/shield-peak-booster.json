@@ -579,6 +579,8 @@
     "volley.missile": 0.0,
     "dps.drone": 0.0,
     "volley.drone": 0.0,
+    "repair.armor_hp_s": 0.0,
+    "repair.shield_hp_s": 34.666666666666664,
     "ehp.em": 23715.018656716416,
     "ehp.thermal": 25124.81979308005,
     "ehp.kinetic": 26735.851990049752,

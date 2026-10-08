@@ -157,6 +157,8 @@
     "ehp.em": 2621.7350746268658,
     "ehp.thermal": 2221.494690011481,
     "ehp.kinetic": 2340.4850746268658,
-    "ehp.explosive": 2402.9850746268658
+    "ehp.explosive": 2402.9850746268658,
+    "repair.armor_hp_s": 0.0,
+    "repair.shield_hp_s": 0.0
   }
 }
