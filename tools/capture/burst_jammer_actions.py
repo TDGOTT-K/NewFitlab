@@ -236,6 +236,8 @@ def validate(raw, built=False):
 
 def record_raw(raw):
     destination = ROOT / "cases/ref/legacy/burst-jammer-source"
+    if raw.resolve() == destination.resolve():
+        return
     destination.mkdir(exist_ok=True)
     shutil.copyfile(raw / "capture.json", destination / "capture.json")
     for family, _, _, _ in FAMILIES:
