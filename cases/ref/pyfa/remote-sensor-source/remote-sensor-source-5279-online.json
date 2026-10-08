@@ -1,0 +1,31 @@
+{
+  "generator": {
+    "tool": "pyfa",
+    "version": "v2.68.0",
+    "data": "3503375",
+    "reactiveArmorMode": "initial"
+  },
+  "input": {
+    "id": "remote-sensor-source-5279-online",
+    "source": "#188 fitted source; no recipient projection",
+    "eft": "[Rifter, remote sensor source]\nF-23 Compact Remote Sensor Booster\n\n",
+    "skills": "all5",
+    "states": {
+      "med:0": "online"
+    }
+  },
+  "actualHandler": "Effect6427.handler",
+  "dispatch": [],
+  "sourceAttributes": {
+    "capacitorNeed": 15.0,
+    "maxRange": 37500.0,
+    "duration": 10000.0,
+    "maxTargetRangeBonus": 36.0,
+    "scanResolutionBonus": 30.0,
+    "scanGravimetricStrengthPercent": 55.0,
+    "scanLadarStrengthPercent": 55.0,
+    "scanMagnetometricStrengthPercent": 55.0,
+    "scanRadarStrengthPercent": 55.0,
+    "falloffEffectiveness": 75000.0
+  }
+}

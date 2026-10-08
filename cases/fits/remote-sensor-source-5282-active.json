@@ -1,0 +1,9 @@
+{
+  "id": "remote-sensor-source-5282-active",
+  "source": "#188 fitted source; no recipient projection",
+  "eft": "[Rifter, remote sensor source]\nLinked Enduring Remote Sensor Booster\n\n",
+  "skills": "all5",
+  "states": {
+    "med:0": "active"
+  }
+}

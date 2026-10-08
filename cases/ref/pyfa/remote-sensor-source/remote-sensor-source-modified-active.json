@@ -1,0 +1,40 @@
+{
+  "generator": {
+    "tool": "pyfa",
+    "version": "v2.68.0",
+    "data": "3503375",
+    "reactiveArmorMode": "initial"
+  },
+  "input": {
+    "id": "remote-sensor-source-modified-active",
+    "source": "#188 fitted source; no recipient projection",
+    "eft": "[Celestis, remote sensor source]\nRemote Sensor Booster II, ECCM Script\nMedium Particle Dispersion Projector II\nZainou 'Gypsy' Sensor Linking SL-903\n",
+    "skills": "all5",
+    "states": {
+      "med:0": "active"
+    }
+  },
+  "actualHandler": "Effect6427.handler",
+  "dispatch": [
+    {
+      "handler": "Effect6427.handler",
+      "typeId": 1964,
+      "context": [
+        "module"
+      ],
+      "state": 1
+    }
+  ],
+  "sourceAttributes": {
+    "capacitorNeed": 17.46,
+    "maxRange": 56250.0,
+    "duration": 10000.0,
+    "maxTargetRangeBonus": 0.0,
+    "scanResolutionBonus": 0.0,
+    "scanGravimetricStrengthPercent": 120.0,
+    "scanLadarStrengthPercent": 120.0,
+    "scanMagnetometricStrengthPercent": 120.0,
+    "scanRadarStrengthPercent": 120.0,
+    "falloffEffectiveness": 90000.0
+  }
+}

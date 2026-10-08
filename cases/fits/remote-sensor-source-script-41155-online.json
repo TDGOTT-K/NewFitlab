@@ -1,0 +1,9 @@
+{
+  "id": "remote-sensor-source-script-41155-online",
+  "source": "#188 fitted source; no recipient projection",
+  "eft": "[Celestis, remote sensor source]\nRemote Sensor Booster II, ECCM Script\n\n",
+  "skills": "all5",
+  "states": {
+    "med:0": "online"
+  }
+}
