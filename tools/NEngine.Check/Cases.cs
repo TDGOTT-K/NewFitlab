@@ -1,6 +1,7 @@
 using System.Text.Json;
 using NEngine.Data;
 using NEngine.Dogma.Fit;
+using NEngine.Kernel.Attributes;
 
 namespace NEngine.Check;
 
@@ -10,6 +11,37 @@ internal sealed record Case(string Id, string Eft, IReadOnlyDictionary<string, s
 
 internal sealed record Reference(string Source, Dictionary<string, Dictionary<int, double>> Items,
     Dictionary<string, double> Stats, HashSet<(int Type, int Attribute)> DataMismatch);
+
+/// <summary>Conditional reference gaps for the user's sensor stacking verdict (#122).
+/// Pyfa isolates Effect854 in cloakingScanResolutionMultiplier; legacy stacks the PostMul modifiers together.
+/// Only the conflicting hull value and its lock.scanres readout are excluded, not downstream attributes.</summary>
+internal sealed record ReferenceExclusions(HashSet<ItemAttribute> Attributes, HashSet<string> Stats)
+{
+    private const int CloakPenaltyEffect = 854;
+    private const int ScanResolution = 564;
+
+    public static ReferenceExclusions For(string source, CompiledFit fit)
+    {
+        var attributes = new HashSet<ItemAttribute>();
+        var stats = new HashSet<string>(StringComparer.Ordinal);
+        if (source == "pyfa")
+        {
+            foreach (var cloak in fit.Edges)
+            {
+                if (cloak.EffectId != CloakPenaltyEffect || cloak.Operation != ModifierOperation.PostMultiply
+                    || cloak.Target.Attribute != ScanResolution
+                    || fit.Items[cloak.Target.Item].Kind != ItemKind.Hull) continue;
+                // Compiled edges contain only admitted, enabled effects. Match the same target, not a case ID
+                // or a specific second effect: any other PostMul on this hull's scan resolution conflicts.
+                if (!fit.Edges.Any(other => other.EffectId != CloakPenaltyEffect
+                    && other.Operation == ModifierOperation.PostMultiply && other.Target == cloak.Target)) continue;
+                attributes.Add(cloak.Target);
+                stats.Add("lock.scanres");
+            }
+        }
+        return new(attributes, stats);
+    }
+}
 
 /// <summary>Per-source representation differences, from cases/quirks.json; see cases/DEVIATIONS.md.</summary>
 internal sealed record Quirks(bool SkillScaledCarriers, HashSet<int> DifferentEffects,

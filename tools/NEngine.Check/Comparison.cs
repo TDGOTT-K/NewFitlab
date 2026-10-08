@@ -29,6 +29,7 @@ internal sealed class Comparer(StaticData data, Tolerance tolerance, HashSet<int
         foreach (var (source, reference, q) in refs)
         {
             var tainted = Tainted(fit, q);
+            var exclusions = ReferenceExclusions.For(source, fit);
             foreach (var (path, attributes) in reference.Items)
             {
                 if (!byPath.TryGetValue(path, out var item)) continue;
@@ -36,7 +37,9 @@ internal sealed class Comparer(StaticData data, Tolerance tolerance, HashSet<int
                 foreach (var (attribute, raw) in attributes)
                 {
                     if (Skip(item, attribute, reference, q, kind)) continue;
-                    if (tainted.Contains(new(item.Index, attribute))) { gaps++; continue; }
+                    var targetAttribute = new ItemAttribute(item.Index, attribute);
+                    if (tainted.Contains(targetAttribute) || exclusions.Attributes.Contains(targetAttribute))
+                    { gaps++; continue; }
                     var target = q.Moved.TryGetValue(path, out var m) && m.TryGetValue(attribute, out var to)
                         ? to : path;
                     var (value, missingCarrier) = Unfold(raw, item, attribute, q, ours, fit, byPath,
@@ -49,6 +52,7 @@ internal sealed class Comparer(StaticData data, Tolerance tolerance, HashSet<int
             }
             foreach (var (stat, value) in reference.Stats)
             {
+                if (exclusions.Stats.Contains(stat)) { gaps++; continue; }
                 Add(expected, "stat|" + stat, source, value);
                 labels["stat|" + stat] = ("stat " + stat, "stat", -1);
             }
