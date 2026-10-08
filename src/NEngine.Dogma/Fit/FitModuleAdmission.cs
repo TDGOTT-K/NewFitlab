@@ -61,6 +61,7 @@ internal static class FitModuleAdmission
             if (module.Rack != Rack.Sub) occupants.Add((module.Rack, module.Index), i);
             admitted[i] = new(module, errors);
         }
+        FitModuleLimits.Apply(data, admitted);
         return admitted;
     }
 

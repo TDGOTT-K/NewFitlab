@@ -1,7 +1,7 @@
 {
   "id": "ehe-revelation-t2-dc-active",
   "source": "GitHub issue #9: pinned SDE 3503375 emergencyHullEnergizer (6484) static fitting",
-  "eft": "[Revelation, ehe-revelation-t2-dc-active]\nCapital Emergency Hull Energizer II\nDamage Control II\n",
+  "eft": "[Revelation, ehe-revelation-t2-dc-active]\nCapital Emergency Hull Energizer II\n",
   "skills": "all5",
   "states": {
     "low:0": "active"
