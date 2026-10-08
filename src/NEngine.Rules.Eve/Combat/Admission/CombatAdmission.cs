@@ -1,4 +1,4 @@
-using NEngine.Admission;
+using NEngine.Kernel.Admission;
 using NEngine.Kernel.Runtime;
 using NEngine.Rules.Eve.Combat;
 using NEngine.Rules.Eve.Combat.Capacitor;
@@ -8,7 +8,7 @@ using NEngine.Rules.Eve.Combat.Space;
 using NEngine.Rules.Eve.Combat.Targeting;
 using NEngine.Rules.Eve.Combat.Turrets;
 
-namespace NEngine.Admission.Combat;
+namespace NEngine.Rules.Eve.Combat.Admission;
 
 /// <summary>Admitted combat run: the shared definition plus the compiled kernel input.</summary>
 public sealed record CombatSession(CombatDefinition Definition, AdmittedSimulation Simulation);

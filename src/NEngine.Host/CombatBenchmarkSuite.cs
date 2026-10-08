@@ -1,4 +1,4 @@
-using NEngine.Admission.Combat;
+using NEngine.Rules.Eve.Combat.Admission;
 using NEngine.Data;
 
 namespace NEngine.Host;

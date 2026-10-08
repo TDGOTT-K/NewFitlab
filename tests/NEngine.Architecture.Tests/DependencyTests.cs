@@ -12,9 +12,9 @@ public sealed class DependencyTests
         {
             ["Kernel"] = ["Analyzers"], ["Data"] = [], ["Dogma"] = ["Kernel", "Data"], ["Analyzers"] = [],
             ["World"] = ["Kernel"],
-            ["Admission"] = ["Kernel", "Rules.Eve"], ["Rules.Eve"] = ["Kernel", "Dogma", "Analyzers"],
+            ["Rules.Eve"] = ["Kernel", "Dogma", "Analyzers"],
             ["Rules.Sample"] = ["Kernel", "Analyzers"], ["Scripting"] = ["Kernel"],
-            ["Host"] = ["Kernel", "Data", "Dogma", "Admission", "Rules.Sample", "Scripting"],
+            ["Host"] = ["Kernel", "Data", "Dogma", "Rules.Eve", "Rules.Sample", "Scripting"],
             ["Cli"] = ["Host"], ["Mcp"] = ["Host"]
         };
         var solution = XDocument.Load(Path.Combine(Repository.Root, "NEngine.slnx"));
@@ -31,6 +31,18 @@ public sealed class DependencyTests
                 var fileName = Path.GetFileNameWithoutExtension(reference.Attribute("Include")!.Value);
                 var target = fileName["NEngine.".Length..];
                 Assert.Contains(target, allowed[name]);
+            }
+            foreach (var friend in project.Descendants("InternalsVisibleTo"))
+            {
+                var target = friend.Attribute("Include")!.Value;
+                var path = Assert.Single(listed.Where(p => Path.GetFileNameWithoutExtension(p) == target));
+                Assert.True(File.Exists(Path.Combine(Repository.Root, path)), "missing friend: " + target);
+                if (path.StartsWith("src/", StringComparison.Ordinal))
+                    Assert.Contains(name, allowed[target["NEngine.".Length..]]);
+                else
+                    Assert.Contains(XDocument.Load(Path.Combine(Repository.Root, path))
+                        .Descendants("ProjectReference"), r =>
+                            Path.GetFileNameWithoutExtension(r.Attribute("Include")!.Value) == "NEngine." + name);
             }
         }
         Assert.Equal(allowed.Count, Directory.GetFiles(Path.Combine(Repository.Root, "src"), "*.csproj",

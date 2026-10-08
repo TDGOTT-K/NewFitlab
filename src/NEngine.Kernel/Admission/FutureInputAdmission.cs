@@ -1,6 +1,8 @@
+using System;
+using System.Collections.Generic;
 using NEngine.Kernel.Runtime;
 
-namespace NEngine.Admission;
+namespace NEngine.Kernel.Admission;
 
 public sealed record EventBatchResult(AdmittedEventBatch? Value, AdmissionError Error, string Location);
 

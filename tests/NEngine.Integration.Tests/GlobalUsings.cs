@@ -1,1 +1,1 @@
-global using NEngine.Admission;
+global using NEngine.Kernel.Admission;
