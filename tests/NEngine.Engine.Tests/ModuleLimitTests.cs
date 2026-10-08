@@ -59,22 +59,28 @@ public sealed class ModuleLimitTests
     }
 
     [Theory]
-    [InlineData(ModuleState.Offline)]
-    [InlineData(ModuleState.Online)]
-    [InlineData(ModuleState.Active)]
-    [InlineData(ModuleState.Overload)]
-    public void QuantityRejectedDeclarersLeaveLaterUndeclaringPeersUnrestricted(ModuleState state)
+    [InlineData("Revelation", "Medium Ancillary Shield Booster,Navy Cap Booster 50",
+        "Capital Ancillary Shield Booster,Navy Cap Booster 3200",
+        "Medium Ancillary Shield Booster,Navy Cap Booster 50")]
+    [InlineData("Rifter", "Damage Control II", "Damage Control II", "Overdrive Injector System II")]
+    [InlineData("Revelation", "Capital Ancillary Shield Booster,Navy Cap Booster 3200",
+        "Capital Ancillary Shield Booster,Navy Cap Booster 3200", "Sensor Booster II,Scan Resolution Script")]
+    public void QuantityRejectionLeavesDeclarationsAndPositionFree(string hull, string first, string rejected,
+        string later)
     {
-        var fit = Parse("[Revelation, test]\nMedium Ancillary Shield Booster,Navy Cap Booster 50\n"
-            + "Capital Ancillary Shield Booster,Navy Cap Booster 3200\n"
-            + "Medium Ancillary Shield Booster,Navy Cap Booster 50");
-        var declarer = fit.Modules[1] with { State = state };
-        var actual = Compile(fit with { Modules = [fit.Modules[0], declarer, fit.Modules[2],
-            declarer with { Index = 3 }] });
-        Assert.Equal(new[] { "med:1", "med:3" }, actual.Issues
-            .Where(i => i.Code == "MODULE_GROUP_LIMIT").Select(i => i.Path));
-        Same(Compile(fit with { Modules = [fit.Modules[0], fit.Modules[2]] }), actual);
-        Assert.DoesNotContain(actual.Items, i => i.Path is "med:1/charge" or "med:3/charge");
+        var fit = Parse($"[{hull}, test]\n{first}\n{rejected}\n{later}");
+        var valid = fit.Modules[2] with { Index = fit.Modules[1].Index };
+        var baseline = Compile(fit with { Modules = [fit.Modules[0], valid] });
+        foreach (var state in Enum.GetValues<ModuleState>())
+        {
+            var declarer = fit.Modules[1] with { State = state };
+            var actual = Compile(fit with { Modules = [fit.Modules[0], declarer, valid,
+                declarer with { Index = 3 }] });
+            Assert.Equal(new[] { FitInput.Path(declarer), FitInput.Path(declarer with { Index = 3 }) },
+                actual.Issues.Where(i => i.Code == "MODULE_GROUP_LIMIT").Select(i => i.Path));
+            Assert.DoesNotContain(actual.Issues, i => i.Code == "MODULE_SLOT_OCCUPIED");
+            Same(baseline, actual);
+        }
     }
 
     private static FitInput Parse(string eft) => Eft.Parse(Shared.Data, eft, SkillProfile.AllFive).Fit!;

@@ -4,10 +4,32 @@ using NEngine.Data;
 
 namespace NEngine.Dogma.Fit;
 
-/// <summary>Raw, explicit SDE fitting limits applied after physical module admission.</summary>
-internal static class FitModuleLimits
+/// <summary>Raw, explicit SDE fitting limits checked after physical eligibility, before slot reservation.</summary>
+internal sealed class FitModuleLimits
 {
     private const int MaxGroupFitted = 1544, MaxTypeFitted = 2431;
+    private readonly StaticData data;
+    private readonly Dictionary<int, Allowance> groups = new(), types = new();
+
+    private FitModuleLimits(StaticData data) => this.data = data;
+
+    /// <summary>Track possible domains without activating any declaration. The input eligibility mask
+    /// keeps malformed positions and physically incompatible types out of the scan. Later physical
+    /// rejection may leave an unused counter, but cannot activate a limit or consume its allowance.
+    /// This lets earlier undeclaring peers count when a later candidate first declares a group limit.</summary>
+    public static FitModuleLimits Resolve(StaticData data, FitInput fit, bool[] eligible)
+    {
+        var limits = new FitModuleLimits(data);
+        for (var i = 0; i < fit.Modules.Count; i++)
+        {
+            var module = fit.Modules[i];
+            if (!eligible[i] || module.TypeId < 0) continue;
+            ref readonly var type = ref data.Type(module.TypeId);
+            Track(data, type, MaxGroupFitted, type.GroupId, limits.groups);
+            Track(data, type, MaxTypeFitted, type.TypeId, limits.types);
+        }
+        return limits;
+    }
 
     /// <summary>
     /// Resolve declarations only from retained modules, never from unrelated types in the SDE.
@@ -20,41 +42,20 @@ internal static class FitModuleLimits
     /// Rejected declarers leave later undeclaring peers unrestricted.
     /// Counts and declarations are committed together only after both constraints pass.
     /// </summary>
-    public static void Apply(StaticData data, FitModuleAdmission.Decision[] modules)
+    public bool Admit(FitModule module, List<FitIssue> issues)
     {
-        var groups = new Dictionary<int, Allowance>();
-        var types = new Dictionary<int, Allowance>();
-        foreach (var decision in modules)
-        {
-            if (decision.Module is not { TypeId: >= 0 } module) continue;
-            ref readonly var type = ref data.Type(module.TypeId);
-            Track(data, type, MaxGroupFitted, type.GroupId, groups);
-            Track(data, type, MaxTypeFitted, type.TypeId, types);
-        }
-
-        // Track potential domains, including peers before their declarer, without activating its limit.
-        // Most fits declare no count limits. Avoid the second traversal for that common case.
-        if (groups.Count == 0 && types.Count == 0) return;
-        for (var i = 0; i < modules.Length; i++)
-        {
-            var decision = modules[i];
-            if (decision.Module is not { TypeId: >= 0 } module) continue;
-            ref readonly var type = ref data.Type(module.TypeId);
-            var group = Propose(data, type, MaxGroupFitted, type.GroupId, groups);
-            var identical = Propose(data, type, MaxTypeFitted, type.TypeId, types);
-            // Check both independently. Rejection commits neither counts nor the candidate's declarations.
-            var admitted = Within(group, type.GroupId, "MODULE_GROUP_LIMIT", "group",
-                module, decision.Issues);
-            admitted &= Within(identical, type.TypeId, "MODULE_TYPE_LIMIT", "type",
-                module, decision.Issues);
-            if (!admitted)
-            {
-                modules[i] = decision with { Module = null };
-                continue;
-            }
-            if (groups.ContainsKey(type.GroupId)) groups[type.GroupId] = group;
-            if (types.ContainsKey(type.TypeId)) types[type.TypeId] = identical;
-        }
+        // Most fits declare no count limits; unresolved types retain their existing admission behavior.
+        if (module.TypeId < 0 || (groups.Count == 0 && types.Count == 0)) return true;
+        ref readonly var type = ref data.Type(module.TypeId);
+        var group = Propose(data, type, MaxGroupFitted, type.GroupId, groups);
+        var identical = Propose(data, type, MaxTypeFitted, type.TypeId, types);
+        // Check both independently. Rejection commits neither counts nor the candidate's declarations.
+        var admitted = Within(group, type.GroupId, "MODULE_GROUP_LIMIT", "group", module, issues);
+        admitted &= Within(identical, type.TypeId, "MODULE_TYPE_LIMIT", "type", module, issues);
+        if (!admitted) return false;
+        if (groups.ContainsKey(type.GroupId)) groups[type.GroupId] = group;
+        if (types.ContainsKey(type.TypeId)) types[type.TypeId] = identical;
+        return true;
     }
 
     private readonly record struct Allowance(int Fitted, double? Limit);
