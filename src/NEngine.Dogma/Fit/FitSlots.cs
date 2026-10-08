@@ -20,7 +20,7 @@ internal static class FitSlots
 
     /// <summary>SDE 3503375: only passive slotModifier changes rack capacities; neither capacities nor
     /// its bonus attributes have modifierInfo dependencies. Subsystem capacity itself comes from the hull.
-    /// Use the existing effect's bonuses, including for offline subsystems, without adding hull/type policy.</summary>
+    /// Use the existing effect's bonuses, including for offline subsystems, after physical hull admission.</summary>
     public static int[] Resolve(StaticData data, FitInput fit, List<FitIssue> issues)
     {
         var capacity = new double[Racks.Length];
@@ -33,6 +33,7 @@ internal static class FitSlots
         foreach (var module in fit.Modules)
         {
             if (module.Rack != Rack.Sub || module.Index >= capacity[(int)Rack.Sub]) continue;
+            if (!FitHullCompatibility.Allows(data, fit.HullTypeId, module.TypeId)) continue;
             ref readonly var type = ref data.Type(module.TypeId);
             foreach (var effect in data.TypeEffects(type))
             {
