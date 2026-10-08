@@ -1,0 +1,9 @@
+{
+  "id": "inventory-warp-disrupt-recon-active",
+  "source": "issue #169 effect39 source control; no recipient",
+  "eft": "[Lachesis, Warp disrupt source control]\nWarp Disruptor II",
+  "skills": "all5",
+  "states": {
+    "med:0": "active"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "id": "inventory-warp-disrupt-heavy-active",
+  "source": "issue #169 effect39 source control; no recipient",
+  "eft": "[Raven, Warp disrupt source control]\nHeavy Warp Disruptor II",
+  "skills": "all5",
+  "states": {
+    "med:0": "active"
+  }
+}

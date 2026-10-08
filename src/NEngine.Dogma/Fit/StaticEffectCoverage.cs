@@ -40,6 +40,20 @@ public static class StaticEffectCoverage
         if (category == EffectCoverageCategory.Gap)
             return EffectCoverageStatus.Unimplemented;
 
+        // #169: all 35 bearers, real source dispatch and nine genuine paired controls,
+        // including both source-bound Abyssal families. The Target write still needs C7.
+        if (effect.EffectId == 39)
+        {
+            reason = "SDE 3503375 warpDisrupt has only targetID ItemModifier 105 -> 104 (ModAdd); "
+                + "recipient warp prevention remains unimplemented C7; Pyfa Effect39 returns outside "
+                + "projected context and frozen legacy validates/projects final source parameters "
+                + "without source attribute writes; all 29 published references are default group52 modules; "
+                + "genuine online/active civilian, conventional, heavy/officer and source-bound Abyssal "
+                + "controls preserve fitted source values; independent skill/hull effects 1410/3495/3514/1922 "
+                + "and overload effect 3174 calculate source bonuses through the generic compiler";
+            return EffectCoverageStatus.NoStaticAttributeEffect;
+        }
+
         foreach (var modifier in data.Modifiers(effect))
         {
             if (modifier.Func == ModifierFunc.EffectStopper) continue;
