@@ -23,6 +23,8 @@ internal sealed class Comparer(StaticData data, Tolerance tolerance, HashSet<int
         var byPath = fit.Items.Where(i => i.Path is not null).ToDictionary(i => i.Path!, StringComparer.Ordinal);
         var expected = new SortedDictionary<string, Dictionary<string, double>>(StringComparer.Ordinal);
         var labels = new Dictionary<string, (string Cluster, string Path, int Attribute)>(StringComparer.Ordinal);
+        var missingCarriers = new Dictionary<string, string>(StringComparer.Ordinal);
+        AttributeEvaluationReplay? normalizationReplay = null;
         var gaps = 0;
         foreach (var (source, reference, q) in refs)
         {
@@ -37,9 +39,11 @@ internal sealed class Comparer(StaticData data, Tolerance tolerance, HashSet<int
                     if (tainted.Contains(new(item.Index, attribute))) { gaps++; continue; }
                     var target = q.Moved.TryGetValue(path, out var m) && m.TryGetValue(attribute, out var to)
                         ? to : path;
-                    var value = Unfold(raw, item, attribute, q, ours);
+                    var (value, missingCarrier) = Unfold(raw, item, attribute, q, ours, fit, byPath,
+                        ref normalizationReplay);
                     var key = $"{target}|{attribute}";
                     Add(expected, key, source, value);
+                    if (missingCarrier is not null) missingCarriers[key] = missingCarrier;
                     labels[key] = ($"{kind}/g{byPath[target].GroupId} {AttributeName(attribute)}", target, attribute);
                 }
             }
@@ -58,23 +62,27 @@ internal sealed class Comparer(StaticData data, Tolerance tolerance, HashSet<int
             var (cluster, path, attribute) = labels[key];
             ItemAttribute? target = attribute < 0 ? null : new(byPath[path].Index, attribute);
             var toleranceKey = attribute < 0 ? key[5..] : attribute.ToString(CultureInfo.InvariantCulture);
-            double? actual = attribute < 0
-                ? ours.Stats.TryGetValue(key[5..], out var stat) ? stat : null
-                : Ours(ours, path, attribute);
-            JudgeValue(toleranceKey, cluster, path, values, actual, mismatches, disputes, agreement, target);
+            var (actual, missingKind) = Ours(ours, path, attribute, toleranceKey);
+            if (missingCarriers.TryGetValue(key, out var carrier))
+            {
+                actual = null;
+                missingKind = $"missing item {carrier}; charge fold carrier";
+            }
+            JudgeValue(toleranceKey, cluster, path, values, actual, missingKind, mismatches, disputes, agreement,
+                target);
         }
         return new(mismatches, disputes, gaps, agreement);
     }
 
-    /// <summary>Reference disagreement takes precedence over an absent engine statistic.
-    /// Absence contributes a failed agreement, including when the agreed reference is zero.</summary>
+    /// <summary>Reference disagreement takes precedence over an absent engine item or statistic.
+    /// Absence contributes a failed agreement, including when the agreed reference is zero or an SDE default.</summary>
     private void JudgeValue(string key, string cluster, string path, Dictionary<string, double> values,
-        double? actual, List<Finding> mismatches, List<Finding> disputes,
+        double? actual, string? missingKind, List<Finding> mismatches, List<Finding> disputes,
         Dictionary<string, (int Agree, int Total)> agreement, ItemAttribute? target)
     {
         var expected = values.Values.First();
         var shown = string.Join(" ", values.Select(v => $"{v.Key}={v.Value}"));
-        var result = actual is { } value ? $"ours={value}" : "ours=missing (missing statistic)";
+        var result = actual is { } value ? $"ours={value}" : $"ours=missing ({missingKind})";
         var detail = $"{path} {cluster}: {result} {shown}";
         if (values.Count > 1 && !values.Values.All(v => tolerance.Close(key, expected, v)))
         {
@@ -100,18 +108,50 @@ internal sealed class Comparer(StaticData data, Tolerance tolerance, HashSet<int
            || (q.OnlyCompare.TryGetValue(kind, out var only) && !only.Contains(attribute))
            || (q.DeclaredOnly.Contains(kind) && !data.TryGetTypeAttribute(data.Type(item.TypeId), attribute, out _));
 
-    /// <summary>Maps a reference value back into SDE representation where the reference folded a factor in.</summary>
-    private static double Unfold(double raw, FitItem item, int attribute, Quirks q, FitResult ours)
+    /// <summary>Maps a reference value back into SDE representation where the reference folded a factor in.
+    /// An absent carrier is a missing output, not an implicit factor. Its settled canonical replay value is used only
+    /// to keep reference disagreement/tolerance in the same representation; it never supplies our verdict.</summary>
+    private static (double Value, string? MissingCarrier) Unfold(double raw, FitItem item, int attribute,
+        Quirks q, FitResult ours, CompiledFit fit, Dictionary<string, FitItem> byPath,
+        ref AttributeEvaluationReplay? normalizationReplay)
     {
         if (q.Fold is not { } f || item.Kind != ItemKind.Charge || !f.Attributes.Contains(attribute)
-            || !item.Skills.Overlaps(f.Skills)) return raw;
-        var factor = ours.Items[f.FactorPath].GetValueOrDefault(f.FactorAttribute, 1);
-        return factor == 0 ? raw : raw / factor;
+            || !item.Skills.Overlaps(f.Skills)) return (raw, null);
+        double factor;
+        string? missingCarrier = null;
+        if (ours.Items.TryGetValue(f.FactorPath, out var carrier))
+            factor = carrier.GetValueOrDefault(f.FactorAttribute, 1);
+        else
+        {
+            missingCarrier = f.FactorPath;
+            normalizationReplay ??= AttributeEvaluationReplay.ReplayInitialEvaluation(fit.Program!);
+            var slot = fit.Slots[new(byPath[f.FactorPath].Index, f.FactorAttribute)];
+            var settled = normalizationReplay.Slots[slot];
+            factor = settled.Value ?? throw new AttributeFaultException(slot, settled.Fault);
+        }
+        return (factor == 0 ? raw : raw / factor, missingCarrier);
     }
 
-    private double Ours(FitResult ours, string path, int attribute)
-        => ours.Items.TryGetValue(path, out var item) && item.TryGetValue(attribute, out var v) ? v
-            : data.TryGetAttribute(attribute, out var def) ? def.DefaultValue : 0;
+    /// <summary>Reads a retained comparison target. Judge has already restricted references to admitted
+    /// inputs and applied taint, gaps, drift and representation moves; this read does not broaden that boundary.
+    /// Only an existing evaluated item can supply an implicit attribute default.</summary>
+    private (double? Value, string? MissingKind) Ours(FitResult ours, string path, int attribute, string key)
+    {
+        if (attribute < 0)
+        {
+            if (ours.Stats.TryGetValue(key, out var stat)) return (stat, null);
+            return (null, "missing statistic");
+        }
+
+        // A retained admitted target must exist even if all its reference values equal SDE defaults.
+        // Do not turn a missing output item into a fabricated numeric result.
+        if (!ours.Items.TryGetValue(path, out var item)) return (null, "missing item");
+        if (item.TryGetValue(attribute, out var value)) return (value, null);
+
+        // Sparse attributes on a present item still use the existing SDE default (or zero for an unknown ID).
+        var fallback = data.TryGetAttribute(attribute, out var definition) ? definition.DefaultValue : 0;
+        return (fallback, null);
+    }
 
     private string AttributeName(int attribute)
         => data.TryGetAttribute(attribute, out var def) ? data.Name(def)
