@@ -89,8 +89,7 @@ internal static class FitStats
         volley = 0;
         foreach (var item in fit.Items)
         {
-            // SDE groups: energy, projectile, hybrid. Entropic and Vorton weapons are separate groups.
-            if (item.Kind != ItemKind.Module || item.GroupId is not (53 or 55 or 74)
+            if (item.OutputKind != WeaponOutputKind.Turret
                 || item.State < ModuleState.Active || item.Other < 0) continue;
             var module = items[item.Path!];
             var charge = items[fit.Items[item.Other].Path!];
@@ -108,9 +107,7 @@ internal static class FitStats
         volley = 0;
         foreach (var item in fit.Items)
         {
-            // Conventional SDE missile launcher groups, including rockets, rapid and XL launchers.
-            if (item.Kind != ItemKind.Module || item.GroupId is not
-                (506 or 507 or 508 or 509 or 510 or 511 or 524 or 771 or 1245 or 1327 or 1562 or 1673 or 1674)
+            if (item.OutputKind != WeaponOutputKind.Missile
                 || item.State < ModuleState.Active || item.Other < 0) continue;
             var module = items[item.Path!];
             var charge = items[fit.Items[item.Other].Path!];

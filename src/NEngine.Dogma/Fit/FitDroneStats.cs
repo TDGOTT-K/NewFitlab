@@ -16,24 +16,24 @@ internal static class FitDroneStats
         double requestedCount = 0, requestedBandwidth = 0;
         dps = 0;
         volley = 0;
-        foreach (var drone in fit.Drones)
+        foreach (var drone in fit.Items)
         {
-            var path = $"drone:{drone.Index}";
-            // Invalid counts are rejected at admission; fighters have separate launch and damage mechanics.
-            if (drone.Active == 0 || !items.TryGetValue(path, out var attributes)
-                || fit.Data.Type(drone.TypeId).CategoryId != 18) continue;
+            // Only admitted Drone-category items use this launch capacity; fighters have separate mechanics.
+            if (drone.OutputKind != WeaponOutputKind.Drone || drone.ActiveDrones == 0) continue;
+            var attributes = items[drone.Path!];
             var cost = attributes[BandwidthUsed];
-            requestedCount += drone.Active;
-            requestedBandwidth += drone.Active * cost;
-            var count = Math.Min(drone.Active, remainingCount);
+            requestedCount += drone.ActiveDrones;
+            requestedBandwidth += drone.ActiveDrones * cost;
+            var count = Math.Min(drone.ActiveDrones, remainingCount);
             if (cost > 0) count = Math.Min(count, Math.Floor(remainingBandwidth / cost));
             remainingCount -= count;
             remainingBandwidth -= count * cost;
             // Utility drones consume launch capacity but do not deal damage.
-            if (count == 0 || fit.Data.Type(drone.TypeId).GroupId != 100) continue;
-            var damage = count * attributes[64] * (attributes.GetValueOrDefault(114)
+            if (count == 0) continue;
+            var damage = count * attributes.GetValueOrDefault(64) * (attributes.GetValueOrDefault(114)
                 + attributes.GetValueOrDefault(116) + attributes.GetValueOrDefault(117)
                 + attributes.GetValueOrDefault(118));
+            if (damage == 0) continue;
             volley += damage;
             dps += damage / (attributes[51] / 1000);
         }
