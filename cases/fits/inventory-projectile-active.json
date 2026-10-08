@@ -1,0 +1,9 @@
+{
+  "id": "inventory-projectile-active",
+  "source": "issue #142 effect 34 paired static attribute control",
+  "eft": "[Rifter, inventory action control]\n125mm Gatling AutoCannon I,EMP S",
+  "skills": "all5",
+  "states": {
+    "high:0": "active"
+  }
+}

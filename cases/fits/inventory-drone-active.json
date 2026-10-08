@@ -1,0 +1,9 @@
+{
+  "id": "inventory-drone-active",
+  "source": "issue #142 effect 10 paired static attribute control",
+  "eft": "[Vexor, inventory action control]\nHobgoblin I x1",
+  "skills": "all5",
+  "droneActive": {
+    "drone:0": 1
+  }
+}
