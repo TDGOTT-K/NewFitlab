@@ -53,7 +53,7 @@ foreach (var file in Directory.GetFiles(Path.Combine(root, "cases", "fits"), "*.
         {
             foreach (var f in outcome.Mismatches) Console.WriteLine("  MISMATCH " + f.Detail);
             foreach (var f in outcome.Disputes) Console.WriteLine("  disputed " + f.Detail);
-            if (Arg("--explain") is { } what) Explain(fit, result, what);
+            if (Arg("--explain") is { } what) ExplainTrace.Write(fit, result, what, Console.Out);
         }
     }
     if (only is not null && parsed.Errors.Count > 0) Console.WriteLine("  input: " + string.Join("; ", parsed.Errors));
@@ -86,23 +86,6 @@ static HashSet<int> SkillScaledCarriers(StaticData data)
                 && m.Domain == ModifierDomain.Ship)
                 result.Add(m.ModifiedAttributeId);
     return result;
-}
-
-void Explain(CompiledFit fit, FitResult result, string what)
-{
-    var colon = what.LastIndexOf(':');
-    var path = what[..colon];
-    var attribute = int.Parse(what[(colon + 1)..], System.Globalization.CultureInfo.InvariantCulture);
-    var item = fit.Items.Single(i => i.Path == path);
-    Console.WriteLine($"explain {path} {attribute} = {result.Items[path].GetValueOrDefault(attribute)}");
-    var target = new ItemAttribute(item.Index, attribute);
-    foreach (var e in fit.Edges.Where(e => e.Target == target).OrderBy(e => e.Operation))
-    {
-        var src = fit.Items[e.SourceItem];
-        var name = src.TypeId >= 0 ? data.Name(data.Type(src.TypeId)) : "?";
-        Console.WriteLine($"  {e.Operation,-12} from {src.Kind} {name} effect {e.EffectId} " +
-            $"({data.Name(data.Effect(e.EffectId))}) attr {e.Source.Attribute}");
-    }
 }
 
 string? Arg(string name)
