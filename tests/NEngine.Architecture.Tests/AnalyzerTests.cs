@@ -38,7 +38,7 @@ public sealed class AnalyzerTests
     {
         Assert.Empty(await ColdProbe(compiler, "var copy = new List<int>().ToArray();"));
         foreach (var scope in new[] { "helper", "overload", "generic", "local", "lambda", "type", "namespace",
-                     "assembly", "instance", "private", "return", "parameter" })
+                     "assembly", "instance", "private", "return", "parameter", "runtime" })
             Assert.Contains(await ColdProbe(compiler, "var copy = new List<int>().ToArray();", scope),
                 d => d.Id == "NE0005" && d.Severity == DiagnosticSeverity.Error);
         foreach (var (body, id) in new[] { ("try {} catch {}", "NE0001"),
@@ -59,7 +59,7 @@ public sealed class AnalyzerTests
     {
         Assert.Empty(await ColdProbe("PhasePlanCompiler", body));
         foreach (var compiler in new[] { "PhasePlanCompiler", "SampleKeyCompiler", "CombatAdmission" })
-            foreach (var scope in new[] { "exact", "helper", "overload", "local", "lambda", "assembly" })
+            foreach (var scope in new[] { "exact", "helper", "overload", "local", "lambda", "assembly", "runtime" })
             {
                 if (compiler == "PhasePlanCompiler" && scope == "exact") continue;
                 Assert.Contains(await ColdProbe(compiler, body, scope),
@@ -91,7 +91,8 @@ public sealed class AnalyzerTests
             + "using E = System.Linq.Enumerable; namespace NEngine.Kernel.Determinism { "
             + "public class CompiledSampleKey {} } namespace " + ns + " { public class PhaseSpec {} "
             + "public class SampleField {} public class CombatScenario {} public class PhasePlanResult {} "
-            + "public class CombatAdmissionResult {} } namespace " + (scope == "namespace" ? "Other" : ns)
+            + "public class CombatAdmissionResult {} } namespace "
+            + (scope == "runtime" ? assembly + ".Runtime" : scope == "namespace" ? "Other" : ns)
             + " { public class " + (scope == "type" ? "Other" : compiler) + " { "
             + (scope == "field" ? "static int state; " : "") + visibility + " " + modifier + " " + result + " "
             + name + "(" + parameter + ") { var values = new int[0]; " + body + " return new(); } } }";

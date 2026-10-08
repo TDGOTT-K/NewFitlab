@@ -7,7 +7,6 @@
   <ItemGroup>
     <ProjectReference Include="../NEngine.Kernel/NEngine.Kernel.csproj" />
     <ProjectReference Include="../NEngine.Data/NEngine.Data.csproj" />
-    <InternalsVisibleTo Include="NEngine.Kernel.Tests" />
     <InternalsVisibleTo Include="NEngine.Engine.Tests" />
   </ItemGroup>
 </Project>
