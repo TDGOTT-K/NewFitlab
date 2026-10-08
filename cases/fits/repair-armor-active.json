@@ -1,0 +1,7 @@
+{
+  "id": "repair-armor-active",
+  "source": "#86 conventional local repair: summed armor, all5 skills, hull and amount/duration rigs",
+  "eft": "[Myrmidon, Conventional armor]\nMedium Armor Repairer II\nMedium ACM Compact Armor Repairer\n\nMedium Auxiliary Nano Pump I\nMedium Nanobot Accelerator I",
+  "skills": "all5",
+  "states": { "low:0": "active", "low:1": "active" }
+}

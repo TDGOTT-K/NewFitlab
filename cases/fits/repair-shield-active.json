@@ -1,0 +1,7 @@
+{
+  "id": "repair-shield-active",
+  "source": "#86 conventional local repair: summed shield with hull, amplifier and cycle rig",
+  "eft": "[Cyclone, Conventional shield]\nMedium Shield Booster II\nMedium C5-L Compact Shield Booster\nShield Boost Amplifier II\n\nMedium Core Defense Operational Solidifier I",
+  "skills": "all5",
+  "states": { "med:0": "active", "med:1": "active" }
+}

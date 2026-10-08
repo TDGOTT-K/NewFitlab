@@ -100,8 +100,32 @@
 
 | `dps.drone` / `volley.drone` | 仅已放出的常规战斗无人机（含岗哨）：各组可放出数量 × 最终 64 × 最终 114/116/117/118 之和为齐射；各组齐射 ÷ 最终 51/1000 秒为 DPS。不含追踪、飞行、应用或铁骑；非伤害无人机也占用放出数量和带宽 |
 | `dps.total` / `volley.total` | 炮台、导弹和无人机三个分量之和，始终存在（无输出时 0）。Pyfa 参考使用 getTotalDps()/getTotalVolley()；装有未支持伤害组件（如智能炸弹、Vorton、熵增、铁骑）时不比对总输出并记录原因 |
+| `repair.armor_hp_s` / `repair.shield_hp_s` | 常规非旗舰本地装甲维修器 / 护盾回充增量器的初始周期输出 HP/s：逐模块累加最终 84 `armorDamageAmount` / 68 `shieldBonus` ÷ 最终 73 `duration`/1000 秒。只有 active/overload 贡献输出，online/offline 为 0；未指定状态仍默认 online。两项始终存在，无受支持输出时为 0 |
 
 电容稳定性、持续坦度这类有多种口径的统计量，等第一批属性比对跑通后再定义，避免口径争论。
+
+本地维修切片采用 SDE 3503375 的默认效果 27 `armorRepair`（组 62）与
+4 `shieldBoosting`（组 40），模块须显式声明维修量与周期属性，并直接要求
+3393 `Repair Systems` / 3416 `Shield Operation` 技能。只统计此边界内的常规模块，
+含技能、舰体、改装件、增量放大器及过载对最终量和周期的修饰；不含 ancillary/装填型维修器
+（效果 5275/4936）、远程维修、结构维修、被动护盾再生、旗舰维修与特殊机制、未绑定的深渊类型，
+也不计算有效抗性坦度、电容可持续性、实际交付、周期开始/结束时点或装填时间。
+旗舰要求 21803 `Capital Repair Systems` / 21802 `Capital Shield Operation`，不满足本切片直接技能边界。
+这些数值是常规本地维修分量，不表示含排除组件的全量坦度。
+
+维修参考读取实际上游输出：Pyfa v2.68.0 `eos/effects.py` 的 `Effect27.handler` /
+`Effect4.handler` 在 late active pass 将最终量 ÷ 最终秒数累加进
+`fit.extraAttributes["armorRepair"/"shieldRepair"]`；不使用含被动回充/投射的 `fit.tank`
+或 `sustainableTank`。常规模块无装填周期，采集仍沿用排除 reload 的初始周期设置；
+存在受排除的激活本地组件时，不将 Pyfa 的全量读数冒充常规分量，记录 `comparisonExclusions`。
+冻结旧引擎 `53ac75391ce1673a2fb591e676a351d10ef51c26` 的
+`EveRepairs.Project` / `EveRepairParameterReadouts.Add` 提供每模块
+`repairs/<id>/activeHpPerSecond`，采集按同一 SDE 边界累加其实际读数。
+#86 仅新增六个完整双参考输入：`repair-armor-active`、`repair-armor-overload`、
+`repair-shield-active`、`repair-shield-overload`、`repair-inactive`、`repair-control`。
+它们覆盖双模块求和、All 5 技能、舰体维修加成、维修量/周期改装件、护盾增量放大器、
+双层过载、默认 online / 显式 offline，以及激活远程/结构维修和被动护盾的零输出对照。
+既有输入与参考字段不重生成或改写。
 
 传感器四通道参考：Pyfa v2.68.0 逐项调用 `fit.ship.getModifiedItemAttr` 读取上述具名属性；
 冻结旧引擎 `53ac75391ce1673a2fb591e676a351d10ef51c26` 的 `EveMetricReadouts.cs` 将
