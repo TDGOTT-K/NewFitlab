@@ -23,16 +23,17 @@ internal sealed class FitHardpoints
     /// Effect 3773 is passive and adds the subsystem's declared bonuses, including while offline.
     /// Resolve accepted subsystems first, irrespective of their position in the module input.
     /// Pinned subsystems have no rig-size or hardpoint-use markers;
-    /// rack and hull admission decide acceptance.</summary>
-    public static FitHardpoints Resolve(StaticData data, FitInput fit, int[] slots)
+    /// the shared module admission decisions select their occupants exactly once.</summary>
+    public static FitHardpoints Resolve(StaticData data, FitInput fit, bool[] subsystems)
     {
         ref readonly var type = ref data.Type(fit.HullTypeId);
         var turret = Base(data, type, 102);
         var launcher = Base(data, type, 101);
-        foreach (var module in fit.Modules)
+        for (var i = 0; i < fit.Modules.Count; i++)
         {
-            if (module.Rack != Rack.Sub || module.Index >= slots[(int)Rack.Sub] || module.TypeId < 0) continue;
-            if (!FitHullCompatibility.Allows(data, fit.HullTypeId, module.TypeId)) continue;
+            if (!subsystems[i]) continue;
+            var module = fit.Modules[i];
+            if (module.TypeId < 0) continue;
             ref readonly var subsystem = ref data.Type(module.TypeId);
             foreach (var effect in data.TypeEffects(subsystem))
             {

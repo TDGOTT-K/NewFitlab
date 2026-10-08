@@ -1,0 +1,85 @@
+using System;
+using System.Collections.Generic;
+using NEngine.Data;
+
+namespace NEngine.Dogma.Fit;
+
+/// <summary>One input-order occupancy decision, shared by capacities, hardpoints and instances.</summary>
+internal static class FitModuleAdmission
+{
+    internal readonly record struct Decision(FitModule? Module, List<FitIssue> Issues);
+
+    public static Decision[] Resolve(StaticData data, FitInput fit, List<FitIssue> issues)
+    {
+        var eligible = new bool[fit.Modules.Count];
+        var diagnostics = new List<FitIssue>[fit.Modules.Count];
+        for (var i = 0; i < fit.Modules.Count; i++)
+        {
+            var module = fit.Modules[i];
+            var path = FitInput.Path(module);
+            var errors = diagnostics[i] = [];
+            eligible[i] = FitHullCompatibility.Admit(data, fit.HullTypeId, module.TypeId, path, errors)
+                && FitRigSizes.Admit(data, fit.HullTypeId, module.TypeId, path, errors);
+        }
+
+        // Subsystem slots come only from the hull. Select their occupants before resolving other racks,
+        // including when subsystems follow weapons in the input. Pinned subsystem bonus sources have
+        // neither rig-size restrictions nor hardpoint-use markers.
+        var subsystems = new bool[fit.Modules.Count];
+        var occupants = new Dictionary<(Rack Rack, int Index), int>();
+        ref readonly var hull = ref data.Type(fit.HullTypeId);
+        var subsystemSlots = data.TryGetTypeAttribute(hull, 1367, out var count)
+            ? count : data.Attribute(1367).DefaultValue;
+        for (var i = 0; i < fit.Modules.Count; i++)
+        {
+            var module = fit.Modules[i];
+            if (module.Rack != Rack.Sub || !eligible[i] || module.Index >= subsystemSlots) continue;
+            subsystems[i] = Occupy(fit, i, occupants, diagnostics[i]);
+        }
+
+        // Keep existing rack-first overflow diagnostics, followed by other errors in input order.
+        var slots = FitSlots.Resolve(data, fit, subsystems, issues);
+        var hardpoints = FitHardpoints.Resolve(data, fit, subsystems);
+        var admitted = new Decision[fit.Modules.Count];
+        for (var i = 0; i < fit.Modules.Count; i++)
+        {
+            var module = fit.Modules[i];
+            var errors = diagnostics[i];
+            admitted[i] = new(null, errors);
+            if (!eligible[i] || module.Index >= slots[(int)module.Rack]) continue;
+            if (module.Rack == Rack.Sub)
+            {
+                if (!subsystems[i]) continue;
+            }
+            else if (Conflict(fit, i, occupants, errors)) continue;
+            if (!hardpoints.Admit(data, module, FitInput.Path(module), errors)) continue;
+            if (module.Rack != Rack.Sub) occupants.Add((module.Rack, module.Index), i);
+            admitted[i] = new(module, errors);
+        }
+        return admitted;
+    }
+
+    private static bool Occupy(FitInput fit, int input, Dictionary<(Rack Rack, int Index), int> occupants,
+        List<FitIssue> issues)
+    {
+        if (Conflict(fit, input, occupants, issues)) return false;
+        var module = fit.Modules[input];
+        occupants.Add((module.Rack, module.Index), input);
+        return true;
+    }
+
+    private static bool Conflict(FitInput fit, int input, Dictionary<(Rack Rack, int Index), int> occupants,
+        List<FitIssue> issues)
+    {
+        var module = fit.Modules[input];
+        if (!occupants.TryGetValue((module.Rack, module.Index), out var first)) return false;
+        // Input ordinals distinguish even identical modules at the same path; no issue schema change.
+        issues.Add(new(IssueSeverity.Error, "MODULE_SLOT_OCCUPIED", FitInput.Path(module),
+            Identity(input, module) + ": position already occupied by " + Identity(first, fit.Modules[first])));
+        return true;
+    }
+
+    private static string Identity(int input, FitModule module)
+        => FormattableString.Invariant($"input {input}, module {module.TypeId}, state {module.State}")
+            + (module.ChargeTypeId is { } charge ? FormattableString.Invariant($", charge {charge}") : "");
+}
