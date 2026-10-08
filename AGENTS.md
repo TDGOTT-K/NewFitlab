@@ -11,7 +11,7 @@ NewFitlab 是 EVE 配装与战斗引擎。进度只看两样：`ne check` 的通
   coordinator 会跳过这类 issue 去做别的，用户下次来时回答。不要为绕开阻塞去加工具或流程。
 - GitHub 返回 5xx 或网络错误是临时故障：等一会儿重试。30 分钟后仍写不进 GitHub（评论、标签、push 都算），就运行
   `ao report --stuck "GitHub 不可用：<本该写进 issue 的内容>"` 并结束本轮；`ao report` 只走本地 AO，不需要 GitHub。
-  本地提交留在分支上不要丢，GitHub 恢复后 coordinator 会让你接着 push 或补记评论。
+  本地提交留在分支上不要丢，GitHub 恢复后 coordinator 会让你接着 push，并补上没写成的评论和标签（包括 `needs-user`）。
 - 改产品行为、游戏规则理解或公共接口拿不准时，按上面的方式在 issue 里问，不要猜。
 
 ## 命令
@@ -45,7 +45,7 @@ SDK 版本由 `global.json` 固定，`python scripts/bootstrap.py` 安装到 `.t
 ## 配额（CI 统计 PR 的 diff，超了直接红）
 
 - 手写测试新增行 ≤ 生产代码新增行。案例数据（`cases/`）不计。
-- 只改文档的 PR 不接受（`cases/DEVIATIONS.md`、`docs/ARCHITECTURE.md` 除外）。
+- 只改文档的 PR 不接受（`cases/DEVIATIONS.md`、`docs/ARCHITECTURE.md`，以及用户批准、带 `arch` 标签的 `AGENTS.md` 除外）。
 - 不新增 `docs/` 下的 Markdown（`docs/ARCHITECTURE.md` 除外），不提交 `docs/requests/`、`evidence/`。
 - `ne check` 通过数不低于 main。
 
