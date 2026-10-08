@@ -61,6 +61,9 @@ try {
       }
       & python tools/check_trx.py $Results
       if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      & $exe tools/NEngine.DataTool/bin/Release/net10.0/NEngine.DataTool.dll `
+        coverage --check data/effects-coverage.json
+      if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       & $exe tools/NEngine.DataTool/bin/Release/net10.0/NEngine.DataTool.dll load-benchmark
       if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       & $PSCommandPath bench
@@ -106,9 +109,15 @@ try {
     }
     'data' {
       if ($Rest.Count -gt 0 -and $Rest[0] -eq 'coverage') {
-        if ($Rest.Count -gt 2) { throw 'Usage: ./ne.ps1 data coverage [out.json]' }
-        $coverageOut = if ($Rest.Count -eq 2) { $Rest[1] } else { 'artifacts/effects-coverage.json' }
-        & $exe run --project tools/NEngine.DataTool -c Release -- coverage $coverageOut
+        $coverageArgs=@($Rest | Select-Object -Skip 1)
+        $coverageCheck=@()
+        if ($coverageArgs.Count -gt 0 -and $coverageArgs[0] -eq '--check') {
+          $coverageCheck=@('--check')
+          $coverageArgs=@($coverageArgs | Select-Object -Skip 1)
+        }
+        if ($coverageArgs.Count -gt 1) { throw 'Usage: ./ne.ps1 data coverage [--check] [out.json]' }
+        $coverageOut = if ($coverageArgs.Count -eq 1) { $coverageArgs[0] } else { 'data/effects-coverage.json' }
+        & $exe run --project tools/NEngine.DataTool -c Release -- coverage @coverageCheck $coverageOut
         break
       }
       # SDE zip -> .cache/static/<build>.bin, and current.bin pointing at it. Zip from NENGINE_SDE_ZIP or downloaded.

@@ -10,7 +10,7 @@ public sealed class EffectCoverageTests
     [Fact]
     public void InventoryContainsEveryUsedEffectOnceWithExactlyItsPublishedFittingTypes()
     {
-        int[] categories = [6, 7, 8, 16, 18, 20, 32, 65, 66, 87];
+        int[] categories = [6, 7, 8, 18, 20, 23, 32, 65, 66];
         var expected = new SortedDictionary<int, SortedSet<int>>();
         foreach (var type in Shared.Data.Types)
         {
@@ -22,7 +22,7 @@ public sealed class EffectCoverageTests
             }
         }
         var entries = EffectCoverage.Generate(Shared.Data);
-        Assert.Equal(2832, entries.Count); // Full pinned SDE, including structures and structure modules.
+        Assert.Equal(2226, entries.Count); // Approved S1 scope, including Starbase and structure modules.
         Assert.Equal(expected.Keys, entries.Select(e => e.EffectId));
         foreach (var entry in entries)
         {
@@ -54,8 +54,7 @@ public sealed class EffectCoverageTests
     [InlineData(6753, EffectCoverageCategory.Runtime)] // phenomena receivers; duration is generic 6765
     public void RepresentativeEffectsExposeRealSupport(int id, EffectCoverageCategory expected)
     {
-        var entries = EffectCoverage.Generate(Shared.Data);
-        Assert.Equal(expected, Assert.Single(entries, e => e.EffectId == id).Category);
+        Assert.Equal(expected, EffectCoverage.Classify(Shared.Data, Shared.Data.Effect(id), out _));
     }
 
     [Fact]
@@ -80,10 +79,14 @@ public sealed class EffectCoverageTests
     {
         using var first = new MemoryStream();
         using var second = new MemoryStream();
-        EffectCoverageJson.Write(first, Shared.Data, EffectCoverage.Generate(Shared.Data));
-        EffectCoverageJson.Write(second, Shared.Data, EffectCoverage.Generate(Shared.Data));
+        var entries = EffectCoverage.Generate(Shared.Data);
+        var types = StaticEffectCoverage.Types(Shared.Data);
+        EffectCoverageJson.Write(first, Shared.Data, entries, types, StaticEffectCoverage.Scope);
+        EffectCoverageJson.Write(second, Shared.Data, entries.Reverse().ToArray(), types.Reverse().ToArray(),
+            StaticEffectCoverage.Scope.Reverse().ToArray());
         Assert.Equal(first.ToArray(), second.ToArray());
         var text = System.Text.Encoding.UTF8.GetString(first.ToArray());
+        Assert.DoesNotContain("\r", text); // Git LF checkout and Windows/Linux generation must agree.
         Assert.Contains(Shared.Data.SourceSha256, text);
         Assert.Contains("\"build\": 3503375", text);
     }

@@ -4,18 +4,36 @@ using NEngine.Data.Import;
 using NEngine.Data.Export;
 using NEngine.Dogma.Fit;
 
-// Usage: import <sde.zip> <build> <out.bin> | stats <file.bin> | coverage <out.json> | load-benchmark
+// Usage: import <sde.zip> <build> <out.bin> | stats <file.bin> | coverage [--check] [out.json] | load-benchmark
 if (args is ["load-benchmark"])
     return StaticLoadBenchmark.Run(Environment.CurrentDirectory, Console.Out);
-if (args is ["coverage", var json])
+if (args is ["coverage"] or ["coverage", _] or ["coverage", "--check", _])
 {
+    var check = args.Length > 1 && args[1] == "--check";
+    var json = args.Length > (check ? 2 : 1) ? args[^1] : "data/effects-coverage.json";
     var data = StaticData.LoadDefault(Environment.CurrentDirectory);
     var entries = EffectCoverage.Generate(data);
+    var types = StaticEffectCoverage.Types(data);
+    if (check)
+    {
+        if (File.Exists(json))
+        {
+            using var inventory = File.OpenRead(json);
+            if (EffectCoverageJson.IsFresh(inventory, data, entries, types, StaticEffectCoverage.Scope))
+            {
+                Console.WriteLine("Effects coverage inventory is fresh.");
+                return 0;
+            }
+        }
+        Console.Error.WriteLine($"Stale or missing effects inventory: {json}; run ./ne.ps1 data coverage.");
+        return 1;
+    }
     Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(json))!);
-    using (var stream = File.Create(json)) EffectCoverageJson.Write(stream, data, entries);
+    using (var stream = File.Create(json))
+        EffectCoverageJson.Write(stream, data, entries, types, StaticEffectCoverage.Scope);
     Console.WriteLine($"build {data.Build}: {entries.Count} distinct effects; " + string.Join("  ",
-        EffectCoverageJson.Categories.Select(c =>
-            $"{EffectCoverageJson.Name(c)} {entries.Count(e => e.Category == c)}")));
+        EffectCoverageJson.Statuses.Select(s =>
+            $"{EffectCoverageJson.Name(s)} {entries.Count(e => e.Status == s)}")));
     Console.WriteLine(Path.GetFullPath(json));
     return 0;
 }
@@ -37,6 +55,6 @@ if (args is ["stats", var file])
         + $"{clock.Elapsed.TotalMilliseconds:F0} ms");
     return 0;
 }
-Console.Error.WriteLine("usage: import <sde.zip> <build> <out.bin> | stats <file.bin> | coverage <out.json> " +
-    "| load-benchmark");
+Console.Error.WriteLine("usage: import <sde.zip> <build> <out.bin> | stats <file.bin> "
+    + "| coverage [--check] [out.json] | load-benchmark");
 return 2;

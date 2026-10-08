@@ -8,8 +8,13 @@ namespace NEngine.Dogma.Fit;
 /// Runtime means deliberately outside static fitting, not an assertion of combat implementation.</summary>
 public static class EffectCoverage
 {
-    public static bool Includes(in TypeRow type) => type.Published
-        && type.CategoryId is 6 or 7 or 8 or 16 or 18 or 20 or 32 or 65 or 66 or 87;
+    public static bool Includes(in TypeRow type)
+    {
+        if (!type.Published) return false;
+        foreach (var category in StaticEffectCoverage.Scope)
+            if (category.CategoryId == type.CategoryId) return category.Included;
+        return false;
+    }
 
     public static IReadOnlyList<EffectCoverageEntry> Generate(StaticData data)
     {
@@ -29,7 +34,8 @@ public static class EffectCoverage
         {
             ref readonly var effect = ref data.Effect(id);
             var category = Classify(data, effect, out var reason);
-            entries.Add(new(id, data.Name(effect), category, reason, [.. types]));
+            var status = StaticEffectCoverage.Classify(data, effect, category, reason, out var staticReason);
+            entries.Add(new(id, data.Name(effect), category, staticReason, [.. types]) { Status = status });
         }
         return entries;
     }
