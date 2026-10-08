@@ -93,6 +93,7 @@
 | `cap.recharge_peak_gj_s` | 电容自然回充峰值 GJ/s：最终舰体 482 `capacitorCapacity`（GJ）× 2.5 ÷（最终 55 `rechargeRate`（ms）/1000）。峰值位于容量的 25%；含技能和当前状态启用的容量/回充修饰，不减激活模块耗电，不含注电、电容稳定性、持续坦度或运行期回充 |
 | `shield.recharge_peak_hp_s` | 被动护盾峰值回充 HP/s：最终舰体 263 `shieldCapacity`（HP）× 2.5 ÷（最终 479 `shieldRechargeRate`（毫秒）/1000）。峰值在护盾比例 25%，含技能、舰体及当前状态启用的容量与回充时间修饰；不含当前护盾比例的瞬时回充、抗性换算、持续坦度或主动护盾回充器维修量 |
 | `speed.max` | 最大速度（m/s），按当前模块状态 |
+| `warp.speed_au_s` | 标称最大跃迁速度（AU/s）：最终舰体 1281 `baseWarpSpeed`（单位 144，AU/s）× 最终 600 `warpSpeedMultiplier`（单位 104，无量纲乘数）。含技能、舰体及配装的跃迁速度修饰，与亚光速 `speed.max`、起跳时间 `align_s` 分开；不含加速/减速、航行时间、跃迁准入、拦截泡或运行期状态 |
 | `align_s` | 起跳时间（秒），未取整 |
 | `signature` | 信号半径（m） |
 | `lock.range` / `lock.scanres` / `lock.max_targets` | 锁定距离 / 扫描分辨率 / 最大锁定数 |
@@ -105,6 +106,25 @@
 | `repair.armor_hp_s` / `repair.shield_hp_s` | 常规非旗舰本地装甲维修器 / 护盾回充增量器的初始周期输出 HP/s：逐模块累加最终 84 `armorDamageAmount` / 68 `shieldBonus` ÷ 最终 73 `duration`/1000 秒。只有 active/overload 贡献输出，online/offline 为 0；未指定状态仍默认 online。两项始终存在，无受支持输出时为 0 |
 
 电容稳定性、持续坦度这类有多种口径的统计量，等第一批属性比对跑通后再定义，避免口径争论。
+
+跃迁速度参考直接读取 Pyfa v2.68.0（`075d5c4585b48de6401cb52f74c679c6f994cf19`）
+`eos/saveddata/fit.py` 的 `Fit.warpSpeed`，其属性读取最终 `baseWarpSpeed` 与 `warpSpeedMultiplier`。
+冻结旧引擎 `53ac75391ce1673a2fb591e676a351d10ef51c26` 没有 `sde-fit` 跃迁速度 metric readout；
+其 `EveWarpTravel.Compile` 明确读取最终 `ship/1281`（单位 144）、`ship/600`（单位 104），
+将乘积输出为 `WarpTravelInput.MaximumWarpAuPerSecond`。采集调用原有 CLI
+`sde-warp-time --distance-au 10`，只读取 `parameters.maximumWarpAuPerSecond`，保留原始输出；
+不读取短跃迁可变的 `timing.peakMetersPerSecond` 或航行时间，不在采集脚本里推算乘积。
+10 AU 仅满足上游命令必填距离，不参与标称最大速度定义，也不表示本引擎支持航行模型。
+两采集脚本用 `--warp-speed` 显式开启此有界采集；旧引擎 API 要求完整、有效且不带增效剂的固定配装。
+SDE 3503375 的 1281 默认 0、`stackable=true`，600 默认 3、`stackable=false`；
+六例舰体均显式声明这两个属性，无需默认值或 Pyfa 的缺值回退。
+此统计量仅用于 SDE 舰船（category 6）；结构没有标称跃迁速度，不输出此项。
+跃迁速度改装件和 WS-615 均由效果 856 `warpSkillSpeed` 将 624 百分比修饰施加到 600；
+重复改装件依现有叠加规则惩罚，植入体不受惩罚，不更改叠加机制。
+#94 只新增六个完整双参考输入：`warp-rifter-online` / `warp-rifter-active`（同一加力燃烧器的
+默认 online / 显式 active 对照）、`warp-raven`（不同舰体速度）、`warp-prowler-skills`
+（Transport Ships V 与舰体角色加成）、`warp-rig`（单 T2 改装件）、`warp-stacking-implant`
+（三个 T1 改装件与 WS-615）。旧输入及全部既有参考字段保持不变，不做无关重采集。
 
 电容峰值参考直接读取 Pyfa v2.68.0 `Fit.calculateCapRecharge()` 的默认峰值输出；
 `eos/saveddata/fit.py` 的 `Fit.PEAK_RECHARGE=0.25`，公式为

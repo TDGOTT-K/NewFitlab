@@ -252,6 +252,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pyfa", type=Path, default=Path(DEFAULT_PYFA))
     parser.add_argument("--sde", type=Path, default=Path(DEFAULT_SDE))
+    parser.add_argument("--warp-speed", action="store_true", help="Capture Fit.warpSpeed in AU/s")
     parser.add_argument("--preserve-stats-from", type=Path,
                         help="Verify old items/stats against this reference directory; add only sensor stats")
     mode = parser.add_mutually_exclusive_group(required=True)
@@ -294,6 +295,8 @@ def main():
                 raise ValueError("Case id does not match filename")
             fit, entities, input_types = parse_fit(case)
             derived = stats(fit)
+            if args.warp_speed:
+                derived["warp.speed_au_s"] = float(fit.warpSpeed)
             repair, repair_excluded = repair_stats(fit)
             derived.update(repair)
             items = {p: export_attrs(e.itemModifiedAttributes, ids) for p, e in entities.items()}

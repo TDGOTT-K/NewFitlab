@@ -6,10 +6,12 @@ namespace NEngine.Dogma.Fit;
 /// <summary>Derived stats: pure functions of final attributes. Names and definitions follow cases/README.md.</summary>
 internal static class FitStats
 {
+    private const int CategoryShip = 6;
     private const int Cpu = 50, Power = 30, CpuOutput = 48, PowerOutput = 11, UpgradeCost = 1153,
         UpgradeCapacity = 1132, ShieldHp = 263, ArmorHp = 265, HullHp = 9, CapCapacity = 482, Recharge = 55,
         MaxVelocity = 37, Agility = 70, Mass = 4, Signature = 552, LockRange = 76, ScanRes = 564, MaxLocked = 192,
-        Radar = 208, Ladar = 209, Magnetometric = 210, Gravimetric = 211, ShieldRecharge = 479;
+        Radar = 208, Ladar = 209, Magnetometric = 210, Gravimetric = 211, ShieldRecharge = 479,
+        BaseWarpSpeed = 1281, WarpSpeedMultiplier = 600;
 
     private static readonly (string Layer, int Hp, int[] Resonances)[] Layers =
     [
@@ -48,6 +50,9 @@ internal static class FitStats
             ["sensor.magnetometric"] = Ship(Magnetometric),
             ["sensor.gravimetric"] = Ship(Gravimetric),
         };
+        // Structures have no nominal warp speed; this statistic belongs to the ship fitting slice.
+        if (fit.Items[FitItems.Hull].CategoryId == CategoryShip)
+            stats["warp.speed_au_s"] = ship[BaseWarpSpeed] * ship[WarpSpeedMultiplier];
         var ehp = 0.0;
         foreach (var (layer, hp, resonances) in Layers)
         {
