@@ -40,6 +40,7 @@ public sealed class FitTests(ITestOutputHelper output)
         foreach (var source in new[] { "pyfa", "legacy" })
             Assert.Equal(baseline.Agreement[source].Total, outcome.Agreement[source].Total);
     }
+
     [Theory]
     [InlineData("ship", 208, false, false, 1)]
     [InlineData("ship", 600, false, false, 1)]
