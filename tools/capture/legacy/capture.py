@@ -176,6 +176,9 @@ def capture(case_path, args, cli, dotnet, env, work, generator, source_tables):
     skills, racks, turrets, launchers, repairs = source_tables
     fit = imported["fit"]
     fit["skills"] = skills
+    if args.cargo_capacity:
+        # The frozen fitted-capacity readout requires an inventory request; no stock is needed.
+        fit["inventory"] = {}
     native_paths, modules = paths(fit, racks)
     drone_active = case.get("droneActive", {})
     drone_paths = {p for p in native_paths.values() if p.startswith("drone:")}
@@ -225,6 +228,11 @@ def capture(case_path, args, cli, dotnet, env, work, generator, source_tables):
     if any(not values for values in items.values()):
         raise ValueError("ITEM_ATTRIBUTES_MISSING: expected item has no evaluated attributes")
     stats = {}
+    if args.cargo_capacity:
+        cargo = analysis["metricReadouts"]["readings"]["resources.cargo.capacity"]
+        if cargo["state"] != "available":
+            raise ValueError(f"CARGO_CAPACITY_UNAVAILABLE: {cargo}")
+        stats["cargo.capacity_m3"] = float(cargo["value"])
     if args.warp_speed:
         # Read the frozen CLI's fitted nominal maximum, never its distance-dependent timing/peak.
         warp = command("sde-warp-time", "--fit", fit_path, "--distance-au", 10)
@@ -335,6 +343,7 @@ def main():
                         help="Verify old items/stats against this reference directory; add only sensor stats")
     parser.add_argument("--case", action="append", help="Case id without .json; repeat for a targeted batch")
     parser.add_argument("--warp-speed", action="store_true", help="Capture fitted maximumWarpAuPerSecond")
+    parser.add_argument("--cargo-capacity", action="store_true", help="Capture fitted ordinary hold capacity in m3")
     parser.add_argument("--workers", type=int, default=4)
     args = parser.parse_args()
     previous = None
