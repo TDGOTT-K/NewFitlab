@@ -1,0 +1,9 @@
+{
+  "id": "inventory-mining-laser-strip-crystal-active",
+  "source": "issue #166 fitted mining source; no extraction",
+  "eft": "[Retriever, Mining source control]\nModulated Strip Miner II, Simple Asteroid Mining Crystal Type A II",
+  "skills": "all5",
+  "states": {
+    "high:0": "active"
+  }
+}

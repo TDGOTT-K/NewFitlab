@@ -1,0 +1,9 @@
+{
+  "id": "inventory-mining-laser-37450-active",
+  "source": "issue #166 fitted mining source; no extraction",
+  "eft": "[Endurance, Mining source control]\nIce Mining Laser I",
+  "skills": "all5",
+  "states": {
+    "high:0": "active"
+  }
+}
