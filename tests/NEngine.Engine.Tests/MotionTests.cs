@@ -103,18 +103,21 @@ public sealed class MotionTests
         fork.AdvanceTo(4_000_000);
         Assert.Equal(hash, fork.StateHash());
         simulation.AdvanceTo(5_000_000); // warm the queue before measuring
-        // Background GC can report positive deltas during an empty interval (dotnet/runtime #134724).
-        // Make the process-wide measurement deterministic; failure to enter or retain it fails the test.
-        Assert.True(GC.TryStartNoGCRegion(16 * 1024 * 1024));
-        long allocated, after;
-        try
+        long allocated;
+        using (var allocation = new NEngine.Host.AllocationMeasurement())
         {
-            allocated = GC.GetAllocatedBytesForCurrentThread();
             simulation.AdvanceTo(100_000_000);
-            after = GC.GetAllocatedBytesForCurrentThread();
+            allocated = allocation.AllocatedBytes;
         }
-        finally { GC.EndNoGCRegion(); }
-        Assert.Equal(allocated, after);
+        Assert.Equal(0, allocated);
+    }
+
+    [Fact]
+    public void AllocationMeasurementStillCountsActualAllocations()
+    {
+        using var allocation = new NEngine.Host.AllocationMeasurement();
+        GC.KeepAlive(new byte[4096]);
+        Assert.True(allocation.AllocatedBytes >= 4096);
     }
 
     [Fact]
