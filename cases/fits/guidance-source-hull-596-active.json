@@ -1,0 +1,9 @@
+{
+  "id": "guidance-source-hull-596-active",
+  "source": "#192 genuine fitted source controls; no recipient/runtime",
+  "eft": "[Impairor, guidance source]\nGuidance Disruptor II\n\n",
+  "skills": "all5",
+  "states": {
+    "med:0": "active"
+  }
+}
