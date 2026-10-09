@@ -13,6 +13,7 @@ var setup = seed.RootElement;
 var version = setup.TryGetProperty("schemaVersion", out var schema) ? schema.GetInt32() : 1;
 foreach (var s in world.Ships)
 {
+    if (s.Drone is not null) continue;
     var targets = setup.GetProperty("locks").GetProperty(s.Id).EnumerateArray()
         .Select(x => x.GetString()!).ToArray();
     foreach (var target in targets)
@@ -59,7 +60,8 @@ var input = new
                 return new
                 {
                     a.Id, kind = turret ? "turret" : "localRepair", a.Active,
-                    target = turret ? a.TargetId : null, damage = turret ? p.Damage : 0, p.CycleUs, p.Range,
+                    target = turret ? a.TargetId ?? (s.Drone is not null ? "zeta" : null) : null,
+                    damage = turret ? p.Damage : 0, p.CycleUs, p.Range,
                     p.CapacitorCost,
                     profile = new { em = a.DamageProfile?.Em ?? 0, explosive = a.DamageProfile?.Explosive ?? 0,
                         kinetic = a.DamageProfile?.Kinetic ?? 0, thermal = a.DamageProfile?.Thermal ?? 0 },
@@ -76,14 +78,19 @@ var input = new
         };
     }).ToArray(),
 };
-var simulation = new Simulation(world, new Dictionary<string, IController>());
+var controllers = new Dictionary<string, IController>();
+if (version == 4)
+    controllers.Add("alpha", new DroneController(world.Ships.Single(s => s.Drone is not null).Id,
+        setup.GetProperty("recallAtUs").GetInt64()));
+var simulation = new Simulation(world, controllers);
 var stats = new SortedDictionary<string, double>(StringComparer.Ordinal);
 var kinds = CombatEventObservations.Kinds(version);
 foreach (var time in setup.GetProperty("observeAtUs").EnumerateArray().Select(t => t.GetInt64()))
 {
     simulation.RunUntil(time);
     if (world.Ships.Any(s => s.Destroyed)) throw new NotSupportedException("Destruction outside C1 slice.");
-    if (simulation.Events.Any(e => !kinds.Contains(e.Kind) && !(e.Kind == "LockCompleted" && e.TimeUs == 0)))
+    if (version != 4 && simulation.Events.Any(e => !kinds.Contains(e.Kind)
+        && !(e.Kind == "LockCompleted" && e.TimeUs == 0)))
         throw new NotSupportedException("Event outside C1 slice.");
     var prefix = time.ToString(System.Globalization.CultureInfo.InvariantCulture) + "/";
     var counts = simulation.Events.GroupBy(e => e.Kind)
@@ -115,6 +122,13 @@ foreach (var time in setup.GetProperty("observeAtUs").EnumerateArray().Select(t 
         stats[path + "armor"] = s.Defense!.Layers[1].Hitpoints;
         stats[path + "hull"] = s.Defense.Layers[2].Hitpoints;
         stats[path + "capacitor"] = s.CapacitorRecharge!.At(time);
+        if (version == 4 && s.Drone is not null)
+        {
+            stats[path + "drone/status"] = s.Drone.Status switch
+            { "in_bay" => 0, "deployed" => 1, "returning" => 2, _ => throw new NotSupportedException() };
+            stats[path + "drone/x"] = s.Position.X;
+            stats[path + "drone/vx"] = s.Velocity.X;
+        }
         foreach (var a in s.Abilities)
         {
             var module = prefix + "modules/" + s.Id + "/" + a.Id + "/";
@@ -133,4 +147,45 @@ if (version == 2)
     foreach (var ship in output["input"]!["ships"]!.AsArray())
         if (setup.GetProperty("motionFits").TryGetProperty(ship!["id"]!.GetValue<string>(), out var eft))
             ship["motionEft"] = eft.GetString();
+if (version == 4)
+    foreach (var ship in output["input"]!["ships"]!.AsArray())
+    {
+        var s = world.Ships.Single(s => s.Id == ship!["id"]!.GetValue<string>());
+        if (s.DroneBay is not null)
+            ship!["droneEft"] = setup.GetProperty("droneFits").GetProperty(s.Id).GetString();
+        if (s.Drone is not null)
+        {
+            var body = world.NativeDrones[s.Id].Body;
+            var binding = world.NativeDrones[s.Id];
+            var evaluator = new DogmaEvaluator(binding.Snapshot.Graph);
+            double Read(int attribute) => evaluator.Evaluate(body.GraphItemId, attribute).Value;
+            ship!["drone"] = JsonSerializer.SerializeToNode(new
+            {
+                owner = s.Drone.Settings.OwnerId, target = "zeta",
+                recallAtUs = setup.GetProperty("recallAtUs").GetInt64(),
+                s.Drone.Settings.BandwidthMegabits, maxSpeed = Read(37), cruiseSpeed = Read(508),
+                mass = Read(4), inertia = Read(70), chaseDistance = Read(665), flyRange = Read(416),
+                dockRange = binding.Experiment.DockRangeMeters,
+                dockSpeed = binding.Experiment.DockRelativeSpeedMetersPerSecond,
+            }, new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase });
+        }
+    }
 Console.WriteLine(output.ToJsonString());
+
+sealed class DroneController(string drone, long recallAtUs) : IController
+{
+    public Decision Decide(Observation observation, string memory)
+    {
+        Intent Command(string kind, string entity, string target, string id, string? ability = null) => new()
+        {
+            Kind = kind, EntityId = entity, TargetId = target, CommandId = id,
+            ObservedRevision = observation.Revision, AbilityId = ability,
+        };
+        if (observation.TimeUs == 0)
+            return new("{}", [Command("LaunchDrone", "alpha", drone, "launch"),
+                Command("EngageDrone", drone, "zeta", "engage", "attack")]);
+        if (observation.TimeUs == recallAtUs)
+            return new("{}", [Command("RecallDrone", "alpha", drone, "recall")]);
+        return new("{}", []);
+    }
+}

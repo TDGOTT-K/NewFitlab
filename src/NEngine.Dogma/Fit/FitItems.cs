@@ -12,6 +12,8 @@ public sealed record FitItem(int Index, ItemKind Kind, int TypeId, int CategoryI
 {
     public WeaponOutputKind OutputKind { get; init; }
     internal int ActiveDrones { get; init; }
+    /// <summary>Fitted quantity of a drone group, including members currently in the bay.</summary>
+    public int DroneCount { get; init; }
 
     /// <summary>Located in the hull: what shipID Location* modifiers reach.</summary>
     public bool InHull => Kind is ItemKind.Module or ItemKind.Charge or ItemKind.Mode;
@@ -60,7 +62,8 @@ internal static class FitItems
             if (!droneAdmission.Admit(fit, i, issues)) continue;
             var d = fit.Drones[i];
             Add(items, data, ItemKind.Drone, d.TypeId, $"drone:{d.Index}",
-                d.Active > 0 ? ModuleState.Active : ModuleState.Online, -1, 0, activeDrones: d.Active);
+                d.Active > 0 ? ModuleState.Active : ModuleState.Online, -1, 0,
+                activeDrones: d.Active, droneCount: d.Count);
         }
         var implantSlots = new FitImplantSlots();
         for (var i = 0; i < fit.Implants.Count; i++)
@@ -99,7 +102,7 @@ internal static class FitItems
     }
 
     private static void Add(List<FitItem> items, StaticData data, ItemKind kind, int typeId, string? path,
-        ModuleState state, int other, int level, int? charge = null, int activeDrones = 0)
+        ModuleState state, int other, int level, int? charge = null, int activeDrones = 0, int droneCount = 0)
     {
         if (typeId < 0)
         {
@@ -113,6 +116,7 @@ internal static class FitItems
         {
             OutputKind = FitWeaponOutput.Classify(data, type, kind, charge),
             ActiveDrones = activeDrones,
+            DroneCount = droneCount,
         });
     }
 }
