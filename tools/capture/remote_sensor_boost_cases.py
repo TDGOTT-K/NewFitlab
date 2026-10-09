@@ -165,7 +165,7 @@ def receipts(types, evidence, args):
                 assert (args.pyfa / entry.filename.removeprefix("Pyfa-2.68.0/")).read_bytes() == archive.read(entry)
     evidence["legacySourceSha256"] = {}
     for file in ("EveSensorBoost.cs", "EveScriptGraph.cs", "EveSensorInteraction.cs", "EveFitting.cs"):
-        source = subprocess.check_output(["git", "-C", str(LEGACY), "show",
+        source = subprocess.check_output(["git", "-C", str(args.legacy_root), "show",
                                           f"{COMMIT}:src/NEngine.Core/Dogma/{file}"])
         evidence["legacySourceSha256"][file] = hashlib.sha256(source).hexdigest()
     directory = ROOT / "tools/capture/pyfa"
@@ -233,14 +233,20 @@ def verify_frozen_build(types, args):
     spec = importlib.util.spec_from_file_location("sensor_legacy", directory / "capture.py")
     legacy = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(legacy)
-    work = Path(tempfile.mkdtemp(prefix="sensor-source-rebuild-", dir=LEGACY / "artifacts"))
-    dotnet = LEGACY / ".tools/dotnet/dotnet.exe"
+    work = Path(tempfile.mkdtemp(prefix="sensor-source-rebuild-", dir=args.legacy_root / "artifacts"))
+    print(f"Raw frozen build verification: {work}", flush=True)
+    dotnet = args.legacy_root / ".tools/dotnet/dotnet.exe"
     env = dict(os.environ, DOTNET_ROOT=str(dotnet.parent), DOTNET_CLI_TELEMETRY_OPTOUT="1", DOTNET_NOLOGO="1")
     env["DOTNET_GCHeapHardLimit"] = "30000000"
-    cli, commit = legacy.build(SimpleNamespace(commit=COMMIT, cli=None, legacy_root=LEGACY), dotnet, env, work)
-    data = LEGACY / "artifacts/sde-mutation-index-002"
+    # Normalize compiler source/debug paths so genuine fresh builds have a stable DLL fingerprint.
+    env["PathMap"] = f"{work}=/_/frozen-legacy"
+    # The archived sources must not inherit ignored-source embedding from the host checkout's git state.
+    env["EnableSourceControlManagerQueries"] = "false"
+    cli, commit = legacy.build(SimpleNamespace(commit=COMMIT, cli=None, legacy_root=args.legacy_root),
+                               dotnet, env, work)
+    data = args.legacy_root / "artifacts/sde-mutation-index-002"
     result = {"commit": commit, "coreDllSha256": hashlib.sha256((cli.parent / "NEngine.Core.dll").read_bytes())
-              .hexdigest(), "rawDirectory": str(work), "cases": {}}
+              .hexdigest(), "cases": {}}
     for name, _, _, _ in configurations(types):
         for state in ("online", "active"):
             cid = f"remote-sensor-source-{name}-{state}"
@@ -248,7 +254,7 @@ def verify_frozen_build(types, args):
             output = work / (cid + ".json")
             legacy.run([str(dotnet), str(cli), "sde-fit", "--data", str(data),
                         "--fit", str(original / "fit-all5.json"), "--metrics", str(original / "metrics.json"),
-                        "--out", str(output)], LEGACY, env)
+                        "--out", str(output)], args.legacy_root, env)
             assert read(output) == read(original / "sde-fit.json"), (cid, "frozen rebuild changed output")
             result["cases"][cid] = hashlib.sha256(output.read_bytes()).hexdigest()
             print("fresh unchanged build agrees", cid, flush=True)
@@ -261,12 +267,14 @@ def verify_frozen_build(types, args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--sde", required=True, type=Path)
+    parser.add_argument("--legacy-root", type=Path, default=LEGACY)
     parser.add_argument("--generate", action="store_true")
     parser.add_argument("--verify-legacy", type=Path)
     parser.add_argument("--receipts", action="store_true")
     parser.add_argument("--pyfa", type=Path)
     parser.add_argument("--verify-frozen-build", action="store_true")
     args = parser.parse_args()
+    args.legacy_root = args.legacy_root.resolve()
     types, evidence = audit(args.sde)
     if args.generate:
         generate(types)
