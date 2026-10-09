@@ -12,22 +12,50 @@ concurrency:
 jobs:
   ci:
     # Self-hosted on the operator's Windows machine (user decision 2026-10-10: hosted Actions minutes exhausted).
-    runs-on: [self-hosted, newfitlab]
+    # Trust boundary: private repository, only host-trusted writers (currently the owner), fork workflows disabled
+    # in repository Actions settings. Keep that platform policy: PR workflows can edit their own routing.
+    # Any visibility/access/fork-policy expansion requires isolated runners before admitting untrusted writers.
+    runs-on: >-
+      ${{ github.repository_id == '1408027928' && github.event.repository.private &&
+          github.actor_id == '256029873' && github.triggering_actor == 'TDGOTT-K' &&
+          (github.event_name == 'push' ||
+           (github.event.pull_request.head.repo.id == github.event.repository.id &&
+            !github.event.pull_request.head.repo.fork &&
+            github.event.pull_request.user.id == 256029873 &&
+            github.event.pull_request.author_association == 'OWNER')) &&
+          fromJSON('["self-hosted", "Windows", "newfitlab"]') || fromJSON('["windows-latest"]') }}
     timeout-minutes: 40
+    permissions:
+      contents: read
     env:
       DOTNET_CLI_TELEMETRY_OPTOUT: '1'
       DOTNET_NOLOGO: '1'
     steps:
+      - name: Reject untrusted execution
+        if: runner.environment != 'self-hosted'
+        shell: pwsh
+        run: throw 'Untrusted PRs require isolated CI; repository code will not run on the operator host.'
+
       - uses: actions/checkout@v4
+        id: checkout
         with:
           fetch-depth: 0
+          persist-credentials: false
+
+      - name: Recover base worktree from previous jobs
+        shell: pwsh
+        run: ./tools/ci-clean-base.ps1
 
       # setup-python cannot install on this host (Store pwsh is unreadable to the runner); use the host's Python 3.10.
       - name: Python
         shell: pwsh
         run: |
+          if (!$env:NEWFITLAB_PYTHON) { throw 'Runner must supply NEWFITLAB_PYTHON in its job environment.' }
+          $python = Join-Path $env:NEWFITLAB_PYTHON 'python.exe'
+          if (!(Test-Path -LiteralPath $python -PathType Leaf)) { throw "Python executable missing: $python" }
           Add-Content $env:GITHUB_PATH $env:NEWFITLAB_PYTHON
-          & "$env:NEWFITLAB_PYTHON/python.exe" --version
+          & $python --version
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Cache SDK
         uses: actions/cache@v4
@@ -66,7 +94,8 @@ jobs:
         if: github.event_name == 'pull_request'
         shell: pwsh
         run: |
-          git worktree add "$env:RUNNER_TEMP/base" "${{ github.event.pull_request.base.sha }}"
+          git worktree add --detach "$env:RUNNER_TEMP/base" "${{ github.event.pull_request.base.sha }}"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $env:NENGINE_DOTNET_ROOT = "$pwd/.tools/dotnet"
           $env:NENGINE_STATIC = "$pwd/.cache/static/current.bin"
           & "$env:RUNNER_TEMP/base/ne.ps1" check --json "$env:RUNNER_TEMP/check-base.json"
@@ -80,3 +109,8 @@ jobs:
         run: >-
           python tools/check_budget.py "${{ github.event.pull_request.base.sha }}" --labels "$env:LABELS"
           --check "$env:RUNNER_TEMP/check-base.json" "$env:RUNNER_TEMP/check-head.json"
+
+      - name: Clean base worktree after success or failure
+        if: always() && steps.checkout.outcome == 'success'
+        shell: pwsh
+        run: ./tools/ci-clean-base.ps1
