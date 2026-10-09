@@ -24,7 +24,6 @@ public static partial class StaticEffectCoverage
         new(66, "Structure Module", true, "S1 structure modules"),
         new(87, "Fighter", false, "section 5 historical inventory; not in the explicit S1 fitting class list"),
     ];
-
     public static EffectCoverageStatus Classify(StaticData data, in EffectDef effect,
         EffectCoverageCategory category, string detail, out string reason)
     {
@@ -64,6 +63,7 @@ public static partial class StaticEffectCoverage
                 + "and overload effect 3174 calculate source bonuses through the generic compiler";
             return EffectCoverageStatus.NoStaticAttributeEffect;
         }
+        if (effect.EffectId is 1022 or 1023) return ClassifyStarbaseAnchoring(out reason);
         // #170 decision6072106214: retain all five recipient rules for later C7, not source fitting.
         if (effect.EffectId == 5934)
         {

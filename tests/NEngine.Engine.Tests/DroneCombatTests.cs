@@ -104,6 +104,7 @@ public sealed class DroneCombatTests
     [InlineData("Hobgoblin II x1", 1, 1, CombatAdmissionError.Value)]
     [InlineData("Ogre II x1", 1, 5, CombatAdmissionError.Value)]
     [InlineData("Mining Drone I x1", 1, 5, CombatAdmissionError.Value)]
+    [InlineData("Bouncer II x1", 1, 25, CombatAdmissionError.Value)]
     public void Admission_requires_fitted_group_quantity_and_actual_bandwidth(
         string group, int count, double bandwidth, CombatAdmissionError error)
     {
@@ -130,5 +131,25 @@ public sealed class DroneCombatTests
         var result = CombatAdmission.Compile(scenario with { Ships = ships });
         Assert.False(result.Accepted);
         Assert.Equal(CombatAdmissionError.UnsupportedMotion, result.Error);
+    }
+
+    [Fact]
+    public void Caller_capability_mutations_do_not_change_compiled_drone_runtime()
+    {
+        var scenario = Case;
+        var prototype = scenario.Input.Ships.Single(s => s.Drone is not null);
+        var changed = prototype with
+        {
+            Drone = prototype.Drone! with { MaxSpeed = 0, CruiseSpeed = 0, Mass = 0, Inertia = 0,
+                ChaseDistance = 0, FlyRange = 0, DockSpeed = 1 },
+            Modules = [prototype.Modules[0] with { Damage = 1 }],
+        };
+        var ships = scenario.Input.Ships.Select(s => s.Id == prototype.Id ? changed : s).ToArray();
+        var result = CombatAdmission.Compile((scenario.Input with { Ships = ships }).Scenario(Shared.Data));
+        Assert.True(result.Accepted, result.Location);
+        var sim = new Simulation(result.Value!.Simulation);
+        sim.AdvanceTo(40000000);
+        Assert.Equal("7A1201C8F75EEF2543B1962306DB69D0A191B1BD9FE541AF534D4940AE58E051",
+            sim.StateHash());
     }
 }
