@@ -1,0 +1,50 @@
+{
+  "generator": {
+    "tool": "pyfa",
+    "version": "v2.68.0",
+    "data": "3503375",
+    "sourceArchiveSha256": "72dc648184c57a9b89338ab4139c9c083645a0c81e78e39a12ab85a27d324944"
+  },
+  "input": {
+    "id": "inventory-energy-19113-active",
+    "source": "issue #153 fitted energy source; no recipient",
+    "eft": "[Raven, S2 source control]\nCorpus C-Type Heavy Energy Nosferatu",
+    "skills": "all5",
+    "states": {
+      "high:0": "active"
+    }
+  },
+  "dispatch": [
+    {
+      "effectId": 6197,
+      "handler": "Effect6197.handler",
+      "context": [
+        "module"
+      ],
+      "typeId": 19113,
+      "state": 1
+    }
+  ],
+  "sourceAttributes": {
+    "4": 1000.0,
+    "6": -120.0,
+    "9": 40.0,
+    "30": 2200.0,
+    "50": 50.0,
+    "54": 26000.0,
+    "73": 10000.0,
+    "90": 120.0,
+    "161": 5.0,
+    "182": 3423.0,
+    "277": 3.0,
+    "422": 1.0,
+    "633": 10.0,
+    "1180": 0.01,
+    "1206": -15.0,
+    "1211": 1.4249999999999998,
+    "1212": 1.0,
+    "1692": 6.0,
+    "2044": 13000.0,
+    "2138": 2045.0
+  }
+}

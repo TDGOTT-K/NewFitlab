@@ -223,7 +223,7 @@ def validate(rows, tables):
                 c["effectId"] == effect and c["context"] == ["module"] and c["typeId"] == tid
                 for c in dispatch["dispatch"]), f"{cid}: real unchanged Pyfa dispatch")
             require(len(a["coverage"]) == 1 and a["coverage"][0]["status"] ==
-                    ("inactive_state" if state == "online" else "outside_static_projection"), "Legacy dispatch")
+                    "outside_static_projection", "Legacy dispatch")
             source = {k.rsplit("/", 1)[1]: v["value"] for k, v in a["attributes"].items()
                       if k.startswith("module.eft-2/")}
             for trace in a["attributes"].values():

@@ -121,7 +121,7 @@ def controls(types, dogma):
     rows = []
     for effect, published in PUBLISHED.items():
         for tid in published:
-            if types[tid].get("isDynamicType") or tid in range(40659, 40671):
+            if types[tid].get("isDynamicType"):
                 continue
             vals = {a["attributeID"]: a["value"] for a in dogma[tid]["dogmaAttributes"]}
             duration = vals[73]

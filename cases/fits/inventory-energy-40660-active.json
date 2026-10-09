@@ -1,0 +1,9 @@
+{
+  "id": "inventory-energy-40660-active",
+  "source": "issue #153 fitted energy source; no recipient",
+  "eft": "[Revelation, S2 source control]\nCapital Gremlin Compact Energy Neutralizer",
+  "skills": "all5",
+  "states": {
+    "high:0": "active"
+  }
+}

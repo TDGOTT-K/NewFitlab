@@ -1,0 +1,50 @@
+{
+  "generator": {
+    "tool": "pyfa",
+    "version": "v2.68.0",
+    "data": "3503375",
+    "sourceArchiveSha256": "72dc648184c57a9b89338ab4139c9c083645a0c81e78e39a12ab85a27d324944"
+  },
+  "input": {
+    "id": "inventory-energy-15877-active",
+    "source": "issue #153 fitted energy source; no recipient",
+    "eft": "[Arbitrator, S2 source control]\nAmmatar Navy Medium Energy Nosferatu",
+    "skills": "all5",
+    "states": {
+      "high:0": "active"
+    }
+  },
+  "dispatch": [
+    {
+      "effectId": 6197,
+      "handler": "Effect6197.handler",
+      "context": [
+        "module"
+      ],
+      "typeId": 15877,
+      "state": 1
+    }
+  ],
+  "sourceAttributes": {
+    "4": 1000.0,
+    "6": -36.0,
+    "9": 40.0,
+    "30": 175.0,
+    "50": 25.0,
+    "54": 12000.0,
+    "73": 5000.0,
+    "90": 36.0,
+    "161": 5.0,
+    "182": 3423.0,
+    "277": 2.0,
+    "422": 1.0,
+    "633": 8.0,
+    "1180": 0.01,
+    "1206": -15.0,
+    "1211": 0.99,
+    "1212": 1.0,
+    "1692": 4.0,
+    "2044": 6000.0,
+    "2138": 2045.0
+  }
+}

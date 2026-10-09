@@ -1,0 +1,38 @@
+{
+  "generator": {
+    "tool": "pyfa",
+    "version": "v2.68.0",
+    "data": "3503375",
+    "sourceArchiveSha256": "72dc648184c57a9b89338ab4139c9c083645a0c81e78e39a12ab85a27d324944"
+  },
+  "input": {
+    "id": "inventory-energy-16467-online",
+    "source": "issue #153 fitted energy source; no recipient",
+    "eft": "[Arbitrator, S2 source control]\nMedium Gremlin Compact Energy Neutralizer",
+    "skills": "all5"
+  },
+  "dispatch": [],
+  "sourceAttributes": {
+    "4": 2000.0,
+    "6": 112.5,
+    "9": 40.0,
+    "30": 160.0,
+    "50": 16.0,
+    "54": 8000.0,
+    "73": 12000.0,
+    "97": 165.0,
+    "161": 5.0,
+    "182": 3423.0,
+    "277": 2.0,
+    "422": 1.0,
+    "633": 1.0,
+    "1180": 0.01,
+    "1206": -15.0,
+    "1211": 2.4000000000000004,
+    "1212": 1.0,
+    "1895": 0.491176471,
+    "1896": 0.855833333,
+    "1897": 0.963958333,
+    "2044": 4000.0
+  }
+}
