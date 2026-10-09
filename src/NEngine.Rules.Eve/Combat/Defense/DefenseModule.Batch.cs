@@ -31,7 +31,7 @@ internal sealed partial class DefenseModule
         var target = hits[first].Target;
         if (!api.InSpace(target)) return;
         var now = context.TimeUs;
-        var ship = definition.Ships[target.Index];
+        var ship = definition.Body(target.Index);
         var requested = 0d;
         for (var i = first; i < end; i++)
         {

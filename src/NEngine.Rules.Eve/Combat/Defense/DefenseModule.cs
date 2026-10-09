@@ -36,13 +36,13 @@ public sealed class DefenseApi
     public DamageBatchWork Work => work.Read();
 
     /// <summary>Frozen <c>DroneSystem.InSpace</c> for this slice: a ship is in space until its hull is gone.</summary>
-    public bool InSpace(EntityId ship) => rows.Read(ship).Hull != 0
-        && (!definition.HasDrones || definition.Drones[ship.Index] is null || Drones!.InSpace(ship));
+    public bool InSpace(EntityId entity) => rows.Read(entity).Hull != 0
+        && (!definition.IsDrone(entity) || Drones!.InSpace(entity));
 
     public LayerHitpoints Hitpoints(EntityId ship, long nowUs)
     {
         var row = rows.Read(ship);
-        var recharge = definition.Ships[ship.Index].ShieldRecharge;
+        var recharge = definition.Body(ship.Index).ShieldRecharge;
         var shield = Recharge.At(recharge.Capacity, recharge.RechargeSeconds, row.ShieldAnchor, row.ShieldAnchorUs,
             nowUs);
         return new(shield, row.Armor, row.Hull);
@@ -50,7 +50,7 @@ public sealed class DefenseApi
 
     public double Capacity(EntityId ship, RepairLayer layer)
     {
-        var s = definition.Ships[ship.Index];
+        var s = definition.Body(ship.Index);
         return layer switch
         {
             RepairLayer.Shield => s.Shield.Capacity,
@@ -98,10 +98,11 @@ internal sealed partial class DefenseModule(CombatDefinition definition) : ISimu
     {
         hits = context.CreateBoundaryBuffer<Hit>(Math.Max(1, definition.Modules.Length + definition.MissileCapacity));
         rows = context.CreateTable(new DefenseCodec());
-        for (var i = 0; i < definition.Ships.Length; i++)
+        for (var i = 0; i < definition.BodyCount; i++)
         {
-            var s = definition.Ships[i];
-            rows.Write(definition.Ship(i), new DefenseRow(s.Shield.Hitpoints, 0, s.Armor.Hitpoints, s.Hull.Hitpoints));
+            var s = definition.Body(i);
+            rows.Write(definition.BodyEntity(i),
+                new DefenseRow(s.Shield.Hitpoints, 0, s.Armor.Hitpoints, s.Hull.Hitpoints));
         }
         targetOrder = new TargetThenArrival(work);
         sourceOrder = new SourceThenCause(work);

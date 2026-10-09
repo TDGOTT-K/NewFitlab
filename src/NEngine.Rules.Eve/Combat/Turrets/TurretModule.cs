@@ -71,7 +71,7 @@ internal sealed partial class TurretModule(CombatDefinition definition) : ISimul
         {
             ref readonly var module = ref definition.Modules[m];
             if (module.Kind is not (ModuleKind.Turret or ModuleKind.Missile)) continue;
-            if (definition.HasDrones && definition.Drones[module.Ship] is not null) continue;
+            if (module.IsDroneWeapon) continue;
             var entity = definition.Module(m);
             rows.Write(entity, new TurretRow(module.Active, module.Target, 0, ModuleCycle.NoTime, 0,
                 module.Ammo, module.ReloadReserve, 0, ModuleCycle.NoTime, 0));

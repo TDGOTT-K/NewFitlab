@@ -27,9 +27,9 @@ internal sealed class DroneModule(CombatDefinition definition) : ISimulationModu
         rows = context.CreateTable(new DroneCodec());
         for (var i = 0; i < definition.Drones.Length; i++)
         {
-            if (definition.Drones[i] is null) continue;
-            rows.Write(definition.Ship(i), new(DroneStatus.InBay, Vec3.Zero, 0, 0, 0));
-            Schedule(context, definition.Ship(i), 0, 1, EvePhase.PreDecisionReload);
+            var entity = definition.Drone(i);
+            rows.Write(entity, new(DroneStatus.InBay, Vec3.Zero, 0, 0, 0));
+            Schedule(context, entity, 0, 1, EvePhase.PreDecisionReload);
         }
         context.Publish(new DroneApi(rows.View));
     }
@@ -52,7 +52,7 @@ internal sealed class DroneModule(CombatDefinition definition) : ISimulationModu
 
     private void Tick(EntityId entity, ModuleContext context)
     {
-        var drone = definition.Drones[entity.Index]!;
+        ref readonly var drone = ref definition.Drones[definition.DroneOrdinal(entity)];
         var p = drone.Parameters;
         var row = rows.Read(entity);
         var owner = space.Read(definition.Ship(drone.Owner));
@@ -100,7 +100,7 @@ internal sealed class DroneModule(CombatDefinition definition) : ISimulationModu
             if (magnitude > speed) desired *= speed / magnitude;
             row = row with { DesiredVelocity = desired };
             if (row.Status == DroneStatus.Deployed && now >= 1_000_000 && now >= row.ReadyAtUs
-                && distance > 0 && distance <= weapon.Range && distance <= definition.Ships[entity.Index].LockRange)
+                && distance > 0 && distance <= weapon.Range && distance <= definition.Body(entity.Index).LockRange)
                 Schedule(context, entity, now, 2, EvePhase.OrdinaryActivation);
         }
         rows.Write(entity, row with { AnchorUs = now });
@@ -111,7 +111,7 @@ internal sealed class DroneModule(CombatDefinition definition) : ISimulationModu
 
     private void Attack(EntityId entity, ModuleContext context)
     {
-        var drone = definition.Drones[entity.Index]!;
+        ref readonly var drone = ref definition.Drones[definition.DroneOrdinal(entity)];
         ref readonly var weapon = ref definition.Modules[drone.Weapon];
         var row = rows.Read(entity);
         var target = definition.Ship(drone.Target);
@@ -120,7 +120,7 @@ internal sealed class DroneModule(CombatDefinition definition) : ISimulationModu
         var ordinal = row.Activations + 1;
         var angular = TurretMath.Angular(body.Position, body.Velocity, victim.Position, victim.Velocity,
             out var distance);
-        var chance = TurretMath.Chance(distance, angular, definition.Ships[target.Index].SignatureRadius,
+        var chance = TurretMath.Chance(distance, angular, definition.Body(target.Index).SignatureRadius,
             weapon.Range, weapon.Tracking, weapon.SignatureResolution, weapon.Falloff);
         var shot = TurretMath.Roll(chance, weapon.HitSample!.Sample(ordinal), weapon.Damage);
         rows.Write(entity, row with { Activations = ordinal, ReadyAtUs = checked(context.TimeUs + weapon.CycleUs) });

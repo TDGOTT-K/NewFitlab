@@ -17,38 +17,67 @@ public sealed record CombatSession(CombatDefinition Definition, AdmittedSimulati
 
 /// <summary>
 /// The single trust boundary for combat input. Every check lives here; modules assume admitted data.
-/// Entity numbering (ships by ordinal id, then modules by (ship, module id) ordinal) defines all frozen
-/// iteration orders, so it must never change without a differential re-baseline.
+/// Entity numbering keeps sorted body slots stable for replay, while hull and drone ordinals are admitted
+/// separately. Modules are appended in body-slot order; each module's Ship field is its hull ordinal, and
+/// a drone weapon additionally carries its dense drone ordinal.
 /// </summary>
 public static partial class CombatAdmission
 {
     public const string TurretSampleDomain = "turret-hit-quality-v1";
-
     public static CombatAdmissionResult Compile(CombatScenario input)
     {
-        var ships = new CombatShipInput[input.Ships.Count];
-        for (var i = 0; i < ships.Length; i++) ships[i] = input.Ships[i];
-        Array.Sort(ships, (a, b) => string.CompareOrdinal(a.Id, b.Id));
+        var bodiesInput = new CombatShipInput[input.Ships.Count];
+        for (var i = 0; i < bodiesInput.Length; i++) bodiesInput[i] = input.Ships[i];
+        Array.Sort(bodiesInput, (a, b) => string.CompareOrdinal(a.Id, b.Id));
+        var identities = new Dictionary<string, int>(StringComparer.Ordinal);
+        for (var i = 0; i < bodiesInput.Length; i++)
+            if (string.IsNullOrEmpty(bodiesInput[i].Id) || !identities.TryAdd(bodiesInput[i].Id, i))
+                return Reject(CombatAdmissionError.Identity, $"ships[{bodiesInput[i].Id}]");
+        var hullCount = 0;
+        for (var i = 0; i < bodiesInput.Length; i++) if (bodiesInput[i].Drone is null) hullCount++;
+        var ships = new CombatShipInput[hullCount];
+        var dronesInput = new CombatShipInput[bodiesInput.Length - hullCount];
+        hullCount = 0;
+        var droneCount = 0;
+        for (var i = 0; i < bodiesInput.Length; i++)
+            if (bodiesInput[i].Drone is null) ships[hullCount++] = bodiesInput[i];
+            else dronesInput[droneCount++] = bodiesInput[i];
         var shipIndex = new Dictionary<string, int>(StringComparer.Ordinal);
-        for (var i = 0; i < ships.Length; i++)
-            if (string.IsNullOrEmpty(ships[i].Id) || !shipIndex.TryAdd(ships[i].Id, i))
-                return Reject(CombatAdmissionError.Identity, $"ships[{ships[i].Id}]");
+        for (var i = 0; i < ships.Length; i++) shipIndex.Add(ships[i].Id, i);
         var shipDefinitions = new ShipDefinition[ships.Length];
+        var bodies = new ShipDefinition[bodiesInput.Length];
+        var shipEntities = new int[ships.Length];
+        var droneEntities = new int[dronesInput.Length];
         var modules = new List<FittedModule>();
-        for (var i = 0; i < ships.Length; i++)
+        var hull = 0;
+        var drone = 0;
+        for (var body = 0; body < bodiesInput.Length; body++)
         {
-            var error = Ship(ships[i], i, shipIndex, input.Seed, modules, out var definition, out var location);
+            var inputShip = bodiesInput[body];
+            var ordinal = inputShip.Drone is null ? hull
+                : shipIndex.TryGetValue(inputShip.Drone.Owner, out var owner) ? owner : -1;
+            var droneOrdinal = inputShip.Drone is null ? -1 : drone;
+            var error = Ship(inputShip, ordinal, body, identities, shipIndex, input.Seed, modules,
+                out var definition,
+                out var location, droneOrdinal);
             if (error != CombatAdmissionError.None) return Reject(error, location);
-            shipDefinitions[i] = definition!;
+            bodies[body] = definition!;
+            if (inputShip.Drone is null)
+            {
+                shipDefinitions[hull] = definition!;
+                shipEntities[hull++] = body;
+            }
+            else droneEntities[drone++] = body;
         }
         var projectiles = 0L;
         foreach (var module in modules)
             if (module.Missile is { } missile)
                 projectiles += 1 + ((long)Math.Ceiling(missile.FlightSeconds) * 1_000_000 - 1) / module.CycleUs + 1;
         if (projectiles > 100_000) return Reject(CombatAdmissionError.Capacity, "missiles");
-        var droneError = Drones(ships, shipIndex, modules, out var drones, out var droneLocation);
+        var droneError = Drones(dronesInput, ships, shipIndex, modules, out var drones, out var droneLocation);
         if (droneError != CombatAdmissionError.None) return Reject(droneError, droneLocation);
-        var combat = new CombatDefinition(input.Seed, shipDefinitions, modules.ToArray(), (int)projectiles, drones);
+        var combat = new CombatDefinition(input.Seed, shipDefinitions, bodies, shipEntities, droneEntities,
+            modules.ToArray(), (int)projectiles, drones);
         var factories = new List<IModuleFactory>
         {
             new CapacitorFactory(combat), new DefenseFactory(combat), new SpaceFactory(combat),
