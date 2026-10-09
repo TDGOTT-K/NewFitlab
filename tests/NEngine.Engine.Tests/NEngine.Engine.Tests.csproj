@@ -11,6 +11,7 @@
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.10.1" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="../../src/NEngine.Host/AllocationMeasurement.cs" Link="Host/AllocationMeasurement.cs" />
     <Compile Include="../../tools/NEngine.Check/Cases.cs" Link="Check/Cases.cs" />
     <Compile Include="../../tools/NEngine.Check/CombatCases.cs" Link="Check/CombatCases.cs" />
     <Compile Include="../../tools/NEngine.Check/CombatProvenance.cs" Link="Check/CombatProvenance.cs" />

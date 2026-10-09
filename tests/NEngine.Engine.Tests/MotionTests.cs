@@ -9,6 +9,7 @@ using Xunit;
 
 namespace NEngine.Engine.Tests;
 
+[Collection<MotionAllocationCollection>]
 public sealed class MotionTests
 {
     private static readonly EntityId Ship = new(0, 0);
@@ -102,9 +103,21 @@ public sealed class MotionTests
         fork.AdvanceTo(4_000_000);
         Assert.Equal(hash, fork.StateHash());
         simulation.AdvanceTo(5_000_000); // warm the queue before measuring
-        var allocated = GC.GetAllocatedBytesForCurrentThread();
-        simulation.AdvanceTo(100_000_000);
-        Assert.Equal(allocated, GC.GetAllocatedBytesForCurrentThread());
+        long allocated;
+        using (var allocation = new NEngine.Host.AllocationMeasurement())
+        {
+            simulation.AdvanceTo(100_000_000);
+            allocated = allocation.AllocatedBytes;
+        }
+        Assert.Equal(0, allocated);
+    }
+
+    [Fact]
+    public void AllocationMeasurementStillCountsActualAllocations()
+    {
+        using var allocation = new NEngine.Host.AllocationMeasurement();
+        GC.KeepAlive(new byte[4096]);
+        Assert.True(allocation.AllocatedBytes >= 4096);
     }
 
     [Fact]
@@ -185,3 +198,6 @@ public sealed class MotionTests
         public void Settle(ModuleContext context) { }
     }
 }
+
+[CollectionDefinition(DisableParallelization = true)]
+public sealed class MotionAllocationCollection;
