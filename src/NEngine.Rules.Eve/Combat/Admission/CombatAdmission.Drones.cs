@@ -24,6 +24,8 @@ public static partial class CombatAdmission
                 || ships[target].Drone is not null || !HasLock(ships[owner], p.Target)
                 || ships[i].LockedTargets.Count != 0 || ships[i].Modules.Count != 1)
                 return CombatAdmissionError.Target;
+            // This slice captures a stationary carrier; moving-carrier docking needs its own reference.
+            if (ships[owner].Motion is not null) return CombatAdmissionError.UnsupportedMotion;
             if (p.RecallAtUs < 1_000_000 || p.RecallAtUs > 3_600_000_000 || p.RecallAtUs % 1_000_000 != 0
                 || !Positive(p.BandwidthMegabits) || !Positive(p.MaxSpeed) || !Positive(p.CruiseSpeed)
                 || !Positive(p.Mass) || !Positive(p.Inertia) || !Positive(p.Mass * p.Inertia / 1_000_000)

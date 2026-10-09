@@ -1,4 +1,5 @@
 using NEngine.Host;
+using NEngine.Dogma.Fit;
 using NEngine.Kernel.Runtime;
 using NEngine.Rules.Eve.Combat.Admission;
 using Xunit;
@@ -96,5 +97,18 @@ public sealed class DroneCombatTests
         var result = CombatAdmission.Compile((scenario.Input with { Ships = ships }).Scenario(Shared.Data));
         Assert.False(result.Accepted);
         Assert.Equal(error, result.Error);
+    }
+
+    [Fact]
+    public void Admission_rejects_moving_carriers_before_launch()
+    {
+        var scenario = Case.Input.Scenario(Shared.Data);
+        var fit = FitCompiler.Compile(Shared.Data,
+            Eft.Parse(Shared.Data, "[Tristan, moving carrier]\nHobgoblin II x1\n", SkillProfile.AllFive).Fit!);
+        var ships = scenario.Ships.Select(s => s.Id == "alpha"
+            ? s with { Motion = new(fit, new(1, 0, 0)) } : s).ToArray();
+        var result = CombatAdmission.Compile(scenario with { Ships = ships });
+        Assert.False(result.Accepted);
+        Assert.Equal(CombatAdmissionError.UnsupportedMotion, result.Error);
     }
 }
