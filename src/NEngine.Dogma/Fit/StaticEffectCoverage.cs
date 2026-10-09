@@ -39,7 +39,6 @@ public static class StaticEffectCoverage
             return EffectCoverageStatus.NoStaticAttributeEffect;
         if (category == EffectCoverageCategory.Gap)
             return EffectCoverageStatus.Unimplemented;
-
         // #188: all 11 SDE bearers audited; all eight published variants and three scripts
         // have real paired source captures. Script/skill/rig/implant writes are independent effects.
         if (effect.EffectId == 6427)
@@ -53,7 +52,6 @@ public static class StaticEffectCoverage
                 + "falloff, resistance, immunity, payment and lifecycle remain unimplemented runtime";
             return EffectCoverageStatus.NoStaticAttributeEffect;
         }
-
         // #169: all 35 bearers, real source dispatch and nine genuine paired controls,
         // including both source-bound Abyssal families. The Target write still needs C7.
         if (effect.EffectId == 39)
@@ -265,6 +263,25 @@ public static class StaticEffectCoverage
                 + "including independent charge 596/804, skill 8034/8035/8036/8039/8041/8042/8044/8045/8046/8065 "
                 + "and hull 8048/8053/8054/8056 modifiers; target damage/application and arcs remain "
                 + "unimplemented; existing exclusions of unsupported total damage remain unchanged";
+            return EffectCoverageStatus.NoStaticAttributeEffect;
+        }
+        // Auto-decision #172: preserve the official fitted default; legacy's synthetic zero is not adopted.
+        // tools/capture/disintegrator_actions.py audits all bearers and unchanged source handlers.
+        if (effect.EffectId == 6995)
+        {
+            reason = "SDE 3503375 targetDisintegratorAttack has no modifierInfo or expression; "
+                + "6/51/54/160 bind activation/range/tracking, with no falloff binding; all 241 bearers "
+                + "include 20 published default group1986 modules (six small/medium/large, two capital) "
+                + "and 221 unpublished NPCs outside S1; genuine loaded online/active controls cover "
+                + "every published variant on permitted hulls, with unchanged source charge/hull/skill bonuses; "
+                + "actual Pyfa Effect6995 only sets reload metadata=1000 ms; frozen legacy EveEntropic "
+                + "validation synthesizes missing falloff158=0 in both states; auto-decision #172 adopts "
+                + "SDE default158=1 and generic effect298 (All5=1.25), rejecting that synthetic static override; "
+                + "raw reference disagreement remains retained; no comparison policy changes; separate generic "
+                + "charge/hull/skill effects calculate source cost/period/range/damage/tracking/ramp inputs; "
+                + "hard optimal cutoff, target damage, spool-up and activation lifecycle remain unimplemented "
+                + "runtime/weapon projection; fitted falloff default does not establish a combat range tail; "
+                + "existing unsupported total-damage exclusions remain unchanged";
             return EffectCoverageStatus.NoStaticAttributeEffect;
         }
         // Auto-decision #166: positively audited reload/action boundary, not missing-metadata inference.
