@@ -1,0 +1,9 @@
+{
+  "id": "guidance-source-overload-overload",
+  "source": "#192 genuine fitted source controls; no recipient/runtime",
+  "eft": "[Rifter, guidance source]\nGuidance Disruptor II\n\n",
+  "skills": "all5",
+  "states": {
+    "med:0": "overload"
+  }
+}

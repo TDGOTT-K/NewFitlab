@@ -1,0 +1,130 @@
+using NEngine.Kernel.Runtime;
+using NEngine.Rules.Eve.Combat.Defense;
+using NEngine.Rules.Eve.Combat.Space;
+using NEngine.Rules.Eve.Combat.Turrets;
+
+namespace NEngine.Rules.Eve.Combat.Missiles;
+
+public sealed class MissileFactory(CombatDefinition definition) : IModuleFactory
+{
+    public ModuleId Id => EveModules.Id(EveModule.Missiles);
+    public ISimulationModule Create() => new MissileModule(definition);
+}
+
+public sealed class MissileCommands
+{
+    private readonly ModuleContext producer;
+    private MissileCommands(ModuleContext producer) => this.producer = producer;
+    public static MissileCommands Bind(ModuleContext producer)
+    {
+        _ = producer.Api<MissileApi>(EveModules.Id(EveModule.Missiles));
+        return new(producer);
+    }
+
+    public void Launch(EntityId source, EntityId target, EntityId weapon, long cause) =>
+        producer.Send(EveModules.Id(EveModule.Missiles), new(source, target, weapon, 1, cause, 0));
+}
+
+/// <summary>One queued tick per live projectile. Ship motion runs first, then contact, then expiry.</summary>
+internal sealed class MissileModule(CombatDefinition definition) : ISimulationModule
+{
+    private TableWriter<MissileRow> flights = null!;
+    private TableWriter<MissileObservation> observations = null!;
+    private SpaceApi space = null!;
+    private TurretApi launchers = null!;
+    private DefenseCommands damage = null!;
+
+    public void Initialize(ModuleContext context)
+    {
+        flights = context.CreateTable(new MissileCodec());
+        observations = context.CreateTable(new MissileObservationCodec());
+        context.Publish(new MissileApi(observations.View));
+    }
+
+    public void Bind(ModuleContext context)
+    {
+        space = context.Api<SpaceApi>(EveModules.Id(EveModule.Space));
+        launchers = context.Api<TurretApi>(EveModules.Id(EveModule.Turrets));
+        damage = DefenseCommands.Bind(context);
+    }
+
+    public void Apply(in DeferredCommand command, ModuleContext context)
+    {
+        var c = command.Data;
+        ref readonly var module = ref definition.ModuleOf(c.Subject);
+        var ordinal = launchers.Read(c.Subject).Activations;
+        var sample = module.HitSample!.Sample(ordinal);
+        var lifetime = MissileMath.LifetimeUs(module.Missile!.FlightSeconds, sample);
+        var projectile = context.CreateEntity();
+        var position = space.Read(c.Source).Position;
+        flights.Write(projectile, new(c.Subject, c.Target, position, context.TimeUs,
+            checked(context.TimeUs + lifetime), ordinal, c.Token));
+        var previous = observations.Read(c.Subject);
+        observations.Write(c.Subject, previous with
+        {
+            Position = position, Speed = 0, Sample = sample, LifetimeUs = lifetime, Flying = previous.Flying + 1,
+            Factor = 0, Damage = 0, Signature = 0, TargetSpeed = 0,
+        });
+        context.Emit((int)EveEvent.MissileLaunched, c.Source, c.Target, c.Subject, lifetime, c.Token);
+        if (lifetime == 0 || space.Distance(c.Source, c.Target) <= definition.Ships[c.Target.Index].SignatureRadius)
+            Resolve(projectile, context);
+        else Schedule(projectile, context, context.TimeUs + 1_000_000);
+    }
+
+    public void Handle(in ScheduledEvent item, ModuleContext context) => Resolve(item.Data.Entity, context);
+    public void Settle(ModuleContext context) { }
+
+    private void Resolve(EntityId projectile, ModuleContext context)
+    {
+        var flight = flights.Read(projectile);
+        ref readonly var module = ref definition.ModuleOf(flight.Weapon);
+        var p = module.Missile!;
+        var age = (context.TimeUs - flight.LaunchUs) / 1_000_000d;
+        var step = MissileMath.Distance(p, age) - MissileMath.Distance(p, Math.Max(0, age - 1));
+        var victim = space.Read(flight.Target);
+        var delta = victim.Position - flight.Position;
+        var distance = delta.Length();
+        if (!double.IsFinite(distance) || !double.IsFinite(step))
+            throw new ArithmeticException("Non-finite missile flight state.");
+        var travel = Math.Min(distance, step);
+        var position = distance == 0 ? victim.Position : flight.Position + delta * (travel / distance);
+        var source = definition.Ship(module.Ship);
+        var observed = observations.Read(flight.Weapon) with { Position = position, Speed = MissileMath.Speed(p, age) };
+        context.Emit((int)EveEvent.MissileAdvanced, source, flight.Target, flight.Weapon, travel, flight.Cause);
+        // Contact is signature radius per user decision; no Kernel collision rule exists.
+        if (distance - travel <= definition.Ships[flight.Target.Index].SignatureRadius)
+        {
+            var signature = definition.Ships[flight.Target.Index].SignatureRadius;
+            var speed = victim.Velocity.Length();
+            var factor = MissileMath.Application(p, signature, speed);
+            var applied = module.Damage * factor;
+            observations.Write(flight.Weapon, observed with
+            {
+                Signature = signature, TargetSpeed = speed, Factor = factor, Damage = applied,
+                Impacts = observed.Impacts + 1, Flying = observed.Flying - 1,
+            });
+            context.Emit((int)EveEvent.MissileApplicationResolved, source, flight.Target, flight.Weapon,
+                factor, flight.Cause);
+            context.Emit((int)EveEvent.MissileImpacted, source, flight.Target, flight.Weapon, applied, flight.Cause);
+            damage.Damage(source, flight.Target, flight.Weapon, flight.Cause, applied, module.Profile);
+            context.DestroyEntity(projectile);
+        }
+        else if (context.TimeUs >= flight.ExpiresUs)
+        {
+            observations.Write(flight.Weapon, observed with
+            { Expiries = observed.Expiries + 1, Flying = observed.Flying - 1 });
+            context.Emit((int)EveEvent.MissileExpired, source, flight.Target, flight.Weapon, 0, flight.Cause);
+            context.DestroyEntity(projectile);
+        }
+        else
+        {
+            observations.Write(flight.Weapon, observed);
+            flights.Write(projectile, flight with { Position = position });
+            Schedule(projectile, context, checked(context.TimeUs + 1_000_000));
+        }
+    }
+
+    private static void Schedule(EntityId projectile, ModuleContext context, long time) =>
+        context.Schedule(new(time, EvePhases.Id(EvePhase.PreDecisionReload), projectile.Index,
+            context.Id, 1, projectile, 0, 0));
+}

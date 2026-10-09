@@ -33,7 +33,8 @@ public sealed record CombatModuleInput(
     double Tracking = 0, double SignatureResolution = 0, double Falloff = 0,
     int Ammo = 0, int AmmoPerActivation = 0, int ReloadCapacity = 0, long ReloadDurationUs = 0,
     bool AutomaticReload = false, int ReloadReserve = 0,
-    RepairLayer RepairLayer = RepairLayer.Armor, double RepairAmount = 0, bool RepairAtEnd = false);
+    RepairLayer RepairLayer = RepairLayer.Armor, double RepairAmount = 0, bool RepairAtEnd = false,
+    MissileParameters? Missile = null);
 
 public enum CombatAdmissionError : byte
 {

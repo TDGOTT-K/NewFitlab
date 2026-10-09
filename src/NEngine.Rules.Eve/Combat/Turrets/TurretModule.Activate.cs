@@ -47,11 +47,16 @@ internal sealed partial class TurretModule
             context.Emit((int)EveEvent.AmmunitionConsumed, ship, EntityId.None, entity, module.AmmoPerActivation,
                 activation);
         context.Emit((int)EveEvent.WeaponSampled, ship, target, entity, module.Damage, activation);
-        var shot = Shoot(module, ship, target, activations);
-        var reason = shot.Wrecking ? EveReason.Wrecking : shot.Hit ? EveReason.Hit : EveReason.Miss;
-        context.Emit((int)EveEvent.TurretResolved, ship, target, entity, shot.Applied, activation, (int)reason);
-        if (shot.Hit)
-            defenseCommands.Damage(ship, target, entity, activation, shot.Applied, module.Profile);
+        if (module.Kind == ModuleKind.Missile)
+            missileCommands!.Launch(ship, target, entity, activation);
+        else
+        {
+            var shot = Shoot(module, ship, target, activations);
+            var reason = shot.Wrecking ? EveReason.Wrecking : shot.Hit ? EveReason.Hit : EveReason.Miss;
+            context.Emit((int)EveEvent.TurretResolved, ship, target, entity, shot.Applied, activation, (int)reason);
+            if (shot.Hit)
+                defenseCommands.Damage(ship, target, entity, activation, shot.Applied, module.Profile);
+        }
         context.Schedule(ModuleCycle.Activation(context.Id, entity, ready, (int)TurretEvent.Activate));
     }
 
@@ -63,7 +68,8 @@ internal sealed partial class TurretModule
         if (!defense.InSpace(target)) return EveReason.TargetUnavailable;
         var lockFailure = targeting.Failure(ship, target);
         if (lockFailure != EveReason.None) return lockFailure;
-        return space.Distance(ship, target) == 0 ? EveReason.CoincidentGeometry : EveReason.None;
+        return module.Kind == ModuleKind.Turret && space.Distance(ship, target) == 0
+            ? EveReason.CoincidentGeometry : EveReason.None;
     }
 
     private TurretShot Shoot(in FittedModule module, EntityId ship, EntityId target, long activations)

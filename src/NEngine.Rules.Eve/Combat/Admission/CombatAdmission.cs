@@ -7,6 +7,7 @@ using NEngine.Rules.Eve.Combat.Repairs;
 using NEngine.Rules.Eve.Combat.Space;
 using NEngine.Rules.Eve.Combat.Targeting;
 using NEngine.Rules.Eve.Combat.Turrets;
+using NEngine.Rules.Eve.Combat.Missiles;
 
 namespace NEngine.Rules.Eve.Combat.Admission;
 
@@ -39,17 +40,24 @@ public static partial class CombatAdmission
             if (error != CombatAdmissionError.None) return Reject(error, location);
             shipDefinitions[i] = definition!;
         }
-        var combat = new CombatDefinition(input.Seed, shipDefinitions, modules.ToArray());
-        var factories = new IModuleFactory[]
+        var projectiles = 0L;
+        foreach (var module in modules)
+            if (module.Missile is { } missile)
+                projectiles += 1 + ((long)Math.Ceiling(missile.FlightSeconds) * 1_000_000 - 1) / module.CycleUs + 1;
+        if (projectiles > 100_000) return Reject(CombatAdmissionError.Capacity, "missiles");
+        var combat = new CombatDefinition(input.Seed, shipDefinitions, modules.ToArray(), (int)projectiles);
+        var factories = new List<IModuleFactory>
         {
             new CapacitorFactory(combat), new DefenseFactory(combat), new SpaceFactory(combat),
             new TargetingFactory(combat), new TurretFactory(combat), new RepairFactory(combat),
         };
+        if (projectiles != 0) factories.Add(new MissileFactory(combat));
         // Each module has at most two pending queue events (activation plus reload or completion), plus one
         // damage batch per boundary; every boundary handles at most a few events per module.
-        var events = 2 * combat.Modules.Length + 8;
-        var kernel = SimulationAdmission.Compile(new(combat.EntityCount, combat.EntityCount, EvePhases.Count, events,
-            BoundaryBudget: 64 * (combat.EntityCount + 4), factories, [], EvePhases.Policies(),
+        var capacity = combat.EntityCount + (int)projectiles;
+        var events = 2 * combat.Modules.Length + (int)projectiles + 8;
+        var kernel = SimulationAdmission.Compile(new(capacity, combat.EntityCount, EvePhases.Count, events,
+            BoundaryBudget: 64 * (capacity + 4), factories, [], EvePhases.Policies(),
             MaxBufferedEvents: 1 << 20));
         return kernel.Accepted
             ? new(new CombatSession(combat, kernel.Value!), CombatAdmissionError.None, "")

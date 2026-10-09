@@ -1,5 +1,6 @@
 using System.Security.Cryptography;
 using System.Text.Json;
+using System.Text.Encodings.Web;
 
 namespace NEngine.Check;
 
@@ -25,10 +26,12 @@ internal static class CombatProvenance
             throw new InvalidDataException("Combat capture provenance differs: " + id);
     }
 
-    private static string Hash(JsonElement element)
+    internal static string Hash(JsonElement element, bool formula = false)
     {
         using var stream = new MemoryStream();
-        using (var writer = new Utf8JsonWriter(stream)) Write(writer, element);
+        using (var writer = new Utf8JsonWriter(stream, new JsonWriterOptions
+        { Encoder = formula ? JavaScriptEncoder.UnsafeRelaxedJsonEscaping : JavaScriptEncoder.Default }))
+            Write(writer, element);
         return Convert.ToHexStringLower(SHA256.HashData(stream.ToArray()));
     }
 

@@ -1,0 +1,10 @@
+{
+  "id": "guidance-source-triage-online",
+  "source": "#192 genuine fitted source controls; no recipient/runtime",
+  "eft": "[Minokawa, guidance source]\nGuidance Disruptor II\nTriage Module I\n",
+  "skills": "all5",
+  "states": {
+    "med:0": "online",
+    "high:0": "active"
+  }
+}

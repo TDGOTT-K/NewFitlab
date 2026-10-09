@@ -1,0 +1,22 @@
+{
+  "input": {
+    "id": "guidance-source-37543-active",
+    "source": "#192 genuine fitted source controls; no recipient/runtime",
+    "eft": "[Rifter, guidance source]\nGuidance Disruptor I\n\n",
+    "skills": "all5",
+    "states": {
+      "med:0": "active"
+    }
+  },
+  "actualHandler": "Effect6423.handler",
+  "dispatch": [
+    {
+      "handler": "Effect6423.handler",
+      "typeId": 37543,
+      "context": [
+        "module"
+      ],
+      "state": 1
+    }
+  ]
+}

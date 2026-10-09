@@ -1,0 +1,9 @@
+{
+  "id": "guidance-source-hull-628-online",
+  "source": "#192 genuine fitted source controls; no recipient/runtime",
+  "eft": "[Arbitrator, guidance source]\nGuidance Disruptor II\n\n",
+  "skills": "all5",
+  "states": {
+    "med:0": "online"
+  }
+}

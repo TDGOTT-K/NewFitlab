@@ -1,0 +1,14 @@
+{
+  "input": {
+    "id": "guidance-source-networked-online",
+    "source": "#192 genuine fitted source controls; no recipient/runtime",
+    "eft": "[Nyx, guidance source]\nGuidance Disruptor II\nNetworked Sensor Array\n",
+    "skills": "all5",
+    "states": {
+      "med:0": "online",
+      "high:0": "active"
+    }
+  },
+  "actualHandler": "Effect6423.handler",
+  "dispatch": []
+}
