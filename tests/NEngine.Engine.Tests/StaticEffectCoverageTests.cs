@@ -58,6 +58,7 @@ public sealed class StaticEffectCoverageTests
     [InlineData(39, EffectCoverageStatus.NoStaticAttributeEffect)] // #169 includes native Abyssal source captures.
     [InlineData(6428, EffectCoverageStatus.NoStaticAttributeEffect)] // #189 genuine whole-family source controls.
     [InlineData(6423, EffectCoverageStatus.NoStaticAttributeEffect)] // #192 complete genuine source controls.
+    [InlineData(6422, EffectCoverageStatus.NoStaticAttributeEffect)] // #184 source/recipient decision.
     [InlineData(6425, EffectCoverageStatus.NoStaticAttributeEffect)] // #186 source/runtime precision decision.
     [InlineData(67, EffectCoverageStatus.NoStaticAttributeEffect)] // #166 evidenced reload/source boundary.
     [InlineData(6470, EffectCoverageStatus.NoStaticAttributeEffect)] // #155 ship controls; batteries uncapturable.
@@ -69,6 +70,22 @@ public sealed class StaticEffectCoverageTests
         var category = EffectCoverage.Classify(Shared.Data, effect, out var detail);
         Assert.Equal(expected, StaticEffectCoverage.Classify(Shared.Data, effect, category, detail, out var reason));
         Assert.False(string.IsNullOrWhiteSpace(reason));
+    }
+
+    [Fact]
+    public void SensorDampCoverageRetainsBatteriesAndActivationBindings()
+    {
+        var effect = Shared.Data.Effect(6422);
+        Assert.Equal((NEngine.Data.EffectCategory.Target, 6, 73, 54, 2044),
+            (effect.Category, effect.DischargeAttributeId, effect.DurationAttributeId,
+                effect.RangeAttributeId, effect.FalloffAttributeId));
+        Assert.True(Shared.Data.Modifiers(effect).IsEmpty);
+        var entry = Assert.Single(EffectCoverage.Generate(Shared.Data), e => e.EffectId == 6422);
+        Assert.Equal((EffectCoverageCategory.Runtime, EffectCoverageStatus.NoStaticAttributeEffect),
+            (entry.Category, entry.Status));
+        Assert.Equal(new[] { 1968, 1969, 5299, 5301, 5302, 17180, 22945, 27778, 27779 }, entry.TypeIds);
+        Assert.Contains("no fitted battery values are certified", entry.Reason);
+        Assert.Contains("C7", entry.Reason);
     }
 
     [Fact]

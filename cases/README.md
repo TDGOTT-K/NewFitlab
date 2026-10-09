@@ -344,6 +344,19 @@ ECCM Script 装填 Sensor Booster II，分别 active 与 online，覆盖修饰�
 
 ## 判定表与容差
 
+Effect 6422 fitted-source controls (#184): `tools/capture/sensor_damp_actions.py --capture`
+uses the unchanged Pyfa v2.68.0 and frozen legacy collectors for nine online/active pairs:
+all six published ship modules on Rifter, range-scripted T2 on Maulus, scan-scripted T2 on Celestis,
+and unscripted T2 on Lachesis. Pass `--sde`, `--pyfa` and `--db` with the pinned local paths;
+omit `--capture` to verify retained receipts and repeat actual Pyfa dispatch without rewriting answers.
+`cases/ref/{pyfa,legacy}/sensor-damp-source/` retains actual handler calls, admitted legacy requests,
+source projections and attribute traces; its audit records all 12 official bearers, full effect metadata,
+independent source modifiers, absence of applicable official mutation mappings and pinned handler sources.
+Auto-decision #184 / 6072302729 classifies only static fitted-source coverage. The three published
+Starbase batteries remain unsupported by both unchanged fitting APIs; no battery fitted values or paired
+controls are claimed. Script/skill/hull bonuses are independent effects, and recipient sensor reduction
+remains separate runtime behavior. Existing references and comparison rules are preserved.
+
 固定签名锁定时间：`lock.time_40m_s` / `lock.time_400m_s` 是对假想目标恰好 40 m / 400 m
 签名半径的未取整持续时间（秒），公式 `40000 / scan / asinh(radius)^2`。
 `scan` 读取最终舰体 564 `scanResolution` 的原生毫米值；目标签名用米，不能把扫描分辨率换算成米。

@@ -1,0 +1,9 @@
+{
+  "id": "inventory-sensor-damp-celestis-scan-active",
+  "source": "issue #184 fitted dampener source; no recipient",
+  "eft": "[Celestis, Dampener source control]\nRemote Sensor Dampener II, Scan Resolution Dampening Script",
+  "skills": "all5",
+  "states": {
+    "med:0": "active"
+  }
+}
