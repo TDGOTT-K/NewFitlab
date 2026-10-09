@@ -140,24 +140,77 @@ def pyfa_receipts(pyfa, sde):
 
         def trace(frame, event, arg):
             if event == "call" and frame.f_code is Effect6470.handler.__code__:
-                calls.append(tuple(frame.f_locals["context"]))
+                calls.append((frame.f_locals["module"].item.ID, tuple(frame.f_locals["context"])))
 
         sys.setprofile(trace)
         try:
             fit, paths, _ = capture.parse_fit(read(ROOT / "cases/fits" / (case_id(state) + ".json")))
         finally:
             sys.setprofile(None)
-        if (len(fit.modules) != 8 or paths["med:0"].item.ID != SHIP_CONTROLS[0]
-                or len(calls) != (5 if state == "active" else 0) or any("projected" in c for c in calls)):
+        expected_calls = sorted((tid, ("module",)) for tid in SHIP_CONTROLS) if state == "active" else []
+        if len(fit.modules) != 8 or sorted(calls) != expected_calls:
             raise ValueError(f"{state}: missing genuine fitted Effect6470 dispatch {calls}")
         reference = read(ROOT / "cases/ref/pyfa" / (case_id(state) + ".json"))
-        if any(paths["med:0"].getModifiedItemAttr(names[a]) != reference["items"]["med:0"][str(a)]
-               for a in PARAMETERS):
-            raise ValueError(f"{state}: actual Pyfa source differs from captured values")
+        for i, tid in enumerate(SHIP_CONTROLS):
+            path = f"med:{i}"
+            fresh = {str(a): paths[path].getModifiedItemAttr(names[a]) for a in PARAMETERS}
+            check_pyfa_source(state, path, paths[path].item.ID, tid, fresh, reference)
         print("Actual Pyfa dispatch", state, calls)
 
 
-def validate(raw):
+def check_pyfa_source(state, path, identity, expected, fresh, reference):
+    if identity != expected or any(fresh[str(a)] != reference["items"][path][str(a)] for a in PARAMETERS):
+        raise ValueError(f"{state}/{path}: actual Pyfa source identity or parameters differ")
+
+
+def native_sources(native, state):
+    sources = {}
+    for i, tid in enumerate(SHIP_CONTROLS):
+        module = native["items"][i]
+        if (module["typeId"] != tid or module["id"] != f"eft-{i + 2}" or module["slotIndex"] != i
+                or not module["online"] or module["active"] != (state == "active") or module["overheated"]):
+            raise ValueError(f"{state}/med:{i}: native source identity/state differs")
+        sources[f"med:{i}"] = "module." + module["id"]
+    return sources
+
+
+def trace_closure(receipt, roots):
+    pending, traces = list(roots), {}
+    while pending:
+        key = pending.pop()
+        if key in traces:
+            continue
+        trace = receipt["attributes"][key]
+        if (trace["key"] != key or trace["attributeId"] != int(key.rsplit("/", 1)[1])
+                or any(step["effectId"] == 6470 for step in trace["steps"])):
+            raise ValueError(f"{key}: invalid source trace or effect6470 attribute write")
+        traces[key] = trace
+        pending.extend(trace["dependencies"])
+    return traces
+
+
+def check_pair(source, pair, receipts, sources):
+    online, active = pair[0]["items"], pair[1]["items"]
+    if set(online) != set(active) or pair[0]["stats"] != pair[1]["stats"]:
+        raise ValueError(f"{source}: activation changed paths or statistics")
+    for path, attrs in online.items():
+        added = set(active[path]) - set(attrs)
+        expected = {"763"} if source == "legacy" and path in sources else set()
+        if added != expected or set(attrs) - set(active[path]) or any(active[path][a] != v for a, v in attrs.items()):
+            raise ValueError(f"{source}/{path}: activation changed attribute keys or values")
+        if added:
+            key = sources[path] + "/763"
+            trace = receipts[1]["attributes"][key]
+            if (trace["key"] != key or trace["attributeId"] != 763 or trace["name"] != "maxGroupActive"
+                    or trace["origin"] != "declared_dogma_default" or trace["baseValue"] != 0
+                    or trace["value"] != 0 or active[path]["763"] != trace["value"]
+                    or trace["steps"] or trace["dependencies"]
+                    or key in receipts[0]["attributes"]):
+                raise ValueError(f"{path}: added 763 is not a native declared-default zero read")
+
+
+def validate(raw, reference_root=None):
+    reference_root = reference_root or ROOT / "cases/ref"
     tolerance = read(ROOT / "cases/tolerance.json")
     manifest = read(raw / "capture.json")
     generator = manifest["generator"]
@@ -168,7 +221,7 @@ def validate(raw):
     for source in ("pyfa", "legacy"):
         references[source] = []
         for state in ("online", "active"):
-            reference = read(ROOT / f"cases/ref/{source}/{case_id(state)}.json")
+            reference = read(reference_root / source / f"{case_id(state)}.json")
             g = reference["generator"]
             if (reference["case"] != case_id(state) or g["tool"] != source
                     or g["data"] != "3503375" or g["version"] !=
@@ -178,34 +231,98 @@ def validate(raw):
             if source == "legacy" and g != generator:
                 raise ValueError(f"legacy/{state}: raw generator differs")
             references[source].append(reference)
-        pair = references[source]
-        online_items, active_items = pair[0]["items"], pair[1]["items"]
-        if source == "legacy":
-            active_items = {path: {k: v for k, v in attrs.items() if k != "763"}
-                            for path, attrs in active_items.items()}
-        if online_items != active_items or pair[0]["stats"] != pair[1]["stats"]:
-            raise ValueError(f"{source}: activation changed static values")
-    for attr in PARAMETERS:
-        values = [references[name][0]["items"]["med:0"][str(attr)] for name in references]
-        rel = tolerance.get("overrides", {}).get(str(attr), {}).get("rel", tolerance["default"])
-        if not math.isclose(values[0], values[1], rel_tol=rel, abs_tol=0):
-            raise ValueError(f"{attr}: source disagreement {values}")
+    receipts = []
     for state in ("online", "active"):
         receipt = read(raw / case_id(state) / "sde-fit.json")
         native = read(raw / case_id(state) / "fit-all5.json")
-        module = native["items"][0]
+        sources = native_sources(native, state)
+        receipts.append(receipt)
         coverage = [c for c in receipt["coverage"] if c["effectId"] == 6470]
-        if (module["typeId"] != SHIP_CONTROLS[0] or not receipt["staticCoverageComplete"]
-                or not coverage or any(c["status"] != "outside_static_projection" for c in coverage)):
+        if (not receipt["staticCoverageComplete"] or receipt["errors"] or receipt["warnings"]
+                or len(coverage) != 5 or {c["sourceId"] for c in coverage} != set(sources.values())
+                or any(c["status"] != "outside_static_projection" for c in coverage)):
             raise ValueError(f"{state}: missing genuine legacy Effect6470 boundary")
-        for attr in PARAMETERS:
-            key = f"module.eft-2/{attr}"
-            trace = receipt["attributes"][key]
-            expected = references["legacy"][int(state == "active")]["items"]["med:0"][str(attr)]
-            if (trace["value"] != expected
-                    or any(s["effectId"] == 6470 for s in trace["steps"])):
-                raise ValueError(f"{state}/{attr}: effect6470 wrote a source attribute")
+        roots = [f"{src}/{a}" for src in sources.values() for a in PARAMETERS]
+        if state == "active":
+            roots.extend(src + "/763" for src in sources.values())
+        trace_closure(receipt, roots)
+        for path, src in sources.items():
+            for attr in PARAMETERS:
+                values = [references[name][int(state == "active")]["items"][path][str(attr)] for name in references]
+                rel = tolerance.get("overrides", {}).get(str(attr), {}).get("rel", tolerance["default"])
+                if not math.isclose(values[0], values[1], rel_tol=rel, abs_tol=0):
+                    raise ValueError(f"{state}/{path}/{attr}: source disagreement {values}")
+                if receipt["attributes"][f"{src}/{attr}"]["value"] != values[1]:
+                    raise ValueError(f"{state}/{path}/{attr}: native source differs from reference")
+    for source, pair in references.items():
+        check_pair(source, pair, receipts, sources)
     print("Paired ship controls agree; battery captures intentionally absent")
+
+
+def negative_probes(raw, reference_root=None):
+    """Prove that identity, key, and native 763 trace drift is rejected."""
+    reference_root = reference_root or ROOT / "cases/ref"
+    probes = []
+
+    def add(label, mutate_raw=None, mutate_reference=None):
+        probes.append((label, mutate_raw, mutate_reference))
+
+    def wrong_identity(root):
+        path = root / case_id("online") / "fit-all5.json"
+        value = read(path)
+        value["items"][0]["typeId"] = SHIP_CONTROLS[1]
+        path.write_text(json.dumps(value, indent=2) + "\n", encoding="utf-8")
+
+    add("wrong native med identity", mutate_raw=wrong_identity)
+
+    def extra_attribute(root, refs):
+        path = refs / "legacy" / f"{case_id('active')}.json"
+        value = read(path)
+        value["items"]["med:0"]["999"] = 0
+        path.write_text(json.dumps(value, indent=2) + "\n", encoding="utf-8")
+
+    add("extra active attribute", mutate_reference=extra_attribute)
+
+    for field, value in (("origin", "effect"), ("baseValue", 1), ("value", 1),
+                         ("steps", [{}]), ("dependencies", ["module.eft-2/6"])):
+        def change_trace(root, refs=None, field=field, value=value):
+            path = root / case_id("active") / "sde-fit.json"
+            receipt = read(path)
+            receipt["attributes"]["module.eft-2/763"][field] = value
+            path.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
+
+        add(f"changed 763 {field}", mutate_raw=change_trace)
+
+    def unrelated_763(root, refs):
+        path = refs / "legacy" / f"{case_id('active')}.json"
+        value = read(path)
+        value["items"]["low:0"]["763"] = 0
+        path.write_text(json.dumps(value, indent=2) + "\n", encoding="utf-8")
+
+    add("unrelated 763", mutate_reference=unrelated_763)
+
+    for label, mutate_raw, mutate_reference in probes:
+        with tempfile.TemporaryDirectory(prefix="remote-ecm-probe-", dir=ROOT / ".cache") as temp:
+            root = Path(temp)
+            probe_raw = root / "raw"
+            shutil.copytree(raw, probe_raw)
+            probe_refs = root / "ref"
+            for source in ("pyfa", "legacy"):
+                target = probe_refs / source
+                target.mkdir(parents=True)
+                for state in ("online", "active"):
+                    name = f"{case_id(state)}.json"
+                    shutil.copyfile(reference_root / source / name, target / name)
+            if mutate_raw:
+                mutate_raw(probe_raw)
+            if mutate_reference:
+                mutate_reference(probe_raw, probe_refs)
+            try:
+                validate(probe_raw, probe_refs)
+            except (KeyError, ValueError):
+                print("Negative probe rejected", label)
+            else:
+                raise ValueError(f"Negative probe accepted: {label}")
 
 
 def record_raw(raw):
@@ -219,14 +336,11 @@ def record_raw(raw):
         for file in ("source.eft", "sde-eft-import.json", "fit-all5.json"):
             shutil.copyfile(raw / name / file, target / file)
         receipt = read(raw / name / "sde-fit.json")
-        pending = [f"module.eft-2/{a}" for a in PARAMETERS]
-        traces = {}
-        while pending:
-            key = pending.pop()
-            if key in traces:
-                continue
-            traces[key] = receipt["attributes"][key]
-            pending.extend(receipt["attributes"][key]["dependencies"])
+        sources = native_sources(read(raw / name / "fit-all5.json"), state)
+        roots = [f"{src}/{a}" for src in sources.values() for a in PARAMETERS]
+        if state == "active":
+            roots.extend(src + "/763" for src in sources.values())
+        traces = trace_closure(receipt, roots)
         source_ids = {key.rsplit("/", 1)[0] for key in traces}
         selected = {k: receipt[k] for k in ("buildNumber", "sourceSha256", "fitHash",
                                              "staticCoverageComplete", "errors", "warnings")}
@@ -238,6 +352,7 @@ def record_raw(raw):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--validate", action="store_true")
+    parser.add_argument("--negative-probes", action="store_true")
     parser.add_argument("--pyfa", type=Path, default=ROOT / ".tools/Pyfa-2.68.0")
     parser.add_argument("--sde", type=Path, default=ROOT / ".cache/sde/eve-online-static-data-3503375-jsonl.zip")
     parser.add_argument("--legacy-root", type=Path, default=Path("D:/AI/GPT6/N号引擎-维护-0.201-r45"))
@@ -268,6 +383,8 @@ def main():
     validate(raw)
     if not args.validate:
         record_raw(raw)
+    if args.negative_probes:
+        negative_probes(raw)
 
 
 if __name__ == "__main__":

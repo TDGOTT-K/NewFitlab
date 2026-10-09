@@ -63,6 +63,134 @@
       "matchedTargets": null
     },
     {
+      "sourceId": "module.eft-3",
+      "effectId": 13,
+      "name": "medPower",
+      "status": "installation_marker",
+      "reason": null,
+      "matchedTargets": null
+    },
+    {
+      "sourceId": "module.eft-3",
+      "effectId": 16,
+      "name": "online",
+      "status": "installation_marker",
+      "reason": null,
+      "matchedTargets": null
+    },
+    {
+      "sourceId": "module.eft-3",
+      "effectId": 3182,
+      "name": "overloadSelfECMStrenghtBonus",
+      "status": "inactive_state",
+      "reason": null,
+      "matchedTargets": null
+    },
+    {
+      "sourceId": "module.eft-3",
+      "effectId": 6470,
+      "name": "remoteECMFalloff",
+      "status": "outside_static_projection",
+      "reason": "Verified racial ECM source inputs; fixed-target probability requires explicit receiving context, delivery and lifecycle require runtime.",
+      "matchedTargets": null
+    },
+    {
+      "sourceId": "module.eft-4",
+      "effectId": 13,
+      "name": "medPower",
+      "status": "installation_marker",
+      "reason": null,
+      "matchedTargets": null
+    },
+    {
+      "sourceId": "module.eft-4",
+      "effectId": 16,
+      "name": "online",
+      "status": "installation_marker",
+      "reason": null,
+      "matchedTargets": null
+    },
+    {
+      "sourceId": "module.eft-4",
+      "effectId": 3182,
+      "name": "overloadSelfECMStrenghtBonus",
+      "status": "inactive_state",
+      "reason": null,
+      "matchedTargets": null
+    },
+    {
+      "sourceId": "module.eft-4",
+      "effectId": 6470,
+      "name": "remoteECMFalloff",
+      "status": "outside_static_projection",
+      "reason": "Verified racial ECM source inputs; fixed-target probability requires explicit receiving context, delivery and lifecycle require runtime.",
+      "matchedTargets": null
+    },
+    {
+      "sourceId": "module.eft-5",
+      "effectId": 13,
+      "name": "medPower",
+      "status": "installation_marker",
+      "reason": null,
+      "matchedTargets": null
+    },
+    {
+      "sourceId": "module.eft-5",
+      "effectId": 16,
+      "name": "online",
+      "status": "installation_marker",
+      "reason": null,
+      "matchedTargets": null
+    },
+    {
+      "sourceId": "module.eft-5",
+      "effectId": 3182,
+      "name": "overloadSelfECMStrenghtBonus",
+      "status": "inactive_state",
+      "reason": null,
+      "matchedTargets": null
+    },
+    {
+      "sourceId": "module.eft-5",
+      "effectId": 6470,
+      "name": "remoteECMFalloff",
+      "status": "outside_static_projection",
+      "reason": "Verified racial ECM source inputs; fixed-target probability requires explicit receiving context, delivery and lifecycle require runtime.",
+      "matchedTargets": null
+    },
+    {
+      "sourceId": "module.eft-6",
+      "effectId": 13,
+      "name": "medPower",
+      "status": "installation_marker",
+      "reason": null,
+      "matchedTargets": null
+    },
+    {
+      "sourceId": "module.eft-6",
+      "effectId": 16,
+      "name": "online",
+      "status": "installation_marker",
+      "reason": null,
+      "matchedTargets": null
+    },
+    {
+      "sourceId": "module.eft-6",
+      "effectId": 3182,
+      "name": "overloadSelfECMStrenghtBonus",
+      "status": "inactive_state",
+      "reason": null,
+      "matchedTargets": null
+    },
+    {
+      "sourceId": "module.eft-6",
+      "effectId": 6470,
+      "name": "remoteECMFalloff",
+      "status": "outside_static_projection",
+      "reason": "Verified racial ECM source inputs; fixed-target probability requires explicit receiving context, delivery and lifecycle require runtime.",
+      "matchedTargets": null
+    },
+    {
       "sourceId": "module.eft-7",
       "effectId": 11,
       "name": "loPower",
@@ -744,6 +872,1481 @@
       "baseValue": 20000,
       "origin": "typeDogma:2575:73",
       "value": 20000,
+      "dependencies": [],
+      "steps": []
+    },
+    "module.eft-2/763": {
+      "key": "module.eft-2/763",
+      "attributeId": 763,
+      "name": "maxGroupActive",
+      "unitId": null,
+      "baseValue": 0,
+      "origin": "declared_dogma_default",
+      "value": 0,
+      "dependencies": [],
+      "steps": []
+    },
+    "module.eft-3/2044": {
+      "key": "module.eft-3/2044",
+      "attributeId": 2044,
+      "name": "falloffEffectiveness",
+      "unitId": 1,
+      "baseValue": 32400,
+      "origin": "typeDogma:2559:2044",
+      "value": 78975,
+      "dependencies": [
+        "ship/657",
+        "skill.19760/349"
+      ],
+      "steps": [
+        {
+          "modifierId": "ship.4370.0.module.eft-3",
+          "effectId": 4370,
+          "sourceId": "ship",
+          "operation": 6,
+          "sourceValue": 62.5,
+          "penalty": 1,
+          "before": 32400,
+          "after": 52650
+        },
+        {
+          "modifierId": "skill.19760.1453.0.module.eft-3",
+          "effectId": 1453,
+          "sourceId": "skill.19760",
+          "operation": 6,
+          "sourceValue": 50,
+          "penalty": 1,
+          "before": 52650,
+          "after": 78975
+        }
+      ]
+    },
+    "module.eft-3/238": {
+      "key": "module.eft-3/238",
+      "attributeId": 238,
+      "name": "scanGravimetricStrengthBonus",
+      "unitId": null,
+      "baseValue": 1.3,
+      "origin": "typeDogma:2559:238",
+      "value": 3.3999965939941252,
+      "dependencies": [
+        "module.eft-7/1130",
+        "module.eft-8/828",
+        "ship/487",
+        "skill.19761/828"
+      ],
+      "steps": [
+        {
+          "modifierId": "module.eft-7.4809.0.module.eft-3",
+          "effectId": 4809,
+          "sourceId": "module.eft-7",
+          "operation": 6,
+          "sourceValue": 10,
+          "penalty": 1,
+          "before": 1.3,
+          "after": 1.4300000000000002
+        },
+        {
+          "modifierId": "module.eft-8.1318.0.module.eft-3",
+          "effectId": 1318,
+          "sourceId": "module.eft-8",
+          "operation": 6,
+          "sourceValue": 10,
+          "penalty": 0.8691199808003975,
+          "before": 1.4300000000000002,
+          "after": 1.5542841572544572
+        },
+        {
+          "modifierId": "ship.2756.2.module.eft-3",
+          "effectId": 2756,
+          "sourceId": "ship",
+          "operation": 6,
+          "sourceValue": 75,
+          "penalty": 1,
+          "before": 1.5542841572544572,
+          "after": 2.7199972751953
+        },
+        {
+          "modifierId": "skill.19761.1318.0.module.eft-3",
+          "effectId": 1318,
+          "sourceId": "skill.19761",
+          "operation": 6,
+          "sourceValue": 25,
+          "penalty": 1,
+          "before": 2.7199972751953,
+          "after": 3.3999965939941252
+        }
+      ]
+    },
+    "module.eft-3/239": {
+      "key": "module.eft-3/239",
+      "attributeId": 239,
+      "name": "scanLadarStrengthBonus",
+      "unitId": null,
+      "baseValue": 4,
+      "origin": "typeDogma:2559:239",
+      "value": 10.461527981520383,
+      "dependencies": [
+        "module.eft-7/1130",
+        "module.eft-8/828",
+        "ship/487",
+        "skill.19761/828"
+      ],
+      "steps": [
+        {
+          "modifierId": "module.eft-7.4810.0.module.eft-3",
+          "effectId": 4810,
+          "sourceId": "module.eft-7",
+          "operation": 6,
+          "sourceValue": 10,
+          "penalty": 1,
+          "before": 4,
+          "after": 4.4
+        },
+        {
+          "modifierId": "module.eft-8.1318.1.module.eft-3",
+          "effectId": 1318,
+          "sourceId": "module.eft-8",
+          "operation": 6,
+          "sourceValue": 10,
+          "penalty": 0.8691199808003975,
+          "before": 4.4,
+          "after": 4.782412791552176
+        },
+        {
+          "modifierId": "ship.2756.0.module.eft-3",
+          "effectId": 2756,
+          "sourceId": "ship",
+          "operation": 6,
+          "sourceValue": 75,
+          "penalty": 1,
+          "before": 4.782412791552176,
+          "after": 8.369222385216307
+        },
+        {
+          "modifierId": "skill.19761.1318.1.module.eft-3",
+          "effectId": 1318,
+          "sourceId": "skill.19761",
+          "operation": 6,
+          "sourceValue": 25,
+          "penalty": 1,
+          "before": 8.369222385216307,
+          "after": 10.461527981520383
+        }
+      ]
+    },
+    "module.eft-3/240": {
+      "key": "module.eft-3/240",
+      "attributeId": 240,
+      "name": "scanMagnetometricStrengthBonus",
+      "unitId": null,
+      "baseValue": 1.3,
+      "origin": "typeDogma:2559:240",
+      "value": 3.3999965939941252,
+      "dependencies": [
+        "module.eft-7/1130",
+        "module.eft-8/828",
+        "ship/487",
+        "skill.19761/828"
+      ],
+      "steps": [
+        {
+          "modifierId": "module.eft-7.4811.0.module.eft-3",
+          "effectId": 4811,
+          "sourceId": "module.eft-7",
+          "operation": 6,
+          "sourceValue": 10,
+          "penalty": 1,
+          "before": 1.3,
+          "after": 1.4300000000000002
+        },
+        {
+          "modifierId": "module.eft-8.1318.2.module.eft-3",
+          "effectId": 1318,
+          "sourceId": "module.eft-8",
+          "operation": 6,
+          "sourceValue": 10,
+          "penalty": 0.8691199808003975,
+          "before": 1.4300000000000002,
+          "after": 1.5542841572544572
+        },
+        {
+          "modifierId": "ship.2756.3.module.eft-3",
+          "effectId": 2756,
+          "sourceId": "ship",
+          "operation": 6,
+          "sourceValue": 75,
+          "penalty": 1,
+          "before": 1.5542841572544572,
+          "after": 2.7199972751953
+        },
+        {
+          "modifierId": "skill.19761.1318.2.module.eft-3",
+          "effectId": 1318,
+          "sourceId": "skill.19761",
+          "operation": 6,
+          "sourceValue": 25,
+          "penalty": 1,
+          "before": 2.7199972751953,
+          "after": 3.3999965939941252
+        }
+      ]
+    },
+    "module.eft-3/241": {
+      "key": "module.eft-3/241",
+      "attributeId": 241,
+      "name": "scanRadarStrengthBonus",
+      "unitId": null,
+      "baseValue": 1.3,
+      "origin": "typeDogma:2559:241",
+      "value": 3.3999965939941252,
+      "dependencies": [
+        "module.eft-7/1130",
+        "module.eft-8/828",
+        "ship/487",
+        "skill.19761/828"
+      ],
+      "steps": [
+        {
+          "modifierId": "module.eft-7.4812.0.module.eft-3",
+          "effectId": 4812,
+          "sourceId": "module.eft-7",
+          "operation": 6,
+          "sourceValue": 10,
+          "penalty": 1,
+          "before": 1.3,
+          "after": 1.4300000000000002
+        },
+        {
+          "modifierId": "module.eft-8.1318.3.module.eft-3",
+          "effectId": 1318,
+          "sourceId": "module.eft-8",
+          "operation": 6,
+          "sourceValue": 10,
+          "penalty": 0.8691199808003975,
+          "before": 1.4300000000000002,
+          "after": 1.5542841572544572
+        },
+        {
+          "modifierId": "ship.2756.1.module.eft-3",
+          "effectId": 2756,
+          "sourceId": "ship",
+          "operation": 6,
+          "sourceValue": 75,
+          "penalty": 1,
+          "before": 1.5542841572544572,
+          "after": 2.7199972751953
+        },
+        {
+          "modifierId": "skill.19761.1318.3.module.eft-3",
+          "effectId": 1318,
+          "sourceId": "skill.19761",
+          "operation": 6,
+          "sourceValue": 25,
+          "penalty": 1,
+          "before": 2.7199972751953,
+          "after": 3.3999965939941252
+        }
+      ]
+    },
+    "module.eft-3/54": {
+      "key": "module.eft-3/54",
+      "attributeId": 54,
+      "name": "maxRange",
+      "unitId": 1,
+      "baseValue": 34560,
+      "origin": "typeDogma:2559:54",
+      "value": 109873.76006191508,
+      "dependencies": [
+        "module.eft-7/1536",
+        "module.eft-9/294",
+        "ship/657",
+        "skill.19759/294"
+      ],
+      "steps": [
+        {
+          "modifierId": "module.eft-7.4358.0.module.eft-3",
+          "effectId": 4358,
+          "sourceId": "module.eft-7",
+          "operation": 6,
+          "sourceValue": 10,
+          "penalty": 0.8691199808003975,
+          "before": 34560,
+          "after": 37563.67865364618
+        },
+        {
+          "modifierId": "module.eft-9.1452.0.module.eft-3",
+          "effectId": 1452,
+          "sourceId": "module.eft-9",
+          "operation": 6,
+          "sourceValue": 20,
+          "penalty": 1,
+          "before": 37563.67865364618,
+          "after": 45076.414384375414
+        },
+        {
+          "modifierId": "ship.1442.0.module.eft-3",
+          "effectId": 1442,
+          "sourceId": "ship",
+          "operation": 6,
+          "sourceValue": 62.5,
+          "penalty": 1,
+          "before": 45076.414384375414,
+          "after": 73249.17337461005
+        },
+        {
+          "modifierId": "skill.19759.1452.0.module.eft-3",
+          "effectId": 1452,
+          "sourceId": "skill.19759",
+          "operation": 6,
+          "sourceValue": 50,
+          "penalty": 1,
+          "before": 73249.17337461005,
+          "after": 109873.76006191508
+        }
+      ]
+    },
+    "module.eft-3/6": {
+      "key": "module.eft-3/6",
+      "attributeId": 6,
+      "name": "capacitorNeed",
+      "unitId": 114,
+      "baseValue": 58,
+      "origin": "typeDogma:2559:6",
+      "value": 43.5,
+      "dependencies": [
+        "skill.3427/317"
+      ],
+      "steps": [
+        {
+          "modifierId": "skill.3427.1372.0.module.eft-3",
+          "effectId": 1372,
+          "sourceId": "skill.3427",
+          "operation": 6,
+          "sourceValue": -25,
+          "penalty": 1,
+          "before": 58,
+          "after": 43.5
+        }
+      ]
+    },
+    "module.eft-3/73": {
+      "key": "module.eft-3/73",
+      "attributeId": 73,
+      "name": "duration",
+      "unitId": 101,
+      "baseValue": 20000,
+      "origin": "typeDogma:2559:73",
+      "value": 20000,
+      "dependencies": [],
+      "steps": []
+    },
+    "module.eft-3/763": {
+      "key": "module.eft-3/763",
+      "attributeId": 763,
+      "name": "maxGroupActive",
+      "unitId": null,
+      "baseValue": 0,
+      "origin": "declared_dogma_default",
+      "value": 0,
+      "dependencies": [],
+      "steps": []
+    },
+    "module.eft-4/2044": {
+      "key": "module.eft-4/2044",
+      "attributeId": 2044,
+      "name": "falloffEffectiveness",
+      "unitId": 1,
+      "baseValue": 32400,
+      "origin": "typeDogma:2563:2044",
+      "value": 78975,
+      "dependencies": [
+        "ship/657",
+        "skill.19760/349"
+      ],
+      "steps": [
+        {
+          "modifierId": "ship.4370.0.module.eft-4",
+          "effectId": 4370,
+          "sourceId": "ship",
+          "operation": 6,
+          "sourceValue": 62.5,
+          "penalty": 1,
+          "before": 32400,
+          "after": 52650
+        },
+        {
+          "modifierId": "skill.19760.1453.0.module.eft-4",
+          "effectId": 1453,
+          "sourceId": "skill.19760",
+          "operation": 6,
+          "sourceValue": 50,
+          "penalty": 1,
+          "before": 52650,
+          "after": 78975
+        }
+      ]
+    },
+    "module.eft-4/238": {
+      "key": "module.eft-4/238",
+      "attributeId": 238,
+      "name": "scanGravimetricStrengthBonus",
+      "unitId": null,
+      "baseValue": 1.3,
+      "origin": "typeDogma:2563:238",
+      "value": 3.3999965939941252,
+      "dependencies": [
+        "module.eft-7/1130",
+        "module.eft-8/828",
+        "ship/487",
+        "skill.19761/828"
+      ],
+      "steps": [
+        {
+          "modifierId": "module.eft-7.4809.0.module.eft-4",
+          "effectId": 4809,
+          "sourceId": "module.eft-7",
+          "operation": 6,
+          "sourceValue": 10,
+          "penalty": 1,
+          "before": 1.3,
+          "after": 1.4300000000000002
+        },
+        {
+          "modifierId": "module.eft-8.1318.0.module.eft-4",
+          "effectId": 1318,
+          "sourceId": "module.eft-8",
+          "operation": 6,
+          "sourceValue": 10,
+          "penalty": 0.8691199808003975,
+          "before": 1.4300000000000002,
+          "after": 1.5542841572544572
+        },
+        {
+          "modifierId": "ship.2756.2.module.eft-4",
+          "effectId": 2756,
+          "sourceId": "ship",
+          "operation": 6,
+          "sourceValue": 75,
+          "penalty": 1,
+          "before": 1.5542841572544572,
+          "after": 2.7199972751953
+        },
+        {
+          "modifierId": "skill.19761.1318.0.module.eft-4",
+          "effectId": 1318,
+          "sourceId": "skill.19761",
+          "operation": 6,
+          "sourceValue": 25,
+          "penalty": 1,
+          "before": 2.7199972751953,
+          "after": 3.3999965939941252
+        }
+      ]
+    },
+    "module.eft-4/239": {
+      "key": "module.eft-4/239",
+      "attributeId": 239,
+      "name": "scanLadarStrengthBonus",
+      "unitId": null,
+      "baseValue": 1.3,
+      "origin": "typeDogma:2563:239",
+      "value": 3.3999965939941252,
+      "dependencies": [
+        "module.eft-7/1130",
+        "module.eft-8/828",
+        "ship/487",
+        "skill.19761/828"
+      ],
+      "steps": [
+        {
+          "modifierId": "module.eft-7.4810.0.module.eft-4",
+          "effectId": 4810,
+          "sourceId": "module.eft-7",
+          "operation": 6,
+          "sourceValue": 10,
+          "penalty": 1,
+          "before": 1.3,
+          "after": 1.4300000000000002
+        },
+        {
+          "modifierId": "module.eft-8.1318.1.module.eft-4",
+          "effectId": 1318,
+          "sourceId": "module.eft-8",
+          "operation": 6,
+          "sourceValue": 10,
+          "penalty": 0.8691199808003975,
+          "before": 1.4300000000000002,
+          "after": 1.5542841572544572
+        },
+        {
+          "modifierId": "ship.2756.0.module.eft-4",
+          "effectId": 2756,
+          "sourceId": "ship",
+          "operation": 6,
+          "sourceValue": 75,
+          "penalty": 1,
+          "before": 1.5542841572544572,
+          "after": 2.7199972751953
+        },
+        {
+          "modifierId": "skill.19761.1318.1.module.eft-4",
+          "effectId": 1318,
+          "sourceId": "skill.19761",
+          "operation": 6,
+          "sourceValue": 25,
+          "penalty": 1,
+          "before": 2.7199972751953,
+          "after": 3.3999965939941252
+        }
+      ]
+    },
+    "module.eft-4/240": {
+      "key": "module.eft-4/240",
+      "attributeId": 240,
+      "name": "scanMagnetometricStrengthBonus",
+      "unitId": null,
+      "baseValue": 4,
+      "origin": "typeDogma:2563:240",
+      "value": 10.461527981520383,
+      "dependencies": [
+        "module.eft-7/1130",
+        "module.eft-8/828",
+        "ship/487",
+        "skill.19761/828"
+      ],
+      "steps": [
+        {
+          "modifierId": "module.eft-7.4811.0.module.eft-4",
+          "effectId": 4811,
+          "sourceId": "module.eft-7",
+          "operation": 6,
+          "sourceValue": 10,
+          "penalty": 1,
+          "before": 4,
+          "after": 4.4
+        },
+        {
+          "modifierId": "module.eft-8.1318.2.module.eft-4",
+          "effectId": 1318,
+          "sourceId": "module.eft-8",
+          "operation": 6,
+          "sourceValue": 10,
+          "penalty": 0.8691199808003975,
+          "before": 4.4,
+          "after": 4.782412791552176
+        },
+        {
+          "modifierId": "ship.2756.3.module.eft-4",
+          "effectId": 2756,
+          "sourceId": "ship",
+          "operation": 6,
+          "sourceValue": 75,
+          "penalty": 1,
+          "before": 4.782412791552176,
+          "after": 8.369222385216307
+        },
+        {
+          "modifierId": "skill.19761.1318.2.module.eft-4",
+          "effectId": 1318,
+          "sourceId": "skill.19761",
+          "operation": 6,
+          "sourceValue": 25,
+          "penalty": 1,
+          "before": 8.369222385216307,
+          "after": 10.461527981520383
+        }
+      ]
+    },
+    "module.eft-4/241": {
+      "key": "module.eft-4/241",
+      "attributeId": 241,
+      "name": "scanRadarStrengthBonus",
+      "unitId": null,
+      "baseValue": 1.3,
+      "origin": "typeDogma:2563:241",
+      "value": 3.3999965939941252,
+      "dependencies": [
+        "module.eft-7/1130",
+        "module.eft-8/828",
+        "ship/487",
+        "skill.19761/828"
+      ],
+      "steps": [
+        {
+          "modifierId": "module.eft-7.4812.0.module.eft-4",
+          "effectId": 4812,
+          "sourceId": "module.eft-7",
+          "operation": 6,
+          "sourceValue": 10,
+          "penalty": 1,
+          "before": 1.3,
+          "after": 1.4300000000000002
+        },
+        {
+          "modifierId": "module.eft-8.1318.3.module.eft-4",
+          "effectId": 1318,
+          "sourceId": "module.eft-8",
+          "operation": 6,
+          "sourceValue": 10,
+          "penalty": 0.8691199808003975,
+          "before": 1.4300000000000002,
+          "after": 1.5542841572544572
+        },
+        {
+          "modifierId": "ship.2756.1.module.eft-4",
+          "effectId": 2756,
+          "sourceId": "ship",
+          "operation": 6,
+          "sourceValue": 75,
+          "penalty": 1,
+          "before": 1.5542841572544572,
+          "after": 2.7199972751953
+        },
+        {
+          "modifierId": "skill.19761.1318.3.module.eft-4",
+          "effectId": 1318,
+          "sourceId": "skill.19761",
+          "operation": 6,
+          "sourceValue": 25,
+          "penalty": 1,
+          "before": 2.7199972751953,
+          "after": 3.3999965939941252
+        }
+      ]
+    },
+    "module.eft-4/54": {
+      "key": "module.eft-4/54",
+      "attributeId": 54,
+      "name": "maxRange",
+      "unitId": 1,
+      "baseValue": 34560,
+      "origin": "typeDogma:2563:54",
+      "value": 109873.76006191508,
+      "dependencies": [
+        "module.eft-7/1536",
+        "module.eft-9/294",
+        "ship/657",
+        "skill.19759/294"
+      ],
+      "steps": [
+        {
+          "modifierId": "module.eft-7.4358.0.module.eft-4",
+          "effectId": 4358,
+          "sourceId": "module.eft-7",
+          "operation": 6,
+          "sourceValue": 10,
+          "penalty": 0.8691199808003975,
+          "before": 34560,
+          "after": 37563.67865364618
+        },
+        {
+          "modifierId": "module.eft-9.1452.0.module.eft-4",
+          "effectId": 1452,
+          "sourceId": "module.eft-9",
+          "operation": 6,
+          "sourceValue": 20,
+          "penalty": 1,
+          "before": 37563.67865364618,
+          "after": 45076.414384375414
+        },
+        {
+          "modifierId": "ship.1442.0.module.eft-4",
+          "effectId": 1442,
+          "sourceId": "ship",
+          "operation": 6,
+          "sourceValue": 62.5,
+          "penalty": 1,
+          "before": 45076.414384375414,
+          "after": 73249.17337461005
+        },
+        {
+          "modifierId": "skill.19759.1452.0.module.eft-4",
+          "effectId": 1452,
+          "sourceId": "skill.19759",
+          "operation": 6,
+          "sourceValue": 50,
+          "penalty": 1,
+          "before": 73249.17337461005,
+          "after": 109873.76006191508
+        }
+      ]
+    },
+    "module.eft-4/6": {
+      "key": "module.eft-4/6",
+      "attributeId": 6,
+      "name": "capacitorNeed",
+      "unitId": 114,
+      "baseValue": 58,
+      "origin": "typeDogma:2563:6",
+      "value": 43.5,
+      "dependencies": [
+        "skill.3427/317"
+      ],
+      "steps": [
+        {
+          "modifierId": "skill.3427.1372.0.module.eft-4",
+          "effectId": 1372,
+          "sourceId": "skill.3427",
+          "operation": 6,
+          "sourceValue": -25,
+          "penalty": 1,
+          "before": 58,
+          "after": 43.5
+        }
+      ]
+    },
+    "module.eft-4/73": {
+      "key": "module.eft-4/73",
+      "attributeId": 73,
+      "name": "duration",
+      "unitId": 101,
+      "baseValue": 20000,
+      "origin": "typeDogma:2563:73",
+      "value": 20000,
+      "dependencies": [],
+      "steps": []
+    },
+    "module.eft-4/763": {
+      "key": "module.eft-4/763",
+      "attributeId": 763,
+      "name": "maxGroupActive",
+      "unitId": null,
+      "baseValue": 0,
+      "origin": "declared_dogma_default",
+      "value": 0,
+      "dependencies": [],
+      "steps": []
+    },
+    "module.eft-5/2044": {
+      "key": "module.eft-5/2044",
+      "attributeId": 2044,
+      "name": "falloffEffectiveness",
+      "unitId": 1,
+      "baseValue": 32400,
+      "origin": "typeDogma:2571:2044",
+      "value": 78975,
+      "dependencies": [
+        "ship/657",
+        "skill.19760/349"
+      ],
+      "steps": [
+        {
+          "modifierId": "ship.4370.0.module.eft-5",
+          "effectId": 4370,
+          "sourceId": "ship",
+          "operation": 6,
+          "sourceValue": 62.5,
+          "penalty": 1,
+          "before": 32400,
+          "after": 52650
+        },
+        {
+          "modifierId": "skill.19760.1453.0.module.eft-5",
+          "effectId": 1453,
+          "sourceId": "skill.19760",
+          "operation": 6,
+          "sourceValue": 50,
+          "penalty": 1,
+          "before": 52650,
+          "after": 78975
+        }
+      ]
+    },
+    "module.eft-5/238": {
+      "key": "module.eft-5/238",
+      "attributeId": 238,
+      "name": "scanGravimetricStrengthBonus",
+      "unitId": null,
+      "baseValue": 4,
+      "origin": "typeDogma:2571:238",
+      "value": 10.461527981520383,
+      "dependencies": [
+        "module.eft-7/1130",
+        "module.eft-8/828",
+        "ship/487",
+        "skill.19761/828"
+      ],
+      "steps": [
+        {
+          "modifierId": "module.eft-7.4809.0.module.eft-5",
+          "effectId": 4809,
+          "sourceId": "module.eft-7",
+          "operation": 6,
+          "sourceValue": 10,
+          "penalty": 1,
+          "before": 4,
+          "after": 4.4
+        },
+        {
+          "modifierId": "module.eft-8.1318.0.module.eft-5",
+          "effectId": 1318,
+          "sourceId": "module.eft-8",
+          "operation": 6,
+          "sourceValue": 10,
+          "penalty": 0.8691199808003975,
+          "before": 4.4,
+          "after": 4.782412791552176
+        },
+        {
+          "modifierId": "ship.2756.2.module.eft-5",
+          "effectId": 2756,
+          "sourceId": "ship",
+          "operation": 6,
+          "sourceValue": 75,
+          "penalty": 1,
+          "before": 4.782412791552176,
+          "after": 8.369222385216307
+        },
+        {
+          "modifierId": "skill.19761.1318.0.module.eft-5",
+          "effectId": 1318,
+          "sourceId": "skill.19761",
+          "operation": 6,
+          "sourceValue": 25,
+          "penalty": 1,
+          "before": 8.369222385216307,
+          "after": 10.461527981520383
+        }
+      ]
+    },
+    "module.eft-5/239": {
+      "key": "module.eft-5/239",
+      "attributeId": 239,
+      "name": "scanLadarStrengthBonus",
+      "unitId": null,
+      "baseValue": 1.3,
+      "origin": "typeDogma:2571:239",
+      "value": 3.3999965939941252,
+      "dependencies": [
+        "module.eft-7/1130",
+        "module.eft-8/828",
+        "ship/487",
+        "skill.19761/828"
+      ],
+      "steps": [
+        {
+          "modifierId": "module.eft-7.4810.0.module.eft-5",
+          "effectId": 4810,
+          "sourceId": "module.eft-7",
+          "operation": 6,
+          "sourceValue": 10,
+          "penalty": 1,
+          "before": 1.3,
+          "after": 1.4300000000000002
+        },
+        {
+          "modifierId": "module.eft-8.1318.1.module.eft-5",
+          "effectId": 1318,
+          "sourceId": "module.eft-8",
+          "operation": 6,
+          "sourceValue": 10,
+          "penalty": 0.8691199808003975,
+          "before": 1.4300000000000002,
+          "after": 1.5542841572544572
+        },
+        {
+          "modifierId": "ship.2756.0.module.eft-5",
+          "effectId": 2756,
+          "sourceId": "ship",
+          "operation": 6,
+          "sourceValue": 75,
+          "penalty": 1,
+          "before": 1.5542841572544572,
+          "after": 2.7199972751953
+        },
+        {
+          "modifierId": "skill.19761.1318.1.module.eft-5",
+          "effectId": 1318,
+          "sourceId": "skill.19761",
+          "operation": 6,
+          "sourceValue": 25,
+          "penalty": 1,
+          "before": 2.7199972751953,
+          "after": 3.3999965939941252
+        }
+      ]
+    },
+    "module.eft-5/240": {
+      "key": "module.eft-5/240",
+      "attributeId": 240,
+      "name": "scanMagnetometricStrengthBonus",
+      "unitId": null,
+      "baseValue": 1.3,
+      "origin": "typeDogma:2571:240",
+      "value": 3.3999965939941252,
+      "dependencies": [
+        "module.eft-7/1130",
+        "module.eft-8/828",
+        "ship/487",
+        "skill.19761/828"
+      ],
+      "steps": [
+        {
+          "modifierId": "module.eft-7.4811.0.module.eft-5",
+          "effectId": 4811,
+          "sourceId": "module.eft-7",
+          "operation": 6,
+          "sourceValue": 10,
+          "penalty": 1,
+          "before": 1.3,
+          "after": 1.4300000000000002
+        },
+        {
+          "modifierId": "module.eft-8.1318.2.module.eft-5",
+          "effectId": 1318,
+          "sourceId": "module.eft-8",
+          "operation": 6,
+          "sourceValue": 10,
+          "penalty": 0.8691199808003975,
+          "before": 1.4300000000000002,
+          "after": 1.5542841572544572
+        },
+        {
+          "modifierId": "ship.2756.3.module.eft-5",
+          "effectId": 2756,
+          "sourceId": "ship",
+          "operation": 6,
+          "sourceValue": 75,
+          "penalty": 1,
+          "before": 1.5542841572544572,
+          "after": 2.7199972751953
+        },
+        {
+          "modifierId": "skill.19761.1318.2.module.eft-5",
+          "effectId": 1318,
+          "sourceId": "skill.19761",
+          "operation": 6,
+          "sourceValue": 25,
+          "penalty": 1,
+          "before": 2.7199972751953,
+          "after": 3.3999965939941252
+        }
+      ]
+    },
+    "module.eft-5/241": {
+      "key": "module.eft-5/241",
+      "attributeId": 241,
+      "name": "scanRadarStrengthBonus",
+      "unitId": null,
+      "baseValue": 1.3,
+      "origin": "typeDogma:2571:241",
+      "value": 3.3999965939941252,
+      "dependencies": [
+        "module.eft-7/1130",
+        "module.eft-8/828",
+        "ship/487",
+        "skill.19761/828"
+      ],
+      "steps": [
+        {
+          "modifierId": "module.eft-7.4812.0.module.eft-5",
+          "effectId": 4812,
+          "sourceId": "module.eft-7",
+          "operation": 6,
+          "sourceValue": 10,
+          "penalty": 1,
+          "before": 1.3,
+          "after": 1.4300000000000002
+        },
+        {
+          "modifierId": "module.eft-8.1318.3.module.eft-5",
+          "effectId": 1318,
+          "sourceId": "module.eft-8",
+          "operation": 6,
+          "sourceValue": 10,
+          "penalty": 0.8691199808003975,
+          "before": 1.4300000000000002,
+          "after": 1.5542841572544572
+        },
+        {
+          "modifierId": "ship.2756.1.module.eft-5",
+          "effectId": 2756,
+          "sourceId": "ship",
+          "operation": 6,
+          "sourceValue": 75,
+          "penalty": 1,
+          "before": 1.5542841572544572,
+          "after": 2.7199972751953
+        },
+        {
+          "modifierId": "skill.19761.1318.3.module.eft-5",
+          "effectId": 1318,
+          "sourceId": "skill.19761",
+          "operation": 6,
+          "sourceValue": 25,
+          "penalty": 1,
+          "before": 2.7199972751953,
+          "after": 3.3999965939941252
+        }
+      ]
+    },
+    "module.eft-5/54": {
+      "key": "module.eft-5/54",
+      "attributeId": 54,
+      "name": "maxRange",
+      "unitId": 1,
+      "baseValue": 34560,
+      "origin": "typeDogma:2571:54",
+      "value": 109873.76006191508,
+      "dependencies": [
+        "module.eft-7/1536",
+        "module.eft-9/294",
+        "ship/657",
+        "skill.19759/294"
+      ],
+      "steps": [
+        {
+          "modifierId": "module.eft-7.4358.0.module.eft-5",
+          "effectId": 4358,
+          "sourceId": "module.eft-7",
+          "operation": 6,
+          "sourceValue": 10,
+          "penalty": 0.8691199808003975,
+          "before": 34560,
+          "after": 37563.67865364618
+        },
+        {
+          "modifierId": "module.eft-9.1452.0.module.eft-5",
+          "effectId": 1452,
+          "sourceId": "module.eft-9",
+          "operation": 6,
+          "sourceValue": 20,
+          "penalty": 1,
+          "before": 37563.67865364618,
+          "after": 45076.414384375414
+        },
+        {
+          "modifierId": "ship.1442.0.module.eft-5",
+          "effectId": 1442,
+          "sourceId": "ship",
+          "operation": 6,
+          "sourceValue": 62.5,
+          "penalty": 1,
+          "before": 45076.414384375414,
+          "after": 73249.17337461005
+        },
+        {
+          "modifierId": "skill.19759.1452.0.module.eft-5",
+          "effectId": 1452,
+          "sourceId": "skill.19759",
+          "operation": 6,
+          "sourceValue": 50,
+          "penalty": 1,
+          "before": 73249.17337461005,
+          "after": 109873.76006191508
+        }
+      ]
+    },
+    "module.eft-5/6": {
+      "key": "module.eft-5/6",
+      "attributeId": 6,
+      "name": "capacitorNeed",
+      "unitId": 114,
+      "baseValue": 58,
+      "origin": "typeDogma:2571:6",
+      "value": 43.5,
+      "dependencies": [
+        "skill.3427/317"
+      ],
+      "steps": [
+        {
+          "modifierId": "skill.3427.1372.0.module.eft-5",
+          "effectId": 1372,
+          "sourceId": "skill.3427",
+          "operation": 6,
+          "sourceValue": -25,
+          "penalty": 1,
+          "before": 58,
+          "after": 43.5
+        }
+      ]
+    },
+    "module.eft-5/73": {
+      "key": "module.eft-5/73",
+      "attributeId": 73,
+      "name": "duration",
+      "unitId": 101,
+      "baseValue": 20000,
+      "origin": "typeDogma:2571:73",
+      "value": 20000,
+      "dependencies": [],
+      "steps": []
+    },
+    "module.eft-5/763": {
+      "key": "module.eft-5/763",
+      "attributeId": 763,
+      "name": "maxGroupActive",
+      "unitId": null,
+      "baseValue": 0,
+      "origin": "declared_dogma_default",
+      "value": 0,
+      "dependencies": [],
+      "steps": []
+    },
+    "module.eft-6/2044": {
+      "key": "module.eft-6/2044",
+      "attributeId": 2044,
+      "name": "falloffEffectiveness",
+      "unitId": 1,
+      "baseValue": 21600,
+      "origin": "typeDogma:2567:2044",
+      "value": 52650,
+      "dependencies": [
+        "ship/657",
+        "skill.19760/349"
+      ],
+      "steps": [
+        {
+          "modifierId": "ship.4370.0.module.eft-6",
+          "effectId": 4370,
+          "sourceId": "ship",
+          "operation": 6,
+          "sourceValue": 62.5,
+          "penalty": 1,
+          "before": 21600,
+          "after": 35100
+        },
+        {
+          "modifierId": "skill.19760.1453.0.module.eft-6",
+          "effectId": 1453,
+          "sourceId": "skill.19760",
+          "operation": 6,
+          "sourceValue": 50,
+          "penalty": 1,
+          "before": 35100,
+          "after": 52650
+        }
+      ]
+    },
+    "module.eft-6/238": {
+      "key": "module.eft-6/238",
+      "attributeId": 238,
+      "name": "scanGravimetricStrengthBonus",
+      "unitId": null,
+      "baseValue": 2.6,
+      "origin": "typeDogma:2567:238",
+      "value": 6.7999931879882505,
+      "dependencies": [
+        "module.eft-7/1130",
+        "module.eft-8/828",
+        "ship/487",
+        "skill.19761/828"
+      ],
+      "steps": [
+        {
+          "modifierId": "module.eft-7.4809.0.module.eft-6",
+          "effectId": 4809,
+          "sourceId": "module.eft-7",
+          "operation": 6,
+          "sourceValue": 10,
+          "penalty": 1,
+          "before": 2.6,
+          "after": 2.8600000000000003
+        },
+        {
+          "modifierId": "module.eft-8.1318.0.module.eft-6",
+          "effectId": 1318,
+          "sourceId": "module.eft-8",
+          "operation": 6,
+          "sourceValue": 10,
+          "penalty": 0.8691199808003975,
+          "before": 2.8600000000000003,
+          "after": 3.1085683145089145
+        },
+        {
+          "modifierId": "ship.2756.2.module.eft-6",
+          "effectId": 2756,
+          "sourceId": "ship",
+          "operation": 6,
+          "sourceValue": 75,
+          "penalty": 1,
+          "before": 3.1085683145089145,
+          "after": 5.4399945503906
+        },
+        {
+          "modifierId": "skill.19761.1318.0.module.eft-6",
+          "effectId": 1318,
+          "sourceId": "skill.19761",
+          "operation": 6,
+          "sourceValue": 25,
+          "penalty": 1,
+          "before": 5.4399945503906,
+          "after": 6.7999931879882505
+        }
+      ]
+    },
+    "module.eft-6/239": {
+      "key": "module.eft-6/239",
+      "attributeId": 239,
+      "name": "scanLadarStrengthBonus",
+      "unitId": null,
+      "baseValue": 2.6,
+      "origin": "typeDogma:2567:239",
+      "value": 6.7999931879882505,
+      "dependencies": [
+        "module.eft-7/1130",
+        "module.eft-8/828",
+        "ship/487",
+        "skill.19761/828"
+      ],
+      "steps": [
+        {
+          "modifierId": "module.eft-7.4810.0.module.eft-6",
+          "effectId": 4810,
+          "sourceId": "module.eft-7",
+          "operation": 6,
+          "sourceValue": 10,
+          "penalty": 1,
+          "before": 2.6,
+          "after": 2.8600000000000003
+        },
+        {
+          "modifierId": "module.eft-8.1318.1.module.eft-6",
+          "effectId": 1318,
+          "sourceId": "module.eft-8",
+          "operation": 6,
+          "sourceValue": 10,
+          "penalty": 0.8691199808003975,
+          "before": 2.8600000000000003,
+          "after": 3.1085683145089145
+        },
+        {
+          "modifierId": "ship.2756.0.module.eft-6",
+          "effectId": 2756,
+          "sourceId": "ship",
+          "operation": 6,
+          "sourceValue": 75,
+          "penalty": 1,
+          "before": 3.1085683145089145,
+          "after": 5.4399945503906
+        },
+        {
+          "modifierId": "skill.19761.1318.1.module.eft-6",
+          "effectId": 1318,
+          "sourceId": "skill.19761",
+          "operation": 6,
+          "sourceValue": 25,
+          "penalty": 1,
+          "before": 5.4399945503906,
+          "after": 6.7999931879882505
+        }
+      ]
+    },
+    "module.eft-6/240": {
+      "key": "module.eft-6/240",
+      "attributeId": 240,
+      "name": "scanMagnetometricStrengthBonus",
+      "unitId": null,
+      "baseValue": 2.6,
+      "origin": "typeDogma:2567:240",
+      "value": 6.7999931879882505,
+      "dependencies": [
+        "module.eft-7/1130",
+        "module.eft-8/828",
+        "ship/487",
+        "skill.19761/828"
+      ],
+      "steps": [
+        {
+          "modifierId": "module.eft-7.4811.0.module.eft-6",
+          "effectId": 4811,
+          "sourceId": "module.eft-7",
+          "operation": 6,
+          "sourceValue": 10,
+          "penalty": 1,
+          "before": 2.6,
+          "after": 2.8600000000000003
+        },
+        {
+          "modifierId": "module.eft-8.1318.2.module.eft-6",
+          "effectId": 1318,
+          "sourceId": "module.eft-8",
+          "operation": 6,
+          "sourceValue": 10,
+          "penalty": 0.8691199808003975,
+          "before": 2.8600000000000003,
+          "after": 3.1085683145089145
+        },
+        {
+          "modifierId": "ship.2756.3.module.eft-6",
+          "effectId": 2756,
+          "sourceId": "ship",
+          "operation": 6,
+          "sourceValue": 75,
+          "penalty": 1,
+          "before": 3.1085683145089145,
+          "after": 5.4399945503906
+        },
+        {
+          "modifierId": "skill.19761.1318.2.module.eft-6",
+          "effectId": 1318,
+          "sourceId": "skill.19761",
+          "operation": 6,
+          "sourceValue": 25,
+          "penalty": 1,
+          "before": 5.4399945503906,
+          "after": 6.7999931879882505
+        }
+      ]
+    },
+    "module.eft-6/241": {
+      "key": "module.eft-6/241",
+      "attributeId": 241,
+      "name": "scanRadarStrengthBonus",
+      "unitId": null,
+      "baseValue": 2.6,
+      "origin": "typeDogma:2567:241",
+      "value": 6.7999931879882505,
+      "dependencies": [
+        "module.eft-7/1130",
+        "module.eft-8/828",
+        "ship/487",
+        "skill.19761/828"
+      ],
+      "steps": [
+        {
+          "modifierId": "module.eft-7.4812.0.module.eft-6",
+          "effectId": 4812,
+          "sourceId": "module.eft-7",
+          "operation": 6,
+          "sourceValue": 10,
+          "penalty": 1,
+          "before": 2.6,
+          "after": 2.8600000000000003
+        },
+        {
+          "modifierId": "module.eft-8.1318.3.module.eft-6",
+          "effectId": 1318,
+          "sourceId": "module.eft-8",
+          "operation": 6,
+          "sourceValue": 10,
+          "penalty": 0.8691199808003975,
+          "before": 2.8600000000000003,
+          "after": 3.1085683145089145
+        },
+        {
+          "modifierId": "ship.2756.1.module.eft-6",
+          "effectId": 2756,
+          "sourceId": "ship",
+          "operation": 6,
+          "sourceValue": 75,
+          "penalty": 1,
+          "before": 3.1085683145089145,
+          "after": 5.4399945503906
+        },
+        {
+          "modifierId": "skill.19761.1318.3.module.eft-6",
+          "effectId": 1318,
+          "sourceId": "skill.19761",
+          "operation": 6,
+          "sourceValue": 25,
+          "penalty": 1,
+          "before": 5.4399945503906,
+          "after": 6.7999931879882505
+        }
+      ]
+    },
+    "module.eft-6/54": {
+      "key": "module.eft-6/54",
+      "attributeId": 54,
+      "name": "maxRange",
+      "unitId": 1,
+      "baseValue": 23040,
+      "origin": "typeDogma:2567:54",
+      "value": 73249.17337461005,
+      "dependencies": [
+        "module.eft-7/1536",
+        "module.eft-9/294",
+        "ship/657",
+        "skill.19759/294"
+      ],
+      "steps": [
+        {
+          "modifierId": "module.eft-7.4358.0.module.eft-6",
+          "effectId": 4358,
+          "sourceId": "module.eft-7",
+          "operation": 6,
+          "sourceValue": 10,
+          "penalty": 0.8691199808003975,
+          "before": 23040,
+          "after": 25042.45243576412
+        },
+        {
+          "modifierId": "module.eft-9.1452.0.module.eft-6",
+          "effectId": 1452,
+          "sourceId": "module.eft-9",
+          "operation": 6,
+          "sourceValue": 20,
+          "penalty": 1,
+          "before": 25042.45243576412,
+          "after": 30050.942922916944
+        },
+        {
+          "modifierId": "ship.1442.0.module.eft-6",
+          "effectId": 1442,
+          "sourceId": "ship",
+          "operation": 6,
+          "sourceValue": 62.5,
+          "penalty": 1,
+          "before": 30050.942922916944,
+          "after": 48832.782249740034
+        },
+        {
+          "modifierId": "skill.19759.1452.0.module.eft-6",
+          "effectId": 1452,
+          "sourceId": "skill.19759",
+          "operation": 6,
+          "sourceValue": 50,
+          "penalty": 1,
+          "before": 48832.782249740034,
+          "after": 73249.17337461005
+        }
+      ]
+    },
+    "module.eft-6/6": {
+      "key": "module.eft-6/6",
+      "attributeId": 6,
+      "name": "capacitorNeed",
+      "unitId": 114,
+      "baseValue": 87,
+      "origin": "typeDogma:2567:6",
+      "value": 65.25,
+      "dependencies": [
+        "skill.3427/317"
+      ],
+      "steps": [
+        {
+          "modifierId": "skill.3427.1372.0.module.eft-6",
+          "effectId": 1372,
+          "sourceId": "skill.3427",
+          "operation": 6,
+          "sourceValue": -25,
+          "penalty": 1,
+          "before": 87,
+          "after": 65.25
+        }
+      ]
+    },
+    "module.eft-6/73": {
+      "key": "module.eft-6/73",
+      "attributeId": 73,
+      "name": "duration",
+      "unitId": 101,
+      "baseValue": 20000,
+      "origin": "typeDogma:2567:73",
+      "value": 20000,
+      "dependencies": [],
+      "steps": []
+    },
+    "module.eft-6/763": {
+      "key": "module.eft-6/763",
+      "attributeId": 763,
+      "name": "maxGroupActive",
+      "unitId": null,
+      "baseValue": 0,
+      "origin": "declared_dogma_default",
+      "value": 0,
       "dependencies": [],
       "steps": []
     },
