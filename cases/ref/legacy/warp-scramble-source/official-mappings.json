@@ -1,0 +1,1898 @@
+[
+  {
+    "official": {
+      "_key": 47729,
+      "attributeIDs": [
+        {
+          "_key": 6,
+          "max": 1.8,
+          "min": 1.4
+        },
+        {
+          "_key": 50,
+          "max": 1.25,
+          "min": 0.95
+        },
+        {
+          "_key": 54,
+          "max": 1.075,
+          "min": 0.95
+        }
+      ],
+      "inputOutputMapping": [
+        {
+          "applicableTypes": [
+            447,
+            5439,
+            5441,
+            5443,
+            5445,
+            448,
+            14256,
+            14258,
+            14260,
+            14252,
+            14254,
+            41061,
+            28518,
+            15433,
+            21512,
+            15887,
+            15893
+          ],
+          "resultingType": 47732
+        }
+      ]
+    },
+    "legacy": {
+      "baseTypeId": 448,
+      "resultTypeId": 47732,
+      "mutaplasmidTypeId": 47729,
+      "source": {
+        "table": "dynamicItemAttributes",
+        "id": 47729,
+        "line": 6,
+        "buildNumber": 3503375,
+        "sourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+        "tableSha256": "7544afb43effdfd40e7dafd76bc729b605ae35ba41187b9491150d77109ba7b5",
+        "compilerVersion": "sde-index-v3"
+      },
+      "indexSha256": "a73672fa5526f05d04095674b75d0d06b8763c1b0c542713b834daefee3d71da",
+      "attributes": [
+        {
+          "attributeId": 6,
+          "name": "capacitorNeed",
+          "unitId": 114,
+          "baseValue": 6,
+          "baseOrigin": "typeDogma:448:6",
+          "sdeMinMultiplier": 1.4,
+          "sdeMaxMultiplier": 1.8,
+          "minimumValue": 8.4,
+          "maximumValue": 10.8,
+          "highIsGood": false,
+          "directionSource": {
+            "table": "dogmaAttributes",
+            "id": 6,
+            "line": 4,
+            "buildNumber": 3503375,
+            "sourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+            "tableSha256": "345ad370954c713a1c9cae5272727ad9717b22ec5ae112e88a0ed03a16892170",
+            "compilerVersion": "sde-index-v3"
+          },
+          "directionPolicy": "dynamic_explicit_then_dogma_explicit_else_unknown-v1"
+        },
+        {
+          "attributeId": 50,
+          "name": "cpu",
+          "unitId": 106,
+          "baseValue": 36,
+          "baseOrigin": "typeDogma:448:50",
+          "sdeMinMultiplier": 0.95,
+          "sdeMaxMultiplier": 1.25,
+          "minimumValue": 34.2,
+          "maximumValue": 45,
+          "highIsGood": false,
+          "directionSource": {
+            "table": "dogmaAttributes",
+            "id": 50,
+            "line": 26,
+            "buildNumber": 3503375,
+            "sourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+            "tableSha256": "345ad370954c713a1c9cae5272727ad9717b22ec5ae112e88a0ed03a16892170",
+            "compilerVersion": "sde-index-v3"
+          },
+          "directionPolicy": "dynamic_explicit_then_dogma_explicit_else_unknown-v1"
+        },
+        {
+          "attributeId": 54,
+          "name": "maxRange",
+          "unitId": 1,
+          "baseValue": 9000,
+          "baseOrigin": "typeDogma:448:54",
+          "sdeMinMultiplier": 0.95,
+          "sdeMaxMultiplier": 1.075,
+          "minimumValue": 8550,
+          "maximumValue": 9675,
+          "highIsGood": true,
+          "directionSource": {
+            "table": "dogmaAttributes",
+            "id": 54,
+            "line": 29,
+            "buildNumber": 3503375,
+            "sourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+            "tableSha256": "345ad370954c713a1c9cae5272727ad9717b22ec5ae112e88a0ed03a16892170",
+            "compilerVersion": "sde-index-v3"
+          },
+          "directionPolicy": "dynamic_explicit_then_dogma_explicit_else_unknown-v1"
+        }
+      ],
+      "ruleVersion": "native-mutated-instance-v2",
+      "nativeInstanceSupported": true,
+      "nativeInstanceAdmission": "native_instance_admitted_fitting_coverage_still_required"
+    },
+    "pyfa": [
+      {
+        "attributeId": 6,
+        "baseValue": 6.0,
+        "sdeMinMultiplier": 1.4,
+        "sdeMaxMultiplier": 1.8,
+        "minimumValue": 8.399999999999999,
+        "maximumValue": 10.8,
+        "value": 9.6
+      },
+      {
+        "attributeId": 50,
+        "baseValue": 36.0,
+        "sdeMinMultiplier": 0.95,
+        "sdeMaxMultiplier": 1.25,
+        "minimumValue": 34.199999999999996,
+        "maximumValue": 45.0,
+        "value": 39.599999999999994
+      },
+      {
+        "attributeId": 54,
+        "baseValue": 9000.0,
+        "sdeMinMultiplier": 0.95,
+        "sdeMaxMultiplier": 1.075,
+        "minimumValue": 8550.0,
+        "maximumValue": 9675.0,
+        "value": 9112.5
+      }
+    ]
+  },
+  {
+    "official": {
+      "_key": 47730,
+      "attributeIDs": [
+        {
+          "_key": 6,
+          "max": 2.5,
+          "min": 0.9
+        },
+        {
+          "_key": 50,
+          "max": 1.5,
+          "min": 0.8
+        },
+        {
+          "_key": 54,
+          "max": 1.2,
+          "min": 0.8
+        }
+      ],
+      "inputOutputMapping": [
+        {
+          "applicableTypes": [
+            447,
+            5439,
+            5441,
+            5443,
+            5445,
+            448,
+            14256,
+            14258,
+            14260,
+            14252,
+            14254,
+            41061,
+            28518,
+            15433,
+            21512,
+            15887,
+            15893
+          ],
+          "resultingType": 47732
+        }
+      ]
+    },
+    "legacy": {
+      "baseTypeId": 448,
+      "resultTypeId": 47732,
+      "mutaplasmidTypeId": 47730,
+      "source": {
+        "table": "dynamicItemAttributes",
+        "id": 47730,
+        "line": 7,
+        "buildNumber": 3503375,
+        "sourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+        "tableSha256": "7544afb43effdfd40e7dafd76bc729b605ae35ba41187b9491150d77109ba7b5",
+        "compilerVersion": "sde-index-v3"
+      },
+      "indexSha256": "a73672fa5526f05d04095674b75d0d06b8763c1b0c542713b834daefee3d71da",
+      "attributes": [
+        {
+          "attributeId": 6,
+          "name": "capacitorNeed",
+          "unitId": 114,
+          "baseValue": 6,
+          "baseOrigin": "typeDogma:448:6",
+          "sdeMinMultiplier": 0.9,
+          "sdeMaxMultiplier": 2.5,
+          "minimumValue": 5.4,
+          "maximumValue": 15,
+          "highIsGood": false,
+          "directionSource": {
+            "table": "dogmaAttributes",
+            "id": 6,
+            "line": 4,
+            "buildNumber": 3503375,
+            "sourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+            "tableSha256": "345ad370954c713a1c9cae5272727ad9717b22ec5ae112e88a0ed03a16892170",
+            "compilerVersion": "sde-index-v3"
+          },
+          "directionPolicy": "dynamic_explicit_then_dogma_explicit_else_unknown-v1"
+        },
+        {
+          "attributeId": 50,
+          "name": "cpu",
+          "unitId": 106,
+          "baseValue": 36,
+          "baseOrigin": "typeDogma:448:50",
+          "sdeMinMultiplier": 0.8,
+          "sdeMaxMultiplier": 1.5,
+          "minimumValue": 28.8,
+          "maximumValue": 54,
+          "highIsGood": false,
+          "directionSource": {
+            "table": "dogmaAttributes",
+            "id": 50,
+            "line": 26,
+            "buildNumber": 3503375,
+            "sourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+            "tableSha256": "345ad370954c713a1c9cae5272727ad9717b22ec5ae112e88a0ed03a16892170",
+            "compilerVersion": "sde-index-v3"
+          },
+          "directionPolicy": "dynamic_explicit_then_dogma_explicit_else_unknown-v1"
+        },
+        {
+          "attributeId": 54,
+          "name": "maxRange",
+          "unitId": 1,
+          "baseValue": 9000,
+          "baseOrigin": "typeDogma:448:54",
+          "sdeMinMultiplier": 0.8,
+          "sdeMaxMultiplier": 1.2,
+          "minimumValue": 7200,
+          "maximumValue": 10800,
+          "highIsGood": true,
+          "directionSource": {
+            "table": "dogmaAttributes",
+            "id": 54,
+            "line": 29,
+            "buildNumber": 3503375,
+            "sourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+            "tableSha256": "345ad370954c713a1c9cae5272727ad9717b22ec5ae112e88a0ed03a16892170",
+            "compilerVersion": "sde-index-v3"
+          },
+          "directionPolicy": "dynamic_explicit_then_dogma_explicit_else_unknown-v1"
+        }
+      ],
+      "ruleVersion": "native-mutated-instance-v2",
+      "nativeInstanceSupported": true,
+      "nativeInstanceAdmission": "native_instance_admitted_fitting_coverage_still_required"
+    },
+    "pyfa": [
+      {
+        "attributeId": 6,
+        "baseValue": 6.0,
+        "sdeMinMultiplier": 0.9,
+        "sdeMaxMultiplier": 2.5,
+        "minimumValue": 5.4,
+        "maximumValue": 15.0,
+        "value": 10.2
+      },
+      {
+        "attributeId": 50,
+        "baseValue": 36.0,
+        "sdeMinMultiplier": 0.8,
+        "sdeMaxMultiplier": 1.5,
+        "minimumValue": 28.8,
+        "maximumValue": 54.0,
+        "value": 41.4
+      },
+      {
+        "attributeId": 54,
+        "baseValue": 9000.0,
+        "sdeMinMultiplier": 0.8,
+        "sdeMaxMultiplier": 1.2,
+        "minimumValue": 7200.0,
+        "maximumValue": 10800.0,
+        "value": 9000.0
+      }
+    ]
+  },
+  {
+    "official": {
+      "_key": 47731,
+      "attributeIDs": [
+        {
+          "_key": 6,
+          "max": 2.0,
+          "min": 1.0
+        },
+        {
+          "_key": 50,
+          "max": 1.3,
+          "min": 0.85
+        },
+        {
+          "_key": 54,
+          "max": 1.15,
+          "min": 0.9
+        }
+      ],
+      "inputOutputMapping": [
+        {
+          "applicableTypes": [
+            447,
+            5439,
+            5441,
+            5443,
+            5445,
+            448,
+            14256,
+            14258,
+            14260,
+            14252,
+            14254,
+            41061,
+            28518,
+            15433,
+            21512,
+            15887,
+            15893
+          ],
+          "resultingType": 47732
+        }
+      ]
+    },
+    "legacy": {
+      "baseTypeId": 448,
+      "resultTypeId": 47732,
+      "mutaplasmidTypeId": 47731,
+      "source": {
+        "table": "dynamicItemAttributes",
+        "id": 47731,
+        "line": 8,
+        "buildNumber": 3503375,
+        "sourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+        "tableSha256": "7544afb43effdfd40e7dafd76bc729b605ae35ba41187b9491150d77109ba7b5",
+        "compilerVersion": "sde-index-v3"
+      },
+      "indexSha256": "a73672fa5526f05d04095674b75d0d06b8763c1b0c542713b834daefee3d71da",
+      "attributes": [
+        {
+          "attributeId": 6,
+          "name": "capacitorNeed",
+          "unitId": 114,
+          "baseValue": 6,
+          "baseOrigin": "typeDogma:448:6",
+          "sdeMinMultiplier": 1,
+          "sdeMaxMultiplier": 2,
+          "minimumValue": 6,
+          "maximumValue": 12,
+          "highIsGood": false,
+          "directionSource": {
+            "table": "dogmaAttributes",
+            "id": 6,
+            "line": 4,
+            "buildNumber": 3503375,
+            "sourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+            "tableSha256": "345ad370954c713a1c9cae5272727ad9717b22ec5ae112e88a0ed03a16892170",
+            "compilerVersion": "sde-index-v3"
+          },
+          "directionPolicy": "dynamic_explicit_then_dogma_explicit_else_unknown-v1"
+        },
+        {
+          "attributeId": 50,
+          "name": "cpu",
+          "unitId": 106,
+          "baseValue": 36,
+          "baseOrigin": "typeDogma:448:50",
+          "sdeMinMultiplier": 0.85,
+          "sdeMaxMultiplier": 1.3,
+          "minimumValue": 30.6,
+          "maximumValue": 46.8,
+          "highIsGood": false,
+          "directionSource": {
+            "table": "dogmaAttributes",
+            "id": 50,
+            "line": 26,
+            "buildNumber": 3503375,
+            "sourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+            "tableSha256": "345ad370954c713a1c9cae5272727ad9717b22ec5ae112e88a0ed03a16892170",
+            "compilerVersion": "sde-index-v3"
+          },
+          "directionPolicy": "dynamic_explicit_then_dogma_explicit_else_unknown-v1"
+        },
+        {
+          "attributeId": 54,
+          "name": "maxRange",
+          "unitId": 1,
+          "baseValue": 9000,
+          "baseOrigin": "typeDogma:448:54",
+          "sdeMinMultiplier": 0.9,
+          "sdeMaxMultiplier": 1.15,
+          "minimumValue": 8100,
+          "maximumValue": 10350,
+          "highIsGood": true,
+          "directionSource": {
+            "table": "dogmaAttributes",
+            "id": 54,
+            "line": 29,
+            "buildNumber": 3503375,
+            "sourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+            "tableSha256": "345ad370954c713a1c9cae5272727ad9717b22ec5ae112e88a0ed03a16892170",
+            "compilerVersion": "sde-index-v3"
+          },
+          "directionPolicy": "dynamic_explicit_then_dogma_explicit_else_unknown-v1"
+        }
+      ],
+      "ruleVersion": "native-mutated-instance-v2",
+      "nativeInstanceSupported": true,
+      "nativeInstanceAdmission": "native_instance_admitted_fitting_coverage_still_required"
+    },
+    "pyfa": [
+      {
+        "attributeId": 6,
+        "baseValue": 6.0,
+        "sdeMinMultiplier": 1.0,
+        "sdeMaxMultiplier": 2.0,
+        "minimumValue": 6.0,
+        "maximumValue": 12.0,
+        "value": 9.0
+      },
+      {
+        "attributeId": 50,
+        "baseValue": 36.0,
+        "sdeMinMultiplier": 0.85,
+        "sdeMaxMultiplier": 1.3,
+        "minimumValue": 30.599999999999998,
+        "maximumValue": 46.800000000000004,
+        "value": 38.7
+      },
+      {
+        "attributeId": 54,
+        "baseValue": 9000.0,
+        "sdeMinMultiplier": 0.9,
+        "sdeMaxMultiplier": 1.15,
+        "minimumValue": 8100.0,
+        "maximumValue": 10350.0,
+        "value": 9225.0
+      }
+    ]
+  },
+  {
+    "official": {
+      "_key": 56269,
+      "attributeIDs": [
+        {
+          "_key": 6,
+          "max": 1.8,
+          "min": 1.4
+        },
+        {
+          "_key": 50,
+          "max": 1.25,
+          "min": 0.95
+        },
+        {
+          "_key": 54,
+          "max": 1.075,
+          "min": 0.95
+        }
+      ],
+      "inputOutputMapping": [
+        {
+          "applicableTypes": [
+            40750,
+            40756,
+            40752,
+            40754,
+            40758,
+            40764,
+            40762,
+            14664,
+            14666,
+            14668,
+            14670
+          ],
+          "resultingType": 56303
+        }
+      ]
+    },
+    "legacy": {
+      "baseTypeId": 40758,
+      "resultTypeId": 56303,
+      "mutaplasmidTypeId": 56269,
+      "source": {
+        "table": "dynamicItemAttributes",
+        "id": 56269,
+        "line": 121,
+        "buildNumber": 3503375,
+        "sourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+        "tableSha256": "7544afb43effdfd40e7dafd76bc729b605ae35ba41187b9491150d77109ba7b5",
+        "compilerVersion": "sde-index-v3"
+      },
+      "indexSha256": "a73672fa5526f05d04095674b75d0d06b8763c1b0c542713b834daefee3d71da",
+      "attributes": [
+        {
+          "attributeId": 6,
+          "name": "capacitorNeed",
+          "unitId": 114,
+          "baseValue": 45,
+          "baseOrigin": "typeDogma:40758:6",
+          "sdeMinMultiplier": 1.4,
+          "sdeMaxMultiplier": 1.8,
+          "minimumValue": 63,
+          "maximumValue": 81,
+          "highIsGood": false,
+          "directionSource": {
+            "table": "dogmaAttributes",
+            "id": 6,
+            "line": 4,
+            "buildNumber": 3503375,
+            "sourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+            "tableSha256": "345ad370954c713a1c9cae5272727ad9717b22ec5ae112e88a0ed03a16892170",
+            "compilerVersion": "sde-index-v3"
+          },
+          "directionPolicy": "dynamic_explicit_then_dogma_explicit_else_unknown-v1"
+        },
+        {
+          "attributeId": 50,
+          "name": "cpu",
+          "unitId": 106,
+          "baseValue": 60,
+          "baseOrigin": "typeDogma:40758:50",
+          "sdeMinMultiplier": 0.95,
+          "sdeMaxMultiplier": 1.25,
+          "minimumValue": 57,
+          "maximumValue": 75,
+          "highIsGood": false,
+          "directionSource": {
+            "table": "dogmaAttributes",
+            "id": 50,
+            "line": 26,
+            "buildNumber": 3503375,
+            "sourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+            "tableSha256": "345ad370954c713a1c9cae5272727ad9717b22ec5ae112e88a0ed03a16892170",
+            "compilerVersion": "sde-index-v3"
+          },
+          "directionPolicy": "dynamic_explicit_then_dogma_explicit_else_unknown-v1"
+        },
+        {
+          "attributeId": 54,
+          "name": "maxRange",
+          "unitId": 1,
+          "baseValue": 10000,
+          "baseOrigin": "typeDogma:40758:54",
+          "sdeMinMultiplier": 0.95,
+          "sdeMaxMultiplier": 1.075,
+          "minimumValue": 9500,
+          "maximumValue": 10750,
+          "highIsGood": true,
+          "directionSource": {
+            "table": "dogmaAttributes",
+            "id": 54,
+            "line": 29,
+            "buildNumber": 3503375,
+            "sourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+            "tableSha256": "345ad370954c713a1c9cae5272727ad9717b22ec5ae112e88a0ed03a16892170",
+            "compilerVersion": "sde-index-v3"
+          },
+          "directionPolicy": "dynamic_explicit_then_dogma_explicit_else_unknown-v1"
+        }
+      ],
+      "ruleVersion": "native-mutated-instance-v2",
+      "nativeInstanceSupported": true,
+      "nativeInstanceAdmission": "native_instance_admitted_fitting_coverage_still_required"
+    },
+    "pyfa": [
+      {
+        "attributeId": 6,
+        "baseValue": 45.0,
+        "sdeMinMultiplier": 1.4,
+        "sdeMaxMultiplier": 1.8,
+        "minimumValue": 62.99999999999999,
+        "maximumValue": 81.0,
+        "value": 72.0
+      },
+      {
+        "attributeId": 50,
+        "baseValue": 60.0,
+        "sdeMinMultiplier": 0.95,
+        "sdeMaxMultiplier": 1.25,
+        "minimumValue": 57.0,
+        "maximumValue": 75.0,
+        "value": 66.0
+      },
+      {
+        "attributeId": 54,
+        "baseValue": 10000.0,
+        "sdeMinMultiplier": 0.95,
+        "sdeMaxMultiplier": 1.075,
+        "minimumValue": 9500.0,
+        "maximumValue": 10750.0,
+        "value": 10125.0
+      }
+    ]
+  },
+  {
+    "official": {
+      "_key": 56270,
+      "attributeIDs": [
+        {
+          "_key": 6,
+          "max": 2.5,
+          "min": 0.9
+        },
+        {
+          "_key": 50,
+          "max": 1.5,
+          "min": 0.8
+        },
+        {
+          "_key": 54,
+          "max": 1.2,
+          "min": 0.8
+        }
+      ],
+      "inputOutputMapping": [
+        {
+          "applicableTypes": [
+            40750,
+            40756,
+            40752,
+            40754,
+            40758,
+            40764,
+            40762,
+            14664,
+            14666,
+            14668,
+            14670
+          ],
+          "resultingType": 56303
+        }
+      ]
+    },
+    "legacy": {
+      "baseTypeId": 40758,
+      "resultTypeId": 56303,
+      "mutaplasmidTypeId": 56270,
+      "source": {
+        "table": "dynamicItemAttributes",
+        "id": 56270,
+        "line": 122,
+        "buildNumber": 3503375,
+        "sourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+        "tableSha256": "7544afb43effdfd40e7dafd76bc729b605ae35ba41187b9491150d77109ba7b5",
+        "compilerVersion": "sde-index-v3"
+      },
+      "indexSha256": "a73672fa5526f05d04095674b75d0d06b8763c1b0c542713b834daefee3d71da",
+      "attributes": [
+        {
+          "attributeId": 6,
+          "name": "capacitorNeed",
+          "unitId": 114,
+          "baseValue": 45,
+          "baseOrigin": "typeDogma:40758:6",
+          "sdeMinMultiplier": 0.9,
+          "sdeMaxMultiplier": 2.5,
+          "minimumValue": 40.5,
+          "maximumValue": 112.5,
+          "highIsGood": false,
+          "directionSource": {
+            "table": "dogmaAttributes",
+            "id": 6,
+            "line": 4,
+            "buildNumber": 3503375,
+            "sourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+            "tableSha256": "345ad370954c713a1c9cae5272727ad9717b22ec5ae112e88a0ed03a16892170",
+            "compilerVersion": "sde-index-v3"
+          },
+          "directionPolicy": "dynamic_explicit_then_dogma_explicit_else_unknown-v1"
+        },
+        {
+          "attributeId": 50,
+          "name": "cpu",
+          "unitId": 106,
+          "baseValue": 60,
+          "baseOrigin": "typeDogma:40758:50",
+          "sdeMinMultiplier": 0.8,
+          "sdeMaxMultiplier": 1.5,
+          "minimumValue": 48,
+          "maximumValue": 90,
+          "highIsGood": false,
+          "directionSource": {
+            "table": "dogmaAttributes",
+            "id": 50,
+            "line": 26,
+            "buildNumber": 3503375,
+            "sourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+            "tableSha256": "345ad370954c713a1c9cae5272727ad9717b22ec5ae112e88a0ed03a16892170",
+            "compilerVersion": "sde-index-v3"
+          },
+          "directionPolicy": "dynamic_explicit_then_dogma_explicit_else_unknown-v1"
+        },
+        {
+          "attributeId": 54,
+          "name": "maxRange",
+          "unitId": 1,
+          "baseValue": 10000,
+          "baseOrigin": "typeDogma:40758:54",
+          "sdeMinMultiplier": 0.8,
+          "sdeMaxMultiplier": 1.2,
+          "minimumValue": 8000,
+          "maximumValue": 12000,
+          "highIsGood": true,
+          "directionSource": {
+            "table": "dogmaAttributes",
+            "id": 54,
+            "line": 29,
+            "buildNumber": 3503375,
+            "sourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+            "tableSha256": "345ad370954c713a1c9cae5272727ad9717b22ec5ae112e88a0ed03a16892170",
+            "compilerVersion": "sde-index-v3"
+          },
+          "directionPolicy": "dynamic_explicit_then_dogma_explicit_else_unknown-v1"
+        }
+      ],
+      "ruleVersion": "native-mutated-instance-v2",
+      "nativeInstanceSupported": true,
+      "nativeInstanceAdmission": "native_instance_admitted_fitting_coverage_still_required"
+    },
+    "pyfa": [
+      {
+        "attributeId": 6,
+        "baseValue": 45.0,
+        "sdeMinMultiplier": 0.9,
+        "sdeMaxMultiplier": 2.5,
+        "minimumValue": 40.5,
+        "maximumValue": 112.5,
+        "value": 76.5
+      },
+      {
+        "attributeId": 50,
+        "baseValue": 60.0,
+        "sdeMinMultiplier": 0.8,
+        "sdeMaxMultiplier": 1.5,
+        "minimumValue": 48.0,
+        "maximumValue": 90.0,
+        "value": 69.0
+      },
+      {
+        "attributeId": 54,
+        "baseValue": 10000.0,
+        "sdeMinMultiplier": 0.8,
+        "sdeMaxMultiplier": 1.2,
+        "minimumValue": 8000.0,
+        "maximumValue": 12000.0,
+        "value": 10000.0
+      }
+    ]
+  },
+  {
+    "official": {
+      "_key": 56271,
+      "attributeIDs": [
+        {
+          "_key": 6,
+          "max": 2.0,
+          "min": 1.0
+        },
+        {
+          "_key": 50,
+          "max": 1.3,
+          "min": 0.85
+        },
+        {
+          "_key": 54,
+          "max": 1.15,
+          "min": 0.9
+        }
+      ],
+      "inputOutputMapping": [
+        {
+          "applicableTypes": [
+            40750,
+            40756,
+            40752,
+            40754,
+            40758,
+            40764,
+            40762,
+            14664,
+            14666,
+            14668,
+            14670
+          ],
+          "resultingType": 56303
+        }
+      ]
+    },
+    "legacy": {
+      "baseTypeId": 40758,
+      "resultTypeId": 56303,
+      "mutaplasmidTypeId": 56271,
+      "source": {
+        "table": "dynamicItemAttributes",
+        "id": 56271,
+        "line": 123,
+        "buildNumber": 3503375,
+        "sourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+        "tableSha256": "7544afb43effdfd40e7dafd76bc729b605ae35ba41187b9491150d77109ba7b5",
+        "compilerVersion": "sde-index-v3"
+      },
+      "indexSha256": "a73672fa5526f05d04095674b75d0d06b8763c1b0c542713b834daefee3d71da",
+      "attributes": [
+        {
+          "attributeId": 6,
+          "name": "capacitorNeed",
+          "unitId": 114,
+          "baseValue": 45,
+          "baseOrigin": "typeDogma:40758:6",
+          "sdeMinMultiplier": 1,
+          "sdeMaxMultiplier": 2,
+          "minimumValue": 45,
+          "maximumValue": 90,
+          "highIsGood": false,
+          "directionSource": {
+            "table": "dogmaAttributes",
+            "id": 6,
+            "line": 4,
+            "buildNumber": 3503375,
+            "sourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+            "tableSha256": "345ad370954c713a1c9cae5272727ad9717b22ec5ae112e88a0ed03a16892170",
+            "compilerVersion": "sde-index-v3"
+          },
+          "directionPolicy": "dynamic_explicit_then_dogma_explicit_else_unknown-v1"
+        },
+        {
+          "attributeId": 50,
+          "name": "cpu",
+          "unitId": 106,
+          "baseValue": 60,
+          "baseOrigin": "typeDogma:40758:50",
+          "sdeMinMultiplier": 0.85,
+          "sdeMaxMultiplier": 1.3,
+          "minimumValue": 51,
+          "maximumValue": 78,
+          "highIsGood": false,
+          "directionSource": {
+            "table": "dogmaAttributes",
+            "id": 50,
+            "line": 26,
+            "buildNumber": 3503375,
+            "sourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+            "tableSha256": "345ad370954c713a1c9cae5272727ad9717b22ec5ae112e88a0ed03a16892170",
+            "compilerVersion": "sde-index-v3"
+          },
+          "directionPolicy": "dynamic_explicit_then_dogma_explicit_else_unknown-v1"
+        },
+        {
+          "attributeId": 54,
+          "name": "maxRange",
+          "unitId": 1,
+          "baseValue": 10000,
+          "baseOrigin": "typeDogma:40758:54",
+          "sdeMinMultiplier": 0.9,
+          "sdeMaxMultiplier": 1.15,
+          "minimumValue": 9000,
+          "maximumValue": 11500,
+          "highIsGood": true,
+          "directionSource": {
+            "table": "dogmaAttributes",
+            "id": 54,
+            "line": 29,
+            "buildNumber": 3503375,
+            "sourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+            "tableSha256": "345ad370954c713a1c9cae5272727ad9717b22ec5ae112e88a0ed03a16892170",
+            "compilerVersion": "sde-index-v3"
+          },
+          "directionPolicy": "dynamic_explicit_then_dogma_explicit_else_unknown-v1"
+        }
+      ],
+      "ruleVersion": "native-mutated-instance-v2",
+      "nativeInstanceSupported": true,
+      "nativeInstanceAdmission": "native_instance_admitted_fitting_coverage_still_required"
+    },
+    "pyfa": [
+      {
+        "attributeId": 6,
+        "baseValue": 45.0,
+        "sdeMinMultiplier": 1.0,
+        "sdeMaxMultiplier": 2.0,
+        "minimumValue": 45.0,
+        "maximumValue": 90.0,
+        "value": 67.5
+      },
+      {
+        "attributeId": 50,
+        "baseValue": 60.0,
+        "sdeMinMultiplier": 0.85,
+        "sdeMaxMultiplier": 1.3,
+        "minimumValue": 51.0,
+        "maximumValue": 78.0,
+        "value": 64.5
+      },
+      {
+        "attributeId": 54,
+        "baseValue": 10000.0,
+        "sdeMinMultiplier": 0.9,
+        "sdeMaxMultiplier": 1.15,
+        "minimumValue": 9000.0,
+        "maximumValue": 11500.0,
+        "value": 10250.0
+      }
+    ]
+  },
+  {
+    "official": {
+      "_key": 85643,
+      "attributeIDs": [
+        {
+          "_key": 6,
+          "max": 1.9,
+          "min": 1.2
+        },
+        {
+          "_key": 50,
+          "max": 1.275,
+          "min": 0.9
+        },
+        {
+          "_key": 54,
+          "max": 1.1,
+          "min": 0.925
+        }
+      ],
+      "inputOutputMapping": [
+        {
+          "applicableTypes": [
+            447,
+            5439,
+            5441,
+            5443,
+            5445,
+            448,
+            14256,
+            14258,
+            14260,
+            14252,
+            14254,
+            41061,
+            28518,
+            15433,
+            21512,
+            15887,
+            15893
+          ],
+          "resultingType": 47732
+        }
+      ]
+    },
+    "legacy": {
+      "baseTypeId": 448,
+      "resultTypeId": 47732,
+      "mutaplasmidTypeId": 85643,
+      "source": {
+        "table": "dynamicItemAttributes",
+        "id": 85643,
+        "line": 329,
+        "buildNumber": 3503375,
+        "sourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+        "tableSha256": "7544afb43effdfd40e7dafd76bc729b605ae35ba41187b9491150d77109ba7b5",
+        "compilerVersion": "sde-index-v3"
+      },
+      "indexSha256": "a73672fa5526f05d04095674b75d0d06b8763c1b0c542713b834daefee3d71da",
+      "attributes": [
+        {
+          "attributeId": 6,
+          "name": "capacitorNeed",
+          "unitId": 114,
+          "baseValue": 6,
+          "baseOrigin": "typeDogma:448:6",
+          "sdeMinMultiplier": 1.2,
+          "sdeMaxMultiplier": 1.9,
+          "minimumValue": 7.2,
+          "maximumValue": 11.4,
+          "highIsGood": false,
+          "directionSource": {
+            "table": "dogmaAttributes",
+            "id": 6,
+            "line": 4,
+            "buildNumber": 3503375,
+            "sourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+            "tableSha256": "345ad370954c713a1c9cae5272727ad9717b22ec5ae112e88a0ed03a16892170",
+            "compilerVersion": "sde-index-v3"
+          },
+          "directionPolicy": "dynamic_explicit_then_dogma_explicit_else_unknown-v1"
+        },
+        {
+          "attributeId": 50,
+          "name": "cpu",
+          "unitId": 106,
+          "baseValue": 36,
+          "baseOrigin": "typeDogma:448:50",
+          "sdeMinMultiplier": 0.9,
+          "sdeMaxMultiplier": 1.275,
+          "minimumValue": 32.4,
+          "maximumValue": 45.9,
+          "highIsGood": false,
+          "directionSource": {
+            "table": "dogmaAttributes",
+            "id": 50,
+            "line": 26,
+            "buildNumber": 3503375,
+            "sourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+            "tableSha256": "345ad370954c713a1c9cae5272727ad9717b22ec5ae112e88a0ed03a16892170",
+            "compilerVersion": "sde-index-v3"
+          },
+          "directionPolicy": "dynamic_explicit_then_dogma_explicit_else_unknown-v1"
+        },
+        {
+          "attributeId": 54,
+          "name": "maxRange",
+          "unitId": 1,
+          "baseValue": 9000,
+          "baseOrigin": "typeDogma:448:54",
+          "sdeMinMultiplier": 0.925,
+          "sdeMaxMultiplier": 1.1,
+          "minimumValue": 8325,
+          "maximumValue": 9900,
+          "highIsGood": true,
+          "directionSource": {
+            "table": "dogmaAttributes",
+            "id": 54,
+            "line": 29,
+            "buildNumber": 3503375,
+            "sourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+            "tableSha256": "345ad370954c713a1c9cae5272727ad9717b22ec5ae112e88a0ed03a16892170",
+            "compilerVersion": "sde-index-v3"
+          },
+          "directionPolicy": "dynamic_explicit_then_dogma_explicit_else_unknown-v1"
+        }
+      ],
+      "ruleVersion": "native-mutated-instance-v2",
+      "nativeInstanceSupported": true,
+      "nativeInstanceAdmission": "native_instance_admitted_fitting_coverage_still_required"
+    },
+    "pyfa": [
+      {
+        "attributeId": 6,
+        "baseValue": 6.0,
+        "sdeMinMultiplier": 1.2,
+        "sdeMaxMultiplier": 1.9,
+        "minimumValue": 7.199999999999999,
+        "maximumValue": 11.399999999999999,
+        "value": 9.299999999999999
+      },
+      {
+        "attributeId": 50,
+        "baseValue": 36.0,
+        "sdeMinMultiplier": 0.9,
+        "sdeMaxMultiplier": 1.275,
+        "minimumValue": 32.4,
+        "maximumValue": 45.9,
+        "value": 39.15
+      },
+      {
+        "attributeId": 54,
+        "baseValue": 9000.0,
+        "sdeMinMultiplier": 0.925,
+        "sdeMaxMultiplier": 1.1,
+        "minimumValue": 8325.0,
+        "maximumValue": 9900.0,
+        "value": 9112.5
+      }
+    ]
+  },
+  {
+    "official": {
+      "_key": 85644,
+      "attributeIDs": [
+        {
+          "_key": 6,
+          "max": 2.25,
+          "min": 0.95
+        },
+        {
+          "_key": 50,
+          "max": 1.35,
+          "min": 0.825
+        },
+        {
+          "_key": 54,
+          "max": 1.175,
+          "min": 0.85
+        }
+      ],
+      "inputOutputMapping": [
+        {
+          "applicableTypes": [
+            447,
+            5439,
+            5441,
+            5443,
+            5445,
+            448,
+            14256,
+            14258,
+            14260,
+            14252,
+            14254,
+            41061,
+            28518,
+            15433,
+            21512,
+            15887,
+            15893
+          ],
+          "resultingType": 47732
+        }
+      ]
+    },
+    "legacy": {
+      "baseTypeId": 448,
+      "resultTypeId": 47732,
+      "mutaplasmidTypeId": 85644,
+      "source": {
+        "table": "dynamicItemAttributes",
+        "id": 85644,
+        "line": 330,
+        "buildNumber": 3503375,
+        "sourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+        "tableSha256": "7544afb43effdfd40e7dafd76bc729b605ae35ba41187b9491150d77109ba7b5",
+        "compilerVersion": "sde-index-v3"
+      },
+      "indexSha256": "a73672fa5526f05d04095674b75d0d06b8763c1b0c542713b834daefee3d71da",
+      "attributes": [
+        {
+          "attributeId": 6,
+          "name": "capacitorNeed",
+          "unitId": 114,
+          "baseValue": 6,
+          "baseOrigin": "typeDogma:448:6",
+          "sdeMinMultiplier": 0.95,
+          "sdeMaxMultiplier": 2.25,
+          "minimumValue": 5.7,
+          "maximumValue": 13.5,
+          "highIsGood": false,
+          "directionSource": {
+            "table": "dogmaAttributes",
+            "id": 6,
+            "line": 4,
+            "buildNumber": 3503375,
+            "sourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+            "tableSha256": "345ad370954c713a1c9cae5272727ad9717b22ec5ae112e88a0ed03a16892170",
+            "compilerVersion": "sde-index-v3"
+          },
+          "directionPolicy": "dynamic_explicit_then_dogma_explicit_else_unknown-v1"
+        },
+        {
+          "attributeId": 50,
+          "name": "cpu",
+          "unitId": 106,
+          "baseValue": 36,
+          "baseOrigin": "typeDogma:448:50",
+          "sdeMinMultiplier": 0.825,
+          "sdeMaxMultiplier": 1.35,
+          "minimumValue": 29.7,
+          "maximumValue": 48.6,
+          "highIsGood": false,
+          "directionSource": {
+            "table": "dogmaAttributes",
+            "id": 50,
+            "line": 26,
+            "buildNumber": 3503375,
+            "sourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+            "tableSha256": "345ad370954c713a1c9cae5272727ad9717b22ec5ae112e88a0ed03a16892170",
+            "compilerVersion": "sde-index-v3"
+          },
+          "directionPolicy": "dynamic_explicit_then_dogma_explicit_else_unknown-v1"
+        },
+        {
+          "attributeId": 54,
+          "name": "maxRange",
+          "unitId": 1,
+          "baseValue": 9000,
+          "baseOrigin": "typeDogma:448:54",
+          "sdeMinMultiplier": 0.85,
+          "sdeMaxMultiplier": 1.175,
+          "minimumValue": 7650,
+          "maximumValue": 10575,
+          "highIsGood": true,
+          "directionSource": {
+            "table": "dogmaAttributes",
+            "id": 54,
+            "line": 29,
+            "buildNumber": 3503375,
+            "sourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+            "tableSha256": "345ad370954c713a1c9cae5272727ad9717b22ec5ae112e88a0ed03a16892170",
+            "compilerVersion": "sde-index-v3"
+          },
+          "directionPolicy": "dynamic_explicit_then_dogma_explicit_else_unknown-v1"
+        }
+      ],
+      "ruleVersion": "native-mutated-instance-v2",
+      "nativeInstanceSupported": true,
+      "nativeInstanceAdmission": "native_instance_admitted_fitting_coverage_still_required"
+    },
+    "pyfa": [
+      {
+        "attributeId": 6,
+        "baseValue": 6.0,
+        "sdeMinMultiplier": 0.95,
+        "sdeMaxMultiplier": 2.25,
+        "minimumValue": 5.699999999999999,
+        "maximumValue": 13.5,
+        "value": 9.6
+      },
+      {
+        "attributeId": 50,
+        "baseValue": 36.0,
+        "sdeMinMultiplier": 0.825,
+        "sdeMaxMultiplier": 1.35,
+        "minimumValue": 29.7,
+        "maximumValue": 48.6,
+        "value": 39.15
+      },
+      {
+        "attributeId": 54,
+        "baseValue": 9000.0,
+        "sdeMinMultiplier": 0.85,
+        "sdeMaxMultiplier": 1.175,
+        "minimumValue": 7650.0,
+        "maximumValue": 10575.0,
+        "value": 9112.5
+      }
+    ]
+  },
+  {
+    "official": {
+      "_key": 85645,
+      "attributeIDs": [
+        {
+          "_key": 6,
+          "max": 2.75,
+          "min": 0.85
+        },
+        {
+          "_key": 50,
+          "max": 1.55,
+          "min": 0.75
+        },
+        {
+          "_key": 54,
+          "max": 1.25,
+          "min": 0.75
+        }
+      ],
+      "inputOutputMapping": [
+        {
+          "applicableTypes": [
+            447,
+            5439,
+            5441,
+            5443,
+            5445,
+            448,
+            14256,
+            14258,
+            14260,
+            14252,
+            14254,
+            41061,
+            28518,
+            15433,
+            21512,
+            15887,
+            15893
+          ],
+          "resultingType": 47732
+        }
+      ]
+    },
+    "legacy": {
+      "baseTypeId": 448,
+      "resultTypeId": 47732,
+      "mutaplasmidTypeId": 85645,
+      "source": {
+        "table": "dynamicItemAttributes",
+        "id": 85645,
+        "line": 331,
+        "buildNumber": 3503375,
+        "sourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+        "tableSha256": "7544afb43effdfd40e7dafd76bc729b605ae35ba41187b9491150d77109ba7b5",
+        "compilerVersion": "sde-index-v3"
+      },
+      "indexSha256": "a73672fa5526f05d04095674b75d0d06b8763c1b0c542713b834daefee3d71da",
+      "attributes": [
+        {
+          "attributeId": 6,
+          "name": "capacitorNeed",
+          "unitId": 114,
+          "baseValue": 6,
+          "baseOrigin": "typeDogma:448:6",
+          "sdeMinMultiplier": 0.85,
+          "sdeMaxMultiplier": 2.75,
+          "minimumValue": 5.1,
+          "maximumValue": 16.5,
+          "highIsGood": false,
+          "directionSource": {
+            "table": "dogmaAttributes",
+            "id": 6,
+            "line": 4,
+            "buildNumber": 3503375,
+            "sourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+            "tableSha256": "345ad370954c713a1c9cae5272727ad9717b22ec5ae112e88a0ed03a16892170",
+            "compilerVersion": "sde-index-v3"
+          },
+          "directionPolicy": "dynamic_explicit_then_dogma_explicit_else_unknown-v1"
+        },
+        {
+          "attributeId": 50,
+          "name": "cpu",
+          "unitId": 106,
+          "baseValue": 36,
+          "baseOrigin": "typeDogma:448:50",
+          "sdeMinMultiplier": 0.75,
+          "sdeMaxMultiplier": 1.55,
+          "minimumValue": 27,
+          "maximumValue": 55.8,
+          "highIsGood": false,
+          "directionSource": {
+            "table": "dogmaAttributes",
+            "id": 50,
+            "line": 26,
+            "buildNumber": 3503375,
+            "sourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+            "tableSha256": "345ad370954c713a1c9cae5272727ad9717b22ec5ae112e88a0ed03a16892170",
+            "compilerVersion": "sde-index-v3"
+          },
+          "directionPolicy": "dynamic_explicit_then_dogma_explicit_else_unknown-v1"
+        },
+        {
+          "attributeId": 54,
+          "name": "maxRange",
+          "unitId": 1,
+          "baseValue": 9000,
+          "baseOrigin": "typeDogma:448:54",
+          "sdeMinMultiplier": 0.75,
+          "sdeMaxMultiplier": 1.25,
+          "minimumValue": 6750,
+          "maximumValue": 11250,
+          "highIsGood": true,
+          "directionSource": {
+            "table": "dogmaAttributes",
+            "id": 54,
+            "line": 29,
+            "buildNumber": 3503375,
+            "sourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+            "tableSha256": "345ad370954c713a1c9cae5272727ad9717b22ec5ae112e88a0ed03a16892170",
+            "compilerVersion": "sde-index-v3"
+          },
+          "directionPolicy": "dynamic_explicit_then_dogma_explicit_else_unknown-v1"
+        }
+      ],
+      "ruleVersion": "native-mutated-instance-v2",
+      "nativeInstanceSupported": true,
+      "nativeInstanceAdmission": "native_instance_admitted_fitting_coverage_still_required"
+    },
+    "pyfa": [
+      {
+        "attributeId": 6,
+        "baseValue": 6.0,
+        "sdeMinMultiplier": 0.85,
+        "sdeMaxMultiplier": 2.75,
+        "minimumValue": 5.1,
+        "maximumValue": 16.5,
+        "value": 10.8
+      },
+      {
+        "attributeId": 50,
+        "baseValue": 36.0,
+        "sdeMinMultiplier": 0.75,
+        "sdeMaxMultiplier": 1.55,
+        "minimumValue": 27.0,
+        "maximumValue": 55.800000000000004,
+        "value": 41.400000000000006
+      },
+      {
+        "attributeId": 54,
+        "baseValue": 9000.0,
+        "sdeMinMultiplier": 0.75,
+        "sdeMaxMultiplier": 1.25,
+        "minimumValue": 6750.0,
+        "maximumValue": 11250.0,
+        "value": 9000.0
+      }
+    ]
+  },
+  {
+    "official": {
+      "_key": 85646,
+      "attributeIDs": [
+        {
+          "_key": 6,
+          "max": 1.9,
+          "min": 1.2
+        },
+        {
+          "_key": 50,
+          "max": 1.275,
+          "min": 0.9
+        },
+        {
+          "_key": 54,
+          "max": 1.1,
+          "min": 0.925
+        }
+      ],
+      "inputOutputMapping": [
+        {
+          "applicableTypes": [
+            40750,
+            40756,
+            40752,
+            40754,
+            40758,
+            40764,
+            40762,
+            14664,
+            14666,
+            14668,
+            14670
+          ],
+          "resultingType": 56303
+        }
+      ]
+    },
+    "legacy": {
+      "baseTypeId": 40758,
+      "resultTypeId": 56303,
+      "mutaplasmidTypeId": 85646,
+      "source": {
+        "table": "dynamicItemAttributes",
+        "id": 85646,
+        "line": 332,
+        "buildNumber": 3503375,
+        "sourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+        "tableSha256": "7544afb43effdfd40e7dafd76bc729b605ae35ba41187b9491150d77109ba7b5",
+        "compilerVersion": "sde-index-v3"
+      },
+      "indexSha256": "a73672fa5526f05d04095674b75d0d06b8763c1b0c542713b834daefee3d71da",
+      "attributes": [
+        {
+          "attributeId": 6,
+          "name": "capacitorNeed",
+          "unitId": 114,
+          "baseValue": 45,
+          "baseOrigin": "typeDogma:40758:6",
+          "sdeMinMultiplier": 1.2,
+          "sdeMaxMultiplier": 1.9,
+          "minimumValue": 54,
+          "maximumValue": 85.5,
+          "highIsGood": false,
+          "directionSource": {
+            "table": "dogmaAttributes",
+            "id": 6,
+            "line": 4,
+            "buildNumber": 3503375,
+            "sourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+            "tableSha256": "345ad370954c713a1c9cae5272727ad9717b22ec5ae112e88a0ed03a16892170",
+            "compilerVersion": "sde-index-v3"
+          },
+          "directionPolicy": "dynamic_explicit_then_dogma_explicit_else_unknown-v1"
+        },
+        {
+          "attributeId": 50,
+          "name": "cpu",
+          "unitId": 106,
+          "baseValue": 60,
+          "baseOrigin": "typeDogma:40758:50",
+          "sdeMinMultiplier": 0.9,
+          "sdeMaxMultiplier": 1.275,
+          "minimumValue": 54,
+          "maximumValue": 76.5,
+          "highIsGood": false,
+          "directionSource": {
+            "table": "dogmaAttributes",
+            "id": 50,
+            "line": 26,
+            "buildNumber": 3503375,
+            "sourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+            "tableSha256": "345ad370954c713a1c9cae5272727ad9717b22ec5ae112e88a0ed03a16892170",
+            "compilerVersion": "sde-index-v3"
+          },
+          "directionPolicy": "dynamic_explicit_then_dogma_explicit_else_unknown-v1"
+        },
+        {
+          "attributeId": 54,
+          "name": "maxRange",
+          "unitId": 1,
+          "baseValue": 10000,
+          "baseOrigin": "typeDogma:40758:54",
+          "sdeMinMultiplier": 0.925,
+          "sdeMaxMultiplier": 1.1,
+          "minimumValue": 9250,
+          "maximumValue": 11000,
+          "highIsGood": true,
+          "directionSource": {
+            "table": "dogmaAttributes",
+            "id": 54,
+            "line": 29,
+            "buildNumber": 3503375,
+            "sourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+            "tableSha256": "345ad370954c713a1c9cae5272727ad9717b22ec5ae112e88a0ed03a16892170",
+            "compilerVersion": "sde-index-v3"
+          },
+          "directionPolicy": "dynamic_explicit_then_dogma_explicit_else_unknown-v1"
+        }
+      ],
+      "ruleVersion": "native-mutated-instance-v2",
+      "nativeInstanceSupported": true,
+      "nativeInstanceAdmission": "native_instance_admitted_fitting_coverage_still_required"
+    },
+    "pyfa": [
+      {
+        "attributeId": 6,
+        "baseValue": 45.0,
+        "sdeMinMultiplier": 1.2,
+        "sdeMaxMultiplier": 1.9,
+        "minimumValue": 54.0,
+        "maximumValue": 85.5,
+        "value": 69.75
+      },
+      {
+        "attributeId": 50,
+        "baseValue": 60.0,
+        "sdeMinMultiplier": 0.9,
+        "sdeMaxMultiplier": 1.275,
+        "minimumValue": 54.0,
+        "maximumValue": 76.5,
+        "value": 65.25
+      },
+      {
+        "attributeId": 54,
+        "baseValue": 10000.0,
+        "sdeMinMultiplier": 0.925,
+        "sdeMaxMultiplier": 1.1,
+        "minimumValue": 9250.0,
+        "maximumValue": 11000.0,
+        "value": 10125.0
+      }
+    ]
+  },
+  {
+    "official": {
+      "_key": 85647,
+      "attributeIDs": [
+        {
+          "_key": 6,
+          "max": 2.25,
+          "min": 0.95
+        },
+        {
+          "_key": 50,
+          "max": 1.35,
+          "min": 0.825
+        },
+        {
+          "_key": 54,
+          "max": 1.175,
+          "min": 0.85
+        }
+      ],
+      "inputOutputMapping": [
+        {
+          "applicableTypes": [
+            40750,
+            40756,
+            40752,
+            40754,
+            40758,
+            40764,
+            40762,
+            14664,
+            14666,
+            14668,
+            14670
+          ],
+          "resultingType": 56303
+        }
+      ]
+    },
+    "legacy": {
+      "baseTypeId": 40758,
+      "resultTypeId": 56303,
+      "mutaplasmidTypeId": 85647,
+      "source": {
+        "table": "dynamicItemAttributes",
+        "id": 85647,
+        "line": 333,
+        "buildNumber": 3503375,
+        "sourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+        "tableSha256": "7544afb43effdfd40e7dafd76bc729b605ae35ba41187b9491150d77109ba7b5",
+        "compilerVersion": "sde-index-v3"
+      },
+      "indexSha256": "a73672fa5526f05d04095674b75d0d06b8763c1b0c542713b834daefee3d71da",
+      "attributes": [
+        {
+          "attributeId": 6,
+          "name": "capacitorNeed",
+          "unitId": 114,
+          "baseValue": 45,
+          "baseOrigin": "typeDogma:40758:6",
+          "sdeMinMultiplier": 0.95,
+          "sdeMaxMultiplier": 2.25,
+          "minimumValue": 42.75,
+          "maximumValue": 101.25,
+          "highIsGood": false,
+          "directionSource": {
+            "table": "dogmaAttributes",
+            "id": 6,
+            "line": 4,
+            "buildNumber": 3503375,
+            "sourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+            "tableSha256": "345ad370954c713a1c9cae5272727ad9717b22ec5ae112e88a0ed03a16892170",
+            "compilerVersion": "sde-index-v3"
+          },
+          "directionPolicy": "dynamic_explicit_then_dogma_explicit_else_unknown-v1"
+        },
+        {
+          "attributeId": 50,
+          "name": "cpu",
+          "unitId": 106,
+          "baseValue": 60,
+          "baseOrigin": "typeDogma:40758:50",
+          "sdeMinMultiplier": 0.825,
+          "sdeMaxMultiplier": 1.35,
+          "minimumValue": 49.5,
+          "maximumValue": 81,
+          "highIsGood": false,
+          "directionSource": {
+            "table": "dogmaAttributes",
+            "id": 50,
+            "line": 26,
+            "buildNumber": 3503375,
+            "sourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+            "tableSha256": "345ad370954c713a1c9cae5272727ad9717b22ec5ae112e88a0ed03a16892170",
+            "compilerVersion": "sde-index-v3"
+          },
+          "directionPolicy": "dynamic_explicit_then_dogma_explicit_else_unknown-v1"
+        },
+        {
+          "attributeId": 54,
+          "name": "maxRange",
+          "unitId": 1,
+          "baseValue": 10000,
+          "baseOrigin": "typeDogma:40758:54",
+          "sdeMinMultiplier": 0.85,
+          "sdeMaxMultiplier": 1.175,
+          "minimumValue": 8500,
+          "maximumValue": 11750,
+          "highIsGood": true,
+          "directionSource": {
+            "table": "dogmaAttributes",
+            "id": 54,
+            "line": 29,
+            "buildNumber": 3503375,
+            "sourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+            "tableSha256": "345ad370954c713a1c9cae5272727ad9717b22ec5ae112e88a0ed03a16892170",
+            "compilerVersion": "sde-index-v3"
+          },
+          "directionPolicy": "dynamic_explicit_then_dogma_explicit_else_unknown-v1"
+        }
+      ],
+      "ruleVersion": "native-mutated-instance-v2",
+      "nativeInstanceSupported": true,
+      "nativeInstanceAdmission": "native_instance_admitted_fitting_coverage_still_required"
+    },
+    "pyfa": [
+      {
+        "attributeId": 6,
+        "baseValue": 45.0,
+        "sdeMinMultiplier": 0.95,
+        "sdeMaxMultiplier": 2.25,
+        "minimumValue": 42.75,
+        "maximumValue": 101.25,
+        "value": 72.0
+      },
+      {
+        "attributeId": 50,
+        "baseValue": 60.0,
+        "sdeMinMultiplier": 0.825,
+        "sdeMaxMultiplier": 1.35,
+        "minimumValue": 49.5,
+        "maximumValue": 81.0,
+        "value": 65.25
+      },
+      {
+        "attributeId": 54,
+        "baseValue": 10000.0,
+        "sdeMinMultiplier": 0.85,
+        "sdeMaxMultiplier": 1.175,
+        "minimumValue": 8500.0,
+        "maximumValue": 11750.0,
+        "value": 10125.0
+      }
+    ]
+  },
+  {
+    "official": {
+      "_key": 85648,
+      "attributeIDs": [
+        {
+          "_key": 6,
+          "max": 2.75,
+          "min": 0.85
+        },
+        {
+          "_key": 50,
+          "max": 1.55,
+          "min": 0.75
+        },
+        {
+          "_key": 54,
+          "max": 1.25,
+          "min": 0.75
+        }
+      ],
+      "inputOutputMapping": [
+        {
+          "applicableTypes": [
+            40750,
+            40756,
+            40752,
+            40754,
+            40758,
+            40764,
+            40762,
+            14664,
+            14666,
+            14668,
+            14670
+          ],
+          "resultingType": 56303
+        }
+      ]
+    },
+    "legacy": {
+      "baseTypeId": 40758,
+      "resultTypeId": 56303,
+      "mutaplasmidTypeId": 85648,
+      "source": {
+        "table": "dynamicItemAttributes",
+        "id": 85648,
+        "line": 334,
+        "buildNumber": 3503375,
+        "sourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+        "tableSha256": "7544afb43effdfd40e7dafd76bc729b605ae35ba41187b9491150d77109ba7b5",
+        "compilerVersion": "sde-index-v3"
+      },
+      "indexSha256": "a73672fa5526f05d04095674b75d0d06b8763c1b0c542713b834daefee3d71da",
+      "attributes": [
+        {
+          "attributeId": 6,
+          "name": "capacitorNeed",
+          "unitId": 114,
+          "baseValue": 45,
+          "baseOrigin": "typeDogma:40758:6",
+          "sdeMinMultiplier": 0.85,
+          "sdeMaxMultiplier": 2.75,
+          "minimumValue": 38.25,
+          "maximumValue": 123.75,
+          "highIsGood": false,
+          "directionSource": {
+            "table": "dogmaAttributes",
+            "id": 6,
+            "line": 4,
+            "buildNumber": 3503375,
+            "sourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+            "tableSha256": "345ad370954c713a1c9cae5272727ad9717b22ec5ae112e88a0ed03a16892170",
+            "compilerVersion": "sde-index-v3"
+          },
+          "directionPolicy": "dynamic_explicit_then_dogma_explicit_else_unknown-v1"
+        },
+        {
+          "attributeId": 50,
+          "name": "cpu",
+          "unitId": 106,
+          "baseValue": 60,
+          "baseOrigin": "typeDogma:40758:50",
+          "sdeMinMultiplier": 0.75,
+          "sdeMaxMultiplier": 1.55,
+          "minimumValue": 45,
+          "maximumValue": 93,
+          "highIsGood": false,
+          "directionSource": {
+            "table": "dogmaAttributes",
+            "id": 50,
+            "line": 26,
+            "buildNumber": 3503375,
+            "sourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+            "tableSha256": "345ad370954c713a1c9cae5272727ad9717b22ec5ae112e88a0ed03a16892170",
+            "compilerVersion": "sde-index-v3"
+          },
+          "directionPolicy": "dynamic_explicit_then_dogma_explicit_else_unknown-v1"
+        },
+        {
+          "attributeId": 54,
+          "name": "maxRange",
+          "unitId": 1,
+          "baseValue": 10000,
+          "baseOrigin": "typeDogma:40758:54",
+          "sdeMinMultiplier": 0.75,
+          "sdeMaxMultiplier": 1.25,
+          "minimumValue": 7500,
+          "maximumValue": 12500,
+          "highIsGood": true,
+          "directionSource": {
+            "table": "dogmaAttributes",
+            "id": 54,
+            "line": 29,
+            "buildNumber": 3503375,
+            "sourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+            "tableSha256": "345ad370954c713a1c9cae5272727ad9717b22ec5ae112e88a0ed03a16892170",
+            "compilerVersion": "sde-index-v3"
+          },
+          "directionPolicy": "dynamic_explicit_then_dogma_explicit_else_unknown-v1"
+        }
+      ],
+      "ruleVersion": "native-mutated-instance-v2",
+      "nativeInstanceSupported": true,
+      "nativeInstanceAdmission": "native_instance_admitted_fitting_coverage_still_required"
+    },
+    "pyfa": [
+      {
+        "attributeId": 6,
+        "baseValue": 45.0,
+        "sdeMinMultiplier": 0.85,
+        "sdeMaxMultiplier": 2.75,
+        "minimumValue": 38.25,
+        "maximumValue": 123.75,
+        "value": 81.0
+      },
+      {
+        "attributeId": 50,
+        "baseValue": 60.0,
+        "sdeMinMultiplier": 0.75,
+        "sdeMaxMultiplier": 1.55,
+        "minimumValue": 45.0,
+        "maximumValue": 93.0,
+        "value": 69.0
+      },
+      {
+        "attributeId": 54,
+        "baseValue": 10000.0,
+        "sdeMinMultiplier": 0.75,
+        "sdeMaxMultiplier": 1.25,
+        "minimumValue": 7500.0,
+        "maximumValue": 12500.0,
+        "value": 10000.0
+      }
+    ]
+  }
+]

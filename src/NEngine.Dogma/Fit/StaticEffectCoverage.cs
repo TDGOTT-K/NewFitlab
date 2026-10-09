@@ -68,6 +68,24 @@ public static class StaticEffectCoverage
             return EffectCoverageStatus.NoStaticAttributeEffect;
         }
 
+        // #170 decision6072106214: retain all five recipient rules for later C7, not source fitting.
+        if (effect.EffectId == 5934)
+        {
+            reason = "SDE 3503375 warpScrambleBlockMWDWithNPCEffect has five recipient rules: "
+                + "targetID 105 -> 104 ModAdd, skill3454 1350 -> 1349 ModAdd, 1470 -> 1470 PostAssignment "
+                + "and EffectStopper 6441/6442; complete 30-bearer audit retains 28 published default "
+                + "group52 modules; unchanged Pyfa Effect5934 returns outside projected context, "
+                + "while frozen legacy validates/projects all five rules without source writes; "
+                + "genuine online/active conventional, named/storyline, faction, heavy/officer, "
+                + "Keres/Garmur and both native bound Abyssal controls preserve fitted source values; "
+                + "all twelve official dynamic mappings and complete legal rolls use unchanged real APIs; "
+                + "source bonuses remain independent generic effects 1410/3367/3371/4620/3174; "
+                + "Pyfa omits 1470 assignment and explicit stoppers: adopt complete SDE/legacy target set "
+                + "at medium confidence; recipient warp/MWD/MJD/MJFG/fighter stopping and lifecycle "
+                + "remain unimplemented C7, with no static source write or admission expansion";
+            return EffectCoverageStatus.NoStaticAttributeEffect;
+        }
+
         foreach (var modifier in data.Modifiers(effect))
         {
             if (modifier.Func == ModifierFunc.EffectStopper) continue;

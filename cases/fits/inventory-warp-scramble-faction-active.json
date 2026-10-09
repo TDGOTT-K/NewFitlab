@@ -1,0 +1,9 @@
+{
+  "id": "inventory-warp-scramble-faction-active",
+  "source": "issue #170 effect5934 source control; no recipient",
+  "eft": "[Garmur, Warp scramble source control]\nDomination Warp Scrambler",
+  "skills": "all5",
+  "states": {
+    "med:0": "active"
+  }
+}

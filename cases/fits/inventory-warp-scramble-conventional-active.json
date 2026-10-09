@@ -1,0 +1,9 @@
+{
+  "id": "inventory-warp-scramble-conventional-active",
+  "source": "issue #170 effect5934 source control; no recipient",
+  "eft": "[Rifter, Warp scramble source control]\nWarp Scrambler I",
+  "skills": "all5",
+  "states": {
+    "med:0": "active"
+  }
+}
