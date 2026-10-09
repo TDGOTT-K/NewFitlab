@@ -52,6 +52,7 @@ public sealed class StaticEffectCoverageTests
     [InlineData(6753, EffectCoverageStatus.Unimplemented)]
     [InlineData(9, EffectCoverageStatus.NoStaticAttributeEffect)] // #151 pinned dispatch and paired captures.
     [InlineData(263, EffectCoverageStatus.NoStaticAttributeEffect)]
+    [InlineData(1086, EffectCoverageStatus.NoStaticAttributeEffect)] // #165 POS whole-effect boundary.
     [InlineData(6188, EffectCoverageStatus.NoStaticAttributeEffect)] // #156 source-fit paired captures.
     [InlineData(6186, EffectCoverageStatus.NoStaticAttributeEffect)]
     [InlineData(39, EffectCoverageStatus.NoStaticAttributeEffect)] // #169 includes native Abyssal source captures.
@@ -113,6 +114,34 @@ public sealed class StaticEffectCoverageTests
         Assert.Contains(27777, entry.TypeIds);
         Assert.Contains("paired captures remain unsupported", entry.Reason);
         Assert.Contains("crystal/ammunition effects", entry.Reason);
+    }
+
+    [Fact]
+    public void ProjectileFiredForEntitiesRetainsAllPublishedStarbaseBearers()
+    {
+        var entry = Assert.Single(EffectCoverage.Generate(Shared.Data), e => e.EffectId == 1086);
+        Assert.Equal((EffectCoverageCategory.Runtime, EffectCoverageStatus.NoStaticAttributeEffect, 36),
+            (entry.Category, entry.Status, entry.TypeIds.Count));
+        int[] expected = [16631, 16688, 16689, 16690, 16691, 16692, 17402, 17403, 17404, 17770, 17771, 17772,
+            27542, 27544, 27545, 27547, 27554, 27556, 27557, 27559, 27613, 27615, 27616, 27618, 27619, 27621,
+            27622, 27624, 27644, 27646, 27647, 27649, 27650, 27652, 27653, 27655];
+        Assert.Equal(expected, entry.TypeIds);
+        var bearers = Shared.Data.Types.ToArray().Where(t => Shared.Data.TypeEffects(t).ToArray()
+            .Any(e => e.EffectId == 1086)).OrderBy(t => t.TypeId).ToArray();
+        Assert.Equal(expected, bearers.Select(t => t.TypeId)); // No published/category filter.
+        Assert.All(bearers, t => Assert.True(t.Published && t.CategoryId == 23 && t.GroupId is 426 or 449));
+        Assert.All(bearers, t => Assert.True(Assert.Single(Shared.Data.TypeEffects(t).ToArray(),
+            e => e.EffectId == 1086).IsDefault));
+        var effect = Shared.Data.Effect(1086);
+        Assert.True(Shared.Data.Modifiers(effect).IsEmpty);
+        Assert.Equal((6, 51, 54, 158, 160), (effect.DischargeAttributeId, effect.DurationAttributeId,
+            effect.RangeAttributeId, effect.FalloffAttributeId, effect.TrackingSpeedAttributeId));
+        Assert.Contains("medium confidence", entry.Reason);
+        Assert.Contains("unsupported POS capture boundary", entry.Reason);
+        Assert.Contains("not evidence of base or final values", entry.Reason);
+        foreach (var id in new[] { 1133, 1134, 1137, 1152, 596, 804 })
+            Assert.Equal(EffectCoverageCategory.Generic,
+                EffectCoverage.Classify(Shared.Data, Shared.Data.Effect(id), out _));
     }
 
     [Fact]
