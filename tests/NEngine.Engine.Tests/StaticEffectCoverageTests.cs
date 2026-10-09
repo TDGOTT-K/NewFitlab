@@ -58,6 +58,7 @@ public sealed class StaticEffectCoverageTests
     [InlineData(39, EffectCoverageStatus.NoStaticAttributeEffect)] // #169 includes native Abyssal source captures.
     [InlineData(6428, EffectCoverageStatus.NoStaticAttributeEffect)] // #189 genuine whole-family source controls.
     [InlineData(6423, EffectCoverageStatus.NoStaticAttributeEffect)] // #192 complete genuine source controls.
+    [InlineData(6425, EffectCoverageStatus.NoStaticAttributeEffect)] // #186 source/runtime precision decision.
     [InlineData(67, EffectCoverageStatus.NoStaticAttributeEffect)] // #166 evidenced reload/source boundary.
     [InlineData(6470, EffectCoverageStatus.NoStaticAttributeEffect)] // #155 ship controls; batteries uncapturable.
     [InlineData(5934, EffectCoverageStatus.NoStaticAttributeEffect)] // #170 native source evidence and decision.
