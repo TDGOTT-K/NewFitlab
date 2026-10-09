@@ -5551,8 +5551,7 @@
   },
   "freshFrozenBuildVerification": {
     "commit": "53ac75391ce1673a2fb591e676a351d10ef51c26",
-    "coreDllSha256": "25d9371c39bf0b1616895dc367ae68e3f97df51c358bf35cc9e75eb9c263e8eb",
-    "rawDirectory": "D:\\AI\\GPT6\\N号引擎-维护-0.201-r45\\artifacts\\sensor-source-rebuild-mezu748c",
+    "coreDllSha256": "36fb8b6ad4bb63481198bbd001dcf8d17d3211c2f5a050ca1eb6f910a8296263",
     "cases": {
       "remote-sensor-source-1963-online": "6b9897d854f9d17bace33e87ff84e96a35761a7b46918dbf1ffcfe8fd41f1276",
       "remote-sensor-source-1963-active": "de6c5a145b6a230f5a9423dbfc2751bfc8ef3ac3d7238e7c8559e821a966a35f",
