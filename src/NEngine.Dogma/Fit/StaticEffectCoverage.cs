@@ -137,6 +137,20 @@ public static class StaticEffectCoverage
                 + "unimplemented C7, and the source cycle is not a recipient jam duration";
             return EffectCoverageStatus.NoStaticAttributeEffect;
         }
+        // #155: ship controls establish source-only parameters; category-23 batteries remain uncapturable.
+        if (effect.EffectId == 6470)
+        {
+            reason = "SDE 3503375 remoteECMFalloff has no modifierInfo; discharge 6, duration 73, range 54, "
+                + "falloff 2044 and recipient resistance 2253 bind ECM activation and target inputs, not source "
+                + "attribute writes; 60 bearers include 43 published group201 ship ECM modules, 12 published "
+                + "category23/group439 batteries and five unpublished modules, all with 6470 as default; "
+                + "paired online/active controls across five fitted ship ECMs preserve strength, range, falloff, "
+                + "cycle and cost while Pyfa Effect6470 and frozen legacy EveEcm only project recipient ECM; "
+                + "installation/online, generic source bonuses and overload remain separate effects; battery fits "
+                + "are rejected by both reference admission paths, so no battery pair is claimed; recipient ECM "
+                + "delivery, probability, locks, timing and battery lifecycle remain unimplemented C7/runtime";
+            return EffectCoverageStatus.NoStaticAttributeEffect;
+        }
         // #156: complete pinned records, actual source/projected dispatch and paired static captures.
         if (effect.EffectId is 6188 or 6186)
         {
