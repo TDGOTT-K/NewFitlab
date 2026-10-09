@@ -1,0 +1,3265 @@
+{
+  "generator": {
+    "tool": "legacy",
+    "version": "53ac75391ce1673a2fb591e676a351d10ef51c26",
+    "data": "3503375",
+    "coreDllSha256": "b1aa1dc355c0912f0d31cd06b40312592624e561edcd5083abb03ca4292be1a5",
+    "sourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+    "reactiveArmorMode": "initial"
+  },
+  "input": {
+    "inventory": null,
+    "schemaVersion": 1,
+    "id": "inventory-warp-scramble-named-active",
+    "buildNumber": 3503375,
+    "name": "Warp scramble source control",
+    "tags": [],
+    "shipTypeId": 587,
+    "tacticalModeTypeId": null,
+    "omittedSkills": "untrained",
+    "skills": {
+      "2403": 5,
+      "2406": 5,
+      "2495": 5,
+      "2505": 5,
+      "3184": 5,
+      "3300": 5,
+      "3301": 5,
+      "3302": 5,
+      "3303": 5,
+      "3304": 5,
+      "3305": 5,
+      "3306": 5,
+      "3307": 5,
+      "3308": 5,
+      "3309": 5,
+      "3310": 5,
+      "3311": 5,
+      "3312": 5,
+      "3315": 5,
+      "3316": 5,
+      "3317": 5,
+      "3318": 5,
+      "3319": 5,
+      "3320": 5,
+      "3321": 5,
+      "3322": 5,
+      "3323": 5,
+      "3324": 5,
+      "3325": 5,
+      "3326": 5,
+      "3327": 5,
+      "3328": 5,
+      "3329": 5,
+      "3330": 5,
+      "3331": 5,
+      "3332": 5,
+      "3333": 5,
+      "3334": 5,
+      "3335": 5,
+      "3336": 5,
+      "3337": 5,
+      "3338": 5,
+      "3339": 5,
+      "3340": 5,
+      "3341": 5,
+      "3342": 5,
+      "3343": 5,
+      "3344": 5,
+      "3345": 5,
+      "3346": 5,
+      "3347": 5,
+      "3348": 5,
+      "3349": 5,
+      "3350": 5,
+      "3351": 5,
+      "3352": 5,
+      "3354": 5,
+      "3355": 5,
+      "3356": 5,
+      "3357": 5,
+      "3358": 5,
+      "3359": 5,
+      "3361": 5,
+      "3363": 5,
+      "3368": 5,
+      "3373": 5,
+      "3380": 5,
+      "3385": 5,
+      "3386": 5,
+      "3387": 5,
+      "3388": 5,
+      "3389": 5,
+      "3392": 5,
+      "3393": 5,
+      "3394": 5,
+      "3395": 5,
+      "3396": 5,
+      "3397": 5,
+      "3398": 5,
+      "3400": 5,
+      "3402": 5,
+      "3403": 5,
+      "3405": 5,
+      "3406": 5,
+      "3408": 5,
+      "3409": 5,
+      "3410": 5,
+      "3411": 5,
+      "3412": 5,
+      "3413": 5,
+      "3416": 5,
+      "3417": 5,
+      "3418": 5,
+      "3419": 5,
+      "3420": 5,
+      "3421": 5,
+      "3422": 5,
+      "3423": 5,
+      "3424": 5,
+      "3425": 5,
+      "3426": 5,
+      "3427": 5,
+      "3428": 5,
+      "3429": 5,
+      "3430": 5,
+      "3431": 5,
+      "3432": 5,
+      "3433": 5,
+      "3434": 5,
+      "3435": 5,
+      "3436": 5,
+      "3437": 5,
+      "3438": 5,
+      "3439": 5,
+      "3440": 5,
+      "3441": 5,
+      "3442": 5,
+      "3443": 5,
+      "3444": 5,
+      "3446": 5,
+      "3447": 5,
+      "3449": 5,
+      "3450": 5,
+      "3451": 5,
+      "3452": 5,
+      "3453": 5,
+      "3454": 5,
+      "3455": 5,
+      "3456": 5,
+      "3551": 5,
+      "3731": 5,
+      "3732": 5,
+      "3893": 5,
+      "3894": 5,
+      "3895": 5,
+      "4385": 5,
+      "4411": 5,
+      "11082": 5,
+      "11083": 5,
+      "11084": 5,
+      "11207": 5,
+      "11395": 5,
+      "11433": 5,
+      "11441": 5,
+      "11442": 5,
+      "11443": 5,
+      "11444": 5,
+      "11445": 5,
+      "11446": 5,
+      "11447": 5,
+      "11448": 5,
+      "11449": 5,
+      "11450": 5,
+      "11451": 5,
+      "11452": 5,
+      "11453": 5,
+      "11454": 5,
+      "11455": 5,
+      "11487": 5,
+      "11529": 5,
+      "11566": 5,
+      "11569": 5,
+      "11572": 5,
+      "11574": 5,
+      "11579": 5,
+      "11584": 5,
+      "12092": 5,
+      "12093": 5,
+      "12095": 5,
+      "12096": 5,
+      "12098": 5,
+      "12179": 5,
+      "12189": 5,
+      "12196": 5,
+      "12201": 5,
+      "12202": 5,
+      "12203": 5,
+      "12204": 5,
+      "12205": 5,
+      "12206": 5,
+      "12207": 5,
+      "12208": 5,
+      "12209": 5,
+      "12210": 5,
+      "12211": 5,
+      "12212": 5,
+      "12213": 5,
+      "12214": 5,
+      "12215": 5,
+      "12241": 5,
+      "12305": 5,
+      "12365": 5,
+      "12366": 5,
+      "12367": 5,
+      "12441": 5,
+      "12442": 5,
+      "12484": 5,
+      "12485": 5,
+      "12486": 5,
+      "12487": 5,
+      "13278": 5,
+      "13279": 5,
+      "16069": 5,
+      "16281": 5,
+      "16591": 5,
+      "16594": 5,
+      "16595": 5,
+      "16596": 5,
+      "16597": 5,
+      "16598": 5,
+      "16622": 5,
+      "17940": 5,
+      "18025": 5,
+      "18580": 5,
+      "19719": 5,
+      "19759": 5,
+      "19760": 5,
+      "19761": 5,
+      "19766": 5,
+      "19767": 5,
+      "19921": 5,
+      "19922": 5,
+      "20209": 5,
+      "20210": 5,
+      "20211": 5,
+      "20212": 5,
+      "20213": 5,
+      "20312": 5,
+      "20314": 5,
+      "20315": 5,
+      "20327": 5,
+      "20342": 5,
+      "20433": 5,
+      "20494": 5,
+      "20495": 5,
+      "20524": 5,
+      "20525": 5,
+      "20526": 5,
+      "20527": 5,
+      "20528": 5,
+      "20530": 5,
+      "20531": 5,
+      "20532": 5,
+      "20533": 5,
+      "21059": 5,
+      "21071": 5,
+      "21603": 5,
+      "21610": 5,
+      "21611": 5,
+      "21666": 5,
+      "21667": 5,
+      "21668": 5,
+      "21718": 5,
+      "21789": 5,
+      "21790": 5,
+      "21791": 5,
+      "21802": 5,
+      "21803": 5,
+      "22043": 5,
+      "22242": 5,
+      "22536": 5,
+      "22541": 5,
+      "22551": 5,
+      "22552": 5,
+      "22578": 5,
+      "22761": 5,
+      "22806": 5,
+      "22807": 5,
+      "22808": 5,
+      "22809": 5,
+      "23069": 5,
+      "23087": 5,
+      "23121": 5,
+      "23123": 5,
+      "23124": 5,
+      "23566": 5,
+      "23594": 5,
+      "23606": 5,
+      "23618": 5,
+      "23950": 5,
+      "24241": 5,
+      "24242": 5,
+      "24268": 5,
+      "24270": 5,
+      "24311": 5,
+      "24312": 5,
+      "24313": 5,
+      "24314": 5,
+      "24562": 5,
+      "24563": 5,
+      "24568": 5,
+      "24571": 5,
+      "24572": 5,
+      "24606": 5,
+      "24613": 5,
+      "24624": 5,
+      "24625": 5,
+      "24764": 5,
+      "25233": 5,
+      "25235": 5,
+      "25530": 5,
+      "25538": 5,
+      "25544": 5,
+      "25718": 5,
+      "25719": 5,
+      "25739": 5,
+      "25810": 5,
+      "25811": 5,
+      "25863": 5,
+      "26224": 5,
+      "26252": 5,
+      "26253": 5,
+      "26254": 5,
+      "26255": 5,
+      "26256": 5,
+      "26257": 5,
+      "26258": 5,
+      "26259": 5,
+      "26260": 5,
+      "26261": 5,
+      "27902": 5,
+      "27906": 5,
+      "27911": 5,
+      "27936": 5,
+      "28073": 5,
+      "28164": 5,
+      "28374": 5,
+      "28585": 5,
+      "28609": 5,
+      "28615": 5,
+      "28656": 5,
+      "28667": 5,
+      "28879": 5,
+      "28880": 5,
+      "29029": 5,
+      "29637": 5,
+      "30324": 5,
+      "30325": 5,
+      "30327": 5,
+      "30532": 5,
+      "30537": 5,
+      "30538": 5,
+      "30539": 5,
+      "30540": 5,
+      "30544": 5,
+      "30545": 5,
+      "30546": 5,
+      "30547": 5,
+      "30548": 5,
+      "30549": 5,
+      "30550": 5,
+      "30551": 5,
+      "30552": 5,
+      "30553": 5,
+      "30554": 5,
+      "30650": 5,
+      "30651": 5,
+      "30652": 5,
+      "30653": 5,
+      "30788": 5,
+      "32339": 5,
+      "32435": 5,
+      "32797": 5,
+      "32918": 5,
+      "32999": 5,
+      "33000": 5,
+      "33001": 5,
+      "33002": 5,
+      "33078": 5,
+      "33091": 5,
+      "33092": 5,
+      "33093": 5,
+      "33094": 5,
+      "33095": 5,
+      "33096": 5,
+      "33097": 5,
+      "33098": 5,
+      "33399": 5,
+      "33407": 5,
+      "33467": 5,
+      "33699": 5,
+      "33856": 5,
+      "34327": 5,
+      "34390": 5,
+      "34533": 5,
+      "35680": 5,
+      "35685": 5,
+      "37615": 5,
+      "37796": 5,
+      "37797": 5,
+      "37798": 5,
+      "37799": 5,
+      "40328": 5,
+      "40572": 5,
+      "40573": 5,
+      "41403": 5,
+      "41404": 5,
+      "41405": 5,
+      "41406": 5,
+      "41407": 5,
+      "41408": 5,
+      "41409": 5,
+      "41410": 5,
+      "41537": 5,
+      "43702": 5,
+      "43703": 5,
+      "43728": 5,
+      "44067": 5,
+      "45746": 5,
+      "45748": 5,
+      "45749": 5,
+      "45750": 5,
+      "46152": 5,
+      "46153": 5,
+      "46154": 5,
+      "46155": 5,
+      "46156": 5,
+      "47445": 5,
+      "47867": 5,
+      "47868": 5,
+      "47869": 5,
+      "47870": 5,
+      "47871": 5,
+      "47872": 5,
+      "47873": 5,
+      "47874": 5,
+      "47875": 5,
+      "49742": 5,
+      "49743": 5,
+      "52307": 5,
+      "52308": 5,
+      "52997": 5,
+      "52998": 5,
+      "54794": 5,
+      "54826": 5,
+      "54827": 5,
+      "54828": 5,
+      "54829": 5,
+      "54840": 5,
+      "54841": 5,
+      "55025": 5,
+      "55031": 5,
+      "55032": 5,
+      "55033": 5,
+      "55034": 5,
+      "55035": 5,
+      "55511": 5,
+      "57164": 5,
+      "57317": 5,
+      "57318": 5,
+      "58956": 5,
+      "60377": 5,
+      "60378": 5,
+      "60379": 5,
+      "60380": 5,
+      "60381": 5,
+      "60515": 5,
+      "62450": 5,
+      "62451": 5,
+      "62452": 5,
+      "62453": 5,
+      "73910": 5,
+      "73912": 5,
+      "77725": 5,
+      "77738": 5,
+      "77739": 5,
+      "81032": 5,
+      "81044": 5,
+      "81050": 5,
+      "81364": 5,
+      "81365": 5,
+      "81366": 5,
+      "81367": 5,
+      "81368": 5,
+      "81369": 5,
+      "81370": 5,
+      "81371": 5,
+      "81372": 5,
+      "81373": 5,
+      "81374": 5,
+      "81375": 5,
+      "81377": 5,
+      "81896": 5,
+      "83094": 5,
+      "83464": 5,
+      "84217": 5,
+      "84218": 5,
+      "84220": 5,
+      "85233": 5,
+      "86260": 5,
+      "86261": 5,
+      "86262": 5,
+      "86263": 5,
+      "86264": 5,
+      "88377": 5,
+      "89241": 5,
+      "89609": 5,
+      "89610": 5,
+      "89611": 5,
+      "89689": 5,
+      "90040": 5,
+      "90398": 5,
+      "90727": 5,
+      "90728": 5,
+      "91017": 5,
+      "92397": 5,
+      "92398": 5,
+      "92399": 5,
+      "92400": 5,
+      "92541": 5,
+      "93983": 5
+    },
+    "items": [
+      {
+        "mutation": null,
+        "id": "eft-2",
+        "typeId": 5439,
+        "chargeTypeId": null,
+        "slotIndex": 0,
+        "online": true,
+        "active": true,
+        "overheated": false
+      }
+    ],
+    "subsystems": [],
+    "drones": [],
+    "fighters": [],
+    "implants": [],
+    "boosters": []
+  },
+  "analysis": {
+    "staticCoverageComplete": true,
+    "errors": [],
+    "warnings": [],
+    "coverage": [
+      {
+        "sourceId": "module.eft-2",
+        "effectId": 13,
+        "name": "medPower",
+        "status": "installation_marker",
+        "reason": null,
+        "matchedTargets": null
+      },
+      {
+        "sourceId": "module.eft-2",
+        "effectId": 16,
+        "name": "online",
+        "status": "installation_marker",
+        "reason": null,
+        "matchedTargets": null
+      },
+      {
+        "sourceId": "module.eft-2",
+        "effectId": 3174,
+        "name": "overloadSelfRangeBonus",
+        "status": "inactive_state",
+        "reason": null,
+        "matchedTargets": null
+      },
+      {
+        "sourceId": "module.eft-2",
+        "effectId": 5934,
+        "name": "warpScrambleBlockMWDWithNPCEffect",
+        "status": "outside_static_projection",
+        "reason": "Verified warp disruption source and target rules; warp state, immunity and propulsion stopping require runtime adapters.",
+        "matchedTargets": null
+      },
+      {
+        "sourceId": "skill.3435",
+        "effectId": 1410,
+        "name": "propulsionSkillCapNeedBonusSkillLevel",
+        "status": "applied_static",
+        "reason": null,
+        "matchedTargets": 1
+      }
+    ],
+    "warpDisruption": {
+      "eft-2": {
+        "instanceId": "eft-2",
+        "typeId": 5439,
+        "effectId": 5934,
+        "kind": "warpScrambler",
+        "active": true,
+        "overheated": false,
+        "cycleSeconds": 5,
+        "capacitorPerCycle": 1.5,
+        "optimalMeters": 7500,
+        "strength": 2,
+        "activationBlockStrength": 1,
+        "targetVelocityMultiplier": 1,
+        "targetRules": [
+          {
+            "domain": "targetID",
+            "function": "ItemModifier",
+            "sourceAttribute": 105,
+            "targetAttribute": 104,
+            "operation": 2,
+            "requiredSkillType": null,
+            "stoppedEffect": null
+          },
+          {
+            "domain": "targetID",
+            "function": "LocationRequiredSkillModifier",
+            "sourceAttribute": 1350,
+            "targetAttribute": 1349,
+            "operation": 2,
+            "requiredSkillType": 3454,
+            "stoppedEffect": null
+          },
+          {
+            "domain": "targetID",
+            "function": "ItemModifier",
+            "sourceAttribute": 1470,
+            "targetAttribute": 1470,
+            "operation": 7,
+            "requiredSkillType": null,
+            "stoppedEffect": null
+          },
+          {
+            "domain": "target",
+            "function": "EffectStopper",
+            "sourceAttribute": null,
+            "targetAttribute": null,
+            "operation": null,
+            "requiredSkillType": null,
+            "stoppedEffect": 6441
+          },
+          {
+            "domain": "target",
+            "function": "EffectStopper",
+            "sourceAttribute": null,
+            "targetAttribute": null,
+            "operation": null,
+            "requiredSkillType": null,
+            "stoppedEffect": 6442
+          }
+        ],
+        "stoppedEffects": [
+          {
+            "effectId": 6441,
+            "name": "fighterAbilityMicroWarpDrive",
+            "durationAttribute": 2157,
+            "rangeAttribute": null
+          },
+          {
+            "effectId": 6442,
+            "name": "fighterAbilityMicroJumpDrive",
+            "durationAttribute": 2155,
+            "rangeAttribute": 2154
+          }
+        ],
+        "attributeKeys": [
+          "module.eft-2/73",
+          "module.eft-2/6",
+          "module.eft-2/54",
+          "module.eft-2/105",
+          "module.eft-2/1350",
+          "module.eft-2/1470"
+        ],
+        "ruleVersion": "eve-warp-disruption-input-v5",
+        "runtimeSupported": true,
+        "scope": "verified_complete_rules_experimental_maintained_lifecycle_native_ship_or_bound_bare_fighter_receivers"
+      }
+    },
+    "mutations": {},
+    "metricReadouts": {
+      "ruleVersion": "fit-metric-readouts-v21",
+      "scope": "named_ship_resource_sensor_receiver_motion_nanite_repair_injector_weapon_smartbomb_drone_and_drone_defense_fighter_primary_and_body_parameters_legacy_dps_defense_recharge_average_cap_and_per_instance_capacitor_contributions_not_all_public_metrics",
+      "detail": "attribute_key_references_resolve_in_analysis_attributes",
+      "coveredMetricIds": [
+        "resources.cpu.used",
+        "resources.cpu.capacity",
+        "resources.powergrid.used",
+        "resources.powergrid.capacity",
+        "resources.calibration.used",
+        "resources.calibration.capacity",
+        "resources.droneBay.used",
+        "resources.droneBay.capacity",
+        "resources.droneBandwidth.used",
+        "resources.droneBandwidth.capacity",
+        "resources.activeDrones.used",
+        "resources.activeDrones.capacity",
+        "resources.fighterBay.used",
+        "resources.fighterBay.capacity",
+        "resources.fighterTubes.used",
+        "resources.fighterTubes.capacity",
+        "resources.fighterClass.light.used",
+        "resources.fighterClass.light.capacity",
+        "resources.fighterClass.support.used",
+        "resources.fighterClass.support.capacity",
+        "resources.fighterClass.heavy.used",
+        "resources.fighterClass.heavy.capacity",
+        "resources.cargo.used",
+        "resources.cargo.capacity",
+        "resources.launcherHardpoints.used",
+        "resources.launcherHardpoints.capacity",
+        "resources.turretHardpoints.used",
+        "resources.turretHardpoints.capacity",
+        "signatureRadiusMeters",
+        "targetCountLimits.pilotLimit",
+        "targetCountLimits.shipLimit",
+        "targetCountLimits.maximum",
+        "sensorStrengths.radar",
+        "sensorStrengths.ladar",
+        "sensorStrengths.magnetometric",
+        "sensorStrengths.gravimetric",
+        "lockingRangeMeters",
+        "scanResolution",
+        "ecmStrengthMultiplier",
+        "sensorBoostStrengthMultiplier",
+        "weaponDisruptionStrengthMultiplier",
+        "sensorDampeningStrengthMultiplier",
+        "energyWarfareMultiplier",
+        "motion.massKilograms",
+        "motion.inertiaModifier",
+        "motion.maximumSpeedMetersPerSecond",
+        "motion.responseSeconds",
+        "motion.fromRestTo75PercentSeconds",
+        "motion.initialAccelerationMetersPerSecondSquared",
+        "ewarReceiver.webStrengthMultiplier",
+        "ewarReceiver.painterStrengthMultiplier",
+        "remoteAssistance.multiplier",
+        "naniteRepair.ratePerMinute.value",
+        "naniteRepair.costMultiplier.value",
+        "naniteRepair.hitpointsPerSecond",
+        "capacitorContributions/eft-2/capacitorPerCycle",
+        "capacitorContributions/eft-2/cycleSeconds",
+        "capacitorContributions/eft-2/averageDrain",
+        "weaponNominalDps",
+        "droneNominalDps",
+        "fighterPrimaryNominalDps",
+        "nominalDps",
+        "maximumNominalDps",
+        "coldSustainedDps",
+        "defense.rawHitpoints",
+        "defense.effectiveHitpoints",
+        "defense.layers.shield.hitpoints",
+        "defense.layers.shield.weightedResonance",
+        "defense.layers.shield.effectiveHitpoints",
+        "defense.layers.shield.resonances.em",
+        "defense.layers.shield.resistancesPercent.em",
+        "defense.layers.shield.resonances.explosive",
+        "defense.layers.shield.resistancesPercent.explosive",
+        "defense.layers.shield.resonances.kinetic",
+        "defense.layers.shield.resistancesPercent.kinetic",
+        "defense.layers.shield.resonances.thermal",
+        "defense.layers.shield.resistancesPercent.thermal",
+        "defense.layers.armor.hitpoints",
+        "defense.layers.armor.weightedResonance",
+        "defense.layers.armor.effectiveHitpoints",
+        "defense.layers.armor.resonances.em",
+        "defense.layers.armor.resistancesPercent.em",
+        "defense.layers.armor.resonances.explosive",
+        "defense.layers.armor.resistancesPercent.explosive",
+        "defense.layers.armor.resonances.kinetic",
+        "defense.layers.armor.resistancesPercent.kinetic",
+        "defense.layers.armor.resonances.thermal",
+        "defense.layers.armor.resistancesPercent.thermal",
+        "defense.layers.hull.hitpoints",
+        "defense.layers.hull.weightedResonance",
+        "defense.layers.hull.effectiveHitpoints",
+        "defense.layers.hull.resonances.em",
+        "defense.layers.hull.resistancesPercent.em",
+        "defense.layers.hull.resonances.explosive",
+        "defense.layers.hull.resistancesPercent.explosive",
+        "defense.layers.hull.resonances.kinetic",
+        "defense.layers.hull.resistancesPercent.kinetic",
+        "defense.layers.hull.resonances.thermal",
+        "defense.layers.hull.resistancesPercent.thermal",
+        "shieldRecharge.capacity",
+        "shieldRecharge.nominalRechargeSeconds",
+        "shieldRecharge.queryFraction",
+        "shieldRecharge.instantaneousRecharge",
+        "shieldRecharge.peakRecharge",
+        "shieldRecharge.peakFraction",
+        "capacitorRecharge.capacity",
+        "capacitorRecharge.nominalRechargeSeconds",
+        "capacitorRecharge.queryFraction",
+        "capacitorRecharge.instantaneousRecharge",
+        "capacitorRecharge.peakRecharge",
+        "capacitorRecharge.peakFraction",
+        "capacitor.averageActiveDrain",
+        "capacitor.peakSurplus",
+        "capacitor.netRechargeAtQueryFraction",
+        "capacitor.stableFraction",
+        "capacitor.unstableFraction"
+      ],
+      "readings": {
+        "resources.cpu.used": {
+          "valuePath": "/resources/0/used",
+          "value": 30,
+          "unit": "cpu",
+          "state": "available",
+          "reason": null,
+          "basis": "fitted_module_cpu_usage",
+          "sourceAttributeKeys": [
+            "ship/49"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/49"
+          ],
+          "sourcePaths": [],
+          "sourceDetail": "attribute_trace_key_references",
+          "excludedSources": []
+        },
+        "resources.cpu.capacity": {
+          "valuePath": "/resources/0/capacity",
+          "value": 162.5,
+          "unit": "cpu",
+          "state": "available",
+          "reason": null,
+          "basis": "fitted_capacity_attribute",
+          "sourceAttributeKeys": [
+            "ship/48"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/48"
+          ],
+          "sourcePaths": [],
+          "sourceDetail": "attribute_trace_key_references",
+          "excludedSources": []
+        },
+        "resources.powergrid.used": {
+          "valuePath": "/resources/1/used",
+          "value": 1,
+          "unit": "pg",
+          "state": "available",
+          "reason": null,
+          "basis": "fitted_module_powergrid_usage",
+          "sourceAttributeKeys": [
+            "ship/15"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/15"
+          ],
+          "sourcePaths": [],
+          "sourceDetail": "attribute_trace_key_references",
+          "excludedSources": []
+        },
+        "resources.powergrid.capacity": {
+          "valuePath": "/resources/1/capacity",
+          "value": 51.25,
+          "unit": "pg",
+          "state": "available",
+          "reason": null,
+          "basis": "fitted_capacity_attribute",
+          "sourceAttributeKeys": [
+            "ship/11"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/11"
+          ],
+          "sourcePaths": [],
+          "sourceDetail": "attribute_trace_key_references",
+          "excludedSources": []
+        },
+        "resources.calibration.used": {
+          "valuePath": "/resources/2/used",
+          "value": 0,
+          "unit": "scalar",
+          "state": "available",
+          "reason": null,
+          "basis": "fitted_rig_upgrade_cost_sum",
+          "sourceAttributeKeys": [],
+          "dependencyAttributeKeys": [],
+          "sourcePaths": [],
+          "sourceDetail": "declared_input_aggregate_basis",
+          "excludedSources": []
+        },
+        "resources.calibration.capacity": {
+          "valuePath": "/resources/2/capacity",
+          "value": 400,
+          "unit": "scalar",
+          "state": "available",
+          "reason": null,
+          "basis": "fitted_capacity_attribute",
+          "sourceAttributeKeys": [
+            "ship/1132"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/1132"
+          ],
+          "sourcePaths": [],
+          "sourceDetail": "attribute_trace_key_references",
+          "excludedSources": []
+        },
+        "resources.droneBay.used": {
+          "valuePath": "/resources/3/used",
+          "value": 0,
+          "unit": "m3",
+          "state": "available",
+          "reason": null,
+          "basis": "all_fitted_drone_entity_volume_sum",
+          "sourceAttributeKeys": [],
+          "dependencyAttributeKeys": [],
+          "sourcePaths": [
+            "/droneEntities"
+          ],
+          "sourceDetail": "projection_reference_available",
+          "excludedSources": []
+        },
+        "resources.droneBay.capacity": {
+          "valuePath": "/resources/3/capacity",
+          "value": 0,
+          "unit": "m3",
+          "state": "available",
+          "reason": null,
+          "basis": "fitted_capacity_attribute",
+          "sourceAttributeKeys": [
+            "ship/283"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/283"
+          ],
+          "sourcePaths": [],
+          "sourceDetail": "attribute_trace_key_references",
+          "excludedSources": []
+        },
+        "resources.droneBandwidth.used": {
+          "valuePath": "/resources/4/used",
+          "value": 0,
+          "unit": "Mbit/s",
+          "state": "available",
+          "reason": null,
+          "basis": "deployed_drone_entity_bandwidth_sum",
+          "sourceAttributeKeys": [],
+          "dependencyAttributeKeys": [],
+          "sourcePaths": [
+            "/droneEntities"
+          ],
+          "sourceDetail": "projection_reference_available",
+          "excludedSources": []
+        },
+        "resources.droneBandwidth.capacity": {
+          "valuePath": "/resources/4/capacity",
+          "value": 0,
+          "unit": "Mbit/s",
+          "state": "available",
+          "reason": null,
+          "basis": "fitted_capacity_attribute",
+          "sourceAttributeKeys": [
+            "ship/1271"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/1271"
+          ],
+          "sourcePaths": [],
+          "sourceDetail": "attribute_trace_key_references",
+          "excludedSources": []
+        },
+        "resources.activeDrones.used": {
+          "valuePath": "/resources/5/used",
+          "value": 0,
+          "unit": "count",
+          "state": "available",
+          "reason": null,
+          "basis": "deployed_drone_entity_count",
+          "sourceAttributeKeys": [],
+          "dependencyAttributeKeys": [],
+          "sourcePaths": [
+            "/droneEntities"
+          ],
+          "sourceDetail": "projection_reference_available",
+          "excludedSources": []
+        },
+        "resources.activeDrones.capacity": {
+          "valuePath": "/resources/5/capacity",
+          "value": 5,
+          "unit": "count",
+          "state": "available",
+          "reason": null,
+          "basis": "fitted_capacity_attribute",
+          "sourceAttributeKeys": [
+            "pilot/352"
+          ],
+          "dependencyAttributeKeys": [
+            "pilot/352"
+          ],
+          "sourcePaths": [],
+          "sourceDetail": "attribute_trace_key_references",
+          "excludedSources": []
+        },
+        "resources.fighterBay.used": {
+          "valuePath": null,
+          "value": null,
+          "unit": "m3",
+          "state": "unavailable",
+          "reason": "READOUT_NOT_PROJECTED",
+          "basis": "all_fitted_fighter_members_times_member_volume",
+          "sourceAttributeKeys": [],
+          "dependencyAttributeKeys": [],
+          "sourcePaths": [],
+          "sourceDetail": "declared_input_aggregate_basis",
+          "excludedSources": []
+        },
+        "resources.fighterBay.capacity": {
+          "valuePath": null,
+          "value": null,
+          "unit": "m3",
+          "state": "unavailable",
+          "reason": "READOUT_NOT_PROJECTED",
+          "basis": "fitted_capacity_attribute",
+          "sourceAttributeKeys": [
+            "ship/2055"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/2055"
+          ],
+          "sourcePaths": [],
+          "sourceDetail": "attribute_trace_key_references",
+          "excludedSources": []
+        },
+        "resources.fighterTubes.used": {
+          "valuePath": null,
+          "value": null,
+          "unit": "count",
+          "state": "unavailable",
+          "reason": "READOUT_NOT_PROJECTED",
+          "basis": "deployed_fighter_squadron_count",
+          "sourceAttributeKeys": [],
+          "dependencyAttributeKeys": [],
+          "sourcePaths": [],
+          "sourceDetail": "declared_input_aggregate_basis",
+          "excludedSources": []
+        },
+        "resources.fighterTubes.capacity": {
+          "valuePath": null,
+          "value": null,
+          "unit": "count",
+          "state": "unavailable",
+          "reason": "READOUT_NOT_PROJECTED",
+          "basis": "fitted_capacity_attribute",
+          "sourceAttributeKeys": [],
+          "dependencyAttributeKeys": [
+            "ship/2216"
+          ],
+          "sourcePaths": [],
+          "sourceDetail": "attribute_trace_key_references",
+          "excludedSources": []
+        },
+        "resources.fighterClass.light.used": {
+          "valuePath": null,
+          "value": null,
+          "unit": "count",
+          "state": "unavailable",
+          "reason": "READOUT_NOT_PROJECTED",
+          "basis": "deployed_light_fighter_squadron_count",
+          "sourceAttributeKeys": [],
+          "dependencyAttributeKeys": [],
+          "sourcePaths": [],
+          "sourceDetail": "declared_input_aggregate_basis",
+          "excludedSources": []
+        },
+        "resources.fighterClass.light.capacity": {
+          "valuePath": null,
+          "value": null,
+          "unit": "count",
+          "state": "unavailable",
+          "reason": "READOUT_NOT_PROJECTED",
+          "basis": "fitted_capacity_attribute",
+          "sourceAttributeKeys": [],
+          "dependencyAttributeKeys": [
+            "ship/2217"
+          ],
+          "sourcePaths": [],
+          "sourceDetail": "attribute_trace_key_references",
+          "excludedSources": []
+        },
+        "resources.fighterClass.support.used": {
+          "valuePath": null,
+          "value": null,
+          "unit": "count",
+          "state": "unavailable",
+          "reason": "READOUT_NOT_PROJECTED",
+          "basis": "deployed_support_fighter_squadron_count",
+          "sourceAttributeKeys": [],
+          "dependencyAttributeKeys": [],
+          "sourcePaths": [],
+          "sourceDetail": "declared_input_aggregate_basis",
+          "excludedSources": []
+        },
+        "resources.fighterClass.support.capacity": {
+          "valuePath": null,
+          "value": null,
+          "unit": "count",
+          "state": "unavailable",
+          "reason": "READOUT_NOT_PROJECTED",
+          "basis": "fitted_capacity_attribute",
+          "sourceAttributeKeys": [],
+          "dependencyAttributeKeys": [
+            "ship/2218"
+          ],
+          "sourcePaths": [],
+          "sourceDetail": "attribute_trace_key_references",
+          "excludedSources": []
+        },
+        "resources.fighterClass.heavy.used": {
+          "valuePath": null,
+          "value": null,
+          "unit": "count",
+          "state": "unavailable",
+          "reason": "READOUT_NOT_PROJECTED",
+          "basis": "deployed_heavy_fighter_squadron_count",
+          "sourceAttributeKeys": [],
+          "dependencyAttributeKeys": [],
+          "sourcePaths": [],
+          "sourceDetail": "declared_input_aggregate_basis",
+          "excludedSources": []
+        },
+        "resources.fighterClass.heavy.capacity": {
+          "valuePath": null,
+          "value": null,
+          "unit": "count",
+          "state": "unavailable",
+          "reason": "READOUT_NOT_PROJECTED",
+          "basis": "fitted_capacity_attribute",
+          "sourceAttributeKeys": [],
+          "dependencyAttributeKeys": [
+            "ship/2219"
+          ],
+          "sourcePaths": [],
+          "sourceDetail": "attribute_trace_key_references",
+          "excludedSources": []
+        },
+        "resources.cargo.used": {
+          "valuePath": null,
+          "value": null,
+          "unit": "m3",
+          "state": "unavailable",
+          "reason": "READOUT_NOT_PROJECTED",
+          "basis": "declared_cargo_stacks_plus_unmounted_physical_crystal_volume",
+          "sourceAttributeKeys": [],
+          "dependencyAttributeKeys": [],
+          "sourcePaths": [],
+          "sourceDetail": "declared_input_aggregate_basis",
+          "excludedSources": []
+        },
+        "resources.cargo.capacity": {
+          "valuePath": null,
+          "value": null,
+          "unit": "m3",
+          "state": "unavailable",
+          "reason": "READOUT_NOT_PROJECTED",
+          "basis": "fitted_capacity_attribute",
+          "sourceAttributeKeys": [
+            "ship/38"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/38"
+          ],
+          "sourcePaths": [],
+          "sourceDetail": "attribute_trace_key_references",
+          "excludedSources": []
+        },
+        "resources.launcherHardpoints.used": {
+          "valuePath": "/resources/6/used",
+          "value": 0,
+          "unit": "count",
+          "state": "available",
+          "reason": null,
+          "basis": "fitted_module_effect_40_signature_count",
+          "sourceAttributeKeys": [],
+          "dependencyAttributeKeys": [],
+          "sourcePaths": [],
+          "sourceDetail": "declared_input_aggregate_basis",
+          "excludedSources": []
+        },
+        "resources.launcherHardpoints.capacity": {
+          "valuePath": "/resources/6/capacity",
+          "value": 2,
+          "unit": "count",
+          "state": "available",
+          "reason": null,
+          "basis": "fitted_capacity_attribute",
+          "sourceAttributeKeys": [
+            "ship/101"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/101"
+          ],
+          "sourcePaths": [],
+          "sourceDetail": "attribute_trace_key_references",
+          "excludedSources": []
+        },
+        "resources.turretHardpoints.used": {
+          "valuePath": "/resources/7/used",
+          "value": 0,
+          "unit": "count",
+          "state": "available",
+          "reason": null,
+          "basis": "fitted_module_effect_42_signature_count",
+          "sourceAttributeKeys": [],
+          "dependencyAttributeKeys": [],
+          "sourcePaths": [],
+          "sourceDetail": "declared_input_aggregate_basis",
+          "excludedSources": []
+        },
+        "resources.turretHardpoints.capacity": {
+          "valuePath": "/resources/7/capacity",
+          "value": 3,
+          "unit": "count",
+          "state": "available",
+          "reason": null,
+          "basis": "fitted_capacity_attribute",
+          "sourceAttributeKeys": [
+            "ship/102"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/102"
+          ],
+          "sourcePaths": [],
+          "sourceDetail": "attribute_trace_key_references",
+          "excludedSources": []
+        },
+        "signatureRadiusMeters": {
+          "valuePath": "/signatureRadiusMeters",
+          "value": 35,
+          "unit": "m",
+          "state": "available",
+          "reason": null,
+          "basis": "fitted_ship_signature_radius",
+          "sourceAttributeKeys": [
+            "ship/552"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/552"
+          ],
+          "sourcePaths": [],
+          "sourceDetail": "attribute_trace_key_references",
+          "excludedSources": []
+        },
+        "targetCountLimits.pilotLimit": {
+          "valuePath": "/targetCountLimits/pilotLimit",
+          "value": 12,
+          "unit": "count",
+          "state": "available",
+          "reason": null,
+          "basis": "pilot_skill_target_limit",
+          "sourceAttributeKeys": [
+            "pilot/192"
+          ],
+          "dependencyAttributeKeys": [
+            "pilot/192"
+          ],
+          "sourcePaths": [],
+          "sourceDetail": "attribute_trace_key_references",
+          "excludedSources": []
+        },
+        "targetCountLimits.shipLimit": {
+          "valuePath": "/targetCountLimits/shipLimit",
+          "value": 4,
+          "unit": "count",
+          "state": "available",
+          "reason": null,
+          "basis": "fitted_ship_target_limit",
+          "sourceAttributeKeys": [
+            "ship/192"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/192"
+          ],
+          "sourcePaths": [],
+          "sourceDetail": "attribute_trace_key_references",
+          "excludedSources": []
+        },
+        "targetCountLimits.maximum": {
+          "valuePath": "/targetCountLimits/maximum",
+          "value": 4,
+          "unit": "count",
+          "state": "available",
+          "reason": null,
+          "basis": "minimum_of_pilot_and_ship_limits",
+          "sourceAttributeKeys": [
+            "pilot/192",
+            "ship/192"
+          ],
+          "dependencyAttributeKeys": [
+            "pilot/192",
+            "ship/192"
+          ],
+          "sourcePaths": [],
+          "sourceDetail": "attribute_trace_key_references",
+          "excludedSources": []
+        },
+        "sensorStrengths.radar": {
+          "valuePath": "/sensorStrengths/radar",
+          "value": 0,
+          "unit": "native_sensor_strength",
+          "state": "available",
+          "reason": null,
+          "basis": "fitted_ship_sensor_strength",
+          "sourceAttributeKeys": [
+            "ship/208"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/208"
+          ],
+          "sourcePaths": [],
+          "sourceDetail": "attribute_trace_key_references",
+          "excludedSources": []
+        },
+        "sensorStrengths.ladar": {
+          "valuePath": "/sensorStrengths/ladar",
+          "value": 9.6,
+          "unit": "native_sensor_strength",
+          "state": "available",
+          "reason": null,
+          "basis": "fitted_ship_sensor_strength",
+          "sourceAttributeKeys": [
+            "ship/209"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/209"
+          ],
+          "sourcePaths": [],
+          "sourceDetail": "attribute_trace_key_references",
+          "excludedSources": []
+        },
+        "sensorStrengths.magnetometric": {
+          "valuePath": "/sensorStrengths/magnetometric",
+          "value": 0,
+          "unit": "native_sensor_strength",
+          "state": "available",
+          "reason": null,
+          "basis": "fitted_ship_sensor_strength",
+          "sourceAttributeKeys": [
+            "ship/210"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/210"
+          ],
+          "sourcePaths": [],
+          "sourceDetail": "attribute_trace_key_references",
+          "excludedSources": []
+        },
+        "sensorStrengths.gravimetric": {
+          "valuePath": "/sensorStrengths/gravimetric",
+          "value": 0,
+          "unit": "native_sensor_strength",
+          "state": "available",
+          "reason": null,
+          "basis": "fitted_ship_sensor_strength",
+          "sourceAttributeKeys": [
+            "ship/211"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/211"
+          ],
+          "sourcePaths": [],
+          "sourceDetail": "attribute_trace_key_references",
+          "excludedSources": []
+        },
+        "lockingRangeMeters": {
+          "valuePath": "/attributes/ship~176/value",
+          "value": 28125,
+          "unit": "m",
+          "state": "available",
+          "reason": null,
+          "basis": "fitted_ship_max_target_range",
+          "sourceAttributeKeys": [
+            "ship/76"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/76"
+          ],
+          "sourcePaths": [],
+          "sourceDetail": "attribute_trace_key_references",
+          "excludedSources": []
+        },
+        "scanResolution": {
+          "valuePath": "/attributes/ship~1564/value",
+          "value": 825,
+          "unit": "native_unit_102",
+          "state": "available",
+          "reason": null,
+          "basis": "fitted_ship_scan_resolution",
+          "sourceAttributeKeys": [
+            "ship/564"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/564"
+          ],
+          "sourcePaths": [],
+          "sourceDetail": "attribute_trace_key_references",
+          "excludedSources": []
+        },
+        "ecmStrengthMultiplier": {
+          "valuePath": "/ecmStrengthMultiplier",
+          "value": 1,
+          "unit": "scalar",
+          "state": "available",
+          "reason": null,
+          "basis": "fitted_ecm_receiver_strength_multiplier",
+          "sourceAttributeKeys": [
+            "ship/2253"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/2253"
+          ],
+          "sourcePaths": [],
+          "sourceDetail": "attribute_trace_key_references",
+          "excludedSources": []
+        },
+        "sensorBoostStrengthMultiplier": {
+          "valuePath": "/sensorBoostStrengthMultiplier",
+          "value": 1,
+          "unit": "scalar",
+          "state": "available",
+          "reason": null,
+          "basis": "fitted_sensor_assistance_receiver_strength_multiplier",
+          "sourceAttributeKeys": [
+            "ship/2135"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/2135"
+          ],
+          "sourcePaths": [],
+          "sourceDetail": "attribute_trace_key_references",
+          "excludedSources": []
+        },
+        "weaponDisruptionStrengthMultiplier": {
+          "valuePath": "/weaponDisruptionStrengthMultiplier",
+          "value": 1,
+          "unit": "scalar",
+          "state": "available",
+          "reason": null,
+          "basis": "fitted_weapon_disruption_receiver_strength_multiplier",
+          "sourceAttributeKeys": [
+            "ship/2113"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/2113"
+          ],
+          "sourcePaths": [],
+          "sourceDetail": "attribute_trace_key_references",
+          "excludedSources": []
+        },
+        "sensorDampeningStrengthMultiplier": {
+          "valuePath": "/sensorDampeningStrengthMultiplier",
+          "value": 1,
+          "unit": "scalar",
+          "state": "available",
+          "reason": null,
+          "basis": "fitted_sensor_dampening_receiver_strength_multiplier",
+          "sourceAttributeKeys": [
+            "ship/2112"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/2112"
+          ],
+          "sourcePaths": [],
+          "sourceDetail": "attribute_trace_key_references",
+          "excludedSources": []
+        },
+        "energyWarfareMultiplier": {
+          "valuePath": "/energyWarfareMultiplier",
+          "value": 1,
+          "unit": "scalar",
+          "state": "available",
+          "reason": null,
+          "basis": "fitted_capacitor_warfare_receiver_strength_multiplier",
+          "sourceAttributeKeys": [
+            "ship/2045"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/2045"
+          ],
+          "sourcePaths": [],
+          "sourceDetail": "attribute_trace_key_references",
+          "excludedSources": []
+        },
+        "motion.massKilograms": {
+          "valuePath": "/motion/massKilograms",
+          "value": 1067000,
+          "unit": "kg",
+          "state": "available",
+          "reason": null,
+          "basis": "fitted_ship_mass",
+          "sourceAttributeKeys": [
+            "ship/4"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/4"
+          ],
+          "sourcePaths": [
+            "/motion/scope",
+            "/motion/velocityUnitBinding"
+          ],
+          "sourceDetail": "projection_and_attribute_references_not_complete_provenance",
+          "excludedSources": []
+        },
+        "motion.inertiaModifier": {
+          "valuePath": "/motion/inertiaModifier",
+          "value": 2.16,
+          "unit": "scalar",
+          "state": "available",
+          "reason": null,
+          "basis": "fitted_ship_inertia_modifier",
+          "sourceAttributeKeys": [
+            "ship/70"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/70"
+          ],
+          "sourcePaths": [
+            "/motion/scope",
+            "/motion/velocityUnitBinding"
+          ],
+          "sourceDetail": "projection_and_attribute_references_not_complete_provenance",
+          "excludedSources": []
+        },
+        "motion.maximumSpeedMetersPerSecond": {
+          "valuePath": "/motion/maximumSpeedMetersPerSecond",
+          "value": 456.25,
+          "unit": "m/s",
+          "state": "available",
+          "reason": null,
+          "basis": "fitted_static_maximum_speed",
+          "sourceAttributeKeys": [
+            "ship/37"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/37"
+          ],
+          "sourcePaths": [
+            "/motion/scope",
+            "/motion/velocityUnitBinding"
+          ],
+          "sourceDetail": "projection_and_attribute_references_not_complete_provenance",
+          "excludedSources": []
+        },
+        "motion.responseSeconds": {
+          "valuePath": "/motion/responseSeconds",
+          "value": 2.30472,
+          "unit": "s",
+          "state": "available",
+          "reason": null,
+          "basis": "mass_times_inertia_divided_by_one_million",
+          "sourceAttributeKeys": [
+            "ship/4",
+            "ship/70"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/4",
+            "ship/70"
+          ],
+          "sourcePaths": [
+            "/motion/scope",
+            "/motion/velocityUnitBinding"
+          ],
+          "sourceDetail": "projection_and_attribute_references_not_complete_provenance",
+          "excludedSources": []
+        },
+        "motion.fromRestTo75PercentSeconds": {
+          "valuePath": "/motion/fromRestTo75PercentSeconds",
+          "value": 3.195020339960234,
+          "unit": "s",
+          "state": "available",
+          "reason": null,
+          "basis": "constant_mass_inertia_from_rest_to_75_percent_of_static_maximum",
+          "sourceAttributeKeys": [
+            "ship/4",
+            "ship/70",
+            "ship/37"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/4",
+            "ship/70",
+            "ship/37"
+          ],
+          "sourcePaths": [
+            "/motion/scope",
+            "/motion/velocityUnitBinding",
+            "/motion/fromRestTo75PercentState"
+          ],
+          "sourceDetail": "projection_and_attribute_references_not_complete_provenance",
+          "excludedSources": []
+        },
+        "motion.initialAccelerationMetersPerSecondSquared": {
+          "valuePath": "/motion/initialAccelerationMetersPerSecondSquared",
+          "value": 197.96331007671213,
+          "unit": "m/s2",
+          "state": "available",
+          "reason": null,
+          "basis": "static_maximum_speed_over_response_seconds",
+          "sourceAttributeKeys": [
+            "ship/4",
+            "ship/70",
+            "ship/37"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/4",
+            "ship/70",
+            "ship/37"
+          ],
+          "sourcePaths": [
+            "/motion/scope",
+            "/motion/velocityUnitBinding"
+          ],
+          "sourceDetail": "projection_and_attribute_references_not_complete_provenance",
+          "excludedSources": []
+        },
+        "ewarReceiver.webStrengthMultiplier": {
+          "valuePath": "/ewarReceiver/webStrengthMultiplier",
+          "value": 1,
+          "unit": "scalar",
+          "state": "available",
+          "reason": null,
+          "basis": "fitted_web_recipient_multiplier_not_source_strength",
+          "sourceAttributeKeys": [
+            "ship/2115"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/2115"
+          ],
+          "sourcePaths": [
+            "/ewarReceiver/offensiveModifiersAllowed",
+            "/ewarReceiver/attributeKeys"
+          ],
+          "sourceDetail": "projection_and_attribute_references_not_complete_provenance",
+          "excludedSources": []
+        },
+        "ewarReceiver.painterStrengthMultiplier": {
+          "valuePath": "/ewarReceiver/painterStrengthMultiplier",
+          "value": 1,
+          "unit": "scalar",
+          "state": "available",
+          "reason": null,
+          "basis": "fitted_painter_recipient_multiplier_not_source_strength",
+          "sourceAttributeKeys": [
+            "ship/2114"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/2114"
+          ],
+          "sourcePaths": [
+            "/ewarReceiver/offensiveModifiersAllowed",
+            "/ewarReceiver/attributeKeys"
+          ],
+          "sourceDetail": "projection_and_attribute_references_not_complete_provenance",
+          "excludedSources": []
+        },
+        "remoteAssistance.multiplier": {
+          "valuePath": "/remoteAssistance/multiplier",
+          "value": 1,
+          "unit": "scalar",
+          "state": "available",
+          "reason": null,
+          "basis": "fitted_received_remote_assistance_multiplier_not_source_amount",
+          "sourceAttributeKeys": [
+            "ship/2116"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/2116"
+          ],
+          "sourcePaths": [
+            "/remoteAssistance/allowed",
+            "/attributes/ship~1854/value"
+          ],
+          "sourceDetail": "projection_and_attribute_references_not_complete_provenance",
+          "excludedSources": []
+        },
+        "naniteRepair.ratePerMinute.value": {
+          "valuePath": "/naniteRepair/ratePerMinute/value",
+          "value": 20,
+          "unit": "hp/min",
+          "state": "available",
+          "reason": null,
+          "basis": "fitted_character_nanite_repair_rate_not_paste_consumption",
+          "sourceAttributeKeys": [
+            "pilot/1267"
+          ],
+          "dependencyAttributeKeys": [
+            "pilot/1267"
+          ],
+          "sourcePaths": [
+            "/naniteRepair/pasteQuantityFormulaVerified"
+          ],
+          "sourceDetail": "projection_and_attribute_references_not_complete_provenance",
+          "excludedSources": []
+        },
+        "naniteRepair.costMultiplier.value": {
+          "valuePath": "/naniteRepair/costMultiplier/value",
+          "value": 0.375,
+          "unit": "scalar",
+          "state": "available",
+          "reason": null,
+          "basis": "fitted_character_nanite_paste_cost_factor_quantity_unverified",
+          "sourceAttributeKeys": [
+            "pilot/1277"
+          ],
+          "dependencyAttributeKeys": [
+            "pilot/1277"
+          ],
+          "sourcePaths": [
+            "/naniteRepair/pasteQuantityFormulaVerified"
+          ],
+          "sourceDetail": "projection_and_attribute_references_not_complete_provenance",
+          "excludedSources": []
+        },
+        "naniteRepair.hitpointsPerSecond": {
+          "valuePath": "/naniteRepair/hitpointsPerSecond",
+          "value": 0.3333333333333333,
+          "unit": "hp/s",
+          "state": "available",
+          "reason": null,
+          "basis": "nanite_rate_per_minute_divided_by_60_not_runtime_delivery",
+          "sourceAttributeKeys": [
+            "pilot/1267"
+          ],
+          "dependencyAttributeKeys": [
+            "pilot/1267"
+          ],
+          "sourcePaths": [
+            "/naniteRepair/pasteQuantityFormulaVerified"
+          ],
+          "sourceDetail": "projection_and_attribute_references_not_complete_provenance",
+          "excludedSources": []
+        },
+        "capacitorContributions/eft-2/capacitorPerCycle": {
+          "valuePath": "/capacitorContributions/0/consumer/capacitorPerCycle",
+          "value": 1.5,
+          "unit": "gj",
+          "state": "available",
+          "reason": null,
+          "basis": "fitted_activation_discharge",
+          "sourceAttributeKeys": [
+            "module.eft-2/73",
+            "module.eft-2/6"
+          ],
+          "dependencyAttributeKeys": [
+            "module.eft-2/73",
+            "module.eft-2/6"
+          ],
+          "sourcePaths": [
+            "/capacitorContributions/0/state",
+            "/capacitorContributions/0/effectId",
+            "/capacitorContributions/0/attributeKeys"
+          ],
+          "sourceDetail": "fitted_source_keys_and_declared_timing_policy_not_discrete_payment",
+          "excludedSources": [
+            "RUNTIME_ACTIVATION_AND_DISCRETE_PAYMENT_NOT_INCLUDED"
+          ]
+        },
+        "capacitorContributions/eft-2/cycleSeconds": {
+          "valuePath": "/capacitorContributions/0/consumer/cycleSeconds",
+          "value": 5,
+          "unit": "s",
+          "state": "available",
+          "reason": null,
+          "basis": "declared_average_cycle_or_natural_repeat",
+          "sourceAttributeKeys": [
+            "module.eft-2/73",
+            "module.eft-2/6"
+          ],
+          "dependencyAttributeKeys": [
+            "module.eft-2/73",
+            "module.eft-2/6"
+          ],
+          "sourcePaths": [
+            "/capacitorContributions/0/state",
+            "/capacitorContributions/0/effectId",
+            "/capacitorContributions/0/attributeKeys"
+          ],
+          "sourceDetail": "fitted_source_keys_and_declared_timing_policy_not_discrete_payment",
+          "excludedSources": [
+            "RUNTIME_ACTIVATION_AND_DISCRETE_PAYMENT_NOT_INCLUDED"
+          ]
+        },
+        "capacitorContributions/eft-2/averageDrain": {
+          "valuePath": "/capacitorContributions/0/consumer/averageDrain",
+          "value": 0.3,
+          "unit": "gj/s",
+          "state": "available",
+          "reason": null,
+          "basis": "cost_per_declared_average_cycle",
+          "sourceAttributeKeys": [
+            "module.eft-2/73",
+            "module.eft-2/6"
+          ],
+          "dependencyAttributeKeys": [
+            "module.eft-2/73",
+            "module.eft-2/6"
+          ],
+          "sourcePaths": [
+            "/capacitorContributions/0/state",
+            "/capacitorContributions/0/effectId",
+            "/capacitorContributions/0/attributeKeys"
+          ],
+          "sourceDetail": "fitted_source_keys_and_declared_timing_policy_not_discrete_payment",
+          "excludedSources": [
+            "RUNTIME_ACTIVATION_AND_DISCRETE_PAYMENT_NOT_INCLUDED"
+          ]
+        },
+        "weaponNominalDps": {
+          "valuePath": "/weaponNominalDps",
+          "value": 0,
+          "unit": "hp/s",
+          "state": "available",
+          "reason": null,
+          "basis": "fitted_initial_cycle_weapon_and_smartbomb_raw_per_target",
+          "sourceAttributeKeys": [],
+          "dependencyAttributeKeys": [],
+          "sourcePaths": [],
+          "sourceDetail": "empty_included_source_set_available_zero",
+          "excludedSources": []
+        },
+        "droneNominalDps": {
+          "valuePath": "/droneNominalDps",
+          "value": 0,
+          "unit": "hp/s",
+          "state": "available",
+          "reason": null,
+          "basis": "deployed_combat_drone_initial_cycle_raw_per_target",
+          "sourceAttributeKeys": [],
+          "dependencyAttributeKeys": [],
+          "sourcePaths": [],
+          "sourceDetail": "empty_included_source_set_available_zero",
+          "excludedSources": []
+        },
+        "fighterPrimaryNominalDps": {
+          "valuePath": "/fighterPrimaryNominalDps",
+          "value": 0,
+          "unit": "hp/s",
+          "state": "available",
+          "reason": null,
+          "basis": "deployed_fighter_primary_and_missile_primary_raw_per_target",
+          "sourceAttributeKeys": [],
+          "dependencyAttributeKeys": [],
+          "sourcePaths": [],
+          "sourceDetail": "empty_included_source_set_available_zero",
+          "excludedSources": []
+        },
+        "nominalDps": {
+          "valuePath": "/nominalDps",
+          "value": 0,
+          "unit": "hp/s",
+          "state": "available",
+          "reason": null,
+          "basis": "legacy_weapon_plus_deployed_drone_nominal_excludes_fighters",
+          "sourceAttributeKeys": [],
+          "dependencyAttributeKeys": [],
+          "sourcePaths": [],
+          "sourceDetail": "empty_included_source_set_available_zero",
+          "excludedSources": []
+        },
+        "maximumNominalDps": {
+          "valuePath": "/maximumNominalDps",
+          "value": 0,
+          "unit": "hp/s",
+          "state": "available",
+          "reason": null,
+          "basis": "legacy_entropic_maximum_reference_plus_smartbomb_and_deployed_drone",
+          "sourceAttributeKeys": [],
+          "dependencyAttributeKeys": [],
+          "sourcePaths": [],
+          "sourceDetail": "empty_included_source_set_available_zero",
+          "excludedSources": []
+        },
+        "coldSustainedDps": {
+          "valuePath": "/coldSustainedDps",
+          "value": 0,
+          "unit": "hp/s",
+          "state": "available",
+          "reason": null,
+          "basis": "legacy_cold_full_magazine_reload_or_fixed_crystal_reference_not_finite_supply",
+          "sourceAttributeKeys": [],
+          "dependencyAttributeKeys": [],
+          "sourcePaths": [],
+          "sourceDetail": "empty_included_source_set_available_zero",
+          "excludedSources": []
+        },
+        "defense.rawHitpoints": {
+          "valuePath": "/defense/rawHitpoints",
+          "value": 1562.5,
+          "unit": "hp",
+          "state": "available",
+          "reason": null,
+          "basis": "paper_defense_raw_hitpoints",
+          "sourceAttributeKeys": [
+            "ship/263",
+            "ship/265",
+            "ship/9"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/263",
+            "ship/265",
+            "ship/9"
+          ],
+          "sourcePaths": [
+            "/defense/scope"
+          ],
+          "sourceDetail": "projection_and_attribute_references_not_complete_provenance",
+          "excludedSources": []
+        },
+        "defense.effectiveHitpoints": {
+          "valuePath": "/defense/effectiveHitpoints",
+          "value": 2262.180476925716,
+          "unit": "hp",
+          "state": "available",
+          "reason": null,
+          "basis": "damage_profile_weighted_paper_ehp",
+          "sourceAttributeKeys": [
+            "ship/263",
+            "ship/271",
+            "ship/272",
+            "ship/273",
+            "ship/274",
+            "ship/265",
+            "ship/267",
+            "ship/268",
+            "ship/269",
+            "ship/270",
+            "ship/9",
+            "ship/113",
+            "ship/111",
+            "ship/109",
+            "ship/110"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/263",
+            "ship/271",
+            "ship/272",
+            "ship/273",
+            "ship/274",
+            "ship/265",
+            "ship/267",
+            "ship/268",
+            "ship/269",
+            "ship/270",
+            "ship/9",
+            "ship/113",
+            "ship/111",
+            "ship/109",
+            "ship/110"
+          ],
+          "sourcePaths": [
+            "/defense/scope",
+            "/metricContext/incomingDamage"
+          ],
+          "sourceDetail": "projection_and_attribute_references_not_complete_provenance",
+          "excludedSources": []
+        },
+        "defense.layers.shield.hitpoints": {
+          "valuePath": "/defense/layers/0/hitpoints",
+          "value": 562.5,
+          "unit": "hp",
+          "state": "available",
+          "reason": null,
+          "basis": "paper_defense_layer_hitpoints",
+          "sourceAttributeKeys": [
+            "ship/263"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/263"
+          ],
+          "sourcePaths": [
+            "/defense/scope"
+          ],
+          "sourceDetail": "projection_and_attribute_references_not_complete_provenance",
+          "excludedSources": []
+        },
+        "defense.layers.shield.weightedResonance": {
+          "valuePath": "/defense/layers/0/weightedResonance",
+          "value": 0.7250000000000001,
+          "unit": "scalar",
+          "state": "available",
+          "reason": null,
+          "basis": "damage_profile_weighted_resonance",
+          "sourceAttributeKeys": [
+            "ship/271",
+            "ship/272",
+            "ship/273",
+            "ship/274"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/271",
+            "ship/272",
+            "ship/273",
+            "ship/274"
+          ],
+          "sourcePaths": [
+            "/defense/scope",
+            "/metricContext/incomingDamage"
+          ],
+          "sourceDetail": "projection_and_attribute_references_not_complete_provenance",
+          "excludedSources": []
+        },
+        "defense.layers.shield.effectiveHitpoints": {
+          "valuePath": "/defense/layers/0/effectiveHitpoints",
+          "value": 775.8620689655171,
+          "unit": "hp",
+          "state": "available",
+          "reason": null,
+          "basis": "damage_profile_weighted_paper_ehp",
+          "sourceAttributeKeys": [
+            "ship/263",
+            "ship/271",
+            "ship/272",
+            "ship/273",
+            "ship/274"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/263",
+            "ship/271",
+            "ship/272",
+            "ship/273",
+            "ship/274"
+          ],
+          "sourcePaths": [
+            "/defense/scope",
+            "/metricContext/incomingDamage"
+          ],
+          "sourceDetail": "projection_and_attribute_references_not_complete_provenance",
+          "excludedSources": []
+        },
+        "defense.layers.shield.resonances.em": {
+          "valuePath": "/defense/layers/0/resonances/em",
+          "value": 1,
+          "unit": "scalar",
+          "state": "available",
+          "reason": null,
+          "basis": "native_resonance",
+          "sourceAttributeKeys": [
+            "ship/271"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/271"
+          ],
+          "sourcePaths": [
+            "/defense/scope"
+          ],
+          "sourceDetail": "projection_and_attribute_references_not_complete_provenance",
+          "excludedSources": []
+        },
+        "defense.layers.shield.resistancesPercent.em": {
+          "valuePath": "/defense/layers/0/resistancesPercent/em",
+          "value": 0,
+          "unit": "%",
+          "state": "available",
+          "reason": null,
+          "basis": "derived_resistance_percent",
+          "sourceAttributeKeys": [
+            "ship/271"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/271"
+          ],
+          "sourcePaths": [
+            "/defense/scope"
+          ],
+          "sourceDetail": "projection_and_attribute_references_not_complete_provenance",
+          "excludedSources": []
+        },
+        "defense.layers.shield.resonances.explosive": {
+          "valuePath": "/defense/layers/0/resonances/explosive",
+          "value": 0.5,
+          "unit": "scalar",
+          "state": "available",
+          "reason": null,
+          "basis": "native_resonance",
+          "sourceAttributeKeys": [
+            "ship/272"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/272"
+          ],
+          "sourcePaths": [
+            "/defense/scope"
+          ],
+          "sourceDetail": "projection_and_attribute_references_not_complete_provenance",
+          "excludedSources": []
+        },
+        "defense.layers.shield.resistancesPercent.explosive": {
+          "valuePath": "/defense/layers/0/resistancesPercent/explosive",
+          "value": 50,
+          "unit": "%",
+          "state": "available",
+          "reason": null,
+          "basis": "derived_resistance_percent",
+          "sourceAttributeKeys": [
+            "ship/272"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/272"
+          ],
+          "sourcePaths": [
+            "/defense/scope"
+          ],
+          "sourceDetail": "projection_and_attribute_references_not_complete_provenance",
+          "excludedSources": []
+        },
+        "defense.layers.shield.resonances.kinetic": {
+          "valuePath": "/defense/layers/0/resonances/kinetic",
+          "value": 0.6,
+          "unit": "scalar",
+          "state": "available",
+          "reason": null,
+          "basis": "native_resonance",
+          "sourceAttributeKeys": [
+            "ship/273"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/273"
+          ],
+          "sourcePaths": [
+            "/defense/scope"
+          ],
+          "sourceDetail": "projection_and_attribute_references_not_complete_provenance",
+          "excludedSources": []
+        },
+        "defense.layers.shield.resistancesPercent.kinetic": {
+          "valuePath": "/defense/layers/0/resistancesPercent/kinetic",
+          "value": 40,
+          "unit": "%",
+          "state": "available",
+          "reason": null,
+          "basis": "derived_resistance_percent",
+          "sourceAttributeKeys": [
+            "ship/273"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/273"
+          ],
+          "sourcePaths": [
+            "/defense/scope"
+          ],
+          "sourceDetail": "projection_and_attribute_references_not_complete_provenance",
+          "excludedSources": []
+        },
+        "defense.layers.shield.resonances.thermal": {
+          "valuePath": "/defense/layers/0/resonances/thermal",
+          "value": 0.8,
+          "unit": "scalar",
+          "state": "available",
+          "reason": null,
+          "basis": "native_resonance",
+          "sourceAttributeKeys": [
+            "ship/274"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/274"
+          ],
+          "sourcePaths": [
+            "/defense/scope"
+          ],
+          "sourceDetail": "projection_and_attribute_references_not_complete_provenance",
+          "excludedSources": []
+        },
+        "defense.layers.shield.resistancesPercent.thermal": {
+          "valuePath": "/defense/layers/0/resistancesPercent/thermal",
+          "value": 19.999999999999996,
+          "unit": "%",
+          "state": "available",
+          "reason": null,
+          "basis": "derived_resistance_percent",
+          "sourceAttributeKeys": [
+            "ship/274"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/274"
+          ],
+          "sourcePaths": [
+            "/defense/scope"
+          ],
+          "sourceDetail": "projection_and_attribute_references_not_complete_provenance",
+          "excludedSources": []
+        },
+        "defense.layers.armor.hitpoints": {
+          "valuePath": "/defense/layers/1/hitpoints",
+          "value": 562.5,
+          "unit": "hp",
+          "state": "available",
+          "reason": null,
+          "basis": "paper_defense_layer_hitpoints",
+          "sourceAttributeKeys": [
+            "ship/265"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/265"
+          ],
+          "sourcePaths": [
+            "/defense/scope"
+          ],
+          "sourceDetail": "projection_and_attribute_references_not_complete_provenance",
+          "excludedSources": []
+        },
+        "defense.layers.armor.weightedResonance": {
+          "valuePath": "/defense/layers/1/weightedResonance",
+          "value": 0.6749999999999999,
+          "unit": "scalar",
+          "state": "available",
+          "reason": null,
+          "basis": "damage_profile_weighted_resonance",
+          "sourceAttributeKeys": [
+            "ship/267",
+            "ship/268",
+            "ship/269",
+            "ship/270"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/267",
+            "ship/268",
+            "ship/269",
+            "ship/270"
+          ],
+          "sourcePaths": [
+            "/defense/scope",
+            "/metricContext/incomingDamage"
+          ],
+          "sourceDetail": "projection_and_attribute_references_not_complete_provenance",
+          "excludedSources": []
+        },
+        "defense.layers.armor.effectiveHitpoints": {
+          "valuePath": "/defense/layers/1/effectiveHitpoints",
+          "value": 833.3333333333334,
+          "unit": "hp",
+          "state": "available",
+          "reason": null,
+          "basis": "damage_profile_weighted_paper_ehp",
+          "sourceAttributeKeys": [
+            "ship/265",
+            "ship/267",
+            "ship/268",
+            "ship/269",
+            "ship/270"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/265",
+            "ship/267",
+            "ship/268",
+            "ship/269",
+            "ship/270"
+          ],
+          "sourcePaths": [
+            "/defense/scope",
+            "/metricContext/incomingDamage"
+          ],
+          "sourceDetail": "projection_and_attribute_references_not_complete_provenance",
+          "excludedSources": []
+        },
+        "defense.layers.armor.resonances.em": {
+          "valuePath": "/defense/layers/1/resonances/em",
+          "value": 0.4,
+          "unit": "scalar",
+          "state": "available",
+          "reason": null,
+          "basis": "native_resonance",
+          "sourceAttributeKeys": [
+            "ship/267"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/267"
+          ],
+          "sourcePaths": [
+            "/defense/scope"
+          ],
+          "sourceDetail": "projection_and_attribute_references_not_complete_provenance",
+          "excludedSources": []
+        },
+        "defense.layers.armor.resistancesPercent.em": {
+          "valuePath": "/defense/layers/1/resistancesPercent/em",
+          "value": 60,
+          "unit": "%",
+          "state": "available",
+          "reason": null,
+          "basis": "derived_resistance_percent",
+          "sourceAttributeKeys": [
+            "ship/267"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/267"
+          ],
+          "sourcePaths": [
+            "/defense/scope"
+          ],
+          "sourceDetail": "projection_and_attribute_references_not_complete_provenance",
+          "excludedSources": []
+        },
+        "defense.layers.armor.resonances.explosive": {
+          "valuePath": "/defense/layers/1/resonances/explosive",
+          "value": 0.9,
+          "unit": "scalar",
+          "state": "available",
+          "reason": null,
+          "basis": "native_resonance",
+          "sourceAttributeKeys": [
+            "ship/268"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/268"
+          ],
+          "sourcePaths": [
+            "/defense/scope"
+          ],
+          "sourceDetail": "projection_and_attribute_references_not_complete_provenance",
+          "excludedSources": []
+        },
+        "defense.layers.armor.resistancesPercent.explosive": {
+          "valuePath": "/defense/layers/1/resistancesPercent/explosive",
+          "value": 9.999999999999998,
+          "unit": "%",
+          "state": "available",
+          "reason": null,
+          "basis": "derived_resistance_percent",
+          "sourceAttributeKeys": [
+            "ship/268"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/268"
+          ],
+          "sourcePaths": [
+            "/defense/scope"
+          ],
+          "sourceDetail": "projection_and_attribute_references_not_complete_provenance",
+          "excludedSources": []
+        },
+        "defense.layers.armor.resonances.kinetic": {
+          "valuePath": "/defense/layers/1/resonances/kinetic",
+          "value": 0.75,
+          "unit": "scalar",
+          "state": "available",
+          "reason": null,
+          "basis": "native_resonance",
+          "sourceAttributeKeys": [
+            "ship/269"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/269"
+          ],
+          "sourcePaths": [
+            "/defense/scope"
+          ],
+          "sourceDetail": "projection_and_attribute_references_not_complete_provenance",
+          "excludedSources": []
+        },
+        "defense.layers.armor.resistancesPercent.kinetic": {
+          "valuePath": "/defense/layers/1/resistancesPercent/kinetic",
+          "value": 25,
+          "unit": "%",
+          "state": "available",
+          "reason": null,
+          "basis": "derived_resistance_percent",
+          "sourceAttributeKeys": [
+            "ship/269"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/269"
+          ],
+          "sourcePaths": [
+            "/defense/scope"
+          ],
+          "sourceDetail": "projection_and_attribute_references_not_complete_provenance",
+          "excludedSources": []
+        },
+        "defense.layers.armor.resonances.thermal": {
+          "valuePath": "/defense/layers/1/resonances/thermal",
+          "value": 0.65,
+          "unit": "scalar",
+          "state": "available",
+          "reason": null,
+          "basis": "native_resonance",
+          "sourceAttributeKeys": [
+            "ship/270"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/270"
+          ],
+          "sourcePaths": [
+            "/defense/scope"
+          ],
+          "sourceDetail": "projection_and_attribute_references_not_complete_provenance",
+          "excludedSources": []
+        },
+        "defense.layers.armor.resistancesPercent.thermal": {
+          "valuePath": "/defense/layers/1/resistancesPercent/thermal",
+          "value": 35,
+          "unit": "%",
+          "state": "available",
+          "reason": null,
+          "basis": "derived_resistance_percent",
+          "sourceAttributeKeys": [
+            "ship/270"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/270"
+          ],
+          "sourcePaths": [
+            "/defense/scope"
+          ],
+          "sourceDetail": "projection_and_attribute_references_not_complete_provenance",
+          "excludedSources": []
+        },
+        "defense.layers.hull.hitpoints": {
+          "valuePath": "/defense/layers/2/hitpoints",
+          "value": 437.5,
+          "unit": "hp",
+          "state": "available",
+          "reason": null,
+          "basis": "paper_defense_layer_hitpoints",
+          "sourceAttributeKeys": [
+            "ship/9"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/9"
+          ],
+          "sourcePaths": [
+            "/defense/scope"
+          ],
+          "sourceDetail": "projection_and_attribute_references_not_complete_provenance",
+          "excludedSources": []
+        },
+        "defense.layers.hull.weightedResonance": {
+          "valuePath": "/defense/layers/2/weightedResonance",
+          "value": 0.67,
+          "unit": "scalar",
+          "state": "available",
+          "reason": null,
+          "basis": "damage_profile_weighted_resonance",
+          "sourceAttributeKeys": [
+            "ship/113",
+            "ship/111",
+            "ship/109",
+            "ship/110"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/113",
+            "ship/111",
+            "ship/109",
+            "ship/110"
+          ],
+          "sourcePaths": [
+            "/defense/scope",
+            "/metricContext/incomingDamage"
+          ],
+          "sourceDetail": "projection_and_attribute_references_not_complete_provenance",
+          "excludedSources": []
+        },
+        "defense.layers.hull.effectiveHitpoints": {
+          "valuePath": "/defense/layers/2/effectiveHitpoints",
+          "value": 652.9850746268656,
+          "unit": "hp",
+          "state": "available",
+          "reason": null,
+          "basis": "damage_profile_weighted_paper_ehp",
+          "sourceAttributeKeys": [
+            "ship/9",
+            "ship/113",
+            "ship/111",
+            "ship/109",
+            "ship/110"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/9",
+            "ship/113",
+            "ship/111",
+            "ship/109",
+            "ship/110"
+          ],
+          "sourcePaths": [
+            "/defense/scope",
+            "/metricContext/incomingDamage"
+          ],
+          "sourceDetail": "projection_and_attribute_references_not_complete_provenance",
+          "excludedSources": []
+        },
+        "defense.layers.hull.resonances.em": {
+          "valuePath": "/defense/layers/2/resonances/em",
+          "value": 0.67,
+          "unit": "scalar",
+          "state": "available",
+          "reason": null,
+          "basis": "native_resonance",
+          "sourceAttributeKeys": [
+            "ship/113"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/113"
+          ],
+          "sourcePaths": [
+            "/defense/scope"
+          ],
+          "sourceDetail": "projection_and_attribute_references_not_complete_provenance",
+          "excludedSources": []
+        },
+        "defense.layers.hull.resistancesPercent.em": {
+          "valuePath": "/defense/layers/2/resistancesPercent/em",
+          "value": 32.99999999999999,
+          "unit": "%",
+          "state": "available",
+          "reason": null,
+          "basis": "derived_resistance_percent",
+          "sourceAttributeKeys": [
+            "ship/113"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/113"
+          ],
+          "sourcePaths": [
+            "/defense/scope"
+          ],
+          "sourceDetail": "projection_and_attribute_references_not_complete_provenance",
+          "excludedSources": []
+        },
+        "defense.layers.hull.resonances.explosive": {
+          "valuePath": "/defense/layers/2/resonances/explosive",
+          "value": 0.67,
+          "unit": "scalar",
+          "state": "available",
+          "reason": null,
+          "basis": "native_resonance",
+          "sourceAttributeKeys": [
+            "ship/111"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/111"
+          ],
+          "sourcePaths": [
+            "/defense/scope"
+          ],
+          "sourceDetail": "projection_and_attribute_references_not_complete_provenance",
+          "excludedSources": []
+        },
+        "defense.layers.hull.resistancesPercent.explosive": {
+          "valuePath": "/defense/layers/2/resistancesPercent/explosive",
+          "value": 32.99999999999999,
+          "unit": "%",
+          "state": "available",
+          "reason": null,
+          "basis": "derived_resistance_percent",
+          "sourceAttributeKeys": [
+            "ship/111"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/111"
+          ],
+          "sourcePaths": [
+            "/defense/scope"
+          ],
+          "sourceDetail": "projection_and_attribute_references_not_complete_provenance",
+          "excludedSources": []
+        },
+        "defense.layers.hull.resonances.kinetic": {
+          "valuePath": "/defense/layers/2/resonances/kinetic",
+          "value": 0.67,
+          "unit": "scalar",
+          "state": "available",
+          "reason": null,
+          "basis": "native_resonance",
+          "sourceAttributeKeys": [
+            "ship/109"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/109"
+          ],
+          "sourcePaths": [
+            "/defense/scope"
+          ],
+          "sourceDetail": "projection_and_attribute_references_not_complete_provenance",
+          "excludedSources": []
+        },
+        "defense.layers.hull.resistancesPercent.kinetic": {
+          "valuePath": "/defense/layers/2/resistancesPercent/kinetic",
+          "value": 32.99999999999999,
+          "unit": "%",
+          "state": "available",
+          "reason": null,
+          "basis": "derived_resistance_percent",
+          "sourceAttributeKeys": [
+            "ship/109"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/109"
+          ],
+          "sourcePaths": [
+            "/defense/scope"
+          ],
+          "sourceDetail": "projection_and_attribute_references_not_complete_provenance",
+          "excludedSources": []
+        },
+        "defense.layers.hull.resonances.thermal": {
+          "valuePath": "/defense/layers/2/resonances/thermal",
+          "value": 0.67,
+          "unit": "scalar",
+          "state": "available",
+          "reason": null,
+          "basis": "native_resonance",
+          "sourceAttributeKeys": [
+            "ship/110"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/110"
+          ],
+          "sourcePaths": [
+            "/defense/scope"
+          ],
+          "sourceDetail": "projection_and_attribute_references_not_complete_provenance",
+          "excludedSources": []
+        },
+        "defense.layers.hull.resistancesPercent.thermal": {
+          "valuePath": "/defense/layers/2/resistancesPercent/thermal",
+          "value": 32.99999999999999,
+          "unit": "%",
+          "state": "available",
+          "reason": null,
+          "basis": "derived_resistance_percent",
+          "sourceAttributeKeys": [
+            "ship/110"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/110"
+          ],
+          "sourcePaths": [
+            "/defense/scope"
+          ],
+          "sourceDetail": "projection_and_attribute_references_not_complete_provenance",
+          "excludedSources": []
+        },
+        "shieldRecharge.capacity": {
+          "valuePath": "/shieldRecharge/capacity",
+          "value": 562.5,
+          "unit": "hp",
+          "state": "available",
+          "reason": null,
+          "basis": "recharge_capacity",
+          "sourceAttributeKeys": [
+            "ship/263"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/263"
+          ],
+          "sourcePaths": [],
+          "sourceDetail": "projection_and_attribute_references_not_complete_provenance",
+          "excludedSources": []
+        },
+        "shieldRecharge.nominalRechargeSeconds": {
+          "valuePath": "/shieldRecharge/nominalRechargeSeconds",
+          "value": 468.75,
+          "unit": "s",
+          "state": "available",
+          "reason": null,
+          "basis": "recharge_nominal_seconds",
+          "sourceAttributeKeys": [
+            "ship/479"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/479"
+          ],
+          "sourcePaths": [],
+          "sourceDetail": "projection_and_attribute_references_not_complete_provenance",
+          "excludedSources": []
+        },
+        "shieldRecharge.queryFraction": {
+          "valuePath": "/shieldRecharge/queryFraction",
+          "value": 1,
+          "unit": "scalar",
+          "state": "available",
+          "reason": null,
+          "basis": "recharge_query_fraction",
+          "sourceAttributeKeys": [],
+          "dependencyAttributeKeys": [],
+          "sourcePaths": [
+            "/metricContext/shieldFraction"
+          ],
+          "sourceDetail": "projection_and_attribute_references_not_complete_provenance",
+          "excludedSources": []
+        },
+        "shieldRecharge.instantaneousRecharge": {
+          "valuePath": "/shieldRecharge/instantaneousRecharge",
+          "value": 0,
+          "unit": "hp/s",
+          "state": "available",
+          "reason": null,
+          "basis": "recharge_at_query_fraction",
+          "sourceAttributeKeys": [
+            "ship/263",
+            "ship/479"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/263",
+            "ship/479"
+          ],
+          "sourcePaths": [
+            "/metricContext/shieldFraction"
+          ],
+          "sourceDetail": "projection_and_attribute_references_not_complete_provenance",
+          "excludedSources": []
+        },
+        "shieldRecharge.peakRecharge": {
+          "valuePath": "/shieldRecharge/peakRecharge",
+          "value": 3,
+          "unit": "hp/s",
+          "state": "available",
+          "reason": null,
+          "basis": "recharge_peak_at_quarter_fraction",
+          "sourceAttributeKeys": [
+            "ship/263",
+            "ship/479"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/263",
+            "ship/479"
+          ],
+          "sourcePaths": [],
+          "sourceDetail": "projection_and_attribute_references_not_complete_provenance",
+          "excludedSources": []
+        },
+        "shieldRecharge.peakFraction": {
+          "valuePath": "/shieldRecharge/peakFraction",
+          "value": 0.25,
+          "unit": "scalar",
+          "state": "available",
+          "reason": null,
+          "basis": "recharge_peak_fraction",
+          "sourceAttributeKeys": [],
+          "dependencyAttributeKeys": [],
+          "sourcePaths": [],
+          "sourceDetail": "projection_and_attribute_references_not_complete_provenance",
+          "excludedSources": []
+        },
+        "capacitorRecharge.capacity": {
+          "valuePath": "/capacitorRecharge/capacity",
+          "value": 312.5,
+          "unit": "gj",
+          "state": "available",
+          "reason": null,
+          "basis": "recharge_capacity",
+          "sourceAttributeKeys": [
+            "ship/482"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/482"
+          ],
+          "sourcePaths": [],
+          "sourceDetail": "projection_and_attribute_references_not_complete_provenance",
+          "excludedSources": []
+        },
+        "capacitorRecharge.nominalRechargeSeconds": {
+          "valuePath": "/capacitorRecharge/nominalRechargeSeconds",
+          "value": 93.75,
+          "unit": "s",
+          "state": "available",
+          "reason": null,
+          "basis": "recharge_nominal_seconds",
+          "sourceAttributeKeys": [
+            "ship/55"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/55"
+          ],
+          "sourcePaths": [],
+          "sourceDetail": "projection_and_attribute_references_not_complete_provenance",
+          "excludedSources": []
+        },
+        "capacitorRecharge.queryFraction": {
+          "valuePath": "/capacitorRecharge/queryFraction",
+          "value": 1,
+          "unit": "scalar",
+          "state": "available",
+          "reason": null,
+          "basis": "recharge_query_fraction",
+          "sourceAttributeKeys": [],
+          "dependencyAttributeKeys": [],
+          "sourcePaths": [
+            "/metricContext/capacitorFraction"
+          ],
+          "sourceDetail": "projection_and_attribute_references_not_complete_provenance",
+          "excludedSources": []
+        },
+        "capacitorRecharge.instantaneousRecharge": {
+          "valuePath": "/capacitorRecharge/instantaneousRecharge",
+          "value": 0,
+          "unit": "gj/s",
+          "state": "available",
+          "reason": null,
+          "basis": "recharge_at_query_fraction",
+          "sourceAttributeKeys": [
+            "ship/482",
+            "ship/55"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/482",
+            "ship/55"
+          ],
+          "sourcePaths": [
+            "/metricContext/capacitorFraction"
+          ],
+          "sourceDetail": "projection_and_attribute_references_not_complete_provenance",
+          "excludedSources": []
+        },
+        "capacitorRecharge.peakRecharge": {
+          "valuePath": "/capacitorRecharge/peakRecharge",
+          "value": 8.333333333333334,
+          "unit": "gj/s",
+          "state": "available",
+          "reason": null,
+          "basis": "recharge_peak_at_quarter_fraction",
+          "sourceAttributeKeys": [
+            "ship/482",
+            "ship/55"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/482",
+            "ship/55"
+          ],
+          "sourcePaths": [],
+          "sourceDetail": "projection_and_attribute_references_not_complete_provenance",
+          "excludedSources": []
+        },
+        "capacitorRecharge.peakFraction": {
+          "valuePath": "/capacitorRecharge/peakFraction",
+          "value": 0.25,
+          "unit": "scalar",
+          "state": "available",
+          "reason": null,
+          "basis": "recharge_peak_fraction",
+          "sourceAttributeKeys": [],
+          "dependencyAttributeKeys": [],
+          "sourcePaths": [],
+          "sourceDetail": "projection_and_attribute_references_not_complete_provenance",
+          "excludedSources": []
+        },
+        "capacitor.averageActiveDrain": {
+          "valuePath": "/capacitor/averageActiveDrain",
+          "value": 0.3,
+          "unit": "gj/s",
+          "state": "available",
+          "reason": null,
+          "basis": "capacitor_average_active_drain",
+          "sourceAttributeKeys": [
+            "module.eft-2/6",
+            "module.eft-2/73"
+          ],
+          "dependencyAttributeKeys": [
+            "module.eft-2/6",
+            "module.eft-2/73"
+          ],
+          "sourcePaths": [
+            "/capacitor/scope",
+            "/capacitorContributions"
+          ],
+          "sourceDetail": "projection_and_attribute_references_not_complete_provenance",
+          "excludedSources": []
+        },
+        "capacitor.peakSurplus": {
+          "valuePath": "/capacitor/peakSurplus",
+          "value": 8.033333333333333,
+          "unit": "gj/s",
+          "state": "available",
+          "reason": null,
+          "basis": "capacitor_peak_surplus",
+          "sourceAttributeKeys": [
+            "ship/482",
+            "ship/55",
+            "module.eft-2/6",
+            "module.eft-2/73"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/482",
+            "ship/55",
+            "module.eft-2/6",
+            "module.eft-2/73"
+          ],
+          "sourcePaths": [
+            "/capacitor/scope",
+            "/capacitorContributions"
+          ],
+          "sourceDetail": "projection_and_attribute_references_not_complete_provenance",
+          "excludedSources": []
+        },
+        "capacitor.netRechargeAtQueryFraction": {
+          "valuePath": "/capacitor/netRechargeAtQueryFraction",
+          "value": -0.3,
+          "unit": "gj/s",
+          "state": "available",
+          "reason": null,
+          "basis": "capacitor_net_recharge_at_query_fraction",
+          "sourceAttributeKeys": [
+            "ship/482",
+            "ship/55",
+            "module.eft-2/6",
+            "module.eft-2/73"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/482",
+            "ship/55",
+            "module.eft-2/6",
+            "module.eft-2/73"
+          ],
+          "sourcePaths": [
+            "/capacitor/scope",
+            "/capacitorContributions",
+            "/metricContext/capacitorFraction"
+          ],
+          "sourceDetail": "projection_and_attribute_references_not_complete_provenance",
+          "excludedSources": []
+        },
+        "capacitor.stableFraction": {
+          "valuePath": "/capacitor/stableFraction",
+          "value": 0.9819175083453431,
+          "unit": "scalar",
+          "state": "available",
+          "reason": null,
+          "basis": "capacitor_average_model_stable_fraction",
+          "sourceAttributeKeys": [
+            "ship/482",
+            "ship/55",
+            "module.eft-2/6",
+            "module.eft-2/73"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/482",
+            "ship/55",
+            "module.eft-2/6",
+            "module.eft-2/73"
+          ],
+          "sourcePaths": [
+            "/capacitor/scope",
+            "/capacitorContributions"
+          ],
+          "sourceDetail": "projection_and_attribute_references_not_complete_provenance",
+          "excludedSources": []
+        },
+        "capacitor.unstableFraction": {
+          "valuePath": "/capacitor/unstableFraction",
+          "value": 8.249165465691241e-05,
+          "unit": "scalar",
+          "state": "available",
+          "reason": null,
+          "basis": "capacitor_average_model_unstable_fraction",
+          "sourceAttributeKeys": [
+            "ship/482",
+            "ship/55",
+            "module.eft-2/6",
+            "module.eft-2/73"
+          ],
+          "dependencyAttributeKeys": [
+            "ship/482",
+            "ship/55",
+            "module.eft-2/6",
+            "module.eft-2/73"
+          ],
+          "sourcePaths": [
+            "/capacitor/scope",
+            "/capacitorContributions"
+          ],
+          "sourceDetail": "projection_and_attribute_references_not_complete_provenance",
+          "excludedSources": []
+        }
+      }
+    },
+    "attributes": {
+      "module.eft-2/105": {
+        "key": "module.eft-2/105",
+        "attributeId": 105,
+        "name": "warpScrambleStrength",
+        "unitId": null,
+        "baseValue": 2,
+        "origin": "typeDogma:5439:105",
+        "value": 2,
+        "dependencies": [],
+        "steps": []
+      },
+      "module.eft-2/1180": {
+        "key": "module.eft-2/1180",
+        "attributeId": 1180,
+        "name": "heatAbsorbtionRateModifier",
+        "unitId": null,
+        "baseValue": 0.01,
+        "origin": "typeDogma:5439:1180",
+        "value": 0.01,
+        "dependencies": [],
+        "steps": []
+      },
+      "module.eft-2/1211": {
+        "key": "module.eft-2/1211",
+        "attributeId": 1211,
+        "name": "heatDamage",
+        "unitId": 113,
+        "baseValue": 5,
+        "origin": "typeDogma:5439:1211",
+        "value": 3.75,
+        "dependencies": [
+          "skill.28164/1229"
+        ],
+        "steps": [
+          {
+            "modifierId": "skill.28164.3196.0.module.eft-2",
+            "effectId": 3196,
+            "sourceId": "skill.28164",
+            "operation": 6,
+            "sourceValue": -25,
+            "penalty": 1,
+            "before": 5,
+            "after": 3.75
+          }
+        ]
+      },
+      "module.eft-2/1212": {
+        "key": "module.eft-2/1212",
+        "attributeId": 1212,
+        "name": "requiredThermoDynamicsSkill",
+        "unitId": 140,
+        "baseValue": 1,
+        "origin": "typeDogma:5439:1212",
+        "value": 1,
+        "dependencies": [],
+        "steps": []
+      },
+      "module.eft-2/1222": {
+        "key": "module.eft-2/1222",
+        "attributeId": 1222,
+        "name": "overloadRangeBonus",
+        "unitId": 105,
+        "baseValue": 20,
+        "origin": "typeDogma:5439:1222",
+        "value": 20,
+        "dependencies": [],
+        "steps": []
+      },
+      "module.eft-2/1350": {
+        "key": "module.eft-2/1350",
+        "attributeId": 1350,
+        "name": "activationBlockedStrenght",
+        "unitId": null,
+        "baseValue": 1,
+        "origin": "typeDogma:5439:1350",
+        "value": 1,
+        "dependencies": [],
+        "steps": []
+      },
+      "module.eft-2/1470": {
+        "key": "module.eft-2/1470",
+        "attributeId": 1470,
+        "name": "maxVelocityMultiplier",
+        "unitId": 104,
+        "baseValue": 1,
+        "origin": "typeDogma:5439:1470",
+        "value": 1,
+        "dependencies": [],
+        "steps": []
+      },
+      "module.eft-2/1544": {
+        "key": "module.eft-2/1544",
+        "attributeId": 1544,
+        "name": "maxGroupFitted",
+        "unitId": null,
+        "baseValue": 0,
+        "origin": "declared_dogma_default",
+        "value": 0,
+        "dependencies": [],
+        "steps": []
+      },
+      "module.eft-2/158": {
+        "key": "module.eft-2/158",
+        "attributeId": 158,
+        "name": "falloff",
+        "unitId": 1,
+        "baseValue": 0,
+        "origin": "typeDogma:5439:158",
+        "value": 0,
+        "dependencies": [],
+        "steps": []
+      },
+      "module.eft-2/161": {
+        "key": "module.eft-2/161",
+        "attributeId": 161,
+        "name": "volume",
+        "unitId": 9,
+        "baseValue": 5,
+        "origin": "types:5439:volume",
+        "value": 5,
+        "dependencies": [],
+        "steps": []
+      },
+      "module.eft-2/182": {
+        "key": "module.eft-2/182",
+        "attributeId": 182,
+        "name": "requiredSkill1",
+        "unitId": 116,
+        "baseValue": 3435,
+        "origin": "typeDogma:5439:182",
+        "value": 3435,
+        "dependencies": [],
+        "steps": []
+      },
+      "module.eft-2/183": {
+        "key": "module.eft-2/183",
+        "attributeId": 183,
+        "name": "requiredSkill2",
+        "unitId": 116,
+        "baseValue": 3449,
+        "origin": "typeDogma:5439:183",
+        "value": 3449,
+        "dependencies": [],
+        "steps": []
+      },
+      "module.eft-2/277": {
+        "key": "module.eft-2/277",
+        "attributeId": 277,
+        "name": "requiredSkill1Level",
+        "unitId": null,
+        "baseValue": 1,
+        "origin": "typeDogma:5439:277",
+        "value": 1,
+        "dependencies": [],
+        "steps": []
+      },
+      "module.eft-2/278": {
+        "key": "module.eft-2/278",
+        "attributeId": 278,
+        "name": "requiredSkill2Level",
+        "unitId": null,
+        "baseValue": 1,
+        "origin": "typeDogma:5439:278",
+        "value": 1,
+        "dependencies": [],
+        "steps": []
+      },
+      "module.eft-2/30": {
+        "key": "module.eft-2/30",
+        "attributeId": 30,
+        "name": "power",
+        "unitId": 107,
+        "baseValue": 1,
+        "origin": "typeDogma:5439:30",
+        "value": 1,
+        "dependencies": [],
+        "steps": []
+      },
+      "module.eft-2/422": {
+        "key": "module.eft-2/422",
+        "attributeId": 422,
+        "name": "techLevel",
+        "unitId": 140,
+        "baseValue": 1,
+        "origin": "typeDogma:5439:422",
+        "value": 1,
+        "dependencies": [],
+        "steps": []
+      },
+      "module.eft-2/50": {
+        "key": "module.eft-2/50",
+        "attributeId": 50,
+        "name": "cpu",
+        "unitId": 106,
+        "baseValue": 30,
+        "origin": "typeDogma:5439:50",
+        "value": 30,
+        "dependencies": [],
+        "steps": []
+      },
+      "module.eft-2/54": {
+        "key": "module.eft-2/54",
+        "attributeId": 54,
+        "name": "maxRange",
+        "unitId": 1,
+        "baseValue": 7500,
+        "origin": "typeDogma:5439:54",
+        "value": 7500,
+        "dependencies": [],
+        "steps": []
+      },
+      "module.eft-2/6": {
+        "key": "module.eft-2/6",
+        "attributeId": 6,
+        "name": "capacitorNeed",
+        "unitId": 114,
+        "baseValue": 2,
+        "origin": "typeDogma:5439:6",
+        "value": 1.5,
+        "dependencies": [
+          "skill.3435/317"
+        ],
+        "steps": [
+          {
+            "modifierId": "skill.3435.1410.0.module.eft-2",
+            "effectId": 1410,
+            "sourceId": "skill.3435",
+            "operation": 6,
+            "sourceValue": -25,
+            "penalty": 1,
+            "before": 2,
+            "after": 1.5
+          }
+        ]
+      },
+      "module.eft-2/633": {
+        "key": "module.eft-2/633",
+        "attributeId": 633,
+        "name": "metaLevelOld",
+        "unitId": 140,
+        "baseValue": 1,
+        "origin": "typeDogma:5439:633",
+        "value": 1,
+        "dependencies": [],
+        "steps": []
+      },
+      "module.eft-2/73": {
+        "key": "module.eft-2/73",
+        "attributeId": 73,
+        "name": "duration",
+        "unitId": 101,
+        "baseValue": 5000,
+        "origin": "typeDogma:5439:73",
+        "value": 5000,
+        "dependencies": [],
+        "steps": []
+      },
+      "module.eft-2/763": {
+        "key": "module.eft-2/763",
+        "attributeId": 763,
+        "name": "maxGroupActive",
+        "unitId": null,
+        "baseValue": 0,
+        "origin": "declared_dogma_default",
+        "value": 0,
+        "dependencies": [],
+        "steps": []
+      },
+      "module.eft-2/9": {
+        "key": "module.eft-2/9",
+        "attributeId": 9,
+        "name": "hp",
+        "unitId": 113,
+        "baseValue": 40,
+        "origin": "typeDogma:5439:9",
+        "value": 40,
+        "dependencies": [],
+        "steps": []
+      },
+      "module.eft-2/978": {
+        "key": "module.eft-2/978",
+        "attributeId": 978,
+        "name": "maxGroupOnline",
+        "unitId": null,
+        "baseValue": 0,
+        "origin": "declared_dogma_default",
+        "value": 0,
+        "dependencies": [],
+        "steps": []
+      }
+    }
+  }
+}

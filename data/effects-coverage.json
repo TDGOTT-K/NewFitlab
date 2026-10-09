@@ -29992,8 +29992,8 @@
   ],
   "counts": {
     "implemented": 2107,
-    "no static attribute effect": 55,
-    "unimplemented": 64
+    "no static attribute effect": 56,
+    "unimplemented": 63
   },
   "effects": [
     {
@@ -78099,6 +78099,43 @@
       ]
     },
     {
+      "effectId": 5934,
+      "name": "warpScrambleBlockMWDWithNPCEffect",
+      "category": "runtime",
+      "status": "no static attribute effect",
+      "reason": "SDE 3503375 warpScrambleBlockMWDWithNPCEffect has five recipient rules: targetID 105 -\u003E 104 ModAdd, skill3454 1350 -\u003E 1349 ModAdd, 1470 -\u003E 1470 PostAssignment and EffectStopper 6441/6442; complete 30-bearer audit retains 28 published default group52 modules; unchanged Pyfa Effect5934 returns outside projected context, while frozen legacy validates/projects all five rules without source writes; genuine online/active conventional, named/storyline, faction, heavy/officer, Keres/Garmur and both native bound Abyssal controls preserve fitted source values; all twelve official dynamic mappings and complete legal rolls use unchanged real APIs; source bonuses remain independent generic effects 1410/3367/3371/4620/3174; Pyfa omits 1470 assignment and explicit stoppers: adopt complete SDE/legacy target set at medium confidence; recipient warp/MWD/MJD/MJFG/fighter stopping and lifecycle remain unimplemented C7, with no static source write or admission expansion",
+      "typeIds": [
+        447,
+        448,
+        5439,
+        5443,
+        5445,
+        14252,
+        14254,
+        14256,
+        14258,
+        14260,
+        14664,
+        14666,
+        14668,
+        14670,
+        15887,
+        15893,
+        21512,
+        28518,
+        40750,
+        40752,
+        40754,
+        40756,
+        40758,
+        40762,
+        40764,
+        41061,
+        47732,
+        56303
+      ]
+    },
+    {
       "effectId": 6184,
       "name": "shipModuleRemoteCapacitorTransmitter",
       "category": "runtime",
@@ -79365,43 +79402,6 @@
         73408,
         74386,
         76963
-      ]
-    },
-    {
-      "effectId": 5934,
-      "name": "warpScrambleBlockMWDWithNPCEffect",
-      "category": "runtime",
-      "status": "unimplemented",
-      "reason": "attribute modifier 105 -\u003E 104 in Target domain is excluded from static fitting; Target category is excluded from static fitting",
-      "typeIds": [
-        447,
-        448,
-        5439,
-        5443,
-        5445,
-        14252,
-        14254,
-        14256,
-        14258,
-        14260,
-        14664,
-        14666,
-        14668,
-        14670,
-        15887,
-        15893,
-        21512,
-        28518,
-        40750,
-        40752,
-        40754,
-        40756,
-        40758,
-        40762,
-        40764,
-        41061,
-        47732,
-        56303
       ]
     },
     {

@@ -1,0 +1,9 @@
+{
+  "id": "inventory-warp-scramble-heavy-faction-active",
+  "source": "issue #170 effect5934 source control; no recipient",
+  "eft": "[Raven, Warp scramble source control]\nShadow Serpentis Heavy Warp Scrambler",
+  "skills": "all5",
+  "states": {
+    "med:0": "active"
+  }
+}

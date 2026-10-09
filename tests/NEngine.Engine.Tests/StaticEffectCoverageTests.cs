@@ -59,7 +59,7 @@ public sealed class StaticEffectCoverageTests
     [InlineData(6428, EffectCoverageStatus.NoStaticAttributeEffect)] // #189 genuine whole-family source controls.
     [InlineData(67, EffectCoverageStatus.NoStaticAttributeEffect)] // #166 evidenced reload/source boundary.
     [InlineData(6470, EffectCoverageStatus.NoStaticAttributeEffect)] // #155 ship controls; batteries uncapturable.
-    [InlineData(5934, EffectCoverageStatus.Unimplemented)] // Scrambler target writes are not part of #169.
+    [InlineData(5934, EffectCoverageStatus.NoStaticAttributeEffect)] // #170 native source evidence and decision.
     [InlineData(1022, EffectCoverageStatus.Unimplemented)] // Starbase effect without static implementation.
     public void StaticStatusUsesAttributeEvidence(int id, EffectCoverageStatus expected)
     {
@@ -82,6 +82,27 @@ public sealed class StaticEffectCoverageTests
         Assert.Contains(32459, entry.TypeIds);
         Assert.Contains(47736, entry.TypeIds);
         Assert.Contains(56304, entry.TypeIds);
+    }
+
+    [Fact]
+    public void ScramblerRetainsCompleteRecipientRulesAndAllBearers()
+    {
+        var effect = Shared.Data.Effect(5934);
+        var modifiers = Shared.Data.Modifiers(effect).ToArray();
+        Assert.Equal(new[] { (105, 104, 2, -1), (1350, 1349, 2, 3454), (1470, 1470, 7, -1) },
+            modifiers.Take(3).Select(m => (m.ModifyingAttributeId, m.ModifiedAttributeId, m.Operation, m.Filter)));
+        Assert.All(modifiers, m => Assert.Equal(NEngine.Data.ModifierDomain.Target, m.Domain));
+        Assert.All(modifiers.Skip(3), m => Assert.Equal(NEngine.Data.ModifierFunc.EffectStopper, m.Func));
+        Assert.Equal(new[] { 6441, 6442 }, modifiers.Skip(3).Select(m => m.Filter));
+        var bearers = Shared.Data.Types.ToArray().Where(t => Shared.Data.TypeEffects(t).ToArray()
+            .Any(e => e.EffectId == 5934)).ToArray();
+        Assert.Equal(30, bearers.Length);
+        Assert.All(bearers, t => Assert.Equal((7, 52), (t.CategoryId, t.GroupId)));
+        var entry = Assert.Single(EffectCoverage.Generate(Shared.Data), e => e.EffectId == 5934);
+        Assert.Equal(28, entry.TypeIds.Count);
+        Assert.Equal(bearers.Where(t => t.Published).Select(t => t.TypeId), entry.TypeIds);
+        Assert.Contains("medium confidence", entry.Reason);
+        Assert.Contains("unimplemented C7", entry.Reason);
     }
 
     [Fact]
