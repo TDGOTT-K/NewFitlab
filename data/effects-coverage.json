@@ -29992,8 +29992,8 @@
   ],
   "counts": {
     "implemented": 2107,
-    "no static attribute effect": 59,
-    "unimplemented": 60
+    "no static attribute effect": 60,
+    "unimplemented": 59
   },
   "effects": [
     {
@@ -78889,6 +78889,22 @@
       ]
     },
     {
+      "effectId": 6690,
+      "name": "remoteWebifierEntity",
+      "category": "runtime",
+      "status": "no static attribute effect",
+      "reason": "SDE 3503375 remoteWebifierEntity has no modifierInfo; 6/73/54 are source inputs and 2138 identifies recipient resistance; all seven published category18 bearers include four group641 defaults and three group100 non-defaults; unchanged Pyfa Effect6690 reads source speedFactor/range only in projected context and modifies recipient ship maxVelocity; owned-drone dispatch selects passive effects, so deployment does not invoke 6690 on its source; legacy reports outside_static_projection for group641 and inactive_state for group100 while retaining source parameters; these static API boundaries do not show that drones cannot be webified; independent generic source modifiers remain separate; auto-decision #193 / 6072729682 adopts Pyfa projected behavior at medium confidence; recipient webification and combat lifecycle remain unimplemented runtime behavior",
+      "typeIds": [
+        23536,
+        23729,
+        23731,
+        92033,
+        92034,
+        92035,
+        93963
+      ]
+    },
+    {
       "effectId": 6714,
       "name": "ECMBurstJammer",
       "category": "runtime",
@@ -79562,22 +79578,6 @@
         37545,
         37546,
         92451
-      ]
-    },
-    {
-      "effectId": 6690,
-      "name": "remoteWebifierEntity",
-      "category": "runtime",
-      "status": "unimplemented",
-      "reason": "no static attribute implementation established for this runtime exclusion; Target category is excluded from static fitting",
-      "typeIds": [
-        23536,
-        23729,
-        23731,
-        92033,
-        92034,
-        92035,
-        93963
       ]
     },
     {
