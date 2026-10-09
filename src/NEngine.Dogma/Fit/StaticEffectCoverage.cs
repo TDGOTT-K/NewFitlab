@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using NEngine.Data;
 using NEngine.Data.Export;
-
 namespace NEngine.Dogma.Fit;
 
 /// <summary>S1 static attribute coverage, distinct from the compiler's runtime exclusions.</summary>
@@ -84,6 +83,7 @@ public static partial class StaticEffectCoverage
             return EffectCoverageStatus.NoStaticAttributeEffect;
         }
         if (effect.EffectId == 6423) return GuidanceDisruptorStaticCoverage(out reason);
+        if (effect.EffectId == 6425) return TargetPainterStaticCoverage(out reason);
         foreach (var modifier in data.Modifiers(effect))
         {
             if (modifier.Func == ModifierFunc.EffectStopper) continue;
