@@ -123,7 +123,7 @@ def capture(args, types, evidence):
     evidence["pyfaEffectsSha256"] = hashlib.sha256((args.pyfa / "eos/effects.py").read_bytes()).hexdigest()
     evidence["legacySourceSha256"] = {}
     for file in ("EveDisruption.cs", "EveScriptGraph.cs", "EveFitting.cs", "EveWeaponDisruptionInteraction.cs"):
-        source = subprocess.check_output(["git", "-C", str(LEGACY), "show",
+        source = subprocess.check_output(["git", "-C", str(args.legacy_root), "show",
                                           f"{COMMIT}:src/NEngine.Core/Dogma/{file}"])
         evidence["legacySourceSha256"][file] = hashlib.sha256(source).hexdigest()
     pyfa = load_module("guidance_pyfa", ROOT / "tools/capture/pyfa")
@@ -142,12 +142,15 @@ def capture(args, types, evidence):
         sde_defaults = {r["_key"]: r.get("defaultValue")
                         for r in map(json.loads, archive.open("dogmaAttributes.jsonl"))}
     legacy = load_module("guidance_legacy", ROOT / "tools/capture/legacy")
-    work = Path(tempfile.mkdtemp(prefix="guidance192-", dir=LEGACY / "artifacts"))
-    dotnet = LEGACY / ".tools/dotnet/dotnet.exe"
+    (args.legacy_root / "artifacts").mkdir(exist_ok=True)
+    work = Path(tempfile.mkdtemp(prefix="guidance192-", dir=args.legacy_root / "artifacts"))
+    sdk = Path(os.environ.get("NENGINE_DOTNET_ROOT", str(args.legacy_root / ".tools/dotnet")))
+    dotnet = sdk / ("dotnet.exe" if os.name == "nt" else "dotnet")
     env = dict(os.environ, DOTNET_ROOT=str(dotnet.parent), DOTNET_CLI_TELEMETRY_OPTOUT="1", DOTNET_NOLOGO="1")
     env["DOTNET_GCHeapHardLimit"] = "30000000"
-    cli, commit = legacy.build(SimpleNamespace(commit=COMMIT, cli=args.cli, legacy_root=LEGACY), dotnet, env, work)
-    data = LEGACY / "artifacts/sde-mutation-index-002"
+    cli, commit = legacy.build(SimpleNamespace(commit=COMMIT, cli=args.cli, legacy_root=args.legacy_root),
+                               dotnet, env, work)
+    data = args.data or args.legacy_root / "artifacts/sde-mutation-index-002"
     manifest = legacy.read(data / "manifest.json")
     assert manifest["source"]["sha256"] == evidence["source"]["sha256"]
     generator = {"tool": "legacy", "version": commit, "data": "3503375",
@@ -156,7 +159,7 @@ def capture(args, types, evidence):
     evidence["legacyGenerator"] = generator
     evidence["rawDirectory"] = str(work)
     source_tables = legacy.tables(data)
-    legacy_args = SimpleNamespace(data=data, legacy_root=LEGACY, reuse_capture=None,
+    legacy_args = SimpleNamespace(data=data, legacy_root=args.legacy_root, reuse_capture=None,
                                   tactical_modes={}, cargo_capacity=True,
                                   warp_speed=True, lock_times=False, preserve_stats_from=None,
                                   output=args.output / "legacy")
@@ -359,11 +362,15 @@ def main():
     parser.add_argument("--output", type=Path, default=ROOT / "artifacts/guidance192")
     parser.add_argument("--only", action="append", help="Capture selected configuration; repeatable")
     parser.add_argument("--cli", type=Path, help="Use an already audited unchanged frozen build")
+    parser.add_argument("--legacy-root", type=Path, default=LEGACY, help="Frozen legacy Git checkout")
+    parser.add_argument("--data", type=Path, help="Legacy SHA-pinned SDE index directory")
     parser.add_argument("--reuse-capture", type=Path, help="Reuse verified matching raw source requests and receipts")
     parser.add_argument("--publish", action="store_true", help="Validate and retain the complete captured family")
     parser.add_argument("--validate", action="store_true", help="Audit SDE and verify retained paired source receipts")
     parser.add_argument("--record-raw", action="store_true", help="Select source coverage from retained raw receipts")
     args = parser.parse_args()
+    args.legacy_root = args.legacy_root.resolve()
+    args.data = args.data.resolve() if args.data else None
     types, evidence = audit(args.sde)
     if args.record_raw:
         for file in (ROOT / "cases/ref/legacy/guidance-source").glob("*/sde-fit.json"):
