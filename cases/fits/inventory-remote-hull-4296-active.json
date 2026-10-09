@@ -1,0 +1,9 @@
+{
+  "id": "inventory-remote-hull-4296-active",
+  "source": "issue #187 remote hull source; no recipient",
+  "eft": "[Augoror, Remote hull source]\nMedium Remote Hull Repairer II",
+  "skills": "all5",
+  "states": {
+    "high:0": "active"
+  }
+}
