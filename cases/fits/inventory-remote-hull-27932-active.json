@@ -1,0 +1,9 @@
+{
+  "id": "inventory-remote-hull-27932-active",
+  "source": "issue #187 remote hull source; no recipient",
+  "eft": "[Rifter, Remote hull source]\nSmall Remote Hull Repairer I",
+  "skills": "all5",
+  "states": {
+    "high:0": "active"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "id": "inventory-remote-hull-triage-active",
+  "source": "issue #187 remote hull source; no recipient",
+  "eft": "[Apostle, Remote hull source]\nCapital Remote Hull Repairer II\nTriage Module I",
+  "skills": "all5",
+  "states": {
+    "high:1": "active",
+    "high:0": "active"
+  }
+}
