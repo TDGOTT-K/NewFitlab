@@ -254,6 +254,18 @@ public static class StaticEffectCoverage
                 + "through the generic compiler";
             return EffectCoverageStatus.NoStaticAttributeEffect;
         }
+        // Auto-decision6071974091 (#165); tools/capture/projectile_entities_audit.py checks pinned routes.
+        if (effect.EffectId == 1086 && data.Modifiers(effect).IsEmpty)
+        {
+            reason = "SDE 3503375 projectileFiredForEntities has no modifierInfo or expression; all 36 "
+                + "published category-23/group-426 and group-449 batteries use it as a default effect; "
+                + "pinned Pyfa has no POS fitting route or handler and frozen legacy rejects starbase fits; "
+                + "public POS documentation gives no static attribute contribution for this effect; "
+                + "decision6071974091 and 12.1 step 5 establish whole-effect no-static at medium confidence; "
+                + "separate tower/ammunition effects remain unchanged; unsupported POS capture boundary "
+                + "is a limitation, not evidence of base or final values; firing lifecycle remains unimplemented";
+            return EffectCoverageStatus.NoStaticAttributeEffect;
+        }
         // Only explicit action-only exclusions establish absence of static attribute transformations.
         // Target/area/dungeon category alone says nothing about recipient attributes.
         if (effect.EffectId is 4 or 26 or 27 or 4936 or 5275 or 48 or 38 or 101 or 103 or 104 or 127
