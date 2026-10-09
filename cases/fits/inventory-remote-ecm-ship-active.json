@@ -1,0 +1,13 @@
+{
+  "id": "inventory-remote-ecm-ship-active",
+  "source": "issue #155 effect6470 genuine paired ship control",
+  "eft": "[Blackbird, ECM source audit]\nRadar ECM II\nLadar ECM II\nMagnetometric ECM II\nGravimetric ECM II\nMultispectral ECM II\nSignal Distortion Amplifier II\nMedium Particle Dispersion Augmentor I\nMedium Particle Dispersion Projector I\n",
+  "skills": "all5",
+  "states": {
+    "med:0": "active",
+    "med:1": "active",
+    "med:2": "active",
+    "med:3": "active",
+    "med:4": "active"
+  }
+}
