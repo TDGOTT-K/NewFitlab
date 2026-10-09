@@ -9,6 +9,7 @@ using Xunit;
 
 namespace NEngine.Engine.Tests;
 
+[Collection<MotionAllocationCollection>]
 public sealed class MotionTests
 {
     private static readonly EntityId Ship = new(0, 0);
@@ -102,9 +103,18 @@ public sealed class MotionTests
         fork.AdvanceTo(4_000_000);
         Assert.Equal(hash, fork.StateHash());
         simulation.AdvanceTo(5_000_000); // warm the queue before measuring
-        var allocated = GC.GetAllocatedBytesForCurrentThread();
-        simulation.AdvanceTo(100_000_000);
-        Assert.Equal(allocated, GC.GetAllocatedBytesForCurrentThread());
+        // Background GC can report positive deltas during an empty interval (dotnet/runtime #134724).
+        // Make the process-wide measurement deterministic; failure to enter or retain it fails the test.
+        Assert.True(GC.TryStartNoGCRegion(16 * 1024 * 1024));
+        long allocated, after;
+        try
+        {
+            allocated = GC.GetAllocatedBytesForCurrentThread();
+            simulation.AdvanceTo(100_000_000);
+            after = GC.GetAllocatedBytesForCurrentThread();
+        }
+        finally { GC.EndNoGCRegion(); }
+        Assert.Equal(allocated, after);
     }
 
     [Fact]
@@ -185,3 +195,6 @@ public sealed class MotionTests
         public void Settle(ModuleContext context) { }
     }
 }
+
+[CollectionDefinition(DisableParallelization = true)]
+public sealed class MotionAllocationCollection;
