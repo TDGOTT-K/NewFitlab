@@ -1,0 +1,2240 @@
+{
+  "sdeSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+  "pyfaArchiveSha256": "72dc648184c57a9b89338ab4139c9c083645a0c81e78e39a12ab85a27d324944",
+  "legacyCommit": "53ac75391ce1673a2fb591e676a351d10ef51c26",
+  "effect": {
+    "_key": 6185,
+    "disallowAutoRepeat": false,
+    "dischargeAttributeID": 6,
+    "durationAttributeID": 73,
+    "effectCategoryID": 2,
+    "electronicChance": false,
+    "falloffAttributeID": 2044,
+    "guid": "effects.RemoteHullRepair",
+    "isAssistance": true,
+    "isOffensive": false,
+    "isWarpSafe": false,
+    "name": "shipModuleRemoteHullRepairer",
+    "propulsionChance": false,
+    "published": false,
+    "rangeAttributeID": 54,
+    "rangeChance": false,
+    "resistanceAttributeID": 2116
+  },
+  "sourceModifiers": {
+    "2979": {
+      "_key": 2979,
+      "disallowAutoRepeat": false,
+      "effectCategoryID": 0,
+      "electronicChance": false,
+      "guid": "",
+      "iconID": 0,
+      "isAssistance": false,
+      "isOffensive": false,
+      "isWarpSafe": false,
+      "modifierInfo": [
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 6,
+          "modifyingAttributeID": 317,
+          "operation": 6,
+          "skillTypeID": 27902
+        }
+      ],
+      "name": "\tskillRemoteHullRepairSystemsCapNeedBonus",
+      "propulsionChance": false,
+      "published": false,
+      "rangeChance": false
+    },
+    "2980": {
+      "_key": 2980,
+      "disallowAutoRepeat": false,
+      "effectCategoryID": 0,
+      "electronicChance": false,
+      "guid": "",
+      "iconID": 0,
+      "isAssistance": false,
+      "isOffensive": false,
+      "isWarpSafe": false,
+      "modifierInfo": [
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 6,
+          "modifyingAttributeID": 317,
+          "operation": 6,
+          "skillTypeID": 27936
+        }
+      ],
+      "name": "skillCapitalRemoteHullRepairSystemsCapNeedBonus",
+      "propulsionChance": false,
+      "published": false,
+      "rangeChance": false
+    },
+    "6581": {
+      "_key": 6581,
+      "disallowAutoRepeat": false,
+      "dischargeAttributeID": 6,
+      "durationAttributeID": 73,
+      "effectCategoryID": 1,
+      "electronicChance": false,
+      "guid": "effects.TriageMode",
+      "isAssistance": false,
+      "isOffensive": false,
+      "isWarpSafe": false,
+      "modifierInfo": [
+        {
+          "domain": "shipID",
+          "func": "ItemModifier",
+          "modifiedAttributeID": 2116,
+          "modifyingAttributeID": 2342,
+          "operation": 6
+        },
+        {
+          "domain": "shipID",
+          "func": "ItemModifier",
+          "modifiedAttributeID": 2135,
+          "modifyingAttributeID": 2352,
+          "operation": 6
+        },
+        {
+          "domain": "shipID",
+          "func": "ItemModifier",
+          "modifiedAttributeID": 2112,
+          "modifyingAttributeID": 2351,
+          "operation": 6
+        },
+        {
+          "domain": "shipID",
+          "func": "ItemModifier",
+          "modifiedAttributeID": 2253,
+          "modifyingAttributeID": 2253,
+          "operation": 7
+        },
+        {
+          "domain": "charID",
+          "func": "OwnerRequiredSkillModifier",
+          "modifiedAttributeID": 114,
+          "modifyingAttributeID": 1255,
+          "operation": 6,
+          "skillTypeID": 3436
+        },
+        {
+          "domain": "charID",
+          "func": "OwnerRequiredSkillModifier",
+          "modifiedAttributeID": 116,
+          "modifyingAttributeID": 1255,
+          "operation": 6,
+          "skillTypeID": 3436
+        },
+        {
+          "domain": "charID",
+          "func": "OwnerRequiredSkillModifier",
+          "modifiedAttributeID": 117,
+          "modifyingAttributeID": 1255,
+          "operation": 6,
+          "skillTypeID": 3436
+        },
+        {
+          "domain": "charID",
+          "func": "OwnerRequiredSkillModifier",
+          "modifiedAttributeID": 118,
+          "modifyingAttributeID": 1255,
+          "operation": 6,
+          "skillTypeID": 3436
+        },
+        {
+          "domain": "shipID",
+          "func": "ItemModifier",
+          "modifiedAttributeID": 37,
+          "modifyingAttributeID": 20,
+          "operation": 6
+        },
+        {
+          "domain": "shipID",
+          "func": "ItemModifier",
+          "modifiedAttributeID": 104,
+          "modifyingAttributeID": 852,
+          "operation": 2
+        },
+        {
+          "domain": "shipID",
+          "func": "ItemModifier",
+          "modifiedAttributeID": 2354,
+          "modifyingAttributeID": 2354,
+          "operation": 2
+        },
+        {
+          "domain": "shipID",
+          "func": "ItemModifier",
+          "modifiedAttributeID": 2343,
+          "modifyingAttributeID": 2343,
+          "operation": 2
+        },
+        {
+          "domain": "shipID",
+          "func": "ItemModifier",
+          "modifiedAttributeID": 4,
+          "modifyingAttributeID": 1471,
+          "operation": 4
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationGroupModifier",
+          "groupID": 1672,
+          "modifiedAttributeID": 6,
+          "modifyingAttributeID": 1190,
+          "operation": 6
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationGroupModifier",
+          "groupID": 201,
+          "modifiedAttributeID": 6,
+          "modifyingAttributeID": 1190,
+          "operation": 6
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationGroupModifier",
+          "groupID": 208,
+          "modifiedAttributeID": 6,
+          "modifyingAttributeID": 1190,
+          "operation": 6
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationGroupModifier",
+          "groupID": 291,
+          "modifiedAttributeID": 6,
+          "modifyingAttributeID": 1190,
+          "operation": 6
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationGroupModifier",
+          "groupID": 379,
+          "modifiedAttributeID": 6,
+          "modifyingAttributeID": 1190,
+          "operation": 6
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationGroupModifier",
+          "groupID": 80,
+          "modifiedAttributeID": 6,
+          "modifyingAttributeID": 1190,
+          "operation": 6
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 6,
+          "modifyingAttributeID": 1190,
+          "operation": 6,
+          "skillTypeID": 3435
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 84,
+          "modifyingAttributeID": 2345,
+          "operation": 6,
+          "skillTypeID": 24568
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 68,
+          "modifyingAttributeID": 2345,
+          "operation": 6,
+          "skillTypeID": 24571
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 90,
+          "modifyingAttributeID": 2345,
+          "operation": 6,
+          "skillTypeID": 24572
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 83,
+          "modifyingAttributeID": 2345,
+          "operation": 6,
+          "skillTypeID": 27936
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 73,
+          "modifyingAttributeID": 2344,
+          "operation": 6,
+          "skillTypeID": 24568
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 73,
+          "modifyingAttributeID": 2344,
+          "operation": 6,
+          "skillTypeID": 24571
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 73,
+          "modifyingAttributeID": 2344,
+          "operation": 6,
+          "skillTypeID": 24572
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 73,
+          "modifyingAttributeID": 2344,
+          "operation": 6,
+          "skillTypeID": 27936
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 54,
+          "modifyingAttributeID": 2348,
+          "operation": 6,
+          "skillTypeID": 24568
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 54,
+          "modifyingAttributeID": 2348,
+          "operation": 6,
+          "skillTypeID": 24571
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 54,
+          "modifyingAttributeID": 2348,
+          "operation": 6,
+          "skillTypeID": 24572
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 54,
+          "modifyingAttributeID": 2348,
+          "operation": 6,
+          "skillTypeID": 27936
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 2044,
+          "modifyingAttributeID": 2348,
+          "operation": 6,
+          "skillTypeID": 24568
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 2044,
+          "modifyingAttributeID": 2348,
+          "operation": 6,
+          "skillTypeID": 24571
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 2044,
+          "modifyingAttributeID": 2348,
+          "operation": 6,
+          "skillTypeID": 24572
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 2044,
+          "modifyingAttributeID": 2348,
+          "operation": 6,
+          "skillTypeID": 27936
+        },
+        {
+          "domain": "shipID",
+          "func": "ItemModifier",
+          "modifiedAttributeID": 564,
+          "modifyingAttributeID": 565,
+          "operation": 0
+        },
+        {
+          "domain": "shipID",
+          "func": "ItemModifier",
+          "modifiedAttributeID": 192,
+          "modifyingAttributeID": 235,
+          "operation": 2
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 84,
+          "modifyingAttributeID": 2347,
+          "operation": 6,
+          "skillTypeID": 21803
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 68,
+          "modifyingAttributeID": 2347,
+          "operation": 6,
+          "skillTypeID": 21802
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 73,
+          "modifyingAttributeID": 2346,
+          "operation": 6,
+          "skillTypeID": 21803
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 73,
+          "modifyingAttributeID": 2346,
+          "operation": 6,
+          "skillTypeID": 21802
+        },
+        {
+          "domain": "shipID",
+          "func": "ItemModifier",
+          "modifiedAttributeID": 1973,
+          "modifyingAttributeID": 1974,
+          "operation": 2
+        }
+      ],
+      "name": "moduleBonusTriageModule",
+      "propulsionChance": false,
+      "published": false,
+      "rangeChance": false
+    }
+  },
+  "bearers": [
+    {
+      "type": {
+        "_key": 3986,
+        "basePrice": 31244.0,
+        "description": {
+          "de": "Dieses Modul verwendet Nano-Roboter, um Schaden an der H\u00fclle des Zielschiffs zu reparieren.",
+          "en": "This module uses nano-assemblers to repair damage done to the hull of the Target ship.",
+          "es": "Este m\u00f3dulo usa nanoensambladores para reparar el da\u00f1o infligido al casco de la nave objetivo.",
+          "fr": "Module utilisant des nano-assembleurs pour r\u00e9parer les d\u00e9g\u00e2ts inflig\u00e9s \u00e0 la coque du vaisseau cible.",
+          "ja": "\u30ca\u30ce\u30a2\u30bb\u30f3\u30d6\u30e9\u30fc\u3092\u4f7f\u7528\u3057\u3066\u3001\u30bf\u30fc\u30b2\u30c3\u30c8\u3057\u305f\u8266\u8239\u306e\u8239\u4f53\u304c\u53d7\u3051\u305f\u30c0\u30e1\u30fc\u30b8\u3092\u4fee\u7406\u3059\u308b\u30e2\u30b8\u30e5\u30fc\u30eb\u3002",
+          "ko": "\ub098\ub178 \uc5b4\uc148\ube14\ub7ec\ub97c \uc0ac\uc6a9\ud558\uc5ec \ub300\uc0c1 \ud568\uc120\uc758 \uc120\uccb4\ub97c \uc218\ub9ac\ud558\ub294 \ubaa8\ub4c8\uc785\ub2c8\ub2e4.",
+          "ru": "\u0414\u0430\u043d\u043d\u044b\u0439 \u043c\u043e\u0434\u0443\u043b\u044c \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u0435\u0442 \u043d\u0430\u043d\u043e\u0441\u0431\u043e\u0440\u0449\u0438\u043a\u0438 \u0434\u043b\u044f \u0440\u0435\u043c\u043e\u043d\u0442\u0430 \u043f\u043e\u0432\u0440\u0435\u0436\u0434\u0435\u043d\u0438\u0439 \u043a\u043e\u0440\u043f\u0443\u0441\u0430 \u043a\u043e\u0440\u0430\u0431\u043b\u044f-\u0446\u0435\u043b\u0438.",
+          "zh": "\u8be5\u88c5\u5907\u4f7f\u7528\u7eb3\u7c73\u7ea7\u88c5\u914d\u5668\u6765\u4fee\u590d\u5bf9\u76ee\u6807\u8230\u8239\u7ed3\u6784\u9020\u6210\u7684\u635f\u4f24\u3002"
+        },
+        "groupID": 585,
+        "iconID": 21428,
+        "isRepackable": true,
+        "marketGroupID": 1062,
+        "mass": 20.0,
+        "metaGroupID": 2,
+        "metaLevel": 5,
+        "name": {
+          "de": "Large Remote Hull Repairer II",
+          "en": "Large Remote Hull Repairer II",
+          "es": "Reparador de casco remoto grande\u00a0II",
+          "fr": "Grand r\u00e9parateur de coque \u00e0 distance II",
+          "ja": "\u5927\u578b\u30ea\u30e2\u30fc\u30c8\u8239\u4f53\u30ea\u30da\u30a2\u30e9II",
+          "ko": "\ub300\ud615 \uc6d0\uaca9 \uc120\uccb4\uc218\ub9ac \uc7a5\uce58 II",
+          "ru": "Large Remote Hull Repairer II",
+          "zh": "\u5927\u578b\u8fdc\u7a0b\u7ed3\u6784\u7ef4\u4fee\u5668 II"
+        },
+        "packagedVolume": 50.0,
+        "portionSize": 1,
+        "published": true,
+        "techLevel": 2,
+        "variationParentTypeID": 27904,
+        "volume": 50.0
+      },
+      "group": {
+        "_key": 585,
+        "anchorable": false,
+        "anchored": false,
+        "categoryID": 7,
+        "fittableNonSingleton": false,
+        "iconID": 0,
+        "name": {
+          "de": "Fern-H\u00fcllenreparierer",
+          "en": "Remote Hull Repairer",
+          "es": "Reparador de casco remoto",
+          "fr": "R\u00e9parateur de coque \u00e0 distance",
+          "ja": "\u30ea\u30e2\u30fc\u30c8\u8239\u4f53\u30ea\u30da\u30a2\u30e9",
+          "ko": "\uc6d0\uaca9 \uc120\uccb4\uc218\ub9ac \uc7a5\uce58",
+          "ru": "\u0421\u0438\u0441\u0442\u0435\u043c\u0430 \u0434\u0438\u0441\u0442\u0430\u043d\u0446\u0438\u043e\u043d\u043d\u043e\u0433\u043e \u0440\u0435\u043c\u043e\u043d\u0442\u0430 \u043a\u043e\u0440\u043f\u0443\u0441\u0430",
+          "zh": "\u8fdc\u7a0b\u8239\u4f53\u7ef4\u4fee\u88c5\u7f6e"
+        },
+        "published": true,
+        "useBasePrice": false
+      },
+      "dogma": {
+        "_key": 3986,
+        "dogmaAttributes": [
+          {
+            "attributeID": 6,
+            "value": 488.0
+          },
+          {
+            "attributeID": 9,
+            "value": 40.0
+          },
+          {
+            "attributeID": 30,
+            "value": 399.0
+          },
+          {
+            "attributeID": 50,
+            "value": 99.0
+          },
+          {
+            "attributeID": 54,
+            "value": 14400.0
+          },
+          {
+            "attributeID": 73,
+            "value": 6000.0
+          },
+          {
+            "attributeID": 83,
+            "value": 230.0
+          },
+          {
+            "attributeID": 182,
+            "value": 27902.0
+          },
+          {
+            "attributeID": 277,
+            "value": 5.0
+          },
+          {
+            "attributeID": 422,
+            "value": 2.0
+          },
+          {
+            "attributeID": 633,
+            "value": 5.0
+          },
+          {
+            "attributeID": 1180,
+            "value": 0.02
+          },
+          {
+            "attributeID": 1206,
+            "value": -15.0
+          },
+          {
+            "attributeID": 1211,
+            "value": 2.0
+          },
+          {
+            "attributeID": 1212,
+            "value": 1.0
+          },
+          {
+            "attributeID": 2044,
+            "value": 8400.0
+          }
+        ],
+        "dogmaEffects": [
+          {
+            "effectID": 12,
+            "isDefault": false
+          },
+          {
+            "effectID": 16,
+            "isDefault": false
+          },
+          {
+            "effectID": 3002,
+            "isDefault": false
+          },
+          {
+            "effectID": 6185,
+            "isDefault": true
+          }
+        ]
+      }
+    },
+    {
+      "type": {
+        "_key": 4296,
+        "basePrice": 31244.0,
+        "description": {
+          "de": "Dieses Modul verwendet Nano-Roboter, um Schaden an der H\u00fclle des Zielschiffs zu reparieren.",
+          "en": "This module uses nano-assemblers to repair damage done to the hull of the Target ship.",
+          "es": "Este m\u00f3dulo utiliza nanoensambladores para reparar el da\u00f1o infligido al casco de la nave.",
+          "fr": "Module utilisant des nano-assembleurs pour r\u00e9parer les d\u00e9g\u00e2ts inflig\u00e9s \u00e0 la coque du vaisseau cible.",
+          "ja": "\u30ca\u30ce\u30a2\u30bb\u30f3\u30d6\u30e9\u30fc\u3092\u4f7f\u7528\u3057\u3066\u3001\u30bf\u30fc\u30b2\u30c3\u30c8\u3057\u305f\u8266\u8239\u306e\u8239\u4f53\u304c\u53d7\u3051\u305f\u30c0\u30e1\u30fc\u30b8\u3092\u4fee\u7406\u3059\u308b\u30e2\u30b8\u30e5\u30fc\u30eb\u3002",
+          "ko": "\ub098\ub178 \uc5b4\uc148\ube14\ub7ec\ub97c \uc0ac\uc6a9\ud558\uc5ec \ub300\uc0c1 \ud568\uc120\uc758 \uc120\uccb4\ub97c \uc218\ub9ac\ud558\ub294 \ubaa8\ub4c8\uc785\ub2c8\ub2e4.",
+          "ru": "\u0414\u0430\u043d\u043d\u044b\u0439 \u043c\u043e\u0434\u0443\u043b\u044c \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u0435\u0442 \u043d\u0430\u043d\u043e\u0441\u0431\u043e\u0440\u0449\u0438\u043a\u0438 \u0434\u043b\u044f \u0440\u0435\u043c\u043e\u043d\u0442\u0430 \u043f\u043e\u0432\u0440\u0435\u0436\u0434\u0435\u043d\u0438\u0439 \u043a\u043e\u0440\u043f\u0443\u0441\u0430 \u043a\u043e\u0440\u0430\u0431\u043b\u044f-\u0446\u0435\u043b\u0438.",
+          "zh": "\u8be5\u88c5\u5907\u4f7f\u7528\u7eb3\u7c73\u7ea7\u88c5\u914d\u5668\u6765\u4fee\u590d\u5bf9\u76ee\u6807\u8230\u8239\u7ed3\u6784\u9020\u6210\u7684\u635f\u4f24\u3002"
+        },
+        "groupID": 585,
+        "iconID": 21428,
+        "isRepackable": true,
+        "marketGroupID": 1061,
+        "mass": 20.0,
+        "metaGroupID": 2,
+        "metaLevel": 5,
+        "name": {
+          "de": "Medium Remote Hull Repairer II",
+          "en": "Medium Remote Hull Repairer II",
+          "es": "Reparador de casco remoto mediano\u00a0II",
+          "fr": "R\u00e9parateur de coque \u00e0 distance interm\u00e9diaire II",
+          "ja": "\u4e2d\u578b\u30ea\u30e2\u30fc\u30c8\u8239\u4f53\u30ea\u30da\u30a2\u30e9II",
+          "ko": "\uc911\ud615 \uc6d0\uaca9 \uc120\uccb4\uc218\ub9ac \uc7a5\uce58 II",
+          "ru": "Medium Remote Hull Repairer II",
+          "zh": "\u4e2d\u578b\u8fdc\u7a0b\u7ed3\u6784\u7ef4\u4fee\u5668 II"
+        },
+        "packagedVolume": 10.0,
+        "portionSize": 1,
+        "published": true,
+        "techLevel": 2,
+        "variationParentTypeID": 27930,
+        "volume": 10.0
+      },
+      "group": {
+        "_key": 585,
+        "anchorable": false,
+        "anchored": false,
+        "categoryID": 7,
+        "fittableNonSingleton": false,
+        "iconID": 0,
+        "name": {
+          "de": "Fern-H\u00fcllenreparierer",
+          "en": "Remote Hull Repairer",
+          "es": "Reparador de casco remoto",
+          "fr": "R\u00e9parateur de coque \u00e0 distance",
+          "ja": "\u30ea\u30e2\u30fc\u30c8\u8239\u4f53\u30ea\u30da\u30a2\u30e9",
+          "ko": "\uc6d0\uaca9 \uc120\uccb4\uc218\ub9ac \uc7a5\uce58",
+          "ru": "\u0421\u0438\u0441\u0442\u0435\u043c\u0430 \u0434\u0438\u0441\u0442\u0430\u043d\u0446\u0438\u043e\u043d\u043d\u043e\u0433\u043e \u0440\u0435\u043c\u043e\u043d\u0442\u0430 \u043a\u043e\u0440\u043f\u0443\u0441\u0430",
+          "zh": "\u8fdc\u7a0b\u8239\u4f53\u7ef4\u4fee\u88c5\u7f6e"
+        },
+        "published": true,
+        "useBasePrice": false
+      },
+      "dogma": {
+        "_key": 4296,
+        "dogmaAttributes": [
+          {
+            "attributeID": 6,
+            "value": 244.0
+          },
+          {
+            "attributeID": 9,
+            "value": 40.0
+          },
+          {
+            "attributeID": 30,
+            "value": 121.0
+          },
+          {
+            "attributeID": 50,
+            "value": 75.0
+          },
+          {
+            "attributeID": 54,
+            "value": 10500.0
+          },
+          {
+            "attributeID": 73,
+            "value": 6000.0
+          },
+          {
+            "attributeID": 83,
+            "value": 115.0
+          },
+          {
+            "attributeID": 182,
+            "value": 27902.0
+          },
+          {
+            "attributeID": 277,
+            "value": 5.0
+          },
+          {
+            "attributeID": 422,
+            "value": 2.0
+          },
+          {
+            "attributeID": 633,
+            "value": 5.0
+          },
+          {
+            "attributeID": 1180,
+            "value": 0.02
+          },
+          {
+            "attributeID": 1206,
+            "value": -15.0
+          },
+          {
+            "attributeID": 1211,
+            "value": 2.0
+          },
+          {
+            "attributeID": 1212,
+            "value": 1.0
+          },
+          {
+            "attributeID": 2044,
+            "value": 6000.0
+          }
+        ],
+        "dogmaEffects": [
+          {
+            "effectID": 12,
+            "isDefault": false
+          },
+          {
+            "effectID": 16,
+            "isDefault": false
+          },
+          {
+            "effectID": 3002,
+            "isDefault": false
+          },
+          {
+            "effectID": 6185,
+            "isDefault": true
+          }
+        ]
+      }
+    },
+    {
+      "type": {
+        "_key": 4299,
+        "basePrice": 31244.0,
+        "description": {
+          "de": "Dieses Modul verwendet Nano-Roboter, um Schaden an der H\u00fclle des Zielschiffs zu reparieren.",
+          "en": "This module uses nano-assemblers to repair damage done to the hull of the Target ship.",
+          "es": "Este m\u00f3dulo utiliza nanoensambladores para reparar el da\u00f1o infligido al casco de la nave.",
+          "fr": "Module utilisant des nano-assembleurs pour r\u00e9parer les d\u00e9g\u00e2ts inflig\u00e9s \u00e0 la coque du vaisseau cible.",
+          "ja": "\u30ca\u30ce\u30a2\u30bb\u30f3\u30d6\u30e9\u30fc\u3092\u4f7f\u7528\u3057\u3066\u3001\u30bf\u30fc\u30b2\u30c3\u30c8\u3057\u305f\u8266\u8239\u306e\u8239\u4f53\u304c\u53d7\u3051\u305f\u30c0\u30e1\u30fc\u30b8\u3092\u4fee\u7406\u3059\u308b\u30e2\u30b8\u30e5\u30fc\u30eb\u3002",
+          "ko": "\ub098\ub178 \uc5b4\uc148\ube14\ub7ec\ub97c \uc0ac\uc6a9\ud558\uc5ec \ub300\uc0c1 \ud568\uc120\uc758 \uc120\uccb4\ub97c \uc218\ub9ac\ud558\ub294 \ubaa8\ub4c8\uc785\ub2c8\ub2e4.",
+          "ru": "\u0414\u0430\u043d\u043d\u044b\u0439 \u043c\u043e\u0434\u0443\u043b\u044c \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u0435\u0442 \u043d\u0430\u043d\u043e\u0441\u0431\u043e\u0440\u0449\u0438\u043a\u0438 \u0434\u043b\u044f \u0440\u0435\u043c\u043e\u043d\u0442\u0430 \u043f\u043e\u0432\u0440\u0435\u0436\u0434\u0435\u043d\u0438\u0439 \u043a\u043e\u0440\u043f\u0443\u0441\u0430 \u043a\u043e\u0440\u0430\u0431\u043b\u044f-\u0446\u0435\u043b\u0438.",
+          "zh": "\u8be5\u88c5\u5907\u4f7f\u7528\u7eb3\u7c73\u7ea7\u88c5\u914d\u5668\u6765\u4fee\u590d\u5bf9\u76ee\u6807\u8230\u8239\u7ed3\u6784\u9020\u6210\u7684\u635f\u4f24\u3002"
+        },
+        "groupID": 585,
+        "iconID": 21428,
+        "isRepackable": true,
+        "marketGroupID": 1060,
+        "mass": 20.0,
+        "metaGroupID": 2,
+        "metaLevel": 5,
+        "name": {
+          "de": "Small Remote Hull Repairer II",
+          "en": "Small Remote Hull Repairer II",
+          "es": "Reparador de casco remoto peque\u00f1o\u00a0II",
+          "fr": "Petit r\u00e9parateur de coque \u00e0 distance II",
+          "ja": "\u5c0f\u578b\u30ea\u30e2\u30fc\u30c8\u8239\u4f53\u30ea\u30da\u30a2\u30e9II",
+          "ko": "\uc18c\ud615 \uc6d0\uaca9 \uc120\uccb4\uc218\ub9ac \uc7a5\uce58 II",
+          "ru": "Small Remote Hull Repairer II",
+          "zh": "\u5c0f\u578b\u8fdc\u7a0b\u7ed3\u6784\u7ef4\u4fee\u5668 II"
+        },
+        "packagedVolume": 5.0,
+        "portionSize": 1,
+        "published": true,
+        "techLevel": 2,
+        "variationParentTypeID": 27932,
+        "volume": 5.0
+      },
+      "group": {
+        "_key": 585,
+        "anchorable": false,
+        "anchored": false,
+        "categoryID": 7,
+        "fittableNonSingleton": false,
+        "iconID": 0,
+        "name": {
+          "de": "Fern-H\u00fcllenreparierer",
+          "en": "Remote Hull Repairer",
+          "es": "Reparador de casco remoto",
+          "fr": "R\u00e9parateur de coque \u00e0 distance",
+          "ja": "\u30ea\u30e2\u30fc\u30c8\u8239\u4f53\u30ea\u30da\u30a2\u30e9",
+          "ko": "\uc6d0\uaca9 \uc120\uccb4\uc218\ub9ac \uc7a5\uce58",
+          "ru": "\u0421\u0438\u0441\u0442\u0435\u043c\u0430 \u0434\u0438\u0441\u0442\u0430\u043d\u0446\u0438\u043e\u043d\u043d\u043e\u0433\u043e \u0440\u0435\u043c\u043e\u043d\u0442\u0430 \u043a\u043e\u0440\u043f\u0443\u0441\u0430",
+          "zh": "\u8fdc\u7a0b\u8239\u4f53\u7ef4\u4fee\u88c5\u7f6e"
+        },
+        "published": true,
+        "useBasePrice": false
+      },
+      "dogma": {
+        "_key": 4299,
+        "dogmaAttributes": [
+          {
+            "attributeID": 6,
+            "value": 122.0
+          },
+          {
+            "attributeID": 9,
+            "value": 40.0
+          },
+          {
+            "attributeID": 30,
+            "value": 6.0
+          },
+          {
+            "attributeID": 50,
+            "value": 50.0
+          },
+          {
+            "attributeID": 54,
+            "value": 8400.0
+          },
+          {
+            "attributeID": 73,
+            "value": 6000.0
+          },
+          {
+            "attributeID": 83,
+            "value": 58.0
+          },
+          {
+            "attributeID": 182,
+            "value": 27902.0
+          },
+          {
+            "attributeID": 277,
+            "value": 5.0
+          },
+          {
+            "attributeID": 422,
+            "value": 2.0
+          },
+          {
+            "attributeID": 633,
+            "value": 5.0
+          },
+          {
+            "attributeID": 1180,
+            "value": 0.02
+          },
+          {
+            "attributeID": 1206,
+            "value": -15.0
+          },
+          {
+            "attributeID": 1211,
+            "value": 2.0
+          },
+          {
+            "attributeID": 1212,
+            "value": 1.0
+          },
+          {
+            "attributeID": 2044,
+            "value": 6000.0
+          }
+        ],
+        "dogmaEffects": [
+          {
+            "effectID": 12,
+            "isDefault": false
+          },
+          {
+            "effectID": 16,
+            "isDefault": false
+          },
+          {
+            "effectID": 3002,
+            "isDefault": false
+          },
+          {
+            "effectID": 6185,
+            "isDefault": true
+          }
+        ]
+      }
+    },
+    {
+      "type": {
+        "_key": 27904,
+        "basePrice": 31244.0,
+        "description": {
+          "de": "Dieses Modul verwendet Nano-Roboter, um Schaden an der H\u00fclle des Zielschiffs zu reparieren.",
+          "en": "This module uses nano-assemblers to repair damage done to the hull of the Target ship.",
+          "es": "Este m\u00f3dulo utiliza nanoensambladores para reparar el da\u00f1o infligido al casco de la nave.",
+          "fr": "Module utilisant des nano-assembleurs pour r\u00e9parer les d\u00e9g\u00e2ts inflig\u00e9s \u00e0 la coque du vaisseau cible.",
+          "ja": "\u30ca\u30ce\u30a2\u30bb\u30f3\u30d6\u30e9\u30fc\u3092\u4f7f\u7528\u3057\u3066\u3001\u30bf\u30fc\u30b2\u30c3\u30c8\u306b\u3057\u305f\u8266\u8239\u306e\u8239\u4f53\u304c\u53d7\u3051\u305f\u30c0\u30e1\u30fc\u30b8\u3092\u4fee\u5fa9\u3059\u308b\u30e2\u30b8\u30e5\u30fc\u30eb\u3002",
+          "ko": "\ub098\ub178 \uc5b4\uc148\ube14\ub7ec\ub97c \uc0ac\uc6a9\ud558\uc5ec \ub300\uc0c1 \ud568\uc120\uc758 \uc120\uccb4\ub97c \uc218\ub9ac\ud558\ub294 \ubaa8\ub4c8\uc785\ub2c8\ub2e4.",
+          "ru": "\u0414\u0430\u043d\u043d\u044b\u0439 \u043c\u043e\u0434\u0443\u043b\u044c \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u0435\u0442 \u043d\u0430\u043d\u043e\u0441\u0431\u043e\u0440\u0449\u0438\u043a\u0438 \u0434\u043b\u044f \u0440\u0435\u043c\u043e\u043d\u0442\u0430 \u043f\u043e\u0432\u0440\u0435\u0436\u0434\u0435\u043d\u0438\u0439 \u043a\u043e\u0440\u043f\u0443\u0441\u0430 \u043a\u043e\u0440\u0430\u0431\u043b\u044f-\u0446\u0435\u043b\u0438.",
+          "zh": "\u8be5\u88c5\u5907\u4f7f\u7528\u7eb3\u7c73\u7ea7\u88c5\u914d\u5668\u6765\u4fee\u590d\u76ee\u6807\u8230\u8239\u8239\u4f53\u6240\u53d7\u5230\u7684\u635f\u4f24\u3002"
+        },
+        "groupID": 585,
+        "iconID": 21428,
+        "isRepackable": true,
+        "marketGroupID": 1062,
+        "mass": 20.0,
+        "metaGroupID": 1,
+        "metaLevel": 0,
+        "name": {
+          "de": "Large Remote Hull Repairer I",
+          "en": "Large Remote Hull Repairer I",
+          "es": "Reparador de casco remoto grande I",
+          "fr": "Grand r\u00e9parateur de coque \u00e0 distance I",
+          "ja": "\u5927\u578b\u30ea\u30e2\u30fc\u30c8\u8239\u4f53\u30ea\u30da\u30a2\u30e9I",
+          "ko": "\ub300\ud615 \uc6d0\uaca9 \uc120\uccb4\uc218\ub9ac \uc7a5\uce58 I",
+          "ru": "Large Remote Hull Repairer I",
+          "zh": "\u5927\u578b\u8fdc\u7a0b\u7ed3\u6784\u7ef4\u4fee\u5668 I"
+        },
+        "packagedVolume": 50.0,
+        "portionSize": 1,
+        "published": true,
+        "techLevel": 1,
+        "volume": 50.0
+      },
+      "group": {
+        "_key": 585,
+        "anchorable": false,
+        "anchored": false,
+        "categoryID": 7,
+        "fittableNonSingleton": false,
+        "iconID": 0,
+        "name": {
+          "de": "Fern-H\u00fcllenreparierer",
+          "en": "Remote Hull Repairer",
+          "es": "Reparador de casco remoto",
+          "fr": "R\u00e9parateur de coque \u00e0 distance",
+          "ja": "\u30ea\u30e2\u30fc\u30c8\u8239\u4f53\u30ea\u30da\u30a2\u30e9",
+          "ko": "\uc6d0\uaca9 \uc120\uccb4\uc218\ub9ac \uc7a5\uce58",
+          "ru": "\u0421\u0438\u0441\u0442\u0435\u043c\u0430 \u0434\u0438\u0441\u0442\u0430\u043d\u0446\u0438\u043e\u043d\u043d\u043e\u0433\u043e \u0440\u0435\u043c\u043e\u043d\u0442\u0430 \u043a\u043e\u0440\u043f\u0443\u0441\u0430",
+          "zh": "\u8fdc\u7a0b\u8239\u4f53\u7ef4\u4fee\u88c5\u7f6e"
+        },
+        "published": true,
+        "useBasePrice": false
+      },
+      "dogma": {
+        "_key": 27904,
+        "dogmaAttributes": [
+          {
+            "attributeID": 6,
+            "value": 488.0
+          },
+          {
+            "attributeID": 9,
+            "value": 40.0
+          },
+          {
+            "attributeID": 30,
+            "value": 380.0
+          },
+          {
+            "attributeID": 50,
+            "value": 90.0
+          },
+          {
+            "attributeID": 54,
+            "value": 12000.0
+          },
+          {
+            "attributeID": 73,
+            "value": 6000.0
+          },
+          {
+            "attributeID": 83,
+            "value": 192.0
+          },
+          {
+            "attributeID": 182,
+            "value": 27902.0
+          },
+          {
+            "attributeID": 277,
+            "value": 3.0
+          },
+          {
+            "attributeID": 422,
+            "value": 1.0
+          },
+          {
+            "attributeID": 633,
+            "value": 0.0
+          },
+          {
+            "attributeID": 1180,
+            "value": 0.01
+          },
+          {
+            "attributeID": 1206,
+            "value": -15.0
+          },
+          {
+            "attributeID": 1211,
+            "value": 2.0
+          },
+          {
+            "attributeID": 1212,
+            "value": 1.0
+          },
+          {
+            "attributeID": 2044,
+            "value": 7000.0
+          }
+        ],
+        "dogmaEffects": [
+          {
+            "effectID": 12,
+            "isDefault": false
+          },
+          {
+            "effectID": 16,
+            "isDefault": false
+          },
+          {
+            "effectID": 3002,
+            "isDefault": false
+          },
+          {
+            "effectID": 6185,
+            "isDefault": true
+          }
+        ]
+      }
+    },
+    {
+      "type": {
+        "_key": 27930,
+        "basePrice": 31244.0,
+        "description": {
+          "de": "Dieses Modul verwendet Nano-Roboter, um Schaden an der H\u00fclle des Zielschiffs zu reparieren.",
+          "en": "This module uses nano-assemblers to repair damage done to the hull of the Target ship.",
+          "es": "Este m\u00f3dulo utiliza nanoensambladores para reparar el da\u00f1o infligido al casco de la nave.",
+          "fr": "Module utilisant des nano-assembleurs pour r\u00e9parer les d\u00e9g\u00e2ts inflig\u00e9s \u00e0 la coque du vaisseau cible.",
+          "ja": "\u30ca\u30ce\u30a2\u30bb\u30f3\u30d6\u30e9\u30fc\u3092\u4f7f\u7528\u3057\u3066\u3001\u30bf\u30fc\u30b2\u30c3\u30c8\u306b\u3057\u305f\u8266\u8239\u306e\u8239\u4f53\u304c\u53d7\u3051\u305f\u30c0\u30e1\u30fc\u30b8\u3092\u4fee\u5fa9\u3059\u308b\u30e2\u30b8\u30e5\u30fc\u30eb\u3002",
+          "ko": "\ub098\ub178 \uc5b4\uc148\ube14\ub7ec\ub97c \uc0ac\uc6a9\ud558\uc5ec \ub300\uc0c1 \ud568\uc120\uc758 \uc120\uccb4\ub97c \uc218\ub9ac\ud558\ub294 \ubaa8\ub4c8\uc785\ub2c8\ub2e4.",
+          "ru": "\u0414\u0430\u043d\u043d\u044b\u0439 \u043c\u043e\u0434\u0443\u043b\u044c \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u0435\u0442 \u043d\u0430\u043d\u043e\u0441\u0431\u043e\u0440\u0449\u0438\u043a\u0438 \u0434\u043b\u044f \u0440\u0435\u043c\u043e\u043d\u0442\u0430 \u043f\u043e\u0432\u0440\u0435\u0436\u0434\u0435\u043d\u0438\u0439 \u043a\u043e\u0440\u043f\u0443\u0441\u0430 \u043a\u043e\u0440\u0430\u0431\u043b\u044f-\u0446\u0435\u043b\u0438.",
+          "zh": "\u8be5\u88c5\u5907\u4f7f\u7528\u7eb3\u7c73\u7ea7\u88c5\u914d\u5668\u6765\u4fee\u590d\u76ee\u6807\u8230\u8239\u8239\u4f53\u6240\u53d7\u5230\u7684\u635f\u4f24\u3002"
+        },
+        "groupID": 585,
+        "iconID": 21428,
+        "isRepackable": true,
+        "marketGroupID": 1061,
+        "mass": 20.0,
+        "metaGroupID": 1,
+        "metaLevel": 0,
+        "name": {
+          "de": "Medium Remote Hull Repairer I",
+          "en": "Medium Remote Hull Repairer I",
+          "es": "Reparador de casco remoto mediano I",
+          "fr": "R\u00e9parateur de coque \u00e0 distance interm\u00e9diaire I",
+          "ja": "\u4e2d\u578b\u30ea\u30e2\u30fc\u30c8\u8239\u4f53\u30ea\u30da\u30a2\u30e9I",
+          "ko": "\uc911\ud615 \uc6d0\uaca9 \uc120\uccb4\uc218\ub9ac \uc7a5\uce58 I",
+          "ru": "Medium Remote Hull Repairer I",
+          "zh": "\u4e2d\u578b\u8fdc\u7a0b\u7ed3\u6784\u7ef4\u4fee\u5668 I"
+        },
+        "packagedVolume": 10.0,
+        "portionSize": 1,
+        "published": true,
+        "techLevel": 1,
+        "volume": 10.0
+      },
+      "group": {
+        "_key": 585,
+        "anchorable": false,
+        "anchored": false,
+        "categoryID": 7,
+        "fittableNonSingleton": false,
+        "iconID": 0,
+        "name": {
+          "de": "Fern-H\u00fcllenreparierer",
+          "en": "Remote Hull Repairer",
+          "es": "Reparador de casco remoto",
+          "fr": "R\u00e9parateur de coque \u00e0 distance",
+          "ja": "\u30ea\u30e2\u30fc\u30c8\u8239\u4f53\u30ea\u30da\u30a2\u30e9",
+          "ko": "\uc6d0\uaca9 \uc120\uccb4\uc218\ub9ac \uc7a5\uce58",
+          "ru": "\u0421\u0438\u0441\u0442\u0435\u043c\u0430 \u0434\u0438\u0441\u0442\u0430\u043d\u0446\u0438\u043e\u043d\u043d\u043e\u0433\u043e \u0440\u0435\u043c\u043e\u043d\u0442\u0430 \u043a\u043e\u0440\u043f\u0443\u0441\u0430",
+          "zh": "\u8fdc\u7a0b\u8239\u4f53\u7ef4\u4fee\u88c5\u7f6e"
+        },
+        "published": true,
+        "useBasePrice": false
+      },
+      "dogma": {
+        "_key": 27930,
+        "dogmaAttributes": [
+          {
+            "attributeID": 6,
+            "value": 244.0
+          },
+          {
+            "attributeID": 9,
+            "value": 40.0
+          },
+          {
+            "attributeID": 30,
+            "value": 115.0
+          },
+          {
+            "attributeID": 50,
+            "value": 68.0
+          },
+          {
+            "attributeID": 54,
+            "value": 8750.0
+          },
+          {
+            "attributeID": 73,
+            "value": 6000.0
+          },
+          {
+            "attributeID": 83,
+            "value": 96.0
+          },
+          {
+            "attributeID": 182,
+            "value": 27902.0
+          },
+          {
+            "attributeID": 277,
+            "value": 2.0
+          },
+          {
+            "attributeID": 422,
+            "value": 1.0
+          },
+          {
+            "attributeID": 633,
+            "value": 0.0
+          },
+          {
+            "attributeID": 1180,
+            "value": 0.01
+          },
+          {
+            "attributeID": 1206,
+            "value": -15.0
+          },
+          {
+            "attributeID": 1211,
+            "value": 2.0
+          },
+          {
+            "attributeID": 1212,
+            "value": 1.0
+          },
+          {
+            "attributeID": 2044,
+            "value": 5000.0
+          }
+        ],
+        "dogmaEffects": [
+          {
+            "effectID": 12,
+            "isDefault": false
+          },
+          {
+            "effectID": 16,
+            "isDefault": false
+          },
+          {
+            "effectID": 3002,
+            "isDefault": false
+          },
+          {
+            "effectID": 6185,
+            "isDefault": true
+          }
+        ]
+      }
+    },
+    {
+      "type": {
+        "_key": 27932,
+        "basePrice": 31244.0,
+        "description": {
+          "de": "Dieses Modul verwendet Nano-Roboter, um Schaden an der H\u00fclle des Zielschiffs zu reparieren.",
+          "en": "This module uses nano-assemblers to repair damage done to the hull of the Target ship.",
+          "es": "Este m\u00f3dulo utiliza nanoensambladores para reparar el da\u00f1o infligido al casco de la nave.",
+          "fr": "Module utilisant des nano-assembleurs pour r\u00e9parer les d\u00e9g\u00e2ts inflig\u00e9s \u00e0 la coque du vaisseau cible.",
+          "ja": "\u30ca\u30ce\u30a2\u30bb\u30f3\u30d6\u30e9\u30fc\u3092\u4f7f\u7528\u3057\u3066\u3001\u30bf\u30fc\u30b2\u30c3\u30c8\u306b\u3057\u305f\u8266\u8239\u306e\u8239\u4f53\u304c\u53d7\u3051\u305f\u30c0\u30e1\u30fc\u30b8\u3092\u4fee\u5fa9\u3059\u308b\u30e2\u30b8\u30e5\u30fc\u30eb\u3002",
+          "ko": "\ub098\ub178 \uc5b4\uc148\ube14\ub7ec\ub97c \uc0ac\uc6a9\ud558\uc5ec \ub300\uc0c1 \ud568\uc120\uc758 \uc120\uccb4\ub97c \uc218\ub9ac\ud558\ub294 \ubaa8\ub4c8\uc785\ub2c8\ub2e4.",
+          "ru": "\u0414\u0430\u043d\u043d\u044b\u0439 \u043c\u043e\u0434\u0443\u043b\u044c \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u0435\u0442 \u043d\u0430\u043d\u043e\u0441\u0431\u043e\u0440\u0449\u0438\u043a\u0438 \u0434\u043b\u044f \u0440\u0435\u043c\u043e\u043d\u0442\u0430 \u043f\u043e\u0432\u0440\u0435\u0436\u0434\u0435\u043d\u0438\u0439 \u043a\u043e\u0440\u043f\u0443\u0441\u0430 \u043a\u043e\u0440\u0430\u0431\u043b\u044f-\u0446\u0435\u043b\u0438.",
+          "zh": "\u8be5\u88c5\u5907\u4f7f\u7528\u7eb3\u7c73\u7ea7\u88c5\u914d\u5668\u6765\u4fee\u590d\u76ee\u6807\u8230\u8239\u8239\u4f53\u6240\u53d7\u5230\u7684\u635f\u4f24\u3002"
+        },
+        "groupID": 585,
+        "iconID": 21428,
+        "isRepackable": true,
+        "marketGroupID": 1060,
+        "mass": 20.0,
+        "metaGroupID": 1,
+        "metaLevel": 0,
+        "name": {
+          "de": "Small Remote Hull Repairer I",
+          "en": "Small Remote Hull Repairer I",
+          "es": "Reparador de casco remoto peque\u00f1o\u00a0I",
+          "fr": "Petit r\u00e9parateur de coque \u00e0 distance I",
+          "ja": "\u5c0f\u578b\u30ea\u30e2\u30fc\u30c8\u8239\u4f53\u30ea\u30da\u30a2\u30e9I",
+          "ko": "\uc18c\ud615 \uc6d0\uaca9 \uc120\uccb4\uc218\ub9ac \uc7a5\uce58 I",
+          "ru": "Small Remote Hull Repairer I",
+          "zh": "\u5c0f\u578b\u8fdc\u7a0b\u7ed3\u6784\u7ef4\u4fee\u5668 I"
+        },
+        "packagedVolume": 5.0,
+        "portionSize": 1,
+        "published": true,
+        "techLevel": 1,
+        "volume": 5.0
+      },
+      "group": {
+        "_key": 585,
+        "anchorable": false,
+        "anchored": false,
+        "categoryID": 7,
+        "fittableNonSingleton": false,
+        "iconID": 0,
+        "name": {
+          "de": "Fern-H\u00fcllenreparierer",
+          "en": "Remote Hull Repairer",
+          "es": "Reparador de casco remoto",
+          "fr": "R\u00e9parateur de coque \u00e0 distance",
+          "ja": "\u30ea\u30e2\u30fc\u30c8\u8239\u4f53\u30ea\u30da\u30a2\u30e9",
+          "ko": "\uc6d0\uaca9 \uc120\uccb4\uc218\ub9ac \uc7a5\uce58",
+          "ru": "\u0421\u0438\u0441\u0442\u0435\u043c\u0430 \u0434\u0438\u0441\u0442\u0430\u043d\u0446\u0438\u043e\u043d\u043d\u043e\u0433\u043e \u0440\u0435\u043c\u043e\u043d\u0442\u0430 \u043a\u043e\u0440\u043f\u0443\u0441\u0430",
+          "zh": "\u8fdc\u7a0b\u8239\u4f53\u7ef4\u4fee\u88c5\u7f6e"
+        },
+        "published": true,
+        "useBasePrice": false
+      },
+      "dogma": {
+        "_key": 27932,
+        "dogmaAttributes": [
+          {
+            "attributeID": 6,
+            "value": 122.0
+          },
+          {
+            "attributeID": 9,
+            "value": 40.0
+          },
+          {
+            "attributeID": 30,
+            "value": 6.0
+          },
+          {
+            "attributeID": 50,
+            "value": 45.0
+          },
+          {
+            "attributeID": 54,
+            "value": 7000.0
+          },
+          {
+            "attributeID": 73,
+            "value": 6000.0
+          },
+          {
+            "attributeID": 83,
+            "value": 48.0
+          },
+          {
+            "attributeID": 182,
+            "value": 27902.0
+          },
+          {
+            "attributeID": 277,
+            "value": 1.0
+          },
+          {
+            "attributeID": 422,
+            "value": 1.0
+          },
+          {
+            "attributeID": 633,
+            "value": 0.0
+          },
+          {
+            "attributeID": 1180,
+            "value": 0.01
+          },
+          {
+            "attributeID": 1206,
+            "value": -15.0
+          },
+          {
+            "attributeID": 1211,
+            "value": 2.0
+          },
+          {
+            "attributeID": 1212,
+            "value": 1.0
+          },
+          {
+            "attributeID": 2044,
+            "value": 5000.0
+          }
+        ],
+        "dogmaEffects": [
+          {
+            "effectID": 12,
+            "isDefault": false
+          },
+          {
+            "effectID": 16,
+            "isDefault": false
+          },
+          {
+            "effectID": 3002,
+            "isDefault": false
+          },
+          {
+            "effectID": 6185,
+            "isDefault": true
+          }
+        ]
+      }
+    },
+    {
+      "type": {
+        "_key": 27934,
+        "basePrice": 13359116.0,
+        "description": {
+          "de": "Dieses Modul verwendet Nano-Reparaturbots, um Sch\u00e4den an der H\u00fclle des Zielschiffes zu beheben.\n\nHinweis: Kann nur in Schiffe der Capital-Klasse eingebaut werden.",
+          "en": "This module uses nano-assemblers to repair damage done to the hull of the Target ship.\n\nNote: May only be fitted to capital class ships.",
+          "es": "Este m\u00f3dulo utiliza nanoensambladores para reparar el da\u00f1o infligido al casco de la nave.\n\nAviso: Solo se puede equipar en naves capitales.",
+          "fr": "Module utilisant des nano-assembleurs pour r\u00e9parer les d\u00e9g\u00e2ts inflig\u00e9s \u00e0 la coque du vaisseau cible.\n\nRemarque\u00a0: il ne peut \u00eatre install\u00e9 que sur des vaisseaux de classe capitale.",
+          "ja": "\u3053\u306e\u30e2\u30b8\u30e5\u30fc\u30eb\u306f\u30ca\u30ce\u4fee\u5fa9\u5668\u3092\u7528\u3044\u3066\u3001\u76ee\u6a19\u306e\u8266\u306e\u8239\u4f53\u304c\u53d7\u3051\u305f\u30c0\u30e1\u30fc\u30b8\u3092\u56de\u5fa9\u3059\u308b\u3002\u6ce8\uff1a \u6bcd\u8266\u7d1a\u306e\u8266\u8239\u306b\u306e\u307f\u88c5\u7740\u53ef\u80fd\u3002",
+          "ko": "\ub098\ub178 \uc5b4\uc148\ube14\ub7ec\ub97c \uc0ac\uc6a9\ud558\uc5ec \ub300\uc0c1 \ud568\uc120\uc758 \uc120\uccb4\ub97c \uc218\ub9ac\ud558\ub294 \ubaa8\ub4c8\uc785\ub2c8\ub2e4. <br><br>\ucc38\uace0: \uce90\ud53c\ud0c8\uae09 \ud568\uc120\uc5d0\ub9cc \uc7a5\ucc29\uc774 \uac00\ub2a5\ud569\ub2c8\ub2e4.",
+          "ru": "\u0421 \u043f\u043e\u043c\u043e\u0449\u044c\u044e \u043d\u0430\u043d\u043e\u0441\u0431\u043e\u0440\u0449\u0438\u043a\u043e\u0432 \u0434\u0438\u0441\u0442\u0430\u043d\u0446\u0438\u043e\u043d\u043d\u043e \u0440\u0435\u043c\u043e\u043d\u0442\u0438\u0440\u0443\u0435\u0442 \u043a\u043e\u0440\u043f\u0443\u0441 \u043a\u043e\u0440\u0430\u0431\u043b\u044f-\u0446\u0435\u043b\u0438.\n\n\u0412\u043d\u0438\u043c\u0430\u043d\u0438\u0435! \u042d\u0442\u0438\u043c \u043c\u043e\u0434\u0443\u043b\u0435\u043c \u043c\u043e\u0433\u0443\u0442 \u043e\u0441\u043d\u0430\u0449\u0430\u0442\u044c\u0441\u044f \u0438\u0441\u043a\u043b\u044e\u0447\u0438\u0442\u0435\u043b\u044c\u043d\u043e \u043a\u043e\u0440\u0430\u0431\u043b\u0438 \u0431\u043e\u043b\u044c\u0448\u043e\u0433\u043e \u0442\u043e\u043d\u043d\u0430\u0436\u0430.",
+          "zh": "\u8be5\u88c5\u5907\u4f7f\u7528\u7eb3\u7c73\u7ea7\u88c5\u914d\u5668\u6765\u4fee\u590d\u5bf9\u76ee\u6807\u8230\u8239\u7ed3\u6784\u9020\u6210\u7684\u635f\u4f24\u3002\n\n\u6ce8\uff1a\u53ea\u80fd\u88c5\u914d\u5728\u65d7\u8230\u7ea7\u8230\u8239\u4e0a\u3002"
+        },
+        "groupID": 585,
+        "iconID": 21428,
+        "isRepackable": true,
+        "marketGroupID": 1063,
+        "mass": 20.0,
+        "metaGroupID": 1,
+        "metaLevel": 0,
+        "name": {
+          "de": "Capital Remote Hull Repairer I",
+          "en": "Capital Remote Hull Repairer I",
+          "es": "Reparador de casco remoto capital\u00a0I",
+          "fr": "R\u00e9parateur de coque \u00e0 distance capital I",
+          "ja": "\u30ad\u30e3\u30d4\u30bf\u30eb\u30ea\u30e2\u30fc\u30c8\u8239\u4f53\u30ea\u30da\u30a2\u30e9I",
+          "ko": "\uce90\ud53c\ud0c8 \uc6d0\uaca9 \uc120\uccb4\uc218\ub9ac \uc7a5\uce58 I",
+          "ru": "Capital Remote Hull Repairer I",
+          "zh": "\u65d7\u8230\u7ea7\u8fdc\u7a0b\u7ed3\u6784\u7ef4\u4fee\u5668 I"
+        },
+        "packagedVolume": 1000.0,
+        "portionSize": 1,
+        "published": true,
+        "raceID": 4,
+        "techLevel": 1,
+        "volume": 4000.0
+      },
+      "group": {
+        "_key": 585,
+        "anchorable": false,
+        "anchored": false,
+        "categoryID": 7,
+        "fittableNonSingleton": false,
+        "iconID": 0,
+        "name": {
+          "de": "Fern-H\u00fcllenreparierer",
+          "en": "Remote Hull Repairer",
+          "es": "Reparador de casco remoto",
+          "fr": "R\u00e9parateur de coque \u00e0 distance",
+          "ja": "\u30ea\u30e2\u30fc\u30c8\u8239\u4f53\u30ea\u30da\u30a2\u30e9",
+          "ko": "\uc6d0\uaca9 \uc120\uccb4\uc218\ub9ac \uc7a5\uce58",
+          "ru": "\u0421\u0438\u0441\u0442\u0435\u043c\u0430 \u0434\u0438\u0441\u0442\u0430\u043d\u0446\u0438\u043e\u043d\u043d\u043e\u0433\u043e \u0440\u0435\u043c\u043e\u043d\u0442\u0430 \u043a\u043e\u0440\u043f\u0443\u0441\u0430",
+          "zh": "\u8fdc\u7a0b\u8239\u4f53\u7ef4\u4fee\u88c5\u7f6e"
+        },
+        "published": true,
+        "useBasePrice": false
+      },
+      "dogma": {
+        "_key": 27934,
+        "dogmaAttributes": [
+          {
+            "attributeID": 6,
+            "value": 1800.0
+          },
+          {
+            "attributeID": 9,
+            "value": 40.0
+          },
+          {
+            "attributeID": 30,
+            "value": 100000.0
+          },
+          {
+            "attributeID": 50,
+            "value": 100.0
+          },
+          {
+            "attributeID": 54,
+            "value": 15000.0
+          },
+          {
+            "attributeID": 73,
+            "value": 12000.0
+          },
+          {
+            "attributeID": 83,
+            "value": 360.0
+          },
+          {
+            "attributeID": 182,
+            "value": 27936.0
+          },
+          {
+            "attributeID": 183,
+            "value": 27902.0
+          },
+          {
+            "attributeID": 277,
+            "value": 1.0
+          },
+          {
+            "attributeID": 278,
+            "value": 5.0
+          },
+          {
+            "attributeID": 422,
+            "value": 1.0
+          },
+          {
+            "attributeID": 633,
+            "value": 0.0
+          },
+          {
+            "attributeID": 1180,
+            "value": 0.01
+          },
+          {
+            "attributeID": 1206,
+            "value": -15.0
+          },
+          {
+            "attributeID": 1211,
+            "value": 2.0
+          },
+          {
+            "attributeID": 1212,
+            "value": 1.0
+          },
+          {
+            "attributeID": 2044,
+            "value": 8000.0
+          }
+        ],
+        "dogmaEffects": [
+          {
+            "effectID": 12,
+            "isDefault": false
+          },
+          {
+            "effectID": 16,
+            "isDefault": false
+          },
+          {
+            "effectID": 3002,
+            "isDefault": false
+          },
+          {
+            "effectID": 6185,
+            "isDefault": true
+          }
+        ]
+      }
+    },
+    {
+      "type": {
+        "_key": 35936,
+        "groupID": 1717,
+        "iconID": 21428,
+        "isRepackable": true,
+        "mass": 500.0,
+        "metaGroupID": 54,
+        "name": {
+          "de": "Structure Remote Hull Repairer",
+          "en": "Structure Remote Hull Repairer",
+          "es": "Reparador de casco remoto de estructura",
+          "fr": "R\u00e9parateur de coque \u00e0 distance (Structure)",
+          "ja": "\u30b9\u30c8\u30e9\u30af\u30c1\u30e3 \u2015 \u30ea\u30e2\u30fc\u30c8\u8239\u4f53\u30ea\u30da\u30a2\u30e9",
+          "ko": "\uad6c\uc870\ubb3c \uc6d0\uaca9 \uc120\uccb4\uc218\ub9ac \uc7a5\uce58",
+          "ru": "Structure Remote Hull Repairer",
+          "zh": "\u5efa\u7b51\u8fdc\u7a0b\u7ed3\u6784\u7ef4\u4fee\u5668"
+        },
+        "packagedVolume": 4000.0,
+        "portionSize": 1,
+        "published": false,
+        "volume": 4000.0
+      },
+      "group": {
+        "_key": 1717,
+        "anchorable": false,
+        "anchored": false,
+        "categoryID": 66,
+        "fittableNonSingleton": false,
+        "name": {
+          "de": "Nicht ver\u00f6ffentlichte Strukturmodule",
+          "en": "Unpublished Structure Modules",
+          "es": "M\u00f3dulos para estructuras sin publicar",
+          "fr": "Modules de structure non publi\u00e9s",
+          "ja": "\u672a\u516c\u958b\u306e\u30b9\u30c8\u30e9\u30af\u30c1\u30e3\u30e2\u30b8\u30e5\u30fc\u30eb",
+          "ko": "\ubbf8\ucd9c\uc2dc \uad6c\uc870\ubb3c \ubaa8\ub4c8",
+          "ru": "\u041d\u0435\u043e\u043f\u0443\u0431\u043b\u0438\u043a\u043e\u0432\u0430\u043d\u043d\u044b\u0435 \u043c\u043e\u0434\u0443\u043b\u0438 \u0441\u043e\u043e\u0440\u0443\u0436\u0435\u043d\u0438\u0439",
+          "zh": "\u672a\u53d1\u5e03\u5efa\u7b51\u88c5\u5907"
+        },
+        "published": false,
+        "useBasePrice": false
+      },
+      "dogma": {
+        "_key": 35936,
+        "dogmaAttributes": [
+          {
+            "attributeID": 6,
+            "value": 300.0
+          },
+          {
+            "attributeID": 9,
+            "value": 40.0
+          },
+          {
+            "attributeID": 30,
+            "value": 200000.0
+          },
+          {
+            "attributeID": 50,
+            "value": 1500.0
+          },
+          {
+            "attributeID": 54,
+            "value": 50000.0
+          },
+          {
+            "attributeID": 73,
+            "value": 10000.0
+          },
+          {
+            "attributeID": 83,
+            "value": 500.0
+          },
+          {
+            "attributeID": 182,
+            "value": 37797.0
+          },
+          {
+            "attributeID": 277,
+            "value": 1.0
+          },
+          {
+            "attributeID": 1298,
+            "value": 1657.0
+          },
+          {
+            "attributeID": 2044,
+            "value": 25000.0
+          }
+        ],
+        "dogmaEffects": [
+          {
+            "effectID": 12,
+            "isDefault": false
+          },
+          {
+            "effectID": 16,
+            "isDefault": false
+          },
+          {
+            "effectID": 6185,
+            "isDefault": true
+          }
+        ]
+      }
+    },
+    {
+      "type": {
+        "_key": 41475,
+        "basePrice": 13359116.0,
+        "description": {
+          "de": "Dieses Modul verwendet Nano-Reparaturbots, um Sch\u00e4den an der H\u00fclle des Zielschiffes zu beheben.\n\n\n\nHinweis: Kann nur in Schiffe der Capital-Klasse eingebaut werden.",
+          "en": "This module uses nano-assemblers to repair damage done to the hull of the Target ship.\n\nNote: May only be fitted to capital class ships.",
+          "es": "Este m\u00f3dulo utiliza nanoensambladores para reparar el da\u00f1o infligido al casco de la nave.\n\nAviso: Solo se puede equipar en naves capitales.",
+          "fr": "Ce module exploite des nano-assembleurs charg\u00e9s de r\u00e9parer tous d\u00e9g\u00e2ts inflig\u00e9s au blindage du vaisseau cible.\n\n\n\nRemarque : r\u00e9serv\u00e9 aux vaisseaux de classe capital.",
+          "ja": "\u3053\u306e\u30e2\u30b8\u30e5\u30fc\u30eb\u306f\u30ca\u30ce\u4fee\u5fa9\u5668\u3092\u7528\u3044\u3066\u3001\u76ee\u6a19\u306e\u8266\u306e\u8239\u4f53\u304c\u53d7\u3051\u305f\u30c0\u30e1\u30fc\u30b8\u3092\u56de\u5fa9\u3059\u308b\u3002\u6ce8\uff1a \u6bcd\u8266\u7d1a\u306e\u8266\u8239\u306b\u306e\u307f\u88c5\u7740\u53ef\u80fd\u3002",
+          "ko": "\ub098\ub178 \uc5b4\uc148\ube14\ub7ec\ub97c \uc0ac\uc6a9\ud558\uc5ec \ub300\uc0c1 \ud568\uc120\uc758 \uc120\uccb4\ub97c \uc218\ub9ac\ud558\ub294 \ubaa8\ub4c8\uc785\ub2c8\ub2e4. <br><br>\ucc38\uace0: \uce90\ud53c\ud0c8\uae09 \ud568\uc120\uc5d0\ub9cc \uc7a5\ucc29\uc774 \uac00\ub2a5\ud569\ub2c8\ub2e4.",
+          "ru": "\u0421 \u043f\u043e\u043c\u043e\u0449\u044c\u044e \u043d\u0430\u043d\u043e\u0441\u0431\u043e\u0440\u0449\u0438\u043a\u043e\u0432 \u0434\u0438\u0441\u0442\u0430\u043d\u0446\u0438\u043e\u043d\u043d\u043e \u0440\u0435\u043c\u043e\u043d\u0442\u0438\u0440\u0443\u0435\u0442 \u043a\u043e\u0440\u043f\u0443\u0441 \u043a\u043e\u0440\u0430\u0431\u043b\u044f-\u0446\u0435\u043b\u0438.\n\n\n\n\u0412\u043d\u0438\u043c\u0430\u043d\u0438\u0435! \u042d\u0442\u0438\u043c \u043c\u043e\u0434\u0443\u043b\u0435\u043c \u043c\u043e\u0433\u0443\u0442 \u043e\u0441\u043d\u0430\u0449\u0430\u0442\u044c\u0441\u044f \u0438\u0441\u043a\u043b\u044e\u0447\u0438\u0442\u0435\u043b\u044c\u043d\u043e \u043a\u043e\u0440\u0430\u0431\u043b\u0438 \u0431\u043e\u043b\u044c\u0448\u043e\u0433\u043e \u0442\u043e\u043d\u043d\u0430\u0436\u0430.",
+          "zh": "\u8be5\u88c5\u5907\u4f7f\u7528\u7eb3\u7c73\u7ea7\u88c5\u914d\u5668\u6765\u4fee\u590d\u5bf9\u76ee\u6807\u8230\u8239\u7ed3\u6784\u9020\u6210\u7684\u635f\u4f24\u3002\n\n\n\n\u6ce8\uff1a\u53ea\u80fd\u7528\u4e8e\u65d7\u8230\u7ea7\u8230\u8239\u3002"
+        },
+        "groupID": 585,
+        "iconID": 21428,
+        "isRepackable": true,
+        "marketGroupID": 1063,
+        "mass": 20.0,
+        "metaGroupID": 2,
+        "metaLevel": 5,
+        "name": {
+          "de": "Capital Remote Hull Repairer II",
+          "en": "Capital Remote Hull Repairer II",
+          "es": "Reparador de casco remoto capital\u00a0II",
+          "fr": "R\u00e9parateur de coque \u00e0 distance capital II",
+          "ja": "\u30ad\u30e3\u30d4\u30bf\u30eb\u30ea\u30e2\u30fc\u30c8\u8239\u4f53\u30ea\u30da\u30a2\u30e9II",
+          "ko": "\uce90\ud53c\ud0c8 \uc6d0\uaca9 \uc120\uccb4\uc218\ub9ac \uc7a5\uce58 II",
+          "ru": "Capital Remote Hull Repairer II",
+          "zh": "\u65d7\u8230\u7ea7\u8fdc\u7a0b\u7ed3\u6784\u7ef4\u4fee\u5668 II"
+        },
+        "packagedVolume": 1000.0,
+        "portionSize": 1,
+        "published": true,
+        "raceID": 4,
+        "techLevel": 2,
+        "variationParentTypeID": 27934,
+        "volume": 4000.0
+      },
+      "group": {
+        "_key": 585,
+        "anchorable": false,
+        "anchored": false,
+        "categoryID": 7,
+        "fittableNonSingleton": false,
+        "iconID": 0,
+        "name": {
+          "de": "Fern-H\u00fcllenreparierer",
+          "en": "Remote Hull Repairer",
+          "es": "Reparador de casco remoto",
+          "fr": "R\u00e9parateur de coque \u00e0 distance",
+          "ja": "\u30ea\u30e2\u30fc\u30c8\u8239\u4f53\u30ea\u30da\u30a2\u30e9",
+          "ko": "\uc6d0\uaca9 \uc120\uccb4\uc218\ub9ac \uc7a5\uce58",
+          "ru": "\u0421\u0438\u0441\u0442\u0435\u043c\u0430 \u0434\u0438\u0441\u0442\u0430\u043d\u0446\u0438\u043e\u043d\u043d\u043e\u0433\u043e \u0440\u0435\u043c\u043e\u043d\u0442\u0430 \u043a\u043e\u0440\u043f\u0443\u0441\u0430",
+          "zh": "\u8fdc\u7a0b\u8239\u4f53\u7ef4\u4fee\u88c5\u7f6e"
+        },
+        "published": true,
+        "useBasePrice": false
+      },
+      "dogma": {
+        "_key": 41475,
+        "dogmaAttributes": [
+          {
+            "attributeID": 6,
+            "value": 1980.0
+          },
+          {
+            "attributeID": 9,
+            "value": 40.0
+          },
+          {
+            "attributeID": 30,
+            "value": 110000.0
+          },
+          {
+            "attributeID": 50,
+            "value": 110.0
+          },
+          {
+            "attributeID": 54,
+            "value": 18000.0
+          },
+          {
+            "attributeID": 73,
+            "value": 12000.0
+          },
+          {
+            "attributeID": 83,
+            "value": 430.0
+          },
+          {
+            "attributeID": 182,
+            "value": 27936.0
+          },
+          {
+            "attributeID": 183,
+            "value": 27902.0
+          },
+          {
+            "attributeID": 277,
+            "value": 1.0
+          },
+          {
+            "attributeID": 278,
+            "value": 5.0
+          },
+          {
+            "attributeID": 422,
+            "value": 2.0
+          },
+          {
+            "attributeID": 633,
+            "value": 5.0
+          },
+          {
+            "attributeID": 1180,
+            "value": 0.02
+          },
+          {
+            "attributeID": 1206,
+            "value": -15.0
+          },
+          {
+            "attributeID": 1211,
+            "value": 2.0
+          },
+          {
+            "attributeID": 1212,
+            "value": 1.0
+          },
+          {
+            "attributeID": 2044,
+            "value": 9600.0
+          }
+        ],
+        "dogmaEffects": [
+          {
+            "effectID": 12,
+            "isDefault": false
+          },
+          {
+            "effectID": 16,
+            "isDefault": false
+          },
+          {
+            "effectID": 3002,
+            "isDefault": false
+          },
+          {
+            "effectID": 6185,
+            "isDefault": true
+          }
+        ]
+      }
+    }
+  ],
+  "dynamicMappings": [],
+  "pyfaHandlers": {
+    "Effect6185": "class Effect6185(BaseEffect):\n    \"\"\"\n    shipModuleRemoteHullRepairer\n\n    Used by:\n    Modules from group: Remote Hull Repairer (8 of 8)\n    \"\"\"\n\n    runTime = 'late'\n    type = 'projected', 'active'\n\n    @staticmethod\n    def handler(fit, module, context, projectionRange, **kwargs):\n        if 'projected' not in context:\n            return\n        if fit.ship.getModifiedItemAttr('disallowAssistance'):\n            return\n        bonus = module.getModifiedItemAttr('structureDamageAmount')\n        bonus *= calculateRangeFactor(\n            srcOptimalRange=module.getModifiedItemAttr('maxRange'),\n            srcFalloffRange=module.getModifiedItemAttr('falloffEffectiveness'),\n            distance=projectionRange)\n        duration = module.getModifiedItemAttr('duration') / 1000.0\n        fit._hullRr.append((bonus, duration))",
+    "Effect6581": "class Effect6581(BaseEffect):\n    \"\"\"\n    moduleBonusTriageModule\n\n    Used by:\n    Variations of module: Triage Module I (2 of 2)\n    \"\"\"\n\n    runTime = 'early'\n    type = 'active'\n\n    @staticmethod\n    def handler(fit, src, context, projectionRange, **kwargs):\n        # Remote effect bonuses (duration / amount / range / falloff)\n        for skill, amtAttr, stack in (\n                ('Capital Remote Armor Repair Systems', 'armorDamageAmount', True),\n                ('Capital Shield Emission Systems', 'shieldBonus', True),\n                ('Capital Capacitor Emission Systems', 'powerTransferAmount', False),\n                ('Capital Remote Hull Repair Systems', 'structureDamageAmount', False)):\n            fit.modules.filteredItemBoost(lambda mod: mod.item.requiresSkill(skill), 'duration',\n                                          src.getModifiedItemAttr('siegeRemoteLogisticsDurationBonus'), **kwargs)\n            fit.modules.filteredItemBoost(lambda mod: mod.item.requiresSkill(skill), amtAttr,\n                                          src.getModifiedItemAttr('siegeRemoteLogisticsAmountBonus'),\n                                          stackingPenalties=stack, **kwargs)\n            fit.modules.filteredItemBoost(lambda mod: mod.item.requiresSkill(skill), 'maxRange',\n                                          src.getModifiedItemAttr('siegeRemoteLogisticsRangeBonus'), stackingPenalties=True, **kwargs)\n            fit.modules.filteredItemBoost(lambda mod: mod.item.requiresSkill(skill), 'falloffEffectiveness',\n                                          src.getModifiedItemAttr('siegeRemoteLogisticsRangeBonus'), stackingPenalties=True, **kwargs)\n\n        # Local armor/shield rep effects (duration / amount)\n        for skill, amtAttr in (\n                ('Capital Shield Operation', 'shieldBonus'),\n                ('Capital Repair Systems', 'armorDamageAmount')):\n            fit.modules.filteredItemBoost(lambda mod: mod.item.requiresSkill(skill), 'duration',\n                                          src.getModifiedItemAttr('siegeLocalLogisticsDurationBonus'), **kwargs)\n            fit.modules.filteredItemBoost(lambda mod: mod.item.requiresSkill(skill), amtAttr,\n                                          src.getModifiedItemAttr('siegeLocalLogisticsAmountBonus'),\n                                          stackingPenalties=True, **kwargs)\n\n        # Speed bonus\n        fit.ship.boostItemAttr('maxVelocity', src.getModifiedItemAttr('speedFactor'), stackingPenalties=True, **kwargs)\n\n        # Scan resolution multiplier\n        fit.ship.multiplyItemAttr('scanResolution', src.getModifiedItemAttr('scanResolutionMultiplier'),\n                                  stackingPenalties=True, **kwargs)\n\n        # Mass multiplier\n        fit.ship.multiplyItemAttr('mass', src.getModifiedItemAttr('siegeMassMultiplier'), stackingPenalties=True, **kwargs)\n\n        # Max locked targets\n        fit.ship.increaseItemAttr('maxLockedTargets', src.getModifiedItemAttr('maxLockedTargetsBonus'), **kwargs)\n\n        # EW cap need increase\n        groups = [\n            'Burst Jammer',\n            'Weapon Disruptor',\n            'ECM',\n            'Stasis Grappler',\n            'Sensor Dampener',\n            'Target Painter']\n\n        fit.modules.filteredItemBoost(lambda mod: mod.item.group.name in groups or\n                                                  mod.item.requiresSkill('Propulsion Jamming'),\n                                      'capacitorNeed', src.getModifiedItemAttr('ewCapacitorNeedBonus'), **kwargs)\n\n        # todo: test for April 2016 release\n        # Block EWAR & projected effects\n        fit.ship.forceItemAttr('disallowOffensiveModifiers', src.getModifiedItemAttr('disallowOffensiveModifiers'), **kwargs)\n        fit.ship.forceItemAttr('disallowAssistance', src.getModifiedItemAttr('disallowAssistance'), **kwargs)\n\n        # new in April 2016 release\n        fit.drones.filteredItemBoost(lambda mod: mod.item.requiresSkill('Drones'), 'damageMultiplier',\n                                     src.getModifiedItemAttr('droneDamageBonus'), stackingPenalties=True, **kwargs)\n\n        fit.ship.increaseItemAttr('warpScrambleStatus', src.getModifiedItemAttr('siegeModeWarpStatus'), **kwargs)\n        fit.ship.boostItemAttr('sensorDampenerResistance', src.getModifiedItemAttr('sensorDampenerResistanceBonus'), **kwargs)\n        fit.ship.boostItemAttr('remoteAssistanceImpedance', src.getModifiedItemAttr('remoteAssistanceImpedanceBonus'), **kwargs)\n        fit.ship.boostItemAttr('remoteRepairImpedance', src.getModifiedItemAttr('remoteRepairImpedanceBonus'), **kwargs)\n\n        fit.ship.forceItemAttr('disallowTethering', src.getModifiedItemAttr('disallowTethering'), **kwargs)\n        fit.ship.forceItemAttr('disallowDocking', src.getModifiedItemAttr('disallowDocking'), **kwargs)"
+  },
+  "frozenSource": {
+    "EveRepairs.cs": {
+      "sha256": "047f761f0c9c7970784ac091cf0f29fb0dd68f385331baad29ff0c70c97559c2",
+      "source": "using System.Text.Json;\n\nnamespace NEngine.Core.Dogma;\n\npublic sealed record EveRepairProjection(string InstanceId,int TypeId,int EffectId,bool Active,RepairPayload Payload,double CycleSeconds,double CapacitorPerCycle)\n{\n    public RemoteRepairRange? RemoteRange { get; init; }\n    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]\n    public EveAncillaryRepairProjection? Ancillary { get; init; }\n    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]\n    public EveRepairSpoolProjection? Spool { get; init; }\n    public double NominalHpPerSecond=>RepairSystem.Rate(Payload.Amount,CycleSeconds);\n    public double ActiveHpPerSecond=>Active?NominalHpPerSecond:0;\n    public double CapacitorPerSecond=>AttributeEvaluator.Finite(CapacitorPerCycle/CycleSeconds);\n    public double? HitpointsPerCapacitor=>CapacitorPerCycle>0?AttributeEvaluator.Finite(Payload.Amount/CapacitorPerCycle):null;\n}\n\n/// <summary>Explicit static bindings for conventional local and remote repair effects.</summary>\npublic static class EveRepairs\n{\n    public const string RuleVersion=\"eve-repair-v5\";\n    public static bool Recognized(int effectId)=>effectId is 7166 or 4 or 26 or 27 or 6185 or 6186 or 6188||EveAncillaryRepairs.Recognized(effectId);\n    public static void RequireRuntime(EveRepairProjection repair,string? ancillaryPolicy=null,string? mutadaptivePolicy=null){\n        if(repair.EffectId==7166&&mutadaptivePolicy==NativeMutadaptiveRepair.Policy)return;\n        if(repair.Ancillary?.ChargeTypeId is not null&&\n            (NativeAncillaryRepair.Local(repair.EffectId)&&ancillaryPolicy is NativeAncillaryRepair.Policy or NativeAncillaryRepair.RemotePolicy\n                ||NativeAncillaryRepair.Remote(repair.EffectId)&&ancillaryPolicy==NativeAncillaryRepair.RemotePolicy))return;\n        if(repair.EffectId is 7166||EveAncillaryRepairs.Recognized(repair.EffectId))throw new EngineException(\"EVE_REPAIR_RUNTIME_UNVERIFIED\",\"Selected repair requires its independently admitted native lifecycle, finite supply and explicit experiment policy.\");\n    }\n    private static (int Group,string Layer,string Timing,int Amount,int Skill,bool Remote) Kind(int effectId)=>effectId switch{\n        4=>(40,\"shield\",\"start\",68,3416,false),27=>(62,\"armor\",\"end\",84,3393,false),\n        26=>(63,\"hull\",\"end\",83,3393,false),6185=>(585,\"hull\",\"end\",83,27902,true),\n        6186=>(41,\"shield\",\"start\",68,3422,true),6188=>(325,\"armor\",\"end\",84,16069,true),\n        7166=>(2018,\"armor\",\"end\",84,16069,true),\n        4936=>(1156,\"shield\",\"start\",68,3416,false),5275=>(1199,\"armor\",\"end\",84,3393,false),\n        6652=>(1697,\"shield\",\"start\",68,3422,true),6651=>(1698,\"armor\",\"end\",84,16069,true),\n        _=>throw new EngineException(\"EVE_REPAIR_UNSUPPORTED\",\"Conventional local or remote repair required.\")\n    };\n    internal static int AmountAttribute(int effectId)=>Kind(effectId).Amount;\n    // Advanced families declare their specialist skill; the verified basic family\n    // is still present in its SDE prerequisite graph. This is admission only,\n    // not a request to apply basic-skill modifiers to indirect targets.\n    private static bool RequiresSkill(DogmaGraph graph,DogmaItem module,int expected){\n        var pending=new Queue<int>(module.RequiredSkills.Keys);var seen=new HashSet<int>();\n        while(pending.TryDequeue(out var id)){\n            if(id==expected)return true;if(!seen.Add(id))continue;\n            var skill=graph.Items.SingleOrDefault(i=>i.Id==\"skill.\"+id&&i.CategoryId==16&&i.TypeId==id);\n            if(skill is not null)foreach(var prerequisite in skill.RequiredSkills.Keys)pending.Enqueue(prerequisite);\n        }\n        return false;\n    }\n    public static void Validate(DogmaGraph graph,DogmaItem module,JsonElement effect,bool isDefault)\n    {\n        var kind=Kind(effect.GetProperty(\"_key\").GetInt32());\n        var effectId=effect.GetProperty(\"_key\").GetInt32();\n        if(effectId==EveMutadaptiveRepair.EffectId)EveMutadaptiveRepair.Validate(graph,module,effect);\n        if(EveAncillaryRepairs.Recognized(effectId)){\n            var expected=effectId switch{4936=>(\"fueledShieldBoosting\",\"effects.ShieldBoosting\"),5275=>(\"fueledArmorRepair\",\"effects.ArmorRepair\"),\n                6651=>(\"shipModuleAncillaryRemoteArmorRepairer\",\"effects.RemoteArmourRepair\"),_=>(\"shipModuleAncillaryRemoteShieldBooster\",\"effects.ShieldTransfer\")};\n            if(!effect.TryGetProperty(\"name\",out var n)||n.GetString()!=expected.Item1||!effect.TryGetProperty(\"guid\",out var g)||g.GetString()!=expected.Item2)\n                throw new EngineException(\"EVE_REPAIR_METADATA\",\"Ancillary repair effect signature differs from the reviewed source.\");\n            EveAncillaryRepairs.Validate(graph,module);\n        }\n        if(kind.Layer==\"hull\"&&(!effect.TryGetProperty(\"name\",out var name)||name.GetString()!=(kind.Remote?\"shipModuleRemoteHullRepairer\":\"structureRepair\")\n            ||!effect.TryGetProperty(\"guid\",out var guid)||guid.GetString()!=(kind.Remote?\"effects.RemoteHullRepair\":\"effects.StructureRepair\")))\n            throw new EngineException(\"EVE_REPAIR_METADATA\",\"Hull repair effect signature differs from the reviewed source.\");\n        bool Number(string key,int expected)=>effect.TryGetProperty(key,out var value)&&value.ValueKind==JsonValueKind.Number&&value.TryGetInt32(out var n)&&n==expected;\n        if(!isDefault||module.CategoryId!=7||module.GroupId!=kind.Group||!RequiresSkill(graph,module,kind.Skill)\n            ||!Number(\"effectCategoryID\",kind.Remote?2:1)||!Number(\"durationAttributeID\",73)||!Number(\"dischargeAttributeID\",6)\n            ||effect.TryGetProperty(\"modifierInfo\",out var modifiers)&&(modifiers.ValueKind!=JsonValueKind.Array||modifiers.GetArrayLength()!=0)\n            ||effect.TryGetProperty(\"fittingUsageChanceAttributeID\",out _)\n            ||(kind.Remote? !Number(\"rangeAttributeID\",54)||effectId!=7166&&!Number(\"falloffAttributeID\",2044)||!Number(\"resistanceAttributeID\",2116)\n                ||!effect.TryGetProperty(\"rangeChance\",out var chance)||chance.ValueKind!=JsonValueKind.False\n                :new[]{\"rangeAttributeID\",\"falloffAttributeID\",\"resistanceAttributeID\"}.Any(k=>effect.TryGetProperty(k,out _))))\n            throw new EngineException(\"EVE_REPAIR_METADATA\",\"Repair effect metadata or module family differs from the verified binding.\");\n        var required=new List<(int Id,int Unit,bool Positive)>{(kind.Amount,113,true),(73,101,true),(6,114,false)};\n        if(kind.Remote)required.AddRange([(54,1,false),(2044,1,false)]);\n        foreach(var (id,unit,positive) in required){\n            if(!module.Attributes.TryGetValue(id,out var value)||!double.IsFinite(value.Value)||(positive?value.Value<=0:value.Value<0)\n                ||!graph.Definitions.TryGetValue(id,out var definition)||definition.UnitId!=unit)\n                throw new EngineException(\"EVE_REPAIR_ATTRIBUTE\",$\"Explicit valid {module.Id}/{id} with unit {unit} required.\");\n        }\n    }\n    public static EveRepairProjection Project(DogmaEvaluator evaluator,DogmaItem module,EveFitItem input,int effectId)\n    {\n        var kind=Kind(effectId);\n        double Read(int attr,int unit){var trace=evaluator.Evaluate(module.Id,attr);if(trace.UnitId!=unit)throw new EngineException(\"EVE_REPAIR_UNIT\",trace.Key);return trace.Value;}\n        if(kind.Remote&&effectId!=7166&&new[]{2796,2797}.Any(a=>Read(a,127)!=0))throw new EngineException(\"EVE_REPAIR_SPOOL_UNSUPPORTED\",\"Nonzero repair spool parameters require their own lifecycle adapter.\");\n        var payload=new RepairPayload(kind.Layer,kind.Remote?\"remote\":\"self\",kind.Timing,Read(kind.Amount,113),kind.Remote?\"completion\":\"activation\",kind.Remote?Read(2044,1):null);RepairSystem.ValidatePayload(payload);\n        var cycle=Read(73,101)/1000;var capacitor=Read(6,114);\n        if(!double.IsFinite(cycle)||cycle<=0||!double.IsFinite(capacitor)||capacitor<0)throw new EngineException(\"EVE_REPAIR_VALUE\",module.Id);\n        var range=kind.Remote?RemoteRepairMath.Apply(0,0,Read(54,1),payload.FalloffMeters!.Value).Range:null;\n        var projection=new EveRepairProjection(input.Id,input.TypeId,effectId,input.Active,payload,cycle,capacitor){RemoteRange=range};\n        if(effectId==7166)return projection with{Spool=EveMutadaptiveRepair.Project(evaluator,module,projection)};\n        return EveAncillaryRepairs.Recognized(effectId)?projection with{Ancillary=EveAncillaryRepairs.Project(evaluator,module,input,projection)}:projection;\n    }\n}\n"
+    },
+    "EveFitting.cs": {
+      "sha256": "e2e514aa649c1547957e8ea673a9acf9b27713d79ac77245732bae566a06ed16",
+      "source": "using System.Text.Json;\nusing System.Text.Json.Serialization;\nusing NEngine.Core.Data;\nusing NEngine.Core.Fitting;\n\nnamespace NEngine.Core.Dogma;\n\npublic sealed record EveFitItem\n{\n    public EveItemMutation? Mutation { get; init; }\n    public required string Id { get; init; }\n    public int TypeId { get; init; }\n    public int? ChargeTypeId { get; init; }\n    public int SlotIndex { get; init; }\n    public bool Online { get; init; } = true;\n    public bool Active { get; init; }\n    public bool Overheated { get; init; }\n}\npublic sealed record EveFitRequest\n{\n    public EveFitInventory? Inventory { get; init; }\n    public int SchemaVersion { get; init; } = 1;\n    public required string Id { get; init; }\n    public required int BuildNumber { get; init; }\n    public string? Name { get; init; }\n    public List<string> Tags { get; init; } = [];\n    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)]\n    public string? Notes { get; init; }\n    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)]\n    public string? FolderId { get; init; }\n    public required int ShipTypeId { get; init; }\n    public int? TacticalModeTypeId { get; init; }\n    public required string OmittedSkills { get; init; }\n    public Dictionary<int, int> Skills { get; init; } = [];\n    public List<EveFitItem> Items { get; init; } = [];\n    public List<EveFitSubsystem> Subsystems { get; init; } = [];\n    public List<EveFitDrone> Drones { get; init; } = [];\n    public List<EveFitFighter> Fighters { get; init; } = [];\n    public List<EveFitImplant> Implants { get; init; } = [];\n    public List<EveFitBooster> Boosters { get; init; } = [];\n}\npublic sealed record EveEffectStatus(string SourceId, int EffectId, string Name, string Status, string? Reason = null, int? MatchedTargets = null);\npublic sealed record EveWeaponProjection(string InstanceId, int TypeId, int ChargeTypeId, string Mechanism,\n    double CycleSeconds, double VolleyDamage, double NominalDps, Dictionary<string, double> Components)\n{\n    public EveVortonProjection? Vorton { get; init; }\n    public EveEntropicProjection? Entropic { get; init; }\n    public TurretProjection? Turret { get; init; }\n    public MissileApplicationSettings? MissileApplication { get; init; }\n    public MissileFlightProjection? MissileFlight { get; init; }\n    public EveReloadProjection? Reload { get; init; }\n    public EveCrystalProjection? Crystal { get; init; }\n    public string? ReloadUnsupportedReason { get; init; }\n}\npublic sealed record EveFitAnalysis\n{\n    public EveMetricReadoutSet MetricReadouts { get; init; } = EveMetricReadouts.Empty;\n    [JsonIgnore]\n    internal Dictionary<string,string[]> MetricResourceSourceKeys { get; init; } = [];\n    public EveFitValidity Validity=>EveFitValidity.Project(this);\n    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]\n    public EveStaticCommandBurstProjection? StaticCommandBursts { get; init; }\n    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]\n    public EveStaticPhenomenaProjection? StaticPhenomena { get; init; }\n    public StaticInspectorResult Inspector=>StaticInspector.Build(this);\n    public List<EveStaticDependencyIssue> StaticDependencyIssues { get; init; } = [];\n    public string ValidationState=>StaticCoverageComplete?\"complete_static_checks\":\"partial_static_dependencies\";\n    public List<EveCapacitorContribution> CapacitorContributions { get; init; } = [];\n    public RechargeMetrics? CapacitorRecharge { get; init; }\n    public string? CapacitorUnavailableReason { get; init; }\n    public Dictionary<string,EveCapacitorInjectorProjection> CapacitorInjectors { get; init; } = [];\n    public EveStaticInventoryProjection? Inventory { get; init; }\n    public OutputContributionAnalysis? OutputContributions { get; init; }\n    public List<EveSubsystemProjection> Subsystems { get; init; } = [];\n    public EveTacticalModeProjection? TacticalMode { get; init; }\n    public EveFighterBayProjection? FighterBay { get; set; }\n    public EveFighterOccupancy? FighterOccupancy=>FighterBay is not null?EveFighterOccupancies.Build(this):null;\n    public Dictionary<string,EveFighterProjection> Fighters { get; init; } = [];\n    public Dictionary<string,EveFighterEntityProjection> FighterEntities { get; init; } = [];\n    public Dictionary<string,EveFighterMissilePrimary> FighterMissilePrimaries { get; init; } = [];\n    public Dictionary<string,FitIssue> FighterReadoutIssues { get; init; } = [];\n    public Dictionary<string,EveFighterBombProjection> FighterBombs { get; init; } = [];\n    public string? FighterPrimaryNominalDpsUnavailableReason=>!StaticCoverageComplete?\"STATIC_COVERAGE_INCOMPLETE\":FighterReadoutIssues.Keys.Any(id=>FighterEntities[id].Deployed)?\"FIGHTER_PRIMARY_PROJECTION_INCOMPLETE\":null;\n    public double? FighterPrimaryNominalDps=>FighterPrimaryNominalDpsUnavailableReason is null?AttributeEvaluator.Finite(Fighters.Values.Where(f=>f.Deployed).Sum(f=>f.PrimaryNominalDps)+FighterMissilePrimaries.Values.Where(f=>FighterEntities[f.InstanceId].Deployed).Sum(f=>f.NominalDps)):null;\n    public EveDroneBayProjection? DroneBay { get; set; }\n    public IReadOnlyDictionary<string,EveCapabilityStatus> BayReadouts=>new Dictionary<string,EveCapabilityStatus>{\n        [\"droneBay\"]=DroneBay is not null?new(\"available\",\"FITTED_PROJECTION_ZERO_CAPACITY_REMAINS_A_VALUE\"):\n            new(\"unknown\",\"DRONE_BAY_PROJECTION_UNAVAILABLE_DO_NOT_INFER_ABSENCE\"),\n        [\"fighterBay\"]=FighterBay is not null?new(\"available\",\"FITTED_PROJECTION_ZERO_CAPACITY_REMAINS_A_VALUE\"):\n            !StaticCoverageComplete?new(\"unknown\",\"STATIC_DEPENDENCIES_PREVENT_BAY_PROJECTION\"):\n            new(\"not_applicable\",\"NO_DECLARED_FIGHTER_BAY_OR_INSTALLED_FIGHTER_ROSTER\")};\n\n    public Dictionary<string,EveMutationProjection> Mutations { get; init; } = [];\n    public EveNaniteParameters? NaniteRepair { get; init; }\n    public TargetCountLimits? TargetCountLimits { get; init; }\n    public string RuleVersion { get; init; } = EveFitting.RuleVersion;\n    public required int BuildNumber { get; init; }\n    public required string SourceSha256 { get; init; }\n    public required string FitHash { get; init; }\n    public string Scope { get; init; } = \"nominal_dps_resources_defense_recharge\";\n    public EveMetricContext MetricContext { get; init; } = new();\n    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]\n    public EveWeaponInteractionResult? WeaponInteraction { get; init; }\n    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]\n    public EveSensorInteractionResult? SensorInteraction { get; init; }\n    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]\n    public EveEwarInteractionResult? EwarInteraction { get; init; }\n    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]\n    public EveStaticEcmResult? EcmInteraction { get; init; }\n    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]\n    public EveStaticRemoteRepairResult? RemoteRepairInteraction { get; init; }\n    public DefenseMetrics? Defense { get; init; }\n    public double? SignatureRadiusMeters { get; init; }\n    public EveMotionProjection? Motion { get; init; }\n    public string? MotionUnsupportedReason { get; init; }\n    public RechargeMetrics? ShieldRecharge { get; init; }\n    public CapacitorMetrics? Capacitor { get; init; }\n    public bool FullFittingSupported { get; init; } = false;\n    public bool FullCombatSupported { get; init; } = false;\n    public bool StaticCoverageComplete => Coverage.All(c => c.Status != \"unsupported_static\");\n    public List<FitIssue> Errors { get; init; } = [];\n    public List<FitIssue> Warnings { get; init; } = [];\n    public List<EveEffectStatus> Coverage { get; init; } = [];\n    public List<EveSemanticBinding> SemanticBindings {get;init;}=[];\n    public List<ResourceUsage> Resources { get; init; } = [];\n    public Dictionary<string,EveBombLauncherProjection> BombLaunchers { get; init; } = [];\n    public Dictionary<string,EveSmartbombProjection> Smartbombs { get; init; } = [];\n    public Dictionary<string, EveWeaponProjection> Weapons { get; init; } = [];\n    public Dictionary<string,EveDroneProjection> Drones { get; init; } = [];\n    public Dictionary<string,EveDroneEntityProjection> DroneEntities { get; init; } = [];\n    public Dictionary<string,EveUtilityDroneProjection> UtilityDrones { get; init; } = [];\n    public List<EveImplantProjection> Implants { get; init; } = [];\n    public List<EveBoosterProjection> Boosters { get; init; } = [];\n    public Dictionary<string,EveRepairProjection> Repairs { get; init; } = [];\n    public Dictionary<string,EveEwarProjection> Ewar { get; init; } = [];\n    public Dictionary<string,EveEnergyProjection> Energy { get; init; } = [];\n    public Dictionary<string,EveDisruptionProjection> Disruption { get; init; } = [];\n    public Dictionary<string,EveSensorBoostProjection> SensorBoosts { get; init; } = [];\n    public Dictionary<string,EveEcmProjection> Ecm { get; init; } = [];\n    public Dictionary<string,EveNullifierProjection> Nullifiers { get; init; } = [];\n    public Dictionary<string,EveInterdictionEmitterProjection> InterdictionEmitters { get; init; } = [];\n    public Dictionary<string,EveWarpStabilizerProjection> WarpStabilizers { get; init; } = [];\n    public Dictionary<string,EveWarpDisruptionProjection> WarpDisruption { get; init; } = [];\n    public double? EcmStrengthMultiplier { get; init; }\n    public SensorStrengths? SensorStrengths { get; init; }\n    public double? SensorBoostStrengthMultiplier { get; init; }\n    public double? WeaponDisruptionStrengthMultiplier { get; init; }\n    public double? SensorDampeningStrengthMultiplier { get; init; }\n    public double? EnergyWarfareMultiplier { get; init; }\n    public EveEwarReceiver? EwarReceiver { get; init; }\n    public RemoteAssistanceSettings? RemoteAssistance { get; init; }\n    [JsonIgnore]\n    public bool HasOnlineDefenderInterception=>Coverage.Any(c=>c.EffectId==103&&c.Status==\"outside_static_projection\"&&c.Reason==EveDefenderStock.InterceptionScope);\n    [JsonIgnore]\n    public string? WeaponNominalDpsUnavailableReason=>!StaticCoverageComplete?\"STATIC_COVERAGE_INCOMPLETE\":BombLaunchers.Count>0?\"BOMB_REACTIVATION_POLICY_REQUIRED\":HasOnlineDefenderInterception?EveDefenderStock.InterceptionScope:Coverage.Any(c=>c.Reason==EveBreacherPodLoading.OutputUnavailable&&c.Status==\"outside_static_projection\")?EveBreacherPodLoading.OutputUnavailable:null;\n    public string? NominalDpsUnavailableReason=>!StaticCoverageComplete?\"STATIC_COVERAGE_INCOMPLETE\":FighterEntities.Values.Any(f=>f.Deployed)?\"FIGHTER_TOTAL_DPS_POLICY_REQUIRED\":WeaponNominalDpsUnavailableReason;\n    public double? WeaponNominalDps=>WeaponNominalDpsUnavailableReason is null?AttributeEvaluator.Finite(Weapons.Values.Sum(w=>w.NominalDps)+Smartbombs.Values.Sum(w=>w.NominalDps)):null;\n    public double? DroneNominalDps=>StaticCoverageComplete?AttributeEvaluator.Finite(Drones.Values.Where(d=>d.Deployed).Sum(d=>d.NominalDps)):null;\n    public double? NominalDps => NominalDpsUnavailableReason is null ? AttributeEvaluator.Finite(WeaponNominalDps!.Value+DroneNominalDps!.Value) : null;\n    public double? MaximumNominalDps=>NominalDpsUnavailableReason is null?AttributeEvaluator.Finite(Weapons.Values.Sum(w=>w.Entropic?.MaximumDps??w.NominalDps)+Smartbombs.Values.Sum(w=>w.NominalDps)+DroneNominalDps!.Value):null;\n    public double? ColdSustainedDps => NominalDpsUnavailableReason is null&&Weapons.Values.All(w=>w.Reload is not null||w.Crystal?.FixedRuntimeSupported==true)\n        ? AttributeEvaluator.Finite(Weapons.Values.Sum(w=>w.Reload?.ColdSustainedDps??w.NominalDps)+Smartbombs.Values.Sum(w=>w.NominalDps)+DroneNominalDps!.Value):null;\n    public Dictionary<string, DogmaTrace> Attributes { get; init; } = [];\n}\n\npublic sealed class EveFitting(SdeStore store,bool useAnalysisCache=true,bool compactAnalysis=false)\n{\n    public const string RuleVersion = \"eve-static-dogma-v130\";\n    private static readonly Dictionary<int, (string Slot, int Capacity)> Slots = new() {\n        [12] = (\"high\",14), [13] = (\"mid\",13), [11] = (\"low\",12), [2663] = (\"rig\",1137) };\n    internal static (string Slot,int Capacity)? SlotMarker(int effect)=>Slots.TryGetValue(effect,out var slot)?slot:null;\n    public EveFitAnalysis Analyze(EveFitRequest request,EveMetricContext? metricContext=null)\n    {\n        // Semantic errors must precede JSON cache-key serialization (which rejects NaN/Infinity).\n        // Keep the original context/key: normalizing the key would change valid cache and selection identities.\n        _=metricContext?.Normalize();\n        if(!useAnalysisCache)return AnalyzeCore(request,metricContext,null);\n        if(compactAnalysis){\n            var context=(metricContext??new EveMetricContext()).Normalize();context.Output?.Validate();\n            var baseContext=context with{Output=null};\n            var compiled=WorkbenchGraphCache.For(store).Get(Wire.Hash(new{request,baseContext}),()=>{\n                DogmaGraph? graph=null;var basis=AnalyzeCore(request,baseContext,g=>graph=g);return (basis,graph);\n            });\n            var basis=compiled.Analysis;\n            // Unknown dependency footprints retain the original conservative path.\n            if(compiled.Graph is null||!basis.StaticCoverageComplete)return new EveFitting(store).Analyze(request,context);\n            if(context.Output is null)return basis;\n            var result=basis with{MetricContext=context};\n            var evaluator=new DogmaEvaluator(compiled.Graph);\n            evaluator.SeedValidatedTraces(basis.Attributes.Values);\n            return result with{OutputContributions=OutputContributions.Build(store,request,result,compiled.Graph,evaluator)};\n        }\n        // Output selection changes only reduction/inspector views, not the Dogma graph.\n        // Reuse the source-owned, detached base analysis across editor and display queries.\n        if(metricContext?.Output?.Selection is {} selection){\n            metricContext.Output.Validate();\n            var query=metricContext.Output with{Selection=null};\n            var empty=query.Target is null&&query.Targets.Count==0&&query.CrystalReferencePolicy is null&&query.FighterBombReferencePolicy is null;\n            var basis=Analyze(request,metricContext with{Output=empty?null:query});\n            if(basis.OutputContributions is {} output)\n                return basis with{MetricContext=metricContext,OutputContributions=output with{\n                    Selection=OutputContributions.Aggregate(output.Items,selection),\n                    Samples=output.Samples.Select(s=>s with{Selection=OutputContributions.Aggregate(s.Items,selection)}).ToList()}};\n            return basis with{MetricContext=metricContext};\n        }\n        return EveAnalysisCache.For(store).Get(Wire.Hash(new{request,metricContext=metricContext??new EveMetricContext(),compactAnalysis}),()=>AnalyzeCore(request,metricContext,null));\n    }\n    public EveAttributeInspection InspectAttributes(EveFitRequest request,List<EveAttributeQuery> queries,EveMetricContext? context=null){\n        if(queries is null||queries.Count is <1 or >256||queries.Any(q=>q is null||string.IsNullOrWhiteSpace(q.ItemId)||q.ItemId.Length>160||q.AttributeId<=0)\n            ||queries.Select(q=>(q.ItemId,q.AttributeId)).Distinct().Count()!=queries.Count)\n            throw new EngineException(\"ATTRIBUTE_QUERY\",\"Use 1..256 distinct object/attribute queries.\");\n        DogmaGraph? graph=null;var analysis=AnalyzeCore(request,context,g=>graph=g);\n        var evaluator=graph is null?null:new DogmaEvaluator(graph);var rows=new List<EveAttributeReadout>();var traces=new Dictionary<string,DogmaTrace>();\n        void Include(DogmaTrace t){if(!traces.TryAdd(t.Key,t))return;foreach(var key in t.Dependencies){\n            if(analysis.Attributes.TryGetValue(key,out var known))Include(known);\n            else if(analysis.StaticCoverageComplete&&evaluator is not null){var slash=key.LastIndexOf('/');Include(evaluator.Evaluate(key[..slash],int.Parse(key[(slash+1)..],System.Globalization.CultureInfo.InvariantCulture)));}\n        }}\n        foreach(var q in queries){\n            var node=graph?.Items.SingleOrDefault(n=>n.Id==q.ItemId);DogmaTrace? trace=null;\n            var metadata=store.Contains(\"dogmaAttributes\",q.AttributeId)?EveMetadata.Attribute(store,q.AttributeId):null;\n            var key=q.ItemId+\"/\"+q.AttributeId;string state,reason;\n            if(metadata is null){state=\"unavailable\";reason=\"ATTRIBUTE_DEFINITION_UNKNOWN\";}\n            else if(!analysis.StaticCoverageComplete&&!analysis.Attributes.ContainsKey(key)){state=\"blocked_static_dependencies\";reason=\"NO_PROVEN_UNAFFECTED_ATTRIBUTE\";}\n            else if(node is null){state=\"unavailable\";reason=\"ATTRIBUTE_OBJECT_UNKNOWN\";}\n            else{\n                try{\n                    trace=analysis.Attributes.GetValueOrDefault(key)??evaluator!.Evaluate(q.ItemId,q.AttributeId);\n                    if(trace.Origin==\"declared_dogma_default\"&&!q.AllowDeclaredDefault){trace=null;state=\"requires_policy\";reason=\"DECLARED_DEFAULT_READ_NOT_REQUESTED\";}\n                    else{state=trace.Origin==\"declared_dogma_default\"?\"available_declared_default\":\"available\";reason=\"\";Include(trace);}\n                }catch(EngineException e){state=\"unsupported\";reason=e.Code;trace=null;}\n            }\n            rows.Add(new(q,state,reason.Length==0?null:reason,node?.TypeId>0?node.TypeId:null,trace,metadata));\n        }\n        var manifest=store.Manifest;return new(new(analysis.BuildNumber,analysis.SourceSha256,manifest.IndexSha256,RuleVersion),analysis.FitHash,analysis.StaticCoverageComplete,rows,traces,analysis.Errors,analysis.Warnings,analysis.Coverage);\n    }\n    public EveCompiledFit Compile(EveFitRequest request,EveMetricContext? metricContext=null)\n        =>CompileCore(request,metricContext,false);\n    // Offline transitions may remove power/CPU providers. Retain the resulting warning;\n    // ordinary compilation and combat admission must still reject resource overflow.\n    internal EveCompiledFit CompileOnlineTransition(EveFitRequest request)\n        =>CompileCore(request,null,true);\n    private EveCompiledFit CompileCore(EveFitRequest request,EveMetricContext? metricContext,bool allowResourceOverflow)\n    {\n        if(metricContext?.AreaEffectMode is not null)throw new EngineException(\"EVE_COMPILE_STATIC_CONTEXT\",\"Assumed self reception cannot grant runtime graph admission.\");\n        if(metricContext?.ReactiveArmorMode is not null)throw new EngineException(\"EVE_COMPILE_STATIC_CONTEXT\",\"Initial reactive armor is a static query assumption, not a runtime graph state.\");\n        if(metricContext?.CommandBurstSources is {Count:>0})throw new EngineException(\"EVE_COMPILE_STATIC_CONTEXT\",\"Assumed static command burst reception cannot grant runtime graph admission.\");\n        if(metricContext?.PhenomenaSources is {Count:>0})throw new EngineException(\"EVE_COMPILE_STATIC_CONTEXT\",\"Assumed phenomena reception cannot grant runtime graph admission.\");\n        if(metricContext?.EcmSources is {Count:>0})throw new EngineException(\"EVE_COMPILE_STATIC_CONTEXT\",\"Fixed-target ECM probability is static query context, not runtime graph state.\");\n        if(metricContext?.RemoteRepairSources is {Count:>0}||metricContext?.RemoteRepairDroneSources is {Count:>0})throw new EngineException(\"EVE_COMPILE_STATIC_CONTEXT\",\"Received remote repair rates are static query context, not runtime delivery.\");\n        if(metricContext?.RemoteTrackingSources is {Count:>0} || metricContext?.WeaponDisruptionSources is {Count:>0})throw new EngineException(\"EVE_COMPILE_STATIC_CONTEXT\",\"Weapon interaction overlays are static-analysis context, not runtime graph state.\");\n        if(metricContext?.RemoteSensorSources is {Count:>0}||metricContext?.SensorDampeningSources is {Count:>0}||metricContext?.EwarSources is {Count:>0})\n            throw new EngineException(\"EVE_COMPILE_STATIC_CONTEXT\",\"Incoming sensor and EWAR effects are static query assumptions, not runtime graph state.\");\n        DogmaGraph? graph=null;\n        var analysis=AnalyzeCore(request,metricContext,g=>graph=g);\n        if(!analysis.StaticCoverageComplete||analysis.Errors.Count!=0||!allowResourceOverflow&&analysis.Warnings.Any(w=>w.Code==\"RESOURCE_EXCEEDED\"))\n            throw new EngineException(\"EVE_COMPILE_COVERAGE\",\"Only admitted, resource-valid fixed fitting graphs can be compiled.\");\n        return new(graph!,analysis,new(store.Manifest.Source.BuildNumber,store.Manifest.Source.Sha256,store.Manifest.IndexSha256,RuleVersion));\n    }\n    private EveFitAnalysis AnalyzeCore(EveFitRequest request,EveMetricContext? metricContext,Action<DogmaGraph>? capture)\n    {\n        request=Wire.Clone(request);\n        static void Collection<T>(IReadOnlyList<T>? values,string path,int maximum,string code=\"EVE_FIT_INPUT\"){\n            if(values is null||values.Count>maximum)throw new EngineException(code,\"Use an explicit non-null collection with at most \"+maximum+\" entries.\",new(FieldPath:path));\n            for(var i=0;i<values.Count;i++)if(values[i] is null)throw new EngineException(code,\"Collection entries must not be null.\",new(FieldPath:path+\"/\"+i));\n        }\n        Collection(request.Items,\"/items\",128);Collection(request.Drones,\"/drones\",128);\n        Collection(request.Fighters,\"/fighters\",128);Collection(request.Implants,\"/implants\",32);Collection(request.Boosters,\"/boosters\",32);\n        EveBoosters.ValidateInput(request.Boosters);\n        Collection(request.Subsystems,\"/subsystems\",4,\"EVE_SUBSYSTEM_INPUT\");Collection(request.Tags,\"/tags\",32,\"EVE_FIT_METADATA\");\n        if(request.Skills is null||request.Skills.Count>1000)throw new EngineException(\"EVE_FIT_INPUT\",\"Use an explicit non-null skill map with at most 1000 entries.\",new(FieldPath:\"/skills\"));\n        for(var i=0;i<request.Fighters.Count;i++){\n            var fighter=request.Fighters[i];var path=\"/fighters/\"+i+\"/memberIds\";\n            if(fighter.MemberIds is null||fighter.MemberIds.Count is <1 or >12||fighter.MemberIds.Distinct(StringComparer.Ordinal).Count()!=fighter.MemberIds.Count)\n                throw new EngineException(\"EVE_FIGHTER_MEMBERS\",\"One to twelve distinct, stable member identities required.\",new(path,fighter.TypeId,fighter.Id));\n            for(var j=0;j<fighter.MemberIds.Count;j++){\n                try{FittingCompiler.CheckId(fighter.MemberIds[j]);}\n                catch(EngineException e) when(e.Code==\"INVALID_ID\"){\n                    throw new EngineException(e.Code,e.Message,new(path+\"/\"+j,fighter.TypeId,fighter.Id));\n                }\n            }\n        }\n        for(var i=0;i<request.Items.Count;i++)MutationShape(request.Items[i].Mutation,\"/items/\"+i+\"/mutation\",request.Items[i].TypeId,request.Items[i].Id);\n        for(var i=0;i<request.Drones.Count;i++)MutationShape(request.Drones[i].Mutation,\"/drones/\"+i+\"/mutation\",request.Drones[i].TypeId,request.Drones[i].Id);\n        if(request.Inventory is {} inputInventory){\n            Collection(inputInventory.Cargo,\"/inventory/cargo\",512,\"FIT_INVENTORY_INPUT\");\n            Collection(inputInventory.Magazines,\"/inventory/magazines\",128,\"FIT_INVENTORY_INPUT\");\n            Collection(inputInventory.Crystals,\"/inventory/crystals\",512,\"FIT_INVENTORY_INPUT\");\n            if(inputInventory.SpecialHolds is {} specialHolds){\n                Collection(specialHolds,\"/inventory/specialHolds\",3,\"FIT_INVENTORY_SPECIAL_HOLD\");\n                for(var i=0;i<specialHolds.Count;i++)Collection(specialHolds[i].Cargo,\"/inventory/specialHolds/\"+i+\"/cargo\",512,\"FIT_INVENTORY_SPECIAL_HOLD\");\n            }\n            if(inputInventory.SpareModules is {} spareModules){\n                Collection(spareModules,\"/inventory/spareModules\",128,\"FIT_INVENTORY_INPUT\");\n                for(var i=0;i<spareModules.Count;i++)MutationShape(spareModules[i].Mutation,\"/inventory/spareModules/\"+i+\"/mutation\",spareModules[i].TypeId,spareModules[i].Id);\n            }\n        }\n        static void MutationShape(EveItemMutation? mutation,string path,int typeId,string id){\n            if(mutation is not null&&mutation.Attributes is null)\n                throw new EngineException(\"EVE_MUTATION_INPUT\",\"Versioned finite absolute rolled attributes required.\",new(path+\"/attributes\",typeId,id));\n        }\n        var context=(metricContext??new EveMetricContext()).Normalize();\n        if (request.SchemaVersion != 1 || request.BuildNumber != store.Manifest.Source.BuildNumber\n            || request.OmittedSkills != \"untrained\"\n            || request.Skills.Any(s => s.Value is < 0 or > 5)) throw new EngineException(\"EVE_FIT_INPUT\", \"Use a pinned build and explicit untrained policy for omitted skills.\");\n        FittingCompiler.CheckId(request.Id);\n        EveFitMetadata.Validate(request);\n        if(request.Name is not null&&(string.IsNullOrWhiteSpace(request.Name)||request.Name.Length>120)\n            ||request.Tags.Count>32||request.Tags.Distinct().Count()!=request.Tags.Count||request.Tags.Any(t=>string.IsNullOrWhiteSpace(t)||t.Length>80))\n            throw new EngineException(\"EVE_FIT_METADATA\",\"Invalid display name or tags.\");\n        var identities=request.Items.Select(i=>i.Id).Concat(request.Drones.Select(i=>i.Id)).Concat(request.Fighters.Select(i=>i.Id)).Concat(request.Implants.Select(i=>i.Id)).Concat(request.Boosters.Select(i=>i.Id)).ToArray();\n        identities=identities.Concat(request.Subsystems.Select(s=>s.Id)).ToArray();\n        if (identities.Distinct().Count()!=identities.Length) throw new EngineException(\"INSTANCE_ID\", \"Repeated fitting instance.\");\n        var definitions = EveSourceTemplates.For(store).Definitions(()=>EveDogmaAttributes.Load(store));\n        var graph = new DogmaGraph { Definitions = definitions };\n        var active = new Dictionary<string,bool>();\n        graph.Items.Add(new() { Id=\"pilot\",OwnerId=\"pilot\",ShipId=\"ship\",Attributes=new(){[192]=EveTargetCounts.CharacterBase(store,graph),[1267]=EveCharacter.Base(store,graph,1267),[1277]=EveCharacter.Base(store,graph,1277),[458]=EveCharacter.Base(store,graph,458)} });\n        var source = store.Manifest.Source;\n        var result = new EveFitAnalysis { BuildNumber=source.BuildNumber,SourceSha256=source.Sha256,FitHash=Wire.Hash(request),MetricContext=context };\n        var ship = Add(\"ship\",request.ShipTypeId,\"pilot\",true,false,false);\n        if (ship.CategoryId != 6) throw new EngineException(\"EVE_SHIP_CATEGORY\", \"A ship hull is required.\");\n        try{EveSubsystems.ValidateHull(store,ship,request.Subsystems);}\n        catch(EngineException e) when(e.Code==\"EVE_SUBSYSTEM_REQUIRED\" && request.Subsystems.Count<4){\n            result.Errors.Add(new(e.Code,e.Message,\"ship\"));\n        }\n        var subsystemSlots=new HashSet<int>();\n        foreach(var input in request.Subsystems){\n            FittingCompiler.CheckId(input.Id);\n            var node=Add(\"subsystem.\"+input.Id,input.TypeId,\"ship\",true,false,false);\n            result.Subsystems.Add(EveSubsystems.Validate(store,ship,node,input.Id,subsystemSlots));\n        }\n        EveTacticalModes.Validate(store,ship,request.TacticalModeTypeId);\n        if(request.TacticalModeTypeId is int modeType)Add(\"mode\",modeType,\"ship\",true,false,false);\n        var modules = new Dictionary<string, (EveFitItem Input, DogmaItem Node, int[] Effects)>();\n        foreach (var item in request.Items)\n        {\n            FittingCompiler.CheckId(item.Id);\n            if (item.SlotIndex < 0 || item.SlotIndex > 31 || item.Overheated && !item.Online || item.Active && !item.Online)\n                throw new EngineException(\"EVE_ITEM_STATE\", item.Id);\n            var module = Add(\"module.\"+item.Id,item.TypeId,\"ship\",item.Online,item.Active,item.Overheated);\n            if (module.CategoryId != 7) throw new EngineException(\"EVE_MODULE_CATEGORY\", item.Id);\n            if(EveHullInstallation.Check(graph,ship,module,item.Id,request.Items.IndexOf(item)) is {} hullIssue)result.Errors.Add(hullIssue);\n            if(module.GroupId==589)EveDeployedProbeLoading.ValidateHull(graph,module,ship);\n            if(item.Mutation is null&&store.Read(\"types\",item.TypeId).TryGetProperty(\"isDynamicType\",out var dynamic)&&dynamic.ValueKind==JsonValueKind.True)\n                throw new EngineException(\"EVE_MUTATION_REQUIRED\",\"A dynamic module type requires its original item, mutaplasmid and complete rolled values.\");\n            if(item.Mutation is not null)result.Mutations.Add(item.Id,EveMutations.Apply(store,module,item));\n            var effects = Effects(module).Select(e => SdeCompiler.Integer(e,\"effectID\")).ToArray();\n            if(item.Active||item.Overheated){\n                var stateDiscovery=EveModuleConfigurations.Describe(store,item.TypeId,module.GroupId);\n                if(item.Active&&stateDiscovery.States[\"active\"].State==\"not_applicable\")\n                    result.Errors.Add(new(\"MODULE_ACTIVE_NOT_APPLICABLE\",\"Requested Active on a module with no declared activation effect.\",item.Id));\n                if(item.Active&&stateDiscovery.States[\"active\"].State==\"unknown\")\n                    result.Errors.Add(new(\"MODULE_ACTIVE_STATE_UNRESOLVED\",\"Requested Active has ambiguous or unresolved activation metadata.\",item.Id));\n                if(item.Overheated&&stateDiscovery.States[\"overheated\"].State==\"not_applicable\")\n                    result.Errors.Add(new(\"MODULE_OVERHEAT_NOT_APPLICABLE\",\"Requested Overheated on a module with no declared overload effect.\",item.Id));\n            }\n            modules.Add(item.Id,(item,module,effects));\n            if (item.ChargeTypeId is int chargeId)\n            {\n                var charge = Add(\"charge.\"+item.Id,chargeId,module.Id,item.Online,item.Active,item.Overheated);\n                if (charge.CategoryId != 8) throw new EngineException(\"EVE_CHARGE_CATEGORY\", item.Id);\n                module.OtherId=charge.Id; charge.OtherId=module.Id;\n                if(EveDefenderStock.Candidate(module,charge))EveDefenderStock.ValidatePair(store,module,charge);\n                else if(effects.Any(EveDisruption.Recognized))EveDisruption.ValidateScript(store,graph,module,charge,effects.First(EveDisruption.Recognized));\n                else if(effects.Any(EveSensorBoost.Recognized)||effects.Any(EveLocalSensorBoost.Recognized))EveSensorBoost.ValidateScript(store,graph,module,charge);\n                else if(effects.Any(EveTrackingScripts.Recognized))EveTrackingScripts.ValidatePair(store,module,charge);\n                else if(EveFlexScripts.Group(module.GroupId))EveFlexScripts.ValidatePair(store,module,charge);\n                else if(module.GroupId==4807)EveBreacherPodLoading.ValidatePair(store,module,charge);\n                else if(module.GroupId==862)EveBombInputs.ValidatePair(store,graph,module,charge);\n                else if(module.GroupId==76)EveCapacitorInjector.ValidatePair(store,module,charge);\n                else if(EveAncillaryRepairs.Group(module.GroupId))EveAncillaryRepairs.ValidatePair(store,module,charge);\n                else if(module.GroupId==899)EveFocusedInterdiction.ValidatePair(store,module,charge);\n                else if(module.GroupId==1770)EveCommandBurst.ValidateSourcePair(store,module,charge);\n                else if(module.GroupId==481)EveProbeLoading.ValidatePair(store,module,charge);\n                else if(module.GroupId==589)EveDeployedProbeLoading.ValidatePair(store,module,charge);\n                else if(module.GroupId==483)MiningCrystals.ValidatePair(store,module,charge);\n                else EveWeaponBaseline.Analyze(store,item.TypeId,chargeId); // Weapon ammunition admission, never the final fit value.\n            }\n        }\n        // Fitting activation is a declared state, not a guarantee of runtime fuel/payment.\n        // An active compressor still needs an active industrial core on this same fitted ship.\n        var activeIndustrialCore=modules.Values.Any(m=>m.Input.Online&&m.Input.Active&&m.Node.GroupId==515&&m.Effects.Any(e=>e is 4575 or 8119));\n        foreach(var m in modules.Values.Where(m=>m.Input.Online&&m.Input.Active&&m.Node.GroupId==4174&&m.Effects.Contains(EveCompressor.EffectId)))\n            if(m.Node.Attributes.TryGetValue(3265,out var requirement)&&requirement.Value==1&&!activeIndustrialCore)\n                result.Errors.Add(new(\"COMPRESSOR_ACTIVE_CORE_REQUIRED\",\"Active compressor requires an active industrial core on the fitted ship.\",m.Input.Id){Details=new(\"/items/\"+request.Items.IndexOf(m.Input)+\"/active\",m.Input.TypeId,m.Input.Id,Dependencies:[m.Node.Id+\"/3265\"])});\n        var drones=new Dictionary<string,(EveFitDrone Input,DogmaItem Node)>();\n        var utilityDrones=new Dictionary<string,EveDroneRole>();\n        foreach(var input in request.Drones){\n            // Controlled drones are owner-scoped entities, not modules fitted at ship location.\n            // ShipId retains the carrier binding; inventory/deployment resources are explicit below.\n            // This prevents module-only LocationRequiredSkill modifiers (e.g. Mining) leaking into drones.\n            FittingCompiler.CheckId(input.Id);var node=Add(\"drone.\"+input.Id,input.TypeId,null,true,input.Deployed,false);\n            if(EveUtilityDrones.Validate(store,node) is {} role)utilityDrones.Add(input.Id,role);\n            if(input.Mutation is null&&store.Read(\"types\",input.TypeId).TryGetProperty(\"isDynamicType\",out var dynamic)&&dynamic.ValueKind==JsonValueKind.True)\n                throw new EngineException(\"EVE_MUTATION_REQUIRED\",\"A dynamic drone type requires its original item, mutaplasmid and complete rolled values.\");\n            if(input.Mutation is not null)result.Mutations.Add(input.Id,EveMutations.Apply(store,node,input.Id,input.TypeId,input.Mutation));\n            drones.Add(input.Id,(input,node));\n        }\n        var fighters=new Dictionary<string,(EveFitFighter Input,DogmaItem Node)>();\n        var fighterBombs=new Dictionary<string,(DogmaItem Node,EveFighterBombResult Source)>();\n        foreach(var input in request.Fighters){\n            EveFighters.ValidateInput(input);var node=Add(\"fighter.\"+input.Id,input.TypeId,null,true,input.Deployed,false);\n            _=EveFighterEntities.Validate(store,input.TypeId);fighters.Add(input.Id,(input,node));\n            if(node.Attributes.ContainsKey(2324)){\n                var bomb=EveFighterBomb.Analyze(store,input.TypeId);\n                var charge=Add(\"fighterBomb.\"+input.Id,bomb.BombTypeId,node.Id,true,false,false);\n                node.OtherId=charge.Id;charge.OtherId=node.Id;\n                fighterBombs.Add(input.Id,(charge,bomb));\n            }\n        }\n        var implantSlots=new HashSet<int>();\n        foreach(var implant in request.Implants){\n            FittingCompiler.CheckId(implant.Id);var node=Add(\"implant.\"+implant.Id,implant.TypeId,\"pilot\",true,false,false);\n            var slot=EveImplants.Slot(graph,node);result.Implants.Add(new(implant.Id,implant.TypeId,slot));\n            if(!implantSlots.Add(slot))result.Errors.Add(new(\"IMPLANT_SLOT_OCCUPIED\",$\"Implant slot {slot} is already occupied.\",implant.Id));\n        }\n        var boosters=new Dictionary<string,(EveFitBooster Input,DogmaItem Node,int Slot,Dictionary<int,int> Chances)>();\n        var boosterSlots=new HashSet<int>();\n        foreach(var input in request.Boosters){\n            FittingCompiler.CheckId(input.Id);var node=Add(\"booster.\"+input.Id,input.TypeId,\"pilot\",true,false,false);\n            var slot=EveBoosters.Slot(graph,node);var chances=new Dictionary<int,int>();\n            foreach(var reference in Effects(node)){\n                var eid=SdeCompiler.Integer(reference,\"effectID\");var effect=store.Read(\"dogmaEffects\",eid);\n                if(EveBoosters.ChanceAttribute(effect) is int chance)chances.Add(eid,chance);\n            }\n            EveBoosters.ValidateSelection(input,request.Boosters.IndexOf(input),chances);\n            if(!boosterSlots.Add(slot))result.Errors.Add(new(\"BOOSTER_SLOT_OCCUPIED\",$\"Booster slot {slot} is already occupied.\",input.Id));\n            boosters.Add(node.Id,(input,node,slot,chances));\n        }\n        // Required skills enter even at zero so per-level hull attributes cannot retain an accidental one-level bonus.\n        var pending = new Queue<int>(request.Skills.Keys.Concat(graph.Items.SelectMany(i=>i.RequiredSkills.Keys)).Distinct());\n        var seen = new HashSet<int>();\n        while (pending.TryDequeue(out var id))\n        {\n            if (!seen.Add(id)) continue;\n            if (seen.Count > 1000) throw new EngineException(\"EVE_SKILL_GRAPH\", \"Skill dependency budget exceeded.\");\n            var skill = Add(\"skill.\"+id,id,\"pilot\",true,false,false);\n            if (skill.CategoryId != 16) throw new EngineException(\"EVE_SKILL_CATEGORY\", id.ToString());\n            skill.Attributes[280] = new(request.Skills.GetValueOrDefault(id),request.Skills.ContainsKey(id)?\"pilot_skill_level\":\"omitted_skill_policy_untrained\");\n            foreach (var prerequisite in skill.RequiredSkills.Keys) pending.Enqueue(prerequisite);\n        }\n        // Internal ability payloads retain selector skills but are not pilot-installed ammunition.\n        foreach (var item in graph.Items.Where(i=>i.TypeId!=0 && !fighterBombs.Values.Any(b=>b.Node.Id==i.Id) && (i.CategoryId!=16 || request.Skills.GetValueOrDefault(i.TypeId)>0)))\n            foreach (var (skill,level) in item.RequiredSkills)\n                if (request.Skills.GetValueOrDefault(skill)<level) result.Errors.Add(new(\"SKILL_REQUIRED\",$\"{item.Id} requires {skill} level {level}.\",item.Id){\n                    Details=new(\"/skills/\"+skill,item.TypeId,item.Id,\"skill_level\",request.Skills.GetValueOrDefault(skill),level,skill,[item.Id,\"skill.\"+skill])});\n\n        foreach (var item in graph.Items.Where(i=>i.TypeId!=0).ToArray())\n        foreach (var reference in Effects(item))\n        {\n            var eid = SdeCompiler.Integer(reference,\"effectID\"); var effect = store.Read(\"dogmaEffects\",eid);\n            var name = effect.GetProperty(\"name\").GetString()!; var category = SdeCompiler.Integer(effect,\"effectCategoryID\");\n            void Status(string status,string? reason=null,int? targets=null)=>result.Coverage.Add(new(item.Id,eid,name,status,reason,targets));\n            var isBooster=boosters.TryGetValue(item.Id,out var booster);\n            var selected=!isBooster||!booster.Chances.ContainsKey(eid)||booster.Input.EnabledSideEffects.Contains(eid);\n            if(isBooster&&category!=0){Status(\"unsupported_static\",\"BOOSTER_EFFECT_CATEGORY\");continue;}\n            if(item.CategoryId==20&&!isBooster){\n                if(EveImplants.NonCombatEffect(effect) is {} noncombat){Status(noncombat.Status,noncombat.Reason);continue;}\n                if(category is 1 or 2 or 5){Status(\"unsupported_static\",\"IMPLANT_ACTIVATION_UNSUPPORTED\");continue;}\n            }\n            if (eid==132 && item.CategoryId==16) { Status(\"external_skill_state\",\"Trained level is an explicit pilot input; training progression is outside this projection.\"); continue; }\n            if (Slots.ContainsKey(eid) || eid is 16 or 40 or 42) { Status(\"installation_marker\"); continue; }\n            if(item.CategoryId==18&&utilityDrones.Values.Any(r=>r.EffectId==eid)&&EveUtilityDrones.Definition(item.GroupId,eid) is not null){\n                Status(\"outside_static_projection\",\"Verified utility drone source parameters; target application and native battle lifecycle remain explicit unsupported capabilities.\");continue;\n            }\n            if(item.CategoryId==7&&item.GroupId==53&&eid==10){\n                try{EveCrystals.ValidateActivation(item,effect,reference.GetProperty(\"isDefault\").GetBoolean());Status(\"outside_static_projection\",\"Energy turret activation; installed crystal lifecycle is projected separately.\");}\n                catch(EngineException e){Status(\"unsupported_static\",e.Code);}continue;\n            }\n            if(item.CategoryId==32&&eid is 3772 or 3773 or 3774){\n                try{var added=EveSubsystems.Modifiers(item,eid,effect);graph.Modifiers.AddRange(added);Status(eid==3772?\"installation_marker\":\"applied_static\",EveSubsystems.RuleVersion,added.Count);}\n                catch(EngineException e){Status(\"unsupported_static\",e.Code);}continue;\n            }\n            if(item.CategoryId==7&&item.GroupId==862&&eid==101){\n                try{EveBombInputs.ValidateLauncher(store,graph,item);Status(\"outside_static_projection\",\"Verified bomb launcher source; flight, utility and cooldown lifecycle require a native runtime adapter.\");}\n                catch(EngineException e){Status(\"unsupported_static\",e.Code);}continue;\n            }\n            if(item.CategoryId==8&&EveBombInputs.ChargeGroup(item.GroupId)&&eid==2971){Status(\"outside_static_projection\",\"Verified bomb payload inputs; signature application, layered body, utility and flight lifecycle are not yet assembled.\");continue;}\n            if(item.CategoryId==7&&item.GroupId==76&&eid==48){\n                try{EveCapacitorInjector.Validate(item,effect);Status(\"outside_static_projection\",\"Capacitor injection requires explicit finite supply and cycle policy.\");}\n                catch(EngineException e){Status(\"unsupported_static\",e.Code);}continue;\n            }\n            if(eid==38){\n                try{EveSmartbomb.Validate(graph,item,effect,reference.GetProperty(\"isDefault\").GetBoolean());Status(\"outside_static_projection\",\"Verified smartbomb source; spatial delivery requires an explicit runtime policy.\");}\n                catch(EngineException e){Status(\"unsupported_static\",e.Code);}continue;\n            }\n            if(eid==8037){\n                try{EveVorton.Validate(graph,item,effect,reference.GetProperty(\"isDefault\").GetBoolean());Status(\"outside_static_projection\",\"Verified Vorton source; nominal DPS counts one target, receiver application and arcs require runtime admission.\");}\n                catch(EngineException e){Status(\"unsupported_static\",e.Code);}continue;\n            }\n            if(eid==6995){\n                try{EveEntropic.Validate(graph,item,effect,reference.GetProperty(\"isDefault\").GetBoolean());Status(\"outside_static_projection\",\"Verified entropic cold damage and ramp inputs; stateful cycles require the native runtime policy.\");}\n                catch(EngineException e){Status(\"unsupported_static\",e.Code);}continue;\n            }\n            if(item.CategoryId==7&&EveLocalSensorBoost.Recognized(eid)){\n                try{EveLocalSensorBoost.Validate(graph,item,effect,reference.GetProperty(\"isDefault\").GetBoolean());\n                    if(active.GetValueOrDefault(item.Id)){var sensorModifiers=EveLocalSensorBoost.Modifiers(item);graph.Modifiers.AddRange(sensorModifiers);Status(\"applied_static\",\"Validated local sensor modifiers.\",sensorModifiers.Count);}else Status(\"inactive_state\");}\n                catch(EngineException e){Status(\"unsupported_static\",e.Code);}continue;\n            }\n            if(item.CategoryId==7&&EveEnergy.Recognized(eid)){\n                try{EveEnergy.Validate(graph,item,effect,reference.GetProperty(\"isDefault\").GetBoolean());\n                    Status(\"outside_static_projection\",\"Verified energy source inputs; target conditions, distance and delivery require a runtime adapter.\");}\n                catch(EngineException e){Status(\"unsupported_static\",e.Code);}\n                continue;\n            }\n            if(item.CategoryId==7&&EveEwar.Recognized(eid)){\n                try{EveEwar.Validate(graph,item,effect,reference.GetProperty(\"isDefault\").GetBoolean());\n                    Status(\"outside_static_projection\",\"Verified targeted EWAR source inputs; target application, resistance and lifecycle require a runtime adapter.\");}\n                catch(EngineException e){Status(\"unsupported_static\",e.Code);}\n                continue;\n            }\n            if(item.CategoryId==8&&item.GroupId==908&&eid is 6848 or 6849){\n                try{EveFocusedInterdiction.ValidateTarget(effect,eid);Status(\"outside_static_projection\",\"Focused target selectors retained; no target application or combat admission.\");}\n                catch(EngineException e){Status(\"unsupported_static\",e.Code);}continue;\n            }\n            if(item.CategoryId==7&&eid==3380){\n                try{EveInterdictionEmitter.Validate(graph,item,effect,reference.GetProperty(\"isDefault\").GetBoolean());if(active.GetValueOrDefault(item.Id)){graph.Modifiers.AddRange(EveInterdictionEmitter.Modifiers(item));Status(\"applied_static\",EveInterdictionEmitter.RuleVersion,2);}else Status(\"inactive_state\");}\n                catch(EngineException e){Status(\"unsupported_static\",e.Code);}continue;\n            }\n            if(item.CategoryId==7&&eid==8117){\n                try{EveNullifier.Validate(graph,item,effect,reference.GetProperty(\"isDefault\").GetBoolean());if(active.GetValueOrDefault(item.Id)){graph.Modifiers.AddRange(EveNullifier.Modifiers(item));Status(\"applied_static\",\"native-nullifier-input-v1\",1);}else Status(\"inactive_state\");}\n                catch(EngineException e){Status(\"unsupported_static\",e.Code);}continue;\n            }\n            if(item.CategoryId==7&&eid==8121){\n                try{EveWarpStabilizer.Validate(graph,item,effect,reference.GetProperty(\"isDefault\").GetBoolean());\n                    if(active.GetValueOrDefault(item.Id)){graph.Modifiers.AddRange(EveWarpStabilizer.Modifiers(item));Status(\"applied_static\",EveWarpStabilizer.RuleVersion,1);}else Status(\"inactive_state\");}\n                catch(EngineException e){Status(\"unsupported_static\",e.Code);}continue;\n            }\n            if(item.CategoryId==7&&EveWarpDisruption.Recognized(eid)){\n                try{EveWarpDisruption.Validate(store,graph,item,effect,reference.GetProperty(\"isDefault\").GetBoolean());Status(\"outside_static_projection\",\"Verified warp disruption source and target rules; warp state, immunity and propulsion stopping require runtime adapters.\");}\n                catch(EngineException e){Status(\"unsupported_static\",e.Code);}continue;\n            }\n            if(item.CategoryId==7&&EveDisruption.Recognized(eid)){\n                try{EveDisruption.Validate(graph,item,effect,reference.GetProperty(\"isDefault\").GetBoolean());\n                    Status(\"outside_static_projection\",\"Verified disruption source and fixed script inputs; target application needs a runtime adapter.\");}\n                catch(EngineException e){Status(\"unsupported_static\",e.Code);}\n                continue;\n            }\n            if(item.CategoryId==7&&EveSensorBoost.Recognized(eid)){\n                try{EveSensorBoost.Validate(graph,item,effect,reference.GetProperty(\"isDefault\").GetBoolean());Status(\"outside_static_projection\",\"Verified remote sensor assistance source and fixed script inputs; target application belongs to runtime.\");}\n                catch(EngineException e){Status(\"unsupported_static\",e.Code);}continue;\n            }\n            if(item.CategoryId==7&&EveEcm.Recognized(eid)){\n                try{EveEcm.Validate(graph,item,effect,reference.GetProperty(\"isDefault\").GetBoolean());Status(\"outside_static_projection\",\"Verified racial ECM source inputs; fixed-target probability requires explicit receiving context, delivery and lifecycle require runtime.\");}\n                catch(EngineException e){Status(\"unsupported_static\",e.Code);}continue;\n            }\n            if(item.CategoryId==7&&EveRepairs.Recognized(eid)){\n                try{\n                    EveRepairs.Validate(graph,item,effect,reference.GetProperty(\"isDefault\").GetBoolean());\n                    if(EveAncillaryRepairs.Recognized(eid))EveAncillaryRepairs.Bind(graph,item,eid);\n                    Status(\"outside_static_projection\",\"Verified repair input projection; target application and HP restoration belong to the combat repair scheduler.\");\n                }catch(EngineException e){Status(\"unsupported_static\",e.Code);}\n                continue;\n            }\n            if(item.CategoryId==87&&eid is 6465 or 6431 or 6441 or 6442 or 6485 or 6434 or 6435 or 6436 or 6437 or 6439 or 6464){\n                if(SdeCompiler.Array(effect,\"modifierInfo\").Any())Status(\"unsupported_static\",\"FIGHTER_ABILITY_MODIFIERS_UNSUPPORTED\");\n                else Status(\"outside_static_projection\",\"Fitted primary weapon is projected separately; other abilities and their timing require runtime policy.\");\n                continue;\n            }\n            if(eid==2971&&fighterBombs.Values.Any(b=>b.Node.Id==item.Id)){\n                Status(\"outside_static_projection\",\"Sourced internal fighter bomb; projectile lifecycle requires an explicit battle adapter.\");continue;\n            }\n            if(item.CategoryId==7&&item.GroupId==1770&&eid is 6732 or 6733 or 6734 or 6735 or 6736){\n                try{\n                    if(active.GetValueOrDefault(item.Id)){\n                        EveStaticCommandBurst.Validate(graph,item,effect,reference.GetProperty(\"isDefault\").GetBoolean());\n                        if(item.OtherId is null)Status(\"outside_static_projection\",\"Unloaded command burst cannot emit; no activation demand or receiver effect.\");\n                        else if(context.AreaEffectMode==\"assume_self_reception\")Status(\"outside_static_projection\",\"Explicit self reception is bound after complete source validation; no emission lifecycle.\");\n                        else Status(\"unsupported_static\",\"COMMAND_BURST_STATIC_RECEIVERS_REQUIRE_RUNTIME\");\n                    }else {EveCommandBurst.ValidateEffect(effect,eid);Status(\"inactive_state\",\"Verified source; emission and recipient buffs require the runtime experiment.\");}\n                }\n                catch(EngineException e){Status(\"unsupported_static\",e.Code);}continue;\n            }\n            if(item.CategoryId==8&&item.TypeId==EveDefenderStock.ChargeTypeId&&eid==103){\n                var launcher=graph.Items.SingleOrDefault(i=>i.Id==item.OtherId);\n                if(launcher is null||!EveDefenderStock.Pair(launcher.TypeId,item.TypeId)||name!=\"defenderMissileLaunching\"||category!=1){\n                    Status(\"unsupported_static\",\"EVE_DEFENDER_SOURCE\");continue;\n                }\n                Status(item.Online?\"outside_static_projection\":\"inactive_state\",EveDefenderStock.InterceptionScope);continue;\n            }\n            if((item.CategoryId==7&&item.GroupId==4807&&eid==101)||(item.CategoryId==8&&item.GroupId==4808&&eid==12174)){\n                Status(item.Online?\"outside_static_projection\":\"inactive_state\",EveBreacherPodLoading.OutputUnavailable);continue;\n            }\n            if (category==4 && !item.Online || category==5 && !item.Overheated\n                || category is 1 or 2 && (!active.GetValueOrDefault(item.Id) || !reference.GetProperty(\"isDefault\").GetBoolean()&&!(EveStaticJumpPortal.Recognized(eid)&&EveStaticJumpPortal.ReviewedEffect(store,item.TypeId,item.GroupId)==eid)))\n            { Status(\"inactive_state\"); continue; }\n            if(item.CategoryId==7&&eid==6753&&context.AreaEffectMode==\"assume_self_reception\"){\n                Status(\"outside_static_projection\",\"Explicit self reception is bound after complete phenomena source validation; no emission lifecycle.\");continue;\n            }\n            if(item.CategoryId==7&&EveStaticMicroJump.Recognized(eid)){\n                try{EveStaticMicroJump.Validate(graph,item,effect,reference.GetProperty(\"isDefault\").GetBoolean());graph.Modifiers.Add(EveStaticMicroJump.Signature(item.Id+\".\"+eid+\".signature\",item.Id,eid));Status(\"applied_static\",\"Microjump preparation signature only; displacement and interruption require runtime.\",1);}\n                catch(EngineException e){Status(\"unsupported_static\",e.Code);}continue;\n            }\n            if(item.CategoryId==7&&eid==6063){\n                try{EveStaticEntosis.ValidateSensors(graph,item,effect);graph.Modifiers.AddRange(EveStaticEntosis.SensorModifiers(item));\n                    Status(\"unsupported_static\",\"ENTOSIS_SELF_SENSORS_BOUND_ASSISTANCE_AND_EXECUTION_UNVERIFIED\",4);}\n                catch(EngineException e){Status(\"unsupported_static\",e.Code);}continue;\n            }\n            if(item.CategoryId==7&&eid==EveReactiveArmor.EffectId){\n                try{\n                    EveReactiveArmor.Validate(graph,item,effect,reference.GetProperty(\"isDefault\").GetBoolean());\n                    if(context.ReactiveArmorMode!=\"initial\")throw new EngineException(\"REACTIVE_ARMOR_POLICY_REQUIRED\",\"Choose context.reactiveArmorMode=initial for a sourced initial snapshot; adaptive redistribution remains unsupported.\");\n                    graph.Modifiers.AddRange(EveReactiveArmor.Modifiers(item.Id));Status(\"applied_static\",EveReactiveArmor.Scope,4);\n                }catch(EngineException e){Status(\"unsupported_static\",e.Code);}continue;\n            }\n            if(item.CategoryId==7&&eid==EveEmergencyHullEnergizer.EffectId){\n                try{EveEmergencyHullEnergizer.Validate(graph,item,effect,reference.GetProperty(\"isDefault\").GetBoolean());graph.Modifiers.AddRange(EveEmergencyHullEnergizer.Modifiers(item.Id));Status(\"applied_static\",\"Active single-use hull protection snapshot only; burnout and time evolution are not simulated.\",4);}\n                catch(EngineException e){Status(\"unsupported_static\",e.Code);}continue;\n            }\n            if(item.CategoryId==7&&eid==EveBreachControl.EffectId){\n                try{EveBreachControl.Validate(graph,item,effect,reference.GetProperty(\"isDefault\").GetBoolean());graph.Modifiers.Add(EveBreachControl.Modifier(item.Id));Status(\"applied_static\",\"Breach control self damage multiplier only; no breacher pod lifecycle or four-channel EHP conversion.\",1);}\n                catch(EngineException e){Status(\"unsupported_static\",e.Code);}continue;\n            }\n            if(item.CategoryId==7&&EveStaticUtilityActivation.Recognized(eid)){\n                try{EveStaticUtilityActivation.Validate(graph,item,effect,reference.GetProperty(\"isDefault\").GetBoolean());Status(\"outside_static_projection\",eid==EveCompressor.EffectId?\"Compressor local parameters only; active core required, discharge binding and item conversion unavailable.\":EveStaticUtilityActivation.RuleVersion+\": local parameters and assumed-cycle capacitor only; target outcome requires runtime.\");}\n                catch(EngineException e){Status(\"unsupported_static\",e.Code);}continue;\n            }\n            if(item.CategoryId==8&&item.GroupId is 394 or 395 or 396&&eid==104&&name==\"fofMissileLaunching\"&&category==1){\n                Status(\"outside_static_projection\",\"Static auto-targeting missile payload; automatic target acquisition is not simulated.\");continue;\n            }\n            if(item.CategoryId==8&&item.GroupId==479&&eid==3793&&name==\"probeLaunching\"&&category==1){\n                Status(\"outside_static_projection\",\"Scanner probe loading only; deployment and scanning are not simulated.\");continue;\n            }\n            if(item.CategoryId==8&&EveDeployedProbeLoading.ChargeGroup(item.GroupId)&&eid==127&&name==\"torpedoLaunching\"&&category==1){\n                Status(\"outside_static_projection\",EveDeployedProbeLoading.Family(item.GroupId)+\": static loading only; independent deployment and field lifecycle require a runtime adapter.\");continue;\n            }\n            if(item.CategoryId==7&&item.GroupId==589&&eid==101&&name==\"useMissiles\"&&category==1){\n                Status(\"outside_static_projection\",\"Sphere-launcher deployment is not a missile damage formula or a static field effect.\");continue;\n            }\n            if (eid is 9 or 34 or 101 && category is 1 or 2) { Status(\"outside_static_projection\",\"Weapon activation lifecycle is not simulated by this query.\"); continue; }\n            if(eid==10&&item.CategoryId==18&&item.GroupId==100){Status(\"outside_static_projection\",\"Drone attack lifecycle is outside this static projection.\");continue;}\n            if (category is not (0 or 1 or 2 or 4 or 5)) { Status(\"unsupported_static\",\"EFFECT_CATEGORY\"); continue; }\n            var modifiers = SdeCompiler.Array(effect,\"modifierInfo\").ToArray();\n            if (modifiers.Length==0)\n            {\n                if(eid==848&&item.CategoryId==16&&item.TypeId==11579){\n                    if(category!=0||name!=\"cloakingTargetingDelayBonusPostPercentCloakingTargetingDelayBonusForShipModulesRequiringCloaking\"){\n                        Status(\"unsupported_static\",\"EVE_CLOAK_SKILL_METADATA\");continue;\n                    }\n                    var targets=DogmaScope.Select(graph.Items,item,\"shipID\",\"LocationRequiredSkillModifier\",skillId:11579);\n                    foreach(var target in targets)graph.Modifiers.Add(new($\"{item.Id}.{eid}.{target.Id}\",item.Id,619,target.Id,560,6,false,eid));\n                    Status(targets.Count==0?\"resolved_no_targets\":\"applied_static\",\"Cloaking skill targeting-delay attribute only; no invisibility or decloak runtime.\",targets.Count);continue;\n                }\n                if (eid is 6730 or 6731)\n                {\n                    try {\n                        var propulsion = EvePropulsion.Compile(graph,item,eid);\n                        graph.Modifiers.AddRange(propulsion);\n                        Status(\"applied_static\",EvePropulsion.RuleVersion,propulsion.Count);\n                    }\n                    catch (EngineException e) { Status(\"unsupported_static\",e.Code); }\n                    continue;\n                }\n                // Explicit adapters for conventional missile-family damage skills; unknown imperative effects remain blocked.\n                if(eid==1851&&item.CategoryId==16&&item.TypeId is 20209 or 20210 or 20211 or 20212 or 20213 or 25718&&category==0&&name==\"selfRof\")\n                {\n                    // Missile specializations: source descriptions restrict the bonus to modules requiring\n                    // this skill. Effect 163 already scales rofBonus (293) by level; do not scale twice.\n                    var targets=DogmaScope.Select(graph.Items,item,\"charID\",\"OwnerRequiredSkillModifier\",skillId:item.TypeId).Where(t=>t.CategoryId==7).ToArray();\n                    foreach(var target in targets)graph.Modifiers.Add(new($\"{item.Id}.{eid}.{target.Id}\",item.Id,293,target.Id,51,6,false,eid));\n                    Status(targets.Length==0?\"resolved_no_targets\":\"applied_static\",\"Missile specialization cycle bonus only on modules requiring the specific skill.\",targets.Length);\n                }\n                else if (eid is 660 or 661 or 662 or 668 && item.CategoryId==16 && item.TypeId is 3320 or 3321 or 3322 or 3324 or 3325 or 3326 or 25719)\n                {\n                    var attr = eid switch {660=>114,661=>116,662=>118,_=>117};\n                    var targets=DogmaScope.Select(graph.Items,item,\"charID\",\"OwnerRequiredSkillModifier\",skillId:item.TypeId);\n                    foreach (var target in targets)\n                        graph.Modifiers.Add(new($\"{item.Id}.{eid}.{target.Id}\",item.Id,292,target.Id,attr,6,false,eid));\n                    Status(targets.Count==0?\"resolved_no_targets\":\"applied_static\",\"Explicit missile-family damage adapter.\",targets.Count);\n                }\n                else if(eid==1730&&item.CategoryId==16&&item.TypeId is 24241 or 33699 or 3441 or 23594 or 12484 or 12485 or 12486 or 12487 or 60515){\n                    var targets=DogmaScope.Select(graph.Items,item,\"charID\",\"OwnerRequiredSkillModifier\",skillId:item.TypeId).Where(t=>t.CategoryId==18&&t.GroupId==100).ToArray();\n                    foreach(var target in targets)graph.Modifiers.Add(new($\"{item.Id}.{eid}.{target.Id}\",item.Id,292,target.Id,64,6,false,eid));\n                    Status(targets.Length==0?\"resolved_no_targets\":\"applied_static\",\"Explicit combat drone operation/specialization damage adapter, selected by actual required skill.\",targets.Length);\n                }\n                else Status(\"unsupported_static\",\"IMPERATIVE_EFFECT_ADAPTER_MISSING\");\n                continue;\n            }\n            var additions = new List<DogmaModifier>();\n            try\n            {\n                for (var i=0;i<modifiers.Length;i++)\n                {\n                    var m=modifiers[i];\n                    var op=DogmaDeclarativeModifiers.Operation(m);\n                    var targets=EveSemanticTargets.Resolve(store,graph,item,eid,i,m,result.SemanticBindings);\n                    foreach (var target in targets)\n                        additions.Add(DogmaDeclarativeModifiers.Bind(item,eid,i,m,target,op,item.CategoryId==7&&item.Id!=\"mode\"&&category!=5));\n                }\n                if(selected){graph.Modifiers.AddRange(additions); Status(additions.Count==0?\"resolved_no_targets\":\"applied_static\",targets:additions.Count);}\n                else Status(\"inactive_side_effect\",\"Explicit static planning selection; consumption rolls are separate.\",additions.Count);\n            }\n            catch (EngineException e) { Status(\"unsupported_static\",e.Code); }\n        }\n        var burstSources=context.CommandBurstSources?.ToList()??[];\n        var phenomenaSources=context.PhenomenaSources?.ToList()??[];\n        if(context.AreaEffectMode==\"assume_self_reception\"){\n            var area=modules.Values.Where(m=>m.Effects.Contains(6753)||m.Node.GroupId==1770&&m.Effects.Any(EveStaticCommandBurst.Recognized)).ToArray();\n            var areaIds=area.Select(m=>m.Input.Id).ToHashSet(StringComparer.Ordinal);\n            // Freeze only area-source activation flags for source parameter compilation.\n            // The authored request and all other fitting states stay intact.\n            var sourceFit=request with{Items=request.Items.Select(i=>areaIds.Contains(i.Id)?i with{Active=false}:i).ToList()};\n            foreach(var (input,node,effects) in area.Where(m=>m.Input.Online&&m.Input.Active)){\n                var localSource=new EveStaticCommandBurstSource(\"self:\"+input.Id,sourceFit,input.Id);\n                if(effects.Contains(6753))phenomenaSources.Add(localSource);\n                else if(input.ChargeTypeId is not null)burstSources.Add(localSource);\n            }\n        }\n        if(burstSources.Count>0)result=result with{StaticCommandBursts=EveStaticCommandBurstContext.Apply(store,graph,burstSources)};\n        if(phenomenaSources.Count>0)result=result with{StaticPhenomena=EveStaticPhenomena.Apply(store,graph,phenomenaSources)};\n        var hasSensorContext=context.RemoteSensorSources is {Count:>0}||context.SensorDampeningSources is {Count:>0};\n        var hasEwarContext=context.EwarSources is {Count:>0};\n        var hasEcmContext=context.EcmSources is {Count:>0};\n        var hasRemoteRepairContext=context.RemoteRepairSources is {Count:>0}||context.RemoteRepairDroneSources is {Count:>0};\n        if((hasSensorContext||hasEwarContext||hasEcmContext||hasRemoteRepairContext)&&!result.StaticCoverageComplete)\n            throw new EngineException(\"EVE_INCOMING_CONTEXT_INCOMPLETE\",\"Incoming effects require complete static target coverage; unresolved receiver attributes are not assumed.\",new(FieldPath:\"/context\"));\n        var hasWeaponContext=context.RemoteTrackingSources is {Count:>0}||context.WeaponDisruptionSources is {Count:>0};\n        if(hasWeaponContext&&!result.StaticCoverageComplete)\n            throw new EngineException(\"EVE_WEAPON_CONTEXT_INCOMPLETE\",\"Incoming weapon effects require a complete static target graph; unresolved receiver attributes are not assumed.\",new(FieldPath:\"/context\"));\n        var unresolved=result.StaticCoverageComplete?null:OutputContributions.UnresolvedTargets(store,graph,result);\n        var occupied=new HashSet<(string,int)>();\n        var slotChecks=new List<(string Id,string Slot,int Index,int Capacity)>();\n        foreach (var (input,node,effects) in modules.Values)\n        {\n            var markers=effects.Where(Slots.ContainsKey).ToArray();\n            if (markers.Length!=1) {result.Errors.Add(new(\"SLOT_UNSUPPORTED\",\"Module needs exactly one supported slot marker.\",input.Id));continue;}\n            var (slot,capacity)=Slots[markers[0]];\n            if (!occupied.Add((slot,input.SlotIndex))) result.Errors.Add(new(\"SLOT_OCCUPIED\",slot,input.Id){Details=new(\"/items/\"+request.Items.IndexOf(input)+\"/slotIndex\",input.TypeId,input.Id,slot)});\n            slotChecks.Add((input.Id,slot,input.SlotIndex,capacity));\n            if (slot==\"rig\" && !input.Online) result.Errors.Add(new(\"RIG_OFFLINE\",\"Rigs cannot be offlined.\",input.Id));\n            if (node.Online)\n            {\n                graph.Modifiers.Add(new(node.Id+\".cpu-load\",node.Id,50,\"ship\",49,2,false,16));\n                graph.Modifiers.Add(new(node.Id+\".power-load\",node.Id,30,\"ship\",15,2,false,16));\n            }\n        }\n        if (!result.StaticCoverageComplete&&unresolved is null){\n            result=result with{OutputContributions=OutputContributions.Blocked(store,request,result)};\n            return result with{MetricReadouts=EveMetricReadouts.Build(result)};\n        }\n        // missileDamageMultiplier (212) is a character-wide scalar. SDE effect 763\n        // already combines online module sources on that non-stackable attribute.\n        // Bind the resolved scalar once to each mounted missile's damage components;\n        // moving the module bonuses directly onto stackable charge HP would lose penalties.\n        // The charge owns the binding even when no damage upgrade is online, so module\n        // offlining only removes that module's contribution to 212, not unrelated edges.\n        foreach(var (_,node,effects) in modules.Values.Where(m=>m.Input.Online&&m.Node.OtherId is not null&&m.Node.GroupId is not(481 or 589 or 4807)&&m.Effects.Contains(101)))\n            foreach(var attribute in new[]{114,116,117,118})\n                graph.Modifiers.Add(new($\"{node.Id}.pilot-missile-damage.{attribute}\",node.OtherId!,212,node.OtherId!,attribute,4,false,763,\n                    Formula:new(){Operation=\"reference\",ItemId=\"pilot\",AttributeId=212,RequirePositive=true}));\n        if(hasWeaponContext)\n            result=result with{WeaponInteraction=EveWeaponInteraction.Apply(store,new EveFitting(store),request,graph,\n                new(store.Manifest.Source.BuildNumber,store.Manifest.Source.Sha256,store.Manifest.IndexSha256,RuleVersion),result.FitHash,\n                context.RemoteTrackingSources??[],context.WeaponDisruptionSources??[])};\n        if(hasSensorContext)\n            result=result with{SensorInteraction=EveSensorInteraction.Apply(store,new EveFitting(store),request,graph,\n                new(store.Manifest.Source.BuildNumber,store.Manifest.Source.Sha256,store.Manifest.IndexSha256,RuleVersion),result.FitHash,\n                context.RemoteSensorSources??[],context.SensorDampeningSources??[])};\n        if(hasEwarContext)\n            result=result with{EwarInteraction=EveEwarInteraction.Apply(store,new EveFitting(store),request,graph,\n                new(store.Manifest.Source.BuildNumber,store.Manifest.Source.Sha256,store.Manifest.IndexSha256,RuleVersion),result.FitHash,context.EwarSources!)};\n        if(hasEcmContext)\n            result=result with{EcmInteraction=EveStaticEcm.Calculate(store,new EveFitting(store),graph,\n                new(store.Manifest.Source.BuildNumber,store.Manifest.Source.Sha256,store.Manifest.IndexSha256,RuleVersion),result.FitHash,context.EcmSources!)};\n        var evaluator=new DogmaEvaluator(graph);\n        // Re-evaluate retained explanation keys against the final shared graph;\n        // intermediate family snapshots must not seed stale cross-family dependencies.\n        foreach(var key in (result.WeaponInteraction?.Traces.Keys??[]).Concat(result.SensorInteraction?.Traces.Keys??[]).Concat(result.EwarInteraction?.Traces.Keys??[]).Concat(result.EcmInteraction?.Traces.Keys??[]).Distinct()){\n            var slash=key.LastIndexOf('/');evaluator.Evaluate(key[..slash],int.Parse(key[(slash+1)..],System.Globalization.CultureInfo.InvariantCulture));\n        }\n        if(result.StaticCoverageComplete&&result.StaticPhenomena is {} phenomenonReception)\n            foreach(var key in phenomenonReception.Bindings.SelectMany(b=>b.TargetKeys).Distinct()){\n                var slash=key.LastIndexOf('/');evaluator.Evaluate(key[..slash],int.Parse(key[(slash+1)..],System.Globalization.CultureInfo.InvariantCulture));\n            }\n        // Expose actual bound values even when no aggregate currently reads that attribute.\n        // Partial graphs retain their existing dependency filtering and must not force reads.\n        if(result.StaticCoverageComplete&&result.StaticCommandBursts is {} reception)\n            foreach(var key in reception.Bindings.SelectMany(b=>b.TargetKeys).Distinct()){\n                var slash=key.LastIndexOf('/');evaluator.Evaluate(key[..slash],int.Parse(key[(slash+1)..],System.Globalization.CultureInfo.InvariantCulture));\n            }\n        if(request.TacticalModeTypeId is int selectedMode)result=result with{TacticalMode=EveTacticalModes.Project(evaluator,ship.TypeId,selectedMode)};\n        foreach(var (_,booster) in boosters)result.Boosters.Add(EveBoosters.Project(evaluator,booster.Node,booster.Input,booster.Slot,booster.Chances));\n        foreach(var (input,node,effects) in modules.Values.Where(m=>m.Input.Online)){\n            if(node.GroupId==76&&input.ChargeTypeId is not null)result.CapacitorInjectors.Add(input.Id,EveCapacitorInjector.Project(evaluator,node,input));\n            if(node.GroupId==862&&input.ChargeTypeId is not null)result.BombLaunchers.Add(input.Id,EveBombInputs.Project(store,evaluator,node,graph.Items.Single(i=>i.Id==\"charge.\"+input.Id),input));\n            if(effects.Contains(38)&&result.Coverage.Any(c=>c.SourceId==node.Id&&c.EffectId==38&&c.Status==\"outside_static_projection\")){\n                if(input.ChargeTypeId is not null)throw new EngineException(\"SMARTBOMB_AMMO\",\"Smartbombs do not load ammunition.\");\n                result.Smartbombs.Add(input.Id,EveSmartbomb.Project(evaluator,node.Id,input.Id,input.TypeId));\n            }\n            if(effects.Contains(3380)&&input.ChargeTypeId is null)result.InterdictionEmitters.Add(input.Id,EveInterdictionEmitter.Project(evaluator,node,input));\n            if(effects.Contains(8117))result.Nullifiers.Add(input.Id,EveNullifier.Project(evaluator,node,input));\n            if(effects.Contains(8121))result.WarpStabilizers.Add(input.Id,EveWarpStabilizer.Project(evaluator,node,input));\n            var warpEffects=effects.Where(EveWarpDisruption.Recognized).ToArray();\n            if(warpEffects.Length>1)throw new EngineException(\"EVE_WARP_METADATA\",\"Exactly one default warp disruption effect required.\");\n            if(warpEffects.Length==1)result.WarpDisruption.Add(input.Id,EveWarpDisruption.Project(evaluator,node,input,warpEffects[0]));\n            if(effects.Any(EveEcm.Recognized)&&result.Coverage.Any(c=>c.SourceId==node.Id&&EveEcm.Recognized(c.EffectId)&&c.Status==\"outside_static_projection\"))result.Ecm.Add(input.Id,EveEcm.Project(evaluator,node,input));\n            if(effects.Any(EveSensorBoost.Recognized)&&result.Coverage.Any(c=>c.SourceId==node.Id&&EveSensorBoost.Recognized(c.EffectId)&&c.Status==\"outside_static_projection\"))\n                result.SensorBoosts.Add(input.Id,EveSensorBoost.Project(evaluator,node,input));\n            var energyEffects=effects.Where(EveEnergy.Recognized).ToArray();\n            if(energyEffects.Length>1)throw new EngineException(\"EVE_ENERGY_METADATA\",\"Exactly one energy effect required.\");\n            if(energyEffects.Length==1&&result.Coverage.Any(c=>c.SourceId==node.Id&&c.EffectId==energyEffects[0]&&c.Status==\"outside_static_projection\"))\n                result.Energy.Add(input.Id,EveEnergy.Project(evaluator,node,input,energyEffects[0]));\n            var disruptionEffects=effects.Where(EveDisruption.Recognized).ToArray();\n            if(disruptionEffects.Length>1)throw new EngineException(\"EVE_DISRUPTION_METADATA\",\"Exactly one weapon disruption effect required.\");\n            if(disruptionEffects.Length==1&&result.Coverage.Any(c=>c.SourceId==node.Id&&c.EffectId==disruptionEffects[0]&&c.Status==\"outside_static_projection\"))\n                result.Disruption.Add(input.Id,EveDisruption.Project(evaluator,node,input,disruptionEffects[0]));\n            var ewarEffects=effects.Where(EveEwar.Recognized).ToArray();\n            if(ewarEffects.Length>1)throw new EngineException(\"EVE_EWAR_UNSUPPORTED\",\"Exactly one targeted EWAR effect required.\");\n            if(ewarEffects.Length==1&&result.Coverage.Any(c=>c.SourceId==node.Id&&c.EffectId==ewarEffects[0]&&c.Status==\"outside_static_projection\"))\n                result.Ewar.Add(input.Id,EveEwar.Project(evaluator,node,input,ewarEffects[0]));\n            var repairEffects=effects.Where(EveRepairs.Recognized).ToArray();\n            if(repairEffects.Length>1)throw new EngineException(\"EVE_REPAIR_UNSUPPORTED\",\"Exactly one repair effect required.\");\n            if(repairEffects.Length==1)result.Repairs.Add(input.Id,EveRepairs.Project(evaluator,node,input,repairEffects[0]));\n        }\n        foreach(var (id,slot,index,capacity) in slotChecks)\n        {\n            if(index>=evaluator.Evaluate(\"ship\",capacity).Value)result.Errors.Add(new(\"SLOT_UNAVAILABLE\",slot,id){Details=new(InstanceId:id,Dependencies:[\"ship/\"+capacity])});\n            if(slot==\"rig\")\n            {\n                var size=definitions.Values.Single(a=>a.Name==\"rigSize\").Id;\n                if(evaluator.Evaluate(\"ship\",size).Value!=evaluator.Evaluate(modules[id].Node.Id,size).Value)\n                    result.Errors.Add(new(\"RIG_SIZE\",\"Rig size does not match this hull.\",id){Details=new(InstanceId:id,Dependencies:[\"ship/\"+size,modules[id].Node.Id+\"/\"+size])});\n            }\n        }\n        var hardpointResources=new List<ResourceUsage>();\n        foreach (var (marker,attribute,label) in new[]{(40,101,\"launcher\"),(42,102,\"turret\")})\n        {\n            var fitted=modules.Values.Where(m=>m.Effects.Contains(marker)).Select(m=>m.Input.Id).Order(StringComparer.Ordinal).ToArray();\n            var limit=evaluator.Evaluate(\"ship\",attribute).Value;\n            var row=new ResourceUsage(label+\"Hardpoints\",\"count\",fitted.Length,limit);\n            hardpointResources.Add(row);\n            if(!row.WithinCapacity)result.Errors.Add(new(\"HARDPOINT_LIMIT\",$\"{label}: {row.Used:R} > {row.Capacity:R}; fitted modules: {string.Join(\", \",fitted)}\"){\n                Details=new(\"/items\",request.ShipTypeId,ResourceId:row.Id,Used:row.Used,Limit:row.Capacity,Dependencies:[\"ship/\"+attribute])});\n        }\n        foreach (var grouped in modules.Values.GroupBy(m=>m.Node.GroupId))\n        {\n            var limits=grouped.Select(m=>evaluator.Evaluate(m.Node.Id,1544).Value).Where(v=>v>0).ToArray();\n            if (limits.Length>0 && grouped.Count()>limits.Min()) result.Errors.Add(new(\"QUANTITY_LIMIT\",$\"group {grouped.Key}\"){Details=new(Dependencies:grouped.Select(m=>m.Node.Id+\"/1544\").ToArray())});\n            // SDE maxGroupOnline is independent of fitted and active counts. Evaluate\n            // the fitted graph so hull/rig modifiers apply; zero explicitly means no limit.\n            var onlineModules=grouped.Where(m=>m.Input.Online).ToArray();\n            var onlineLimits=onlineModules.Select(m=>evaluator.Evaluate(m.Node.Id,978).Value).Where(v=>v>0).ToArray();\n            if(onlineLimits.Length>0&&onlineModules.Length>onlineLimits.Min())result.Errors.Add(new(\"ONLINE_GROUP_LIMIT\",$\"group {grouped.Key}\"){Details=new(Dependencies:onlineModules.Select(m=>m.Node.Id+\"/978\").ToArray())});\n            var activeModules=grouped.Where(m=>m.Input.Active).ToArray();\n            var activeLimits=activeModules.Select(m=>evaluator.Evaluate(m.Node.Id,763).Value).Where(v=>v>0).ToArray();\n            if(activeLimits.Length>0&&activeModules.Length>activeLimits.Min())result.Errors.Add(new(\"ACTIVE_GROUP_LIMIT\",$\"group {grouped.Key}\"){Details=new(Dependencies:activeModules.Select(m=>m.Node.Id+\"/763\").ToArray())});\n        }\n        double Read(string item,int attr,int? expectedUnit)\n        {\n            var trace=evaluator.Evaluate(item,attr);\n            if (trace.UnitId!=expectedUnit) throw new EngineException(\"EVE_UNIT\",trace.Key);\n            return trace.Value;\n        }\n        foreach(var row in new[]{new ResourceUsage(\"cpu\",\"cpu\",Read(\"ship\",49,106),Read(\"ship\",48,106)),\n            new ResourceUsage(\"powergrid\",\"pg\",Read(\"ship\",15,107),Read(\"ship\",11,107)),\n            // Official upgradeCost has no unitID; upgradeCapacity explicitly uses 120. This binding is intentional.\n            new ResourceUsage(\"calibration\",\"scalar\",modules.Values.Where(m=>m.Effects.Contains(2663)).Sum(m=>Read(m.Node.Id,1153,null)),Read(\"ship\",1132,120))})\n        {\n            if(row.Used<0 || row.Capacity<0 || !double.IsFinite(row.Used) || !double.IsFinite(row.Capacity))\n                throw new EngineException(\"EVE_RESOURCE_VALUE\",row.Id);\n            result.Resources.Add(row);\n            if (!row.WithinCapacity) result.Warnings.Add(new(\"RESOURCE_EXCEEDED\",$\"{row.Id}: {row.Used:R} > {row.Capacity:R}\"){\n                Details=new(\"/items\",request.ShipTypeId,\"ship\",row.Id,row.Used,row.Capacity,Dependencies:row.Id switch{\"cpu\"=>[\"ship/49\",\"ship/48\"],\"powergrid\"=>[\"ship/15\",\"ship/11\"],_=>[\"ship/1132\"]})});\n        }\n        result.MetricResourceSourceKeys[\"calibration\"]=modules.Values.Where(m=>m.Effects.Contains(2663))\n            .Select(m=>m.Node.Id+\"/1153\").Order(StringComparer.Ordinal).ToArray();\n        foreach(var (input,node,_) in modules.Values.Where(m=>m.Input.ChargeTypeId is not null && m.Input.Online&&!EveAncillaryRepairs.Group(m.Node.GroupId)&&m.Node.GroupId is not(512 or 862 or 76 or 481 or 483 or 589 or 899 or 1770 or 1699 or 1700 or 4807)&&!m.Effects.Any(EveDisruption.Recognized)&&!m.Effects.Any(EveSensorBoost.Recognized)&&!m.Effects.Any(EveLocalSensorBoost.Recognized)&&!m.Effects.Any(EveTrackingScripts.Recognized)))\n        {\n            var baseline=EveWeaponBaseline.Analyze(store,input.TypeId,input.ChargeTypeId!.Value);\n            var entropic=baseline.Mechanism==\"entropic_turret_cold_baseline\";var vorton=node.GroupId==4060;\n            var turret=entropic||baseline.Mechanism==\"conventional_turret_baseline\";\n            var components=new Dictionary<string,double>();\n            foreach(var (id,name) in new[]{(114,\"em\"),(116,\"explosive\"),(117,\"kinetic\"),(118,\"thermal\")})\n                components[name]=AttributeEvaluator.Finite(Read(\"charge.\"+input.Id,id,113)*(turret||vorton?Read(node.Id,64,104):1));\n            var cycle=Read(node.Id,51,101)/1000;\n            if(cycle<=0 || components.Values.Any(v=>v<0))throw new EngineException(\"EVE_WEAPON_VALUE\",input.Id);\n            var volley=AttributeEvaluator.Finite(components.Values.Sum());\n            var projection=turret?new TurretProjection(Read(node.Id,54,1),new(Read(node.Id,160,null),Read(node.Id,620,1),Read(node.Id,158,1))):null;\n            if(projection is not null)TurretMath.Validate(projection.Settings);\n            var missile=turret||vorton?null:new MissileApplicationSettings(Read(\"charge.\"+input.Id,654,1),Read(\"charge.\"+input.Id,653,10),Read(\"charge.\"+input.Id,1353,null));\n            if(missile is not null)MissileMath.Validate(missile);\n            // SDE maxVelocity (37) uses legacy unit 11, whose display is m/sec although\n            // its unit name says Acceleration. Bind this attribute explicitly; do not reinterpret all unit-11 values.\n            var flight=turret||vorton?null:new MissileFlightProjection(Read(\"charge.\"+input.Id,37,11),Read(\"charge.\"+input.Id,281,101)/1000,Read(\"charge.\"+input.Id,9,113))\n                {SignatureRadiusMeters=Read(\"charge.\"+input.Id,552,1),VelocityUnitBinding=\"sde_attr37_legacy_unit11_display_m_per_s\"};\n            if(flight is not null&&(flight.SpeedMetersPerSecond<=0||flight.LifetimeSeconds<=0||flight.Hitpoints<=0))throw new EngineException(\"EVE_MISSILE_FLIGHT\",\"Positive flight speed, lifetime and HP required.\");\n            var chargeNode=graph.Items.Single(n=>n.Id==\"charge.\"+input.Id);\n            var crystal=node.GroupId==53?EveCrystals.Project(evaluator,chargeNode):null;\n            var reloadReason=crystal is not null?\"INSTALLED_CRYSTAL_NOT_CONSUMABLE_MAGAZINE\":turret&&node.GroupId is not (55 or 74 or 1986)?\"TURRET_CHARGE_CONSUMPTION_UNVERIFIED\"\n                :!node.Attributes.ContainsKey(38)||!chargeNode.Attributes.ContainsKey(161)?\"EXPLICIT_VOLUME_REQUIRED\"\n                :Read(node.Id,56,null)!=1?\"ONE_CHARGE_PER_ACTIVATION_REQUIRED\":null;\n            var reload=reloadReason is null?EveReload.Project(Read(node.Id,38,9),Read(chargeNode.Id,161,9),Read(node.Id,1795,101)/1000,volley,cycle,\n                [node.Id+\"/38\",chargeNode.Id+\"/161\",node.Id+\"/1795\",node.Id+\"/56\",node.Id+\"/51\"]):null;\n            result.Weapons[input.Id]=new(input.Id,input.TypeId,input.ChargeTypeId.Value,baseline.Mechanism,cycle,volley,AttributeEvaluator.Finite(volley/cycle),components)\n                {Vorton=vorton?EveVorton.Project(evaluator,node.Id,chargeNode.Id):null,Entropic=entropic?EveEntropic.Project(evaluator,node.Id,volley,cycle):null,Turret=projection,MissileApplication=missile,MissileFlight=flight,Reload=reload,Crystal=crystal,ReloadUnsupportedReason=reloadReason};\n        }\n        foreach(var (input,node) in drones.Values){\n            utilityDrones.TryGetValue(input.Id,out var utility);\n            result.DroneEntities[input.Id]=EveUtilityDrones.Entity(evaluator,node,input,utility);\n            if(utility is not null){result.UtilityDrones[input.Id]=EveUtilityDrones.Project(store,evaluator,node,input,utility);continue;}\n            var components=new Dictionary<string,double>();\n            foreach(var (id,name) in new[]{(114,\"em\"),(116,\"explosive\"),(117,\"kinetic\"),(118,\"thermal\")})\n                components[name]=AttributeEvaluator.Finite(Read(node.Id,id,113)*Read(node.Id,64,104));\n            var cycle=Read(node.Id,51,101)/1000;var volley=AttributeEvaluator.Finite(components.Values.Sum());\n            var volume=Read(node.Id,161,9);var bandwidth=Read(node.Id,1272,128);var droneSignature=Read(node.Id,552,1);\n            if(cycle<=0||volume<=0||bandwidth<=0||droneSignature<=0||components.Values.Any(v=>v<0))throw new EngineException(\"EVE_DRONE_VALUE\",input.Id);\n            var turret=new TurretProjection(Read(node.Id,54,1),new(Read(node.Id,160,null),Read(node.Id,620,1),Read(node.Id,158,1)));TurretMath.Validate(turret.Settings);\n            var droneDefense=ShipMetrics.Analyze(evaluator,context,[],node.Id).Defense;\n            var maximumSpeed=Read(node.Id,37,11);var cruiseSpeed=Read(node.Id,508,10);\n            if(maximumSpeed<0||cruiseSpeed<0)throw new EngineException(\"EVE_DRONE_VALUE\",\"Drone velocities must be nonnegative.\");\n            result.Drones[input.Id]=new(input.Id,input.TypeId,input.Deployed,volume,bandwidth,cycle,volley,AttributeEvaluator.Finite(volley/cycle),components,turret,droneDefense,\n                droneSignature,maximumSpeed,cruiseSpeed);\n        }\n        var maximumDrones=Read(\"pilot\",352,null);\n        if(maximumDrones<0||maximumDrones!=Math.Truncate(maximumDrones))throw new EngineException(\"EVE_DRONE_COUNT\",\"Integral nonnegative drone control limit required.\");\n        foreach(var row in new[]{new ResourceUsage(\"droneBay\",\"m3\",result.DroneEntities.Values.Sum(d=>d.VolumeCubicMeters),Read(\"ship\",283,9)),\n            new ResourceUsage(\"droneBandwidth\",\"Mbit/s\",result.DroneEntities.Values.Where(d=>d.Deployed).Sum(d=>d.BandwidthMegabitsPerSecond),Read(\"ship\",1271,128)),\n            new ResourceUsage(\"activeDrones\",\"count\",result.DroneEntities.Values.Count(d=>d.Deployed),maximumDrones)}){\n            if(!double.IsFinite(row.Used)||!double.IsFinite(row.Capacity)||row.Used<0||row.Capacity<0)throw new EngineException(\"EVE_DRONE_VALUE\",row.Id);\n            result.Resources.Add(row);if(!row.WithinCapacity)result.Errors.Add(new(\"DRONE_LIMIT_EXCEEDED\",row.Id){Details=new(\"/drones\",request.ShipTypeId,ResourceId:row.Id,Used:row.Used,Limit:row.Capacity)});\n        }\n        var controlDistance=Read(\"pilot\",458,1);\n        if(!double.IsFinite(controlDistance)||controlDistance<0||controlDistance>1e9)throw new EngineException(\"EVE_DRONE_CONTROL_RANGE\",\"Finite bounded native drone control distance required.\");\n        result.DroneBay=new(Read(\"ship\",283,9),Read(\"ship\",1271,128),checked((int)maximumDrones),controlDistance);\n        if(fighters.Count>0||ship.Attributes.ContainsKey(2055)){\n            result.FighterBay=EveFighters.Bay(evaluator);\n            foreach(var (input,node) in fighters.Values){\n                var entity=EveFighterEntities.Project(store,evaluator,node,input);result.FighterEntities.Add(input.Id,entity);\n                if(entity.PrimaryRole==\"attack_m\")result.Fighters.Add(input.Id,EveFighters.Project(store,evaluator,node,input));\n                else if(entity.PrimaryRole==\"missile\"){\n                    try{result.FighterMissilePrimaries.Add(input.Id,EveFighterEntities.Missile(store,evaluator,node,input,entity));}\n                    catch(EngineException e){result.FighterReadoutIssues.Add(input.Id,new(e.Code,e.Message,input.Id));}\n                }\n            }\n            foreach(var (id,bomb) in fighterBombs)result.FighterBombs.Add(id,EveFighterBombs.Project(store,evaluator,fighters[id].Node,bomb.Node,id,bomb.Source));\n            EveFighters.AddResources(result);\n        }\n        var consumers=new List<CapacitorConsumer>();\n        foreach(var (input,node,_) in modules.Values.Where(m=>m.Input.Active&&m.Input.Online))\n        {\n            if(node.GroupId==512&&input.ChargeTypeId is not null){\n                result.CapacitorContributions.Add(new(input.Id,101,\"unavailable\",\"DEFENDER_INTERCEPTION_PAYMENT_UNVERIFIED\",null,[node.Id+\"/6\",node.Id+\"/51\"]));continue;\n            }\n            if(node.GroupId==899&&input.ChargeTypeId is not null){\n                result.CapacitorContributions.Add(new(input.Id,3380,\"unavailable\",\"HIC_SCRIPT_PAYMENT_UNVERIFIED\",null,[node.Id+\"/6\",\"charge.\"+input.Id+\"/1319\"]));continue;\n            }\n            var defaults=Effects(node).Where(e=>e.GetProperty(\"isDefault\").GetBoolean()).ToArray();\n            if(EveStaticJumpPortal.ReviewedEffect(store,node.TypeId,node.GroupId) is int portal){\n                result.CapacitorContributions.Add(new(input.Id,portal,\"unavailable\",\"JUMP_PORTAL_CONTINUOUS_PAYMENT_POLICY_UNVERIFIED\",null,[node.Id+\"/6\",node.Id+\"/1002\"]));continue;\n            }\n            if(defaults.Length!=1){result.CapacitorContributions.Add(new(input.Id,null,\"unavailable\",\"EVE_CAPACITOR_DEFAULT_EFFECT\",null,[]));continue;}\n            var eid=SdeCompiler.Integer(defaults[0],\"effectID\");\n            if(eid==6753){result.CapacitorContributions.Add(new(input.Id,eid,\"unavailable\",\"PHENOMENA_ACTIVATION_PAYMENT_POLICY_UNVERIFIED\",null,[node.Id+\"/6\",node.Id+\"/73\",node.Id+\"/2535\"]));continue;}\n            if(eid==48){if(input.ChargeTypeId is null)result.Warnings.Add(new(\"ACTIVATION_NO_CHARGE\",\"Unloaded capacitor injector cannot deliver energy.\",input.Id));continue;}\n            if(eid is 10 or 34 or 101 or 6995 or 8037 && input.ChargeTypeId is null)\n            {result.Warnings.Add(new(\"ACTIVATION_NO_CHARGE\",\"An unloaded weapon cannot consume activation capacitor.\",input.Id));continue;}\n            var effect=store.Read(\"dogmaEffects\",eid);\n            var keys=new List<string>();\n            try{\n                if(EveStaticCommandBurst.Recognized(eid)){\n                    EveStaticCommandBurst.Validate(graph,node,effect,true);\n                    if(input.ChargeTypeId is null){result.Warnings.Add(new(\"ACTIVATION_NO_CHARGE\",\"An unloaded command burst has no activation demand; no recipients are projected.\",input.Id));continue;}\n                }\n                if(!effect.TryGetProperty(\"durationAttributeID\",out var duration)||!effect.TryGetProperty(\"dischargeAttributeID\",out var cost))\n                    throw new EngineException(\"EVE_CAPACITOR_EFFECT\",\"Activation timing or discharge metadata is not verified; missing is not zero.\");\n                keys.Add(node.Id+\"/\"+duration.GetInt32());keys.Add(node.Id+\"/\"+cost.GetInt32());\n                if(eid==EveEmergencyHullEnergizer.EffectId){\n                    EveEmergencyHullEnergizer.Validate(graph,node,effect,true);\n                    _=Read(node.Id,6,114);_=Read(node.Id,73,101);\n                    throw new EngineException(EveEmergencyHullEnergizer.NonperiodicReason,\"This module burns out after one use. Source cost and active duration are known, but a repeating-load steady state does not apply.\");\n                }\n                if(eid==6063)throw new EngineException(\"CAPACITOR_TIMING_POLICY_REQUIRED\",\"Entosis warmup and fuel policy requires separate validation.\");\n                var seconds=Read(node.Id,duration.GetInt32(),101)/1000;var discharge=Read(node.Id,cost.GetInt32(),114);\n                if(seconds<=0||discharge<0)throw new EngineException(\"EVE_CAPACITOR_EFFECT\",\"Invalid cycle or discharge.\");\n                var consumer=eid==8117?result.Nullifiers[input.Id].Consumer:eid==8121?result.WarpStabilizers[input.Id].Consumer:new(input.Id,eid,discharge,seconds,AttributeEvaluator.Finite(discharge/seconds));\n                if(EveStaticMicroJump.Recognized(eid)){\n                    keys.Add(node.Id+\"/669\");consumer=EveStaticMicroJump.Consumer(input.Id,eid,discharge,seconds,Read(node.Id,669,101)/1000);\n                }\n                if(eid is 8117 or 8121)keys.Add(node.Id+\"/669\");\n                if(EveStaticCommandBurst.Recognized(eid))consumer=EveStaticCommandBurst.Consumer(input.Id,eid,discharge,seconds);\n                if(EveBurstProjector.Recognized(eid))consumer=EveBurstProjector.Consumer(input.Id,eid,discharge,seconds);\n                consumers.Add(consumer);result.CapacitorContributions.Add(new(input.Id,eid,\"available\",null,consumer,keys));\n            }catch(EngineException e){\n                result.CapacitorContributions.Add(new(input.Id,eid,\"unavailable\",e.Code,null,keys));\n                result.Warnings.Add(new(e.Code,e.Message,input.Id){Details=new(\"/items/\"+request.Items.IndexOf(input)+\"/active\",input.TypeId,input.Id,Dependencies:keys)});\n            }\n        }\n        var metrics=ShipMetrics.Analyze(evaluator,context,consumers);\n        if(result.CapacitorInjectors.Values.Any(i=>i.Active))metrics.Capacitor=metrics.Capacitor with{Scope=\"constant_average_load_only_injection_requires_explicit_ammunition_and_timing\"};\n        if(result.Repairs.Values.Any(r=>r.Active&&r.Ancillary is not null))metrics.Capacitor=metrics.Capacitor with{Scope=\"constant_selected_charge_reference_ancillary_depletion_reload_and_injection_not_simulated\"};\n        if(consumers.Any(c=>EveBurstProjector.Recognized(c.EffectId)))metrics.Capacitor=metrics.Capacitor with{Scope=metrics.Capacitor.Scope+\";burst_projector_manual_reactivation_fuel_warning_and_recipient_lifecycle_not_simulated\"};\n        var blocked=Read(\"ship\",854,137);\n        if(blocked is not (0 or 1))throw new EngineException(\"EVE_ASSISTANCE_VALUE\",\"Official disallowAssistance must be zero or one.\");\n        var assistance=new RemoteAssistanceSettings(blocked==0,Read(\"ship\",2116,108));RemoteRepairMath.ValidateReceiver(assistance);\n        var energyWarfare=Read(\"ship\",2045,108);EnergyWarfare.Validate(energyWarfare);\n        VortonReceiver.Evaluate(evaluator,\"ship\");FighterMissileReceiver.Evaluate(evaluator,\"ship\");\n        foreach(var drone in graph.Items.Where(i=>i.CategoryId==18)){VortonReceiver.Evaluate(evaluator,drone.Id);FighterMissileReceiver.Evaluate(evaluator,drone.Id);}\n        evaluator.EvaluateAll(includeUnusedSkills:!compactAnalysis);\n        if(result.StaticCoverageComplete&&modules.Values.Any(m=>m.Effects.Contains(EveBreachControl.EffectId)))_=Read(\"ship\",6255,108);\n        var signature=Read(\"ship\",552,1);\n        if(signature<=0)throw new EngineException(\"EVE_SIGNATURE\",\"Positive signature radius required.\");\n        var motionReason=new[]{4,70,37}.All(ship.Attributes.ContainsKey)?null:\"EXPLICIT_MASS_INERTIA_SPEED_REQUIRED\";\n        var motion=motionReason is null?EveMotion.Project(Read(\"ship\",4,2),Read(\"ship\",70,104),Read(\"ship\",37,11)):null;\n        var ewarReceiver=EveEwar.Receiver(evaluator);\n        var weaponDisruption=EveDisruption.Receiver(evaluator);\n        var sensorDampening=EveDisruption.Receiver(evaluator,2112);\n        var sensorBoost=EveDisruption.Receiver(evaluator,2135);\n        var ecm=EveDisruption.Receiver(evaluator,2253);\n        var targetCounts=EveTargetCounts.Project(evaluator);\n        var nanite=EveNaniteRepair.Project(evaluator);\n        _=Read(\"ship\",564,102);\n        var sensors=SensorStrength.Read(id=>{var t=evaluator.Evaluate(\"ship\",id);if(t.UnitId!=120)throw new EngineException(\"EVE_SENSOR_STRENGTH_UNIT\",t.Key);return t.Value;});SensorStrength.Validate(sensors);\n        capture?.Invoke(graph);\n        var capComplete=result.CapacitorContributions.All(c=>c.State==\"available\");\n        result=result with{CapacitorRecharge=metrics.Capacitor.Recharge,CapacitorUnavailableReason=capComplete?null:result.CapacitorContributions.All(c=>c.State==\"available\"||c.Reason==EveEmergencyHullEnergizer.NonperiodicReason)?EveEmergencyHullEnergizer.NonperiodicReason:\"CAPACITOR_CONTRIBUTIONS_INCOMPLETE\",NaniteRepair=nanite,TargetCountLimits=targetCounts,EcmStrengthMultiplier=ecm,SensorStrengths=sensors,SensorBoostStrengthMultiplier=sensorBoost,EnergyWarfareMultiplier=energyWarfare,Attributes=evaluator.Traces(),Defense=result.Coverage.Any(c=>c.EffectId==EveReactiveArmor.EffectId&&c.Status==\"applied_static\")?metrics.Defense with{Scope=EveReactiveArmor.Scope}:metrics.Defense,ShieldRecharge=metrics.Shield,Capacitor=capComplete?metrics.Capacitor:null,SignatureRadiusMeters=signature,Motion=motion,MotionUnsupportedReason=motionReason,RemoteAssistance=assistance,EwarReceiver=ewarReceiver,WeaponDisruptionStrengthMultiplier=weaponDisruption,SensorDampeningStrengthMultiplier=sensorDampening};\n        if(request.Inventory is not null){\n            var inventory=EveStaticInventory.Project(store,request,evaluator,result.Errors);\n            result=result with{Inventory=inventory,Attributes=evaluator.Traces()};\n            result.Resources.Add(new(\"cargo\",\"m3\",(double)inventory.UsedCubicMeters,inventory.Capacity.Value));\n        }\n        result.Resources.AddRange(hardpointResources);\n        var output=OutputContributions.Build(store,request,result,graph,evaluator);\n        if(unresolved is not null)return OutputContributions.Isolate(result,output,evaluator.Traces(),unresolved);\n        result=result with{OutputContributions=output,Attributes=evaluator.Traces()};\n        if(hasRemoteRepairContext){\n            var interaction=EveStaticRemoteRepair.Calculate(store,new EveFitting(store),graph,result,context.RemoteRepairSources??[]);\n            foreach(var key in interaction.Traces.Keys){\n                var slash=key.LastIndexOf('/');evaluator.Evaluate(key[..slash],int.Parse(key[(slash+1)..],System.Globalization.CultureInfo.InvariantCulture));\n            }\n            result=result with{RemoteRepairInteraction=interaction,Attributes=evaluator.Traces()};\n        }\n        return result with{MetricReadouts=EveMetricReadouts.Build(result)};\n\n        IEnumerable<JsonElement> Effects(DogmaItem node)=>store.Contains(\"typeDogma\",node.TypeId)?SdeCompiler.Array(store.Read(\"typeDogma\",node.TypeId),\"dogmaEffects\"):[];\n        DogmaItem Add(string id,int type,string? location,bool online,bool activated,bool overheated)\n        {\n            var node=EveSourceTemplates.For(store).Item(type,()=>{\n            var raw=store.Read(\"types\",type); var group=SdeCompiler.Integer(raw,\"groupID\"); var category=SdeCompiler.Integer(store.Read(\"groups\",group),\"categoryID\");\n            var values=store.ExplicitAttributes(type); var required=EveRequiredSkills.Read(values,type);\n            var template=new DogmaItem{Id=id,TypeId=type,GroupId=group,CategoryId=category,OwnerId=\"pilot\",ShipId=\"ship\",LocationId=location,\n                Online=online,Overheated=overheated,RequiredSkills=required,\n                Attributes=values.ToDictionary(a=>a.Key,a=>new DogmaValue(a.Value,$\"typeDogma:{type}:{a.Key}\"))};\n            foreach(var (field,attribute) in new[]{(\"capacity\",38),(\"volume\",161),(\"mass\",4)})\n                if(raw.TryGetProperty(field,out var value)){\n                    var number=value.GetDouble();\n                    if(!double.IsFinite(number)||number<0)throw new EngineException(\"EVE_TYPE_PROPERTY\",$\"{type}:{field}\");\n                    if(template.Attributes.TryGetValue(attribute,out var explicitValue)&&explicitValue.Value!=number)\n                        throw new EngineException(\"EVE_TYPE_PROPERTY_CONFLICT\",$\"{type}:{field}\");\n                    if(!template.Attributes.ContainsKey(attribute))template.Attributes[attribute]=new(number,$\"types:{type}:{field}\");\n                }\n            return template;\n            }) with{Id=id,LocationId=location,Online=online,Overheated=overheated};\n            active[id]=activated; graph.Items.Add(node); return node;\n        }\n    }\n}\n"
+    }
+  },
+  "triageEffect": {
+    "_key": 6581,
+    "disallowAutoRepeat": false,
+    "dischargeAttributeID": 6,
+    "durationAttributeID": 73,
+    "effectCategoryID": 1,
+    "electronicChance": false,
+    "guid": "effects.TriageMode",
+    "isAssistance": false,
+    "isOffensive": false,
+    "isWarpSafe": false,
+    "modifierInfo": [
+      {
+        "domain": "shipID",
+        "func": "ItemModifier",
+        "modifiedAttributeID": 2116,
+        "modifyingAttributeID": 2342,
+        "operation": 6
+      },
+      {
+        "domain": "shipID",
+        "func": "ItemModifier",
+        "modifiedAttributeID": 2135,
+        "modifyingAttributeID": 2352,
+        "operation": 6
+      },
+      {
+        "domain": "shipID",
+        "func": "ItemModifier",
+        "modifiedAttributeID": 2112,
+        "modifyingAttributeID": 2351,
+        "operation": 6
+      },
+      {
+        "domain": "shipID",
+        "func": "ItemModifier",
+        "modifiedAttributeID": 2253,
+        "modifyingAttributeID": 2253,
+        "operation": 7
+      },
+      {
+        "domain": "charID",
+        "func": "OwnerRequiredSkillModifier",
+        "modifiedAttributeID": 114,
+        "modifyingAttributeID": 1255,
+        "operation": 6,
+        "skillTypeID": 3436
+      },
+      {
+        "domain": "charID",
+        "func": "OwnerRequiredSkillModifier",
+        "modifiedAttributeID": 116,
+        "modifyingAttributeID": 1255,
+        "operation": 6,
+        "skillTypeID": 3436
+      },
+      {
+        "domain": "charID",
+        "func": "OwnerRequiredSkillModifier",
+        "modifiedAttributeID": 117,
+        "modifyingAttributeID": 1255,
+        "operation": 6,
+        "skillTypeID": 3436
+      },
+      {
+        "domain": "charID",
+        "func": "OwnerRequiredSkillModifier",
+        "modifiedAttributeID": 118,
+        "modifyingAttributeID": 1255,
+        "operation": 6,
+        "skillTypeID": 3436
+      },
+      {
+        "domain": "shipID",
+        "func": "ItemModifier",
+        "modifiedAttributeID": 37,
+        "modifyingAttributeID": 20,
+        "operation": 6
+      },
+      {
+        "domain": "shipID",
+        "func": "ItemModifier",
+        "modifiedAttributeID": 104,
+        "modifyingAttributeID": 852,
+        "operation": 2
+      },
+      {
+        "domain": "shipID",
+        "func": "ItemModifier",
+        "modifiedAttributeID": 2354,
+        "modifyingAttributeID": 2354,
+        "operation": 2
+      },
+      {
+        "domain": "shipID",
+        "func": "ItemModifier",
+        "modifiedAttributeID": 2343,
+        "modifyingAttributeID": 2343,
+        "operation": 2
+      },
+      {
+        "domain": "shipID",
+        "func": "ItemModifier",
+        "modifiedAttributeID": 4,
+        "modifyingAttributeID": 1471,
+        "operation": 4
+      },
+      {
+        "domain": "shipID",
+        "func": "LocationGroupModifier",
+        "groupID": 1672,
+        "modifiedAttributeID": 6,
+        "modifyingAttributeID": 1190,
+        "operation": 6
+      },
+      {
+        "domain": "shipID",
+        "func": "LocationGroupModifier",
+        "groupID": 201,
+        "modifiedAttributeID": 6,
+        "modifyingAttributeID": 1190,
+        "operation": 6
+      },
+      {
+        "domain": "shipID",
+        "func": "LocationGroupModifier",
+        "groupID": 208,
+        "modifiedAttributeID": 6,
+        "modifyingAttributeID": 1190,
+        "operation": 6
+      },
+      {
+        "domain": "shipID",
+        "func": "LocationGroupModifier",
+        "groupID": 291,
+        "modifiedAttributeID": 6,
+        "modifyingAttributeID": 1190,
+        "operation": 6
+      },
+      {
+        "domain": "shipID",
+        "func": "LocationGroupModifier",
+        "groupID": 379,
+        "modifiedAttributeID": 6,
+        "modifyingAttributeID": 1190,
+        "operation": 6
+      },
+      {
+        "domain": "shipID",
+        "func": "LocationGroupModifier",
+        "groupID": 80,
+        "modifiedAttributeID": 6,
+        "modifyingAttributeID": 1190,
+        "operation": 6
+      },
+      {
+        "domain": "shipID",
+        "func": "LocationRequiredSkillModifier",
+        "modifiedAttributeID": 6,
+        "modifyingAttributeID": 1190,
+        "operation": 6,
+        "skillTypeID": 3435
+      },
+      {
+        "domain": "shipID",
+        "func": "LocationRequiredSkillModifier",
+        "modifiedAttributeID": 84,
+        "modifyingAttributeID": 2345,
+        "operation": 6,
+        "skillTypeID": 24568
+      },
+      {
+        "domain": "shipID",
+        "func": "LocationRequiredSkillModifier",
+        "modifiedAttributeID": 68,
+        "modifyingAttributeID": 2345,
+        "operation": 6,
+        "skillTypeID": 24571
+      },
+      {
+        "domain": "shipID",
+        "func": "LocationRequiredSkillModifier",
+        "modifiedAttributeID": 90,
+        "modifyingAttributeID": 2345,
+        "operation": 6,
+        "skillTypeID": 24572
+      },
+      {
+        "domain": "shipID",
+        "func": "LocationRequiredSkillModifier",
+        "modifiedAttributeID": 83,
+        "modifyingAttributeID": 2345,
+        "operation": 6,
+        "skillTypeID": 27936
+      },
+      {
+        "domain": "shipID",
+        "func": "LocationRequiredSkillModifier",
+        "modifiedAttributeID": 73,
+        "modifyingAttributeID": 2344,
+        "operation": 6,
+        "skillTypeID": 24568
+      },
+      {
+        "domain": "shipID",
+        "func": "LocationRequiredSkillModifier",
+        "modifiedAttributeID": 73,
+        "modifyingAttributeID": 2344,
+        "operation": 6,
+        "skillTypeID": 24571
+      },
+      {
+        "domain": "shipID",
+        "func": "LocationRequiredSkillModifier",
+        "modifiedAttributeID": 73,
+        "modifyingAttributeID": 2344,
+        "operation": 6,
+        "skillTypeID": 24572
+      },
+      {
+        "domain": "shipID",
+        "func": "LocationRequiredSkillModifier",
+        "modifiedAttributeID": 73,
+        "modifyingAttributeID": 2344,
+        "operation": 6,
+        "skillTypeID": 27936
+      },
+      {
+        "domain": "shipID",
+        "func": "LocationRequiredSkillModifier",
+        "modifiedAttributeID": 54,
+        "modifyingAttributeID": 2348,
+        "operation": 6,
+        "skillTypeID": 24568
+      },
+      {
+        "domain": "shipID",
+        "func": "LocationRequiredSkillModifier",
+        "modifiedAttributeID": 54,
+        "modifyingAttributeID": 2348,
+        "operation": 6,
+        "skillTypeID": 24571
+      },
+      {
+        "domain": "shipID",
+        "func": "LocationRequiredSkillModifier",
+        "modifiedAttributeID": 54,
+        "modifyingAttributeID": 2348,
+        "operation": 6,
+        "skillTypeID": 24572
+      },
+      {
+        "domain": "shipID",
+        "func": "LocationRequiredSkillModifier",
+        "modifiedAttributeID": 54,
+        "modifyingAttributeID": 2348,
+        "operation": 6,
+        "skillTypeID": 27936
+      },
+      {
+        "domain": "shipID",
+        "func": "LocationRequiredSkillModifier",
+        "modifiedAttributeID": 2044,
+        "modifyingAttributeID": 2348,
+        "operation": 6,
+        "skillTypeID": 24568
+      },
+      {
+        "domain": "shipID",
+        "func": "LocationRequiredSkillModifier",
+        "modifiedAttributeID": 2044,
+        "modifyingAttributeID": 2348,
+        "operation": 6,
+        "skillTypeID": 24571
+      },
+      {
+        "domain": "shipID",
+        "func": "LocationRequiredSkillModifier",
+        "modifiedAttributeID": 2044,
+        "modifyingAttributeID": 2348,
+        "operation": 6,
+        "skillTypeID": 24572
+      },
+      {
+        "domain": "shipID",
+        "func": "LocationRequiredSkillModifier",
+        "modifiedAttributeID": 2044,
+        "modifyingAttributeID": 2348,
+        "operation": 6,
+        "skillTypeID": 27936
+      },
+      {
+        "domain": "shipID",
+        "func": "ItemModifier",
+        "modifiedAttributeID": 564,
+        "modifyingAttributeID": 565,
+        "operation": 0
+      },
+      {
+        "domain": "shipID",
+        "func": "ItemModifier",
+        "modifiedAttributeID": 192,
+        "modifyingAttributeID": 235,
+        "operation": 2
+      },
+      {
+        "domain": "shipID",
+        "func": "LocationRequiredSkillModifier",
+        "modifiedAttributeID": 84,
+        "modifyingAttributeID": 2347,
+        "operation": 6,
+        "skillTypeID": 21803
+      },
+      {
+        "domain": "shipID",
+        "func": "LocationRequiredSkillModifier",
+        "modifiedAttributeID": 68,
+        "modifyingAttributeID": 2347,
+        "operation": 6,
+        "skillTypeID": 21802
+      },
+      {
+        "domain": "shipID",
+        "func": "LocationRequiredSkillModifier",
+        "modifiedAttributeID": 73,
+        "modifyingAttributeID": 2346,
+        "operation": 6,
+        "skillTypeID": 21803
+      },
+      {
+        "domain": "shipID",
+        "func": "LocationRequiredSkillModifier",
+        "modifiedAttributeID": 73,
+        "modifyingAttributeID": 2346,
+        "operation": 6,
+        "skillTypeID": 21802
+      },
+      {
+        "domain": "shipID",
+        "func": "ItemModifier",
+        "modifiedAttributeID": 1973,
+        "modifyingAttributeID": 1974,
+        "operation": 2
+      }
+    ],
+    "name": "moduleBonusTriageModule",
+    "propulsionChance": false,
+    "published": false,
+    "rangeChance": false
+  },
+  "triageDogma": {
+    "_key": 27951,
+    "dogmaAttributes": [
+      {
+        "attributeID": 6,
+        "value": 0.0
+      },
+      {
+        "attributeID": 9,
+        "value": 999999.0
+      },
+      {
+        "attributeID": 20,
+        "value": -100.0
+      },
+      {
+        "attributeID": 30,
+        "value": 100000.0
+      },
+      {
+        "attributeID": 50,
+        "value": 100.0
+      },
+      {
+        "attributeID": 73,
+        "value": 300000.0
+      },
+      {
+        "attributeID": 182,
+        "value": 27906.0
+      },
+      {
+        "attributeID": 235,
+        "value": 4.0
+      },
+      {
+        "attributeID": 277,
+        "value": 1.0
+      },
+      {
+        "attributeID": 422,
+        "value": 1.0
+      },
+      {
+        "attributeID": 565,
+        "value": 10.0
+      },
+      {
+        "attributeID": 633,
+        "value": 0.0
+      },
+      {
+        "attributeID": 713,
+        "value": 16275.0
+      },
+      {
+        "attributeID": 714,
+        "value": 250.0
+      },
+      {
+        "attributeID": 763,
+        "value": 1.0
+      },
+      {
+        "attributeID": 852,
+        "value": 100.0
+      },
+      {
+        "attributeID": 906,
+        "value": 1.0
+      },
+      {
+        "attributeID": 1190,
+        "value": 900000000.0
+      },
+      {
+        "attributeID": 1245,
+        "value": 1.0
+      },
+      {
+        "attributeID": 1255,
+        "value": -100.0
+      },
+      {
+        "attributeID": 1298,
+        "value": 1538.0
+      },
+      {
+        "attributeID": 1471,
+        "value": 10.0
+      },
+      {
+        "attributeID": 1544,
+        "value": 1.0
+      },
+      {
+        "attributeID": 2253,
+        "value": 1e-05
+      },
+      {
+        "attributeID": 2266,
+        "value": -100.0
+      },
+      {
+        "attributeID": 2342,
+        "value": -99.9999
+      },
+      {
+        "attributeID": 2343,
+        "value": 1.0
+      },
+      {
+        "attributeID": 2344,
+        "value": -75.0
+      },
+      {
+        "attributeID": 2345,
+        "value": 400.0
+      },
+      {
+        "attributeID": 2346,
+        "value": -50.0
+      },
+      {
+        "attributeID": 2347,
+        "value": 100.0
+      },
+      {
+        "attributeID": 2348,
+        "value": 200.0
+      },
+      {
+        "attributeID": 2351,
+        "value": -60.0
+      },
+      {
+        "attributeID": 2352,
+        "value": -80.0
+      },
+      {
+        "attributeID": 2354,
+        "value": 1.0
+      }
+    ],
+    "dogmaEffects": [
+      {
+        "effectID": 12,
+        "isDefault": false
+      },
+      {
+        "effectID": 16,
+        "isDefault": false
+      },
+      {
+        "effectID": 6581,
+        "isDefault": true
+      }
+    ]
+  }
+}

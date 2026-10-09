@@ -29992,8 +29992,8 @@
   ],
   "counts": {
     "implemented": 2107,
-    "no static attribute effect": 61,
-    "unimplemented": 58
+    "no static attribute effect": 62,
+    "unimplemented": 57
   },
   "effects": [
     {
@@ -78420,6 +78420,23 @@
       ]
     },
     {
+      "effectId": 6185,
+      "name": "shipModuleRemoteHullRepairer",
+      "category": "runtime",
+      "status": "no static attribute effect",
+      "reason": "SDE 3503375 shipModuleRemoteHullRepairer has no modifierInfo; 6/73/54/2044 bind fitted source cost/cycle/range, 2116 binds recipient impedance; complete nine-bearer audit retains eight published default category7/group585 modules and unpublished category66/group1717 type35936, with no dynamic output mapping; unchanged Pyfa Effect6185 returns in fitted module context and only queues projected recipient hull repair, while frozen legacy EveRepairs reads final source83/6/73/54/2044 without 6185 attribute writes; nine genuine online/active pairs cover every published variant and legal capital triage, preserving fitted source attributes/statistics; independent skill2979/2980 and triage6581 generic writes remain applied; auto-decision #187 adopts SDE/legacy triage hull1973=1, retaining Pyfa\u0027s raw omission under the existing #217 comparison; unpublished35936 has no certified reference route and is outside the published inventory; recipient restoration, range application and repair lifecycle remain unimplemented C8",
+      "typeIds": [
+        3986,
+        4296,
+        4299,
+        27904,
+        27930,
+        27932,
+        27934,
+        41475
+      ]
+    },
+    {
       "effectId": 6186,
       "name": "shipModuleRemoteShieldBooster",
       "category": "runtime",
@@ -79561,23 +79578,6 @@
         31944,
         32414,
         84742
-      ]
-    },
-    {
-      "effectId": 6185,
-      "name": "shipModuleRemoteHullRepairer",
-      "category": "runtime",
-      "status": "unimplemented",
-      "reason": "no static attribute implementation established for this runtime exclusion; Target category is excluded from static fitting",
-      "typeIds": [
-        3986,
-        4296,
-        4299,
-        27904,
-        27930,
-        27932,
-        27934,
-        41475
       ]
     },
     {

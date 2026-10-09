@@ -210,7 +210,7 @@ public static partial class StaticEffectCoverage
                 + "delivery, probability, locks, timing and battery lifecycle remain unimplemented C7/runtime";
             return EffectCoverageStatus.NoStaticAttributeEffect;
         }
-        // #156: complete pinned records, actual source/projected dispatch and paired static captures.
+        if (effect.EffectId == 6185) return RemoteHullStaticCoverage(out reason);
         if (effect.EffectId is 6188 or 6186)
         {
             reason = "SDE 3503375 has no modifierInfo; discharge 6, duration 73, range 54, falloff 2044 "

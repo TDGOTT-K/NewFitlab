@@ -1,0 +1,9 @@
+{
+  "id": "inventory-remote-hull-27904-active",
+  "source": "issue #187 remote hull source; no recipient",
+  "eft": "[Raven, Remote hull source]\nLarge Remote Hull Repairer I",
+  "skills": "all5",
+  "states": {
+    "high:0": "active"
+  }
+}
