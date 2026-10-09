@@ -56,6 +56,7 @@ public sealed class StaticEffectCoverageTests
     [InlineData(6186, EffectCoverageStatus.NoStaticAttributeEffect)]
     [InlineData(39, EffectCoverageStatus.NoStaticAttributeEffect)] // #169 includes native Abyssal source captures.
     [InlineData(6428, EffectCoverageStatus.NoStaticAttributeEffect)] // #189 genuine whole-family source controls.
+    [InlineData(67, EffectCoverageStatus.NoStaticAttributeEffect)] // #166 evidenced reload/source boundary.
     [InlineData(5934, EffectCoverageStatus.Unimplemented)] // Scrambler target writes are not part of #169.
     [InlineData(1022, EffectCoverageStatus.Unimplemented)] // Starbase effect without static implementation.
     public void StaticStatusUsesAttributeEvidence(int id, EffectCoverageStatus expected)
@@ -79,6 +80,18 @@ public sealed class StaticEffectCoverageTests
         Assert.Contains(32459, entry.TypeIds);
         Assert.Contains(47736, entry.TypeIds);
         Assert.Contains(56304, entry.TypeIds);
+    }
+
+    [Fact]
+    public void MiningLaserBoundaryRetainsAllBearersAndDynamicCaptureLimitations()
+    {
+        var entry = Assert.Single(EffectCoverage.Generate(Shared.Data), e => e.EffectId == 67);
+        Assert.Equal((EffectCoverageCategory.Runtime, EffectCoverageStatus.NoStaticAttributeEffect, 34),
+            (entry.Category, entry.Status, entry.TypeIds.Count));
+        Assert.Contains(48780, entry.TypeIds);
+        Assert.Contains(90524, entry.TypeIds);
+        Assert.Contains("no successful captures", entry.Reason);
+        Assert.Contains("separate effect1212", entry.Reason);
     }
 
     [Fact]
