@@ -1,0 +1,9 @@
+{
+  "id": "inventory-warp-scramble-heavy-named-active",
+  "source": "issue #170 effect5934 source control; no recipient",
+  "eft": "[Raven, Warp scramble source control]\nHeavy Warp Scrambler I",
+  "skills": "all5",
+  "states": {
+    "med:0": "active"
+  }
+}
