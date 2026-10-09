@@ -1,0 +1,9 @@
+{
+  "id": "inventory-sensor-damp-5301-active",
+  "source": "issue #184 fitted dampener source; no recipient",
+  "eft": "[Rifter, Dampener source control]\nKapteyn Compact Sensor Dampener",
+  "skills": "all5",
+  "states": {
+    "med:0": "active"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "id": "inventory-sensor-damp-lachesis-active",
+  "source": "issue #184 fitted dampener source; no recipient",
+  "eft": "[Lachesis, Dampener source control]\nRemote Sensor Dampener II",
+  "skills": "all5",
+  "states": {
+    "med:0": "active"
+  }
+}

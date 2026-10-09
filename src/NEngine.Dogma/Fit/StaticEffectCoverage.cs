@@ -64,7 +64,6 @@ public static partial class StaticEffectCoverage
                 + "and overload effect 3174 calculate source bonuses through the generic compiler";
             return EffectCoverageStatus.NoStaticAttributeEffect;
         }
-
         // #170 decision6072106214: retain all five recipient rules for later C7, not source fitting.
         if (effect.EffectId == 5934)
         {
@@ -82,6 +81,7 @@ public static partial class StaticEffectCoverage
                 + "remain unimplemented C7, with no static source write or admission expansion";
             return EffectCoverageStatus.NoStaticAttributeEffect;
         }
+        if (effect.EffectId == 6422) return SensorDampStaticCoverage(out reason);
         if (effect.EffectId == 6423) return GuidanceDisruptorStaticCoverage(out reason);
         if (effect.EffectId == 6425) return TargetPainterStaticCoverage(out reason);
         foreach (var modifier in data.Modifiers(effect))

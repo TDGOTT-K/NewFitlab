@@ -1,0 +1,10 @@
+{
+  "input": {
+    "id": "inventory-sensor-damp-maulus-range-online",
+    "source": "issue #184 fitted dampener source; no recipient",
+    "eft": "[Maulus, Dampener source control]\nRemote Sensor Dampener II, Targeting Range Dampening Script",
+    "skills": "all5"
+  },
+  "dispatch": [],
+  "sourceArchiveSha256": "72dc648184c57a9b89338ab4139c9c083645a0c81e78e39a12ab85a27d324944"
+}

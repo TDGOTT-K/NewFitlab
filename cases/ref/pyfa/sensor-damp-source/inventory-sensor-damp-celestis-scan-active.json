@@ -1,0 +1,21 @@
+{
+  "input": {
+    "id": "inventory-sensor-damp-celestis-scan-active",
+    "source": "issue #184 fitted dampener source; no recipient",
+    "eft": "[Celestis, Dampener source control]\nRemote Sensor Dampener II, Scan Resolution Dampening Script",
+    "skills": "all5",
+    "states": {
+      "med:0": "active"
+    }
+  },
+  "dispatch": [
+    {
+      "handler": "Effect6422.handler",
+      "context": [
+        "module"
+      ],
+      "typeId": 1969
+    }
+  ],
+  "sourceArchiveSha256": "72dc648184c57a9b89338ab4139c9c083645a0c81e78e39a12ab85a27d324944"
+}
