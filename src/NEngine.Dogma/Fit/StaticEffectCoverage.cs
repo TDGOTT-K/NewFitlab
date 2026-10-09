@@ -196,6 +196,7 @@ public static partial class StaticEffectCoverage
             return EffectCoverageStatus.NoStaticAttributeEffect;
         }
         if (effect.EffectId == 6690) return ClassifyRemoteWebifierEntity(out reason);
+        if (effect.EffectId == 569) return MissileEntityStaticCoverage(out reason);
         // #155: ship controls establish source-only parameters; category-23 batteries remain uncapturable.
         if (effect.EffectId == 6470)
         {
@@ -388,7 +389,6 @@ public static partial class StaticEffectCoverage
         reason = "no static attribute implementation established for this runtime exclusion; " + detail;
         return EffectCoverageStatus.Unimplemented;
     }
-
     public static IReadOnlyList<EffectCoverageType> Types(StaticData data)
     {
         var types = new List<EffectCoverageType>();
