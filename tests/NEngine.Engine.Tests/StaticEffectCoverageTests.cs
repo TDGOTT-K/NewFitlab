@@ -97,6 +97,34 @@ public sealed class StaticEffectCoverageTests
     }
 
     [Fact]
+    public void WebifierBoundaryRetainsAllBearersAndUnsupportedCaptureFamilies()
+    {
+        var effect = Shared.Data.Effect(6426);
+        Assert.Equal(("remoteWebifierFalloff", NEngine.Data.EffectCategory.Target, true, 6, 73, 54, 2044),
+            (Shared.Data.Name(effect), effect.Category, effect.IsOffensive, effect.DischargeAttributeId,
+                effect.DurationAttributeId, effect.RangeAttributeId, effect.FalloffAttributeId));
+        Assert.True(Shared.Data.Modifiers(effect).IsEmpty);
+        var entry = Assert.Single(EffectCoverage.Generate(Shared.Data), e => e.EffectId == 6426);
+        var bearers = Shared.Data.Types.ToArray().Where(t => Shared.Data.TypeEffects(t).ToArray()
+            .Any(e => e.EffectId == 6426)).ToArray();
+        Assert.Equal(33, bearers.Length);
+        Assert.Equal(new[] { (7, 65, 22), (7, 1672, 8), (23, 441, 3) }, bearers
+            .GroupBy(t => (t.CategoryId, t.GroupId)).Select(g => (g.Key.CategoryId, g.Key.GroupId, g.Count()))
+            .OrderBy(g => g.CategoryId).ThenBy(g => g.GroupId));
+        Assert.All(bearers, t => Assert.True(Assert.Single(Shared.Data.TypeEffects(t).ToArray(),
+            e => e.EffectId == 6426).IsDefault));
+        Assert.Equal((EffectCoverageCategory.Runtime, EffectCoverageStatus.NoStaticAttributeEffect, 30),
+            (entry.Category, entry.Status, entry.TypeIds.Count));
+        Assert.Equal(bearers.Where(t => t.Published).Select(t => t.TypeId), entry.TypeIds);
+        Assert.Contains("paired Starbase/civilian captures remain unsupported", entry.Reason);
+        Assert.Contains("no Abyssal values are certified", entry.Reason);
+        Assert.Contains("recipient movement", entry.Reason);
+        foreach (var id in new[] { 1410, 1921, 4485, 3174 })
+            Assert.Equal(EffectCoverageCategory.Generic,
+                EffectCoverage.Classify(Shared.Data, Shared.Data.Effect(id), out _));
+    }
+
+    [Fact]
     public void StructureAttackBoundaryRetainsPublishedBearersAndCaptureLimitation()
     {
         var effect = Shared.Data.Effect(1199);
