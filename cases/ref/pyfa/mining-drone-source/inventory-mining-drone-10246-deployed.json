@@ -1,0 +1,21 @@
+{
+  "input": {
+    "id": "inventory-mining-drone-10246-deployed",
+    "source": "issue #176 fitted drone source; no extraction",
+    "eft": "[Vexor, Mining source control]\nMining Drone I x1",
+    "skills": "all5",
+    "droneActive": {
+      "drone:0": 1
+    }
+  },
+  "dispatch": [
+    {
+      "effectId": 17,
+      "handler": "Effect17.handler",
+      "context": [
+        "drone"
+      ],
+      "typeId": 10246
+    }
+  ]
+}

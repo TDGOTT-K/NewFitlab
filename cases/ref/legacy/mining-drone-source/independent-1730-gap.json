@@ -1,0 +1,58 @@
+[
+  {
+    "case": "inventory-mining-drone-90614-stowed",
+    "attribute": 64,
+    "independentEffect": 1730,
+    "pyfa": 1.98,
+    "legacy": 1.7999999999999998
+  },
+  {
+    "case": "inventory-mining-drone-90614-deployed",
+    "attribute": 64,
+    "independentEffect": 1730,
+    "pyfa": 1.98,
+    "legacy": 1.7999999999999998
+  },
+  {
+    "case": "inventory-mining-drone-90618-stowed",
+    "attribute": 64,
+    "independentEffect": 1730,
+    "pyfa": 5.775,
+    "legacy": 5.25
+  },
+  {
+    "case": "inventory-mining-drone-90618-deployed",
+    "attribute": 64,
+    "independentEffect": 1730,
+    "pyfa": 5.775,
+    "legacy": 5.25
+  },
+  {
+    "case": "inventory-mining-drone-90621-stowed",
+    "attribute": 64,
+    "independentEffect": 1730,
+    "pyfa": 2.475,
+    "legacy": 2.25
+  },
+  {
+    "case": "inventory-mining-drone-90621-deployed",
+    "attribute": 64,
+    "independentEffect": 1730,
+    "pyfa": 2.475,
+    "legacy": 2.25
+  },
+  {
+    "case": "inventory-mining-drone-90622-stowed",
+    "attribute": 64,
+    "independentEffect": 1730,
+    "pyfa": 2.475,
+    "legacy": 2.25
+  },
+  {
+    "case": "inventory-mining-drone-90622-deployed",
+    "attribute": 64,
+    "independentEffect": 1730,
+    "pyfa": 2.475,
+    "legacy": 2.25
+  }
+]

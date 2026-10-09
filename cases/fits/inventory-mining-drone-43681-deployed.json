@@ -1,0 +1,9 @@
+{
+  "id": "inventory-mining-drone-43681-deployed",
+  "source": "issue #176 fitted drone source; no extraction",
+  "eft": "[Rorqual, Mining source control]\n'Excavator' Ice Harvesting Drone x1",
+  "skills": "all5",
+  "droneActive": {
+    "drone:0": 1
+  }
+}

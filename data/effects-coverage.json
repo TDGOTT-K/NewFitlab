@@ -29991,9 +29991,9 @@
     }
   ],
   "counts": {
-    "implemented": 2107,
+    "implemented": 2108,
     "no static attribute effect": 62,
-    "unimplemented": 57
+    "unimplemented": 56
   },
   "effects": [
     {
@@ -33397,6 +33397,31 @@
         94067,
         95414,
         95556
+      ]
+    },
+    {
+      "effectId": 17,
+      "name": "mining",
+      "category": "handler",
+      "status": "implemented",
+      "reason": "fitted mining yield consumes drone 428 / 100 and eligible character 428 / 100; skill 6663 writes drone 428 instead of 77; independent 5030 reaches ore drones once; auto-decision #176 adopts Pyfa source yield; extraction/delivery remain runtime",
+      "typeIds": [
+        1202,
+        3218,
+        10246,
+        10250,
+        41030,
+        43681,
+        43694,
+        43699,
+        43700,
+        43701,
+        90614,
+        90618,
+        90621,
+        90622,
+        93143,
+        93145
       ]
     },
     {
@@ -79481,31 +79506,6 @@
         32245,
         33149,
         33867
-      ]
-    },
-    {
-      "effectId": 17,
-      "name": "mining",
-      "category": "runtime",
-      "status": "unimplemented",
-      "reason": "no static attribute implementation established for this runtime exclusion; Target category is excluded from static fitting",
-      "typeIds": [
-        1202,
-        3218,
-        10246,
-        10250,
-        41030,
-        43681,
-        43694,
-        43699,
-        43700,
-        43701,
-        90614,
-        90618,
-        90621,
-        90622,
-        93143,
-        93145
       ]
     },
     {
