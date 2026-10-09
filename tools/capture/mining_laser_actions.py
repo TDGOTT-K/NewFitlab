@@ -220,6 +220,23 @@ def capture(args, rows, types):
     print("Raw unchanged captures:", raw, flush=True)
 
 
+def legacy_pair(online, active, active_trace):
+    require(online["items"].keys() == active["items"].keys(), "Legacy paired item paths changed")
+    for path, attrs in online["items"].items():
+        current = active["items"][path]
+        require(attrs.keys() <= current.keys(), f"Legacy paired attributes removed: {path}")
+        extra = current.keys() - attrs.keys()
+        require(not extra or path == "high:0" and extra == {"763"},
+                f"Unexpected activation-only read: {path}/{sorted(extra)}")
+        if extra:
+            t = active_trace["attributes"]["module.eft-2/763"]
+            require(t["key"] == "module.eft-2/763" and t["origin"] == "declared_dogma_default"
+                    and t["baseValue"] == t["value"] == current["763"] == 0
+                    and not t["steps"] and not t["dependencies"], "Unchanged declared default763 read")
+        require(all(current[k] == v for k, v in attrs.items()), f"Legacy paired values changed: {path}")
+    require(online["stats"] == active["stats"], "Legacy paired statistics changed")
+
+
 def validate(rows):
     limitations = read(ROOT / f"cases/ref/legacy/{SOURCE}/dynamic-limitations.json")
     require(tuple(r["typeId"] for r in limitations) == DYNAMIC, "Complete explicit dynamic limitations")
@@ -260,15 +277,7 @@ def validate(rows):
             traces.append(a)
         require(refs[0][0]["items"] == refs[1][0]["items"] and
                 refs[0][0]["stats"] == refs[1][0]["stats"], "Pyfa paired attributes/statistics changed")
-        online, active = refs[0][1], refs[1][1]
-        extra = active["items"]["high:0"].keys() - online["items"]["high:0"].keys()
-        require(extra <= {"763"}, "Unexpected activation-only read")
-        if extra:
-            t = traces[1]["attributes"]["module.eft-2/763"]
-            require(t["origin"] == "declared_dogma_default" and t["baseValue"] == t["value"] == 0
-                    and not t["steps"] and not t["dependencies"], "Unchanged declared default read")
-        require(all(active["items"][path][k] == v for path, attrs in online["items"].items()
-                    for k, v in attrs.items()) and online["stats"] == active["stats"], "Legacy pair changed")
+        legacy_pair(refs[0][1], refs[1][1], traces[1])
         print("Validated genuine source pair", family, flush=True)
 
 
