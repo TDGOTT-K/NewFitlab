@@ -18,7 +18,9 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[2]
 COMMIT = "53ac75391ce1673a2fb591e676a351d10ef51c26"
-PYFA_SHA = "72dc648184c57a9b89338ab4139c9c083645a0c81e78e39a12ab85a27d324944"
+spec = importlib.util.spec_from_file_location("pyfa_source_audit", Path(__file__).with_name("pyfa_source_audit.py"))
+pyfa_source = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(pyfa_source)
 GROUP_COUNTS = {311: 2, 363: 2, 365: 44, 397: 16, 413: 4, 414: 3, 417: 11, 418: 1,
                 426: 18, 430: 31, 439: 12, 440: 3, 441: 3, 443: 6, 444: 4, 449: 18,
                 471: 2, 473: 1, 480: 2, 709: 1, 837: 5, 840: 1, 877: 1, 1212: 1}
@@ -67,19 +69,7 @@ def sde_audit(path):
 
 
 def pyfa_audit(args, bearers):
-    archive_path = args.pyfa.parent / "pyfa-v2.68.0.zip"
-    require(hashlib.sha256(archive_path.read_bytes()).hexdigest() == PYFA_SHA, "Pinned Pyfa source archive")
-    with zipfile.ZipFile(archive_path) as archive:
-        expected = set()
-        for entry in archive.infolist():
-            if entry.is_dir():
-                continue
-            relative = entry.filename.removeprefix("Pyfa-2.68.0/")
-            expected.add(relative)
-            require((args.pyfa / relative).read_bytes() == archive.read(entry), f"Modified Pyfa: {relative}")
-    actual = {p.relative_to(args.pyfa).as_posix() for p in args.pyfa.rglob("*") if p.is_file()
-              and "__pycache__" not in p.parts}
-    require(actual == expected, "Unexpected additional Pyfa source files")
+    pyfa_source.verify(args.pyfa)
     for path in args.pyfa.rglob("*.py"):
         text = path.read_text(encoding="utf-8-sig")
         require(not any(name in text for name in ("Effect901", "StructureOnline", "onlineForStructures")),

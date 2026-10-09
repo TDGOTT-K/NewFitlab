@@ -18,7 +18,9 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[2]
 COMMIT = "53ac75391ce1673a2fb591e676a351d10ef51c26"
-PYFA_SHA = "72dc648184c57a9b89338ab4139c9c083645a0c81e78e39a12ab85a27d324944"
+spec = importlib.util.spec_from_file_location("pyfa_source_audit", Path(__file__).with_name("pyfa_source_audit.py"))
+pyfa_source = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(pyfa_source)
 FAMILIES = {
     426: (16631, 16688, 16689, 17770, 17771, 17772, 27554, 27556, 27557, 27559,
           27644, 27646, 27647, 27649, 27650, 27652, 27653, 27655),
@@ -77,13 +79,7 @@ def sde_audit(path):
 
 
 def pyfa_audit(args, bearers):
-    archive_path = args.pyfa.parent / "pyfa-v2.68.0.zip"
-    require(hashlib.sha256(archive_path.read_bytes()).hexdigest() == PYFA_SHA, "Pinned Pyfa archive")
-    with zipfile.ZipFile(archive_path) as archive:
-        for entry in archive.infolist():
-            if not entry.is_dir():
-                relative = entry.filename.removeprefix("Pyfa-2.68.0/")
-                require((args.pyfa / relative).read_bytes() == archive.read(entry), f"Modified Pyfa: {relative}")
+    pyfa_source.verify(args.pyfa)
     source = (args.pyfa / "eos/effects.py").read_text(encoding="utf-8")
     require(not any(isinstance(n, ast.ClassDef) and n.name == "Effect1086" for n in ast.parse(source).body),
             "Pyfa now implements Effect1086; reopen the static boundary")
