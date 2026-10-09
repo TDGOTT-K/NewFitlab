@@ -4,6 +4,7 @@ using NEngine.Rules.Eve.Combat.Cycles;
 using NEngine.Rules.Eve.Combat.Defense;
 using NEngine.Rules.Eve.Combat.Space;
 using NEngine.Rules.Eve.Combat.Targeting;
+using NEngine.Rules.Eve.Combat.Missiles;
 
 namespace NEngine.Rules.Eve.Combat.Turrets;
 
@@ -61,6 +62,7 @@ internal sealed partial class TurretModule(CombatDefinition definition) : ISimul
     private TargetingApi targeting = null!;
     private CapacitorCommands capacitorCommands = null!;
     private DefenseCommands defenseCommands = null!;
+    private MissileCommands? missileCommands;
 
     public void Initialize(ModuleContext context)
     {
@@ -68,7 +70,7 @@ internal sealed partial class TurretModule(CombatDefinition definition) : ISimul
         for (var m = 0; m < definition.Modules.Length; m++)
         {
             ref readonly var module = ref definition.Modules[m];
-            if (module.Kind != ModuleKind.Turret) continue;
+            if (module.Kind is not (ModuleKind.Turret or ModuleKind.Missile)) continue;
             var entity = definition.Module(m);
             rows.Write(entity, new TurretRow(module.Active, module.Target, 0, ModuleCycle.NoTime, 0,
                 module.Ammo, module.ReloadReserve, 0, ModuleCycle.NoTime, 0));
@@ -86,6 +88,12 @@ internal sealed partial class TurretModule(CombatDefinition definition) : ISimul
         targeting = context.Api<TargetingApi>(EveModules.Id(EveModule.Targeting));
         capacitorCommands = CapacitorCommands.Bind(context);
         defenseCommands = DefenseCommands.Bind(context);
+        for (var i = 0; i < definition.Modules.Length; i++)
+            if (definition.Modules[i].Kind == ModuleKind.Missile)
+            {
+                missileCommands = MissileCommands.Bind(context);
+                break;
+            }
     }
 
     public void Handle(in ScheduledEvent item, ModuleContext context)

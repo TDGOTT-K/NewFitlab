@@ -5,6 +5,7 @@ using NEngine.Rules.Eve.Combat.Capacitor;
 using NEngine.Rules.Eve.Combat.Defense;
 using NEngine.Rules.Eve.Combat.Repairs;
 using NEngine.Rules.Eve.Combat.Turrets;
+using NEngine.Rules.Eve.Combat.Missiles;
 using NEngine.Data;
 
 namespace NEngine.Host;
@@ -54,12 +55,14 @@ public static class CombatCaseRunner
                 var module = definition.Modules[i];
                 var path = prefix + "modules/" + definition.Ships[module.Ship].Id + "/" + module.Id + "/";
                 var entity = definition.Module(i);
-                if (module.Kind == ModuleKind.Turret)
+                if (module.Kind is ModuleKind.Turret or ModuleKind.Missile)
                 {
                     var row = turrets.Read(entity);
                     result[path + "activations"] = row.Activations;
                     result[path + "ammo"] = row.Ammo;
                     result[path + "readyAtUs"] = row.ReadyAtUs;
+                    if (module.Kind == ModuleKind.Missile)
+                        CombatMissileObservations.Project(simulation, entity, module.Missile!, path, result);
                 }
                 else
                 {

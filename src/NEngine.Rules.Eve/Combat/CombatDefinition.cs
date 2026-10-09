@@ -15,17 +15,19 @@ public sealed class CombatDefinition
     private readonly ShipDefinition[] ships;
     private readonly FittedModule[] modules;
 
-    internal CombatDefinition(ulong seed, ShipDefinition[] ships, FittedModule[] modules)
+    internal CombatDefinition(ulong seed, ShipDefinition[] ships, FittedModule[] modules, int missileCapacity = 0)
     {
         Seed = seed;
         this.ships = ships;
         this.modules = modules;
+        MissileCapacity = missileCapacity;
     }
 
     public ulong Seed { get; }
     public ReadOnlySpan<ShipDefinition> Ships => ships;
     public ReadOnlySpan<FittedModule> Modules => modules;
     public int EntityCount => Ships.Length + Modules.Length;
+    public int MissileCapacity { get; }
     public EntityId Ship(int ordinal) => new(ordinal, 0);
     public EntityId Module(int ordinal) => new(Ships.Length + ordinal, 0);
     public bool IsShip(EntityId entity) => entity.Index < Ships.Length;
@@ -85,20 +87,25 @@ public readonly record struct RechargeDefinition(double Capacity, double Recharg
 
 public readonly record struct LayerDefinition(double Capacity, double Hitpoints, DamageVector Resonances);
 
-public enum ModuleKind : byte { Turret, LocalRepair }
+public enum ModuleKind : byte { Turret, LocalRepair, Missile }
 
 /// <summary>
 /// One fitted module. Kind-specific fields are only read by the owning module. Values are the frozen
-/// engine's sampled capabilities (Capabilities.Abilities[id]) because no effects modify them in this slice.
+/// engine's sampled capabilities for C1/C2; C3 carries final fitted Pyfa charge parameters under #147.
 /// </summary>
 public readonly record struct FittedModule(
     string Id, int Ship, ModuleKind Kind, bool Active, int Target,
     double Damage, long CycleUs, double Range, double CapacitorCost,
     DamageVector Profile, double Tracking, double SignatureResolution, double Falloff,
     int Ammo, int AmmoPerActivation, int ReloadCapacity, long ReloadDurationUs, bool AutomaticReload,
-    int ReloadReserve, RepairLayer RepairLayer, double RepairAmount, bool RepairAtEnd, CompiledSampleKey? HitSample)
+    int ReloadReserve, RepairLayer RepairLayer, double RepairAmount, bool RepairAtEnd, CompiledSampleKey? HitSample,
+    MissileParameters? Missile = null)
 {
     public bool HasTarget => Target >= 0;
 }
 
 public enum RepairLayer : byte { Shield, Armor, Hull }
+
+/// <summary>Final fitted charge attributes: 37, 281/1000, 4, 70, 654, 653, 1353; ship ball radius 162.</summary>
+public sealed record MissileParameters(double MaxVelocity, double FlightSeconds, double Mass, double Agility,
+    double ExplosionRadius, double ExplosionVelocity, double ReductionFactor, double LaunchRadius = 0);
