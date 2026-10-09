@@ -66,6 +66,11 @@ public sealed class MissileCombatTests
             { Position = new(50, 0, 0) } : s).ToArray();
         var immediate = CombatCaseRunner.Run(inside with { Input = inside.Input with { Ships = ships } });
         Assert.Equal(900, immediate["0/ships/zeta/hull"]);
+        ships = ships.Select(s => s.Id == "zeta" ? s with { Position = Vec3.Zero } : s).ToArray();
+        var coincident = CombatCaseRunner.Run(inside with { Input = inside.Input with { Ships = ships } });
+        Assert.Equal(900, coincident["0/ships/zeta/hull"]);
+        Assert.Equal(1, coincident["0/events/MissileImpacted"]);
+        Assert.Equal(0, coincident["0/events/ActivationFailed"]);
     }
 
     [Fact]

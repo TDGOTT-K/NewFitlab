@@ -68,7 +68,8 @@ internal sealed partial class TurretModule
         if (!defense.InSpace(target)) return EveReason.TargetUnavailable;
         var lockFailure = targeting.Failure(ship, target);
         if (lockFailure != EveReason.None) return lockFailure;
-        return space.Distance(ship, target) == 0 ? EveReason.CoincidentGeometry : EveReason.None;
+        return module.Kind == ModuleKind.Turret && space.Distance(ship, target) == 0
+            ? EveReason.CoincidentGeometry : EveReason.None;
     }
 
     private TurretShot Shoot(in FittedModule module, EntityId ship, EntityId target, long activations)
