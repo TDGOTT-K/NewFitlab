@@ -89,6 +89,8 @@ def main():
                                  "hullFraction": 1, "capacitorFraction": 1,
                                  "supplies": {m["id"]: {"loaded": 100, "reserve": 0, "automaticReload": False}
                                               for m in fit["items"] if m.get("chargeTypeId") is not None}})
+            if "droneExperiment" in pilot:
+                participants[-1]["droneExperiment"] = pilot["droneExperiment"]
         times = config.get("observeAtUs", [0, 1000000, 4000000, 8000000, 12000000])
         horizon = max(1, (times[-1] + 999999) // 1000000)
         request = {"id": case_id, "seed": config.get("seed", 17),
@@ -97,6 +99,10 @@ def main():
         legacy.save(request_path, request)
         setup = {"locks": config["locks"], "observeAtUs": times}
         version = config.get("schemaVersion", 1)
+        if version == 4:
+            setup["schemaVersion"] = version
+            setup["recallAtUs"] = config["recallAtUs"]
+            setup["droneFits"] = {p["id"]: p["eft"] for p in config["pilots"] if "droneExperiment" in p}
         if version == 2:
             setup["schemaVersion"] = version
             setup["motionFits"] = {p["id"]: p["eft"] for p in config["pilots"] if "velocity" in p}

@@ -1,5 +1,18 @@
 [
   {
+    "id": "combat-drone-lifecycle", "group": "C4 fitted combat drone lifecycle", "schemaVersion": 4,
+    "observeAtUs": [0, 1000000, 2000000, 4000000, 8000000, 12000000, 20000000, 24000000, 30000000, 40000000],
+    "recallAtUs": 20000000,
+    "locks": { "alpha": ["zeta"], "zeta": [] },
+    "pilots": [
+      { "id": "alpha", "x": 0, "shield": 1, "armor": 1,
+        "eft": "[Tristan, C4 fitted drone]\nHobgoblin II x1\n",
+        "droneExperiment": { "policy": "scripted-two-speed-live-carrier-v2", "lockDurationSeconds": 1,
+          "acquisitionRangeMeters": 60000, "dockRangeMeters": 100, "dockRelativeSpeedMetersPerSecond": 100 } },
+      { "id": "zeta", "x": 6000, "shield": 1, "armor": 1, "eft": "[Rifter, C4 inert target]\n" }
+    ]
+  },
+  {
     "id": "combat-firing-range", "group": "single-ship firing range",
     "locks": { "alpha": ["zeta"], "zeta": [] },
     "pilots": [

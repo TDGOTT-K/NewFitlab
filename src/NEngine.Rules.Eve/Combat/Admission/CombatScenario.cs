@@ -1,5 +1,6 @@
 using NEngine.Dogma.Fit;
 using NEngine.Rules.Eve.Combat;
+using NEngine.Rules.Eve.Combat.Drones;
 
 namespace NEngine.Rules.Eve.Combat.Admission;
 
@@ -15,7 +16,7 @@ public sealed record CombatShipInput(
     double CapacitorCapacity, double CapacitorRechargeSeconds, double Capacitor,
     double ShieldRechargeSeconds, CombatLayerInput Shield, CombatLayerInput Armor, CombatLayerInput Hull,
     IReadOnlyList<string> LockedTargets, IReadOnlyList<CombatModuleInput> Modules,
-    CombatMotionInput? Motion = null);
+    CombatMotionInput? Motion = null, CompiledFit? DroneFit = null, CombatDroneInput? Drone = null);
 
 /// <summary>Compiled fitting and desired velocity as a fraction of settled maximum speed.
 /// A zero vector brakes; a unit vector requests full speed in that direction.</summary>
