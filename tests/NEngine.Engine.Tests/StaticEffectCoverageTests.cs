@@ -194,6 +194,54 @@ public sealed class StaticEffectCoverageTests
     }
 
     [Fact]
+    public void SnowBallLaunchingIsNoStaticAcrossItsCompleteBearerInventory()
+    {
+        var entry = Assert.Single(EffectCoverage.Generate(Shared.Data), e => e.EffectId == 2413);
+        Assert.Equal((EffectCoverageCategory.Runtime, EffectCoverageStatus.NoStaticAttributeEffect, 42),
+            (entry.Category, entry.Status, entry.TypeIds.Count));
+        Assert.Contains(47300, entry.TypeIds);
+        Assert.Contains(47301, entry.TypeIds);
+        Assert.DoesNotContain(24608, entry.TypeIds);
+        int[] ordinary = [32993, 32994, 32995, 33571, 33572, 33573, 44110, 44260, 44261, 44262,
+            44263, 44264, 44265, 44266, 44267, 44268, 44269, 44270, 44271, 44272, 47264, 47302,
+            49991, 49992, 50138, 52219, 53343, 53461, 54564, 56745, 56944, 57149, 57150, 60905,
+            60939, 63165, 71755, 73408, 74386, 76963];
+        Assert.Equal(ordinary.Concat([47300, 47301]).Order(), entry.TypeIds);
+        var bearers = Shared.Data.Types.ToArray().Where(t => Shared.Data.TypeEffects(t).ToArray()
+            .Any(e => e.EffectId == 2413)).ToArray();
+        Assert.Equal(46, bearers.Length); // Scan without the inventory's published/category filters.
+        Assert.Equal(new[] { 24608, 30221, 33569, 74385 },
+            bearers.Where(t => !EffectCoverage.Includes(t)).Select(t => t.TypeId).Order());
+        Assert.All(bearers, t =>
+        {
+            Assert.True(Assert.Single(Shared.Data.TypeEffects(t).ToArray(), e => e.EffectId == 2413).IsDefault);
+            Assert.Contains(Shared.Data.TypeEffects(t).ToArray(), e => e.EffectId == 598 && !e.IsDefault);
+            Assert.True(Shared.Data.TryGetTypeAttribute(t, 204, out var speed) && speed == 1);
+            Assert.True(t.GroupId switch
+            {
+                500 => t.CategoryId == 8,
+                1976 => t.CategoryId == 8 && t.Published && t.TypeId is 47300 or 47301,
+                976 => t.CategoryId == 63 && t.Published,
+                _ => false,
+            });
+        });
+        Assert.Contains("42 published", entry.Reason);
+        Assert.Contains("unsupported Starbase/Upwell admission", entry.Reason);
+        Assert.Contains("effect 598 ammoSpeedMultiplier independently", entry.Reason);
+        Assert.Contains("medium confidence", entry.Reason);
+        Assert.Contains("legacy controls fail SDE_ATTRIBUTE_MISSING", entry.Reason);
+        var effect = Shared.Data.Effect(2413);
+        Assert.True(Shared.Data.Modifiers(effect).IsEmpty);
+        Assert.Equal((-1, -1, -1, -1, -1), (effect.DischargeAttributeId, effect.DurationAttributeId,
+            effect.RangeAttributeId, effect.FalloffAttributeId, effect.TrackingSpeedAttributeId));
+        Assert.Equal(EffectCoverageCategory.Generic,
+            EffectCoverage.Classify(Shared.Data, Shared.Data.Effect(598), out _));
+        var ammoSpeed = Assert.Single(Shared.Data.Modifiers(Shared.Data.Effect(598)).ToArray());
+        Assert.Equal((204, 51, NEngine.Data.ModifierDomain.Other, 4),
+            (ammoSpeed.ModifyingAttributeId, ammoSpeed.ModifiedAttributeId, ammoSpeed.Domain, ammoSpeed.Operation));
+    }
+
+    [Fact]
     public void ScopeIncludesAllPublishedTypesEvenWhenTheyHaveNoEffects()
     {
         int[] categories = [6, 7, 8, 18, 20, 23, 32, 65, 66];

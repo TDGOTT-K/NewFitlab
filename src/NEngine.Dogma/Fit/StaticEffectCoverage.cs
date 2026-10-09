@@ -332,6 +332,22 @@ public static class StaticEffectCoverage
                 + "is a limitation, not evidence of base or final values; firing lifecycle remains unimplemented";
             return EffectCoverageStatus.NoStaticAttributeEffect;
         }
+        // Auto-decision6071721551: complete bearer audit and step-5 evidence establish no static write.
+        if (effect.EffectId == 2413 && data.Modifiers(effect).IsEmpty)
+        {
+            reason = "SDE 3503375 snowBallLaunching has no modifierInfo or attribute bindings; all 42 "
+                + "published category-8 festival-charge bearers are audited alongside two unpublished "
+                + "charges and two expired special-edition charges; pinned Pyfa dispatches the missing "
+                + "effect through its empty fallback and frozen legacy has no static adapter; public "
+                + "festival documentation establishes no attribute write; decision6071721551 and 12.1 step 5 "
+                + "classify no-static at medium confidence, not successful reference coverage; ordinary loaded "
+                + "legacy controls fail SDE_ATTRIBUTE_MISSING (33571/114); the two category-8 "
+                + "structure charges require unsupported Starbase/Upwell admission and remain inventory "
+                + "limitations, not fabricated captures; effect 598 ammoSpeedMultiplier independently "
+                + "writes 204 -> 51 through the generic compiler; missile flight and launch lifecycle "
+                + "remain runtime behavior and #147 is unchanged";
+            return EffectCoverageStatus.NoStaticAttributeEffect;
+        }
         // Only explicit action-only exclusions establish absence of static attribute transformations.
         // Target/area/dungeon category alone says nothing about recipient attributes.
         if (effect.EffectId is 4 or 26 or 27 or 4936 or 5275 or 48 or 38 or 101 or 103 or 104 or 127
