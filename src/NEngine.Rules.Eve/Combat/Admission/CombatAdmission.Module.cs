@@ -14,28 +14,40 @@ public static partial class CombatAdmission
             return CombatAdmissionError.Value;
         var target = -1;
         var profile = default(DamageVector);
-        if (m.Kind == ModuleKind.Turret)
+        if ((m.Kind == ModuleKind.Missile) != (m.Missile is not null)) return CombatAdmissionError.Value;
+        if (m.Missile is { } flight && (!Positive(flight.MaxVelocity) || !Positive(flight.FlightSeconds)
+            || flight.FlightSeconds < 0.000001 || flight.FlightSeconds > 3600
+            || !Positive(flight.Mass) || !Positive(flight.Agility)
+            || !Positive(flight.Mass * flight.Agility / 1_000_000) || !Positive(flight.ExplosionRadius)
+            || !Positive(flight.ExplosionVelocity) || !Positive(flight.ReductionFactor)
+            || !NonNegative(flight.LaunchRadius)
+            || flight.FlightSeconds + flight.LaunchRadius / flight.MaxVelocity > 1e9
+            || !double.IsFinite(flight.MaxVelocity * (flight.FlightSeconds + 1) + flight.LaunchRadius)))
+            return CombatAdmissionError.Value;
+        if (m.Kind is ModuleKind.Turret or ModuleKind.Missile)
         {
             if (m.Target is null || !shipIndex.TryGetValue(m.Target, out target) || target == shipOrdinal)
                 return CombatAdmissionError.Target;
-            if (!NonNegative(m.Damage) || !Positive(m.Tracking) || !Positive(m.SignatureResolution)
-                || !NonNegative(m.Falloff) || !NormalizeProfile(m.Profile, out profile))
+            if (!NonNegative(m.Damage) || !NormalizeProfile(m.Profile, out profile)
+                || (m.Kind == ModuleKind.Turret && (!Positive(m.Tracking) || !Positive(m.SignatureResolution)
+                    || !NonNegative(m.Falloff))))
                 return CombatAdmissionError.Value;
-            // Frozen AmmunitionSystem/ReloadSystem definitions: a fitted turret always uses charges.
+            // Existing AmmunitionSystem/ReloadSystem contract: fitted turrets and launchers use charges.
             if (m.AmmoPerActivation <= 0 || m.Ammo < 0 || m.ReloadCapacity < m.AmmoPerActivation
                 || m.Ammo > m.ReloadCapacity || m.ReloadDurationUs <= 0 || m.ReloadReserve < 0)
                 return CombatAdmissionError.Ammunition;
         }
         else if (m.Target is not null || !Positive(m.RepairAmount) || m.Ammo != 0 || m.AmmoPerActivation != 0)
             return CombatAdmissionError.Value;
-        var key = m.Kind != ModuleKind.Turret ? null : SampleKeyCompiler.Compile([
-            new("domain", Text: TurretSampleDomain), new("seed", Unsigned: seed), new("source", Text: shipId),
+        var key = m.Kind == ModuleKind.LocalRepair ? null : SampleKeyCompiler.Compile([
+            new("domain", Text: m.Kind == ModuleKind.Turret ? TurretSampleDomain : "missile-lifetime-v1"),
+            new("seed", Unsigned: seed), new("source", Text: shipId),
             new("ability", Text: m.Id), new("target", Text: m.Target!),
         ], "ordinal");
         module = new FittedModule(m.Id, shipOrdinal, m.Kind, m.Active, target, m.Damage, m.CycleUs, m.Range,
             m.CapacitorCost, profile, m.Tracking, m.SignatureResolution, m.Falloff, m.Ammo, m.AmmoPerActivation,
             m.ReloadCapacity, m.ReloadDurationUs, m.AutomaticReload, m.ReloadReserve, m.RepairLayer, m.RepairAmount,
-            m.RepairAtEnd, key);
+            m.RepairAtEnd, key, m.Missile);
         return CombatAdmissionError.None;
     }
 

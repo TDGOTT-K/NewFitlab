@@ -74,7 +74,10 @@ foreach (var c in CombatCases.Run(root, only, comparer))
     clusters.Collect(outcome.Mismatches, c.Id);
     disputeClusters.Collect(outcome.Disputes, c.Id);
     foreach (var (source, (agree, total)) in outcome.Agreement)
-        agreement[source] = (agreement[source].Agree + agree, agreement[source].Total + total);
+    {
+        var previous = agreement.GetValueOrDefault(source);
+        agreement[source] = (previous.Agree + agree, previous.Total + total);
+    }
     if (only is not null)
         foreach (var finding in outcome.Mismatches) Console.WriteLine("  MISMATCH " + finding.Detail);
 }

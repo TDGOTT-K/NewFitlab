@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 3,
+  "id": "combat-missile-large-fast",
+  "group": "C3 large-fast",
+  "ruleset": "eve-sde-3503375-combat-slice-v1",
+  "partition": 0,
+  "input": {
+    "seed": 17,
+    "ships": [
+      {
+        "id": "alpha",
+        "team": "alpha",
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "velocity": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "signatureRadius": 100,
+        "lockRange": 1000000,
+        "damageTakenMultiplier": 1,
+        "capacitorCapacity": 0,
+        "capacitorRechargeSeconds": 100,
+        "capacitor": 0,
+        "shieldRechargeSeconds": 100,
+        "shield": {
+          "capacity": 0,
+          "hitpoints": 0,
+          "resonances": {
+            "em": 1,
+            "explosive": 1,
+            "kinetic": 1,
+            "thermal": 1
+          }
+        },
+        "armor": {
+          "capacity": 0,
+          "hitpoints": 0,
+          "resonances": {
+            "em": 1,
+            "explosive": 1,
+            "kinetic": 1,
+            "thermal": 1
+          }
+        },
+        "hull": {
+          "capacity": 1000,
+          "hitpoints": 1000,
+          "resonances": {
+            "em": 1,
+            "explosive": 1,
+            "kinetic": 1,
+            "thermal": 1
+          }
+        },
+        "lockedTargets": [
+          "zeta"
+        ],
+        "modules": [
+          {
+            "id": "launcher",
+            "kind": "missile",
+            "active": true,
+            "target": "zeta",
+            "damage": 100,
+            "cycleUs": 60000000,
+            "range": 1000000,
+            "capacitorCost": 0,
+            "profile": {
+              "em": 0,
+              "explosive": 0,
+              "kinetic": 1,
+              "thermal": 0
+            },
+            "ammo": 1,
+            "ammoPerActivation": 1,
+            "reloadCapacity": 1,
+            "reloadDurationUs": 1000000,
+            "missile": {
+              "maxVelocity": 4050.0,
+              "flightSeconds": 10.8,
+              "mass": 1500.0,
+              "agility": 5.22012569356,
+              "explosionRadius": 303.75,
+              "explosionVelocity": 117.0,
+              "reductionFactor": 0.944,
+              "launchRadius": 250.0
+            }
+          }
+        ]
+      },
+      {
+        "id": "zeta",
+        "team": "zeta",
+        "position": {
+          "x": 6000,
+          "y": 0,
+          "z": 0
+        },
+        "velocity": {
+          "x": 456.25,
+          "y": 0,
+          "z": 0
+        },
+        "signatureRadius": 1000,
+        "lockRange": 1000000,
+        "damageTakenMultiplier": 1,
+        "capacitorCapacity": 0,
+        "capacitorRechargeSeconds": 100,
+        "capacitor": 0,
+        "shieldRechargeSeconds": 100,
+        "shield": {
+          "capacity": 0,
+          "hitpoints": 0,
+          "resonances": {
+            "em": 1,
+            "explosive": 1,
+            "kinetic": 1,
+            "thermal": 1
+          }
+        },
+        "armor": {
+          "capacity": 0,
+          "hitpoints": 0,
+          "resonances": {
+            "em": 1,
+            "explosive": 1,
+            "kinetic": 1,
+            "thermal": 1
+          }
+        },
+        "hull": {
+          "capacity": 1000,
+          "hitpoints": 1000,
+          "resonances": {
+            "em": 1,
+            "explosive": 1,
+            "kinetic": 1,
+            "thermal": 1
+          }
+        },
+        "lockedTargets": [],
+        "modules": [],
+        "motionEft": "[Rifter, C3 constant-speed target]\n",
+        "motionThrust": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        }
+      }
+    ]
+  },
+  "observeAtUs": [
+    0,
+    1000000,
+    2000000,
+    3000000,
+    4000000,
+    5000000,
+    6000000,
+    7000000,
+    8000000,
+    9000000,
+    10000000,
+    11000000,
+    12000000
+  ],
+  "sources": [
+    "https://github.com/TDGOTT-K/NewFitlab/issues/147#issuecomment-6073938996",
+    "https://github.com/TDGOTT-K/NewFitlab/issues/147#issuecomment-6078180121",
+    "https://github.com/pyfa-org/Pyfa/blob/075d5c4585b48de6401cb52f74c679c6f994cf19/eos/saveddata/module.py#L327-L371",
+    "https://github.com/pyfa-org/Pyfa/blob/075d5c4585b48de6401cb52f74c679c6f994cf19/graphs/data/fitApplicationProfile/calc/launcher.py#L32-L62",
+    "https://wiki.eveuniversity.org/index.php?title=Missile_mechanics&oldid=224314"
+  ]
+}

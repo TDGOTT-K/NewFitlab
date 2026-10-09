@@ -32,6 +32,11 @@ public enum EveEvent
     DamageRequested,
     DamageAdjusted,
     LayeredDamageResolved,
+    MissileLaunched,
+    MissileAdvanced,
+    MissileImpacted,
+    MissileExpired,
+    MissileApplicationResolved,
 }
 
 /// <summary>Reason codes carried by events; text is the frozen literal (<see cref="EveReasonText"/>).</summary>
