@@ -1,0 +1,9 @@
+{
+  "id": "inventory-energy-37628-active",
+  "source": "issue #153 fitted energy source; no recipient",
+  "eft": "[Raven, S2 source control]\nCorpus C-Type Heavy Energy Neutralizer",
+  "skills": "all5",
+  "states": {
+    "high:0": "active"
+  }
+}

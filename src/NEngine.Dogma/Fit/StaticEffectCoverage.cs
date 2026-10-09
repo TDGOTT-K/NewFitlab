@@ -150,6 +150,23 @@ public static class StaticEffectCoverage
                 + "recipient HP restoration, range application and repair lifecycle remain unimplemented C8";
             return EffectCoverageStatus.NoStaticAttributeEffect;
         }
+        // 自动判定 #153: literal fitted activation cost and assumed NOS credit are distinct.
+        // Whole pinned families and unchanged native source handlers, including bound mutations, are audited.
+        if (effect.EffectId is 6197 or 6187)
+        {
+            reason = "SDE 3503375 has no modifierInfo; 6/73/54/2044/2045 bind fitted energy parameters; "
+                + "58 NOS / 57 neutralizer published default group68/71 modules include eight Abyssal outputs; "
+                + "complete 65/65 bearer audit and unchanged Pyfa Effect6197/6187 / legacy EveEnergy dispatch; "
+                + "genuine ordinary and native bound online/active controls retain canonical source parameters; "
+                + "Pyfa active NOS explicitly writes capacitorNeed=-powerTransferAmount as assumed credit; "
+                + "auto-decision #153 adopts actual fitted activation cost from SDE/legacy, preserves raw Pyfa "
+                + "evidence and excludes only that Pyfa source value through the existing comparison mechanism; "
+                + "independent generic skill/hull/rig/implant and overload3002 modifiers remain applied; "
+                + "neutralizer cost and drain capability remain separate, with no source write in Effect6187; "
+                + "target-dependent NOS success, credit/drain, distance/resistance and lifecycle remain "
+                + "unimplemented C6; this verdict does not establish runtime capacitor delivery";
+            return EffectCoverageStatus.NoStaticAttributeEffect;
+        }
         // #159: complete pinned records, genuine handlers and paired hull/skill source controls.
         if (effect.EffectId == 6184)
         {
