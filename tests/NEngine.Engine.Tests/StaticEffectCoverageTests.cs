@@ -125,6 +125,27 @@ public sealed class StaticEffectCoverageTests
     }
 
     [Fact]
+    public void SnowBallLaunchingIsNoStaticAcrossItsCompleteBearerInventory()
+    {
+        var entry = Assert.Single(EffectCoverage.Generate(Shared.Data), e => e.EffectId == 2413);
+        Assert.Equal((EffectCoverageCategory.Runtime, EffectCoverageStatus.NoStaticAttributeEffect, 42),
+            (entry.Category, entry.Status, entry.TypeIds.Count));
+        Assert.Contains(47300, entry.TypeIds);
+        Assert.Contains(47301, entry.TypeIds);
+        Assert.DoesNotContain(24608, entry.TypeIds);
+        Assert.Contains("42 published", entry.Reason);
+        Assert.Contains("unsupported Starbase/Upwell admission", entry.Reason);
+        Assert.Contains("effect 598 ammoSpeedMultiplier independently", entry.Reason);
+        var effect = Shared.Data.Effect(2413);
+        Assert.True(Shared.Data.Modifiers(effect).IsEmpty);
+        Assert.Equal(EffectCoverageCategory.Generic,
+            EffectCoverage.Classify(Shared.Data, Shared.Data.Effect(598), out _));
+        var ammoSpeed = Assert.Single(Shared.Data.Modifiers(Shared.Data.Effect(598)).ToArray());
+        Assert.Equal((204, 51, NEngine.Data.ModifierDomain.Other, 4),
+            (ammoSpeed.ModifyingAttributeId, ammoSpeed.ModifiedAttributeId, ammoSpeed.Domain, ammoSpeed.Operation));
+    }
+
+    [Fact]
     public void ScopeIncludesAllPublishedTypesEvenWhenTheyHaveNoEffects()
     {
         int[] categories = [6, 7, 8, 18, 20, 23, 32, 65, 66];
