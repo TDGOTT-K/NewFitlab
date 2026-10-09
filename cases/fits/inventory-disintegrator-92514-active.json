@@ -1,0 +1,9 @@
+{
+  "id": "inventory-disintegrator-92514-active",
+  "source": "issue #172 genuine loaded fitted-source control",
+  "eft": "[Zirnitra, Disintegrator source control]\nUltratidal Entropic Disintegrator II, Occult XL",
+  "skills": "all5",
+  "states": {
+    "high:0": "active"
+  }
+}

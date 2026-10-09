@@ -1,0 +1,21 @@
+{
+  "case": "inventory-disintegrator-47912-active",
+  "typeId": 47912,
+  "state": "active",
+  "handler": "Effect6995.handler",
+  "contexts": [
+    [
+      "module"
+    ]
+  ],
+  "sourceArchiveSha256": "72dc648184c57a9b89338ab4139c9c083645a0c81e78e39a12ab85a27d324944",
+  "generator": {
+    "tool": "pyfa",
+    "version": "v2.68.0",
+    "data": "3503375",
+    "reactiveArmorMode": "initial"
+  },
+  "falloff": 1.25,
+  "handlerReloadTimeMilliseconds": 1000,
+  "reloadTimeMilliseconds": 0.01
+}
