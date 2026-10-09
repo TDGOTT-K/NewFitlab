@@ -5,7 +5,7 @@ using NEngine.Data.Export;
 namespace NEngine.Dogma.Fit;
 
 /// <summary>S1 static attribute coverage, distinct from the compiler's runtime exclusions.</summary>
-public static class StaticEffectCoverage
+public static partial class StaticEffectCoverage
 {
     /// <summary>Pinned SDE category names; #136 scope decision, not gameplay admission rules.</summary>
     public static IReadOnlyList<EffectCoverageScope> Scope { get; } =
@@ -195,6 +195,7 @@ public static class StaticEffectCoverage
                 + "resistance, stacking, payment and lifecycle remain runtime for later C7";
             return EffectCoverageStatus.NoStaticAttributeEffect;
         }
+        if (effect.EffectId == 6690) return ClassifyRemoteWebifierEntity(out reason);
         // #155: ship controls establish source-only parameters; category-23 batteries remain uncapturable.
         if (effect.EffectId == 6470)
         {
@@ -332,8 +333,7 @@ public static class StaticEffectCoverage
             return EffectCoverageStatus.NoStaticAttributeEffect;
         }
         // #167 decision6072029371 uses current ARCHITECTURE 12.1 step 5, medium confidence.
-        // No static implementation exists in either reference; rejected POS probes are
-        // capture limitations, not paired controls or proof of fitted attribute values.
+        // Rejected POS probes are limitations, not paired controls or fitted-value evidence.
         if (effect.EffectId == 1199 && data.Modifiers(effect).IsEmpty)
         {
             reason = "SDE 3503375 targetAttackForStructures has no modifierInfo or expression; "
