@@ -254,6 +254,26 @@ public static class StaticEffectCoverage
                 + "through the generic compiler";
             return EffectCoverageStatus.NoStaticAttributeEffect;
         }
+        // #167 decision6072029371 uses current ARCHITECTURE 12.1 step 5, medium confidence.
+        // No static implementation exists in either reference; rejected POS probes are
+        // capture limitations, not paired controls or proof of fitted attribute values.
+        if (effect.EffectId == 1199 && data.Modifiers(effect).IsEmpty)
+        {
+            reason = "SDE 3503375 targetAttackForStructures has no modifierInfo or expression; "
+                + "6/51/54/158/160 bind attack parameters; complete 31-bearer audit finds "
+                + "30 published default category23/group430 mobile laser sentries and one unpublished bearer; "
+                + "no Module or Upwell bearer provides an alternative admitted control; "
+                + "Pyfa v2.68.0 has no Effect1199 and uses DummyEffect; frozen legacy has no 1199 "
+                + "handler/modifier path and rejects real Starbase fits before effect evaluation; "
+                + "public POS documentation describes attack, tower and ammunition inputs, "
+                + "not a static attribute write by 1199; decision6072029371/current 12.1 step5 "
+                + "classifies no-static at medium confidence; genuine control-tower/battery "
+                + "paired captures remain unsupported in both references, with no fitted values certified; "
+                + "installation/online 901/1022/1023, tower bonuses and crystal/ammunition effects "
+                + "remain separate, while targeting, "
+                + "damage and firing lifecycle remain runtime and unimplemented";
+            return EffectCoverageStatus.NoStaticAttributeEffect;
+        }
         // Auto-decision6071974091 (#165); tools/capture/projectile_entities_audit.py checks pinned routes.
         if (effect.EffectId == 1086 && data.Modifiers(effect).IsEmpty)
         {
