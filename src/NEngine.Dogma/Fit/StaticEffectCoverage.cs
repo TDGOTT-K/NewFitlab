@@ -137,6 +137,34 @@ public static class StaticEffectCoverage
                 + "unimplemented C7, and the source cycle is not a recipient jam duration";
             return EffectCoverageStatus.NoStaticAttributeEffect;
         }
+        // #168 decision6072063144: source fitting and recipient application are distinct.
+        // Current 12.1 step 5 covers families without admitted reference implementations;
+        // rejected Starbase/civilian probes are capture limits, not no-write measurements.
+        if (effect.EffectId == 6426)
+        {
+            reason = "SDE 3503375 remoteWebifierFalloff has no modifierInfo or expression; "
+                + "6/73/54/2044 bind source activation/range, not attribute writes; complete 33-bearer "
+                + "audit finds 30 published default references: 19 group65 webs (including civilian30328 "
+                + "and dynamic47702), eight group1672 grapplers and three category23/group441 batteries; "
+                + "three unpublished group65 bearers include15419 with separate target-write effect586; "
+                + "actual Pyfa v2.68.0 Effect6426 is active/projected, returns outside projected context "
+                + "and only writes recipient maxVelocity from final source speedFactor/range/falloff; "
+                + "frozen legacy EveEwar validates supported ship sources as outside_static_projection "
+                + "and reads final parameters without source edges, with separate runtime EWAR delivery; "
+                + "five genuine online/active ship pairs preserve common source attributes and statistics, "
+                + "including Huginn range, Vindicator strength, ordinary and officer grapplers; "
+                + "skill1410, hull1921/4485 and overload3174 independently modify source cost/range/strength; "
+                + "installation/online13/16/901/1022/1023 remain separate effects; "
+                + "both references reject Starbase fits, Pyfa rejects battery Module construction, "
+                + "and legacy rejects civilian30328 with EVE_EWAR_METADATA; paired Starbase/civilian "
+                + "captures remain unsupported, with no battery fitted values certified; "
+                + "plain EFT dynamic47702 lacks a bound mutated instance, so no Abyssal values are certified; "
+                + "public POS/EWAR documentation describes recipient speed/range, not a source write; "
+                + "decision6072063144/current 12.1 step5 establishes whole-effect static no-write "
+                + "at medium confidence without widening admission; recipient movement, range/falloff, "
+                + "resistance, stacking, payment and lifecycle remain runtime for later C7";
+            return EffectCoverageStatus.NoStaticAttributeEffect;
+        }
         // #155: ship controls establish source-only parameters; category-23 batteries remain uncapturable.
         if (effect.EffectId == 6470)
         {
