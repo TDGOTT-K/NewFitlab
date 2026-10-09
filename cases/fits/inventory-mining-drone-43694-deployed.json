@@ -1,0 +1,9 @@
+{
+  "id": "inventory-mining-drone-43694-deployed",
+  "source": "issue #176 fitted drone source; no extraction",
+  "eft": "[Vexor, Mining source control]\n'Augmented' Mining Drone x1",
+  "skills": "all5",
+  "droneActive": {
+    "drone:0": 1
+  }
+}
