@@ -1,0 +1,9 @@
+{
+  "id": "guidance-source-strength-rig-online",
+  "source": "#192 genuine fitted source controls; no recipient/runtime",
+  "eft": "[Rifter, guidance source]\nGuidance Disruptor II\nSmall Tracking Diagnostic Subroutines II\n",
+  "skills": "all5",
+  "states": {
+    "med:0": "online"
+  }
+}

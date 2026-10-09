@@ -1,0 +1,22 @@
+{
+  "input": {
+    "id": "guidance-source-5321-active",
+    "source": "#192 genuine fitted source controls; no recipient/runtime",
+    "eft": "[Rifter, guidance source]\nC-IR Compact Guidance Disruptor\n\n",
+    "skills": "all5",
+    "states": {
+      "med:0": "active"
+    }
+  },
+  "actualHandler": "Effect6423.handler",
+  "dispatch": [
+    {
+      "handler": "Effect6423.handler",
+      "typeId": 5321,
+      "context": [
+        "module"
+      ],
+      "state": 1
+    }
+  ]
+}

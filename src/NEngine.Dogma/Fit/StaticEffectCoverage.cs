@@ -83,7 +83,7 @@ public static partial class StaticEffectCoverage
                 + "remain unimplemented C7, with no static source write or admission expansion";
             return EffectCoverageStatus.NoStaticAttributeEffect;
         }
-
+        if (effect.EffectId == 6423) return GuidanceDisruptorStaticCoverage(out reason);
         foreach (var modifier in data.Modifiers(effect))
         {
             if (modifier.Func == ModifierFunc.EffectStopper) continue;

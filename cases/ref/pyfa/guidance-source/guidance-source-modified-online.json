@@ -1,0 +1,13 @@
+{
+  "input": {
+    "id": "guidance-source-modified-online",
+    "source": "#192 genuine fitted source controls; no recipient/runtime",
+    "eft": "[Crucifier, guidance source]\nGuidance Disruptor II, Missile Range Disruption Script\nSmall Tracking Diagnostic Subroutines I\nSmall Particle Dispersion Projector II\nZainou 'Gypsy' Weapon Disruption WD-903\nMid-grade Centurion Alpha\n",
+    "skills": "all5",
+    "states": {
+      "med:0": "online"
+    }
+  },
+  "actualHandler": "Effect6423.handler",
+  "dispatch": []
+}

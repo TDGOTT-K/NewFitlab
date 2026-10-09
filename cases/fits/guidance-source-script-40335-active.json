@@ -1,0 +1,9 @@
+{
+  "id": "guidance-source-script-40335-active",
+  "source": "#192 genuine fitted source controls; no recipient/runtime",
+  "eft": "[Rifter, guidance source]\nGuidance Disruptor II, Missile Precision Disruption Script\n\n",
+  "skills": "all5",
+  "states": {
+    "med:0": "active"
+  }
+}

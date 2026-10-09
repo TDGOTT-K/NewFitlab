@@ -1,0 +1,13 @@
+{
+  "input": {
+    "id": "guidance-source-hull-11190-online",
+    "source": "#192 genuine fitted source controls; no recipient/runtime",
+    "eft": "[Sentinel, guidance source]\nGuidance Disruptor II\n\n",
+    "skills": "all5",
+    "states": {
+      "med:0": "online"
+    }
+  },
+  "actualHandler": "Effect6423.handler",
+  "dispatch": []
+}
