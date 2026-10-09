@@ -1,0 +1,9 @@
+{
+  "id": "inventory-target-painter-monitor-active",
+  "source": "issue #186 fitted painter source; no recipient",
+  "eft": "[Monitor, Painter source control]\nTarget Painter II",
+  "skills": "all5",
+  "states": {
+    "med:0": "active"
+  }
+}

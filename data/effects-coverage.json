@@ -29992,8 +29992,8 @@
   ],
   "counts": {
     "implemented": 2107,
-    "no static attribute effect": 61,
-    "unimplemented": 58
+    "no static attribute effect": 62,
+    "unimplemented": 57
   },
   "effects": [
     {
@@ -78724,6 +78724,24 @@
       ]
     },
     {
+      "effectId": 6425,
+      "name": "remoteTargetPaintFalloff",
+      "category": "runtime",
+      "status": "no static attribute effect",
+      "reason": "SDE 3503375 remoteTargetPaintFalloff has no modifierInfo; 6/73/54/2044 bind source activation/range and 2138 identifies recipient resistance2114; nine published default group379 modules and one unpublished bearer have no official dynamic mapping; unchanged Pyfa Effect6425 returns in fitted module context and frozen legacy EveEwar validates/projects final source parameters without source writes; 19 genuine online/active pairs cover all published models, all nine source-bonus hulls, rig/implant/Centurion contributions, with a separate T2 overload control; independent generic effects 1370/1446/1450/1550/1551/2143/3439/3651/5019/5066/5129/5921/6567/6581/7047/7052/11382 and overload5758 supply source bonuses, not6425; auto-decision #186 retains legacy/SDE Monitor power/CPU precision while preserving Pyfa two-decimal presentation rounding; recipient signature/range/falloff/resistance, payment and lifecycle remain unimplemented C7",
+      "typeIds": [
+        12709,
+        19806,
+        19810,
+        19812,
+        19814,
+        21540,
+        31944,
+        32414,
+        84742
+      ]
+    },
+    {
       "effectId": 6426,
       "name": "remoteWebifierFalloff",
       "category": "runtime",
@@ -79543,24 +79561,6 @@
         22945,
         27778,
         27779
-      ]
-    },
-    {
-      "effectId": 6425,
-      "name": "remoteTargetPaintFalloff",
-      "category": "runtime",
-      "status": "unimplemented",
-      "reason": "no static attribute implementation established for this runtime exclusion; Target category is excluded from static fitting",
-      "typeIds": [
-        12709,
-        19806,
-        19810,
-        19812,
-        19814,
-        21540,
-        31944,
-        32414,
-        84742
       ]
     },
     {
