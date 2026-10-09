@@ -27,15 +27,13 @@ public static partial class CombatAdmission
             // This slice captures a stationary carrier; moving-carrier docking needs its own reference.
             if (ships[owner].Motion is not null) return CombatAdmissionError.UnsupportedMotion;
             if (p.RecallAtUs < 1_000_000 || p.RecallAtUs > 3_600_000_000 || p.RecallAtUs % 1_000_000 != 0
-                || !Positive(p.BandwidthMegabits) || !Positive(p.MaxSpeed) || !Positive(p.CruiseSpeed)
-                || !Positive(p.Mass) || !Positive(p.Inertia) || !Positive(p.Mass * p.Inertia / 1_000_000)
-                || !Positive(p.ChaseDistance) || !Positive(p.FlyRange) || !Positive(p.DockRange)
-                || !Positive(p.DockSpeed) || ships[i].Position != ships[owner].Position
+                || !Positive(p.BandwidthMegabits) || ships[i].Position != ships[owner].Position
                 || ships[i].Velocity != ships[owner].Velocity || ships[i].Modules[0].Target != p.Target)
                 return CombatAdmissionError.Value;
             var fit = ships[owner].DroneFit;
             if (fit?.Program is null) return CombatAdmissionError.Value;
-            foreach (var issue in fit.Evaluate().Issues)
+            var evaluated = fit.Evaluate();
+            foreach (var issue in evaluated.Issues)
                 if (issue.Severity == IssueSeverity.Error) return CombatAdmissionError.Value;
             var item = -1;
             foreach (var fitted in fit.Items)
@@ -58,7 +56,26 @@ public static partial class CombatAdmission
             var weapon = -1;
             for (var m = 0; m < modules.Count; m++)
                 if (modules[m].Ship == i) weapon = m;
-            drones[i] = new(owner, target, weapon, p);
+            if (weapon < 0 || !evaluated.Items.TryGetValue(fit.Items[item].Path!, out var droneAttributes))
+                return CombatAdmissionError.Value;
+            var damageProfile = new DamageVector(droneAttributes.GetValueOrDefault(114),
+                droneAttributes.GetValueOrDefault(116), droneAttributes.GetValueOrDefault(117),
+                droneAttributes.GetValueOrDefault(118));
+            var profileTotal = damageProfile.Em + damageProfile.Explosive + damageProfile.Kinetic
+                + damageProfile.Thermal;
+            damageProfile = new(damageProfile.Em / profileTotal, damageProfile.Explosive / profileTotal,
+                damageProfile.Kinetic / profileTotal, damageProfile.Thermal / profileTotal);
+            modules[weapon] = new(modules[weapon].Id, modules[weapon].Ship, ModuleKind.Turret,
+                modules[weapon].Active, modules[weapon].Target,
+                droneAttributes[64] * (droneAttributes.GetValueOrDefault(114)
+                    + droneAttributes.GetValueOrDefault(116) + droneAttributes.GetValueOrDefault(117)
+                    + droneAttributes.GetValueOrDefault(118)),
+                checked((long)(droneAttributes[51] * 1000)), droneAttributes[54], 0,
+                damageProfile,
+                droneAttributes[160], droneAttributes[620], droneAttributes[158], 0, 0, 0, 0, false, 0,
+                RepairLayer.Armor, 0, false, modules[weapon].HitSample);
+            drones[i] = new(owner, target, weapon, new(p.RecallAtUs, droneAttributes[37], droneAttributes[508],
+                droneAttributes[4], droneAttributes[70], droneAttributes[665], droneAttributes[416], p.FitPath));
         }
         location = "";
         return CombatAdmissionError.None;
