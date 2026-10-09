@@ -1,9 +1,0 @@
-{
-  "id": "inventory-energy-40664-active",
-  "source": "issue #153 fitted energy source; no recipient",
-  "eft": "[Revelation, S2 source control]\nDark Blood Capital Energy Neutralizer",
-  "skills": "all5",
-  "states": {
-    "high:0": "active"
-  }
-}
