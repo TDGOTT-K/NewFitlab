@@ -146,6 +146,31 @@ public sealed class StaticEffectCoverageTests
     }
 
     [Fact]
+    public void RemoteWebifierEntitySeparatesProjectedRecipientEffectFromOwnedDroneStaticCoverage()
+    {
+        var effect = Shared.Data.Effect(6690);
+        Assert.Equal(("remoteWebifierEntity", NEngine.Data.EffectCategory.Target, true, 6, 73, 54),
+            (Shared.Data.Name(effect), effect.Category, effect.IsOffensive, effect.DischargeAttributeId,
+                effect.DurationAttributeId, effect.RangeAttributeId));
+        Assert.True(Shared.Data.Modifiers(effect).IsEmpty);
+        int[] expected = [23536, 23729, 23731, 92033, 92034, 92035, 93963];
+        var bearers = Shared.Data.Types.ToArray().Where(t => Shared.Data.TypeEffects(t).ToArray()
+            .Any(e => e.EffectId == 6690)).OrderBy(t => t.TypeId).ToArray();
+        Assert.Equal(expected, bearers.Select(t => t.TypeId));
+        Assert.All(bearers, t => Assert.Equal((18, t.TypeId is >= 92033 and <= 92035 ? 100 : 641),
+            (t.CategoryId, t.GroupId)));
+        Assert.All(bearers, t => Assert.Equal(t.GroupId == 641,
+            Assert.Single(Shared.Data.TypeEffects(t).ToArray(), e => e.EffectId == 6690).IsDefault));
+        var entry = Assert.Single(EffectCoverage.Generate(Shared.Data), e => e.EffectId == 6690);
+        Assert.Equal((EffectCoverageCategory.Runtime, EffectCoverageStatus.NoStaticAttributeEffect, 7),
+            (entry.Category, entry.Status, entry.TypeIds.Count));
+        Assert.Equal(expected, entry.TypeIds);
+        foreach (var evidence in new[] { "projected context", "owned-drone dispatch selects passive effects",
+                     "outside_static_projection", "inactive_state", "6072729682" })
+            Assert.Contains(evidence, entry.Reason);
+    }
+
+    [Fact]
     public void StructureAttackBoundaryRetainsPublishedBearersAndCaptureLimitation()
     {
         var effect = Shared.Data.Effect(1199);
