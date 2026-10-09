@@ -58,6 +58,15 @@ public static partial class CombatAdmission
                 if (modules[m].Ship == i) weapon = m;
             if (weapon < 0 || !evaluated.Items.TryGetValue(fit.Items[item].Path!, out var droneAttributes))
                 return CombatAdmissionError.Value;
+            var maxSpeed = droneAttributes.GetValueOrDefault(37);
+            var cruiseSpeed = droneAttributes.GetValueOrDefault(508);
+            var mass = droneAttributes.GetValueOrDefault(4);
+            var inertia = droneAttributes.GetValueOrDefault(70);
+            var chaseDistance = droneAttributes.GetValueOrDefault(665);
+            var flyRange = droneAttributes.GetValueOrDefault(416);
+            if (!Positive(maxSpeed) || !Positive(cruiseSpeed) || !Positive(mass) || !Positive(inertia)
+                || !Positive(mass * inertia / 1_000_000) || !Positive(chaseDistance) || !Positive(flyRange))
+                return CombatAdmissionError.Value;
             var damageProfile = new DamageVector(droneAttributes.GetValueOrDefault(114),
                 droneAttributes.GetValueOrDefault(116), droneAttributes.GetValueOrDefault(117),
                 droneAttributes.GetValueOrDefault(118));
@@ -74,8 +83,8 @@ public static partial class CombatAdmission
                 damageProfile,
                 droneAttributes[160], droneAttributes[620], droneAttributes[158], 0, 0, 0, 0, false, 0,
                 RepairLayer.Armor, 0, false, modules[weapon].HitSample);
-            drones[i] = new(owner, target, weapon, new(p.RecallAtUs, droneAttributes[37], droneAttributes[508],
-                droneAttributes[4], droneAttributes[70], droneAttributes[665], droneAttributes[416], p.FitPath));
+            drones[i] = new(owner, target, weapon, new(p.RecallAtUs, maxSpeed, cruiseSpeed,
+                mass, inertia, chaseDistance, flyRange, p.FitPath));
         }
         location = "";
         return CombatAdmissionError.None;
