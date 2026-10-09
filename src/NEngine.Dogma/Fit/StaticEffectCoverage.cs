@@ -207,6 +207,23 @@ public static class StaticEffectCoverage
                 + "unimplemented; existing exclusions of unsupported total damage remain unchanged";
             return EffectCoverageStatus.NoStaticAttributeEffect;
         }
+        // Auto-decision #166: positively audited reload/action boundary, not missing-metadata inference.
+        // Incomplete dynamic EFT captures do not certify mutation values or runtime support.
+        if (effect.EffectId == 67)
+        {
+            reason = "SDE 3503375 miningLaser binds discharge 6, duration 73 and range 54; "
+                + "complete 42-bearer audit includes 34 published default group54/464/483/2004 modules; "
+                + "actual unchanged Pyfa Effect67 assigns only private reload metadata=1000 ms, "
+                + "while mining readouts consume final source attributes; frozen legacy "
+                + "EveStaticUtilityActivation/MiningModules validates source parameters without writes; "
+                + "27 genuine ordinary/crystal-loaded online/active pairs preserve fitted source values; "
+                + "separate effect1212, crystal, skill and hull modifiers remain applied; "
+                + "nine dynamic templates lack native bound instances in EFT and have no successful captures; "
+                + "approved decision6072004465 establishes the common source-static boundary, "
+                + "not mutation admission or values; reload, extraction, residue, critical output, "
+                + "payment and mining lifecycle remain runtime and unimplemented";
+            return EffectCoverageStatus.NoStaticAttributeEffect;
+        }
         // #182: all ten bearers, legal paired controls and both officially bound Abyssal families.
         if (effect.EffectId == 2726)
         {

@@ -1,0 +1,9 @@
+{
+  "id": "inventory-mining-laser-22923-active",
+  "source": "issue #166 fitted mining source; no extraction",
+  "eft": "[Venture, Mining source control]\n'Wild' Miner I",
+  "skills": "all5",
+  "states": {
+    "high:0": "active"
+  }
+}
