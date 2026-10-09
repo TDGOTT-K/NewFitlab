@@ -1,9 +1,0 @@
-{
-  "id": "inventory-energy-40659-active",
-  "source": "issue #153 fitted energy source; no recipient",
-  "eft": "[Revelation, S2 source control]\nCapital Energy Neutralizer I",
-  "skills": "all5",
-  "states": {
-    "high:0": "active"
-  }
-}

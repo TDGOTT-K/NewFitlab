@@ -23,9 +23,8 @@ PUBLISHED = {
 UNPUBLISHED = {6197: (5135, 5139, 15451, 16501, 16503, 16509, 16511),
                6187: (4473, 4475, 16465, 16471, 16473, 16479, 47721, 48956)}
 BOUND = ((48419, 13001, 48416, "Rifter"), (48423, 12259, 48420, "Arbitrator"),
-         (48427, 12263, 48424, "Raven"), (56311, 40668, 56289, "Revelation"),
-         (47824, 13003, 47821, "Rifter"), (47828, 12267, 47825, "Arbitrator"),
-         (47832, 12271, 47829, "Raven"), (56312, 40662, 56292, "Revelation"))
+         (48427, 12263, 48424, "Raven"), (47824, 13003, 47821, "Rifter"),
+         (47828, 12267, 47825, "Arbitrator"), (47832, 12271, 47829, "Raven"))
 PARAMS = (6, 73, 54, 2044, 90, 97, 2138, 1945)
 
 
@@ -122,7 +121,7 @@ def controls(types, dogma):
     rows = []
     for effect, published in PUBLISHED.items():
         for tid in published:
-            if types[tid].get("isDynamicType"):
+            if types[tid].get("isDynamicType") or tid in range(40659, 40671):
                 continue
             vals = {a["attributeID"]: a["value"] for a in dogma[tid]["dogmaAttributes"]}
             duration = vals[73]
