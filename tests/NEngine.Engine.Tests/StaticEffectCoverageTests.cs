@@ -310,6 +310,31 @@ public sealed class StaticEffectCoverageTests
     }
 
     [Fact]
+    public void EntityMissileBoundaryRetainsAllBearerFamiliesAndIndependentTowerBonuses()
+    {
+        var effect = Shared.Data.Effect(569);
+        Assert.Equal(("missileLaunchingForEntity", NEngine.Data.EffectCategory.Target, 506),
+            (Shared.Data.Name(effect), effect.Category, effect.DurationAttributeId));
+        Assert.True(Shared.Data.Modifiers(effect).IsEmpty);
+        var bearers = Shared.Data.Types.ToArray().Where(t => Shared.Data.TypeEffects(t).ToArray()
+            .Any(e => e.EffectId == 569)).ToArray();
+        Assert.Equal(1907, bearers.Length);
+        Assert.Equal(14, bearers.Count(t => t.Published));
+        Assert.Equal(179, bearers.Select(t => t.GroupId).Distinct().Count());
+        Assert.Equal(new[] { (2, 1), (11, 1894), (18, 1), (23, 11) }, bearers
+            .GroupBy(t => t.CategoryId).OrderBy(g => g.Key).Select(g => (g.Key, g.Count())));
+        var entry = Assert.Single(EffectCoverage.Generate(Shared.Data), e => e.EffectId == 569);
+        Assert.Equal((EffectCoverageCategory.Runtime, EffectCoverageStatus.NoStaticAttributeEffect),
+            (entry.Category, entry.Status));
+        Assert.Equal(new[] { 16696, 16697, 17773, 27560, 27562, 27638, 27640, 27641, 27643 }, entry.TypeIds);
+        Assert.Contains("6072289604", entry.Reason);
+        Assert.Contains("genuine paired captures remain unsupported", entry.Reason);
+        foreach (var id in new[] { 1203, 1210 })
+            Assert.Equal(EffectCoverageCategory.Generic,
+                EffectCoverage.Classify(Shared.Data, Shared.Data.Effect(id), out _));
+    }
+
+    [Fact]
     public void ScopeIncludesAllPublishedTypesEvenWhenTheyHaveNoEffects()
     {
         int[] categories = [6, 7, 8, 18, 20, 23, 32, 65, 66];
