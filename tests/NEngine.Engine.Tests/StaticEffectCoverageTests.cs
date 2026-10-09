@@ -63,7 +63,7 @@ public sealed class StaticEffectCoverageTests
     [InlineData(67, EffectCoverageStatus.NoStaticAttributeEffect)] // #166 evidenced reload/source boundary.
     [InlineData(6470, EffectCoverageStatus.NoStaticAttributeEffect)] // #155 ship controls; batteries uncapturable.
     [InlineData(5934, EffectCoverageStatus.NoStaticAttributeEffect)] // #170 native source evidence and decision.
-    [InlineData(1022, EffectCoverageStatus.Unimplemented)] // Starbase effect without static implementation.
+    [InlineData(1022, EffectCoverageStatus.NoStaticAttributeEffect)] // #149/150: step-5 Starbase boundary.
     public void StaticStatusUsesAttributeEvidence(int id, EffectCoverageStatus expected)
     {
         var effect = Shared.Data.Effect(id);
