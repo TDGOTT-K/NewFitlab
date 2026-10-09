@@ -7,6 +7,8 @@ using NEngine.Rules.Eve.Combat.Repairs;
 using NEngine.Rules.Eve.Combat.Turrets;
 using NEngine.Rules.Eve.Combat.Missiles;
 using NEngine.Data;
+using NEngine.Rules.Eve.Combat.Drones;
+using NEngine.Rules.Eve.Combat.Space;
 
 namespace NEngine.Host;
 
@@ -25,6 +27,8 @@ public static class CombatCaseRunner
         var capacitor = simulation.Api<CapacitorApi>(EveModules.Id(EveModule.Capacitor));
         var turrets = simulation.Api<TurretApi>(EveModules.Id(EveModule.Turrets));
         var repairs = simulation.Api<RepairApi>(EveModules.Id(EveModule.Repairs));
+        var drones = definition.HasDrones ? simulation.Api<DroneApi>(EveModules.Id(EveModule.Drones)) : null;
+        var space = simulation.Api<SpaceApi>(EveModules.Id(EveModule.Space));
         var result = new SortedDictionary<string, double>(StringComparer.Ordinal);
         var eventCounts = new Dictionary<string, int>(StringComparer.Ordinal);
         var shotCounts = new Dictionary<int, long>();
@@ -49,13 +53,26 @@ public static class CombatCaseRunner
                 result[path + "armor"] = hp.Armor;
                 result[path + "hull"] = hp.Hull;
                 result[path + "capacitor"] = capacitor.Amount(ship, time);
+                if (definition.HasDrones && definition.Drones[i] is not null)
+                {
+                    result[path + "drone/status"] = (int)drones!.Read(ship).Status;
+                    result[path + "drone/x"] = space.Read(ship).Position.X;
+                    result[path + "drone/vx"] = space.Read(ship).Velocity.X;
+                }
             }
             for (var i = 0; i < definition.Modules.Length; i++)
             {
                 var module = definition.Modules[i];
                 var path = prefix + "modules/" + definition.Ships[module.Ship].Id + "/" + module.Id + "/";
                 var entity = definition.Module(i);
-                if (module.Kind is ModuleKind.Turret or ModuleKind.Missile)
+                if (definition.HasDrones && definition.Drones[module.Ship] is not null)
+                {
+                    var row = drones!.Read(definition.Ship(module.Ship));
+                    result[path + "activations"] = row.Activations;
+                    result[path + "readyAtUs"] = row.ReadyAtUs;
+                    result[path + "ammo"] = 0;
+                }
+                else if (module.Kind is ModuleKind.Turret or ModuleKind.Missile)
                 {
                     var row = turrets.Read(entity);
                     result[path + "activations"] = row.Activations;

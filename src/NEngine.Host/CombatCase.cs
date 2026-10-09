@@ -5,6 +5,7 @@ using NEngine.Rules.Eve.Combat.Admission;
 using NEngine.Rules.Eve.Combat;
 using NEngine.Data;
 using NEngine.Dogma.Fit;
+using NEngine.Rules.Eve.Combat.Drones;
 
 namespace NEngine.Host;
 
@@ -36,7 +37,7 @@ public sealed record CombatCase(int SchemaVersion, string Id, string Group, stri
     {
         var result = JsonSerializer.Deserialize<CombatCase>(File.ReadAllText(path), JsonOptions)
             ?? throw new InvalidDataException("Missing combat scenario.");
-        if (result.SchemaVersion is not (1 or 2 or 3) || result.Ruleset != "eve-sde-3503375-combat-slice-v1"
+        if (result.SchemaVersion is not (1 or 2 or 3 or 4) || result.Ruleset != "eve-sde-3503375-combat-slice-v1"
             || result.Partition != 0 || result.Id != Path.GetFileNameWithoutExtension(path)
             || result.ObserveAtUs.Length == 0 || result.ObserveAtUs[0] != 0
             || (result.SchemaVersion == 2 && result.ObserveAtUs.Length != 1)
@@ -44,6 +45,8 @@ public sealed record CombatCase(int SchemaVersion, string Id, string Group, stri
             || (result.SchemaVersion < 3 && result.Input.Ships.Any(s =>
                 s.Modules.Any(m => m.Kind == ModuleKind.Missile) || s.MotionThrust is not null))
             || (result.SchemaVersion == 3 && result.Sources is not { Length: > 0 })
+            || (result.SchemaVersion < 4 && result.Input.Ships.Any(s => s.Drone is not null || s.DroneEft is not null))
+            || (result.SchemaVersion == 4 && !result.Input.Ships.Any(s => s.Drone is not null))
             || result.Input.Ships.Any(s => s.MotionThrust is not null && s.MotionEft is null)
             || result.ObserveAtUs.Zip(result.ObserveAtUs.Skip(1)).Any(p => p.First >= p.Second))
             throw new InvalidDataException("Invalid combat case envelope.");
@@ -61,12 +64,23 @@ public sealed record CombatCaseShip(string Id, string Team, Vec3 Position, Vec3 
     double SignatureRadius, double LockRange, double DamageTakenMultiplier,
     double CapacitorCapacity, double CapacitorRechargeSeconds, double Capacitor,
     double ShieldRechargeSeconds, CombatLayerInput Shield, CombatLayerInput Armor, CombatLayerInput Hull,
-    string[] LockedTargets, CombatModuleInput[] Modules, string? MotionEft = null, Vec3? MotionThrust = null)
+    string[] LockedTargets, CombatModuleInput[] Modules, string? MotionEft = null, Vec3? MotionThrust = null,
+    string? DroneEft = null, CombatDroneInput? Drone = null)
 {
     public CombatShipInput Input(StaticData? data = null) => new(
         Id, Team, Position, Velocity, SignatureRadius, LockRange,
         DamageTakenMultiplier, CapacitorCapacity, CapacitorRechargeSeconds, Capacitor, ShieldRechargeSeconds,
-        Shield, Armor, Hull, LockedTargets, Modules, Motion(data));
+        Shield, Armor, Hull, LockedTargets, Modules, Motion(data), DroneFit(data), Drone);
+
+    private CompiledFit? DroneFit(StaticData? data)
+    {
+        if (DroneEft is null) return null;
+        var parsed = Eft.Parse(data ?? throw new InvalidDataException("Drone fitting requires static data."),
+            DroneEft, SkillProfile.AllFive);
+        if (parsed.Fit is null || parsed.Errors.Count != 0)
+            throw new InvalidDataException(string.Join("; ", parsed.Errors));
+        return FitCompiler.Compile(data, parsed.Fit);
+    }
 
     private CombatMotionInput? Motion(StaticData? data)
     {

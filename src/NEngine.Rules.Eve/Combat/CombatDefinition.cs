@@ -1,6 +1,7 @@
 using NEngine.Kernel.Determinism;
 using NEngine.Kernel.Runtime;
 using NEngine.Rules.Eve.Combat.Space;
+using NEngine.Rules.Eve.Combat.Drones;
 
 namespace NEngine.Rules.Eve.Combat;
 
@@ -14,13 +15,16 @@ public sealed class CombatDefinition
 {
     private readonly ShipDefinition[] ships;
     private readonly FittedModule[] modules;
+    private readonly DroneDefinition?[] drones;
 
-    internal CombatDefinition(ulong seed, ShipDefinition[] ships, FittedModule[] modules, int missileCapacity = 0)
+    internal CombatDefinition(ulong seed, ShipDefinition[] ships, FittedModule[] modules, int missileCapacity = 0,
+        DroneDefinition?[]? drones = null)
     {
         Seed = seed;
         this.ships = ships;
         this.modules = modules;
         MissileCapacity = missileCapacity;
+        this.drones = drones ?? [];
     }
 
     public ulong Seed { get; }
@@ -28,6 +32,8 @@ public sealed class CombatDefinition
     public ReadOnlySpan<FittedModule> Modules => modules;
     public int EntityCount => Ships.Length + Modules.Length;
     public int MissileCapacity { get; }
+    public ReadOnlySpan<DroneDefinition?> Drones => drones;
+    public bool HasDrones => Drones.Length != 0;
     public EntityId Ship(int ordinal) => new(ordinal, 0);
     public EntityId Module(int ordinal) => new(Ships.Length + ordinal, 0);
     public bool IsShip(EntityId entity) => entity.Index < Ships.Length;

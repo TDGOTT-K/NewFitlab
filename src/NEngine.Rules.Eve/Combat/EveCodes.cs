@@ -37,6 +37,7 @@ public enum EveEvent
     MissileImpacted,
     MissileExpired,
     MissileApplicationResolved,
+    DroneStateChanged,
 }
 
 /// <summary>Reason codes carried by events; text is the frozen literal (<see cref="EveReasonText"/>).</summary>

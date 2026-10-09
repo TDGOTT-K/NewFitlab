@@ -105,6 +105,22 @@ avoid timing-dependent passive recharge; existing layer settlement is reused. Al
 groups, provenance validation, fixed-tolerance comparison and pinned snapshot/replay hashes in tests.
 Version 1/2 scenarios, event observations and genuine legacy captures are preserved byte for byte.
 
+C4 uses `schemaVersion: 4` for one fitted Hobgoblin II on a stationary Tristan, with a fixed Rifter target.
+The unchanged frozen engine supplies deploy, pursuit, attack, recall and docking observations; its
+`scripted-two-speed-live-carrier-v2` policy is adopted under section 12.1(3), confidence medium (#235).
+It is an explicit reference experiment, not server AI certification. `droneEft` compiles the carrier fit
+with All 5; `drone` identifies owner/target, recall time, final fitted motion/bandwidth parameters and explicit
+docking thresholds. All admitted drones launch and engage at time zero, acquire for one second, then recall
+at their declared whole-second time. Returning drones occupy bandwidth until docking. Admission sums the
+launch roster against fitted group quantities, final fitted hull bandwidth and character count;
+only group 100 combat drones apply.
+Motion-backed carriers are rejected: docking while the carrier moves needs a separate captured scenario.
+Version 4 retains version 1 counters and adds `DroneStateChanged`, plus each drone's status (0 bay, 1 deployed,
+2 returning), x position and x velocity at each observation. Attack cycles expose the usual module counters.
+Capture/validation use `tools/capture/combat/capture.py --case combat-drone-lifecycle [--validate]` and preserve
+the complete actual event stream. No existing scenario or reference is regenerated. Other drone families,
+dynamic deployment orders, drone damage/destruction, carrier loss and target switching remain outside this slice.
+
 ## 物品路径
 
 三方（Pyfa、旧引擎、新引擎）用同一套路径标识物品：
