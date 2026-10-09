@@ -30,6 +30,7 @@ jobs:
     env:
       DOTNET_CLI_TELEMETRY_OPTOUT: '1'
       DOTNET_NOLOGO: '1'
+      NUGET_PACKAGES: ${{ github.workspace }}/.cache/nuget/packages
     steps:
       - name: Reject untrusted execution
         if: runner.environment != 'self-hosted'
@@ -72,8 +73,10 @@ jobs:
       - name: Cache NuGet
         uses: actions/cache@v4
         with:
-          path: ~/.nuget/packages
-          key: nuget-${{ hashFiles('**/packages.lock.json') }}
+          # Keep cache entries workspace-relative; ~/.nuget/packages bakes the runner account into tar paths.
+          path: .cache/nuget/packages
+          # v2 invalidates archives created before the hosted/self-hosted path split.
+          key: nuget-v2-${{ runner.environment }}-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/packages.lock.json') }}
 
       - name: SDK
         run: python scripts/bootstrap.py
