@@ -73,8 +73,8 @@ def audit(args):
         for tid in UNPUBLISHED[effect]:
             bearers[str(tid)] = {"type": types[tid], "dogma": dogma[tid]}
         print(effect, "complete bearers", len(used), "published", len(published), row)
-    results = {r for r, *_ in BOUND}
-    require({t for p in PUBLISHED.values() for t in p if types[t].get("isDynamicType")} == results,
+    results = {t for p in PUBLISHED.values() for t in p if types[t].get("isDynamicType")}
+    require(results == {48419, 48423, 48427, 56311, 47824, 47828, 47832, 56312},
             "Eight complete dynamic output families")
     rules = {k: r for k, r in dynamic.items()
              if any(m["resultingType"] in results for m in r["inputOutputMapping"])}
