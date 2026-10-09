@@ -103,6 +103,7 @@ public static class EffectCoverage
         55 => "automatic targeting acquires combat targets at runtime",
         // #152: structure online lifecycle is distinct from static attribute transformations.
         901 => "structure online state, CPU/PG load, fuel and reinforcement require runtime structure logic",
+        1022 or 1023 => "Starbase anchoring/unanchoring requires runtime spatial and structure lifecycle state",
         3380 => "warp disruption sphere is a spatial runtime action",
         3793 => "probe launching is a runtime action",
         4921 or 6208 or 12126 => "micro jump movement is a runtime action",
