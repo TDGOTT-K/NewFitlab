@@ -76,8 +76,8 @@ internal sealed class DroneModule(CombatDefinition definition) : ISimulationModu
             context.Emit((int)EveEvent.DroneStateChanged, definition.Ship(drone.Owner), entity,
                 EntityId.None, (int)DroneStatus.Returning);
         }
-        if (row.Status == DroneStatus.Returning && (body.Position - owner.Position).Length() <= p.DockRange
-            && (body.Velocity - owner.Velocity).Length() <= p.DockSpeed)
+        if (row.Status == DroneStatus.Returning && (body.Position - owner.Position).Length() <= 100
+            && (body.Velocity - owner.Velocity).Length() <= 100)
         {
             row = row with { Status = DroneStatus.InBay, DesiredVelocity = Vec3.Zero };
             body = new(owner.Position, Vec3.Zero);

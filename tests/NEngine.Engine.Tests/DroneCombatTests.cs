@@ -111,4 +111,23 @@ public sealed class DroneCombatTests
         Assert.False(result.Accepted);
         Assert.Equal(CombatAdmissionError.UnsupportedMotion, result.Error);
     }
+
+    [Fact]
+    public void Caller_capability_mutations_do_not_change_compiled_drone_runtime()
+    {
+        var scenario = Case;
+        var prototype = scenario.Input.Ships.Single(s => s.Drone is not null);
+        var changed = prototype with
+        {
+            Drone = prototype.Drone! with { MaxSpeed = 1, DockSpeed = 1 },
+            Modules = [prototype.Modules[0] with { Damage = 1 }],
+        };
+        var ships = scenario.Input.Ships.Select(s => s.Id == prototype.Id ? changed : s).ToArray();
+        var result = CombatAdmission.Compile((scenario.Input with { Ships = ships }).Scenario(Shared.Data));
+        Assert.True(result.Accepted, result.Location);
+        var sim = new Simulation(result.Value!.Simulation);
+        sim.AdvanceTo(40000000);
+        Assert.Equal("7A1201C8F75EEF2543B1962306DB69D0A191B1BD9FE541AF534D4940AE58E051",
+            sim.StateHash());
+    }
 }
