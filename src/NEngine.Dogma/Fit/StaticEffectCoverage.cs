@@ -24,7 +24,6 @@ public static partial class StaticEffectCoverage
         new(66, "Structure Module", true, "S1 structure modules"),
         new(87, "Fighter", false, "section 5 historical inventory; not in the explicit S1 fitting class list"),
     ];
-
     public static EffectCoverageStatus Classify(StaticData data, in EffectDef effect,
         EffectCoverageCategory category, string detail, out string reason)
     {
