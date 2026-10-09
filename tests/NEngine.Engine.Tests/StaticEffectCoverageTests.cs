@@ -56,6 +56,7 @@ public sealed class StaticEffectCoverageTests
     [InlineData(6186, EffectCoverageStatus.NoStaticAttributeEffect)]
     [InlineData(39, EffectCoverageStatus.NoStaticAttributeEffect)] // #169 includes native Abyssal source captures.
     [InlineData(6428, EffectCoverageStatus.NoStaticAttributeEffect)] // #189 genuine whole-family source controls.
+    [InlineData(6470, EffectCoverageStatus.NoStaticAttributeEffect)] // #155 ship controls; batteries uncapturable.
     [InlineData(5934, EffectCoverageStatus.Unimplemented)] // Scrambler target writes are not part of #169.
     [InlineData(1022, EffectCoverageStatus.Unimplemented)] // Starbase effect without static implementation.
     public void StaticStatusUsesAttributeEvidence(int id, EffectCoverageStatus expected)
