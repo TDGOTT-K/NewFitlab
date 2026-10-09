@@ -126,7 +126,9 @@ def legacy_audit(args):
                               "projectileFiredForEntities|Recognized.*1086|Effect1086", COMMIT, "--",
                               "src/NEngine.Core", "src/NEngine.Cli"], capture_output=True)
     require(matches.returncode == 1, "Frozen legacy effect1086 handler search changed")
-    work = Path(tempfile.mkdtemp(prefix="projectile-entities-", dir=ROOT / "artifacts"))
+    artifacts = ROOT / "artifacts"
+    artifacts.mkdir(exist_ok=True)
+    work = Path(tempfile.mkdtemp(prefix="projectile-entities-", dir=artifacts))
     dotnet = args.legacy_root / ".tools/dotnet/dotnet.exe"
     env = dict(os.environ, DOTNET_ROOT=str(dotnet.parent), DOTNET_NOLOGO="1", DOTNET_CLI_TELEMETRY_OPTOUT="1")
     args.cli, args.commit = None, COMMIT
