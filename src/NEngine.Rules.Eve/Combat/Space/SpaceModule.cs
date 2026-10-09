@@ -46,11 +46,11 @@ internal sealed class SpaceModule(CombatDefinition definition) : ISimulationModu
     {
         rows = context.CreateTable(new SpaceCodec());
         var moving = false;
-        for (var i = 0; i < definition.Ships.Length; i++)
+        for (var i = 0; i < definition.BodyCount; i++)
         {
-            var ship = definition.Ships[i];
-            rows.Write(definition.Ship(i), new SpaceRow(ship.Position, ship.Velocity));
-            if (ship.Motion is not null) moving = true;
+            var body = definition.Body(i);
+            rows.Write(definition.BodyEntity(i), new SpaceRow(body.Position, body.Velocity));
+            if (definition.IsShip(definition.BodyEntity(i)) && body.Motion is not null) moving = true;
         }
         context.Publish(new SpaceApi(rows.View));
         if (!moving) return;
@@ -107,7 +107,7 @@ internal sealed class SpaceModule(CombatDefinition definition) : ISimulationModu
     {
         var control = controls.Read(ship);
         if (control.AnchorUs == nowUs) return;
-        var motion = definition.Ships[ship.Index].Motion!;
+        var motion = definition.Body(ship.Index).Motion!;
         var row = rows.Read(ship);
         if (row.Velocity != Vec3.Zero || control.Thrust != Vec3.Zero)
             rows.Write(ship, Motion.Advance(row, control.Thrust, attributes.Get(ship, motion.SpeedSlot),

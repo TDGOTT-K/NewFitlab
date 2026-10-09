@@ -51,6 +51,26 @@ public sealed class DroneCombatTests
         Assert.Equal(0, GC.GetAllocatedBytesForCurrentThread() - before);
     }
 
+    [Fact]
+    public void Deployed_drone_does_not_consume_hull_population_or_ship_entity_slots()
+    {
+        var scenario = Case.Input;
+        var carrier = scenario.Ships.Single(s => s.DroneEft is not null);
+        var target = scenario.Ships.Single(s => s.Id == "zeta");
+        var drone = scenario.Ships.Single(s => s.Drone is not null);
+        var hulls = new[] { carrier, target }.Concat(Enumerable.Range(0, 98).Select(i =>
+            target with { Id = "zeta.extra." + i.ToString("D2") })).ToArray();
+        var result = CombatAdmission.Compile((scenario with { Ships = hulls.Append(drone).ToArray() })
+            .Scenario(Shared.Data));
+        Assert.True(result.Accepted, result.Location);
+        var definition = result.Value!.Definition;
+        Assert.Equal(100, definition.Ships.Length);
+        Assert.Equal(1, definition.Drones.Length);
+        var droneEntity = definition.Drone(0);
+        Assert.False(definition.IsShip(droneEntity));
+        Assert.True(definition.IsDrone(droneEntity));
+    }
+
     [Theory]
     [InlineData(5, "Tristan", false, true)]
     [InlineData(6, "Tristan", false, false)]

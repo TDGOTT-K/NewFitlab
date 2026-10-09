@@ -31,7 +31,8 @@ internal sealed partial class TurretModule
         ref readonly var module = ref definition.ModuleOf(entity);
         var row = rows.Read(entity);
         rows.Write(entity, row with { Ammo = row.Ammo + row.Reserved, Reserved = 0, ReloadDueUs = ModuleCycle.NoTime });
-        context.Emit((int)EveEvent.ReloadCompleted, definition.Ship(module.Ship), EntityId.None, entity, row.Reserved,
+        context.Emit((int)EveEvent.ReloadCompleted, definition.Ship(module.Ship), EntityId.None, entity,
+            row.Reserved,
             reason: (int)EveReason.ReloadRule);
         if (row.Active) Reschedule(context, entity, row.ReadyAtUs, row.RetryAtUs);
     }

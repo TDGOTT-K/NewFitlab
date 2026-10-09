@@ -14,11 +14,12 @@ internal static class CombatShotObservations
         ref readonly var module = ref definition.ModuleOf(e.Subject);
         var ordinal = ordinals.TryGetValue(e.Subject.Index, out var previous) ? previous + 1 : 1;
         ordinals[e.Subject.Index] = ordinal;
-        var source = definition.Ships[e.Source.Index];
-        var target = definition.Ships[e.Target.Index];
+        var source = definition.Ships[definition.ShipOrdinal(e.Source)];
+        var target = definition.Ships[definition.ShipOrdinal(e.Target)];
         var angular = TurretMath.Angular(source.Position, source.Velocity, target.Position, target.Velocity,
             out var distance);
-        var path = e.TimeUs.ToString(CultureInfo.InvariantCulture) + "/shots/" + source.Id + "/" + module.Id
+        var path = e.TimeUs.ToString(CultureInfo.InvariantCulture) + "/shots/"
+            + definition.Name(e.Source) + "/" + module.Id
             + "/" + ordinal.ToString(CultureInfo.InvariantCulture) + "/";
         stats[path + "chance"] = TurretMath.Chance(distance, angular, target.SignatureRadius,
             module.Range, module.Tracking, module.SignatureResolution, module.Falloff);

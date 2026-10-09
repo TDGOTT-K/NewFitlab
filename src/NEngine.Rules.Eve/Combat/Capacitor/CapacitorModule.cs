@@ -29,7 +29,7 @@ public sealed class CapacitorApi
     public double Amount(EntityId ship, long nowUs)
     {
         var row = rows.Read(ship);
-        var recharge = definition.Ships[ship.Index].Capacitor;
+        var recharge = definition.Body(ship.Index).Capacitor;
         return Recharge.At(recharge.Capacity, recharge.RechargeSeconds, row.AnchorAmount, row.AnchorUs, nowUs);
     }
 
@@ -53,8 +53,8 @@ internal sealed class CapacitorModule(CombatDefinition definition) : ISimulation
     public void Initialize(ModuleContext context)
     {
         rows = context.CreateTable(new CapacitorCodec());
-        for (var i = 0; i < definition.Ships.Length; i++)
-            rows.Write(definition.Ship(i), new CapacitorRow(definition.Ships[i].CapacitorAmount, 0));
+        for (var i = 0; i < definition.BodyCount; i++)
+            rows.Write(definition.BodyEntity(i), new CapacitorRow(definition.Body(i).CapacitorAmount, 0));
         api = new CapacitorApi(definition, rows.View);
         context.Publish(api);
     }
