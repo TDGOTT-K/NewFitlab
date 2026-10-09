@@ -1,0 +1,9 @@
+{
+  "id": "inventory-energy-40663-active",
+  "source": "issue #153 fitted energy source; no recipient",
+  "eft": "[Revelation, S2 source control]\nTrue Sansha Capital Energy Neutralizer",
+  "skills": "all5",
+  "states": {
+    "high:0": "active"
+  }
+}

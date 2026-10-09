@@ -1,0 +1,9 @@
+{
+  "id": "inventory-energy-neut-cost-active",
+  "source": "issue #153 fitted energy source; no recipient",
+  "eft": "[Rifter, S2 source control]\nSmall Energy Neutralizer II\nSmall Egress Port Maximizer I\nInherent Implants 'Squire' Capacitor Emission Systems ES-703",
+  "skills": "all5",
+  "states": {
+    "high:0": "active"
+  }
+}

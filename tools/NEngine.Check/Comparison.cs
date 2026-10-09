@@ -51,7 +51,7 @@ internal sealed class Comparer(StaticData data, Tolerance tolerance, HashSet<int
         foreach (var (source, reference, q) in refs)
         {
             var tainted = Tainted(fit, q);
-            var exclusions = ReferenceExclusions.For(source, fit);
+            var exclusions = ReferenceExclusions.For(source, fit, data);
             foreach (var (path, attributes) in reference.Items)
             {
                 if (!byPath.TryGetValue(path, out var item)) continue;
