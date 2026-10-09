@@ -39,7 +39,6 @@ public static class StaticEffectCoverage
             return EffectCoverageStatus.NoStaticAttributeEffect;
         if (category == EffectCoverageCategory.Gap)
             return EffectCoverageStatus.Unimplemented;
-
         // #188: all 11 SDE bearers audited; all eight published variants and three scripts
         // have real paired source captures. Script/skill/rig/implant writes are independent effects.
         if (effect.EffectId == 6427)
@@ -53,7 +52,6 @@ public static class StaticEffectCoverage
                 + "falloff, resistance, immunity, payment and lifecycle remain unimplemented runtime";
             return EffectCoverageStatus.NoStaticAttributeEffect;
         }
-
         // #169: all 35 bearers, real source dispatch and nine genuine paired controls,
         // including both source-bound Abyssal families. The Target write still needs C7.
         if (effect.EffectId == 39)
@@ -92,6 +90,20 @@ public static class StaticEffectCoverage
             reason = $"attribute modifier {modifier.ModifyingAttributeId} -> {modifier.ModifiedAttributeId} "
                 + $"in {modifier.Domain} domain is excluded from static fitting; {detail}";
             return EffectCoverageStatus.Unimplemented;
+        }
+        // Auto-decision #152 / 6071720495; current 12.1 step 5, not proof of a negative.
+        if (effect.EffectId == 901)
+        {
+            reason = "SDE 3503375 onlineForStructures has no modifierInfo, attribute bindings or expressions; "
+                + "complete 192-bearer audit retains all 178 published category23 Starbase references; "
+                + "unchanged Pyfa v2.68.0 uses DummyEffect and frozen legacy has no static 901 implementation; "
+                + "both reference admission routes reject Starbases, so paired captures remain unsupported "
+                + "and no base or final values are certified; public POS documentation describes operation, "
+                + "not static attribute writes; auto-decision #152 / 6071720495 and current 12.1 step 5 "
+                + "classify no-static at medium confidence; CPU/PG load, fuel, reinforcement and online-state "
+                + "consequences remain separate runtime structure behavior and unimplemented; "
+                + "independent installation effects, tower bonuses and all existing attributes remain unchanged";
+            return EffectCoverageStatus.NoStaticAttributeEffect;
         }
         // SDE 3503375: no modifierInfo; 6/51/54/158/160 bind firing parameters, not attribute writes.
         // Pyfa Effect10/34 only set reload metadata; frozen legacy excludes attack lifecycles.

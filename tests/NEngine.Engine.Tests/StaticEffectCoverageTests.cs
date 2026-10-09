@@ -242,6 +242,30 @@ public sealed class StaticEffectCoverageTests
     }
 
     [Fact]
+    public void StructureOnlineRetainsAllBearersAndSeparateRuntimeConsequences()
+    {
+        var effect = Shared.Data.Effect(901);
+        Assert.Equal(("onlineForStructures", NEngine.Data.EffectCategory.Active),
+            (Shared.Data.Name(effect), effect.Category));
+        Assert.True(Shared.Data.Modifiers(effect).IsEmpty);
+        Assert.Equal((-1, -1, -1, -1, -1), (effect.DischargeAttributeId, effect.DurationAttributeId,
+            effect.RangeAttributeId, effect.FalloffAttributeId, effect.TrackingSpeedAttributeId));
+        var bearers = Shared.Data.Types.ToArray().Where(t => Shared.Data.TypeEffects(t).ToArray()
+            .Any(e => e.EffectId == 901)).ToArray();
+        Assert.Equal(192, bearers.Length);
+        Assert.All(bearers, t => Assert.Equal(23, t.CategoryId));
+        Assert.All(bearers, t => Assert.False(Assert.Single(Shared.Data.TypeEffects(t).ToArray(),
+            e => e.EffectId == 901).IsDefault));
+        var entry = Assert.Single(EffectCoverage.Generate(Shared.Data), e => e.EffectId == 901);
+        Assert.Equal((EffectCoverageCategory.Runtime, EffectCoverageStatus.NoStaticAttributeEffect, 178),
+            (entry.Category, entry.Status, entry.TypeIds.Count));
+        Assert.Equal(bearers.Where(t => t.Published).Select(t => t.TypeId), entry.TypeIds);
+        Assert.Contains("paired captures remain unsupported", entry.Reason);
+        Assert.Contains("CPU/PG load, fuel, reinforcement and online-state", entry.Reason);
+        Assert.Contains("medium confidence", entry.Reason);
+    }
+
+    [Fact]
     public void ScopeIncludesAllPublishedTypesEvenWhenTheyHaveNoEffects()
     {
         int[] categories = [6, 7, 8, 18, 20, 23, 32, 65, 66];
