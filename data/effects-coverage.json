@@ -29992,8 +29992,8 @@
   ],
   "counts": {
     "implemented": 2107,
-    "no static attribute effect": 52,
-    "unimplemented": 67
+    "no static attribute effect": 53,
+    "unimplemented": 66
   },
   "effects": [
     {
@@ -76902,6 +76902,45 @@
       ]
     },
     {
+      "effectId": 1199,
+      "name": "targetAttackForStructures",
+      "category": "runtime",
+      "status": "no static attribute effect",
+      "reason": "SDE 3503375 targetAttackForStructures has no modifierInfo or expression; 6/51/54/158/160 bind attack parameters; complete 31-bearer audit finds 30 published default category23/group430 mobile laser sentries and one unpublished bearer; no Module or Upwell bearer provides an alternative admitted control; Pyfa v2.68.0 has no Effect1199 and uses DummyEffect; frozen legacy has no 1199 handler/modifier path and rejects real Starbase fits before effect evaluation; public POS documentation describes attack, tower and ammunition inputs, not a static attribute write by 1199; decision6072029371/current 12.1 step5 classifies no-static at medium confidence; genuine control-tower/battery paired captures remain unsupported in both references, with no fitted values certified; installation/online 901/1022/1023, tower bonuses and crystal/ammunition effects remain separate, while targeting, damage and firing lifecycle remain runtime and unimplemented",
+      "typeIds": [
+        16694,
+        17167,
+        17168,
+        17406,
+        17407,
+        17408,
+        27548,
+        27550,
+        27551,
+        27553,
+        27625,
+        27627,
+        27628,
+        27630,
+        27631,
+        27633,
+        27634,
+        27636,
+        27766,
+        27767,
+        27768,
+        27769,
+        27770,
+        27771,
+        27772,
+        27773,
+        27774,
+        27775,
+        27776,
+        27777
+      ]
+    },
+    {
       "effectId": 2663,
       "name": "rigSlot",
       "category": "marker",
@@ -79287,45 +79326,6 @@
         27652,
         27653,
         27655
-      ]
-    },
-    {
-      "effectId": 1199,
-      "name": "targetAttackForStructures",
-      "category": "runtime",
-      "status": "unimplemented",
-      "reason": "no static attribute implementation established for this runtime exclusion; Target category is excluded from static fitting",
-      "typeIds": [
-        16694,
-        17167,
-        17168,
-        17406,
-        17407,
-        17408,
-        27548,
-        27550,
-        27551,
-        27553,
-        27625,
-        27627,
-        27628,
-        27630,
-        27631,
-        27633,
-        27634,
-        27636,
-        27766,
-        27767,
-        27768,
-        27769,
-        27770,
-        27771,
-        27772,
-        27773,
-        27774,
-        27775,
-        27776,
-        27777
       ]
     },
     {

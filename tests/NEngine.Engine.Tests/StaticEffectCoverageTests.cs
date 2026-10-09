@@ -96,6 +96,26 @@ public sealed class StaticEffectCoverageTests
     }
 
     [Fact]
+    public void StructureAttackBoundaryRetainsPublishedBearersAndCaptureLimitation()
+    {
+        var effect = Shared.Data.Effect(1199);
+        Assert.Equal("targetAttackForStructures", Shared.Data.Name(effect));
+        Assert.True(Shared.Data.Modifiers(effect).IsEmpty);
+        var entry = Assert.Single(EffectCoverage.Generate(Shared.Data), e => e.EffectId == 1199);
+        var bearers = Shared.Data.Types.ToArray().Where(t => Shared.Data.TypeEffects(t).ToArray()
+            .Any(e => e.EffectId == 1199)).ToArray();
+        Assert.Equal(31, bearers.Length);
+        Assert.All(bearers, t => Assert.Equal((23, 430), (t.CategoryId, t.GroupId)));
+        Assert.Equal(bearers.Where(t => t.Published).Select(t => t.TypeId), entry.TypeIds);
+        Assert.Equal((EffectCoverageCategory.Runtime, EffectCoverageStatus.NoStaticAttributeEffect, 30),
+            (entry.Category, entry.Status, entry.TypeIds.Count));
+        Assert.Contains(16694, entry.TypeIds);
+        Assert.Contains(27777, entry.TypeIds);
+        Assert.Contains("paired captures remain unsupported", entry.Reason);
+        Assert.Contains("crystal/ammunition effects", entry.Reason);
+    }
+
+    [Fact]
     public void ScopeIncludesAllPublishedTypesEvenWhenTheyHaveNoEffects()
     {
         int[] categories = [6, 7, 8, 18, 20, 23, 32, 65, 66];
