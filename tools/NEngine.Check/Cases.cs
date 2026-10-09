@@ -12,7 +12,7 @@ internal sealed record Case(string Id, string Eft, IReadOnlyDictionary<string, s
 internal sealed record Reference(string Source, Dictionary<string, Dictionary<int, double>> Items,
     Dictionary<string, double> Stats, HashSet<(int Type, int Attribute)> DataMismatch);
 
-/// <summary>Conditional reference gaps for the sensor stacking verdict (#122) and NOS cost decision (#153).
+/// <summary>Conditional reference gaps for sensor stacking (#122), NOS cost (#153) and capital travel (#217).
 /// Only the conflicting values are excluded; raw captures and downstream comparisons are retained.</summary>
 internal sealed record ReferenceExclusions(HashSet<ItemAttribute> Attributes, HashSet<string> Stats)
 {
@@ -25,6 +25,7 @@ internal sealed record ReferenceExclusions(HashSet<ItemAttribute> Attributes, Ha
         var stats = new HashSet<string>(StringComparer.Ordinal);
         if (source == "pyfa")
         {
+            ExcludeUnmodeledCapitalTravel(fit, attributes);
             // 自动判定 #153: Pyfa's active NOS capacitorNeed is assumed transfer credit.
             // Keep the raw reference; judge literal fitted activation cost against legacy/SDE.
             // No other source parameter, capacitor statistic or downstream target is excluded.
@@ -49,6 +50,38 @@ internal sealed record ReferenceExclusions(HashSet<ItemAttribute> Attributes, Ha
             }
         }
         return new(attributes, stats);
+    }
+
+    /// <summary>自动判定 #217: legacy implements two explicit SDE self-status additions omitted by Pyfa.
+    /// Keep raw captures and judge these targets against legacy. Match enabled admitted edges, so an
+    /// inactive module, another effect writing the same attribute, and every other capital attribute
+    /// retain their ordinary comparison. This does not implement runtime warp or gate admission.</summary>
+    private static void ExcludeUnmodeledCapitalTravel(CompiledFit fit, HashSet<ItemAttribute> attributes)
+    {
+        const int NetworkedSensorArray = 6567;
+        const int Triage = 6581;
+        const int WarpStatus = 104, WarpStrength = 105;
+        const int GateStatus = 1973, GateStrength = 1974;
+        foreach (var edge in fit.Edges)
+        {
+            var (target, source) = edge.EffectId switch
+            {
+                NetworkedSensorArray => (WarpStatus, WarpStrength),
+                Triage => (GateStatus, GateStrength),
+                _ => (0, 0),
+            };
+            if (target == 0) continue;
+            if (edge.Operation != ModifierOperation.ModAdd || edge.Formula is not null
+                || edge.Target.Attribute != target || edge.Source.Attribute != source) continue;
+            var module = fit.Items[edge.Source.Item];
+            var hull = fit.Items[edge.Target.Item];
+            if (module.Kind != ItemKind.Module || module.State < ModuleState.Active
+                || hull.Kind != ItemKind.Hull) continue;
+            // Exclude the incomplete Pyfa value, never the whole effect or its downstream statistics.
+            // Triage's separate 852 -> 104 write is modeled by both references and remains compared.
+            // NSA's independent hull warp-strength bonus (6593) is still present in legacy's final value.
+            attributes.Add(edge.Target);
+        }
     }
 }
 
