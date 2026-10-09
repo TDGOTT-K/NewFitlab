@@ -22,9 +22,12 @@ jobs:
         with:
           fetch-depth: 0
 
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
+      # setup-python cannot install on this host (Store pwsh is unreadable to the runner); use the host's Python 3.10.
+      - name: Python
+        shell: pwsh
+        run: |
+          Add-Content $env:GITHUB_PATH $env:NEWFITLAB_PYTHON
+          & "$env:NEWFITLAB_PYTHON/python.exe" --version
 
       - name: Cache SDK
         uses: actions/cache@v4
