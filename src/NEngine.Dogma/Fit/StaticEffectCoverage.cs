@@ -253,6 +253,25 @@ public static class StaticEffectCoverage
                 + "unimplemented; existing exclusions of unsupported total damage remain unchanged";
             return EffectCoverageStatus.NoStaticAttributeEffect;
         }
+        // Auto-decision #172: preserve the official fitted default; legacy's synthetic zero is not adopted.
+        // tools/capture/disintegrator_actions.py audits all bearers and unchanged source handlers.
+        if (effect.EffectId == 6995)
+        {
+            reason = "SDE 3503375 targetDisintegratorAttack has no modifierInfo or expression; "
+                + "6/51/54/160 bind activation/range/tracking, with no falloff binding; all 241 bearers "
+                + "include 20 published default group1986 modules (six small/medium/large, two capital) "
+                + "and 221 unpublished NPCs outside S1; genuine loaded online/active controls cover "
+                + "every published variant on permitted hulls, with unchanged source charge/hull/skill bonuses; "
+                + "actual Pyfa Effect6995 only sets reload metadata=1000 ms; frozen legacy EveEntropic "
+                + "validation synthesizes missing falloff158=0 in both states; auto-decision #172 adopts "
+                + "SDE default158=1 and generic effect298 (All5=1.25), rejecting that synthetic static override; "
+                + "raw reference disagreement remains retained; no comparison policy changes; separate generic "
+                + "charge/hull/skill effects calculate source cost/period/range/damage/tracking/ramp inputs; "
+                + "hard optimal cutoff, target damage, spool-up and activation lifecycle remain unimplemented "
+                + "runtime/weapon projection; fitted falloff default does not establish a combat range tail; "
+                + "existing unsupported total-damage exclusions remain unchanged";
+            return EffectCoverageStatus.NoStaticAttributeEffect;
+        }
         // Auto-decision #166: positively audited reload/action boundary, not missing-metadata inference.
         // Incomplete dynamic EFT captures do not certify mutation values or runtime support.
         if (effect.EffectId == 67)

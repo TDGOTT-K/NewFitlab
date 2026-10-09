@@ -1,0 +1,9 @@
+{
+  "id": "inventory-disintegrator-47272-active",
+  "source": "issue #172 genuine loaded fitted-source control",
+  "eft": "[Damavik, Disintegrator source control]\nLight Entropic Disintegrator I, Baryon Exotic Plasma S",
+  "skills": "all5",
+  "states": {
+    "high:0": "active"
+  }
+}

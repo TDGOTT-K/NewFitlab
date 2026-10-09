@@ -1,0 +1,9 @@
+{
+  "id": "inventory-disintegrator-47273-active",
+  "source": "issue #172 genuine loaded fitted-source control",
+  "eft": "[Vedmak, Disintegrator source control]\nHeavy Entropic Disintegrator I, Baryon Exotic Plasma M",
+  "skills": "all5",
+  "states": {
+    "high:0": "active"
+  }
+}
