@@ -97,6 +97,8 @@ public static class EffectCoverage
         38 or 101 or 103 or 104 or 127 or 2971 or 6443 or 6472 or 6473 or 6474 or 6485 or 11691
             => "weapon firing/damage delivery is a runtime action",
         55 => "automatic targeting acquires combat targets at runtime",
+        // #152: structure online lifecycle is distinct from static attribute transformations.
+        901 => "structure online state, CPU/PG load, fuel and reinforcement require runtime structure logic",
         3380 => "warp disruption sphere is a spatial runtime action",
         3793 => "probe launching is a runtime action",
         4921 or 6208 or 12126 => "micro jump movement is a runtime action",
