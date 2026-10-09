@@ -1,0 +1,9 @@
+{
+  "id": "inventory-energy-15881-active",
+  "source": "issue #153 fitted energy source; no recipient",
+  "eft": "[Rifter, S2 source control]\nImperial Navy Small Energy Nosferatu",
+  "skills": "all5",
+  "states": {
+    "high:0": "active"
+  }
+}

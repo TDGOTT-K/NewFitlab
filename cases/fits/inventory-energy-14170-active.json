@@ -1,0 +1,9 @@
+{
+  "id": "inventory-energy-14170-active",
+  "source": "issue #153 fitted energy source; no recipient",
+  "eft": "[Raven, S2 source control]\nTrue Sansha Heavy Energy Neutralizer",
+  "skills": "all5",
+  "states": {
+    "high:0": "active"
+  }
+}

@@ -12,20 +12,29 @@ internal sealed record Case(string Id, string Eft, IReadOnlyDictionary<string, s
 internal sealed record Reference(string Source, Dictionary<string, Dictionary<int, double>> Items,
     Dictionary<string, double> Stats, HashSet<(int Type, int Attribute)> DataMismatch);
 
-/// <summary>Conditional reference gaps for the user's sensor stacking verdict (#122).
-/// Pyfa isolates Effect854 in cloakingScanResolutionMultiplier; legacy stacks the PostMul modifiers together.
-/// Only the conflicting hull value and its lock.scanres readout are excluded, not downstream attributes.</summary>
+/// <summary>Conditional reference gaps for the sensor stacking verdict (#122) and NOS cost decision (#153).
+/// Only the conflicting values are excluded; raw captures and downstream comparisons are retained.</summary>
 internal sealed record ReferenceExclusions(HashSet<ItemAttribute> Attributes, HashSet<string> Stats)
 {
     private const int CloakPenaltyEffect = 854;
     private const int ScanResolution = 564;
 
-    public static ReferenceExclusions For(string source, CompiledFit fit)
+    public static ReferenceExclusions For(string source, CompiledFit fit, StaticData data)
     {
         var attributes = new HashSet<ItemAttribute>();
         var stats = new HashSet<string>(StringComparer.Ordinal);
         if (source == "pyfa")
         {
+            // 自动判定 #153: Pyfa's active NOS capacitorNeed is assumed transfer credit.
+            // Keep the raw reference; judge literal fitted activation cost against legacy/SDE.
+            // No other source parameter, capacitor statistic or downstream target is excluded.
+            foreach (var item in fit.Items)
+            {
+                if (item.Kind != ItemKind.Module || item.State < ModuleState.Active) continue;
+                foreach (var effect in data.TypeEffects(data.Type(item.TypeId)))
+                    if (effect.EffectId == 6197 && effect.IsDefault)
+                        attributes.Add(new(item.Index, 6));
+            }
             foreach (var cloak in fit.Edges)
             {
                 if (cloak.EffectId != CloakPenaltyEffect || cloak.Operation != ModifierOperation.PostMultiply

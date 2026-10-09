@@ -1,0 +1,9 @@
+{
+  "id": "inventory-energy-19111-active",
+  "source": "issue #153 fitted energy source; no recipient",
+  "eft": "[Arbitrator, S2 source control]\nCorpum A-Type Medium Energy Nosferatu",
+  "skills": "all5",
+  "states": {
+    "high:0": "active"
+  }
+}
