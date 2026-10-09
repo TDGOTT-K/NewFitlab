@@ -1,0 +1,22 @@
+{
+  "input": {
+    "id": "guidance-source-centurion-low-active",
+    "source": "#192 genuine fitted source controls; no recipient/runtime",
+    "eft": "[Rifter, guidance source]\nGuidance Disruptor II\nLow-grade Centurion Alpha\nLow-grade Centurion Beta\nLow-grade Centurion Delta\nLow-grade Centurion Epsilon\nLow-grade Centurion Gamma\nLow-grade Centurion Omega\n",
+    "skills": "all5",
+    "states": {
+      "med:0": "active"
+    }
+  },
+  "actualHandler": "Effect6423.handler",
+  "dispatch": [
+    {
+      "handler": "Effect6423.handler",
+      "typeId": 37546,
+      "context": [
+        "module"
+      ],
+      "state": 1
+    }
+  ]
+}

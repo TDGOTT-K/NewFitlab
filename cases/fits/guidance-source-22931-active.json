@@ -1,0 +1,9 @@
+{
+  "id": "guidance-source-22931-active",
+  "source": "#192 genuine fitted source controls; no recipient/runtime",
+  "eft": "[Rifter, guidance source]\n'Distributor' Guidance Disruptor\n\n",
+  "skills": "all5",
+  "states": {
+    "med:0": "active"
+  }
+}

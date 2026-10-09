@@ -1,0 +1,9 @@
+{
+  "id": "guidance-source-37544-online",
+  "source": "#192 genuine fitted source controls; no recipient/runtime",
+  "eft": "[Rifter, guidance source]\nHighstroke Scoped Guidance Disruptor\n\n",
+  "skills": "all5",
+  "states": {
+    "med:0": "online"
+  }
+}

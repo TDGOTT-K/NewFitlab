@@ -1,0 +1,85 @@
+{
+  "source": {
+    "buildNumber": 3503375,
+    "archiveSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+    "indexSha256": "a73672fa5526f05d04095674b75d0d06b8763c1b0c542713b834daefee3d71da",
+    "ruleVersion": "eve-static-dogma-v130"
+  },
+  "fit": {
+    "inventory": null,
+    "schemaVersion": 1,
+    "id": "guidance-source-script-40335-online",
+    "buildNumber": 3503375,
+    "name": "guidance source",
+    "tags": [],
+    "shipTypeId": 587,
+    "tacticalModeTypeId": null,
+    "omittedSkills": "untrained",
+    "skills": {},
+    "items": [
+      {
+        "mutation": null,
+        "id": "eft-2",
+        "typeId": 37546,
+        "chargeTypeId": 40335,
+        "slotIndex": 0,
+        "online": true,
+        "active": false,
+        "overheated": false
+      }
+    ],
+    "subsystems": [],
+    "drones": [],
+    "fighters": [],
+    "implants": [],
+    "boosters": []
+  },
+  "issues": [],
+  "losses": [
+    {
+      "code": "EFT_IDENTITIES",
+      "message": "Native fit/item identities are new deterministic import identities; original identities are absent.",
+      "line": null,
+      "fieldPath": "/id"
+    },
+    {
+      "code": "EFT_SKILLS",
+      "message": "No skill snapshot: explicit untrained policy and empty skills. Select a pilot before evaluating skill-valid fitting.",
+      "line": null,
+      "fieldPath": "/skills"
+    },
+    {
+      "code": "EFT_MODULE_STATE",
+      "message": "Installed modules are online unless /offline, inactive and not overheated. EFT does not encode activation or heat.",
+      "line": null,
+      "fieldPath": "/items"
+    },
+    {
+      "code": "EFT_INVENTORY_STATE",
+      "message": "Loaded magazine quantities and mounted crystal identity/wear are unknown; they are not filled or made pristine.",
+      "line": null,
+      "fieldPath": "/inventory"
+    },
+    {
+      "code": "EFT_DEPLOYMENT",
+      "message": "Drones and fighters are stored, not deployed. Fighter members are grouped by native maximum size; original squadron/tube identities are absent.",
+      "line": null,
+      "fieldPath": "/fighters"
+    },
+    {
+      "code": "EFT_BOOSTER_STATE",
+      "message": "Boosters are static selections with no selected side effects, not authenticated consumption outcomes.",
+      "line": null,
+      "fieldPath": "/boosters"
+    },
+    {
+      "code": "EFT_CONTEXT",
+      "message": "Tactical mode, notes, tags, folder, metric/target context, prices, pilot provenance and random receipts are absent.",
+      "line": null,
+      "fieldPath": null
+    }
+  ],
+  "ruleVersion": "eft-text-v2",
+  "state": "converted",
+  "scope": "text_translation_not_fitting_validity_or_lossless_native_document"
+}
