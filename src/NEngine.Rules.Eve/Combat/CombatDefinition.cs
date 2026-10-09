@@ -6,45 +6,69 @@ using NEngine.Rules.Eve.Combat.Drones;
 namespace NEngine.Rules.Eve.Combat;
 
 /// <summary>
-/// Immutable admitted combat world. Entities are numbered by Admission: ships first in ordinal order of
-/// their external id, then fitted modules in (ship, module id) ordinal order. That numbering IS the frozen
-/// iteration order, so rules use entity indices as order keys and never sort strings at runtime.
+/// Immutable admitted combat world. Hulls and independent combat entities have separate definitions, while
+/// their physical body slots retain admission order for deterministic replay. Fitted modules follow body slots
+/// in (body, module id) ordinal order; FittedModule.Ship remains the owning hull ordinal.
 /// Shared by every module; never copied or mutated after admission. Only CombatAdmission constructs it.
 /// </summary>
 public sealed class CombatDefinition
 {
     private readonly ShipDefinition[] ships;
+    private readonly ShipDefinition[] bodies;
+    private readonly int[] shipEntities;
+    private readonly int[] droneEntities;
+    private readonly int[] shipOrdinals;
+    private readonly int[] droneOrdinals;
     private readonly FittedModule[] modules;
-    private readonly DroneDefinition?[] drones;
+    private readonly DroneDefinition[] drones;
 
-    internal CombatDefinition(ulong seed, ShipDefinition[] ships, FittedModule[] modules, int missileCapacity = 0,
-        DroneDefinition?[]? drones = null)
+    internal CombatDefinition(ulong seed, ShipDefinition[] ships, ShipDefinition[] bodies, int[] shipEntities,
+        int[] droneEntities, FittedModule[] modules, int missileCapacity, DroneDefinition[] drones)
     {
         Seed = seed;
         this.ships = ships;
+        this.bodies = bodies;
+        this.shipEntities = shipEntities;
+        this.droneEntities = droneEntities;
+        shipOrdinals = new int[bodies.Length];
+        droneOrdinals = new int[bodies.Length];
+        Array.Fill(shipOrdinals, -1);
+        Array.Fill(droneOrdinals, -1);
+        for (var i = 0; i < shipEntities.Length; i++) shipOrdinals[shipEntities[i]] = i;
+        for (var i = 0; i < droneEntities.Length; i++) droneOrdinals[droneEntities[i]] = i;
         this.modules = modules;
         MissileCapacity = missileCapacity;
-        this.drones = drones ?? [];
+        this.drones = drones;
     }
 
     public ulong Seed { get; }
     public ReadOnlySpan<ShipDefinition> Ships => ships;
     public ReadOnlySpan<FittedModule> Modules => modules;
-    public int EntityCount => Ships.Length + Modules.Length;
+    public int EntityCount => bodies.Length + Modules.Length;
     public int MissileCapacity { get; }
-    public ReadOnlySpan<DroneDefinition?> Drones => drones;
+    public ReadOnlySpan<DroneDefinition> Drones => drones;
     public bool HasDrones => Drones.Length != 0;
-    public EntityId Ship(int ordinal) => new(ordinal, 0);
-    public EntityId Module(int ordinal) => new(Ships.Length + ordinal, 0);
-    public bool IsShip(EntityId entity) => entity.Index < Ships.Length;
-    public ref readonly FittedModule ModuleOf(EntityId entity) => ref Modules[entity.Index - Ships.Length];
+    public EntityId Ship(int ordinal) => new(shipEntities[ordinal], 0);
+    public EntityId Drone(int ordinal) => new(droneEntities[ordinal], 0);
+    public EntityId Module(int ordinal) => new(bodies.Length + ordinal, 0);
+    public bool IsShip(EntityId entity) => entity.Index >= 0 && entity.Index < shipOrdinals.Length
+        && shipOrdinals[entity.Index] >= 0;
+    public bool IsDrone(EntityId entity) => entity.Index >= 0 && entity.Index < droneOrdinals.Length
+        && droneOrdinals[entity.Index] >= 0;
+    public int ShipOrdinal(EntityId entity) => shipOrdinals[entity.Index];
+    public int DroneOrdinal(EntityId entity) => droneOrdinals[entity.Index];
+    internal int BodyCount => bodies.Length;
+    internal EntityId BodyEntity(int body) => new(body, 0);
+    internal ShipDefinition Body(int entityIndex) => bodies[entityIndex];
+    public ref readonly FittedModule ModuleOf(EntityId entity) => ref Modules[entity.Index - bodies.Length];
 
     /// <summary>External identity for outputs and projections (cold path).</summary>
     public string Name(EntityId entity) => entity == EntityId.None ? ""
-        : IsShip(entity) ? Ships[entity.Index].Id : ModuleOf(entity).Id;
+        : IsShip(entity) ? Ships[ShipOrdinal(entity)].Id
+        : IsDrone(entity) ? Drones[DroneOrdinal(entity)].Id : ModuleOf(entity).Id;
 }
 
-/// <summary>Initial and static per-ship values, already compiled from the fitting by the static pipeline.</summary>
+/// <summary>Initial and static per-body values, already compiled from the fitting by the static pipeline.</summary>
 public sealed class ShipDefinition
 {
     private readonly int[] lockedTargets;
@@ -96,8 +120,9 @@ public readonly record struct LayerDefinition(double Capacity, double Hitpoints,
 public enum ModuleKind : byte { Turret, LocalRepair, Missile }
 
 /// <summary>
-/// One fitted module. Kind-specific fields are only read by the owning module. Values are the frozen
-/// engine's sampled capabilities for C1/C2; C3 carries final fitted Pyfa charge parameters under #147.
+/// One fitted module. Ship is the owning hull ordinal; drone weapons also carry their independent Drone
+/// ordinal. Kind-specific fields are only read by the owning module. Values are the frozen engine's sampled
+/// capabilities for C1/C2; C3 carries final fitted Pyfa charge parameters under #147.
 /// </summary>
 public readonly record struct FittedModule(
     string Id, int Ship, ModuleKind Kind, bool Active, int Target,
@@ -105,9 +130,10 @@ public readonly record struct FittedModule(
     DamageVector Profile, double Tracking, double SignatureResolution, double Falloff,
     int Ammo, int AmmoPerActivation, int ReloadCapacity, long ReloadDurationUs, bool AutomaticReload,
     int ReloadReserve, RepairLayer RepairLayer, double RepairAmount, bool RepairAtEnd, CompiledSampleKey? HitSample,
-    MissileParameters? Missile = null)
+    MissileParameters? Missile = null, int Drone = -1)
 {
     public bool HasTarget => Target >= 0;
+    public bool IsDroneWeapon => Drone >= 0;
 }
 
 public enum RepairLayer : byte { Shield, Armor, Hull }

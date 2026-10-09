@@ -4,8 +4,10 @@ namespace NEngine.Rules.Eve.Combat.Admission;
 
 public static partial class CombatAdmission
 {
-    private static CombatAdmissionError Ship(CombatShipInput s, int ordinal, Dictionary<string, int> shipIndex,
-        ulong seed, List<FittedModule> modules, out ShipDefinition? definition, out string location)
+    private static CombatAdmissionError Ship(CombatShipInput s, int ordinal, int bodyIndex,
+        Dictionary<string, int> bodyIndexById, Dictionary<string, int> shipIndex, ulong seed,
+        List<FittedModule> modules,
+        out ShipDefinition? definition, out string location, int droneOrdinal = -1)
     {
         definition = null;
         location = $"ships[{s.Id}]";
@@ -23,7 +25,7 @@ public static partial class CombatAdmission
         if (s.LockedTargets.Count > Rules.Eve.Combat.Targeting.LockRow.Slots) return CombatAdmissionError.Target;
         var locks = new int[s.LockedTargets.Count];
         for (var i = 0; i < locks.Length; i++)
-            if (!shipIndex.TryGetValue(s.LockedTargets[i], out locks[i]) || locks[i] == ordinal)
+            if (!bodyIndexById.TryGetValue(s.LockedTargets[i], out locks[i]) || locks[i] == bodyIndex)
                 return CombatAdmissionError.Target;
         var fitted = new CombatModuleInput[s.Modules.Count];
         for (var i = 0; i < fitted.Length; i++) fitted[i] = s.Modules[i];
@@ -33,7 +35,8 @@ public static partial class CombatAdmission
             location = $"ships[{s.Id}].modules[{fitted[i].Id}]";
             if (string.IsNullOrEmpty(fitted[i].Id) || (i > 0 && fitted[i].Id == fitted[i - 1].Id))
                 return CombatAdmissionError.Identity;
-            var error = Module(fitted[i], s.Id, ordinal, shipIndex, seed, out var module, s.Drone is not null);
+            var error = Module(fitted[i], s.Id, ordinal, shipIndex, seed, out var module,
+                s.Drone is not null, droneOrdinal);
             if (error != CombatAdmissionError.None) return error;
             modules.Add(module);
         }

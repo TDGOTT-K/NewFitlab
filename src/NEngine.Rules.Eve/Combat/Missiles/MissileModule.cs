@@ -66,7 +66,7 @@ internal sealed class MissileModule(CombatDefinition definition) : ISimulationMo
             Factor = 0, Damage = 0, Signature = 0, TargetSpeed = 0,
         });
         context.Emit((int)EveEvent.MissileLaunched, c.Source, c.Target, c.Subject, lifetime, c.Token);
-        if (lifetime == 0 || space.Distance(c.Source, c.Target) <= definition.Ships[c.Target.Index].SignatureRadius)
+        if (lifetime == 0 || space.Distance(c.Source, c.Target) <= definition.Body(c.Target.Index).SignatureRadius)
             Resolve(projectile, context);
         else Schedule(projectile, context, context.TimeUs + 1_000_000);
     }
@@ -92,9 +92,9 @@ internal sealed class MissileModule(CombatDefinition definition) : ISimulationMo
         var observed = observations.Read(flight.Weapon) with { Position = position, Speed = MissileMath.Speed(p, age) };
         context.Emit((int)EveEvent.MissileAdvanced, source, flight.Target, flight.Weapon, travel, flight.Cause);
         // Contact is signature radius per user decision; no Kernel collision rule exists.
-        if (distance - travel <= definition.Ships[flight.Target.Index].SignatureRadius)
+        if (distance - travel <= definition.Body(flight.Target.Index).SignatureRadius)
         {
-            var signature = definition.Ships[flight.Target.Index].SignatureRadius;
+            var signature = definition.Body(flight.Target.Index).SignatureRadius;
             var speed = victim.Velocity.Length();
             var factor = MissileMath.Application(p, signature, speed);
             var applied = module.Damage * factor;

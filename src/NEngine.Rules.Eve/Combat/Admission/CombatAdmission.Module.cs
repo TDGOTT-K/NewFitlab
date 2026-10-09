@@ -6,7 +6,8 @@ namespace NEngine.Rules.Eve.Combat.Admission;
 public static partial class CombatAdmission
 {
     private static CombatAdmissionError Module(CombatModuleInput m, string shipId, int shipOrdinal,
-        Dictionary<string, int> shipIndex, ulong seed, out FittedModule module, bool drone = false)
+        Dictionary<string, int> shipIndex, ulong seed, out FittedModule module, bool drone = false,
+        int droneOrdinal = -1)
     {
         module = default;
         if (!Enum.IsDefined(m.Kind) || !Enum.IsDefined(m.RepairLayer)) return CombatAdmissionError.Value;
@@ -50,7 +51,7 @@ public static partial class CombatAdmission
         module = new FittedModule(m.Id, shipOrdinal, m.Kind, m.Active, target, m.Damage, m.CycleUs, m.Range,
             m.CapacitorCost, profile, m.Tracking, m.SignatureResolution, m.Falloff, m.Ammo, m.AmmoPerActivation,
             m.ReloadCapacity, m.ReloadDurationUs, m.AutomaticReload, m.ReloadReserve, m.RepairLayer, m.RepairAmount,
-            m.RepairAtEnd, key, m.Missile);
+            m.RepairAtEnd, key, m.Missile, droneOrdinal);
         return CombatAdmissionError.None;
     }
 

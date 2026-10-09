@@ -59,7 +59,7 @@ public sealed class TargetingApi
     {
         if (!defense.InSpace(target)) return EveReason.TargetDestroyed;
         if (!defense.InSpace(ship)) return EveReason.EntityNotInSpace;
-        if (space.Distance(ship, target) > definition.Ships[ship.Index].LockRange) return EveReason.OutOfRange;
+        if (space.Distance(ship, target) > definition.Body(ship.Index).LockRange) return EveReason.OutOfRange;
         return rows.Read(ship).Contains(target.Index) ? EveReason.None : EveReason.TargetNotLocked;
     }
 }
@@ -77,8 +77,8 @@ internal sealed class TargetingModule(CombatDefinition definition) : ISimulation
     public void Initialize(ModuleContext context)
     {
         var rows = context.CreateTable(new LockCodec());
-        for (var i = 0; i < definition.Ships.Length; i++)
-            rows.Write(definition.Ship(i), LockRow.From(definition.Ships[i].LockedTargets));
+        for (var i = 0; i < definition.BodyCount; i++)
+            rows.Write(definition.BodyEntity(i), LockRow.From(definition.Body(i).LockedTargets));
         api = new TargetingApi(definition, rows.View);
         context.Publish(api);
     }

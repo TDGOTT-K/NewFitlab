@@ -8,6 +8,7 @@ public sealed record CombatDroneInput(string Owner, string Target, long RecallAt
 public sealed record DroneRuntimeParameters(long RecallAtUs, double MaxSpeed, double CruiseSpeed, double Mass,
     double Inertia, double ChaseDistance, double FlyRange, string FitPath);
 
-public sealed record DroneDefinition(int Owner, int Target, int Weapon, DroneRuntimeParameters Parameters);
+public sealed record DroneDefinition(string Id, int Owner, int Target, int Weapon,
+    DroneRuntimeParameters Parameters);
 
 public enum DroneStatus : byte { InBay, Deployed, Returning }

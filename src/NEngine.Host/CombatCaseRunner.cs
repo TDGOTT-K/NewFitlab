@@ -53,21 +53,30 @@ public static class CombatCaseRunner
                 result[path + "armor"] = hp.Armor;
                 result[path + "hull"] = hp.Hull;
                 result[path + "capacitor"] = capacitor.Amount(ship, time);
-                if (definition.HasDrones && definition.Drones[i] is not null)
-                {
-                    result[path + "drone/status"] = (int)drones!.Read(ship).Status;
-                    result[path + "drone/x"] = space.Read(ship).Position.X;
-                    result[path + "drone/vx"] = space.Read(ship).Velocity.X;
-                }
+            }
+            for (var i = 0; i < definition.Drones.Length; i++)
+            {
+                var drone = definition.Drone(i);
+                var hp = defense.Hitpoints(drone, time);
+                var path = prefix + "ships/" + definition.Drones[i].Id + "/";
+                result[path + "shield"] = hp.Shield;
+                result[path + "armor"] = hp.Armor;
+                result[path + "hull"] = hp.Hull;
+                result[path + "capacitor"] = capacitor.Amount(drone, time);
+                result[path + "drone/status"] = (int)drones!.Read(drone).Status;
+                result[path + "drone/x"] = space.Read(drone).Position.X;
+                result[path + "drone/vx"] = space.Read(drone).Velocity.X;
             }
             for (var i = 0; i < definition.Modules.Length; i++)
             {
                 var module = definition.Modules[i];
-                var path = prefix + "modules/" + definition.Ships[module.Ship].Id + "/" + module.Id + "/";
+                var source = module.IsDroneWeapon ? definition.Drone(module.Drone) : definition.Ship(module.Ship);
+                var path = prefix + "modules/" + definition.Name(source) + "/"
+                    + module.Id + "/";
                 var entity = definition.Module(i);
-                if (definition.HasDrones && definition.Drones[module.Ship] is not null)
+                if (module.IsDroneWeapon)
                 {
-                    var row = drones!.Read(definition.Ship(module.Ship));
+                    var row = drones!.Read(definition.Drone(module.Drone));
                     result[path + "activations"] = row.Activations;
                     result[path + "readyAtUs"] = row.ReadyAtUs;
                     result[path + "ammo"] = 0;
