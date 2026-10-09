@@ -25,7 +25,7 @@ internal sealed record ReferenceExclusions(HashSet<ItemAttribute> Attributes, Ha
         var stats = new HashSet<string>(StringComparer.Ordinal);
         if (source == "pyfa")
         {
-            ExcludeUnmodeledCapitalTravel(fit, attributes);
+            ExcludeUnmodeledCapitalTravel(fit, data, attributes);
             // 自动判定 #153: Pyfa's active NOS capacitorNeed is assumed transfer credit.
             // Keep the raw reference; judge literal fitted activation cost against legacy/SDE.
             // No other source parameter, capacitor statistic or downstream target is excluded.
@@ -53,34 +53,45 @@ internal sealed record ReferenceExclusions(HashSet<ItemAttribute> Attributes, Ha
     }
 
     /// <summary>自动判定 #217: legacy implements two explicit SDE self-status additions omitted by Pyfa.
-    /// Keep raw captures and judge these targets against legacy. Match enabled admitted edges, so an
+    /// Keep raw captures and judge these targets against legacy. Match admitted modules and pinned SDE, so a
+    /// missing or miscompiled edge cannot turn a wrong engine value into a reference dispute (#222). An
     /// inactive module, another effect writing the same attribute, and every other capital attribute
     /// retain their ordinary comparison. This does not implement runtime warp or gate admission.</summary>
-    private static void ExcludeUnmodeledCapitalTravel(CompiledFit fit, HashSet<ItemAttribute> attributes)
+    private static void ExcludeUnmodeledCapitalTravel(CompiledFit fit, StaticData data,
+        HashSet<ItemAttribute> attributes)
     {
         const int NetworkedSensorArray = 6567;
         const int Triage = 6581;
         const int WarpStatus = 104, WarpStrength = 105;
         const int GateStatus = 1973, GateStrength = 1974;
-        foreach (var edge in fit.Edges)
+        var hull = fit.Items.Single(item => item.Kind == ItemKind.Hull);
+        foreach (var module in fit.Items)
         {
-            var (target, source) = edge.EffectId switch
+            if (module.Kind != ItemKind.Module || module.State < ModuleState.Active) continue;
+            foreach (var typeEffect in data.TypeEffects(data.Type(module.TypeId)))
             {
-                NetworkedSensorArray => (WarpStatus, WarpStrength),
-                Triage => (GateStatus, GateStrength),
-                _ => (0, 0),
-            };
-            if (target == 0) continue;
-            if (edge.Operation != ModifierOperation.ModAdd || edge.Formula is not null
-                || edge.Target.Attribute != target || edge.Source.Attribute != source) continue;
-            var module = fit.Items[edge.Source.Item];
-            var hull = fit.Items[edge.Target.Item];
-            if (module.Kind != ItemKind.Module || module.State < ModuleState.Active
-                || hull.Kind != ItemKind.Hull) continue;
-            // Exclude the incomplete Pyfa value, never the whole effect or its downstream statistics.
-            // Triage's separate 852 -> 104 write is modeled by both references and remains compared.
-            // NSA's independent hull warp-strength bonus (6593) is still present in legacy's final value.
-            attributes.Add(edge.Target);
+                var (target, source) = typeEffect.EffectId switch
+                {
+                    NetworkedSensorArray => (WarpStatus, WarpStrength),
+                    Triage => (GateStatus, GateStrength),
+                    _ => (0, 0),
+                };
+                if (target == 0) continue;
+                var effect = data.Effect(typeEffect.EffectId);
+                // These two adopted effects are active in the pinned SDE. Check enablement independently
+                // from the compiler output; online/offline modules must keep both references.
+                if (effect.Category != EffectCategory.Active) continue;
+                foreach (var modifier in data.Modifiers(effect))
+                {
+                    if (modifier.Func != ModifierFunc.ItemModifier || modifier.Domain != ModifierDomain.Ship
+                        || modifier.Operation != (int)ModifierOperation.ModAdd
+                        || modifier.ModifiedAttributeId != target || modifier.ModifyingAttributeId != source)
+                        continue;
+                    // Exclude only the adopted target. Triage's separate 852 -> 104 channel stays compared;
+                    // NSA's independent hull warp-strength bonus (6593) remains in legacy's final value.
+                    attributes.Add(new(hull.Index, target));
+                }
+            }
         }
     }
 }

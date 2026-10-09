@@ -63,8 +63,12 @@ public static class FitCompiler
                         continue;
                     }
                     Targets.Resolve(m, item, targetItems, targets);
+                    // #176: Pyfa 6663 writes drone 428, consumed by mining17. Preserve the independent
+                    // skill ownership and all other 6663 targets; do not also boost miningAmount directly.
+                    var attribute = te.EffectId == 6663 && m.ModifiedAttributeId == 77
+                        ? 428 : m.ModifiedAttributeId;
                     foreach (var t in targets)
-                        sink.Add(t, m.ModifiedAttributeId, (ModifierOperation)m.Operation, m.ModifyingAttributeId);
+                        sink.Add(t, attribute, (ModifierOperation)m.Operation, m.ModifyingAttributeId);
                     if (targets.Count == 0) sink.Skip();
                 }
             }

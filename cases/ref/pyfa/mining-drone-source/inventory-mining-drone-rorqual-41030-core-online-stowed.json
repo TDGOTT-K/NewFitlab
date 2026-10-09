@@ -1,0 +1,18 @@
+{
+  "input": {
+    "id": "inventory-mining-drone-rorqual-41030-core-online-stowed",
+    "source": "issue #176 fitted drone source; no extraction",
+    "eft": "[Rorqual, Mining source control]\nCapital Industrial Core II\n'Excavator' Mining Drone x1",
+    "skills": "all5"
+  },
+  "dispatch": [
+    {
+      "effectId": 17,
+      "handler": "Effect17.handler",
+      "context": [
+        "drone"
+      ],
+      "typeId": 41030
+    }
+  ]
+}

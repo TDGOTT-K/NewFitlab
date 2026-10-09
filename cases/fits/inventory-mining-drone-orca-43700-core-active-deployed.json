@@ -1,0 +1,12 @@
+{
+  "id": "inventory-mining-drone-orca-43700-core-active-deployed",
+  "source": "issue #176 fitted drone source; no extraction",
+  "eft": "[Orca, Mining source control]\nLarge Industrial Core II\nIce Harvesting Drone II x1",
+  "skills": "all5",
+  "states": {
+    "high:0": "active"
+  },
+  "droneActive": {
+    "drone:0": 1
+  }
+}

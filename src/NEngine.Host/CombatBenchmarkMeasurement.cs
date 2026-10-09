@@ -58,11 +58,11 @@ internal static class CombatBenchmarkMeasurement
         {
             var end = (CombatBenchmark.WarmupTicks + tick + 1) * 1_000_000L;
             var before = simulation.ProcessedEvents;
-            var allocated = GC.GetAllocatedBytesForCurrentThread();
+            using var allocation = new AllocationMeasurement();
             var start = Stopwatch.GetTimestamp();
             simulation.AdvanceTo(end);
             var elapsed = Stopwatch.GetTimestamp() - start;
-            allocations[tick] = GC.GetAllocatedBytesForCurrentThread() - allocated;
+            allocations[tick] = allocation.AllocatedBytes;
             times[tick] = elapsed * 1000.0 / Stopwatch.Frequency;
             events[tick] = simulation.ProcessedEvents - before;
             foreach (var item in simulation.DrainEvents())

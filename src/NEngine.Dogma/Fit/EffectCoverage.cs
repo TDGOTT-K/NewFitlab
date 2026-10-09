@@ -45,6 +45,10 @@ public static class EffectCoverage
         if (SpecialEffects.Handlers.ContainsKey(effect.EffectId))
             return Verdict(EffectCoverageCategory.Handler, effect.EffectId == 4928
                 ? "initial static armor resistances only; runtime adaptation is not implemented"
+                : effect.EffectId == 17
+                    ? "fitted mining yield consumes drone 428 / 100 and eligible character 428 / 100; "
+                        + "skill 6663 writes drone 428 instead of 77; independent 5030 reaches ore drones once; "
+                        + "auto-decision #176 adopts Pyfa source yield; extraction/delivery remain runtime"
                 : "registered SpecialEffects handler", out reason);
         if (SpecialEffects.Ignored.Contains(effect.EffectId))
             return Verdict(EffectCoverageCategory.Marker,

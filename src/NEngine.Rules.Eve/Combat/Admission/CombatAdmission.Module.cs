@@ -6,7 +6,7 @@ namespace NEngine.Rules.Eve.Combat.Admission;
 public static partial class CombatAdmission
 {
     private static CombatAdmissionError Module(CombatModuleInput m, string shipId, int shipOrdinal,
-        Dictionary<string, int> shipIndex, ulong seed, out FittedModule module)
+        Dictionary<string, int> shipIndex, ulong seed, out FittedModule module, bool drone = false)
     {
         module = default;
         if (!Enum.IsDefined(m.Kind) || !Enum.IsDefined(m.RepairLayer)) return CombatAdmissionError.Value;
@@ -33,7 +33,10 @@ public static partial class CombatAdmission
                     || !NonNegative(m.Falloff))))
                 return CombatAdmissionError.Value;
             // Existing AmmunitionSystem/ReloadSystem contract: fitted turrets and launchers use charges.
-            if (m.AmmoPerActivation <= 0 || m.Ammo < 0 || m.ReloadCapacity < m.AmmoPerActivation
+            if (drone ? m.Kind != ModuleKind.Turret || m.Active || m.CapacitorCost != 0 || m.Ammo != 0
+                || m.AmmoPerActivation != 0 || m.ReloadCapacity != 0 || m.ReloadDurationUs != 0
+                || m.AutomaticReload || m.ReloadReserve != 0
+                : m.AmmoPerActivation <= 0 || m.Ammo < 0 || m.ReloadCapacity < m.AmmoPerActivation
                 || m.Ammo > m.ReloadCapacity || m.ReloadDurationUs <= 0 || m.ReloadReserve < 0)
                 return CombatAdmissionError.Ammunition;
         }

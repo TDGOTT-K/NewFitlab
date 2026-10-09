@@ -1,0 +1,9 @@
+{
+  "id": "inventory-mining-drone-orca-10250-deployed",
+  "source": "issue #176 fitted drone source; no extraction",
+  "eft": "[Orca, Mining source control]\nMining Drone II x1",
+  "skills": "all5",
+  "droneActive": {
+    "drone:0": 1
+  }
+}

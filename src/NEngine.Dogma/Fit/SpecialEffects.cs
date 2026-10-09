@@ -28,6 +28,7 @@ public static class SpecialEffects
         [6484] = EmergencyHullEnergizer,
         [12916] = BreacherPodDamageControl,
         [4928] = ReactiveArmorInitial,
+        [17] = MiningDroneYield,
         // Skills that boost what requires them. The skill's bonus attribute is already multiplied by skillLevel
         // through its own modifierInfo, so it is used as is.
         [1730] = SelfSkill(ItemKind.Drone, 64, 292),      // droneDmgBonus: damageMultiplier += damageMultiplierBonus%
@@ -51,6 +52,28 @@ public static class SpecialEffects
         foreach (var item in sink.Items)
             if (item.Kind == kind && item.Skills.Contains(skill))
                 sink.Add(item.Index, target, ModifierOperation.PostPercent, bonus);
+    }
+
+    /// <summary>Fitted yield only, independent of deployment. The compiler maps skill 6663 to drone 428
+    /// instead of also boosting 77 directly. Consume that skill edge and bridge character 428
+    /// from 5030 only for Mining Drone Operation drones, matching Pyfa's rookie hull eligibility.</summary>
+    private static void MiningDroneYield(StaticData data, EdgeSink sink)
+    {
+        var drone = sink.Source;
+        var formula = new List<Term>
+        {
+            new(FormulaOp.Slot, Ref: new(drone.Index, 428)),
+            new(FormulaOp.Constant, 100),
+            new(FormulaOp.Divide),
+        };
+        if (drone.Skills.Contains(3438))
+        {
+            formula.Add(new(FormulaOp.Slot, Ref: new(FitItems.Character, 428)));
+            formula.Add(new(FormulaOp.Constant, 100));
+            formula.Add(new(FormulaOp.Divide));
+            formula.Add(new(FormulaOp.Multiply));
+        }
+        sink.AddFormula(drone.Index, 77, ModifierOperation.PostMultiply, formula, penalized: false);
     }
 
     /// <summary>An online module loads the hull's CPU and powergrid with its own cpu and power need.</summary>
