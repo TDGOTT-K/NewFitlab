@@ -26,7 +26,7 @@ foreach (var s in world.Ships)
     foreach (var a in s.Abilities)
     {
         a.Active = true;
-        if (version == 11 && setup.GetProperty("inactiveAbilities").TryGetProperty(s.Id, out var inactive))
+        if (version is 11 or 12 && setup.GetProperty("inactiveAbilities").TryGetProperty(s.Id, out var inactive))
             a.Active = !inactive.EnumerateArray().Any(i => i.GetString() == a.Id);
         a.TargetId = a.Repair is not null || version == 8 ? s.Id
             : version == 5 ? targets[0] : targets.Single();
@@ -65,16 +65,18 @@ var input = new
                 var ecm = version == 9 && a.Effects.Any(e => e.Ecm is not null);
                 var damp = version == 10 && a.Effects.Any(e => e.SensorDampening);
                 var disruption = version == 11 && a.Effects.Any(e => e.Channel == EffectChannel.TurretTracking);
-                if (!turret && !neutralizer && !nos && !injection && !ecm && !damp && !disruption
+                var warp = version == 12 && a.Effects.Any(e => e.Channel == EffectChannel.WarpScrambleStatus);
+                if (!turret && !neutralizer && !nos && !injection && !ecm && !damp && !disruption && !warp
                     && (a.Mechanism != "repair" || repair!.Targeting != "self"
                     || repair.AmountSampling != "activation")) throw new NotSupportedException(a.Mechanism);
                 return new
                 {
-                    a.Id, kind = disruption ? "trackingDisruption" : damp ? "sensorDamp" : ecm ? "ecm"
+                    a.Id, kind = warp ? "warpDisruption" : disruption ? "trackingDisruption"
+                        : damp ? "sensorDamp" : ecm ? "ecm"
                         : injection ? "injection" : nos ? "nos"
                         : neutralizer ? "neutralizer" : turret ? "turret" : "localRepair",
                     a.Active,
-                    target = turret || neutralizer || nos || ecm || damp || disruption
+                    target = turret || neutralizer || nos || ecm || damp || disruption || warp
                         ? a.TargetId ?? (s.Drone is not null ? "zeta" : null) : null,
                     damage = turret ? p.Damage : 0, p.CycleUs, p.Range,
                     p.CapacitorCost,
@@ -94,7 +96,7 @@ var input = new
     }).ToArray(),
 };
 var controllers = new Dictionary<string, IController>();
-if (version == 11)
+if (version is 11 or 12)
     controllers.Add(setup.GetProperty("stopShip").GetString()!, new DisruptionStopController(setup));
 if (version == 10)
     controllers.Add("alpha", new DampController(setup.GetProperty("stopAtUs").GetInt64()));
@@ -146,6 +148,7 @@ foreach (var time in setup.GetProperty("observeAtUs").EnumerateArray().Select(t 
         stats[path + "hull"] = s.Defense.Layers[2].Hitpoints;
         stats[path + "capacitor"] = s.CapacitorRecharge!.At(time);
         if (version == 11) DisruptionCapture.Ship(s, path, stats);
+        if (version == 12) stats[path + "warp/status"] = s.Capabilities!.WarpStatus!.Value;
         if (version is 5 or 9 or 10)
         {
             stats[path + "destroyed"] = s.Destroyed ? 1 : 0;
@@ -179,7 +182,8 @@ foreach (var time in setup.GetProperty("observeAtUs").EnumerateArray().Select(t 
                 foreach (var target in world.Ships)
                     stats[module + "target/" + target.Id] = a.Active && a.TargetId == target.Id ? 1 : 0;
             }
-            if (version == 11) DisruptionCapture.Observe(world, s, a, module, stats);
+            if (version == 12) WarpCapture.Observe(world, s, a, module, stats);
+            else if (version == 11) DisruptionCapture.Observe(world, s, a, module, stats);
             else if (version == 10) DampCapture.Observe(world, s, a, module, stats);
             else if (version == 9) EcmCapture.Observe(world, s, a, module, stats);
             else if (version is 6 or 7 or 8)
@@ -221,6 +225,7 @@ var output = JsonSerializer.SerializeToNode(new { input, stats, events = simulat
 if (version == 9) EcmCapture.Fits(output, setup, request, store);
 if (version == 10) DampCapture.Fits(output, setup, request, store);
 if (version == 11) DisruptionCapture.Fits(output, setup, request, store);
+if (version == 12) WarpCapture.Fits(output, setup, request, store);
 if (version == 5) output["input"]!["commands"] = JsonNode.Parse(setup.GetProperty("commands").GetRawText());
 if (version is 6 or 7 or 8)
     foreach (var ship in output["input"]!["ships"]!.AsArray())

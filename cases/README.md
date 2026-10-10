@@ -502,5 +502,13 @@ Schema 11 的 `combat-tracking-disruption` 是单个静止、无脚本 Tracking 
 运行期取消后续激活及到期计时器，恢复三项炮台属性。观测保留历史 effect 百分比/到期时间，
 同时报告当前 activeChannels 和实际炮台属性。参考与 raw evidence 仅由冻结采集器生成。
 
+Schema 12 的 `combat-warp-disruption` 是单个静止 Warp Disruptor II 与无装备 Rifter 接收者。
+双方 `warpEft` 用 All 5 编译，来源 `fitPath` 绑定真实槽位。effect 39 的拟合强度（105）、
+耗电（6）、周期（73）与射程（54）均来自编译 Dogma；接收者在射程内且无免疫/初始扰断。
+`stopAtUs` 是显式 `DeactivateAbility` 输入，取消激活/到期计时器并移除对 104 的加法修饰。
+观测来自实际接收者 `warp/status` 和来源 effect 状态，保留历史强度/到期时间。
+仅支持采集的单来源、静止、普通 disruptor；不接受 scrambler、稳定器、混合机制或实际跃迁。
+参考与 raw evidence 仅由 unchanged 冻结采集器生成。
+
 - `cases/DEVIATIONS.md`：一行一条，`| 机制或属性 | 采用 | 依据 |`。
 - `cases/tolerance.json`：`{ "default": 1e-9, "overrides": { "<统计量或属性ID>": { "rel": 1e-6, "why": "..." } } }`。
