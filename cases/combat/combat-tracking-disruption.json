@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 11,
+  "id": "combat-tracking-disruption",
+  "group": "C7 fitted tracking disruption",
+  "ruleset": "eve-sde-3503375-combat-slice-v1",
+  "partition": 0,
+  "input": {
+    "seed": 17,
+    "ships": [
+      {
+        "id": "alpha",
+        "team": "alpha",
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "velocity": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "signatureRadius": 130,
+        "lockRange": 87500,
+        "damageTakenMultiplier": 1,
+        "capacitorCapacity": 1718.75,
+        "capacitorRechargeSeconds": 367.5,
+        "capacitor": 1.71875,
+        "shieldRechargeSeconds": 937.5,
+        "shield": {
+          "capacity": 1375,
+          "hitpoints": 1375,
+          "resonances": {
+            "em": 1,
+            "explosive": 0.5,
+            "kinetic": 0.6,
+            "thermal": 0.8
+          }
+        },
+        "armor": {
+          "capacity": 1875,
+          "hitpoints": 1875,
+          "resonances": {
+            "em": 0.5,
+            "explosive": 0.8,
+            "kinetic": 0.75,
+            "thermal": 0.65
+          }
+        },
+        "hull": {
+          "capacity": 2000,
+          "hitpoints": 2000,
+          "resonances": {
+            "em": 0.67,
+            "explosive": 0.67,
+            "kinetic": 0.67,
+            "thermal": 0.67
+          }
+        },
+        "lockedTargets": [
+          "zeta"
+        ],
+        "modules": [
+          {
+            "id": "eft-3",
+            "kind": "trackingDisruption",
+            "active": true,
+            "target": "zeta",
+            "damage": 0,
+            "cycleUs": 10000000,
+            "range": 72000,
+            "capacitorCost": 13.5,
+            "profile": {
+              "em": 0,
+              "explosive": 0,
+              "kinetic": 0,
+              "thermal": 0
+            },
+            "tracking": 0,
+            "signatureResolution": 0,
+            "falloff": 0,
+            "ammo": 0,
+            "ammoPerActivation": 0,
+            "reloadCapacity": 0,
+            "reloadDurationUs": 0,
+            "automaticReload": false,
+            "reloadReserve": 0,
+            "repairLayer": "armor",
+            "repairAmount": 0,
+            "repairAtEnd": false,
+            "fitPath": "med:0",
+            "stopAtUs": 21000000
+          }
+        ],
+        "disruptionEft": "[Arbitrator, C7 tracking disruption]\n\nTracking Disruptor II\n"
+      },
+      {
+        "id": "zeta",
+        "team": "zeta",
+        "position": {
+          "x": 25000,
+          "y": 0,
+          "z": 0
+        },
+        "velocity": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "signatureRadius": 35,
+        "lockRange": 28125,
+        "damageTakenMultiplier": 1,
+        "capacitorCapacity": 312.5,
+        "capacitorRechargeSeconds": 93.75,
+        "capacitor": 312.5,
+        "shieldRechargeSeconds": 468.75,
+        "shield": {
+          "capacity": 562.5,
+          "hitpoints": 562.5,
+          "resonances": {
+            "em": 1,
+            "explosive": 0.5,
+            "kinetic": 0.6,
+            "thermal": 0.8
+          }
+        },
+        "armor": {
+          "capacity": 562.5,
+          "hitpoints": 562.5,
+          "resonances": {
+            "em": 0.4,
+            "explosive": 0.9,
+            "kinetic": 0.75,
+            "thermal": 0.65
+          }
+        },
+        "hull": {
+          "capacity": 437.5,
+          "hitpoints": 437.5,
+          "resonances": {
+            "em": 0.67,
+            "explosive": 0.67,
+            "kinetic": 0.67,
+            "thermal": 0.67
+          }
+        },
+        "lockedTargets": [
+          "alpha"
+        ],
+        "modules": [
+          {
+            "id": "eft-4",
+            "kind": "turret",
+            "active": false,
+            "target": "alpha",
+            "damage": 46.963125,
+            "cycleUs": 1350000,
+            "range": 600,
+            "capacitorCost": 0,
+            "profile": {
+              "em": 0.75,
+              "explosive": 0.16666666666666669,
+              "kinetic": 0.08333333333333334,
+              "thermal": 0
+            },
+            "tracking": 521.25,
+            "signatureResolution": 40000,
+            "falloff": 8062.5,
+            "ammo": 100,
+            "ammoPerActivation": 1,
+            "reloadCapacity": 200,
+            "reloadDurationUs": 10000000,
+            "automaticReload": false,
+            "reloadReserve": 0,
+            "repairLayer": "armor",
+            "repairAmount": 0,
+            "repairAtEnd": false,
+            "fitPath": "high:0"
+          }
+        ],
+        "disruptionEft": "[Rifter, C7 inactive turret recipient]\n\n\n125mm Gatling AutoCannon II, EMP S\n"
+      }
+    ]
+  },
+  "observeAtUs": [
+    0,
+    1000000,
+    9000000,
+    10000000,
+    11000000,
+    19000000,
+    20000000,
+    21000000,
+    29000000,
+    30000000,
+    31000000,
+    60000000
+  ]
+}

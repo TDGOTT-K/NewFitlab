@@ -15,6 +15,7 @@ using NEngine.Rules.Eve.Combat.Nos;
 using NEngine.Rules.Eve.Combat.Injection;
 using NEngine.Rules.Eve.Combat.Ecm;
 using NEngine.Rules.Eve.Combat.Damp;
+using NEngine.Rules.Eve.Combat.Disruption;
 
 namespace NEngine.Host;
 
@@ -43,6 +44,8 @@ public static class CombatCaseRunner
             ? simulation.Api<InjectionApi>(EveModules.Id(EveModule.Injection)) : null;
         var ecm = scenario.SchemaVersion == 9 ? simulation.Api<EcmApi>(EveModules.Id(EveModule.Ecm)) : null;
         var damp = scenario.SchemaVersion == 10 ? simulation.Api<DampApi>(EveModules.Id(EveModule.Damp)) : null;
+        var disruption = scenario.SchemaVersion == 11
+            ? simulation.Api<DisruptionApi>(EveModules.Id(EveModule.Disruption)) : null;
         var result = new SortedDictionary<string, double>(StringComparer.Ordinal);
         var eventCounts = new Dictionary<string, int>(StringComparer.Ordinal);
         var shotCounts = new Dictionary<int, long>();
@@ -123,6 +126,15 @@ public static class CombatCaseRunner
                     result[path + "activations"] = row.Activations;
                     result[path + "ammo"] = row.Ammo;
                     result[path + "readyAtUs"] = row.ReadyAtUs;
+                    if (disruption is not null)
+                    {
+                        result[path + "active"] = row.Active ? 1 : 0;
+                        result[path + "retryAtUs"] = row.RetryAtUs;
+                        var turret = prefix + "ships/" + definition.Name(source) + "/turrets/" + module.Id + "/";
+                        result[turret + "tracking"] = disruption.Attribute(entity, module.TurretSlots!.Tracking);
+                        result[turret + "optimal"] = disruption.Attribute(entity, module.TurretSlots.Optimal);
+                        result[turret + "falloff"] = disruption.Attribute(entity, module.TurretSlots.Falloff);
+                    }
                     if (scenario.SchemaVersion == 5)
                     {
                         result[path + "active"] = row.Active ? 1 : 0;
@@ -132,6 +144,8 @@ public static class CombatCaseRunner
                     if (module.Kind == ModuleKind.Missile)
                         CombatMissileObservations.Project(simulation, entity, module.Missile!, path, result);
                 }
+                else if (module.Kind == ModuleKind.TrackingDisruption)
+                    CombatDisruptionObservations.Project(definition, disruption!, entity, path, result);
                 else if (module.Kind == ModuleKind.SensorDamp)
                 {
                     var row = damp!.Read(entity);

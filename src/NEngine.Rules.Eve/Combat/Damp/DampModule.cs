@@ -31,6 +31,10 @@ internal sealed class DampModule(CombatDefinition definition) : ISimulationModul
     {
         rows = context.CreateTable(new DampCodec());
         attributes = context.CreateAttributeTable();
+        var hasDamp = false;
+        for (var i = 0; i < definition.Modules.Length; i++)
+            hasDamp |= definition.Modules[i].Kind == ModuleKind.SensorDamp;
+        if (!hasDamp) return;
         for (var i = 0; i < definition.Ships.Length; i++)
             attributes.Attach(definition.Ship(i), definition.Ships[i].DampReceiver!.Program);
         for (var i = 0; i < definition.Modules.Length; i++)
