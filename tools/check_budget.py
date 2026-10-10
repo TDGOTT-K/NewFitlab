@@ -6,11 +6,20 @@ import json
 import subprocess
 import sys
 from pathlib import Path, PurePosixPath
+from typing import NamedTuple
 
 PROTECTED = ("AGENTS.md", ".github/", "build/", "Directory.Build.", "src/NEngine.Analyzers/")
 FORBIDDEN = ("docs/requests/", "docs/history/", "evidence/")
 DOC_EXEMPT = {"cases/DEVIATIONS.md", "docs/ARCHITECTURE.md"}
 ROOT = Path(__file__).resolve().parents[1]
+
+
+class Change(NamedTuple):
+    """A numstat record: additions belong to destination, deletions to source."""
+    source: str
+    destination: str
+    added: int
+    removed: int
 
 
 def git(*args):
@@ -19,18 +28,22 @@ def git(*args):
 
 
 def changes(base):
+    return parse_numstat(git("diff", "--numstat", "-z", "--find-renames", base + "...HEAD"))
+
+
+def parse_numstat(out):
     # -z: "added\tremoved\tpath\0", or for renames "added\tremoved\t\0old\0new\0".
-    out = git("diff", "--numstat", "-z", "--find-renames", base + "...HEAD")
     fields = iter(out.split("\0"))
     for field in fields:
         if not field:
             continue
-        added, _, path = field.split("\t", 2)
+        added, removed, path = field.split("\t", 2)
+        source = path
         if not path:
-            next(fields)
+            source = next(fields)
             path = next(fields)
         # Deletions add no lines, but they still go through the protected and forbidden path checks.
-        yield path, 0 if added == "-" or not (ROOT / path).exists() else int(added)
+        yield Change(source, path, 0 if added == "-" else int(added), 0 if removed == "-" else int(removed))
 
 
 def kind(path):
@@ -43,14 +56,24 @@ def kind(path):
     return "other"
 
 
+def line_totals(changed):
+    totals = {"test": 0, "production": 0}
+    test_removed = 0
+    for change in changed:
+        destination_kind = kind(change.destination)
+        if destination_kind in totals:
+            totals[destination_kind] += change.added
+        if kind(change.source) == "test":
+            test_removed += change.removed
+    return totals, test_removed
+
+
 def check(base, labels, check_files):
     errors = []
-    files = dict(changes(base))
+    files = {change.destination: change for change in changes(base)}
     added_paths = set(git("diff", "--name-only", "-z", "--diff-filter=A", base + "...HEAD").split("\0"))
-    totals = {"test": 0, "production": 0}
-    for path, added in files.items():
-        if kind(path) in totals:
-            totals[kind(path)] += added
+    totals, test_removed = line_totals(files.values())
+    for path in files:
         if path.startswith(FORBIDDEN):
             errors.append(path + ": forbidden path")
         if path.startswith(PROTECTED) and "arch" not in labels:
@@ -58,7 +81,8 @@ def check(base, labels, check_files):
         if (path in added_paths and path.endswith(".md") and path.startswith("docs/")
                 and path not in DOC_EXEMPT):
             errors.append(path + ": new docs Markdown")
-    if totals["test"] > totals["production"]:
+    # A PR that shrinks the tests (dedup, moving to a shared helper) passes without production code.
+    if totals["test"] > totals["production"] and totals["test"] > test_removed:
         errors.append(f"test lines added {totals['test']} > production lines added {totals['production']}")
     docs = [p for p in files if p.endswith(".md")]
     # An arch-labeled PR may change only AGENTS.md: the user approved it, and the rules have no code to go with.
@@ -72,7 +96,7 @@ def check(base, labels, check_files):
         print(f"ne check pass: base {before}, head {after}")
         if after < before:
             errors.append(f"ne check pass count dropped from {before} to {after}")
-    print(f"lines added: production {totals['production']}, test {totals['test']}")
+    print(f"lines added: production {totals['production']}, test {totals['test']} (test removed {test_removed})")
     return errors
 
 
