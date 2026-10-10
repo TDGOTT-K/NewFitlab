@@ -14,7 +14,7 @@ internal sealed record Reference(string Source, Dictionary<string, Dictionary<in
 
 /// <summary>Conditional reference gaps for sensor stacking, NOS cost, capital travel and capital agility.
 /// Only the conflicting values are excluded; raw captures and downstream comparisons are retained.</summary>
-internal sealed record ReferenceExclusions(HashSet<ItemAttribute> Attributes, HashSet<string> Stats)
+internal sealed partial record ReferenceExclusions(HashSet<ItemAttribute> Attributes, HashSet<string> Stats)
 {
     private const int CloakPenaltyEffect = 854;
     private const int ScanResolution = 564;
@@ -31,6 +31,7 @@ internal sealed record ReferenceExclusions(HashSet<ItemAttribute> Attributes, Ha
             ExcludeUnmodeledCapitalTravel(fit, data, attributes);
             ExcludeCloakCpuRepresentation(fit, data, attributes);
             ExcludeIndustrialCoreConsumption(fit, data, attributes);
+            ExcludeIntegratedAnalyzerStrength(fit, data, attributes);
             // 自动判定 #153: Pyfa's active NOS capacitorNeed is assumed transfer credit.
             // Keep the raw reference; judge literal fitted activation cost against legacy/SDE.
             // No other source parameter, capacitor statistic or downstream target is excluded.
