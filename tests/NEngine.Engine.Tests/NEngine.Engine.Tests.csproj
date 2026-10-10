@@ -32,5 +32,6 @@
     <ProjectReference Include="../../src/NEngine.World/NEngine.World.csproj" />
     <ProjectReference Include="../../src/NEngine.Rules.Eve/NEngine.Rules.Eve.csproj" />
     <ProjectReference Include="../../src/NEngine.Host/NEngine.Host.csproj" />
+    <ProjectReference Include="../../src/NEngine.Scripting/NEngine.Scripting.csproj" />
   </ItemGroup>
 </Project>
