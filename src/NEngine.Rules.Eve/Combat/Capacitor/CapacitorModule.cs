@@ -19,6 +19,7 @@ public sealed class CapacitorApi
 {
     private readonly CombatDefinition definition;
     private readonly ITableView<CapacitorRow> rows;
+    internal ITableView<StoppedRecharge>? Stopped { get; set; }
 
     internal CapacitorApi(CombatDefinition definition, ITableView<CapacitorRow> rows)
     {
@@ -30,7 +31,8 @@ public sealed class CapacitorApi
     {
         var row = rows.Read(ship);
         var recharge = definition.Body(ship.Index).Capacitor;
-        return Recharge.At(recharge.Capacity, recharge.RechargeSeconds, row.AnchorAmount, row.AnchorUs, nowUs);
+        return Stopped?.Read(ship).Stopped == true ? row.AnchorAmount
+            : Recharge.At(recharge.Capacity, recharge.RechargeSeconds, row.AnchorAmount, row.AnchorUs, nowUs);
     }
 
 }
@@ -49,6 +51,7 @@ internal sealed class CapacitorModule(CombatDefinition definition) : ISimulation
 {
     private TableWriter<CapacitorRow> rows = null!;
     private CapacitorApi api = null!;
+    private TableWriter<StoppedRecharge>? stopped;
 
     public void Initialize(ModuleContext context)
     {
@@ -56,6 +59,11 @@ internal sealed class CapacitorModule(CombatDefinition definition) : ISimulation
         for (var i = 0; i < definition.BodyCount; i++)
             rows.Write(definition.BodyEntity(i), new CapacitorRow(definition.Body(i).CapacitorAmount, 0));
         api = new CapacitorApi(definition, rows.View);
+        if (definition.DestructionLifecycle)
+        {
+            stopped = context.CreateTable(new StoppedRechargeCodec());
+            api.Stopped = stopped.View;
+        }
         context.Publish(api);
     }
 
@@ -65,6 +73,13 @@ internal sealed class CapacitorModule(CombatDefinition definition) : ISimulation
     /// <summary>Frozen SpendCapacitor: subtract from the current amount and re-anchor at now.</summary>
     public void Apply(in DeferredCommand command, ModuleContext context)
     {
+        if (command.Data.Code == Destruction.Command)
+        {
+            var destroyed = command.Data.Target;
+            rows.Write(destroyed, new(api.Amount(destroyed, context.TimeUs), context.TimeUs));
+            stopped!.Write(destroyed, new(true));
+            return;
+        }
         if ((CapacitorCommand)command.Data.Code != CapacitorCommand.Spend)
             throw new KernelFaultException(KernelFault.Registration);
         var ship = command.Data.Target;

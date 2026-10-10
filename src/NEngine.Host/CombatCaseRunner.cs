@@ -9,6 +9,7 @@ using NEngine.Rules.Eve.Combat.Missiles;
 using NEngine.Data;
 using NEngine.Rules.Eve.Combat.Drones;
 using NEngine.Rules.Eve.Combat.Space;
+using NEngine.Rules.Eve.Combat.Targeting;
 
 namespace NEngine.Host;
 
@@ -29,6 +30,7 @@ public static class CombatCaseRunner
         var repairs = simulation.Api<RepairApi>(EveModules.Id(EveModule.Repairs));
         var drones = definition.HasDrones ? simulation.Api<DroneApi>(EveModules.Id(EveModule.Drones)) : null;
         var space = simulation.Api<SpaceApi>(EveModules.Id(EveModule.Space));
+        var targeting = simulation.Api<TargetingApi>(EveModules.Id(EveModule.Targeting));
         var result = new SortedDictionary<string, double>(StringComparer.Ordinal);
         var eventCounts = new Dictionary<string, int>(StringComparer.Ordinal);
         var shotCounts = new Dictionary<int, long>();
@@ -53,6 +55,13 @@ public static class CombatCaseRunner
                 result[path + "armor"] = hp.Armor;
                 result[path + "hull"] = hp.Hull;
                 result[path + "capacitor"] = capacitor.Amount(ship, time);
+                if (scenario.SchemaVersion == 5)
+                {
+                    result[path + "destroyed"] = defense.InSpace(ship) ? 0 : 1;
+                    for (var t = 0; t < definition.Ships.Length; t++)
+                        result[path + "locks/" + definition.Ships[t].Id] =
+                            targeting.Contains(ship, definition.Ship(t)) ? 1 : 0;
+                }
             }
             for (var i = 0; i < definition.Drones.Length; i++)
             {
@@ -87,6 +96,12 @@ public static class CombatCaseRunner
                     result[path + "activations"] = row.Activations;
                     result[path + "ammo"] = row.Ammo;
                     result[path + "readyAtUs"] = row.ReadyAtUs;
+                    if (scenario.SchemaVersion == 5)
+                    {
+                        result[path + "active"] = row.Active ? 1 : 0;
+                        for (var t = 0; t < definition.Ships.Length; t++)
+                            result[path + "target/" + definition.Ships[t].Id] = row.Active && row.Target == t ? 1 : 0;
+                    }
                     if (module.Kind == ModuleKind.Missile)
                         CombatMissileObservations.Project(simulation, entity, module.Missile!, path, result);
                 }

@@ -43,8 +43,8 @@ public sealed class DefenseApi
     {
         var row = rows.Read(ship);
         var recharge = definition.Body(ship.Index).ShieldRecharge;
-        var shield = Recharge.At(recharge.Capacity, recharge.RechargeSeconds, row.ShieldAnchor, row.ShieldAnchorUs,
-            nowUs);
+        var shield = row.Hull == 0 ? row.ShieldAnchor
+            : Recharge.At(recharge.Capacity, recharge.RechargeSeconds, row.ShieldAnchor, row.ShieldAnchorUs, nowUs);
         return new(shield, row.Armor, row.Hull);
     }
 

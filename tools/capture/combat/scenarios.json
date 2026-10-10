@@ -1,5 +1,27 @@
 [
   {
+    "id": "combat-destruction-retarget", "group": "C5 three-hull destruction and retargeting",
+    "schemaVersion": 5, "seed": 839,
+    "observeAtUs": [0, 1000000, 2000000, 4000000, 7000000, 8000000, 12000000, 20000000],
+    "locks": { "alpha": ["beta", "zeta"], "beta": ["alpha"], "zeta": ["beta", "alpha"] },
+    "commands": [
+      { "timeUs": 8000000, "ship": "alpha", "module": "eft-4", "target": "zeta" },
+      { "timeUs": 8000000, "ship": "alpha", "module": "eft-5", "target": "zeta" },
+      { "timeUs": 8000000, "ship": "alpha", "module": "eft-6", "target": "zeta" },
+      { "timeUs": 8000000, "ship": "zeta", "module": "eft-4", "target": "alpha" },
+      { "timeUs": 8000000, "ship": "zeta", "module": "eft-5", "target": "alpha" },
+      { "timeUs": 8000000, "ship": "zeta", "module": "eft-6", "target": "alpha" }
+    ],
+    "pilots": [
+      { "id": "alpha", "x": 0, "shield": 1, "armor": 1,
+        "eft": "[Rifter, C5 attacker]\n\n\n125mm Gatling AutoCannon II, EMP S\n125mm Gatling AutoCannon II, EMP S\n125mm Gatling AutoCannon II, EMP S\n" },
+      { "id": "beta", "x": 500, "shield": 0, "armor": 0,
+        "eft": "[Rifter, C5 damaged attacker]\n\n\n125mm Gatling AutoCannon II, EMP S\n" },
+      { "id": "zeta", "x": 1000, "shield": 1, "armor": 1,
+        "eft": "[Rifter, C5 attacker]\n\n\n125mm Gatling AutoCannon II, EMP S\n125mm Gatling AutoCannon II, EMP S\n125mm Gatling AutoCannon II, EMP S\n" }
+    ]
+  },
+  {
     "id": "combat-drone-lifecycle", "group": "C4 fitted combat drone lifecycle", "schemaVersion": 4,
     "observeAtUs": [0, 1000000, 2000000, 4000000, 8000000, 12000000, 20000000, 24000000, 30000000, 40000000],
     "recallAtUs": 20000000,

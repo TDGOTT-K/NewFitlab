@@ -1,0 +1,52 @@
+using NEngine.Kernel.Runtime;
+using NEngine.Rules.Eve.Combat.Cycles;
+
+namespace NEngine.Rules.Eve.Combat.Turrets;
+
+/// <summary>C5-only cancellation state; older slice snapshots and hashes retain their existing tables.</summary>
+internal readonly record struct TurretTimer(TimerHandle Activation);
+
+internal sealed class TurretTimerCodec : IRowCodec<TurretTimer>
+{
+    public void Write(StateWriter writer, in TurretTimer row)
+    {
+        writer.Int32(row.Activation.Slot);
+        writer.Int64(row.Activation.Generation);
+    }
+}
+
+internal sealed partial class TurretModule
+{
+    private TableWriter<TurretTimer>? timers;
+
+    private void ScheduleActivation(ModuleContext context, EntityId entity, long timeUs)
+    {
+        var timer = context.ScheduleTimer(
+            ModuleCycle.Activation(context.Id, entity, timeUs, (int)TurretEvent.Activate));
+        if (timers is not null) timers.Write(entity, new(timer));
+    }
+
+    private void Stop(EntityId entity, ModuleContext context)
+    {
+        var row = rows.Read(entity);
+        rows.Write(entity, row with { Active = false, Target = -1, RetryAtUs = ModuleCycle.NoTime });
+        context.CancelTimer(timers!.Read(entity).Activation);
+        timers.Write(entity, default);
+    }
+
+    private void Retarget(EntityId entity, int targetOrdinal, ModuleContext context)
+    {
+        ref readonly var module = ref definition.ModuleOf(entity);
+        var ship = definition.Ship(module.Ship);
+        var target = definition.Ship(targetOrdinal);
+        var failure = !defense.InSpace(ship) ? EveReason.EntityDestroyed
+            : !defense.InSpace(target) ? EveReason.TargetUnavailable : targeting.Failure(ship, target);
+        context.Emit((int)(failure == EveReason.None ? EveEvent.CommandAccepted : EveEvent.CommandRejected),
+            ship, target, entity, 0, reason: (int)failure);
+        if (failure != EveReason.None) return;
+        var row = rows.Read(entity);
+        context.CancelTimer(timers!.Read(entity).Activation);
+        rows.Write(entity, row with { Active = true, Target = targetOrdinal, RetryAtUs = ModuleCycle.NoTime });
+        ScheduleActivation(context, entity, System.Math.Max(context.TimeUs, row.ReadyAtUs));
+    }
+}

@@ -60,7 +60,12 @@ internal sealed partial class DefenseModule
         var appliedHitpoints = 0d + (before.Shield - after.Shield) + (before.Armor - after.Armor)
             + (before.Hull - after.Hull);
         context.Emit((int)EveEvent.LayeredDamageResolved, EntityId.None, target, EntityId.None, appliedHitpoints);
-        if (after.Hull == 0) throw new EveCapabilityGapException("ship-destruction");
+        if (after.Hull == 0)
+        {
+            if (!definition.DestructionLifecycle) throw new EveCapabilityGapException("ship-destruction");
+            context.Emit((int)EveEvent.ShipDestroyed, EntityId.None, target, EntityId.None, 0);
+            Destruction.Notify(context, target);
+        }
     }
 
     private sealed class TargetThenArrival(DamageBatchCounters work) : IComparer<Hit>

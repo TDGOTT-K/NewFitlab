@@ -76,8 +76,10 @@ public static partial class CombatAdmission
         if (projectiles > 100_000) return Reject(CombatAdmissionError.Capacity, "missiles");
         var droneError = Drones(dronesInput, ships, shipIndex, modules, out var drones, out var droneLocation);
         if (droneError != CombatAdmissionError.None) return Reject(droneError, droneLocation);
+        var commandError = Commands(input, shipDefinitions, shipIndex, modules, out var seeds);
+        if (commandError != CombatAdmissionError.None) return Reject(commandError, "commands");
         var combat = new CombatDefinition(input.Seed, shipDefinitions, bodies, shipEntities, droneEntities,
-            modules.ToArray(), (int)projectiles, drones);
+            modules.ToArray(), (int)projectiles, drones, input.Commands is not null);
         var factories = new List<IModuleFactory>
         {
             new CapacitorFactory(combat), new DefenseFactory(combat), new SpaceFactory(combat),
@@ -88,9 +90,9 @@ public static partial class CombatAdmission
         // Each module has at most two pending queue events (activation plus reload or completion), plus one
         // damage batch per boundary; every boundary handles at most a few events per module.
         var capacity = combat.EntityCount + (int)projectiles;
-        var events = 2 * combat.Modules.Length + (int)projectiles + 8;
+        var events = 2 * combat.Modules.Length + (int)projectiles + 8 + seeds.Length;
         var kernel = SimulationAdmission.Compile(new(capacity, combat.EntityCount, EvePhases.Count, events,
-            BoundaryBudget: 64 * (capacity + 4), factories, [], EvePhases.Policies(),
+            BoundaryBudget: 64 * (capacity + 4), factories, seeds, EvePhases.Policies(),
             MaxBufferedEvents: 1 << 20));
         return kernel.Accepted
             ? new(new CombatSession(combat, kernel.Value!), CombatAdmissionError.None, "")

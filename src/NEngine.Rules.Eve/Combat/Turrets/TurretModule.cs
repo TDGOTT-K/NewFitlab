@@ -39,7 +39,7 @@ public sealed class TurretApi(ITableView<TurretRow> rows)
 }
 
 /// <summary>Queue event codes of this module. Each turret has at most one pending event of each kind.</summary>
-internal enum TurretEvent { Activate = 1, ReloadDone = 2 }
+internal enum TurretEvent { Activate = 1, ReloadDone = 2, Retarget = 3 }
 
 /// <summary>
 /// Hybrid/projectile turrets (frozen DirectMechanism with Turret settings, plus per-activation ammunition and
@@ -67,6 +67,7 @@ internal sealed partial class TurretModule(CombatDefinition definition) : ISimul
     public void Initialize(ModuleContext context)
     {
         rows = context.CreateTable(new TurretCodec());
+        if (definition.DestructionLifecycle) timers = context.CreateTable(new TurretTimerCodec());
         for (var m = 0; m < definition.Modules.Length; m++)
         {
             ref readonly var module = ref definition.Modules[m];
@@ -76,7 +77,7 @@ internal sealed partial class TurretModule(CombatDefinition definition) : ISimul
             rows.Write(entity, new TurretRow(module.Active, module.Target, 0, ModuleCycle.NoTime, 0,
                 module.Ammo, module.ReloadReserve, 0, ModuleCycle.NoTime, 0));
             if (module.Active)
-                context.Schedule(ModuleCycle.Activation(context.Id, entity, 0, (int)TurretEvent.Activate));
+                ScheduleActivation(context, entity, 0);
         }
         context.Publish(new TurretApi(rows.View));
     }
@@ -99,10 +100,17 @@ internal sealed partial class TurretModule(CombatDefinition definition) : ISimul
 
     public void Handle(in ScheduledEvent item, ModuleContext context)
     {
-        if ((TurretEvent)item.Data.Code == TurretEvent.ReloadDone) FinishReload(item.Data.Entity, context);
+        if ((TurretEvent)item.Data.Code == TurretEvent.Retarget)
+            Retarget(item.Data.Entity, (int)item.Data.Token, context);
+        else if ((TurretEvent)item.Data.Code == TurretEvent.ReloadDone) FinishReload(item.Data.Entity, context);
         else Activate(item.Data.Entity, context);
     }
 
-    public void Apply(in DeferredCommand command, ModuleContext context) { }
+    public void Apply(in DeferredCommand command, ModuleContext context)
+    {
+        for (var i = 0; i < definition.Modules.Length; i++)
+            if (definition.Ship(definition.Modules[i].Ship) == command.Data.Target)
+                Stop(definition.Module(i), context);
+    }
     public void Settle(ModuleContext context) { }
 }

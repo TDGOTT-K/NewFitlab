@@ -38,6 +38,10 @@ public enum EveEvent
     MissileExpired,
     MissileApplicationResolved,
     DroneStateChanged,
+    ShipDestroyed,
+    LockLost,
+    CommandAccepted,
+    CommandRejected,
 }
 
 /// <summary>Reason codes carried by events; text is the frozen literal (<see cref="EveReasonText"/>).</summary>
@@ -60,6 +64,8 @@ public enum EveReason
     ModeDamageTaken,
     RepairAtStart,
     RepairAtEnd,
+    SourceUnavailable,
+    EntityDestroyed,
 }
 
 /// <summary>Cold-path text for outputs and differential projections. Never compare these strings in rules.</summary>
@@ -84,6 +90,8 @@ public static class EveReasonText
         EveReason.ModeDamageTaken => "MODE_DAMAGE_TAKEN",
         EveReason.RepairAtStart => "start",
         EveReason.RepairAtEnd => "end",
+        EveReason.SourceUnavailable => "SOURCE_UNAVAILABLE",
+        EveReason.EntityDestroyed => "ENTITY_DESTROYED",
         _ => throw new System.ArgumentOutOfRangeException(nameof(reason)),
     };
 }

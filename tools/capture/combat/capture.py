@@ -99,6 +99,9 @@ def main():
         legacy.save(request_path, request)
         setup = {"locks": config["locks"], "observeAtUs": times}
         version = config.get("schemaVersion", 1)
+        if version == 5:
+            setup["schemaVersion"] = version
+            setup["commands"] = config["commands"]
         if version == 4:
             setup["schemaVersion"] = version
             setup["recallAtUs"] = config["recallAtUs"]
