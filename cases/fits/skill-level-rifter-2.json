@@ -1,0 +1,14 @@
+{
+  "id": "skill-level-rifter-2",
+  "source": "#310 captured per-level hull controls",
+  "eft": "[Rifter, zero skill control]\n200mm AutoCannon II,Hail S",
+  "skills": {
+    "default": 5,
+    "levels": {
+      "3329": 2
+    }
+  },
+  "states": {
+    "high:0": "active"
+  }
+}

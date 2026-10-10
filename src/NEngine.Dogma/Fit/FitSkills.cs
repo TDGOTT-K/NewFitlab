@@ -40,7 +40,7 @@ internal static class FitSkills
         ref readonly var type = ref data.Type(item.TypeId);
         foreach (var requirement in data.RequiredSkills(type))
         {
-            // Consult the profile even when a level-zero skill has no compiled skill instance.
+            // Requirements consult the input profile, independently of modifier construction.
             var actual = profile.Level(requirement.SkillTypeId);
             if (actual >= requirement.Level) continue;
             var skillName = data.Name(data.Type(requirement.SkillTypeId));

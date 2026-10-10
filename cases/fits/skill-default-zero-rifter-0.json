@@ -1,0 +1,14 @@
+{
+  "id": "skill-default-zero-rifter-0",
+  "source": "#310 default-zero and explicit trained override controls",
+  "eft": "[Rifter, default zero control]\n200mm AutoCannon II,Hail S",
+  "skills": {
+    "default": 0,
+    "levels": {
+      "3329": 0
+    }
+  },
+  "states": {
+    "high:0": "active"
+  }
+}
