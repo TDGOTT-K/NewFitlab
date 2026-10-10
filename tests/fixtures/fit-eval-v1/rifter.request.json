@@ -1,0 +1,9 @@
+{
+  "schemaVersion": "fit-eval-v1",
+  "hullTypeId": 587,
+  "modules": [],
+  "drones": [],
+  "implants": [],
+  "boosters": [],
+  "skills": { "defaultLevel": 5, "levels": {} }
+}

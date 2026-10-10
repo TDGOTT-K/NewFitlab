@@ -1,0 +1,9 @@
+{
+  "jsonrpc": "2.0",
+  "id": "search",
+  "result": {
+    "total": 1,
+    "offset": 0,
+    "types": [{ "typeId": 587, "name": "Rifter", "groupId": 25, "categoryId": 6, "published": true }]
+  }
+}

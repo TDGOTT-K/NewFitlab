@@ -310,6 +310,67 @@ CPU 与安全：
 | 100 舰战斗，每个 1 s tick | 1 s | 0.2 s（给脚本留余量） |
 | 战斗热路径每 tick 分配 | 0 | 0 |
 
+### 8.1 UI 静态配装协议 `fit-eval-v1`
+
+Host 的机器可读 JSON Schema 位于 `src/NEngine.Host/Fitting/fit-eval-v1.schema.json`，
+使用 JSON Schema 2020-12；`$defs/request` / `$defs/response` 是 `fit.evaluate` 的参数与结果，
+不含 JSON-RPC 外壳。这是独立于 Dogma 内部类型的 UI 契约，不影响 Kernel API。
+
+启动：`./ne.ps1 serve --stdio`（或已构建的 `NEngine.Cli serve --stdio`）。
+仅 stdio，无网络端口。UTF-8，每行一个 JSON-RPC 2.0 消息；stdout 只写响应，构建诊断走 stderr。
+进程只加载一次 StaticData（沿用 `NENGINE_STATIC`），每次调用重编译整个配装，无会话、修订号或 fit hash。
+EOF 正常退出；通知不响应；非空 batch 在一行内处理，全部为通知的 batch 不响应。
+请求 ID 为字符串、数字或 null，原样回显。不提供战斗、脚本或解释方法。
+
+| 方法 | named params | result |
+|---|---|---|
+| `fit.evaluate` | 下述完整配装对象 | 下述属性、统计量、问题和版本 |
+| `catalog.search` | `query=""`, `prefix=true`, 可选 `groupId` / `categoryId`, `publishedOnly=true`, `offset=0`, `limit=50` | `{total,offset,types:[TypeSummary]}` |
+| `catalog.type` | `typeId` | `{type:TypeSummary,groupName,rack,attributes,requiredSkills}` |
+| `catalog.charges` | `moduleTypeId`, `publishedOnly=true`, `offset=0`, `limit=50` | 同 search 的分页形状 |
+| `engine.info` | 省略或 `{}` | `{schemaVersion,engineVersion,dataBuild,dataSourceSha256,unsupported,categories}` |
+
+`TypeSummary` 为 `{typeId,name,groupId,categoryId,published}`。搜索忽略大小写，默认前缀匹配，
+`prefix=false` 为子串匹配；按英文名称（忽略大小写）、typeId 排序。分页 limit 为 1–500，
+offset 非负，total 是分页前数量。空搜索可以枚举；默认只返回已发布类型。
+`catalog.type` 可按 ID 查看未发布类型；rack 为 low/med/high/rig/sub，SDE 无槽位标记时为 null。
+attributes 是类型原生属性（原生单位），requiredSkills 为直接 SDE `{skillTypeId,level}` 数组，
+不推断间接需求。charges 只列出 category 8 且符合显式 chargeGroup1..5 的类型，
+双方声明 chargeSize 时要求相同。无 chargeGroup 声明返回空列表，不把未知兼容当成支持；
+这与 Dogma 的有界不匹配检查共享声明读取，不增加容量等规则。
+categories 为 `{categoryId,groups:[{groupId,name,published}]}`，按分类、组 ID 排序，含未发布组；
+现有二进制库没有分类名，故仅返回分类 ID，不编造名称。
+
+完整配装参数示例（裸 Rifter、技能默认 5）：
+
+```json
+{"schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],"drones":[],
+ "implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}},"cargo":[]}
+```
+
+模块是 `{rack,index,typeId,state,chargeTypeId?}`，state 为 offline/online/active/overload；
+index 从 0 起，保留空槽。无人机组是 `{index,typeId,count,active?}`（active 默认 0）。
+implants/boosters 是按输入顺序的 typeId 数组；skills 显式等级以技能 typeId 的十进制字符串为键，
+默认和显式等级均为 0–5。cargo 可省略或为 null，非空时是 `{typeId,quantity}` 数组（quantity 正整数），
+保持顺序和重复堆叠；为 #318 预留并可经 Host DTO JSON 往返，不创建 Dogma 实例、不影响统计量。
+结果不回显 fit。当前 v1 不接收深渊 roll、舰队加成、投射效果或战斗配置。
+
+结果包含 `schemaVersion="fit-eval-v1"`、程序集 informational `engineVersion`、StaticData 的
+`dataBuild`、`items`、`stats`、`issues`、`unsupported`。items 是路径 → 属性 ID 字符串 → 最终数值，
+包括 ship、char、low:N/med:N/high:N/rig:N/sub:N、模块路径后 `/charge`、drone:N、implant:N、
+booster:N 和适用时 mode；技能源没有输出路径。stats 直接投影现有 FitStats 名称和数值（见 cases/README），
+不是显示字符串；属性保持 SDE 原生单位，统计量沿用案例单位。issues 为 `{severity,code,path,message}`，
+severity 是 warning/error，path 可为 null；物理装配错误仍是正常结果，被拒物品不参与计算。
+无电容稳定性、应用伤害或铁骑统计量，unsupported 固定包含 `cap.stability`、`damage.applied`、`fighters`，
+不以 0 代替不支持。缺失属性/统计量就是缺失，不推断值；非有限数值确定地返回求值错误。
+
+错误遵守 JSON-RPC：解析失败 -32700，无效请求 -32600，未知方法 -32601，无效参数 -32602，
+非有限求值 -32000。错误为 `{jsonrpc:"2.0",id,error:{code,message}}`，没有 result。
+未知版本、未知字段、缺少必填字段、null 必填值、数字枚举、未知类型 ID 和越界技能等级拒绝。
+其他装配问题交给现有 Dogma；意外引擎故障不吞掉。通知的参数/方法错误不响应。
+一行请求例如 `{"jsonrpc":"2.0","id":1,"method":"catalog.search","params":{"query":"Rifter"}}`。
+黄金 JSON 与客户端集成测试位于 `tests/fixtures/fit-eval-v1` 和 Engine.Tests 的 FittingRpcTests。
+
 ## 9. 比对框架与案例库
 
 ```

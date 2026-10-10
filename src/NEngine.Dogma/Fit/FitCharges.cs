@@ -5,7 +5,7 @@ using NEngine.Data;
 namespace NEngine.Dogma.Fit;
 
 /// <summary>Loaded-charge admission from explicit pinned SDE declarations, before creating instances.</summary>
-internal static class FitCharges
+public static class FitCharges
 {
     private const int ChargeSizeAttribute = 128;
 
@@ -15,14 +15,14 @@ internal static class FitCharges
     /// launchers and capacitor boosters often have no size: do not invent size or capacity rules for them.
     /// Admission is independent of module state, and retains unresolved-type sentinels.
     /// </summary>
-    public static bool Admit(StaticData data, int moduleTypeId, int chargeTypeId, string path,
+    internal static bool Admit(StaticData data, int moduleTypeId, int chargeTypeId, string path,
         List<FitIssue> issues)
     {
         if (moduleTypeId < 0 || chargeTypeId < 0) return true;
         ref readonly var module = ref data.Type(moduleTypeId);
         ref readonly var charge = ref data.Type(chargeTypeId);
         var admitted = true;
-        if (!SupportedGroup(data, module, charge.GroupId))
+        if (!SupportedGroup(data, module, charge.GroupId, out _))
         {
             issues.Add(FitIssue.ChargeGroup(path, moduleTypeId, chargeTypeId, charge.GroupId));
             admitted = false;
@@ -37,10 +37,17 @@ internal static class FitCharges
         return admitted;
     }
 
-    private static bool SupportedGroup(StaticData data, in TypeRow module, int chargeGroup)
+    /// <summary>Catalog compatibility requires positive group evidence, unlike bounded mismatch admission.</summary>
+    public static bool DeclaredCompatible(StaticData data, in TypeRow module, in TypeRow charge)
+        => SupportedGroup(data, module, charge.GroupId, out var declared) && declared
+            && (!data.TryGetTypeAttribute(module, ChargeSizeAttribute, out var moduleSize)
+                || !data.TryGetTypeAttribute(charge, ChargeSizeAttribute, out var chargeSize)
+                || moduleSize == chargeSize);
+
+    private static bool SupportedGroup(StaticData data, in TypeRow module, int chargeGroup, out bool declared)
     {
         ReadOnlySpan<int> groupAttributes = [604, 605, 606, 609, 610];
-        var declared = false;
+        declared = false;
         foreach (var attribute in groupAttributes)
         {
             if (!data.TryGetTypeAttribute(module, attribute, out var group) || group == 0) continue;
