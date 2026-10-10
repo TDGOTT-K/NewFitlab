@@ -90,6 +90,9 @@ def main():
                                  "supplies": {m["id"]: pilot.get("supply", {
                                      "loaded": 100, "reserve": 0, "automaticReload": False})
                                               for m in fit["items"] if m.get("chargeTypeId") is not None}})
+            if config.get("schemaVersion") == 10:
+                participants[-1]["lockDurationSeconds"] = None
+                participants[-1]["targetingPolicy"] = "scan-signature-community-v1"
             if "capacitorInjectionPolicy" in pilot:
                 participants[-1]["capacitorInjectionPolicy"] = pilot["capacitorInjectionPolicy"]
             if "droneExperiment" in pilot:
@@ -108,6 +111,10 @@ def main():
             setup["inactiveAbilities"] = config["inactiveAbilities"]
             for key in ("stopAtUs", "stopShip", "stopModule"):
                 setup[key] = config[key]
+        if version == 10:
+            setup["schemaVersion"] = version
+            setup["dampFits"] = {p["id"]: p["eft"] for p in config["pilots"]}
+            setup["stopAtUs"] = config["stopAtUs"]
         if version == 9:
             setup["schemaVersion"] = version
             setup["ecmFits"] = {p["id"]: p["eft"] for p in config["pilots"]}

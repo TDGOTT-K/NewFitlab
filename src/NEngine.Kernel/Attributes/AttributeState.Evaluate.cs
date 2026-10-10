@@ -207,7 +207,19 @@ public sealed partial class AttributeState
             s.Index[ranked++] = i;
         }
         if (ranked == 0) return AttributeFault.None;
-        Array.Sort(s.Index, 0, ranked, s.PenaltyOrder);
+        // Array.Sort's comparer adapter allocates when a live dynamic effect adds a second ranked modifier.
+        // Slots are small; insertion order uses the same total comparer and reuses the owned scratch array.
+        for (var r = 1; r < ranked; r++)
+        {
+            var value = s.Index[r];
+            var before = r - 1;
+            while (before >= 0 && s.PenaltyOrder.Compare(s.Index[before], value) > 0)
+            {
+                s.Index[before + 1] = s.Index[before];
+                before--;
+            }
+            s.Index[before + 1] = value;
+        }
         var rank = 0;
         for (var r = 0; r < ranked; r++)
         {

@@ -138,6 +138,22 @@ existing fitting API; no engine modification or collector-side chance calculatio
 Capture with `python tools/capture/combat/capture.py --case combat-ecm`; add `--validate` to reproduce without
 rewriting answers. Other EWAR, mixed mechanisms, moving hulls, destruction and targeting automation are excluded.
 
+C7 uses `schemaVersion: 10` for `combat-sensor-damp`, one stationary fitted Maulus/Rifter experiment
+at 30 km. Each hull carries `dampEft`; one unscripted Remote Sensor Dampener II binds `fitPath`, and
+`dampStopAtUs` submits the captured stop intent. Capture selects the frozen engine's existing
+`scan-signature-community-v1` targeting policy. Initial payment fails; paid cycles at 10/20 s reduce
+the recipient's fitted range and scan resolution and invalidate its completed lock. The 25 s stop restores
+attributes without reacquiring that lock. The reference is adopted at medium confidence under
+ARCHITECTURE12.1(3), automatic decision #274. Registered fitted attribute programs own live 76/564;
+dynamic percentage modifiers use incremental settlement, preserving the recipient's Signal Amplifier II.
+Version 10 adds command counters to version 9, live `lockRange`, `scanResolution`, `lockDurationSeconds`,
+`lockAllowed`, `dampMultiplier`, and per-channel `damp/{LockRange,ScanResolution}/{sourcePercent,percent,
+startedAtUs,expiresAtUs,active}` observations. Effect times are -1 before the first paid activation and
+remain visible after stop. `lockAllowed` observes eligibility independently of completed locks.
+Capture with `python tools/capture/combat/capture.py --case combat-sensor-damp`; add `--validate` to
+reproduce without rewriting answers. Scripts, falloff, immunity/resistance, other EWAR, mixed mechanisms,
+motion, destruction and autonomous targeting are outside this experiment.
+
 C3 uses `schemaVersion: 3`, with the #147 user/operator decisions cited in each case's `sources`.
 It preserves existing observations and adds missile event counts and launcher `missile/` observations:
 position x/y/z, speed, deterministic lifetime sample and selected lifetimeUs, sampled impact signature/speed,

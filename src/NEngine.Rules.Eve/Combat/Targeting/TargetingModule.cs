@@ -2,12 +2,13 @@ using NEngine.Kernel.Runtime;
 using NEngine.Rules.Eve.Combat.Defense;
 using NEngine.Rules.Eve.Combat.Space;
 using NEngine.Rules.Eve.Combat.Ecm;
+using NEngine.Rules.Eve.Combat.Damp;
 
 namespace NEngine.Rules.Eve.Combat.Targeting;
 
 /// <summary>
 /// Completed scenario-given locks of one ship, fixed slots (-1 empty).
-/// C5 removes locks on hull destruction; acquisition and sensor-driven loss remain outside this slice.
+/// C5 removes locks on hull destruction; C7 removes out-of-range locks after fitted sensor settlement.
 /// </summary>
 public readonly record struct LockRow(int T0, int T1, int T2, int T3)
 {
@@ -41,6 +42,7 @@ public sealed class TargetingApi
     private DefenseApi defense = null!;
     private SpaceApi space = null!;
     private EcmApi? ecm;
+    private DampApi? damp;
 
     internal TargetingApi(CombatDefinition definition, ITableView<LockRow> rows)
     {
@@ -48,25 +50,27 @@ public sealed class TargetingApi
         this.rows = rows;
     }
 
-    internal void Bind(DefenseApi defenseApi, SpaceApi spaceApi, EcmApi? ecmApi)
+    internal void Bind(DefenseApi defenseApi, SpaceApi spaceApi, EcmApi? ecmApi, DampApi? dampApi)
     {
         defense = defenseApi;
         space = spaceApi;
         ecm = ecmApi;
+        damp = dampApi;
     }
 
     public bool Contains(EntityId ship, EntityId target) => rows.Read(ship).Contains(target.Index);
 
     /// <summary>
     /// Frozen <c>EffectSystem.LockFailure</c> then the TARGET_NOT_LOCKED check, in that order.
-    /// C7 admits the captured ECM source exception; cloaks and sensor visibility remain outside this slice.
+    /// C7 admits the captured ECM source exception and live dampened range; acquisition remains outside this slice.
     /// </summary>
     public EveReason Failure(EntityId ship, EntityId target)
     {
         if (!defense.InSpace(target)) return EveReason.TargetDestroyed;
         if (!defense.InSpace(ship)) return EveReason.EntityNotInSpace;
         if (ecm is not null && !ecm.Allows(ship, target)) return EveReason.EcmSourceException;
-        if (space.Distance(ship, target) > definition.Body(ship.Index).LockRange) return EveReason.OutOfRange;
+        var range = damp is null ? definition.Body(ship.Index).LockRange : damp.LockRange(ship);
+        if (space.Distance(ship, target) > range) return EveReason.OutOfRange;
         return rows.Read(ship).Contains(target.Index) ? EveReason.None : EveReason.TargetNotLocked;
     }
 }
@@ -94,11 +98,21 @@ internal sealed class TargetingModule(CombatDefinition definition) : ISimulation
     public void Bind(ModuleContext context) =>
         api.Bind(context.Api<DefenseApi>(EveModules.Id(EveModule.Defense)),
             context.Api<SpaceApi>(EveModules.Id(EveModule.Space)),
-            definition.Ships[0].EcmReceiver is null ? null : context.Api<EcmApi>(EveModules.Id(EveModule.Ecm)));
+            definition.Ships[0].EcmReceiver is null ? null : context.Api<EcmApi>(EveModules.Id(EveModule.Ecm)),
+            definition.Ships[0].DampReceiver is null ? null : context.Api<DampApi>(EveModules.Id(EveModule.Damp)));
 
     public void Handle(in ScheduledEvent item, ModuleContext context) { }
     public void Apply(in DeferredCommand command, ModuleContext context)
     {
+        if (command.Data.Code == 2)
+        {
+            var ship = command.Data.Source;
+            var target = command.Data.Target;
+            rows.Write(ship, rows.Read(ship).Without(target.Index));
+            context.Emit((int)EveEvent.LockLost, ship, target, EntityId.None, 0,
+                reason: (int)EveReason.OutOfRange);
+            return;
+        }
         var destroyed = command.Data.Target;
         for (var i = 0; i < definition.Ships.Length; i++)
         {

@@ -37,7 +37,7 @@ public sealed record CombatCase(int SchemaVersion, string Id, string Group, stri
     {
         var result = JsonSerializer.Deserialize<CombatCase>(File.ReadAllText(path), JsonOptions)
             ?? throw new InvalidDataException("Missing combat scenario.");
-        if (result.SchemaVersion is not (1 or 2 or 3 or 4 or 5 or 6 or 7 or 8 or 9 or 11)
+        if (result.SchemaVersion is not (1 or 2 or 3 or 4 or 5 or 6 or 7 or 8 or 9 or 10 or 11)
             || result.Ruleset != "eve-sde-3503375-combat-slice-v1"
             || result.Partition != 0 || result.Id != Path.GetFileNameWithoutExtension(path)
             || result.ObserveAtUs.Length == 0 || result.ObserveAtUs[0] != 0
@@ -54,7 +54,7 @@ public sealed record CombatCase(int SchemaVersion, string Id, string Group, stri
             || (result.SchemaVersion != 5 && result.Input.Commands is not null)
             || (result.SchemaVersion != 6 && result.Input.Ships.Any(s => s.NeutralizerEft is not null
                 || s.Modules.Any(m => m.Kind == ModuleKind.Neutralizer)))
-            || (result.SchemaVersion is not (6 or 7 or 8 or 9 or 11) && result.Input.Ships.Any(s =>
+            || (result.SchemaVersion is not (6 or 7 or 8 or 9 or 10 or 11) && result.Input.Ships.Any(s =>
                 s.Modules.Any(m => m.FitPath is not null)))
             || (result.SchemaVersion != 7 && result.Input.Ships.Any(s => s.NosEft is not null
                 || s.Modules.Any(m => m.Kind == ModuleKind.Nos)))
@@ -68,6 +68,15 @@ public sealed record CombatCase(int SchemaVersion, string Id, string Group, stri
                 || result.Input.Ships.Any(s => s.DisruptionEft is null || s.MotionEft is not null
                     || s.Drone is not null || s.DroneEft is not null || s.Modules.Length != 1
                     || s.Modules.Any(m => m.Kind is not (ModuleKind.Turret or ModuleKind.TrackingDisruption)))))
+            || (result.SchemaVersion != 10 && (result.Input.DampStopAtUs is not null
+                || result.Input.Ships.Any(s => s.DampEft is not null
+                    || s.Modules.Any(m => m.Kind == ModuleKind.SensorDamp))))
+            || (result.SchemaVersion == 10 && (result.Input.Ships.Length != 2
+                || result.Input.DampStopAtUs is not > 0 || result.Input.Ships.Sum(s => s.Modules.Length) != 1
+                || result.Input.Ships.Any(s => s.DampEft is null || s.MotionEft is not null
+                    || s.Drone is not null || s.DroneEft is not null || s.NeutralizerEft is not null
+                    || s.NosEft is not null || s.InjectionEft is not null || s.EcmEft is not null
+                    || s.Modules.Any(m => m.Kind != ModuleKind.SensorDamp))))
             || (result.SchemaVersion == 9 && (result.Input.Ships.Length != 2
                 || result.Input.Ships.Sum(s => s.Modules.Length) != 1
                 || result.Input.Ships.Any(s => s.EcmEft is null || s.MotionEft is not null
@@ -97,10 +106,11 @@ public sealed record CombatCase(int SchemaVersion, string Id, string Group, stri
 }
 
 // The wire schema excludes live CompiledFit objects; C2 carries EFT for existing motion admission.
-public sealed record CombatCaseInput(ulong Seed, CombatCaseShip[] Ships, CombatTargetCommand[]? Commands = null)
+public sealed record CombatCaseInput(ulong Seed, CombatCaseShip[] Ships, CombatTargetCommand[]? Commands = null,
+    long? DampStopAtUs = null)
 {
     public CombatScenario Scenario(StaticData? data = null) =>
-        new(Seed, Ships.Select(s => s.Input(data)).ToArray(), Commands);
+        new(Seed, Ships.Select(s => s.Input(data)).ToArray(), Commands, DampStopAtUs);
 }
 
 public sealed record CombatCaseShip(string Id, string Team, Vec3 Position, Vec3 Velocity,
@@ -109,13 +119,13 @@ public sealed record CombatCaseShip(string Id, string Team, Vec3 Position, Vec3 
     double ShieldRechargeSeconds, CombatLayerInput Shield, CombatLayerInput Armor, CombatLayerInput Hull,
     string[] LockedTargets, CombatModuleInput[] Modules, string? MotionEft = null, Vec3? MotionThrust = null,
     string? DroneEft = null, CombatDroneInput? Drone = null, string? NeutralizerEft = null, string? NosEft = null,
-    string? InjectionEft = null, string? EcmEft = null, string? DisruptionEft = null)
+    string? InjectionEft = null, string? EcmEft = null, string? DampEft = null, string? DisruptionEft = null)
 {
     public CombatShipInput Input(StaticData? data = null) => new(
         Id, Team, Position, Velocity, SignatureRadius, LockRange,
         DamageTakenMultiplier, CapacitorCapacity, CapacitorRechargeSeconds, Capacitor, ShieldRechargeSeconds,
         Shield, Armor, Hull, LockedTargets, Modules, Motion(data), DroneFit(data), Drone, NeutralizerFit(data),
-        NosFit(data), InjectionFit(data), EcmFit(data), DisruptionFit(data));
+        NosFit(data), InjectionFit(data), EcmFit(data), DampFit(data), DisruptionFit(data));
 
     private CompiledFit? DisruptionFit(StaticData? data)
     {
@@ -125,6 +135,16 @@ public sealed record CombatCaseShip(string Id, string Team, Vec3 Position, Vec3 
         if (parsed.Fit is null || parsed.Errors.Count != 0)
             throw new InvalidDataException(string.Join("; ", parsed.Errors));
         return FitCompiler.Compile(data, parsed.Fit, [872, 2113]);
+    }
+
+    private CompiledFit? DampFit(StaticData? data)
+    {
+        if (DampEft is null) return null;
+        var parsed = Eft.Parse(data ?? throw new InvalidDataException("Damp fitting requires static data."),
+            DampEft, SkillProfile.AllFive);
+        if (parsed.Fit is null || parsed.Errors.Count != 0)
+            throw new InvalidDataException(string.Join("; ", parsed.Errors));
+        return FitCompiler.Compile(data, parsed.Fit, [872, 2112]);
     }
 
     private CompiledFit? EcmFit(StaticData? data)

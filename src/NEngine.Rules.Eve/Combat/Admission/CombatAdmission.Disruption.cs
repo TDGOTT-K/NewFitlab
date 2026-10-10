@@ -16,7 +16,8 @@ public static partial class CombatAdmission
                 if (ship.DisruptionFit is not null) return CombatAdmissionError.Value;
             return CombatAdmissionError.None;
         }
-        if (ships.Length != 2 || input.Commands is not null) return CombatAdmissionError.Value;
+        if (ships.Length != 2 || input.Commands is not null || input.DampStopAtUs is not null)
+            return CombatAdmissionError.Value;
         var sources = 0;
         var turrets = 0;
         for (var s = 0; s < ships.Length; s++)
@@ -26,6 +27,7 @@ public static partial class CombatAdmission
             if (fit?.Program is null || ship.Motion is not null || ship.Velocity != Vec3.Zero
                 || ship.Drone is not null || ship.DroneFit is not null || ship.NeutralizerFit is not null
                 || ship.NosFit is not null || ship.InjectionFit is not null || ship.EcmFit is not null
+                || ship.DampFit is not null
                 || ship.Modules.Count != 1) return CombatAdmissionError.Value;
             var result = fit.Evaluate();
             foreach (var issue in result.Issues)

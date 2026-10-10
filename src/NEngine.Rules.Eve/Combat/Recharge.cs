@@ -18,12 +18,13 @@ public enum EveModule
     Nos = 9,
     Injection = 10,
     Ecm = 11,
-    Disruption = 12,
+    Damp = 12,
+    Disruption = 13,
 }
 
 public static class EveModules
 {
-    public const int Count = 13;
+    public const int Count = 14;
     public static ModuleId Id(EveModule module) => new((int)module);
 }
 

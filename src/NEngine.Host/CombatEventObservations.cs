@@ -15,7 +15,8 @@ public static class CombatEventObservations
         7 => Version6,
         8 => Version6,
         9 => Version9,
-        11 => Version11,
+        10 => Version10,
+        11 => Version10,
         _ => throw new InvalidDataException("Unsupported combat observation schema."),
     };
 
@@ -51,7 +52,7 @@ public static class CombatEventObservations
         "EffectAttempted", "EffectStarted", "EffectEnded", "LockLost",
     }).ToArray());
 
-    private static IReadOnlyList<string> Version11 { get; } = Array.AsReadOnly(Version9.Concat(new[]
+    private static IReadOnlyList<string> Version10 { get; } = Array.AsReadOnly(Version9.Concat(new[]
     {
         "CommandAccepted", "CommandRejected",
     }).ToArray());

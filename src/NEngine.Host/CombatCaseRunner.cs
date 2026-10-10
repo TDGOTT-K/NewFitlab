@@ -14,6 +14,7 @@ using NEngine.Rules.Eve.Combat.Neutralizers;
 using NEngine.Rules.Eve.Combat.Nos;
 using NEngine.Rules.Eve.Combat.Injection;
 using NEngine.Rules.Eve.Combat.Ecm;
+using NEngine.Rules.Eve.Combat.Damp;
 using NEngine.Rules.Eve.Combat.Disruption;
 
 namespace NEngine.Host;
@@ -42,6 +43,7 @@ public static class CombatCaseRunner
         var injection = scenario.SchemaVersion == 8
             ? simulation.Api<InjectionApi>(EveModules.Id(EveModule.Injection)) : null;
         var ecm = scenario.SchemaVersion == 9 ? simulation.Api<EcmApi>(EveModules.Id(EveModule.Ecm)) : null;
+        var damp = scenario.SchemaVersion == 10 ? simulation.Api<DampApi>(EveModules.Id(EveModule.Damp)) : null;
         var disruption = scenario.SchemaVersion == 11
             ? simulation.Api<DisruptionApi>(EveModules.Id(EveModule.Disruption)) : null;
         var result = new SortedDictionary<string, double>(StringComparer.Ordinal);
@@ -68,7 +70,7 @@ public static class CombatCaseRunner
                 result[path + "armor"] = hp.Armor;
                 result[path + "hull"] = hp.Hull;
                 result[path + "capacitor"] = capacitor.Amount(ship, time);
-                if (scenario.SchemaVersion is 5 or 9)
+                if (scenario.SchemaVersion is 5 or 9 or 10)
                 {
                     result[path + "destroyed"] = defense.InSpace(ship) ? 0 : 1;
                     for (var t = 0; t < definition.Ships.Length; t++)
@@ -80,6 +82,15 @@ public static class CombatCaseRunner
                         result[path + "ecm/sourceLockAllowed"] =
                             targeting.Failure(ship, definition.Ship(1 - i)) == EveReason.None ? 1 : 0;
                     }
+                }
+                if (damp is not null)
+                {
+                    result[path + "lockRange"] = damp.LockRange(ship);
+                    result[path + "scanResolution"] = damp.ScanResolution(ship);
+                    result[path + "dampMultiplier"] = definition.Ships[i].DampReceiver!.Multiplier;
+                    result[path + "lockDurationSeconds"] = damp.LockDurationSeconds(ship);
+                    result[path + "lockAllowed"] =
+                        space.Distance(ship, definition.Ship(1 - i)) <= damp.LockRange(ship) ? 1 : 0;
                 }
             }
             for (var i = 0; i < definition.Drones.Length; i++)
@@ -135,6 +146,24 @@ public static class CombatCaseRunner
                 }
                 else if (module.Kind == ModuleKind.TrackingDisruption)
                     CombatDisruptionObservations.Project(definition, disruption!, entity, path, result);
+                else if (module.Kind == ModuleKind.SensorDamp)
+                {
+                    var row = damp!.Read(entity);
+                    result[path + "activations"] = row.Activations;
+                    result[path + "readyAtUs"] = row.ReadyAtUs;
+                    result[path + "active"] = row.Active ? 1 : 0;
+                    result[path + "retryAtUs"] = row.RetryAtUs;
+                    foreach (var channel in new[] { "LockRange", "ScanResolution" })
+                    {
+                        var key = path + "damp/" + channel + "/";
+                        var percent = channel == "LockRange" ? module.Damp!.RangePercent : module.Damp!.ScanPercent;
+                        result[key + "sourcePercent"] = percent;
+                        result[key + "startedAtUs"] = row.StartedAtUs;
+                        result[key + "expiresAtUs"] = row.ExpiresAtUs;
+                        result[key + "active"] = row.EffectActive ? 1 : 0;
+                        result[key + "percent"] = row.Activations == 0 ? 0 : percent;
+                    }
+                }
                 else if (module.Kind == ModuleKind.Ecm)
                 {
                     var row = ecm!.Read(entity);

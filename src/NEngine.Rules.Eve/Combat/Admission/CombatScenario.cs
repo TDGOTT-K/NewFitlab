@@ -2,6 +2,7 @@ using NEngine.Dogma.Fit;
 using NEngine.Rules.Eve.Combat;
 using NEngine.Rules.Eve.Combat.Drones;
 using NEngine.Rules.Eve.Combat.Ecm;
+using NEngine.Rules.Eve.Combat.Damp;
 
 namespace NEngine.Rules.Eve.Combat.Admission;
 
@@ -10,7 +11,7 @@ namespace NEngine.Rules.Eve.Combat.Admission;
 /// T112-T115 finish, derived from the frozen assembler). Admission validates it once and numbers entities.
 /// </summary>
 public sealed record CombatScenario(ulong Seed, IReadOnlyList<CombatShipInput> Ships,
-    IReadOnlyList<CombatTargetCommand>? Commands = null);
+    IReadOnlyList<CombatTargetCommand>? Commands = null, long? DampStopAtUs = null);
 
 /// <summary>Explicit scenario ActivateAbility intent, with time and stable external identities.</summary>
 public sealed record CombatTargetCommand(long TimeUs, string Ship, string Module, string Target);
@@ -23,7 +24,7 @@ public sealed record CombatShipInput(
     IReadOnlyList<string> LockedTargets, IReadOnlyList<CombatModuleInput> Modules,
     CombatMotionInput? Motion = null, CompiledFit? DroneFit = null, CombatDroneInput? Drone = null,
     CompiledFit? NeutralizerFit = null, CompiledFit? NosFit = null, CompiledFit? InjectionFit = null,
-    CompiledFit? EcmFit = null, CompiledFit? DisruptionFit = null);
+    CompiledFit? EcmFit = null, CompiledFit? DampFit = null, CompiledFit? DisruptionFit = null);
 
 /// <summary>Compiled fitting and desired velocity as a fraction of settled maximum speed.
 /// A zero vector brakes; a unit vector requests full speed in that direction.</summary>
@@ -44,8 +45,8 @@ public sealed record CombatModuleInput(
     RepairLayer RepairLayer = RepairLayer.Armor, double RepairAmount = 0, bool RepairAtEnd = false,
     MissileParameters? Missile = null, string? FitPath = null, NeutralizerParameters? Neutralizer = null,
     NosParameters? Nos = null, InjectionParameters? Injection = null,
-    EcmParameters? Ecm = null, DisruptionParameters? Disruption = null, TurretAttributeSlots? TurretSlots = null,
-    long? StopAtUs = null);
+    EcmParameters? Ecm = null, DampParameters? Damp = null, DisruptionParameters? Disruption = null,
+    TurretAttributeSlots? TurretSlots = null, long? StopAtUs = null);
 
 public enum CombatAdmissionError : byte
 {
