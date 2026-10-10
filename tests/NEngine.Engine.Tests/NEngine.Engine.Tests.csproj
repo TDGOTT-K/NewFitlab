@@ -23,6 +23,7 @@
     <Compile Include="../../tools/NEngine.Check/MissileProvenance.cs" Link="Check/MissileProvenance.cs" />
     <Compile Include="../../tools/NEngine.Check/Comparison.cs" Link="Check/Comparison.cs" />
     <Compile Include="../../tools/NEngine.Check/AncillaryArmorComparison.cs" Link="Check/AncillaryArmorComparison.cs" />
+    <Compile Include="../../tools/NEngine.Check/IshkurShieldComparison.cs" Link="Check/IshkurShieldComparison.cs" />
     <Compile Include="../../tools/NEngine.Check/FittingCpuComparison.cs" Link="Check/FittingCpuComparison.cs" />
     <Compile Include="../../tools/NEngine.Check/DiagnosticAttribution.cs" Link="Check/DiagnosticAttribution.cs" />
     <Compile Include="../../tools/NEngine.Check/ExplainTrace.cs" Link="Check/ExplainTrace.cs" />
