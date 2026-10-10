@@ -15,11 +15,12 @@ public enum EveModule
     Missiles = 6,
     Drones = 7,
     Neutralizers = 8,
+    Nos = 9,
 }
 
 public static class EveModules
 {
-    public const int Count = 9;
+    public const int Count = 10;
     public static ModuleId Id(EveModule module) => new((int)module);
 }
 

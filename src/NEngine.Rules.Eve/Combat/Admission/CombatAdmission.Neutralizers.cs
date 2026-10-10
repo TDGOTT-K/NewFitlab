@@ -22,7 +22,7 @@ public static partial class CombatAdmission
             var ship = ships[s];
             var fit = ship.NeutralizerFit;
             if (fit?.Program is null || ship.Motion is not null || ship.Drone is not null
-                || ship.DroneFit is not null) return CombatAdmissionError.Value;
+                || ship.DroneFit is not null || ship.NosFit is not null) return CombatAdmissionError.Value;
             var result = fit.Evaluate();
             foreach (var issue in result.Issues)
                 if (issue.Severity == IssueSeverity.Error) return CombatAdmissionError.Value;

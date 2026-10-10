@@ -68,6 +68,7 @@ public enum EveReason
     SourceUnavailable,
     EntityDestroyed,
     TargetEmpty,
+    NosAmountCondition,
 }
 
 /// <summary>Cold-path text for outputs and differential projections. Never compare these strings in rules.</summary>
@@ -95,6 +96,7 @@ public static class EveReasonText
         EveReason.SourceUnavailable => "SOURCE_UNAVAILABLE",
         EveReason.EntityDestroyed => "ENTITY_DESTROYED",
         EveReason.TargetEmpty => "TARGET_EMPTY",
+        EveReason.NosAmountCondition => "NOS_AMOUNT_CONDITION",
         _ => throw new System.ArgumentOutOfRangeException(nameof(reason)),
     };
 }

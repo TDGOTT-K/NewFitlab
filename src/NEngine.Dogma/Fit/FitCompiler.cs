@@ -89,6 +89,8 @@ public static class FitCompiler
         {
             if (item.Path is null || item.TypeId < 0) continue;
             foreach (var a in data.TypeAttributes(data.Type(item.TypeId))) needed.Add(new(item.Index, a.AttributeId));
+            // NOS hull overrides modify this boolean; ordinary modules use its declared SDE default.
+            if (item.Kind == ItemKind.Module && item.GroupId == 68) needed.Add(new(item.Index, 1945));
         }
         foreach (var e in edges)
         {
