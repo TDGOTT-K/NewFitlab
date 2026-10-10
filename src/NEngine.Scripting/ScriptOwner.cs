@@ -1,0 +1,93 @@
+using System.Diagnostics;
+using Microsoft.ClearScript;
+using Microsoft.ClearScript.V8;
+
+namespace NEngine.Scripting;
+
+// One engine constructor creates one runtime/isolate. This is a benchmark seam, not the C10 game API.
+internal sealed class ScriptOwner : IDisposable
+{
+    private readonly V8ScriptEngine _engine;
+    private readonly TickWatchdog _watchdog;
+    private readonly ScriptParameters _parameters;
+    private readonly string _module;
+    private readonly V8Script _invoke;
+    private readonly V8Script _serialize;
+    private bool _initialized;
+    private long _started;
+
+    internal ScriptOwner(string module, ScriptParameters parameters)
+    {
+        _parameters = parameters;
+        _module = module;
+        // ClearScript samples heap at >=50 ms. Expand the native OOM threshold until its soft cap interrupts.
+        // This is not a hard resident-memory sandbox; ArrayBuffers have a separate allocation cap.
+        var constraints = new V8RuntimeConstraints
+        {
+            MaxOldSpaceSize = parameters.HeapMiB * 4,
+            HeapExpansionMultiplier = 2,
+            MaxArrayBufferAllocation = (ulong)parameters.HeapMiB * 1024 * 1024
+        };
+        _engine = new V8ScriptEngine(constraints)
+        {
+            MaxRuntimeHeapSize = (UIntPtr)((ulong)parameters.HeapMiB * 1024 * 1024),
+            MaxRuntimeStackUsage = (UIntPtr)(uint)parameters.StackBytes,
+            RuntimeHeapSizeSampleInterval = TimeSpan.FromMilliseconds(50),
+            RuntimeHeapSizeViolationPolicy = V8RuntimeViolationPolicy.Interrupt,
+            EnableRuntimeInterruptPropagation = true
+        };
+        _engine.AddHostObject("__clock", new Func<double>(GetUsed));
+        _engine.Execute("((clock) => { globalThis.getUsed = () => clock(); })(__clock); delete __clock;");
+        _invoke = _engine.Compile("loop();");
+        _serialize = _engine.Compile("JSON.stringify(memory)");
+        _watchdog = new TickWatchdog(_engine.Interrupt);
+    }
+
+    internal double GetUsed() => Stopwatch.GetElapsedTime(_started).TotalMilliseconds * _parameters.Speed;
+
+    internal ScriptTick Tick()
+    {
+        _engine.CancelInterrupt();
+        _started = Stopwatch.GetTimestamp();
+        _watchdog.Begin(_started, _parameters.TickLimitMs / _parameters.Speed);
+        string? serialized = null;
+        string? error = null;
+        var resourceLimited = false;
+        bool timedOut;
+        try
+        {
+            if (!_initialized)
+            {
+                _engine.Execute(_module);
+                _initialized = true;
+            }
+            _engine.Execute(_invoke);
+            serialized = (string)_engine.Evaluate(_serialize);
+        }
+        catch (ScriptInterruptedException exception)
+        {
+            resourceLimited = true;
+            error = exception.Message;
+        }
+        catch (ScriptEngineException exception)
+        {
+            // Expected script failures remain visible; the spike does not implement intent/error commit policy.
+            resourceLimited = exception.IsFatal ||
+                exception.Message == "RangeError: Maximum call stack size exceeded";
+            error = exception.Message;
+        }
+        finally { timedOut = _watchdog.End(); }
+        var wall = Stopwatch.GetElapsedTime(_started).TotalMilliseconds;
+        var limited = timedOut || resourceLimited;
+        return new ScriptTick(wall, limited ? _parameters.TickLimitMs : wall * _parameters.Speed,
+            limited, limited ? null : serialized, error);
+    }
+
+    public void Dispose()
+    {
+        _watchdog.Dispose();
+        _serialize.Dispose();
+        _invoke.Dispose();
+        _engine.Dispose();
+    }
+}

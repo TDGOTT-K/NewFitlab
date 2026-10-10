@@ -67,6 +67,8 @@ try {
       & $exe tools/NEngine.DataTool/bin/Release/net10.0/NEngine.DataTool.dll load-benchmark
       if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       & $PSCommandPath bench
+      if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      & $PSCommandPath script-bench
     }
     'oracle' { & pwsh -NoProfile -File tools/build-oracle.ps1 @Rest }
     'api' {
@@ -106,6 +108,12 @@ try {
       # Every case against the references; see docs/ARCHITECTURE.md section 9.
       & $exe build tools/NEngine.Check -c Release -v:q --nologo
       if ($LASTEXITCODE -eq 0) { & $exe tools/NEngine.Check/bin/Release/net10.0/NEngine.Check.dll @Rest }
+    }
+    'script-bench' {
+      & $exe build tools/NEngine.ScriptBench -c Release -m:1 --nologo -v:minimal `
+        -p:RestoreLockedMode=true -p:UseSharedCompilation=false
+      if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      & $exe tools/NEngine.ScriptBench/bin/Release/net10.0/NEngine.ScriptBench.dll @Rest
     }
     'data' {
       if ($Rest.Count -gt 0 -and $Rest[0] -eq 'coverage') {

@@ -1,0 +1,97 @@
+using NEngine.Scripting;
+using Xunit;
+
+namespace NEngine.Engine.Tests;
+
+public sealed class ScriptOwnerTests
+{
+    [Fact]
+    public void IsolatesKeepIndependentGlobalsAndTickState()
+    {
+        const string module = "let memory = {n: 0}; function loop() { memory.n++; }";
+        using var first = new ScriptOwner(module, new ScriptParameters());
+        using var second = new ScriptOwner(module, new ScriptParameters());
+        Assert.Equal("{\"n\":1}", first.Tick().Serialized);
+        Assert.Equal("{\"n\":2}", first.Tick().Serialized);
+        Assert.Equal("{\"n\":1}", second.Tick().Serialized);
+    }
+
+    [Theory]
+    [InlineData("while (true) {}")]
+    [InlineData("let memory = {}; function loop() { while (true) {} }")]
+    [InlineData("let memory = {toJSON() { while (true) {} }}; function loop() {}")]
+    [InlineData("let memory = {get toJSON() { while (true) {} }}; function loop() {}")]
+    [InlineData("let memory = {get x() { while (true) {} }}; function loop() {}")]
+    public void EntireTickIsInterruptible(string module)
+    {
+        using var owner = new ScriptOwner(module, new ScriptParameters(30));
+        var tick = owner.Tick();
+        Assert.True(tick.Limited);
+        Assert.Null(tick.Serialized);
+        Assert.Equal(30, tick.UsedMs);
+        Assert.InRange(tick.WallMs, 29, 800);
+    }
+
+    [Fact]
+    public void InterruptCannotBeCaughtAndDoesNotLeakIntoNextTick()
+    {
+        using var owner = new ScriptOwner("""
+            let memory = {}, calls = 0;
+            function loop() {
+                if (calls++ === 0) { try { while (true) {} } catch (_) { memory.escaped = true; } }
+                memory.calls = calls;
+            }
+            """, new ScriptParameters(30));
+        Assert.True(owner.Tick().Limited);
+        for (var i = 2; i < 20; i++)
+        {
+            var tick = owner.Tick();
+            Assert.False(tick.Limited);
+            Assert.Null(tick.Error);
+            Assert.Equal($"{{\"calls\":{i}}}", tick.Serialized);
+        }
+    }
+
+    [Fact]
+    public void GetUsedIncludesInitializationAndSerializationAndScalesWallTime()
+    {
+        using var owner = new ScriptOwner("""
+            while (getUsed() < 5) {}
+            let memory = {toJSON() { while (getUsed() < 20) {} return {used: getUsed()}; }};
+            function loop() { while (getUsed() < 10) {} }
+            """, new ScriptParameters(100, Speed: 2));
+        var tick = owner.Tick();
+        Assert.False(tick.Limited);
+        Assert.Null(tick.Error);
+        Assert.InRange(tick.UsedMs, 20, 100);
+        Assert.Equal(tick.WallMs * 2, tick.UsedMs);
+    }
+
+    [Fact]
+    public void HeapLimitInterruptsRatherThanKillingTheProcess()
+    {
+        using var owner = new ScriptOwner("""
+            let memory = {}, arrays = [];
+            function loop() { while (true) arrays.push(new Array(10000).fill(42)); }
+            """, new ScriptParameters(1000, HeapMiB: 8));
+        var tick = owner.Tick();
+        Assert.True(tick.Limited);
+        Assert.NotNull(tick.Error);
+        Assert.Null(tick.Serialized);
+    }
+
+    [Fact]
+    public void StackLimitStopsRecursionWithoutKillingTheProcess()
+    {
+        using var owner = new ScriptOwner("""
+            let memory = {};
+            function recurse() { return recurse() + 1; }
+            function loop() { recurse(); }
+            """, new ScriptParameters(StackBytes: 64 * 1024));
+        var tick = owner.Tick();
+        Assert.NotNull(tick.Error);
+        Assert.True(tick.Limited, tick.ToString());
+        Assert.Null(tick.Serialized);
+        Assert.InRange(tick.WallMs, 0, 800);
+    }
+}
