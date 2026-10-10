@@ -11,12 +11,14 @@ namespace NEngine.Engine.Tests;
 public sealed class FitTests(ITestOutputHelper output)
 {
     [Theory]
-    [InlineData(false)]
-    [InlineData(true)]
-    public void MissingFoldCarrierKeepsRealChargeReferences(bool disputed)
+    [InlineData("missile-kestrel-active", false)]
+    [InlineData("missile-kestrel-active", true)]
+    [InlineData("missile-kestrel-states", false)]
+    [InlineData("missile-kestrel-states", true)]
+    public void MissingFoldCarrierKeepsRealChargeReferences(string id, bool disputed)
     {
         var root = Path.GetFullPath("../../../../..", AppContext.BaseDirectory);
-        const string id = "missile-kestrel-active", path = "high:0/charge";
+        const string path = "high:0/charge";
         var c = CaseFiles.ReadCase(Path.Combine(root, "cases/fits", id + ".json"));
         var fit = FitCompiler.Compile(Shared.Data, CaseFiles.WithStates(
             Eft.Parse(Shared.Data, c.Eft, SkillProfile.AllFive).Fit!, c.States, c.DroneActive));
@@ -28,6 +30,12 @@ public sealed class FitTests(ITestOutputHelper output)
         var comparer = new Comparer(Shared.Data, CaseFiles.ReadTolerance(root), []);
         var result = fit.Evaluate();
         var baseline = comparer.Judge(fit, result, refs);
+        Assert.Empty(baseline.Mismatches);
+        Assert.Equal(disputed ? 1 : 0, baseline.Disputes.Count(f => f.Target?.Attribute == 118));
+        var damage = result.Items[path][118];
+        result.Items[path][118] = damage + 1;
+        if (!disputed) Assert.Contains(comparer.Judge(fit, result, refs).Mismatches, f => f.Target?.Attribute == 118);
+        result.Items[path][118] = damage;
         var carrier = refs[0].Item3.Fold!.FactorPath;
         Assert.True(((Dictionary<string, Dictionary<int, double>>)result.Items).Remove(carrier));
         var outcome = comparer.Judge(fit, result, refs);
@@ -39,6 +47,9 @@ public sealed class FitTests(ITestOutputHelper output)
             outcome.Disputes.Select(f => (f.Cluster, f.Detail.Split(" pyfa=")[1])));
         foreach (var source in new[] { "pyfa", "legacy" })
             Assert.Equal(baseline.Agreement[source].Total, outcome.Agreement[source].Total);
+        ((Dictionary<string, Dictionary<int, double>>)result.Items).Remove(path);
+        if (!disputed) Assert.Contains(comparer.Judge(fit, result, refs).Mismatches,
+            f => f.Detail.StartsWith(path, StringComparison.Ordinal) && f.Detail.Contains("missing item"));
     }
 
     [Theory]
