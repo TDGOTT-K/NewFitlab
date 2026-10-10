@@ -29992,8 +29992,8 @@
   ],
   "counts": {
     "implemented": 2108,
-    "no static attribute effect": 67,
-    "unimplemented": 51
+    "no static attribute effect": 68,
+    "unimplemented": 50
   },
   "effects": [
     {
@@ -77624,6 +77624,25 @@
       ]
     },
     {
+      "effectId": 1738,
+      "name": "doHacking",
+      "category": "runtime",
+      "status": "no static attribute effect",
+      "reason": "SDE 3503375 doHacking binds discharge 6, duration 73 and range 54 without modifierInfo; complete audit retains all 23 default module bearers, including ten published group538 analyzers; unchanged Pyfa Effect1738 inherits BaseEffect.handler and genuine module-context activation does not write fitted attributes; frozen legacy EveStaticUtilityActivation validates Hacking native metadata without attribute edges, active outside_static_projection; all ten original legal Echelon/Heron online/active pairs preserve each source\u0027s fitted attributes and statistics; skill5433/5437/4802/4803 and hull5460 remain independent modifiers; integrated-analyzer strength1910 raw disagreement retains the separate #180 adjudication; active763 is a declared default read, not a write; assumed-cycle capacitor source readouts exclude runtime activation/payment; auto-decision #253 / 6091721693 establishes no-static at medium confidence; hacking interaction, site/target state, board outcomes, payment and lifecycle remain unimplemented runtime behavior",
+      "typeIds": [
+        3581,
+        22175,
+        22177,
+        30832,
+        30834,
+        41533,
+        41534,
+        49791,
+        85750,
+        93912
+      ]
+    },
+    {
       "effectId": 2413,
       "name": "snowBallLaunching",
       "category": "runtime",
@@ -79559,25 +79578,6 @@
       "reason": "micro jump movement is a runtime action",
       "typeIds": [
         83485
-      ]
-    },
-    {
-      "effectId": 1738,
-      "name": "doHacking",
-      "category": "runtime",
-      "status": "unimplemented",
-      "reason": "no static attribute implementation established for this runtime exclusion; Target category is excluded from static fitting",
-      "typeIds": [
-        3581,
-        22175,
-        22177,
-        30832,
-        30834,
-        41533,
-        41534,
-        49791,
-        85750,
-        93912
       ]
     },
     {

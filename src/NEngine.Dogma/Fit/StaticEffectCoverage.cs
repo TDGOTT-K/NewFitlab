@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using NEngine.Data;
 using NEngine.Data.Export;
 namespace NEngine.Dogma.Fit;
-
 /// <summary>S1 static attribute coverage, distinct from the compiler's runtime exclusions.</summary>
 public static partial class StaticEffectCoverage
 {
@@ -64,6 +63,7 @@ public static partial class StaticEffectCoverage
             return EffectCoverageStatus.NoStaticAttributeEffect;
         }
         if (effect.EffectId is 1022 or 1023) return ClassifyStarbaseAnchoring(out reason);
+        if (effect.EffectId == 1738) return ClassifyHacking(out reason);
         // #170 decision6072106214: retain all five recipient rules for later C7, not source fitting.
         if (effect.EffectId == 5934)
         {
