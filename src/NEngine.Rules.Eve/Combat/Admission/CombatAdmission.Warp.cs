@@ -54,6 +54,13 @@ public static partial class CombatAdmission
                 if (module.Kind != ModuleKind.WarpDisruption || !module.Active || module.StopAtUs is not > 0
                     || item is not { Kind: ItemKind.Module, State: ModuleState.Online, GroupId: 52, Other: -1 }
                     || !item.Skills.Contains(3435)) return CombatAdmissionError.Value;
+                var a = result.Items[module.FitPath!];
+                // Fitted 1350/1470 expose scrambler MWD/MJD blocking beyond ordinary warp disruption.
+                // Reject these capabilities independently of default-effect metadata and target geometry.
+                if (a.TryGetValue(1350, out var mwdBlock) && mwdBlock != 0
+                    || a.TryGetValue(1470, out var mjdBlock) && mjdBlock != 0)
+                    return CombatAdmissionError.Value;
+
                 var effect = false;
                 foreach (var e in fit.Data.TypeEffects(fit.Data.Type(item.TypeId)))
                     effect |= e.IsDefault && e.EffectId == 39;
@@ -61,7 +68,6 @@ public static partial class CombatAdmission
                 var recipient = ships[1 - s];
                 if (module.Target != recipient.Id || recipient.WarpFit?.Program is null
                     || recipient.Modules.Count != 0) return CombatAdmissionError.Target;
-                var a = result.Items[module.FitPath!];
                 var cycle = a[73] * 1000;
                 var strength = a[105];
                 // The captured experiment has one ordinary disruptor and an unmodified receiver in range.

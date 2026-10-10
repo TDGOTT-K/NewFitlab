@@ -110,7 +110,13 @@ public sealed class WarpCombatTests
         Assert.False(CombatAdmission.Compile(input with { Ships = [source, recipient with
         { WarpFit = null }] }).Accepted);
         var scram = Eft.Parse(Shared.Data, "[Rifter, scram]\n\nWarp Scrambler II\n", SkillProfile.AllFive).Fit!;
-        Assert.False(Admit(source with { WarpFit = FitCompiler.Compile(Shared.Data, scram, [104, 872]) }).Accepted);
+        var scramFit = FitCompiler.Compile(Shared.Data, scram, [104, 872]);
+        var inRange = input with { Ships = [source, recipient with { Position = new(5000, 0, 0) }] };
+        Assert.True((source.Position - inRange.Ships[1].Position).Length()
+            < scramFit.Evaluate().Attribute(source.Modules[0].FitPath!, 54));
+        Assert.True(CombatAdmission.Compile(inRange).Accepted);
+        Assert.False(CombatAdmission.Compile(inRange with
+        { Ships = [source with { WarpFit = scramFit }, inRange.Ships[1]] }).Accepted);
         var changed = Admit(source with { LockRange = 1, CapacitorCapacity = 1e8,
             Modules = [source.Modules[0] with { CycleUs = 1, Range = 1, CapacitorCost = 1e8,
                 Warp = new(99) }] }).Value!;
