@@ -46,9 +46,8 @@ public static partial class CombatAdmission
             new(s.Shield.Capacity, s.ShieldRechargeSeconds), LayerOf(s.Shield), LayerOf(s.Armor), LayerOf(s.Hull),
             locks, motion, (s.NeutralizerFit ?? s.NosFit)?.Evaluate().Items["ship"][2045] ?? 1,
             s.EcmFit is null ? null : Receiver(s.EcmFit.Evaluate()),
-            s.DampFit is null ? null : DampReceiverOf(s.DampFit), s.DisruptionFit, s.WarpFit,
-            s.WebFit is null ? null : WebReceiverOf(s.WebFit),
-            s.PainterFit is null ? null : PainterReceiverOf(s.PainterFit));
+            Fitted(s), s.DampFit?.Evaluate().Items["ship"][2112] ?? 1,
+            s.WebFit?.Evaluate().Items["ship"][37] ?? 0);
         return CombatAdmissionError.None;
     }
 

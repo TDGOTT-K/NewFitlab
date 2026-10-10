@@ -26,7 +26,7 @@ public sealed class DestructionCombatTests
         var snapshot = sim.Capture();
         sim.AdvanceTo(20000000);
         var hash = sim.StateHash();
-        Assert.Equal("EBE5AFA5BA6C28BD43665CA564C7A3621E444E5B28895C2871FA47C36F519F45", hash);
+        Assert.Equal("576C236698D11C63D17A937A13894DE3B00C76C9C8DC9C752D8F19B4BF490815", hash);
         var events = sim.DrainEvents();
         sim.Restore(snapshot);
         sim.AdvanceTo(20000000);

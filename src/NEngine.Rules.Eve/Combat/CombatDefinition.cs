@@ -4,6 +4,7 @@ using NEngine.Rules.Eve.Combat.Space;
 using NEngine.Rules.Eve.Combat.Drones;
 using NEngine.Rules.Eve.Combat.Ecm;
 using NEngine.Rules.Eve.Combat.Damp;
+using NEngine.Rules.Eve.Combat.Fitted;
 
 namespace NEngine.Rules.Eve.Combat;
 
@@ -83,9 +84,7 @@ public sealed class ShipDefinition
         RechargeDefinition capacitor, double capacitorAmount, RechargeDefinition shieldRecharge,
         LayerDefinition shield, LayerDefinition armor, LayerDefinition hull, int[] lockedTargets,
         MotionDefinition? motion, double energyResistance = 1, EcmReceiverParameters? ecmReceiver = null,
-        DampReceiver? dampReceiver = null, NEngine.Dogma.Fit.CompiledFit? disruptionFit = null,
-        NEngine.Dogma.Fit.CompiledFit? warpFit = null, Web.WebReceiver? webReceiver = null,
-        Painter.PainterReceiver? painterReceiver = null)
+        FittedDefinition? fitted = null, double dampMultiplier = 1, double fittedMaxSpeed = 0)
     {
         Id = id;
         Team = team;
@@ -104,12 +103,9 @@ public sealed class ShipDefinition
         Motion = motion;
         EnergyResistance = energyResistance;
         EcmReceiver = ecmReceiver;
-        DampReceiver = dampReceiver;
-        DisruptionFit = disruptionFit;
-        WebReceiver = webReceiver;
-        WarpFit = warpFit;
-        PainterReceiver = painterReceiver;
-        WarpStatusSlot = warpFit is null ? -1 : warpFit.Slots[new(1, 104)];
+        Fitted = fitted;
+        DampMultiplier = dampMultiplier;
+        FittedMaxSpeed = fittedMaxSpeed;
     }
 
     public string Id { get; }
@@ -129,12 +125,9 @@ public sealed class ShipDefinition
     public MotionDefinition? Motion { get; }
     public double EnergyResistance { get; }
     public EcmReceiverParameters? EcmReceiver { get; }
-    public DampReceiver? DampReceiver { get; }
-    public NEngine.Dogma.Fit.CompiledFit? DisruptionFit { get; }
-    public Web.WebReceiver? WebReceiver { get; }
-    public NEngine.Dogma.Fit.CompiledFit? WarpFit { get; }
-    public int WarpStatusSlot { get; }
-    public Painter.PainterReceiver? PainterReceiver { get; }
+    public FittedDefinition? Fitted { get; }
+    public double DampMultiplier { get; }
+    public double FittedMaxSpeed { get; }
 }
 
 public readonly record struct RechargeDefinition(double Capacity, double RechargeSeconds);

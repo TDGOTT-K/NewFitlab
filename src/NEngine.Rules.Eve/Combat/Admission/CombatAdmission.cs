@@ -18,6 +18,7 @@ using NEngine.Rules.Eve.Combat.Disruption;
 using NEngine.Rules.Eve.Combat.Web;
 using NEngine.Rules.Eve.Combat.Painter;
 using NEngine.Rules.Eve.Combat.Warp;
+using NEngine.Rules.Eve.Combat.Fitted;
 
 namespace NEngine.Rules.Eve.Combat.Admission;
 
@@ -111,6 +112,7 @@ public static partial class CombatAdmission
         {
             new CapacitorFactory(combat), new DefenseFactory(combat), new SpaceFactory(combat),
             new TargetingFactory(combat), new TurretFactory(combat), new RepairFactory(combat),
+            new FittedFactory(combat),
         };
         // Kernel module identities form a dense prefix; later families require the earlier factories.
         if (projectiles != 0 || combat.HasDrones || neutralizers || nos || injection

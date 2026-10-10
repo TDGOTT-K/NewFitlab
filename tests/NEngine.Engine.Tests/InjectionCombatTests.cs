@@ -29,7 +29,7 @@ public sealed class InjectionCombatTests
         var snapshot = sim.Capture();
         sim.AdvanceTo(60000000);
         var hash = sim.StateHash();
-        Assert.Equal("6A06B32D508420194C6AE71F0F22728E6772A74343ACD78C99AB2DC5CBDB43BC", hash);
+        Assert.Equal("7E90744C8B66160FB45194E518923CC8732956C2CD38C7B4F0045A0D34424078", hash);
         var events = sim.DrainEvents();
         sim.Restore(snapshot);
         sim.AdvanceTo(60000000);

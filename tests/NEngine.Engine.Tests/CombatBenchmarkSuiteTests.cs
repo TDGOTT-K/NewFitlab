@@ -68,8 +68,8 @@ public sealed class CombatBenchmarkSuiteTests
         var before = simulation.StateHash();
         var footprint = simulation.Footprint();
         Assert.True(footprint.PendingEvents > 0);
-        Assert.Equal(8, footprint.Tables);
-        Assert.Equal(8 * session.Definition.EntityCount, footprint.TableRows);
+        Assert.Equal(9, footprint.Tables); // One motion attribute table moved; the fitted owner also owns handles.
+        Assert.Equal(9 * session.Definition.EntityCount, footprint.TableRows);
         Assert.Equal(before, simulation.StateHash());
     }
 
