@@ -15,6 +15,7 @@ public static class CombatEventObservations
         7 => Version6,
         8 => Version6,
         9 => Version9,
+        11 => Version11,
         _ => throw new InvalidDataException("Unsupported combat observation schema."),
     };
 
@@ -48,6 +49,11 @@ public static class CombatEventObservations
     private static IReadOnlyList<string> Version9 { get; } = Array.AsReadOnly(Version1.Concat(new[]
     {
         "EffectAttempted", "EffectStarted", "EffectEnded", "LockLost",
+    }).ToArray());
+
+    private static IReadOnlyList<string> Version11 { get; } = Array.AsReadOnly(Version9.Concat(new[]
+    {
+        "CommandAccepted", "CommandRejected",
     }).ToArray());
 
     /// <summary>Cumulative counts include zero for declared kinds; other journal kinds are not observations.</summary>

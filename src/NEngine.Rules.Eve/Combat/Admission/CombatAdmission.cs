@@ -13,6 +13,7 @@ using NEngine.Rules.Eve.Combat.Neutralizers;
 using NEngine.Rules.Eve.Combat.Nos;
 using NEngine.Rules.Eve.Combat.Injection;
 using NEngine.Rules.Eve.Combat.Ecm;
+using NEngine.Rules.Eve.Combat.Disruption;
 
 namespace NEngine.Rules.Eve.Combat.Admission;
 
@@ -40,6 +41,8 @@ public static partial class CombatAdmission
         if (injectionError != CombatAdmissionError.None) return Reject(injectionError, "injection");
         var ecmError = EcmModules(input, bodiesInput, out var ecm);
         if (ecmError != CombatAdmissionError.None) return Reject(ecmError, "ecm");
+        var disruptionError = TrackingDisruption(input, bodiesInput, out var disruption);
+        if (disruptionError != CombatAdmissionError.None) return Reject(disruptionError, "trackingDisruption");
         Array.Sort(bodiesInput, (a, b) => string.CompareOrdinal(a.Id, b.Id));
         var identities = new Dictionary<string, int>(StringComparer.Ordinal);
         for (var i = 0; i < bodiesInput.Length; i++)
@@ -97,17 +100,19 @@ public static partial class CombatAdmission
             new CapacitorFactory(combat), new DefenseFactory(combat), new SpaceFactory(combat),
             new TargetingFactory(combat), new TurretFactory(combat), new RepairFactory(combat),
         };
-        if (projectiles != 0 || combat.HasDrones || neutralizers || nos || injection || ecm)
+        if (projectiles != 0 || combat.HasDrones || neutralizers || nos || injection || ecm || disruption)
             factories.Add(new MissileFactory(combat));
-        if (combat.HasDrones || neutralizers || nos || injection || ecm) factories.Add(new DroneFactory(combat));
+        if (combat.HasDrones || neutralizers || nos || injection || ecm || disruption)
+            factories.Add(new DroneFactory(combat));
         if (neutralizers) factories.Add(new NeutralizerFactory(combat));
-        if (nos || injection || ecm)
+        if (nos || injection || ecm || disruption)
         {
             factories.Add(new NeutralizerFactory(combat));
             factories.Add(new NosFactory(combat));
         }
-        if (injection || ecm) factories.Add(new InjectionFactory(combat));
-        if (ecm) factories.Add(new EcmFactory(combat));
+        if (injection || ecm || disruption) factories.Add(new InjectionFactory(combat));
+        if (ecm || disruption) factories.Add(new EcmFactory(combat));
+        if (disruption) factories.Add(new DisruptionFactory(combat));
         // Each module has at most two pending queue events (activation plus reload or completion), plus one
         // damage batch per boundary; every boundary handles at most a few events per module.
         var capacity = combat.EntityCount + (int)projectiles;

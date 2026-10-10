@@ -1,5 +1,20 @@
 [
   {
+    "id": "combat-tracking-disruption", "group": "C7 fitted tracking disruption", "schemaVersion": 11,
+    "observeAtUs": [0, 1000000, 9000000, 10000000, 11000000, 19000000, 20000000,
+      21000000, 29000000, 30000000, 31000000, 60000000],
+    "locks": { "alpha": ["zeta"], "zeta": ["alpha"] },
+    "inactiveAbilities": { "zeta": ["eft-4"] },
+    "stopAtUs": 21000000,
+    "stopShip": "alpha", "stopModule": "eft-3",
+    "pilots": [
+      { "id": "alpha", "x": 0, "shield": 1, "armor": 1, "capacitor": 0.001,
+        "eft": "[Arbitrator, C7 tracking disruption]\n\nTracking Disruptor II\n" },
+      { "id": "zeta", "x": 25000, "shield": 1, "armor": 1,
+        "eft": "[Rifter, C7 inactive turret recipient]\n\n\n125mm Gatling AutoCannon II, EMP S\n" }
+    ]
+  },
+  {
     "id": "combat-ecm", "group": "C7 fitted ECM", "schemaVersion": 9,
     "observeAtUs": [0, 1000000, 19000000, 20000000, 21000000, 39000000, 40000000,
       59000000, 60000000, 61000000, 79000000, 80000000, 99000000, 100000000, 101000000,

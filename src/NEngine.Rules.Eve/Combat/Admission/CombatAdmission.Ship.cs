@@ -45,7 +45,7 @@ public static partial class CombatAdmission
             s.DamageTakenMultiplier, new(s.CapacitorCapacity, s.CapacitorRechargeSeconds), s.Capacitor,
             new(s.Shield.Capacity, s.ShieldRechargeSeconds), LayerOf(s.Shield), LayerOf(s.Armor), LayerOf(s.Hull),
             locks, motion, (s.NeutralizerFit ?? s.NosFit)?.Evaluate().Items["ship"][2045] ?? 1,
-            s.EcmFit is null ? null : Receiver(s.EcmFit.Evaluate()));
+            s.EcmFit is null ? null : Receiver(s.EcmFit.Evaluate()), s.DisruptionFit);
         return CombatAdmissionError.None;
     }
 

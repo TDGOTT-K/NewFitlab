@@ -77,6 +77,7 @@ public enum EveReason
     Immune,
     Expired,
     EcmSourceException,
+    SourceDeactivated,
 }
 
 /// <summary>Cold-path text for outputs and differential projections. Never compare these strings in rules.</summary>
@@ -110,6 +111,7 @@ public static class EveReasonText
         EveReason.Immune => "IMMUNE",
         EveReason.Expired => "EXPIRED",
         EveReason.EcmSourceException => "ECM_SOURCE_EXCEPTION",
+        EveReason.SourceDeactivated => "SOURCE_DEACTIVATED",
         _ => throw new System.ArgumentOutOfRangeException(nameof(reason)),
     };
 }
