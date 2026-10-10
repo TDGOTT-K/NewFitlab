@@ -3,6 +3,7 @@ using Xunit;
 
 namespace NEngine.Engine.Tests;
 
+[Collection(typeof(ScriptTimingCollection))]
 public sealed class ScriptOwnerTests
 {
     [Fact]
@@ -124,3 +125,7 @@ public sealed class ScriptOwnerTests
         Assert.InRange(tick.WallMs, 0, 800);
     }
 }
+
+// Wall-clock quotas are real: unrelated CPU-heavy tests must not compete with the timing probes.
+[CollectionDefinition(DisableParallelization = true)]
+public sealed class ScriptTimingCollection { }
