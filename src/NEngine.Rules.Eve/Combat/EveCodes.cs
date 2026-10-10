@@ -69,6 +69,7 @@ public enum EveReason
     EntityDestroyed,
     TargetEmpty,
     NosAmountCondition,
+    RecipientFull,
 }
 
 /// <summary>Cold-path text for outputs and differential projections. Never compare these strings in rules.</summary>
@@ -97,6 +98,7 @@ public static class EveReasonText
         EveReason.EntityDestroyed => "ENTITY_DESTROYED",
         EveReason.TargetEmpty => "TARGET_EMPTY",
         EveReason.NosAmountCondition => "NOS_AMOUNT_CONDITION",
+        EveReason.RecipientFull => "RECIPIENT_FULL",
         _ => throw new System.ArgumentOutOfRangeException(nameof(reason)),
     };
 }

@@ -37,7 +37,7 @@ public sealed record CombatCase(int SchemaVersion, string Id, string Group, stri
     {
         var result = JsonSerializer.Deserialize<CombatCase>(File.ReadAllText(path), JsonOptions)
             ?? throw new InvalidDataException("Missing combat scenario.");
-        if (result.SchemaVersion is not (1 or 2 or 3 or 4 or 5 or 6 or 7)
+        if (result.SchemaVersion is not (1 or 2 or 3 or 4 or 5 or 6 or 7 or 8)
             || result.Ruleset != "eve-sde-3503375-combat-slice-v1"
             || result.Partition != 0 || result.Id != Path.GetFileNameWithoutExtension(path)
             || result.ObserveAtUs.Length == 0 || result.ObserveAtUs[0] != 0
@@ -54,10 +54,17 @@ public sealed record CombatCase(int SchemaVersion, string Id, string Group, stri
             || (result.SchemaVersion != 5 && result.Input.Commands is not null)
             || (result.SchemaVersion != 6 && result.Input.Ships.Any(s => s.NeutralizerEft is not null
                 || s.Modules.Any(m => m.Kind == ModuleKind.Neutralizer)))
-            || (result.SchemaVersion is not (6 or 7) && result.Input.Ships.Any(s =>
+            || (result.SchemaVersion is not (6 or 7 or 8) && result.Input.Ships.Any(s =>
                 s.Modules.Any(m => m.FitPath is not null)))
             || (result.SchemaVersion != 7 && result.Input.Ships.Any(s => s.NosEft is not null
                 || s.Modules.Any(m => m.Kind == ModuleKind.Nos)))
+            || (result.SchemaVersion != 8 && result.Input.Ships.Any(s => s.InjectionEft is not null
+                || s.Modules.Any(m => m.Kind == ModuleKind.Injection)))
+            || (result.SchemaVersion == 8 && (result.Input.Ships.Length != 1
+                || result.Input.Ships.Any(s => s.InjectionEft is null || s.MotionEft is not null
+                    || s.Drone is not null || s.DroneEft is not null || s.NeutralizerEft is not null
+                    || s.NosEft is not null || s.Modules.Length != 1
+                    || s.Modules.Any(m => m.Kind != ModuleKind.Injection))))
             || (result.SchemaVersion == 6 && (result.Input.Ships.Length != 2
                 || result.Input.Ships.Any(s => s.NeutralizerEft is null || s.MotionEft is not null
                     || s.Drone is not null || s.DroneEft is not null
@@ -87,13 +94,24 @@ public sealed record CombatCaseShip(string Id, string Team, Vec3 Position, Vec3 
     double CapacitorCapacity, double CapacitorRechargeSeconds, double Capacitor,
     double ShieldRechargeSeconds, CombatLayerInput Shield, CombatLayerInput Armor, CombatLayerInput Hull,
     string[] LockedTargets, CombatModuleInput[] Modules, string? MotionEft = null, Vec3? MotionThrust = null,
-    string? DroneEft = null, CombatDroneInput? Drone = null, string? NeutralizerEft = null, string? NosEft = null)
+    string? DroneEft = null, CombatDroneInput? Drone = null, string? NeutralizerEft = null, string? NosEft = null,
+    string? InjectionEft = null)
 {
     public CombatShipInput Input(StaticData? data = null) => new(
         Id, Team, Position, Velocity, SignatureRadius, LockRange,
         DamageTakenMultiplier, CapacitorCapacity, CapacitorRechargeSeconds, Capacitor, ShieldRechargeSeconds,
         Shield, Armor, Hull, LockedTargets, Modules, Motion(data), DroneFit(data), Drone, NeutralizerFit(data),
-        NosFit(data));
+        NosFit(data), InjectionFit(data));
+
+    private CompiledFit? InjectionFit(StaticData? data)
+    {
+        if (InjectionEft is null) return null;
+        var parsed = Eft.Parse(data ?? throw new InvalidDataException("Injection fitting requires static data."),
+            InjectionEft, SkillProfile.AllFive);
+        if (parsed.Fit is null || parsed.Errors.Count != 0)
+            throw new InvalidDataException(string.Join("; ", parsed.Errors));
+        return FitCompiler.Compile(data, parsed.Fit);
+    }
 
     private CompiledFit? NosFit(StaticData? data)
     {

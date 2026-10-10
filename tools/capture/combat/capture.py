@@ -87,8 +87,11 @@ def main():
                                  "lockDurationSeconds": 1,
                                  "shieldFraction": pilot["shield"], "armorFraction": pilot["armor"],
                                  "hullFraction": 1, "capacitorFraction": pilot.get("capacitor", 1),
-                                 "supplies": {m["id"]: {"loaded": 100, "reserve": 0, "automaticReload": False}
+                                 "supplies": {m["id"]: pilot.get("supply", {
+                                     "loaded": 100, "reserve": 0, "automaticReload": False})
                                               for m in fit["items"] if m.get("chargeTypeId") is not None}})
+            if "capacitorInjectionPolicy" in pilot:
+                participants[-1]["capacitorInjectionPolicy"] = pilot["capacitorInjectionPolicy"]
             if "droneExperiment" in pilot:
                 participants[-1]["droneExperiment"] = pilot["droneExperiment"]
         times = config.get("observeAtUs", [0, 1000000, 4000000, 8000000, 12000000])
@@ -99,6 +102,9 @@ def main():
         legacy.save(request_path, request)
         setup = {"locks": config["locks"], "observeAtUs": times}
         version = config.get("schemaVersion", 1)
+        if version == 8:
+            setup["schemaVersion"] = version
+            setup["injectionFits"] = {p["id"]: p["eft"] for p in config["pilots"]}
         if version == 7:
             setup["schemaVersion"] = version
             setup["nosFits"] = {p["id"]: p["eft"] for p in config["pilots"]}

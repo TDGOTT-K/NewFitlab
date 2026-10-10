@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 8,
+  "id": "combat-injection",
+  "group": "C6 fitted capacitor injection",
+  "ruleset": "eve-sde-3503375-combat-slice-v1",
+  "partition": 0,
+  "input": {
+    "seed": 17,
+    "ships": [
+      {
+        "id": "alpha",
+        "team": "alpha",
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "velocity": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "signatureRadius": 35,
+        "lockRange": 28125,
+        "damageTakenMultiplier": 1,
+        "capacitorCapacity": 312.5,
+        "capacitorRechargeSeconds": 93.75,
+        "capacitor": 31.25,
+        "shieldRechargeSeconds": 468.75,
+        "shield": {
+          "capacity": 562.5,
+          "hitpoints": 562.5,
+          "resonances": {
+            "em": 1,
+            "explosive": 0.5,
+            "kinetic": 0.6,
+            "thermal": 0.8
+          }
+        },
+        "armor": {
+          "capacity": 562.5,
+          "hitpoints": 562.5,
+          "resonances": {
+            "em": 0.4,
+            "explosive": 0.9,
+            "kinetic": 0.75,
+            "thermal": 0.65
+          }
+        },
+        "hull": {
+          "capacity": 437.5,
+          "hitpoints": 437.5,
+          "resonances": {
+            "em": 0.67,
+            "explosive": 0.67,
+            "kinetic": 0.67,
+            "thermal": 0.67
+          }
+        },
+        "lockedTargets": [],
+        "modules": [
+          {
+            "id": "eft-3",
+            "kind": "injection",
+            "active": true,
+            "target": null,
+            "damage": 0,
+            "cycleUs": 12000000,
+            "range": 0,
+            "capacitorCost": 0,
+            "profile": {
+              "em": 0,
+              "explosive": 0,
+              "kinetic": 0,
+              "thermal": 0
+            },
+            "tracking": 0,
+            "signatureResolution": 0,
+            "falloff": 0,
+            "ammo": 3,
+            "ammoPerActivation": 1,
+            "reloadCapacity": 3,
+            "reloadDurationUs": 10000000,
+            "automaticReload": false,
+            "reloadReserve": 0,
+            "repairLayer": "armor",
+            "repairAmount": 0,
+            "repairAtEnd": false,
+            "fitPath": "med:0"
+          }
+        ],
+        "injectionEft": "[Rifter, C6 injection]\n\nSmall Capacitor Booster II, Cap Booster 100\n"
+      }
+    ]
+  },
+  "observeAtUs": [
+    0,
+    1000000,
+    11000000,
+    12000000,
+    13000000,
+    23000000,
+    24000000,
+    25000000,
+    36000000,
+    60000000
+  ]
+}

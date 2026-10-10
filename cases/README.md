@@ -182,6 +182,21 @@ hulls recharge between deliveries. Version7 retains version6 observation names a
 Capture/validation: `python tools/capture/combat/capture.py --case combat-nos [--validate]`.
 All earlier scenarios, reference values/hashes, tolerances and performance gates are retained.
 
+C6 injection uses `schemaVersion: 8` for `combat-injection`: one stationary All-5 Rifter with a
+Small Capacitor Booster II and Cap Booster 100, three loaded charges, zero reserve and automatic reload off.
+`injectionEft` compiles the fit; the single `injection` module binds its `fitPath` to group76/default effect48
+and its installed group87 charge. Final charge67 supplies GJ; module73/38/56/1795 and charge161 supply
+cycle, magazine size, consumption and reload metadata; hull482/55 supply capacitor capacity and recharge.
+Effect48 has no discharge attribute, so activation costs zero GJ. Supplied numerical capability fields
+are capture evidence only. The finite loaded count is explicit state; reload and other mechanisms are rejected.
+The unchanged frozen assembler/simulation supplies 320 observations before implementation (#265,
+section12.1(3), confidence medium). Deliveries at0/12/24s apply100/100/2.7573363984715797 GJ;
+the last consumes its charge despite clipped headroom. Recharge is observed between cycles; at36s NO_AMMO
+stops the injector and retains its paid-cycle deadline. Version8 retains base/EnergyResolved counters,
+cycle/active/retry and last energy observations, omits remote range/condition fields, and adds ammo/reserve/consumed.
+Capture/validation: `python tools/capture/combat/capture.py --case combat-injection [--validate]`.
+No earlier references, hashes, tolerances or allocation/performance gates change.
+
 ## 物品路径
 
 三方（Pyfa、旧引擎、新引擎）用同一套路径标识物品：

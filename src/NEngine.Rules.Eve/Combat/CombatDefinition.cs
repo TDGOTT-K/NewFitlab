@@ -122,7 +122,7 @@ public readonly record struct RechargeDefinition(double Capacity, double Recharg
 
 public readonly record struct LayerDefinition(double Capacity, double Hitpoints, DamageVector Resonances);
 
-public enum ModuleKind : byte { Turret, LocalRepair, Missile, Neutralizer, Nos }
+public enum ModuleKind : byte { Turret, LocalRepair, Missile, Neutralizer, Nos, Injection }
 
 /// <summary>
 /// One fitted module. Ship is the owning hull ordinal; drone weapons also carry their independent Drone
@@ -136,7 +136,7 @@ public readonly record struct FittedModule(
     int Ammo, int AmmoPerActivation, int ReloadCapacity, long ReloadDurationUs, bool AutomaticReload,
     int ReloadReserve, RepairLayer RepairLayer, double RepairAmount, bool RepairAtEnd, CompiledSampleKey? HitSample,
     MissileParameters? Missile = null, int Drone = -1, CompiledSampleKey[]? TargetSamples = null,
-    NeutralizerParameters? Neutralizer = null, NosParameters? Nos = null)
+    NeutralizerParameters? Neutralizer = null, NosParameters? Nos = null, InjectionParameters? Injection = null)
 {
     public bool HasTarget => Target >= 0;
     public bool IsDroneWeapon => Drone >= 0;
@@ -153,3 +153,6 @@ public sealed record NeutralizerParameters(double Amount, double Falloff);
 
 /// <summary>Final fitted ordinary NOS 90 amount and 2044 falloff; admission requires 1945 override zero.</summary>
 public sealed record NosParameters(double Amount, double Falloff);
+
+/// <summary>Final fitted charge 67 amount and installed charge identity; stock is explicit scenario state.</summary>
+public sealed record InjectionParameters(double Amount, int ChargeTypeId);
