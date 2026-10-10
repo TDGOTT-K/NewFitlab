@@ -6,8 +6,11 @@ using NEngine.Scripting;
 CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
 if (args.Length == 1 && args[0] == "--native-probe")
 {
-    using var engine = new V8ScriptEngine();
-    Console.WriteLine($"native_probe={engine.Evaluate("6 * 7")} clearscript=7.5.1");
+    using var engine = new V8ScriptEngine { MaxRuntimeStackUsage = (UIntPtr)(512 * 1024) };
+    var answer = engine.Evaluate("6 * 7");
+    engine.CollectGarbage(true); // Regression for upstream #718: stack-limit reset must survive GC.
+    Console.WriteLine($"native_probe={answer} stack_limit_gc=pass " +
+        $"clearscript={typeof(V8ScriptEngine).Assembly.GetName().Version}");
     return 0;
 }
 if (args.Length == 1 && args[0] == "--limits-probe") return EngineBench.Probe() ? 0 : 1;
@@ -20,7 +23,8 @@ var measured = CpuCalibration.Measure();
 var reference = args.Length > 1 ? double.Parse(args[1], CultureInfo.InvariantCulture) : CpuCalibration.ReferenceMs;
 var speed = reference / measured;
 Console.WriteLine($"os={RuntimeInformation.OSDescription} arch={RuntimeInformation.ProcessArchitecture} " +
-    $"logical_cpus={Environment.ProcessorCount} clearscript=7.5.1 kernel_ms=not_measured");
+    $"logical_cpus={Environment.ProcessorCount} " +
+    $"clearscript={typeof(V8ScriptEngine).Assembly.GetName().Version} kernel_ms=not_measured");
 Console.WriteLine($"calibration_iterations={CpuCalibration.Iterations} reference_ms={reference:F6} " +
     $"machine_ms={measured:F6} speed={speed:F6}");
 var used = CalibrationBench.Run(speed);

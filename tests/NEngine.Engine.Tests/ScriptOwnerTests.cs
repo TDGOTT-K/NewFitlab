@@ -6,6 +6,21 @@ namespace NEngine.Engine.Tests;
 public sealed class ScriptOwnerTests
 {
     [Fact]
+    public void StackLimitResetSurvivesGarbageCollection()
+    {
+        // ClearScript 7.5.1 aborts natively here (upstream #718); 7.5.1.1 fixes ResetStackLimit.
+        using var engine = new Microsoft.ClearScript.V8.V8ScriptEngine
+        {
+            MaxRuntimeStackUsage = (UIntPtr)(512 * 1024)
+        };
+        for (var i = 0; i < 20; i++)
+        {
+            Assert.Equal(42, engine.Evaluate("6 * 7"));
+            engine.CollectGarbage(true);
+        }
+    }
+
+    [Fact]
     public void WatchdogRetriesAnInterruptMissedBetweenNativeCalls()
     {
         using var resumed = new ManualResetEventSlim();
