@@ -1,0 +1,10 @@
+{
+  "id": "mut-webifier-min",
+  "source": "synthetic mutation",
+  "eft": "[Rifter, mut-webifier-min]\nDamage Control II\n200mm AutoCannon II, Republic Fleet EMP S\nStasis Webifier II [1]\n\n[1] Stasis Webifier II\nUnstable Stasis Webifier Mutaplasmid\ncapacitorNeed 5.4, speedFactor -66.0, cpu 24.0, maxRange 8000.0",
+  "skills": "all5",
+  "states": {
+    "med:0": "overload",
+    "high:0": "active"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "id": "mut-cap-battery-max",
+  "source": "synthetic mutation",
+  "eft": "[Vexor, mut-cap-battery-max]\nDamage Control II\nHobgoblin II x5\nLarge Abyssal Cap Battery [1]\n\n[1] Large Cap Battery II\nUnstable Large Cap Battery Mutaplasmid\npower 720.0, cpu 90.0, capacitorBonus 2112.5, energyWarfareResistanceBonus -17.5",
+  "skills": "all5",
+  "states": {}
+}

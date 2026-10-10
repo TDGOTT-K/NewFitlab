@@ -1,0 +1,9 @@
+{
+  "id": "mut-light-drone-min",
+  "source": "synthetic mutation",
+  "eft": "[Vexor, mut-light-drone-min]\nDrone Damage Amplifier II\nHobgoblin II x5 [1]\n\n[1] Hobgoblin II\nExigent Light Drone Firepower Mutaplasmid\nhp 168.0, maxVelocity 2352.0, maxRange 1470.0, damageMultiplier 1.92, falloff 1400.0, trackingSpeed 1.5246, shieldCapacity 42.0, armorHP 75.6",
+  "skills": "all5",
+  "droneActive": {
+    "drone:0": 5
+  }
+}

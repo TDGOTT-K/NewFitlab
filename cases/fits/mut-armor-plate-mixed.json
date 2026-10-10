@@ -1,0 +1,9 @@
+{
+  "id": "mut-armor-plate-mixed",
+  "source": "synthetic mutation",
+  "eft": "[Punisher, mut-armor-plate-mixed]\nDamage Control II\nGatling Pulse Laser II, Imperial Navy Multifrequency S\n400mm Steel Plates II [1]\n\n[1] 400mm Steel Plates II\nUnstable Medium Armor Plate Mutaplasmid\npower 28.0, cpu 26.450000000000003, massAddition 525000.0, armorHPBonusAdd 840.0",
+  "skills": "all5",
+  "states": {
+    "high:0": "active"
+  }
+}

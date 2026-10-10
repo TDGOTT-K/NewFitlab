@@ -1,0 +1,10 @@
+{
+  "id": "mut-armor-repairer-mixed",
+  "source": "synthetic mutation",
+  "eft": "[Incursus, mut-armor-repairer-mixed]\nLight Ion Blaster II, Federation Navy Antimatter Charge S\nSmall Armor Repairer II [1]\n\n[1] Small Armor Repairer II\nUnstable Small Armor Repairer Mutaplasmid\ncapacitorNeed 24.0, power 6.9, cpu 9.0, duration 5400.0, armorDamageAmount 92.0",
+  "skills": "all5",
+  "states": {
+    "low:0": "overload",
+    "high:0": "active"
+  }
+}

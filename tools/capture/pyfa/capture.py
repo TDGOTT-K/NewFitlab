@@ -17,6 +17,7 @@ from sde_data import DEFAULT_SDE, LOCK, convert, verify_sde
 from effect_handlers import generate
 from damage import damage_stats, total_exclusions
 from repair import repair_stats
+import mutations
 spec = importlib.util.spec_from_file_location("pyfa_locking", Path(__file__).with_name("locking.py"))
 locking = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(locking)
@@ -74,7 +75,7 @@ def load_sde(path):
     return attrs, known
 
 
-def parse_fit(case):
+def parse_fit(case, sde=DEFAULT_SDE):
     import eos.db
     from eos.const import FittingModuleState, FittingSlot
     from eos.saveddata.booster import Booster
@@ -95,10 +96,13 @@ def parse_fit(case):
     input_types = {}
 
     def item(name):
-        result = eos.db.getItem(name.strip())
+        # Bypass the name cache: its abyssal object may have been expunged and merged by a preceding fit.
+        result = eos.db.getItem(name.strip(), useCache=False)
         if result is None:
             raise ValueError(f"Unknown Pyfa item: {name.strip()}")
-        input_types[result.ID] = result
+        # Snapshot original declarations: eos later merges base attributes into the mutated result object.
+        input_types[result.ID] = types.SimpleNamespace(ID=result.ID, name=result.name,
+            category=result.category, attributes=dict(result.attributes))
         return result
 
     fit = Fit(Ship(item(header[1])), header[2])
@@ -119,6 +123,8 @@ def parse_fit(case):
     states = {"offline": FittingModuleState.OFFLINE, "online": FittingModuleState.ONLINE,
               "active": FittingModuleState.ACTIVE, "overload": FittingModuleState.OVERHEATED}
     used_states = set()
+    lines, mutation_blocks = mutations.blocks(lines, item, sde)
+    used_mutations = set()
     for raw in lines[1:]:
         line = raw.strip()
         if not line:
@@ -127,6 +133,7 @@ def parse_fit(case):
         if empty:
             counters[{"subsystem": "sub"}.get(empty[1].lower(), empty[1].lower())] += 1
             continue
+        line, mutation = mutations.bind(line, mutation_blocks, used_mutations)
         # EFT suffix is honored unless the explicit case.states overrides it.
         offline = line.lower().endswith(" /offline")
         if offline:
@@ -138,14 +145,22 @@ def parse_fit(case):
             name, count = line, 1
         parts = name.split(",", 1)
         base = item(parts[0])
+        kwargs = {}
+        if mutation is not None:
+            basis, mutaplasmid, result_type, _ = mutation
+            if base.ID not in (basis.ID, result_type):
+                raise ValueError("MUTATION_PAIR: item does not match block base/result")
+            base = eos.db.getItem(result_type)
+            item(base.name)  # include the unmodified result type in the static-data audit
+            kwargs = {"baseItem": basis, "mutaplasmid": mutaplasmid}
         category = base.category.name
-        if base.isAbyssal:
+        if base.isAbyssal and mutation is None:
             raise ValueError(f"Mutated item lacks base type and mutation values: {base.name}")
         if category == "Drone":
             active = case.get("droneActive", {}).get(f"drone:{counters['drone']}", 0)
             if type(active) is not int or not 0 <= active <= count:
                 raise ValueError(f"DRONE_STATE: invalid active count at drone:{counters['drone']}")
-            entity, rack, collection = Drone(base), "drone", fit.drones
+            entity, rack, collection = Drone(base, **kwargs), "drone", fit.drones
             entity.amount = count
             entity.amountActive = active
         elif category == "Implant":
@@ -156,13 +171,14 @@ def parse_fit(case):
             if quantity:
                 # EFT quantities on modules designate cargo; there is no cargo item path in the schema.
                 continue
-            entity = Module(base)
+            entity = Module(base, **kwargs)
             rack, collection = slots[entity.slot], fit.modules
         elif quantity:
             continue  # EFT cargo: still included in the data comparison, never fitted.
         else:
             raise ValueError(f"Unsupported EFT item category: {base.name} ({category})")
         path = f"{rack}:{counters[rack]}"
+        mutations.apply(entity, mutation)
         counters[rack] += 1
         if isinstance(entity, Module):
             # Static fitting captures the initial RAH distribution, without simulating damage history.
@@ -186,6 +202,8 @@ def parse_fit(case):
         if entity not in collection:
             raise ValueError(f"Pyfa rejected {path}: {base.name}")
         paths[path] = entity
+    if set(mutation_blocks) != used_mutations:
+        raise ValueError("MUTATION_REFERENCE: unused block")
     unused = set(case.get("states", {})) - used_states
     if unused:
         raise ValueError(f"Unresolved module states: {sorted(unused)}")
@@ -309,7 +327,7 @@ def main():
             case = json.loads(path.read_text(encoding="utf-8"))
             if case["id"] != path.stem:
                 raise ValueError("Case id does not match filename")
-            fit, entities, input_types = parse_fit(case)
+            fit, entities, input_types = parse_fit(case, args.sde)
             if args.include_mode and fit.mode is not None:
                 entities["mode"] = fit.mode
                 input_types[fit.mode.item.ID] = fit.mode.item
@@ -332,6 +350,9 @@ def main():
                     "generator": {"tool": "pyfa", "version": version, "data": str(eos.config.gamedata_version),
                                   "reactiveArmorMode": "initial"},
                     "items": items, "stats": derived}
+            receipts = {p: mutations.receipt(e) for p, e in entities.items() if getattr(e, "isMutated", False)}
+            if receipts:
+                data["mutations"] = receipts
             excluded = total_exclusions(fit, input_types)
             excluded.update(repair_excluded)
             if excluded:

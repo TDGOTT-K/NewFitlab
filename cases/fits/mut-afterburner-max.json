@@ -1,0 +1,10 @@
+{
+  "id": "mut-afterburner-max",
+  "source": "synthetic mutation",
+  "eft": "[Rifter, mut-afterburner-max]\nDamage Control II\n200mm AutoCannon II, Republic Fleet EMP S\n1MN Abyssal Afterburner [1]\n\n[1] 1MN Afterburner II\nUnstable 1MN Afterburner Mutaplasmid\ncapacitorNeed 30.799999999999997, speedFactor 162.0, power 16.5, cpu 22.5",
+  "skills": "all5",
+  "states": {
+    "med:0": "active",
+    "high:0": "active"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "id": "mut-shield-extender-min",
+  "source": "synthetic mutation",
+  "eft": "[Merlin, mut-shield-extender-min]\nDamage Control II\nLight Ion Blaster II, Federation Navy Antimatter Charge S\nMedium Shield Extender II [1]\n\n[1] Medium Shield Extender II\nUnstable Medium Shield Extender Mutaplasmid\npower 24.0, cpu 28.0, capacityBonus 770.0, signatureRadiusAdd 4.8999999999999995",
+  "skills": "all5",
+  "states": {
+    "high:0": "active"
+  }
+}

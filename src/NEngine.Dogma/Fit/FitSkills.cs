@@ -37,12 +37,16 @@ internal static class FitSkills
 
     private static void CheckItem(StaticData data, FitItem item, SkillProfile profile, List<FitIssue> issues)
     {
-        ref readonly var type = ref data.Type(item.TypeId);
-        foreach (var requirement in data.RequiredSkills(type))
+        if (item.Mutation is { } mutation)
+            foreach (var requirement in mutation.Requirements(data)) Check(requirement);
+        else
+            foreach (var requirement in data.RequiredSkills(data.Type(item.TypeId))) Check(requirement);
+
+        void Check(SkillRequirement requirement)
         {
             // Requirements consult the input profile, independently of modifier construction.
             var actual = profile.Level(requirement.SkillTypeId);
-            if (actual >= requirement.Level) continue;
+            if (actual >= requirement.Level) return;
             var skillName = data.Name(data.Type(requirement.SkillTypeId));
             issues.Add(FitIssue.MissingSkill(item, requirement, skillName, actual));
         }

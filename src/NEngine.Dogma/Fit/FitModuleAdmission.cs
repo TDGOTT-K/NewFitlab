@@ -21,6 +21,7 @@ internal static class FitModuleAdmission
             var errors = diagnostics[i] = [];
             positions[i] = FitPositions.Module(fit, i, errors);
             if (!positions[i]) continue;
+            if (!FitMutation.Matches(module.TypeId, module.Mutation, path, errors)) continue;
             eligible[i] = FitHullCompatibility.Admit(data, fit.HullTypeId, module.TypeId, path, errors)
                 && FitRigSizes.Admit(data, fit.HullTypeId, module.TypeId, path, errors);
             // Evaluate rack declarations independently so existing physical diagnostics are retained.

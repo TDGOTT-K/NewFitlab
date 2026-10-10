@@ -1,0 +1,10 @@
+{
+  "id": "mut-warp-disruptor-mixed",
+  "source": "synthetic mutation",
+  "eft": "[Stabber, mut-warp-disruptor-mixed]\nDamage Control II\n220mm Vulcan AutoCannon II, Republic Fleet EMP M\nWarp Disruptor II [1]\n\n[1] Warp Disruptor II\nUnstable Warp Disruptor Mutaplasmid\ncapacitorNeed 27.0, cpu 50.6, maxRange 28800.0",
+  "skills": "all5",
+  "states": {
+    "med:0": "overload",
+    "high:0": "active"
+  }
+}

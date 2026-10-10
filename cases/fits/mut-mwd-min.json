@@ -1,0 +1,10 @@
+{
+  "id": "mut-mwd-min",
+  "source": "synthetic mutation",
+  "eft": "[Stabber, mut-mwd-min]\nDamage Control II\n220mm Vulcan AutoCannon II, Republic Fleet EMP M\n50MN Microwarpdrive II [1]\n\n[1] 50MN Microwarpdrive II\nUnstable 50MN Microwarpdrive Mutaplasmid\ncapacitorNeed 96.0, speedFactor 459.0, power 132.0, cpu 40.0, signatureRadiusBonus 332.5",
+  "skills": "all5",
+  "states": {
+    "med:0": "active",
+    "high:0": "active"
+  }
+}

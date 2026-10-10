@@ -1,0 +1,10 @@
+{
+  "id": "mut-shield-booster-min",
+  "source": "synthetic mutation",
+  "eft": "[Merlin, mut-shield-booster-min]\nDamage Control II\nLight Ion Blaster II, Federation Navy Antimatter Charge S\nSmall Shield Booster II [1]\n\n[1] Small Shield Booster II\nUnstable Small Shield Booster Mutaplasmid\ncapacitorNeed 12.0, power 2.4000000000000004, cpu 23.200000000000003, shieldBonus 28.0, duration 1800.0",
+  "skills": "all5",
+  "states": {
+    "med:0": "overload",
+    "high:0": "active"
+  }
+}
