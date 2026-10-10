@@ -12,7 +12,7 @@ internal sealed record Case(string Id, string Eft, IReadOnlyDictionary<string, s
 internal sealed record Reference(string Source, Dictionary<string, Dictionary<int, double>> Items,
     Dictionary<string, double> Stats, HashSet<(int Type, int Attribute)> DataMismatch);
 
-/// <summary>Conditional reference gaps for sensor stacking (#122), NOS cost (#153) and capital travel (#217).
+/// <summary>Conditional reference gaps for sensor stacking, NOS cost, capital travel and capital agility.
 /// Only the conflicting values are excluded; raw captures and downstream comparisons are retained.</summary>
 internal sealed record ReferenceExclusions(HashSet<ItemAttribute> Attributes, HashSet<string> Stats)
 {
@@ -25,6 +25,7 @@ internal sealed record ReferenceExclusions(HashSet<ItemAttribute> Attributes, Ha
         var stats = new HashSet<string>(StringComparer.Ordinal);
         if (source == "pyfa")
         {
+            ExcludeCapitalAgilityRepresentation(fit, data, attributes);
             ExcludeUnmodeledCapitalTravel(fit, data, attributes);
             // 自动判定 #153: Pyfa's active NOS capacitorNeed is assumed transfer credit.
             // Keep the raw reference; judge literal fitted activation cost against legacy/SDE.
@@ -50,6 +51,56 @@ internal sealed record ReferenceExclusions(HashSet<ItemAttribute> Attributes, Ha
             }
         }
         return new(attributes, stats);
+    }
+
+    /// <summary>自动判定 #237: Pyfa applies Capital Ships directly to agility70 and leaves carrier874 at base.
+    /// Adopt the genuine legacy carrier only for the matching admitted 1616 -> 874 -> 1617 -> 70 chain.
+    /// Match pinned SDE and admitted items independently of compiled edges: a broken edge must still fail
+    /// against legacy, not restore a dispute. Do not taint downstream agility, align or skill source values.
+    /// If legacy lacks the value, the omitted Pyfa carrier remains a counted gap, never a synthetic answer.</summary>
+    private static void ExcludeCapitalAgilityRepresentation(CompiledFit fit, StaticData data,
+        HashSet<ItemAttribute> attributes)
+    {
+        const int CapitalShips = 20533;
+        const int SkillEffect = 1616, HullEffect = 1617;
+        const int AgilityBonus = 151, Carrier = 874, Agility = 70;
+        var hull = fit.Items.Single(item => item.Kind == ItemKind.Hull);
+        if (!hull.Skills.Contains(CapitalShips))
+            return;
+        if (!HasPassiveShipModifier(hull, HullEffect, Carrier, Agility, ModifierOperation.PreMultiply, data))
+            return;
+        foreach (var skill in fit.Items)
+        {
+            if (skill.Kind != ItemKind.Skill || skill.TypeId != CapitalShips || skill.SkillLevel <= 0) continue;
+            if (!HasPassiveShipModifier(skill, SkillEffect, AgilityBonus, Carrier,
+                ModifierOperation.PostPercent, data)) continue;
+            attributes.Add(new(hull.Index, Carrier));
+            return;
+        }
+    }
+
+    /// <summary>Identifies the approved declarative channel on its actual admitted source type.
+    /// Type membership, passive enablement, domain, operation and both attribute IDs define the scope;
+    /// neither observed reference/engine values nor compiler edge presence can select the policy.</summary>
+    private static bool HasPassiveShipModifier(FitItem item, int effectId, int source, int target,
+        ModifierOperation operation, StaticData data)
+    {
+        foreach (var typeEffect in data.TypeEffects(data.Type(item.TypeId)))
+        {
+            if (typeEffect.EffectId != effectId) continue;
+            var effect = data.Effect(effectId);
+            if (effect.Category != EffectCategory.Passive) continue;
+            foreach (var modifier in data.Modifiers(effect))
+            {
+                if (modifier.Func == ModifierFunc.ItemModifier && modifier.Domain == ModifierDomain.Ship
+                    && modifier.Operation == (int)operation && modifier.ModifyingAttributeId == source
+                    && modifier.ModifiedAttributeId == target)
+                {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     /// <summary>自动判定 #217: legacy implements two explicit SDE self-status additions omitted by Pyfa.
