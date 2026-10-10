@@ -17,6 +17,7 @@ using NEngine.Rules.Eve.Combat.Ecm;
 using NEngine.Rules.Eve.Combat.Damp;
 using NEngine.Rules.Eve.Combat.Disruption;
 using NEngine.Rules.Eve.Combat.Web;
+using NEngine.Rules.Eve.Combat.Warp;
 
 namespace NEngine.Host;
 
@@ -48,6 +49,7 @@ public static class CombatCaseRunner
         var disruption = scenario.SchemaVersion == 11
             ? simulation.Api<DisruptionApi>(EveModules.Id(EveModule.Disruption)) : null;
         var web = scenario.SchemaVersion == 13 ? simulation.Api<WebApi>(EveModules.Id(EveModule.Web)) : null;
+        var warp = scenario.SchemaVersion == 12 ? simulation.Api<WarpApi>(EveModules.Id(EveModule.Warp)) : null;
         var result = new SortedDictionary<string, double>(StringComparer.Ordinal);
         var eventCounts = new Dictionary<string, int>(StringComparer.Ordinal);
         var shotCounts = new Dictionary<int, long>();
@@ -78,6 +80,7 @@ public static class CombatCaseRunner
                     result[path + "web/maxSpeed"] = web.MaxSpeed(ship);
                     result[path + "web/nativeMaxSpeed"] = web.MaxSpeed(ship);
                 }
+                if (warp is not null) result[path + "warp/status"] = warp.Status(ship);
                 if (scenario.SchemaVersion is 5 or 9 or 10)
                 {
                     result[path + "destroyed"] = defense.InSpace(ship) ? 0 : 1;
@@ -151,6 +154,17 @@ public static class CombatCaseRunner
                     }
                     if (module.Kind == ModuleKind.Missile)
                         CombatMissileObservations.Project(simulation, entity, module.Missile!, path, result);
+                }
+                else if (module.Kind == ModuleKind.WarpDisruption)
+                {
+                    var row = warp!.Read(entity);
+                    result[path + "active"] = row.Active ? 1 : 0;
+                    result[path + "activations"] = row.Activations;
+                    result[path + "readyAtUs"] = row.ReadyAtUs;
+                    result[path + "retryAtUs"] = row.RetryAtUs;
+                    result[path + "warp/activeEffects"] = row.EffectActive ? 1 : 0;
+                    result[path + "warp/expiresAtUs"] = row.ExpiresAtUs;
+                    result[path + "warp/strength"] = row.Activations == 0 ? 0 : module.Warp!.Strength;
                 }
                 else if (module.Kind == ModuleKind.TrackingDisruption)
                     CombatDisruptionObservations.Project(definition, disruption!, entity, path, result);

@@ -84,7 +84,7 @@ public sealed class ShipDefinition
         LayerDefinition shield, LayerDefinition armor, LayerDefinition hull, int[] lockedTargets,
         MotionDefinition? motion, double energyResistance = 1, EcmReceiverParameters? ecmReceiver = null,
         DampReceiver? dampReceiver = null, NEngine.Dogma.Fit.CompiledFit? disruptionFit = null,
-        Web.WebReceiver? webReceiver = null)
+        NEngine.Dogma.Fit.CompiledFit? warpFit = null, Web.WebReceiver? webReceiver = null)
     {
         Id = id;
         Team = team;
@@ -106,6 +106,8 @@ public sealed class ShipDefinition
         DampReceiver = dampReceiver;
         DisruptionFit = disruptionFit;
         WebReceiver = webReceiver;
+        WarpFit = warpFit;
+        WarpStatusSlot = warpFit is null ? -1 : warpFit.Slots[new(1, 104)];
     }
 
     public string Id { get; }
@@ -128,6 +130,8 @@ public sealed class ShipDefinition
     public DampReceiver? DampReceiver { get; }
     public NEngine.Dogma.Fit.CompiledFit? DisruptionFit { get; }
     public Web.WebReceiver? WebReceiver { get; }
+    public NEngine.Dogma.Fit.CompiledFit? WarpFit { get; }
+    public int WarpStatusSlot { get; }
 }
 
 public readonly record struct RechargeDefinition(double Capacity, double RechargeSeconds);
@@ -136,7 +140,8 @@ public readonly record struct LayerDefinition(double Capacity, double Hitpoints,
 
 public enum ModuleKind : byte
 {
-    Turret, LocalRepair, Missile, Neutralizer, Nos, Injection, Ecm, SensorDamp, TrackingDisruption, StasisWeb,
+    Turret, LocalRepair, Missile, Neutralizer, Nos, Injection, Ecm, SensorDamp, TrackingDisruption,
+    WarpDisruption, StasisWeb,
 }
 
 /// <summary>
@@ -153,7 +158,8 @@ public readonly record struct FittedModule(
     MissileParameters? Missile = null, int Drone = -1, CompiledSampleKey[]? TargetSamples = null,
     NeutralizerParameters? Neutralizer = null, NosParameters? Nos = null, InjectionParameters? Injection = null,
     EcmParameters? Ecm = null, DampParameters? Damp = null, DisruptionParameters? Disruption = null,
-    TurretAttributeSlots? TurretSlots = null, long? StopAtUs = null, double? WebPercent = null)
+    TurretAttributeSlots? TurretSlots = null, long? StopAtUs = null, WarpParameters? Warp = null,
+    double? WebPercent = null)
 {
     public bool HasTarget => Target >= 0;
     public bool IsDroneWeapon => Drone >= 0;
@@ -178,3 +184,6 @@ public sealed record InjectionParameters(double Amount, int ChargeTypeId);
 public sealed record DisruptionParameters(double Tracking, double Optimal, double Falloff);
 
 public sealed record TurretAttributeSlots(int Tracking, int Optimal, int Falloff);
+
+/// <summary>Fitted conventional effect 39 strength (105), applied additively to recipient status (104).</summary>
+public sealed record WarpParameters(int Strength);

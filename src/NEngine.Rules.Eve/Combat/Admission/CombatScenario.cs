@@ -25,7 +25,7 @@ public sealed record CombatShipInput(
     CombatMotionInput? Motion = null, CompiledFit? DroneFit = null, CombatDroneInput? Drone = null,
     CompiledFit? NeutralizerFit = null, CompiledFit? NosFit = null, CompiledFit? InjectionFit = null,
     CompiledFit? EcmFit = null, CompiledFit? DampFit = null, CompiledFit? DisruptionFit = null,
-    CompiledFit? WebFit = null);
+    CompiledFit? WarpFit = null, CompiledFit? WebFit = null);
 
 /// <summary>Compiled fitting and desired velocity as a fraction of settled maximum speed.
 /// A zero vector brakes; a unit vector requests full speed in that direction.</summary>
@@ -47,7 +47,8 @@ public sealed record CombatModuleInput(
     MissileParameters? Missile = null, string? FitPath = null, NeutralizerParameters? Neutralizer = null,
     NosParameters? Nos = null, InjectionParameters? Injection = null,
     EcmParameters? Ecm = null, DampParameters? Damp = null, DisruptionParameters? Disruption = null,
-    TurretAttributeSlots? TurretSlots = null, long? StopAtUs = null, double? WebPercent = null);
+    TurretAttributeSlots? TurretSlots = null, long? StopAtUs = null, WarpParameters? Warp = null,
+    double? WebPercent = null);
 
 public enum CombatAdmissionError : byte
 {
