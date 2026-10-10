@@ -9,12 +9,16 @@ namespace NEngine.Check;
 internal sealed record Finding(string Cluster, string Detail, ItemAttribute? Target = null);
 
 internal sealed record Outcome(List<Finding> Mismatches, List<Finding> Disputes, int Gaps,
-    Dictionary<string, (int Agree, int Total)> Agreement);
+    Dictionary<string, (int Agree, int Total)> Agreement)
+{
+    internal List<Finding> Adjudications { get; init; } = [];
+}
 
 /// <summary>Judges one case against all references. A value both references give and agree on is the standard;
-/// if they disagree it is disputed and not judged. A value only one reference gives is judged against it.
+/// unresolved disagreements are disputed; bounded adjudications retain raw evidence and select their authority.
+/// A value only one reference gives is judged against it, unless its representation is adjudicated incompatible.
 /// Each reference first drops what it does not implement (gaps) and is mapped into SDE dogma representation.</summary>
-internal sealed class Comparer(StaticData data, Tolerance tolerance, HashSet<int> carriers)
+internal sealed partial class Comparer(StaticData data, Tolerance tolerance, HashSet<int> carriers)
 {
     internal StaticData Data => data;
     private const int SkillLevel = 280;
@@ -45,6 +49,13 @@ internal sealed class Comparer(StaticData data, Tolerance tolerance, HashSet<int
         var byPath = fit.Items.Where(i => i.Path is not null).ToDictionary(i => i.Path!, StringComparer.Ordinal);
         var expected = new SortedDictionary<string, Dictionary<string, double>>(StringComparer.Ordinal);
         var labels = new Dictionary<string, (string Cluster, string Path, int Attribute)>(StringComparer.Ordinal);
+        var ancillarySources = AncillaryArmorSources(fit).ToDictionary(m => $"{m.Path}|84", StringComparer.Ordinal);
+        foreach (var (key, module) in ancillarySources)
+        {
+            // Seed admitted targets even when both captures lack the applicable Pyfa observation.
+            expected[key] = new(StringComparer.Ordinal);
+            labels[key] = ($"Module/g1698 {AttributeName(84)}", module.Path!, 84);
+        }
         var missingCarriers = new Dictionary<string, string>(StringComparer.Ordinal);
         AttributeEvaluationReplay? normalizationReplay = null;
         var gaps = 0;
@@ -63,7 +74,11 @@ internal sealed class Comparer(StaticData data, Tolerance tolerance, HashSet<int
                     if (Skip(item, attribute, reference, q, kind)) continue;
                     var targetAttribute = new ItemAttribute(item.Index, attribute);
                     if (tainted.Contains(targetAttribute) || exclusions.Attributes.Contains(targetAttribute))
-                    { gaps++; continue; }
+                    {
+                        // The selected authority's gap is counted by its adjudication, present or absent.
+                        if (source != "pyfa" || !ancillarySources.ContainsKey($"{path}|{attribute}")) gaps++;
+                        continue;
+                    }
                     var target = q.Moved.TryGetValue(path, out var m) && m.TryGetValue(attribute, out var to)
                         ? to : path;
                     var (value, missingCarrier) = Unfold(raw, item, attribute, source, q, ours, fit, byPath,
@@ -84,6 +99,7 @@ internal sealed class Comparer(StaticData data, Tolerance tolerance, HashSet<int
 
         var mismatches = new List<Finding>();
         var disputes = new List<Finding>();
+        var adjudications = new List<Finding>();
         var agreement = refs.ToDictionary(r => r.Source, _ => (0, 0), StringComparer.Ordinal);
         foreach (var (key, values) in expected)
         {
@@ -96,10 +112,16 @@ internal sealed class Comparer(StaticData data, Tolerance tolerance, HashSet<int
                 actual = null;
                 missingKind = $"missing item {carrier}; charge fold carrier";
             }
+            if (ancillarySources.ContainsKey(key))
+            {
+                JudgeAncillaryArmorSource(cluster, path, values, actual, missingKind, target,
+                    mismatches, adjudications, agreement, ref gaps);
+                continue;
+            }
             JudgeValue(toleranceKey, cluster, path, values, actual, missingKind, mismatches, disputes, agreement,
                 target);
         }
-        return new(mismatches, disputes, gaps, agreement);
+        return new(mismatches, disputes, gaps, agreement) { Adjudications = adjudications };
     }
 
     /// <summary>Reference disagreement takes precedence over an absent engine item or statistic.

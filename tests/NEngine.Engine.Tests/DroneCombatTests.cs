@@ -7,6 +7,7 @@ using Xunit;
 
 namespace NEngine.Engine.Tests;
 
+[Collection<MotionAllocationCollection>]
 public sealed class DroneCombatTests
 {
     private static CombatCase Case => CombatCase.Read(Path.Combine(
@@ -56,13 +57,12 @@ public sealed class DroneCombatTests
     public void Pursuit_attack_and_recall_ticks_allocate_exactly_zero()
     {
         var admitted = CombatAdmission.Compile(Case.Input.Scenario(Shared.Data)).Value!;
-        var warm = new Simulation(admitted.Simulation);
-        warm.AdvanceTo(40000000);
+        new Simulation(admitted.Simulation).AdvanceTo(40000000);
         var sim = new Simulation(admitted.Simulation);
         sim.AdvanceTo(0);
-        var before = GC.GetAllocatedBytesForCurrentThread();
+        using var allocation = new AllocationMeasurement();
         sim.AdvanceTo(40000000);
-        Assert.Equal(0, GC.GetAllocatedBytesForCurrentThread() - before);
+        Assert.Equal(0, allocation.AllocatedBytes);
     }
 
     [Fact]

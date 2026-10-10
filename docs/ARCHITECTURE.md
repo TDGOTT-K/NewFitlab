@@ -150,6 +150,144 @@ Host 直接引用 Data、Dogma、Kernel 和 Rules.Eve；Rules.Eve 通过 Dogma �
 检验标准（来自 10-01 讨论）：接入竞技宿主不应重写战斗公式；更换操舰控制来源不应改伤害系统；
 增加军团/主权不应让每次属性查询加载整个组织世界；新增机制是单个模块目录内的局部改动。
 
+### 7.1 脚本 API（参照 Screeps）
+
+用户决定（10-10）：脚本系统参照 Screeps，API 风格尽量与 Screeps 一致。只在 EVE 机制或确定性要求
+不允许时偏离，偏离项在本节逐条写明；本节没写的细节，默认按 Screeps 文档的行为做。
+脚本执行性能优先：脚本 CPU 计量不要求跨机器逐位一致，只要求大致性质跨机器成立（见"CPU 与安全"）。
+旧引擎的脚本调度（`docs/specs/mechanisms.json` 的 `script-decisions`）只作调度参考，API 形状以本节为准。
+
+运行模型：
+
+- 语言 JavaScript。玩家代码是一组 CommonJS 模块，`main` 导出 `loop`；`require` 只能加载同一代码包内的模块。
+- 每个脚本所有者（第 7 节的"控制者"）一个隔离运行环境。全局变量可以跨 tick 留存但不保证，
+  环境随时可能重建（同 Screeps 的 global reset）；持久状态只放 `Memory`。
+- 每个 tick：在 tick 边界为每个所有者生成观察快照 → 调用 `loop()` → 提交 `Memory`（规则见下）→ 收集意图。
+  所有所有者都基于同一时刻的状态；本 tick 内对象状态不因自己的调用而变化。
+  全部脚本结束后，意图按固定顺序（所有者索引、实体索引、调用顺序）交给 World 的命令接口。
+- 运行环境在 `NEngine.Scripting`，Kernel 和 Rules 不知道脚本存在（第 7 节边界）。
+  各所有者的环境相互独立，可以并行执行；合并顺序固定，所以并行不影响结果。
+
+与 Screeps 一致的部分：
+
+- 全局对象：`Game`、`Memory`、`RawMemory`、`console`，以及 `OK`、`ERR_*`、`FIND_*` 等常量。
+- `Game.time`、`Game.getObjectById(id)`、`Game.cpu`；`Game.ships` 按名字索引自己的舰船（对应 `Game.creeps`），
+  `Game.structures` 同名。`Game` 里只有该所有者视野内的对象（第 7 节阵营视野），全知只给 Host 调试用。
+- 舰船名在同一所有者的存活舰船中必须唯一（同 Screeps 的 creep 名）：场景准入时重名直接拒绝，
+  运行中生成舰船时重名返回 `ERR_NAME_EXISTS`（-3）。舰船被摧毁后名字可以复用；
+  `Memory.ships[name]` 不会自动清除，和 Screeps 一样由脚本自己清理。
+  `ship.id` 是引擎分配的稳定唯一标识，整局不复用，`Game.getObjectById` 用它。
+- 动作方法只登记意图，不立即生效：当场只做本地可判断的检查，返回 `OK` 或 `ERR_*`；
+  同一对象同类意图在一个 tick 内后调用覆盖前者。执行结果从下一 tick 的观察里读。
+  意图的持续语义见下面的"指令是状态切换"（与 Screeps 不同）。
+- 返回码沿用 Screeps 的数值（`OK` 0、`ERR_NOT_OWNER` -1、`ERR_BUSY` -4、`ERR_NOT_FOUND` -5、
+  `ERR_NOT_ENOUGH_RESOURCES` -6、`ERR_INVALID_TARGET` -7、`ERR_FULL` -8、`ERR_NOT_IN_RANGE` -9、
+  `ERR_INVALID_ARGS` -10、`ERR_TIRED` -11）；EVE 特有的错误码从 -100 往下编。
+- `RawMemory` 保存原始字符串，内容不限于 JSON（脚本可以自定义序列化）。`Memory` 是它的 JSON 视图：
+  - 按需解析：本 tick 第一次读取全局 `Memory` 时才执行 `JSON.parse(RawMemory.get())`，耗时计入脚本 CPU。
+    不碰 `Memory` 的脚本不解析，所以 `RawMemory` 里放非 JSON 字符串不会出错；解析失败在访问处抛给脚本。
+  - 提交：本 tick 调用过 `RawMemory.set(s)` 时，以最后一次 `set` 的值为准，不再序列化 `Memory`；
+    否则若本 tick 解析过 `Memory`，提交 `JSON.stringify(Memory)`；两者都没有则原样保留。
+  - `ship.memory` 是 `Memory.ships[name]` 的快捷方式，访问它同样触发解析。
+  - 提交的字符串上限 2 MB；超限时本 tick 的改动不提交，保留上一 tick 的值。
+- `Game.cpu` 的 `limit`、`tickLimit`、`bucket`、`getUsed()` 语义同 Screeps。默认 `limit` 20、`bucket` 上限 10000、
+  单 tick 上限 `burstLimit`（Screeps 为 500；本引擎随规则集设，见下面"性能"），都是规则集参数（第 7 节）。每 tick 的顺序：
+  1. tick 开始时 `tickLimit = min(burstLimit, limit + bucket)`，所以总是 `tickLimit >= limit`；桶空时仍有基础额度 `limit`。
+  2. 脚本运行，`getUsed()` 为本 tick 已用量（超时中止时记为 `tickLimit`）。
+  3. tick 结束时 `bucket = clamp(bucket + limit - used, 0, 10000)`：没用完的额度存入桶，超出 `limit` 的部分从桶里扣。
+  新所有者的初始 `bucket` 是规则集参数（默认 0）。
+
+偏离 Screeps 的部分：
+
+| 项 | Screeps | 本引擎 | 原因 |
+|---|---|---|---|
+| 空间 | 房间网格，`pos` 是格子 | 连续三维，`pos` 是 `{x, y, z}` 米；`getRangeTo` 返回米；`findInRange(type, 米)` | EVE 机制 |
+| 区域 | `Game.rooms`、`creep.room` | `Game.systems`、`ship.system`，`system.find(FIND_*)`；阶段 2 只有一个 | 第 7 节按星系分区 |
+| 动作 | 采集、建造、`moveTo` 寻路 | 锁定/解锁、模块激活/停用/过载/换弹、接近、环绕、保持距离、停船、无人机放出/攻击/回收、停靠/出站；具体随 C2–C9 加 | EVE 机制 |
+| 模块 | 身体部件 `body` | `ship.modules` 是对象数组，`module.activate(target)` | EVE 有装配和逐模块循环 |
+| 指令持续性 | 动作只对当前 tick 有效，移动要每 tick 重发 | 指令切换舰船的持续状态，直到被冲突指令替换（见下） | EVE 机制；性能；可读性 |
+| CPU 计量 | 墙钟毫秒 | 同为墙钟，乘以机器速度系数归一（见下） | 跨机器可比 |
+| 随机与时间 | `Math.random`、`Date` 是真实的 | `Math.random` 用场景种子派生的每所有者独立流；`Date` 返回模拟时间 | 确定性、可回放 |
+
+指令是状态切换（用户决定 10-10）：
+
+- 接近、环绕、保持距离、停船、跃迁、锁定、模块激活、无人机攻击等指令设置舰船或模块的持续状态。
+  下令一次后一直生效，直到同一槽位的冲突指令替换它，或者游戏机制结束它（目标消失、锁定丢失、电容不足、跃迁完成等）。
+- 每个指令属于一个槽位，同槽位互斥，不同槽位互不影响，同一 tick 可以各自改变：
+  | 槽位 | 状态 | 写入它的指令（同槽位后调用覆盖前者） |
+  |---|---|---|
+  | 舰船机动 | `{type, target, range}` 或停船 | 接近、环绕、保持距离、停船、跃迁 |
+  | 每个模块：运行 | `{active, target}` | `activate(target)`、`deactivate()` |
+  | 每个模块：过载 | `overload` 开/关 | `setOverload(bool)` |
+  | 每个模块：弹药 | 目标弹药类型 | `reload(chargeType)`（换弹期间运行状态按 EVE 机制暂停） |
+  | 每个锁定目标 | 锁定/不锁定 | `lockTarget(t)`、`unlockTarget(t)` |
+  | 无人机组 | `{order, target}` | 放出、攻击、回收 |
+
+  例如同一 tick 内 `setOverload(true)` 加 `activate(target)` 是两个槽位，都生效。
+  新增指令时先归入已有槽位或新增一行；一个指令不能同时写两个槽位。
+- 重复下达与当前状态相同的指令是语法糖：返回 `OK`，不产生意图、不进意图流，不改变任何计时
+  （例如不会重置环绕相位或模块循环）。判断在 tick 末逐槽位进行：取该槽位本 tick 最后一次调用得到的完整状态，
+  与 tick 开始时观察到的该槽位状态比较，相同则丢弃（例如环绕同一目标但距离不同，算不同状态，会产生意图）。脚本作者可以每 tick 声明"想要的状态"，不需要先判断是否已下过令。
+- 当前状态在观察里可读：`ship.maneuver`（`{type, target, range}` 或 `null`）、`module.active` / `module.target`、
+  `module.overload`、`module.charge`、`ship.locks`、`ship.drones`。机制结束状态时，下一 tick 的观察反映出来，脚本据此决定是否重新下令。
+- 超时或异常丢弃意图时，舰船沿用已有状态，这与"死循环只会让该所有者没有新命令"一致。
+
+设计重点：脚本 API 在三者之间平衡，任何新增指令或观察字段都按这三条评审：
+
+1. 性能：意图流只记录状态变化，重复声明在 Scripting 层直接过滤，不跨到 World；观察快照按需构造。
+2. 脚本编写难度：允许"每 tick 声明想要的状态"的写法，返回码和观察足以让脚本不必自己记账。
+3. 从代码还原策略的难度：一个指令对应一个可读的战术状态（"环绕 X 于 20 km"），不暴露每 tick 推力之类的底层控制；
+   回放里的意图流是一串状态变化，能直接读出谁在什么时候改了什么决定。
+
+CPU 与安全：
+
+- 计量用墙钟（同 Screeps），不为确定性牺牲执行速度。`getUsed()` 是本 tick 已用的脚本线程时间，
+  乘以机器速度系数：Host 启动时跑固定的 JS 校准负载，得到本机相对参考机的速度比，规则集参数里记参考机。
+- 要求的性质是大致的：同一脚本在不同机器上 `getUsed()` 相近（目标 ±20%）；
+  明显更重的脚本在任何机器上都用得更多。耗时接近的两个脚本，排序可能随机器和噪声变化，这是接受的。
+- 计时与看门狗覆盖该所有者本 tick 执行的全部脚本代码：环境重建后的模块初始化（`require` 顶层代码）、
+  `loop()`、以及提交阶段的 `JSON.stringify(Memory)`（它会调用脚本定义的 `toJSON` 和 getter），直到提交完成。
+- 本 tick 用量超过 `tickLimit`（含在序列化阶段超时）：中止执行，丢弃本 tick 全部意图，
+  `Memory` 和 `RawMemory` 都不提交，按 `tickLimit` 计用量。
+  死循环因此只会让该所有者这个 tick 没有新命令，舰船保持上一状态；tick 照常完成。
+  中止由看门狗线程在超时后打断脚本（V8 的 `TerminateExecution`），不在脚本里插计数。
+- `loop()` 或模块初始化抛出未捕获异常：记录到该所有者的日志，异常前已登记的意图照常生效，`Memory` 按上面的提交规则照常提交。
+- 提交阶段异常（例如 `Memory` 有循环引用，`toJSON` 抛错）：记录错误，保留上一 tick 的 `RawMemory`，
+  本 tick 已登记的意图照常生效（`loop()` 已正常结束，意图与内存提交互不依赖）。
+- 以上任何情况，该所有者的结果都在本 tick 内确定，World 的 tick 照常完成。
+- 每个运行环境有堆上限（默认 256 MB）和栈上限；超限按超时处理。
+- 没有网络、文件、子进程、定时器；不能从包外加载代码。
+
+执行引擎：V8 嵌入（ClearScript），带 JIT，每个所有者一个 isolate，有堆/栈上限和外部打断。
+不用 Jint 这类纯解释器：它们能确定地计数，但慢一到两个数量级。C10 的第一个 issue 用基准确认选型，确认前不定死。
+
+确定性范围：CPU 用墙钟后，同一脚本重跑可能得到不同意图（脚本读 `getUsed()` 分支、或在一台机器上超时）。
+所以第 1 节的逐位一致指"给定相同的意图流"：内核和规则层仍逐位一致，脚本层的输出是记录下来的输入。
+回放和对局复核读意图流，不重跑脚本；意图流和 `Memory` 每 tick 随回放保存。
+`Math.random` 仍用场景种子、`Date` 仍返回模拟时间：不影响速度，让不读 CPU 的脚本重跑也一致，便于调试。
+
+性能：100 舰战斗内核的设计目标 0.2 s/tick 不变（第 8 节），剩余约 0.8 s 是所有脚本合计的墙钟目标。
+单个所有者的配额（`limit`、`tickLimit`）和这 0.8 s 是两件事，必须由 Host 衔接：
+
+- 预算关系：在 W 个工作线程上并行执行时，一个 tick 的脚本墙钟约为 Σ`used` / W（取决于分配是否均衡），
+  且不低于单个所有者的 `used`。所以每 tick 的总耗时受"所有者数 × `tickLimit`"和单个最大 `tickLimit` 两者限制。
+- 支持的规格（C10 的设计目标，规则集参数可改）：参考机 8 个工作线程；
+  - 竞技场：最多 10 个所有者、每所有者 `limit` 20 → 合计基础额度 200 ms，8 线程下约 25–40 ms；
+  - 大战（用户决定 10-10）：同 Screeps，一个所有者控制一个舰队（多舰共享一个环境和一份配额），不是每艘舰一个所有者。
+    100 艘舰分属少量所有者时，基础额度合计仍在 0.8 s 内。
+  - 每舰一个所有者的玩法（例如 100 个所有者）不在 1 s/tick 目标内；Host 必须降低 `limit` 或放慢 tick 节奏，并在规则集里写明。
+- 突发上限：最坏情况是所有所有者同一 tick 都打满 `burstLimit`，脚本墙钟约为 所有者数 × `burstLimit` / W。
+  Screeps 的 500 在 10 个所有者、8 线程下约 625 ms，接近 0.8 s 上限；100 个所有者时约 6 s。
+  开 1 s/tick 目标的规则集默认取 `burstLimit` 100（用户决定 10-10）；500 只用于不限 tick 节奏的离线/沙盒规则集。
+- Host 在规则集加载时检查：`burstLimit` ≤ 脚本预算，且 所有者数 × `burstLimit` / W ≤ 脚本预算（它也覆盖了只用基础额度的情况）。
+  不满足时拒绝启动并说明哪一项超了；规则集可以明确声明"不保证 tick 节奏"来跳过检查。
+- 运行中的兜底：某个 tick 的脚本墙钟超出预算时（例如机器比参考机慢）不中止脚本，只把该 tick 记为超预算并在基准/日志里报告；
+  配额由 `tickLimit` 保证，tick 节奏由上面的加载检查保证。
+
+基准分开报告内核耗时和脚本耗时，并包含满负载场景：每个所有者都用满 `limit`、以及一个所有者打满单 tick 上限，
+在参考机上测 tick 墙钟，不只测调用开销和观察快照构造开销。`NEngine.Scripting` 不受 `HotPathAnalyzer` 约束，但观察快照的构造放在 Scripting 层，
+内核 tick 零分配不变。
+
 ## 8. Host 与性能
 
 - `EngineSession`：`LoadStatic(build)`、`EvaluateFit(FitInput) → FitResult`
@@ -274,7 +412,7 @@ C1 的单船打靶、双船对射、维修对抗已有真实旧引擎参考，�
 | C7 | 电子战：ECM、阻尼、干扰、扰断、网子、标记 | 每类至少一个场景通过 |
 | C8 | 远程维修与远程电容 | 后勤场景通过 |
 | C9 | 停靠出站、补给弹药与换弹 | 场景通过 |
-| C10 | 脚本命令与观察接口（第 7 节） | 示例脚本经 CLI 和 MCP 跑通 |
+| C10 | 脚本运行环境与 Screeps 风格 API（第 7.1 节） | 示例脚本（锁定最近敌舰、接近、开火、`Memory` 记目标）经 CLI 和 MCP 跑通；按记录的意图流回放得到相同哈希；死循环脚本在 `tickLimit` 处中止且 tick 正常完成；同一 CPU 基准脚本在两台机器上的 `getUsed()` 相差不超过 20%；满负载基准（10 个所有者用满 `limit`，以及一个打满单 tick 上限）在参考机上 tick 墙钟不超过 1 s |
 | C11 | 性能：100 舰混合达到第 1 节目标 | 现有 CI 基准的 `mixed`（100 舰）单项结果达标（第 1、8 节） |
 | C12 | 打开 `Capabilities.CombatAvailable` | C1–C11 完成 |
 
