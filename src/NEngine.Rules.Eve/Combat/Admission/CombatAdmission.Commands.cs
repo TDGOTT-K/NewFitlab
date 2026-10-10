@@ -11,10 +11,12 @@ public static partial class CombatAdmission
         seeds = [];
         // Schema11's stopAtUs is one explicit DeactivateAbility intent, admitted as an external input seed.
         for (var m = 0; m < modules.Count; m++)
-            if (modules[m].Kind == ModuleKind.TrackingDisruption && modules[m].StopAtUs is { } stop)
+            if (modules[m].Kind is ModuleKind.TrackingDisruption or ModuleKind.StasisWeb
+                && modules[m].StopAtUs is { } stop)
             {
                 seeds = [new(stop, EvePhases.Id(EvePhase.PreDecisionReload), long.MaxValue,
-                    EveModules.Id(EveModule.Disruption), 3, new(ships.Length + m, 0), 0, 0)];
+                    EveModules.Id(modules[m].Kind == ModuleKind.StasisWeb ? EveModule.Web : EveModule.Disruption),
+                    3, new(ships.Length + m, 0), 0, 0)];
                 return CombatAdmissionError.None;
             }
         if (input.Commands is null) return CombatAdmissionError.None;

@@ -15,6 +15,7 @@ using NEngine.Rules.Eve.Combat.Injection;
 using NEngine.Rules.Eve.Combat.Ecm;
 using NEngine.Rules.Eve.Combat.Damp;
 using NEngine.Rules.Eve.Combat.Disruption;
+using NEngine.Rules.Eve.Combat.Web;
 
 namespace NEngine.Rules.Eve.Combat.Admission;
 
@@ -46,6 +47,8 @@ public static partial class CombatAdmission
         if (dampError != CombatAdmissionError.None) return Reject(dampError, "damp");
         var disruptionError = TrackingDisruption(input, bodiesInput, out var disruption);
         if (disruptionError != CombatAdmissionError.None) return Reject(disruptionError, "trackingDisruption");
+        var webError = WebModules(input, bodiesInput, out var web);
+        if (webError != CombatAdmissionError.None) return Reject(webError, "stasisWeb");
         Array.Sort(bodiesInput, (a, b) => string.CompareOrdinal(a.Id, b.Id));
         var identities = new Dictionary<string, int>(StringComparer.Ordinal);
         for (var i = 0; i < bodiesInput.Length; i++)
@@ -104,20 +107,22 @@ public static partial class CombatAdmission
             new TargetingFactory(combat), new TurretFactory(combat), new RepairFactory(combat),
         };
         // Kernel module identities form a dense prefix; later families require the earlier factories.
-        if (projectiles != 0 || combat.HasDrones || neutralizers || nos || injection || ecm || damp || disruption)
+        if (projectiles != 0 || combat.HasDrones || neutralizers || nos || injection || ecm || damp
+            || disruption || web)
             factories.Add(new MissileFactory(combat));
-        if (combat.HasDrones || neutralizers || nos || injection || ecm || damp || disruption)
+        if (combat.HasDrones || neutralizers || nos || injection || ecm || damp || disruption || web)
             factories.Add(new DroneFactory(combat));
         if (neutralizers) factories.Add(new NeutralizerFactory(combat));
-        if (nos || injection || ecm || damp || disruption)
+        if (nos || injection || ecm || damp || disruption || web)
         {
             factories.Add(new NeutralizerFactory(combat));
             factories.Add(new NosFactory(combat));
         }
-        if (injection || ecm || damp || disruption) factories.Add(new InjectionFactory(combat));
-        if (ecm || damp || disruption) factories.Add(new EcmFactory(combat));
-        if (damp || disruption) factories.Add(new DampFactory(combat));
-        if (disruption) factories.Add(new DisruptionFactory(combat));
+        if (injection || ecm || damp || disruption || web) factories.Add(new InjectionFactory(combat));
+        if (ecm || damp || disruption || web) factories.Add(new EcmFactory(combat));
+        if (damp || disruption || web) factories.Add(new DampFactory(combat));
+        if (disruption || web) factories.Add(new DisruptionFactory(combat));
+        if (web) factories.Add(new WebFactory(combat));
         // Each module has at most two pending queue events (activation plus reload or completion), plus one
         // damage batch per boundary; every boundary handles at most a few events per module.
         var capacity = combat.EntityCount + (int)projectiles;
