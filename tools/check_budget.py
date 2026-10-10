@@ -25,12 +25,13 @@ def changes(base):
     for field in fields:
         if not field:
             continue
-        added, _, path = field.split("\t", 2)
+        added, removed, path = field.split("\t", 2)
         if not path:
             next(fields)
             path = next(fields)
         # Deletions add no lines, but they still go through the protected and forbidden path checks.
-        yield path, 0 if added == "-" or not (ROOT / path).exists() else int(added)
+        yield path, (0 if added == "-" or not (ROOT / path).exists() else int(added),
+                     0 if removed == "-" else int(removed))
 
 
 def kind(path):
@@ -48,9 +49,12 @@ def check(base, labels, check_files):
     files = dict(changes(base))
     added_paths = set(git("diff", "--name-only", "-z", "--diff-filter=A", base + "...HEAD").split("\0"))
     totals = {"test": 0, "production": 0}
-    for path, added in files.items():
+    test_removed = 0
+    for path, (added, removed) in files.items():
         if kind(path) in totals:
             totals[kind(path)] += added
+        if kind(path) == "test":
+            test_removed += removed
         if path.startswith(FORBIDDEN):
             errors.append(path + ": forbidden path")
         if path.startswith(PROTECTED) and "arch" not in labels:
@@ -58,7 +62,8 @@ def check(base, labels, check_files):
         if (path in added_paths and path.endswith(".md") and path.startswith("docs/")
                 and path not in DOC_EXEMPT):
             errors.append(path + ": new docs Markdown")
-    if totals["test"] > totals["production"]:
+    # A PR that shrinks the tests (dedup, moving to a shared helper) passes without production code.
+    if totals["test"] > totals["production"] and totals["test"] > test_removed:
         errors.append(f"test lines added {totals['test']} > production lines added {totals['production']}")
     docs = [p for p in files if p.endswith(".md")]
     # An arch-labeled PR may change only AGENTS.md: the user approved it, and the rules have no code to go with.
@@ -72,7 +77,7 @@ def check(base, labels, check_files):
         print(f"ne check pass: base {before}, head {after}")
         if after < before:
             errors.append(f"ne check pass count dropped from {before} to {after}")
-    print(f"lines added: production {totals['production']}, test {totals['test']}")
+    print(f"lines added: production {totals['production']}, test {totals['test']} (test removed {test_removed})")
     return errors
 
 

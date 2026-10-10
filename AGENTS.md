@@ -48,7 +48,7 @@ SDK 版本由 `global.json` 固定，`python scripts/bootstrap.py` 安装到 `.t
 
 ## 配额（CI 统计 PR 的 diff，超了直接红）
 
-- 手写测试新增行 ≤ 生产代码新增行。案例数据（`cases/`）不计。
+- 手写测试新增行 ≤ 生产代码新增行。案例数据（`cases/`）不计。测试净减少（新增 ≤ 删除）的 PR 不受此限。
 - 只改文档的 PR 不接受（`cases/DEVIATIONS.md`、`docs/ARCHITECTURE.md`，以及用户批准、带 `arch` 标签的 `AGENTS.md` 除外）。
 - 不新增 `docs/` 下的 Markdown（`docs/ARCHITECTURE.md` 除外），不提交 `docs/requests/`、`evidence/`。
 - `ne check` 通过数不低于 main。
