@@ -1,6 +1,7 @@
 using NEngine.Host;
 using NEngine.Dogma.Fit;
 using NEngine.Kernel.Runtime;
+using NEngine.Rules.Eve.Combat;
 using NEngine.Rules.Eve.Combat.Admission;
 using Xunit;
 
@@ -10,6 +11,19 @@ public sealed class DroneCombatTests
 {
     private static CombatCase Case => CombatCase.Read(Path.Combine(
         Path.GetFullPath("../../../../..", AppContext.BaseDirectory), "cases/combat/combat-drone-lifecycle.json"));
+
+    [Fact]
+    public void Schema_two_explicitly_rejects_independent_drone_shots()
+    {
+        var scenario = Case with { SchemaVersion = 2, ObserveAtUs = [0, 8000000] };
+        var admitted = CombatAdmission.Compile(scenario.Input.Scenario(Shared.Data)).Value!;
+        var sim = new Simulation(admitted.Simulation);
+        sim.AdvanceTo(8000000);
+        Assert.Contains(sim.DrainEvents(), e => e.Code == (int)EveEvent.TurretResolved
+            && admitted.Definition.IsDrone(e.Source));
+        var error = Assert.Throws<InvalidDataException>(() => CombatCaseRunner.Run(scenario, Shared.Data));
+        Assert.StartsWith("Schema 2 shot observations do not support drone endpoints:", error.Message);
+    }
 
     [Theory]
     [InlineData(0)]
