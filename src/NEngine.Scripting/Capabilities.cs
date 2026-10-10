@@ -1,6 +1,6 @@
 namespace NEngine.Scripting;
 
-/// <summary>The project boundary exists; no script engine or compatibility promise is implemented here.</summary>
+/// <summary>A V8 selection spike exists; the game script API and production sandbox are not available.</summary>
 public static class Capabilities
 {
     public static bool ExecutionAvailable => false;
