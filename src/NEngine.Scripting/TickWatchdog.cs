@@ -47,7 +47,9 @@ internal sealed class TickWatchdog : IDisposable
         {
             while (!_stopped)
             {
-                if (_deadline == 0 || _expired) { Monitor.Wait(_gate); continue; }
+                if (_deadline == 0) { Monitor.Wait(_gate); continue; }
+                // Interrupt(false) ignores idle isolates. Retry if the deadline fell between native calls.
+                if (_expired) { _terminate(); Monitor.Wait(_gate, 1); continue; }
                 var remaining = (_deadline - Stopwatch.GetTimestamp()) * 1000.0 / Stopwatch.Frequency;
                 if (remaining > 0) { Monitor.Wait(_gate, (int)Math.Ceiling(remaining)); continue; }
                 _expired = true;

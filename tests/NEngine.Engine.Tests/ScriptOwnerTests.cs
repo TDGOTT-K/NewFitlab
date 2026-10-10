@@ -6,6 +6,20 @@ namespace NEngine.Engine.Tests;
 public sealed class ScriptOwnerTests
 {
     [Fact]
+    public void WatchdogRetriesAnInterruptMissedBetweenNativeCalls()
+    {
+        using var resumed = new ManualResetEventSlim();
+        var attempts = 0;
+        using var watchdog = new TickWatchdog(() =>
+        {
+            if (Interlocked.Increment(ref attempts) == 2) resumed.Set();
+        });
+        watchdog.Begin(System.Diagnostics.Stopwatch.GetTimestamp(), 5);
+        Assert.True(resumed.Wait(800));
+        Assert.True(watchdog.End());
+    }
+
+    [Fact]
     public void IsolatesKeepIndependentGlobalsAndTickState()
     {
         const string module = "let memory = {n: 0}; function loop() { memory.n++; }";
