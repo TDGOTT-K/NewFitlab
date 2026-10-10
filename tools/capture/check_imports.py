@@ -65,3 +65,4 @@ if __name__ == "__main__":
         subprocess.run([sys.executable, "-I", str(CAPTURE / entry), "--help"],
                        cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
     print("Legacy file-path/overload imports and direct/combat/overload help passed (isolated Python).")
+    subprocess.run([sys.executable, "-I", str(ROOT / "tests/tooling/test_killmail_eft.py")], check=True)
