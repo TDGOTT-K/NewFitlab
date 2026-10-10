@@ -18,6 +18,8 @@ internal sealed record ReferenceExclusions(HashSet<ItemAttribute> Attributes, Ha
 {
     private const int CloakPenaltyEffect = 854;
     private const int ScanResolution = 564;
+    private const int CloakingSkill = 11579;
+    private const int Cpu = 50;
 
     public static ReferenceExclusions For(string source, CompiledFit fit, StaticData data)
     {
@@ -27,6 +29,7 @@ internal sealed record ReferenceExclusions(HashSet<ItemAttribute> Attributes, Ha
         {
             ExcludeCapitalAgilityRepresentation(fit, data, attributes);
             ExcludeUnmodeledCapitalTravel(fit, data, attributes);
+            ExcludeCloakCpuRepresentation(fit, data, attributes, stats);
             // 自动判定 #153: Pyfa's active NOS capacitorNeed is assumed transfer credit.
             // Keep the raw reference; judge literal fitted activation cost against legacy/SDE.
             // No other source parameter, capacitor statistic or downstream target is excluded.
@@ -51,6 +54,53 @@ internal sealed record ReferenceExclusions(HashSet<ItemAttribute> Attributes, Ha
             }
         }
         return new(attributes, stats);
+    }
+
+    /// <summary>自动判定 #251: frozen legacy captures the SDE cloak CPU reduction that Pyfa's retained
+    /// values miss. Exclude only the affected Pyfa module CPU and aggregate while an affected cloak is online;
+    /// the legacy values remain required, so wrong engine values still fail and missing legacy stays a gap.</summary>
+    private static void ExcludeCloakCpuRepresentation(CompiledFit fit, StaticData data,
+        HashSet<ItemAttribute> attributes, HashSet<string> stats)
+    {
+        var hull = fit.Items.Single(item => item.Kind == ItemKind.Hull);
+        var hasBonus = HasCloakBonus(hull, data);
+        if (!hasBonus) return;
+        var online = false;
+        foreach (var module in fit.Items)
+        {
+            if (module.Kind != ItemKind.Module || !module.Skills.Contains(CloakingSkill)) continue;
+            attributes.Add(new(module.Index, Cpu));
+            online |= module.State >= ModuleState.Online;
+        }
+        if (online) stats.Add("cpu.used");
+    }
+
+    private static bool HasCloakBonus(FitItem hull, StaticData data)
+    {
+        return HasPassiveRequiredSkillModifier(hull, 5259, 962, Cpu, CloakingSkill, data)
+            || HasPassiveRequiredSkillModifier(hull, 5260, 569, Cpu, CloakingSkill, data)
+            || HasPassiveRequiredSkillModifier(hull, 5266, 1361, Cpu, CloakingSkill, data);
+    }
+
+    private static bool HasPassiveRequiredSkillModifier(FitItem item, int effectId, int source, int target,
+        int skill, StaticData data)
+    {
+        foreach (var typeEffect in data.TypeEffects(data.Type(item.TypeId)))
+        {
+            if (typeEffect.EffectId != effectId) continue;
+            var effect = data.Effect(effectId);
+            if (effect.Category != EffectCategory.Passive) continue;
+            foreach (var modifier in data.Modifiers(effect))
+            {
+                if (modifier.Func == ModifierFunc.LocationRequiredSkillModifier
+                    && modifier.Domain == ModifierDomain.Ship
+                    && modifier.Operation == (int)ModifierOperation.PostPercent
+                    && modifier.ModifiedAttributeId == target && modifier.ModifyingAttributeId == source
+                    && modifier.Filter == skill)
+                    return true;
+            }
+        }
+        return false;
     }
 
     /// <summary>自动判定 #237: Pyfa applies Capital Ships directly to agility70 and leaves carrier874 at base.
