@@ -147,23 +147,32 @@ public sealed class DroneCombatTests
         Assert.Equal(CombatAdmissionError.UnsupportedMotion, result.Error);
     }
 
-    [Fact]
-    public void Caller_capability_mutations_do_not_change_compiled_drone_runtime()
+    [Theory]
+    [InlineData(0, 100)]
+    [InlineData(1000000, 100)]
+    [InlineData(100, 0)]
+    [InlineData(100, 1000000)]
+    public void Caller_capability_mutations_do_not_change_compiled_drone_runtime(double dockRange, double dockSpeed)
     {
         var scenario = Case;
         var prototype = scenario.Input.Ships.Single(s => s.Drone is not null);
         var changed = prototype with
         {
             Drone = prototype.Drone! with { MaxSpeed = 0, CruiseSpeed = 0, Mass = 0, Inertia = 0,
-                ChaseDistance = 0, FlyRange = 0, DockSpeed = 1 },
+                ChaseDistance = 0, FlyRange = 0, DockRange = dockRange, DockSpeed = dockSpeed },
             Modules = [prototype.Modules[0] with { Damage = 1 }],
         };
         var ships = scenario.Input.Ships.Select(s => s.Id == prototype.Id ? changed : s).ToArray();
         var result = CombatAdmission.Compile((scenario.Input with { Ships = ships }).Scenario(Shared.Data));
         Assert.True(result.Accepted, result.Location);
+        Assert.Equal(100, result.Value!.Definition.Drones[0].Parameters.DockRange);
+        Assert.Equal(100, result.Value.Definition.Drones[0].Parameters.DockSpeed);
         var sim = new Simulation(result.Value!.Simulation);
         sim.AdvanceTo(40000000);
         Assert.Equal("7A1201C8F75EEF2543B1962306DB69D0A191B1BD9FE541AF534D4940AE58E051",
             sim.StateHash());
+        var baseline = new Simulation(CombatAdmission.Compile(scenario.Input.Scenario(Shared.Data)).Value!.Simulation);
+        baseline.AdvanceTo(40000000);
+        Assert.Equal(baseline.DrainEvents(), sim.DrainEvents());
     }
 }
