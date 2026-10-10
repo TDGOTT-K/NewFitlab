@@ -25,7 +25,11 @@ internal sealed partial record ReferenceExclusions(HashSet<ItemAttribute> Attrib
     {
         var attributes = new HashSet<ItemAttribute>();
         var stats = new HashSet<string>(StringComparer.Ordinal);
-        if (source == "legacy") ExcludeDisconnectedMiningYield(fit, data, attributes);
+        if (source == "legacy")
+        {
+            ExcludeDisconnectedMiningYield(fit, data, attributes);
+            ExcludeBcsBombDamage(fit, data, attributes);
+        }
         if (source == "pyfa")
         {
             ExcludeCapitalAgilityRepresentation(fit, data, attributes);
