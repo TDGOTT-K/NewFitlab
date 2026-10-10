@@ -58,20 +58,34 @@ jobs:
           & $python --version
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
+      # Optional restores have a total six-minute budget; never register post-job cache uploads.
+      # Cache misses/timeouts use the pinned SDK, verified SDE zip and locked NuGet restore below.
       - name: Cache SDK
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
+        timeout-minutes: 2
+        continue-on-error: true
+        env:
+          SEGMENT_DOWNLOAD_TIMEOUT_MINS: '1'
         with:
           path: .tools/dotnet
           key: dotnet-${{ hashFiles('global.json', 'scripts/bootstrap.py') }}
 
       - name: Cache SDE zip
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
+        timeout-minutes: 2
+        continue-on-error: true
+        env:
+          SEGMENT_DOWNLOAD_TIMEOUT_MINS: '1'
         with:
           path: .cache/sde
           key: sde-${{ hashFiles('data/source-lock.json') }}
 
       - name: Cache NuGet
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
+        timeout-minutes: 2
+        continue-on-error: true
+        env:
+          SEGMENT_DOWNLOAD_TIMEOUT_MINS: '1'
         with:
           # Keep cache entries workspace-relative; ~/.nuget/packages bakes the runner account into tar paths.
           path: .cache/nuget/packages
