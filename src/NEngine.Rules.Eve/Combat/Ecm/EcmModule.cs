@@ -1,0 +1,115 @@
+using NEngine.Kernel.Determinism;
+using NEngine.Kernel.Runtime;
+using NEngine.Rules.Eve.Combat.Capacitor;
+using NEngine.Rules.Eve.Combat.Cycles;
+using NEngine.Rules.Eve.Combat.Space;
+using NEngine.Rules.Eve.Combat.Targeting;
+
+namespace NEngine.Rules.Eve.Combat.Ecm;
+
+public sealed class EcmFactory(CombatDefinition definition) : IModuleFactory
+{
+    public ModuleId Id => EveModules.Id(EveModule.Ecm);
+    public ISimulationModule Create() => new EcmModule(definition);
+}
+
+internal enum EcmEvent { Activate = 1, Expire }
+
+/// <summary>One fitted racial jammer: only paid activations draw, misses still consume their paid cycle.</summary>
+internal sealed class EcmModule(CombatDefinition definition) : ISimulationModule
+{
+    private TableWriter<EcmRow> rows = null!;
+    private CapacitorApi capacitor = null!;
+    private CapacitorCommands payments = null!;
+    private SpaceApi space = null!;
+    private TargetingApi targeting = null!;
+
+    public void Initialize(ModuleContext context)
+    {
+        rows = context.CreateTable(new EcmCodec());
+        for (var i = 0; i < definition.Modules.Length; i++)
+        {
+            ref readonly var module = ref definition.Modules[i];
+            if (module.Kind != ModuleKind.Ecm) continue;
+            var entity = definition.Module(i);
+            rows.Write(entity, new(module.Active, 0, -1, 0, -1, 0, 0, false, 0, 0, 0, -1, false));
+            if (module.Active)
+                context.Schedule(ModuleCycle.Activation(context.Id, entity, 0, (int)EcmEvent.Activate));
+        }
+        context.Publish(new EcmApi(definition, rows.View));
+    }
+
+    public void Bind(ModuleContext context)
+    {
+        capacitor = context.Api<CapacitorApi>(EveModules.Id(EveModule.Capacitor));
+        payments = CapacitorCommands.Bind(context);
+        space = context.Api<SpaceApi>(EveModules.Id(EveModule.Space));
+        targeting = context.Api<TargetingApi>(EveModules.Id(EveModule.Targeting));
+    }
+
+    public void Handle(in ScheduledEvent item, ModuleContext context)
+    {
+        var entity = item.Data.Entity;
+        if ((EcmEvent)item.Data.Code == EcmEvent.Activate) Activate(entity, context);
+        else
+        {
+            var row = rows.Read(entity);
+            if (row.ExpiresAtUs <= context.TimeUs) rows.Write(entity, row with { EffectActive = false });
+            ref readonly var module = ref definition.ModuleOf(entity);
+            context.Emit((int)EveEvent.EffectEnded, definition.Ship(module.Ship), definition.Ship(module.Target),
+                entity, 0, reason: (int)EveReason.Expired);
+        }
+    }
+
+    private void Activate(EntityId entity, ModuleContext context)
+    {
+        ref readonly var module = ref definition.ModuleOf(entity);
+        var row = rows.Read(entity);
+        var source = definition.Ship(module.Ship);
+        var target = definition.Ship(module.Target);
+        var now = context.TimeUs;
+        var p = module.Ecm!;
+        var distance = space.Distance(source, target);
+        var reason = capacitor.Amount(source, now) < module.CapacitorCost ? EveReason.InsufficientCapacitor
+            : targeting.Failure(source, target);
+        if (reason == EveReason.None && distance > module.Range + 3 * p.Falloff) reason = EveReason.OutOfRange;
+        if (reason != EveReason.None)
+        {
+            var retry = ModuleCycle.RetryAfterFailure(row.Active, now, module.CycleUs);
+            rows.Write(entity, row with { RetryAtUs = retry });
+            context.Emit((int)EveEvent.ActivationFailed, source, target, entity, 0, reason: (int)reason);
+            context.Schedule(ModuleCycle.Activation(context.Id, entity, ModuleCycle.Due(row.ReadyAtUs, retry),
+                (int)EcmEvent.Activate));
+            return;
+        }
+        payments.Spend(source, entity, module.CapacitorCost);
+        var activation = context.Emit((int)EveEvent.Activated, source, target, entity, module.CapacitorCost);
+        var ready = checked(now + module.CycleUs);
+        var receiver = definition.Ships[module.Target].EcmReceiver!;
+        var jam = p.Strength(receiver.Channel);
+        var excess = distance <= module.Range ? 0 : (distance - module.Range) / p.Falloff;
+        var rangeMultiplier = excess == 0 ? 1 : DetMath.Pow(0.5, excess * excess);
+        var chance = Math.Min(1, jam * receiver.Multiplier * rangeMultiplier / receiver.Strength);
+        var sample = module.HitSample!.Sample(row.Activations + 1);
+        var applied = receiver.Allowed && sample < chance;
+        rows.Write(entity, row with
+        {
+            ReadyAtUs = ready, RetryAtUs = -1, Activations = row.Activations + 1, AttemptAtUs = now,
+            Chance = chance, Sample = sample, Applied = applied, JamStrength = jam, SensorStrength = receiver.Strength,
+            RangeMultiplier = rangeMultiplier, ExpiresAtUs = applied ? ready : -1, EffectActive = applied,
+        });
+        context.Emit((int)EveEvent.EffectAttempted, source, target, entity, chance, activation,
+            (int)(!receiver.Allowed ? EveReason.Immune : applied ? EveReason.None : EveReason.ChanceFailed));
+        if (applied)
+        {
+            context.Emit((int)EveEvent.EffectStarted, source, target, entity, 0, activation);
+            // Expiry follows this boundary's new attempt in the frozen experiment, including continuous success.
+            context.Schedule(new(ready, EvePhases.Id(EvePhase.ActivationRepair), entity.Index, context.Id,
+                (int)EcmEvent.Expire, entity, 0, 0));
+        }
+        context.Schedule(ModuleCycle.Activation(context.Id, entity, ready, (int)EcmEvent.Activate));
+    }
+
+    public void Apply(in DeferredCommand command, ModuleContext context) { }
+    public void Settle(ModuleContext context) { }
+}

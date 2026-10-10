@@ -60,15 +60,17 @@ var input = new
                 var neutralizer = version == 6 && p.Energy?.Operation == "neutralize";
                 var nos = version == 7 && p.Energy?.Operation == "nosferatu";
                 var injection = version == 8 && p.Energy?.Operation == "inject";
-                if (!turret && !neutralizer && !nos && !injection
+                var ecm = version == 9 && a.Effects.Any(e => e.Ecm is not null);
+                if (!turret && !neutralizer && !nos && !injection && !ecm
                     && (a.Mechanism != "repair" || repair!.Targeting != "self"
                     || repair.AmountSampling != "activation")) throw new NotSupportedException(a.Mechanism);
                 return new
                 {
-                    a.Id, kind = injection ? "injection" : nos ? "nos"
+                    a.Id, kind = ecm ? "ecm" : injection ? "injection" : nos ? "nos"
                         : neutralizer ? "neutralizer" : turret ? "turret" : "localRepair",
                     a.Active,
-                    target = turret || neutralizer || nos ? a.TargetId ?? (s.Drone is not null ? "zeta" : null) : null,
+                    target = turret || neutralizer || nos || ecm
+                        ? a.TargetId ?? (s.Drone is not null ? "zeta" : null) : null,
                     damage = turret ? p.Damage : 0, p.CycleUs, p.Range,
                     p.CapacitorCost,
                     profile = new { em = a.DamageProfile?.Em ?? 0, explosive = a.DamageProfile?.Explosive ?? 0,
@@ -134,11 +136,17 @@ foreach (var time in setup.GetProperty("observeAtUs").EnumerateArray().Select(t 
         stats[path + "armor"] = s.Defense!.Layers[1].Hitpoints;
         stats[path + "hull"] = s.Defense.Layers[2].Hitpoints;
         stats[path + "capacitor"] = s.CapacitorRecharge!.At(time);
-        if (version == 5)
+        if (version is 5 or 9)
         {
             stats[path + "destroyed"] = s.Destroyed ? 1 : 0;
             foreach (var target in world.Ships)
                 stats[path + "locks/" + target.Id] = s.CompletedLocks.Contains(target.Id) ? 1 : 0;
+            if (version == 9)
+            {
+                stats[path + "ecm/sources"] = s.Capabilities!.EcmSources.Count;
+                var other = world.Ships.Single(t => t.Id != s.Id);
+                stats[path + "ecm/sourceLockAllowed"] = EffectSystem.LockFailure(world, s, other) is null ? 1 : 0;
+            }
         }
         if (version == 4 && s.Drone is not null)
         {
@@ -160,7 +168,8 @@ foreach (var time in setup.GetProperty("observeAtUs").EnumerateArray().Select(t 
                 foreach (var target in world.Ships)
                     stats[module + "target/" + target.Id] = a.Active && a.TargetId == target.Id ? 1 : 0;
             }
-            if (version is 6 or 7 or 8)
+            if (version == 9) EcmCapture.Observe(world, s, a, module, stats);
+            else if (version is 6 or 7 or 8)
             {
                 stats[module + "active"] = a.Active ? 1 : 0;
                 stats[module + "retryAtUs"] = a.Retry?.RetryAtUs ?? -1;
@@ -196,6 +205,7 @@ foreach (var time in setup.GetProperty("observeAtUs").EnumerateArray().Select(t 
 }
 var output = JsonSerializer.SerializeToNode(new { input, stats, events = simulation.Events },
     new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase })!;
+if (version == 9) EcmCapture.Fits(output, setup, request, store);
 if (version == 5) output["input"]!["commands"] = JsonNode.Parse(setup.GetProperty("commands").GetRawText());
 if (version is 6 or 7 or 8)
     foreach (var ship in output["input"]!["ships"]!.AsArray())

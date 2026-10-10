@@ -17,11 +17,12 @@ public enum EveModule
     Neutralizers = 8,
     Nos = 9,
     Injection = 10,
+    Ecm = 11,
 }
 
 public static class EveModules
 {
-    public const int Count = 11;
+    public const int Count = 12;
     public static ModuleId Id(EveModule module) => new((int)module);
 }
 

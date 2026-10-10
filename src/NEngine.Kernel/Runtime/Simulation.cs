@@ -12,8 +12,8 @@ public sealed class Simulation
     private readonly ModuleContext[] contexts;
     private readonly EventQueue queue;
     private readonly EventJournal journal;
-    private readonly List<DeferredCommand> commands = [];
-    private readonly List<DeferredCommand> applying = [];
+    private readonly List<DeferredCommand> commands;
+    private readonly List<DeferredCommand> applying;
     private readonly bool[] dirty;
     private long nextCommand;
     private int budget;
@@ -25,6 +25,9 @@ public sealed class Simulation
     public Simulation(AdmittedSimulation definition)
     {
         Definition = definition;
+        // Delayed first commands must not allocate in a tick; admission already bounds each batch.
+        commands = new(definition.BoundaryBudget);
+        applying = new(definition.BoundaryBudget);
         Entities = new EntityRegistry(definition.EntityCapacity, definition.InitialEntities);
         modules = new ISimulationModule[definition.Modules.Length];
         contexts = new ModuleContext[modules.Length];

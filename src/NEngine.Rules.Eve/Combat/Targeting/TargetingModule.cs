@@ -1,6 +1,7 @@
 using NEngine.Kernel.Runtime;
 using NEngine.Rules.Eve.Combat.Defense;
 using NEngine.Rules.Eve.Combat.Space;
+using NEngine.Rules.Eve.Combat.Ecm;
 
 namespace NEngine.Rules.Eve.Combat.Targeting;
 
@@ -39,6 +40,7 @@ public sealed class TargetingApi
     private readonly ITableView<LockRow> rows;
     private DefenseApi defense = null!;
     private SpaceApi space = null!;
+    private EcmApi? ecm;
 
     internal TargetingApi(CombatDefinition definition, ITableView<LockRow> rows)
     {
@@ -46,22 +48,24 @@ public sealed class TargetingApi
         this.rows = rows;
     }
 
-    internal void Bind(DefenseApi defenseApi, SpaceApi spaceApi)
+    internal void Bind(DefenseApi defenseApi, SpaceApi spaceApi, EcmApi? ecmApi)
     {
         defense = defenseApi;
         space = spaceApi;
+        ecm = ecmApi;
     }
 
     public bool Contains(EntityId ship, EntityId target) => rows.Read(ship).Contains(target.Index);
 
     /// <summary>
-    /// Frozen <c>EffectSystem.LockFailure</c> then the TARGET_NOT_LOCKED check, in that order. Branches for
-    /// cloaks, ECM and sensor visibility are outside this slice and rejected at admission.
+    /// Frozen <c>EffectSystem.LockFailure</c> then the TARGET_NOT_LOCKED check, in that order.
+    /// C7 admits the captured ECM source exception; cloaks and sensor visibility remain outside this slice.
     /// </summary>
     public EveReason Failure(EntityId ship, EntityId target)
     {
         if (!defense.InSpace(target)) return EveReason.TargetDestroyed;
         if (!defense.InSpace(ship)) return EveReason.EntityNotInSpace;
+        if (ecm is not null && !ecm.Allows(ship, target)) return EveReason.EcmSourceException;
         if (space.Distance(ship, target) > definition.Body(ship.Index).LockRange) return EveReason.OutOfRange;
         return rows.Read(ship).Contains(target.Index) ? EveReason.None : EveReason.TargetNotLocked;
     }
@@ -89,7 +93,8 @@ internal sealed class TargetingModule(CombatDefinition definition) : ISimulation
 
     public void Bind(ModuleContext context) =>
         api.Bind(context.Api<DefenseApi>(EveModules.Id(EveModule.Defense)),
-            context.Api<SpaceApi>(EveModules.Id(EveModule.Space)));
+            context.Api<SpaceApi>(EveModules.Id(EveModule.Space)),
+            definition.Ships[0].EcmReceiver is null ? null : context.Api<EcmApi>(EveModules.Id(EveModule.Ecm)));
 
     public void Handle(in ScheduledEvent item, ModuleContext context) { }
     public void Apply(in DeferredCommand command, ModuleContext context)
