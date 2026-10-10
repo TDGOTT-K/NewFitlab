@@ -83,6 +83,7 @@ def parse_fit(case, sde=DEFAULT_SDE):
     from eos.saveddata.character import Character
     from eos.saveddata.cargo import Cargo
     from eos.saveddata.drone import Drone
+    from eos.saveddata.fighter import Fighter
     from eos.saveddata.fit import Fit
     from eos.saveddata.implant import Implant
     from eos.saveddata.module import Module
@@ -171,6 +172,9 @@ def parse_fit(case, sde=DEFAULT_SDE):
             entity, rack, collection = Drone(base, **kwargs), "drone", fit.drones
             entity.amount = count
             entity.amountActive = active
+        elif category == "Fighter":
+            entity, rack, collection = Fighter(base), "drone", fit.fighters
+            entity.amount = count
         elif category == "Implant":
             is_booster = base.group.name == "Booster"
             entity = Booster(base) if is_booster else Implant(base)
