@@ -11,11 +11,12 @@ public static partial class CombatAdmission
         seeds = [];
         // Fitted disruption stopAtUs is one explicit DeactivateAbility intent, admitted as an input seed.
         for (var m = 0; m < modules.Count; m++)
-            if (modules[m].Kind is ModuleKind.TrackingDisruption or ModuleKind.WarpDisruption
+            if (modules[m].Kind is ModuleKind.TrackingDisruption or ModuleKind.WarpDisruption or ModuleKind.StasisWeb
                 && modules[m].StopAtUs is { } stop)
             {
                 seeds = [new(stop, EvePhases.Id(EvePhase.PreDecisionReload), long.MaxValue,
-                    EveModules.Id(modules[m].Kind == ModuleKind.WarpDisruption ? EveModule.Warp : EveModule.Disruption),
+                    EveModules.Id(modules[m].Kind == ModuleKind.StasisWeb ? EveModule.Web
+                        : modules[m].Kind == ModuleKind.WarpDisruption ? EveModule.Warp : EveModule.Disruption),
                     3, new(ships.Length + m, 0), 0, 0)];
                 return CombatAdmissionError.None;
             }

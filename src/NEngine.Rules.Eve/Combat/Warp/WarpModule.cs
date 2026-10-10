@@ -28,6 +28,10 @@ internal sealed class WarpModule(CombatDefinition definition) : ISimulationModul
     {
         rows = context.CreateTable(new WarpCodec());
         attributes = context.CreateAttributeTable();
+        var hasWarp = false;
+        for (var m = 0; m < definition.Modules.Length; m++)
+            hasWarp |= definition.Modules[m].Kind == ModuleKind.WarpDisruption;
+        if (!hasWarp) return;
         for (var s = 0; s < definition.Ships.Length; s++)
             attributes.Attach(definition.Ship(s), definition.Ships[s].WarpFit!.Program!);
         for (var m = 0; m < definition.Modules.Length; m++)

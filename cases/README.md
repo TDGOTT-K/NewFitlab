@@ -456,6 +456,21 @@ ECCM Script 装填 Sensor Booster II，分别 active 与 online，覆盖修饰�
 
 ## 判定表与容差
 
+C7 schema 13 `combat-stasis-web` captures one stationary fitted Rifter pair at 5 km.
+All 5 `webEft` fits bind one Stasis Webifier II through `fitPath`; the recipient has an online
+Overdrive Injector System II. Initial payment fails, paid 5-second cycles consume 4.5 GJ and apply
+-60% to the recipient's native speed, and the explicit 21-second `stopAtUs` intent restores speed.
+The unchanged frozen runtime is the reference at medium confidence under ARCHITECTURE 12.1(3), #287.
+Compiled Dogma supplies source 20/6/73/54 and hull 37/482/55/76/552; receiver 872/2115 excludes
+immunity/resistance. A registered dynamic percentage modifier owns live hull 37 with incremental settlement.
+The schema preserves base counters and adds effect and command counters. Module `web/` observations
+include sourcePercent/cycleUs/capacitorCost/range, last percent/startedAtUs/expiresAtUs, and active.
+Ship `web/` observes fittedMaxSpeed and live maxSpeed/nativeMaxSpeed through actual frozen APIs.
+Times are -1 before a paid activation; historical effect fields remain after stop.
+Capture with `python tools/capture/combat/capture.py --case combat-stasis-web`; `--validate` reproduces
+without writing answers. This experiment needs no motion; other EWAR, falloff, grapplers, scripts,
+resistance, destruction and mixed mechanisms are excluded. Earlier answers, hashes and tolerances stay fixed.
+
 Effect 6422 fitted-source controls (#184): `tools/capture/sensor_damp_actions.py --capture`
 uses the unchanged Pyfa v2.68.0 and frozen legacy collectors for nine online/active pairs:
 all six published ship modules on Rifter, range-scripted T2 on Maulus, scan-scripted T2 on Celestis,

@@ -84,7 +84,7 @@ public sealed class ShipDefinition
         LayerDefinition shield, LayerDefinition armor, LayerDefinition hull, int[] lockedTargets,
         MotionDefinition? motion, double energyResistance = 1, EcmReceiverParameters? ecmReceiver = null,
         DampReceiver? dampReceiver = null, NEngine.Dogma.Fit.CompiledFit? disruptionFit = null,
-        NEngine.Dogma.Fit.CompiledFit? warpFit = null)
+        NEngine.Dogma.Fit.CompiledFit? warpFit = null, Web.WebReceiver? webReceiver = null)
     {
         Id = id;
         Team = team;
@@ -105,6 +105,7 @@ public sealed class ShipDefinition
         EcmReceiver = ecmReceiver;
         DampReceiver = dampReceiver;
         DisruptionFit = disruptionFit;
+        WebReceiver = webReceiver;
         WarpFit = warpFit;
         WarpStatusSlot = warpFit is null ? -1 : warpFit.Slots[new(1, 104)];
     }
@@ -128,6 +129,7 @@ public sealed class ShipDefinition
     public EcmReceiverParameters? EcmReceiver { get; }
     public DampReceiver? DampReceiver { get; }
     public NEngine.Dogma.Fit.CompiledFit? DisruptionFit { get; }
+    public Web.WebReceiver? WebReceiver { get; }
     public NEngine.Dogma.Fit.CompiledFit? WarpFit { get; }
     public int WarpStatusSlot { get; }
 }
@@ -139,7 +141,7 @@ public readonly record struct LayerDefinition(double Capacity, double Hitpoints,
 public enum ModuleKind : byte
 {
     Turret, LocalRepair, Missile, Neutralizer, Nos, Injection, Ecm, SensorDamp, TrackingDisruption,
-    WarpDisruption,
+    WarpDisruption, StasisWeb,
 }
 
 /// <summary>
@@ -156,7 +158,8 @@ public readonly record struct FittedModule(
     MissileParameters? Missile = null, int Drone = -1, CompiledSampleKey[]? TargetSamples = null,
     NeutralizerParameters? Neutralizer = null, NosParameters? Nos = null, InjectionParameters? Injection = null,
     EcmParameters? Ecm = null, DampParameters? Damp = null, DisruptionParameters? Disruption = null,
-    TurretAttributeSlots? TurretSlots = null, long? StopAtUs = null, WarpParameters? Warp = null)
+    TurretAttributeSlots? TurretSlots = null, long? StopAtUs = null, WarpParameters? Warp = null,
+    double? WebPercent = null)
 {
     public bool HasTarget => Target >= 0;
     public bool IsDroneWeapon => Drone >= 0;

@@ -1,5 +1,20 @@
 [
   {
+    "id": "combat-stasis-web", "group": "C7 fitted stasis webifier", "schemaVersion": 13,
+    "observeAtUs": [0, 1000000, 4000000, 5000000, 6000000, 9000000, 10000000, 11000000,
+      14000000, 15000000, 16000000, 19000000, 20000000,
+      21000000, 29000000, 30000000, 31000000, 60000000],
+    "locks": { "alpha": ["zeta"], "zeta": ["alpha"] },
+    "stopAtUs": 21000000, "stopShip": "alpha", "stopModule": "eft-3",
+    "pilots": [
+      { "id": "alpha", "x": 0, "shield": 1, "armor": 1, "capacitor": 0.001,
+        "eft": "[Rifter, C7 web source]\n\nStasis Webifier II\n" },
+      { "id": "zeta", "x": 5000, "shield": 1, "armor": 1,
+        "onlineOnly": ["eft-2"],
+        "eft": "[Rifter, C7 fitted speed recipient]\nOverdrive Injector System II\n" }
+    ]
+  },
+  {
     "id": "combat-warp-disruption", "group": "C7 fitted warp disruption", "schemaVersion": 12,
     "observeAtUs": [0, 1000000, 4000000, 5000000, 6000000, 9000000, 10000000,
       11000000, 14000000, 15000000, 16000000, 19000000, 20000000, 21000000, 30000000],
