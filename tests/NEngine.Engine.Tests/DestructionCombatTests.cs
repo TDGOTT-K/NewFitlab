@@ -7,7 +7,7 @@ using NEngine.Rules.Eve.Combat.Turrets;
 using Xunit;
 
 namespace NEngine.Engine.Tests;
-
+[Collection<MotionAllocationCollection>]
 public sealed class DestructionCombatTests
 {
     private static CombatCase Case => CombatCase.Read(Path.Combine(
@@ -69,9 +69,9 @@ public sealed class DestructionCombatTests
         new Simulation(session.Simulation).AdvanceTo(20000000);
         var sim = new Simulation(session.Simulation);
         sim.AdvanceTo(0);
-        var before = GC.GetAllocatedBytesForCurrentThread();
+        using var allocation = new AllocationMeasurement();
         sim.AdvanceTo(20000000);
-        Assert.Equal(0, GC.GetAllocatedBytesForCurrentThread() - before);
+        Assert.Equal(0, allocation.AllocatedBytes);
     }
 
     [Fact]
