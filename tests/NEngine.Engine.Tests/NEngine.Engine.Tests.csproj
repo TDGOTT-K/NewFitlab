@@ -13,6 +13,7 @@
   <ItemGroup>
     <Compile Include="../../src/NEngine.Host/AllocationMeasurement.cs" Link="Host/AllocationMeasurement.cs" />
     <Compile Include="../../tools/NEngine.Check/Cases.cs" Link="Check/Cases.cs" />
+    <Compile Include="../../tools/NEngine.Check/CapitalTravelComparison.cs" Link="Check/CapitalTravelComparison.cs" />
     <Compile Include="../../tools/NEngine.Check/AnalyzerComparison.cs" Link="Check/AnalyzerComparison.cs" />
     <Compile Include="../../tools/NEngine.Check/MiningComparison.cs" Link="Check/MiningComparison.cs" />
     <Compile Include="../../tools/NEngine.Check/PanicComparison.cs" Link="Check/PanicComparison.cs" />
