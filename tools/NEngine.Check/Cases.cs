@@ -29,7 +29,7 @@ internal sealed record ReferenceExclusions(HashSet<ItemAttribute> Attributes, Ha
         {
             ExcludeCapitalAgilityRepresentation(fit, data, attributes);
             ExcludeUnmodeledCapitalTravel(fit, data, attributes);
-            ExcludeCloakCpuRepresentation(fit, data, attributes, stats);
+            ExcludeCloakCpuRepresentation(fit, data, attributes);
             // 自动判定 #153: Pyfa's active NOS capacitorNeed is assumed transfer credit.
             // Keep the raw reference; judge literal fitted activation cost against legacy/SDE.
             // No other source parameter, capacitor statistic or downstream target is excluded.
@@ -57,22 +57,50 @@ internal sealed record ReferenceExclusions(HashSet<ItemAttribute> Attributes, Ha
     }
 
     /// <summary>自动判定 #251: frozen legacy captures the SDE cloak CPU reduction that Pyfa's retained
-    /// values miss. Exclude only the affected Pyfa module CPU and aggregate while an affected cloak is online;
-    /// the legacy values remain required, so wrong engine values still fail and missing legacy stays a gap.</summary>
+    /// values miss. Exclude only the affected Pyfa module CPU; aggregate selection is paired below.</summary>
     private static void ExcludeCloakCpuRepresentation(CompiledFit fit, StaticData data,
-        HashSet<ItemAttribute> attributes, HashSet<string> stats)
+        HashSet<ItemAttribute> attributes)
     {
-        var hull = fit.Items.Single(item => item.Kind == ItemKind.Hull);
-        var hasBonus = HasCloakBonus(hull, data);
-        if (!hasBonus) return;
-        var online = false;
-        foreach (var module in fit.Items)
-        {
-            if (module.Kind != ItemKind.Module || !module.Skills.Contains(CloakingSkill)) continue;
+        foreach (var module in CloakCpuModules(fit, data))
             attributes.Add(new(module.Index, Cpu));
-            online |= module.State >= ModuleState.Online;
+    }
+
+    /// <summary>Returns the admitted cloak modules reached by one of the three SDE hull bonuses.</summary>
+    internal static IReadOnlyList<FitItem> CloakCpuModules(CompiledFit fit, StaticData data)
+    {
+        var modules = new List<FitItem>();
+        var hull = fit.Items.Single(item => item.Kind == ItemKind.Hull);
+        if (!HasCloakBonus(hull, data)) return modules;
+        foreach (var module in fit.Items)
+            if (module.Kind == ItemKind.Module && module.Skills.Contains(CloakingSkill)) modules.Add(module);
+        return modules;
+    }
+
+    /// <summary>Chooses Pyfa's aggregate gap only for a paired capture whose total delta is exactly the
+    /// affected online cloak CPU delta. A missing legacy aggregate remains a gap; a lone Pyfa reference does not
+    /// establish the policy.</summary>
+    internal static bool SelectCloakCpuAggregate(CompiledFit fit, StaticData data,
+        IReadOnlyList<(string Source, Reference Ref, Quirks Q)> refs, Tolerance tolerance)
+    {
+        var pyfa = refs.SingleOrDefault(r => r.Source == "pyfa").Ref;
+        var legacy = refs.SingleOrDefault(r => r.Source == "legacy").Ref;
+        if (pyfa is null || legacy is null) return false;
+        if (!pyfa.Stats.TryGetValue("cpu.used", out var pyfaTotal)) return false;
+        var modules = CloakCpuModules(fit, data).Where(m => m.State >= ModuleState.Online).ToArray();
+        if (modules.Length == 0) return false;
+        if (!legacy.Stats.ContainsKey("cpu.used")) return true;
+        var delta = 0.0;
+        foreach (var module in modules)
+        {
+            if (!pyfa.Items.TryGetValue(module.Path!, out var pyfaValues)
+                || !pyfaValues.TryGetValue(Cpu, out var pyfaCpu)) return false;
+            if (!legacy.Items.TryGetValue(module.Path!, out var legacyValues)
+                || !legacyValues.TryGetValue(Cpu, out var legacyCpu)) return true;
+            delta += pyfaCpu - legacyCpu;
         }
-        if (online) stats.Add("cpu.used");
+        var legacyTotal = legacy.Stats["cpu.used"];
+        return !tolerance.Close("cpu.used", pyfaTotal, legacyTotal)
+            && tolerance.Close("cpu.used", pyfaTotal - legacyTotal, delta);
     }
 
     private static bool HasCloakBonus(FitItem hull, StaticData data)

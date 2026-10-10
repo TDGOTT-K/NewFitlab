@@ -48,10 +48,12 @@ internal sealed class Comparer(StaticData data, Tolerance tolerance, HashSet<int
         var missingCarriers = new Dictionary<string, string>(StringComparer.Ordinal);
         AttributeEvaluationReplay? normalizationReplay = null;
         var gaps = 0;
+        var cloakCpuAggregate = ReferenceExclusions.SelectCloakCpuAggregate(fit, data, refs, tolerance);
         foreach (var (source, reference, q) in refs)
         {
             var tainted = Tainted(fit, q);
             var exclusions = ReferenceExclusions.For(source, fit, data);
+            if (source == "pyfa" && cloakCpuAggregate) exclusions.Stats.Add("cpu.used");
             foreach (var (path, attributes) in reference.Items)
             {
                 if (!byPath.TryGetValue(path, out var item)) continue;
