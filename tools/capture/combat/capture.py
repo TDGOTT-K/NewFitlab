@@ -105,6 +105,11 @@ def main():
         legacy.save(request_path, request)
         setup = {"locks": config["locks"], "observeAtUs": times}
         version = config.get("schemaVersion", 1)
+        if version == 14:
+            setup["schemaVersion"] = version
+            setup["painterFits"] = {p["id"]: p["eft"] for p in config["pilots"]}
+            for key in ("stopAtUs", "stopShip", "stopModule"):
+                setup[key] = config[key]
         if version == 13:
             setup["schemaVersion"] = version
             setup["webFits"] = {p["id"]: p["eft"] for p in config["pilots"]}

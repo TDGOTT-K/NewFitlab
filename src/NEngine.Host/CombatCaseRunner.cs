@@ -17,6 +17,7 @@ using NEngine.Rules.Eve.Combat.Ecm;
 using NEngine.Rules.Eve.Combat.Damp;
 using NEngine.Rules.Eve.Combat.Disruption;
 using NEngine.Rules.Eve.Combat.Web;
+using NEngine.Rules.Eve.Combat.Painter;
 using NEngine.Rules.Eve.Combat.Warp;
 
 namespace NEngine.Host;
@@ -49,6 +50,8 @@ public static class CombatCaseRunner
         var disruption = scenario.SchemaVersion == 11
             ? simulation.Api<DisruptionApi>(EveModules.Id(EveModule.Disruption)) : null;
         var web = scenario.SchemaVersion == 13 ? simulation.Api<WebApi>(EveModules.Id(EveModule.Web)) : null;
+        var painter = scenario.SchemaVersion == 14
+            ? simulation.Api<PainterApi>(EveModules.Id(EveModule.Painter)) : null;
         var warp = scenario.SchemaVersion == 12 ? simulation.Api<WarpApi>(EveModules.Id(EveModule.Warp)) : null;
         var result = new SortedDictionary<string, double>(StringComparer.Ordinal);
         var eventCounts = new Dictionary<string, int>(StringComparer.Ordinal);
@@ -74,6 +77,12 @@ public static class CombatCaseRunner
                 result[path + "armor"] = hp.Armor;
                 result[path + "hull"] = hp.Hull;
                 result[path + "capacitor"] = capacitor.Amount(ship, time);
+                if (painter is not null)
+                {
+                    result[path + "painter/fittedSignature"] = definition.Ships[i].SignatureRadius;
+                    result[path + "painter/signature"] = painter.Signature(ship);
+                    result[path + "painter/nativeSignature"] = painter.Signature(ship);
+                }
                 if (web is not null)
                 {
                     result[path + "web/fittedMaxSpeed"] = definition.Ships[i].WebReceiver!.FittedMaxSpeed;
@@ -170,6 +179,8 @@ public static class CombatCaseRunner
                     CombatDisruptionObservations.Project(definition, disruption!, entity, path, result);
                 else if (module.Kind == ModuleKind.StasisWeb)
                     CombatWebObservations.Project(module, web!.Read(entity), path, result);
+                else if (module.Kind == ModuleKind.TargetPainter)
+                    CombatPainterObservations.Project(module, painter!.Read(entity), path, result);
                 else if (module.Kind == ModuleKind.SensorDamp)
                 {
                     var row = damp!.Read(entity);

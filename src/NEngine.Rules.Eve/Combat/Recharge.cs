@@ -22,11 +22,12 @@ public enum EveModule
     Disruption = 13,
     Warp = 14,
     Web = 15,
+    Painter = 16,
 }
 
 public static class EveModules
 {
-    public const int Count = 16;
+    public const int Count = 17;
     public static ModuleId Id(EveModule module) => new((int)module);
 }
 

@@ -47,7 +47,8 @@ public static partial class CombatAdmission
             locks, motion, (s.NeutralizerFit ?? s.NosFit)?.Evaluate().Items["ship"][2045] ?? 1,
             s.EcmFit is null ? null : Receiver(s.EcmFit.Evaluate()),
             s.DampFit is null ? null : DampReceiverOf(s.DampFit), s.DisruptionFit, s.WarpFit,
-            s.WebFit is null ? null : WebReceiverOf(s.WebFit));
+            s.WebFit is null ? null : WebReceiverOf(s.WebFit),
+            s.PainterFit is null ? null : PainterReceiverOf(s.PainterFit));
         return CombatAdmissionError.None;
     }
 

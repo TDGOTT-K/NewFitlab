@@ -30,6 +30,10 @@ internal sealed class WebModule(CombatDefinition definition) : ISimulationModule
         rows = context.CreateTable(new WebCodec());
         attributes = context.CreateAttributeTable();
         handles = context.CreateTable(new WebHandleCodec());
+        var hasWeb = false;
+        for (var m = 0; m < definition.Modules.Length; m++)
+            hasWeb |= definition.Modules[m].Kind == ModuleKind.StasisWeb;
+        if (!hasWeb) return;
         for (var s = 0; s < definition.Ships.Length; s++)
         {
             var ship = definition.Ship(s);
