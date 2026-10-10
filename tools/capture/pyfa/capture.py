@@ -88,8 +88,6 @@ def parse_fit(case, sde=DEFAULT_SDE):
 
     if not case.get("eft"):
         raise ValueError("missing EFT (eft is null or empty)")
-    if case["skills"] != "all5":
-        raise ValueError("Only all5 skills are supported")
     lines = case["eft"].strip().splitlines()
     header = re.fullmatch(r"\[([^,]+),\s*(.*)\]", lines[0].strip())
     if header is None:
@@ -108,7 +106,16 @@ def parse_fit(case, sde=DEFAULT_SDE):
         return result
 
     fit = Fit(Ship(item(header[1])), header[2])
-    fit.character = Character.getAll5()
+    if case["skills"] == "all5":
+        fit.character = Character.getAll5()
+    else:
+        profile = case["skills"]
+        levels = [profile["default"], *profile["levels"].values()]
+        if any(type(level) is not int or not 0 <= level <= 5 for level in levels):
+            raise ValueError("Skill level must be 0..5")
+        fit.character = Character(case["id"], profile["default"])
+        for skill, level in profile["levels"].items():
+            fit.character.getSkill(int(skill)).setLevel(level, ignoreRestrict=True)
     paths = {"ship": fit.ship}
     counters = defaultdict(int)
     slots = {FittingSlot.LOW: "low", FittingSlot.MED: "med", FittingSlot.HIGH: "high",

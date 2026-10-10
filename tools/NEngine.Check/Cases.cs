@@ -7,7 +7,7 @@ namespace NEngine.Check;
 
 /// <summary>Case and reference files, formats per cases/README.md.</summary>
 internal sealed record Case(string Id, string Eft, IReadOnlyDictionary<string, string> States,
-    IReadOnlyDictionary<string, int> DroneActive);
+    IReadOnlyDictionary<string, int> DroneActive, SkillProfile Skills);
 
 internal sealed record Reference(string Source, Dictionary<string, Dictionary<int, double>> Items,
     Dictionary<string, double> Stats, HashSet<(int Type, int Attribute)> DataMismatch);
@@ -254,7 +254,22 @@ internal static class CaseFiles
         var drones = new Dictionary<string, int>(StringComparer.Ordinal);
         if (r.TryGetProperty("droneActive", out var d))
             foreach (var p in d.EnumerateObject()) drones[p.Name] = p.Value.GetInt32();
-        return new(r.GetProperty("id").GetString()!, r.GetProperty("eft").GetString() ?? "", states, drones);
+        var skills = r.GetProperty("skills");
+        var profile = skills.ValueKind == JsonValueKind.String && skills.GetString() == "all5"
+            ? SkillProfile.AllFive : ReadSkills(skills);
+        return new(r.GetProperty("id").GetString()!, r.GetProperty("eft").GetString() ?? "", states, drones, profile);
+    }
+
+    private static SkillProfile ReadSkills(JsonElement skills)
+    {
+        static int Level(JsonElement value)
+        {
+            var level = value.GetInt32();
+            return level is >= 0 and <= 5 ? level : throw new InvalidDataException("Skill level must be 0..5.");
+        }
+        var levels = skills.GetProperty("levels").EnumerateObject().ToDictionary(p =>
+            int.Parse(p.Name, System.Globalization.CultureInfo.InvariantCulture), p => Level(p.Value));
+        return new(levels, Level(skills.GetProperty("default")));
     }
 
     public static Reference? ReadReference(string root, string source, string id)

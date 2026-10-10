@@ -44,7 +44,7 @@ internal static class FitSkills
 
         void Check(SkillRequirement requirement)
         {
-            // Consult the profile even when a level-zero skill has no compiled skill instance.
+            // Requirements consult the input profile, independently of modifier construction.
             var actual = profile.Level(requirement.SkillTypeId);
             if (actual >= requirement.Level) return;
             var skillName = data.Name(data.Type(requirement.SkillTypeId));

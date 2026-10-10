@@ -85,7 +85,8 @@ internal static class FitItems
         {
             if (type.CategoryId != CategorySkill || !type.Published) continue;
             var level = fit.Skills.Level(type.TypeId);
-            if (level > 0) Add(items, data, ItemKind.Skill, type.TypeId, null, ModuleState.Online, -1, level);
+            // Zero is an operand, not an absent effect: per-level hull carriers must be multiplied by zero.
+            Add(items, data, ItemKind.Skill, type.TypeId, null, ModuleState.Online, -1, level);
         }
         AddDefaultMode(items, data, fit.HullTypeId);
         return items;
