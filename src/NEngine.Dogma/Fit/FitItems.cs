@@ -14,6 +14,7 @@ public sealed record FitItem(int Index, ItemKind Kind, int TypeId, int CategoryI
     internal int ActiveDrones { get; init; }
     /// <summary>Fitted quantity of a drone group, including members currently in the bay.</summary>
     public int DroneCount { get; init; }
+    public FitMutation? Mutation { get; init; }
 
     /// <summary>Located in the hull: what shipID Location* modifiers reach.</summary>
     public bool InHull => Kind is ItemKind.Module or ItemKind.Charge or ItemKind.Mode;
@@ -52,7 +53,7 @@ internal static class FitItems
                 && FitCharges.Admit(data, m.TypeId, charge, path + "/charge", issues);
             // Rejected charges leave their module unloaded; later instances still have dense indexes.
             Add(items, data, ItemKind.Module, m.TypeId, path, m.State, loaded ? module + 1 : -1, 0,
-                charge: loaded ? m.ChargeTypeId : null);
+                charge: loaded ? m.ChargeTypeId : null, mutation: m.Mutation);
             if (loaded)
                 Add(items, data, ItemKind.Charge, m.ChargeTypeId!.Value, path + "/charge", m.State, module, 0);
         }
@@ -61,9 +62,10 @@ internal static class FitItems
         {
             if (!droneAdmission.Admit(fit, i, issues)) continue;
             var d = fit.Drones[i];
+            if (!FitMutation.Matches(d.TypeId, d.Mutation, $"drone:{d.Index}", issues)) continue;
             Add(items, data, ItemKind.Drone, d.TypeId, $"drone:{d.Index}",
                 d.Active > 0 ? ModuleState.Active : ModuleState.Online, -1, 0,
-                activeDrones: d.Active, droneCount: d.Count);
+                activeDrones: d.Active, droneCount: d.Count, mutation: d.Mutation);
         }
         var implantSlots = new FitImplantSlots();
         for (var i = 0; i < fit.Implants.Count; i++)
@@ -102,7 +104,8 @@ internal static class FitItems
     }
 
     private static void Add(List<FitItem> items, StaticData data, ItemKind kind, int typeId, string? path,
-        ModuleState state, int other, int level, int? charge = null, int activeDrones = 0, int droneCount = 0)
+        ModuleState state, int other, int level, int? charge = null, int activeDrones = 0, int droneCount = 0,
+        FitMutation? mutation = null)
     {
         if (typeId < 0)
         {
@@ -111,12 +114,16 @@ internal static class FitItems
         }
         ref readonly var type = ref data.Type(typeId);
         var skills = new HashSet<int>();
-        foreach (var s in data.RequiredSkills(type)) skills.Add(s.SkillTypeId);
+        if (mutation is not null)
+            foreach (var s in mutation.Requirements(data)) skills.Add(s.SkillTypeId);
+        else
+            foreach (var s in data.RequiredSkills(type)) skills.Add(s.SkillTypeId);
         items.Add(new(items.Count, kind, typeId, type.CategoryId, type.GroupId, path, state, other, level, skills)
         {
             OutputKind = FitWeaponOutput.Classify(data, type, kind, charge),
             ActiveDrones = activeDrones,
             DroneCount = droneCount,
+            Mutation = mutation,
         });
     }
 }

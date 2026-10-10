@@ -1,0 +1,9 @@
+{
+  "id": "mut-medium-drone-mixed",
+  "source": "synthetic mutation",
+  "eft": "[Gila, mut-medium-drone-mixed]\nDrone Damage Amplifier II\nHammerhead II x2 [1]\n\n[1] Hammerhead II\nExigent Medium Drone Navigation Mutaplasmid\nhp 336.0, maxVelocity 2318.4, maxRange 4830.0, damageMultiplier 1.3439999999999999, falloff 2775.0, trackingSpeed 0.9047999999999999, shieldCapacity 84.0, armorHP 199.79999999999998",
+  "skills": "all5",
+  "droneActive": {
+    "drone:0": 2
+  }
+}

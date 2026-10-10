@@ -1,0 +1,10 @@
+{
+  "id": "mut-warp-scrambler-mixed",
+  "source": "synthetic mutation",
+  "eft": "[Rifter, mut-warp-scrambler-mixed]\nDamage Control II\n200mm AutoCannon II, Republic Fleet EMP S\nWarp Scrambler II [1]\n\n[1] Warp Scrambler II\nUnstable Warp Scrambler Mutaplasmid\ncapacitorNeed 5.4, cpu 41.4, maxRange 10800.0",
+  "skills": "all5",
+  "states": {
+    "med:0": "active",
+    "high:0": "active"
+  }
+}

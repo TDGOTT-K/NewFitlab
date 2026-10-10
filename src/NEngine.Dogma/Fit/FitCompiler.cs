@@ -104,6 +104,12 @@ public static class FitCompiler
         {
             if (item.Path is null || item.TypeId < 0) continue;
             foreach (var a in data.TypeAttributes(data.Type(item.TypeId))) needed.Add(new(item.Index, a.AttributeId));
+            if (item.Mutation is { } mutation)
+            {
+                foreach (var a in data.TypeAttributes(data.Type(mutation.BaseTypeId)))
+                    needed.Add(new(item.Index, a.AttributeId));
+                foreach (var attribute in mutation.Values.Keys) needed.Add(new(item.Index, attribute));
+            }
             // NOS hull overrides modify this boolean; ordinary modules use its declared SDE default.
             if (item.Kind == ItemKind.Module && item.GroupId == 68) needed.Add(new(item.Index, 1945));
         }
@@ -138,7 +144,8 @@ public static class FitCompiler
             var item = items[key.Item];
             ref readonly var def = ref data.Attribute(key.Attribute);
             var value = def.DefaultValue;
-            if (item.Kind == ItemKind.Skill && key.Attribute == SkillLevel) value = item.SkillLevel;
+            if (item.Mutation is { } mutation) value = mutation.Value(data, key.Attribute);
+            else if (item.Kind == ItemKind.Skill && key.Attribute == SkillLevel) value = item.SkillLevel;
             else if (item.TypeId >= 0 && data.TryGetTypeAttribute(data.Type(item.TypeId), key.Attribute, out var own))
                 value = own;
             builder.AddSlot(value, true, def.Stackable);

@@ -26,6 +26,8 @@ public static partial class Eft
         var drones = new List<FitDrone>();
         var implants = new List<int>();
         var boosters = new List<int>();
+        var mutations = EftMutations.Read(data, lines, errors);
+        var usedMutations = new HashSet<int>();
         var next = new int[5];
         for (var n = 1; n < lines.Length; n++)
         {
@@ -35,6 +37,11 @@ public static partial class Eft
             if (empty.Success)
             {
                 next[(int)RackOf(empty.Groups[1].Value)]++;
+                continue;
+            }
+            if (!EftMutations.Bind(mutations, usedMutations, ref line, out var mutation, out var error))
+            {
+                errors.Add($"line {n + 1}: {error}");
                 continue;
             }
             var state = ModuleState.Online;
@@ -54,11 +61,20 @@ public static partial class Eft
                 errors.Add($"line {n + 1}: unknown item '{itemName}'");
                 continue;
             }
+            if (mutation is not null)
+            {
+                if (typeId != mutation.BaseTypeId && typeId != mutation.ResultTypeId)
+                {
+                    errors.Add($"line {n + 1}: MUTATION_PAIR: item does not match block base/result");
+                    continue;
+                }
+                typeId = mutation.ResultTypeId;
+            }
             ref readonly var type = ref data.Type(typeId);
             switch (type.CategoryId)
             {
                 case CategoryDrone or CategoryFighter:
-                    drones.Add(new(drones.Count, typeId, count));
+                    drones.Add(new(drones.Count, typeId, count) { Mutation = mutation });
                     break;
                 case CategoryImplant:
                     if (data.TryGetTypeAttribute(type, AttributeBoosterness, out _)) boosters.Add(typeId);
@@ -77,12 +93,14 @@ public static partial class Eft
                         if (data.TryFindType(chargeName, out var chargeId)) charge = chargeId;
                         else errors.Add($"line {n + 1}: unknown charge '{chargeName.Trim()}'");
                     }
-                    modules.Add(new(rack, next[(int)rack]++, typeId, state, charge));
+                    modules.Add(new(rack, next[(int)rack]++, typeId, state, charge) { Mutation = mutation });
                     break;
                 default:
                     break; // cargo: not part of the fit
             }
         }
+        foreach (var reference in mutations.Keys)
+            if (!usedMutations.Contains(reference)) errors.Add($"MUTATION_REFERENCE: unused block {reference}");
         return new(new FitInput(hull, modules, drones, implants, boosters, skills), errors);
     }
 

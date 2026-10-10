@@ -20,10 +20,11 @@ internal static class FitRepairStats
                 if (!te.IsDefault || te.EffectId is not (4 or 27)) continue;
                 var isArmor = te.EffectId == 27;
                 var amount = isArmor ? 84 : 68;
-                // Capital families require specialist skills instead; unbound abyssal types lack base attributes.
+                // Bound mutations inherit base declarations; unbound abyssal types still lack those attributes.
+                var basis = item.Mutation is { } mutation ? fit.Data.Type(mutation.BaseTypeId) : type;
                 if (item.GroupId != (isArmor ? 62 : 40) || !item.Skills.Contains(isArmor ? 3393 : 3416)
-                    || !fit.Data.TryGetTypeAttribute(type, amount, out _)
-                    || !fit.Data.TryGetTypeAttribute(type, 73, out _)) continue;
+                    || !fit.Data.TryGetTypeAttribute(basis, amount, out _)
+                    || !fit.Data.TryGetTypeAttribute(basis, 73, out _)) continue;
                 var effect = fit.Data.Effect(te.EffectId);
                 var values = items[item.Path!];
                 var rate = values[amount] / (values[effect.DurationAttributeId] / 1000);

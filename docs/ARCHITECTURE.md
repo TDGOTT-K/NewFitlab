@@ -113,6 +113,14 @@ Host 直接引用 Data、Dogma、Kernel 和 Rules.Eve；Rules.Eve 通过 Dogma �
 8. **解释**：属性程序本来就知道每个槽有哪些修饰；解释由它直接导出
    （来源物品、效果、运算、是否受惩罚及惩罚位次），不另写一套解释计算器。
 9. **编辑**：改配装就整体重编译，目标 10 ms 以内；暂不做跨编辑增量。
+
+EFT 深渊输入沿用 Pyfa v2.68.0：装备行 `Damage Control II [1]`（也可写结果名
+`Abyssal Damage Control [1]`），无人机行 `Hobgoblin II x5 [1]`；尾块三行依次为
+`[1] Damage Control II`、`Unstable Damage Control Mutaplasmid`、`cpu 28, ...`。
+属性名是 SDE dogma 名，值为未应用技能的原生绝对值；必须完整列出该 mutaplasmid 的属性集。
+准入核对 SDE 基础类型/变异质体映射及含端点的 roll 区间，拒绝重复、非有限和越界值，不夹紧。
+实例使用结果类型的效果与属性覆盖基础属性，再用 roll 覆盖，最后执行 Dogma。
+`mut-*` 案例明确标为 synthetic mutation；缺少真实 roll 的 `kb-*` 不绑定合成数据。
 ## 6. 战斗运行期（NEngine.Rules.Eve）
 
 - 保留现有事件内核（`Kernel/Runtime`）：模块拥有自己的表，读别人只能经发布的只读 API，
