@@ -20,6 +20,7 @@ public static partial class CombatAdmission
         if ((m.Kind == ModuleKind.Nos) != (m.Nos is not null)) return CombatAdmissionError.Value;
         if ((m.Kind == ModuleKind.Injection) != (m.Injection is not null)) return CombatAdmissionError.Value;
         if ((m.Kind == ModuleKind.Ecm) != (m.Ecm is not null)) return CombatAdmissionError.Value;
+        if ((m.Kind == ModuleKind.SensorDamp) != (m.Damp is not null)) return CombatAdmissionError.Value;
         if (m.Missile is { } flight && (!Positive(flight.MaxVelocity) || !Positive(flight.FlightSeconds)
             || flight.FlightSeconds < 0.000001 || flight.FlightSeconds > 3600
             || !Positive(flight.Mass) || !Positive(flight.Agility)
@@ -72,6 +73,13 @@ public static partial class CombatAdmission
                 || m.Ammo != 0 || m.AmmoPerActivation != 0 || m.AutomaticReload || m.ReloadReserve != 0)
                 return CombatAdmissionError.Value;
         }
+        else if (m.Kind == ModuleKind.SensorDamp)
+        {
+            if (m.Target is null || !shipIndex.TryGetValue(m.Target, out target) || target == shipOrdinal)
+                return CombatAdmissionError.Target;
+            if (m.Ammo != 0 || m.AmmoPerActivation != 0 || m.AutomaticReload || m.ReloadReserve != 0)
+                return CombatAdmissionError.Value;
+        }
         else if (m.Kind == ModuleKind.Injection)
         {
             if (m.Target is not null || !Positive(m.Injection!.Amount) || m.Injection.Amount > 1e9
@@ -83,7 +91,7 @@ public static partial class CombatAdmission
         else if (m.Target is not null || !Positive(m.RepairAmount) || m.Ammo != 0 || m.AmmoPerActivation != 0)
             return CombatAdmissionError.Value;
         var key = m.Kind is ModuleKind.LocalRepair or ModuleKind.Neutralizer or ModuleKind.Nos
-            or ModuleKind.Injection or ModuleKind.Ecm
+            or ModuleKind.Injection or ModuleKind.Ecm or ModuleKind.SensorDamp
             ? null : SampleKeyCompiler.Compile([
             new("domain", Text: m.Kind == ModuleKind.Turret ? TurretSampleDomain : "missile-lifetime-v1"),
             new("seed", Unsigned: seed), new("source", Text: shipId),
@@ -99,7 +107,7 @@ public static partial class CombatAdmission
             m.CapacitorCost, profile, m.Tracking, m.SignatureResolution, m.Falloff, m.Ammo, m.AmmoPerActivation,
             m.ReloadCapacity, m.ReloadDurationUs, m.AutomaticReload, m.ReloadReserve, m.RepairLayer, m.RepairAmount,
             m.RepairAtEnd, key, m.Missile, droneOrdinal, Neutralizer: m.Neutralizer, Nos: m.Nos,
-            Injection: m.Injection, Ecm: m.Ecm);
+            Injection: m.Injection, Ecm: m.Ecm, Damp: m.Damp);
         return CombatAdmissionError.None;
     }
 

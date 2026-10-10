@@ -90,6 +90,9 @@ def main():
                                  "supplies": {m["id"]: pilot.get("supply", {
                                      "loaded": 100, "reserve": 0, "automaticReload": False})
                                               for m in fit["items"] if m.get("chargeTypeId") is not None}})
+            if config.get("schemaVersion") == 10:
+                participants[-1]["lockDurationSeconds"] = None
+                participants[-1]["targetingPolicy"] = "scan-signature-community-v1"
             if "capacitorInjectionPolicy" in pilot:
                 participants[-1]["capacitorInjectionPolicy"] = pilot["capacitorInjectionPolicy"]
             if "droneExperiment" in pilot:
@@ -102,6 +105,10 @@ def main():
         legacy.save(request_path, request)
         setup = {"locks": config["locks"], "observeAtUs": times}
         version = config.get("schemaVersion", 1)
+        if version == 10:
+            setup["schemaVersion"] = version
+            setup["dampFits"] = {p["id"]: p["eft"] for p in config["pilots"]}
+            setup["stopAtUs"] = config["stopAtUs"]
         if version == 9:
             setup["schemaVersion"] = version
             setup["ecmFits"] = {p["id"]: p["eft"] for p in config["pilots"]}

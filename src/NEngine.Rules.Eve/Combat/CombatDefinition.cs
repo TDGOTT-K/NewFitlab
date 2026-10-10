@@ -3,6 +3,7 @@ using NEngine.Kernel.Runtime;
 using NEngine.Rules.Eve.Combat.Space;
 using NEngine.Rules.Eve.Combat.Drones;
 using NEngine.Rules.Eve.Combat.Ecm;
+using NEngine.Rules.Eve.Combat.Damp;
 
 namespace NEngine.Rules.Eve.Combat;
 
@@ -81,7 +82,8 @@ public sealed class ShipDefinition
         double signatureRadius, double lockRange, double damageTakenMultiplier,
         RechargeDefinition capacitor, double capacitorAmount, RechargeDefinition shieldRecharge,
         LayerDefinition shield, LayerDefinition armor, LayerDefinition hull, int[] lockedTargets,
-        MotionDefinition? motion, double energyResistance = 1, EcmReceiverParameters? ecmReceiver = null)
+        MotionDefinition? motion, double energyResistance = 1, EcmReceiverParameters? ecmReceiver = null,
+        DampReceiver? dampReceiver = null)
     {
         Id = id;
         Team = team;
@@ -100,6 +102,7 @@ public sealed class ShipDefinition
         Motion = motion;
         EnergyResistance = energyResistance;
         EcmReceiver = ecmReceiver;
+        DampReceiver = dampReceiver;
     }
 
     public string Id { get; }
@@ -119,13 +122,14 @@ public sealed class ShipDefinition
     public MotionDefinition? Motion { get; }
     public double EnergyResistance { get; }
     public EcmReceiverParameters? EcmReceiver { get; }
+    public DampReceiver? DampReceiver { get; }
 }
 
 public readonly record struct RechargeDefinition(double Capacity, double RechargeSeconds);
 
 public readonly record struct LayerDefinition(double Capacity, double Hitpoints, DamageVector Resonances);
 
-public enum ModuleKind : byte { Turret, LocalRepair, Missile, Neutralizer, Nos, Injection, Ecm }
+public enum ModuleKind : byte { Turret, LocalRepair, Missile, Neutralizer, Nos, Injection, Ecm, SensorDamp }
 
 /// <summary>
 /// One fitted module. Ship is the owning hull ordinal; drone weapons also carry their independent Drone
@@ -140,7 +144,7 @@ public readonly record struct FittedModule(
     int ReloadReserve, RepairLayer RepairLayer, double RepairAmount, bool RepairAtEnd, CompiledSampleKey? HitSample,
     MissileParameters? Missile = null, int Drone = -1, CompiledSampleKey[]? TargetSamples = null,
     NeutralizerParameters? Neutralizer = null, NosParameters? Nos = null, InjectionParameters? Injection = null,
-    EcmParameters? Ecm = null)
+    EcmParameters? Ecm = null, DampParameters? Damp = null)
 {
     public bool HasTarget => Target >= 0;
     public bool IsDroneWeapon => Drone >= 0;
