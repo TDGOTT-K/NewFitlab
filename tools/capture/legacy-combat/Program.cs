@@ -61,15 +61,16 @@ var input = new
                 var nos = version == 7 && p.Energy?.Operation == "nosferatu";
                 var injection = version == 8 && p.Energy?.Operation == "inject";
                 var ecm = version == 9 && a.Effects.Any(e => e.Ecm is not null);
-                if (!turret && !neutralizer && !nos && !injection && !ecm
+                var damp = version == 10 && a.Effects.Any(e => e.SensorDampening);
+                if (!turret && !neutralizer && !nos && !injection && !ecm && !damp
                     && (a.Mechanism != "repair" || repair!.Targeting != "self"
                     || repair.AmountSampling != "activation")) throw new NotSupportedException(a.Mechanism);
                 return new
                 {
-                    a.Id, kind = ecm ? "ecm" : injection ? "injection" : nos ? "nos"
+                    a.Id, kind = damp ? "sensorDamp" : ecm ? "ecm" : injection ? "injection" : nos ? "nos"
                         : neutralizer ? "neutralizer" : turret ? "turret" : "localRepair",
                     a.Active,
-                    target = turret || neutralizer || nos || ecm
+                    target = turret || neutralizer || nos || ecm || damp
                         ? a.TargetId ?? (s.Drone is not null ? "zeta" : null) : null,
                     damage = turret ? p.Damage : 0, p.CycleUs, p.Range,
                     p.CapacitorCost,
@@ -89,6 +90,8 @@ var input = new
     }).ToArray(),
 };
 var controllers = new Dictionary<string, IController>();
+if (version == 10)
+    controllers.Add("alpha", new DampController(setup.GetProperty("stopAtUs").GetInt64()));
 if (version == 4)
     controllers.Add("alpha", new DroneController(world.Ships.Single(s => s.Drone is not null).Id,
         setup.GetProperty("recallAtUs").GetInt64()));
@@ -136,7 +139,7 @@ foreach (var time in setup.GetProperty("observeAtUs").EnumerateArray().Select(t 
         stats[path + "armor"] = s.Defense!.Layers[1].Hitpoints;
         stats[path + "hull"] = s.Defense.Layers[2].Hitpoints;
         stats[path + "capacitor"] = s.CapacitorRecharge!.At(time);
-        if (version is 5 or 9)
+        if (version is 5 or 9 or 10)
         {
             stats[path + "destroyed"] = s.Destroyed ? 1 : 0;
             foreach (var target in world.Ships)
@@ -148,6 +151,7 @@ foreach (var time in setup.GetProperty("observeAtUs").EnumerateArray().Select(t 
                 stats[path + "ecm/sourceLockAllowed"] = EffectSystem.LockFailure(world, s, other) is null ? 1 : 0;
             }
         }
+        if (version == 10) DampCapture.Ship(world, s, path, stats);
         if (version == 4 && s.Drone is not null)
         {
             stats[path + "drone/status"] = s.Drone.Status switch
@@ -168,7 +172,8 @@ foreach (var time in setup.GetProperty("observeAtUs").EnumerateArray().Select(t 
                 foreach (var target in world.Ships)
                     stats[module + "target/" + target.Id] = a.Active && a.TargetId == target.Id ? 1 : 0;
             }
-            if (version == 9) EcmCapture.Observe(world, s, a, module, stats);
+            if (version == 10) DampCapture.Observe(world, s, a, module, stats);
+            else if (version == 9) EcmCapture.Observe(world, s, a, module, stats);
             else if (version is 6 or 7 or 8)
             {
                 stats[module + "active"] = a.Active ? 1 : 0;
@@ -206,6 +211,7 @@ foreach (var time in setup.GetProperty("observeAtUs").EnumerateArray().Select(t 
 var output = JsonSerializer.SerializeToNode(new { input, stats, events = simulation.Events },
     new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase })!;
 if (version == 9) EcmCapture.Fits(output, setup, request, store);
+if (version == 10) DampCapture.Fits(output, setup, request, store);
 if (version == 5) output["input"]!["commands"] = JsonNode.Parse(setup.GetProperty("commands").GetRawText());
 if (version is 6 or 7 or 8)
     foreach (var ship in output["input"]!["ships"]!.AsArray())
