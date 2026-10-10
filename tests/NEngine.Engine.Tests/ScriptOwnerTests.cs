@@ -15,7 +15,7 @@ public sealed class ScriptOwnerTests
             if (Interlocked.Increment(ref attempts) == 2) resumed.Set();
         });
         watchdog.Begin(System.Diagnostics.Stopwatch.GetTimestamp(), 5);
-        Assert.True(resumed.Wait(800));
+        Assert.True(resumed.Wait(800, TestContext.Current.CancellationToken));
         Assert.True(watchdog.End());
     }
 
