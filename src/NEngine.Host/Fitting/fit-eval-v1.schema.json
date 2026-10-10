@@ -15,9 +15,12 @@
       "properties": {
         "rack": { "enum": ["low", "med", "high", "rig", "sub"] },
         "index": { "$ref": "#/$defs/integer" },
-        "typeId": { "$ref": "#/$defs/typeId" },
+        "typeId": { "$ref": "#/$defs/typeId", "description": "Module category 7, subsystem 32, or structure module 66." },
         "state": { "enum": ["offline", "online", "active", "overload"] },
-        "chargeTypeId": { "oneOf": [{ "$ref": "#/$defs/typeId" }, { "type": "null" }] }
+        "chargeTypeId": {
+          "description": "Loaded category-8 charge, or null.",
+          "oneOf": [{ "$ref": "#/$defs/typeId" }, { "type": "null" }]
+        }
       }
     },
     "drone": {
@@ -26,7 +29,7 @@
       "required": ["index", "typeId", "count"],
       "properties": {
         "index": { "$ref": "#/$defs/integer" },
-        "typeId": { "$ref": "#/$defs/typeId" },
+        "typeId": { "$ref": "#/$defs/typeId", "description": "Drone category 18 or unsupported fighter category 87." },
         "count": { "$ref": "#/$defs/integer" },
         "active": { "$ref": "#/$defs/integer", "default": 0 }
       }
@@ -59,11 +62,17 @@
       "required": ["schemaVersion", "hullTypeId", "modules", "drones", "implants", "boosters", "skills"],
       "properties": {
         "schemaVersion": { "const": "fit-eval-v1" },
-        "hullTypeId": { "$ref": "#/$defs/typeId" },
+        "hullTypeId": { "$ref": "#/$defs/typeId", "description": "Ship category 6 or structure category 65." },
         "modules": { "type": "array", "items": { "$ref": "#/$defs/module" } },
         "drones": { "type": "array", "items": { "$ref": "#/$defs/drone" } },
-        "implants": { "type": "array", "items": { "$ref": "#/$defs/typeId" } },
-        "boosters": { "type": "array", "items": { "$ref": "#/$defs/typeId" } },
+        "implants": {
+          "description": "Category 20 without an explicit boosterness attribute.",
+          "type": "array", "items": { "$ref": "#/$defs/typeId" }
+        },
+        "boosters": {
+          "description": "Category 20 with an explicit boosterness attribute.",
+          "type": "array", "items": { "$ref": "#/$defs/typeId" }
+        },
         "skills": { "$ref": "#/$defs/skills" },
         "cargo": {
           "description": "Optional ordered cargo stacks, duplicates preserved; no static effect. Reserved for #318.",

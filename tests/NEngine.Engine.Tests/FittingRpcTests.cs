@@ -96,6 +96,9 @@ public sealed class FittingRpcTests
     [InlineData("modules", "null")]
     [InlineData("modules", "[null]")]
     [InlineData("drones", "[null]")]
+    [InlineData("drones", "[{\"index\":0,\"typeId\":587,\"count\":1}]")]
+    [InlineData("implants", "[587]")]
+    [InlineData("boosters", "[587]")]
     [InlineData("skills", "{\"levels\":{},\"defaultLevel\":6}")]
     [InlineData("skills", "{\"levels\":null,\"defaultLevel\":5}")]
     [InlineData("cargo", "[{\"typeId\":587,\"quantity\":0}]")]
@@ -129,6 +132,35 @@ public sealed class FittingRpcTests
         request["modules"] = new JsonArray(module);
         Assert.Equal(-32602, JsonNode.Parse(Server().ProcessLine(Call("fit.evaluate", request))!)!
             ["error"]!["code"]!.GetValue<int>());
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void HullTypesCannotEnterModuleOrChargeRoles(bool charge)
+    {
+        var request = Fixture("rifter.request.json");
+        request["modules"] = JsonSerializer.SerializeToNode(new[]
+        {
+            new FitModuleRequest(Rack.High, 0, charge ? 2889 : 587, ModuleState.Online, charge ? 587 : null),
+        }, FitEvalContract.Json);
+        Assert.Equal(-32602, JsonNode.Parse(Server().ProcessLine(Call("fit.evaluate", request))!)!
+            ["error"]!["code"]!.GetValue<int>());
+    }
+
+    [Fact]
+    public void ImplantAndBoosterRolesFollowTheExistingSdeDiscriminator()
+    {
+        var catalog = new FittingCatalog(Shared.Data);
+        var booster = catalog.Search(new("Synth Blue Pill Booster", CategoryId: 20)).Types[0].TypeId;
+        var implant = catalog.Search(new("Zainou 'Gnome' Shield Management SM-703", CategoryId: 20)).Types[0].TypeId;
+        foreach (var (field, id) in new[] { ("implants", booster), ("boosters", implant) })
+        {
+            var request = Fixture("rifter.request.json");
+            request[field] = new JsonArray(id);
+            Assert.Equal(-32602, JsonNode.Parse(Server().ProcessLine(Call("fit.evaluate", request))!)!
+                ["error"]!["code"]!.GetValue<int>());
+        }
     }
 
     [Theory]

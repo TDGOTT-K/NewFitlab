@@ -367,6 +367,9 @@ severity 是 warning/error，path 可为 null；物理装配错误仍是正常�
 错误遵守 JSON-RPC：解析失败 -32700，无效请求 -32600，未知方法 -32601，无效参数 -32602，
 非有限求值 -32000。错误为 `{jsonrpc:"2.0",id,error:{code,message}}`，没有 result。
 未知版本、未知字段、缺少必填字段、null 必填值、数字枚举、未知类型 ID 和越界技能等级拒绝。
+类型必须匹配输入角色：舰体 category 6/65，模块 7/32/66，弹药 8，无人机组 18/87，技能 16；
+植入体和增效剂均为 category 20，以显式 boosterness (1087) 的有无区分（有则为增效剂）。
+这只是外部输入角色准入，不推断槽位、容量、舰体兼容或游戏规则；铁骑静态统计仍明确不支持。
 其他装配问题交给现有 Dogma；意外引擎故障不吞掉。通知的参数/方法错误不响应。
 一行请求例如 `{"jsonrpc":"2.0","id":1,"method":"catalog.search","params":{"query":"Rifter"}}`。
 黄金 JSON 与客户端集成测试位于 `tests/fixtures/fit-eval-v1` 和 Engine.Tests 的 FittingRpcTests。
