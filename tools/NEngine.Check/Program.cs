@@ -51,6 +51,7 @@ foreach (var file in Directory.GetFiles(Path.Combine(root, "cases", "fits"), "*.
         disputeClusters.Collect(outcome.Disputes, c.Id);
         if (only is not null)
         {
+            foreach (var f in outcome.Adjudications) Console.WriteLine("  adjudicated " + f.Detail);
             foreach (var f in outcome.Mismatches) Console.WriteLine("  MISMATCH " + f.Detail);
             foreach (var f in outcome.Disputes) Console.WriteLine("  disputed " + f.Detail);
             if (Arg("--explain") is { } what) ExplainTrace.Write(fit, result, what, Console.Out);
