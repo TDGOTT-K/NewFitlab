@@ -33,6 +33,7 @@ internal sealed partial record ReferenceExclusions(HashSet<ItemAttribute> Attrib
             ExcludeCloakCpuRepresentation(fit, data, attributes);
             ExcludeIndustrialCoreConsumption(fit, data, attributes);
             ExcludeIntegratedAnalyzerStrength(fit, data, attributes);
+            ExcludeUnmodeledPanicDuration(fit, data, attributes);
             // 自动判定 #153: Pyfa's active NOS capacitorNeed is assumed transfer credit.
             // Keep the raw reference; judge literal fitted activation cost against legacy/SDE.
             // No other source parameter, capacitor statistic or downstream target is excluded.
