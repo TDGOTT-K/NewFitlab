@@ -494,5 +494,13 @@ SDE 3503375 的 564 单位为 102 `Millimeters`，默认 0、`stackable=false`�
 `lock-stacking`（两个 active 脚本增效器）、`lock-amplifier`（online Signal Amplifier II）。
 不刷新任何既有输入或参考；默认状态、既有锁定统计量、运行期锁定模块均不变。
 
+Schema 11 的 `combat-tracking-disruption` 是单个静止、无脚本 Tracking Disruptor II 来源与
+未激活炮台接收者的 C7 实验。双方 `disruptionEft` 用 All 5 编译，模块 `fitPath` 绑定真实槽位；
+来源强度、耗电、周期、射程和接收炮台 tracking/optimal/falloff 来自编译 Dogma。
+接收者必须在最佳射程内，且无免疫/抗性；不接受运动、其他 EWAR、主动炮台或混合机制。
+`stopAtUs` 是采集控制器显式 `DeactivateAbility` 意图的输入投影，准入为一个停用事件；
+运行期取消后续激活及到期计时器，恢复三项炮台属性。观测保留历史 effect 百分比/到期时间，
+同时报告当前 activeChannels 和实际炮台属性。参考与 raw evidence 仅由冻结采集器生成。
+
 - `cases/DEVIATIONS.md`：一行一条，`| 机制或属性 | 采用 | 依据 |`。
 - `cases/tolerance.json`：`{ "default": 1e-9, "overrides": { "<统计量或属性ID>": { "rel": 1e-6, "why": "..." } } }`。

@@ -21,6 +21,9 @@ public static partial class CombatAdmission
         if ((m.Kind == ModuleKind.Injection) != (m.Injection is not null)) return CombatAdmissionError.Value;
         if ((m.Kind == ModuleKind.Ecm) != (m.Ecm is not null)) return CombatAdmissionError.Value;
         if ((m.Kind == ModuleKind.SensorDamp) != (m.Damp is not null)) return CombatAdmissionError.Value;
+        if ((m.Kind == ModuleKind.TrackingDisruption) != (m.Disruption is not null)
+            || (m.StopAtUs is not null && m.Kind != ModuleKind.TrackingDisruption))
+            return CombatAdmissionError.Value;
         if (m.Missile is { } flight && (!Positive(flight.MaxVelocity) || !Positive(flight.FlightSeconds)
             || flight.FlightSeconds < 0.000001 || flight.FlightSeconds > 3600
             || !Positive(flight.Mass) || !Positive(flight.Agility)
@@ -73,6 +76,18 @@ public static partial class CombatAdmission
                 || m.Ammo != 0 || m.AmmoPerActivation != 0 || m.AutomaticReload || m.ReloadReserve != 0)
                 return CombatAdmissionError.Value;
         }
+        else if (m.Kind == ModuleKind.TrackingDisruption)
+        {
+            if (m.Target is null || !shipIndex.TryGetValue(m.Target, out target) || target == shipOrdinal)
+                return CombatAdmissionError.Target;
+            var p = m.Disruption!;
+            if (!double.IsFinite(p.Tracking) || p.Tracking is <= -100 or >= 0
+                || !double.IsFinite(p.Optimal) || p.Optimal is <= -100 or >= 0
+                || !double.IsFinite(p.Falloff) || p.Falloff is <= -100 or >= 0
+                || m.Ammo != 0 || m.AmmoPerActivation != 0 || m.AutomaticReload || m.ReloadReserve != 0
+                || m.StopAtUs is < 0 or > 3600_000_000L
+                || (m.StopAtUs is { } stop && stop % 1_000_000 != 0)) return CombatAdmissionError.Value;
+        }
         else if (m.Kind == ModuleKind.SensorDamp)
         {
             if (m.Target is null || !shipIndex.TryGetValue(m.Target, out target) || target == shipOrdinal)
@@ -91,7 +106,7 @@ public static partial class CombatAdmission
         else if (m.Target is not null || !Positive(m.RepairAmount) || m.Ammo != 0 || m.AmmoPerActivation != 0)
             return CombatAdmissionError.Value;
         var key = m.Kind is ModuleKind.LocalRepair or ModuleKind.Neutralizer or ModuleKind.Nos
-            or ModuleKind.Injection or ModuleKind.Ecm or ModuleKind.SensorDamp
+            or ModuleKind.Injection or ModuleKind.Ecm or ModuleKind.SensorDamp or ModuleKind.TrackingDisruption
             ? null : SampleKeyCompiler.Compile([
             new("domain", Text: m.Kind == ModuleKind.Turret ? TurretSampleDomain : "missile-lifetime-v1"),
             new("seed", Unsigned: seed), new("source", Text: shipId),
@@ -107,7 +122,8 @@ public static partial class CombatAdmission
             m.CapacitorCost, profile, m.Tracking, m.SignatureResolution, m.Falloff, m.Ammo, m.AmmoPerActivation,
             m.ReloadCapacity, m.ReloadDurationUs, m.AutomaticReload, m.ReloadReserve, m.RepairLayer, m.RepairAmount,
             m.RepairAtEnd, key, m.Missile, droneOrdinal, Neutralizer: m.Neutralizer, Nos: m.Nos,
-            Injection: m.Injection, Ecm: m.Ecm, Damp: m.Damp);
+            Injection: m.Injection, Ecm: m.Ecm, Damp: m.Damp, Disruption: m.Disruption,
+            TurretSlots: m.TurretSlots, StopAtUs: m.StopAtUs);
         return CombatAdmissionError.None;
     }
 

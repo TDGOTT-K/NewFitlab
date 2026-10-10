@@ -16,6 +16,7 @@ public static class CombatEventObservations
         8 => Version6,
         9 => Version9,
         10 => Version10,
+        11 => Version10,
         _ => throw new InvalidDataException("Unsupported combat observation schema."),
     };
 

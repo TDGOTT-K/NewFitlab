@@ -83,7 +83,7 @@ public sealed class ShipDefinition
         RechargeDefinition capacitor, double capacitorAmount, RechargeDefinition shieldRecharge,
         LayerDefinition shield, LayerDefinition armor, LayerDefinition hull, int[] lockedTargets,
         MotionDefinition? motion, double energyResistance = 1, EcmReceiverParameters? ecmReceiver = null,
-        DampReceiver? dampReceiver = null)
+        DampReceiver? dampReceiver = null, NEngine.Dogma.Fit.CompiledFit? disruptionFit = null)
     {
         Id = id;
         Team = team;
@@ -103,6 +103,7 @@ public sealed class ShipDefinition
         EnergyResistance = energyResistance;
         EcmReceiver = ecmReceiver;
         DampReceiver = dampReceiver;
+        DisruptionFit = disruptionFit;
     }
 
     public string Id { get; }
@@ -123,13 +124,17 @@ public sealed class ShipDefinition
     public double EnergyResistance { get; }
     public EcmReceiverParameters? EcmReceiver { get; }
     public DampReceiver? DampReceiver { get; }
+    public NEngine.Dogma.Fit.CompiledFit? DisruptionFit { get; }
 }
 
 public readonly record struct RechargeDefinition(double Capacity, double RechargeSeconds);
 
 public readonly record struct LayerDefinition(double Capacity, double Hitpoints, DamageVector Resonances);
 
-public enum ModuleKind : byte { Turret, LocalRepair, Missile, Neutralizer, Nos, Injection, Ecm, SensorDamp }
+public enum ModuleKind : byte
+{
+    Turret, LocalRepair, Missile, Neutralizer, Nos, Injection, Ecm, SensorDamp, TrackingDisruption,
+}
 
 /// <summary>
 /// One fitted module. Ship is the owning hull ordinal; drone weapons also carry their independent Drone
@@ -144,7 +149,8 @@ public readonly record struct FittedModule(
     int ReloadReserve, RepairLayer RepairLayer, double RepairAmount, bool RepairAtEnd, CompiledSampleKey? HitSample,
     MissileParameters? Missile = null, int Drone = -1, CompiledSampleKey[]? TargetSamples = null,
     NeutralizerParameters? Neutralizer = null, NosParameters? Nos = null, InjectionParameters? Injection = null,
-    EcmParameters? Ecm = null, DampParameters? Damp = null)
+    EcmParameters? Ecm = null, DampParameters? Damp = null, DisruptionParameters? Disruption = null,
+    TurretAttributeSlots? TurretSlots = null, long? StopAtUs = null)
 {
     public bool HasTarget => Target >= 0;
     public bool IsDroneWeapon => Drone >= 0;
@@ -164,3 +170,8 @@ public sealed record NosParameters(double Amount, double Falloff);
 
 /// <summary>Final fitted charge 67 amount and installed charge identity; stock is explicit scenario state.</summary>
 public sealed record InjectionParameters(double Amount, int ChargeTypeId);
+
+/// <summary>Final fitted effect 6424 strengths; admission bounds range and receiver 2113/872.</summary>
+public sealed record DisruptionParameters(double Tracking, double Optimal, double Falloff);
+
+public sealed record TurretAttributeSlots(int Tracking, int Optimal, int Falloff);
