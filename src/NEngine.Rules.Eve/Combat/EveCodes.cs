@@ -42,6 +42,7 @@ public enum EveEvent
     LockLost,
     CommandAccepted,
     CommandRejected,
+    EnergyResolved,
 }
 
 /// <summary>Reason codes carried by events; text is the frozen literal (<see cref="EveReasonText"/>).</summary>
@@ -66,6 +67,7 @@ public enum EveReason
     RepairAtEnd,
     SourceUnavailable,
     EntityDestroyed,
+    TargetEmpty,
 }
 
 /// <summary>Cold-path text for outputs and differential projections. Never compare these strings in rules.</summary>
@@ -92,6 +94,7 @@ public static class EveReasonText
         EveReason.RepairAtEnd => "end",
         EveReason.SourceUnavailable => "SOURCE_UNAVAILABLE",
         EveReason.EntityDestroyed => "ENTITY_DESTROYED",
+        EveReason.TargetEmpty => "TARGET_EMPTY",
         _ => throw new System.ArgumentOutOfRangeException(nameof(reason)),
     };
 }

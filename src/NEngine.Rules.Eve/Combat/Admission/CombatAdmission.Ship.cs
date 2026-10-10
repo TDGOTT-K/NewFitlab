@@ -44,7 +44,7 @@ public static partial class CombatAdmission
         definition = new ShipDefinition(s.Id, s.Team, s.Position, s.Velocity, s.SignatureRadius, s.LockRange,
             s.DamageTakenMultiplier, new(s.CapacitorCapacity, s.CapacitorRechargeSeconds), s.Capacitor,
             new(s.Shield.Capacity, s.ShieldRechargeSeconds), LayerOf(s.Shield), LayerOf(s.Armor), LayerOf(s.Hull),
-            locks, motion);
+            locks, motion, s.NeutralizerFit is null ? 1 : s.NeutralizerFit.Evaluate().Items["ship"][2045]);
         return CombatAdmissionError.None;
     }
 

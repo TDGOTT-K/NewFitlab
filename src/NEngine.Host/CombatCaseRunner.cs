@@ -10,6 +10,7 @@ using NEngine.Data;
 using NEngine.Rules.Eve.Combat.Drones;
 using NEngine.Rules.Eve.Combat.Space;
 using NEngine.Rules.Eve.Combat.Targeting;
+using NEngine.Rules.Eve.Combat.Neutralizers;
 
 namespace NEngine.Host;
 
@@ -31,6 +32,8 @@ public static class CombatCaseRunner
         var drones = definition.HasDrones ? simulation.Api<DroneApi>(EveModules.Id(EveModule.Drones)) : null;
         var space = simulation.Api<SpaceApi>(EveModules.Id(EveModule.Space));
         var targeting = simulation.Api<TargetingApi>(EveModules.Id(EveModule.Targeting));
+        var neutralizers = scenario.SchemaVersion == 6
+            ? simulation.Api<NeutralizerApi>(EveModules.Id(EveModule.Neutralizers)) : null;
         var result = new SortedDictionary<string, double>(StringComparer.Ordinal);
         var eventCounts = new Dictionary<string, int>(StringComparer.Ordinal);
         var shotCounts = new Dictionary<int, long>();
@@ -104,6 +107,22 @@ public static class CombatCaseRunner
                     }
                     if (module.Kind == ModuleKind.Missile)
                         CombatMissileObservations.Project(simulation, entity, module.Missile!, path, result);
+                }
+                else if (module.Kind == ModuleKind.Neutralizer)
+                {
+                    var row = neutralizers!.Read(entity);
+                    result[path + "activations"] = row.Activations;
+                    result[path + "readyAtUs"] = row.ReadyAtUs;
+                    result[path + "active"] = row.Active ? 1 : 0;
+                    result[path + "retryAtUs"] = row.RetryAtUs;
+                    result[path + "energy/timeUs"] = row.ResolvedAtUs;
+                    result[path + "energy/requested"] = row.Requested;
+                    result[path + "energy/applied"] = row.Applied;
+                    result[path + "energy/sourceBefore"] = row.SourceAmount;
+                    result[path + "energy/sourceAfter"] = row.SourceAmount;
+                    result[path + "energy/targetBefore"] = row.TargetBefore;
+                    result[path + "energy/targetAfter"] = row.TargetAfter;
+                    result[path + "energy/rangeMultiplier"] = row.RangeMultiplier;
                 }
                 else
                 {

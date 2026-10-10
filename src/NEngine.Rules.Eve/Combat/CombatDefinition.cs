@@ -80,7 +80,7 @@ public sealed class ShipDefinition
         double signatureRadius, double lockRange, double damageTakenMultiplier,
         RechargeDefinition capacitor, double capacitorAmount, RechargeDefinition shieldRecharge,
         LayerDefinition shield, LayerDefinition armor, LayerDefinition hull, int[] lockedTargets,
-        MotionDefinition? motion)
+        MotionDefinition? motion, double energyResistance = 1)
     {
         Id = id;
         Team = team;
@@ -97,6 +97,7 @@ public sealed class ShipDefinition
         Hull = hull;
         this.lockedTargets = lockedTargets;
         Motion = motion;
+        EnergyResistance = energyResistance;
     }
 
     public string Id { get; }
@@ -114,13 +115,14 @@ public sealed class ShipDefinition
     public LayerDefinition Hull { get; }
     public ReadOnlySpan<int> LockedTargets => lockedTargets;
     public MotionDefinition? Motion { get; }
+    public double EnergyResistance { get; }
 }
 
 public readonly record struct RechargeDefinition(double Capacity, double RechargeSeconds);
 
 public readonly record struct LayerDefinition(double Capacity, double Hitpoints, DamageVector Resonances);
 
-public enum ModuleKind : byte { Turret, LocalRepair, Missile }
+public enum ModuleKind : byte { Turret, LocalRepair, Missile, Neutralizer }
 
 /// <summary>
 /// One fitted module. Ship is the owning hull ordinal; drone weapons also carry their independent Drone
@@ -133,7 +135,8 @@ public readonly record struct FittedModule(
     DamageVector Profile, double Tracking, double SignatureResolution, double Falloff,
     int Ammo, int AmmoPerActivation, int ReloadCapacity, long ReloadDurationUs, bool AutomaticReload,
     int ReloadReserve, RepairLayer RepairLayer, double RepairAmount, bool RepairAtEnd, CompiledSampleKey? HitSample,
-    MissileParameters? Missile = null, int Drone = -1, CompiledSampleKey[]? TargetSamples = null)
+    MissileParameters? Missile = null, int Drone = -1, CompiledSampleKey[]? TargetSamples = null,
+    NeutralizerParameters? Neutralizer = null)
 {
     public bool HasTarget => Target >= 0;
     public bool IsDroneWeapon => Drone >= 0;
@@ -144,3 +147,6 @@ public enum RepairLayer : byte { Shield, Armor, Hull }
 /// <summary>Final fitted charge attributes: 37, 281/1000, 4, 70, 654, 653, 1353; ship ball radius 162.</summary>
 public sealed record MissileParameters(double MaxVelocity, double FlightSeconds, double Mass, double Agility,
     double ExplosionRadius, double ExplosionVelocity, double ReductionFactor, double LaunchRadius = 0);
+
+/// <summary>Final fitted 97 amount and 2044 falloff; optimal/cycle/payment use the common module fields.</summary>
+public sealed record NeutralizerParameters(double Amount, double Falloff);

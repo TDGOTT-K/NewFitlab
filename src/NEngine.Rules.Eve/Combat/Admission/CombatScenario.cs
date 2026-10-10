@@ -20,7 +20,8 @@ public sealed record CombatShipInput(
     double CapacitorCapacity, double CapacitorRechargeSeconds, double Capacitor,
     double ShieldRechargeSeconds, CombatLayerInput Shield, CombatLayerInput Armor, CombatLayerInput Hull,
     IReadOnlyList<string> LockedTargets, IReadOnlyList<CombatModuleInput> Modules,
-    CombatMotionInput? Motion = null, CompiledFit? DroneFit = null, CombatDroneInput? Drone = null);
+    CombatMotionInput? Motion = null, CompiledFit? DroneFit = null, CombatDroneInput? Drone = null,
+    CompiledFit? NeutralizerFit = null);
 
 /// <summary>Compiled fitting and desired velocity as a fraction of settled maximum speed.
 /// A zero vector brakes; a unit vector requests full speed in that direction.</summary>
@@ -39,7 +40,7 @@ public sealed record CombatModuleInput(
     int Ammo = 0, int AmmoPerActivation = 0, int ReloadCapacity = 0, long ReloadDurationUs = 0,
     bool AutomaticReload = false, int ReloadReserve = 0,
     RepairLayer RepairLayer = RepairLayer.Armor, double RepairAmount = 0, bool RepairAtEnd = false,
-    MissileParameters? Missile = null);
+    MissileParameters? Missile = null, string? FitPath = null, NeutralizerParameters? Neutralizer = null);
 
 public enum CombatAdmissionError : byte
 {
