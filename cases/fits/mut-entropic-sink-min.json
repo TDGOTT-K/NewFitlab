@@ -1,0 +1,9 @@
+{
+  "id": "mut-entropic-sink-min",
+  "source": "synthetic mutation",
+  "eft": "[Kikimora, mut-entropic-sink-min]\nLight Entropic Disintegrator II, Meson Exotic Plasma S\nEntropic Radiation Sink II [1]\n\n[1] Entropic Radiation Sink II\nUnstable Entropic Radiation Sink Mutaplasmid\ncpu 24.0, damageMultiplier 1.1074, speedMultiplier 0.9165",
+  "skills": "all5",
+  "states": {
+    "high:0": "active"
+  }
+}

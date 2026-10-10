@@ -7,9 +7,15 @@ public enum ModuleState : byte { Offline, Online, Active, Overload }
 public enum Rack : byte { Low, Med, High, Rig, Sub }
 
 /// <summary>One fitted module. Index is its position within the rack, counting empty slots, in input order.</summary>
-public sealed record FitModule(Rack Rack, int Index, int TypeId, ModuleState State, int? ChargeTypeId = null);
+public sealed record FitModule(Rack Rack, int Index, int TypeId, ModuleState State, int? ChargeTypeId = null)
+{
+    public FitMutation? Mutation { get; init; }
+}
 
-public sealed record FitDrone(int Index, int TypeId, int Count, int Active = 0);
+public sealed record FitDrone(int Index, int TypeId, int Count, int Active = 0)
+{
+    public FitMutation? Mutation { get; init; }
+}
 
 /// <summary>Skill levels: <see cref="AllFive"/>, or explicit levels with a default for unlisted skills.</summary>
 public sealed record SkillProfile(IReadOnlyDictionary<int, int> Levels, int DefaultLevel)

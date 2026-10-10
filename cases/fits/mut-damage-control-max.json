@@ -1,0 +1,9 @@
+{
+  "id": "mut-damage-control-max",
+  "source": "synthetic mutation",
+  "eft": "[Rifter, mut-damage-control-max]\n200mm AutoCannon II, Republic Fleet EMP S\nAbyssal Damage Control [1]\n\n[1] Damage Control II\nUnstable Damage Control Mutaplasmid\ncpu 45.0, hullEmDamageResonance 0.78, hullExplosiveDamageResonance 0.78, hullKineticDamageResonance 0.78, hullThermalDamageResonance 0.78",
+  "skills": "all5",
+  "states": {
+    "high:0": "active"
+  }
+}

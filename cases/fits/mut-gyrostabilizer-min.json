@@ -1,0 +1,9 @@
+{
+  "id": "mut-gyrostabilizer-min",
+  "source": "synthetic mutation",
+  "eft": "[Rifter, mut-gyrostabilizer-min]\n200mm AutoCannon II, Republic Fleet EMP S\nGyrostabilizer II [1]\n\n[1] Gyrostabilizer II\nUnstable Gyrostabilizer Mutaplasmid\ncpu 24.0, damageMultiplier 1.078, speedMultiplier 0.872625",
+  "skills": "all5",
+  "states": {
+    "high:0": "active"
+  }
+}

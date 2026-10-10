@@ -1,0 +1,9 @@
+{
+  "id": "mut-ballistic-control-max",
+  "source": "synthetic mutation",
+  "eft": "[Kestrel, mut-ballistic-control-max]\nRocket Launcher II, Caldari Navy Scourge Rocket\nAbyssal Ballistic Control System [1]\n\n[1] Ballistic Control System II\nUnstable Ballistic Control System Mutaplasmid\ncpu 60.0, speedMultiplier 0.9173749999999999, missileDamageMultiplierBonus 1.122",
+  "skills": "all5",
+  "states": {
+    "high:0": "active"
+  }
+}
