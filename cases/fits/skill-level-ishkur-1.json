@@ -1,0 +1,12 @@
+{
+  "id": "skill-level-ishkur-1",
+  "source": "#310 captured per-level hull controls",
+  "eft": "[Ishkur, zero skill control]\n\nHobgoblin II x1",
+  "skills": {
+    "default": 5,
+    "levels": {
+      "3328": 1
+    }
+  },
+  "states": {}
+}

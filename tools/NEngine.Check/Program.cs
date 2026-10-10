@@ -33,7 +33,7 @@ foreach (var file in Directory.GetFiles(Path.Combine(root, "cases", "fits"), "*.
             if (source == "pyfa" && r.DataMismatch.Any(m => m.Attribute != 162)) { drifted++; continue; }
             refs.Add((source, r, quirks[source]));
         }
-    var parsed = Eft.Parse(data, c.Eft, SkillProfile.AllFive);
+    var parsed = Eft.Parse(data, c.Eft, c.Skills);
     string verdict;
     if (refs.Count == 0) verdict = "no-ref";
     else if (parsed.Fit is null || parsed.Errors.Count > 0) verdict = "input-error";
