@@ -31,6 +31,17 @@ public sealed class AncillaryArmorComparerTests
         var detail = Assert.Single(judged.Adjudications).Detail;
         Assert.Contains("pyfa=290 legacy=870", detail); Assert.Contains("not a fueled payload verdict", detail);
         Assert.Equal(1, judged.Agreement["legacy"].Total - judged.Agreement["legacy"].Agree);
+        var overloaded = FitCompiler.Compile(Shared.Data, CaseFiles.WithStates(
+            Eft.Parse(Shared.Data, c.Eft, SkillProfile.AllFive).Fit!,
+            new Dictionary<string, string> { [path] = "overload" }, c.DroneActive));
+        var heated = overloaded.Evaluate();
+        var tainted = refs.Select(r => r.Item1 == "pyfa"
+            ? (r.Item1, r.Item2, r.Item3 with { DifferentEffects = [.. r.Item3.DifferentEffects, 3200] }) : r)
+            .ToArray();
+        refs[0].Item2.Items[path].Remove(84);
+        var absentGaps = comparer.Judge(overloaded, heated, tainted).Gaps;
+        refs[0].Item2.Items[path][84] = pyfa;
+        Assert.Equal(absentGaps, comparer.Judge(overloaded, heated, tainted).Gaps);
         actual.Items[path][84] = legacy;
         Assert.Contains(comparer.Judge(fit, actual, refs).Mismatches, f => f.Target?.Attribute == 84);
         actual.Items[path][84] = pyfa;

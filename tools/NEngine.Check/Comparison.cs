@@ -74,7 +74,11 @@ internal sealed partial class Comparer(StaticData data, Tolerance tolerance, Has
                     if (Skip(item, attribute, reference, q, kind)) continue;
                     var targetAttribute = new ItemAttribute(item.Index, attribute);
                     if (tainted.Contains(targetAttribute) || exclusions.Attributes.Contains(targetAttribute))
-                    { gaps++; continue; }
+                    {
+                        // The selected authority's gap is counted by its adjudication, present or absent.
+                        if (source != "pyfa" || !ancillarySources.ContainsKey($"{path}|{attribute}")) gaps++;
+                        continue;
+                    }
                     var target = q.Moved.TryGetValue(path, out var m) && m.TryGetValue(attribute, out var to)
                         ? to : path;
                     var (value, missingCarrier) = Unfold(raw, item, attribute, q, ours, fit, byPath,
