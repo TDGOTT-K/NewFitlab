@@ -9,6 +9,7 @@ using NEngine.Rules.Eve.Combat.Targeting;
 using NEngine.Rules.Eve.Combat.Turrets;
 using NEngine.Rules.Eve.Combat.Missiles;
 using NEngine.Rules.Eve.Combat.Drones;
+using NEngine.Rules.Eve.Combat.Neutralizers;
 
 namespace NEngine.Rules.Eve.Combat.Admission;
 
@@ -28,6 +29,8 @@ public static partial class CombatAdmission
     {
         var bodiesInput = new CombatShipInput[input.Ships.Count];
         for (var i = 0; i < bodiesInput.Length; i++) bodiesInput[i] = input.Ships[i];
+        var neutralizerError = Neutralizers(input, bodiesInput, out var neutralizers);
+        if (neutralizerError != CombatAdmissionError.None) return Reject(neutralizerError, "neutralizers");
         Array.Sort(bodiesInput, (a, b) => string.CompareOrdinal(a.Id, b.Id));
         var identities = new Dictionary<string, int>(StringComparer.Ordinal);
         for (var i = 0; i < bodiesInput.Length; i++)
@@ -85,8 +88,9 @@ public static partial class CombatAdmission
             new CapacitorFactory(combat), new DefenseFactory(combat), new SpaceFactory(combat),
             new TargetingFactory(combat), new TurretFactory(combat), new RepairFactory(combat),
         };
-        if (projectiles != 0 || combat.HasDrones) factories.Add(new MissileFactory(combat));
-        if (combat.HasDrones) factories.Add(new DroneFactory(combat));
+        if (projectiles != 0 || combat.HasDrones || neutralizers) factories.Add(new MissileFactory(combat));
+        if (combat.HasDrones || neutralizers) factories.Add(new DroneFactory(combat));
+        if (neutralizers) factories.Add(new NeutralizerFactory(combat));
         // Each module has at most two pending queue events (activation plus reload or completion), plus one
         // damage batch per boundary; every boundary handles at most a few events per module.
         var capacity = combat.EntityCount + (int)projectiles;

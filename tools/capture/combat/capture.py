@@ -86,7 +86,7 @@ def main():
                                  "velocity": pilot.get("velocity", {"x": 0, "y": 0, "z": 0}),
                                  "lockDurationSeconds": 1,
                                  "shieldFraction": pilot["shield"], "armorFraction": pilot["armor"],
-                                 "hullFraction": 1, "capacitorFraction": 1,
+                                 "hullFraction": 1, "capacitorFraction": pilot.get("capacitor", 1),
                                  "supplies": {m["id"]: {"loaded": 100, "reserve": 0, "automaticReload": False}
                                               for m in fit["items"] if m.get("chargeTypeId") is not None}})
             if "droneExperiment" in pilot:
@@ -99,6 +99,9 @@ def main():
         legacy.save(request_path, request)
         setup = {"locks": config["locks"], "observeAtUs": times}
         version = config.get("schemaVersion", 1)
+        if version == 6:
+            setup["schemaVersion"] = version
+            setup["neutralizerFits"] = {p["id"]: p["eft"] for p in config["pilots"]}
         if version == 5:
             setup["schemaVersion"] = version
             setup["commands"] = config["commands"]

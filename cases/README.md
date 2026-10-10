@@ -98,6 +98,26 @@ add `--validate` to reproduce without overwriting references. C1-C4 inputs, refe
 This slice requires conventional turrets without automatic reload and excludes motion, repairs, drones,
 missiles and other gameplay. Public CLI/MCP and Kernel API contracts are unchanged.
 
+C6 uses `schemaVersion: 6` for `combat-neutralizer`, a stationary Arbitrator/Rifter experiment.
+The source fits Medium Energy Neutralizer II and Small Energy Neutralizer II; both start active with
+completed locks at 12,500 m. Initial capacitor fractions are 0.08/0.4. The genuine frozen capture observes
+112.5 GJ payment, 12-second paid cycles, independent capacitor-failure retries, medium-neut falloff,
+small-neut range rejection, recipient resource-limited depletion to zero and analytic recharge afterward.
+The unchanged engine's post-payment energy phase and center-distance falloff/cutoff are adopted under
+ARCHITECTURE 12.1(3), confidence medium (automatic decision #260); this is a reference experiment.
+Each hull carries `neutralizerEft`, and modules bind `fitPath` to a fitted high-slot item. Admission consumes
+compiled Dogma 6/73/54/97/2044 for payment/cycle/optimal/amount/falloff, hull 482/55 for capacitor capacity
+and recharge, and recipient 2045 for energy resistance. Captured numerical capability fields are evidence;
+they cannot override fitted capabilities. Only default effect 6187, group 71 modules are admitted here.
+Version 6 retains base event counters and adds `EnergyResolved`. Module observations add `active`,
+`retryAtUs` and `energy/{timeUs,requested,applied,sourceBefore,sourceAfter,targetBefore,targetAfter,rangeMultiplier}`
+for the last actual resolved outcome (time -1 and zero values before any outcome). Raw events retain every
+delivery, activation and failure, including events between observation times. All payments settle before
+delivery; deliveries settle serially through capacitor-owner commands in the existing post-activation phase.
+Capture with `python tools/capture/combat/capture.py --case combat-neutralizer`; add `--validate` to reproduce
+without rewriting answers. C1-C5 cases, references and hashes are preserved. NOS, injection, EWAR, remote
+capacitor, motion, destruction and mixed-mechanism scenarios remain outside this slice.
+
 C3 uses `schemaVersion: 3`, with the #147 user/operator decisions cited in each case's `sources`.
 It preserves existing observations and adds missile event counts and launcher `missile/` observations:
 position x/y/z, speed, deterministic lifetime sample and selected lifetimeUs, sampled impact signature/speed,

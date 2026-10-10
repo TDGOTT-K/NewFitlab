@@ -1,5 +1,17 @@
 [
   {
+    "id": "combat-neutralizer", "group": "C6 fitted capacitor neutralization", "schemaVersion": 6,
+    "observeAtUs": [0, 1000000, 6000000, 11000000, 12000000, 24000000, 25000000,
+      36000000, 37000000, 60000000, 120000000],
+    "locks": { "alpha": ["zeta"], "zeta": [] },
+    "pilots": [
+      { "id": "alpha", "x": 0, "shield": 1, "armor": 1, "capacitor": 0.08,
+        "eft": "[Arbitrator, C6 neutralizers]\n\n\nMedium Energy Neutralizer II\nSmall Energy Neutralizer II\n" },
+      { "id": "zeta", "x": 12500, "shield": 1, "armor": 1, "capacitor": 0.4,
+        "eft": "[Rifter, C6 recipient]\n" }
+    ]
+  },
+  {
     "id": "combat-destruction-retarget", "group": "C5 three-hull destruction and retargeting",
     "schemaVersion": 5, "seed": 839,
     "observeAtUs": [0, 1000000, 2000000, 4000000, 7000000, 8000000, 12000000, 20000000],
