@@ -30,6 +30,7 @@ internal sealed record ReferenceExclusions(HashSet<ItemAttribute> Attributes, Ha
             ExcludeCapitalAgilityRepresentation(fit, data, attributes);
             ExcludeUnmodeledCapitalTravel(fit, data, attributes);
             ExcludeCloakCpuRepresentation(fit, data, attributes);
+            ExcludeIndustrialCoreConsumption(fit, data, attributes);
             // 自动判定 #153: Pyfa's active NOS capacitorNeed is assumed transfer credit.
             // Keep the raw reference; judge literal fitted activation cost against legacy/SDE.
             // No other source parameter, capacitor statistic or downstream target is excluded.
@@ -63,6 +64,38 @@ internal sealed record ReferenceExclusions(HashSet<ItemAttribute> Attributes, Ha
     {
         foreach (var module in CloakCpuModules(fit, data))
             attributes.Add(new(module.Index, Cpu));
+    }
+
+    /// <summary>Automatic decision #267: Pyfa's 3267 handler filters the obsolete skill 58956,
+    /// not the SDE Capital Industrial Reconfiguration 28585 channel. Adopt only this target from legacy.
+    /// Passive enablement is independent of core state; compiler edges and observed values cannot select
+    /// the policy. An absent legacy value stays a counted gap, never a fabricated fuel quantity.</summary>
+    private static void ExcludeIndustrialCoreConsumption(CompiledFit fit, StaticData data,
+        HashSet<ItemAttribute> attributes)
+    {
+        const int Effect = 3267, Source = 1239, Target = 714, Skill = 28585;
+        var hull = fit.Items.Single(item => item.Kind == ItemKind.Hull);
+        foreach (var typeEffect in data.TypeEffects(data.Type(hull.TypeId)))
+        {
+            if (typeEffect.EffectId != Effect) continue;
+            var effect = data.Effect(Effect);
+            if (effect.Category != EffectCategory.Passive) continue;
+            foreach (var modifier in data.Modifiers(effect))
+            {
+                if (modifier.Func != ModifierFunc.LocationRequiredSkillModifier
+                    || modifier.Domain != ModifierDomain.Ship
+                    || modifier.Operation != (int)ModifierOperation.PostPercent
+                    || modifier.ModifyingAttributeId != Source || modifier.ModifiedAttributeId != Target
+                    || modifier.Filter != Skill) continue;
+                foreach (var module in fit.Items)
+                {
+                    if (module.Kind != ItemKind.Module || !module.Skills.Contains(Skill)) continue;
+                    // Only 714 is omitted. Core activation, ship gate status, skill reduction sources,
+                    // other module attributes and all derived statistics keep their existing comparison.
+                    attributes.Add(new(module.Index, Target));
+                }
+            }
+        }
     }
 
     /// <summary>Returns the admitted cloak modules reached by one of the three SDE hull bonuses.</summary>
