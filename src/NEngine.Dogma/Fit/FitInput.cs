@@ -17,6 +17,12 @@ public sealed record FitDrone(int Index, int TypeId, int Count, int Active = 0)
     public FitMutation? Mutation { get; init; }
 }
 
+/// <summary>A carried stack, not a fitted entity. Input order and duplicate stacks are significant.</summary>
+public sealed record FitCargo(int TypeId, int Quantity)
+{
+    public FitMutation? Mutation { get; init; }
+}
+
 /// <summary>Skill levels: <see cref="AllFive"/>, or explicit levels with a default for unlisted skills.</summary>
 public sealed record SkillProfile(IReadOnlyDictionary<int, int> Levels, int DefaultLevel)
 {
@@ -33,5 +39,7 @@ public sealed record FitInput(
     IReadOnlyList<int> Boosters,
     SkillProfile Skills)
 {
+    public IReadOnlyList<FitCargo> Cargo { get; init; } = [];
+
     public static string Path(FitModule m) => $"{m.Rack.ToString().ToLowerInvariant()}:{m.Index}";
 }
