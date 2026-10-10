@@ -1,6 +1,5 @@
-using NEngine.Dogma.Fit;
-using NEngine.Kernel.Attributes;
 using NEngine.Kernel.Runtime;
+using NEngine.Rules.Eve.Combat.Fitted;
 using NEngine.Rules.Eve.Combat.Capacitor;
 using NEngine.Rules.Eve.Combat.Cycles;
 using NEngine.Rules.Eve.Combat.Targeting;
@@ -19,47 +18,34 @@ internal enum DampEvent { Activate = 1, Expire, Stop }
 internal sealed class DampModule(CombatDefinition definition) : ISimulationModule
 {
     private TableWriter<DampRow> rows = null!;
-    private AttributeTableWriter attributes = null!;
-    private DynamicModifierHandle rangeHandle;
-    private DynamicModifierHandle scanHandle;
+    private FittedCommands attributes = null!;
     private CapacitorApi capacitor = null!;
     private CapacitorCommands payments = null!;
     private TargetingApi targeting = null!;
-    private DampApi api = null!;
 
     public void Initialize(ModuleContext context)
     {
         rows = context.CreateTable(new DampCodec());
-        attributes = context.CreateAttributeTable();
         var hasDamp = false;
         for (var i = 0; i < definition.Modules.Length; i++)
             hasDamp |= definition.Modules[i].Kind == ModuleKind.SensorDamp;
         if (!hasDamp) return;
-        for (var i = 0; i < definition.Ships.Length; i++)
-            attributes.Attach(definition.Ship(i), definition.Ships[i].DampReceiver!.Program);
         for (var i = 0; i < definition.Modules.Length; i++)
         {
             ref readonly var module = ref definition.Modules[i];
             if (module.Kind != ModuleKind.SensorDamp) continue;
             var entity = definition.Module(i);
-            var target = definition.Ship(module.Target);
-            var receiver = definition.Ships[module.Target].DampReceiver!;
-            var group = StackingRules.Group(ModifierOperation.PostPercent);
-            rangeHandle = attributes.AddDynamic(target, receiver.RangeSlot, "damp-range",
-                ModifierOperation.PostPercent, true, group, 0);
-            scanHandle = attributes.AddDynamic(target, receiver.ScanSlot, "damp-scan",
-                ModifierOperation.PostPercent, true, group, 0);
             rows.Write(entity, new(true, 0, -1, 0, -1, -1, false));
             context.Schedule(ModuleCycle.Activation(context.Id, entity, 0, (int)DampEvent.Activate));
             context.Schedule(new(module.Damp!.StopAtUs, EvePhases.Id(EvePhase.PreDecisionRepair),
                 entity.Index, context.Id, (int)DampEvent.Stop, entity, 0, 0));
         }
-        api = new(definition, rows.View, context.ReadAttributes(context.Id, 1));
-        context.Publish(api);
+        context.Publish(new DampApi(rows.View));
     }
 
     public void Bind(ModuleContext context)
     {
+        attributes = FittedCommands.Bind(context, definition);
         capacitor = context.Api<CapacitorApi>(EveModules.Id(EveModule.Capacitor));
         payments = CapacitorCommands.Bind(context);
         targeting = context.Api<TargetingApi>(EveModules.Id(EveModule.Targeting));
@@ -80,7 +66,7 @@ internal sealed class DampModule(CombatDefinition definition) : ISimulationModul
         if (!row.EffectActive) return;
         if (stop || row.ExpiresAtUs == context.TimeUs)
         {
-            Modify(module, 0, 0);
+            attributes.SetEffect(entity, 0, 0);
             rows.Write(entity, row with { Active = !stop && row.Active, EffectActive = false });
         }
         for (var channel = 0; channel < 2; channel++)
@@ -110,7 +96,7 @@ internal sealed class DampModule(CombatDefinition definition) : ISimulationModul
         payments.Spend(source, entity, module.CapacitorCost);
         var activation = context.Emit((int)EveEvent.Activated, source, target, entity, module.CapacitorCost);
         var ready = checked(now + module.CycleUs);
-        Modify(module, module.Damp!.RangePercent, module.Damp.ScanPercent);
+        attributes.SetEffect(entity, module.Damp!.RangePercent, module.Damp.ScanPercent);
         rows.Write(entity, new(true, ready, -1, row.Activations + 1, now, ready, true));
         for (var channel = 0; channel < 2; channel++)
         {
@@ -120,13 +106,6 @@ internal sealed class DampModule(CombatDefinition definition) : ISimulationModul
         context.Schedule(new(ready, EvePhases.Id(EvePhase.ActivationRepair), entity.Index,
             context.Id, (int)DampEvent.Expire, entity, 0, 0));
         context.Schedule(ModuleCycle.Activation(context.Id, entity, ready, (int)DampEvent.Activate));
-    }
-
-    private void Modify(in FittedModule module, double range, double scan)
-    {
-        var target = definition.Ship(module.Target);
-        attributes.SetDynamicValue(target, rangeHandle, range);
-        attributes.SetDynamicValue(target, scanHandle, scan);
     }
 
     public void Apply(in DeferredCommand command, ModuleContext context) { }

@@ -29,7 +29,7 @@ public static partial class CombatAdmission
             || !Positive(state.Get(inertia) * state.Get(mass) / 1_000_000)
             || !Finite(input.Thrust) || input.Thrust.Length() > 1)
             return CombatAdmissionError.Value;
-        motion = new(fit.Program, speed, inertia, mass, input.Thrust);
+        motion = new(input.Thrust);
         return CombatAdmissionError.None;
     }
 }

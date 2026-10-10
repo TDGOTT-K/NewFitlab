@@ -4,6 +4,7 @@ using NEngine.Kernel.Runtime;
 using NEngine.Rules.Eve.Combat;
 using NEngine.Rules.Eve.Combat.Admission;
 using NEngine.Rules.Eve.Combat.Web;
+using NEngine.Rules.Eve.Combat.Fitted;
 using Xunit;
 
 namespace NEngine.Engine.Tests;
@@ -64,8 +65,9 @@ public sealed class WebCombatTests
         Assert.Equal(0, allocated);
         Assert.True(maximum <= Stopwatch.Frequency, "Web tick exceeded one second.");
         var api = sim.Api<WebApi>(EveModules.Id(EveModule.Web));
+        var fitted = sim.Api<FittedApi>(EveModules.Id(EveModule.Fitted));
         Assert.False(api.Read(session.Definition.Module(0)).EffectActive);
-        Assert.Equal(513.28125, api.MaxSpeed(session.Definition.Ship(1)));
+        Assert.Equal(513.28125, fitted.MaxSpeed(session.Definition.Ship(1)));
         Assert.Equal(0, sim.Footprint().PendingEvents);
     }
 

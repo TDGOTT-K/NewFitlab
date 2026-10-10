@@ -29,7 +29,7 @@ public sealed class NosCombatTests
         var snapshot = sim.Capture();
         sim.AdvanceTo(120000000);
         var hash = sim.StateHash();
-        Assert.Equal("B2D475FF0919DDB01728BED9FC4C057D8331B0DF274D14C6F8BDF155DD59E5D1", hash);
+        Assert.Equal("EDEC0110EC2BB556E9066D7F92A3E426A97DC06841860FFE6379EC03F86F98AC", hash);
         var events = sim.DrainEvents();
         sim.Restore(snapshot);
         sim.AdvanceTo(120000000);

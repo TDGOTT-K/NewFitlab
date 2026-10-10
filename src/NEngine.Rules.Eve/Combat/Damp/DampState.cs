@@ -1,5 +1,3 @@
-using NEngine.Kernel.Attributes;
-using NEngine.Kernel.Determinism;
 using NEngine.Kernel.Runtime;
 
 namespace NEngine.Rules.Eve.Combat.Damp;
@@ -21,33 +19,8 @@ internal sealed class DampCodec : IRowCodec<DampRow>
     }
 }
 
-/// <summary>Read-only live fitted sensors and sampled targeting duration; no acquisition is scheduled.</summary>
-public sealed class DampApi
+/// <summary>Read-only dampener lifecycle; hull capabilities are published by the fitted owner.</summary>
+public sealed class DampApi(ITableView<DampRow> rows)
 {
-    private readonly CombatDefinition definition;
-    private readonly ITableView<DampRow> rows;
-    private readonly IAttributeView attributes;
-    private readonly double[] durationCoefficients;
-
-    internal DampApi(CombatDefinition definition, ITableView<DampRow> rows, IAttributeView attributes)
-    {
-        this.definition = definition;
-        this.rows = rows;
-        this.attributes = attributes;
-        durationCoefficients = new double[definition.Ships.Length];
-        for (var i = 0; i < durationCoefficients.Length; i++)
-        {
-            var signature = definition.Ships[1 - i].DampReceiver!.Signature;
-            var inverse = DetMath.Log(signature + DetMath.Sqrt(signature * signature + 1));
-            durationCoefficients[i] = 40000 / (inverse * inverse);
-        }
-    }
-
     public DampRow Read(EntityId module) => rows.Read(module);
-    public double LockRange(EntityId ship) => attributes.Get(ship,
-        definition.Ships[definition.ShipOrdinal(ship)].DampReceiver!.RangeSlot);
-    public double ScanResolution(EntityId ship) => attributes.Get(ship,
-        definition.Ships[definition.ShipOrdinal(ship)].DampReceiver!.ScanSlot);
-    public double LockDurationSeconds(EntityId ship) =>
-        durationCoefficients[definition.ShipOrdinal(ship)] / ScanResolution(ship);
 }

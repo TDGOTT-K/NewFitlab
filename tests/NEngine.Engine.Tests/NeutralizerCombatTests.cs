@@ -29,7 +29,7 @@ public sealed class NeutralizerCombatTests
         var snapshot = sim.Capture();
         sim.AdvanceTo(120000000);
         var hash = sim.StateHash();
-        Assert.Equal("923352292E054E678D7FE3520C497E0A2E2B0CD1E160BCC4B8F45FCB96FBFB6B", hash);
+        Assert.Equal("F788A2EDA3F36F61680ACE9E7176B87231909DF7217724D7C87821511296844F", hash);
         var events = sim.DrainEvents();
         sim.Restore(snapshot);
         sim.AdvanceTo(120000000);

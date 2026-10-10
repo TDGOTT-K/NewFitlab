@@ -75,6 +75,4 @@ public static partial class CombatAdmission
         return count == 1 ? CombatAdmissionError.None : CombatAdmissionError.Value;
     }
 
-    private static PainterReceiver PainterReceiverOf(CompiledFit fit) =>
-        new(fit.Program!, fit.Slots[new(1, 552)]);
 }

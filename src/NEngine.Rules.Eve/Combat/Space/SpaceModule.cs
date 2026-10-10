@@ -1,5 +1,6 @@
 using NEngine.Kernel.Attributes;
 using NEngine.Kernel.Runtime;
+using NEngine.Rules.Eve.Combat.Fitted;
 
 namespace NEngine.Rules.Eve.Combat.Space;
 
@@ -40,7 +41,8 @@ internal sealed class SpaceModule(CombatDefinition definition) : ISimulationModu
     private const long TickUs = 1_000_000;
     private TableWriter<SpaceRow> rows = null!;
     private TableWriter<MotionRow> controls = null!;
-    private AttributeTableWriter attributes = null!;
+    private FittedApi fitted = null!;
+    private FittedCommands attributes = null!;
 
     public void Initialize(ModuleContext context)
     {
@@ -55,20 +57,21 @@ internal sealed class SpaceModule(CombatDefinition definition) : ISimulationModu
         context.Publish(new SpaceApi(rows.View));
         if (!moving) return;
         controls = context.CreateTable(new MotionCodec());
-        attributes = context.CreateAttributeTable();
         for (var i = 0; i < definition.Ships.Length; i++)
         {
             var motion = definition.Ships[i].Motion;
             if (motion is null) continue;
             var ship = definition.Ship(i);
             controls.Write(ship, new(motion.Thrust, 0));
-            attributes.Attach(ship, motion.Program);
         }
-        context.Publish(new MotionApi(context.ReadAttributes(context.Id, 2)));
         ScheduleTick(context, TickUs);
     }
 
-    public void Bind(ModuleContext context) { }
+    public void Bind(ModuleContext context)
+    {
+        fitted = context.Api<FittedApi>(EveModules.Id(EveModule.Fitted));
+        attributes = FittedCommands.Bind(context, definition);
+    }
     public void Handle(in ScheduledEvent item, ModuleContext context)
     {
         for (var i = 0; i < definition.Ships.Length; i++)
@@ -107,11 +110,10 @@ internal sealed class SpaceModule(CombatDefinition definition) : ISimulationModu
     {
         var control = controls.Read(ship);
         if (control.AnchorUs == nowUs) return;
-        var motion = definition.Body(ship.Index).Motion!;
         var row = rows.Read(ship);
         if (row.Velocity != Vec3.Zero || control.Thrust != Vec3.Zero)
-            rows.Write(ship, Motion.Advance(row, control.Thrust, attributes.Get(ship, motion.SpeedSlot),
-                attributes.Get(ship, motion.InertiaSlot), attributes.Get(ship, motion.MassSlot),
+            rows.Write(ship, Motion.Advance(row, control.Thrust, fitted.MaxSpeed(ship),
+                fitted.Inertia(ship), fitted.Mass(ship),
                 (nowUs - control.AnchorUs) / 1_000_000.0));
         controls.Write(ship, control with { AnchorUs = nowUs });
     }

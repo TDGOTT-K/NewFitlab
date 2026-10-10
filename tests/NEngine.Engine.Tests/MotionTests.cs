@@ -5,6 +5,7 @@ using NEngine.Dogma.Fit;
 using NEngine.Kernel.Runtime;
 using NEngine.Rules.Eve.Combat;
 using NEngine.Rules.Eve.Combat.Space;
+using NEngine.Rules.Eve.Combat.Fitted;
 using Xunit;
 
 namespace NEngine.Engine.Tests;
@@ -36,8 +37,8 @@ public sealed class MotionTests
         var speed = expected.GetProperty("37").GetDouble();
         var inertia = expected.GetProperty("70").GetDouble();
         var mass = expected.GetProperty("4").GetDouble();
-        var motion = Admit(fit, Direction).Definition.Ships[0].Motion!;
-        var attributes = simulation.Api<MotionApi>(Space);
+        var motion = Admit(fit, Direction).Definition.Ships[0].Fitted!;
+        var attributes = simulation.Api<FittedApi>(EveModules.Id(EveModule.Fitted));
         Close(speed, attributes.Attribute(Ship, motion.SpeedSlot));
         Close(inertia, attributes.Attribute(Ship, motion.InertiaSlot));
         Close(mass, attributes.Attribute(Ship, motion.MassSlot));
@@ -71,7 +72,7 @@ public sealed class MotionTests
             new NEngine.Rules.Eve.Combat.Defense.DefenseFactory(definition), new SpaceFactory(definition),
             new NEngine.Rules.Eve.Combat.Targeting.TargetingFactory(definition),
             new NEngine.Rules.Eve.Combat.Turrets.TurretFactory(definition),
-            new NEngine.Rules.Eve.Combat.Repairs.RepairFactory(definition) ];
+            new NEngine.Rules.Eve.Combat.Repairs.RepairFactory(definition), new FittedFactory(definition) ];
         var changes = new ChangeFactory(slots, inertia * 0.75, mass * 2);
         var admitted = SimulationAdmission.Compile(new(1, 1, EvePhases.Count, 16, 128,
             [.. factories, changes], [], EvePhases.Policies()));
@@ -86,8 +87,8 @@ public sealed class MotionTests
         var expected = Oracle(atBrake, Vec3.Zero, inertia * 0.75 * mass * 2 / 1e6, 1.5);
         simulation.AdvanceTo(4_000_000);
         Check(expected, space.Read(Ship));
-        var motion = session.Definition.Ships[0].Motion!;
-        var attributes = simulation.Api<MotionApi>(Space);
+        var motion = session.Definition.Ships[0].Fitted!;
+        var attributes = simulation.Api<FittedApi>(EveModules.Id(EveModule.Fitted));
         Close(speed, attributes.Attribute(Ship, motion.SpeedSlot));
         Close(inertia * 0.75, attributes.Attribute(Ship, motion.InertiaSlot));
         Close(mass * 2, attributes.Attribute(Ship, motion.MassSlot));
@@ -174,7 +175,7 @@ public sealed class MotionTests
 
     private sealed class ChangeFactory(int[] slots, double inertia, double mass) : IModuleFactory
     {
-        public ModuleId Id => new(6);
+        public ModuleId Id => new(7);
         public ISimulationModule Create() => new Changes(slots, inertia, mass);
     }
 

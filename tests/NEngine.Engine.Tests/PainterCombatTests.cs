@@ -4,6 +4,7 @@ using NEngine.Kernel.Runtime;
 using NEngine.Rules.Eve.Combat;
 using NEngine.Rules.Eve.Combat.Admission;
 using NEngine.Rules.Eve.Combat.Painter;
+using NEngine.Rules.Eve.Combat.Fitted;
 using Xunit;
 
 namespace NEngine.Engine.Tests;
@@ -29,15 +30,16 @@ public sealed class PainterCombatTests
         var module = session.Definition.Module(0);
         var target = session.Definition.Ship(1);
         var api = sim.Api<PainterApi>(EveModules.Id(EveModule.Painter));
+        var fitted = sim.Api<FittedApi>(EveModules.Id(EveModule.Fitted));
         var expectedSignature = checkpoint is >= 5000000 and < 21000000 ? 50.875 : 37;
-        Assert.Equal(expectedSignature, api.Signature(target));
+        Assert.Equal(expectedSignature, fitted.Signature(target));
         var expectedRow = api.Read(module);
         var snapshot = sim.Capture();
         sim.AdvanceTo(60000000);
         var hash = sim.StateHash();
         var events = sim.DrainEvents();
         sim.Restore(snapshot);
-        Assert.Equal(expectedSignature, api.Signature(target));
+        Assert.Equal(expectedSignature, fitted.Signature(target));
         Assert.Equal(expectedRow, api.Read(module));
         sim.AdvanceTo(60000000);
         Assert.Equal(hash, sim.StateHash());
@@ -45,7 +47,7 @@ public sealed class PainterCombatTests
         var fork = new Simulation(session.Simulation);
         fork.Restore(snapshot);
         var forkApi = fork.Api<PainterApi>(EveModules.Id(EveModule.Painter));
-        Assert.Equal(expectedSignature, forkApi.Signature(target));
+        Assert.Equal(expectedSignature, fork.Api<FittedApi>(EveModules.Id(EveModule.Fitted)).Signature(target));
         Assert.Equal(expectedRow, forkApi.Read(module));
         fork.AdvanceTo(60000000);
         Assert.Equal(hash, fork.StateHash());
@@ -74,8 +76,9 @@ public sealed class PainterCombatTests
         Assert.Equal(0, allocated);
         Assert.True(maximum <= Stopwatch.Frequency, "Painter tick exceeded one second.");
         var api = sim.Api<PainterApi>(EveModules.Id(EveModule.Painter));
+        var fitted = sim.Api<FittedApi>(EveModules.Id(EveModule.Fitted));
         Assert.False(api.Read(session.Definition.Module(0)).EffectActive);
-        Assert.Equal(37, api.Signature(session.Definition.Ship(1)));
+        Assert.Equal(37, fitted.Signature(session.Definition.Ship(1)));
         Assert.Equal(0, sim.Footprint().PendingEvents);
     }
 
