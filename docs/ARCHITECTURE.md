@@ -162,7 +162,7 @@ Host 直接引用 Data、Dogma、Kernel 和 Rules.Eve；Rules.Eve 通过 Dogma �
 - 语言 JavaScript。玩家代码是一组 CommonJS 模块，`main` 导出 `loop`；`require` 只能加载同一代码包内的模块。
 - 每个脚本所有者（第 7 节的"控制者"）一个隔离运行环境。全局变量可以跨 tick 留存但不保证，
   环境随时可能重建（同 Screeps 的 global reset）；持久状态只放 `Memory`。
-- 每个 tick：在 tick 边界为每个所有者生成观察快照 → 解析 `Memory` → 调用 `loop()` → 写回 `Memory` → 收集意图。
+- 每个 tick：在 tick 边界为每个所有者生成观察快照 → 调用 `loop()` → 提交 `Memory`（规则见下）→ 收集意图。
   所有所有者都基于同一时刻的状态；本 tick 内对象状态不因自己的调用而变化。
   全部脚本结束后，意图按固定顺序（所有者索引、实体索引、调用顺序）交给 World 的命令接口。
 - 运行环境在 `NEngine.Scripting`，Kernel 和 Rules 不知道脚本存在（第 7 节边界）。
@@ -178,10 +178,19 @@ Host 直接引用 Data、Dogma、Kernel 和 Rules.Eve；Rules.Eve 通过 Dogma �
 - 返回码沿用 Screeps 的数值（`OK` 0、`ERR_NOT_OWNER` -1、`ERR_BUSY` -4、`ERR_NOT_FOUND` -5、
   `ERR_NOT_ENOUGH_RESOURCES` -6、`ERR_INVALID_TARGET` -7、`ERR_FULL` -8、`ERR_NOT_IN_RANGE` -9、
   `ERR_INVALID_ARGS` -10、`ERR_TIRED` -11）；EVE 特有的错误码从 -100 往下编。
-- `Memory` 是 JSON：每 tick 从 `RawMemory` 解析，结束时写回；`ship.memory` 是 `Memory.ships[name]` 的快捷方式。
-  上限 2 MB，超限时本 tick 的 `Memory` 改动不写回。
-- `Game.cpu` 的 `limit`、`tickLimit`、`bucket`、`getUsed()` 语义同 Screeps；
-  默认 `limit` 20、`bucket` 上限 10000、`tickLimit` 为 min(500, bucket)，作为规则集参数（第 7 节）。
+- `RawMemory` 保存原始字符串，内容不限于 JSON（脚本可以自定义序列化）。`Memory` 是它的 JSON 视图：
+  - 按需解析：本 tick 第一次读取全局 `Memory` 时才执行 `JSON.parse(RawMemory.get())`，耗时计入脚本 CPU。
+    不碰 `Memory` 的脚本不解析，所以 `RawMemory` 里放非 JSON 字符串不会出错；解析失败在访问处抛给脚本。
+  - 提交：本 tick 调用过 `RawMemory.set(s)` 时，以最后一次 `set` 的值为准，不再序列化 `Memory`；
+    否则若本 tick 解析过 `Memory`，提交 `JSON.stringify(Memory)`；两者都没有则原样保留。
+  - `ship.memory` 是 `Memory.ships[name]` 的快捷方式，访问它同样触发解析。
+  - 提交的字符串上限 2 MB；超限时本 tick 的改动不提交，保留上一 tick 的值。
+- `Game.cpu` 的 `limit`、`tickLimit`、`bucket`、`getUsed()` 语义同 Screeps。默认 `limit` 20、`bucket` 上限 10000、
+  单 tick 上限 500，作为规则集参数（第 7 节）。每 tick 的顺序：
+  1. tick 开始时 `tickLimit = min(500, limit + bucket)`，所以总是 `tickLimit >= limit`；桶空时仍有基础额度 `limit`。
+  2. 脚本运行，`getUsed()` 为本 tick 已用量（超时中止时记为 `tickLimit`）。
+  3. tick 结束时 `bucket = clamp(bucket + limit - used, 0, 10000)`：没用完的额度存入桶，超出 `limit` 的部分从桶里扣。
+  新所有者的初始 `bucket` 是规则集参数（默认 0）。
 
 偏离 Screeps 的部分：
 
@@ -200,10 +209,10 @@ CPU 与安全：
   乘以机器速度系数：Host 启动时跑固定的 JS 校准负载，得到本机相对参考机的速度比，规则集参数里记参考机。
 - 要求的性质是大致的：同一脚本在不同机器上 `getUsed()` 相近（目标 ±20%）；
   明显更重的脚本在任何机器上都用得更多。耗时接近的两个脚本，排序可能随机器和噪声变化，这是接受的。
-- 本 tick 用量超过 `tickLimit`：中止 `loop`，丢弃本 tick 全部意图和 `Memory` 改动，扣满 `tickLimit`。
+- 本 tick 用量超过 `tickLimit`：中止 `loop`，丢弃本 tick 全部意图，`Memory` 和 `RawMemory` 都不提交，按 `tickLimit` 计用量。
   死循环因此只会让该所有者这个 tick 没有新命令，舰船保持上一状态；tick 照常完成。
   中止由看门狗线程在超时后打断脚本（V8 的 `TerminateExecution`），不在脚本里插计数。
-- 未捕获异常：记录到该所有者的日志，异常前已登记的意图照常生效，`Memory` 照常写回。
+- 未捕获异常：记录到该所有者的日志，异常前已登记的意图照常生效，`Memory` 按上面的提交规则照常提交。
 - 每个运行环境有堆上限（默认 256 MB）和栈上限；超限按超时处理。
 - 没有网络、文件、子进程、定时器；不能从包外加载代码。
 
