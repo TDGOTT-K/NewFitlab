@@ -66,7 +66,7 @@ internal sealed class Comparer(StaticData data, Tolerance tolerance, HashSet<int
                     { gaps++; continue; }
                     var target = q.Moved.TryGetValue(path, out var m) && m.TryGetValue(attribute, out var to)
                         ? to : path;
-                    var (value, missingCarrier) = Unfold(raw, item, attribute, q, ours, fit, byPath,
+                    var (value, missingCarrier) = Unfold(raw, item, attribute, source, q, ours, fit, byPath,
                         ref normalizationReplay);
                     var key = $"{target}|{attribute}";
                     Add(expected, key, source, value);
@@ -139,12 +139,13 @@ internal sealed class Comparer(StaticData data, Tolerance tolerance, HashSet<int
     /// <summary>Maps a reference value back into SDE representation where the reference folded a factor in.
     /// An absent carrier is a missing output, not an implicit factor. Its settled canonical replay value is used only
     /// to keep reference disagreement/tolerance in the same representation; it never supplies our verdict.</summary>
-    private static (double Value, string? MissingCarrier) Unfold(double raw, FitItem item, int attribute,
-        Quirks q, FitResult ours, CompiledFit fit, Dictionary<string, FitItem> byPath,
+    private (double Value, string? MissingCarrier) Unfold(double raw, FitItem item, int attribute,
+        string source, Quirks q, FitResult ours, CompiledFit fit, Dictionary<string, FitItem> byPath,
         ref AttributeEvaluationReplay? normalizationReplay)
     {
         if (q.Fold is not { } f || item.Kind != ItemKind.Charge || !f.Attributes.Contains(attribute)
             || !item.Skills.Overlaps(f.Skills)) return (raw, null);
+        if (UnfoldedOfflineMissile(source, item, fit, f)) return (raw, null);
         double factor;
         string? missingCarrier = null;
         if (ours.Items.TryGetValue(f.FactorPath, out var carrier))
@@ -158,6 +159,22 @@ internal sealed class Comparer(StaticData data, Tolerance tolerance, HashSet<int
             factor = settled.Value ?? throw new AttributeFaultException(slot, settled.Fault);
         }
         return (factor == 0 ? raw : raw / factor, missingCarrier);
+    }
+
+    /// <summary>#296: the frozen legacy 212 binding requires an online loaded launcher with effect101.
+    /// Its offline charge capture already uses the canonical damage representation. Pyfa still folds
+    /// the factor into that charge. Select the legacy exception from admitted identities and state,
+    /// not observed damage, the current carrier value or compiled modifier edges.</summary>
+    private bool UnfoldedOfflineMissile(string source, FitItem charge, CompiledFit fit, ChargeDamageFold fold)
+    {
+        if (source != "legacy" || fold.FactorPath != "char" || fold.FactorAttribute != 212
+            || charge.CategoryId != 8 || charge.Other < 0) return false;
+        var module = fit.Items[charge.Other];
+        if (module.Kind != ItemKind.Module || module.State != ModuleState.Offline
+            || module.Other != charge.Index || module.GroupId is 481 or 589 or 4807) return false;
+        foreach (var effect in data.TypeEffects(data.Type(module.TypeId)))
+            if (effect.EffectId == 101) return true;
+        return false;
     }
 
     /// <summary>Reads a retained comparison target. Judge has already restricted references to admitted
