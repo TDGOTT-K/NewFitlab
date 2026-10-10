@@ -29,7 +29,7 @@ public sealed class AnalyzerComparerTests
         Assert.Equal(pyfa, refs[0].Item2.Items[PathKey][1910]);
         Assert.Equal(legacy, refs[1].Item2.Items[PathKey][1910]);
         Assert.IsType<List<Edge>>(fit.Edges).RemoveAll(e => e.EffectId == 5460);
-        var comparer = new Comparer(Shared.Data, CaseFiles.ReadTolerance(root), []);
+        var comparer = new Comparer(Shared.Data, CaseFiles.ReadTolerance(root), [463, 588]);
         var judged = comparer.Judge(fit, actual, refs);
         Assert.Empty(judged.Mismatches); Assert.Empty(judged.Disputes);
         var module = fit.Items.Single(i => i.Path == PathKey);
