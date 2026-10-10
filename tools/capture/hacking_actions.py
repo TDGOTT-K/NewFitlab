@@ -1,6 +1,6 @@
 """Audit effect1738 using unchanged references and the existing #180 paired captures.
 
-Run with the pinned Pyfa venv and --sde/--pyfa/--db paths. --retain-raw PATH retains
+Run with the pinned Pyfa venv and --sde/--pyfa/--db/--legacy-root paths. --retain-raw PATH retains
 source receipts from the original legacy capture, without rewriting any reference answers.
 Otherwise validate the retained receipts and repeat actual Pyfa fitted-source dispatch.
 """
@@ -210,7 +210,7 @@ def main():
     parser.add_argument("--sde", type=Path, default=ROOT / ".cache/sde/eve-online-static-data-3503375-jsonl.zip")
     parser.add_argument("--pyfa", type=Path, default=ROOT / ".tools/Pyfa-2.68.0")
     parser.add_argument("--db", type=Path, default=ROOT / ".tools/pyfa-venv/eve.db")
-    parser.add_argument("--legacy-root", type=Path, default=Path("D:/AI/GPT6/N号引擎-维护-0.201-r45"))
+    parser.add_argument("--legacy-root", type=Path, required=True)
     parser.add_argument("--retain-raw", type=Path)
     args = parser.parse_args()
     source_hashes = audit(args)
