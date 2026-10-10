@@ -12,22 +12,23 @@ public enum EveModule
     Targeting = 3,
     Turrets = 4,
     Repairs = 5,
-    Missiles = 6,
-    Drones = 7,
-    Neutralizers = 8,
-    Nos = 9,
-    Injection = 10,
-    Ecm = 11,
-    Damp = 12,
-    Disruption = 13,
-    Warp = 14,
-    Web = 15,
-    Painter = 16,
+    Fitted = 6,
+    Missiles = 7,
+    Drones = 8,
+    Neutralizers = 9,
+    Nos = 10,
+    Injection = 11,
+    Ecm = 12,
+    Damp = 13,
+    Disruption = 14,
+    Warp = 15,
+    Web = 16,
+    Painter = 17,
 }
 
 public static class EveModules
 {
-    public const int Count = 17;
+    public const int Count = 18;
     public static ModuleId Id(EveModule module) => new((int)module);
 }
 

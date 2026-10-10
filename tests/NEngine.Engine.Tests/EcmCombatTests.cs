@@ -30,7 +30,7 @@ public sealed class EcmCombatTests
         var snapshot = sim.Capture();
         sim.AdvanceTo(180000000);
         var hash = sim.StateHash();
-        Assert.Equal("AE8CBD2D5E57A09F540D4378DCCD832197AC7D20FABF80656897DB8ABEF57DA2", hash);
+        Assert.Equal("675746EAFE4996EE2A0D37865AEE50263987517C666EE4EDB4205830FD05E005", hash);
         var events = sim.DrainEvents();
         sim.Restore(snapshot);
         sim.AdvanceTo(180000000);

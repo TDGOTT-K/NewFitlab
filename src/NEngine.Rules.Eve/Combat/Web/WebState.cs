@@ -1,9 +1,6 @@
-using NEngine.Kernel.Attributes;
 using NEngine.Kernel.Runtime;
 
 namespace NEngine.Rules.Eve.Combat.Web;
-
-public sealed record WebReceiver(AttributeProgram Program, int SpeedSlot, double FittedMaxSpeed);
 
 public readonly record struct WebRow(bool Active, long ReadyAtUs, long RetryAtUs, long Activations,
     long StartedAtUs, long ExpiresAtUs, bool EffectActive, TimerHandle Activation, TimerHandle Expiry);
@@ -20,17 +17,7 @@ internal sealed class WebCodec : IRowCodec<WebRow>
     }
 }
 
-internal sealed class WebHandleCodec : IRowCodec<DynamicModifierHandle>
-{
-    public void Write(StateWriter writer, in DynamicModifierHandle row)
-    {
-        writer.Int32(row.Index); writer.Int64(row.Generation);
-    }
-}
-
-public sealed class WebApi(CombatDefinition definition, ITableView<WebRow> rows, IAttributeView attributes)
+public sealed class WebApi(ITableView<WebRow> rows)
 {
     public WebRow Read(EntityId module) => rows.Read(module);
-    public double MaxSpeed(EntityId ship) =>
-        attributes.Get(ship, definition.Ships[definition.ShipOrdinal(ship)].WebReceiver!.SpeedSlot);
 }

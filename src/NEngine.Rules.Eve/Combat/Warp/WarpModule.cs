@@ -1,5 +1,5 @@
-using NEngine.Kernel.Attributes;
 using NEngine.Kernel.Runtime;
+using NEngine.Rules.Eve.Combat.Fitted;
 using NEngine.Rules.Eve.Combat.Capacitor;
 using NEngine.Rules.Eve.Combat.Cycles;
 using NEngine.Rules.Eve.Combat.Space;
@@ -18,7 +18,7 @@ internal enum WarpEvent { Activate = 1, Expire, Stop }
 internal sealed class WarpModule(CombatDefinition definition) : ISimulationModule
 {
     private TableWriter<WarpRow> rows = null!;
-    private AttributeTableWriter attributes = null!;
+    private FittedCommands attributes = null!;
     private CapacitorApi capacitor = null!;
     private CapacitorCommands payments = null!;
     private TargetingApi targeting = null!;
@@ -27,30 +27,24 @@ internal sealed class WarpModule(CombatDefinition definition) : ISimulationModul
     public void Initialize(ModuleContext context)
     {
         rows = context.CreateTable(new WarpCodec());
-        attributes = context.CreateAttributeTable();
         var hasWarp = false;
         for (var m = 0; m < definition.Modules.Length; m++)
             hasWarp |= definition.Modules[m].Kind == ModuleKind.WarpDisruption;
         if (!hasWarp) return;
-        for (var s = 0; s < definition.Ships.Length; s++)
-            attributes.Attach(definition.Ship(s), definition.Ships[s].WarpFit!.Program!);
         for (var m = 0; m < definition.Modules.Length; m++)
         {
             ref readonly var module = ref definition.Modules[m];
             if (module.Kind != ModuleKind.WarpDisruption) continue;
             var entity = definition.Module(m);
-            var target = definition.Ship(module.Target);
-            var slot = definition.Ships[module.Target].WarpStatusSlot;
-            var strength = attributes.AddDynamic(target, slot, "warp-disruption/104",
-                ModifierOperation.ModAdd, false, 0, 0);
             var timer = context.ScheduleTimer(ModuleCycle.Activation(context.Id, entity, 0, (int)WarpEvent.Activate));
-            rows.Write(entity, new(module.Active, 0, -1, 0, -1, false, timer, default, strength));
+            rows.Write(entity, new(module.Active, 0, -1, 0, -1, false, timer, default));
         }
-        context.Publish(new WarpApi(definition, rows.View, context.ReadAttributes(context.Id, 1)));
+        context.Publish(new WarpApi(rows.View));
     }
 
     public void Bind(ModuleContext context)
     {
+        attributes = FittedCommands.Bind(context, definition);
         capacitor = context.Api<CapacitorApi>(EveModules.Id(EveModule.Capacitor));
         payments = CapacitorCommands.Bind(context);
         targeting = context.Api<TargetingApi>(EveModules.Id(EveModule.Targeting));
@@ -74,7 +68,7 @@ internal sealed class WarpModule(CombatDefinition definition) : ISimulationModul
         }
         if (stop || row.ExpiresAtUs <= context.TimeUs)
         {
-            attributes.SetDynamicValue(definition.Ship(module.Target), row.Strength, 0);
+            attributes.SetEffect(entity, 0);
             row = rows.Read(entity);
             rows.Write(entity, row with { EffectActive = false, Expiry = default });
         }
@@ -114,7 +108,7 @@ internal sealed class WarpModule(CombatDefinition definition) : ISimulationModul
             ReadyAtUs = ready, RetryAtUs = -1, Activations = row.Activations + 1,
             ExpiresAtUs = ready, EffectActive = true, Activation = next, Expiry = expiry,
         });
-        attributes.SetDynamicValue(target, row.Strength, module.Warp!.Strength);
+        attributes.SetEffect(entity, module.Warp!.Strength);
     }
 
     public void Apply(in DeferredCommand command, ModuleContext context) { }

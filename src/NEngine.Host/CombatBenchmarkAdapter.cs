@@ -9,6 +9,7 @@ using NEngine.Rules.Eve.Combat.Repairs;
 using NEngine.Rules.Eve.Combat.Space;
 using NEngine.Rules.Eve.Combat.Targeting;
 using NEngine.Rules.Eve.Combat.Turrets;
+using NEngine.Rules.Eve.Combat.Fitted;
 
 namespace NEngine.Host;
 
@@ -42,6 +43,7 @@ internal static class CombatBenchmarkAdapter
             new TargetingFactory(definition),
             new DriverFactory(new TurretFactory(definition), definition, staggered, false),
             new DriverFactory(new RepairFactory(definition), definition, staggered, false),
+            new FittedFactory(definition),
         ];
         var original = session.Simulation;
         var admitted = SimulationAdmission.Compile(new(original.EntityCapacity, original.InitialEntities,

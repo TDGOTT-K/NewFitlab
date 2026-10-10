@@ -7,7 +7,7 @@ using NEngine.Rules.Eve.Combat.Turrets;
 using Xunit;
 
 namespace NEngine.Engine.Tests;
-
+[Collection<MotionAllocationCollection>]
 public sealed class DestructionCombatTests
 {
     private static CombatCase Case => CombatCase.Read(Path.Combine(
@@ -26,7 +26,7 @@ public sealed class DestructionCombatTests
         var snapshot = sim.Capture();
         sim.AdvanceTo(20000000);
         var hash = sim.StateHash();
-        Assert.Equal("EBE5AFA5BA6C28BD43665CA564C7A3621E444E5B28895C2871FA47C36F519F45", hash);
+        Assert.Equal("576C236698D11C63D17A937A13894DE3B00C76C9C8DC9C752D8F19B4BF490815", hash);
         var events = sim.DrainEvents();
         sim.Restore(snapshot);
         sim.AdvanceTo(20000000);
@@ -69,9 +69,9 @@ public sealed class DestructionCombatTests
         new Simulation(session.Simulation).AdvanceTo(20000000);
         var sim = new Simulation(session.Simulation);
         sim.AdvanceTo(0);
-        var before = GC.GetAllocatedBytesForCurrentThread();
+        using var allocation = new AllocationMeasurement();
         sim.AdvanceTo(20000000);
-        Assert.Equal(0, GC.GetAllocatedBytesForCurrentThread() - before);
+        Assert.Equal(0, allocation.AllocatedBytes);
     }
 
     [Fact]

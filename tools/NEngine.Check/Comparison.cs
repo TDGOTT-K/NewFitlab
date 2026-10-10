@@ -50,11 +50,25 @@ internal sealed partial class Comparer(StaticData data, Tolerance tolerance, Has
         var expected = new SortedDictionary<string, Dictionary<string, double>>(StringComparer.Ordinal);
         var labels = new Dictionary<string, (string Cluster, string Path, int Attribute)>(StringComparer.Ordinal);
         var ancillarySources = AncillaryArmorSources(fit).ToDictionary(m => $"{m.Path}|84", StringComparer.Ordinal);
+        var ishkurDrones = IshkurShieldTargets(fit).ToDictionary(d => $"{d.Path}|263", StringComparer.Ordinal);
+        foreach (var (key, drone) in ishkurDrones)
+        {
+            // The selected reference is required even if neither capture contains this target.
+            expected[key] = new(StringComparer.Ordinal);
+            labels[key] = ($"Drone/g{drone.GroupId} {AttributeName(263)}", drone.Path!, 263);
+        }
+        var fittingCpuSources = MediumLauncherCpuSources(fit)
+            .ToDictionary(m => $"{m.Path}|50", StringComparer.Ordinal);
         foreach (var (key, module) in ancillarySources)
         {
             // Seed admitted targets even when both captures lack the applicable Pyfa observation.
             expected[key] = new(StringComparer.Ordinal);
             labels[key] = ($"Module/g1698 {AttributeName(84)}", module.Path!, 84);
+        }
+        foreach (var (key, module) in fittingCpuSources)
+        {
+            expected[key] = new(StringComparer.Ordinal);
+            labels[key] = ($"Module/g{module.GroupId} {AttributeName(50)}", module.Path!, 50);
         }
         var missingCarriers = new Dictionary<string, string>(StringComparer.Ordinal);
         AttributeEvaluationReplay? normalizationReplay = null;
@@ -76,7 +90,10 @@ internal sealed partial class Comparer(StaticData data, Tolerance tolerance, Has
                     if (tainted.Contains(targetAttribute) || exclusions.Attributes.Contains(targetAttribute))
                     {
                         // The selected authority's gap is counted by its adjudication, present or absent.
-                        if (source != "pyfa" || !ancillarySources.ContainsKey($"{path}|{attribute}")) gaps++;
+                        var authorityKey = $"{path}|{attribute}";
+                        if (!(source == "pyfa" && (ancillarySources.ContainsKey(authorityKey)
+                            || ishkurDrones.ContainsKey(authorityKey)))
+                            && !(source == "legacy" && fittingCpuSources.ContainsKey(authorityKey))) gaps++;
                         continue;
                     }
                     var target = q.Moved.TryGetValue(path, out var m) && m.TryGetValue(attribute, out var to)
@@ -115,6 +132,18 @@ internal sealed partial class Comparer(StaticData data, Tolerance tolerance, Has
             if (ancillarySources.ContainsKey(key))
             {
                 JudgeAncillaryArmorSource(cluster, path, values, actual, missingKind, target,
+                    mismatches, adjudications, agreement, ref gaps);
+                continue;
+            }
+            if (ishkurDrones.ContainsKey(key))
+            {
+                JudgeIshkurShield(cluster, path, values, actual, missingKind, target,
+                    mismatches, adjudications, agreement, ref gaps);
+                continue;
+            }
+            if (fittingCpuSources.ContainsKey(key))
+            {
+                JudgeMediumLauncherCpu(cluster, path, values, actual, missingKind, target,
                     mismatches, adjudications, agreement, ref gaps);
                 continue;
             }

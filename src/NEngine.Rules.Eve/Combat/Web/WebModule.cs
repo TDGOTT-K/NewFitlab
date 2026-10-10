@@ -1,4 +1,4 @@
-using NEngine.Kernel.Attributes;
+using NEngine.Rules.Eve.Combat.Fitted;
 using NEngine.Kernel.Runtime;
 using NEngine.Rules.Eve.Combat.Capacitor;
 using NEngine.Rules.Eve.Combat.Cycles;
@@ -18,8 +18,7 @@ internal enum WebEvent { Activate = 1, Expire, Stop }
 internal sealed class WebModule(CombatDefinition definition) : ISimulationModule
 {
     private TableWriter<WebRow> rows = null!;
-    private AttributeTableWriter attributes = null!;
-    private TableWriter<DynamicModifierHandle> handles = null!;
+    private FittedCommands attributes = null!;
     private CapacitorApi capacitor = null!;
     private CapacitorCommands payments = null!;
     private TargetingApi targeting = null!;
@@ -28,20 +27,10 @@ internal sealed class WebModule(CombatDefinition definition) : ISimulationModule
     public void Initialize(ModuleContext context)
     {
         rows = context.CreateTable(new WebCodec());
-        attributes = context.CreateAttributeTable();
-        handles = context.CreateTable(new WebHandleCodec());
         var hasWeb = false;
         for (var m = 0; m < definition.Modules.Length; m++)
             hasWeb |= definition.Modules[m].Kind == ModuleKind.StasisWeb;
         if (!hasWeb) return;
-        for (var s = 0; s < definition.Ships.Length; s++)
-        {
-            var ship = definition.Ship(s);
-            var receiver = definition.Ships[s].WebReceiver!;
-            attributes.Attach(ship, receiver.Program);
-            handles.Write(ship, attributes.AddDynamic(ship, receiver.SpeedSlot, "stasis-web/37",
-                ModifierOperation.PostPercent, true, 2, 0));
-        }
         for (var m = 0; m < definition.Modules.Length; m++)
         {
             ref readonly var module = ref definition.Modules[m];
@@ -50,11 +39,12 @@ internal sealed class WebModule(CombatDefinition definition) : ISimulationModule
             var timer = context.ScheduleTimer(ModuleCycle.Activation(context.Id, entity, 0, (int)WebEvent.Activate));
             rows.Write(entity, new(true, 0, -1, 0, -1, -1, false, timer, default));
         }
-        context.Publish(new WebApi(definition, rows.View, context.ReadAttributes(context.Id, 1)));
+        context.Publish(new WebApi(rows.View));
     }
 
     public void Bind(ModuleContext context)
     {
+        attributes = FittedCommands.Bind(context, definition);
         capacitor = context.Api<CapacitorApi>(EveModules.Id(EveModule.Capacitor));
         payments = CapacitorCommands.Bind(context);
         targeting = context.Api<TargetingApi>(EveModules.Id(EveModule.Targeting));
@@ -79,7 +69,7 @@ internal sealed class WebModule(CombatDefinition definition) : ISimulationModule
         // A paid refresh precedes the previous cycle's expiry. That historical end must not clear the new web.
         if (stop || row.ExpiresAtUs <= context.TimeUs)
         {
-            Change(module.Target, 0);
+            attributes.SetEffect(entity, 0);
             row = rows.Read(entity);
             rows.Write(entity, row with { EffectActive = false, Expiry = default });
         }
@@ -119,13 +109,7 @@ internal sealed class WebModule(CombatDefinition definition) : ISimulationModule
             ReadyAtUs = ready, RetryAtUs = -1, Activations = row.Activations + 1, StartedAtUs = now,
             ExpiresAtUs = ready, EffectActive = true, Activation = next, Expiry = expiry,
         });
-        Change(module.Target, module.WebPercent.Value);
-    }
-
-    private void Change(int target, double percent)
-    {
-        var ship = definition.Ship(target);
-        attributes.SetDynamicValue(ship, handles.Read(ship), percent);
+        attributes.SetEffect(entity, module.WebPercent.Value);
     }
 
     public void Apply(in DeferredCommand command, ModuleContext context) { }

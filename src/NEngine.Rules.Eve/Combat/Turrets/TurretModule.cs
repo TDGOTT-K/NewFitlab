@@ -5,6 +5,7 @@ using NEngine.Rules.Eve.Combat.Defense;
 using NEngine.Rules.Eve.Combat.Space;
 using NEngine.Rules.Eve.Combat.Targeting;
 using NEngine.Rules.Eve.Combat.Missiles;
+using NEngine.Rules.Eve.Combat.Fitted;
 
 namespace NEngine.Rules.Eve.Combat.Turrets;
 
@@ -60,6 +61,7 @@ internal sealed partial class TurretModule(CombatDefinition definition) : ISimul
     private DefenseApi defense = null!;
     private SpaceApi space = null!;
     private TargetingApi targeting = null!;
+    private FittedApi fitted = null!;
     private CapacitorCommands capacitorCommands = null!;
     private DefenseCommands defenseCommands = null!;
     private MissileCommands? missileCommands;
@@ -84,6 +86,7 @@ internal sealed partial class TurretModule(CombatDefinition definition) : ISimul
 
     public void Bind(ModuleContext context)
     {
+        fitted = context.Api<FittedApi>(EveModules.Id(EveModule.Fitted));
         capacitor = context.Api<CapacitorApi>(EveModules.Id(EveModule.Capacitor));
         defense = context.Api<DefenseApi>(EveModules.Id(EveModule.Defense));
         space = context.Api<SpaceApi>(EveModules.Id(EveModule.Space));

@@ -41,7 +41,7 @@ public sealed class DroneCombatTests
         var snapshot = sim.Capture();
         sim.AdvanceTo(40000000);
         var hash = sim.StateHash();
-        Assert.Equal("7A1201C8F75EEF2543B1962306DB69D0A191B1BD9FE541AF534D4940AE58E051", hash);
+        Assert.Equal("87E6A92F3B9EB0A5337261F56A21879AFA41C2098CA4CACC7979E1EAEDDB23F4", hash);
         var events = sim.DrainEvents();
         sim.Restore(snapshot);
         sim.AdvanceTo(40000000);
@@ -169,7 +169,7 @@ public sealed class DroneCombatTests
         Assert.Equal(100, result.Value.Definition.Drones[0].Parameters.DockSpeed);
         var sim = new Simulation(result.Value!.Simulation);
         sim.AdvanceTo(40000000);
-        Assert.Equal("7A1201C8F75EEF2543B1962306DB69D0A191B1BD9FE541AF534D4940AE58E051",
+        Assert.Equal("87E6A92F3B9EB0A5337261F56A21879AFA41C2098CA4CACC7979E1EAEDDB23F4",
             sim.StateHash());
         var baseline = new Simulation(CombatAdmission.Compile(scenario.Input.Scenario(Shared.Data)).Value!.Simulation);
         baseline.AdvanceTo(40000000);

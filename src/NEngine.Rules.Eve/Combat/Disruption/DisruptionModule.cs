@@ -1,5 +1,5 @@
-using NEngine.Kernel.Attributes;
 using NEngine.Kernel.Runtime;
+using NEngine.Rules.Eve.Combat.Fitted;
 using NEngine.Rules.Eve.Combat.Capacitor;
 using NEngine.Rules.Eve.Combat.Cycles;
 using NEngine.Rules.Eve.Combat.Space;
@@ -18,8 +18,7 @@ internal enum DisruptionEvent { Activate = 1, Expire, Stop }
 internal sealed class DisruptionModule(CombatDefinition definition) : ISimulationModule
 {
     private TableWriter<DisruptionRow> rows = null!;
-    private AttributeTableWriter attributes = null!;
-    private TableWriter<DisruptionHandles> handles = null!;
+    private FittedCommands attributes = null!;
     private CapacitorApi capacitor = null!;
     private CapacitorCommands payments = null!;
     private TargetingApi targeting = null!;
@@ -28,31 +27,21 @@ internal sealed class DisruptionModule(CombatDefinition definition) : ISimulatio
     public void Initialize(ModuleContext context)
     {
         rows = context.CreateTable(new DisruptionCodec());
-        attributes = context.CreateAttributeTable();
-        handles = context.CreateTable(new DisruptionHandleCodec());
         for (var m = 0; m < definition.Modules.Length; m++)
         {
             ref readonly var module = ref definition.Modules[m];
             var entity = definition.Module(m);
-            if (module.TurretSlots is { } slots)
-            {
-                var ship = definition.Ship(module.Ship);
-                attributes.Attach(ship, definition.Ships[module.Ship].DisruptionFit!.Program!);
-                DynamicModifierHandle Add(int slot, string id) => attributes.AddDynamic(ship, slot, id,
-                    ModifierOperation.PostPercent, true, 2, 0);
-                handles.Write(entity, new(Add(slots.Tracking, "tracking-disruption/160"),
-                    Add(slots.Optimal, "tracking-disruption/54"), Add(slots.Falloff, "tracking-disruption/158")));
-            }
             if (module.Kind != ModuleKind.TrackingDisruption) continue;
             var timer = module.Active ? context.ScheduleTimer(ModuleCycle.Activation(context.Id, entity, 0,
                 (int)DisruptionEvent.Activate)) : default;
             rows.Write(entity, new(module.Active, 0, -1, 0, -1, false, timer, default));
         }
-        context.Publish(new DisruptionApi(definition, rows.View, context.ReadAttributes(context.Id, 1)));
+        context.Publish(new DisruptionApi(rows.View));
     }
 
     public void Bind(ModuleContext context)
     {
+        attributes = FittedCommands.Bind(context, definition);
         capacitor = context.Api<CapacitorApi>(EveModules.Id(EveModule.Capacitor));
         payments = CapacitorCommands.Bind(context);
         targeting = context.Api<TargetingApi>(EveModules.Id(EveModule.Targeting));
@@ -75,7 +64,7 @@ internal sealed class DisruptionModule(CombatDefinition definition) : ISimulatio
         }
         if ((DisruptionEvent)item.Data.Code == DisruptionEvent.Stop || row.ExpiresAtUs <= context.TimeUs)
         {
-            Change(module.Target, 0, 0, 0);
+            attributes.SetEffect(entity, 0, 0, 0);
             row = rows.Read(entity);
             rows.Write(entity, row with { EffectActive = false, Expiry = default });
         }
@@ -123,21 +112,7 @@ internal sealed class DisruptionModule(CombatDefinition definition) : ISimulatio
             ReadyAtUs = ready, RetryAtUs = -1, Activations = row.Activations + 1,
             ExpiresAtUs = ready, EffectActive = true, Activation = next, Expiry = expiry,
         });
-        Change(module.Target, p.Tracking, p.Optimal, p.Falloff);
-    }
-
-    private void Change(int target, double tracking, double optimal, double falloff)
-    {
-        for (var m = 0; m < definition.Modules.Length; m++)
-        {
-            ref readonly var module = ref definition.Modules[m];
-            if (module.Ship != target || module.TurretSlots is null) continue;
-            var h = handles.Read(definition.Module(m));
-            var ship = definition.Ship(target);
-            attributes.SetDynamicValue(ship, h.Tracking, tracking);
-            attributes.SetDynamicValue(ship, h.Optimal, optimal);
-            attributes.SetDynamicValue(ship, h.Falloff, falloff);
-        }
+        attributes.SetEffect(entity, p.Tracking, p.Optimal, p.Falloff);
     }
 
     public void Apply(in DeferredCommand command, ModuleContext context) { }

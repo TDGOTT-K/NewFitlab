@@ -19,6 +19,7 @@ using NEngine.Rules.Eve.Combat.Disruption;
 using NEngine.Rules.Eve.Combat.Web;
 using NEngine.Rules.Eve.Combat.Painter;
 using NEngine.Rules.Eve.Combat.Warp;
+using NEngine.Rules.Eve.Combat.Fitted;
 
 namespace NEngine.Host;
 
@@ -39,6 +40,7 @@ public static class CombatCaseRunner
         var repairs = simulation.Api<RepairApi>(EveModules.Id(EveModule.Repairs));
         var drones = definition.HasDrones ? simulation.Api<DroneApi>(EveModules.Id(EveModule.Drones)) : null;
         var space = simulation.Api<SpaceApi>(EveModules.Id(EveModule.Space));
+        var fitted = simulation.Api<FittedApi>(EveModules.Id(EveModule.Fitted));
         var targeting = simulation.Api<TargetingApi>(EveModules.Id(EveModule.Targeting));
         var neutralizers = scenario.SchemaVersion == 6
             ? simulation.Api<NeutralizerApi>(EveModules.Id(EveModule.Neutralizers)) : null;
@@ -64,7 +66,7 @@ public static class CombatCaseRunner
                 var kind = ((EveEvent)e.Code).ToString();
                 eventCounts[kind] = eventCounts.GetValueOrDefault(kind) + 1;
                 if (scenario.SchemaVersion == 2 && e.Code == (int)EveEvent.TurretResolved)
-                    CombatShotObservations.Project(definition, e, shotCounts, result);
+                    CombatShotObservations.Project(definition, fitted, e, shotCounts, result);
             }
             var prefix = time.ToString(System.Globalization.CultureInfo.InvariantCulture) + "/";
             CombatEventObservations.Project(eventKinds, prefix, eventCounts, result);
@@ -80,16 +82,16 @@ public static class CombatCaseRunner
                 if (painter is not null)
                 {
                     result[path + "painter/fittedSignature"] = definition.Ships[i].SignatureRadius;
-                    result[path + "painter/signature"] = painter.Signature(ship);
-                    result[path + "painter/nativeSignature"] = painter.Signature(ship);
+                    result[path + "painter/signature"] = fitted.Signature(ship);
+                    result[path + "painter/nativeSignature"] = fitted.Signature(ship);
                 }
                 if (web is not null)
                 {
-                    result[path + "web/fittedMaxSpeed"] = definition.Ships[i].WebReceiver!.FittedMaxSpeed;
-                    result[path + "web/maxSpeed"] = web.MaxSpeed(ship);
-                    result[path + "web/nativeMaxSpeed"] = web.MaxSpeed(ship);
+                    result[path + "web/fittedMaxSpeed"] = definition.Ships[i].FittedMaxSpeed;
+                    result[path + "web/maxSpeed"] = fitted.MaxSpeed(ship);
+                    result[path + "web/nativeMaxSpeed"] = fitted.MaxSpeed(ship);
                 }
-                if (warp is not null) result[path + "warp/status"] = warp.Status(ship);
+                if (warp is not null) result[path + "warp/status"] = fitted.WarpStatus(ship);
                 if (scenario.SchemaVersion is 5 or 9 or 10)
                 {
                     result[path + "destroyed"] = defense.InSpace(ship) ? 0 : 1;
@@ -105,12 +107,12 @@ public static class CombatCaseRunner
                 }
                 if (damp is not null)
                 {
-                    result[path + "lockRange"] = damp.LockRange(ship);
-                    result[path + "scanResolution"] = damp.ScanResolution(ship);
-                    result[path + "dampMultiplier"] = definition.Ships[i].DampReceiver!.Multiplier;
-                    result[path + "lockDurationSeconds"] = damp.LockDurationSeconds(ship);
+                    result[path + "lockRange"] = fitted.LockRange(ship);
+                    result[path + "scanResolution"] = fitted.ScanResolution(ship);
+                    result[path + "dampMultiplier"] = definition.Ships[i].DampMultiplier;
+                    result[path + "lockDurationSeconds"] = fitted.LockDurationSeconds(ship, definition.Ship(1 - i));
                     result[path + "lockAllowed"] =
-                        space.Distance(ship, definition.Ship(1 - i)) <= damp.LockRange(ship) ? 1 : 0;
+                        space.Distance(ship, definition.Ship(1 - i)) <= fitted.LockRange(ship) ? 1 : 0;
                 }
             }
             for (var i = 0; i < definition.Drones.Length; i++)
@@ -151,9 +153,9 @@ public static class CombatCaseRunner
                         result[path + "active"] = row.Active ? 1 : 0;
                         result[path + "retryAtUs"] = row.RetryAtUs;
                         var turret = prefix + "ships/" + definition.Name(source) + "/turrets/" + module.Id + "/";
-                        result[turret + "tracking"] = disruption.Attribute(entity, module.TurretSlots!.Tracking);
-                        result[turret + "optimal"] = disruption.Attribute(entity, module.TurretSlots.Optimal);
-                        result[turret + "falloff"] = disruption.Attribute(entity, module.TurretSlots.Falloff);
+                        result[turret + "tracking"] = fitted.Tracking(entity);
+                        result[turret + "optimal"] = fitted.Optimal(entity);
+                        result[turret + "falloff"] = fitted.Falloff(entity);
                     }
                     if (scenario.SchemaVersion == 5)
                     {

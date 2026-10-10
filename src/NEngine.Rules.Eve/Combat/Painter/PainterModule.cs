@@ -1,5 +1,4 @@
-using NEngine.Dogma.Fit;
-using NEngine.Kernel.Attributes;
+using NEngine.Rules.Eve.Combat.Fitted;
 using NEngine.Kernel.Runtime;
 using NEngine.Rules.Eve.Combat.Capacitor;
 using NEngine.Rules.Eve.Combat.Cycles;
@@ -19,8 +18,7 @@ internal enum PainterEvent { Activate = 1, Expire, Stop }
 internal sealed class PainterModule(CombatDefinition definition) : ISimulationModule
 {
     private TableWriter<PainterRow> rows = null!;
-    private AttributeTableWriter attributes = null!;
-    private TableWriter<DynamicModifierHandle> handles = null!;
+    private FittedCommands attributes = null!;
     private CapacitorApi capacitor = null!;
     private CapacitorCommands payments = null!;
     private TargetingApi targeting = null!;
@@ -29,16 +27,6 @@ internal sealed class PainterModule(CombatDefinition definition) : ISimulationMo
     public void Initialize(ModuleContext context)
     {
         rows = context.CreateTable(new PainterCodec());
-        attributes = context.CreateAttributeTable();
-        handles = context.CreateTable(new PainterHandleCodec());
-        for (var s = 0; s < definition.Ships.Length; s++)
-        {
-            var ship = definition.Ship(s);
-            var receiver = definition.Ships[s].PainterReceiver!;
-            attributes.Attach(ship, receiver.Program);
-            handles.Write(ship, attributes.AddDynamic(ship, receiver.SignatureSlot, "target-painter/552",
-                ModifierOperation.PostPercent, true, StackingRules.Group(ModifierOperation.PostPercent), 0));
-        }
         for (var m = 0; m < definition.Modules.Length; m++)
         {
             ref readonly var module = ref definition.Modules[m];
@@ -48,11 +36,12 @@ internal sealed class PainterModule(CombatDefinition definition) : ISimulationMo
                 (int)PainterEvent.Activate));
             rows.Write(entity, new(true, 0, -1, 0, -1, -1, false, timer, default));
         }
-        context.Publish(new PainterApi(definition, rows.View, context.ReadAttributes(context.Id, 1)));
+        context.Publish(new PainterApi(rows.View));
     }
 
     public void Bind(ModuleContext context)
     {
+        attributes = FittedCommands.Bind(context, definition);
         capacitor = context.Api<CapacitorApi>(EveModules.Id(EveModule.Capacitor));
         payments = CapacitorCommands.Bind(context);
         targeting = context.Api<TargetingApi>(EveModules.Id(EveModule.Targeting));
@@ -77,7 +66,7 @@ internal sealed class PainterModule(CombatDefinition definition) : ISimulationMo
         // Refresh precedes the old cycle's expiry; that historical end must not clear the new effect.
         if (stop || row.ExpiresAtUs <= context.TimeUs)
         {
-            Change(module.Target, 0);
+            attributes.SetEffect(entity, 0);
             row = rows.Read(entity);
             rows.Write(entity, row with { EffectActive = false, Expiry = default });
         }
@@ -117,13 +106,7 @@ internal sealed class PainterModule(CombatDefinition definition) : ISimulationMo
             ReadyAtUs = ready, RetryAtUs = -1, Activations = row.Activations + 1, StartedAtUs = now,
             ExpiresAtUs = ready, EffectActive = true, Activation = next, Expiry = expiry,
         });
-        Change(module.Target, module.PainterPercent.Value);
-    }
-
-    private void Change(int target, double percent)
-    {
-        var ship = definition.Ship(target);
-        attributes.SetDynamicValue(ship, handles.Read(ship), percent);
+        attributes.SetEffect(entity, module.PainterPercent.Value);
     }
 
     public void Apply(in DeferredCommand command, ModuleContext context) { }

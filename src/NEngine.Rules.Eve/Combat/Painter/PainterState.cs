@@ -1,9 +1,6 @@
-using NEngine.Kernel.Attributes;
 using NEngine.Kernel.Runtime;
 
 namespace NEngine.Rules.Eve.Combat.Painter;
-
-public sealed record PainterReceiver(AttributeProgram Program, int SignatureSlot);
 
 public readonly record struct PainterRow(bool Active, long ReadyAtUs, long RetryAtUs, long Activations,
     long StartedAtUs, long ExpiresAtUs, bool EffectActive, TimerHandle Activation, TimerHandle Expiry);
@@ -20,17 +17,7 @@ internal sealed class PainterCodec : IRowCodec<PainterRow>
     }
 }
 
-internal sealed class PainterHandleCodec : IRowCodec<DynamicModifierHandle>
-{
-    public void Write(StateWriter writer, in DynamicModifierHandle row)
-    {
-        writer.Int32(row.Index); writer.Int64(row.Generation);
-    }
-}
-
-public sealed class PainterApi(CombatDefinition definition, ITableView<PainterRow> rows, IAttributeView attributes)
+public sealed class PainterApi(ITableView<PainterRow> rows)
 {
     public PainterRow Read(EntityId module) => rows.Read(module);
-    public double Signature(EntityId ship) =>
-        attributes.Get(ship, definition.Ships[definition.ShipOrdinal(ship)].PainterReceiver!.SignatureSlot);
 }

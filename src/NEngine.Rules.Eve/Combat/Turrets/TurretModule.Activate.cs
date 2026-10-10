@@ -52,7 +52,7 @@ internal sealed partial class TurretModule
             missileCommands!.Launch(ship, target, entity, activation);
         else
         {
-            var shot = Shoot(module, ship, target, activations, row.Target);
+            var shot = Shoot(entity, module, ship, target, activations, row.Target);
             var reason = shot.Wrecking ? EveReason.Wrecking : shot.Hit ? EveReason.Hit : EveReason.Miss;
             context.Emit((int)EveEvent.TurretResolved, ship, target, entity, shot.Applied, activation, (int)reason);
             if (shot.Hit)
@@ -73,15 +73,15 @@ internal sealed partial class TurretModule
             ? EveReason.CoincidentGeometry : EveReason.None;
     }
 
-    private TurretShot Shoot(in FittedModule module, EntityId ship, EntityId target, long activations,
+    private TurretShot Shoot(EntityId entity, in FittedModule module, EntityId ship, EntityId target, long activations,
         int targetOrdinal)
     {
         var source = space.Read(ship);
         var victim = space.Read(target);
         var angular = TurretMath.Angular(source.Position, source.Velocity, victim.Position, victim.Velocity,
             out var distance);
-        var chance = TurretMath.Chance(distance, angular, definition.Body(target.Index).SignatureRadius,
-            module.Range, module.Tracking, module.SignatureResolution, module.Falloff);
+        var chance = TurretMath.Chance(distance, angular, fitted.Signature(target),
+            fitted.Optimal(entity), fitted.Tracking(entity), module.SignatureResolution, fitted.Falloff(entity));
         var sample = module.TargetSamples is null ? module.HitSample! : module.TargetSamples[targetOrdinal];
         return TurretMath.Roll(chance, sample.Sample(activations), module.Damage);
     }

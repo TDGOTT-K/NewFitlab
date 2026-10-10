@@ -4,6 +4,7 @@ using NEngine.Kernel.Runtime;
 using NEngine.Rules.Eve.Combat;
 using NEngine.Rules.Eve.Combat.Admission;
 using NEngine.Rules.Eve.Combat.Damp;
+using NEngine.Rules.Eve.Combat.Fitted;
 using NEngine.Rules.Eve.Combat.Targeting;
 using Xunit;
 
@@ -29,7 +30,7 @@ public sealed class DampCombatTests
         var snapshot = sim.Capture();
         sim.AdvanceTo(40000000);
         var hash = sim.StateHash();
-        Assert.Equal("CC2E93C74FE7BBFC36834135C5111EA376C889AE27E2408C6B2B0940FB466F28", hash);
+        Assert.Equal("FAE682422D5F1FFBF0E6F240A675B8256AC8245671D49BA28A3ABDD852C1C6BA", hash);
         var events = sim.DrainEvents();
         sim.Restore(snapshot);
         sim.AdvanceTo(40000000);
@@ -49,16 +50,17 @@ public sealed class DampCombatTests
         var sim = new Simulation(session.Simulation);
         var definition = session.Definition;
         var api = sim.Api<DampApi>(EveModules.Id(EveModule.Damp));
+        var fitted = sim.Api<FittedApi>(EveModules.Id(EveModule.Fitted));
         var locks = sim.Api<TargetingApi>(EveModules.Id(EveModule.Targeting));
         var source = definition.Ship(0);
         var target = definition.Ship(1);
         sim.AdvanceTo(0);
         Assert.Equal(10000000, api.Read(definition.Module(0)).RetryAtUs);
-        Assert.Equal(36562.5, api.LockRange(target));
+        Assert.Equal(36562.5, fitted.LockRange(target));
         Assert.True(locks.Contains(target, source));
         sim.AdvanceTo(10000000);
-        Assert.Equal(26947.705078125, api.LockRange(target));
-        Assert.Equal(699.2583984375, api.ScanResolution(target), 10);
+        Assert.Equal(26947.705078125, fitted.LockRange(target));
+        Assert.Equal(699.2583984375, fitted.ScanResolution(target), 10);
         Assert.False(locks.Contains(target, source));
         Assert.Equal(EveReason.OutOfRange, locks.Failure(target, source));
         sim.AdvanceTo(20000000);
@@ -66,8 +68,8 @@ public sealed class DampCombatTests
         Assert.True(api.Read(definition.Module(0)).EffectActive);
         sim.AdvanceTo(25000000);
         Assert.False(api.Read(definition.Module(0)).Active || api.Read(definition.Module(0)).EffectActive);
-        Assert.Equal(36562.5, api.LockRange(target));
-        Assert.Equal(948.75, api.ScanResolution(target), 10);
+        Assert.Equal(36562.5, fitted.LockRange(target));
+        Assert.Equal(948.75, fitted.ScanResolution(target), 10);
         Assert.Equal(EveReason.TargetNotLocked, locks.Failure(target, source));
     }
 

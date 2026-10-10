@@ -1,4 +1,3 @@
-using NEngine.Kernel.Attributes;
 using NEngine.Kernel.Runtime;
 
 namespace NEngine.Rules.Eve.Combat.Disruption;
@@ -17,24 +16,7 @@ internal sealed class DisruptionCodec : IRowCodec<DisruptionRow>
     }
 }
 
-internal readonly record struct DisruptionHandles(DynamicModifierHandle Tracking, DynamicModifierHandle Optimal,
-    DynamicModifierHandle Falloff);
-
-internal sealed class DisruptionHandleCodec : IRowCodec<DisruptionHandles>
-{
-    public void Write(StateWriter writer, in DisruptionHandles row)
-    {
-        writer.Int32(row.Tracking.Index); writer.Int64(row.Tracking.Generation);
-        writer.Int32(row.Optimal.Index); writer.Int64(row.Optimal.Generation);
-        writer.Int32(row.Falloff.Index); writer.Int64(row.Falloff.Generation);
-    }
-}
-
-public sealed class DisruptionApi(CombatDefinition definition, ITableView<DisruptionRow> rows,
-    IAttributeView attributes)
+public sealed class DisruptionApi(ITableView<DisruptionRow> rows)
 {
     public DisruptionRow Read(EntityId entity) => rows.Read(entity);
-
-    public double Attribute(EntityId turret, int slot) =>
-        attributes.Get(definition.Ship(definition.ModuleOf(turret).Ship), slot);
 }

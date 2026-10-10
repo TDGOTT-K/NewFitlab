@@ -1,25 +1,14 @@
 using NEngine.Kernel.Attributes;
 using NEngine.Kernel.Determinism;
 using NEngine.Kernel.Runtime;
+using NEngine.Rules.Eve.Combat.Fitted;
 
 namespace NEngine.Rules.Eve.Combat.Space;
 
-/// <summary>Admitted immutable fitting program and its resolved hull motion slots.</summary>
-public sealed class MotionDefinition
-{
-    internal MotionDefinition(AttributeProgram program, int speedSlot, int inertiaSlot, int massSlot, Vec3 thrust)
-    {
-        Program = program; SpeedSlot = speedSlot; InertiaSlot = inertiaSlot; MassSlot = massSlot; Thrust = thrust;
-    }
+/// <summary>Admitted motion intent; capability slots and program belong to the fitted owner.</summary>
+public sealed record MotionDefinition(Vec3 Thrust);
 
-    public AttributeProgram Program { get; }
-    public int SpeedSlot { get; }
-    public int InertiaSlot { get; }
-    public int MassSlot { get; }
-    public Vec3 Thrust { get; }
-}
-
-/// <summary>Motion control and integration anchor, registered beside the kinematic and attribute tables.</summary>
+/// <summary>Motion control and integration anchor, registered beside the kinematic table.</summary>
 public readonly record struct MotionRow(Vec3 Thrust, long AnchorUs);
 
 internal sealed class MotionCodec : IRowCodec<MotionRow>
@@ -55,12 +44,6 @@ internal static class Motion
     private static bool Finite(Vec3 v) => double.IsFinite(v.X) && double.IsFinite(v.Y) && double.IsFinite(v.Z);
 }
 
-/// <summary>Read settled fitting attributes; callers never receive the attribute writer.</summary>
-public sealed class MotionApi(IAttributeView attributes)
-{
-    public double Attribute(EntityId ship, int slot) => attributes.Get(ship, slot);
-}
-
 internal enum SpaceCommand { Thrust = 1, BaseAttribute, Position, Velocity }
 
 /// <summary>Commands from trusted rules consuming admitted ships, slots and finite control values.
@@ -73,7 +56,7 @@ public sealed class SpaceCommands
 
     public static SpaceCommands Bind(ModuleContext producer)
     {
-        _ = producer.Api<MotionApi>(EveModules.Id(EveModule.Space));
+        _ = producer.Api<FittedApi>(EveModules.Id(EveModule.Fitted));
         return new(producer);
     }
 

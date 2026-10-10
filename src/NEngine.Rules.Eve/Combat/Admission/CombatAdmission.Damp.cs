@@ -72,9 +72,4 @@ public static partial class CombatAdmission
         return count == 1 ? CombatAdmissionError.None : CombatAdmissionError.Value;
     }
 
-    private static DampReceiver DampReceiverOf(CompiledFit fit)
-    {
-        var hull = fit.Evaluate().Items["ship"];
-        return new(fit.Program!, fit.Slots[new(1, 76)], fit.Slots[new(1, 564)], hull[2112], hull[552]);
-    }
 }
