@@ -16,7 +16,9 @@
 
 - `id`：文件名，只用小写字母、数字和连字符。
 - `eft`：标准 EFT 文本，Pyfa、旧引擎和新引擎都从它导入。
-- `skills`：现在只有 `all5`（全部技能 5 级）。以后加具体技能档案时再扩展。
+- `skills`：`all5`（全部技能 5 级），或 `{ "default": 5, "levels": { "3328": 0 } }`。
+  `levels` 以技能类型 ID 为键覆盖默认等级；默认和显式等级均为 0–5。三方读取同一档案，
+  零级不代表省略该技能的每级加成缩放；技能不足仍照常警告和计算。不改变公共 CLI/MCP 输入协议。
 - `states`：可选；未写的模块默认 online，能激活的不自动激活。键是物品路径（见下）。
 - `droneActive`：可选；`{ "drone:0": 2 }` 指定该 EFT 无人机组中已放出的数量，默认 0。
   数量须在 0 到该组总数之间；超出最终角色放出上限或舰体带宽时报告装配问题，输出按 EFT 组顺序取可放出数量。
@@ -279,7 +281,9 @@ No earlier references, hashes, tolerances or allocation/performance gates change
   对比 Pyfa 与 SDE 3503375 的基础属性，包含质量、容量、体积、半径，尚未应用配装修饰。
   单边未显式写出的属性采用该数据源的属性默认值；连属性定义也不存在时写 null。
   同一类型在案例内去重，包含 EFT 货舱物品；没有差异时省略字段。
-- Pyfa 的角色没有独立属性字典，`items.char` 输出空对象；技能效果仍按内置 All 5 角色应用。
+- Pyfa 的角色没有独立属性字典，`items.char` 输出空对象；`all5` 用内置 All 5 角色，
+  显式档案用独立 `Character` 和原生 `getSkill(...).setLevel(..., ignoreRestrict=True)`，
+  不改写内置角色或上游效果，不因先修要求连带改写其他技能等级。
 - Pyfa 采集先运行 `tools/capture/pyfa/setup.ps1`，再用
   `.tools/pyfa-venv/Scripts/python.exe tools/capture/pyfa/capture.py --all`。
   setup 下载 Pyfa v2.68.0 到 `.tools/Pyfa-2.68.0/`，从 `data/source-lock.json` 下载并校验 SDE，
@@ -291,6 +295,12 @@ No earlier references, hashes, tolerances or allocation/performance gates change
   空 EFT 或缺少变异数据的案例失败，不生成参考；eos 原始错误日志保存在
   `.tools/pyfa-venv/capture-eos.log`，保留 Pyfa 对未实现效果使用空处理器的行为。
 - 文件由 `tools/capture/` 下的脚本生成，不手改。
+
+#310 技能档案对照由 `tools/capture/zero_skill_cases.py --capture` 生成；加 `--validate`
+只重采到临时目录并与已提交输入和双参考比对，不重写答案。可用 `--pyfa` / `--db` / `--sde`
+指定锁定环境。十例涵盖 Ishkur 和普通 Rifter 的 0/1/2/5 级，以及默认 0 的显式 0/5 覆盖；
+Pyfa 原样源码归档及解压树均经校验，legacy CLI 从冻结提交重新构建，原始 CLI 输出保留在
+采集器打印的 `artifacts/s2-legacy-*` 目录。既有 All5 输入和参考不重采。
 
 ## 统计量名称
 

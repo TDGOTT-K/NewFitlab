@@ -25,6 +25,9 @@ defense_modes = modes.defense_modes
 spec = importlib.util.spec_from_file_location("legacy_locking", Path(__file__).with_name("locking.py"))
 locking = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(locking)
+spec = importlib.util.spec_from_file_location("legacy_skills", Path(__file__).with_name("skills.py"))
+profiles = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(profiles)
 ROOT = Path(__file__).resolve().parents[3]
 LEGACY = Path("D:/AI/GPT6/N号引擎-维护-0.201-r45")
 FROZEN_COMMIT = "53ac75391ce1673a2fb591e676a351d10ef51c26"
@@ -141,10 +144,7 @@ def paths(fit, racks):
 
 def capture(case_path, args, cli, dotnet, env, work, generator, source_tables):
     case = read(case_path)
-    if not isinstance(case.get("eft"), str) or not case["eft"].strip():
-        raise ValueError("NO_EFT: case EFT is null or empty")
-    if case["skills"] != "all5" or case["id"] != case_path.stem:
-        raise ValueError("CASE_FORMAT: expected filename id and all5 skills")
+    profiles.validate_case(case, case_path)
     directory = work / case["id"]
     directory.mkdir()
     text = directory / "source.eft"
@@ -172,7 +172,7 @@ def capture(case_path, args, cli, dotnet, env, work, generator, source_tables):
         raise ValueError("EFT_REJECTED: " + json.dumps(imported["issues"], ensure_ascii=False))
     skills, racks, turrets, launchers, repairs, categories = source_tables
     fit = imported["fit"]
-    fit["skills"] = skills
+    fit["skills"] = profiles.expand(case["skills"], skills)
     if fit["shipTypeId"] in args.tactical_modes:
         fit["tacticalModeTypeId"] = args.tactical_modes[fit["shipTypeId"]]
     if args.cargo_capacity:
