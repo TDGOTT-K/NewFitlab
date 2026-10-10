@@ -18,6 +18,7 @@ public static partial class CombatAdmission
         if ((m.Kind == ModuleKind.Missile) != (m.Missile is not null)) return CombatAdmissionError.Value;
         if ((m.Kind == ModuleKind.Neutralizer) != (m.Neutralizer is not null)) return CombatAdmissionError.Value;
         if ((m.Kind == ModuleKind.Nos) != (m.Nos is not null)) return CombatAdmissionError.Value;
+        if ((m.Kind == ModuleKind.Injection) != (m.Injection is not null)) return CombatAdmissionError.Value;
         if (m.Missile is { } flight && (!Positive(flight.MaxVelocity) || !Positive(flight.FlightSeconds)
             || flight.FlightSeconds < 0.000001 || flight.FlightSeconds > 3600
             || !Positive(flight.Mass) || !Positive(flight.Agility)
@@ -59,9 +60,17 @@ public static partial class CombatAdmission
                 || m.Range + 3 * m.Nos.Falloff > 1e9 || m.Ammo != 0 || m.AmmoPerActivation != 0)
                 return CombatAdmissionError.Value;
         }
+        else if (m.Kind == ModuleKind.Injection)
+        {
+            if (m.Target is not null || !Positive(m.Injection!.Amount) || m.Injection.Amount > 1e9
+                || m.Ammo < 0 || m.Ammo > m.ReloadCapacity || m.ReloadCapacity is < 1 or > 100000
+                || m.AmmoPerActivation != 1 || m.AutomaticReload || m.ReloadReserve != 0
+                || m.CapacitorCost != 0 || m.Range != 0 || m.ReloadDurationUs <= 0)
+                return CombatAdmissionError.Ammunition;
+        }
         else if (m.Target is not null || !Positive(m.RepairAmount) || m.Ammo != 0 || m.AmmoPerActivation != 0)
             return CombatAdmissionError.Value;
-        var key = m.Kind is ModuleKind.LocalRepair or ModuleKind.Neutralizer or ModuleKind.Nos
+        var key = m.Kind is ModuleKind.LocalRepair or ModuleKind.Neutralizer or ModuleKind.Nos or ModuleKind.Injection
             ? null : SampleKeyCompiler.Compile([
             new("domain", Text: m.Kind == ModuleKind.Turret ? TurretSampleDomain : "missile-lifetime-v1"),
             new("seed", Unsigned: seed), new("source", Text: shipId),
@@ -70,7 +79,8 @@ public static partial class CombatAdmission
         module = new FittedModule(m.Id, shipOrdinal, m.Kind, m.Active, target, m.Damage, m.CycleUs, m.Range,
             m.CapacitorCost, profile, m.Tracking, m.SignatureResolution, m.Falloff, m.Ammo, m.AmmoPerActivation,
             m.ReloadCapacity, m.ReloadDurationUs, m.AutomaticReload, m.ReloadReserve, m.RepairLayer, m.RepairAmount,
-            m.RepairAtEnd, key, m.Missile, droneOrdinal, Neutralizer: m.Neutralizer, Nos: m.Nos);
+            m.RepairAtEnd, key, m.Missile, droneOrdinal, Neutralizer: m.Neutralizer, Nos: m.Nos,
+            Injection: m.Injection);
         return CombatAdmissionError.None;
     }
 

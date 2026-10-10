@@ -11,6 +11,7 @@ using NEngine.Rules.Eve.Combat.Missiles;
 using NEngine.Rules.Eve.Combat.Drones;
 using NEngine.Rules.Eve.Combat.Neutralizers;
 using NEngine.Rules.Eve.Combat.Nos;
+using NEngine.Rules.Eve.Combat.Injection;
 
 namespace NEngine.Rules.Eve.Combat.Admission;
 
@@ -34,6 +35,8 @@ public static partial class CombatAdmission
         if (neutralizerError != CombatAdmissionError.None) return Reject(neutralizerError, "neutralizers");
         var nosError = NosModules(input, bodiesInput, out var nos);
         if (nosError != CombatAdmissionError.None) return Reject(nosError, "nos");
+        var injectionError = Injection(input, bodiesInput, out var injection);
+        if (injectionError != CombatAdmissionError.None) return Reject(injectionError, "injection");
         Array.Sort(bodiesInput, (a, b) => string.CompareOrdinal(a.Id, b.Id));
         var identities = new Dictionary<string, int>(StringComparer.Ordinal);
         for (var i = 0; i < bodiesInput.Length; i++)
@@ -91,14 +94,16 @@ public static partial class CombatAdmission
             new CapacitorFactory(combat), new DefenseFactory(combat), new SpaceFactory(combat),
             new TargetingFactory(combat), new TurretFactory(combat), new RepairFactory(combat),
         };
-        if (projectiles != 0 || combat.HasDrones || neutralizers || nos) factories.Add(new MissileFactory(combat));
-        if (combat.HasDrones || neutralizers || nos) factories.Add(new DroneFactory(combat));
+        if (projectiles != 0 || combat.HasDrones || neutralizers || nos || injection)
+            factories.Add(new MissileFactory(combat));
+        if (combat.HasDrones || neutralizers || nos || injection) factories.Add(new DroneFactory(combat));
         if (neutralizers) factories.Add(new NeutralizerFactory(combat));
-        if (nos)
+        if (nos || injection)
         {
             factories.Add(new NeutralizerFactory(combat));
             factories.Add(new NosFactory(combat));
         }
+        if (injection) factories.Add(new InjectionFactory(combat));
         // Each module has at most two pending queue events (activation plus reload or completion), plus one
         // damage batch per boundary; every boundary handles at most a few events per module.
         var capacity = combat.EntityCount + (int)projectiles;
