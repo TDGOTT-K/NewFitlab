@@ -78,6 +78,26 @@ multiplier 为实际伤害与标称伤害之比；所有值仍经 `JudgeStats` /
 `--case ID` 可重复指定，只采集指定场景；新增 C2 时不重写既有 C1 输入、参考或原始证据。
 重采所有场景可用 `python tools/capture/combat/capture.py --validate`。
 
+C5 uses `schemaVersion: 5` for one stationary three-hull conventional turret scenario.
+`input.commands` contains explicit `{timeUs,ship,module,target}` ActivateAbility intents at integer decision
+seconds, in input order. The collector controller submits these through existing frozen-engine APIs;
+it supplies no cleanup or numerical results. These inputs are a scripted switch, not autonomous targeting.
+The captured alpha/zeta attackers initially lock beta and each other. Beta fires back until hull destruction
+at 2.7 seconds: its ability stops and its outgoing/incoming locks disappear. Surviving weapons complete their
+paid cycle, fail at 4.05 seconds with TARGET_UNAVAILABLE, and stop; the six 8-second intents switch them to
+each other. Collection retains actual CommandAccepted responses and all raw events.
+Version 5 preserves base observations and adds ShipDestroyed/LockLost/CommandAccepted/CommandRejected counts,
+`ships/<id>/destroyed`, `ships/<id>/locks/<target>` and `modules/<ship>/<module>/active` plus
+`modules/<ship>/<module>/target/<target>` (1 only for an active reference, 0 otherwise).
+Legacy stopped abilities can retain a historical target string; this is not an active target observation.
+Runtime cancels the destroyed hull's queued weapon event, clears its target and locks, and stops passive
+recharge at death; surviving weapons retain the captured paid-cycle failure timing. Admission precompiles
+target-specific samples and intent events, with no allocation during destruction or switching.
+Capture only this case with `python tools/capture/combat/capture.py --case combat-destruction-retarget`;
+add `--validate` to reproduce without overwriting references. C1-C4 inputs, references and hashes stay fixed.
+This slice requires conventional turrets without automatic reload and excludes motion, repairs, drones,
+missiles and other gameplay. Public CLI/MCP and Kernel API contracts are unchanged.
+
 C3 uses `schemaVersion: 3`, with the #147 user/operator decisions cited in each case's `sources`.
 It preserves existing observations and adds missile event counts and launcher `missile/` observations:
 position x/y/z, speed, deterministic lifetime sample and selected lifetimeUs, sampled impact signature/speed,

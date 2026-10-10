@@ -5,7 +5,7 @@ using NEngine.Core.Data;
 using NEngine.Core.Dogma;
 using NEngine.Host;
 
-// Adapter links the unchanged frozen assembly; only seeds explicit initial locks and active modules.
+// Adapter links the unchanged frozen assembly; seeds initial state and submits explicit scenario intents.
 var request = Wire.Read<EveBattleRequest>(args[1]);
 var world = WorldFactory.Create(EveBattleAssembler.Create(new SdeStore(args[0]), request).Scenario);
 using var seed = JsonDocument.Parse(File.ReadAllText(args[2]));
@@ -25,7 +25,7 @@ foreach (var s in world.Ships)
     foreach (var a in s.Abilities)
     {
         a.Active = true;
-        a.TargetId = a.Repair is not null ? s.Id : targets.Single();
+        a.TargetId = a.Repair is not null ? s.Id : version == 5 ? targets[0] : targets.Single();
     }
 }
 object V(Vec3 v) => new { v.X, v.Y, v.Z };
@@ -82,14 +82,18 @@ var controllers = new Dictionary<string, IController>();
 if (version == 4)
     controllers.Add("alpha", new DroneController(world.Ships.Single(s => s.Drone is not null).Id,
         setup.GetProperty("recallAtUs").GetInt64()));
+if (version == 5)
+    foreach (var ship in world.Ships)
+        controllers.Add(ship.Team, new TurretController(ship.Id, setup.GetProperty("commands")));
 var simulation = new Simulation(world, controllers);
 var stats = new SortedDictionary<string, double>(StringComparer.Ordinal);
 var kinds = CombatEventObservations.Kinds(version);
 foreach (var time in setup.GetProperty("observeAtUs").EnumerateArray().Select(t => t.GetInt64()))
 {
     simulation.RunUntil(time);
-    if (world.Ships.Any(s => s.Destroyed)) throw new NotSupportedException("Destruction outside C1 slice.");
-    if (version != 4 && simulation.Events.Any(e => !kinds.Contains(e.Kind)
+    if (version != 5 && world.Ships.Any(s => s.Destroyed))
+        throw new NotSupportedException("Destruction outside C1 slice.");
+    if (version is not (4 or 5) && simulation.Events.Any(e => !kinds.Contains(e.Kind)
         && !(e.Kind == "LockCompleted" && e.TimeUs == 0)))
         throw new NotSupportedException("Event outside C1 slice.");
     var prefix = time.ToString(System.Globalization.CultureInfo.InvariantCulture) + "/";
@@ -122,6 +126,12 @@ foreach (var time in setup.GetProperty("observeAtUs").EnumerateArray().Select(t 
         stats[path + "armor"] = s.Defense!.Layers[1].Hitpoints;
         stats[path + "hull"] = s.Defense.Layers[2].Hitpoints;
         stats[path + "capacitor"] = s.CapacitorRecharge!.At(time);
+        if (version == 5)
+        {
+            stats[path + "destroyed"] = s.Destroyed ? 1 : 0;
+            foreach (var target in world.Ships)
+                stats[path + "locks/" + target.Id] = s.CompletedLocks.Contains(target.Id) ? 1 : 0;
+        }
         if (version == 4 && s.Drone is not null)
         {
             stats[path + "drone/status"] = s.Drone.Status switch
@@ -134,6 +144,14 @@ foreach (var time in setup.GetProperty("observeAtUs").EnumerateArray().Select(t 
             var module = prefix + "modules/" + s.Id + "/" + a.Id + "/";
             stats[module + "activations"] = a.Activations;
             stats[module + "readyAtUs"] = a.ReadyAtUs;
+            if (version == 5)
+            {
+                stats[module + "active"] = a.Active ? 1 : 0;
+                // Stopped abilities may retain their historical target string in legacy.
+                // Only a live active reference is part of the C5 observation contract.
+                foreach (var target in world.Ships)
+                    stats[module + "target/" + target.Id] = a.Active && a.TargetId == target.Id ? 1 : 0;
+            }
             if (a.Turret is not null) stats[module + "ammo"] = a.Ammo;
             else stats[module + "pendingDueUs"] = world.Repairs
                 .Where(r => r.SourceId == s.Id && r.AbilityId == a.Id && r.Status == "pending")
@@ -143,6 +161,7 @@ foreach (var time in setup.GetProperty("observeAtUs").EnumerateArray().Select(t 
 }
 var output = JsonSerializer.SerializeToNode(new { input, stats, events = simulation.Events },
     new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase })!;
+if (version == 5) output["input"]!["commands"] = JsonNode.Parse(setup.GetProperty("commands").GetRawText());
 if (version == 2)
     foreach (var ship in output["input"]!["ships"]!.AsArray())
         if (setup.GetProperty("motionFits").TryGetProperty(ship!["id"]!.GetValue<string>(), out var eft))
@@ -188,4 +207,18 @@ sealed class DroneController(string drone, long recallAtUs) : IController
             return new("{}", [Command("RecallDrone", "alpha", drone, "recall")]);
         return new("{}", []);
     }
+}
+
+// Scenario inputs only: existing frozen APIs execute the intents and produce all responses and cleanup.
+sealed class TurretController(string ship, JsonElement commands) : IController
+{
+    public Decision Decide(Observation observation, string memory) => new("{}", commands.EnumerateArray()
+        .Where(c => c.GetProperty("ship").GetString() == ship
+            && c.GetProperty("timeUs").GetInt64() == observation.TimeUs)
+        .Select(c => new Intent
+        {
+            Kind = "ActivateAbility", EntityId = ship, AbilityId = c.GetProperty("module").GetString(),
+            TargetId = c.GetProperty("target").GetString(), ObservedRevision = observation.Revision,
+            CommandId = ship + "/" + c.GetProperty("module").GetString() + "/" + observation.TimeUs,
+        }).ToArray());
 }

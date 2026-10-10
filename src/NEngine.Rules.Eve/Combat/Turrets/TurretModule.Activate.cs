@@ -31,6 +31,7 @@ internal sealed partial class TurretModule
             rows.Write(entity, row with { Active = active, RetryAtUs = retry });
             context.Emit((int)EveEvent.ActivationFailed, ship, target, entity, 0, reason: (int)failure);
             if (active) Reschedule(context, entity, row.ReadyAtUs, retry);
+            else if (timers is not null) Stop(entity, context);
             return;
         }
         if (module.CapacitorCost != 0)
@@ -51,13 +52,13 @@ internal sealed partial class TurretModule
             missileCommands!.Launch(ship, target, entity, activation);
         else
         {
-            var shot = Shoot(module, ship, target, activations);
+            var shot = Shoot(module, ship, target, activations, row.Target);
             var reason = shot.Wrecking ? EveReason.Wrecking : shot.Hit ? EveReason.Hit : EveReason.Miss;
             context.Emit((int)EveEvent.TurretResolved, ship, target, entity, shot.Applied, activation, (int)reason);
             if (shot.Hit)
                 defenseCommands.Damage(ship, target, entity, activation, shot.Applied, module.Profile);
         }
-        context.Schedule(ModuleCycle.Activation(context.Id, entity, ready, (int)TurretEvent.Activate));
+        ScheduleActivation(context, entity, ready);
     }
 
     /// <summary>Frozen failure chain restricted to the branches a fitted turret can reach.</summary>
@@ -72,7 +73,8 @@ internal sealed partial class TurretModule
             ? EveReason.CoincidentGeometry : EveReason.None;
     }
 
-    private TurretShot Shoot(in FittedModule module, EntityId ship, EntityId target, long activations)
+    private TurretShot Shoot(in FittedModule module, EntityId ship, EntityId target, long activations,
+        int targetOrdinal)
     {
         var source = space.Read(ship);
         var victim = space.Read(target);
@@ -80,11 +82,11 @@ internal sealed partial class TurretModule
             out var distance);
         var chance = TurretMath.Chance(distance, angular, definition.Body(target.Index).SignatureRadius,
             module.Range, module.Tracking, module.SignatureResolution, module.Falloff);
-        return TurretMath.Roll(chance, module.HitSample!.Sample(activations), module.Damage);
+        var sample = module.TargetSamples is null ? module.HitSample! : module.TargetSamples[targetOrdinal];
+        return TurretMath.Roll(chance, sample.Sample(activations), module.Damage);
     }
 
     /// <summary>A cycle already due (for example after a reload) runs later in this same boundary.</summary>
-    private static void Reschedule(ModuleContext context, EntityId entity, long readyAtUs, long retryAtUs) =>
-        context.Schedule(ModuleCycle.Activation(context.Id, entity,
-            System.Math.Max(context.TimeUs, ModuleCycle.Due(readyAtUs, retryAtUs)), (int)TurretEvent.Activate));
+    private void Reschedule(ModuleContext context, EntityId entity, long readyAtUs, long retryAtUs) =>
+        ScheduleActivation(context, entity, System.Math.Max(context.TimeUs, ModuleCycle.Due(readyAtUs, retryAtUs)));
 }

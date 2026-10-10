@@ -5,9 +5,8 @@ using NEngine.Rules.Eve.Combat.Space;
 namespace NEngine.Rules.Eve.Combat.Targeting;
 
 /// <summary>
-/// Completed locks of one ship, fixed slots (-1 empty). Placeholder representation for the vertical slice:
-/// locks are scenario-given and never start, progress or break here. T203 replaces this module's internals
-/// (lock progress, slot limits, loss) without changing <see cref="TargetingApi"/>.
+/// Completed scenario-given locks of one ship, fixed slots (-1 empty).
+/// C5 removes locks on hull destruction; acquisition and sensor-driven loss remain outside this slice.
 /// </summary>
 public readonly record struct LockRow(int T0, int T1, int T2, int T3)
 {
@@ -15,6 +14,8 @@ public readonly record struct LockRow(int T0, int T1, int T2, int T3)
     public static LockRow Empty => new(-1, -1, -1, -1);
 
     public bool Contains(int target) => T0 == target || T1 == target || T2 == target || T3 == target;
+    public LockRow Without(int target) => new(T0 == target ? -1 : T0, T1 == target ? -1 : T1,
+        T2 == target ? -1 : T2, T3 == target ? -1 : T3);
 
     public static LockRow From(ReadOnlySpan<int> targets) =>
         new(At(targets, 0), At(targets, 1), At(targets, 2), At(targets, 3));
@@ -51,6 +52,8 @@ public sealed class TargetingApi
         space = spaceApi;
     }
 
+    public bool Contains(EntityId ship, EntityId target) => rows.Read(ship).Contains(target.Index);
+
     /// <summary>
     /// Frozen <c>EffectSystem.LockFailure</c> then the TARGET_NOT_LOCKED check, in that order. Branches for
     /// cloaks, ECM and sensor visibility are outside this slice and rejected at admission.
@@ -73,10 +76,11 @@ public sealed class TargetingFactory(CombatDefinition definition) : IModuleFacto
 internal sealed class TargetingModule(CombatDefinition definition) : ISimulationModule
 {
     private TargetingApi api = null!;
+    private TableWriter<LockRow> rows = null!;
 
     public void Initialize(ModuleContext context)
     {
-        var rows = context.CreateTable(new LockCodec());
+        rows = context.CreateTable(new LockCodec());
         for (var i = 0; i < definition.BodyCount; i++)
             rows.Write(definition.BodyEntity(i), LockRow.From(definition.Body(i).LockedTargets));
         api = new TargetingApi(definition, rows.View);
@@ -88,6 +92,28 @@ internal sealed class TargetingModule(CombatDefinition definition) : ISimulation
             context.Api<SpaceApi>(EveModules.Id(EveModule.Space)));
 
     public void Handle(in ScheduledEvent item, ModuleContext context) { }
-    public void Apply(in DeferredCommand command, ModuleContext context) { }
+    public void Apply(in DeferredCommand command, ModuleContext context)
+    {
+        var destroyed = command.Data.Target;
+        for (var i = 0; i < definition.Ships.Length; i++)
+        {
+            var ship = definition.Ship(i);
+            var row = rows.Read(ship);
+            if (ship == destroyed)
+            {
+                for (var t = 0; t < definition.Ships.Length; t++)
+                    if (row.Contains(definition.Ship(t).Index))
+                        context.Emit((int)EveEvent.LockLost, ship, definition.Ship(t), EntityId.None, 0,
+                            reason: (int)EveReason.SourceUnavailable);
+                rows.Write(ship, LockRow.Empty);
+            }
+            else if (row.Contains(destroyed.Index))
+            {
+                rows.Write(ship, row.Without(destroyed.Index));
+                context.Emit((int)EveEvent.LockLost, ship, destroyed, EntityId.None, 0,
+                    reason: (int)EveReason.TargetDestroyed);
+            }
+        }
+    }
     public void Settle(ModuleContext context) { }
 }

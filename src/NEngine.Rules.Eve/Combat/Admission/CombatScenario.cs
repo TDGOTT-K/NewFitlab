@@ -8,7 +8,11 @@ namespace NEngine.Rules.Eve.Combat.Admission;
 /// External combat input with string identities, as produced by the static fitting pipeline (or, until
 /// T112-T115 finish, derived from the frozen assembler). Admission validates it once and numbers entities.
 /// </summary>
-public sealed record CombatScenario(ulong Seed, IReadOnlyList<CombatShipInput> Ships);
+public sealed record CombatScenario(ulong Seed, IReadOnlyList<CombatShipInput> Ships,
+    IReadOnlyList<CombatTargetCommand>? Commands = null);
+
+/// <summary>Explicit scenario ActivateAbility intent, with time and stable external identities.</summary>
+public sealed record CombatTargetCommand(long TimeUs, string Ship, string Module, string Target);
 
 public sealed record CombatShipInput(
     string Id, string Team, Vec3 Position, Vec3 Velocity,

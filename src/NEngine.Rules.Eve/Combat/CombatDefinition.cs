@@ -23,7 +23,8 @@ public sealed class CombatDefinition
     private readonly DroneDefinition[] drones;
 
     internal CombatDefinition(ulong seed, ShipDefinition[] ships, ShipDefinition[] bodies, int[] shipEntities,
-        int[] droneEntities, FittedModule[] modules, int missileCapacity, DroneDefinition[] drones)
+        int[] droneEntities, FittedModule[] modules, int missileCapacity, DroneDefinition[] drones,
+        bool destructionLifecycle = false)
     {
         Seed = seed;
         this.ships = ships;
@@ -39,6 +40,7 @@ public sealed class CombatDefinition
         this.modules = modules;
         MissileCapacity = missileCapacity;
         this.drones = drones;
+        DestructionLifecycle = destructionLifecycle;
     }
 
     public ulong Seed { get; }
@@ -48,6 +50,7 @@ public sealed class CombatDefinition
     public int MissileCapacity { get; }
     public ReadOnlySpan<DroneDefinition> Drones => drones;
     public bool HasDrones => Drones.Length != 0;
+    public bool DestructionLifecycle { get; }
     public EntityId Ship(int ordinal) => new(shipEntities[ordinal], 0);
     public EntityId Drone(int ordinal) => new(droneEntities[ordinal], 0);
     public EntityId Module(int ordinal) => new(bodies.Length + ordinal, 0);
@@ -130,7 +133,7 @@ public readonly record struct FittedModule(
     DamageVector Profile, double Tracking, double SignatureResolution, double Falloff,
     int Ammo, int AmmoPerActivation, int ReloadCapacity, long ReloadDurationUs, bool AutomaticReload,
     int ReloadReserve, RepairLayer RepairLayer, double RepairAmount, bool RepairAtEnd, CompiledSampleKey? HitSample,
-    MissileParameters? Missile = null, int Drone = -1)
+    MissileParameters? Missile = null, int Drone = -1, CompiledSampleKey[]? TargetSamples = null)
 {
     public bool HasTarget => Target >= 0;
     public bool IsDroneWeapon => Drone >= 0;
