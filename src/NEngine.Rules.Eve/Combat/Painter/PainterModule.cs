@@ -1,0 +1,131 @@
+using NEngine.Dogma.Fit;
+using NEngine.Kernel.Attributes;
+using NEngine.Kernel.Runtime;
+using NEngine.Rules.Eve.Combat.Capacitor;
+using NEngine.Rules.Eve.Combat.Cycles;
+using NEngine.Rules.Eve.Combat.Space;
+using NEngine.Rules.Eve.Combat.Targeting;
+
+namespace NEngine.Rules.Eve.Combat.Painter;
+
+public sealed class PainterFactory(CombatDefinition definition) : IModuleFactory
+{
+    public ModuleId Id => EveModules.Id(EveModule.Painter);
+    public ISimulationModule Create() => new PainterModule(definition);
+}
+
+internal enum PainterEvent { Activate = 1, Expire, Stop }
+
+internal sealed class PainterModule(CombatDefinition definition) : ISimulationModule
+{
+    private TableWriter<PainterRow> rows = null!;
+    private AttributeTableWriter attributes = null!;
+    private TableWriter<DynamicModifierHandle> handles = null!;
+    private CapacitorApi capacitor = null!;
+    private CapacitorCommands payments = null!;
+    private TargetingApi targeting = null!;
+    private SpaceApi space = null!;
+
+    public void Initialize(ModuleContext context)
+    {
+        rows = context.CreateTable(new PainterCodec());
+        attributes = context.CreateAttributeTable();
+        handles = context.CreateTable(new PainterHandleCodec());
+        for (var s = 0; s < definition.Ships.Length; s++)
+        {
+            var ship = definition.Ship(s);
+            var receiver = definition.Ships[s].PainterReceiver!;
+            attributes.Attach(ship, receiver.Program);
+            handles.Write(ship, attributes.AddDynamic(ship, receiver.SignatureSlot, "target-painter/552",
+                ModifierOperation.PostPercent, true, StackingRules.Group(ModifierOperation.PostPercent), 0));
+        }
+        for (var m = 0; m < definition.Modules.Length; m++)
+        {
+            ref readonly var module = ref definition.Modules[m];
+            if (module.Kind != ModuleKind.TargetPainter) continue;
+            var entity = definition.Module(m);
+            var timer = context.ScheduleTimer(ModuleCycle.Activation(context.Id, entity, 0,
+                (int)PainterEvent.Activate));
+            rows.Write(entity, new(true, 0, -1, 0, -1, -1, false, timer, default));
+        }
+        context.Publish(new PainterApi(definition, rows.View, context.ReadAttributes(context.Id, 1)));
+    }
+
+    public void Bind(ModuleContext context)
+    {
+        capacitor = context.Api<CapacitorApi>(EveModules.Id(EveModule.Capacitor));
+        payments = CapacitorCommands.Bind(context);
+        targeting = context.Api<TargetingApi>(EveModules.Id(EveModule.Targeting));
+        space = context.Api<SpaceApi>(EveModules.Id(EveModule.Space));
+    }
+
+    public void Handle(in ScheduledEvent item, ModuleContext context)
+    {
+        var entity = item.Data.Entity;
+        ref readonly var module = ref definition.ModuleOf(entity);
+        var row = rows.Read(entity);
+        if ((PainterEvent)item.Data.Code == PainterEvent.Activate) { Activate(entity, context); return; }
+        var stop = (PainterEvent)item.Data.Code == PainterEvent.Stop;
+        if (stop)
+        {
+            context.CancelTimer(row.Activation);
+            context.CancelTimer(row.Expiry);
+            context.Emit((int)EveEvent.CommandAccepted, definition.Ship(module.Ship), EntityId.None, entity, 0);
+            rows.Write(entity, row with { Active = false, RetryAtUs = -1, Activation = default, Expiry = default });
+            if (!row.EffectActive) return;
+        }
+        // Refresh precedes the old cycle's expiry; that historical end must not clear the new effect.
+        if (stop || row.ExpiresAtUs <= context.TimeUs)
+        {
+            Change(module.Target, 0);
+            row = rows.Read(entity);
+            rows.Write(entity, row with { EffectActive = false, Expiry = default });
+        }
+        context.Emit((int)EveEvent.EffectEnded, definition.Ship(module.Ship), definition.Ship(module.Target),
+            entity, 0, reason: (int)(stop ? EveReason.SourceDeactivated : EveReason.Expired));
+    }
+
+    private void Activate(EntityId entity, ModuleContext context)
+    {
+        ref readonly var module = ref definition.ModuleOf(entity);
+        var row = rows.Read(entity);
+        var source = definition.Ship(module.Ship);
+        var target = definition.Ship(module.Target);
+        var now = context.TimeUs;
+        var reason = capacitor.Amount(source, now) < module.CapacitorCost ? EveReason.InsufficientCapacitor
+            : targeting.Failure(source, target);
+        if (reason == EveReason.None && space.Distance(source, target) > module.Range) reason = EveReason.OutOfRange;
+        if (reason != EveReason.None)
+        {
+            var retry = ModuleCycle.RetryAfterFailure(row.Active, now, module.CycleUs);
+            var timer = context.ScheduleTimer(ModuleCycle.Activation(context.Id, entity,
+                ModuleCycle.Due(row.ReadyAtUs, retry), (int)PainterEvent.Activate));
+            rows.Write(entity, row with { RetryAtUs = retry, Activation = timer });
+            context.Emit((int)EveEvent.ActivationFailed, source, target, entity, 0, reason: (int)reason);
+            return;
+        }
+        payments.Spend(source, entity, module.CapacitorCost);
+        var activation = context.Emit((int)EveEvent.Activated, source, target, entity, module.CapacitorCost);
+        var ready = checked(now + module.CycleUs);
+        context.Emit((int)EveEvent.EffectAttempted, source, target, entity, 1, activation);
+        context.Emit((int)EveEvent.EffectStarted, source, target, entity, module.PainterPercent!.Value, activation);
+        var expiry = context.ScheduleTimer(new(ready, EvePhases.Id(EvePhase.ActivationRepair),
+            entity.Index, context.Id, (int)PainterEvent.Expire, entity, 0, 0));
+        var next = context.ScheduleTimer(ModuleCycle.Activation(context.Id, entity, ready, (int)PainterEvent.Activate));
+        rows.Write(entity, row with
+        {
+            ReadyAtUs = ready, RetryAtUs = -1, Activations = row.Activations + 1, StartedAtUs = now,
+            ExpiresAtUs = ready, EffectActive = true, Activation = next, Expiry = expiry,
+        });
+        Change(module.Target, module.PainterPercent.Value);
+    }
+
+    private void Change(int target, double percent)
+    {
+        var ship = definition.Ship(target);
+        attributes.SetDynamicValue(ship, handles.Read(ship), percent);
+    }
+
+    public void Apply(in DeferredCommand command, ModuleContext context) { }
+    public void Settle(ModuleContext context) { }
+}

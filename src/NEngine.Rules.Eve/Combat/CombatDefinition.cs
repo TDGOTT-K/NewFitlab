@@ -84,7 +84,8 @@ public sealed class ShipDefinition
         LayerDefinition shield, LayerDefinition armor, LayerDefinition hull, int[] lockedTargets,
         MotionDefinition? motion, double energyResistance = 1, EcmReceiverParameters? ecmReceiver = null,
         DampReceiver? dampReceiver = null, NEngine.Dogma.Fit.CompiledFit? disruptionFit = null,
-        NEngine.Dogma.Fit.CompiledFit? warpFit = null, Web.WebReceiver? webReceiver = null)
+        NEngine.Dogma.Fit.CompiledFit? warpFit = null, Web.WebReceiver? webReceiver = null,
+        Painter.PainterReceiver? painterReceiver = null)
     {
         Id = id;
         Team = team;
@@ -107,6 +108,7 @@ public sealed class ShipDefinition
         DisruptionFit = disruptionFit;
         WebReceiver = webReceiver;
         WarpFit = warpFit;
+        PainterReceiver = painterReceiver;
         WarpStatusSlot = warpFit is null ? -1 : warpFit.Slots[new(1, 104)];
     }
 
@@ -132,6 +134,7 @@ public sealed class ShipDefinition
     public Web.WebReceiver? WebReceiver { get; }
     public NEngine.Dogma.Fit.CompiledFit? WarpFit { get; }
     public int WarpStatusSlot { get; }
+    public Painter.PainterReceiver? PainterReceiver { get; }
 }
 
 public readonly record struct RechargeDefinition(double Capacity, double RechargeSeconds);
@@ -141,7 +144,7 @@ public readonly record struct LayerDefinition(double Capacity, double Hitpoints,
 public enum ModuleKind : byte
 {
     Turret, LocalRepair, Missile, Neutralizer, Nos, Injection, Ecm, SensorDamp, TrackingDisruption,
-    WarpDisruption, StasisWeb,
+    WarpDisruption, StasisWeb, TargetPainter,
 }
 
 /// <summary>
@@ -159,7 +162,7 @@ public readonly record struct FittedModule(
     NeutralizerParameters? Neutralizer = null, NosParameters? Nos = null, InjectionParameters? Injection = null,
     EcmParameters? Ecm = null, DampParameters? Damp = null, DisruptionParameters? Disruption = null,
     TurretAttributeSlots? TurretSlots = null, long? StopAtUs = null, WarpParameters? Warp = null,
-    double? WebPercent = null)
+    double? WebPercent = null, double? PainterPercent = null)
 {
     public bool HasTarget => Target >= 0;
     public bool IsDroneWeapon => Drone >= 0;

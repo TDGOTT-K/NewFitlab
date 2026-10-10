@@ -16,6 +16,7 @@ using NEngine.Rules.Eve.Combat.Ecm;
 using NEngine.Rules.Eve.Combat.Damp;
 using NEngine.Rules.Eve.Combat.Disruption;
 using NEngine.Rules.Eve.Combat.Web;
+using NEngine.Rules.Eve.Combat.Painter;
 using NEngine.Rules.Eve.Combat.Warp;
 
 namespace NEngine.Rules.Eve.Combat.Admission;
@@ -36,6 +37,8 @@ public static partial class CombatAdmission
     {
         var bodiesInput = new CombatShipInput[input.Ships.Count];
         for (var i = 0; i < bodiesInput.Length; i++) bodiesInput[i] = input.Ships[i];
+        var painterError = PainterModules(input, bodiesInput, out var painter);
+        if (painterError != CombatAdmissionError.None) return Reject(painterError, "targetPainter");
         var neutralizerError = Neutralizers(input, bodiesInput, out var neutralizers);
         if (neutralizerError != CombatAdmissionError.None) return Reject(neutralizerError, "neutralizers");
         var nosError = NosModules(input, bodiesInput, out var nos);
@@ -111,22 +114,24 @@ public static partial class CombatAdmission
         };
         // Kernel module identities form a dense prefix; later families require the earlier factories.
         if (projectiles != 0 || combat.HasDrones || neutralizers || nos || injection
-            || ecm || damp || disruption || warp || web)
+            || ecm || damp || disruption || warp || web || painter)
             factories.Add(new MissileFactory(combat));
-        if (combat.HasDrones || neutralizers || nos || injection || ecm || damp || disruption || warp || web)
+        if (combat.HasDrones || neutralizers || nos || injection || ecm || damp || disruption || warp || web || painter)
             factories.Add(new DroneFactory(combat));
         if (neutralizers) factories.Add(new NeutralizerFactory(combat));
-        if (nos || injection || ecm || damp || disruption || warp || web)
+        if (nos || injection || ecm || damp || disruption || warp || web || painter)
         {
             factories.Add(new NeutralizerFactory(combat));
             factories.Add(new NosFactory(combat));
         }
-        if (injection || ecm || damp || disruption || warp || web) factories.Add(new InjectionFactory(combat));
-        if (ecm || damp || disruption || warp || web) factories.Add(new EcmFactory(combat));
-        if (damp || disruption || warp || web) factories.Add(new DampFactory(combat));
-        if (disruption || warp || web) factories.Add(new DisruptionFactory(combat));
-        if (warp || web) factories.Add(new WarpFactory(combat));
-        if (web) factories.Add(new WebFactory(combat));
+        if (injection || ecm || damp || disruption || warp || web || painter)
+            factories.Add(new InjectionFactory(combat));
+        if (ecm || damp || disruption || warp || web || painter) factories.Add(new EcmFactory(combat));
+        if (damp || disruption || warp || web || painter) factories.Add(new DampFactory(combat));
+        if (disruption || warp || web || painter) factories.Add(new DisruptionFactory(combat));
+        if (warp || web || painter) factories.Add(new WarpFactory(combat));
+        if (web || painter) factories.Add(new WebFactory(combat));
+        if (painter) factories.Add(new PainterFactory(combat));
         // Each module has at most two pending queue events (activation plus reload or completion), plus one
         // damage batch per boundary; every boundary handles at most a few events per module.
         var capacity = combat.EntityCount + (int)projectiles;

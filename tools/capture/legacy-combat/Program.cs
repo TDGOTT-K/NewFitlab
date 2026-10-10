@@ -66,19 +66,21 @@ var input = new
                 var damp = version == 10 && a.Effects.Any(e => e.SensorDampening);
                 var disruption = version == 11 && a.Effects.Any(e => e.Channel == EffectChannel.TurretTracking);
                 var web = version == 13 && a.Effects.Any(e => e.Channel == EffectChannel.MaxSpeed);
+                var painter = version == 14 && a.Effects.Any(e => e.Channel == EffectChannel.SignatureRadius);
                 var warp = version == 12 && a.Effects.Any(e => e.Channel == EffectChannel.WarpScrambleStatus);
-                if (!turret && !neutralizer && !nos && !injection && !ecm && !damp && !disruption && !warp && !web
+                if (!turret && !neutralizer && !nos && !injection && !ecm && !damp && !disruption
+                    && !warp && !web && !painter
                     && (a.Mechanism != "repair" || repair!.Targeting != "self"
                     || repair.AmountSampling != "activation")) throw new NotSupportedException(a.Mechanism);
                 return new
                 {
-                    a.Id, kind = web ? "stasisWeb" : warp ? "warpDisruption"
+                    a.Id, kind = painter ? "targetPainter" : web ? "stasisWeb" : warp ? "warpDisruption"
                         : disruption ? "trackingDisruption"
                         : damp ? "sensorDamp" : ecm ? "ecm"
                         : injection ? "injection" : nos ? "nos"
                         : neutralizer ? "neutralizer" : turret ? "turret" : "localRepair",
                     a.Active,
-                    target = turret || neutralizer || nos || ecm || damp || disruption || warp || web
+                    target = turret || neutralizer || nos || ecm || damp || disruption || warp || web || painter
                         ? a.TargetId ?? (s.Drone is not null ? "zeta" : null) : null,
                     damage = turret ? p.Damage : 0, p.CycleUs, p.Range,
                     p.CapacitorCost,
@@ -100,7 +102,7 @@ var input = new
 var controllers = new Dictionary<string, IController>();
 if (version is 11 or 12)
     controllers.Add(setup.GetProperty("stopShip").GetString()!, new DisruptionStopController(setup));
-if (version == 13)
+if (version is 13 or 14)
     controllers.Add(setup.GetProperty("stopShip").GetString()!, new DisruptionStopController(setup));
 if (version == 10)
     controllers.Add("alpha", new DampController(setup.GetProperty("stopAtUs").GetInt64()));
@@ -153,6 +155,7 @@ foreach (var time in setup.GetProperty("observeAtUs").EnumerateArray().Select(t 
         stats[path + "capacitor"] = s.CapacitorRecharge!.At(time);
         if (version == 11) DisruptionCapture.Ship(s, path, stats);
         if (version == 13) WebCapture.Ship(s, path, stats);
+        if (version == 14) PainterCapture.Ship(s, path, stats);
         if (version == 12) stats[path + "warp/status"] = s.Capabilities!.WarpStatus!.Value;
         if (version is 5 or 9 or 10)
         {
@@ -190,6 +193,7 @@ foreach (var time in setup.GetProperty("observeAtUs").EnumerateArray().Select(t 
             if (version == 12) WarpCapture.Observe(world, s, a, module, stats);
             else if (version == 11) DisruptionCapture.Observe(world, s, a, module, stats);
             else if (version == 13) WebCapture.Observe(world, s, a, module, stats);
+            else if (version == 14) PainterCapture.Observe(world, s, a, module, stats);
             else if (version == 10) DampCapture.Observe(world, s, a, module, stats);
             else if (version == 9) EcmCapture.Observe(world, s, a, module, stats);
             else if (version is 6 or 7 or 8)
@@ -232,6 +236,7 @@ if (version == 9) EcmCapture.Fits(output, setup, request, store);
 if (version == 10) DampCapture.Fits(output, setup, request, store);
 if (version == 11) DisruptionCapture.Fits(output, setup, request, store);
 if (version == 13) WebCapture.Fits(output, setup, request, store);
+if (version == 14) PainterCapture.Fits(output, setup, request, store);
 if (version == 12) WarpCapture.Fits(output, setup, request, store);
 if (version == 5) output["input"]!["commands"] = JsonNode.Parse(setup.GetProperty("commands").GetRawText());
 if (version is 6 or 7 or 8)
