@@ -70,8 +70,16 @@ public static class FitCompiler
                     // skill ownership and all other 6663 targets; do not also boost miningAmount directly.
                     var attribute = te.EffectId == 6663 && m.ModifiedAttributeId == 77
                         ? 428 : m.ModifiedAttributeId;
+                    // Automatic decision #303: Ishkur's published drone HP trait is a percentage.
+                    // Correct only its generated shield channel; all other ModAdd semantics stay intact.
+                    var operation = te.EffectId == 4898 && item.Kind == ItemKind.Hull && item.TypeId == 12042
+                        && effect.Category == EffectCategory.Passive
+                        && m.Func == ModifierFunc.OwnerRequiredSkillModifier
+                        && m.Domain == ModifierDomain.Char && m.Filter == 3436 && m.ModifiedAttributeId == 263
+                        && m.ModifyingAttributeId == 586 && m.Operation == (int)ModifierOperation.ModAdd
+                        ? ModifierOperation.PostPercent : (ModifierOperation)m.Operation;
                     foreach (var t in targets)
-                        sink.Add(t, attribute, (ModifierOperation)m.Operation, m.ModifyingAttributeId);
+                        sink.Add(t, attribute, operation, m.ModifyingAttributeId);
                     if (targets.Count == 0) sink.Skip();
                 }
             }
