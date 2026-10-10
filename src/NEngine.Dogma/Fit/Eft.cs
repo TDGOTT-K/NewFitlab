@@ -26,13 +26,15 @@ public static partial class Eft
         var drones = new List<FitDrone>();
         var implants = new List<int>();
         var boosters = new List<int>();
+        var cargo = new List<FitCargo>();
         var mutations = EftMutations.Read(data, lines, errors);
+        var cargoLines = EftCargo.Classify(data, lines);
         var usedMutations = new HashSet<int>();
         var next = new int[5];
         for (var n = 1; n < lines.Length; n++)
         {
             var line = lines[n].Trim();
-            if (line.Length == 0) continue;
+            if (line.Length == 0 || EftCargo.IsMarker(line)) continue;
             var empty = EmptySlot().Match(line);
             if (empty.Success)
             {
@@ -71,6 +73,11 @@ public static partial class Eft
                 typeId = mutation.ResultTypeId;
             }
             ref readonly var type = ref data.Type(typeId);
+            if (cargoLines[n])
+            {
+                cargo.Add(new(typeId, count) { Mutation = mutation });
+                continue;
+            }
             switch (type.CategoryId)
             {
                 case CategoryDrone or CategoryFighter:
@@ -96,12 +103,13 @@ public static partial class Eft
                     modules.Add(new(rack, next[(int)rack]++, typeId, state, charge) { Mutation = mutation });
                     break;
                 default:
-                    break; // cargo: not part of the fit
+                    cargo.Add(new(typeId, count) { Mutation = mutation });
+                    break;
             }
         }
         foreach (var reference in mutations.Keys)
             if (!usedMutations.Contains(reference)) errors.Add($"MUTATION_REFERENCE: unused block {reference}");
-        return new(new FitInput(hull, modules, drones, implants, boosters, skills), errors);
+        return new(new FitInput(hull, modules, drones, implants, boosters, skills) { Cargo = cargo }, errors);
     }
 
     private static Rack RackOf(string word) => word.ToLowerInvariant() switch

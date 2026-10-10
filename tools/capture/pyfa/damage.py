@@ -24,8 +24,7 @@ def total_exclusions(fit, input_types):
     reasons = [f"unsupported damage component: {m.item.name} (group {m.item.group.ID})"
                for m in fit.modules if m.item.group.ID not in TURRETS + LAUNCHERS
                and m.isDealingDamage(ignoreState=True)]
-    reasons.extend(f"fighters are out of scope: {item.name}" for item in input_types.values()
-                   if item.category.ID == 87)
+    reasons.extend(f"fighters are out of scope: {fighter.item.name}" for fighter in fit.fighters)
     if not reasons:
         return {}
     reason = "; ".join(dict.fromkeys(reasons))
