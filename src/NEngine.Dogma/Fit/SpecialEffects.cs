@@ -31,7 +31,7 @@ public static class SpecialEffects
         [17] = MiningDroneYield,
         // Skills that boost what requires them. The skill's bonus attribute is already multiplied by skillLevel
         // through its own modifierInfo, so it is used as is.
-        [1730] = SelfSkill(ItemKind.Drone, 64, 292),      // droneDmgBonus: damageMultiplier += damageMultiplierBonus%
+        [1730] = DroneDamageBonus,
         [1851] = SelfSkill(ItemKind.Module, 51, 293),     // selfRof: speed += rofBonus%
         [660] = SelfSkill(ItemKind.Charge, 114, 292),     // missileEMDmgBonus
         [661] = SelfSkill(ItemKind.Charge, 116, 292),     // missileExplosiveDmgBonus
@@ -52,6 +52,24 @@ public static class SpecialEffects
         foreach (var item in sink.Items)
             if (item.Kind == kind && item.Skills.Contains(skill))
                 sink.Add(item.Index, target, ModifierOperation.PostPercent, bonus);
+    }
+
+    /// <summary>1730 applies only to combat drones requiring its source skill, including sentries.
+    /// CCP's skill 60515 description excludes mining drones from its damage bonus (#232).
+    /// The bonus attribute is already skill-scaled; deployment does not affect this passive edge.</summary>
+    private static void DroneDamageBonus(StaticData data, EdgeSink sink)
+    {
+        const int DroneCategory = 18, CombatDroneGroup = 100, DamageMultiplier = 64, DamageBonus = 292;
+        var skill = sink.Source.TypeId;
+        foreach (var drone in sink.Items)
+        {
+            if (drone.Kind != ItemKind.Drone) continue;
+            // The target class remains independent of required skill and mutation rolls.
+            if (drone.CategoryId != DroneCategory || drone.GroupId != CombatDroneGroup) continue;
+            // Retain specialization eligibility instead of boosting every combat drone.
+            if (!drone.Skills.Contains(skill)) continue;
+            sink.Add(drone.Index, DamageMultiplier, ModifierOperation.PostPercent, DamageBonus);
+        }
     }
 
     /// <summary>Fitted yield only, independent of deployment. The compiler maps skill 6663 to drone 428
