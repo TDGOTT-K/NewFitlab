@@ -1,0 +1,95 @@
+"""Capture-side section regressions, using the exact classifier called by parse_fit."""
+from pathlib import Path
+import runpy
+import sys
+import types
+import unittest
+from unittest.mock import patch
+
+classify = runpy.run_path(str(Path(__file__).resolve().parents[2] / "tools/capture/pyfa/eft_cargo.py"))
+
+
+def cargo(text):
+    return classify["cargo_lines"](text.splitlines(), lambda name: {
+        "Drone": "Drone", "Fighter": "Fighter", "Booster": "Implant", "Implant": "Implant",
+        "Module": "Module", "Charge": "Charge", "Drone [1]": "Drone"}[name])
+
+
+class EftCargoTests(unittest.TestCase):
+    def test_mixed_cargo_classified_before_drone_and_implant_dispatch(self):
+        self.assertEqual({6, 7, 8, 9, 10, 11}, cargo(
+            "[Hull, fit]\nModule\n\nDrone x5\n\nBooster\nDrone x3\nBooster x1\n"
+            "Charge x40\nModule x2\nFighter x4\nImplant x1"))
+
+    def test_single_cargo_booster_and_explicit_minion_only_cargo(self):
+        self.assertEqual({1}, cargo("[Hull, fit]\nBooster x1"))
+        for name in ("Drone", "Fighter", "Implant"):
+            self.assertEqual({1, 2}, cargo(f"[Hull, fit]\n[Cargo]\n{name} x2"))
+        self.assertEqual({3}, cargo("[Hull, fit]\nBooster\n\nDrone x2"))
+
+    def test_legitimate_bays_and_mutation_suffix_keep_counts_and_paths(self):
+        self.assertEqual(set(), cargo("[Hull, fit]\nModule\nDrone x5 [1]\n\nFighter x3\n\nImplant"))
+        for name in ("Drone", "Fighter"):
+            self.assertEqual({3}, cargo(f"[Hull, fit]\n{name} x5\n\n{name} x2"))
+
+    def test_unknown_cargo_is_not_silently_ignored(self):
+        with self.assertRaises(KeyError):
+            cargo("[Hull, fit]\n[Cargo]\nUnknown x1")
+
+    def test_capture_admits_only_installed_entities_and_audits_all_cargo(self):
+        root = Path(__file__).resolve().parents[2] / "tools/capture/pyfa"
+        with patch.object(sys, "path", [str(root), *sys.path]):
+            capture = runpy.run_path(str(root / "capture.py"))
+        values = [("Hull", "Ship"), ("Module", "Module"), ("Drone", "Drone"), ("Booster", "Implant"),
+                  ("Charge", "Charge"), ("Fighter", "Fighter")]
+        items = {name: types.SimpleNamespace(ID=n, name=name, category=types.SimpleNamespace(name=kind),
+                 group=types.SimpleNamespace(name=name, ID=1), attributes={}, isAbyssal=False)
+                 for n, (name, kind) in enumerate(values)}
+
+        class Entity:
+            def __init__(self, item, **kwargs):
+                self.item, self.slot = item, 2
+                self.amount = self.amountActive = 0
+
+            def getModifiedItemAttr(self, *args):
+                return 5
+
+            def isValidState(self, state):
+                return True
+
+            def isDealingDamage(self, **kwargs):
+                return False
+
+        class Fit:
+            def __init__(self, ship, name):
+                self.ship = ship
+                self.modules, self.drones, self.implants = [], [], []
+                self.boosters, self.cargo, self.fighters = [], [], []
+                self.extraAttributes = {"maxActiveDrones": 5}
+
+            def calculateModifiedAttributes(self):
+                pass
+
+        eos = types.ModuleType("eos")
+        eos.db = types.SimpleNamespace(getItem=lambda name, **kwargs: items.get(name))
+        modules = {"eos": eos, "eos.db": eos.db, "eos.const": types.SimpleNamespace(
+            FittingModuleState=types.SimpleNamespace(OFFLINE=0, ONLINE=1, ACTIVE=2, OVERHEATED=3),
+            FittingSlot=types.SimpleNamespace(LOW=0, MED=1, HIGH=2, RIG=3, SUBSYSTEM=4))}
+        for kind in ("Booster", "Cargo", "Drone", "Implant", "Module", "Ship", "Fit", "Character"):
+            cls = {"Fit": Fit, "Character": types.SimpleNamespace(getAll5=lambda: None)}.get(kind, Entity)
+            modules["eos.saveddata." + kind.lower()] = types.SimpleNamespace(**{kind: cls})
+        case = {"id": "capture-cargo", "skills": "all5", "eft": "[Hull, fit]\nModule\n\nDrone x5\n\n"
+                "Booster\n\nDrone x3\nBooster x1\nCharge x40\nModule x2\nFighter x4"}
+        with patch.dict(sys.modules, modules):
+            fit, paths, audited = capture["parse_fit"](case)
+            self.assertEqual({"ship", "high:0", "drone:0", "booster:0"}, set(paths))
+            self.assertEqual([3, 1, 40, 2, 4], [s.amount for s in fit.cargo])
+            self.assertEqual(5, fit.drones[0].amount)
+            self.assertEqual({i.ID for i in items.values()}, set(audited))
+            self.assertEqual({}, capture["total_exclusions"](fit, audited))
+            with self.assertRaisesRegex(ValueError, "Unknown Pyfa item"):
+                capture["parse_fit"]({**case, "eft": "[Hull, fit]\n[Cargo]\nUnknown x1"})
+
+
+if __name__ == "__main__":
+    unittest.main()

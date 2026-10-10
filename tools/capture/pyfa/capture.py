@@ -18,6 +18,7 @@ from effect_handlers import generate
 from damage import damage_stats, total_exclusions
 from repair import repair_stats
 import mutations
+from eft_cargo import cargo_lines
 spec = importlib.util.spec_from_file_location("pyfa_locking", Path(__file__).with_name("locking.py"))
 locking = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(locking)
@@ -80,6 +81,7 @@ def parse_fit(case, sde=DEFAULT_SDE):
     from eos.const import FittingModuleState, FittingSlot
     from eos.saveddata.booster import Booster
     from eos.saveddata.character import Character
+    from eos.saveddata.cargo import Cargo
     from eos.saveddata.drone import Drone
     from eos.saveddata.fit import Fit
     from eos.saveddata.implant import Implant
@@ -124,10 +126,11 @@ def parse_fit(case, sde=DEFAULT_SDE):
               "active": FittingModuleState.ACTIVE, "overload": FittingModuleState.OVERHEATED}
     used_states = set()
     lines, mutation_blocks = mutations.blocks(lines, item, sde)
+    cargo = cargo_lines(lines, lambda name: item(name).category.name)
     used_mutations = set()
-    for raw in lines[1:]:
+    for n, raw in enumerate(lines[1:], 1):
         line = raw.strip()
-        if not line:
+        if not line or line.lower() == "[cargo]":
             continue
         empty = re.fullmatch(r"\[Empty (Low|Med|High|Rig|Subsystem) slot\]", line, re.I)
         if empty:
@@ -154,6 +157,11 @@ def parse_fit(case, sde=DEFAULT_SDE):
             item(base.name)  # include the unmodified result type in the static-data audit
             kwargs = {"baseItem": basis, "mutaplasmid": mutaplasmid}
         category = base.category.name
+        if n in cargo:
+            stack = Cargo(base)
+            stack.amount = count
+            fit.cargo.append(stack)
+            continue  # Carried items are audited, but never get dogma paths or module/drone states.
         if base.isAbyssal and mutation is None:
             raise ValueError(f"Mutated item lacks base type and mutation values: {base.name}")
         if category == "Drone":
@@ -168,13 +176,8 @@ def parse_fit(case, sde=DEFAULT_SDE):
             entity = Booster(base) if is_booster else Implant(base)
             rack, collection = ("booster", fit.boosters) if is_booster else ("implant", fit.implants)
         elif category in ("Module", "Subsystem"):
-            if quantity:
-                # EFT quantities on modules designate cargo; there is no cargo item path in the schema.
-                continue
             entity = Module(base, **kwargs)
             rack, collection = slots[entity.slot], fit.modules
-        elif quantity:
-            continue  # EFT cargo: still included in the data comparison, never fitted.
         else:
             raise ValueError(f"Unsupported EFT item category: {base.name} ({category})")
         path = f"{rack}:{counters[rack]}"
