@@ -129,8 +129,11 @@ C4 uses `schemaVersion: 4` for one fitted Hobgoblin II on a stationary Tristan, 
 The unchanged frozen engine supplies deploy, pursuit, attack, recall and docking observations; its
 `scripted-two-speed-live-carrier-v2` policy is adopted under section 12.1(3), confidence medium (#235).
 It is an explicit reference experiment, not server AI certification. `droneEft` compiles the carrier fit
-with All 5; `drone` identifies owner/target, recall time, final fitted motion/bandwidth parameters and explicit
-docking thresholds. All admitted drones launch and engage at time zero, acquire for one second, then recall
+with All 5; `drone` identifies owner/target, fit path and recall time. Admission checks bandwidth against the
+fit and reads motion/weapon capabilities from the compiled fit. Supplied motion and docking fields remain
+non-authoritative capture evidence for wire compatibility. The admitted C4 lifecycle policy fixes docking
+at 100 m and 100 m/s relative to the carrier, matching the captured experiment (#254), not Dogma slots or
+universal server rules. All admitted drones launch and engage at time zero, acquire for one second, then recall
 at their declared whole-second time. Returning drones occupy bandwidth until docking. Admission sums the
 launch roster against fitted group quantities, final fitted hull bandwidth and character count;
 only group 100 combat drones apply.

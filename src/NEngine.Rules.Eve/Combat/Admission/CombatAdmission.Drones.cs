@@ -84,7 +84,8 @@ public static partial class CombatAdmission
                 droneAttributes[160], droneAttributes[620], droneAttributes[158], 0, 0, 0, 0, false, 0,
                 RepairLayer.Armor, 0, false, modules[weapon].HitSample, null, modules[weapon].Drone);
             drones[i] = new(input.Id, owner, target, weapon, new(p.RecallAtUs, maxSpeed, cruiseSpeed,
-                mass, inertia, chaseDistance, flyRange, p.FitPath));
+                mass, inertia, chaseDistance, flyRange, DroneLifecyclePolicy.DockRange,
+                DroneLifecyclePolicy.DockSpeed, p.FitPath));
         }
         location = "";
         return CombatAdmissionError.None;
