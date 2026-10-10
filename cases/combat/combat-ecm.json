@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 9,
+  "id": "combat-ecm",
+  "group": "C7 fitted ECM",
+  "ruleset": "eve-sde-3503375-combat-slice-v1",
+  "partition": 0,
+  "input": {
+    "seed": 17,
+    "ships": [
+      {
+        "id": "alpha",
+        "team": "alpha",
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "velocity": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "signatureRadius": 40,
+        "lockRange": 81250,
+        "damageTakenMultiplier": 1,
+        "capacitorCapacity": 306.25,
+        "capacitorRechargeSeconds": 101.25,
+        "capacitor": 12.25,
+        "shieldRechargeSeconds": 468.75,
+        "shield": {
+          "capacity": 500,
+          "hitpoints": 500,
+          "resonances": {
+            "em": 1,
+            "explosive": 0.5,
+            "kinetic": 0.6,
+            "thermal": 0.8
+          }
+        },
+        "armor": {
+          "capacity": 312.5,
+          "hitpoints": 312.5,
+          "resonances": {
+            "em": 0.5,
+            "explosive": 0.9,
+            "kinetic": 0.75,
+            "thermal": 0.55
+          }
+        },
+        "hull": {
+          "capacity": 312.5,
+          "hitpoints": 312.5,
+          "resonances": {
+            "em": 0.67,
+            "explosive": 0.67,
+            "kinetic": 0.67,
+            "thermal": 0.67
+          }
+        },
+        "lockedTargets": [
+          "zeta"
+        ],
+        "modules": [
+          {
+            "id": "eft-3",
+            "kind": "ecm",
+            "active": true,
+            "target": "zeta",
+            "damage": 0,
+            "cycleUs": 20000000,
+            "range": 51840,
+            "capacitorCost": 21.75,
+            "profile": {
+              "em": 0,
+              "explosive": 0,
+              "kinetic": 0,
+              "thermal": 0
+            },
+            "tracking": 0,
+            "signatureResolution": 0,
+            "falloff": 0,
+            "ammo": 0,
+            "ammoPerActivation": 0,
+            "reloadCapacity": 0,
+            "reloadDurationUs": 0,
+            "automaticReload": false,
+            "reloadReserve": 0,
+            "repairLayer": "armor",
+            "repairAmount": 0,
+            "repairAtEnd": false,
+            "fitPath": "med:0"
+          }
+        ],
+        "ecmEft": "[Griffin, C7 ECM]\n\nLadar ECM II\n"
+      },
+      {
+        "id": "zeta",
+        "team": "zeta",
+        "position": {
+          "x": 15000,
+          "y": 0,
+          "z": 0
+        },
+        "velocity": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "signatureRadius": 35,
+        "lockRange": 36562.5,
+        "damageTakenMultiplier": 1,
+        "capacitorCapacity": 312.5,
+        "capacitorRechargeSeconds": 93.75,
+        "capacitor": 312.5,
+        "shieldRechargeSeconds": 468.75,
+        "shield": {
+          "capacity": 562.5,
+          "hitpoints": 562.5,
+          "resonances": {
+            "em": 1,
+            "explosive": 0.5,
+            "kinetic": 0.6,
+            "thermal": 0.8
+          }
+        },
+        "armor": {
+          "capacity": 562.5,
+          "hitpoints": 562.5,
+          "resonances": {
+            "em": 0.4,
+            "explosive": 0.9,
+            "kinetic": 0.75,
+            "thermal": 0.65
+          }
+        },
+        "hull": {
+          "capacity": 437.5,
+          "hitpoints": 437.5,
+          "resonances": {
+            "em": 0.67,
+            "explosive": 0.67,
+            "kinetic": 0.67,
+            "thermal": 0.67
+          }
+        },
+        "lockedTargets": [
+          "alpha"
+        ],
+        "modules": [],
+        "ecmEft": "[Rifter, C7 ECM recipient]\nSignal Amplifier II\n"
+      }
+    ]
+  },
+  "observeAtUs": [
+    0,
+    1000000,
+    19000000,
+    20000000,
+    21000000,
+    39000000,
+    40000000,
+    59000000,
+    60000000,
+    61000000,
+    79000000,
+    80000000,
+    99000000,
+    100000000,
+    101000000,
+    120000000,
+    140000000,
+    160000000,
+    180000000
+  ]
+}

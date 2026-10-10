@@ -43,6 +43,9 @@ public enum EveEvent
     CommandAccepted,
     CommandRejected,
     EnergyResolved,
+    EffectAttempted,
+    EffectStarted,
+    EffectEnded,
 }
 
 /// <summary>Reason codes carried by events; text is the frozen literal (<see cref="EveReasonText"/>).</summary>
@@ -70,6 +73,10 @@ public enum EveReason
     TargetEmpty,
     NosAmountCondition,
     RecipientFull,
+    ChanceFailed,
+    Immune,
+    Expired,
+    EcmSourceException,
 }
 
 /// <summary>Cold-path text for outputs and differential projections. Never compare these strings in rules.</summary>
@@ -99,6 +106,10 @@ public static class EveReasonText
         EveReason.TargetEmpty => "TARGET_EMPTY",
         EveReason.NosAmountCondition => "NOS_AMOUNT_CONDITION",
         EveReason.RecipientFull => "RECIPIENT_FULL",
+        EveReason.ChanceFailed => "CHANCE_FAILED",
+        EveReason.Immune => "IMMUNE",
+        EveReason.Expired => "EXPIRED",
+        EveReason.EcmSourceException => "ECM_SOURCE_EXCEPTION",
         _ => throw new System.ArgumentOutOfRangeException(nameof(reason)),
     };
 }

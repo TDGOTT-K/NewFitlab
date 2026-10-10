@@ -1,5 +1,19 @@
 [
   {
+    "id": "combat-ecm", "group": "C7 fitted ECM", "schemaVersion": 9,
+    "observeAtUs": [0, 1000000, 19000000, 20000000, 21000000, 39000000, 40000000,
+      59000000, 60000000, 61000000, 79000000, 80000000, 99000000, 100000000, 101000000,
+      120000000, 140000000, 160000000, 180000000],
+    "locks": { "alpha": ["zeta"], "zeta": ["alpha"] },
+    "pilots": [
+      { "id": "alpha", "x": 0, "shield": 1, "armor": 1, "capacitor": 0.04,
+        "eft": "[Griffin, C7 ECM]\n\nLadar ECM II\n" },
+      { "id": "zeta", "x": 15000, "shield": 1, "armor": 1,
+        "onlineOnly": ["eft-2"],
+        "eft": "[Rifter, C7 ECM recipient]\nSignal Amplifier II\n" }
+    ]
+  },
+  {
     "id": "combat-injection", "group": "C6 fitted capacitor injection", "schemaVersion": 8,
     "observeAtUs": [0, 1000000, 11000000, 12000000, 13000000, 23000000, 24000000, 25000000,
       36000000, 60000000],

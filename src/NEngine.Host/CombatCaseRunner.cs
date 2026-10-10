@@ -13,6 +13,7 @@ using NEngine.Rules.Eve.Combat.Targeting;
 using NEngine.Rules.Eve.Combat.Neutralizers;
 using NEngine.Rules.Eve.Combat.Nos;
 using NEngine.Rules.Eve.Combat.Injection;
+using NEngine.Rules.Eve.Combat.Ecm;
 
 namespace NEngine.Host;
 
@@ -39,6 +40,7 @@ public static class CombatCaseRunner
         var nos = scenario.SchemaVersion == 7 ? simulation.Api<NosApi>(EveModules.Id(EveModule.Nos)) : null;
         var injection = scenario.SchemaVersion == 8
             ? simulation.Api<InjectionApi>(EveModules.Id(EveModule.Injection)) : null;
+        var ecm = scenario.SchemaVersion == 9 ? simulation.Api<EcmApi>(EveModules.Id(EveModule.Ecm)) : null;
         var result = new SortedDictionary<string, double>(StringComparer.Ordinal);
         var eventCounts = new Dictionary<string, int>(StringComparer.Ordinal);
         var shotCounts = new Dictionary<int, long>();
@@ -63,12 +65,18 @@ public static class CombatCaseRunner
                 result[path + "armor"] = hp.Armor;
                 result[path + "hull"] = hp.Hull;
                 result[path + "capacitor"] = capacitor.Amount(ship, time);
-                if (scenario.SchemaVersion == 5)
+                if (scenario.SchemaVersion is 5 or 9)
                 {
                     result[path + "destroyed"] = defense.InSpace(ship) ? 0 : 1;
                     for (var t = 0; t < definition.Ships.Length; t++)
                         result[path + "locks/" + definition.Ships[t].Id] =
                             targeting.Contains(ship, definition.Ship(t)) ? 1 : 0;
+                    if (ecm is not null)
+                    {
+                        result[path + "ecm/sources"] = ecm.Sources(ship);
+                        result[path + "ecm/sourceLockAllowed"] =
+                            targeting.Failure(ship, definition.Ship(1 - i)) == EveReason.None ? 1 : 0;
+                    }
                 }
             }
             for (var i = 0; i < definition.Drones.Length; i++)
@@ -112,6 +120,23 @@ public static class CombatCaseRunner
                     }
                     if (module.Kind == ModuleKind.Missile)
                         CombatMissileObservations.Project(simulation, entity, module.Missile!, path, result);
+                }
+                else if (module.Kind == ModuleKind.Ecm)
+                {
+                    var row = ecm!.Read(entity);
+                    result[path + "activations"] = row.Activations;
+                    result[path + "readyAtUs"] = row.ReadyAtUs;
+                    result[path + "active"] = row.Active ? 1 : 0;
+                    result[path + "retryAtUs"] = row.RetryAtUs;
+                    result[path + "ecm/timeUs"] = row.AttemptAtUs;
+                    result[path + "ecm/chance"] = row.Chance;
+                    result[path + "ecm/sample"] = row.Sample;
+                    result[path + "ecm/applied"] = row.Applied ? 1 : 0;
+                    result[path + "ecm/jamStrength"] = row.JamStrength;
+                    result[path + "ecm/sensorStrength"] = row.SensorStrength;
+                    result[path + "ecm/rangeMultiplier"] = row.RangeMultiplier;
+                    result[path + "ecm/expiresAtUs"] = row.ExpiresAtUs;
+                    result[path + "ecm/active"] = row.EffectActive ? 1 : 0;
                 }
                 else if (module.Kind == ModuleKind.Neutralizer)
                 {

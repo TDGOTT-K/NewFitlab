@@ -29,7 +29,10 @@ public sealed class CompiledFit
 
 public static class FitCompiler
 {
-    public static CompiledFit Compile(StaticData data, FitInput fit)
+    public static CompiledFit Compile(StaticData data, FitInput fit) => Compile(data, fit, null);
+
+    /// <summary>Optional hull roots expose runtime defaults through the same modifier program.</summary>
+    public static CompiledFit Compile(StaticData data, FitInput fit, IReadOnlyList<int>? hullAttributes)
     {
         var issues = new List<FitIssue>();
         var items = FitItems.Build(data, fit, issues);
@@ -73,18 +76,22 @@ public static class FitCompiler
                 }
             }
         }
-        var slots = AllocateSlots(data, items, edges);
+        var slots = AllocateSlots(data, items, edges, hullAttributes);
         var program = Build(data, items, edges, slots, issues);
         return new CompiledFit(data, items, edges, slots, program, issues);
     }
 
     /// <summary>Slots for every declared attribute of output items, every edge endpoint, and attribute bounds.
     /// Sorted by (item, attribute) so slot numbers are reproducible.</summary>
-    private static Dictionary<ItemAttribute, int> AllocateSlots(StaticData data, List<FitItem> items, List<Edge> edges)
+    private static Dictionary<ItemAttribute, int> AllocateSlots(StaticData data, List<FitItem> items, List<Edge> edges,
+        IReadOnlyList<int>? hullAttributes)
     {
         var needed = new HashSet<ItemAttribute>();
         // Required even without a trained Drones skill: use the SDE default, then final skill/ship modifiers.
         needed.Add(new(FitItems.Character, 352));
+        // Runtime capability roots include undeclared SDE defaults and still settle through the fitted program.
+        if (hullAttributes is not null)
+            foreach (var attribute in hullAttributes) needed.Add(new(FitItems.Hull, attribute));
         foreach (var item in items)
         {
             if (item.Path is null || item.TypeId < 0) continue;

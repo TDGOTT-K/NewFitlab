@@ -80,7 +80,7 @@ def main():
             fit = imported["fit"]
             fit["skills"] = skills
             for item in fit["items"]:
-                item["active"] = True
+                item["active"] = item["id"] not in pilot.get("onlineOnly", [])
             participants.append({"id": pilot["id"], "team": pilot["id"], "fit": fit,
                                  "position": {"x": pilot["x"], "y": 0, "z": 0},
                                  "velocity": pilot.get("velocity", {"x": 0, "y": 0, "z": 0}),
@@ -102,6 +102,9 @@ def main():
         legacy.save(request_path, request)
         setup = {"locks": config["locks"], "observeAtUs": times}
         version = config.get("schemaVersion", 1)
+        if version == 9:
+            setup["schemaVersion"] = version
+            setup["ecmFits"] = {p["id"]: p["eft"] for p in config["pilots"]}
         if version == 8:
             setup["schemaVersion"] = version
             setup["injectionFits"] = {p["id"]: p["eft"] for p in config["pilots"]}

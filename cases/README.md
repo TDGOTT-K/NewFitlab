@@ -118,6 +118,26 @@ Capture with `python tools/capture/combat/capture.py --case combat-neutralizer`;
 without rewriting answers. C1-C5 cases, references and hashes are preserved. NOS, injection, EWAR, remote
 capacitor, motion, destruction and mixed-mechanism scenarios remain outside this slice.
 
+C7 uses `schemaVersion: 9` for `combat-ecm`, one stationary fitted Griffin/Rifter experiment.
+The source fits Ladar ECM II; the recipient fits an online Signal Amplifier II and already locks the source.
+Capture runs actual unchanged frozen activation/payment and effects: insufficient capacitor at 0 seconds,
+paid misses at 20/40 seconds, a success at 60 seconds, continuous successes, and expiry after a 100-second miss.
+The 20-second paid cycle consumes 21.75 GJ even when the random attempt fails. The recipient retains its
+jammer lock throughout successes (the captured ECM source exception); no other target acquisition is claimed.
+The sole unchanged runtime implementation is adopted under ARCHITECTURE 12.1(3), confidence medium (#268).
+Each hull carries `ecmEft`; the single ability binds `fitPath` to a fitted medium-slot item. Admission consumes
+compiled module 6/73/54/2044/241/239/240/238 and hull 208..211/872/2253/482/55/76, including requested SDE
+default receiver roots in the same Dogma program. Captured numbers cannot replace those fitted capabilities.
+Version 9 preserves base event counters and adds `EffectAttempted`, `EffectStarted`, `EffectEnded`, `LockLost`.
+Ship observations add `destroyed`, completed `locks/<target>`, `ecm/sources` and `ecm/sourceLockAllowed`.
+Module observations add `active`, `retryAtUs` and last-attempt `ecm/{timeUs,chance,sample,applied,jamStrength,
+sensorStrength,rangeMultiplier,expiresAtUs,active}`; before the first attempt times are -1 and values zero.
+Expiry is -1 for failed attempts; successful effect expiry remains visible after it ends. Full raw events
+retain every activation and attempt. Collector `onlineOnly` item ids set passive module state through the
+existing fitting API; no engine modification or collector-side chance calculation is used.
+Capture with `python tools/capture/combat/capture.py --case combat-ecm`; add `--validate` to reproduce without
+rewriting answers. Other EWAR, mixed mechanisms, moving hulls, destruction and targeting automation are excluded.
+
 C3 uses `schemaVersion: 3`, with the #147 user/operator decisions cited in each case's `sources`.
 It preserves existing observations and adds missile event counts and launcher `missile/` observations:
 position x/y/z, speed, deterministic lifetime sample and selected lifetimeUs, sampled impact signature/speed,

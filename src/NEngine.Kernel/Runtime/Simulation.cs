@@ -12,8 +12,9 @@ public sealed class Simulation
     private readonly ModuleContext[] contexts;
     private readonly EventQueue queue;
     private readonly EventJournal journal;
-    private readonly List<DeferredCommand> commands = [];
-    private readonly List<DeferredCommand> applying = [];
+    // Reserve the first small batch even when its first send is delayed; larger batches grow as before.
+    private readonly List<DeferredCommand> commands = new(4);
+    private readonly List<DeferredCommand> applying = new(4);
     private readonly bool[] dirty;
     private long nextCommand;
     private int budget;
