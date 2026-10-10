@@ -1,6 +1,6 @@
 {
   "id": "kb-654",
-  "source": "zkillboard_single_loss_fallback, kb-representative-fits-v1, ",
-  "eft": null,
+  "source": "zkillboard_single_loss_fallback, kb-representative-fits-v1, https://zkillboard.com/kill/138733954/, killmail 138733954, hash cf0bd0a288f360b0b36151ce7e5603f80c281a9b",
+  "eft": "[Kryos, Recorded loss 138733954]\n\nDamage Control I\nInertial Stabilizers II\nInertial Stabilizers II\nInertial Stabilizers II\n\n10MN Afterburner I\nCivilian Thermal Shield Hardener\nMedium Shield Extender I\nEM Shield Amplifier I\n\nPrototype Cloaking Device I\nCore Probe Launcher I, Core Scanner Probe I\n\nMedium Polycarbon Engine Housing I\nMedium EM Shield Reinforcer I\nMedium Gravity Capacitor Upgrade I\n\nCore Scanner Probe I x8\nInternal-5 'Pochven' Filament x13",
   "skills": "all5"
 }
