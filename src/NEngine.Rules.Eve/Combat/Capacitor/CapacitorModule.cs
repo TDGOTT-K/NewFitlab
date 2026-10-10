@@ -80,12 +80,14 @@ internal sealed class CapacitorModule(CombatDefinition definition) : ISimulation
             stopped!.Write(destroyed, new(true));
             return;
         }
-        if ((CapacitorCommand)command.Data.Code != CapacitorCommand.Spend)
+        var kind = (CapacitorCommand)command.Data.Code;
+        if (kind is not (CapacitorCommand.Spend or CapacitorCommand.Gain))
             throw new KernelFaultException(KernelFault.Registration);
         var ship = command.Data.Target;
         var amount = command.Data.Value;
         if (amount == 0) return;
-        rows.Write(ship, new CapacitorRow(api.Amount(ship, context.TimeUs) - amount, context.TimeUs));
+        var delta = kind == CapacitorCommand.Gain ? amount : -amount;
+        rows.Write(ship, new CapacitorRow(api.Amount(ship, context.TimeUs) + delta, context.TimeUs));
     }
 
     public void Settle(ModuleContext context) { }

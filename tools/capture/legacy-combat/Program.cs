@@ -57,12 +57,14 @@ var input = new
                 var turret = a.Turret is not null && a.Mechanism == "direct";
                 var repair = a.Repair;
                 var neutralizer = version == 6 && p.Energy?.Operation == "neutralize";
-                if (!turret && !neutralizer && (a.Mechanism != "repair" || repair!.Targeting != "self"
+                var nos = version == 7 && p.Energy?.Operation == "nosferatu";
+                if (!turret && !neutralizer && !nos && (a.Mechanism != "repair" || repair!.Targeting != "self"
                     || repair.AmountSampling != "activation")) throw new NotSupportedException(a.Mechanism);
                 return new
                 {
-                    a.Id, kind = neutralizer ? "neutralizer" : turret ? "turret" : "localRepair", a.Active,
-                    target = turret || neutralizer ? a.TargetId ?? (s.Drone is not null ? "zeta" : null) : null,
+                    a.Id, kind = nos ? "nos" : neutralizer ? "neutralizer" : turret ? "turret" : "localRepair",
+                    a.Active,
+                    target = turret || neutralizer || nos ? a.TargetId ?? (s.Drone is not null ? "zeta" : null) : null,
                     damage = turret ? p.Damage : 0, p.CycleUs, p.Range,
                     p.CapacitorCost,
                     profile = new { em = a.DamageProfile?.Em ?? 0, explosive = a.DamageProfile?.Explosive ?? 0,
@@ -154,7 +156,7 @@ foreach (var time in setup.GetProperty("observeAtUs").EnumerateArray().Select(t 
                 foreach (var target in world.Ships)
                     stats[module + "target/" + target.Id] = a.Active && a.TargetId == target.Id ? 1 : 0;
             }
-            if (version == 6)
+            if (version is 6 or 7)
             {
                 stats[module + "active"] = a.Active ? 1 : 0;
                 stats[module + "retryAtUs"] = a.Retry?.RetryAtUs ?? -1;
@@ -169,6 +171,9 @@ foreach (var time in setup.GetProperty("observeAtUs").EnumerateArray().Select(t 
                 stats[module + "energy/targetBefore"] = energy?.TargetBefore ?? 0;
                 stats[module + "energy/targetAfter"] = energy?.TargetAfter ?? 0;
                 stats[module + "energy/rangeMultiplier"] = energy?.Inputs!.Range!.Multiplier ?? 0;
+                if (version == 7)
+                    stats[module + "energy/conditionSatisfied"] = energy is null ? 0
+                        : energy.Reason == "NOS_AMOUNT_CONDITION" ? 0 : 1;
             }
             else if (a.Turret is not null) stats[module + "ammo"] = a.Ammo;
             else stats[module + "pendingDueUs"] = world.Repairs
@@ -180,10 +185,11 @@ foreach (var time in setup.GetProperty("observeAtUs").EnumerateArray().Select(t 
 var output = JsonSerializer.SerializeToNode(new { input, stats, events = simulation.Events },
     new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase })!;
 if (version == 5) output["input"]!["commands"] = JsonNode.Parse(setup.GetProperty("commands").GetRawText());
-if (version == 6)
+if (version is 6 or 7)
     foreach (var ship in output["input"]!["ships"]!.AsArray())
     {
-        ship!["neutralizerEft"] = setup.GetProperty("neutralizerFits")
+        ship![version == 6 ? "neutralizerEft" : "nosEft"]
+            = setup.GetProperty(version == 6 ? "neutralizerFits" : "nosFits")
             .GetProperty(ship["id"]!.GetValue<string>()).GetString();
         var items = request.Participants.Single(p => p.Id == ship["id"]!.GetValue<string>()).Fit.Items
             .Where(item => store.Read("typeDogma", item.TypeId).GetProperty("dogmaEffects").EnumerateArray()

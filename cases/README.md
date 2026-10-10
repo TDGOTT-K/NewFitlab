@@ -164,6 +164,24 @@ Capture/validation use `tools/capture/combat/capture.py --case combat-drone-life
 the complete actual event stream. No existing scenario or reference is regenerated. Other drone families,
 dynamic deployment orders, drone damage/destruction, carrier loss and target switching remain outside this slice.
 
+C6 NOS uses `schemaVersion: 7` for one stationary two-hull fitted transfer scenario, `combat-nos`.
+`nosEft` compiles each hull with All 5; each `nos` module binds its distinct `fitPath` to a real group68
+default effect6197 module. Final fitted90/73/6/54/2044 provide amount/cycle/payment/optimal/falloff;
+hull482/55/2045 provide capacitor capacity/recharge/received multiplier. Admission requires the compiled
+1945 NOS override to be zero and2138 to name2045. Missing1945 is compiled from the declared SDE default.
+No caller numeric capability overrides are authoritative. Blood Raider override behavior, injection,
+mixed mechanisms, motion, EWAR and destruction require separate captured experiments.
+The unchanged frozen engine supplies 528 observations and complete requests/setup/events before runtime
+implementation (#262, section12.1(3), confidence medium). At12500m, Arbitrator Medium Energy Nosferatu II
+transfers30.272270949133723 GJ at0/5s, with cost0 and fitted5s cycles; its Small Energy Nosferatu II stops
+at0s outside optimal+3*falloff. From10s, ordinary NOS rejects transfer because source **amount** is no
+longer below target amount, despite its lower capacitor fraction. The module still activates and advances
+its paid cycle. Delivery conserves capacitor, limits transfer by target amount/source headroom, and both
+hulls recharge between deliveries. Version7 retains version6 observation names and adds per-module
+`energy/conditionSatisfied` (0 before any delivery or when the captured amount condition rejects, 1 otherwise).
+Capture/validation: `python tools/capture/combat/capture.py --case combat-nos [--validate]`.
+All earlier scenarios, reference values/hashes, tolerances and performance gates are retained.
+
 ## 物品路径
 
 三方（Pyfa、旧引擎、新引擎）用同一套路径标识物品：
