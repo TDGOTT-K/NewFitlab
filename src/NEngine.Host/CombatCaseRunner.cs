@@ -288,6 +288,17 @@ public static class CombatCaseRunner
                     result[path + "activations"] = row.Activations;
                     result[path + "readyAtUs"] = row.ReadyAtUs;
                     result[path + "pendingDueUs"] = row.PendingDueUs;
+                    if (module.Kind == ModuleKind.RemoteRepair)
+                    {
+                        result[path + "active"] = row.Active ? 1 : 0;
+                        result[path + "retryAtUs"] = row.RetryAtUs;
+                        result[path + "repair/amount"] = fitted.Attribute(
+                            definition.Ship(module.Ship), module.RepairAmountSlot);
+                        result[path + "repair/cycleUs"] = module.CycleUs;
+                        result[path + "repair/capacitorCost"] = module.CapacitorCost;
+                        result[path + "repair/range"] = module.Range;
+                        result[path + "repair/falloff"] = module.Falloff;
+                    }
                 }
             }
         }

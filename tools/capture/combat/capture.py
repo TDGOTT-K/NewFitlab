@@ -109,6 +109,10 @@ def main():
             setup["schemaVersion"] = version
             setup["remoteCapacitorFits"] = {p["id"]: p["eft"] for p in config["pilots"]}
             setup["energyTargets"] = config["energyTargets"]
+        if version == 15:
+            setup["schemaVersion"] = version
+            setup["repairFits"] = {p["id"]: p["eft"] for p in config["pilots"]}
+            setup["repairTargets"] = config["repairTargets"]
         if version == 14:
             setup["schemaVersion"] = version
             setup["painterFits"] = {p["id"]: p["eft"] for p in config["pilots"]}

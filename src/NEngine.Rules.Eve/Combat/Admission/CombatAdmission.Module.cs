@@ -144,11 +144,20 @@ public static partial class CombatAdmission
                 || m.CapacitorCost != 0 || m.Range != 0 || m.ReloadDurationUs <= 0)
                 return CombatAdmissionError.Ammunition;
         }
+        else if (m.Kind == ModuleKind.RemoteRepair)
+        {
+            if (m.Target is null || !shipIndex.TryGetValue(m.Target, out target) || target == shipOrdinal)
+                return CombatAdmissionError.Target;
+            if (!Positive(m.RepairAmount) || m.RepairAmountSlot < 0 || !NonNegative(m.Falloff)
+                || m.Range + 3 * m.Falloff > 1e9 || m.Ammo != 0 || m.AmmoPerActivation != 0
+                || m.ReloadCapacity != 0 || m.ReloadDurationUs != 0 || m.AutomaticReload || m.ReloadReserve != 0)
+                return CombatAdmissionError.Value;
+        }
         else if (m.Target is not null || !Positive(m.RepairAmount) || m.Ammo != 0 || m.AmmoPerActivation != 0)
             return CombatAdmissionError.Value;
         var key = m.Kind is ModuleKind.LocalRepair or ModuleKind.Neutralizer or ModuleKind.Nos
             or ModuleKind.Injection or ModuleKind.Ecm or ModuleKind.SensorDamp or ModuleKind.TrackingDisruption
-            or ModuleKind.StasisWeb or ModuleKind.TargetPainter or ModuleKind.RemoteCapacitor
+            or ModuleKind.StasisWeb or ModuleKind.TargetPainter or ModuleKind.RemoteRepair or ModuleKind.RemoteCapacitor
             or ModuleKind.WarpDisruption
             ? null : SampleKeyCompiler.Compile([
             new("domain", Text: m.Kind == ModuleKind.Turret ? TurretSampleDomain : "missile-lifetime-v1"),
@@ -167,7 +176,7 @@ public static partial class CombatAdmission
             m.RepairAtEnd, key, m.Missile, droneOrdinal, Neutralizer: m.Neutralizer, Nos: m.Nos,
             Injection: m.Injection, Ecm: m.Ecm, Damp: m.Damp, Disruption: m.Disruption,
             TurretSlots: m.TurretSlots, StopAtUs: m.StopAtUs, Warp: m.Warp, WebPercent: m.WebPercent,
-            PainterPercent: m.PainterPercent, RemoteCapacitor: m.RemoteCapacitor);
+            PainterPercent: m.PainterPercent, RepairAmountSlot: m.RepairAmountSlot, RemoteCapacitor: m.RemoteCapacitor);
         return CombatAdmissionError.None;
     }
 

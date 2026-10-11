@@ -18,6 +18,48 @@
     ]
   },
   {
+    "id": "combat-remote-armor", "group": "C8 fitted friendly remote armor", "schemaVersion": 15,
+    "observeAtUs": [0, 3000000, 4000000, 8000000, 9000000, 12000000, 15000000, 16000000, 24000000, 36000000, 60000000],
+    "locks": { "alpha": ["zeta"], "beta": ["far"], "far": [], "unlocked": [], "zeta": [] },
+    "repairTargets": { "alpha": ["zeta"], "beta": ["far", "unlocked"] },
+    "pilots": [
+      { "id": "alpha", "team": "logistics", "x": 0, "shield": 1, "armor": 1, "capacitor": 0,
+        "onlineOnly": ["eft-2"],
+        "eft": "[Rifter, C8 armor source]\nSignal Amplifier II\n\n\nSmall Remote Armor Repairer II\n" },
+      { "id": "beta", "team": "logistics", "x": 0, "shield": 1, "armor": 1,
+        "onlineOnly": ["eft-2"],
+        "eft": "[Rifter, C8 armor controls]\nSignal Amplifier II\n\n\nSmall Remote Armor Repairer II\nSmall Remote Armor Repairer II\n" },
+      { "id": "far", "team": "logistics", "x": 20000, "shield": 1, "armor": 0.85,
+        "eft": "[Rifter, C8 far recipient]\n" },
+      { "id": "unlocked", "team": "logistics", "x": 1000, "shield": 1, "armor": 0.85,
+        "eft": "[Rifter, C8 unlocked recipient]\n" },
+      { "id": "zeta", "team": "logistics", "x": 1000, "shield": 1, "armor": 0.85,
+        "onlineOnly": ["eft-2"],
+        "eft": "[Rifter, C8 armor recipient]\n200mm Steel Plates II\n" }
+    ]
+  },
+  {
+    "id": "combat-remote-shield", "group": "C8 fitted friendly remote shield", "schemaVersion": 15,
+    "observeAtUs": [0, 3000000, 4000000, 8000000, 9000000, 12000000, 15000000, 16000000, 24000000, 36000000, 60000000],
+    "locks": { "alpha": ["zeta"], "beta": ["far"], "far": [], "unlocked": [], "zeta": [] },
+    "repairTargets": { "alpha": ["zeta"], "beta": ["far", "unlocked"] },
+    "pilots": [
+      { "id": "alpha", "team": "logistics", "x": 0, "shield": 1, "armor": 1, "capacitor": 0,
+        "onlineOnly": ["eft-2"],
+        "eft": "[Rifter, C8 shield source]\nSignal Amplifier II\n\n\nSmall Remote Shield Booster II\n" },
+      { "id": "beta", "team": "logistics", "x": 0, "shield": 1, "armor": 1,
+        "onlineOnly": ["eft-2"],
+        "eft": "[Rifter, C8 shield controls]\nSignal Amplifier II\n\n\nSmall Remote Shield Booster II\nSmall Remote Shield Booster II\n" },
+      { "id": "far", "team": "logistics", "x": 30000, "shield": 0.75, "armor": 1,
+        "eft": "[Rifter, C8 far recipient]\n" },
+      { "id": "unlocked", "team": "logistics", "x": 1000, "shield": 0.75, "armor": 1,
+        "eft": "[Rifter, C8 unlocked recipient]\n" },
+      { "id": "zeta", "team": "logistics", "x": 1000, "shield": 0.75, "armor": 1,
+        "onlineOnly": ["eft-3"],
+        "eft": "[Rifter, C8 shield recipient]\n\nSmall Shield Extender II\n" }
+    ]
+  },
+  {
     "id": "combat-target-painter", "group": "C7 fitted target painter", "schemaVersion": 14,
     "observeAtUs": [0, 1000000, 9000000, 10000000, 11000000, 19000000, 20000000,
       21000000, 29000000, 30000000, 31000000, 60000000],
