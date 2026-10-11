@@ -17,12 +17,14 @@ internal sealed partial class RepairModule
         var row = rows.Read(entity);
         var now = context.TimeUs;
         var ship = definition.Ship(module.Ship);
-        if (capacitor.Amount(ship, now) < module.CapacitorCost)
+        var target = module.Kind == ModuleKind.RemoteRepair ? definition.Ship(module.Target) : ship;
+        var failure = capacitor.Amount(ship, now) < module.CapacitorCost
+            ? EveReason.InsufficientCapacitor : Eligibility(module, ship, target);
+        if (failure != EveReason.None)
         {
             var retry = ModuleCycle.RetryAfterFailure(row.Active, now, module.CycleUs);
             rows.Write(entity, row with { RetryAtUs = retry });
-            context.Emit((int)EveEvent.ActivationFailed, ship, ship, entity, 0,
-                reason: (int)EveReason.InsufficientCapacitor);
+            context.Emit((int)EveEvent.ActivationFailed, ship, target, entity, 0, reason: (int)failure);
             if (row.Active)
                 context.Schedule(ModuleCycle.Activation(context.Id, entity, ModuleCycle.Due(row.ReadyAtUs, retry),
                     (int)RepairEvent.Activate));
@@ -30,14 +32,16 @@ internal sealed partial class RepairModule
         }
         capacitorCommands.Spend(ship, entity, module.CapacitorCost);
         var ready = checked(now + module.CycleUs);
-        var activation = context.Emit((int)EveEvent.Activated, ship, ship, entity, module.CapacitorCost);
+        var activation = context.Emit((int)EveEvent.Activated, ship, target, entity, module.CapacitorCost);
         var due = module.RepairAtEnd ? ready : now;
+        var amount = module.Kind == ModuleKind.RemoteRepair
+            ? fitted.Attribute(ship, module.RepairAmountSlot) : module.RepairAmount;
         rows.Write(entity, row with
         {
             Activations = row.Activations + 1, ReadyAtUs = ready, RetryAtUs = ModuleCycle.NoTime,
-            PendingCause = activation, PendingDueUs = due, PendingAmount = module.RepairAmount,
+            PendingCause = activation, PendingDueUs = due, PendingAmount = amount,
         });
-        context.Emit((int)EveEvent.RepairScheduled, ship, ship, entity, module.RepairAmount, activation,
+        context.Emit((int)EveEvent.RepairScheduled, ship, target, entity, amount, activation,
             (int)(module.RepairAtEnd ? EveReason.RepairAtEnd : EveReason.RepairAtStart));
         var phase = module.RepairAtEnd ? EvePhase.PreDecisionRepair : EvePhase.ActivationRepair;
         // Frozen order of simultaneous completions: (DueAtUs, "repair-" + cause) ordinal.
@@ -52,7 +56,25 @@ internal sealed partial class RepairModule
         ref readonly var module = ref definition.ModuleOf(entity);
         var row = rows.Read(entity);
         var ship = definition.Ship(module.Ship);
+        var target = module.Kind == ModuleKind.RemoteRepair ? definition.Ship(module.Target) : ship;
         rows.Write(entity, row with { PendingCause = -1, PendingDueUs = ModuleCycle.NoTime, PendingAmount = 0 });
-        defenseCommands.Repair(ship, ship, entity, row.PendingCause, module.RepairLayer, row.PendingAmount);
+        var failure = Eligibility(module, ship, target);
+        if (failure != EveReason.None)
+        {
+            context.Emit((int)EveEvent.RepairCancelled, ship, target, entity, 0, row.PendingCause, (int)failure);
+            return;
+        }
+        var amount = module.Kind == ModuleKind.RemoteRepair
+            ? fitted.Attribute(ship, module.RepairAmountSlot) : row.PendingAmount;
+        defenseCommands.Repair(ship, target, entity, row.PendingCause, module.RepairLayer, amount);
+    }
+
+    private EveReason Eligibility(in FittedModule module, EntityId ship, EntityId target)
+    {
+        if (module.Kind != ModuleKind.RemoteRepair) return EveReason.None;
+        var failure = targeting.Failure(ship, target);
+        if (failure != EveReason.None) return failure;
+        return space.Distance(ship, target) > module.Range + 3 * module.Falloff
+            ? EveReason.OutOfRange : EveReason.None;
     }
 }

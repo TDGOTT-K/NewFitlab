@@ -137,7 +137,7 @@ public readonly record struct LayerDefinition(double Capacity, double Hitpoints,
 public enum ModuleKind : byte
 {
     Turret, LocalRepair, Missile, Neutralizer, Nos, Injection, Ecm, SensorDamp, TrackingDisruption,
-    WarpDisruption, StasisWeb, TargetPainter,
+    WarpDisruption, StasisWeb, TargetPainter, RemoteRepair,
 }
 
 /// <summary>
@@ -155,7 +155,7 @@ public readonly record struct FittedModule(
     NeutralizerParameters? Neutralizer = null, NosParameters? Nos = null, InjectionParameters? Injection = null,
     EcmParameters? Ecm = null, DampParameters? Damp = null, DisruptionParameters? Disruption = null,
     TurretAttributeSlots? TurretSlots = null, long? StopAtUs = null, WarpParameters? Warp = null,
-    double? WebPercent = null, double? PainterPercent = null)
+    double? WebPercent = null, double? PainterPercent = null, int RepairAmountSlot = -1)
 {
     public bool HasTarget => Target >= 0;
     public bool IsDroneWeapon => Drone >= 0;

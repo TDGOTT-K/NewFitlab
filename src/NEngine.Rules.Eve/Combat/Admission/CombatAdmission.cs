@@ -38,6 +38,8 @@ public static partial class CombatAdmission
     {
         var bodiesInput = new CombatShipInput[input.Ships.Count];
         for (var i = 0; i < bodiesInput.Length; i++) bodiesInput[i] = input.Ships[i];
+        var repairError = RemoteRepairs(input, bodiesInput);
+        if (repairError != CombatAdmissionError.None) return Reject(repairError, "remoteRepairs");
         var painterError = PainterModules(input, bodiesInput, out var painter);
         if (painterError != CombatAdmissionError.None) return Reject(painterError, "targetPainter");
         var neutralizerError = Neutralizers(input, bodiesInput, out var neutralizers);

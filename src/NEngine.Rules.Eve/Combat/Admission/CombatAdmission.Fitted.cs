@@ -8,7 +8,8 @@ public static partial class CombatAdmission
     // Motion-only fixtures still own scalar targeting/signature evidence (not fitted hull replacements).
     private static FittedDefinition? Fitted(CombatShipInput ship)
     {
-        var ewar = ship.DampFit ?? ship.DisruptionFit ?? ship.WarpFit ?? ship.WebFit ?? ship.PainterFit;
+        var ewar = ship.DampFit ?? ship.DisruptionFit ?? ship.WarpFit ?? ship.WebFit ?? ship.PainterFit
+            ?? ship.RepairFit;
         var fit = ewar ?? ship.Motion?.Fit;
         if (fit is null) return null;
         int Slot(int attribute) => fit.Slots.TryGetValue(new(1, attribute), out var slot) ? slot : -1;

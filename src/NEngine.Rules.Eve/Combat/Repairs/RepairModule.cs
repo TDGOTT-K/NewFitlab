@@ -2,12 +2,15 @@ using NEngine.Kernel.Runtime;
 using NEngine.Rules.Eve.Combat.Capacitor;
 using NEngine.Rules.Eve.Combat.Cycles;
 using NEngine.Rules.Eve.Combat.Defense;
+using NEngine.Rules.Eve.Combat.Fitted;
+using NEngine.Rules.Eve.Combat.Space;
+using NEngine.Rules.Eve.Combat.Targeting;
 
 namespace NEngine.Rules.Eve.Combat.Repairs;
 
 /// <summary>
-/// One local repairer (row index = module entity). A paid cycle holds its pending completion here, with the
-/// amount sampled at activation (frozen AmountSampling=activation), so nothing is re-derived from history.
+/// One repairer (row index = module entity). Local amounts are sampled at activation; fitted remote amounts
+/// are read from the shared attribute owner at completion. A paid cycle holds its pending completion here.
 /// </summary>
 public readonly record struct RepairRow(
     bool Active, long ReadyAtUs, long RetryAtUs, long Activations, long PendingCause, long PendingDueUs,
@@ -37,7 +40,7 @@ internal enum RepairEvent { Activate = 1, Complete = 2 }
 /// <summary>
 /// Local self repair (frozen RepairMechanism + RepairSystem, rule paid-repair-cycle-v7). Exemplar for every
 /// "pay now, apply later" mechanism: the completion is a queue event, never a scan of pending lists.
-/// Remote repair, falloff, ancillary and mutadaptive variants extend this directory, not the kernel.
+/// Ordinary friendly remote repair shares this queue; falloff delivery and special variants are not admitted.
 /// </summary>
 public sealed class RepairFactory(CombatDefinition definition) : IModuleFactory
 {
@@ -51,6 +54,9 @@ internal sealed partial class RepairModule(CombatDefinition definition) : ISimul
     private CapacitorApi capacitor = null!;
     private CapacitorCommands capacitorCommands = null!;
     private DefenseCommands defenseCommands = null!;
+    private TargetingApi targeting = null!;
+    private SpaceApi space = null!;
+    private FittedApi fitted = null!;
 
     public void Initialize(ModuleContext context)
     {
@@ -58,7 +64,7 @@ internal sealed partial class RepairModule(CombatDefinition definition) : ISimul
         for (var m = 0; m < definition.Modules.Length; m++)
         {
             ref readonly var module = ref definition.Modules[m];
-            if (module.Kind != ModuleKind.LocalRepair) continue;
+            if (module.Kind is not (ModuleKind.LocalRepair or ModuleKind.RemoteRepair)) continue;
             var entity = definition.Module(m);
             rows.Write(entity, new RepairRow(module.Active, 0, ModuleCycle.NoTime, 0, -1, ModuleCycle.NoTime, 0));
             if (module.Active)
@@ -72,6 +78,9 @@ internal sealed partial class RepairModule(CombatDefinition definition) : ISimul
         capacitor = context.Api<CapacitorApi>(EveModules.Id(EveModule.Capacitor));
         capacitorCommands = CapacitorCommands.Bind(context);
         defenseCommands = DefenseCommands.Bind(context);
+        targeting = context.Api<TargetingApi>(EveModules.Id(EveModule.Targeting));
+        space = context.Api<SpaceApi>(EveModules.Id(EveModule.Space));
+        fitted = context.Api<FittedApi>(EveModules.Id(EveModule.Fitted));
     }
 
     public void Handle(in ScheduledEvent item, ModuleContext context)
