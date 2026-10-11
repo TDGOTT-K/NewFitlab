@@ -23,9 +23,9 @@ def names(row, field="name"):
 
 
 def fixtures(archive):
-    types, groups, categories, attributes, units, dogma = (
+    types, groups, categories, attributes, units, dogma, effect_defs = (
         rows(archive, table) for table in
-        ("types", "groups", "categories", "dogmaAttributes", "dogmaUnits", "typeDogma"))
+        ("types", "groups", "categories", "dogmaAttributes", "dogmaUnits", "typeDogma", "dogmaEffects"))
 
     def summary(type_id):
         item = types[type_id]
@@ -58,9 +58,23 @@ def fixtures(archive):
         rack_markers = {11: "low", 13: "med", 12: "high", 2663: "rig", 3772: "sub"}
         effects = sorted(e["effectID"] for e in dogma.get(type_id, {}).get("dogmaEffects", []))
         rack = next((rack_markers[e] for e in effects if e in rack_markers), None)
+        category = groups[item["groupID"]]["categoryID"]
+        hull, module = category in (6, 65), category in (7, 32, 66)
+        metadata = ["offline", "online"] if module else None
+        categories_used = {effect_defs[e]["effectCategoryID"] for e in effects if e != 16}
+        if module and categories_used.intersection((1, 2, 3)):
+            metadata.append("active")
+        if module and 5 in categories_used:
+            metadata.append("overload")
         return {"type": summary(type_id), "groupName": groups[item["groupID"]]["name"]["en"], "rack": rack,
                 "attributes": {str(key): values[key] for key in sorted(values)}, "requiredSkills": skills,
-                "attributeInfo": info}
+                "attributeInfo": info,
+                "slots": {name: values.get(attribute) for name, attribute in
+                          (("high", 14), ("med", 13), ("low", 12), ("rig", 1137), ("sub", 1367))} if hull else None,
+                "hardpoints": {"turret": values.get(102), "launcher": values.get(101)} if hull else None,
+                "metadataStates": metadata,
+                "acceptedStates": ["offline", "online", "active", "overload"] if module else None,
+                "unsupported": ["subsystem.contributions"] if hull or category == 32 else []}
 
     ids = {row["name"]["en"]: key for key, row in types.items() if row.get("published")}
     samples = [("hull", ids["Rifter"]), ("module", ids["200mm AutoCannon II"]),
@@ -68,6 +82,13 @@ def fixtures(archive):
     missing = next(key for key in sorted(types) if 0 < len(names(types[key])) < len(LANGUAGES))
     samples.append(("missing-language", missing))
     goldens = [{"kind": kind, "request": {"typeId": key}, "response": type_info(key)} for kind, key in samples]
+    capability_names = ("Rifter", "Tengu", "Astrahus", "Damage Control II", "1MN Afterburner II",
+                        "Stasis Webifier II", "Miner II", "Small Trimark Armor Pump I",
+                        "Tengu Offensive - Accelerated Ejection Bay", "Standup Multirole Missile Launcher I", "Hail S")
+    capability_fields = ("slots", "hardpoints", "metadataStates", "acceptedStates", "unsupported")
+    capabilities = [{"name": name, "request": {"typeId": ids[name]},
+                     "response": {field: value for field, value in type_info(ids[name]).items()
+                                  if field in capability_fields}} for name in capability_names]
     rifter = summary(ids["Rifter"])
     search = {"jsonrpc": "2.0", "id": "search", "result": {"total": 1, "offset": 0, "types": [rifter]}}
     chinese = [summary(key) for key, row in types.items() if row.get("published")
@@ -76,7 +97,8 @@ def fixtures(archive):
     chinese.sort(key=lambda item: (item["name"].lower(), item["typeId"]))
     localized_search = {"request": {"query": "裂谷", "categoryId": 6},
                         "response": {"total": len(chinese), "offset": 0, "types": chinese[:50]}}
-    return {"catalog.response.json": goldens, "search.response.json": search,
+    return {"catalog.response.json": goldens, "capabilities.response.json": capabilities,
+            "search.response.json": search,
             "localized-search.json": localized_search}
 
 

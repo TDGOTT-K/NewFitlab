@@ -34,8 +34,7 @@ internal static class FitModuleAdmission
         var subsystems = new bool[fit.Modules.Count];
         var occupants = new Dictionary<(Rack Rack, int Index), int>();
         ref readonly var hull = ref data.Type(fit.HullTypeId);
-        var subsystemSlots = data.TryGetTypeAttribute(hull, 1367, out var count)
-            ? count : data.Attribute(1367).DefaultValue;
+        var subsystemSlots = FitHullLayout.Slot(data, hull, Rack.Sub) ?? data.Attribute(1367).DefaultValue;
         for (var i = 0; i < fit.Modules.Count; i++)
         {
             var module = fit.Modules[i];

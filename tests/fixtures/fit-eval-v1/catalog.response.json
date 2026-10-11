@@ -1687,7 +1687,23 @@
             }
           }
         }
-      }
+      },
+      "slots": {
+        "high": 3.0,
+        "med": 3.0,
+        "low": 4.0,
+        "rig": 3.0,
+        "sub": null
+      },
+      "hardpoints": {
+        "turret": 3.0,
+        "launcher": 2.0
+      },
+      "metadataStates": null,
+      "acceptedStates": null,
+      "unsupported": [
+        "subsystem.contributions"
+      ]
     }
   },
   {
@@ -2382,7 +2398,22 @@
             }
           }
         }
-      }
+      },
+      "slots": null,
+      "hardpoints": null,
+      "metadataStates": [
+        "offline",
+        "online",
+        "active",
+        "overload"
+      ],
+      "acceptedStates": [
+        "offline",
+        "online",
+        "active",
+        "overload"
+      ],
+      "unsupported": []
     }
   },
   {
@@ -2799,7 +2830,12 @@
           "unitId": null,
           "unit": null
         }
-      }
+      },
+      "slots": null,
+      "hardpoints": null,
+      "metadataStates": null,
+      "acceptedStates": null,
+      "unsupported": []
     }
   },
   {
@@ -4060,7 +4096,12 @@
             }
           }
         }
-      }
+      },
+      "slots": null,
+      "hardpoints": null,
+      "metadataStates": null,
+      "acceptedStates": null,
+      "unsupported": []
     }
   },
   {
@@ -4536,7 +4577,22 @@
             }
           }
         }
-      }
+      },
+      "slots": null,
+      "hardpoints": null,
+      "metadataStates": [
+        "offline",
+        "online",
+        "active",
+        "overload"
+      ],
+      "acceptedStates": [
+        "offline",
+        "online",
+        "active",
+        "overload"
+      ],
+      "unsupported": []
     }
   }
 ]
