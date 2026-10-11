@@ -2,12 +2,90 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:newfitlab:fit-eval-v1",
   "title": "NewFitlab static fitting v1",
-  "description": "Payloads of fit.evaluate; JSON-RPC envelopes are documented in ARCHITECTURE section 8.1.",
+  "description": "fit.evaluate payloads and named catalog definitions; additive localization in v1 (#379). JSON-RPC: ARCHITECTURE 8.1.",
   "oneOf": [{ "$ref": "#/$defs/request" }, { "$ref": "#/$defs/response" }],
   "$defs": {
     "typeId": { "type": "integer", "minimum": 1, "maximum": 2147483647 },
     "integer": { "type": "integer", "minimum": -2147483648, "maximum": 2147483647 },
     "level": { "type": "integer", "minimum": 0, "maximum": 5 },
+    "names": {
+      "description": "Verbatim official SDE entries only; missing languages omitted, no fallback or zh-TW.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "en": { "type": "string" }, "zh": { "type": "string" }, "ja": { "type": "string" },
+        "de": { "type": "string" }, "ru": { "type": "string" }, "fr": { "type": "string" }
+      }
+    },
+    "catalogSearchRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "query": { "type": "string", "default": "", "description": "Matches any returned type language." },
+        "prefix": { "type": "boolean", "default": true },
+        "groupId": { "type": ["integer", "null"] },
+        "categoryId": { "type": ["integer", "null"] },
+        "publishedOnly": { "type": "boolean", "default": true },
+        "offset": { "type": "integer", "minimum": 0, "default": 0 },
+        "limit": { "type": "integer", "minimum": 1, "maximum": 500, "default": 50 }
+      }
+    },
+    "catalogTypeRequest": {
+      "type": "object", "additionalProperties": false, "required": ["typeId"],
+      "properties": { "typeId": { "$ref": "#/$defs/integer" } }
+    },
+    "catalogTypeSummary": {
+      "type": "object", "additionalProperties": false,
+      "required": ["typeId", "name", "groupId", "categoryId", "published", "names", "groupNames", "categoryNames"],
+      "properties": {
+        "typeId": { "$ref": "#/$defs/integer" }, "name": { "type": "string" },
+        "groupId": { "$ref": "#/$defs/integer" }, "categoryId": { "$ref": "#/$defs/integer" },
+        "published": { "type": "boolean" },
+        "names": { "$ref": "#/$defs/names" }, "groupNames": { "$ref": "#/$defs/names" },
+        "categoryNames": { "$ref": "#/$defs/names" }
+      }
+    },
+    "catalogPage": {
+      "description": "search/charges: pre-page total, requested offset; English ordinal-ignore-case name then typeId order.",
+      "type": "object", "additionalProperties": false, "required": ["total", "offset", "types"],
+      "properties": {
+        "total": { "type": "integer", "minimum": 0 }, "offset": { "type": "integer", "minimum": 0 },
+        "types": { "type": "array", "items": { "$ref": "#/$defs/catalogTypeSummary" } }
+      }
+    },
+    "catalogUnitInfo": {
+      "type": ["object", "null"], "additionalProperties": false, "required": ["displayName"],
+      "properties": { "displayName": { "$ref": "#/$defs/names" } }
+    },
+    "catalogAttributeInfo": {
+      "type": "object", "additionalProperties": false, "required": ["name", "displayName", "unitId", "unit"],
+      "properties": {
+        "name": { "type": "string" }, "displayName": { "$ref": "#/$defs/names" },
+        "unitId": { "type": ["integer", "null"], "minimum": 0 },
+        "unit": { "$ref": "#/$defs/catalogUnitInfo" }
+      }
+    },
+    "catalogTypeInfo": {
+      "type": "object", "additionalProperties": false,
+      "required": ["type", "groupName", "rack", "attributes", "requiredSkills", "attributeInfo"],
+      "properties": {
+        "type": { "$ref": "#/$defs/catalogTypeSummary" }, "groupName": { "type": "string" },
+        "rack": { "enum": ["low", "med", "high", "rig", "sub", null] },
+        "attributes": { "$ref": "#/$defs/attributes" },
+        "requiredSkills": {
+          "type": "array", "items": {
+            "type": "object", "additionalProperties": false, "required": ["skillTypeId", "level"],
+            "properties": {
+              "skillTypeId": { "$ref": "#/$defs/typeId" }, "level": { "$ref": "#/$defs/integer" }
+            }
+          }
+        },
+        "attributeInfo": {
+          "type": "object", "propertyNames": { "pattern": "^[0-9]+$" },
+          "additionalProperties": { "$ref": "#/$defs/catalogAttributeInfo" }
+        }
+      }
+    },
     "module": {
       "type": "object",
       "additionalProperties": false,

@@ -9,19 +9,34 @@ public sealed record CatalogSearchRequest(string Query = "", bool Prefix = true,
 public sealed record CatalogTypeRequest(int TypeId);
 public sealed record CatalogChargesRequest(int ModuleTypeId, bool PublishedOnly = true,
     int Offset = 0, int Limit = 50);
-public sealed record CatalogTypeSummary(int TypeId, string Name, int GroupId, int CategoryId, bool Published);
+public sealed record CatalogTypeSummary(int TypeId, string Name, int GroupId, int CategoryId, bool Published,
+    IReadOnlyDictionary<string, string> Names, IReadOnlyDictionary<string, string> GroupNames,
+    IReadOnlyDictionary<string, string> CategoryNames);
 public sealed record CatalogPage(int Total, int Offset, IReadOnlyList<CatalogTypeSummary> Types);
 public sealed record CatalogTypeInfo(CatalogTypeSummary Type, string GroupName, Rack? Rack,
-    IReadOnlyDictionary<int, double> Attributes, IReadOnlyList<SkillRequirement> RequiredSkills);
+    IReadOnlyDictionary<int, double> Attributes, IReadOnlyList<SkillRequirement> RequiredSkills,
+    IReadOnlyDictionary<int, CatalogAttributeInfo> AttributeInfo);
+public sealed record CatalogAttributeInfo(string Name, IReadOnlyDictionary<string, string> DisplayName,
+    int? UnitId, CatalogUnitInfo? Unit);
+public sealed record CatalogUnitInfo(IReadOnlyDictionary<string, string> DisplayName);
 public sealed record CatalogGroup(int GroupId, string Name, bool Published);
 public sealed record CatalogCategory(int CategoryId, IReadOnlyList<CatalogGroup> Groups);
 public sealed record EngineInfo(string SchemaVersion, string EngineVersion, int DataBuild, string DataSourceSha256,
     IReadOnlyList<string> Unsupported, IReadOnlyList<CatalogCategory> Categories);
 
 /// <summary>Read-only discovery over the existing complete static library; no inferred game rules.</summary>
-public sealed class FittingCatalog(StaticData data)
+public sealed class FittingCatalog
 {
-    private readonly CatalogTypeSummary[] types = BuildTypes(data);
+    private readonly StaticData data;
+    private readonly CatalogNames names;
+    private readonly CatalogTypeSummary[] types;
+
+    public FittingCatalog(StaticData data)
+    {
+        this.data = data;
+        names = new(data);
+        types = BuildTypes();
+    }
 
     public CatalogPage Search(CatalogSearchRequest request)
     {
@@ -29,8 +44,9 @@ public sealed class FittingCatalog(StaticData data)
         var matches = types.Where(t => (!request.PublishedOnly || t.Published)
             && (request.GroupId is null || t.GroupId == request.GroupId)
             && (request.CategoryId is null || t.CategoryId == request.CategoryId)
-            && (request.Prefix ? t.Name.StartsWith(request.Query, StringComparison.OrdinalIgnoreCase)
-                : t.Name.Contains(request.Query, StringComparison.OrdinalIgnoreCase)));
+            && t.Names.Values.Any(name => request.Prefix
+                ? name.StartsWith(request.Query, StringComparison.OrdinalIgnoreCase)
+                : name.Contains(request.Query, StringComparison.OrdinalIgnoreCase)));
         return Page(matches, request.Offset, request.Limit);
     }
 
@@ -40,9 +56,19 @@ public sealed class FittingCatalog(StaticData data)
         var found = data.TryGetGroup(type.GroupId, out var group);
         Invariant.Check(found, "Imported type references an existing SDE group.");
         var attributes = new Dictionary<int, double>();
-        foreach (var attribute in data.TypeAttributes(type)) attributes.Add(attribute.AttributeId, attribute.Value);
-        return new(Summary(data, type), data.Name(group.NameStart, group.NameLength),
-            FitModuleRacks.Declared(data, type), attributes, data.RequiredSkills(type).ToArray());
+        var attributeInfo = new Dictionary<int, CatalogAttributeInfo>();
+        foreach (var attribute in data.TypeAttributes(type))
+        {
+            attributes.Add(attribute.AttributeId, attribute.Value);
+            var definition = data.Attribute(attribute.AttributeId);
+            var unit = definition.UnitId >= 0 ? new CatalogUnitInfo(names.Get(SdeNameKind.Unit, definition.UnitId))
+                : null;
+            attributeInfo.Add(attribute.AttributeId, new(data.Name(definition),
+                names.Get(SdeNameKind.Attribute, attribute.AttributeId),
+                definition.UnitId >= 0 ? definition.UnitId : null, unit));
+        }
+        return new(Summary(type), data.Name(group.NameStart, group.NameLength),
+            FitModuleRacks.Declared(data, type), attributes, data.RequiredSkills(type).ToArray(), attributeInfo);
     }
 
     public CatalogPage Charges(CatalogChargesRequest request)
@@ -83,13 +109,15 @@ public sealed class FittingCatalog(StaticData data)
         return new(all.Length, offset, all.Skip(offset).Take(limit).ToArray());
     }
 
-    private static CatalogTypeSummary[] BuildTypes(StaticData data)
+    private CatalogTypeSummary[] BuildTypes()
     {
         var summaries = new CatalogTypeSummary[data.Types.Length];
-        for (var i = 0; i < summaries.Length; i++) summaries[i] = Summary(data, data.Types[i]);
+        for (var i = 0; i < summaries.Length; i++) summaries[i] = Summary(data.Types[i]);
         return summaries.OrderBy(t => t.Name, StringComparer.OrdinalIgnoreCase).ThenBy(t => t.TypeId).ToArray();
     }
 
-    private static CatalogTypeSummary Summary(StaticData data, in TypeRow type)
-        => new(type.TypeId, data.Name(type), type.GroupId, type.CategoryId, type.Published);
+    private CatalogTypeSummary Summary(in TypeRow type)
+        => new(type.TypeId, data.Name(type), type.GroupId, type.CategoryId, type.Published,
+            names.Get(SdeNameKind.Type, type.TypeId), names.Get(SdeNameKind.Group, type.GroupId),
+            names.Get(SdeNameKind.Category, type.CategoryId));
 }

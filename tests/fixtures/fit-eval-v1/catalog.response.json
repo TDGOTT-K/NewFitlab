@@ -1,0 +1,4542 @@
+[
+  {
+    "kind": "hull",
+    "request": {
+      "typeId": 587
+    },
+    "response": {
+      "type": {
+        "typeId": 587,
+        "name": "Rifter",
+        "groupId": 25,
+        "categoryId": 6,
+        "published": true,
+        "names": {
+          "en": "Rifter",
+          "zh": "裂谷级",
+          "ja": "リフター",
+          "de": "Rifter",
+          "ru": "Rifter",
+          "fr": "Rifter"
+        },
+        "groupNames": {
+          "en": "Frigate",
+          "zh": "护卫舰",
+          "ja": "フリゲート",
+          "de": "Fregatte",
+          "ru": "Фрегат",
+          "fr": "Frégate"
+        },
+        "categoryNames": {
+          "en": "Ship",
+          "zh": "舰船",
+          "ja": "艦船",
+          "de": "Schiff",
+          "ru": "Корабль",
+          "fr": "Vaisseau"
+        }
+      },
+      "groupName": "Frigate",
+      "rack": null,
+      "attributes": {
+        "3": 0.0,
+        "4": 1067000.0,
+        "9": 350.0,
+        "11": 41.0,
+        "12": 4.0,
+        "13": 3.0,
+        "14": 3.0,
+        "15": 0.0,
+        "19": 1.0,
+        "21": 0.0,
+        "37": 365.0,
+        "38": 140.0,
+        "48": 130.0,
+        "49": 0.0,
+        "55": 125000.0,
+        "70": 3.2,
+        "76": 22500.0,
+        "79": 1500.0,
+        "101": 2.0,
+        "102": 3.0,
+        "109": 0.67,
+        "110": 0.67,
+        "111": 0.67,
+        "113": 0.67,
+        "124": 16777215.0,
+        "129": 2.0,
+        "136": 1.0,
+        "153": 2.24e-06,
+        "161": 27289.0,
+        "162": 31.0,
+        "182": 3329.0,
+        "188": 0.0,
+        "192": 4.0,
+        "208": 0.0,
+        "209": 8.0,
+        "210": 0.0,
+        "211": 0.0,
+        "217": 397.0,
+        "246": 397.0,
+        "263": 450.0,
+        "265": 450.0,
+        "267": 0.4,
+        "268": 0.9,
+        "269": 0.75,
+        "270": 0.65,
+        "271": 1.0,
+        "272": 0.5,
+        "273": 0.6,
+        "274": 0.8,
+        "277": 1.0,
+        "283": 0.0,
+        "422": 1.0,
+        "460": -7.5,
+        "479": 625000.0,
+        "482": 250.0,
+        "484": 0.75,
+        "511": 0.0,
+        "524": 0.75,
+        "525": 1.0,
+        "552": 35.0,
+        "564": 660.0,
+        "587": 10.0,
+        "600": 5.0,
+        "633": 0.0,
+        "661": 3000.0,
+        "662": 0.05,
+        "974": 1.0,
+        "975": 1.0,
+        "976": 1.0,
+        "977": 1.0,
+        "1132": 400.0,
+        "1137": 3.0,
+        "1154": 3.0,
+        "1178": 100.0,
+        "1179": 0.01,
+        "1196": 0.01,
+        "1198": 0.01,
+        "1199": 100.0,
+        "1200": 100.0,
+        "1224": 1.0,
+        "1259": 0.5,
+        "1261": 0.5,
+        "1262": 0.63,
+        "1271": 0.0,
+        "1281": 1.0,
+        "1547": 1.0,
+        "1555": 25.0,
+        "1768": 11342.0,
+        "2045": 1.0,
+        "2112": 1.0,
+        "2113": 1.0,
+        "2115": 1.0,
+        "5796": 2147483647000.0
+      },
+      "requiredSkills": [
+        {
+          "skillTypeId": 3329,
+          "level": 1
+        }
+      ],
+      "attributeInfo": {
+        "3": {
+          "name": "damage",
+          "displayName": {
+            "en": "Item Damage",
+            "zh": "物品损坏",
+            "ja": "アイテムダメージ",
+            "de": "Gegenstandsschaden",
+            "ru": "Повреждение предмета",
+            "fr": "Objet endommagé"
+          },
+          "unitId": 113,
+          "unit": {
+            "displayName": {
+              "en": "HP",
+              "zh": "HP",
+              "ja": "HP",
+              "de": "HP",
+              "ru": "ед.",
+              "fr": "PV"
+            }
+          }
+        },
+        "4": {
+          "name": "mass",
+          "displayName": {
+            "en": "Mass",
+            "zh": "质量",
+            "ja": "質量",
+            "de": "Masse",
+            "ru": "Масса",
+            "fr": "Masse"
+          },
+          "unitId": 2,
+          "unit": {
+            "displayName": {
+              "en": "kg",
+              "zh": "kg",
+              "ja": "kg",
+              "de": "kg",
+              "ru": "кг",
+              "fr": "kg"
+            }
+          }
+        },
+        "9": {
+          "name": "hp",
+          "displayName": {
+            "en": "Structure Hitpoints",
+            "zh": "结构值",
+            "ja": "ストラクチャのヒットポイント",
+            "de": "HP der Struktur",
+            "ru": "Запас прочности корпуса",
+            "fr": "PV de la structure"
+          },
+          "unitId": 113,
+          "unit": {
+            "displayName": {
+              "en": "HP",
+              "zh": "HP",
+              "ja": "HP",
+              "de": "HP",
+              "ru": "ед.",
+              "fr": "PV"
+            }
+          }
+        },
+        "11": {
+          "name": "powerOutput",
+          "displayName": {
+            "en": "Powergrid Output",
+            "zh": "能量栅格输出",
+            "ja": "パワーグリッド出力",
+            "de": "Stromnetzleistung",
+            "ru": "Мощность реактора",
+            "fr": "Puissance du réseau d'alimentation"
+          },
+          "unitId": 107,
+          "unit": {
+            "displayName": {
+              "en": "MW",
+              "zh": "MW",
+              "ja": "MW",
+              "de": "MW",
+              "ru": "МВт",
+              "fr": "MW"
+            }
+          }
+        },
+        "12": {
+          "name": "lowSlots",
+          "displayName": {
+            "en": "Low Slots",
+            "zh": "低能量槽",
+            "ja": "ローパワースロット",
+            "de": "Low Slots",
+            "ru": "Разъемы малой мощности",
+            "fr": "Emplacements basse puissance"
+          },
+          "unitId": 122,
+          "unit": {
+            "displayName": {}
+          }
+        },
+        "13": {
+          "name": "medSlots",
+          "displayName": {
+            "en": "Medium Slots",
+            "zh": "中能量槽",
+            "ja": "ミディアムスロット",
+            "de": "Medium Slots",
+            "ru": "Разъёмы средней мощности",
+            "fr": "Emplacements intermédiaires"
+          },
+          "unitId": 122,
+          "unit": {
+            "displayName": {}
+          }
+        },
+        "14": {
+          "name": "hiSlots",
+          "displayName": {
+            "en": "High Slots",
+            "zh": "高能量槽",
+            "ja": "ハイパワースロット",
+            "de": "High Slots",
+            "ru": "Разъёмы большой мощности",
+            "fr": "Emplacements haute puissance"
+          },
+          "unitId": 122,
+          "unit": {
+            "displayName": {}
+          }
+        },
+        "15": {
+          "name": "powerLoad",
+          "displayName": {
+            "en": "Power Load",
+            "zh": "能量负荷",
+            "ja": "パワー負荷",
+            "de": "Energielast",
+            "ru": "Нагрузка",
+            "fr": "Facteur de charge"
+          },
+          "unitId": 107,
+          "unit": {
+            "displayName": {
+              "en": "MW",
+              "zh": "MW",
+              "ja": "MW",
+              "de": "MW",
+              "ru": "МВт",
+              "fr": "MW"
+            }
+          }
+        },
+        "19": {
+          "name": "powerToSpeed",
+          "displayName": {},
+          "unitId": null,
+          "unit": null
+        },
+        "21": {
+          "name": "warpFactor",
+          "displayName": {},
+          "unitId": null,
+          "unit": null
+        },
+        "37": {
+          "name": "maxVelocity",
+          "displayName": {
+            "en": "Maximum Velocity",
+            "zh": "最大速度",
+            "ja": "最高速度",
+            "de": "Maximalgeschwindigkeit",
+            "ru": "Максимальная скорость",
+            "fr": "Vitesse maximale"
+          },
+          "unitId": 11,
+          "unit": {
+            "displayName": {
+              "en": "m/sec",
+              "zh": "m/s",
+              "ja": "m/sec",
+              "de": "m/s",
+              "ru": "м/с",
+              "fr": "m/sec"
+            }
+          }
+        },
+        "38": {
+          "name": "capacity",
+          "displayName": {
+            "en": "Capacity",
+            "zh": "容量",
+            "ja": "容量",
+            "de": "Kapazität",
+            "ru": "Вместимость грузового отсека",
+            "fr": "Capacité"
+          },
+          "unitId": 9,
+          "unit": {
+            "displayName": {
+              "en": "m3",
+              "zh": "m3",
+              "ja": "m3",
+              "de": "m3",
+              "ru": "м^3",
+              "fr": "m³"
+            }
+          }
+        },
+        "48": {
+          "name": "cpuOutput",
+          "displayName": {
+            "en": "CPU Output",
+            "zh": "CPU输出",
+            "ja": "CPU 出力",
+            "de": "CPU-Leistung",
+            "ru": "Мощность ЦПУ",
+            "fr": "Puissance CPU"
+          },
+          "unitId": 106,
+          "unit": {
+            "displayName": {
+              "en": "tf",
+              "zh": "tf",
+              "ja": "tf",
+              "de": "tf",
+              "ru": "Tф",
+              "fr": "tf"
+            }
+          }
+        },
+        "49": {
+          "name": "cpuLoad",
+          "displayName": {
+            "en": "CPU Load",
+            "zh": "CPU载荷",
+            "ja": "CPU 負荷",
+            "de": "CPU-Auslastung",
+            "ru": "Нагрузка на ЦПУ",
+            "fr": "Charge CPU"
+          },
+          "unitId": 106,
+          "unit": {
+            "displayName": {
+              "en": "tf",
+              "zh": "tf",
+              "ja": "tf",
+              "de": "tf",
+              "ru": "Tф",
+              "fr": "tf"
+            }
+          }
+        },
+        "55": {
+          "name": "rechargeRate",
+          "displayName": {
+            "en": "Capacitor Recharge time",
+            "zh": "电容回充时间",
+            "ja": "キャパシタリチャージ時間",
+            "de": "Wiederaufladezeit des Energiespeichers",
+            "ru": "Время восстановления заряда",
+            "fr": "Temps de recharge du capaciteur"
+          },
+          "unitId": 101,
+          "unit": {
+            "displayName": {
+              "en": "s",
+              "zh": "s",
+              "ja": "s",
+              "de": "s",
+              "ru": "c",
+              "fr": "s"
+            }
+          }
+        },
+        "70": {
+          "name": "agility",
+          "displayName": {
+            "en": "Inertia Modifier",
+            "zh": "惯性调整",
+            "ja": "慣性修正乗数",
+            "de": "Trägheitsmodifikator",
+            "ru": "Влияние инертности конструкции",
+            "fr": "Modificateur d'inertie"
+          },
+          "unitId": 104,
+          "unit": {
+            "displayName": {
+              "en": "x",
+              "zh": "x",
+              "ja": "x",
+              "de": "x",
+              "ru": "х",
+              "fr": "x"
+            }
+          }
+        },
+        "76": {
+          "name": "maxTargetRange",
+          "displayName": {
+            "en": "Maximum Targeting Range",
+            "zh": "锁定范围上限",
+            "ja": "最大ターゲット範囲",
+            "de": "Max. Zielaufschaltungsreichweite",
+            "ru": "Максимальная дальность захвата целей",
+            "fr": "Portée maximale du système de ciblage"
+          },
+          "unitId": 1,
+          "unit": {
+            "displayName": {
+              "en": "m",
+              "zh": "m",
+              "ja": "m",
+              "de": "m",
+              "ru": "м",
+              "fr": "m"
+            }
+          }
+        },
+        "79": {
+          "name": "scanSpeed",
+          "displayName": {},
+          "unitId": 101,
+          "unit": {
+            "displayName": {
+              "en": "s",
+              "zh": "s",
+              "ja": "s",
+              "de": "s",
+              "ru": "c",
+              "fr": "s"
+            }
+          }
+        },
+        "101": {
+          "name": "launcherSlotsLeft",
+          "displayName": {
+            "en": "Launcher Hardpoints",
+            "zh": "发射器安装数",
+            "ja": "ランチャーハードポイント",
+            "de": "Montageplätze für Werfer",
+            "ru": "Точки монтажа пусковых установок",
+            "fr": "Points de fixation pour lanceur"
+          },
+          "unitId": 141,
+          "unit": {
+            "displayName": {
+              "en": "hardpoints",
+              "zh": "安装座",
+              "ja": "ハードポイント",
+              "de": "Montageplätze",
+              "ru": "точки монтажа",
+              "fr": "points de fixation"
+            }
+          }
+        },
+        "102": {
+          "name": "turretSlotsLeft",
+          "displayName": {
+            "en": "Turret Hardpoints",
+            "zh": "炮台安装数",
+            "ja": "タレットハードポイント",
+            "de": "Montageplätze für Geschütztürme",
+            "ru": "Точки монтажа орудийных установок",
+            "fr": "Points de fixation de tourelle"
+          },
+          "unitId": 141,
+          "unit": {
+            "displayName": {
+              "en": "hardpoints",
+              "zh": "安装座",
+              "ja": "ハードポイント",
+              "de": "Montageplätze",
+              "ru": "точки монтажа",
+              "fr": "points de fixation"
+            }
+          }
+        },
+        "109": {
+          "name": "kineticDamageResonance",
+          "displayName": {
+            "en": "Structure Kinetic Damage Resistance",
+            "zh": "结构动能伤害抗性",
+            "ja": "ストラクチャキネティックダメージレジスタンス",
+            "de": "Widerstandsfähigkeit der Struktur gegen Kinetikschaden",
+            "ru": "Сопротивляемость корпуса кинетическому урону",
+            "fr": "Résistance de la structure aux dégâts cinétiques"
+          },
+          "unitId": 108,
+          "unit": {
+            "displayName": {
+              "en": "%",
+              "zh": "%",
+              "ja": "%",
+              "de": "%",
+              "ru": "%",
+              "fr": "%"
+            }
+          }
+        },
+        "110": {
+          "name": "thermalDamageResonance",
+          "displayName": {
+            "en": "Structure Thermal Damage Resistance",
+            "zh": "结构热能伤害抗性",
+            "ja": "ストラクチャサーマルダメージレジスタンス",
+            "de": "Resistenz der Struktur gegen Thermalschaden",
+            "ru": "Сопротивляемость корпуса термическому урону",
+            "fr": "Résistance de la structure aux dégâts thermiques"
+          },
+          "unitId": 108,
+          "unit": {
+            "displayName": {
+              "en": "%",
+              "zh": "%",
+              "ja": "%",
+              "de": "%",
+              "ru": "%",
+              "fr": "%"
+            }
+          }
+        },
+        "111": {
+          "name": "explosiveDamageResonance",
+          "displayName": {
+            "en": "Structure Explosive Damage Resistance",
+            "zh": "结构爆炸伤害抗性",
+            "ja": "ストラクチャエクスプローシブダメージレジスタンス",
+            "de": "Resistenz der Struktur gegen Explosionsschaden",
+            "ru": "Сопротивляемость корпуса фугасному урону",
+            "fr": "Résistance de la structure aux dégâts explosifs"
+          },
+          "unitId": 108,
+          "unit": {
+            "displayName": {
+              "en": "%",
+              "zh": "%",
+              "ja": "%",
+              "de": "%",
+              "ru": "%",
+              "fr": "%"
+            }
+          }
+        },
+        "113": {
+          "name": "emDamageResonance",
+          "displayName": {
+            "en": "Structure EM Damage Resistance",
+            "zh": "结构电磁伤害抗性",
+            "ja": "ストラクチャEMダメージレジスタンス",
+            "de": "Widerstandsfähigkeit der Struktur gegen EM-Schaden",
+            "ru": "Сопротивляемость корпуса ЭМ-урону",
+            "fr": "Résistance de la structure aux dégâts électromagnétiques"
+          },
+          "unitId": 108,
+          "unit": {
+            "displayName": {
+              "en": "%",
+              "zh": "%",
+              "ja": "%",
+              "de": "%",
+              "ru": "%",
+              "fr": "%"
+            }
+          }
+        },
+        "124": {
+          "name": "mainColor",
+          "displayName": {},
+          "unitId": null,
+          "unit": null
+        },
+        "129": {
+          "name": "maxPassengers",
+          "displayName": {},
+          "unitId": null,
+          "unit": null
+        },
+        "136": {
+          "name": "uniformity",
+          "displayName": {},
+          "unitId": null,
+          "unit": null
+        },
+        "153": {
+          "name": "warpCapacitorNeed",
+          "displayName": {},
+          "unitId": null,
+          "unit": null
+        },
+        "161": {
+          "name": "volume",
+          "displayName": {
+            "en": "Volume",
+            "zh": "体积",
+            "ja": "体積",
+            "de": "Volumen",
+            "ru": "Занимаемый объём",
+            "fr": "Volume"
+          },
+          "unitId": 9,
+          "unit": {
+            "displayName": {
+              "en": "m3",
+              "zh": "m3",
+              "ja": "m3",
+              "de": "m3",
+              "ru": "м^3",
+              "fr": "m³"
+            }
+          }
+        },
+        "162": {
+          "name": "radius",
+          "displayName": {},
+          "unitId": null,
+          "unit": null
+        },
+        "182": {
+          "name": "requiredSkill1",
+          "displayName": {
+            "en": "Primary Skill required",
+            "zh": "主技能需求",
+            "ja": "第一必須スキル",
+            "de": "Primärer Skill benötigt",
+            "ru": "Требуемый первичный навык",
+            "fr": "Compétence principale requise"
+          },
+          "unitId": 116,
+          "unit": {
+            "displayName": {
+              "en": "typeID",
+              "zh": "类别ID",
+              "ja": "タイプ ID",
+              "de": "typeID",
+              "ru": "typeID",
+              "fr": "typeID"
+            }
+          }
+        },
+        "188": {
+          "name": "cargoScanResistance",
+          "displayName": {
+            "en": "Cargo Scan Resistance",
+            "zh": "货柜扫描抗性",
+            "ja": "カーゴスキャンレジスタンス",
+            "de": "Widerstand gegen Fracht-Scans",
+            "ru": "Экранирование грузового отсека",
+            "fr": "Résistance au scan de la cargaison"
+          },
+          "unitId": 127,
+          "unit": {
+            "displayName": {
+              "en": "%",
+              "zh": "%",
+              "ja": "%",
+              "de": "%",
+              "ru": "%",
+              "fr": "%"
+            }
+          }
+        },
+        "192": {
+          "name": "maxLockedTargets",
+          "displayName": {
+            "en": "Maximum Locked Targets",
+            "zh": "目标锁定数上限加成",
+            "ja": "最大ターゲットロック数",
+            "de": "Maximal erfassbare Ziele",
+            "ru": "Максимальное количество захваченных целей",
+            "fr": "Cibles verrouillées maximum"
+          },
+          "unitId": null,
+          "unit": null
+        },
+        "208": {
+          "name": "scanRadarStrength",
+          "displayName": {
+            "en": "RADAR Sensor Strength",
+            "zh": "雷达感应强度",
+            "ja": "電波センサー強度",
+            "de": "RADAR-Sensorstärke",
+            "ru": "Эффективность радарной системы",
+            "fr": "Puissance de détection radar"
+          },
+          "unitId": 120,
+          "unit": {
+            "displayName": {
+              "en": "points",
+              "zh": "点",
+              "ja": "ポイント",
+              "de": "Punkte",
+              "ru": "ед.",
+              "fr": "points"
+            }
+          }
+        },
+        "209": {
+          "name": "scanLadarStrength",
+          "displayName": {
+            "en": "Ladar Sensor Strength",
+            "zh": "光雷达感应强度",
+            "ja": "光学センサー強度",
+            "de": "Ladar-Sensorstärke",
+            "ru": "Эффективность ладарной системы",
+            "fr": "Puissance de détection ladar"
+          },
+          "unitId": 120,
+          "unit": {
+            "displayName": {
+              "en": "points",
+              "zh": "点",
+              "ja": "ポイント",
+              "de": "Punkte",
+              "ru": "ед.",
+              "fr": "points"
+            }
+          }
+        },
+        "210": {
+          "name": "scanMagnetometricStrength",
+          "displayName": {
+            "en": "Magnetometric Sensor Strength",
+            "zh": "磁力感应强度",
+            "ja": "磁気センサー強度",
+            "de": "Magnetometrische Sensorstärke",
+            "ru": "Эффективность магнитометрической системы",
+            "fr": "Puissance de détection magnétométrique"
+          },
+          "unitId": 120,
+          "unit": {
+            "displayName": {
+              "en": "points",
+              "zh": "点",
+              "ja": "ポイント",
+              "de": "Punkte",
+              "ru": "ед.",
+              "fr": "points"
+            }
+          }
+        },
+        "211": {
+          "name": "scanGravimetricStrength",
+          "displayName": {
+            "en": "Gravimetric Sensor Strength",
+            "zh": "引力感应强度",
+            "ja": "重力センサー強度",
+            "de": "Gravimetrische Sensorstärke",
+            "ru": "Эффективность гравиметрической системы",
+            "fr": "Puissance de détection gravimétrique"
+          },
+          "unitId": 120,
+          "unit": {
+            "displayName": {
+              "en": "points",
+              "zh": "点",
+              "ja": "ポイント",
+              "de": "Punkte",
+              "ru": "ед.",
+              "fr": "points"
+            }
+          }
+        },
+        "217": {
+          "name": "propulsionGraphicID",
+          "displayName": {},
+          "unitId": null,
+          "unit": null
+        },
+        "246": {
+          "name": "gfxBoosterID",
+          "displayName": {},
+          "unitId": null,
+          "unit": null
+        },
+        "263": {
+          "name": "shieldCapacity",
+          "displayName": {
+            "en": "Shield Capacity",
+            "zh": "护盾容量",
+            "ja": "シールド容量",
+            "de": "Schildkapazität",
+            "ru": "Запас прочности щитов",
+            "fr": "Capacité du bouclier"
+          },
+          "unitId": 113,
+          "unit": {
+            "displayName": {
+              "en": "HP",
+              "zh": "HP",
+              "ja": "HP",
+              "de": "HP",
+              "ru": "ед.",
+              "fr": "PV"
+            }
+          }
+        },
+        "265": {
+          "name": "armorHP",
+          "displayName": {
+            "en": "Armor Hitpoints",
+            "zh": "装甲值",
+            "ja": "アーマーヒットポイント",
+            "de": "Panzerung-HP",
+            "ru": "Запас прочности брони",
+            "fr": "PV du blindage"
+          },
+          "unitId": 113,
+          "unit": {
+            "displayName": {
+              "en": "HP",
+              "zh": "HP",
+              "ja": "HP",
+              "de": "HP",
+              "ru": "ед.",
+              "fr": "PV"
+            }
+          }
+        },
+        "267": {
+          "name": "armorEmDamageResonance",
+          "displayName": {
+            "en": "Armor EM Damage Resistance",
+            "zh": "装甲电磁伤害抗性",
+            "ja": "アーマーEMダメージレジスタンス",
+            "de": "Widerstandsfähigkeit der Panzerung gegen EM-Schaden",
+            "ru": "Сопротивляемость брони ЭМ-урону",
+            "fr": "Résistance du blindage aux dégâts EM"
+          },
+          "unitId": 108,
+          "unit": {
+            "displayName": {
+              "en": "%",
+              "zh": "%",
+              "ja": "%",
+              "de": "%",
+              "ru": "%",
+              "fr": "%"
+            }
+          }
+        },
+        "268": {
+          "name": "armorExplosiveDamageResonance",
+          "displayName": {
+            "en": "Armor Explosive Damage Resistance",
+            "zh": "装甲爆炸伤害抗性",
+            "ja": "アーマーエクスプローシブダメージレジスタンス",
+            "de": "Panzerung-Explosivschadensresistenz",
+            "ru": "Сопротивляемость брони фугасному урону",
+            "fr": "Résistance du blindage aux dégâts explosifs"
+          },
+          "unitId": 108,
+          "unit": {
+            "displayName": {
+              "en": "%",
+              "zh": "%",
+              "ja": "%",
+              "de": "%",
+              "ru": "%",
+              "fr": "%"
+            }
+          }
+        },
+        "269": {
+          "name": "armorKineticDamageResonance",
+          "displayName": {
+            "en": "Armor Kinetic Damage Resistance",
+            "zh": "装甲动能伤害抗性",
+            "ja": "アーマーキネティックダメージレジスタンス",
+            "de": "Kinetikschadensresistenz der Panzerung",
+            "ru": "Сопротивляемость брони кинетическому урону",
+            "fr": "Résistance du blindage aux dégâts cinétiques"
+          },
+          "unitId": 108,
+          "unit": {
+            "displayName": {
+              "en": "%",
+              "zh": "%",
+              "ja": "%",
+              "de": "%",
+              "ru": "%",
+              "fr": "%"
+            }
+          }
+        },
+        "270": {
+          "name": "armorThermalDamageResonance",
+          "displayName": {
+            "en": "Armor Thermal Damage Resistance",
+            "zh": "装甲热能伤害抗性",
+            "ja": "アーマーサーマルダメージレジスタンス",
+            "de": "Thermalschadensresistenz der Panzerung",
+            "ru": "Сопротивляемость брони термическому урону",
+            "fr": "Résistance du blindage aux dégâts thermiques"
+          },
+          "unitId": 108,
+          "unit": {
+            "displayName": {
+              "en": "%",
+              "zh": "%",
+              "ja": "%",
+              "de": "%",
+              "ru": "%",
+              "fr": "%"
+            }
+          }
+        },
+        "271": {
+          "name": "shieldEmDamageResonance",
+          "displayName": {
+            "en": "Shield EM Damage Resistance",
+            "zh": "护盾电磁伤害抗性",
+            "ja": "シールドEMダメージレジスタンス",
+            "de": "Widerstandsfähigkeit der Schilde gegen EM-Schaden",
+            "ru": "Сопротивляемость щитов ЭМ-урону",
+            "fr": "Résistance du bouclier aux dégâts EM"
+          },
+          "unitId": 108,
+          "unit": {
+            "displayName": {
+              "en": "%",
+              "zh": "%",
+              "ja": "%",
+              "de": "%",
+              "ru": "%",
+              "fr": "%"
+            }
+          }
+        },
+        "272": {
+          "name": "shieldExplosiveDamageResonance",
+          "displayName": {
+            "en": "Shield Explosive Damage Resistance",
+            "zh": "护盾爆炸伤害抗性",
+            "ja": "シールドエクスプローシブダメージレジスタンス",
+            "de": "Explosivschadensresistenz der Schilde",
+            "ru": "Сопротивляемость щитов фугасному урону",
+            "fr": "Résistance du bouclier aux dégâts explosifs"
+          },
+          "unitId": 108,
+          "unit": {
+            "displayName": {
+              "en": "%",
+              "zh": "%",
+              "ja": "%",
+              "de": "%",
+              "ru": "%",
+              "fr": "%"
+            }
+          }
+        },
+        "273": {
+          "name": "shieldKineticDamageResonance",
+          "displayName": {
+            "en": "Shield Kinetic Damage Resistance",
+            "zh": "护盾动能伤害抗性",
+            "ja": "シールドキネティックダメージレジスタンス",
+            "de": "Kinetikschadensresistenz der Schilde",
+            "ru": "Сопротивляемость щитов кинетическому урону",
+            "fr": "Résistance du bouclier aux dégâts cinétiques"
+          },
+          "unitId": 108,
+          "unit": {
+            "displayName": {
+              "en": "%",
+              "zh": "%",
+              "ja": "%",
+              "de": "%",
+              "ru": "%",
+              "fr": "%"
+            }
+          }
+        },
+        "274": {
+          "name": "shieldThermalDamageResonance",
+          "displayName": {
+            "en": "Shield Thermal Damage Resistance",
+            "zh": "护盾热能伤害抗性",
+            "ja": "シールドサーマルダメージレジスタンス",
+            "de": "Thermalschadensresistenz der Schilde",
+            "ru": "Сопротивляемость щитов термическому урону",
+            "fr": "Résistance du bouclier aux dégâts thermiques"
+          },
+          "unitId": 108,
+          "unit": {
+            "displayName": {
+              "en": "%",
+              "zh": "%",
+              "ja": "%",
+              "de": "%",
+              "ru": "%",
+              "fr": "%"
+            }
+          }
+        },
+        "277": {
+          "name": "requiredSkill1Level",
+          "displayName": {},
+          "unitId": null,
+          "unit": null
+        },
+        "283": {
+          "name": "droneCapacity",
+          "displayName": {
+            "en": "Drone Capacity",
+            "zh": "无人机容量",
+            "ja": "ドローン収容量",
+            "de": "Drohnenkapazität",
+            "ru": "Объём отсека для дронов",
+            "fr": "Capacité du hangar à drones"
+          },
+          "unitId": 9,
+          "unit": {
+            "displayName": {
+              "en": "m3",
+              "zh": "m3",
+              "ja": "m3",
+              "de": "m3",
+              "ru": "м^3",
+              "fr": "m³"
+            }
+          }
+        },
+        "422": {
+          "name": "techLevel",
+          "displayName": {
+            "en": "Tech Level",
+            "zh": "科技等级",
+            "ja": "テックレベル",
+            "de": "Tech-Level",
+            "ru": "Техуровень",
+            "fr": "Niveau technologique"
+          },
+          "unitId": 140,
+          "unit": {
+            "displayName": {
+              "en": "Level",
+              "zh": "等级",
+              "ja": "レベル",
+              "de": "Stufe",
+              "ru": "Уровень",
+              "fr": "Niveau"
+            }
+          }
+        },
+        "460": {
+          "name": "shipBonusMF",
+          "displayName": {
+            "en": "Special Ability Bonus",
+            "zh": "特殊能力加成",
+            "ja": "特殊能力ボーナス",
+            "de": "Bonus für spezielle Fähigkeit",
+            "ru": "Классовый бонус",
+            "fr": "Bonus d'aptitude particulière"
+          },
+          "unitId": 105,
+          "unit": {
+            "displayName": {
+              "en": "%",
+              "zh": "%",
+              "ja": "%",
+              "de": "%",
+              "ru": "%",
+              "fr": "%"
+            }
+          }
+        },
+        "479": {
+          "name": "shieldRechargeRate",
+          "displayName": {
+            "en": "Shield recharge time",
+            "zh": "护盾回充时间",
+            "ja": "シールドリチャージ時間",
+            "de": "Schildladezeit",
+            "ru": "Влияние на время регенерации щитов",
+            "fr": "Temps de recharge du bouclier"
+          },
+          "unitId": 101,
+          "unit": {
+            "displayName": {
+              "en": "s",
+              "zh": "s",
+              "ja": "s",
+              "de": "s",
+              "ru": "c",
+              "fr": "s"
+            }
+          }
+        },
+        "482": {
+          "name": "capacitorCapacity",
+          "displayName": {
+            "en": "Capacitor Capacity",
+            "zh": "电容容量",
+            "ja": "キャパシタ容量",
+            "de": "Energiespeichergröße",
+            "ru": "Ёмкость накопителя",
+            "fr": "Charge de capaciteur"
+          },
+          "unitId": 114,
+          "unit": {
+            "displayName": {
+              "en": "GJ",
+              "zh": "GJ",
+              "ja": "GJ",
+              "de": "GJ",
+              "ru": "ГДж",
+              "fr": "GJ"
+            }
+          }
+        },
+        "484": {
+          "name": "shieldUniformity",
+          "displayName": {},
+          "unitId": null,
+          "unit": null
+        },
+        "511": {
+          "name": "shipScanResistance",
+          "displayName": {},
+          "unitId": 121,
+          "unit": {
+            "displayName": {
+              "en": "%",
+              "zh": "%",
+              "ja": "%",
+              "de": "%",
+              "ru": "%",
+              "fr": "%"
+            }
+          }
+        },
+        "524": {
+          "name": "armorUniformity",
+          "displayName": {},
+          "unitId": null,
+          "unit": null
+        },
+        "525": {
+          "name": "structureUniformity",
+          "displayName": {},
+          "unitId": null,
+          "unit": null
+        },
+        "552": {
+          "name": "signatureRadius",
+          "displayName": {
+            "en": "Signature Radius",
+            "zh": "信号半径",
+            "ja": "シグネチャ半径",
+            "de": "Signaturradius",
+            "ru": "Радиус сигнатуры",
+            "fr": "Rayon de signature"
+          },
+          "unitId": 1,
+          "unit": {
+            "displayName": {
+              "en": "m",
+              "zh": "m",
+              "ja": "m",
+              "de": "m",
+              "ru": "м",
+              "fr": "m"
+            }
+          }
+        },
+        "564": {
+          "name": "scanResolution",
+          "displayName": {
+            "en": "Scan Resolution",
+            "zh": "扫描分辨率",
+            "ja": "スキャン分解能",
+            "de": "Scanauflösung",
+            "ru": "Разрешающая способность системы захвата целей",
+            "fr": "Résolution du balayage"
+          },
+          "unitId": 102,
+          "unit": {
+            "displayName": {
+              "en": "mm",
+              "zh": "mm",
+              "ja": "mm",
+              "de": "mm",
+              "ru": "мм",
+              "fr": "mm"
+            }
+          }
+        },
+        "587": {
+          "name": "shipBonusMF2",
+          "displayName": {},
+          "unitId": null,
+          "unit": null
+        },
+        "600": {
+          "name": "warpSpeedMultiplier",
+          "displayName": {
+            "en": "Warp Speed Multiplier",
+            "zh": "跃迁速度倍增系数",
+            "ja": "ワープ速度乗数",
+            "de": "Warpgeschwindigkeitsmultiplikator",
+            "ru": "Модификатор скорости движения в варп-режиме",
+            "fr": "Multiplicateur de vitesse de warp"
+          },
+          "unitId": 104,
+          "unit": {
+            "displayName": {
+              "en": "x",
+              "zh": "x",
+              "ja": "x",
+              "de": "x",
+              "ru": "х",
+              "fr": "x"
+            }
+          }
+        },
+        "633": {
+          "name": "metaLevelOld",
+          "displayName": {
+            "en": "Meta Level",
+            "zh": "衍生等级",
+            "ja": "メタレベル",
+            "de": "Meta-Level",
+            "ru": "Метауровень",
+            "fr": "Niveau méta"
+          },
+          "unitId": 140,
+          "unit": {
+            "displayName": {
+              "en": "Level",
+              "zh": "等级",
+              "ja": "レベル",
+              "de": "Stufe",
+              "ru": "Уровень",
+              "fr": "Niveau"
+            }
+          }
+        },
+        "661": {
+          "name": "maxDirectionalVelocity",
+          "displayName": {},
+          "unitId": null,
+          "unit": null
+        },
+        "662": {
+          "name": "minTargetVelDmgMultiplier",
+          "displayName": {},
+          "unitId": null,
+          "unit": null
+        },
+        "974": {
+          "name": "hullEmDamageResonance",
+          "displayName": {
+            "en": "Structure EM Damage Resistance",
+            "zh": "结构电磁伤害抗性",
+            "ja": "ストラクチャEMダメージレジスタンス",
+            "de": "Widerstandsfähigkeit der Struktur gegen EM-Schaden",
+            "ru": "Сопротивляемость корпуса ЭМ-урону",
+            "fr": "Résistance de la structure aux dégâts électromagnétiques"
+          },
+          "unitId": 108,
+          "unit": {
+            "displayName": {
+              "en": "%",
+              "zh": "%",
+              "ja": "%",
+              "de": "%",
+              "ru": "%",
+              "fr": "%"
+            }
+          }
+        },
+        "975": {
+          "name": "hullExplosiveDamageResonance",
+          "displayName": {
+            "en": "Structure Explosive Damage Resistance",
+            "zh": "结构爆炸伤害抗性",
+            "ja": "ストラクチャエクスプローシブダメージレジスタンス",
+            "de": "Widerstandsfähigkeit der Struktur gegen Explosionsschaden",
+            "ru": "Сопротивляемость корпуса фугасному урону",
+            "fr": "Résistance de la structure aux dégâts explosifs"
+          },
+          "unitId": 108,
+          "unit": {
+            "displayName": {
+              "en": "%",
+              "zh": "%",
+              "ja": "%",
+              "de": "%",
+              "ru": "%",
+              "fr": "%"
+            }
+          }
+        },
+        "976": {
+          "name": "hullKineticDamageResonance",
+          "displayName": {
+            "en": "Structure Kinetic Damage Resistance",
+            "zh": "结构动能伤害抗性",
+            "ja": "ストラクチャキネティックダメージレジスタンス",
+            "de": "Widerstandsfähigkeit der Struktur gegen Kinetikschaden",
+            "ru": "Сопротивляемость корпуса кинетическому урону",
+            "fr": "Résistance de la structure aux dégâts cinétiques"
+          },
+          "unitId": 108,
+          "unit": {
+            "displayName": {
+              "en": "%",
+              "zh": "%",
+              "ja": "%",
+              "de": "%",
+              "ru": "%",
+              "fr": "%"
+            }
+          }
+        },
+        "977": {
+          "name": "hullThermalDamageResonance",
+          "displayName": {
+            "en": "Structure Thermal Damage Resistance",
+            "zh": "结构热能伤害抗性",
+            "ja": "ストラクチャサーマルダメージレジスタンス",
+            "de": "Widerstandsfähigkeit der Struktur gegen Thermalschaden",
+            "ru": "Сопротивляемость корпуса термическому урону",
+            "fr": "Résistance de la structure aux dégâts thermiques"
+          },
+          "unitId": 108,
+          "unit": {
+            "displayName": {
+              "en": "%",
+              "zh": "%",
+              "ja": "%",
+              "de": "%",
+              "ru": "%",
+              "fr": "%"
+            }
+          }
+        },
+        "1132": {
+          "name": "upgradeCapacity",
+          "displayName": {
+            "en": "Calibration",
+            "zh": "校准值",
+            "ja": "キャリブレーション",
+            "de": "Kalibrierung",
+            "ru": "Калибровка",
+            "fr": "Étalonnage"
+          },
+          "unitId": 120,
+          "unit": {
+            "displayName": {
+              "en": "points",
+              "zh": "点",
+              "ja": "ポイント",
+              "de": "Punkte",
+              "ru": "ед.",
+              "fr": "points"
+            }
+          }
+        },
+        "1137": {
+          "name": "rigSlots",
+          "displayName": {
+            "en": "Rig Slots",
+            "zh": "改装件安装座",
+            "ja": "リグスロット",
+            "de": "Modifikationsslots",
+            "ru": "Разъёмы для модификаторов",
+            "fr": "Emplacements d'optimisation"
+          },
+          "unitId": 122,
+          "unit": {
+            "displayName": {}
+          }
+        },
+        "1154": {
+          "name": "upgradeSlotsLeft",
+          "displayName": {
+            "en": "Rig Slots",
+            "zh": "改装件槽位",
+            "ja": "アップグレードハードポイント",
+            "de": "Modifikationsslots",
+            "ru": "Разъёмы для надстроек",
+            "fr": "Emplacements d'optimisation"
+          },
+          "unitId": 122,
+          "unit": {
+            "displayName": {}
+          }
+        },
+        "1178": {
+          "name": "heatCapacityHi",
+          "displayName": {},
+          "unitId": null,
+          "unit": null
+        },
+        "1179": {
+          "name": "heatDissipationRateHi",
+          "displayName": {},
+          "unitId": null,
+          "unit": null
+        },
+        "1196": {
+          "name": "heatDissipationRateMed",
+          "displayName": {},
+          "unitId": null,
+          "unit": null
+        },
+        "1198": {
+          "name": "heatDissipationRateLow",
+          "displayName": {},
+          "unitId": null,
+          "unit": null
+        },
+        "1199": {
+          "name": "heatCapacityMed",
+          "displayName": {},
+          "unitId": null,
+          "unit": null
+        },
+        "1200": {
+          "name": "heatCapacityLow",
+          "displayName": {},
+          "unitId": null,
+          "unit": null
+        },
+        "1224": {
+          "name": "heatGenerationMultiplier",
+          "displayName": {},
+          "unitId": null,
+          "unit": null
+        },
+        "1259": {
+          "name": "heatAttenuationHi",
+          "displayName": {
+            "en": "Heat Attenuation",
+            "zh": "热量发散",
+            "ja": "熱減少",
+            "de": "Hitzedämpfung",
+            "ru": "Рассеяние тепла",
+            "fr": "Atténuation de la chaleur"
+          },
+          "unitId": null,
+          "unit": null
+        },
+        "1261": {
+          "name": "heatAttenuationMed",
+          "displayName": {},
+          "unitId": null,
+          "unit": null
+        },
+        "1262": {
+          "name": "heatAttenuationLow",
+          "displayName": {},
+          "unitId": null,
+          "unit": null
+        },
+        "1271": {
+          "name": "droneBandwidth",
+          "displayName": {
+            "en": "Drone Bandwidth",
+            "zh": "无人机带宽",
+            "ja": "ドローン帯域幅",
+            "de": "Drohnen-Bandbreite",
+            "ru": "Пропускная способность канала телеуправления",
+            "fr": "Bande passante drone"
+          },
+          "unitId": 128,
+          "unit": {
+            "displayName": {
+              "en": "Mbit/sec",
+              "zh": "Mbit/s",
+              "ja": "Mbit/sec",
+              "de": "Mbit/s",
+              "ru": "Мбит/с",
+              "fr": "Mbit/sec"
+            }
+          }
+        },
+        "1281": {
+          "name": "baseWarpSpeed",
+          "displayName": {
+            "en": "Ship Warp Speed",
+            "zh": "舰船跃迁速度",
+            "ja": "シップワープ速度",
+            "de": "Warpgeschwindigkeit",
+            "ru": "Скорость хода в варп-режиме",
+            "fr": "Vitesse de warp du vaisseau"
+          },
+          "unitId": 144,
+          "unit": {
+            "displayName": {
+              "en": "AU/s",
+              "zh": "AU/s",
+              "ja": "AU/秒",
+              "de": "AE/s",
+              "ru": "а. е./сек.",
+              "fr": "UA/s"
+            }
+          }
+        },
+        "1547": {
+          "name": "rigSize",
+          "displayName": {
+            "en": "Rig Size",
+            "zh": "改装件尺寸",
+            "ja": "リグサイズ",
+            "de": "Rig-Größe",
+            "ru": "Размер модификатора",
+            "fr": "Taille d'amélioration"
+          },
+          "unitId": 117,
+          "unit": {
+            "displayName": {
+              "en": "1=small 2=medium 3=l",
+              "zh": "1=小型  2=中型  3=大型",
+              "ja": "1=小 2=中 3=大",
+              "de": "1=small 2=medium 3=l",
+              "ru": "1=малые 2=средние 3=б",
+              "fr": "1 = petit 2 = intermédiaire 3 = l"
+            }
+          }
+        },
+        "1555": {
+          "name": "fwLpKill",
+          "displayName": {},
+          "unitId": null,
+          "unit": null
+        },
+        "1768": {
+          "name": "typeColorScheme",
+          "displayName": {},
+          "unitId": null,
+          "unit": null
+        },
+        "2045": {
+          "name": "energyWarfareResistance",
+          "displayName": {
+            "en": "Capacitor Warfare Resistance",
+            "zh": "电容战抗性",
+            "ja": "キャパシタ戦闘レジスタンス",
+            "de": "Widerstand gegen Energiespeicherangriffe",
+            "ru": "Сопротивление накопителя нейтрализирующему воздействию",
+            "fr": "Résistance à la guerre de capaciteur"
+          },
+          "unitId": 108,
+          "unit": {
+            "displayName": {
+              "en": "%",
+              "zh": "%",
+              "ja": "%",
+              "de": "%",
+              "ru": "%",
+              "fr": "%"
+            }
+          }
+        },
+        "2112": {
+          "name": "sensorDampenerResistance",
+          "displayName": {
+            "en": "Sensor Warfare Resistance",
+            "zh": "感应战抗性",
+            "ja": "センサー戦闘レジスタンス",
+            "de": "Widerstand gegen Sensorbeeinflussung",
+            "ru": "Сопротивление воздействию помех на захват целей",
+            "fr": "Résistance à la guerre de détecteur"
+          },
+          "unitId": 108,
+          "unit": {
+            "displayName": {
+              "en": "%",
+              "zh": "%",
+              "ja": "%",
+              "de": "%",
+              "ru": "%",
+              "fr": "%"
+            }
+          }
+        },
+        "2113": {
+          "name": "weaponDisruptionResistance",
+          "displayName": {
+            "en": "Weapon Disruption Resistance",
+            "zh": "武器干扰抗性",
+            "ja": "兵器妨害レジスタンス",
+            "de": "Widerstand gegen Waffenstörung",
+            "ru": "Сопротивление воздействию помех на наводку вооружения",
+            "fr": "Résistance de perturbation d'armement"
+          },
+          "unitId": 108,
+          "unit": {
+            "displayName": {
+              "en": "%",
+              "zh": "%",
+              "ja": "%",
+              "de": "%",
+              "ru": "%",
+              "fr": "%"
+            }
+          }
+        },
+        "2115": {
+          "name": "stasisWebifierResistance",
+          "displayName": {
+            "en": "Stasis Webifier Resistance",
+            "zh": "停滞缠绕抗性",
+            "ja": "ステイシスウェビファイヤー・レジスタンス",
+            "de": "Widerstand gegen Stasisnetze",
+            "ru": "Сопротивление воздействию генераторов стазис-поля",
+            "fr": "Résistance de Générateur de stase"
+          },
+          "unitId": 108,
+          "unit": {
+            "displayName": {
+              "en": "%",
+              "zh": "%",
+              "ja": "%",
+              "de": "%",
+              "ru": "%",
+              "fr": "%"
+            }
+          }
+        },
+        "5796": {
+          "name": "maxDirectionalScanRange",
+          "displayName": {
+            "en": "Maximum Directional Scan Range",
+            "zh": "最大定向扫描范围",
+            "ja": "指向性スキャンの最大範囲",
+            "de": "Maximale Reichweite für Richtungsscan",
+            "ru": "Макс. дальность пеленгатора",
+            "fr": "Portée maximale du scanner directionnel"
+          },
+          "unitId": 1,
+          "unit": {
+            "displayName": {
+              "en": "m",
+              "zh": "m",
+              "ja": "m",
+              "de": "m",
+              "ru": "м",
+              "fr": "m"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "kind": "module",
+    "request": {
+      "typeId": 2889
+    },
+    "response": {
+      "type": {
+        "typeId": 2889,
+        "name": "200mm AutoCannon II",
+        "groupId": 55,
+        "categoryId": 7,
+        "published": true,
+        "names": {
+          "en": "200mm AutoCannon II",
+          "zh": "200mm自动加农炮 II",
+          "ja": "200mmオートキャノンII",
+          "de": "200mm AutoCannon II",
+          "ru": "200mm AutoCannon II",
+          "fr": "Canon automatique 200mm II"
+        },
+        "groupNames": {
+          "en": "Projectile Weapon",
+          "zh": "射弹武器",
+          "ja": "プロジェクタイル兵器",
+          "de": "Projektilwaffe",
+          "ru": "Баллистическое орудие",
+          "fr": "Arme à projectiles"
+        },
+        "categoryNames": {
+          "en": "Module",
+          "zh": "装备",
+          "ja": "モジュール",
+          "de": "Modul",
+          "ru": "Модуль",
+          "fr": "Module"
+        }
+      },
+      "groupName": "Projectile Weapon",
+      "rack": "high",
+      "attributes": {
+        "4": 500.0,
+        "6": 0.0,
+        "9": 40.0,
+        "30": 4.0,
+        "38": 0.3,
+        "47": 1.0,
+        "50": 9.0,
+        "51": 3750.0,
+        "54": 1200.0,
+        "56": 1.0,
+        "63": 0.0,
+        "64": 3.465,
+        "128": 1.0,
+        "158": 5160.0,
+        "160": 315.0,
+        "161": 5.0,
+        "162": 20.0,
+        "182": 3302.0,
+        "183": 3300.0,
+        "184": 11084.0,
+        "277": 5.0,
+        "278": 2.0,
+        "279": 1.0,
+        "422": 2.0,
+        "604": 83.0,
+        "605": 372.0,
+        "620": 40000.0,
+        "633": 5.0,
+        "1180": 0.02,
+        "1210": 15.0,
+        "1211": 1.0,
+        "1212": 1.0,
+        "1768": 11343.0,
+        "1795": 10000.0
+      },
+      "requiredSkills": [
+        {
+          "skillTypeId": 3302,
+          "level": 5
+        },
+        {
+          "skillTypeId": 3300,
+          "level": 2
+        },
+        {
+          "skillTypeId": 11084,
+          "level": 1
+        }
+      ],
+      "attributeInfo": {
+        "4": {
+          "name": "mass",
+          "displayName": {
+            "en": "Mass",
+            "zh": "质量",
+            "ja": "質量",
+            "de": "Masse",
+            "ru": "Масса",
+            "fr": "Masse"
+          },
+          "unitId": 2,
+          "unit": {
+            "displayName": {
+              "en": "kg",
+              "zh": "kg",
+              "ja": "kg",
+              "de": "kg",
+              "ru": "кг",
+              "fr": "kg"
+            }
+          }
+        },
+        "6": {
+          "name": "capacitorNeed",
+          "displayName": {
+            "en": "Activation Cost",
+            "zh": "启用耗电量",
+            "ja": "起動コスト",
+            "de": "Aktivierungskosten",
+            "ru": "Потребление энергии (за цикл)",
+            "fr": "Coût énergétique d'activation"
+          },
+          "unitId": 114,
+          "unit": {
+            "displayName": {
+              "en": "GJ",
+              "zh": "GJ",
+              "ja": "GJ",
+              "de": "GJ",
+              "ru": "ГДж",
+              "fr": "GJ"
+            }
+          }
+        },
+        "9": {
+          "name": "hp",
+          "displayName": {
+            "en": "Structure Hitpoints",
+            "zh": "结构值",
+            "ja": "ストラクチャのヒットポイント",
+            "de": "HP der Struktur",
+            "ru": "Запас прочности корпуса",
+            "fr": "PV de la structure"
+          },
+          "unitId": 113,
+          "unit": {
+            "displayName": {
+              "en": "HP",
+              "zh": "HP",
+              "ja": "HP",
+              "de": "HP",
+              "ru": "ед.",
+              "fr": "PV"
+            }
+          }
+        },
+        "30": {
+          "name": "power",
+          "displayName": {
+            "en": "Powergrid Usage",
+            "zh": "能量栅格占用",
+            "ja": "パワーグリッドの使用量",
+            "de": "Stromnetzbedarf",
+            "ru": "Использование энергосети",
+            "fr": "Utilisation du réseau d'alimentation"
+          },
+          "unitId": 107,
+          "unit": {
+            "displayName": {
+              "en": "MW",
+              "zh": "MW",
+              "ja": "MW",
+              "de": "MW",
+              "ru": "МВт",
+              "fr": "MW"
+            }
+          }
+        },
+        "38": {
+          "name": "capacity",
+          "displayName": {
+            "en": "Capacity",
+            "zh": "容量",
+            "ja": "容量",
+            "de": "Kapazität",
+            "ru": "Вместимость грузового отсека",
+            "fr": "Capacité"
+          },
+          "unitId": 9,
+          "unit": {
+            "displayName": {
+              "en": "m3",
+              "zh": "m3",
+              "ja": "m3",
+              "de": "m3",
+              "ru": "м^3",
+              "fr": "m³"
+            }
+          }
+        },
+        "47": {
+          "name": "slots",
+          "displayName": {},
+          "unitId": null,
+          "unit": null
+        },
+        "50": {
+          "name": "cpu",
+          "displayName": {
+            "en": "CPU usage",
+            "zh": "CPU使用量",
+            "ja": "CPUの使用量",
+            "de": "CPU-Auslastung",
+            "ru": "Загрузка ЦПУ",
+            "fr": "Utilisation CPU"
+          },
+          "unitId": 106,
+          "unit": {
+            "displayName": {
+              "en": "tf",
+              "zh": "tf",
+              "ja": "tf",
+              "de": "tf",
+              "ru": "Tф",
+              "fr": "tf"
+            }
+          }
+        },
+        "51": {
+          "name": "speed",
+          "displayName": {
+            "en": "Rate of fire",
+            "zh": "射击速度",
+            "ja": "発射間隔",
+            "de": "Feuerrate",
+            "ru": "Цикл выстрела",
+            "fr": "Cadence de tir"
+          },
+          "unitId": 101,
+          "unit": {
+            "displayName": {
+              "en": "s",
+              "zh": "s",
+              "ja": "s",
+              "de": "s",
+              "ru": "c",
+              "fr": "s"
+            }
+          }
+        },
+        "54": {
+          "name": "maxRange",
+          "displayName": {
+            "en": "Optimal Range",
+            "zh": "最佳射程",
+            "ja": "最適射程距離",
+            "de": "Optimale Reichweite",
+            "ru": "Оптимальная дальность",
+            "fr": "Portée optimale"
+          },
+          "unitId": 1,
+          "unit": {
+            "displayName": {
+              "en": "m",
+              "zh": "m",
+              "ja": "m",
+              "de": "m",
+              "ru": "м",
+              "fr": "m"
+            }
+          }
+        },
+        "56": {
+          "name": "chargeRate",
+          "displayName": {
+            "en": "Charges Per Cycle",
+            "zh": "单次消耗量",
+            "ja": "サイクルあたりチャージ",
+            "de": "Laderate je Zyklus",
+            "ru": "Зарядов за цикл",
+            "fr": "Charges par cycle"
+          },
+          "unitId": null,
+          "unit": null
+        },
+        "63": {
+          "name": "accuracyBonus",
+          "displayName": {},
+          "unitId": null,
+          "unit": null
+        },
+        "64": {
+          "name": "damageMultiplier",
+          "displayName": {
+            "en": "Damage Modifier",
+            "zh": "伤害量调整",
+            "ja": "ダメージ修正乗数",
+            "de": "Schadensmodifikator",
+            "ru": "Модификатор урона",
+            "fr": "Modificateur de dommages"
+          },
+          "unitId": 104,
+          "unit": {
+            "displayName": {
+              "en": "x",
+              "zh": "x",
+              "ja": "x",
+              "de": "x",
+              "ru": "х",
+              "fr": "x"
+            }
+          }
+        },
+        "128": {
+          "name": "chargeSize",
+          "displayName": {
+            "en": "Charge size",
+            "zh": "弹药尺寸",
+            "ja": "チャージサイズ",
+            "de": "Ladungsgröße",
+            "ru": "Размер заряда",
+            "fr": "Taille de la charge"
+          },
+          "unitId": 117,
+          "unit": {
+            "displayName": {
+              "en": "1=small 2=medium 3=l",
+              "zh": "1=小型  2=中型  3=大型",
+              "ja": "1=小 2=中 3=大",
+              "de": "1=small 2=medium 3=l",
+              "ru": "1=малые 2=средние 3=б",
+              "fr": "1 = petit 2 = intermédiaire 3 = l"
+            }
+          }
+        },
+        "158": {
+          "name": "falloff",
+          "displayName": {
+            "en": "Accuracy falloff",
+            "zh": "失准范围",
+            "ja": "精度低下",
+            "de": "Präzisionsabfall",
+            "ru": "Добавочная дальность",
+            "fr": "Distance de perte de précision"
+          },
+          "unitId": 1,
+          "unit": {
+            "displayName": {
+              "en": "m",
+              "zh": "m",
+              "ja": "m",
+              "de": "m",
+              "ru": "м",
+              "fr": "m"
+            }
+          }
+        },
+        "160": {
+          "name": "trackingSpeed",
+          "displayName": {
+            "en": "Turret Tracking",
+            "zh": "炮台跟踪速度",
+            "ja": "タレット追跡",
+            "de": "Geschützturmnachführung",
+            "ru": "Скорость наводки орудий",
+            "fr": "Suivi des tourelles"
+          },
+          "unitId": null,
+          "unit": null
+        },
+        "161": {
+          "name": "volume",
+          "displayName": {
+            "en": "Volume",
+            "zh": "体积",
+            "ja": "体積",
+            "de": "Volumen",
+            "ru": "Занимаемый объём",
+            "fr": "Volume"
+          },
+          "unitId": 9,
+          "unit": {
+            "displayName": {
+              "en": "m3",
+              "zh": "m3",
+              "ja": "m3",
+              "de": "m3",
+              "ru": "м^3",
+              "fr": "m³"
+            }
+          }
+        },
+        "162": {
+          "name": "radius",
+          "displayName": {},
+          "unitId": null,
+          "unit": null
+        },
+        "182": {
+          "name": "requiredSkill1",
+          "displayName": {
+            "en": "Primary Skill required",
+            "zh": "主技能需求",
+            "ja": "第一必須スキル",
+            "de": "Primärer Skill benötigt",
+            "ru": "Требуемый первичный навык",
+            "fr": "Compétence principale requise"
+          },
+          "unitId": 116,
+          "unit": {
+            "displayName": {
+              "en": "typeID",
+              "zh": "类别ID",
+              "ja": "タイプ ID",
+              "de": "typeID",
+              "ru": "typeID",
+              "fr": "typeID"
+            }
+          }
+        },
+        "183": {
+          "name": "requiredSkill2",
+          "displayName": {
+            "en": "Secondary Skill required",
+            "zh": "副技能需求",
+            "ja": "第二必須スキル",
+            "de": "Sekundärer Skill benötigt",
+            "ru": "Требуемый вторичный навык",
+            "fr": "Compétence secondaire requise"
+          },
+          "unitId": 116,
+          "unit": {
+            "displayName": {
+              "en": "typeID",
+              "zh": "类别ID",
+              "ja": "タイプ ID",
+              "de": "typeID",
+              "ru": "typeID",
+              "fr": "typeID"
+            }
+          }
+        },
+        "184": {
+          "name": "requiredSkill3",
+          "displayName": {
+            "en": "Tertiary Skill required",
+            "zh": "三级技能需求",
+            "ja": "第三必須スキル",
+            "de": "Tertiärer Skill benötigt",
+            "ru": "Требуемый третичный навык",
+            "fr": "Compétence tertiaire requise"
+          },
+          "unitId": 116,
+          "unit": {
+            "displayName": {
+              "en": "typeID",
+              "zh": "类别ID",
+              "ja": "タイプ ID",
+              "de": "typeID",
+              "ru": "typeID",
+              "fr": "typeID"
+            }
+          }
+        },
+        "277": {
+          "name": "requiredSkill1Level",
+          "displayName": {},
+          "unitId": null,
+          "unit": null
+        },
+        "278": {
+          "name": "requiredSkill2Level",
+          "displayName": {},
+          "unitId": null,
+          "unit": null
+        },
+        "279": {
+          "name": "requiredSkill3Level",
+          "displayName": {},
+          "unitId": null,
+          "unit": null
+        },
+        "422": {
+          "name": "techLevel",
+          "displayName": {
+            "en": "Tech Level",
+            "zh": "科技等级",
+            "ja": "テックレベル",
+            "de": "Tech-Level",
+            "ru": "Техуровень",
+            "fr": "Niveau technologique"
+          },
+          "unitId": 140,
+          "unit": {
+            "displayName": {
+              "en": "Level",
+              "zh": "等级",
+              "ja": "レベル",
+              "de": "Stufe",
+              "ru": "Уровень",
+              "fr": "Niveau"
+            }
+          }
+        },
+        "604": {
+          "name": "chargeGroup1",
+          "displayName": {
+            "en": "Used with (Charge Group)",
+            "zh": "配套使用（弹药类别）",
+            "ja": "(チャージグループ)使用タイプ",
+            "de": "Benutzt mit (Ladungsgruppe)",
+            "ru": "Используется с (группой зарядов)",
+            "fr": "Utilisé avec (groupe de charge)"
+          },
+          "unitId": 115,
+          "unit": {
+            "displayName": {
+              "en": "groupID",
+              "zh": "组别ID",
+              "ja": "グループ ID",
+              "de": "groupID",
+              "ru": "groupID",
+              "fr": "groupID"
+            }
+          }
+        },
+        "605": {
+          "name": "chargeGroup2",
+          "displayName": {
+            "en": "Used with (Charge Group)",
+            "zh": "配套使用（弹药类别）",
+            "ja": "(チャージグループ)使用タイプ",
+            "de": "Benutzt mit (Ladungsgruppe)",
+            "ru": "Используется с (группой зарядов)",
+            "fr": "Utilisé avec (groupe de charge)"
+          },
+          "unitId": 115,
+          "unit": {
+            "displayName": {
+              "en": "groupID",
+              "zh": "组别ID",
+              "ja": "グループ ID",
+              "de": "groupID",
+              "ru": "groupID",
+              "fr": "groupID"
+            }
+          }
+        },
+        "620": {
+          "name": "optimalSigRadius",
+          "displayName": {
+            "en": "Signature Resolution",
+            "zh": "信号分辨率",
+            "ja": "シグネチャ分解能",
+            "de": "Signaturauflösung",
+            "ru": "Разрешающая способность при захвате целей",
+            "fr": "Résolution de la signature"
+          },
+          "unitId": 1,
+          "unit": {
+            "displayName": {
+              "en": "m",
+              "zh": "m",
+              "ja": "m",
+              "de": "m",
+              "ru": "м",
+              "fr": "m"
+            }
+          }
+        },
+        "633": {
+          "name": "metaLevelOld",
+          "displayName": {
+            "en": "Meta Level",
+            "zh": "衍生等级",
+            "ja": "メタレベル",
+            "de": "Meta-Level",
+            "ru": "Метауровень",
+            "fr": "Niveau méta"
+          },
+          "unitId": 140,
+          "unit": {
+            "displayName": {
+              "en": "Level",
+              "zh": "等级",
+              "ja": "レベル",
+              "de": "Stufe",
+              "ru": "Уровень",
+              "fr": "Niveau"
+            }
+          }
+        },
+        "1180": {
+          "name": "heatAbsorbtionRateModifier",
+          "displayName": {},
+          "unitId": null,
+          "unit": null
+        },
+        "1210": {
+          "name": "overloadDamageModifier",
+          "displayName": {
+            "en": "Overload damage bonus",
+            "zh": "超载伤害加成",
+            "ja": "オーバーロードダメージボーナス",
+            "de": "Schaden-Überlade-Bonus",
+            "ru": "Влияние перегрузки на урон",
+            "fr": "Bonus de dégâts de surcharge"
+          },
+          "unitId": 105,
+          "unit": {
+            "displayName": {
+              "en": "%",
+              "zh": "%",
+              "ja": "%",
+              "de": "%",
+              "ru": "%",
+              "fr": "%"
+            }
+          }
+        },
+        "1211": {
+          "name": "heatDamage",
+          "displayName": {
+            "en": "Heat Damage",
+            "zh": "超载损耗",
+            "ja": "ヒートダメージ",
+            "de": "Hitzeschaden",
+            "ru": "Повреждения от перегрузки",
+            "fr": "Dégâts thermiques"
+          },
+          "unitId": 113,
+          "unit": {
+            "displayName": {
+              "en": "HP",
+              "zh": "HP",
+              "ja": "HP",
+              "de": "HP",
+              "ru": "ед.",
+              "fr": "PV"
+            }
+          }
+        },
+        "1212": {
+          "name": "requiredThermoDynamicsSkill",
+          "displayName": {
+            "en": "Required Thermodynamics Level",
+            "zh": "所需热力学等级",
+            "ja": "必須熱力学レベル",
+            "de": "Benötigtes Thermodynamik-Level",
+            "ru": "Необходимый уровень навыка «Термодинамика»",
+            "fr": "Niveau thermodynamique requis"
+          },
+          "unitId": 140,
+          "unit": {
+            "displayName": {
+              "en": "Level",
+              "zh": "等级",
+              "ja": "レベル",
+              "de": "Stufe",
+              "ru": "Уровень",
+              "fr": "Niveau"
+            }
+          }
+        },
+        "1768": {
+          "name": "typeColorScheme",
+          "displayName": {},
+          "unitId": null,
+          "unit": null
+        },
+        "1795": {
+          "name": "reloadTime",
+          "displayName": {
+            "en": "Reload Time",
+            "zh": "重新装填时间",
+            "ja": "リロード時間",
+            "de": "Aufladezeit",
+            "ru": "Время перезарядки",
+            "fr": "Temps de recharge"
+          },
+          "unitId": 101,
+          "unit": {
+            "displayName": {
+              "en": "s",
+              "zh": "s",
+              "ja": "s",
+              "de": "s",
+              "ru": "c",
+              "fr": "s"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "kind": "charge",
+    "request": {
+      "typeId": 12608
+    },
+    "response": {
+      "type": {
+        "typeId": 12608,
+        "name": "Hail S",
+        "groupId": 372,
+        "categoryId": 8,
+        "published": true,
+        "names": {
+          "en": "Hail S",
+          "zh": "冰雹 S",
+          "ja": "ヘイル弾S",
+          "de": "Hail S",
+          "ru": "Hail S",
+          "fr": "Grêle S"
+        },
+        "groupNames": {
+          "en": "Advanced Autocannon Ammo",
+          "zh": "高级自动加农炮弹药",
+          "ja": "高性能オートキャノン弾",
+          "de": "Fortgeschrittene Maschinenkanonenmunition",
+          "ru": "Спецбоеприпасы для автопушек",
+          "fr": "Munitions de canon automatique perfectionnées"
+        },
+        "categoryNames": {
+          "en": "Charge",
+          "zh": "弹药",
+          "ja": "チャージ",
+          "de": "Ladung",
+          "ru": "Заряд",
+          "fr": "Charge"
+        }
+      },
+      "groupName": "Advanced Autocannon Ammo",
+      "rack": null,
+      "attributes": {
+        "4": 0.01,
+        "114": 0.0,
+        "116": 13.9,
+        "117": 3.8,
+        "118": 0.0,
+        "120": 0.5,
+        "124": 11835778.0,
+        "128": 1.0,
+        "137": 55.0,
+        "161": 0.0025,
+        "182": 11084.0,
+        "244": 0.75,
+        "277": 1.0,
+        "422": 2.0,
+        "517": 0.75,
+        "608": 1.0,
+        "633": 5.0,
+        "779": 0.5
+      },
+      "requiredSkills": [
+        {
+          "skillTypeId": 11084,
+          "level": 1
+        }
+      ],
+      "attributeInfo": {
+        "4": {
+          "name": "mass",
+          "displayName": {
+            "en": "Mass",
+            "zh": "质量",
+            "ja": "質量",
+            "de": "Masse",
+            "ru": "Масса",
+            "fr": "Masse"
+          },
+          "unitId": 2,
+          "unit": {
+            "displayName": {
+              "en": "kg",
+              "zh": "kg",
+              "ja": "kg",
+              "de": "kg",
+              "ru": "кг",
+              "fr": "kg"
+            }
+          }
+        },
+        "114": {
+          "name": "emDamage",
+          "displayName": {
+            "en": "EM damage",
+            "zh": "电磁伤害",
+            "ja": "EM ダメージ",
+            "de": "EM-Schaden",
+            "ru": "ЭМ-урон",
+            "fr": "Dégâts EM"
+          },
+          "unitId": 113,
+          "unit": {
+            "displayName": {
+              "en": "HP",
+              "zh": "HP",
+              "ja": "HP",
+              "de": "HP",
+              "ru": "ед.",
+              "fr": "PV"
+            }
+          }
+        },
+        "116": {
+          "name": "explosiveDamage",
+          "displayName": {
+            "en": "Explosive damage",
+            "zh": "爆炸伤害",
+            "ja": "エクスプローシブダメージ",
+            "de": "Explosivschaden",
+            "ru": "Фугасный урон",
+            "fr": "Dégâts explosifs"
+          },
+          "unitId": 113,
+          "unit": {
+            "displayName": {
+              "en": "HP",
+              "zh": "HP",
+              "ja": "HP",
+              "de": "HP",
+              "ru": "ед.",
+              "fr": "PV"
+            }
+          }
+        },
+        "117": {
+          "name": "kineticDamage",
+          "displayName": {
+            "en": "Kinetic damage",
+            "zh": "动能伤害",
+            "ja": "キネティックダメージ",
+            "de": "Kinetikschaden",
+            "ru": "Кинетический урон",
+            "fr": "Dégâts cinétiques"
+          },
+          "unitId": 113,
+          "unit": {
+            "displayName": {
+              "en": "HP",
+              "zh": "HP",
+              "ja": "HP",
+              "de": "HP",
+              "ru": "ед.",
+              "fr": "PV"
+            }
+          }
+        },
+        "118": {
+          "name": "thermalDamage",
+          "displayName": {
+            "en": "Thermal damage",
+            "zh": "热能伤害",
+            "ja": "サーマルダメージ",
+            "de": "Thermalschaden",
+            "ru": "Термический урон",
+            "fr": "Dégâts thermiques"
+          },
+          "unitId": 113,
+          "unit": {
+            "displayName": {
+              "en": "HP",
+              "zh": "HP",
+              "ja": "HP",
+              "de": "HP",
+              "ru": "ед.",
+              "fr": "PV"
+            }
+          }
+        },
+        "120": {
+          "name": "weaponRangeMultiplier",
+          "displayName": {
+            "en": "Range bonus",
+            "zh": "范围加成",
+            "ja": "範囲ボーナス",
+            "de": "Reichweitenbonus",
+            "ru": "Влияние на дальность",
+            "fr": "Bonus de portée"
+          },
+          "unitId": 109,
+          "unit": {
+            "displayName": {
+              "en": "%",
+              "zh": "%",
+              "ja": "%",
+              "de": "%",
+              "ru": "%",
+              "fr": "%"
+            }
+          }
+        },
+        "124": {
+          "name": "mainColor",
+          "displayName": {},
+          "unitId": null,
+          "unit": null
+        },
+        "128": {
+          "name": "chargeSize",
+          "displayName": {
+            "en": "Charge size",
+            "zh": "弹药尺寸",
+            "ja": "チャージサイズ",
+            "de": "Ladungsgröße",
+            "ru": "Размер заряда",
+            "fr": "Taille de la charge"
+          },
+          "unitId": 117,
+          "unit": {
+            "displayName": {
+              "en": "1=small 2=medium 3=l",
+              "zh": "1=小型  2=中型  3=大型",
+              "ja": "1=小 2=中 3=大",
+              "de": "1=small 2=medium 3=l",
+              "ru": "1=малые 2=средние 3=б",
+              "fr": "1 = petit 2 = intermédiaire 3 = l"
+            }
+          }
+        },
+        "137": {
+          "name": "launcherGroup",
+          "displayName": {
+            "en": "Used with (Launcher Group)",
+            "zh": "配套使用（发射器类别）",
+            "ja": "(ランチャーグループ)使用タイプ",
+            "de": "Benutzt mit (Werfergruppe)",
+            "ru": "Используется с (группой модулей)",
+            "fr": "Utilisé avec (groupe de lanceur)"
+          },
+          "unitId": 115,
+          "unit": {
+            "displayName": {
+              "en": "groupID",
+              "zh": "组别ID",
+              "ja": "グループ ID",
+              "de": "groupID",
+              "ru": "groupID",
+              "fr": "groupID"
+            }
+          }
+        },
+        "161": {
+          "name": "volume",
+          "displayName": {
+            "en": "Volume",
+            "zh": "体积",
+            "ja": "体積",
+            "de": "Volumen",
+            "ru": "Занимаемый объём",
+            "fr": "Volume"
+          },
+          "unitId": 9,
+          "unit": {
+            "displayName": {
+              "en": "m3",
+              "zh": "m3",
+              "ja": "m3",
+              "de": "m3",
+              "ru": "м^3",
+              "fr": "m³"
+            }
+          }
+        },
+        "182": {
+          "name": "requiredSkill1",
+          "displayName": {
+            "en": "Primary Skill required",
+            "zh": "主技能需求",
+            "ja": "第一必須スキル",
+            "de": "Primärer Skill benötigt",
+            "ru": "Требуемый первичный навык",
+            "fr": "Compétence principale requise"
+          },
+          "unitId": 116,
+          "unit": {
+            "displayName": {
+              "en": "typeID",
+              "zh": "类别ID",
+              "ja": "タイプ ID",
+              "de": "typeID",
+              "ru": "typeID",
+              "fr": "typeID"
+            }
+          }
+        },
+        "244": {
+          "name": "trackingSpeedMultiplier",
+          "displayName": {
+            "en": "Tracking Speed Multiplier",
+            "zh": "跟踪速度倍增系数",
+            "ja": "追跡速度乗数",
+            "de": "Nachführungsgeschwindigkeit-Multiplikator",
+            "ru": "Множитель скорости наводки",
+            "fr": "Multiplicateur de vitesse de poursuite"
+          },
+          "unitId": 104,
+          "unit": {
+            "displayName": {
+              "en": "x",
+              "zh": "x",
+              "ja": "x",
+              "de": "x",
+              "ru": "х",
+              "fr": "x"
+            }
+          }
+        },
+        "277": {
+          "name": "requiredSkill1Level",
+          "displayName": {},
+          "unitId": null,
+          "unit": null
+        },
+        "422": {
+          "name": "techLevel",
+          "displayName": {
+            "en": "Tech Level",
+            "zh": "科技等级",
+            "ja": "テックレベル",
+            "de": "Tech-Level",
+            "ru": "Техуровень",
+            "fr": "Niveau technologique"
+          },
+          "unitId": 140,
+          "unit": {
+            "displayName": {
+              "en": "Level",
+              "zh": "等级",
+              "ja": "レベル",
+              "de": "Stufe",
+              "ru": "Уровень",
+              "fr": "Niveau"
+            }
+          }
+        },
+        "517": {
+          "name": "fallofMultiplier",
+          "displayName": {
+            "en": "Falloff Modifier",
+            "zh": "失准范围调整",
+            "ja": "精度低下修正乗数",
+            "de": "Präzisionsabfallmodifikator",
+            "ru": "Модификатор добавочной дальности",
+            "fr": "Modificateur de distance de perte"
+          },
+          "unitId": 104,
+          "unit": {
+            "displayName": {
+              "en": "x",
+              "zh": "x",
+              "ja": "x",
+              "de": "x",
+              "ru": "х",
+              "fr": "x"
+            }
+          }
+        },
+        "608": {
+          "name": "powerNeedMultiplier",
+          "displayName": {
+            "en": "Turret Power Need",
+            "zh": "炮塔能量需求",
+            "ja": "タレット必要エネルギー量",
+            "de": "Geschützturm-Energiebedarf",
+            "ru": "Изменение нагрузки орудий на реактор",
+            "fr": "Consommation de la tourelle"
+          },
+          "unitId": 109,
+          "unit": {
+            "displayName": {
+              "en": "%",
+              "zh": "%",
+              "ja": "%",
+              "de": "%",
+              "ru": "%",
+              "fr": "%"
+            }
+          }
+        },
+        "633": {
+          "name": "metaLevelOld",
+          "displayName": {
+            "en": "Meta Level",
+            "zh": "衍生等级",
+            "ja": "メタレベル",
+            "de": "Meta-Level",
+            "ru": "Метауровень",
+            "fr": "Niveau méta"
+          },
+          "unitId": 140,
+          "unit": {
+            "displayName": {
+              "en": "Level",
+              "zh": "等级",
+              "ja": "レベル",
+              "de": "Stufe",
+              "ru": "Уровень",
+              "fr": "Niveau"
+            }
+          }
+        },
+        "779": {
+          "name": "entityFlyRangeMultiplier",
+          "displayName": {},
+          "unitId": null,
+          "unit": null
+        }
+      }
+    }
+  },
+  {
+    "kind": "drone",
+    "request": {
+      "typeId": 2456
+    },
+    "response": {
+      "type": {
+        "typeId": 2456,
+        "name": "Hobgoblin II",
+        "groupId": 100,
+        "categoryId": 18,
+        "published": true,
+        "names": {
+          "en": "Hobgoblin II",
+          "zh": "地精灵 II",
+          "ja": "ホブゴブリンII",
+          "de": "Hobgoblin II",
+          "ru": "Hobgoblin II",
+          "fr": "Hobgoblin II"
+        },
+        "groupNames": {
+          "en": "Combat Drone",
+          "zh": "战斗无人机",
+          "ja": "戦闘用ドローン",
+          "de": "Kampfdrohne",
+          "ru": "Боевой дрон",
+          "fr": "Drone de combat"
+        },
+        "categoryNames": {
+          "en": "Drone",
+          "zh": "无人机",
+          "ja": "ドローン",
+          "de": "Drohne",
+          "ru": "Дрон",
+          "fr": "Drone"
+        }
+      },
+      "groupName": "Combat Drone",
+      "rack": null,
+      "attributes": {
+        "4": 3000.0,
+        "9": 240.0,
+        "37": 3360.0,
+        "51": 4000.0,
+        "54": 2100.0,
+        "55": 2500000.0,
+        "64": 1.92,
+        "70": 100.0,
+        "79": 2000.0,
+        "109": 1.0,
+        "110": 1.0,
+        "111": 1.0,
+        "113": 1.0,
+        "114": 0.0,
+        "116": 0.0,
+        "117": 0.0,
+        "118": 20.0,
+        "136": 0.75,
+        "154": 1000.0,
+        "158": 2000.0,
+        "160": 2.178,
+        "161": 5.0,
+        "162": 15.0,
+        "182": 24241.0,
+        "183": 12486.0,
+        "184": 3436.0,
+        "192": 8.0,
+        "193": 1.0,
+        "208": 0.0,
+        "209": 0.0,
+        "210": 7.5,
+        "211": 0.0,
+        "247": 2800.0,
+        "263": 60.0,
+        "265": 108.0,
+        "267": 0.5,
+        "268": 0.9,
+        "269": 0.65,
+        "270": 0.65,
+        "271": 1.0,
+        "272": 0.5,
+        "273": 0.6,
+        "274": 0.8,
+        "277": 5.0,
+        "278": 1.0,
+        "279": 5.0,
+        "416": 700.0,
+        "422": 2.0,
+        "479": 125000.0,
+        "482": 1.0,
+        "484": 0.75,
+        "508": 660.0,
+        "524": 0.75,
+        "525": 1.0,
+        "552": 25.0,
+        "580": 1.0,
+        "581": 1.0,
+        "582": 2500.0,
+        "583": 1.0,
+        "620": 25.0,
+        "633": 5.0,
+        "665": 2800.0,
+        "1272": 5.0,
+        "2189": 1.0
+      },
+      "requiredSkills": [
+        {
+          "skillTypeId": 24241,
+          "level": 5
+        },
+        {
+          "skillTypeId": 12486,
+          "level": 1
+        },
+        {
+          "skillTypeId": 3436,
+          "level": 5
+        }
+      ],
+      "attributeInfo": {
+        "4": {
+          "name": "mass",
+          "displayName": {
+            "en": "Mass",
+            "zh": "质量",
+            "ja": "質量",
+            "de": "Masse",
+            "ru": "Масса",
+            "fr": "Masse"
+          },
+          "unitId": 2,
+          "unit": {
+            "displayName": {
+              "en": "kg",
+              "zh": "kg",
+              "ja": "kg",
+              "de": "kg",
+              "ru": "кг",
+              "fr": "kg"
+            }
+          }
+        },
+        "9": {
+          "name": "hp",
+          "displayName": {
+            "en": "Structure Hitpoints",
+            "zh": "结构值",
+            "ja": "ストラクチャのヒットポイント",
+            "de": "HP der Struktur",
+            "ru": "Запас прочности корпуса",
+            "fr": "PV de la structure"
+          },
+          "unitId": 113,
+          "unit": {
+            "displayName": {
+              "en": "HP",
+              "zh": "HP",
+              "ja": "HP",
+              "de": "HP",
+              "ru": "ед.",
+              "fr": "PV"
+            }
+          }
+        },
+        "37": {
+          "name": "maxVelocity",
+          "displayName": {
+            "en": "Maximum Velocity",
+            "zh": "最大速度",
+            "ja": "最高速度",
+            "de": "Maximalgeschwindigkeit",
+            "ru": "Максимальная скорость",
+            "fr": "Vitesse maximale"
+          },
+          "unitId": 11,
+          "unit": {
+            "displayName": {
+              "en": "m/sec",
+              "zh": "m/s",
+              "ja": "m/sec",
+              "de": "m/s",
+              "ru": "м/с",
+              "fr": "m/sec"
+            }
+          }
+        },
+        "51": {
+          "name": "speed",
+          "displayName": {
+            "en": "Rate of fire",
+            "zh": "射击速度",
+            "ja": "発射間隔",
+            "de": "Feuerrate",
+            "ru": "Цикл выстрела",
+            "fr": "Cadence de tir"
+          },
+          "unitId": 101,
+          "unit": {
+            "displayName": {
+              "en": "s",
+              "zh": "s",
+              "ja": "s",
+              "de": "s",
+              "ru": "c",
+              "fr": "s"
+            }
+          }
+        },
+        "54": {
+          "name": "maxRange",
+          "displayName": {
+            "en": "Optimal Range",
+            "zh": "最佳射程",
+            "ja": "最適射程距離",
+            "de": "Optimale Reichweite",
+            "ru": "Оптимальная дальность",
+            "fr": "Portée optimale"
+          },
+          "unitId": 1,
+          "unit": {
+            "displayName": {
+              "en": "m",
+              "zh": "m",
+              "ja": "m",
+              "de": "m",
+              "ru": "м",
+              "fr": "m"
+            }
+          }
+        },
+        "55": {
+          "name": "rechargeRate",
+          "displayName": {
+            "en": "Capacitor Recharge time",
+            "zh": "电容回充时间",
+            "ja": "キャパシタリチャージ時間",
+            "de": "Wiederaufladezeit des Energiespeichers",
+            "ru": "Время восстановления заряда",
+            "fr": "Temps de recharge du capaciteur"
+          },
+          "unitId": 101,
+          "unit": {
+            "displayName": {
+              "en": "s",
+              "zh": "s",
+              "ja": "s",
+              "de": "s",
+              "ru": "c",
+              "fr": "s"
+            }
+          }
+        },
+        "64": {
+          "name": "damageMultiplier",
+          "displayName": {
+            "en": "Damage Modifier",
+            "zh": "伤害量调整",
+            "ja": "ダメージ修正乗数",
+            "de": "Schadensmodifikator",
+            "ru": "Модификатор урона",
+            "fr": "Modificateur de dommages"
+          },
+          "unitId": 104,
+          "unit": {
+            "displayName": {
+              "en": "x",
+              "zh": "x",
+              "ja": "x",
+              "de": "x",
+              "ru": "х",
+              "fr": "x"
+            }
+          }
+        },
+        "70": {
+          "name": "agility",
+          "displayName": {
+            "en": "Inertia Modifier",
+            "zh": "惯性调整",
+            "ja": "慣性修正乗数",
+            "de": "Trägheitsmodifikator",
+            "ru": "Влияние инертности конструкции",
+            "fr": "Modificateur d'inertie"
+          },
+          "unitId": 104,
+          "unit": {
+            "displayName": {
+              "en": "x",
+              "zh": "x",
+              "ja": "x",
+              "de": "x",
+              "ru": "х",
+              "fr": "x"
+            }
+          }
+        },
+        "79": {
+          "name": "scanSpeed",
+          "displayName": {},
+          "unitId": 101,
+          "unit": {
+            "displayName": {
+              "en": "s",
+              "zh": "s",
+              "ja": "s",
+              "de": "s",
+              "ru": "c",
+              "fr": "s"
+            }
+          }
+        },
+        "109": {
+          "name": "kineticDamageResonance",
+          "displayName": {
+            "en": "Structure Kinetic Damage Resistance",
+            "zh": "结构动能伤害抗性",
+            "ja": "ストラクチャキネティックダメージレジスタンス",
+            "de": "Widerstandsfähigkeit der Struktur gegen Kinetikschaden",
+            "ru": "Сопротивляемость корпуса кинетическому урону",
+            "fr": "Résistance de la structure aux dégâts cinétiques"
+          },
+          "unitId": 108,
+          "unit": {
+            "displayName": {
+              "en": "%",
+              "zh": "%",
+              "ja": "%",
+              "de": "%",
+              "ru": "%",
+              "fr": "%"
+            }
+          }
+        },
+        "110": {
+          "name": "thermalDamageResonance",
+          "displayName": {
+            "en": "Structure Thermal Damage Resistance",
+            "zh": "结构热能伤害抗性",
+            "ja": "ストラクチャサーマルダメージレジスタンス",
+            "de": "Resistenz der Struktur gegen Thermalschaden",
+            "ru": "Сопротивляемость корпуса термическому урону",
+            "fr": "Résistance de la structure aux dégâts thermiques"
+          },
+          "unitId": 108,
+          "unit": {
+            "displayName": {
+              "en": "%",
+              "zh": "%",
+              "ja": "%",
+              "de": "%",
+              "ru": "%",
+              "fr": "%"
+            }
+          }
+        },
+        "111": {
+          "name": "explosiveDamageResonance",
+          "displayName": {
+            "en": "Structure Explosive Damage Resistance",
+            "zh": "结构爆炸伤害抗性",
+            "ja": "ストラクチャエクスプローシブダメージレジスタンス",
+            "de": "Resistenz der Struktur gegen Explosionsschaden",
+            "ru": "Сопротивляемость корпуса фугасному урону",
+            "fr": "Résistance de la structure aux dégâts explosifs"
+          },
+          "unitId": 108,
+          "unit": {
+            "displayName": {
+              "en": "%",
+              "zh": "%",
+              "ja": "%",
+              "de": "%",
+              "ru": "%",
+              "fr": "%"
+            }
+          }
+        },
+        "113": {
+          "name": "emDamageResonance",
+          "displayName": {
+            "en": "Structure EM Damage Resistance",
+            "zh": "结构电磁伤害抗性",
+            "ja": "ストラクチャEMダメージレジスタンス",
+            "de": "Widerstandsfähigkeit der Struktur gegen EM-Schaden",
+            "ru": "Сопротивляемость корпуса ЭМ-урону",
+            "fr": "Résistance de la structure aux dégâts électromagnétiques"
+          },
+          "unitId": 108,
+          "unit": {
+            "displayName": {
+              "en": "%",
+              "zh": "%",
+              "ja": "%",
+              "de": "%",
+              "ru": "%",
+              "fr": "%"
+            }
+          }
+        },
+        "114": {
+          "name": "emDamage",
+          "displayName": {
+            "en": "EM damage",
+            "zh": "电磁伤害",
+            "ja": "EM ダメージ",
+            "de": "EM-Schaden",
+            "ru": "ЭМ-урон",
+            "fr": "Dégâts EM"
+          },
+          "unitId": 113,
+          "unit": {
+            "displayName": {
+              "en": "HP",
+              "zh": "HP",
+              "ja": "HP",
+              "de": "HP",
+              "ru": "ед.",
+              "fr": "PV"
+            }
+          }
+        },
+        "116": {
+          "name": "explosiveDamage",
+          "displayName": {
+            "en": "Explosive damage",
+            "zh": "爆炸伤害",
+            "ja": "エクスプローシブダメージ",
+            "de": "Explosivschaden",
+            "ru": "Фугасный урон",
+            "fr": "Dégâts explosifs"
+          },
+          "unitId": 113,
+          "unit": {
+            "displayName": {
+              "en": "HP",
+              "zh": "HP",
+              "ja": "HP",
+              "de": "HP",
+              "ru": "ед.",
+              "fr": "PV"
+            }
+          }
+        },
+        "117": {
+          "name": "kineticDamage",
+          "displayName": {
+            "en": "Kinetic damage",
+            "zh": "动能伤害",
+            "ja": "キネティックダメージ",
+            "de": "Kinetikschaden",
+            "ru": "Кинетический урон",
+            "fr": "Dégâts cinétiques"
+          },
+          "unitId": 113,
+          "unit": {
+            "displayName": {
+              "en": "HP",
+              "zh": "HP",
+              "ja": "HP",
+              "de": "HP",
+              "ru": "ед.",
+              "fr": "PV"
+            }
+          }
+        },
+        "118": {
+          "name": "thermalDamage",
+          "displayName": {
+            "en": "Thermal damage",
+            "zh": "热能伤害",
+            "ja": "サーマルダメージ",
+            "de": "Thermalschaden",
+            "ru": "Термический урон",
+            "fr": "Dégâts thermiques"
+          },
+          "unitId": 113,
+          "unit": {
+            "displayName": {
+              "en": "HP",
+              "zh": "HP",
+              "ja": "HP",
+              "de": "HP",
+              "ru": "ед.",
+              "fr": "PV"
+            }
+          }
+        },
+        "136": {
+          "name": "uniformity",
+          "displayName": {},
+          "unitId": null,
+          "unit": null
+        },
+        "154": {
+          "name": "proximityRange",
+          "displayName": {
+            "en": "Activation proximity",
+            "zh": "作用范围",
+            "ja": "動作可能距離範囲",
+            "de": "Aktivierungsentfernung",
+            "ru": "Дистанция включения",
+            "fr": "Proximité d'activation"
+          },
+          "unitId": 1,
+          "unit": {
+            "displayName": {
+              "en": "m",
+              "zh": "m",
+              "ja": "m",
+              "de": "m",
+              "ru": "м",
+              "fr": "m"
+            }
+          }
+        },
+        "158": {
+          "name": "falloff",
+          "displayName": {
+            "en": "Accuracy falloff",
+            "zh": "失准范围",
+            "ja": "精度低下",
+            "de": "Präzisionsabfall",
+            "ru": "Добавочная дальность",
+            "fr": "Distance de perte de précision"
+          },
+          "unitId": 1,
+          "unit": {
+            "displayName": {
+              "en": "m",
+              "zh": "m",
+              "ja": "m",
+              "de": "m",
+              "ru": "м",
+              "fr": "m"
+            }
+          }
+        },
+        "160": {
+          "name": "trackingSpeed",
+          "displayName": {
+            "en": "Turret Tracking",
+            "zh": "炮台跟踪速度",
+            "ja": "タレット追跡",
+            "de": "Geschützturmnachführung",
+            "ru": "Скорость наводки орудий",
+            "fr": "Suivi des tourelles"
+          },
+          "unitId": null,
+          "unit": null
+        },
+        "161": {
+          "name": "volume",
+          "displayName": {
+            "en": "Volume",
+            "zh": "体积",
+            "ja": "体積",
+            "de": "Volumen",
+            "ru": "Занимаемый объём",
+            "fr": "Volume"
+          },
+          "unitId": 9,
+          "unit": {
+            "displayName": {
+              "en": "m3",
+              "zh": "m3",
+              "ja": "m3",
+              "de": "m3",
+              "ru": "м^3",
+              "fr": "m³"
+            }
+          }
+        },
+        "162": {
+          "name": "radius",
+          "displayName": {},
+          "unitId": null,
+          "unit": null
+        },
+        "182": {
+          "name": "requiredSkill1",
+          "displayName": {
+            "en": "Primary Skill required",
+            "zh": "主技能需求",
+            "ja": "第一必須スキル",
+            "de": "Primärer Skill benötigt",
+            "ru": "Требуемый первичный навык",
+            "fr": "Compétence principale requise"
+          },
+          "unitId": 116,
+          "unit": {
+            "displayName": {
+              "en": "typeID",
+              "zh": "类别ID",
+              "ja": "タイプ ID",
+              "de": "typeID",
+              "ru": "typeID",
+              "fr": "typeID"
+            }
+          }
+        },
+        "183": {
+          "name": "requiredSkill2",
+          "displayName": {
+            "en": "Secondary Skill required",
+            "zh": "副技能需求",
+            "ja": "第二必須スキル",
+            "de": "Sekundärer Skill benötigt",
+            "ru": "Требуемый вторичный навык",
+            "fr": "Compétence secondaire requise"
+          },
+          "unitId": 116,
+          "unit": {
+            "displayName": {
+              "en": "typeID",
+              "zh": "类别ID",
+              "ja": "タイプ ID",
+              "de": "typeID",
+              "ru": "typeID",
+              "fr": "typeID"
+            }
+          }
+        },
+        "184": {
+          "name": "requiredSkill3",
+          "displayName": {
+            "en": "Tertiary Skill required",
+            "zh": "三级技能需求",
+            "ja": "第三必須スキル",
+            "de": "Tertiärer Skill benötigt",
+            "ru": "Требуемый третичный навык",
+            "fr": "Compétence tertiaire requise"
+          },
+          "unitId": 116,
+          "unit": {
+            "displayName": {
+              "en": "typeID",
+              "zh": "类别ID",
+              "ja": "タイプ ID",
+              "de": "typeID",
+              "ru": "typeID",
+              "fr": "typeID"
+            }
+          }
+        },
+        "192": {
+          "name": "maxLockedTargets",
+          "displayName": {
+            "en": "Maximum Locked Targets",
+            "zh": "目标锁定数上限加成",
+            "ja": "最大ターゲットロック数",
+            "de": "Maximal erfassbare Ziele",
+            "ru": "Максимальное количество захваченных целей",
+            "fr": "Cibles verrouillées maximum"
+          },
+          "unitId": null,
+          "unit": null
+        },
+        "193": {
+          "name": "maxAttackTargets",
+          "displayName": {},
+          "unitId": null,
+          "unit": null
+        },
+        "208": {
+          "name": "scanRadarStrength",
+          "displayName": {
+            "en": "RADAR Sensor Strength",
+            "zh": "雷达感应强度",
+            "ja": "電波センサー強度",
+            "de": "RADAR-Sensorstärke",
+            "ru": "Эффективность радарной системы",
+            "fr": "Puissance de détection radar"
+          },
+          "unitId": 120,
+          "unit": {
+            "displayName": {
+              "en": "points",
+              "zh": "点",
+              "ja": "ポイント",
+              "de": "Punkte",
+              "ru": "ед.",
+              "fr": "points"
+            }
+          }
+        },
+        "209": {
+          "name": "scanLadarStrength",
+          "displayName": {
+            "en": "Ladar Sensor Strength",
+            "zh": "光雷达感应强度",
+            "ja": "光学センサー強度",
+            "de": "Ladar-Sensorstärke",
+            "ru": "Эффективность ладарной системы",
+            "fr": "Puissance de détection ladar"
+          },
+          "unitId": 120,
+          "unit": {
+            "displayName": {
+              "en": "points",
+              "zh": "点",
+              "ja": "ポイント",
+              "de": "Punkte",
+              "ru": "ед.",
+              "fr": "points"
+            }
+          }
+        },
+        "210": {
+          "name": "scanMagnetometricStrength",
+          "displayName": {
+            "en": "Magnetometric Sensor Strength",
+            "zh": "磁力感应强度",
+            "ja": "磁気センサー強度",
+            "de": "Magnetometrische Sensorstärke",
+            "ru": "Эффективность магнитометрической системы",
+            "fr": "Puissance de détection magnétométrique"
+          },
+          "unitId": 120,
+          "unit": {
+            "displayName": {
+              "en": "points",
+              "zh": "点",
+              "ja": "ポイント",
+              "de": "Punkte",
+              "ru": "ед.",
+              "fr": "points"
+            }
+          }
+        },
+        "211": {
+          "name": "scanGravimetricStrength",
+          "displayName": {
+            "en": "Gravimetric Sensor Strength",
+            "zh": "引力感应强度",
+            "ja": "重力センサー強度",
+            "de": "Gravimetrische Sensorstärke",
+            "ru": "Эффективность гравиметрической системы",
+            "fr": "Puissance de détection gravimétrique"
+          },
+          "unitId": 120,
+          "unit": {
+            "displayName": {
+              "en": "points",
+              "zh": "点",
+              "ja": "ポイント",
+              "de": "Punkte",
+              "ru": "ед.",
+              "fr": "points"
+            }
+          }
+        },
+        "247": {
+          "name": "entityAttackRange",
+          "displayName": {},
+          "unitId": null,
+          "unit": null
+        },
+        "263": {
+          "name": "shieldCapacity",
+          "displayName": {
+            "en": "Shield Capacity",
+            "zh": "护盾容量",
+            "ja": "シールド容量",
+            "de": "Schildkapazität",
+            "ru": "Запас прочности щитов",
+            "fr": "Capacité du bouclier"
+          },
+          "unitId": 113,
+          "unit": {
+            "displayName": {
+              "en": "HP",
+              "zh": "HP",
+              "ja": "HP",
+              "de": "HP",
+              "ru": "ед.",
+              "fr": "PV"
+            }
+          }
+        },
+        "265": {
+          "name": "armorHP",
+          "displayName": {
+            "en": "Armor Hitpoints",
+            "zh": "装甲值",
+            "ja": "アーマーヒットポイント",
+            "de": "Panzerung-HP",
+            "ru": "Запас прочности брони",
+            "fr": "PV du blindage"
+          },
+          "unitId": 113,
+          "unit": {
+            "displayName": {
+              "en": "HP",
+              "zh": "HP",
+              "ja": "HP",
+              "de": "HP",
+              "ru": "ед.",
+              "fr": "PV"
+            }
+          }
+        },
+        "267": {
+          "name": "armorEmDamageResonance",
+          "displayName": {
+            "en": "Armor EM Damage Resistance",
+            "zh": "装甲电磁伤害抗性",
+            "ja": "アーマーEMダメージレジスタンス",
+            "de": "Widerstandsfähigkeit der Panzerung gegen EM-Schaden",
+            "ru": "Сопротивляемость брони ЭМ-урону",
+            "fr": "Résistance du blindage aux dégâts EM"
+          },
+          "unitId": 108,
+          "unit": {
+            "displayName": {
+              "en": "%",
+              "zh": "%",
+              "ja": "%",
+              "de": "%",
+              "ru": "%",
+              "fr": "%"
+            }
+          }
+        },
+        "268": {
+          "name": "armorExplosiveDamageResonance",
+          "displayName": {
+            "en": "Armor Explosive Damage Resistance",
+            "zh": "装甲爆炸伤害抗性",
+            "ja": "アーマーエクスプローシブダメージレジスタンス",
+            "de": "Panzerung-Explosivschadensresistenz",
+            "ru": "Сопротивляемость брони фугасному урону",
+            "fr": "Résistance du blindage aux dégâts explosifs"
+          },
+          "unitId": 108,
+          "unit": {
+            "displayName": {
+              "en": "%",
+              "zh": "%",
+              "ja": "%",
+              "de": "%",
+              "ru": "%",
+              "fr": "%"
+            }
+          }
+        },
+        "269": {
+          "name": "armorKineticDamageResonance",
+          "displayName": {
+            "en": "Armor Kinetic Damage Resistance",
+            "zh": "装甲动能伤害抗性",
+            "ja": "アーマーキネティックダメージレジスタンス",
+            "de": "Kinetikschadensresistenz der Panzerung",
+            "ru": "Сопротивляемость брони кинетическому урону",
+            "fr": "Résistance du blindage aux dégâts cinétiques"
+          },
+          "unitId": 108,
+          "unit": {
+            "displayName": {
+              "en": "%",
+              "zh": "%",
+              "ja": "%",
+              "de": "%",
+              "ru": "%",
+              "fr": "%"
+            }
+          }
+        },
+        "270": {
+          "name": "armorThermalDamageResonance",
+          "displayName": {
+            "en": "Armor Thermal Damage Resistance",
+            "zh": "装甲热能伤害抗性",
+            "ja": "アーマーサーマルダメージレジスタンス",
+            "de": "Thermalschadensresistenz der Panzerung",
+            "ru": "Сопротивляемость брони термическому урону",
+            "fr": "Résistance du blindage aux dégâts thermiques"
+          },
+          "unitId": 108,
+          "unit": {
+            "displayName": {
+              "en": "%",
+              "zh": "%",
+              "ja": "%",
+              "de": "%",
+              "ru": "%",
+              "fr": "%"
+            }
+          }
+        },
+        "271": {
+          "name": "shieldEmDamageResonance",
+          "displayName": {
+            "en": "Shield EM Damage Resistance",
+            "zh": "护盾电磁伤害抗性",
+            "ja": "シールドEMダメージレジスタンス",
+            "de": "Widerstandsfähigkeit der Schilde gegen EM-Schaden",
+            "ru": "Сопротивляемость щитов ЭМ-урону",
+            "fr": "Résistance du bouclier aux dégâts EM"
+          },
+          "unitId": 108,
+          "unit": {
+            "displayName": {
+              "en": "%",
+              "zh": "%",
+              "ja": "%",
+              "de": "%",
+              "ru": "%",
+              "fr": "%"
+            }
+          }
+        },
+        "272": {
+          "name": "shieldExplosiveDamageResonance",
+          "displayName": {
+            "en": "Shield Explosive Damage Resistance",
+            "zh": "护盾爆炸伤害抗性",
+            "ja": "シールドエクスプローシブダメージレジスタンス",
+            "de": "Explosivschadensresistenz der Schilde",
+            "ru": "Сопротивляемость щитов фугасному урону",
+            "fr": "Résistance du bouclier aux dégâts explosifs"
+          },
+          "unitId": 108,
+          "unit": {
+            "displayName": {
+              "en": "%",
+              "zh": "%",
+              "ja": "%",
+              "de": "%",
+              "ru": "%",
+              "fr": "%"
+            }
+          }
+        },
+        "273": {
+          "name": "shieldKineticDamageResonance",
+          "displayName": {
+            "en": "Shield Kinetic Damage Resistance",
+            "zh": "护盾动能伤害抗性",
+            "ja": "シールドキネティックダメージレジスタンス",
+            "de": "Kinetikschadensresistenz der Schilde",
+            "ru": "Сопротивляемость щитов кинетическому урону",
+            "fr": "Résistance du bouclier aux dégâts cinétiques"
+          },
+          "unitId": 108,
+          "unit": {
+            "displayName": {
+              "en": "%",
+              "zh": "%",
+              "ja": "%",
+              "de": "%",
+              "ru": "%",
+              "fr": "%"
+            }
+          }
+        },
+        "274": {
+          "name": "shieldThermalDamageResonance",
+          "displayName": {
+            "en": "Shield Thermal Damage Resistance",
+            "zh": "护盾热能伤害抗性",
+            "ja": "シールドサーマルダメージレジスタンス",
+            "de": "Thermalschadensresistenz der Schilde",
+            "ru": "Сопротивляемость щитов термическому урону",
+            "fr": "Résistance du bouclier aux dégâts thermiques"
+          },
+          "unitId": 108,
+          "unit": {
+            "displayName": {
+              "en": "%",
+              "zh": "%",
+              "ja": "%",
+              "de": "%",
+              "ru": "%",
+              "fr": "%"
+            }
+          }
+        },
+        "277": {
+          "name": "requiredSkill1Level",
+          "displayName": {},
+          "unitId": null,
+          "unit": null
+        },
+        "278": {
+          "name": "requiredSkill2Level",
+          "displayName": {},
+          "unitId": null,
+          "unit": null
+        },
+        "279": {
+          "name": "requiredSkill3Level",
+          "displayName": {},
+          "unitId": null,
+          "unit": null
+        },
+        "416": {
+          "name": "entityFlyRange",
+          "displayName": {},
+          "unitId": null,
+          "unit": null
+        },
+        "422": {
+          "name": "techLevel",
+          "displayName": {
+            "en": "Tech Level",
+            "zh": "科技等级",
+            "ja": "テックレベル",
+            "de": "Tech-Level",
+            "ru": "Техуровень",
+            "fr": "Niveau technologique"
+          },
+          "unitId": 140,
+          "unit": {
+            "displayName": {
+              "en": "Level",
+              "zh": "等级",
+              "ja": "レベル",
+              "de": "Stufe",
+              "ru": "Уровень",
+              "fr": "Niveau"
+            }
+          }
+        },
+        "479": {
+          "name": "shieldRechargeRate",
+          "displayName": {
+            "en": "Shield recharge time",
+            "zh": "护盾回充时间",
+            "ja": "シールドリチャージ時間",
+            "de": "Schildladezeit",
+            "ru": "Влияние на время регенерации щитов",
+            "fr": "Temps de recharge du bouclier"
+          },
+          "unitId": 101,
+          "unit": {
+            "displayName": {
+              "en": "s",
+              "zh": "s",
+              "ja": "s",
+              "de": "s",
+              "ru": "c",
+              "fr": "s"
+            }
+          }
+        },
+        "482": {
+          "name": "capacitorCapacity",
+          "displayName": {
+            "en": "Capacitor Capacity",
+            "zh": "电容容量",
+            "ja": "キャパシタ容量",
+            "de": "Energiespeichergröße",
+            "ru": "Ёмкость накопителя",
+            "fr": "Charge de capaciteur"
+          },
+          "unitId": 114,
+          "unit": {
+            "displayName": {
+              "en": "GJ",
+              "zh": "GJ",
+              "ja": "GJ",
+              "de": "GJ",
+              "ru": "ГДж",
+              "fr": "GJ"
+            }
+          }
+        },
+        "484": {
+          "name": "shieldUniformity",
+          "displayName": {},
+          "unitId": null,
+          "unit": null
+        },
+        "508": {
+          "name": "entityCruiseSpeed",
+          "displayName": {
+            "en": "Orbit Velocity",
+            "zh": "环绕速度",
+            "ja": "旋回速度",
+            "de": "Umkreisungsgeschwindigkeit",
+            "ru": "Скорость движения по орбите",
+            "fr": "Vitesse d'orbite"
+          },
+          "unitId": 10,
+          "unit": {
+            "displayName": {
+              "en": "m/sec",
+              "zh": "m/s",
+              "ja": "m/sec",
+              "de": "m/s",
+              "ru": "м/с",
+              "fr": "m/sec"
+            }
+          }
+        },
+        "524": {
+          "name": "armorUniformity",
+          "displayName": {},
+          "unitId": null,
+          "unit": null
+        },
+        "525": {
+          "name": "structureUniformity",
+          "displayName": {},
+          "unitId": null,
+          "unit": null
+        },
+        "552": {
+          "name": "signatureRadius",
+          "displayName": {
+            "en": "Signature Radius",
+            "zh": "信号半径",
+            "ja": "シグネチャ半径",
+            "de": "Signaturradius",
+            "ru": "Радиус сигнатуры",
+            "fr": "Rayon de signature"
+          },
+          "unitId": 1,
+          "unit": {
+            "displayName": {
+              "en": "m",
+              "zh": "m",
+              "ja": "m",
+              "de": "m",
+              "ru": "м",
+              "fr": "m"
+            }
+          }
+        },
+        "580": {
+          "name": "entityChaseMaxDelay",
+          "displayName": {},
+          "unitId": null,
+          "unit": null
+        },
+        "581": {
+          "name": "entityChaseMaxDelayChance",
+          "displayName": {},
+          "unitId": null,
+          "unit": null
+        },
+        "582": {
+          "name": "entityChaseMaxDuration",
+          "displayName": {},
+          "unitId": 101,
+          "unit": {
+            "displayName": {
+              "en": "s",
+              "zh": "s",
+              "ja": "s",
+              "de": "s",
+              "ru": "c",
+              "fr": "s"
+            }
+          }
+        },
+        "583": {
+          "name": "entityChaseMaxDurationChance",
+          "displayName": {},
+          "unitId": null,
+          "unit": null
+        },
+        "620": {
+          "name": "optimalSigRadius",
+          "displayName": {
+            "en": "Signature Resolution",
+            "zh": "信号分辨率",
+            "ja": "シグネチャ分解能",
+            "de": "Signaturauflösung",
+            "ru": "Разрешающая способность при захвате целей",
+            "fr": "Résolution de la signature"
+          },
+          "unitId": 1,
+          "unit": {
+            "displayName": {
+              "en": "m",
+              "zh": "m",
+              "ja": "m",
+              "de": "m",
+              "ru": "м",
+              "fr": "m"
+            }
+          }
+        },
+        "633": {
+          "name": "metaLevelOld",
+          "displayName": {
+            "en": "Meta Level",
+            "zh": "衍生等级",
+            "ja": "メタレベル",
+            "de": "Meta-Level",
+            "ru": "Метауровень",
+            "fr": "Niveau méta"
+          },
+          "unitId": 140,
+          "unit": {
+            "displayName": {
+              "en": "Level",
+              "zh": "等级",
+              "ja": "レベル",
+              "de": "Stufe",
+              "ru": "Уровень",
+              "fr": "Niveau"
+            }
+          }
+        },
+        "665": {
+          "name": "entityChaseMaxDistance",
+          "displayName": {},
+          "unitId": 1,
+          "unit": {
+            "displayName": {
+              "en": "m",
+              "zh": "m",
+              "ja": "m",
+              "de": "m",
+              "ru": "м",
+              "fr": "m"
+            }
+          }
+        },
+        "1272": {
+          "name": "droneBandwidthUsed",
+          "displayName": {
+            "en": "Bandwidth Needed",
+            "zh": "带宽需求",
+            "ja": "帯域幅が必要",
+            "de": "Benötigte Bandbreite",
+            "ru": "Требуемая пропускная способность",
+            "fr": "Bande passante requise"
+          },
+          "unitId": 128,
+          "unit": {
+            "displayName": {
+              "en": "Mbit/sec",
+              "zh": "Mbit/s",
+              "ja": "Mbit/sec",
+              "de": "Mbit/s",
+              "ru": "Мбит/с",
+              "fr": "Mbit/sec"
+            }
+          }
+        },
+        "2189": {
+          "name": "fighterAbilityAntiFighterMissileResistance",
+          "displayName": {},
+          "unitId": 108,
+          "unit": {
+            "displayName": {
+              "en": "%",
+              "zh": "%",
+              "ja": "%",
+              "de": "%",
+              "ru": "%",
+              "fr": "%"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "kind": "missing-language",
+    "request": {
+      "typeId": 84992
+    },
+    "response": {
+      "type": {
+        "typeId": 84992,
+        "name": "Ryhad's Modified Medium Energy Neutralizer",
+        "groupId": 71,
+        "categoryId": 7,
+        "published": true,
+        "names": {
+          "en": "Ryhad's Modified Medium Energy Neutralizer"
+        },
+        "groupNames": {
+          "en": "Energy Neutralizer",
+          "zh": "能量中和器",
+          "ja": "エネルギーニュートライザー",
+          "de": "Energieneutralisierer",
+          "ru": "Дистанционные нейтрализаторы заряда",
+          "fr": "Neutraliseur d'énergie"
+        },
+        "categoryNames": {
+          "en": "Module",
+          "zh": "装备",
+          "ja": "モジュール",
+          "de": "Modul",
+          "ru": "Модуль",
+          "fr": "Module"
+        }
+      },
+      "groupName": "Energy Neutralizer",
+      "rack": "high",
+      "attributes": {
+        "4": 2000.0,
+        "6": 150.0,
+        "9": 40.0,
+        "30": 245.0,
+        "50": 20.0,
+        "54": 18000.0,
+        "73": 12000.0,
+        "97": 195.0,
+        "161": 5.0,
+        "182": 3423.0,
+        "277": 2.0,
+        "422": 1.0,
+        "633": 16.0,
+        "1180": 0.01,
+        "1206": -15.0,
+        "1211": 3.2,
+        "1212": 1.0,
+        "1895": 0.5,
+        "1896": 0.858333333,
+        "1897": 0.964583333,
+        "2044": 9000.0
+      },
+      "requiredSkills": [
+        {
+          "skillTypeId": 3423,
+          "level": 2
+        }
+      ],
+      "attributeInfo": {
+        "4": {
+          "name": "mass",
+          "displayName": {
+            "en": "Mass",
+            "zh": "质量",
+            "ja": "質量",
+            "de": "Masse",
+            "ru": "Масса",
+            "fr": "Masse"
+          },
+          "unitId": 2,
+          "unit": {
+            "displayName": {
+              "en": "kg",
+              "zh": "kg",
+              "ja": "kg",
+              "de": "kg",
+              "ru": "кг",
+              "fr": "kg"
+            }
+          }
+        },
+        "6": {
+          "name": "capacitorNeed",
+          "displayName": {
+            "en": "Activation Cost",
+            "zh": "启用耗电量",
+            "ja": "起動コスト",
+            "de": "Aktivierungskosten",
+            "ru": "Потребление энергии (за цикл)",
+            "fr": "Coût énergétique d'activation"
+          },
+          "unitId": 114,
+          "unit": {
+            "displayName": {
+              "en": "GJ",
+              "zh": "GJ",
+              "ja": "GJ",
+              "de": "GJ",
+              "ru": "ГДж",
+              "fr": "GJ"
+            }
+          }
+        },
+        "9": {
+          "name": "hp",
+          "displayName": {
+            "en": "Structure Hitpoints",
+            "zh": "结构值",
+            "ja": "ストラクチャのヒットポイント",
+            "de": "HP der Struktur",
+            "ru": "Запас прочности корпуса",
+            "fr": "PV de la structure"
+          },
+          "unitId": 113,
+          "unit": {
+            "displayName": {
+              "en": "HP",
+              "zh": "HP",
+              "ja": "HP",
+              "de": "HP",
+              "ru": "ед.",
+              "fr": "PV"
+            }
+          }
+        },
+        "30": {
+          "name": "power",
+          "displayName": {
+            "en": "Powergrid Usage",
+            "zh": "能量栅格占用",
+            "ja": "パワーグリッドの使用量",
+            "de": "Stromnetzbedarf",
+            "ru": "Использование энергосети",
+            "fr": "Utilisation du réseau d'alimentation"
+          },
+          "unitId": 107,
+          "unit": {
+            "displayName": {
+              "en": "MW",
+              "zh": "MW",
+              "ja": "MW",
+              "de": "MW",
+              "ru": "МВт",
+              "fr": "MW"
+            }
+          }
+        },
+        "50": {
+          "name": "cpu",
+          "displayName": {
+            "en": "CPU usage",
+            "zh": "CPU使用量",
+            "ja": "CPUの使用量",
+            "de": "CPU-Auslastung",
+            "ru": "Загрузка ЦПУ",
+            "fr": "Utilisation CPU"
+          },
+          "unitId": 106,
+          "unit": {
+            "displayName": {
+              "en": "tf",
+              "zh": "tf",
+              "ja": "tf",
+              "de": "tf",
+              "ru": "Tф",
+              "fr": "tf"
+            }
+          }
+        },
+        "54": {
+          "name": "maxRange",
+          "displayName": {
+            "en": "Optimal Range",
+            "zh": "最佳射程",
+            "ja": "最適射程距離",
+            "de": "Optimale Reichweite",
+            "ru": "Оптимальная дальность",
+            "fr": "Portée optimale"
+          },
+          "unitId": 1,
+          "unit": {
+            "displayName": {
+              "en": "m",
+              "zh": "m",
+              "ja": "m",
+              "de": "m",
+              "ru": "м",
+              "fr": "m"
+            }
+          }
+        },
+        "73": {
+          "name": "duration",
+          "displayName": {
+            "en": "Activation time / duration",
+            "zh": "作用时间/单次运转时间",
+            "ja": "起動（待機）時間",
+            "de": "Aktivierungszeit / -dauer",
+            "ru": "Время цикла",
+            "fr": "Délai / Durée d'activation"
+          },
+          "unitId": 101,
+          "unit": {
+            "displayName": {
+              "en": "s",
+              "zh": "s",
+              "ja": "s",
+              "de": "s",
+              "ru": "c",
+              "fr": "s"
+            }
+          }
+        },
+        "97": {
+          "name": "energyNeutralizerAmount",
+          "displayName": {
+            "en": "Neutralization Amount",
+            "zh": "能量中和值",
+            "ja": "無効化量",
+            "de": "Neutralisierungsmenge",
+            "ru": "Нейтрализуемый запас энергии",
+            "fr": "Quantité de neutralisation"
+          },
+          "unitId": 114,
+          "unit": {
+            "displayName": {
+              "en": "GJ",
+              "zh": "GJ",
+              "ja": "GJ",
+              "de": "GJ",
+              "ru": "ГДж",
+              "fr": "GJ"
+            }
+          }
+        },
+        "161": {
+          "name": "volume",
+          "displayName": {
+            "en": "Volume",
+            "zh": "体积",
+            "ja": "体積",
+            "de": "Volumen",
+            "ru": "Занимаемый объём",
+            "fr": "Volume"
+          },
+          "unitId": 9,
+          "unit": {
+            "displayName": {
+              "en": "m3",
+              "zh": "m3",
+              "ja": "m3",
+              "de": "m3",
+              "ru": "м^3",
+              "fr": "m³"
+            }
+          }
+        },
+        "182": {
+          "name": "requiredSkill1",
+          "displayName": {
+            "en": "Primary Skill required",
+            "zh": "主技能需求",
+            "ja": "第一必須スキル",
+            "de": "Primärer Skill benötigt",
+            "ru": "Требуемый первичный навык",
+            "fr": "Compétence principale requise"
+          },
+          "unitId": 116,
+          "unit": {
+            "displayName": {
+              "en": "typeID",
+              "zh": "类别ID",
+              "ja": "タイプ ID",
+              "de": "typeID",
+              "ru": "typeID",
+              "fr": "typeID"
+            }
+          }
+        },
+        "277": {
+          "name": "requiredSkill1Level",
+          "displayName": {},
+          "unitId": null,
+          "unit": null
+        },
+        "422": {
+          "name": "techLevel",
+          "displayName": {
+            "en": "Tech Level",
+            "zh": "科技等级",
+            "ja": "テックレベル",
+            "de": "Tech-Level",
+            "ru": "Техуровень",
+            "fr": "Niveau technologique"
+          },
+          "unitId": 140,
+          "unit": {
+            "displayName": {
+              "en": "Level",
+              "zh": "等级",
+              "ja": "レベル",
+              "de": "Stufe",
+              "ru": "Уровень",
+              "fr": "Niveau"
+            }
+          }
+        },
+        "633": {
+          "name": "metaLevelOld",
+          "displayName": {
+            "en": "Meta Level",
+            "zh": "衍生等级",
+            "ja": "メタレベル",
+            "de": "Meta-Level",
+            "ru": "Метауровень",
+            "fr": "Niveau méta"
+          },
+          "unitId": 140,
+          "unit": {
+            "displayName": {
+              "en": "Level",
+              "zh": "等级",
+              "ja": "レベル",
+              "de": "Stufe",
+              "ru": "Уровень",
+              "fr": "Niveau"
+            }
+          }
+        },
+        "1180": {
+          "name": "heatAbsorbtionRateModifier",
+          "displayName": {},
+          "unitId": null,
+          "unit": null
+        },
+        "1206": {
+          "name": "overloadSelfDurationBonus",
+          "displayName": {
+            "en": "Overload duration bonus",
+            "zh": "超载持续时间加成",
+            "ja": "オーバーロード起動時間ボーナス",
+            "de": "Überladedauer-Bonus",
+            "ru": "Влияние перегрузки на время цикла",
+            "fr": "Bonus de durée de surcharge"
+          },
+          "unitId": 105,
+          "unit": {
+            "displayName": {
+              "en": "%",
+              "zh": "%",
+              "ja": "%",
+              "de": "%",
+              "ru": "%",
+              "fr": "%"
+            }
+          }
+        },
+        "1211": {
+          "name": "heatDamage",
+          "displayName": {
+            "en": "Heat Damage",
+            "zh": "超载损耗",
+            "ja": "ヒートダメージ",
+            "de": "Hitzeschaden",
+            "ru": "Повреждения от перегрузки",
+            "fr": "Dégâts thermiques"
+          },
+          "unitId": 113,
+          "unit": {
+            "displayName": {
+              "en": "HP",
+              "zh": "HP",
+              "ja": "HP",
+              "de": "HP",
+              "ru": "ед.",
+              "fr": "PV"
+            }
+          }
+        },
+        "1212": {
+          "name": "requiredThermoDynamicsSkill",
+          "displayName": {
+            "en": "Required Thermodynamics Level",
+            "zh": "所需热力学等级",
+            "ja": "必須熱力学レベル",
+            "de": "Benötigtes Thermodynamik-Level",
+            "ru": "Необходимый уровень навыка «Термодинамика»",
+            "fr": "Niveau thermodynamique requis"
+          },
+          "unitId": 140,
+          "unit": {
+            "displayName": {
+              "en": "Level",
+              "zh": "等级",
+              "ja": "レベル",
+              "de": "Stufe",
+              "ru": "Уровень",
+              "fr": "Niveau"
+            }
+          }
+        },
+        "1895": {
+          "name": "entityCapacitorLevelModifierSmall",
+          "displayName": {},
+          "unitId": 109,
+          "unit": {
+            "displayName": {
+              "en": "%",
+              "zh": "%",
+              "ja": "%",
+              "de": "%",
+              "ru": "%",
+              "fr": "%"
+            }
+          }
+        },
+        "1896": {
+          "name": "entityCapacitorLevelModifierMedium",
+          "displayName": {},
+          "unitId": 109,
+          "unit": {
+            "displayName": {
+              "en": "%",
+              "zh": "%",
+              "ja": "%",
+              "de": "%",
+              "ru": "%",
+              "fr": "%"
+            }
+          }
+        },
+        "1897": {
+          "name": "entityCapacitorLevelModifierLarge",
+          "displayName": {},
+          "unitId": 109,
+          "unit": {
+            "displayName": {
+              "en": "%",
+              "zh": "%",
+              "ja": "%",
+              "de": "%",
+              "ru": "%",
+              "fr": "%"
+            }
+          }
+        },
+        "2044": {
+          "name": "falloffEffectiveness",
+          "displayName": {
+            "en": "Effectiveness Falloff",
+            "zh": "效果失准范围",
+            "ja": "効力減少",
+            "de": "Präzisionsabfall-Effektivität",
+            "ru": "Добавочная дальность действия",
+            "fr": "Déperdition d'efficacité"
+          },
+          "unitId": 1,
+          "unit": {
+            "displayName": {
+              "en": "m",
+              "zh": "m",
+              "ja": "m",
+              "de": "m",
+              "ru": "м",
+              "fr": "m"
+            }
+          }
+        }
+      }
+    }
+  }
+]

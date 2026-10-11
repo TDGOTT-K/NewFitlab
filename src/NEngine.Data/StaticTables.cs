@@ -16,6 +16,7 @@ internal sealed class StaticTables
     public MutaplasmidRow[] Mutaplasmids = [];
     public MutaRange[] MutaRanges = [];
     public MutaMapping[] MutaMappings = [];
-    /// <summary>UTF-8 English names of types, groups, attributes and effects.</summary>
+    public LocalizedNameRow[] LocalizedNames = [];
+    /// <summary>UTF-8 names and localized display text referenced by table rows.</summary>
     public byte[] Names = [];
 }
