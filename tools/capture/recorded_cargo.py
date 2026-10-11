@@ -13,6 +13,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 
 from pyfa_source_audit import PYFA_SHA, verify
 
@@ -75,7 +76,19 @@ def projection(case, capture, sde):
     return fit, paths, result
 
 
-def legacy_receipt(args, case_id, projection):
+def reproduce_legacy(args):
+    # Re-run the unchanged collector with verified cached raw answers and this batch's exact flags.
+    # Its cache checks source.eft, the full evaluated request, commit, SDE and frozen Core DLL hash.
+    with tempfile.TemporaryDirectory(prefix="cargo-legacy-") as directory:
+        output = Path(directory) / "refs"
+        command = [sys.executable, str(ROOT / "tools/capture/legacy/capture.py"),
+                   "--reuse-capture", str(args.legacy_raw), "--cli", str(args.legacy_cli),
+                   "--output", str(output), "--holds", "--case", "kb-23773", "--case", "kb-42126"]
+        subprocess.run(command, cwd=ROOT, check=True)
+        return {case: read(output / f"{case}.json") for case in ("kb-23773", "kb-42126")}
+
+
+def legacy_receipt(args, case_id, projection, reproduced):
     raw = args.legacy_raw / case_id
     imported = read(raw / "sde-eft-import.json")
     generator = read(args.legacy_raw / "capture.json")["generator"]
@@ -95,6 +108,7 @@ def legacy_receipt(args, case_id, projection):
         source = args.legacy_output / f"{case_id}.json"
         target = ROOT / f"cases/ref/legacy/{case_id}.json"
         assert read(source)["generator"] == generator
+        assert read(source) == reproduced[case_id], "Legacy output differs from cargo-preserving raw replay"
         if args.capture:
             shutil.copyfile(source, target)
         assert read(source) == read(target), case_id
@@ -131,6 +145,7 @@ def main():
     parser.add_argument("--sde", type=Path, required=True)
     parser.add_argument("--legacy-raw", type=Path, help="Raw seven-case frozen capture, without cargo/warp flags")
     parser.add_argument("--legacy-output", type=Path, help="Output from that same frozen collector run")
+    parser.add_argument("--legacy-cli", type=Path, help="Original frozen CLI build for fingerprint-checked replay")
     args = parser.parse_args()
     verify(args.pyfa)
     if args.capture:
@@ -152,6 +167,10 @@ def main():
     receipts = ROOT / "cases/ref/pyfa/cargo-projection"
     if args.capture:
         receipts.mkdir(parents=True, exist_ok=True)
+    reproduced = {}
+    if args.legacy_raw:
+        assert args.legacy_cli is not None and args.legacy_output is not None
+        reproduced = reproduce_legacy(args)
     for case_id in CASES:
         case = read(ROOT / f"cases/fits/{case_id}.json")
         fit, paths, receipt = projection(case, capture, args.sde)
@@ -197,7 +216,7 @@ def main():
         retain(path, receipt, args.capture)
         if args.legacy_raw:
             assert args.legacy_output is not None
-            legacy = legacy_receipt(args, case_id, receipt)
+            legacy = legacy_receipt(args, case_id, receipt, reproduced)
             retain(ROOT / f"cases/ref/legacy/cargo-projection/{case_id}.json", legacy, args.capture)
         print(f"Verified {case_id}: cargo stacks={len(receipt['cargo'])}, fighters={len(receipt['fighters'])}")
 
