@@ -34,6 +34,9 @@ Matched process wall time includes TWO sessions (warm + measured) and different 
 the original Jint CLI gain or a prediction of integrated C10 performance. The legacy conventional limit still
 rejects 100; New100 remains a synthetic paired extension with no legacy timing/ratio fabricated.
 `--post-provisional` optionally posts the first measured 32-ship pair on #392; reruns never publish by default.
+The summarizer's `--raw-output PATH` keeps every record as compact JSON for a bounded review diff;
+use `python -m json.tool PATH` to inspect it. `--quiet-note TEXT` records the actual run's coordination/noise,
+and defaults to no isolation certification rather than claiming a quiet hold that was not recorded.
 
 ## Run
 

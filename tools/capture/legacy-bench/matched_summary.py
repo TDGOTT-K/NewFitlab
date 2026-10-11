@@ -149,9 +149,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("results", type=Path)
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--raw-output", type=Path, help="Publish compact raw JSON without dropping observations/shots")
     parser.add_argument("--quiet-note", default="Not supplied; snapshots alone cannot certify machine-wide quiet.")
     args = parser.parse_args()
-    report = render(json.loads(args.results.read_text(encoding="utf-8-sig")), args.quiet_note)
+    data = json.loads(args.results.read_text(encoding="utf-8-sig"))
+    report = render(data, args.quiet_note)
+    if args.raw_output:
+        args.raw_output.write_text(json.dumps(data, separators=(",", ":"), ensure_ascii=False, allow_nan=False)
+                                   + "\n", encoding="utf-8")
     if args.output:
         args.output.write_text(report, encoding="utf-8")
     else:
