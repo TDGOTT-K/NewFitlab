@@ -12,14 +12,15 @@ def span(values, scale=1):
     return f"{median(values):.6f} ({min(values):.6f}–{max(values):.6f})"
 
 
-def render(data):
+def render(data, quiet_note):
+    date = data["sampledAt"][:10]
     measured = [p for p in data["samples"] if p["sample"] > 0]
     for pair in data["samples"]:
         if "legacy" in pair:
             compare(pair["legacy"]["result"], pair["new"]["result"])
         else:
             validate(pair["new"]["result"])
-    lines = ["# Matched legacy vs NewFitlab: 2026-10-12", "",
+    lines = [f"# Matched legacy vs NewFitlab: {date}", "",
              "This is the matched acceptance experiment for #392 / PR #396 review comment 6112062077.",
              "The [original reproduced fleet/JS profiles](results-2026-10-12.md) and historical baseline remain",
              "unchanged context; their 405.7× partial-workload ratio is **not** the matched engine result below.", "",
@@ -89,15 +90,19 @@ def render(data):
                  span([r["result"]["loopBytes"] for r in old], 1 / 2**20) if old else "unavailable",
                  span([r["result"]["loopBytes"] for r in new])]
         lines.append("| " + " | ".join(cells) + " |")
-    lines += ["", "Both observation scopes allocate zero managed bytes; New warmed loop also allocates zero.",
+    zero = all(p[e]["result"]["observationBytes"] == 0 for p in measured for e in ("legacy", "new") if e in p)
+    zero = zero and all(p["new"]["result"]["loopBytes"] == 0 for p in measured)
+    allocation_note = ("Both observation scopes allocate zero managed bytes; New warmed loop also allocates zero."
+                       if zero else "Some measured scopes allocate; see raw loopBytes/observationBytes per sample.")
+    lines += ["", allocation_note,
               "Allocation values are cumulative current-thread bytes during the specified scope, not peak memory.",
               "The original full legacy Jint CLI/New process ratio remains **22.6×, an end-to-end upper-bound",
               "comparison only**. Do not mix that cold/script measurement with these warmed matched ratios.", "",
               "## Evidence of actual matching work", "",
               "Every retained pair (including discarded process warm-ups) is validated, not just totals: all",
               "per-gun shot time/source/module/damage and every boundary/ship HP/cap/lock/ammo/activation match",
-              "at the existing numerical comparison precision (1e-9). Warm-up/measured work hashes are stable",
-              "within each engine. No reference answers or tolerances were rewritten.", "",
+              "at the existing numerical comparison precision (1e-9). Discarded-process and measured-process",
+              "work hashes are stable within each engine. No reference answers or tolerances were rewritten.", "",
               "| Ships | Shots each | Damage batches each | Preset locks each | Acquisitions each | Applied HP each |"
               " Cap recovered GJ each | Shield recovered HP each |",
               "|---:|---:|---:|---:|---:|---:|---:|---:|"]
@@ -128,14 +133,14 @@ def render(data):
               f"- Sampling started: {data['sampledAt']}.",
               f"- Before/after system CPU counter: {data['before']['totalCpu']}% / {data['after']['totalCpu']}%.",
               "  These are instantaneous system counters (including harness/inspection activity), not a continuous",
-              "  ambient CPU trace or proof of isolation. AO quiet hold was requested/acknowledged before timing;",
-              "  no unrelated jobs were killed. Actual before/after processes/commands are retained in raw samples.",
+              "  ambient CPU trace or proof of isolation. Before/after processes/commands remain in raw samples.",
+              f"- Coordination/noise note supplied by the operator of this run: {quiet_note}",
               "  No affinity/cache eviction or OS-noise suppression; spread includes timer and ambient variability.",
               "- SDE 3503375; same pinned source as the original report. Exact omitted scenario fields remain in",
               "  the original mapping ledger; matched adapters do not add game formulas or alter fitted parameters.",
               "- Bench delta: preset completed locks on BOTH; active gun/target/first-ready state on BOTH; initial",
               "  capacitor 50% on BOTH; no controllers on BOTH; narrow identical observations on BOTH.",
-              "- Raw: [matched-samples-2026-10-12.json](matched-samples-2026-10-12.json); every observation and shot",
+              f"- Raw: [matched-samples-{date}.json](matched-samples-{date}.json); every observation and shot",
               "  remains inspectable, together with warm-up pairs and runtime settings.", ""]
     return "\n".join(lines)
 
@@ -144,8 +149,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("results", type=Path)
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--quiet-note", default="Not supplied; snapshots alone cannot certify machine-wide quiet.")
     args = parser.parse_args()
-    report = render(json.loads(args.results.read_text(encoding="utf-8-sig")))
+    report = render(json.loads(args.results.read_text(encoding="utf-8-sig")), args.quiet_note)
     if args.output:
         args.output.write_text(report, encoding="utf-8")
     else:
