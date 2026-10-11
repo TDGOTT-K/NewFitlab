@@ -1,0 +1,132 @@
+using System.Collections.ObjectModel;
+using NEngine.Dogma.Fit;
+using NEngine.Host.Fitting;
+using NEngine.Kernel.Runtime;
+using NEngine.Rules.Eve.Combat;
+using NEngine.Rules.Eve.Combat.Capacitor;
+using NEngine.Rules.Eve.Combat.Defense;
+using NEngine.Rules.Eve.Combat.Drones;
+using NEngine.Rules.Eve.Combat.Fitted;
+using NEngine.Rules.Eve.Combat.Space;
+using NEngine.Rules.Eve.Combat.Targeting;
+
+namespace NEngine.Host.CombatReplay;
+
+internal sealed partial class ReplayProjection
+{
+    private readonly ReplayWorld runtime;
+    private readonly ScenarioSetup setup;
+    private readonly DefenseApi defense;
+    private readonly CapacitorApi capacitor;
+    private readonly SpaceApi space;
+    private readonly FittedApi fitted;
+    private readonly TargetingApi targeting;
+    private readonly Dictionary<string, EntityInfo> infos = new(StringComparer.Ordinal);
+    private readonly List<MissingField> missing = [];
+    internal ReplayManifest Manifest { get; }
+
+    internal ReplayProjection(ReplayWorld runtime, ScenarioSetup setup, CombatRuleSet rules)
+    {
+        this.runtime = runtime; this.setup = setup;
+        defense = Api<DefenseApi>(EveModule.Defense); capacitor = Api<CapacitorApi>(EveModule.Capacitor);
+        space = Api<SpaceApi>(EveModule.Space); fitted = Api<FittedApi>(EveModule.Fitted);
+        targeting = Api<TargetingApi>(EveModule.Targeting);
+        var initial = new List<EntityInfo>();
+        foreach (var ship in runtime.Definition.Ships)
+        {
+            var input = setup.Input.Ships.First(s => s.Id == ship.Id);
+            var fit = setup.Fits[ship.Id];
+            var a = fit.Evaluate().Items["ship"];
+            var values = new Dictionary<string, double?>(StringComparer.Ordinal);
+            foreach (var (name, attr) in BaseAttributes) values.Add(name, a.GetValueOrDefault(attr));
+            var modules = fit.Items.Where(i => i.Kind == ItemKind.Module)
+                .Select(i => new ReplayModuleInfo(i.Path!, i.TypeId, i.Path!.Split(':')[0])).ToArray();
+            var info = new EntityInfo(ship.Id, "ship", ship.Team, null, null, input.Fit.HullTypeId,
+                fit.Data.Type(input.Fit.HullTypeId).GroupId, input.Name, a[162], Frozen(values),
+                Array.AsReadOnly(modules));
+            infos.Add(info.Id, info); initial.Add(info);
+            missing.Add(new("heat", ship.Id, "rack thermal simulation is not in C1-C8"));
+            missing.Add(new("modules.heat", ship.Id, "module thermal simulation is not in C1-C8"));
+            missing.Add(new("modules.damaged", ship.Id, "module heat damage is not in C1-C8"));
+            missing.Add(new("destroyed.killerId", ship.Id, "simultaneous damage batch has no killer attribution"));
+            foreach (var item in fit.Items.Where(i => i.Other >= 0 && i.OutputKind == WeaponOutputKind.Missile))
+                if (!fit.Data.TryGetTypeAttribute(fit.Data.Type(fit.Items[item.Other].TypeId), 162, out _))
+                    missing.Add(new("radius", ship.Id + "/" + item.Path + "/missile", "charge has no SDE radius"));
+        }
+        Manifest = new("combat-replay-v1", FitEvalContract.EngineVersion, setup.Fits.First().Value.Data.Build,
+            rules.Id, setup.Input.Seed, CombatRuleSet.TickUs, Array.AsReadOnly(setup.Input.Teams.ToArray()),
+            initial.AsReadOnly(), missing.AsReadOnly(), setup.Degraded);
+    }
+
+    internal ReplayFrame Frame(int tick, DomainEvent[] raw, IReadOnlyList<RecordedCommand> commands,
+        IReadOnlyList<(RecordedCommand Command, string? Reason)> rejections)
+    {
+        var events = Events(raw, commands, rejections);
+        var entities = new List<ReplayEntity>();
+        for (var s = 0; s < runtime.Definition.Ships.Length; s++)
+        {
+            var entity = runtime.Definition.Ship(s);
+            var ship = runtime.Definition.Ships[s];
+            var info = infos[ship.Id];
+            var body = space.Read(entity);
+            var hp = defense.Hitpoints(entity, runtime.World.TimeUs);
+            var cur = new Dictionary<string, double?>(StringComparer.Ordinal);
+            var current = new Dictionary<string, double?>
+            {
+                ["maxSpeed"] = ship.Fitted is { SpeedSlot: >= 0 } ? fitted.MaxSpeed(entity) : info.Base["maxSpeed"],
+                ["signatureRadius"] = fitted.Signature(entity), ["lockRange"] = fitted.LockRange(entity),
+                ["scanResolution"] = ship.Fitted is { ScanSlot: >= 0 }
+                    ? fitted.ScanResolution(entity) : info.Base["scanResolution"],
+                ["shield"] = ship.Shield.Capacity, ["armor"] = ship.Armor.Capacity,
+                ["hull"] = ship.Hull.Capacity, ["capacitor"] = ship.Capacitor.Capacity,
+                ["shieldEmResonance"] = ship.Shield.Resonances.Em,
+                ["shieldExResonance"] = ship.Shield.Resonances.Explosive,
+                ["shieldKiResonance"] = ship.Shield.Resonances.Kinetic,
+                ["shieldThResonance"] = ship.Shield.Resonances.Thermal,
+                ["armorEmResonance"] = ship.Armor.Resonances.Em,
+                ["armorExResonance"] = ship.Armor.Resonances.Explosive,
+                ["armorKiResonance"] = ship.Armor.Resonances.Kinetic,
+                ["armorThResonance"] = ship.Armor.Resonances.Thermal,
+                ["hullEmResonance"] = ship.Hull.Resonances.Em,
+                ["hullExResonance"] = ship.Hull.Resonances.Explosive,
+                ["hullKiResonance"] = ship.Hull.Resonances.Kinetic,
+                ["hullThResonance"] = ship.Hull.Resonances.Thermal,
+            };
+            foreach (var (name, value) in current) if (value != info.Base[name]) cur.Add(name, value);
+            var locks = new List<ReplayLock>();
+            for (var t = 0; t < runtime.Definition.Ships.Length; t++)
+                if (targeting.Contains(entity, runtime.Definition.Ship(t)))
+                    locks.Add(new(runtime.Definition.Ships[t].Id, "locked"));
+            entities.Add(new(ship.Id, Vector(body.Position), Vector(body.Velocity), Heading(body.Velocity),
+                Array.AsReadOnly(new[] { hp.Shield, hp.Armor, hp.Hull }),
+                capacitor.Amount(entity, runtime.World.TimeUs),
+                hp.Hull == 0 ? "destroyed" : "alive", Navigation(ship), locks.AsReadOnly(),
+                Modules(s), new(null, null, null), Frozen(cur)));
+        }
+        ProjectChildren(entities);
+        return new(tick, runtime.World.TimeUs, runtime.World.StateHash(), entities.AsReadOnly(),
+            Effects(), events);
+    }
+
+    private static ReplayNav Navigation(ShipDefinition ship)
+    {
+        var thrust = ship.Motion?.Thrust ?? Vec3.Zero;
+        return new(thrust == Vec3.Zero ? "stop" : "thrust", null, null, thrust.Length());
+    }
+
+    private T Api<T>(EveModule module) where T : class => runtime.Kernel.Api<T>(EveModules.Id(module));
+    private static string ModulePath(FittedModule module) => module.Id;
+    private static IReadOnlyList<double> Vector(Vec3 v) => Array.AsReadOnly(new[] { v.X, v.Y, v.Z });
+    private static IReadOnlyList<double> Heading(Vec3 v) =>
+        Vector(v == Vec3.Zero ? new(1, 0, 0) : v * (1 / v.Length()));
+    private static ReadOnlyDictionary<string, T> Frozen<T>(Dictionary<string, T> values) => new(values);
+    private static readonly (string Name, int Attribute)[] BaseAttributes =
+    [
+        ("shield", 263), ("armor", 265), ("hull", 9), ("capacitor", 482), ("maxSpeed", 37),
+        ("signatureRadius", 552), ("lockRange", 76), ("scanResolution", 564),
+        ("shieldEmResonance", 271), ("shieldExResonance", 272), ("shieldKiResonance", 273),
+        ("shieldThResonance", 274), ("armorEmResonance", 267), ("armorExResonance", 268),
+        ("armorKiResonance", 269), ("armorThResonance", 270), ("hullEmResonance", 113),
+        ("hullExResonance", 111), ("hullKiResonance", 109), ("hullThResonance", 110),
+    ];
+}

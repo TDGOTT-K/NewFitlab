@@ -61,11 +61,35 @@ internal sealed partial class DefenseModule
         var appliedHitpoints = 0d + (before.Shield - after.Shield) + (before.Armor - after.Armor)
             + (before.Hull - after.Hull);
         context.Emit((int)EveEvent.LayeredDamageResolved, EntityId.None, target, EntityId.None, appliedHitpoints);
+        if (definition.ReplayProjection) ProjectApplied(first, end, before, after, ship, vector, context);
         if (after.Hull == 0)
         {
             if (!definition.DestructionLifecycle) throw new EveCapabilityGapException("ship-destruction");
             context.Emit((int)EveEvent.ShipDestroyed, EntityId.None, target, EntityId.None, 0);
-            Destruction.Notify(context, target);
+            Destruction.Notify(context, target, definition);
+        }
+    }
+
+    private void ProjectApplied(int first, int end, LayerHitpoints before, LayerHitpoints after,
+        ShipDefinition ship, DamageVector total, ModuleContext context)
+    {
+        // Attribute simultaneous batch loss to each packet by that layer's actual resisted contribution.
+        // Attribution changes no simulation value and does not impose attacker-first damage resolution.
+        var shieldTotal = total.Multiply(ship.Shield.Resonances).Total;
+        var armorTotal = total.Multiply(ship.Armor.Resonances).Total;
+        var hullTotal = total.Multiply(ship.Hull.Resonances).Total;
+        for (var i = first; i < end; i++)
+        {
+            var hit = hits[i];
+            var packet = DamageVector.From(hit.Amount, hit.Profile).Scale(ship.DamageTakenMultiplier);
+            double Share(double loss, double contribution, double sum) => sum == 0 ? 0 : loss * (contribution / sum);
+            context.Emit((int)ProjectionFact.AppliedShield, hit.Source, hit.Target, EntityId.None,
+                Share(before.Shield - after.Shield, packet.Multiply(ship.Shield.Resonances).Total, shieldTotal),
+                hit.Cause);
+            context.Emit((int)ProjectionFact.AppliedArmor, hit.Source, hit.Target, EntityId.None,
+                Share(before.Armor - after.Armor, packet.Multiply(ship.Armor.Resonances).Total, armorTotal), hit.Cause);
+            context.Emit((int)ProjectionFact.AppliedHull, hit.Source, hit.Target, EntityId.None,
+                Share(before.Hull - after.Hull, packet.Multiply(ship.Hull.Resonances).Total, hullTotal), hit.Cause);
         }
     }
 

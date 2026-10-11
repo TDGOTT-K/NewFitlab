@@ -1,0 +1,161 @@
+using NEngine.Dogma.Fit;
+using NEngine.Host.CombatReplay;
+using NEngine.Host.Fitting;
+using NEngine.Rules.Eve.Combat;
+using Xunit;
+
+namespace NEngine.Engine.Tests;
+
+public sealed class CombatReplaySessionTests
+{
+    internal static FitEvalRequest Fit(string text, bool active = false)
+    {
+        var fit = Eft.Parse(Shared.Data, text, SkillProfile.AllFive).Fit!;
+        return new(FitEvalContract.Version, fit.HullTypeId,
+            fit.Modules.Select(m => new FitModuleRequest(m.Rack, m.Index, m.TypeId,
+                active ? ModuleState.Active : m.State, m.ChargeTypeId)).ToArray(),
+            fit.Drones.Select(d => new FitDroneRequest(d.Index, d.TypeId, d.Count, d.Active)).ToArray(),
+            fit.Implants, fit.Boosters, fit.Skills);
+    }
+
+    internal static ScenarioInput Webs()
+    {
+        var web = Fit("[Rifter, web]\n\nStasis Webifier II\n", true);
+        var target = Fit("[Rifter, target]\nOverdrive Injector System II\n");
+        return new(17, 30, [new("red", "Red", "#c44"), new("blue", "Blue", "#44c")],
+            [new("a", "red", "A", web, Vec3.Zero, Vec3.Zero),
+             new("b", "red", "B", web, new(0, 500, 0), Vec3.Zero),
+             new("c", "blue", "C", target, new(5000, 0, 0), Vec3.Zero)]);
+    }
+
+    [Fact]
+    public void Multi_source_webs_and_random_seek_have_complete_independent_snapshots()
+    {
+        var session = CombatReplaySession.Open(Shared.Data, Webs());
+        var result = session.Step("step", 0, 10);
+        Assert.Equal(2, result.Frames[5].ActiveEffects.Count);
+        Assert.Equal(new[] { "a", "b" }, result.Frames[5].ActiveEffects.Select(e => e.SourceId));
+        var seek = session.Frames(6, 6).Frames.Single();
+        Assert.Same(result.Frames[5], seek);
+        Assert.True(seek.Entities.Single(e => e.Id == "c").Cur["maxSpeed"]
+            < session.Manifest.Entities.Single(e => e.Id == "c").Base["maxSpeed"]);
+        var applied = session.Apply("stop", 1, "red",
+            [new("a", "deactivate", "med:0"), new("b", "deactivate", "med:0")]);
+        Assert.Equal(11, applied.EffectiveTick);
+        var stopped = session.Step("step2", 2).Frames.Single();
+        Assert.Empty(stopped.ActiveEffects);
+        Assert.DoesNotContain("maxSpeed", stopped.Entities.Single(e => e.Id == "c").Cur.Keys);
+        Assert.Equal(2, stopped.Events.Count(e => e.Kind == "commandApplied"));
+        Assert.All(stopped.Entities, e => Assert.Null(e.Heat.High));
+        Assert.NotEmpty(session.Manifest.MissingFields);
+    }
+
+    [Fact]
+    public void OpId_retries_revision_mismatch_and_cache_eviction_do_not_repeat_changes()
+    {
+        var session = CombatReplaySession.Open(Shared.Data, Webs());
+        var apply = session.Apply("a", 0, "red", [new("a", "deactivate", "med:0")]);
+        Assert.Same(apply, session.Apply("a", 0, "red", []));
+        Assert.Equal("REVISION_MISMATCH",
+            Assert.Throws<ScenarioFault>(() => session.Apply("old", 0, "red", [])).Code);
+        var step = session.Step("s", 1, 2);
+        Assert.Same(step, session.Step("s", 1, 2));
+        Assert.Single(step.Records.SelectMany(r => r.Commands));
+        for (var i = 0; i < 64; i++) session.Apply("e" + i, session.Revision, "red", []);
+        Assert.Equal("REVISION_MISMATCH",
+            Assert.Throws<ScenarioFault>(() => session.Step("s", 1)).Code);
+        Assert.Same(step.Frames[0], session.Frames(1, 1).Frames[0]);
+    }
+
+    [Fact]
+    public void Unsupported_effect_has_path_offline_downgrade_is_explicit_and_reactivation_is_recorded()
+    {
+        var input = Webs();
+        var ship = input.Ships[0] with { Fit = Fit("[Scorpion, burst]\n\nBurst Jammer II\n", true) };
+        input = input with { Ships = [ship, input.Ships[2]] };
+        var error = Assert.Throws<ScenarioFault>(() => CombatReplaySession.Open(Shared.Data, input));
+        Assert.Equal("UNSUPPORTED_MECHANISM", error.Code);
+        Assert.Equal("a/med:0", error.Path);
+        input = input with { AllowOfflineUnsupported = true };
+        var session = CombatReplaySession.Open(Shared.Data, input);
+        Assert.NotEmpty(session.Manifest.Degraded);
+        session.Apply("on", 0, "red", [new("a", "activate", "med:0", "c")]);
+        var step = session.Step("tick", 1);
+        Assert.Single(step.Records.Single().Commands);
+        var rejected = Assert.Single(step.Frames.Single().Events, e => e.Kind == "commandRejected");
+        Assert.Equal("UNSUPPORTED_MECHANISM", rejected.Details["reason"]);
+        Assert.Equal("offline", step.Frames.Single().Entities.Single(e => e.Id == "a").Modules.Single().State);
+    }
+
+    [Fact]
+    public void Offline_readmission_rejects_passive_effect_outside_selected_coverage()
+    {
+        var input = Webs();
+        var passive = Shared.Data.TypeEffects(Shared.Data.Type(input.Ships[2].Fit.Modules[0].TypeId)).ToArray()
+            .First(e => Shared.Data.Effect(e.EffectId).Category == NEngine.Data.EffectCategory.Passive).EffectId;
+        var rules = new CombatRuleSet(Shared.Data, disabledEffects: [passive]);
+        var fault = Assert.Throws<ScenarioFault>(() => CombatReplaySession.Open(Shared.Data,
+            input with { AllowOfflineUnsupported = true }, rules));
+        Assert.Equal("UNSUPPORTED_MECHANISM", fault.Code);
+        Assert.Contains("effective while offline",
+            Assert.IsType<MechanismDiagnostic[]>(fault.Details).First().Reason);
+    }
+
+    [Fact]
+    public void Runtime_receiver_limits_are_effective_only_and_can_be_offline_readmitted()
+    {
+        var fit = Fit("[Maulus, damp]\n\nRemote Sensor Dampener II\n", true);
+        var input = Webs() with { Ships =
+            [Webs().Ships[0] with { Fit = fit }, Webs().Ships[2] with { Position = new(300000, 0, 0) }] };
+        Assert.Equal("UNSUPPORTED_MECHANISM",
+            Assert.Throws<ScenarioFault>(() => CombatReplaySession.Open(Shared.Data, input)).Code);
+        var downgraded = CombatReplaySession.Open(Shared.Data, input with { AllowOfflineUnsupported = true });
+        Assert.Single(downgraded.Manifest.Degraded);
+        Assert.Equal("offline", downgraded.InitialFrame.Entities.Single(e => e.Id == "a").Modules.Single().State);
+        var online = input with { Ships = [input.Ships[0] with
+            { Fit = fit with { Modules = [fit.Modules[0] with { State = ModuleState.Online }] } }, input.Ships[1]] };
+        var inert = CombatReplaySession.Open(Shared.Data, online);
+        inert.Apply("activate", 0, "red", [new("a", "activate", "med:0", "c")]);
+        Assert.Contains(inert.Step("step", 1).Frames.Single().Events, e => e.Kind == "commandRejected");
+    }
+
+    [Fact]
+    public void Recording_budget_is_admitted_atomically_and_stops_only_after_complete_tick()
+    {
+        var input = Webs();
+        var defaultSession = CombatReplaySession.Open(Shared.Data, input);
+        var tiny = new CombatRuleSet(Shared.Data, 1);
+        Assert.Equal("RECORD_BUDGET_EXHAUSTED",
+            Assert.Throws<ScenarioFault>(() => CombatReplaySession.Open(Shared.Data, input, tiny)).Code);
+        var rules = new CombatRuleSet(Shared.Data, defaultSession.RecordBytes + 20000);
+        var session = CombatReplaySession.Open(Shared.Data, input, rules);
+        var before = session.RecordBytes;
+        var commands = Enumerable.Repeat(new ReplayCommand("a", "activate", new string('x', 1000), "c"), 100).ToArray();
+        Assert.Throws<ScenarioFault>(() => session.Apply("large", 0, "red", commands));
+        Assert.Equal(before, session.RecordBytes);
+        Assert.Equal(0, session.Revision);
+        var result = session.Step("budget", 0, 30);
+        Assert.False(result.Completed);
+        Assert.Equal("RECORD_BUDGET", result.StopReason);
+        Assert.Equal(result.Tick, result.Frames.Count);
+        Assert.Equal(result.Tick, result.Records.Count);
+        Assert.Throws<ScenarioFault>(() => session.Step("new", 1));
+        Assert.Same(result, session.Step("budget", 0));
+        Assert.Equal(result.Tick + 1, session.Frames(0, result.Tick).Frames.Count);
+    }
+
+    [Fact]
+    public void Step_batching_does_not_change_frames_records_or_rule_set_binding()
+    {
+        var rules = new CombatRuleSet(Shared.Data, 8_000_000);
+        var a = CombatReplaySession.Open(Shared.Data, Webs(), rules);
+        var b = CombatReplaySession.Open(Shared.Data, Webs(), rules);
+        a.Step("all", 0, 10);
+        for (var tick = 0; tick < 10; tick++) b.Step("one" + tick, tick);
+        Assert.Equal(ReplayJson.Bytes(a.Frames(0, 10)), ReplayJson.Bytes(b.Frames(0, 10)));
+        Assert.Equal(rules.Id, a.Manifest.RuleSetId);
+        Assert.NotEqual(rules.Id, new CombatRuleSet(Shared.Data).Id);
+        Assert.Equal("VERSION_MISMATCH", Assert.Throws<ScenarioFault>(() => CombatReplaySession.Open(Shared.Data,
+            Webs() with { RuleSetId = rules.Id })).Code);
+    }
+}

@@ -21,6 +21,7 @@ internal sealed class DroneModule(CombatDefinition definition) : ISimulationModu
     private SpaceApi space = null!;
     private SpaceCommands kinematics = null!;
     private DefenseCommands damage = null!;
+    private DefenseApi defense = null!;
 
     public void Initialize(ModuleContext context)
     {
@@ -39,6 +40,7 @@ internal sealed class DroneModule(CombatDefinition definition) : ISimulationModu
         space = context.Api<SpaceApi>(EveModules.Id(EveModule.Space));
         kinematics = SpaceCommands.BindKinematics(context);
         damage = DefenseCommands.Bind(context);
+        defense = context.Api<DefenseApi>(EveModules.Id(EveModule.Defense));
     }
 
     public void Handle(in ScheduledEvent item, ModuleContext context)
@@ -47,7 +49,31 @@ internal sealed class DroneModule(CombatDefinition definition) : ISimulationModu
         else Tick(item.Data.Entity, context);
     }
 
-    public void Apply(in DeferredCommand command, ModuleContext context) { }
+    public void Apply(in DeferredCommand command, ModuleContext context)
+    {
+        for (var i = 0; i < definition.Drones.Length; i++)
+        {
+            ref readonly var drone = ref definition.Drones[i];
+            var entity = definition.Drone(i);
+            var row = rows.Read(entity);
+            if (row.Status == DroneStatus.InBay) continue;
+            var dead = command.Data.Target;
+            if (entity == dead || definition.Ship(drone.Owner) == dead)
+            {
+                rows.Write(entity, row with { Status = DroneStatus.InBay, DesiredVelocity = Vec3.Zero });
+                var removed = context.Emit((int)EveEvent.DroneStateChanged, definition.Ship(drone.Owner), entity,
+                    EntityId.None, (int)DroneStatus.InBay, reason: (int)EveReason.TargetDestroyed);
+                ProjectionFacts.Position(context, definition.Ship(drone.Owner), entity, EntityId.None,
+                    removed, space.Read(entity).Position, 2);
+            }
+            else if (definition.Ship(drone.Target) == dead)
+            {
+                rows.Write(entity, row with { Status = DroneStatus.Returning });
+                context.Emit((int)EveEvent.DroneStateChanged, definition.Ship(drone.Owner), entity,
+                    EntityId.None, (int)DroneStatus.Returning);
+            }
+        }
+    }
     public void Settle(ModuleContext context) { }
 
     private void Tick(EntityId entity, ModuleContext context)
@@ -62,8 +88,11 @@ internal sealed class DroneModule(CombatDefinition definition) : ISimulationModu
         {
             row = row with { Status = DroneStatus.Deployed };
             body = owner;
-            context.Emit((int)EveEvent.DroneStateChanged, definition.Ship(drone.Owner), entity,
+            var deployed = context.Emit((int)EveEvent.DroneStateChanged, definition.Ship(drone.Owner), entity,
                 EntityId.None, (int)DroneStatus.Deployed);
+            if (definition.ReplayProjection)
+                ProjectionFacts.Position(context, definition.Ship(drone.Owner), entity, EntityId.None,
+                    deployed, body.Position, 2);
         }
         else if (row.Status != DroneStatus.InBay)
         {
@@ -81,8 +110,11 @@ internal sealed class DroneModule(CombatDefinition definition) : ISimulationModu
         {
             row = row with { Status = DroneStatus.InBay, DesiredVelocity = Vec3.Zero };
             body = new(owner.Position, Vec3.Zero);
-            context.Emit((int)EveEvent.DroneStateChanged, definition.Ship(drone.Owner), entity,
+            var recalled = context.Emit((int)EveEvent.DroneStateChanged, definition.Ship(drone.Owner), entity,
                 EntityId.None, (int)DroneStatus.InBay);
+            if (definition.ReplayProjection)
+                ProjectionFacts.Position(context, definition.Ship(drone.Owner), entity, EntityId.None,
+                    recalled, body.Position, 2);
         }
         if (row.Status != DroneStatus.InBay)
         {
@@ -115,6 +147,7 @@ internal sealed class DroneModule(CombatDefinition definition) : ISimulationModu
         ref readonly var weapon = ref definition.Modules[drone.Weapon];
         var row = rows.Read(entity);
         var target = definition.Ship(drone.Target);
+        if (definition.ReplayProjection && (row.Status != DroneStatus.Deployed || !defense.InSpace(target))) return;
         var body = space.Read(entity);
         var victim = space.Read(target);
         var ordinal = row.Activations + 1;
@@ -127,8 +160,13 @@ internal sealed class DroneModule(CombatDefinition definition) : ISimulationModu
         var module = definition.Module(drone.Weapon);
         var cause = context.Emit((int)EveEvent.Activated, entity, target, module, 0);
         context.Emit((int)EveEvent.WeaponSampled, entity, target, module, weapon.Damage, cause);
-        context.Emit((int)EveEvent.TurretResolved, entity, target, module, shot.Applied, cause,
+        var resolved = context.Emit((int)EveEvent.TurretResolved, entity, target, module, shot.Applied, cause,
             (int)(shot.Wrecking ? EveReason.Wrecking : shot.Hit ? EveReason.Hit : EveReason.Miss));
+        if (definition.ReplayProjection)
+        {
+            ProjectionFacts.Position(context, entity, target, module, resolved, body.Position, 1);
+            ProjectionFacts.Position(context, entity, target, module, resolved, victim.Position, 2);
+        }
         if (shot.Hit) damage.Damage(entity, target, module, cause, shot.Applied, weapon.Profile);
     }
 

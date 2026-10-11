@@ -18,7 +18,7 @@ public sealed class FitEvaluator(FittingSession session)
             result.Items, result.Stats, result.Issues, FitEvalContract.Unsupported);
     }
 
-    private FitInput Admit(FitEvalRequest request)
+    internal FitInput Admit(FitEvalRequest request)
     {
         if (request.SchemaVersion != FitEvalContract.Version)
             throw RpcFault.InvalidParams($"Expected schemaVersion {FitEvalContract.Version}.");

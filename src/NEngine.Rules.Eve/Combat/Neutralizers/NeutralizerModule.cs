@@ -78,6 +78,13 @@ internal sealed class NeutralizerModule(CombatDefinition definition) : ISimulati
 
     public void Handle(in ScheduledEvent item, ModuleContext context)
     {
+        var control = rows.Read(item.Data.Entity);
+        if (ReplayControls.Command(definition, context, item.Data.Entity, item.Data.Code,
+            control.Active, ModuleCycle.Due(control.ReadyAtUs, control.RetryAtUs), out var active))
+        {
+            rows.Write(item.Data.Entity, control with { Active = active });
+            return;
+        }
         if ((NeutralizerEvent)item.Data.Code == NeutralizerEvent.Activate) Activate(item.Data.Entity, context);
         else Resolve(item.Data.Entity, context);
     }
@@ -86,6 +93,8 @@ internal sealed class NeutralizerModule(CombatDefinition definition) : ISimulati
     {
         ref readonly var module = ref definition.ModuleOf(entity);
         var row = rows.Read(entity);
+        if (definition.ReplayProjection && (!row.Active
+            || context.TimeUs < ModuleCycle.Due(row.ReadyAtUs, row.RetryAtUs))) return;
         var source = definition.Ship(module.Ship);
         var target = definition.Ship(module.Target);
         var now = context.TimeUs;
@@ -138,10 +147,14 @@ internal sealed class NeutralizerModule(CombatDefinition definition) : ISimulati
             SourceAmount = capacitor.Amount(source, context.TimeUs), TargetBefore = before,
             TargetAfter = before - applied, RangeMultiplier = multiplier,
         });
-        context.Emit((int)EveEvent.EnergyResolved, source, target, entity, applied, row.PendingCause,
+        var resolved = context.Emit((int)EveEvent.EnergyResolved, source, target, entity, applied, row.PendingCause,
             (int)(before == 0 ? EveReason.TargetEmpty : EveReason.None));
+        ProjectionFacts.Beam(context, definition, resolved, source, target, entity);
     }
 
-    public void Apply(in DeferredCommand command, ModuleContext context) { }
+    public void Apply(in DeferredCommand command, ModuleContext context)
+    {
+        if (definition.ReplayProjection) Handle(ReplayControls.Cleanup(context, command), context);
+    }
     public void Settle(ModuleContext context) { }
 }

@@ -15,6 +15,7 @@ internal sealed partial class TurretModule
     {
         ref readonly var module = ref definition.ModuleOf(entity);
         var row = rows.Read(entity);
+        if (definition.ReplayProjection && !row.Active) return;
         var now = context.TimeUs;
         var ship = definition.Ship(module.Ship);
         if (row.Ammo < module.AmmoPerActivation && module.AutomaticReload && row.Reserve > 0)
@@ -55,7 +56,13 @@ internal sealed partial class TurretModule
         {
             var shot = Shoot(entity, module, ship, target, activations, row.Target);
             var reason = shot.Wrecking ? EveReason.Wrecking : shot.Hit ? EveReason.Hit : EveReason.Miss;
-            context.Emit((int)EveEvent.TurretResolved, ship, target, entity, shot.Applied, activation, (int)reason);
+            var resolved = context.Emit((int)EveEvent.TurretResolved, ship, target, entity, shot.Applied,
+                activation, (int)reason);
+            if (definition.ReplayProjection)
+            {
+                ProjectionFacts.Position(context, ship, target, entity, resolved, space.Read(ship).Position, 1);
+                ProjectionFacts.Position(context, ship, target, entity, resolved, space.Read(target).Position, 2);
+            }
             if (shot.Hit)
                 defenseCommands.Damage(ship, target, entity, activation, shot.Applied, module.Profile);
         }

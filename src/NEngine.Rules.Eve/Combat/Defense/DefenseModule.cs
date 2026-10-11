@@ -149,7 +149,9 @@ internal sealed partial class DefenseModule(CombatDefinition definition) : ISimu
         };
         var applied = Math.Min(data.Value, api.Capacity(data.Target, layer) - current);
         AddHitpoints(data.Target, layer, applied, context.TimeUs);
-        context.Emit((int)EveEvent.RepairApplied, data.Source, data.Target, data.Subject, applied, data.Token);
+        var repaired = context.Emit((int)EveEvent.RepairApplied, data.Source, data.Target, data.Subject,
+            applied, data.Token);
+        ProjectionFacts.Beam(context, definition, repaired, data.Source, data.Target, data.Subject);
     }
 
     /// <summary>Frozen RepairSystem.Resolve write; the shield re-anchors only when its value changed.</summary>

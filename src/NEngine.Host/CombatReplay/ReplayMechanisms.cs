@@ -1,0 +1,85 @@
+using NEngine.Data;
+using NEngine.Data.Export;
+using NEngine.Dogma.Fit;
+using NEngine.Rules.Eve.Combat;
+
+namespace NEngine.Host.CombatReplay;
+
+internal static class ReplayMechanisms
+{
+    // Runtime coverage is separate from S1's static/no-static verdicts.
+    internal static IReadOnlyDictionary<int, string> Effects { get; } =
+        new SortedDictionary<int, string>
+        {
+            [4] = "local-shield", [27] = "local-armor", [10] = "turret", [34] = "turret",
+            [9] = "missile-charge", [101] = "missile", [103] = "missile", [104] = "missile",
+            [48] = "injection", [263] = "combat-drone", [6187] = "neut", [6197] = "nos", [6470] = "ecm",
+            [6422] = "damp", [6424] = "disrupt", [39] = "scram", [6426] = "web", [6425] = "paint",
+            [6188] = "remote-armor", [6186] = "remote-shield", [6184] = "transfer",
+        };
+
+    internal static ModuleKind? Kind(int effect) => effect switch
+    {
+        4 or 27 => ModuleKind.LocalRepair, 10 or 34 => ModuleKind.Turret,
+        101 or 103 or 104 => ModuleKind.Missile, 48 => ModuleKind.Injection, 6187 => ModuleKind.Neutralizer,
+        6197 => ModuleKind.Nos, 6470 => ModuleKind.Ecm, 6422 => ModuleKind.SensorDamp,
+        6424 => ModuleKind.TrackingDisruption, 39 => ModuleKind.WarpDisruption, 6426 => ModuleKind.StasisWeb,
+        6425 => ModuleKind.TargetPainter, 6188 or 6186 => ModuleKind.RemoteRepair,
+        6184 => ModuleKind.RemoteCapacitor, _ => null,
+    };
+
+    internal static List<MechanismDiagnostic> Check(CompiledFit fit, string ship, CombatRuleSet rules)
+    {
+        var failures = new List<MechanismDiagnostic>();
+        var values = fit.Evaluate().Items;
+        foreach (var item in fit.Items)
+        {
+            if (item.TypeId < 0) continue;
+            foreach (var reference in fit.Data.TypeEffects(fit.Data.Type(item.TypeId)))
+            {
+                var effect = fit.Data.Effect(reference.EffectId);
+                if (!Live(effect, item)) continue;
+                var category = EffectCoverage.Classify(fit.Data, effect, out var reason);
+                var supported = category is EffectCoverageCategory.Generic or EffectCoverageCategory.Handler
+                    or EffectCoverageCategory.Marker;
+                // Adaptive armor and mining have static handlers, but also unimplemented combat actions.
+                if (effect.EffectId is 4928 or 17 && item.State >= ModuleState.Active) supported = false;
+                if (category == EffectCoverageCategory.Runtime)
+                    supported = Effects.ContainsKey(effect.EffectId)
+                        || (effect.EffectId == 263 && !reference.IsDefault);
+                if (supported && item.State >= ModuleState.Active && reference.IsDefault
+                    && Kind(effect.EffectId) is { } kind && Variant(fit, item, kind, values[item.Path!]))
+                { supported = false; reason = "variant outside C1-C8 runtime coverage"; }
+                if (item.Kind == ItemKind.Drone && item.State >= ModuleState.Active && item.GroupId != 100)
+                { supported = false; reason = "only conventional group 100 combat drones are implemented"; }
+                if (!rules.Supports(effect.EffectId))
+                { supported = false; reason = "disabled by this immutable rule-set coverage policy"; }
+                if (!supported)
+                    failures.Add(new(ship + "/" + (item.Path ?? "skill:" + item.TypeId), item.TypeId,
+                        effect.EffectId, reason));
+            }
+        }
+        return failures;
+    }
+
+    internal static bool Variant(CompiledFit fit, FitItem item, ModuleKind kind,
+        Dictionary<int, double> values)
+    {
+        double A(int attr) => values.GetValueOrDefault(attr, fit.Data.Attribute(attr).DefaultValue);
+        return kind is ModuleKind.SensorDamp or ModuleKind.TrackingDisruption && item.Other >= 0
+            || kind is ModuleKind.LocalRepair or ModuleKind.RemoteRepair && (A(2796) != 0 || A(2797) != 0)
+            || kind == ModuleKind.Nos && A(1945) != 0
+            || kind == ModuleKind.Turret && item.GroupId == 53;
+    }
+
+    private static bool Live(in EffectDef effect, FitItem item) => effect.EffectId == 16
+        ? item.State >= ModuleState.Online : effect.Category switch
+    {
+        EffectCategory.Passive => item.Kind != ItemKind.Charge || item.State >= ModuleState.Online,
+        EffectCategory.System => true,
+        EffectCategory.Online => item.State >= ModuleState.Online,
+        EffectCategory.Active or EffectCategory.Target or EffectCategory.Area => item.State >= ModuleState.Active,
+        EffectCategory.Overload => item.State == ModuleState.Overload,
+        _ => false,
+    };
+}

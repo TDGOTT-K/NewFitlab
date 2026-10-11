@@ -71,7 +71,8 @@ internal sealed partial class TurretModule(CombatDefinition definition) : ISimul
     public void Initialize(ModuleContext context)
     {
         rows = context.CreateTable(new TurretCodec());
-        if (definition.DestructionLifecycle || definition.ReloadLifecycle || definition.StationLifecycle)
+        if (definition.DestructionLifecycle || definition.ReloadLifecycle || definition.StationLifecycle
+            || definition.ReplayProjection)
             timers = context.CreateTable(new TurretTimerCodec());
         for (var m = 0; m < definition.Modules.Length; m++)
         {
@@ -107,6 +108,15 @@ internal sealed partial class TurretModule(CombatDefinition definition) : ISimul
 
     public void Handle(in ScheduledEvent item, ModuleContext context)
     {
+        if (definition.ReplayProjection && item.Data.Code == 5)
+        {
+            ReplayControls.Deactivated(definition, context, item.Data.Entity, rows.Read(item.Data.Entity).Active);
+            Stop(item.Data.Entity, context);
+            ref readonly var module = ref definition.ModuleOf(item.Data.Entity);
+            context.Emit((int)EveEvent.CommandAccepted, definition.Ship(module.Ship), EntityId.None,
+                item.Data.Entity, 0);
+            return;
+        }
         if ((TurretEvent)item.Data.Code == TurretEvent.Retarget)
             Retarget(item.Data.Entity, (int)item.Data.Token, context);
         else if ((TurretEvent)item.Data.Code == TurretEvent.Reload) Reload(item.Data.Entity, context);
@@ -117,7 +127,9 @@ internal sealed partial class TurretModule(CombatDefinition definition) : ISimul
     public void Apply(in DeferredCommand command, ModuleContext context)
     {
         for (var i = 0; i < definition.Modules.Length; i++)
-            if (definition.Ship(definition.Modules[i].Ship) == command.Data.Target)
+            if (definition.Ship(definition.Modules[i].Ship) == command.Data.Target
+                && definition.Modules[i].Kind is ModuleKind.Turret or ModuleKind.Missile
+                && !definition.Modules[i].IsDroneWeapon)
                 Stop(definition.Module(i), context);
     }
     public void Settle(ModuleContext context) { }

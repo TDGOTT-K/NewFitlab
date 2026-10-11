@@ -1,0 +1,111 @@
+using System.Text.Json;
+using NEngine.Host.CombatReplay;
+using NEngine.Rules.Eve.Combat;
+using Xunit;
+
+namespace NEngine.Engine.Tests;
+
+public sealed class CombatReplayBoundaryTests
+{
+    [Fact]
+    public async Task Close_cancels_inflight_step_at_complete_tick_and_preserves_its_immutable_response()
+    {
+        var session = CombatReplaySession.Open(Shared.Data,
+            CombatReplaySessionTests.Webs() with { DurationSeconds = 3600 });
+        var step = Task.Run(() => session.Step("long", 0, 3600, 30000));
+        Assert.True(SpinWait.SpinUntil(() => session.Revision == 1, 10000));
+        Assert.Equal("SESSION_BUSY", Assert.Throws<ScenarioFault>(() => session.Step("long", 0)).Code);
+        var snapshot = session.Frames(0, session.Tick);
+        var original = ReplayJson.Bytes(snapshot);
+        var close = session.CloseAsync();
+        Assert.Same(close, session.CloseAsync());
+        var result = await step;
+        await close;
+        Assert.False(result.Completed);
+        Assert.Equal("CANCELED", result.StopReason);
+        Assert.InRange(result.Tick, 1, 3599);
+        Assert.Equal(result.Tick, result.Frames.Count);
+        Assert.Equal(result.Tick, result.Records.Count);
+        Assert.Equal(result.Tick * 1_000_000L, result.Frames.Last().TimeUs);
+        Assert.Equal(original, ReplayJson.Bytes(snapshot));
+        Assert.Throws<NotSupportedException>(() => ((IList<ReplayFrame>)result.Frames).Clear());
+        Assert.Throws<NotSupportedException>(() => session.InitialFrame.Events[0].Details.Clear());
+        Assert.Equal("SESSION_NOT_FOUND", Assert.Throws<ScenarioFault>(() => session.Step("after", 1)).Code);
+    }
+
+    [Fact]
+    public void Input_then_manual_commands_are_owner_sorted_recorded_once_and_all_have_outcomes()
+    {
+        var input = CombatReplaySessionTests.Webs() with
+        {
+            Commands = [new(1, "red", new("a", "unsupported")), new(1, "blue", new("c", "unsupported"))],
+        };
+        var session = CombatReplaySession.Open(Shared.Data, input);
+        session.Apply("red", 0, "red", [new("a", "deactivate", "med:0")]);
+        session.Apply("blue", 1, "blue", [new("c", "unsupported")]);
+        var step = session.Step("step", 2);
+        var record = step.Records.Single();
+        Assert.Equal(new[] { "blue/input", "blue/manual", "red/input", "red/manual" },
+            record.Commands.Select(c => c.Owner + "/" + c.Source));
+        Assert.Equal(new[] { 0, 1, 2, 3 }, record.Commands.Select(c => c.Order));
+        var outcomes = step.Frames.Single().Events
+            .Where(e => e.Kind is "commandApplied" or "commandRejected").ToArray();
+        Assert.Equal(4, outcomes.Length);
+        Assert.Equal(record.Commands.Select(c => c.CommandSeq).Order(),
+            outcomes.Select(e => (long)e.Details["commandSeq"]!).Order());
+    }
+
+    [Fact]
+    public void Projectile_birth_and_impact_inside_one_tick_have_geometry_and_never_reuse_ids()
+    {
+        var launcher = CombatReplaySessionTests.Fit(
+            "[Kestrel, missiles]\n\n\nLight Missile Launcher I, Scourge Light Missile\n", true);
+        var target = CombatReplaySessionTests.Fit("[Rifter, target]\n");
+        var input = new ScenarioInput(17, 30, [new("a", "A", "#fff"), new("b", "B", "#000")],
+            [new("missile-1", "a", "Launcher", launcher, Vec3.Zero, Vec3.Zero),
+             new("target", "b", "Target", target, new(10, 0, 0), Vec3.Zero)]);
+        var session = CombatReplaySession.Open(Shared.Data, input);
+        session.Step("all", 0, 30, 30000);
+        var frames = session.Frames(0, 30).Frames;
+        var events = frames.SelectMany(f => f.Events).ToArray();
+        var births = events.Where(e => e.Kind == "spawned").ToArray();
+        Assert.True(births.Length >= 2);
+        var ids = births.Select(e => Assert.IsType<EntityInfo>(e.Details["entity"]).Id).ToArray();
+        Assert.Equal(ids.Length, ids.Distinct().Count());
+        Assert.DoesNotContain("missile-1", ids);
+        Assert.Equal(ids.Order(), events.Where(e => e.Kind == "despawned")
+            .Select(e => (string)e.Details["entityId"]!).Order());
+        Assert.All(frames, f => Assert.Equal(2, f.Entities.Count));
+        Assert.All(events.Where(e => e.Kind == "missileImpact"), e =>
+        {
+            using var json = JsonDocument.Parse(ReplayJson.Bytes(e));
+            var output = json.RootElement;
+            Assert.Equal(3, output.GetProperty("pos").GetArrayLength());
+            Assert.True(output.GetProperty("applied").GetProperty("shield").GetDouble() >= 0);
+        });
+    }
+
+    [Fact]
+    public void Destroyed_hull_stops_repairs_and_incoming_and_outgoing_web_instances()
+    {
+        var weapon = CombatReplaySessionTests.Fit(
+            "[Rifter, killer]\n\n\n125mm Gatling AutoCannon II, EMP S\n", true);
+        var victim = CombatReplaySessionTests.Fit(
+            "[Rifter, victim]\nSmall Armor Repairer II\n\nStasis Webifier II\n", true);
+        var web = CombatReplaySessionTests.Fit("[Rifter, observer]\n\nStasis Webifier II\n", true);
+        var input = new ScenarioInput(839, 10, [new("a", "A", "#fff"), new("b", "B", "#000")],
+            [new("killer", "a", "Killer", weapon, Vec3.Zero, Vec3.Zero),
+             new("victim", "b", "Victim", victim, new(500, 0, 0), Vec3.Zero, 0, 0, .00001),
+             new("observer", "a", "Observer", web, new(100, 0, 0), Vec3.Zero)],
+            [new(1, "a", new("killer", "activate", "high:0", "victim")),
+             new(1, "a", new("observer", "activate", "med:0", "victim"))]);
+        var session = CombatReplaySession.Open(Shared.Data, input);
+        var result = session.Step("all", 0, 10, 30000);
+        Assert.Equal("destroyed", result.Frames.Last().Entities.Single(e => e.Id == "victim").State);
+        Assert.Empty(result.Frames.Last().ActiveEffects);
+        Assert.All(result.Frames.Last().Entities.Single(e => e.Id == "victim").Modules,
+            m => Assert.Equal("online", m.State));
+        Assert.All(result.Frames, f => Assert.DoesNotContain(f.Events, e => e.Kind == "repair"));
+        Assert.Contains(session.InitialFrame.Events, e => e.Kind == "effectEnded");
+    }
+}
