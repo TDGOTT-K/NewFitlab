@@ -31,6 +31,13 @@ public sealed class WeaponOutputKindTests
         {
             var fit = parsed.Fit! with { Modules = [parsed.Fit!.Modules[0] with { State = state }] };
             var compiled = FitCompiler.Compile(Shared.Data, fit);
+            if (!FitModuleStates.Accepts(Shared.Data, Shared.Data.Type(fit.Modules[0].TypeId), state))
+            {
+                Assert.Contains(compiled.Issues, i => i.Code == "MODULE_STATE_UNSUPPORTED");
+                Assert.DoesNotContain(compiled.Items, i => i.Kind is ItemKind.Module or ItemKind.Charge);
+                Assert.Equal(0, compiled.Evaluate().Stats["dps.total"]);
+                continue;
+            }
             var module = Assert.Single(compiled.Items, i => i.Kind == ItemKind.Module);
             Assert.Equal(expected, module.OutputKind);
             var result = compiled.Evaluate();

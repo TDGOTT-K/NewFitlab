@@ -85,9 +85,7 @@
       ],
       "acceptedStates": [
         "offline",
-        "online",
-        "active",
-        "overload"
+        "online"
       ],
       "unsupported": []
     }
@@ -154,8 +152,7 @@
       "acceptedStates": [
         "offline",
         "online",
-        "active",
-        "overload"
+        "active"
       ],
       "unsupported": []
     }
@@ -174,9 +171,7 @@
       ],
       "acceptedStates": [
         "offline",
-        "online",
-        "active",
-        "overload"
+        "online"
       ],
       "unsupported": []
     }
@@ -195,9 +190,7 @@
       ],
       "acceptedStates": [
         "offline",
-        "online",
-        "active",
-        "overload"
+        "online"
       ],
       "unsupported": [
         "subsystem.contributions"
@@ -220,8 +213,7 @@
       "acceptedStates": [
         "offline",
         "online",
-        "active",
-        "overload"
+        "active"
       ],
       "unsupported": []
     }

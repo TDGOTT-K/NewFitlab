@@ -14,7 +14,7 @@ public sealed class ModuleOccupancyTests
     public void FirstAdmittedModuleAndChargeOwnPosition(string first, string later)
     {
         var fit = Parse($"[Rifter, test]\n{first}\n{later}");
-        var winner = fit.Modules[0] with { State = ModuleState.Active };
+        var winner = fit.Modules[0];
         var loser = fit.Modules[1] with { Rack = winner.Rack, Index = winner.Index };
         var input = fit with { Modules = [winner, loser, loser] };
         var actual = Compile(input);
@@ -68,6 +68,8 @@ public sealed class ModuleOccupancyTests
     [InlineData(0, "Tengu", "MODULE_RACK_MISMATCH", Rack.Rig)]
     [InlineData(0, "Tengu", "MODULE_STATE_INVALID", Rack.Sub, (ModuleState)4)]
     [InlineData(0, "Tengu", "MODULE_STATE_INVALID", Rack.Sub, (ModuleState)255)]
+    [InlineData(0, "Tengu", "MODULE_STATE_UNSUPPORTED", Rack.Sub, ModuleState.Active)]
+    [InlineData(0, "Tengu", "MODULE_STATE_UNSUPPORTED", Rack.Sub, ModuleState.Overload)]
     public void OnlyAdmittedSubsystemSuppliesSlotsHardpointsAndModifiers(int index, string hull, string code,
         Rack rack, ModuleState? state = null)
     {
@@ -80,7 +82,8 @@ public sealed class ModuleOccupancyTests
         var weapons = Enumerable.Range(0, 8).Select(i => fit.Modules[0] with { Index = i }).ToArray();
         var actual = Compile(fit with { Modules = [.. weapons, valid, loser] });
         Assert.Contains(actual.Issues, i => i.Code == code && i.Path == FitInput.Path(loser));
-        if (state is not null) Assert.StartsWith($"input 9, module {loser.TypeId}, requested state {(byte)state}",
+        if (state is not null) Assert.StartsWith($"input 9, module {loser.TypeId}, requested state "
+            + (code == "MODULE_STATE_INVALID" ? $"{(byte)state}" : $"{state}"),
             Assert.Single(actual.Issues, i => i.Code == code).Message);
         Assert.Contains(actual.Issues, i => i.Code == "SLOT_OVERFLOW" && i.Path == "high:7");
         Assert.Contains(actual.Issues, i => i.Code == "LAUNCHER_OVERFLOW" && i.Path == "high:6");
@@ -112,7 +115,7 @@ public sealed class ModuleOccupancyTests
         Assert.Equal(requested, fit.Modules[1].Rack);
         var loser = fit.Modules[0] with { Rack = requested, Index = fit.Modules[1].Index };
         var valid = fit.Modules.Skip(1).Select((m, i) => m.Rack == Rack.High ? m with { Index = i - 1 } : m).ToArray();
-        foreach (var state in Enum.GetValues<ModuleState>())
+        foreach (var state in FitModuleStates.AcceptedStates(Shared.Data, Shared.Data.Type(loser.TypeId)))
         {
             var actual = Compile(fit with { Modules = [loser with { State = state }, .. valid] });
             var code = declared == requested ? "RIG_SIZE_MISMATCH" : "MODULE_RACK_MISMATCH";
@@ -134,6 +137,7 @@ public sealed class ModuleOccupancyTests
     [InlineData((Rack)5, 2, null)]
     [InlineData((Rack)255, 2, -1)]
     [InlineData((Rack)255, 2, 34319)]
+    [InlineData((Rack)255, -1, 2048)] // passive state capability and malformed position are independent
     [InlineData((Rack)255, -1, int.MaxValue)]
     [InlineData(Rack.High, 0, null, (ModuleState)4)]
     [InlineData(Rack.High, 3, null, (ModuleState)255)]
@@ -153,11 +157,15 @@ public sealed class ModuleOccupancyTests
             if (!Enum.IsDefined(rack)) codes.Add("MODULE_RACK_INVALID");
             if (index < 0) codes.Add("MODULE_INDEX_NEGATIVE");
             if (!Enum.IsDefined(state)) codes.Add("MODULE_STATE_INVALID");
+            if (Enum.IsDefined(state) && Shared.Data.TryGetType(rejected.TypeId, out var definition)
+                && !FitModuleStates.Accepts(Shared.Data, definition, state)) codes.Add("MODULE_STATE_UNSUPPORTED");
             Assert.Equal(codes, actual.Issues.Select(i => i.Code));
             Assert.All(actual.Issues, i =>
             {
                 Assert.Equal((IssueSeverity.Error, FitInput.Path(rejected)), (i.Severity, i.Path));
-                if (i.Code == "MODULE_STATE_INVALID")
+                if (i.Code == "MODULE_STATE_UNSUPPORTED")
+                    Assert.StartsWith($"input 0, module {rejected.TypeId}, requested state {state}", i.Message);
+                else if (i.Code == "MODULE_STATE_INVALID")
                     Assert.StartsWith($"input 0, module {rejected.TypeId}, requested state {(byte)state}", i.Message);
                 else Assert.StartsWith(
                     $"input 0, module {rejected.TypeId}, requested rack {rack}, requested index {index}", i.Message);
@@ -174,6 +182,39 @@ public sealed class ModuleOccupancyTests
         var fit = Parse("[Rifter, test]") with { Modules = [new(Rack.Low, 0, type, ModuleState.Online)] };
         if (type >= 0) Assert.Null(FitModuleRacks.Declared(Shared.Data, Shared.Data.Type(type)));
         Assert.Contains(Compile(fit).Items, i => i.Path == "low:0" && i.TypeId == type);
+    }
+
+    [Theory]
+    [InlineData("Damage Control II", ModuleState.Active)]
+    [InlineData("Damage Control II", ModuleState.Overload)]
+    [InlineData("Miner II", ModuleState.Overload)]
+    public void UnsupportedStateRejectsChargeWithoutReservingPosition(string name, ModuleState state)
+    {
+        var fit = Parse($"[Rifter, unsupported]\n{name}");
+        var valid = fit.Modules[0];
+        var rejected = valid with { State = state, ChargeTypeId = int.MaxValue };
+        var actual = Compile(fit with { Modules = [rejected, valid] });
+        Assert.Equal("MODULE_STATE_UNSUPPORTED", Assert.Single(actual.Issues).Code);
+        Same(Compile(fit), actual);
+    }
+
+    [Theory]
+    [InlineData(ModuleState.Online, 0)]
+    [InlineData(ModuleState.Active, 1)]
+    [InlineData(ModuleState.Overload, 2)]
+    public void EftImpliedUnsupportedStatesClampWithWarnings(ModuleState implied, int warnings)
+    {
+        var parsed = Eft.Parse(Shared.Data, "[Rifter, import]\nDamage Control II\n"
+            + "Modulated Deep Core Miner II,Veldspar Mining Crystal II\n"
+            + "200mm AutoCannon II,EMP S\nOverdrive Injector System II/offline", SkillProfile.AllFive, implied);
+        Assert.Empty(parsed.Errors);
+        Assert.Equal(warnings, parsed.Warnings.Count);
+        Assert.All(parsed.Warnings, i => Assert.Equal((IssueSeverity.Warning, "MODULE_STATE_CLAMPED"),
+            (i.Severity, i.Code)));
+        Assert.Equal(ModuleState.Online, parsed.Fit!.Modules[0].State);
+        Assert.Equal(ModuleState.Offline, parsed.Fit.Modules[3].State);
+        Assert.Contains("high:0/charge", Compile(parsed.Fit).Evaluate().Items.Keys);
+        Assert.DoesNotContain(Compile(parsed.Fit).Issues, i => i.Severity == IssueSeverity.Error);
     }
 
     private static FitInput Parse(string eft)

@@ -81,7 +81,7 @@ public sealed class FittingCatalog
                 FitHullLayout.Slot(data, type, Rack.Sub)) : null,
             hull ? new(FitHullLayout.Turret(data, type), FitHullLayout.Launcher(data, type)) : null,
             module ? FitModuleStates.MetadataStates(data, type) : null,
-            module ? FitModuleStates.AcceptedStates : null,
+            module ? FitModuleStates.AcceptedStates(data, type) : null,
             hull || type.CategoryId == 32 ? ["subsystem.contributions"] : []);
     }
 

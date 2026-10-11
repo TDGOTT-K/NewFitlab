@@ -113,7 +113,7 @@
         },
         "acceptedStates": {
           "$ref": "#/$defs/moduleStates",
-          "description": "Modules 7/32/66 only. Authoritative admission set, currently all four defined states."
+          "description": "Modules 7/32/66 only. Authoritative effect-backed admission set, equal to metadataStates."
         },
         "unsupported": {
           "type": "array", "uniqueItems": true, "items": { "const": "subsystem.contributions" },
