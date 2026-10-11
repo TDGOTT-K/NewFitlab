@@ -272,7 +272,8 @@ CPU 与安全：
 
 确定性范围：CPU 用墙钟后，同一脚本重跑可能得到不同意图（脚本读 `getUsed()` 分支、或在一台机器上超时）。
 所以第 1 节的逐位一致指"给定相同的意图流"：内核和规则层仍逐位一致，脚本层的输出是记录下来的输入。
-回放和对局复核读意图流，不重跑脚本；意图流和 `Memory` 每 tick 随回放保存。
+回放和对局复核读意图流，不重跑脚本；意图流和 `Memory` 每 tick 随回放保存（格式见 8.2：意图流即 `TickRecord.commands`，
+`Memory` 按 8.2.7.2 记变更加检查点）。
 `Math.random` 仍用场景种子、`Date` 仍返回模拟时间：不影响速度，让不读 CPU 的脚本重跑也一致，便于调试。
 
 性能：100 舰战斗内核的设计目标 0.2 s/tick 不变（第 8 节），剩余约 0.8 s 是所有脚本合计的墙钟目标。
@@ -300,7 +301,7 @@ CPU 与安全：
 ## 8. Host 与性能
 
 - `EngineSession`：`LoadStatic(build)`、`EvaluateFit(FitInput) → FitResult`
-  （属性、FitStats、FitIssues、解释）、`RunScenario(...) → 事件流和快照`。
+  （属性、FitStats、FitIssues、解释）；战斗会话与回放见 8.2（`scenario.*`、combat-replay-v1）。
   CLI 和 MCP 只负责序列化；输出 JSON 的 schema 由 Host 定义，供 EVE-FitLab 使用。
 - 性能门槛（CI 每晚跑，超限即失败）：
 
@@ -319,9 +320,9 @@ Host 的机器可读 JSON Schema 位于 `src/NEngine.Host/Fitting/fit-eval-v1.sc
 
 启动：`./ne.ps1 serve --stdio`（或已构建的 `NEngine.Cli serve --stdio`）。
 仅 stdio，无网络端口。UTF-8，每行一个 JSON-RPC 2.0 消息；stdout 只写响应，构建诊断走 stderr。
-进程只加载一次 StaticData（沿用 `NENGINE_STATIC`），每次调用重编译整个配装，无会话、修订号或 fit hash。
+进程只加载一次 StaticData（沿用 `NENGINE_STATIC`），每次调用重编译整个配装；`fit.*` 无会话、修订号或 fit hash（`scenario.*` 有会话，见 8.2）。
 EOF 正常退出；通知不响应；非空 batch 在一行内处理，全部为通知的 batch 不响应。
-请求 ID 为字符串、数字或 null，原样回显。不提供战斗、脚本或解释方法。
+请求 ID 为字符串、数字或 null，原样回显。不提供脚本或解释方法；战斗方法见 8.2。
 
 | 方法 | named params | result |
 |---|---|---|
@@ -374,6 +375,397 @@ severity 是 warning/error，path 可为 null；物理装配错误仍是正常�
 其他装配问题交给现有 Dogma；意外引擎故障不吞掉。通知的参数/方法错误不响应。
 一行请求例如 `{"jsonrpc":"2.0","id":1,"method":"catalog.search","params":{"query":"Rifter"}}`。
 黄金 JSON 与客户端集成测试位于 `tests/fixtures/fit-eval-v1` 和 Engine.Tests 的 FittingRpcTests。
+
+### 8.2 战斗会话与回放协议 `combat-replay-v1`
+
+GUI（NewFitLabGui）渲染战斗只用本协议的数据，不计算任何战斗规则，也不补算轨迹；
+效果至少覆盖旧 FitLab after-hours 沙盒（three.js 3D 实时沙盒与录像回放）。协议有两个同等的目标：
+能播放（只靠协议数据画出全部画面）和能复现（只靠回放文件的初始输入与命令记录，不重跑脚本，
+在同一引擎版本与完整不可变规则集上重建每一帧、每个事件和哈希）。
+
+相对旧沙盒的取舍：静态信息只发一次（manifest 与 `spawned`），帧里只放动态字段，脚本观察不进回放；
+运动只走帧，不发采样类事件；引擎直接给朝向、按层拆分的抗后伤害和当前热量（旧 SUI-001/005 缺口）；
+手动命令与 `Memory` 逐 tick 进回放；GUI 经 Electron main 直连 `ne serve --stdio`，与 fit-eval-v1 共用进程。
+
+#### 8.2.1 两种用法，同一份数据
+
+1. **实时会话**：
+   - 先 `scenario.open`，再用 `scenario.step` 推进；
+   - 暂停时可以 `scenario.apply` 换脚本或下手动命令。
+
+   对应旧沙盒的播放、单步、暂停到指定时刻、热更新脚本、手动命令。
+2. **回放**：
+   - `scenario.export` 输出 `.nfreplay.jsonl.gz`；
+   - GUI 打开后只读，可以随机跳到任意帧，可以调速、单步。
+
+两种模式由同一个数据源接口驱动：按 tick 号取出 `Frame` 和这一 tick 的 `TickRecord`。
+GUI 用同一套渲染代码。
+
+#### 8.2.2 Host 方法（加在现有 stdio JSON-RPC 上）
+
+| 方法 | 参数 | 结果 |
+|---|---|---|
+| `scenario.open` | `ScenarioInput` | 成功：`{sessionId, manifest, tick:0, frame}`（t=0 帧）。失败：`UNSUPPORTED_MECHANISM` 等错误，见 8.2.3 |
+| `scenario.step` | `{sessionId, opId, expectedRevision, ticks=1, budgetMs=2000}` | `{opId, revision, tick, completed, frames:[Frame], records:[TickRecord]}` |
+| `scenario.apply` | `{sessionId, opId, expectedRevision, owner, source}` 或 `{…, owner, commands:[Command]}` | `{opId, revision, accepted, effectiveTick, diagnostics}` |
+| `scenario.observe` | `{sessionId, owner}` | 该所有者当前的脚本观察和 Memory，供调试面板使用。观察不进回放 |
+| `scenario.frames` | `{sessionId, fromTick, toTick}` | 已完成区间的 `{frames, records}`，与回放文件同一份数据（见 8.2.2.1 末条） |
+| `scenario.cancel` | `{sessionId}` | 请求正在跑的 step 在下一个 tick 边界停下 |
+| `scenario.export` | `{sessionId, path}` | `{bytes, ticks, finalHash}` |
+| `scenario.close` | `{sessionId}` | `{}` |
+
+##### 8.2.2.1 推进语义与重试
+
+- `tick`：会话当前已完成的 tick 数。`open` 之后是 0。
+- `revision`：会话修订号。`open` 之后是 0；每次**被接受**的 `step` 或 `apply` 加 1，被拒绝的不加。
+- 有副作用的请求（`step`、`apply`）都带：
+  - `opId`：客户端生成的唯一操作 ID（UUID）；
+  - `expectedRevision`：客户端认为会话当前的修订号。
+- Host 的处理顺序：
+  1. **幂等重试**：`opId` 已经处理过，原样返回当时的结果，不再执行。Host 为每个会话缓存最近 64 个操作的结果；step 结果里的帧引用会话自己的帧存储，不重复占内存。
+  2. **过期请求**：`expectedRevision` 不等于当前修订号，返回 `REVISION_MISMATCH`，附带当前的 `revision` 和 `tick`，会话不动。
+     - 例：先 apply“攻击 B”（rev 0→1），再 apply“攻击 C”（rev 1→2）。第一条的响应丢了，带 `opId₁` 重试，按第 1 条原样拿回 rev 1 的结果，不会再执行“攻击 B”；如果客户端用新 opId 重发同一内容，`expectedRevision=0` 过期被拒。
+  3. 都通过才执行。
+- 客户端丢了响应时：用同一个 `opId` 重试，就能拿回完整的帧和记录。如果 opId 已经被挤出缓存，用 `scenario.frames` 按 tick 区间取回。
+- `step` 只在 tick 边界停下，不存在半个 tick。
+  - 一个 tick 要么完整执行并记录，要么完全没有执行。
+- `ticks`：本次最多推进的 tick 数，范围 1 到 3600。
+- `budgetMs`：本次推进的墙钟预算。
+  - 预算用完时，在当前 tick 结束后停下，返回 `completed:false`。已经完成的帧照常返回，不算错误。
+  - 收到 `scenario.cancel` 时同样处理。
+  - 至少完成 1 个 tick 才检查预算和取消，保证每次调用都有进展。
+- 结果里的 `tick` 是实际推进到的位置，`frames` 和 `records` 一一对应：第 i 项对应第 `tick - len + 1 + i` 个 tick。
+- 会话在内存中保留全部已完成的帧和记录，直到 `close`。`scenario.frames` 和 `export` 读的都是这一份数据。
+
+##### 8.2.2.1a 录制预算
+
+- 每个会话有累计录制预算 `recordBudgetBytes`，作为规则集参数，默认 512 MB。
+  - 统计口径：所有要进回放的数据，按未压缩的规范化 JSON 字节数计。包括 header（manifest、原始 input、规则集、代码表）、t=0 帧、之后的帧（含事件和 `activeEffects`）、`TickRecord`（命令、日志、Memory 的 `set` 全文）、检查点和 footer。
+  - `recordBytes` 包含已录制数据与已接受但待写入的非 tick 数据预留量；footer 的空间在 open 时预留。
+    初始脚本同时出现在原始 input 和代码表时，两处字节都计入；代码表按哈希去重，只计一次每个表项。
+  - 操作结果缓存只引用会话已有的数据，不重复计数。
+- 非 tick 数据在准入时检查并预留，不等到下一次 step：
+  - `open` 在创建会话前核算完整初始 header（含全部初始代码包）、t=0 帧和 footer 预留量。
+    总量达到或超过预算时返回 `RECORD_BUDGET_EXHAUSTED`，不创建会话、不占工作线程或会话名额。
+  - `apply` 在接受前核算新增代码表项及待写入的 `scriptReplaced` 记录（手动命令同样预留）。
+    新增后的总量必须小于预算；已存在的 bundle 不重复计代码表字节，但仍计新增替换记录。
+  - 不满足时返回 `RECORD_BUDGET_EXHAUSTED`，附当前用量、预算和本次所需增量；不保留被拒的代码包或命令，
+    不改 tick、revision、Memory、当前或待生效脚本、待提交命令、代码表或已有记录。缓存拒绝结果不保留 source 全文。
+    拒绝不把仍有余额的会话置为耗尽；客户端可用新 opId 提交更小的输入，或继续 step。
+  - 接受与预留在同一会话内原子提交；逐 tick 写入已预留的数据时不重复计数。
+    因此两次 step 之间反复 apply 也不能无限保留代码或待写记录。
+- 每个 tick 完成并记录之后检查：累计量达到或超过预算，step 就在这个 tick 边界停下。
+  - 只有完整 tick 的新增数据允许超出预算，最多超出一个 tick 的量；初始数据和 apply 没有超额特权。
+    这样不需要回滚，记录始终完整。
+  - 返回 `completed:false, stopReason:"RECORD_BUDGET"`，同时返回当前的用量。
+  - 耗尽后同一会话的新 `step`、`apply` 都返回 `RECORD_BUDGET_EXHAUSTED`（已完成 opId 的缓存重试仍按 8.2.2.1）；`frames`、`export`、`observe`、`close` 照常可用。
+  - 不静默丢弃、不抽样、不截断任何记录。
+- 每次 step 的结果都带 `recordBytes` 和 `recordBudgetBytes`，GUI 可以在接近上限时提示用户导出。
+- Memory 的累计量也在这个预算里。例：10 个所有者每 tick 都写 2 MB，大约 25 个 tick 就会耗尽预算。这是脚本自己的选择，回放记录不替它省空间。
+- 体积目标（8.2.5）只针对基准负载：100 舰 C1–C8 混战，无脚本（R1 验收跑 300 s，按比例外推到一小时）。它是性能验收，不是对任意场景的承诺。
+- 进程崩溃或 stdio 断开时，会话丢失。客户端重新 `open`，或者从已导出的回放恢复。v1 不做断点续跑。
+
+##### 8.2.2.2 调度
+
+- 现在的 stdio Host 是单线程串行处理请求的，v1 改成：
+  - 每个战斗会话一个专用工作线程，会话之间互不阻塞；
+  - `fit.*`、`catalog.*`、`engine.info` 在主读取线程上直接处理，不排在战斗请求后面。
+- 响应可以乱序返回，GUI 按 JSON-RPC 的 `id` 对应请求。现在 GUI 的 transport 已经按 id 关联。
+- 同一会话的请求严格串行：上一个 `step` 还没返回时，再发 `step` 或 `apply`，返回 `SESSION_BUSY`（同一 `opId` 的重试也返回 `SESSION_BUSY`，等完成后再重试即可拿到结果）。`cancel`、`observe`、`frames`、`close` 除外。
+  - 跑着的 step 期间 `observe` 返回的是上一个已完成 tick 的状态。
+  - `close` 与 step 完成在会话内串行裁定：close 先被接受时，会话进入 closing，并请求按 8.2.2.1
+    在下一个完整 tick 边界取消。不得中断半个 tick，也不得在工作线程仍写记录时释放状态。
+  - 在途 step 仍返回正常 JSON-RPC 结果与全部已完成帧、记录；被 close 提前停止时 `completed:false`。
+    若 step 已先完成，保留它原本的结果，close 不改写结果或 revision。
+  - 工作线程结束该 step、完成记录并交出不可变响应数据后，close 才能等待线程退出、释放会话状态与名额。
+    响应数据由 transport 持有至发送完毕，step 响应必须先于该 close 的 `{}` 响应，不因 close 而丢失。
+  - closing 时新请求返回 `SESSION_CLOSING`，重复 close 等待同一次关闭并返回 `{}`；已接受请求的响应不丢弃。
+    关闭后请求返回 `SESSION_NOT_FOUND`。需要保留回放时，客户端应先 cancel、等待 step、export，再 close。
+  - close 的等待不阻塞主读取线程；其他会话、`fit.*`、`catalog.*`、`engine.info` 仍可继续响应。
+- 会话上限：最多 4 个并发会话，作为规则集参数。
+
+##### 8.2.2.3 `apply` 的生效
+
+- 只能在两次 step 之间调用。生效时刻 `effectiveTick = tick + 1`，在下一个 tick 开始、脚本执行之后提交给 World。
+- 手动命令和脚本意图在同一 tick 提交时，顺序固定：
+  1. 按所有者 ID 排序；
+  2. 同一所有者内，先脚本意图，后手动命令；
+  3. 同类命令按提交顺序。
+- 换脚本：先按 8.2.2.1a 准入代码包并预留记录空间；成功后 `source` 在下一个 tick 起生效，`Memory` 保留。替换本身作为 `scriptReplaced` 记录写进 `TickRecord`，带上新代码包的哈希。代码全文放进回放文件的代码表，见 8.2.8。
+
+#### 8.2.3 `ScenarioInput` 与准入
+
+```jsonc
+{
+  "ruleSetId": "sha256:…",
+  "seed": 20261011,
+  "durationSeconds": 300,
+  "teams": [{"id": "red", "name": "红", "color": "#c44"}],
+  "ships": [{
+    "id": "r1", "team": "red", "name": "Rifter 1",
+    "fit": { /* 与 fit-eval-v1 的 fit.evaluate 参数完全相同 */ },
+    "position": [0, 0, 0], "velocity": [0, 0, 0],      // 米、米/秒
+    "shield": 1, "armor": 1, "hull": 1, "capacitor": 1,  // 初始比例
+    "supplies": {"high:0": {"loaded": 120, "reserve": 2400}}
+  }],
+  "scripts": {"red": {"main.js": "module.exports.loop = function () {}"}},
+  "commands": [{"tick": 1, "owner": "red", "command": { /* Command */ }}]   // 预排的手动命令
+}
+```
+
+- `ruleSetId` 绑定第 7 节的完整不可变规则集（见 8.2.4）。可省略以选择 Host 的默认规则集，
+  但 open 必须先解析并固定其身份；manifest 始终返回实际身份，会话内不得变更。未知或不兼容身份拒绝启动。
+- 配装复用 fit-eval-v1 的 `FitInput`：GUI 里已经配好的装配直接拖进战场。
+- 场景最多 100 舰，和 C11 的性能目标对齐。
+- 准入分两类，不能混用：
+  1. **不支持的战斗机制**：会改变战斗结果的东西战斗引擎还没实现。按**实际生效的效果**判断，不按模块整体判断。`open` 直接拒绝启动，返回 `UNSUPPORTED_MECHANISM`，附 `[{path, typeId, effectId, reason}]`，比如 `r1/high:2 effect 6476 未实现`。
+     - 判断依据是 S1 的 `effects-coverage.json` 和战斗规则清单。
+     - 例外：属性作用已在 Dogma 层生效、对战斗没有额外运行时行为的被动效果，算作已支持。
+  2. **缺少的显示字段**：模拟正确，但协议里某个显示值这一版拿不到（比如某类模块的过热值）。
+     - 照常运行，在 manifest 的 `missingFields` 里登记 `{field, scope, reason}`。
+     - 帧里这个字段写 `null`，绝不填 0 冒充有效值。GUI 遇到 `null` 显示"—"。
+- 降级为离线：用 `"allowOfflineUnsupported": true` 显式开启，默认关闭。
+  - 开启后，含未实现效果的模块先改为离线状态，再按离线状态**重新做一遍准入检查**。
+  - 只有离线时仍会生效的全部效果都已经实现，才能启动。这包括被动效果，以及离线时依然存在的负面效果，比如装甲板的速度惩罚。否则照样返回 `UNSUPPORTED_MECHANISM`，并注明"离线后仍生效"。
+  - 被降级的模块列进 `manifest.degraded`，带原因，GUI 在界面上明确标出。
+  - 运行中，手动命令或脚本试图把降级模块改为在线、激活或过载时，World 拒绝，返回 `commandRejected`，原因是 `UNSUPPORTED_MECHANISM`，并写进命令记录。模块保持离线。
+
+#### 8.2.4 Manifest（每个会话一份，只发一次）
+
+```jsonc
+{
+  "schemaVersion": "combat-replay-v1", "engineVersion": "…", "dataBuild": 3503375,
+  "ruleSetId": "sha256:…",
+  "seed": 20261011, "tickUs": 1000000, "teams": [ … ],
+  "entities": [ EntityInfo ],      // 初始实体；之后出现的实体用 spawned 事件补充
+  "missingFields": [], "degraded": []
+}
+```
+
+`ruleSetId` 是完整规则集数据包规范化 JSON（规范形式见 8.2.8）的 SHA-256 内容身份，不是可变名称或版本别名。
+数据包包含自身格式版本、`dataBuild` 与静态库来源 SHA-256、全部机制参数（含 `tickUs`、服务/库存策略、
+脚本配额与录制/会话限制）及完整静态/运行期覆盖项与策略版本。省略的默认参数必须先展开；
+任何参数或覆盖项变化都产生新身份，即使 `engineVersion`、`dataBuild` 相同。open 固定数据包直到 close。
+header 保存这份完整数据包；复现只使用与该身份内容一致且当前引擎支持的数据包，不能回退到当前默认规则集。
+
+`EntityInfo`：
+
+```jsonc
+{
+  "id": "r1", "kind": "ship", "team": "red", "ownerId": null, "parentId": null,
+  "typeId": 587, "groupId": 25, "name": "Rifter 1", "radius": 31,
+  "base": {"shield": 0, "armor": 0, "hull": 0, "capacitor": 0,
+           "maxSpeed": 0, "signatureRadius": 0, "lockRange": 0, "scanResolution": 0},
+  "modules": [{"path": "high:0", "typeId": 2873, "rack": "high"}]
+}
+```
+
+- `kind` 可以是 `ship | drone | fighter | missile | bomb`。
+- `ownerId` 和 `parentId` 用于子实体：无人机、导弹指向发射它的舰船，`parentId` 还要指明来源模块路径（比如 `r1/high:0`）。
+- `base` 是装配后、不受任何外部效果和运行时状态影响的基础值，用 fit-eval-v1 同一套 Dogma 计算。帧里的当前值可以和它不同。
+- 实体 ID 在整个会话内唯一，不会复用。实体消失后它的 ID 也不会再分配给别的实体。
+  - ID 由引擎按创建顺序确定性地分配，所以重跑得到相同的 ID。
+
+#### 8.2.5 Frame：每个 tick 一帧，独立可解释
+
+规则：**每一帧都是这个时刻完整的动态快照**。
+
+- GUI 只读这一帧，加上 manifest 和截至此刻的 `spawned` 信息，就能画出这一时刻的画面，不依赖之前播放过哪些帧。
+  - 所以随机跳转进度条，画面和顺序播放到这一帧一致。
+- 帧里的字段没有"省略即沿用上一帧"的语义。
+  - 所有动态字段每帧都写全。
+  - 唯一例外是 `cur`（8.2.5.1），规则是"省略即等于 `base`"，和之前的帧无关。
+
+```jsonc
+{
+  "tick": 12, "timeUs": 12000000, "hash": "…",
+  "entities": [{
+    "id": "r1",
+    "pos": [0, 0, 0], "vel": [0, 0, 0], "heading": [1, 0, 0],
+    "hp": [0, 0, 0], "cap": 0, "state": "alive",          // alive | destroyed | docked | recalled
+    "nav": {"mode": "orbit", "targetId": "b2", "distance": 900, "speedFraction": 1},
+    "locks": [{"targetId": "b2", "state": "locked"},
+              {"targetId": "b3", "state": "locking", "startUs": 0, "completeUs": 0}],
+    "modules": [{
+      "path": "high:0", "state": "active",                // offline | online | active | overload
+      "targetId": "b2",
+      "cycleStartUs": 0, "cycleUs": 0,                    // 当前周期，已含过载、过热影响
+      "chargeTypeId": 21894, "charges": 0,
+      "reload": null,                                     // 或 {"startUs": 0, "endUs": 0, "chargeTypeId": 0}
+      "heat": 0, "damaged": 0,                            // 模块热损伤比例
+      "blocked": null                                     // 或 激活失败原因码
+    }],
+    "heat": {"high": 0, "mid": 0, "low": 0},
+    "cur": {"maxSpeed": 0}                                // 只写和 base 不同的属性
+  }],
+  "activeEffects": [{
+    "effectId": "fx-88", "channel": "web",                // web/scram/neut/nos/ecm/damp/paint/disrupt/remoteRepair/…
+    "sourceId": "b2", "module": "mid:1", "targetId": "r1",
+    "startUs": 0, "cycleStartUs": 0, "cycleUs": 0, "endUs": null,
+    "magnitude": {"maxSpeed": -0.6}                       // 该实例对目标属性的贡献，按引擎实际应用的口径
+  }],
+  "events": [ Event ]
+}
+```
+
+- `entities` 包含这一时刻存在的所有实体：舰船、无人机、战斗机、导弹、炸弹。
+- 已经被摧毁的舰船保留 `state:"destroyed"`，直到场景结束，便于显示残骸和战报。
+- `activeEffects` 列出这一时刻所有生效中的持续效果实例：一个模块对一个目标就是一个实例。
+  - 多个来源同时作用于同一目标时，每个来源各占一条。
+  - GUI 画持续效果光束、目标身上的电子战图标，都只读这个列表。
+  - `cur` 是所有实例叠加之后的结果（含堆叠惩罚）；`magnitude` 只用于提示框说明各来源的贡献，不要求 GUI 自己叠加出 `cur`。
+  - 实例 `effectId` 在会话内唯一，和 `effectStarted`/`effectEnded` 事件里的 `effectId` 对应。
+- 导弹、无人机这类子实体消失后不再出现。它们的出现和消失由事件确定，见 8.2.6。
+
+##### 8.2.5.1 `cur`：当前属性
+
+- `cur` 里出现的属性就是当前值；没出现的属性等于 manifest 或 `spawned` 里的 `base`。
+- 这条规则和上一帧无关。网子解除的那一帧起，`cur` 里不再有 `maxSpeed`，GUI 就显示基础速度。
+- 覆盖范围：所有会在战斗中变化、并且 GUI 要显示的属性，不只是外部效果造成的。
+  - v1 至少包括 `maxSpeed`、`signatureRadius`、`lockRange`、`scanResolution`，以及护盾、装甲、结构、电容的上限，和各层抗性。
+  - 抗性会被模块激活改变，比如加固模块、自适应装甲。
+- 模块层面会变的值直接写在 `modules` 里：周期、弹药类型和数量、装填、热量。
+- 新增属性只能往 `cur` 的可选键里加，GUI 不认识的键忽略。
+
+##### 8.2.5.2 插值
+
+- 位置：GUI 在相邻两帧之间按位置和速度做三次 Hermite 插值，比旧版的线性插值更贴合环绕轨迹。
+- 循环进度、锁定倒计时、装填进度：用 `*Us` 锚点在显示时刻计算。
+- tick 内发生的离散事件用自己的 `timeUs` 精确定位，见 8.2.6。
+
+体积目标（只针对基准负载：100 舰 C1–C8 混战，无脚本，见 8.2.2.1a）：帧去掉 events 后不超过 60 KB，gzip 后一小时（3600 帧）不超过 40 MB。超了就在 v2 引入关键帧加增量，v1 不做。任意场景的上限由 8.2.2.1a 的录制预算保证，不由这个目标保证。
+
+#### 8.2.6 Event：离散事件，带精确时间和位置
+
+公共字段：`{seq, timeUs, kind, sourceId, targetId, module}`。
+
+- `seq` 在整个会话内严格递增。
+- `timeUs` 是事件发生的精确时刻，可以落在两帧之间。
+- 每个 tick 的事件放在这一 tick 结束时的帧里，按 `seq` 排序。
+
+##### 8.2.6.1 实体生命周期（必须发，GUI 靠它们画两帧之间出生和消失的实体）
+
+| kind | 附加字段 |
+|---|---|
+| `spawned` | `entity: EntityInfo`，以及出生时的 `pos, vel, heading` |
+| `despawned` | `entityId, reason: impact/expired/destroyed/recalled/docked, pos` |
+
+- 每个不在 manifest 里的实体，在出现的那一 tick 一定有 `spawned` 事件。
+- 每个消失的子实体，在消失的那一 tick 一定有 `despawned` 事件。
+- 即使一枚导弹在一个 tick 内完成发射、飞行、命中，没有出现在任何帧里，这两个事件也照发，带发射点和命中点。
+  - GUI 用这两个点和各自的时间画出轨迹和爆炸，不需要补算。
+
+##### 8.2.6.2 战斗事件
+
+| kind | 附加字段 | GUI 用途 |
+|---|---|---|
+| `turretShot` | `origin, impact`（世界坐标），`hitQuality, wrecking, miss, damage{em, th, ki, ex}, applied{shield, armor, hull}` | 炮塔光束、命中或落空、伤害数字（抗后） |
+| `missileLaunched` | `projectileId, origin` | 发射闪光 |
+| `missileImpact` | `projectileId, pos, damage, applied` | 爆炸球、伤害数字 |
+| `droneHit` | 同 `turretShot` | |
+| `energy` | `channel: neut/nos/transfer, amount, origin, impact` | 能量光束 |
+| `repair` | `layer, amount, origin, impact` | 维修光束、维修数字 |
+| `lockStarted` / `lockCompleted` / `lockLost` | `reason` | 锁定框、倒计时 |
+| `effectStarted` / `effectEnded` | `effectId, channel, reason` | 战报和起止动画；画面上的持续光束以帧里的 `activeEffects` 为准 |
+| `activated` / `deactivated` / `activationFailed` | `reason` | 模块环、失败提示 |
+| `reloadStarted` / `reloadCompleted` / `ammoConsumed` | `chargeTypeId, quantity` | 弹药数 |
+| `destroyed` | `killerId, pos` | 爆炸、战报 |
+| `commandApplied` / `commandRejected` | `commandSeq, reason` | 脚本调试；对应 8.2.7 的命令记录 |
+| `docked` / `undocked` / `resupplied` | C9 的字段 | C9 完成后加 |
+
+规则：
+
+- `origin` 和 `impact` 由引擎给出。`origin` 是武器挂点，`impact` 是命中点，落空时是落空点。GUI 不推算。
+- 战报按 `[timeUs, kind, sourceId, targetId]` 合并 `amount`，这和旧版 `combat-messages.js` 的做法相同。
+- 新机制只加新的 `kind`，不改已有字段；`schemaVersion` 不变。GUI 不认识的 `kind` 跳过。
+
+#### 8.2.7 TickRecord：每个 tick 的输入记录（复现的依据）
+
+```jsonc
+{
+  "tick": 12,
+  "commands": [{
+    "commandSeq": 431, "owner": "red", "source": "script",   // script | manual | input
+    "order": 0, "command": { /* Command */ }
+  }],
+  "scripts": [{
+    "owner": "red", "cpuUsed": 3.2, "cpuLimit": 20, "bucket": 9800,
+    "logs": ["…"], "fault": null,
+    "memory": {"op": "set", "value": "…"}          // 或 {"op": "keep"}
+  }],
+  "scriptReplaced": [{"owner": "red", "bundleHash": "sha256:…"}]
+}
+```
+
+##### 8.2.7.1 命令
+
+- `commands` 是这一 tick 实际提交给 World 的全部命令，按执行顺序排列。
+  - 来源包括：脚本意图、`apply` 的手动命令、`ScenarioInput.commands` 里预排的命令。
+- 复现时，World 只消费这份命令记录，不重跑脚本，也不重读 `apply`，得到的每帧 `hash` 必须一致。
+- 被 World 拒绝的命令也记录，并对应一个 `commandRejected` 事件。复现时，它们同样被拒绝。
+- 记录粒度沿用第 7.1 节的规定："意图流只记录状态变化"。重复声明在 Scripting 层就已经过滤掉，不进这份记录。
+
+##### 8.2.7.2 Memory
+
+这一版选择保留历史脚本调试能力，和现有第 7.1 节的"意图流和 `Memory` 每 tick 随回放保存"一致：
+
+- `memory.op = "set"`：本 tick 提交了新的 `RawMemory`，`value` 是全文。
+- `memory.op = "keep"`：本 tick 没有变化。
+- GUI 跳到任意 tick 时，往前找最近一次 `set`，就得到当时的 `Memory`。
+- 体积控制：
+  - 单个所有者的 `RawMemory` 上限沿用第 7.1 节（2 MB）。
+  - 回放文件每 300 个 tick 写一个包含所有所有者 Memory 全文的检查点行，见 8.2.8，保证查找有上界。
+- 复现战斗不需要 Memory，因为命令记录已经足够。保存 Memory 只是为了调试面板能看到当时的状态。
+
+#### 8.2.8 回放文件 `.nfreplay.jsonl.gz`
+
+文件是 gzip 压缩的 JSON Lines，每行一个对象，用 `type` 区分，按以下顺序排列：
+
+1. 第 1 行：`{"type": "header", "manifest": …, "ruleSet": …, "input": ScenarioInput, "bundles": {"sha256:…": {"main.js": "…"}}}`
+   - `input` 是 `open` 时的原始输入。
+   - `ruleSet` 是 open 固定的完整不可变数据包，其内容哈希必须等于 `manifest.ruleSetId`；input 显式指定身份时也必须相同。
+     input 省略身份时，复现仍选择 header 的规则集，不重新解析 Host 默认值。
+   - `bundles` 收录初始脚本和每次已接受的 `apply` 代码包（包括尚未 step 的替换），按哈希索引。
+     这些数据在准入时就按 8.2.2.1a 计费；拒绝的代码包不进表，已记录的旧包不因替换或预算拒绝而删除。
+2. 第 2 行：`{"type": "tick", "tick": 0, "frame": Frame, "record": null}`
+   - 这是 `open` 返回的 t=0 帧，没有输入记录。
+3. 之后每个 tick 一行：`{"type": "tick", "tick": n, "frame": Frame, "record": TickRecord}`，n 从 1 开始连续递增，不能跳号。
+4. 每 300 个 tick 后插入一行：`{"type": "checkpoint", "tick": n, "memory": {"red": "…"}}`
+   - 记录每个所有者在 tick n 结束时的 `RawMemory` 全文。
+5. 最后一行：`{"type": "footer", "ticks": N, "finalHash": "…", "completed": true}`
+   - 会话没跑到 `durationSeconds` 就导出时，`completed: false`。
+
+导出规则：
+
+- 一次 `step` 返回多帧时，导出时按 tick 拆成多行。行的边界只由 tick 决定，和 step 的调用方式无关。
+- 确定性承诺分两档：
+  1. **无脚本会话**（R1 的范围，命令只来自 `input` 和 `manual`）：同一输入、同样的手动命令落在同样的 tick，无论分几次 step 跑，导出文件逐字节相同。
+  2. **含脚本会话**：不承诺重新执行脚本得到相同文件。`cpuUsed`、`bucket` 是墙钟测量值，会随机器负载波动；脚本又可能根据 CPU 用量改变决定。这一点和第 7.1 节的现有规定一致。
+     - 含脚本会话承诺的是：**录制下来的回放**，按其命令记录重放，帧、事件和哈希全部一致（见下面的校验）。
+
+校验（`ne replay verify <file>`，CI 也调用它）：
+
+1. 结构：
+   - header、t=0 行、连续 tick 行、footer 都齐全；
+   - `timeUs = tick × tickUs`；
+   - 所有实体坐标都是有限值；
+   - 每个非 manifest 实体都有 `spawned`，每个消失的子实体都有 `despawned`。
+2. 规则集与版本（建立世界之前）：
+   - 核对 `engineVersion`、`dataBuild`，并核对 header 数据包内容哈希、`manifest.ruleSetId`、input 的显式身份。
+   - 验证当前引擎与静态库支持这份完整数据包，按它加载全部机制参数和覆盖项；不能只比较引擎/SDE 版本。
+   - 任一身份、内容或兼容性不符就报 `VERSION_MISMATCH`，定位 `header` 及 JSON 路径，不硬跑、不用默认参数替代。
+3. 复现：
+   - 用 header 里的 `input` 与已验证的规则集建立世界，逐 tick 只喂 `record.commands`，不运行脚本；
+   - 世界哈希检查：每帧的 `hash` 和 footer 的 `finalHash` 必须全部一致；
+   - **输出内容检查**：重放时重新生成每个 tick 的 `Frame`（含 `events`、`activeEffects`），按规范化 JSON（键排序；数值一律用 IEEE double 的最短往返表示，Host 序列化时就这样写，不做舍入）与文件中的内容逐项比较，必须完全相同。
+     - 世界哈希只能证明模拟状态一致；护盾值、命中位置、伤害事件这些输出由投影代码生成，可能单独出错，只有逐项比较能发现。
+     - `record` 里的命令也要一致；`scripts` 里的 CPU、日志、Memory 是录制时的诊断数据，不参与比较。
+   - **manifest 检查**：用 `input` 与已验证的规则集重新生成 manifest，和文件里的 manifest 比较：
+     - 引擎决定的字段必须完全相同：`schemaVersion`、`engineVersion`、`dataBuild`、`ruleSetId`、`tickUs`、实体的 `kind/typeId/groupId/radius/base/modules`、`missingFields`、`degraded`。
+     - 用户提供的字段必须和 `input` 里的一致：`id`、`team`、`name`、`seed`、`teams`（名称、颜色）。
+     - `spawned` 事件里的 `EntityInfo` 属于 Frame，已经包含在上面的输出内容检查里。
+   - footer 的 `ticks`、`completed` 必须和实际行数、是否跑到 `durationSeconds` 一致。
+   - 不一致时报告第一个不同的 tick（manifest 记为 `header`）和 JSON 路径。
 
 ## 9. 比对框架与案例库
 
@@ -447,7 +839,7 @@ Admission 的静态配装替换与通用、战斗准入迁移均已完成。
 旧引擎采集脚本、仓库清理与归档、GitHub 仓库推送与自托管 runner。
 
 以上已完成。之后由 coordinator 主跑：有 `ready` issue 先做；没有时从下面未完成的项里拆 1–3 个有边界的
-issue（写明完成标志的哪一部分）。阶段 1 收尾和阶段 2 并行；阶段 2 内按顺序，前一项完成标志达成后再开下一项。
+issue（写明完成标志的哪一部分）。阶段 1 收尾和阶段 2 并行；阶段 2 内按顺序，前一项完成标志达成后再开下一项；例外：R1 不依赖 C9，可以和 C9 并行，但须在 C10 之前完成。
 
 阶段 1 收尾（静态配装）：
 
@@ -484,8 +876,9 @@ C1 的单船打靶、双船对射、维修对抗已有真实旧引擎参考，�
 | C6 | 电容战：中和、吸取、注入 | 场景通过 |
 | C7 | 电子战：ECM、阻尼、干扰、扰断、网子、标记 | 每类至少一个场景通过 |
 | C8 | 远程维修与远程电容 | 后勤场景通过 |
-| C9 | 停靠出站、补给弹药与换弹 | 场景通过 |
-| C10 | 脚本运行环境与 Screeps 风格 API（第 7.1 节） | 示例脚本（锁定最近敌舰、接近、开火、`Memory` 记目标）经 CLI 和 MCP 跑通；按记录的意图流回放得到相同哈希；死循环脚本在 `tickLimit` 处中止且 tick 正常完成；同一 CPU 基准脚本在两台机器上的 `getUsed()` 相差不超过 20%；满负载基准（10 个所有者用满 `limit`，以及一个打满单 tick 上限）在参考机上 tick 墙钟不超过 1 s |
+| C9 | 停靠出站、补给弹药与换弹 | 场景通过；停靠、出站、补给事件补进 8.2.6.2 |
+| R1 | 战斗会话与回放（8.2）：`scenario.*` 方法和 combat-replay-v1 输出，只用已实现的 C1–C8 机制，不含脚本，命令只来自 `input` 和 `manual`；`ne replay verify` | (1) 现有 C1–C8 战斗案例都能经 `open`+`step` 跑完并通过 `ne replay verify`；非默认规则集也按 header 身份复现，不受 Host 默认值变更影响；(2) 暂停后手动换目标再继续，导出的回放通过校验（世界哈希与输出内容都一致）；(3) 无脚本场景分 1 次和分 300 次 step，导出文件逐字节相同；(4) 同一 `opId` 重试 step/apply 拿回原结果、不重复执行，旧修订号的 apply 被拒，丢失响应后用 `opId` 或 `scenario.frames` 补回的帧与原帧相同；(5) 跳到任意 tick 的 `activeEffects` 与顺序推进一致，多来源网子各占一条；(6) 分别篡改回放中的护盾值、命中位置、manifest 的 `typeId` 和 `base` 值，`ne replay verify` 都报出位置和路径；同引擎/SDE 版本下篡改规则集身份、机制参数或覆盖项，在建世界前报 `VERSION_MISMATCH` 与 header 路径；(7) 初始数据超预算的 open 不创建会话；录制预算调小后耗尽，step 在 tick 边界停下返回 `RECORD_BUDGET`，导出的回放通过校验且无记录丢失；(8) 离线后仍有未实现被动效果的模块开启降级后照样被拒，合法降级的模块运行中被激活时命令被拒并进命令记录；(9) 含未实现机制的场景被拒并给出路径；(10) 跑长 step 时 close 按 8.2.2.2 取消并等待完整 tick，在途 step 响应完整且先于 close 响应，线程结束后才释放名额；其他会话及 `fit.evaluate` 延迟不受影响；(11) 100 舰 300 s 基准负载满足 8.2.5 体积目标 |
+| C10 | 脚本运行环境与 Screeps 风格 API（第 7.1 节） | 示例脚本（锁定最近敌舰、接近、开火、`Memory` 记目标）经 CLI 和 MCP 跑通；经 `scenario.*` 跑通并导出回放，该回放通过 `ne replay verify`（不运行脚本，世界哈希与输出内容一致，不要求重新执行脚本得到相同文件）；初始脚本使 open 达到预算时原子拒绝且不占会话名额；不 step 而重复 apply 不同代码包或同包替换，新增包与替换记录在准入时计费，超预算拒绝不保留 source、不改变 tick/revision/Memory/已接受脚本或记录，拒绝后导出的既有回放仍完整且通过校验；死循环脚本在 `tickLimit` 处中止且 tick 正常完成；同一 CPU 基准脚本在两台机器上的 `getUsed()` 相差不超过 20%；满负载基准（10 个所有者用满 `limit`，以及一个打满单 tick 上限）在参考机上 tick 墙钟不超过 1 s |
 | C11 | 性能：100 舰混合达到第 1 节目标 | 现有 CI 基准的 `mixed`（100 舰）单项结果达标（第 1、8 节） |
 | C12 | 打开 `Capabilities.CombatAvailable` | C1–C11 完成 |
 
