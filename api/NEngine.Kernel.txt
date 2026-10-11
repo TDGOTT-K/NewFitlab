@@ -325,6 +325,7 @@ type NEngine.Kernel.Attributes.AttributeState : System.Object [] Public, Sealed,
   Property Boolean HasPendingChanges
   Method Boolean IsDynamicAlive(NEngine.Kernel.Attributes.DynamicModifierHandle) Public, HideBySig handle:None:required
   Method Boolean get_HasPendingChanges() Public, HideBySig, SpecialName
+  Method Double DynamicMagnitude(NEngine.Kernel.Attributes.DynamicModifierHandle) Public, HideBySig handle:None:required
   Method Double Get(Int32) Public, HideBySig slot:None:required
   Method Int32 FirstFault(System.ReadOnlySpan`1[System.Int32]) Public, HideBySig slots:None:required
   Property Int64 RecomputeCount
@@ -345,6 +346,7 @@ type NEngine.Kernel.Attributes.AttributeState : System.Object [] Public, Sealed,
 type NEngine.Kernel.Attributes.AttributeState+Snapshot : System.Object [] NestedPublic, Sealed, BeforeFieldInit
 type NEngine.Kernel.Attributes.AttributeTableWriter : System.Object [] Public, Sealed, BeforeFieldInit
   Method Boolean IsDynamicAlive(NEngine.Kernel.Runtime.EntityId, NEngine.Kernel.Attributes.DynamicModifierHandle) Public, HideBySig entity:None:required;handle:None:required
+  Method Double DynamicMagnitude(NEngine.Kernel.Runtime.EntityId, NEngine.Kernel.Attributes.DynamicModifierHandle) Public, HideBySig entity:None:required;handle:None:required
   Method Double Get(NEngine.Kernel.Runtime.EntityId, Int32) Public, HideBySig entity:None:required;slot:None:required
   Method NEngine.Kernel.Attributes.AttributeFault FaultOf(NEngine.Kernel.Runtime.EntityId, Int32) Public, HideBySig entity:None:required;slot:None:required
   Method NEngine.Kernel.Attributes.DynamicModifierHandle AddDynamic(NEngine.Kernel.Runtime.EntityId, Int32, System.String, NEngine.Kernel.Attributes.ModifierOperation, Boolean, Int32, Double) Public, HideBySig entity:None:required;slot:None:required;id:None:required;operation:None:required;penaltyEligible:None:required;penaltyGroup:None:required;value:None:required
@@ -436,6 +438,7 @@ type NEngine.Kernel.Attributes.FormulaOp : System.Enum [System.IComparable,Syste
   Field NEngine.Kernel.Attributes.FormulaOp Slot Public, Static, Literal, HasDefault = 1
 type NEngine.Kernel.Attributes.IAttributeView :  [] Public, ClassSemanticsMask, Abstract, BeforeFieldInit
   Method Boolean GetGuard(NEngine.Kernel.Runtime.EntityId, Int32) Public, Virtual, HideBySig, VtableLayoutMask, Abstract entity:None:required;guard:None:required
+  Method Double DynamicMagnitude(NEngine.Kernel.Runtime.EntityId, NEngine.Kernel.Attributes.DynamicModifierHandle) Public, Virtual, HideBySig, VtableLayoutMask, Abstract entity:None:required;handle:None:required
   Method Double Get(NEngine.Kernel.Runtime.EntityId, Int32) Public, Virtual, HideBySig, VtableLayoutMask, Abstract entity:None:required;slot:None:required
   Method NEngine.Kernel.Attributes.AttributeFault FaultOf(NEngine.Kernel.Runtime.EntityId, Int32) Public, Virtual, HideBySig, VtableLayoutMask, Abstract entity:None:required;slot:None:required
 type NEngine.Kernel.Attributes.ModifierOperation : System.Enum [System.IComparable,System.IConvertible,System.IFormattable,System.ISpanFormattable] Public, Sealed

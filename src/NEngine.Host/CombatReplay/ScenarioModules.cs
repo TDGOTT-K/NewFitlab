@@ -120,6 +120,8 @@ internal static class ScenarioModules
         Dictionary<string, CompiledFit> fits)
     {
         var failures = new List<MechanismDiagnostic>();
+        var disruptors = ships.SelectMany(s => s.Modules).Where(m => m.Kind == ModuleKind.TrackingDisruption)
+            .GroupBy(m => m.Target!).ToDictionary(g => g.Key, g => g.Count());
         for (var s = 0; s < ships.Count; s++)
         {
             var ship = ships[s];
@@ -148,6 +150,8 @@ internal static class ScenarioModules
                 if (module.Kind == ModuleKind.Ecm)
                     rejected |= Enumerable.Range(208, 4).Count(a => hull[a] > 0) != 1
                         || hull[2253] is < 0 or > 1;
+                var sharedDisruption = module.Kind == ModuleKind.TrackingDisruption && disruptors[module.Target] > 1;
+                rejected |= sharedDisruption;
                 rejected |= module.Kind == ModuleKind.Nos &&
                     fits[ship.Id].Evaluate().Items[module.Id].GetValueOrDefault(1945) != 0;
                 rejected |= module.Kind is ModuleKind.RemoteRepair or ModuleKind.RemoteCapacitor
@@ -161,7 +165,8 @@ internal static class ScenarioModules
                 if (rejected)
                 {
                     if (module.Active) failures.Add(new(ship.Id + "/" + item.Path, item.TypeId, effect,
-                        "receiver/range outside C1-C8 coverage"));
+                        sharedDisruption ? "multiple tracking disruptors outside C1-C8 coverage"
+                            : "receiver/range outside C1-C8 coverage"));
                 }
                 else admitted.Add(module);
             }
