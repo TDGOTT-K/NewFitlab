@@ -172,8 +172,8 @@ def capture(case_path, args, cli, dotnet, env, work, generator, source_tables):
     fit["skills"] = profiles.expand(case["skills"], skills)
     if fit["shipTypeId"] in args.tactical_modes:
         fit["tacticalModeTypeId"] = args.tactical_modes[fit["shipTypeId"]]
-    if args.cargo_capacity:
-        # The frozen fitted-capacity readout requires an inventory request; no stock is needed.
+    if args.cargo_capacity and fit.get("inventory") is None:
+        # Request the fitted-capacity readout only when inventory is absent; preserve imported stock.
         fit["inventory"] = {}
     native_paths, modules = paths(fit, racks)
     drone_active = case.get("droneActive", {})
