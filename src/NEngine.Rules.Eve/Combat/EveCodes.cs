@@ -47,6 +47,8 @@ public enum EveEvent
     EffectStarted,
     EffectEnded,
     StationResupplied,
+    StationDocked,
+    StationUndocked,
 }
 
 /// <summary>Reason codes carried by events; text is the frozen literal (<see cref="EveReasonText"/>).</summary>
