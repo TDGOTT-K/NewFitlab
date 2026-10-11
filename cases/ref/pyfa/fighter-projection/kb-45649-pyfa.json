@@ -1,0 +1,246 @@
+{
+  "case": "kb-45649",
+  "generator": {
+    "tool": "pyfa",
+    "version": "v2.68.0",
+    "data": "3503375"
+  },
+  "pyfaArchiveSha256": "72dc648184c57a9b89338ab4139c9c083645a0c81e78e39a12ab85a27d324944",
+  "sdeSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+  "eftSha256": "5a8f9e26658eb6eaa3eafc1f4f9b4f7300197e07ceb0b0a44af2f35e515de6d6",
+  "cargo": [
+    {
+      "typeId": 2182,
+      "name": "Guristas Inferno XL Cruise Missile",
+      "quantity": 4000
+    },
+    {
+      "typeId": 16275,
+      "name": "Strontium Clathrates",
+      "quantity": 10150
+    },
+    {
+      "typeId": 17887,
+      "name": "Oxygen Isotopes",
+      "quantity": 1686718
+    },
+    {
+      "typeId": 17888,
+      "name": "Nitrogen Isotopes",
+      "quantity": 177956
+    },
+    {
+      "typeId": 24554,
+      "name": "'Aurora Ominae' Thermal Doomsday",
+      "quantity": 1
+    },
+    {
+      "typeId": 40633,
+      "name": "Bosonic Field Generator",
+      "quantity": 1
+    },
+    {
+      "typeId": 41286,
+      "name": "Inferno Precision XL Cruise Missile",
+      "quantity": 10386
+    },
+    {
+      "typeId": 41287,
+      "name": "Inferno Fury XL Cruise Missile",
+      "quantity": 10078
+    },
+    {
+      "typeId": 41291,
+      "name": "Scourge Fury XL Cruise Missile",
+      "quantity": 10000
+    },
+    {
+      "typeId": 41440,
+      "name": "'Phalarica' Thermal Lance",
+      "quantity": 1
+    },
+    {
+      "typeId": 41490,
+      "name": "Navy Cap Booster 3200",
+      "quantity": 364
+    },
+    {
+      "typeId": 48115,
+      "name": "Agency 'Pyrolancea' DB9 Dose IV",
+      "quantity": 2
+    }
+  ],
+  "previousCollectorExperiment": {
+    "fighters": [
+      {
+        "path": "drone:0",
+        "typeId": 40557,
+        "name": "Dragonfly II",
+        "recordedQuantity": 9,
+        "quantity": 6,
+        "maxQuantity": 6,
+        "ownerBound": false
+      },
+      {
+        "path": "drone:1",
+        "typeId": 40560,
+        "name": "Ametat II",
+        "recordedQuantity": 6,
+        "quantity": 6,
+        "maxQuantity": 6,
+        "ownerBound": false
+      },
+      {
+        "path": "drone:2",
+        "typeId": 40561,
+        "name": "Malleus II",
+        "recordedQuantity": 6,
+        "quantity": 6,
+        "maxQuantity": 6,
+        "ownerBound": false
+      }
+    ],
+    "failure": {
+      "type": "AttributeError",
+      "message": "'NoneType' object has no attribute 'factorReload'",
+      "frames": [
+        {
+          "file": "komodo_fighters.py",
+          "function": "pyfa_projection"
+        },
+        {
+          "file": "capture.py",
+          "function": "stats"
+        },
+        {
+          "file": "damage.py",
+          "function": "damage_stats"
+        },
+        {
+          "file": "fit.py",
+          "function": "getDroneDps"
+        },
+        {
+          "file": "fit.py",
+          "function": "calculateDroneDmgStats"
+        },
+        {
+          "file": "fighter.py",
+          "function": "getDps"
+        },
+        {
+          "file": "fighter.py",
+          "function": "getDpsPerEffect"
+        },
+        {
+          "file": "fighter.py",
+          "function": "getCycleParametersPerEffectOptimizedDps"
+        },
+        {
+          "file": "fighter.py",
+          "function": "getCycleParametersPerEffect"
+        }
+      ]
+    }
+  },
+  "ownerBoundProjection": [
+    {
+      "path": "drone:0",
+      "typeId": 40557,
+      "name": "Dragonfly II",
+      "recordedQuantity": 9,
+      "quantity": 6,
+      "maxQuantity": 6,
+      "ownerBound": true
+    },
+    {
+      "path": "drone:1",
+      "typeId": 40560,
+      "name": "Ametat II",
+      "recordedQuantity": 6,
+      "quantity": 6,
+      "maxQuantity": 6,
+      "ownerBound": true
+    },
+    {
+      "path": "drone:2",
+      "typeId": 40561,
+      "name": "Malleus II",
+      "recordedQuantity": 6,
+      "quantity": 6,
+      "maxQuantity": 6,
+      "ownerBound": true
+    }
+  ],
+  "rejection": {
+    "type": "ValueError",
+    "message": "FIGHTER_QUANTITY: pinned Pyfa cannot preserve recorded quantity: drone:0 Dragonfly II: requested 9, observed 6, fitted maximum 6",
+    "frames": [
+      {
+        "file": "komodo_fighters.py",
+        "function": "pyfa_projection"
+      },
+      {
+        "file": "fighter_projection.py",
+        "function": "finish_fit"
+      }
+    ]
+  },
+  "diagnosticOnlyStatsForRejectedProjection": {
+    "cpu.used": 1625.5,
+    "cpu.total": 1718.75,
+    "pg.used": 1113507.0,
+    "pg.total": 1128750.0,
+    "calibration.used": 225.0,
+    "calibration.total": 350.0,
+    "cap.capacity": 183750.0,
+    "cap.recharge_s": 5078.25,
+    "cap.recharge_peak_gj_s": 90.45931177078718,
+    "shield.recharge_peak_hp_s": 1192.8347368421048,
+    "drone.bay_m3": 0.0,
+    "drone.bandwidth_total_mbit_s": 0.0,
+    "speed.max": 81.25,
+    "align_s": 38.134683485221984,
+    "signature": 30189.28036582853,
+    "lock.range": 300000.0,
+    "lock.scanres": 81.25,
+    "lock.max_targets": 8.0,
+    "sensor.radar": 0.0,
+    "sensor.ladar": 0.0,
+    "sensor.magnetometric": 0.0,
+    "sensor.gravimetric": 348.0,
+    "dps.turret": 0.0,
+    "volley.turret": 0.0,
+    "dps.missile": 0.0,
+    "volley.missile": 0.0,
+    "dps.drone": 5881.5482142857145,
+    "volley.drone": 104568.75,
+    "dps.total": 5881.5482142857145,
+    "volley.total": 104568.75,
+    "hp.shield": 6527191.679999999,
+    "resist.shield.em": 0.31199999999999994,
+    "resist.shield.thermal": 0.4495999999999999,
+    "resist.shield.kinetic": 0.5871999999999999,
+    "resist.shield.explosive": 0.6559999999999999,
+    "hp.armor": 562500.0,
+    "resist.armor.em": 0.5825,
+    "resist.armor.thermal": 0.5407500000000001,
+    "resist.armor.kinetic": 0.37375,
+    "resist.armor.explosive": 0.24850000000000005,
+    "hp.hull": 656250.0,
+    "resist.hull.em": 0.61475,
+    "resist.hull.thermal": 0.61475,
+    "resist.hull.kinetic": 0.61475,
+    "resist.hull.explosive": 0.61475,
+    "ehp.omni": 15787232.571339631,
+    "ehp.em": 12537941.923637442,
+    "ehp.thermal": 14787258.917851971,
+    "ehp.kinetic": 18413638.26676514,
+    "ehp.explosive": 21426336.737730183
+  },
+  "comparisonExclusions": {
+    "dps.total": "fighters are out of scope: Dragonfly II; fighters are out of scope: Ametat II; fighters are out of scope: Malleus II",
+    "volley.total": "fighters are out of scope: Dragonfly II; fighters are out of scope: Ametat II; fighters are out of scope: Malleus II"
+  },
+  "referenceCertified": false
+}

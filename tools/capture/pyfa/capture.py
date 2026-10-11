@@ -19,6 +19,7 @@ from damage import damage_stats, total_exclusions
 from repair import repair_stats
 import mutations
 from eft_cargo import cargo_lines
+from fighter_projection import finish_fit
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import holds
 spec = importlib.util.spec_from_file_location("pyfa_locking", Path(__file__).with_name("locking.py"))
@@ -77,7 +78,7 @@ def load_sde(path):
     return attrs, known
 
 
-def parse_fit(case, sde=DEFAULT_SDE):
+def _parse_fit(case, sde=DEFAULT_SDE):
     import eos.db
     from eos.const import FittingModuleState, FittingSlot
     from eos.saveddata.booster import Booster
@@ -119,8 +120,7 @@ def parse_fit(case, sde=DEFAULT_SDE):
         fit.character = Character(case["id"], profile["default"])
         for skill, level in profile["levels"].items():
             fit.character.getSkill(int(skill)).setLevel(level, ignoreRestrict=True)
-    paths = {"ship": fit.ship}
-    counters = defaultdict(int)
+    paths, counters, fighter_amounts = {"ship": fit.ship}, defaultdict(int), {}
     slots = {FittingSlot.LOW: "low", FittingSlot.MED: "med", FittingSlot.HIGH: "high",
              FittingSlot.RIG: "rig", FittingSlot.SUBSYSTEM: "sub"}
     states = {"offline": FittingModuleState.OFFLINE, "online": FittingModuleState.ONLINE,
@@ -174,7 +174,7 @@ def parse_fit(case, sde=DEFAULT_SDE):
             entity.amountActive = active
         elif category == "Fighter":
             entity, rack, collection = Fighter(base), "drone", fit.fighters
-            entity.amount = count
+            entity.owner = fit
         elif category == "Implant":
             is_booster = base.group.name == "Booster"
             entity = Booster(base) if is_booster else Implant(base)
@@ -185,6 +185,8 @@ def parse_fit(case, sde=DEFAULT_SDE):
         else:
             raise ValueError(f"Unsupported EFT item category: {base.name} ({category})")
         path = f"{rack}:{counters[rack]}"
+        if category == "Fighter":
+            fighter_amounts[path] = count
         mutations.apply(entity, mutation)
         counters[rack] += 1
         if isinstance(entity, Module):
@@ -217,13 +219,11 @@ def parse_fit(case, sde=DEFAULT_SDE):
     unused = set(case.get("droneActive", {})) - {p for p in paths if p.startswith("drone:")}
     if unused:
         raise ValueError(f"Unresolved droneActive paths: {sorted(unused)}")
-    fit.calculateModifiedAttributes()
-    requested = sum(d.amountActive for d in fit.drones)
-    bandwidth = sum(d.amountActive * d.getModifiedItemAttr("droneBandwidthUsed") for d in fit.drones)
-    if (requested > fit.extraAttributes["maxActiveDrones"]
-            or bandwidth > fit.ship.getModifiedItemAttr("droneBandwidth", 0)):
-        raise ValueError("Drone request exceeds final active count or bandwidth; cannot capture a legal total")
-    return fit, paths, input_types
+    return fit, paths, input_types, fighter_amounts
+
+
+def parse_fit(case, sde=DEFAULT_SDE):
+    return finish_fit(*_parse_fit(case, sde))
 
 def export_attrs(values, ids):
     # ModifiedAttributeDict.__iter__ includes original and modified, but misses intermediary keys.
