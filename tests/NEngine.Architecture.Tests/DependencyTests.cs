@@ -12,9 +12,9 @@ public sealed class DependencyTests
         {
             ["Kernel"] = ["Analyzers"], ["Data"] = [], ["Dogma"] = ["Kernel", "Data"], ["Analyzers"] = [],
             ["World"] = ["Kernel"],
-            ["Rules.Eve"] = ["Kernel", "Dogma", "Analyzers"],
+            ["Rules.Eve"] = ["Kernel", "Dogma", "World", "Analyzers"],
             ["Rules.Sample"] = ["Kernel", "Analyzers"], ["Scripting"] = ["Kernel"],
-            ["Host"] = ["Kernel", "Data", "Dogma", "Rules.Eve", "Rules.Sample", "Scripting"],
+            ["Host"] = ["Kernel", "Data", "Dogma", "World", "Rules.Eve", "Rules.Sample", "Scripting"],
             ["Cli"] = ["Host"], ["Mcp"] = ["Host"]
         };
         var solution = XDocument.Load(Path.Combine(Repository.Root, "NEngine.slnx"));
