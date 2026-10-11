@@ -1,0 +1,7 @@
+{
+  "id": "lock-cloak-cloak-only",
+  "source": "#331 paired #122 cloak penalty controls",
+  "eft": "[Impel, cloak lock-time cloak-only]\nImproved Cloaking Device II",
+  "skills": "all5",
+  "states": {}
+}

@@ -59,6 +59,9 @@ internal sealed partial record ReferenceExclusions(HashSet<ItemAttribute> Attrib
                     && other.Operation == ModifierOperation.PostMultiply && other.Target == cloak.Target)) continue;
                 attributes.Add(cloak.Target);
                 stats.Add("lock.scanres");
+                // #331: these optional durations derive from the same adjudicated scan resolution.
+                stats.Add("lock.time_40m_s");
+                stats.Add("lock.time_400m_s");
             }
         }
         return new(attributes, stats);

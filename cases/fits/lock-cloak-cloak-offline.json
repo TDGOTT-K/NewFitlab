@@ -1,0 +1,9 @@
+{
+  "id": "lock-cloak-cloak-offline",
+  "source": "#331 paired #122 cloak penalty controls",
+  "eft": "[Impel, cloak lock-time cloak-offline]\nWarp Core Stabilizer II\nImproved Cloaking Device II",
+  "skills": "all5",
+  "states": {
+    "high:0": "offline"
+  }
+}
