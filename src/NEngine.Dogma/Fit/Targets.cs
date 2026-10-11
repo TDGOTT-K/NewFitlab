@@ -7,13 +7,11 @@ namespace NEngine.Dogma.Fit;
 /// and which items a modifierInfo entry reaches.</summary>
 internal static class Targets
 {
-    private const int OnlineEffect = 16;
-
     /// <summary>Static fitting only: target/area effects need a target (stage 2), dungeon effects never apply.
     /// The "online" effect is filed as an activation but is what an online module runs.
     /// Mining 17 has an evidenced passive source-yield projection despite its Target category.
     /// #349: loaded charges inherit their parent's state; passive charge effects require it online.</summary>
-    public static bool EffectLive(in EffectDef effect, FitItem item) => effect.EffectId == OnlineEffect
+    public static bool EffectLive(in EffectDef effect, FitItem item) => effect.EffectId == FitModuleStates.OnlineEffect
         ? item.State >= ModuleState.Online
         : effect.EffectId == 17 && item.Kind == ItemKind.Drone ? true
         : effect.Category switch

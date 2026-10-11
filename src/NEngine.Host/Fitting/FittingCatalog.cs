@@ -15,7 +15,12 @@ public sealed record CatalogTypeSummary(int TypeId, string Name, int GroupId, in
 public sealed record CatalogPage(int Total, int Offset, IReadOnlyList<CatalogTypeSummary> Types);
 public sealed record CatalogTypeInfo(CatalogTypeSummary Type, string GroupName, Rack? Rack,
     IReadOnlyDictionary<int, double> Attributes, IReadOnlyList<SkillRequirement> RequiredSkills,
-    IReadOnlyDictionary<int, CatalogAttributeInfo> AttributeInfo);
+    IReadOnlyDictionary<int, CatalogAttributeInfo> AttributeInfo,
+    CatalogSlots? Slots, CatalogHardpoints? Hardpoints,
+    IReadOnlyList<ModuleState>? MetadataStates, IReadOnlyList<ModuleState>? AcceptedStates,
+    IReadOnlyList<string> Unsupported);
+public sealed record CatalogSlots(double? High, double? Med, double? Low, double? Rig, double? Sub);
+public sealed record CatalogHardpoints(double? Turret, double? Launcher);
 public sealed record CatalogAttributeInfo(string Name, IReadOnlyDictionary<string, string> DisplayName,
     int? UnitId, CatalogUnitInfo? Unit);
 public sealed record CatalogUnitInfo(IReadOnlyDictionary<string, string> DisplayName);
@@ -67,8 +72,17 @@ public sealed class FittingCatalog
                 names.Get(SdeNameKind.Attribute, attribute.AttributeId),
                 definition.UnitId >= 0 ? definition.UnitId : null, unit));
         }
+        var hull = type.CategoryId is 6 or 65;
+        var module = type.CategoryId is 7 or 32 or 66;
         return new(Summary(type), data.Name(group.NameStart, group.NameLength),
-            FitModuleRacks.Declared(data, type), attributes, data.RequiredSkills(type).ToArray(), attributeInfo);
+            FitModuleRacks.Declared(data, type), attributes, data.RequiredSkills(type).ToArray(), attributeInfo,
+            hull ? new(FitHullLayout.Slot(data, type, Rack.High), FitHullLayout.Slot(data, type, Rack.Med),
+                FitHullLayout.Slot(data, type, Rack.Low), FitHullLayout.Slot(data, type, Rack.Rig),
+                FitHullLayout.Slot(data, type, Rack.Sub)) : null,
+            hull ? new(FitHullLayout.Turret(data, type), FitHullLayout.Launcher(data, type)) : null,
+            module ? FitModuleStates.MetadataStates(data, type) : null,
+            module ? FitModuleStates.AcceptedStates : null,
+            hull || type.CategoryId == 32 ? ["subsystem.contributions"] : []);
     }
 
     public CatalogPage Charges(CatalogChargesRequest request)

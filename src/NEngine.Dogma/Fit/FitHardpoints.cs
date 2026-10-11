@@ -27,8 +27,9 @@ internal sealed class FitHardpoints
     public static FitHardpoints Resolve(StaticData data, FitInput fit, bool[] subsystems)
     {
         ref readonly var type = ref data.Type(fit.HullTypeId);
-        var turret = Base(data, type, 102);
-        var launcher = Base(data, type, 101);
+        var turret = FitHullLayout.Turret(data, type) ?? data.Attribute(FitHullLayout.TurretAttribute).DefaultValue;
+        var launcher = FitHullLayout.Launcher(data, type)
+            ?? data.Attribute(FitHullLayout.LauncherAttribute).DefaultValue;
         for (var i = 0; i < fit.Modules.Count; i++)
         {
             if (!subsystems[i]) continue;

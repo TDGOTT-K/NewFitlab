@@ -27,7 +27,7 @@ internal static class FitSlots
         var capacity = new double[Racks.Length];
         ref readonly var hull = ref data.Type(fit.HullTypeId);
         foreach (var (rack, attribute, _) in Racks)
-            capacity[(int)rack] = Base(data, hull, attribute);
+            capacity[(int)rack] = FitHullLayout.Slot(data, hull, rack) ?? data.Attribute(attribute).DefaultValue;
 
         // Resolve subsystems first, even when they follow regular modules in the input.
         // An excluded subsystem cannot create slots for itself or for other items.

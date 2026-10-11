@@ -1,0 +1,5 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "fit-eval-v1 catalog.type result",
+  "$ref": "../../../src/NEngine.Host/Fitting/fit-eval-v1.schema.json#/$defs/catalogTypeInfo"
+}

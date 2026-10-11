@@ -329,7 +329,7 @@ EOF 正常退出；通知不响应；非空 batch 在一行内处理，全部为
 |---|---|---|
 | `fit.evaluate` | 下述完整配装对象 | 下述属性、统计量、问题和版本 |
 | `catalog.search` | `query=""`, `prefix=true`, 可选 `groupId` / `categoryId`, `publishedOnly=true`, `offset=0`, `limit=50` | `{total,offset,types:[TypeSummary]}` |
-| `catalog.type` | `typeId` | `{type:TypeSummary,groupName,rack,attributes,requiredSkills,attributeInfo}` |
+| `catalog.type` | `typeId` | `{type:TypeSummary,groupName,rack,attributes,requiredSkills,attributeInfo,slots,hardpoints,metadataStates,acceptedStates,unsupported}` |
 | `catalog.charges` | `moduleTypeId`, `publishedOnly=true`, `offset=0`, `limit=50` | 同 search 的分页形状 |
 | `engine.info` | 省略或 `{}` | `{schemaVersion,engineVersion,dataBuild,dataSourceSha256,unsupported,categories}` |
 
@@ -342,6 +342,19 @@ EOF 正常退出；通知不响应；非空 batch 在一行内处理，全部为
 `prefix=false` 为子串匹配；按英文名称（忽略大小写）、typeId 排序。分页 limit 为 1–500，
 offset 非负，total 是分页前数量。空搜索可以枚举；默认只返回已发布类型。
 `catalog.type` 可按 ID 查看未发布类型；rack 为 low/med/high/rig/sub，SDE 无槽位标记时为 null。
+#376 经用户批准沿用 additive `fit-eval-v1`；既有字段与 Dogma 准入语义不变。
+舰体（category 6/65）的 `slots:{high,med,low,rig,sub}` 直接读取原生 14/13/12/1137/1367，
+`hardpoints:{turret,launcher}` 读取 102/101，与 Dogma 物理准入共享声明读取。
+各值未显式声明时为 null，不使用 SDE 默认值或推断；非舰体两个对象为 null。
+只报告裸舰体声明，不求和 T3 子系统贡献；舰体和子系统（32）的 `unsupported` 包含
+`subsystem.contributions`，其他类型为空数组。这不是已配装或完整 T3 布局。
+模块（7/32/66）的 `metadataStates` 从 Dogma 使用的类型效果元数据派生：基础 offline/online，
+存在 Active/Target/Area 类效果时加 active（16 online 效果除外），存在 Overload 类效果时加 overload。
+`acceptedStates` 则从 Dogma 当前准入谓词投影：每个模块都接受四个已定义状态，不按效果收紧。
+两者今天可不同：被动模块 active 或无过载效果模块 overload 仍被引擎接纳，但没有对应意义。
+GUI 用 metadataStates 决定提供哪些按钮，用 acceptedStates 判断请求可接受；不把未提供说成准入拒绝。
+两个数组按 offline/online/active/overload 顺序；非模块为 null。样本测试验证 metadataStates 为
+acceptedStates 子集，并交叉验证实际 Dogma/fit.evaluate 准入；是否收紧行为另案决定。
 attributes 仍是属性 ID → 原生数值（原生单位），新增同键集的 `attributeInfo` 为属性 ID →
 `{name,displayName,unitId,unit}`：name 是 dogma 内部名，displayName 是 SDE dogmaAttributes.displayName
 的上述六语言映射；unitId 未声明时为 null，unit 同为 null，否则为 `{displayName}`，

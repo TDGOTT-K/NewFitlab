@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:newfitlab:fit-eval-v1",
   "title": "NewFitlab static fitting v1",
-  "description": "fit.evaluate payloads and named catalog definitions; additive localization in v1 (#379). JSON-RPC: ARCHITECTURE 8.1.",
+  "description": "fit.evaluate and catalog definitions; additive localization (#379) and capabilities (#376). JSON-RPC: ARCHITECTURE 8.1.",
   "oneOf": [{ "$ref": "#/$defs/request" }, { "$ref": "#/$defs/response" }],
   "$defs": {
     "typeId": { "type": "integer", "minimum": 1, "maximum": 2147483647 },
@@ -65,9 +65,34 @@
         "unit": { "$ref": "#/$defs/catalogUnitInfo" }
       }
     },
+    "declaredCount": {
+      "description": "Native SDE declaration only; null when absent, never inferred or defaulted.",
+      "type": ["number", "null"]
+    },
+    "catalogSlots": {
+      "description": "Hull categories 6/65 only; native layout, no subsystem contributions.",
+      "type": ["object", "null"], "additionalProperties": false,
+      "required": ["high", "med", "low", "rig", "sub"],
+      "properties": {
+        "high": { "$ref": "#/$defs/declaredCount" }, "med": { "$ref": "#/$defs/declaredCount" },
+        "low": { "$ref": "#/$defs/declaredCount" }, "rig": { "$ref": "#/$defs/declaredCount" },
+        "sub": { "$ref": "#/$defs/declaredCount" }
+      }
+    },
+    "catalogHardpoints": {
+      "type": ["object", "null"], "additionalProperties": false, "required": ["turret", "launcher"],
+      "properties": {
+        "turret": { "$ref": "#/$defs/declaredCount" }, "launcher": { "$ref": "#/$defs/declaredCount" }
+      }
+    },
+    "moduleStates": {
+      "type": ["array", "null"], "uniqueItems": true,
+      "items": { "enum": ["offline", "online", "active", "overload"] }
+    },
     "catalogTypeInfo": {
       "type": "object", "additionalProperties": false,
-      "required": ["type", "groupName", "rack", "attributes", "requiredSkills", "attributeInfo"],
+      "required": ["type", "groupName", "rack", "attributes", "requiredSkills", "attributeInfo",
+                   "slots", "hardpoints", "metadataStates", "acceptedStates", "unsupported"],
       "properties": {
         "type": { "$ref": "#/$defs/catalogTypeSummary" }, "groupName": { "type": "string" },
         "rack": { "enum": ["low", "med", "high", "rig", "sub", null] },
@@ -79,6 +104,20 @@
               "skillTypeId": { "$ref": "#/$defs/typeId" }, "level": { "$ref": "#/$defs/integer" }
             }
           }
+        },
+        "slots": { "$ref": "#/$defs/catalogSlots" },
+        "hardpoints": { "$ref": "#/$defs/catalogHardpoints" },
+        "metadataStates": {
+          "$ref": "#/$defs/moduleStates",
+          "description": "Modules 7/32/66 only. Meaningful effect-backed GUI choices, subset of acceptedStates."
+        },
+        "acceptedStates": {
+          "$ref": "#/$defs/moduleStates",
+          "description": "Modules 7/32/66 only. Authoritative admission set, currently all four defined states."
+        },
+        "unsupported": {
+          "type": "array", "uniqueItems": true, "items": { "const": "subsystem.contributions" },
+          "description": "Hull/subsystem responses mark unsupported subsystem slot/hardpoint contributions."
         },
         "attributeInfo": {
           "type": "object", "propertyNames": { "pattern": "^[0-9]+$" },

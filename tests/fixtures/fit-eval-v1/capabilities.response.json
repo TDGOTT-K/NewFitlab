@@ -1,0 +1,242 @@
+[
+  {
+    "name": "Rifter",
+    "request": {
+      "typeId": 587
+    },
+    "response": {
+      "slots": {
+        "high": 3.0,
+        "med": 3.0,
+        "low": 4.0,
+        "rig": 3.0,
+        "sub": null
+      },
+      "hardpoints": {
+        "turret": 3.0,
+        "launcher": 2.0
+      },
+      "metadataStates": null,
+      "acceptedStates": null,
+      "unsupported": [
+        "subsystem.contributions"
+      ]
+    }
+  },
+  {
+    "name": "Tengu",
+    "request": {
+      "typeId": 29984
+    },
+    "response": {
+      "slots": {
+        "high": 0.0,
+        "med": 0.0,
+        "low": 0.0,
+        "rig": 3.0,
+        "sub": 5.0
+      },
+      "hardpoints": {
+        "turret": 0.0,
+        "launcher": 0.0
+      },
+      "metadataStates": null,
+      "acceptedStates": null,
+      "unsupported": [
+        "subsystem.contributions"
+      ]
+    }
+  },
+  {
+    "name": "Astrahus",
+    "request": {
+      "typeId": 35832
+    },
+    "response": {
+      "slots": {
+        "high": 4.0,
+        "med": 4.0,
+        "low": 3.0,
+        "rig": 3.0,
+        "sub": null
+      },
+      "hardpoints": {
+        "turret": null,
+        "launcher": 2.0
+      },
+      "metadataStates": null,
+      "acceptedStates": null,
+      "unsupported": [
+        "subsystem.contributions"
+      ]
+    }
+  },
+  {
+    "name": "Damage Control II",
+    "request": {
+      "typeId": 2048
+    },
+    "response": {
+      "slots": null,
+      "hardpoints": null,
+      "metadataStates": [
+        "offline",
+        "online"
+      ],
+      "acceptedStates": [
+        "offline",
+        "online",
+        "active",
+        "overload"
+      ],
+      "unsupported": []
+    }
+  },
+  {
+    "name": "1MN Afterburner II",
+    "request": {
+      "typeId": 438
+    },
+    "response": {
+      "slots": null,
+      "hardpoints": null,
+      "metadataStates": [
+        "offline",
+        "online",
+        "active",
+        "overload"
+      ],
+      "acceptedStates": [
+        "offline",
+        "online",
+        "active",
+        "overload"
+      ],
+      "unsupported": []
+    }
+  },
+  {
+    "name": "Stasis Webifier II",
+    "request": {
+      "typeId": 527
+    },
+    "response": {
+      "slots": null,
+      "hardpoints": null,
+      "metadataStates": [
+        "offline",
+        "online",
+        "active",
+        "overload"
+      ],
+      "acceptedStates": [
+        "offline",
+        "online",
+        "active",
+        "overload"
+      ],
+      "unsupported": []
+    }
+  },
+  {
+    "name": "Miner II",
+    "request": {
+      "typeId": 482
+    },
+    "response": {
+      "slots": null,
+      "hardpoints": null,
+      "metadataStates": [
+        "offline",
+        "online",
+        "active"
+      ],
+      "acceptedStates": [
+        "offline",
+        "online",
+        "active",
+        "overload"
+      ],
+      "unsupported": []
+    }
+  },
+  {
+    "name": "Small Trimark Armor Pump I",
+    "request": {
+      "typeId": 30987
+    },
+    "response": {
+      "slots": null,
+      "hardpoints": null,
+      "metadataStates": [
+        "offline",
+        "online"
+      ],
+      "acceptedStates": [
+        "offline",
+        "online",
+        "active",
+        "overload"
+      ],
+      "unsupported": []
+    }
+  },
+  {
+    "name": "Tengu Offensive - Accelerated Ejection Bay",
+    "request": {
+      "typeId": 45601
+    },
+    "response": {
+      "slots": null,
+      "hardpoints": null,
+      "metadataStates": [
+        "offline",
+        "online"
+      ],
+      "acceptedStates": [
+        "offline",
+        "online",
+        "active",
+        "overload"
+      ],
+      "unsupported": [
+        "subsystem.contributions"
+      ]
+    }
+  },
+  {
+    "name": "Standup Multirole Missile Launcher I",
+    "request": {
+      "typeId": 35922
+    },
+    "response": {
+      "slots": null,
+      "hardpoints": null,
+      "metadataStates": [
+        "offline",
+        "online",
+        "active"
+      ],
+      "acceptedStates": [
+        "offline",
+        "online",
+        "active",
+        "overload"
+      ],
+      "unsupported": []
+    }
+  },
+  {
+    "name": "Hail S",
+    "request": {
+      "typeId": 12608
+    },
+    "response": {
+      "slots": null,
+      "hardpoints": null,
+      "metadataStates": null,
+      "acceptedStates": null,
+      "unsupported": []
+    }
+  }
+]
