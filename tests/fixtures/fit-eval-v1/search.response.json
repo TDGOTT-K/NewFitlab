@@ -4,6 +4,38 @@
   "result": {
     "total": 1,
     "offset": 0,
-    "types": [{ "typeId": 587, "name": "Rifter", "groupId": 25, "categoryId": 6, "published": true }]
+    "types": [
+      {
+        "typeId": 587,
+        "name": "Rifter",
+        "groupId": 25,
+        "categoryId": 6,
+        "published": true,
+        "names": {
+          "en": "Rifter",
+          "zh": "裂谷级",
+          "ja": "リフター",
+          "de": "Rifter",
+          "ru": "Rifter",
+          "fr": "Rifter"
+        },
+        "groupNames": {
+          "en": "Frigate",
+          "zh": "护卫舰",
+          "ja": "フリゲート",
+          "de": "Fregatte",
+          "ru": "Фрегат",
+          "fr": "Frégate"
+        },
+        "categoryNames": {
+          "en": "Ship",
+          "zh": "舰船",
+          "ja": "艦船",
+          "de": "Schiff",
+          "ru": "Корабль",
+          "fr": "Vaisseau"
+        }
+      }
+    ]
   }
 }

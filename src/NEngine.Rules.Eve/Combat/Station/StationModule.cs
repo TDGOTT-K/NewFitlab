@@ -106,6 +106,9 @@ internal sealed class StationModule(CombatDefinition definition) : ISimulationMo
         else space.SetThrust(ship, new(item.Data.Value, 0, 0));
         rows.Write(ship, row);
         context.Emit((int)EveEvent.CommandAccepted, ship, ship, EntityId.None, 0);
+        if (kind is StationEvent.Dock or StationEvent.Undock)
+            context.Emit((int)(kind == StationEvent.Dock ? EveEvent.StationDocked : EveEvent.StationUndocked),
+                ship, ship, EntityId.None, 0);
     }
 
     public void Apply(in DeferredCommand command, ModuleContext context)

@@ -316,7 +316,8 @@ CPU 与安全：
 
 Host 的机器可读 JSON Schema 位于 `src/NEngine.Host/Fitting/fit-eval-v1.schema.json`，
 使用 JSON Schema 2020-12；`$defs/request` / `$defs/response` 是 `fit.evaluate` 的参数与结果，
-不含 JSON-RPC 外壳。这是独立于 Dogma 内部类型的 UI 契约，不影响 Kernel API。
+不含 JSON-RPC 外壳；`catalogSearchRequest` / `catalogTypeRequest` / `catalogPage` / `catalogTypeInfo`
+定义对应目录参数与结果。这是独立于 Dogma 内部类型的 UI 契约，不影响 Kernel API。
 
 启动：`./ne.ps1 serve --stdio`（或已构建的 `NEngine.Cli serve --stdio`）。
 仅 stdio，无网络端口。UTF-8，每行一个 JSON-RPC 2.0 消息；stdout 只写响应，构建诊断走 stderr。
@@ -328,20 +329,46 @@ EOF 正常退出；通知不响应；非空 batch 在一行内处理，全部为
 |---|---|---|
 | `fit.evaluate` | 下述完整配装对象 | 下述属性、统计量、问题和版本 |
 | `catalog.search` | `query=""`, `prefix=true`, 可选 `groupId` / `categoryId`, `publishedOnly=true`, `offset=0`, `limit=50` | `{total,offset,types:[TypeSummary]}` |
-| `catalog.type` | `typeId` | `{type:TypeSummary,groupName,rack,attributes,requiredSkills}` |
+| `catalog.type` | `typeId` | `{type:TypeSummary,groupName,rack,attributes,requiredSkills,attributeInfo,slots,hardpoints,metadataStates,acceptedStates,unsupported}` |
 | `catalog.charges` | `moduleTypeId`, `publishedOnly=true`, `offset=0`, `limit=50` | 同 search 的分页形状 |
 | `engine.info` | 省略或 `{}` | `{schemaVersion,engineVersion,dataBuild,dataSourceSha256,unsupported,categories}` |
 
-`TypeSummary` 为 `{typeId,name,groupId,categoryId,published}`。搜索忽略大小写，默认前缀匹配，
+`TypeSummary` 为 `{typeId,name,groupId,categoryId,published,names,groupNames,categoryNames}`。
+#379 的 additive v1 决定保留 `schemaVersion="fit-eval-v1"` 与所有既有字段；新增字段不替换英文
+`name` / `groupName` 或原生数值。三个语言映射分别来自 SDE types/groups/categories 的 `name`，
+仅含官方 `en/zh/ja/de/ru/fr`，文本原样保留；缺语言就省略键，不跨语言回退，不合成 zh-TW。
+没有 `locale` 参数，全部六种语言一并返回；GUI 可自行用 OpenCC 从 zh 转换繁体。
+搜索只匹配类型的 `names` 中所有语言（不匹配组或分类名），忽略大小写，默认前缀匹配，
 `prefix=false` 为子串匹配；按英文名称（忽略大小写）、typeId 排序。分页 limit 为 1–500，
 offset 非负，total 是分页前数量。空搜索可以枚举；默认只返回已发布类型。
 `catalog.type` 可按 ID 查看未发布类型；rack 为 low/med/high/rig/sub，SDE 无槽位标记时为 null。
-attributes 是类型原生属性（原生单位），requiredSkills 为直接 SDE `{skillTypeId,level}` 数组，
+#376 经用户批准沿用 additive `fit-eval-v1`；#393 收紧 Dogma 状态准入，不改变协议形状。
+舰体（category 6/65）的 `slots:{high,med,low,rig,sub}` 直接读取原生 14/13/12/1137/1367，
+`hardpoints:{turret,launcher}` 读取 102/101，与 Dogma 物理准入共享声明读取。
+各值未显式声明时为 null，不使用 SDE 默认值或推断；非舰体两个对象为 null。
+只报告裸舰体声明，不求和 T3 子系统贡献；舰体和子系统（32）的 `unsupported` 包含
+`subsystem.contributions`，其他类型为空数组。这不是已配装或完整 T3 布局。
+模块（7/32/66）的 `metadataStates` 从 Dogma 使用的类型效果元数据派生：基础 offline/online，
+存在 Active/Target/Area 类效果时加 active（16 online 效果除外），存在 Overload 类效果时加 overload。
+`acceptedStates` 从同一 Dogma 类型效果准入谓词投影，#393 后与 metadataStates 相等，两个字段均保留。
+被动模块 active、无过载效果模块 overload 报 Error `MODULE_STATE_UNSUPPORTED`，包含类型与请求状态；
+整个模块及其弹药在占用槽位、子系统加成和实例创建之前排除，不自动改为在线，位置诊断独立保留。
+GUI 用 metadataStates 决定提供哪些按钮，用 acceptedStates 判断请求可接受。
+两个数组按 offline/online/active/overload 顺序；非模块为 null。样本测试验证 metadataStates 为
+acceptedStates 子集，并交叉验证实际 Dogma/fit.evaluate 准入（含未支持状态的拒绝）。
+标准 EFT 默认 online，仅 `/offline` 指定离线，不自动激活。EFT 调用方可指定 impliedState；
+不支持的隐含状态夹为 online，并由 Eft.Result.Warnings 返回 Warning `MODULE_STATE_CLAMPED`，
+保留模块及弹药，消息带行号、类型及隐含状态。显式结构化输入仍拒绝，不夹紧。
+attributes 仍是属性 ID → 原生数值（原生单位），新增同键集的 `attributeInfo` 为属性 ID →
+`{name,displayName,unitId,unit}`：name 是 dogma 内部名，displayName 是 SDE dogmaAttributes.displayName
+的上述六语言映射；unitId 未声明时为 null，unit 同为 null，否则为 `{displayName}`，
+取 SDE dogmaUnits.displayName。缺显示名的映射为 `{}`，不以内部名、英文或单位名补齐。
+requiredSkills 为直接 SDE `{skillTypeId,level}` 数组，
 不推断间接需求。charges 只列出 category 8 且符合显式 chargeGroup1..5 的类型，
 双方声明 chargeSize 时要求相同。无 chargeGroup 声明返回空列表，不把未知兼容当成支持；
 这与 Dogma 的有界不匹配检查共享声明读取，不增加容量等规则。
 categories 为 `{categoryId,groups:[{groupId,name,published}]}`，按分类、组 ID 排序，含未发布组；
-现有二进制库没有分类名，故仅返回分类 ID，不编造名称。
+此既有 engine.info 树仍仅返回分类 ID；本次分类语言映射在 TypeSummary.categoryNames 返回。
 
 完整配装参数示例（裸 Rifter、技能默认 5）：
 
@@ -671,7 +698,22 @@ header 保存这份完整数据包；复现只使用与该身份内容一致且�
 | `reloadStarted` / `reloadCompleted` / `ammoConsumed` | `chargeTypeId, quantity` | 弹药数 |
 | `destroyed` | `killerId, pos` | 爆炸、战报 |
 | `commandApplied` / `commandRejected` | `commandSeq, reason` | 脚本调试；对应 8.2.7 的命令记录 |
-| `docked` / `undocked` / `resupplied` | C9 的字段 | C9 完成后加 |
+| `docked` | 无；`sourceId` 为舰船，`targetId` 为空间站，`module=null` | 精确停靠时刻与身份 |
+| `undocked` | 无；身份与 module 同 docked | 精确出站时刻与身份 |
+| `resupplied` | `chargeTypeId, quantity`（实际交付的整数弹药数量）；身份与 module 同 docked | 补给完成与实际交付数量 |
+
+C9 映射（#391）：`StationCombatSession.DrainEvents()` 一次消费既有 Kernel journal，返回
+`StationEventBatch.Events`（完整原始 `DomainEvent[]`）和 `Lifecycle`（上述三个 kind 的强类型载荷）。
+`StationDocked` / `StationUndocked` / `StationResupplied` 分别投影同名 `EveEvent`；新增枚举值只追加，
+原有 `StationResupplied`、通用 `CommandAccepted` / `CommandRejected` 及其字段保持不变。
+`Seq` 直接取 journal 的全局递增、从 0 开始的 `Sequence`（过滤后可以有间隔），`TimeUs` 直接取
+运行期 `DomainEvent.TimeUs`。`SourceId` 由事实的舰船 EntityId 经 Partition 映射为 World GlobalId；
+`TargetId` 为会话既有 Station GlobalId，外部文本身份使用 GlobalId 的 `gN` 格式；`Module` 为 null。
+停靠/出站事实只在成功改变运行期停靠状态时发出，与通用接受事实同一微秒；拒绝不发成功生命周期事实。
+补给事实只在服务完成时发出，`ChargeTypeId` 来自不可变准入配装，`Quantity` 直接取既有完成事实的
+`Value`（准入数量上界 100000000，整数可精确表示），不取请求数量、不从库存总量或后续快照差值补算。
+drain 不改变世界哈希；World/Kernel 快照已保存缓冲事实和事件序号，恢复后同样投影，不另存推断状态。
+这是现有有界 C9 Host 边界，不向 R1 的 C1–C8 ScenarioInput、CLI/MCP 或脚本准入增加 C9。
 
 规则：
 

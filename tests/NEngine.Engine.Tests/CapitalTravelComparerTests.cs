@@ -12,8 +12,8 @@ public sealed class CapitalTravelComparerTests
     [InlineData("triage", ModuleState.Active, 1973, 1)]
     [InlineData("triage", ModuleState.Online, 1973, 0)]
     [InlineData("triage", ModuleState.Active, 104, 100)]
-    [InlineData("networked", ModuleState.Overload, 104, 75)]
-    [InlineData("triage", ModuleState.Overload, 1973, 1)]
+    [InlineData("networked", ModuleState.Overload, 104, -25)]
+    [InlineData("triage", ModuleState.Overload, 1973, 0)]
     [InlineData("triage", ModuleState.Offline, 1973, 0)]
     [InlineData("networked", ModuleState.Active, 104, 75, "missing")]
     [InlineData("triage", ModuleState.Active, 1973, 1, "missing")]
@@ -48,7 +48,7 @@ public sealed class CapitalTravelComparerTests
                 _ => edge with { Operation = ModifierOperation.PostMultiply },
             };
         }
-        var gap = state >= ModuleState.Active && !(module == "triage" && attribute == 104);
+        var gap = state == ModuleState.Active && !(module == "triage" && attribute == 104);
         var refs = new[] { "pyfa", "legacy" }.Select(s => (s, new Reference(s,
             new() { ["ship"] = new() { [attribute] = s == "pyfa" && gap ? expected - 1 : expected } },
             new(), []), new Quirks(false, [], [], [], [], null, null, []))).ToArray();

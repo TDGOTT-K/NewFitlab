@@ -52,6 +52,13 @@ public sealed class StationCombatSession
         double throttle = 1) => Partition.Submit(new(Controller, Ships[ship], (int)command,
             target >= 0 ? Ships[target] : Station, A: quantity, Value: throttle));
 
+    /// <summary>Consumes the journal once, preserving raw facts alongside typed C9 lifecycle payloads.</summary>
+    public StationEventBatch DrainEvents()
+    {
+        var events = Kernel.DrainEvents();
+        return new(events, StationLifecycleEvents.Project(events, Partition, Station, Definition));
+    }
+
     private sealed class KernelAdapter(Simulation simulation) : IPartitionSimulation
     {
         public long TimeUs => simulation.TimeUs;

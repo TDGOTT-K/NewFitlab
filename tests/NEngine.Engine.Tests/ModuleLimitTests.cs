@@ -19,7 +19,7 @@ public sealed class ModuleLimitTests
         var fit = Parse($"[{hull}, test]\n{first}\n{later}");
         var count = Math.Min(limit + 2, hull == "Rifter" ? 3 : 5);
         var modules = Enumerable.Range(0, count).Select(i => (i == 0 ? fit.Modules[0] : fit.Modules[1]) with
-            { Index = count - i - 1, State = i == 0 ? ModuleState.Offline : ModuleState.Active }).ToArray();
+            { Index = count - i - 1, State = i == 0 ? ModuleState.Offline : ModuleState.Online }).ToArray();
         var actual = Compile(fit with { Modules = modules });
         var errors = actual.Issues.Where(i => i.Code == "MODULE_GROUP_LIMIT").ToArray();
         Assert.Equal(modules.Skip(limit).Select(FitInput.Path), errors.Select(i => i.Path));
@@ -71,7 +71,7 @@ public sealed class ModuleLimitTests
         var fit = Parse($"[{hull}, test]\n{first}\n{rejected}\n{later}");
         var valid = fit.Modules[2] with { Index = fit.Modules[1].Index };
         var baseline = Compile(fit with { Modules = [fit.Modules[0], valid] });
-        foreach (var state in Enum.GetValues<ModuleState>())
+        foreach (var state in FitModuleStates.AcceptedStates(Shared.Data, Shared.Data.Type(fit.Modules[1].TypeId)))
         {
             var declarer = fit.Modules[1] with { State = state };
             var actual = Compile(fit with { Modules = [fit.Modules[0], declarer, valid,

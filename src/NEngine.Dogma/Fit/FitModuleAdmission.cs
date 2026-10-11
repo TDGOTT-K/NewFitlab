@@ -20,7 +20,12 @@ internal static class FitModuleAdmission
             var path = FitInput.Path(module);
             var errors = diagnostics[i] = [];
             positions[i] = FitPositions.Module(fit, i, errors);
+            // Position and state diagnostics are independent. Unresolved positional placeholders still
+            // reach the existing type admission, while known types use their actual effect metadata.
+            var state = !Enum.IsDefined(module.State) || !data.TryGetType(module.TypeId, out var type)
+                || FitModuleStates.Admit(data, type, module, i, errors);
             if (!positions[i]) continue;
+            if (!state) continue;
             if (!FitMutation.Matches(module.TypeId, module.Mutation, path, errors)) continue;
             eligible[i] = FitHullCompatibility.Admit(data, fit.HullTypeId, module.TypeId, path, errors)
                 && FitRigSizes.Admit(data, fit.HullTypeId, module.TypeId, path, errors);
@@ -34,8 +39,7 @@ internal static class FitModuleAdmission
         var subsystems = new bool[fit.Modules.Count];
         var occupants = new Dictionary<(Rack Rack, int Index), int>();
         ref readonly var hull = ref data.Type(fit.HullTypeId);
-        var subsystemSlots = data.TryGetTypeAttribute(hull, 1367, out var count)
-            ? count : data.Attribute(1367).DefaultValue;
+        var subsystemSlots = FitHullLayout.Slot(data, hull, Rack.Sub) ?? data.Attribute(1367).DefaultValue;
         for (var i = 0; i < fit.Modules.Count; i++)
         {
             var module = fit.Modules[i];
