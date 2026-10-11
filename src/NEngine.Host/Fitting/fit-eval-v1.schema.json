@@ -75,7 +75,7 @@
         },
         "skills": { "$ref": "#/$defs/skills" },
         "cargo": {
-          "description": "Optional ordered cargo stacks, duplicates preserved; no static effect. Reserved for #318.",
+          "description": "Optional ordered cargo stacks, duplicates preserved; passed to FitInput.Cargo and has no static effect.",
           "type": ["array", "null"],
           "items": { "$ref": "#/$defs/cargo" }
         }

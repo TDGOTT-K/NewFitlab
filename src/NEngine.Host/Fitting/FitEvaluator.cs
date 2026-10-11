@@ -48,15 +48,20 @@ public sealed class FitEvaluator(FittingSession session)
             RequireRole(id, ItemKind.Skill);
             CheckLevel(level);
         }
+        var cargoStacks = request.Cargo is null ? Array.Empty<FitCargo>() : new FitCargo[request.Cargo.Count];
         if (request.Cargo is not null)
-            foreach (var cargo in request.Cargo)
+            for (var i = 0; i < request.Cargo.Count; i++)
             {
+                var cargo = request.Cargo[i];
                 if (cargo is null) throw RpcFault.InvalidParams("cargo cannot contain null.");
                 Type(cargo.TypeId);
                 if (cargo.Quantity <= 0) throw RpcFault.InvalidParams("Cargo quantity must be positive.");
+                cargoStacks[i] = new(cargo.TypeId, cargo.Quantity);
             }
-        // Reserved for #318: cargo round-trips in the v1 DTO but never enters Dogma or affects stats.
-        return new(request.HullTypeId, modules, drones, request.Implants, request.Boosters, request.Skills);
+        return new(request.HullTypeId, modules, drones, request.Implants, request.Boosters, request.Skills)
+        {
+            Cargo = cargoStacks,
+        };
     }
 
     private TypeRow Type(int id)

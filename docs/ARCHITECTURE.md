@@ -352,7 +352,7 @@ categories 为 `{categoryId,groups:[{groupId,name,published}]}`，按分类、�
 index 从 0 起，保留空槽。无人机组是 `{index,typeId,count,active?}`（active 默认 0）。
 implants/boosters 是按输入顺序的 typeId 数组；skills 显式等级以技能 typeId 的十进制字符串为键，
 默认和显式等级均为 0–5。cargo 可省略或为 null，非空时是 `{typeId,quantity}` 数组（quantity 正整数），
-保持顺序和重复堆叠；为 #318 预留并可经 Host DTO JSON 往返，不创建 Dogma 实例、不影响统计量。
+保持顺序和重复堆叠；传入 `FitInput.Cargo`，不创建 Dogma 实例、不影响统计量。
 结果不回显 fit。当前 v1 不接收深渊 roll、舰队加成、投射效果或战斗配置。
 
 结果包含 `schemaVersion="fit-eval-v1"`、程序集 informational `engineVersion`、StaticData 的

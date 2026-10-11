@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Reflection;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using NEngine.Dogma.Fit;
@@ -49,6 +50,9 @@ public sealed class FittingRpcTests
         var roundTrip = JsonSerializer.Deserialize<FitEvalRequest>(
             JsonSerializer.Serialize(request, FitEvalContract.Json), FitEvalContract.Json)!;
         Assert.Equal(request.Cargo, roundTrip.Cargo);
+        var admit = typeof(FitEvaluator).GetMethod("Admit", BindingFlags.Instance | BindingFlags.NonPublic)!;
+        var admitted = (FitInput)admit.Invoke(new FitEvaluator(new FittingSession(data)), [roundTrip])!;
+        Assert.Equal([new FitCargo(587, 2), new FitCargo(587, 1)], admitted.Cargo);
         var response = JsonNode.Parse(Server().ProcessLine(Call("fit.evaluate", roundTrip))!)!["result"]!
             .Deserialize<FitEvalResponse>(FitEvalContract.Json)!;
         var direct = new FittingSession(data).EvaluateFit(fit);
