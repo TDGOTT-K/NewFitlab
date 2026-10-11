@@ -42,7 +42,7 @@ internal sealed partial class ReplayProjection
                 state = row.Active ? item.State == NEngine.Dogma.Fit.ModuleState.Overload ? "overload" : "active"
                     : item.State == NEngine.Dogma.Fit.ModuleState.Offline ? "offline" : "online";
                 cycle = module.CycleUs;
-                start = row.Activations == 0 ? null : row.Ready - module.CycleUs;
+                start = row.Active && row.Activations > 0 ? row.Ready - module.CycleUs : null;
                 target = row.Active && row.Target >= 0 ? runtime.Definition.Ships[row.Target].Id : null;
                 if (module.Kind is ModuleKind.Turret or ModuleKind.Missile)
                 {

@@ -44,6 +44,14 @@ public sealed class CombatReplaySessionTests
         Assert.Equal(11, applied.EffectiveTick);
         var stopped = session.Step("step2", 2).Frames.Single();
         Assert.Empty(stopped.ActiveEffects);
+        Assert.All(stopped.Entities.Where(e => e.Id is "a" or "b"), e =>
+        {
+            var module = Assert.Single(e.Modules);
+            Assert.Equal("online", module.State);
+            Assert.Null(module.CycleStartUs);
+        });
+        Assert.All(seek.Entities.Where(e => e.Id is "a" or "b"), e =>
+            Assert.NotNull(Assert.Single(e.Modules).CycleStartUs));
         Assert.DoesNotContain("maxSpeed", stopped.Entities.Single(e => e.Id == "c").Cur.Keys);
         Assert.Equal(2, stopped.Events.Count(e => e.Kind == "commandApplied"));
         Assert.All(stopped.Entities, e => Assert.Null(e.Heat.High));
@@ -128,11 +136,18 @@ public sealed class CombatReplaySessionTests
                 Supplies = new Dictionary<string, ScenarioSupply> { ["med:0"] = new(2, 0) } }] };
         var session = CombatReplaySession.Open(Shared.Data, input);
         Assert.Equal(1, Assert.Single(Assert.Single(session.InitialFrame.Entities).Modules).Charges);
+        Assert.NotNull(Assert.Single(Assert.Single(session.InitialFrame.Entities).Modules).CycleStartUs);
         var step = session.Step("exhaust", 0, 30);
         var module = Assert.Single(Assert.Single(step.Frames[^1].Entities).Modules);
         Assert.Equal(0, module.Charges);
         Assert.Equal("online", module.State);
-        Assert.All(step.Frames, f => Assert.Null(Assert.Single(Assert.Single(f.Entities).Modules).Reload));
+        Assert.All(step.Frames, f =>
+        {
+            var snapshot = Assert.Single(Assert.Single(f.Entities).Modules);
+            Assert.Null(snapshot.Reload);
+            if (snapshot.State == "online") Assert.Null(snapshot.CycleStartUs);
+            else Assert.NotNull(snapshot.CycleStartUs);
+        });
     }
 
     [Theory]
