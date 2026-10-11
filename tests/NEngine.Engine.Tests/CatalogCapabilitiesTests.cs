@@ -40,7 +40,7 @@ public sealed class CatalogCapabilitiesTests
     {
         var info = new FittingCatalog(Shared.Data).Type(type);
         Assert.Equal(meaningful, info.MetadataStates!.Count);
-        Assert.Equal(Enum.GetValues<ModuleState>(), info.AcceptedStates);
+        Assert.Equal(info.MetadataStates, info.AcceptedStates);
         Assert.All(info.MetadataStates, state => Assert.Contains(state, info.AcceptedStates!));
         var evaluator = new FitEvaluator(new FittingSession(Shared.Data));
         foreach (var state in info.AcceptedStates!)
@@ -52,6 +52,14 @@ public sealed class CatalogCapabilitiesTests
             var response = evaluator.Evaluate(new(FitEvalContract.Version, hull,
                 [new(module.Rack, 0, type, state)], [], [], [], SkillProfile.AllFive));
             Assert.Contains(FitInput.Path(module), response.Items.Keys);
+        }
+        foreach (var state in Enum.GetValues<ModuleState>().Except(info.AcceptedStates!))
+        {
+            var response = evaluator.Evaluate(new(FitEvalContract.Version, hull,
+                [new(info.Rack!.Value, 0, type, state)], [], [], [], SkillProfile.AllFive));
+            Assert.DoesNotContain($"{info.Rack.Value.ToString().ToLowerInvariant()}:0", response.Items.Keys);
+            var issue = Assert.Single(response.Issues, i => i.Code == "MODULE_STATE_UNSUPPORTED");
+            Assert.Contains($"module {type}, requested state {state}", issue.Message);
         }
         var invalid = FitCompiler.Compile(Shared.Data,
             Fit(hull, [new(info.Rack!.Value, 0, type, (ModuleState)255)]));

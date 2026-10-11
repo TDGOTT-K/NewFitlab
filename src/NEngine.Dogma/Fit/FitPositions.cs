@@ -28,7 +28,7 @@ internal static class FitPositions
             admitted = false;
         }
         // Do not short circuit: malformed positions must still report an independently invalid state.
-        admitted &= FitModuleStates.Admit(module, input, issues);
+        admitted &= FitModuleStates.AdmitDeclared(module, input, issues);
         return admitted;
     }
 
