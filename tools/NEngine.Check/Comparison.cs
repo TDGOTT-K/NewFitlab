@@ -60,6 +60,12 @@ internal sealed partial class Comparer(StaticData data, Tolerance tolerance, Has
         var fittingCpuSources = MediumLauncherCpuSources(fit)
             .ToDictionary(m => $"{m.Path}|50", StringComparer.Ordinal);
         var clawCycles = ClawCycleTargets(fit).ToDictionary(m => $"{m.Path}|51", StringComparer.Ordinal);
+        var cloakVelocities = CloakVelocityTargets(fit).ToDictionary(m => $"{m.Path}|306", StringComparer.Ordinal);
+        foreach (var (key, module) in cloakVelocities)
+        {
+            expected[key] = new(StringComparer.Ordinal);
+            labels[key] = ($"Module/g{module.GroupId} {AttributeName(306)}", module.Path!, 306);
+        }
         foreach (var (key, module) in clawCycles)
         {
             // A missing selected authority remains a gap even when both captures omit the target.
@@ -109,6 +115,7 @@ internal sealed partial class Comparer(StaticData data, Tolerance tolerance, Has
                             || ishkurDrones.ContainsKey(authorityKey)))
                             && !(source == "legacy" && (fittingCpuSources.ContainsKey(authorityKey)
                                 || capitalRepairPower.ContainsKey(authorityKey)
+                                || cloakVelocities.ContainsKey(authorityKey)
                                 || clawCycles.ContainsKey(authorityKey)))) gaps++;
                         continue;
                     }
@@ -166,6 +173,12 @@ internal sealed partial class Comparer(StaticData data, Tolerance tolerance, Has
             if (clawCycles.ContainsKey(key))
             {
                 JudgeClawCycle(cluster, path, values, actual, missingKind, target,
+                    mismatches, adjudications, agreement, ref gaps);
+                continue;
+            }
+            if (cloakVelocities.ContainsKey(key))
+            {
+                JudgeCloakVelocity(cluster, path, values, actual, missingKind, target,
                     mismatches, adjudications, agreement, ref gaps);
                 continue;
             }
