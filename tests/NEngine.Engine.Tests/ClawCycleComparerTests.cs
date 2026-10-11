@@ -64,7 +64,10 @@ public sealed class ClawCycleComparerTests
         foreach (var state in Enum.GetValues<ModuleState>())
         {
             items[module.Index] = module with { State = state };
-            Assert.Equal(3, comparer.Judge(fit, actual, refs).Adjudications.Count);
+            var stateOutcome = comparer.Judge(fit, actual, refs);
+            Assert.Equal(3, stateOutcome.Adjudications.Count(f => f.Target?.Attribute == 51));
+            Assert.Equal(state == ModuleState.Offline ? 1 : 0,
+                stateOutcome.Adjudications.Count(f => f.Target?.Attribute == 54));
         }
         items[module.Index] = module with { Skills = new HashSet<int>() };
         Assert.Equal(2, comparer.Judge(fit, actual, refs).Adjudications.Count);
