@@ -137,7 +137,7 @@ public readonly record struct LayerDefinition(double Capacity, double Hitpoints,
 public enum ModuleKind : byte
 {
     Turret, LocalRepair, Missile, Neutralizer, Nos, Injection, Ecm, SensorDamp, TrackingDisruption,
-    WarpDisruption, StasisWeb, TargetPainter, RemoteRepair,
+    WarpDisruption, StasisWeb, TargetPainter, RemoteRepair, RemoteCapacitor,
 }
 
 /// <summary>
@@ -155,7 +155,8 @@ public readonly record struct FittedModule(
     NeutralizerParameters? Neutralizer = null, NosParameters? Nos = null, InjectionParameters? Injection = null,
     EcmParameters? Ecm = null, DampParameters? Damp = null, DisruptionParameters? Disruption = null,
     TurretAttributeSlots? TurretSlots = null, long? StopAtUs = null, WarpParameters? Warp = null,
-    double? WebPercent = null, double? PainterPercent = null, int RepairAmountSlot = -1)
+    double? WebPercent = null, double? PainterPercent = null, int RepairAmountSlot = -1,
+    RemoteCapacitorSlots? RemoteCapacitor = null)
 {
     public bool HasTarget => Target >= 0;
     public bool IsDroneWeapon => Drone >= 0;
@@ -172,6 +173,9 @@ public sealed record NeutralizerParameters(double Amount, double Falloff);
 
 /// <summary>Final fitted ordinary NOS 90 amount and 2044 falloff; admission requires 1945 override zero.</summary>
 public sealed record NosParameters(double Amount, double Falloff);
+
+/// <summary>Source slots in the owning hull's shared fitted AttributeState.</summary>
+public sealed record RemoteCapacitorSlots(int Amount, int Cycle, int Cost, int Range);
 
 /// <summary>Final fitted charge 67 amount and installed charge identity; stock is explicit scenario state.</summary>
 public sealed record InjectionParameters(double Amount, int ChargeTypeId);

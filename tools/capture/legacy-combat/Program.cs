@@ -28,7 +28,8 @@ foreach (var s in world.Ships)
         a.Active = true;
         if (version is 11 or 12 && setup.GetProperty("inactiveAbilities").TryGetProperty(s.Id, out var inactive))
             a.Active = !inactive.EnumerateArray().Any(i => i.GetString() == a.Id);
-        a.TargetId = version == 15 ? setup.GetProperty("repairTargets").GetProperty(s.Id)
+        a.TargetId = version == 16 ? setup.GetProperty("energyTargets").GetProperty(s.Id).GetString()
+            : version == 15 ? setup.GetProperty("repairTargets").GetProperty(s.Id)
             [s.Abilities.IndexOf(a)].GetString() : a.Repair is not null || version == 8 ? s.Id
             : version == 5 ? targets[0] : targets.Single();
     }
@@ -64,6 +65,7 @@ var input = new
                 var neutralizer = version == 6 && p.Energy?.Operation == "neutralize";
                 var nos = version == 7 && p.Energy?.Operation == "nosferatu";
                 var injection = version == 8 && p.Energy?.Operation == "inject";
+                var remoteCapacitor = version == 16 && p.Energy?.Operation == "transmit";
                 var ecm = version == 9 && a.Effects.Any(e => e.Ecm is not null);
                 var damp = version == 10 && a.Effects.Any(e => e.SensorDampening);
                 var disruption = version == 11 && a.Effects.Any(e => e.Channel == EffectChannel.TurretTracking);
@@ -71,12 +73,13 @@ var input = new
                 var painter = version == 14 && a.Effects.Any(e => e.Channel == EffectChannel.SignatureRadius);
                 var warp = version == 12 && a.Effects.Any(e => e.Channel == EffectChannel.WarpScrambleStatus);
                 if (!turret && !neutralizer && !nos && !injection && !ecm && !damp && !disruption
-                    && !warp && !web && !painter && !remote
+                    && !warp && !web && !painter && !remote && !remoteCapacitor
                     && (a.Mechanism != "repair" || repair!.Targeting != "self"
                     || repair.AmountSampling != "activation")) throw new NotSupportedException(a.Mechanism);
                 return new
                 {
-                    a.Id, kind = remote ? "remoteRepair" : painter ? "targetPainter" : web ? "stasisWeb"
+                    a.Id, kind = remoteCapacitor ? "remoteCapacitor"
+                        : remote ? "remoteRepair" : painter ? "targetPainter" : web ? "stasisWeb"
                         : warp ? "warpDisruption"
                         : disruption ? "trackingDisruption"
                         : damp ? "sensorDamp" : ecm ? "ecm"
@@ -84,7 +87,7 @@ var input = new
                         : neutralizer ? "neutralizer" : turret ? "turret" : "localRepair",
                     a.Active,
                     target = remote || turret || neutralizer || nos || ecm || damp || disruption
-                        || warp || web || painter
+                        || warp || web || painter || remoteCapacitor
                         ? a.TargetId ?? (s.Drone is not null ? "zeta" : null) : null,
                     damage = turret ? p.Damage : 0, p.CycleUs, p.Range,
                     p.CapacitorCost,
@@ -127,7 +130,9 @@ foreach (var time in setup.GetProperty("observeAtUs").EnumerateArray().Select(t 
         throw new NotSupportedException("Destruction outside C1 slice.");
     if (version is not (4 or 5) && simulation.Events.Any(e => !kinds.Contains(e.Kind)
         && !(e.Kind == "LockCompleted" && e.TimeUs == 0)))
-        throw new NotSupportedException("Event outside C1 slice.");
+        throw new NotSupportedException("Event outside combat slice: " + string.Join(", ",
+            simulation.Events.Where(e => !kinds.Contains(e.Kind)
+                && !(e.Kind == "LockCompleted" && e.TimeUs == 0)).Select(e => e.Kind).Distinct()));
     var prefix = time.ToString(System.Globalization.CultureInfo.InvariantCulture) + "/";
     var counts = simulation.Events.GroupBy(e => e.Kind)
         .ToDictionary(g => g.Key, g => g.Count(), StringComparer.Ordinal);
@@ -158,6 +163,7 @@ foreach (var time in setup.GetProperty("observeAtUs").EnumerateArray().Select(t 
         stats[path + "armor"] = s.Defense!.Layers[1].Hitpoints;
         stats[path + "hull"] = s.Defense.Layers[2].Hitpoints;
         stats[path + "capacitor"] = s.CapacitorRecharge!.At(time);
+        if (version == 16) RemoteCapacitorCapture.Ship(world, s, path, stats);
         if (version == 11) DisruptionCapture.Ship(s, path, stats);
         if (version == 13) WebCapture.Ship(s, path, stats);
         if (version == 14) PainterCapture.Ship(s, path, stats);
@@ -196,7 +202,8 @@ foreach (var time in setup.GetProperty("observeAtUs").EnumerateArray().Select(t 
                 foreach (var target in world.Ships)
                     stats[module + "target/" + target.Id] = a.Active && a.TargetId == target.Id ? 1 : 0;
             }
-            if (version == 12) WarpCapture.Observe(world, s, a, module, stats);
+            if (version == 16) RemoteCapacitorCapture.Observe(world, simulation, s, a, module, stats);
+            else if (version == 12) WarpCapture.Observe(world, s, a, module, stats);
             else if (version == 11) DisruptionCapture.Observe(world, s, a, module, stats);
             else if (version == 13) WebCapture.Observe(world, s, a, module, stats);
             else if (version == 14) PainterCapture.Observe(world, s, a, module, stats);
@@ -239,6 +246,7 @@ foreach (var time in setup.GetProperty("observeAtUs").EnumerateArray().Select(t 
 var output = JsonSerializer.SerializeToNode(new { input, stats, events = simulation.Events },
     new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase })!;
 if (version == 9) EcmCapture.Fits(output, setup, request, store);
+if (version == 16) RemoteCapacitorCapture.Fits(output, setup, request, store);
 if (version == 10) DampCapture.Fits(output, setup, request, store);
 if (version == 11) DisruptionCapture.Fits(output, setup, request, store);
 if (version == 13) WebCapture.Fits(output, setup, request, store);
