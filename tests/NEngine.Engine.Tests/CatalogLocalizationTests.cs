@@ -1,5 +1,7 @@
+using System.Runtime.CompilerServices;
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using NEngine.Data;
 using NEngine.Host;
 using NEngine.Host.Fitting;
 using Xunit;
@@ -8,17 +10,48 @@ namespace NEngine.Engine.Tests;
 
 public sealed class CatalogLocalizationTests
 {
-    private static JsonNode Fixture(string name)
+    private static string Root()
     {
         var root = new DirectoryInfo(AppContext.BaseDirectory);
         while (!File.Exists(Path.Combine(root!.FullName, "NEngine.slnx"))) root = root.Parent;
-        return JsonNode.Parse(File.ReadAllText(Path.Combine(root.FullName,
-            "tests", "fixtures", "fit-eval-v1", name)))!;
+        return root.FullName;
     }
+
+    private static JsonNode Fixture(string name) => JsonNode.Parse(File.ReadAllText(
+        Path.Combine(Root(), "tests", "fixtures", "fit-eval-v1", name)))!;
 
     private static JsonNode Call(FittingRpcServer server, string method, JsonNode parameters)
         => JsonNode.Parse(server.ProcessLine(JsonSerializer.Serialize(
             new { jsonrpc = "2.0", id = 1, method, @params = parameters }, FitEvalContract.Json))!)!["result"]!;
+
+    [Fact]
+    public void LocalizationExtensionRetainsTheLegacyTablePrefixAndRequiresItsOwnVersion()
+    {
+        var path = Environment.GetEnvironmentVariable(StaticData.PathVariable)
+            ?? Path.Combine(Root(), ".cache", "static", "current.bin");
+        var bytes = File.ReadAllBytes(path);
+        using var reader = new BinaryReader(new MemoryStream(bytes));
+        Assert.Equal(0x4453464Eu, reader.ReadUInt32());
+        Assert.Equal(1, reader.ReadInt32());
+        Assert.Equal(Shared.Data.Build, reader.ReadInt32());
+        Assert.Equal(Shared.Data.SourceSha256, reader.ReadString());
+        int[] rowSizes = [Unsafe.SizeOf<TypeRow>(), Unsafe.SizeOf<TypeAttribute>(), Unsafe.SizeOf<TypeEffect>(),
+            Unsafe.SizeOf<SkillRequirement>(), Unsafe.SizeOf<GroupRow>(), Unsafe.SizeOf<AttributeDef>(),
+            Unsafe.SizeOf<EffectDef>(), Unsafe.SizeOf<Modifier>(), Unsafe.SizeOf<MutaplasmidRow>(),
+            Unsafe.SizeOf<MutaRange>(), Unsafe.SizeOf<MutaMapping>(), 1];
+        foreach (var size in rowSizes)
+        {
+            var count = reader.ReadInt32();
+            reader.BaseStream.Seek((long)count * size, SeekOrigin.Current);
+        }
+        var prefixLength = (int)reader.BaseStream.Position;
+        Assert.Equal(0x4E4C464Eu, reader.ReadUInt32());
+        Assert.Equal(1, reader.ReadInt32());
+        Assert.Contains("Re-run import", Assert.Throws<InvalidDataException>(
+            () => StaticFormat.Read(bytes.AsSpan(0, prefixLength))).Message);
+        bytes[prefixLength + 4] = 99;
+        Assert.Throws<InvalidDataException>(() => StaticFormat.Read(bytes));
+    }
 
     [Fact]
     public void SdeGoldensLockTypesAttributesUnitsAndMissingLanguages()

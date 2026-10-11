@@ -6,11 +6,13 @@ using System.Text;
 
 namespace NEngine.Data;
 
-/// <summary>Binary layout: magic, version, build, source sha256, then each table as (count, raw rows).</summary>
+/// <summary>V1 table prefix, followed by a versioned localization extension. V1 readers ignore the tail.</summary>
 internal static class StaticFormat
 {
-    public const int Version = 2;
+    public const int Version = 1;
     private const uint Magic = 0x4453464E; // "NFSD"
+    private const uint LocalizedMagic = 0x4E4C464E; // "NFLN"
+    private const int LocalizedVersion = 1;
 
     public static void Write(StaticTables t, Stream stream)
     {
@@ -31,6 +33,8 @@ internal static class StaticFormat
         Table(w, t.MutaRanges);
         Table(w, t.MutaMappings);
         Table(w, t.Names);
+        w.Write(LocalizedMagic);
+        w.Write(LocalizedVersion);
         Table(w, t.LocalizedNames);
     }
 
@@ -41,7 +45,7 @@ internal static class StaticFormat
         var version = r.Int32();
         if (version != Version)
             throw new InvalidDataException($"Static data format {version}, engine expects {Version}. Re-run import.");
-        return new StaticTables
+        var tables = new StaticTables
         {
             Build = r.Int32(), SourceSha256 = r.String(),
             Types = r.Table<TypeRow>(), TypeAttributes = r.Table<TypeAttribute>(),
@@ -49,8 +53,11 @@ internal static class StaticFormat
             Groups = r.Table<GroupRow>(), Attributes = r.Table<AttributeDef>(), Effects = r.Table<EffectDef>(),
             Modifiers = r.Table<Modifier>(), Mutaplasmids = r.Table<MutaplasmidRow>(),
             MutaRanges = r.Table<MutaRange>(), MutaMappings = r.Table<MutaMapping>(), Names = r.Table<byte>(),
-            LocalizedNames = r.Table<LocalizedNameRow>(),
         };
+        if (r.Remaining < 8 || r.UInt32() != LocalizedMagic || r.Int32() != LocalizedVersion)
+            throw new InvalidDataException("Static data needs localization extension v1. Re-run import.");
+        tables.LocalizedNames = r.Table<LocalizedNameRow>();
+        return tables;
     }
 
     private static void Table<T>(BinaryWriter w, T[] rows) where T : unmanaged
@@ -63,6 +70,7 @@ internal static class StaticFormat
     {
         private readonly ReadOnlySpan<byte> bytes = bytes;
         private int at;
+        public int Remaining => bytes.Length - at;
 
         public uint UInt32() { var v = BitConverter.ToUInt32(bytes[at..]); at += 4; return v; }
         public int Int32() { var v = BitConverter.ToInt32(bytes[at..]); at += 4; return v; }
