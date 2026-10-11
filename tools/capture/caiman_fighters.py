@@ -1,8 +1,8 @@
 """#335: reproduce the pinned Caiman fighter projection without certifying it.
 
-Run with the pinned Python environment after pyfa/setup.ps1.  --capture writes a
-diagnostic receipt; without it, the same public Pyfa APIs are replayed and the
-retained receipt is checked without changing the static reference.
+Run with the pinned Python environment after pyfa/setup.ps1. The public Pyfa
+APIs and historical reference boundary are checked without writing any files.
+--json prints diagnostic evidence to stdout; it never certifies fighter values.
 """
 import argparse
 import ast
@@ -18,8 +18,9 @@ from pyfa_source_audit import PYFA_SHA, verify
 
 ROOT = Path(__file__).resolve().parents[2]
 CASE = "kb-45647"
-RECEIPT = ROOT / "cases/ref/pyfa/fighter-projection/kb-45647-pyfa.json"
 REFERENCE = ROOT / "cases/ref/pyfa/kb-45647.json"
+REFERENCE_SHA = "c625123195d3857b16973e6f3504f19315f281f494b5b6355ca6d3a7c71337f0"
+EFT_SHA = "b2faef4ecbb393c2e30f35a01bc3d8c9e247479c54012363956d5e03278dffe5"
 
 
 def read(path):
@@ -79,6 +80,8 @@ def api_evidence(source):
 
 def pyfa_projection(args, case):
     verify(args.pyfa)
+    assert hashlib.sha256(case["eft"].encode("utf-8")).hexdigest() == EFT_SHA
+    assert canonical_hash(REFERENCE) == REFERENCE_SHA
     sys.path.insert(0, str(ROOT / "tools/capture/pyfa"))
     capture = load("caiman_pyfa", ROOT / "tools/capture/pyfa/capture.py")
     from fighter_projection import quantities
@@ -160,20 +163,17 @@ def pyfa_projection(args, case):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--capture", action="store_true")
+    parser.add_argument("--json", action="store_true")
     parser.add_argument("--pyfa", type=Path, default=ROOT / ".tools/Pyfa-2.68.0")
     parser.add_argument("--sde", type=Path, required=True)
     args = parser.parse_args()
     case = read(ROOT / f"cases/fits/{CASE}.json")
-    receipt = pyfa_projection(args, case)
-    if args.capture:
-        RECEIPT.parent.mkdir(parents=True, exist_ok=True)
-        with RECEIPT.open("w", encoding="utf-8", newline="\n") as stream:
-            stream.write(json.dumps(receipt, ensure_ascii=False, allow_nan=False, indent=2) + "\n")
+    diagnostic = pyfa_projection(args, case)
+    if args.json:
+        print(json.dumps(diagnostic, ensure_ascii=False, allow_nan=False, indent=2))
     else:
-        assert read(RECEIPT) == receipt, RECEIPT
-    print("Caiman: Einherji II x25 projects to six and remains rejected by the public setter.")
-    print("Cargo: all seven recorded stacks retain their exact type, name, quantity and order.")
+        print("Caiman: Einherji II x25 projects to six and remains rejected by the public setter.")
+        print("Cargo: all seven recorded stacks retain their exact type, name, quantity and order.")
 
 
 if __name__ == "__main__":
