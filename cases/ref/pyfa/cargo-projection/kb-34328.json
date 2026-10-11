@@ -1,0 +1,258 @@
+{
+  "case": "kb-34328",
+  "eftSha256": "fdb110a5f372210675180190a10a69c55fa12b1b65366a56e48d8b1ad6196551",
+  "cargo": [
+    {
+      "typeId": 448,
+      "name": "Warp Scrambler II",
+      "quantity": 1
+    },
+    {
+      "typeId": 1266,
+      "name": "Explosive Coating II",
+      "quantity": 1
+    },
+    {
+      "typeId": 2046,
+      "name": "Damage Control I",
+      "quantity": 3
+    },
+    {
+      "typeId": 2048,
+      "name": "Damage Control II",
+      "quantity": 1
+    },
+    {
+      "typeId": 2173,
+      "name": "Infiltrator I",
+      "quantity": 15
+    },
+    {
+      "typeId": 2281,
+      "name": "Multispectrum Shield Hardener II",
+      "quantity": 5
+    },
+    {
+      "typeId": 2553,
+      "name": "EM Shield Amplifier II",
+      "quantity": 2
+    },
+    {
+      "typeId": 3162,
+      "name": "Light Electron Blaster II",
+      "quantity": 5
+    },
+    {
+      "typeId": 3831,
+      "name": "Medium Shield Extender II",
+      "quantity": 3
+    },
+    {
+      "typeId": 3888,
+      "name": "Co-Processor II",
+      "quantity": 1
+    },
+    {
+      "typeId": 5839,
+      "name": "IFFA Compact Damage Control",
+      "quantity": 1
+    },
+    {
+      "typeId": 5973,
+      "name": "5MN Y-T8 Compact Microwarpdrive",
+      "quantity": 3
+    },
+    {
+      "typeId": 6569,
+      "name": "ML-3 Compact Mining Survey Chipset",
+      "quantity": 3
+    },
+    {
+      "typeId": 10998,
+      "name": "Warp Core Stabilizer I",
+      "quantity": 1
+    },
+    {
+      "typeId": 11269,
+      "name": "Multispectrum Energized Membrane II",
+      "quantity": 1
+    },
+    {
+      "typeId": 11370,
+      "name": "Prototype Cloaking Device I",
+      "quantity": 3
+    },
+    {
+      "typeId": 11577,
+      "name": "Improved Cloaking Device II",
+      "quantity": 1
+    },
+    {
+      "typeId": 12076,
+      "name": "50MN Microwarpdrive II",
+      "quantity": 1
+    },
+    {
+      "typeId": 12612,
+      "name": "Void S",
+      "quantity": 2000
+    },
+    {
+      "typeId": 12614,
+      "name": "Null S",
+      "quantity": 2000
+    },
+    {
+      "typeId": 12731,
+      "name": "Bustard",
+      "quantity": 1
+    },
+    {
+      "typeId": 17478,
+      "name": "Retriever",
+      "quantity": 3
+    },
+    {
+      "typeId": 17482,
+      "name": "Strip Miner I",
+      "quantity": 6
+    },
+    {
+      "typeId": 17938,
+      "name": "Core Probe Launcher I",
+      "quantity": 2
+    },
+    {
+      "typeId": 20349,
+      "name": "400mm Steel Plates II",
+      "quantity": 1
+    },
+    {
+      "typeId": 22460,
+      "name": "Eris",
+      "quantity": 1
+    },
+    {
+      "typeId": 22542,
+      "name": "Mining Laser Upgrade I",
+      "quantity": 6
+    },
+    {
+      "typeId": 22778,
+      "name": "Warp Disrupt Probe",
+      "quantity": 60
+    },
+    {
+      "typeId": 22782,
+      "name": "Interdiction Sphere Launcher I",
+      "quantity": 1
+    },
+    {
+      "typeId": 23009,
+      "name": "Caldari Navy Antimatter Charge S",
+      "quantity": 2000
+    },
+    {
+      "typeId": 26931,
+      "name": "Small Processor Overclocking Unit II",
+      "quantity": 2
+    },
+    {
+      "typeId": 28578,
+      "name": "Ice Harvester Upgrade II",
+      "quantity": 6
+    },
+    {
+      "typeId": 28668,
+      "name": "Nanite Repair Paste",
+      "quantity": 50
+    },
+    {
+      "typeId": 30488,
+      "name": "Sisters Core Scanner Probe",
+      "quantity": 16
+    },
+    {
+      "typeId": 30987,
+      "name": "Small Trimark Armor Pump I",
+      "quantity": 2
+    },
+    {
+      "typeId": 31718,
+      "name": "Medium EM Shield Reinforcer I",
+      "quantity": 3
+    },
+    {
+      "typeId": 31790,
+      "name": "Medium Core Defense Field Extender I",
+      "quantity": 6
+    },
+    {
+      "typeId": 31794,
+      "name": "Small Core Defense Field Extender II",
+      "quantity": 2
+    },
+    {
+      "typeId": 31796,
+      "name": "Medium Core Defense Field Extender II",
+      "quantity": 2
+    },
+    {
+      "typeId": 32782,
+      "name": "Defender Missile I",
+      "quantity": 20
+    },
+    {
+      "typeId": 35656,
+      "name": "10MN Y-S8 Compact Afterburner",
+      "quantity": 4
+    },
+    {
+      "typeId": 37135,
+      "name": "Endurance",
+      "quantity": 2
+    },
+    {
+      "typeId": 37451,
+      "name": "Ice Mining Laser II",
+      "quantity": 2
+    },
+    {
+      "typeId": 44102,
+      "name": "Defender Launcher I",
+      "quantity": 1
+    },
+    {
+      "typeId": 56748,
+      "name": "Stasis Webification Probe",
+      "quantity": 15
+    },
+    {
+      "typeId": 58966,
+      "name": "Compact Interdiction Nullifier",
+      "quantity": 1
+    }
+  ],
+  "fighters": [],
+  "recordedFighters": [],
+  "fittedPaths": [
+    "low:0",
+    "low:1",
+    "low:2",
+    "med:0",
+    "med:1",
+    "med:2",
+    "rig:0",
+    "rig:1",
+    "rig:2",
+    "ship"
+  ],
+  "generator": {
+    "tool": "pyfa",
+    "version": "v2.68.0",
+    "data": "3503375"
+  },
+  "pyfaArchiveSha256": "72dc648184c57a9b89338ab4139c9c083645a0c81e78e39a12ab85a27d324944",
+  "sdeSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+  "referenceCanonicalSha256": "7a3dc3477ab7d56db14fc78b96faf749a0b7d9ee136c94dc2dd2083f76692898"
+}

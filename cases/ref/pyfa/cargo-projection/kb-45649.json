@@ -1,0 +1,139 @@
+{
+  "case": "kb-45649",
+  "eftSha256": "5a8f9e26658eb6eaa3eafc1f4f9b4f7300197e07ceb0b0a44af2f35e515de6d6",
+  "cargo": [
+    {
+      "typeId": 2182,
+      "name": "Guristas Inferno XL Cruise Missile",
+      "quantity": 4000
+    },
+    {
+      "typeId": 16275,
+      "name": "Strontium Clathrates",
+      "quantity": 10150
+    },
+    {
+      "typeId": 17887,
+      "name": "Oxygen Isotopes",
+      "quantity": 1686718
+    },
+    {
+      "typeId": 17888,
+      "name": "Nitrogen Isotopes",
+      "quantity": 177956
+    },
+    {
+      "typeId": 24554,
+      "name": "'Aurora Ominae' Thermal Doomsday",
+      "quantity": 1
+    },
+    {
+      "typeId": 40633,
+      "name": "Bosonic Field Generator",
+      "quantity": 1
+    },
+    {
+      "typeId": 41286,
+      "name": "Inferno Precision XL Cruise Missile",
+      "quantity": 10386
+    },
+    {
+      "typeId": 41287,
+      "name": "Inferno Fury XL Cruise Missile",
+      "quantity": 10078
+    },
+    {
+      "typeId": 41291,
+      "name": "Scourge Fury XL Cruise Missile",
+      "quantity": 10000
+    },
+    {
+      "typeId": 41440,
+      "name": "'Phalarica' Thermal Lance",
+      "quantity": 1
+    },
+    {
+      "typeId": 41490,
+      "name": "Navy Cap Booster 3200",
+      "quantity": 364
+    },
+    {
+      "typeId": 48115,
+      "name": "Agency 'Pyrolancea' DB9 Dose IV",
+      "quantity": 2
+    }
+  ],
+  "fighters": [
+    {
+      "typeId": 40557,
+      "name": "Dragonfly II",
+      "quantity": 6
+    },
+    {
+      "typeId": 40560,
+      "name": "Ametat II",
+      "quantity": 6
+    },
+    {
+      "typeId": 40561,
+      "name": "Malleus II",
+      "quantity": 6
+    }
+  ],
+  "recordedFighters": [
+    {
+      "name": "Dragonfly II",
+      "quantity": 9
+    },
+    {
+      "name": "Ametat II",
+      "quantity": 6
+    },
+    {
+      "name": "Malleus II",
+      "quantity": 6
+    }
+  ],
+  "fittedPaths": [
+    "drone:0",
+    "drone:1",
+    "drone:2",
+    "high:0",
+    "high:1",
+    "high:2",
+    "high:3",
+    "high:4",
+    "high:5",
+    "high:6",
+    "high:7",
+    "low:0",
+    "low:1",
+    "low:2",
+    "low:3",
+    "low:4",
+    "med:0",
+    "med:1",
+    "med:2",
+    "med:3",
+    "med:4",
+    "med:5",
+    "med:6",
+    "med:7",
+    "rig:0",
+    "rig:1",
+    "rig:2",
+    "ship"
+  ],
+  "generator": {
+    "tool": "pyfa",
+    "version": "v2.68.0",
+    "data": "3503375"
+  },
+  "pyfaArchiveSha256": "72dc648184c57a9b89338ab4139c9c083645a0c81e78e39a12ab85a27d324944",
+  "sdeSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+  "blocker": {
+    "type": "AttributeError",
+    "message": "'NoneType' object has no attribute 'factorReload'",
+    "stage": "stats/getDroneDps/Fighter.getCycleParametersPerEffect"
+  }
+}

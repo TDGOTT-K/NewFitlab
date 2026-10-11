@@ -1,0 +1,240 @@
+{
+  "case": "kb-42241",
+  "generator": {
+    "tool": "legacy",
+    "version": "53ac75391ce1673a2fb591e676a351d10ef51c26",
+    "data": "3503375",
+    "coreDllSha256": "c53b841adaf0a2d420585366e249c9e8c7b53ff49433e8395abd1a35f4fb321b",
+    "sourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+    "reactiveArmorMode": "initial"
+  },
+  "eftSha256": "6d0006cc27f0c03a0c1332a6ce8da422ff53a1fd86c0d8aeb20e1a0caaeef999",
+  "import": {
+    "source": {
+      "buildNumber": 3503375,
+      "archiveSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+      "indexSha256": "a73672fa5526f05d04095674b75d0d06b8763c1b0c542713b834daefee3d71da",
+      "ruleVersion": "eve-static-dogma-v130"
+    },
+    "fit": null,
+    "issues": [
+      {
+        "code": "FIT_INVENTORY_CRYSTAL",
+        "message": "Use physical crystal identities and durability, not fungible stacks.",
+        "line": 82,
+        "fieldPath": null
+      },
+      {
+        "code": "FIT_INVENTORY_CRYSTAL",
+        "message": "Use physical crystal identities and durability, not fungible stacks.",
+        "line": 83,
+        "fieldPath": null
+      },
+      {
+        "code": "FIT_INVENTORY_CRYSTAL",
+        "message": "Use physical crystal identities and durability, not fungible stacks.",
+        "line": 84,
+        "fieldPath": null
+      },
+      {
+        "code": "FIT_INVENTORY_CRYSTAL",
+        "message": "Use physical crystal identities and durability, not fungible stacks.",
+        "line": 85,
+        "fieldPath": null
+      },
+      {
+        "code": "FIT_INVENTORY_CRYSTAL",
+        "message": "Use physical crystal identities and durability, not fungible stacks.",
+        "line": 86,
+        "fieldPath": null
+      },
+      {
+        "code": "FIT_INVENTORY_CRYSTAL",
+        "message": "Use physical crystal identities and durability, not fungible stacks.",
+        "line": 87,
+        "fieldPath": null
+      },
+      {
+        "code": "FIT_INVENTORY_CRYSTAL",
+        "message": "Use physical crystal identities and durability, not fungible stacks.",
+        "line": 88,
+        "fieldPath": null
+      },
+      {
+        "code": "FIT_INVENTORY_CRYSTAL",
+        "message": "Use physical crystal identities and durability, not fungible stacks.",
+        "line": 89,
+        "fieldPath": null
+      },
+      {
+        "code": "FIT_INVENTORY_CRYSTAL",
+        "message": "Use physical crystal identities and durability, not fungible stacks.",
+        "line": 90,
+        "fieldPath": null
+      },
+      {
+        "code": "FIT_INVENTORY_CRYSTAL",
+        "message": "Use physical crystal identities and durability, not fungible stacks.",
+        "line": 91,
+        "fieldPath": null
+      },
+      {
+        "code": "FIT_INVENTORY_CRYSTAL",
+        "message": "Use physical crystal identities and durability, not fungible stacks.",
+        "line": 117,
+        "fieldPath": null
+      },
+      {
+        "code": "FIT_INVENTORY_CRYSTAL",
+        "message": "Use physical crystal identities and durability, not fungible stacks.",
+        "line": 118,
+        "fieldPath": null
+      },
+      {
+        "code": "FIT_INVENTORY_CRYSTAL",
+        "message": "Use physical crystal identities and durability, not fungible stacks.",
+        "line": 119,
+        "fieldPath": null
+      },
+      {
+        "code": "FIT_INVENTORY_CRYSTAL",
+        "message": "Use physical crystal identities and durability, not fungible stacks.",
+        "line": 120,
+        "fieldPath": null
+      }
+    ],
+    "losses": [
+      {
+        "code": "EFT_IDENTITIES",
+        "message": "Native fit/item identities are new deterministic import identities; original identities are absent.",
+        "line": null,
+        "fieldPath": "/id"
+      },
+      {
+        "code": "EFT_SKILLS",
+        "message": "No skill snapshot: explicit untrained policy and empty skills. Select a pilot before evaluating skill-valid fitting.",
+        "line": null,
+        "fieldPath": "/skills"
+      },
+      {
+        "code": "EFT_MODULE_STATE",
+        "message": "Installed modules are online unless /offline, inactive and not overheated. EFT does not encode activation or heat.",
+        "line": null,
+        "fieldPath": "/items"
+      },
+      {
+        "code": "EFT_INVENTORY_STATE",
+        "message": "Loaded magazine quantities and mounted crystal identity/wear are unknown; they are not filled or made pristine.",
+        "line": null,
+        "fieldPath": "/inventory"
+      },
+      {
+        "code": "EFT_DEPLOYMENT",
+        "message": "Drones and fighters are stored, not deployed. Fighter members are grouped by native maximum size; original squadron/tube identities are absent.",
+        "line": null,
+        "fieldPath": "/fighters"
+      },
+      {
+        "code": "EFT_BOOSTER_STATE",
+        "message": "Boosters are static selections with no selected side effects, not authenticated consumption outcomes.",
+        "line": null,
+        "fieldPath": "/boosters"
+      },
+      {
+        "code": "EFT_CONTEXT",
+        "message": "Tactical mode, notes, tags, folder, metric/target context, prices, pilot provenance and random receipts are absent.",
+        "line": null,
+        "fieldPath": null
+      }
+    ],
+    "ruleVersion": "eft-text-v2",
+    "state": "rejected",
+    "scope": "text_translation_not_fitting_validity_or_lossless_native_document"
+  },
+  "blocker": [
+    {
+      "code": "FIT_INVENTORY_CRYSTAL",
+      "message": "Use physical crystal identities and durability, not fungible stacks.",
+      "line": 82,
+      "fieldPath": null
+    },
+    {
+      "code": "FIT_INVENTORY_CRYSTAL",
+      "message": "Use physical crystal identities and durability, not fungible stacks.",
+      "line": 83,
+      "fieldPath": null
+    },
+    {
+      "code": "FIT_INVENTORY_CRYSTAL",
+      "message": "Use physical crystal identities and durability, not fungible stacks.",
+      "line": 84,
+      "fieldPath": null
+    },
+    {
+      "code": "FIT_INVENTORY_CRYSTAL",
+      "message": "Use physical crystal identities and durability, not fungible stacks.",
+      "line": 85,
+      "fieldPath": null
+    },
+    {
+      "code": "FIT_INVENTORY_CRYSTAL",
+      "message": "Use physical crystal identities and durability, not fungible stacks.",
+      "line": 86,
+      "fieldPath": null
+    },
+    {
+      "code": "FIT_INVENTORY_CRYSTAL",
+      "message": "Use physical crystal identities and durability, not fungible stacks.",
+      "line": 87,
+      "fieldPath": null
+    },
+    {
+      "code": "FIT_INVENTORY_CRYSTAL",
+      "message": "Use physical crystal identities and durability, not fungible stacks.",
+      "line": 88,
+      "fieldPath": null
+    },
+    {
+      "code": "FIT_INVENTORY_CRYSTAL",
+      "message": "Use physical crystal identities and durability, not fungible stacks.",
+      "line": 89,
+      "fieldPath": null
+    },
+    {
+      "code": "FIT_INVENTORY_CRYSTAL",
+      "message": "Use physical crystal identities and durability, not fungible stacks.",
+      "line": 90,
+      "fieldPath": null
+    },
+    {
+      "code": "FIT_INVENTORY_CRYSTAL",
+      "message": "Use physical crystal identities and durability, not fungible stacks.",
+      "line": 91,
+      "fieldPath": null
+    },
+    {
+      "code": "FIT_INVENTORY_CRYSTAL",
+      "message": "Use physical crystal identities and durability, not fungible stacks.",
+      "line": 117,
+      "fieldPath": null
+    },
+    {
+      "code": "FIT_INVENTORY_CRYSTAL",
+      "message": "Use physical crystal identities and durability, not fungible stacks.",
+      "line": 118,
+      "fieldPath": null
+    },
+    {
+      "code": "FIT_INVENTORY_CRYSTAL",
+      "message": "Use physical crystal identities and durability, not fungible stacks.",
+      "line": 119,
+      "fieldPath": null
+    },
+    {
+      "code": "FIT_INVENTORY_CRYSTAL",
+      "message": "Use physical crystal identities and durability, not fungible stacks.",
+      "line": 120,
+      "fieldPath": null
+    }
+  ]
+}

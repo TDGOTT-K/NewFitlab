@@ -1,0 +1,197 @@
+{
+  "case": "kb-12753",
+  "eftSha256": "3806a8cef0d6ea6b7feba9859839e45e3306bcc54da6807c922afcfaac058469",
+  "cargo": [
+    {
+      "typeId": 1405,
+      "name": "Inertial Stabilizers II",
+      "quantity": 2
+    },
+    {
+      "typeId": 1436,
+      "name": "Auto Targeting System II",
+      "quantity": 1
+    },
+    {
+      "typeId": 1978,
+      "name": "Tracking Computer II",
+      "quantity": 2
+    },
+    {
+      "typeId": 2048,
+      "name": "Damage Control II",
+      "quantity": 1
+    },
+    {
+      "typeId": 2281,
+      "name": "Multispectrum Shield Hardener II",
+      "quantity": 1
+    },
+    {
+      "typeId": 4403,
+      "name": "Reactive Armor Hardener",
+      "quantity": 1
+    },
+    {
+      "typeId": 11379,
+      "name": "Hawk",
+      "quantity": 1
+    },
+    {
+      "typeId": 11577,
+      "name": "Improved Cloaking Device II",
+      "quantity": 1
+    },
+    {
+      "typeId": 15681,
+      "name": "Caldari Navy Ballistic Control System",
+      "quantity": 2
+    },
+    {
+      "typeId": 15761,
+      "name": "Federation Navy 1MN Afterburner",
+      "quantity": 1
+    },
+    {
+      "typeId": 16068,
+      "name": "Caldari Navy Light Missile Launcher",
+      "quantity": 4
+    },
+    {
+      "typeId": 18799,
+      "name": "Corelum C-Type Multispectrum Energized Membrane",
+      "quantity": 1
+    },
+    {
+      "typeId": 19173,
+      "name": "Gistii A-Type Small Shield Booster",
+      "quantity": 1
+    },
+    {
+      "typeId": 22436,
+      "name": "Widow",
+      "quantity": 1
+    },
+    {
+      "typeId": 26929,
+      "name": "Small Processor Overclocking Unit I",
+      "quantity": 1
+    },
+    {
+      "typeId": 27361,
+      "name": "Caldari Navy Scourge Light Missile",
+      "quantity": 20000
+    },
+    {
+      "typeId": 28280,
+      "name": "'Augmented' Hornet",
+      "quantity": 3
+    },
+    {
+      "typeId": 28668,
+      "name": "Nanite Repair Paste",
+      "quantity": 172
+    },
+    {
+      "typeId": 28758,
+      "name": "Sisters Core Probe Launcher",
+      "quantity": 2
+    },
+    {
+      "typeId": 28999,
+      "name": "Optimal Range Script",
+      "quantity": 2
+    },
+    {
+      "typeId": 29001,
+      "name": "Tracking Speed Script",
+      "quantity": 2
+    },
+    {
+      "typeId": 30488,
+      "name": "Sisters Core Scanner Probe",
+      "quantity": 16
+    },
+    {
+      "typeId": 31376,
+      "name": "Small Capacitor Control Circuit II",
+      "quantity": 1
+    },
+    {
+      "typeId": 31722,
+      "name": "Small EM Shield Reinforcer II",
+      "quantity": 1
+    },
+    {
+      "typeId": 31794,
+      "name": "Small Core Defense Field Extender II",
+      "quantity": 1
+    },
+    {
+      "typeId": 31922,
+      "name": "Caldari Navy Small Shield Extender",
+      "quantity": 1
+    },
+    {
+      "typeId": 33474,
+      "name": "Mobile Depot",
+      "quantity": 1
+    },
+    {
+      "typeId": 41212,
+      "name": "Republic Fleet Small Cap Battery",
+      "quantity": 1
+    },
+    {
+      "typeId": 47915,
+      "name": "Veles Light Entropic Disintegrator",
+      "quantity": 1
+    },
+    {
+      "typeId": 47926,
+      "name": "Occult S",
+      "quantity": 32532
+    },
+    {
+      "typeId": 47927,
+      "name": "Mystic S",
+      "quantity": 33161
+    },
+    {
+      "typeId": 52254,
+      "name": "Draugur",
+      "quantity": 1
+    }
+  ],
+  "fighters": [],
+  "recordedFighters": [],
+  "fittedPaths": [
+    "high:0",
+    "high:1",
+    "low:0",
+    "low:1",
+    "low:2",
+    "low:3",
+    "low:4",
+    "low:5",
+    "low:6",
+    "med:0",
+    "med:1",
+    "rig:0",
+    "rig:1",
+    "ship"
+  ],
+  "generator": {
+    "tool": "pyfa",
+    "version": "v2.68.0",
+    "data": "3503375"
+  },
+  "pyfaArchiveSha256": "72dc648184c57a9b89338ab4139c9c083645a0c81e78e39a12ab85a27d324944",
+  "sdeSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+  "knownIncorrectOptionalLockTimes": {
+    "lock.time_40m_s": 22.579411949673457,
+    "lock.time_400m_s": 9.703782201621454
+  },
+  "lockTimeLimitation": "#122: separate Pyfa cloak penalty group; not standard answers",
+  "referenceCanonicalSha256": "1483a23b801952e78fb982ea80842dbcf405f9b212d0c69ee9f429776a618d95"
+}

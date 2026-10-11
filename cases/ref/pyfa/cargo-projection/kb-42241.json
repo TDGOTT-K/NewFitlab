@@ -1,0 +1,539 @@
+{
+  "case": "kb-42241",
+  "eftSha256": "6d0006cc27f0c03a0c1332a6ce8da422ff53a1fd86c0d8aeb20e1a0caaeef999",
+  "cargo": [
+    {
+      "typeId": 482,
+      "name": "Miner II",
+      "quantity": 4
+    },
+    {
+      "typeId": 1248,
+      "name": "Capacitor Flux Coil II",
+      "quantity": 8
+    },
+    {
+      "typeId": 3561,
+      "name": "CONCORD Dual Giga Beam Laser",
+      "quantity": 4
+    },
+    {
+      "typeId": 4347,
+      "name": "Pithum A-Type Multispectrum Shield Hardener",
+      "quantity": 2
+    },
+    {
+      "typeId": 11640,
+      "name": "Warp Core Stabilizer II",
+      "quantity": 6
+    },
+    {
+      "typeId": 12753,
+      "name": "Impel",
+      "quantity": 1
+    },
+    {
+      "typeId": 14144,
+      "name": "Dark Blood Capacitor Power Relay",
+      "quantity": 8
+    },
+    {
+      "typeId": 14238,
+      "name": "Shadow Serpentis Tracking Computer",
+      "quantity": 2
+    },
+    {
+      "typeId": 14262,
+      "name": "Dark Blood Stasis Webifier",
+      "quantity": 1
+    },
+    {
+      "typeId": 14844,
+      "name": "Chelm's Modified Heavy Energy Neutralizer",
+      "quantity": 1
+    },
+    {
+      "typeId": 14964,
+      "name": "Chelm's Modified Thermal Energized Membrane",
+      "quantity": 1
+    },
+    {
+      "typeId": 14980,
+      "name": "Chelm's Modified EM Energized Membrane",
+      "quantity": 1
+    },
+    {
+      "typeId": 14996,
+      "name": "Chelm's Modified Explosive Energized Membrane",
+      "quantity": 1
+    },
+    {
+      "typeId": 15012,
+      "name": "Chelm's Modified Kinetic Energized Membrane",
+      "quantity": 1
+    },
+    {
+      "typeId": 15028,
+      "name": "Chelm's Modified EM Armor Hardener",
+      "quantity": 1
+    },
+    {
+      "typeId": 15044,
+      "name": "Chelm's Modified Thermal Armor Hardener",
+      "quantity": 1
+    },
+    {
+      "typeId": 15060,
+      "name": "Chelm's Modified Kinetic Armor Hardener",
+      "quantity": 1
+    },
+    {
+      "typeId": 15078,
+      "name": "Draclira's Modified Explosive Armor Hardener",
+      "quantity": 1
+    },
+    {
+      "typeId": 15462,
+      "name": "Strong Frentix Booster",
+      "quantity": 3
+    },
+    {
+      "typeId": 15465,
+      "name": "Strong Mindflood Booster",
+      "quantity": 10
+    },
+    {
+      "typeId": 15478,
+      "name": "Strong Drop Booster",
+      "quantity": 10
+    },
+    {
+      "typeId": 15705,
+      "name": "Imperial Navy Thermal Armor Hardener",
+      "quantity": 2
+    },
+    {
+      "typeId": 15707,
+      "name": "Imperial Navy Kinetic Armor Hardener",
+      "quantity": 2
+    },
+    {
+      "typeId": 15709,
+      "name": "Imperial Navy Explosive Armor Hardener",
+      "quantity": 2
+    },
+    {
+      "typeId": 15711,
+      "name": "Imperial Navy EM Armor Hardener",
+      "quantity": 2
+    },
+    {
+      "typeId": 15790,
+      "name": "Caldari Navy Cloaking Device",
+      "quantity": 1
+    },
+    {
+      "typeId": 15810,
+      "name": "Imperial Navy Heat Sink",
+      "quantity": 4
+    },
+    {
+      "typeId": 15891,
+      "name": "Republic Fleet Warp Disruptor",
+      "quantity": 1
+    },
+    {
+      "typeId": 15963,
+      "name": "Imperial Navy Large EMP Smartbomb",
+      "quantity": 6
+    },
+    {
+      "typeId": 16274,
+      "name": "Helium Isotopes",
+      "quantity": 996674
+    },
+    {
+      "typeId": 16275,
+      "name": "Strontium Clathrates",
+      "quantity": 4400
+    },
+    {
+      "typeId": 17526,
+      "name": "Imperial Navy Cap Recharger",
+      "quantity": 4
+    },
+    {
+      "typeId": 17559,
+      "name": "Federation Navy Stasis Webifier",
+      "quantity": 1
+    },
+    {
+      "typeId": 17889,
+      "name": "Hydrogen Isotopes",
+      "quantity": 650000
+    },
+    {
+      "typeId": 18789,
+      "name": "Coreli A-Type Multispectrum Coating",
+      "quantity": 1
+    },
+    {
+      "typeId": 18867,
+      "name": "Centum A-Type Thermal Energized Membrane",
+      "quantity": 1
+    },
+    {
+      "typeId": 18871,
+      "name": "Centum A-Type EM Energized Membrane",
+      "quantity": 1
+    },
+    {
+      "typeId": 18875,
+      "name": "Centum A-Type Explosive Energized Membrane",
+      "quantity": 1
+    },
+    {
+      "typeId": 18879,
+      "name": "Centum A-Type Kinetic Energized Membrane",
+      "quantity": 1
+    },
+    {
+      "typeId": 18883,
+      "name": "Centum A-Type Multispectrum Energized Membrane",
+      "quantity": 1
+    },
+    {
+      "typeId": 18973,
+      "name": "Core X-Type EM Armor Hardener",
+      "quantity": 1
+    },
+    {
+      "typeId": 18975,
+      "name": "Core X-Type Explosive Armor Hardener",
+      "quantity": 1
+    },
+    {
+      "typeId": 18977,
+      "name": "Core X-Type Kinetic Armor Hardener",
+      "quantity": 1
+    },
+    {
+      "typeId": 18979,
+      "name": "Core X-Type Thermal Armor Hardener",
+      "quantity": 1
+    },
+    {
+      "typeId": 19119,
+      "name": "Corpus X-Type Heavy Energy Nosferatu",
+      "quantity": 3
+    },
+    {
+      "typeId": 19282,
+      "name": "Pith X-Type EM Shield Hardener",
+      "quantity": 1
+    },
+    {
+      "typeId": 19284,
+      "name": "Pith X-Type Thermal Shield Hardener",
+      "quantity": 1
+    },
+    {
+      "typeId": 19286,
+      "name": "Pith X-Type Explosive Shield Hardener",
+      "quantity": 1
+    },
+    {
+      "typeId": 19288,
+      "name": "Pith X-Type Kinetic Shield Hardener",
+      "quantity": 1
+    },
+    {
+      "typeId": 19359,
+      "name": "Gist X-Type 500MN Microwarpdrive",
+      "quantity": 1
+    },
+    {
+      "typeId": 20026,
+      "name": "Sanshas Radio XL",
+      "quantity": 12
+    },
+    {
+      "typeId": 20028,
+      "name": "Sanshas Microwave XL",
+      "quantity": 6
+    },
+    {
+      "typeId": 20030,
+      "name": "Sanshas Infrared XL",
+      "quantity": 12
+    },
+    {
+      "typeId": 20032,
+      "name": "Sanshas Standard XL",
+      "quantity": 12
+    },
+    {
+      "typeId": 20841,
+      "name": "Sanshas Ultraviolet XL",
+      "quantity": 12
+    },
+    {
+      "typeId": 20843,
+      "name": "Sanshas Xray XL",
+      "quantity": 6
+    },
+    {
+      "typeId": 20845,
+      "name": "Sanshas Gamma XL",
+      "quantity": 12
+    },
+    {
+      "typeId": 20847,
+      "name": "Sanshas Multifrequency XL",
+      "quantity": 6
+    },
+    {
+      "typeId": 21242,
+      "name": "Blood Microwave XL",
+      "quantity": 6
+    },
+    {
+      "typeId": 21254,
+      "name": "Blood Multifrequency XL",
+      "quantity": 8
+    },
+    {
+      "typeId": 23953,
+      "name": "Jump Portal Generator I",
+      "quantity": 1
+    },
+    {
+      "typeId": 24550,
+      "name": "'Judgment' Electromagnetic Doomsday",
+      "quantity": 1
+    },
+    {
+      "typeId": 26888,
+      "name": "Mobile Large Warp Disruptor II",
+      "quantity": 1
+    },
+    {
+      "typeId": 28999,
+      "name": "Optimal Range Script",
+      "quantity": 2
+    },
+    {
+      "typeId": 29009,
+      "name": "Targeting Range Script",
+      "quantity": 5
+    },
+    {
+      "typeId": 29011,
+      "name": "Scan Resolution Script",
+      "quantity": 1
+    },
+    {
+      "typeId": 29148,
+      "name": "Corpse Female",
+      "quantity": 1
+    },
+    {
+      "typeId": 31944,
+      "name": "Republic Fleet Target Painter",
+      "quantity": 2
+    },
+    {
+      "typeId": 33472,
+      "name": "Nestor",
+      "quantity": 1
+    },
+    {
+      "typeId": 33475,
+      "name": "Mobile Tractor Unit",
+      "quantity": 1
+    },
+    {
+      "typeId": 33476,
+      "name": "Mobile Cynosural Inhibitor",
+      "quantity": 1
+    },
+    {
+      "typeId": 33589,
+      "name": "Mobile Scan Inhibitor",
+      "quantity": 2
+    },
+    {
+      "typeId": 33985,
+      "name": "Prototype Hyperspatial Accelerator",
+      "quantity": 3
+    },
+    {
+      "typeId": 34483,
+      "name": "Shadow Serpentis Inertial Stabilizers",
+      "quantity": 4
+    },
+    {
+      "typeId": 36910,
+      "name": "Antipharmakon Iokira",
+      "quantity": 10
+    },
+    {
+      "typeId": 37631,
+      "name": "Corpus X-Type Heavy Energy Neutralizer",
+      "quantity": 2
+    },
+    {
+      "typeId": 40631,
+      "name": "'Holy Destiny' Electromagnetic Lance",
+      "quantity": 1
+    },
+    {
+      "typeId": 40633,
+      "name": "Bosonic Field Generator",
+      "quantity": 1
+    },
+    {
+      "typeId": 40664,
+      "name": "Dark Blood Capital Energy Neutralizer",
+      "quantity": 2
+    },
+    {
+      "typeId": 40670,
+      "name": "Dark Blood Capital Energy Nosferatu",
+      "quantity": 2
+    },
+    {
+      "typeId": 41059,
+      "name": "Domination Heavy Stasis Grappler",
+      "quantity": 1
+    },
+    {
+      "typeId": 41155,
+      "name": "ECCM Script",
+      "quantity": 3
+    },
+    {
+      "typeId": 41191,
+      "name": "Sentient Sensor Booster",
+      "quantity": 3
+    },
+    {
+      "typeId": 41202,
+      "name": "Sentient Damage Control",
+      "quantity": 1
+    },
+    {
+      "typeId": 41253,
+      "name": "50000MN Microwarpdrive II",
+      "quantity": 1
+    },
+    {
+      "typeId": 41330,
+      "name": "Scorch XL",
+      "quantity": 18
+    },
+    {
+      "typeId": 41332,
+      "name": "Conflagration XL",
+      "quantity": 15
+    },
+    {
+      "typeId": 41334,
+      "name": "Gleam XL",
+      "quantity": 18
+    },
+    {
+      "typeId": 41336,
+      "name": "Aurora XL",
+      "quantity": 28
+    },
+    {
+      "typeId": 41459,
+      "name": "CONCORD Capital Shield Extender",
+      "quantity": 2
+    },
+    {
+      "typeId": 41486,
+      "name": "Capital Cap Battery II",
+      "quantity": 1
+    },
+    {
+      "typeId": 41490,
+      "name": "Navy Cap Booster 3200",
+      "quantity": 282
+    },
+    {
+      "typeId": 41493,
+      "name": "Capital Capacitor Booster II",
+      "quantity": 1
+    },
+    {
+      "typeId": 41517,
+      "name": "Armor EM Resistance Script",
+      "quantity": 1
+    },
+    {
+      "typeId": 41518,
+      "name": "Armor Thermal Resistance Script",
+      "quantity": 1
+    },
+    {
+      "typeId": 41519,
+      "name": "Armor Kinetic Resistance Script",
+      "quantity": 1
+    },
+    {
+      "typeId": 43658,
+      "name": "Amarr Phenomena Generator",
+      "quantity": 1
+    },
+    {
+      "typeId": 46001,
+      "name": "Agency 'Hardshell' TB3 Dose I",
+      "quantity": 1
+    },
+    {
+      "typeId": 48115,
+      "name": "Agency 'Pyrolancea' DB9 Dose IV",
+      "quantity": 3
+    }
+  ],
+  "fighters": [],
+  "recordedFighters": [],
+  "fittedPaths": [
+    "high:0",
+    "high:1",
+    "high:2",
+    "high:3",
+    "high:4",
+    "high:5",
+    "high:6",
+    "high:7",
+    "low:0",
+    "low:1",
+    "low:2",
+    "low:3",
+    "low:4",
+    "low:5",
+    "low:6",
+    "low:7",
+    "med:0",
+    "med:1",
+    "med:2",
+    "med:3",
+    "med:4",
+    "med:5",
+    "rig:0",
+    "rig:1",
+    "rig:2",
+    "ship"
+  ],
+  "generator": {
+    "tool": "pyfa",
+    "version": "v2.68.0",
+    "data": "3503375"
+  },
+  "pyfaArchiveSha256": "72dc648184c57a9b89338ab4139c9c083645a0c81e78e39a12ab85a27d324944",
+  "sdeSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+  "referenceCanonicalSha256": "f17130e64a8512012b972101fbba339a00593d70d0ddb61f815acb579da2b7f8"
+}

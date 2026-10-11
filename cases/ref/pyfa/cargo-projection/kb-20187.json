@@ -1,0 +1,247 @@
+{
+  "case": "kb-20187",
+  "eftSha256": "57f71e1180d649be3eae425a64c7b0e506d8d4cae6c252210dcd7c5a0f9ebd51",
+  "cargo": [
+    {
+      "typeId": 803,
+      "name": "Mjolnir Cruise Missile Blueprint",
+      "quantity": 1
+    },
+    {
+      "typeId": 804,
+      "name": "Scourge Cruise Missile Blueprint",
+      "quantity": 1
+    },
+    {
+      "typeId": 805,
+      "name": "Inferno Cruise Missile Blueprint",
+      "quantity": 1
+    },
+    {
+      "typeId": 806,
+      "name": "Nova Cruise Missile Blueprint",
+      "quantity": 1
+    },
+    {
+      "typeId": 807,
+      "name": "Nova Heavy Missile Blueprint",
+      "quantity": 1
+    },
+    {
+      "typeId": 808,
+      "name": "Mjolnir Heavy Missile Blueprint",
+      "quantity": 1
+    },
+    {
+      "typeId": 809,
+      "name": "Inferno Heavy Missile Blueprint",
+      "quantity": 1
+    },
+    {
+      "typeId": 810,
+      "name": "Scourge Heavy Missile Blueprint",
+      "quantity": 1
+    },
+    {
+      "typeId": 1319,
+      "name": "Expanded Cargohold II",
+      "quantity": 8
+    },
+    {
+      "typeId": 1987,
+      "name": "Signal Amplifier II",
+      "quantity": 2
+    },
+    {
+      "typeId": 2048,
+      "name": "Damage Control II",
+      "quantity": 1
+    },
+    {
+      "typeId": 2185,
+      "name": "Hammerhead II",
+      "quantity": 13
+    },
+    {
+      "typeId": 2281,
+      "name": "Multispectrum Shield Hardener II",
+      "quantity": 2
+    },
+    {
+      "typeId": 2410,
+      "name": "Heavy Missile Launcher II",
+      "quantity": 6
+    },
+    {
+      "typeId": 2456,
+      "name": "Hobgoblin II",
+      "quantity": 14
+    },
+    {
+      "typeId": 2629,
+      "name": "Scourge Fury Heavy Missile",
+      "quantity": 2400
+    },
+    {
+      "typeId": 3831,
+      "name": "Medium Shield Extender II",
+      "quantity": 1
+    },
+    {
+      "typeId": 8529,
+      "name": "Large F-S9 Regolith Compact Shield Extender",
+      "quantity": 2
+    },
+    {
+      "typeId": 10876,
+      "name": "Large Clarity Ward Enduring Shield Booster",
+      "quantity": 1
+    },
+    {
+      "typeId": 11577,
+      "name": "Improved Cloaking Device II",
+      "quantity": 1
+    },
+    {
+      "typeId": 11640,
+      "name": "Warp Core Stabilizer II",
+      "quantity": 1
+    },
+    {
+      "typeId": 12058,
+      "name": "10MN Afterburner II",
+      "quantity": 1
+    },
+    {
+      "typeId": 13321,
+      "name": "Cruise Missile Launcher I Blueprint",
+      "quantity": 1
+    },
+    {
+      "typeId": 16475,
+      "name": "Heavy Gremlin Compact Energy Neutralizer",
+      "quantity": 1
+    },
+    {
+      "typeId": 18055,
+      "name": "Mercoxit Asteroid Mining Crystal Type A I Blueprint",
+      "quantity": 1
+    },
+    {
+      "typeId": 22291,
+      "name": "Ballistic Control System II",
+      "quantity": 1
+    },
+    {
+      "typeId": 24395,
+      "name": "Drone Navigation Computer I",
+      "quantity": 1
+    },
+    {
+      "typeId": 24511,
+      "name": "Inferno Fury Heavy Missile",
+      "quantity": 2640
+    },
+    {
+      "typeId": 25948,
+      "name": "Large Capacitor Control Circuit I",
+      "quantity": 1
+    },
+    {
+      "typeId": 26374,
+      "name": "Large Capacitor Control Circuit II",
+      "quantity": 2
+    },
+    {
+      "typeId": 31119,
+      "name": "Medium Cargohold Optimization I",
+      "quantity": 1
+    },
+    {
+      "typeId": 31125,
+      "name": "Medium Cargohold Optimization II",
+      "quantity": 2
+    },
+    {
+      "typeId": 32787,
+      "name": "Salvage Drone I",
+      "quantity": 5
+    },
+    {
+      "typeId": 35771,
+      "name": "Missile Guidance Enhancer II",
+      "quantity": 1
+    },
+    {
+      "typeId": 41033,
+      "name": "N-JM Compact Omnidirectional Tracking Enhancer",
+      "quantity": 1
+    },
+    {
+      "typeId": 41218,
+      "name": "Republic Fleet Large Cap Battery",
+      "quantity": 2
+    },
+    {
+      "typeId": 54291,
+      "name": "Enduring Multispectrum Shield Hardener",
+      "quantity": 1
+    },
+    {
+      "typeId": 58971,
+      "name": "Enduring Interdiction Nullifier",
+      "quantity": 1
+    },
+    {
+      "typeId": 60341,
+      "name": "Simple Asteroid Mining Crystal Type A I Blueprint",
+      "quantity": 1
+    },
+    {
+      "typeId": 60343,
+      "name": "Coherent Asteroid Mining Crystal Type A I Blueprint",
+      "quantity": 1
+    },
+    {
+      "typeId": 60345,
+      "name": "Variegated Asteroid Mining Crystal Type A I Blueprint",
+      "quantity": 1
+    },
+    {
+      "typeId": 60347,
+      "name": "Complex Asteroid Mining Crystal Type A I Blueprint",
+      "quantity": 1
+    },
+    {
+      "typeId": 60349,
+      "name": "Abyssal Asteroid Mining Crystal Type A I Blueprint",
+      "quantity": 1
+    },
+    {
+      "typeId": 60373,
+      "name": "Mercoxit Asteroid Mining Crystal Type B I Blueprint",
+      "quantity": 1
+    },
+    {
+      "typeId": 90054,
+      "name": "Erratic Ore Mining Crystal Type A I Blueprint",
+      "quantity": 1
+    }
+  ],
+  "fighters": [],
+  "recordedFighters": [],
+  "fittedPaths": [
+    "low:0",
+    "low:1",
+    "low:2",
+    "ship"
+  ],
+  "generator": {
+    "tool": "pyfa",
+    "version": "v2.68.0",
+    "data": "3503375"
+  },
+  "pyfaArchiveSha256": "72dc648184c57a9b89338ab4139c9c083645a0c81e78e39a12ab85a27d324944",
+  "sdeSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+  "referenceCanonicalSha256": "bfda1a9ad05a562f307d207c89ea03f64d6ce63551004339e6f903ca4b327d10"
+}
