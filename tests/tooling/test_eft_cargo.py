@@ -68,7 +68,19 @@ class EftCargoTests(unittest.TestCase):
                 self.extraAttributes = {"maxActiveDrones": 5}
 
             def calculateModifiedAttributes(self):
-                pass
+                for fighter in self.fighters:
+                    fighter.fighterSquadronMaxSize = 25
+
+        class Fighter(Entity):
+            fighterSquadronMaxSize = 6
+
+            @property
+            def amount(self):
+                return self.fighterSquadronMaxSize if self._amount == -1 else self._amount
+
+            @amount.setter
+            def amount(self, value):
+                self._amount = -1 if value >= self.fighterSquadronMaxSize else value
 
         eos = types.ModuleType("eos")
         eos.db = types.SimpleNamespace(getItem=lambda name, **kwargs: items.get(name))
@@ -76,7 +88,8 @@ class EftCargoTests(unittest.TestCase):
             FittingModuleState=types.SimpleNamespace(OFFLINE=0, ONLINE=1, ACTIVE=2, OVERHEATED=3),
             FittingSlot=types.SimpleNamespace(LOW=0, MED=1, HIGH=2, RIG=3, SUBSYSTEM=4))}
         for kind in ("Booster", "Cargo", "Drone", "Fighter", "Implant", "Module", "Ship", "Fit", "Character"):
-            cls = {"Fit": Fit, "Character": types.SimpleNamespace(getAll5=lambda: None)}.get(kind, Entity)
+            cls = {"Fit": Fit, "Fighter": Fighter,
+                   "Character": types.SimpleNamespace(getAll5=lambda: None)}.get(kind, Entity)
             modules["eos.saveddata." + kind.lower()] = types.SimpleNamespace(**{kind: cls})
         case = {"id": "capture-cargo", "skills": "all5", "eft": "[Hull, fit]\nModule\n\nDrone x5\n\n"
                 "Booster\n\nDrone x3\nBooster x1\nCharge x40\nModule x2\nFighter x4"}
@@ -91,8 +104,14 @@ class EftCargoTests(unittest.TestCase):
                 "eft": "[Hull, fit]\nFighter x25\n\nCharge x40\nFighter x2"})
             self.assertEqual({"ship", "drone:0"}, set(bay_paths))
             self.assertEqual(25, bay.fighters[0].amount)
+            self.assertIs(bay, bay.fighters[0].owner)
             self.assertEqual([40, 2], [s.amount for s in bay.cargo])
             self.assertIn("dps.total", capture["total_exclusions"](bay, audited))
+            # Assign after fitted size changes: six must not follow the old full-squadron sentinel to 25.
+            partial, _, _ = capture["parse_fit"]({**case, "eft": "[Hull, fit]\nFighter x6"})
+            self.assertEqual(6, partial.fighters[0].amount)
+            with self.assertRaisesRegex(ValueError, "FIGHTER_QUANTITY:.*requested 26, observed 25"):
+                capture["parse_fit"]({**case, "eft": "[Hull, fit]\nFighter x26"})
             with self.assertRaisesRegex(ValueError, "Unknown Pyfa item"):
                 capture["parse_fit"]({**case, "eft": "[Hull, fit]\n[Cargo]\nUnknown x1"})
 
