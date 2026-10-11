@@ -1,5 +1,23 @@
 [
   {
+    "id": "combat-remote-capacitor", "group": "C8 fitted remote capacitor", "schemaVersion": 16,
+    "observeAtUs": [0, 1000000, 4000000, 5000000, 6000000, 9000000, 10000000, 11000000,
+      15000000, 20000000, 30000000, 60000000],
+    "locks": { "alpha": ["zeta"], "beta": [], "gamma": ["zeta"], "zeta": [] },
+    "energyTargets": { "alpha": "zeta", "beta": "zeta", "gamma": "zeta" },
+    "pilots": [
+      { "id": "alpha", "team": "logistics", "x": 1000, "shield": 1, "armor": 1,
+        "capacitor": 0.5,
+        "eft": "[Rifter, C8 remote capacitor source]\n\n\nSmall Remote Capacitor Transmitter II\n" },
+      { "id": "beta", "team": "logistics", "x": 1000, "shield": 1, "armor": 1,
+        "eft": "[Rifter, C8 unlocked source]\n\n\nSmall Remote Capacitor Transmitter II\n" },
+      { "id": "gamma", "team": "logistics", "x": 15000, "shield": 1, "armor": 1,
+        "eft": "[Rifter, C8 out of range source]\n\n\nSmall Remote Capacitor Transmitter II\n" },
+      { "id": "zeta", "team": "logistics", "x": 0, "shield": 1, "armor": 1, "capacitor": 0.75,
+        "eft": "[Rifter, C8 capacitor recipient]\n" }
+    ]
+  },
+  {
     "id": "combat-target-painter", "group": "C7 fitted target painter", "schemaVersion": 14,
     "observeAtUs": [0, 1000000, 9000000, 10000000, 11000000, 19000000, 20000000,
       21000000, 29000000, 30000000, 31000000, 60000000],

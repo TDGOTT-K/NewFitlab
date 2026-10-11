@@ -14,6 +14,7 @@ public static class CombatEventObservations
         6 => Version6,
         7 => Version6,
         8 => Version6,
+        16 => Version6,
         9 => Version9,
         10 => Version10,
         11 => Version10,

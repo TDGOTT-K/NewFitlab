@@ -602,5 +602,14 @@ Schema 12 的 `combat-warp-disruption` 是单个静止 Warp Disruptor II 与无�
 仅支持采集的单来源、静止、普通 disruptor；不接受 scrambler、稳定器、混合机制或实际跃迁。
 参考与 raw evidence 仅由 unchanged 冻结采集器生成。
 
+Schema 16 的 `combat-remote-capacitor` 是静止友军 Rifter 后勤场景。所有舰船的
+`remoteCapacitorEft` 用锁定 SDE3503375 和 All 5 编译，来源 `fitPath` 绑定真实高槽。
+group67/default6184 的 amount90、cycle73、cost6、range54 槽位在共享舰体 AttributeState 中读取。
+准入仅接受常规零失准、允许且未修饰的接收者；不接受运动、混合机制、弹药或其他后勤模块。
+捕获覆盖已锁定来源、未锁定来源的无支付重试，以及锁定距离内但传输射程外的来源停止。
+每次激活先支付，随后即时传输；接收者满容量时仍支付，交付限制为剩余容量。
+观测包括容量/锁定、来源拟合参数/距离、循环/重试以及实际 EnergyResolved 前后电量。
+参考及完整事件证据仅由 unchanged 冻结旧引擎采集器生成；schema16 不扩展公共 CLI/MCP 协议。
+
 - `cases/DEVIATIONS.md`：一行一条，`| 机制或属性 | 采用 | 依据 |`。
 - `cases/tolerance.json`：`{ "default": 1e-9, "overrides": { "<统计量或属性ID>": { "rel": 1e-6, "why": "..." } } }`。

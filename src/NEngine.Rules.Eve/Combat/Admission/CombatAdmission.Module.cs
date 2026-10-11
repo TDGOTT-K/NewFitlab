@@ -18,6 +18,8 @@ public static partial class CombatAdmission
         if ((m.Kind == ModuleKind.Missile) != (m.Missile is not null)) return CombatAdmissionError.Value;
         if ((m.Kind == ModuleKind.Neutralizer) != (m.Neutralizer is not null)) return CombatAdmissionError.Value;
         if ((m.Kind == ModuleKind.Nos) != (m.Nos is not null)) return CombatAdmissionError.Value;
+        if ((m.Kind == ModuleKind.RemoteCapacitor) != (m.RemoteCapacitor is not null))
+            return CombatAdmissionError.Value;
         if ((m.Kind == ModuleKind.Injection) != (m.Injection is not null)) return CombatAdmissionError.Value;
         if ((m.Kind == ModuleKind.Ecm) != (m.Ecm is not null)) return CombatAdmissionError.Value;
         if ((m.Kind == ModuleKind.SensorDamp) != (m.Damp is not null)) return CombatAdmissionError.Value;
@@ -61,6 +63,13 @@ public static partial class CombatAdmission
             if (!Positive(m.Neutralizer!.Amount) || !NonNegative(m.Neutralizer.Falloff)
                 || m.Range + 3 * m.Neutralizer.Falloff > 1e9 || m.Ammo != 0 || m.AmmoPerActivation != 0)
                 return CombatAdmissionError.Value;
+        }
+        else if (m.Kind == ModuleKind.RemoteCapacitor)
+        {
+            if (m.Target is null || !shipIndex.TryGetValue(m.Target, out target) || target == shipOrdinal)
+                return CombatAdmissionError.Target;
+            if (m.Ammo != 0 || m.AmmoPerActivation != 0 || m.ReloadCapacity != 0 || m.ReloadDurationUs != 0
+                || m.AutomaticReload || m.ReloadReserve != 0) return CombatAdmissionError.Ammunition;
         }
         else if (m.Kind == ModuleKind.Nos)
         {
@@ -139,7 +148,7 @@ public static partial class CombatAdmission
             return CombatAdmissionError.Value;
         var key = m.Kind is ModuleKind.LocalRepair or ModuleKind.Neutralizer or ModuleKind.Nos
             or ModuleKind.Injection or ModuleKind.Ecm or ModuleKind.SensorDamp or ModuleKind.TrackingDisruption
-            or ModuleKind.StasisWeb or ModuleKind.TargetPainter
+            or ModuleKind.StasisWeb or ModuleKind.TargetPainter or ModuleKind.RemoteCapacitor
             or ModuleKind.WarpDisruption
             ? null : SampleKeyCompiler.Compile([
             new("domain", Text: m.Kind == ModuleKind.Turret ? TurretSampleDomain : "missile-lifetime-v1"),
@@ -158,7 +167,7 @@ public static partial class CombatAdmission
             m.RepairAtEnd, key, m.Missile, droneOrdinal, Neutralizer: m.Neutralizer, Nos: m.Nos,
             Injection: m.Injection, Ecm: m.Ecm, Damp: m.Damp, Disruption: m.Disruption,
             TurretSlots: m.TurretSlots, StopAtUs: m.StopAtUs, Warp: m.Warp, WebPercent: m.WebPercent,
-            PainterPercent: m.PainterPercent);
+            PainterPercent: m.PainterPercent, RemoteCapacitor: m.RemoteCapacitor);
         return CombatAdmissionError.None;
     }
 

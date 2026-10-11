@@ -20,6 +20,7 @@ using NEngine.Rules.Eve.Combat.Web;
 using NEngine.Rules.Eve.Combat.Painter;
 using NEngine.Rules.Eve.Combat.Warp;
 using NEngine.Rules.Eve.Combat.Fitted;
+using NEngine.Rules.Eve.Combat.RemoteCapacitor;
 
 namespace NEngine.Host;
 
@@ -55,6 +56,8 @@ public static class CombatCaseRunner
         var painter = scenario.SchemaVersion == 14
             ? simulation.Api<PainterApi>(EveModules.Id(EveModule.Painter)) : null;
         var warp = scenario.SchemaVersion == 12 ? simulation.Api<WarpApi>(EveModules.Id(EveModule.Warp)) : null;
+        var remoteCapacitor = scenario.SchemaVersion == 16
+            ? simulation.Api<RemoteCapacitorApi>(EveModules.Id(EveModule.RemoteCapacitor)) : null;
         var result = new SortedDictionary<string, double>(StringComparer.Ordinal);
         var eventCounts = new Dictionary<string, int>(StringComparer.Ordinal);
         var shotCounts = new Dictionary<int, long>();
@@ -79,6 +82,13 @@ public static class CombatCaseRunner
                 result[path + "armor"] = hp.Armor;
                 result[path + "hull"] = hp.Hull;
                 result[path + "capacitor"] = capacitor.Amount(ship, time);
+                if (remoteCapacitor is not null)
+                {
+                    result[path + "capacitorCapacity"] = definition.Ships[i].Capacitor.Capacity;
+                    for (var t = 0; t < definition.Ships.Length; t++)
+                        result[path + "locks/" + definition.Ships[t].Id] =
+                            targeting.Contains(ship, definition.Ship(t)) ? 1 : 0;
+                }
                 if (painter is not null)
                 {
                     result[path + "painter/fittedSignature"] = definition.Ships[i].SignatureRadius;
@@ -251,6 +261,9 @@ public static class CombatCaseRunner
                     result[path + "energy/rangeMultiplier"] = row.RangeMultiplier;
                     result[path + "energy/conditionSatisfied"] = row.ConditionSatisfied ? 1 : 0;
                 }
+                else if (module.Kind == ModuleKind.RemoteCapacitor)
+                    CombatRemoteCapacitorObservations.Project(definition, fitted, space, module,
+                        remoteCapacitor!.Read(entity), path, result);
                 else if (module.Kind == ModuleKind.Injection)
                 {
                     var row = injection!.Read(entity);
