@@ -176,7 +176,8 @@ public static partial class CombatAdmission
             m.RepairAtEnd, key, m.Missile, droneOrdinal, Neutralizer: m.Neutralizer, Nos: m.Nos,
             Injection: m.Injection, Ecm: m.Ecm, Damp: m.Damp, Disruption: m.Disruption,
             TurretSlots: m.TurretSlots, StopAtUs: m.StopAtUs, Warp: m.Warp, WebPercent: m.WebPercent,
-            PainterPercent: m.PainterPercent, RepairAmountSlot: m.RepairAmountSlot, RemoteCapacitor: m.RemoteCapacitor);
+            PainterPercent: m.PainterPercent, RepairAmountSlot: m.RepairAmountSlot, RemoteCapacitor: m.RemoteCapacitor,
+            ReloadChargeTypeId: m.ReloadChargeTypeId);
         return CombatAdmissionError.None;
     }
 

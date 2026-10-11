@@ -1,5 +1,26 @@
 [
   {
+    "id": "combat-ammo-reload", "group": "C9 fitted in-space ammunition reload", "schemaVersion": 17,
+    "observeAtUs": [0, 1000000, 3000000, 4000000, 5000000, 6000000, 10000000, 14000000, 15000000,
+      16000000, 17000000, 20000000, 26000000],
+    "locks": { "alpha": ["zeta"], "zeta": [] },
+    "reloadCommands": [
+      { "timeUs": 1000000, "ship": "alpha", "module": "eft-4", "kind": "reload" },
+      { "timeUs": 5000000, "ship": "alpha", "module": "eft-4", "kind": "reload" },
+      { "timeUs": 6000000, "ship": "alpha", "module": "eft-4", "kind": "reload" },
+      { "timeUs": 10000000, "ship": "alpha", "module": "eft-4", "kind": "activate", "target": "zeta" },
+      { "timeUs": 16000000, "ship": "alpha", "module": "eft-4", "kind": "activate", "target": "zeta" },
+      { "timeUs": 26000000, "ship": "alpha", "module": "eft-4", "kind": "reload" }
+    ],
+    "pilots": [
+      { "id": "alpha", "x": 0, "shield": 1, "armor": 1,
+        "supply": { "loaded": 3, "reserve": 7, "automaticReload": false },
+        "eft": "[Rifter, C9 finite ammunition]\n\n\n125mm Gatling AutoCannon II, EMP S\n" },
+      { "id": "zeta", "x": 500, "shield": 1, "armor": 1,
+        "eft": "[Rifter, C9 stationary target]\n" }
+    ]
+  },
+  {
     "id": "combat-remote-capacitor", "group": "C8 fitted remote capacitor", "schemaVersion": 16,
     "observeAtUs": [0, 1000000, 4000000, 5000000, 6000000, 9000000, 10000000, 11000000,
       15000000, 20000000, 30000000, 60000000],

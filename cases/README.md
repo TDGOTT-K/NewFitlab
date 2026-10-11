@@ -240,6 +240,29 @@ cycle/active/retry and last energy observations, omits remote range/condition fi
 Capture/validation: `python tools/capture/combat/capture.py --case combat-injection [--validate]`.
 No earlier references, hashes, tolerances or allocation/performance gates change.
 
+C9 uses `schemaVersion: 17` for `combat-ammo-reload`, one stationary fitted Rifter turret and a Rifter target.
+`reloadEft` compiles both All-5 fits with pinned SDE3503375; `fitPath` binds the consuming conventional
+projectile/hybrid turret and installed charge. Dogma supplies damage/profile, cycle, payment, tracking,
+optimal/falloff, magazine capacity, charge volume/identity and reload duration, plus hull capabilities.
+Initial loaded and private reserve counts are explicit finite inventory, owned exclusively by the existing
+turret table. No World inventory copy or independent Host stock is created. Automatic reload is disabled.
+`input.reloadCommands` carries ordered `{timeUs,ship,module,kind,target?}` intents at whole decision seconds;
+`kind` is `reload` or `activate`, and only activation has a target. The frozen controller submits actual
+`ReloadAbility`/`ActivateAbility` commands; it calculates no answers. The generated reference preserves
+494 observations and every raw event: three initial shots exhaust the magazine, 5 s reserves seven charges,
+15 s completes loading without activation, 16 s explicitly resumes firing, and the finite stock is exhausted.
+Paid-cycle reload, duplicate reload, activation during reload and empty-reserve requests are rejected.
+Version17 preserves base counters and adds command/destruction/lock counters, plus per-module `active`,
+`chargeTypeId`, `reserve`, `reserved`, `reloadStartedAtUs`, `reloadDueUs`, `consumed`, `capacity`,
+`reloadDurationUs` and `lastShotAtUs`. Charge identity comes from the actual frozen runtime fitting graph;
+stock/clocks come from AbilityState/ReloadState, consumption from AmmunitionSystem, shot time from events.
+Inactive clocks and no-shot time are -1. Runtime snapshots include reservations and pending commands;
+earlier table layouts and fixed hashes remain unchanged. Capture or reproduce with
+`python tools/capture/combat/capture.py --case combat-ammo-reload [--validate]`.
+The sole unchanged runtime reference is adopted at medium confidence under ARCHITECTURE12.1(3), #343.
+Same-charge reload only: no charge exchange, shared cargo, station supply, scripts, motion, destruction,
+other fitted modules or mixed mechanisms. No Kernel public API or CLI/MCP protocol change is made.
+
 ## 物品路径
 
 三方（Pyfa、旧引擎、新引擎）用同一套路径标识物品：

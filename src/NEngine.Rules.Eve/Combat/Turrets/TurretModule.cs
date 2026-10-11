@@ -40,7 +40,7 @@ public sealed class TurretApi(ITableView<TurretRow> rows)
 }
 
 /// <summary>Queue event codes of this module. Each turret has at most one pending event of each kind.</summary>
-internal enum TurretEvent { Activate = 1, ReloadDone = 2, Retarget = 3 }
+internal enum TurretEvent { Activate = 1, ReloadDone = 2, Retarget = 3, Reload = 4 }
 
 /// <summary>
 /// Hybrid/projectile turrets (frozen DirectMechanism with Turret settings, plus per-activation ammunition and
@@ -69,7 +69,8 @@ internal sealed partial class TurretModule(CombatDefinition definition) : ISimul
     public void Initialize(ModuleContext context)
     {
         rows = context.CreateTable(new TurretCodec());
-        if (definition.DestructionLifecycle) timers = context.CreateTable(new TurretTimerCodec());
+        if (definition.DestructionLifecycle || definition.ReloadLifecycle)
+            timers = context.CreateTable(new TurretTimerCodec());
         for (var m = 0; m < definition.Modules.Length; m++)
         {
             ref readonly var module = ref definition.Modules[m];
@@ -105,6 +106,7 @@ internal sealed partial class TurretModule(CombatDefinition definition) : ISimul
     {
         if ((TurretEvent)item.Data.Code == TurretEvent.Retarget)
             Retarget(item.Data.Entity, (int)item.Data.Token, context);
+        else if ((TurretEvent)item.Data.Code == TurretEvent.Reload) Reload(item.Data.Entity, context);
         else if ((TurretEvent)item.Data.Code == TurretEvent.ReloadDone) FinishReload(item.Data.Entity, context);
         else Activate(item.Data.Entity, context);
     }

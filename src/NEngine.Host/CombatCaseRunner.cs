@@ -158,6 +158,20 @@ public static class CombatCaseRunner
                     result[path + "activations"] = row.Activations;
                     result[path + "ammo"] = row.Ammo;
                     result[path + "readyAtUs"] = row.ReadyAtUs;
+                    if (scenario.SchemaVersion == 17)
+                    {
+                        result[path + "active"] = row.Active ? 1 : 0;
+                        result[path + "chargeTypeId"] = module.ReloadChargeTypeId;
+                        result[path + "reserve"] = row.Reserve;
+                        result[path + "reserved"] = row.Reserved;
+                        result[path + "reloadDueUs"] = row.ReloadDueUs;
+                        result[path + "reloadStartedAtUs"] = row.ReloadDueUs < 0
+                            ? -1 : row.ReloadDueUs - module.ReloadDurationUs;
+                        result[path + "consumed"] = row.Consumed;
+                        result[path + "capacity"] = module.ReloadCapacity;
+                        result[path + "reloadDurationUs"] = module.ReloadDurationUs;
+                        result[path + "lastShotAtUs"] = row.Activations == 0 ? -1 : row.ReadyAtUs - module.CycleUs;
+                    }
                     if (disruption is not null)
                     {
                         result[path + "active"] = row.Active ? 1 : 0;

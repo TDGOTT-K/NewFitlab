@@ -11,7 +11,12 @@ namespace NEngine.Rules.Eve.Combat.Admission;
 /// T112-T115 finish, derived from the frozen assembler). Admission validates it once and numbers entities.
 /// </summary>
 public sealed record CombatScenario(ulong Seed, IReadOnlyList<CombatShipInput> Ships,
-    IReadOnlyList<CombatTargetCommand>? Commands = null, long? DampStopAtUs = null);
+    IReadOnlyList<CombatTargetCommand>? Commands = null, long? DampStopAtUs = null,
+    IReadOnlyList<CombatReloadCommand>? ReloadCommands = null);
+
+public enum ReloadCommandKind : byte { Reload, Activate }
+public sealed record CombatReloadCommand(long TimeUs, string Ship, string Module, ReloadCommandKind Kind,
+    string? Target = null);
 
 /// <summary>Explicit scenario ActivateAbility intent, with time and stable external identities.</summary>
 public sealed record CombatTargetCommand(long TimeUs, string Ship, string Module, string Target);
@@ -26,7 +31,7 @@ public sealed record CombatShipInput(
     CompiledFit? NeutralizerFit = null, CompiledFit? NosFit = null, CompiledFit? InjectionFit = null,
     CompiledFit? EcmFit = null, CompiledFit? DampFit = null, CompiledFit? DisruptionFit = null,
     CompiledFit? WarpFit = null, CompiledFit? WebFit = null, CompiledFit? PainterFit = null,
-    CompiledFit? RepairFit = null, CompiledFit? RemoteCapacitorFit = null);
+    CompiledFit? RepairFit = null, CompiledFit? RemoteCapacitorFit = null, CompiledFit? ReloadFit = null);
 
 /// <summary>Compiled fitting and desired velocity as a fraction of settled maximum speed.
 /// A zero vector brakes; a unit vector requests full speed in that direction.</summary>
@@ -50,7 +55,7 @@ public sealed record CombatModuleInput(
     EcmParameters? Ecm = null, DampParameters? Damp = null, DisruptionParameters? Disruption = null,
     TurretAttributeSlots? TurretSlots = null, long? StopAtUs = null, WarpParameters? Warp = null,
     double? WebPercent = null, double? PainterPercent = null, int RepairAmountSlot = -1,
-    RemoteCapacitorSlots? RemoteCapacitor = null);
+    RemoteCapacitorSlots? RemoteCapacitor = null, int ReloadChargeTypeId = 0);
 
 public enum CombatAdmissionError : byte
 {
