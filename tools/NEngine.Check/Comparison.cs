@@ -59,6 +59,13 @@ internal sealed partial class Comparer(StaticData data, Tolerance tolerance, Has
         }
         var fittingCpuSources = MediumLauncherCpuSources(fit)
             .ToDictionary(m => $"{m.Path}|50", StringComparer.Ordinal);
+        var clawCycles = ClawCycleTargets(fit).ToDictionary(m => $"{m.Path}|51", StringComparer.Ordinal);
+        foreach (var (key, module) in clawCycles)
+        {
+            // A missing selected authority remains a gap even when both captures omit the target.
+            expected[key] = new(StringComparer.Ordinal);
+            labels[key] = ($"Module/g{module.GroupId} {AttributeName(51)}", module.Path!, 51);
+        }
         foreach (var (key, module) in ancillarySources)
         {
             // Seed admitted targets even when both captures lack the applicable Pyfa observation.
@@ -101,7 +108,8 @@ internal sealed partial class Comparer(StaticData data, Tolerance tolerance, Has
                         if (!(source == "pyfa" && (ancillarySources.ContainsKey(authorityKey)
                             || ishkurDrones.ContainsKey(authorityKey)))
                             && !(source == "legacy" && (fittingCpuSources.ContainsKey(authorityKey)
-                                || capitalRepairPower.ContainsKey(authorityKey)))) gaps++;
+                                || capitalRepairPower.ContainsKey(authorityKey)
+                                || clawCycles.ContainsKey(authorityKey)))) gaps++;
                         continue;
                     }
                     var target = q.Moved.TryGetValue(path, out var m) && m.TryGetValue(attribute, out var to)
@@ -152,6 +160,12 @@ internal sealed partial class Comparer(StaticData data, Tolerance tolerance, Has
             if (fittingCpuSources.ContainsKey(key))
             {
                 JudgeMediumLauncherCpu(cluster, path, values, actual, missingKind, target,
+                    mismatches, adjudications, agreement, ref gaps);
+                continue;
+            }
+            if (clawCycles.ContainsKey(key))
+            {
+                JudgeClawCycle(cluster, path, values, actual, missingKind, target,
                     mismatches, adjudications, agreement, ref gaps);
                 continue;
             }
