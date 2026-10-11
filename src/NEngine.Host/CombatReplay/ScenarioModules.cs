@@ -107,8 +107,12 @@ internal static class ScenarioModules
         var a = values[item.Path!];
         var c = values[item.Path! + "/charge"];
         var capacity = checked((int)(a[38] / c[161]));
-        var loaded = ship.Supplies?.GetValueOrDefault(item.Path!)?.Loaded ?? capacity;
-        return module with { Injection = new(c[67], charge.TypeId), Ammo = loaded, AmmoPerActivation = 1,
+        var supply = ship.Supplies?.GetValueOrDefault(item.Path!) ?? new(capacity, 0);
+        if (supply.Loaded < 0 || supply.Reserve < 0 || supply.Loaded > capacity)
+            throw new ScenarioFault("INVALID_INPUT", ship.Id + "/supplies/" + item.Path);
+        if (supply.Reserve > 0)
+            throw Unsupported(ship.Id, item, 48, "injector reserve/reload outside C1-C8 runtime coverage");
+        return module with { Injection = new(c[67], charge.TypeId), Ammo = supply.Loaded, AmmoPerActivation = 1,
             ReloadCapacity = capacity, ReloadDurationUs = Us(a[1795], item.Path!), CapacitorCost = 0, Range = 0 };
     }
 

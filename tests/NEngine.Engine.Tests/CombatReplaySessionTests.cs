@@ -101,6 +101,54 @@ public sealed class CombatReplaySessionTests
             Assert.IsType<MechanismDiagnostic[]>(fault.Details).First().Reason);
     }
 
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void Injector_reserve_is_rejected_with_mechanism_diagnostic(bool active)
+    {
+        var fit = Fit("[Rifter, injector]\n\nSmall Capacitor Booster II, Cap Booster 100\n", active);
+        var input = Webs() with { Ships = [Webs().Ships[0] with
+            { Fit = fit, Supplies = new Dictionary<string, ScenarioSupply> { ["med:0"] = new(1, 1) } }] };
+        var fault = Assert.Throws<ScenarioFault>(() => CombatReplaySession.Open(Shared.Data, input));
+        Assert.Equal("UNSUPPORTED_MECHANISM", fault.Code);
+        Assert.Equal("a/med:0", fault.Path);
+        var diagnostic = Assert.Single(Assert.IsType<MechanismDiagnostic[]>(fault.Details));
+        Assert.Equal(fault.Path, diagnostic.Path);
+        Assert.Equal(fit.Modules[0].TypeId, diagnostic.TypeId);
+        Assert.Equal(48, diagnostic.EffectId);
+        Assert.Contains("reserve", diagnostic.Reason);
+    }
+
+    [Fact]
+    public void Injector_zero_reserve_preserves_loaded_stock_and_stops_when_exhausted()
+    {
+        var fit = Fit("[Rifter, injector]\n\nSmall Capacitor Booster II, Cap Booster 100\n", true);
+        var input = Webs() with { Ships = [Webs().Ships[0] with
+            { Fit = fit, Capacitor = 0.1,
+                Supplies = new Dictionary<string, ScenarioSupply> { ["med:0"] = new(2, 0) } }] };
+        var session = CombatReplaySession.Open(Shared.Data, input);
+        Assert.Equal(1, Assert.Single(Assert.Single(session.InitialFrame.Entities).Modules).Charges);
+        var step = session.Step("exhaust", 0, 30);
+        var module = Assert.Single(Assert.Single(step.Frames[^1].Entities).Modules);
+        Assert.Equal(0, module.Charges);
+        Assert.Equal("online", module.State);
+        Assert.All(step.Frames, f => Assert.Null(Assert.Single(Assert.Single(f.Entities).Modules).Reload));
+    }
+
+    [Theory]
+    [InlineData(-1, 0)]
+    [InlineData(4, 0)]
+    [InlineData(1, -1)]
+    public void Injector_invalid_supply_is_rejected(int loaded, int reserve)
+    {
+        var fit = Fit("[Rifter, injector]\n\nSmall Capacitor Booster II, Cap Booster 100\n");
+        var input = Webs() with { Ships = [Webs().Ships[0] with { Fit = fit,
+            Supplies = new Dictionary<string, ScenarioSupply> { ["med:0"] = new(loaded, reserve) } }] };
+        var fault = Assert.Throws<ScenarioFault>(() => CombatReplaySession.Open(Shared.Data, input));
+        Assert.Equal("INVALID_INPUT", fault.Code);
+        Assert.Equal("a/supplies/med:0", fault.Path);
+    }
+
     [Fact]
     public void Runtime_receiver_limits_are_effective_only_and_can_be_offline_readmitted()
     {
