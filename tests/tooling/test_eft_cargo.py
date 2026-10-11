@@ -1,5 +1,6 @@
 """Capture-side section regressions, using the exact classifier called by parse_fit."""
 from pathlib import Path
+import json
 import runpy
 import sys
 import types
@@ -61,6 +62,8 @@ class EftCargoTests(unittest.TestCase):
                 return False
 
         class Fit:
+            fitted_max = 25
+
             def __init__(self, ship, name):
                 self.ship = ship
                 self.modules, self.drones, self.implants = [], [], []
@@ -69,7 +72,7 @@ class EftCargoTests(unittest.TestCase):
 
             def calculateModifiedAttributes(self):
                 for fighter in self.fighters:
-                    fighter.fighterSquadronMaxSize = 25
+                    fighter.fighterSquadronMaxSize = self.fitted_max
 
         class Fighter(Entity):
             fighterSquadronMaxSize = 6
@@ -114,6 +117,54 @@ class EftCargoTests(unittest.TestCase):
                 capture["parse_fit"]({**case, "eft": "[Hull, fit]\nFighter x26"})
             with self.assertRaisesRegex(ValueError, "Unknown Pyfa item"):
                 capture["parse_fit"]({**case, "eft": "[Hull, fit]\n[Cargo]\nUnknown x1"})
+            # Exercise the real parse/finish/audit boundary without requiring an eos database in CI.
+            with patch.object(sys, "path", [str(root.parent), str(root), *sys.path]):
+                audit = types.SimpleNamespace(**runpy.run_path(str(root.parent / "recorded_cargo.py")))
+            collector = types.SimpleNamespace(**capture)
+            receipt = json.loads((root.parents[2] / "cases/ref/pyfa/cargo-projection/kb-45649.json").read_text())
+            for row in receipt["cargo"]:
+                items[row["name"]] = types.SimpleNamespace(ID=row["typeId"], name=row["name"],
+                    category=types.SimpleNamespace(name="Charge"), attributes={}, isAbyssal=False,
+                    group=types.SimpleNamespace(ID=1))
+            for tid, name in zip((40557, 40560, 40561), ("Dragonfly II", "Ametat II", "Malleus II")):
+                items[name] = types.SimpleNamespace(ID=tid, name=name,
+                    category=types.SimpleNamespace(name="Fighter"), attributes={}, isAbyssal=False,
+                    group=types.SimpleNamespace(ID=1))
+            komodo = {**case, "id": "kb-45649", "eft": "[Hull, fit]\nModule\n\n"
+                "Dragonfly II x9\nAmetat II x6\nMalleus II x6\n\n" + "\n".join(
+                    f"{r['name']} x{r['quantity']}" for r in receipt["cargo"])}
+            Fit.fitted_max = 6
+            with self.assertRaisesRegex(ValueError, "FIGHTER_QUANTITY:.*requested 9, observed 6"):
+                collector.parse_fit(komodo)
+            rejected, _, gap = audit.projection(komodo, collector, None)
+            self.assertEqual(receipt["cargo"], gap["cargo"])
+            self.assertEqual([9, 6, 6], [r["quantity"] for r in gap["recordedFighters"]])
+            self.assertTrue(all(f.owner is rejected for f in rejected.fighters))
+            self.assertFalse(gap["referenceCertified"])
+            self.assertEqual("parse_fit/finish_fit", gap["blocker"]["stage"])
+            with patch.object(collector, "parse_fit", side_effect=ValueError("FIGHTER_QUANTITY: unexpected")):
+                with self.assertRaisesRegex(AssertionError, "unexpected"):
+                    audit.projection(komodo, collector, None)
+            with patch.object(collector, "parse_fit", side_effect=RuntimeError("unexpected calculation failure")):
+                with self.assertRaisesRegex(RuntimeError, "unexpected calculation failure"):
+                    audit.projection(komodo, collector, None)
+            with patch.object(collector, "parse_fit", return_value=(rejected, {}, {})):
+                with self.assertRaisesRegex(AssertionError, "must reject"):
+                    audit.projection(komodo, collector, None)
+            parse = collector._parse_fit
+            def corrupted(case, sde):
+                result = parse(case, sde)
+                if field == "cargo":
+                    result[0].cargo[-1].amount -= 1
+                else:
+                    result[3]["drone:0"] = 8
+                return result
+            for field in ("cargo", "fighters"):
+                with patch.object(collector, "_parse_fit", corrupted), self.assertRaises(AssertionError):
+                    audit.projection(komodo, collector, None)
+            Fit.fitted_max = 9
+            with self.assertRaisesRegex(AssertionError, "now capturable"):
+                audit.projection(komodo, collector, None)
 
 
 if __name__ == "__main__":

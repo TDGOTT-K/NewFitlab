@@ -16,10 +16,11 @@ import sys
 import tempfile
 
 from pyfa_source_audit import PYFA_SHA, verify
+import komodo_fighters
 
 ROOT = Path(__file__).resolve().parents[2]
 CASES = ("kb-12753", "kb-20187", "kb-23773", "kb-34328", "kb-42126", "kb-42241", "kb-45649")
-FIGHTERS = (("Dragonfly II", 9), ("Ametat II", 6), ("Malleus II", 6))
+FIGHTERS = komodo_fighters.FIGHTERS
 
 
 def read(path):
@@ -55,13 +56,22 @@ def projection(case, capture, sde):
         item = eos.db.getItem(match[1], useCache=False)
         assert item is not None, match[1]
         expected.append({"typeId": item.ID, "name": item.name, "quantity": int(match[2])})
-    fit, paths, _ = capture.parse_fit(case, sde)
+    gap = {}
+    if case["id"] == komodo_fighters.CASE:
+        fit, paths, input_types, requested, _ = komodo_fighters.recorded_fit(case, capture, sde)
+        rejected, final = komodo_fighters.quantity_rejection(
+            case, capture, sde, fit, paths, input_types, requested)
+        gap = {"blocker": {"type": rejected["type"], "message": rejected["message"],
+                           "stage": "parse_fit/finish_fit"},
+               "ownerBoundProjection": final, "referenceCertified": False}
+    else:
+        fit, paths, _ = capture.parse_fit(case, sde)
     actual = [{"typeId": stack.item.ID, "name": stack.item.name, "quantity": stack.amount}
               for stack in fit.cargo]
     assert actual == expected, case["id"]
     assert not fit.drones and not fit.boosters and not fit.implants, case["id"]
     fighters = [{"typeId": f.item.ID, "name": f.item.name, "quantity": f.amount} for f in fit.fighters]
-    # Komodo is blocked: upstream silently reduces Dragonfly's recorded nine members to six.
+    # A capped Komodo projection is diagnostic evidence only, never a certified fitting reference.
     assert [(f["name"], f["quantity"]) for f in fighters] == (
         [(name, 6) for name, _ in FIGHTERS] if case["id"] == "kb-45649" else []), case["id"]
     result = {
@@ -72,6 +82,7 @@ def projection(case, capture, sde):
         "recordedFighters": [{"name": name, "quantity": count} for name, count in FIGHTERS]
         if case["id"] == "kb-45649" else [],
         "fittedPaths": sorted(paths),
+        **gap,
     }
     return fit, paths, result
 
@@ -153,10 +164,10 @@ def main():
                    "--pyfa", str(args.pyfa), "--sde", str(args.sde),
                    "--warp-speed", "--cargo-capacity", "--holds"]
         for case in CASES:
+            if case == komodo_fighters.CASE:
+                continue  # Reproduce its precise production-parser rejection in the diagnostic audit below.
             command.extend(("--case", case))
-        # Komodo's current upstream fighter failure must remain visible and is reproduced below.
-        completed = subprocess.run(command, cwd=ROOT, check=False)
-        assert completed.returncode == 1, completed.returncode
+        subprocess.run(command, cwd=ROOT, check=True)
     capture = collector()
     version = capture.bootstrap(args.pyfa, False, args.sde)
     import eos.db
@@ -183,14 +194,7 @@ def main():
         reference_path = ROOT / f"cases/ref/pyfa/{case_id}.json"
         if case_id == "kb-45649":
             assert not reference_path.exists(), case_id
-            try:
-                capture.stats(fit)
-            except AttributeError as error:
-                assert str(error) == "'NoneType' object has no attribute 'factorReload'", str(error)
-                receipt["blocker"] = {"type": type(error).__name__, "message": str(error),
-                                      "stage": "stats/getDroneDps/Fighter.getCycleParametersPerEffect"}
-            else:
-                raise AssertionError("Komodo is now capturable; update the batch rather than retain a stale blocker")
+            assert receipt["referenceCertified"] is False
         else:
             reference = read(reference_path)
             assert not reference.get("dataMismatch"), case_id
@@ -219,6 +223,8 @@ def main():
             legacy = legacy_receipt(args, case_id, receipt, reproduced)
             retain(ROOT / f"cases/ref/legacy/cargo-projection/{case_id}.json", legacy, args.capture)
         print(f"Verified {case_id}: cargo stacks={len(receipt['cargo'])}, fighters={len(receipt['fighters'])}")
+        if case_id == komodo_fighters.CASE:
+            print(f"Uncertified Komodo reference gap: {receipt['blocker']['message']}")
 
 
 if __name__ == "__main__":
