@@ -139,12 +139,12 @@ try {
       # SDE zip -> .cache/static/<build>.bin, and current.bin pointing at it. Zip from NENGINE_SDE_ZIP or downloaded.
       $lock = Get-Content data/source-lock.json -Raw | ConvertFrom-Json
       $zip = $env:NENGINE_SDE_ZIP
-      if (!$zip) {
-        $zip = Join-Path $PSScriptRoot ".cache/sde/$(Split-Path $lock.sourceUrl -Leaf)"
-        if (!(Test-Path -LiteralPath $zip)) {
-          New-Item -ItemType Directory -Force (Split-Path $zip) | Out-Null
-          Invoke-WebRequest $lock.sourceUrl -OutFile $zip
-        }
+      if (!$zip) { $zip = Join-Path $PSScriptRoot ".cache/sde/$(Split-Path $lock.sourceUrl -Leaf)" }
+      if (!(Test-Path -LiteralPath $zip)) {
+        # Download beside the target, then rename: a cancelled job never leaves a truncated zip behind.
+        New-Item -ItemType Directory -Force (Split-Path $zip) | Out-Null
+        Invoke-WebRequest $lock.sourceUrl -OutFile "$zip.part"
+        Move-Item -LiteralPath "$zip.part" $zip -Force
       }
       if ((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToLower() -ne $lock.sha256) {
         throw "SDE zip sha256 does not match data/source-lock.json: $zip"
