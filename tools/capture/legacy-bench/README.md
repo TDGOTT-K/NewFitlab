@@ -3,6 +3,38 @@
 Re-runnable tooling for [#392](https://github.com/TDGOTT-K/NewFitlab/issues/392), not a performance gate.
 No combat implementation, CLI/MCP protocol, reference answer or tolerance is changed.
 
+The primary acceptance result is the [matched experiment](matched-results-2026-10-12.md).
+The [original fleet/JS reproduction](results-2026-10-12.md) remains separately labelled partial context.
+
+## Matched experiment
+
+After `run.py --prepare` has generated an isolated frozen export, build both external adapters first:
+
+```powershell
+python tools/capture/legacy-bench/matched.py --work artifacts/legacy-bench-fresh --build
+# Coordinate a quiet window; do not run build/tests while sampling:
+python tools/capture/legacy-bench/matched.py --work artifacts/legacy-bench-fresh --samples 5
+python tools/capture/legacy-bench/matched_summary.py artifacts/legacy-bench-fresh/matched-YYYYMMDD-HHMMSS/results.json
+```
+
+Fresh measured processes each discard an identical in-process warm session before creating a fresh world.
+Pair zero is also discarded. Both preset locks, run no controllers, delay the first real gun activation to
+1 s, start capacitor at 50% and keep the original fit/ammo/distance/horizon. Tiered compilation and concurrent
+GC are off on both. This warms code without reusing state; it does not reuse original cold-loop timings.
+
+`MatchedMetrics.cs` defines common separate engine and observation timing scopes for both adapters.
+The legacy driver links the unchanged pinned `NEngine.Core.dll`; its world-state seeding uses the same API
+as the existing frozen combat capture adapter. No legacy source or frozen scenario file is edited.
+The New driver uses the existing admission and real combat modules. Every shot and every ship/boundary's
+HP/cap/lock/ammo/activation data must agree; both engines must demonstrate positive cap and shield recharge.
+The runner alternates process order, retains every warm-up/sample and validates deterministic work hashes.
+
+The matched engine ratio is restricted to that common script-free, preset-lock mechanics slice.
+Matched process wall time includes TWO sessions (warm + measured) and different load/setup paths; it is not
+the original Jint CLI gain or a prediction of integrated C10 performance. The legacy conventional limit still
+rejects 100; New100 remains a synthetic paired extension with no legacy timing/ratio fabricated.
+`--post-provisional` optionally posts the first measured 32-ship pair on #392; reruns never publish by default.
+
 ## Run
 
 From the NewFitlab worktree, with Python 3.9+, PowerShell 7, Git, and the pinned .NET SDK available:

@@ -11,6 +11,9 @@ SPEC.loader.exec_module(BENCH)
 SUMMARY_SPEC = importlib.util.spec_from_file_location("legacy_bench_summary", PATH.with_name("summarize.py"))
 SUMMARY = importlib.util.module_from_spec(SUMMARY_SPEC)
 SUMMARY_SPEC.loader.exec_module(SUMMARY)
+MATCH_SPEC = importlib.util.spec_from_file_location("matched_compare", PATH.with_name("matched_compare.py"))
+MATCH = importlib.util.module_from_spec(MATCH_SPEC)
+MATCH_SPEC.loader.exec_module(MATCH)
 
 
 def specimen():
@@ -45,6 +48,31 @@ def specimen():
 
 
 class ProjectionTests(unittest.TestCase):
+    def test_matched_work_checks_every_boundary_and_shot(self):
+        result = {"ships": 2, "damageBatches": 6, "acquiredLocks": 0, "appliedDamage": 10.0,
+                  "capacitorRecovery": 5.0, "shieldRecovery": 1.0,
+                  "observations": [{"timeUs": tick * 1_000_000, "ship": f"ship{i}", "locked": True,
+                                    "activations": 9 if tick == 8 else 0, "ammo": 0,
+                                    "capacitor": 125.0 + tick, "shield": 400.0, "armor": 450.0, "hull": 350.0}
+                                   for tick in range(9) for i in range(2)],
+                  "shots": [{"timeUs": time, "ship": f"ship{i}", "module": f"gun{gun}", "damage": 10.0}
+                            for time in (1_000_000, 2_242_000, 3_484_000) for i in range(2) for gun in (1, 2, 3)]}
+        MATCH.compare(result, copy.deepcopy(result))
+        altered = copy.deepcopy(result)
+        altered["observations"][4]["capacitor"] += 1
+        with self.assertRaisesRegex(ValueError, "observations"):
+            MATCH.compare(result, altered)
+        altered = copy.deepcopy(result)
+        altered["shots"][3]["damage"] += 1
+        with self.assertRaisesRegex(ValueError, "shots"):
+            MATCH.compare(result, altered)
+        self.assertNotEqual(MATCH.fingerprint(result), MATCH.fingerprint(altered))
+        for key, value in (("acquiredLocks", 1), ("capacitorRecovery", 0)):
+            with self.assertRaises(ValueError):
+                MATCH.validate(dict(result, **{key: value}))
+        with self.assertRaisesRegex(ValueError, "observation count"):
+            MATCH.validate(dict(result, observations=result["observations"][:-1]))
+
     def test_values_units_and_explicit_lock_gap(self):
         scenario, request = specimen()
         result = BENCH.convert(scenario, request)

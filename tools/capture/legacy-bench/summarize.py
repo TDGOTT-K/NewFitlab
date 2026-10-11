@@ -42,6 +42,8 @@ def render(results):
            for count in (2, 8, 32, 100)}
     metrics = {count: [legacy_metrics(s) for s in samples] for count, samples in legacy.items()}
     lines = [f"# Legacy vs NewFitlab: {date}", "", "Measured paired stationary gunfights for #392.", "",
+             "Original reproduction/context only. The [separate matched experiment](matched-results-2026-10-12.md)",
+             "is the primary engine comparison; the measurements below are not relabelled as matched results.", "",
              "Three fresh Release processes after one discarded warm-up process per size/engine; ranges are min–max,",
              "not confidence intervals. Filesystem caches may be warm; per-process JIT is included. Both use",
              "`DOTNET_gcConcurrent=0`. Each run covers 8 simulated seconds at 1 s boundaries (plus t=0).", "",

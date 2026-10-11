@@ -10,7 +10,8 @@ using NEngine.Rules.Eve.Combat.Capacitor;
 using NEngine.Rules.Eve.Combat.Defense;
 using NEngine.Rules.Eve.Combat.Targeting;
 
-if (args.Length != 2) throw new ArgumentException("Usage: legacy-bench converted.json static.bin");
+if (args.Length is not (2 or 3))
+    throw new ArgumentException("Usage: legacy-bench converted.json static.bin [--matched]");
 var options = new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
 options.Converters.Add(new JsonStringEnumConverter(JsonNamingPolicy.CamelCase));
 var processAllocated = GC.GetTotalAllocatedBytes(true);
@@ -19,6 +20,19 @@ var data = StaticData.Load(args[1]);
 load.Stop();
 var staticAllocatedBytes = GC.GetTotalAllocatedBytes(true) - processAllocated;
 var input = JsonSerializer.Deserialize<BenchInput>(File.ReadAllText(args[0]), options)!;
+if (args.Length == 3)
+{
+    if (args[2] != "--matched") throw new ArgumentException("Unknown benchmark mode");
+    var fitDifferences = new List<FitDifference>();
+    for (var i = 0; i < input.Fits.Length; i++)
+        FitValidation.Compare(data, input.Fits[i], input.Scenario.Ships[i], fitDifferences);
+    if (fitDifferences.Count != 0) throw new InvalidDataException("Matched fit values differ");
+    MatchedNew.Run(input); // Discard identical session: warm engine and observation JIT, not its state.
+    var matched = MatchedNew.Run(input);
+    Console.WriteLine(JsonSerializer.Serialize(new { result = matched, staticLoadMs = load.Elapsed.TotalMilliseconds,
+        staticAllocatedBytes, fitDifferences }, options));
+    return;
+}
 var setup = Stopwatch.StartNew();
 var differences = new List<FitDifference>();
 for (var i = 0; i < input.Fits.Length; i++)
