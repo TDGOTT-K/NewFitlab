@@ -78,6 +78,10 @@ public enum EveReason
     Expired,
     EcmSourceException,
     SourceDeactivated,
+    ReloadInProgress,
+    CycleInProgress,
+    MagazineFull,
+    NoReserveAmmo,
 }
 
 /// <summary>Cold-path text for outputs and differential projections. Never compare these strings in rules.</summary>
@@ -112,6 +116,10 @@ public static class EveReasonText
         EveReason.Expired => "EXPIRED",
         EveReason.EcmSourceException => "ECM_SOURCE_EXCEPTION",
         EveReason.SourceDeactivated => "SOURCE_DEACTIVATED",
+        EveReason.ReloadInProgress => "RELOAD_IN_PROGRESS",
+        EveReason.CycleInProgress => "CYCLE_IN_PROGRESS",
+        EveReason.MagazineFull => "MAGAZINE_FULL",
+        EveReason.NoReserveAmmo => "NO_RESERVE_AMMO",
         _ => throw new System.ArgumentOutOfRangeException(nameof(reason)),
     };
 }

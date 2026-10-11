@@ -108,6 +108,7 @@ var input = new
     }).ToArray(),
 };
 var controllers = new Dictionary<string, IController>();
+if (version == 17) controllers.Add("alpha", new ReloadController(setup.GetProperty("reloadCommands")));
 if (version is 11 or 12)
     controllers.Add(setup.GetProperty("stopShip").GetString()!, new DisruptionStopController(setup));
 if (version is 13 or 14)
@@ -193,6 +194,7 @@ foreach (var time in setup.GetProperty("observeAtUs").EnumerateArray().Select(t 
             var module = prefix + "modules/" + s.Id + "/" + a.Id + "/";
             stats[module + "activations"] = a.Activations;
             stats[module + "readyAtUs"] = a.ReadyAtUs;
+            if (version == 17) ReloadCapture.Observe(world, simulation, s, a, module, stats);
             if (version == 15) RepairCapture.Observe(s, a, module, stats);
             if (version == 5)
             {
@@ -246,6 +248,7 @@ foreach (var time in setup.GetProperty("observeAtUs").EnumerateArray().Select(t 
 var output = JsonSerializer.SerializeToNode(new { input, stats, events = simulation.Events },
     new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase })!;
 if (version == 9) EcmCapture.Fits(output, setup, request, store);
+if (version == 17) ReloadCapture.Fits(output, setup);
 if (version == 16) RemoteCapacitorCapture.Fits(output, setup, request, store);
 if (version == 10) DampCapture.Fits(output, setup, request, store);
 if (version == 11) DisruptionCapture.Fits(output, setup, request, store);

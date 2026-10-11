@@ -6,6 +6,25 @@ namespace NEngine.Rules.Eve.Combat.Turrets;
 
 internal sealed partial class TurretModule
 {
+    // The turret remains the sole owner of magazine, reserve, reservation and consumption state.
+    private void Reload(EntityId entity, ModuleContext context)
+    {
+        ref readonly var module = ref definition.ModuleOf(entity);
+        var row = rows.Read(entity);
+        var failure = row.ReloadDueUs != ModuleCycle.NoTime ? EveReason.ReloadInProgress
+            : row.ReadyAtUs > context.TimeUs ? EveReason.CycleInProgress
+            : row.Ammo >= module.ReloadCapacity ? EveReason.MagazineFull
+            : row.Reserve == 0 ? EveReason.NoReserveAmmo : EveReason.None;
+        if (failure == EveReason.None)
+        {
+            context.CancelTimer(timers!.Read(entity).Activation);
+            timers.Write(entity, default);
+            StartReload(entity, module, row, context);
+        }
+        context.Emit((int)(failure == EveReason.None ? EveEvent.CommandAccepted : EveEvent.CommandRejected),
+            definition.Ship(module.Ship), EntityId.None, entity, 0, reason: (int)failure);
+    }
+
     /// <summary>
     /// Frozen ReloadSystem.Start (rule cycle-end-reserved-reload-v4) from the activation path: an empty
     /// automatic turret reserves charges instead of failing. The turret stays active; its cycle clock is not

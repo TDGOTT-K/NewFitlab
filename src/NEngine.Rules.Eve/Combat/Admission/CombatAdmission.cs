@@ -39,6 +39,8 @@ public static partial class CombatAdmission
     {
         var bodiesInput = new CombatShipInput[input.Ships.Count];
         for (var i = 0; i < bodiesInput.Length; i++) bodiesInput[i] = input.Ships[i];
+        var reloadError = ReloadFits(input, bodiesInput);
+        if (reloadError != CombatAdmissionError.None) return Reject(reloadError, "reload");
         var remoteError = RemoteCapacitors(input, bodiesInput, out var remoteCapacitor);
         if (remoteError != CombatAdmissionError.None) return Reject(remoteError, "remoteCapacitor");
         var repairError = RemoteRepairs(input, bodiesInput);
@@ -112,7 +114,7 @@ public static partial class CombatAdmission
         var commandError = Commands(input, shipDefinitions, shipIndex, modules, out var seeds);
         if (commandError != CombatAdmissionError.None) return Reject(commandError, "commands");
         var combat = new CombatDefinition(input.Seed, shipDefinitions, bodies, shipEntities, droneEntities,
-            modules.ToArray(), (int)projectiles, drones, input.Commands is not null);
+            modules.ToArray(), (int)projectiles, drones, input.Commands is not null, input.ReloadCommands is not null);
         var factories = new List<IModuleFactory>
         {
             new CapacitorFactory(combat), new DefenseFactory(combat), new SpaceFactory(combat),

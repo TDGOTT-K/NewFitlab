@@ -27,7 +27,7 @@ public sealed class CombatDefinition
 
     internal CombatDefinition(ulong seed, ShipDefinition[] ships, ShipDefinition[] bodies, int[] shipEntities,
         int[] droneEntities, FittedModule[] modules, int missileCapacity, DroneDefinition[] drones,
-        bool destructionLifecycle = false)
+        bool destructionLifecycle = false, bool reloadLifecycle = false)
     {
         Seed = seed;
         this.ships = ships;
@@ -44,6 +44,7 @@ public sealed class CombatDefinition
         MissileCapacity = missileCapacity;
         this.drones = drones;
         DestructionLifecycle = destructionLifecycle;
+        ReloadLifecycle = reloadLifecycle;
     }
 
     public ulong Seed { get; }
@@ -54,6 +55,7 @@ public sealed class CombatDefinition
     public ReadOnlySpan<DroneDefinition> Drones => drones;
     public bool HasDrones => Drones.Length != 0;
     public bool DestructionLifecycle { get; }
+    public bool ReloadLifecycle { get; }
     public EntityId Ship(int ordinal) => new(shipEntities[ordinal], 0);
     public EntityId Drone(int ordinal) => new(droneEntities[ordinal], 0);
     public EntityId Module(int ordinal) => new(bodies.Length + ordinal, 0);
@@ -156,7 +158,7 @@ public readonly record struct FittedModule(
     EcmParameters? Ecm = null, DampParameters? Damp = null, DisruptionParameters? Disruption = null,
     TurretAttributeSlots? TurretSlots = null, long? StopAtUs = null, WarpParameters? Warp = null,
     double? WebPercent = null, double? PainterPercent = null, int RepairAmountSlot = -1,
-    RemoteCapacitorSlots? RemoteCapacitor = null)
+    RemoteCapacitorSlots? RemoteCapacitor = null, int ReloadChargeTypeId = 0)
 {
     public bool HasTarget => Target >= 0;
     public bool IsDroneWeapon => Drone >= 0;

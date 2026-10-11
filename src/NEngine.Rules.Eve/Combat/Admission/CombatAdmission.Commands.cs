@@ -9,6 +9,8 @@ public static partial class CombatAdmission
         Dictionary<string, int> shipIndex, List<FittedModule> modules, out EventSeed[] seeds)
     {
         seeds = [];
+        if (input.ReloadCommands is not null)
+            return ReloadCommands(input.ReloadCommands, ships, shipIndex, modules, out seeds);
         // Fitted disruption stopAtUs is one explicit DeactivateAbility intent, admitted as an input seed.
         for (var m = 0; m < modules.Count; m++)
             if (modules[m].Kind is ModuleKind.TrackingDisruption or ModuleKind.WarpDisruption

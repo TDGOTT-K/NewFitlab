@@ -38,7 +38,7 @@ public sealed record CombatCase(int SchemaVersion, string Id, string Group, stri
         var result = JsonSerializer.Deserialize<CombatCase>(File.ReadAllText(path), JsonOptions)
             ?? throw new InvalidDataException("Missing combat scenario.");
         if (result.SchemaVersion is not
-            (1 or 2 or 3 or 4 or 5 or 6 or 7 or 8 or 9 or 10 or 11 or 12 or 13 or 14 or 15 or 16)
+            (1 or 2 or 3 or 4 or 5 or 6 or 7 or 8 or 9 or 10 or 11 or 12 or 13 or 14 or 15 or 16 or 17)
             || result.Ruleset != "eve-sde-3503375-combat-slice-v1"
             || result.Partition != 0 || result.Id != Path.GetFileNameWithoutExtension(path)
             || result.ObserveAtUs.Length == 0 || result.ObserveAtUs[0] != 0
@@ -55,8 +55,13 @@ public sealed record CombatCase(int SchemaVersion, string Id, string Group, stri
             || (result.SchemaVersion != 5 && result.Input.Commands is not null)
             || (result.SchemaVersion != 6 && result.Input.Ships.Any(s => s.NeutralizerEft is not null
                 || s.Modules.Any(m => m.Kind == ModuleKind.Neutralizer)))
-            || (result.SchemaVersion is not (6 or 7 or 8 or 9 or 10 or 11 or 12 or 13 or 14 or 15 or 16)
+            || (result.SchemaVersion is not (6 or 7 or 8 or 9 or 10 or 11 or 12 or 13 or 14 or 15 or 16 or 17)
                 && result.Input.Ships.Any(s => s.Modules.Any(m => m.FitPath is not null)))
+            || (result.SchemaVersion != 17 && (result.Input.ReloadCommands is not null
+                || result.Input.Ships.Any(s => s.ReloadEft is not null
+                    || s.Modules.Any(m => m.ReloadChargeTypeId != 0))))
+            || (result.SchemaVersion == 17 && (result.Input.ReloadCommands is null
+                || result.Input.Ships.Any(s => s.ReloadEft is null)))
             || (result.SchemaVersion != 7 && result.Input.Ships.Any(s => s.NosEft is not null
                 || s.Modules.Any(m => m.Kind == ModuleKind.Nos)))
             || (result.SchemaVersion != 8 && result.Input.Ships.Any(s => s.InjectionEft is not null
@@ -140,10 +145,10 @@ public sealed record CombatCase(int SchemaVersion, string Id, string Group, stri
 
 // The wire schema excludes live CompiledFit objects; C2 carries EFT for existing motion admission.
 public sealed record CombatCaseInput(ulong Seed, CombatCaseShip[] Ships, CombatTargetCommand[]? Commands = null,
-    long? DampStopAtUs = null)
+    long? DampStopAtUs = null, CombatReloadCommand[]? ReloadCommands = null)
 {
     public CombatScenario Scenario(StaticData? data = null) =>
-        new(Seed, Ships.Select(s => s.Input(data)).ToArray(), Commands, DampStopAtUs);
+        new(Seed, Ships.Select(s => s.Input(data)).ToArray(), Commands, DampStopAtUs, ReloadCommands);
 }
 
 public sealed record CombatCaseShip(string Id, string Team, Vec3 Position, Vec3 Velocity,
@@ -154,14 +159,24 @@ public sealed record CombatCaseShip(string Id, string Team, Vec3 Position, Vec3 
     string? DroneEft = null, CombatDroneInput? Drone = null, string? NeutralizerEft = null, string? NosEft = null,
     string? InjectionEft = null, string? EcmEft = null, string? DampEft = null, string? DisruptionEft = null,
     string? WarpEft = null, string? WebEft = null, string? PainterEft = null, string? RepairEft = null,
-    string? RemoteCapacitorEft = null)
+    string? RemoteCapacitorEft = null, string? ReloadEft = null)
 {
     public CombatShipInput Input(StaticData? data = null) => new(
         Id, Team, Position, Velocity, SignatureRadius, LockRange,
         DamageTakenMultiplier, CapacitorCapacity, CapacitorRechargeSeconds, Capacitor, ShieldRechargeSeconds,
         Shield, Armor, Hull, LockedTargets, Modules, Motion(data), DroneFit(data), Drone, NeutralizerFit(data),
         NosFit(data), InjectionFit(data), EcmFit(data), DampFit(data), DisruptionFit(data),
-        WarpFit(data), WebFit(data), PainterFit(data), RepairFit(data), RemoteCapacitorFit(data));
+        WarpFit(data), WebFit(data), PainterFit(data), RepairFit(data), RemoteCapacitorFit(data), ReloadFit(data));
+
+    private CompiledFit? ReloadFit(StaticData? data)
+    {
+        if (ReloadEft is null) return null;
+        var parsed = Eft.Parse(data ?? throw new InvalidDataException("Reload fitting requires static data."),
+            ReloadEft, SkillProfile.AllFive);
+        if (parsed.Fit is null || parsed.Errors.Count != 0)
+            throw new InvalidDataException(string.Join("; ", parsed.Errors));
+        return FitCompiler.Compile(data, parsed.Fit);
+    }
 
     private CompiledFit? RemoteCapacitorFit(StaticData? data)
     {

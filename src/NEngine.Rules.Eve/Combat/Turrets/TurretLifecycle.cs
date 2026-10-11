@@ -39,12 +39,13 @@ internal sealed partial class TurretModule
         ref readonly var module = ref definition.ModuleOf(entity);
         var ship = definition.Ship(module.Ship);
         var target = definition.Ship(targetOrdinal);
+        var row = rows.Read(entity);
         var failure = !defense.InSpace(ship) ? EveReason.EntityDestroyed
+            : row.ReloadDueUs != ModuleCycle.NoTime ? EveReason.ReloadInProgress
             : !defense.InSpace(target) ? EveReason.TargetUnavailable : targeting.Failure(ship, target);
         context.Emit((int)(failure == EveReason.None ? EveEvent.CommandAccepted : EveEvent.CommandRejected),
             ship, target, entity, 0, reason: (int)failure);
         if (failure != EveReason.None) return;
-        var row = rows.Read(entity);
         context.CancelTimer(timers!.Read(entity).Activation);
         rows.Write(entity, row with { Active = true, Target = targetOrdinal, RetryAtUs = ModuleCycle.NoTime });
         ScheduleActivation(context, entity, System.Math.Max(context.TimeUs, row.ReadyAtUs));
