@@ -124,16 +124,46 @@
     "rig:2",
     "ship"
   ],
+  "blocker": {
+    "type": "ValueError",
+    "message": "FIGHTER_QUANTITY: pinned Pyfa cannot preserve recorded quantity: drone:0 Dragonfly II: requested 9, observed 6, fitted maximum 6",
+    "stage": "parse_fit/finish_fit"
+  },
+  "ownerBoundProjection": [
+    {
+      "path": "drone:0",
+      "typeId": 40557,
+      "name": "Dragonfly II",
+      "recordedQuantity": 9,
+      "quantity": 6,
+      "maxQuantity": 6,
+      "ownerBound": true
+    },
+    {
+      "path": "drone:1",
+      "typeId": 40560,
+      "name": "Ametat II",
+      "recordedQuantity": 6,
+      "quantity": 6,
+      "maxQuantity": 6,
+      "ownerBound": true
+    },
+    {
+      "path": "drone:2",
+      "typeId": 40561,
+      "name": "Malleus II",
+      "recordedQuantity": 6,
+      "quantity": 6,
+      "maxQuantity": 6,
+      "ownerBound": true
+    }
+  ],
+  "referenceCertified": false,
   "generator": {
     "tool": "pyfa",
     "version": "v2.68.0",
     "data": "3503375"
   },
   "pyfaArchiveSha256": "72dc648184c57a9b89338ab4139c9c083645a0c81e78e39a12ab85a27d324944",
-  "sdeSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
-  "blocker": {
-    "type": "AttributeError",
-    "message": "'NoneType' object has no attribute 'factorReload'",
-    "stage": "stats/getDroneDps/Fighter.getCycleParametersPerEffect"
-  }
+  "sdeSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2"
 }

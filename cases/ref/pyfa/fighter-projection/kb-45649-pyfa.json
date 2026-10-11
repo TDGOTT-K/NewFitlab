@@ -178,7 +178,7 @@
     "frames": [
       {
         "file": "komodo_fighters.py",
-        "function": "pyfa_projection"
+        "function": "quantity_rejection"
       },
       {
         "file": "fighter_projection.py",
