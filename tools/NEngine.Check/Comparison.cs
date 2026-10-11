@@ -70,6 +70,13 @@ internal sealed partial class Comparer(StaticData data, Tolerance tolerance, Has
             expected[key] = new(StringComparer.Ordinal);
             labels[key] = ($"Module/g{module.GroupId} {AttributeName(50)}", module.Path!, 50);
         }
+        var capitalRepairPower = CapitalRepairPowerTargets(fit)
+            .ToDictionary(m => $"{m.Path}|30", StringComparer.Ordinal);
+        foreach (var (key, module) in capitalRepairPower)
+        {
+            expected[key] = new(StringComparer.Ordinal);
+            labels[key] = ($"Module/g{module.GroupId} {AttributeName(30)}", module.Path!, 30);
+        }
         var missingCarriers = new Dictionary<string, string>(StringComparer.Ordinal);
         AttributeEvaluationReplay? normalizationReplay = null;
         var gaps = 0;
@@ -93,7 +100,8 @@ internal sealed partial class Comparer(StaticData data, Tolerance tolerance, Has
                         var authorityKey = $"{path}|{attribute}";
                         if (!(source == "pyfa" && (ancillarySources.ContainsKey(authorityKey)
                             || ishkurDrones.ContainsKey(authorityKey)))
-                            && !(source == "legacy" && fittingCpuSources.ContainsKey(authorityKey))) gaps++;
+                            && !(source == "legacy" && (fittingCpuSources.ContainsKey(authorityKey)
+                                || capitalRepairPower.ContainsKey(authorityKey)))) gaps++;
                         continue;
                     }
                     var target = q.Moved.TryGetValue(path, out var m) && m.TryGetValue(attribute, out var to)
@@ -144,6 +152,12 @@ internal sealed partial class Comparer(StaticData data, Tolerance tolerance, Has
             if (fittingCpuSources.ContainsKey(key))
             {
                 JudgeMediumLauncherCpu(cluster, path, values, actual, missingKind, target,
+                    mismatches, adjudications, agreement, ref gaps);
+                continue;
+            }
+            if (capitalRepairPower.ContainsKey(key))
+            {
+                JudgeCapitalRepairPower(cluster, path, values, actual, missingKind, target,
                     mismatches, adjudications, agreement, ref gaps);
                 continue;
             }
