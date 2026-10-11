@@ -45,11 +45,14 @@ internal sealed class ScriptOwner : IDisposable
 
     internal double GetUsed() => Stopwatch.GetElapsedTime(_started).TotalMilliseconds * _parameters.Speed;
 
-    internal ScriptTick Tick()
+    internal ScriptTick Tick() => Tick(_parameters.TickLimitMs);
+
+    // Explicit quota for benchmark warm-up; normal ticks retain their rules-set quota and accounting.
+    internal ScriptTick Tick(double tickLimitMs)
     {
         _engine.CancelInterrupt();
         _started = Stopwatch.GetTimestamp();
-        _watchdog.Begin(_started, _parameters.TickLimitMs / _parameters.Speed);
+        _watchdog.Begin(_started, tickLimitMs / _parameters.Speed);
         string? serialized = null;
         string? error = null;
         var resourceLimited = false;
@@ -79,7 +82,7 @@ internal sealed class ScriptOwner : IDisposable
         finally { timedOut = _watchdog.End(); }
         var wall = Stopwatch.GetElapsedTime(_started).TotalMilliseconds;
         var limited = timedOut || resourceLimited;
-        return new ScriptTick(wall, limited ? _parameters.TickLimitMs : wall * _parameters.Speed,
+        return new ScriptTick(wall, limited ? tickLimitMs : wall * _parameters.Speed,
             limited, limited ? null : serialized, error);
     }
 
