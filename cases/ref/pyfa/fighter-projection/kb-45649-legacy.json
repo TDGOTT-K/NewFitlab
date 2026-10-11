@@ -1,0 +1,152 @@
+{
+  "case": "kb-45649",
+  "generator": {
+    "tool": "legacy",
+    "version": "53ac75391ce1673a2fb591e676a351d10ef51c26",
+    "data": "3503375",
+    "coreDllSha256": "85e6e501833883ad44e52e6e71de3b1653c79c17f3c2478ca02a7955437f4850",
+    "sourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+    "reactiveArmorMode": "initial"
+  },
+  "import": {
+    "source": {
+      "buildNumber": 3503375,
+      "archiveSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+      "indexSha256": "a73672fa5526f05d04095674b75d0d06b8763c1b0c542713b834daefee3d71da",
+      "ruleVersion": "eve-static-dogma-v130"
+    },
+    "fit": null,
+    "issues": [
+      {
+        "code": "EFT_QUANTITY",
+        "message": "Quantity must be 1..1000000.",
+        "line": 37,
+        "fieldPath": null
+      }
+    ],
+    "losses": [
+      {
+        "code": "EFT_IDENTITIES",
+        "message": "Native fit/item identities are new deterministic import identities; original identities are absent.",
+        "line": null,
+        "fieldPath": "/id"
+      },
+      {
+        "code": "EFT_SKILLS",
+        "message": "No skill snapshot: explicit untrained policy and empty skills. Select a pilot before evaluating skill-valid fitting.",
+        "line": null,
+        "fieldPath": "/skills"
+      },
+      {
+        "code": "EFT_MODULE_STATE",
+        "message": "Installed modules are online unless /offline, inactive and not overheated. EFT does not encode activation or heat.",
+        "line": null,
+        "fieldPath": "/items"
+      },
+      {
+        "code": "EFT_INVENTORY_STATE",
+        "message": "Loaded magazine quantities and mounted crystal identity/wear are unknown; they are not filled or made pristine.",
+        "line": null,
+        "fieldPath": "/inventory"
+      },
+      {
+        "code": "EFT_DEPLOYMENT",
+        "message": "Drones and fighters are stored, not deployed. Fighter members are grouped by native maximum size; original squadron/tube identities are absent.",
+        "line": null,
+        "fieldPath": "/fighters"
+      },
+      {
+        "code": "EFT_BOOSTER_STATE",
+        "message": "Boosters are static selections with no selected side effects, not authenticated consumption outcomes.",
+        "line": null,
+        "fieldPath": "/boosters"
+      },
+      {
+        "code": "EFT_CONTEXT",
+        "message": "Tactical mode, notes, tags, folder, metric/target context, prices, pilot provenance and random receipts are absent.",
+        "line": null,
+        "fieldPath": null
+      }
+    ],
+    "ruleVersion": "eft-text-v2",
+    "state": "rejected",
+    "scope": "text_translation_not_fitting_validity_or_lossless_native_document"
+  },
+  "nativeCargoAdmissionProbe": {
+    "request": {
+      "id": "komodo-cargo-admission",
+      "buildNumber": 3503375,
+      "shipTypeId": 45649,
+      "omittedSkills": "untrained",
+      "inventory": {
+        "cargo": [
+          {
+            "id": "cargo-0",
+            "typeId": 2182,
+            "quantity": 4000
+          },
+          {
+            "id": "cargo-1",
+            "typeId": 16275,
+            "quantity": 10150
+          },
+          {
+            "id": "cargo-2",
+            "typeId": 17887,
+            "quantity": 1686718
+          },
+          {
+            "id": "cargo-3",
+            "typeId": 17888,
+            "quantity": 177956
+          },
+          {
+            "id": "cargo-4",
+            "typeId": 24554,
+            "quantity": 1
+          },
+          {
+            "id": "cargo-5",
+            "typeId": 40633,
+            "quantity": 1
+          },
+          {
+            "id": "cargo-6",
+            "typeId": 41286,
+            "quantity": 10386
+          },
+          {
+            "id": "cargo-7",
+            "typeId": 41287,
+            "quantity": 10078
+          },
+          {
+            "id": "cargo-8",
+            "typeId": 41291,
+            "quantity": 10000
+          },
+          {
+            "id": "cargo-9",
+            "typeId": 41440,
+            "quantity": 1
+          },
+          {
+            "id": "cargo-10",
+            "typeId": 41490,
+            "quantity": 364
+          },
+          {
+            "id": "cargo-11",
+            "typeId": 48115,
+            "quantity": 2
+          }
+        ]
+      }
+    },
+    "exitCode": 2,
+    "stdout": "",
+    "stderr": "{\r\n  \"error\": {\r\n    \"code\": \"FIT_INVENTORY_QUANTITY\",\r\n    \"message\": \"Cargo quantity must be 1..1000000.\",\r\n    \"details\": null,\r\n    \"issues\": null\r\n  }\r\n}\r\n"
+  },
+  "eftSha256": "5a8f9e26658eb6eaa3eafc1f4f9b4f7300197e07ceb0b0a44af2f35e515de6d6",
+  "referenceCertified": false
+}
