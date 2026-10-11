@@ -98,7 +98,8 @@ def main():
     parser.add_argument("scenario", type=Path)
     parser.add_argument("request", type=Path)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--mapping-output", type=Path, help="Publish the exact field/constant omission ledger separately")
+    parser.add_argument("--mapping-output", type=Path,
+                        help="Publish the exact field/constant omission ledger separately")
     args = parser.parse_args()
     converted = convert(read(args.scenario), read(args.request))
     converted["sourceSha256"] = hashlib.sha256(args.scenario.read_bytes()).hexdigest()
