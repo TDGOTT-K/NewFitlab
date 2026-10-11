@@ -14,10 +14,10 @@ $dotnet = 'D:/AI/GPT6/N号引擎-维护-0.201-r45/.tools/dotnet/dotnet.exe'
 python tools/capture/legacy-bench/run.py --prepare --work artifacts/legacy-bench-fresh
 # Finish builds/tests and coordinate a quiet sampling window before this command:
 python tools/capture/legacy-bench/run.py --work artifacts/legacy-bench-fresh
-python tools/capture/legacy-bench/summarize.py artifacts/legacy-bench-fresh/samples-*/results.json
+python tools/capture/legacy-bench/summarize.py artifacts/legacy-bench-fresh/samples-YYYYMMDD-HHMMSS/results.json
 ```
 
-The last command accepts one exact results path (replace the wildcard with the printed directory).
+The last command accepts one exact results path (replace the timestamp with the printed directory).
 `--legacy` and `--data` override the frozen checkout and its existing SDE JSONL index.
 Preparation requires a fresh output directory and exports `d45e7547` with `git archive`.
 It creates a SDK junction only inside that export, then runs the original `fleet-script-demo.ps1` there.
@@ -54,6 +54,7 @@ unused attribute constants and nested metadata omissions are recorded separately
 is retained beside it. Notably, fitting-graph snapshots, legacy provenance, observation policies, inactive
 EWAR/sensor/environment fields, target-count admission metadata, physical-motion references and null
 future-mechanic settings have no NewFitlab projection in this stationary gunfight.
+Use the converter's `--mapping-output ledger.json` to publish that exact omission ledger separately.
 
 ## Limits on comparability
 
@@ -87,3 +88,5 @@ The finite supported workload is not a claim of complete mechanics equivalence o
 The solution includes this tool for normal zero-warning Release builds. Converter regression tests run via
 the existing capture-import source checks. `./ne.ps1 ci` and `./ne.ps1 check` remain the required gates;
 the paired benchmark is opt-in and does not replace them. Do not change gates or reference tolerances.
+
+The [2026-10-12 measured report](results-2026-10-12.md) retains historical numbers alongside this reproduction.

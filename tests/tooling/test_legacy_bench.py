@@ -8,6 +8,9 @@ PATH = Path(__file__).resolve().parents[2] / "tools/capture/legacy-bench/convert
 SPEC = importlib.util.spec_from_file_location("legacy_bench_convert", PATH)
 BENCH = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(BENCH)
+SUMMARY_SPEC = importlib.util.spec_from_file_location("legacy_bench_summary", PATH.with_name("summarize.py"))
+SUMMARY = importlib.util.module_from_spec(SUMMARY_SPEC)
+SUMMARY_SPEC.loader.exec_module(SUMMARY)
 
 
 def specimen():
@@ -69,6 +72,26 @@ class ProjectionTests(unittest.TestCase):
         result = BENCH.convert(scenario, request)["mapping"]["unmappedFields"]
         self.assertIn("newPolicy", result["scenario"])
         self.assertIn("newShipField", result["ships/ship0"])
+
+    def test_other_fit_not_guessed(self):
+        scenario, request = specimen()
+        request["participants"][0]["fit"]["items"][0]["typeId"] = 999
+        with self.assertRaisesRegex(ValueError, "Unsupported fit item"):
+            BENCH.convert(scenario, request)
+
+    def test_overlapping_worker_time_not_double_subtracted(self):
+        def stage(ms, allocated=0):
+            return {"milliseconds": ms, "allocatedBytes": allocated}
+        cli = {"role": "cli", "stages": {"simulation.run": stage(100, 1000),
+               "controller.roundtrip": stage(40, 100), "simulation.observation": stage(10),
+               "process.managed-main": stage(120, 1200)}}
+        worker = {"role": "worker", "stages": {"worker.observation-prepare": stage(20),
+                  "worker.strategy-and-output-encode": stage(5), "process.managed-main": stage(40, 500)}}
+        result = SUMMARY.legacy_metrics({"wallMs": 125, "profiles": [cli, worker, worker]})
+        self.assertEqual(60, result["engineMs"])
+        self.assertEqual(50, result["coreMs"])
+        self.assertEqual(900, result["engineAllocatedBytes"])
+        self.assertEqual(2200, result["managedMainAllocatedBytes"])
 
 
 if __name__ == "__main__":

@@ -7,6 +7,7 @@ from pathlib import Path
 import subprocess
 import tarfile
 import time
+import math
 from collections import Counter
 from datetime import datetime
 
@@ -190,7 +191,13 @@ def sample(args, env, dotnet):
                 continue
             if len(hashes) != 1:
                 raise ValueError("Nondeterministic sample state")
+    for old in legacy_results:
+        fresh = next(r for r in new_results if r["ships"] == old["ships"] and r["sample"] == old["sample"])
+        for name in ("appliedDamage", "shieldRecovery"):
+            if not math.isclose(old[name], fresh[name], rel_tol=1e-9):
+                raise ValueError(f"Different actual combat outcome: {old['ships']} ships {name}")
     result = {"identity": read(work / "identity.json"), "machine": json.loads(machine),
+              "sampledAt": datetime.now().astimezone().isoformat(),
               "newCommit": run(["git", "rev-parse", "HEAD"], ROOT).strip(),
               "gcConcurrent": False, "legacy": legacy_results, "new": new_results}
     unavailable = destination / "legacy-100-unavailable.json"

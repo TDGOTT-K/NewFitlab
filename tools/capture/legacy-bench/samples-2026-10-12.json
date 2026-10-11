@@ -1,0 +1,1983 @@
+{
+  "identity": {
+    "legacyCommit": "d45e7547f6daba2a9d94707ac30d85b2e60b59c8",
+    "newBaseCommit": "0792c56674ac10b90fff313b7c9c314f9e885b19\n",
+    "sdk": "10.0.401",
+    "legacyData": "D:\\AI\\GPT6\\N号引擎-维护-0.201-r45\\artifacts\\sde-mutation-index-002"
+  },
+  "machine": {
+    "power": "电源方案 GUID: 27fa6203-3987-4dcc-918d-748559d549ec  (Performance)",
+    "cpu": "12th Gen Intel(R) Core(TM) i7-12700H",
+    "cores": 14,
+    "processes": [
+      {
+        "ProcessName": "msedgewebview2",
+        "Id": 24464,
+        "CPU": 2930.453125
+      },
+      {
+        "ProcessName": "claude",
+        "Id": 29912,
+        "CPU": 1892.140625
+      },
+      {
+        "ProcessName": "msedgewebview2",
+        "Id": 13560,
+        "CPU": 1864.828125
+      },
+      {
+        "ProcessName": "ao-pilot-v2",
+        "Id": 33260,
+        "CPU": 1790.5625
+      },
+      {
+        "ProcessName": "MuseHub",
+        "Id": 4240,
+        "CPU": 1424.296875
+      },
+      {
+        "ProcessName": "QQ",
+        "Id": 27236,
+        "CPU": 1070.0
+      },
+      {
+        "ProcessName": "claude",
+        "Id": 30256,
+        "CPU": 952.28125
+      },
+      {
+        "ProcessName": "ChatGPT",
+        "Id": 32224,
+        "CPU": 393.203125
+      },
+      {
+        "ProcessName": "msedge",
+        "Id": 1796,
+        "CPU": 374.5625
+      },
+      {
+        "ProcessName": "explorer",
+        "Id": 11940,
+        "CPU": 290.203125
+      },
+      {
+        "ProcessName": "ChatGPT",
+        "Id": 27560,
+        "CPU": 196.078125
+      },
+      {
+        "ProcessName": "msedge",
+        "Id": 26168,
+        "CPU": 166.53125
+      }
+    ],
+    "build": "22631",
+    "os": "Microsoft Windows 11 家庭中文版",
+    "logical": 20
+  },
+  "newCommit": "90acebfd7b406c335ecf5dded3807f8722aaadc9",
+  "gcConcurrent": false,
+  "legacy": [
+    {
+      "profiles": [],
+      "eventHash": "ff9eb6229456f21ce3edcf3c0a3cfc3f6c7b79255da25c8770a20e8952ce4df5",
+      "profiled": false,
+      "wallMs": 5061.4535,
+      "sample": 0,
+      "ships": 2,
+      "stateHash": "78eaffd82fe5859df42f345f17b776efa38ec8fa25b0a3df7a2cd4e161e0cca9",
+      "counts": {
+        "LockStarted": 2,
+        "CommandAccepted": 8,
+        "LockCompleted": 2,
+        "Activated": 18,
+        "AmmunitionConsumed": 18,
+        "WeaponSampled": 18,
+        "TurretResolved": 18,
+        "DamageRequested": 18,
+        "DamageAdjusted": 6,
+        "LayeredDamageResolved": 6,
+        "ActivationFailed": 6
+      },
+      "appliedDamage": 171.64101762205723,
+      "finalCapacitor": 500,
+      "shieldRecovery": 5.7260155782281
+    },
+    {
+      "profiles": [
+        {
+          "role": "cli",
+          "processId": 8892,
+          "scope": "inclusive_synchronous_thread_allocations_not_peak_memory_or_cpu_time",
+          "runtime": "10.0.12",
+          "stages": {
+            "cli.accounting-checkpoint-output": {
+              "count": 1,
+              "milliseconds": 386.4073,
+              "allocatedBytes": 55463384
+            },
+            "controller.request-serialize": {
+              "count": 18,
+              "milliseconds": 168.9041,
+              "allocatedBytes": 13996944
+            },
+            "controller.roundtrip": {
+              "count": 18,
+              "milliseconds": 2252.8146000000006,
+              "allocatedBytes": 14327264
+            },
+            "process.managed-main": {
+              "count": 1,
+              "milliseconds": 4754.5167,
+              "allocatedBytes": 479489960
+            },
+            "simulation.observation": {
+              "count": 18,
+              "milliseconds": 169.78769999999997,
+              "allocatedBytes": 10458136
+            },
+            "simulation.run": {
+              "count": 1,
+              "milliseconds": 3487.8579,
+              "allocatedBytes": 385486936
+            }
+          }
+        },
+        {
+          "role": "worker",
+          "processId": 34920,
+          "scope": "inclusive_synchronous_thread_allocations_not_peak_memory_or_cpu_time",
+          "runtime": "10.0.12",
+          "stages": {
+            "process.managed-main": {
+              "count": 1,
+              "milliseconds": 3819.8587,
+              "allocatedBytes": 55567864
+            },
+            "worker.observation-prepare": {
+              "count": 9,
+              "milliseconds": 247.363,
+              "allocatedBytes": 17887280
+            },
+            "worker.observation-serialize": {
+              "count": 9,
+              "milliseconds": 131.279,
+              "allocatedBytes": 7773784
+            },
+            "worker.request-parse": {
+              "count": 9,
+              "milliseconds": 368.3992999999999,
+              "allocatedBytes": 20391080
+            },
+            "worker.strategy-and-output-encode": {
+              "count": 9,
+              "milliseconds": 45.112300000000005,
+              "allocatedBytes": 255096
+            },
+            "worker.vm-create": {
+              "count": 9,
+              "milliseconds": 89.39120000000001,
+              "allocatedBytes": 1098776
+            }
+          }
+        },
+        {
+          "role": "worker",
+          "processId": 43296,
+          "scope": "inclusive_synchronous_thread_allocations_not_peak_memory_or_cpu_time",
+          "runtime": "10.0.12",
+          "stages": {
+            "process.managed-main": {
+              "count": 1,
+              "milliseconds": 3850.2205,
+              "allocatedBytes": 55443808
+            },
+            "worker.observation-prepare": {
+              "count": 9,
+              "milliseconds": 245.72579999999996,
+              "allocatedBytes": 17887440
+            },
+            "worker.observation-serialize": {
+              "count": 9,
+              "milliseconds": 104.22579999999996,
+              "allocatedBytes": 7673960
+            },
+            "worker.request-parse": {
+              "count": 9,
+              "milliseconds": 349.5352000000001,
+              "allocatedBytes": 20185312
+            },
+            "worker.strategy-and-output-encode": {
+              "count": 9,
+              "milliseconds": 44.2907,
+              "allocatedBytes": 255096
+            },
+            "worker.vm-create": {
+              "count": 9,
+              "milliseconds": 93.67070000000001,
+              "allocatedBytes": 1098776
+            }
+          }
+        }
+      ],
+      "eventHash": "ff9eb6229456f21ce3edcf3c0a3cfc3f6c7b79255da25c8770a20e8952ce4df5",
+      "profiled": true,
+      "wallMs": 4832.6235,
+      "sample": 1,
+      "ships": 2,
+      "stateHash": "78eaffd82fe5859df42f345f17b776efa38ec8fa25b0a3df7a2cd4e161e0cca9",
+      "counts": {
+        "LockStarted": 2,
+        "CommandAccepted": 8,
+        "LockCompleted": 2,
+        "Activated": 18,
+        "AmmunitionConsumed": 18,
+        "WeaponSampled": 18,
+        "TurretResolved": 18,
+        "DamageRequested": 18,
+        "DamageAdjusted": 6,
+        "LayeredDamageResolved": 6,
+        "ActivationFailed": 6
+      },
+      "appliedDamage": 171.64101762205723,
+      "finalCapacitor": 500,
+      "shieldRecovery": 5.7260155782281
+    },
+    {
+      "profiles": [
+        {
+          "role": "cli",
+          "processId": 23156,
+          "scope": "inclusive_synchronous_thread_allocations_not_peak_memory_or_cpu_time",
+          "runtime": "10.0.12",
+          "stages": {
+            "cli.accounting-checkpoint-output": {
+              "count": 1,
+              "milliseconds": 465.2785,
+              "allocatedBytes": 55464672
+            },
+            "controller.request-serialize": {
+              "count": 18,
+              "milliseconds": 171.8657,
+              "allocatedBytes": 13997024
+            },
+            "controller.roundtrip": {
+              "count": 18,
+              "milliseconds": 2223.4260000000004,
+              "allocatedBytes": 14327848
+            },
+            "process.managed-main": {
+              "count": 1,
+              "milliseconds": 4829.7037,
+              "allocatedBytes": 479577896
+            },
+            "simulation.observation": {
+              "count": 18,
+              "milliseconds": 159.10510000000002,
+              "allocatedBytes": 10458056
+            },
+            "simulation.run": {
+              "count": 1,
+              "milliseconds": 3571.8164,
+              "allocatedBytes": 385487440
+            }
+          }
+        },
+        {
+          "role": "worker",
+          "processId": 47896,
+          "scope": "inclusive_synchronous_thread_allocations_not_peak_memory_or_cpu_time",
+          "runtime": "10.0.12",
+          "stages": {
+            "process.managed-main": {
+              "count": 1,
+              "milliseconds": 4017.0846,
+              "allocatedBytes": 55747776
+            },
+            "worker.observation-prepare": {
+              "count": 9,
+              "milliseconds": 229.42040000000003,
+              "allocatedBytes": 17887288
+            },
+            "worker.observation-serialize": {
+              "count": 9,
+              "milliseconds": 82.36720000000001,
+              "allocatedBytes": 7708584
+            },
+            "worker.request-parse": {
+              "count": 9,
+              "milliseconds": 352.92120000000006,
+              "allocatedBytes": 19983024
+            },
+            "worker.strategy-and-output-encode": {
+              "count": 9,
+              "milliseconds": 45.560300000000005,
+              "allocatedBytes": 255096
+            },
+            "worker.vm-create": {
+              "count": 9,
+              "milliseconds": 83.5461,
+              "allocatedBytes": 1098776
+            }
+          }
+        },
+        {
+          "role": "worker",
+          "processId": 51264,
+          "scope": "inclusive_synchronous_thread_allocations_not_peak_memory_or_cpu_time",
+          "runtime": "10.0.12",
+          "stages": {
+            "process.managed-main": {
+              "count": 1,
+              "milliseconds": 3983.6491,
+              "allocatedBytes": 56301672
+            },
+            "worker.observation-prepare": {
+              "count": 9,
+              "milliseconds": 248.82489999999999,
+              "allocatedBytes": 17887128
+            },
+            "worker.observation-serialize": {
+              "count": 9,
+              "milliseconds": 117.1198,
+              "allocatedBytes": 7578592
+            },
+            "worker.request-parse": {
+              "count": 9,
+              "milliseconds": 377.44509999999997,
+              "allocatedBytes": 20429912
+            },
+            "worker.strategy-and-output-encode": {
+              "count": 9,
+              "milliseconds": 43.64829999999999,
+              "allocatedBytes": 255096
+            },
+            "worker.vm-create": {
+              "count": 9,
+              "milliseconds": 81.71690000000001,
+              "allocatedBytes": 1098776
+            }
+          }
+        }
+      ],
+      "eventHash": "ff9eb6229456f21ce3edcf3c0a3cfc3f6c7b79255da25c8770a20e8952ce4df5",
+      "profiled": true,
+      "wallMs": 4912.8755,
+      "sample": 2,
+      "ships": 2,
+      "stateHash": "78eaffd82fe5859df42f345f17b776efa38ec8fa25b0a3df7a2cd4e161e0cca9",
+      "counts": {
+        "LockStarted": 2,
+        "CommandAccepted": 8,
+        "LockCompleted": 2,
+        "Activated": 18,
+        "AmmunitionConsumed": 18,
+        "WeaponSampled": 18,
+        "TurretResolved": 18,
+        "DamageRequested": 18,
+        "DamageAdjusted": 6,
+        "LayeredDamageResolved": 6,
+        "ActivationFailed": 6
+      },
+      "appliedDamage": 171.64101762205723,
+      "finalCapacitor": 500,
+      "shieldRecovery": 5.7260155782281
+    },
+    {
+      "profiles": [
+        {
+          "role": "cli",
+          "processId": 43120,
+          "scope": "inclusive_synchronous_thread_allocations_not_peak_memory_or_cpu_time",
+          "runtime": "10.0.12",
+          "stages": {
+            "cli.accounting-checkpoint-output": {
+              "count": 1,
+              "milliseconds": 375.5366,
+              "allocatedBytes": 55464592
+            },
+            "controller.request-serialize": {
+              "count": 18,
+              "milliseconds": 302.9674,
+              "allocatedBytes": 14372600
+            },
+            "controller.roundtrip": {
+              "count": 18,
+              "milliseconds": 2240.7537999999995,
+              "allocatedBytes": 14703088
+            },
+            "process.managed-main": {
+              "count": 1,
+              "milliseconds": 4701.4401,
+              "allocatedBytes": 480155416
+            },
+            "simulation.observation": {
+              "count": 18,
+              "milliseconds": 195.32450000000003,
+              "allocatedBytes": 10458224
+            },
+            "simulation.run": {
+              "count": 1,
+              "milliseconds": 3367.49,
+              "allocatedBytes": 385862848
+            }
+          }
+        },
+        {
+          "role": "worker",
+          "processId": 49660,
+          "scope": "inclusive_synchronous_thread_allocations_not_peak_memory_or_cpu_time",
+          "runtime": "10.0.12",
+          "stages": {
+            "process.managed-main": {
+              "count": 1,
+              "milliseconds": 3686.5602,
+              "allocatedBytes": 56346664
+            },
+            "worker.observation-prepare": {
+              "count": 9,
+              "milliseconds": 223.5376,
+              "allocatedBytes": 17887128
+            },
+            "worker.observation-serialize": {
+              "count": 9,
+              "milliseconds": 99.35079999999999,
+              "allocatedBytes": 7872160
+            },
+            "worker.request-parse": {
+              "count": 9,
+              "milliseconds": 341.2337,
+              "allocatedBytes": 19856664
+            },
+            "worker.strategy-and-output-encode": {
+              "count": 9,
+              "milliseconds": 46.75219999999999,
+              "allocatedBytes": 255096
+            },
+            "worker.vm-create": {
+              "count": 9,
+              "milliseconds": 76.92399999999999,
+              "allocatedBytes": 1098776
+            }
+          }
+        },
+        {
+          "role": "worker",
+          "processId": 50756,
+          "scope": "inclusive_synchronous_thread_allocations_not_peak_memory_or_cpu_time",
+          "runtime": "10.0.12",
+          "stages": {
+            "process.managed-main": {
+              "count": 1,
+              "milliseconds": 3713.5651,
+              "allocatedBytes": 55622304
+            },
+            "worker.observation-prepare": {
+              "count": 9,
+              "milliseconds": 217.0145,
+              "allocatedBytes": 17887440
+            },
+            "worker.observation-serialize": {
+              "count": 9,
+              "milliseconds": 110.3069,
+              "allocatedBytes": 7678024
+            },
+            "worker.request-parse": {
+              "count": 9,
+              "milliseconds": 364.91330000000005,
+              "allocatedBytes": 20343336
+            },
+            "worker.strategy-and-output-encode": {
+              "count": 9,
+              "milliseconds": 42.25410000000001,
+              "allocatedBytes": 255096
+            },
+            "worker.vm-create": {
+              "count": 9,
+              "milliseconds": 78.99239999999999,
+              "allocatedBytes": 1098776
+            }
+          }
+        }
+      ],
+      "eventHash": "ff9eb6229456f21ce3edcf3c0a3cfc3f6c7b79255da25c8770a20e8952ce4df5",
+      "profiled": true,
+      "wallMs": 4782.3377,
+      "sample": 3,
+      "ships": 2,
+      "stateHash": "78eaffd82fe5859df42f345f17b776efa38ec8fa25b0a3df7a2cd4e161e0cca9",
+      "counts": {
+        "LockStarted": 2,
+        "CommandAccepted": 8,
+        "LockCompleted": 2,
+        "Activated": 18,
+        "AmmunitionConsumed": 18,
+        "WeaponSampled": 18,
+        "TurretResolved": 18,
+        "DamageRequested": 18,
+        "DamageAdjusted": 6,
+        "LayeredDamageResolved": 6,
+        "ActivationFailed": 6
+      },
+      "appliedDamage": 171.64101762205723,
+      "finalCapacitor": 500,
+      "shieldRecovery": 5.7260155782281
+    },
+    {
+      "profiles": [],
+      "eventHash": "ab233665c990d45bab64fcffa8ed8f23ac7160a06ed421e3775941cda7fd5a44",
+      "profiled": false,
+      "wallMs": 7017.6564,
+      "sample": 0,
+      "ships": 8,
+      "stateHash": "c771726e68c146a8615668985123290e8016b0b4a2b23f332ddf20f9f306322d",
+      "counts": {
+        "LockStarted": 8,
+        "CommandAccepted": 32,
+        "LockCompleted": 8,
+        "Activated": 72,
+        "AmmunitionConsumed": 72,
+        "WeaponSampled": 72,
+        "TurretResolved": 72,
+        "DamageRequested": 72,
+        "DamageAdjusted": 24,
+        "LayeredDamageResolved": 24,
+        "ActivationFailed": 24
+      },
+      "appliedDamage": 686.460991531433,
+      "finalCapacitor": 2000,
+      "shieldRecovery": 22.906835742151713
+    },
+    {
+      "profiles": [
+        {
+          "role": "cli",
+          "processId": 48668,
+          "scope": "inclusive_synchronous_thread_allocations_not_peak_memory_or_cpu_time",
+          "runtime": "10.0.12",
+          "stages": {
+            "cli.accounting-checkpoint-output": {
+              "count": 1,
+              "milliseconds": 506.8047,
+              "allocatedBytes": 147716696
+            },
+            "controller.request-serialize": {
+              "count": 18,
+              "milliseconds": 140.25369999999998,
+              "allocatedBytes": 21621920
+            },
+            "controller.roundtrip": {
+              "count": 18,
+              "milliseconds": 2268.7009000000003,
+              "allocatedBytes": 21967080
+            },
+            "process.managed-main": {
+              "count": 1,
+              "milliseconds": 6391.2366,
+              "allocatedBytes": 1706716736
+            },
+            "simulation.observation": {
+              "count": 18,
+              "milliseconds": 181.4589,
+              "allocatedBytes": 29858288
+            },
+            "simulation.run": {
+              "count": 1,
+              "milliseconds": 5031.0914,
+              "allocatedBytes": 1484030192
+            }
+          }
+        },
+        {
+          "role": "worker",
+          "processId": 2392,
+          "scope": "inclusive_synchronous_thread_allocations_not_peak_memory_or_cpu_time",
+          "runtime": "10.0.12",
+          "stages": {
+            "process.managed-main": {
+              "count": 1,
+              "milliseconds": 5493.5946,
+              "allocatedBytes": 107739544
+            },
+            "worker.observation-prepare": {
+              "count": 9,
+              "milliseconds": 282.9436,
+              "allocatedBytes": 47706768
+            },
+            "worker.observation-serialize": {
+              "count": 9,
+              "milliseconds": 92.88499999999999,
+              "allocatedBytes": 12983528
+            },
+            "worker.request-parse": {
+              "count": 9,
+              "milliseconds": 348.9662,
+              "allocatedBytes": 27107648
+            },
+            "worker.strategy-and-output-encode": {
+              "count": 9,
+              "milliseconds": 43.486099999999986,
+              "allocatedBytes": 317976
+            },
+            "worker.vm-create": {
+              "count": 9,
+              "milliseconds": 83.50720000000001,
+              "allocatedBytes": 1098776
+            }
+          }
+        },
+        {
+          "role": "worker",
+          "processId": 41840,
+          "scope": "inclusive_synchronous_thread_allocations_not_peak_memory_or_cpu_time",
+          "runtime": "10.0.12",
+          "stages": {
+            "process.managed-main": {
+              "count": 1,
+              "milliseconds": 5523.7052,
+              "allocatedBytes": 106821192
+            },
+            "worker.observation-prepare": {
+              "count": 9,
+              "milliseconds": 258.1303,
+              "allocatedBytes": 47762176
+            },
+            "worker.observation-serialize": {
+              "count": 9,
+              "milliseconds": 92.1523,
+              "allocatedBytes": 12465960
+            },
+            "worker.request-parse": {
+              "count": 9,
+              "milliseconds": 317.7521000000001,
+              "allocatedBytes": 28189744
+            },
+            "worker.strategy-and-output-encode": {
+              "count": 9,
+              "milliseconds": 72.69450000000002,
+              "allocatedBytes": 317976
+            },
+            "worker.vm-create": {
+              "count": 9,
+              "milliseconds": 81.32509999999999,
+              "allocatedBytes": 1098776
+            }
+          }
+        }
+      ],
+      "eventHash": "ab233665c990d45bab64fcffa8ed8f23ac7160a06ed421e3775941cda7fd5a44",
+      "profiled": true,
+      "wallMs": 6504.2192,
+      "sample": 1,
+      "ships": 8,
+      "stateHash": "c771726e68c146a8615668985123290e8016b0b4a2b23f332ddf20f9f306322d",
+      "counts": {
+        "LockStarted": 8,
+        "CommandAccepted": 32,
+        "LockCompleted": 8,
+        "Activated": 72,
+        "AmmunitionConsumed": 72,
+        "WeaponSampled": 72,
+        "TurretResolved": 72,
+        "DamageRequested": 72,
+        "DamageAdjusted": 24,
+        "LayeredDamageResolved": 24,
+        "ActivationFailed": 24
+      },
+      "appliedDamage": 686.460991531433,
+      "finalCapacitor": 2000,
+      "shieldRecovery": 22.906835742151713
+    },
+    {
+      "profiles": [
+        {
+          "role": "cli",
+          "processId": 50808,
+          "scope": "inclusive_synchronous_thread_allocations_not_peak_memory_or_cpu_time",
+          "runtime": "10.0.12",
+          "stages": {
+            "cli.accounting-checkpoint-output": {
+              "count": 1,
+              "milliseconds": 643.8999,
+              "allocatedBytes": 147851832
+            },
+            "controller.request-serialize": {
+              "count": 18,
+              "milliseconds": 158.09280000000007,
+              "allocatedBytes": 21425240
+            },
+            "controller.roundtrip": {
+              "count": 18,
+              "milliseconds": 2405.4817000000003,
+              "allocatedBytes": 21770000
+            },
+            "process.managed-main": {
+              "count": 1,
+              "milliseconds": 7039.7604,
+              "allocatedBytes": 1705366264
+            },
+            "simulation.observation": {
+              "count": 18,
+              "milliseconds": 226.06499999999994,
+              "allocatedBytes": 29858288
+            },
+            "simulation.run": {
+              "count": 1,
+              "milliseconds": 5569.211,
+              "allocatedBytes": 1482714120
+            }
+          }
+        },
+        {
+          "role": "worker",
+          "processId": 41388,
+          "scope": "inclusive_synchronous_thread_allocations_not_peak_memory_or_cpu_time",
+          "runtime": "10.0.12",
+          "stages": {
+            "process.managed-main": {
+              "count": 1,
+              "milliseconds": 6168.3012,
+              "allocatedBytes": 107361592
+            },
+            "worker.observation-prepare": {
+              "count": 9,
+              "milliseconds": 277.3455000000001,
+              "allocatedBytes": 47705440
+            },
+            "worker.observation-serialize": {
+              "count": 9,
+              "milliseconds": 121.90779999999998,
+              "allocatedBytes": 12135984
+            },
+            "worker.request-parse": {
+              "count": 9,
+              "milliseconds": 371.0919,
+              "allocatedBytes": 27897640
+            },
+            "worker.strategy-and-output-encode": {
+              "count": 9,
+              "milliseconds": 47.3274,
+              "allocatedBytes": 317976
+            },
+            "worker.vm-create": {
+              "count": 9,
+              "milliseconds": 79.0113,
+              "allocatedBytes": 1098776
+            }
+          }
+        },
+        {
+          "role": "worker",
+          "processId": 48672,
+          "scope": "inclusive_synchronous_thread_allocations_not_peak_memory_or_cpu_time",
+          "runtime": "10.0.12",
+          "stages": {
+            "process.managed-main": {
+              "count": 1,
+              "milliseconds": 6190.4771,
+              "allocatedBytes": 107558160
+            },
+            "worker.observation-prepare": {
+              "count": 9,
+              "milliseconds": 324.6434,
+              "allocatedBytes": 47762176
+            },
+            "worker.observation-serialize": {
+              "count": 9,
+              "milliseconds": 79.90169999999999,
+              "allocatedBytes": 12366784
+            },
+            "worker.request-parse": {
+              "count": 9,
+              "milliseconds": 375.07649999999995,
+              "allocatedBytes": 27889960
+            },
+            "worker.strategy-and-output-encode": {
+              "count": 9,
+              "milliseconds": 50.71620000000001,
+              "allocatedBytes": 317976
+            },
+            "worker.vm-create": {
+              "count": 9,
+              "milliseconds": 82.81290000000001,
+              "allocatedBytes": 1098776
+            }
+          }
+        }
+      ],
+      "eventHash": "ab233665c990d45bab64fcffa8ed8f23ac7160a06ed421e3775941cda7fd5a44",
+      "profiled": true,
+      "wallMs": 7117.17,
+      "sample": 2,
+      "ships": 8,
+      "stateHash": "c771726e68c146a8615668985123290e8016b0b4a2b23f332ddf20f9f306322d",
+      "counts": {
+        "LockStarted": 8,
+        "CommandAccepted": 32,
+        "LockCompleted": 8,
+        "Activated": 72,
+        "AmmunitionConsumed": 72,
+        "WeaponSampled": 72,
+        "TurretResolved": 72,
+        "DamageRequested": 72,
+        "DamageAdjusted": 24,
+        "LayeredDamageResolved": 24,
+        "ActivationFailed": 24
+      },
+      "appliedDamage": 686.460991531433,
+      "finalCapacitor": 2000,
+      "shieldRecovery": 22.906835742151713
+    },
+    {
+      "profiles": [
+        {
+          "role": "cli",
+          "processId": 18076,
+          "scope": "inclusive_synchronous_thread_allocations_not_peak_memory_or_cpu_time",
+          "runtime": "10.0.12",
+          "stages": {
+            "cli.accounting-checkpoint-output": {
+              "count": 1,
+              "milliseconds": 799.5948,
+              "allocatedBytes": 149945344
+            },
+            "controller.request-serialize": {
+              "count": 18,
+              "milliseconds": 195.1916,
+              "allocatedBytes": 22031840
+            },
+            "controller.roundtrip": {
+              "count": 18,
+              "milliseconds": 3093.2575,
+              "allocatedBytes": 22374880
+            },
+            "process.managed-main": {
+              "count": 1,
+              "milliseconds": 8289.8095,
+              "allocatedBytes": 1709050344
+            },
+            "simulation.observation": {
+              "count": 18,
+              "milliseconds": 245.9859,
+              "allocatedBytes": 31259928
+            },
+            "simulation.run": {
+              "count": 1,
+              "milliseconds": 6525.2193,
+              "allocatedBytes": 1484168352
+            }
+          }
+        },
+        {
+          "role": "worker",
+          "processId": 41520,
+          "scope": "inclusive_synchronous_thread_allocations_not_peak_memory_or_cpu_time",
+          "runtime": "10.0.12",
+          "stages": {
+            "process.managed-main": {
+              "count": 1,
+              "milliseconds": 7287.9118,
+              "allocatedBytes": 105046744
+            },
+            "worker.observation-prepare": {
+              "count": 9,
+              "milliseconds": 514.2485,
+              "allocatedBytes": 47761208
+            },
+            "worker.observation-serialize": {
+              "count": 9,
+              "milliseconds": 95.44100000000002,
+              "allocatedBytes": 11876792
+            },
+            "worker.request-parse": {
+              "count": 9,
+              "milliseconds": 482.66750000000013,
+              "allocatedBytes": 26870648
+            },
+            "worker.strategy-and-output-encode": {
+              "count": 9,
+              "milliseconds": 80.3559,
+              "allocatedBytes": 317680
+            },
+            "worker.vm-create": {
+              "count": 9,
+              "milliseconds": 106.8148,
+              "allocatedBytes": 1098776
+            }
+          }
+        },
+        {
+          "role": "worker",
+          "processId": 44440,
+          "scope": "inclusive_synchronous_thread_allocations_not_peak_memory_or_cpu_time",
+          "runtime": "10.0.12",
+          "stages": {
+            "process.managed-main": {
+              "count": 1,
+              "milliseconds": 7262.2696,
+              "allocatedBytes": 104304488
+            },
+            "worker.observation-prepare": {
+              "count": 9,
+              "milliseconds": 330.56100000000004,
+              "allocatedBytes": 47704472
+            },
+            "worker.observation-serialize": {
+              "count": 9,
+              "milliseconds": 130.00930000000002,
+              "allocatedBytes": 11974504
+            },
+            "worker.request-parse": {
+              "count": 9,
+              "milliseconds": 412.48359999999997,
+              "allocatedBytes": 26787312
+            },
+            "worker.strategy-and-output-encode": {
+              "count": 9,
+              "milliseconds": 46.490700000000004,
+              "allocatedBytes": 317680
+            },
+            "worker.vm-create": {
+              "count": 9,
+              "milliseconds": 92.11690000000002,
+              "allocatedBytes": 1098776
+            }
+          }
+        }
+      ],
+      "eventHash": "ab233665c990d45bab64fcffa8ed8f23ac7160a06ed421e3775941cda7fd5a44",
+      "profiled": true,
+      "wallMs": 8369.1195,
+      "sample": 3,
+      "ships": 8,
+      "stateHash": "c771726e68c146a8615668985123290e8016b0b4a2b23f332ddf20f9f306322d",
+      "counts": {
+        "LockStarted": 8,
+        "CommandAccepted": 32,
+        "LockCompleted": 8,
+        "Activated": 72,
+        "AmmunitionConsumed": 72,
+        "WeaponSampled": 72,
+        "TurretResolved": 72,
+        "DamageRequested": 72,
+        "DamageAdjusted": 24,
+        "LayeredDamageResolved": 24,
+        "ActivationFailed": 24
+      },
+      "appliedDamage": 686.460991531433,
+      "finalCapacitor": 2000,
+      "shieldRecovery": 22.906835742151713
+    },
+    {
+      "profiles": [],
+      "eventHash": "42a7ead8c9b2fc7e506ba4f0edf49b547807cfcfcf22cd9d68c3695a3d6bbab4",
+      "profiled": false,
+      "wallMs": 11624.204,
+      "sample": 0,
+      "ships": 32,
+      "stateHash": "063b579c8db128834e27c54a1816f75d85acecb893675102f7e36b3ed5575ddd",
+      "counts": {
+        "LockStarted": 32,
+        "CommandAccepted": 128,
+        "LockCompleted": 32,
+        "Activated": 288,
+        "AmmunitionConsumed": 288,
+        "WeaponSampled": 288,
+        "TurretResolved": 288,
+        "DamageRequested": 288,
+        "DamageAdjusted": 96,
+        "LayeredDamageResolved": 96,
+        "ActivationFailed": 96
+      },
+      "appliedDamage": 2676.8215672536926,
+      "finalCapacitor": 8000,
+      "shieldRecovery": 89.42855402350273
+    },
+    {
+      "profiles": [
+        {
+          "role": "cli",
+          "processId": 41124,
+          "scope": "inclusive_synchronous_thread_allocations_not_peak_memory_or_cpu_time",
+          "runtime": "10.0.12",
+          "stages": {
+            "cli.accounting-checkpoint-output": {
+              "count": 1,
+              "milliseconds": 1017.6903,
+              "allocatedBytes": 446363848
+            },
+            "controller.request-serialize": {
+              "count": 18,
+              "milliseconds": 199.4654,
+              "allocatedBytes": 48754424
+            },
+            "controller.roundtrip": {
+              "count": 18,
+              "milliseconds": 3020.6809000000003,
+              "allocatedBytes": 49141392
+            },
+            "process.managed-main": {
+              "count": 1,
+              "milliseconds": 10254.1963,
+              "allocatedBytes": 6545987464
+            },
+            "simulation.observation": {
+              "count": 18,
+              "milliseconds": 387.1288,
+              "allocatedBytes": 109947760
+            },
+            "simulation.run": {
+              "count": 1,
+              "milliseconds": 7876.9689,
+              "allocatedBytes": 5883282600
+            }
+          }
+        },
+        {
+          "role": "worker",
+          "processId": 20940,
+          "scope": "inclusive_synchronous_thread_allocations_not_peak_memory_or_cpu_time",
+          "runtime": "10.0.12",
+          "stages": {
+            "process.managed-main": {
+              "count": 1,
+              "milliseconds": 8852.5233,
+              "allocatedBytes": 268936168
+            },
+            "worker.observation-prepare": {
+              "count": 9,
+              "milliseconds": 528.7737999999999,
+              "allocatedBytes": 156056904
+            },
+            "worker.observation-serialize": {
+              "count": 9,
+              "milliseconds": 107.31870000000002,
+              "allocatedBytes": 24856568
+            },
+            "worker.request-parse": {
+              "count": 9,
+              "milliseconds": 493.5864,
+              "allocatedBytes": 50118376
+            },
+            "worker.strategy-and-output-encode": {
+              "count": 9,
+              "milliseconds": 42.469500000000004,
+              "allocatedBytes": 553088
+            },
+            "worker.vm-create": {
+              "count": 9,
+              "milliseconds": 74.2623,
+              "allocatedBytes": 1098240
+            }
+          }
+        },
+        {
+          "role": "worker",
+          "processId": 5716,
+          "scope": "inclusive_synchronous_thread_allocations_not_peak_memory_or_cpu_time",
+          "runtime": "10.0.12",
+          "stages": {
+            "process.managed-main": {
+              "count": 1,
+              "milliseconds": 8888.0668,
+              "allocatedBytes": 268101056
+            },
+            "worker.observation-prepare": {
+              "count": 9,
+              "milliseconds": 497.91799999999995,
+              "allocatedBytes": 155964992
+            },
+            "worker.observation-serialize": {
+              "count": 9,
+              "milliseconds": 109.64229999999999,
+              "allocatedBytes": 24956752
+            },
+            "worker.request-parse": {
+              "count": 9,
+              "milliseconds": 487.1449,
+              "allocatedBytes": 49628480
+            },
+            "worker.strategy-and-output-encode": {
+              "count": 9,
+              "milliseconds": 43.758,
+              "allocatedBytes": 553088
+            },
+            "worker.vm-create": {
+              "count": 9,
+              "milliseconds": 72.0214,
+              "allocatedBytes": 1098240
+            }
+          }
+        }
+      ],
+      "eventHash": "42a7ead8c9b2fc7e506ba4f0edf49b547807cfcfcf22cd9d68c3695a3d6bbab4",
+      "profiled": true,
+      "wallMs": 10340.6587,
+      "sample": 1,
+      "ships": 32,
+      "stateHash": "063b579c8db128834e27c54a1816f75d85acecb893675102f7e36b3ed5575ddd",
+      "counts": {
+        "LockStarted": 32,
+        "CommandAccepted": 128,
+        "LockCompleted": 32,
+        "Activated": 288,
+        "AmmunitionConsumed": 288,
+        "WeaponSampled": 288,
+        "TurretResolved": 288,
+        "DamageRequested": 288,
+        "DamageAdjusted": 96,
+        "LayeredDamageResolved": 96,
+        "ActivationFailed": 96
+      },
+      "appliedDamage": 2676.8215672536926,
+      "finalCapacitor": 8000,
+      "shieldRecovery": 89.42855402350273
+    },
+    {
+      "profiles": [
+        {
+          "role": "cli",
+          "processId": 48764,
+          "scope": "inclusive_synchronous_thread_allocations_not_peak_memory_or_cpu_time",
+          "runtime": "10.0.12",
+          "stages": {
+            "cli.accounting-checkpoint-output": {
+              "count": 1,
+              "milliseconds": 831.1705,
+              "allocatedBytes": 534289000
+            },
+            "controller.request-serialize": {
+              "count": 18,
+              "milliseconds": 183.3486,
+              "allocatedBytes": 55389800
+            },
+            "controller.roundtrip": {
+              "count": 18,
+              "milliseconds": 2975.5520999999994,
+              "allocatedBytes": 55776432
+            },
+            "process.managed-main": {
+              "count": 1,
+              "milliseconds": 9886.1926,
+              "allocatedBytes": 6642111504
+            },
+            "simulation.observation": {
+              "count": 18,
+              "milliseconds": 419.50040000000007,
+              "allocatedBytes": 110845648
+            },
+            "simulation.run": {
+              "count": 1,
+              "milliseconds": 7786.166,
+              "allocatedBytes": 5891683536
+            }
+          }
+        },
+        {
+          "role": "worker",
+          "processId": 36296,
+          "scope": "inclusive_synchronous_thread_allocations_not_peak_memory_or_cpu_time",
+          "runtime": "10.0.12",
+          "stages": {
+            "process.managed-main": {
+              "count": 1,
+              "milliseconds": 8614.4552,
+              "allocatedBytes": 275329208
+            },
+            "worker.observation-prepare": {
+              "count": 9,
+              "milliseconds": 507.11480000000006,
+              "allocatedBytes": 155967008
+            },
+            "worker.observation-serialize": {
+              "count": 9,
+              "milliseconds": 106.08609999999999,
+              "allocatedBytes": 27022024
+            },
+            "worker.request-parse": {
+              "count": 9,
+              "milliseconds": 436.67569999999995,
+              "allocatedBytes": 49661704
+            },
+            "worker.strategy-and-output-encode": {
+              "count": 9,
+              "milliseconds": 42.24610000000001,
+              "allocatedBytes": 553384
+            },
+            "worker.vm-create": {
+              "count": 9,
+              "milliseconds": 69.83920000000002,
+              "allocatedBytes": 1098240
+            }
+          }
+        },
+        {
+          "role": "worker",
+          "processId": 50352,
+          "scope": "inclusive_synchronous_thread_allocations_not_peak_memory_or_cpu_time",
+          "runtime": "10.0.12",
+          "stages": {
+            "process.managed-main": {
+              "count": 1,
+              "milliseconds": 8574.625,
+              "allocatedBytes": 279623576
+            },
+            "worker.observation-prepare": {
+              "count": 9,
+              "milliseconds": 648.1281000000001,
+              "allocatedBytes": 156058920
+            },
+            "worker.observation-serialize": {
+              "count": 9,
+              "milliseconds": 106.69669999999999,
+              "allocatedBytes": 27019552
+            },
+            "worker.request-parse": {
+              "count": 9,
+              "milliseconds": 406.39339999999993,
+              "allocatedBytes": 53829608
+            },
+            "worker.strategy-and-output-encode": {
+              "count": 9,
+              "milliseconds": 40.95550000000001,
+              "allocatedBytes": 553384
+            },
+            "worker.vm-create": {
+              "count": 9,
+              "milliseconds": 71.26749999999997,
+              "allocatedBytes": 1098240
+            }
+          }
+        }
+      ],
+      "eventHash": "42a7ead8c9b2fc7e506ba4f0edf49b547807cfcfcf22cd9d68c3695a3d6bbab4",
+      "profiled": true,
+      "wallMs": 9964.3062,
+      "sample": 2,
+      "ships": 32,
+      "stateHash": "063b579c8db128834e27c54a1816f75d85acecb893675102f7e36b3ed5575ddd",
+      "counts": {
+        "LockStarted": 32,
+        "CommandAccepted": 128,
+        "LockCompleted": 32,
+        "Activated": 288,
+        "AmmunitionConsumed": 288,
+        "WeaponSampled": 288,
+        "TurretResolved": 288,
+        "DamageRequested": 288,
+        "DamageAdjusted": 96,
+        "LayeredDamageResolved": 96,
+        "ActivationFailed": 96
+      },
+      "appliedDamage": 2676.8215672536926,
+      "finalCapacitor": 8000,
+      "shieldRecovery": 89.42855402350273
+    },
+    {
+      "profiles": [
+        {
+          "role": "cli",
+          "processId": 28296,
+          "scope": "inclusive_synchronous_thread_allocations_not_peak_memory_or_cpu_time",
+          "runtime": "10.0.12",
+          "stages": {
+            "cli.accounting-checkpoint-output": {
+              "count": 1,
+              "milliseconds": 932.9891,
+              "allocatedBytes": 529706136
+            },
+            "controller.request-serialize": {
+              "count": 18,
+              "milliseconds": 206.56390000000005,
+              "allocatedBytes": 55651760
+            },
+            "controller.roundtrip": {
+              "count": 18,
+              "milliseconds": 3181.5008,
+              "allocatedBytes": 56049944
+            },
+            "process.managed-main": {
+              "count": 1,
+              "milliseconds": 10315.972,
+              "allocatedBytes": 6638647072
+            },
+            "simulation.observation": {
+              "count": 18,
+              "milliseconds": 387.28809999999993,
+              "allocatedBytes": 111226656
+            },
+            "simulation.run": {
+              "count": 1,
+              "milliseconds": 8139.0872,
+              "allocatedBytes": 5892725400
+            }
+          }
+        },
+        {
+          "role": "worker",
+          "processId": 41384,
+          "scope": "inclusive_synchronous_thread_allocations_not_peak_memory_or_cpu_time",
+          "runtime": "10.0.12",
+          "stages": {
+            "process.managed-main": {
+              "count": 1,
+              "milliseconds": 9055.4828,
+              "allocatedBytes": 279241344
+            },
+            "worker.observation-prepare": {
+              "count": 9,
+              "milliseconds": 629.0076999999998,
+              "allocatedBytes": 155967008
+            },
+            "worker.observation-serialize": {
+              "count": 9,
+              "milliseconds": 106.57669999999999,
+              "allocatedBytes": 27023256
+            },
+            "worker.request-parse": {
+              "count": 9,
+              "milliseconds": 401.8681,
+              "allocatedBytes": 53805904
+            },
+            "worker.strategy-and-output-encode": {
+              "count": 9,
+              "milliseconds": 42.164699999999996,
+              "allocatedBytes": 553384
+            },
+            "worker.vm-create": {
+              "count": 9,
+              "milliseconds": 68.71590000000002,
+              "allocatedBytes": 1098240
+            }
+          }
+        },
+        {
+          "role": "worker",
+          "processId": 50592,
+          "scope": "inclusive_synchronous_thread_allocations_not_peak_memory_or_cpu_time",
+          "runtime": "10.0.12",
+          "stages": {
+            "process.managed-main": {
+              "count": 1,
+              "milliseconds": 9028.6819,
+              "allocatedBytes": 299854824
+            },
+            "worker.observation-prepare": {
+              "count": 9,
+              "milliseconds": 648.2339,
+              "allocatedBytes": 156063104
+            },
+            "worker.observation-serialize": {
+              "count": 9,
+              "milliseconds": 157.5741,
+              "allocatedBytes": 29084080
+            },
+            "worker.request-parse": {
+              "count": 9,
+              "milliseconds": 400.2707,
+              "allocatedBytes": 62229144
+            },
+            "worker.strategy-and-output-encode": {
+              "count": 9,
+              "milliseconds": 40.84510000000001,
+              "allocatedBytes": 562728
+            },
+            "worker.vm-create": {
+              "count": 9,
+              "milliseconds": 70.95599999999999,
+              "allocatedBytes": 1098240
+            }
+          }
+        }
+      ],
+      "eventHash": "42a7ead8c9b2fc7e506ba4f0edf49b547807cfcfcf22cd9d68c3695a3d6bbab4",
+      "profiled": true,
+      "wallMs": 10396.8379,
+      "sample": 3,
+      "ships": 32,
+      "stateHash": "063b579c8db128834e27c54a1816f75d85acecb893675102f7e36b3ed5575ddd",
+      "counts": {
+        "LockStarted": 32,
+        "CommandAccepted": 128,
+        "LockCompleted": 32,
+        "Activated": 288,
+        "AmmunitionConsumed": 288,
+        "WeaponSampled": 288,
+        "TurretResolved": 288,
+        "DamageRequested": 288,
+        "DamageAdjusted": 96,
+        "LayeredDamageResolved": 96,
+        "ActivationFailed": 96
+      },
+      "appliedDamage": 2676.8215672536926,
+      "finalCapacitor": 8000,
+      "shieldRecovery": 89.42855402350273
+    }
+  ],
+  "new": [
+    {
+      "ships": 2,
+      "simulatedSeconds": 8,
+      "staticLoadMs": 139.0921,
+      "staticAllocatedBytes": 66842112,
+      "setupMs": 103.7421,
+      "loopMs": 11.340900000000001,
+      "loopMsPerSimulatedSecond": 1.4176125000000002,
+      "loopAllocatedBytes": 240,
+      "projectionMs": 2.5446,
+      "counts": {
+        "Activated": 18,
+        "ActivationFailed": 6,
+        "AmmunitionConsumed": 18,
+        "DamageAdjusted": 6,
+        "DamageRequested": 18,
+        "LayeredDamageResolved": 6,
+        "TurretResolved": 18,
+        "WeaponSampled": 18
+      },
+      "requestedDamage": 295.9327890035468,
+      "appliedDamage": 171.64101762205723,
+      "presetLocks": 2,
+      "acquiredLocks": 0,
+      "checkedLocks": 18,
+      "capacitorReads": 18,
+      "capacitorSum": 4500,
+      "shieldRecovery": 5.7260155782281,
+      "allocatedBytesBeforeOutput": 154781288,
+      "fitDifferences": [],
+      "runtime": "10.0.12",
+      "stateHash": "F4CA6E6ED948B91B11ECDDEF09ABF7771C212468CA2BE54F123D738763C1D386",
+      "sample": 0,
+      "wallMs": 447.66500000000065
+    },
+    {
+      "ships": 2,
+      "simulatedSeconds": 8,
+      "staticLoadMs": 36.8004,
+      "staticAllocatedBytes": 66842112,
+      "setupMs": 95.7023,
+      "loopMs": 10.938699999999999,
+      "loopMsPerSimulatedSecond": 1.3673374999999999,
+      "loopAllocatedBytes": 240,
+      "projectionMs": 2.4276000000000004,
+      "counts": {
+        "Activated": 18,
+        "ActivationFailed": 6,
+        "AmmunitionConsumed": 18,
+        "DamageAdjusted": 6,
+        "DamageRequested": 18,
+        "LayeredDamageResolved": 6,
+        "TurretResolved": 18,
+        "WeaponSampled": 18
+      },
+      "requestedDamage": 295.9327890035468,
+      "appliedDamage": 171.64101762205723,
+      "presetLocks": 2,
+      "acquiredLocks": 0,
+      "checkedLocks": 18,
+      "capacitorReads": 18,
+      "capacitorSum": 4500,
+      "shieldRecovery": 5.7260155782281,
+      "allocatedBytesBeforeOutput": 154731152,
+      "fitDifferences": [],
+      "runtime": "10.0.12",
+      "stateHash": "F4CA6E6ED948B91B11ECDDEF09ABF7771C212468CA2BE54F123D738763C1D386",
+      "sample": 1,
+      "wallMs": 306.0434000000072
+    },
+    {
+      "ships": 2,
+      "simulatedSeconds": 8,
+      "staticLoadMs": 36.4212,
+      "staticAllocatedBytes": 66842112,
+      "setupMs": 95.2981,
+      "loopMs": 10.8502,
+      "loopMsPerSimulatedSecond": 1.356275,
+      "loopAllocatedBytes": 240,
+      "projectionMs": 2.6182,
+      "counts": {
+        "Activated": 18,
+        "ActivationFailed": 6,
+        "AmmunitionConsumed": 18,
+        "DamageAdjusted": 6,
+        "DamageRequested": 18,
+        "LayeredDamageResolved": 6,
+        "TurretResolved": 18,
+        "WeaponSampled": 18
+      },
+      "requestedDamage": 295.9327890035468,
+      "appliedDamage": 171.64101762205723,
+      "presetLocks": 2,
+      "acquiredLocks": 0,
+      "checkedLocks": 18,
+      "capacitorReads": 18,
+      "capacitorSum": 4500,
+      "shieldRecovery": 5.7260155782281,
+      "allocatedBytesBeforeOutput": 154728528,
+      "fitDifferences": [],
+      "runtime": "10.0.12",
+      "stateHash": "F4CA6E6ED948B91B11ECDDEF09ABF7771C212468CA2BE54F123D738763C1D386",
+      "sample": 2,
+      "wallMs": 301.6185999999976
+    },
+    {
+      "ships": 2,
+      "simulatedSeconds": 8,
+      "staticLoadMs": 34.7743,
+      "staticAllocatedBytes": 66842112,
+      "setupMs": 90.4157,
+      "loopMs": 10.500600000000002,
+      "loopMsPerSimulatedSecond": 1.3125750000000003,
+      "loopAllocatedBytes": 240,
+      "projectionMs": 2.3068,
+      "counts": {
+        "Activated": 18,
+        "ActivationFailed": 6,
+        "AmmunitionConsumed": 18,
+        "DamageAdjusted": 6,
+        "DamageRequested": 18,
+        "LayeredDamageResolved": 6,
+        "TurretResolved": 18,
+        "WeaponSampled": 18
+      },
+      "requestedDamage": 295.9327890035468,
+      "appliedDamage": 171.64101762205723,
+      "presetLocks": 2,
+      "acquiredLocks": 0,
+      "checkedLocks": 18,
+      "capacitorReads": 18,
+      "capacitorSum": 4500,
+      "shieldRecovery": 5.7260155782281,
+      "allocatedBytesBeforeOutput": 154778408,
+      "fitDifferences": [],
+      "runtime": "10.0.12",
+      "stateHash": "F4CA6E6ED948B91B11ECDDEF09ABF7771C212468CA2BE54F123D738763C1D386",
+      "sample": 3,
+      "wallMs": 282.59080000000836
+    },
+    {
+      "ships": 8,
+      "simulatedSeconds": 8,
+      "staticLoadMs": 32.5939,
+      "staticAllocatedBytes": 66842112,
+      "setupMs": 144.5239,
+      "loopMs": 11.834900000000001,
+      "loopMsPerSimulatedSecond": 1.4793625000000001,
+      "loopAllocatedBytes": 240,
+      "projectionMs": 2.542,
+      "counts": {
+        "Activated": 72,
+        "ActivationFailed": 24,
+        "AmmunitionConsumed": 72,
+        "DamageAdjusted": 24,
+        "DamageRequested": 72,
+        "LayeredDamageResolved": 24,
+        "TurretResolved": 72,
+        "WeaponSampled": 72
+      },
+      "requestedDamage": 1183.5534336748842,
+      "appliedDamage": 686.4609915314331,
+      "presetLocks": 8,
+      "acquiredLocks": 0,
+      "checkedLocks": 72,
+      "capacitorReads": 72,
+      "capacitorSum": 18000,
+      "shieldRecovery": 22.906835742151713,
+      "allocatedBytesBeforeOutput": 162601208,
+      "fitDifferences": [],
+      "runtime": "10.0.12",
+      "stateHash": "65AA9388CDA35CA8C0E17AF10BAD011A18731E1E2E17F9B034121BA519E979E7",
+      "sample": 0,
+      "wallMs": 348.733100000004
+    },
+    {
+      "ships": 8,
+      "simulatedSeconds": 8,
+      "staticLoadMs": 35.7418,
+      "staticAllocatedBytes": 66842112,
+      "setupMs": 161.3899,
+      "loopMs": 10.713700000000001,
+      "loopMsPerSimulatedSecond": 1.3392125000000001,
+      "loopAllocatedBytes": 240,
+      "projectionMs": 2.555100000000001,
+      "counts": {
+        "Activated": 72,
+        "ActivationFailed": 24,
+        "AmmunitionConsumed": 72,
+        "DamageAdjusted": 24,
+        "DamageRequested": 72,
+        "LayeredDamageResolved": 24,
+        "TurretResolved": 72,
+        "WeaponSampled": 72
+      },
+      "requestedDamage": 1183.5534336748842,
+      "appliedDamage": 686.4609915314331,
+      "presetLocks": 8,
+      "acquiredLocks": 0,
+      "checkedLocks": 72,
+      "capacitorReads": 72,
+      "capacitorSum": 18000,
+      "shieldRecovery": 22.906835742151713,
+      "allocatedBytesBeforeOutput": 162608640,
+      "fitDifferences": [],
+      "runtime": "10.0.12",
+      "stateHash": "65AA9388CDA35CA8C0E17AF10BAD011A18731E1E2E17F9B034121BA519E979E7",
+      "sample": 1,
+      "wallMs": 368.09989999999004
+    },
+    {
+      "ships": 8,
+      "simulatedSeconds": 8,
+      "staticLoadMs": 37.4786,
+      "staticAllocatedBytes": 66842112,
+      "setupMs": 139.999,
+      "loopMs": 10.5414,
+      "loopMsPerSimulatedSecond": 1.317675,
+      "loopAllocatedBytes": 240,
+      "projectionMs": 2.3173000000000004,
+      "counts": {
+        "Activated": 72,
+        "ActivationFailed": 24,
+        "AmmunitionConsumed": 72,
+        "DamageAdjusted": 24,
+        "DamageRequested": 72,
+        "LayeredDamageResolved": 24,
+        "TurretResolved": 72,
+        "WeaponSampled": 72
+      },
+      "requestedDamage": 1183.5534336748842,
+      "appliedDamage": 686.4609915314331,
+      "presetLocks": 8,
+      "acquiredLocks": 0,
+      "checkedLocks": 72,
+      "capacitorReads": 72,
+      "capacitorSum": 18000,
+      "shieldRecovery": 22.906835742151713,
+      "allocatedBytesBeforeOutput": 162601120,
+      "fitDifferences": [],
+      "runtime": "10.0.12",
+      "stateHash": "65AA9388CDA35CA8C0E17AF10BAD011A18731E1E2E17F9B034121BA519E979E7",
+      "sample": 2,
+      "wallMs": 343.38429999999676
+    },
+    {
+      "ships": 8,
+      "simulatedSeconds": 8,
+      "staticLoadMs": 36.8149,
+      "staticAllocatedBytes": 66842112,
+      "setupMs": 146.5374,
+      "loopMs": 10.2987,
+      "loopMsPerSimulatedSecond": 1.2873375,
+      "loopAllocatedBytes": 240,
+      "projectionMs": 2.6472,
+      "counts": {
+        "Activated": 72,
+        "ActivationFailed": 24,
+        "AmmunitionConsumed": 72,
+        "DamageAdjusted": 24,
+        "DamageRequested": 72,
+        "LayeredDamageResolved": 24,
+        "TurretResolved": 72,
+        "WeaponSampled": 72
+      },
+      "requestedDamage": 1183.5534336748842,
+      "appliedDamage": 686.4609915314331,
+      "presetLocks": 8,
+      "acquiredLocks": 0,
+      "checkedLocks": 72,
+      "capacitorReads": 72,
+      "capacitorSum": 18000,
+      "shieldRecovery": 22.906835742151713,
+      "allocatedBytesBeforeOutput": 162563792,
+      "fitDifferences": [],
+      "runtime": "10.0.12",
+      "stateHash": "65AA9388CDA35CA8C0E17AF10BAD011A18731E1E2E17F9B034121BA519E979E7",
+      "sample": 3,
+      "wallMs": 345.2345999999977
+    },
+    {
+      "ships": 32,
+      "simulatedSeconds": 8,
+      "staticLoadMs": 40.6635,
+      "staticAllocatedBytes": 66842112,
+      "setupMs": 247.7972,
+      "loopMs": 11.663899999999998,
+      "loopMsPerSimulatedSecond": 1.4579874999999998,
+      "loopAllocatedBytes": 240,
+      "projectionMs": 2.6267000000000005,
+      "counts": {
+        "Activated": 288,
+        "ActivationFailed": 96,
+        "AmmunitionConsumed": 288,
+        "DamageAdjusted": 96,
+        "DamageRequested": 288,
+        "LayeredDamageResolved": 96,
+        "TurretResolved": 288,
+        "WeaponSampled": 288
+      },
+      "requestedDamage": 4615.2095987132625,
+      "appliedDamage": 2676.8215672536917,
+      "presetLocks": 32,
+      "acquiredLocks": 0,
+      "checkedLocks": 288,
+      "capacitorReads": 288,
+      "capacitorSum": 72000,
+      "shieldRecovery": 89.42855402350273,
+      "allocatedBytesBeforeOutput": 194129568,
+      "fitDifferences": [],
+      "runtime": "10.0.12",
+      "stateHash": "A11BB5C7EE361391A762AAF3F1A8917EA0538BBF14CBF93A6F9A74364106F189",
+      "sample": 0,
+      "wallMs": 464.85109999998997
+    },
+    {
+      "ships": 32,
+      "simulatedSeconds": 8,
+      "staticLoadMs": 34.0623,
+      "staticAllocatedBytes": 66842112,
+      "setupMs": 258.1219,
+      "loopMs": 11.799099999999997,
+      "loopMsPerSimulatedSecond": 1.4748874999999997,
+      "loopAllocatedBytes": 240,
+      "projectionMs": 2.4794,
+      "counts": {
+        "Activated": 288,
+        "ActivationFailed": 96,
+        "AmmunitionConsumed": 288,
+        "DamageAdjusted": 96,
+        "DamageRequested": 288,
+        "LayeredDamageResolved": 96,
+        "TurretResolved": 288,
+        "WeaponSampled": 288
+      },
+      "requestedDamage": 4615.2095987132625,
+      "appliedDamage": 2676.8215672536917,
+      "presetLocks": 32,
+      "acquiredLocks": 0,
+      "checkedLocks": 288,
+      "capacitorReads": 288,
+      "capacitorSum": 72000,
+      "shieldRecovery": 89.42855402350273,
+      "allocatedBytesBeforeOutput": 194115416,
+      "fitDifferences": [],
+      "runtime": "10.0.12",
+      "stateHash": "A11BB5C7EE361391A762AAF3F1A8917EA0538BBF14CBF93A6F9A74364106F189",
+      "sample": 1,
+      "wallMs": 465.8893000000006
+    },
+    {
+      "ships": 32,
+      "simulatedSeconds": 8,
+      "staticLoadMs": 32.96,
+      "staticAllocatedBytes": 66842112,
+      "setupMs": 256.8992,
+      "loopMs": 11.9714,
+      "loopMsPerSimulatedSecond": 1.496425,
+      "loopAllocatedBytes": 240,
+      "projectionMs": 2.4471999999999996,
+      "counts": {
+        "Activated": 288,
+        "ActivationFailed": 96,
+        "AmmunitionConsumed": 288,
+        "DamageAdjusted": 96,
+        "DamageRequested": 288,
+        "LayeredDamageResolved": 96,
+        "TurretResolved": 288,
+        "WeaponSampled": 288
+      },
+      "requestedDamage": 4615.2095987132625,
+      "appliedDamage": 2676.8215672536917,
+      "presetLocks": 32,
+      "acquiredLocks": 0,
+      "checkedLocks": 288,
+      "capacitorReads": 288,
+      "capacitorSum": 72000,
+      "shieldRecovery": 89.42855402350273,
+      "allocatedBytesBeforeOutput": 194166896,
+      "fitDifferences": [],
+      "runtime": "10.0.12",
+      "stateHash": "A11BB5C7EE361391A762AAF3F1A8917EA0538BBF14CBF93A6F9A74364106F189",
+      "sample": 2,
+      "wallMs": 456.79280000000233
+    },
+    {
+      "ships": 32,
+      "simulatedSeconds": 8,
+      "staticLoadMs": 32.4755,
+      "staticAllocatedBytes": 66842112,
+      "setupMs": 255.5408,
+      "loopMs": 11.9998,
+      "loopMsPerSimulatedSecond": 1.499975,
+      "loopAllocatedBytes": 240,
+      "projectionMs": 2.54,
+      "counts": {
+        "Activated": 288,
+        "ActivationFailed": 96,
+        "AmmunitionConsumed": 288,
+        "DamageAdjusted": 96,
+        "DamageRequested": 288,
+        "LayeredDamageResolved": 96,
+        "TurretResolved": 288,
+        "WeaponSampled": 288
+      },
+      "requestedDamage": 4615.2095987132625,
+      "appliedDamage": 2676.8215672536917,
+      "presetLocks": 32,
+      "acquiredLocks": 0,
+      "checkedLocks": 288,
+      "capacitorReads": 288,
+      "capacitorSum": 72000,
+      "shieldRecovery": 89.42855402350273,
+      "allocatedBytesBeforeOutput": 194129440,
+      "fitDifferences": [],
+      "runtime": "10.0.12",
+      "stateHash": "A11BB5C7EE361391A762AAF3F1A8917EA0538BBF14CBF93A6F9A74364106F189",
+      "sample": 3,
+      "wallMs": 454.8800999999969
+    },
+    {
+      "ships": 100,
+      "simulatedSeconds": 8,
+      "staticLoadMs": 33.1032,
+      "staticAllocatedBytes": 66842112,
+      "setupMs": 490.075,
+      "loopMs": 15.4353,
+      "loopMsPerSimulatedSecond": 1.9294125,
+      "loopAllocatedBytes": 240,
+      "projectionMs": 3.4076,
+      "counts": {
+        "Activated": 900,
+        "ActivationFailed": 300,
+        "AmmunitionConsumed": 900,
+        "DamageAdjusted": 300,
+        "DamageRequested": 900,
+        "LayeredDamageResolved": 300,
+        "TurretResolved": 900,
+        "WeaponSampled": 900
+      },
+      "requestedDamage": 14555.57272570063,
+      "appliedDamage": 8442.232180906374,
+      "presetLocks": 100,
+      "acquiredLocks": 0,
+      "checkedLocks": 900,
+      "capacitorReads": 900,
+      "capacitorSum": 225000,
+      "shieldRecovery": 281.7760830616733,
+      "allocatedBytesBeforeOutput": 284472928,
+      "fitDifferences": [],
+      "runtime": "10.0.12",
+      "stateHash": "9AE164EA4BDAE9A91F4AABCDC5E0291C03E48CD70A3625D373BE3A57607005F2",
+      "sample": 0,
+      "wallMs": 711.2841000000003
+    },
+    {
+      "ships": 100,
+      "simulatedSeconds": 8,
+      "staticLoadMs": 33.3354,
+      "staticAllocatedBytes": 66842112,
+      "setupMs": 448.4103,
+      "loopMs": 15.6513,
+      "loopMsPerSimulatedSecond": 1.9564125,
+      "loopAllocatedBytes": 240,
+      "projectionMs": 6.244900000000001,
+      "counts": {
+        "Activated": 900,
+        "ActivationFailed": 300,
+        "AmmunitionConsumed": 900,
+        "DamageAdjusted": 300,
+        "DamageRequested": 900,
+        "LayeredDamageResolved": 300,
+        "TurretResolved": 900,
+        "WeaponSampled": 900
+      },
+      "requestedDamage": 14555.57272570063,
+      "appliedDamage": 8442.232180906374,
+      "presetLocks": 100,
+      "acquiredLocks": 0,
+      "checkedLocks": 900,
+      "capacitorReads": 900,
+      "capacitorSum": 225000,
+      "shieldRecovery": 281.7760830616733,
+      "allocatedBytesBeforeOutput": 284621752,
+      "fitDifferences": [],
+      "runtime": "10.0.12",
+      "stateHash": "9AE164EA4BDAE9A91F4AABCDC5E0291C03E48CD70A3625D373BE3A57607005F2",
+      "sample": 1,
+      "wallMs": 664.7450999999904
+    },
+    {
+      "ships": 100,
+      "simulatedSeconds": 8,
+      "staticLoadMs": 32.7846,
+      "staticAllocatedBytes": 66842112,
+      "setupMs": 494.9808,
+      "loopMs": 16.241400000000002,
+      "loopMsPerSimulatedSecond": 2.0301750000000003,
+      "loopAllocatedBytes": 240,
+      "projectionMs": 6.046700000000001,
+      "counts": {
+        "Activated": 900,
+        "ActivationFailed": 300,
+        "AmmunitionConsumed": 900,
+        "DamageAdjusted": 300,
+        "DamageRequested": 900,
+        "LayeredDamageResolved": 300,
+        "TurretResolved": 900,
+        "WeaponSampled": 900
+      },
+      "requestedDamage": 14555.57272570063,
+      "appliedDamage": 8442.232180906374,
+      "presetLocks": 100,
+      "acquiredLocks": 0,
+      "checkedLocks": 900,
+      "capacitorReads": 900,
+      "capacitorSum": 225000,
+      "shieldRecovery": 281.7760830616733,
+      "allocatedBytesBeforeOutput": 286901416,
+      "fitDifferences": [],
+      "runtime": "10.0.12",
+      "stateHash": "9AE164EA4BDAE9A91F4AABCDC5E0291C03E48CD70A3625D373BE3A57607005F2",
+      "sample": 2,
+      "wallMs": 714.8994000000073
+    },
+    {
+      "ships": 100,
+      "simulatedSeconds": 8,
+      "staticLoadMs": 32.5975,
+      "staticAllocatedBytes": 66842112,
+      "setupMs": 450.3436,
+      "loopMs": 16.1779,
+      "loopMsPerSimulatedSecond": 2.0222375,
+      "loopAllocatedBytes": 240,
+      "projectionMs": 5.7498000000000005,
+      "counts": {
+        "Activated": 900,
+        "ActivationFailed": 300,
+        "AmmunitionConsumed": 900,
+        "DamageAdjusted": 300,
+        "DamageRequested": 900,
+        "LayeredDamageResolved": 300,
+        "TurretResolved": 900,
+        "WeaponSampled": 900
+      },
+      "requestedDamage": 14555.57272570063,
+      "appliedDamage": 8442.232180906374,
+      "presetLocks": 100,
+      "acquiredLocks": 0,
+      "checkedLocks": 900,
+      "capacitorReads": 900,
+      "capacitorSum": 225000,
+      "shieldRecovery": 281.7760830616733,
+      "allocatedBytesBeforeOutput": 287210160,
+      "fitDifferences": [],
+      "runtime": "10.0.12",
+      "stateHash": "9AE164EA4BDAE9A91F4AABCDC5E0291C03E48CD70A3625D373BE3A57607005F2",
+      "sample": 3,
+      "wallMs": 675.1328000000001
+    }
+  ],
+  "legacy100Unavailable": {
+    "ships": 100,
+    "error": "{\r\n  \"error\": {\r\n    \"code\": \"INVALID_SCENARIO\",\r\n    \"message\": \"Need 1..32 unique ships, or 1..128 with an explicit native capital-field source.\",\r\n    \"details\": null,\r\n    \"issues\": null\r\n  }\r\n}\r\n"
+  }
+}
