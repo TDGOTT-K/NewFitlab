@@ -11,13 +11,15 @@ internal static class Targets
 
     /// <summary>Static fitting only: target/area effects need a target (stage 2), dungeon effects never apply.
     /// The "online" effect is filed as an activation but is what an online module runs.
-    /// Mining 17 has an evidenced passive source-yield projection despite its Target category.</summary>
+    /// Mining 17 has an evidenced passive source-yield projection despite its Target category.
+    /// #349: loaded charges inherit their parent's state; passive charge effects require it online.</summary>
     public static bool EffectLive(in EffectDef effect, FitItem item) => effect.EffectId == OnlineEffect
         ? item.State >= ModuleState.Online
         : effect.EffectId == 17 && item.Kind == ItemKind.Drone ? true
         : effect.Category switch
     {
-        EffectCategory.Passive or EffectCategory.System => true,
+        EffectCategory.Passive => item.Kind != ItemKind.Charge || item.State >= ModuleState.Online,
+        EffectCategory.System => true,
         EffectCategory.Online => item.State >= ModuleState.Online,
         EffectCategory.Active => item.State >= ModuleState.Active,
         EffectCategory.Overload => item.State == ModuleState.Overload,

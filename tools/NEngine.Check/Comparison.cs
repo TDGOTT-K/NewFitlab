@@ -97,6 +97,13 @@ internal sealed partial class Comparer(StaticData data, Tolerance tolerance, Has
             expected[key] = new(StringComparer.Ordinal);
             labels[key] = ($"Module/g{module.GroupId} {AttributeName(3321)}", module.Path!, 3321);
         }
+        var offlineRanges = OfflineTurretRangeTargets(fit)
+            .ToDictionary(m => $"{m.Path}|54", StringComparer.Ordinal);
+        foreach (var (key, module) in offlineRanges)
+        {
+            expected[key] = new(StringComparer.Ordinal);
+            labels[key] = ($"Module/g{module.GroupId} {AttributeName(54)}", module.Path!, 54);
+        }
         var missingCarriers = new Dictionary<string, string>(StringComparer.Ordinal);
         AttributeEvaluationReplay? normalizationReplay = null;
         var gaps = 0;
@@ -119,7 +126,7 @@ internal sealed partial class Comparer(StaticData data, Tolerance tolerance, Has
                         // The selected authority's gap is counted by its adjudication, present or absent.
                         var authorityKey = $"{path}|{attribute}";
                         if (!(source == "pyfa" && (ancillarySources.ContainsKey(authorityKey)
-                            || ishkurDrones.ContainsKey(authorityKey)))
+                            || ishkurDrones.ContainsKey(authorityKey) || offlineRanges.ContainsKey(authorityKey)))
                             && !(source == "legacy" && (fittingCpuSources.ContainsKey(authorityKey)
                                 || capitalRepairPower.ContainsKey(authorityKey)
                                 || cloakVelocities.ContainsKey(authorityKey)
@@ -198,6 +205,12 @@ internal sealed partial class Comparer(StaticData data, Tolerance tolerance, Has
             if (conduitSelectors.ContainsKey(key))
             {
                 JudgeConduitSelector(cluster, path, values, actual, missingKind, target,
+                    mismatches, adjudications, agreement, ref gaps);
+                continue;
+            }
+            if (offlineRanges.ContainsKey(key))
+            {
+                JudgeOfflineTurretRange(cluster, path, values, actual, missingKind, target,
                     mismatches, adjudications, agreement, ref gaps);
                 continue;
             }

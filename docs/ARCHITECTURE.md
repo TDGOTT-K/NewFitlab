@@ -80,7 +80,8 @@ Host 直接引用 Data、Dogma、Kernel 和 Rules.Eve；Rules.Eve 通过 Dogma �
 2. **实例**：每个物品一个密集整数索引。舰船、角色固定索引；记录弹药所属模块、物品所属舰船。
 3. **效果启用**：只有一条通用规则，按 `effectCategoryID` 和物品状态决定效果是否生效
    （passive 恒生效；online 需在线；active 需激活；overload 需过载；target/area 属阶段 2）。
-   技能、植入体、舰船、已装填弹药按 passive 处理。不为单个效果写启用判断。
+   技能、植入体、舰船按 passive 处理；已装填弹药的 passive 效果需父模块在线（用户裁决 #349）。
+   不为单个效果写启用判断。
 4. **修饰编译**：`modifierInfo` 的 (func, domain, 过滤条件) 解析成目标物品集合：
    `ItemModifier`（单个物品）、`LocationModifier`（某位置下全部物品）、`LocationGroupModifier`（按组）、
    `LocationRequiredSkillModifier`/`OwnerRequiredSkillModifier`（按所需技能）。
