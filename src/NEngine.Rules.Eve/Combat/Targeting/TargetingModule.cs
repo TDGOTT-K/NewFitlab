@@ -86,7 +86,7 @@ public sealed class TargetingFactory(CombatDefinition definition) : IModuleFacto
     public ISimulationModule Create() => new TargetingModule(definition);
 }
 
-internal sealed class TargetingModule(CombatDefinition definition) : ISimulationModule
+internal sealed partial class TargetingModule(CombatDefinition definition) : ISimulationModule
 {
     private TargetingApi api = null!;
     private TableWriter<LockRow> rows = null!;
@@ -100,6 +100,12 @@ internal sealed class TargetingModule(CombatDefinition definition) : ISimulation
         rows = context.CreateTable(new LockCodec());
         for (var i = 0; i < definition.BodyCount; i++)
             rows.Write(definition.BodyEntity(i), LockRow.From(definition.Body(i).LockedTargets));
+        if (definition.StationLifecycle)
+        {
+            acquisitions = context.CreateTable(new AcquisitionCodec());
+            for (var i = 0; i < definition.Ships.Length; i++)
+                acquisitions.Write(definition.Ship(i), new(default, EntityId.None));
+        }
         api = new TargetingApi(definition, rows.View);
         context.Publish(api);
     }
@@ -129,6 +135,7 @@ internal sealed class TargetingModule(CombatDefinition definition) : ISimulation
             && space.Distance(ship, target) <= fitted.LockRange(ship);
         if (item.Data.Code == 2)
         {
+            acquisitions!.Write(ship, new(default, EntityId.None));
             if (allowed) rows.Write(ship, rows.Read(ship).With(target.Index));
             return;
         }
@@ -137,8 +144,7 @@ internal sealed class TargetingModule(CombatDefinition definition) : ISimulation
         if (!allowed) return;
         stationCommands!.EndProtection(ship);
         var duration = checked((long)Math.Ceiling(fitted.LockDurationSeconds(ship, target) * 1_000_000));
-        context.Schedule(new(checked(context.TimeUs + duration), EvePhases.Id(EvePhase.PreDecisionReload), 0,
-            context.Id, 2, ship, item.Data.Token, 0));
+        ScheduleAcquisition(ship, target, checked(context.TimeUs + duration), item.Data.Token, context);
     }
     public void Apply(in DeferredCommand command, ModuleContext context)
     {
@@ -156,6 +162,8 @@ internal sealed class TargetingModule(CombatDefinition definition) : ISimulation
         {
             var ship = definition.Ship(i);
             var row = rows.Read(ship);
+            if (acquisitions is not null && (ship == destroyed || acquisitions.Read(ship).Target == destroyed))
+                CancelAcquisition(ship, context);
             if (ship == destroyed)
             {
                 for (var t = 0; t < definition.Ships.Length; t++)

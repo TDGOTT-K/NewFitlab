@@ -1,0 +1,36 @@
+using NEngine.Kernel.Runtime;
+
+namespace NEngine.Rules.Eve.Combat.Targeting;
+
+/// <summary>C9-only pending lock state; the bounded two-ship family has at most one target per source.</summary>
+internal readonly record struct AcquisitionTimer(TimerHandle Completion, EntityId Target);
+
+internal sealed class AcquisitionCodec : IRowCodec<AcquisitionTimer>
+{
+    public void Write(StateWriter writer, in AcquisitionTimer row)
+    {
+        writer.Int32(row.Completion.Slot);
+        writer.Int64(row.Completion.Generation);
+        writer.Entity(row.Target);
+    }
+}
+
+internal sealed partial class TargetingModule
+{
+    private TableWriter<AcquisitionTimer>? acquisitions;
+
+    private void CancelAcquisition(EntityId ship, ModuleContext context)
+    {
+        context.CancelTimer(acquisitions!.Read(ship).Completion);
+        acquisitions.Write(ship, new(default, EntityId.None));
+    }
+
+    private void ScheduleAcquisition(EntityId ship, EntityId target, long dueUs, long targetOrdinal,
+        ModuleContext context)
+    {
+        CancelAcquisition(ship, context);
+        var timer = context.ScheduleTimer(new(dueUs, EvePhases.Id(EvePhase.PreDecisionReload), 0,
+            context.Id, 2, ship, targetOrdinal, 0));
+        acquisitions!.Write(ship, new(timer, target));
+    }
+}

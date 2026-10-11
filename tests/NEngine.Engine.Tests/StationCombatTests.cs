@@ -222,19 +222,68 @@ public sealed class StationCombatTests
     }
 
     [Fact]
+    public void Docking_cancels_slow_locks_across_undock_and_snapshot_replay()
+    {
+        var source = new StationCaseShip("raven", "[Raven, slow lock]\n\n\n200mm AutoCannon II, EMP S\n",
+            185, 10).Input(Shared.Data);
+        var scenario = Scenario with { Ships = [source, Scenario.Ships[0] with {
+            Id = "target", Position = new(1000, 0, 0) }] };
+        foreach (var dockingShip in new[] { 0, 1 })
+        {
+            var session = new StationCombatSession(scenario);
+            var ship = session.Definition.Ship(0);
+            var target = session.Definition.Ship(1);
+            var fitted = session.Kernel.Api<NEngine.Rules.Eve.Combat.Fitted.FittedApi>(
+                EveModules.Id(EveModule.Fitted));
+            var duration = (long)Math.Ceiling(fitted.LockDurationSeconds(ship, target) * 1_000_000);
+            Assert.InRange(duration, 10_000_003, 39_999_999);
+            Send(session, 0, StationCommand.Lock, target: 1);
+            var pending = session.World.Capture();
+            var fresh = new StationCombatSession(new CombatSession(session.Definition, session.Kernel.Definition));
+            foreach (var replay in new[] { session, fresh })
+            {
+                replay.World.Restore(pending);
+                Assert.Equal(CommandResult.Queued, replay.Submit(dockingShip, StationCommand.Dock));
+                replay.World.AdvanceTo(2);
+                replay.World.AdvanceTo(10_000_002);
+                Assert.Equal(CommandResult.Queued, replay.Submit(dockingShip, StationCommand.Undock));
+                replay.World.AdvanceTo(10_000_003);
+                var undocked = replay.World.Capture();
+                replay.World.AdvanceTo(duration + 1);
+                var targeting = replay.Kernel.Api<TargetingApi>(EveModules.Id(EveModule.Targeting));
+                Assert.False(targeting.Contains(ship, target));
+                Assert.True(replay.State.Invulnerable(replay.Definition.Ship(dockingShip), replay.World.TimeUs));
+                var hash = replay.World.StateHash();
+                replay.World.Restore(undocked);
+                replay.World.AdvanceTo(duration + 1);
+                Assert.Equal(hash, replay.World.StateHash());
+                // A new post-undock request still acquires after any recipient protection has expired.
+                Send(replay, 40_000_003, StationCommand.Lock, target: 1);
+                replay.World.AdvanceTo(40_000_004 + duration);
+                Assert.True(targeting.Contains(ship, target));
+            }
+        }
+    }
+
+    [Fact]
     public void Station_service_completion_and_motion_kernel_ticks_allocate_zero()
     {
-        var admitted = CombatAdmission.Compile(Scenario).Value!;
+        var source = new StationCaseShip("raven", "[Raven, allocation]\n\n\n200mm AutoCannon II, EMP S\n",
+            185, 10).Input(Shared.Data);
+        var admitted = CombatAdmission.Compile(Scenario with { Ships = [source,
+            Scenario.Ships[0] with { Id = "target", Position = new(1000, 0, 0) }] }).Value!;
         Simulation Prepared()
         {
             var simulation = new Simulation(admitted.Simulation);
             var ship = admitted.Definition.Ship(0);
             var phase = EvePhases.Id(EvePhase.PreDecisionReload);
             var batch = FutureInputAdmission.Compile(simulation.Definition, 0, [
-                new(1, phase, 0, StationFactory.Module, 1, ship, 0, 0),
-                new(2, phase, 0, StationFactory.Module, 3, ship, 0, 100),
-                new(10_000_001, phase, 0, StationFactory.Module, 2, ship, 0, 0),
-                new(11_000_001, phase, 0, StationFactory.Module, 4, ship, 0, 1),
+                new(1, phase, 0, EveModules.Id(EveModule.Targeting), 1, ship, 1, 0),
+                new(2, phase, 0, StationFactory.Module, 1, ship, 0, 0),
+                new(3, phase, 0, StationFactory.Module, 3, ship, 0, 100),
+                new(10_000_002, phase, 0, StationFactory.Module, 2, ship, 0, 0),
+                new(11_000_002, phase, 0, StationFactory.Module, 4, ship, 0, 1),
+                new(12_000_002, phase, 0, EveModules.Id(EveModule.Targeting), 1, ship, 1, 0),
             ]).Value!;
             Assert.True(simulation.Enqueue(batch));
             return simulation;
