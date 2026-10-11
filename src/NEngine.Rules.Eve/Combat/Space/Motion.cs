@@ -44,7 +44,7 @@ internal static class Motion
     private static bool Finite(Vec3 v) => double.IsFinite(v.X) && double.IsFinite(v.Y) && double.IsFinite(v.Z);
 }
 
-internal enum SpaceCommand { Thrust = 1, BaseAttribute, Position, Velocity }
+internal enum SpaceCommand { Thrust = 1, BaseAttribute, Position, Velocity, Dock }
 
 /// <summary>Commands from trusted rules consuming admitted ships, slots and finite control values.
 /// Attribute updates sample a base slot, leaving all fitting bonuses to the compiled program.
@@ -73,6 +73,9 @@ public sealed class SpaceCommands
         producer.Send(EveModules.Id(EveModule.Space), new(entity, entity, EntityId.None,
             (int)SpaceCommand.Velocity, 0, 0, row.Velocity.X, row.Velocity.Y, row.Velocity.Z));
     }
+
+    internal void Dock(EntityId ship) =>
+        producer.Send(EveModules.Id(EveModule.Space), new(ship, ship, EntityId.None, (int)SpaceCommand.Dock, 0, 0));
 
     public void SetThrust(EntityId ship, Vec3 thrust) =>
         producer.Send(EveModules.Id(EveModule.Space),

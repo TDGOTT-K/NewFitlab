@@ -6,6 +6,7 @@ using NEngine.Rules.Eve.Combat.Space;
 using NEngine.Rules.Eve.Combat.Targeting;
 using NEngine.Rules.Eve.Combat.Missiles;
 using NEngine.Rules.Eve.Combat.Fitted;
+using NEngine.Rules.Eve.Combat.Station;
 
 namespace NEngine.Rules.Eve.Combat.Turrets;
 
@@ -65,11 +66,12 @@ internal sealed partial class TurretModule(CombatDefinition definition) : ISimul
     private CapacitorCommands capacitorCommands = null!;
     private DefenseCommands defenseCommands = null!;
     private MissileCommands? missileCommands;
+    private StationCommands? stationCommands;
 
     public void Initialize(ModuleContext context)
     {
         rows = context.CreateTable(new TurretCodec());
-        if (definition.DestructionLifecycle || definition.ReloadLifecycle)
+        if (definition.DestructionLifecycle || definition.ReloadLifecycle || definition.StationLifecycle)
             timers = context.CreateTable(new TurretTimerCodec());
         for (var m = 0; m < definition.Modules.Length; m++)
         {
@@ -94,6 +96,7 @@ internal sealed partial class TurretModule(CombatDefinition definition) : ISimul
         targeting = context.Api<TargetingApi>(EveModules.Id(EveModule.Targeting));
         capacitorCommands = CapacitorCommands.Bind(context);
         defenseCommands = DefenseCommands.Bind(context);
+        if (definition.StationLifecycle) stationCommands = new(context);
         for (var i = 0; i < definition.Modules.Length; i++)
             if (definition.Modules[i].Kind == ModuleKind.Missile)
             {

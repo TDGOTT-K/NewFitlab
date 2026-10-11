@@ -42,7 +42,7 @@ internal sealed partial class TurretModule
         var row = rows.Read(entity);
         var failure = !defense.InSpace(ship) ? EveReason.EntityDestroyed
             : row.ReloadDueUs != ModuleCycle.NoTime ? EveReason.ReloadInProgress
-            : !defense.InSpace(target) ? EveReason.TargetUnavailable : targeting.Failure(ship, target);
+            : !defense.InSpace(target) ? EveReason.TargetUnavailable : targeting.Failure(ship, target, context.TimeUs);
         context.Emit((int)(failure == EveReason.None ? EveEvent.CommandAccepted : EveEvent.CommandRejected),
             ship, target, entity, 0, reason: (int)failure);
         if (failure != EveReason.None) return;

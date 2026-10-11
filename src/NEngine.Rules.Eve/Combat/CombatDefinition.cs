@@ -5,6 +5,7 @@ using NEngine.Rules.Eve.Combat.Drones;
 using NEngine.Rules.Eve.Combat.Ecm;
 using NEngine.Rules.Eve.Combat.Damp;
 using NEngine.Rules.Eve.Combat.Fitted;
+using NEngine.Rules.Eve.Combat.Station;
 
 namespace NEngine.Rules.Eve.Combat;
 
@@ -27,7 +28,7 @@ public sealed class CombatDefinition
 
     internal CombatDefinition(ulong seed, ShipDefinition[] ships, ShipDefinition[] bodies, int[] shipEntities,
         int[] droneEntities, FittedModule[] modules, int missileCapacity, DroneDefinition[] drones,
-        bool destructionLifecycle = false, bool reloadLifecycle = false)
+        bool destructionLifecycle = false, bool reloadLifecycle = false, bool stationLifecycle = false)
     {
         Seed = seed;
         this.ships = ships;
@@ -45,6 +46,7 @@ public sealed class CombatDefinition
         this.drones = drones;
         DestructionLifecycle = destructionLifecycle;
         ReloadLifecycle = reloadLifecycle;
+        StationLifecycle = stationLifecycle;
     }
 
     public ulong Seed { get; }
@@ -56,6 +58,7 @@ public sealed class CombatDefinition
     public bool HasDrones => Drones.Length != 0;
     public bool DestructionLifecycle { get; }
     public bool ReloadLifecycle { get; }
+    public bool StationLifecycle { get; }
     public EntityId Ship(int ordinal) => new(shipEntities[ordinal], 0);
     public EntityId Drone(int ordinal) => new(droneEntities[ordinal], 0);
     public EntityId Module(int ordinal) => new(bodies.Length + ordinal, 0);
@@ -86,7 +89,8 @@ public sealed class ShipDefinition
         RechargeDefinition capacitor, double capacitorAmount, RechargeDefinition shieldRecharge,
         LayerDefinition shield, LayerDefinition armor, LayerDefinition hull, int[] lockedTargets,
         MotionDefinition? motion, double energyResistance = 1, EcmReceiverParameters? ecmReceiver = null,
-        FittedDefinition? fitted = null, double dampMultiplier = 1, double fittedMaxSpeed = 0)
+        FittedDefinition? fitted = null, double dampMultiplier = 1, double fittedMaxSpeed = 0,
+        StationDefinition? station = null)
     {
         Id = id;
         Team = team;
@@ -108,6 +112,7 @@ public sealed class ShipDefinition
         Fitted = fitted;
         DampMultiplier = dampMultiplier;
         FittedMaxSpeed = fittedMaxSpeed;
+        Station = station;
     }
 
     public string Id { get; }
@@ -130,6 +135,7 @@ public sealed class ShipDefinition
     public FittedDefinition? Fitted { get; }
     public double DampMultiplier { get; }
     public double FittedMaxSpeed { get; }
+    public StationDefinition? Station { get; }
 }
 
 public readonly record struct RechargeDefinition(double Capacity, double RechargeSeconds);

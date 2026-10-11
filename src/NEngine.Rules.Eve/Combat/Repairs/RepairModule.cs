@@ -5,6 +5,7 @@ using NEngine.Rules.Eve.Combat.Defense;
 using NEngine.Rules.Eve.Combat.Fitted;
 using NEngine.Rules.Eve.Combat.Space;
 using NEngine.Rules.Eve.Combat.Targeting;
+using NEngine.Rules.Eve.Combat.Station;
 
 namespace NEngine.Rules.Eve.Combat.Repairs;
 
@@ -35,7 +36,7 @@ public sealed class RepairApi(ITableView<RepairRow> rows)
     public RepairRow Read(EntityId module) => rows.Read(module);
 }
 
-internal enum RepairEvent { Activate = 1, Complete = 2 }
+internal enum RepairEvent { Activate = 1, Complete = 2, Start = 3 }
 
 /// <summary>
 /// Local self repair (frozen RepairMechanism + RepairSystem, rule paid-repair-cycle-v7). Exemplar for every
@@ -57,6 +58,8 @@ internal sealed partial class RepairModule(CombatDefinition definition) : ISimul
     private TargetingApi targeting = null!;
     private SpaceApi space = null!;
     private FittedApi fitted = null!;
+    private StationCommands? stationCommands;
+    private DefenseApi? defense;
 
     public void Initialize(ModuleContext context)
     {
@@ -81,10 +84,22 @@ internal sealed partial class RepairModule(CombatDefinition definition) : ISimul
         targeting = context.Api<TargetingApi>(EveModules.Id(EveModule.Targeting));
         space = context.Api<SpaceApi>(EveModules.Id(EveModule.Space));
         fitted = context.Api<FittedApi>(EveModules.Id(EveModule.Fitted));
+        if (definition.StationLifecycle)
+        {
+            stationCommands = new(context);
+            defense = context.Api<DefenseApi>(EveModules.Id(EveModule.Defense));
+        }
     }
 
     public void Handle(in ScheduledEvent item, ModuleContext context)
     {
+        if ((RepairEvent)item.Data.Code == RepairEvent.Start)
+        {
+            var row = rows.Read(item.Data.Entity);
+            var ship = definition.Ship(definition.ModuleOf(item.Data.Entity).Ship);
+            if (!defense!.InSpace(ship) || row.Active || context.TimeUs < row.ReadyAtUs) return;
+            rows.Write(item.Data.Entity, row with { Active = true });
+        }
         if ((RepairEvent)item.Data.Code == RepairEvent.Complete) Complete(item.Data.Entity, context);
         else Activate(item.Data.Entity, context);
     }

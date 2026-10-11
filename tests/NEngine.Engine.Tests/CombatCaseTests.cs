@@ -26,8 +26,8 @@ public sealed class CombatCaseTests
     public void Every_combat_case_is_executed_and_grouped()
     {
         var results = CombatCases.Run(Root, null, Judge).ToArray();
-        Assert.Equal(31, results.Length);
-        Assert.Equal(31, results.Select(c => c.Group).Distinct().Count());
+        Assert.Equal(32, results.Length);
+        Assert.Equal(32, results.Select(c => c.Group).Distinct().Count());
         Assert.All(results, c => Assert.Equal("pass", c.Verdict));
         Assert.Equal(420, results.Where(c => !c.Group.StartsWith("C2", StringComparison.Ordinal)
             && !c.Group.StartsWith("C3", StringComparison.Ordinal)

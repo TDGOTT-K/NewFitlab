@@ -31,6 +31,19 @@
 
 ## 战斗案例 `cases/combat/<id>.json`（C1）
 
+C9 `combat-station-resupply.json` is the sole `c9-station-rules-340-v1` exception approved by the
+[user decision #340](https://github.com/TDGOTT-K/NewFitlab/issues/340#issuecomment-6106920619).
+It has no oracle file and claims no oracle agreement. `StationCombatCase` compiles the All 5 EFT,
+admits cargo capacity38, charge volume161 and docking prevention2354, then drives actual World commands,
+inventory and timed service jobs. Case assertions are explicit rule tests for quantities/deadlines and
+fitted capacity clipping, not captured or formula-generated answers. Unknown fields/versions and any other
+case identity using this exception are rejected. All existing legacy/formula scenarios retain their provenance.
+Commands apply one microsecond after submission via existing future-input admission; service completion is
+that accepted time plus `serviceDurationUs`. Dock/undock start 10s session timers; undock protection is 30s
+or ends on actual movement, successful module activation or a valid target-acquisition request. The boundary
+tests also verify compiled2354, failed/duplicate/full requests, snapshot/replay and zero-allocation kernel ticks.
+This is not an authorization for a new reference source, other scenarios, reload or ammunition changes.
+
 `schemaVersion: 1`，`id` 与文件名相同，`group` 为场景报告分组；`ruleset` 固定为
 `eve-sde-3503375-combat-slice-v1`，`partition: 0` 表示当前单星系分区。
 `input` 是 `{ "seed": 17, "ships": [...] }`；`observeAtUs` 为从 0 开始严格递增的整数微秒时间。

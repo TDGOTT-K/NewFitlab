@@ -14,6 +14,15 @@ internal static class CombatCases
         foreach (var file in Directory.GetFiles(directory, "*.json").Order(StringComparer.Ordinal))
         {
             if (only is not null && Path.GetFileNameWithoutExtension(file) != only) continue;
+            if (Path.GetFileNameWithoutExtension(file) == StationCombatCase.CaseId)
+            {
+                var station = StationCombatCase.Read(file);
+                var failures = station.Failures(comparer.Data);
+                var stationOutcome = new Outcome(failures.Select(f => new Finding("C9 rules #340", f)).ToList(),
+                    [], 0, []);
+                yield return new(station.Id, station.Group, failures.Count == 0 ? "pass" : "fail", stationOutcome);
+                continue;
+            }
             var scenario = CombatCase.Read(file);
             // C1/C2 retain genuine legacy captures; #147 explicitly authorizes cited C3 formula answers.
             var source = scenario.SchemaVersion == 3 ? "formula" : "legacy";

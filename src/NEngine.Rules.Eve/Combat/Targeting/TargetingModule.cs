@@ -3,6 +3,7 @@ using NEngine.Rules.Eve.Combat.Defense;
 using NEngine.Rules.Eve.Combat.Space;
 using NEngine.Rules.Eve.Combat.Ecm;
 using NEngine.Rules.Eve.Combat.Fitted;
+using NEngine.Rules.Eve.Combat.Station;
 
 namespace NEngine.Rules.Eve.Combat.Targeting;
 
@@ -18,6 +19,8 @@ public readonly record struct LockRow(int T0, int T1, int T2, int T3)
     public bool Contains(int target) => T0 == target || T1 == target || T2 == target || T3 == target;
     public LockRow Without(int target) => new(T0 == target ? -1 : T0, T1 == target ? -1 : T1,
         T2 == target ? -1 : T2, T3 == target ? -1 : T3);
+    internal LockRow With(int target) => T0 == -1 ? this with { T0 = target }
+        : T1 == -1 ? this with { T1 = target } : T2 == -1 ? this with { T2 = target } : this with { T3 = target };
 
     public static LockRow From(ReadOnlySpan<int> targets) =>
         new(At(targets, 0), At(targets, 1), At(targets, 2), At(targets, 3));
@@ -43,6 +46,7 @@ public sealed class TargetingApi
     private SpaceApi space = null!;
     private EcmApi? ecm;
     private FittedApi fitted = null!;
+    internal StationApi? Station { get; set; }
 
     internal TargetingApi(CombatDefinition definition, ITableView<LockRow> rows)
     {
@@ -64,10 +68,11 @@ public sealed class TargetingApi
     /// Frozen <c>EffectSystem.LockFailure</c> then the TARGET_NOT_LOCKED check, in that order.
     /// C7 admits the captured ECM source exception and live dampened range; acquisition remains outside this slice.
     /// </summary>
-    public EveReason Failure(EntityId ship, EntityId target)
+    public EveReason Failure(EntityId ship, EntityId target, long nowUs = 0)
     {
         if (!defense.InSpace(target)) return EveReason.TargetDestroyed;
         if (!defense.InSpace(ship)) return EveReason.EntityNotInSpace;
+        if (Station is not null && Station.Invulnerable(target, nowUs)) return EveReason.Immune;
         if (ecm is not null && !ecm.Allows(ship, target)) return EveReason.EcmSourceException;
         var range = fitted.LockRange(ship);
         if (space.Distance(ship, target) > range) return EveReason.OutOfRange;
@@ -85,6 +90,10 @@ internal sealed class TargetingModule(CombatDefinition definition) : ISimulation
 {
     private TargetingApi api = null!;
     private TableWriter<LockRow> rows = null!;
+    private FittedApi fitted = null!;
+    private DefenseApi defense = null!;
+    private SpaceApi space = null!;
+    private StationCommands? stationCommands;
 
     public void Initialize(ModuleContext context)
     {
@@ -95,13 +104,42 @@ internal sealed class TargetingModule(CombatDefinition definition) : ISimulation
         context.Publish(api);
     }
 
-    public void Bind(ModuleContext context) =>
+    public void Bind(ModuleContext context)
+    {
+        fitted = context.Api<FittedApi>(EveModules.Id(EveModule.Fitted));
+        defense = context.Api<DefenseApi>(EveModules.Id(EveModule.Defense));
+        space = context.Api<SpaceApi>(EveModules.Id(EveModule.Space));
         api.Bind(context.Api<DefenseApi>(EveModules.Id(EveModule.Defense)),
             context.Api<SpaceApi>(EveModules.Id(EveModule.Space)),
             definition.Ships[0].EcmReceiver is null ? null : context.Api<EcmApi>(EveModules.Id(EveModule.Ecm)),
             context.Api<FittedApi>(EveModules.Id(EveModule.Fitted)));
+        if (definition.StationLifecycle)
+        {
+            api.Station = context.Api<StationApi>(StationFactory.Module);
+            stationCommands = new(context);
+        }
+    }
 
-    public void Handle(in ScheduledEvent item, ModuleContext context) { }
+    public void Handle(in ScheduledEvent item, ModuleContext context)
+    {
+        var ship = item.Data.Entity;
+        var target = definition.Ship((int)item.Data.Token);
+        var allowed = defense.InSpace(ship) && defense.InSpace(target)
+            && !api.Station!.Invulnerable(target, context.TimeUs)
+            && space.Distance(ship, target) <= fitted.LockRange(ship);
+        if (item.Data.Code == 2)
+        {
+            if (allowed) rows.Write(ship, rows.Read(ship).With(target.Index));
+            return;
+        }
+        context.Emit((int)(allowed ? EveEvent.CommandAccepted : EveEvent.CommandRejected),
+            ship, target, EntityId.None, 0);
+        if (!allowed) return;
+        stationCommands!.EndProtection(ship);
+        var duration = checked((long)Math.Ceiling(fitted.LockDurationSeconds(ship, target) * 1_000_000));
+        context.Schedule(new(checked(context.TimeUs + duration), EvePhases.Id(EvePhase.PreDecisionReload), 0,
+            context.Id, 2, ship, item.Data.Token, 0));
+    }
     public void Apply(in DeferredCommand command, ModuleContext context)
     {
         if (command.Data.Code == 2)

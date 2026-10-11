@@ -17,6 +17,11 @@ internal sealed partial class RepairModule
         var row = rows.Read(entity);
         var now = context.TimeUs;
         var ship = definition.Ship(module.Ship);
+        if (defense is not null && (!defense.InSpace(ship) || !row.Active))
+        {
+            rows.Write(entity, row with { Active = false });
+            return;
+        }
         var target = module.Kind == ModuleKind.RemoteRepair ? definition.Ship(module.Target) : ship;
         var failure = capacitor.Amount(ship, now) < module.CapacitorCost
             ? EveReason.InsufficientCapacitor : Eligibility(module, ship, target);
@@ -33,6 +38,7 @@ internal sealed partial class RepairModule
         capacitorCommands.Spend(ship, entity, module.CapacitorCost);
         var ready = checked(now + module.CycleUs);
         var activation = context.Emit((int)EveEvent.Activated, ship, target, entity, module.CapacitorCost);
+        stationCommands?.EndProtection(ship);
         var due = module.RepairAtEnd ? ready : now;
         var amount = module.Kind == ModuleKind.RemoteRepair
             ? fitted.Attribute(ship, module.RepairAmountSlot) : module.RepairAmount;

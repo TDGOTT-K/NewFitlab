@@ -44,6 +44,7 @@ internal sealed partial class TurretModule
             RetryAtUs = ModuleCycle.NoTime, Consumed = row.Consumed + module.AmmoPerActivation,
         });
         var activation = context.Emit((int)EveEvent.Activated, ship, target, entity, module.CapacitorCost);
+        stationCommands?.EndProtection(ship);
         if (module.AmmoPerActivation > 0)
             context.Emit((int)EveEvent.AmmunitionConsumed, ship, EntityId.None, entity, module.AmmoPerActivation,
                 activation);
@@ -67,7 +68,7 @@ internal sealed partial class TurretModule
         if (row.Ammo < module.AmmoPerActivation) return EveReason.NoAmmo;
         if (capacitor.Amount(ship, now) < module.CapacitorCost) return EveReason.InsufficientCapacitor;
         if (!defense.InSpace(target)) return EveReason.TargetUnavailable;
-        var lockFailure = targeting.Failure(ship, target);
+        var lockFailure = targeting.Failure(ship, target, now);
         if (lockFailure != EveReason.None) return lockFailure;
         return module.Kind == ModuleKind.Turret && space.Distance(ship, target) == 0
             ? EveReason.CoincidentGeometry : EveReason.None;

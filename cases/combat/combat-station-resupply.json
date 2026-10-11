@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "c9-station-rules-340-v1",
+  "id": "combat-station-resupply",
+  "group": "C9 docking and station ammunition resupply (rule-based #340)",
+  "decision": "https://github.com/TDGOTT-K/NewFitlab/issues/340#issuecomment-6106920619",
+  "serviceDurationUs": 5000000,
+  "ships": [
+    {
+      "id": "rifter",
+      "eft": "[Rifter, C9 station resupply]\nExpanded Cargohold II\n\n\n200mm AutoCannon II, EMP S\n",
+      "chargeTypeId": 185,
+      "quantity": 10
+    }
+  ],
+  "commands": [
+    {"timeUs": 0, "ship": "rifter", "kind": "dock"},
+    {"timeUs": 1000000, "ship": "rifter", "kind": "resupply", "quantity": 100},
+    {"timeUs": 2000000, "ship": "rifter", "kind": "undock"},
+    {"timeUs": 6999999, "ship": "rifter", "kind": "resupply", "quantity": 1000000},
+    {"timeUs": 10000000, "ship": "rifter", "kind": "undock"},
+    {"timeUs": 12000000, "ship": "rifter", "kind": "undock"},
+    {"timeUs": 13000000, "ship": "rifter", "kind": "dock"}
+  ],
+  "assertions": [
+    {"timeUs": 0, "docked": false, "sessionUntilUs": 0, "protectionUntilUs": 0,
+     "invulnerable": false, "serviceUntilUs": -1, "quantity": 10, "accepted": 0, "rejected": 0},
+    {"timeUs": 1, "docked": true, "sessionUntilUs": 10000001, "protectionUntilUs": 0,
+     "invulnerable": false, "serviceUntilUs": -1, "quantity": 10, "accepted": 1, "rejected": 0},
+    {"timeUs": 1000001, "docked": true, "sessionUntilUs": 10000001, "protectionUntilUs": 0,
+     "invulnerable": false, "serviceUntilUs": 6000001, "quantity": 10, "accepted": 2, "rejected": 0},
+    {"timeUs": 2000001, "docked": true, "sessionUntilUs": 10000001, "protectionUntilUs": 0,
+     "invulnerable": false, "serviceUntilUs": 6000001, "quantity": 10, "accepted": 2, "rejected": 1},
+    {"timeUs": 6000000, "docked": true, "sessionUntilUs": 10000001, "protectionUntilUs": 0,
+     "invulnerable": false, "serviceUntilUs": 6000001, "quantity": 10, "accepted": 2, "rejected": 1},
+    {"timeUs": 6000001, "docked": true, "sessionUntilUs": 10000001, "protectionUntilUs": 0,
+     "invulnerable": false, "serviceUntilUs": -1, "quantity": 110, "accepted": 2, "rejected": 1},
+    {"timeUs": 7000000, "docked": true, "sessionUntilUs": 10000001, "protectionUntilUs": 0,
+     "invulnerable": false, "serviceUntilUs": 12000000, "quantity": 110, "accepted": 3, "rejected": 1},
+    {"timeUs": 10000001, "docked": true, "sessionUntilUs": 10000001, "protectionUntilUs": 0,
+     "invulnerable": false, "serviceUntilUs": 12000000, "quantity": 110, "accepted": 3, "rejected": 2},
+    {"timeUs": 11999999, "docked": true, "sessionUntilUs": 10000001, "protectionUntilUs": 0,
+     "invulnerable": false, "serviceUntilUs": 12000000, "quantity": 110, "accepted": 3, "rejected": 2},
+    {"timeUs": 12000000, "docked": true, "sessionUntilUs": 10000001, "protectionUntilUs": 0,
+     "invulnerable": false, "serviceUntilUs": -1, "quantity": 0, "full": true, "accepted": 3, "rejected": 2},
+    {"timeUs": 12000001, "docked": false, "sessionUntilUs": 22000001, "protectionUntilUs": 42000001,
+     "invulnerable": true, "serviceUntilUs": -1, "quantity": 0, "full": true, "accepted": 4, "rejected": 2},
+    {"timeUs": 13000001, "docked": false, "sessionUntilUs": 22000001, "protectionUntilUs": 42000001,
+     "invulnerable": true, "serviceUntilUs": -1, "quantity": 0, "full": true, "accepted": 4, "rejected": 3},
+    {"timeUs": 42000000, "docked": false, "sessionUntilUs": 22000001, "protectionUntilUs": 42000001,
+     "invulnerable": true, "serviceUntilUs": -1, "quantity": 0, "full": true, "accepted": 4, "rejected": 3},
+    {"timeUs": 42000001, "docked": false, "sessionUntilUs": 22000001, "protectionUntilUs": 42000001,
+     "invulnerable": false, "serviceUntilUs": -1, "quantity": 0, "full": true, "accepted": 4, "rejected": 3}
+  ]
+}
