@@ -20,6 +20,7 @@ using NEngine.Rules.Eve.Combat.Painter;
 using NEngine.Rules.Eve.Combat.Warp;
 using NEngine.Rules.Eve.Combat.Fitted;
 using NEngine.Rules.Eve.Combat.RemoteCapacitor;
+using NEngine.Rules.Eve.Combat.Station;
 
 namespace NEngine.Rules.Eve.Combat.Admission;
 
@@ -39,6 +40,8 @@ public static partial class CombatAdmission
     {
         var bodiesInput = new CombatShipInput[input.Ships.Count];
         for (var i = 0; i < bodiesInput.Length; i++) bodiesInput[i] = input.Ships[i];
+        var stationError = StationFits(input, bodiesInput);
+        if (stationError != CombatAdmissionError.None) return Reject(stationError, "station");
         var reloadError = ReloadFits(input, bodiesInput);
         if (reloadError != CombatAdmissionError.None) return Reject(reloadError, "reload");
         var remoteError = RemoteCapacitors(input, bodiesInput, out var remoteCapacitor);
@@ -94,7 +97,7 @@ public static partial class CombatAdmission
             var droneOrdinal = inputShip.Drone is null ? -1 : drone;
             var error = Ship(inputShip, ordinal, body, identities, shipIndex, input.Seed, modules,
                 out var definition,
-                out var location, droneOrdinal);
+                out var location, droneOrdinal, input.Station);
             if (error != CombatAdmissionError.None) return Reject(error, location);
             bodies[body] = definition!;
             if (inputShip.Drone is null)
@@ -114,13 +117,15 @@ public static partial class CombatAdmission
         var commandError = Commands(input, shipDefinitions, shipIndex, modules, out var seeds);
         if (commandError != CombatAdmissionError.None) return Reject(commandError, "commands");
         var combat = new CombatDefinition(input.Seed, shipDefinitions, bodies, shipEntities, droneEntities,
-            modules.ToArray(), (int)projectiles, drones, input.Commands is not null, input.ReloadCommands is not null);
+            modules.ToArray(), (int)projectiles, drones, input.Commands is not null, input.ReloadCommands is not null,
+            input.Station is not null);
         var factories = new List<IModuleFactory>
         {
             new CapacitorFactory(combat), new DefenseFactory(combat), new SpaceFactory(combat),
             new TargetingFactory(combat), new TurretFactory(combat), new RepairFactory(combat),
             new FittedFactory(combat),
         };
+        if (input.Station is not null) factories.Add(new StationFactory(combat));
         // Kernel module identities form a dense prefix; later families require the earlier factories.
         if (projectiles != 0 || combat.HasDrones || neutralizers || nos || injection
             || ecm || damp || disruption || warp || web || painter || remoteCapacitor)

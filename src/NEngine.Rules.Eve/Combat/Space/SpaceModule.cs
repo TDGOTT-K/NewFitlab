@@ -1,6 +1,7 @@
 using NEngine.Kernel.Attributes;
 using NEngine.Kernel.Runtime;
 using NEngine.Rules.Eve.Combat.Fitted;
+using NEngine.Rules.Eve.Combat.Station;
 
 namespace NEngine.Rules.Eve.Combat.Space;
 
@@ -43,6 +44,8 @@ internal sealed class SpaceModule(CombatDefinition definition) : ISimulationModu
     private TableWriter<MotionRow> controls = null!;
     private FittedApi fitted = null!;
     private FittedCommands attributes = null!;
+    private StationApi? station;
+    private StationCommands? stationCommands;
 
     public void Initialize(ModuleContext context)
     {
@@ -71,11 +74,17 @@ internal sealed class SpaceModule(CombatDefinition definition) : ISimulationModu
     {
         fitted = context.Api<FittedApi>(EveModules.Id(EveModule.Fitted));
         attributes = FittedCommands.Bind(context, definition);
+        if (definition.StationLifecycle)
+        {
+            station = context.Api<StationApi>(StationFactory.Module);
+            stationCommands = new(context);
+        }
     }
     public void Handle(in ScheduledEvent item, ModuleContext context)
     {
         for (var i = 0; i < definition.Ships.Length; i++)
-            if (definition.Ships[i].Motion is not null && context.IsAlive(definition.Ship(i)))
+            if (definition.Ships[i].Motion is not null && context.IsAlive(definition.Ship(i))
+                && (station is null || station.InSpace(definition.Ship(i))))
                 Advance(definition.Ship(i), context.TimeUs);
         ScheduleTick(context, checked(context.TimeUs + TickUs));
     }
@@ -83,6 +92,13 @@ internal sealed class SpaceModule(CombatDefinition definition) : ISimulationModu
     public void Apply(in DeferredCommand command, ModuleContext context)
     {
         var data = command.Data;
+        if ((SpaceCommand)data.Code == SpaceCommand.Dock)
+        {
+            Advance(data.Target, context.TimeUs);
+            rows.Write(data.Target, rows.Read(data.Target) with { Velocity = Vec3.Zero });
+            controls.Write(data.Target, new(Vec3.Zero, context.TimeUs));
+            return;
+        }
         if ((SpaceCommand)data.Code is SpaceCommand.Position or SpaceCommand.Velocity)
         {
             var row = rows.Read(data.Target);
@@ -96,6 +112,7 @@ internal sealed class SpaceModule(CombatDefinition definition) : ISimulationModu
         {
             case SpaceCommand.Thrust:
                 controls.Write(data.Target, new(new(data.A, data.B, data.C), context.TimeUs));
+                if (data.A != 0 || data.B != 0 || data.C != 0) stationCommands?.EndProtection(data.Target);
                 break;
             case SpaceCommand.BaseAttribute:
                 attributes.SetBase(data.Target, checked((int)data.Token), data.Value);

@@ -3,6 +3,7 @@ using NEngine.Rules.Eve.Combat;
 using NEngine.Rules.Eve.Combat.Drones;
 using NEngine.Rules.Eve.Combat.Ecm;
 using NEngine.Rules.Eve.Combat.Damp;
+using NEngine.Rules.Eve.Combat.Station;
 
 namespace NEngine.Rules.Eve.Combat.Admission;
 
@@ -12,7 +13,7 @@ namespace NEngine.Rules.Eve.Combat.Admission;
 /// </summary>
 public sealed record CombatScenario(ulong Seed, IReadOnlyList<CombatShipInput> Ships,
     IReadOnlyList<CombatTargetCommand>? Commands = null, long? DampStopAtUs = null,
-    IReadOnlyList<CombatReloadCommand>? ReloadCommands = null);
+    IReadOnlyList<CombatReloadCommand>? ReloadCommands = null, StationInput? Station = null);
 
 public enum ReloadCommandKind : byte { Reload, Activate }
 public sealed record CombatReloadCommand(long TimeUs, string Ship, string Module, ReloadCommandKind Kind,
@@ -31,7 +32,8 @@ public sealed record CombatShipInput(
     CompiledFit? NeutralizerFit = null, CompiledFit? NosFit = null, CompiledFit? InjectionFit = null,
     CompiledFit? EcmFit = null, CompiledFit? DampFit = null, CompiledFit? DisruptionFit = null,
     CompiledFit? WarpFit = null, CompiledFit? WebFit = null, CompiledFit? PainterFit = null,
-    CompiledFit? RepairFit = null, CompiledFit? RemoteCapacitorFit = null, CompiledFit? ReloadFit = null);
+    CompiledFit? RepairFit = null, CompiledFit? RemoteCapacitorFit = null, CompiledFit? ReloadFit = null,
+    StationFitInput? StationFit = null);
 
 /// <summary>Compiled fitting and desired velocity as a fraction of settled maximum speed.
 /// A zero vector brakes; a unit vector requests full speed in that direction.</summary>

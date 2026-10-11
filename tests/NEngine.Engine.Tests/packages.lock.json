@@ -216,7 +216,8 @@
           "NEngine.Kernel": "[0.1.0, )",
           "NEngine.Rules.Eve": "[0.1.0, )",
           "NEngine.Rules.Sample": "[0.1.0, )",
-          "NEngine.Scripting": "[0.1.0, )"
+          "NEngine.Scripting": "[0.1.0, )",
+          "NEngine.World": "[0.1.0, )"
         }
       },
       "nengine.kernel": {
@@ -226,7 +227,8 @@
         "type": "Project",
         "dependencies": {
           "NEngine.Dogma": "[0.1.0, )",
-          "NEngine.Kernel": "[0.1.0, )"
+          "NEngine.Kernel": "[0.1.0, )",
+          "NEngine.World": "[0.1.0, )"
         }
       },
       "nengine.rules.sample": {

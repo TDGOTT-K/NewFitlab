@@ -20,6 +20,12 @@
       },
       "nengine.kernel": {
         "type": "Project"
+      },
+      "nengine.world": {
+        "type": "Project",
+        "dependencies": {
+          "NEngine.Kernel": "[0.1.0, )"
+        }
       }
     }
   }

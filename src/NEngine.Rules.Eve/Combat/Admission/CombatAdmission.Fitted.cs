@@ -10,11 +10,12 @@ public static partial class CombatAdmission
     {
         var ewar = ship.DampFit ?? ship.DisruptionFit ?? ship.WarpFit ?? ship.WebFit ?? ship.PainterFit
             ?? ship.RepairFit ?? ship.RemoteCapacitorFit;
-        var fit = ewar ?? ship.Motion?.Fit;
+        var fit = ship.StationFit?.Fit ?? ewar ?? ship.Motion?.Fit;
         if (fit is null) return null;
         int Slot(int attribute) => fit.Slots.TryGetValue(new(1, attribute), out var slot) ? slot : -1;
-        return new(fit.Program!, Slot(37), Slot(70), Slot(4), ewar is null ? -1 : Slot(76),
-            ship.DampFit is null ? -1 : Slot(564), ewar is null ? -1 : Slot(552),
+        return new(fit.Program!, Slot(37), Slot(70), Slot(4), ewar is null && ship.StationFit is null ? -1 : Slot(76),
+            ship.DampFit is null && ship.StationFit is null ? -1 : Slot(564),
+            ewar is null && ship.StationFit is null ? -1 : Slot(552),
             ship.WarpFit is null ? -1 : Slot(104));
     }
 }

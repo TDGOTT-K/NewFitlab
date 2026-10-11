@@ -31,6 +31,7 @@ internal sealed partial class DefenseModule
         var target = hits[first].Target;
         if (!api.InSpace(target)) return;
         var now = context.TimeUs;
+        if (api.Station is not null && api.Station.Invulnerable(target, now)) return;
         var ship = definition.Body(target.Index);
         var requested = 0d;
         for (var i = first; i < end; i++)

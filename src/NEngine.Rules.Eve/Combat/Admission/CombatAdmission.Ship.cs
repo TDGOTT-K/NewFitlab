@@ -1,4 +1,5 @@
 using NEngine.Rules.Eve.Combat;
+using NEngine.Rules.Eve.Combat.Station;
 
 namespace NEngine.Rules.Eve.Combat.Admission;
 
@@ -7,7 +8,7 @@ public static partial class CombatAdmission
     private static CombatAdmissionError Ship(CombatShipInput s, int ordinal, int bodyIndex,
         Dictionary<string, int> bodyIndexById, Dictionary<string, int> shipIndex, ulong seed,
         List<FittedModule> modules,
-        out ShipDefinition? definition, out string location, int droneOrdinal = -1)
+        out ShipDefinition? definition, out string location, int droneOrdinal = -1, StationInput? station = null)
     {
         definition = null;
         location = $"ships[{s.Id}]";
@@ -47,7 +48,7 @@ public static partial class CombatAdmission
             locks, motion, (s.NeutralizerFit ?? s.NosFit)?.Evaluate().Items["ship"][2045] ?? 1,
             s.EcmFit is null ? null : Receiver(s.EcmFit.Evaluate()),
             Fitted(s), s.DampFit?.Evaluate().Items["ship"][2112] ?? 1,
-            s.WebFit?.Evaluate().Items["ship"][37] ?? 0);
+            s.WebFit?.Evaluate().Items["ship"][37] ?? 0, Station(s, station));
         return CombatAdmissionError.None;
     }
 
