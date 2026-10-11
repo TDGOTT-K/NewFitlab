@@ -24,5 +24,6 @@
     <Project Path="tools/NEngine.DataTool/NEngine.DataTool.csproj" />
     <Project Path="tools/NEngine.Check/NEngine.Check.csproj" />
     <Project Path="tools/NEngine.ScriptBench/NEngine.ScriptBench.csproj" />
+    <Project Path="tools/capture/legacy-bench/legacy-bench.csproj" />
   </Folder>
 </Solution>

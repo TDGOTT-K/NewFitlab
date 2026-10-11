@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../src/NEngine.Data/NEngine.Data.csproj" />
+    <ProjectReference Include="../../../src/NEngine.Dogma/NEngine.Dogma.csproj" />
+    <ProjectReference Include="../../../src/NEngine.Rules.Eve/NEngine.Rules.Eve.csproj" />
+  </ItemGroup>
+</Project>
