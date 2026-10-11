@@ -337,6 +337,7 @@ Pyfa 原样源码归档及解压树均经校验，legacy CLI 从冻结提交重�
 | `drone.bay_m3` | 最终舰体 283 `droneCapacity`：常规无人机舱总容量（m³），含当前状态启用的配装修饰；不是已占用体积、无人机数量或铁骑舱容量。无无人机舱为 0，与无人机是否放出无关 |
 | `drone.bandwidth_total_mbit_s` | 最终舰体 1271 `droneBandwidth`：常规无人机总带宽容量（Mbit/s），含当前状态启用的配装修饰；不是请求或已接受放出无人机的带宽用量、最大放出数量或铁骑容量。无带宽为 0，与无人机是否放出无关 |
 | `cargo.capacity_m3` | 最终舰体 38 `capacity`：普通货舱总容量（m³），含技能、舰体与当前状态启用的扩容装备和改装件修饰；不是占用量或剩余空间。仅舰船（category 6），不含无人机舱、专用舱、舰队机库、舰船维护舱或建筑存储；不表示库存准入或操作支持 |
+| `hold.<kind>_m3` | 专用舱最终总容量（m³），仅舰船基础属性显式为正时输出；无该舱则无键。种类及属性见下表 |
 | `dps.total` / `volley.total` | 炮台、导弹和无人机三个分量之和，始终存在（无输出时 0）。Pyfa 参考使用 getTotalDps()/getTotalVolley()；装有未支持伤害组件（如智能炸弹、Vorton、熵增、铁骑）时不比对总输出并记录原因 |
 | `repair.armor_hp_s` / `repair.shield_hp_s` | 常规非旗舰本地装甲维修器 / 护盾回充增量器的初始周期输出 HP/s：逐模块累加最终 84 `armorDamageAmount` / 68 `shieldBonus` ÷ 最终 73 `duration`/1000 秒。只有 active/overload 贡献输出，online/offline 为 0；未指定状态仍默认 online。两项始终存在，无受支持输出时为 0 |
 
@@ -397,6 +398,51 @@ Pyfa v2.68.0（`075d5c4585b48de6401cb52f74c679c6f994cf19`）实际总容量 API 
 扩容效果 59 `cargoCapacityMultiply` 和改装件效果 836 `skillFreightBonus` 分别用属性 149 乘数和
 614 百分比修饰最终 38；重复修饰按现有规则不惩罚，不改变模块、叠加、库存准入或运行期行为。
 旧输入、既有参考字段与数值均不重生成，所有现有统计量保留，未指定模块状态仍默认 online。
+
+专用舱使用 SDE 3503375 的以下 25 个属性，全部单位为 9 `Volume`（m³）。
+`kind` 是 `hold.<kind>_m3` 的固定名称；1556 已是合并后的通用采矿舱，不输出旧名 ore。
+仅检查舰体显式基础值是否为正，容量取最终属性，包含上游定义的技能、舰体和已启用配装修饰。
+
+| kind | 属性 ID / SDE 名称 |
+|---|---|
+| `ship_maintenance_bay` | 908 `shipMaintenanceBayCapacity` |
+| `fleet_hangar` | 912 `fleetHangarCapacity` |
+| `fuel_bay` | 1549 `specialFuelBayCapacity` |
+| `general_mining` | 1556 `generalMiningHoldCapacity` |
+| `gas` | 1557 `specialGasHoldCapacity` |
+| `mineral` | 1558 `specialMineralHoldCapacity` |
+| `salvage` | 1559 `specialSalvageHoldCapacity` |
+| `ship` | 1560 `specialShipHoldCapacity` |
+| `small_ship` | 1561 `specialSmallShipHoldCapacity` |
+| `medium_ship` | 1562 `specialMediumShipHoldCapacity` |
+| `large_ship` | 1563 `specialLargeShipHoldCapacity` |
+| `industrial_ship` | 1564 `specialIndustrialShipHoldCapacity` |
+| `ammo` | 1573 `specialAmmoHoldCapacity` |
+| `command_center` | 1646 `specialCommandCenterHoldCapacity` |
+| `planetary_commodities` | 1653 `specialPlanetaryCommoditiesHoldCapacity` |
+| `material_bay` | 1770 `specialMaterialBayCapacity` |
+| `quafe` | 1804 `specialQuafeHoldCapacity` |
+| `corpse` | 2467 `specialCorpseHoldCapacity` |
+| `booster` | 2657 `specialBoosterHoldCapacity` |
+| `subsystem` | 2675 `specialSubsystemHoldCapacity` |
+| `ice` | 3136 `specialIceHoldCapacity` |
+| `asteroid` | 3227 `specialAsteroidHoldCapacity` |
+| `mobile_depot` | 5325 `specialMobileDepotHoldCapacity` |
+| `colony_resources` | 5646 `specialColonyResourcesHoldCapacity` |
+| `expedition` | 5944 `specialExpeditionHoldCapacity` |
+
+两采集脚本用 `--holds` 显式开启；共享助手校验固定 SDE 的属性名称与单位。
+Pyfa v2.68.0 直接调用 `fit.ship.getModifiedItemAttr(name)`；冻结旧引擎
+`53ac75391ce1673a2fb591e676a351d10ef51c26` 的 `sde-fit` 经 `DogmaGraph.EvaluateAll`
+输出声明属性的最终 `ship/<id>` trace，采集其 `value` 并校验 `unitId`。
+这些是真实总容量读数，不是已占用或剩余空间，不在采集器中实现加成公式。
+#321 仅新增八个完整双参考：`hold-retriever-skills` / `hold-retriever-skills-iii`
+（Mining Barge V / III）、`hold-kryos`（矿物与冰）、`hold-hoarder`（气体与弹药）、
+`hold-epithal`（行星产物与指挥中心）、`hold-impel`（含 Transport Ships 技能的舰队机库）、
+`hold-rorqual`（通用采矿、燃料、舰队机库和舰船维护舱）、`hold-rifter-control`（无专用舱）。
+完整 SDE 中修饰上述容量的效果没有已发布模块/改装件来源；Rifter 的默认 online 普通货舱改装件
+仅用于无专用舱对照，不据此推断专用舱加成。新参考同时开启
+`--cargo-capacity --warp-speed --lock-times`，保留普通货舱、无人机舱及全部现有统计量。
 
 电容峰值参考直接读取 Pyfa v2.68.0 `Fit.calculateCapRecharge()` 的默认峰值输出；
 `eos/saveddata/fit.py` 的 `Fit.PEAK_RECHARGE=0.25`，公式为

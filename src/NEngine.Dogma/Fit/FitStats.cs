@@ -54,11 +54,12 @@ internal static class FitStats
             ["drone.bay_m3"] = Ship(DroneCapacity),
             ["drone.bandwidth_total_mbit_s"] = Ship(DroneBandwidth),
         };
-        // Ship fitting statistics exclude structure storage and specialized holds.
+        // Ship fitting statistics exclude structure storage.
         if (fit.Items[FitItems.Hull].CategoryId == CategoryShip)
         {
             stats["warp.speed_au_s"] = ship[BaseWarpSpeed] * ship[WarpSpeedMultiplier];
             stats["cargo.capacity_m3"] = Ship(CargoCapacity);
+            FitHoldStats.Add(fit, ship, stats);
             AddLockTimes(Ship(ScanRes), stats);
         }
         var ehp = 0.0;

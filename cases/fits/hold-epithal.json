@@ -1,0 +1,6 @@
+{
+  "id": "hold-epithal",
+  "source": "issue #321 command center and planetary commodities holds, industrial skill bonus",
+  "eft": "[Epithal, Specialized planetary holds]",
+  "skills": "all5"
+}
