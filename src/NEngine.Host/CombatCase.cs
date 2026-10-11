@@ -37,7 +37,7 @@ public sealed record CombatCase(int SchemaVersion, string Id, string Group, stri
     {
         var result = JsonSerializer.Deserialize<CombatCase>(File.ReadAllText(path), JsonOptions)
             ?? throw new InvalidDataException("Missing combat scenario.");
-        if (result.SchemaVersion is not (1 or 2 or 3 or 4 or 5 or 6 or 7 or 8 or 9 or 10 or 11 or 12 or 13 or 14)
+        if (result.SchemaVersion is not (1 or 2 or 3 or 4 or 5 or 6 or 7 or 8 or 9 or 10 or 11 or 12 or 13 or 14 or 15)
             || result.Ruleset != "eve-sde-3503375-combat-slice-v1"
             || result.Partition != 0 || result.Id != Path.GetFileNameWithoutExtension(path)
             || result.ObserveAtUs.Length == 0 || result.ObserveAtUs[0] != 0
@@ -54,7 +54,7 @@ public sealed record CombatCase(int SchemaVersion, string Id, string Group, stri
             || (result.SchemaVersion != 5 && result.Input.Commands is not null)
             || (result.SchemaVersion != 6 && result.Input.Ships.Any(s => s.NeutralizerEft is not null
                 || s.Modules.Any(m => m.Kind == ModuleKind.Neutralizer)))
-            || (result.SchemaVersion is not (6 or 7 or 8 or 9 or 10 or 11 or 12 or 13 or 14)
+            || (result.SchemaVersion is not (6 or 7 or 8 or 9 or 10 or 11 or 12 or 13 or 14 or 15)
                 && result.Input.Ships.Any(s => s.Modules.Any(m => m.FitPath is not null)))
             || (result.SchemaVersion != 7 && result.Input.Ships.Any(s => s.NosEft is not null
                 || s.Modules.Any(m => m.Kind == ModuleKind.Nos)))
@@ -70,6 +70,11 @@ public sealed record CombatCase(int SchemaVersion, string Id, string Group, stri
                 || s.Modules.Any(m => m.Kind == ModuleKind.StasisWeb || m.WebPercent is not null)))
             || (result.SchemaVersion != 14 && result.Input.Ships.Any(s => s.PainterEft is not null
                 || s.Modules.Any(m => m.Kind == ModuleKind.TargetPainter || m.PainterPercent is not null)))
+            || (result.SchemaVersion != 15 && result.Input.Ships.Any(s => s.RepairEft is not null
+                || s.Modules.Any(m => m.Kind == ModuleKind.RemoteRepair)))
+            || (result.SchemaVersion == 15 && result.Input.Ships.Any(s => s.RepairEft is null
+                || s.MotionEft is not null || s.Drone is not null || s.DroneEft is not null
+                || s.Modules.Any(m => m.Kind != ModuleKind.RemoteRepair)))
             || (result.SchemaVersion == 14 && (result.Input.Ships.Length != 2
                 || result.Input.Ships.Sum(s => s.Modules.Length) != 1
                 || result.Input.Ships.Any(s => s.PainterEft is null || s.MotionEft is not null
@@ -143,14 +148,24 @@ public sealed record CombatCaseShip(string Id, string Team, Vec3 Position, Vec3 
     string[] LockedTargets, CombatModuleInput[] Modules, string? MotionEft = null, Vec3? MotionThrust = null,
     string? DroneEft = null, CombatDroneInput? Drone = null, string? NeutralizerEft = null, string? NosEft = null,
     string? InjectionEft = null, string? EcmEft = null, string? DampEft = null, string? DisruptionEft = null,
-    string? WarpEft = null, string? WebEft = null, string? PainterEft = null)
+    string? WarpEft = null, string? WebEft = null, string? PainterEft = null, string? RepairEft = null)
 {
     public CombatShipInput Input(StaticData? data = null) => new(
         Id, Team, Position, Velocity, SignatureRadius, LockRange,
         DamageTakenMultiplier, CapacitorCapacity, CapacitorRechargeSeconds, Capacitor, ShieldRechargeSeconds,
         Shield, Armor, Hull, LockedTargets, Modules, Motion(data), DroneFit(data), Drone, NeutralizerFit(data),
         NosFit(data), InjectionFit(data), EcmFit(data), DampFit(data), DisruptionFit(data),
-        WarpFit(data), WebFit(data), PainterFit(data));
+        WarpFit(data), WebFit(data), PainterFit(data), RepairFit(data));
+
+    private CompiledFit? RepairFit(StaticData? data)
+    {
+        if (RepairEft is null) return null;
+        var parsed = Eft.Parse(data ?? throw new InvalidDataException("Repair fitting requires static data."),
+            RepairEft, SkillProfile.AllFive);
+        if (parsed.Fit is null || parsed.Errors.Count != 0)
+            throw new InvalidDataException(string.Join("; ", parsed.Errors));
+        return FitCompiler.Compile(data, parsed.Fit, [854, 2116]);
+    }
 
     private CompiledFit? WarpFit(StaticData? data)
     {

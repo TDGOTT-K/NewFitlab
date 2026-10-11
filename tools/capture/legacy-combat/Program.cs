@@ -28,7 +28,8 @@ foreach (var s in world.Ships)
         a.Active = true;
         if (version is 11 or 12 && setup.GetProperty("inactiveAbilities").TryGetProperty(s.Id, out var inactive))
             a.Active = !inactive.EnumerateArray().Any(i => i.GetString() == a.Id);
-        a.TargetId = a.Repair is not null || version == 8 ? s.Id
+        a.TargetId = version == 15 ? setup.GetProperty("repairTargets").GetProperty(s.Id)
+            [s.Abilities.IndexOf(a)].GetString() : a.Repair is not null || version == 8 ? s.Id
             : version == 5 ? targets[0] : targets.Single();
     }
 }
@@ -59,6 +60,7 @@ var input = new
                 var p = caps.Abilities[a.Id];
                 var turret = a.Turret is not null && a.Mechanism == "direct";
                 var repair = a.Repair;
+                var remote = version == 15 && repair?.Targeting == "remote";
                 var neutralizer = version == 6 && p.Energy?.Operation == "neutralize";
                 var nos = version == 7 && p.Energy?.Operation == "nosferatu";
                 var injection = version == 8 && p.Energy?.Operation == "inject";
@@ -69,18 +71,20 @@ var input = new
                 var painter = version == 14 && a.Effects.Any(e => e.Channel == EffectChannel.SignatureRadius);
                 var warp = version == 12 && a.Effects.Any(e => e.Channel == EffectChannel.WarpScrambleStatus);
                 if (!turret && !neutralizer && !nos && !injection && !ecm && !damp && !disruption
-                    && !warp && !web && !painter
+                    && !warp && !web && !painter && !remote
                     && (a.Mechanism != "repair" || repair!.Targeting != "self"
                     || repair.AmountSampling != "activation")) throw new NotSupportedException(a.Mechanism);
                 return new
                 {
-                    a.Id, kind = painter ? "targetPainter" : web ? "stasisWeb" : warp ? "warpDisruption"
+                    a.Id, kind = remote ? "remoteRepair" : painter ? "targetPainter" : web ? "stasisWeb"
+                        : warp ? "warpDisruption"
                         : disruption ? "trackingDisruption"
                         : damp ? "sensorDamp" : ecm ? "ecm"
                         : injection ? "injection" : nos ? "nos"
                         : neutralizer ? "neutralizer" : turret ? "turret" : "localRepair",
                     a.Active,
-                    target = turret || neutralizer || nos || ecm || damp || disruption || warp || web || painter
+                    target = remote || turret || neutralizer || nos || ecm || damp || disruption
+                        || warp || web || painter
                         ? a.TargetId ?? (s.Drone is not null ? "zeta" : null) : null,
                     damage = turret ? p.Damage : 0, p.CycleUs, p.Range,
                     p.CapacitorCost,
@@ -88,7 +92,8 @@ var input = new
                         kinetic = a.DamageProfile?.Kinetic ?? 0, thermal = a.DamageProfile?.Thermal ?? 0 },
                     tracking = p.Turret?.Tracking ?? 0,
                     signatureResolution = p.Turret?.SignatureResolutionMeters ?? 0,
-                    falloff = p.Turret?.FalloffMeters ?? 0, a.Ammo, a.AmmoPerActivation,
+                    falloff = remote ? repair!.FalloffMeters ?? 0 : p.Turret?.FalloffMeters ?? 0,
+                    a.Ammo, a.AmmoPerActivation,
                     reloadCapacity = a.ReloadSettings?.Capacity ?? 0,
                     reloadDurationUs = a.ReloadSettings?.DurationUs ?? 0,
                     automaticReload = a.ReloadSettings?.Automatic ?? false, reloadReserve = a.Reload.Reserve,
@@ -182,6 +187,7 @@ foreach (var time in setup.GetProperty("observeAtUs").EnumerateArray().Select(t 
             var module = prefix + "modules/" + s.Id + "/" + a.Id + "/";
             stats[module + "activations"] = a.Activations;
             stats[module + "readyAtUs"] = a.ReadyAtUs;
+            if (version == 15) RepairCapture.Observe(s, a, module, stats);
             if (version == 5)
             {
                 stats[module + "active"] = a.Active ? 1 : 0;
@@ -237,6 +243,7 @@ if (version == 10) DampCapture.Fits(output, setup, request, store);
 if (version == 11) DisruptionCapture.Fits(output, setup, request, store);
 if (version == 13) WebCapture.Fits(output, setup, request, store);
 if (version == 14) PainterCapture.Fits(output, setup, request, store);
+if (version == 15) RepairCapture.Fits(output, setup, request, store);
 if (version == 12) WarpCapture.Fits(output, setup, request, store);
 if (version == 5) output["input"]!["commands"] = JsonNode.Parse(setup.GetProperty("commands").GetRawText());
 if (version is 6 or 7 or 8)

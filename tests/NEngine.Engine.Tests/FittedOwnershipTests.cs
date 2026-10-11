@@ -29,6 +29,8 @@ public sealed class FittedOwnershipTests
     [InlineData("warp-disruption", 5000000)]
     [InlineData("stasis-web", 5000000)]
     [InlineData("target-painter", 5000000)]
+    [InlineData("remote-armor", 9000000)]
+    [InlineData("remote-shield", 8000000)]
     public void All_paths_register_attributes_only_at_the_fitted_owner_and_restore_that_view(string name, long time)
     {
         var session = Session(name);
