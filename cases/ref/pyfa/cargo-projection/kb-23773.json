@@ -1,0 +1,218 @@
+{
+  "case": "kb-23773",
+  "eftSha256": "49d45a66c24f4b4669ca0426012ede8ae88f378a165239fd07ddef6d5f9c25bb",
+  "cargo": [
+    {
+      "typeId": 1405,
+      "name": "Inertial Stabilizers II",
+      "quantity": 3
+    },
+    {
+      "typeId": 2048,
+      "name": "Damage Control II",
+      "quantity": 1
+    },
+    {
+      "typeId": 2281,
+      "name": "Multispectrum Shield Hardener II",
+      "quantity": 2
+    },
+    {
+      "typeId": 3571,
+      "name": "CONCORD Quad 3500mm Siege Artillery",
+      "quantity": 6
+    },
+    {
+      "typeId": 3841,
+      "name": "Large Shield Extender II",
+      "quantity": 2
+    },
+    {
+      "typeId": 4347,
+      "name": "Pithum A-Type Multispectrum Shield Hardener",
+      "quantity": 1
+    },
+    {
+      "typeId": 4383,
+      "name": "Large Micro Jump Drive",
+      "quantity": 1
+    },
+    {
+      "typeId": 11269,
+      "name": "Multispectrum Energized Membrane II",
+      "quantity": 2
+    },
+    {
+      "typeId": 11577,
+      "name": "Improved Cloaking Device II",
+      "quantity": 1
+    },
+    {
+      "typeId": 14144,
+      "name": "Dark Blood Capacitor Power Relay",
+      "quantity": 3
+    },
+    {
+      "typeId": 14238,
+      "name": "Shadow Serpentis Tracking Computer",
+      "quantity": 1
+    },
+    {
+      "typeId": 15477,
+      "name": "Improved Drop Booster",
+      "quantity": 1
+    },
+    {
+      "typeId": 15806,
+      "name": "Republic Fleet Gyrostabilizer",
+      "quantity": 3
+    },
+    {
+      "typeId": 15963,
+      "name": "Imperial Navy Large EMP Smartbomb",
+      "quantity": 4
+    },
+    {
+      "typeId": 16275,
+      "name": "Strontium Clathrates",
+      "quantity": 4540
+    },
+    {
+      "typeId": 17889,
+      "name": "Hydrogen Isotopes",
+      "quantity": 252505
+    },
+    {
+      "typeId": 20741,
+      "name": "Arch Angel EMP XL",
+      "quantity": 5334
+    },
+    {
+      "typeId": 20747,
+      "name": "Arch Angel Phased Plasma XL",
+      "quantity": 394
+    },
+    {
+      "typeId": 20749,
+      "name": "Arch Angel Proton XL",
+      "quantity": 1000
+    },
+    {
+      "typeId": 23953,
+      "name": "Jump Portal Generator I",
+      "quantity": 1
+    },
+    {
+      "typeId": 26072,
+      "name": "Large Cargohold Optimization I",
+      "quantity": 3
+    },
+    {
+      "typeId": 28668,
+      "name": "Nanite Repair Paste",
+      "quantity": 1999
+    },
+    {
+      "typeId": 28999,
+      "name": "Optimal Range Script",
+      "quantity": 1
+    },
+    {
+      "typeId": 29001,
+      "name": "Tracking Speed Script",
+      "quantity": 3
+    },
+    {
+      "typeId": 29011,
+      "name": "Scan Resolution Script",
+      "quantity": 4
+    },
+    {
+      "typeId": 33472,
+      "name": "Nestor",
+      "quantity": 1
+    },
+    {
+      "typeId": 33474,
+      "name": "Mobile Depot",
+      "quantity": 1
+    },
+    {
+      "typeId": 35662,
+      "name": "500MN Quad LiF Restrained Microwarpdrive",
+      "quantity": 1
+    },
+    {
+      "typeId": 37631,
+      "name": "Corpus X-Type Heavy Energy Neutralizer",
+      "quantity": 3
+    },
+    {
+      "typeId": 41155,
+      "name": "ECCM Script",
+      "quantity": 1
+    },
+    {
+      "typeId": 41191,
+      "name": "Sentient Sensor Booster",
+      "quantity": 1
+    },
+    {
+      "typeId": 41202,
+      "name": "Sentient Damage Control",
+      "quantity": 1
+    },
+    {
+      "typeId": 41314,
+      "name": "Hail XL",
+      "quantity": 5000
+    },
+    {
+      "typeId": 41459,
+      "name": "CONCORD Capital Shield Extender",
+      "quantity": 1
+    },
+    {
+      "typeId": 41490,
+      "name": "Navy Cap Booster 3200",
+      "quantity": 29
+    }
+  ],
+  "fighters": [],
+  "recordedFighters": [],
+  "fittedPaths": [
+    "high:0",
+    "high:1",
+    "high:2",
+    "high:3",
+    "high:4",
+    "high:5",
+    "high:6",
+    "high:7",
+    "low:0",
+    "low:1",
+    "low:2",
+    "low:3",
+    "low:4",
+    "low:5",
+    "med:0",
+    "med:1",
+    "med:2",
+    "med:3",
+    "med:4",
+    "med:5",
+    "med:6",
+    "rig:0",
+    "rig:1",
+    "rig:2",
+    "ship"
+  ],
+  "generator": {
+    "tool": "pyfa",
+    "version": "v2.68.0",
+    "data": "3503375"
+  },
+  "pyfaArchiveSha256": "72dc648184c57a9b89338ab4139c9c083645a0c81e78e39a12ab85a27d324944",
+  "sdeSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+  "referenceCanonicalSha256": "f3f10491a010e26a72957d340f13f31f0dcf9105a86f9f1b72f612d082781091"
+}

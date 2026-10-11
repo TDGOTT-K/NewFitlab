@@ -1,0 +1,397 @@
+{
+  "case": "kb-12753",
+  "generator": {
+    "tool": "legacy",
+    "version": "53ac75391ce1673a2fb591e676a351d10ef51c26",
+    "data": "3503375",
+    "coreDllSha256": "c53b841adaf0a2d420585366e249c9e8c7b53ff49433e8395abd1a35f4fb321b",
+    "sourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+    "reactiveArmorMode": "initial"
+  },
+  "eftSha256": "3806a8cef0d6ea6b7feba9859839e45e3306bcc54da6807c922afcfaac058469",
+  "import": {
+    "source": {
+      "buildNumber": 3503375,
+      "archiveSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+      "indexSha256": "a73672fa5526f05d04095674b75d0d06b8763c1b0c542713b834daefee3d71da",
+      "ruleVersion": "eve-static-dogma-v130"
+    },
+    "fit": {
+      "inventory": {
+        "cargo": [
+          {
+            "id": "eft-20",
+            "typeId": 1405,
+            "quantity": 2
+          },
+          {
+            "id": "eft-21",
+            "typeId": 1436,
+            "quantity": 1
+          },
+          {
+            "id": "eft-22",
+            "typeId": 1978,
+            "quantity": 2
+          },
+          {
+            "id": "eft-23",
+            "typeId": 2048,
+            "quantity": 1
+          },
+          {
+            "id": "eft-24",
+            "typeId": 2281,
+            "quantity": 1
+          },
+          {
+            "id": "eft-25",
+            "typeId": 4403,
+            "quantity": 1
+          },
+          {
+            "id": "eft-26",
+            "typeId": 11379,
+            "quantity": 1
+          },
+          {
+            "id": "eft-27",
+            "typeId": 11577,
+            "quantity": 1
+          },
+          {
+            "id": "eft-28",
+            "typeId": 15681,
+            "quantity": 2
+          },
+          {
+            "id": "eft-29",
+            "typeId": 15761,
+            "quantity": 1
+          },
+          {
+            "id": "eft-30",
+            "typeId": 16068,
+            "quantity": 4
+          },
+          {
+            "id": "eft-31",
+            "typeId": 18799,
+            "quantity": 1
+          },
+          {
+            "id": "eft-32",
+            "typeId": 19173,
+            "quantity": 1
+          },
+          {
+            "id": "eft-33",
+            "typeId": 22436,
+            "quantity": 1
+          },
+          {
+            "id": "eft-34",
+            "typeId": 26929,
+            "quantity": 1
+          },
+          {
+            "id": "eft-35",
+            "typeId": 27361,
+            "quantity": 20000
+          },
+          {
+            "id": "eft-37",
+            "typeId": 28668,
+            "quantity": 172
+          },
+          {
+            "id": "eft-38",
+            "typeId": 28758,
+            "quantity": 2
+          },
+          {
+            "id": "eft-39",
+            "typeId": 28999,
+            "quantity": 2
+          },
+          {
+            "id": "eft-40",
+            "typeId": 29001,
+            "quantity": 2
+          },
+          {
+            "id": "eft-41",
+            "typeId": 30488,
+            "quantity": 16
+          },
+          {
+            "id": "eft-42",
+            "typeId": 31376,
+            "quantity": 1
+          },
+          {
+            "id": "eft-43",
+            "typeId": 31722,
+            "quantity": 1
+          },
+          {
+            "id": "eft-44",
+            "typeId": 31794,
+            "quantity": 1
+          },
+          {
+            "id": "eft-45",
+            "typeId": 31922,
+            "quantity": 1
+          },
+          {
+            "id": "eft-46",
+            "typeId": 33474,
+            "quantity": 1
+          },
+          {
+            "id": "eft-47",
+            "typeId": 41212,
+            "quantity": 1
+          },
+          {
+            "id": "eft-48",
+            "typeId": 47915,
+            "quantity": 1
+          },
+          {
+            "id": "eft-49",
+            "typeId": 47926,
+            "quantity": 32532
+          },
+          {
+            "id": "eft-50",
+            "typeId": 47927,
+            "quantity": 33161
+          },
+          {
+            "id": "eft-51",
+            "typeId": 52254,
+            "quantity": 1
+          }
+        ],
+        "magazines": [],
+        "crystals": []
+      },
+      "schemaVersion": 1,
+      "id": "kb-12753",
+      "buildNumber": 3503375,
+      "name": "Recorded loss 138333023",
+      "tags": [],
+      "shipTypeId": 12753,
+      "tacticalModeTypeId": null,
+      "omittedSkills": "untrained",
+      "skills": {},
+      "items": [
+        {
+          "mutation": null,
+          "id": "eft-3",
+          "typeId": 2048,
+          "chargeTypeId": null,
+          "slotIndex": 0,
+          "online": true,
+          "active": false,
+          "overheated": false
+        },
+        {
+          "mutation": null,
+          "id": "eft-4",
+          "typeId": 2605,
+          "chargeTypeId": null,
+          "slotIndex": 1,
+          "online": true,
+          "active": false,
+          "overheated": false
+        },
+        {
+          "mutation": null,
+          "id": "eft-5",
+          "typeId": 2605,
+          "chargeTypeId": null,
+          "slotIndex": 2,
+          "online": true,
+          "active": false,
+          "overheated": false
+        },
+        {
+          "mutation": null,
+          "id": "eft-6",
+          "typeId": 33101,
+          "chargeTypeId": 28668,
+          "slotIndex": 3,
+          "online": true,
+          "active": false,
+          "overheated": false
+        },
+        {
+          "mutation": null,
+          "id": "eft-7",
+          "typeId": 1405,
+          "chargeTypeId": null,
+          "slotIndex": 4,
+          "online": true,
+          "active": false,
+          "overheated": false
+        },
+        {
+          "mutation": null,
+          "id": "eft-8",
+          "typeId": 1405,
+          "chargeTypeId": null,
+          "slotIndex": 5,
+          "online": true,
+          "active": false,
+          "overheated": false
+        },
+        {
+          "mutation": null,
+          "id": "eft-9",
+          "typeId": 11640,
+          "chargeTypeId": null,
+          "slotIndex": 6,
+          "online": true,
+          "active": false,
+          "overheated": false
+        },
+        {
+          "mutation": null,
+          "id": "eft-11",
+          "typeId": 12076,
+          "chargeTypeId": null,
+          "slotIndex": 0,
+          "online": true,
+          "active": false,
+          "overheated": false
+        },
+        {
+          "mutation": null,
+          "id": "eft-12",
+          "typeId": 33915,
+          "chargeTypeId": null,
+          "slotIndex": 1,
+          "online": true,
+          "active": false,
+          "overheated": false
+        },
+        {
+          "mutation": null,
+          "id": "eft-14",
+          "typeId": 11577,
+          "chargeTypeId": null,
+          "slotIndex": 0,
+          "online": true,
+          "active": false,
+          "overheated": false
+        },
+        {
+          "mutation": null,
+          "id": "eft-15",
+          "typeId": 4258,
+          "chargeTypeId": 30488,
+          "slotIndex": 1,
+          "online": true,
+          "active": false,
+          "overheated": false
+        },
+        {
+          "mutation": null,
+          "id": "eft-17",
+          "typeId": 31366,
+          "chargeTypeId": null,
+          "slotIndex": 0,
+          "online": true,
+          "active": false,
+          "overheated": false
+        },
+        {
+          "mutation": null,
+          "id": "eft-18",
+          "typeId": 31167,
+          "chargeTypeId": null,
+          "slotIndex": 1,
+          "online": true,
+          "active": false,
+          "overheated": false
+        }
+      ],
+      "subsystems": [],
+      "drones": [
+        {
+          "id": "eft-36-0",
+          "typeId": 28280,
+          "deployed": false,
+          "mutation": null
+        },
+        {
+          "id": "eft-36-1",
+          "typeId": 28280,
+          "deployed": false,
+          "mutation": null
+        },
+        {
+          "id": "eft-36-2",
+          "typeId": 28280,
+          "deployed": false,
+          "mutation": null
+        }
+      ],
+      "fighters": [],
+      "implants": [],
+      "boosters": []
+    },
+    "issues": [],
+    "losses": [
+      {
+        "code": "EFT_IDENTITIES",
+        "message": "Native fit/item identities are new deterministic import identities; original identities are absent.",
+        "line": null,
+        "fieldPath": "/id"
+      },
+      {
+        "code": "EFT_SKILLS",
+        "message": "No skill snapshot: explicit untrained policy and empty skills. Select a pilot before evaluating skill-valid fitting.",
+        "line": null,
+        "fieldPath": "/skills"
+      },
+      {
+        "code": "EFT_MODULE_STATE",
+        "message": "Installed modules are online unless /offline, inactive and not overheated. EFT does not encode activation or heat.",
+        "line": null,
+        "fieldPath": "/items"
+      },
+      {
+        "code": "EFT_INVENTORY_STATE",
+        "message": "Loaded magazine quantities and mounted crystal identity/wear are unknown; they are not filled or made pristine.",
+        "line": null,
+        "fieldPath": "/inventory"
+      },
+      {
+        "code": "EFT_DEPLOYMENT",
+        "message": "Drones and fighters are stored, not deployed. Fighter members are grouped by native maximum size; original squadron/tube identities are absent.",
+        "line": null,
+        "fieldPath": "/fighters"
+      },
+      {
+        "code": "EFT_BOOSTER_STATE",
+        "message": "Boosters are static selections with no selected side effects, not authenticated consumption outcomes.",
+        "line": null,
+        "fieldPath": "/boosters"
+      },
+      {
+        "code": "EFT_CONTEXT",
+        "message": "Tactical mode, notes, tags, folder, metric/target context, prices, pilot provenance and random receipts are absent.",
+        "line": null,
+        "fieldPath": null
+      }
+    ],
+    "ruleVersion": "eft-text-v2",
+    "state": "converted",
+    "scope": "text_translation_not_fitting_validity_or_lossless_native_document"
+  },
+  "blocker": "Frozen importer projects recorded cargo drones into the dedicated drone bay"
+}
