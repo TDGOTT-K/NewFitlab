@@ -5,7 +5,7 @@ using NEngine.Data;
 namespace NEngine.Dogma.Fit;
 
 /// <summary>Explicit SDE rack declarations shared by EFT import and physical module admission.</summary>
-internal static class FitModuleRacks
+public static class FitModuleRacks
 {
     /// <summary>
     /// SDE 3503375 slot effects declare the rack independently of category, name, skills and state.
@@ -28,7 +28,7 @@ internal static class FitModuleRacks
     /// and hardpoints, so a later valid occupant remains eligible and no rejected charge is instantiated.
     /// Capacity, hull and rig diagnostics remain separate decisions.
     /// </summary>
-    public static bool Admit(StaticData data, FitModule module, string path, List<FitIssue> issues)
+    internal static bool Admit(StaticData data, FitModule module, string path, List<FitIssue> issues)
     {
         if (module.TypeId < 0) return true;
         var declared = Declared(data, data.Type(module.TypeId));

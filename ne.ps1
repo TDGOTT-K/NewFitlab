@@ -77,6 +77,14 @@ try {
         --filter 'FullyQualifiedName~KernelApi' -p:RestoreLockedMode=true -p:UseSharedCompilation=false
     }
     'demo' { & $exe run --project src/NEngine.Cli -c Release --no-build -- foundation-demo }
+    'serve' {
+      if ($Rest.Count -ne 1 -or $Rest[0] -ne '--stdio') { throw 'Usage: ./ne.ps1 serve --stdio' }
+      # Build diagnostics belong on stderr; stdout is exclusively newline-delimited JSON-RPC.
+      & $exe build src/NEngine.Cli -c Release -m:1 --nologo -v:minimal `
+        -p:RestoreLockedMode=true -p:UseSharedCompilation=false | ForEach-Object { [Console]::Error.WriteLine($_) }
+      if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      & $exe src/NEngine.Cli/bin/Release/net10.0/NEngine.Cli.dll serve --stdio
+    }
     'bench' {
       if ($Rest.Count -gt 1 -or ($Rest.Count -eq 1 -and $Rest[0] -ne '--smoke')) {
         throw 'Usage: ./ne.ps1 bench [--smoke]'

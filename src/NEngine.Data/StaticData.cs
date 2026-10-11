@@ -30,6 +30,7 @@ public sealed class StaticData
     public int Build => t.Build;
     public string SourceSha256 => t.SourceSha256;
     public ReadOnlySpan<TypeRow> Types => t.Types;
+    public ReadOnlySpan<GroupRow> Groups => t.Groups;
     public ReadOnlySpan<EffectDef> Effects => t.Effects;
     public ReadOnlySpan<AttributeDef> Attributes => t.Attributes;
 
