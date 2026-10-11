@@ -30,6 +30,24 @@ public sealed class StationCombatTests
         session.World.AdvanceTo(time + 1);
     }
 
+    private static StationEventBatch Drain(StationCombatSession session)
+    {
+        var batch = session.DrainEvents();
+        Assert.All(batch.Lifecycle, fact =>
+        {
+            var raw = Assert.Single(batch.Events, e => e.Sequence == fact.Seq);
+            Assert.Equal((int)Enum.Parse<EveEvent>(fact.GetType().Name), raw.Code);
+            Assert.Equal(StationFactory.Module, raw.Module);
+            Assert.Equal(raw.TimeUs, fact.TimeUs);
+            Assert.Equal(session.Partition.Global(raw.Source), fact.SourceId);
+            Assert.Equal(raw.Source, raw.Target);
+            Assert.Equal(EntityId.None, raw.Subject);
+            Assert.Equal(session.Station, fact.TargetId);
+            Assert.Null(fact.Module);
+        });
+        return batch;
+    }
+
     [Fact]
     public void Rule_case_passes_without_an_oracle_and_cannot_pass_with_changed_commands_or_duration()
     {
@@ -49,6 +67,7 @@ public sealed class StationCombatTests
     [InlineData(0)]
     [InlineData(2_000_001)]
     [InlineData(5_000_001)]
+    [InlineData(10_000_001)]
     public void World_jobs_kernel_timers_inventory_and_queued_commands_restore_into_same_and_fresh_sessions(long at)
     {
         var session = new StationCombatSession(Scenario);
@@ -61,18 +80,40 @@ public sealed class StationCombatTests
         else Assert.Equal(CommandResult.Queued, session.Submit(0, StationCommand.Dock));
         var snapshot = session.World.Capture();
         var before = session.World.StateHash();
-        session.World.AdvanceTo(6_000_000);
+        Send(session, 10_000_001, StationCommand.Undock);
         var hash = session.World.StateHash();
-        var events = session.Kernel.DrainEvents();
+        var events = Drain(session);
+        Assert.Equal(hash, session.World.StateHash());
         var fresh = new StationCombatSession(new CombatSession(session.Definition, session.Kernel.Definition));
         foreach (var replay in new[] { session, fresh })
         {
             replay.World.Restore(snapshot);
             Assert.Equal(before, replay.World.StateHash());
-            replay.World.AdvanceTo(6_000_000);
+            Send(replay, 10_000_001, StationCommand.Undock);
             Assert.Equal(hash, replay.World.StateHash());
-            Assert.Equal(events, replay.Kernel.DrainEvents());
+            var actual = Drain(replay);
+            Assert.Equal(events.Events, actual.Events);
+            Assert.Equal(events.Lifecycle, actual.Lifecycle);
+            Assert.Empty(replay.DrainEvents().Lifecycle);
         }
+    }
+
+    [Fact]
+    public void Typed_facts_distinguish_ships_and_each_actual_completed_transfer()
+    {
+        var session = new StationCombatSession(Scenario with { Ships = [Scenario.Ships[0],
+            Scenario.Ships[0] with { Id = "second" }] });
+        for (var s = 0; s < 2; s++)
+            Assert.Equal(CommandResult.Queued, session.Submit(s, StationCommand.Dock));
+        session.World.AdvanceTo(1);
+        for (var s = 0; s < 2; s++)
+            Assert.Equal(CommandResult.Queued, session.Submit(s, StationCommand.Resupply, 17 + s));
+        session.World.AdvanceTo(5_000_002);
+        var events = Drain(session);
+        Assert.Equal(new[] { session.Ships[0], session.Ships[1], session.Ships[0], session.Ships[1] },
+            events.Lifecycle.Select(e => e.SourceId));
+        Assert.Equal(new long[] { 17, 18 }, events.Lifecycle.OfType<StationResupplied>().Select(e => e.Quantity));
+        Assert.Equal(new long[] { 1, 1, 5_000_002, 5_000_002 }, events.Lifecycle.Select(e => e.TimeUs));
     }
 
     [Fact]
@@ -82,9 +123,11 @@ public sealed class StationCombatTests
         var ship = session.Definition.Ship(0);
         Assert.Equal(CommandResult.NotController, session.Partition.Submit(
             new(new(2), session.Ships[0], (int)StationCommand.Dock, session.Station)));
+        Assert.Equal(CommandResult.Queued, session.Submit(0, StationCommand.Undock));
         Send(session, 0, StationCommand.Resupply, 100);
         Assert.Equal(StationFailure.NotDocked, session.State.Read(ship).Failure);
         Send(session, 1, StationCommand.Dock);
+        Assert.Equal(CommandResult.Queued, session.Submit(0, StationCommand.Dock));
         Assert.Equal(CommandResult.Queued, session.Submit(0, StationCommand.Resupply, 100_000_000));
         Assert.Equal(CommandResult.Queued, session.Submit(0, StationCommand.Resupply, 100_000_000));
         session.World.AdvanceTo(3);
@@ -96,7 +139,13 @@ public sealed class StationCombatTests
         Assert.Equal(StationFailure.Full, session.State.Read(ship).Failure);
         session.World.AdvanceTo(11_000_000);
         Assert.Equal(capacity, session.Partition.Inventory.Quantity(session.Ships[0], 185));
-        Assert.Single(session.Kernel.DrainEvents(), e => e.Code == (int)EveEvent.StationResupplied);
+        var events = Drain(session);
+        Assert.Equal(new[] { "docked", "resupplied" }, events.Lifecycle.Select(e => e.Kind));
+        var completed = Assert.IsType<StationResupplied>(events.Lifecycle[1]);
+        Assert.Equal((5_000_003L, session.Ships[0], 185, capacity - 10),
+            (completed.TimeUs, completed.SourceId, completed.ChargeTypeId, completed.Quantity));
+        Assert.Equal(2, events.Events.Count(e => e.Code == (int)EveEvent.CommandAccepted));
+        Assert.Equal(5, events.Events.Count(e => e.Code == (int)EveEvent.CommandRejected));
     }
 
     [Fact]
@@ -114,6 +163,17 @@ public sealed class StationCombatTests
         Assert.False(session.State.Read(session.Definition.Ship(0)).Docked);
         Send(session, 30_000_002, StationCommand.Dock);
         Assert.True(session.State.Read(session.Definition.Ship(0)).Docked);
+        var events = Drain(session);
+        Assert.Equal(new[] { "docked", "resupplied", "undocked", "docked" },
+            events.Lifecycle.Select(e => e.Kind));
+        Assert.Equal(new long[] { 1, 20_000_002, 20_000_003, 30_000_003 },
+            events.Lifecycle.Select(e => e.TimeUs));
+        Assert.All(events.Lifecycle, e => Assert.Equal(session.Ships[0], e.SourceId));
+        var completed = Assert.IsType<StationResupplied>(events.Lifecycle[1]);
+        Assert.Equal((185, 100L), (completed.ChargeTypeId, completed.Quantity));
+        Assert.Equal(100, Assert.Single(events.Events, e => e.Code == (int)EveEvent.StationResupplied).Value);
+        Assert.Equal(4, events.Events.Count(e => e.Code == (int)EveEvent.CommandAccepted));
+        Assert.Single(events.Events, e => e.Code == (int)EveEvent.CommandRejected);
     }
 
     [Theory]
@@ -183,6 +243,7 @@ public sealed class StationCombatTests
         var changed = new StationCombatSession(Scenario with { Ships = [baseline with {
             CapacitorCapacity = 1e9, SignatureRadius = 1e9, Shield = new(1e9, 0, new(0, 0, 0, 0)) }] });
         Assert.Equal(new StationCombatSession(Scenario).World.StateHash(), changed.World.StateHash());
+        Assert.Empty(Drain(session).Lifecycle);
     }
 
     [Fact]
