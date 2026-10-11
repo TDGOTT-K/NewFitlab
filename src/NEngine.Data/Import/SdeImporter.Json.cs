@@ -35,6 +35,19 @@ public static partial class SdeImporter
         return v.ValueKind == JsonValueKind.String ? v.GetString()! : v.GetProperty("en").GetString()!;
     }
 
+    private static void AddLocalized(JsonElement r, string field, SdeNameKind kind,
+        NameBuffer names, List<LocalizedNameRow> rows)
+    {
+        if (!r.TryGetProperty(field, out var text)) return;
+        foreach (var language in Enum.GetValues<SdeLanguage>())
+        {
+            var key = language.ToString().ToLowerInvariant();
+            if (!text.TryGetProperty(key, out var value)) continue;
+            var (start, length) = names.Add(value.GetString()!);
+            rows.Add(new(kind, Id(r), language, start, length));
+        }
+    }
+
     private static Modifier ParseModifier(int effectId, JsonElement m)
     {
         var func = m.GetProperty("func").GetString() switch

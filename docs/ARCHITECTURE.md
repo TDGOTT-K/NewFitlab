@@ -316,7 +316,8 @@ CPU 与安全：
 
 Host 的机器可读 JSON Schema 位于 `src/NEngine.Host/Fitting/fit-eval-v1.schema.json`，
 使用 JSON Schema 2020-12；`$defs/request` / `$defs/response` 是 `fit.evaluate` 的参数与结果，
-不含 JSON-RPC 外壳。这是独立于 Dogma 内部类型的 UI 契约，不影响 Kernel API。
+不含 JSON-RPC 外壳；`catalogSearchRequest` / `catalogTypeRequest` / `catalogPage` / `catalogTypeInfo`
+定义对应目录参数与结果。这是独立于 Dogma 内部类型的 UI 契约，不影响 Kernel API。
 
 启动：`./ne.ps1 serve --stdio`（或已构建的 `NEngine.Cli serve --stdio`）。
 仅 stdio，无网络端口。UTF-8，每行一个 JSON-RPC 2.0 消息；stdout 只写响应，构建诊断走 stderr。
@@ -328,20 +329,29 @@ EOF 正常退出；通知不响应；非空 batch 在一行内处理，全部为
 |---|---|---|
 | `fit.evaluate` | 下述完整配装对象 | 下述属性、统计量、问题和版本 |
 | `catalog.search` | `query=""`, `prefix=true`, 可选 `groupId` / `categoryId`, `publishedOnly=true`, `offset=0`, `limit=50` | `{total,offset,types:[TypeSummary]}` |
-| `catalog.type` | `typeId` | `{type:TypeSummary,groupName,rack,attributes,requiredSkills}` |
+| `catalog.type` | `typeId` | `{type:TypeSummary,groupName,rack,attributes,requiredSkills,attributeInfo}` |
 | `catalog.charges` | `moduleTypeId`, `publishedOnly=true`, `offset=0`, `limit=50` | 同 search 的分页形状 |
 | `engine.info` | 省略或 `{}` | `{schemaVersion,engineVersion,dataBuild,dataSourceSha256,unsupported,categories}` |
 
-`TypeSummary` 为 `{typeId,name,groupId,categoryId,published}`。搜索忽略大小写，默认前缀匹配，
+`TypeSummary` 为 `{typeId,name,groupId,categoryId,published,names,groupNames,categoryNames}`。
+#379 的 additive v1 决定保留 `schemaVersion="fit-eval-v1"` 与所有既有字段；新增字段不替换英文
+`name` / `groupName` 或原生数值。三个语言映射分别来自 SDE types/groups/categories 的 `name`，
+仅含官方 `en/zh/ja/de/ru/fr`，文本原样保留；缺语言就省略键，不跨语言回退，不合成 zh-TW。
+没有 `locale` 参数，全部六种语言一并返回；GUI 可自行用 OpenCC 从 zh 转换繁体。
+搜索只匹配类型的 `names` 中所有语言（不匹配组或分类名），忽略大小写，默认前缀匹配，
 `prefix=false` 为子串匹配；按英文名称（忽略大小写）、typeId 排序。分页 limit 为 1–500，
 offset 非负，total 是分页前数量。空搜索可以枚举；默认只返回已发布类型。
 `catalog.type` 可按 ID 查看未发布类型；rack 为 low/med/high/rig/sub，SDE 无槽位标记时为 null。
-attributes 是类型原生属性（原生单位），requiredSkills 为直接 SDE `{skillTypeId,level}` 数组，
+attributes 仍是属性 ID → 原生数值（原生单位），新增同键集的 `attributeInfo` 为属性 ID →
+`{name,displayName,unitId,unit}`：name 是 dogma 内部名，displayName 是 SDE dogmaAttributes.displayName
+的上述六语言映射；unitId 未声明时为 null，unit 同为 null，否则为 `{displayName}`，
+取 SDE dogmaUnits.displayName。缺显示名的映射为 `{}`，不以内部名、英文或单位名补齐。
+requiredSkills 为直接 SDE `{skillTypeId,level}` 数组，
 不推断间接需求。charges 只列出 category 8 且符合显式 chargeGroup1..5 的类型，
 双方声明 chargeSize 时要求相同。无 chargeGroup 声明返回空列表，不把未知兼容当成支持；
 这与 Dogma 的有界不匹配检查共享声明读取，不增加容量等规则。
 categories 为 `{categoryId,groups:[{groupId,name,published}]}`，按分类、组 ID 排序，含未发布组；
-现有二进制库没有分类名，故仅返回分类 ID，不编造名称。
+此既有 engine.info 树仍仅返回分类 ID；本次分类语言映射在 TypeSummary.categoryNames 返回。
 
 完整配装参数示例（裸 Rifter、技能默认 5）：
 

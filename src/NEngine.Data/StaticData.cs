@@ -7,7 +7,7 @@ namespace NEngine.Data;
 
 /// <summary>Read-only SDE tables. Load once per process and share; every lookup is allocation-free
 /// except the name index, which is built on first use.</summary>
-public sealed class StaticData
+public sealed partial class StaticData
 {
     private readonly StaticTables t;
     private readonly int[] typeIndex, attributeIndex, effectIndex;

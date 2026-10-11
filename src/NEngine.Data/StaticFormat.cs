@@ -9,7 +9,7 @@ namespace NEngine.Data;
 /// <summary>Binary layout: magic, version, build, source sha256, then each table as (count, raw rows).</summary>
 internal static class StaticFormat
 {
-    public const int Version = 1;
+    public const int Version = 2;
     private const uint Magic = 0x4453464E; // "NFSD"
 
     public static void Write(StaticTables t, Stream stream)
@@ -31,6 +31,7 @@ internal static class StaticFormat
         Table(w, t.MutaRanges);
         Table(w, t.MutaMappings);
         Table(w, t.Names);
+        Table(w, t.LocalizedNames);
     }
 
     public static StaticTables Read(ReadOnlySpan<byte> bytes)
@@ -48,6 +49,7 @@ internal static class StaticFormat
             Groups = r.Table<GroupRow>(), Attributes = r.Table<AttributeDef>(), Effects = r.Table<EffectDef>(),
             Modifiers = r.Table<Modifier>(), Mutaplasmids = r.Table<MutaplasmidRow>(),
             MutaRanges = r.Table<MutaRange>(), MutaMappings = r.Table<MutaMapping>(), Names = r.Table<byte>(),
+            LocalizedNames = r.Table<LocalizedNameRow>(),
         };
     }
 

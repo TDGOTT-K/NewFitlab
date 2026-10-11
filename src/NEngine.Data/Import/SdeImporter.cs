@@ -31,7 +31,11 @@ public static partial class SdeImporter
     internal static StaticTables Build(ZipArchive zip, int build, string sha)
     {
         var names = new NameBuffer();
+        var localized = new List<LocalizedNameRow>();
         var categories = Rows(zip, "categories").ToDictionary(r => Id(r), r => r);
+        foreach (var r in categories.Values) AddLocalized(r, "name", SdeNameKind.Category, names, localized);
+        foreach (var r in Rows(zip, "dogmaUnits"))
+            AddLocalized(r, "displayName", SdeNameKind.Unit, names, localized);
         var groups = new List<GroupRow>();
         var groupCategory = new Dictionary<int, int>();
         foreach (var r in Rows(zip, "groups").OrderBy(Id))
@@ -41,6 +45,7 @@ public static partial class SdeImporter
             var (start, length) = names.Add(English(r, "name"));
             groups.Add(new(Id(r), category, Bool(r, "published"), start, length));
             groupCategory.Add(Id(r), category);
+            AddLocalized(r, "name", SdeNameKind.Group, names, localized);
         }
 
         var attributes = new List<AttributeDef>();
@@ -52,6 +57,7 @@ public static partial class SdeImporter
             attributes.Add(new(Id(r), Double(r, "defaultValue"), Bool(r, "stackable"), Bool(r, "highIsGood"),
                 Int(r, "unitID"), Int(r, "minAttributeID"), Int(r, "maxAttributeID"), start, length));
             RecordSkillPair(skillPairs, name, Id(r));
+            AddLocalized(r, "displayName", SdeNameKind.Attribute, names, localized);
         }
 
         var modifiers = new List<Modifier>();
@@ -107,6 +113,7 @@ public static partial class SdeImporter
             var (nameStart, nameLength) = names.Add(English(r, "name"));
             types.Add(new(id, group, category, Bool(r, "published"), attributeStart, values.Count,
                 effectStart, flags.Count, skillStart, skills.Count - skillStart, nameStart, nameLength));
+            AddLocalized(r, "name", SdeNameKind.Type, names, localized);
         }
 
         var (mutas, ranges, maps) = Mutaplasmids(zip);
@@ -116,6 +123,7 @@ public static partial class SdeImporter
             TypeEffects = [.. typeEffects], Skills = [.. skills], Groups = [.. groups], Attributes = [.. attributes],
             Effects = [.. effects], Modifiers = [.. modifiers], Mutaplasmids = mutas, MutaRanges = ranges,
             MutaMappings = maps, Names = names.ToArray(),
+            LocalizedNames = localized.OrderBy(n => n.Kind).ThenBy(n => n.Id).ThenBy(n => n.Language).ToArray(),
         };
     }
 
