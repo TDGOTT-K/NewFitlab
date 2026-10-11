@@ -44,6 +44,8 @@ try {
       # Everything that does not need the local frozen oracle (projects that reference NEngineOracleDir).
       & python tools/check_source.py
       if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      & python tools/catalog_golden.py
+      if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       if (!$Results) { $Results=Join-Path $PSScriptRoot ("artifacts/tests/"+[guid]::NewGuid().ToString('N')) }
       $projects=([xml](Get-Content NEngine.slnx)).SelectNodes('//Project') | ForEach-Object { $_.Path } |
         Where-Object { !(Select-String -LiteralPath $_ -Pattern 'NEngineOracleDir' -Quiet) }
