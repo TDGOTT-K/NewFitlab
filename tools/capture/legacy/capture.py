@@ -6,7 +6,6 @@ Builds the frozen commit in the legacy repository's ignored artifacts directory.
 Raw CLI outputs and failures remain in the printed artifacts directory; failed cases have no reference.
 --reuse-capture reuses verified raw outputs from a previous run, retrying missing CLI results.
 """
-
 import argparse
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -18,6 +17,9 @@ from pathlib import Path
 import subprocess
 import tarfile
 import tempfile
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import holds
 spec = importlib.util.spec_from_file_location("legacy_modes", Path(__file__).with_name("modes.py"))
 modes = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(modes)
@@ -64,7 +66,6 @@ def run(command, cwd, env=None):
         message = (result.stderr + result.stdout).decode("utf-8-sig", "replace").strip()
         raise RuntimeError(message)
     return result.stdout.decode("utf-8-sig")
-
 def build(args, dotnet, env, work):
     commit = args.commit or FROZEN_COMMIT
     commit = run(["git", "rev-parse", f"{commit}^{{commit}}"], args.legacy_root).strip()
@@ -86,7 +87,6 @@ def build(args, dotnet, env, work):
                "-p:UseSharedCompilation=false", "-nr:false"], args.legacy_root, env)
     (work / "build.log").write_text(log, encoding="utf-8")
     return output / "bin/NEngine.Cli/release/NEngine.Cli.dll", commit
-
 def tables(data):
     # Used only to identify paths and enumerate all *published* skills, never to calculate values.
     def load(name):
@@ -141,7 +141,6 @@ def paths(fit, racks):
     if fit["fighters"]:
         raise ValueError("FIGHTER_PATH_UNDEFINED: README does not define fighter paths")
     return result, module_paths
-
 def capture(case_path, args, cli, dotnet, env, work, generator, source_tables):
     case = read(case_path)
     profiles.validate_case(case, case_path)
@@ -149,7 +148,6 @@ def capture(case_path, args, cli, dotnet, env, work, generator, source_tables):
     directory.mkdir()
     text = directory / "source.eft"
     text.write_text(case["eft"], encoding="utf-8")
-
     def command(name, *options, capture_name=None):
         output = directory / ((capture_name or name) + ".json")
         if args.reuse_capture:
@@ -166,7 +164,6 @@ def capture(case_path, args, cli, dotnet, env, work, generator, source_tables):
         run([str(dotnet), str(cli), name, "--data", str(args.data), *map(str, options),
              "--out", str(output)], args.legacy_root, env)
         return read(output)
-
     imported = command("sde-eft-import", "--id", case["id"], "--text", text)
     if imported["state"] != "converted" or not imported.get("fit"):
         raise ValueError("EFT_REJECTED: " + json.dumps(imported["issues"], ensure_ascii=False))
@@ -226,7 +223,8 @@ def capture(case_path, args, cli, dotnet, env, work, generator, source_tables):
         values[attr] = value
     if any(not values for values in items.values()):
         raise ValueError("ITEM_ATTRIBUTES_MISSING: expected item has no evaluated attributes")
-    stats = {}
+    stats = holds.legacy_stats(analysis, fit["shipTypeId"], args.data, args.hold_definitions) \
+        if args.holds and categories[fit["shipTypeId"]] == 6 else {}
     if args.cargo_capacity:
         cargo = analysis["metricReadouts"]["readings"]["resources.cargo.capacity"]
         if cargo["state"] != "available":
@@ -342,6 +340,7 @@ def main():
     parser.add_argument("--case", action="append", help="Case id without .json; repeat for a targeted batch")
     parser.add_argument("--warp-speed", action="store_true", help="Capture fitted maximumWarpAuPerSecond")
     parser.add_argument("--cargo-capacity", action="store_true", help="Capture fitted ordinary hold capacity in m3")
+    parser.add_argument("--holds", action="store_true", help="Capture fitted specialized total capacities in m3")
     parser.add_argument("--lock-times", action="store_true", help="Capture actual frozen TargetLocking.Duration")
     parser.add_argument("--defense-mode", action="store_true", help="Select each tactical hull's real Defense Mode")
     parser.add_argument("--workers", type=int, default=4)
@@ -356,6 +355,7 @@ def main():
         parser.error("--cli requires --commit; --workers must be positive")
     args.legacy_root = args.legacy_root.resolve()
     args.data = (args.data or args.legacy_root / "artifacts/sde-mutation-index-002").resolve()
+    args.hold_definitions = holds.definitions(args.data) if args.holds else {}
     args.tactical_modes = defense_modes(args.data) if args.defense_mode else {}
     args.output = args.output.resolve()
     args.output.mkdir(parents=True, exist_ok=True)

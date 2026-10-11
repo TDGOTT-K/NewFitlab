@@ -1,0 +1,6 @@
+{
+  "id": "hold-retriever-skills-iii",
+  "source": "issue #321 specialized holds, Mining Barge III bonus control",
+  "eft": "[Retriever, Specialized holds skills III]",
+  "skills": { "default": 5, "levels": { "17940": 3 } }
+}

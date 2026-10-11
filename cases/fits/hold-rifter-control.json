@@ -1,0 +1,6 @@
+{
+  "id": "hold-rifter-control",
+  "source": "issue #321 no specialized holds, ordinary cargo rig and drone bay negative control",
+  "eft": "[Rifter, Specialized holds negative control]\nSmall Cargohold Optimization I",
+  "skills": "all5"
+}

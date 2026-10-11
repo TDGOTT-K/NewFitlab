@@ -19,6 +19,8 @@ from damage import damage_stats, total_exclusions
 from repair import repair_stats
 import mutations
 from eft_cargo import cargo_lines
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import holds
 spec = importlib.util.spec_from_file_location("pyfa_locking", Path(__file__).with_name("locking.py"))
 locking = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(locking)
@@ -26,7 +28,6 @@ spec.loader.exec_module(locking)
 ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_PYFA = ROOT / ".tools/Pyfa-2.68.0"
 DB = ROOT / ".tools/pyfa-venv/eve.db"
-
 
 def bootstrap(source, build, sde):
     version = (source / "version.yml").read_text(encoding="utf-8").strip().split()[-1]
@@ -97,7 +98,6 @@ def parse_fit(case, sde=DEFAULT_SDE):
         raise ValueError("Invalid EFT header")
 
     input_types = {}
-
     def item(name):
         # Bypass the name cache: its abyssal object may have been expunged and merged by a preceding fit.
         result = eos.db.getItem(name.strip(), useCache=False)
@@ -225,13 +225,11 @@ def parse_fit(case, sde=DEFAULT_SDE):
         raise ValueError("Drone request exceeds final active count or bandwidth; cannot capture a legal total")
     return fit, paths, input_types
 
-
 def export_attrs(values, ids):
     # ModifiedAttributeDict.__iter__ includes original and modified, but misses intermediary keys.
     names = set(values) | set(values._ModifiedAttributeDict__intermediary)
     return {str(ids[name]): float(values[name]) for name in sorted(names, key=lambda n: ids.get(n, -1))
             if name in ids and values[name] is not None}
-
 
 def stats(fit):
     get = fit.ship.getModifiedItemAttr
@@ -268,7 +266,6 @@ def stats(fit):
     fit.damagePattern = DamagePattern.getBuiltinById(-1)
     return {key: float(value) for key, value in result.items() if value is not None}
 
-
 def mismatch(input_types, sde, known, defaults):
     result = []
     for tid, base in sorted(input_types.items()):
@@ -284,7 +281,6 @@ def mismatch(input_types, sde, known, defaults):
                 result.append({"type": tid, "attribute": aid, "pyfa": x, "sde": y})
     return result
 
-
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__)
@@ -292,6 +288,7 @@ def main():
     parser.add_argument("--sde", type=Path, default=Path(DEFAULT_SDE))
     parser.add_argument("--warp-speed", action="store_true", help="Capture Fit.warpSpeed in AU/s")
     parser.add_argument("--cargo-capacity", action="store_true", help="Capture fitted ordinary hold capacity in m3")
+    parser.add_argument("--holds", action="store_true", help="Capture fitted specialized total capacities in m3")
     parser.add_argument("--lock-times", action="store_true", help="Capture genuine fixed-signature lock times")
     parser.add_argument("--include-mode", action="store_true", help="Capture Pyfa's actual default tactical mode")
     parser.add_argument("--preserve-stats-from", type=Path,
@@ -317,6 +314,7 @@ def main():
     ids = {a.name: a.ID for a in definitions}
     pyfa_defaults = {a.ID: a.defaultValue for a in definitions}
     sde, known = load_sde(args.sde)
+    hold_definitions = holds.definitions(args.sde) if args.holds else {}
     with zipfile.ZipFile(args.sde) as archive:
         sde_defaults = {r["_key"]: r.get("defaultValue")
                         for r in map(json.loads, archive.open("dogmaAttributes.jsonl"))}
@@ -343,6 +341,8 @@ def main():
                 derived["warp.speed_au_s"] = float(fit.warpSpeed)
             if args.cargo_capacity:
                 derived["cargo.capacity_m3"] = float(fit.ship.getModifiedItemAttr("capacity"))
+            if args.holds:
+                derived.update(holds.pyfa_stats(fit, hold_definitions))
             if args.lock_times:
                 derived.update(locking.lock_times(fit))
             repair, repair_excluded = repair_stats(fit)
