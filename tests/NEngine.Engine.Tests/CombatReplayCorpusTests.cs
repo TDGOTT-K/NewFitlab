@@ -145,7 +145,8 @@ public sealed class CombatReplayCorpusTests
     {
         using var file = new ReplayTestFile();
         session.Export(file.Path);
-        Assert.Equal(0, ReplayTestFile.Cli(file.Path).ExitCode);
+        var result = ReplayTestFile.Cli(file.Path);
+        Assert.True(result.ExitCode == 0, result.Output);
     }
 
 }
