@@ -227,6 +227,15 @@ public sealed class CombatReplaySession
 
     public void Cancel() => Volatile.Write(ref canceled, 1);
 
+    // The verifier owns this fresh session and supplies only recorded commands; no input scheduling.
+    internal ReplayFrame ReplayRecordedTick(int tick, IReadOnlyList<RecordedCommand> commands)
+    {
+        foreach (var command in commands) runtime.Submit(command);
+        runtime.World.AdvanceTo(tick * CombatRuleSet.TickUs);
+        var outcomes = runtime.DrainCommands();
+        return projection.Frame(tick, runtime.Kernel.DrainEvents(), outcomes.Commands, outcomes.Rejections);
+    }
+
     public object Observe(string owner)
     {
         lock (gate)

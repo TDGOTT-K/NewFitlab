@@ -26,6 +26,9 @@ public sealed class ReplayVerifierTests
         retarget.Apply("target", 1, "red", [new("a", "activate", "high:0", "c")]);
         retarget.Apply("reject", 2, "blue", [new("a", "activate", "high:0", "b")]);
         retarget.Step("second", 3, 3);
+        Assert.Equal("c", retarget.Frames(3, 3).Frames[0].Entities.Single(e => e.Id == "a").Modules[0].TargetId);
+        Assert.Contains(retarget.Frames(3, 3).Frames[0].Events,
+            e => e.Kind == "commandApplied" && e.SourceId == "a" && e.TargetId == "c");
         Assert.Contains(retarget.Frames(3, 3).Frames[0].Events, e => e.Kind == "commandRejected");
         retarget.Export(b.Path);
         Assert.True(ReplayVerifier.Verify(Shared.Data, b.Path).Valid);
@@ -118,6 +121,41 @@ public sealed class ReplayVerifierTests
     }
 
     [Fact]
+    public void Normalized_initial_state_is_readmitted_and_setup_source_is_never_executed()
+    {
+        using var file = Export(Guns()); var lines = file.Read();
+        Assert.Null(lines[0]["input"]!["setup"]);
+        Assert.Equal(64, lines[0]["manifest"]!["setupSourceHash"]!.GetValue<string>().Length);
+        lines[0]["input"]!["setup"] = "while (true) {}";
+        file.Write(lines);
+        var result = ReplayVerifier.Verify(Shared.Data, file.Path);
+        Assert.False(result.Valid); Assert.Equal("header.input.setup", result.Path);
+        lines[0]["input"]!.AsObject().Remove("setup");
+        lines[0]["initialState"]!["ships"]![0]!["fractions"]!["shield"] = -1;
+        file.Write(lines);
+        Assert.False(ReplayVerifier.Verify(Shared.Data, file.Path).Valid);
+    }
+
+    [Theory]
+    [InlineData("input", "header", "header.input")]
+    [InlineData("ship", "header", "header.input.ships[0]")]
+    [InlineData("initialState", "header", "header.initialState")]
+    [InlineData("initialShip", "header", "header.initialState.ships[0]")]
+    [InlineData("command", "1", "record.commands[0]")]
+    public void Null_admission_objects_are_reported_as_replay_errors(string field, string tick, string path)
+    {
+        using var file = Export(Guns()); var lines = file.Read();
+        if (field == "input") lines[0]["input"] = null;
+        if (field == "ship") lines[0]["input"]!["ships"]![0] = null;
+        if (field == "initialState") lines[0]["initialState"] = null;
+        if (field == "initialShip") lines[0]["initialState"]!["ships"]![0] = null;
+        if (field == "command") lines[2]["record"]!["commands"]![0] = null;
+        file.Write(lines);
+        var result = ReplayVerifier.Verify(Shared.Data, file.Path);
+        Assert.False(result.Valid); Assert.Equal(tick, result.Tick); Assert.Equal(path, result.Path);
+    }
+
+    [Fact]
     public void Recorded_commands_are_consumed_once_and_number_spelling_is_canonical()
     {
         using var file = Export(Guns()); var lines = file.Read();
@@ -130,6 +168,11 @@ public sealed class ReplayVerifierTests
         Assert.True(ReplayVerifier.Verify(Shared.Data, file.Path).Valid);
         Assert.Equal(ReplayJson.Bytes(JsonNode.Parse("{\"x\":1.0,\"y\":1e-7}")),
             ReplayJson.Bytes(JsonNode.Parse("{\"y\":0.0000001,\"x\":1}")));
+        Assert.Equal(ReplayJson.Bytes(JsonNode.Parse("1e17")), ReplayJson.Bytes(JsonNode.Parse("100000000000000000")));
+        Assert.Equal("18446744073709551615", System.Text.Encoding.UTF8.GetString(ReplayJson.Bytes(ulong.MaxValue)));
+        using var largeSeed = Export(Guns() with { Seed = ulong.MaxValue });
+        Assert.Equal(ulong.MaxValue, largeSeed.Read()[0]["manifest"]!["seed"]!.GetValue<ulong>());
+        Assert.True(ReplayVerifier.Verify(Shared.Data, largeSeed.Path).Valid);
     }
 
     internal static ScenarioInput Guns()
@@ -137,10 +180,11 @@ public sealed class ReplayVerifierTests
         var fit = CombatReplaySessionTests.Fit("[Rifter, gun]\n\n\n200mm AutoCannon II, EMP S\n", true);
         var target = CombatReplaySessionTests.Fit("[Rifter, target]\n");
         return new(17, 10, [new("red", "Red", "#c44"), new("blue", "Blue", "#44c")],
-            [new("a", "red", "A", fit, Vec3.Zero, Vec3.Zero),
-             new("b", "blue", "B", target, new(1000, 0, 0), Vec3.Zero),
-             new("c", "blue", "C", target, new(1100, 0, 0), Vec3.Zero)],
-            [new(1, "red", new("a", "activate", "high:0", "b"))]);
+            [new("a", "red", "A", fit), new("b", "blue", "B", target), new("c", "blue", "C", target)],
+            [new(1, "red", new("a", "activate", "high:0", "b"))], Setup: """
+                setup.place('b', [1000, 0, 0], [0, 0, 0]); setup.place('c', [1100, 0, 0], [0, 0, 0]);
+                setup.lock('a', 'b'); setup.lock('a', 'c'); setup.setModuleTarget('a', 'high:0', 'b');
+                """);
     }
 
     [Fact]
@@ -149,7 +193,8 @@ public sealed class ReplayVerifierTests
         var input = CombatReplaySessionTests.Webs();
         var ship = input.Ships[0] with
             { Fit = CombatReplaySessionTests.Fit("[Scorpion, burst]\n\nBurst Jammer II\n", true) };
-        input = input with { Ships = [ship, input.Ships[2]], AllowOfflineUnsupported = true };
+        input = input with { Ships = [ship, input.Ships[2]], AllowOfflineUnsupported = true,
+            Setup = "setup.place('c', [5000,0,0], [0,0,0]); setup.lock('a', 'c');" };
         var session = CombatReplaySession.Open(Shared.Data, input);
         var limited = CombatReplaySession.Open(Shared.Data, input,
             new CombatRuleSet(Shared.Data, session.RecordBytes + 10000));
@@ -160,6 +205,33 @@ public sealed class ReplayVerifierTests
         Assert.True(ReplayVerifier.Verify(Shared.Data, file.Path).Valid);
         Assert.False(file.Read()[^1]["completed"]!.GetValue<bool>());
     }
+
+    [Theory]
+    [InlineData("requested")]
+    [InlineData("admitted")]
+    [InlineData("effectId")]
+    [InlineData("reason")]
+    [InlineData("omitted")]
+    public void Downgrade_requests_admitted_state_and_diagnostics_are_independently_verified(string field)
+    {
+        var source = Guns();
+        var ship = source.Ships[0] with
+            { Fit = CombatReplaySessionTests.Fit("[Scorpion, burst]\n\nBurst Jammer II\n", true) };
+        using var file = Export(source with { Ships = [ship, source.Ships[1]], Setup = null,
+            Commands = null, AllowOfflineUnsupported = true });
+        var lines = file.Read();
+        Assert.True(ReplayVerifier.Verify(Shared.Data, file.Path).Valid);
+        if (field == "requested") lines[0]["input"]!["ships"]![0]!["fit"]!["modules"]![0]!["state"] = "offline";
+        if (field == "admitted") lines[0]["initialState"]!["ships"]![0]!["modules"]![0]!["state"] = "active";
+        if (field == "effectId") lines[0]["manifest"]!["degraded"]![0]!["effectId"] = -1;
+        if (field == "reason") lines[0]["manifest"]!["degraded"]![0]!["reason"] = "forged";
+        if (field == "omitted") lines[0]["manifest"]!["degraded"] = new JsonArray();
+        file.Write(lines);
+        var result = ReplayVerifier.Verify(Shared.Data, file.Path);
+        Assert.False(result.Valid); Assert.Equal("header", result.Tick);
+        Assert.StartsWith("header.", result.Path);
+    }
+
     private static ReplayTestFile Export(ScenarioInput input)
     {
         var session = CombatReplaySession.Open(Shared.Data, input);

@@ -21,7 +21,7 @@ public static class ReplayVerifier
             using var gzip = new GZipStream(file, CompressionMode.Decompress);
             using var reader = new StreamReader(gzip, new UTF8Encoding(false, true));
             var header = Read(reader, "header");
-            Fields(header, "header", "type", "manifest", "ruleSet", "input", "bundles");
+            Fields(header, "header", "type", "manifest", "ruleSet", "input", "initialState", "bundles");
             Match("header", header.GetProperty("type"), "header.type");
             var manifest = header.GetProperty("manifest");
             Match(FitEvalContract.EngineVersion, manifest.GetProperty("engineVersion"),
@@ -30,18 +30,25 @@ public static class ReplayVerifier
             var rules = ReplayRuleSet.Load(data, header.GetProperty("ruleSet"),
                 manifest.GetProperty("ruleSetId").GetString()!);
             jsonPath = "header.input";
+            AdmissionJson(header.GetProperty("input"), jsonPath);
+            if (header.GetProperty("input").TryGetProperty("setup", out _)) Fail("header.input.setup");
             var input = header.GetProperty("input").Deserialize<ScenarioInput>(FitEvalContract.Json)!;
             if (input.RuleSetId is not null && input.RuleSetId != rules.Id)
                 throw new ScenarioFault("VERSION_MISMATCH", "header.input.ruleSetId");
             Match(new Dictionary<string, object>(), header.GetProperty("bundles"), "header.bundles");
-            // Reconstruct at the admission boundary, never by reading scheduled commands during ticks.
-            var setup = ScenarioAdmission.Compile(data, rules, input);
-            var runtime = new ReplayWorld(setup);
-            var projection = new ReplayProjection(runtime, setup, rules);
-            Match(projection.Manifest, manifest, "header.manifest");
-            var structure = new ReplayStructure(projection.Manifest);
-            runtime.World.AdvanceTo(0);
-            var frame = projection.Frame(0, runtime.Kernel.DrainEvents(), [], []);
+            jsonPath = "header.initialState";
+            AdmissionJson(header.GetProperty("initialState"), jsonPath);
+            var initial = header.GetProperty("initialState").Deserialize<ReplayInitialState>(FitEvalContract.Json)!;
+            var sourceHash = manifest.GetProperty("setupSourceHash").GetString();
+            if (sourceHash is not null && (sourceHash.Length != 64
+                || sourceHash.Any(c => c is not (>= '0' and <= '9') and not (>= 'a' and <= 'f'))))
+                Fail("header.manifest.setupSourceHash");
+            // Re-admit recorded state without executing setup or scheduled commands.
+            var session = CombatReplaySession.FromInitialState(data, input, initial, sourceHash, rules);
+            Match(session.InitialState, header.GetProperty("initialState"), "header.initialState");
+            Match(session.Manifest, manifest, "header.manifest");
+            var structure = new ReplayStructure(session.Manifest);
+            var frame = session.InitialFrame;
             var tick = 0;
             long sequence = 0;
             var memory = new Dictionary<string, string>(StringComparer.Ordinal);
@@ -65,15 +72,12 @@ public static class ReplayVerifier
                     foreach (var key in new[] { "commands", "scripts", "scriptReplaced" })
                         if (recorded.GetProperty(key).ValueKind != JsonValueKind.Array) Fail("record." + key);
                     UpdateMemory(recorded.GetProperty("scripts"), input, memory);
+                    AdmissionJson(recorded.GetProperty("commands"), "record.commands");
                     var record = line.GetProperty("record").Deserialize<TickRecord>(FitEvalContract.Json)!;
                     if (record.Tick != tick) Fail("record.tick");
                     commands = record.Commands;
                     CheckCommands(commands, input, ref sequence);
-                    foreach (var command in commands) runtime.Submit(command);
-                    runtime.World.AdvanceTo(tick * CombatRuleSet.TickUs);
-                    var outcomes = runtime.DrainCommands();
-                    Match(commands, ReplayComparison.Element(outcomes.Commands), "record.commands");
-                    frame = projection.Frame(tick, runtime.Kernel.DrainEvents(), commands, outcomes.Rejections);
+                    frame = session.ReplayRecordedTick(tick, commands);
                 }
                 var recordedFrame = line.GetProperty("frame");
                 structure.Check(recordedFrame, tick);
@@ -109,7 +113,12 @@ public static class ReplayVerifier
         }
         catch (ScenarioFault e)
         {
-            return new(false, e.Code, location, e.Path);
+            // Admission paths use input item identities; replay errors always identify a JSON location.
+            var path = location == "header" && !e.Path.StartsWith("header", StringComparison.Ordinal)
+                ? e.Path.StartsWith("initialState", StringComparison.Ordinal) ? "header." + e.Path
+                    : jsonPath
+                : e.Path;
+            return new(false, e.Code, location, path);
         }
         catch (JsonException e)
         {
@@ -203,6 +212,22 @@ public static class ReplayVerifier
             var i = 0;
             foreach (var value in element.EnumerateArray()) RejectDuplicates(value, path + "[" + i++ + "]");
         }
+    }
+
+    // Nullable annotations do not cover collection elements during System.Text.Json deserialization.
+    // These typed admission collections have no nullable items; diagnostic payloads remain unrestricted.
+    private static void AdmissionJson(JsonElement element, string path)
+    {
+        if (element.ValueKind == JsonValueKind.Null) Fail(path);
+        if (element.ValueKind == JsonValueKind.Array)
+        {
+            var i = 0;
+            foreach (var item in element.EnumerateArray()) AdmissionJson(item, path + "[" + i++ + "]");
+        }
+        else if (element.ValueKind == JsonValueKind.Object)
+            foreach (var property in element.EnumerateObject())
+                if (property.Value.ValueKind is JsonValueKind.Array or JsonValueKind.Object)
+                    AdmissionJson(property.Value, path + "." + property.Name);
     }
 
     private static void Match<T>(T expected, JsonElement actual, string path, string code = "REPLAY_MISMATCH")

@@ -1,5 +1,5 @@
 using NEngine.Host.CombatReplay;
-using NEngine.Rules.Eve.Combat;
+using System.Text;
 using Xunit;
 
 namespace NEngine.Engine.Tests;
@@ -22,6 +22,7 @@ public sealed class ReplaySizeTests(ITestOutputHelper output)
             "[Rifter, C8 logistics]\n\n\nSmall Remote Shield Booster II\n",
         ];
         var ships = new List<ScenarioShip>();
+        var setup = new StringBuilder();
         var controls = CombatReplaySessionTests.Fit(fits[0]);
         for (var mechanism = 0; mechanism < fits.Length; mechanism++)
         {
@@ -30,15 +31,25 @@ public sealed class ReplaySizeTests(ITestOutputHelper output)
             for (var pair = 0; pair < 5; pair++)
             {
                 var id = "m" + mechanism + "p" + pair;
-                ships.Add(new(id, "red", id, fit, new(pair * 10, 0, 0), Vec3.Zero, Armor: 0.8));
-                ships.Add(new(id + "t", mechanism == 7 ? "red" : "blue", id + "t", controls,
-                    new(1000 + pair * 10, 0, 0), Vec3.Zero, Shield: 0.8));
+                ships.Add(new(id, "red", id, fit));
+                ships.Add(new(id + "t", mechanism == 7 ? "red" : "blue", id + "t", controls));
+                setup.Append($"setup.place('{id}', [{pair * 10},0,0], [0,0,0]);");
+                setup.Append($"setup.place('{id}t', [{1000 + pair * 10},0,0], [0,0,0]);");
+                setup.Append($"setup.setFractions('{id}', {{armor:0.8}});");
+                setup.Append($"setup.setFractions('{id}t', {{shield:0.8}});");
+                if (mechanism is 0 or 5) continue;
+                setup.Append($"setup.lock('{id}', '{id}t');");
+                setup.Append(mechanism == 3 ? $"setup.setDroneTarget('{id}', 'drone:0', '{id}t');"
+                    : $"setup.setModuleTarget('{id}', '{(mechanism == 6 ? "med:0" : "high:0")}', '{id}t');");
             }
         }
         for (var i = 0; i < 20; i++)
-            ships.Add(new("control" + i, "blue", "Recharge", controls, new(i, 1000, 0), Vec3.Zero));
+        {
+            ships.Add(new("control" + i, "blue", "Recharge" + i, controls));
+            setup.Append($"setup.place('control{i}', [{i},1000,0], [0,0,0]);");
+        }
         var input = new ScenarioInput(17, 300,
-            [new("red", "Red", "#c44"), new("blue", "Blue", "#44c")], ships);
+            [new("red", "Red", "#c44"), new("blue", "Blue", "#44c")], ships, Setup: setup.ToString());
         var session = CombatReplaySession.Open(Shared.Data, input);
         while (session.Tick < 300) session.Step("step" + session.Tick, session.Revision, 300, 30000);
         var frames = session.Frames(0, 300).Frames;
