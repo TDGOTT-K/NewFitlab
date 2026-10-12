@@ -205,7 +205,8 @@ public sealed class CombatReplaySetupTests
             _ => state with { Drones = [new("drone:99", 0)] },
         };
         var malformed = new ReplayInitialState([changed, session.InitialState.Ships[1]]);
+        var sourceFree = session.OriginalInput.Deserialize<ScenarioInput>(FitEvalContract.Json)!;
         Assert.Equal("INVALID_INPUT", Assert.Throws<ScenarioFault>(() => CombatReplaySession.FromInitialState(
-            Shared.Data, session.OriginalInput.Deserialize<ScenarioInput>(FitEvalContract.Json)!, malformed, null)).Code);
+            Shared.Data, sourceFree, malformed, null)).Code);
     }
 }
