@@ -114,11 +114,11 @@ public static class ReplayVerifier
         catch (ScenarioFault e)
         {
             // Admission paths use input item identities; replay errors always identify a JSON location.
-            var path = location == "header" && !e.Path.StartsWith("header", StringComparison.Ordinal)
+            var faultPath = location == "header" && !e.Path.StartsWith("header", StringComparison.Ordinal)
                 ? e.Path.StartsWith("initialState", StringComparison.Ordinal) ? "header." + e.Path
                     : jsonPath
                 : e.Path;
-            return new(false, e.Code, location, path);
+            return new(false, e.Code, location, faultPath);
         }
         catch (JsonException e)
         {

@@ -101,11 +101,12 @@ public sealed class CombatReplaySession
             };
         }).ToArray());
         var setup = ScenarioAdmission.Compile(data, rules, owned, requested, setupSourceHash);
-        if (ReplayJson.Bytes(setup.InitialState).AsSpan().SequenceEqual(ReplayJson.Bytes(state)) is false)
-            throw new ScenarioFault("INVALID_INPUT", "initialState");
-        if (degraded is not null && !ReplayJson.Bytes(setup.Degraded).AsSpan()
-            .SequenceEqual(ReplayJson.Bytes(degraded)))
-            throw new ScenarioFault("INVALID_INPUT", "manifest/degraded");
+        if (ReplayComparison.Difference(ReplayComparison.Element(setup.InitialState),
+            ReplayComparison.Element(state), "initialState") is { } statePath)
+            throw new ScenarioFault("INVALID_INPUT", statePath);
+        if (degraded is not null && ReplayComparison.Difference(ReplayComparison.Element(setup.Degraded),
+            ReplayComparison.Element(degraded), "manifest.degraded") is { } degradedPath)
+            throw new ScenarioFault("INVALID_INPUT", degradedPath);
         return new(setup, rules);
     }
 

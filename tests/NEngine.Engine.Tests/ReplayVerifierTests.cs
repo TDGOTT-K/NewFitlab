@@ -207,12 +207,13 @@ public sealed class ReplayVerifierTests
     }
 
     [Theory]
-    [InlineData("requested")]
-    [InlineData("admitted")]
-    [InlineData("effectId")]
-    [InlineData("reason")]
-    [InlineData("omitted")]
-    public void Downgrade_requests_admitted_state_and_diagnostics_are_independently_verified(string field)
+    [InlineData("requested", "header.manifest.degraded[0]")]
+    [InlineData("admitted", "header.initialState.ships[0].modules[0].state")]
+    [InlineData("effectId", "header.manifest.degraded[0].effectId")]
+    [InlineData("reason", "header.manifest.degraded[0].reason")]
+    [InlineData("omitted", "header.manifest.degraded[0]")]
+    public void Downgrade_requests_admitted_state_and_diagnostics_are_independently_verified(
+        string field, string path)
     {
         var source = Guns();
         var ship = source.Ships[0] with
@@ -229,7 +230,7 @@ public sealed class ReplayVerifierTests
         file.Write(lines);
         var result = ReplayVerifier.Verify(Shared.Data, file.Path);
         Assert.False(result.Valid); Assert.Equal("header", result.Tick);
-        Assert.StartsWith("header.", result.Path);
+        Assert.Equal(path, result.Path);
     }
 
     private static ReplayTestFile Export(ScenarioInput input)
