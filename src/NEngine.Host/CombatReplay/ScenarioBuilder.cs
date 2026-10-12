@@ -16,8 +16,8 @@ internal sealed class ScenarioBuilder
     {
         State = new(input.Ships.Select(s => new InitialShipState(s.Id, Vec3.Zero, Vec3.Zero, new(),
             new Dictionary<string, ScenarioSupply>(), [],
-            s.Fit.Modules.Select(m => new InitialModule(Path(m), m.State)).ToArray(),
-            s.Fit.Drones.Select(d => new InitialDrone("drone:" + d.Index, d.Active)).ToArray())).ToArray());
+            s.Fit.Modules.Select(m => new InitialModule(Path(m), OpeningState(m.State))).ToArray(),
+            s.Fit.Drones.Select(d => new InitialDrone("drone:" + d.Index, 0)).ToArray())).ToArray());
         if (input.Setup is null) return;
         string calls;
         try { calls = SetupSource.Collect(input.Setup); }
@@ -148,4 +148,7 @@ internal sealed class ScenarioBuilder
         _ => throw Invalid(),
     };
     internal static string Path(FitModuleRequest m) => m.Rack.ToString().ToLowerInvariant() + ":" + m.Index;
+
+    private static ModuleState OpeningState(ModuleState state) => state == Dogma.Fit.ModuleState.Offline
+        ? Dogma.Fit.ModuleState.Offline : Dogma.Fit.ModuleState.Online;
 }

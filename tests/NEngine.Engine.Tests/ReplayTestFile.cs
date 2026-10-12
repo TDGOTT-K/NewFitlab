@@ -29,6 +29,12 @@ internal sealed class ReplayTestFile : IDisposable
             gzip.WriteByte((byte)'\n');
         }
     }
+    internal void Verify()
+    {
+        Xunit.Assert.True(ReplayVerifier.Verify(Shared.Data, Path).Valid);
+        var cli = Cli(Path);
+        Xunit.Assert.True(cli.ExitCode == 0, cli.Output);
+    }
     internal static (int ExitCode, string Output) Cli(string path)
     {
         var start = new ProcessStartInfo(System.IO.Path.Combine(Environment.GetEnvironmentVariable("DOTNET_ROOT")!,

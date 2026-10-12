@@ -26,8 +26,7 @@ public sealed class ReplaySizeTests(ITestOutputHelper output)
         var controls = CombatReplaySessionTests.Fit(fits[0]);
         for (var mechanism = 0; mechanism < fits.Length; mechanism++)
         {
-            var fit = CombatReplaySessionTests.Fit(fits[mechanism], true);
-            if (mechanism == 3) fit = fit with { Drones = [fit.Drones[0] with { Active = 1 }] };
+            var fit = CombatReplaySessionTests.Fit(fits[mechanism]);
             for (var pair = 0; pair < 5; pair++)
             {
                 var id = "m" + mechanism + "p" + pair;
@@ -37,6 +36,10 @@ public sealed class ReplaySizeTests(ITestOutputHelper output)
                 setup.Append($"setup.place('{id}t', [{1000 + pair * 10},0,0], [0,0,0]);");
                 setup.Append($"setup.setFractions('{id}', {{armor:0.8}});");
                 setup.Append($"setup.setFractions('{id}t', {{shield:0.8}});");
+                foreach (var module in fit.Modules)
+                    setup.Append($"setup.setModuleState('{id}','{module.Rack.ToString().ToLowerInvariant()}"
+                        + $":{module.Index}','active');");
+                if (mechanism == 3) setup.Append($"setup.setDroneState('{id}','drone:0',1);");
                 if (mechanism is 0 or 5) continue;
                 setup.Append($"setup.lock('{id}', '{id}t');");
                 setup.Append(mechanism == 3 ? $"setup.setDroneTarget('{id}', 'drone:0', '{id}t');"

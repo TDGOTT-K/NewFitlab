@@ -91,19 +91,17 @@ public sealed class CombatReplayMagnitudeTests
         var input = CombatReplaySessionTests.Webs();
         var source = input.Ships[0] with { Fit = CombatReplaySessionTests.Fit(
             "[Arbitrator, disrupt]\n\nTracking Disruptor II\n", true) };
-        var targetFit = CombatReplaySessionTests.Fit(
-            "[Rifter, gun]\nTracking Enhancer II\n\n200mm AutoCannon II, EMP S\n");
-        var target = input.Ships[2] with { Fit = targetFit with { Modules = targetFit.Modules
-            .Select(m => m.Rack == Rack.High ? m with { State = ModuleState.Active } : m).ToArray() } };
-        input = input with { Setup = CombatReplaySessionTests.Targets("a") };
+        var target = input.Ships[2] with { Fit = CombatReplaySessionTests.Fit(
+            "[Rifter, gun]\nTracking Enhancer II\n\n200mm AutoCannon II, EMP S\n") };
+        input = input with { Setup = CombatReplaySessionTests.Targets("a")
+            + "setup.setModuleState('c','high:0','active');" };
         var session = CombatReplaySession.Open(Shared.Data, input with { Ships = [source, target] });
         var magnitude = Assert.Single(session.InitialFrame.ActiveEffects).Magnitude;
         Assert.True(magnitude["tracking"] < 0);
         Assert.True(magnitude["optimal"] < 0);
         Assert.True(magnitude["falloff"] < 0);
-        var stopped = CombatReplaySession.Open(Shared.Data, input with { Ships = [source with
-            { Fit = source.Fit with { Modules = [source.Fit.Modules[0] with
-                { State = NEngine.Dogma.Fit.ModuleState.Online }] } }, target] });
+        var stopped = CombatReplaySession.Open(Shared.Data, input with { Ships = [source, target],
+            Setup = input.Setup + "setup.setModuleState('a','med:0','online');" });
         Assert.Empty(stopped.InitialFrame.ActiveEffects);
         var duplicate = source with { Id = "b" };
         var invalid = input with { Ships = [source, duplicate, target],

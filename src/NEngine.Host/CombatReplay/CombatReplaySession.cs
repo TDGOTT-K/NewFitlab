@@ -92,7 +92,8 @@ public sealed class CombatReplaySession
         var state = JsonSerializer.Deserialize<ReplayInitialState>(ReplayJson.Bytes(initialState),
             Fitting.FitEvalContract.Json)!;
         ScenarioInitialAdmission.Prepare(data, owned, state);
-        // Re-admit the requested fit states from the source-free input. The recorded state is the
+        // Re-admit requested states after live opening defaults and explicit setup overrides; do not
+        // apply the live defaults again to this normalized source-free input. The recorded state is the
         // normalized runtime result (including offline downgrades), so it must not become the source
         // of degradation diagnostics or allow a forged manifest to alter the engine decision.
         var requested = new ReplayInitialState(state.Ships.Select(s =>

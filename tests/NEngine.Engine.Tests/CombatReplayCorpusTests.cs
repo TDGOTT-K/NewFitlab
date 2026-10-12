@@ -1,5 +1,4 @@
 using System.Text.Json;
-using NEngine.Dogma.Fit;
 using NEngine.Host;
 using NEngine.Host.CombatReplay;
 using NEngine.Host.Fitting;
@@ -40,23 +39,14 @@ public sealed class CombatReplayCorpusTests
                 var aliases = fit.Modules.Select((m, i) => (Path: Path(m),
                     Id: captured[i].GetProperty("id").GetString()!)).ToDictionary(p => p.Path, p => p.Id);
                 foreach (var (path, alias) in aliases) paths[ship.Id + "/" + alias] = path;
-                var modules = fit.Modules.Select(m => m with
-                {
-                    State = ship.Modules.Any(c => c.Active && (c.FitPath == Path(m)
-                        || c.Id == aliases[Path(m)])) ? ModuleState.Active : m.State,
-                }).ToArray();
-                var drones = fit.Drones.Select(d => d with
-                {
-                    Active = fixture.Input.Ships.Count(s => s.Drone?.Owner == ship.Id
-                        && s.Drone.FitPath == "drone:" + d.Index),
-                }).ToArray();
-                fit = fit with { Modules = modules, Drones = drones };
                 var supplies = new Dictionary<string, ScenarioSupply>();
                 foreach (var module in ship.Modules)
                 {
-                    var path = module.FitPath ?? modules.Select(Path).FirstOrDefault(
+                    var path = module.FitPath ?? fit.Modules.Select(Path).FirstOrDefault(
                         p => aliases[p] == module.Id);
                     if (path is null) continue;
+                    if (module.Active)
+                        setup.Append($"setup.setModuleState({Json(ship.Id)},{Json(path)},'active');");
                     if (module.AmmoPerActivation > 0) supplies[path] = new(module.Ammo, module.ReloadReserve);
                     if (module.Target is not null)
                     {
@@ -79,10 +69,13 @@ public sealed class CombatReplayCorpusTests
                 setup.Append($"setup.setSupplies({Json(ship.Id)},{Json(supplies)});");
                 foreach (var target in ship.LockedTargets)
                     setup.Append($"setup.lock({Json(ship.Id)},{Json(target)});");
-                foreach (var d in drones.Where(d => d.Active > 0))
+                foreach (var d in fit.Drones)
                 {
-                    var target = fixture.Input.Ships.First(s => s.Drone?.Owner == ship.Id
-                        && s.Drone.FitPath == "drone:" + d.Index).Modules.Single().Target!;
+                    var deployed = fixture.Input.Ships.Where(s => s.Drone?.Owner == ship.Id
+                        && s.Drone.FitPath == "drone:" + d.Index).ToArray();
+                    if (deployed.Length == 0) continue;
+                    var target = deployed[0].Modules.Single().Target!;
+                    setup.Append($"setup.setDroneState({Json(ship.Id)},'drone:{d.Index}',{deployed.Length});");
                     setup.Append($"setup.setDroneTarget({Json(ship.Id)},'drone:{d.Index}',{Json(target)});");
                 }
             }
@@ -102,7 +95,7 @@ public sealed class CombatReplayCorpusTests
             while (session.Tick < duration) session.Step("step" + session.Tick, session.Revision, duration, 30000);
             Assert.Equal(duration + 1, session.Frames(0, duration).Frames.Count);
             Assert.All(session.Frames(0, duration).Frames, f => Assert.Equal(f.Tick * 1_000_000L, f.TimeUs));
-            VerifyExport(session);
+            using var file = new ReplayTestFile(); session.Export(file.Path); file.Verify();
             ids.Add(id);
         }
         // C3 contains scalar analytic/synthetic inputs, not EFT overrides. Use its geometry and duration
@@ -111,16 +104,18 @@ public sealed class CombatReplayCorpusTests
         {
             var fixture = CombatCase.Read(file);
             var light = fixture.Id.Contains("light", StringComparison.Ordinal);
-            var fit = Fit(light ? "[Kestrel, C3]\n\n\nLight Missile Launcher I, Scourge Light Missile\n"
+            var fit = CombatReplaySessionTests.Fit(light
+                ? "[Kestrel, C3]\n\n\nLight Missile Launcher I, Scourge Light Missile\n"
                 : "[Raven, C3]\n\n\nTorpedo Launcher I, Scourge Torpedo\n", true);
             var ships = fixture.Input.Ships.Select((s, i) => new ScenarioShip(s.Id, s.Team, s.Id,
-                i == 0 ? fit : Fit("[Rifter, C3 target]\n"))).ToArray();
+                i == 0 ? fit : CombatReplaySessionTests.Fit("[Rifter, C3 target]\n"))).ToArray();
             var duration = (int)(fixture.ObserveAtUs.Last() / 1_000_000);
             var input = new ScenarioInput(fixture.Input.Seed, duration,
                 ships.Select(s => new ScenarioTeam(s.Team, s.Team, "#fff")).ToArray(), ships,
                 Setup: string.Concat(fixture.Input.Ships.Select(s =>
                     $"setup.place({Json(s.Id)},{Json(Vector(s.Position))},{Json(Vector(s.Velocity))});"))
                     + $"setup.lock({Json(ships[0].Id)},{Json(ships[1].Id)});"
+                    + $"setup.setModuleState({Json(ships[0].Id)},'high:0','active');"
                     + $"setup.setModuleTarget({Json(ships[0].Id)},'high:0',{Json(ships[1].Id)});");
             var session = CombatReplaySession.Open(Shared.Data, input);
             session.Step("all", 0, duration, 30000);
@@ -128,7 +123,7 @@ public sealed class CombatReplayCorpusTests
             Assert.Contains(session.InitialFrame.Events,
                 e => e.Kind == (light ? "activationFailed" : "missileLaunched"));
             if (!light) Assert.Contains(session.InitialFrame.Events, e => e.Kind == "spawned");
-            VerifyExport(session);
+            using var replay = new ReplayTestFile(); session.Export(replay.Path); replay.Verify();
             ids.Add(fixture.Id);
         }
         Assert.Equal(Directory.GetFiles(System.IO.Path.Combine(Root, "cases/combat"))
@@ -137,16 +132,7 @@ public sealed class CombatReplayCorpusTests
     }
 
     private static string Path(FitModuleRequest m) => m.Rack.ToString().ToLowerInvariant() + ":" + m.Index;
-    private static FitEvalRequest Fit(string eft, bool active = false) => CombatReplaySessionTests.Fit(eft, active);
     private static string Json(object value) => JsonSerializer.Serialize(value, FitEvalContract.Json);
     private static double[] Vector(Vec3 value) => [value.X, value.Y, value.Z];
-
-    private static void VerifyExport(CombatReplaySession session)
-    {
-        using var file = new ReplayTestFile();
-        session.Export(file.Path);
-        var result = ReplayTestFile.Cli(file.Path);
-        Assert.True(result.ExitCode == 0, result.Output);
-    }
 
 }

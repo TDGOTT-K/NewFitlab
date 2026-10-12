@@ -1,5 +1,4 @@
 using System.Diagnostics;
-using System.IO.Compression;
 using System.Text.Json.Nodes;
 using NEngine.Host;
 using NEngine.Host.CombatReplay;
@@ -20,13 +19,33 @@ public sealed class ScenarioRpcTests
     private static void Error(JsonNode reply, int code)
     { Assert.Null(reply["result"]); Assert.Equal(code, reply["error"]!["code"]!.GetValue<int>()); }
 
+    public static IEnumerable<object[]> OpeningInputs => new[] { "offline", "online", "active", "overload" }
+        .SelectMany(state => new[] { false, true }.SelectMany(explicitSetup =>
+            new[] { false, true }.Select(inProcess => new object[] { state, explicitSetup, inProcess })));
+
     [Theory]
-    [InlineData(false)]
-    [InlineData(true)]
-    public async Task Stdio_retries_eviction_recovery_observe_and_export_preserve_completed_records(bool inProcess)
+    [MemberData(nameof(OpeningInputs))]
+    public async Task Stdio_opening_defaults_overrides_retries_and_export_preserve_records(
+        string state, bool explicitSetup, bool inProcess)
     {
         await using var client = new ScenarioStdioClient(inProcess ? new FittingRpcServer(new(Shared.Data)) : null);
-        var id = Session(await client.Query("scenario.open", Input));
+        var input = Input; var fit = input["ships"]![0]!["fit"]!;
+        var target = input["ships"]![0]!.DeepClone(); target["id"] = "target";
+        fit["hullTypeId"] = 626;
+        fit["modules"] = JsonNode.Parse($$"""[{"rack":"low","index":0,"typeId":1183,"state":"{{state}}"}]""");
+        fit["drones"] = JsonNode.Parse("""[{"index":0,"typeId":2456,"count":1,"active":1}]""");
+        input["ships"]!.AsArray().Add(target);
+        if (explicitSetup) input["setup"] = $"setup.setModuleState('r1','low:0','{state}');"
+            + "setup.lock('r1','target');setup.setDroneState('r1','drone:0',1);"
+            + "setup.setDroneTarget('r1','drone:0','target');";
+        var opened = Result(await client.Query("scenario.open", input));
+        var id = opened["sessionId"]!.GetValue<string>();
+        var initial = opened["frame"]!; var module = initial["entities"]![0]!["modules"]![0]!;
+        Assert.Equal(explicitSetup || state == "offline" ? state : "online", module["state"]!.GetValue<string>());
+        Assert.Equal(explicitSetup && state is "active" or "overload", module["cycleStartUs"] is not null);
+        Assert.Equal(explicitSetup ? 3 : 2, initial["entities"]!.AsArray().Count);
+        if (!explicitSetup) Assert.DoesNotContain(initial["events"]!.AsArray(),
+            e => e!["kind"]!.GetValue<string>() is "activated" or "missileLaunched");
         var opId = Op();
         var apply = Result(await client.Query("scenario.apply",
             new { sessionId = id, opId, expectedRevision = 0, owner = "red",
@@ -57,24 +76,17 @@ public sealed class ScenarioRpcTests
             ["tick"]!.GetValue<int>());
         Error(await client.Query("scenario.export", new { sessionId = id, path = "invalid\0path" }), -32010);
         Result(await client.Query("fit.evaluate", Fit));
-        var path = Path.Combine(Path.GetTempPath(), Op() + ".nfreplay.jsonl.gz");
-        try
-        {
-            var exported = Result(await client.Query("scenario.export", new { sessionId = id, path }));
-            using var gzip = new GZipStream(File.OpenRead(path), CompressionMode.Decompress);
-            using var reader = new StreamReader(gzip);
-            var rows = (await reader.ReadToEndAsync(TestContext.Current.CancellationToken))
-                .Split('\n', StringSplitOptions.RemoveEmptyEntries)
-                .Select(s => JsonNode.Parse(s)!).ToArray();
-            Assert.Equal("header", rows[0]["type"]!.GetValue<string>());
-            Assert.NotNull(rows[0]["initialState"]);
-            Assert.Null(rows[0]["input"]!["setup"]);
-            Assert.Null(rows[1]["record"]);
-            Assert.True(JsonNode.DeepEquals(range["frames"]![1], rows[3]["frame"]));
-            Assert.Equal(rows[^1]["finalHash"]!.GetValue<string>(), exported["finalHash"]!.GetValue<string>());
-            Assert.Equal(new FileInfo(path).Length, exported["bytes"]!.GetValue<long>());
-        }
-        finally { File.Delete(path); }
+        using var file = new ReplayTestFile();
+        var exported = Result(await client.Query("scenario.export", new { sessionId = id, path = file.Path }));
+        var rows = file.Read();
+        Assert.Equal("header", rows[0]["type"]!.GetValue<string>());
+        Assert.NotNull(rows[0]["initialState"]); Assert.Null(rows[0]["input"]!["setup"]);
+        Assert.Null(rows[1]["record"]);
+        Assert.True(JsonNode.DeepEquals(initial, rows[1]["frame"]));
+        Assert.True(JsonNode.DeepEquals(range["frames"]![1], rows[3]["frame"]));
+        Assert.Equal(rows[^1]["finalHash"]!.GetValue<string>(), exported["finalHash"]!.GetValue<string>());
+        Assert.Equal(new FileInfo(file.Path).Length, exported["bytes"]!.GetValue<long>());
+        file.Verify();
         Result(await client.Query("scenario.close", new { sessionId = id }));
         Error(await client.Query("scenario.frames", new { sessionId = id, fromTick = 0, toTick = 0 }), -32005);
     }

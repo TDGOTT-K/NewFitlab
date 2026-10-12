@@ -184,17 +184,14 @@ public sealed class ReplayVerifierTests
             [new(1, "red", new("a", "activate", "high:0", "b"))], Setup: """
                 setup.place('b', [1000, 0, 0], [0, 0, 0]); setup.place('c', [1100, 0, 0], [0, 0, 0]);
                 setup.lock('a', 'b'); setup.lock('a', 'c'); setup.setModuleTarget('a', 'high:0', 'b');
+                setup.setModuleState('a', 'high:0', 'active');
                 """);
     }
 
     [Fact]
     public void Downgraded_and_budget_exhausted_replays_keep_their_admission_and_partial_footer()
     {
-        var input = CombatReplaySessionTests.Webs();
-        var ship = input.Ships[0] with
-            { Fit = CombatReplaySessionTests.Fit("[Scorpion, burst]\n\nBurst Jammer II\n", true) };
-        input = input with { Ships = [ship, input.Ships[2]], AllowOfflineUnsupported = true,
-            Setup = "setup.place('c', [5000,0,0], [0,0,0]); setup.lock('a', 'c');" };
+        var input = CombatReplaySessionTests.Burst();
         var session = CombatReplaySession.Open(Shared.Data, input);
         var limited = CombatReplaySession.Open(Shared.Data, input,
             new CombatRuleSet(Shared.Data, session.RecordBytes + 10000));
@@ -215,11 +212,7 @@ public sealed class ReplayVerifierTests
     public void Downgrade_requests_admitted_state_and_diagnostics_are_independently_verified(
         string field, string path)
     {
-        var source = Guns();
-        var ship = source.Ships[0] with
-            { Fit = CombatReplaySessionTests.Fit("[Scorpion, burst]\n\nBurst Jammer II\n", true) };
-        using var file = Export(source with { Ships = [ship, source.Ships[1]], Setup = null,
-            Commands = null, AllowOfflineUnsupported = true });
+        using var file = Export(CombatReplaySessionTests.Burst());
         var lines = file.Read();
         Assert.True(ReplayVerifier.Verify(Shared.Data, file.Path).Valid);
         if (field == "requested") lines[0]["input"]!["ships"]![0]!["fit"]!["modules"]![0]!["state"] = "offline";
