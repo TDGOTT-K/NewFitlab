@@ -73,7 +73,7 @@ def fixtures(archive):
                           (("high", 14), ("med", 13), ("low", 12), ("rig", 1137), ("sub", 1367))} if hull else None,
                 "hardpoints": {"turret": values.get(102), "launcher": values.get(101)} if hull else None,
                 "metadataStates": metadata,
-                "acceptedStates": ["offline", "online", "active", "overload"] if module else None,
+                "acceptedStates": metadata,
                 "unsupported": ["subsystem.contributions"] if hull or category == 32 else []}
 
     ids = {row["name"]["en"]: key for key, row in types.items() if row.get("published")}
