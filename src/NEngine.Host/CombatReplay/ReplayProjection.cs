@@ -36,7 +36,7 @@ internal sealed partial class ReplayProjection
         {
             var input = setup.Input.Ships.First(s => s.Id == ship.Id);
             var fit = setup.Fits[ship.Id];
-            var a = fit.Evaluate().Items["ship"];
+            var a = setup.Baselines[ship.Id];
             var values = new Dictionary<string, double?>(StringComparer.Ordinal);
             foreach (var (name, attr) in BaseAttributes) values.Add(name, a.GetValueOrDefault(attr));
             var modules = fit.Items.Where(i => i.Kind == ItemKind.Module)
@@ -71,27 +71,7 @@ internal sealed partial class ReplayProjection
             var body = space.Read(entity);
             var hp = defense.Hitpoints(entity, runtime.World.TimeUs);
             var cur = new Dictionary<string, double?>(StringComparer.Ordinal);
-            var current = new Dictionary<string, double?>
-            {
-                ["maxSpeed"] = ship.Fitted is { SpeedSlot: >= 0 } ? fitted.MaxSpeed(entity) : info.Base["maxSpeed"],
-                ["signatureRadius"] = fitted.Signature(entity), ["lockRange"] = fitted.LockRange(entity),
-                ["scanResolution"] = ship.Fitted is { ScanSlot: >= 0 }
-                    ? fitted.ScanResolution(entity) : info.Base["scanResolution"],
-                ["shield"] = ship.Shield.Capacity, ["armor"] = ship.Armor.Capacity,
-                ["hull"] = ship.Hull.Capacity, ["capacitor"] = ship.Capacitor.Capacity,
-                ["shieldEmResonance"] = ship.Shield.Resonances.Em,
-                ["shieldExResonance"] = ship.Shield.Resonances.Explosive,
-                ["shieldKiResonance"] = ship.Shield.Resonances.Kinetic,
-                ["shieldThResonance"] = ship.Shield.Resonances.Thermal,
-                ["armorEmResonance"] = ship.Armor.Resonances.Em,
-                ["armorExResonance"] = ship.Armor.Resonances.Explosive,
-                ["armorKiResonance"] = ship.Armor.Resonances.Kinetic,
-                ["armorThResonance"] = ship.Armor.Resonances.Thermal,
-                ["hullEmResonance"] = ship.Hull.Resonances.Em,
-                ["hullExResonance"] = ship.Hull.Resonances.Explosive,
-                ["hullKiResonance"] = ship.Hull.Resonances.Kinetic,
-                ["hullThResonance"] = ship.Hull.Resonances.Thermal,
-            };
+            var current = CurrentAttributes(entity, ship);
             foreach (var (name, value) in current) if (value != info.Base[name]) cur.Add(name, value);
             var locks = new List<ReplayLock>();
             for (var t = 0; t < runtime.Definition.Ships.Length; t++)
