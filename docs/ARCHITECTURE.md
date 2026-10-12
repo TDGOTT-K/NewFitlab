@@ -593,7 +593,18 @@ R1 沿用会话核心的无脚本输入：舰船初始 `position/velocity` 为 `
   `FitInput` 的模式、版本和结构保持不变。
 - `setup` 是可省略的单一源码字符串，在 `scenario.open` 中至多执行一次，发生在 tick 0 之前。它只得到下述 builder API，不得到 World、舰船、模块或
   其他可变运行时对象的引用；没有时间、随机数、I/O 或后续 tick 的访问。API 调用只收集待准入的初始状态，不直接改写运行中的对象；
-  未设置的值沿用正常状态构造的默认值。
+  未设置的值沿用以下开场默认值（[#355 最终裁决](https://github.com/TDGOTT-K/NewFitlab/issues/355#issuecomment-6131161124)）：
+
+  | FitInput 模块状态 | 战斗开场状态 |
+  |---|---|
+  | `Offline` | `Offline` |
+  | `Online` | `Online` |
+  | `Active` | `Online` |
+  | `Overload` | `Online` |
+
+  无人机全部留在舱内，不受 `FitDroneRequest.Active` 影响；弹药保持拟合装填，默认无锁定和目标。
+  `setup` 的状态 setter 可显式覆盖这些默认值，含 active/overload 模块和已部署无人机，并接受通常准入。
+  默认映射只在 live open 收集 setup 前应用一次；fit.evaluate 继续使用原始 FitInput 状态。
   提议的 API 表面为：
   - `place(shipId, position, velocity)`：设置以米和米/秒表示的位置与速度；
   - `setFractions(shipId, {shield, armor, hull, capacitor})`：设置各层 HP 与电容初始比例；
@@ -613,7 +624,9 @@ R1 沿用会话核心的无脚本输入：舰船初始 `position/velocity` 为 `
   预排命令或兼容舰船中隐式选择目标。
 - setup 的输出是普通已准入的 tick 0 状态：它完整出现在 t=0 `Frame` 和会话快照中。回放 header 的 `input` 槽使用不含 setup 源码的
   场景输入，并增加只供回放使用的规范化 `initialState`；8.2.8 中对该 `input` 的“原始输入”称呼按此规范化表示理解，这不是再次执行
-  setup 的指令。manifest 增加 `setupSourceHash`（对 JSON 解码后
+  setup 的指令。header input 保留应用开场默认值及 setup 后、降级前的请求状态；验证用它独立重新生成降级，
+  再比对已准入的 initialState 和 manifest.degraded，不再次应用 live open 的默认映射。
+  manifest 增加 `setupSourceHash`（对 JSON 解码后
   的 setup 源字符串 UTF-8 字节计算 SHA-256；没有 setup 时为 `null`），只用于来源证明。回放验证只用已记录的 `initialState` 经正常准入
   重建世界，不执行 setup；帧和回放不依赖脚本运行。
   `initialState` 的形状固定为 `{ships:[{id,position,velocity,fractions,supplies,locks,modules,drones}]}`；其中 `locks`、模块/无人机

@@ -4,6 +4,7 @@ using System.Text.Json;
 using NEngine.Dogma.Fit;
 using NEngine.Host.CombatReplay;
 using NEngine.Host.Fitting;
+using NEngine.Rules.Eve.Combat;
 using Xunit;
 
 namespace NEngine.Engine.Tests;
@@ -57,7 +58,8 @@ public sealed class CombatReplaySetupTests
     [InlineData("[Kestrel, missile]\n\n\nLight Missile Launcher I, Scourge Light Missile\n", "high:0")]
     public void Active_targetless_modules_idle_until_explicit_command_supplies_locked_target(string eft, string path)
     {
-        var input = Pair(eft, true) with { Setup = "setup.place('c',[500,0,0],[0,0,0]);setup.lock('a','c');",
+        var input = Pair(eft, true) with { Setup = "setup.place('c',[500,0,0],[0,0,0]);setup.lock('a','c');"
+            + $"setup.setModuleState('a','{path}','active');",
             Commands = [new(2, "red", new("a", "activate", path, "c")),
                 new(2, "red", new("a", "activate", path, "c"))] };
         var session = CombatReplaySession.Open(Shared.Data, input);
@@ -82,10 +84,7 @@ public sealed class CombatReplaySetupTests
         var active = CombatReplaySession.Open(Shared.Data, input);
         Assert.Equal("overload", active.InitialFrame.Entities.First().Modules.Single().State);
         Assert.Equal(new ScenarioSupply(2, 3), active.InitialState.Ships.First().Supplies["high:0"]);
-        var rebuilt = CombatReplaySession.FromInitialState(Shared.Data,
-            active.OriginalInput.Deserialize<ScenarioInput>(FitEvalContract.Json)!, active.InitialState,
-            active.Manifest.SetupSourceHash);
-        Assert.Equal(ReplayJson.Bytes(active.ReplayHeader), ReplayJson.Bytes(rebuilt.ReplayHeader));
+        Rebuild(active);
         var offline = CombatReplaySession.Open(Shared.Data, input with
         { Setup = input.Setup + "setup.setModuleState('a','high:0','offline');" });
         Assert.Equal(2, offline.InitialFrame.Entities.First().Modules.Single().Charges);
@@ -147,47 +146,32 @@ public sealed class CombatReplaySetupTests
     }
 
     [Theory]
-    [InlineData(false)]
-    [InlineData(true)]
-    public void Recorded_initial_state_reconstructs_frames_commands_and_degradation_without_setup(bool degrade)
+    [InlineData("supported")]
+    [InlineData("burst")]
+    [InlineData("receiver")]
+    public void Recorded_initial_state_reconstructs_frames_commands_and_degradation_without_setup(string kind)
     {
-        var input = CombatReplaySessionTests.Webs();
-        if (degrade) input = input with { Ships = [input.Ships[0] with
-            { Fit = CombatReplaySessionTests.Fit("[Scorpion, burst]\n\nBurst Jammer II\n", true) },
-            input.Ships[2]], Setup = "setup.lock('a','c');", AllowOfflineUnsupported = true };
+        var input = kind == "burst" ? CombatReplaySessionTests.Burst() : CombatReplaySessionTests.Webs();
+        if (kind == "receiver") input = input with { Ships = [input.Ships[0] with
+            { Fit = CombatReplaySessionTests.Fit("[Maulus, damp]\n\nRemote Sensor Dampener II\n") }, input.Ships[2]],
+            Setup = CombatReplaySessionTests.Targets("a") + "setup.place('c',[300000,0,0],[0,0,0]);",
+            AllowOfflineUnsupported = true };
         input = input with { Commands = [new(3, "red", new("a", "activate", "med:0", "c"))] };
         var original = CombatReplaySession.Open(Shared.Data, input);
-        var rebuilt = CombatReplaySession.FromInitialState(Shared.Data,
-            original.OriginalInput.Deserialize<ScenarioInput>(FitEvalContract.Json)!,
-            original.InitialState, original.Manifest.SetupSourceHash, degraded: original.Manifest.Degraded);
-        Assert.Equal(ReplayJson.Bytes(original.ReplayHeader), ReplayJson.Bytes(rebuilt.ReplayHeader));
+        var rebuilt = Rebuild(original);
         original.Step("all", 0, 10); rebuilt.Step("all", 0, 10);
         Assert.Equal(ReplayJson.Bytes(original.Frames(0, 10)), ReplayJson.Bytes(rebuilt.Frames(0, 10)));
         Assert.Equal("INVALID_INPUT", Assert.Throws<ScenarioFault>(() => CombatReplaySession.FromInitialState(
             Shared.Data, input with { Setup = "while(true){}" }, original.InitialState, null)).Code);
-    }
-
-    [Fact]
-    public void Receiver_downgrade_from_setup_state_regenerates_diagnostics_and_rejects_forged_provenance()
-    {
-        var input = Pair("[Maulus, damp]\n\nRemote Sensor Dampener II\n") with
-        {
-            AllowOfflineUnsupported = true,
-            Setup = "setup.place('c',[300000,0,0],[0,0,0]);setup.lock('a','c');"
-                + "setup.setModuleState('a','med:0','active');setup.setModuleTarget('a','med:0','c');",
-        };
-        var session = CombatReplaySession.Open(Shared.Data, input);
-        var sourceFree = session.OriginalInput.Deserialize<ScenarioInput>(FitEvalContract.Json)!;
+        if (kind == "supported") return;
+        var sourceFree = original.OriginalInput.Deserialize<ScenarioInput>(FitEvalContract.Json)!;
         Assert.Equal(ModuleState.Active, sourceFree.Ships[0].Fit.Modules[0].State);
-        Assert.Equal(ModuleState.Offline, session.InitialState.Ships[0].Modules[0].State);
-        var rebuilt = CombatReplaySession.FromInitialState(Shared.Data, sourceFree, session.InitialState,
-            session.Manifest.SetupSourceHash);
-        Assert.Equal(ReplayJson.Bytes(session.ReplayHeader), ReplayJson.Bytes(rebuilt.ReplayHeader));
-        var forged = session.Manifest.Degraded.Select(d => d with { EffectId = 0, Reason = "forged" }).ToArray();
-        Assert.Equal("INVALID_INPUT", Assert.Throws<ScenarioFault>(() => CombatReplaySession.FromInitialState(
-            Shared.Data, sourceFree, session.InitialState, session.Manifest.SetupSourceHash, degraded: forged)).Code);
-        Assert.Equal("INVALID_INPUT", Assert.Throws<ScenarioFault>(() => CombatReplaySession.FromInitialState(
-            Shared.Data, sourceFree, session.InitialState, session.Manifest.SetupSourceHash, degraded: [])).Code);
+        Assert.Equal(ModuleState.Offline, original.InitialState.Ships[0].Modules[0].State);
+        var forged = original.Manifest.Degraded.Select(d => d with { EffectId = 0, Reason = "forged" }).ToArray();
+        foreach (var diagnostics in new[] { forged, Array.Empty<MechanismDiagnostic>() })
+            Assert.Equal("INVALID_INPUT", Assert.Throws<ScenarioFault>(() => CombatReplaySession.FromInitialState(
+                Shared.Data, sourceFree, original.InitialState, original.Manifest.SetupSourceHash,
+                degraded: diagnostics)).Code);
     }
 
     [Theory]
@@ -208,5 +192,14 @@ public sealed class CombatReplaySetupTests
         var sourceFree = session.OriginalInput.Deserialize<ScenarioInput>(FitEvalContract.Json)!;
         Assert.Equal("INVALID_INPUT", Assert.Throws<ScenarioFault>(() => CombatReplaySession.FromInitialState(
             Shared.Data, sourceFree, malformed, null)).Code);
+    }
+
+    private static CombatReplaySession Rebuild(CombatReplaySession original)
+    {
+        var rebuilt = CombatReplaySession.FromInitialState(Shared.Data,
+            original.OriginalInput.Deserialize<ScenarioInput>(FitEvalContract.Json)!,
+            original.InitialState, original.Manifest.SetupSourceHash, degraded: original.Manifest.Degraded);
+        Assert.Equal(ReplayJson.Bytes(original.ReplayHeader), ReplayJson.Bytes(rebuilt.ReplayHeader));
+        return rebuilt;
     }
 }

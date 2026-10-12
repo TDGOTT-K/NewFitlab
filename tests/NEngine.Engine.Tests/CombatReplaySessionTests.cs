@@ -29,7 +29,15 @@ public sealed class CombatReplaySessionTests
 
     internal static string Targets(params string[] sources) =>
         "setup.place('c',[5000,0,0],[0,0,0]);" + string.Concat(sources.Select(id =>
-            $"setup.lock('{id}','c');setup.setModuleTarget('{id}','med:0','c');"));
+            $"setup.lock('{id}','c');setup.setModuleState('{id}','med:0','active');"
+            + $"setup.setModuleTarget('{id}','med:0','c');"));
+
+    internal static ScenarioInput Burst(bool degrade = true) => Webs() with
+    {
+        Ships = [new("a", "red", "A", Fit("[Scorpion, burst]\n\nBurst Jammer II\n")), Webs().Ships[2]],
+        Setup = "setup.lock('a','c');setup.setModuleState('a','med:0','active');",
+        Commands = null, AllowOfflineUnsupported = degrade,
+    };
 
     [Fact]
     public void Multi_source_webs_and_random_seek_have_complete_independent_snapshots()
@@ -81,9 +89,7 @@ public sealed class CombatReplaySessionTests
     [Fact]
     public void Unsupported_effect_has_path_offline_downgrade_is_explicit_and_reactivation_is_recorded()
     {
-        var input = Webs();
-        var ship = input.Ships[0] with { Fit = Fit("[Scorpion, burst]\n\nBurst Jammer II\n", true) };
-        input = input with { Ships = [ship, input.Ships[2]], Setup = "setup.lock('a','c');" };
+        var input = Burst(false);
         var error = Assert.Throws<ScenarioFault>(() => CombatReplaySession.Open(Shared.Data, input));
         Assert.Equal("UNSUPPORTED_MECHANISM", error.Code);
         Assert.Equal("a/med:0", error.Path);
@@ -135,7 +141,8 @@ public sealed class CombatReplaySessionTests
     {
         var fit = Fit("[Rifter, injector]\n\nSmall Capacitor Booster II, Cap Booster 100\n", true);
         var input = Webs() with { Ships = [Webs().Ships[0] with { Fit = fit }],
-            Setup = "setup.setFractions('a',{capacitor:.1});setup.setSupplies('a',{'med:0':{loaded:2,reserve:0}});" };
+            Setup = "setup.setFractions('a',{capacitor:.1});setup.setSupplies('a',{'med:0':{loaded:2,reserve:0}});"
+                + "setup.setModuleState('a','med:0','active');" };
         var session = CombatReplaySession.Open(Shared.Data, input);
         Assert.Equal(1, Assert.Single(Assert.Single(session.InitialFrame.Entities).Modules).Charges);
         Assert.NotNull(Assert.Single(Assert.Single(session.InitialFrame.Entities).Modules).CycleStartUs);
@@ -178,8 +185,7 @@ public sealed class CombatReplaySessionTests
         var downgraded = CombatReplaySession.Open(Shared.Data, input with { AllowOfflineUnsupported = true });
         Assert.Single(downgraded.Manifest.Degraded);
         Assert.Equal("offline", downgraded.InitialFrame.Entities.Single(e => e.Id == "a").Modules.Single().State);
-        var online = input with { Ships = [input.Ships[0] with
-            { Fit = fit with { Modules = [fit.Modules[0] with { State = ModuleState.Online }] } }, input.Ships[1]] };
+        var online = input with { Setup = input.Setup + "setup.setModuleState('a','med:0','online');" };
         var inert = CombatReplaySession.Open(Shared.Data, online);
         inert.Apply("activate", 0, "red", [new("a", "activate", "med:0", "c")]);
         Assert.Contains(inert.Step("step", 1).Frames.Single().Events, e => e.Kind == "commandRejected");

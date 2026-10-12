@@ -64,7 +64,8 @@ public sealed class CombatReplayBoundaryTests
         var input = new ScenarioInput(17, 30, [new("a", "A", "#fff"), new("b", "B", "#000")],
             [new("missile-1", "a", "Launcher", launcher), new("target", "b", "Target", target)],
             Setup: "setup.place('target',[10,0,0],[0,0,0]);setup.lock('missile-1','target');"
-                + "setup.setModuleTarget('missile-1','high:0','target');");
+                + "setup.setModuleTarget('missile-1','high:0','target');"
+                + "setup.setModuleState('missile-1','high:0','active');");
         var session = CombatReplaySession.Open(Shared.Data, input);
         session.Step("all", 0, 30, 30000);
         var frames = session.Frames(0, 30).Frames;
@@ -103,7 +104,9 @@ public sealed class CombatReplayBoundaryTests
                 + "setup.setFractions('victim',{shield:0,armor:0,hull:.00001});"
                 + "setup.lock('killer','victim');setup.setModuleTarget('killer','high:0','victim');"
                 + "setup.lock('observer','victim');setup.setModuleTarget('observer','med:0','victim');"
-                + "setup.lock('victim','killer');setup.setModuleTarget('victim','med:0','killer');");
+                + "setup.lock('victim','killer');setup.setModuleTarget('victim','med:0','killer');"
+                + "setup.setModuleState('killer','high:0','active');setup.setModuleState('observer','med:0','active');"
+                + "setup.setModuleState('victim','low:0','active');setup.setModuleState('victim','med:0','active');");
         var session = CombatReplaySession.Open(Shared.Data, input);
         var result = session.Step("all", 0, 10, 30000);
         Assert.Equal("destroyed", result.Frames.Last().Entities.Single(e => e.Id == "victim").State);
