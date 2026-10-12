@@ -31,6 +31,7 @@ public sealed class CombatReplayCorpusTests
             var ships = new List<ScenarioShip>();
             var commands = new List<ScenarioCommand>();
             var paths = new Dictionary<string, string>();
+            var setup = new System.Text.StringBuilder();
             foreach (var ship in fixture.Input.Ships.Where(s => s.Drone is null))
             {
                 var fit = CombatReplaySessionTests.Fit(pilots[ship.Id].GetProperty("eft").GetString()!);
@@ -58,16 +59,32 @@ public sealed class CombatReplayCorpusTests
                     if (path is null) continue;
                     if (module.AmmoPerActivation > 0) supplies[path] = new(module.Ammo, module.ReloadReserve);
                     if (module.Target is not null)
+                    {
                         commands.Add(new(1, ship.Team, new(ship.Id, "activate", path, module.Target)));
+                        if (ship.LockedTargets.Contains(module.Target))
+                            setup.Append($"setup.setModuleTarget({Json(ship.Id)},{Json(path)},{Json(module.Target)});");
+                    }
                     if (module.StopAtUs is { } stop)
                         commands.Add(new((int)(stop / 1_000_000) + 1, ship.Team, new(ship.Id, "deactivate", path)));
                     if (fixture.Input.DampStopAtUs is { } dampStop && module.Kind == ModuleKind.SensorDamp)
                         commands.Add(new((int)(dampStop / 1_000_000) + 1, ship.Team,
                             new(ship.Id, "deactivate", path)));
                 }
-                ships.Add(new(ship.Id, ship.Team, ship.Id, fit, ship.Position, ship.Velocity,
+                ships.Add(new(ship.Id, ship.Team, ship.Id, fit));
+                setup.Append($"setup.place({Json(ship.Id)},{Json(Vector(ship.Position))},"
+                    + $"{Json(Vector(ship.Velocity))});");
+                setup.Append($"setup.setFractions({Json(ship.Id)},{Json(new InitialFractions(
                     ship.Shield.Hitpoints / ship.Shield.Capacity, ship.Armor.Hitpoints / ship.Armor.Capacity,
-                    ship.Hull.Hitpoints / ship.Hull.Capacity, ship.Capacitor / ship.CapacitorCapacity, supplies));
+                    ship.Hull.Hitpoints / ship.Hull.Capacity, ship.Capacitor / ship.CapacitorCapacity))});");
+                setup.Append($"setup.setSupplies({Json(ship.Id)},{Json(supplies)});");
+                foreach (var target in ship.LockedTargets)
+                    setup.Append($"setup.lock({Json(ship.Id)},{Json(target)});");
+                foreach (var d in drones.Where(d => d.Active > 0))
+                {
+                    var target = fixture.Input.Ships.First(s => s.Drone?.Owner == ship.Id
+                        && s.Drone.FitPath == "drone:" + d.Index).Modules.Single().Target!;
+                    setup.Append($"setup.setDroneTarget({Json(ship.Id)},'drone:{d.Index}',{Json(target)});");
+                }
             }
             var duration = Math.Max(1, (int)(fixture.ObserveAtUs.Last() / 1_000_000));
             foreach (var c in fixture.Input.Commands ?? [])
@@ -76,7 +93,8 @@ public sealed class CombatReplayCorpusTests
                     new(c.Ship, "activate", paths[c.Ship + "/" + c.Module], c.Target)));
             commands.RemoveAll(c => c.Tick > duration);
             var teams = ships.Select(s => s.Team).Distinct().Select(t => new ScenarioTeam(t, t, "#fff")).ToArray();
-            var input = new ScenarioInput(fixture.Input.Seed, duration, teams, ships, commands);
+            var input = new ScenarioInput(fixture.Input.Seed, duration, teams, ships, commands,
+                Setup: setup.ToString());
             CombatReplaySession session;
             try { session = CombatReplaySession.Open(Shared.Data, input); }
             catch (ScenarioFault e) { throw new InvalidDataException(id + ": " + e.Message + " "
@@ -95,10 +113,14 @@ public sealed class CombatReplayCorpusTests
             var fit = Fit(light ? "[Kestrel, C3]\n\n\nLight Missile Launcher I, Scourge Light Missile\n"
                 : "[Raven, C3]\n\n\nTorpedo Launcher I, Scourge Torpedo\n", true);
             var ships = fixture.Input.Ships.Select((s, i) => new ScenarioShip(s.Id, s.Team, s.Id,
-                i == 0 ? fit : Fit("[Rifter, C3 target]\n"), s.Position, s.Velocity)).ToArray();
+                i == 0 ? fit : Fit("[Rifter, C3 target]\n"))).ToArray();
             var duration = (int)(fixture.ObserveAtUs.Last() / 1_000_000);
             var input = new ScenarioInput(fixture.Input.Seed, duration,
-                ships.Select(s => new ScenarioTeam(s.Team, s.Team, "#fff")).ToArray(), ships);
+                ships.Select(s => new ScenarioTeam(s.Team, s.Team, "#fff")).ToArray(), ships,
+                Setup: string.Concat(fixture.Input.Ships.Select(s =>
+                    $"setup.place({Json(s.Id)},{Json(Vector(s.Position))},{Json(Vector(s.Velocity))});"))
+                    + $"setup.lock({Json(ships[0].Id)},{Json(ships[1].Id)});"
+                    + $"setup.setModuleTarget({Json(ships[0].Id)},'high:0',{Json(ships[1].Id)});");
             var session = CombatReplaySession.Open(Shared.Data, input);
             session.Step("all", 0, duration, 30000);
             Assert.Equal(duration, session.Tick);
@@ -114,5 +136,7 @@ public sealed class CombatReplayCorpusTests
 
     private static string Path(FitModuleRequest m) => m.Rack.ToString().ToLowerInvariant() + ":" + m.Index;
     private static FitEvalRequest Fit(string eft, bool active = false) => CombatReplaySessionTests.Fit(eft, active);
+    private static string Json(object value) => JsonSerializer.Serialize(value, FitEvalContract.Json);
+    private static double[] Vector(Vec3 value) => [value.X, value.Y, value.Z];
 
 }

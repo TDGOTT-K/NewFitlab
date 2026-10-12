@@ -60,7 +60,8 @@ internal sealed class RemoteCapacitorModule(CombatDefinition definition) : ISimu
             if (module.Kind != ModuleKind.RemoteCapacitor) continue;
             var entity = definition.Module(i);
             rows.Write(entity, new(module.Active, 0, -1, 0, -1, -1, 0, 0, 0, 0, 0));
-            if (module.Active) context.Schedule(ModuleCycle.Activation(context.Id, entity, 0, 1));
+            if (module.Active && module.HasTarget)
+                context.Schedule(ModuleCycle.Activation(context.Id, entity, 0, 1));
         }
         context.Publish(new RemoteCapacitorApi(rows.View));
     }
@@ -89,7 +90,7 @@ internal sealed class RemoteCapacitorModule(CombatDefinition definition) : ISimu
 
     private void Activate(EntityId entity, ModuleContext context)
     {
-        ref readonly var module = ref definition.ModuleOf(entity);
+        var module = fitted.Resolve(entity);
         var row = rows.Read(entity);
         if (definition.ReplayProjection && (!row.Active
             || context.TimeUs < ModuleCycle.Due(row.ReadyAtUs, row.RetryAtUs))) return;
@@ -109,7 +110,7 @@ internal sealed class RemoteCapacitorModule(CombatDefinition definition) : ISimu
             var retry = ModuleCycle.RetryAfterFailure(active, now, cycle);
             rows.Write(entity, row with { Active = active, RetryAtUs = retry });
             context.Emit((int)EveEvent.ActivationFailed, source, target, entity, 0, reason: (int)reason);
-            if (active) context.Schedule(ModuleCycle.Activation(context.Id, entity,
+            if (active && module.HasTarget) context.Schedule(ModuleCycle.Activation(context.Id, entity,
                 ModuleCycle.Due(row.ReadyAtUs, retry), 1));
             return;
         }
@@ -127,7 +128,7 @@ internal sealed class RemoteCapacitorModule(CombatDefinition definition) : ISimu
 
     private void Resolve(EntityId entity, ModuleContext context)
     {
-        ref readonly var module = ref definition.ModuleOf(entity);
+        var module = fitted.Resolve(entity);
         var row = rows.Read(entity);
         var source = definition.Ship(module.Ship);
         var target = definition.Ship(module.Target);

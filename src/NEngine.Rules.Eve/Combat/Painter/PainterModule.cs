@@ -33,15 +33,18 @@ internal sealed class PainterModule(CombatDefinition definition) : ISimulationMo
             if (module.Kind != ModuleKind.TargetPainter) continue;
             var entity = definition.Module(m);
             var active = !definition.ReplayProjection || module.Active;
-            var timer = active ? context.ScheduleTimer(ModuleCycle.Activation(context.Id, entity, 0,
+            var timer = active && module.HasTarget ? context.ScheduleTimer(ModuleCycle.Activation(context.Id, entity, 0,
                 (int)PainterEvent.Activate)) : default;
             rows.Write(entity, new(active, 0, -1, 0, -1, -1, false, timer, default));
         }
         context.Publish(new PainterApi(rows.View));
     }
 
+    private FittedApi fitted = null!;
+
     public void Bind(ModuleContext context)
     {
+        fitted = context.Api<FittedApi>(EveModules.Id(EveModule.Fitted));
         attributes = FittedCommands.Bind(context, definition);
         capacitor = context.Api<CapacitorApi>(EveModules.Id(EveModule.Capacitor));
         payments = CapacitorCommands.Bind(context);
@@ -52,11 +55,11 @@ internal sealed class PainterModule(CombatDefinition definition) : ISimulationMo
     public void Handle(in ScheduledEvent item, ModuleContext context)
     {
         var entity = item.Data.Entity;
-        ref readonly var module = ref definition.ModuleOf(entity);
+        var module = fitted.Resolve(entity);
         var row = rows.Read(entity);
         if (definition.ReplayProjection && item.Data.Code == 4)
         {
-            if (!row.Active)
+            if (!row.Active || row.Activations == 0 && row.ReadyAtUs == 0 && row.RetryAtUs < 0)
             {
                 var timer = context.ScheduleTimer(ModuleCycle.Activation(context.Id, entity,
                     Math.Max(context.TimeUs, row.ReadyAtUs), 1));
@@ -91,7 +94,7 @@ internal sealed class PainterModule(CombatDefinition definition) : ISimulationMo
 
     private void Activate(EntityId entity, ModuleContext context)
     {
-        ref readonly var module = ref definition.ModuleOf(entity);
+        var module = fitted.Resolve(entity);
         var row = rows.Read(entity);
         if (definition.ReplayProjection && !row.Active) return;
         var source = definition.Ship(module.Ship);

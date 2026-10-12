@@ -1,3 +1,4 @@
+using NEngine.Rules.Eve.Combat.Fitted;
 using NEngine.Kernel.Determinism;
 using NEngine.Kernel.Runtime;
 using NEngine.Rules.Eve.Combat.Capacitor;
@@ -64,14 +65,17 @@ internal sealed class NosModule(CombatDefinition definition) : ISimulationModule
             if (module.Kind != ModuleKind.Nos) continue;
             var entity = definition.Module(i);
             rows.Write(entity, new(module.Active, 0, -1, 0, -1, -1, 0, 0, 0, 0, 0, 0, 0, false));
-            if (module.Active)
+            if (module.Active && (module.HasTarget || module.Kind == ModuleKind.LocalRepair))
                 context.Schedule(ModuleCycle.Activation(context.Id, entity, 0, (int)NosEvent.Activate));
         }
         context.Publish(new NosApi(rows.View));
     }
 
+    private FittedApi fitted = null!;
+
     public void Bind(ModuleContext context)
     {
+        fitted = context.Api<FittedApi>(EveModules.Id(EveModule.Fitted));
         capacitor = context.Api<CapacitorApi>(EveModules.Id(EveModule.Capacitor));
         payments = CapacitorCommands.Bind(context);
         space = context.Api<SpaceApi>(EveModules.Id(EveModule.Space));
@@ -93,7 +97,7 @@ internal sealed class NosModule(CombatDefinition definition) : ISimulationModule
 
     private void Activate(EntityId entity, ModuleContext context)
     {
-        ref readonly var module = ref definition.ModuleOf(entity);
+        var module = fitted.Resolve(entity);
         var row = rows.Read(entity);
         if (definition.ReplayProjection && (!row.Active
             || context.TimeUs < ModuleCycle.Due(row.ReadyAtUs, row.RetryAtUs))) return;
@@ -131,7 +135,7 @@ internal sealed class NosModule(CombatDefinition definition) : ISimulationModule
 
     private void Resolve(EntityId entity, ModuleContext context)
     {
-        ref readonly var module = ref definition.ModuleOf(entity);
+        var module = fitted.Resolve(entity);
         var row = rows.Read(entity);
         var source = definition.Ship(module.Ship);
         var target = definition.Ship(module.Target);

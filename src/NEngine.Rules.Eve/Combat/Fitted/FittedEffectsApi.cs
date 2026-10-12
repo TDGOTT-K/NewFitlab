@@ -9,14 +9,16 @@ public sealed class FittedEffectsApi
     private readonly CombatDefinition definition;
     private readonly IAttributeView attributes;
     private readonly ITableView<FittedHandles> handles;
+    private readonly ITableView<FittedTarget> targets;
 
-    internal FittedEffectsApi(CombatDefinition definition, IAttributeView attributes, ITableView<FittedHandles> handles)
-    { this.definition = definition; this.attributes = attributes; this.handles = handles; }
+    internal FittedEffectsApi(CombatDefinition definition, IAttributeView attributes, ITableView<FittedHandles> handles,
+        ITableView<FittedTarget> targets)
+    { this.definition = definition; this.attributes = attributes; this.handles = handles; this.targets = targets; }
 
     public double Magnitude(EntityId module, int channel)
     {
-        ref readonly var source = ref definition.ModuleOf(module);
-        return Read(definition.Ship(source.Target), handles.Read(module), channel);
+        var target = targets.Read(module).Ordinal;
+        return target < 0 ? 0 : Read(definition.Ship(target), handles.Read(module), channel);
     }
 
     public double DisruptionMagnitude(EntityId weapon, int channel)

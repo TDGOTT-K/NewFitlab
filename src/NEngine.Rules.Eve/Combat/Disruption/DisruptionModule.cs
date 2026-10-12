@@ -32,15 +32,19 @@ internal sealed class DisruptionModule(CombatDefinition definition) : ISimulatio
             ref readonly var module = ref definition.Modules[m];
             var entity = definition.Module(m);
             if (module.Kind != ModuleKind.TrackingDisruption) continue;
-            var timer = module.Active ? context.ScheduleTimer(ModuleCycle.Activation(context.Id, entity, 0,
+            var timer = module.Active && module.HasTarget
+                ? context.ScheduleTimer(ModuleCycle.Activation(context.Id, entity, 0,
                 (int)DisruptionEvent.Activate)) : default;
             rows.Write(entity, new(module.Active, 0, -1, 0, -1, false, timer, default));
         }
         context.Publish(new DisruptionApi(rows.View));
     }
 
+    private FittedApi fitted = null!;
+
     public void Bind(ModuleContext context)
     {
+        fitted = context.Api<FittedApi>(EveModules.Id(EveModule.Fitted));
         attributes = FittedCommands.Bind(context, definition);
         capacitor = context.Api<CapacitorApi>(EveModules.Id(EveModule.Capacitor));
         payments = CapacitorCommands.Bind(context);
@@ -51,11 +55,11 @@ internal sealed class DisruptionModule(CombatDefinition definition) : ISimulatio
     public void Handle(in ScheduledEvent item, ModuleContext context)
     {
         var entity = item.Data.Entity;
-        ref readonly var module = ref definition.ModuleOf(entity);
+        var module = fitted.Resolve(entity);
         var row = rows.Read(entity);
         if (definition.ReplayProjection && item.Data.Code == 4)
         {
-            if (!row.Active)
+            if (!row.Active || row.Activations == 0 && row.ReadyAtUs == 0 && row.RetryAtUs < 0)
             {
                 var timer = context.ScheduleTimer(ModuleCycle.Activation(context.Id, entity,
                     Math.Max(context.TimeUs, row.ReadyAtUs), 1));
@@ -91,7 +95,7 @@ internal sealed class DisruptionModule(CombatDefinition definition) : ISimulatio
 
     private void Activate(EntityId entity, ModuleContext context)
     {
-        ref readonly var module = ref definition.ModuleOf(entity);
+        var module = fitted.Resolve(entity);
         var row = rows.Read(entity);
         if (definition.ReplayProjection && !row.Active) return;
         var source = definition.Ship(module.Ship);

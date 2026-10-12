@@ -7,13 +7,15 @@ public static partial class CombatAdmission
 {
     private static CombatAdmissionError Module(CombatModuleInput m, string shipId, int shipOrdinal,
         Dictionary<string, int> shipIndex, ulong seed, out FittedModule module, bool drone = false,
-        int droneOrdinal = -1)
+        int droneOrdinal = -1, bool allowUntargeted = false)
     {
         module = default;
         if (!Enum.IsDefined(m.Kind) || !Enum.IsDefined(m.RepairLayer)) return CombatAdmissionError.Value;
         if (m.CycleUs <= 0 || !NonNegative(m.CapacitorCost) || !NonNegative(m.Range))
             return CombatAdmissionError.Value;
         var target = -1;
+        bool Target() => m.Target is null ? allowUntargeted
+            : shipIndex.TryGetValue(m.Target, out target) && target != shipOrdinal;
         var profile = default(DamageVector);
         if ((m.Kind == ModuleKind.Missile) != (m.Missile is not null)) return CombatAdmissionError.Value;
         if ((m.Kind == ModuleKind.Neutralizer) != (m.Neutralizer is not null)) return CombatAdmissionError.Value;
@@ -42,7 +44,7 @@ public static partial class CombatAdmission
             return CombatAdmissionError.Value;
         if (m.Kind is ModuleKind.Turret or ModuleKind.Missile)
         {
-            if (m.Target is null || !shipIndex.TryGetValue(m.Target, out target) || target == shipOrdinal)
+            if (!Target())
                 return CombatAdmissionError.Target;
             if (!NonNegative(m.Damage) || !NormalizeProfile(m.Profile, out profile)
                 || (m.Kind == ModuleKind.Turret && (!Positive(m.Tracking) || !Positive(m.SignatureResolution)
@@ -58,7 +60,7 @@ public static partial class CombatAdmission
         }
         else if (m.Kind == ModuleKind.Neutralizer)
         {
-            if (m.Target is null || !shipIndex.TryGetValue(m.Target, out target) || target == shipOrdinal)
+            if (!Target())
                 return CombatAdmissionError.Target;
             if (!Positive(m.Neutralizer!.Amount) || !NonNegative(m.Neutralizer.Falloff)
                 || m.Range + 3 * m.Neutralizer.Falloff > 1e9 || m.Ammo != 0 || m.AmmoPerActivation != 0)
@@ -66,14 +68,14 @@ public static partial class CombatAdmission
         }
         else if (m.Kind == ModuleKind.RemoteCapacitor)
         {
-            if (m.Target is null || !shipIndex.TryGetValue(m.Target, out target) || target == shipOrdinal)
+            if (!Target())
                 return CombatAdmissionError.Target;
             if (m.Ammo != 0 || m.AmmoPerActivation != 0 || m.ReloadCapacity != 0 || m.ReloadDurationUs != 0
                 || m.AutomaticReload || m.ReloadReserve != 0) return CombatAdmissionError.Ammunition;
         }
         else if (m.Kind == ModuleKind.Nos)
         {
-            if (m.Target is null || !shipIndex.TryGetValue(m.Target, out target) || target == shipOrdinal)
+            if (!Target())
                 return CombatAdmissionError.Target;
             if (!Positive(m.Nos!.Amount) || !NonNegative(m.Nos.Falloff)
                 || m.Range + 3 * m.Nos.Falloff > 1e9 || m.Ammo != 0 || m.AmmoPerActivation != 0)
@@ -81,7 +83,7 @@ public static partial class CombatAdmission
         }
         else if (m.Kind == ModuleKind.Ecm)
         {
-            if (m.Target is null || !shipIndex.TryGetValue(m.Target, out target) || target == shipOrdinal)
+            if (!Target())
                 return CombatAdmissionError.Target;
             var p = m.Ecm!;
             if (!NonNegative(p.Radar) || !NonNegative(p.Ladar) || !NonNegative(p.Magnetometric)
@@ -92,7 +94,7 @@ public static partial class CombatAdmission
         }
         else if (m.Kind == ModuleKind.TrackingDisruption)
         {
-            if (m.Target is null || !shipIndex.TryGetValue(m.Target, out target) || target == shipOrdinal)
+            if (!Target())
                 return CombatAdmissionError.Target;
             var p = m.Disruption!;
             if (!double.IsFinite(p.Tracking) || p.Tracking is <= -100 or >= 0
@@ -104,7 +106,7 @@ public static partial class CombatAdmission
         }
         else if (m.Kind == ModuleKind.TargetPainter)
         {
-            if (m.Target is null || !shipIndex.TryGetValue(m.Target, out target) || target == shipOrdinal)
+            if (!Target())
                 return CombatAdmissionError.Target;
             if (!Positive(m.PainterPercent!.Value) || m.PainterPercent > 1e9
                 || m.Ammo != 0 || m.AmmoPerActivation != 0 || m.AutomaticReload || m.ReloadReserve != 0
@@ -113,7 +115,7 @@ public static partial class CombatAdmission
         }
         else if (m.Kind == ModuleKind.StasisWeb)
         {
-            if (m.Target is null || !shipIndex.TryGetValue(m.Target, out target) || target == shipOrdinal)
+            if (!Target())
                 return CombatAdmissionError.Target;
             if (!double.IsFinite(m.WebPercent!.Value) || m.WebPercent is <= -100 or >= 0
                 || m.Ammo != 0 || m.AmmoPerActivation != 0 || m.AutomaticReload || m.ReloadReserve != 0
@@ -122,7 +124,7 @@ public static partial class CombatAdmission
         }
         else if (m.Kind == ModuleKind.WarpDisruption)
         {
-            if (m.Target is null || !shipIndex.TryGetValue(m.Target, out target) || target == shipOrdinal)
+            if (!Target())
                 return CombatAdmissionError.Target;
             if (m.Warp!.Strength is < 1 or > 1_000_000_000
                 || m.Ammo != 0 || m.AmmoPerActivation != 0 || m.AutomaticReload || m.ReloadReserve != 0
@@ -131,7 +133,7 @@ public static partial class CombatAdmission
         }
         else if (m.Kind == ModuleKind.SensorDamp)
         {
-            if (m.Target is null || !shipIndex.TryGetValue(m.Target, out target) || target == shipOrdinal)
+            if (!Target())
                 return CombatAdmissionError.Target;
             if (m.Ammo != 0 || m.AmmoPerActivation != 0 || m.AutomaticReload || m.ReloadReserve != 0)
                 return CombatAdmissionError.Value;
@@ -146,7 +148,7 @@ public static partial class CombatAdmission
         }
         else if (m.Kind == ModuleKind.RemoteRepair)
         {
-            if (m.Target is null || !shipIndex.TryGetValue(m.Target, out target) || target == shipOrdinal)
+            if (!Target())
                 return CombatAdmissionError.Target;
             if (!Positive(m.RepairAmount) || m.RepairAmountSlot < 0 || !NonNegative(m.Falloff)
                 || m.Range + 3 * m.Falloff > 1e9 || m.Ammo != 0 || m.AmmoPerActivation != 0
@@ -159,12 +161,12 @@ public static partial class CombatAdmission
             or ModuleKind.Injection or ModuleKind.Ecm or ModuleKind.SensorDamp or ModuleKind.TrackingDisruption
             or ModuleKind.StasisWeb or ModuleKind.TargetPainter or ModuleKind.RemoteRepair or ModuleKind.RemoteCapacitor
             or ModuleKind.WarpDisruption
-            ? null : SampleKeyCompiler.Compile([
+            || m.Target is null ? null : SampleKeyCompiler.Compile([
             new("domain", Text: m.Kind == ModuleKind.Turret ? TurretSampleDomain : "missile-lifetime-v1"),
             new("seed", Unsigned: seed), new("source", Text: shipId),
             new("ability", Text: m.Id), new("target", Text: m.Target!),
         ], "ordinal");
-        if (m.Kind == ModuleKind.Ecm)
+        if (m.Kind == ModuleKind.Ecm && m.Target is not null)
             key = SampleKeyCompiler.Compile([
                 new("version", Text: "sha256-canonical-v1"), new("seed", Unsigned: seed),
                 new("source", Text: shipId), new("ability", Text: m.Id),

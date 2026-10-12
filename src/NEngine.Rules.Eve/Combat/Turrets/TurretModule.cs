@@ -82,7 +82,7 @@ internal sealed partial class TurretModule(CombatDefinition definition) : ISimul
             var entity = definition.Module(m);
             rows.Write(entity, new TurretRow(module.Active, module.Target, 0, ModuleCycle.NoTime, 0,
                 module.Ammo, module.ReloadReserve, 0, ModuleCycle.NoTime, 0));
-            if (module.Active)
+            if (module.Active && module.HasTarget)
                 ScheduleActivation(context, entity, 0);
         }
         context.Publish(new TurretApi(rows.View));

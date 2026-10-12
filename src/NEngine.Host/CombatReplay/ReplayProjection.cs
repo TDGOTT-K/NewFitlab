@@ -55,7 +55,7 @@ internal sealed partial class ReplayProjection
         }
         Manifest = new("combat-replay-v1", FitEvalContract.EngineVersion, setup.Fits.First().Value.Data.Build,
             rules.Id, setup.Input.Seed, CombatRuleSet.TickUs, Array.AsReadOnly(setup.Input.Teams.ToArray()),
-            initial.AsReadOnly(), missing.AsReadOnly(), setup.Degraded);
+            initial.AsReadOnly(), missing.AsReadOnly(), setup.Degraded, setup.SetupSourceHash);
     }
 
     internal ReplayFrame Frame(int tick, DomainEvent[] raw, IReadOnlyList<RecordedCommand> commands,

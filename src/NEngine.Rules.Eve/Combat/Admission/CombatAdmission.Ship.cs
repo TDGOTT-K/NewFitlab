@@ -37,7 +37,7 @@ public static partial class CombatAdmission
             if (string.IsNullOrEmpty(fitted[i].Id) || (i > 0 && fitted[i].Id == fitted[i - 1].Id))
                 return CombatAdmissionError.Identity;
             var error = Module(fitted[i], s.Id, ordinal, shipIndex, seed, out var module,
-                s.Drone is not null, droneOrdinal);
+                s.Drone is not null, droneOrdinal, allowUntargeted: s.SessionFit is not null);
             if (error != CombatAdmissionError.None) return error;
             modules.Add(module);
         }

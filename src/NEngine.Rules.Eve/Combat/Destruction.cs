@@ -17,7 +17,7 @@ internal static class Destruction
         if (definition.HasDrones) context.Send(EveModules.Id(EveModule.Drones), data);
         for (var i = 0; i < definition.Modules.Length; i++)
         {
-            ref readonly var module = ref definition.Modules[i];
+            var module = context.Api<Fitted.FittedApi>(EveModules.Id(EveModule.Fitted)).Resolve(definition.Module(i));
             if (module.Kind is ModuleKind.Turret or ModuleKind.Missile || module.IsDroneWeapon) continue;
             if (definition.Ship(module.Ship) != ship
                 && (!module.HasTarget || definition.Ship(module.Target) != ship)) continue;

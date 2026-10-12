@@ -13,7 +13,7 @@ internal sealed partial class RepairModule
     /// </summary>
     private void Activate(EntityId entity, ModuleContext context)
     {
-        ref readonly var module = ref definition.ModuleOf(entity);
+        var module = fitted.Resolve(entity);
         var row = rows.Read(entity);
         if (definition.ReplayProjection && (!row.Active
             || context.TimeUs < ModuleCycle.Due(row.ReadyAtUs, row.RetryAtUs))) return;
@@ -61,7 +61,7 @@ internal sealed partial class RepairModule
     /// <summary>Deliver the paid amount; Defense owns clamping, layer writes and the applied fact.</summary>
     private void Complete(EntityId entity, ModuleContext context)
     {
-        ref readonly var module = ref definition.ModuleOf(entity);
+        var module = fitted.Resolve(entity);
         var row = rows.Read(entity);
         var ship = definition.Ship(module.Ship);
         var target = module.Kind == ModuleKind.RemoteRepair ? definition.Ship(module.Target) : ship;

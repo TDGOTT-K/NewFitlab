@@ -55,10 +55,13 @@ public sealed class CombatReplayMagnitudeTests
         var third = strong with { Id = "d" };
         var target = input.Ships[2];
         var rawWeak = Assert.Single(CombatReplaySession.Open(Shared.Data,
-            input with { Ships = [weak, target] }).InitialFrame.ActiveEffects).Magnitude;
+            input with { Ships = [weak, target], Setup = CombatReplaySessionTests.Targets("a") })
+            .InitialFrame.ActiveEffects).Magnitude;
         var rawStrong = Assert.Single(CombatReplaySession.Open(Shared.Data,
-            input with { Ships = [strong, target] }).InitialFrame.ActiveEffects).Magnitude;
-        var session = CombatReplaySession.Open(Shared.Data, input with { Ships = [weak, strong, third, target] });
+            input with { Ships = [strong, target], Setup = CombatReplaySessionTests.Targets("b") })
+            .InitialFrame.ActiveEffects).Magnitude;
+        var session = CombatReplaySession.Open(Shared.Data, input with { Ships = [weak, strong, third, target],
+            Setup = CombatReplaySessionTests.Targets("a", "b", "d") });
         var initial = session.InitialFrame;
         var initialBytes = ReplayJson.Bytes(initial);
         foreach (var field in fields.Split(','))
@@ -92,6 +95,7 @@ public sealed class CombatReplayMagnitudeTests
             "[Rifter, gun]\nTracking Enhancer II\n\n200mm AutoCannon II, EMP S\n");
         var target = input.Ships[2] with { Fit = targetFit with { Modules = targetFit.Modules
             .Select(m => m.Rack == Rack.High ? m with { State = ModuleState.Active } : m).ToArray() } };
+        input = input with { Setup = CombatReplaySessionTests.Targets("a") };
         var session = CombatReplaySession.Open(Shared.Data, input with { Ships = [source, target] });
         var magnitude = Assert.Single(session.InitialFrame.ActiveEffects).Magnitude;
         Assert.True(magnitude["tracking"] < 0);
@@ -102,7 +106,8 @@ public sealed class CombatReplayMagnitudeTests
                 { State = NEngine.Dogma.Fit.ModuleState.Online }] } }, target] });
         Assert.Empty(stopped.InitialFrame.ActiveEffects);
         var duplicate = source with { Id = "b" };
-        var invalid = input with { Ships = [source, duplicate, target] };
+        var invalid = input with { Ships = [source, duplicate, target],
+            Setup = CombatReplaySessionTests.Targets("a", "b") };
         var fault = Assert.Throws<ScenarioFault>(() => CombatReplaySession.Open(Shared.Data, invalid));
         Assert.Equal("UNSUPPORTED_MECHANISM", fault.Code);
         Assert.Equal("a/med:0", fault.Path);

@@ -30,12 +30,15 @@ internal sealed partial class ReplayProjection
             var state = item.State.ToString().ToLowerInvariant();
             int? charges = null;
             long? start = null, cycle = null;
-            string? target = null;
+            var initial = setup.InitialState.Ships.Single(s => s.Id == id);
+            string? target = initial.Modules.Single(m => m.Path == item.Path).TargetId;
             ReplayReload? reload = null;
             var charge = item.Other >= 0 ? setup.Fits[id].Items[item.Other].TypeId : (int?)null;
+            if (initial.Supplies.TryGetValue(item.Path!, out var supply)) charges = supply.Loaded;
             for (var m = 0; m < runtime.Definition.Modules.Length; m++)
             {
-                var module = runtime.Definition.Modules[m];
+                var module = Api<NEngine.Rules.Eve.Combat.Fitted.FittedApi>(EveModule.Fitted)
+                    .Resolve(runtime.Definition.Module(m));
                 if (module.Ship != ship || ModulePath(module) != item.Path || module.IsDroneWeapon) continue;
                 var entity = runtime.Definition.Module(m);
                 var row = ModuleState(module, entity);
@@ -43,7 +46,7 @@ internal sealed partial class ReplayProjection
                     : item.State == NEngine.Dogma.Fit.ModuleState.Offline ? "offline" : "online";
                 cycle = module.CycleUs;
                 start = row.Active && row.Activations > 0 ? row.Ready - module.CycleUs : null;
-                target = row.Active && row.Target >= 0 ? runtime.Definition.Ships[row.Target].Id : null;
+                target = row.Target >= 0 ? runtime.Definition.Ships[row.Target].Id : null;
                 if (module.Kind is ModuleKind.Turret or ModuleKind.Missile)
                 {
                     var weapon = Api<TurretApi>(EveModule.Turrets).Read(entity);
