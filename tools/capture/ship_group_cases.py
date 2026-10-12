@@ -53,6 +53,8 @@ BATCHES = {160: FITS, 163: (
 )}
 SUPPORTED_163 = (1022, 1305, 4902, 5087)
 BATCHES[468] = tuple(f for f in BATCHES[163] if f[0] == 4594)
+# A promoted diagnostic keeps the same input provenance through either batch selector.
+INPUT_ISSUES = {(4594, "Bane"): 468}
 
 
 def read(path):
@@ -122,7 +124,8 @@ def audit(sde, verdicts):
 def inputs(fits, issue):
     for group, hull, modules, states in fits:
         name = case_id(group, hull)
-        case = {"id": name, "source": f"issue #{issue} partial S4 published ship group {group} representative",
+        source_issue = INPUT_ISSUES.get((group, hull), issue)
+        case = {"id": name, "source": f"issue #{source_issue} partial S4 published ship group {group} representative",
                 "eft": "\n".join((f"[{hull}, S4 group {group} representative]", *modules)), "skills": "all5"}
         if states:
             case["states"] = states
