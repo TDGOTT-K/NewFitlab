@@ -90,7 +90,8 @@ class EftCargoTests(unittest.TestCase):
         modules = {"eos": eos, "eos.db": eos.db, "eos.const": types.SimpleNamespace(
             FittingModuleState=types.SimpleNamespace(OFFLINE=0, ONLINE=1, ACTIVE=2, OVERHEATED=3),
             FittingSlot=types.SimpleNamespace(LOW=0, MED=1, HIGH=2, RIG=3, SUBSYSTEM=4))}
-        for kind in ("Booster", "Cargo", "Drone", "Fighter", "Implant", "Module", "Ship", "Fit", "Character"):
+        for kind in ("Booster", "Cargo", "Drone", "Fighter", "Implant", "Module",
+                     "Ship", "Citadel", "Fit", "Character"):
             cls = {"Fit": Fit, "Fighter": Fighter,
                    "Character": types.SimpleNamespace(getAll5=lambda: None)}.get(kind, Entity)
             modules["eos.saveddata." + kind.lower()] = types.SimpleNamespace(**{kind: cls})
@@ -103,6 +104,11 @@ class EftCargoTests(unittest.TestCase):
             self.assertEqual(5, fit.drones[0].amount)
             self.assertEqual({i.ID for i in items.values()}, set(audited))
             self.assertEqual({}, capture["total_exclusions"](fit, audited))
+            modules["eos.saveddata.citadel"].Citadel = type("Citadel", (Entity,), {})
+            items["Hull"].category.name = "Structure"
+            structure, _, _ = capture["parse_fit"]({**case, "eft": "[Hull, structure]"})
+            self.assertIsInstance(structure.ship, modules["eos.saveddata.citadel"].Citadel)
+            items["Hull"].category.name = "Ship"
             bay, bay_paths, audited = capture["parse_fit"]({**case,
                 "eft": "[Hull, fit]\nFighter x25\n\nCharge x40\nFighter x2"})
             self.assertEqual({"ship", "drone:0"}, set(bay_paths))
