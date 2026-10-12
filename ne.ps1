@@ -119,6 +119,13 @@ try {
       & $exe build tools/NEngine.Check -c Release -v:q --nologo
       if ($LASTEXITCODE -eq 0) { & $exe tools/NEngine.Check/bin/Release/net10.0/NEngine.Check.dll @Rest }
     }
+    'replay' {
+      if ($Rest.Count -ne 2 -or $Rest[0] -ne 'verify') { throw 'Usage: ./ne.ps1 replay verify <file>' }
+      & $exe build src/NEngine.Cli -c Release -m:1 --nologo -v:minimal `
+        -p:RestoreLockedMode=true -p:UseSharedCompilation=false
+      if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      & $exe src/NEngine.Cli/bin/Release/net10.0/NEngine.Cli.dll replay @Rest
+    }
     'script-bench' {
       & $exe build tools/NEngine.ScriptBench -c Release -m:1 --nologo -v:minimal `
         -p:RestoreLockedMode=true -p:UseSharedCompilation=false

@@ -101,11 +101,12 @@ public sealed class CombatReplaySession
             };
         }).ToArray());
         var setup = ScenarioAdmission.Compile(data, rules, owned, requested, setupSourceHash);
-        if (ReplayJson.Bytes(setup.InitialState).AsSpan().SequenceEqual(ReplayJson.Bytes(state)) is false)
-            throw new ScenarioFault("INVALID_INPUT", "initialState");
-        if (degraded is not null && !ReplayJson.Bytes(setup.Degraded).AsSpan()
-            .SequenceEqual(ReplayJson.Bytes(degraded)))
-            throw new ScenarioFault("INVALID_INPUT", "manifest/degraded");
+        if (ReplayComparison.Difference(ReplayComparison.Element(setup.InitialState),
+            ReplayComparison.Element(state), "initialState") is { } statePath)
+            throw new ScenarioFault("INVALID_INPUT", statePath);
+        if (degraded is not null && ReplayComparison.Difference(ReplayComparison.Element(setup.Degraded),
+            ReplayComparison.Element(degraded), "manifest.degraded") is { } degradedPath)
+            throw new ScenarioFault("INVALID_INPUT", degradedPath);
         return new(setup, rules);
     }
 
@@ -227,6 +228,15 @@ public sealed class CombatReplaySession
 
     public void Cancel() => Volatile.Write(ref canceled, 1);
 
+    // The verifier owns this fresh session and supplies only recorded commands; no input scheduling.
+    internal ReplayFrame ReplayRecordedTick(int tick, IReadOnlyList<RecordedCommand> commands)
+    {
+        foreach (var command in commands) runtime.Submit(command);
+        runtime.World.AdvanceTo(tick * CombatRuleSet.TickUs);
+        var outcomes = runtime.DrainCommands();
+        return projection.Frame(tick, runtime.Kernel.DrainEvents(), outcomes.Commands, outcomes.Rejections);
+    }
+
     public object Observe(string owner)
     {
         lock (gate)
@@ -241,7 +251,7 @@ public sealed class CombatReplaySession
         }
     }
 
-    internal object Export(string path)
+    public object Export(string path)
     {
         var range = Frames(0, Tick);
         using (var file = File.Create(path))
