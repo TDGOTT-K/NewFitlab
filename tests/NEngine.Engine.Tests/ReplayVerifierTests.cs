@@ -239,4 +239,22 @@ public sealed class ReplayVerifierTests
         session.Step("all", 0, 5);
         var file = new ReplayTestFile(); session.Export(file.Path); return file;
     }
+
+    [Fact]
+    public void Footer_must_follow_the_single_tick_that_exhausts_the_record_budget()
+    {
+        var input = Guns();
+        var initial = CombatReplaySession.Open(Shared.Data, input);
+        var limited = CombatReplaySession.Open(Shared.Data, input,
+            new CombatRuleSet(Shared.Data, initial.RecordBytes + 100));
+        limited.Step("all", 0, 5);
+        Assert.Equal(1, limited.Tick);
+        using var file = new ReplayTestFile(); limited.Export(file.Path);
+        Assert.True(ReplayVerifier.Verify(Shared.Data, file.Path).Valid);
+        using var complete = Export(input); var lines = complete.Read();
+        lines[0] = JsonNode.Parse(limited.ReplayHeader.GetRawText())!;
+        file.Write(lines);
+        var result = ReplayVerifier.Verify(Shared.Data, file.Path);
+        Assert.False(result.Valid); Assert.Equal("1", result.Tick); Assert.Equal("footer", result.Path);
+    }
 }

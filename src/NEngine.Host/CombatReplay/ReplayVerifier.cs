@@ -49,6 +49,7 @@ public static class ReplayVerifier
             Match(session.Manifest, manifest, "header.manifest");
             var structure = new ReplayStructure(session.Manifest);
             var frame = session.InitialFrame;
+            var recordBytes = session.RecordBytes; // Includes header, t=0 and the reserved maximum footer.
             var tick = 0;
             long sequence = 0;
             var memory = new Dictionary<string, string>(StringComparer.Ordinal);
@@ -83,11 +84,13 @@ public static class ReplayVerifier
                 structure.Check(recordedFrame, tick);
                 Match(frame.Hash, recordedFrame.GetProperty("hash"), "frame.hash");
                 Match(frame, recordedFrame, "frame");
+                if (tick > 0) recordBytes += ReplayJson.Size(line);
                 if (tick > 0 && tick % 300 == 0)
                 {
                     jsonPath = "checkpoint";
-                    Match(new { type = "checkpoint", tick, memory },
-                        Read(reader, "checkpoint"), "checkpoint");
+                    var checkpoint = Read(reader, "checkpoint");
+                    Match(new { type = "checkpoint", tick, memory }, checkpoint, "checkpoint");
+                    recordBytes += ReplayJson.Size(checkpoint);
                 }
                 location = (tick + 1).ToString(System.Globalization.CultureInfo.InvariantCulture);
                 jsonPath = "tick";
@@ -101,7 +104,7 @@ public static class ReplayVerifier
                     if (reader.ReadLine() is not null) Fail("footer.trailingLine");
                     return new(true, "OK", location, "");
                 }
-                if (tick >= input.DurationSeconds)
+                if (tick >= input.DurationSeconds || recordBytes >= rules.RecordBudgetBytes)
                 {
                     location = tick.ToString(System.Globalization.CultureInfo.InvariantCulture);
                     Fail("footer");
