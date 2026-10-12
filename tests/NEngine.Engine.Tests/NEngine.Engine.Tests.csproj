@@ -35,6 +35,7 @@
              Link="Check/CapitalRepairPowerComparison.cs" />
     <Compile Include="../../tools/NEngine.Check/DiagnosticAttribution.cs" Link="Check/DiagnosticAttribution.cs" />
     <Compile Include="../../tools/NEngine.Check/ExplainTrace.cs" Link="Check/ExplainTrace.cs" />
+    <ProjectReference Include="../../tools/NEngine.FitBench/NEngine.FitBench.csproj" ReferenceOutputAssembly="false" />
     <ProjectReference Include="../../src/NEngine.Data/NEngine.Data.csproj" />
     <ProjectReference Include="../../src/NEngine.Dogma/NEngine.Dogma.csproj" />
     <ProjectReference Include="../../src/NEngine.World/NEngine.World.csproj" />

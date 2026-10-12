@@ -1,3 +1,5 @@
+using System.Diagnostics;
+using System.Globalization;
 using NEngine.Check;
 using NEngine.Dogma.Fit;
 using NEngine.Host;
@@ -236,6 +238,34 @@ public sealed class FitTests(ITestOutputHelper output)
             $"retained max={result.RetainedMaximumMilliseconds:F3} ms/fit " +
             $"over {FitBenchmark.MeasurementFits} fits; limit={FitBenchmark.MaximumMilliseconds} ms");
         Assert.True(result.Passed, $"retained max={result.RetainedMaximumMilliseconds:F3} ms/fit");
+    }
+
+    [Fact]
+    public async Task FirstFitCompilationMeetsStartupLimit()
+    {
+        var root = Path.GetFullPath("../../../../..", AppContext.BaseDirectory);
+        var executable = Path.Combine(Environment.GetEnvironmentVariable("DOTNET_ROOT")!,
+            OperatingSystem.IsWindows() ? "dotnet.exe" : "dotnet");
+        var start = new ProcessStartInfo(executable)
+        {
+            WorkingDirectory = root, UseShellExecute = false, CreateNoWindow = true,
+            RedirectStandardInput = true, RedirectStandardOutput = true, RedirectStandardError = true,
+        };
+        start.ArgumentList.Add(Path.Combine(root, "tools/NEngine.FitBench/bin/Release/net10.0/NEngine.FitBench.dll"));
+        using var process = Process.Start(start)!;
+        var cancellation = TestContext.Current.CancellationToken;
+        var stdout = process.StandardOutput.ReadToEndAsync(cancellation);
+        var stderr = process.StandardError.ReadToEndAsync(cancellation);
+        await process.StandardInput.WriteAsync(Rifter.AsMemory(), cancellation);
+        process.StandardInput.Close();
+        await process.WaitForExitAsync(cancellation);
+        Assert.Equal("", await stderr);
+        Assert.Equal(0, process.ExitCode);
+        var milliseconds = double.Parse(await stdout, CultureInfo.InvariantCulture);
+        output.WriteLine($"First Compile + Evaluate: {milliseconds:F3} ms; " +
+            $"limit={FitBenchmark.MaximumFirstMilliseconds} ms (fresh default-runtime process)");
+        Assert.True(milliseconds >= 0 && milliseconds < FitBenchmark.MaximumFirstMilliseconds,
+            $"first compile={milliseconds:F3} ms");
     }
 
     [Theory]
