@@ -324,6 +324,7 @@ CPU 与安全：
 无 sleep、强制 GC/清理、tiering/GC 配置变更或保留 runner 窗口。
 
 `FirstFitCompilationMeetsStartupLimit` 无论测试顺序都启动独立 `NEngine.FitBench` 默认运行时进程，
+探针固定为 Release 构建；测试项目引用显式构建 Release，Debug/IDE 测试也不复用陈旧 Release 输出。
 不预热编译器，计时第一次完整编译/求值；一个超限就失败，没有样本丢弃、均值掩盖或 warn-only。
 阈值公式在测量前写入 issue：12 个连续新进程的首次延迟全部保留，最大值乘 1.5，再向上取整到 10 ms。
 2026-10-13，TDGOTT Windows / SDK 10.0.401 / runtime 10.0.12 / SDE 3503375 校准首次延迟（ms）：
