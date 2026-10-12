@@ -241,7 +241,7 @@ public sealed class CombatReplaySession
         }
     }
 
-    internal object Export(string path)
+    public object Export(string path)
     {
         var range = Frames(0, Tick);
         using (var file = File.Create(path))

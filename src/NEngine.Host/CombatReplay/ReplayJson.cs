@@ -42,6 +42,11 @@ public static class ReplayJson
                 foreach (var item in element.EnumerateArray()) Write(writer, item);
                 writer.WriteEndArray();
                 break;
+            case JsonValueKind.Number:
+                if (element.TryGetInt64(out var signed)) writer.WriteNumberValue(signed);
+                else if (element.TryGetUInt64(out var unsigned)) writer.WriteNumberValue(unsigned);
+                else writer.WriteNumberValue(element.GetDouble());
+                break;
             default: element.WriteTo(writer); break;
         }
     }

@@ -102,6 +102,7 @@ public sealed class CombatReplayCorpusTests
             while (session.Tick < duration) session.Step("step" + session.Tick, session.Revision, duration, 30000);
             Assert.Equal(duration + 1, session.Frames(0, duration).Frames.Count);
             Assert.All(session.Frames(0, duration).Frames, f => Assert.Equal(f.Tick * 1_000_000L, f.TimeUs));
+            VerifyExport(session);
             ids.Add(id);
         }
         // C3 contains scalar analytic/synthetic inputs, not EFT overrides. Use its geometry and duration
@@ -127,6 +128,7 @@ public sealed class CombatReplayCorpusTests
             Assert.Contains(session.InitialFrame.Events,
                 e => e.Kind == (light ? "activationFailed" : "missileLaunched"));
             if (!light) Assert.Contains(session.InitialFrame.Events, e => e.Kind == "spawned");
+            VerifyExport(session);
             ids.Add(fixture.Id);
         }
         Assert.Equal(Directory.GetFiles(System.IO.Path.Combine(Root, "cases/combat"))
@@ -138,5 +140,12 @@ public sealed class CombatReplayCorpusTests
     private static FitEvalRequest Fit(string eft, bool active = false) => CombatReplaySessionTests.Fit(eft, active);
     private static string Json(object value) => JsonSerializer.Serialize(value, FitEvalContract.Json);
     private static double[] Vector(Vec3 value) => [value.X, value.Y, value.Z];
+
+    private static void VerifyExport(CombatReplaySession session)
+    {
+        using var file = new ReplayTestFile();
+        session.Export(file.Path);
+        Assert.Equal(0, ReplayTestFile.Cli(file.Path).ExitCode);
+    }
 
 }

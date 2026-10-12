@@ -1,0 +1,215 @@
+using System.IO.Compression;
+using System.Text;
+using System.Text.Json;
+using NEngine.Data;
+using NEngine.Host.Fitting;
+
+namespace NEngine.Host.CombatReplay;
+
+public sealed record ReplayVerification(bool Valid, string Code, string Tick, string Path);
+
+/// <summary>Streaming validation and deterministic replay. Recorded scripts are never executed.</summary>
+public static class ReplayVerifier
+{
+    public static ReplayVerification Verify(StaticData data, string path)
+    {
+        var location = "header";
+        var jsonPath = "header";
+        try
+        {
+            using var file = File.OpenRead(path);
+            using var gzip = new GZipStream(file, CompressionMode.Decompress);
+            using var reader = new StreamReader(gzip, new UTF8Encoding(false, true));
+            var header = Read(reader, "header");
+            Fields(header, "header", "type", "manifest", "ruleSet", "input", "bundles");
+            Match("header", header.GetProperty("type"), "header.type");
+            var manifest = header.GetProperty("manifest");
+            Match(FitEvalContract.EngineVersion, manifest.GetProperty("engineVersion"),
+                "header.manifest.engineVersion", "VERSION_MISMATCH");
+            Match(data.Build, manifest.GetProperty("dataBuild"), "header.manifest.dataBuild", "VERSION_MISMATCH");
+            var rules = ReplayRuleSet.Load(data, header.GetProperty("ruleSet"),
+                manifest.GetProperty("ruleSetId").GetString()!);
+            jsonPath = "header.input";
+            var input = header.GetProperty("input").Deserialize<ScenarioInput>(FitEvalContract.Json)!;
+            if (input.RuleSetId is not null && input.RuleSetId != rules.Id)
+                throw new ScenarioFault("VERSION_MISMATCH", "header.input.ruleSetId");
+            Match(new Dictionary<string, object>(), header.GetProperty("bundles"), "header.bundles");
+            // Reconstruct at the admission boundary, never by reading scheduled commands during ticks.
+            var setup = ScenarioAdmission.Compile(data, rules, input);
+            var runtime = new ReplayWorld(setup);
+            var projection = new ReplayProjection(runtime, setup, rules);
+            Match(projection.Manifest, manifest, "header.manifest");
+            var structure = new ReplayStructure(projection.Manifest);
+            runtime.World.AdvanceTo(0);
+            var frame = projection.Frame(0, runtime.Kernel.DrainEvents(), [], []);
+            var tick = 0;
+            long sequence = 0;
+            var memory = new Dictionary<string, string>(StringComparer.Ordinal);
+            JsonElement? pending = null;
+            while (true)
+            {
+                location = tick.ToString(System.Globalization.CultureInfo.InvariantCulture);
+                jsonPath = "tick";
+                var line = pending ?? Read(reader, "tick");
+                pending = null;
+                Fields(line, "tick", "type", "tick", "frame", "record");
+                Match("tick", line.GetProperty("type"), "type");
+                Match(tick, line.GetProperty("tick"), "tick");
+                IReadOnlyList<RecordedCommand> commands = [];
+                if (tick == 0) Match<object?>(null, line.GetProperty("record"), "record");
+                else
+                {
+                    jsonPath = "record";
+                    var recorded = line.GetProperty("record");
+                    Fields(recorded, "record", "tick", "commands", "scripts", "scriptReplaced");
+                    foreach (var key in new[] { "commands", "scripts", "scriptReplaced" })
+                        if (recorded.GetProperty(key).ValueKind != JsonValueKind.Array) Fail("record." + key);
+                    UpdateMemory(recorded.GetProperty("scripts"), input, memory);
+                    var record = line.GetProperty("record").Deserialize<TickRecord>(FitEvalContract.Json)!;
+                    if (record.Tick != tick) Fail("record.tick");
+                    commands = record.Commands;
+                    CheckCommands(commands, input, ref sequence);
+                    foreach (var command in commands) runtime.Submit(command);
+                    runtime.World.AdvanceTo(tick * CombatRuleSet.TickUs);
+                    var outcomes = runtime.DrainCommands();
+                    Match(commands, ReplayComparison.Element(outcomes.Commands), "record.commands");
+                    frame = projection.Frame(tick, runtime.Kernel.DrainEvents(), commands, outcomes.Rejections);
+                }
+                var recordedFrame = line.GetProperty("frame");
+                structure.Check(recordedFrame, tick);
+                Match(frame.Hash, recordedFrame.GetProperty("hash"), "frame.hash");
+                Match(frame, recordedFrame, "frame");
+                if (tick > 0 && tick % 300 == 0)
+                {
+                    jsonPath = "checkpoint";
+                    Match(new { type = "checkpoint", tick, memory },
+                        Read(reader, "checkpoint"), "checkpoint");
+                }
+                location = (tick + 1).ToString(System.Globalization.CultureInfo.InvariantCulture);
+                jsonPath = "tick";
+                var next = PeekType(reader, out var nextLine);
+                if (next == "footer")
+                {
+                    location = tick.ToString(System.Globalization.CultureInfo.InvariantCulture);
+                    jsonPath = "footer";
+                    Match(new { type = "footer", ticks = tick, finalHash = frame.Hash,
+                        completed = tick == input.DurationSeconds }, nextLine, "footer");
+                    if (reader.ReadLine() is not null) Fail("footer.trailingLine");
+                    return new(true, "OK", location, "");
+                }
+                if (tick >= input.DurationSeconds)
+                {
+                    location = tick.ToString(System.Globalization.CultureInfo.InvariantCulture);
+                    Fail("footer");
+                }
+                // Keep only a single lookahead line; gzip is consumed once in tick order.
+                pending = nextLine;
+                tick++;
+            }
+        }
+        catch (ScenarioFault e)
+        {
+            return new(false, e.Code, location, e.Path);
+        }
+        catch (JsonException e)
+        {
+            return new(false, "INVALID_REPLAY", location, jsonPath + (e.Path?.TrimStart('$') ?? ""));
+        }
+        catch (Exception e) when (e is IOException or InvalidDataException or DecoderFallbackException
+            or UnauthorizedAccessException
+            or KeyNotFoundException or InvalidOperationException or FormatException or OverflowException)
+        {
+            return new(false, "INVALID_REPLAY", location, jsonPath);
+        }
+    }
+
+    private static JsonElement Read(StreamReader reader, string path)
+    {
+        var text = reader.ReadLine();
+        if (text is null) throw new ScenarioFault("INVALID_REPLAY", path);
+        using var document = JsonDocument.Parse(text);
+        RejectDuplicates(document.RootElement, path);
+        return document.RootElement.Clone();
+    }
+
+    private static string? PeekType(StreamReader reader, out JsonElement line)
+    {
+        line = Read(reader, "tick");
+        return line.GetProperty("type").GetString();
+    }
+
+    private static void CheckCommands(IReadOnlyList<RecordedCommand> commands, ScenarioInput input, ref long seq)
+    {
+        string? owner = null;
+        for (var i = 0; i < commands.Count; i++)
+        {
+            var command = commands[i];
+            var path = "record.commands[" + i + "]";
+            if (command.CommandSeq != seq++) Fail(path + ".commandSeq");
+            if (command.Order != i) Fail(path + ".order");
+            if (command.Source is not ("input" or "manual")) Fail(path + ".source");
+            if (!input.Teams.Any(t => t.Id == command.Owner)
+                || owner is not null && string.CompareOrdinal(owner, command.Owner) > 0) Fail(path + ".owner");
+            owner = command.Owner;
+        }
+    }
+
+    private static void Fields(JsonElement element, string path, params string[] fields)
+    {
+        if (element.ValueKind != JsonValueKind.Object) Fail(path);
+        foreach (var field in fields) if (!element.TryGetProperty(field, out _)) Fail(path + "." + field);
+        foreach (var property in element.EnumerateObject())
+            if (!fields.Contains(property.Name, StringComparer.Ordinal)) Fail(path + "." + property.Name);
+    }
+
+    private static void UpdateMemory(JsonElement scripts, ScenarioInput input, Dictionary<string, string> memory)
+    {
+        var owners = new HashSet<string>(StringComparer.Ordinal);
+        var index = 0;
+        foreach (var script in scripts.EnumerateArray())
+        {
+            var path = "record.scripts[" + index++ + "]";
+            var owner = script.GetProperty("owner").GetString()!;
+            if (!input.Teams.Any(t => t.Id == owner) || !owners.Add(owner)) Fail(path + ".owner");
+            var change = script.GetProperty("memory");
+            switch (change.GetProperty("op").GetString())
+            {
+                case "set":
+                    var value = change.GetProperty("value").GetString();
+                    if (value is null || Encoding.UTF8.GetByteCount(value) > 2 * 1024 * 1024)
+                        Fail(path + ".memory.value");
+                    memory[owner] = value!;
+                    break;
+                case "keep": break;
+                default: Fail(path + ".memory.op"); break;
+            }
+        }
+    }
+
+    private static void RejectDuplicates(JsonElement element, string path)
+    {
+        if (element.ValueKind == JsonValueKind.Object)
+        {
+            var seen = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var property in element.EnumerateObject())
+            {
+                var child = path + "." + property.Name;
+                if (!seen.Add(property.Name)) Fail(child);
+                RejectDuplicates(property.Value, child);
+            }
+        }
+        else if (element.ValueKind == JsonValueKind.Array)
+        {
+            var i = 0;
+            foreach (var value in element.EnumerateArray()) RejectDuplicates(value, path + "[" + i++ + "]");
+        }
+    }
+
+    private static void Match<T>(T expected, JsonElement actual, string path, string code = "REPLAY_MISMATCH")
+    {
+        if (ReplayComparison.Difference(ReplayComparison.Element(expected), actual, path) is { } difference)
+            throw new ScenarioFault(code, difference);
+    }
+
+    private static void Fail(string path) => throw new ScenarioFault("INVALID_REPLAY", path);
+}

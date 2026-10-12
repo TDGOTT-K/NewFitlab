@@ -1,0 +1,56 @@
+using NEngine.Host.CombatReplay;
+using NEngine.Rules.Eve.Combat;
+using Xunit;
+
+namespace NEngine.Engine.Tests;
+
+public sealed class ReplaySizeTests(ITestOutputHelper output)
+{
+    [Fact]
+    public void Hundred_ship_C1_C8_mixed_workload_meets_frame_and_gzip_targets_for_300_seconds()
+    {
+        // Five pairs per mechanism plus twenty recharge controls: 100 ships, no scripts.
+        string[] fits =
+        [
+            "[Rifter, C1 recharge]\n",
+            "[Rifter, C2 turret]\n\n\n200mm AutoCannon II, EMP S\n",
+            "[Kestrel, C3 missile]\n\n\nLight Missile Launcher I, Scourge Light Missile\n",
+            "[Vexor, C4 drone]\n\n\n\nHobgoblin II x1\n",
+            "[Rifter, C5 energy]\n\n\nSmall Energy Neutralizer II\n",
+            "[Rifter, C6 repair]\nSmall Armor Repairer II\n",
+            "[Rifter, C7 web]\n\nStasis Webifier II\n",
+            "[Rifter, C8 logistics]\n\n\nSmall Remote Shield Booster II\n",
+        ];
+        var ships = new List<ScenarioShip>();
+        var controls = CombatReplaySessionTests.Fit(fits[0]);
+        for (var mechanism = 0; mechanism < fits.Length; mechanism++)
+        {
+            var fit = CombatReplaySessionTests.Fit(fits[mechanism], true);
+            if (mechanism == 3) fit = fit with { Drones = [fit.Drones[0] with { Active = 1 }] };
+            for (var pair = 0; pair < 5; pair++)
+            {
+                var id = "m" + mechanism + "p" + pair;
+                ships.Add(new(id, "red", id, fit, new(pair * 10, 0, 0), Vec3.Zero, Armor: 0.8));
+                ships.Add(new(id + "t", mechanism == 7 ? "red" : "blue", id + "t", controls,
+                    new(1000 + pair * 10, 0, 0), Vec3.Zero, Shield: 0.8));
+            }
+        }
+        for (var i = 0; i < 20; i++)
+            ships.Add(new("control" + i, "blue", "Recharge", controls, new(i, 1000, 0), Vec3.Zero));
+        var input = new ScenarioInput(17, 300,
+            [new("red", "Red", "#c44"), new("blue", "Blue", "#44c")], ships);
+        var session = CombatReplaySession.Open(Shared.Data, input);
+        while (session.Tick < 300) session.Step("step" + session.Tick, session.Revision, 300, 30000);
+        var frames = session.Frames(0, 300).Frames;
+        Assert.Equal(100, session.Manifest.Entities.Count);
+        Assert.Contains(frames.SelectMany(f => f.Events), e => e.Kind == "spawned");
+        var largest = frames.Max(f => ReplayJson.Size(f with { Events = [] }) - 1);
+        using var file = new ReplayTestFile(); session.Export(file.Path);
+        var bytes = new FileInfo(file.Path).Length;
+        output.WriteLine("max frame excluding events: {0} bytes; gzip 300s: {1}; projected hour: {2}",
+            largest, bytes, bytes * 12);
+        Assert.True(largest <= 60 * 1024, "Frame size: " + largest);
+        Assert.True(bytes * 12 <= 40 * 1024 * 1024, "Projected gzip size: " + bytes * 12);
+        Assert.True(ReplayVerifier.Verify(Shared.Data, file.Path).Valid);
+    }
+}
