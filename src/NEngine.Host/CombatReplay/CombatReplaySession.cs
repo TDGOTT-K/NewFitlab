@@ -84,7 +84,20 @@ public sealed class CombatReplaySession
         }
     }
 
+    internal ApplyResult ApplySource(string opId, long expectedRevision)
+    {
+        lock (gate)
+        {
+            if (Begin<ApplyResult>(opId, expectedRevision) is { } old) return old;
+            return Fail<ApplyResult>(opId, "UNSUPPORTED_MECHANISM", "source");
+        }
+    }
+
     public StepResult Step(string opId, long expectedRevision, int ticks = 1, int budgetMs = 2000)
+        => StepOnWorker(opId, expectedRevision, ticks, budgetMs, CancellationToken.None);
+
+    internal StepResult StepOnWorker(string opId, long expectedRevision, int ticks, int budgetMs,
+        CancellationToken cancellationToken)
     {
         int from;
         long acceptedRevision;
@@ -128,7 +141,8 @@ public sealed class CombatReplaySession
                     exhausted = recordBytes >= RuleSet.RecordBudgetBytes;
                 }
                 if (exhausted) { stop = "RECORD_BUDGET"; break; }
-                if (Volatile.Read(ref canceled) != 0) { stop = "CANCELED"; break; }
+                if (Volatile.Read(ref canceled) != 0 || cancellationToken.IsCancellationRequested)
+                { stop = "CANCELED"; break; }
                 if (clock.ElapsedMilliseconds >= budgetMs) { stop = "BUDGET"; break; }
             }
             lock (gate)
@@ -157,6 +171,45 @@ public sealed class CombatReplaySession
     }
 
     public void Cancel() => Volatile.Write(ref canceled, 1);
+
+    public object Observe(string owner)
+    {
+        lock (gate)
+        {
+            RequireOpen();
+            if (!input.Teams.Any(t => t.Id == owner)) throw new ScenarioFault("INVALID_INPUT", "owner");
+            var frame = frames[^1];
+            var ids = input.Ships.Where(s => s.Team == owner).Select(s => s.Id).ToHashSet(StringComparer.Ordinal);
+            return new { owner, tick = frame.Tick, revision, observation = (object?)null, memory = (string?)null,
+                entities = frame.Entities.Where(e => ids.Contains(e.Id)).ToArray(),
+                unsupported = new[] { "scripts.observation", "scripts.memory" } };
+        }
+    }
+
+    internal object Export(string path)
+    {
+        var range = Frames(0, Tick);
+        using (var file = File.Create(path))
+        using (var gzip = new System.IO.Compression.GZipStream(file, System.IO.Compression.CompressionLevel.Optimal))
+        {
+            void Write(object value)
+            {
+                gzip.Write(ReplayJson.Bytes(value));
+                gzip.WriteByte((byte)'\n');
+            }
+            Write(new { type = "header", manifest = Manifest, ruleSet = RuleSet.Package,
+                input = OriginalInput, bundles = new Dictionary<string, object>() });
+            for (var tick = 0; tick < range.Frames.Count; tick++)
+            {
+                Write(new { type = "tick", tick, frame = range.Frames[tick], record = range.Records[tick] });
+                if (tick > 0 && tick % 300 == 0) Write(new { type = "checkpoint", tick, memory = new { } });
+            }
+            Write(new { type = "footer", ticks = range.Frames.Count - 1, finalHash = range.Frames[^1].Hash,
+                completed = range.Frames.Count - 1 == input.DurationSeconds });
+        }
+        return new { bytes = new FileInfo(path).Length, ticks = range.Frames.Count - 1,
+            finalHash = range.Frames[^1].Hash };
+    }
 
     public FrameRange Frames(int fromTick, int toTick)
     {
@@ -189,7 +242,8 @@ public sealed class CombatReplaySession
                 : throw new ScenarioFault("INVALID_INPUT", "opId");
         if (expectedRevision != revision)
             return Fail<T>(opId, "REVISION_MISMATCH", "expectedRevision", new { revision, tick = frames.Count - 1 });
-        if (exhausted) return Fail<T>(opId, "RECORD_BUDGET_EXHAUSTED", "session");
+        if (exhausted) return Fail<T>(opId, "RECORD_BUDGET_EXHAUSTED", "session",
+            new { recordBytes, recordBudgetBytes = RuleSet.RecordBudgetBytes, requiredBytes = 0 });
         return null;
     }
 
