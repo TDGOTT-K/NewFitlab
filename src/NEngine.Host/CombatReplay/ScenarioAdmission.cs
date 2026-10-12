@@ -27,6 +27,7 @@ internal static class ScenarioAdmission
             if (command.Tick < 1 || command.Tick > input.DurationSeconds || !teams.Contains(command.Owner))
                 throw new ScenarioFault("INVALID_INPUT", "commands");
         var ships = ScenarioInitialAdmission.Prepare(data, input, initial);
+        var requestedInput = input with { Setup = null, Ships = ships.Select(s => s.Ship).ToArray() };
         var ids = new HashSet<string>(StringComparer.Ordinal);
         var fits = new Dictionary<string, CompiledFit>(StringComparer.Ordinal);
         var degraded = new List<MechanismDiagnostic>();
@@ -89,13 +90,13 @@ internal static class ScenarioAdmission
         {
             if (!input.AllowOfflineUnsupported)
                 throw new ScenarioFault("UNSUPPORTED_MECHANISM", receiverFailures[0].Path, receiverFailures);
-            var paths = receiverFailures.Select(f => f.Path).ToHashSet(StringComparer.Ordinal);
+            var paths = degraded.Concat(receiverFailures).Select(f => f.Path).ToHashSet(StringComparer.Ordinal);
             var offline = new ReplayInitialState(initial.Ships.Select(s => s with
             { Modules = s.Modules.Select(m => paths.Contains(s.Id + "/" + m.Path)
                 ? m with { State = ModuleState.Offline } : m).ToArray() }).ToArray());
             var admittedInput = Compile(data, rules, input, offline, setupSourceHash);
-            return admittedInput with { Input = input,
-                Degraded = admittedInput.Degraded.Concat(receiverFailures).ToList().AsReadOnly() };
+            return admittedInput with { Input = requestedInput,
+                Degraded = degraded.Concat(admittedInput.Degraded).Concat(receiverFailures).ToList().AsReadOnly() };
         }
         ScenarioDrones.Add(input, ships, bodies, fits);
         var admitted = CombatAdmission.Compile(new(input.Seed, bodies), replayProjection: true);
@@ -106,7 +107,7 @@ internal static class ScenarioAdmission
             Supplies = ScenarioSupplies.Normalize(s, fits[s.Id]),
         }).ToArray());
         return new(admitted.Value ?? throw new ScenarioFault("INVALID_INPUT", admitted.Location,
-            admitted.Error), input, fits, degraded.AsReadOnly(), normalized, setupSourceHash, bodies);
+            admitted.Error), requestedInput, fits, degraded.AsReadOnly(), normalized, setupSourceHash, bodies);
     }
 
     internal static readonly int[] HullRoots = [37, 70, 4, 162, 76, 564, 552, 104, 482, 55, 479, 263, 265, 9,

@@ -59,7 +59,7 @@ internal sealed class PainterModule(CombatDefinition definition) : ISimulationMo
         var row = rows.Read(entity);
         if (definition.ReplayProjection && item.Data.Code == 4)
         {
-            if (!row.Active || row.Activations == 0 && row.ReadyAtUs == 0 && row.RetryAtUs < 0)
+            if (!row.Active || row.Activation == default)
             {
                 var timer = context.ScheduleTimer(ModuleCycle.Activation(context.Id, entity,
                     Math.Max(context.TimeUs, row.ReadyAtUs), 1));

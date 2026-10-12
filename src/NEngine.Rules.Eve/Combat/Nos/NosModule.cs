@@ -88,7 +88,8 @@ internal sealed class NosModule(CombatDefinition definition) : ISimulationModule
         if (ReplayControls.Command(definition, context, item.Data.Entity, item.Data.Code,
             control.Active, ModuleCycle.Due(control.ReadyAtUs, control.RetryAtUs), out var active))
         {
-            rows.Write(item.Data.Entity, control with { Active = active });
+            rows.Write(item.Data.Entity, control with { Active = active,
+                ReadyAtUs = ReplayControls.StartedAt(control.ReadyAtUs, active, context.TimeUs) });
             return;
         }
         if ((NosEvent)item.Data.Code == NosEvent.Activate) Activate(item.Data.Entity, context);

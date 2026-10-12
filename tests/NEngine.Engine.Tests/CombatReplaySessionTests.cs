@@ -83,7 +83,7 @@ public sealed class CombatReplaySessionTests
     {
         var input = Webs();
         var ship = input.Ships[0] with { Fit = Fit("[Scorpion, burst]\n\nBurst Jammer II\n", true) };
-        input = input with { Ships = [ship, input.Ships[2]], Setup = Targets("a") };
+        input = input with { Ships = [ship, input.Ships[2]], Setup = "setup.lock('a','c');" };
         var error = Assert.Throws<ScenarioFault>(() => CombatReplaySession.Open(Shared.Data, input));
         Assert.Equal("UNSUPPORTED_MECHANISM", error.Code);
         Assert.Equal("a/med:0", error.Path);

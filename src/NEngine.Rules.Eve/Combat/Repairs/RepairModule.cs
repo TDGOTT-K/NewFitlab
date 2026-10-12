@@ -100,7 +100,8 @@ internal sealed partial class RepairModule(CombatDefinition definition) : ISimul
         {
             rows.Write(item.Data.Entity, item.Data.Code == ReplayControls.Death
                 ? control with { Active = false, PendingCause = -1, PendingDueUs = -1, PendingAmount = 0 }
-                : control with { Active = active });
+                : control with { Active = active,
+                    ReadyAtUs = ReplayControls.StartedAt(control.ReadyAtUs, active, context.TimeUs) });
             return;
         }
         if ((RepairEvent)item.Data.Code == RepairEvent.Start)

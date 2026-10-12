@@ -53,8 +53,7 @@ internal static class ScenarioInitialAdmission
                         var effects = data.TypeEffects(type).ToArray();
                         var effect = effects.FirstOrDefault(e => e.IsDefault);
                         var kind = effects.Any(e => e.IsDefault) ? ReplayMechanisms.Kind(effect.EffectId) : null;
-                        var targetable = effects.Any(e => e.IsDefault && data.Effect(e.EffectId).Category
-                            is EffectCategory.Active or EffectCategory.Target or EffectCategory.Area);
+                        var targetable = effects.Any(e => data.Effect(e.EffectId).Category == EffectCategory.Target);
                         if ((!targetable && kind is null) || kind is ModuleKind.LocalRepair or ModuleKind.Injection)
                             throw new ScenarioFault("INVALID_INPUT", ship.Id + "/" + module.Path + "/target");
                     }

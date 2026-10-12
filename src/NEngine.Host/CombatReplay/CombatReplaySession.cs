@@ -81,6 +81,7 @@ public sealed class CombatReplaySession
         var owned = JsonSerializer.Deserialize<ScenarioInput>(ReplayJson.Bytes(input), Fitting.FitEvalContract.Json)!;
         var state = JsonSerializer.Deserialize<ReplayInitialState>(ReplayJson.Bytes(initialState),
             Fitting.FitEvalContract.Json)!;
+        ScenarioInitialAdmission.Prepare(data, owned, state);
         // Re-admit the requested fit states from the source-free input. The recorded state is the
         // normalized runtime result (including offline downgrades), so it must not become the source
         // of degradation diagnostics or allow a forged manifest to alter the engine decision.
@@ -251,8 +252,7 @@ public sealed class CombatReplaySession
                 gzip.Write(ReplayJson.Bytes(value));
                 gzip.WriteByte((byte)'\n');
             }
-            Write(new { type = "header", manifest = Manifest, ruleSet = RuleSet.Package,
-                input = OriginalInput, bundles = new Dictionary<string, object>() });
+            Write(ReplayHeader);
             for (var tick = 0; tick < range.Frames.Count; tick++)
             {
                 Write(new { type = "tick", tick, frame = range.Frames[tick], record = range.Records[tick] });

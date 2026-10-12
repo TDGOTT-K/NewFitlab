@@ -65,7 +65,15 @@ internal sealed partial class FittedModuleState(CombatDefinition definition) : I
     {
         var entity = item.Data.Entity;
         var previous = Resolve(entity);
-        targets!.Write(entity, new(checked((int)item.Data.Token)));
+        var target = checked((int)item.Data.Token);
+        if (previous.Kind is ModuleKind.Turret or ModuleKind.Missile)
+        {
+            var failure = context.Api<Targeting.TargetingApi>(EveModules.Id(EveModule.Targeting))
+                .Failure(definition.Ship(previous.Ship), definition.Ship(target), context.TimeUs);
+            var weapon = context.Api<Turrets.TurretApi>(EveModules.Id(EveModule.Turrets)).Read(entity);
+            if (failure != EveReason.None || weapon.ReloadDueUs >= 0) return;
+        }
+        targets!.Write(entity, new(target));
         if (!previous.HasTarget) Register(entity, Resolve(entity));
     }
 

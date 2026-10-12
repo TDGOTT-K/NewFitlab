@@ -69,8 +69,7 @@ internal sealed class ScenarioBuilder
                     ship = ship with { Fractions = Fractions(args[1], ship.Fractions) }; break;
                 case "setSupplies":
                     path += "/supplies";
-                    ship = ship with { Supplies = args[1].Deserialize<Dictionary<string, ScenarioSupply>>(
-                        FitEvalContract.Json) ?? throw Invalid() }; break;
+                    ship = ship with { Supplies = Supplies(args[1], path) }; break;
                 case "lock":
                     path += "/locks"; ship = ship with { Locks = ship.Locks.Append(Text(args[1])).ToArray() }; break;
                 case "setModuleState": case "setModuleTarget":
@@ -85,7 +84,7 @@ internal sealed class ScenarioBuilder
                     if (!ship.Drones.Any(d => d.Path == Text(args[1])))
                         throw new ScenarioFault("INVALID_INPUT", path, "Unknown drone path");
                     ship = ship with { Drones = ship.Drones.Select(d => d.Path != Text(args[1]) ? d
-                        : name == "setDroneState" ? d with { State = args[2].GetInt32() }
+                        : name == "setDroneState" ? d with { State = Integer(args[2], path) }
                         : d with { TargetId = Text(args[2]) }).ToArray() }; break;
                 default: throw Invalid();
             }
@@ -106,6 +105,28 @@ internal sealed class ScenarioBuilder
     private static double Number(JsonElement value) => value.ValueKind == JsonValueKind.Number ? value.GetDouble()
         : value.ValueKind == JsonValueKind.Object && value.TryGetProperty("$setupNumber", out _) ? double.NaN
         : throw Invalid();
+    private static int Integer(JsonElement value, string path)
+    {
+        var number = Number(value);
+        if (!double.IsFinite(number) || number < int.MinValue || number > int.MaxValue
+            || number != Math.Truncate(number)) throw new ScenarioFault("INVALID_INPUT", path, "Expected integer");
+        return (int)number;
+    }
+    private static Dictionary<string, ScenarioSupply> Supplies(JsonElement value, string path)
+    {
+        if (value.ValueKind != JsonValueKind.Object) throw Invalid();
+        var result = new Dictionary<string, ScenarioSupply>(StringComparer.Ordinal);
+        foreach (var entry in value.EnumerateObject())
+        {
+            var supply = entry.Value;
+            if (supply.ValueKind != JsonValueKind.Object || !supply.TryGetProperty("loaded", out var loaded)
+                || !supply.TryGetProperty("reserve", out var reserve)
+                || supply.EnumerateObject().Any(p => p.Name is not ("loaded" or "reserve"))) throw Invalid();
+            result.Add(entry.Name, new(Integer(loaded, path + "/" + entry.Name),
+                Integer(reserve, path + "/" + entry.Name)));
+        }
+        return result;
+    }
     private static InitialFractions Fractions(JsonElement value, InitialFractions fractions)
     {
         if (value.ValueKind != JsonValueKind.Object) throw Invalid();

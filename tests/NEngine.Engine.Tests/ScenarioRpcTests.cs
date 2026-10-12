@@ -64,6 +64,8 @@ public sealed class ScenarioRpcTests
                 .Split('\n', StringSplitOptions.RemoveEmptyEntries)
                 .Select(s => JsonNode.Parse(s)!).ToArray();
             Assert.Equal("header", rows[0]["type"]!.GetValue<string>());
+            Assert.NotNull(rows[0]["initialState"]);
+            Assert.Null(rows[0]["input"]!["setup"]);
             Assert.Null(rows[1]["record"]);
             Assert.True(JsonNode.DeepEquals(range["frames"]![1], rows[3]["frame"]));
             Assert.Equal(rows[^1]["finalHash"]!.GetValue<string>(), exported["finalHash"]!.GetValue<string>());

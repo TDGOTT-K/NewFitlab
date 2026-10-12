@@ -52,4 +52,7 @@ internal static class ReplayControls
                 reason: (int)EveReason.SourceDeactivated);
         return true;
     }
+
+    internal static long StartedAt(long readyUs, bool active, long timeUs) =>
+        active && readyUs == 0 ? timeUs : readyUs;
 }

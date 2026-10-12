@@ -58,7 +58,8 @@ public sealed class CombatReplaySetupTests
     public void Active_targetless_modules_idle_until_explicit_command_supplies_locked_target(string eft, string path)
     {
         var input = Pair(eft, true) with { Setup = "setup.place('c',[500,0,0],[0,0,0]);setup.lock('a','c');",
-            Commands = [new(2, "red", new("a", "activate", path, "c"))] };
+            Commands = [new(2, "red", new("a", "activate", path, "c")),
+                new(2, "red", new("a", "activate", path, "c"))] };
         var session = CombatReplaySession.Open(Shared.Data, input);
         var module = Assert.Single(session.InitialFrame.Entities.Single(e => e.Id == "a").Modules);
         Assert.Equal("active", module.State);
@@ -67,7 +68,7 @@ public sealed class CombatReplaySetupTests
         Assert.Empty(session.InitialFrame.ActiveEffects);
         Assert.DoesNotContain(session.Step("idle", 0).Frames.Single().Events, e => e.Kind == "activated");
         var frame = session.Step("target", 1).Frames.Single();
-        Assert.Contains(frame.Events, e => e.Kind == "activated" && e.SourceId == "a" && e.TargetId == "c");
+        Assert.Single(frame.Events, e => e.Kind == "activated" && e.SourceId == "a" && e.TargetId == "c");
         Assert.Equal("c", frame.Entities.Single(e => e.Id == "a").Modules.Single().TargetId);
         Assert.All(frame.ActiveEffects, effect => Assert.Equal("c", effect.TargetId));
     }
@@ -81,6 +82,10 @@ public sealed class CombatReplaySetupTests
         var active = CombatReplaySession.Open(Shared.Data, input);
         Assert.Equal("overload", active.InitialFrame.Entities.First().Modules.Single().State);
         Assert.Equal(new ScenarioSupply(2, 3), active.InitialState.Ships.First().Supplies["high:0"]);
+        var rebuilt = CombatReplaySession.FromInitialState(Shared.Data,
+            active.OriginalInput.Deserialize<ScenarioInput>(FitEvalContract.Json)!, active.InitialState,
+            active.Manifest.SetupSourceHash);
+        Assert.Equal(ReplayJson.Bytes(active.ReplayHeader), ReplayJson.Bytes(rebuilt.ReplayHeader));
         var offline = CombatReplaySession.Open(Shared.Data, input with
         { Setup = input.Setup + "setup.setModuleState('a','high:0','offline');" });
         Assert.Equal(2, offline.InitialFrame.Entities.First().Modules.Single().Charges);
@@ -98,6 +103,8 @@ public sealed class CombatReplaySetupTests
     [InlineData("setup.place('a',[NaN,0,0],[0,0,0]);", "INVALID_INPUT")]
     [InlineData("setup.setFractions('a',{hull:0});", "INVALID_INPUT")]
     [InlineData("setup.setFractions('a',{shield:Infinity});", "INVALID_INPUT")]
+    [InlineData("setup.setSupplies('a',{'med:0':{loaded:NaN,reserve:0}});", "INVALID_INPUT")]
+    [InlineData("setup.setSupplies('a',{'med:0':{loaded:1.5,reserve:0}});", "INVALID_INPUT")]
     [InlineData("setup.lock('a','a');", "INVALID_INPUT")]
     [InlineData("setup.lock('a','missing');", "INVALID_INPUT")]
     [InlineData("setup.setModuleTarget('a','med:0','c');", "INVALID_INPUT")]
@@ -147,7 +154,7 @@ public sealed class CombatReplaySetupTests
         var input = CombatReplaySessionTests.Webs();
         if (degrade) input = input with { Ships = [input.Ships[0] with
             { Fit = CombatReplaySessionTests.Fit("[Scorpion, burst]\n\nBurst Jammer II\n", true) },
-            input.Ships[2]], Setup = CombatReplaySessionTests.Targets("a"), AllowOfflineUnsupported = true };
+            input.Ships[2]], Setup = "setup.lock('a','c');", AllowOfflineUnsupported = true };
         input = input with { Commands = [new(3, "red", new("a", "activate", "med:0", "c"))] };
         var original = CombatReplaySession.Open(Shared.Data, input);
         var rebuilt = CombatReplaySession.FromInitialState(Shared.Data,
@@ -158,5 +165,47 @@ public sealed class CombatReplaySetupTests
         Assert.Equal(ReplayJson.Bytes(original.Frames(0, 10)), ReplayJson.Bytes(rebuilt.Frames(0, 10)));
         Assert.Equal("INVALID_INPUT", Assert.Throws<ScenarioFault>(() => CombatReplaySession.FromInitialState(
             Shared.Data, input with { Setup = "while(true){}" }, original.InitialState, null)).Code);
+    }
+
+    [Fact]
+    public void Receiver_downgrade_from_setup_state_regenerates_diagnostics_and_rejects_forged_provenance()
+    {
+        var input = Pair("[Maulus, damp]\n\nRemote Sensor Dampener II\n") with
+        {
+            AllowOfflineUnsupported = true,
+            Setup = "setup.place('c',[300000,0,0],[0,0,0]);setup.lock('a','c');"
+                + "setup.setModuleState('a','med:0','active');setup.setModuleTarget('a','med:0','c');",
+        };
+        var session = CombatReplaySession.Open(Shared.Data, input);
+        var sourceFree = session.OriginalInput.Deserialize<ScenarioInput>(FitEvalContract.Json)!;
+        Assert.Equal(ModuleState.Active, sourceFree.Ships[0].Fit.Modules[0].State);
+        Assert.Equal(ModuleState.Offline, session.InitialState.Ships[0].Modules[0].State);
+        var rebuilt = CombatReplaySession.FromInitialState(Shared.Data, sourceFree, session.InitialState,
+            session.Manifest.SetupSourceHash);
+        Assert.Equal(ReplayJson.Bytes(session.ReplayHeader), ReplayJson.Bytes(rebuilt.ReplayHeader));
+        var forged = session.Manifest.Degraded.Select(d => d with { EffectId = 0, Reason = "forged" }).ToArray();
+        Assert.Equal("INVALID_INPUT", Assert.Throws<ScenarioFault>(() => CombatReplaySession.FromInitialState(
+            Shared.Data, sourceFree, session.InitialState, session.Manifest.SetupSourceHash, degraded: forged)).Code);
+        Assert.Equal("INVALID_INPUT", Assert.Throws<ScenarioFault>(() => CombatReplaySession.FromInitialState(
+            Shared.Data, sourceFree, session.InitialState, session.Manifest.SetupSourceHash, degraded: [])).Code);
+    }
+
+    [Theory]
+    [InlineData("ship")]
+    [InlineData("module")]
+    [InlineData("drone")]
+    public void Recorded_unknown_identities_fail_normal_admission(string reference)
+    {
+        var session = CombatReplaySession.Open(Shared.Data, Pair("[Rifter, web]\n\nStasis Webifier II\n"));
+        var state = session.InitialState.Ships[0];
+        var changed = reference switch
+        {
+            "ship" => state with { Id = "unknown" },
+            "module" => state with { Modules = [state.Modules[0] with { Path = "med:99" }] },
+            _ => state with { Drones = [new("drone:99", 0)] },
+        };
+        var malformed = new ReplayInitialState([changed, session.InitialState.Ships[1]]);
+        Assert.Equal("INVALID_INPUT", Assert.Throws<ScenarioFault>(() => CombatReplaySession.FromInitialState(
+            Shared.Data, session.OriginalInput.Deserialize<ScenarioInput>(FitEvalContract.Json)!, malformed, null)).Code);
     }
 }

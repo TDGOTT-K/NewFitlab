@@ -65,7 +65,8 @@ internal sealed class DampModule(CombatDefinition definition) : ISimulationModul
             && ReplayControls.Command(definition, context, entity, item.Data.Code,
             control.Active, ModuleCycle.Due(control.ReadyAtUs, control.RetryAtUs), out var active))
         {
-            rows.Write(entity, control with { Active = active });
+            rows.Write(entity, control with { Active = active,
+                ReadyAtUs = ReplayControls.StartedAt(control.ReadyAtUs, active, context.TimeUs) });
             return;
         }
         if ((DampEvent)item.Data.Code == DampEvent.Activate) { Activate(entity, context); return; }

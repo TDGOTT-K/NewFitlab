@@ -12,6 +12,7 @@
       "data": {
         "code": "REVISION_MISMATCH",
         "path": "expectedRevision",
+        "message": "REVISION_MISMATCH: expectedRevision",
         "details": {
           "revision": 2,
           "tick": 2
@@ -36,6 +37,7 @@
       "data": {
         "code": "UNSUPPORTED_MECHANISM",
         "path": "source",
+        "message": "UNSUPPORTED_MECHANISM: source",
         "details": null
       }
     }
@@ -53,6 +55,7 @@
       "data": {
         "code": "SESSION_NOT_FOUND",
         "path": "sessionId",
+        "message": "SESSION_NOT_FOUND: sessionId",
         "details": null
       }
     }
