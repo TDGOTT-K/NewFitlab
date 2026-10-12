@@ -87,6 +87,8 @@ internal sealed class ScenarioRpc(StaticData data, CombatRuleSet? rules = null)
             catch (IOException fault) { throw new ScenarioFault("EXPORT_FAILED", "path", fault.Message); }
             catch (UnauthorizedAccessException fault)
             { throw new ScenarioFault("EXPORT_FAILED", "path", fault.Message); }
+            catch (ArgumentException fault) { throw new ScenarioFault("EXPORT_FAILED", "path", fault.Message); }
+            catch (NotSupportedException fault) { throw new ScenarioFault("EXPORT_FAILED", "path", fault.Message); }
         }, delivered);
     }
 

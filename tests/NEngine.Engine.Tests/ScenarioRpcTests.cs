@@ -52,6 +52,8 @@ public sealed class ScenarioRpcTests
         Assert.True(JsonNode.DeepEquals(step["records"], range["records"]));
         Assert.Equal(2, Result(await client.Query("scenario.observe", new { sessionId = id, owner = "red" }))
             ["tick"]!.GetValue<int>());
+        Error(await client.Query("scenario.export", new { sessionId = id, path = "invalid\0path" }), -32010);
+        Result(await client.Query("fit.evaluate", Fit));
         var path = Path.Combine(Path.GetTempPath(), Op() + ".nfreplay.jsonl.gz");
         try
         {
