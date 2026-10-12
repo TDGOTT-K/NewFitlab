@@ -97,6 +97,8 @@ internal sealed partial class ReplayProjection
             for (var t = 0; t < runtime.Definition.Ships.Length; t++)
                 if (targeting.Contains(entity, runtime.Definition.Ship(t)))
                     locks.Add(new(runtime.Definition.Ships[t].Id, "locked"));
+            if (runtime.Definition.ScriptControls && targeting.Pending(entity) is { Target.Index: >= 0 } pending)
+                locks.Add(new(runtime.Definition.Name(pending.Target), "locking", pending.StartUs, pending.CompleteUs));
             entities.Add(new(ship.Id, Vector(body.Position), Vector(body.Velocity), Heading(body.Velocity),
                 Array.AsReadOnly(new[] { hp.Shield, hp.Armor, hp.Hull }),
                 capacitor.Amount(entity, runtime.World.TimeUs),
@@ -108,8 +110,16 @@ internal sealed partial class ReplayProjection
             Effects(), events);
     }
 
-    private static ReplayNav Navigation(ShipDefinition ship)
+    private ReplayNav Navigation(ShipDefinition ship)
     {
+        if (runtime.Definition.ScriptControls)
+        {
+            var ordinal = -1;
+            for (var s = 0; s < runtime.Definition.Ships.Length; s++)
+                if (runtime.Definition.Ships[s].Id == ship.Id) ordinal = s;
+            var row = Api<NavigationApi>(EveModule.Space).Read(runtime.Definition.Ship(ordinal));
+            if (row.Target != EntityId.None) return new("approach", runtime.Definition.Name(row.Target), null, 1);
+        }
         var thrust = ship.Motion?.Thrust ?? Vec3.Zero;
         return new(thrust == Vec3.Zero ? "stop" : "thrust", null, null, thrust.Length());
     }

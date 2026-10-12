@@ -37,7 +37,7 @@ public sealed class SpaceFactory(CombatDefinition definition) : IModuleFactory
     public ISimulationModule Create() => new SpaceModule(definition);
 }
 
-internal sealed class SpaceModule(CombatDefinition definition) : ISimulationModule
+internal sealed partial class SpaceModule(CombatDefinition definition) : ISimulationModule
 {
     private const long TickUs = 1_000_000;
     private TableWriter<SpaceRow> rows = null!;
@@ -68,6 +68,7 @@ internal sealed class SpaceModule(CombatDefinition definition) : ISimulationModu
             controls.Write(ship, new(motion.Thrust, 0));
         }
         ScheduleTick(context, TickUs);
+        if (definition.ScriptControls) InitializeNavigation(context);
     }
 
     public void Bind(ModuleContext context)
@@ -82,10 +83,13 @@ internal sealed class SpaceModule(CombatDefinition definition) : ISimulationModu
     }
     public void Handle(in ScheduledEvent item, ModuleContext context)
     {
+        if (definition.ScriptControls && item.Data.Code is 2 or 3)
+        { Navigate(item, context); return; }
         for (var i = 0; i < definition.Ships.Length; i++)
             if (definition.Ships[i].Motion is not null && context.IsAlive(definition.Ship(i))
                 && (station is null || station.InSpace(definition.Ship(i))))
                 Advance(definition.Ship(i), context.TimeUs);
+        if (definition.ScriptControls) UpdateNavigation(context);
         ScheduleTick(context, checked(context.TimeUs + TickUs));
     }
 

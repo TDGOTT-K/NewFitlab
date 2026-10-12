@@ -62,6 +62,11 @@ internal sealed partial class ReplayProjection
             var target = Name(e.Target);
             var module = e.Subject != EntityId.None ? ModulePath(runtime.Definition.ModuleOf(e.Subject)) : null;
             var details = new Dictionary<string, object?> { ["reason"] = EveReasonText.Of((EveReason)e.Reason) };
+            if (e.Code == (int)ProjectionFact.LockStarted)
+            {
+                details["startUs"] = e.TimeUs;
+                details["completeUs"] = checked(e.TimeUs + (long)e.Value);
+            }
             if (e.Code is (int)EveEvent.TurretResolved or (int)EveEvent.MissileImpacted)
             {
                 var weapon = runtime.Definition.ModuleOf(e.Subject);

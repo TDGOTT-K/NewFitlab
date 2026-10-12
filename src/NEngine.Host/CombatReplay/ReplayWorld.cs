@@ -6,6 +6,7 @@ using NEngine.Rules.Eve.Combat.Defense;
 using NEngine.Rules.Eve.Combat.Fitted;
 using NEngine.Rules.Eve.Combat.Space;
 using NEngine.Rules.Eve.Combat.Turrets;
+using NEngine.Rules.Eve.Combat.Targeting;
 using NEngine.World;
 using WorldModel = NEngine.World.World;
 
@@ -42,7 +43,8 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation
             ships.Add(ship.Id, global);
             partition.Map(global, Definition.Ship(s));
             var owner = owners[ship.Team];
-            partition.SetControl(global, new(owner, owner, ControlSource.Manual));
+            partition.SetControl(global, new(owner, owner, setup.Input.Scripts?.ContainsKey(ship.Team) == true
+                ? ControlSource.Script : ControlSource.Manual));
         }
         for (var m = 0; m < Definition.Modules.Length; m++)
             if (!Definition.Modules[m].IsDroneWeapon)
@@ -72,6 +74,8 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation
         var key = input.Ship + "/" + input.Module;
         if (degraded.Contains(key) && input.Action is "online" or "activate" or "overload")
             return Reject(record, "UNSUPPORTED_MECHANISM");
+        if (Definition.ScriptControls && input.Action is "lock" or "unlock" or "approach" or "stop")
+            return ShipCommand(context, command, record);
         if (!modules.TryGetValue(key, out var m)) return Reject(record, "UNSUPPORTED_MECHANISM");
         var entity = Definition.Module(m);
         var module = Kernel.Api<FittedApi>(EveModules.Id(EveModule.Fitted)).Resolve(entity);
@@ -97,8 +101,11 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation
         var targeted = module.Kind is not (ModuleKind.LocalRepair or ModuleKind.Injection);
         if (input.Action == "activate" && targeted)
         {
-            if (target < 0 || target == module.Ship || !Definition.Ships[module.Ship].LockedTargets.Contains(
-                Definition.Ship(target).Index)) return Reject(record, "INVALID_TARGET");
+            if (target < 0 || target == module.Ship || !(Definition.ScriptControls
+                ? Kernel.Api<TargetingApi>(EveModules.Id(EveModule.Targeting))
+                    .Contains(Definition.Ship(module.Ship), Definition.Ship(target))
+                : Definition.Ships[module.Ship].LockedTargets.Contains(Definition.Ship(target).Index)))
+                return Reject(record, "INVALID_TARGET");
             if (!Kernel.Api<DefenseApi>(EveModules.Id(EveModule.Defense)).InSpace(Definition.Ship(target)))
                 return Reject(record, "INVALID_TARGET");
             // C1-C8 effect owners support one binding. Turrets and launchers support retargeting.
@@ -125,6 +132,39 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation
         return input.Action == "activate" && targeted
             ? [new(context.TimeUs + 1, EvePhases.Id(EvePhase.PreDecisionRepair), record.CommandSeq,
                 EveModules.Id(EveModule.Fitted), 1, entity, target, 0), activation] : [activation];
+    }
+
+    private IReadOnlyList<EventSeed>? ShipCommand(IPartitionContext context, Command command,
+        RecordedCommand record)
+    {
+        var input = record.Command;
+        _ = context.TryLocal(command.Subject, out var source);
+        if (!Kernel.Api<DefenseApi>(EveModules.Id(EveModule.Defense)).InSpace(source))
+            return Reject(record, "ENTITY_NOT_IN_SPACE");
+        var target = EntityId.None;
+        if (input.Action != "stop" && (!context.TryLocal(command.Target, out target) || target == source
+            || !Kernel.Api<DefenseApi>(EveModules.Id(EveModule.Defense)).InSpace(target)))
+            return Reject(record, "INVALID_TARGET");
+        var locking = input.Action is "lock" or "unlock";
+        if (locking && input.Action == "lock")
+        {
+            var targeting = Kernel.Api<TargetingApi>(EveModules.Id(EveModule.Targeting));
+            var count = 0;
+            for (var t = 0; t < Definition.Ships.Length; t++)
+                if (targeting.Contains(source, Definition.Ship(t))) count++;
+            if (targeting.Pending(source).Target != EntityId.None) count++;
+            var id = Definition.Ships[Definition.ShipOrdinal(source)].Id;
+            var limit = Math.Min(LockRow.Slots, setup.Fits[id].Evaluate().Stats["lock.max_targets"]);
+            if (!targeting.Contains(source, target) && targeting.Pending(source).Target != target && count >= limit)
+                return Reject(record, "LOCK_LIMIT");
+            // One acquisition per hull is the existing runtime's bounded pending-lock API.
+            if (targeting.Pending(source).Target != EntityId.None && targeting.Pending(source).Target != target)
+                return Reject(record, "LOCK_BUSY");
+        }
+        return [new(context.TimeUs + 1, EvePhases.Id(EvePhase.PreDecisionReload), record.CommandSeq,
+            EveModules.Id(locking ? EveModule.Targeting : EveModule.Space),
+            input.Action is "unlock" or "stop" ? 3 : locking ? 1 : 2, source,
+            target == EntityId.None ? 0 : Definition.ShipOrdinal(target), 0)];
     }
 
     private bool ReceiverSupported(int ordinal, int target)
@@ -168,8 +208,13 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation
     public object Capture() => Kernel.Capture();
     public void Restore(object snapshot) => Kernel.Restore((NEngine.Kernel.Runtime.WorldSnapshot)snapshot);
     public string StateHash() => Kernel.StateHash();
-    public object Observe(IPartitionContext context, PartyId observer, IReadOnlyList<GlobalId> visible) =>
-        throw new NotSupportedException("Script observation is C10 scope.");
+    internal IReadOnlyList<string> Visible(string owner) => (IReadOnlyList<string>)partition.Observe(owners[owner]);
+    public object Observe(IPartitionContext context, PartyId observer, IReadOnlyList<GlobalId> visible)
+        => visible.Select(global =>
+        {
+            _ = context.TryLocal(global, out var local);
+            return Definition.Name(local);
+        }).ToArray();
     public void Complete(IPartitionContext context, ServiceJob job) => throw new NotSupportedException();
     public void Receive(IPartitionContext context, Mail mail) => throw new NotSupportedException();
 }

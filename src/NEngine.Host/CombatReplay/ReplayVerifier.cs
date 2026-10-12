@@ -35,7 +35,7 @@ public static class ReplayVerifier
             var input = header.GetProperty("input").Deserialize<ScenarioInput>(FitEvalContract.Json)!;
             if (input.RuleSetId is not null && input.RuleSetId != rules.Id)
                 throw new ScenarioFault("VERSION_MISMATCH", "header.input.ruleSetId");
-            Match(new Dictionary<string, object>(), header.GetProperty("bundles"), "header.bundles");
+            Match(ScenarioScripts.Bundles(input), header.GetProperty("bundles"), "header.bundles");
             jsonPath = "header.initialState";
             AdmissionJson(header.GetProperty("initialState"), jsonPath);
             var initial = header.GetProperty("initialState").Deserialize<ReplayInitialState>(FitEvalContract.Json)!;
@@ -53,6 +53,7 @@ public static class ReplayVerifier
             var tick = 0;
             long sequence = 0;
             var memory = new Dictionary<string, string>(StringComparer.Ordinal);
+            foreach (var owner in input.Scripts?.Keys ?? []) memory.Add(owner, "{}");
             JsonElement? pending = null;
             while (true)
             {
@@ -76,6 +77,7 @@ public static class ReplayVerifier
                     AdmissionJson(recorded.GetProperty("commands"), "record.commands");
                     var record = line.GetProperty("record").Deserialize<TickRecord>(FitEvalContract.Json)!;
                     if (record.Tick != tick) Fail("record.tick");
+                    if (record.ScriptReplaced.Count != 0) Fail("record.scriptReplaced");
                     commands = record.Commands;
                     CheckCommands(commands, input, ref sequence);
                     frame = session.ReplayRecordedTick(tick, commands);
@@ -159,7 +161,7 @@ public static class ReplayVerifier
             var path = "record.commands[" + i + "]";
             if (command.CommandSeq != seq++) Fail(path + ".commandSeq");
             if (command.Order != i) Fail(path + ".order");
-            if (command.Source is not ("input" or "manual")) Fail(path + ".source");
+            if (command.Source is not ("input" or "manual" or "script")) Fail(path + ".source");
             if (!input.Teams.Any(t => t.Id == command.Owner)
                 || owner is not null && string.CompareOrdinal(owner, command.Owner) > 0) Fail(path + ".owner");
             owner = command.Owner;

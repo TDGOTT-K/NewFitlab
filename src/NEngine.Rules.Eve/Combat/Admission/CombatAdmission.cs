@@ -36,11 +36,13 @@ public sealed record CombatSession(CombatDefinition Definition, AdmittedSimulati
 public static partial class CombatAdmission
 {
     public const string TurretSampleDomain = "turret-hit-quality-v1";
-    public static CombatAdmissionResult Compile(CombatScenario input, bool replayProjection = false)
+    public static CombatAdmissionResult Compile(CombatScenario input, bool replayProjection = false,
+        bool scriptControls = false)
     {
         var bodiesInput = new CombatShipInput[input.Ships.Count];
         for (var i = 0; i < bodiesInput.Length; i++) bodiesInput[i] = input.Ships[i];
         var prepared = bodiesInput.Length > 0 && bodiesInput[0].SessionFit is not null;
+        if (scriptControls && (!prepared || !replayProjection)) return Reject(CombatAdmissionError.Value, "scripts");
         if (prepared && !replayProjection) return Reject(CombatAdmissionError.Value, "sessionFit");
         if (!prepared)
         {
@@ -138,7 +140,7 @@ public static partial class CombatAdmission
         var combat = new CombatDefinition(input.Seed, shipDefinitions, bodies, shipEntities, droneEntities,
             compiledModules, (int)projectiles, drones, prepared || input.Commands is not null,
             input.ReloadCommands is not null,
-            input.Station is not null, replayProjection);
+            input.Station is not null, replayProjection, scriptControls);
         var factories = new List<IModuleFactory>
         {
             new CapacitorFactory(combat), new DefenseFactory(combat), new SpaceFactory(combat),
@@ -173,7 +175,8 @@ public static partial class CombatAdmission
         // Each module has at most two pending queue events (activation plus reload or completion), plus one
         // damage batch per boundary; every boundary handles at most a few events per module.
         var capacity = combat.EntityCount + (int)projectiles;
-        var events = 2 * combat.Modules.Length + (int)projectiles + 8 + seeds.Length;
+        var events = 2 * combat.Modules.Length + (int)projectiles + 8 + seeds.Length
+            + (scriptControls ? ships.Length * 8 : 0);
         var kernel = SimulationAdmission.Compile(new(capacity, combat.EntityCount, EvePhases.Count, events,
             BoundaryBudget: 64 * (capacity + 4), factories, seeds, EvePhases.Policies(),
             MaxBufferedEvents: 1 << 20));

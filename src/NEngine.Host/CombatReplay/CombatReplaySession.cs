@@ -20,6 +20,9 @@ public sealed class CombatReplaySession
     private readonly Queue<string> operationOrder = new();
     private readonly List<(string Owner, ReplayCommand Command, long Reserved)> pending = [];
     private readonly ScenarioInput input;
+    private readonly ScenarioScripts scripts;
+    private Dictionary<string, string> observedMemory = new(StringComparer.Ordinal);
+    private bool scriptsDisposed;
     private readonly TaskCompletionSource closed = new(TaskCreationOptions.RunContinuationsAsynchronously);
     private bool busy, closing, exhausted, faulted;
     private int canceled;
@@ -35,17 +38,18 @@ public sealed class CombatReplaySession
     public ReplayInitialState InitialState { get; }
     public JsonElement ReplayHeader { get; }
 
-    private CombatReplaySession(ScenarioSetup setup, CombatRuleSet rules)
+    private CombatReplaySession(ScenarioSetup setup, CombatRuleSet rules, bool executeScripts = false)
     {
         input = setup.Input; RuleSet = rules;
         OriginalInput = JsonSerializer.SerializeToElement(input with { Setup = null }, Fitting.FitEvalContract.Json);
         InitialState = setup.InitialState;
         runtime = new(setup); projection = new(runtime, setup, rules);
+        scripts = new(input, Manifest, runtime);
         runtime.World.AdvanceTo(0);
         var frame = projection.Frame(0, runtime.Kernel.DrainEvents(), [], []);
         ReplayHeader = JsonSerializer.SerializeToElement(new { type = "header", manifest = Manifest,
             ruleSet = rules.Package, input = OriginalInput, initialState = InitialState,
-            bundles = new Dictionary<string, object>() }, Fitting.FitEvalContract.Json);
+            bundles = ScenarioScripts.Bundles(input) }, Fitting.FitEvalContract.Json);
         // Reserve the maximum footer for v1's bounded duration; preserve this reserve until close/export.
         recordBytes = ReplayJson.Size(ReplayHeader)
             + ReplayJson.Size(new { type = "tick", tick = 0, frame, record = (object?)null })
@@ -55,6 +59,12 @@ public sealed class CombatReplaySession
             throw new ScenarioFault("RECORD_BUDGET_EXHAUSTED", "open",
                 new { recordBytes, recordBudgetBytes = rules.RecordBudgetBytes });
         frames.Add(frame); records.Add(null);
+        // No isolate/watchdog or worker exists until the complete initial recording fits the budget.
+        if (executeScripts)
+        {
+            try { scripts.Initialize(); }
+            catch { scripts.Dispose(); throw; }
+        }
     }
 
     public static CombatReplaySession Open(StaticData data, ScenarioInput input, CombatRuleSet? rules = null)
@@ -113,7 +123,7 @@ public sealed class CombatReplaySession
     private static CombatReplaySession Admit(StaticData data, ScenarioInput input, ScenarioBuilder builder,
         string? hash, CombatRuleSet rules)
     {
-        try { return new(ScenarioAdmission.Compile(data, rules, input, builder.State, hash), rules); }
+        try { return new(ScenarioAdmission.Compile(data, rules, input, builder.State, hash), rules, true); }
         catch (ScenarioFault fault) { builder.Locate(fault); throw; }
     }
 
@@ -172,10 +182,13 @@ public sealed class CombatReplaySession
             {
                 var tick = Tick + 1;
                 var commands = new List<RecordedCommand>();
+                var scripted = scripts.Run(frames[^1]);
                 var scheduled = input.Commands?.Where(c => c.Tick == tick) ?? [];
                 // Same-owner input retains its input order; manual commands follow it.
                 foreach (var owner in input.Teams.Select(t => t.Id).Order(StringComparer.Ordinal))
                 {
+                    foreach (var command in scripted.Commands.GetValueOrDefault(owner) ?? [])
+                        commands.Add(new(commandSequence++, owner, "script", commands.Count, command));
                     foreach (var command in scheduled.Where(c => c.Owner == owner))
                         commands.Add(new(commandSequence++, owner, "input", commands.Count, command.Command));
                     foreach (var command in pending.Where(c => c.Owner == owner))
@@ -185,14 +198,16 @@ public sealed class CombatReplaySession
                 runtime.World.AdvanceTo(tick * CombatRuleSet.TickUs);
                 var outcomes = runtime.DrainCommands();
                 var frame = projection.Frame(tick, runtime.Kernel.DrainEvents(), commands, outcomes.Rejections);
-                var record = new TickRecord(tick, Array.AsReadOnly(commands.ToArray()), [], []);
+                var record = new TickRecord(tick, Array.AsReadOnly(commands.ToArray()), scripted.Records, []);
                 lock (gate)
                 {
                     foreach (var command in pending) recordBytes -= command.Reserved;
                     pending.Clear();
                     recordBytes += ReplayJson.Size(new { type = "tick", tick, frame, record });
                     if (tick % 300 == 0)
-                        recordBytes += ReplayJson.Size(new { type = "checkpoint", tick, memory = new { } });
+                        recordBytes += ReplayJson.Size(scripts.Checkpoint(tick));
+                    observedMemory = input.Teams.ToDictionary(t => t.Id, t => scripts.Memory(t.Id),
+                        StringComparer.Ordinal);
                     frames.Add(frame); records.Add(record);
                     exhausted = recordBytes >= RuleSet.RecordBudgetBytes;
                 }
@@ -221,7 +236,7 @@ public sealed class CombatReplaySession
             lock (gate)
             {
                 busy = false;
-                if (closing) closed.TrySetResult();
+                if (closing) FinishClose();
             }
         }
     }
@@ -245,9 +260,10 @@ public sealed class CombatReplaySession
             if (!input.Teams.Any(t => t.Id == owner)) throw new ScenarioFault("INVALID_INPUT", "owner");
             var frame = frames[^1];
             var ids = input.Ships.Where(s => s.Team == owner).Select(s => s.Id).ToHashSet(StringComparer.Ordinal);
-            return new { owner, tick = frame.Tick, revision, observation = (object?)null, memory = (string?)null,
+            return new { owner, tick = frame.Tick, revision, observation = scripts.Observation(owner, frame),
+                memory = observedMemory.GetValueOrDefault(owner, "{}"),
                 entities = frame.Entities.Where(e => ids.Contains(e.Id)).ToArray(),
-                unsupported = new[] { "scripts.observation", "scripts.memory" } };
+                unsupported = Array.Empty<string>() };
         }
     }
 
@@ -266,7 +282,7 @@ public sealed class CombatReplaySession
             for (var tick = 0; tick < range.Frames.Count; tick++)
             {
                 Write(new { type = "tick", tick, frame = range.Frames[tick], record = range.Records[tick] });
-                if (tick > 0 && tick % 300 == 0) Write(new { type = "checkpoint", tick, memory = new { } });
+                if (tick > 0 && tick % 300 == 0) Write(scripts.Checkpoint(tick));
             }
             Write(new { type = "footer", ticks = range.Frames.Count - 1, finalHash = range.Frames[^1].Hash,
                 completed = range.Frames.Count - 1 == input.DurationSeconds });
@@ -292,9 +308,15 @@ public sealed class CombatReplaySession
         lock (gate)
         {
             closing = true; Cancel();
-            if (!busy) closed.TrySetResult();
+            if (!busy) FinishClose();
             return closed.Task;
         }
+    }
+
+    private void FinishClose()
+    {
+        if (!scriptsDisposed) { scripts.Dispose(); scriptsDisposed = true; }
+        closed.TrySetResult();
     }
 
     private T? Begin<T>(string opId, long expectedRevision) where T : class

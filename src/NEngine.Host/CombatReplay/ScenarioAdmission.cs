@@ -19,10 +19,12 @@ internal static class ScenarioAdmission
             throw new ScenarioFault("VERSION_MISMATCH", "ruleSetId");
         if (input.Ships.Count is < 1 or > 100 || input.DurationSeconds is < 1 or > 3600)
             throw new ScenarioFault("INVALID_INPUT", "ships/durationSeconds");
-        if (input.Scripts is { Count: > 0 }) throw new ScenarioFault("UNSUPPORTED_MECHANISM", "scripts");
+        _ = ScenarioScripts.Bundles(input);
         var teams = input.Teams.Select(t => t.Id).ToHashSet(StringComparer.Ordinal);
         if (teams.Count != input.Teams.Count || teams.Contains(""))
             throw new ScenarioFault("INVALID_INPUT", "teams");
+        if (input.Scripts is { Count: > 0 } && input.Ships.GroupBy(s => (s.Team, s.Name)).Any(g => g.Count() > 1))
+            throw new ScenarioFault("INVALID_INPUT", "ships/name", "Live names must be unique per owner");
         foreach (var command in input.Commands ?? [])
             if (command.Tick < 1 || command.Tick > input.DurationSeconds || !teams.Contains(command.Owner))
                 throw new ScenarioFault("INVALID_INPUT", "commands");
@@ -80,7 +82,8 @@ internal static class ScenarioAdmission
                 H(482), H(55) / 1000, H(482) * ship.Capacitor, H(479) / 1000,
                 Layer(263, ship.Shield, 271, 272, 273, 274), Layer(265, ship.Armor, 267, 268, 269, 270),
                 Layer(9, ship.Hull, 113, 111, 109, 110), locks, modules,
-                Motion: ship.Velocity == Vec3.Zero ? null : new(fit, Vec3.Zero), SessionFit: fit,
+                Motion: ship.Velocity == Vec3.Zero && input.Scripts is not { Count: > 0 }
+                    ? null : new(fit, Vec3.Zero), SessionFit: fit,
                 DroneFit: activeDrones == 0 ? null : fit));
         }
         if (bodies.Any(s => s.Modules.Any(m => m.Kind == ModuleKind.Ecm)))
@@ -99,7 +102,8 @@ internal static class ScenarioAdmission
                 Degraded = degraded.Concat(admittedInput.Degraded).Concat(receiverFailures).ToList().AsReadOnly() };
         }
         ScenarioDrones.Add(input, ships, bodies, fits);
-        var admitted = CombatAdmission.Compile(new(input.Seed, bodies), replayProjection: true);
+        var admitted = CombatAdmission.Compile(new(input.Seed, bodies), replayProjection: true,
+            scriptControls: input.Scripts is { Count: > 0 });
         var normalized = new ReplayInitialState(initial.Ships.Select(s => s with
         {
             Modules = s.Modules.Select(m => m with

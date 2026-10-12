@@ -1,6 +1,6 @@
 namespace NEngine.Scripting;
 
-/// <summary>A V8 selection spike exists; the game script API and production sandbox are not available.</summary>
+/// <summary>Initial scenario execution exists; full C10, including script replacement, remains unavailable.</summary>
 public static class Capabilities
 {
     public static bool ExecutionAvailable => false;

@@ -484,10 +484,17 @@ R1b stdio 错误沿用 8.1 的 JSON-RPC 外壳，场景错误增加
 
 R1 沿用会话核心的无脚本输入：舰船初始 `position/velocity` 为 `{x,y,z}`，可选的
 `shield/armor/hull/capacitor` 为比例，`supplies` 按模块路径索引；setup 源由后续初始化工作接入。
-`apply.source` 为代码包对象，在 R1 返回 UNSUPPORTED_MECHANISM。`observe` 返回
-`{owner,tick,revision,entities,observation:null,memory:null,unsupported}`，entities 为该所有者
-最新完整帧中的舰船；unsupported 为 `scripts.observation/scripts.memory`。脚本运行期接入后
-才提供脚本观察与 Memory。export 在同一工作线程上执行，忙时返回 SESSION_BUSY；
+`apply.source` 为代码包对象，初始脚本执行切片仍返回 UNSUPPORTED_MECHANISM；尚未完成完整 C10。
+`observe` 返回 `{owner,tick,revision,entities,observation,memory,unsupported:[]}`，entities 为该所有者
+最新完整帧中的舰船；observation 为 `{time,owner,ships}`，ships 含 World 可见舰船的身份、位置、速度、
+HP、电容、机动、已完成/正在进行的锁定与模块运行状态；memory 为已提交的 RawMemory 字符串（初始为 `{}`）。
+初始 `scripts` 按所有者 ID 索引 CommonJS 文件表，要求 `main.js` 导出 `loop`，最多 10 个所有者；
+每个 tick 读取上一完整边界的同一状态，脚本意图先于该所有者的预排/手动命令，记录诊断与 Memory 变更。
+当前动作切片提供 `lockTarget/unlockTarget/approach/stop` 和模块 `activate/deactivate`，其他动作返回
+ERR_UNSUPPORTED。单星系 World 当前沿用全可见策略，`Game.ships` 只含自己的存活舰船；每舰最多一个
+正在进行的锁定（复用现有准入的锁定耗时和计时器），不同待锁目标返回 LOCK_BUSY，不冒充并发锁定支持。
+初始代码包按规范 JSON 哈希去重入表，open 同时计入 input 和代码表字节；复核仅验证表，不创建脚本运行环境。
+export 在同一工作线程上执行，忙时返回 SESSION_BUSY；
 路径写入失败返回 EXPORT_FAILED，不改变会话记录。会话预算可由 Host 绑定的不可变规则集配置，
 不是 open 的自由参数。
 
