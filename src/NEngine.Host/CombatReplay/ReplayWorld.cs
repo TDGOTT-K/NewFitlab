@@ -1,0 +1,131 @@
+using NEngine.Kernel.Admission;
+using NEngine.Kernel.Runtime;
+using NEngine.Rules.Eve.Combat;
+using NEngine.Rules.Eve.Combat.Admission;
+using NEngine.Rules.Eve.Combat.Defense;
+using NEngine.World;
+using WorldModel = NEngine.World.World;
+
+namespace NEngine.Host.CombatReplay;
+
+internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation
+{
+    internal WorldModel World { get; } = new();
+    internal Simulation Kernel { get; }
+    internal CombatDefinition Definition { get; }
+    private readonly Partition partition;
+    private readonly Dictionary<string, PartyId> owners = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, GlobalId> ships = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, int> modules = new(StringComparer.Ordinal);
+    private readonly HashSet<string> degraded;
+    private readonly Dictionary<long, RecordedCommand> submissions = [];
+    private readonly List<(RecordedCommand Command, string? Reason)> outcomes = [];
+    private readonly List<RecordedCommand> submitted = [];
+
+    internal ReplayWorld(ScenarioSetup setup)
+    {
+        Definition = setup.Combat.Definition;
+        Kernel = new(setup.Combat.Simulation);
+        partition = World.Add(new(0), this, this);
+        var nextOwner = 1;
+        foreach (var team in setup.Input.Teams.OrderBy(t => t.Id, StringComparer.Ordinal))
+            owners.Add(team.Id, new(nextOwner++));
+        for (var s = 0; s < Definition.Ships.Length; s++)
+        {
+            var ship = Definition.Ships[s];
+            var global = World.NewGlobalId();
+            ships.Add(ship.Id, global);
+            partition.Map(global, Definition.Ship(s));
+            var owner = owners[ship.Team];
+            partition.SetControl(global, new(owner, owner, ControlSource.Manual));
+        }
+        for (var m = 0; m < Definition.Modules.Length; m++)
+            if (!Definition.Modules[m].IsDroneWeapon)
+                modules.Add(Definition.Ships[Definition.Modules[m].Ship].Id + "/" + Definition.Modules[m].Id, m);
+        degraded = setup.Degraded.Select(d => d.Path).ToHashSet(StringComparer.Ordinal);
+    }
+
+    internal void Submit(RecordedCommand record)
+    {
+        submitted.Add(record);
+        var command = record.Command;
+        if (!owners.TryGetValue(record.Owner, out var owner) || !ships.TryGetValue(command.Ship, out var ship))
+        { outcomes.Add((record, "INVALID_TARGET")); return; }
+        var target = command.Target is not null && ships.TryGetValue(command.Target, out var t) ? t : GlobalId.None;
+        var token = record.CommandSeq;
+        submissions.Add(token, record);
+        var result = partition.Submit(new(owner, ship, 0, target, A: token));
+        if (result != CommandResult.Queued)
+        { outcomes.Add((record, result.ToString().ToUpperInvariant())); submissions.Remove(token); }
+    }
+
+    public IReadOnlyList<EventSeed>? Translate(IPartitionContext context, Command command)
+    {
+        var record = submissions[command.A];
+        submissions.Remove(command.A);
+        var input = record.Command;
+        var key = input.Ship + "/" + input.Module;
+        if (degraded.Contains(key) && input.Action is "online" or "activate" or "overload")
+            return Reject(record, "UNSUPPORTED_MECHANISM");
+        if (!modules.TryGetValue(key, out var m)) return Reject(record, "UNSUPPORTED_MECHANISM");
+        var module = Definition.Modules[m];
+        var entity = Definition.Module(m);
+        if (!Kernel.Api<DefenseApi>(EveModules.Id(EveModule.Defense)).InSpace(Definition.Ship(module.Ship)))
+            return Reject(record, "ENTITY_NOT_IN_SPACE");
+        var destination = module.Kind switch
+        {
+            ModuleKind.Turret or ModuleKind.Missile => EveModule.Turrets,
+            ModuleKind.StasisWeb => EveModule.Web, ModuleKind.TargetPainter => EveModule.Painter,
+            ModuleKind.WarpDisruption => EveModule.Warp, ModuleKind.TrackingDisruption => EveModule.Disruption,
+            ModuleKind.SensorDamp => EveModule.Damp,
+            ModuleKind.Neutralizer => EveModule.Neutralizers, ModuleKind.Nos => EveModule.Nos,
+            ModuleKind.Injection => EveModule.Injection, ModuleKind.Ecm => EveModule.Ecm,
+            ModuleKind.RemoteCapacitor => EveModule.RemoteCapacitor,
+            ModuleKind.LocalRepair or ModuleKind.RemoteRepair => EveModule.Repairs,
+            _ => (EveModule)(-1),
+        };
+        var code = 0;
+        var target = -1;
+        if (input.Action == "activate" && command.Target != GlobalId.None
+            && context.TryLocal(command.Target, out var local)) target = Definition.ShipOrdinal(local);
+        if (input.Target is null && input.Action == "activate" && module.HasTarget) target = module.Target;
+        if (module.Kind is ModuleKind.Turret or ModuleKind.Missile)
+            code = input.Action == "activate" && target >= 0 ? 3 : input.Action == "deactivate" ? 5 : 0;
+        else if (module.Kind is ModuleKind.StasisWeb or ModuleKind.TargetPainter
+            or ModuleKind.WarpDisruption or ModuleKind.TrackingDisruption or ModuleKind.SensorDamp)
+            code = input.Action == "deactivate" ? 3 : input.Action == "activate" && target == module.Target
+                ? module.Kind == ModuleKind.SensorDamp ? 91 : 4 : 0;
+        else code = input.Action == "deactivate" ? 90
+            : input.Action == "activate" && (target == module.Target || !module.HasTarget) ? 91 : 0;
+        if ((int)destination < 0 || code == 0) return Reject(record, "UNSUPPORTED_MECHANISM");
+        // One microsecond after the start boundary obeys existing future-input admission.
+        return [new(context.TimeUs + 1, EvePhases.Id(EvePhase.PreDecisionReload), record.CommandSeq,
+            EveModules.Id(destination), code, entity, Math.Max(0, target), 0)];
+    }
+
+    private IReadOnlyList<EventSeed>? Reject(RecordedCommand command, string reason)
+    { outcomes.Add((command, reason)); return null; }
+
+    internal (RecordedCommand[] Commands, (RecordedCommand Command, string? Reason)[] Rejections) DrainCommands()
+    {
+        var result = (submitted.ToArray(), outcomes.ToArray());
+        submitted.Clear(); outcomes.Clear();
+        return result;
+    }
+
+    public long TimeUs => Kernel.TimeUs;
+    public void AdvanceTo(long timeUs) => Kernel.AdvanceTo(timeUs);
+    public bool Enqueue(IReadOnlyList<EventSeed> seeds)
+    {
+        var result = FutureInputAdmission.Compile(Kernel.Definition, TimeUs, seeds);
+        return result.Value is not null ? Kernel.Enqueue(result.Value)
+            : throw new InvalidDataException("Replay command admission: " + result.Location);
+    }
+    public object Capture() => Kernel.Capture();
+    public void Restore(object snapshot) => Kernel.Restore((NEngine.Kernel.Runtime.WorldSnapshot)snapshot);
+    public string StateHash() => Kernel.StateHash();
+    public object Observe(IPartitionContext context, PartyId observer, IReadOnlyList<GlobalId> visible) =>
+        throw new NotSupportedException("Script observation is C10 scope.");
+    public void Complete(IPartitionContext context, ServiceJob job) => throw new NotSupportedException();
+    public void Receive(IPartitionContext context, Mail mail) => throw new NotSupportedException();
+}

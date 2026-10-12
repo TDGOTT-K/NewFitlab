@@ -15,6 +15,8 @@ internal sealed partial class RepairModule
     {
         ref readonly var module = ref definition.ModuleOf(entity);
         var row = rows.Read(entity);
+        if (definition.ReplayProjection && (!row.Active
+            || context.TimeUs < ModuleCycle.Due(row.ReadyAtUs, row.RetryAtUs))) return;
         var now = context.TimeUs;
         var ship = definition.Ship(module.Ship);
         if (defense is not null && (!defense.InSpace(ship) || !row.Active))
@@ -64,6 +66,7 @@ internal sealed partial class RepairModule
         var ship = definition.Ship(module.Ship);
         var target = module.Kind == ModuleKind.RemoteRepair ? definition.Ship(module.Target) : ship;
         rows.Write(entity, row with { PendingCause = -1, PendingDueUs = ModuleCycle.NoTime, PendingAmount = 0 });
+        if (definition.ReplayProjection && row.PendingCause < 0) return;
         var failure = Eligibility(module, ship, target);
         if (failure != EveReason.None)
         {
@@ -77,6 +80,8 @@ internal sealed partial class RepairModule
 
     private EveReason Eligibility(in FittedModule module, EntityId ship, EntityId target)
     {
+        if (definition.ReplayProjection && (!defense!.InSpace(ship) || !defense.InSpace(target)))
+            return EveReason.TargetUnavailable;
         if (module.Kind != ModuleKind.RemoteRepair) return EveReason.None;
         var failure = targeting.Failure(ship, target);
         if (failure != EveReason.None) return failure;

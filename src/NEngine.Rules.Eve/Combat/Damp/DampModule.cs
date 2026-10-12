@@ -35,10 +35,12 @@ internal sealed class DampModule(CombatDefinition definition) : ISimulationModul
             ref readonly var module = ref definition.Modules[i];
             if (module.Kind != ModuleKind.SensorDamp) continue;
             var entity = definition.Module(i);
-            rows.Write(entity, new(true, 0, -1, 0, -1, -1, false));
-            context.Schedule(ModuleCycle.Activation(context.Id, entity, 0, (int)DampEvent.Activate));
-            context.Schedule(new(module.Damp!.StopAtUs, EvePhases.Id(EvePhase.PreDecisionRepair),
-                entity.Index, context.Id, (int)DampEvent.Stop, entity, 0, 0));
+            var active = !definition.ReplayProjection || module.Active;
+            rows.Write(entity, new(active, 0, -1, 0, -1, -1, false));
+            if (active) context.Schedule(ModuleCycle.Activation(context.Id, entity, 0, (int)DampEvent.Activate));
+            if (!definition.ReplayProjection)
+                context.Schedule(new(module.Damp!.StopAtUs, EvePhases.Id(EvePhase.PreDecisionRepair),
+                    entity.Index, context.Id, (int)DampEvent.Stop, entity, 0, 0));
         }
         context.Publish(new DampApi(rows.View));
     }
@@ -54,13 +56,23 @@ internal sealed class DampModule(CombatDefinition definition) : ISimulationModul
     public void Handle(in ScheduledEvent item, ModuleContext context)
     {
         var entity = item.Data.Entity;
+        var control = rows.Read(entity);
+        if (item.Data.Code != ReplayControls.Death
+            && ReplayControls.Command(definition, context, entity, item.Data.Code,
+            control.Active, ModuleCycle.Due(control.ReadyAtUs, control.RetryAtUs), out var active))
+        {
+            rows.Write(entity, control with { Active = active });
+            return;
+        }
         if ((DampEvent)item.Data.Code == DampEvent.Activate) { Activate(entity, context); return; }
         var row = rows.Read(entity);
         ref readonly var module = ref definition.ModuleOf(entity);
-        var stop = (DampEvent)item.Data.Code == DampEvent.Stop;
+        var stop = (DampEvent)item.Data.Code == DampEvent.Stop || item.Data.Code == ReplayControls.Death;
         if (stop)
         {
-            context.Emit((int)EveEvent.CommandAccepted, definition.Ship(module.Ship), EntityId.None, entity, 0);
+            if (item.Data.Code != ReplayControls.Death)
+                context.Emit((int)EveEvent.CommandAccepted, definition.Ship(module.Ship), EntityId.None, entity, 0);
+            ReplayControls.Deactivated(definition, context, entity, row.Active);
             rows.Write(entity, row with { Active = false });
         }
         if (!row.EffectActive) return;
@@ -78,6 +90,7 @@ internal sealed class DampModule(CombatDefinition definition) : ISimulationModul
     {
         var row = rows.Read(entity);
         if (!row.Active) return;
+        if (definition.ReplayProjection && context.TimeUs < ModuleCycle.Due(row.ReadyAtUs, row.RetryAtUs)) return;
         ref readonly var module = ref definition.ModuleOf(entity);
         var source = definition.Ship(module.Ship);
         var target = definition.Ship(module.Target);
@@ -108,7 +121,10 @@ internal sealed class DampModule(CombatDefinition definition) : ISimulationModul
         context.Schedule(ModuleCycle.Activation(context.Id, entity, ready, (int)DampEvent.Activate));
     }
 
-    public void Apply(in DeferredCommand command, ModuleContext context) { }
+    public void Apply(in DeferredCommand command, ModuleContext context)
+    {
+        if (definition.ReplayProjection) Handle(ReplayControls.Cleanup(context, command), context);
+    }
 
     public void Settle(ModuleContext context)
     {
@@ -116,9 +132,12 @@ internal sealed class DampModule(CombatDefinition definition) : ISimulationModul
         for (var i = 0; i < definition.Ships.Length; i++)
         {
             var ship = definition.Ship(i);
-            var other = definition.Ship(1 - i);
-            if (targeting.Contains(ship, other) && targeting.Failure(ship, other) == EveReason.OutOfRange)
-                context.Send(EveModules.Id(EveModule.Targeting), new(ship, other, EntityId.None, 2, 0, 0));
+            for (var t = 0; t < definition.Ships.Length; t++)
+            {
+                var other = definition.Ship(t);
+                if (targeting.Contains(ship, other) && targeting.Failure(ship, other) == EveReason.OutOfRange)
+                    context.Send(EveModules.Id(EveModule.Targeting), new(ship, other, EntityId.None, 2, 0, 0));
+            }
         }
     }
 }

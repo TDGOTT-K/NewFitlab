@@ -1,0 +1,54 @@
+using NEngine.Kernel.Runtime;
+using NEngine.Rules.Eve.Combat.Cycles;
+
+namespace NEngine.Rules.Eve.Combat;
+
+/// <summary>Opt-in start/stop intents for the fixed-target C1-C8 cycle owners.</summary>
+internal static class ReplayControls
+{
+    internal const int Stop = 90, Start = 91, Death = 92;
+
+    internal static ScheduledEvent Cleanup(ModuleContext context, in DeferredCommand command, int code = Death) =>
+        new(new(context.TimeUs, EvePhases.Id(EvePhase.DamageBatch), 0, context.Id, code,
+            command.Data.Subject, -1, 0), command.Sequence);
+
+    internal static EveModule Owner(ModuleKind kind) => kind switch
+    {
+        ModuleKind.LocalRepair or ModuleKind.RemoteRepair => EveModule.Repairs,
+        ModuleKind.Neutralizer => EveModule.Neutralizers, ModuleKind.Nos => EveModule.Nos,
+        ModuleKind.Injection => EveModule.Injection, ModuleKind.Ecm => EveModule.Ecm,
+        ModuleKind.SensorDamp => EveModule.Damp, ModuleKind.TrackingDisruption => EveModule.Disruption,
+        ModuleKind.WarpDisruption => EveModule.Warp, ModuleKind.StasisWeb => EveModule.Web,
+        ModuleKind.TargetPainter => EveModule.Painter, ModuleKind.RemoteCapacitor => EveModule.RemoteCapacitor,
+        _ => EveModule.Turrets,
+    };
+
+    internal static void Deactivated(CombatDefinition definition, ModuleContext context, EntityId entity,
+        bool active)
+    {
+        if (!definition.ReplayProjection || !active) return;
+        ref readonly var module = ref definition.ModuleOf(entity);
+        context.Emit((int)ProjectionFact.Deactivated, definition.Ship(module.Ship),
+            module.HasTarget ? definition.Ship(module.Target) : EntityId.None, entity, 0,
+            reason: (int)EveReason.SourceDeactivated);
+    }
+
+    internal static bool Command(CombatDefinition definition, ModuleContext context, EntityId entity,
+        int code, bool active, long readyUs, out bool next)
+    {
+        next = active;
+        if (!definition.ReplayProjection || code is not (Stop or Start or Death)) return false;
+        next = code == Start;
+        ref readonly var module = ref definition.ModuleOf(entity);
+        var source = definition.Ship(module.Ship);
+        var target = module.HasTarget ? definition.Ship(module.Target) : source;
+        // A stopped cycle's future wakeup is still queued. Reuse it instead of accumulating duplicates.
+        if (next && !active && readyUs <= context.TimeUs)
+            context.Schedule(ModuleCycle.Activation(context.Id, entity, Math.Max(context.TimeUs, readyUs), 1));
+        if (code != Death) context.Emit((int)EveEvent.CommandAccepted, source, target, entity, 0);
+        if (!next && active)
+            context.Emit((int)ProjectionFact.Deactivated, source, target, entity, 0,
+                reason: (int)EveReason.SourceDeactivated);
+        return true;
+    }
+}

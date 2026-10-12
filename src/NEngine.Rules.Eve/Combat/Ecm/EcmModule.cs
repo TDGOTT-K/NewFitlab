@@ -49,6 +49,21 @@ internal sealed class EcmModule(CombatDefinition definition) : ISimulationModule
 
     public void Handle(in ScheduledEvent item, ModuleContext context)
     {
+        var control = rows.Read(item.Data.Entity);
+        if (ReplayControls.Command(definition, context, item.Data.Entity, item.Data.Code,
+            control.Active, ModuleCycle.Due(control.ReadyAtUs, control.RetryAtUs), out var active))
+        {
+            rows.Write(item.Data.Entity, control with { Active = active });
+            if (!active && control.EffectActive)
+            {
+                rows.Write(item.Data.Entity, control with { Active = false, EffectActive = false });
+                ref readonly var module = ref definition.ModuleOf(item.Data.Entity);
+                context.Emit((int)EveEvent.EffectEnded, definition.Ship(module.Ship),
+                    definition.Ship(module.Target), item.Data.Entity, 0,
+                    reason: (int)EveReason.SourceDeactivated);
+            }
+            return;
+        }
         var entity = item.Data.Entity;
         if ((EcmEvent)item.Data.Code == EcmEvent.Activate) Activate(entity, context);
         else
@@ -65,6 +80,8 @@ internal sealed class EcmModule(CombatDefinition definition) : ISimulationModule
     {
         ref readonly var module = ref definition.ModuleOf(entity);
         var row = rows.Read(entity);
+        if (definition.ReplayProjection && (!row.Active
+            || context.TimeUs < ModuleCycle.Due(row.ReadyAtUs, row.RetryAtUs))) return;
         var source = definition.Ship(module.Ship);
         var target = definition.Ship(module.Target);
         var now = context.TimeUs;
@@ -110,6 +127,9 @@ internal sealed class EcmModule(CombatDefinition definition) : ISimulationModule
         context.Schedule(ModuleCycle.Activation(context.Id, entity, ready, (int)EcmEvent.Activate));
     }
 
-    public void Apply(in DeferredCommand command, ModuleContext context) { }
+    public void Apply(in DeferredCommand command, ModuleContext context)
+    {
+        if (definition.ReplayProjection) Handle(ReplayControls.Cleanup(context, command), context);
+    }
     public void Settle(ModuleContext context) { }
 }

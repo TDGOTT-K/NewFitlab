@@ -67,6 +67,13 @@ internal sealed class InjectionModule(CombatDefinition definition) : ISimulation
 
     public void Handle(in ScheduledEvent item, ModuleContext context)
     {
+        var control = rows.Read(item.Data.Entity);
+        if (ReplayControls.Command(definition, context, item.Data.Entity, item.Data.Code,
+            control.Active, control.ReadyAtUs, out var active))
+        {
+            rows.Write(item.Data.Entity, control with { Active = active });
+            return;
+        }
         if (item.Data.Code == 1) Activate(item.Data.Entity, context);
         else Resolve(item.Data.Entity, context);
     }
@@ -75,6 +82,8 @@ internal sealed class InjectionModule(CombatDefinition definition) : ISimulation
     {
         ref readonly var module = ref definition.ModuleOf(entity);
         var row = rows.Read(entity);
+        if (definition.ReplayProjection && (!row.Active
+            || context.TimeUs < row.ReadyAtUs)) return;
         var ship = definition.Ship(module.Ship);
         if (row.Ammo == 0)
         {
@@ -110,10 +119,14 @@ internal sealed class InjectionModule(CombatDefinition definition) : ISimulation
             PendingCause = -1, ResolvedAtUs = context.TimeUs, Requested = requested, Applied = applied,
             Before = before, After = before + applied,
         });
-        context.Emit((int)EveEvent.EnergyResolved, ship, ship, entity, applied, row.PendingCause,
+        var resolved = context.Emit((int)EveEvent.EnergyResolved, ship, ship, entity, applied, row.PendingCause,
             (int)(applied == 0 ? EveReason.RecipientFull : EveReason.None));
+        ProjectionFacts.Beam(context, definition, resolved, ship, ship, entity);
     }
 
-    public void Apply(in DeferredCommand command, ModuleContext context) { }
+    public void Apply(in DeferredCommand command, ModuleContext context)
+    {
+        if (definition.ReplayProjection) Handle(ReplayControls.Cleanup(context, command), context);
+    }
     public void Settle(ModuleContext context) { }
 }

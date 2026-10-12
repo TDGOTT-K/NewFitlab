@@ -530,12 +530,9 @@ GUI 用同一套渲染代码。
   "teams": [{"id": "red", "name": "红", "color": "#c44"}],
   "ships": [{
     "id": "r1", "team": "red", "name": "Rifter 1",
-    "fit": { /* 与 fit-eval-v1 的 fit.evaluate 参数完全相同 */ },
-    "position": [0, 0, 0], "velocity": [0, 0, 0],      // 米、米/秒
-    "shield": 1, "armor": 1, "hull": 1, "capacitor": 1,  // 初始比例
-    "supplies": {"high:0": {"loaded": 120, "reserve": 2400}}
+    "fit": { /* 与 fit-eval-v1 的 fit.evaluate 参数完全相同 */ }
   }],
-  "scripts": {"red": {"main.js": "module.exports.loop = function () {}"}},
+  "setup": "setup.place('r1', [0, 0, 0], [0, 0, 0]);",
   "commands": [{"tick": 1, "owner": "red", "command": { /* Command */ }}]   // 预排的手动命令
 }
 ```
@@ -543,6 +540,36 @@ GUI 用同一套渲染代码。
 - `ruleSetId` 绑定第 7 节的完整不可变规则集（见 8.2.4）。可省略以选择 Host 的默认规则集，
   但 open 必须先解析并固定其身份；manifest 始终返回实际身份，会话内不得变更。未知或不兼容身份拒绝启动。
 - 配装复用 fit-eval-v1 的 `FitInput`：GUI 里已经配好的装配直接拖进战场。
+- `ScenarioShip` 只保留身份/显示信息和 `FitInput`；位置、速度、防御/电容比例、补给、已完成锁定及模块/无人机的
+  初始运行状态与目标均由单次 `setup` 源设定，不新增与战斗状态平行的 `lockedTargets` 或 `targets` 输入字段。
+  `FitInput` 的模式、版本和结构保持不变。
+- `setup` 是可省略的单一源码字符串，在 `scenario.open` 中至多执行一次，发生在 tick 0 之前。它只得到下述 builder API，不得到 World、舰船、模块或
+  其他可变运行时对象的引用；没有时间、随机数、I/O 或后续 tick 的访问。API 调用只收集待准入的初始状态，不直接改写运行中的对象；
+  未设置的值沿用正常状态构造的默认值。
+  提议的 API 表面为：
+  - `place(shipId, position, velocity)`：设置以米和米/秒表示的位置与速度；
+  - `setFractions(shipId, {shield, armor, hull, capacitor})`：设置各层 HP 与电容初始比例；
+  - `setSupplies(shipId, suppliesByPath)`：设置该舰按 FitInput 物品路径索引的初始装载量和储备量；
+  - `lock(shipId, targetId)`：设置立即完成的锁定，不模拟锁定耗时；
+  - `setModuleState(shipId, modulePath, state)` 与 `setModuleTarget(shipId, modulePath, targetId)`；
+  - `setDroneState(shipId, dronePath, state)` 与 `setDroneTarget(shipId, dronePath, targetId)`。
+  模块及无人机目标是独立状态：设目标不会自动建立锁定，目标必须由该舰锁定。API 不提供自动选目标。
+- `setup` 收集完毕后，其完整结果与 FitInput 一起进入正常 combat admission 和初始 World 状态构造，执行相同的值、引用、容量、
+  状态能力及战斗机制检查；不存在可绕过准入的初始化通道。目标必须存在且锁定目标不得是自身；锁定数量不得超过舰船运行时上限；
+  模块目标必须是该舰已锁定的舰船；模块状态遵守 #393 状态能力，所有初始状态遵守本节的 unsupported/degrade 规则。
+  任一初始状态错误使整个 `open` 失败，不创建部分会话。
+- `open` 错误诊断包含 `code`、`path` 和 `message`；能取得脚本位置时同时包含 `setupLocation`（源文件和行/列），并定位导致失败的
+  setup 调用。语法、未知 API 或非法 setup 参数使用 `INVALID_SETUP`；收集值违反通常的初始输入/状态约束使用 `INVALID_INPUT`；
+  有效但含不支持战斗效果仍使用 `UNSUPPORTED_MECHANISM` 及其效果路径诊断。其他现有错误码保持不变。
+- 初始为 active/overload 但没有目标的目标型模块仍保留请求状态，但不运行目标型周期，直到命令提供目标；不得从 setup 调用顺序、
+  预排命令或兼容舰船中隐式选择目标。
+- setup 的输出是普通已准入的 tick 0 状态：它完整出现在 t=0 `Frame` 和会话快照中。回放 header 的 `input` 槽使用不含 setup 源码的
+  场景输入，并增加只供回放使用的规范化 `initialState`；8.2.8 中对该 `input` 的“原始输入”称呼按此规范化表示理解，这不是再次执行
+  setup 的指令。manifest 增加 `setupSourceHash`（对 JSON 解码后
+  的 setup 源字符串 UTF-8 字节计算 SHA-256；没有 setup 时为 `null`），只用于来源证明。回放验证只用已记录的 `initialState` 经正常准入
+  重建世界，不执行 setup；帧和回放不依赖脚本运行。
+  `initialState` 的形状固定为 `{ships:[{id,position,velocity,fractions,supplies,locks,modules,drones}]}`；其中 `locks`、模块/无人机
+  的状态和 `targetId` 是已准入运行时状态的序列化，不是另一套 `ScenarioInput` 字段，也不能作为 `scenario.open` 输入。
 - 场景最多 100 舰，和 C11 的性能目标对齐。
 - 准入分两类，不能混用：
   1. **不支持的战斗机制**：会改变战斗结果的东西战斗引擎还没实现。按**实际生效的效果**判断，不按模块整体判断。`open` 直接拒绝启动，返回 `UNSUPPORTED_MECHANISM`，附 `[{path, typeId, effectId, reason}]`，比如 `r1/high:2 effect 6476 未实现`。

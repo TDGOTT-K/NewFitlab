@@ -84,6 +84,7 @@ internal sealed partial class RepairModule(CombatDefinition definition) : ISimul
         targeting = context.Api<TargetingApi>(EveModules.Id(EveModule.Targeting));
         space = context.Api<SpaceApi>(EveModules.Id(EveModule.Space));
         fitted = context.Api<FittedApi>(EveModules.Id(EveModule.Fitted));
+        if (definition.ReplayProjection) defense = context.Api<DefenseApi>(EveModules.Id(EveModule.Defense));
         if (definition.StationLifecycle)
         {
             stationCommands = new(context);
@@ -93,6 +94,15 @@ internal sealed partial class RepairModule(CombatDefinition definition) : ISimul
 
     public void Handle(in ScheduledEvent item, ModuleContext context)
     {
+        var control = rows.Read(item.Data.Entity);
+        if (ReplayControls.Command(definition, context, item.Data.Entity, item.Data.Code,
+            control.Active, ModuleCycle.Due(control.ReadyAtUs, control.RetryAtUs), out var active))
+        {
+            rows.Write(item.Data.Entity, item.Data.Code == ReplayControls.Death
+                ? control with { Active = false, PendingCause = -1, PendingDueUs = -1, PendingAmount = 0 }
+                : control with { Active = active });
+            return;
+        }
         if ((RepairEvent)item.Data.Code == RepairEvent.Start)
         {
             var row = rows.Read(item.Data.Entity);
@@ -104,6 +114,9 @@ internal sealed partial class RepairModule(CombatDefinition definition) : ISimul
         else Activate(item.Data.Entity, context);
     }
 
-    public void Apply(in DeferredCommand command, ModuleContext context) { }
+    public void Apply(in DeferredCommand command, ModuleContext context)
+    {
+        if (definition.ReplayProjection) Handle(ReplayControls.Cleanup(context, command), context);
+    }
     public void Settle(ModuleContext context) { }
 }

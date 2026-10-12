@@ -36,8 +36,10 @@ internal sealed class WebModule(CombatDefinition definition) : ISimulationModule
             ref readonly var module = ref definition.Modules[m];
             if (module.Kind != ModuleKind.StasisWeb) continue;
             var entity = definition.Module(m);
-            var timer = context.ScheduleTimer(ModuleCycle.Activation(context.Id, entity, 0, (int)WebEvent.Activate));
-            rows.Write(entity, new(true, 0, -1, 0, -1, -1, false, timer, default));
+            var active = !definition.ReplayProjection || module.Active;
+            var timer = active ? context.ScheduleTimer(ModuleCycle.Activation(context.Id, entity, 0,
+                (int)WebEvent.Activate)) : default;
+            rows.Write(entity, new(active, 0, -1, 0, -1, -1, false, timer, default));
         }
         context.Publish(new WebApi(rows.View));
     }
@@ -56,13 +58,27 @@ internal sealed class WebModule(CombatDefinition definition) : ISimulationModule
         var entity = item.Data.Entity;
         ref readonly var module = ref definition.ModuleOf(entity);
         var row = rows.Read(entity);
+        if (definition.ReplayProjection && item.Data.Code == 4)
+        {
+            if (!row.Active)
+            {
+                var timer = context.ScheduleTimer(ModuleCycle.Activation(context.Id, entity,
+                    Math.Max(context.TimeUs, row.ReadyAtUs), (int)WebEvent.Activate));
+                rows.Write(entity, row with { Active = true, Activation = timer });
+            }
+            context.Emit((int)EveEvent.CommandAccepted, definition.Ship(module.Ship),
+                definition.Ship(module.Target), entity, 0);
+            return;
+        }
         if ((WebEvent)item.Data.Code == WebEvent.Activate) { Activate(entity, context); return; }
-        var stop = (WebEvent)item.Data.Code == WebEvent.Stop;
+        var stop = (WebEvent)item.Data.Code == WebEvent.Stop || item.Data.Code == ReplayControls.Death;
         if (stop)
         {
             context.CancelTimer(row.Activation);
             context.CancelTimer(row.Expiry);
-            context.Emit((int)EveEvent.CommandAccepted, definition.Ship(module.Ship), EntityId.None, entity, 0);
+            if (item.Data.Code != ReplayControls.Death)
+                context.Emit((int)EveEvent.CommandAccepted, definition.Ship(module.Ship), EntityId.None, entity, 0);
+            ReplayControls.Deactivated(definition, context, entity, row.Active);
             rows.Write(entity, row with { Active = false, RetryAtUs = -1, Activation = default, Expiry = default });
             if (!row.EffectActive) return;
         }
@@ -81,6 +97,7 @@ internal sealed class WebModule(CombatDefinition definition) : ISimulationModule
     {
         ref readonly var module = ref definition.ModuleOf(entity);
         var row = rows.Read(entity);
+        if (!row.Active) return;
         var source = definition.Ship(module.Ship);
         var target = definition.Ship(module.Target);
         var now = context.TimeUs;
@@ -112,6 +129,9 @@ internal sealed class WebModule(CombatDefinition definition) : ISimulationModule
         attributes.SetEffect(entity, module.WebPercent.Value);
     }
 
-    public void Apply(in DeferredCommand command, ModuleContext context) { }
+    public void Apply(in DeferredCommand command, ModuleContext context)
+    {
+        if (definition.ReplayProjection) Handle(ReplayControls.Cleanup(context, command), context);
+    }
     public void Settle(ModuleContext context) { }
 }

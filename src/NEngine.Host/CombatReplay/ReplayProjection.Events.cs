@@ -1,0 +1,170 @@
+using NEngine.Kernel.Runtime;
+using NEngine.Rules.Eve.Combat;
+using NEngine.Rules.Eve.Combat.Drones;
+
+namespace NEngine.Host.CombatReplay;
+
+internal sealed partial class ReplayProjection
+{
+    private long nextEvent, nextEffect, nextEntity;
+    private readonly HashSet<string> allocated = new(StringComparer.Ordinal);
+
+    private IReadOnlyList<ReplayEvent> Events(DomainEvent[] raw, IReadOnlyList<RecordedCommand> commands,
+        IReadOnlyList<(RecordedCommand Command, string? Reason)> rejections)
+    {
+        var positions = new Dictionary<(long Sequence, int Role), double[]>();
+        var applied = new Dictionary<(long Cause, EntityId Source, EntityId Target), double[]>();
+        foreach (var e in raw)
+        {
+            if (e.Code is >= (int)ProjectionFact.PositionX and <= (int)ProjectionFact.PositionZ)
+            {
+                var key = (e.CauseSequence, e.Reason);
+                if (!positions.TryGetValue(key, out var vector)) positions.Add(key, vector = new double[3]);
+                vector[e.Code - (int)ProjectionFact.PositionX] = e.Value;
+            }
+            if (e.Code is >= (int)ProjectionFact.AppliedShield and <= (int)ProjectionFact.AppliedHull)
+            {
+                var key = (e.CauseSequence, e.Source, e.Target);
+                if (!applied.TryGetValue(key, out var layers)) applied.Add(key, layers = new double[3]);
+                layers[e.Code - (int)ProjectionFact.AppliedShield] += e.Value;
+            }
+        }
+        var result = new List<ReplayEvent>();
+        var usedCommands = new HashSet<long>();
+        foreach (var rejection in rejections)
+        {
+            var c = rejection.Command;
+            usedCommands.Add(c.CommandSeq);
+            result.Add(Event(runtime.World.TimeUs - CombatRuleSet.TickUs + 1, "commandRejected", c.Command.Ship,
+                c.Command.Target, c.Command.Module, new() { ["commandSeq"] = c.CommandSeq,
+                    ["reason"] = rejection.Reason }));
+        }
+        foreach (var e in raw)
+        {
+            if (e.Code == (int)ProjectionFact.ProjectileSpawned)
+            { SpawnProjectile(e, positions, result); continue; }
+            if (e.Code == (int)ProjectionFact.ProjectileRemoved)
+            { RemoveProjectile(e, positions, result); continue; }
+            if (e.Code == (int)ProjectionFact.PositionX && e.Reason == 3)
+            {
+                var body = projectiles[e.Subject.Index];
+                projectiles[e.Subject.Index] = body with { Position = Point(positions[(e.CauseSequence, 3)]),
+                    Velocity = Point(positions[(e.CauseSequence, 4)]),
+                    Heading = Point(positions[(e.CauseSequence, 5)]) };
+            }
+            if (e.Code >= 10000 && e.Code is not ((int)ProjectionFact.Deactivated
+                or (int)ProjectionFact.LockStarted or (int)ProjectionFact.LockCompleted)) continue;
+            if (e.Code == (int)EveEvent.DroneStateChanged)
+            { DroneEvent(e, positions, result); continue; }
+            var kind = Kind(e);
+            if (kind is null) continue;
+            var source = Name(e.Source);
+            var target = Name(e.Target);
+            var module = e.Subject != EntityId.None ? ModulePath(runtime.Definition.ModuleOf(e.Subject)) : null;
+            var details = new Dictionary<string, object?> { ["reason"] = EveReasonText.Of((EveReason)e.Reason) };
+            if (e.Code is (int)EveEvent.TurretResolved or (int)EveEvent.MissileImpacted)
+            {
+                var weapon = runtime.Definition.ModuleOf(e.Subject);
+                details["damage"] = new { em = e.Value * weapon.Profile.Em, th = e.Value * weapon.Profile.Thermal,
+                    ki = e.Value * weapon.Profile.Kinetic, ex = e.Value * weapon.Profile.Explosive };
+                var loss = applied.GetValueOrDefault((e.CauseSequence, e.Source, e.Target)) ?? new double[3];
+                details["applied"] = new { shield = loss[0], armor = loss[1], hull = loss[2] };
+                if (e.Code == (int)EveEvent.TurretResolved)
+                {
+                    details["origin"] = Array.AsReadOnly(positions[(e.Sequence, 1)]);
+                    details["impact"] = Array.AsReadOnly(positions[(e.Sequence, 2)]);
+                    details["wrecking"] = e.Reason == (int)EveReason.Wrecking;
+                    details["miss"] = e.Reason == (int)EveReason.Miss;
+                    details["hitQuality"] = weapon.Damage == 0 ? null : e.Value / weapon.Damage;
+                }
+                else
+                {
+                    details["pos"] = Array.AsReadOnly(positions[(e.Sequence, 2)]);
+                    details["projectileId"] = launches[e.CauseSequence];
+                }
+            }
+            if (e.Code == (int)EveEvent.MissileLaunched)
+            {
+                var spawn = raw.First(x => x.Code == (int)ProjectionFact.ProjectileSpawned
+                    && x.CauseSequence == e.Sequence);
+                var id = Allocate("missile");
+                launches[e.CauseSequence] = id;
+                launchIds[e.Sequence] = id;
+                details["projectileId"] = id;
+                details["origin"] = Array.AsReadOnly(positions[(spawn.Sequence, 1)]);
+            }
+            if (e.Code is (int)EveEvent.RepairApplied or (int)EveEvent.EnergyResolved)
+            {
+                details["amount"] = e.Value;
+                details["origin"] = Array.AsReadOnly(positions[(e.Sequence, 1)]);
+                details["impact"] = Array.AsReadOnly(positions[(e.Sequence, 2)]);
+                var weapon = runtime.Definition.ModuleOf(e.Subject);
+                if (e.Code == (int)EveEvent.RepairApplied)
+                    details["layer"] = weapon.RepairLayer.ToString().ToLowerInvariant();
+                else details["channel"] = Channel(weapon.Kind);
+            }
+            if (e.Code is (int)EveEvent.EffectStarted or (int)EveEvent.EffectEnded)
+            {
+                if (!EffectEvent(e, details)) continue;
+            }
+            if (e.Code is (int)EveEvent.CommandAccepted or (int)EveEvent.CommandRejected)
+            {
+                var command = commands.FirstOrDefault(c => !usedCommands.Contains(c.CommandSeq)
+                    && c.Command.Ship == source && c.Command.Module == module);
+                if (command is null) continue;
+                usedCommands.Add(command.CommandSeq);
+                details["commandSeq"] = command.CommandSeq;
+            }
+            if (e.Code is (int)EveEvent.AmmunitionConsumed or (int)EveEvent.ReloadStarted
+                or (int)EveEvent.ReloadCompleted)
+            {
+                var weapon = runtime.Definition.ModuleOf(e.Subject);
+                details["chargeTypeId"] = weapon.Injection?.ChargeTypeId ?? weapon.ReloadChargeTypeId;
+                details["quantity"] = e.Value;
+            }
+            if (e.Code == (int)EveEvent.ActivationFailed) blocked[source + "/" + module] = (string?)details["reason"];
+            if (e.Code == (int)EveEvent.Activated) blocked[source + "/" + module] = null;
+            if (e.Code == (int)EveEvent.ShipDestroyed)
+            { details["killerId"] = source; details["pos"] = Vector(space.Read(e.Target).Position); }
+            result.Add(Event(e.TimeUs, kind, source, target, module, details));
+        }
+        return result.AsReadOnly();
+    }
+
+    private ReplayEvent Event(long time, string kind, string? source, string? target, string? module,
+        Dictionary<string, object?> fields) => new(nextEvent++, time, kind, source, target, module)
+        { Details = Frozen(fields) };
+    private string? Name(EntityId entity) => entity == EntityId.None ? null
+        : runtime.Definition.IsDrone(entity) ? droneInfos[runtime.Definition.DroneOrdinal(entity)].Id
+        : runtime.Definition.Name(entity);
+    private string Allocate(string kind)
+    {
+        string id;
+        do id = kind + "-" + ++nextEntity;
+        while (infos.ContainsKey(id) || !allocated.Add(id));
+        return id;
+    }
+    private static Vec3 Point(double[] v) => new(v[0], v[1], v[2]);
+    private string? Kind(DomainEvent e) => (EveEvent)e.Code switch
+    {
+        (EveEvent)ProjectionFact.Deactivated => "deactivated",
+        (EveEvent)ProjectionFact.LockStarted => "lockStarted",
+        (EveEvent)ProjectionFact.LockCompleted => "lockCompleted",
+        EveEvent.TurretResolved => runtime.Definition.IsDrone(e.Source) ? "droneHit" : "turretShot",
+        EveEvent.MissileLaunched => "missileLaunched", EveEvent.MissileImpacted => "missileImpact",
+        EveEvent.EnergyResolved => "energy", EveEvent.RepairApplied => "repair", EveEvent.LockLost => "lockLost",
+        EveEvent.EffectStarted => "effectStarted", EveEvent.EffectEnded => "effectEnded",
+        EveEvent.Activated => "activated", EveEvent.ActivationFailed => "activationFailed",
+        EveEvent.ReloadStarted => "reloadStarted", EveEvent.ReloadCompleted => "reloadCompleted",
+        EveEvent.AmmunitionConsumed => "ammoConsumed", EveEvent.ShipDestroyed => "destroyed",
+        EveEvent.CommandAccepted => "commandApplied", EveEvent.CommandRejected => "commandRejected",
+        EveEvent.DroneStateChanged => "droneState", _ => null,
+    };
+    private static string Channel(ModuleKind kind) => kind switch
+    {
+        ModuleKind.Neutralizer => "neut", ModuleKind.Nos => "nos", ModuleKind.RemoteCapacitor => "transfer",
+        ModuleKind.Injection => "injection", ModuleKind.StasisWeb => "web", ModuleKind.TargetPainter => "paint",
+        ModuleKind.WarpDisruption => "scram", ModuleKind.SensorDamp => "damp", ModuleKind.Ecm => "ecm",
+        ModuleKind.TrackingDisruption => "disrupt", _ => "remoteRepair",
+    };
+}

@@ -53,16 +53,31 @@ internal sealed class DisruptionModule(CombatDefinition definition) : ISimulatio
         var entity = item.Data.Entity;
         ref readonly var module = ref definition.ModuleOf(entity);
         var row = rows.Read(entity);
+        if (definition.ReplayProjection && item.Data.Code == 4)
+        {
+            if (!row.Active)
+            {
+                var timer = context.ScheduleTimer(ModuleCycle.Activation(context.Id, entity,
+                    Math.Max(context.TimeUs, row.ReadyAtUs), 1));
+                rows.Write(entity, row with { Active = true, Activation = timer });
+            }
+            context.Emit((int)EveEvent.CommandAccepted, definition.Ship(module.Ship),
+                definition.Ship(module.Target), entity, 0);
+            return;
+        }
         if ((DisruptionEvent)item.Data.Code == DisruptionEvent.Activate) { Activate(entity, context); return; }
-        if ((DisruptionEvent)item.Data.Code == DisruptionEvent.Stop)
+        var stop = (DisruptionEvent)item.Data.Code == DisruptionEvent.Stop || item.Data.Code == ReplayControls.Death;
+        if (stop)
         {
             context.CancelTimer(row.Activation);
             context.CancelTimer(row.Expiry);
-            context.Emit((int)EveEvent.CommandAccepted, definition.Ship(module.Ship), EntityId.None, entity, 0);
+            if (item.Data.Code != ReplayControls.Death)
+                context.Emit((int)EveEvent.CommandAccepted, definition.Ship(module.Ship), EntityId.None, entity, 0);
+            ReplayControls.Deactivated(definition, context, entity, row.Active);
             rows.Write(entity, row with { Active = false, RetryAtUs = -1, Activation = default, Expiry = default });
             if (!row.EffectActive) return;
         }
-        if ((DisruptionEvent)item.Data.Code == DisruptionEvent.Stop || row.ExpiresAtUs <= context.TimeUs)
+        if (stop || row.ExpiresAtUs <= context.TimeUs)
         {
             attributes.SetEffect(entity, 0, 0, 0);
             row = rows.Read(entity);
@@ -70,7 +85,7 @@ internal sealed class DisruptionModule(CombatDefinition definition) : ISimulatio
         }
         for (var channel = 0; channel < 3; channel++)
             context.Emit((int)EveEvent.EffectEnded, definition.Ship(module.Ship), definition.Ship(module.Target),
-                entity, 0, reason: (int)((DisruptionEvent)item.Data.Code == DisruptionEvent.Stop
+                entity, 0, reason: (int)(stop
                     ? EveReason.SourceDeactivated : EveReason.Expired));
     }
 
@@ -78,6 +93,7 @@ internal sealed class DisruptionModule(CombatDefinition definition) : ISimulatio
     {
         ref readonly var module = ref definition.ModuleOf(entity);
         var row = rows.Read(entity);
+        if (definition.ReplayProjection && !row.Active) return;
         var source = definition.Ship(module.Ship);
         var target = definition.Ship(module.Target);
         var now = context.TimeUs;
@@ -115,6 +131,9 @@ internal sealed class DisruptionModule(CombatDefinition definition) : ISimulatio
         attributes.SetEffect(entity, p.Tracking, p.Optimal, p.Falloff);
     }
 
-    public void Apply(in DeferredCommand command, ModuleContext context) { }
+    public void Apply(in DeferredCommand command, ModuleContext context)
+    {
+        if (definition.ReplayProjection) Handle(ReplayControls.Cleanup(context, command), context);
+    }
     public void Settle(ModuleContext context) { }
 }

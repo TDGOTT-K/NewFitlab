@@ -1,0 +1,59 @@
+using System.Text.Json;
+using NEngine.Data;
+using NEngine.Dogma.Fit;
+
+namespace NEngine.Host.CombatReplay;
+
+/// <summary>A content-bound expanded package, immutable for the lifetime of a combat session.</summary>
+public sealed class CombatRuleSet
+{
+    public const long TickUs = 1_000_000;
+    public long RecordBudgetBytes { get; }
+    public string Id { get; }
+    public JsonElement Package { get; }
+    private readonly HashSet<int> disabled;
+    private readonly int dataBuild;
+    private readonly string sourceHash;
+    internal bool Supports(int effect) => !disabled.Contains(effect);
+    internal void RequireData(StaticData data)
+    {
+        if (data.Build != dataBuild || data.SourceSha256 != sourceHash)
+            throw new ScenarioFault("VERSION_MISMATCH", "ruleSet.dataSourceSha256");
+    }
+
+    public CombatRuleSet(StaticData data, long recordBudgetBytes = 512L * 1024 * 1024,
+        IReadOnlyList<int>? disabledEffects = null)
+    {
+        if (recordBudgetBytes <= 0) throw new ArgumentOutOfRangeException(nameof(recordBudgetBytes));
+        RecordBudgetBytes = recordBudgetBytes;
+        dataBuild = data.Build; sourceHash = data.SourceSha256;
+        disabled = disabledEffects is null ? [] : new(disabledEffects);
+        var package = new
+        {
+            formatVersion = "combat-rules-v1", dataBuild = data.Build, dataSourceSha256 = data.SourceSha256,
+            parameters = new
+            {
+                tickUs = TickUs, recordBudgetBytes, maxSessions = 4, maxShips = 100,
+                inventory = "explicit-stock-v1", services = "not-admitted-r1-v1",
+                commandPolicy = "owner-ordinal-input-then-manual-v1", projectionPolicy = "point-mount-v1",
+                targetingPolicy = "prelocked-command-targets-v1",
+                damagePolicy = "proportional-no-bleed-v1", turretPolicy = CombatAdmissionDomain,
+                missilePolicy = "signature-contact-1000000us-v1", dronePolicy = "two-speed-100000us-v1",
+                capacitorPolicy = "analytic-recharge-v1", repairPolicy = "paid-repair-cycle-v7",
+                effectPolicy = "fitted-dynamic-stacking-v1", scriptPolicy = "not-admitted-r1-v1",
+                scripts = new { limit = 20, burstLimit = 100, bucketMax = 10000, initialBucket = 0,
+                    workers = 8, heapBytes = 268435456, memoryBytes = 2097152, checkpointTicks = 300 },
+            },
+            staticCoverage = EffectCoverage.Generate(data).Select(e => disabled.Contains(e.EffectId)
+                ? e with { Status = Data.Export.EffectCoverageStatus.Unimplemented,
+                    Reason = "disabled by this immutable rule-set coverage policy" } : e).ToArray(),
+            combatCoverage = ReplayMechanisms.Effects.Where(e => !disabled.Contains(e.Key))
+                .ToDictionary(e => e.Key, e => e.Value),
+        };
+        using var document = JsonDocument.Parse(ReplayJson.Bytes(package));
+        Package = document.RootElement.Clone();
+        Id = ReplayJson.Hash(Package);
+    }
+
+    private const string CombatAdmissionDomain = "turret-hit-quality-v1";
+}

@@ -7,11 +7,22 @@ internal static class Destruction
 {
     internal const int Command = -1;
 
-    internal static void Notify(ModuleContext context, EntityId ship)
+    internal static void Notify(ModuleContext context, EntityId ship, CombatDefinition definition)
     {
         var data = new CommandData(ship, ship, EntityId.None, Command, 0, 0);
         context.Send(EveModules.Id(EveModule.Targeting), data);
         context.Send(EveModules.Id(EveModule.Turrets), data);
         context.Send(EveModules.Id(EveModule.Capacitor), data);
+        if (!definition.ReplayProjection) return;
+        if (definition.HasDrones) context.Send(EveModules.Id(EveModule.Drones), data);
+        for (var i = 0; i < definition.Modules.Length; i++)
+        {
+            ref readonly var module = ref definition.Modules[i];
+            if (module.Kind is ModuleKind.Turret or ModuleKind.Missile || module.IsDroneWeapon) continue;
+            if (definition.Ship(module.Ship) != ship
+                && (!module.HasTarget || definition.Ship(module.Target) != ship)) continue;
+            context.Send(EveModules.Id(ReplayControls.Owner(module.Kind)),
+                data with { Subject = definition.Module(i), Code = ReplayControls.Death });
+        }
     }
 }

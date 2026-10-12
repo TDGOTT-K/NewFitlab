@@ -65,7 +65,17 @@ internal sealed class MissileModule(CombatDefinition definition) : ISimulationMo
             Position = position, Speed = 0, Sample = sample, LifetimeUs = lifetime, Flying = previous.Flying + 1,
             Factor = 0, Damage = 0, Signature = 0, TargetSpeed = 0,
         });
-        context.Emit((int)EveEvent.MissileLaunched, c.Source, c.Target, c.Subject, lifetime, c.Token);
+        var launched = context.Emit((int)EveEvent.MissileLaunched, c.Source, c.Target, c.Subject, lifetime, c.Token);
+        if (definition.ReplayProjection)
+        {
+            var spawn = context.Emit((int)ProjectionFact.ProjectileSpawned, c.Source, c.Target, projectile,
+                c.Subject.Index, launched);
+            ProjectionFacts.Position(context, c.Source, c.Target, projectile, spawn, position, 1);
+            ProjectionFacts.Position(context, c.Source, c.Target, projectile, spawn, Vec3.Zero, 4);
+            var direction = space.Read(c.Target).Position - position;
+            ProjectionFacts.Position(context, c.Source, c.Target, projectile, spawn,
+                direction == Vec3.Zero ? new(1, 0, 0) : direction * (1 / direction.Length()), 5);
+        }
         if (lifetime == 0 || space.Distance(c.Source, c.Target) <= definition.Body(c.Target.Index).SignatureRadius)
             Resolve(projectile, context);
         else Schedule(projectile, context, context.TimeUs + 1_000_000);
@@ -90,7 +100,16 @@ internal sealed class MissileModule(CombatDefinition definition) : ISimulationMo
         var position = distance == 0 ? victim.Position : flight.Position + delta * (travel / distance);
         var source = definition.Ship(module.Ship);
         var observed = observations.Read(flight.Weapon) with { Position = position, Speed = MissileMath.Speed(p, age) };
-        context.Emit((int)EveEvent.MissileAdvanced, source, flight.Target, flight.Weapon, travel, flight.Cause);
+        var advanced = context.Emit((int)EveEvent.MissileAdvanced, source, flight.Target, flight.Weapon,
+            travel, flight.Cause);
+        if (definition.ReplayProjection)
+        {
+            ProjectionFacts.Position(context, source, flight.Target, projectile, advanced, position, 3);
+            var heading = distance == 0 ? new Vec3(1, 0, 0) : delta * (1 / distance);
+            ProjectionFacts.Position(context, source, flight.Target, projectile, advanced,
+                heading * observed.Speed, 4);
+            ProjectionFacts.Position(context, source, flight.Target, projectile, advanced, heading, 5);
+        }
         // Contact is signature radius per user decision; no Kernel collision rule exists.
         if (distance - travel <= definition.Body(flight.Target.Index).SignatureRadius)
         {
@@ -105,7 +124,13 @@ internal sealed class MissileModule(CombatDefinition definition) : ISimulationMo
             });
             context.Emit((int)EveEvent.MissileApplicationResolved, source, flight.Target, flight.Weapon,
                 factor, flight.Cause);
-            context.Emit((int)EveEvent.MissileImpacted, source, flight.Target, flight.Weapon, applied, flight.Cause);
+            var impacted = context.Emit((int)EveEvent.MissileImpacted, source, flight.Target, flight.Weapon,
+                applied, flight.Cause);
+            if (definition.ReplayProjection)
+            {
+                ProjectionFacts.Position(context, source, flight.Target, projectile, impacted, position, 2);
+                context.Emit((int)ProjectionFact.ProjectileRemoved, source, flight.Target, projectile, 1, impacted);
+            }
             damage.Damage(source, flight.Target, flight.Weapon, flight.Cause, applied, module.Profile);
             context.DestroyEntity(projectile);
         }
@@ -113,7 +138,13 @@ internal sealed class MissileModule(CombatDefinition definition) : ISimulationMo
         {
             observations.Write(flight.Weapon, observed with
             { Expiries = observed.Expiries + 1, Flying = observed.Flying - 1 });
-            context.Emit((int)EveEvent.MissileExpired, source, flight.Target, flight.Weapon, 0, flight.Cause);
+            var expired = context.Emit((int)EveEvent.MissileExpired, source, flight.Target, flight.Weapon,
+                0, flight.Cause);
+            if (definition.ReplayProjection)
+            {
+                ProjectionFacts.Position(context, source, flight.Target, projectile, expired, position, 2);
+                context.Emit((int)ProjectionFact.ProjectileRemoved, source, flight.Target, projectile, 0, expired);
+            }
             context.DestroyEntity(projectile);
         }
         else

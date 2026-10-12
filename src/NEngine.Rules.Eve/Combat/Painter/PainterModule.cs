@@ -32,9 +32,10 @@ internal sealed class PainterModule(CombatDefinition definition) : ISimulationMo
             ref readonly var module = ref definition.Modules[m];
             if (module.Kind != ModuleKind.TargetPainter) continue;
             var entity = definition.Module(m);
-            var timer = context.ScheduleTimer(ModuleCycle.Activation(context.Id, entity, 0,
-                (int)PainterEvent.Activate));
-            rows.Write(entity, new(true, 0, -1, 0, -1, -1, false, timer, default));
+            var active = !definition.ReplayProjection || module.Active;
+            var timer = active ? context.ScheduleTimer(ModuleCycle.Activation(context.Id, entity, 0,
+                (int)PainterEvent.Activate)) : default;
+            rows.Write(entity, new(active, 0, -1, 0, -1, -1, false, timer, default));
         }
         context.Publish(new PainterApi(rows.View));
     }
@@ -53,13 +54,27 @@ internal sealed class PainterModule(CombatDefinition definition) : ISimulationMo
         var entity = item.Data.Entity;
         ref readonly var module = ref definition.ModuleOf(entity);
         var row = rows.Read(entity);
+        if (definition.ReplayProjection && item.Data.Code == 4)
+        {
+            if (!row.Active)
+            {
+                var timer = context.ScheduleTimer(ModuleCycle.Activation(context.Id, entity,
+                    Math.Max(context.TimeUs, row.ReadyAtUs), 1));
+                rows.Write(entity, row with { Active = true, Activation = timer });
+            }
+            context.Emit((int)EveEvent.CommandAccepted, definition.Ship(module.Ship),
+                definition.Ship(module.Target), entity, 0);
+            return;
+        }
         if ((PainterEvent)item.Data.Code == PainterEvent.Activate) { Activate(entity, context); return; }
-        var stop = (PainterEvent)item.Data.Code == PainterEvent.Stop;
+        var stop = (PainterEvent)item.Data.Code == PainterEvent.Stop || item.Data.Code == ReplayControls.Death;
         if (stop)
         {
             context.CancelTimer(row.Activation);
             context.CancelTimer(row.Expiry);
-            context.Emit((int)EveEvent.CommandAccepted, definition.Ship(module.Ship), EntityId.None, entity, 0);
+            if (item.Data.Code != ReplayControls.Death)
+                context.Emit((int)EveEvent.CommandAccepted, definition.Ship(module.Ship), EntityId.None, entity, 0);
+            ReplayControls.Deactivated(definition, context, entity, row.Active);
             rows.Write(entity, row with { Active = false, RetryAtUs = -1, Activation = default, Expiry = default });
             if (!row.EffectActive) return;
         }
@@ -78,6 +93,7 @@ internal sealed class PainterModule(CombatDefinition definition) : ISimulationMo
     {
         ref readonly var module = ref definition.ModuleOf(entity);
         var row = rows.Read(entity);
+        if (definition.ReplayProjection && !row.Active) return;
         var source = definition.Ship(module.Ship);
         var target = definition.Ship(module.Target);
         var now = context.TimeUs;
@@ -109,6 +125,9 @@ internal sealed class PainterModule(CombatDefinition definition) : ISimulationMo
         attributes.SetEffect(entity, module.PainterPercent.Value);
     }
 
-    public void Apply(in DeferredCommand command, ModuleContext context) { }
+    public void Apply(in DeferredCommand command, ModuleContext context)
+    {
+        if (definition.ReplayProjection) Handle(ReplayControls.Cleanup(context, command), context);
+    }
     public void Settle(ModuleContext context) { }
 }

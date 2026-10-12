@@ -36,36 +36,51 @@ public sealed record CombatSession(CombatDefinition Definition, AdmittedSimulati
 public static partial class CombatAdmission
 {
     public const string TurretSampleDomain = "turret-hit-quality-v1";
-    public static CombatAdmissionResult Compile(CombatScenario input)
+    public static CombatAdmissionResult Compile(CombatScenario input, bool replayProjection = false)
     {
         var bodiesInput = new CombatShipInput[input.Ships.Count];
         for (var i = 0; i < bodiesInput.Length; i++) bodiesInput[i] = input.Ships[i];
+        var prepared = bodiesInput.Length > 0 && bodiesInput[0].SessionFit is not null;
+        if (prepared && !replayProjection) return Reject(CombatAdmissionError.Value, "sessionFit");
+        if (!prepared)
+        {
         var stationError = StationFits(input, bodiesInput);
         if (stationError != CombatAdmissionError.None) return Reject(stationError, "station");
         var reloadError = ReloadFits(input, bodiesInput);
         if (reloadError != CombatAdmissionError.None) return Reject(reloadError, "reload");
-        var remoteError = RemoteCapacitors(input, bodiesInput, out var remoteCapacitor);
+        var remoteError = RemoteCapacitors(input, bodiesInput, out _);
         if (remoteError != CombatAdmissionError.None) return Reject(remoteError, "remoteCapacitor");
         var repairError = RemoteRepairs(input, bodiesInput);
         if (repairError != CombatAdmissionError.None) return Reject(repairError, "remoteRepairs");
-        var painterError = PainterModules(input, bodiesInput, out var painter);
+        var painterError = PainterModules(input, bodiesInput, out _);
         if (painterError != CombatAdmissionError.None) return Reject(painterError, "targetPainter");
-        var neutralizerError = Neutralizers(input, bodiesInput, out var neutralizers);
+        var neutralizerError = Neutralizers(input, bodiesInput, out _);
         if (neutralizerError != CombatAdmissionError.None) return Reject(neutralizerError, "neutralizers");
-        var nosError = NosModules(input, bodiesInput, out var nos);
+        var nosError = NosModules(input, bodiesInput, out _);
         if (nosError != CombatAdmissionError.None) return Reject(nosError, "nos");
-        var injectionError = Injection(input, bodiesInput, out var injection);
+        var injectionError = Injection(input, bodiesInput, out _);
         if (injectionError != CombatAdmissionError.None) return Reject(injectionError, "injection");
-        var ecmError = EcmModules(input, bodiesInput, out var ecm);
+        var ecmError = EcmModules(input, bodiesInput, out _);
         if (ecmError != CombatAdmissionError.None) return Reject(ecmError, "ecm");
-        var dampError = DampModules(input, bodiesInput, out var damp);
+        var dampError = DampModules(input, bodiesInput, out _);
         if (dampError != CombatAdmissionError.None) return Reject(dampError, "damp");
-        var disruptionError = TrackingDisruption(input, bodiesInput, out var disruption);
+        var disruptionError = TrackingDisruption(input, bodiesInput, out _);
         if (disruptionError != CombatAdmissionError.None) return Reject(disruptionError, "trackingDisruption");
-        var webError = WebModules(input, bodiesInput, out var web);
+        var webError = WebModules(input, bodiesInput, out _);
         if (webError != CombatAdmissionError.None) return Reject(webError, "stasisWeb");
-        var warpError = WarpDisruption(input, bodiesInput, out var warp);
+        var warpError = WarpDisruption(input, bodiesInput, out _);
         if (warpError != CombatAdmissionError.None) return Reject(warpError, "warpDisruption");
+        }
+        var neutralizers = Has(bodiesInput, ModuleKind.Neutralizer);
+        var nos = Has(bodiesInput, ModuleKind.Nos);
+        var injection = Has(bodiesInput, ModuleKind.Injection);
+        var ecm = Has(bodiesInput, ModuleKind.Ecm);
+        var damp = Has(bodiesInput, ModuleKind.SensorDamp);
+        var disruption = Has(bodiesInput, ModuleKind.TrackingDisruption);
+        var warp = Has(bodiesInput, ModuleKind.WarpDisruption);
+        var web = Has(bodiesInput, ModuleKind.StasisWeb);
+        var painter = Has(bodiesInput, ModuleKind.TargetPainter);
+        var remoteCapacitor = Has(bodiesInput, ModuleKind.RemoteCapacitor);
         Array.Sort(bodiesInput, (a, b) => string.CompareOrdinal(a.Id, b.Id));
         var identities = new Dictionary<string, int>(StringComparer.Ordinal);
         for (var i = 0; i < bodiesInput.Length; i++)
@@ -114,11 +129,16 @@ public static partial class CombatAdmission
         if (projectiles > 100_000) return Reject(CombatAdmissionError.Capacity, "missiles");
         var droneError = Drones(dronesInput, ships, shipIndex, modules, out var drones, out var droneLocation);
         if (droneError != CombatAdmissionError.None) return Reject(droneError, droneLocation);
-        var commandError = Commands(input, shipDefinitions, shipIndex, modules, out var seeds);
+        EventSeed[] seeds = [];
+        var commandError = prepared ? SessionSamples(input.Seed, shipDefinitions, modules)
+            : Commands(input, shipDefinitions, shipIndex, modules, out seeds);
         if (commandError != CombatAdmissionError.None) return Reject(commandError, "commands");
+        var compiledModules = new FittedModule[modules.Count];
+        modules.CopyTo(compiledModules);
         var combat = new CombatDefinition(input.Seed, shipDefinitions, bodies, shipEntities, droneEntities,
-            modules.ToArray(), (int)projectiles, drones, input.Commands is not null, input.ReloadCommands is not null,
-            input.Station is not null);
+            compiledModules, (int)projectiles, drones, prepared || input.Commands is not null,
+            input.ReloadCommands is not null,
+            input.Station is not null, replayProjection);
         var factories = new List<IModuleFactory>
         {
             new CapacitorFactory(combat), new DefenseFactory(combat), new SpaceFactory(combat),
@@ -133,7 +153,8 @@ public static partial class CombatAdmission
         if (combat.HasDrones || neutralizers || nos || injection || ecm || damp || disruption || warp || web
             || painter || remoteCapacitor)
             factories.Add(new DroneFactory(combat));
-        if (neutralizers) factories.Add(new NeutralizerFactory(combat));
+        if (neutralizers && !(nos || injection || ecm || damp || disruption || warp || web || painter
+            || remoteCapacitor)) factories.Add(new NeutralizerFactory(combat));
         if (nos || injection || ecm || damp || disruption || warp || web || painter || remoteCapacitor)
         {
             factories.Add(new NeutralizerFactory(combat));

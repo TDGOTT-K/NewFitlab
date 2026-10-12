@@ -64,6 +64,8 @@ internal sealed class FittedModuleState(CombatDefinition definition) : ISimulati
             handles.Write(entity, row);
         }
         context.Publish(new FittedApi(definition, context.ReadAttributes(context.Id, 0)));
+        if (definition.ReplayProjection)
+            context.Publish(new FittedEffectsApi(definition, context.ReadAttributes(context.Id, 0), handles.View));
     }
 
     private DynamicModifierHandle Percent(EntityId ship, int slot, string id) =>

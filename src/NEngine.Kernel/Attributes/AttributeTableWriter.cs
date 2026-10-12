@@ -9,6 +9,7 @@ public interface IAttributeView
     double Get(EntityId entity, int slot);
     AttributeFault FaultOf(EntityId entity, int slot);
     bool GetGuard(EntityId entity, int guard);
+    double DynamicMagnitude(EntityId entity, DynamicModifierHandle handle);
 }
 
 /// <summary>Registered, owned mutable attribute state. World snapshots and hashes include it automatically.</summary>
@@ -39,6 +40,8 @@ public sealed class AttributeTableWriter
     }
 
     public double Get(EntityId entity, int slot) => Row(entity).Get(slot);
+    public double DynamicMagnitude(EntityId entity, DynamicModifierHandle handle) =>
+        Row(entity).DynamicMagnitude(handle);
     public AttributeFault FaultOf(EntityId entity, int slot) => Row(entity).FaultOf(slot);
     public void SetBase(EntityId entity, int slot, double value) { Row(entity).SetBase(slot, value); Touch(entity); }
     public void SetGuard(EntityId entity, int guard, bool value) { Row(entity).SetGuard(guard, value); Touch(entity); }
@@ -82,6 +85,8 @@ public sealed class AttributeTableWriter
         public double Get(EntityId entity, int slot) => table.Get(entity, slot);
         public AttributeFault FaultOf(EntityId entity, int slot) => table.FaultOf(entity, slot);
         public bool GetGuard(EntityId entity, int guard) => table.Row(entity).GetGuard(guard);
+        public double DynamicMagnitude(EntityId entity, DynamicModifierHandle handle) =>
+            table.DynamicMagnitude(entity, handle);
     }
 
     private sealed class Storage(AttributeTableWriter table) : ITableState
