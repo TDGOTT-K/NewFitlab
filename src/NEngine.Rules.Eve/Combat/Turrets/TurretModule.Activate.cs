@@ -15,7 +15,7 @@ internal sealed partial class TurretModule
     {
         ref readonly var module = ref definition.ModuleOf(entity);
         var row = rows.Read(entity);
-        if (definition.ReplayProjection && !row.Active) return;
+        if (row.Target < 0 || definition.ReplayProjection && !row.Active) return;
         var now = context.TimeUs;
         var ship = definition.Ship(module.Ship);
         if (row.Ammo < module.AmmoPerActivation && module.AutomaticReload && row.Reserve > 0)

@@ -70,7 +70,7 @@ internal sealed partial class RepairModule(CombatDefinition definition) : ISimul
             if (module.Kind is not (ModuleKind.LocalRepair or ModuleKind.RemoteRepair)) continue;
             var entity = definition.Module(m);
             rows.Write(entity, new RepairRow(module.Active, 0, ModuleCycle.NoTime, 0, -1, ModuleCycle.NoTime, 0));
-            if (module.Active)
+            if (module.Active && (module.HasTarget || module.Kind == ModuleKind.LocalRepair))
                 context.Schedule(ModuleCycle.Activation(context.Id, entity, 0, (int)RepairEvent.Activate));
         }
         context.Publish(new RepairApi(rows.View));
@@ -100,7 +100,8 @@ internal sealed partial class RepairModule(CombatDefinition definition) : ISimul
         {
             rows.Write(item.Data.Entity, item.Data.Code == ReplayControls.Death
                 ? control with { Active = false, PendingCause = -1, PendingDueUs = -1, PendingAmount = 0 }
-                : control with { Active = active });
+                : control with { Active = active,
+                    ReadyAtUs = ReplayControls.StartedAt(control.ReadyAtUs, active, context.TimeUs) });
             return;
         }
         if ((RepairEvent)item.Data.Code == RepairEvent.Start)

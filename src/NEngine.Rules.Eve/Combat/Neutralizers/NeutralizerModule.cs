@@ -1,3 +1,4 @@
+using NEngine.Rules.Eve.Combat.Fitted;
 using NEngine.Kernel.Determinism;
 using NEngine.Kernel.Runtime;
 using NEngine.Rules.Eve.Combat.Capacitor;
@@ -62,14 +63,17 @@ internal sealed class NeutralizerModule(CombatDefinition definition) : ISimulati
             if (module.Kind != ModuleKind.Neutralizer) continue;
             var entity = definition.Module(i);
             rows.Write(entity, new(module.Active, 0, -1, 0, -1, -1, 0, 0, 0, 0, 0, 0));
-            if (module.Active)
+            if (module.Active && (module.HasTarget || module.Kind == ModuleKind.LocalRepair))
                 context.Schedule(ModuleCycle.Activation(context.Id, entity, 0, (int)NeutralizerEvent.Activate));
         }
         context.Publish(new NeutralizerApi(rows.View));
     }
 
+    private FittedApi fitted = null!;
+
     public void Bind(ModuleContext context)
     {
+        fitted = context.Api<FittedApi>(EveModules.Id(EveModule.Fitted));
         capacitor = context.Api<CapacitorApi>(EveModules.Id(EveModule.Capacitor));
         payments = CapacitorCommands.Bind(context);
         space = context.Api<SpaceApi>(EveModules.Id(EveModule.Space));
@@ -82,7 +86,8 @@ internal sealed class NeutralizerModule(CombatDefinition definition) : ISimulati
         if (ReplayControls.Command(definition, context, item.Data.Entity, item.Data.Code,
             control.Active, ModuleCycle.Due(control.ReadyAtUs, control.RetryAtUs), out var active))
         {
-            rows.Write(item.Data.Entity, control with { Active = active });
+            rows.Write(item.Data.Entity, control with { Active = active,
+                ReadyAtUs = ReplayControls.StartedAt(control.ReadyAtUs, active, context.TimeUs) });
             return;
         }
         if ((NeutralizerEvent)item.Data.Code == NeutralizerEvent.Activate) Activate(item.Data.Entity, context);
@@ -91,7 +96,7 @@ internal sealed class NeutralizerModule(CombatDefinition definition) : ISimulati
 
     private void Activate(EntityId entity, ModuleContext context)
     {
-        ref readonly var module = ref definition.ModuleOf(entity);
+        var module = fitted.Resolve(entity);
         var row = rows.Read(entity);
         if (definition.ReplayProjection && (!row.Active
             || context.TimeUs < ModuleCycle.Due(row.ReadyAtUs, row.RetryAtUs))) return;
@@ -130,7 +135,7 @@ internal sealed class NeutralizerModule(CombatDefinition definition) : ISimulati
 
     private void Resolve(EntityId entity, ModuleContext context)
     {
-        ref readonly var module = ref definition.ModuleOf(entity);
+        var module = fitted.Resolve(entity);
         var row = rows.Read(entity);
         var source = definition.Ship(module.Ship);
         var target = definition.Ship(module.Target);

@@ -6,18 +6,18 @@ namespace NEngine.Host.CombatReplay;
 
 internal static class ScenarioDrones
 {
-    internal static void Add(ScenarioInput input, List<CombatShipInput> bodies,
+    internal static void Add(ScenarioInput input, AdmittedScenarioShip[] ships, List<CombatShipInput> bodies,
         IReadOnlyDictionary<string, CompiledFit> fits)
     {
-        foreach (var ship in input.Ships)
+        foreach (var ship in ships)
         {
             var fit = fits[ship.Id];
             var values = fit.Evaluate().Items;
-            var target = input.Ships.FirstOrDefault(s => s.Team != ship.Team)?.Id;
             foreach (var group in ship.Fit.Drones)
             {
                 if (group.Active == 0) continue;
                 var path = "drone:" + group.Index;
+                var target = ship.State.Drones.Single(d => d.Path == path).TargetId;
                 if (target is null || ship.Velocity != Vec3.Zero || fit.Data.Type(group.TypeId).GroupId != 100)
                     throw new ScenarioFault("UNSUPPORTED_MECHANISM", ship.Id + "/" + path);
                 var a = values[path];

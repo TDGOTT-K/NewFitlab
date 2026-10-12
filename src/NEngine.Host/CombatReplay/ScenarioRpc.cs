@@ -146,11 +146,13 @@ internal sealed class ScenarioRpc(StaticData data, CombatRuleSet? rules = null)
             "SESSION_NOT_FOUND" => -32005, "SESSION_CLOSING" => -32006,
             "SESSION_LIMIT" => -32007, "VERSION_MISMATCH" => -32008,
             "SESSION_FAULTED" => -32009, "EXPORT_FAILED" => -32010,
-            "INVALID_INPUT" or "INVALID_FIT" => -32602,
+            "INVALID_SETUP" or "INVALID_INPUT" or "INVALID_FIT" => -32602,
             _ => throw new InvalidOperationException("Unmapped scenario fault: " + fault.Code),
         };
-        return new { jsonrpc = "2.0", id, error = new { code, message = fault.Code,
-            data = new { code = fault.Code, path = fault.Path, details = fault.Details } } };
+        var errorData = new Dictionary<string, object?>
+            { ["code"] = fault.Code, ["path"] = fault.Path, ["message"] = fault.Message, ["details"] = fault.Details };
+        if (fault.SetupLocation is { } location) errorData.Add("setupLocation", location);
+        return new { jsonrpc = "2.0", id, error = new { code, message = fault.Code, data = errorData } };
     }
 
     private sealed record SessionRequest(string SessionId);

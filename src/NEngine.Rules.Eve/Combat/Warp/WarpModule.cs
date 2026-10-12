@@ -36,7 +36,7 @@ internal sealed class WarpModule(CombatDefinition definition) : ISimulationModul
             ref readonly var module = ref definition.Modules[m];
             if (module.Kind != ModuleKind.WarpDisruption) continue;
             var entity = definition.Module(m);
-            var timer = !definition.ReplayProjection || module.Active
+            var timer = !definition.ReplayProjection || module.Active && module.HasTarget
                 ? context.ScheduleTimer(ModuleCycle.Activation(context.Id, entity, 0, (int)WarpEvent.Activate))
                 : default;
             rows.Write(entity, new(module.Active, 0, -1, 0, -1, false, timer, default));
@@ -44,8 +44,11 @@ internal sealed class WarpModule(CombatDefinition definition) : ISimulationModul
         context.Publish(new WarpApi(rows.View));
     }
 
+    private FittedApi fitted = null!;
+
     public void Bind(ModuleContext context)
     {
+        fitted = context.Api<FittedApi>(EveModules.Id(EveModule.Fitted));
         attributes = FittedCommands.Bind(context, definition);
         capacitor = context.Api<CapacitorApi>(EveModules.Id(EveModule.Capacitor));
         payments = CapacitorCommands.Bind(context);
@@ -57,11 +60,11 @@ internal sealed class WarpModule(CombatDefinition definition) : ISimulationModul
     {
         var entity = item.Data.Entity;
         if ((WarpEvent)item.Data.Code == WarpEvent.Activate) { Activate(entity, context); return; }
-        ref readonly var module = ref definition.ModuleOf(entity);
+        var module = fitted.Resolve(entity);
         var row = rows.Read(entity);
         if (definition.ReplayProjection && item.Data.Code == 4)
         {
-            if (!row.Active)
+            if (!row.Active || row.Activation == default)
             {
                 var timer = context.ScheduleTimer(ModuleCycle.Activation(context.Id, entity,
                     Math.Max(context.TimeUs, row.ReadyAtUs), 1));
@@ -94,7 +97,7 @@ internal sealed class WarpModule(CombatDefinition definition) : ISimulationModul
 
     private void Activate(EntityId entity, ModuleContext context)
     {
-        ref readonly var module = ref definition.ModuleOf(entity);
+        var module = fitted.Resolve(entity);
         var row = rows.Read(entity);
         if (definition.ReplayProjection && !row.Active) return;
         var source = definition.Ship(module.Ship);

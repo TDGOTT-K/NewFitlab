@@ -72,13 +72,14 @@
         "reason": "simultaneous damage batch has no killer attribution"
       }
     ],
-    "degraded": []
+    "degraded": [],
+    "setupSourceHash": null
   },
   "tick": 0,
   "frame": {
     "tick": 0,
     "timeUs": 0,
-    "hash": "A9993C7407EED46AA4404FFAA7B036C2F138E9035F29A11A12B88E045407338D",
+    "hash": "72B329782106E47D059645F5F626A0DB7912A76C2679B3A391C2E67DD96249A3",
     "entities": [
       {
         "id": "r1",

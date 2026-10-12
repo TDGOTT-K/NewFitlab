@@ -23,10 +23,13 @@ public sealed class CombatReplaySessionTests
         var web = Fit("[Rifter, web]\n\nStasis Webifier II\n", true);
         var target = Fit("[Rifter, target]\nOverdrive Injector System II\n");
         return new(17, 30, [new("red", "Red", "#c44"), new("blue", "Blue", "#44c")],
-            [new("a", "red", "A", web, Vec3.Zero, Vec3.Zero),
-             new("b", "red", "B", web, new(0, 500, 0), Vec3.Zero),
-             new("c", "blue", "C", target, new(5000, 0, 0), Vec3.Zero)]);
+            [new("a", "red", "A", web), new("b", "red", "B", web), new("c", "blue", "C", target)],
+            Setup: Targets("a", "b"));
     }
+
+    internal static string Targets(params string[] sources) =>
+        "setup.place('c',[5000,0,0],[0,0,0]);" + string.Concat(sources.Select(id =>
+            $"setup.lock('{id}','c');setup.setModuleTarget('{id}','med:0','c');"));
 
     [Fact]
     public void Multi_source_webs_and_random_seek_have_complete_independent_snapshots()
@@ -80,7 +83,7 @@ public sealed class CombatReplaySessionTests
     {
         var input = Webs();
         var ship = input.Ships[0] with { Fit = Fit("[Scorpion, burst]\n\nBurst Jammer II\n", true) };
-        input = input with { Ships = [ship, input.Ships[2]] };
+        input = input with { Ships = [ship, input.Ships[2]], Setup = "setup.lock('a','c');" };
         var error = Assert.Throws<ScenarioFault>(() => CombatReplaySession.Open(Shared.Data, input));
         Assert.Equal("UNSUPPORTED_MECHANISM", error.Code);
         Assert.Equal("a/med:0", error.Path);
@@ -115,8 +118,8 @@ public sealed class CombatReplaySessionTests
     public void Injector_reserve_is_rejected_with_mechanism_diagnostic(bool active)
     {
         var fit = Fit("[Rifter, injector]\n\nSmall Capacitor Booster II, Cap Booster 100\n", active);
-        var input = Webs() with { Ships = [Webs().Ships[0] with
-            { Fit = fit, Supplies = new Dictionary<string, ScenarioSupply> { ["med:0"] = new(1, 1) } }] };
+        var input = Webs() with { Ships = [Webs().Ships[0] with { Fit = fit }],
+            Setup = "setup.setSupplies('a',{'med:0':{loaded:1,reserve:1}});" };
         var fault = Assert.Throws<ScenarioFault>(() => CombatReplaySession.Open(Shared.Data, input));
         Assert.Equal("UNSUPPORTED_MECHANISM", fault.Code);
         Assert.Equal("a/med:0", fault.Path);
@@ -131,9 +134,8 @@ public sealed class CombatReplaySessionTests
     public void Injector_zero_reserve_preserves_loaded_stock_and_stops_when_exhausted()
     {
         var fit = Fit("[Rifter, injector]\n\nSmall Capacitor Booster II, Cap Booster 100\n", true);
-        var input = Webs() with { Ships = [Webs().Ships[0] with
-            { Fit = fit, Capacitor = 0.1,
-                Supplies = new Dictionary<string, ScenarioSupply> { ["med:0"] = new(2, 0) } }] };
+        var input = Webs() with { Ships = [Webs().Ships[0] with { Fit = fit }],
+            Setup = "setup.setFractions('a',{capacitor:.1});setup.setSupplies('a',{'med:0':{loaded:2,reserve:0}});" };
         var session = CombatReplaySession.Open(Shared.Data, input);
         Assert.Equal(1, Assert.Single(Assert.Single(session.InitialFrame.Entities).Modules).Charges);
         Assert.NotNull(Assert.Single(Assert.Single(session.InitialFrame.Entities).Modules).CycleStartUs);
@@ -157,8 +159,8 @@ public sealed class CombatReplaySessionTests
     public void Injector_invalid_supply_is_rejected(int loaded, int reserve)
     {
         var fit = Fit("[Rifter, injector]\n\nSmall Capacitor Booster II, Cap Booster 100\n");
-        var input = Webs() with { Ships = [Webs().Ships[0] with { Fit = fit,
-            Supplies = new Dictionary<string, ScenarioSupply> { ["med:0"] = new(loaded, reserve) } }] };
+        var input = Webs() with { Ships = [Webs().Ships[0] with { Fit = fit }],
+            Setup = $"setup.setSupplies('a',{{'med:0':{{loaded:{loaded},reserve:{reserve}}}}});" };
         var fault = Assert.Throws<ScenarioFault>(() => CombatReplaySession.Open(Shared.Data, input));
         Assert.Equal("INVALID_INPUT", fault.Code);
         Assert.Equal("a/supplies/med:0", fault.Path);
@@ -169,7 +171,8 @@ public sealed class CombatReplaySessionTests
     {
         var fit = Fit("[Maulus, damp]\n\nRemote Sensor Dampener II\n", true);
         var input = Webs() with { Ships =
-            [Webs().Ships[0] with { Fit = fit }, Webs().Ships[2] with { Position = new(300000, 0, 0) }] };
+            [Webs().Ships[0] with { Fit = fit }, Webs().Ships[2]],
+            Setup = Targets("a") + "setup.place('c',[300000,0,0],[0,0,0]);" };
         Assert.Equal("UNSUPPORTED_MECHANISM",
             Assert.Throws<ScenarioFault>(() => CombatReplaySession.Open(Shared.Data, input)).Code);
         var downgraded = CombatReplaySession.Open(Shared.Data, input with { AllowOfflineUnsupported = true });

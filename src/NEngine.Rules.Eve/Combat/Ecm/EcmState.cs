@@ -1,4 +1,5 @@
 using NEngine.Kernel.Runtime;
+using NEngine.Rules.Eve.Combat.Fitted;
 
 namespace NEngine.Rules.Eve.Combat.Ecm;
 
@@ -29,25 +30,33 @@ internal sealed class EcmCodec : IRowCodec<EcmRow>
 
 public sealed class EcmApi(CombatDefinition definition, ITableView<EcmRow> rows)
 {
+    private FittedApi? fitted;
+    internal void Bind(FittedApi api) => fitted = api;
     public EcmRow Read(EntityId module) => rows.Read(module);
 
     public int Sources(EntityId target)
     {
         for (var i = 0; i < definition.Modules.Length; i++)
+        {
+            var fittedTarget = fitted?.Resolve(definition.Module(i)).Target ?? definition.Modules[i].Target;
             if (definition.Modules[i].Kind == ModuleKind.Ecm
-                && definition.Ship(definition.Modules[i].Target) == target
+                && fittedTarget >= 0 && definition.Ship(fittedTarget) == target
                 && rows.Read(definition.Module(i)).EffectActive)
                 return 1;
+        }
         return 0;
     }
 
     public bool Allows(EntityId source, EntityId target)
     {
         for (var i = 0; i < definition.Modules.Length; i++)
+        {
+            var fittedTarget = fitted?.Resolve(definition.Module(i)).Target ?? definition.Modules[i].Target;
             if (definition.Modules[i].Kind == ModuleKind.Ecm
-                && definition.Ship(definition.Modules[i].Target) == source
+                && fittedTarget >= 0 && definition.Ship(fittedTarget) == source
                 && rows.Read(definition.Module(i)).EffectActive)
                 return definition.Ship(definition.Modules[i].Ship) == target;
+        }
         return true;
     }
 }

@@ -3,6 +3,9 @@ using NEngine.Kernel.Runtime;
 using NEngine.Rules.Eve.Combat;
 using NEngine.Rules.Eve.Combat.Admission;
 using NEngine.Rules.Eve.Combat.Defense;
+using NEngine.Rules.Eve.Combat.Fitted;
+using NEngine.Rules.Eve.Combat.Space;
+using NEngine.Rules.Eve.Combat.Turrets;
 using NEngine.World;
 using WorldModel = NEngine.World.World;
 
@@ -21,9 +24,11 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation
     private readonly Dictionary<long, RecordedCommand> submissions = [];
     private readonly List<(RecordedCommand Command, string? Reason)> outcomes = [];
     private readonly List<RecordedCommand> submitted = [];
+    private readonly ScenarioSetup setup;
 
     internal ReplayWorld(ScenarioSetup setup)
     {
+        this.setup = setup;
         Definition = setup.Combat.Definition;
         Kernel = new(setup.Combat.Simulation);
         partition = World.Add(new(0), this, this);
@@ -68,8 +73,8 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation
         if (degraded.Contains(key) && input.Action is "online" or "activate" or "overload")
             return Reject(record, "UNSUPPORTED_MECHANISM");
         if (!modules.TryGetValue(key, out var m)) return Reject(record, "UNSUPPORTED_MECHANISM");
-        var module = Definition.Modules[m];
         var entity = Definition.Module(m);
+        var module = Kernel.Api<FittedApi>(EveModules.Id(EveModule.Fitted)).Resolve(entity);
         if (!Kernel.Api<DefenseApi>(EveModules.Id(EveModule.Defense)).InSpace(Definition.Ship(module.Ship)))
             return Reject(record, "ENTITY_NOT_IN_SPACE");
         var destination = module.Kind switch
@@ -89,18 +94,57 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation
         if (input.Action == "activate" && command.Target != GlobalId.None
             && context.TryLocal(command.Target, out var local)) target = Definition.ShipOrdinal(local);
         if (input.Target is null && input.Action == "activate" && module.HasTarget) target = module.Target;
+        var targeted = module.Kind is not (ModuleKind.LocalRepair or ModuleKind.Injection);
+        if (input.Action == "activate" && targeted)
+        {
+            if (target < 0 || target == module.Ship || !Definition.Ships[module.Ship].LockedTargets.Contains(
+                Definition.Ship(target).Index)) return Reject(record, "INVALID_TARGET");
+            if (!Kernel.Api<DefenseApi>(EveModules.Id(EveModule.Defense)).InSpace(Definition.Ship(target)))
+                return Reject(record, "INVALID_TARGET");
+            // C1-C8 effect owners support one binding. Turrets and launchers support retargeting.
+            if (module.HasTarget && module.Target != target
+                && module.Kind is not (ModuleKind.Turret or ModuleKind.Missile))
+                return Reject(record, "UNSUPPORTED_MECHANISM");
+            if (!ReceiverSupported(m, target)) return Reject(record, "UNSUPPORTED_MECHANISM");
+            if (module.Kind is ModuleKind.Turret or ModuleKind.Missile
+                && Kernel.Api<TurretApi>(EveModules.Id(EveModule.Turrets)).Read(entity).ReloadDueUs >= 0)
+                return Reject(record, "RELOAD_IN_PROGRESS");
+        }
         if (module.Kind is ModuleKind.Turret or ModuleKind.Missile)
             code = input.Action == "activate" && target >= 0 ? 3 : input.Action == "deactivate" ? 5 : 0;
         else if (module.Kind is ModuleKind.StasisWeb or ModuleKind.TargetPainter
             or ModuleKind.WarpDisruption or ModuleKind.TrackingDisruption or ModuleKind.SensorDamp)
-            code = input.Action == "deactivate" ? 3 : input.Action == "activate" && target == module.Target
+            code = input.Action == "deactivate" ? 3 : input.Action == "activate" && target >= 0
                 ? module.Kind == ModuleKind.SensorDamp ? 91 : 4 : 0;
         else code = input.Action == "deactivate" ? 90
-            : input.Action == "activate" && (target == module.Target || !module.HasTarget) ? 91 : 0;
+            : input.Action == "activate" && (!targeted || target >= 0) ? 91 : 0;
         if ((int)destination < 0 || code == 0) return Reject(record, "UNSUPPORTED_MECHANISM");
         // One microsecond after the start boundary obeys existing future-input admission.
-        return [new(context.TimeUs + 1, EvePhases.Id(EvePhase.PreDecisionReload), record.CommandSeq,
-            EveModules.Id(destination), code, entity, Math.Max(0, target), 0)];
+        var activation = new EventSeed(context.TimeUs + 1, EvePhases.Id(EvePhase.PreDecisionReload), record.CommandSeq,
+            EveModules.Id(destination), code, entity, Math.Max(0, target), 0);
+        return input.Action == "activate" && targeted
+            ? [new(context.TimeUs + 1, EvePhases.Id(EvePhase.PreDecisionRepair), record.CommandSeq,
+                EveModules.Id(EveModule.Fitted), 1, entity, target, 0), activation] : [activation];
+    }
+
+    private bool ReceiverSupported(int ordinal, int target)
+    {
+        var fitted = Kernel.Api<FittedApi>(EveModules.Id(EveModule.Fitted));
+        var module = fitted.Resolve(Definition.Module(ordinal));
+        var space = Kernel.Api<SpaceApi>(EveModules.Id(EveModule.Space));
+        CombatShipInput Body(int index)
+        {
+            var body = setup.Bodies.Single(s => s.Id == Definition.Ships[index].Id);
+            var current = space.Read(Definition.Ship(index));
+            return body with { Position = current.Position, Velocity = current.Velocity };
+        }
+        var ship = Body(module.Ship);
+        var count = 1;
+        for (var m = 0; m < Definition.Modules.Length; m++)
+            if (m != ordinal && fitted.Resolve(Definition.Module(m)) is
+                { Kind: ModuleKind.TrackingDisruption } other && other.Target == target) count++;
+        return ScenarioReceivers.Supported(ship.Modules.Single(m => m.Id == module.Id),
+            ship, Body(target), setup.Fits, count);
     }
 
     private IReadOnlyList<EventSeed>? Reject(RecordedCommand command, string reason)

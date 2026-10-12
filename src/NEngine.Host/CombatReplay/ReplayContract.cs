@@ -1,4 +1,5 @@
 using NEngine.Host.Fitting;
+using NEngine.Dogma.Fit;
 using NEngine.Rules.Eve.Combat;
 using System.Text.Json.Serialization;
 
@@ -7,11 +8,18 @@ namespace NEngine.Host.CombatReplay;
 public sealed record ScenarioInput(ulong Seed, int DurationSeconds, IReadOnlyList<ScenarioTeam> Teams,
     IReadOnlyList<ScenarioShip> Ships, IReadOnlyList<ScenarioCommand>? Commands = null,
     string? RuleSetId = null, bool AllowOfflineUnsupported = false,
-    IReadOnlyDictionary<string, IReadOnlyDictionary<string, string>>? Scripts = null);
+    IReadOnlyDictionary<string, IReadOnlyDictionary<string, string>>? Scripts = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? Setup = null);
 public sealed record ScenarioTeam(string Id, string Name, string Color);
-public sealed record ScenarioShip(string Id, string Team, string Name, FitEvalRequest Fit,
-    Vec3 Position, Vec3 Velocity, double Shield = 1, double Armor = 1, double Hull = 1, double Capacitor = 1,
-    IReadOnlyDictionary<string, ScenarioSupply>? Supplies = null);
+public sealed record ScenarioShip(string Id, string Team, string Name, FitEvalRequest Fit);
+public sealed record InitialFractions(double Shield = 1, double Armor = 1, double Hull = 1, double Capacitor = 1);
+public sealed record InitialModule(string Path, ModuleState State, string? TargetId = null);
+public sealed record InitialDrone(string Path, int State, string? TargetId = null);
+public sealed record InitialShipState(string Id, Vec3 Position, Vec3 Velocity, InitialFractions Fractions,
+    IReadOnlyDictionary<string, ScenarioSupply> Supplies, IReadOnlyList<string> Locks,
+    IReadOnlyList<InitialModule> Modules, IReadOnlyList<InitialDrone> Drones);
+public sealed record ReplayInitialState(IReadOnlyList<InitialShipState> Ships);
+public sealed record SetupLocation(string File, int Line, int Column);
 public sealed record ScenarioSupply(int Loaded, int Reserve);
 public sealed record ReplayCommand(string Ship, string Action, string? Module = null, string? Target = null);
 public sealed record ScenarioCommand(int Tick, string Owner, ReplayCommand Command);
@@ -23,7 +31,8 @@ public sealed record EntityInfo(string Id, string Kind, string Team, string? Own
     IReadOnlyList<ReplayModuleInfo> Modules);
 public sealed record ReplayManifest(string SchemaVersion, string EngineVersion, int DataBuild, string RuleSetId,
     ulong Seed, long TickUs, IReadOnlyList<ScenarioTeam> Teams, IReadOnlyList<EntityInfo> Entities,
-    IReadOnlyList<MissingField> MissingFields, IReadOnlyList<MechanismDiagnostic> Degraded);
+    IReadOnlyList<MissingField> MissingFields, IReadOnlyList<MechanismDiagnostic> Degraded,
+    string? SetupSourceHash = null);
 public sealed record ReplayNav(string Mode, string? TargetId, double? Distance, double? SpeedFraction);
 public sealed record ReplayLock(string TargetId, string State, long? StartUs = null, long? CompleteUs = null);
 public sealed record ReplayReload(long StartUs, long EndUs, int ChargeTypeId);
@@ -60,4 +69,5 @@ public sealed class ScenarioFault(string code, string path, object? details = nu
     public string Code { get; } = code;
     public string Path { get; } = path;
     public object? Details { get; } = details;
+    public SetupLocation? SetupLocation { get; internal set; }
 }

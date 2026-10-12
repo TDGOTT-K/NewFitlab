@@ -27,7 +27,7 @@ internal static class ReplayControls
         bool active)
     {
         if (!definition.ReplayProjection || !active) return;
-        ref readonly var module = ref definition.ModuleOf(entity);
+        var module = context.Api<Fitted.FittedApi>(EveModules.Id(EveModule.Fitted)).Resolve(entity);
         context.Emit((int)ProjectionFact.Deactivated, definition.Ship(module.Ship),
             module.HasTarget ? definition.Ship(module.Target) : EntityId.None, entity, 0,
             reason: (int)EveReason.SourceDeactivated);
@@ -39,11 +39,12 @@ internal static class ReplayControls
         next = active;
         if (!definition.ReplayProjection || code is not (Stop or Start or Death)) return false;
         next = code == Start;
-        ref readonly var module = ref definition.ModuleOf(entity);
+        var module = context.Api<Fitted.FittedApi>(EveModules.Id(EveModule.Fitted)).Resolve(entity);
         var source = definition.Ship(module.Ship);
         var target = module.HasTarget ? definition.Ship(module.Target) : source;
         // A stopped cycle's future wakeup is still queued. Reuse it instead of accumulating duplicates.
-        if (next && !active && readyUs <= context.TimeUs)
+        if (next && (!active || !definition.ModuleOf(entity).HasTarget && readyUs == 0)
+            && readyUs <= context.TimeUs)
             context.Schedule(ModuleCycle.Activation(context.Id, entity, Math.Max(context.TimeUs, readyUs), 1));
         if (code != Death) context.Emit((int)EveEvent.CommandAccepted, source, target, entity, 0);
         if (!next && active)
@@ -51,4 +52,7 @@ internal static class ReplayControls
                 reason: (int)EveReason.SourceDeactivated);
         return true;
     }
+
+    internal static long StartedAt(long readyUs, bool active, long timeUs) =>
+        active && readyUs == 0 ? timeUs : readyUs;
 }

@@ -6,7 +6,7 @@ namespace NEngine.Host.CombatReplay;
 
 internal static class ScenarioModules
 {
-    internal static List<CombatModuleInput> Build(ScenarioInput input, ScenarioShip ship, CompiledFit fit)
+    internal static List<CombatModuleInput> Build(ScenarioInput input, AdmittedScenarioShip ship, CompiledFit fit)
     {
         var values = fit.Evaluate().Items;
         var modules = new List<CombatModuleInput>();
@@ -30,17 +30,9 @@ internal static class ScenarioModules
                 continue;
             }
             int Slot(int attr) => fit.Slots[new(item.Index, attr)];
-            var friendly = kind is ModuleKind.RemoteRepair or ModuleKind.RemoteCapacitor;
-            var target = input.Commands?.OrderBy(c => c.Tick).FirstOrDefault(c => c.Command.Ship == ship.Id
-                && c.Command.Action == "activate" && c.Command.Module == path
-                && input.Ships.Any(s => s.Id == c.Command.Target && s.Id != ship.Id))?.Command.Target
-                ?? input.Ships.FirstOrDefault(s => s.Id != ship.Id && (s.Team == ship.Team) == friendly)?.Id;
-            if (kind is ModuleKind.LocalRepair or ModuleKind.Injection) target = null;
-            if (target is null && kind is not (ModuleKind.LocalRepair or ModuleKind.Injection))
-            {
-                if (!active) continue;
+            var target = ship.State.Modules.Single(m => m.Path == path).TargetId;
+            if (target is not null && kind is ModuleKind.LocalRepair or ModuleKind.Injection)
                 throw new ScenarioFault("INVALID_INPUT", ship.Id + "/" + path + "/target");
-            }
             var cycle = Us(A(kind is ModuleKind.Turret or ModuleKind.Missile ? 51 : 73), ship.Id + "/" + path);
             var baseModule = new CombatModuleInput(path, kind.Value, active, target, 0, cycle, A(54), A(6), default,
                 FitPath: path);
@@ -73,7 +65,7 @@ internal static class ScenarioModules
         return modules;
     }
 
-    private static CombatModuleInput Weapon(CombatModuleInput module, FitItem item, ScenarioShip ship,
+    private static CombatModuleInput Weapon(CombatModuleInput module, FitItem item, AdmittedScenarioShip ship,
         CompiledFit fit, IReadOnlyDictionary<string, Dictionary<int, double>> values)
     {
         var path = item.Path!;
@@ -99,7 +91,7 @@ internal static class ScenarioModules
         };
     }
 
-    private static CombatModuleInput Injector(CombatModuleInput module, FitItem item, ScenarioShip ship,
+    private static CombatModuleInput Injector(CombatModuleInput module, FitItem item, AdmittedScenarioShip ship,
         CompiledFit fit, IReadOnlyDictionary<string, Dictionary<int, double>> values)
     {
         if (item.Other < 0) throw new ScenarioFault("INVALID_INPUT", ship.Id + "/" + item.Path + "/charge");
@@ -120,7 +112,8 @@ internal static class ScenarioModules
         Dictionary<string, CompiledFit> fits)
     {
         var failures = new List<MechanismDiagnostic>();
-        var disruptors = ships.SelectMany(s => s.Modules).Where(m => m.Kind == ModuleKind.TrackingDisruption)
+        var disruptors = ships.SelectMany(s => s.Modules).Where(m => m.Kind == ModuleKind.TrackingDisruption
+            && m.Target is not null)
             .GroupBy(m => m.Target!).ToDictionary(g => g.Key, g => g.Count());
         for (var s = 0; s < ships.Count; s++)
         {
@@ -136,36 +129,11 @@ internal static class ScenarioModules
                 var target = ships.FirstOrDefault(s => s.Id == module.Target);
                 if (target is null)
                     throw new ScenarioFault("INVALID_INPUT", ship.Id + "/" + module.Id + "/target");
-                var hull = fits[target.Id].Evaluate().Items["ship"];
-                var receiver = module.Kind switch
-                {
-                    ModuleKind.StasisWeb => 2115, ModuleKind.TargetPainter => 2114,
-                    ModuleKind.SensorDamp => 2112, ModuleKind.TrackingDisruption => 2113,
-                    ModuleKind.RemoteRepair or ModuleKind.RemoteCapacitor => 2116, _ => 0,
-                };
-                var rejected = receiver != 0 && (hull[receiver] != 1 || hull[872] != 0);
-                if (module.Kind is ModuleKind.SensorDamp or ModuleKind.TrackingDisruption)
-                    rejected |= ship.Velocity != Vec3.Zero || target.Velocity != Vec3.Zero
-                        || (ship.Position - target.Position).Length() > module.Range;
-                if (module.Kind == ModuleKind.Ecm)
-                    rejected |= Enumerable.Range(208, 4).Count(a => hull[a] > 0) != 1
-                        || hull[2253] is < 0 or > 1;
-                var sharedDisruption = module.Kind == ModuleKind.TrackingDisruption && disruptors[module.Target] > 1;
-                rejected |= sharedDisruption;
-                rejected |= module.Kind == ModuleKind.Nos &&
-                    fits[ship.Id].Evaluate().Items[module.Id].GetValueOrDefault(1945) != 0;
-                rejected |= module.Kind is ModuleKind.RemoteRepair or ModuleKind.RemoteCapacitor
-                    && (target.Team != ship.Team || hull[854] != 0);
-                if (module.Kind == ModuleKind.RemoteRepair)
-                {
-                    var distance = (ship.Position - target.Position).Length();
-                    rejected |= distance > module.Range && distance <= module.Range + 3 * module.Falloff;
-                    rejected |= module.Falloff != 0 && (ship.Velocity != Vec3.Zero || target.Velocity != Vec3.Zero);
-                }
-                if (rejected)
+                var count = disruptors.GetValueOrDefault(module.Target);
+                if (!ScenarioReceivers.Supported(module, ship, target, fits, count))
                 {
                     if (module.Active) failures.Add(new(ship.Id + "/" + item.Path, item.TypeId, effect,
-                        sharedDisruption ? "multiple tracking disruptors outside C1-C8 coverage"
+                        count > 1 ? "multiple tracking disruptors outside C1-C8 coverage"
                             : "receiver/range outside C1-C8 coverage"));
                 }
                 else admitted.Add(module);

@@ -37,7 +37,8 @@ internal sealed class DampModule(CombatDefinition definition) : ISimulationModul
             var entity = definition.Module(i);
             var active = !definition.ReplayProjection || module.Active;
             rows.Write(entity, new(active, 0, -1, 0, -1, -1, false));
-            if (active) context.Schedule(ModuleCycle.Activation(context.Id, entity, 0, (int)DampEvent.Activate));
+            if (active && module.HasTarget)
+                context.Schedule(ModuleCycle.Activation(context.Id, entity, 0, (int)DampEvent.Activate));
             if (!definition.ReplayProjection)
                 context.Schedule(new(module.Damp!.StopAtUs, EvePhases.Id(EvePhase.PreDecisionRepair),
                     entity.Index, context.Id, (int)DampEvent.Stop, entity, 0, 0));
@@ -45,8 +46,11 @@ internal sealed class DampModule(CombatDefinition definition) : ISimulationModul
         context.Publish(new DampApi(rows.View));
     }
 
+    private FittedApi fitted = null!;
+
     public void Bind(ModuleContext context)
     {
+        fitted = context.Api<FittedApi>(EveModules.Id(EveModule.Fitted));
         attributes = FittedCommands.Bind(context, definition);
         capacitor = context.Api<CapacitorApi>(EveModules.Id(EveModule.Capacitor));
         payments = CapacitorCommands.Bind(context);
@@ -61,12 +65,13 @@ internal sealed class DampModule(CombatDefinition definition) : ISimulationModul
             && ReplayControls.Command(definition, context, entity, item.Data.Code,
             control.Active, ModuleCycle.Due(control.ReadyAtUs, control.RetryAtUs), out var active))
         {
-            rows.Write(entity, control with { Active = active });
+            rows.Write(entity, control with { Active = active,
+                ReadyAtUs = ReplayControls.StartedAt(control.ReadyAtUs, active, context.TimeUs) });
             return;
         }
         if ((DampEvent)item.Data.Code == DampEvent.Activate) { Activate(entity, context); return; }
         var row = rows.Read(entity);
-        ref readonly var module = ref definition.ModuleOf(entity);
+        var module = fitted.Resolve(entity);
         var stop = (DampEvent)item.Data.Code == DampEvent.Stop || item.Data.Code == ReplayControls.Death;
         if (stop)
         {
@@ -91,7 +96,7 @@ internal sealed class DampModule(CombatDefinition definition) : ISimulationModul
         var row = rows.Read(entity);
         if (!row.Active) return;
         if (definition.ReplayProjection && context.TimeUs < ModuleCycle.Due(row.ReadyAtUs, row.RetryAtUs)) return;
-        ref readonly var module = ref definition.ModuleOf(entity);
+        var module = fitted.Resolve(entity);
         var source = definition.Ship(module.Ship);
         var target = definition.Ship(module.Target);
         var now = context.TimeUs;

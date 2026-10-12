@@ -62,8 +62,9 @@ public sealed class CombatReplayBoundaryTests
             "[Kestrel, missiles]\n\n\nLight Missile Launcher I, Scourge Light Missile\n", true);
         var target = CombatReplaySessionTests.Fit("[Rifter, target]\n");
         var input = new ScenarioInput(17, 30, [new("a", "A", "#fff"), new("b", "B", "#000")],
-            [new("missile-1", "a", "Launcher", launcher, Vec3.Zero, Vec3.Zero),
-             new("target", "b", "Target", target, new(10, 0, 0), Vec3.Zero)]);
+            [new("missile-1", "a", "Launcher", launcher), new("target", "b", "Target", target)],
+            Setup: "setup.place('target',[10,0,0],[0,0,0]);setup.lock('missile-1','target');"
+                + "setup.setModuleTarget('missile-1','high:0','target');");
         var session = CombatReplaySession.Open(Shared.Data, input);
         session.Step("all", 0, 30, 30000);
         var frames = session.Frames(0, 30).Frames;
@@ -94,11 +95,15 @@ public sealed class CombatReplayBoundaryTests
             "[Rifter, victim]\nSmall Armor Repairer II\n\nStasis Webifier II\n", true);
         var web = CombatReplaySessionTests.Fit("[Rifter, observer]\n\nStasis Webifier II\n", true);
         var input = new ScenarioInput(839, 10, [new("a", "A", "#fff"), new("b", "B", "#000")],
-            [new("killer", "a", "Killer", weapon, Vec3.Zero, Vec3.Zero),
-             new("victim", "b", "Victim", victim, new(500, 0, 0), Vec3.Zero, 0, 0, .00001),
-             new("observer", "a", "Observer", web, new(100, 0, 0), Vec3.Zero)],
+            [new("killer", "a", "Killer", weapon), new("victim", "b", "Victim", victim),
+             new("observer", "a", "Observer", web)],
             [new(1, "a", new("killer", "activate", "high:0", "victim")),
-             new(1, "a", new("observer", "activate", "med:0", "victim"))]);
+             new(1, "a", new("observer", "activate", "med:0", "victim"))],
+            Setup: "setup.place('victim',[500,0,0],[0,0,0]);setup.place('observer',[100,0,0],[0,0,0]);"
+                + "setup.setFractions('victim',{shield:0,armor:0,hull:.00001});"
+                + "setup.lock('killer','victim');setup.setModuleTarget('killer','high:0','victim');"
+                + "setup.lock('observer','victim');setup.setModuleTarget('observer','med:0','victim');"
+                + "setup.lock('victim','killer');setup.setModuleTarget('victim','med:0','killer');");
         var session = CombatReplaySession.Open(Shared.Data, input);
         var result = session.Step("all", 0, 10, 30000);
         Assert.Equal("destroyed", result.Frames.Last().Entities.Single(e => e.Id == "victim").State);

@@ -9,7 +9,7 @@ internal sealed partial class ReplayProjection
     private readonly SortedDictionary<int, ActiveEffect> active = [];
     private bool EffectEvent(DomainEvent e, Dictionary<string, object?> details)
     {
-        var module = runtime.Definition.ModuleOf(e.Subject);
+        var module = fitted.Resolve(e.Subject);
         var key = e.Subject.Index;
         if (e.Code == (int)EveEvent.EffectStarted)
         {
@@ -36,7 +36,7 @@ internal sealed partial class ReplayProjection
         foreach (var (key, effect) in active)
         {
             var entity = new EntityId(key, 0);
-            var module = runtime.Definition.ModuleOf(entity);
+            var module = fitted.Resolve(entity);
             var magnitude = new Dictionary<string, double>();
             switch (module.Kind)
             {

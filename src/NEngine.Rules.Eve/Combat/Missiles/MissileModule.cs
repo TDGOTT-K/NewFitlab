@@ -53,7 +53,8 @@ internal sealed class MissileModule(CombatDefinition definition) : ISimulationMo
         var c = command.Data;
         ref readonly var module = ref definition.ModuleOf(c.Subject);
         var ordinal = launchers.Read(c.Subject).Activations;
-        var sample = module.HitSample!.Sample(ordinal);
+        var sample = (module.TargetSamples is null ? module.HitSample!
+            : module.TargetSamples[definition.ShipOrdinal(c.Target)]).Sample(ordinal);
         var lifetime = MissileMath.LifetimeUs(module.Missile!.FlightSeconds, sample);
         var projectile = context.CreateEntity();
         var position = space.Read(c.Source).Position;

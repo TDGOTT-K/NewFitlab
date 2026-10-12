@@ -27,7 +27,7 @@ public sealed class FittedCommands
 
     internal void SetEffect(EntityId module, double first, double second = 0, double third = 0)
     {
-        ref readonly var source = ref definition.ModuleOf(module);
+        var source = producer.Api<FittedApi>(EveModules.Id(EveModule.Fitted)).Resolve(module);
         producer.Send(EveModules.Id(EveModule.Fitted), new(definition.Ship(source.Ship),
             definition.Ship(source.Target), module, (int)FittedCommand.Effect, 0, first, second, third));
     }

@@ -37,15 +37,18 @@ internal sealed class WebModule(CombatDefinition definition) : ISimulationModule
             if (module.Kind != ModuleKind.StasisWeb) continue;
             var entity = definition.Module(m);
             var active = !definition.ReplayProjection || module.Active;
-            var timer = active ? context.ScheduleTimer(ModuleCycle.Activation(context.Id, entity, 0,
+            var timer = active && module.HasTarget ? context.ScheduleTimer(ModuleCycle.Activation(context.Id, entity, 0,
                 (int)WebEvent.Activate)) : default;
             rows.Write(entity, new(active, 0, -1, 0, -1, -1, false, timer, default));
         }
         context.Publish(new WebApi(rows.View));
     }
 
+    private FittedApi fitted = null!;
+
     public void Bind(ModuleContext context)
     {
+        fitted = context.Api<FittedApi>(EveModules.Id(EveModule.Fitted));
         attributes = FittedCommands.Bind(context, definition);
         capacitor = context.Api<CapacitorApi>(EveModules.Id(EveModule.Capacitor));
         payments = CapacitorCommands.Bind(context);
@@ -56,11 +59,11 @@ internal sealed class WebModule(CombatDefinition definition) : ISimulationModule
     public void Handle(in ScheduledEvent item, ModuleContext context)
     {
         var entity = item.Data.Entity;
-        ref readonly var module = ref definition.ModuleOf(entity);
+        var module = fitted.Resolve(entity);
         var row = rows.Read(entity);
         if (definition.ReplayProjection && item.Data.Code == 4)
         {
-            if (!row.Active)
+            if (!row.Active || row.Activation == default)
             {
                 var timer = context.ScheduleTimer(ModuleCycle.Activation(context.Id, entity,
                     Math.Max(context.TimeUs, row.ReadyAtUs), (int)WebEvent.Activate));
@@ -95,7 +98,7 @@ internal sealed class WebModule(CombatDefinition definition) : ISimulationModule
 
     private void Activate(EntityId entity, ModuleContext context)
     {
-        ref readonly var module = ref definition.ModuleOf(entity);
+        var module = fitted.Resolve(entity);
         var row = rows.Read(entity);
         if (!row.Active) return;
         var source = definition.Ship(module.Ship);

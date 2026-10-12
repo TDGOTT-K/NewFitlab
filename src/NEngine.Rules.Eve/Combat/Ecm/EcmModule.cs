@@ -1,3 +1,4 @@
+using NEngine.Rules.Eve.Combat.Fitted;
 using NEngine.Kernel.Determinism;
 using NEngine.Kernel.Runtime;
 using NEngine.Rules.Eve.Combat.Capacitor;
@@ -33,14 +34,18 @@ internal sealed class EcmModule(CombatDefinition definition) : ISimulationModule
             if (module.Kind != ModuleKind.Ecm) continue;
             var entity = definition.Module(i);
             rows.Write(entity, new(module.Active, 0, -1, 0, -1, 0, 0, false, 0, 0, 0, -1, false));
-            if (module.Active)
+            if (module.Active && (module.HasTarget || module.Kind == ModuleKind.LocalRepair))
                 context.Schedule(ModuleCycle.Activation(context.Id, entity, 0, (int)EcmEvent.Activate));
         }
         context.Publish(new EcmApi(definition, rows.View));
     }
 
+    private FittedApi fitted = null!;
+
     public void Bind(ModuleContext context)
     {
+        fitted = context.Api<FittedApi>(EveModules.Id(EveModule.Fitted));
+        context.Api<EcmApi>(EveModules.Id(EveModule.Ecm)).Bind(fitted);
         capacitor = context.Api<CapacitorApi>(EveModules.Id(EveModule.Capacitor));
         payments = CapacitorCommands.Bind(context);
         space = context.Api<SpaceApi>(EveModules.Id(EveModule.Space));
@@ -53,11 +58,12 @@ internal sealed class EcmModule(CombatDefinition definition) : ISimulationModule
         if (ReplayControls.Command(definition, context, item.Data.Entity, item.Data.Code,
             control.Active, ModuleCycle.Due(control.ReadyAtUs, control.RetryAtUs), out var active))
         {
-            rows.Write(item.Data.Entity, control with { Active = active });
+            rows.Write(item.Data.Entity, control with { Active = active,
+                ReadyAtUs = ReplayControls.StartedAt(control.ReadyAtUs, active, context.TimeUs) });
             if (!active && control.EffectActive)
             {
                 rows.Write(item.Data.Entity, control with { Active = false, EffectActive = false });
-                ref readonly var module = ref definition.ModuleOf(item.Data.Entity);
+                var module = fitted.Resolve(item.Data.Entity);
                 context.Emit((int)EveEvent.EffectEnded, definition.Ship(module.Ship),
                     definition.Ship(module.Target), item.Data.Entity, 0,
                     reason: (int)EveReason.SourceDeactivated);
@@ -70,7 +76,7 @@ internal sealed class EcmModule(CombatDefinition definition) : ISimulationModule
         {
             var row = rows.Read(entity);
             if (row.ExpiresAtUs <= context.TimeUs) rows.Write(entity, row with { EffectActive = false });
-            ref readonly var module = ref definition.ModuleOf(entity);
+            var module = fitted.Resolve(entity);
             context.Emit((int)EveEvent.EffectEnded, definition.Ship(module.Ship), definition.Ship(module.Target),
                 entity, 0, reason: (int)EveReason.Expired);
         }
@@ -78,7 +84,7 @@ internal sealed class EcmModule(CombatDefinition definition) : ISimulationModule
 
     private void Activate(EntityId entity, ModuleContext context)
     {
-        ref readonly var module = ref definition.ModuleOf(entity);
+        var module = fitted.Resolve(entity);
         var row = rows.Read(entity);
         if (definition.ReplayProjection && (!row.Active
             || context.TimeUs < ModuleCycle.Due(row.ReadyAtUs, row.RetryAtUs))) return;

@@ -24,7 +24,7 @@ internal sealed class FittedHandleCodec : IRowCodec<FittedHandles>
 }
 
 /// <summary>Exclusive owner of registered Dogma states and dynamic modifier identities across combat paths.</summary>
-internal sealed class FittedModuleState(CombatDefinition definition) : ISimulationModule
+internal sealed partial class FittedModuleState(CombatDefinition definition) : ISimulationModule
 {
     private AttributeTableWriter attributes = null!;
     private TableWriter<FittedHandles> handles = null!;
@@ -33,12 +33,14 @@ internal sealed class FittedModuleState(CombatDefinition definition) : ISimulati
     {
         attributes = context.CreateAttributeTable();
         handles = context.CreateTable(new FittedHandleCodec());
+        if (definition.ReplayProjection) targets = context.CreateTable(new FittedTargetCodec());
         for (var s = 0; s < definition.Ships.Length; s++)
             if (definition.Ships[s].Fitted is { } fit) attributes.Attach(definition.Ship(s), fit.Program);
         for (var m = 0; m < definition.Modules.Length; m++)
         {
             ref readonly var module = ref definition.Modules[m];
             var entity = definition.Module(m);
+            targets?.Write(entity, new(module.Target));
             if (module.TurretSlots is { } slots)
             {
                 var ship = definition.Ship(module.Ship);
@@ -46,26 +48,12 @@ internal sealed class FittedModuleState(CombatDefinition definition) : ISimulati
                     Percent(ship, slots.Optimal, "tracking-disruption/54"),
                     Percent(ship, slots.Falloff, "tracking-disruption/158")));
             }
-            if (module.Kind is not (ModuleKind.SensorDamp or ModuleKind.WarpDisruption
-                or ModuleKind.StasisWeb or ModuleKind.TargetPainter)) continue;
-            var target = definition.Ship(module.Target);
-            var fit = definition.Ships[module.Target].Fitted!;
-            var row = module.Kind switch
-            {
-                ModuleKind.SensorDamp => new FittedHandles(Percent(target, fit.RangeSlot, "damp-range"),
-                    Percent(target, fit.ScanSlot, "damp-scan"), default),
-                ModuleKind.StasisWeb => new FittedHandles(Percent(target, fit.SpeedSlot, "stasis-web/37"),
-                    default, default),
-                ModuleKind.TargetPainter => new FittedHandles(Percent(target, fit.SignatureSlot, "target-painter/552"),
-                    default, default),
-                _ => new FittedHandles(attributes.AddDynamic(target, fit.WarpSlot, "warp-disruption/104",
-                    ModifierOperation.ModAdd, false, 0, 0), default, default),
-            };
-            handles.Write(entity, row);
+            Register(entity, module);
         }
-        context.Publish(new FittedApi(definition, context.ReadAttributes(context.Id, 0)));
+        context.Publish(new FittedApi(definition, context.ReadAttributes(context.Id, 0), targets?.View));
         if (definition.ReplayProjection)
-            context.Publish(new FittedEffectsApi(definition, context.ReadAttributes(context.Id, 0), handles.View));
+            context.Publish(new FittedEffectsApi(definition, context.ReadAttributes(context.Id, 0), handles.View,
+                targets!.View));
     }
 
     private DynamicModifierHandle Percent(EntityId ship, int slot, string id) =>
@@ -73,7 +61,21 @@ internal sealed class FittedModuleState(CombatDefinition definition) : ISimulati
             StackingRules.Group(ModifierOperation.PostPercent), 0);
 
     public void Bind(ModuleContext context) { }
-    public void Handle(in ScheduledEvent item, ModuleContext context) { }
+    public void Handle(in ScheduledEvent item, ModuleContext context)
+    {
+        var entity = item.Data.Entity;
+        var previous = Resolve(entity);
+        var target = checked((int)item.Data.Token);
+        if (previous.Kind is ModuleKind.Turret or ModuleKind.Missile)
+        {
+            var failure = context.Api<Targeting.TargetingApi>(EveModules.Id(EveModule.Targeting))
+                .Failure(definition.Ship(previous.Ship), definition.Ship(target), context.TimeUs);
+            var weapon = context.Api<Turrets.TurretApi>(EveModules.Id(EveModule.Turrets)).Read(entity);
+            if (failure != EveReason.None || weapon.ReloadDueUs >= 0) return;
+        }
+        targets!.Write(entity, new(target));
+        if (!previous.HasTarget) Register(entity, Resolve(entity));
+    }
 
     public void Apply(in DeferredCommand command, ModuleContext context)
     {
@@ -83,7 +85,7 @@ internal sealed class FittedModuleState(CombatDefinition definition) : ISimulati
             attributes.SetBase(data.Target, checked((int)data.Token), data.Value);
             return;
         }
-        ref readonly var source = ref definition.ModuleOf(data.Subject);
+        var source = Resolve(data.Subject);
         if (source.Kind == ModuleKind.TrackingDisruption)
         {
             for (var m = 0; m < definition.Modules.Length; m++)

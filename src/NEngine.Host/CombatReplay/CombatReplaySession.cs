@@ -1,5 +1,7 @@
 using System.Diagnostics;
 using System.Text.Json;
+using System.Security.Cryptography;
+using System.Text;
 using NEngine.Data;
 using NEngine.Dogma.Fit;
 using NEngine.Rules.Eve.Combat.Admission;
@@ -30,18 +32,22 @@ public sealed class CombatReplaySession
     public long RecordBytes { get { lock (gate) return recordBytes; } }
     public ReplayFrame InitialFrame => frames[0];
     public JsonElement OriginalInput { get; }
+    public ReplayInitialState InitialState { get; }
+    public JsonElement ReplayHeader { get; }
 
     private CombatReplaySession(ScenarioSetup setup, CombatRuleSet rules)
     {
         input = setup.Input; RuleSet = rules;
-        OriginalInput = JsonSerializer.SerializeToElement(input, Fitting.FitEvalContract.Json);
+        OriginalInput = JsonSerializer.SerializeToElement(input with { Setup = null }, Fitting.FitEvalContract.Json);
+        InitialState = setup.InitialState;
         runtime = new(setup); projection = new(runtime, setup, rules);
         runtime.World.AdvanceTo(0);
         var frame = projection.Frame(0, runtime.Kernel.DrainEvents(), [], []);
-        var header = new { type = "header", manifest = Manifest, ruleSet = rules.Package,
-            input = OriginalInput, bundles = new Dictionary<string, object>() };
+        ReplayHeader = JsonSerializer.SerializeToElement(new { type = "header", manifest = Manifest,
+            ruleSet = rules.Package, input = OriginalInput, initialState = InitialState,
+            bundles = new Dictionary<string, object>() }, Fitting.FitEvalContract.Json);
         // Reserve the maximum footer for v1's bounded duration; preserve this reserve until close/export.
-        recordBytes = ReplayJson.Size(header)
+        recordBytes = ReplayJson.Size(ReplayHeader)
             + ReplayJson.Size(new { type = "tick", tick = 0, frame, record = (object?)null })
             + ReplayJson.Size(new { type = "footer", ticks = 3600,
                 finalHash = new string('f', 64), completed = false });
@@ -58,7 +64,56 @@ public sealed class CombatReplaySession
         // Own the input once at the cold boundary; later caller mutations cannot change the fixed package/header.
         var owned = JsonSerializer.Deserialize<ScenarioInput>(ReplayJson.Bytes(input),
             Fitting.FitEvalContract.Json)!;
-        return new(ScenarioAdmission.Compile(data, rules, owned), rules);
+        var builder = new ScenarioBuilder(owned);
+        var hash = owned.Setup is null ? null
+            : Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(owned.Setup)));
+        return Admit(data, owned, builder, hash, rules);
+    }
+
+    /// <summary>Replay verification re-admits recorded state; setup source is never executed here.</summary>
+    public static CombatReplaySession FromInitialState(StaticData data, ScenarioInput input,
+        ReplayInitialState initialState, string? setupSourceHash, CombatRuleSet? rules = null,
+        IReadOnlyList<MechanismDiagnostic>? degraded = null)
+    {
+        rules ??= new(data);
+        rules.RequireData(data);
+        if (input.Setup is not null) throw new ScenarioFault("INVALID_INPUT", "input/setup");
+        var owned = JsonSerializer.Deserialize<ScenarioInput>(ReplayJson.Bytes(input), Fitting.FitEvalContract.Json)!;
+        var state = JsonSerializer.Deserialize<ReplayInitialState>(ReplayJson.Bytes(initialState),
+            Fitting.FitEvalContract.Json)!;
+        ScenarioInitialAdmission.Prepare(data, owned, state);
+        // Re-admit the requested fit states from the source-free input. The recorded state is the
+        // normalized runtime result (including offline downgrades), so it must not become the source
+        // of degradation diagnostics or allow a forged manifest to alter the engine decision.
+        var requested = new ReplayInitialState(state.Ships.Select(s =>
+        {
+            var ship = owned.Ships.First(x => x.Id == s.Id);
+            return s with
+            {
+                Modules = s.Modules.Select(m => m with
+                {
+                    State = ship.Fit.Modules.First(x => ScenarioBuilder.Path(x) == m.Path).State,
+                }).ToArray(),
+                Drones = s.Drones.Select(d => d with
+                {
+                    State = ship.Fit.Drones.First(x => "drone:" + x.Index == d.Path).Active,
+                }).ToArray(),
+            };
+        }).ToArray());
+        var setup = ScenarioAdmission.Compile(data, rules, owned, requested, setupSourceHash);
+        if (ReplayJson.Bytes(setup.InitialState).AsSpan().SequenceEqual(ReplayJson.Bytes(state)) is false)
+            throw new ScenarioFault("INVALID_INPUT", "initialState");
+        if (degraded is not null && !ReplayJson.Bytes(setup.Degraded).AsSpan()
+            .SequenceEqual(ReplayJson.Bytes(degraded)))
+            throw new ScenarioFault("INVALID_INPUT", "manifest/degraded");
+        return new(setup, rules);
+    }
+
+    private static CombatReplaySession Admit(StaticData data, ScenarioInput input, ScenarioBuilder builder,
+        string? hash, CombatRuleSet rules)
+    {
+        try { return new(ScenarioAdmission.Compile(data, rules, input, builder.State, hash), rules); }
+        catch (ScenarioFault fault) { builder.Locate(fault); throw; }
     }
 
     public ApplyResult Apply(string opId, long expectedRevision, string owner, IReadOnlyList<ReplayCommand> commands)
@@ -197,8 +252,7 @@ public sealed class CombatReplaySession
                 gzip.Write(ReplayJson.Bytes(value));
                 gzip.WriteByte((byte)'\n');
             }
-            Write(new { type = "header", manifest = Manifest, ruleSet = RuleSet.Package,
-                input = OriginalInput, bundles = new Dictionary<string, object>() });
+            Write(ReplayHeader);
             for (var tick = 0; tick < range.Frames.Count; tick++)
             {
                 Write(new { type = "tick", tick, frame = range.Frames[tick], record = range.Records[tick] });
