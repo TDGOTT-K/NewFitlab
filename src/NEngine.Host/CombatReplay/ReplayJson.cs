@@ -1,4 +1,5 @@
 using System.Security.Cryptography;
+using System.Numerics;
 using System.Text.Json;
 using NEngine.Host.Fitting;
 
@@ -43,9 +44,14 @@ public static class ReplayJson
                 writer.WriteEndArray();
                 break;
             case JsonValueKind.Number:
-                if (element.TryGetInt64(out var signed)) writer.WriteNumberValue(signed);
-                else if (element.TryGetUInt64(out var unsigned)) writer.WriteNumberValue(unsigned);
-                else writer.WriteNumberValue(element.GetDouble());
+                var number = element.GetDouble();
+                // Exact integer metadata (notably ulong seeds) must not lose bits in double conversion.
+                // Representable integers still use the same shortest form as their double spelling.
+                if (element.TryGetInt64(out var signed) && new BigInteger(number) != signed)
+                    writer.WriteNumberValue(signed);
+                else if (element.TryGetUInt64(out var unsigned) && new BigInteger(number) != unsigned)
+                    writer.WriteNumberValue(unsigned);
+                else writer.WriteNumberValue(number);
                 break;
             default: element.WriteTo(writer); break;
         }
