@@ -21,6 +21,7 @@
     <Project Path="tests/NEngine.Architecture.Tests/NEngine.Architecture.Tests.csproj" />
   </Folder>
   <Folder Name="/tools/">
+    <Project Path="tools/NEngine.FitBench/NEngine.FitBench.csproj" />
     <Project Path="tools/NEngine.DataTool/NEngine.DataTool.csproj" />
     <Project Path="tools/NEngine.Check/NEngine.Check.csproj" />
     <Project Path="tools/NEngine.ScriptBench/NEngine.ScriptBench.csproj" />

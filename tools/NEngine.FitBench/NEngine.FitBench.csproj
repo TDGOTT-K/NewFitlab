@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Fresh-process probe used by the first-compile performance gate. EFT arrives on stdin. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/NEngine.Host/NEngine.Host.csproj" />
+  </ItemGroup>
+</Project>
