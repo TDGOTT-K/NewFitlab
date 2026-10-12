@@ -1,0 +1,193 @@
+using System.Diagnostics;
+using System.IO.Compression;
+using System.Text.Json.Nodes;
+using NEngine.Host;
+using NEngine.Host.CombatReplay;
+using NEngine.Host.Fitting;
+using Xunit;
+
+namespace NEngine.Engine.Tests;
+
+public sealed class ScenarioRpcTests
+{
+    private static string Op() => Guid.NewGuid().ToString();
+    private static JsonNode Input => JsonNode.Parse(File.ReadAllText(Path.Combine(ScenarioStdioClient.Root,
+        "tests/fixtures/combat-replay-v1/rifter.request.json")))!;
+    private static JsonNode Fit => Input["ships"]![0]!["fit"]!;
+    private static JsonNode Result(JsonNode reply) { Assert.Null(reply["error"]); return reply["result"]!; }
+    private static string Session(JsonNode reply) => Result(reply)["sessionId"]!.GetValue<string>();
+    private static void Error(JsonNode reply, int code)
+    { Assert.Null(reply["result"]); Assert.Equal(code, reply["error"]!["code"]!.GetValue<int>()); }
+
+    [Fact]
+    public async Task Stdio_retries_eviction_recovery_observe_and_export_preserve_completed_records()
+    {
+        await using var client = new ScenarioStdioClient();
+        var id = Session(await client.Query("scenario.open", Input));
+        var opId = Op();
+        var apply = Result(await client.Query("scenario.apply",
+            new { sessionId = id, opId, expectedRevision = 0, owner = "red",
+                commands = new[] { new { ship = "r1", action = "unsupported" } } }));
+        var retry = Result(await client.Query("scenario.apply",
+            new { sessionId = id, opId, expectedRevision = 0, owner = "red", commands = Array.Empty<object>() }));
+        Assert.True(JsonNode.DeepEquals(apply, retry));
+        var stale = await client.Query("scenario.step", new { sessionId = id, opId = Op(), expectedRevision = 0 });
+        Error(stale, -32001);
+        Assert.Equal(1, stale["error"]!["data"]!["details"]!["revision"]!.GetValue<int>());
+        Assert.Equal(0, stale["error"]!["data"]!["details"]!["tick"]!.GetValue<int>());
+        var stepId = Op();
+        var step = Result(await client.Query("scenario.step",
+            new { sessionId = id, opId = stepId, expectedRevision = 1, ticks = 2 }));
+        Assert.Single(step["records"]![0]!["commands"]!.AsArray());
+        Assert.Empty(step["records"]![1]!["commands"]!.AsArray());
+        Assert.True(JsonNode.DeepEquals(step, Result(await client.Query("scenario.step",
+            new { sessionId = id, opId = stepId, expectedRevision = 1, ticks = 2 }))));
+        for (var revision = 2; revision < 66; revision++)
+            Result(await client.Query("scenario.apply", new { sessionId = id, opId = Op(),
+                expectedRevision = revision, owner = "red", commands = Array.Empty<object>() }));
+        Error(await client.Query("scenario.step",
+            new { sessionId = id, opId = stepId, expectedRevision = 1 }), -32001);
+        var range = Result(await client.Query("scenario.frames", new { sessionId = id, fromTick = 1, toTick = 2 }));
+        Assert.True(JsonNode.DeepEquals(step["frames"], range["frames"]));
+        Assert.True(JsonNode.DeepEquals(step["records"], range["records"]));
+        Assert.Equal(2, Result(await client.Query("scenario.observe", new { sessionId = id, owner = "red" }))
+            ["tick"]!.GetValue<int>());
+        var path = Path.Combine(Path.GetTempPath(), Op() + ".nfreplay.jsonl.gz");
+        try
+        {
+            var exported = Result(await client.Query("scenario.export", new { sessionId = id, path }));
+            using var gzip = new GZipStream(File.OpenRead(path), CompressionMode.Decompress);
+            using var reader = new StreamReader(gzip);
+            var rows = (await reader.ReadToEndAsync(TestContext.Current.CancellationToken))
+                .Split('\n', StringSplitOptions.RemoveEmptyEntries)
+                .Select(s => JsonNode.Parse(s)!).ToArray();
+            Assert.Equal("header", rows[0]["type"]!.GetValue<string>());
+            Assert.Null(rows[1]["record"]);
+            Assert.True(JsonNode.DeepEquals(range["frames"]![1], rows[3]["frame"]));
+            Assert.Equal(rows[^1]["finalHash"]!.GetValue<string>(), exported["finalHash"]!.GetValue<string>());
+            Assert.Equal(new FileInfo(path).Length, exported["bytes"]!.GetValue<long>());
+        }
+        finally { File.Delete(path); }
+        Result(await client.Query("scenario.close", new { sessionId = id }));
+        Error(await client.Query("scenario.frames", new { sessionId = id, fromTick = 0, toTick = 0 }), -32005);
+    }
+
+    [Fact]
+    public async Task Budget_errors_are_atomic_and_completed_ticks_remain_readable_over_stdio()
+    {
+        var typed = System.Text.Json.JsonSerializer.Deserialize<ScenarioInput>(Input.ToJsonString(),
+            FitEvalContract.Json)!;
+        var initialBytes = CombatReplaySession.Open(Shared.Data, typed).RecordBytes;
+        await using var tiny = new ScenarioStdioClient(new FittingRpcServer(new(Shared.Data),
+            new CombatRuleSet(Shared.Data, 1)));
+        for (var i = 0; i < 5; i++) Error(await tiny.Query("scenario.open", Input), -32003);
+        await using var client = new ScenarioStdioClient(new FittingRpcServer(new(Shared.Data),
+            new CombatRuleSet(Shared.Data, initialBytes + 1000)));
+        var id = Session(await client.Query("scenario.open", Input));
+        Error(await client.Query("scenario.apply", new { sessionId = id, opId = Op(), expectedRevision = 0,
+            owner = "red", commands = new[] { new { ship = "r1", action = new string('x', 2000) } } }), -32003);
+        var opId = Op();
+        var step = Result(await client.Query("scenario.step", new { sessionId = id, opId,
+            expectedRevision = 0, ticks = 30 }));
+        Assert.Equal("RECORD_BUDGET", step["stopReason"]!.GetValue<string>());
+        Assert.False(step["completed"]!.GetValue<bool>());
+        Assert.Equal(step["tick"]!.GetValue<int>(), step["frames"]!.AsArray().Count);
+        Error(await client.Query("scenario.step", new { sessionId = id, opId = Op(), expectedRevision = 1 }), -32003);
+        Assert.True(JsonNode.DeepEquals(step, Result(await client.Query("scenario.step",
+            new { sessionId = id, opId, expectedRevision = 0 }))));
+        Result(await client.Query("scenario.frames",
+            new { sessionId = id, fromTick = 0, toTick = step["tick"]!.GetValue<int>() }));
+        Result(await client.Query("scenario.close", new { sessionId = id }));
+    }
+
+    [Fact]
+    public async Task Long_step_does_not_queue_fitting_and_close_delivers_step_before_releasing_session()
+    {
+        await using var client = new ScenarioStdioClient();
+        var input = Input; input["durationSeconds"] = 3600;
+        var ship = input["ships"]![0]!.DeepClone();
+        for (var i = 1; i < 100; i++)
+        { var copy = ship.DeepClone(); copy["id"] = "r" + (i + 1); input["ships"]!.AsArray().Add(copy); }
+        var id = Session(await client.Query("scenario.open", input));
+        var other = Session(await client.Query("scenario.open", Input));
+        Result(await client.Query("fit.evaluate", Fit)); // Warm reader-thread evaluation.
+        var step = await client.Send("scenario.step", new { sessionId = id, opId = Op(),
+            expectedRevision = 0, ticks = 3600, budgetMs = 60000 });
+        var busy = await client.Send("scenario.apply", new { sessionId = id, opId = Op(),
+            expectedRevision = 1, owner = "red", commands = Array.Empty<object>() });
+        var clock = Stopwatch.StartNew();
+        var fit = await client.Send("fit.evaluate", Fit);
+        Result(await client.Receive(fit)); Assert.True(clock.ElapsedMilliseconds < 2000);
+        Error(await client.Receive(busy), -32002);
+        var observation = Result(await client.Query("scenario.observe", new { sessionId = id, owner = "red" }));
+        Assert.True(observation["tick"]!.GetValue<int>() < 3600);
+        Result(await client.Query("scenario.step", new { sessionId = other, opId = Op(), expectedRevision = 0 }));
+        var close = await client.Send("scenario.close", new { sessionId = id });
+        var closeAgain = await client.Send("scenario.close", new { sessionId = id });
+        var closing = await client.Send("scenario.observe", new { sessionId = id, owner = "red" });
+        Result(await client.Query("engine.info", new { }));
+        var final = Result(await client.Receive(step));
+        Assert.False(final["completed"]!.GetValue<bool>());
+        Assert.InRange(final["tick"]!.GetValue<int>(), 1, 3599);
+        Result(await client.Receive(close)); Result(await client.Receive(closeAgain));
+        Assert.True(client.ArrivalOrder.IndexOf(fit) < client.ArrivalOrder.IndexOf(step));
+        Assert.True(client.ArrivalOrder.IndexOf(step) < client.ArrivalOrder.IndexOf(close));
+        Assert.Contains((await client.Receive(closing))["error"]!["code"]!.GetValue<int>(), new[] { -32005, -32006 });
+        var cancelStep = await client.Send("scenario.step", new { sessionId = other, opId = Op(),
+            expectedRevision = 1, ticks = 30, budgetMs = 60000 });
+        Result(await client.Query("scenario.cancel", new { sessionId = other }));
+        var canceled = Result(await client.Receive(cancelStep));
+        Assert.True(canceled["tick"]!.GetValue<int>() >= 2);
+        Result(await client.Query("scenario.close", new { sessionId = other }));
+    }
+
+    [Fact]
+    public void Goldens_admission_batches_and_four_session_limit_lock_the_wire_contract()
+    {
+        var server = new FittingRpcServer(new(Shared.Data));
+        JsonNode Query(string method, object parameters)
+            => JsonNode.Parse(server.ProcessLine(System.Text.Json.JsonSerializer.Serialize(
+                new { jsonrpc = "2.0", id = 1, method, @params = parameters }, FitEvalContract.Json))!)!;
+        JsonNode Fixture(string name) => JsonNode.Parse(File.ReadAllText(Path.Combine(ScenarioStdioClient.Root,
+            "tests/fixtures/combat-replay-v1", name)))!;
+        var open = Result(Query("scenario.open", Input));
+        var id = open["sessionId"]!.GetValue<string>();
+        open["sessionId"] = "__SESSION_ID__";
+        open["manifest"]!["engineVersion"] = "__ENGINE_VERSION__";
+        open["manifest"]!["ruleSetId"] = "__RULE_SET_ID__";
+        Assert.True(JsonNode.DeepEquals(Fixture("rifter.response.json"), open));
+        var applied = Result(Query("scenario.apply", new { sessionId = id,
+            opId = "00000000-0000-4000-8000-000000000001", expectedRevision = 0,
+            owner = "red", commands = Array.Empty<object>() }));
+        Assert.True(JsonNode.DeepEquals(Fixture("apply.response.json"), applied));
+        var step = Result(Query("scenario.step", new { sessionId = id,
+            opId = "00000000-0000-4000-8000-000000000002", expectedRevision = 1, ticks = 2 }));
+        var expected = Fixture("step.response.json");
+        // Header engineVersion length varies by build; accounting is separately tested against live budgets.
+        Assert.True(step["recordBytes"]!.GetValue<long>() > 0);
+        step.AsObject().Remove("recordBytes"); expected.AsObject().Remove("recordBytes");
+        Assert.True(JsonNode.DeepEquals(expected, step));
+        Assert.True(JsonNode.DeepEquals(Fixture("frames.response.json"), Result(Query("scenario.frames",
+            new { sessionId = id, fromTick = 0, toTick = 2 }))));
+        Assert.True(JsonNode.DeepEquals(Fixture("observe.response.json"), Result(Query("scenario.observe",
+            new { sessionId = id, owner = "red" }))));
+        foreach (var sample in Fixture("errors.json").AsArray())
+        {
+            var parameters = sample!["params"]!.DeepClone();
+            if (parameters["sessionId"]!.GetValue<string>() == "__SESSION_ID__") parameters["sessionId"] = id;
+            Assert.True(JsonNode.DeepEquals(sample["error"],
+                Query(sample["method"]!.GetValue<string>(), parameters)["error"]));
+        }
+        var ids = new List<string> { id };
+        for (var i = 0; i < 3; i++) ids.Add(Session(Query("scenario.open", Input)));
+        Error(Query("scenario.open", Input), -32007);
+        foreach (var sessionId in ids) Result(Query("scenario.close", new { sessionId }));
+        var malformed = Input; malformed["ships"]!.AsArray().Add(null);
+        Error(Query("scenario.open", malformed), -32602);
+        Error(Query("scenario.step", new { sessionId = "missing", opId = Op(), expectedRevision = 0, extra = 1 }),
+            -32602);
+        var batch = server.ProcessLine("[{\"jsonrpc\":\"2.0\",\"method\":\"engine.info\"},"
+            + "{\"jsonrpc\":\"2.0\",\"id\":\"fit\",\"method\":\"engine.info\"}]");
+        Assert.Single(JsonNode.Parse(batch!)!.AsArray());
+    }
+}

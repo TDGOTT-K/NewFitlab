@@ -1,0 +1,52 @@
+{
+  "owner": "red",
+  "tick": 2,
+  "revision": 2,
+  "observation": null,
+  "memory": null,
+  "entities": [
+    {
+      "id": "r1",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "vel": [
+        0,
+        0,
+        0
+      ],
+      "heading": [
+        1,
+        0,
+        0
+      ],
+      "hp": [
+        562.5,
+        562.5,
+        437.5
+      ],
+      "cap": 312.5,
+      "state": "alive",
+      "nav": {
+        "mode": "stop",
+        "targetId": null,
+        "distance": null,
+        "speedFraction": 0
+      },
+      "locks": [],
+      "modules": [],
+      "heat": {
+        "high": null,
+        "mid": null,
+        "low": null
+      },
+      "cur": {}
+    }
+  ],
+  "unsupported": [
+    "scripts.observation",
+    "scripts.memory"
+  ]
+}

@@ -443,6 +443,34 @@ GUI 用同一套渲染代码。
 
 ##### 8.2.2.1 推进语义与重试
 
+R1b stdio 错误沿用 8.1 的 JSON-RPC 外壳，场景错误增加
+`error.data:{code,path,details}`。`message` 与 `data.code` 为下表符号名；
+`REVISION_MISMATCH` 的 `details` 为 `{revision,tick}`，录制预算错误的 `details` 包含
+`recordBytes,recordBudgetBytes`（apply 另含 `requiredBytes`）。无效参数仍为 -32602，
+未知方法仍为 -32601；意外引擎故障不转换成成功响应。
+
+| code | message / data.code |
+|---|---|
+| -32001 | REVISION_MISMATCH |
+| -32002 | SESSION_BUSY |
+| -32003 | RECORD_BUDGET_EXHAUSTED |
+| -32004 | UNSUPPORTED_MECHANISM |
+| -32005 | SESSION_NOT_FOUND |
+| -32006 | SESSION_CLOSING |
+| -32007 | SESSION_LIMIT |
+| -32008 | VERSION_MISMATCH |
+| -32009 | SESSION_FAULTED |
+| -32010 | EXPORT_FAILED |
+
+R1 沿用会话核心的无脚本输入：舰船初始 `position/velocity` 为 `{x,y,z}`，可选的
+`shield/armor/hull/capacitor` 为比例，`supplies` 按模块路径索引；setup 源由后续初始化工作接入。
+`apply.source` 为代码包对象，在 R1 返回 UNSUPPORTED_MECHANISM。`observe` 返回
+`{owner,tick,revision,entities,observation:null,memory:null,unsupported}`，entities 为该所有者
+最新完整帧中的舰船；unsupported 为 `scripts.observation/scripts.memory`。脚本运行期接入后
+才提供脚本观察与 Memory。export 在同一工作线程上执行，忙时返回 SESSION_BUSY；
+路径写入失败返回 EXPORT_FAILED，不改变会话记录。会话预算可由 Host 绑定的不可变规则集配置，
+不是 open 的自由参数。
+
 - `tick`：会话当前已完成的 tick 数。`open` 之后是 0。
 - `revision`：会话修订号。`open` 之后是 0；每次**被接受**的 `step` 或 `apply` 加 1，被拒绝的不加。
 - 有副作用的请求（`step`、`apply`）都带：
