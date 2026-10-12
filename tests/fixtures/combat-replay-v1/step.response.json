@@ -1,0 +1,121 @@
+{
+  "opId": "00000000-0000-4000-8000-000000000002",
+  "revision": 2,
+  "tick": 2,
+  "completed": true,
+  "frames": [
+    {
+      "tick": 1,
+      "timeUs": 1000000,
+      "hash": "24EE869822AA1287D7FA8725138D7BB5AD5DA8121BB4D07CCABC2EA80AC1E9D3",
+      "entities": [
+        {
+          "id": "r1",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "vel": [
+            0,
+            0,
+            0
+          ],
+          "heading": [
+            1,
+            0,
+            0
+          ],
+          "hp": [
+            562.5,
+            562.5,
+            437.5
+          ],
+          "cap": 312.5,
+          "state": "alive",
+          "nav": {
+            "mode": "stop",
+            "targetId": null,
+            "distance": null,
+            "speedFraction": 0
+          },
+          "locks": [],
+          "modules": [],
+          "heat": {
+            "high": null,
+            "mid": null,
+            "low": null
+          },
+          "cur": {}
+        }
+      ],
+      "activeEffects": [],
+      "events": []
+    },
+    {
+      "tick": 2,
+      "timeUs": 2000000,
+      "hash": "228808F52FF967151580F02DD352715F4B931A9ABC4B2C82E1A616F9E83206D9",
+      "entities": [
+        {
+          "id": "r1",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "vel": [
+            0,
+            0,
+            0
+          ],
+          "heading": [
+            1,
+            0,
+            0
+          ],
+          "hp": [
+            562.5,
+            562.5,
+            437.5
+          ],
+          "cap": 312.5,
+          "state": "alive",
+          "nav": {
+            "mode": "stop",
+            "targetId": null,
+            "distance": null,
+            "speedFraction": 0
+          },
+          "locks": [],
+          "modules": [],
+          "heat": {
+            "high": null,
+            "mid": null,
+            "low": null
+          },
+          "cur": {}
+        }
+      ],
+      "activeEffects": [],
+      "events": []
+    }
+  ],
+  "records": [
+    {
+      "tick": 1,
+      "commands": [],
+      "scripts": [],
+      "scriptReplaced": []
+    },
+    {
+      "tick": 2,
+      "commands": [],
+      "scripts": [],
+      "scriptReplaced": []
+    }
+  ],
+  "recordBytes": 560388,
+  "recordBudgetBytes": 536870912,
+  "stopReason": null
+}

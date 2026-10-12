@@ -1,4 +1,5 @@
 using System.Text.Json;
+using NEngine.Host.CombatReplay;
 
 namespace NEngine.Host.Fitting;
 
@@ -9,25 +10,59 @@ public sealed class RpcFault(int code, string message) : Exception(message)
     public static RpcFault InvalidParams(string message) => new(-32602, message);
 }
 
-/// <summary>JSON-RPC 2.0 over newline-delimited UTF-8. Only the static library survives between calls.</summary>
-public sealed class FittingRpcServer(FittingSession session)
+/// <summary>Shared stdio JSON-RPC: fitting on the reader, combat on dedicated session workers.</summary>
+public sealed class FittingRpcServer
 {
-    private readonly FitEvaluator evaluator = new(session);
-    private readonly FittingCatalog catalog = new(session.Data);
+    private readonly FitEvaluator evaluator;
+    private readonly FittingCatalog catalog;
+    private readonly ScenarioRpc scenarios;
+    private readonly object outputGate = new();
+
+    public FittingRpcServer(FittingSession session, CombatRuleSet? rules = null)
+    {
+        evaluator = new(session); catalog = new(session.Data); scenarios = new(session.Data, rules);
+    }
 
     public async Task RunAsync(TextReader input, TextWriter output, CancellationToken cancellationToken = default)
     {
-        while (await input.ReadLineAsync(cancellationToken).ConfigureAwait(false) is { } line)
+        var pending = new List<Task>();
+        try
         {
-            var reply = ProcessLine(line);
-            if (reply is null) continue;
-            await output.WriteLineAsync(reply.AsMemory(), cancellationToken).ConfigureAwait(false);
-            await output.FlushAsync(cancellationToken).ConfigureAwait(false);
+            while (await input.ReadLineAsync(cancellationToken).ConfigureAwait(false) is { } line)
+            {
+                pending.Add(WriteLineAsync(line, output));
+                await Task.WhenAll(pending.Where(t => t.IsCompleted)).ConfigureAwait(false);
+                pending.RemoveAll(t => t.IsCompletedSuccessfully);
+            }
+        }
+        finally
+        {
+            await scenarios.CloseAllAsync().ConfigureAwait(false);
+            await Task.WhenAll(pending).ConfigureAwait(false);
         }
     }
 
     /// <summary>One line may contain a request, notification or batch. Notifications have no reply.</summary>
     public string? ProcessLine(string line)
+        => ProcessLineValueAsync(line, Task.CompletedTask).GetAwaiter().GetResult();
+
+    private async Task WriteLineAsync(string line, TextWriter output)
+    {
+        var delivered = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        try
+        {
+            var reply = await ProcessLineValueAsync(line, delivered.Task).ConfigureAwait(false);
+            if (reply is null) return;
+            lock (outputGate)
+            {
+                output.WriteLine(reply);
+                output.Flush();
+            }
+        }
+        finally { delivered.SetResult(); }
+    }
+
+    private async Task<string?> ProcessLineValueAsync(string line, Task delivered)
     {
         JsonDocument document;
         try { document = JsonDocument.Parse(line); }
@@ -35,23 +70,23 @@ public sealed class FittingRpcServer(FittingSession session)
         using (document)
         {
             var root = document.RootElement;
-            if (root.ValueKind != JsonValueKind.Array) return Serialize(Handle(root));
+            if (root.ValueKind != JsonValueKind.Array)
+                return Serialize(await HandleAsync(root, delivered).ConfigureAwait(false));
             if (root.GetArrayLength() == 0) return Serialize(Error(null, -32600, "Invalid request."));
-            var responses = new List<object>();
-            foreach (var request in root.EnumerateArray())
-                if (Handle(request) is { } response) responses.Add(response);
-            return responses.Count == 0 ? null : Serialize(responses);
+            var replies = await Task.WhenAll(root.EnumerateArray().Select(r => HandleAsync(r, delivered)))
+                .ConfigureAwait(false);
+            var responses = replies.Where(r => r is not null).ToArray();
+            return responses.Length == 0 ? null : Serialize(responses);
         }
     }
 
-    private object? Handle(JsonElement request)
+    private async Task<object?> HandleAsync(JsonElement request, Task delivered)
     {
-        if (request.ValueKind != JsonValueKind.Object)
-            return Error(null, -32600, "Invalid request.");
+        if (request.ValueKind != JsonValueKind.Object) return Error(null, -32600, "Invalid request.");
         var hasId = request.TryGetProperty("id", out var id);
         if (hasId && id.ValueKind is not (JsonValueKind.String or JsonValueKind.Number or JsonValueKind.Null))
             return Error(null, -32600, "Invalid request id.");
-        JsonElement? identity = hasId ? id : null;
+        JsonElement? identity = hasId ? id.Clone() : null;
         if (!request.TryGetProperty("jsonrpc", out var version) || version.ValueKind != JsonValueKind.String
             || version.GetString() != "2.0" || !request.TryGetProperty("method", out var method)
             || method.ValueKind != JsonValueKind.String)
@@ -59,9 +94,13 @@ public sealed class FittingRpcServer(FittingSession session)
         try
         {
             request.TryGetProperty("params", out var parameters);
-            var result = Dispatch(method.GetString()!, parameters);
+            var name = method.GetString()!;
+            var result = name.StartsWith("scenario.", StringComparison.Ordinal)
+                ? await scenarios.Dispatch(name, parameters, delivered).ConfigureAwait(false)
+                : Dispatch(name, parameters);
             return hasId ? new { jsonrpc = "2.0", id = identity, result } : null;
         }
+        catch (ScenarioFault fault) { return hasId ? ScenarioRpc.Error(identity, fault) : null; }
         catch (RpcFault fault) { return hasId ? Error(identity, fault.Code, fault.Message) : null; }
         catch (JsonException) { return hasId ? Error(identity, -32602, "Invalid params.") : null; }
     }

@@ -308,9 +308,29 @@ CPU 与安全：
 | 项目 | 门槛 | 设计目标 |
 |---|---|---|
 | 加载静态库 | 1 s | 0.3 s |
-| 单个配装求值 | 10 ms | 2 ms |
+| 稳态单个配装编译 + 求值 | 严格 <10 ms | 2 ms |
+| 默认运行时首次配装编译 + 求值 | 严格 <170 ms | — |
 | 100 舰战斗，每个 1 s tick | 1 s | 0.2 s（给脚本留余量） |
 | 战斗热路径每 tick 分配 | 0 | 0 |
+
+配装性能按 [#454 的 operator decision](https://github.com/TDGOTT-K/NewFitlab/issues/454) 分为两个硬门槛。
+两者都完整计时 `FitCompiler.Compile(...).Evaluate()`；静态库加载、EFT 解析和进程启动不在计时内。
+`CompilingAFitIsFast` 连续执行至少 512 次且至少 2000 ms 的真实编译/求值后，单独计时 21 次；
+仅丢弃最慢一次，保留均值和最大值都必须严格小于 10 ms，第二个超限样本仍失败，包括周期性 GC。
+预热停止条件只看固定工作量与墙钟时间，不看样本是否达标；不延长预热直到通过、不重试测量。
+512 次覆盖重复调用，2000 ms 给默认 tiered JIT 后台优化时间；12 个全新默认运行时进程的预定校准批次
+在此条件后保留最大值为 0.953–1.541 ms。该经验条件适用于这个固定 All 5 Rifter 工作负载，
+不是所有运行时/机器已停止 JIT 的证明；后续测量中的 JIT、GC 与调度延迟仍计入且照常判失败。
+无 sleep、强制 GC/清理、tiering/GC 配置变更或保留 runner 窗口。
+
+`FirstFitCompilationMeetsStartupLimit` 无论测试顺序都启动独立 `NEngine.FitBench` 默认运行时进程，
+探针固定为 Release 构建；测试项目引用显式构建 Release，Debug/IDE 测试也不复用陈旧 Release 输出。
+不预热编译器，计时第一次完整编译/求值；一个超限就失败，没有样本丢弃、均值掩盖或 warn-only。
+阈值公式在测量前写入 issue：12 个连续新进程的首次延迟全部保留，最大值乘 1.5，再向上取整到 10 ms。
+2026-10-13，TDGOTT Windows / SDK 10.0.401 / runtime 10.0.12 / SDE 3503375 校准首次延迟（ms）：
+106.8269, 55.4409, 51.2559, 61.5403, 65.2190, 58.0740, 61.1539, 59.7877, 54.0103, 57.5855, 53.8649, 55.1860。
+`ceil(106.8269 * 1.5 / 10) * 10 = 170 ms`，含 50% 预定余量及取整，冻结后另做独立新进程验证。
+这是首次编译延迟门槛，不包含 static-load 的独立 1 s 门槛，也不改变稳态 10 ms 或战斗门槛。
 
 ### 8.1 UI 静态配装协议 `fit-eval-v1`
 
@@ -442,6 +462,34 @@ GUI 用同一套渲染代码。
 | `scenario.close` | `{sessionId}` | `{}` |
 
 ##### 8.2.2.1 推进语义与重试
+
+R1b stdio 错误沿用 8.1 的 JSON-RPC 外壳，场景错误增加
+`error.data:{code,path,details}`。`message` 与 `data.code` 为下表符号名；
+`REVISION_MISMATCH` 的 `details` 为 `{revision,tick}`，录制预算错误的 `details` 包含
+`recordBytes,recordBudgetBytes`（apply 另含 `requiredBytes`）。无效参数仍为 -32602，
+未知方法仍为 -32601；意外引擎故障不转换成成功响应。
+
+| code | message / data.code |
+|---|---|
+| -32001 | REVISION_MISMATCH |
+| -32002 | SESSION_BUSY |
+| -32003 | RECORD_BUDGET_EXHAUSTED |
+| -32004 | UNSUPPORTED_MECHANISM |
+| -32005 | SESSION_NOT_FOUND |
+| -32006 | SESSION_CLOSING |
+| -32007 | SESSION_LIMIT |
+| -32008 | VERSION_MISMATCH |
+| -32009 | SESSION_FAULTED |
+| -32010 | EXPORT_FAILED |
+
+R1 沿用会话核心的无脚本输入：舰船初始 `position/velocity` 为 `{x,y,z}`，可选的
+`shield/armor/hull/capacitor` 为比例，`supplies` 按模块路径索引；setup 源由后续初始化工作接入。
+`apply.source` 为代码包对象，在 R1 返回 UNSUPPORTED_MECHANISM。`observe` 返回
+`{owner,tick,revision,entities,observation:null,memory:null,unsupported}`，entities 为该所有者
+最新完整帧中的舰船；unsupported 为 `scripts.observation/scripts.memory`。脚本运行期接入后
+才提供脚本观察与 Memory。export 在同一工作线程上执行，忙时返回 SESSION_BUSY；
+路径写入失败返回 EXPORT_FAILED，不改变会话记录。会话预算可由 Host 绑定的不可变规则集配置，
+不是 open 的自由参数。
 
 - `tick`：会话当前已完成的 tick 数。`open` 之后是 0。
 - `revision`：会话修订号。`open` 之后是 0；每次**被接受**的 `step` 或 `apply` 加 1，被拒绝的不加。
@@ -919,6 +967,12 @@ issue（写明完成标志的哪一部分）。阶段 1 收尾和阶段 2 并行
 | S3 | 争议值逐类判定（第 12.1 节），判定进 `cases/DEVIATIONS.md` 并编码进比对 | disputed = 0，或剩余项都是 `needs-user` |
 | S4 | 案例扩充：每个已发布舰船组和建筑物组至少一个代表配装，含战略巡洋（子系统组合）、旗舰、超旗舰 | 每组 ≥ 1 例，全部 pass |
 | S5 | 参考缺口审计：能补参考的补采集，不能补的按类写原因 | 每类 gap 都有原因 |
+
+S4 的 category23 Starbases 按[用户裁决 #486](https://github.com/TDGOTT-K/NewFitlab/issues/486#issuecomment-6131103508)
+以一个已记录的原生参考缺口完成：锁定 SDE3503375 的全部 26 个已发布组、195 个已发布类型，
+Pyfa v2.68.0 与冻结旧引擎均不提供 Starbase 原生配装求值路径。组清单与 #486/#487/#488 的 API 证据
+见 `cases/DEVIATIONS.md` 的统一条目。实际通过覆盖仍为 0/26，不计为通过案例；不伪造参考、不强制转换分类、
+不修改参考引擎或第 12.1 节。其余组的 S4 完成标志不变。
 
 阶段 2（战斗模拟）。每项先加 `cases/combat/` 场景和采集生成的旧引擎参考，再实现；
 公开公式仅作独立验证，不生成 `ne check` 标准答案。无法采集的机制先记录参考缺口，

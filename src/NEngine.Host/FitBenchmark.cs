@@ -4,17 +4,23 @@ using NEngine.Dogma.Fit;
 
 namespace NEngine.Host;
 
-/// <summary>Compile + evaluate wall time, excluding static loading and input parsing.</summary>
+/// <summary>Steady-state compile + evaluate wall time, excluding static loading and input parsing.</summary>
 public static class FitBenchmark
 {
-    public const int WarmupFits = 5;
+    // Fixed workload/time criterion, never warm up until samples pass. See ARCHITECTURE 8 and issue #454.
+    public const int WarmupFits = 512;
+    public const double WarmupMilliseconds = 2000;
     public const int MeasurementFits = 21;
     public const int MaximumDiscardedSamples = 1;
     public const double MaximumMilliseconds = 10; // ARCHITECTURE 8; no environment override.
+    public const double MaximumFirstMilliseconds = 170; // Predetermined calibration + headroom: ARCHITECTURE 8.
 
     public static FitBenchmarkResult Measure(StaticData data, FitInput fit)
     {
-        for (var i = 0; i < WarmupFits; i++) FitCompiler.Compile(data, fit).Evaluate();
+        var warmupStart = Stopwatch.GetTimestamp();
+        for (var i = 0; i < WarmupFits || Stopwatch.GetElapsedTime(warmupStart).TotalMilliseconds < WarmupMilliseconds;
+            i++)
+            FitCompiler.Compile(data, fit).Evaluate();
         var times = new double[MeasurementFits];
         for (var i = 0; i < times.Length; i++)
         {
@@ -23,6 +29,14 @@ public static class FitBenchmark
             times[i] = Stopwatch.GetElapsedTime(start).TotalMilliseconds;
         }
         return new(times);
+    }
+
+    /// <summary>First Compile + Evaluate in a fresh default-runtime process; no compiler warm-up.</summary>
+    public static double MeasureFirst(StaticData data, FitInput fit)
+    {
+        var start = Stopwatch.GetTimestamp();
+        FitCompiler.Compile(data, fit).Evaluate();
+        return Stopwatch.GetElapsedTime(start).TotalMilliseconds;
     }
 }
 
