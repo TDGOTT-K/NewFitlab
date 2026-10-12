@@ -14,15 +14,18 @@ public sealed class ScenarioRpcTests
     private static JsonNode Input => JsonNode.Parse(File.ReadAllText(Path.Combine(ScenarioStdioClient.Root,
         "tests/fixtures/combat-replay-v1/rifter.request.json")))!;
     private static JsonNode Fit => Input["ships"]![0]!["fit"]!;
-    private static JsonNode Result(JsonNode reply) { Assert.Null(reply["error"]); return reply["result"]!; }
+    private static JsonNode Result(JsonNode reply)
+    { Assert.True(reply["error"] is null, reply.ToJsonString()); return reply["result"]!; }
     private static string Session(JsonNode reply) => Result(reply)["sessionId"]!.GetValue<string>();
     private static void Error(JsonNode reply, int code)
     { Assert.Null(reply["result"]); Assert.Equal(code, reply["error"]!["code"]!.GetValue<int>()); }
 
-    [Fact]
-    public async Task Stdio_retries_eviction_recovery_observe_and_export_preserve_completed_records()
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task Stdio_retries_eviction_recovery_observe_and_export_preserve_completed_records(bool inProcess)
     {
-        await using var client = new ScenarioStdioClient();
+        await using var client = new ScenarioStdioClient(inProcess ? new FittingRpcServer(new(Shared.Data)) : null);
         var id = Session(await client.Query("scenario.open", Input));
         var opId = Op();
         var apply = Result(await client.Query("scenario.apply",

@@ -95,6 +95,8 @@ internal sealed class ScenarioStdioClient : IAsyncDisposable
     {
         public override System.Text.Encoding Encoding => System.Text.Encoding.UTF8;
         public override void WriteLine(string? value) => channel.TryWrite(value!);
+        // The channel exposes the line before Flush returns, as a pipe can; widen that delivery window.
+        public override void Flush() => Thread.Sleep(10);
         protected override void Dispose(bool disposing) { channel.TryComplete(); base.Dispose(disposing); }
     }
 }

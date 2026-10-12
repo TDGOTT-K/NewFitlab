@@ -51,15 +51,22 @@ public sealed class FittingRpcServer
         var delivered = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         try
         {
-            var reply = await ProcessLineValueAsync(line, delivered.Task).ConfigureAwait(false);
+            Task<string?> response;
+            // Admission and delivery completion share a gate: a client can read the flushed line
+            // before Flush returns, but its next operation must see the completed delivery slot.
+            // Only synchronous admission holds the gate; worker execution and close waits do not.
+            lock (outputGate) response = ProcessLineValueAsync(line, delivered.Task);
+            var reply = await response.ConfigureAwait(false);
             if (reply is null) return;
             lock (outputGate)
             {
                 output.WriteLine(reply);
                 output.Flush();
+                // Close may now proceed; it still needs this gate to publish after this response.
+                delivered.SetResult();
             }
         }
-        finally { delivered.SetResult(); }
+        finally { delivered.TrySetResult(); }
     }
 
     private async Task<string?> ProcessLineValueAsync(string line, Task delivered)
