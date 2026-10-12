@@ -47,6 +47,9 @@ public sealed class TargetingApi
     private EcmApi? ecm;
     private FittedApi fitted = null!;
     internal StationApi? Station { get; set; }
+    internal ITableView<AcquisitionTimer>? Acquisitions { get; set; }
+    public AcquisitionTimer Pending(EntityId ship) => Acquisitions is null
+        ? new(default, EntityId.None) : Acquisitions.Read(ship);
 
     internal TargetingApi(CombatDefinition definition, ITableView<LockRow> rows)
     {
@@ -100,13 +103,14 @@ internal sealed partial class TargetingModule(CombatDefinition definition) : ISi
         rows = context.CreateTable(new LockCodec());
         for (var i = 0; i < definition.BodyCount; i++)
             rows.Write(definition.BodyEntity(i), LockRow.From(definition.Body(i).LockedTargets));
-        if (definition.StationLifecycle)
+        if (definition.StationLifecycle || definition.ScriptControls)
         {
-            acquisitions = context.CreateTable(new AcquisitionCodec());
+            acquisitions = context.CreateTable(new AcquisitionCodec(definition.ScriptControls));
             for (var i = 0; i < definition.Ships.Length; i++)
                 acquisitions.Write(definition.Ship(i), new(default, EntityId.None));
         }
         api = new TargetingApi(definition, rows.View);
+        if (definition.ScriptControls) api.Acquisitions = acquisitions!.View;
         context.Publish(api);
     }
 
@@ -130,21 +134,44 @@ internal sealed partial class TargetingModule(CombatDefinition definition) : ISi
     {
         var ship = item.Data.Entity;
         var target = definition.Ship((int)item.Data.Token);
+        if (definition.ScriptControls && item.Data.Code == 3)
+        {
+            if (acquisitions!.Read(ship).Target == target) CancelAcquisition(ship, context);
+            rows.Write(ship, rows.Read(ship).Without(target.Index));
+            context.Emit((int)EveEvent.CommandAccepted, ship, target, EntityId.None, 0);
+            return;
+        }
         var allowed = defense.InSpace(ship) && defense.InSpace(target)
-            && !api.Station!.Invulnerable(target, context.TimeUs)
+            && (api.Station is null || !api.Station.Invulnerable(target, context.TimeUs))
             && space.Distance(ship, target) <= fitted.LockRange(ship);
+        if (definition.ScriptControls)
+        {
+            var failure = api.Failure(ship, target, context.TimeUs);
+            allowed &= failure is EveReason.None or EveReason.TargetNotLocked;
+            if (item.Data.Code == 1 && acquisitions!.Read(ship).Target is { Index: >= 0 } pending
+                && pending != target) allowed = false;
+        }
         if (item.Data.Code == 2)
         {
             acquisitions!.Write(ship, new(default, EntityId.None));
-            if (allowed) rows.Write(ship, rows.Read(ship).With(target.Index));
+            if (allowed)
+            {
+                rows.Write(ship, rows.Read(ship).With(target.Index));
+                if (definition.ScriptControls)
+                    context.Emit((int)ProjectionFact.LockCompleted, ship, target, EntityId.None, 0);
+            }
             return;
         }
         context.Emit((int)(allowed ? EveEvent.CommandAccepted : EveEvent.CommandRejected),
             ship, target, EntityId.None, 0);
         if (!allowed) return;
-        stationCommands!.EndProtection(ship);
+        stationCommands?.EndProtection(ship);
+        if (definition.ScriptControls && (rows.Read(ship).Contains(target.Index)
+            || acquisitions!.Read(ship).Target == target)) return;
         var duration = checked((long)Math.Ceiling(fitted.LockDurationSeconds(ship, target) * 1_000_000));
         ScheduleAcquisition(ship, target, checked(context.TimeUs + duration), item.Data.Token, context);
+        if (definition.ScriptControls)
+            context.Emit((int)ProjectionFact.LockStarted, ship, target, EntityId.None, duration);
     }
     public void Apply(in DeferredCommand command, ModuleContext context)
     {

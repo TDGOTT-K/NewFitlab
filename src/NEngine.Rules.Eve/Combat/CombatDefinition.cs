@@ -29,7 +29,7 @@ public sealed class CombatDefinition
     internal CombatDefinition(ulong seed, ShipDefinition[] ships, ShipDefinition[] bodies, int[] shipEntities,
         int[] droneEntities, FittedModule[] modules, int missileCapacity, DroneDefinition[] drones,
         bool destructionLifecycle = false, bool reloadLifecycle = false, bool stationLifecycle = false,
-        bool replayProjection = false)
+        bool replayProjection = false, bool scriptControls = false)
     {
         Seed = seed;
         this.ships = ships;
@@ -49,6 +49,7 @@ public sealed class CombatDefinition
         ReloadLifecycle = reloadLifecycle;
         StationLifecycle = stationLifecycle;
         ReplayProjection = replayProjection;
+        ScriptControls = scriptControls;
     }
 
     public ulong Seed { get; }
@@ -62,6 +63,7 @@ public sealed class CombatDefinition
     public bool ReloadLifecycle { get; }
     public bool StationLifecycle { get; }
     public bool ReplayProjection { get; }
+    public bool ScriptControls { get; }
     public EntityId Ship(int ordinal) => new(shipEntities[ordinal], 0);
     public EntityId Drone(int ordinal) => new(droneEntities[ordinal], 0);
     public EntityId Module(int ordinal) => new(bodies.Length + ordinal, 0);

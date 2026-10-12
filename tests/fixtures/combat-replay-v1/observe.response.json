@@ -2,8 +2,17 @@
   "owner": "red",
   "tick": 2,
   "revision": 2,
-  "observation": null,
-  "memory": null,
+  "observation": {
+    "time": 2,
+    "owner": "red",
+    "ships": [{
+      "id": "r1", "name": "Rifter", "owner": "red", "index": 0, "state": "alive",
+      "pos": {"x": 0, "y": 0, "z": 0}, "vel": {"x": 0, "y": 0, "z": 0},
+      "hp": [562.5, 562.5, 437.5], "cap": 312.5,
+      "maneuver": {"action": "stop", "target": null}, "locks": [], "locking": [], "modules": []
+    }]
+  },
+  "memory": "{}",
   "entities": [
     {
       "id": "r1",
@@ -45,8 +54,5 @@
       "cur": {}
     }
   ],
-  "unsupported": [
-    "scripts.observation",
-    "scripts.memory"
-  ]
+  "unsupported": []
 }

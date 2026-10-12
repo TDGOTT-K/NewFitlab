@@ -4,7 +4,7 @@ using Microsoft.ClearScript.V8;
 
 namespace NEngine.Scripting;
 
-// One engine constructor creates one runtime/isolate. This is a benchmark seam, not the C10 game API.
+// One engine constructor creates one runtime/isolate; both benchmark and scenario adapters share its watchdog.
 internal sealed class ScriptOwner : IDisposable
 {
     private readonly V8ScriptEngine _engine;
@@ -16,7 +16,8 @@ internal sealed class ScriptOwner : IDisposable
     private bool _initialized;
     private long _started;
 
-    internal ScriptOwner(string module, ScriptParameters parameters)
+    internal ScriptOwner(string module, ScriptParameters parameters,
+        string invoke = "loop();", string serialize = "JSON.stringify(memory)")
     {
         _parameters = parameters;
         _module = module;
@@ -38,17 +39,19 @@ internal sealed class ScriptOwner : IDisposable
         };
         _engine.AddHostObject("__clock", new Func<double>(GetUsed));
         _engine.Execute("((clock) => { globalThis.getUsed = () => clock(); })(__clock); delete __clock;");
-        _invoke = _engine.Compile("loop();");
-        _serialize = _engine.Compile("JSON.stringify(memory)");
+        _invoke = _engine.Compile(invoke);
+        _serialize = _engine.Compile(serialize);
         _watchdog = new TickWatchdog(_engine.Interrupt);
     }
 
     internal double GetUsed() => Stopwatch.GetElapsedTime(_started).TotalMilliseconds * _parameters.Speed;
 
+    internal void Prepare(string source) => _engine.Execute(source);
+
     internal ScriptTick Tick() => Tick(_parameters.TickLimitMs);
 
     // Explicit quota for benchmark warm-up; normal ticks retain their rules-set quota and accounting.
-    internal ScriptTick Tick(double tickLimitMs)
+    internal ScriptTick Tick(double tickLimitMs, string? prepare = null)
     {
         _engine.CancelInterrupt();
         _started = Stopwatch.GetTimestamp();
@@ -59,6 +62,7 @@ internal sealed class ScriptOwner : IDisposable
         bool timedOut;
         try
         {
+            if (prepare is not null) _engine.Execute(prepare);
             if (!_initialized)
             {
                 _engine.Execute(_module);
@@ -74,7 +78,7 @@ internal sealed class ScriptOwner : IDisposable
         }
         catch (ScriptEngineException exception)
         {
-            // Expected script failures remain visible; the spike does not implement intent/error commit policy.
+            // Adapters implement ordinary exception/Memory policy; resource limits discard the entire result.
             resourceLimited = exception.IsFatal ||
                 exception.Message == "RangeError: Maximum call stack size exceeded";
             error = exception.Message;
