@@ -3,6 +3,7 @@ using System.Text.Json.Nodes;
 using NEngine.Host;
 using NEngine.Host.CombatReplay;
 using NEngine.Host.Fitting;
+using NEngine.Scripting;
 using Xunit;
 
 namespace NEngine.Engine.Tests;
@@ -39,6 +40,29 @@ public sealed class ScenarioScriptTests
     private static JsonNode Node(object value) => JsonNode.Parse(ReplayJson.Bytes(value))!;
     private static JsonNode Result(JsonNode reply)
     { Assert.Null(reply["error"]); return reply["result"]!; }
+
+    [Fact]
+    public void Cpu_fields_use_invariant_numbers_under_comma_decimal_culture()
+    {
+        var previous = System.Globalization.CultureInfo.CurrentCulture;
+        try
+        {
+            var comma = (System.Globalization.CultureInfo)System.Globalization.CultureInfo.InvariantCulture.Clone();
+            comma.NumberFormat.NumberDecimalSeparator = ",";
+            System.Globalization.CultureInfo.CurrentCulture = comma;
+            var bundle = System.Text.Encoding.UTF8.GetString(ReplayJson.Bytes(Bundle(
+                "module.exports.loop=()=>{Memory.bucket=Game.cpu.bucket;Memory.limit=Game.cpu.tickLimit;};")));
+            using var script = new ScenarioScript(bundle, 17, 0.1);
+            const string snapshot = "{\"time\":0,\"owner\":\"red\",\"ships\":[]}";
+            script.Tick(snapshot);
+            var bucket = script.Bucket;
+            var output = JsonNode.Parse(script.Tick(snapshot).Serialized!)!;
+            var memory = JsonNode.Parse(output["memory"]!.GetValue<string>())!;
+            Assert.Equal(bucket, memory["bucket"]!.GetValue<double>());
+            Assert.Equal(Math.Min(100, 20 + bucket), memory["limit"]!.GetValue<double>());
+        }
+        finally { System.Globalization.CultureInfo.CurrentCulture = previous; }
+    }
 
     [Theory]
     [InlineData(false)]

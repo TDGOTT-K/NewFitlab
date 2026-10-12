@@ -16,7 +16,8 @@ internal sealed class ScenarioScript : IDisposable
     internal ScriptTick Tick(string observationJson)
     {
         var quota = Math.Min(100, 20 + Bucket);
-        var prepare = $"__scenario.begin({observationJson}, {Quote(Memory)}, {quota}, {Bucket});";
+        var prepare = FormattableString.Invariant(
+            $"__scenario.begin({observationJson}, {Quote(Memory)}, {quota}, {Bucket});");
         var result = runtime.Tick(quota, prepare);
         Bucket = Math.Clamp(Bucket + 20 - result.UsedMs, 0, 10000);
         return result;
