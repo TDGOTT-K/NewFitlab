@@ -1,3 +1,4 @@
+using NEngine.Dogma.Fit;
 using NEngine.Host.CombatReplay;
 using NEngine.Kernel.Attributes;
 using NEngine.Kernel.Determinism;
@@ -87,8 +88,10 @@ public sealed class CombatReplayMagnitudeTests
         var input = CombatReplaySessionTests.Webs();
         var source = input.Ships[0] with { Fit = CombatReplaySessionTests.Fit(
             "[Arbitrator, disrupt]\n\nTracking Disruptor II\n", true) };
-        var target = input.Ships[2] with { Fit = CombatReplaySessionTests.Fit(
-            "[Rifter, gun]\nTracking Enhancer II\n\n200mm AutoCannon II, EMP S\n", true) };
+        var targetFit = CombatReplaySessionTests.Fit(
+            "[Rifter, gun]\nTracking Enhancer II\n\n200mm AutoCannon II, EMP S\n");
+        var target = input.Ships[2] with { Fit = targetFit with { Modules = targetFit.Modules
+            .Select(m => m.Rack == Rack.High ? m with { State = ModuleState.Active } : m).ToArray() } };
         var session = CombatReplaySession.Open(Shared.Data, input with { Ships = [source, target] });
         var magnitude = Assert.Single(session.InitialFrame.ActiveEffects).Magnitude;
         Assert.True(magnitude["tracking"] < 0);
