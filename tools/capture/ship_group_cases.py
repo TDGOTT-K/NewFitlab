@@ -1,10 +1,12 @@
-"""Bounded #160/#163 S4 inputs and full pinned category-6 audit; unchanged captures supply answers.
+"""Bounded S4 inputs and full pinned category-6 audit; unchanged captures supply answers.
 
 Audit: ./ne.ps1 check --json .cache/check.json, then this script --audit .cache/check.json.
 Generate: this script --inputs. Capture only the printed IDs with both capture.py scripts,
 using --warp-speed --cargo-capacity --lock-times. Validate: --validate --legacy-raw <raw capture>.
 For #163 the default supported batch is 1022,1305,4902,5087; --group selects diagnostic probes too.
-963 has subsystem-count drift; 1538/4594 have disputed advancedCapitalAgility. See issue evidence.
+963 retains subsystem-count drift. #237 settled the 1538/4594 advancedCapitalAgility representation.
+#468 adds one complete paired 4594 representative; existing lancer passes exclude Pyfa total damage.
+The audit counts complete pairs, not every passing group; current verdicts remain ne check's authority.
 Confessor needs Pyfa --include-mode and legacy --defense-mode (actual hull-specific Defense Mode).
 """
 import argparse
@@ -50,6 +52,7 @@ BATCHES = {160: FITS, 163: (
                                      "Covert Ops Cloaking Device II"), {"med:0": "active"}),
 )}
 SUPPORTED_163 = (1022, 1305, 4902, 5087)
+BATCHES[468] = tuple(f for f in BATCHES[163] if f[0] == 4594)
 
 
 def read(path):
@@ -147,10 +150,7 @@ def validate(sde, raw, fits):
                 raise ValueError(f"{source}/{name}: incomplete or incorrect provenance")
             if source == "legacy" and gen["sourceSha256"] != read(ROOT / "data/source-lock.json")["sha256"]:
                 raise ValueError(f"{source}/{name}: wrong SDE fingerprint")
-            if group in (1538, 4594):
-                other = read(ROOT / f"cases/ref/{'legacy' if source == 'pyfa' else 'pyfa'}/{name}.json")
-                if ref["items"]["ship"]["874"] != other["items"]["ship"]["874"]:
-                    raise ValueError(f"{name}: disputed advancedCapitalAgility; not supported paired coverage")
+            # Keep raw carrier874 differences; ne check applies the already-landed #237 decision.
             if modules and group not in (513, 902, 1022) and (stats["cpu.used"] <= 0 or stats["pg.used"] <= 0):
                 raise ValueError(f"{source}/{name}: ordinary modules have no resource use")
             # Freighter-compatible expanders use no CPU/PG; their ordinary cargo modification is nonzero.
@@ -192,7 +192,7 @@ def main():
     parser.add_argument("--batch", type=int, choices=tuple(BATCHES), default=160)
     parser.add_argument("--group", type=int, action="append", help="Select candidates; repeat for supported batch")
     args = parser.parse_args()
-    selected = args.group or (SUPPORTED_163 if args.batch == 163 else tuple(f[0] for f in FITS))
+    selected = args.group or (SUPPORTED_163 if args.batch == 163 else tuple(f[0] for f in BATCHES[args.batch]))
     fits = tuple(f for f in BATCHES[args.batch] if f[0] in selected)
     if args.group and set(args.group) != {f[0] for f in fits}:
         parser.error("group is not a candidate in this batch")
