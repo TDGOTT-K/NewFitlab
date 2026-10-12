@@ -49,6 +49,7 @@ public static class FitCompiler
                 if (SpecialEffects.Ignored.Contains(te.EffectId) || !data.TryGetEffect(te.EffectId, out var effect))
                     continue;
                 if (!Targets.EffectLive(effect, item)) continue;
+                if (!FitSkills.Applies(data, items[FitItems.Hull], item, te.EffectId)) continue;
                 var sink = new EdgeSink(edges, items, item.Index, te.EffectId);
                 if (SpecialEffects.Handlers.TryGetValue(te.EffectId, out var handler))
                 {

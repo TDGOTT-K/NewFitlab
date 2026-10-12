@@ -8,6 +8,25 @@ namespace NEngine.Engine.Tests;
 public sealed class ZeroSkillTests
 {
     [Theory]
+    [InlineData(0, 2)]
+    [InlineData(5, 7)]
+    public void StructureSkillsKeepOnlyNativeEffectsAndTheirScaling(int level, int maxTargets)
+    {
+        var skills = new SkillProfile(new Dictionary<int, int>(), level);
+        var input = Eft.Parse(Shared.Data, "[Astrahus, structure skills]", skills).Fit!;
+        var fit = FitCompiler.Compile(Shared.Data, input);
+        var targetSkill = Assert.Single(fit.Items, i => i.Kind == ItemKind.Skill && i.TypeId == 3429);
+        Assert.Contains(fit.Edges, e => e.EffectId == 213 && e.Source == new ItemAttribute(targetSkill.Index, 280)
+            && e.Target == new ItemAttribute(targetSkill.Index, 311));
+        Assert.All(fit.Edges.Where(e => fit.Items[e.SourceItem].Kind == ItemKind.Skill), e =>
+            Assert.Contains(e.EffectId, new[] { 213, 214, 152, 225, 208, 6396, 6400, 6401, 6679 }));
+        var result = fit.Evaluate();
+        Assert.Empty(result.Issues);
+        Assert.Equal(maxTargets, result.Stats["lock.max_targets"]);
+        Assert.Equal(0, result.Items["char"][352]);
+    }
+
+    [Theory]
     [InlineData("ishkur", 3328)]
     [InlineData("rifter", 3329)]
     public void ZeroSkillRetainsTheSameScalingEdgesAndDirectWarnings(string hull, int skillId)

@@ -83,6 +83,7 @@ def _parse_fit(case, sde=DEFAULT_SDE):
     from eos.const import FittingModuleState, FittingSlot
     from eos.saveddata.booster import Booster
     from eos.saveddata.character import Character
+    from eos.saveddata.citadel import Citadel
     from eos.saveddata.cargo import Cargo
     from eos.saveddata.drone import Drone
     from eos.saveddata.fighter import Fighter
@@ -109,7 +110,9 @@ def _parse_fit(case, sde=DEFAULT_SDE):
             category=result.category, attributes=dict(result.attributes))
         return result
 
-    fit = Fit(Ship(item(header[1])), header[2])
+    hull = item(header[1])
+    # Native v2.68.0 service/fit.py uses Citadel for category65, without altering the item or its effects.
+    fit = Fit(Citadel(hull) if hull.category.name == "Structure" else Ship(hull), header[2])
     if case["skills"] == "all5":
         fit.character = Character.getAll5()
     else:
@@ -221,10 +224,8 @@ def _parse_fit(case, sde=DEFAULT_SDE):
         raise ValueError(f"Unresolved droneActive paths: {sorted(unused)}")
     return fit, paths, input_types, fighter_amounts
 
-
 def parse_fit(case, sde=DEFAULT_SDE):
     return finish_fit(*_parse_fit(case, sde))
-
 def export_attrs(values, ids):
     # ModifiedAttributeDict.__iter__ includes original and modified, but misses intermediary keys.
     names = set(values) | set(values._ModifiedAttributeDict__intermediary)
@@ -394,7 +395,6 @@ def main():
     log.close()
     print(f"成功数={success} 失败数={failed} 有 dataMismatch 的案例数={different}", flush=True)
     return 1 if failed else 0
-
 
 if __name__ == "__main__":
     sys.exit(main())
