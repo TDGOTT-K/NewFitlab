@@ -7,7 +7,9 @@ using NEngine.Rules.Eve.Combat.Admission;
 namespace NEngine.Host.CombatReplay;
 
 internal sealed record ScenarioSetup(CombatSession Combat, ScenarioInput Input,
-    IReadOnlyDictionary<string, CompiledFit> Fits, IReadOnlyList<MechanismDiagnostic> Degraded,
+    IReadOnlyDictionary<string, CompiledFit> Fits,
+    IReadOnlyDictionary<string, IReadOnlyDictionary<int, double>> Baselines,
+    IReadOnlyList<MechanismDiagnostic> Degraded,
     ReplayInitialState InitialState, string? SetupSourceHash, IReadOnlyList<CombatShipInput> Bodies);
 
 internal static class ScenarioAdmission
@@ -32,6 +34,7 @@ internal static class ScenarioAdmission
         var requestedInput = input with { Setup = null, Ships = ships.Select(s => s.Ship).ToArray() };
         var ids = new HashSet<string>(StringComparer.Ordinal);
         var fits = new Dictionary<string, CompiledFit>(StringComparer.Ordinal);
+        var baselines = new Dictionary<string, IReadOnlyDictionary<int, double>>(StringComparer.Ordinal);
         var degraded = new List<MechanismDiagnostic>();
         var evaluator = new FitEvaluator(new(data));
         foreach (var ship in ships)
@@ -66,6 +69,7 @@ internal static class ScenarioAdmission
             if (ship.State.Locks.Count > result.Stats["lock.max_targets"])
                 throw new ScenarioFault("INVALID_INPUT", ship.Id + "/locks", "Ship lock limit exceeded");
             fits.Add(ship.Id, fit);
+            baselines.Add(ship.Id, ScenarioBaseline.Evaluate(data, raw));
         }
         var bodies = new List<CombatShipInput>();
         foreach (var ship in ships)
@@ -111,7 +115,8 @@ internal static class ScenarioAdmission
             Supplies = ScenarioSupplies.Normalize(s, fits[s.Id]),
         }).ToArray());
         return new(admitted.Value ?? throw new ScenarioFault("INVALID_INPUT", admitted.Location,
-            admitted.Error), requestedInput, fits, degraded.AsReadOnly(), normalized, setupSourceHash, bodies);
+            admitted.Error), requestedInput, fits, baselines, degraded.AsReadOnly(), normalized,
+            setupSourceHash, bodies);
     }
 
     internal static readonly int[] HullRoots = [37, 70, 4, 162, 76, 564, 552, 104, 482, 55, 479, 263, 265, 9,
