@@ -48,8 +48,7 @@ public static partial class StaticEffectCoverage
                 + "falloff, resistance, immunity, payment and lifecycle remain unimplemented runtime";
             return EffectCoverageStatus.NoStaticAttributeEffect;
         }
-        // #169: all 35 bearers, real source dispatch and nine genuine paired controls,
-        // including both source-bound Abyssal families. The Target write still needs C7.
+        // #169: 35 bearers, nine source pairs including both bound Abyssal families; Target write still needs C7.
         if (effect.EffectId == 39)
         {
             reason = "SDE 3503375 warpDisrupt has only targetID ItemModifier 105 -> 104 (ModAdd); "
@@ -82,6 +81,7 @@ public static partial class StaticEffectCoverage
         }
         if (effect.EffectId == 6422) return SensorDampStaticCoverage(out reason);
         if (effect.EffectId == 6423) return GuidanceDisruptorStaticCoverage(out reason);
+        if (effect.EffectId == 6424) return TrackingDisruptorStaticCoverage(out reason);
         if (effect.EffectId == 6425) return TargetPainterStaticCoverage(out reason);
         foreach (var modifier in data.Modifiers(effect))
         {

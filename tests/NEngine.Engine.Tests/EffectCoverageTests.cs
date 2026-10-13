@@ -8,6 +8,34 @@ namespace NEngine.Engine.Tests;
 public sealed class EffectCoverageTests
 {
     [Fact]
+    public void TrackingDisruptorRetainsPublishedAndUnpublishedBearersWithoutExpandingRuntime()
+    {
+        var effect = Shared.Data.Effect(6424);
+        Assert.Equal((EffectCategory.Target, true, 6, 73, 54, 2044, 2113),
+            (effect.Category, effect.IsOffensive, effect.DischargeAttributeId, effect.DurationAttributeId,
+                effect.RangeAttributeId, effect.FalloffAttributeId, effect.ResistanceAttributeId));
+        Assert.True(Shared.Data.Modifiers(effect).IsEmpty);
+        var entry = Assert.Single(EffectCoverage.Generate(Shared.Data), e => e.EffectId == 6424);
+        Assert.Equal((EffectCoverageCategory.Runtime, EffectCoverageStatus.NoStaticAttributeEffect),
+            (entry.Category, entry.Status));
+        Assert.Equal(new[] { 2108, 2109, 5319, 5320, 5322, 22933 }, entry.TypeIds);
+        var bearers = Shared.Data.Types.ToArray().Where(t => Shared.Data.TypeEffects(t).ToArray()
+            .Any(e => e.EffectId == 6424)).ToArray();
+        Assert.Equal(new[] { 2108, 2109, 5319, 5320, 5322, 22933, 32416, 32417 }, bearers.Select(t => t.TypeId));
+        foreach (var type in bearers)
+        {
+            Assert.Equal((7, 291, type.TypeId < 32416), (type.CategoryId, type.GroupId, type.Published));
+            Assert.True(Assert.Single(Shared.Data.TypeEffects(type).ToArray(), e => e.EffectId == 6424).IsDefault);
+        }
+        Assert.Contains("source-only no-static at medium confidence", entry.Reason);
+        Assert.Contains("combat-tracking-disruption", entry.Reason);
+        Assert.Contains("outside that captured runtime boundary", entry.Reason);
+        foreach (var id in new[] { 3599, 3600, 3686, 5754 })
+            Assert.Equal(EffectCoverageCategory.Generic,
+                EffectCoverage.Classify(Shared.Data, Shared.Data.Effect(id), out _));
+    }
+
+    [Fact]
     public void SensorDampEntityRetainsAllBearersWithoutClaimingRecipientSupport()
     {
         var effect = Shared.Data.Effect(6693);
