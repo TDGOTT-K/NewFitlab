@@ -1,7 +1,7 @@
 namespace NEngine.Mcp;
 
-/// <summary>Placeholder boundary only. No MCP protocol server or product tools are advertised.</summary>
+/// <summary>MCP transport capabilities exposed by the stdio server.</summary>
 public static class Capabilities
 {
-    public static bool ProductToolsAvailable => false;
+    public static bool ProductToolsAvailable => true;
 }
