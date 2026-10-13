@@ -25,7 +25,7 @@ internal static class ScenarioAdmission
         var teams = input.Teams.Select(t => t.Id).ToHashSet(StringComparer.Ordinal);
         if (teams.Count != input.Teams.Count || teams.Contains(""))
             throw new ScenarioFault("INVALID_INPUT", "teams");
-        if (input.Scripts is { Count: > 0 } && input.Ships.GroupBy(s => (s.Team, s.Name)).Any(g => g.Count() > 1))
+        if (!HasUniqueShipNames(input.Ships))
             throw new ScenarioFault("INVALID_INPUT", "ships/name", "Live names must be unique per owner");
         foreach (var command in input.Commands ?? [])
             if (command.Tick < 1 || command.Tick > input.DurationSeconds || !teams.Contains(command.Owner))
@@ -121,6 +121,8 @@ internal static class ScenarioAdmission
     internal static readonly int[] HullRoots = [37, 70, 4, 162, 76, 564, 552, 104, 482, 55, 479, 263, 265, 9,
         271, 272, 273, 274, 267, 268, 269, 270, 113, 111, 109, 110, 2045, 872, 2253, 2112, 2113, 2114, 2115,
         2116, 854, 208, 209, 210, 211, 192];
+    internal static bool HasUniqueShipNames(IEnumerable<ScenarioShip> ships) =>
+        !ships.GroupBy(s => (s.Team, s.Name)).Any(g => g.Count() > 1);
     private static bool Fraction(double v) => double.IsFinite(v) && v is >= 0 and <= 1;
     private static bool Finite(Vec3 v) => double.IsFinite(v.X) && double.IsFinite(v.Y) && double.IsFinite(v.Z);
 }

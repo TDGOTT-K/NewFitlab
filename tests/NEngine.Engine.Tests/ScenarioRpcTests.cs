@@ -30,7 +30,7 @@ public sealed class ScenarioRpcTests
     {
         await using var client = new ScenarioStdioClient(inProcess ? new FittingRpcServer(new(Shared.Data)) : null);
         var input = Input; var fit = input["ships"]![0]!["fit"]!;
-        var target = input["ships"]![0]!.DeepClone(); target["id"] = "target";
+        var target = input["ships"]![0]!.DeepClone(); target["id"] = "target"; target["name"] = "Target";
         fit["hullTypeId"] = 626;
         fit["modules"] = JsonNode.Parse($$"""[{"rack":"low","index":0,"typeId":1183,"state":"{{state}}"}]""");
         fit["drones"] = JsonNode.Parse("""[{"index":0,"typeId":2456,"count":1,"active":1}]""");
@@ -126,7 +126,10 @@ public sealed class ScenarioRpcTests
         var input = Input; input["durationSeconds"] = 3600;
         var ship = input["ships"]![0]!.DeepClone();
         for (var i = 1; i < 100; i++)
-        { var copy = ship.DeepClone(); copy["id"] = "r" + (i + 1); input["ships"]!.AsArray().Add(copy); }
+        {
+            var copy = ship.DeepClone(); copy["id"] = "r" + (i + 1); copy["name"] = "Rifter " + (i + 1);
+            input["ships"]!.AsArray().Add(copy);
+        }
         var id = Session(await client.Query("scenario.open", input));
         var other = Session(await client.Query("scenario.open", Input));
         Result(await client.Query("fit.evaluate", Fit)); // Warm reader-thread evaluation.

@@ -17,6 +17,8 @@ public sealed partial class CombatReplaySession
             if (!scripts.CanIntroduceOwner(owner, pendingScripts))
                 return Fail<ApplyResult>(opId, "INVALID_INPUT", "source",
                     $"At most {ScenarioScripts.SupportedOwnerLimit} owners");
+            if (!ScenarioAdmission.HasUniqueShipNames(input.Ships))
+                return Fail<ApplyResult>(opId, "INVALID_INPUT", "ships/name");
             try { ScenarioScripts.ValidateSource(source, "source"); }
             catch (ScenarioFault fault) { Cache(opId, fault); throw; }
             var bundle = new Dictionary<string, string>(source, StringComparer.Ordinal);
