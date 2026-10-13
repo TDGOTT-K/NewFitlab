@@ -1031,6 +1031,20 @@ C1 的单船打靶、双船对射、维修对抗已有真实旧引擎参考，�
 C11 读取现有基准输出 `scenario=mixed ships=100` 的单项结果验收，范围限定为该 100 舰场景。
 整套基准的 CI 守卫作为仓库准入继续独立执行，既有场景、阈值和失败条件保持不变。
 
+C10 满负载墙钟切片（#507）由 `./ne.ps1 script-bench`（也属于 `ci`）验收：
+`scenario_tick_10x20` 与 `scenario_tick_9x20_plus_100` 直接执行真实 `CombatReplaySession.Step`，
+默认规则集的 8 workers / limit 20 / burstLimit 100 / initialBucket 0 不变。
+100 艘 All V Dominix 分成 50 对互锁舰船、10 个所有者，每舰六门轨道炮和一个装甲维修器；
+沿用现有基准 EFT，仅把使周期不能以整数微秒准入的 Magnetic Field Stabilizer II 换成 Capacitor Power Relay II。
+10 tick 固定预热后，各保留 30 个满负载 tick，不丢弃样本、不延长预热、不重试至通过。
+基础负载十个所有者均消费 20；突发负载九个消费 20，另一个每二十 tick 消费 100，
+期间只用正常空闲 tick 充桶，不注入 bucket、不改配额；充桶 tick 同样受 1 s / 800 ms 门槛约束。
+脚本复用 CpuCalibration 数值工作负载及生产 ScenarioScript/TickWatchdog；打满配额的超时按原语义
+丢弃意图和 Memory，世界仍完成 tick。输出分别报告 script（含观察/结果处理）、kernel（World.AdvanceTo）
+和完整 step 墙钟（含命令合并、投影、哈希、录制），每个 tick ≤1000 ms、script ≤800 ms 才通过。
+open 的配装准入、校准及 isolate 构造不计入 tick；现有内核零分配、战斗和脚本基准门槛继续独立执行。
+此切片只完成满负载墙钟标志，不宣称两机校准、MCP 或脚本替换/预算标志完成。
+
 R1(1) 按[用户批准的边界](https://github.com/TDGOTT-K/NewFitlab/issues/355#issuecomment-6112949144)
 逐案例记账；替代配装的 smoke 回放不计入原案例通过。原始案例、参考和 `ne check` 门槛不变。
 以下为固定 C1–C8 清单；公开通过项保留原 EFT、显式初始状态和命令意图，排除项仍走原引擎回归。

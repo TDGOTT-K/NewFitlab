@@ -41,4 +41,6 @@ if (Environment.ProcessorCount < 8)
     Console.Error.WriteLine("The 8-worker reference gate must not run on a machine with fewer than 8 logical CPUs.");
     return 2;
 }
-return EngineBench.Run(speed);
+var engineResult = EngineBench.Run(speed);
+var scenarioResult = ScenarioTickBench.Run();
+return engineResult == 0 && scenarioResult == 0 ? 0 : 1;

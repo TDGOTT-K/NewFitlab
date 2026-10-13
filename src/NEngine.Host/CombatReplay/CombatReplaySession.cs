@@ -44,6 +44,8 @@ public sealed partial class CombatReplaySession
     private JsonElement replayHeader;
 
     private sealed record PendingReplacement(string Owner, string BundleHash, long Reserved);
+    // Benchmark observer only; timings never enter frames, hashes, recording or quota accounting.
+    internal Action<double, double>? MeasureTick { get; set; }
 
     private CombatReplaySession(ScenarioSetup setup, CombatRuleSet rules, bool executeScripts = false)
     {
@@ -196,7 +198,9 @@ public sealed partial class CombatReplaySession
                     scripts.Activate(replacement.Key, replacement.Value);
                     activatedReplacements++;
                 }
+                var scriptStart = MeasureTick is null ? 0 : Stopwatch.GetTimestamp();
                 var scripted = scripts.Run(frames[^1]);
+                var scriptMs = MeasureTick is null ? 0 : Stopwatch.GetElapsedTime(scriptStart).TotalMilliseconds;
                 var scheduled = input.Commands?.Where(c => c.Tick == tick) ?? [];
                 // Same-owner input retains its input order; manual commands follow it.
                 foreach (var owner in input.Teams.Select(t => t.Id).Order(StringComparer.Ordinal))
@@ -209,7 +213,9 @@ public sealed partial class CombatReplaySession
                         commands.Add(new(commandSequence++, owner, "manual", commands.Count, command.Command));
                 }
                 foreach (var command in commands) runtime.Submit(command);
+                var kernelStart = MeasureTick is null ? 0 : Stopwatch.GetTimestamp();
                 runtime.World.AdvanceTo(tick * CombatRuleSet.TickUs);
+                var kernelMs = MeasureTick is null ? 0 : Stopwatch.GetElapsedTime(kernelStart).TotalMilliseconds;
                 var outcomes = runtime.DrainCommands();
                 var frame = projection.Frame(tick, runtime.Kernel.DrainEvents(), commands, outcomes.Rejections);
                 var replaced = replacements.Select(r => new ScriptReplacement(r.Owner, r.BundleHash)).ToArray();
@@ -228,6 +234,7 @@ public sealed partial class CombatReplaySession
                     frames.Add(frame); records.Add(record);
                     exhausted = recordBytes >= RuleSet.RecordBudgetBytes;
                 }
+                MeasureTick?.Invoke(scriptMs, kernelMs);
                 if (exhausted) { stop = "RECORD_BUDGET"; break; }
                 if (Volatile.Read(ref canceled) != 0 || cancellationToken.IsCancellationRequested)
                 { stop = "CANCELED"; break; }

@@ -11,4 +11,7 @@
     <ProjectReference Include="../NEngine.Rules.Sample/NEngine.Rules.Sample.csproj" />
     <ProjectReference Include="../NEngine.Scripting/NEngine.Scripting.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="NEngine.ScriptBench" />
+  </ItemGroup>
 </Project>
