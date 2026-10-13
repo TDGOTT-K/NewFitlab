@@ -28,16 +28,16 @@
       "expectedRevision": 2,
       "owner": "red",
       "source": {
-        "main.js": ""
+        "main.js": "bad("
       }
     },
     "error": {
-      "code": -32004,
-      "message": "UNSUPPORTED_MECHANISM",
+      "code": -32602,
+      "message": "INVALID_INPUT",
       "data": {
-        "code": "UNSUPPORTED_MECHANISM",
+        "code": "INVALID_INPUT",
         "path": "source",
-        "message": "UNSUPPORTED_MECHANISM: source",
+        "message": "INVALID_INPUT: source",
         "details": null
       }
     }

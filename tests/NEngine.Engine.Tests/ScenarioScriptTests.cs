@@ -9,7 +9,7 @@ using Xunit;
 namespace NEngine.Engine.Tests;
 
 [Collection(typeof(ScriptTimingCollection))]
-public sealed class ScenarioScriptTests
+public sealed partial class ScenarioScriptTests
 {
     private const string Example = """
         const nearest = require('./nearest');
@@ -279,8 +279,10 @@ public sealed class ScenarioScriptTests
         var session = CombatReplaySession.Open(Shared.Data, input);
         var bytes = session.RecordBytes; await session.CloseAsync();
         Assert.True(bytes > 200000);
+        var baseline = CombatReplaySession.Open(Shared.Data, Input("module.exports.loop=()=>{};"));
+        var budget = baseline.RecordBytes + 1000; await baseline.CloseAsync();
         await using var client = new ScenarioStdioClient(new FittingRpcServer(new(Shared.Data),
-            new CombatRuleSet(Shared.Data, bytes - 1000)));
+            new CombatRuleSet(Shared.Data, budget)));
         for (var i = 0; i < 5; i++)
             Assert.Equal(-32003, (await client.Query("scenario.open", input))["error"]!["code"]!.GetValue<int>());
         var small = Input("module.exports.loop=()=>{};");
@@ -288,8 +290,9 @@ public sealed class ScenarioScriptTests
         for (var i = 0; i < 4; i++) ids.Add(Result(await client.Query("scenario.open", small))
             ["sessionId"]!.GetValue<string>());
         var replace = await client.Query("scenario.apply", new { sessionId = ids[0], opId = Guid.NewGuid(),
-            expectedRevision = 0, owner = "red", source = Bundle("while(true){}") });
-        Assert.Equal(-32004, replace["error"]!["code"]!.GetValue<int>());
+            expectedRevision = 0, owner = "red",
+            source = Bundle("/*" + new string('x', 100000) + "*/module.exports.loop=()=>{};") });
+        Assert.Equal(-32003, replace["error"]!["code"]!.GetValue<int>());
         Result(await client.Query("scenario.step", new { sessionId = ids[0], opId = Guid.NewGuid(),
             expectedRevision = 0 }));
         foreach (var id in ids) Result(await client.Query("scenario.close", new { sessionId = id }));

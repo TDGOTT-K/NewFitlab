@@ -5,11 +5,12 @@ using System.Text;
 using NEngine.Data;
 using NEngine.Dogma.Fit;
 using NEngine.Rules.Eve.Combat.Admission;
+using NEngine.Scripting;
 
 namespace NEngine.Host.CombatReplay;
 
 /// <summary>Single-writer in-memory combat core. Transport scheduling and replay files belong above it.</summary>
-public sealed class CombatReplaySession
+public sealed partial class CombatReplaySession
 {
     private readonly object gate = new();
     private readonly ReplayWorld runtime;
@@ -19,6 +20,9 @@ public sealed class CombatReplaySession
     private readonly Dictionary<string, object> operations = new(StringComparer.Ordinal);
     private readonly Queue<string> operationOrder = new();
     private readonly List<(string Owner, ReplayCommand Command, long Reserved)> pending = [];
+    private readonly List<PendingReplacement> pendingReplacements = [];
+    private readonly Dictionary<string, ScenarioScript> pendingScripts = new(StringComparer.Ordinal);
+    private Dictionary<string, IReadOnlyDictionary<string, string>> bundles;
     private readonly ScenarioInput input;
     private readonly ScenarioScripts scripts;
     private Dictionary<string, string> observedMemory = new(StringComparer.Ordinal);
@@ -36,7 +40,10 @@ public sealed class CombatReplaySession
     public ReplayFrame InitialFrame => frames[0];
     public JsonElement OriginalInput { get; }
     public ReplayInitialState InitialState { get; }
-    public JsonElement ReplayHeader { get; }
+    public JsonElement ReplayHeader => replayHeader;
+    private JsonElement replayHeader;
+
+    private sealed record PendingReplacement(string Owner, string BundleHash, long Reserved);
     // Benchmark observer only; timings never enter frames, hashes, recording or quota accounting.
     internal Action<double, double>? MeasureTick { get; set; }
 
@@ -49,11 +56,10 @@ public sealed class CombatReplaySession
         scripts = new(input, Manifest, runtime);
         runtime.World.AdvanceTo(0);
         var frame = projection.Frame(0, runtime.Kernel.DrainEvents(), [], []);
-        ReplayHeader = JsonSerializer.SerializeToElement(new { type = "header", manifest = Manifest,
-            ruleSet = rules.Package, input = OriginalInput, initialState = InitialState,
-            bundles = ScenarioScripts.Bundles(input) }, Fitting.FitEvalContract.Json);
+        bundles = new(ScenarioScripts.Bundles(input), StringComparer.Ordinal);
+        replayHeader = Header(bundles);
         // Reserve the maximum footer for v1's bounded duration; preserve this reserve until close/export.
-        recordBytes = ReplayJson.Size(ReplayHeader)
+        recordBytes = ReplayJson.Size(replayHeader)
             + ReplayJson.Size(new { type = "tick", tick = 0, frame, record = (object?)null })
             + ReplayJson.Size(new { type = "footer", ticks = 3600,
                 finalHash = new string('f', 64), completed = false });
@@ -153,15 +159,6 @@ public sealed class CombatReplaySession
         }
     }
 
-    internal ApplyResult ApplySource(string opId, long expectedRevision)
-    {
-        lock (gate)
-        {
-            if (Begin<ApplyResult>(opId, expectedRevision) is { } old) return old;
-            return Fail<ApplyResult>(opId, "UNSUPPORTED_MECHANISM", "source");
-        }
-    }
-
     public StepResult Step(string opId, long expectedRevision, int ticks = 1, int budgetMs = 2000)
         => StepOnWorker(opId, expectedRevision, ticks, budgetMs, CancellationToken.None);
 
@@ -179,12 +176,28 @@ public sealed class CombatReplaySession
         }
         var clock = Stopwatch.StartNew();
         var stop = (string?)null;
+        var activeReplacements = Array.Empty<KeyValuePair<string, ScenarioScript>>();
+        var activatedReplacements = 0;
         try
         {
             for (var i = 0; i < ticks && Tick < input.DurationSeconds; i++)
             {
                 var tick = Tick + 1;
                 var commands = new List<RecordedCommand>();
+                PendingReplacement[] replacements;
+                lock (gate)
+                {
+                    replacements = pendingReplacements.ToArray();
+                    pendingReplacements.Clear();
+                    activeReplacements = pendingScripts.ToArray();
+                    pendingScripts.Clear();
+                }
+                activatedReplacements = 0;
+                foreach (var replacement in activeReplacements)
+                {
+                    scripts.Activate(replacement.Key, replacement.Value);
+                    activatedReplacements++;
+                }
                 var scriptStart = MeasureTick is null ? 0 : Stopwatch.GetTimestamp();
                 var scripted = scripts.Run(frames[^1]);
                 var scriptMs = MeasureTick is null ? 0 : Stopwatch.GetElapsedTime(scriptStart).TotalMilliseconds;
@@ -205,11 +218,14 @@ public sealed class CombatReplaySession
                 var kernelMs = MeasureTick is null ? 0 : Stopwatch.GetElapsedTime(kernelStart).TotalMilliseconds;
                 var outcomes = runtime.DrainCommands();
                 var frame = projection.Frame(tick, runtime.Kernel.DrainEvents(), commands, outcomes.Rejections);
-                var record = new TickRecord(tick, Array.AsReadOnly(commands.ToArray()), scripted.Records, []);
+                var replaced = replacements.Select(r => new ScriptReplacement(r.Owner, r.BundleHash)).ToArray();
+                var record = new TickRecord(tick, Array.AsReadOnly(commands.ToArray()), scripted.Records, replaced);
                 lock (gate)
                 {
                     foreach (var command in pending) recordBytes -= command.Reserved;
                     pending.Clear();
+                    foreach (var replacement in replacements) recordBytes -= replacement.Reserved;
+                    pendingReplacements.Clear();
                     recordBytes += ReplayJson.Size(new { type = "tick", tick, frame, record });
                     if (tick % 300 == 0)
                         recordBytes += ReplayJson.Size(scripts.Checkpoint(tick));
@@ -236,6 +252,8 @@ public sealed class CombatReplaySession
         catch
         {
             // An unexpected engine fault may leave an incomplete boundary: never step this world again.
+            for (var i = activatedReplacements; i < activeReplacements.Length; i++)
+                activeReplacements[i].Value.Dispose();
             lock (gate) faulted = true;
             throw;
         }
@@ -311,6 +329,11 @@ public sealed class CombatReplaySession
         }
     }
 
+    private JsonElement Header(IReadOnlyDictionary<string, IReadOnlyDictionary<string, string>> table)
+        => JsonSerializer.SerializeToElement(new { type = "header", manifest = Manifest,
+            ruleSet = RuleSet.Package, input = OriginalInput, initialState = InitialState,
+            bundles = table }, Fitting.FitEvalContract.Json);
+
     public Task CloseAsync()
     {
         lock (gate)
@@ -323,6 +346,9 @@ public sealed class CombatReplaySession
 
     private void FinishClose()
     {
+        foreach (var script in pendingScripts.Values) script.Dispose();
+        pendingScripts.Clear();
+        pendingReplacements.Clear();
         if (!scriptsDisposed) { scripts.Dispose(); scriptsDisposed = true; }
         closed.TrySetResult();
     }

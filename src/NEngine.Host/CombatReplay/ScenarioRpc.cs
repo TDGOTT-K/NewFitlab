@@ -62,7 +62,7 @@ internal sealed class ScenarioRpc(StaticData data, CombatRuleSet? rules = null)
             throw RpcFault.InvalidParams("Supply owner and exactly one of source or commands.");
         var worker = Find(request.SessionId);
         return worker.Run(_ => request.Source is not null
-            ? worker.Session.ApplySource(request.OpId, request.ExpectedRevision)
+            ? worker.Session.ApplySource(request.OpId, request.ExpectedRevision, request.Owner, request.Source)
             : worker.Session.Apply(request.OpId, request.ExpectedRevision, request.Owner, request.Commands!),
             delivered);
     }

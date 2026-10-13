@@ -10,33 +10,66 @@ internal sealed class ScenarioScripts(ScenarioInput input, ReplayManifest manife
     private readonly Dictionary<string, ScenarioScript> owners = new(StringComparer.Ordinal);
     private readonly Dictionary<string, string> memory = new(StringComparer.Ordinal);
     private readonly SortedDictionary<int, IReadOnlyDictionary<string, string>> checkpoints = [];
+    private double speed;
+    private bool calibrated;
 
     internal static IReadOnlyDictionary<string, IReadOnlyDictionary<string, string>> Bundles(ScenarioInput input)
     {
         var result = new Dictionary<string, IReadOnlyDictionary<string, string>>(StringComparer.Ordinal);
         foreach (var (owner, bundle) in input.Scripts ?? new Dictionary<string, IReadOnlyDictionary<string, string>>())
         {
-            if (!input.Teams.Any(t => t.Id == owner) || bundle is null || !bundle.ContainsKey("main.js")
-                || bundle.Any(m => string.IsNullOrEmpty(m.Key) || m.Value is null || m.Key.StartsWith('/')
-                    || m.Key.Contains('\\') || m.Key.Split('/').Any(p => p is "" or "." or "..")))
+            if (!input.Teams.Any(t => t.Id == owner))
                 throw new ScenarioFault("INVALID_INPUT", "scripts/" + owner);
+            ValidateBundle(bundle, "scripts/" + owner);
             result.TryAdd(ReplayJson.Hash(bundle), bundle);
         }
         if ((input.Scripts?.Count ?? 0) > 10) throw new ScenarioFault("INVALID_INPUT", "scripts", "At most 10 owners");
         return result;
     }
 
+    internal static void ValidateBundle(IReadOnlyDictionary<string, string> bundle, string path,
+        string code = "INVALID_INPUT")
+    {
+        if (bundle is null || !bundle.ContainsKey("main.js")
+            || bundle.Any(m => string.IsNullOrEmpty(m.Key) || m.Value is null || m.Key.StartsWith('/')
+                || m.Key.Contains('\\') || m.Key.Split('/').Any(p => p is "" or "." or "..")))
+            throw new ScenarioFault(code, path);
+    }
+
+    internal static void ValidateSource(IReadOnlyDictionary<string, string> bundle, string path)
+    {
+        ValidateBundle(bundle, path);
+        var json = Encoding.UTF8.GetString(ReplayJson.Bytes(bundle));
+        if (!ScriptBundle.IsValid(json)) throw new ScenarioFault("INVALID_INPUT", path);
+    }
+
     internal void Initialize()
     {
         if (input.Scripts is not { Count: > 0 }) return;
-        var speed = CpuCalibration.ReferenceMs / CpuCalibration.Measure();
+        EnsureCalibration();
         foreach (var (owner, bundle) in input.Scripts.OrderBy(p => p.Key, StringComparer.Ordinal))
         {
-            var seed = System.Security.Cryptography.SHA256.HashData(ReplayJson.Bytes(new { input.Seed, owner }));
-            owners.Add(owner, new(Encoding.UTF8.GetString(ReplayJson.Bytes(bundle)),
-                System.Buffers.Binary.BinaryPrimitives.ReadUInt32LittleEndian(seed), speed));
+            owners.Add(owner, NewScript(owner, bundle));
             memory.Add(owner, "{}");
         }
+    }
+
+    internal ScenarioScript PrepareReplacement(string owner, IReadOnlyDictionary<string, string> bundle)
+    {
+        EnsureCalibration();
+        var json = Encoding.UTF8.GetString(ReplayJson.Bytes(bundle));
+        var seed = System.Security.Cryptography.SHA256.HashData(ReplayJson.Bytes(new { input.Seed, owner }));
+        var replacement = new ScenarioScript(json,
+            System.Buffers.Binary.BinaryPrimitives.ReadUInt32LittleEndian(seed), speed);
+        return replacement;
+    }
+
+    internal void Activate(string owner, ScenarioScript replacement)
+    {
+        if (!memory.ContainsKey(owner)) memory.Add(owner, "{}");
+        replacement.Commit(memory[owner]);
+        if (owners.Remove(owner, out var previous)) previous.Dispose();
+        owners.Add(owner, replacement);
     }
 
     internal object Observation(string owner, ReplayFrame frame)
@@ -65,7 +98,7 @@ internal sealed class ScenarioScripts(ScenarioInput input, ReplayManifest manife
     {
         var records = new List<object>();
         var commands = new Dictionary<string, IReadOnlyList<ReplayCommand>>(StringComparer.Ordinal);
-        var ordered = owners.ToArray();
+        var ordered = owners.OrderBy(pair => pair.Key, StringComparer.Ordinal).ToArray();
         var observations = ordered.Select(pair =>
             Encoding.UTF8.GetString(ReplayJson.Bytes(Observation(pair.Key, frame)))).ToArray();
         var results = new ScriptTick[ordered.Length];
@@ -110,5 +143,20 @@ internal sealed class ScenarioScripts(ScenarioInput input, ReplayManifest manife
         }
         return new { type = "checkpoint", tick, memory = captured };
     }
+
+    private void EnsureCalibration()
+    {
+        if (calibrated) return;
+        speed = CpuCalibration.ReferenceMs / CpuCalibration.Measure();
+        calibrated = true;
+    }
+
+    private ScenarioScript NewScript(string owner, IReadOnlyDictionary<string, string> bundle)
+    {
+        var seed = System.Security.Cryptography.SHA256.HashData(ReplayJson.Bytes(new { input.Seed, owner }));
+        return new(Encoding.UTF8.GetString(ReplayJson.Bytes(bundle)),
+            System.Buffers.Binary.BinaryPrimitives.ReadUInt32LittleEndian(seed), speed);
+    }
+
     public void Dispose() { foreach (var owner in owners.Values) owner.Dispose(); }
 }
