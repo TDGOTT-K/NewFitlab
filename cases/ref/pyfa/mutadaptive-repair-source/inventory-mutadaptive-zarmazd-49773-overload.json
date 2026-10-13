@@ -1,0 +1,25 @@
+{
+  "input": {
+    "id": "inventory-mutadaptive-zarmazd-49773-overload",
+    "source": "issue #567 fitted source only; no recipient or runtime ramp",
+    "eft": "[Zarmazd, Mutadaptive source]\nHeavy Mutadaptive Remote Armor Repairer II",
+    "skills": "all5",
+    "states": {
+      "high:0": "overload"
+    }
+  },
+  "handlerContexts": [
+    [
+      "module"
+    ]
+  ],
+  "sourceAttributes": {
+    "6": 96.1875,
+    "73": 5100.0,
+    "84": 1126.4,
+    "54": 72000.0,
+    "2044": 0.0,
+    "2796": 0.1,
+    "2797": 1.5
+  }
+}

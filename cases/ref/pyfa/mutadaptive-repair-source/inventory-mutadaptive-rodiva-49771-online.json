@@ -1,0 +1,21 @@
+{
+  "input": {
+    "id": "inventory-mutadaptive-rodiva-49771-online",
+    "source": "issue #567 fitted source only; no recipient or runtime ramp",
+    "eft": "[Rodiva, Mutadaptive source]\nHeavy Mutadaptive Scoped Remote Armor Repairer",
+    "skills": "all5",
+    "states": {
+      "high:0": "online"
+    }
+  },
+  "handlerContexts": [],
+  "sourceAttributes": {
+    "6": 261.5625,
+    "73": 6000.0,
+    "84": 728.0,
+    "54": 72656.25,
+    "2044": 0.0,
+    "2796": 0.1,
+    "2797": 1.5
+  }
+}
