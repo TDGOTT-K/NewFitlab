@@ -1045,6 +1045,9 @@ C10 满负载墙钟切片（#507）由 `./ne.ps1 script-bench`（也属于 `ci`�
 open 的配装准入、校准及 isolate 构造不计入 tick；现有内核零分配、战斗和脚本基准门槛继续独立执行。
 此切片只完成满负载墙钟标志，不宣称两机校准、MCP 或脚本替换/预算标志完成。
 
+C10 脚本示例 MCP 切片（#509）完成：锁定最近敌舰、接近、开火和 `Memory` 示例经 CLI/MCP 跑通；
+通过 `scenario.*` 导出后由 `ne replay verify` 验证，不重新执行脚本。本切片不代表其余 C10 标志或两机 CPU 校准完成。
+
 R1(1) 按[用户批准的边界](https://github.com/TDGOTT-K/NewFitlab/issues/355#issuecomment-6112949144)
 逐案例记账；替代配装的 smoke 回放不计入原案例通过。原始案例、参考和 `ne check` 门槛不变。
 以下为固定 C1–C8 清单；公开通过项保留原 EFT、显式初始状态和命令意图，排除项仍走原引擎回归。

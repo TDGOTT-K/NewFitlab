@@ -223,6 +223,12 @@
       "nengine.kernel": {
         "type": "Project"
       },
+      "nengine.mcp": {
+        "type": "Project",
+        "dependencies": {
+          "NEngine.Host": "[0.1.0, )"
+        }
+      },
       "nengine.rules.eve": {
         "type": "Project",
         "dependencies": {

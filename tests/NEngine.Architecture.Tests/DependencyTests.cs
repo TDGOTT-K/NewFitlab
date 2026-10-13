@@ -15,7 +15,7 @@ public sealed class DependencyTests
             ["Rules.Eve"] = ["Kernel", "Dogma", "World", "Analyzers"],
             ["Rules.Sample"] = ["Kernel", "Analyzers"], ["Scripting"] = ["Kernel"],
             ["Host"] = ["Kernel", "Data", "Dogma", "World", "Rules.Eve", "Rules.Sample", "Scripting"],
-            ["Cli"] = ["Host"], ["Mcp"] = ["Host"]
+            ["Cli"] = ["Host", "Mcp"], ["Mcp"] = ["Host"]
         };
         var solution = XDocument.Load(Path.Combine(Repository.Root, "NEngine.slnx"));
         var listed = solution.Descendants("Project").Select(e => e.Attribute("Path")!.Value).ToHashSet();
