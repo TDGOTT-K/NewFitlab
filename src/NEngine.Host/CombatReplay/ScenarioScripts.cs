@@ -7,6 +7,7 @@ namespace NEngine.Host.CombatReplay;
 /// <summary>Cold script boundary: immutable snapshots in, recorded intents and Memory out.</summary>
 internal sealed class ScenarioScripts(ScenarioInput input, ReplayManifest manifest, ReplayWorld world) : IDisposable
 {
+    internal const int SupportedOwnerLimit = 10;
     private readonly Dictionary<string, ScenarioScript> owners = new(StringComparer.Ordinal);
     private readonly Dictionary<string, string> memory = new(StringComparer.Ordinal);
     private readonly SortedDictionary<int, IReadOnlyDictionary<string, string>> checkpoints = [];
@@ -23,7 +24,8 @@ internal sealed class ScenarioScripts(ScenarioInput input, ReplayManifest manife
             ValidateBundle(bundle, "scripts/" + owner);
             result.TryAdd(ReplayJson.Hash(bundle), bundle);
         }
-        if ((input.Scripts?.Count ?? 0) > 10) throw new ScenarioFault("INVALID_INPUT", "scripts", "At most 10 owners");
+        if ((input.Scripts?.Count ?? 0) > SupportedOwnerLimit)
+            throw new ScenarioFault("INVALID_INPUT", "scripts", $"At most {SupportedOwnerLimit} owners");
         return result;
     }
 
@@ -62,6 +64,15 @@ internal sealed class ScenarioScripts(ScenarioInput input, ReplayManifest manife
         var replacement = new ScenarioScript(json,
             System.Buffers.Binary.BinaryPrimitives.ReadUInt32LittleEndian(seed), speed);
         return replacement;
+    }
+
+    internal bool CanIntroduceOwner(string owner, IReadOnlyDictionary<string, ScenarioScript> pending)
+    {
+        if (owners.ContainsKey(owner) || pending.ContainsKey(owner)) return true;
+        var count = owners.Count;
+        foreach (var pendingOwner in pending.Keys)
+            if (!owners.ContainsKey(pendingOwner)) count++;
+        return count < SupportedOwnerLimit;
     }
 
     internal void Activate(string owner, ScenarioScript replacement)

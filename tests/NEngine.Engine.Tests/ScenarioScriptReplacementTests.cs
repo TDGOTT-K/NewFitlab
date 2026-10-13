@@ -1,6 +1,5 @@
 using System.Text.Json.Nodes;
 using NEngine.Host.CombatReplay;
-using NEngine.Host.Fitting;
 using Xunit;
 
 namespace NEngine.Engine.Tests;
@@ -10,98 +9,98 @@ public sealed partial class ScenarioScriptTests
     private static void Error(JsonNode reply, int code)
     { Assert.Null(reply["result"]); Assert.Equal(code, reply["error"]!["code"]!.GetValue<int>()); }
 
-    [Fact]
-    public async Task Apply_source_replaces_on_next_tick_retains_memory_and_replays_record()
+    [Theory]
+    [InlineData(0, false)]
+    [InlineData(0, true)]
+    [InlineData(9, false)]
+    [InlineData(9, true)]
+    [InlineData(10, false)]
+    [InlineData(10, true)]
+    public async Task Source_owner_limit_counts_active_and_pending_owners_atomically(int initial, bool useMcp)
     {
-        await using var client = new ScenarioStdioClient(new FittingRpcServer(new(Shared.Data)));
-        var input = Input("module.exports.loop=()=>{Memory.before=(Memory.before||0)+1;};", 4);
-        var opened = Result(await client.Query("scenario.open", input));
-        var id = opened["sessionId"]!.GetValue<string>();
-        Result(await client.Query("scenario.step", new { sessionId = id,
-            opId = Guid.NewGuid(), expectedRevision = 0 }));
-        Assert.Equal("{\"before\":1}", Result(await client.Query("scenario.observe",
-            new { sessionId = id, owner = "red" }))["memory"]!.GetValue<string>());
-        var source = Bundle("module.exports.loop=()=>{Memory.replaced=(Memory.replaced||0)+1;};");
-        var opId = Guid.NewGuid();
-        var applied = Result(await client.Query("scenario.apply", new { sessionId = id, opId,
-            expectedRevision = 1, owner = "red", source }));
-        Assert.Equal(2, applied["revision"]!.GetValue<int>());
-        Assert.True(JsonNode.DeepEquals(applied, Result(await client.Query("scenario.apply", new { sessionId = id,
-            opId, expectedRevision = 1, owner = "red", source = Bundle("invalid") }))));
-        var second = Result(await client.Query("scenario.step", new { sessionId = id,
-            opId = Guid.NewGuid(), expectedRevision = 2 }));
-        var replacement = second["records"]![0]!["scriptReplaced"]!.AsArray();
-        Assert.Single(replacement);
-        Assert.Equal("red", replacement[0]!["owner"]!.GetValue<string>());
-        Assert.Equal("{\"before\":1,\"replaced\":1}", Result(await client.Query("scenario.observe",
-            new { sessionId = id, owner = "red" }))["memory"]!.GetValue<string>());
-        using var file = new ReplayTestFile();
-        Result(await client.Query("scenario.export", new { sessionId = id, path = file.Path }));
-        var lines = file.Read();
-        var hash = replacement[0]!["bundleHash"]!.GetValue<string>();
-        Assert.NotNull(lines[0]["bundles"]![hash]);
-        file.Verify();
-        Result(await client.Query("scenario.close", new { sessionId = id }));
-    }
-
-    [Fact]
-    public async Task Apply_source_rejections_are_atomic_and_owner_or_bundle_errors_are_cached()
-    {
-        await using var client = new ScenarioStdioClient(new FittingRpcServer(new(Shared.Data)));
-        var opened = Result(await client.Query("scenario.open", Input() with { Scripts = null }));
-        var id = opened["sessionId"]!.GetValue<string>();
-        var unknown = await client.Query("scenario.apply", new { sessionId = id, opId = Guid.NewGuid(),
-            expectedRevision = 0, owner = "unknown", source = Bundle("module.exports.loop=()=>{};") });
-        Error(unknown, -32602);
-        var malformedOp = Guid.NewGuid();
-        var malformed = await client.Query("scenario.apply", new { sessionId = id, opId = malformedOp,
-            expectedRevision = 0, owner = "red", source = new Dictionary<string, string> { ["main.js"] = "bad(" } });
+        await using var stdio = useMcp ? null : new ScenarioStdioClient();
+        await using var mcp = useMcp ? new McpStdioClient() : null;
+        if (mcp is not null) await mcp.Query("initialize", new { protocolVersion = "2025-06-18",
+            capabilities = new { }, clientInfo = new { name = "owner-limit", version = "1" } });
+        async Task<JsonNode> Call(string method, object args)
+        {
+            if (stdio is not null) return await stdio.Query(method, args);
+            var tool = await mcp!.Tool(method, args);
+            return new JsonObject { [tool["isError"]?.GetValue<bool>() == true ? "error" : "result"] =
+                tool["structuredContent"]!.DeepClone() };
+        }
+        var teams = Enumerable.Range(0, 11).Select(i => new ScenarioTeam($"owner{i}", $"Owner{i}", "#c44")).ToArray();
+        var fit = CombatReplaySessionTests.Fit("[Rifter, owner-limit]\n");
+        var ships = teams.Select(t => new ScenarioShip(t.Id, t.Id, t.Name, fit)).ToArray();
+        var source = Bundle("module.exports.loop=()=>{Memory.before=(Memory.before||0)+1;};");
+        var input = new ScenarioInput(17, 4, teams, ships,
+            Scripts: teams.Take(initial).ToDictionary(t => t.Id, _ => source));
+        Error(await Call("scenario.open", input with { Scripts = teams.ToDictionary(t => t.Id, _ => source) }), -32602);
+        var id = Result(await Call("scenario.open", input))["sessionId"]!.GetValue<string>();
+        var revision = 0;
+        object Apply(string owner, object bundle, string? op = null, int? rev = null) => new
+            { sessionId = id, opId = op ?? Guid.NewGuid().ToString(), expectedRevision = rev ?? revision, owner,
+                source = bundle };
+        async Task<JsonNode> Step() => Result(await Call("scenario.step", new
+            { sessionId = id, opId = Guid.NewGuid(), expectedRevision = revision++, budgetMs = 30000 }));
+        if (initial > 0) await Step();
+        Error(await Call("scenario.apply", Apply("unknown", source)), -32602);
+        var malformedOp = Guid.NewGuid().ToString();
+        var malformed = await Call("scenario.apply", Apply("owner0", Bundle("bad("), malformedOp));
         Error(malformed, -32602);
-        var retry = await client.Query("scenario.apply", new { sessionId = id, opId = malformedOp,
-            expectedRevision = 0, owner = "red", source = Bundle("module.exports.loop=()=>{};") });
-        Assert.True(JsonNode.DeepEquals(malformed["error"], retry["error"]));
-        var step = Result(await client.Query("scenario.step", new { sessionId = id,
-            opId = Guid.NewGuid(), expectedRevision = 0 }));
-        Assert.Equal(1, step["tick"]!.GetValue<int>());
-        Assert.Empty(step["records"]![0]!["scriptReplaced"]!.AsArray());
-        var accepted = Result(await client.Query("scenario.apply", new { sessionId = id, opId = Guid.NewGuid(),
-            expectedRevision = 1, owner = "red", source = Bundle("module.exports.loop=()=>{Memory.accepted=1;};") }));
-        Assert.Equal(2, accepted["revision"]!.GetValue<int>());
-        var next = Result(await client.Query("scenario.step", new { sessionId = id,
-            opId = Guid.NewGuid(), expectedRevision = 2 }));
-        Assert.Single(next["records"]![0]!["scriptReplaced"]!.AsArray());
-        Assert.Equal("{\"accepted\":1}", Result(await client.Query("scenario.observe",
-            new { sessionId = id, owner = "red" }))["memory"]!.GetValue<string>());
-        Result(await client.Query("scenario.close", new { sessionId = id }));
-    }
-
-    [Fact]
-    public async Task Repeated_pending_replacements_record_each_bundle_and_run_the_latest()
-    {
-        await using var client = new ScenarioStdioClient(new FittingRpcServer(new(Shared.Data)));
-        var input = Input("module.exports.loop=()=>{Memory.before=1;};", 4);
-        var opened = Result(await client.Query("scenario.open", input));
-        var id = opened["sessionId"]!.GetValue<string>();
-        Result(await client.Query("scenario.step", new { sessionId = id,
-            opId = Guid.NewGuid(), expectedRevision = 0 }));
-        var firstSource = Bundle("module.exports.loop=()=>{Memory.first=1;};");
-        var secondSource = Bundle("module.exports.loop=()=>{Memory.latest=1;};");
-        Result(await client.Query("scenario.apply", new { sessionId = id, opId = Guid.NewGuid(),
-            expectedRevision = 1, owner = "red", source = firstSource }));
-        Result(await client.Query("scenario.apply", new { sessionId = id, opId = Guid.NewGuid(),
-            expectedRevision = 2, owner = "red", source = secondSource }));
-        var step = Result(await client.Query("scenario.step", new { sessionId = id,
-            opId = Guid.NewGuid(), expectedRevision = 3 }));
-        var replacements = step["records"]![0]!["scriptReplaced"]!.AsArray();
-        Assert.Equal(2, replacements.Count);
-        Assert.Equal(ReplayJson.Hash(firstSource), replacements[0]!["bundleHash"]!.GetValue<string>());
-        Assert.Equal(ReplayJson.Hash(secondSource), replacements[1]!["bundleHash"]!.GetValue<string>());
-        Assert.Equal("{\"before\":1,\"latest\":1}", Result(await client.Query("scenario.observe",
-            new { sessionId = id, owner = "red" }))["memory"]!.GetValue<string>());
+        Assert.True(JsonNode.DeepEquals(malformed["error"], (await Call("scenario.apply",
+            Apply("owner0", source, malformedOp)))["error"]));
+        if (initial == 9)
+            Assert.Equal(++revision, Result(await Call("scenario.apply", Apply("owner0", source, rev: revision - 1)))
+                ["revision"]!.GetValue<int>());
+        for (var i = initial; i < 10; i++)
+        {
+            var added = Result(await Call("scenario.apply", Apply($"owner{i}", source)));
+            Assert.True(added["accepted"]!.GetValue<bool>());
+            Assert.Equal(++revision, added["revision"]!.GetValue<int>());
+        }
+        var before = Result(await Call("scenario.observe", new { sessionId = id, owner = "owner9" }));
         using var file = new ReplayTestFile();
-        Result(await client.Query("scenario.export", new { sessionId = id, path = file.Path }));
-        Assert.Equal(3, file.Read()[0]["bundles"]!.AsObject().Count);
+        Result(await Call("scenario.export", new { sessionId = id, path = file.Path }));
+        var header = file.Read()[0];
+        var rejectOp = Guid.NewGuid().ToString();
+        var rejected = await Call("scenario.apply", Apply("owner10", Bundle("module.exports.loop=()=>{};"), rejectOp));
+        Error(rejected, -32602);
+        Assert.Equal("source", rejected["error"]!["data"]!["path"]!.GetValue<string>());
+        Assert.Equal("At most 10 owners", rejected["error"]!["data"]!["details"]!.GetValue<string>());
+        Assert.True(JsonNode.DeepEquals(before, Result(await Call("scenario.observe",
+            new { sessionId = id, owner = "owner9" }))));
+        Result(await Call("scenario.export", new { sessionId = id, path = file.Path }));
+        Assert.True(JsonNode.DeepEquals(header, file.Read()[0])); file.Verify();
+        var first = Bundle("module.exports.loop=()=>{Memory.first=1;};");
+        var latest = Bundle("module.exports.loop=()=>{Memory.latest=1;};");
+        foreach (var bundle in new[] { first, latest })
+        {
+            var op = Guid.NewGuid().ToString();
+            var accepted = Result(await Call("scenario.apply", Apply("owner9", bundle, op)));
+            Assert.Equal(++revision, accepted["revision"]!.GetValue<int>());
+            Assert.True(JsonNode.DeepEquals(accepted, Result(await Call("scenario.apply",
+                Apply("owner9", Bundle("invalid"), op, 0)))));
+        }
+        var step = await Step();
+        var record = step["records"]![0]!;
+        Assert.Equal(10, record["scripts"]!.AsArray().Select(s => s!["owner"]!.GetValue<string>()).Distinct().Count());
+        Assert.Equal(12 - initial + (initial == 9 ? 1 : 0), record["scriptReplaced"]!.AsArray().Count);
+        Assert.Equal(ReplayJson.Hash(latest),
+            record["scriptReplaced"]!.AsArray().Last()!["bundleHash"]!.GetValue<string>());
+        Assert.Equal(initial == 10 ? "{\"before\":1,\"latest\":1}" : "{\"latest\":1}",
+            Result(await Call("scenario.observe", new { sessionId = id, owner = "owner9" }))
+                ["memory"]!.GetValue<string>());
+        Assert.True(JsonNode.DeepEquals(rejected["error"], (await Call("scenario.apply",
+            Apply("owner9", latest, rejectOp, 0)))["error"]));
+        Error(await Call("scenario.apply", Apply("owner10", source)), -32602);
+        Result(await Call("scenario.export", new { sessionId = id, path = file.Path }));
+        var lines = file.Read();
+        Assert.Equal(3, lines[0]["bundles"]!.AsObject().Count);
+        Assert.Equal(lines.Take(lines.Count - 1).Sum(line => ReplayJson.Size(line)) + ReplayJson.Size(new
+            { type = "footer", ticks = 3600, finalHash = new string('f', 64), completed = false }),
+            step["recordBytes"]!.GetValue<long>());
         file.Verify();
-        Result(await client.Query("scenario.close", new { sessionId = id }));
+        Result(await Call("scenario.close", new { sessionId = id }));
     }
 }
