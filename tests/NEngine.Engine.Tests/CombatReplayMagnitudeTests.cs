@@ -52,7 +52,7 @@ public sealed class CombatReplayMagnitudeTests
             { Fit = CombatReplaySessionTests.Fit("[Rifter, weak]\n\n" + weakModule + "\n", true) };
         var strong = input.Ships[1] with
             { Fit = CombatReplaySessionTests.Fit("[Rifter, strong]\n\n" + strongModule + "\n", true) };
-        var third = strong with { Id = "d" };
+        var third = strong with { Id = "d", Name = "D" };
         var target = input.Ships[2];
         var rawWeak = Assert.Single(CombatReplaySession.Open(Shared.Data,
             input with { Ships = [weak, target], Setup = CombatReplaySessionTests.Targets("a") })
@@ -103,7 +103,7 @@ public sealed class CombatReplayMagnitudeTests
         var stopped = CombatReplaySession.Open(Shared.Data, input with { Ships = [source, target],
             Setup = input.Setup + "setup.setModuleState('a','med:0','online');" });
         Assert.Empty(stopped.InitialFrame.ActiveEffects);
-        var duplicate = source with { Id = "b" };
+        var duplicate = source with { Id = "b", Name = "B" };
         var invalid = input with { Ships = [source, duplicate, target],
             Setup = CombatReplaySessionTests.Targets("a", "b") };
         var fault = Assert.Throws<ScenarioFault>(() => CombatReplaySession.Open(Shared.Data, invalid));

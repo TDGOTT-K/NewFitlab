@@ -8,6 +8,14 @@ public sealed partial class ScenarioScriptTests
 {
     private static void Error(JsonNode reply, int code)
     { Assert.Null(reply["result"]); Assert.Equal(code, reply["error"]!["code"]!.GetValue<int>()); }
+    private static Task<JsonNode> ApplySource(ScenarioStdioClient client, string sessionId, Guid opId,
+        int expectedRevision, string owner, IReadOnlyDictionary<string, string> source) =>
+        client.Query("scenario.apply", new { sessionId, opId, expectedRevision, owner, source });
+    private static async Task<JsonNode> Step(ScenarioStdioClient client, string sessionId, int expectedRevision) =>
+        Result(await client.Query("scenario.step", new { sessionId, opId = Guid.NewGuid(), expectedRevision }));
+    private static async Task<string> Memory(ScenarioStdioClient client, string sessionId) =>
+        Result(await client.Query("scenario.observe", new { sessionId, owner = "red" }))["memory"]!
+            .GetValue<string>();
 
     [Theory]
     [InlineData(0, false)]
@@ -29,7 +37,8 @@ public sealed partial class ScenarioScriptTests
             return new JsonObject { [tool["isError"]?.GetValue<bool>() == true ? "error" : "result"] =
                 tool["structuredContent"]!.DeepClone() };
         }
-        var teams = Enumerable.Range(0, 11).Select(i => new ScenarioTeam($"owner{i}", $"Owner{i}", "#c44")).ToArray();
+        var teams = Enumerable.Range(0, 11).Select(i => new ScenarioTeam($"owner{i}", $"Owner{i}", "#c44"))
+            .ToArray();
         var fit = CombatReplaySessionTests.Fit("[Rifter, owner-limit]\n");
         var ships = teams.Select(t => new ScenarioShip(t.Id, t.Id, t.Name, fit)).ToArray();
         var source = Bundle("module.exports.loop=()=>{Memory.before=(Memory.before||0)+1;};");
@@ -51,8 +60,8 @@ public sealed partial class ScenarioScriptTests
         Assert.True(JsonNode.DeepEquals(malformed["error"], (await Call("scenario.apply",
             Apply("owner0", source, malformedOp)))["error"]));
         if (initial == 9)
-            Assert.Equal(++revision, Result(await Call("scenario.apply", Apply("owner0", source, rev: revision - 1)))
-                ["revision"]!.GetValue<int>());
+            Assert.Equal(++revision, Result(await Call("scenario.apply", Apply("owner0", source,
+                rev: revision - 1)))["revision"]!.GetValue<int>());
         for (var i = initial; i < 10; i++)
         {
             var added = Result(await Call("scenario.apply", Apply($"owner{i}", source)));
@@ -64,7 +73,8 @@ public sealed partial class ScenarioScriptTests
         Result(await Call("scenario.export", new { sessionId = id, path = file.Path }));
         var header = file.Read()[0];
         var rejectOp = Guid.NewGuid().ToString();
-        var rejected = await Call("scenario.apply", Apply("owner10", Bundle("module.exports.loop=()=>{};"), rejectOp));
+        var rejected = await Call("scenario.apply", Apply("owner10", Bundle("module.exports.loop=()=>{};"),
+            rejectOp));
         Error(rejected, -32602);
         Assert.Equal("source", rejected["error"]!["data"]!["path"]!.GetValue<string>());
         Assert.Equal("At most 10 owners", rejected["error"]!["data"]!["details"]!.GetValue<string>());
@@ -84,7 +94,8 @@ public sealed partial class ScenarioScriptTests
         }
         var step = await Step();
         var record = step["records"]![0]!;
-        Assert.Equal(10, record["scripts"]!.AsArray().Select(s => s!["owner"]!.GetValue<string>()).Distinct().Count());
+        Assert.Equal(10, record["scripts"]!.AsArray().Select(s => s!["owner"]!.GetValue<string>()).Distinct()
+            .Count());
         Assert.Equal(12 - initial + (initial == 9 ? 1 : 0), record["scriptReplaced"]!.AsArray().Count);
         Assert.Equal(ReplayJson.Hash(latest),
             record["scriptReplaced"]!.AsArray().Last()!["bundleHash"]!.GetValue<string>());
@@ -102,5 +113,35 @@ public sealed partial class ScenarioScriptTests
             step["recordBytes"]!.GetValue<long>());
         file.Verify();
         Result(await Call("scenario.close", new { sessionId = id }));
+    }
+
+    [Theory]
+    [InlineData(0), InlineData(1), InlineData(2)]
+    public async Task Names_are_unique_before_scripts_and_apply_preserves_every_owned_ship(int scriptForm)
+    {
+        await using var client = new ScenarioStdioClient();
+        var input = Input() with { Scripts = scriptForm == 0 ? null : scriptForm == 1
+            ? new Dictionary<string, IReadOnlyDictionary<string, string>>() : Input().Scripts };
+        var a = input.Ships[0]; var blue = input.Ships[1] with { Name = a.Name };
+        input = input with { Ships = [a, blue, a with { Id = "c", Name = "Gamma" }] };
+        var duplicate = await client.Query("scenario.open", input with
+            { Ships = [a, a with { Id = "c" }], Setup = null });
+        Error(duplicate, -32602);
+        Assert.Equal("ships/name", duplicate["error"]!["data"]!["path"]!.GetValue<string>());
+        var opened = Result(await client.Query("scenario.open", input));
+        var id = opened["sessionId"]!.GetValue<string>();
+        var malformedOp = Guid.NewGuid();
+        var malformed = await ApplySource(client, id, malformedOp, 0, "red",
+            new Dictionary<string, string> { ["main.js"] = "bad(" });
+        Error(malformed, -32602);
+        var retry = await ApplySource(client, id, malformedOp, 0, "red", Bundle("module.exports.loop=()=>{};"));
+        Assert.True(JsonNode.DeepEquals(malformed["error"], retry["error"]));
+        await Step(client, id, 0);
+        Result(await ApplySource(client, id, Guid.NewGuid(), 1, "red",
+            Bundle("module.exports.loop=()=>{Memory.ids=Object.values(Game.ships).map(s=>s.id).sort();};")));
+        await Step(client, id, 2);
+        Assert.Equal(new[] { "a", "c" }, JsonNode.Parse(await Memory(client, id))!["ids"]!.AsArray()
+            .Select(id => id!.GetValue<string>()).ToArray());
+        Result(await client.Query("scenario.close", new { sessionId = id }));
     }
 }
