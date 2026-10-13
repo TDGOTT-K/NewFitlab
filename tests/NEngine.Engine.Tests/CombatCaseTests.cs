@@ -25,6 +25,7 @@ public sealed class CombatCaseTests
     [Fact]
     public void Every_combat_case_is_executed_and_grouped()
     {
+        Assert.True(NEngine.Rules.Eve.Capabilities.CombatAvailable);
         var results = CombatCases.Run(Root, null, Judge).ToArray();
         Assert.Equal(32, results.Length);
         Assert.Equal(32, results.Select(c => c.Group).Distinct().Count());
