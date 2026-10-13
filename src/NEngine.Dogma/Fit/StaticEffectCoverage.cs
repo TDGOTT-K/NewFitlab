@@ -380,7 +380,7 @@ public static partial class StaticEffectCoverage
                 + "remain runtime behavior and #147 is unchanged";
             return EffectCoverageStatus.NoStaticAttributeEffect;
         }
-        // Only explicit action-only exclusions establish absence of static attribute transformations.
+        if (effect.EffectId == 54) return ClassifyPassiveTargeting(out reason);
         // Target/area/dungeon category alone says nothing about recipient attributes.
         if (effect.EffectId is 4 or 26 or 27 or 4936 or 5275 or 48 or 38 or 101 or 103 or 104 or 127
             or 2971 or 6443 or 6472 or 6473 or 6474 or 6485 or 55 or 3380 or 3793 or 4921 or 6208
