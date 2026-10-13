@@ -45,6 +45,18 @@ internal sealed class DroneModule(CombatDefinition definition) : ISimulationModu
 
     public void Handle(in ScheduledEvent item, ModuleContext context)
     {
+        if (item.Data.Code == 3)
+        {
+            var row = rows.Read(item.Data.Entity);
+            if (row.Status == DroneStatus.Deployed)
+            {
+                rows.Write(item.Data.Entity, row with { Status = DroneStatus.Returning });
+                var drone = definition.Drones[definition.DroneOrdinal(item.Data.Entity)];
+                context.Emit((int)EveEvent.DroneStateChanged, definition.Ship(drone.Owner), item.Data.Entity,
+                    EntityId.None, (int)DroneStatus.Returning);
+            }
+            return;
+        }
         if (item.Data.Code == 2) Attack(item.Data.Entity, context);
         else Tick(item.Data.Entity, context);
     }

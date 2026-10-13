@@ -1,0 +1,171 @@
+using System.Text;
+using System.Text.Json;
+using NEngine.Data;
+using NEngine.Dogma.Fit;
+using NEngine.Host;
+using NEngine.Host.CombatReplay;
+using NEngine.Host.Fitting;
+
+namespace NEngine.Check;
+
+// Offline conversion only: the public input contains real fits and setup, never fixture scalars.
+internal static class ReplayCorpus
+{
+    internal static async Task<int> Run(StaticData data, string root, string output)
+    {
+        Directory.CreateDirectory(output);
+        if (Directory.EnumerateFiles(output, "*.nfreplay.jsonl.gz").Any())
+            throw new InvalidDataException("Replay output already contains replays; choose a fresh destination.");
+        using var sources = JsonDocument.Parse(File.ReadAllText(Path.Combine(root,
+            "tools/capture/combat/scenarios.json")));
+        var byId = sources.RootElement.EnumerateArray().ToDictionary(s => s.GetProperty("id").GetString()!);
+        var covered = new HashSet<string>();
+        var excluded = new HashSet<string>();
+        foreach (var fixture in Directory.GetFiles(Path.Combine(root, "cases/combat"), "*.json")
+            .Where(p => !p.EndsWith("combat-station-resupply.json", StringComparison.Ordinal))
+            .Select(CombatCase.Read).Where(c => c.SchemaVersion <= 16).OrderBy(c => c.Id))
+        {
+            if (Exclusions.TryGetValue(fixture.Id, out var reason))
+            {
+                excluded.Add(fixture.Id);
+                Console.WriteLine("excluded " + fixture.Id + ": " + reason);
+                continue;
+            }
+            using var raw = JsonDocument.Parse(File.ReadAllText(Path.Combine(root,
+                "cases/ref/legacy/combat-raw/" + fixture.Id + ".json")));
+            var input = Convert(data, fixture, byId[fixture.Id], raw.RootElement);
+            var session = CombatReplaySession.Open(data, input);
+            while (session.Tick < input.DurationSeconds)
+                session.Step("step" + session.Tick, session.Revision, input.DurationSeconds, 30000);
+            var path = Path.Combine(output, fixture.Id + ".nfreplay.jsonl.gz");
+            session.Export(path);
+            var result = ReplayVerifier.Verify(data, path);
+            await session.CloseAsync();
+            if (!result.Valid) throw new InvalidDataException(fixture.Id + ": " + result);
+            covered.Add(fixture.Id);
+            Console.WriteLine("faithful " + fixture.Id + ": open -> step -> verify");
+        }
+        if (!excluded.SetEquals(Exclusions.Keys) || covered.Overlaps(excluded))
+            throw new InvalidDataException("Corpus accounting differs from the finite exclusion list");
+        Console.WriteLine($"R1 corpus: {covered.Count} faithful, {excluded.Count} excluded; smoke counts=0");
+        return 0;
+    }
+
+    internal static IReadOnlyDictionary<string, string> Exclusions { get; } =
+        new Dictionary<string, string>(StringComparer.Ordinal)
+        {
+            ["combat-missile-acceleration"] = "Synthetic mass=1000000, agility=3, flight=4s; no hull/fit identity.",
+            ["combat-missile-contact-at-expiry"] = "Synthetic 2s flight, 1000m/s missile and 1600m contact boundary.",
+            ["combat-missile-expiry-before-contact"] = "Synthetic 2s flight, 1000m/s missile, 1601m expiry boundary.",
+            ["combat-missile-large-fast"] = "Synthetic 1000m target signature and zero shield/armor/cap capacities.",
+            ["combat-missile-large-slow"] = "Synthetic 1000m target signature and zero shield/armor/cap capacities.",
+            ["combat-missile-light-expiry"] = "No fit; lockRange=1000000, zero capacities, damage=100, cycle=60s.",
+            ["combat-missile-quantized-down"] = "Synthetic 2.25s flight/mass/agility and motion-thrust scalars.",
+            ["combat-missile-quantized-up"] = "Synthetic 2.25s flight/mass/agility and motion-thrust scalars.",
+            ["combat-missile-small-fast"] = "Synthetic 25m target signature and zero shield/armor/cap capacities.",
+            ["combat-missile-small-slow"] = "Synthetic 25m target signature and zero shield/armor/cap capacities.",
+            ["combat-remote-armor"] = "Beta has an active repair targeting unlocked; setup requires a lock.",
+            ["combat-remote-shield"] = "Beta has an active repair targeting unlocked; setup requires a lock.",
+            ["combat-remote-capacitor"] = "Beta has an active transmitter targeting zeta with no initial lock.",
+        };
+
+    internal static string ModulePath(StaticData data, string root, string id, string ship, string module)
+    {
+        using var sources = JsonDocument.Parse(File.ReadAllText(Path.Combine(root,
+            "tools/capture/combat/scenarios.json")));
+        var source = sources.RootElement.EnumerateArray().Single(s => s.GetProperty("id").GetString() == id);
+        var pilot = source.GetProperty("pilots").EnumerateArray().Single(p => p.GetProperty("id").GetString() == ship);
+        var fit = Eft.Parse(data, pilot.GetProperty("eft").GetString()!, SkillProfile.AllFive).Fit!;
+        using var raw = JsonDocument.Parse(File.ReadAllText(Path.Combine(root,
+            "cases/ref/legacy/combat-raw/" + id + ".json")));
+        var items = raw.RootElement.GetProperty("request").GetProperty("participants").EnumerateArray()
+            .Single(p => p.GetProperty("id").GetString() == ship).GetProperty("fit").GetProperty("items");
+        var index = items.EnumerateArray().Select((m, i) => (m, i))
+            .Single(p => p.m.GetProperty("id").GetString() == module).i;
+        return FitInput.Path(fit.Modules[index]);
+    }
+
+    internal static ScenarioInput Convert(StaticData data, CombatCase fixture, JsonElement source,
+        JsonElement raw)
+    {
+        var ships = new List<ScenarioShip>();
+        var commands = new List<ScenarioCommand>();
+        var paths = new Dictionary<string, string>();
+        var setup = new StringBuilder();
+        foreach (var ship in fixture.Input.Ships.Where(s => s.Drone is null))
+        {
+            var pilot = source.GetProperty("pilots").EnumerateArray()
+                .Single(p => p.GetProperty("id").GetString() == ship.Id);
+            var parsed = Eft.Parse(data, pilot.GetProperty("eft").GetString()!, SkillProfile.AllFive);
+            var fit = parsed.Fit ?? throw new InvalidDataException(string.Join(";", parsed.Errors));
+            var captured = raw.GetProperty("request").GetProperty("participants").EnumerateArray()
+                .Single(p => p.GetProperty("id").GetString() == ship.Id).GetProperty("fit");
+            var items = captured.GetProperty("items");
+            var modules = fit.Modules.Select((m, i) =>
+            {
+                var item = items[i];
+                if (m.TypeId != item.GetProperty("typeId").GetInt32())
+                    throw new InvalidDataException(fixture.Id + ": module identity mismatch");
+                var path = FitInput.Path(m);
+                var alias = item.GetProperty("id").GetString()!;
+                paths.Add(ship.Id + "/" + alias, path);
+                var state = !item.GetProperty("online").GetBoolean() ? ModuleState.Offline
+                    : item.GetProperty("overheated").GetBoolean() ? ModuleState.Overload
+                    : item.GetProperty("active").GetBoolean() ? ModuleState.Active : ModuleState.Online;
+                var runtime = ship.Modules.SingleOrDefault(m => m.Id == alias || m.FitPath == path);
+                if (runtime is not null) state = runtime.Active ? ModuleState.Active : ModuleState.Online;
+                setup.Append($"setup.setModuleState({Json(ship.Id)},{Json(path)},{Json(State(state))});");
+                return new FitModuleRequest(m.Rack, m.Index, m.TypeId, state, m.ChargeTypeId);
+            }).ToArray();
+            ships.Add(new(ship.Id, ship.Team, ship.Id, new(FitEvalContract.Version, fit.HullTypeId, modules,
+                fit.Drones.Select(d => new FitDroneRequest(d.Index, d.TypeId, d.Count)).ToArray(),
+                fit.Implants, fit.Boosters, fit.Skills)));
+            setup.Append($"setup.place({Json(ship.Id)},{Json(Vector(ship.Position))},{Json(Vector(ship.Velocity))});");
+            setup.Append($"setup.setFractions({Json(ship.Id)},{Json(Fractions(ship))});");
+            foreach (var target in ship.LockedTargets)
+                setup.Append($"setup.lock({Json(ship.Id)},{Json(target)});");
+            var supplies = new Dictionary<string, ScenarioSupply>();
+            foreach (var module in ship.Modules)
+            {
+                var path = module.FitPath ?? paths[ship.Id + "/" + module.Id];
+                if (module.AmmoPerActivation > 0) supplies.Add(path, new(module.Ammo, module.ReloadReserve));
+                if (module.Target is not null)
+                    setup.Append($"setup.setModuleTarget({Json(ship.Id)},{Json(path)},{Json(module.Target)});");
+                if (module.StopAtUs is { } stop) Add(stop, ship, new(ship.Id, "deactivate", path));
+                if (fixture.Input.DampStopAtUs is { } damp && module.Kind == Rules.Eve.Combat.ModuleKind.SensorDamp)
+                    Add(damp, ship, new(ship.Id, "deactivate", path));
+            }
+            setup.Append($"setup.setSupplies({Json(ship.Id)},{Json(supplies)});");
+            foreach (var d in fit.Drones)
+            {
+                var path = "drone:" + d.Index;
+                var deployed = fixture.Input.Ships.Where(s => s.Drone?.Owner == ship.Id
+                    && s.Drone.FitPath == path).ToArray();
+                setup.Append($"setup.setDroneState({Json(ship.Id)},{Json(path)},{deployed.Length});");
+                if (deployed.Length == 0) continue;
+                setup.Append($"setup.setDroneTarget({Json(ship.Id)},{Json(path)},{Json(deployed[0].Drone!.Target)});");
+                Add(deployed[0].Drone!.RecallAtUs, ship, new(ship.Id, "deactivate", path));
+            }
+        }
+        foreach (var command in fixture.Input.Commands ?? [])
+            Add(command.TimeUs, fixture.Input.Ships.Single(s => s.Id == command.Ship),
+                new(command.Ship, "activate", paths[command.Ship + "/" + command.Module], command.Target));
+        var duration = Math.Max(1, checked((int)(fixture.ObserveAtUs[^1] / CombatRuleSet.TickUs)));
+        return new(fixture.Input.Seed, duration,
+            ships.Select(s => s.Team).Distinct().Select(t => new ScenarioTeam(t, t, "#fff")).ToArray(),
+            ships, commands, Setup: setup.ToString());
+
+        void Add(long time, CombatCaseShip ship, ReplayCommand command)
+        {
+            if (time % CombatRuleSet.TickUs != 0) throw new InvalidDataException("Non-tick corpus command");
+            commands.Add(new(checked((int)(time / CombatRuleSet.TickUs)), ship.Team, command with { TimeUs = time }));
+        }
+    }
+
+    internal static InitialFractions Fractions(CombatCaseShip ship) => new(
+        ship.Shield.Hitpoints / ship.Shield.Capacity, ship.Armor.Hitpoints / ship.Armor.Capacity,
+        ship.Hull.Hitpoints / ship.Hull.Capacity, ship.Capacitor / ship.CapacitorCapacity);
+    internal static string State(ModuleState state) => state.ToString().ToLowerInvariant();
+    private static string Json(object value) => JsonSerializer.Serialize(value, FitEvalContract.Json);
+    private static double[] Vector(Rules.Eve.Combat.Vec3 value) => [value.X, value.Y, value.Z];
+}
