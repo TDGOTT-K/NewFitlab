@@ -30,8 +30,7 @@ public sealed partial class ScenarioScriptTests
         var ships = teams.Select(t => new ScenarioShip(t.Id, t.Id, "Same", fit))
             .Append(new("owner9-extra", "owner9", "Other", fit)).ToArray();
         const string ids = "Memory.ids=Object.values(Game.ships).map(s=>s.id).sort();";
-        var source = Bundle("module.exports.loop=()=>{Memory.before=(Memory.before||0)+1;" + ids
-            + "};");
+        var source = Bundle("module.exports.loop=()=>{Memory.before=(Memory.before||0)+1;" + ids + "};");
         var input = new ScenarioInput(17, 4, teams, ships, Scripts: initial == 0 ? null :
             teams.Take(initial).ToDictionary(t => t.Id, _ => source));
         Error(await Call("scenario.open", input with
@@ -71,9 +70,8 @@ public sealed partial class ScenarioScriptTests
         Assert.Equal("source", rejected["error"]!["data"]!["path"]!.GetValue<string>());
         Assert.Equal("At most 10 owners", rejected["error"]!["data"]!["details"]!.GetValue<string>());
         Same(before, await Observe("owner9")); await Export(); Same(header, file.Read()[0]); file.Verify();
-        var first = Bundle("module.exports.loop=()=>{Memory.first=1;};");
         var latest = Bundle("module.exports.loop=()=>{Memory.latest=1;" + ids + "};");
-        foreach (var bundle in new[] { first, latest })
+        foreach (var bundle in new[] { Bundle("module.exports.loop=()=>{Memory.first=1;};"), latest })
         {
             var op = Guid.NewGuid().ToString();
             var accepted = await Call("scenario.apply", Apply("owner9", bundle, op));
@@ -85,13 +83,16 @@ public sealed partial class ScenarioScriptTests
         Assert.Equal(12 - initial + (initial == 9 ? 1 : 0), record["scriptReplaced"]!.AsArray().Count);
         Assert.Equal(ReplayJson.Hash(latest),
             record["scriptReplaced"]!.AsArray().Last()!["bundleHash"]!.GetValue<string>());
-        var memory = JsonNode.Parse((await Observe("owner9"))["memory"]!.GetValue<string>())!;
         var expected = JsonNode.Parse(initial == 10 ? "{\"before\":1,\"latest\":1}" : "{\"latest\":1}")!;
-        expected["ids"] = Node(new[] { "owner9", "owner9-extra" }); Same(expected, memory);
+        expected["ids"] = Node(new[] { "owner9", "owner9-extra" });
         foreach (var team in teams.Take(10))
-            Assert.Equal(ships.Where(s => s.Team == team.Id).Select(s => s.Id).Order(),
-                JsonNode.Parse((await Observe(team.Id))["memory"]!.GetValue<string>())!["ids"]!.AsArray()
-                    .Select(s => s!.GetValue<string>()));
+        {
+            var observed = await Observe(team.Id); var memory = JsonNode.Parse(observed["memory"]!.GetValue<string>());
+            var owned = Node(ships.Where(s => s.Team == team.Id).Select(s => s.Id).Order().ToArray());
+            var matches = JsonNode.DeepEquals(owned, memory?["ids"])
+                && (team.Id != "owner9" || JsonNode.DeepEquals(expected, memory));
+            Assert.True(matches, $"observation={observed}; step={step}");
+        }
         Same(rejected["error"], (await Call("scenario.apply", Apply("owner9", latest, rejectOp, 0)))["error"]);
         Error(await Call("scenario.apply", Apply("owner10", source)), -32602);
         await Export(); var lines = file.Read(); Assert.Equal(3, lines[0]["bundles"]!.AsObject().Count);
