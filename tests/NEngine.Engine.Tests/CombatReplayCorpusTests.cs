@@ -11,6 +11,22 @@ public sealed class CombatReplayCorpusTests
     private static string Root => ScenarioStdioClient.Root;
 
     [Fact]
+    public async Task Corpus_export_rejects_stale_replays_without_removing_them()
+    {
+        var directory = Directory.CreateTempSubdirectory("replay-corpus-");
+        try
+        {
+            var stale = Path.Combine(directory.FullName, "combat-missile-light-expiry.nfreplay.jsonl.gz");
+            File.WriteAllText(stale, "previous artifact");
+            await Assert.ThrowsAsync<InvalidDataException>(() => ReplayCorpus.Run(Shared.Data, Root,
+                directory.FullName));
+            Assert.Equal("previous artifact", File.ReadAllText(stale));
+            Assert.Single(directory.GetFiles());
+        }
+        finally { directory.Delete(true); }
+    }
+
+    [Fact]
     public async Task Every_original_case_is_faithful_or_individually_excluded()
     {
         using var sources = JsonDocument.Parse(File.ReadAllText(Path.Combine(Root,

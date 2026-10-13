@@ -14,6 +14,8 @@ internal static class ReplayCorpus
     internal static async Task<int> Run(StaticData data, string root, string output)
     {
         Directory.CreateDirectory(output);
+        if (Directory.EnumerateFiles(output, "*.nfreplay.jsonl.gz").Any())
+            throw new InvalidDataException("Replay output already contains replays; choose a fresh destination.");
         using var sources = JsonDocument.Parse(File.ReadAllText(Path.Combine(root,
             "tools/capture/combat/scenarios.json")));
         var byId = sources.RootElement.EnumerateArray().ToDictionary(s => s.GetProperty("id").GetString()!);
