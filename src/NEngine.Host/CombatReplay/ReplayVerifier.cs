@@ -35,7 +35,8 @@ public static class ReplayVerifier
             var input = header.GetProperty("input").Deserialize<ScenarioInput>(FitEvalContract.Json)!;
             if (input.RuleSetId is not null && input.RuleSetId != rules.Id)
                 throw new ScenarioFault("VERSION_MISMATCH", "header.input.ruleSetId");
-            Match(ScenarioScripts.Bundles(input), header.GetProperty("bundles"), "header.bundles");
+            var initialBundles = ScenarioScripts.Bundles(input);
+            var bundleHashes = ValidateBundles(header.GetProperty("bundles"), initialBundles);
             jsonPath = "header.initialState";
             AdmissionJson(header.GetProperty("initialState"), jsonPath);
             var initial = header.GetProperty("initialState").Deserialize<ReplayInitialState>(FitEvalContract.Json)!;
@@ -49,7 +50,11 @@ public static class ReplayVerifier
             Match(session.Manifest, manifest, "header.manifest");
             var structure = new ReplayStructure(session.Manifest);
             var frame = session.InitialFrame;
-            var recordBytes = session.RecordBytes; // Includes header, t=0 and the reserved maximum footer.
+            var recordBytes = ReplayJson.Size(header)
+                + ReplayJson.Size(new { type = "tick", tick = 0, frame,
+                    record = (object?)null })
+                + ReplayJson.Size(new { type = "footer", ticks = 3600,
+                    finalHash = new string('f', 64), completed = false });
             var tick = 0;
             long sequence = 0;
             var memory = new Dictionary<string, string>(StringComparer.Ordinal);
@@ -73,11 +78,11 @@ public static class ReplayVerifier
                     Fields(recorded, "record", "tick", "commands", "scripts", "scriptReplaced");
                     foreach (var key in new[] { "commands", "scripts", "scriptReplaced" })
                         if (recorded.GetProperty(key).ValueKind != JsonValueKind.Array) Fail("record." + key);
+                    CheckReplacements(recorded.GetProperty("scriptReplaced"), input, bundleHashes);
                     UpdateMemory(recorded.GetProperty("scripts"), input, memory);
                     AdmissionJson(recorded.GetProperty("commands"), "record.commands");
                     var record = line.GetProperty("record").Deserialize<TickRecord>(FitEvalContract.Json)!;
                     if (record.Tick != tick) Fail("record.tick");
-                    if (record.ScriptReplaced.Count != 0) Fail("record.scriptReplaced");
                     commands = record.Commands;
                     CheckCommands(commands, input, ref sequence);
                     frame = session.ReplayRecordedTick(tick, commands);
@@ -150,6 +155,46 @@ public static class ReplayVerifier
     {
         line = Read(reader, "tick");
         return line.GetProperty("type").GetString();
+    }
+
+    private static HashSet<string> ValidateBundles(JsonElement element,
+        IReadOnlyDictionary<string, IReadOnlyDictionary<string, string>> initial)
+    {
+        if (element.ValueKind != JsonValueKind.Object) Fail("header.bundles");
+        var hashes = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var property in element.EnumerateObject())
+        {
+            var path = "header.bundles." + property.Name;
+            if (!hashes.Add(property.Name) || !property.Name.StartsWith("sha256:", StringComparison.Ordinal))
+                Fail(path);
+            Dictionary<string, string>? bundle;
+            try { bundle = property.Value.Deserialize<Dictionary<string, string>>(FitEvalContract.Json); }
+            catch (JsonException) { Fail(path); return hashes; }
+            if (bundle is null) { Fail(path); return hashes; }
+            ScenarioScripts.ValidateBundle(bundle, path, "INVALID_REPLAY");
+            if (ReplayJson.Hash(bundle) != property.Name) Fail(path);
+        }
+        foreach (var (hash, bundle) in initial)
+        {
+            if (!element.TryGetProperty(hash, out var actual)) Fail("header.bundles." + hash);
+            Match(bundle, actual, "header.bundles." + hash);
+        }
+        return hashes;
+    }
+
+    private static void CheckReplacements(JsonElement replacements, ScenarioInput input,
+        HashSet<string> bundleHashes)
+    {
+        var index = 0;
+        foreach (var value in replacements.EnumerateArray())
+        {
+            var path = "record.scriptReplaced[" + index++ + "]";
+            Fields(value, path, "owner", "bundleHash");
+            var replacement = value.Deserialize<ScriptReplacement>(FitEvalContract.Json)!;
+            if (!input.Teams.Any(t => t.Id == replacement.Owner))
+                Fail(path + ".owner");
+            if (!bundleHashes.Contains(replacement.BundleHash)) Fail(path + ".bundleHash");
+        }
     }
 
     private static void CheckCommands(IReadOnlyList<RecordedCommand> commands, ScenarioInput input, ref long seq)

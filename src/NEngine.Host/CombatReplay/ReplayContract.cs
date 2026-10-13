@@ -55,8 +55,9 @@ public sealed record ReplayEvent(long Seq, long TimeUs, string Kind, string? Sou
 public sealed record ReplayFrame(int Tick, long TimeUs, string Hash, IReadOnlyList<ReplayEntity> Entities,
     IReadOnlyList<ActiveEffect> ActiveEffects, IReadOnlyList<ReplayEvent> Events);
 public sealed record RecordedCommand(long CommandSeq, string Owner, string Source, int Order, ReplayCommand Command);
+public sealed record ScriptReplacement(string Owner, string BundleHash);
 public sealed record TickRecord(int Tick, IReadOnlyList<RecordedCommand> Commands,
-    IReadOnlyList<object> Scripts, IReadOnlyList<object> ScriptReplaced);
+    IReadOnlyList<object> Scripts, IReadOnlyList<ScriptReplacement> ScriptReplaced);
 public sealed record FrameRange(IReadOnlyList<ReplayFrame> Frames, IReadOnlyList<TickRecord?> Records);
 public sealed record StepResult(string OpId, long Revision, int Tick, bool Completed,
     IReadOnlyList<ReplayFrame> Frames, IReadOnlyList<TickRecord> Records, long RecordBytes,
