@@ -64,8 +64,7 @@ public sealed class ReplayVerifierTests
             Assert.Equal("b", result.Frames.Single().Entities.Single(e => e.Id == "a").Modules[0].TargetId);
             Assert.Equal(times, result.Records.Single().Commands.Select(c => c.Command.TimeUs!.Value));
             session.Apply("implicit-target", 4, "red", [new("a", "activate", "high:0")]);
-            result = session.Step("verify-implicit-target", 5);
-            events = result.Frames.Single().Events;
+            events = session.Step("verify-implicit-target", 5).Frames.Single().Events;
             Assert.Contains(events, e => e.Kind == "commandApplied" && e.TargetId == "b");
             using var file = new ReplayTestFile(); session.Export(file.Path); file.Verify();
         }
