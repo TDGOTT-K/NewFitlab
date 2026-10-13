@@ -10,9 +10,12 @@ public sealed partial class ScenarioScriptTests
     { Assert.Null(reply["result"]); Assert.Equal(code, reply["error"]!["code"]!.GetValue<int>()); }
     private static void Same(JsonNode? a, JsonNode? b) => Assert.True(JsonNode.DeepEquals(a, b));
     [Theory]
-    [InlineData(0, false), InlineData(0, true), InlineData(9, false)]
-    [InlineData(9, true), InlineData(10, false), InlineData(10, true)]
-    public async Task Source_admission_preserves_owner_limit_and_ship_names_atomically(int initial, bool useMcp)
+    [InlineData(0, false, false), InlineData(0, true, false), InlineData(9, false, false)]
+    [InlineData(9, true, false), InlineData(10, false, false), InlineData(10, true, false)]
+    [InlineData(0, false, true), InlineData(0, true, true), InlineData(9, false, true)]
+    [InlineData(9, true, true), InlineData(10, false, true), InlineData(10, true, true)]
+    public async Task Source_admission_preserves_owner_limit_and_ship_names_atomically(
+        int initial, bool useMcp, bool forceTimeout)
     {
         await using var stdio = useMcp ? null : new ScenarioStdioClient();
         await using var mcp = useMcp ? new McpStdioClient() : null;
@@ -30,7 +33,9 @@ public sealed partial class ScenarioScriptTests
         var ships = teams.Select(t => new ScenarioShip(t.Id, t.Id, "Same", fit))
             .Append(new("owner9-extra", "owner9", "Other", fit)).ToArray();
         const string ids = "Memory.ids=Object.values(Game.ships).map(s=>s.id).sort();";
-        var source = Bundle("module.exports.loop=()=>{Memory.before=(Memory.before||0)+1;" + ids + "};");
+        var timeout = forceTimeout ? "Object.values(Game.ships)[0].approach('owner10');while(true){}" : "";
+        var source = Bundle("module.exports.loop=()=>{Memory.before=(Memory.before||0)+1;" + ids
+            + $"if(Game.time==={(initial == 0 ? 0 : 1)}){{{timeout}}}" + "};");
         var input = new ScenarioInput(17, 4, teams, ships, Scripts: initial == 0 ? null :
             teams.Take(initial).ToDictionary(t => t.Id, _ => source));
         Error(await Call("scenario.open", input with
@@ -47,10 +52,58 @@ public sealed partial class ScenarioScriptTests
         object Apply(string owner, object bundle, string? op = null, int? rev = null) => new
             { sessionId = id, opId = op ?? Guid.NewGuid().ToString(), expectedRevision = rev ?? revision, owner,
                 source = bundle };
-        async Task<JsonNode> Step() => Result(await Call("scenario.step", new
-            { sessionId = id, opId = Guid.NewGuid(), expectedRevision = revision++, budgetMs = 30000 }));
         async Task<JsonNode> Observe(string owner) =>
             Result(await Call("scenario.observe", new { sessionId = id, owner }));
+        var memories = teams.ToDictionary(t => t.Id, _ => "{}");
+        var buckets = teams.ToDictionary(t => t.Id, _ => 0.0);
+        // Admission succeeds independently of script completion; a TIMEOUT must retain the exact prior state.
+        // Check every tick once, including initial scripts: no retry or increased execution allowance.
+        async Task<JsonNode> Step(bool replaced = false)
+        {
+            var step = Result(await Call("scenario.step", new
+                { sessionId = id, opId = Guid.NewGuid(), expectedRevision = revision++, budgetMs = 30000 }));
+            var record = Assert.Single(step["records"]!.AsArray())!;
+            var diagnostics = record["scripts"]!.AsArray();
+            Assert.Equal(teams.Take(replaced ? 10 : initial).Select(t => t.Id),
+                diagnostics.Select(s => s!["owner"]!.GetValue<string>()));
+            Assert.Empty(record["commands"]!.AsArray());
+            foreach (var script in diagnostics)
+            {
+                var owner = script!["owner"]!.GetValue<string>(); var observed = await Observe(owner);
+                var details = $"initial={initial}, MCP={useMcp}, forced={forceTimeout}; "
+                    + $"observation={observed}; step={step}";
+                var ownShips = ships.Where(s => s.Team == owner).OrderBy(s => s.Id).ToArray();
+                Same(Node(ownShips.Select(s => new { s.Id, s.Name })), Node(observed["observation"]!["ships"]!
+                    .AsArray().Where(s => s!["owner"]!.GetValue<string>() == owner)
+                    .Select(s => new { id = s!["id"]!.GetValue<string>(), name = s["name"]!.GetValue<string>() })));
+                var reset = replaced && (owner == "owner9" || initial == 9 && owner == "owner0"
+                    || !teams.Take(initial).Any(t => t.Id == owner));
+                var bucket = reset ? 0 : buckets[owner]; var quota = Math.Min(100, 20 + bucket);
+                var raw = observed["memory"]!.GetValue<string>(); var prior = memories[owner];
+                var limited = script["fault"]?.GetValue<string>() == "TIMEOUT";
+                Assert.True(!forceTimeout || !replaced || limited, details);
+                var expected = JsonNode.Parse(prior)!;
+                if (limited)
+                {
+                    Assert.True(raw == prior && script["cpuUsed"]!.GetValue<double>() == quota, details);
+                    Same(Node(new { op = "keep" }), script["memory"]);
+                }
+                else
+                {
+                    Assert.True(script["fault"] is null, details);
+                    if (replaced && owner == "owner9") expected["latest"] = 1;
+                    else expected["before"] = (expected["before"]?.GetValue<int>() ?? 0) + 1;
+                    expected["ids"] = Node(ownShips.Select(s => s.Id));
+                    Same(Node(new { op = "set", value = raw }), script["memory"]);
+                }
+                Assert.True(JsonNode.DeepEquals(expected, JsonNode.Parse(raw)), details);
+                var used = script["cpuUsed"]!.GetValue<double>(); Assert.InRange(used, 0, quota);
+                Assert.Equal(20, script["cpuLimit"]!.GetValue<double>());
+                Assert.Equal(Math.Clamp(bucket + 20 - used, 0, 10000), script["bucket"]!.GetValue<double>());
+                memories[owner] = raw; buckets[owner] = script["bucket"]!.GetValue<double>();
+            }
+            return step;
+        }
         using var file = new ReplayTestFile();
         async Task Export() { Result(await Call("scenario.export", new { sessionId = id, path = file.Path })); }
         void Accepted(JsonNode reply)
@@ -70,7 +123,7 @@ public sealed partial class ScenarioScriptTests
         Assert.Equal("source", rejected["error"]!["data"]!["path"]!.GetValue<string>());
         Assert.Equal("At most 10 owners", rejected["error"]!["data"]!["details"]!.GetValue<string>());
         Same(before, await Observe("owner9")); await Export(); Same(header, file.Read()[0]); file.Verify();
-        var latest = Bundle("module.exports.loop=()=>{Memory.latest=1;" + ids + "};");
+        var latest = Bundle("module.exports.loop=()=>{Memory.latest=1;" + ids + timeout + "};");
         foreach (var bundle in new[] { Bundle("module.exports.loop=()=>{Memory.first=1;};"), latest })
         {
             var op = Guid.NewGuid().ToString();
@@ -78,21 +131,10 @@ public sealed partial class ScenarioScriptTests
             Accepted(accepted); Same(Result(accepted), Result(await Call("scenario.apply",
                 Apply("owner9", Bundle("invalid"), op, 0))));
         }
-        var step = await Step(); var record = step["records"]![0]!;
-        Assert.Equal(10, record["scripts"]!.AsArray().Select(s => s!["owner"]!.GetValue<string>()).Distinct().Count());
+        var step = await Step(true); var record = step["records"]![0]!;
         Assert.Equal(12 - initial + (initial == 9 ? 1 : 0), record["scriptReplaced"]!.AsArray().Count);
         Assert.Equal(ReplayJson.Hash(latest),
             record["scriptReplaced"]!.AsArray().Last()!["bundleHash"]!.GetValue<string>());
-        var expected = JsonNode.Parse(initial == 10 ? "{\"before\":1,\"latest\":1}" : "{\"latest\":1}")!;
-        expected["ids"] = Node(new[] { "owner9", "owner9-extra" });
-        foreach (var team in teams.Take(10))
-        {
-            var observed = await Observe(team.Id); var memory = JsonNode.Parse(observed["memory"]!.GetValue<string>());
-            var owned = Node(ships.Where(s => s.Team == team.Id).Select(s => s.Id).Order().ToArray());
-            var matches = JsonNode.DeepEquals(owned, memory?["ids"])
-                && (team.Id != "owner9" || JsonNode.DeepEquals(expected, memory));
-            Assert.True(matches, $"observation={observed}; step={step}");
-        }
         Same(rejected["error"], (await Call("scenario.apply", Apply("owner9", latest, rejectOp, 0)))["error"]);
         Error(await Call("scenario.apply", Apply("owner10", source)), -32602);
         await Export(); var lines = file.Read(); Assert.Equal(3, lines[0]["bundles"]!.AsObject().Count);
