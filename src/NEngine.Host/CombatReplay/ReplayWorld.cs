@@ -178,20 +178,12 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation
             || !Kernel.Api<DefenseApi>(EveModules.Id(EveModule.Defense)).InSpace(target)))
             return Reject(record, "INVALID_TARGET");
         var locking = input.Action is "lock" or "unlock";
-        if (locking && input.Action == "lock")
+        // Explicit lock times are stateful at execution; untimed commands retain boundary feedback.
+        if (locking && input.Action == "lock" && input.TimeUs is null)
         {
             var targeting = Kernel.Api<TargetingApi>(EveModules.Id(EveModule.Targeting));
-            var count = 0;
-            for (var t = 0; t < Definition.Ships.Length; t++)
-                if (targeting.Contains(source, Definition.Ship(t))) count++;
-            if (targeting.Pending(source).Target != EntityId.None) count++;
-            var id = Definition.Ships[Definition.ShipOrdinal(source)].Id;
-            var limit = Math.Min(LockRow.Slots, setup.Fits[id].Evaluate().Stats["lock.max_targets"]);
-            if (!targeting.Contains(source, target) && targeting.Pending(source).Target != target && count >= limit)
-                return Reject(record, "LOCK_LIMIT");
-            // One acquisition per hull is the existing runtime's bounded pending-lock API.
-            if (targeting.Pending(source).Target != EntityId.None && targeting.Pending(source).Target != target)
-                return Reject(record, "LOCK_BUSY");
+            var rejection = targeting.AcquisitionFailure(source, target);
+            if (rejection != EveReason.None) return Reject(record, EveReasonText.Of(rejection)!);
         }
         return [new(input.TimeUs ?? context.TimeUs + 1, EvePhases.Id(EvePhase.PreDecisionReload), record.CommandSeq,
             EveModules.Id(locking ? EveModule.Targeting : EveModule.Space),

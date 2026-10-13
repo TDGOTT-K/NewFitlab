@@ -67,6 +67,22 @@ public sealed class TargetingApi
 
     public bool Contains(EntityId ship, EntityId target) => rows.Read(ship).Contains(target.Index);
 
+    /// <summary>Single acquisition and fitted slot eligibility in the current targeting state.</summary>
+    public EveReason AcquisitionFailure(EntityId ship, EntityId target)
+    {
+        var row = rows.Read(ship);
+        var pending = Pending(ship).Target;
+        // Reserve one slot for the pending acquisition, so its completion cannot replace a completed lock.
+        var count = LockCount(row) + (pending == EntityId.None ? 0 : 1);
+        var limit = Math.Min(LockRow.Slots,
+            definition.Body(ship.Index).Fitted?.MaxLockTargets ?? LockRow.Slots);
+        if (!row.Contains(target.Index) && pending != target && count >= limit) return EveReason.LockLimit;
+        return pending == EntityId.None || pending == target ? EveReason.None : EveReason.LockBusy;
+    }
+
+    private static int LockCount(LockRow row) => (row.T0 >= 0 ? 1 : 0) + (row.T1 >= 0 ? 1 : 0)
+        + (row.T2 >= 0 ? 1 : 0) + (row.T3 >= 0 ? 1 : 0);
+
     /// <summary>
     /// Frozen <c>EffectSystem.LockFailure</c> then the TARGET_NOT_LOCKED check, in that order.
     /// C7 admits the captured ECM source exception and live dampened range; acquisition remains outside this slice.
@@ -144,12 +160,16 @@ internal sealed partial class TargetingModule(CombatDefinition definition) : ISi
         var allowed = defense.InSpace(ship) && defense.InSpace(target)
             && (api.Station is null || !api.Station.Invulnerable(target, context.TimeUs))
             && space.Distance(ship, target) <= fitted.LockRange(ship);
+        var rejection = EveReason.None;
         if (definition.LiveControls)
         {
             var failure = api.Failure(ship, target, context.TimeUs);
             allowed &= failure is EveReason.None or EveReason.TargetNotLocked;
-            if (item.Data.Code == 1 && acquisitions!.Read(ship).Target is { Index: >= 0 } pending
-                && pending != target) allowed = false;
+            if (allowed && item.Data.Code == 1)
+            {
+                rejection = api.AcquisitionFailure(ship, target);
+                allowed = rejection == EveReason.None;
+            }
         }
         if (item.Data.Code == 2)
         {
@@ -162,7 +182,7 @@ internal sealed partial class TargetingModule(CombatDefinition definition) : ISi
             }
             return;
         }
-        ProjectionFacts.Command(definition, context, item, ship, target, EntityId.None, allowed);
+        ProjectionFacts.Command(definition, context, item, ship, target, EntityId.None, allowed, rejection);
         if (!allowed) return;
         stationCommands?.EndProtection(ship);
         if (definition.LiveControls && (rows.Read(ship).Contains(target.Index)
@@ -172,6 +192,7 @@ internal sealed partial class TargetingModule(CombatDefinition definition) : ISi
         if (definition.LiveControls)
             context.Emit((int)ProjectionFact.LockStarted, ship, target, EntityId.None, duration);
     }
+
     public void Apply(in DeferredCommand command, ModuleContext context)
     {
         if (command.Data.Code == 2)

@@ -14,9 +14,11 @@ public static partial class CombatAdmission
         var fit = ship.StationFit?.Fit ?? ewar ?? ship.Motion?.Fit;
         if (fit is null) return null;
         int Slot(int attribute) => fit.Slots.TryGetValue(new(1, attribute), out var slot) ? slot : -1;
-        return new(fit.Program!, Slot(37), Slot(70), Slot(4), ewar is null && ship.StationFit is null ? -1 : Slot(76),
+        return new FittedDefinition(fit.Program!, Slot(37), Slot(70), Slot(4),
+            ewar is null && ship.StationFit is null ? -1 : Slot(76),
             ship.SessionFit is null && ship.DampFit is null && ship.StationFit is null ? -1 : Slot(564),
             ewar is null && ship.StationFit is null ? -1 : Slot(552),
-            ship.SessionFit is null && ship.WarpFit is null ? -1 : Slot(104));
+            ship.SessionFit is null && ship.WarpFit is null ? -1 : Slot(104))
+        { MaxLockTargets = fit.Evaluate().Stats["lock.max_targets"] };
     }
 }

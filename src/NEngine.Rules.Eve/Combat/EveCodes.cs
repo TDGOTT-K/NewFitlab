@@ -85,6 +85,8 @@ public enum EveReason
     CycleInProgress,
     MagazineFull,
     NoReserveAmmo,
+    LockBusy,
+    LockLimit,
 }
 
 /// <summary>Cold-path text for outputs and differential projections. Never compare these strings in rules.</summary>
@@ -123,6 +125,8 @@ public static class EveReasonText
         EveReason.CycleInProgress => "CYCLE_IN_PROGRESS",
         EveReason.MagazineFull => "MAGAZINE_FULL",
         EveReason.NoReserveAmmo => "NO_RESERVE_AMMO",
+        EveReason.LockBusy => "LOCK_BUSY",
+        EveReason.LockLimit => "LOCK_LIMIT",
         _ => throw new System.ArgumentOutOfRangeException(nameof(reason)),
     };
 }
