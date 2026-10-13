@@ -104,8 +104,7 @@ public static partial class StaticEffectCoverage
                 + "independent installation effects, tower bonuses and all existing attributes remain unchanged";
             return EffectCoverageStatus.NoStaticAttributeEffect;
         }
-        // SDE 3503375: no modifierInfo; 6/51/54/158/160 bind firing parameters, not attribute writes.
-        // Pyfa Effect10/34 only set reload metadata; frozen legacy excludes attack lifecycles.
+        // SDE firing bindings do not write attributes; Pyfa10/34 only set reload metadata; legacy excludes attacks.
         if (effect.EffectId is 10 or 34)
         {
             reason = "SDE 3503375 has no modifierInfo; discharge/duration/range/falloff/tracking "
@@ -382,6 +381,7 @@ public static partial class StaticEffectCoverage
         if (effect.EffectId == 6735) return InformationBurstStaticCoverage(out reason);
         if (effect.EffectId == 2255) return TractorBeamStaticCoverage(out reason);
         if (effect.EffectId == 6694) return NpcWeaponDisruptorStaticCoverage(out reason);
+        if (effect.EffectId == 6688) return NpcRemoteShieldBoosterStaticCoverage(out reason);
         if (effect.EffectId is 4 or 26 or 27 or 4936 or 5275 or 48 or 38 or 101 or 103 or 104 or 127
             or 2971 or 6443 or 6472 or 6473 or 6474 or 6485 or 55 or 3380 or 3793 or 4921 or 6208
             or 12126 or 6201 or 7120 or 8093 or 8364)
