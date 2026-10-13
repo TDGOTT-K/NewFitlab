@@ -87,6 +87,7 @@ public enum EveReason
     NoReserveAmmo,
     LockBusy,
     LockLimit,
+    UnsupportedMechanism,
 }
 
 /// <summary>Cold-path text for outputs and differential projections. Never compare these strings in rules.</summary>
@@ -127,6 +128,7 @@ public static class EveReasonText
         EveReason.NoReserveAmmo => "NO_RESERVE_AMMO",
         EveReason.LockBusy => "LOCK_BUSY",
         EveReason.LockLimit => "LOCK_LIMIT",
+        EveReason.UnsupportedMechanism => "UNSUPPORTED_MECHANISM",
         _ => throw new System.ArgumentOutOfRangeException(nameof(reason)),
     };
 }

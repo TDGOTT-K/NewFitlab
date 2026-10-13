@@ -7,7 +7,7 @@ namespace NEngine.Host.CombatReplay;
 internal static class ScenarioReceivers
 {
     internal static bool Supported(CombatModuleInput module, CombatShipInput ship, CombatShipInput target,
-        IReadOnlyDictionary<string, CompiledFit> fits, int disruptors)
+        IReadOnlyDictionary<string, CompiledFit> fits, int disruptors, bool checkRuntime = true)
     {
         var hull = fits[target.Id].Evaluate().Items["ship"];
         var receiver = module.Kind switch
@@ -17,17 +17,17 @@ internal static class ScenarioReceivers
             ModuleKind.RemoteRepair or ModuleKind.RemoteCapacitor => 2116, _ => 0,
         };
         var rejected = receiver != 0 && (hull[receiver] != 1 || hull[872] != 0);
-        if (module.Kind is ModuleKind.SensorDamp or ModuleKind.TrackingDisruption)
+        if (checkRuntime && module.Kind is ModuleKind.SensorDamp or ModuleKind.TrackingDisruption)
             rejected |= ship.Velocity != Vec3.Zero || target.Velocity != Vec3.Zero
                 || (ship.Position - target.Position).Length() > module.Range;
         if (module.Kind == ModuleKind.Ecm)
             rejected |= Enumerable.Range(208, 4).Count(a => hull[a] > 0) != 1 || hull[2253] is < 0 or > 1;
-        rejected |= module.Kind == ModuleKind.TrackingDisruption && disruptors > 1;
+        rejected |= checkRuntime && module.Kind == ModuleKind.TrackingDisruption && disruptors > 1;
         rejected |= module.Kind == ModuleKind.Nos
             && fits[ship.Id].Evaluate().Items[module.Id].GetValueOrDefault(1945) != 0;
         rejected |= module.Kind is ModuleKind.RemoteRepair or ModuleKind.RemoteCapacitor
             && (target.Team != ship.Team || hull[854] != 0);
-        if (module.Kind == ModuleKind.RemoteRepair)
+        if (checkRuntime && module.Kind == ModuleKind.RemoteRepair)
         {
             var distance = (ship.Position - target.Position).Length();
             rejected |= distance > module.Range && distance <= module.Range + 3 * module.Falloff;
