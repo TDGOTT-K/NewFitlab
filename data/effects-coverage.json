@@ -29992,8 +29992,8 @@
   ],
   "counts": {
     "implemented": 2108,
-    "no static attribute effect": 69,
-    "unimplemented": 49
+    "no static attribute effect": 70,
+    "unimplemented": 48
   },
   "effects": [
     {
@@ -77658,6 +77658,21 @@
       ]
     },
     {
+      "effectId": 2255,
+      "name": "tractorBeamCan",
+      "category": "runtime",
+      "status": "no static attribute effect",
+      "reason": "SDE 3503375 tractorBeamCan has no modifierInfo or expression; discharge 6, duration 73 and range 54 bind activation inputs, not static attribute transformations; all six published default category7/group650 fitting bearers are retained; the two unpublished modules and five category22 deployables remain outside S1 scope; unchanged Pyfa v2.68.0 Effect2255 inherits the empty BaseEffect.handler and frozen legacy EveTargetingUtility/EveStaticUtilityActivation validates final source 6/73/54/1045 then records outside_static_projection without adding attribute edges; official descriptions and public salvaging documentation describe pulling targets; auto-decision #529 / ARCHITECTURE 12.1(5) classifies no-static at medium confidence, not certified numerical captures; independent hull range/velocity bonuses remain generic; target eligibility, pulling/motion, payment and lifecycle remain unimplemented runtime",
+      "typeIds": [
+        4250,
+        4252,
+        24348,
+        24644,
+        81948,
+        81949
+      ]
+    },
+    {
       "effectId": 2413,
       "name": "snowBallLaunching",
       "category": "runtime",
@@ -79593,21 +79608,6 @@
       "reason": "micro jump movement is a runtime action",
       "typeIds": [
         83485
-      ]
-    },
-    {
-      "effectId": 2255,
-      "name": "tractorBeamCan",
-      "category": "runtime",
-      "status": "unimplemented",
-      "reason": "no static attribute implementation established for this runtime exclusion; Target category is excluded from static fitting",
-      "typeIds": [
-        4250,
-        4252,
-        24348,
-        24644,
-        81948,
-        81949
       ]
     },
     {

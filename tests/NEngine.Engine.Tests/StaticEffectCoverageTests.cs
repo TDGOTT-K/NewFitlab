@@ -7,6 +7,18 @@ namespace NEngine.Engine.Tests;
 
 public sealed class StaticEffectCoverageTests
 {
+    [Fact]
+    public void TractorBeamRetainsPinnedActivationInputsAndPublishedFittingBearers()
+    {
+        var effect = Shared.Data.Effect(2255);
+        Assert.Equal((NEngine.Data.EffectCategory.Target, 6, 73, 54),
+            (effect.Category, effect.DischargeAttributeId, effect.DurationAttributeId, effect.RangeAttributeId));
+        Assert.True(Shared.Data.Modifiers(effect).IsEmpty);
+        var entry = Assert.Single(EffectCoverage.Generate(Shared.Data), e => e.EffectId == 2255);
+        Assert.Equal(EffectCoverageCategory.Runtime, entry.Category);
+        Assert.Equal(new[] { 4250, 4252, 24348, 24644, 81948, 81949 }, entry.TypeIds);
+    }
+
     [Theory]
     [InlineData(9, 184, -1)]
     [InlineData(263, 168, 328)]
@@ -64,6 +76,7 @@ public sealed class StaticEffectCoverageTests
     [InlineData(6470, EffectCoverageStatus.NoStaticAttributeEffect)] // #155 ship controls; batteries uncapturable.
     [InlineData(5934, EffectCoverageStatus.NoStaticAttributeEffect)] // #170 native source evidence and decision.
     [InlineData(1022, EffectCoverageStatus.NoStaticAttributeEffect)] // #149/150: step-5 Starbase boundary.
+    [InlineData(2255, EffectCoverageStatus.NoStaticAttributeEffect)] // #529: inherited no-op / validation only.
     public void StaticStatusUsesAttributeEvidence(int id, EffectCoverageStatus expected)
     {
         var effect = Shared.Data.Effect(id);
