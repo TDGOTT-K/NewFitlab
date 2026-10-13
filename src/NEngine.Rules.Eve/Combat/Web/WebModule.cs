@@ -69,8 +69,8 @@ internal sealed class WebModule(CombatDefinition definition) : ISimulationModule
                     Math.Max(context.TimeUs, row.ReadyAtUs), (int)WebEvent.Activate));
                 rows.Write(entity, row with { Active = true, Activation = timer });
             }
-            context.Emit((int)EveEvent.CommandAccepted, definition.Ship(module.Ship),
-                definition.Ship(module.Target), entity, 0);
+            ProjectionFacts.Command(definition, context, item, definition.Ship(module.Ship),
+                definition.Ship(module.Target), entity);
             return;
         }
         if ((WebEvent)item.Data.Code == WebEvent.Activate) { Activate(entity, context); return; }
@@ -80,7 +80,7 @@ internal sealed class WebModule(CombatDefinition definition) : ISimulationModule
             context.CancelTimer(row.Activation);
             context.CancelTimer(row.Expiry);
             if (item.Data.Code != ReplayControls.Death)
-                context.Emit((int)EveEvent.CommandAccepted, definition.Ship(module.Ship), EntityId.None, entity, 0);
+                ProjectionFacts.Command(definition, context, item, definition.Ship(module.Ship), EntityId.None, entity);
             ReplayControls.Deactivated(definition, context, entity, row.Active);
             rows.Write(entity, row with { Active = false, RetryAtUs = -1, Activation = default, Expiry = default });
             if (!row.EffectActive) return;

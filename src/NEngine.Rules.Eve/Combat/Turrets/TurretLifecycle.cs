@@ -34,8 +34,10 @@ internal sealed partial class TurretModule
         timers.Write(entity, default);
     }
 
-    private void Retarget(EntityId entity, int targetOrdinal, ModuleContext context)
+    private void Retarget(in ScheduledEvent item, ModuleContext context)
     {
+        var entity = item.Data.Entity;
+        var targetOrdinal = (int)item.Data.Token;
         ref readonly var module = ref definition.ModuleOf(entity);
         var ship = definition.Ship(module.Ship);
         var target = definition.Ship(targetOrdinal);
@@ -43,8 +45,7 @@ internal sealed partial class TurretModule
         var failure = !defense.InSpace(ship) ? EveReason.EntityDestroyed
             : row.ReloadDueUs != ModuleCycle.NoTime ? EveReason.ReloadInProgress
             : !defense.InSpace(target) ? EveReason.TargetUnavailable : targeting.Failure(ship, target, context.TimeUs);
-        context.Emit((int)(failure == EveReason.None ? EveEvent.CommandAccepted : EveEvent.CommandRejected),
-            ship, target, entity, 0, reason: (int)failure);
+        ProjectionFacts.Command(definition, context, item, ship, target, entity, failure == EveReason.None, failure);
         if (failure != EveReason.None) return;
         context.CancelTimer(timers!.Read(entity).Activation);
         rows.Write(entity, row with { Active = true, Target = targetOrdinal, RetryAtUs = ModuleCycle.NoTime });

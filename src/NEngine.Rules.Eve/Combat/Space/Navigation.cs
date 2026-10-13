@@ -31,8 +31,7 @@ internal sealed partial class SpaceModule
         var target = item.Data.Code == 3 ? EntityId.None : definition.Ship((int)item.Data.Token);
         var defense = context.Api<DefenseApi>(EveModules.Id(EveModule.Defense));
         var allowed = defense.InSpace(ship) && (target == EntityId.None || defense.InSpace(target));
-        context.Emit((int)(allowed ? EveEvent.CommandAccepted : EveEvent.CommandRejected),
-            ship, target, EntityId.None, 0);
+        ProjectionFacts.Command(definition, context, item, ship, target, EntityId.None, allowed);
         if (!allowed) return;
         Advance(ship, context.TimeUs);
         navigation.Write(ship, new(target));

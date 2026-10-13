@@ -138,7 +138,7 @@ internal sealed partial class TargetingModule(CombatDefinition definition) : ISi
         {
             if (acquisitions!.Read(ship).Target == target) CancelAcquisition(ship, context);
             rows.Write(ship, rows.Read(ship).Without(target.Index));
-            context.Emit((int)EveEvent.CommandAccepted, ship, target, EntityId.None, 0);
+            ProjectionFacts.Command(definition, context, item, ship, target, EntityId.None);
             return;
         }
         var allowed = defense.InSpace(ship) && defense.InSpace(target)
@@ -162,8 +162,7 @@ internal sealed partial class TargetingModule(CombatDefinition definition) : ISi
             }
             return;
         }
-        context.Emit((int)(allowed ? EveEvent.CommandAccepted : EveEvent.CommandRejected),
-            ship, target, EntityId.None, 0);
+        ProjectionFacts.Command(definition, context, item, ship, target, EntityId.None, allowed);
         if (!allowed) return;
         stationCommands?.EndProtection(ship);
         if (definition.ScriptControls && (rows.Read(ship).Contains(target.Index)

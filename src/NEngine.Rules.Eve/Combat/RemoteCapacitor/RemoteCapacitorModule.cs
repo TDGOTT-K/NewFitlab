@@ -78,7 +78,7 @@ internal sealed class RemoteCapacitorModule(CombatDefinition definition) : ISimu
     public void Handle(in ScheduledEvent item, ModuleContext context)
     {
         var control = rows.Read(item.Data.Entity);
-        if (ReplayControls.Command(definition, context, item.Data.Entity, item.Data.Code,
+        if (ReplayControls.Command(definition, context, item,
             control.Active, ModuleCycle.Due(control.ReadyAtUs, control.RetryAtUs), out var active))
         {
             rows.Write(item.Data.Entity, control with { Active = active,

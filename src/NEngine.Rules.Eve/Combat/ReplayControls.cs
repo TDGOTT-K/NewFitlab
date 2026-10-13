@@ -33,9 +33,11 @@ internal static class ReplayControls
             reason: (int)EveReason.SourceDeactivated);
     }
 
-    internal static bool Command(CombatDefinition definition, ModuleContext context, EntityId entity,
-        int code, bool active, long readyUs, out bool next)
+    internal static bool Command(CombatDefinition definition, ModuleContext context, in ScheduledEvent item,
+        bool active, long readyUs, out bool next)
     {
+        var entity = item.Data.Entity;
+        var code = item.Data.Code;
         next = active;
         if (!definition.ReplayProjection || code is not (Stop or Start or Death)) return false;
         next = code == Start;
@@ -46,7 +48,7 @@ internal static class ReplayControls
         if (next && (!active || !definition.ModuleOf(entity).HasTarget && readyUs == 0)
             && readyUs <= context.TimeUs)
             context.Schedule(ModuleCycle.Activation(context.Id, entity, Math.Max(context.TimeUs, readyUs), 1));
-        if (code != Death) context.Emit((int)EveEvent.CommandAccepted, source, target, entity, 0);
+        if (code != Death) ProjectionFacts.Command(definition, context, item, source, target, entity);
         if (!next && active)
             context.Emit((int)ProjectionFact.Deactivated, source, target, entity, 0,
                 reason: (int)EveReason.SourceDeactivated);

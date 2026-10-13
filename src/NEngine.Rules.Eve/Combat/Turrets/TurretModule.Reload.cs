@@ -7,8 +7,9 @@ namespace NEngine.Rules.Eve.Combat.Turrets;
 internal sealed partial class TurretModule
 {
     // The turret remains the sole owner of magazine, reserve, reservation and consumption state.
-    private void Reload(EntityId entity, ModuleContext context)
+    private void Reload(in ScheduledEvent item, ModuleContext context)
     {
+        var entity = item.Data.Entity;
         ref readonly var module = ref definition.ModuleOf(entity);
         var row = rows.Read(entity);
         var failure = row.ReloadDueUs != ModuleCycle.NoTime ? EveReason.ReloadInProgress
@@ -21,8 +22,8 @@ internal sealed partial class TurretModule
             timers.Write(entity, default);
             StartReload(entity, module, row, context);
         }
-        context.Emit((int)(failure == EveReason.None ? EveEvent.CommandAccepted : EveEvent.CommandRejected),
-            definition.Ship(module.Ship), EntityId.None, entity, 0, reason: (int)failure);
+        ProjectionFacts.Command(definition, context, item, definition.Ship(module.Ship), EntityId.None,
+            entity, failure == EveReason.None, failure);
     }
 
     /// <summary>

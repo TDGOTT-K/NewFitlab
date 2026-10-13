@@ -113,13 +113,13 @@ internal sealed partial class TurretModule(CombatDefinition definition) : ISimul
             ReplayControls.Deactivated(definition, context, item.Data.Entity, rows.Read(item.Data.Entity).Active);
             Stop(item.Data.Entity, context);
             ref readonly var module = ref definition.ModuleOf(item.Data.Entity);
-            context.Emit((int)EveEvent.CommandAccepted, definition.Ship(module.Ship), EntityId.None,
-                item.Data.Entity, 0);
+            ProjectionFacts.Command(definition, context, item, definition.Ship(module.Ship), EntityId.None,
+                item.Data.Entity);
             return;
         }
         if ((TurretEvent)item.Data.Code == TurretEvent.Retarget)
-            Retarget(item.Data.Entity, (int)item.Data.Token, context);
-        else if ((TurretEvent)item.Data.Code == TurretEvent.Reload) Reload(item.Data.Entity, context);
+            Retarget(item, context);
+        else if ((TurretEvent)item.Data.Code == TurretEvent.Reload) Reload(item, context);
         else if ((TurretEvent)item.Data.Code == TurretEvent.ReloadDone) FinishReload(item.Data.Entity, context);
         else Activate(item.Data.Entity, context);
     }
