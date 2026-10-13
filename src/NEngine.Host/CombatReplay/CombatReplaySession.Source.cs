@@ -13,6 +13,10 @@ public sealed partial class CombatReplaySession
             if (Begin<ApplyResult>(opId, expectedRevision) is { } old) return old;
             if (!input.Teams.Any(t => t.Id == owner))
                 return Fail<ApplyResult>(opId, "INVALID_INPUT", "owner");
+            // Admission counts active and reserved owners before source validation or any recording/isolate work.
+            if (!scripts.CanIntroduceOwner(owner, pendingScripts))
+                return Fail<ApplyResult>(opId, "INVALID_INPUT", "source",
+                    $"At most {ScenarioScripts.SupportedOwnerLimit} owners");
             try { ScenarioScripts.ValidateSource(source, "source"); }
             catch (ScenarioFault fault) { Cache(opId, fault); throw; }
             var bundle = new Dictionary<string, string>(source, StringComparer.Ordinal);
