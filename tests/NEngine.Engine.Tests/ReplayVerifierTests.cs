@@ -35,6 +35,36 @@ public sealed class ReplayVerifierTests
         Assert.False(b.Read()[^1]["completed"]!.GetValue<bool>());
     }
 
+    [Fact] public async Task Timed_weapon_activation_uses_lock_state_at_its_event_time()
+    {
+        var original = Guns();
+        var input = original with { DurationSeconds = 3, Ships = original.Ships.Take(2).ToArray(),
+            Commands = [new(1, "red", new("a", "lock", Target: "b"))],
+            Scripts = new Dictionary<string, IReadOnlyDictionary<string, string>>
+            { ["red"] = new Dictionary<string, string> { ["main.js"] = "module.exports.loop=()=>{};" } },
+            Setup = "setup.place('b',[5000,0,0],[0,0,0]);" };
+        var session = CombatReplaySession.Open(Shared.Data, input);
+        try
+        {
+            var events = session.Step("lock-step", 0).Frames.Single().Events;
+            var complete = (long)Assert.Single(events, e => e.Kind == "lockStarted").Details["completeUs"]!;
+            session.Step("wait", 1);
+            var times = new[] { complete - 1, complete + 1 };
+            session.Apply("fire-queue", 2, "red", [new("a", "activate", "high:0", "b", times[0]),
+                new("a", "activate", "high:0", "b", times[1])]);
+            var result = session.Step("fire-step", 3);
+            events = result.Frames.Single().Events;
+            var outcomes = events.Where(e => e.Kind is "commandApplied" or "commandRejected").ToArray();
+            Assert.Equal(new[] { "commandRejected", "commandApplied" }, outcomes.Select(e => e.Kind));
+            Assert.Equal(times, outcomes.Select(e => e.TimeUs));
+            Assert.Equal(complete, Assert.Single(events, e => e.Kind == "lockCompleted").TimeUs);
+            Assert.Equal(times[1], Assert.Single(events, e => e.Kind == "turretShot").TimeUs);
+            Assert.Equal(times, result.Records.Single().Commands.Select(c => c.Command.TimeUs!.Value));
+            using var file = new ReplayTestFile(); session.Export(file.Path); file.Verify();
+        }
+        finally { await session.CloseAsync(); }
+    }
+
     [Theory]
     [InlineData("shield", "0", "frame.entities[0].hp[0]")]
     [InlineData("impact", "0", "frame.events[")]
