@@ -113,6 +113,9 @@ public sealed partial class ScenarioScriptTests
         Assert.Contains("scenario.open", names);
         Assert.Contains("scenario.export", names);
         Assert.NotNull(listed["result"]!["tools"]!.AsArray().Single(tool =>
+            tool!["name"]!.GetValue<string>() == "scenario.apply")!["inputSchema"]!["properties"]!
+            ["commands"]!["items"]!["properties"]!["chargeType"]);
+        Assert.NotNull(listed["result"]!["tools"]!.AsArray().Single(tool =>
             tool!["name"]!.GetValue<string>() == "scenario.open")!["inputSchema"]!["properties"]!["scripts"]);
 
         var input = Node(Input());
