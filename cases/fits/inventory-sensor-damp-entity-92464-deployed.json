@@ -1,0 +1,9 @@
+{
+  "id": "inventory-sensor-damp-entity-92464-deployed",
+  "source": "issue #544 owned dampener drone; no recipient",
+  "eft": "[Dominix, Sensor dampener drone source]\n\nStigmella SD-300-I x1",
+  "skills": "all5",
+  "droneActive": {
+    "drone:0": 1
+  }
+}

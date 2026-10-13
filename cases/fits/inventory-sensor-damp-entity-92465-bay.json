@@ -1,0 +1,9 @@
+{
+  "id": "inventory-sensor-damp-entity-92465-bay",
+  "source": "issue #544 owned dampener drone; no recipient",
+  "eft": "[Dominix, Sensor dampener drone source]\n\nLuna SD-600-I x1",
+  "skills": "all5",
+  "droneActive": {
+    "drone:0": 0
+  }
+}
