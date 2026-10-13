@@ -60,9 +60,15 @@ internal sealed partial class FittedModuleState(CombatDefinition definition) : I
         attributes.AddDynamic(ship, slot, id, ModifierOperation.PostPercent, true,
             StackingRules.Group(ModifierOperation.PostPercent), 0);
 
-    public void Bind(ModuleContext context) { }
+    public void Bind(ModuleContext context)
+    {
+        if (!definition.ReplayProjection) return;
+        targeting = context.Api<Targeting.TargetingApi>(EveModules.Id(EveModule.Targeting));
+        space = context.Api<Space.SpaceApi>(EveModules.Id(EveModule.Space));
+    }
     public void Handle(in ScheduledEvent item, ModuleContext context)
     {
+        if (item.Data.Code != 1) { StartTargeted(item, context); return; }
         var entity = item.Data.Entity;
         var previous = Resolve(entity);
         var target = checked((int)item.Data.Token);

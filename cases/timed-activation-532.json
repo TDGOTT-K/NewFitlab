@@ -1,0 +1,1155 @@
+[
+  {
+    "id": "web-before",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nStasis Webifier II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});",
+    "steps": [
+      {"ticks":2,"commands":[{"ship":"a","action":"lock","target":"b"}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":1,"sourceId":"a","targetId":"b","module":null,"commandSeq":0,"reason":null}],"activations":[],"activeEffects":[]}},
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"med:0","target":"b","timeUs":2685927}],"expect":{"outcomes":[{"kind":"commandRejected","timeUs":2685927,"sourceId":"a","targetId":"b","module":"med:0","commandSeq":1,"reason":"TARGET_NOT_LOCKED"}],"activations":[],"entities":[{"id":"a","modules":[{"path":"med:0","targetId":null,"state":"online"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}],"activeEffects":[],"deliveries":[]}},
+      {"ticks":6,"expect":{"activations":[],"deliveries":[],"activeEffects":[]}}
+    ]
+  },
+  {
+    "id": "web-equal",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nStasis Webifier II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});",
+    "steps": [
+      {"ticks":2,"commands":[{"ship":"a","action":"lock","target":"b"}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":1,"sourceId":"a","targetId":"b","module":null,"commandSeq":0,"reason":null}],"activations":[],"activeEffects":[]}},
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"med:0","target":"b","timeUs":2685928}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":2685928,"sourceId":"a","targetId":"b","module":"med:0","commandSeq":1,"reason":null}],"activations":[{"kind":"activated","timeUs":2685928,"sourceId":"a","targetId":"b","module":"med:0"}],"entities":[{"id":"a","modules":[{"path":"med:0","targetId":"b","state":"active"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}],"activeEffects":[{"sourceId":"a","targetId":"b","module":"med:0","channel":"web","startUs":2685928,"magnitude":{"maxSpeed":-0.6}}]}}
+    ]
+  },
+  {
+    "id": "web-after",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nStasis Webifier II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});",
+    "steps": [
+      {"ticks":2,"commands":[{"ship":"a","action":"lock","target":"b"}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":1,"sourceId":"a","targetId":"b","module":null,"commandSeq":0,"reason":null}],"activations":[],"activeEffects":[]}},
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"med:0","target":"b","timeUs":2685929}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":2685929,"sourceId":"a","targetId":"b","module":"med:0","commandSeq":1,"reason":null}],"activations":[{"kind":"activated","timeUs":2685929,"sourceId":"a","targetId":"b","module":"med:0"}],"entities":[{"id":"a","modules":[{"path":"med:0","targetId":"b","state":"active"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}],"activeEffects":[{"sourceId":"a","targetId":"b","module":"med:0","channel":"web","startUs":2685929,"magnitude":{"maxSpeed":-0.6}}]}}
+    ]
+  },
+  {
+    "id": "web-lost",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nStasis Webifier II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});setup.lock('a','b');",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"med:0","target":"b","timeUs":800000},{"ship":"a","action":"unlock","target":"b","timeUs":200000}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":200000,"sourceId":"a","targetId":"b","module":null,"commandSeq":1,"reason":null},{"kind":"commandRejected","timeUs":800000,"sourceId":"a","targetId":"b","module":"med:0","commandSeq":0,"reason":"TARGET_NOT_LOCKED"}],"activations":[],"entities":[{"id":"a","modules":[{"path":"med:0","targetId":null,"state":"online"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}],"activeEffects":[],"deliveries":[]}},
+      {"ticks":6,"expect":{"activations":[],"deliveries":[],"activeEffects":[]}}
+    ]
+  },
+  {
+    "id": "web-untimed-locked",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nStasis Webifier II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});setup.lock('a','b');",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"med:0","target":"b"}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":1,"sourceId":"a","targetId":"b","module":"med:0","commandSeq":0,"reason":null}],"activations":[{"kind":"activated","timeUs":1,"sourceId":"a","targetId":"b","module":"med:0"}],"entities":[{"id":"a","modules":[{"path":"med:0","targetId":"b","state":"active"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}],"activeEffects":[{"sourceId":"a","targetId":"b","module":"med:0","channel":"web","startUs":1,"magnitude":{"maxSpeed":-0.6}}]}}
+    ]
+  },
+  {
+    "id": "web-untimed-unlocked",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nStasis Webifier II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"med:0","target":"b"}],"expect":{"outcomes":[{"kind":"commandRejected","timeUs":1,"sourceId":"a","targetId":"b","module":"med:0","commandSeq":0,"reason":"INVALID_TARGET"}],"activations":[],"entities":[{"id":"a","modules":[{"path":"med:0","targetId":null,"state":"online"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}],"activeEffects":[],"deliveries":[]}},
+      {"ticks":6,"expect":{"activations":[],"deliveries":[],"activeEffects":[]}}
+    ]
+  },
+  {
+    "id": "painter-before",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nTarget Painter II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});",
+    "steps": [
+      {"ticks":2,"commands":[{"ship":"a","action":"lock","target":"b"}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":1,"sourceId":"a","targetId":"b","module":null,"commandSeq":0,"reason":null}],"activations":[],"activeEffects":[]}},
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"med:0","target":"b","timeUs":2685927}],"expect":{"outcomes":[{"kind":"commandRejected","timeUs":2685927,"sourceId":"a","targetId":"b","module":"med:0","commandSeq":1,"reason":"TARGET_NOT_LOCKED"}],"activations":[],"entities":[{"id":"a","modules":[{"path":"med:0","targetId":null,"state":"online"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}],"activeEffects":[],"deliveries":[]}},
+      {"ticks":6,"expect":{"activations":[],"deliveries":[],"activeEffects":[]}}
+    ]
+  },
+  {
+    "id": "painter-equal",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nTarget Painter II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});",
+    "steps": [
+      {"ticks":2,"commands":[{"ship":"a","action":"lock","target":"b"}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":1,"sourceId":"a","targetId":"b","module":null,"commandSeq":0,"reason":null}],"activations":[],"activeEffects":[]}},
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"med:0","target":"b","timeUs":2685928}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":2685928,"sourceId":"a","targetId":"b","module":"med:0","commandSeq":1,"reason":null}],"activations":[{"kind":"activated","timeUs":2685928,"sourceId":"a","targetId":"b","module":"med:0"}],"entities":[{"id":"a","modules":[{"path":"med:0","targetId":"b","state":"active"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}],"activeEffects":[{"sourceId":"a","targetId":"b","module":"med:0","channel":"paint","startUs":2685928}]}}
+    ]
+  },
+  {
+    "id": "painter-after",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nTarget Painter II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});",
+    "steps": [
+      {"ticks":2,"commands":[{"ship":"a","action":"lock","target":"b"}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":1,"sourceId":"a","targetId":"b","module":null,"commandSeq":0,"reason":null}],"activations":[],"activeEffects":[]}},
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"med:0","target":"b","timeUs":2685929}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":2685929,"sourceId":"a","targetId":"b","module":"med:0","commandSeq":1,"reason":null}],"activations":[{"kind":"activated","timeUs":2685929,"sourceId":"a","targetId":"b","module":"med:0"}],"entities":[{"id":"a","modules":[{"path":"med:0","targetId":"b","state":"active"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}],"activeEffects":[{"sourceId":"a","targetId":"b","module":"med:0","channel":"paint","startUs":2685929}]}}
+    ]
+  },
+  {
+    "id": "painter-lost",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nTarget Painter II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});setup.lock('a','b');",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"med:0","target":"b","timeUs":800000},{"ship":"a","action":"unlock","target":"b","timeUs":200000}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":200000,"sourceId":"a","targetId":"b","module":null,"commandSeq":1,"reason":null},{"kind":"commandRejected","timeUs":800000,"sourceId":"a","targetId":"b","module":"med:0","commandSeq":0,"reason":"TARGET_NOT_LOCKED"}],"activations":[],"entities":[{"id":"a","modules":[{"path":"med:0","targetId":null,"state":"online"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}],"activeEffects":[],"deliveries":[]}},
+      {"ticks":6,"expect":{"activations":[],"deliveries":[],"activeEffects":[]}}
+    ]
+  },
+  {
+    "id": "painter-untimed-locked",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nTarget Painter II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});setup.lock('a','b');",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"med:0","target":"b"}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":1,"sourceId":"a","targetId":"b","module":"med:0","commandSeq":0,"reason":null}],"activations":[{"kind":"activated","timeUs":1,"sourceId":"a","targetId":"b","module":"med:0"}],"entities":[{"id":"a","modules":[{"path":"med:0","targetId":"b","state":"active"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}],"activeEffects":[{"sourceId":"a","targetId":"b","module":"med:0","channel":"paint","startUs":1}]}}
+    ]
+  },
+  {
+    "id": "painter-untimed-unlocked",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nTarget Painter II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"med:0","target":"b"}],"expect":{"outcomes":[{"kind":"commandRejected","timeUs":1,"sourceId":"a","targetId":"b","module":"med:0","commandSeq":0,"reason":"INVALID_TARGET"}],"activations":[],"entities":[{"id":"a","modules":[{"path":"med:0","targetId":null,"state":"online"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}],"activeEffects":[],"deliveries":[]}},
+      {"ticks":6,"expect":{"activations":[],"deliveries":[],"activeEffects":[]}}
+    ]
+  },
+  {
+    "id": "warp-before",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nWarp Disruptor II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});",
+    "steps": [
+      {"ticks":2,"commands":[{"ship":"a","action":"lock","target":"b"}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":1,"sourceId":"a","targetId":"b","module":null,"commandSeq":0,"reason":null}],"activations":[],"activeEffects":[]}},
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"med:0","target":"b","timeUs":2685927}],"expect":{"outcomes":[{"kind":"commandRejected","timeUs":2685927,"sourceId":"a","targetId":"b","module":"med:0","commandSeq":1,"reason":"TARGET_NOT_LOCKED"}],"activations":[],"entities":[{"id":"a","modules":[{"path":"med:0","targetId":null,"state":"online"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}],"activeEffects":[],"deliveries":[]}},
+      {"ticks":6,"expect":{"activations":[],"deliveries":[],"activeEffects":[]}}
+    ]
+  },
+  {
+    "id": "warp-equal",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nWarp Disruptor II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});",
+    "steps": [
+      {"ticks":2,"commands":[{"ship":"a","action":"lock","target":"b"}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":1,"sourceId":"a","targetId":"b","module":null,"commandSeq":0,"reason":null}],"activations":[],"activeEffects":[]}},
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"med:0","target":"b","timeUs":2685928}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":2685928,"sourceId":"a","targetId":"b","module":"med:0","commandSeq":1,"reason":null}],"activations":[{"kind":"activated","timeUs":2685928,"sourceId":"a","targetId":"b","module":"med:0"}],"entities":[{"id":"a","modules":[{"path":"med:0","targetId":"b","state":"active"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}],"activeEffects":[{"sourceId":"a","targetId":"b","module":"med:0","channel":"scram","startUs":2685928}]}}
+    ]
+  },
+  {
+    "id": "warp-after",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nWarp Disruptor II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});",
+    "steps": [
+      {"ticks":2,"commands":[{"ship":"a","action":"lock","target":"b"}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":1,"sourceId":"a","targetId":"b","module":null,"commandSeq":0,"reason":null}],"activations":[],"activeEffects":[]}},
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"med:0","target":"b","timeUs":2685929}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":2685929,"sourceId":"a","targetId":"b","module":"med:0","commandSeq":1,"reason":null}],"activations":[{"kind":"activated","timeUs":2685929,"sourceId":"a","targetId":"b","module":"med:0"}],"entities":[{"id":"a","modules":[{"path":"med:0","targetId":"b","state":"active"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}],"activeEffects":[{"sourceId":"a","targetId":"b","module":"med:0","channel":"scram","startUs":2685929}]}}
+    ]
+  },
+  {
+    "id": "warp-lost",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nWarp Disruptor II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});setup.lock('a','b');",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"med:0","target":"b","timeUs":800000},{"ship":"a","action":"unlock","target":"b","timeUs":200000}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":200000,"sourceId":"a","targetId":"b","module":null,"commandSeq":1,"reason":null},{"kind":"commandRejected","timeUs":800000,"sourceId":"a","targetId":"b","module":"med:0","commandSeq":0,"reason":"TARGET_NOT_LOCKED"}],"activations":[],"entities":[{"id":"a","modules":[{"path":"med:0","targetId":null,"state":"online"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}],"activeEffects":[],"deliveries":[]}},
+      {"ticks":6,"expect":{"activations":[],"deliveries":[],"activeEffects":[]}}
+    ]
+  },
+  {
+    "id": "warp-untimed-locked",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nWarp Disruptor II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});setup.lock('a','b');",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"med:0","target":"b"}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":1,"sourceId":"a","targetId":"b","module":"med:0","commandSeq":0,"reason":null}],"activations":[{"kind":"activated","timeUs":1,"sourceId":"a","targetId":"b","module":"med:0"}],"entities":[{"id":"a","modules":[{"path":"med:0","targetId":"b","state":"active"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}],"activeEffects":[{"sourceId":"a","targetId":"b","module":"med:0","channel":"scram","startUs":1}]}}
+    ]
+  },
+  {
+    "id": "warp-untimed-unlocked",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nWarp Disruptor II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"med:0","target":"b"}],"expect":{"outcomes":[{"kind":"commandRejected","timeUs":1,"sourceId":"a","targetId":"b","module":"med:0","commandSeq":0,"reason":"INVALID_TARGET"}],"activations":[],"entities":[{"id":"a","modules":[{"path":"med:0","targetId":null,"state":"online"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}],"activeEffects":[],"deliveries":[]}},
+      {"ticks":6,"expect":{"activations":[],"deliveries":[],"activeEffects":[]}}
+    ]
+  },
+  {
+    "id": "damp-before",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nRemote Sensor Dampener II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});",
+    "steps": [
+      {"ticks":2,"commands":[{"ship":"a","action":"lock","target":"b"}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":1,"sourceId":"a","targetId":"b","module":null,"commandSeq":0,"reason":null}],"activations":[],"activeEffects":[]}},
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"med:0","target":"b","timeUs":2685927}],"expect":{"outcomes":[{"kind":"commandRejected","timeUs":2685927,"sourceId":"a","targetId":"b","module":"med:0","commandSeq":1,"reason":"TARGET_NOT_LOCKED"}],"activations":[],"entities":[{"id":"a","modules":[{"path":"med:0","targetId":null,"state":"online"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}],"activeEffects":[],"deliveries":[]}},
+      {"ticks":6,"expect":{"activations":[],"deliveries":[],"activeEffects":[]}}
+    ]
+  },
+  {
+    "id": "damp-equal",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nRemote Sensor Dampener II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});",
+    "steps": [
+      {"ticks":2,"commands":[{"ship":"a","action":"lock","target":"b"}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":1,"sourceId":"a","targetId":"b","module":null,"commandSeq":0,"reason":null}],"activations":[],"activeEffects":[]}},
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"med:0","target":"b","timeUs":2685928}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":2685928,"sourceId":"a","targetId":"b","module":"med:0","commandSeq":1,"reason":null}],"activations":[{"kind":"activated","timeUs":2685928,"sourceId":"a","targetId":"b","module":"med:0"}],"entities":[{"id":"a","modules":[{"path":"med:0","targetId":"b","state":"active"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}],"activeEffects":[{"sourceId":"a","targetId":"b","module":"med:0","channel":"damp","startUs":2685928}]}}
+    ]
+  },
+  {
+    "id": "damp-after",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nRemote Sensor Dampener II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});",
+    "steps": [
+      {"ticks":2,"commands":[{"ship":"a","action":"lock","target":"b"}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":1,"sourceId":"a","targetId":"b","module":null,"commandSeq":0,"reason":null}],"activations":[],"activeEffects":[]}},
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"med:0","target":"b","timeUs":2685929}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":2685929,"sourceId":"a","targetId":"b","module":"med:0","commandSeq":1,"reason":null}],"activations":[{"kind":"activated","timeUs":2685929,"sourceId":"a","targetId":"b","module":"med:0"}],"entities":[{"id":"a","modules":[{"path":"med:0","targetId":"b","state":"active"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}],"activeEffects":[{"sourceId":"a","targetId":"b","module":"med:0","channel":"damp","startUs":2685929}]}}
+    ]
+  },
+  {
+    "id": "damp-lost",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nRemote Sensor Dampener II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});setup.lock('a','b');",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"med:0","target":"b","timeUs":800000},{"ship":"a","action":"unlock","target":"b","timeUs":200000}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":200000,"sourceId":"a","targetId":"b","module":null,"commandSeq":1,"reason":null},{"kind":"commandRejected","timeUs":800000,"sourceId":"a","targetId":"b","module":"med:0","commandSeq":0,"reason":"TARGET_NOT_LOCKED"}],"activations":[],"entities":[{"id":"a","modules":[{"path":"med:0","targetId":null,"state":"online"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}],"activeEffects":[],"deliveries":[]}},
+      {"ticks":6,"expect":{"activations":[],"deliveries":[],"activeEffects":[]}}
+    ]
+  },
+  {
+    "id": "damp-untimed-locked",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nRemote Sensor Dampener II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});setup.lock('a','b');",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"med:0","target":"b"}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":1,"sourceId":"a","targetId":"b","module":"med:0","commandSeq":0,"reason":null}],"activations":[{"kind":"activated","timeUs":1,"sourceId":"a","targetId":"b","module":"med:0"}],"entities":[{"id":"a","modules":[{"path":"med:0","targetId":"b","state":"active"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}],"activeEffects":[{"sourceId":"a","targetId":"b","module":"med:0","channel":"damp","startUs":1}]}}
+    ]
+  },
+  {
+    "id": "damp-untimed-unlocked",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nRemote Sensor Dampener II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"med:0","target":"b"}],"expect":{"outcomes":[{"kind":"commandRejected","timeUs":1,"sourceId":"a","targetId":"b","module":"med:0","commandSeq":0,"reason":"INVALID_TARGET"}],"activations":[],"entities":[{"id":"a","modules":[{"path":"med:0","targetId":null,"state":"online"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}],"activeEffects":[],"deliveries":[]}},
+      {"ticks":6,"expect":{"activations":[],"deliveries":[],"activeEffects":[]}}
+    ]
+  },
+  {
+    "id": "disrupt-before",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nTracking Disruptor II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});",
+    "steps": [
+      {"ticks":2,"commands":[{"ship":"a","action":"lock","target":"b"}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":1,"sourceId":"a","targetId":"b","module":null,"commandSeq":0,"reason":null}],"activations":[],"activeEffects":[]}},
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"med:0","target":"b","timeUs":2685927}],"expect":{"outcomes":[{"kind":"commandRejected","timeUs":2685927,"sourceId":"a","targetId":"b","module":"med:0","commandSeq":1,"reason":"TARGET_NOT_LOCKED"}],"activations":[],"entities":[{"id":"a","modules":[{"path":"med:0","targetId":null,"state":"online"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}],"activeEffects":[],"deliveries":[]}},
+      {"ticks":6,"expect":{"activations":[],"deliveries":[],"activeEffects":[]}}
+    ]
+  },
+  {
+    "id": "disrupt-equal",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nTracking Disruptor II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});",
+    "steps": [
+      {"ticks":2,"commands":[{"ship":"a","action":"lock","target":"b"}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":1,"sourceId":"a","targetId":"b","module":null,"commandSeq":0,"reason":null}],"activations":[],"activeEffects":[]}},
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"med:0","target":"b","timeUs":2685928}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":2685928,"sourceId":"a","targetId":"b","module":"med:0","commandSeq":1,"reason":null}],"activations":[{"kind":"activated","timeUs":2685928,"sourceId":"a","targetId":"b","module":"med:0"}],"entities":[{"id":"a","modules":[{"path":"med:0","targetId":"b","state":"active"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}],"activeEffects":[{"sourceId":"a","targetId":"b","module":"med:0","channel":"disrupt","startUs":2685928}]}}
+    ]
+  },
+  {
+    "id": "disrupt-after",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nTracking Disruptor II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});",
+    "steps": [
+      {"ticks":2,"commands":[{"ship":"a","action":"lock","target":"b"}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":1,"sourceId":"a","targetId":"b","module":null,"commandSeq":0,"reason":null}],"activations":[],"activeEffects":[]}},
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"med:0","target":"b","timeUs":2685929}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":2685929,"sourceId":"a","targetId":"b","module":"med:0","commandSeq":1,"reason":null}],"activations":[{"kind":"activated","timeUs":2685929,"sourceId":"a","targetId":"b","module":"med:0"}],"entities":[{"id":"a","modules":[{"path":"med:0","targetId":"b","state":"active"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}],"activeEffects":[{"sourceId":"a","targetId":"b","module":"med:0","channel":"disrupt","startUs":2685929}]}}
+    ]
+  },
+  {
+    "id": "disrupt-lost",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nTracking Disruptor II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});setup.lock('a','b');",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"med:0","target":"b","timeUs":800000},{"ship":"a","action":"unlock","target":"b","timeUs":200000}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":200000,"sourceId":"a","targetId":"b","module":null,"commandSeq":1,"reason":null},{"kind":"commandRejected","timeUs":800000,"sourceId":"a","targetId":"b","module":"med:0","commandSeq":0,"reason":"TARGET_NOT_LOCKED"}],"activations":[],"entities":[{"id":"a","modules":[{"path":"med:0","targetId":null,"state":"online"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}],"activeEffects":[],"deliveries":[]}},
+      {"ticks":6,"expect":{"activations":[],"deliveries":[],"activeEffects":[]}}
+    ]
+  },
+  {
+    "id": "disrupt-untimed-locked",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nTracking Disruptor II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});setup.lock('a','b');",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"med:0","target":"b"}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":1,"sourceId":"a","targetId":"b","module":"med:0","commandSeq":0,"reason":null}],"activations":[{"kind":"activated","timeUs":1,"sourceId":"a","targetId":"b","module":"med:0"}],"entities":[{"id":"a","modules":[{"path":"med:0","targetId":"b","state":"active"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}],"activeEffects":[{"sourceId":"a","targetId":"b","module":"med:0","channel":"disrupt","startUs":1}]}}
+    ]
+  },
+  {
+    "id": "disrupt-untimed-unlocked",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nTracking Disruptor II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"med:0","target":"b"}],"expect":{"outcomes":[{"kind":"commandRejected","timeUs":1,"sourceId":"a","targetId":"b","module":"med:0","commandSeq":0,"reason":"INVALID_TARGET"}],"activations":[],"entities":[{"id":"a","modules":[{"path":"med:0","targetId":null,"state":"online"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}],"activeEffects":[],"deliveries":[]}},
+      {"ticks":6,"expect":{"activations":[],"deliveries":[],"activeEffects":[]}}
+    ]
+  },
+  {
+    "id": "ecm-before",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nLadar ECM II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});",
+    "steps": [
+      {"ticks":2,"commands":[{"ship":"a","action":"lock","target":"b"}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":1,"sourceId":"a","targetId":"b","module":null,"commandSeq":0,"reason":null}],"activations":[],"activeEffects":[]}},
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"med:0","target":"b","timeUs":2685927}],"expect":{"outcomes":[{"kind":"commandRejected","timeUs":2685927,"sourceId":"a","targetId":"b","module":"med:0","commandSeq":1,"reason":"TARGET_NOT_LOCKED"}],"activations":[],"entities":[{"id":"a","modules":[{"path":"med:0","targetId":null,"state":"online"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}],"activeEffects":[],"deliveries":[]}},
+      {"ticks":6,"expect":{"activations":[],"deliveries":[],"activeEffects":[]}}
+    ]
+  },
+  {
+    "id": "ecm-equal",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nLadar ECM II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});",
+    "steps": [
+      {"ticks":2,"commands":[{"ship":"a","action":"lock","target":"b"}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":1,"sourceId":"a","targetId":"b","module":null,"commandSeq":0,"reason":null}],"activations":[],"activeEffects":[]}},
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"med:0","target":"b","timeUs":2685928}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":2685928,"sourceId":"a","targetId":"b","module":"med:0","commandSeq":1,"reason":null}],"activations":[{"kind":"activated","timeUs":2685928,"sourceId":"a","targetId":"b","module":"med:0"}],"entities":[{"id":"a","modules":[{"path":"med:0","targetId":"b","state":"active"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}]}}
+    ]
+  },
+  {
+    "id": "ecm-after",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nLadar ECM II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});",
+    "steps": [
+      {"ticks":2,"commands":[{"ship":"a","action":"lock","target":"b"}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":1,"sourceId":"a","targetId":"b","module":null,"commandSeq":0,"reason":null}],"activations":[],"activeEffects":[]}},
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"med:0","target":"b","timeUs":2685929}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":2685929,"sourceId":"a","targetId":"b","module":"med:0","commandSeq":1,"reason":null}],"activations":[{"kind":"activated","timeUs":2685929,"sourceId":"a","targetId":"b","module":"med:0"}],"entities":[{"id":"a","modules":[{"path":"med:0","targetId":"b","state":"active"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}]}}
+    ]
+  },
+  {
+    "id": "ecm-lost",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nLadar ECM II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});setup.lock('a','b');",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"med:0","target":"b","timeUs":800000},{"ship":"a","action":"unlock","target":"b","timeUs":200000}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":200000,"sourceId":"a","targetId":"b","module":null,"commandSeq":1,"reason":null},{"kind":"commandRejected","timeUs":800000,"sourceId":"a","targetId":"b","module":"med:0","commandSeq":0,"reason":"TARGET_NOT_LOCKED"}],"activations":[],"entities":[{"id":"a","modules":[{"path":"med:0","targetId":null,"state":"online"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}],"activeEffects":[],"deliveries":[]}},
+      {"ticks":6,"expect":{"activations":[],"deliveries":[],"activeEffects":[]}}
+    ]
+  },
+  {
+    "id": "ecm-untimed-locked",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nLadar ECM II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});setup.lock('a','b');",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"med:0","target":"b"}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":1,"sourceId":"a","targetId":"b","module":"med:0","commandSeq":0,"reason":null}],"activations":[{"kind":"activated","timeUs":1,"sourceId":"a","targetId":"b","module":"med:0"}],"entities":[{"id":"a","modules":[{"path":"med:0","targetId":"b","state":"active"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}]}}
+    ]
+  },
+  {
+    "id": "ecm-untimed-unlocked",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nLadar ECM II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"med:0","target":"b"}],"expect":{"outcomes":[{"kind":"commandRejected","timeUs":1,"sourceId":"a","targetId":"b","module":"med:0","commandSeq":0,"reason":"INVALID_TARGET"}],"activations":[],"entities":[{"id":"a","modules":[{"path":"med:0","targetId":null,"state":"online"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}],"activeEffects":[],"deliveries":[]}},
+      {"ticks":6,"expect":{"activations":[],"deliveries":[],"activeEffects":[]}}
+    ]
+  },
+  {
+    "id": "neut-before",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nSmall Energy Neutralizer II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});",
+    "steps": [
+      {"ticks":2,"commands":[{"ship":"a","action":"lock","target":"b"}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":1,"sourceId":"a","targetId":"b","module":null,"commandSeq":0,"reason":null}],"activations":[],"activeEffects":[]}},
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"high:0","target":"b","timeUs":2685927}],"expect":{"outcomes":[{"kind":"commandRejected","timeUs":2685927,"sourceId":"a","targetId":"b","module":"high:0","commandSeq":1,"reason":"TARGET_NOT_LOCKED"}],"activations":[],"entities":[{"id":"a","modules":[{"path":"high:0","targetId":null,"state":"online"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}],"activeEffects":[],"deliveries":[]}},
+      {"ticks":6,"expect":{"activations":[],"deliveries":[],"activeEffects":[]}}
+    ]
+  },
+  {
+    "id": "neut-equal",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nSmall Energy Neutralizer II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});",
+    "steps": [
+      {"ticks":2,"commands":[{"ship":"a","action":"lock","target":"b"}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":1,"sourceId":"a","targetId":"b","module":null,"commandSeq":0,"reason":null}],"activations":[],"activeEffects":[]}},
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"high:0","target":"b","timeUs":2685928}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":2685928,"sourceId":"a","targetId":"b","module":"high:0","commandSeq":1,"reason":null}],"activations":[{"kind":"activated","timeUs":2685928,"sourceId":"a","targetId":"b","module":"high:0"}],"entities":[{"id":"a","modules":[{"path":"high:0","targetId":"b","state":"active"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}],"deliveries":[{"kind":"energy","sourceId":"a","targetId":"b","module":"high:0","timeUs":2685928}]}}
+    ]
+  },
+  {
+    "id": "neut-after",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nSmall Energy Neutralizer II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});",
+    "steps": [
+      {"ticks":2,"commands":[{"ship":"a","action":"lock","target":"b"}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":1,"sourceId":"a","targetId":"b","module":null,"commandSeq":0,"reason":null}],"activations":[],"activeEffects":[]}},
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"high:0","target":"b","timeUs":2685929}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":2685929,"sourceId":"a","targetId":"b","module":"high:0","commandSeq":1,"reason":null}],"activations":[{"kind":"activated","timeUs":2685929,"sourceId":"a","targetId":"b","module":"high:0"}],"entities":[{"id":"a","modules":[{"path":"high:0","targetId":"b","state":"active"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}],"deliveries":[{"kind":"energy","sourceId":"a","targetId":"b","module":"high:0","timeUs":2685929}]}}
+    ]
+  },
+  {
+    "id": "neut-lost",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nSmall Energy Neutralizer II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});setup.lock('a','b');",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"high:0","target":"b","timeUs":800000},{"ship":"a","action":"unlock","target":"b","timeUs":200000}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":200000,"sourceId":"a","targetId":"b","module":null,"commandSeq":1,"reason":null},{"kind":"commandRejected","timeUs":800000,"sourceId":"a","targetId":"b","module":"high:0","commandSeq":0,"reason":"TARGET_NOT_LOCKED"}],"activations":[],"entities":[{"id":"a","modules":[{"path":"high:0","targetId":null,"state":"online"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}],"activeEffects":[],"deliveries":[]}},
+      {"ticks":6,"expect":{"activations":[],"deliveries":[],"activeEffects":[]}}
+    ]
+  },
+  {
+    "id": "neut-untimed-locked",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nSmall Energy Neutralizer II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});setup.lock('a','b');",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"high:0","target":"b"}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":1,"sourceId":"a","targetId":"b","module":"high:0","commandSeq":0,"reason":null}],"activations":[{"kind":"activated","timeUs":1,"sourceId":"a","targetId":"b","module":"high:0"}],"entities":[{"id":"a","modules":[{"path":"high:0","targetId":"b","state":"active"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}],"deliveries":[{"kind":"energy","sourceId":"a","targetId":"b","module":"high:0","timeUs":1}]}}
+    ]
+  },
+  {
+    "id": "neut-untimed-unlocked",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nSmall Energy Neutralizer II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"high:0","target":"b"}],"expect":{"outcomes":[{"kind":"commandRejected","timeUs":1,"sourceId":"a","targetId":"b","module":"high:0","commandSeq":0,"reason":"INVALID_TARGET"}],"activations":[],"entities":[{"id":"a","modules":[{"path":"high:0","targetId":null,"state":"online"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}],"activeEffects":[],"deliveries":[]}},
+      {"ticks":6,"expect":{"activations":[],"deliveries":[],"activeEffects":[]}}
+    ]
+  },
+  {
+    "id": "nos-before",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nSmall Energy Nosferatu II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});",
+    "steps": [
+      {"ticks":2,"commands":[{"ship":"a","action":"lock","target":"b"}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":1,"sourceId":"a","targetId":"b","module":null,"commandSeq":0,"reason":null}],"activations":[],"activeEffects":[]}},
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"high:0","target":"b","timeUs":2685927}],"expect":{"outcomes":[{"kind":"commandRejected","timeUs":2685927,"sourceId":"a","targetId":"b","module":"high:0","commandSeq":1,"reason":"TARGET_NOT_LOCKED"}],"activations":[],"entities":[{"id":"a","modules":[{"path":"high:0","targetId":null,"state":"online"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}],"activeEffects":[],"deliveries":[]}},
+      {"ticks":6,"expect":{"activations":[],"deliveries":[],"activeEffects":[]}}
+    ]
+  },
+  {
+    "id": "nos-equal",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nSmall Energy Nosferatu II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});",
+    "steps": [
+      {"ticks":2,"commands":[{"ship":"a","action":"lock","target":"b"}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":1,"sourceId":"a","targetId":"b","module":null,"commandSeq":0,"reason":null}],"activations":[],"activeEffects":[]}},
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"high:0","target":"b","timeUs":2685928}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":2685928,"sourceId":"a","targetId":"b","module":"high:0","commandSeq":1,"reason":null}],"activations":[{"kind":"activated","timeUs":2685928,"sourceId":"a","targetId":"b","module":"high:0"}],"entities":[{"id":"a","modules":[{"path":"high:0","targetId":"b","state":"active"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}],"deliveries":[{"kind":"energy","sourceId":"a","targetId":"b","module":"high:0","timeUs":2685928}]}}
+    ]
+  },
+  {
+    "id": "nos-after",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nSmall Energy Nosferatu II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});",
+    "steps": [
+      {"ticks":2,"commands":[{"ship":"a","action":"lock","target":"b"}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":1,"sourceId":"a","targetId":"b","module":null,"commandSeq":0,"reason":null}],"activations":[],"activeEffects":[]}},
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"high:0","target":"b","timeUs":2685929}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":2685929,"sourceId":"a","targetId":"b","module":"high:0","commandSeq":1,"reason":null}],"activations":[{"kind":"activated","timeUs":2685929,"sourceId":"a","targetId":"b","module":"high:0"}],"entities":[{"id":"a","modules":[{"path":"high:0","targetId":"b","state":"active"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}],"deliveries":[{"kind":"energy","sourceId":"a","targetId":"b","module":"high:0","timeUs":2685929}]}}
+    ]
+  },
+  {
+    "id": "nos-lost",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nSmall Energy Nosferatu II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});setup.lock('a','b');",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"high:0","target":"b","timeUs":800000},{"ship":"a","action":"unlock","target":"b","timeUs":200000}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":200000,"sourceId":"a","targetId":"b","module":null,"commandSeq":1,"reason":null},{"kind":"commandRejected","timeUs":800000,"sourceId":"a","targetId":"b","module":"high:0","commandSeq":0,"reason":"TARGET_NOT_LOCKED"}],"activations":[],"entities":[{"id":"a","modules":[{"path":"high:0","targetId":null,"state":"online"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}],"activeEffects":[],"deliveries":[]}},
+      {"ticks":6,"expect":{"activations":[],"deliveries":[],"activeEffects":[]}}
+    ]
+  },
+  {
+    "id": "nos-untimed-locked",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nSmall Energy Nosferatu II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});setup.lock('a','b');",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"high:0","target":"b"}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":1,"sourceId":"a","targetId":"b","module":"high:0","commandSeq":0,"reason":null}],"activations":[{"kind":"activated","timeUs":1,"sourceId":"a","targetId":"b","module":"high:0"}],"entities":[{"id":"a","modules":[{"path":"high:0","targetId":"b","state":"active"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}],"deliveries":[{"kind":"energy","sourceId":"a","targetId":"b","module":"high:0","timeUs":1}]}}
+    ]
+  },
+  {
+    "id": "nos-untimed-unlocked",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nSmall Energy Nosferatu II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"high:0","target":"b"}],"expect":{"outcomes":[{"kind":"commandRejected","timeUs":1,"sourceId":"a","targetId":"b","module":"high:0","commandSeq":0,"reason":"INVALID_TARGET"}],"activations":[],"entities":[{"id":"a","modules":[{"path":"high:0","targetId":null,"state":"online"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}],"activeEffects":[],"deliveries":[]}},
+      {"ticks":6,"expect":{"activations":[],"deliveries":[],"activeEffects":[]}}
+    ]
+  },
+  {
+    "id": "transfer-before",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nSmall Remote Capacitor Transmitter II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});",
+    "steps": [
+      {"ticks":2,"commands":[{"ship":"a","action":"lock","target":"b"}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":1,"sourceId":"a","targetId":"b","module":null,"commandSeq":0,"reason":null}],"activations":[],"activeEffects":[]}},
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"high:0","target":"b","timeUs":2685927}],"expect":{"outcomes":[{"kind":"commandRejected","timeUs":2685927,"sourceId":"a","targetId":"b","module":"high:0","commandSeq":1,"reason":"TARGET_NOT_LOCKED"}],"activations":[],"entities":[{"id":"a","modules":[{"path":"high:0","targetId":null,"state":"online"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}],"activeEffects":[],"deliveries":[]}},
+      {"ticks":6,"expect":{"activations":[],"deliveries":[],"activeEffects":[]}}
+    ]
+  },
+  {
+    "id": "transfer-equal",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nSmall Remote Capacitor Transmitter II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});",
+    "steps": [
+      {"ticks":2,"commands":[{"ship":"a","action":"lock","target":"b"}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":1,"sourceId":"a","targetId":"b","module":null,"commandSeq":0,"reason":null}],"activations":[],"activeEffects":[]}},
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"high:0","target":"b","timeUs":2685928}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":2685928,"sourceId":"a","targetId":"b","module":"high:0","commandSeq":1,"reason":null}],"activations":[{"kind":"activated","timeUs":2685928,"sourceId":"a","targetId":"b","module":"high:0"}],"entities":[{"id":"a","modules":[{"path":"high:0","targetId":"b","state":"active"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}],"deliveries":[{"kind":"energy","sourceId":"a","targetId":"b","module":"high:0","timeUs":2685928}]}}
+    ]
+  },
+  {
+    "id": "transfer-after",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nSmall Remote Capacitor Transmitter II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});",
+    "steps": [
+      {"ticks":2,"commands":[{"ship":"a","action":"lock","target":"b"}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":1,"sourceId":"a","targetId":"b","module":null,"commandSeq":0,"reason":null}],"activations":[],"activeEffects":[]}},
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"high:0","target":"b","timeUs":2685929}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":2685929,"sourceId":"a","targetId":"b","module":"high:0","commandSeq":1,"reason":null}],"activations":[{"kind":"activated","timeUs":2685929,"sourceId":"a","targetId":"b","module":"high:0"}],"entities":[{"id":"a","modules":[{"path":"high:0","targetId":"b","state":"active"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}],"deliveries":[{"kind":"energy","sourceId":"a","targetId":"b","module":"high:0","timeUs":2685929}]}}
+    ]
+  },
+  {
+    "id": "transfer-lost",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nSmall Remote Capacitor Transmitter II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});setup.lock('a','b');",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"high:0","target":"b","timeUs":800000},{"ship":"a","action":"unlock","target":"b","timeUs":200000}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":200000,"sourceId":"a","targetId":"b","module":null,"commandSeq":1,"reason":null},{"kind":"commandRejected","timeUs":800000,"sourceId":"a","targetId":"b","module":"high:0","commandSeq":0,"reason":"TARGET_NOT_LOCKED"}],"activations":[],"entities":[{"id":"a","modules":[{"path":"high:0","targetId":null,"state":"online"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}],"activeEffects":[],"deliveries":[]}},
+      {"ticks":6,"expect":{"activations":[],"deliveries":[],"activeEffects":[]}}
+    ]
+  },
+  {
+    "id": "transfer-untimed-locked",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nSmall Remote Capacitor Transmitter II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});setup.lock('a','b');",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"high:0","target":"b"}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":1,"sourceId":"a","targetId":"b","module":"high:0","commandSeq":0,"reason":null}],"activations":[{"kind":"activated","timeUs":1,"sourceId":"a","targetId":"b","module":"high:0"}],"entities":[{"id":"a","modules":[{"path":"high:0","targetId":"b","state":"active"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}],"deliveries":[{"kind":"energy","sourceId":"a","targetId":"b","module":"high:0","timeUs":1}]}}
+    ]
+  },
+  {
+    "id": "transfer-untimed-unlocked",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nSmall Remote Capacitor Transmitter II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"high:0","target":"b"}],"expect":{"outcomes":[{"kind":"commandRejected","timeUs":1,"sourceId":"a","targetId":"b","module":"high:0","commandSeq":0,"reason":"INVALID_TARGET"}],"activations":[],"entities":[{"id":"a","modules":[{"path":"high:0","targetId":null,"state":"online"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}],"activeEffects":[],"deliveries":[]}},
+      {"ticks":6,"expect":{"activations":[],"deliveries":[],"activeEffects":[]}}
+    ]
+  },
+  {
+    "id": "shield-before",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nSmall Remote Shield Booster II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});",
+    "steps": [
+      {"ticks":2,"commands":[{"ship":"a","action":"lock","target":"b"}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":1,"sourceId":"a","targetId":"b","module":null,"commandSeq":0,"reason":null}],"activations":[],"activeEffects":[]}},
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"high:0","target":"b","timeUs":2685927}],"expect":{"outcomes":[{"kind":"commandRejected","timeUs":2685927,"sourceId":"a","targetId":"b","module":"high:0","commandSeq":1,"reason":"TARGET_NOT_LOCKED"}],"activations":[],"entities":[{"id":"a","modules":[{"path":"high:0","targetId":null,"state":"online"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}],"activeEffects":[],"deliveries":[]}},
+      {"ticks":6,"expect":{"activations":[],"deliveries":[],"activeEffects":[]}}
+    ]
+  },
+  {
+    "id": "shield-equal",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nSmall Remote Shield Booster II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});",
+    "steps": [
+      {"ticks":2,"commands":[{"ship":"a","action":"lock","target":"b"}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":1,"sourceId":"a","targetId":"b","module":null,"commandSeq":0,"reason":null}],"activations":[],"activeEffects":[]}},
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"high:0","target":"b","timeUs":2685928}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":2685928,"sourceId":"a","targetId":"b","module":"high:0","commandSeq":1,"reason":null}],"activations":[{"kind":"activated","timeUs":2685928,"sourceId":"a","targetId":"b","module":"high:0"}],"entities":[{"id":"a","modules":[{"path":"high:0","targetId":"b","state":"active"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}],"deliveries":[{"kind":"repair","sourceId":"a","targetId":"b","module":"high:0","timeUs":2685928}]}}
+    ]
+  },
+  {
+    "id": "shield-after",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nSmall Remote Shield Booster II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});",
+    "steps": [
+      {"ticks":2,"commands":[{"ship":"a","action":"lock","target":"b"}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":1,"sourceId":"a","targetId":"b","module":null,"commandSeq":0,"reason":null}],"activations":[],"activeEffects":[]}},
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"high:0","target":"b","timeUs":2685929}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":2685929,"sourceId":"a","targetId":"b","module":"high:0","commandSeq":1,"reason":null}],"activations":[{"kind":"activated","timeUs":2685929,"sourceId":"a","targetId":"b","module":"high:0"}],"entities":[{"id":"a","modules":[{"path":"high:0","targetId":"b","state":"active"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}],"deliveries":[{"kind":"repair","sourceId":"a","targetId":"b","module":"high:0","timeUs":2685929}]}}
+    ]
+  },
+  {
+    "id": "shield-lost",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nSmall Remote Shield Booster II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});setup.lock('a','b');",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"high:0","target":"b","timeUs":800000},{"ship":"a","action":"unlock","target":"b","timeUs":200000}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":200000,"sourceId":"a","targetId":"b","module":null,"commandSeq":1,"reason":null},{"kind":"commandRejected","timeUs":800000,"sourceId":"a","targetId":"b","module":"high:0","commandSeq":0,"reason":"TARGET_NOT_LOCKED"}],"activations":[],"entities":[{"id":"a","modules":[{"path":"high:0","targetId":null,"state":"online"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}],"activeEffects":[],"deliveries":[]}},
+      {"ticks":6,"expect":{"activations":[],"deliveries":[],"activeEffects":[]}}
+    ]
+  },
+  {
+    "id": "shield-untimed-locked",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nSmall Remote Shield Booster II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});setup.lock('a','b');",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"high:0","target":"b"}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":1,"sourceId":"a","targetId":"b","module":"high:0","commandSeq":0,"reason":null}],"activations":[{"kind":"activated","timeUs":1,"sourceId":"a","targetId":"b","module":"high:0"}],"entities":[{"id":"a","modules":[{"path":"high:0","targetId":"b","state":"active"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}],"deliveries":[{"kind":"repair","sourceId":"a","targetId":"b","module":"high:0","timeUs":1}]}}
+    ]
+  },
+  {
+    "id": "shield-untimed-unlocked",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nSmall Remote Shield Booster II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"high:0","target":"b"}],"expect":{"outcomes":[{"kind":"commandRejected","timeUs":1,"sourceId":"a","targetId":"b","module":"high:0","commandSeq":0,"reason":"INVALID_TARGET"}],"activations":[],"entities":[{"id":"a","modules":[{"path":"high:0","targetId":null,"state":"online"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}],"activeEffects":[],"deliveries":[]}},
+      {"ticks":6,"expect":{"activations":[],"deliveries":[],"activeEffects":[]}}
+    ]
+  },
+  {
+    "id": "armor-before",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nSmall Remote Armor Repairer II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});",
+    "steps": [
+      {"ticks":2,"commands":[{"ship":"a","action":"lock","target":"b"}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":1,"sourceId":"a","targetId":"b","module":null,"commandSeq":0,"reason":null}],"activations":[],"activeEffects":[]}},
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"high:0","target":"b","timeUs":2685927}],"expect":{"outcomes":[{"kind":"commandRejected","timeUs":2685927,"sourceId":"a","targetId":"b","module":"high:0","commandSeq":1,"reason":"TARGET_NOT_LOCKED"}],"activations":[],"entities":[{"id":"a","modules":[{"path":"high:0","targetId":null,"state":"online"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}],"activeEffects":[],"deliveries":[]}},
+      {"ticks":6,"expect":{"activations":[],"deliveries":[],"activeEffects":[]}}
+    ]
+  },
+  {
+    "id": "armor-equal",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nSmall Remote Armor Repairer II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});",
+    "steps": [
+      {"ticks":2,"commands":[{"ship":"a","action":"lock","target":"b"}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":1,"sourceId":"a","targetId":"b","module":null,"commandSeq":0,"reason":null}],"activations":[],"activeEffects":[]}},
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"high:0","target":"b","timeUs":2685928}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":2685928,"sourceId":"a","targetId":"b","module":"high:0","commandSeq":1,"reason":null}],"activations":[{"kind":"activated","timeUs":2685928,"sourceId":"a","targetId":"b","module":"high:0"}],"entities":[{"id":"a","modules":[{"path":"high:0","targetId":"b","state":"active"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}]}},
+      {"ticks":5,"expect":{"deliveries":[{"kind":"repair","sourceId":"a","targetId":"b","module":"high:0"}]}}
+    ]
+  },
+  {
+    "id": "armor-after",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nSmall Remote Armor Repairer II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});",
+    "steps": [
+      {"ticks":2,"commands":[{"ship":"a","action":"lock","target":"b"}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":1,"sourceId":"a","targetId":"b","module":null,"commandSeq":0,"reason":null}],"activations":[],"activeEffects":[]}},
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"high:0","target":"b","timeUs":2685929}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":2685929,"sourceId":"a","targetId":"b","module":"high:0","commandSeq":1,"reason":null}],"activations":[{"kind":"activated","timeUs":2685929,"sourceId":"a","targetId":"b","module":"high:0"}],"entities":[{"id":"a","modules":[{"path":"high:0","targetId":"b","state":"active"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}]}},
+      {"ticks":5,"expect":{"deliveries":[{"kind":"repair","sourceId":"a","targetId":"b","module":"high:0"}]}}
+    ]
+  },
+  {
+    "id": "armor-lost",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nSmall Remote Armor Repairer II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});setup.lock('a','b');",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"high:0","target":"b","timeUs":800000},{"ship":"a","action":"unlock","target":"b","timeUs":200000}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":200000,"sourceId":"a","targetId":"b","module":null,"commandSeq":1,"reason":null},{"kind":"commandRejected","timeUs":800000,"sourceId":"a","targetId":"b","module":"high:0","commandSeq":0,"reason":"TARGET_NOT_LOCKED"}],"activations":[],"entities":[{"id":"a","modules":[{"path":"high:0","targetId":null,"state":"online"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}],"activeEffects":[],"deliveries":[]}},
+      {"ticks":6,"expect":{"activations":[],"deliveries":[],"activeEffects":[]}}
+    ]
+  },
+  {
+    "id": "armor-untimed-locked",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nSmall Remote Armor Repairer II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});setup.lock('a','b');",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"high:0","target":"b"}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":1,"sourceId":"a","targetId":"b","module":"high:0","commandSeq":0,"reason":null}],"activations":[{"kind":"activated","timeUs":1,"sourceId":"a","targetId":"b","module":"high:0"}],"entities":[{"id":"a","modules":[{"path":"high:0","targetId":"b","state":"active"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}]}},
+      {"ticks":5,"expect":{"deliveries":[{"kind":"repair","sourceId":"a","targetId":"b","module":"high:0"}]}}
+    ]
+  },
+  {
+    "id": "armor-untimed-unlocked",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nSmall Remote Armor Repairer II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"high:0","target":"b"}],"expect":{"outcomes":[{"kind":"commandRejected","timeUs":1,"sourceId":"a","targetId":"b","module":"high:0","commandSeq":0,"reason":"INVALID_TARGET"}],"activations":[],"entities":[{"id":"a","modules":[{"path":"high:0","targetId":null,"state":"online"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}],"activeEffects":[],"deliveries":[]}},
+      {"ticks":6,"expect":{"activations":[],"deliveries":[],"activeEffects":[]}}
+    ]
+  },
+  {
+    "id": "second-lock-turret-web",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nStasis Webifier II\n200mm AutoCannon II, EMP S\n"},{"id":"b","team":"blue","eft":"[Rifter, b]\n"},{"id":"c","team":"blue","eft":"[Rifter, c]\n"}],
+    "setup": "setup.place('b',[5000,0,0],[0,0,0]);setup.place('c',[5000,0,0],[0,0,0]);",
+    "steps": [
+      {"ticks":2,"commands":[{"ship":"a","action":"lock","target":"b"}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":1,"sourceId":"a","targetId":"b","module":null,"commandSeq":0,"reason":null}]}},
+      {"ticks":3,"commands":[{"ship":"a","action":"lock","target":"c","timeUs":2685929}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":2685929,"sourceId":"a","targetId":"c","module":null,"commandSeq":1,"reason":null}]}},
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"high:0","target":"c","timeUs":5371857},{"ship":"a","action":"activate","module":"med:0","target":"c","timeUs":5371857}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":5371857,"sourceId":"a","targetId":"c","module":"high:0","commandSeq":2,"reason":null},{"kind":"commandApplied","timeUs":5371857,"sourceId":"a","targetId":"c","module":"med:0","commandSeq":3,"reason":null}],"activations":[{"kind":"activated","timeUs":5371857,"sourceId":"a","targetId":"c","module":"high:0"},{"kind":"activated","timeUs":5371857,"sourceId":"a","targetId":"c","module":"med:0"}],"deliveries":[{"kind":"turretShot","timeUs":5371857,"targetId":"c","module":"high:0"}],"activeEffects":[{"channel":"web","targetId":"c","startUs":5371857,"magnitude":{"maxSpeed":-0.6}}]}}
+    ]
+  },
+  {
+    "id": "web-lost-equal",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nStasis Webifier II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});setup.lock('a','b');",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"unlock","target":"b","timeUs":800000},{"ship":"a","action":"activate","module":"med:0","target":"b","timeUs":800000}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":800000,"sourceId":"a","targetId":"b","module":null,"commandSeq":0,"reason":null},{"kind":"commandRejected","timeUs":800000,"sourceId":"a","targetId":"b","module":"med:0","commandSeq":1,"reason":"TARGET_NOT_LOCKED"}],"activations":[],"entities":[{"id":"a","modules":[{"path":"med:0","targetId":null,"state":"online"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}],"activeEffects":[],"deliveries":[]}},
+      {"ticks":6,"expect":{"activations":[],"deliveries":[],"activeEffects":[]}}
+    ]
+  },
+  {
+    "id": "web-single-binding",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nStasis Webifier II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"},{"id":"c","team":"red","eft":"[Rifter, c]\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});setup.lock('a','b');setup.place('c',[500,0,0],[0,0,0]);setup.lock('a','c');",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"med:0","target":"b","timeUs":800000},{"ship":"a","action":"activate","module":"med:0","target":"c","timeUs":800000}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":800000,"sourceId":"a","targetId":"b","module":"med:0","commandSeq":0,"reason":null},{"kind":"commandRejected","timeUs":800000,"sourceId":"a","targetId":"c","module":"med:0","commandSeq":1,"reason":"UNSUPPORTED_MECHANISM"}],"activations":[{"timeUs":800000,"sourceId":"a","targetId":"b","module":"med:0"}],"entities":[{"id":"a","modules":[{"targetId":"b","state":"active"}]},{"id":"b"},{"id":"c"}]}}
+    ]
+  },
+  {
+    "id": "web-source-destroyed",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nStasis Webifier II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"},{"id":"killer","team":"red","eft":"[Rifter, killer]\n200mm AutoCannon II, EMP S\n200mm AutoCannon II, EMP S\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('a',{capacitor:.5});setup.lock('a','b');setup.place('killer',[1000,0,0],[0,0,0]);setup.lock('killer','a');setup.setFractions('a',{shield:0,armor:0,hull:.001});",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"killer","action":"activate","module":"high:0","target":"a","timeUs":200000},{"ship":"a","action":"activate","module":"med:0","target":"b","timeUs":800000}],"expect":{"outcomes":[{"kind":"commandApplied","sourceId":"killer","targetId":"a","module":"high:0","timeUs":200000,"commandSeq":0},{"kind":"commandRejected","timeUs":800000,"sourceId":"a","targetId":"b","module":"med:0","commandSeq":1,"reason":"ENTITY_NOT_IN_SPACE"}],"activations":[{"sourceId":"killer","targetId":"a","module":"high:0","timeUs":200000}],"activeEffects":[],"entities":[{"id":"a","state":"destroyed","modules":[{"targetId":null}]},{"id":"b"},{"id":"killer"}]}}
+    ]
+  },
+  {
+    "id": "web-target-destroyed",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nStasis Webifier II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"},{"id":"killer","team":"red","eft":"[Rifter, killer]\n200mm AutoCannon II, EMP S\n200mm AutoCannon II, EMP S\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('a',{capacitor:.5});setup.lock('a','b');setup.place('killer',[1000,0,0],[0,0,0]);setup.lock('killer','b');setup.setFractions('b',{shield:0,armor:0,hull:.001});",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"killer","action":"activate","module":"high:0","target":"b","timeUs":200000},{"ship":"a","action":"activate","module":"med:0","target":"b","timeUs":800000}],"expect":{"outcomes":[{"kind":"commandApplied","sourceId":"killer","targetId":"b","module":"high:0","timeUs":200000,"commandSeq":0},{"kind":"commandRejected","timeUs":800000,"sourceId":"a","targetId":"b","module":"med:0","commandSeq":1,"reason":"TARGET_DESTROYED"}],"activations":[{"sourceId":"killer","targetId":"b","module":"high:0","timeUs":200000}],"activeEffects":[],"entities":[{"id":"a","modules":[{"targetId":null}]},{"id":"b","state":"destroyed"},{"id":"killer"}]}}
+    ]
+  },
+  {
+    "id": "painter-lost-equal",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nTarget Painter II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});setup.lock('a','b');",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"unlock","target":"b","timeUs":800000},{"ship":"a","action":"activate","module":"med:0","target":"b","timeUs":800000}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":800000,"sourceId":"a","targetId":"b","module":null,"commandSeq":0,"reason":null},{"kind":"commandRejected","timeUs":800000,"sourceId":"a","targetId":"b","module":"med:0","commandSeq":1,"reason":"TARGET_NOT_LOCKED"}],"activations":[],"entities":[{"id":"a","modules":[{"path":"med:0","targetId":null,"state":"online"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}],"activeEffects":[],"deliveries":[]}},
+      {"ticks":6,"expect":{"activations":[],"deliveries":[],"activeEffects":[]}}
+    ]
+  },
+  {
+    "id": "painter-single-binding",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nTarget Painter II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"},{"id":"c","team":"red","eft":"[Rifter, c]\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});setup.lock('a','b');setup.place('c',[500,0,0],[0,0,0]);setup.lock('a','c');",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"med:0","target":"b","timeUs":800000},{"ship":"a","action":"activate","module":"med:0","target":"c","timeUs":800000}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":800000,"sourceId":"a","targetId":"b","module":"med:0","commandSeq":0,"reason":null},{"kind":"commandRejected","timeUs":800000,"sourceId":"a","targetId":"c","module":"med:0","commandSeq":1,"reason":"UNSUPPORTED_MECHANISM"}],"activations":[{"timeUs":800000,"sourceId":"a","targetId":"b","module":"med:0"}],"entities":[{"id":"a","modules":[{"targetId":"b","state":"active"}]},{"id":"b"},{"id":"c"}]}}
+    ]
+  },
+  {
+    "id": "painter-source-destroyed",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nTarget Painter II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"},{"id":"killer","team":"red","eft":"[Rifter, killer]\n200mm AutoCannon II, EMP S\n200mm AutoCannon II, EMP S\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('a',{capacitor:.5});setup.lock('a','b');setup.place('killer',[1000,0,0],[0,0,0]);setup.lock('killer','a');setup.setFractions('a',{shield:0,armor:0,hull:.001});",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"killer","action":"activate","module":"high:0","target":"a","timeUs":200000},{"ship":"a","action":"activate","module":"med:0","target":"b","timeUs":800000}],"expect":{"outcomes":[{"kind":"commandApplied","sourceId":"killer","targetId":"a","module":"high:0","timeUs":200000,"commandSeq":0},{"kind":"commandRejected","timeUs":800000,"sourceId":"a","targetId":"b","module":"med:0","commandSeq":1,"reason":"ENTITY_NOT_IN_SPACE"}],"activations":[{"sourceId":"killer","targetId":"a","module":"high:0","timeUs":200000}],"activeEffects":[],"entities":[{"id":"a","state":"destroyed","modules":[{"targetId":null}]},{"id":"b"},{"id":"killer"}]}}
+    ]
+  },
+  {
+    "id": "painter-target-destroyed",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nTarget Painter II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"},{"id":"killer","team":"red","eft":"[Rifter, killer]\n200mm AutoCannon II, EMP S\n200mm AutoCannon II, EMP S\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('a',{capacitor:.5});setup.lock('a','b');setup.place('killer',[1000,0,0],[0,0,0]);setup.lock('killer','b');setup.setFractions('b',{shield:0,armor:0,hull:.001});",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"killer","action":"activate","module":"high:0","target":"b","timeUs":200000},{"ship":"a","action":"activate","module":"med:0","target":"b","timeUs":800000}],"expect":{"outcomes":[{"kind":"commandApplied","sourceId":"killer","targetId":"b","module":"high:0","timeUs":200000,"commandSeq":0},{"kind":"commandRejected","timeUs":800000,"sourceId":"a","targetId":"b","module":"med:0","commandSeq":1,"reason":"TARGET_DESTROYED"}],"activations":[{"sourceId":"killer","targetId":"b","module":"high:0","timeUs":200000}],"activeEffects":[],"entities":[{"id":"a","modules":[{"targetId":null}]},{"id":"b","state":"destroyed"},{"id":"killer"}]}}
+    ]
+  },
+  {
+    "id": "warp-lost-equal",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nWarp Disruptor II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});setup.lock('a','b');",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"unlock","target":"b","timeUs":800000},{"ship":"a","action":"activate","module":"med:0","target":"b","timeUs":800000}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":800000,"sourceId":"a","targetId":"b","module":null,"commandSeq":0,"reason":null},{"kind":"commandRejected","timeUs":800000,"sourceId":"a","targetId":"b","module":"med:0","commandSeq":1,"reason":"TARGET_NOT_LOCKED"}],"activations":[],"entities":[{"id":"a","modules":[{"path":"med:0","targetId":null,"state":"online"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}],"activeEffects":[],"deliveries":[]}},
+      {"ticks":6,"expect":{"activations":[],"deliveries":[],"activeEffects":[]}}
+    ]
+  },
+  {
+    "id": "warp-single-binding",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nWarp Disruptor II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"},{"id":"c","team":"red","eft":"[Rifter, c]\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});setup.lock('a','b');setup.place('c',[500,0,0],[0,0,0]);setup.lock('a','c');",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"med:0","target":"b","timeUs":800000},{"ship":"a","action":"activate","module":"med:0","target":"c","timeUs":800000}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":800000,"sourceId":"a","targetId":"b","module":"med:0","commandSeq":0,"reason":null},{"kind":"commandRejected","timeUs":800000,"sourceId":"a","targetId":"c","module":"med:0","commandSeq":1,"reason":"UNSUPPORTED_MECHANISM"}],"activations":[{"timeUs":800000,"sourceId":"a","targetId":"b","module":"med:0"}],"entities":[{"id":"a","modules":[{"targetId":"b","state":"active"}]},{"id":"b"},{"id":"c"}]}}
+    ]
+  },
+  {
+    "id": "warp-source-destroyed",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nWarp Disruptor II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"},{"id":"killer","team":"red","eft":"[Rifter, killer]\n200mm AutoCannon II, EMP S\n200mm AutoCannon II, EMP S\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('a',{capacitor:.5});setup.lock('a','b');setup.place('killer',[1000,0,0],[0,0,0]);setup.lock('killer','a');setup.setFractions('a',{shield:0,armor:0,hull:.001});",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"killer","action":"activate","module":"high:0","target":"a","timeUs":200000},{"ship":"a","action":"activate","module":"med:0","target":"b","timeUs":800000}],"expect":{"outcomes":[{"kind":"commandApplied","sourceId":"killer","targetId":"a","module":"high:0","timeUs":200000,"commandSeq":0},{"kind":"commandRejected","timeUs":800000,"sourceId":"a","targetId":"b","module":"med:0","commandSeq":1,"reason":"ENTITY_NOT_IN_SPACE"}],"activations":[{"sourceId":"killer","targetId":"a","module":"high:0","timeUs":200000}],"activeEffects":[],"entities":[{"id":"a","state":"destroyed","modules":[{"targetId":null}]},{"id":"b"},{"id":"killer"}]}}
+    ]
+  },
+  {
+    "id": "warp-target-destroyed",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nWarp Disruptor II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"},{"id":"killer","team":"red","eft":"[Rifter, killer]\n200mm AutoCannon II, EMP S\n200mm AutoCannon II, EMP S\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('a',{capacitor:.5});setup.lock('a','b');setup.place('killer',[1000,0,0],[0,0,0]);setup.lock('killer','b');setup.setFractions('b',{shield:0,armor:0,hull:.001});",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"killer","action":"activate","module":"high:0","target":"b","timeUs":200000},{"ship":"a","action":"activate","module":"med:0","target":"b","timeUs":800000}],"expect":{"outcomes":[{"kind":"commandApplied","sourceId":"killer","targetId":"b","module":"high:0","timeUs":200000,"commandSeq":0},{"kind":"commandRejected","timeUs":800000,"sourceId":"a","targetId":"b","module":"med:0","commandSeq":1,"reason":"TARGET_DESTROYED"}],"activations":[{"sourceId":"killer","targetId":"b","module":"high:0","timeUs":200000}],"activeEffects":[],"entities":[{"id":"a","modules":[{"targetId":null}]},{"id":"b","state":"destroyed"},{"id":"killer"}]}}
+    ]
+  },
+  {
+    "id": "damp-lost-equal",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nRemote Sensor Dampener II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});setup.lock('a','b');",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"unlock","target":"b","timeUs":800000},{"ship":"a","action":"activate","module":"med:0","target":"b","timeUs":800000}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":800000,"sourceId":"a","targetId":"b","module":null,"commandSeq":0,"reason":null},{"kind":"commandRejected","timeUs":800000,"sourceId":"a","targetId":"b","module":"med:0","commandSeq":1,"reason":"TARGET_NOT_LOCKED"}],"activations":[],"entities":[{"id":"a","modules":[{"path":"med:0","targetId":null,"state":"online"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}],"activeEffects":[],"deliveries":[]}},
+      {"ticks":6,"expect":{"activations":[],"deliveries":[],"activeEffects":[]}}
+    ]
+  },
+  {
+    "id": "damp-single-binding",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nRemote Sensor Dampener II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"},{"id":"c","team":"red","eft":"[Rifter, c]\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});setup.lock('a','b');setup.place('c',[500,0,0],[0,0,0]);setup.lock('a','c');",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"med:0","target":"b","timeUs":800000},{"ship":"a","action":"activate","module":"med:0","target":"c","timeUs":800000}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":800000,"sourceId":"a","targetId":"b","module":"med:0","commandSeq":0,"reason":null},{"kind":"commandRejected","timeUs":800000,"sourceId":"a","targetId":"c","module":"med:0","commandSeq":1,"reason":"UNSUPPORTED_MECHANISM"}],"activations":[{"timeUs":800000,"sourceId":"a","targetId":"b","module":"med:0"}],"entities":[{"id":"a","modules":[{"targetId":"b","state":"active"}]},{"id":"b"},{"id":"c"}]}}
+    ]
+  },
+  {
+    "id": "damp-source-destroyed",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nRemote Sensor Dampener II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"},{"id":"killer","team":"red","eft":"[Rifter, killer]\n200mm AutoCannon II, EMP S\n200mm AutoCannon II, EMP S\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('a',{capacitor:.5});setup.lock('a','b');setup.place('killer',[1000,0,0],[0,0,0]);setup.lock('killer','a');setup.setFractions('a',{shield:0,armor:0,hull:.001});",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"killer","action":"activate","module":"high:0","target":"a","timeUs":200000},{"ship":"a","action":"activate","module":"med:0","target":"b","timeUs":800000}],"expect":{"outcomes":[{"kind":"commandApplied","sourceId":"killer","targetId":"a","module":"high:0","timeUs":200000,"commandSeq":0},{"kind":"commandRejected","timeUs":800000,"sourceId":"a","targetId":"b","module":"med:0","commandSeq":1,"reason":"ENTITY_NOT_IN_SPACE"}],"activations":[{"sourceId":"killer","targetId":"a","module":"high:0","timeUs":200000}],"activeEffects":[],"entities":[{"id":"a","state":"destroyed","modules":[{"targetId":null}]},{"id":"b"},{"id":"killer"}]}}
+    ]
+  },
+  {
+    "id": "damp-target-destroyed",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nRemote Sensor Dampener II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"},{"id":"killer","team":"red","eft":"[Rifter, killer]\n200mm AutoCannon II, EMP S\n200mm AutoCannon II, EMP S\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('a',{capacitor:.5});setup.lock('a','b');setup.place('killer',[1000,0,0],[0,0,0]);setup.lock('killer','b');setup.setFractions('b',{shield:0,armor:0,hull:.001});",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"killer","action":"activate","module":"high:0","target":"b","timeUs":200000},{"ship":"a","action":"activate","module":"med:0","target":"b","timeUs":800000}],"expect":{"outcomes":[{"kind":"commandApplied","sourceId":"killer","targetId":"b","module":"high:0","timeUs":200000,"commandSeq":0},{"kind":"commandRejected","timeUs":800000,"sourceId":"a","targetId":"b","module":"med:0","commandSeq":1,"reason":"TARGET_DESTROYED"}],"activations":[{"sourceId":"killer","targetId":"b","module":"high:0","timeUs":200000}],"activeEffects":[],"entities":[{"id":"a","modules":[{"targetId":null}]},{"id":"b","state":"destroyed"},{"id":"killer"}]}}
+    ]
+  },
+  {
+    "id": "disrupt-lost-equal",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nTracking Disruptor II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});setup.lock('a','b');",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"unlock","target":"b","timeUs":800000},{"ship":"a","action":"activate","module":"med:0","target":"b","timeUs":800000}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":800000,"sourceId":"a","targetId":"b","module":null,"commandSeq":0,"reason":null},{"kind":"commandRejected","timeUs":800000,"sourceId":"a","targetId":"b","module":"med:0","commandSeq":1,"reason":"TARGET_NOT_LOCKED"}],"activations":[],"entities":[{"id":"a","modules":[{"path":"med:0","targetId":null,"state":"online"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}],"activeEffects":[],"deliveries":[]}},
+      {"ticks":6,"expect":{"activations":[],"deliveries":[],"activeEffects":[]}}
+    ]
+  },
+  {
+    "id": "disrupt-single-binding",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nTracking Disruptor II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"},{"id":"c","team":"red","eft":"[Rifter, c]\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});setup.lock('a','b');setup.place('c',[500,0,0],[0,0,0]);setup.lock('a','c');",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"med:0","target":"b","timeUs":800000},{"ship":"a","action":"activate","module":"med:0","target":"c","timeUs":800000}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":800000,"sourceId":"a","targetId":"b","module":"med:0","commandSeq":0,"reason":null},{"kind":"commandRejected","timeUs":800000,"sourceId":"a","targetId":"c","module":"med:0","commandSeq":1,"reason":"UNSUPPORTED_MECHANISM"}],"activations":[{"timeUs":800000,"sourceId":"a","targetId":"b","module":"med:0"}],"entities":[{"id":"a","modules":[{"targetId":"b","state":"active"}]},{"id":"b"},{"id":"c"}]}}
+    ]
+  },
+  {
+    "id": "disrupt-source-destroyed",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nTracking Disruptor II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"},{"id":"killer","team":"red","eft":"[Rifter, killer]\n200mm AutoCannon II, EMP S\n200mm AutoCannon II, EMP S\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('a',{capacitor:.5});setup.lock('a','b');setup.place('killer',[1000,0,0],[0,0,0]);setup.lock('killer','a');setup.setFractions('a',{shield:0,armor:0,hull:.001});",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"killer","action":"activate","module":"high:0","target":"a","timeUs":200000},{"ship":"a","action":"activate","module":"med:0","target":"b","timeUs":800000}],"expect":{"outcomes":[{"kind":"commandApplied","sourceId":"killer","targetId":"a","module":"high:0","timeUs":200000,"commandSeq":0},{"kind":"commandRejected","timeUs":800000,"sourceId":"a","targetId":"b","module":"med:0","commandSeq":1,"reason":"ENTITY_NOT_IN_SPACE"}],"activations":[{"sourceId":"killer","targetId":"a","module":"high:0","timeUs":200000}],"activeEffects":[],"entities":[{"id":"a","state":"destroyed","modules":[{"targetId":null}]},{"id":"b"},{"id":"killer"}]}}
+    ]
+  },
+  {
+    "id": "disrupt-target-destroyed",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nTracking Disruptor II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"},{"id":"killer","team":"red","eft":"[Rifter, killer]\n200mm AutoCannon II, EMP S\n200mm AutoCannon II, EMP S\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('a',{capacitor:.5});setup.lock('a','b');setup.place('killer',[1000,0,0],[0,0,0]);setup.lock('killer','b');setup.setFractions('b',{shield:0,armor:0,hull:.001});",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"killer","action":"activate","module":"high:0","target":"b","timeUs":200000},{"ship":"a","action":"activate","module":"med:0","target":"b","timeUs":800000}],"expect":{"outcomes":[{"kind":"commandApplied","sourceId":"killer","targetId":"b","module":"high:0","timeUs":200000,"commandSeq":0},{"kind":"commandRejected","timeUs":800000,"sourceId":"a","targetId":"b","module":"med:0","commandSeq":1,"reason":"TARGET_DESTROYED"}],"activations":[{"sourceId":"killer","targetId":"b","module":"high:0","timeUs":200000}],"activeEffects":[],"entities":[{"id":"a","modules":[{"targetId":null}]},{"id":"b","state":"destroyed"},{"id":"killer"}]}}
+    ]
+  },
+  {
+    "id": "ecm-lost-equal",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nLadar ECM II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});setup.lock('a','b');",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"unlock","target":"b","timeUs":800000},{"ship":"a","action":"activate","module":"med:0","target":"b","timeUs":800000}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":800000,"sourceId":"a","targetId":"b","module":null,"commandSeq":0,"reason":null},{"kind":"commandRejected","timeUs":800000,"sourceId":"a","targetId":"b","module":"med:0","commandSeq":1,"reason":"TARGET_NOT_LOCKED"}],"activations":[],"entities":[{"id":"a","modules":[{"path":"med:0","targetId":null,"state":"online"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}],"activeEffects":[],"deliveries":[]}},
+      {"ticks":6,"expect":{"activations":[],"deliveries":[],"activeEffects":[]}}
+    ]
+  },
+  {
+    "id": "ecm-single-binding",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nLadar ECM II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"},{"id":"c","team":"red","eft":"[Rifter, c]\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});setup.lock('a','b');setup.place('c',[500,0,0],[0,0,0]);setup.lock('a','c');",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"med:0","target":"b","timeUs":800000},{"ship":"a","action":"activate","module":"med:0","target":"c","timeUs":800000}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":800000,"sourceId":"a","targetId":"b","module":"med:0","commandSeq":0,"reason":null},{"kind":"commandRejected","timeUs":800000,"sourceId":"a","targetId":"c","module":"med:0","commandSeq":1,"reason":"UNSUPPORTED_MECHANISM"}],"activations":[{"timeUs":800000,"sourceId":"a","targetId":"b","module":"med:0"}],"entities":[{"id":"a","modules":[{"targetId":"b","state":"active"}]},{"id":"b"},{"id":"c"}]}}
+    ]
+  },
+  {
+    "id": "ecm-source-destroyed",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nLadar ECM II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"},{"id":"killer","team":"red","eft":"[Rifter, killer]\n200mm AutoCannon II, EMP S\n200mm AutoCannon II, EMP S\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('a',{capacitor:.5});setup.lock('a','b');setup.place('killer',[1000,0,0],[0,0,0]);setup.lock('killer','a');setup.setFractions('a',{shield:0,armor:0,hull:.001});",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"killer","action":"activate","module":"high:0","target":"a","timeUs":200000},{"ship":"a","action":"activate","module":"med:0","target":"b","timeUs":800000}],"expect":{"outcomes":[{"kind":"commandApplied","sourceId":"killer","targetId":"a","module":"high:0","timeUs":200000,"commandSeq":0},{"kind":"commandRejected","timeUs":800000,"sourceId":"a","targetId":"b","module":"med:0","commandSeq":1,"reason":"ENTITY_NOT_IN_SPACE"}],"activations":[{"sourceId":"killer","targetId":"a","module":"high:0","timeUs":200000}],"activeEffects":[],"entities":[{"id":"a","state":"destroyed","modules":[{"targetId":null}]},{"id":"b"},{"id":"killer"}]}}
+    ]
+  },
+  {
+    "id": "ecm-target-destroyed",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nLadar ECM II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"},{"id":"killer","team":"red","eft":"[Rifter, killer]\n200mm AutoCannon II, EMP S\n200mm AutoCannon II, EMP S\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('a',{capacitor:.5});setup.lock('a','b');setup.place('killer',[1000,0,0],[0,0,0]);setup.lock('killer','b');setup.setFractions('b',{shield:0,armor:0,hull:.001});",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"killer","action":"activate","module":"high:0","target":"b","timeUs":200000},{"ship":"a","action":"activate","module":"med:0","target":"b","timeUs":800000}],"expect":{"outcomes":[{"kind":"commandApplied","sourceId":"killer","targetId":"b","module":"high:0","timeUs":200000,"commandSeq":0},{"kind":"commandRejected","timeUs":800000,"sourceId":"a","targetId":"b","module":"med:0","commandSeq":1,"reason":"TARGET_DESTROYED"}],"activations":[{"sourceId":"killer","targetId":"b","module":"high:0","timeUs":200000}],"activeEffects":[],"entities":[{"id":"a","modules":[{"targetId":null}]},{"id":"b","state":"destroyed"},{"id":"killer"}]}}
+    ]
+  },
+  {
+    "id": "neut-lost-equal",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nSmall Energy Neutralizer II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});setup.lock('a','b');",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"unlock","target":"b","timeUs":800000},{"ship":"a","action":"activate","module":"high:0","target":"b","timeUs":800000}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":800000,"sourceId":"a","targetId":"b","module":null,"commandSeq":0,"reason":null},{"kind":"commandRejected","timeUs":800000,"sourceId":"a","targetId":"b","module":"high:0","commandSeq":1,"reason":"TARGET_NOT_LOCKED"}],"activations":[],"entities":[{"id":"a","modules":[{"path":"high:0","targetId":null,"state":"online"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}],"activeEffects":[],"deliveries":[]}},
+      {"ticks":6,"expect":{"activations":[],"deliveries":[],"activeEffects":[]}}
+    ]
+  },
+  {
+    "id": "neut-single-binding",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nSmall Energy Neutralizer II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"},{"id":"c","team":"red","eft":"[Rifter, c]\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});setup.lock('a','b');setup.place('c',[500,0,0],[0,0,0]);setup.lock('a','c');",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"high:0","target":"b","timeUs":800000},{"ship":"a","action":"activate","module":"high:0","target":"c","timeUs":800000}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":800000,"sourceId":"a","targetId":"b","module":"high:0","commandSeq":0,"reason":null},{"kind":"commandRejected","timeUs":800000,"sourceId":"a","targetId":"c","module":"high:0","commandSeq":1,"reason":"UNSUPPORTED_MECHANISM"}],"activations":[{"timeUs":800000,"sourceId":"a","targetId":"b","module":"high:0"}],"entities":[{"id":"a","modules":[{"targetId":"b","state":"active"}]},{"id":"b"},{"id":"c"}]}}
+    ]
+  },
+  {
+    "id": "neut-source-destroyed",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nSmall Energy Neutralizer II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"},{"id":"killer","team":"red","eft":"[Rifter, killer]\n200mm AutoCannon II, EMP S\n200mm AutoCannon II, EMP S\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('a',{capacitor:.5});setup.lock('a','b');setup.place('killer',[1000,0,0],[0,0,0]);setup.lock('killer','a');setup.setFractions('a',{shield:0,armor:0,hull:.001});",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"killer","action":"activate","module":"high:0","target":"a","timeUs":200000},{"ship":"a","action":"activate","module":"high:0","target":"b","timeUs":800000}],"expect":{"outcomes":[{"kind":"commandApplied","sourceId":"killer","targetId":"a","module":"high:0","timeUs":200000,"commandSeq":0},{"kind":"commandRejected","timeUs":800000,"sourceId":"a","targetId":"b","module":"high:0","commandSeq":1,"reason":"ENTITY_NOT_IN_SPACE"}],"activations":[{"sourceId":"killer","targetId":"a","module":"high:0","timeUs":200000}],"activeEffects":[],"entities":[{"id":"a","state":"destroyed","modules":[{"targetId":null}]},{"id":"b"},{"id":"killer"}]}}
+    ]
+  },
+  {
+    "id": "neut-target-destroyed",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nSmall Energy Neutralizer II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"},{"id":"killer","team":"red","eft":"[Rifter, killer]\n200mm AutoCannon II, EMP S\n200mm AutoCannon II, EMP S\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('a',{capacitor:.5});setup.lock('a','b');setup.place('killer',[1000,0,0],[0,0,0]);setup.lock('killer','b');setup.setFractions('b',{shield:0,armor:0,hull:.001});",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"killer","action":"activate","module":"high:0","target":"b","timeUs":200000},{"ship":"a","action":"activate","module":"high:0","target":"b","timeUs":800000}],"expect":{"outcomes":[{"kind":"commandApplied","sourceId":"killer","targetId":"b","module":"high:0","timeUs":200000,"commandSeq":0},{"kind":"commandRejected","timeUs":800000,"sourceId":"a","targetId":"b","module":"high:0","commandSeq":1,"reason":"TARGET_DESTROYED"}],"activations":[{"sourceId":"killer","targetId":"b","module":"high:0","timeUs":200000}],"activeEffects":[],"entities":[{"id":"a","modules":[{"targetId":null}]},{"id":"b","state":"destroyed"},{"id":"killer"}]}}
+    ]
+  },
+  {
+    "id": "nos-lost-equal",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nSmall Energy Nosferatu II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});setup.lock('a','b');",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"unlock","target":"b","timeUs":800000},{"ship":"a","action":"activate","module":"high:0","target":"b","timeUs":800000}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":800000,"sourceId":"a","targetId":"b","module":null,"commandSeq":0,"reason":null},{"kind":"commandRejected","timeUs":800000,"sourceId":"a","targetId":"b","module":"high:0","commandSeq":1,"reason":"TARGET_NOT_LOCKED"}],"activations":[],"entities":[{"id":"a","modules":[{"path":"high:0","targetId":null,"state":"online"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}],"activeEffects":[],"deliveries":[]}},
+      {"ticks":6,"expect":{"activations":[],"deliveries":[],"activeEffects":[]}}
+    ]
+  },
+  {
+    "id": "nos-single-binding",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nSmall Energy Nosferatu II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"},{"id":"c","team":"red","eft":"[Rifter, c]\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});setup.lock('a','b');setup.place('c',[500,0,0],[0,0,0]);setup.lock('a','c');",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"high:0","target":"b","timeUs":800000},{"ship":"a","action":"activate","module":"high:0","target":"c","timeUs":800000}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":800000,"sourceId":"a","targetId":"b","module":"high:0","commandSeq":0,"reason":null},{"kind":"commandRejected","timeUs":800000,"sourceId":"a","targetId":"c","module":"high:0","commandSeq":1,"reason":"UNSUPPORTED_MECHANISM"}],"activations":[{"timeUs":800000,"sourceId":"a","targetId":"b","module":"high:0"}],"entities":[{"id":"a","modules":[{"targetId":"b","state":"active"}]},{"id":"b"},{"id":"c"}]}}
+    ]
+  },
+  {
+    "id": "nos-source-destroyed",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nSmall Energy Nosferatu II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"},{"id":"killer","team":"red","eft":"[Rifter, killer]\n200mm AutoCannon II, EMP S\n200mm AutoCannon II, EMP S\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('a',{capacitor:.5});setup.lock('a','b');setup.place('killer',[1000,0,0],[0,0,0]);setup.lock('killer','a');setup.setFractions('a',{shield:0,armor:0,hull:.001});",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"killer","action":"activate","module":"high:0","target":"a","timeUs":200000},{"ship":"a","action":"activate","module":"high:0","target":"b","timeUs":800000}],"expect":{"outcomes":[{"kind":"commandApplied","sourceId":"killer","targetId":"a","module":"high:0","timeUs":200000,"commandSeq":0},{"kind":"commandRejected","timeUs":800000,"sourceId":"a","targetId":"b","module":"high:0","commandSeq":1,"reason":"ENTITY_NOT_IN_SPACE"}],"activations":[{"sourceId":"killer","targetId":"a","module":"high:0","timeUs":200000}],"activeEffects":[],"entities":[{"id":"a","state":"destroyed","modules":[{"targetId":null}]},{"id":"b"},{"id":"killer"}]}}
+    ]
+  },
+  {
+    "id": "nos-target-destroyed",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nSmall Energy Nosferatu II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"},{"id":"killer","team":"red","eft":"[Rifter, killer]\n200mm AutoCannon II, EMP S\n200mm AutoCannon II, EMP S\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('a',{capacitor:.5});setup.lock('a','b');setup.place('killer',[1000,0,0],[0,0,0]);setup.lock('killer','b');setup.setFractions('b',{shield:0,armor:0,hull:.001});",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"killer","action":"activate","module":"high:0","target":"b","timeUs":200000},{"ship":"a","action":"activate","module":"high:0","target":"b","timeUs":800000}],"expect":{"outcomes":[{"kind":"commandApplied","sourceId":"killer","targetId":"b","module":"high:0","timeUs":200000,"commandSeq":0},{"kind":"commandRejected","timeUs":800000,"sourceId":"a","targetId":"b","module":"high:0","commandSeq":1,"reason":"TARGET_DESTROYED"}],"activations":[{"sourceId":"killer","targetId":"b","module":"high:0","timeUs":200000}],"activeEffects":[],"entities":[{"id":"a","modules":[{"targetId":null}]},{"id":"b","state":"destroyed"},{"id":"killer"}]}}
+    ]
+  },
+  {
+    "id": "transfer-lost-equal",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nSmall Remote Capacitor Transmitter II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});setup.lock('a','b');",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"unlock","target":"b","timeUs":800000},{"ship":"a","action":"activate","module":"high:0","target":"b","timeUs":800000}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":800000,"sourceId":"a","targetId":"b","module":null,"commandSeq":0,"reason":null},{"kind":"commandRejected","timeUs":800000,"sourceId":"a","targetId":"b","module":"high:0","commandSeq":1,"reason":"TARGET_NOT_LOCKED"}],"activations":[],"entities":[{"id":"a","modules":[{"path":"high:0","targetId":null,"state":"online"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}],"activeEffects":[],"deliveries":[]}},
+      {"ticks":6,"expect":{"activations":[],"deliveries":[],"activeEffects":[]}}
+    ]
+  },
+  {
+    "id": "transfer-single-binding",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nSmall Remote Capacitor Transmitter II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"},{"id":"c","team":"red","eft":"[Rifter, c]\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});setup.lock('a','b');setup.place('c',[500,0,0],[0,0,0]);setup.lock('a','c');",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"high:0","target":"b","timeUs":800000},{"ship":"a","action":"activate","module":"high:0","target":"c","timeUs":800000}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":800000,"sourceId":"a","targetId":"b","module":"high:0","commandSeq":0,"reason":null},{"kind":"commandRejected","timeUs":800000,"sourceId":"a","targetId":"c","module":"high:0","commandSeq":1,"reason":"UNSUPPORTED_MECHANISM"}],"activations":[{"timeUs":800000,"sourceId":"a","targetId":"b","module":"high:0"}],"entities":[{"id":"a","modules":[{"targetId":"b","state":"active"}]},{"id":"b"},{"id":"c"}]}}
+    ]
+  },
+  {
+    "id": "transfer-source-destroyed",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nSmall Remote Capacitor Transmitter II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"},{"id":"killer","team":"red","eft":"[Rifter, killer]\n200mm AutoCannon II, EMP S\n200mm AutoCannon II, EMP S\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('a',{capacitor:.5});setup.lock('a','b');setup.place('killer',[1000,0,0],[0,0,0]);setup.lock('killer','a');setup.setFractions('a',{shield:0,armor:0,hull:.001});",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"killer","action":"activate","module":"high:0","target":"a","timeUs":200000},{"ship":"a","action":"activate","module":"high:0","target":"b","timeUs":800000}],"expect":{"outcomes":[{"kind":"commandApplied","sourceId":"killer","targetId":"a","module":"high:0","timeUs":200000,"commandSeq":0},{"kind":"commandRejected","timeUs":800000,"sourceId":"a","targetId":"b","module":"high:0","commandSeq":1,"reason":"ENTITY_NOT_IN_SPACE"}],"activations":[{"sourceId":"killer","targetId":"a","module":"high:0","timeUs":200000}],"activeEffects":[],"entities":[{"id":"a","state":"destroyed","modules":[{"targetId":null}]},{"id":"b"},{"id":"killer"}]}}
+    ]
+  },
+  {
+    "id": "transfer-target-destroyed",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nSmall Remote Capacitor Transmitter II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"},{"id":"killer","team":"red","eft":"[Rifter, killer]\n200mm AutoCannon II, EMP S\n200mm AutoCannon II, EMP S\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('a',{capacitor:.5});setup.lock('a','b');setup.place('killer',[1000,0,0],[0,0,0]);setup.lock('killer','b');setup.setFractions('b',{shield:0,armor:0,hull:.001});",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"killer","action":"activate","module":"high:0","target":"b","timeUs":200000},{"ship":"a","action":"activate","module":"high:0","target":"b","timeUs":800000}],"expect":{"outcomes":[{"kind":"commandApplied","sourceId":"killer","targetId":"b","module":"high:0","timeUs":200000,"commandSeq":0},{"kind":"commandRejected","timeUs":800000,"sourceId":"a","targetId":"b","module":"high:0","commandSeq":1,"reason":"TARGET_DESTROYED"}],"activations":[{"sourceId":"killer","targetId":"b","module":"high:0","timeUs":200000}],"activeEffects":[],"entities":[{"id":"a","modules":[{"targetId":null}]},{"id":"b","state":"destroyed"},{"id":"killer"}]}}
+    ]
+  },
+  {
+    "id": "shield-lost-equal",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nSmall Remote Shield Booster II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});setup.lock('a','b');",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"unlock","target":"b","timeUs":800000},{"ship":"a","action":"activate","module":"high:0","target":"b","timeUs":800000}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":800000,"sourceId":"a","targetId":"b","module":null,"commandSeq":0,"reason":null},{"kind":"commandRejected","timeUs":800000,"sourceId":"a","targetId":"b","module":"high:0","commandSeq":1,"reason":"TARGET_NOT_LOCKED"}],"activations":[],"entities":[{"id":"a","modules":[{"path":"high:0","targetId":null,"state":"online"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}],"activeEffects":[],"deliveries":[]}},
+      {"ticks":6,"expect":{"activations":[],"deliveries":[],"activeEffects":[]}}
+    ]
+  },
+  {
+    "id": "shield-single-binding",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nSmall Remote Shield Booster II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"},{"id":"c","team":"red","eft":"[Rifter, c]\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});setup.lock('a','b');setup.place('c',[500,0,0],[0,0,0]);setup.lock('a','c');",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"high:0","target":"b","timeUs":800000},{"ship":"a","action":"activate","module":"high:0","target":"c","timeUs":800000}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":800000,"sourceId":"a","targetId":"b","module":"high:0","commandSeq":0,"reason":null},{"kind":"commandRejected","timeUs":800000,"sourceId":"a","targetId":"c","module":"high:0","commandSeq":1,"reason":"UNSUPPORTED_MECHANISM"}],"activations":[{"timeUs":800000,"sourceId":"a","targetId":"b","module":"high:0"}],"entities":[{"id":"a","modules":[{"targetId":"b","state":"active"}]},{"id":"b"},{"id":"c"}]}}
+    ]
+  },
+  {
+    "id": "shield-source-destroyed",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nSmall Remote Shield Booster II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"},{"id":"killer","team":"red","eft":"[Rifter, killer]\n200mm AutoCannon II, EMP S\n200mm AutoCannon II, EMP S\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('a',{capacitor:.5});setup.lock('a','b');setup.place('killer',[1000,0,0],[0,0,0]);setup.lock('killer','a');setup.setFractions('a',{shield:0,armor:0,hull:.001});",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"killer","action":"activate","module":"high:0","target":"a","timeUs":200000},{"ship":"a","action":"activate","module":"high:0","target":"b","timeUs":800000}],"expect":{"outcomes":[{"kind":"commandApplied","sourceId":"killer","targetId":"a","module":"high:0","timeUs":200000,"commandSeq":0},{"kind":"commandRejected","timeUs":800000,"sourceId":"a","targetId":"b","module":"high:0","commandSeq":1,"reason":"ENTITY_NOT_IN_SPACE"}],"activations":[{"sourceId":"killer","targetId":"a","module":"high:0","timeUs":200000}],"activeEffects":[],"entities":[{"id":"a","state":"destroyed","modules":[{"targetId":null}]},{"id":"b"},{"id":"killer"}]}}
+    ]
+  },
+  {
+    "id": "shield-target-destroyed",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nSmall Remote Shield Booster II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"},{"id":"killer","team":"red","eft":"[Rifter, killer]\n200mm AutoCannon II, EMP S\n200mm AutoCannon II, EMP S\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('a',{capacitor:.5});setup.lock('a','b');setup.place('killer',[1000,0,0],[0,0,0]);setup.lock('killer','b');setup.setFractions('b',{shield:0,armor:0,hull:.001});",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"killer","action":"activate","module":"high:0","target":"b","timeUs":200000},{"ship":"a","action":"activate","module":"high:0","target":"b","timeUs":800000}],"expect":{"outcomes":[{"kind":"commandApplied","sourceId":"killer","targetId":"b","module":"high:0","timeUs":200000,"commandSeq":0},{"kind":"commandRejected","timeUs":800000,"sourceId":"a","targetId":"b","module":"high:0","commandSeq":1,"reason":"TARGET_DESTROYED"}],"activations":[{"sourceId":"killer","targetId":"b","module":"high:0","timeUs":200000}],"activeEffects":[],"entities":[{"id":"a","modules":[{"targetId":null}]},{"id":"b","state":"destroyed"},{"id":"killer"}]}}
+    ]
+  },
+  {
+    "id": "armor-lost-equal",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nSmall Remote Armor Repairer II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});setup.lock('a','b');",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"unlock","target":"b","timeUs":800000},{"ship":"a","action":"activate","module":"high:0","target":"b","timeUs":800000}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":800000,"sourceId":"a","targetId":"b","module":null,"commandSeq":0,"reason":null},{"kind":"commandRejected","timeUs":800000,"sourceId":"a","targetId":"b","module":"high:0","commandSeq":1,"reason":"TARGET_NOT_LOCKED"}],"activations":[],"entities":[{"id":"a","modules":[{"path":"high:0","targetId":null,"state":"online"}]},{"id":"b","modules":[{"path":"high:0","state":"online"}]}],"activeEffects":[],"deliveries":[]}},
+      {"ticks":6,"expect":{"activations":[],"deliveries":[],"activeEffects":[]}}
+    ]
+  },
+  {
+    "id": "armor-single-binding",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nSmall Remote Armor Repairer II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"},{"id":"c","team":"red","eft":"[Rifter, c]\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});setup.lock('a','b');setup.place('c',[500,0,0],[0,0,0]);setup.lock('a','c');",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"high:0","target":"b","timeUs":800000},{"ship":"a","action":"activate","module":"high:0","target":"c","timeUs":800000}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":800000,"sourceId":"a","targetId":"b","module":"high:0","commandSeq":0,"reason":null},{"kind":"commandRejected","timeUs":800000,"sourceId":"a","targetId":"c","module":"high:0","commandSeq":1,"reason":"UNSUPPORTED_MECHANISM"}],"activations":[{"timeUs":800000,"sourceId":"a","targetId":"b","module":"high:0"}],"entities":[{"id":"a","modules":[{"targetId":"b","state":"active"}]},{"id":"b"},{"id":"c"}]}}
+    ]
+  },
+  {
+    "id": "armor-source-destroyed",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nSmall Remote Armor Repairer II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"},{"id":"killer","team":"red","eft":"[Rifter, killer]\n200mm AutoCannon II, EMP S\n200mm AutoCannon II, EMP S\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('a',{capacitor:.5});setup.lock('a','b');setup.place('killer',[1000,0,0],[0,0,0]);setup.lock('killer','a');setup.setFractions('a',{shield:0,armor:0,hull:.001});",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"killer","action":"activate","module":"high:0","target":"a","timeUs":200000},{"ship":"a","action":"activate","module":"high:0","target":"b","timeUs":800000}],"expect":{"outcomes":[{"kind":"commandApplied","sourceId":"killer","targetId":"a","module":"high:0","timeUs":200000,"commandSeq":0},{"kind":"commandRejected","timeUs":800000,"sourceId":"a","targetId":"b","module":"high:0","commandSeq":1,"reason":"ENTITY_NOT_IN_SPACE"}],"activations":[{"sourceId":"killer","targetId":"a","module":"high:0","timeUs":200000}],"activeEffects":[],"entities":[{"id":"a","state":"destroyed","modules":[{"targetId":null}]},{"id":"b"},{"id":"killer"}]}}
+    ]
+  },
+  {
+    "id": "armor-target-destroyed",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nSmall Remote Armor Repairer II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"},{"id":"killer","team":"red","eft":"[Rifter, killer]\n200mm AutoCannon II, EMP S\n200mm AutoCannon II, EMP S\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('a',{capacitor:.5});setup.lock('a','b');setup.place('killer',[1000,0,0],[0,0,0]);setup.lock('killer','b');setup.setFractions('b',{shield:0,armor:0,hull:.001});",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"killer","action":"activate","module":"high:0","target":"b","timeUs":200000},{"ship":"a","action":"activate","module":"high:0","target":"b","timeUs":800000}],"expect":{"outcomes":[{"kind":"commandApplied","sourceId":"killer","targetId":"b","module":"high:0","timeUs":200000,"commandSeq":0},{"kind":"commandRejected","timeUs":800000,"sourceId":"a","targetId":"b","module":"high:0","commandSeq":1,"reason":"TARGET_DESTROYED"}],"activations":[{"sourceId":"killer","targetId":"b","module":"high:0","timeUs":200000}],"activeEffects":[],"entities":[{"id":"a","modules":[{"targetId":null}]},{"id":"b","state":"destroyed"},{"id":"killer"}]}}
+    ]
+  },
+  {
+    "id": "damp-moving-at-execution",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nRemote Sensor Dampener II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});setup.lock('a','b');",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"approach","target":"b","timeUs":100000},{"ship":"a","action":"stop","timeUs":200000},{"ship":"a","action":"activate","module":"med:0","target":"b","timeUs":800000}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":100000,"sourceId":"a","targetId":"b","module":null,"commandSeq":0,"reason":null},{"kind":"commandApplied","timeUs":200000,"sourceId":"a","targetId":null,"module":null,"commandSeq":1,"reason":null},{"kind":"commandRejected","timeUs":800000,"sourceId":"a","targetId":"b","module":"med:0","commandSeq":2,"reason":"UNSUPPORTED_MECHANISM"}],"activations":[],"activeEffects":[],"deliveries":[]}}
+    ]
+  },
+  {
+    "id": "disrupt-moving-at-execution",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nTracking Disruptor II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});setup.lock('a','b');",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"approach","target":"b","timeUs":100000},{"ship":"a","action":"stop","timeUs":200000},{"ship":"a","action":"activate","module":"med:0","target":"b","timeUs":800000}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":100000,"sourceId":"a","targetId":"b","module":null,"commandSeq":0,"reason":null},{"kind":"commandApplied","timeUs":200000,"sourceId":"a","targetId":null,"module":null,"commandSeq":1,"reason":null},{"kind":"commandRejected","timeUs":800000,"sourceId":"a","targetId":"b","module":"med:0","commandSeq":2,"reason":"UNSUPPORTED_MECHANISM"}],"activations":[],"activeEffects":[],"deliveries":[]}}
+    ]
+  },
+  {
+    "id": "shield-moving-at-execution",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nSmall Remote Shield Booster II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});setup.lock('a','b');",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"approach","target":"b","timeUs":100000},{"ship":"a","action":"stop","timeUs":200000},{"ship":"a","action":"activate","module":"high:0","target":"b","timeUs":800000}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":100000,"sourceId":"a","targetId":"b","module":null,"commandSeq":0,"reason":null},{"kind":"commandApplied","timeUs":200000,"sourceId":"a","targetId":null,"module":null,"commandSeq":1,"reason":null},{"kind":"commandRejected","timeUs":800000,"sourceId":"a","targetId":"b","module":"high:0","commandSeq":2,"reason":"UNSUPPORTED_MECHANISM"}],"activations":[],"activeEffects":[],"deliveries":[]}}
+    ]
+  },
+  {
+    "id": "armor-moving-at-execution",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nSmall Remote Armor Repairer II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});setup.lock('a','b');",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"approach","target":"b","timeUs":100000},{"ship":"a","action":"stop","timeUs":200000},{"ship":"a","action":"activate","module":"high:0","target":"b","timeUs":800000}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":100000,"sourceId":"a","targetId":"b","module":null,"commandSeq":0,"reason":null},{"kind":"commandApplied","timeUs":200000,"sourceId":"a","targetId":null,"module":null,"commandSeq":1,"reason":null},{"kind":"commandRejected","timeUs":800000,"sourceId":"a","targetId":"b","module":"high:0","commandSeq":2,"reason":"UNSUPPORTED_MECHANISM"}],"activations":[],"activeEffects":[],"deliveries":[]}}
+    ]
+  },
+  {
+    "id": "two-disruptors-same-time",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nTracking Disruptor II\nTracking Disruptor II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});setup.lock('a','b');",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"med:0","target":"b","timeUs":800000},{"ship":"a","action":"activate","module":"med:1","target":"b","timeUs":800000}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":800000,"sourceId":"a","targetId":"b","module":"med:0","commandSeq":0,"reason":null},{"kind":"commandRejected","timeUs":800000,"sourceId":"a","targetId":"b","module":"med:1","commandSeq":1,"reason":"UNSUPPORTED_MECHANISM"}],"activations":[{"module":"med:0","timeUs":800000}],"activeEffects":[{"module":"med:0","targetId":"b"}]}}
+    ]
+  }
+  ,
+  {
+    "id": "web-mixed-single-binding",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nStasis Webifier II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"},{"id":"c","team":"red","eft":"[Rifter, c]\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});setup.lock('a','b');setup.place('c',[500,0,0],[0,0,0]);setup.lock('a','c');",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"med:0","target":"b","timeUs":1},{"ship":"a","action":"activate","module":"med:0","target":"c"}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":1,"sourceId":"a","targetId":"b","module":"med:0","commandSeq":0,"reason":null},{"kind":"commandRejected","timeUs":1,"sourceId":"a","targetId":"c","module":"med:0","commandSeq":1,"reason":"UNSUPPORTED_MECHANISM"}],"activations":[{"timeUs":1,"sourceId":"a","targetId":"b","module":"med:0"}],"entities":[{"id":"a","modules":[{"targetId":"b","state":"active"}]},{"id":"b"},{"id":"c"}]}}
+    ]
+  },
+  {
+    "id": "painter-mixed-single-binding",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nTarget Painter II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"},{"id":"c","team":"red","eft":"[Rifter, c]\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});setup.lock('a','b');setup.place('c',[500,0,0],[0,0,0]);setup.lock('a','c');",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"med:0","target":"b","timeUs":1},{"ship":"a","action":"activate","module":"med:0","target":"c"}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":1,"sourceId":"a","targetId":"b","module":"med:0","commandSeq":0,"reason":null},{"kind":"commandRejected","timeUs":1,"sourceId":"a","targetId":"c","module":"med:0","commandSeq":1,"reason":"UNSUPPORTED_MECHANISM"}],"activations":[{"timeUs":1,"sourceId":"a","targetId":"b","module":"med:0"}],"entities":[{"id":"a","modules":[{"targetId":"b","state":"active"}]},{"id":"b"},{"id":"c"}]}}
+    ]
+  },
+  {
+    "id": "warp-mixed-single-binding",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nWarp Disruptor II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"},{"id":"c","team":"red","eft":"[Rifter, c]\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});setup.lock('a','b');setup.place('c',[500,0,0],[0,0,0]);setup.lock('a','c');",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"med:0","target":"b","timeUs":1},{"ship":"a","action":"activate","module":"med:0","target":"c"}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":1,"sourceId":"a","targetId":"b","module":"med:0","commandSeq":0,"reason":null},{"kind":"commandRejected","timeUs":1,"sourceId":"a","targetId":"c","module":"med:0","commandSeq":1,"reason":"UNSUPPORTED_MECHANISM"}],"activations":[{"timeUs":1,"sourceId":"a","targetId":"b","module":"med:0"}],"entities":[{"id":"a","modules":[{"targetId":"b","state":"active"}]},{"id":"b"},{"id":"c"}]}}
+    ]
+  },
+  {
+    "id": "damp-mixed-single-binding",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nRemote Sensor Dampener II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"},{"id":"c","team":"red","eft":"[Rifter, c]\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});setup.lock('a','b');setup.place('c',[500,0,0],[0,0,0]);setup.lock('a','c');",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"med:0","target":"b","timeUs":1},{"ship":"a","action":"activate","module":"med:0","target":"c"}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":1,"sourceId":"a","targetId":"b","module":"med:0","commandSeq":0,"reason":null},{"kind":"commandRejected","timeUs":1,"sourceId":"a","targetId":"c","module":"med:0","commandSeq":1,"reason":"UNSUPPORTED_MECHANISM"}],"activations":[{"timeUs":1,"sourceId":"a","targetId":"b","module":"med:0"}],"entities":[{"id":"a","modules":[{"targetId":"b","state":"active"}]},{"id":"b"},{"id":"c"}]}}
+    ]
+  },
+  {
+    "id": "disrupt-mixed-single-binding",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nTracking Disruptor II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"},{"id":"c","team":"red","eft":"[Rifter, c]\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});setup.lock('a','b');setup.place('c',[500,0,0],[0,0,0]);setup.lock('a','c');",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"med:0","target":"b","timeUs":1},{"ship":"a","action":"activate","module":"med:0","target":"c"}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":1,"sourceId":"a","targetId":"b","module":"med:0","commandSeq":0,"reason":null},{"kind":"commandRejected","timeUs":1,"sourceId":"a","targetId":"c","module":"med:0","commandSeq":1,"reason":"UNSUPPORTED_MECHANISM"}],"activations":[{"timeUs":1,"sourceId":"a","targetId":"b","module":"med:0"}],"entities":[{"id":"a","modules":[{"targetId":"b","state":"active"}]},{"id":"b"},{"id":"c"}]}}
+    ]
+  },
+  {
+    "id": "ecm-mixed-single-binding",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nLadar ECM II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"},{"id":"c","team":"red","eft":"[Rifter, c]\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});setup.lock('a','b');setup.place('c',[500,0,0],[0,0,0]);setup.lock('a','c');",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"med:0","target":"b","timeUs":1},{"ship":"a","action":"activate","module":"med:0","target":"c"}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":1,"sourceId":"a","targetId":"b","module":"med:0","commandSeq":0,"reason":null},{"kind":"commandRejected","timeUs":1,"sourceId":"a","targetId":"c","module":"med:0","commandSeq":1,"reason":"UNSUPPORTED_MECHANISM"}],"activations":[{"timeUs":1,"sourceId":"a","targetId":"b","module":"med:0"}],"entities":[{"id":"a","modules":[{"targetId":"b","state":"active"}]},{"id":"b"},{"id":"c"}]}}
+    ]
+  },
+  {
+    "id": "neut-mixed-single-binding",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nSmall Energy Neutralizer II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"},{"id":"c","team":"red","eft":"[Rifter, c]\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});setup.lock('a','b');setup.place('c',[500,0,0],[0,0,0]);setup.lock('a','c');",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"high:0","target":"b","timeUs":1},{"ship":"a","action":"activate","module":"high:0","target":"c"}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":1,"sourceId":"a","targetId":"b","module":"high:0","commandSeq":0,"reason":null},{"kind":"commandRejected","timeUs":1,"sourceId":"a","targetId":"c","module":"high:0","commandSeq":1,"reason":"UNSUPPORTED_MECHANISM"}],"activations":[{"timeUs":1,"sourceId":"a","targetId":"b","module":"high:0"}],"entities":[{"id":"a","modules":[{"targetId":"b","state":"active"}]},{"id":"b"},{"id":"c"}]}}
+    ]
+  },
+  {
+    "id": "nos-mixed-single-binding",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nSmall Energy Nosferatu II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"},{"id":"c","team":"red","eft":"[Rifter, c]\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});setup.lock('a','b');setup.place('c',[500,0,0],[0,0,0]);setup.lock('a','c');",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"high:0","target":"b","timeUs":1},{"ship":"a","action":"activate","module":"high:0","target":"c"}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":1,"sourceId":"a","targetId":"b","module":"high:0","commandSeq":0,"reason":null},{"kind":"commandRejected","timeUs":1,"sourceId":"a","targetId":"c","module":"high:0","commandSeq":1,"reason":"UNSUPPORTED_MECHANISM"}],"activations":[{"timeUs":1,"sourceId":"a","targetId":"b","module":"high:0"}],"entities":[{"id":"a","modules":[{"targetId":"b","state":"active"}]},{"id":"b"},{"id":"c"}]}}
+    ]
+  },
+  {
+    "id": "transfer-mixed-single-binding",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nSmall Remote Capacitor Transmitter II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"},{"id":"c","team":"red","eft":"[Rifter, c]\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});setup.lock('a','b');setup.place('c',[500,0,0],[0,0,0]);setup.lock('a','c');",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"high:0","target":"b","timeUs":1},{"ship":"a","action":"activate","module":"high:0","target":"c"}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":1,"sourceId":"a","targetId":"b","module":"high:0","commandSeq":0,"reason":null},{"kind":"commandRejected","timeUs":1,"sourceId":"a","targetId":"c","module":"high:0","commandSeq":1,"reason":"UNSUPPORTED_MECHANISM"}],"activations":[{"timeUs":1,"sourceId":"a","targetId":"b","module":"high:0"}],"entities":[{"id":"a","modules":[{"targetId":"b","state":"active"}]},{"id":"b"},{"id":"c"}]}}
+    ]
+  },
+  {
+    "id": "shield-mixed-single-binding",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nSmall Remote Shield Booster II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"},{"id":"c","team":"red","eft":"[Rifter, c]\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});setup.lock('a','b');setup.place('c',[500,0,0],[0,0,0]);setup.lock('a','c');",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"high:0","target":"b","timeUs":1},{"ship":"a","action":"activate","module":"high:0","target":"c"}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":1,"sourceId":"a","targetId":"b","module":"high:0","commandSeq":0,"reason":null},{"kind":"commandRejected","timeUs":1,"sourceId":"a","targetId":"c","module":"high:0","commandSeq":1,"reason":"UNSUPPORTED_MECHANISM"}],"activations":[{"timeUs":1,"sourceId":"a","targetId":"b","module":"high:0"}],"entities":[{"id":"a","modules":[{"targetId":"b","state":"active"}]},{"id":"b"},{"id":"c"}]}}
+    ]
+  },
+  {
+    "id": "armor-mixed-single-binding",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nSmall Remote Armor Repairer II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"},{"id":"c","team":"red","eft":"[Rifter, c]\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});setup.lock('a','b');setup.place('c',[500,0,0],[0,0,0]);setup.lock('a','c');",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"high:0","target":"b","timeUs":1},{"ship":"a","action":"activate","module":"high:0","target":"c"}],"expect":{"outcomes":[{"kind":"commandApplied","timeUs":1,"sourceId":"a","targetId":"b","module":"high:0","commandSeq":0,"reason":null},{"kind":"commandRejected","timeUs":1,"sourceId":"a","targetId":"c","module":"high:0","commandSeq":1,"reason":"UNSUPPORTED_MECHANISM"}],"activations":[{"timeUs":1,"sourceId":"a","targetId":"b","module":"high:0"}],"entities":[{"id":"a","modules":[{"targetId":"b","state":"active"}]},{"id":"b"},{"id":"c"}]}}
+    ]
+  },
+  {
+    "id": "not-owner",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nStasis Webifier II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});setup.lock('a','b');",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"med:0","target":"b","timeUs":800000}],"expect":{"outcomes":[{"timeUs":1,"kind":"commandRejected","sourceId":"a","targetId":"b","module":"med:0","commandSeq":0,"reason":"NOTCONTROLLER"}],"activations":[],"activeEffects":[],"deliveries":[]},"owner":"blue"},
+      {"ticks":6,"expect":{"activations":[],"deliveries":[],"activeEffects":[]}}
+    ]
+  },
+  {
+    "id": "invalid-time",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nStasis Webifier II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});setup.lock('a','b');",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"med:0","target":"b","timeUs":1000001}],"expect":{"outcomes":[{"timeUs":1,"kind":"commandRejected","sourceId":"a","targetId":"b","module":"med:0","commandSeq":0,"reason":"INVALID_TIME"}],"activations":[],"activeEffects":[],"deliveries":[]}},
+      {"ticks":6,"expect":{"activations":[],"deliveries":[],"activeEffects":[]}}
+    ]
+  },
+  {
+    "id": "invalid-id",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nStasis Webifier II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});setup.lock('a','b');",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"med:0","target":"missing","timeUs":800000}],"expect":{"outcomes":[{"timeUs":1,"kind":"commandRejected","sourceId":"a","targetId":"missing","module":"med:0","commandSeq":0,"reason":"INVALID_TARGET"}],"activations":[],"activeEffects":[],"deliveries":[]}},
+      {"ticks":6,"expect":{"activations":[],"deliveries":[],"activeEffects":[]}}
+    ]
+  },
+  {
+    "id": "self",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nStasis Webifier II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});setup.lock('a','b');",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"med:0","target":"a","timeUs":800000}],"expect":{"outcomes":[{"timeUs":1,"kind":"commandRejected","sourceId":"a","targetId":"a","module":"med:0","commandSeq":0,"reason":"INVALID_TARGET"}],"activations":[],"activeEffects":[],"deliveries":[]}},
+      {"ticks":6,"expect":{"activations":[],"deliveries":[],"activeEffects":[]}}
+    ]
+  },
+  {
+    "id": "hostile-repair",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nSmall Remote Shield Booster II\n"},{"id":"b","team":"blue","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});setup.lock('a','b');",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"high:0","target":"b","timeUs":800000}],"expect":{"outcomes":[{"timeUs":1,"kind":"commandRejected","sourceId":"a","targetId":"b","module":"high:0","commandSeq":0,"reason":"UNSUPPORTED_MECHANISM"}],"activations":[],"activeEffects":[],"deliveries":[]}},
+      {"ticks":6,"expect":{"activations":[],"deliveries":[],"activeEffects":[]}}
+    ]
+  },
+  {
+    "id": "unsupported-variant",
+    "ships": [{"id":"a","team":"red","eft":"[Rifter, source]\nWarp Scrambler II\n"},{"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:.5,armor:.5,capacitor:.8});setup.setFractions('a',{capacitor:.5});setup.lock('a','b');",
+    "steps": [
+      {"ticks":1,"commands":[{"ship":"a","action":"activate","module":"med:0","target":"b","timeUs":800000}],"expect":{"outcomes":[{"timeUs":1,"kind":"commandRejected","sourceId":"a","targetId":"b","module":"med:0","commandSeq":0,"reason":"UNSUPPORTED_MECHANISM"}],"activations":[],"activeEffects":[],"deliveries":[]}},
+      {"ticks":6,"expect":{"activations":[],"deliveries":[],"activeEffects":[]}}
+    ]
+  }
+]

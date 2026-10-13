@@ -103,7 +103,8 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation
         var entity = Definition.Module(m);
         var module = Kernel.Api<FittedApi>(EveModules.Id(EveModule.Fitted)).Resolve(entity);
         var weapon = module.Kind is ModuleKind.Turret or ModuleKind.Missile;
-        var deferEligibility = input.Action == "activate" && input.TimeUs is not null && weapon;
+        var targeted = module.Kind is not (ModuleKind.LocalRepair or ModuleKind.Injection);
+        var deferEligibility = input.Action == "activate" && input.TimeUs is not null && targeted;
         if (!deferEligibility && !Kernel.Api<DefenseApi>(EveModules.Id(EveModule.Defense))
             .InSpace(Definition.Ship(module.Ship)))
             return Reject(record, "ENTITY_NOT_IN_SPACE");
@@ -124,7 +125,6 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation
         if (input.Action == "activate" && command.Target != GlobalId.None
             && context.TryLocal(command.Target, out var local)) target = Definition.ShipOrdinal(local);
         if (input.Target is null && input.Action == "activate" && module.HasTarget) target = module.Target;
-        var targeted = module.Kind is not (ModuleKind.LocalRepair or ModuleKind.Injection);
         if (input.Action == "activate" && targeted
             && ActivationRejection(m, entity, module, target, deferEligibility) is { } rejection)
             return Reject(record, rejection);
@@ -137,6 +137,11 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation
         else code = input.Action == "deactivate" ? 90
             : input.Action == "activate" && (!targeted || target >= 0) ? 91 : 0;
         if ((int)destination < 0 || code == 0) return Reject(record, "UNSUPPORTED_MECHANISM");
+        // One Rules gate owns fixed-target binding, including mixed timed/untimed commands in a batch.
+        // Untimed commands have already received their existing boundary eligibility feedback above.
+        if (input.Action == "activate" && targeted && !weapon)
+            return [new(time, EvePhases.Id(EvePhase.PreDecisionReload), record.CommandSeq,
+                EveModules.Id(EveModule.Fitted), code, entity, target, -1)];
         // Default manual commands use start+1us; explicit within-tick times preserve captured intents.
         var activation = new EventSeed(time, EvePhases.Id(EvePhase.PreDecisionReload), record.CommandSeq,
             EveModules.Id(destination), code, entity, Math.Max(0, target), -1);
@@ -159,7 +164,7 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation
         // C1-C8 effect owners support one binding. Turrets and launchers support retargeting.
         if (module.HasTarget && module.Target != target
             && module.Kind is not (ModuleKind.Turret or ModuleKind.Missile)) return "UNSUPPORTED_MECHANISM";
-        if (!ReceiverSupported(ordinal, target)) return "UNSUPPORTED_MECHANISM";
+        if (!ReceiverSupported(ordinal, target, !deferEligibility)) return "UNSUPPORTED_MECHANISM";
         if (!deferEligibility && module.Kind is (ModuleKind.Turret or ModuleKind.Missile)
             && Kernel.Api<TurretApi>(EveModules.Id(EveModule.Turrets)).Read(entity).ReloadDueUs >= 0)
             return "RELOAD_IN_PROGRESS";
@@ -191,7 +196,7 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation
             target == EntityId.None ? 0 : Definition.ShipOrdinal(target), -1)];
     }
 
-    private bool ReceiverSupported(int ordinal, int target)
+    private bool ReceiverSupported(int ordinal, int target, bool checkRuntime)
     {
         var fitted = Kernel.Api<FittedApi>(EveModules.Id(EveModule.Fitted));
         var module = fitted.Resolve(Definition.Module(ordinal));
@@ -208,7 +213,7 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation
             if (m != ordinal && fitted.Resolve(Definition.Module(m)) is
                 { Kind: ModuleKind.TrackingDisruption } other && other.Target == target) count++;
         return ScenarioReceivers.Supported(ship.Modules.Single(m => m.Id == module.Id),
-            ship, Body(target), setup.Fits, count);
+            ship, Body(target), setup.Fits, count, checkRuntime);
     }
 
     private IReadOnlyList<EventSeed>? Reject(RecordedCommand command, string reason)
