@@ -141,7 +141,7 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation
         var activation = new EventSeed(time, EvePhases.Id(EvePhase.PreDecisionReload), record.CommandSeq,
             EveModules.Id(destination), code, entity, Math.Max(0, target), -1);
         return input.Action == "activate" && targeted
-            ? [new(time, EvePhases.Id(EvePhase.PreDecisionRepair), record.CommandSeq,
+            ? [new(time, EvePhases.Id(EvePhase.PreDecisionReload), record.CommandSeq,
                 EveModules.Id(EveModule.Fitted), 1, entity, target, 0), activation] : [activation];
     }
 

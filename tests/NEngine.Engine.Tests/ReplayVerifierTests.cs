@@ -38,7 +38,7 @@ public sealed class ReplayVerifierTests
     [Fact] public async Task Timed_weapon_activation_uses_lock_state_at_its_event_time()
     {
         var original = Guns();
-        var input = original with { DurationSeconds = 3, Ships = original.Ships.Take(2).ToArray(),
+        var input = original with { DurationSeconds = 4, Ships = original.Ships.Take(2).ToArray(),
             Commands = [new(1, "red", new("a", "lock", Target: "b"))],
             Scripts = new Dictionary<string, IReadOnlyDictionary<string, string>>
             { ["red"] = new Dictionary<string, string> { ["main.js"] = "module.exports.loop=()=>{};" } },
@@ -49,17 +49,24 @@ public sealed class ReplayVerifierTests
             var events = session.Step("lock-step", 0).Frames.Single().Events;
             var complete = (long)Assert.Single(events, e => e.Kind == "lockStarted").Details["completeUs"]!;
             session.Step("wait", 1);
-            var times = new[] { complete - 1, complete + 1 };
+            var times = new[] { complete - 1, complete, complete + 1 };
             session.Apply("fire-queue", 2, "red", [new("a", "activate", "high:0", "b", times[0]),
-                new("a", "activate", "high:0", "b", times[1])]);
+                new("a", "activate", "high:0", "b", times[1]),
+                new("a", "activate", "high:0", "b", times[2])]);
             var result = session.Step("fire-step", 3);
             events = result.Frames.Single().Events;
             var outcomes = events.Where(e => e.Kind is "commandApplied" or "commandRejected").ToArray();
-            Assert.Equal(new[] { "commandRejected", "commandApplied" }, outcomes.Select(e => e.Kind));
+            Assert.Equal(new[] { "commandRejected", "commandApplied", "commandApplied" },
+                outcomes.Select(e => e.Kind));
             Assert.Equal(times, outcomes.Select(e => e.TimeUs));
             Assert.Equal(complete, Assert.Single(events, e => e.Kind == "lockCompleted").TimeUs);
-            Assert.Equal(times[1], Assert.Single(events, e => e.Kind == "turretShot").TimeUs);
+            Assert.Equal(complete, Assert.Single(events, e => e.Kind == "turretShot").TimeUs);
+            Assert.Equal("b", result.Frames.Single().Entities.Single(e => e.Id == "a").Modules[0].TargetId);
             Assert.Equal(times, result.Records.Single().Commands.Select(c => c.Command.TimeUs!.Value));
+            session.Apply("implicit-target", 4, "red", [new("a", "activate", "high:0")]);
+            result = session.Step("verify-implicit-target", 5);
+            events = result.Frames.Single().Events;
+            Assert.Contains(events, e => e.Kind == "commandApplied" && e.TargetId == "b");
             using var file = new ReplayTestFile(); session.Export(file.Path); file.Verify();
         }
         finally { await session.CloseAsync(); }
