@@ -102,7 +102,6 @@ public static partial class StaticEffectCoverage
                 + "independent installation effects, tower bonuses and all existing attributes remain unchanged";
             return EffectCoverageStatus.NoStaticAttributeEffect;
         }
-        // SDE firing bindings do not write attributes; Pyfa10/34 only set reload metadata; legacy excludes attacks.
         if (effect.EffectId is 10 or 34)
         {
             reason = "SDE 3503375 has no modifierInfo; discharge/duration/range/falloff/tracking "
@@ -192,6 +191,7 @@ public static partial class StaticEffectCoverage
             return EffectCoverageStatus.NoStaticAttributeEffect;
         }
         if (effect.EffectId == 6690) return ClassifyRemoteWebifierEntity(out reason);
+        if (effect.EffectId == 6692) return TargetPaintEntityStaticCoverage(out reason);
         if (effect.EffectId == 6693) return ClassifyRemoteSensorDampEntity(out reason);
         if (effect.EffectId == 569) return MissileEntityStaticCoverage(out reason);
         // #155: ship controls establish source-only parameters; category-23 batteries remain uncapturable.
