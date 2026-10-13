@@ -8,6 +8,30 @@ namespace NEngine.Engine.Tests;
 public sealed class EffectCoverageTests
 {
     [Fact]
+    public void PassiveTargetingHasNoStaticWriteAcrossItsCompleteBearerInventory()
+    {
+        var effect = Shared.Data.Effect(54);
+        Assert.Equal(("targetPassively", EffectCategory.Target, false, 6, 73, -1),
+            (Shared.Data.Name(effect), effect.Category, effect.IsOffensive, effect.DischargeAttributeId,
+                effect.DurationAttributeId, effect.RangeAttributeId));
+        Assert.True(Shared.Data.Modifiers(effect).IsEmpty);
+        int[] expected = [581, 2341, 5865, 5867, 5869, 5871];
+        var bearers = Shared.Data.Types.ToArray().Where(t => Shared.Data.TypeEffects(t).ToArray()
+            .Any(e => e.EffectId == 54)).ToArray();
+        Assert.Equal(expected, bearers.Select(t => t.TypeId));
+        Assert.All(bearers, t => Assert.Equal((true, 7, 82), (t.Published, t.CategoryId, t.GroupId)));
+        Assert.All(bearers, t => Assert.True(Assert.Single(Shared.Data.TypeEffects(t).ToArray(),
+            e => e.EffectId == 54).IsDefault));
+        var entry = Assert.Single(EffectCoverage.Generate(Shared.Data), e => e.EffectId == 54);
+        Assert.Equal((EffectCoverageCategory.Runtime, EffectCoverageStatus.NoStaticAttributeEffect),
+            (entry.Category, entry.Status));
+        Assert.Equal(expected, entry.TypeIds);
+        Assert.Contains("BaseEffect.handler", entry.Reason);
+        Assert.Contains("unimplemented runtime", entry.Reason);
+        Assert.Contains("528#issuecomment-6147607627", entry.Reason);
+    }
+
+    [Fact]
     public void InventoryContainsEveryUsedEffectOnceWithExactlyItsPublishedFittingTypes()
     {
         int[] categories = [6, 7, 8, 18, 20, 23, 32, 65, 66];
