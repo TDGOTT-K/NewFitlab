@@ -5,5 +5,6 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../../src/NEngine.Scripting/NEngine.Scripting.csproj" />
+    <ProjectReference Include="../../src/NEngine.Host/NEngine.Host.csproj" />
   </ItemGroup>
 </Project>

@@ -37,6 +37,8 @@ public sealed class CombatReplaySession
     public JsonElement OriginalInput { get; }
     public ReplayInitialState InitialState { get; }
     public JsonElement ReplayHeader { get; }
+    // Benchmark observer only; timings never enter frames, hashes, recording or quota accounting.
+    internal Action<double, double>? MeasureTick { get; set; }
 
     private CombatReplaySession(ScenarioSetup setup, CombatRuleSet rules, bool executeScripts = false)
     {
@@ -183,7 +185,9 @@ public sealed class CombatReplaySession
             {
                 var tick = Tick + 1;
                 var commands = new List<RecordedCommand>();
+                var scriptStart = MeasureTick is null ? 0 : Stopwatch.GetTimestamp();
                 var scripted = scripts.Run(frames[^1]);
+                var scriptMs = MeasureTick is null ? 0 : Stopwatch.GetElapsedTime(scriptStart).TotalMilliseconds;
                 var scheduled = input.Commands?.Where(c => c.Tick == tick) ?? [];
                 // Same-owner input retains its input order; manual commands follow it.
                 foreach (var owner in input.Teams.Select(t => t.Id).Order(StringComparer.Ordinal))
@@ -196,7 +200,9 @@ public sealed class CombatReplaySession
                         commands.Add(new(commandSequence++, owner, "manual", commands.Count, command.Command));
                 }
                 foreach (var command in commands) runtime.Submit(command);
+                var kernelStart = MeasureTick is null ? 0 : Stopwatch.GetTimestamp();
                 runtime.World.AdvanceTo(tick * CombatRuleSet.TickUs);
+                var kernelMs = MeasureTick is null ? 0 : Stopwatch.GetElapsedTime(kernelStart).TotalMilliseconds;
                 var outcomes = runtime.DrainCommands();
                 var frame = projection.Frame(tick, runtime.Kernel.DrainEvents(), commands, outcomes.Rejections);
                 var record = new TickRecord(tick, Array.AsReadOnly(commands.ToArray()), scripted.Records, []);
@@ -212,6 +218,7 @@ public sealed class CombatReplaySession
                     frames.Add(frame); records.Add(record);
                     exhausted = recordBytes >= RuleSet.RecordBudgetBytes;
                 }
+                MeasureTick?.Invoke(scriptMs, kernelMs);
                 if (exhausted) { stop = "RECORD_BUDGET"; break; }
                 if (Volatile.Read(ref canceled) != 0 || cancellationToken.IsCancellationRequested)
                 { stop = "CANCELED"; break; }
