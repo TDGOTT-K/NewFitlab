@@ -144,7 +144,7 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation
         if ((int)destination < 0 || code == 0) return Reject(record, "UNSUPPORTED_MECHANISM");
         // Default manual commands use start+1us; explicit within-tick times preserve captured intents.
         var activation = new EventSeed(time, EvePhases.Id(EvePhase.PreDecisionReload), record.CommandSeq,
-            EveModules.Id(destination), code, entity, Math.Max(0, target), 0);
+            EveModules.Id(destination), code, entity, Math.Max(0, target), -1);
         return input.Action == "activate" && targeted
             ? [new(time, EvePhases.Id(EvePhase.PreDecisionRepair), record.CommandSeq,
                 EveModules.Id(EveModule.Fitted), 1, entity, target, 0), activation] : [activation];
@@ -180,7 +180,7 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation
         return [new(input.TimeUs ?? context.TimeUs + 1, EvePhases.Id(EvePhase.PreDecisionReload), record.CommandSeq,
             EveModules.Id(locking ? EveModule.Targeting : EveModule.Space),
             input.Action is "unlock" or "stop" ? 3 : locking ? 1 : 2, source,
-            target == EntityId.None ? 0 : Definition.ShipOrdinal(target), 0)];
+            target == EntityId.None ? 0 : Definition.ShipOrdinal(target), -1)];
     }
 
     private bool ReceiverSupported(int ordinal, int target)

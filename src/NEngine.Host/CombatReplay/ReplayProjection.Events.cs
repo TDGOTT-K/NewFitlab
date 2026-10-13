@@ -14,8 +14,11 @@ internal sealed partial class ReplayProjection
     {
         var positions = new Dictionary<(long Sequence, int Role), double[]>();
         var applied = new Dictionary<(long Cause, EntityId Source, EntityId Target), double[]>();
+        var commandIds = new Dictionary<long, long>();
         foreach (var e in raw)
         {
+            if (e.Code == (int)ProjectionFact.CommandIdentity)
+                commandIds.Add(e.CauseSequence, ((long)e.Reason << 32) | (uint)e.Value);
             if (e.Code is >= (int)ProjectionFact.PositionX and <= (int)ProjectionFact.PositionZ)
             {
                 var key = (e.CauseSequence, e.Reason);
@@ -30,11 +33,10 @@ internal sealed partial class ReplayProjection
             }
         }
         var result = new List<ReplayEvent>();
-        var usedCommands = new HashSet<long>();
+        var submittedCommands = commands.ToDictionary(c => c.CommandSeq);
         foreach (var rejection in rejections)
         {
             var c = rejection.Command;
-            usedCommands.Add(c.CommandSeq);
             result.Add(Event(runtime.World.TimeUs - CombatRuleSet.TickUs + 1, "commandRejected", c.Command.Ship,
                 c.Command.Target, c.Command.Module, new() { ["commandSeq"] = c.CommandSeq,
                     ["reason"] = rejection.Reason }));
@@ -114,10 +116,8 @@ internal sealed partial class ReplayProjection
             }
             if (e.Code is (int)EveEvent.CommandAccepted or (int)EveEvent.CommandRejected)
             {
-                var command = commands.FirstOrDefault(c => !usedCommands.Contains(c.CommandSeq)
-                    && c.Command.Ship == source && c.Command.Module == module);
-                if (command is null) continue;
-                usedCommands.Add(command.CommandSeq);
+                if (!commandIds.TryGetValue(e.Sequence, out var commandId)) continue;
+                var command = submittedCommands[commandId];
                 details["commandSeq"] = command.CommandSeq;
             }
             if (e.Code is (int)EveEvent.AmmunitionConsumed or (int)EveEvent.ReloadStarted

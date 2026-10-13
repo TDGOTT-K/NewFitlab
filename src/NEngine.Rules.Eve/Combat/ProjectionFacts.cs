@@ -7,11 +7,24 @@ namespace NEngine.Rules.Eve.Combat;
 public enum ProjectionFact
 {
     PositionX = 10001, PositionY, PositionZ, ProjectileSpawned, ProjectileRemoved,
-    AppliedShield, AppliedArmor, AppliedHull, LockStarted, LockCompleted, Deactivated,
+    AppliedShield, AppliedArmor, AppliedHull, LockStarted, LockCompleted, Deactivated, CommandIdentity,
 }
 
 internal static class ProjectionFacts
 {
+    // Replay commands reserve the unused scalar as a tag; OrderKey retains their full sequence identity.
+    internal static void Command(CombatDefinition definition, ModuleContext context, in ScheduledEvent item,
+        EntityId source, EntityId target, EntityId subject, bool accepted = true, EveReason reason = EveReason.None)
+    {
+        var outcome = context.Emit((int)(accepted
+            ? EveEvent.CommandAccepted : EveEvent.CommandRejected), source, target, subject, 0,
+            reason: (int)reason);
+        if (!definition.ReplayProjection || item.Data.Value != -1) return;
+        // Split the integer so no command sequence loses precision in the numerical fact payload.
+        context.Emit((int)ProjectionFact.CommandIdentity, source, target, subject,
+            unchecked((uint)item.Data.OrderKey), outcome, (int)(item.Data.OrderKey >> 32));
+    }
+
     internal static void Beam(ModuleContext context, CombatDefinition definition, long cause,
         EntityId source, EntityId target, EntityId subject)
     {

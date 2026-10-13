@@ -62,7 +62,7 @@ internal sealed class DampModule(CombatDefinition definition) : ISimulationModul
         var entity = item.Data.Entity;
         var control = rows.Read(entity);
         if (item.Data.Code != ReplayControls.Death
-            && ReplayControls.Command(definition, context, entity, item.Data.Code,
+            && ReplayControls.Command(definition, context, item,
             control.Active, ModuleCycle.Due(control.ReadyAtUs, control.RetryAtUs), out var active))
         {
             rows.Write(entity, control with { Active = active,
@@ -76,7 +76,7 @@ internal sealed class DampModule(CombatDefinition definition) : ISimulationModul
         if (stop)
         {
             if (item.Data.Code != ReplayControls.Death)
-                context.Emit((int)EveEvent.CommandAccepted, definition.Ship(module.Ship), EntityId.None, entity, 0);
+                ProjectionFacts.Command(definition, context, item, definition.Ship(module.Ship), EntityId.None, entity);
             ReplayControls.Deactivated(definition, context, entity, row.Active);
             rows.Write(entity, row with { Active = false });
         }
