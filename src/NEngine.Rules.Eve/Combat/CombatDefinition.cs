@@ -50,6 +50,7 @@ public sealed class CombatDefinition
         StationLifecycle = stationLifecycle;
         ReplayProjection = replayProjection;
         ScriptControls = scriptControls;
+        LiveControls = replayProjection;
     }
 
     public ulong Seed { get; }
@@ -64,6 +65,7 @@ public sealed class CombatDefinition
     public bool StationLifecycle { get; }
     public bool ReplayProjection { get; }
     public bool ScriptControls { get; }
+    internal bool LiveControls { get; }
     public EntityId Ship(int ordinal) => new(shipEntities[ordinal], 0);
     public EntityId Drone(int ordinal) => new(droneEntities[ordinal], 0);
     public EntityId Module(int ordinal) => new(bodies.Length + ordinal, 0);

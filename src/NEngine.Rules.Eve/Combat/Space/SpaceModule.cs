@@ -50,7 +50,7 @@ internal sealed partial class SpaceModule(CombatDefinition definition) : ISimula
     public void Initialize(ModuleContext context)
     {
         rows = context.CreateTable(new SpaceCodec());
-        var moving = false;
+        var moving = definition.LiveControls;
         for (var i = 0; i < definition.BodyCount; i++)
         {
             var body = definition.Body(i);
@@ -63,12 +63,12 @@ internal sealed partial class SpaceModule(CombatDefinition definition) : ISimula
         for (var i = 0; i < definition.Ships.Length; i++)
         {
             var motion = definition.Ships[i].Motion;
-            if (motion is null) continue;
+            if (motion is null && !definition.LiveControls) continue;
             var ship = definition.Ship(i);
-            controls.Write(ship, new(motion.Thrust, 0));
+            controls.Write(ship, new(motion?.Thrust ?? Vec3.Zero, 0));
         }
         ScheduleTick(context, TickUs);
-        if (definition.ScriptControls) InitializeNavigation(context);
+        if (definition.LiveControls) InitializeNavigation(context);
     }
 
     public void Bind(ModuleContext context)
@@ -83,13 +83,14 @@ internal sealed partial class SpaceModule(CombatDefinition definition) : ISimula
     }
     public void Handle(in ScheduledEvent item, ModuleContext context)
     {
-        if (definition.ScriptControls && item.Data.Code is 2 or 3)
+        if (definition.LiveControls && item.Data.Code is 2 or 3)
         { Navigate(item, context); return; }
         for (var i = 0; i < definition.Ships.Length; i++)
-            if (definition.Ships[i].Motion is not null && context.IsAlive(definition.Ship(i))
+            if ((definition.LiveControls || definition.Ships[i].Motion is not null)
+                && context.IsAlive(definition.Ship(i))
                 && (station is null || station.InSpace(definition.Ship(i))))
                 Advance(definition.Ship(i), context.TimeUs);
-        if (definition.ScriptControls) UpdateNavigation(context);
+        if (definition.LiveControls) UpdateNavigation(context);
         ScheduleTick(context, checked(context.TimeUs + TickUs));
     }
 

@@ -77,7 +77,7 @@ internal sealed partial class ReplayProjection
             for (var t = 0; t < runtime.Definition.Ships.Length; t++)
                 if (targeting.Contains(entity, runtime.Definition.Ship(t)))
                     locks.Add(new(runtime.Definition.Ships[t].Id, "locked"));
-            if (runtime.Definition.ScriptControls && targeting.Pending(entity) is { Target.Index: >= 0 } pending)
+            if (runtime.Definition.ReplayProjection && targeting.Pending(entity) is { Target.Index: >= 0 } pending)
                 locks.Add(new(runtime.Definition.Name(pending.Target), "locking", pending.StartUs, pending.CompleteUs));
             entities.Add(new(ship.Id, Vector(body.Position), Vector(body.Velocity), Heading(body.Velocity),
                 Array.AsReadOnly(new[] { hp.Shield, hp.Armor, hp.Hull }),
@@ -92,7 +92,7 @@ internal sealed partial class ReplayProjection
 
     private ReplayNav Navigation(ShipDefinition ship)
     {
-        if (runtime.Definition.ScriptControls)
+        if (runtime.Definition.ReplayProjection)
         {
             var ordinal = -1;
             for (var s = 0; s < runtime.Definition.Ships.Length; s++)

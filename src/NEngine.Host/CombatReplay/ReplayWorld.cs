@@ -90,7 +90,7 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation
         }
         if (degraded.Contains(key) && input.Action is "online" or "activate" or "overload")
             return Reject(record, "UNSUPPORTED_MECHANISM");
-        if (Definition.ScriptControls && input.Action is "lock" or "unlock" or "approach" or "stop")
+        if (Definition.ReplayProjection && input.Action is "lock" or "unlock" or "approach" or "stop")
             return ShipCommand(context, command, record);
         if (!modules.TryGetValue(key, out var m)) return Reject(record, "UNSUPPORTED_MECHANISM");
         var entity = Definition.Module(m);
@@ -117,7 +117,7 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation
         var targeted = module.Kind is not (ModuleKind.LocalRepair or ModuleKind.Injection);
         if (input.Action == "activate" && targeted)
         {
-            if (target < 0 || target == module.Ship || !(Definition.ScriptControls
+            if (target < 0 || target == module.Ship || !(Definition.ReplayProjection
                 ? Kernel.Api<TargetingApi>(EveModules.Id(EveModule.Targeting))
                     .Contains(Definition.Ship(module.Ship), Definition.Ship(target))
                 : Definition.Ships[module.Ship].LockedTargets.Contains(Definition.Ship(target).Index)))

@@ -86,8 +86,7 @@ internal static class ScenarioAdmission
                 H(482), H(55) / 1000, H(482) * ship.Capacitor, H(479) / 1000,
                 Layer(263, ship.Shield, 271, 272, 273, 274), Layer(265, ship.Armor, 267, 268, 269, 270),
                 Layer(9, ship.Hull, 113, 111, 109, 110), locks, modules,
-                Motion: ship.Velocity == Vec3.Zero && input.Scripts is not { Count: > 0 }
-                    ? null : new(fit, Vec3.Zero), SessionFit: fit,
+                Motion: ship.Velocity == Vec3.Zero ? null : new(fit, Vec3.Zero), SessionFit: fit,
                 DroneFit: activeDrones == 0 ? null : fit));
         }
         if (bodies.Any(s => s.Modules.Any(m => m.Kind == ModuleKind.Ecm)))
