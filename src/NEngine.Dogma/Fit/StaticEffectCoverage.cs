@@ -34,8 +34,7 @@ public static partial class StaticEffectCoverage
             return EffectCoverageStatus.Implemented;
         if (category == EffectCoverageCategory.Marker)
             return EffectCoverageStatus.NoStaticAttributeEffect;
-        if (category == EffectCoverageCategory.Gap)
-            return EffectCoverageStatus.Unimplemented;
+        if (category == EffectCoverageCategory.Gap) return EffectCoverageStatus.Unimplemented;
         // #188: all 11 SDE bearers audited; all eight published variants and three scripts
         // have real paired source captures. Script/skill/rig/implant writes are independent effects.
         if (effect.EffectId == 6427)
@@ -382,6 +381,7 @@ public static partial class StaticEffectCoverage
         }
         if (effect.EffectId == 54) return ClassifyPassiveTargeting(out reason);
         if (effect.EffectId == 2255) return TractorBeamStaticCoverage(out reason);
+        if (effect.EffectId == 6694) return NpcWeaponDisruptorStaticCoverage(out reason);
         if (effect.EffectId is 4 or 26 or 27 or 4936 or 5275 or 48 or 38 or 101 or 103 or 104 or 127
             or 2971 or 6443 or 6472 or 6473 or 6474 or 6485 or 55 or 3380 or 3793 or 4921 or 6208
             or 12126 or 6201 or 7120 or 8093 or 8364)

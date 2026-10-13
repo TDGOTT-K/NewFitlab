@@ -29992,8 +29992,8 @@
   ],
   "counts": {
     "implemented": 2108,
-    "no static attribute effect": 70,
-    "unimplemented": 48
+    "no static attribute effect": 71,
+    "unimplemented": 47
   },
   "effects": [
     {
@@ -79474,6 +79474,21 @@
       ]
     },
     {
+      "effectId": 6694,
+      "name": "npcEntityWeaponDisruptor",
+      "category": "runtime",
+      "status": "no static attribute effect",
+      "reason": "SDE 3503375 npcEntityWeaponDisruptor has no modifierInfo or expressions; offensive Target effect binds discharge 6, duration 73, range 54 and resistance 2113; these are activation/recipient inputs, not source attribute writes; complete six-bearer audit retains all published category18 drones: group639 default6694 Praetor/Infiltrator/Acolyte TD and group100 secondary6694/default10 Stellate/Immaculate/Torafugu TD; official descriptions identify tracking disruption; unchanged Pyfa v2.68.0 Effect6694 returns outside projected context, otherwise applying source 767/351/349 to recipient Gunnery tracking/optimal/falloff with range/immunity checks; frozen legacy EveUtilityDrones reads final group639 source attributes, while EveFitting records outside_static_projection without adding source edges; the hybrid group100 default10 path supplies no additional 6694 source transformation; auto-decision #543 / 6151375104 under ARCHITECTURE 12.1 classifies source-only no-static at medium confidence, not certified numerical captures or receiver coverage; independent drone skill/hull modifiers and hybrid attack effect10 remain unchanged; all six omit explicit cost6, which is not evidence of free activation; legacy NativeEwarDrone is a separate opt-in zero-cost/hard-range experiment for group639, not ordinary fitting or a hybrid-drone reference; recipient disruption, resistance, target eligibility, payment and EWAR-drone lifecycle remain unimplemented here",
+      "typeIds": [
+        23510,
+        23725,
+        23727,
+        92467,
+        92468,
+        92469
+      ]
+    },
+    {
       "effectId": 6714,
       "name": "ECMBurstJammer",
       "category": "runtime",
@@ -79743,21 +79758,6 @@
         92464,
         92465,
         92466
-      ]
-    },
-    {
-      "effectId": 6694,
-      "name": "npcEntityWeaponDisruptor",
-      "category": "runtime",
-      "status": "unimplemented",
-      "reason": "no static attribute implementation established for this runtime exclusion; Target category is excluded from static fitting",
-      "typeIds": [
-        23510,
-        23725,
-        23727,
-        92467,
-        92468,
-        92469
       ]
     },
     {
