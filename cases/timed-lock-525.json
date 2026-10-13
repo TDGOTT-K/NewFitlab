@@ -1,0 +1,225 @@
+[
+  {
+    "id": "completion--1",
+    "input": {
+      "seed": 17, "durationSeconds": 8,
+      "teams": [{"id":"red","name":"Red","color":"#c44"},{"id":"blue","name":"Blue","color":"#44c"}],
+      "ships": [
+        {"id":"a","team":"red","name":"a","fit":{"schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],"drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}}},
+        {"id":"b","team":"blue","name":"b","fit":{"schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],"drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}}},
+        {"id":"c","team":"blue","name":"c","fit":{"schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],"drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}}},
+        {"id":"d","team":"blue","name":"d","fit":{"schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],"drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}}},
+        {"id":"e","team":"blue","name":"e","fit":{"schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],"drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}}},
+        {"id":"f","team":"blue","name":"f","fit":{"schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],"drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}}},
+        {"id":"g","team":"blue","name":"g","fit":{"schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],"drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}}}
+      ],
+      "commands": [{"tick":1,"owner":"red","command":{"ship":"a","action":"lock","target":"b"}}],
+      "setup": "setup.place('b',[5000,0,0],[0,0,0]);setup.place('c',[5000,0,0],[0,0,0]);setup.place('d',[5000,0,0],[0,0,0]);setup.place('e',[5000,0,0],[0,0,0]);setup.place('f',[5000,0,0],[0,0,0]);setup.place('g',[5000,0,0],[0,0,0]);"
+    },
+    "commands": [
+      {"ship":"a","action":"lock","target":"c","timeUs":2685927}
+    ],
+    "ticks": 1,
+    "expected": {
+      "events": [
+        {"timeUs":2685927,"kind":"commandRejected","sourceId":"a","targetId":"c","commandSeq":1,"reason":"LOCK_BUSY","completeUs":null},
+        {"timeUs":2685928,"kind":"lockCompleted","sourceId":"a","targetId":"b","commandSeq":null,"reason":null,"completeUs":null}
+      ],
+      "locks": [{"targetId":"b","state":"locked"}]
+    }
+  },
+  {
+    "id": "completion-0",
+    "input": {
+      "seed": 17, "durationSeconds": 8,
+      "teams": [{"id":"red","name":"Red","color":"#c44"},{"id":"blue","name":"Blue","color":"#44c"}],
+      "ships": [
+        {"id":"a","team":"red","name":"a","fit":{"schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],"drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}}},
+        {"id":"b","team":"blue","name":"b","fit":{"schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],"drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}}},
+        {"id":"c","team":"blue","name":"c","fit":{"schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],"drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}}},
+        {"id":"d","team":"blue","name":"d","fit":{"schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],"drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}}},
+        {"id":"e","team":"blue","name":"e","fit":{"schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],"drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}}},
+        {"id":"f","team":"blue","name":"f","fit":{"schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],"drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}}},
+        {"id":"g","team":"blue","name":"g","fit":{"schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],"drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}}}
+      ],
+      "commands": [{"tick":1,"owner":"red","command":{"ship":"a","action":"lock","target":"b"}}],
+      "setup": "setup.place('b',[5000,0,0],[0,0,0]);setup.place('c',[5000,0,0],[0,0,0]);setup.place('d',[5000,0,0],[0,0,0]);setup.place('e',[5000,0,0],[0,0,0]);setup.place('f',[5000,0,0],[0,0,0]);setup.place('g',[5000,0,0],[0,0,0]);"
+    },
+    "commands": [
+      {"ship":"a","action":"lock","target":"c","timeUs":2685928}
+    ],
+    "ticks": 1,
+    "expected": {
+      "events": [
+        {"timeUs":2685928,"kind":"lockCompleted","sourceId":"a","targetId":"b","commandSeq":null,"reason":null,"completeUs":null},
+        {"timeUs":2685928,"kind":"commandApplied","sourceId":"a","targetId":"c","commandSeq":1,"reason":null,"completeUs":null},
+        {"timeUs":2685928,"kind":"lockStarted","sourceId":"a","targetId":"c","commandSeq":null,"reason":null,"completeUs":5371855}
+      ],
+      "locks": [{"targetId":"b","state":"locked"},{"targetId":"c","state":"locking"}]
+    }
+  },
+  {
+    "id": "completion-1",
+    "input": {
+      "seed": 17, "durationSeconds": 8,
+      "teams": [{"id":"red","name":"Red","color":"#c44"},{"id":"blue","name":"Blue","color":"#44c"}],
+      "ships": [
+        {"id":"a","team":"red","name":"a","fit":{"schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],"drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}}},
+        {"id":"b","team":"blue","name":"b","fit":{"schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],"drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}}},
+        {"id":"c","team":"blue","name":"c","fit":{"schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],"drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}}},
+        {"id":"d","team":"blue","name":"d","fit":{"schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],"drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}}},
+        {"id":"e","team":"blue","name":"e","fit":{"schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],"drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}}},
+        {"id":"f","team":"blue","name":"f","fit":{"schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],"drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}}},
+        {"id":"g","team":"blue","name":"g","fit":{"schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],"drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}}}
+      ],
+      "commands": [{"tick":1,"owner":"red","command":{"ship":"a","action":"lock","target":"b"}}],
+      "setup": "setup.place('b',[5000,0,0],[0,0,0]);setup.place('c',[5000,0,0],[0,0,0]);setup.place('d',[5000,0,0],[0,0,0]);setup.place('e',[5000,0,0],[0,0,0]);setup.place('f',[5000,0,0],[0,0,0]);setup.place('g',[5000,0,0],[0,0,0]);"
+    },
+    "commands": [
+      {"ship":"a","action":"lock","target":"c","timeUs":2685929}
+    ],
+    "ticks": 1,
+    "expected": {
+      "events": [
+        {"timeUs":2685928,"kind":"lockCompleted","sourceId":"a","targetId":"b","commandSeq":null,"reason":null,"completeUs":null},
+        {"timeUs":2685929,"kind":"commandApplied","sourceId":"a","targetId":"c","commandSeq":1,"reason":null,"completeUs":null},
+        {"timeUs":2685929,"kind":"lockStarted","sourceId":"a","targetId":"c","commandSeq":null,"reason":null,"completeUs":5371856}
+      ],
+      "locks": [{"targetId":"b","state":"locked"},{"targetId":"c","state":"locking"}]
+    }
+  },
+  {
+    "id": "untimed-still-busy",
+    "input": {
+      "seed": 17, "durationSeconds": 8,
+      "teams": [{"id":"red","name":"Red","color":"#c44"},{"id":"blue","name":"Blue","color":"#44c"}],
+      "ships": [
+        {"id":"a","team":"red","name":"a","fit":{"schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],"drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}}},
+        {"id":"b","team":"blue","name":"b","fit":{"schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],"drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}}},
+        {"id":"c","team":"blue","name":"c","fit":{"schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],"drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}}},
+        {"id":"d","team":"blue","name":"d","fit":{"schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],"drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}}},
+        {"id":"e","team":"blue","name":"e","fit":{"schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],"drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}}},
+        {"id":"f","team":"blue","name":"f","fit":{"schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],"drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}}},
+        {"id":"g","team":"blue","name":"g","fit":{"schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],"drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}}}
+      ],
+      "commands": [{"tick":1,"owner":"red","command":{"ship":"a","action":"lock","target":"b"}}],
+      "setup": "setup.place('b',[5000,0,0],[0,0,0]);setup.place('c',[5000,0,0],[0,0,0]);setup.place('d',[5000,0,0],[0,0,0]);setup.place('e',[5000,0,0],[0,0,0]);setup.place('f',[5000,0,0],[0,0,0]);setup.place('g',[5000,0,0],[0,0,0]);"
+    },
+    "commands": [
+      {"ship":"a","action":"lock","target":"c"}
+    ],
+    "ticks": 1,
+    "expected": {
+      "events": [
+        {"timeUs":2000001,"kind":"commandRejected","sourceId":"a","targetId":"c","commandSeq":1,"reason":"LOCK_BUSY","completeUs":null},
+        {"timeUs":2685928,"kind":"lockCompleted","sourceId":"a","targetId":"b","commandSeq":null,"reason":null,"completeUs":null}
+      ],
+      "locks": [{"targetId":"b","state":"locked"}]
+    }
+  },
+  {
+    "id": "same-time-single-pending",
+    "input": {
+      "seed": 17, "durationSeconds": 8,
+      "teams": [{"id":"red","name":"Red","color":"#c44"},{"id":"blue","name":"Blue","color":"#44c"}],
+      "ships": [
+        {"id":"a","team":"red","name":"a","fit":{"schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],"drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}}},
+        {"id":"b","team":"blue","name":"b","fit":{"schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],"drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}}},
+        {"id":"c","team":"blue","name":"c","fit":{"schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],"drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}}},
+        {"id":"d","team":"blue","name":"d","fit":{"schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],"drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}}},
+        {"id":"e","team":"blue","name":"e","fit":{"schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],"drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}}},
+        {"id":"f","team":"blue","name":"f","fit":{"schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],"drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}}},
+        {"id":"g","team":"blue","name":"g","fit":{"schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],"drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}}}
+      ],
+      "commands": [{"tick":1,"owner":"red","command":{"ship":"a","action":"lock","target":"b"}}],
+      "setup": "setup.place('b',[5000,0,0],[0,0,0]);setup.place('c',[5000,0,0],[0,0,0]);setup.place('d',[5000,0,0],[0,0,0]);setup.place('e',[5000,0,0],[0,0,0]);setup.place('f',[5000,0,0],[0,0,0]);setup.place('g',[5000,0,0],[0,0,0]);"
+    },
+    "commands": [
+      {"ship":"a","action":"lock","target":"c","timeUs":2685928},
+      {"ship":"a","action":"lock","target":"c","timeUs":2685928},
+      {"ship":"a","action":"lock","target":"d","timeUs":2685928}
+    ],
+    "ticks": 1,
+    "expected": {
+      "events": [
+        {"timeUs":2685928,"kind":"lockCompleted","sourceId":"a","targetId":"b","commandSeq":null,"reason":null,"completeUs":null},
+        {"timeUs":2685928,"kind":"commandApplied","sourceId":"a","targetId":"c","commandSeq":1,"reason":null,"completeUs":null},
+        {"timeUs":2685928,"kind":"lockStarted","sourceId":"a","targetId":"c","commandSeq":null,"reason":null,"completeUs":5371855},
+        {"timeUs":2685928,"kind":"commandApplied","sourceId":"a","targetId":"c","commandSeq":2,"reason":null,"completeUs":null},
+        {"timeUs":2685928,"kind":"commandRejected","sourceId":"a","targetId":"d","commandSeq":3,"reason":"LOCK_BUSY","completeUs":null}
+      ],
+      "locks": [{"targetId":"b","state":"locked"},{"targetId":"c","state":"locking"}]
+    }
+  },
+  {
+    "id": "full-capacity-unlock-and-completion",
+    "input": {
+      "seed": 17, "durationSeconds": 8,
+      "teams": [{"id":"red","name":"Red","color":"#c44"},{"id":"blue","name":"Blue","color":"#44c"}],
+      "ships": [
+        {"id":"a","team":"red","name":"a","fit":{"schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],"drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}}},
+        {"id":"b","team":"blue","name":"b","fit":{"schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],"drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}}},
+        {"id":"c","team":"blue","name":"c","fit":{"schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],"drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}}},
+        {"id":"d","team":"blue","name":"d","fit":{"schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],"drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}}},
+        {"id":"e","team":"blue","name":"e","fit":{"schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],"drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}}},
+        {"id":"f","team":"blue","name":"f","fit":{"schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],"drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}}},
+        {"id":"g","team":"blue","name":"g","fit":{"schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],"drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}}}
+      ],
+      "commands": [],
+      "setup": "setup.place('b',[5000,0,0],[0,0,0]);setup.place('c',[5000,0,0],[0,0,0]);setup.place('d',[5000,0,0],[0,0,0]);setup.place('e',[5000,0,0],[0,0,0]);setup.place('f',[5000,0,0],[0,0,0]);setup.place('g',[5000,0,0],[0,0,0]);setup.lock('a','b');setup.lock('a','c');setup.lock('a','d');setup.lock('a','e');"
+    },
+    "commands": [
+      {"ship":"a","action":"lock","target":"f","timeUs":2200000},
+      {"ship":"a","action":"unlock","target":"b","timeUs":2300000},
+      {"ship":"a","action":"lock","target":"f","timeUs":2300001},
+      {"ship":"a","action":"lock","target":"g","timeUs":2300001}
+    ],
+    "ticks": 4,
+    "expected": {
+      "events": [
+        {"timeUs":2200000,"kind":"commandRejected","sourceId":"a","targetId":"f","commandSeq":0,"reason":"LOCK_LIMIT","completeUs":null},
+        {"timeUs":2300000,"kind":"commandApplied","sourceId":"a","targetId":"b","commandSeq":1,"reason":null,"completeUs":null},
+        {"timeUs":2300001,"kind":"commandApplied","sourceId":"a","targetId":"f","commandSeq":2,"reason":null,"completeUs":null},
+        {"timeUs":2300001,"kind":"lockStarted","sourceId":"a","targetId":"f","commandSeq":null,"reason":null,"completeUs":4985928},
+        {"timeUs":2300001,"kind":"commandRejected","sourceId":"a","targetId":"g","commandSeq":3,"reason":"LOCK_LIMIT","completeUs":null},
+        {"timeUs":4985928,"kind":"lockCompleted","sourceId":"a","targetId":"f","commandSeq":null,"reason":null,"completeUs":null}
+      ],
+      "locks": [{"targetId":"c","state":"locked"},{"targetId":"d","state":"locked"},{"targetId":"e","state":"locked"},{"targetId":"f","state":"locked"}]
+    }
+  },
+  {
+    "id": "fitted-capacity-below-four",
+    "input": {
+      "seed": 17, "durationSeconds": 8,
+      "teams": [{"id":"red","name":"Red","color":"#c44"},{"id":"blue","name":"Blue","color":"#44c"}],
+      "ships": [
+        {"id":"a","team":"red","name":"a","fit":{"schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],"drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":0,"levels":{}}}},
+        {"id":"b","team":"blue","name":"b","fit":{"schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],"drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}}},
+        {"id":"c","team":"blue","name":"c","fit":{"schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],"drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}}},
+        {"id":"d","team":"blue","name":"d","fit":{"schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],"drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}}},
+        {"id":"e","team":"blue","name":"e","fit":{"schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],"drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}}},
+        {"id":"f","team":"blue","name":"f","fit":{"schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],"drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}}},
+        {"id":"g","team":"blue","name":"g","fit":{"schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],"drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}}}
+      ],
+      "commands": [],
+      "setup": "setup.place('b',[5000,0,0],[0,0,0]);setup.place('c',[5000,0,0],[0,0,0]);setup.place('d',[5000,0,0],[0,0,0]);setup.place('e',[5000,0,0],[0,0,0]);setup.place('f',[5000,0,0],[0,0,0]);setup.place('g',[5000,0,0],[0,0,0]);setup.lock('a','b');setup.lock('a','c');"
+    },
+    "commands": [
+      {"ship":"a","action":"lock","target":"d","timeUs":2200000},
+      {"ship":"a","action":"unlock","target":"b","timeUs":2300000},
+      {"ship":"a","action":"lock","target":"d","timeUs":2300001},
+      {"ship":"a","action":"lock","target":"e","timeUs":2300002}
+    ],
+    "ticks": 1,
+    "expected": {
+      "events": [
+        {"timeUs":2200000,"kind":"commandRejected","sourceId":"a","targetId":"d","commandSeq":0,"reason":"LOCK_LIMIT","completeUs":null},
+        {"timeUs":2300000,"kind":"commandApplied","sourceId":"a","targetId":"b","commandSeq":1,"reason":null,"completeUs":null},
+        {"timeUs":2300001,"kind":"commandApplied","sourceId":"a","targetId":"d","commandSeq":2,"reason":null,"completeUs":null},
+        {"timeUs":2300001,"kind":"lockStarted","sourceId":"a","targetId":"d","commandSeq":null,"reason":null,"completeUs":5657409},
+        {"timeUs":2300002,"kind":"commandRejected","sourceId":"a","targetId":"e","commandSeq":3,"reason":"LOCK_LIMIT","completeUs":null}
+      ],
+      "locks": [{"targetId":"c","state":"locked"},{"targetId":"d","state":"locking"}]
+    }
+  }
+]
