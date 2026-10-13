@@ -92,10 +92,20 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation
             return Reject(record, "UNSUPPORTED_MECHANISM");
         if (Definition.ReplayProjection && input.Action is "lock" or "unlock" or "approach" or "stop")
             return ShipCommand(context, command, record);
+        return TranslateModuleCommand(context, command, record, time, key);
+    }
+
+    private IReadOnlyList<EventSeed>? TranslateModuleCommand(IPartitionContext context, Command command,
+        RecordedCommand record, long time, string key)
+    {
+        var input = record.Command;
         if (!modules.TryGetValue(key, out var m)) return Reject(record, "UNSUPPORTED_MECHANISM");
         var entity = Definition.Module(m);
         var module = Kernel.Api<FittedApi>(EveModules.Id(EveModule.Fitted)).Resolve(entity);
-        if (!Kernel.Api<DefenseApi>(EveModules.Id(EveModule.Defense)).InSpace(Definition.Ship(module.Ship)))
+        var weapon = module.Kind is ModuleKind.Turret or ModuleKind.Missile;
+        var deferEligibility = input.Action == "activate" && input.TimeUs is not null && weapon;
+        if (!deferEligibility && !Kernel.Api<DefenseApi>(EveModules.Id(EveModule.Defense))
+            .InSpace(Definition.Ship(module.Ship)))
             return Reject(record, "ENTITY_NOT_IN_SPACE");
         var destination = module.Kind switch
         {
@@ -115,24 +125,9 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation
             && context.TryLocal(command.Target, out var local)) target = Definition.ShipOrdinal(local);
         if (input.Target is null && input.Action == "activate" && module.HasTarget) target = module.Target;
         var targeted = module.Kind is not (ModuleKind.LocalRepair or ModuleKind.Injection);
-        if (input.Action == "activate" && targeted)
-        {
-            if (target < 0 || target == module.Ship || !(Definition.ReplayProjection
-                ? Kernel.Api<TargetingApi>(EveModules.Id(EveModule.Targeting))
-                    .Contains(Definition.Ship(module.Ship), Definition.Ship(target))
-                : Definition.Ships[module.Ship].LockedTargets.Contains(Definition.Ship(target).Index)))
-                return Reject(record, "INVALID_TARGET");
-            if (!Kernel.Api<DefenseApi>(EveModules.Id(EveModule.Defense)).InSpace(Definition.Ship(target)))
-                return Reject(record, "INVALID_TARGET");
-            // C1-C8 effect owners support one binding. Turrets and launchers support retargeting.
-            if (module.HasTarget && module.Target != target
-                && module.Kind is not (ModuleKind.Turret or ModuleKind.Missile))
-                return Reject(record, "UNSUPPORTED_MECHANISM");
-            if (!ReceiverSupported(m, target)) return Reject(record, "UNSUPPORTED_MECHANISM");
-            if (module.Kind is ModuleKind.Turret or ModuleKind.Missile
-                && Kernel.Api<TurretApi>(EveModules.Id(EveModule.Turrets)).Read(entity).ReloadDueUs >= 0)
-                return Reject(record, "RELOAD_IN_PROGRESS");
-        }
+        if (input.Action == "activate" && targeted
+            && ActivationRejection(m, entity, module, target, deferEligibility) is { } rejection)
+            return Reject(record, rejection);
         if (module.Kind is ModuleKind.Turret or ModuleKind.Missile)
             code = input.Action == "activate" && target >= 0 ? 3 : input.Action == "deactivate" ? 5 : 0;
         else if (module.Kind is ModuleKind.StasisWeb or ModuleKind.TargetPainter
@@ -146,8 +141,29 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation
         var activation = new EventSeed(time, EvePhases.Id(EvePhase.PreDecisionReload), record.CommandSeq,
             EveModules.Id(destination), code, entity, Math.Max(0, target), -1);
         return input.Action == "activate" && targeted
-            ? [new(time, EvePhases.Id(EvePhase.PreDecisionRepair), record.CommandSeq,
+            ? [new(time, EvePhases.Id(EvePhase.PreDecisionReload), record.CommandSeq,
                 EveModules.Id(EveModule.Fitted), 1, entity, target, 0), activation] : [activation];
+    }
+
+    private string? ActivationRejection(int ordinal, EntityId entity, FittedModule module, int target,
+        bool deferEligibility)
+    {
+        if (target < 0 || target == module.Ship) return "INVALID_TARGET";
+        if (!deferEligibility && !(Definition.ReplayProjection
+            ? Kernel.Api<TargetingApi>(EveModules.Id(EveModule.Targeting))
+                .Contains(Definition.Ship(module.Ship), Definition.Ship(target))
+            : Definition.Ships[module.Ship].LockedTargets.Contains(Definition.Ship(target).Index)))
+            return "INVALID_TARGET";
+        if (!deferEligibility && !Kernel.Api<DefenseApi>(EveModules.Id(EveModule.Defense))
+            .InSpace(Definition.Ship(target))) return "INVALID_TARGET";
+        // C1-C8 effect owners support one binding. Turrets and launchers support retargeting.
+        if (module.HasTarget && module.Target != target
+            && module.Kind is not (ModuleKind.Turret or ModuleKind.Missile)) return "UNSUPPORTED_MECHANISM";
+        if (!ReceiverSupported(ordinal, target)) return "UNSUPPORTED_MECHANISM";
+        if (!deferEligibility && module.Kind is (ModuleKind.Turret or ModuleKind.Missile)
+            && Kernel.Api<TurretApi>(EveModules.Id(EveModule.Turrets)).Read(entity).ReloadDueUs >= 0)
+            return "RELOAD_IN_PROGRESS";
+        return null;
     }
 
     private IReadOnlyList<EventSeed>? ShipCommand(IPartitionContext context, Command command,
