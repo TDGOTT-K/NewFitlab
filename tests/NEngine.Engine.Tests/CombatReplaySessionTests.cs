@@ -39,33 +39,28 @@ public sealed class CombatReplaySessionTests
         Commands = null, AllowOfflineUnsupported = degrade,
     };
 
-    [Fact]
-    public void Manual_combat_controls_are_independent_of_script_bundle_presence()
-    {
-        var inputs = new[] { Webs(), Webs() with { Scripts = new Dictionary<string,
-            IReadOnlyDictionary<string, string>>() }, Webs() with { Scripts = new Dictionary<string,
-                IReadOnlyDictionary<string, string>> { ["red"] = new Dictionary<string, string>
-                { ["main.js"] = "module.exports.loop=()=>{};" } } } };
+    [Theory, InlineData(false), InlineData(true)]
+    public void Combat_controls_are_independent_of_script_bundle_presence(bool scheduled) {
+        var commands = new ReplayCommand[] { new("a", "lock", Target: "c"), new("a", "approach", Target: "c") };
+        var bundles = new Dictionary<string, IReadOnlyDictionary<string, string>>?[] { null, new(),
+            new() { ["red"] = new Dictionary<string, string> { ["main.js"] = "module.exports.loop=()=>{};" } } };
+        var inputs = bundles.Select(scripts => Webs() with { Scripts = scripts,
+            Setup = "setup.place('c',[5000,0,0],[0,0,0]);", Commands = scheduled
+                ? commands.Select(c => new ScenarioCommand(1, "red", c)).ToArray() : null });
         var sessions = inputs.Select(input => CombatReplaySession.Open(Shared.Data, input)).ToArray();
-        foreach (var session in sessions)
-        {
-            var commands = new[] { new ReplayCommand("a", "lock", Target: "c"),
-                new ReplayCommand("a", "approach", Target: "c") };
-            session.Apply("manual", 0, "red", commands);
-            session.Step("step", 1, 5);
+        foreach (var session in sessions) {
+            if (!scheduled) session.Apply("manual", 0, "red", commands);
+            session.Step("step", scheduled ? 0 : 1, 5);
+            Assert.True(session.Frames(5, 5).Frames.Single().Entities.Single(e => e.Id == "a").Pos[0] > 0);
         }
         for (var tick = 0; tick <= 5; tick++)
-        {
-            var expected = sessions[0].Frames(tick, tick).Frames.Single();
-            foreach (var session in sessions.Skip(1))
-            {
+            foreach (var session in sessions.Skip(1)) {
+                var expected = sessions[0].Frames(tick, tick).Frames.Single();
                 var actual = session.Frames(tick, tick).Frames.Single();
-                Assert.Equal(ReplayJson.Bytes(expected.Entities), ReplayJson.Bytes(actual.Entities));
-                Assert.Equal(ReplayJson.Bytes(expected.Events), ReplayJson.Bytes(actual.Events));
+                Assert.Equal(ReplayJson.Bytes(new { expected.Entities, expected.Events }),
+                    ReplayJson.Bytes(new { actual.Entities, actual.Events }));
             }
-        }
-        foreach (var session in sessions) { using var file = new ReplayTestFile();
-            session.Export(file.Path); file.Verify(); }
+        foreach (var s in sessions) { using var file = new ReplayTestFile(); s.Export(file.Path); file.Verify(); }
     }
 
     [Fact]

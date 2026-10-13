@@ -63,9 +63,9 @@ internal sealed partial class SpaceModule(CombatDefinition definition) : ISimula
         for (var i = 0; i < definition.Ships.Length; i++)
         {
             var motion = definition.Ships[i].Motion;
-            if (motion is null) continue;
+            if (motion is null && !definition.LiveControls) continue;
             var ship = definition.Ship(i);
-            controls.Write(ship, new(motion.Thrust, 0));
+            controls.Write(ship, new(motion?.Thrust ?? Vec3.Zero, 0));
         }
         ScheduleTick(context, TickUs);
         if (definition.LiveControls) InitializeNavigation(context);
@@ -86,7 +86,8 @@ internal sealed partial class SpaceModule(CombatDefinition definition) : ISimula
         if (definition.LiveControls && item.Data.Code is 2 or 3)
         { Navigate(item, context); return; }
         for (var i = 0; i < definition.Ships.Length; i++)
-            if (definition.Ships[i].Motion is not null && context.IsAlive(definition.Ship(i))
+            if ((definition.LiveControls || definition.Ships[i].Motion is not null)
+                && context.IsAlive(definition.Ship(i))
                 && (station is null || station.InSpace(definition.Ship(i))))
                 Advance(definition.Ship(i), context.TimeUs);
         if (definition.LiveControls) UpdateNavigation(context);
