@@ -8,6 +8,33 @@ namespace NEngine.Engine.Tests;
 public sealed class EffectCoverageTests
 {
     [Fact]
+    public void SensorDampEntityRetainsAllBearersWithoutClaimingRecipientSupport()
+    {
+        var effect = Shared.Data.Effect(6693);
+        Assert.Equal(("remoteSensorDampEntity", EffectCategory.Target, true, 6, 73, 54),
+            (Shared.Data.Name(effect), effect.Category, effect.IsOffensive, effect.DischargeAttributeId,
+                effect.DurationAttributeId, effect.RangeAttributeId));
+        Assert.True(Shared.Data.Modifiers(effect).IsEmpty);
+        int[] expected = [23506, 23713, 23715, 92464, 92465, 92466];
+        var bearers = Shared.Data.Types.ToArray().Where(t => Shared.Data.TypeEffects(t).ToArray()
+            .Any(e => e.EffectId == 6693)).ToArray();
+        Assert.Equal(expected, bearers.Select(t => t.TypeId));
+        Assert.All(bearers, t =>
+        {
+            Assert.Equal((true, 18, t.TypeId < 92464 ? 639 : 100), (t.Published, t.CategoryId, t.GroupId));
+            Assert.Equal(t.GroupId == 639, Assert.Single(Shared.Data.TypeEffects(t).ToArray(),
+                e => e.EffectId == 6693).IsDefault);
+        });
+        var entry = Assert.Single(EffectCoverage.Generate(Shared.Data), e => e.EffectId == 6693);
+        Assert.Equal((EffectCoverageCategory.Runtime, EffectCoverageStatus.NoStaticAttributeEffect),
+            (entry.Category, entry.Status));
+        Assert.Equal(expected, entry.TypeIds);
+        foreach (var evidence in new[] { "projected context", "outside_static_projection", "inactive_state",
+                     "unimplemented runtime behavior", "544#issuecomment-6151404209" })
+            Assert.Contains(evidence, entry.Reason);
+    }
+
+    [Fact]
     public void InformationBurstRetainsEverySourceWithoutClaimingReceiverSupport()
     {
         var effect = Shared.Data.Effect(6735);

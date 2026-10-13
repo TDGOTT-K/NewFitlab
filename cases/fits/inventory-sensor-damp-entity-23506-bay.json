@@ -1,0 +1,9 @@
+{
+  "id": "inventory-sensor-damp-entity-23506-bay",
+  "source": "issue #544 owned dampener drone; no recipient",
+  "eft": "[Dominix, Sensor dampener drone source]\n\nOgre SD-900 x1",
+  "skills": "all5",
+  "droneActive": {
+    "drone:0": 0
+  }
+}

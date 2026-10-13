@@ -195,6 +195,7 @@ public static partial class StaticEffectCoverage
             return EffectCoverageStatus.NoStaticAttributeEffect;
         }
         if (effect.EffectId == 6690) return ClassifyRemoteWebifierEntity(out reason);
+        if (effect.EffectId == 6693) return ClassifyRemoteSensorDampEntity(out reason);
         if (effect.EffectId == 569) return MissileEntityStaticCoverage(out reason);
         // #155: ship controls establish source-only parameters; category-23 batteries remain uncapturable.
         if (effect.EffectId == 6470)
@@ -332,8 +333,7 @@ public static partial class StaticEffectCoverage
                 + "through the generic compiler";
             return EffectCoverageStatus.NoStaticAttributeEffect;
         }
-        // #167 decision6072029371 uses current ARCHITECTURE 12.1 step 5, medium confidence.
-        // Rejected POS probes are limitations, not paired controls or fitted-value evidence.
+        // #167 decision6072029371 / 12.1(5), medium confidence: rejected POS probes do not certify fitted values.
         if (effect.EffectId == 1199 && data.Modifiers(effect).IsEmpty)
         {
             reason = "SDE 3503375 targetAttackForStructures has no modifierInfo or expression; "
