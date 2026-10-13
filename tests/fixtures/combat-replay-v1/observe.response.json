@@ -7,9 +7,20 @@
     "owner": "red",
     "ships": [{
       "id": "r1", "name": "Rifter", "owner": "red", "index": 0, "state": "alive",
+      "typeId": 587, "groupId": 25, "radius": 31,
       "pos": {"x": 0, "y": 0, "z": 0}, "vel": {"x": 0, "y": 0, "z": 0},
       "hp": [562.5, 562.5, 437.5], "cap": 312.5,
-      "maneuver": {"action": "stop", "target": null}, "locks": [], "locking": [], "modules": []
+      "heading": {"x": 1, "y": 0, "z": 0}, "heat": {"high": null, "mid": null, "low": null},
+      "attributes": {
+        "shield": 562.5, "armor": 562.5, "hull": 437.5, "capacitor": 312.5,
+        "maxSpeed": 456.25, "signatureRadius": 35, "lockRange": 28125, "scanResolution": 825,
+        "shieldEmResonance": 1, "shieldExResonance": 0.5, "shieldKiResonance": 0.6, "shieldThResonance": 0.8,
+        "armorEmResonance": 0.4, "armorExResonance": 0.9, "armorKiResonance": 0.75, "armorThResonance": 0.65,
+        "hullEmResonance": 0.67, "hullExResonance": 0.67, "hullKiResonance": 0.67, "hullThResonance": 0.67
+      },
+      "effects": [], "lockDetails": [], "drones": [],
+      "maneuver": {"type": "stop", "action": "stop", "target": null, "range": null},
+      "locks": [], "locking": [], "modules": []
     }]
   },
   "memory": "{}",

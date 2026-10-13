@@ -12,7 +12,7 @@ using WorldModel = NEngine.World.World;
 
 namespace NEngine.Host.CombatReplay;
 
-internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation
+internal sealed partial class ReplayWorld : IPartitionRules, IPartitionSimulation
 {
     internal WorldModel World { get; } = new();
     internal Simulation Kernel { get; }
@@ -108,6 +108,11 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation
         if (!deferEligibility && !Kernel.Api<DefenseApi>(EveModules.Id(EveModule.Defense))
             .InSpace(Definition.Ship(module.Ship)))
             return Reject(record, "ENTITY_NOT_IN_SPACE");
+        if (input.Action == "reload")
+            return weapon && input.ChargeType == module.ReloadChargeTypeId && module.ReloadCapacity > 0
+                ? [new(time, EvePhases.Id(EvePhase.PreDecisionReload), record.CommandSeq,
+                    EveModules.Id(EveModule.Turrets), 4, entity, 0, -1)]
+                : Reject(record, "UNSUPPORTED_MECHANISM");
         var destination = module.Kind switch
         {
             ModuleKind.Turret or ModuleKind.Missile => EveModule.Turrets,

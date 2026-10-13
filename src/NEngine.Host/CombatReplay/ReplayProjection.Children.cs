@@ -12,6 +12,7 @@ internal sealed partial class ReplayProjection
     private readonly Dictionary<long, string> launches = [], launchIds = [];
     private readonly Dictionary<int, EntityInfo> droneInfos = [];
     private readonly HashSet<int> liveDrones = [];
+    internal string DroneId(int ordinal) => droneInfos[ordinal].Id;
 
     private void SpawnProjectile(DomainEvent e, Dictionary<(long Sequence, int Role), double[]> positions,
         List<ReplayEvent> output)

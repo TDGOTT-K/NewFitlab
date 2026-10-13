@@ -22,7 +22,8 @@ public sealed record ReplayInitialState(IReadOnlyList<InitialShipState> Ships);
 public sealed record SetupLocation(string File, int Line, int Column);
 public sealed record ScenarioSupply(int Loaded, int Reserve);
 public sealed record ReplayCommand(string Ship, string Action, string? Module = null, string? Target = null,
-    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] long? TimeUs = null);
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] long? TimeUs = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] int? ChargeType = null);
 public sealed record ScenarioCommand(int Tick, string Owner, ReplayCommand Command);
 public sealed record MissingField(string Field, string Scope, string Reason);
 public sealed record MechanismDiagnostic(string Path, int TypeId, int EffectId, string Reason);

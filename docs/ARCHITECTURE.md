@@ -231,6 +231,7 @@ EFT 深渊输入沿用 Pyfa v2.68.0：装备行 `Damage Control II [1]`（也可
   | 每个模块：弹药 | 目标弹药类型 | `reload(chargeType)`（换弹期间运行状态按 EVE 机制暂停） |
   | 每个锁定目标 | 锁定/不锁定 | `lockTarget(t)`、`unlockTarget(t)` |
   | 无人机组 | `{order, target}` | 放出、攻击、回收 |
+  | 舰船停靠 | 停靠/在太空 | `dock()`、`undock()`（当前 scenario 未接入 C9，返回 `ERR_UNSUPPORTED`） |
 
   例如同一 tick 内 `setOverload(true)` 加 `activate(target)` 是两个槽位，都生效。
   新增指令时先归入已有槽位或新增一行；一个指令不能同时写两个槽位。
@@ -240,6 +241,17 @@ EFT 深渊输入沿用 Pyfa v2.68.0：装备行 `Damage Control II [1]`（也可
 - 当前状态在观察里可读：`ship.maneuver`（`{type, target, range}` 或 `null`）、`module.active` / `module.target`、
   `module.overload`、`module.charge`、`ship.locks`、`ship.drones`。机制结束状态时，下一 tick 的观察反映出来，脚本据此决定是否重新下令。
 - 超时或异常丢弃意图时，舰船沿用已有状态，这与"死循环只会让该所有者没有新命令"一致。
+
+#535 接线边界：`module.reload(chargeType)` 只接受已准入的当前弹药类型，表达补满弹仓的意图；
+同类型正在装填或弹仓已满时重复调用返回 `OK` 且不产生意图，不重置装填计时。非满仓且无储备返回
+`ERR_NOT_ENOUGH_RESOURCES`，周期未结束返回 `ERR_BUSY`；切换类型及注电器装填仍不支持。
+`ship.drones` 按拟合 `drone:N` 分组，组对象的 `recall()` 使用无人机组槽，返回中/已入舱时去重；
+`launch()` / `attack(target)` 保留 `ERR_UNSUPPORTED`，现有运行期只在开场自动部署并攻击固定准入目标。
+`orbit`、`keepRange`、`warp`、`setOverload` 尚无运行期切换实现；`dock` / `undock` 则已有独立
+`StationCombatSession` 实现但没有 scenario 准入（见 #538），均明确返回 `ERR_UNSUPPORTED`。
+观测使用 Host 的当前值：`attributes` 合并 manifest base 与帧 cur，HP/电容、速度、签名、锁距、
+锁定详情、效果、模块周期/弹药/装填及无人机状态均为 tick 起点只读快照；未知热量/损伤保持 null。
+模块及无人机组 `memory` 分别索引 `Memory.modules[id]` / `Memory.drones[id]`，不自动清理。
 
 设计重点：脚本 API 在三者之间平衡，任何新增指令或观察字段都按这三条评审：
 
@@ -597,6 +609,7 @@ export 在同一工作线程上执行，忙时返回 SESSION_BUSY；
 - 配装复用 fit-eval-v1 的 `FitInput`：GUI 里已经配好的装配直接拖进战场。
 - 命令可带可选 `timeUs`，限定在该命令执行 tick 的 `(起点, 终点]` 内；超出返回命令拒绝 `INVALID_TIME`。
   省略仍采用起点后 1 µs。显式时间随 `record.commands` 保存，以保留原案例的整秒停用/换目标意图。
+  `reload` 命令增加可选整数 `chargeType`，只接受该武器已准入的弹药类型；省略或切换类型拒绝。
   已放出的无人机组可经其 `drone:N` 路径的 `deactivate` 回收；复用既有返回/停泊过程，不绕过准入。
 - `ScenarioShip` 只保留身份/显示信息和 `FitInput`；位置、速度、防御/电容比例、补给、已完成锁定及模块/无人机的
   初始运行状态与目标均由单次 `setup` 源设定，不新增与战斗状态平行的 `lockedTargets` 或 `targets` 输入字段。

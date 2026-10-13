@@ -5,12 +5,14 @@ using NEngine.Scripting;
 namespace NEngine.Host.CombatReplay;
 
 /// <summary>Cold script boundary: immutable snapshots in, recorded intents and Memory out.</summary>
-internal sealed class ScenarioScripts(ScenarioInput input, ReplayManifest manifest, ReplayWorld world) : IDisposable
+internal sealed class ScenarioScripts(ScenarioInput input, ReplayManifest manifest, ReplayWorld world,
+    ReplayProjection projection) : IDisposable
 {
     internal const int SupportedOwnerLimit = 10;
     private readonly Dictionary<string, ScenarioScript> owners = new(StringComparer.Ordinal);
     private readonly Dictionary<string, string> memory = new(StringComparer.Ordinal);
     private readonly SortedDictionary<int, IReadOnlyDictionary<string, string>> checkpoints = [];
+    private Dictionary<string, object> observations = new(StringComparer.Ordinal);
     private double speed;
     private bool calibrated;
 
@@ -83,7 +85,14 @@ internal sealed class ScenarioScripts(ScenarioInput input, ReplayManifest manife
         owners.Add(owner, replacement);
     }
 
-    internal object Observation(string owner, ReplayFrame frame)
+    internal object Observation(string owner) => observations[owner];
+
+    // Called by the single writer while publishing a completed frame under the session gate.
+    // Observe may run during the next tick; it must never combine an old frame with live module rows.
+    internal void Capture(ReplayFrame frame) => observations = input.Teams.ToDictionary(
+        team => team.Id, team => BuildObservation(team.Id, frame), StringComparer.Ordinal);
+
+    private object BuildObservation(string owner, ReplayFrame frame)
     {
         // The single-system combat rules expose all in-space hulls; Game.ships contains only controlled hulls.
         var visible = world.Visible(owner).ToHashSet(StringComparer.Ordinal);
@@ -92,14 +101,20 @@ internal sealed class ScenarioScripts(ScenarioInput input, ReplayManifest manife
             {
                 var info = manifest.Entities.Single(i => i.Id == e.Id);
                 return new { e.Id, info.Name, owner = info.Team, index, e.State,
+                    info.TypeId, info.GroupId, info.Radius,
                     pos = new { x = e.Pos[0], y = e.Pos[1], z = e.Pos[2] },
                     vel = new { x = e.Vel[0], y = e.Vel[1], z = e.Vel[2] }, e.Hp, e.Cap,
-                    maneuver = e.Nav?.Mode == "approach" ? new { action = "approach", target = e.Nav.TargetId }
-                        : e.Nav?.Mode == "stop" ? new { action = "stop", target = (string?)null } : null,
+                    heading = new { x = e.Heading[0], y = e.Heading[1], z = e.Heading[2] }, e.Heat,
+                    attributes = info.Base.ToDictionary(p => p.Key, p => e.Cur.GetValueOrDefault(p.Key, p.Value)),
+                    effects = frame.ActiveEffects.Where(effect => effect.SourceId == e.Id
+                        || effect.TargetId == e.Id).ToArray(),
+                    maneuver = e.Nav is null ? null : new { type = e.Nav.Mode, action = e.Nav.Mode,
+                        target = e.Nav.TargetId, range = e.Nav.Distance },
                     locks = e.Locks.Where(l => l.State == "locked").Select(l => l.TargetId).ToArray(),
                     locking = e.Locks.Where(l => l.State == "locking").Select(l => l.TargetId).ToArray(),
-                    modules = e.Modules.Select(m => new { m.Path, active = m.State is "active" or "overload",
-                        target = m.TargetId, overload = m.State == "overload", charge = m.ChargeTypeId }).ToArray() };
+                    lockDetails = e.Locks,
+                    modules = e.Modules.Select(m => world.ScriptModule(e.Id, m)).ToArray(),
+                    drones = world.ScriptDrones(e.Id, projection) };
             }).ToArray();
         return new { time = frame.Tick, owner, ships };
     }
@@ -111,7 +126,7 @@ internal sealed class ScenarioScripts(ScenarioInput input, ReplayManifest manife
         var commands = new Dictionary<string, IReadOnlyList<ReplayCommand>>(StringComparer.Ordinal);
         var ordered = owners.OrderBy(pair => pair.Key, StringComparer.Ordinal).ToArray();
         var observations = ordered.Select(pair =>
-            Encoding.UTF8.GetString(ReplayJson.Bytes(Observation(pair.Key, frame)))).ToArray();
+            Encoding.UTF8.GetString(ReplayJson.Bytes(Observation(pair.Key)))).ToArray();
         var results = new ScriptTick[ordered.Length];
         Parallel.For(0, ordered.Length, new ParallelOptions { MaxDegreeOfParallelism = 8 },
             i => results[i] = ordered[i].Value.Tick(observations[i]));

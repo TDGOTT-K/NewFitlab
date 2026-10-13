@@ -53,9 +53,10 @@ public sealed partial class CombatReplaySession
         OriginalInput = JsonSerializer.SerializeToElement(input with { Setup = null }, Fitting.FitEvalContract.Json);
         InitialState = setup.InitialState;
         runtime = new(setup); projection = new(runtime, setup, rules);
-        scripts = new(input, Manifest, runtime);
+        scripts = new(input, Manifest, runtime, projection);
         runtime.World.AdvanceTo(0);
         var frame = projection.Frame(0, runtime.Kernel.DrainEvents(), [], []);
+        scripts.Capture(frame);
         bundles = new(ScenarioScripts.Bundles(input), StringComparer.Ordinal);
         replayHeader = Header(bundles);
         // Reserve the maximum footer for v1's bounded duration; preserve this reserve until close/export.
@@ -222,6 +223,7 @@ public sealed partial class CombatReplaySession
                 var record = new TickRecord(tick, Array.AsReadOnly(commands.ToArray()), scripted.Records, replaced);
                 lock (gate)
                 {
+                    scripts.Capture(frame);
                     foreach (var command in pending) recordBytes -= command.Reserved;
                     pending.Clear();
                     foreach (var replacement in replacements) recordBytes -= replacement.Reserved;
@@ -286,7 +288,7 @@ public sealed partial class CombatReplaySession
             if (!input.Teams.Any(t => t.Id == owner)) throw new ScenarioFault("INVALID_INPUT", "owner");
             var frame = frames[^1];
             var ids = input.Ships.Where(s => s.Team == owner).Select(s => s.Id).ToHashSet(StringComparer.Ordinal);
-            return new { owner, tick = frame.Tick, revision, observation = scripts.Observation(owner, frame),
+            return new { owner, tick = frame.Tick, revision, observation = scripts.Observation(owner),
                 memory = observedMemory.GetValueOrDefault(owner, "{}"),
                 entities = frame.Entities.Where(e => ids.Contains(e.Id)).ToArray(),
                 unsupported = Array.Empty<string>() };
