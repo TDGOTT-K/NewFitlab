@@ -1,138 +1,188 @@
 using System.Text.Json;
+using NEngine.Check;
 using NEngine.Host;
 using NEngine.Host.CombatReplay;
-using NEngine.Host.Fitting;
-using NEngine.Rules.Eve.Combat;
 using Xunit;
 
 namespace NEngine.Engine.Tests;
 
 public sealed class CombatReplayCorpusTests
 {
-    private static string Root => System.IO.Path.GetFullPath("../../../../..", AppContext.BaseDirectory);
+    private static string Root => ScenarioStdioClient.Root;
 
     [Fact]
-    public void Every_C1_C8_workload_runs_through_public_open_and_step_using_fit_ingress()
+    public async Task Every_original_case_is_faithful_or_individually_excluded()
     {
-        using var sources = JsonDocument.Parse(File.ReadAllText(System.IO.Path.Combine(Root,
+        using var sources = JsonDocument.Parse(File.ReadAllText(Path.Combine(Root,
             "tools/capture/combat/scenarios.json")));
-        var cases = sources.RootElement.EnumerateArray().Where(s =>
-            !s.TryGetProperty("schemaVersion", out var version) || version.GetInt32() <= 16);
-        var ids = new HashSet<string>();
-        foreach (var source in cases)
-        {
-            var id = source.GetProperty("id").GetString()!;
-            var fixture = CombatCase.Read(System.IO.Path.Combine(Root, "cases/combat/" + id + ".json"));
-            using var raw = JsonDocument.Parse(File.ReadAllText(System.IO.Path.Combine(Root,
-                "cases/ref/legacy/combat-raw/" + id + ".json")));
-            var pilots = source.GetProperty("pilots").EnumerateArray().ToDictionary(
-                p => p.GetProperty("id").GetString()!, p => p);
-            var ships = new List<ScenarioShip>();
-            var commands = new List<ScenarioCommand>();
-            var paths = new Dictionary<string, string>();
-            var setup = new System.Text.StringBuilder();
-            foreach (var ship in fixture.Input.Ships.Where(s => s.Drone is null))
-            {
-                var fit = CombatReplaySessionTests.Fit(pilots[ship.Id].GetProperty("eft").GetString()!);
-                var captured = raw.RootElement.GetProperty("request").GetProperty("participants").EnumerateArray()
-                    .First(p => p.GetProperty("id").GetString() == ship.Id).GetProperty("fit").GetProperty("items");
-                var aliases = fit.Modules.Select((m, i) => (Path: Path(m),
-                    Id: captured[i].GetProperty("id").GetString()!)).ToDictionary(p => p.Path, p => p.Id);
-                foreach (var (path, alias) in aliases) paths[ship.Id + "/" + alias] = path;
-                var supplies = new Dictionary<string, ScenarioSupply>();
-                foreach (var module in ship.Modules)
-                {
-                    var path = module.FitPath ?? fit.Modules.Select(Path).FirstOrDefault(
-                        p => aliases[p] == module.Id);
-                    if (path is null) continue;
-                    if (module.Active)
-                        setup.Append($"setup.setModuleState({Json(ship.Id)},{Json(path)},'active');");
-                    if (module.AmmoPerActivation > 0) supplies[path] = new(module.Ammo, module.ReloadReserve);
-                    if (module.Target is not null)
-                    {
-                        commands.Add(new(1, ship.Team, new(ship.Id, "activate", path, module.Target)));
-                        if (ship.LockedTargets.Contains(module.Target))
-                            setup.Append($"setup.setModuleTarget({Json(ship.Id)},{Json(path)},{Json(module.Target)});");
-                    }
-                    if (module.StopAtUs is { } stop)
-                        commands.Add(new((int)(stop / 1_000_000) + 1, ship.Team, new(ship.Id, "deactivate", path)));
-                    if (fixture.Input.DampStopAtUs is { } dampStop && module.Kind == ModuleKind.SensorDamp)
-                        commands.Add(new((int)(dampStop / 1_000_000) + 1, ship.Team,
-                            new(ship.Id, "deactivate", path)));
-                }
-                ships.Add(new(ship.Id, ship.Team, ship.Id, fit));
-                setup.Append($"setup.place({Json(ship.Id)},{Json(Vector(ship.Position))},"
-                    + $"{Json(Vector(ship.Velocity))});");
-                setup.Append($"setup.setFractions({Json(ship.Id)},{Json(new InitialFractions(
-                    ship.Shield.Hitpoints / ship.Shield.Capacity, ship.Armor.Hitpoints / ship.Armor.Capacity,
-                    ship.Hull.Hitpoints / ship.Hull.Capacity, ship.Capacitor / ship.CapacitorCapacity))});");
-                setup.Append($"setup.setSupplies({Json(ship.Id)},{Json(supplies)});");
-                foreach (var target in ship.LockedTargets)
-                    setup.Append($"setup.lock({Json(ship.Id)},{Json(target)});");
-                foreach (var d in fit.Drones)
-                {
-                    var deployed = fixture.Input.Ships.Where(s => s.Drone?.Owner == ship.Id
-                        && s.Drone.FitPath == "drone:" + d.Index).ToArray();
-                    if (deployed.Length == 0) continue;
-                    var target = deployed[0].Modules.Single().Target!;
-                    setup.Append($"setup.setDroneState({Json(ship.Id)},'drone:{d.Index}',{deployed.Length});");
-                    setup.Append($"setup.setDroneTarget({Json(ship.Id)},'drone:{d.Index}',{Json(target)});");
-                }
-            }
-            var duration = Math.Max(1, (int)(fixture.ObserveAtUs.Last() / 1_000_000));
-            foreach (var c in fixture.Input.Commands ?? [])
-                commands.Add(new((int)(c.TimeUs / 1_000_000) + 1,
-                    ships.Single(s => s.Id == c.Ship).Team,
-                    new(c.Ship, "activate", paths[c.Ship + "/" + c.Module], c.Target)));
-            commands.RemoveAll(c => c.Tick > duration);
-            var teams = ships.Select(s => s.Team).Distinct().Select(t => new ScenarioTeam(t, t, "#fff")).ToArray();
-            var input = new ScenarioInput(fixture.Input.Seed, duration, teams, ships, commands,
-                Setup: setup.ToString());
-            CombatReplaySession session;
-            try { session = CombatReplaySession.Open(Shared.Data, input); }
-            catch (ScenarioFault e) { throw new InvalidDataException(id + ": " + e.Message + " "
-                + System.Text.Encoding.UTF8.GetString(ReplayJson.Bytes(e.Details)), e); }
-            while (session.Tick < duration) session.Step("step" + session.Tick, session.Revision, duration, 30000);
-            Assert.Equal(duration + 1, session.Frames(0, duration).Frames.Count);
-            Assert.All(session.Frames(0, duration).Frames, f => Assert.Equal(f.Tick * 1_000_000L, f.TimeUs));
-            using var file = new ReplayTestFile(); session.Export(file.Path); file.Verify();
-            ids.Add(id);
-        }
-        // C3 contains scalar analytic/synthetic inputs, not EFT overrides. Use its geometry and duration
-        // with real charge fits at the public boundary; the existing case runner retains exact scalar checks.
-        foreach (var file in Directory.GetFiles(System.IO.Path.Combine(Root, "cases/combat"), "combat-missile-*.json"))
-        {
-            var fixture = CombatCase.Read(file);
-            var light = fixture.Id.Contains("light", StringComparison.Ordinal);
-            var fit = CombatReplaySessionTests.Fit(light
-                ? "[Kestrel, C3]\n\n\nLight Missile Launcher I, Scourge Light Missile\n"
-                : "[Raven, C3]\n\n\nTorpedo Launcher I, Scourge Torpedo\n", true);
-            var ships = fixture.Input.Ships.Select((s, i) => new ScenarioShip(s.Id, s.Team, s.Id,
-                i == 0 ? fit : CombatReplaySessionTests.Fit("[Rifter, C3 target]\n"))).ToArray();
-            var duration = (int)(fixture.ObserveAtUs.Last() / 1_000_000);
-            var input = new ScenarioInput(fixture.Input.Seed, duration,
-                ships.Select(s => new ScenarioTeam(s.Team, s.Team, "#fff")).ToArray(), ships,
-                Setup: string.Concat(fixture.Input.Ships.Select(s =>
-                    $"setup.place({Json(s.Id)},{Json(Vector(s.Position))},{Json(Vector(s.Velocity))});"))
-                    + $"setup.lock({Json(ships[0].Id)},{Json(ships[1].Id)});"
-                    + $"setup.setModuleState({Json(ships[0].Id)},'high:0','active');"
-                    + $"setup.setModuleTarget({Json(ships[0].Id)},'high:0',{Json(ships[1].Id)});");
-            var session = CombatReplaySession.Open(Shared.Data, input);
-            session.Step("all", 0, duration, 30000);
-            Assert.Equal(duration, session.Tick);
-            Assert.Contains(session.InitialFrame.Events,
-                e => e.Kind == (light ? "activationFailed" : "missileLaunched"));
-            if (!light) Assert.Contains(session.InitialFrame.Events, e => e.Kind == "spawned");
-            using var replay = new ReplayTestFile(); session.Export(replay.Path); replay.Verify();
-            ids.Add(fixture.Id);
-        }
-        Assert.Equal(Directory.GetFiles(System.IO.Path.Combine(Root, "cases/combat"))
+        var sourceById = sources.RootElement.EnumerateArray().ToDictionary(s => s.GetProperty("id").GetString()!);
+        var covered = new HashSet<string>();
+        var excluded = new HashSet<string>();
+        var accounting = File.ReadAllText(Path.Combine(Root, "docs/ARCHITECTURE.md"));
+        foreach (var fixture in Directory.GetFiles(Path.Combine(Root, "cases/combat"), "*.json")
             .Where(p => !p.EndsWith("combat-station-resupply.json", StringComparison.Ordinal))
-            .Select(CombatCase.Read).Where(c => c.SchemaVersion <= 16).Select(c => c.Id).Order(), ids.Order());
+            .Select(CombatCase.Read).Where(c => c.SchemaVersion <= 16))
+        {
+            if (ReplayCorpus.Exclusions.TryGetValue(fixture.Id, out var reason))
+            {
+                Assert.Contains("| `" + fixture.Id + "` | 排除：", accounting);
+                Assert.NotEmpty(reason);
+                if (fixture.SchemaVersion == 3)
+                {
+                    Assert.All(fixture.Input.Ships, s => Assert.Equal(0, s.CapacitorCapacity));
+                    Assert.All(fixture.Input.Ships, s => Assert.Equal(0, s.Shield.Capacity));
+                    Assert.All(fixture.Input.Ships, s => Assert.Equal(0, s.Armor.Capacity));
+                }
+                else
+                {
+                    Assert.Contains(fixture.Input.Ships, s => s.Modules.Any(m => m.Active
+                        && m.Target is not null && !s.LockedTargets.Contains(m.Target)));
+                    using var evidence = JsonDocument.Parse(File.ReadAllText(Path.Combine(Root,
+                        "cases/ref/legacy/combat-raw/" + fixture.Id + ".json")));
+                    var exact = ReplayCorpus.Convert(Shared.Data, fixture, sourceById[fixture.Id],
+                        evidence.RootElement);
+                    var fault = Assert.Throws<ScenarioFault>(() => CombatReplaySession.Open(Shared.Data, exact));
+                    Assert.Equal("INVALID_INPUT", fault.Code);
+                    Assert.EndsWith("/target", fault.Path);
+                }
+                Assert.True(excluded.Add(fixture.Id));
+                continue;
+            }
+            Assert.Contains("| `" + fixture.Id + "` | 公开：", accounting);
+            using var raw = JsonDocument.Parse(File.ReadAllText(Path.Combine(Root,
+                "cases/ref/legacy/combat-raw/" + fixture.Id + ".json")));
+            var input = ReplayCorpus.Convert(Shared.Data, fixture, sourceById[fixture.Id], raw.RootElement);
+            foreach (var ship in input.Ships)
+            {
+                var captured = raw.RootElement.GetProperty("request").GetProperty("participants").EnumerateArray()
+                    .Single(p => p.GetProperty("id").GetString() == ship.Id).GetProperty("fit");
+                Assert.Equal(captured.GetProperty("shipTypeId").GetInt32(), ship.Fit.HullTypeId);
+                Assert.Equal(captured.GetProperty("items").EnumerateArray()
+                    .Select(m => m.GetProperty("typeId").GetInt32()), ship.Fit.Modules.Select(m => m.TypeId));
+                Assert.Equal(captured.GetProperty("items").EnumerateArray().Select(m =>
+                    m.GetProperty("chargeTypeId").ValueKind == JsonValueKind.Null ? (int?)null
+                        : m.GetProperty("chargeTypeId").GetInt32()), ship.Fit.Modules.Select(m => m.ChargeTypeId));
+            }
+            var session = CombatReplaySession.Open(Shared.Data, input);
+            AssertOpening(fixture, session);
+            while (session.Tick < input.DurationSeconds)
+                session.Step("step" + session.Tick, session.Revision, input.DurationSeconds, 30000);
+            Assert.Equal(input.DurationSeconds + 1, session.Frames(0, session.Tick).Frames.Count);
+            Assert.All(session.Frames(0, session.Tick).Frames, f => Assert.Equal(f.Tick * 1_000_000L, f.TimeUs));
+            Assert.Equal(input.Commands!.Count, session.Frames(1, session.Tick).Records.Sum(r => r!.Commands.Count));
+            foreach (var command in input.Commands)
+                Assert.Contains(session.Frames(command.Tick, command.Tick).Records.Single()!.Commands,
+                    c => c.Command == command.Command && c.Owner == command.Owner);
+            if (fixture.Id == "combat-drone-lifecycle")
+            {
+                Assert.Equal(20, Assert.Single(input.Commands).Tick);
+                Assert.Contains(session.InitialFrame.Events, e => e.Kind == "spawned");
+                Assert.Contains(session.Frames(0, session.Tick).Frames.SelectMany(f => f.Events),
+                    e => e.Kind == "despawned" && Equals(e.Details["reason"], "recalled"));
+            }
+            foreach (var original in fixture.Input.Commands ?? [])
+                Assert.Contains(input.Commands, c => c.Tick == original.TimeUs / 1_000_000
+                    && c.Command.TimeUs == original.TimeUs
+                    && c.Command.Ship == original.Ship && c.Command.Target == original.Target);
+            foreach (var original in fixture.Input.Ships.SelectMany(s => s.Modules
+                .Where(m => m.StopAtUs is not null).Select(m => (s, m))))
+            {
+                Assert.Contains(input.Commands, c => c.Tick == original.m.StopAtUs / 1_000_000
+                    && c.Command.TimeUs == original.m.StopAtUs
+                    && c.Command.Ship == original.s.Id && c.Command.Action == "deactivate");
+                var frame = session.Frames((int)(original.m.StopAtUs!.Value / 1_000_000),
+                    (int)(original.m.StopAtUs.Value / 1_000_000)).Frames.Single();
+                Assert.DoesNotContain(frame.ActiveEffects, e => e.SourceId == original.s.Id);
+            }
+            using var file = new ReplayTestFile(); session.Export(file.Path); file.Verify();
+            await session.CloseAsync();
+            Assert.True(covered.Add(fixture.Id));
+        }
+        Assert.Empty(covered.Intersect(excluded));
+        Assert.Equal(ReplayCorpus.Exclusions.Keys.Order(), excluded.Order());
+        Assert.Equal(sourceById.Keys.Where(id => id != "combat-ammo-reload").Except(excluded).Order(), covered.Order());
     }
 
-    private static string Path(FitModuleRequest m) => m.Rack.ToString().ToLowerInvariant() + ":" + m.Index;
-    private static string Json(object value) => JsonSerializer.Serialize(value, FitEvalContract.Json);
-    private static double[] Vector(Vec3 value) => [value.X, value.Y, value.Z];
+    private static void AssertOpening(CombatCase fixture, CombatReplaySession session)
+    {
+        Assert.Equal(fixture.Input.Seed, session.Manifest.Seed);
+        foreach (var ship in fixture.Input.Ships.Where(s => s.Drone is null))
+        {
+            var initial = session.InitialState.Ships.Single(s => s.Id == ship.Id);
+            Assert.Equal(ship.Position, initial.Position); Assert.Equal(ship.Velocity, initial.Velocity);
+            Assert.Equal(ReplayCorpus.Fractions(ship), initial.Fractions);
+            Assert.Equal(ship.LockedTargets.Order(), initial.Locks.Order());
+            var request = session.OriginalInput.Deserialize<ScenarioInput>(NEngine.Host.Fitting.FitEvalContract.Json)!
+                .Ships.Single(s => s.Id == ship.Id).Fit;
+            var fitted = new NEngine.Host.Fitting.FitEvaluator(new(Shared.Data)).Evaluate(request).Items;
+            Close(ship.Shield.Capacity, fitted["ship"][263]);
+            Close(ship.Armor.Capacity, fitted["ship"][265]);
+            Close(ship.Hull.Capacity, fitted["ship"][9]);
+            Close(ship.CapacitorCapacity, fitted["ship"][482]);
+            Close(ship.LockRange, fitted["ship"][76]);
+            Close(ship.SignatureRadius, fitted["ship"][552]);
+            foreach (var module in ship.Modules)
+            {
+                var path = module.FitPath ?? ReplayCorpus.ModulePath(Shared.Data, Root, fixture.Id, ship.Id, module.Id);
+                var state = initial.Modules.Single(m => m.Path == path);
+                Assert.Equal(module.Active, state.State >= NEngine.Dogma.Fit.ModuleState.Active);
+                Assert.Equal(module.Target, state.TargetId);
+                var attributes = fitted[path];
+                if (module.Kind == NEngine.Rules.Eve.Combat.ModuleKind.Turret)
+                {
+                    Close(module.CycleUs, attributes[51] * 1000);
+                    Close(module.Range, attributes[54]); Close(module.Tracking, attributes[160]);
+                    Close(module.Falloff, attributes[158]);
+                    Close(module.Damage, attributes[64] * fitted[path + "/charge"]
+                        .Where(a => a.Key is 114 or 116 or 117 or 118).Sum(a => a.Value));
+                }
+                if (module.AmmoPerActivation > 0)
+                    Assert.Equal(new ScenarioSupply(module.Ammo, module.ReloadReserve), initial.Supplies[path]);
+            }
+            foreach (var drone in initial.Drones)
+            {
+                var originals = fixture.Input.Ships.Where(s => s.Drone?.Owner == ship.Id
+                    && s.Drone.FitPath == drone.Path).ToArray();
+                Assert.Equal(originals.Length, drone.State);
+                Assert.Equal(originals.FirstOrDefault()?.Drone?.Target, drone.TargetId);
+            }
+        }
+        static void Close(double original, double actual)
+            => Assert.InRange(Math.Abs(actual - original), 0, Math.Max(1, Math.Abs(original)) * 1e-9);
+    }
 
+    [Theory]
+    [InlineData(0, false)]
+    [InlineData(1000000, true)]
+    [InlineData(1000001, false)]
+    public async Task Explicit_command_time_is_bounded_to_its_recorded_tick(long time, bool accepted)
+    {
+        var input = CombatReplaySessionTests.Webs() with
+        { Commands = [new(1, "red", new("a", "deactivate", "med:0", TimeUs: time))] };
+        var session = CombatReplaySession.Open(Shared.Data, input);
+        var frame = session.Step("timed", 0).Frames.Single();
+        Assert.Equal(accepted, frame.Events.Any(e => e.Kind == "deactivated" && e.SourceId == "a"));
+        if (accepted) Assert.Contains(frame.Events, e => e.Kind == "deactivated" && e.TimeUs == time);
+        else Assert.Contains(frame.Events, e => e.Kind == "commandRejected"
+            && Equals(e.Details["reason"], "INVALID_TIME"));
+        using var file = new ReplayTestFile(); session.Export(file.Path); file.Verify();
+        await session.CloseAsync();
+    }
+
+    [Theory]
+    [InlineData("[Kestrel, real light smoke]\n\n\nLight Missile Launcher I, Scourge Light Missile\n")]
+    [InlineData("[Raven, real torpedo smoke]\n\n\nTorpedo Launcher I, Scourge Torpedo\n")]
+    public async Task Real_fit_missile_smoke_is_independent_of_original_corpus_ids(string eft)
+    {
+        var input = new ScenarioInput(17, 15, [new("a", "a", "#fff"), new("z", "z", "#fff")],
+            [new("a", "a", "a", CombatReplaySessionTests.Fit(eft)),
+                new("z", "z", "z", CombatReplaySessionTests.Fit("[Rifter, smoke target]\n"))],
+            Setup: "setup.place('z',[500,0,0],[0,0,0]);setup.lock('a','z');"
+                + "setup.setModuleState('a','high:0','active');setup.setModuleTarget('a','high:0','z');");
+        var session = CombatReplaySession.Open(Shared.Data, input);
+        Assert.Contains(session.InitialFrame.Events, e => e.Kind == "missileLaunched");
+        session.Step("all", 0, 15, 30000);
+        using var replay = new ReplayTestFile(); session.Export(replay.Path); replay.Verify();
+        await session.CloseAsync();
+    }
 }

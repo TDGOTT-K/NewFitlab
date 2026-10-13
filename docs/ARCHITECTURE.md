@@ -595,6 +595,9 @@ export 在同一工作线程上执行，忙时返回 SESSION_BUSY；
 - `ruleSetId` 绑定第 7 节的完整不可变规则集（见 8.2.4）。可省略以选择 Host 的默认规则集，
   但 open 必须先解析并固定其身份；manifest 始终返回实际身份，会话内不得变更。未知或不兼容身份拒绝启动。
 - 配装复用 fit-eval-v1 的 `FitInput`：GUI 里已经配好的装配直接拖进战场。
+- 命令可带可选 `timeUs`，限定在该命令执行 tick 的 `(起点, 终点]` 内；超出返回命令拒绝 `INVALID_TIME`。
+  省略仍采用起点后 1 µs。显式时间随 `record.commands` 保存，以保留原案例的整秒停用/换目标意图。
+  已放出的无人机组可经其 `drone:N` 路径的 `deactivate` 回收；复用既有返回/停泊过程，不绕过准入。
 - `ScenarioShip` 只保留身份/显示信息和 `FitInput`；位置、速度、防御/电容比例、补给、已完成锁定及模块/无人机的
   初始运行状态与目标均由单次 `setup` 源设定，不新增与战斗状态平行的 `lockedTargets` 或 `targets` 输入字段。
   `FitInput` 的模式、版本和结构保持不变。
@@ -1020,13 +1023,51 @@ C1 的单船打靶、双船对射、维修对抗已有真实旧引擎参考，�
 | C7 | 电子战：ECM、阻尼、干扰、扰断、网子、标记 | 每类至少一个场景通过 |
 | C8 | 远程维修与远程电容 | 后勤场景通过 |
 | C9 | 停靠出站、补给弹药与换弹 | 场景通过；停靠、出站、补给事件补进 8.2.6.2 |
-| R1 | 战斗会话与回放（8.2）：`scenario.*` 方法和 combat-replay-v1 输出，只用已实现的 C1–C8 机制，不含脚本，命令只来自 `input` 和 `manual`；`ne replay verify` | (1) 现有 C1–C8 战斗案例都能经 `open`+`step` 跑完并通过 `ne replay verify`；非默认规则集也按 header 身份复现，不受 Host 默认值变更影响；(2) 暂停后手动换目标再继续，导出的回放通过校验（世界哈希与输出内容都一致）；(3) 无脚本场景分 1 次和分 300 次 step，导出文件逐字节相同；(4) 同一 `opId` 重试 step/apply 拿回原结果、不重复执行，旧修订号的 apply 被拒，丢失响应后用 `opId` 或 `scenario.frames` 补回的帧与原帧相同；(5) 跳到任意 tick 的 `activeEffects` 与顺序推进一致，多来源网子各占一条；(6) 分别篡改回放中的护盾值、命中位置、manifest 的 `typeId` 和 `base` 值，`ne replay verify` 都报出位置和路径；同引擎/SDE 版本下篡改规则集身份、机制参数或覆盖项，在建世界前报 `VERSION_MISMATCH` 与 header 路径；(7) 初始数据超预算的 open 不创建会话；录制预算调小后耗尽，step 在 tick 边界停下返回 `RECORD_BUDGET`，导出的回放通过校验且无记录丢失；(8) 离线后仍有未实现被动效果的模块开启降级后照样被拒，合法降级的模块运行中被激活时命令被拒并进命令记录；(9) 含未实现机制的场景被拒并给出路径；(10) 跑长 step 时 close 按 8.2.2.2 取消并等待完整 tick，在途 step 响应完整且先于 close 响应，线程结束后才释放名额；其他会话及 `fit.evaluate` 延迟不受影响；(11) 100 舰 300 s 基准负载满足 8.2.5 体积目标 |
+| R1 | 战斗会话与回放（8.2）：`scenario.*` 方法和 combat-replay-v1 输出，只用已实现的 C1–C8 机制，不含脚本，命令只来自 `input` 和 `manual`；`ne replay verify` | (1) 所有能用真实配装和显式初始状态表达的 C1–C8 案例，均经公开 combat session 的 `open → step → verify`；其余合成案例仍由既有引擎回归测试覆盖；非默认规则集也按 header 身份复现，不受 Host 默认值变更影响；(2) 暂停后手动换目标再继续，导出的回放通过校验（世界哈希与输出内容都一致）；(3) 无脚本场景分 1 次和分 300 次 step，导出文件逐字节相同；(4) 同一 `opId` 重试 step/apply 拿回原结果、不重复执行，旧修订号的 apply 被拒，丢失响应后用 `opId` 或 `scenario.frames` 补回的帧与原帧相同；(5) 跳到任意 tick 的 `activeEffects` 与顺序推进一致，多来源网子各占一条；(6) 分别篡改回放中的护盾值、命中位置、manifest 的 `typeId` 和 `base` 值，`ne replay verify` 都报出位置和路径；同引擎/SDE 版本下篡改规则集身份、机制参数或覆盖项，在建世界前报 `VERSION_MISMATCH` 与 header 路径；(7) 初始数据超预算的 open 不创建会话；录制预算调小后耗尽，step 在 tick 边界停下返回 `RECORD_BUDGET`，导出的回放通过校验且无记录丢失；(8) 离线后仍有未实现被动效果的模块开启降级后照样被拒，合法降级的模块运行中被激活时命令被拒并进命令记录；(9) 含未实现机制的场景被拒并给出路径；(10) 跑长 step 时 close 按 8.2.2.2 取消并等待完整 tick，在途 step 响应完整且先于 close 响应，线程结束后才释放名额；其他会话及 `fit.evaluate` 延迟不受影响；(11) 100 舰 300 s 基准负载满足 8.2.5 体积目标 |
 | C10 | 脚本运行环境与 Screeps 风格 API（第 7.1 节） | 示例脚本（锁定最近敌舰、接近、开火、`Memory` 记目标）经 CLI 和 MCP 跑通；经 `scenario.*` 跑通并导出回放，该回放通过 `ne replay verify`（不运行脚本，世界哈希与输出内容一致，不要求重新执行脚本得到相同文件）；初始脚本使 open 达到预算时原子拒绝且不占会话名额；不 step 而重复 apply 不同代码包或同包替换，新增包与替换记录在准入时计费，超预算拒绝不保留 source、不改变 tick/revision/Memory/已接受脚本或记录，拒绝后导出的既有回放仍完整且通过校验；死循环脚本在 `tickLimit` 处中止且 tick 正常完成；同一 CPU 基准脚本在两台机器上的 `getUsed()` 相差不超过 20%；满负载基准（10 个所有者用满 `limit`，以及一个打满单 tick 上限）在参考机上 tick 墙钟不超过 1 s |
 | C11 | 性能：100 舰混合达到第 1 节目标 | 现有 CI 基准的 `mixed`（100 舰）单项结果达标（第 1、8 节） |
 | C12 | 打开 `Capabilities.CombatAvailable` | C1–C11 完成 |
 
 C11 读取现有基准输出 `scenario=mixed ships=100` 的单项结果验收，范围限定为该 100 舰场景。
 整套基准的 CI 守卫作为仓库准入继续独立执行，既有场景、阈值和失败条件保持不变。
+
+R1(1) 按[用户批准的边界](https://github.com/TDGOTT-K/NewFitlab/issues/355#issuecomment-6112949144)
+逐案例记账；替代配装的 smoke 回放不计入原案例通过。原始案例、参考和 `ne check` 门槛不变。
+以下为固定 C1–C8 清单；公开通过项保留原 EFT、显式初始状态和命令意图，排除项仍走原引擎回归。
+不得因 bug、未完成机制或测试失败增加排除；新增案例必须显式归类。
+
+| 原案例 ID | R1 记账及具体依据 |
+|---|---|
+| `combat-firing-range` | 公开：原 Rifter 炮台配装、已锁定目标、主动炮台、弹药及初始距离。 |
+| `combat-exchange` | 公开：双方原 Rifter 配装、互锁、主动炮台和弹药。 |
+| `combat-repair-contest` | 公开：双方原维修器/炮台配装、零护盾、半装甲、主动维修与炮台。 |
+| `combat-turret-near` | 公开：原三炮台配装、500 m 距离、损伤比例；原观测只在 t=0。 |
+| `combat-turret-far` | 公开：同原配装及 12693.75 m 距离，不替换最佳射程/失准。 |
+| `combat-turret-transversal` | 公开：同原配装、500 m 距离、目标初速度 (0,200,0)。 |
+| `combat-missile-acceleration` | 排除：无舰体/配装身份；手设导弹质量 1000000、敏捷 3、速度 1000 m/s、飞行 4 s。 |
+| `combat-missile-contact-at-expiry` | 排除：无配装身份；手设质量/敏捷及 1000 m/s、2 s 飞行，在 1600 m 精确接触。 |
+| `combat-missile-expiry-before-contact` | 排除：无配装身份；同合成 2 s 飞行参数，在 1601 m 精确到期边界。 |
+| `combat-missile-large-fast` | 排除：合成 1000 m 目标签名、456.25 m/s 初速度、零护盾/装甲/电容容量与手设武器。 |
+| `combat-missile-large-slow` | 排除：合成 1000 m 目标签名、零初速度、零护盾/装甲/电容容量与手设武器。 |
+| `combat-missile-light-expiry` | 排除：无配装身份；lockRange=1000000 m、零电容/护盾/装甲容量、伤害 100、周期 60 s、飞行 7.5 s。 |
+| `combat-missile-quantized-down` | 排除：手设质量 1000000、敏捷 3、飞行 2.25 s 和 motionThrust，非真实拟合导弹；量化下界实验。 |
+| `combat-missile-quantized-up` | 排除：手设质量 1000000、敏捷 3、飞行 2.25 s 和 motionThrust，非真实拟合导弹；量化上界实验。 |
+| `combat-missile-small-fast` | 排除：合成 25 m 目标签名、456.25 m/s 初速度、零护盾/装甲/电容容量与手设武器。 |
+| `combat-missile-small-slow` | 排除：合成 25 m 目标签名、零初速度、零护盾/装甲/电容容量与手设武器。 |
+| `combat-drone-lifecycle` | 公开：原 Tristan/Hobgoblin II、放出数量、目标、6000 m 距离、20 s 回收意图。 |
+| `combat-destruction-retarget` | 公开：原三艘 Rifter、原损伤、弹药、锁定与 8 s 换目标命令序列。 |
+| `combat-neutralizer` | 公开：原 Arbitrator 双中和器、锁定、初始电量及射程内外控制。 |
+| `combat-nos` | 公开：原 Arbitrator 双吸电器、锁定、双方初始电量。 |
+| `combat-injection` | 公开：原 Rifter/Small Capacitor Booster II、Cap Booster 100 三发、零储备、初始电量。 |
+| `combat-ecm` | 公开：原 Griffin/Ladar ECM II、Rifter 接收者、原锁定及低初始电量。 |
+| `combat-sensor-damp` | 公开：原阻尼配装、接收者、锁定、初始电量及 25 s 停用意图。 |
+| `combat-tracking-disruption` | 公开：原干扰器、online 炮台接收者、锁定及 21 s 停用意图；不激活接收炮台。 |
+| `combat-warp-disruption` | 公开：原 Warp Disruptor II、锁定及 16 s 停用意图。 |
+| `combat-stasis-web` | 公开：原 Stasis Webifier II、online Overdrive 接收者、锁定及 21 s 停用意图。 |
+| `combat-target-painter` | 公开：原 Target Painter II、online 护盾扩展接收者、锁定及 21 s 停用意图。 |
+| `combat-remote-armor` | 排除：beta/eft-6 已 active 且 target=unlocked，但 beta 只锁定 far；此合成负控制不满足 setup 的目标必须已锁定规则。 |
+| `combat-remote-shield` | 排除：beta/eft-6 已 active 且 target=unlocked，但 beta 只锁定 far；此合成负控制不满足 setup 的目标必须已锁定规则。 |
+| `combat-remote-capacitor` | 排除：beta/eft-4 已 active 且 target=zeta，但 beta 无任何锁定；此合成负控制不满足 setup 的目标必须已锁定规则。 |
 
 ### 12.1 游戏规则问题
 

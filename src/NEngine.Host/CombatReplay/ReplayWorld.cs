@@ -71,7 +71,23 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation
         var record = submissions[command.A];
         submissions.Remove(command.A);
         var input = record.Command;
+        var time = input.TimeUs ?? context.TimeUs + 1;
+        if (time <= context.TimeUs || time > context.TimeUs + CombatRuleSet.TickUs)
+            return Reject(record, "INVALID_TIME");
         var key = input.Ship + "/" + input.Module;
+        if (input.Module?.StartsWith("drone:", StringComparison.Ordinal) == true)
+        {
+            if (input.Action != "deactivate") return Reject(record, "UNSUPPORTED_MECHANISM");
+            var recalls = new List<EventSeed>();
+            for (var d = 0; d < Definition.Drones.Length; d++)
+            {
+                var drone = Definition.Drones[d];
+                if (Definition.Ships[drone.Owner].Id == input.Ship && drone.Parameters.FitPath == input.Module)
+                    recalls.Add(new(time, EvePhases.Id(EvePhase.PreDecisionReload),
+                        record.CommandSeq, EveModules.Id(EveModule.Drones), 3, Definition.Drone(d), 0, 0));
+            }
+            return recalls.Count == 0 ? Reject(record, "UNSUPPORTED_MECHANISM") : recalls;
+        }
         if (degraded.Contains(key) && input.Action is "online" or "activate" or "overload")
             return Reject(record, "UNSUPPORTED_MECHANISM");
         if (Definition.ScriptControls && input.Action is "lock" or "unlock" or "approach" or "stop")
@@ -126,11 +142,11 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation
         else code = input.Action == "deactivate" ? 90
             : input.Action == "activate" && (!targeted || target >= 0) ? 91 : 0;
         if ((int)destination < 0 || code == 0) return Reject(record, "UNSUPPORTED_MECHANISM");
-        // One microsecond after the start boundary obeys existing future-input admission.
-        var activation = new EventSeed(context.TimeUs + 1, EvePhases.Id(EvePhase.PreDecisionReload), record.CommandSeq,
+        // Default manual commands use start+1us; explicit within-tick times preserve captured intents.
+        var activation = new EventSeed(time, EvePhases.Id(EvePhase.PreDecisionReload), record.CommandSeq,
             EveModules.Id(destination), code, entity, Math.Max(0, target), 0);
         return input.Action == "activate" && targeted
-            ? [new(context.TimeUs + 1, EvePhases.Id(EvePhase.PreDecisionRepair), record.CommandSeq,
+            ? [new(time, EvePhases.Id(EvePhase.PreDecisionRepair), record.CommandSeq,
                 EveModules.Id(EveModule.Fitted), 1, entity, target, 0), activation] : [activation];
     }
 
@@ -161,7 +177,7 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation
             if (targeting.Pending(source).Target != EntityId.None && targeting.Pending(source).Target != target)
                 return Reject(record, "LOCK_BUSY");
         }
-        return [new(context.TimeUs + 1, EvePhases.Id(EvePhase.PreDecisionReload), record.CommandSeq,
+        return [new(input.TimeUs ?? context.TimeUs + 1, EvePhases.Id(EvePhase.PreDecisionReload), record.CommandSeq,
             EveModules.Id(locking ? EveModule.Targeting : EveModule.Space),
             input.Action is "unlock" or "stop" ? 3 : locking ? 1 : 2, source,
             target == EntityId.None ? 0 : Definition.ShipOrdinal(target), 0)];
