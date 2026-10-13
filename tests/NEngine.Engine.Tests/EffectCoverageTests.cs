@@ -8,6 +8,34 @@ namespace NEngine.Engine.Tests;
 public sealed class EffectCoverageTests
 {
     [Fact]
+    public void InformationBurstRetainsEverySourceWithoutClaimingReceiverSupport()
+    {
+        var effect = Shared.Data.Effect(6735);
+        Assert.Equal(("moduleBonusWarfareLinkInfo", EffectCategory.Active, false, 6, 73, 54),
+            (Shared.Data.Name(effect), effect.Category, effect.IsOffensive, effect.DischargeAttributeId,
+                effect.DurationAttributeId, effect.RangeAttributeId));
+        Assert.True(Shared.Data.Modifiers(effect).IsEmpty);
+        int[] expected = [42527, 43554, 89608, 89615, 89616, 92455];
+        var bearers = Shared.Data.Types.ToArray().Where(t => Shared.Data.TypeEffects(t).ToArray()
+            .Any(e => e.EffectId == 6735)).ToArray();
+        Assert.Equal(expected, bearers.Select(t => t.TypeId));
+        Assert.All(bearers, t => Assert.Equal((true, 7, 1770), (t.Published, t.CategoryId, t.GroupId)));
+        Assert.All(bearers, t => Assert.True(Assert.Single(Shared.Data.TypeEffects(t).ToArray(),
+            e => e.EffectId == 6735).IsDefault));
+        var entries = EffectCoverage.Generate(Shared.Data);
+        var entry = Assert.Single(entries, e => e.EffectId == 6735);
+        Assert.Equal((EffectCoverageCategory.Runtime, EffectCoverageStatus.NoStaticAttributeEffect),
+            (entry.Category, entry.Status));
+        Assert.Equal(expected, entry.TypeIds);
+        Assert.Contains("addCommandBonus", entry.Reason);
+        Assert.Contains("unimplemented runtime behavior", entry.Reason);
+        Assert.Contains("541#issuecomment-6150898286", entry.Reason);
+        foreach (var id in new[] { 6737, 6778, 5575 })
+            Assert.Equal(EffectCoverageCategory.Generic,
+                EffectCoverage.Classify(Shared.Data, Shared.Data.Effect(id), out _));
+    }
+
+    [Fact]
     public void PassiveTargetingHasNoStaticWriteAcrossItsCompleteBearerInventory()
     {
         var effect = Shared.Data.Effect(54);

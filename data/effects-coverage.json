@@ -29992,8 +29992,8 @@
   ],
   "counts": {
     "implemented": 2108,
-    "no static attribute effect": 70,
-    "unimplemented": 48
+    "no static attribute effect": 71,
+    "unimplemented": 47
   },
   "effects": [
     {
@@ -79494,6 +79494,21 @@
       ]
     },
     {
+      "effectId": 6735,
+      "name": "moduleBonusWarfareLinkInfo",
+      "category": "runtime",
+      "status": "no static attribute effect",
+      "reason": "SDE 3503375 moduleBonusWarfareLinkInfo has no modifierInfo or expression; discharge 6, duration 73 and range 54 bind activation inputs, not static source writes; complete six-bearer audit retains all published default category7/group1770 modules: Information I/II/Presidential 42527/43554/92455 and Expedition I/II/Sisters 89608/89615/89616; descriptions specify fleet recipients for sensor/EWAR or probing/hacking bonuses; unchanged Pyfa Effect6735 registers calculated values with addCommandBonus for later recipient application; frozen legacy validates all six sources and requires explicit assume_self_reception context for loaded active self reception; ordinary active captures remain unsupported, not passing source-only controls; existing paired inactive Myrmidon I and Vulture II references retain source values 13.5/27 and 19.40625/38.8125; these two controls do not certify numerical coverage of all six bearers; charge 6737, information skill/hull 6778/5575 and independent Expedition modifiers remain generic; raw Tech II/faction strength is already 1.25; recipient application including self reception, range eligibility, payment and emission lifecycle remain unimplemented runtime behavior; source-boundary decision at medium confidence: https://github.com/TDGOTT-K/NewFitlab/issues/541#issuecomment-6150898286",
+      "typeIds": [
+        42527,
+        43554,
+        89608,
+        89615,
+        89616,
+        92455
+      ]
+    },
+    {
       "effectId": 6995,
       "name": "targetDisintegratorAttack",
       "category": "runtime",
@@ -79773,21 +79788,6 @@
         92039,
         92040,
         92041
-      ]
-    },
-    {
-      "effectId": 6735,
-      "name": "moduleBonusWarfareLinkInfo",
-      "category": "runtime",
-      "status": "unimplemented",
-      "reason": "no static attribute implementation established for this runtime exclusion; information burst receiver application is unimplemented; source charge/skill/hull modifiers are generic (6737/6778/5575)",
-      "typeIds": [
-        42527,
-        43554,
-        89608,
-        89615,
-        89616,
-        92455
       ]
     },
     {

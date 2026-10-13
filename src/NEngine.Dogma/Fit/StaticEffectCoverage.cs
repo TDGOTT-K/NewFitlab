@@ -364,7 +364,6 @@ public static partial class StaticEffectCoverage
                 + "is a limitation, not evidence of base or final values; firing lifecycle remains unimplemented";
             return EffectCoverageStatus.NoStaticAttributeEffect;
         }
-        // Auto-decision6071721551: complete bearer audit and step-5 evidence establish no static write.
         if (effect.EffectId == 2413 && data.Modifiers(effect).IsEmpty)
         {
             reason = "SDE 3503375 snowBallLaunching has no modifierInfo or attribute bindings; all 42 "
@@ -381,6 +380,7 @@ public static partial class StaticEffectCoverage
             return EffectCoverageStatus.NoStaticAttributeEffect;
         }
         if (effect.EffectId == 54) return ClassifyPassiveTargeting(out reason);
+        if (effect.EffectId == 6735) return InformationBurstStaticCoverage(out reason);
         if (effect.EffectId == 2255) return TractorBeamStaticCoverage(out reason);
         if (effect.EffectId is 4 or 26 or 27 or 4936 or 5275 or 48 or 38 or 101 or 103 or 104 or 127
             or 2971 or 6443 or 6472 or 6473 or 6474 or 6485 or 55 or 3380 or 3793 or 4921 or 6208
