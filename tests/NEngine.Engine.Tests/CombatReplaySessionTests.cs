@@ -40,6 +40,35 @@ public sealed class CombatReplaySessionTests
     };
 
     [Fact]
+    public void Manual_combat_controls_are_independent_of_script_bundle_presence()
+    {
+        var inputs = new[] { Webs(), Webs() with { Scripts = new Dictionary<string,
+            IReadOnlyDictionary<string, string>>() }, Webs() with { Scripts = new Dictionary<string,
+                IReadOnlyDictionary<string, string>> { ["red"] = new Dictionary<string, string>
+                { ["main.js"] = "module.exports.loop=()=>{};" } } } };
+        var sessions = inputs.Select(input => CombatReplaySession.Open(Shared.Data, input)).ToArray();
+        foreach (var session in sessions)
+        {
+            var commands = new[] { new ReplayCommand("a", "lock", Target: "c"),
+                new ReplayCommand("a", "approach", Target: "c") };
+            session.Apply("manual", 0, "red", commands);
+            session.Step("step", 1, 5);
+        }
+        for (var tick = 0; tick <= 5; tick++)
+        {
+            var expected = sessions[0].Frames(tick, tick).Frames.Single();
+            foreach (var session in sessions.Skip(1))
+            {
+                var actual = session.Frames(tick, tick).Frames.Single();
+                Assert.Equal(ReplayJson.Bytes(expected.Entities), ReplayJson.Bytes(actual.Entities));
+                Assert.Equal(ReplayJson.Bytes(expected.Events), ReplayJson.Bytes(actual.Events));
+            }
+        }
+        foreach (var session in sessions) { using var file = new ReplayTestFile();
+            session.Export(file.Path); file.Verify(); }
+    }
+
+    [Fact]
     public void Multi_source_webs_and_random_seek_have_complete_independent_snapshots()
     {
         var session = CombatReplaySession.Open(Shared.Data, Webs());

@@ -50,7 +50,7 @@ internal sealed partial class SpaceModule(CombatDefinition definition) : ISimula
     public void Initialize(ModuleContext context)
     {
         rows = context.CreateTable(new SpaceCodec());
-        var moving = false;
+        var moving = definition.LiveControls;
         for (var i = 0; i < definition.BodyCount; i++)
         {
             var body = definition.Body(i);
@@ -68,7 +68,7 @@ internal sealed partial class SpaceModule(CombatDefinition definition) : ISimula
             controls.Write(ship, new(motion.Thrust, 0));
         }
         ScheduleTick(context, TickUs);
-        if (definition.ScriptControls) InitializeNavigation(context);
+        if (definition.LiveControls) InitializeNavigation(context);
     }
 
     public void Bind(ModuleContext context)
@@ -83,13 +83,13 @@ internal sealed partial class SpaceModule(CombatDefinition definition) : ISimula
     }
     public void Handle(in ScheduledEvent item, ModuleContext context)
     {
-        if (definition.ScriptControls && item.Data.Code is 2 or 3)
+        if (definition.LiveControls && item.Data.Code is 2 or 3)
         { Navigate(item, context); return; }
         for (var i = 0; i < definition.Ships.Length; i++)
             if (definition.Ships[i].Motion is not null && context.IsAlive(definition.Ship(i))
                 && (station is null || station.InSpace(definition.Ship(i))))
                 Advance(definition.Ship(i), context.TimeUs);
-        if (definition.ScriptControls) UpdateNavigation(context);
+        if (definition.LiveControls) UpdateNavigation(context);
         ScheduleTick(context, checked(context.TimeUs + TickUs));
     }
 

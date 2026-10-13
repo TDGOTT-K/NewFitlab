@@ -176,7 +176,7 @@ public static partial class CombatAdmission
         // damage batch per boundary; every boundary handles at most a few events per module.
         var capacity = combat.EntityCount + (int)projectiles;
         var events = 2 * combat.Modules.Length + (int)projectiles + 8 + seeds.Length
-            + (scriptControls ? ships.Length * 8 : 0);
+            + (replayProjection ? ships.Length * 8 : 0);
         var kernel = SimulationAdmission.Compile(new(capacity, combat.EntityCount, EvePhases.Count, events,
             BoundaryBudget: 64 * (capacity + 4), factories, seeds, EvePhases.Policies(),
             MaxBufferedEvents: 1 << 20));

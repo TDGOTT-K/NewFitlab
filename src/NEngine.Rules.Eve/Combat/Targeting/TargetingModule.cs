@@ -103,14 +103,14 @@ internal sealed partial class TargetingModule(CombatDefinition definition) : ISi
         rows = context.CreateTable(new LockCodec());
         for (var i = 0; i < definition.BodyCount; i++)
             rows.Write(definition.BodyEntity(i), LockRow.From(definition.Body(i).LockedTargets));
-        if (definition.StationLifecycle || definition.ScriptControls)
+        if (definition.StationLifecycle || definition.LiveControls)
         {
-            acquisitions = context.CreateTable(new AcquisitionCodec(definition.ScriptControls));
+            acquisitions = context.CreateTable(new AcquisitionCodec(definition.LiveControls));
             for (var i = 0; i < definition.Ships.Length; i++)
                 acquisitions.Write(definition.Ship(i), new(default, EntityId.None));
         }
         api = new TargetingApi(definition, rows.View);
-        if (definition.ScriptControls) api.Acquisitions = acquisitions!.View;
+        if (definition.LiveControls) api.Acquisitions = acquisitions!.View;
         context.Publish(api);
     }
 
@@ -134,7 +134,7 @@ internal sealed partial class TargetingModule(CombatDefinition definition) : ISi
     {
         var ship = item.Data.Entity;
         var target = definition.Ship((int)item.Data.Token);
-        if (definition.ScriptControls && item.Data.Code == 3)
+        if (definition.LiveControls && item.Data.Code == 3)
         {
             if (acquisitions!.Read(ship).Target == target) CancelAcquisition(ship, context);
             rows.Write(ship, rows.Read(ship).Without(target.Index));
@@ -144,7 +144,7 @@ internal sealed partial class TargetingModule(CombatDefinition definition) : ISi
         var allowed = defense.InSpace(ship) && defense.InSpace(target)
             && (api.Station is null || !api.Station.Invulnerable(target, context.TimeUs))
             && space.Distance(ship, target) <= fitted.LockRange(ship);
-        if (definition.ScriptControls)
+        if (definition.LiveControls)
         {
             var failure = api.Failure(ship, target, context.TimeUs);
             allowed &= failure is EveReason.None or EveReason.TargetNotLocked;
@@ -157,7 +157,7 @@ internal sealed partial class TargetingModule(CombatDefinition definition) : ISi
             if (allowed)
             {
                 rows.Write(ship, rows.Read(ship).With(target.Index));
-                if (definition.ScriptControls)
+                if (definition.LiveControls)
                     context.Emit((int)ProjectionFact.LockCompleted, ship, target, EntityId.None, 0);
             }
             return;
@@ -166,11 +166,11 @@ internal sealed partial class TargetingModule(CombatDefinition definition) : ISi
             ship, target, EntityId.None, 0);
         if (!allowed) return;
         stationCommands?.EndProtection(ship);
-        if (definition.ScriptControls && (rows.Read(ship).Contains(target.Index)
+        if (definition.LiveControls && (rows.Read(ship).Contains(target.Index)
             || acquisitions!.Read(ship).Target == target)) return;
         var duration = checked((long)Math.Ceiling(fitted.LockDurationSeconds(ship, target) * 1_000_000));
         ScheduleAcquisition(ship, target, checked(context.TimeUs + duration), item.Data.Token, context);
-        if (definition.ScriptControls)
+        if (definition.LiveControls)
             context.Emit((int)ProjectionFact.LockStarted, ship, target, EntityId.None, duration);
     }
     public void Apply(in DeferredCommand command, ModuleContext context)
