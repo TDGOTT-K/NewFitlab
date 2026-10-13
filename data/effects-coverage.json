@@ -29992,8 +29992,8 @@
   ],
   "counts": {
     "implemented": 2108,
-    "no static attribute effect": 68,
-    "unimplemented": 50
+    "no static attribute effect": 69,
+    "unimplemented": 49
   },
   "effects": [
     {
@@ -76456,6 +76456,21 @@
       ]
     },
     {
+      "effectId": 54,
+      "name": "targetPassively",
+      "category": "runtime",
+      "status": "no static attribute effect",
+      "reason": "SDE 3503375 targetPassively has no modifierInfo; discharge 6 and duration 73 bind activation cost/cycle, not static attribute writes; complete six-bearer audit retains all published default category7/group82 modules; descriptions specify locking without alerting the target, not range/scan-resolution/target-count bonuses; unchanged Pyfa v2.68.0 Effect54 inherits the empty BaseEffect.handler, while frozen legacy EveStaticUtilityActivation/EveTargetingUtility only validates source 6/73 and records outside_static_projection without attribute edges; installation/online effects 13/16 and existing derived capacitor readouts remain separate; passive locking, notification suppression, activation/payment and target lifecycle remain unimplemented runtime behavior; no numerical reference or runtime support is certified; source decision at medium confidence: https://github.com/TDGOTT-K/NewFitlab/issues/528#issuecomment-6147607627",
+      "typeIds": [
+        581,
+        2341,
+        5865,
+        5867,
+        5869,
+        5871
+      ]
+    },
+    {
       "effectId": 55,
       "name": "targetHostiles",
       "category": "runtime",
@@ -79578,21 +79593,6 @@
       "reason": "micro jump movement is a runtime action",
       "typeIds": [
         83485
-      ]
-    },
-    {
-      "effectId": 54,
-      "name": "targetPassively",
-      "category": "runtime",
-      "status": "unimplemented",
-      "reason": "no static attribute implementation established for this runtime exclusion; Target category is excluded from static fitting",
-      "typeIds": [
-        581,
-        2341,
-        5865,
-        5867,
-        5869,
-        5871
       ]
     },
     {
