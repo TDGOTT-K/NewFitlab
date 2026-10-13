@@ -63,8 +63,8 @@ public static partial class StaticEffectCoverage
         }
         if (effect.EffectId is 1022 or 1023) return ClassifyStarbaseAnchoring(out reason);
         if (effect.EffectId == 1738) return ClassifyHacking(out reason);
-        // #170 decision6072106214: retain all five recipient rules for later C7, not source fitting.
-        if (effect.EffectId == 5934)
+        if (effect.EffectId == 2481) return WarpStructureStaticCoverage(out reason);
+        if (effect.EffectId == 5934) // #170 decision6072106214: retain five recipient rules for C7, not source fitting.
         {
             reason = "SDE 3503375 warpScrambleBlockMWDWithNPCEffect has five recipient rules: "
                 + "targetID 105 -> 104 ModAdd, skill3454 1350 -> 1349 ModAdd, 1470 -> 1470 PostAssignment "
