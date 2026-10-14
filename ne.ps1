@@ -32,7 +32,7 @@ try {
       }
       $env:NENGINE_BENCHMARK_DIAGNOSTICS='1'
       if (!$priorMonitor) {
-        New-Item -ItemType Directory -Force -Path $env:NENGINE_DIAGNOSTICS_DIR | Out-Null
+        [System.IO.Directory]::CreateDirectory($env:NENGINE_DIAGNOSTICS_DIR) | Out-Null
         $monitorStart=[System.Diagnostics.ProcessStartInfo]::new((Get-Process -Id $PID).Path)
         $monitorStart.UseShellExecute=$false
         $monitorStart.CreateNoWindow=$true
