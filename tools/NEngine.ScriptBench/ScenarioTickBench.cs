@@ -1,7 +1,9 @@
 using System.Diagnostics;
 using System.Text.Json;
+using NEngine.Host;
 using NEngine.Data;
 using NEngine.Host.CombatReplay;
+using NEngine.Scripting;
 
 internal static class ScenarioTickBench
 {
@@ -35,6 +37,8 @@ internal static class ScenarioTickBench
         long shots = 0, repairs = 0;
         double allTickMax = 0, allScriptMax = 0;
         var pass = true;
+        var traces = BenchmarkDiagnostics.Enabled
+            ? new List<(int Tick, double Wall, double Kernel, double Script, long End, ScriptTick[] Owners)>() : null;
         session.MeasureTick = (s, k) => { scriptMs = s; kernelMs = k; };
         try
         {
@@ -44,6 +48,7 @@ internal static class ScenarioTickBench
                 var step = session.Step("tick-" + tick, session.Revision, budgetMs: 30000);
                 var elapsed = Stopwatch.GetElapsedTime(start).TotalMilliseconds;
                 var frame = step.Frames.Single();
+                traces?.Add((tick, elapsed, kernelMs, scriptMs, Stopwatch.GetTimestamp(), session.ScriptMeasurements));
                 // Even recharge ticks must meet the wall-clock gate; they cannot hide a stall.
                 if (tick > ScenarioTickFleet.WarmupTicks)
                 {
@@ -81,7 +86,18 @@ internal static class ScenarioTickBench
                 }
             }
         }
-        finally { session.CloseAsync().GetAwaiter().GetResult(); }
+        finally
+        {
+            if (traces is not null)
+                foreach (var trace in traces)
+                {
+                    for (var owner = 0; owner < trace.Owners.Length; owner++)
+                        BenchmarkDiagnostics.Owner("scenario-tick", name, trace.Tick, owner, trace.Owners[owner]);
+                    BenchmarkDiagnostics.Tick("scenario-tick", name, trace.Tick, trace.Wall, trace.Kernel,
+                        trace.Script, trace.End);
+                }
+            session.CloseAsync().GetAwaiter().GetResult();
+        }
         pass &= wall.Count == ScenarioTickFleet.SampleTicks && shots > 0 && repairs > 0
             && timeoutCount == ScenarioTickFleet.SampleTicks * 10;
         Print(name, "tick", wall);

@@ -13,6 +13,7 @@ internal sealed class ScenarioScripts(ScenarioInput input, ReplayManifest manife
     private readonly SortedDictionary<int, IReadOnlyDictionary<string, string>> checkpoints = [];
     private double speed;
     private bool calibrated;
+    internal ScriptTick[] LastTicks { get; private set; } = [];
 
     internal static IReadOnlyDictionary<string, IReadOnlyDictionary<string, string>> Bundles(ScenarioInput input)
     {
@@ -115,6 +116,7 @@ internal sealed class ScenarioScripts(ScenarioInput input, ReplayManifest manife
         var results = new ScriptTick[ordered.Length];
         Parallel.For(0, ordered.Length, new ParallelOptions { MaxDegreeOfParallelism = 8 },
             i => results[i] = ordered[i].Value.Tick(observations[i]));
+        if (BenchmarkDiagnostics.Enabled) LastTicks = results;
         for (var i = 0; i < ordered.Length; i++)
         {
             var (owner, script) = ordered[i];

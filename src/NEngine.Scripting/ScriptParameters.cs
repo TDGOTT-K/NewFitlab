@@ -8,4 +8,9 @@ internal readonly record struct ScriptParameters(
 }
 
 internal readonly record struct ScriptTick(
-    double WallMs, double UsedMs, bool Limited, string? Serialized, string? Error);
+    double WallMs, double UsedMs, bool Limited, string? Serialized, string? Error)
+{
+    internal bool WatchdogExpired { get; init; }
+    internal double WatchdogLimitMs { get; init; }
+    internal double? WatchdogInterruptMs { get; init; }
+}

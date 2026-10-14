@@ -22,12 +22,17 @@ public static class FitBenchmark
             i++)
             FitCompiler.Compile(data, fit).Evaluate();
         var times = new double[MeasurementFits];
+        var timestamps = BenchmarkDiagnostics.Enabled ? new long[times.Length] : null;
         for (var i = 0; i < times.Length; i++)
         {
             var start = Stopwatch.GetTimestamp();
             FitCompiler.Compile(data, fit).Evaluate();
             times[i] = Stopwatch.GetElapsedTime(start).TotalMilliseconds;
+            if (timestamps is not null) timestamps[i] = Stopwatch.GetTimestamp();
         }
+        if (BenchmarkDiagnostics.Enabled)
+            for (var i = 0; i < times.Length; i++)
+                BenchmarkDiagnostics.Tick("fit", "steady-state", i + 1, times[i], 0, 0, timestamps![i]);
         return new(times);
     }
 
@@ -36,7 +41,9 @@ public static class FitBenchmark
     {
         var start = Stopwatch.GetTimestamp();
         FitCompiler.Compile(data, fit).Evaluate();
-        return Stopwatch.GetElapsedTime(start).TotalMilliseconds;
+        var elapsed = Stopwatch.GetElapsedTime(start).TotalMilliseconds;
+        BenchmarkDiagnostics.Tick("fit", "first", 1, elapsed, 0, 0, Stopwatch.GetTimestamp());
+        return elapsed;
     }
 }
 

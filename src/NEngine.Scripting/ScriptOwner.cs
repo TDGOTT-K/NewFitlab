@@ -87,7 +87,13 @@ internal sealed class ScriptOwner : IDisposable
         var wall = Stopwatch.GetElapsedTime(_started).TotalMilliseconds;
         var limited = timedOut || resourceLimited;
         return new ScriptTick(wall, limited ? tickLimitMs : wall * _parameters.Speed,
-            limited, limited ? null : serialized, error);
+            limited, limited ? null : serialized, error)
+        {
+            WatchdogExpired = timedOut,
+            WatchdogLimitMs = tickLimitMs / _parameters.Speed,
+            WatchdogInterruptMs = _watchdog.InterruptedAt == 0 ? null
+                : (_watchdog.InterruptedAt - _started) * 1000.0 / Stopwatch.Frequency
+        };
     }
 
     public void Dispose()
