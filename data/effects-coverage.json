@@ -29991,9 +29991,9 @@
     }
   ],
   "counts": {
-    "implemented": 2108,
+    "implemented": 2107,
     "no static attribute effect": 93,
-    "unimplemented": 25
+    "unimplemented": 26
   },
   "effects": [
     {
@@ -61718,47 +61718,6 @@
       ]
     },
     {
-      "effectId": 6672,
-      "name": "structureCombatRigSecurityModification",
-      "category": "generic",
-      "status": "implemented",
-      "reason": "all modifiers supported by the generic compiler",
-      "typeIds": [
-        37216,
-        37217,
-        37218,
-        37219,
-        37220,
-        37221,
-        37222,
-        37223,
-        37228,
-        37229,
-        37230,
-        37231,
-        37234,
-        37235,
-        37248,
-        37249,
-        37250,
-        37251,
-        37254,
-        37255,
-        37256,
-        37257,
-        37258,
-        37259,
-        37260,
-        37261,
-        37268,
-        37269,
-        37272,
-        37273,
-        37274,
-        37275
-      ]
-    },
-    {
       "effectId": 6673,
       "name": "structureReprocessingRigSecurityModification",
       "category": "generic",
@@ -79923,6 +79882,47 @@
       "reason": "micro jump movement is a runtime action",
       "typeIds": [
         83485
+      ]
+    },
+    {
+      "effectId": 6672,
+      "name": "structureCombatRigSecurityModification",
+      "category": "generic",
+      "status": "unimplemented",
+      "reason": "partial: SDE3503375 structureCombatRigSecurityModification has11 passive ItemModifier itemID PostMultiply edges from2358 to2278/2435/2436/2437/2438/2439/2440/2441/2442/2449/2748; complete unfiltered census retains32 published category66 non-default6672 bearers; unchanged Pyfa v2.68.0/075d5c45 early passive Effect6672 selects2358 for HISEC,2356 for LOWSEC and2357 for NULLSEC/WSPACE; unspecified native security defaults to NULLSEC; FitInput has no system-security context; current generic compiler preserves2358-only numerical behavior, representing the HISEC branch without a complete security contract; 20 native Fortizar35833/source35941 or47368/legal rig37254 All5 online/active controls retain full source/rig/own-hull attributes within each pair and actual6672 dispatch; source cost I/II is250/300 HISEC versus220/264 default NULLSEC, LOWSEC and WSPACE; other bearers are census-only, not whole-family numerical certification; frozen legacy53ac7539 rejects structure hull/module fitting, not a successful no-op or dual-reference capture; auto-decision #596 / 6165749306 adopts sole applicable Pyfa at medium confidence under12.1(3); overall status is unimplemented until separately scoped explicit context support; independent hull6565/rig6406/6407 and6684 source classification remain unchanged; preserve all prior cases/raw references including595 NULLSEC and HISEC controls; no public input/API, admission, runtime gate, numerical, tolerance or reference-policy change",
+      "typeIds": [
+        37216,
+        37217,
+        37218,
+        37219,
+        37220,
+        37221,
+        37222,
+        37223,
+        37228,
+        37229,
+        37230,
+        37231,
+        37234,
+        37235,
+        37248,
+        37249,
+        37250,
+        37251,
+        37254,
+        37255,
+        37256,
+        37257,
+        37258,
+        37259,
+        37260,
+        37261,
+        37268,
+        37269,
+        37272,
+        37273,
+        37274,
+        37275
       ]
     },
     {

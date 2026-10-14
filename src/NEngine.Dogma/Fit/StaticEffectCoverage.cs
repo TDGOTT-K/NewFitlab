@@ -23,7 +23,7 @@ public static partial class StaticEffectCoverage {
     ];
     public static EffectCoverageStatus Classify(StaticData data, in EffectDef effect,
         EffectCoverageCategory category, string detail, out string reason) {
-        if (effect.EffectId == 6753) return TitanPhenomena.StaticCoverage(out reason);
+        if (effect.EffectId is 6753 or 6672) return PartialStaticCoverage(effect.EffectId, out reason);
         reason = detail;
         if (category is EffectCoverageCategory.Generic or EffectCoverageCategory.Handler)
             return EffectCoverageStatus.Implemented;
