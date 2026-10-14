@@ -1,0 +1,9 @@
+{
+  "id": "ship-scan-6527-online",
+  "source": "#578 effect46 fitted-source control; no recipient or scan result",
+  "eft": "[Rifter, Ship scan source control]\nTa3 Compact Ship Scanner",
+  "skills": "all5",
+  "states": {
+    "med:0": "online"
+  }
+}
