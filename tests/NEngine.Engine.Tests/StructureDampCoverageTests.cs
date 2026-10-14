@@ -49,11 +49,19 @@ public sealed class StructureDampCoverageTests
             "cases/ref/pyfa/structure-damp/source-controls.json")));
         var controls = json.RootElement.GetProperty("controls").EnumerateArray().ToArray();
         Assert.Equal(12, controls.Length);
+        for (var i = 0; i < controls.Length; i += 2)
+        {
+            Assert.Equal(controls[i].GetProperty("sourceAttributes").GetRawText(),
+                controls[i + 1].GetProperty("sourceAttributes").GetRawText());
+            Assert.Equal(controls[i].GetProperty("hullAttributes").GetRawText(),
+                controls[i + 1].GetProperty("hullAttributes").GetRawText());
+        }
         using var highsec = JsonDocument.Parse(File.ReadAllText(Path.Combine(root,
             "cases/ref/pyfa/structure-damp/highsec-controls.json")));
         var rigControls = highsec.RootElement.GetProperty("controls").EnumerateArray().ToArray();
         Assert.Equal(4, rigControls.Length);
         Assert.Equal("HISEC", highsec.RootElement.GetProperty("systemSecurity").GetString());
+        // #596: original default-NULLSEC rig evidence is retained above; FitInput has no security context.
         foreach (var control in controls.Where(c => c.GetProperty("rigTypeId").ValueKind == JsonValueKind.Null)
             .Concat(rigControls))
         {

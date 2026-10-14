@@ -52,6 +52,8 @@ def sde_audit(sde):
     assert set(modifiers) == {"6406", "6407"}
     modifier_bearers = {k: [t for t, d in dogma.items() if any(e["effectID"] == int(k)
                           for e in d.get("dogmaEffects", []))] for k in modifiers}
+    assert modifier_bearers == {"6406": [37228, 37229, 37254, 37255, 37272, 37273],
+                               "6407": [37230, 37231, 37254, 37255, 37272, 37273]}
     assert not any(m.get("groupID") == 1719 for m in effects[6400]["modifierInfo"])
     return {"sdeSha256": lock["sha256"], "effect": effect,
             "bearers": {str(t): {"type": types[t], "dogma": dogma[t]} for t in BEARERS},
