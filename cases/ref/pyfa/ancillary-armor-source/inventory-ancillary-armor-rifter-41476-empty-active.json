@@ -1,0 +1,35 @@
+{
+  "input": {
+    "id": "inventory-ancillary-armor-rifter-41476-empty-active",
+    "source": "issue #571 fitted source; loaded84 adopts Pyfa, not legacy",
+    "eft": "[Rifter, Ancillary source]\nSmall Ancillary Remote Armor Repairer",
+    "skills": "all5",
+    "states": {
+      "high:0": "active"
+    }
+  },
+  "handlerContexts": [
+    [
+      "module"
+    ]
+  ],
+  "chargeTypeId": null,
+  "sourceAttributes": {
+    "6": 28.5,
+    "73": 3000.0,
+    "84": 37.0,
+    "54": 7000.0,
+    "2044": 2500.0,
+    "1886": 3.0,
+    "56": 1.0,
+    "1795": 60000.0
+  },
+  "derivedRepAmountParameters": {
+    "3000.0": {
+      "shield": 0,
+      "armor": 37.0,
+      "hull": 0,
+      "capacitor": 0
+    }
+  }
+}

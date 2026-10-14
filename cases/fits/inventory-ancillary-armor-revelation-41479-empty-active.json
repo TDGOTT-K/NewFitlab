@@ -1,0 +1,9 @@
+{
+  "id": "inventory-ancillary-armor-revelation-41479-empty-active",
+  "source": "issue #571 fitted source; loaded84 adopts Pyfa, not legacy",
+  "eft": "[Revelation, Ancillary source]\nCapital Ancillary Remote Armor Repairer",
+  "skills": "all5",
+  "states": {
+    "high:0": "active"
+  }
+}

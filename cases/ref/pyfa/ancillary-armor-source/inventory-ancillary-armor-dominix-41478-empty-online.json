@@ -1,0 +1,24 @@
+{
+  "input": {
+    "id": "inventory-ancillary-armor-dominix-41478-empty-online",
+    "source": "issue #571 fitted source; loaded84 adopts Pyfa, not legacy",
+    "eft": "[Dominix, Ancillary source]\nLarge Ancillary Remote Armor Repairer",
+    "skills": "all5",
+    "states": {
+      "high:0": "online"
+    }
+  },
+  "handlerContexts": [],
+  "chargeTypeId": null,
+  "sourceAttributes": {
+    "6": 247.5,
+    "73": 6000.0,
+    "84": 290.0,
+    "54": 12000.0,
+    "2044": 3500.0,
+    "1886": 3.0,
+    "56": 8.0,
+    "1795": 60000.0
+  },
+  "derivedRepAmountParameters": {}
+}

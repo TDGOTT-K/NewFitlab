@@ -30,7 +30,8 @@ public sealed class AncillaryRemoteShieldCoverageTests
             Assert.Equal((7, 1697, true), (type.CategoryId, type.GroupId, type.Published));
             Assert.Equal(6652, Assert.Single(Shared.Data.TypeEffects(type).ToArray(), e => e.IsDefault).EffectId);
         }
-        Assert.Equal(EffectCoverageStatus.Unimplemented, Assert.Single(entries, e => e.EffectId == 6651).Status);
+        Assert.Equal(EffectCoverageStatus.NoStaticAttributeEffect,
+            Assert.Single(entries, e => e.EffectId == 6651).Status);
         foreach (var id in new[] { 804, 3201, 2134, 6368, 6953, 6955 })
             Assert.Equal(EffectCoverageCategory.Generic,
                 EffectCoverage.Classify(Shared.Data, Shared.Data.Effect(id), out _));

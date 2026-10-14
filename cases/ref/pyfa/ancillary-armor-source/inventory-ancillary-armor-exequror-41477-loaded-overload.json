@@ -1,0 +1,35 @@
+{
+  "input": {
+    "id": "inventory-ancillary-armor-exequror-41477-loaded-overload",
+    "source": "issue #571 fitted source; loaded84 adopts Pyfa, not legacy",
+    "eft": "[Exequror, Ancillary source]\nMedium Ancillary Remote Armor Repairer, Nanite Repair Paste",
+    "skills": "all5",
+    "states": {
+      "high:0": "overload"
+    }
+  },
+  "handlerContexts": [
+    [
+      "module"
+    ]
+  ],
+  "chargeTypeId": 28668,
+  "sourceAttributes": {
+    "6": 87.1875,
+    "73": 5100.0,
+    "84": 259.1875,
+    "54": 46375.0,
+    "2044": 13250.0,
+    "1886": 3.0,
+    "56": 4.0,
+    "1795": 60000.0
+  },
+  "derivedRepAmountParameters": {
+    "5100.0": {
+      "shield": 0,
+      "armor": 777.5625,
+      "hull": 0,
+      "capacitor": 0
+    }
+  }
+}

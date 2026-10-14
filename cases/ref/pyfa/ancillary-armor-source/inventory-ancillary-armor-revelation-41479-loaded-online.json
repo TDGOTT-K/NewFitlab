@@ -1,0 +1,24 @@
+{
+  "input": {
+    "id": "inventory-ancillary-armor-revelation-41479-loaded-online",
+    "source": "issue #571 fitted source; loaded84 adopts Pyfa, not legacy",
+    "eft": "[Revelation, Ancillary source]\nCapital Ancillary Remote Armor Repairer, Nanite Repair Paste",
+    "skills": "all5",
+    "states": {
+      "high:0": "online"
+    }
+  },
+  "handlerContexts": [],
+  "chargeTypeId": 28668,
+  "sourceAttributes": {
+    "6": 995.625,
+    "73": 12000.0,
+    "84": 530.0,
+    "54": 15000.0,
+    "2044": 4000.0,
+    "1886": 3.0,
+    "56": 16.0,
+    "1795": 60000.0
+  },
+  "derivedRepAmountParameters": {}
+}
