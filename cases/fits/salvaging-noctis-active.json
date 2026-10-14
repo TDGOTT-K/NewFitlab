@@ -1,0 +1,9 @@
+{
+  "id": "salvaging-noctis-active",
+  "source": "#590 effect2757 fitted-source control; no wreck or salvage outcome",
+  "eft": "[Noctis, Salvaging source control]\nSalvager II",
+  "skills": "all5",
+  "states": {
+    "high:0": "active"
+  }
+}
