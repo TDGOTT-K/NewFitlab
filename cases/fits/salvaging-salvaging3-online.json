@@ -1,0 +1,14 @@
+{
+  "id": "salvaging-salvaging3-online",
+  "source": "#590 effect2757 fitted-source control; no wreck or salvage outcome",
+  "eft": "[Rifter, Salvaging source control]\nSalvager I",
+  "skills": {
+    "default": 5,
+    "levels": {
+      "25863": 3
+    }
+  },
+  "states": {
+    "high:0": "online"
+  }
+}
