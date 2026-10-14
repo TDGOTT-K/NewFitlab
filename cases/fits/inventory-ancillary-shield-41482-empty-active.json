@@ -1,0 +1,9 @@
+{
+  "id": "inventory-ancillary-shield-41482-empty-active",
+  "source": "issue #573 fitted source only; no recipient/payment/reload/timing",
+  "eft": "[Basilisk, Ancillary remote shield source]\nLarge Ancillary Remote Shield Booster",
+  "skills": "all5",
+  "states": {
+    "high:0": "active"
+  }
+}

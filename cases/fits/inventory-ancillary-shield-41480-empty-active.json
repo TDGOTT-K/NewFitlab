@@ -1,0 +1,9 @@
+{
+  "id": "inventory-ancillary-shield-41480-empty-active",
+  "source": "issue #573 fitted source only; no recipient/payment/reload/timing",
+  "eft": "[Bantam, Ancillary remote shield source]\nSmall Ancillary Remote Shield Booster",
+  "skills": "all5",
+  "states": {
+    "high:0": "active"
+  }
+}
