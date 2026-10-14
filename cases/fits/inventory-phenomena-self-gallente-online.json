@@ -1,0 +1,9 @@
+{
+  "id": "inventory-phenomena-self-gallente-online",
+  "source": "issue #577 single-source static self-reception; pinned Pyfa only",
+  "eft": "[Erebus, Static phenomena]\nDamage Control II\nGallente Phenomena Generator\nSmall Remote Shield Booster II\nSmall Remote Shield Booster II /offline\nSmall Remote Armor Repairer II\nSmall Shield Booster II",
+  "skills": "all5",
+  "states": {
+    "high:0": "online"
+  }
+}

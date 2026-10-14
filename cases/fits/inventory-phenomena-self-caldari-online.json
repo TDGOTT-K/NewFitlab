@@ -1,0 +1,9 @@
+{
+  "id": "inventory-phenomena-self-caldari-online",
+  "source": "issue #577 single-source static self-reception; pinned Pyfa only",
+  "eft": "[Leviathan, Static phenomena]\nDamage Control II\nCaldari Phenomena Generator\nSmall Remote Armor Repairer II\nSmall Remote Armor Repairer II /offline\nSmall Remote Shield Booster II\nSmall Armor Repairer II",
+  "skills": "all5",
+  "states": {
+    "high:0": "online"
+  }
+}

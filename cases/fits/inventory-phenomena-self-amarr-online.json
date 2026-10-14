@@ -1,0 +1,9 @@
+{
+  "id": "inventory-phenomena-self-amarr-online",
+  "source": "issue #577 single-source static self-reception; pinned Pyfa only",
+  "eft": "[Avatar, Static phenomena]\nDamage Control II\nAmarr Phenomena Generator\nMultispectrum Energized Membrane II\nCap Recharger II",
+  "skills": "all5",
+  "states": {
+    "high:0": "online"
+  }
+}
