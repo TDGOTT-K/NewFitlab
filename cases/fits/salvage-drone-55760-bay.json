@@ -1,0 +1,9 @@
+{
+  "id": "salvage-drone-55760-bay",
+  "source": "#579 effect5163 fitted-source control; no salvage outcome or lifecycle",
+  "eft": "[Vexor, Salvage source control]\nSalvage Drone II x1",
+  "skills": "all5",
+  "droneActive": {
+    "drone:0": 0
+  }
+}
