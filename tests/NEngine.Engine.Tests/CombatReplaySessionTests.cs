@@ -1,3 +1,4 @@
+using System.Text.Json;
 using NEngine.Dogma.Fit;
 using NEngine.Host.CombatReplay;
 using NEngine.Host.Fitting;
@@ -110,22 +111,39 @@ public sealed class CombatReplaySessionTests
         Assert.Same(step.Frames[0], session.Frames(1, 1).Frames[0]);
     }
 
-    [Fact]
-    public void Unsupported_effect_has_path_offline_downgrade_is_explicit_and_reactivation_is_recorded()
+    public static IEnumerable<object[]> UnsupportedActions() => JsonSerializer.Deserialize<JsonElement[]>(
+        File.ReadAllText(Path.Combine(ScenarioStdioClient.Root, "tests/fixtures/combat-replay-v1/unsupported.json")))!
+        .Select(c => new object[] { c.GetRawText() });
+
+    [Theory, MemberData(nameof(UnsupportedActions))]
+    public async Task Unsupported_effect_has_path_offline_downgrade_is_explicit_and_reactivation_is_recorded(
+        string json)
     {
-        var input = Burst(false);
+        using var data = JsonDocument.Parse(json); var test = data.RootElement;
+        var path = test.GetProperty("path").GetString()!; var effect = test.GetProperty("effect").GetInt32();
+        var input = Webs() with { Ships = [Webs().Ships[0] with
+            { Fit = Fit(test.GetProperty("eft").GetString()!) }, Webs().Ships[2]],
+            Setup = test.GetProperty("setup").GetString() };
         var error = Assert.Throws<ScenarioFault>(() => CombatReplaySession.Open(Shared.Data, input));
-        Assert.Equal("UNSUPPORTED_MECHANISM", error.Code);
-        Assert.Equal("a/med:0", error.Path);
-        input = input with { AllowOfflineUnsupported = true };
-        var session = CombatReplaySession.Open(Shared.Data, input);
-        Assert.NotEmpty(session.Manifest.Degraded);
-        session.Apply("on", 0, "red", [new("a", "activate", "med:0", "c")]);
-        var step = session.Step("tick", 1);
-        Assert.Single(step.Records.Single().Commands);
-        var rejected = Assert.Single(step.Frames.Single().Events, e => e.Kind == "commandRejected");
-        Assert.Equal("UNSUPPORTED_MECHANISM", rejected.Details["reason"]);
-        Assert.Equal("offline", step.Frames.Single().Entities.Single(e => e.Id == "a").Modules.Single().State);
+        Assert.Equal(("UNSUPPORTED_MECHANISM", "a/" + path), (error.Code, error.Path));
+        Assert.Contains(Assert.IsAssignableFrom<IEnumerable<MechanismDiagnostic>>(error.Details),
+            d => d.Path == error.Path && d.EffectId == effect && d.TypeId == input.Ships[0].Fit.Modules[0].TypeId);
+        var offline = CombatReplaySession.Open(Shared.Data, input with { AllowOfflineUnsupported = true });
+        var online = CombatReplaySession.Open(Shared.Data, input with
+            { Setup = input.Setup + $"setup.setModuleState('a','{path}','online');" });
+        Assert.Equal(effect, Assert.Single(offline.Manifest.Degraded, d => d.Path == error.Path).EffectId);
+        Assert.Empty(online.Manifest.Degraded);
+        Assert.Equal(ReplayJson.Bytes(online.Manifest.Entities), ReplayJson.Bytes(offline.Manifest.Entities));
+        foreach (var session in new[] { offline, online }) { var state = session == offline ? "offline" : "online";
+            Assert.Equal(state, session.InitialFrame.Entities[0].Modules.Single().State);
+            Assert.Empty(session.InitialFrame.Entities[0].Cur); Assert.Empty(session.InitialFrame.ActiveEffects);
+            session.Apply("on", 0, "red", [new("a", "activate", path, "c")]);
+            var step = session.Step("tick", 1); Assert.Single(step.Records.Single().Commands);
+            Assert.Equal("UNSUPPORTED_MECHANISM", Assert.Single(step.Frames.Single().Events,
+                e => e.Kind == "commandRejected").Details["reason"]);
+            Assert.Equal(state, step.Frames.Single().Entities[0].Modules.Single().State);
+            using var file = new ReplayTestFile(); session.Export(file.Path); file.Verify(); await session.CloseAsync();
+        }
     }
 
     [Fact]
@@ -195,24 +213,6 @@ public sealed class CombatReplaySessionTests
         var fault = Assert.Throws<ScenarioFault>(() => CombatReplaySession.Open(Shared.Data, input));
         Assert.Equal("INVALID_INPUT", fault.Code);
         Assert.Equal("a/supplies/med:0", fault.Path);
-    }
-
-    [Fact]
-    public void Runtime_receiver_limits_are_effective_only_and_can_be_offline_readmitted()
-    {
-        var fit = Fit("[Maulus, damp]\n\nRemote Sensor Dampener II\n", true);
-        var input = Webs() with { Ships =
-            [Webs().Ships[0] with { Fit = fit }, Webs().Ships[2]],
-            Setup = Targets("a") + "setup.place('c',[300000,0,0],[0,0,0]);" };
-        Assert.Equal("UNSUPPORTED_MECHANISM",
-            Assert.Throws<ScenarioFault>(() => CombatReplaySession.Open(Shared.Data, input)).Code);
-        var downgraded = CombatReplaySession.Open(Shared.Data, input with { AllowOfflineUnsupported = true });
-        Assert.Single(downgraded.Manifest.Degraded);
-        Assert.Equal("offline", downgraded.InitialFrame.Entities.Single(e => e.Id == "a").Modules.Single().State);
-        var online = input with { Setup = input.Setup + "setup.setModuleState('a','med:0','online');" };
-        var inert = CombatReplaySession.Open(Shared.Data, online);
-        inert.Apply("activate", 0, "red", [new("a", "activate", "med:0", "c")]);
-        Assert.Contains(inert.Step("step", 1).Frames.Single().Events, e => e.Kind == "commandRejected");
     }
 
     [Fact]

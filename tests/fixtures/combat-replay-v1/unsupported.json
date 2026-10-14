@@ -1,0 +1,38 @@
+[
+  {
+    "eft": "[Scorpion, burst]\n\nBurst Jammer II\n",
+    "path": "med:0",
+    "effect": 6714,
+    "setup": "setup.lock('a','c');setup.setModuleState('a','med:0','active');"
+  },
+  {
+    "eft": "[Maulus, damp]\n\nRemote Sensor Dampener II\n",
+    "path": "med:0",
+    "effect": 6422,
+    "setup": "setup.lock('a','c');setup.setModuleState('a','med:0','active');setup.setModuleTarget('a','med:0','c');setup.place('c',[300000,0,0],[0,0,0]);"
+  },
+  {
+    "eft": "[Avatar, phenomena]\n\n\nAmarr Phenomena Generator\n",
+    "path": "high:0",
+    "effect": 6753,
+    "setup": "setup.setModuleState('a','high:0','active');"
+  },
+  {
+    "eft": "[Leviathan, phenomena]\n\n\nCaldari Phenomena Generator\n",
+    "path": "high:0",
+    "effect": 6753,
+    "setup": "setup.setModuleState('a','high:0','active');"
+  },
+  {
+    "eft": "[Erebus, phenomena]\n\n\nGallente Phenomena Generator\n",
+    "path": "high:0",
+    "effect": 6753,
+    "setup": "setup.setModuleState('a','high:0','active');"
+  },
+  {
+    "eft": "[Ragnarok, phenomena]\n\n\nMinmatar Phenomena Generator\n",
+    "path": "high:0",
+    "effect": 6753,
+    "setup": "setup.setModuleState('a','high:0','active');"
+  }
+]
