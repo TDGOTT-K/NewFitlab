@@ -1,0 +1,9 @@
+{
+  "id": "cargo-scan-rifter-442-active",
+  "source": "#570 effect47 fitted-source control; no recipient or scan result",
+  "eft": "[Rifter, Cargo scan source control]\nCargo Scanner I",
+  "skills": "all5",
+  "states": {
+    "med:0": "active"
+  }
+}
