@@ -79910,9 +79910,9 @@
     {
       "effectId": 6753,
       "name": "moduleTitanEffectGenerator",
-      "category": "runtime",
+      "category": "handler",
       "status": "unimplemented",
-      "reason": "no static attribute implementation established for this runtime exclusion; titan phenomena buffs apply to nearby friendly/hostile recipients, including source hull; recipient hull/module bonuses, range eligibility, capacitor/fuel payment and lifecycle are not implemented; module buffDuration is calculated by generic skill effects 208/6765",
+      "reason": "partial: single-source static self-reception implemented for published 43658/43660/43662/43664; ordinary online has no 6753 writes; active applies four buffs to source hull and eligible fitted modules; unchanged pinned Pyfa v2.68.0 Effect6753 and Fit command-bonus receiver adopted at medium confidence under auto-decision #577 / 12.1(3); legacy default rejects active, explicit assume_self_reception exists but no dual-reference numerical agreement claimed; full SDE 3503375 census has five bearers: four published group1815/category7 default6753 with non-default12/16, and unpublished 47374 bacon_PLACEHOLDER group310/category2 non-default6753 outside S1; no mutation mappings; 6753 active has no modifierInfo, discharge6/duration73/range54 are source parameters; module buffDuration2535 remains independently calculated by generic skill effects 208/6765; nearby friendly/hostile recipient buffs include source hull, but external/multiple-source reception, range eligibility, activation/capacitor/fuel payment and duration/reactivation lifecycle remain unimplemented; overall status retained as unimplemented, not whole-effect or S2 completion",
       "typeIds": [
         43658,
         43660,

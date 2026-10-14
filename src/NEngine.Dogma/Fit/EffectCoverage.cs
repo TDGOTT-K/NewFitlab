@@ -45,6 +45,7 @@ public static class EffectCoverage
         if (SpecialEffects.Handlers.ContainsKey(effect.EffectId))
             return Verdict(EffectCoverageCategory.Handler, effect.EffectId == 4928
                 ? "initial static armor resistances only; runtime adaptation is not implemented"
+                : effect.EffectId == 6753 ? TitanPhenomena.CoverageReason
                 : effect.EffectId == 17
                     ? "fitted mining yield consumes drone 428 / 100 and eligible character 428 / 100; "
                         + "skill 6663 writes drone 428 instead of 77; independent 5030 reaches ore drones once; "
@@ -133,11 +134,6 @@ public static class EffectCoverage
             + "source charge/skill/hull modifiers are generic (6737/6778/5575)",
         6736 => "mining burst receiver application is unimplemented; "
             + "source charge/skill/hull modifiers are generic (6737/6780/3744)",
-        // SDE 3503375 descriptions specify nearby friendly/hostile recipients; Pyfa Effect6753 emits buffs.
-        // Legacy only projects reception with explicit assume_self_reception, not the ordinary static capture.
-        6753 => "titan phenomena buffs apply to nearby friendly/hostile recipients, including source hull; "
-            + "recipient hull/module bonuses, range eligibility, capacitor/fuel payment and lifecycle "
-            + "are not implemented; module buffDuration is calculated by generic skill effects 208/6765",
         7120 => "cyno jammer service changes system behavior at runtime",
         8093 or 8364 => "clone/compression service requires a runtime service job",
         _ => null,
