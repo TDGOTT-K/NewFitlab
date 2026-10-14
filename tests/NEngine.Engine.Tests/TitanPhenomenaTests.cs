@@ -7,6 +7,28 @@ namespace NEngine.Engine.Tests;
 
 public sealed class TitanPhenomenaTests
 {
+    [Theory]
+    [InlineData(11567, 43658)]
+    [InlineData(3764, 43660)]
+    [InlineData(671, 43662)]
+    [InlineData(23773, 43664)]
+    public void ExistingGroupAdmissionExcludesEveryAdditionalGeneratorBeforeEdges(int hull, int type)
+    {
+        foreach (var state in new[] { ModuleState.Offline, ModuleState.Online, ModuleState.Active })
+        {
+            var source = new FitModule(Rack.High, 0, type, state);
+            var single = new FitInput(hull, [source], [], [], [], SkillProfile.AllFive);
+            var expected = FitCompiler.Compile(Shared.Data, single);
+            var actual = FitCompiler.Compile(Shared.Data, single with
+                { Modules = [source, source with { Index = 1, State = ModuleState.Active }] });
+            var issue = Assert.Single(actual.Issues, i => i.Code == "MODULE_GROUP_LIMIT");
+            Assert.Equal((IssueSeverity.Error, "high:1"), (issue.Severity, issue.Path));
+            Assert.Single(actual.Items, i => i.GroupId == 1815 && i.Kind == ItemKind.Module);
+            Assert.Equal(expected.Edges, actual.Edges);
+            Assert.Equal(expected.Evaluate().Items["ship"], actual.Evaluate().Items["ship"]);
+        }
+    }
+
     [Fact]
     public void StaticSubsetDoesNotClaimWholeEffectOrChangeSiblingCoverage()
     {
