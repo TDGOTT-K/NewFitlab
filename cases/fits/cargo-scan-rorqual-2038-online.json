@@ -1,0 +1,9 @@
+{
+  "id": "cargo-scan-rorqual-2038-online",
+  "source": "#570 effect47 fitted-source control; no recipient or scan result",
+  "eft": "[Rorqual, Cargo scan source control]\nCargo Scanner II",
+  "skills": "all5",
+  "states": {
+    "med:0": "online"
+  }
+}
