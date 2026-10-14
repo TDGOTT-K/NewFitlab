@@ -26,7 +26,7 @@ public static partial class StaticEffectCoverage
             + "ARCHITECTURE12.1(2), medium confidence, fitted source only; recipient restoration, range, "
             + "resistance/immunity, eligibility, finite charges, payment, reload and timing remain "
             + "unimplemented here; no admission or public API expansion, no whole-S2/runtime claim; "
-            + "6651 disagreement remains separately held in571";
+            + "6651 classification and behavior remain separately scoped in571";
         return EffectCoverageStatus.NoStaticAttributeEffect;
     }
 }
