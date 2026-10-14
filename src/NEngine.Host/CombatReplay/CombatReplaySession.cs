@@ -46,6 +46,7 @@ public sealed partial class CombatReplaySession
     private sealed record PendingReplacement(string Owner, string BundleHash, long Reserved);
     // Benchmark observer only; timings never enter frames, hashes, recording or quota accounting.
     internal Action<double, double>? MeasureTick { get; set; }
+    internal ScriptTick[] ScriptMeasurements => scripts.LastTicks;
 
     private CombatReplaySession(ScenarioSetup setup, CombatRuleSet rules, bool executeScripts = false)
     {

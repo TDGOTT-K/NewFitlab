@@ -9,7 +9,7 @@ namespace NEngine.Host;
 
 internal static class CombatBenchmarkMeasurement
 {
-    internal static CombatBenchmarkResult Measure(CombatSession session, int ticks, bool soak)
+    internal static CombatBenchmarkResult Measure(CombatSession session, int ticks, bool soak, string name, int run)
     {
         var simulation = new Simulation(session.Simulation);
         var workload = true;
@@ -31,6 +31,7 @@ internal static class CombatBenchmarkMeasurement
             }
         }
         var times = new double[ticks];
+        var timestamps = BenchmarkDiagnostics.Enabled ? new long[ticks] : null;
         var allocations = new long[ticks];
         var events = new long[ticks];
         var queue = new int[ticks];
@@ -64,6 +65,7 @@ internal static class CombatBenchmarkMeasurement
             var elapsed = Stopwatch.GetTimestamp() - start;
             allocations[tick] = allocation.AllocatedBytes;
             times[tick] = elapsed * 1000.0 / Stopwatch.Frequency;
+            if (timestamps is not null) timestamps[tick] = start + elapsed;
             events[tick] = simulation.ProcessedEvents - before;
             foreach (var item in simulation.DrainEvents())
             {
@@ -94,6 +96,10 @@ internal static class CombatBenchmarkMeasurement
         if (ticks >= CombatBenchmark.MeasurementTicks)
             workload &= (!reloadable || reloads > 0) && repaired > 0;
         var windows = soak ? CombatBenchmarkWindow.Build(times, queue, initial.Tables, initial.TableRows) : [];
+        if (BenchmarkDiagnostics.Enabled)
+            for (var tick = 0; tick < ticks; tick++)
+                BenchmarkDiagnostics.Tick("combat", name + "-run-" + run, tick + 1, times[tick], times[tick], 0,
+                    timestamps![tick]);
         return new(times, allocations, simulation.StateHash(), workload, hits, reloads, damage, repaired,
             simulation.ProcessedEvents - processedBefore, events, windows);
     }
