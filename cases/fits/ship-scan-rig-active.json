@@ -1,0 +1,9 @@
+{
+  "id": "ship-scan-rig-active",
+  "source": "#578 effect46 fitted-source control; no recipient or scan result",
+  "eft": "[Rifter, Ship scan source control]\nShip Scanner II\nSmall Signal Focusing Kit I",
+  "skills": "all5",
+  "states": {
+    "med:0": "active"
+  }
+}
