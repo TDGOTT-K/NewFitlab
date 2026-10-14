@@ -298,7 +298,6 @@ public static partial class StaticEffectCoverage
                 + "payment and mining lifecycle remain runtime and unimplemented";
             return EffectCoverageStatus.NoStaticAttributeEffect;
         }
-        // #182: all ten bearers, legal paired controls and both officially bound Abyssal families.
         if (effect.EffectId == 2726)
         {
             reason = "SDE 3503375 miningClouds binds discharge 6, duration 73 and range 54; "
@@ -382,6 +381,7 @@ public static partial class StaticEffectCoverage
         if (effect.EffectId == 6689) return NpcRemoteHullRepairStaticCoverage(out reason);
         if (effect.EffectId == 6691) return EntityEnergyNeutralizerStaticCoverage(out reason);
         if (effect.EffectId == 6216) return StructureNeutralizerStaticCoverage(out reason);
+        if (effect.EffectId == 6685) return StructureEcmStaticCoverage(out reason);
         if (effect.EffectId == 7166) return MutadaptiveRepairStaticCoverage(out reason);
         if (effect.EffectId == 6652) return AncillaryRemoteShieldStaticCoverage(out reason);
         if (effect.EffectId == 6695) return EntityEcmStaticCoverage(out reason);
