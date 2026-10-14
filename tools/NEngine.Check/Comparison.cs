@@ -50,6 +50,13 @@ internal sealed partial class Comparer(StaticData data, Tolerance tolerance, Has
         var expected = new SortedDictionary<string, Dictionary<string, double>>(StringComparer.Ordinal);
         var labels = new Dictionary<string, (string Cluster, string Path, int Attribute)>(StringComparer.Ordinal);
         var ancillarySources = AncillaryArmorSources(fit).ToDictionary(m => $"{m.Path}|84", StringComparer.Ordinal);
+        var minokawaCharges = MinokawaChargeTargets(fit)
+            .ToDictionary(c => $"{c.Path}|67", StringComparer.Ordinal);
+        foreach (var (key, charge) in minokawaCharges)
+        {
+            expected[key] = new(StringComparer.Ordinal);
+            labels[key] = ($"Charge/g{charge.GroupId} {AttributeName(67)}", charge.Path!, 67);
+        }
         var ishkurDrones = IshkurShieldTargets(fit).ToDictionary(d => $"{d.Path}|263", StringComparer.Ordinal);
         foreach (var (key, drone) in ishkurDrones)
         {
@@ -126,6 +133,7 @@ internal sealed partial class Comparer(StaticData data, Tolerance tolerance, Has
                         // The selected authority's gap is counted by its adjudication, present or absent.
                         var authorityKey = $"{path}|{attribute}";
                         if (!(source == "pyfa" && (ancillarySources.ContainsKey(authorityKey)
+                            || minokawaCharges.ContainsKey(authorityKey)
                             || ishkurDrones.ContainsKey(authorityKey) || offlineRanges.ContainsKey(authorityKey)))
                             && !(source == "legacy" && (fittingCpuSources.ContainsKey(authorityKey)
                                 || capitalRepairPower.ContainsKey(authorityKey)
@@ -169,6 +177,12 @@ internal sealed partial class Comparer(StaticData data, Tolerance tolerance, Has
             if (ancillarySources.ContainsKey(key))
             {
                 JudgeAncillaryArmorSource(cluster, path, values, actual, missingKind, target,
+                    mismatches, adjudications, agreement, ref gaps);
+                continue;
+            }
+            if (minokawaCharges.ContainsKey(key))
+            {
+                JudgeMinokawaCharge(cluster, path, values, actual, missingKind, target,
                     mismatches, adjudications, agreement, ref gaps);
                 continue;
             }
