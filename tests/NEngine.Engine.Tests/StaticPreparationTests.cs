@@ -1,0 +1,65 @@
+using System.Diagnostics;
+using NEngine.Data;
+using Xunit;
+
+namespace NEngine.Engine.Tests;
+
+public sealed class StaticPreparationTests
+{
+    [Theory]
+    [InlineData("current", false, 0)]
+    [InlineData("current", true, 0)]
+    [InlineData("prefix", true, 1)]
+    [InlineData("extension", false, 1)]
+    [InlineData("format", true, 1)]
+    [InlineData("build", false, 1)]
+    [InlineData("source", true, 1)]
+    [InlineData("missing", true, 1)]
+    public void ValidatorUsesEngineFormatAndReportsTheSelectedFile(string kind, bool overridden, int exitCode)
+    {
+        var root = new DirectoryInfo(AppContext.BaseDirectory);
+        while (!File.Exists(Path.Combine(root.FullName, "NEngine.slnx"))) root = root.Parent!;
+        var scratch = Directory.CreateTempSubdirectory("static-preparation-");
+        try
+        {
+            var file = overridden ? Path.Combine(scratch.FullName, "override.bin")
+                : Path.Combine(scratch.FullName, ".cache", "static", "current.bin");
+            Directory.CreateDirectory(Path.GetDirectoryName(file)!);
+            using var buffer = new MemoryStream();
+            StaticFormat.Write(new StaticTables { Build = 3503375, SourceSha256 = "pinned" }, buffer);
+            var bytes = buffer.ToArray();
+            if (kind == "prefix") Array.Resize(ref bytes, bytes.Length - 12);
+            if (kind == "extension") bytes[^8] = 99;
+            if (kind == "format") bytes[4] = 99;
+            if (kind == "build") bytes[8] = 99;
+            if (kind != "missing") File.WriteAllBytes(file, bytes);
+            var dotnet = Path.Combine(Environment.GetEnvironmentVariable("DOTNET_ROOT")!, "dotnet.exe");
+            var start = new ProcessStartInfo(dotnet)
+            {
+                WorkingDirectory = scratch.FullName, UseShellExecute = false, CreateNoWindow = true,
+                RedirectStandardError = true,
+            };
+            start.ArgumentList.Add(Path.Combine(root.FullName,
+                "tools", "NEngine.DataTool", "bin", "Release", "net10.0", "NEngine.DataTool.dll"));
+            start.ArgumentList.Add("validate");
+            start.ArgumentList.Add("3503375");
+            start.ArgumentList.Add(kind == "source" ? "other" : "pinned");
+            start.Environment.Remove(StaticData.PathVariable);
+            if (overridden) start.Environment[StaticData.PathVariable] = file;
+            using var process = Process.Start(start)!;
+            var error = process.StandardError.ReadToEnd();
+            process.WaitForExit();
+            Assert.Equal(exitCode, process.ExitCode);
+            if (exitCode == 0) Assert.Empty(error);
+            else
+            {
+                Assert.Contains(file, error);
+                Assert.Contains(overridden ? "source: NENGINE_STATIC" : "source: repo default", error);
+                Assert.Contains("Re-run import: $env:NENGINE_STATIC=$null;", error);
+                Assert.Contains("ne.ps1", error);
+                Assert.DoesNotContain("Unhandled exception", error);
+            }
+        }
+        finally { scratch.Delete(recursive: true); }
+    }
+}

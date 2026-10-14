@@ -23,6 +23,8 @@ try {
     throw 'SDK does not match global.json.'
   }
   Remove-Item Env:NENGINE_UPDATE_API -ErrorAction SilentlyContinue
+  . (Join-Path $PSScriptRoot 'tools/prepare-static.ps1')
+  if ($Command -in @('check', 'ci')) { Initialize-StaticData $PSScriptRoot $exe }
   switch ($Command) {
     'build' {
       & python tools/check_source.py
@@ -133,6 +135,10 @@ try {
       & $exe tools/NEngine.ScriptBench/bin/Release/net10.0/NEngine.ScriptBench.dll @Rest
     }
     'data' {
+      if ($Rest.Count -eq 1 -and $Rest[0] -eq '--ensure') {
+        Initialize-StaticData $PSScriptRoot $exe
+        break
+      }
       if ($Rest.Count -gt 0 -and $Rest[0] -eq 'coverage') {
         $coverageArgs=@($Rest | Select-Object -Skip 1)
         $coverageCheck=@()
@@ -145,23 +151,9 @@ try {
         & $exe run --project tools/NEngine.DataTool -c Release -- coverage @coverageCheck $coverageOut
         break
       }
-      # SDE zip -> .cache/static/<build>.bin, and current.bin pointing at it. Zip from NENGINE_SDE_ZIP or downloaded.
+      Import-PinnedStaticData $PSScriptRoot $exe
       $lock = Get-Content data/source-lock.json -Raw | ConvertFrom-Json
-      $zip = $env:NENGINE_SDE_ZIP
-      if (!$zip) { $zip = Join-Path $PSScriptRoot ".cache/sde/$(Split-Path $lock.sourceUrl -Leaf)" }
-      if (!(Test-Path -LiteralPath $zip)) {
-        # Download beside the target, then rename: a cancelled job never leaves a truncated zip behind.
-        New-Item -ItemType Directory -Force (Split-Path $zip) | Out-Null
-        Invoke-WebRequest $lock.sourceUrl -OutFile "$zip.part"
-        Move-Item -LiteralPath "$zip.part" $zip -Force
-      }
-      if ((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToLower() -ne $lock.sha256) {
-        throw "SDE zip sha256 does not match data/source-lock.json: $zip"
-      }
       $out = Join-Path $PSScriptRoot ".cache/static/$($lock.buildNumber).bin"
-      & $exe run --project tools/NEngine.DataTool -c Release -- import $zip $lock.buildNumber $out
-      if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      Copy-Item -LiteralPath $out (Join-Path $PSScriptRoot '.cache/static/current.bin') -Force
       & $exe run --project tools/NEngine.DataTool -c Release --no-build -- stats $out
     }
     default { throw "Unknown command: $Command" }

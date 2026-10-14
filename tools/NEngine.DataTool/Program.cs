@@ -5,6 +5,27 @@ using NEngine.Data.Export;
 using NEngine.Dogma.Fit;
 
 // Usage: import <sde.zip> <build> <out.bin> | stats <file.bin> | coverage [--check] [out.json] | load-benchmark
+if (args is ["validate", var expectedBuild, var expectedSha])
+{
+    try
+    {
+        var data = StaticData.LoadDefault(Environment.CurrentDirectory);
+        var pinnedBuild = int.Parse(expectedBuild, System.Globalization.CultureInfo.InvariantCulture);
+        if (data.Build == pinnedBuild && data.SourceSha256 == expectedSha) return 0;
+        var configured = Environment.GetEnvironmentVariable(StaticData.PathVariable);
+        var path = Path.GetFullPath(configured ?? ".cache/static/current.bin");
+        var source = configured is null ? "repo default" : StaticData.PathVariable;
+        Console.Error.WriteLine($"Static data file '{path}' (source: {source}) does not match pinned SDE "
+            + $"build {expectedBuild}, sha256 {expectedSha}. "
+            + "Re-run import: $env:NENGINE_STATIC=$null; ./ne.ps1 data");
+        return 1;
+    }
+    catch (Exception error) when (error is InvalidDataException or FileNotFoundException or DirectoryNotFoundException)
+    {
+        Console.Error.WriteLine(error.Message);
+        return 1;
+    }
+}
 if (args is ["load-benchmark"])
     return StaticLoadBenchmark.Run(Environment.CurrentDirectory, Console.Out);
 if (args is ["coverage"] or ["coverage", _] or ["coverage", "--check", _])
@@ -56,5 +77,5 @@ if (args is ["stats", var file])
     return 0;
 }
 Console.Error.WriteLine("usage: import <sde.zip> <build> <out.bin> | stats <file.bin> "
-    + "| coverage [--check] [out.json] | load-benchmark");
+    + "| coverage [--check] [out.json] | load-benchmark | validate <build> <sha256>");
 return 2;
