@@ -3,8 +3,7 @@ using NEngine.Data;
 using NEngine.Data.Export;
 namespace NEngine.Dogma.Fit;
 /// <summary>S1 static attribute coverage, distinct from the compiler's runtime exclusions.</summary>
-public static partial class StaticEffectCoverage
-{
+public static partial class StaticEffectCoverage {
     /// <summary>Pinned SDE category names; #136 scope decision, not gameplay admission rules.</summary>
     public static IReadOnlyList<EffectCoverageScope> Scope { get; } = [
         new(6, "Ship", true, "S1 ships"),
@@ -382,6 +381,7 @@ public static partial class StaticEffectCoverage
         if (effect.EffectId == 6691) return EntityEnergyNeutralizerStaticCoverage(out reason);
         if (effect.EffectId == 6216) return StructureNeutralizerStaticCoverage(out reason);
         if (effect.EffectId == 6685) return StructureEcmStaticCoverage(out reason);
+        if (effect.EffectId == 6682) return StructureWebStaticCoverage(out reason);
         if (effect.EffectId == 7166) return MutadaptiveRepairStaticCoverage(out reason);
         if (effect.EffectId == 6652) return AncillaryRemoteShieldStaticCoverage(out reason);
         if (effect.EffectId == 6695) return EntityEcmStaticCoverage(out reason);
