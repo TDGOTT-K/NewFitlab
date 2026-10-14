@@ -24,11 +24,11 @@ public static partial class StaticEffectCoverage
     ];
     public static EffectCoverageStatus Classify(StaticData data, in EffectDef effect,
         EffectCoverageCategory category, string detail, out string reason) {
+        if (effect.EffectId == 6753) return TitanPhenomena.StaticCoverage(out reason);
         reason = detail;
         if (category is EffectCoverageCategory.Generic or EffectCoverageCategory.Handler)
             return EffectCoverageStatus.Implemented;
-        // skillEffect is a substitution, not an attribute-free marker (SDE writes skillLevel).
-        if (category == EffectCoverageCategory.Marker && effect.EffectId == 132)
+        if (category == EffectCoverageCategory.Marker && effect.EffectId == 132) // skillLevel substitution
             return EffectCoverageStatus.Implemented;
         if (category == EffectCoverageCategory.Marker) return EffectCoverageStatus.NoStaticAttributeEffect;
         if (category == EffectCoverageCategory.Gap) return EffectCoverageStatus.Unimplemented;
