@@ -1,0 +1,1040 @@
+{
+  "sdeSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+  "pyfaArchiveSha256": "72dc648184c57a9b89338ab4139c9c083645a0c81e78e39a12ab85a27d324944",
+  "legacyCommit": "53ac75391ce1673a2fb591e676a351d10ef51c26",
+  "effect": {
+    "_key": 6652,
+    "disallowAutoRepeat": false,
+    "dischargeAttributeID": 6,
+    "durationAttributeID": 73,
+    "effectCategoryID": 2,
+    "electronicChance": false,
+    "falloffAttributeID": 2044,
+    "guid": "effects.ShieldTransfer",
+    "isAssistance": true,
+    "isOffensive": false,
+    "isWarpSafe": false,
+    "name": "shipModuleAncillaryRemoteShieldBooster",
+    "propulsionChance": false,
+    "published": false,
+    "rangeAttributeID": 54,
+    "rangeChance": false,
+    "resistanceAttributeID": 2116
+  },
+  "bearers": {
+    "41480": {
+      "type": {
+        "_key": 41480,
+        "basePrice": 4996.0,
+        "capacity": 7.0,
+        "description": {
+          "de": "\u00dcbertr\u00e4gt die Schildenergie hin\u00fcber auf das Zielschiff, um dessen Verteidigung zu verst\u00e4rken. Das Modul nutzt Cap Booster Ladungen und wird den schiffseigenen Energiespeicher verbrauchen, nachdem die Ladungen zur Neige gegangen sind. Wenn Sie das Modul deaktivieren, w\u00e4hrend keine Cap Booster geladen sind, werden Cap Booster aus dem Laderaum nachgeladen, sofern welche vorhanden sind.\n\n\n\nHinweis: Kann Cap Booster 25 als Treibstoff verwenden. Die Nachladezeit betr\u00e4gt 60 Sekunden. Inferno-Modul-Prototyp.",
+          "en": "Transfers shield power over to the target ship, aiding in its defense. The module takes Cap Booster charges and will start consuming the ship's capacitor upon the charges running out. Deactivating the module while it has no cap boosters loaded starts reloading, if there are cap boosters available in cargo hold.\n\nNote: Can use Cap Booster 25 as fuel. Reloading time is 60 seconds. Prototype Inferno Module.",
+          "es": "Transfiere potencia del escudo a la nave objetivo, contribuyendo as\u00ed a su defensa. Cuando el m\u00f3dulo reciba cargas del potenciador de condensador, empezar\u00e1 a consumir el condensador de la nave despu\u00e9s de agotar las cargas. Si hay potenciadores de condensador en la bodega, la recarga se inicia cuando se desactiva el m\u00f3dulo y no hay potenciadores de condensador cargados.\n\nAviso: Puede usar el potenciador de condensador 25 como combustible. El tiempo de recarga es de 60\u00a0segundos. Prototipo de m\u00f3dulo Inferno.",
+          "fr": "Transf\u00e8re de l'\u00e9nergie de bouclier vers le vaisseau cible, l'aidant ainsi \u00e0 se d\u00e9fendre. Ce module consomme des charges de capaciteur jusqu'\u00e0 \u00e9puisement de la r\u00e9serve, puis reconnecte directement ses circuits d'alimentation au capaciteur du vaisseau. Toute d\u00e9sactivation du module \u00e0 vide entra\u00eene son rechargement automatique avec les charges de capaciteur disponibles en soute.\n\n\n\nRemarque\u00a0: consomme des charges de capaciteur\u00a025 en guise de combustible. Le temps de recharge est de 60\u00a0secondes. Prototype de module inferno.",
+          "ja": "\u30b7\u30fc\u30eb\u30c9\u30d1\u30ef\u30fc\u3092\u8ee2\u9001\u3057\u3001\u76ee\u6a19\u306e\u8266\u306e\u9632\u5fa1\u529b\u3092\u9ad8\u3081\u308b\u3002\u3053\u306e\u30e2\u30b8\u30e5\u30fc\u30eb\u306f\u30ad\u30e3\u30d1\u30b7\u30bf\u30d6\u30fc\u30b9\u30bf\u30fc\u30c1\u30e3\u30fc\u30b8\u3092\u4f7f\u7528\u3057\u3001\u30c1\u30e3\u30fc\u30b8\u304c\u5207\u308c\u308b\u3068\u8266\u8239\u306e\u30ad\u30e3\u30d1\u30b7\u30bf\u3092\u6d88\u8cbb\u3059\u308b\u3002\u88c5\u586b\u6e08\u306e\u30ad\u30e3\u30d1\u30b7\u30bf\u30d6\u30fc\u30b9\u30bf\u30fc\u304c\u5207\u308c\u305f\u306e\u3061\u306b\u30e2\u30b8\u30e5\u30fc\u30eb\u3092\u89e3\u9664\u3059\u308b\u3068\u3001\u30ab\u30fc\u30b4\u30db\u30fc\u30eb\u30c9\u306b\u4f7f\u7528\u53ef\u80fd\u306a\u30ad\u30e3\u30d1\u30b7\u30bf\u30d6\u30fc\u30b9\u30bf\u30fc\u304c\u3042\u308b\u5834\u5408\u3001\u518d\u88c5\u586b\u304c\u958b\u59cb\u3055\u308c\u308b\u3002\u6ce8\uff1a \u30ad\u30e3\u30d1\u30b7\u30bf\u30d6\u30fc\u30b9\u30bf\u30fc25\u3092\u71c3\u6599\u3068\u3057\u3066\u4f7f\u7528\u53ef\u80fd\u3002\u518d\u88c5\u586b\u306e\u6240\u8981\u6642\u9593\u306f60\u79d2\u3002\u30d7\u30ed\u30c8\u30bf\u30a4\u30d7\u30a4\u30f3\u30d5\u30a7\u30eb\u30ce\u30e2\u30b8\u30e5\u30fc\u30eb\u3002",
+          "ko": "\ub300\uc0c1 \ud568\uc120\uc5d0 \uc2e4\ub4dc \uc5d0\ub108\uc9c0\ub97c \uc804\uc1a1\ud569\ub2c8\ub2e4. \ud574\ub2f9 \ubaa8\ub4c8\uc740 \uce90\ud328\uc2dc\ud130 \ubd80\uc2a4\ud130\ub97c \uc18c\uc9c4\ud55c \ud6c4 \ud568\uc120\uc758 \uce90\ud328\uc2dc\ud130\ub97c \uc0ac\uc6a9\ud569\ub2c8\ub2e4. \uce90\ud328\uc2dc\ud130 \ubd80\uc2a4\ud130\uac00 \uc7a5\uc804\ub418\uc9c0 \uc54a\uc740 \uc0c1\ud0dc\uc5d0\uc11c \ubaa8\ub4c8\uc744 \ube44\ud65c\uc131\ud654\ud560 \uc2dc \uc790\ub3d9\uc73c\ub85c \ud654\ubb3c\uc2e4\uc5d0 \uc801\uc7ac\ub418\uc5b4\uc788\ub294 \ubd80\uc2a4\ud130\uac00 \uc7a5\ucc29\ub429\ub2c8\ub2e4. <br><br>\ucc38\uace0: \uce90\ud328\uc2dc\ud130 \ubd80\uc2a4\ud130 25\ub97c \uc7a5\ucc29\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4. \uc7ac\uc7a5\uc804 \uc2dc\uac04\uc740 60\ucd08\uc785\ub2c8\ub2e4. \ud504\ub85c\ud1a0\ud0c0\uc785 \uc778\ud398\ub974\ub178 \ubaa8\ub4c8\uc785\ub2c8\ub2e4.",
+          "ru": "\u0414\u0438\u0441\u0442\u0430\u043d\u0446\u0438\u043e\u043d\u043d\u043e \u043f\u0435\u0440\u0435\u0434\u0430\u0451\u0442 \u044d\u043d\u0435\u0440\u0433\u0438\u044e \u0441\u0438\u043b\u043e\u0432\u044b\u043c \u043f\u043e\u043b\u044f\u043c \u043a\u043e\u0440\u0430\u0431\u043b\u044f-\u0446\u0435\u043b\u0438, \u0442\u0435\u043c \u0441\u0430\u043c\u044b\u043c \u043f\u043e\u0432\u044b\u0448\u0430\u044f \u0435\u0433\u043e \u0437\u0430\u0449\u0438\u0442\u0443. \u0414\u043b\u044f \u043d\u0430\u043a\u0430\u0447\u043a\u0438 \u0441\u0438\u043b\u043e\u0432\u044b\u0445 \u043f\u043e\u043b\u0435\u0439 \u044d\u0442\u043e\u0442 \u043c\u043e\u0434\u0443\u043b\u044c \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u0435\u0442 \u0437\u0430\u0440\u044f\u0434\u044b \u0434\u043b\u044f \u043f\u043e\u0434\u043a\u0430\u0447\u043a\u0438 \u043d\u0430\u043a\u043e\u043f\u0438\u0442\u0435\u043b\u044f \u043a\u043e\u0440\u0430\u0431\u043b\u044f, \u0430 \u043f\u043e\u0441\u043b\u0435 \u0438\u0441\u0442\u043e\u0449\u0435\u043d\u0438\u044f \u0437\u0430\u0440\u044f\u0434\u043e\u0432 \u0431\u0443\u0434\u0435\u0442 \u0447\u0435\u0440\u043f\u0430\u0442\u044c \u044d\u043d\u0435\u0440\u0433\u0438\u044e \u043d\u0435\u043f\u043e\u0441\u0440\u0435\u0434\u0441\u0442\u0432\u0435\u043d\u043d\u043e \u0438\u0437 \u043d\u0430\u043a\u043e\u043f\u0438\u0442\u0435\u043b\u044f. \u0415\u0441\u043b\u0438 \u0432 \u0433\u0440\u0443\u0437\u043e\u0432\u043e\u043c \u043e\u0442\u0441\u0435\u043a\u0435 \u0438\u043c\u0435\u044e\u0442\u0441\u044f \u0437\u0430\u0440\u044f\u0434\u044b \u0434\u043b\u044f \u043f\u043e\u0434\u043a\u0430\u0447\u043a\u0438, \u0430 \u0432 \u0434\u0430\u043d\u043d\u044b\u0439 \u043c\u043e\u0434\u0443\u043b\u044c \u0437\u0430\u0440\u044f\u0434\u044b \u043d\u0435 \u0443\u0441\u0442\u0430\u043d\u043e\u0432\u043b\u0435\u043d\u044b, \u0442\u043e \u043f\u0440\u0438 \u0434\u0435\u0430\u043a\u0442\u0438\u0432\u0430\u0446\u0438\u0438 \u043c\u043e\u0434\u0443\u043b\u044f \u043d\u0430\u0447\u043d\u0435\u0442\u0441\u044f \u043f\u0440\u043e\u0446\u0435\u0441\u0441 \u0435\u0433\u043e \u043f\u0435\u0440\u0435\u0437\u0430\u0440\u044f\u0434\u043a\u0438.\n\n\n\n\u041f\u0440\u0438\u043c\u0435\u0447\u0430\u043d\u0438\u0435: \u0432 \u043a\u0430\u0447\u0435\u0441\u0442\u0432\u0435 \u0442\u043e\u043f\u043b\u0438\u0432\u0430 \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u044e\u0442\u0441\u044f \u043c\u043e\u0434\u0443\u043b\u0438 Cap Booster 25. \u041f\u0440\u043e\u0434\u043e\u043b\u0436\u0438\u0442\u0435\u043b\u044c\u043d\u043e\u0441\u0442\u044c \u043f\u0440\u043e\u0446\u0435\u0434\u0443\u0440\u044b \u0437\u0430\u0433\u0440\u0443\u0437\u043a\u0438 \u043d\u0430\u043d\u043e\u043f\u0430\u0441\u0442\u044b \u2014 60 \u0441\u0435\u043a\u0443\u043d\u0434. \u041c\u043e\u0434\u0443\u043b\u044c-\u043f\u0440\u043e\u0442\u043e\u0442\u0438\u043f \u043a\u0430\u0442\u0435\u0433\u043e\u0440\u0438\u0438 \u00ab\u0418\u043d\u0444\u0435\u0440\u043d\u043e\u00bb.",
+          "zh": "\u5c06\u62a4\u76fe\u7684\u80fd\u91cf\u4f20\u8f93\u5230\u76ee\u6807\u8230\u8239\u4e0a\uff0c\u5e2e\u52a9\u5176\u8fdb\u884c\u9632\u5fa1\u3002\u8fd9\u4e2a\u88c5\u5907\u4f7f\u7528\u7535\u5bb9\u6ce8\u7535\u5668\u88c5\u6599\uff0c\u5728\u88c5\u6599\u7528\u5149\u540e\u5c06\u5f00\u59cb\u6d88\u8017\u8230\u8239\u7684\u7535\u5bb9\u91cf\u3002\u5f53\u7535\u5bb9\u6ce8\u7535\u5668\u88c5\u6599\u7528\u5149\u540e\uff0c\u5982\u679c\u5c06\u8fd9\u4e2a\u88c5\u5907\u505c\u7528\uff0c\u5b83\u5c06\u4f1a\u91cd\u65b0\u88c5\u8f7d\uff0c\u524d\u63d0\u662f\u4f60\u7684\u8d27\u67dc\u8231\u4e2d\u6709\u7535\u5bb9\u6ce8\u7535\u5668\u88c5\u6599\u3002\n\n\n\n\u6ce8\uff1a\u53ef\u4ee5\u4f7f\u7528\u7535\u5bb9\u6ce8\u7535\u5668\u88c5\u659925\u3002\u91cd\u65b0\u88c5\u586b\u65f6\u95f4\u4e3a60\u79d2\u3002\u539f\u578b\u70bc\u72f1\u88c5\u5907\u3002"
+        },
+        "groupID": 1697,
+        "iconID": 86,
+        "isRepackable": true,
+        "marketGroupID": 603,
+        "metaLevel": 1,
+        "name": {
+          "de": "Small Ancillary Remote Shield Booster",
+          "en": "Small Ancillary Remote Shield Booster",
+          "es": "Potenciador de escudo remoto auxiliar peque\u00f1o",
+          "fr": "Booster de bouclier \u00e0 distance annexe S",
+          "ja": "\u5c0f\u578b\u88dc\u52a9\u30ea\u30e2\u30fc\u30c8\u30b7\u30fc\u30eb\u30c9\u30d6\u30fc\u30b9\u30bf\u30fc",
+          "ko": "\uc18c\ud615 \ubcf4\uc870 \uc6d0\uaca9 \uc2e4\ub4dc \ubd80\uc2a4\ud130",
+          "ru": "Small Ancillary Remote Shield Booster",
+          "zh": "\u5c0f\u578b\u8f85\u52a9\u8fdc\u7a0b\u62a4\u76fe\u56de\u5145\u589e\u91cf\u5668"
+        },
+        "packagedVolume": 5.0,
+        "portionSize": 1,
+        "published": true,
+        "techLevel": 1,
+        "volume": 5.0
+      },
+      "dogma": {
+        "_key": 41480,
+        "dogmaAttributes": [
+          {
+            "attributeID": 6,
+            "value": 135.0
+          },
+          {
+            "attributeID": 9,
+            "value": 40.0
+          },
+          {
+            "attributeID": 30,
+            "value": 3.0
+          },
+          {
+            "attributeID": 50,
+            "value": 28.0
+          },
+          {
+            "attributeID": 54,
+            "value": 4000.0
+          },
+          {
+            "attributeID": 56,
+            "value": 1.0
+          },
+          {
+            "attributeID": 68,
+            "value": 125.0
+          },
+          {
+            "attributeID": 73,
+            "value": 4000.0
+          },
+          {
+            "attributeID": 128,
+            "value": 0.0
+          },
+          {
+            "attributeID": 182,
+            "value": 3422.0
+          },
+          {
+            "attributeID": 277,
+            "value": 1.0
+          },
+          {
+            "attributeID": 422,
+            "value": 1.0
+          },
+          {
+            "attributeID": 604,
+            "value": 87.0
+          },
+          {
+            "attributeID": 633,
+            "value": 1.0
+          },
+          {
+            "attributeID": 1180,
+            "value": 0.01
+          },
+          {
+            "attributeID": 1206,
+            "value": -15.0
+          },
+          {
+            "attributeID": 1211,
+            "value": 1.4
+          },
+          {
+            "attributeID": 1212,
+            "value": 1.0
+          },
+          {
+            "attributeID": 1231,
+            "value": 10.0
+          },
+          {
+            "attributeID": 1544,
+            "value": 1.0
+          },
+          {
+            "attributeID": 1795,
+            "value": 60000.0
+          },
+          {
+            "attributeID": 2044,
+            "value": 6500.0
+          },
+          {
+            "attributeID": 2138,
+            "value": 2116.0
+          }
+        ],
+        "dogmaEffects": [
+          {
+            "effectID": 12,
+            "isDefault": false
+          },
+          {
+            "effectID": 16,
+            "isDefault": false
+          },
+          {
+            "effectID": 3201,
+            "isDefault": false
+          },
+          {
+            "effectID": 6652,
+            "isDefault": true
+          }
+        ]
+      }
+    },
+    "41481": {
+      "type": {
+        "_key": 41481,
+        "basePrice": 12470.0,
+        "capacity": 14.0,
+        "description": {
+          "de": "\u00dcbertr\u00e4gt die Schildenergie hin\u00fcber auf das Zielschiff, um dessen Verteidigung zu verst\u00e4rken. Das Modul nutzt Cap Booster Ladungen und wird den schiffseigenen Energiespeicher verbrauchen, nachdem die Ladungen zur Neige gegangen sind. Wenn Sie das Modul deaktivieren, w\u00e4hrend keine Cap Booster geladen sind, werden Cap Booster aus dem Laderaum nachgeladen, sofern welche vorhanden sind.\n\n\n\nHinweis: Kann Cap Booster 50, 75 und 100 als Treibstoff verwenden. Die Nachladezeit betr\u00e4gt 60 Sekunden. Inferno-Modul-Prototyp.",
+          "en": "Transfers shield power over to the target ship, aiding in its defense. The module takes Cap Booster charges and will start consuming the ship's capacitor upon the charges running out. Deactivating the module while it has no cap boosters loaded starts reloading, if there are cap boosters available in cargo hold.\n\nNote: Can use Cap Booster 50, 75 and 100 as fuel. Reloading time is 60 seconds. Prototype Inferno Module.",
+          "es": "Transfiere potencia del escudo a la nave objetivo, contribuyendo as\u00ed a su defensa. Cuando el m\u00f3dulo reciba cargas del potenciador de condensador, empezar\u00e1 a consumir el condensador de la nave despu\u00e9s de agotar las cargas. Si hay potenciadores de condensador en la bodega, la recarga se inicia cuando se desactiva el m\u00f3dulo y no hay potenciadores de condensador cargados.\n\nAviso: Puede usar los potenciadores de condensador 50, 75 y 100 como combustible. El tiempo de recarga es de 60\u00a0segundos. Prototipo de m\u00f3dulo Inferno.",
+          "fr": "Transf\u00e8re de l'\u00e9nergie de bouclier vers le vaisseau cible, l'aidant ainsi \u00e0 se d\u00e9fendre. Ce module consomme des charges de capaciteur jusqu'\u00e0 \u00e9puisement de la r\u00e9serve, puis reconnecte directement ses circuits d'alimentation au capaciteur du vaisseau. Toute d\u00e9sactivation du module \u00e0 vide entra\u00eene son rechargement automatique avec les charges de capaciteur disponibles en soute.\n\n\n\nRemarque\u00a0: consomme des charges de capaciteur\u00a050, 75 et 100 en guise de combustible. Le temps de recharge est de 60\u00a0secondes. Prototype de module inferno.",
+          "ja": "\u30b7\u30fc\u30eb\u30c9\u30d1\u30ef\u30fc\u3092\u8ee2\u9001\u3057\u3001\u76ee\u6a19\u306e\u8266\u306e\u9632\u5fa1\u529b\u3092\u9ad8\u3081\u308b\u3002\u3053\u306e\u30e2\u30b8\u30e5\u30fc\u30eb\u306f\u30ad\u30e3\u30d1\u30b7\u30bf\u30d6\u30fc\u30b9\u30bf\u30fc\u30c1\u30e3\u30fc\u30b8\u3092\u4f7f\u7528\u3057\u3001\u30c1\u30e3\u30fc\u30b8\u304c\u5207\u308c\u308b\u3068\u8266\u8239\u306e\u30ad\u30e3\u30d1\u30b7\u30bf\u3092\u6d88\u8cbb\u3059\u308b\u3002\u88c5\u586b\u6e08\u306e\u30ad\u30e3\u30d1\u30b7\u30bf\u30d6\u30fc\u30b9\u30bf\u30fc\u304c\u5207\u308c\u305f\u306e\u3061\u306b\u30e2\u30b8\u30e5\u30fc\u30eb\u3092\u89e3\u9664\u3059\u308b\u3068\u3001\u30ab\u30fc\u30b4\u30db\u30fc\u30eb\u30c9\u306b\u4f7f\u7528\u53ef\u80fd\u306a\u30ad\u30e3\u30d1\u30b7\u30bf\u30d6\u30fc\u30b9\u30bf\u30fc\u304c\u3042\u308b\u5834\u5408\u3001\u518d\u88c5\u586b\u304c\u958b\u59cb\u3055\u308c\u308b\u3002\u6ce8\uff1a \u30ad\u30e3\u30d1\u30b7\u30bf\u30d6\u30fc\u30b9\u30bf\u30fc50\u300175\u3001100\u3092\u71c3\u6599\u3068\u3057\u3066\u4f7f\u7528\u53ef\u80fd\u3002\u518d\u88c5\u586b\u306e\u6240\u8981\u6642\u9593\u306f60\u79d2\u3002\u30d7\u30ed\u30c8\u30bf\u30a4\u30d7\u30a4\u30f3\u30d5\u30a7\u30eb\u30ce\u30e2\u30b8\u30e5\u30fc\u30eb\u3002",
+          "ko": "\ub300\uc0c1 \ud568\uc120\uc5d0 \uc2e4\ub4dc \uc5d0\ub108\uc9c0\ub97c \uc804\uc1a1\ud569\ub2c8\ub2e4. \ud574\ub2f9 \ubaa8\ub4c8\uc740 \uce90\ud328\uc2dc\ud130 \ubd80\uc2a4\ud130\ub97c \uc18c\uc9c4\ud55c \ud6c4 \ud568\uc120\uc758 \uce90\ud328\uc2dc\ud130\ub97c \uc0ac\uc6a9\ud569\ub2c8\ub2e4. \uce90\ud328\uc2dc\ud130 \ubd80\uc2a4\ud130\uac00 \uc7a5\uc804\ub418\uc9c0 \uc54a\uc740 \uc0c1\ud0dc\uc5d0\uc11c \ubaa8\ub4c8\uc744 \ube44\ud65c\uc131\ud654\ud560 \uc2dc \uc790\ub3d9\uc73c\ub85c \ud654\ubb3c\uc2e4\uc5d0 \uc801\uc7ac\ub418\uc5b4\uc788\ub294 \ubd80\uc2a4\ud130\uac00 \uc7a5\ucc29\ub429\ub2c8\ub2e4. <br><br>\ucc38\uace0: \uce90\ud328\uc2dc\ud130 \ubd80\uc2a4\ud130 50, 75, 100\uc744 \uc7a5\ucc29\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4. \uc7ac\uc7a5\uc804\uc5d0 \uac78\ub9ac\ub294 \uc2dc\uac04\uc740 60\ucd08\uc785\ub2c8\ub2e4. \ud504\ub85c\ud1a0\ud0c0\uc785 \uc778\ud398\ub974\ub178 \ubaa8\ub4c8\uc785\ub2c8\ub2e4.",
+          "ru": "\u0414\u0438\u0441\u0442\u0430\u043d\u0446\u0438\u043e\u043d\u043d\u043e \u043f\u0435\u0440\u0435\u0434\u0430\u0451\u0442 \u044d\u043d\u0435\u0440\u0433\u0438\u044e \u0441\u0438\u043b\u043e\u0432\u044b\u043c \u043f\u043e\u043b\u044f\u043c \u043a\u043e\u0440\u0430\u0431\u043b\u044f-\u0446\u0435\u043b\u0438, \u0442\u0435\u043c \u0441\u0430\u043c\u044b\u043c \u043f\u043e\u0432\u044b\u0448\u0430\u044f \u0435\u0433\u043e \u0437\u0430\u0449\u0438\u0442\u0443. \u0414\u043b\u044f \u043d\u0430\u043a\u0430\u0447\u043a\u0438 \u0441\u0438\u043b\u043e\u0432\u044b\u0445 \u043f\u043e\u043b\u0435\u0439 \u044d\u0442\u043e\u0442 \u043c\u043e\u0434\u0443\u043b\u044c \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u0435\u0442 \u0437\u0430\u0440\u044f\u0434\u044b \u0434\u043b\u044f \u043f\u043e\u0434\u043a\u0430\u0447\u043a\u0438 \u043d\u0430\u043a\u043e\u043f\u0438\u0442\u0435\u043b\u044f \u043a\u043e\u0440\u0430\u0431\u043b\u044f, \u0430 \u043f\u043e\u0441\u043b\u0435 \u0438\u0441\u0442\u043e\u0449\u0435\u043d\u0438\u044f \u0437\u0430\u0440\u044f\u0434\u043e\u0432 \u0431\u0443\u0434\u0435\u0442 \u0447\u0435\u0440\u043f\u0430\u0442\u044c \u044d\u043d\u0435\u0440\u0433\u0438\u044e \u043d\u0435\u043f\u043e\u0441\u0440\u0435\u0434\u0441\u0442\u0432\u0435\u043d\u043d\u043e \u0438\u0437 \u043d\u0430\u043a\u043e\u043f\u0438\u0442\u0435\u043b\u044f. \u0415\u0441\u043b\u0438 \u0432 \u0433\u0440\u0443\u0437\u043e\u0432\u043e\u043c \u043e\u0442\u0441\u0435\u043a\u0435 \u0438\u043c\u0435\u044e\u0442\u0441\u044f \u0437\u0430\u0440\u044f\u0434\u044b \u0434\u043b\u044f \u043f\u043e\u0434\u043a\u0430\u0447\u043a\u0438, \u0430 \u0432 \u0434\u0430\u043d\u043d\u044b\u0439 \u043c\u043e\u0434\u0443\u043b\u044c \u0437\u0430\u0440\u044f\u0434\u044b \u043d\u0435 \u0443\u0441\u0442\u0430\u043d\u043e\u0432\u043b\u0435\u043d\u044b, \u0442\u043e \u043f\u0440\u0438 \u0434\u0435\u0430\u043a\u0442\u0438\u0432\u0430\u0446\u0438\u0438 \u043c\u043e\u0434\u0443\u043b\u044f \u043d\u0430\u0447\u043d\u0435\u0442\u0441\u044f \u043f\u0440\u043e\u0446\u0435\u0441\u0441 \u0435\u0433\u043e \u043f\u0435\u0440\u0435\u0437\u0430\u0440\u044f\u0434\u043a\u0438.\n\n\n\n\u041f\u0440\u0438\u043c\u0435\u0447\u0430\u043d\u0438\u0435: \u0432 \u043a\u0430\u0447\u0435\u0441\u0442\u0432\u0435 \u0442\u043e\u043f\u043b\u0438\u0432\u0430 \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u044e\u0442\u0441\u044f \u0437\u0430\u0440\u044f\u0434\u044b \u0441\u0438\u0441\u0442\u0435\u043c\u044b \u043f\u043e\u043f\u043e\u043b\u043d\u0435\u043d\u0438\u044f \u043d\u0430\u043a\u043e\u043f\u0438\u0442\u0435\u043b\u044f Cap Booster 50, Cap Booster 75 \u0438 Cap Booster 100. \u041f\u0440\u043e\u0434\u043e\u043b\u0436\u0438\u0442\u0435\u043b\u044c\u043d\u043e\u0441\u0442\u044c \u043f\u0440\u043e\u0446\u0435\u0434\u0443\u0440\u044b \u0437\u0430\u0433\u0440\u0443\u0437\u043a\u0438 \u043d\u0430\u043d\u043e\u043f\u0430\u0441\u0442\u044b \u2014 60 \u0441\u0435\u043a\u0443\u043d\u0434. \u041c\u043e\u0434\u0443\u043b\u044c-\u043f\u0440\u043e\u0442\u043e\u0442\u0438\u043f \u043a\u0430\u0442\u0435\u0433\u043e\u0440\u0438\u0438 \u00ab\u0418\u043d\u0444\u0435\u0440\u043d\u043e\u00bb.",
+          "zh": "\u5c06\u62a4\u76fe\u7684\u80fd\u91cf\u4f20\u8f93\u5230\u76ee\u6807\u8230\u8239\u4e0a\uff0c\u5e2e\u52a9\u5176\u8fdb\u884c\u9632\u5fa1\u3002\u8fd9\u4e2a\u88c5\u5907\u4f7f\u7528\u7535\u5bb9\u6ce8\u7535\u5668\u88c5\u6599\uff0c\u5728\u88c5\u6599\u7528\u5149\u540e\u5c06\u5f00\u59cb\u6d88\u8017\u8230\u8239\u7684\u7535\u5bb9\u91cf\u3002\u5f53\u7535\u5bb9\u6ce8\u7535\u5668\u88c5\u6599\u7528\u5149\u540e\uff0c\u5982\u679c\u5c06\u8fd9\u4e2a\u88c5\u5907\u505c\u7528\uff0c\u5b83\u5c06\u4f1a\u91cd\u65b0\u88c5\u8f7d\uff0c\u524d\u63d0\u662f\u4f60\u7684\u8d27\u67dc\u8231\u4e2d\u6709\u7535\u5bb9\u6ce8\u7535\u5668\u88c5\u6599\u3002\n\n\n\n\u6ce8\uff1a\u53ef\u4ee5\u4f7f\u7528\u7535\u5bb9\u6ce8\u7535\u5668\u88c5\u659950\u300175\u548c100\u3002\u91cd\u65b0\u88c5\u586b\u65f6\u95f4\u4e3a60\u79d2\u3002\u539f\u578b\u70bc\u72f1\u88c5\u5907\u3002"
+        },
+        "groupID": 1697,
+        "iconID": 86,
+        "isRepackable": true,
+        "marketGroupID": 602,
+        "metaLevel": 1,
+        "name": {
+          "de": "Medium Ancillary Remote Shield Booster",
+          "en": "Medium Ancillary Remote Shield Booster",
+          "es": "Potenciador de escudo remoto auxiliar mediano",
+          "fr": "Booster de bouclier \u00e0 distance annexe M",
+          "ja": "\u4e2d\u578b\u88dc\u52a9\u30ea\u30e2\u30fc\u30c8\u30b7\u30fc\u30eb\u30c9\u30d6\u30fc\u30b9\u30bf\u30fc",
+          "ko": "\uc911\ud615 \ubcf4\uc870 \uc6d0\uaca9 \uc2e4\ub4dc \ubd80\uc2a4\ud130",
+          "ru": "Medium Ancillary Remote Shield Booster",
+          "zh": "\u4e2d\u578b\u8f85\u52a9\u8fdc\u7a0b\u62a4\u76fe\u56de\u5145\u589e\u91cf\u5668"
+        },
+        "packagedVolume": 10.0,
+        "portionSize": 1,
+        "published": true,
+        "techLevel": 1,
+        "volume": 10.0
+      },
+      "dogma": {
+        "_key": 41481,
+        "dogmaAttributes": [
+          {
+            "attributeID": 6,
+            "value": 700.0
+          },
+          {
+            "attributeID": 9,
+            "value": 40.0
+          },
+          {
+            "attributeID": 30,
+            "value": 52.0
+          },
+          {
+            "attributeID": 50,
+            "value": 50.0
+          },
+          {
+            "attributeID": 54,
+            "value": 5000.0
+          },
+          {
+            "attributeID": 56,
+            "value": 1.0
+          },
+          {
+            "attributeID": 68,
+            "value": 475.0
+          },
+          {
+            "attributeID": 73,
+            "value": 8000.0
+          },
+          {
+            "attributeID": 128,
+            "value": 1.0
+          },
+          {
+            "attributeID": 182,
+            "value": 3422.0
+          },
+          {
+            "attributeID": 277,
+            "value": 1.0
+          },
+          {
+            "attributeID": 422,
+            "value": 1.0
+          },
+          {
+            "attributeID": 604,
+            "value": 87.0
+          },
+          {
+            "attributeID": 633,
+            "value": 1.0
+          },
+          {
+            "attributeID": 1180,
+            "value": 0.01
+          },
+          {
+            "attributeID": 1206,
+            "value": -15.0
+          },
+          {
+            "attributeID": 1211,
+            "value": 2.8
+          },
+          {
+            "attributeID": 1212,
+            "value": 1.0
+          },
+          {
+            "attributeID": 1231,
+            "value": 10.0
+          },
+          {
+            "attributeID": 1544,
+            "value": 1.0
+          },
+          {
+            "attributeID": 1795,
+            "value": 60000.0
+          },
+          {
+            "attributeID": 2044,
+            "value": 7500.0
+          },
+          {
+            "attributeID": 2138,
+            "value": 2116.0
+          },
+          {
+            "attributeID": 2691,
+            "value": 1.0
+          }
+        ],
+        "dogmaEffects": [
+          {
+            "effectID": 12,
+            "isDefault": false
+          },
+          {
+            "effectID": 16,
+            "isDefault": false
+          },
+          {
+            "effectID": 3201,
+            "isDefault": false
+          },
+          {
+            "effectID": 6652,
+            "isDefault": true
+          },
+          {
+            "effectID": 6953,
+            "isDefault": false
+          }
+        ]
+      }
+    },
+    "41482": {
+      "type": {
+        "_key": 41482,
+        "basePrice": 31244.0,
+        "capacity": 42.0,
+        "description": {
+          "de": "\u00dcbertr\u00e4gt die Schildenergie hin\u00fcber auf das Zielschiff, um dessen Verteidigung zu verst\u00e4rken. Das Modul nutzt Cap Booster Ladungen und wird den schiffseigenen Energiespeicher verbrauchen, nachdem die Ladungen zur Neige gegangen sind. Wenn Sie das Modul deaktivieren, w\u00e4hrend keine Cap Booster geladen sind, werden Cap Booster aus dem Laderaum nachgeladen, sofern welche vorhanden sind.\n\n\n\nHinweis: Kann Cap Booster 150 und 200 als Treibstoff verwenden. Die Nachladezeit betr\u00e4gt 60 Sekunden. Inferno-Modul-Prototyp.",
+          "en": "Transfers shield power over to the target ship, aiding in its defense. The module takes Cap Booster charges and will start consuming the ship's capacitor upon the charges running out. Deactivating the module while it has no cap boosters loaded starts reloading, if there are cap boosters available in cargo hold.\n\nNote: Can use Cap Booster 150 and 200 as fuel. Reloading time is 60 seconds. Prototype Inferno Module.",
+          "es": "Transfiere potencia del escudo a la nave objetivo, contribuyendo as\u00ed a su defensa. Cuando el m\u00f3dulo reciba cargas del potenciador de condensador, empezar\u00e1 a consumir el condensador de la nave despu\u00e9s de agotar las cargas. Si hay potenciadores de condensador en la bodega, la recarga se inicia cuando se desactiva el m\u00f3dulo y no hay potenciadores de condensador cargados.\n\nAviso: Puede usar los potenciadores de condensador 150 y 200 como combustible. El tiempo de recarga es de 60\u00a0segundos. Prototipo de m\u00f3dulo Inferno.",
+          "fr": "Transf\u00e8re de l'\u00e9nergie de bouclier vers le vaisseau cible, l'aidant ainsi \u00e0 se d\u00e9fendre. Ce module consomme des charges de capaciteur jusqu'\u00e0 \u00e9puisement de la r\u00e9serve, puis reconnecte directement ses circuits d'alimentation au capaciteur du vaisseau. Toute d\u00e9sactivation du module \u00e0 vide entra\u00eene son rechargement automatique avec les charges de capaciteur disponibles en soute.\n\n\n\nRemarque\u00a0: consomme des charges de capaciteur\u00a0150 et 200 en guise de combustible. Le temps de recharge est de 60\u00a0secondes. Prototype de module inferno.",
+          "ja": "\u30b7\u30fc\u30eb\u30c9\u30d1\u30ef\u30fc\u3092\u8ee2\u9001\u3057\u3001\u76ee\u6a19\u306e\u8266\u306e\u9632\u5fa1\u529b\u3092\u9ad8\u3081\u308b\u3002\u3053\u306e\u30e2\u30b8\u30e5\u30fc\u30eb\u306f\u30ad\u30e3\u30d1\u30b7\u30bf\u30d6\u30fc\u30b9\u30bf\u30fc\u30c1\u30e3\u30fc\u30b8\u3092\u4f7f\u7528\u3057\u3001\u30c1\u30e3\u30fc\u30b8\u304c\u5207\u308c\u308b\u3068\u8266\u8239\u306e\u30ad\u30e3\u30d1\u30b7\u30bf\u3092\u6d88\u8cbb\u3059\u308b\u3002\u88c5\u586b\u6e08\u306e\u30ad\u30e3\u30d1\u30b7\u30bf\u30d6\u30fc\u30b9\u30bf\u30fc\u304c\u5207\u308c\u305f\u306e\u3061\u306b\u30e2\u30b8\u30e5\u30fc\u30eb\u3092\u89e3\u9664\u3059\u308b\u3068\u3001\u30ab\u30fc\u30b4\u30db\u30fc\u30eb\u30c9\u306b\u4f7f\u7528\u53ef\u80fd\u306a\u30ad\u30e3\u30d1\u30b7\u30bf\u30d6\u30fc\u30b9\u30bf\u30fc\u304c\u3042\u308b\u5834\u5408\u3001\u518d\u88c5\u586b\u304c\u958b\u59cb\u3055\u308c\u308b\u3002\u6ce8\uff1a \u30ad\u30e3\u30d1\u30b7\u30bf\u30d6\u30fc\u30b9\u30bf\u30fc150\u3001200\u3092\u71c3\u6599\u3068\u3057\u3066\u4f7f\u7528\u53ef\u80fd\u3002\u518d\u88c5\u586b\u306e\u6240\u8981\u6642\u9593\u306f60\u79d2\u3002\u30d7\u30ed\u30c8\u30bf\u30a4\u30d7\u30a4\u30f3\u30d5\u30a7\u30eb\u30ce\u30e2\u30b8\u30e5\u30fc\u30eb\u3002",
+          "ko": "\ub300\uc0c1 \ud568\uc120\uc5d0 \uc2e4\ub4dc \uc5d0\ub108\uc9c0\ub97c \uc804\uc1a1\ud569\ub2c8\ub2e4. \ud574\ub2f9 \ubaa8\ub4c8\uc740 \uce90\ud328\uc2dc\ud130 \ubd80\uc2a4\ud130\ub97c \uc18c\uc9c4\ud55c \ud6c4 \ud568\uc120\uc758 \uce90\ud328\uc2dc\ud130\ub97c \uc0ac\uc6a9\ud569\ub2c8\ub2e4. \uce90\ud328\uc2dc\ud130 \ubd80\uc2a4\ud130\uac00 \uc7a5\uc804\ub418\uc9c0 \uc54a\uc740 \uc0c1\ud0dc\uc5d0\uc11c \ubaa8\ub4c8\uc744 \ube44\ud65c\uc131\ud654\ud560 \uc2dc \uc790\ub3d9\uc73c\ub85c \ud654\ubb3c\uc2e4\uc5d0 \uc801\uc7ac\ub418\uc5b4\uc788\ub294 \ubd80\uc2a4\ud130\uac00 \uc7a5\ucc29\ub429\ub2c8\ub2e4. <br><br>\ucc38\uace0: \uce90\ud328\uc2dc\ud130 \ubd80\uc2a4\ud130 150 \ub610\ub294 200\uc744 \uc7a5\ucc29\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4. \uc7ac\uc7a5\uc804 \uc2dc\uac04\uc740 60\ucd08\uc785\ub2c8\ub2e4. \ud504\ub85c\ud1a0\ud0c0\uc785 \uc778\ud398\ub974\ub178 \ubaa8\ub4c8\uc785\ub2c8\ub2e4.",
+          "ru": "\u0414\u0438\u0441\u0442\u0430\u043d\u0446\u0438\u043e\u043d\u043d\u043e \u043f\u0435\u0440\u0435\u0434\u0430\u0451\u0442 \u044d\u043d\u0435\u0440\u0433\u0438\u044e \u0441\u0438\u043b\u043e\u0432\u044b\u043c \u043f\u043e\u043b\u044f\u043c \u043a\u043e\u0440\u0430\u0431\u043b\u044f-\u0446\u0435\u043b\u0438, \u0442\u0435\u043c \u0441\u0430\u043c\u044b\u043c \u043f\u043e\u0432\u044b\u0448\u0430\u044f \u0435\u0433\u043e \u0437\u0430\u0449\u0438\u0442\u0443. \u0414\u043b\u044f \u043d\u0430\u043a\u0430\u0447\u043a\u0438 \u0441\u0438\u043b\u043e\u0432\u044b\u0445 \u043f\u043e\u043b\u0435\u0439 \u044d\u0442\u043e\u0442 \u043c\u043e\u0434\u0443\u043b\u044c \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u0435\u0442 \u0437\u0430\u0440\u044f\u0434\u044b \u0434\u043b\u044f \u043f\u043e\u0434\u043a\u0430\u0447\u043a\u0438 \u043d\u0430\u043a\u043e\u043f\u0438\u0442\u0435\u043b\u044f \u043a\u043e\u0440\u0430\u0431\u043b\u044f, \u0430 \u043f\u043e\u0441\u043b\u0435 \u0438\u0441\u0442\u043e\u0449\u0435\u043d\u0438\u044f \u0437\u0430\u0440\u044f\u0434\u043e\u0432 \u0431\u0443\u0434\u0435\u0442 \u0447\u0435\u0440\u043f\u0430\u0442\u044c \u044d\u043d\u0435\u0440\u0433\u0438\u044e \u043d\u0435\u043f\u043e\u0441\u0440\u0435\u0434\u0441\u0442\u0432\u0435\u043d\u043d\u043e \u0438\u0437 \u043d\u0430\u043a\u043e\u043f\u0438\u0442\u0435\u043b\u044f. \u0415\u0441\u043b\u0438 \u0432 \u0433\u0440\u0443\u0437\u043e\u0432\u043e\u043c \u043e\u0442\u0441\u0435\u043a\u0435 \u0438\u043c\u0435\u044e\u0442\u0441\u044f \u0437\u0430\u0440\u044f\u0434\u044b \u0434\u043b\u044f \u043f\u043e\u0434\u043a\u0430\u0447\u043a\u0438, \u0430 \u0432 \u0434\u0430\u043d\u043d\u044b\u0439 \u043c\u043e\u0434\u0443\u043b\u044c \u0437\u0430\u0440\u044f\u0434\u044b \u043d\u0435 \u0443\u0441\u0442\u0430\u043d\u043e\u0432\u043b\u0435\u043d\u044b, \u0442\u043e \u043f\u0440\u0438 \u0434\u0435\u0430\u043a\u0442\u0438\u0432\u0430\u0446\u0438\u0438 \u043c\u043e\u0434\u0443\u043b\u044f \u043d\u0430\u0447\u043d\u0435\u0442\u0441\u044f \u043f\u0440\u043e\u0446\u0435\u0441\u0441 \u0435\u0433\u043e \u043f\u0435\u0440\u0435\u0437\u0430\u0440\u044f\u0434\u043a\u0438.\n\n\n\n\u041f\u0440\u0438\u043c\u0435\u0447\u0430\u043d\u0438\u0435: \u0432 \u043a\u0430\u0447\u0435\u0441\u0442\u0432\u0435 \u0442\u043e\u043f\u043b\u0438\u0432\u0430 \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u044e\u0442\u0441\u044f \u0437\u0430\u0440\u044f\u0434\u044b \u0441\u0438\u0441\u0442\u0435\u043c\u044b \u043f\u043e\u043f\u043e\u043b\u043d\u0435\u043d\u0438\u044f \u043d\u0430\u043a\u043e\u043f\u0438\u0442\u0435\u043b\u044f Cap Booster 150 \u0438 Cap Booster 200. \u041f\u0440\u043e\u0434\u043e\u043b\u0436\u0438\u0442\u0435\u043b\u044c\u043d\u043e\u0441\u0442\u044c \u043f\u0440\u043e\u0446\u0435\u0434\u0443\u0440\u044b \u0437\u0430\u0433\u0440\u0443\u0437\u043a\u0438 \u043d\u0430\u043d\u043e\u043f\u0430\u0441\u0442\u044b \u2014 60 \u0441\u0435\u043a\u0443\u043d\u0434. \u041c\u043e\u0434\u0443\u043b\u044c-\u043f\u0440\u043e\u0442\u043e\u0442\u0438\u043f \u043a\u0430\u0442\u0435\u0433\u043e\u0440\u0438\u0438 \u00ab\u0418\u043d\u0444\u0435\u0440\u043d\u043e\u00bb.",
+          "zh": "\u5c06\u62a4\u76fe\u7684\u80fd\u91cf\u4f20\u8f93\u5230\u76ee\u6807\u8230\u8239\u4e0a\uff0c\u5e2e\u52a9\u5176\u8fdb\u884c\u9632\u5fa1\u3002\u8fd9\u4e2a\u88c5\u5907\u4f7f\u7528\u7535\u5bb9\u6ce8\u7535\u5668\u88c5\u6599\uff0c\u5728\u88c5\u6599\u7528\u5149\u540e\u5c06\u5f00\u59cb\u6d88\u8017\u8230\u8239\u7684\u7535\u5bb9\u91cf\u3002\u5f53\u7535\u5bb9\u6ce8\u7535\u5668\u88c5\u6599\u7528\u5149\u540e\uff0c\u5982\u679c\u5c06\u8fd9\u4e2a\u88c5\u5907\u505c\u7528\uff0c\u5b83\u5c06\u4f1a\u91cd\u65b0\u88c5\u8f7d\uff0c\u524d\u63d0\u662f\u4f60\u7684\u8d27\u67dc\u8231\u4e2d\u6709\u7535\u5bb9\u6ce8\u7535\u5668\u88c5\u6599\u3002\n\n\n\n\u6ce8\uff1a\u53ef\u4ee5\u4f7f\u7528\u7535\u5bb9\u6ce8\u7535\u5668\u88c5\u6599150\u548c200\u3002\u91cd\u65b0\u88c5\u586b\u65f6\u95f4\u4e3a60\u79d2\u3002\u539f\u578b\u70bc\u72f1\u88c5\u5907\u3002"
+        },
+        "groupID": 1697,
+        "iconID": 86,
+        "isRepackable": true,
+        "marketGroupID": 601,
+        "metaLevel": 1,
+        "name": {
+          "de": "Large Ancillary Remote Shield Booster",
+          "en": "Large Ancillary Remote Shield Booster",
+          "es": "Potenciador de escudo remoto auxiliar grande",
+          "fr": "Booster de bouclier \u00e0 distance annexe  L",
+          "ja": "\u5927\u578b\u88dc\u52a9\u30ea\u30e2\u30fc\u30c8\u30b7\u30fc\u30eb\u30c9\u30d6\u30fc\u30b9\u30bf\u30fc",
+          "ko": "\ub300\ud615 \ubcf4\uc870 \uc6d0\uaca9 \uc2e4\ub4dc \ubd80\uc2a4\ud130",
+          "ru": "Large Ancillary Remote Shield Booster",
+          "zh": "\u5927\u578b\u8f85\u52a9\u62a4\u76fe\u8fdc\u7a0b\u56de\u5145\u589e\u91cf\u5668"
+        },
+        "packagedVolume": 25.0,
+        "portionSize": 1,
+        "published": true,
+        "techLevel": 1,
+        "volume": 25.0
+      },
+      "dogma": {
+        "_key": 41482,
+        "dogmaAttributes": [
+          {
+            "attributeID": 6,
+            "value": 1475.0
+          },
+          {
+            "attributeID": 9,
+            "value": 40.0
+          },
+          {
+            "attributeID": 30,
+            "value": 208.0
+          },
+          {
+            "attributeID": 50,
+            "value": 112.0
+          },
+          {
+            "attributeID": 54,
+            "value": 6700.0
+          },
+          {
+            "attributeID": 56,
+            "value": 1.0
+          },
+          {
+            "attributeID": 68,
+            "value": 950.0
+          },
+          {
+            "attributeID": 73,
+            "value": 8000.0
+          },
+          {
+            "attributeID": 128,
+            "value": 2.0
+          },
+          {
+            "attributeID": 182,
+            "value": 3422.0
+          },
+          {
+            "attributeID": 277,
+            "value": 1.0
+          },
+          {
+            "attributeID": 422,
+            "value": 1.0
+          },
+          {
+            "attributeID": 604,
+            "value": 87.0
+          },
+          {
+            "attributeID": 633,
+            "value": 1.0
+          },
+          {
+            "attributeID": 1180,
+            "value": 0.01
+          },
+          {
+            "attributeID": 1206,
+            "value": -15.0
+          },
+          {
+            "attributeID": 1211,
+            "value": 2.8
+          },
+          {
+            "attributeID": 1212,
+            "value": 1.0
+          },
+          {
+            "attributeID": 1231,
+            "value": 10.0
+          },
+          {
+            "attributeID": 1544,
+            "value": 1.0
+          },
+          {
+            "attributeID": 1795,
+            "value": 60000.0
+          },
+          {
+            "attributeID": 2044,
+            "value": 10000.0
+          },
+          {
+            "attributeID": 2138,
+            "value": 2116.0
+          }
+        ],
+        "dogmaEffects": [
+          {
+            "effectID": 12,
+            "isDefault": false
+          },
+          {
+            "effectID": 16,
+            "isDefault": false
+          },
+          {
+            "effectID": 3201,
+            "isDefault": false
+          },
+          {
+            "effectID": 6652,
+            "isDefault": true
+          }
+        ]
+      }
+    },
+    "41483": {
+      "type": {
+        "_key": 41483,
+        "basePrice": 24659510.0,
+        "capacity": 900.0,
+        "description": {
+          "de": "\u00dcbertr\u00e4gt die Schildenergie hin\u00fcber auf das Zielschiff, um dessen Verteidigung zu verst\u00e4rken. Das Modul nutzt Cap Booster Ladungen und wird den schiffseigenen Energiespeicher verbrauchen, nachdem die Ladungen zur Neige gegangen sind. Wenn Sie das Modul deaktivieren, w\u00e4hrend keine Cap Booster geladen sind, werden Cap Booster aus dem Laderaum nachgeladen, sofern welche vorhanden sind.\n\n\n\nHinweis: Kann Cap Booster 3200 als Treibstoff verwenden. Die Nachladezeit betr\u00e4gt 60 Sekunden. Inferno-Modul-Prototyp. Kann nur in Schiffe der Capital-Klasse eingebaut werden.",
+          "en": "Transfers shield power over to the target ship, aiding in its defense. The module takes Cap Booster charges and will start consuming the ship's capacitor upon the charges running out. Deactivating the module while it has no cap boosters loaded starts reloading, if there are cap boosters available in cargo hold.\n\nNote: Can use Cap Booster 3200 as fuel. Reloading time is 60 seconds. Prototype Inferno Module. May only be fitted to capital class ships.",
+          "es": "Transfiere potencia del escudo a la nave objetivo, contribuyendo as\u00ed a su defensa. Cuando el m\u00f3dulo reciba cargas del potenciador de condensador, empezar\u00e1 a consumir el condensador de la nave despu\u00e9s de agotar las cargas. Si hay potenciadores de condensador en la bodega, la recarga se inicia cuando se desactiva el m\u00f3dulo cuando no hay potenciadores de condensador cargados.\n\nAviso: Puede usar un potenciador de condensador\u00a03200 como combustible. El tiempo de recarga es de 60\u00a0segundos. Prototipo de m\u00f3dulo Inferno. Solo se puede equipar en naves capitales.",
+          "fr": "Ce module transf\u00e8re de l'\u00e9nergie de bouclier vers le vaisseau cible afin de fortifier ses d\u00e9fenses. Ce module consomme des charges de capaciteur jusqu'\u00e0 \u00e9puisement de la r\u00e9serve, puis reconnecte directement ses circuits d'alimentation au capaciteur du vaisseau. Toute d\u00e9sactivation du module \u00e0 vide entra\u00eene son rechargement automatique avec les charges de capaciteur disponibles en soute.\n\n\n\nRemarque : consomme des charges de capaciteur 3200 en guise de combustible. Le temps de recharge est de 60 secondes. Prototype de module inferno. Remarque : r\u00e9serv\u00e9 aux vaisseaux de classe capital.",
+          "ja": "\u30b7\u30fc\u30eb\u30c9\u30d1\u30ef\u30fc\u3092\u8ee2\u9001\u3057\u3001\u76ee\u6a19\u306e\u8266\u306e\u9632\u5fa1\u529b\u3092\u9ad8\u3081\u308b\u3002\u3053\u306e\u30e2\u30b8\u30e5\u30fc\u30eb\u306f\u30ad\u30e3\u30d1\u30b7\u30bf\u30d6\u30fc\u30b9\u30bf\u30fc\u30c1\u30e3\u30fc\u30b8\u3092\u4f7f\u7528\u3057\u3001\u30c1\u30e3\u30fc\u30b8\u304c\u5207\u308c\u308b\u3068\u8266\u8239\u306e\u30ad\u30e3\u30d1\u30b7\u30bf\u3092\u6d88\u8cbb\u3059\u308b\u3002\u88c5\u586b\u6e08\u306e\u30ad\u30e3\u30d1\u30b7\u30bf\u30d6\u30fc\u30b9\u30bf\u30fc\u304c\u5207\u308c\u305f\u306e\u3061\u306b\u30e2\u30b8\u30e5\u30fc\u30eb\u3092\u89e3\u9664\u3059\u308b\u3068\u3001\u30ab\u30fc\u30b4\u30db\u30fc\u30eb\u30c9\u306b\u4f7f\u7528\u53ef\u80fd\u306a\u30ad\u30e3\u30d1\u30b7\u30bf\u30d6\u30fc\u30b9\u30bf\u30fc\u304c\u3042\u308b\u5834\u5408\u3001\u518d\u88c5\u586b\u304c\u958b\u59cb\u3055\u308c\u308b\u3002\u6ce8\uff1a \u30ad\u30e3\u30d1\u30b7\u30bf\u30d6\u30fc\u30b9\u30bf\u30fc3200\u3092\u71c3\u6599\u3068\u3057\u3066\u4f7f\u7528\u53ef\u80fd\u3002\u518d\u88c5\u586b\u306e\u6240\u8981\u6642\u9593\u306f60\u79d2\u3002\u30d7\u30ed\u30c8\u30bf\u30a4\u30d7\u30a4\u30f3\u30d5\u30a7\u30eb\u30ce\u30e2\u30b8\u30e5\u30fc\u30eb\u3002\u6bcd\u8266\u7d1a\u306e\u8266\u8239\u306b\u306e\u307f\u88c5\u7740\u53ef\u80fd\u3002",
+          "ko": "\ub300\uc0c1 \ud568\uc120\uc5d0 \uc2e4\ub4dc \uc5d0\ub108\uc9c0\ub97c \uc804\uc1a1\ud569\ub2c8\ub2e4. \ud574\ub2f9 \ubaa8\ub4c8\uc740 \uce90\ud328\uc2dc\ud130 \ubd80\uc2a4\ud130\ub97c \uc18c\uc9c4\ud55c \ud6c4 \ud568\uc120\uc758 \uce90\ud328\uc2dc\ud130\ub97c \uc0ac\uc6a9\ud569\ub2c8\ub2e4. \uce90\ud328\uc2dc\ud130 \ubd80\uc2a4\ud130\uac00 \uc7a5\uc804\ub418\uc9c0 \uc54a\uc740 \uc0c1\ud0dc\uc5d0\uc11c \ubaa8\ub4c8\uc744 \ube44\ud65c\uc131\ud654\ud560 \uc2dc \uc790\ub3d9\uc73c\ub85c \ud654\ubb3c\uc2e4\uc5d0 \uc801\uc7ac\ub418\uc5b4\uc788\ub294 \ubd80\uc2a4\ud130\uac00 \uc7a5\ucc29\ub429\ub2c8\ub2e4. <br><br>\ucc38\uace0: \uce90\ud328\uc2dc\ud130 \ubd80\uc2a4\ud130 3200\ub97c \uc7a5\ucc29\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4. \uc7ac\uc7a5\uc804 \uc2dc\uac04\uc740 60\ucd08\uc785\ub2c8\ub2e4. \ud504\ub85c\ud1a0\ud0c0\uc785 \uc778\ud398\ub974\ub178 \ubaa8\ub4c8\uc785\ub2c8\ub2e4. \uce90\ud53c\ud0c8\uae09 \ud568\uc120\uc5d0\ub9cc \uc7a5\ucc29\uc774 \uac00\ub2a5\ud569\ub2c8\ub2e4.",
+          "ru": "\u0414\u0438\u0441\u0442\u0430\u043d\u0446\u0438\u043e\u043d\u043d\u043e \u043f\u0435\u0440\u0435\u0434\u0430\u0451\u0442 \u044d\u043d\u0435\u0440\u0433\u0438\u044e \u0441\u0438\u043b\u043e\u0432\u044b\u043c \u043f\u043e\u043b\u044f\u043c \u043a\u043e\u0440\u0430\u0431\u043b\u044f-\u0446\u0435\u043b\u0438, \u0442\u0435\u043c \u0441\u0430\u043c\u044b\u043c \u043f\u043e\u0432\u044b\u0448\u0430\u044f \u0435\u0433\u043e \u0437\u0430\u0449\u0438\u0442\u0443. \u0414\u043b\u044f \u043d\u0430\u043a\u0430\u0447\u043a\u0438 \u0441\u0438\u043b\u043e\u0432\u044b\u0445 \u043f\u043e\u043b\u0435\u0439 \u044d\u0442\u043e\u0442 \u043c\u043e\u0434\u0443\u043b\u044c \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u0435\u0442 \u0437\u0430\u0440\u044f\u0434\u044b \u0434\u043b\u044f \u043f\u043e\u0434\u043a\u0430\u0447\u043a\u0438 \u043d\u0430\u043a\u043e\u043f\u0438\u0442\u0435\u043b\u044f \u043a\u043e\u0440\u0430\u0431\u043b\u044f, \u0430 \u043f\u043e\u0441\u043b\u0435 \u0438\u0441\u0442\u043e\u0449\u0435\u043d\u0438\u044f \u0437\u0430\u0440\u044f\u0434\u043e\u0432 \u0431\u0443\u0434\u0435\u0442 \u0447\u0435\u0440\u043f\u0430\u0442\u044c \u044d\u043d\u0435\u0440\u0433\u0438\u044e \u043d\u0435\u043f\u043e\u0441\u0440\u0435\u0434\u0441\u0442\u0432\u0435\u043d\u043d\u043e \u0438\u0437 \u043d\u0430\u043a\u043e\u043f\u0438\u0442\u0435\u043b\u044f. \u0415\u0441\u043b\u0438 \u0432 \u0433\u0440\u0443\u0437\u043e\u0432\u043e\u043c \u043e\u0442\u0441\u0435\u043a\u0435 \u0438\u043c\u0435\u044e\u0442\u0441\u044f \u0437\u0430\u0440\u044f\u0434\u044b \u0434\u043b\u044f \u043f\u043e\u0434\u043a\u0430\u0447\u043a\u0438, \u0430 \u0432 \u0434\u0430\u043d\u043d\u044b\u0439 \u043c\u043e\u0434\u0443\u043b\u044c \u0437\u0430\u0440\u044f\u0434\u044b \u043d\u0435 \u0443\u0441\u0442\u0430\u043d\u043e\u0432\u043b\u0435\u043d\u044b, \u0442\u043e \u043f\u0440\u0438 \u0434\u0435\u0430\u043a\u0442\u0438\u0432\u0430\u0446\u0438\u0438 \u043c\u043e\u0434\u0443\u043b\u044f \u043d\u0430\u0447\u043d\u0435\u0442\u0441\u044f \u043f\u0440\u043e\u0446\u0435\u0441\u0441 \u0435\u0433\u043e \u043f\u0435\u0440\u0435\u0437\u0430\u0440\u044f\u0434\u043a\u0438.\n\n\n\n\u041f\u0440\u0438\u043c\u0435\u0447\u0430\u043d\u0438\u0435: \u0432 \u043a\u0430\u0447\u0435\u0441\u0442\u0432\u0435 \u0442\u043e\u043f\u043b\u0438\u0432\u0430 \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u044e\u0442\u0441\u044f \u0437\u0430\u0440\u044f\u0434\u044b \u0441\u0438\u0441\u0442\u0435\u043c\u044b \u043f\u043e\u043f\u043e\u043b\u043d\u0435\u043d\u0438\u044f \u043d\u0430\u043a\u043e\u043f\u0438\u0442\u0435\u043b\u044f Cap Booster 3200. \u041f\u0440\u043e\u0434\u043e\u043b\u0436\u0438\u0442\u0435\u043b\u044c\u043d\u043e\u0441\u0442\u044c \u043f\u0440\u043e\u0446\u0435\u0434\u0443\u0440\u044b \u0437\u0430\u0433\u0440\u0443\u0437\u043a\u0438 \u043d\u0430\u043d\u043e\u043f\u0430\u0441\u0442\u044b \u2014 60 \u0441\u0435\u043a\u0443\u043d\u0434. \u041c\u043e\u0434\u0443\u043b\u044c-\u043f\u0440\u043e\u0442\u043e\u0442\u0438\u043f \u043a\u0430\u0442\u0435\u0433\u043e\u0440\u0438\u0438 \u00ab\u0418\u043d\u0444\u0435\u0440\u043d\u043e\u00bb. \u0412\u043d\u0438\u043c\u0430\u043d\u0438\u0435! \u042d\u0442\u0438\u043c \u043c\u043e\u0434\u0443\u043b\u0435\u043c \u043c\u043e\u0433\u0443\u0442 \u043e\u0441\u043d\u0430\u0449\u0430\u0442\u044c\u0441\u044f \u0438\u0441\u043a\u043b\u044e\u0447\u0438\u0442\u0435\u043b\u044c\u043d\u043e \u043a\u043e\u0440\u0430\u0431\u043b\u0438 \u0431\u043e\u043b\u044c\u0448\u043e\u0433\u043e \u0442\u043e\u043d\u043d\u0430\u0436\u0430.",
+          "zh": "\u5c06\u62a4\u76fe\u7684\u80fd\u91cf\u4f20\u8f93\u5230\u76ee\u6807\u8230\u8239\u4e0a\uff0c\u5e2e\u52a9\u5176\u8fdb\u884c\u9632\u5fa1\u3002\u8fd9\u4e2a\u88c5\u5907\u4f7f\u7528\u7535\u5bb9\u6ce8\u7535\u5668\u88c5\u6599\uff0c\u5728\u88c5\u6599\u7528\u5149\u540e\u5c06\u5f00\u59cb\u6d88\u8017\u8230\u8239\u7684\u7535\u5bb9\u91cf\u3002\u5f53\u7535\u5bb9\u6ce8\u7535\u5668\u88c5\u6599\u7528\u5149\u540e\uff0c\u5982\u679c\u5c06\u8fd9\u4e2a\u88c5\u5907\u505c\u7528\uff0c\u5b83\u5c06\u4f1a\u91cd\u65b0\u88c5\u8f7d\uff0c\u524d\u63d0\u662f\u4f60\u7684\u8d27\u67dc\u8231\u4e2d\u6709\u7535\u5bb9\u6ce8\u7535\u5668\u88c5\u6599\u3002\n\n\n\n\u6ce8\uff1a\u53ef\u4ee5\u4f7f\u7528\u7535\u5bb9\u6ce8\u7535\u5668\u88c5\u65993200\u3002\u91cd\u65b0\u88c5\u586b\u65f6\u95f4\u4e3a60\u79d2\u3002\u539f\u578b\u70bc\u72f1\u88c5\u5907\u3002\u53ea\u80fd\u7528\u4e8e\u65d7\u8230\u7ea7\u8230\u8239\u3002"
+        },
+        "groupID": 1697,
+        "iconID": 86,
+        "isRepackable": true,
+        "marketGroupID": 600,
+        "metaLevel": 1,
+        "name": {
+          "de": "Capital Ancillary Remote Shield Booster",
+          "en": "Capital Ancillary Remote Shield Booster",
+          "es": "Potenciador de escudo remoto auxiliar capital",
+          "fr": "Booster de bouclier \u00e0 distance annexe capital",
+          "ja": "\u30ad\u30e3\u30d4\u30bf\u30eb\u88dc\u52a9\u30ea\u30e2\u30fc\u30c8\u30b7\u30fc\u30eb\u30c9\u30d6\u30fc\u30b9\u30bf\u30fc",
+          "ko": "\uce90\ud53c\ud0c8 \ubcf4\uc870 \uc6d0\uaca9 \uc2e4\ub4dc \ubd80\uc2a4\ud130",
+          "ru": "Capital Ancillary Remote Shield Booster",
+          "zh": "\u65d7\u8230\u7ea7\u8f85\u52a9\u8fdc\u7a0b\u62a4\u76fe\u56de\u5145\u589e\u91cf\u5668"
+        },
+        "packagedVolume": 1000.0,
+        "portionSize": 1,
+        "published": true,
+        "raceID": 4,
+        "techLevel": 1,
+        "volume": 4000.0
+      },
+      "dogma": {
+        "_key": 41483,
+        "dogmaAttributes": [
+          {
+            "attributeID": 6,
+            "value": 7200.0
+          },
+          {
+            "attributeID": 9,
+            "value": 40.0
+          },
+          {
+            "attributeID": 30,
+            "value": 97500.0
+          },
+          {
+            "attributeID": 50,
+            "value": 112.0
+          },
+          {
+            "attributeID": 54,
+            "value": 9000.0
+          },
+          {
+            "attributeID": 56,
+            "value": 1.0
+          },
+          {
+            "attributeID": 68,
+            "value": 1700.0
+          },
+          {
+            "attributeID": 73,
+            "value": 16000.0
+          },
+          {
+            "attributeID": 128,
+            "value": 4.0
+          },
+          {
+            "attributeID": 182,
+            "value": 24571.0
+          },
+          {
+            "attributeID": 277,
+            "value": 1.0
+          },
+          {
+            "attributeID": 422,
+            "value": 1.0
+          },
+          {
+            "attributeID": 604,
+            "value": 87.0
+          },
+          {
+            "attributeID": 633,
+            "value": 1.0
+          },
+          {
+            "attributeID": 1180,
+            "value": 0.01
+          },
+          {
+            "attributeID": 1206,
+            "value": -15.0
+          },
+          {
+            "attributeID": 1211,
+            "value": 2.8
+          },
+          {
+            "attributeID": 1212,
+            "value": 1.0
+          },
+          {
+            "attributeID": 1231,
+            "value": 10.0
+          },
+          {
+            "attributeID": 1544,
+            "value": 1.0
+          },
+          {
+            "attributeID": 1795,
+            "value": 60000.0
+          },
+          {
+            "attributeID": 2044,
+            "value": 12000.0
+          },
+          {
+            "attributeID": 2138,
+            "value": 2116.0
+          }
+        ],
+        "dogmaEffects": [
+          {
+            "effectID": 12,
+            "isDefault": false
+          },
+          {
+            "effectID": 16,
+            "isDefault": false
+          },
+          {
+            "effectID": 3201,
+            "isDefault": false
+          },
+          {
+            "effectID": 6652,
+            "isDefault": true
+          }
+        ]
+      }
+    }
+  },
+  "mutationMappings": [],
+  "independentGroupModifiers": {
+    "2134": {
+      "_key": 2134,
+      "disallowAutoRepeat": false,
+      "effectCategoryID": 0,
+      "electronicChance": false,
+      "guid": "",
+      "iconID": 0,
+      "isAssistance": false,
+      "isOffensive": false,
+      "isWarpSafe": false,
+      "modifierInfo": [
+        {
+          "domain": "shipID",
+          "func": "LocationGroupModifier",
+          "groupID": 41,
+          "modifiedAttributeID": 54,
+          "modifyingAttributeID": 351,
+          "operation": 6
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationGroupModifier",
+          "groupID": 1697,
+          "modifiedAttributeID": 54,
+          "modifyingAttributeID": 351,
+          "operation": 6
+        }
+      ],
+      "name": "shieldTransporterMaxRangeBonus",
+      "propulsionChance": false,
+      "published": false,
+      "rangeChance": false
+    },
+    "6368": {
+      "_key": 6368,
+      "disallowAutoRepeat": false,
+      "effectCategoryID": 0,
+      "electronicChance": false,
+      "guid": "",
+      "iconID": 0,
+      "isAssistance": false,
+      "isOffensive": false,
+      "isWarpSafe": false,
+      "modifierInfo": [
+        {
+          "domain": "shipID",
+          "func": "LocationGroupModifier",
+          "groupID": 41,
+          "modifiedAttributeID": 2044,
+          "modifyingAttributeID": 349,
+          "operation": 6
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationGroupModifier",
+          "groupID": 1697,
+          "modifiedAttributeID": 2044,
+          "modifyingAttributeID": 349,
+          "operation": 6
+        }
+      ],
+      "name": "shieldTransporterFalloffBonus",
+      "propulsionChance": false,
+      "published": false,
+      "rangeChance": false
+    },
+    "6955": {
+      "_key": 6955,
+      "disallowAutoRepeat": false,
+      "effectCategoryID": 0,
+      "electronicChance": false,
+      "guid": "",
+      "iconID": 0,
+      "isAssistance": false,
+      "isOffensive": false,
+      "isWarpSafe": false,
+      "modifierInfo": [
+        {
+          "domain": "shipID",
+          "func": "LocationGroupModifier",
+          "groupID": 41,
+          "modifiedAttributeID": 2044,
+          "modifyingAttributeID": 2693,
+          "operation": 6
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationGroupModifier",
+          "groupID": 1697,
+          "modifiedAttributeID": 2044,
+          "modifyingAttributeID": 2693,
+          "operation": 6
+        }
+      ],
+      "name": "subsystemRemoteShieldBoostFalloffBonus",
+      "propulsionChance": false,
+      "published": false,
+      "rangeChance": false
+    }
+  },
+  "chargeEffect": {
+    "_key": 804,
+    "disallowAutoRepeat": false,
+    "effectCategoryID": 0,
+    "electronicChance": false,
+    "guid": "",
+    "iconID": 0,
+    "isAssistance": false,
+    "isOffensive": false,
+    "isWarpSafe": false,
+    "modifierInfo": [
+      {
+        "domain": "otherID",
+        "func": "ItemModifier",
+        "modifiedAttributeID": 6,
+        "modifyingAttributeID": 317,
+        "operation": 6
+      }
+    ],
+    "name": "ammoInfluenceCapNeed",
+    "propulsionChance": false,
+    "published": false,
+    "rangeChance": false
+  },
+  "charges": {
+    "263": {
+      "type": {
+        "_key": 263,
+        "basePrice": 1000.0,
+        "description": {
+          "de": "Sorgt f\u00fcr eine schnelle Energieeinspritzung in den Energiespeicher. Gut f\u00fcr brenzlige Situationen!",
+          "en": "Provides a quick injection of power into your capacitor. Good for tight situations!",
+          "es": "Proporciona una r\u00e1pida inyecci\u00f3n de energ\u00eda en el condensador. \u00a1Genial para situaciones peliagudas!",
+          "fr": "Permet de faire b\u00e9n\u00e9ficier le capaciteur d'un surcro\u00eet de puissance temporaire. Cela peut s'av\u00e9rer tr\u00e8s utile dans des situations d\u00e9licates !",
+          "ja": "\u30ad\u30e3\u30d1\u30b7\u30bf\u3078\u6025\u901f\u306b\u30d1\u30ef\u30fc\u3092\u6ce8\u5165\u3002\u7dca\u8feb\u3059\u308b\u72b6\u6cc1\u4e0b\u3067\u5a01\u529b\u3092\u767a\u63ee\u3059\u308b\u3002",
+          "ko": "\uce90\ud328\uc2dc\ud130\uc5d0 \ucd94\uac00 \uc804\ub825\uc744 \uc8fc\uc785\ud569\ub2c8\ub2e4. \uc704\uae30\uc0c1\ud669\uc5d0\uc11c \uc8fc\uc785\ud558\uc2ed\uc2dc\uc624!",
+          "ru": "\u041e\u0431\u0435\u0441\u043f\u0435\u0447\u0438\u0432\u0430\u0435\u0442 \u0431\u044b\u0441\u0442\u0440\u043e\u0435 \u043f\u043e\u0432\u044b\u0448\u0435\u043d\u0438\u0435 \u043c\u043e\u0449\u043d\u043e\u0441\u0442\u0438 \u043a\u043e\u043d\u0434\u0435\u043d\u0441\u0430\u0442\u043e\u0440\u0430. \u041e\u0447\u0435\u043d\u044c \u043f\u043e\u043b\u0435\u0437\u0435\u043d \u0432 \u0442\u0440\u0443\u0434\u043d\u0443\u044e \u043c\u0438\u043d\u0443\u0442\u0443!",
+          "zh": "\u5411\u7535\u5bb9\u63d0\u4f9b\u5feb\u901f\u80fd\u91cf\u6ce8\u5165\u3002\u9002\u7528\u4e8e\u7d27\u6025\u60c5\u51b5\uff01"
+        },
+        "groupID": 87,
+        "iconID": 1033,
+        "marketGroupID": 139,
+        "mass": 2.5,
+        "metaGroupID": 1,
+        "name": {
+          "de": "Cap Booster 25",
+          "en": "Cap Booster 25",
+          "es": "Potenciador de condensador\u00a025",
+          "fr": "Charge de capaciteur 25",
+          "ja": "\u30ad\u30e3\u30c3\u30d7\u30d6\u30fc\u30b9\u30bf\u30fc25",
+          "ko": "\uce90\ud328\uc2dc\ud130 \ubd80\uc2a4\ud130 25",
+          "ru": "Cap Booster 25",
+          "zh": "\u7535\u5bb9\u6ce8\u7535\u5668\u88c5\u6599 25"
+        },
+        "packagedVolume": 1.0,
+        "portionSize": 10,
+        "published": true,
+        "volume": 1.0
+      },
+      "dogma": {
+        "_key": 263,
+        "dogmaAttributes": [
+          {
+            "attributeID": 67,
+            "value": 25.0
+          },
+          {
+            "attributeID": 137,
+            "value": 76.0
+          },
+          {
+            "attributeID": 317,
+            "value": -100.0
+          },
+          {
+            "attributeID": 602,
+            "value": 1156.0
+          }
+        ],
+        "dogmaEffects": [
+          {
+            "effectID": 804,
+            "isDefault": false
+          }
+        ]
+      }
+    },
+    "264": {
+      "type": {
+        "_key": 264,
+        "basePrice": 2500.0,
+        "description": {
+          "de": "Sorgt f\u00fcr eine schnelle Energieeinspritzung in den Energiespeicher. Gut f\u00fcr brenzlige Situationen!",
+          "en": "Provides a quick injection of power into your capacitor. Good for tight situations!",
+          "es": "Proporciona una r\u00e1pida inyecci\u00f3n de energ\u00eda en el condensador. \u00a1Genial para situaciones peliagudas!",
+          "fr": "Permet de faire b\u00e9n\u00e9ficier le capaciteur d'un surcro\u00eet de puissance temporaire. Cela peut s'av\u00e9rer tr\u00e8s utile dans des situations d\u00e9licates\u00a0!",
+          "ja": "\u30ad\u30e3\u30d1\u30b7\u30bf\u3078\u6025\u901f\u306b\u30d1\u30ef\u30fc\u3092\u6ce8\u5165\u3002\u7dca\u8feb\u3059\u308b\u72b6\u6cc1\u4e0b\u3067\u5a01\u529b\u3092\u767a\u63ee\u3059\u308b\u3002",
+          "ko": "\uce90\ud328\uc2dc\ud130\uc5d0 \ucd94\uac00 \uc804\ub825\uc744 \uc8fc\uc785\ud569\ub2c8\ub2e4. \uc704\uae30\uc0c1\ud669\uc5d0\uc11c \uc8fc\uc785\ud558\uc2ed\uc2dc\uc624!",
+          "ru": "\u041e\u0431\u0435\u0441\u043f\u0435\u0447\u0438\u0432\u0430\u0435\u0442 \u0431\u044b\u0441\u0442\u0440\u043e\u0435 \u043f\u043e\u0432\u044b\u0448\u0435\u043d\u0438\u0435 \u043c\u043e\u0449\u043d\u043e\u0441\u0442\u0438 \u043a\u043e\u043d\u0434\u0435\u043d\u0441\u0430\u0442\u043e\u0440\u0430. \u041e\u0447\u0435\u043d\u044c \u043f\u043e\u043b\u0435\u0437\u0435\u043d \u0432 \u0442\u0440\u0443\u0434\u043d\u0443\u044e \u043c\u0438\u043d\u0443\u0442\u0443!",
+          "zh": "\u5411\u7535\u5bb9\u63d0\u4f9b\u5feb\u901f\u80fd\u91cf\u6ce8\u5165\u3002\u9002\u7528\u4e8e\u7d27\u6025\u60c5\u51b5\uff01"
+        },
+        "groupID": 87,
+        "iconID": 1033,
+        "marketGroupID": 139,
+        "mass": 5.0,
+        "metaGroupID": 1,
+        "name": {
+          "de": "Cap Booster 50",
+          "en": "Cap Booster 50",
+          "es": "Potenciador de condensador\u00a050",
+          "fr": "Charge de capaciteur 50",
+          "ja": "\u30ad\u30e3\u30c3\u30d7\u30d6\u30fc\u30b9\u30bf\u30fc50",
+          "ko": "\uce90\ud328\uc2dc\ud130 \ubd80\uc2a4\ud130 50",
+          "ru": "Cap Booster 50",
+          "zh": "\u7535\u5bb9\u6ce8\u7535\u5668\u88c5\u6599 50"
+        },
+        "packagedVolume": 2.0,
+        "portionSize": 10,
+        "published": true,
+        "volume": 2.0
+      },
+      "dogma": {
+        "_key": 264,
+        "dogmaAttributes": [
+          {
+            "attributeID": 67,
+            "value": 50.0
+          },
+          {
+            "attributeID": 128,
+            "value": 1.0
+          },
+          {
+            "attributeID": 137,
+            "value": 76.0
+          },
+          {
+            "attributeID": 317,
+            "value": -100.0
+          },
+          {
+            "attributeID": 602,
+            "value": 1156.0
+          }
+        ],
+        "dogmaEffects": [
+          {
+            "effectID": 804,
+            "isDefault": false
+          }
+        ]
+      }
+    },
+    "11283": {
+      "type": {
+        "_key": 11283,
+        "basePrice": 17500.0,
+        "description": {
+          "de": "Sorgt f\u00fcr eine schnelle Energieeinspritzung in den Energiespeicher. Gut f\u00fcr brenzlige Situationen!",
+          "en": "Provides a quick injection of power into your capacitor. Good for tight situations!",
+          "es": "Proporciona una r\u00e1pida inyecci\u00f3n de energ\u00eda en el condensador. \u00a1Genial para situaciones peliagudas!",
+          "fr": "Permet de faire b\u00e9n\u00e9ficier le capaciteur d'un surcro\u00eet de puissance temporaire. Cela peut s'av\u00e9rer tr\u00e8s utile dans des situations d\u00e9licates !",
+          "ja": "\u30ad\u30e3\u30d1\u30b7\u30bf\u3078\u6025\u901f\u306b\u30d1\u30ef\u30fc\u3092\u6ce8\u5165\u3002\u7dca\u8feb\u3059\u308b\u72b6\u6cc1\u4e0b\u3067\u5a01\u529b\u3092\u767a\u63ee\u3059\u308b\u3002",
+          "ko": "\uce90\ud328\uc2dc\ud130\uc5d0 \ucd94\uac00 \uc804\ub825\uc744 \uc8fc\uc785\ud569\ub2c8\ub2e4. \uc704\uae30\uc0c1\ud669\uc5d0\uc11c \uc8fc\uc785\ud558\uc2ed\uc2dc\uc624!",
+          "ru": "\u041e\u0431\u0435\u0441\u043f\u0435\u0447\u0438\u0432\u0430\u0435\u0442 \u0431\u044b\u0441\u0442\u0440\u043e\u0435 \u043f\u043e\u0432\u044b\u0448\u0435\u043d\u0438\u0435 \u043c\u043e\u0449\u043d\u043e\u0441\u0442\u0438 \u043a\u043e\u043d\u0434\u0435\u043d\u0441\u0430\u0442\u043e\u0440\u0430. \u041e\u0447\u0435\u043d\u044c \u043f\u043e\u043b\u0435\u0437\u0435\u043d \u0432 \u0442\u0440\u0443\u0434\u043d\u0443\u044e \u043c\u0438\u043d\u0443\u0442\u0443!",
+          "zh": "\u5411\u7535\u5bb9\u63d0\u4f9b\u5feb\u901f\u80fd\u91cf\u6ce8\u5165\u3002\u9002\u7528\u4e8e\u7d27\u6025\u60c5\u51b5\uff01"
+        },
+        "groupID": 87,
+        "iconID": 1033,
+        "marketGroupID": 139,
+        "mass": 1.0,
+        "metaGroupID": 1,
+        "name": {
+          "de": "Cap Booster 150",
+          "en": "Cap Booster 150",
+          "es": "Potenciador de condensador\u00a0150",
+          "fr": "Charge de capaciteur 150",
+          "ja": "\u30ad\u30e3\u30c3\u30d7\u30d6\u30fc\u30b9\u30bf\u30fc150",
+          "ko": "\uce90\ud328\uc2dc\ud130 \ubd80\uc2a4\ud130 150",
+          "ru": "Cap Booster 150",
+          "zh": "\u7535\u5bb9\u6ce8\u7535\u5668\u88c5\u6599 150"
+        },
+        "packagedVolume": 6.0,
+        "portionSize": 10,
+        "published": true,
+        "volume": 6.0
+      },
+      "dogma": {
+        "_key": 11283,
+        "dogmaAttributes": [
+          {
+            "attributeID": 67,
+            "value": 150.0
+          },
+          {
+            "attributeID": 128,
+            "value": 2.0
+          },
+          {
+            "attributeID": 137,
+            "value": 76.0
+          },
+          {
+            "attributeID": 317,
+            "value": -100.0
+          },
+          {
+            "attributeID": 602,
+            "value": 1156.0
+          }
+        ],
+        "dogmaEffects": [
+          {
+            "effectID": 804,
+            "isDefault": false
+          }
+        ]
+      }
+    },
+    "41489": {
+      "type": {
+        "_key": 41489,
+        "basePrice": 50000.0,
+        "description": {
+          "de": "Sorgt f\u00fcr eine schnelle Energieeinspritzung in den Energiespeicher. Gut f\u00fcr brenzlige Situationen!",
+          "en": "Provides a quick injection of power into your capacitor. Good for tight situations!",
+          "es": "Proporciona una r\u00e1pida inyecci\u00f3n de energ\u00eda en el condensador. \u00a1Genial para situaciones peliagudas!",
+          "fr": "Injecte un flux d'\u00e9nergie auxiliaire dans le capaciteur. Un module providentiel dans les situations d\u00e9licates\u00a0!",
+          "ja": "\u30ad\u30e3\u30d1\u30b7\u30bf\u3078\u30a8\u30cd\u30eb\u30ae\u30fc\u3092\u5373\u5ea7\u306b\u6295\u5165\u3059\u308b\u3053\u3068\u304c\u53ef\u80fd\u3002\u7dca\u6025\u6642\u306e\u4f7f\u7528\u306b\u6700\u9069\u3002",
+          "ko": "\uce90\ud328\uc2dc\ud130\uc5d0 \ucd94\uac00 \uc804\ub825\uc744 \uc8fc\uc785\ud569\ub2c8\ub2e4. \uc704\uae30\uc0c1\ud669\uc5d0\uc11c \uc8fc\uc785\ud558\uc2ed\uc2dc\uc624!",
+          "ru": "\u041e\u0431\u0435\u0441\u043f\u0435\u0447\u0438\u0432\u0430\u0435\u0442 \u0431\u044b\u0441\u0442\u0440\u044b\u0439 \u00ab\u0432\u043f\u0440\u044b\u0441\u043a\u00bb \u044d\u043d\u0435\u0440\u0433\u0438\u0438 \u0432 \u043d\u0430\u043a\u043e\u043f\u0438\u0442\u0435\u043b\u044c. \u041e\u0447\u0435\u043d\u044c \u043f\u043e\u043b\u0435\u0437\u0435\u043d \u0432 \u0442\u0440\u0443\u0434\u043d\u0443\u044e \u043c\u0438\u043d\u0443\u0442\u0443!",
+          "zh": "\u7ed9\u4f60\u7684\u7535\u5bb9\u5668\u5feb\u901f\u5730\u6ce8\u5165\u80fd\u91cf\u3002\u5728\u7d27\u6025\u60c5\u51b5\u4e0b\u5f88\u6709\u7528\uff01"
+        },
+        "groupID": 87,
+        "iconID": 1033,
+        "marketGroupID": 139,
+        "mass": 80.0,
+        "metaGroupID": 1,
+        "name": {
+          "de": "Cap Booster 3200",
+          "en": "Cap Booster 3200",
+          "es": "Potenciador de condensador\u00a03200",
+          "fr": "Charge de capaciteur 3200",
+          "ja": "\u30ad\u30e3\u30d1\u30b7\u30bf\u30d6\u30fc\u30b9\u30bf\u30fc3200",
+          "ko": "\uce90\ud328\uc2dc\ud130 \ubd80\uc2a4\ud130 3200",
+          "ru": "Cap Booster 3200",
+          "zh": "\u7535\u5bb9\u6ce8\u7535\u5668\u88c5\u6599 3200"
+        },
+        "packagedVolume": 128.0,
+        "portionSize": 10,
+        "published": true,
+        "volume": 128.0
+      },
+      "dogma": {
+        "_key": 41489,
+        "dogmaAttributes": [
+          {
+            "attributeID": 67,
+            "value": 3200.0
+          },
+          {
+            "attributeID": 128,
+            "value": 4.0
+          },
+          {
+            "attributeID": 137,
+            "value": 76.0
+          },
+          {
+            "attributeID": 317,
+            "value": -100.0
+          },
+          {
+            "attributeID": 602,
+            "value": 1156.0
+          }
+        ],
+        "dogmaEffects": [
+          {
+            "effectID": 804,
+            "isDefault": false
+          }
+        ]
+      }
+    }
+  },
+  "legacySourceSha256": {
+    "EveFitting.cs": "e2e514aa649c1547957e8ea673a9acf9b27713d79ac77245732bae566a06ed16",
+    "EveRepairs.cs": "047f761f0c9c7970784ac091cf0f29fb0dd68f385331baad29ff0c70c97559c2",
+    "EveAncillaryRepairs.cs": "0910df2003f2a7948663955e1e863e53e0fe13147ba1f2483a9d67d47709f6f6"
+  },
+  "pyfaHandlers": {
+    "Effect804": "class Effect804(BaseEffect):\n    \"\"\"\n    ammoInfluenceCapNeed\n\n    Used by:\n    Items from category: Charge (546 of 1025)\n    \"\"\"\n\n    type = 'passive'\n\n    @staticmethod\n    def handler(fit, module, context, projectionRange, **kwargs):\n        # Dirty hack to work around cap charges setting cap booster\n        # injection amount to zero\n        rawAttr = module.item.getAttribute('capacitorNeed')\n        if rawAttr is not None and rawAttr >= 0:\n            module.boostItemAttr('capacitorNeed', module.getModifiedChargeAttr('capNeedBonus') or 0, **kwargs)",
+    "Effect6652": "class Effect6652(BaseEffect):\n    \"\"\"\n    shipModuleAncillaryRemoteShieldBooster\n\n    Used by:\n    Modules from group: Ancillary Remote Shield Booster (4 of 4)\n    \"\"\"\n\n    runTime = 'late'\n    type = 'projected', 'active'\n\n    @staticmethod\n    def handler(fit, module, context, projectionRange, **kwargs):\n        if 'projected' not in context:\n            return\n        if fit.ship.getModifiedItemAttr('disallowAssistance'):\n            return\n        amount = module.getModifiedItemAttr('shieldBonus')\n        amount *= calculateRangeFactor(\n            srcOptimalRange=module.getModifiedItemAttr('maxRange'),\n            srcFalloffRange=module.getModifiedItemAttr('falloffEffectiveness'),\n            distance=projectionRange)\n        speed = module.getModifiedItemAttr('duration') / 1000.0\n        fit._shieldRr.append((amount, speed))"
+  }
+}
