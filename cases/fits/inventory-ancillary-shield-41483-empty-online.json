@@ -1,0 +1,9 @@
+{
+  "id": "inventory-ancillary-shield-41483-empty-online",
+  "source": "issue #573 fitted source only; no recipient/payment/reload/timing",
+  "eft": "[Minokawa, Ancillary remote shield source]\nCapital Ancillary Remote Shield Booster",
+  "skills": "all5",
+  "states": {
+    "high:0": "online"
+  }
+}
