@@ -5,14 +5,11 @@ otherwise repeat real dispatch and compare without rewriting references or widen
 """
 import argparse
 import hashlib
-import json
 from pathlib import Path
-import subprocess
-import sys
-import zipfile
 
-from pyfa_source_audit import PYFA_SHA, verify
-from warp_disrupt_actions import COMMIT, LEGACY, ROOT, collector, read, save
+from pyfa_source_audit import PYFA_SHA
+from structure_source_audit import NativeStructureAudit, legacy_sources, load_sde
+from warp_disrupt_actions import COMMIT, LEGACY, ROOT, read, save
 
 BEARERS = (35943, 47351)
 PYFA_COMMIT = "075d5c4585b48de6401cb52f74c679c6f994cf19"
@@ -20,13 +17,8 @@ OUTPUT = ROOT / "cases/ref/pyfa/structure-web/source-controls.json"
 
 
 def sde_audit(sde):
-    lock = read(ROOT / "data/source-lock.json")
-    assert hashlib.sha256(sde.read_bytes()).hexdigest() == lock["sha256"]
-    with zipfile.ZipFile(sde) as archive:
-        def table(name):
-            return {r["_key"]: r for r in map(json.loads, archive.open(name + ".jsonl"))}
-        effects, types, groups, dogma, dynamic, definitions = (table(n) for n in
-            ("dogmaEffects", "types", "groups", "typeDogma", "dynamicItemAttributes", "dogmaAttributes"))
+    lock, (effects, types, groups, dogma, dynamic, definitions) = load_sde(sde,
+        ("dogmaEffects", "types", "groups", "typeDogma", "dynamicItemAttributes", "dogmaAttributes"))
     effect = effects[6682]
     assert effect == {"_key": 6682, "disallowAutoRepeat": False, "dischargeAttributeID": 6,
         "durationAttributeID": 73, "effectCategoryID": 2, "electronicChance": False,
@@ -60,70 +52,26 @@ def sde_audit(sde):
 
 
 def legacy_boundary(legacy_root):
-    def source(path):
-        return subprocess.check_output(["git", "-C", str(legacy_root), "show",
-                                        f"{COMMIT}:src/NEngine.Core/Dogma/{path}"])
-    fitting, ewar = source("EveFitting.cs"), source("EveEwar.cs")
-    assert b'ship.CategoryId != 6' in fitting and b'"EVE_SHIP_CATEGORY"' in fitting
-    assert b'module.CategoryId != 7' in fitting and b'"EVE_MODULE_CATEGORY"' in fitting
-    assert b'Recognized(int effectId)=>effectId is 6425 or 6426' in ewar
-    matches = subprocess.run(["git", "-C", str(legacy_root), "grep", "-n", "-E",
-                              "6682|structureModuleEffectStasisWebifier", COMMIT, "--", "src"], capture_output=True)
-    assert matches.returncode == 1
-    return {"commit": COMMIT, "sourceSha256": {
-        "EveFitting.cs": hashlib.sha256(fitting).hexdigest(),
-        "EveEwar.cs": hashlib.sha256(ewar).hexdigest()},
+    hashes = legacy_sources(legacy_root, "EveEwar.cs",
+                            b'Recognized(int effectId)=>effectId is 6425 or 6426',
+                            "6682|structureModuleEffectStasisWebifier")
+    return {"commit": COMMIT, "sourceSha256": hashes,
         "boundary": "Category65 hull / category66 module rejected; no6682 implementation. "
                     "Source inspection only, not successful legacy no-op controls or dual-reference agreement."}
 
 
 def pyfa_controls(args):
-    verify(args.pyfa)
-    pyfa = collector("pyfa")
-    pyfa.DB = args.db
-    pyfa.bootstrap(args.pyfa, False, args.sde)
-    import eos.db
-    from eos.const import FittingModuleState
-    from eos.effects import Effect6682
-    from eos.saveddata.character import Character
-    from eos.saveddata.citadel import Citadel
-    from eos.saveddata.fit import Fit
-    from eos.saveddata.module import Module
-    # Initialize saved character profiles before transient native fits enter the ORM session.
-    characters = {"all0": Character.getAll0(), "all5": Character.getAll5()}
-    calls = []
-
-    def profile(frame, event, arg):
-        if event == "call" and frame.f_code is Effect6682.handler.__code__:
-            calls.append(list(frame.f_locals["context"]))
-
+    audit = NativeStructureAudit(args, 6682, "structureModuleEffectStasisWebifier",
+                                 "Structure web source", ("all0", "all5"))
     controls = []
     for tid in BEARERS:
         for skills in ("all0", "all5"):
             pair = []
             for state in ("online", "active"):
-                fit = Fit(Citadel(eos.db.getItem(35833)), "Structure web source")  # Fortizar
-                fit.character = characters[skills]
-                module = Module(eos.db.getItem(tid))
-                module.state = {"online": FittingModuleState.ONLINE, "active": FittingModuleState.ACTIVE}[state]
-                assert not fit.ignoreRestrictions and module.fits(fit) and module.isValidState(module.state)
-                fit.modules.append(module)
-                module.owner = fit  # Native service/port/eft.py binds ownership after appending.
-                assert module in fit.modules and module.owner is fit and module.charge is None
-                assert module.item.effects["structureModuleEffectStasisWebifier"].handler is Effect6682.handler
-                calls.clear()
-                previous_profile = sys.getprofile()
-                try:
-                    sys.setprofile(profile)
-                    fit.calculateModifiedAttributes()
-                finally:
-                    sys.setprofile(previous_profile)
-                assert calls == ([["module"]] if state == "active" else [])
-                assert not module.projected and module.fits(fit)
-                ids = {a.name: a.ID for a in module.item.attributes.values()}
-                attributes = pyfa.export_attrs(module.itemModifiedAttributes, ids)
-                hull_ids = {a.name: a.ID for a in fit.ship.item.attributes.values()}
-                hull = pyfa.export_attrs(fit.ship.itemModifiedAttributes, hull_ids)
+                fit, module, calls = audit.control(tid, None, state, skills)
+                assert module.charge is None
+                attributes = audit.attributes(module)
+                hull = audit.attributes(fit.ship)
                 controls.append({"hullTypeId": 35833, "typeId": tid, "state": state, "skills": skills,
                                  "handlerContexts": list(calls), "sourceAttributes": attributes,
                                  "hullAttributes": hull})
