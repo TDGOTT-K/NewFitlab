@@ -33,9 +33,14 @@ public sealed class FittingSession
         var data = StaticData.LoadDefault(repositoryRoot);
         if (data.Build != build)
         {
+            var configured = Environment.GetEnvironmentVariable(StaticData.PathVariable);
+            var path = Path.GetFullPath(configured ?? Path.Combine(repositoryRoot, ".cache", "static", "current.bin"));
+            var source = configured is null ? "repo default" : StaticData.PathVariable;
+            var entryPoint = Path.Combine(Path.GetFullPath(repositoryRoot), "ne.ps1").Replace("'", "''");
             throw new InvalidDataException(
                 $"Requested SDE build {build}, but loaded build {data.Build}. " +
-                $"Select the matching library with {StaticData.PathVariable} or .cache/static/current.bin.");
+                $"Loaded file '{path}' (source: {source}). " +
+                $"Re-run import: $env:{StaticData.PathVariable}=$null; & '{entryPoint}' data");
         }
         return new FittingSession(data);
     }

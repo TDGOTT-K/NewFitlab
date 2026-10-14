@@ -34,17 +34,32 @@ public sealed partial class StaticData
     public ReadOnlySpan<EffectDef> Effects => t.Effects;
     public ReadOnlySpan<AttributeDef> Attributes => t.Attributes;
 
-    public static StaticData Load(string path) => new(StaticFormat.Read(File.ReadAllBytes(path)));
+    public static StaticData Load(string path) => Load(path, "explicit path", Environment.CurrentDirectory);
+
+    private static StaticData Load(string path, string source, string repositoryRoot)
+    {
+        path = Path.GetFullPath(path);
+        var entryPoint = Path.Combine(Path.GetFullPath(repositoryRoot), "ne.ps1").Replace("'", "''");
+        var recovery = $"Re-run import: $env:{PathVariable}=$null; & '{entryPoint}' data";
+        var context = $"Static data file '{path}' (source: {source}). {recovery}";
+        if (!File.Exists(path)) throw new FileNotFoundException(context, path);
+        try
+        {
+            return new(StaticFormat.Read(File.ReadAllBytes(path)));
+        }
+        catch (InvalidDataException error)
+        {
+            throw new InvalidDataException($"{error.Message} {context}", error);
+        }
+    }
 
     /// <summary>Loads from <see cref="PathVariable"/>, or from <c>.cache/static/current.bin</c>
     /// under the given root.</summary>
     public static StaticData LoadDefault(string repositoryRoot)
     {
-        var path = Environment.GetEnvironmentVariable(PathVariable)
-            ?? Path.Combine(repositoryRoot, ".cache", "static", "current.bin");
-        if (!File.Exists(path))
-            throw new FileNotFoundException($"Static data not found at {path}. Run ./ne.ps1 data first.", path);
-        return Load(path);
+        var configured = Environment.GetEnvironmentVariable(PathVariable);
+        var path = configured ?? Path.Combine(repositoryRoot, ".cache", "static", "current.bin");
+        return Load(path, configured is null ? "repo default" : PathVariable, repositoryRoot);
     }
 
     internal static StaticData FromTables(StaticTables tables) => new(tables);
