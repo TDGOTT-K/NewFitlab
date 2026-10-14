@@ -21,7 +21,7 @@ function Import-PinnedStaticData {
 }
 
 function Initialize-StaticData {
-  param([string]$RepositoryRoot, [string]$Dotnet)
+  param([string]$RepositoryRoot, [string]$Dotnet, [switch]$RequireBuildCache)
   & $Dotnet build tools/NEngine.DataTool -c Release -m:1 --nologo -v:q `
     -p:RestoreLockedMode=true -p:UseSharedCompilation=false
   if ($LASTEXITCODE -ne 0) { throw "Static validator build failed (exit $LASTEXITCODE)." }
@@ -32,6 +32,7 @@ function Initialize-StaticData {
   if ($configured) {
     & $Dotnet $validator validate $lock.buildNumber $lock.sha256
     $keepOverride = $LASTEXITCODE -eq 0
+    if ($keepOverride -and !$RequireBuildCache) { return }
     if (!$keepOverride) {
       Write-Output 'Ignoring incompatible NENGINE_STATIC; selecting worktree-local static data.'
     }
@@ -40,11 +41,14 @@ function Initialize-StaticData {
   try {
     & $Dotnet $validator validate $lock.buildNumber $lock.sha256
     $currentValid = $LASTEXITCODE -eq 0
-    # The load benchmark reads the build-number file directly, even when an override is selected.
-    $env:NENGINE_STATIC = Join-Path $RepositoryRoot ".cache/static/$($lock.buildNumber).bin"
-    & $Dotnet $validator validate $lock.buildNumber $lock.sha256
-    $buildValid = $LASTEXITCODE -eq 0
-    Remove-Item Env:NENGINE_STATIC
+    $buildValid = $true
+    if ($RequireBuildCache) {
+      # The CI load benchmark reads the build-number file directly, even with an override selected.
+      $env:NENGINE_STATIC = Join-Path $RepositoryRoot ".cache/static/$($lock.buildNumber).bin"
+      & $Dotnet $validator validate $lock.buildNumber $lock.sha256
+      $buildValid = $LASTEXITCODE -eq 0
+      Remove-Item Env:NENGINE_STATIC
+    }
     if (!$currentValid -or !$buildValid) {
       Write-Output 'Re-importing static data from the pinned SDE zip.'
       Import-PinnedStaticData $RepositoryRoot $Dotnet

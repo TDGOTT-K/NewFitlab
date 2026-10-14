@@ -6,6 +6,38 @@ namespace NEngine.Engine.Tests;
 
 public sealed class StaticPreparationTests
 {
+    [Fact]
+    public void CheckPreflightKeepsAValidOverrideWithoutImportingLocalData()
+    {
+        var root = new DirectoryInfo(AppContext.BaseDirectory);
+        while (!File.Exists(Path.Combine(root.FullName, "NEngine.slnx"))) root = root.Parent!;
+        var start = new ProcessStartInfo("pwsh")
+        {
+            WorkingDirectory = root.FullName, UseShellExecute = false, CreateNoWindow = true,
+            RedirectStandardError = true, RedirectStandardOutput = true,
+        };
+        start.ArgumentList.Add("-NoProfile");
+        start.ArgumentList.Add("-Command");
+        start.ArgumentList.Add("""
+            $ErrorActionPreference='Stop'
+            . ./tools/prepare-static.ps1
+            $script:validations=0
+            function FakeDotnet {
+              if ($args[0] -ne 'build') { $script:validations++ }
+              $global:LASTEXITCODE=0
+            }
+            function Import-PinnedStaticData { throw 'A valid override must not import or download.' }
+            $env:NENGINE_STATIC='valid-external-library.bin'
+            Initialize-StaticData $PWD FakeDotnet
+            if ($script:validations -ne 1 -or $env:NENGINE_STATIC -ne 'valid-external-library.bin') { exit 1 }
+            """);
+        using var process = Process.Start(start)!;
+        var error = process.StandardError.ReadToEnd();
+        process.WaitForExit();
+        Assert.Equal(0, process.ExitCode);
+        Assert.Empty(error);
+    }
+
     [Theory]
     [InlineData("current", false, 0)]
     [InlineData("current", true, 0)]

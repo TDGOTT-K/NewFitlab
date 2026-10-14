@@ -24,7 +24,9 @@ try {
   }
   Remove-Item Env:NENGINE_UPDATE_API -ErrorAction SilentlyContinue
   . (Join-Path $PSScriptRoot 'tools/prepare-static.ps1')
-  if ($Command -in @('check', 'ci')) { Initialize-StaticData $PSScriptRoot $exe }
+  if ($Command -in @('check', 'ci')) {
+    Initialize-StaticData $PSScriptRoot $exe -RequireBuildCache:($Command -eq 'ci')
+  }
   switch ($Command) {
     'build' {
       & python tools/check_source.py
@@ -136,7 +138,7 @@ try {
     }
     'data' {
       if ($Rest.Count -eq 1 -and $Rest[0] -eq '--ensure') {
-        Initialize-StaticData $PSScriptRoot $exe
+        Initialize-StaticData $PSScriptRoot $exe -RequireBuildCache
         break
       }
       if ($Rest.Count -gt 0 -and $Rest[0] -eq 'coverage') {
