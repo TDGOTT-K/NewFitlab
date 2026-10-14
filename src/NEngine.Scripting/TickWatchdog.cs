@@ -11,6 +11,7 @@ internal sealed class TickWatchdog : IDisposable
     private long _deadline;
     private bool _expired;
     private bool _stopped;
+    internal long InterruptedAt { get; private set; }
 
     internal TickWatchdog(Action terminate)
     {
@@ -24,6 +25,7 @@ internal sealed class TickWatchdog : IDisposable
         lock (_gate)
         {
             _expired = false;
+            InterruptedAt = 0;
             _deadline = started + (long)(wallLimitMs * Stopwatch.Frequency / 1000);
             Monitor.Pulse(_gate);
         }
@@ -53,6 +55,7 @@ internal sealed class TickWatchdog : IDisposable
                 var remaining = (_deadline - Stopwatch.GetTimestamp()) * 1000.0 / Stopwatch.Frequency;
                 if (remaining > 0) { Monitor.Wait(_gate, (int)Math.Ceiling(remaining)); continue; }
                 _expired = true;
+                InterruptedAt = Stopwatch.GetTimestamp();
                 _terminate(); // ClearScript Interrupt -> native v8::Isolate::TerminateExecution.
             }
         }

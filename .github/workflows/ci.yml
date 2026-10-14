@@ -31,6 +31,7 @@ jobs:
     env:
       DOTNET_CLI_TELEMETRY_OPTOUT: '1'
       DOTNET_NOLOGO: '1'
+      NENGINE_BENCHMARK_DIAGNOSTICS: '1'
     steps:
       - name: Reject untrusted execution
         if: runner.environment != 'self-hosted'
@@ -83,7 +84,11 @@ jobs:
 
       - name: Build and test (no oracle)
         shell: pwsh
-        run: ./ne.ps1 ci
+        run: |
+          $env:NENGINE_DIAGNOSTICS_DIR="$env:RUNNER_TEMP/newfitlab-diagnostics"
+          ./ne.ps1 ci -Results "$env:RUNNER_TEMP/newfitlab-diagnostics/tests" 2>&1 |
+            Tee-Object "$env:RUNNER_TEMP/ci.log"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: ne check
         shell: pwsh
@@ -107,6 +112,21 @@ jobs:
         run: >-
           python tools/check_budget.py "${{ github.event.pull_request.base.sha }}" --labels "$env:LABELS"
           --check "$env:RUNNER_TEMP/check-base.json" "$env:RUNNER_TEMP/check-head.json"
+
+      - name: Collect failure diagnostics
+        if: failure()
+        shell: pwsh
+        run: ./tools/ci-diagnostics.ps1 -OutputDirectory "$env:RUNNER_TEMP/newfitlab-diagnostics"
+
+      - name: Upload failure diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: newfitlab-ci-diagnostics-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/ci.log
+            ${{ runner.temp }}/newfitlab-diagnostics/
+          if-no-files-found: warn
 
       - name: Clean base worktree after success or failure
         if: always() && steps.checkout.outcome == 'success'

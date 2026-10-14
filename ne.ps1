@@ -18,7 +18,37 @@ $env:DOTNET_NOLOGO='1'
 $env:PATH="$sdk;$env:PATH"
 Push-Location $PSScriptRoot
 $priorApi=$env:NENGINE_UPDATE_API
+$priorDiagnostics=$env:NENGINE_DIAGNOSTICS_DIR
+$priorBenchmarkDiagnostics=$env:NENGINE_BENCHMARK_DIAGNOSTICS
+$priorMonitor=$env:NENGINE_DIAGNOSTICS_MONITOR
+$diagnosticCommands=@('ci', 'test', 'bench', 'script-bench')
+$commandFailed=$false
+$diagnosticMonitor=$null
 try {
+  if ($Command -in $diagnosticCommands -and $priorMonitor -ne 'disabled') {
+    try {
+      if (!$env:NENGINE_DIAGNOSTICS_DIR) {
+        $env:NENGINE_DIAGNOSTICS_DIR=Join-Path $PSScriptRoot ("artifacts/diagnostics/"+[guid]::NewGuid().ToString('N'))
+      }
+      $env:NENGINE_BENCHMARK_DIAGNOSTICS='1'
+      if (!$priorMonitor) {
+        [System.IO.Directory]::CreateDirectory($env:NENGINE_DIAGNOSTICS_DIR) | Out-Null
+        $monitorStart=[System.Diagnostics.ProcessStartInfo]::new((Get-Process -Id $PID).Path)
+        $monitorStart.UseShellExecute=$false
+        $monitorStart.CreateNoWindow=$true
+        foreach ($argument in @('-NoProfile', '-File', "$PSScriptRoot/tools/ci-monitor.ps1", '-OutputDirectory',
+          $env:NENGINE_DIAGNOSTICS_DIR, '-ParentProcessId', "$PID")) { $monitorStart.ArgumentList.Add($argument) }
+        $diagnosticMonitor=[System.Diagnostics.Process]::Start($monitorStart)
+        $env:NENGINE_DIAGNOSTICS_MONITOR="$($diagnosticMonitor.Id)"
+      }
+    } catch {
+      Write-Warning "Failure diagnostic startup failed: $_"
+      $env:NENGINE_BENCHMARK_DIAGNOSTICS=$null
+      $env:NENGINE_DIAGNOSTICS_MONITOR='disabled'
+    }
+  }
+  $crashOptions=@()
+  if ($Command -in @('ci', 'test')) { $crashOptions=@('--blame-crash', '--blame-crash-dump-type', 'mini') }
   if ((& $exe --version).Trim() -ne (Get-Content global.json | ConvertFrom-Json).sdk.version) {
     throw 'SDK does not match global.json.'
   }
@@ -36,7 +66,7 @@ try {
       $reportOptions=@()
       if ($Rest.Count -gt 0) { $filter=@('--filter',$Rest[0]); $reportOptions=@('--filtered') }
       & $exe test NEngine.slnx -c Release -m:1 --nologo -v:minimal -p:RestoreLockedMode=true `
-        -p:UseSharedCompilation=false --logger trx --results-directory $Results @filter
+        -p:UseSharedCompilation=false --logger trx --results-directory $Results @filter @crashOptions
       if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       & python tools/check_trx.py $Results @reportOptions
     }
@@ -58,7 +88,7 @@ try {
       $ciFilter='FullyQualifiedName!~FrozenBoundaryTests'
       foreach ($project in $projects | Where-Object { $_ -like 'tests/*.Tests/*' }) {
         & $exe test $project -c Release --no-build --nologo -v:minimal --logger trx --results-directory $Results `
-          --filter $ciFilter
+          --filter $ciFilter @crashOptions
         if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       }
       & python tools/check_trx.py $Results
@@ -167,7 +197,33 @@ try {
     default { throw "Unknown command: $Command" }
   }
   if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+} catch {
+  $commandFailed=$true
+  throw
 } finally {
+  $commandExitCode=$LASTEXITCODE
+  if ($Command -in $diagnosticCommands -and ($commandFailed -or $commandExitCode -ne 0)) {
+    try {
+      & "$PSScriptRoot/tools/ci-diagnostics.ps1" -OutputDirectory $env:NENGINE_DIAGNOSTICS_DIR
+      if ($Results) {
+        New-Item -ItemType Directory -Force -Path $env:NENGINE_DIAGNOSTICS_DIR | Out-Null
+        $Results | Set-Content -LiteralPath (Join-Path $env:NENGINE_DIAGNOSTICS_DIR 'test-results-path.txt')
+      }
+      Write-Output "Failure diagnostics: $env:NENGINE_DIAGNOSTICS_DIR"
+    }
+    catch { Write-Warning "Failure diagnostic collection failed: $_" }
+  }
+  if ($diagnosticMonitor) {
+    try {
+      New-Item -ItemType File -Force -Path (Join-Path $env:NENGINE_DIAGNOSTICS_DIR "monitor-$PID.stop") | Out-Null
+      if (!$diagnosticMonitor.WaitForExit(10000)) { $diagnosticMonitor.Kill() }
+      $diagnosticMonitor.Dispose()
+    } catch { Write-Warning "Failure diagnostic monitor cleanup failed: $_" }
+  }
+  $LASTEXITCODE=$commandExitCode
+  $env:NENGINE_DIAGNOSTICS_DIR=$priorDiagnostics
+  $env:NENGINE_BENCHMARK_DIAGNOSTICS=$priorBenchmarkDiagnostics
+  $env:NENGINE_DIAGNOSTICS_MONITOR=$priorMonitor
   $env:NENGINE_UPDATE_API=$priorApi
   Pop-Location
 }
