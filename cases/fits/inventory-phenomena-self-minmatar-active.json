@@ -1,0 +1,10 @@
+{
+  "id": "inventory-phenomena-self-minmatar-active",
+  "source": "issue #577 single-source static self-reception; pinned Pyfa only",
+  "eft": "[Ragnarok, Static phenomena]\nDamage Control II\nMinmatar Phenomena Generator\nDual Light Pulse Laser II\n125mm Railgun II /offline\n125mm Gatling AutoCannon II\nTracking Computer II, Optimal Range Script",
+  "skills": "all5",
+  "states": {
+    "high:0": "active",
+    "med:0": "active"
+  }
+}

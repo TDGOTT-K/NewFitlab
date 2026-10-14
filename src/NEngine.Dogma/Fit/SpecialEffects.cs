@@ -28,6 +28,7 @@ public static class SpecialEffects
         [6484] = EmergencyHullEnergizer,
         [12916] = BreacherPodDamageControl,
         [4928] = ReactiveArmorInitial,
+        [6753] = TitanPhenomena.SelfReception,
         [17] = MiningDroneYield,
         // Skills that boost what requires them. The skill's bonus attribute is already multiplied by skillLevel
         // through its own modifierInfo, so it is used as is.
