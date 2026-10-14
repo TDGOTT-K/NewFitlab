@@ -383,6 +383,7 @@ public static partial class StaticEffectCoverage
         if (effect.EffectId == 6689) return NpcRemoteHullRepairStaticCoverage(out reason);
         if (effect.EffectId == 6691) return EntityEnergyNeutralizerStaticCoverage(out reason);
         if (effect.EffectId == 6216) return StructureNeutralizerStaticCoverage(out reason);
+        if (effect.EffectId == 7166) return MutadaptiveRepairStaticCoverage(out reason);
         if (effect.EffectId == 6695) return EntityEcmStaticCoverage(out reason);
         if (effect.EffectId == 6696) return StarbaseNeutralizerStaticCoverage(out reason);
         if (effect.EffectId == 47) return CargoScanStaticCoverage(out reason);

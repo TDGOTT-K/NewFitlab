@@ -1,0 +1,987 @@
+{
+  "sdeSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+  "pyfaArchiveSha256": "72dc648184c57a9b89338ab4139c9c083645a0c81e78e39a12ab85a27d324944",
+  "legacyCommit": "53ac75391ce1673a2fb591e676a351d10ef51c26",
+  "effect": {
+    "_key": 7166,
+    "disallowAutoRepeat": false,
+    "dischargeAttributeID": 6,
+    "distribution": 2,
+    "durationAttributeID": 73,
+    "effectCategoryID": 2,
+    "electronicChance": false,
+    "guid": "effects.TriglavianBeam,effects.AttackMode",
+    "isAssistance": true,
+    "isOffensive": false,
+    "isWarpSafe": false,
+    "name": "ShipModuleRemoteArmorMutadaptiveRepairer",
+    "propulsionChance": true,
+    "published": true,
+    "rangeAttributeID": 54,
+    "rangeChance": false,
+    "resistanceAttributeID": 2116
+  },
+  "bearers": {
+    "49770": {
+      "type": {
+        "_key": 49770,
+        "basePrice": 12470.0,
+        "description": {
+          "de": "Panzerungs-Fernreparatursysteme von Triglavia verwenden eine mutadaptive Technologie, um im Laufe der Zeit verlorenes Material mit zunehmender Wirkung wiederherzustellen. Dies wird durch die Verwendung spezieller Panzerungsreparatur-Mutaplasmide als Nanobot-Rohmaterial f\u00fcr Fernreparaturprojektoren erreicht. Da der Panzerungsreparatur-Mutaplasmidstrom sich in Echtzeit viel effizienter an die spezifischen Zielschiffbedingungen anpassen kann als herk\u00f6mmliche Panzerungsreparatur-Nanobots, steigt die Effizienz der Panzerungsreparatur, die der Nanobotstrom an einem bestimmten Ziel durchf\u00fchrt, mit der Zeit zur maximalen Reparaturleistung an.",
+          "en": "Triglavian remote armor repair equipment use mutadaptive technology to restore lost material with escalating effect over time. This is achieved using specialized armor repair mutaplasmids as nanite feedstock for the remote repair projectors.\n\nAs the armor repair mutaplasmid stream is able to adapt itself in real-time to specific target ship conditions far more efficiently than standard armor repair nanites, the efficiency of armor repairing performed by the nanite stream on a given target increases over time towards a maximal repair output.",
+          "es": "El equipo triglaviano de reparaci\u00f3n remota de blindajes usa tecnolog\u00eda mutadaptativa para restablecer el material perdido con un efecto intensificador gradual. Se consigue usando mutapl\u00e1smidos especializados en la reparaci\u00f3n de blindajes, como alimentadores de nanobots para los proyectores de reparaci\u00f3n a distancia.\n\n\n\nComo el flujo de mutapl\u00e1smidos de reparaci\u00f3n del blindaje se adapta en tiempo real a las condiciones espec\u00edficas de la nave objetivo de forma mucho m\u00e1s eficiente que los nanobots est\u00e1ndar, la eficiencia en la reconstrucci\u00f3n del blindaje aumenta con el tiempo hasta alcanzar el m\u00e1ximo rendimiento de reparaci\u00f3n.",
+          "fr": "L'\u00e9quipement de r\u00e9paration de blindage \u00e0 distance trivaglian exploite une technologie muta-adaptative pour restaurer les mat\u00e9riaux perdus avec un effet croissant dans le temps. Cela est possible gr\u00e2ce \u00e0 l'utilisation de mutaplasmides sp\u00e9cialis\u00e9s en r\u00e9paration de blindage, comme source de nanites pour les projecteurs de r\u00e9paration \u00e0 distance. Comme le flux de mutaplasmides de r\u00e9paration de blindage est capable de s'adapter en temps r\u00e9el aux conditions sp\u00e9cifiques du vaisseau cible, de fa\u00e7on bien plus efficace que des nanites de r\u00e9paration de blindage standard, l'efficacit\u00e9 des r\u00e9parations qu'il r\u00e9alise sur une cible donn\u00e9e augmente au cours du temps pour tendre vers un r\u00e9sultat de r\u00e9paration maximum.",
+          "ja": "\u30c8\u30ea\u30b0\u30e9\u30d3\u30a2\u30f3\u88fd\u306e\u30ea\u30e2\u30fc\u30c8\u30fc\u30a2\u30fc\u30de\u30fc\u30ea\u30da\u30a2\u88c5\u5099\u306f\u3001\u640d\u50b7\u3057\u305f\u7d20\u6750\u3092\u4fee\u5fa9\u3059\u308b\u305f\u3081\u3001\u6642\u9593\u7d4c\u904e\u3067\u52b9\u679c\u304c\u5f37\u5316\u3055\u308c\u308b\u5909\u7570\u9806\u5fdc\u6027\u6280\u8853\u3092\u4f7f\u3063\u3066\u3044\u308b\u3002\u3053\u308c\u306f\u3001\u30ea\u30e2\u30fc\u30c8\u30ea\u30da\u30a2\u30d7\u30ed\u30b8\u30a7\u30af\u30bf\u30fc\u306b\u7279\u5316\u3057\u305f\u30a2\u30fc\u30de\u30fc\u30ea\u30da\u30a2\u5909\u7570\u30d7\u30e9\u30b9\u30df\u30c9\u3092\u30ca\u30ce\u30de\u30b7\u30f3\u306e\u539f\u6750\u6599\u3068\u3057\u3066\u4f7f\u3046\u3053\u3068\u3067\u5b9f\u73fe\u3057\u3066\u3044\u308b\u3002\n\n\u30a2\u30fc\u30de\u30fc\u30ea\u30da\u30a2\u5909\u7570\u30d7\u30e9\u30b9\u30df\u30c9\u306e\u6d41\u4f53\u306f\u3001\u901a\u5e38\u306e\u30a2\u30fc\u30de\u30fc\u30ea\u30da\u30a2\u30ca\u30ce\u30de\u30b7\u30f3\u3088\u308a\u9065\u304b\u306b\u52b9\u7387\u826f\u304f\u3001\u30ea\u30a2\u30eb\u30bf\u30a4\u30e0\u3067\u76ee\u6a19\u8266\u306e\u72b6\u614b\u306b\u9069\u5fdc\u3059\u308b\u3053\u3068\u304c\u3067\u304d\u308b\u3002\u76ee\u6a19\u306b\u5bfe\u3059\u308b\u30ca\u30ce\u30de\u30b7\u30f3\u6d41\u4f53\u306e\u30a2\u30fc\u30de\u30fc\u30ea\u30da\u30a2\u52b9\u7387\u306f\u3001\u30ea\u30da\u30a2\u51fa\u529b\u304c\u6700\u5927\u306b\u5230\u9054\u3059\u308b\u307e\u3067\u5f90\u3005\u306b\u4e0a\u6607\u3059\u308b\u3002",
+          "ko": "\ud2b8\ub9ac\uae00\ub77c\ube44\uc548 \uc6d0\uaca9 \uc7a5\uac11 \uc218\ub9ac \uc7a5\uce58\ub294 \ubba4\ud0c0\uc801\uc751\ud615 \uae30\uc220\ub85c \uc190\uc0c1\ub41c \ubd80\uc704\ub97c \ube60\ub978 \uc18d\ub3c4\ub85c \uc218\ub9ac\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4. \ucd94\uac00\ub85c \uc6d0\uaca9 \uc218\ub9ac \uc7a5\uce58\uc5d0 \uc801\uc751\ud615 \ubba4\ud0c0\ud50c\ub77c\uc988\ubbf8\ub4dc\ub97c \uc8fc\uc785\ud568\uc73c\ub85c\uc368 \uc7a5\uac11 \uc218\ub9ac \uc7a5\uce58\uc758 \uc131\ub2a5\uc744 \ud5a5\uc0c1\ud558\uc600\uc2b5\ub2c8\ub2e4. <br><br>\ubba4\ud0c0\ud50c\ub77c\uc988\ubbf8\ub4dc \uc2a4\ud2b8\ub9bc\uc740 \uc190\uc0c1\ub41c \ud568\uc120\uc758 \uc0c1\ud0dc\uc5d0 \ub530\ub978 \uc2e4\uc2dc\uac04 \ubd84\uc11d \ubc0f \uc218\ub9ac\uac00 \uac00\ub2a5\ud558\uc5ec \uc77c\ubc18 \ub098\ub098\uc774\ud2b8\ubcf4\ub2e4 \uc6d4\ub4f1\ud55c \ud6a8\uc728\uc131\uc744 \ubcf4\uc720\ud558\uace0 \uc788\uc2b5\ub2c8\ub2e4. \uc791\ub3d9 \uc2dc \uc218\ub9ac \uc18d\ub3c4\uac00 \uc810\ucc28 \uc99d\uac00\ud569\ub2c8\ub2e4.",
+          "ru": "\u041e\u0431\u043e\u0440\u0443\u0434\u043e\u0432\u0430\u043d\u0438\u0435 \u0434\u043b\u044f \u0434\u0438\u0441\u0442\u0430\u043d\u0446\u0438\u043e\u043d\u043d\u043e\u0433\u043e \u0440\u0435\u043c\u043e\u043d\u0442\u0430 \u0431\u0440\u043e\u043d\u0438 \u0422\u0440\u0438\u0433\u043b\u0430\u0432\u0430 \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u0435\u0442 \u043c\u0443\u0442\u0430\u0434\u0430\u043f\u0442\u0438\u0432\u043d\u0443\u044e \u0442\u0435\u0445\u043d\u043e\u043b\u043e\u0433\u0438\u044e\u00a0\u2014 \u043e\u043d\u0430 \u0441\u043f\u043e\u0441\u043e\u0431\u043d\u0430 \u0432\u043e\u0441\u0441\u0442\u0430\u043d\u0430\u0432\u043b\u0438\u0432\u0430\u0442\u044c \u0443\u0442\u0440\u0430\u0447\u0435\u043d\u043d\u0443\u044e \u043c\u0430\u0442\u0435\u0440\u0438\u044e, \u043f\u043e\u0441\u0442\u0435\u043f\u0435\u043d\u043d\u043e \u043f\u043e\u0432\u044b\u0448\u0430\u044f \u0441\u0432\u043e\u044e \u044d\u0444\u0444\u0435\u043a\u0442\u0438\u0432\u043d\u043e\u0441\u0442\u044c. \u042d\u0442\u043e \u0434\u043e\u0441\u0442\u0438\u0433\u0430\u0435\u0442\u0441\u044f \u0437\u0430 \u0441\u0447\u0451\u0442 \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u043d\u0438\u044f \u0430\u0434\u0430\u043f\u0442\u0438\u0432\u043d\u044b\u0445 \u043c\u0443\u0442\u0430\u043f\u043b\u0430\u0437\u043c\u0438\u0434\u043e\u0432 \u0432 \u043a\u0430\u0447\u0435\u0441\u0442\u0432\u0435 \u0437\u0430\u043f\u0430\u0441\u0430 \u043d\u0430\u043d\u0438\u0442\u043e\u0432 \u0434\u043b\u044f \u0441\u0438\u0441\u0442\u0435\u043c \u0434\u0438\u0441\u0442\u0430\u043d\u0446\u0438\u043e\u043d\u043d\u043e\u0433\u043e \u0440\u0435\u043c\u043e\u043d\u0442\u0430 \u0431\u0440\u043e\u043d\u0438. \u0422\u0430\u043a \u043a\u0430\u043a \u043f\u043e\u0442\u043e\u043a \u0440\u0435\u043c\u043e\u043d\u0442\u043d\u044b\u0445 \u043c\u0443\u0442\u0430\u043f\u043b\u0430\u0437\u043c\u0438\u0434\u043e\u0432 \u0441\u043f\u043e\u0441\u043e\u0431\u0435\u043d \u0432 \u0440\u0435\u0430\u043b\u044c\u043d\u043e\u043c \u0432\u0440\u0435\u043c\u0435\u043d\u0438 \u043f\u0440\u0438\u0441\u043f\u043e\u0441\u0430\u0431\u043b\u0438\u0432\u0430\u0442\u044c\u0441\u044f \u043a \u043e\u0441\u043e\u0431\u0435\u043d\u043d\u043e\u0441\u0442\u044f\u043c \u043a\u043e\u043d\u043a\u0440\u0435\u0442\u043d\u043e\u0433\u043e \u043a\u043e\u0440\u0430\u0431\u043b\u044f, \u044d\u0444\u0444\u0435\u043a\u0442\u0438\u0432\u043d\u043e\u0441\u0442\u044c \u0440\u0435\u043c\u043e\u043d\u0442\u043d\u044b\u0445 \u0440\u0430\u0431\u043e\u0442 \u043f\u043e\u0441\u0442\u0435\u043f\u0435\u043d\u043d\u043e \u043f\u043e\u0432\u044b\u0448\u0430\u0435\u0442\u0441\u044f, \u0441\u043e \u0432\u0440\u0435\u043c\u0435\u043d\u0435\u043c \u0434\u043e\u0441\u0442\u0438\u0433\u0430\u044f \u043c\u0430\u043a\u0441\u0438\u043c\u0430\u043b\u044c\u043d\u044b\u0445 \u0437\u043d\u0430\u0447\u0435\u043d\u0438\u0439.",
+          "zh": "\u4e09\u795e\u88d4\u8fdc\u7a0b\u88c5\u7532\u7ef4\u4fee\u8bbe\u5907\u4f7f\u7528\u4e86\u7a81\u53d8\u9002\u5e94\u6280\u672f\u6765\u590d\u539f\u5931\u53bb\u7684\u6750\u6599\uff0c\u5176\u6548\u679c\u968f\u7740\u65f6\u95f4\u589e\u52a0\u800c\u63d0\u5347\u3002\u5b83\u7528\u7279\u6b8a\u7684\u88c5\u7532\u7ef4\u4fee\u7a81\u53d8\u8d28\u4f53\u4f5c\u4e3a\u8fdc\u7a0b\u7ef4\u4fee\u6295\u5c04\u5668\u4f7f\u7528\u7684\u7eb3\u7c73\u4f53\u539f\u6599\u3002\n\n\n\n\u88c5\u7532\u7ef4\u4fee\u7a81\u53d8\u8d28\u4f53\u53ef\u4ee5\u6839\u636e\u5177\u4f53\u7684\u76ee\u6807\u8230\u8239\u60c5\u51b5\u800c\u5b9e\u65f6\u8fdb\u884c\u81ea\u8eab\u9002\u5e94\uff0c\u6548\u7387\u8fdc\u9ad8\u4e8e\u6807\u51c6\u88c5\u7532\u7ef4\u4fee\u7eb3\u7c73\u4f53\uff0c\u5bf9\u5355\u4e00\u76ee\u6807\u7684\u7ef4\u4fee\u6548\u7387\u968f\u7740\u65f6\u95f4\u589e\u52a0\u800c\u63d0\u5347\uff0c\u76f4\u5230\u8fbe\u5230\u6700\u5927\u7ef4\u4fee\u8f93\u51fa\u80fd\u529b\u3002"
+        },
+        "graphicID": 22326,
+        "groupID": 2018,
+        "iconID": 22091,
+        "isRepackable": true,
+        "marketGroupID": 2529,
+        "mass": 20.0,
+        "metaGroupID": 1,
+        "metaLevel": 0,
+        "name": {
+          "de": "Heavy Mutadaptive Remote Armor Repairer I",
+          "en": "Heavy Mutadaptive Remote Armor Repairer I",
+          "es": "Reparador de blindaje remoto mutadaptativo pesado\u00a0I",
+          "fr": "R\u00e9parateur de blindage \u00e0 distance I muta-adaptatif lourd",
+          "ja": "\u5927\u578b\u53ef\u5909\u6027\u30ea\u30e2\u30fc\u30c8\u30fb\u30a2\u30fc\u30de\u30fc\u30ea\u30da\u30a2\u30e9I",
+          "ko": "\ub300\ud615 \ubba4\ud0c0\uc801\uc751\uc131 \uc6d0\uaca9 \uc7a5\uac11\uc218\ub9ac \uc7a5\uce58 I",
+          "ru": "Heavy Mutadaptive Remote Armor Repairer I",
+          "zh": "\u91cd\u578b\u7a81\u53d8\u9002\u5e94\u8fdc\u7a0b\u88c5\u7532\u7ef4\u4fee\u5668 I"
+        },
+        "packagedVolume": 10.0,
+        "portionSize": 1,
+        "published": true,
+        "techLevel": 1,
+        "volume": 10.0
+      },
+      "dogma": {
+        "_key": 49770,
+        "dogmaAttributes": [
+          {
+            "attributeID": 6,
+            "value": 465.0
+          },
+          {
+            "attributeID": 9,
+            "value": 40.0
+          },
+          {
+            "attributeID": 30,
+            "value": 360.0
+          },
+          {
+            "attributeID": 50,
+            "value": 60.0
+          },
+          {
+            "attributeID": 54,
+            "value": 10500.0
+          },
+          {
+            "attributeID": 73,
+            "value": 6000.0
+          },
+          {
+            "attributeID": 84,
+            "value": 392.0
+          },
+          {
+            "attributeID": 182,
+            "value": 16069.0
+          },
+          {
+            "attributeID": 277,
+            "value": 2.0
+          },
+          {
+            "attributeID": 422,
+            "value": 1.0
+          },
+          {
+            "attributeID": 633,
+            "value": 0.0
+          },
+          {
+            "attributeID": 1180,
+            "value": 0.01
+          },
+          {
+            "attributeID": 1206,
+            "value": -15.0
+          },
+          {
+            "attributeID": 1211,
+            "value": 2.0
+          },
+          {
+            "attributeID": 1212,
+            "value": 1.0
+          },
+          {
+            "attributeID": 1230,
+            "value": 10.0
+          },
+          {
+            "attributeID": 1302,
+            "value": 49712.0
+          },
+          {
+            "attributeID": 1303,
+            "value": 49713.0
+          },
+          {
+            "attributeID": 1544,
+            "value": 1.0
+          },
+          {
+            "attributeID": 2044,
+            "value": 0.0
+          },
+          {
+            "attributeID": 2796,
+            "value": 0.1
+          },
+          {
+            "attributeID": 2797,
+            "value": 1.5
+          }
+        ],
+        "dogmaEffects": [
+          {
+            "effectID": 12,
+            "isDefault": false
+          },
+          {
+            "effectID": 16,
+            "isDefault": false
+          },
+          {
+            "effectID": 3200,
+            "isDefault": false
+          },
+          {
+            "effectID": 7166,
+            "isDefault": true
+          }
+        ]
+      }
+    },
+    "49771": {
+      "type": {
+        "_key": 49771,
+        "basePrice": 12470.0,
+        "description": {
+          "de": "Panzerungs-Fernreparatursysteme von Triglavia verwenden eine mutadaptive Technologie, um im Laufe der Zeit verlorenes Material mit zunehmender Wirkung wiederherzustellen. Dies wird durch die Verwendung spezieller Panzerungsreparatur-Mutaplasmide als Nanobot-Rohmaterial f\u00fcr Fernreparaturprojektoren erreicht. Da der Panzerungsreparatur-Mutaplasmidstrom sich in Echtzeit viel effizienter an die spezifischen Zielschiffbedingungen anpassen kann als herk\u00f6mmliche Panzerungsreparatur-Nanobots, steigt die Effizienz der Panzerungsreparatur, die der Nanobotstrom an einem bestimmten Ziel durchf\u00fchrt, mit der Zeit zur maximalen Reparaturleistung an.",
+          "en": "Triglavian remote armor repair equipment use mutadaptive technology to restore lost material with escalating effect over time. This is achieved using specialized armor repair mutaplasmids as nanite feedstock for the remote repair projectors.\n\nAs the armor repair mutaplasmid stream is able to adapt itself in real-time to specific target ship conditions far more efficiently than standard armor repair nanites, the efficiency of armor repairing performed by the nanite stream on a given target increases over time towards a maximal repair output.",
+          "es": "El equipo triglaviano de reparaci\u00f3n remota de blindajes usa tecnolog\u00eda mutadaptativa para restablecer el material perdido con un efecto intensificador gradual. Se consigue usando mutapl\u00e1smidos especializados en la reparaci\u00f3n de blindajes, como alimentadores de nanobots para los proyectores de reparaci\u00f3n a distancia.\n\n\n\nComo el flujo de mutapl\u00e1smidos de reparaci\u00f3n del blindaje se adapta en tiempo real a las condiciones espec\u00edficas de la nave objetivo de forma mucho m\u00e1s eficiente que los nanobots est\u00e1ndar, la eficiencia en la reconstrucci\u00f3n del blindaje aumenta con el tiempo hasta alcanzar el m\u00e1ximo rendimiento de reparaci\u00f3n.",
+          "fr": "L'\u00e9quipement de r\u00e9paration de blindage \u00e0 distance trivaglian exploite une technologie muta-adaptative pour restaurer les mat\u00e9riaux perdus avec un effet croissant dans le temps. Cela est possible gr\u00e2ce \u00e0 l'utilisation de mutaplasmides sp\u00e9cialis\u00e9s en r\u00e9paration de blindage, comme source de nanites pour les projecteurs de r\u00e9paration \u00e0 distance. Comme le flux de mutaplasmides de r\u00e9paration de blindage est capable de s'adapter en temps r\u00e9el aux conditions sp\u00e9cifiques du vaisseau cible, de fa\u00e7on bien plus efficace que des nanites de r\u00e9paration de blindage standard, l'efficacit\u00e9 des r\u00e9parations qu'il r\u00e9alise sur une cible donn\u00e9e augmente au cours du temps pour tendre vers un r\u00e9sultat de r\u00e9paration maximum.",
+          "ja": "\u30c8\u30ea\u30b0\u30e9\u30d3\u30a2\u30f3\u88fd\u306e\u30ea\u30e2\u30fc\u30c8\u30fc\u30a2\u30fc\u30de\u30fc\u30ea\u30da\u30a2\u88c5\u5099\u306f\u3001\u640d\u50b7\u3057\u305f\u7d20\u6750\u3092\u4fee\u5fa9\u3059\u308b\u305f\u3081\u3001\u6642\u9593\u7d4c\u904e\u3067\u52b9\u679c\u304c\u5f37\u5316\u3055\u308c\u308b\u5909\u7570\u9806\u5fdc\u6027\u6280\u8853\u3092\u4f7f\u3063\u3066\u3044\u308b\u3002\u3053\u308c\u306f\u3001\u30ea\u30e2\u30fc\u30c8\u30ea\u30da\u30a2\u30d7\u30ed\u30b8\u30a7\u30af\u30bf\u30fc\u306b\u7279\u5316\u3057\u305f\u30a2\u30fc\u30de\u30fc\u30ea\u30da\u30a2\u5909\u7570\u30d7\u30e9\u30b9\u30df\u30c9\u3092\u30ca\u30ce\u30de\u30b7\u30f3\u306e\u539f\u6750\u6599\u3068\u3057\u3066\u4f7f\u3046\u3053\u3068\u3067\u5b9f\u73fe\u3057\u3066\u3044\u308b\u3002\n\n\u30a2\u30fc\u30de\u30fc\u30ea\u30da\u30a2\u5909\u7570\u30d7\u30e9\u30b9\u30df\u30c9\u306e\u6d41\u4f53\u306f\u3001\u901a\u5e38\u306e\u30a2\u30fc\u30de\u30fc\u30ea\u30da\u30a2\u30ca\u30ce\u30de\u30b7\u30f3\u3088\u308a\u9065\u304b\u306b\u52b9\u7387\u826f\u304f\u3001\u30ea\u30a2\u30eb\u30bf\u30a4\u30e0\u3067\u76ee\u6a19\u8266\u306e\u72b6\u614b\u306b\u9069\u5fdc\u3059\u308b\u3053\u3068\u304c\u3067\u304d\u308b\u3002\u305d\u308c\u306b\u3088\u308a\u3001\u3053\u306e\u30ca\u30ce\u30de\u30b7\u30f3\u6d41\u4f53\u304c\u76ee\u6a19\u306b\u4e0e\u3048\u308b\u30a2\u30fc\u30de\u30fc\u30ea\u30da\u30a2\u306e\u52b9\u7387\u306f\u3001\u30ea\u30da\u30a2\u51fa\u529b\u304c\u6700\u5927\u306b\u5230\u9054\u3059\u308b\u307e\u3067\u6642\u9593\u7d4c\u904e\u3067\u4e0a\u6607\u3057\u7d9a\u3051\u308b\u3002",
+          "ko": "\ud2b8\ub9ac\uae00\ub77c\ube44\uc548 \uc6d0\uaca9 \uc7a5\uac11 \uc218\ub9ac \uc7a5\uce58\ub294 \ubba4\ud0c0\uc801\uc751\ud615 \uae30\uc220\ub85c \uc190\uc0c1\ub41c \ubd80\uc704\ub97c \ube60\ub978 \uc18d\ub3c4\ub85c \uc218\ub9ac\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4. \ucd94\uac00\ub85c \uc6d0\uaca9 \uc218\ub9ac \uc7a5\uce58\uc5d0 \uc801\uc751\ud615 \ubba4\ud0c0\ud50c\ub77c\uc988\ubbf8\ub4dc\ub97c \uc8fc\uc785\ud568\uc73c\ub85c\uc368 \uc7a5\uac11 \uc218\ub9ac \uc7a5\uce58\uc758 \uc131\ub2a5\uc744 \ud5a5\uc0c1\ud558\uc600\uc2b5\ub2c8\ub2e4. <br><br>\ubba4\ud0c0\ud50c\ub77c\uc988\ubbf8\ub4dc \uc2a4\ud2b8\ub9bc\uc740 \uc190\uc0c1\ub41c \ud568\uc120\uc758 \uc0c1\ud0dc\uc5d0 \ub530\ub978 \uc2e4\uc2dc\uac04 \ubd84\uc11d \ubc0f \uc218\ub9ac\uac00 \uac00\ub2a5\ud558\uc5ec \uc77c\ubc18 \ub098\ub098\uc774\ud2b8\ubcf4\ub2e4 \uc6d4\ub4f1\ud55c \ud6a8\uc728\uc131\uc744 \ubcf4\uc720\ud558\uace0 \uc788\uc2b5\ub2c8\ub2e4. \uc791\ub3d9 \uc2dc \uc218\ub9ac \uc18d\ub3c4\uac00 \uc810\ucc28 \uc99d\uac00\ud569\ub2c8\ub2e4.",
+          "ru": "\u041e\u0431\u043e\u0440\u0443\u0434\u043e\u0432\u0430\u043d\u0438\u0435 \u0434\u043b\u044f \u0434\u0438\u0441\u0442\u0430\u043d\u0446\u0438\u043e\u043d\u043d\u043e\u0433\u043e \u0440\u0435\u043c\u043e\u043d\u0442\u0430 \u0431\u0440\u043e\u043d\u0438 \u0422\u0440\u0438\u0433\u043b\u0430\u0432\u0430 \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u0435\u0442 \u043c\u0443\u0442\u0430\u0434\u0430\u043f\u0442\u0438\u0432\u043d\u0443\u044e \u0442\u0435\u0445\u043d\u043e\u043b\u043e\u0433\u0438\u044e \u2014 \u043e\u043d\u0430 \u0441\u043f\u043e\u0441\u043e\u0431\u043d\u0430 \u0432\u043e\u0441\u0441\u0442\u0430\u043d\u0430\u0432\u043b\u0438\u0432\u0430\u0442\u044c \u0443\u0442\u0440\u0430\u0447\u0435\u043d\u043d\u0443\u044e \u043c\u0430\u0442\u0435\u0440\u0438\u044e, \u043f\u043e\u0441\u0442\u0435\u043f\u0435\u043d\u043d\u043e \u043f\u043e\u0432\u044b\u0448\u0430\u044f \u0441\u0432\u043e\u044e \u044d\u0444\u0444\u0435\u043a\u0442\u0438\u0432\u043d\u043e\u0441\u0442\u044c. \u042d\u0442\u043e \u0434\u043e\u0441\u0442\u0438\u0433\u0430\u0435\u0442\u0441\u044f \u0437\u0430 \u0441\u0447\u0451\u0442 \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u043d\u0438\u044f \u0430\u0434\u0430\u043f\u0442\u0438\u0432\u043d\u044b\u0445 \u043c\u0443\u0442\u0430\u043f\u043b\u0430\u0437\u043c\u0438\u0434\u043e\u0432 \u0432 \u043a\u0430\u0447\u0435\u0441\u0442\u0432\u0435 \u0437\u0430\u043f\u0430\u0441\u0430 \u043d\u0430\u043d\u0438\u0442\u043e\u0432 \u0434\u043b\u044f \u0441\u0438\u0441\u0442\u0435\u043c \u0434\u0438\u0441\u0442\u0430\u043d\u0446\u0438\u043e\u043d\u043d\u043e\u0433\u043e \u0440\u0435\u043c\u043e\u043d\u0442\u0430 \u0431\u0440\u043e\u043d\u0438. \u0422\u0430\u043a \u043a\u0430\u043a \u043f\u043e\u0442\u043e\u043a \u0440\u0435\u043c\u043e\u043d\u0442\u043d\u044b\u0445 \u043c\u0443\u0442\u0430\u043f\u043b\u0430\u0437\u043c\u0438\u0434\u043e\u0432 \u0441\u043f\u043e\u0441\u043e\u0431\u0435\u043d \u0432 \u0440\u0435\u0430\u043b\u044c\u043d\u043e\u043c \u0432\u0440\u0435\u043c\u0435\u043d\u0438 \u043f\u0440\u0438\u0441\u043f\u043e\u0441\u0430\u0431\u043b\u0438\u0432\u0430\u0442\u044c\u0441\u044f \u043a \u043e\u0441\u043e\u0431\u0435\u043d\u043d\u043e\u0441\u0442\u044f\u043c \u043a\u043e\u043d\u043a\u0440\u0435\u0442\u043d\u043e\u0433\u043e \u043a\u043e\u0440\u0430\u0431\u043b\u044f, \u044d\u0444\u0444\u0435\u043a\u0442\u0438\u0432\u043d\u043e\u0441\u0442\u044c \u0440\u0435\u043c\u043e\u043d\u0442\u043d\u044b\u0445 \u0440\u0430\u0431\u043e\u0442 \u043f\u043e\u0441\u0442\u0435\u043f\u0435\u043d\u043d\u043e \u043f\u043e\u0432\u044b\u0448\u0430\u0435\u0442\u0441\u044f, \u0441\u043e \u0432\u0440\u0435\u043c\u0435\u043d\u0435\u043c \u0434\u043e\u0441\u0442\u0438\u0433\u0430\u044f \u043c\u0430\u043a\u0441\u0438\u043c\u0430\u043b\u044c\u043d\u044b\u0445 \u0437\u043d\u0430\u0447\u0435\u043d\u0438\u0439.",
+          "zh": "\u4e09\u795e\u88d4\u8fdc\u7a0b\u88c5\u7532\u7ef4\u4fee\u8bbe\u5907\u4f7f\u7528\u4e86\u7a81\u53d8\u9002\u5e94\u6280\u672f\u6765\u590d\u539f\u5931\u53bb\u7684\u6750\u6599\uff0c\u5176\u6548\u679c\u968f\u7740\u65f6\u95f4\u589e\u52a0\u800c\u63d0\u5347\u3002\u5b83\u7528\u7279\u6b8a\u7684\u88c5\u7532\u7ef4\u4fee\u7a81\u53d8\u8d28\u4f53\u4f5c\u4e3a\u8fdc\u7a0b\u7ef4\u4fee\u6295\u5c04\u5668\u4f7f\u7528\u7684\u7eb3\u7c73\u4f53\u539f\u6599\u3002\n\n\n\n\u88c5\u7532\u7ef4\u4fee\u7a81\u53d8\u8d28\u4f53\u53ef\u4ee5\u6839\u636e\u5177\u4f53\u7684\u76ee\u6807\u8230\u8239\u60c5\u51b5\u800c\u5b9e\u65f6\u8fdb\u884c\u81ea\u8eab\u9002\u5e94\uff0c\u6548\u7387\u8fdc\u9ad8\u4e8e\u6807\u51c6\u88c5\u7532\u7ef4\u4fee\u7eb3\u7c73\u4f53\uff0c\u5bf9\u5355\u4e00\u76ee\u6807\u7684\u7ef4\u4fee\u6548\u7387\u968f\u7740\u65f6\u95f4\u589e\u52a0\u800c\u63d0\u5347\uff0c\u76f4\u5230\u8fbe\u5230\u6700\u5927\u7ef4\u4fee\u8f93\u51fa\u80fd\u529b\u3002"
+        },
+        "graphicID": 22326,
+        "groupID": 2018,
+        "iconID": 22091,
+        "isRepackable": true,
+        "marketGroupID": 2529,
+        "mass": 20.0,
+        "metaGroupID": 1,
+        "metaLevel": 1,
+        "name": {
+          "de": "Heavy Mutadaptive Scoped Remote Armor Repairer",
+          "en": "Heavy Mutadaptive Scoped Remote Armor Repairer",
+          "es": "Reparador de blindaje remoto dirigido mutadaptativo pesado",
+          "fr": "R\u00e9parateur de blindage \u00e0 distance muta-adaptatif lourd longue port\u00e9e",
+          "ja": "\u5927\u578b\u53ef\u5909\u6027\u30b9\u30b3\u30fc\u30d7\u5f0f\u30ea\u30e2\u30fc\u30c8\u30fb\u30a2\u30fc\u30de\u30fc\u30ea\u30da\u30a2\u30e9",
+          "ko": "\ub300\ud615 \ubba4\ud0c0\uc801\uc751\uc131 \uc2a4\ucf54\ud504 \uc6d0\uaca9 \uc7a5\uac11\uc218\ub9ac \uc7a5\uce58",
+          "ru": "Heavy Mutadaptive Scoped Remote Armor Repairer",
+          "zh": "\u91cd\u578b\u7a81\u53d8\u9002\u5e94\u89c6\u91ce\u578b\u8fdc\u7a0b\u88c5\u7532\u7ef4\u4fee\u5668"
+        },
+        "packagedVolume": 10.0,
+        "portionSize": 1,
+        "published": true,
+        "techLevel": 1,
+        "variationParentTypeID": 49770,
+        "volume": 10.0
+      },
+      "dogma": {
+        "_key": 49771,
+        "dogmaAttributes": [
+          {
+            "attributeID": 6,
+            "value": 465.0
+          },
+          {
+            "attributeID": 9,
+            "value": 40.0
+          },
+          {
+            "attributeID": 30,
+            "value": 360.0
+          },
+          {
+            "attributeID": 50,
+            "value": 60.0
+          },
+          {
+            "attributeID": 54,
+            "value": 11625.0
+          },
+          {
+            "attributeID": 73,
+            "value": 6000.0
+          },
+          {
+            "attributeID": 84,
+            "value": 448.0
+          },
+          {
+            "attributeID": 182,
+            "value": 16069.0
+          },
+          {
+            "attributeID": 277,
+            "value": 2.0
+          },
+          {
+            "attributeID": 422,
+            "value": 1.0
+          },
+          {
+            "attributeID": 633,
+            "value": 1.0
+          },
+          {
+            "attributeID": 1180,
+            "value": 0.01
+          },
+          {
+            "attributeID": 1206,
+            "value": -15.0
+          },
+          {
+            "attributeID": 1211,
+            "value": 2.0
+          },
+          {
+            "attributeID": 1212,
+            "value": 1.0
+          },
+          {
+            "attributeID": 1230,
+            "value": 10.0
+          },
+          {
+            "attributeID": 1302,
+            "value": 49712.0
+          },
+          {
+            "attributeID": 1303,
+            "value": 49713.0
+          },
+          {
+            "attributeID": 1544,
+            "value": 1.0
+          },
+          {
+            "attributeID": 2044,
+            "value": 0.0
+          },
+          {
+            "attributeID": 2796,
+            "value": 0.1
+          },
+          {
+            "attributeID": 2797,
+            "value": 1.5
+          }
+        ],
+        "dogmaEffects": [
+          {
+            "effectID": 12,
+            "isDefault": false
+          },
+          {
+            "effectID": 16,
+            "isDefault": false
+          },
+          {
+            "effectID": 3200,
+            "isDefault": false
+          },
+          {
+            "effectID": 7166,
+            "isDefault": true
+          }
+        ]
+      }
+    },
+    "49772": {
+      "type": {
+        "_key": 49772,
+        "basePrice": 12470.0,
+        "description": {
+          "de": "Panzerungs-Fernreparatursysteme von Triglavia verwenden eine mutadaptive Technologie, um im Laufe der Zeit verlorenes Material mit zunehmender Wirkung wiederherzustellen. Dies wird durch die Verwendung spezieller Panzerungsreparatur-Mutaplasmide als Nanobot-Rohmaterial f\u00fcr Fernreparaturprojektoren erreicht. Da der Panzerungsreparatur-Mutaplasmidstrom sich in Echtzeit viel effizienter an die spezifischen Zielschiffbedingungen anpassen kann als herk\u00f6mmliche Panzerungsreparatur-Nanobots, steigt die Effizienz der Panzerungsreparatur, die der Nanobotstrom an einem bestimmten Ziel durchf\u00fchrt, mit der Zeit zur maximalen Reparaturleistung an.",
+          "en": "Triglavian remote armor repair equipment use mutadaptive technology to restore lost material with escalating effect over time. This is achieved using specialized armor repair mutaplasmids as nanite feedstock for the remote repair projectors.\n\nAs the armor repair mutaplasmid stream is able to adapt itself in real-time to specific target ship conditions far more efficiently than standard armor repair nanites, the efficiency of armor repairing performed by the nanite stream on a given target increases over time towards a maximal repair output.",
+          "es": "El equipo triglaviano de reparaci\u00f3n remota de blindajes usa tecnolog\u00eda mutadaptativa para restablecer el material perdido con un efecto intensificador gradual. Se consigue usando mutapl\u00e1smidos especializados en la reparaci\u00f3n de blindajes, como alimentadores de nanobots para los proyectores de reparaci\u00f3n a distancia.\n\n\n\nComo el flujo de mutapl\u00e1smidos de reparaci\u00f3n del blindaje se adapta en tiempo real a las condiciones espec\u00edficas de la nave objetivo de forma mucho m\u00e1s eficiente que los nanobots est\u00e1ndar, la eficiencia en la reconstrucci\u00f3n del blindaje aumenta con el tiempo hasta alcanzar el m\u00e1ximo rendimiento de reparaci\u00f3n.",
+          "fr": "L'\u00e9quipement de r\u00e9paration de blindage \u00e0 distance trivaglian exploite une technologie muta-adaptative pour restaurer les mat\u00e9riaux perdus avec un effet croissant dans le temps. Cela est possible gr\u00e2ce \u00e0 l'utilisation de mutaplasmides sp\u00e9cialis\u00e9s en r\u00e9paration de blindage, comme source de nanites pour les projecteurs de r\u00e9paration \u00e0 distance. Comme le flux de mutaplasmides de r\u00e9paration de blindage est capable de s'adapter en temps r\u00e9el aux conditions sp\u00e9cifiques du vaisseau cible, de fa\u00e7on bien plus efficace que des nanites de r\u00e9paration de blindage standard, l'efficacit\u00e9 des r\u00e9parations qu'il r\u00e9alise sur une cible donn\u00e9e augmente au cours du temps pour tendre vers un r\u00e9sultat de r\u00e9paration maximum.",
+          "ja": "\u30c8\u30ea\u30b0\u30e9\u30d3\u30a2\u30f3\u88fd\u306e\u30ea\u30e2\u30fc\u30c8\u30fc\u30a2\u30fc\u30de\u30fc\u30ea\u30da\u30a2\u88c5\u5099\u306f\u3001\u640d\u50b7\u3057\u305f\u7d20\u6750\u3092\u4fee\u5fa9\u3059\u308b\u305f\u3081\u3001\u6642\u9593\u7d4c\u904e\u3067\u52b9\u679c\u304c\u5f37\u5316\u3055\u308c\u308b\u5909\u7570\u9806\u5fdc\u6027\u6280\u8853\u3092\u4f7f\u3063\u3066\u3044\u308b\u3002\u3053\u308c\u306f\u3001\u30ea\u30e2\u30fc\u30c8\u30ea\u30da\u30a2\u30d7\u30ed\u30b8\u30a7\u30af\u30bf\u30fc\u306b\u7279\u5316\u3057\u305f\u30a2\u30fc\u30de\u30fc\u30ea\u30da\u30a2\u5909\u7570\u30d7\u30e9\u30b9\u30df\u30c9\u3092\u30ca\u30ce\u30de\u30b7\u30f3\u306e\u539f\u6750\u6599\u3068\u3057\u3066\u4f7f\u3046\u3053\u3068\u3067\u5b9f\u73fe\u3057\u3066\u3044\u308b\u3002\n\n\u30a2\u30fc\u30de\u30fc\u30ea\u30da\u30a2\u5909\u7570\u30d7\u30e9\u30b9\u30df\u30c9\u306e\u6d41\u4f53\u306f\u3001\u901a\u5e38\u306e\u30a2\u30fc\u30de\u30fc\u30ea\u30da\u30a2\u30ca\u30ce\u30de\u30b7\u30f3\u3088\u308a\u9065\u304b\u306b\u52b9\u7387\u826f\u304f\u3001\u30ea\u30a2\u30eb\u30bf\u30a4\u30e0\u3067\u76ee\u6a19\u8266\u306e\u72b6\u614b\u306b\u9069\u5fdc\u3059\u308b\u3053\u3068\u304c\u3067\u304d\u308b\u3002\u76ee\u6a19\u306b\u5bfe\u3059\u308b\u30ca\u30ce\u30de\u30b7\u30f3\u6d41\u4f53\u306e\u30a2\u30fc\u30de\u30fc\u30ea\u30da\u30a2\u52b9\u7387\u306f\u3001\u30ea\u30da\u30a2\u51fa\u529b\u304c\u6700\u5927\u306b\u5230\u9054\u3059\u308b\u307e\u3067\u5f90\u3005\u306b\u4e0a\u6607\u3059\u308b\u3002",
+          "ko": "\ud2b8\ub9ac\uae00\ub77c\ube44\uc548 \uc6d0\uaca9 \uc7a5\uac11 \uc218\ub9ac \uc7a5\uce58\ub294 \ubba4\ud0c0\uc801\uc751\ud615 \uae30\uc220\ub85c \uc190\uc0c1\ub41c \ubd80\uc704\ub97c \ube60\ub978 \uc18d\ub3c4\ub85c \uc218\ub9ac\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4. \ucd94\uac00\ub85c \uc6d0\uaca9 \uc218\ub9ac \uc7a5\uce58\uc5d0 \uc801\uc751\ud615 \ubba4\ud0c0\ud50c\ub77c\uc988\ubbf8\ub4dc\ub97c \uc8fc\uc785\ud568\uc73c\ub85c\uc368 \uc7a5\uac11 \uc218\ub9ac \uc7a5\uce58\uc758 \uc131\ub2a5\uc744 \ud5a5\uc0c1\ud558\uc600\uc2b5\ub2c8\ub2e4. <br><br>\ubba4\ud0c0\ud50c\ub77c\uc988\ubbf8\ub4dc \uc2a4\ud2b8\ub9bc\uc740 \uc190\uc0c1\ub41c \ud568\uc120\uc758 \uc0c1\ud0dc\uc5d0 \ub530\ub978 \uc2e4\uc2dc\uac04 \ubd84\uc11d \ubc0f \uc218\ub9ac\uac00 \uac00\ub2a5\ud558\uc5ec \uc77c\ubc18 \ub098\ub098\uc774\ud2b8\ubcf4\ub2e4 \uc6d4\ub4f1\ud55c \ud6a8\uc728\uc131\uc744 \ubcf4\uc720\ud558\uace0 \uc788\uc2b5\ub2c8\ub2e4. \uc791\ub3d9 \uc2dc \uc218\ub9ac \uc18d\ub3c4\uac00 \uc810\ucc28 \uc99d\uac00\ud569\ub2c8\ub2e4.",
+          "ru": "\u041e\u0431\u043e\u0440\u0443\u0434\u043e\u0432\u0430\u043d\u0438\u0435 \u0434\u043b\u044f \u0434\u0438\u0441\u0442\u0430\u043d\u0446\u0438\u043e\u043d\u043d\u043e\u0433\u043e \u0440\u0435\u043c\u043e\u043d\u0442\u0430 \u0431\u0440\u043e\u043d\u0438 \u0422\u0440\u0438\u0433\u043b\u0430\u0432\u0430 \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u0435\u0442 \u043c\u0443\u0442\u0430\u0434\u0430\u043f\u0442\u0438\u0432\u043d\u0443\u044e \u0442\u0435\u0445\u043d\u043e\u043b\u043e\u0433\u0438\u044e \u2014 \u043e\u043d\u0430 \u0441\u043f\u043e\u0441\u043e\u0431\u043d\u0430 \u0432\u043e\u0441\u0441\u0442\u0430\u043d\u0430\u0432\u043b\u0438\u0432\u0430\u0442\u044c \u0443\u0442\u0440\u0430\u0447\u0435\u043d\u043d\u0443\u044e \u043c\u0430\u0442\u0435\u0440\u0438\u044e, \u043f\u043e\u0441\u0442\u0435\u043f\u0435\u043d\u043d\u043e \u043f\u043e\u0432\u044b\u0448\u0430\u044f \u0441\u0432\u043e\u044e \u044d\u0444\u0444\u0435\u043a\u0442\u0438\u0432\u043d\u043e\u0441\u0442\u044c. \u042d\u0442\u043e \u0434\u043e\u0441\u0442\u0438\u0433\u0430\u0435\u0442\u0441\u044f \u0437\u0430 \u0441\u0447\u0451\u0442 \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u043d\u0438\u044f \u0430\u0434\u0430\u043f\u0442\u0438\u0432\u043d\u044b\u0445 \u043c\u0443\u0442\u0430\u043f\u043b\u0430\u0437\u043c\u0438\u0434\u043e\u0432 \u0432 \u043a\u0430\u0447\u0435\u0441\u0442\u0432\u0435 \u0437\u0430\u043f\u0430\u0441\u0430 \u043d\u0430\u043d\u0438\u0442\u043e\u0432 \u0434\u043b\u044f \u0441\u0438\u0441\u0442\u0435\u043c \u0434\u0438\u0441\u0442\u0430\u043d\u0446\u0438\u043e\u043d\u043d\u043e\u0433\u043e \u0440\u0435\u043c\u043e\u043d\u0442\u0430 \u0431\u0440\u043e\u043d\u0438. \u0422\u0430\u043a \u043a\u0430\u043a \u043f\u043e\u0442\u043e\u043a \u0440\u0435\u043c\u043e\u043d\u0442\u043d\u044b\u0445 \u043c\u0443\u0442\u0430\u043f\u043b\u0430\u0437\u043c\u0438\u0434\u043e\u0432 \u0441\u043f\u043e\u0441\u043e\u0431\u0435\u043d \u0432 \u0440\u0435\u0430\u043b\u044c\u043d\u043e\u043c \u0432\u0440\u0435\u043c\u0435\u043d\u0438 \u043f\u0440\u0438\u0441\u043f\u043e\u0441\u0430\u0431\u043b\u0438\u0432\u0430\u0442\u044c\u0441\u044f \u043a \u043e\u0441\u043e\u0431\u0435\u043d\u043d\u043e\u0441\u0442\u044f\u043c \u043a\u043e\u043d\u043a\u0440\u0435\u0442\u043d\u043e\u0433\u043e \u043a\u043e\u0440\u0430\u0431\u043b\u044f, \u044d\u0444\u0444\u0435\u043a\u0442\u0438\u0432\u043d\u043e\u0441\u0442\u044c \u0440\u0435\u043c\u043e\u043d\u0442\u043d\u044b\u0445 \u0440\u0430\u0431\u043e\u0442 \u043f\u043e\u0441\u0442\u0435\u043f\u0435\u043d\u043d\u043e \u043f\u043e\u0432\u044b\u0448\u0430\u0435\u0442\u0441\u044f, \u0441\u043e \u0432\u0440\u0435\u043c\u0435\u043d\u0435\u043c \u0434\u043e\u0441\u0442\u0438\u0433\u0430\u044f \u043c\u0430\u043a\u0441\u0438\u043c\u0430\u043b\u044c\u043d\u044b\u0445 \u0437\u043d\u0430\u0447\u0435\u043d\u0438\u0439.",
+          "zh": "\u4e09\u795e\u88d4\u8fdc\u7a0b\u88c5\u7532\u7ef4\u4fee\u8bbe\u5907\u4f7f\u7528\u4e86\u7a81\u53d8\u9002\u5e94\u6280\u672f\u6765\u590d\u539f\u5931\u53bb\u7684\u6750\u6599\uff0c\u5176\u6548\u679c\u968f\u7740\u65f6\u95f4\u589e\u52a0\u800c\u63d0\u5347\u3002\u5b83\u7528\u7279\u6b8a\u7684\u88c5\u7532\u7ef4\u4fee\u7a81\u53d8\u8d28\u4f53\u4f5c\u4e3a\u8fdc\u7a0b\u7ef4\u4fee\u6295\u5c04\u5668\u4f7f\u7528\u7684\u7eb3\u7c73\u4f53\u539f\u6599\u3002\n\n\n\n\u88c5\u7532\u7ef4\u4fee\u7a81\u53d8\u8d28\u4f53\u53ef\u4ee5\u6839\u636e\u5177\u4f53\u7684\u76ee\u6807\u8230\u8239\u60c5\u51b5\u800c\u5b9e\u65f6\u8fdb\u884c\u81ea\u8eab\u9002\u5e94\uff0c\u6548\u7387\u8fdc\u9ad8\u4e8e\u6807\u51c6\u88c5\u7532\u7ef4\u4fee\u7eb3\u7c73\u4f53\uff0c\u5bf9\u5355\u4e00\u76ee\u6807\u7684\u7ef4\u4fee\u6548\u7387\u968f\u7740\u65f6\u95f4\u589e\u52a0\u800c\u63d0\u5347\uff0c\u76f4\u5230\u8fbe\u5230\u6700\u5927\u7ef4\u4fee\u8f93\u51fa\u80fd\u529b\u3002"
+        },
+        "graphicID": 22326,
+        "groupID": 2018,
+        "iconID": 22091,
+        "isRepackable": true,
+        "marketGroupID": 2529,
+        "mass": 20.0,
+        "metaGroupID": 1,
+        "metaLevel": 1,
+        "name": {
+          "de": "Heavy Mutadaptive Compact Remote Armor Repairer",
+          "en": "Heavy Mutadaptive Compact Remote Armor Repairer",
+          "es": "Reparador de blindaje remoto compacto mutadaptativo pesado\u00a0I",
+          "fr": "R\u00e9parateur de blindage \u00e0 distance muta-adaptatif lourd compact",
+          "ja": "\u5927\u578b\u5909\u7570\u9806\u5fdc\u6027\u30b3\u30f3\u30d1\u30af\u30c8\u30ea\u30e2\u30fc\u30c8\u30a2\u30fc\u30de\u30fc\u30ea\u30da\u30a2\u30e9",
+          "ko": "\ub300\ud615 \ubba4\ud0c0\uc801\uc751\uc131 \ucef4\ud329\ud2b8 \uc6d0\uaca9 \uc7a5\uac11\uc218\ub9ac \uc7a5\uce58",
+          "ru": "Heavy Mutadaptive Compact Remote Armor Repairer",
+          "zh": "\u91cd\u578b\u7a81\u53d8\u9002\u5e94\u7d27\u51d1\u578b\u8fdc\u7a0b\u88c5\u7532\u7ef4\u4fee\u5668"
+        },
+        "packagedVolume": 10.0,
+        "portionSize": 1,
+        "published": true,
+        "techLevel": 1,
+        "variationParentTypeID": 49770,
+        "volume": 10.0
+      },
+      "dogma": {
+        "_key": 49772,
+        "dogmaAttributes": [
+          {
+            "attributeID": 6,
+            "value": 465.0
+          },
+          {
+            "attributeID": 9,
+            "value": 40.0
+          },
+          {
+            "attributeID": 30,
+            "value": 330.0
+          },
+          {
+            "attributeID": 50,
+            "value": 48.0
+          },
+          {
+            "attributeID": 54,
+            "value": 10750.0
+          },
+          {
+            "attributeID": 73,
+            "value": 6000.0
+          },
+          {
+            "attributeID": 84,
+            "value": 448.0
+          },
+          {
+            "attributeID": 182,
+            "value": 16069.0
+          },
+          {
+            "attributeID": 277,
+            "value": 2.0
+          },
+          {
+            "attributeID": 422,
+            "value": 1.0
+          },
+          {
+            "attributeID": 633,
+            "value": 1.0
+          },
+          {
+            "attributeID": 1180,
+            "value": 0.01
+          },
+          {
+            "attributeID": 1206,
+            "value": -15.0
+          },
+          {
+            "attributeID": 1211,
+            "value": 2.0
+          },
+          {
+            "attributeID": 1212,
+            "value": 1.0
+          },
+          {
+            "attributeID": 1230,
+            "value": 10.0
+          },
+          {
+            "attributeID": 1302,
+            "value": 49712.0
+          },
+          {
+            "attributeID": 1303,
+            "value": 49713.0
+          },
+          {
+            "attributeID": 1544,
+            "value": 1.0
+          },
+          {
+            "attributeID": 2044,
+            "value": 0.0
+          },
+          {
+            "attributeID": 2796,
+            "value": 0.1
+          },
+          {
+            "attributeID": 2797,
+            "value": 1.5
+          }
+        ],
+        "dogmaEffects": [
+          {
+            "effectID": 12,
+            "isDefault": false
+          },
+          {
+            "effectID": 16,
+            "isDefault": false
+          },
+          {
+            "effectID": 3200,
+            "isDefault": false
+          },
+          {
+            "effectID": 7166,
+            "isDefault": true
+          }
+        ]
+      }
+    },
+    "49773": {
+      "type": {
+        "_key": 49773,
+        "basePrice": 12470.0,
+        "description": {
+          "de": "Panzerungs-Fernreparatursysteme von Triglavia verwenden eine mutadaptive Technologie, um im Laufe der Zeit verlorenes Material mit zunehmender Wirkung wiederherzustellen. Dies wird durch die Verwendung spezieller Panzerungsreparatur-Mutaplasmide als Nanobot-Rohmaterial f\u00fcr Fernreparaturprojektoren erreicht. Da der Panzerungsreparatur-Mutaplasmidstrom sich in Echtzeit viel effizienter an die spezifischen Zielschiffbedingungen anpassen kann als herk\u00f6mmliche Panzerungsreparatur-Nanobots, steigt die Effizienz der Panzerungsreparatur, die der Nanobotstrom an einem bestimmten Ziel durchf\u00fchrt, mit der Zeit zur maximalen Reparaturleistung an.",
+          "en": "Triglavian remote armor repair equipment use mutadaptive technology to restore lost material with escalating effect over time. This is achieved using specialized armor repair mutaplasmids as nanite feedstock for the remote repair projectors.\n\nAs the armor repair mutaplasmid stream is able to adapt itself in real-time to specific target ship conditions far more efficiently than standard armor repair nanites, the efficiency of armor repairing performed by the nanite stream on a given target increases over time towards a maximal repair output.",
+          "es": "El equipo triglaviano de reparaci\u00f3n remota de blindajes usa tecnolog\u00eda mutadaptativa para restablecer el material perdido con un efecto intensificador gradual. Se consigue usando mutapl\u00e1smidos especializados en la reparaci\u00f3n de blindajes, como alimentadores de nanobots para los proyectores de reparaci\u00f3n a distancia.\n\n\n\nComo el flujo de mutapl\u00e1smidos de reparaci\u00f3n del blindaje se adapta en tiempo real a las condiciones espec\u00edficas de la nave objetivo de forma mucho m\u00e1s eficiente que los nanobots est\u00e1ndar, la eficiencia en la reconstrucci\u00f3n del blindaje aumenta con el tiempo hasta alcanzar el m\u00e1ximo rendimiento de reparaci\u00f3n.",
+          "fr": "L'\u00e9quipement de r\u00e9paration de blindage \u00e0 distance trivaglian exploite une technologie muta-adaptative pour restaurer les mat\u00e9riaux perdus avec un effet croissant dans le temps. Cela est possible gr\u00e2ce \u00e0 l'utilisation de mutaplasmides sp\u00e9cialis\u00e9s en r\u00e9paration de blindage, comme source de nanites pour les projecteurs de r\u00e9paration \u00e0 distance. Comme le flux de mutaplasmides de r\u00e9paration de blindage est capable de s'adapter en temps r\u00e9el aux conditions sp\u00e9cifiques du vaisseau cible, de fa\u00e7on bien plus efficace que des nanites de r\u00e9paration de blindage standard, l'efficacit\u00e9 des r\u00e9parations qu'il r\u00e9alise sur une cible donn\u00e9e augmente au cours du temps pour tendre vers un r\u00e9sultat de r\u00e9paration maximum.",
+          "ja": "\u30c8\u30ea\u30b0\u30e9\u30d3\u30a2\u30f3\u88fd\u306e\u30ea\u30e2\u30fc\u30c8\u30fc\u30a2\u30fc\u30de\u30fc\u30ea\u30da\u30a2\u88c5\u5099\u306f\u3001\u640d\u50b7\u3057\u305f\u7d20\u6750\u3092\u4fee\u5fa9\u3059\u308b\u305f\u3081\u3001\u6642\u9593\u7d4c\u904e\u3067\u52b9\u679c\u304c\u5f37\u5316\u3055\u308c\u308b\u5909\u7570\u9806\u5fdc\u6027\u6280\u8853\u3092\u4f7f\u3063\u3066\u3044\u308b\u3002\u3053\u308c\u306f\u3001\u30ea\u30e2\u30fc\u30c8\u30ea\u30da\u30a2\u30d7\u30ed\u30b8\u30a7\u30af\u30bf\u30fc\u306b\u7279\u5316\u3057\u305f\u30a2\u30fc\u30de\u30fc\u30ea\u30da\u30a2\u5909\u7570\u30d7\u30e9\u30b9\u30df\u30c9\u3092\u30ca\u30ce\u30de\u30b7\u30f3\u306e\u539f\u6750\u6599\u3068\u3057\u3066\u4f7f\u3046\u3053\u3068\u3067\u5b9f\u73fe\u3057\u3066\u3044\u308b\u3002\n\n\u30a2\u30fc\u30de\u30fc\u30ea\u30da\u30a2\u5909\u7570\u30d7\u30e9\u30b9\u30df\u30c9\u306e\u6d41\u4f53\u306f\u3001\u901a\u5e38\u306e\u30a2\u30fc\u30de\u30fc\u30ea\u30da\u30a2\u30ca\u30ce\u30de\u30b7\u30f3\u3088\u308a\u9065\u304b\u306b\u52b9\u7387\u826f\u304f\u3001\u30ea\u30a2\u30eb\u30bf\u30a4\u30e0\u3067\u76ee\u6a19\u8266\u306e\u72b6\u614b\u306b\u9069\u5fdc\u3059\u308b\u3053\u3068\u304c\u3067\u304d\u308b\u3002\u76ee\u6a19\u306b\u5bfe\u3059\u308b\u30ca\u30ce\u30de\u30b7\u30f3\u6d41\u4f53\u306e\u30a2\u30fc\u30de\u30fc\u30ea\u30da\u30a2\u52b9\u7387\u306f\u3001\u30ea\u30da\u30a2\u51fa\u529b\u304c\u6700\u5927\u306b\u5230\u9054\u3059\u308b\u307e\u3067\u5f90\u3005\u306b\u4e0a\u6607\u3059\u308b\u3002",
+          "ko": "\ud2b8\ub9ac\uae00\ub77c\ube44\uc548 \uc6d0\uaca9 \uc7a5\uac11 \uc218\ub9ac \uc7a5\uce58\ub294 \ubba4\ud0c0\uc801\uc751\ud615 \uae30\uc220\ub85c \uc190\uc0c1\ub41c \ubd80\uc704\ub97c \ube60\ub978 \uc18d\ub3c4\ub85c \uc218\ub9ac\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4. \ucd94\uac00\ub85c \uc6d0\uaca9 \uc218\ub9ac \uc7a5\uce58\uc5d0 \uc801\uc751\ud615 \ubba4\ud0c0\ud50c\ub77c\uc988\ubbf8\ub4dc\ub97c \uc8fc\uc785\ud568\uc73c\ub85c\uc368 \uc7a5\uac11 \uc218\ub9ac \uc7a5\uce58\uc758 \uc131\ub2a5\uc744 \ud5a5\uc0c1\ud558\uc600\uc2b5\ub2c8\ub2e4. <br><br>\ubba4\ud0c0\ud50c\ub77c\uc988\ubbf8\ub4dc \uc2a4\ud2b8\ub9bc\uc740 \uc190\uc0c1\ub41c \ud568\uc120\uc758 \uc0c1\ud0dc\uc5d0 \ub530\ub978 \uc2e4\uc2dc\uac04 \ubd84\uc11d \ubc0f \uc218\ub9ac\uac00 \uac00\ub2a5\ud558\uc5ec \uc77c\ubc18 \ub098\ub098\uc774\ud2b8\ubcf4\ub2e4 \uc6d4\ub4f1\ud55c \ud6a8\uc728\uc131\uc744 \ubcf4\uc720\ud558\uace0 \uc788\uc2b5\ub2c8\ub2e4. \uc791\ub3d9 \uc2dc \uc218\ub9ac \uc18d\ub3c4\uac00 \uc810\ucc28 \uc99d\uac00\ud569\ub2c8\ub2e4.",
+          "ru": "\u041e\u0431\u043e\u0440\u0443\u0434\u043e\u0432\u0430\u043d\u0438\u0435 \u0434\u043b\u044f \u0434\u0438\u0441\u0442\u0430\u043d\u0446\u0438\u043e\u043d\u043d\u043e\u0433\u043e \u0440\u0435\u043c\u043e\u043d\u0442\u0430 \u0431\u0440\u043e\u043d\u0438 \u0422\u0440\u0438\u0433\u043b\u0430\u0432\u0430 \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u0435\u0442 \u043c\u0443\u0442\u0430\u0434\u0430\u043f\u0442\u0438\u0432\u043d\u0443\u044e \u0442\u0435\u0445\u043d\u043e\u043b\u043e\u0433\u0438\u044e \u2014 \u043e\u043d\u0430 \u0441\u043f\u043e\u0441\u043e\u0431\u043d\u0430 \u0432\u043e\u0441\u0441\u0442\u0430\u043d\u0430\u0432\u043b\u0438\u0432\u0430\u0442\u044c \u0443\u0442\u0440\u0430\u0447\u0435\u043d\u043d\u0443\u044e \u043c\u0430\u0442\u0435\u0440\u0438\u044e, \u043f\u043e\u0441\u0442\u0435\u043f\u0435\u043d\u043d\u043e \u043f\u043e\u0432\u044b\u0448\u0430\u044f \u0441\u0432\u043e\u044e \u044d\u0444\u0444\u0435\u043a\u0442\u0438\u0432\u043d\u043e\u0441\u0442\u044c. \u042d\u0442\u043e \u0434\u043e\u0441\u0442\u0438\u0433\u0430\u0435\u0442\u0441\u044f \u0437\u0430 \u0441\u0447\u0451\u0442 \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u043d\u0438\u044f \u0430\u0434\u0430\u043f\u0442\u0438\u0432\u043d\u044b\u0445 \u043c\u0443\u0442\u0430\u043f\u043b\u0430\u0437\u043c\u0438\u0434\u043e\u0432 \u0432 \u043a\u0430\u0447\u0435\u0441\u0442\u0432\u0435 \u0437\u0430\u043f\u0430\u0441\u0430 \u043d\u0430\u043d\u0438\u0442\u043e\u0432 \u0434\u043b\u044f \u0441\u0438\u0441\u0442\u0435\u043c \u0434\u0438\u0441\u0442\u0430\u043d\u0446\u0438\u043e\u043d\u043d\u043e\u0433\u043e \u0440\u0435\u043c\u043e\u043d\u0442\u0430 \u0431\u0440\u043e\u043d\u0438. \u0422\u0430\u043a \u043a\u0430\u043a \u043f\u043e\u0442\u043e\u043a \u0440\u0435\u043c\u043e\u043d\u0442\u043d\u044b\u0445 \u043c\u0443\u0442\u0430\u043f\u043b\u0430\u0437\u043c\u0438\u0434\u043e\u0432 \u0441\u043f\u043e\u0441\u043e\u0431\u0435\u043d \u0432 \u0440\u0435\u0430\u043b\u044c\u043d\u043e\u043c \u0432\u0440\u0435\u043c\u0435\u043d\u0438 \u043f\u0440\u0438\u0441\u043f\u043e\u0441\u0430\u0431\u043b\u0438\u0432\u0430\u0442\u044c\u0441\u044f \u043a \u043e\u0441\u043e\u0431\u0435\u043d\u043d\u043e\u0441\u0442\u044f\u043c \u043a\u043e\u043d\u043a\u0440\u0435\u0442\u043d\u043e\u0433\u043e \u043a\u043e\u0440\u0430\u0431\u043b\u044f, \u044d\u0444\u0444\u0435\u043a\u0442\u0438\u0432\u043d\u043e\u0441\u0442\u044c \u0440\u0435\u043c\u043e\u043d\u0442\u043d\u044b\u0445 \u0440\u0430\u0431\u043e\u0442 \u043f\u043e\u0441\u0442\u0435\u043f\u0435\u043d\u043d\u043e \u043f\u043e\u0432\u044b\u0448\u0430\u0435\u0442\u0441\u044f, \u0441\u043e \u0432\u0440\u0435\u043c\u0435\u043d\u0435\u043c \u0434\u043e\u0441\u0442\u0438\u0433\u0430\u044f \u043c\u0430\u043a\u0441\u0438\u043c\u0430\u043b\u044c\u043d\u044b\u0445 \u0437\u043d\u0430\u0447\u0435\u043d\u0438\u0439.",
+          "zh": "\u4e09\u795e\u88d4\u8fdc\u7a0b\u88c5\u7532\u7ef4\u4fee\u8bbe\u5907\u4f7f\u7528\u4e86\u7a81\u53d8\u9002\u5e94\u6280\u672f\u6765\u590d\u539f\u5931\u53bb\u7684\u6750\u6599\uff0c\u5176\u6548\u679c\u968f\u7740\u65f6\u95f4\u589e\u52a0\u800c\u63d0\u5347\u3002\u5b83\u7528\u7279\u6b8a\u7684\u88c5\u7532\u7ef4\u4fee\u7a81\u53d8\u8d28\u4f53\u4f5c\u4e3a\u8fdc\u7a0b\u7ef4\u4fee\u6295\u5c04\u5668\u4f7f\u7528\u7684\u7eb3\u7c73\u4f53\u539f\u6599\u3002\n\n\n\n\u88c5\u7532\u7ef4\u4fee\u7a81\u53d8\u8d28\u4f53\u53ef\u4ee5\u6839\u636e\u5177\u4f53\u7684\u76ee\u6807\u8230\u8239\u60c5\u51b5\u800c\u5b9e\u65f6\u8fdb\u884c\u81ea\u8eab\u9002\u5e94\uff0c\u6548\u7387\u8fdc\u9ad8\u4e8e\u6807\u51c6\u88c5\u7532\u7ef4\u4fee\u7eb3\u7c73\u4f53\uff0c\u5bf9\u5355\u4e00\u76ee\u6807\u7684\u7ef4\u4fee\u6548\u7387\u968f\u7740\u65f6\u95f4\u589e\u52a0\u800c\u63d0\u5347\uff0c\u76f4\u5230\u8fbe\u5230\u6700\u5927\u7ef4\u4fee\u8f93\u51fa\u80fd\u529b\u3002"
+        },
+        "graphicID": 22326,
+        "groupID": 2018,
+        "iconID": 22091,
+        "isRepackable": true,
+        "marketGroupID": 2529,
+        "mass": 20.0,
+        "metaGroupID": 2,
+        "metaLevel": 5,
+        "name": {
+          "de": "Heavy Mutadaptive Remote Armor Repairer II",
+          "en": "Heavy Mutadaptive Remote Armor Repairer II",
+          "es": "Reparador de blindaje remoto mutadaptativo pesado\u00a0II",
+          "fr": "R\u00e9parateur de blindage \u00e0 distance II muta-adaptatif lourd",
+          "ja": "\u30d8\u30d3\u30fc\u30fb\u30da\u30eb\u30f3\u5927\u578b\u53ef\u5909\u6027\u30ea\u30e2\u30fc\u30c8\u30fb\u30a2\u30fc\u30de\u30fc\u30ea\u30da\u30a2\u30e9II",
+          "ko": "\ub300\ud615 \ubba4\ud0c0\uc801\uc751\uc131 \uc6d0\uaca9 \uc7a5\uac11\uc218\ub9ac \uc7a5\uce58 II",
+          "ru": "Heavy Mutadaptive Remote Armor Repairer II",
+          "zh": "\u91cd\u578b\u7a81\u53d8\u9002\u5e94\u8fdc\u7a0b\u88c5\u7532\u7ef4\u4fee\u5668 II"
+        },
+        "packagedVolume": 10.0,
+        "portionSize": 1,
+        "published": true,
+        "techLevel": 2,
+        "variationParentTypeID": 49770,
+        "volume": 10.0
+      },
+      "dogma": {
+        "_key": 49773,
+        "dogmaAttributes": [
+          {
+            "attributeID": 6,
+            "value": 513.0
+          },
+          {
+            "attributeID": 9,
+            "value": 40.0
+          },
+          {
+            "attributeID": 30,
+            "value": 396.0
+          },
+          {
+            "attributeID": 50,
+            "value": 72.0
+          },
+          {
+            "attributeID": 54,
+            "value": 12000.0
+          },
+          {
+            "attributeID": 73,
+            "value": 6000.0
+          },
+          {
+            "attributeID": 84,
+            "value": 512.0
+          },
+          {
+            "attributeID": 182,
+            "value": 16069.0
+          },
+          {
+            "attributeID": 277,
+            "value": 4.0
+          },
+          {
+            "attributeID": 422,
+            "value": 2.0
+          },
+          {
+            "attributeID": 633,
+            "value": 5.0
+          },
+          {
+            "attributeID": 1180,
+            "value": 0.02
+          },
+          {
+            "attributeID": 1206,
+            "value": -15.0
+          },
+          {
+            "attributeID": 1211,
+            "value": 2.0
+          },
+          {
+            "attributeID": 1212,
+            "value": 1.0
+          },
+          {
+            "attributeID": 1230,
+            "value": 10.0
+          },
+          {
+            "attributeID": 1302,
+            "value": 49712.0
+          },
+          {
+            "attributeID": 1303,
+            "value": 49713.0
+          },
+          {
+            "attributeID": 1544,
+            "value": 1.0
+          },
+          {
+            "attributeID": 2044,
+            "value": 0.0
+          },
+          {
+            "attributeID": 2796,
+            "value": 0.1
+          },
+          {
+            "attributeID": 2797,
+            "value": 1.5
+          }
+        ],
+        "dogmaEffects": [
+          {
+            "effectID": 12,
+            "isDefault": false
+          },
+          {
+            "effectID": 16,
+            "isDefault": false
+          },
+          {
+            "effectID": 3200,
+            "isDefault": false
+          },
+          {
+            "effectID": 7166,
+            "isDefault": true
+          }
+        ]
+      }
+    },
+    "49774": {
+      "type": {
+        "_key": 49774,
+        "basePrice": 12470.0,
+        "description": {
+          "de": "Panzerungs-Fernreparatursysteme von Triglavia verwenden eine mutadaptive Technologie, um im Laufe der Zeit verlorenes Material mit zunehmender Wirkung wiederherzustellen. Dies wird durch die Verwendung spezieller Panzerungsreparatur-Mutaplasmide als Nanobot-Rohmaterial f\u00fcr Fernreparaturprojektoren erreicht. Da der Panzerungsreparatur-Mutaplasmidstrom sich in Echtzeit viel effizienter an die spezifischen Zielschiffbedingungen anpassen kann als herk\u00f6mmliche Panzerungsreparatur-Nanobots, steigt die Effizienz der Panzerungsreparatur, die der Nanobotstrom an einem bestimmten Ziel durchf\u00fchrt, mit der Zeit zur maximalen Reparaturleistung an.",
+          "en": "Triglavian remote armor repair equipment use mutadaptive technology to restore lost material with escalating effect over time. This is achieved using specialized armor repair mutaplasmids as nanite feedstock for the remote repair projectors.\n\nAs the armor repair mutaplasmid stream is able to adapt itself in real-time to specific target ship conditions far more efficiently than standard armor repair nanites, the efficiency of armor repairing performed by the nanite stream on a given target increases over time towards a maximal repair output.",
+          "es": "El equipo triglaviano de reparaci\u00f3n remota de blindajes usa tecnolog\u00eda mutadaptativa para restablecer el material perdido con un efecto intensificador gradual. Se consigue usando mutapl\u00e1smidos especializados en la reparaci\u00f3n de blindajes, como alimentadores de nanobots para los proyectores de reparaci\u00f3n a distancia.\n\n\n\nComo el flujo de mutapl\u00e1smidos de reparaci\u00f3n del blindaje se adapta en tiempo real a las condiciones espec\u00edficas de la nave objetivo de forma mucho m\u00e1s eficiente que los nanobots est\u00e1ndar, la eficiencia en la reconstrucci\u00f3n del blindaje aumenta con el tiempo hasta alcanzar el m\u00e1ximo rendimiento de reparaci\u00f3n.",
+          "fr": "L'\u00e9quipement de r\u00e9paration de blindage \u00e0 distance trivaglian exploite une technologie muta-adaptative pour restaurer les mat\u00e9riaux perdus avec un effet croissant dans le temps. Cela est possible gr\u00e2ce \u00e0 l'utilisation de mutaplasmides sp\u00e9cialis\u00e9s en r\u00e9paration de blindage, comme source de nanites pour les projecteurs de r\u00e9paration \u00e0 distance. Comme le flux de mutaplasmides de r\u00e9paration de blindage est capable de s'adapter en temps r\u00e9el aux conditions sp\u00e9cifiques du vaisseau cible, de fa\u00e7on bien plus efficace que des nanites de r\u00e9paration de blindage standard, l'efficacit\u00e9 des r\u00e9parations qu'il r\u00e9alise sur une cible donn\u00e9e augmente au cours du temps pour tendre vers un r\u00e9sultat de r\u00e9paration maximum.",
+          "ja": "\u30c8\u30ea\u30b0\u30e9\u30d3\u30a2\u30f3\u88fd\u306e\u30ea\u30e2\u30fc\u30c8\u30fc\u30a2\u30fc\u30de\u30fc\u30ea\u30da\u30a2\u88c5\u5099\u306f\u3001\u640d\u50b7\u3057\u305f\u7d20\u6750\u3092\u4fee\u5fa9\u3059\u308b\u305f\u3081\u3001\u6642\u9593\u7d4c\u904e\u3067\u52b9\u679c\u304c\u5f37\u5316\u3055\u308c\u308b\u5909\u7570\u9806\u5fdc\u6027\u6280\u8853\u3092\u4f7f\u3063\u3066\u3044\u308b\u3002\u3053\u308c\u306f\u3001\u30ea\u30e2\u30fc\u30c8\u30ea\u30da\u30a2\u30d7\u30ed\u30b8\u30a7\u30af\u30bf\u30fc\u306b\u7279\u5316\u3057\u305f\u30a2\u30fc\u30de\u30fc\u30ea\u30da\u30a2\u5909\u7570\u30d7\u30e9\u30b9\u30df\u30c9\u3092\u30ca\u30ce\u30de\u30b7\u30f3\u306e\u539f\u6750\u6599\u3068\u3057\u3066\u4f7f\u3046\u3053\u3068\u3067\u5b9f\u73fe\u3057\u3066\u3044\u308b\u3002\n\n\u30a2\u30fc\u30de\u30fc\u30ea\u30da\u30a2\u5909\u7570\u30d7\u30e9\u30b9\u30df\u30c9\u306e\u6d41\u4f53\u306f\u3001\u901a\u5e38\u306e\u30a2\u30fc\u30de\u30fc\u30ea\u30da\u30a2\u30ca\u30ce\u30de\u30b7\u30f3\u3088\u308a\u9065\u304b\u306b\u52b9\u7387\u826f\u304f\u3001\u30ea\u30a2\u30eb\u30bf\u30a4\u30e0\u3067\u76ee\u6a19\u8266\u306e\u72b6\u614b\u306b\u9069\u5fdc\u3059\u308b\u3053\u3068\u304c\u3067\u304d\u308b\u3002\u305d\u308c\u306b\u3088\u308a\u3001\u3053\u306e\u30ca\u30ce\u30de\u30b7\u30f3\u6d41\u4f53\u304c\u76ee\u6a19\u306b\u4e0e\u3048\u308b\u30a2\u30fc\u30de\u30fc\u30ea\u30da\u30a2\u306e\u52b9\u7387\u306f\u3001\u30ea\u30da\u30a2\u51fa\u529b\u304c\u6700\u5927\u306b\u5230\u9054\u3059\u308b\u307e\u3067\u6642\u9593\u7d4c\u904e\u3067\u4e0a\u6607\u3057\u7d9a\u3051\u308b\u3002",
+          "ko": "\ud2b8\ub9ac\uae00\ub77c\ube44\uc548 \uc6d0\uaca9 \uc7a5\uac11 \uc218\ub9ac \uc7a5\uce58\ub294 \ubba4\ud0c0\uc801\uc751\ud615 \uae30\uc220\ub85c \uc190\uc0c1\ub41c \ubd80\uc704\ub97c \ube60\ub978 \uc18d\ub3c4\ub85c \uc218\ub9ac\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4. \ucd94\uac00\ub85c \uc6d0\uaca9 \uc218\ub9ac \uc7a5\uce58\uc5d0 \uc801\uc751\ud615 \ubba4\ud0c0\ud50c\ub77c\uc988\ubbf8\ub4dc\ub97c \uc8fc\uc785\ud568\uc73c\ub85c\uc368 \uc7a5\uac11 \uc218\ub9ac \uc7a5\uce58\uc758 \uc131\ub2a5\uc744 \ud5a5\uc0c1\ud558\uc600\uc2b5\ub2c8\ub2e4. <br><br>\ubba4\ud0c0\ud50c\ub77c\uc988\ubbf8\ub4dc \uc2a4\ud2b8\ub9bc\uc740 \uc190\uc0c1\ub41c \ud568\uc120\uc758 \uc0c1\ud0dc\uc5d0 \ub530\ub978 \uc2e4\uc2dc\uac04 \ubd84\uc11d \ubc0f \uc218\ub9ac\uac00 \uac00\ub2a5\ud558\uc5ec \uc77c\ubc18 \ub098\ub098\uc774\ud2b8\ubcf4\ub2e4 \uc6d4\ub4f1\ud55c \ud6a8\uc728\uc131\uc744 \ubcf4\uc720\ud558\uace0 \uc788\uc2b5\ub2c8\ub2e4. \uc791\ub3d9 \uc2dc \uc218\ub9ac \uc18d\ub3c4\uac00 \uc810\ucc28 \uc99d\uac00\ud569\ub2c8\ub2e4.",
+          "ru": "\u041e\u0431\u043e\u0440\u0443\u0434\u043e\u0432\u0430\u043d\u0438\u0435 \u0434\u043b\u044f \u0434\u0438\u0441\u0442\u0430\u043d\u0446\u0438\u043e\u043d\u043d\u043e\u0433\u043e \u0440\u0435\u043c\u043e\u043d\u0442\u0430 \u0431\u0440\u043e\u043d\u0438 \u0422\u0440\u0438\u0433\u043b\u0430\u0432\u0430 \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u0435\u0442 \u043c\u0443\u0442\u0430\u0434\u0430\u043f\u0442\u0438\u0432\u043d\u0443\u044e \u0442\u0435\u0445\u043d\u043e\u043b\u043e\u0433\u0438\u044e \u2014 \u043e\u043d\u0430 \u0441\u043f\u043e\u0441\u043e\u0431\u043d\u0430 \u0432\u043e\u0441\u0441\u0442\u0430\u043d\u0430\u0432\u043b\u0438\u0432\u0430\u0442\u044c \u0443\u0442\u0440\u0430\u0447\u0435\u043d\u043d\u0443\u044e \u043c\u0430\u0442\u0435\u0440\u0438\u044e, \u043f\u043e\u0441\u0442\u0435\u043f\u0435\u043d\u043d\u043e \u043f\u043e\u0432\u044b\u0448\u0430\u044f \u0441\u0432\u043e\u044e \u044d\u0444\u0444\u0435\u043a\u0442\u0438\u0432\u043d\u043e\u0441\u0442\u044c. \u042d\u0442\u043e \u0434\u043e\u0441\u0442\u0438\u0433\u0430\u0435\u0442\u0441\u044f \u0437\u0430 \u0441\u0447\u0451\u0442 \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u043d\u0438\u044f \u0430\u0434\u0430\u043f\u0442\u0438\u0432\u043d\u044b\u0445 \u043c\u0443\u0442\u0430\u043f\u043b\u0430\u0437\u043c\u0438\u0434\u043e\u0432 \u0432 \u043a\u0430\u0447\u0435\u0441\u0442\u0432\u0435 \u0437\u0430\u043f\u0430\u0441\u0430 \u043d\u0430\u043d\u0438\u0442\u043e\u0432 \u0434\u043b\u044f \u0441\u0438\u0441\u0442\u0435\u043c \u0434\u0438\u0441\u0442\u0430\u043d\u0446\u0438\u043e\u043d\u043d\u043e\u0433\u043e \u0440\u0435\u043c\u043e\u043d\u0442\u0430 \u0431\u0440\u043e\u043d\u0438. \u0422\u0430\u043a \u043a\u0430\u043a \u043f\u043e\u0442\u043e\u043a \u0440\u0435\u043c\u043e\u043d\u0442\u043d\u044b\u0445 \u043c\u0443\u0442\u0430\u043f\u043b\u0430\u0437\u043c\u0438\u0434\u043e\u0432 \u0441\u043f\u043e\u0441\u043e\u0431\u0435\u043d \u0432 \u0440\u0435\u0430\u043b\u044c\u043d\u043e\u043c \u0432\u0440\u0435\u043c\u0435\u043d\u0438 \u043f\u0440\u0438\u0441\u043f\u043e\u0441\u0430\u0431\u043b\u0438\u0432\u0430\u0442\u044c\u0441\u044f \u043a \u043e\u0441\u043e\u0431\u0435\u043d\u043d\u043e\u0441\u0442\u044f\u043c \u043a\u043e\u043d\u043a\u0440\u0435\u0442\u043d\u043e\u0433\u043e \u043a\u043e\u0440\u0430\u0431\u043b\u044f, \u044d\u0444\u0444\u0435\u043a\u0442\u0438\u0432\u043d\u043e\u0441\u0442\u044c \u0440\u0435\u043c\u043e\u043d\u0442\u043d\u044b\u0445 \u0440\u0430\u0431\u043e\u0442 \u043f\u043e\u0441\u0442\u0435\u043f\u0435\u043d\u043d\u043e \u043f\u043e\u0432\u044b\u0448\u0430\u0435\u0442\u0441\u044f, \u0441\u043e \u0432\u0440\u0435\u043c\u0435\u043d\u0435\u043c \u0434\u043e\u0441\u0442\u0438\u0433\u0430\u044f \u043c\u0430\u043a\u0441\u0438\u043c\u0430\u043b\u044c\u043d\u044b\u0445 \u0437\u043d\u0430\u0447\u0435\u043d\u0438\u0439.",
+          "zh": "\u4e09\u795e\u88d4\u8fdc\u7a0b\u88c5\u7532\u7ef4\u4fee\u8bbe\u5907\u4f7f\u7528\u4e86\u7a81\u53d8\u9002\u5e94\u6280\u672f\u6765\u590d\u539f\u5931\u53bb\u7684\u6750\u6599\uff0c\u5176\u6548\u679c\u968f\u7740\u65f6\u95f4\u589e\u52a0\u800c\u63d0\u5347\u3002\u5b83\u7528\u7279\u6b8a\u7684\u88c5\u7532\u7ef4\u4fee\u7a81\u53d8\u8d28\u4f53\u4f5c\u4e3a\u8fdc\u7a0b\u7ef4\u4fee\u6295\u5c04\u5668\u4f7f\u7528\u7684\u7eb3\u7c73\u4f53\u539f\u6599\u3002\n\n\n\n\u88c5\u7532\u7ef4\u4fee\u7a81\u53d8\u8d28\u4f53\u53ef\u4ee5\u6839\u636e\u5177\u4f53\u7684\u76ee\u6807\u8230\u8239\u60c5\u51b5\u800c\u5b9e\u65f6\u8fdb\u884c\u81ea\u8eab\u9002\u5e94\uff0c\u6548\u7387\u8fdc\u9ad8\u4e8e\u6807\u51c6\u88c5\u7532\u7ef4\u4fee\u7eb3\u7c73\u4f53\uff0c\u5bf9\u5355\u4e00\u76ee\u6807\u7684\u7ef4\u4fee\u6548\u7387\u968f\u7740\u65f6\u95f4\u589e\u52a0\u800c\u63d0\u5347\uff0c\u76f4\u5230\u8fbe\u5230\u6700\u5927\u7ef4\u4fee\u8f93\u51fa\u80fd\u529b\u3002"
+        },
+        "graphicID": 22326,
+        "groupID": 2018,
+        "iconID": 22091,
+        "isRepackable": true,
+        "marketGroupID": 2529,
+        "mass": 20.0,
+        "metaGroupID": 4,
+        "metaLevel": 8,
+        "name": {
+          "de": "Perun Heavy Mutadaptive Remote Armor Repairer",
+          "en": "Perun Heavy Mutadaptive Remote Armor Repairer",
+          "es": "Reparador de blindaje remoto mutadaptativo pesado de Perun\u00a0I",
+          "fr": "R\u00e9parateur de blindage \u00e0 distance muta-adaptatif lourd Perun",
+          "ja": "\u30da\u30eb\u30f3\u5927\u578b\u5909\u7570\u9806\u5fdc\u6027\u30ea\u30e2\u30fc\u30c8\u30a2\u30fc\u30de\u30fc\u30ea\u30da\u30a2\u30e9",
+          "ko": "\ud398\ub8ec \ub300\ud615 \ubba4\ud0c0\uc801\uc751\uc131 \uc6d0\uaca9 \uc7a5\uac11\uc218\ub9ac \uc7a5\uce58",
+          "ru": "Perun Heavy Mutadaptive Remote Armor Repairer",
+          "zh": "\u96f7\u7535\u88d4\u91cd\u578b\u7a81\u53d8\u9002\u5e94\u8fdc\u7a0b\u88c5\u7532\u7ef4\u4fee\u5668"
+        },
+        "packagedVolume": 10.0,
+        "portionSize": 1,
+        "published": true,
+        "techLevel": 1,
+        "variationParentTypeID": 49770,
+        "volume": 10.0
+      },
+      "dogma": {
+        "_key": 49774,
+        "dogmaAttributes": [
+          {
+            "attributeID": 6,
+            "value": 513.0
+          },
+          {
+            "attributeID": 9,
+            "value": 40.0
+          },
+          {
+            "attributeID": 30,
+            "value": 396.0
+          },
+          {
+            "attributeID": 50,
+            "value": 72.0
+          },
+          {
+            "attributeID": 54,
+            "value": 12500.0
+          },
+          {
+            "attributeID": 73,
+            "value": 6000.0
+          },
+          {
+            "attributeID": 84,
+            "value": 512.0
+          },
+          {
+            "attributeID": 182,
+            "value": 16069.0
+          },
+          {
+            "attributeID": 277,
+            "value": 2.0
+          },
+          {
+            "attributeID": 422,
+            "value": 1.0
+          },
+          {
+            "attributeID": 633,
+            "value": 8.0
+          },
+          {
+            "attributeID": 1180,
+            "value": 0.01
+          },
+          {
+            "attributeID": 1206,
+            "value": -15.0
+          },
+          {
+            "attributeID": 1211,
+            "value": 2.0
+          },
+          {
+            "attributeID": 1212,
+            "value": 1.0
+          },
+          {
+            "attributeID": 1230,
+            "value": 10.0
+          },
+          {
+            "attributeID": 1302,
+            "value": 49712.0
+          },
+          {
+            "attributeID": 1303,
+            "value": 49713.0
+          },
+          {
+            "attributeID": 1544,
+            "value": 1.0
+          },
+          {
+            "attributeID": 2044,
+            "value": 0.0
+          },
+          {
+            "attributeID": 2796,
+            "value": 0.12
+          },
+          {
+            "attributeID": 2797,
+            "value": 1.8
+          }
+        ],
+        "dogmaEffects": [
+          {
+            "effectID": 12,
+            "isDefault": false
+          },
+          {
+            "effectID": 16,
+            "isDefault": false
+          },
+          {
+            "effectID": 3200,
+            "isDefault": false
+          },
+          {
+            "effectID": 7166,
+            "isDefault": true
+          }
+        ]
+      }
+    }
+  },
+  "mutationMappings": [],
+  "independentGroupModifiers": {
+    "7168": {
+      "_key": 7168,
+      "description": {
+        "de": "Automatisch erzeugter Effekt",
+        "en": "Automatically generated effect",
+        "es": "Efecto generado autom\u00e1ticamente.",
+        "fr": "Effet g\u00e9n\u00e9r\u00e9 automatiquement",
+        "ja": "\u81ea\u52d5\u751f\u6210\u52b9\u679c",
+        "ko": "\uc790\ub3d9 \uc0dd\uc131 \ud6a8\uacfc",
+        "ru": "\u0410\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0447\u0435\u0441\u043a\u0438 \u0441\u043e\u0437\u0434\u0430\u043d\u043d\u044b\u0439 \u044d\u0444\u0444\u0435\u043a\u0442",
+        "zh": "\u81ea\u52a8\u751f\u6210\u6548\u679c"
+      },
+      "disallowAutoRepeat": false,
+      "effectCategoryID": 0,
+      "electronicChance": false,
+      "isAssistance": false,
+      "isOffensive": false,
+      "isWarpSafe": false,
+      "modifierInfo": [
+        {
+          "domain": "shipID",
+          "func": "LocationGroupModifier",
+          "groupID": 2018,
+          "modifiedAttributeID": 54,
+          "modifyingAttributeID": 2300,
+          "operation": 6
+        }
+      ],
+      "name": "shipBonusMutadaptiveRemoteRepairRangeRole3",
+      "propulsionChance": false,
+      "published": false,
+      "rangeChance": false
+    },
+    "7169": {
+      "_key": 7169,
+      "description": {
+        "de": "Automatisch erzeugter Effekt",
+        "en": "Automatically generated effect",
+        "es": "Efecto generado autom\u00e1ticamente.",
+        "fr": "Effet g\u00e9n\u00e9r\u00e9 automatiquement",
+        "ja": "\u81ea\u52d5\u751f\u6210\u52b9\u679c",
+        "ko": "\uc790\ub3d9 \uc0dd\uc131 \ud6a8\uacfc",
+        "ru": "\u0410\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0447\u0435\u0441\u043a\u0438 \u0441\u043e\u0437\u0434\u0430\u043d\u043d\u044b\u0439 \u044d\u0444\u0444\u0435\u043a\u0442",
+        "zh": "\u81ea\u52a8\u751f\u6210\u6548\u679c"
+      },
+      "disallowAutoRepeat": false,
+      "effectCategoryID": 0,
+      "electronicChance": false,
+      "isAssistance": false,
+      "isOffensive": false,
+      "isWarpSafe": false,
+      "modifierInfo": [
+        {
+          "domain": "shipID",
+          "func": "LocationGroupModifier",
+          "groupID": 2018,
+          "modifiedAttributeID": 84,
+          "modifyingAttributeID": 2764,
+          "operation": 6
+        }
+      ],
+      "name": "shipBonusMutadaptiveRepAmountPC1",
+      "propulsionChance": false,
+      "published": false,
+      "rangeChance": false
+    },
+    "7170": {
+      "_key": 7170,
+      "description": {
+        "de": "Automatisch erzeugter Effekt",
+        "en": "Automatically generated effect",
+        "es": "Efecto generado autom\u00e1ticamente.",
+        "fr": "Effet g\u00e9n\u00e9r\u00e9 automatiquement",
+        "ja": "\u81ea\u52d5\u751f\u6210\u52b9\u679c",
+        "ko": "\uc790\ub3d9 \uc0dd\uc131 \ud6a8\uacfc",
+        "ru": "\u0410\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0447\u0435\u0441\u043a\u0438 \u0441\u043e\u0437\u0434\u0430\u043d\u043d\u044b\u0439 \u044d\u0444\u0444\u0435\u043a\u0442",
+        "zh": "\u81ea\u52a8\u751f\u6210\u6548\u679c"
+      },
+      "disallowAutoRepeat": false,
+      "effectCategoryID": 0,
+      "electronicChance": false,
+      "isAssistance": false,
+      "isOffensive": false,
+      "isWarpSafe": false,
+      "modifierInfo": [
+        {
+          "domain": "shipID",
+          "func": "LocationGroupModifier",
+          "groupID": 2018,
+          "modifiedAttributeID": 6,
+          "modifyingAttributeID": 2765,
+          "operation": 6
+        }
+      ],
+      "name": "shipBonusMutadaptiveRepCapNeedPC2",
+      "propulsionChance": false,
+      "published": false,
+      "rangeChance": false
+    },
+    "7171": {
+      "_key": 7171,
+      "description": {
+        "de": "Automatisch erzeugter Effekt",
+        "en": "Automatically generated effect",
+        "es": "Efecto generado autom\u00e1ticamente.",
+        "fr": "Effet g\u00e9n\u00e9r\u00e9 automatiquement",
+        "ja": "\u81ea\u52d5\u751f\u6210\u52b9\u679c",
+        "ko": "\uc790\ub3d9 \uc0dd\uc131 \ud6a8\uacfc",
+        "ru": "\u0410\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0447\u0435\u0441\u043a\u0438 \u0441\u043e\u0437\u0434\u0430\u043d\u043d\u044b\u0439 \u044d\u0444\u0444\u0435\u043a\u0442",
+        "zh": "\u81ea\u52a8\u751f\u6210\u6548\u679c"
+      },
+      "disallowAutoRepeat": false,
+      "effectCategoryID": 0,
+      "electronicChance": false,
+      "isAssistance": false,
+      "isOffensive": false,
+      "isWarpSafe": false,
+      "modifierInfo": [
+        {
+          "domain": "shipID",
+          "func": "LocationGroupModifier",
+          "groupID": 2018,
+          "modifiedAttributeID": 54,
+          "modifyingAttributeID": 2764,
+          "operation": 6
+        }
+      ],
+      "name": "shipBonusMutadaptiveRemoteRepRangePC1",
+      "propulsionChance": false,
+      "published": false,
+      "rangeChance": false
+    },
+    "7172": {
+      "_key": 7172,
+      "description": {
+        "de": "Automatisch erzeugter Effekt",
+        "en": "Automatically generated effect",
+        "es": "Efecto generado autom\u00e1ticamente.",
+        "fr": "Effet g\u00e9n\u00e9r\u00e9 automatiquement",
+        "ja": "\u81ea\u52d5\u751f\u6210\u52b9\u679c",
+        "ko": "\uc790\ub3d9 \uc0dd\uc131 \ud6a8\uacfc",
+        "ru": "\u0410\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0447\u0435\u0441\u043a\u0438 \u0441\u043e\u0437\u0434\u0430\u043d\u043d\u044b\u0439 \u044d\u0444\u0444\u0435\u043a\u0442",
+        "zh": "\u81ea\u52a8\u751f\u6210\u6548\u679c"
+      },
+      "disallowAutoRepeat": false,
+      "effectCategoryID": 0,
+      "electronicChance": false,
+      "isAssistance": false,
+      "isOffensive": false,
+      "isWarpSafe": false,
+      "modifierInfo": [
+        {
+          "domain": "shipID",
+          "func": "LocationGroupModifier",
+          "groupID": 2018,
+          "modifiedAttributeID": 6,
+          "modifyingAttributeID": 678,
+          "operation": 6
+        }
+      ],
+      "name": "shipBonusMutadaptiveRemoteRepCapNeedeliteBonusLogisitics1",
+      "propulsionChance": false,
+      "published": false,
+      "rangeChance": false
+    },
+    "7173": {
+      "_key": 7173,
+      "description": {
+        "de": "Automatisch erzeugter Effekt",
+        "en": "Automatically generated effect",
+        "es": "Efecto generado autom\u00e1ticamente.",
+        "fr": "Effet g\u00e9n\u00e9r\u00e9 automatiquement",
+        "ja": "\u81ea\u52d5\u751f\u6210\u52b9\u679c",
+        "ko": "\uc790\ub3d9 \uc0dd\uc131 \ud6a8\uacfc",
+        "ru": "\u0410\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0447\u0435\u0441\u043a\u0438 \u0441\u043e\u0437\u0434\u0430\u043d\u043d\u044b\u0439 \u044d\u0444\u0444\u0435\u043a\u0442",
+        "zh": "\u81ea\u52a8\u751f\u6210\u6548\u679c"
+      },
+      "disallowAutoRepeat": false,
+      "effectCategoryID": 0,
+      "electronicChance": false,
+      "isAssistance": false,
+      "isOffensive": false,
+      "isWarpSafe": false,
+      "modifierInfo": [
+        {
+          "domain": "shipID",
+          "func": "LocationGroupModifier",
+          "groupID": 2018,
+          "modifiedAttributeID": 84,
+          "modifyingAttributeID": 679,
+          "operation": 6
+        }
+      ],
+      "name": "shipBonusMutadaptiveRemoteRepAmounteliteBonusLogisitics2",
+      "propulsionChance": false,
+      "published": false,
+      "rangeChance": false
+    }
+  },
+  "legacySourceSha256": {
+    "EveFitting.cs": "e2e514aa649c1547957e8ea673a9acf9b27713d79ac77245732bae566a06ed16",
+    "EveRepairs.cs": "047f761f0c9c7970784ac091cf0f29fb0dd68f385331baad29ff0c70c97559c2",
+    "EveMutadaptiveRepair.cs": "145b2e22ac9b5b043c9fc110aba67d8b8648ad530ccde370409a7387ed979243"
+  },
+  "pyfaHandler": "class Effect7166(BaseEffect):\n    \"\"\"\n    ShipModuleRemoteArmorMutadaptiveRepairer\n\n    Used by:\n    Modules from group: Mutadaptive Remote Armor Repairer (5 of 5)\n    \"\"\"\n\n    runTime = 'late'\n    type = 'projected', 'active'\n\n    @staticmethod\n    def handler(fit, container, context, projectionRange, **kwargs):\n        if 'projected' not in context:\n            return\n        if fit.ship.getModifiedItemAttr('disallowAssistance'):\n            return\n        repAmountBase = container.getModifiedItemAttr('armorDamageAmount')\n        repAmountBase *= calculateRangeFactor(\n            srcOptimalRange=container.getModifiedItemAttr('maxRange'),\n            srcFalloffRange=container.getModifiedItemAttr('falloffEffectiveness'),\n            distance=projectionRange)\n        cycleTime = container.getModifiedItemAttr('duration') / 1000.0\n        repSpoolMax = container.getModifiedItemAttr('repairMultiplierBonusMax')\n        repSpoolPerCycle = container.getModifiedItemAttr('repairMultiplierBonusPerCycle')\n        defaultSpoolValue = eos.config.settings['globalDefaultSpoolupPercentage']\n        spoolType, spoolAmount = resolveSpoolOptions(SpoolOptions(SpoolType.SPOOL_SCALE, defaultSpoolValue, False), container)\n        amount = repAmountBase * (1 + calculateSpoolup(repSpoolMax, repSpoolPerCycle, cycleTime, spoolType, spoolAmount)[0])\n        amountPreSpool = repAmountBase * (1 + calculateSpoolup(repSpoolMax, repSpoolPerCycle, cycleTime, SpoolType.SPOOL_SCALE, 0)[0])\n        amountFullSpool = repAmountBase * (1 + calculateSpoolup(repSpoolMax, repSpoolPerCycle, cycleTime, SpoolType.SPOOL_SCALE, 1)[0])\n        fit._armorRr.append((amount, cycleTime))\n        fit._armorRrPreSpool.append((amountPreSpool, cycleTime))\n        fit._armorRrFullSpool.append((amountFullSpool, cycleTime))"
+}
