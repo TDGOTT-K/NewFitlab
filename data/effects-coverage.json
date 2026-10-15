@@ -29991,9 +29991,9 @@
     }
   ],
   "counts": {
-    "implemented": 2107,
+    "implemented": 2108,
     "no static attribute effect": 93,
-    "unimplemented": 26
+    "unimplemented": 25
   },
   "effects": [
     {
@@ -58771,6 +58771,21 @@
       ]
     },
     {
+      "effectId": 6063,
+      "name": "entosisLink",
+      "category": "handler",
+      "status": "implemented",
+      "reason": "SDE3503375 entosisLink has no modifierInfo or expressions; Target binds6/73/54; seven category7/group1313 default6063 bearers retain all six published references 34593/34595/40307/40308/40309/40310; unpublished QA34826 is audit-only; admitted active self projection applies stacking-penalized sensor percentages 1027/1028/1029/1030 to hull211/209/210/208, agreed by unchanged Pyfa075d5c45 Effect6063 and frozen legacy53ac7539 EveStaticEntosis under ARCHITECTURE12.1(2); owner ruling #549 / 6172070366 authorizes hull2116 *= final module2754 without854 write; independent generic6104 transfers capital2754=0.00001, subcapital default1 is unchanged; offline/online has no6063 self edges and unsupported overload is still rejected; genuine unchanged Pyfa captures compare subcapital sensors only within full native fitting outputs, not reference-certified impedance; neither reference implements impedance: owner-ruling regressions cover capitals/subcapitals without altering any existing comparison, reference or gate; full static6063 coverage only; runtime repair/capacitor delivery must consume current2116 in follow-up #613 and is unimplemented here; target capture, warmup, payment/fuel, cycle lifecycle and movement/warp/cloak/dock restrictions remain unimplemented runtime behavior",
+      "typeIds": [
+        34593,
+        34595,
+        40307,
+        40308,
+        40309,
+        40310
+      ]
+    },
+    {
       "effectId": 6077,
       "name": "shipHeatDamageCaldariTacticalDestroyer3",
       "category": "generic",
@@ -79923,21 +79938,6 @@
         37273,
         37274,
         37275
-      ]
-    },
-    {
-      "effectId": 6063,
-      "name": "entosisLink",
-      "category": "runtime",
-      "status": "unimplemented",
-      "reason": "no static attribute implementation established for this runtime exclusion; Target category is excluded from static fitting",
-      "typeIds": [
-        34593,
-        34595,
-        40307,
-        40308,
-        40309,
-        40310
       ]
     },
     {
