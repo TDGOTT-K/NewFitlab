@@ -81,7 +81,7 @@ internal sealed class StationModule(CombatDefinition definition) : ISimulationMo
         {
             rows.Write(ship, row with { Rejected = row.Rejected + 1, Failure = failure });
             ProjectionFacts.Command(definition, context, item, ship, ship, EntityId.None,
-                accepted: false, reason: (EveReason)failure);
+                accepted: false, reason: Reason(failure));
             return;
         }
         row = row with { Accepted = row.Accepted + 1, Failure = StationFailure.None };
@@ -111,6 +111,16 @@ internal sealed class StationModule(CombatDefinition definition) : ISimulationMo
             context.Emit((int)(kind == StationEvent.Dock ? EveEvent.StationDocked : EveEvent.StationUndocked),
                 ship, ship, EntityId.None, 0);
     }
+
+    private static EveReason Reason(StationFailure failure) => failure switch
+    {
+        StationFailure.DockingPrevented => EveReason.UnsupportedMechanism,
+        StationFailure.SessionTimer or StationFailure.Busy => EveReason.CycleInProgress,
+        StationFailure.NotDocked => EveReason.SourceUnavailable,
+        StationFailure.AlreadyDocked => EveReason.EntityNotInSpace,
+        StationFailure.Full => EveReason.RecipientFull,
+        _ => EveReason.None,
+    };
 
     public void Apply(in DeferredCommand command, ModuleContext context)
     {
