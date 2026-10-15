@@ -137,4 +137,19 @@ public sealed class CombatReplayBoundaryTests
         Assert.Equal("undocked", result.Frames[^1].Stations!.Single().Ships["rifter"]);
         Assert.Equal(3, events.Count(e => e.Kind is "commandApplied" or "commandRejected"));
     }
+
+    [Fact]
+    public void Station_admission_rejects_unfitted_or_over_capacity_ammunition()
+    {
+        var fit = CombatReplaySessionTests.Fit("[Rifter, station]\nExpanded Cargohold II\n\n\n"
+            + "200mm AutoCannon II, EMP S");
+        var input = new ScenarioInput(17, 13, [new("red", "Red", "#c44")],
+            [new("rifter", "red", "Rifter", fit)]);
+        var missing = input with { Stations = [new("jita", 5_000_000, 999_999, 1)] };
+        Assert.Equal("INVALID_INPUT", Assert.Throws<ScenarioFault>(() =>
+            CombatReplaySession.Open(Shared.Data, missing)).Code);
+        var overCapacity = input with { Stations = [new("jita", 5_000_000, 185, long.MaxValue)] };
+        Assert.Equal("INVALID_INPUT", Assert.Throws<ScenarioFault>(() =>
+            CombatReplaySession.Open(Shared.Data, overCapacity)).Code);
+    }
 }

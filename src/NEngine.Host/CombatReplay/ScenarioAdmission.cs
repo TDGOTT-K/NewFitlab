@@ -91,9 +91,7 @@ internal static class ScenarioAdmission
             var modules = ScenarioModules.Build(input, ship, fit);
             var activeDrones = ship.Fit.Drones.Sum(d => d.Active);
             var locks = ship.State.Locks;
-            var stationFit = station is null ? null : new StationFitInput(fit,
-                station.ChargeTypeId != 0 ? station.ChargeTypeId : ChargeType(fit, ship.Id),
-                station.InitialQuantity);
+            var stationFit = station is null ? null : StationFit(fit, ship.Id, station);
             bodies.Add(new(ship.Id, ship.Team, ship.Position, ship.Velocity, H(552), H(76), 1,
                 H(482), H(55) / 1000, H(482) * ship.Capacitor, H(479) / 1000,
                 Layer(263, ship.Shield, 271, 272, 273, 274), Layer(265, ship.Armor, 267, 268, 269, 270),
@@ -139,6 +137,27 @@ internal static class ScenarioAdmission
                     "Station service requires a fitted charge");
             return charge.TypeId;
         }
+
+        StationFitInput StationFit(CompiledFit compiled, string shipId, ScenarioStation config)
+        {
+            var chargeType = config.ChargeTypeId == 0 ? ChargeType(compiled, shipId) : config.ChargeTypeId;
+            var charge = compiled.Items.FirstOrDefault(i => i.Kind == ItemKind.Charge && i.TypeId == chargeType);
+            if (charge is null)
+                throw new ScenarioFault("INVALID_INPUT", shipId + "/station/chargeTypeId",
+                    "Station service requires the configured charge to be fitted");
+            var result = compiled.Evaluate();
+            var hull = result.Items["ship"];
+            var volume = result.Items[charge.Path!][161];
+            if (!Positive(hull[38]) || hull[38] > 1e9 || !hull.ContainsKey(2354) || !Positive(hull[564])
+                || !Positive(volume) || volume < 1e-9 || hull[38] / volume > 100_000_000)
+                throw new ScenarioFault("INVALID_INPUT", shipId + "/station/chargeTypeId",
+                    "Station charge has no valid volume");
+            var capacity = (long)decimal.Floor((decimal)hull[38] / (decimal)volume);
+            if (config.InitialQuantity > capacity)
+                throw new ScenarioFault("INVALID_INPUT", shipId + "/station/initialQuantity",
+                    "Station ammunition exceeds cargo capacity");
+            return new(compiled, chargeType, config.InitialQuantity);
+        }
     }
 
     internal static readonly int[] HullRoots = [37, 70, 4, 162, 76, 564, 552, 104, 482, 55, 479, 263, 265, 9,
@@ -148,4 +167,5 @@ internal static class ScenarioAdmission
         !ships.GroupBy(s => (s.Team, s.Name)).Any(g => g.Count() > 1);
     private static bool Fraction(double v) => double.IsFinite(v) && v is >= 0 and <= 1;
     private static bool Finite(Vec3 v) => double.IsFinite(v.X) && double.IsFinite(v.Y) && double.IsFinite(v.Z);
+    private static bool Positive(double v) => double.IsFinite(v) && v > 0;
 }
