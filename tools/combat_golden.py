@@ -74,7 +74,7 @@ def main():
             ("scenario.step", {"sessionId": session, "opId": "00000000-0000-4000-8000-000000000003",
                                "expectedRevision": 0}),
             ("scenario.apply", {"sessionId": session, "opId": "00000000-0000-4000-8000-000000000004",
-                                "expectedRevision": 2, "owner": "red", "source": {"main.js": ""}}),
+                                "expectedRevision": 2, "owner": "red", "source": {"main.js": "bad("}}),
             ("scenario.frames", {"sessionId": "missing", "fromTick": 0, "toTick": 0}),
             ("scenario.step", {"sessionId": session, "opId": "not-a-uuid", "expectedRevision": 2}),
         ]:
