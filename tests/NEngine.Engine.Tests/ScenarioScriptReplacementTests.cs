@@ -81,7 +81,7 @@ public sealed partial class ScenarioScriptTests
                 var bucket = reset ? 0 : buckets[owner]; var quota = Math.Min(100, 20 + bucket);
                 var raw = observed["memory"]!.GetValue<string>(); var prior = memories[owner];
                 var limited = script["fault"]?.GetValue<string>() == "TIMEOUT";
-                Assert.True(!forceTimeout || !replaced || limited, details);
+                Assert.Equal(forceTimeout && replaced, limited);
                 var expected = JsonNode.Parse(prior)!;
                 if (limited)
                 {
