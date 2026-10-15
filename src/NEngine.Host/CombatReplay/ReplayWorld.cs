@@ -12,7 +12,7 @@ using WorldModel = NEngine.World.World;
 
 namespace NEngine.Host.CombatReplay;
 
-internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation
+internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation, IVisibility
 {
     internal WorldModel World { get; } = new();
     internal Simulation Kernel { get; }
@@ -26,13 +26,15 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation
     private readonly List<(RecordedCommand Command, string? Reason)> outcomes = [];
     private readonly List<RecordedCommand> submitted = [];
     private readonly ScenarioSetup setup;
+    private readonly ScenarioGrids grids;
 
     internal ReplayWorld(ScenarioSetup setup)
     {
         this.setup = setup;
+        grids = new(setup.Input.Grids);
         Definition = setup.Combat.Definition;
         Kernel = new(setup.Combat.Simulation);
-        partition = World.Add(new(0), this, this);
+        partition = World.Add(new(0), this, this, this);
         var nextOwner = 1;
         foreach (var team in setup.Input.Teams.OrderBy(t => t.Id, StringComparer.Ordinal))
             owners.Add(team.Id, new(nextOwner++));
@@ -253,6 +255,24 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation
     public void Restore(object snapshot) => Kernel.Restore((NEngine.Kernel.Runtime.WorldSnapshot)snapshot);
     public string StateHash() => Kernel.StateHash();
     internal IReadOnlyList<string> Visible(string owner) => (IReadOnlyList<string>)partition.Observe(owners[owner]);
+    internal bool CanSee(string owner, Vec3 position) => CanSee(owners[owner], position);
+    private bool CanSee(PartyId owner, Vec3 position)
+    {
+        if (grids.At(position) is not { } grid) return false;
+        var space = Kernel.Api<SpaceApi>(EveModules.Id(EveModule.Space));
+        var defense = Kernel.Api<DefenseApi>(EveModules.Id(EveModule.Defense));
+        for (var s = 0; s < Definition.Ships.Length; s++)
+            if (partition.ControlOf(ships[Definition.Ships[s].Id]).Owner == owner
+                && defense.InSpace(Definition.Ship(s)) && grids.At(space.Read(Definition.Ship(s)).Position) == grid)
+                return true;
+        return false;
+    }
+    public IEnumerable<GlobalId> Visible(IPartitionContext context, PartyId observer)
+    {
+        var space = Kernel.Api<SpaceApi>(EveModules.Id(EveModule.Space));
+        for (var s = 0; s < Definition.Ships.Length; s++)
+            if (CanSee(observer, space.Read(Definition.Ship(s)).Position)) yield return ships[Definition.Ships[s].Id];
+    }
     public object Observe(IPartitionContext context, PartyId observer, IReadOnlyList<GlobalId> visible)
         => visible.Select(global =>
         {

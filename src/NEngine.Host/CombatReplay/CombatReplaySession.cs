@@ -54,7 +54,7 @@ public sealed partial class CombatReplaySession
         OriginalInput = JsonSerializer.SerializeToElement(input with { Setup = null }, Fitting.FitEvalContract.Json);
         InitialState = setup.InitialState;
         runtime = new(setup); projection = new(runtime, setup, rules);
-        scripts = new(input, Manifest, runtime);
+        scripts = new(input, projection, runtime);
         runtime.World.AdvanceTo(0);
         var frame = projection.Frame(0, runtime.Kernel.DrainEvents(), [], []);
         bundles = new(ScenarioScripts.Bundles(input), StringComparer.Ordinal);
@@ -286,10 +286,10 @@ public sealed partial class CombatReplaySession
             RequireOpen();
             if (!input.Teams.Any(t => t.Id == owner)) throw new ScenarioFault("INVALID_INPUT", "owner");
             var frame = frames[^1];
-            var ids = input.Ships.Where(s => s.Team == owner).Select(s => s.Id).ToHashSet(StringComparer.Ordinal);
-            return new { owner, tick = frame.Tick, revision, observation = scripts.Observation(owner, frame),
+            var observation = scripts.Observation(owner, frame);
+            return new { owner, tick = frame.Tick, revision, observation,
                 memory = observedMemory.GetValueOrDefault(owner, "{}"),
-                entities = frame.Entities.Where(e => ids.Contains(e.Id)).ToArray(),
+                entities = observation.Ships.Where(e => (string)e["owner"]! == owner).ToArray(),
                 unsupported = Array.Empty<string>() };
         }
     }

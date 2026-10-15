@@ -5,7 +5,7 @@ using NEngine.Scripting;
 namespace NEngine.Host.CombatReplay;
 
 /// <summary>Cold script boundary: immutable snapshots in, recorded intents and Memory out.</summary>
-internal sealed class ScenarioScripts(ScenarioInput input, ReplayManifest manifest, ReplayWorld world) : IDisposable
+internal sealed class ScenarioScripts(ScenarioInput input, ReplayProjection projection, ReplayWorld world) : IDisposable
 {
     internal const int SupportedOwnerLimit = 10;
     private readonly Dictionary<string, ScenarioScript> owners = new(StringComparer.Ordinal);
@@ -13,6 +13,8 @@ internal sealed class ScenarioScripts(ScenarioInput input, ReplayManifest manife
     private readonly SortedDictionary<int, IReadOnlyDictionary<string, string>> checkpoints = [];
     private double speed;
     private bool calibrated;
+    private ReplayFrame? observedFrame;
+    private readonly Dictionary<string, ScriptSnapshot> observations = new(StringComparer.Ordinal);
     internal ScriptTick[] LastTicks { get; private set; } = [];
 
     internal static IReadOnlyDictionary<string, IReadOnlyDictionary<string, string>> Bundles(ScenarioInput input)
@@ -84,24 +86,16 @@ internal sealed class ScenarioScripts(ScenarioInput input, ReplayManifest manife
         owners.Add(owner, replacement);
     }
 
-    internal object Observation(string owner, ReplayFrame frame)
+    internal ScriptSnapshot Observation(string owner, ReplayFrame frame)
     {
-        // The single-system combat rules expose all in-space hulls; Game.ships contains only controlled hulls.
-        var visible = world.Visible(owner).ToHashSet(StringComparer.Ordinal);
-        var ships = frame.Entities.Where(e => visible.Contains(e.Id))
-            .Select((e, index) =>
-            {
-                var info = manifest.Entities.Single(i => i.Id == e.Id);
-                return new { e.Id, info.Name, owner = info.Team, index, e.State,
-                    pos = new { x = e.Pos[0], y = e.Pos[1], z = e.Pos[2] },
-                    vel = new { x = e.Vel[0], y = e.Vel[1], z = e.Vel[2] }, e.Hp, e.Cap,
-                    maneuver = Maneuver(e.Nav),
-                    locks = e.Locks.Where(l => l.State == "locked").Select(l => l.TargetId).ToArray(),
-                    locking = e.Locks.Where(l => l.State == "locking").Select(l => l.TargetId).ToArray(),
-                    modules = e.Modules.Select(m => new { m.Path, active = m.State is "active" or "overload",
-                        target = m.TargetId, overload = m.State == "overload", charge = m.ChargeTypeId }).ToArray() };
-            }).ToArray();
-        return new { time = frame.Tick, owner, ships };
+        if (!ReferenceEquals(observedFrame, frame))
+        { observedFrame = frame; observations.Clear(); }
+        if (!observations.TryGetValue(owner, out var observation))
+        {
+            observation = new ScriptObservation(projection, world).Build(owner, frame);
+            observations.Add(owner, observation);
+        }
+        return observation;
     }
 
     internal (IReadOnlyList<object> Records, IReadOnlyDictionary<string, IReadOnlyList<ReplayCommand>> Commands)
@@ -145,13 +139,6 @@ internal sealed class ScenarioScripts(ScenarioInput input, ReplayManifest manife
     }
 
     internal string Memory(string owner) => memory.GetValueOrDefault(owner, "{}");
-
-    private static object? Maneuver(ReplayNav? nav)
-    {
-        if (nav is null) return null;
-        if (nav.Mode is "stop" or "approach") return new { action = nav.Mode, target = nav.TargetId };
-        return new { action = nav.Mode, target = nav.TargetId, range = nav.Distance };
-    }
 
     internal object Checkpoint(int tick)
     {

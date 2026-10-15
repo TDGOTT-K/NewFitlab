@@ -22,6 +22,7 @@ internal static class ScenarioAdmission
         if (input.Ships.Count is < 1 or > 100 || input.DurationSeconds is < 1 or > 3600)
             throw new ScenarioFault("INVALID_INPUT", "ships/durationSeconds");
         _ = ScenarioScripts.Bundles(input);
+        ScenarioGrids.Validate(input.Grids);
         var teams = input.Teams.Select(t => t.Id).ToHashSet(StringComparer.Ordinal);
         if (teams.Count != input.Teams.Count || teams.Contains(""))
             throw new ScenarioFault("INVALID_INPUT", "teams");
