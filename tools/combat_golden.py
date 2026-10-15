@@ -52,7 +52,13 @@ def main():
             if write:
                 path.write_text(json.dumps(value, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
             else:
-                assert json.loads(path.read_text(encoding="utf-8")) == value, name
+                expected = json.loads(path.read_text(encoding="utf-8"))
+                if name == "step.response.json":
+                    # Accounting includes the header's build-dependent engineVersion length.
+                    assert value.get("recordBytes", 0) > 0
+                    expected.pop("recordBytes", None)
+                    value.pop("recordBytes", None)
+                assert expected == value, name
 
         source = json.loads((FIXTURES / "rifter.request.json").read_text(encoding="utf-8"))
         opened = query("scenario.open", source)["result"]
