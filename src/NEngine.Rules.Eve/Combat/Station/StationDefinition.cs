@@ -13,10 +13,10 @@ public enum StationCommand : byte { Dock = 1, Undock, Resupply, Move, Activate, 
 internal enum StationEvent { Dock = 1, Undock, Resupply, Move, Complete }
 public enum StationFailure : byte { None, DockingPrevented, SessionTimer, NotDocked, AlreadyDocked, Busy, Full }
 
-/// <summary>Slot 7 is station-owned only in the bounded C9 family, which excludes missiles/other families.</summary>
+/// <summary>Station owns a dedicated slot after the ordinary Eve module families.</summary>
 public sealed class StationFactory(CombatDefinition definition) : IModuleFactory
 {
-    public static readonly ModuleId Module = new(7);
+    public static readonly ModuleId Module = EveModules.Id(EveModule.Station);
     public ModuleId Id => Module;
     public ISimulationModule Create() => new StationModule(definition);
 }

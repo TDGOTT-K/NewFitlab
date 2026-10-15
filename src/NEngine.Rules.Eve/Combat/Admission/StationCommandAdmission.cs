@@ -15,6 +15,7 @@ public sealed class StationCommandAdmission(CombatDefinition definition, Station
         if (!Enum.IsDefined((StationCommand)command.Code) || command.Code is < 1 or > 6) return null;
         var kind = (StationCommand)command.Code;
         var at = checked(context.TimeUs + 1); // Existing future-input boundary: never inject at settled time.
+        var order = command.B;
         var module = StationFactory.Module;
         var entity = local;
         var code = command.Code;
@@ -61,7 +62,7 @@ public sealed class StationCommandAdmission(CombatDefinition definition, Station
             }
         }
         else if (kind == StationCommand.Move && (!double.IsFinite(value) || value is < 0 or > 1)) return null;
-        return [new(at, EvePhases.Id(EvePhase.PreDecisionReload), 0, module, code, entity, token, value)];
+        return [new(at, EvePhases.Id(EvePhase.PreDecisionReload), order, module, code, entity, token, value)];
     }
 
     public void Complete(IPartitionContext context, ServiceJob job)

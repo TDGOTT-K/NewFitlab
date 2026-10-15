@@ -101,7 +101,11 @@ internal sealed class ScenarioScripts(ScenarioInput input, ReplayManifest manife
                     modules = e.Modules.Select(m => new { m.Path, active = m.State is "active" or "overload",
                         target = m.TargetId, overload = m.State == "overload", charge = m.ChargeTypeId }).ToArray() };
             }).ToArray();
-        return new { time = frame.Tick, owner, ships };
+        IReadOnlyList<object> stations = world.HasStation
+            ? new object[] { new { id = world.StationName, name = world.StationName, kind = "station" } }
+            : Array.Empty<object>();
+        return world.HasStation ? (object)new { time = frame.Tick, owner, ships, stations }
+            : new { time = frame.Tick, owner, ships };
     }
 
     internal (IReadOnlyList<object> Records, IReadOnlyDictionary<string, IReadOnlyList<ReplayCommand>> Commands)

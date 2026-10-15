@@ -80,7 +80,8 @@ internal sealed class StationModule(CombatDefinition definition) : ISimulationMo
         if (failure != StationFailure.None)
         {
             rows.Write(ship, row with { Rejected = row.Rejected + 1, Failure = failure });
-            context.Emit((int)EveEvent.CommandRejected, ship, ship, EntityId.None, 0, reason: (int)failure);
+            ProjectionFacts.Command(definition, context, item, ship, ship, EntityId.None,
+                accepted: false, reason: (EveReason)failure);
             return;
         }
         row = row with { Accepted = row.Accepted + 1, Failure = StationFailure.None };
@@ -105,7 +106,7 @@ internal sealed class StationModule(CombatDefinition definition) : ISimulationMo
         }
         else space.SetThrust(ship, new(item.Data.Value, 0, 0));
         rows.Write(ship, row);
-        context.Emit((int)EveEvent.CommandAccepted, ship, ship, EntityId.None, 0);
+        ProjectionFacts.Command(definition, context, item, ship, ship, EntityId.None);
         if (kind is StationEvent.Dock or StationEvent.Undock)
             context.Emit((int)(kind == StationEvent.Dock ? EveEvent.StationDocked : EveEvent.StationUndocked),
                 ship, ship, EntityId.None, 0);

@@ -9,9 +9,13 @@ public sealed record ScenarioInput(ulong Seed, int DurationSeconds, IReadOnlyLis
     IReadOnlyList<ScenarioShip> Ships, IReadOnlyList<ScenarioCommand>? Commands = null,
     string? RuleSetId = null, bool AllowOfflineUnsupported = false,
     IReadOnlyDictionary<string, IReadOnlyDictionary<string, string>>? Scripts = null,
-    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? Setup = null);
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? Setup = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    IReadOnlyList<ScenarioStation>? Stations = null);
 public sealed record ScenarioTeam(string Id, string Name, string Color);
 public sealed record ScenarioShip(string Id, string Team, string Name, FitEvalRequest Fit);
+public sealed record ScenarioStation(string Id, long ServiceDurationUs, int ChargeTypeId = 0,
+    long InitialQuantity = 0);
 public sealed record InitialFractions(double Shield = 1, double Armor = 1, double Hull = 1, double Capacitor = 1);
 public sealed record InitialModule(string Path, ModuleState State, string? TargetId = null);
 public sealed record InitialDrone(string Path, int State, string? TargetId = null);
@@ -23,7 +27,8 @@ public sealed record SetupLocation(string File, int Line, int Column);
 public sealed record ScenarioSupply(int Loaded, int Reserve);
 public sealed record ReplayCommand(string Ship, string Action, string? Module = null, string? Target = null,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] long? TimeUs = null,
-    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] double? Range = null);
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] double? Range = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] long? Quantity = null);
 public sealed record ScenarioCommand(int Tick, string Owner, ReplayCommand Command);
 public sealed record MissingField(string Field, string Scope, string Reason);
 public sealed record MechanismDiagnostic(string Path, int TypeId, int EffectId, string Reason);
@@ -54,7 +59,10 @@ public sealed record ReplayEvent(long Seq, long TimeUs, string Kind, string? Sou
     public IDictionary<string, object?> Details { get; init; } = new Dictionary<string, object?>();
 }
 public sealed record ReplayFrame(int Tick, long TimeUs, string Hash, IReadOnlyList<ReplayEntity> Entities,
-    IReadOnlyList<ActiveEffect> ActiveEffects, IReadOnlyList<ReplayEvent> Events);
+    IReadOnlyList<ActiveEffect> ActiveEffects, IReadOnlyList<ReplayEvent> Events,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    IReadOnlyList<ReplayStation>? Stations = null);
+public sealed record ReplayStation(string Id, IReadOnlyDictionary<string, string> Ships);
 public sealed record RecordedCommand(long CommandSeq, string Owner, string Source, int Order, ReplayCommand Command);
 public sealed record ScriptReplacement(string Owner, string BundleHash);
 public sealed record TickRecord(int Tick, IReadOnlyList<RecordedCommand> Commands,

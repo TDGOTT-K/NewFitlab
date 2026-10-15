@@ -116,4 +116,25 @@ public sealed class CombatReplayBoundaryTests
         Assert.All(result.Frames, f => Assert.DoesNotContain(f.Events, e => e.Kind == "repair"));
         Assert.Contains(session.InitialFrame.Events, e => e.Kind == "effectEnded");
     }
+
+    [Fact]
+    public void Configured_station_routes_dock_resupply_and_undock_through_replay()
+    {
+        var fit = CombatReplaySessionTests.Fit("[Rifter, station]\nExpanded Cargohold II\n\n\n"
+            + "200mm AutoCannon II, EMP S\n");
+        var input = new ScenarioInput(17, 13, [new("red", "Red", "#c44")],
+            [new("rifter", "red", "Rifter", fit)],
+            [new(1, "red", new("rifter", "dock", Target: "jita")),
+             new(2, "red", new("rifter", "resupply", Quantity: 100)),
+             new(12, "red", new("rifter", "undock"))],
+            Stations: [new("jita", 5_000_000, 185, 10)]);
+        var session = CombatReplaySession.Open(Shared.Data, input);
+        var result = session.Step("station", 0, 13);
+        var events = result.Frames.SelectMany(f => f.Events).ToArray();
+        Assert.Contains(events, e => e.Kind == "docked" && e.TargetId == "jita");
+        Assert.Contains(events, e => e.Kind == "resupplied" && (double)e.Details["quantity"]! == 100);
+        Assert.Contains(events, e => e.Kind == "undocked" && e.TargetId == "jita");
+        Assert.Equal("undocked", result.Frames[^1].Stations!.Single().Ships["rifter"]);
+        Assert.Equal(3, events.Count(e => e.Kind is "commandApplied" or "commandRejected"));
+    }
 }
