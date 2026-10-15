@@ -171,7 +171,8 @@ public sealed partial class ScenarioScriptTests
             Ships = [Input().Ships[0], Input().Ships[1] with { Fit = CombatReplaySessionTests.Fit(
                 "[Vexor, drones]\n\n\n\nHobgoblin II x1\n") }],
             Setup = "setup.place('b',[" + (onGrid ? "5000" : "15000") + ",0,0],[0,0,0]);"
-                + (deployed ? "setup.setDroneState('b','drone:0',1);setup.setDroneTarget('b','drone:0','a');" : "") };
+                + (deployed ? "setup.lock('b','a');setup.setDroneState('b','drone:0',1);"
+                    + "setup.setDroneTarget('b','drone:0','a');" : "") };
         var session = CombatReplaySession.Open(Shared.Data, input);
         try
         {
