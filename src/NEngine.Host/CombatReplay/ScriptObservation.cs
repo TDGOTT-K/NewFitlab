@@ -1,3 +1,4 @@
+using System.Collections.ObjectModel;
 using NEngine.Rules.Eve.Combat;
 
 namespace NEngine.Host.CombatReplay;
@@ -28,29 +29,29 @@ internal sealed class ScriptObservation(ReplayProjection projection, ReplayWorld
                 ["id"] = e.Id, ["name"] = info.Name, ["owner"] = info.Team, ["typeId"] = info.TypeId,
                 ["kind"] = info.Kind, ["index"] = index, ["state"] = e.State,
                 ["pos"] = Vector(e.Pos), ["vel"] = Vector(e.Vel),
-                ["relative"] = own.Where(s => s.State == "alive")
-                    .ToDictionary(s => s.Id, s => Relative(s, e), StringComparer.Ordinal),
+                ["relative"] = Frozen(own.Where(s => s.State == "alive")
+                    .ToDictionary(s => s.Id, s => Relative(s, e), StringComparer.Ordinal)),
                 ["hp"] = mine ? e.Hp : null,
                 ["hpPercent"] = e.Hp is not null && (mine || locked) ? Percent(e, info) : null,
                 ["cap"] = mine ? e.Cap : null,
                 ["signatureRadius"] = mine ? Attribute(e, info, "signatureRadius") : null,
-                ["attributes"] = mine ? info.Base.Keys.ToDictionary(name => name,
-                    name => Attribute(e, info, name), StringComparer.Ordinal) : null,
+                ["attributes"] = mine ? Frozen(info.Base.Keys.ToDictionary(name => name,
+                    name => Attribute(e, info, name), StringComparer.Ordinal)) : null,
                 ["maneuver"] = mine && e.Nav is { } nav ? new { action = nav.Mode,
                     target = Target(nav.TargetId), range = nav.Distance } : null,
-                ["locks"] = mine ? e.Locks.Where(l => l.State == "locked" && ids.Contains(l.TargetId))
-                    .Select(l => l.TargetId).ToArray() : null,
-                ["locking"] = mine ? e.Locks.Where(l => l.State == "locking" && ids.Contains(l.TargetId))
-                    .Select(l => l.TargetId).ToArray() : null,
-                ["modules"] = mine ? e.Modules.Select(m => new { m.Path,
+                ["locks"] = mine ? Frozen(e.Locks.Where(l => l.State == "locked" && ids.Contains(l.TargetId))
+                    .Select(l => l.TargetId).ToArray()) : null,
+                ["locking"] = mine ? Frozen(e.Locks.Where(l => l.State == "locking" && ids.Contains(l.TargetId))
+                    .Select(l => l.TargetId).ToArray()) : null,
+                ["modules"] = mine ? Frozen(e.Modules.Select(m => new { m.Path,
                     typeId = info.Modules.Single(i => i.Path == m.Path).TypeId, m.State,
                     active = m.State is "active" or "overload", target = Target(m.TargetId),
                     overload = m.State == "overload", charge = m.ChargeTypeId, m.Charges,
-                    m.CycleStartUs, m.CycleUs, m.Reload, m.Heat, m.Damaged, m.Blocked }).ToArray() : null,
+                    m.CycleStartUs, m.CycleUs, m.Reload, m.Heat, m.Damaged, m.Blocked }).ToArray()) : null,
                 ["heat"] = null, ["weaponGroups"] = null,
-                ["drones"] = visible.Where(d => projection.Info(d.Id) is { Kind: "drone" } di
-                    && di.OwnerId == e.Id).Select(d => d.Id).ToArray(),
-                ["availability"] = availability,
+                ["drones"] = Frozen(visible.Where(d => projection.Info(d.Id) is { Kind: "drone" } di
+                    && di.OwnerId == e.Id).Select(d => d.Id).ToArray()),
+                ["availability"] = new ReadOnlyDictionary<string, string>(availability),
             };
             if (!mine)
             {
@@ -68,7 +69,7 @@ internal sealed class ScriptObservation(ReplayProjection projection, ReplayWorld
                 if (e.Cap is null) availability.Add("cap", "unsupported");
                 if (fields["signatureRadius"] is null) availability.Add("signatureRadius", "unsupported");
             }
-            return fields;
+            return new ReadOnlyDictionary<string, object?>(fields);
         }).ToArray();
         // Event details are omniscient mechanism payloads. Expose only visible endpoints, never raw HP/cap,
         // hidden IDs, spawn metadata, module state or the global sequence (which counts hidden events).
@@ -76,16 +77,19 @@ internal sealed class ScriptObservation(ReplayProjection projection, ReplayWorld
             && (e.SourceId is null || ids.Contains(e.SourceId)) && (e.TargetId is null || ids.Contains(e.TargetId))
             && (e.Kind == "destroyed" || own.Any(s => s.Id == e.SourceId)))
             .Select(e => new { e.TimeUs, e.Kind, e.SourceId, e.TargetId }).ToArray();
-        return new(frame.Tick, owner, ships, events);
+        return new(frame.Tick, owner, Array.AsReadOnly(ships), Array.AsReadOnly(events));
     }
 
     private static object Vector(IReadOnlyList<double> p) => new { x = p[0], y = p[1], z = p[2] };
     private static Vec3 Point(IReadOnlyList<double> p) => new(p[0], p[1], p[2]);
     private static double? Attribute(ReplayEntity e, EntityInfo info, string name) =>
         e.Cur.TryGetValue(name, out var value) ? value : info.Base.GetValueOrDefault(name);
-    private static double?[] Percent(ReplayEntity e, EntityInfo info) =>
-        new[] { "shield", "armor", "hull" }.Select((name, i) => Attribute(e, info, name) is > 0 and var capacity
-            ? (double?)(100 * e.Hp![i] / capacity) : null).ToArray();
+    private static IReadOnlyList<double?> Percent(ReplayEntity e, EntityInfo info) =>
+        Frozen(new[] { "shield", "armor", "hull" }.Select((name, i) =>
+            Attribute(e, info, name) is > 0 and var capacity ? (double?)(100 * e.Hp![i] / capacity) : null).ToArray());
+    private static IReadOnlyList<T> Frozen<T>(T[] values) => Array.AsReadOnly(values);
+    private static IReadOnlyDictionary<string, T> Frozen<T>(Dictionary<string, T> values) =>
+        new ReadOnlyDictionary<string, T>(values);
 
     private static object Relative(ReplayEntity observer, ReplayEntity entity)
     {

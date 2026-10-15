@@ -81,6 +81,7 @@ internal sealed class ScenarioScript : IDisposable
           const targetId = target => typeof target === 'string' ? target : target && target.id;
           const order = (ship, action, slot, initial, module=null, target=null, range=null) => {
             if (!ship.my) return ERR_NOT_OWNER;
+            if (ship.kind!=='ship') return ERR_UNSUPPORTED;
             if (ship.state !== 'alive') return ERR_BUSY;
             intents.set(ship.id+'/'+slot,{ship:ship.id,action,module,target,range,initial,index:ship.index,
               call:calls++});
@@ -88,6 +89,7 @@ internal sealed class ScenarioScript : IDisposable
           };
           const targetOrder = (ship, target, action, slot, initial, module=null, range=null) => {
             if (!ship.my) return ERR_NOT_OWNER;
+            if (ship.kind!=='ship') return ERR_UNSUPPORTED;
             const id=targetId(target);
             if (!objects[id] || id===ship.id || objects[id].state!=='alive') return ERR_INVALID_TARGET;
             return order(ship,action,slot,initial,module,id,range);

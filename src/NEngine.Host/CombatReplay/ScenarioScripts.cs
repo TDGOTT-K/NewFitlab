@@ -13,8 +13,8 @@ internal sealed class ScenarioScripts(ScenarioInput input, ReplayProjection proj
     private readonly SortedDictionary<int, IReadOnlyDictionary<string, string>> checkpoints = [];
     private double speed;
     private bool calibrated;
-    private ReplayFrame? observedFrame;
-    private readonly Dictionary<string, ScriptSnapshot> observations = new(StringComparer.Ordinal);
+    private IReadOnlyDictionary<string, ScriptSnapshot> observations =
+        new Dictionary<string, ScriptSnapshot>(StringComparer.Ordinal);
     internal ScriptTick[] LastTicks { get; private set; } = [];
 
     internal static IReadOnlyDictionary<string, IReadOnlyDictionary<string, string>> Bundles(ScenarioInput input)
@@ -86,29 +86,23 @@ internal sealed class ScenarioScripts(ScenarioInput input, ReplayProjection proj
         owners.Add(owner, replacement);
     }
 
-    internal ScriptSnapshot Observation(string owner, ReplayFrame frame)
-    {
-        if (!ReferenceEquals(observedFrame, frame))
-        { observedFrame = frame; observations.Clear(); }
-        if (!observations.TryGetValue(owner, out var observation))
-        {
-            observation = new ScriptObservation(projection, world).Build(owner, frame);
-            observations.Add(owner, observation);
-        }
-        return observation;
-    }
+    // Called only by the simulation writer at a completed boundary, under the session's publication lock.
+    // Readers never construct projections or touch the live kernel/metadata while the next tick advances.
+    internal void Publish(ReplayFrame frame) => observations = input.Teams.ToDictionary(t => t.Id,
+        t => new ScriptObservation(projection, world).Build(t.Id, frame), StringComparer.Ordinal);
+    internal ScriptSnapshot Observation(string owner) => observations[owner];
 
     internal (IReadOnlyList<object> Records, IReadOnlyDictionary<string, IReadOnlyList<ReplayCommand>> Commands)
-        Run(ReplayFrame frame)
+        Run()
     {
         var records = new List<object>();
         var commands = new Dictionary<string, IReadOnlyList<ReplayCommand>>(StringComparer.Ordinal);
         var ordered = owners.OrderBy(pair => pair.Key, StringComparer.Ordinal).ToArray();
-        var observations = ordered.Select(pair =>
-            Encoding.UTF8.GetString(ReplayJson.Bytes(Observation(pair.Key, frame)))).ToArray();
+        var snapshots = ordered.Select(pair =>
+            Encoding.UTF8.GetString(ReplayJson.Bytes(Observation(pair.Key)))).ToArray();
         var results = new ScriptTick[ordered.Length];
         Parallel.For(0, ordered.Length, new ParallelOptions { MaxDegreeOfParallelism = 8 },
-            i => results[i] = ordered[i].Value.Tick(observations[i]));
+            i => results[i] = ordered[i].Value.Tick(snapshots[i]));
         if (BenchmarkDiagnostics.Enabled) LastTicks = results;
         for (var i = 0; i < ordered.Length; i++)
         {

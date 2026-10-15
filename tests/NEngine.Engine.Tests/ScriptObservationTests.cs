@@ -3,9 +3,7 @@ using System.Text.Json.Nodes;
 using NEngine.Host.CombatReplay;
 using NEngine.Scripting;
 using Xunit;
-
 namespace NEngine.Engine.Tests;
-
 public sealed partial class ScenarioScriptTests
 {
     private static ScenarioGrid[] TwoGrids(double edge = 5100) =>
@@ -22,9 +20,9 @@ public sealed partial class ScenarioScriptTests
         Assert.False(tick.Limited);
         var output = JsonNode.Parse(tick.Serialized!)!;
         Assert.Null(output["fault"]);
+        Assert.Empty(output["commands"]!.AsArray());
         return JsonNode.Parse(output["memory"]!.GetValue<string>())!;
     }
-
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
@@ -67,7 +65,6 @@ public sealed partial class ScenarioScriptTests
         }
         finally { await session.CloseAsync(); }
     }
-
     [Fact]
     public async Task Leaving_grid_removes_lookup_queries_references_and_hidden_events()
     {
@@ -97,7 +94,28 @@ public sealed partial class ScenarioScriptTests
         }
         finally { await session.CloseAsync(); }
     }
-
+    [Fact]
+    public async Task Concurrent_observe_uses_only_its_published_tick()
+    {
+        var session = CombatReplaySession.Open(Shared.Data, Input("module.exports.loop=()=>{while(true){}};")
+            with { Grids = TwoGrids(), Setup = "setup.place('b',[5000,0,0],[300,0,0]);" });
+        var step = Task.Run(() => session.Step("advance", 0, 30, 30000));
+        try
+        {
+            do
+            {
+                var observed = Node(session.Observe("red"));
+                var tick = observed["tick"]!.GetValue<int>();
+                var frame = session.Frames(tick, tick).Frames[0];
+                var visible = frame.Entities.Single(e => e.Id == "b").Pos[0] < 5100;
+                Assert.Equal(tick, observed["observation"]!["time"]!.GetValue<int>());
+                Assert.Equal(visible ? 2 : 1, observed["observation"]!["ships"]!.AsArray().Count);
+                await Task.Delay(1, TestContext.Current.CancellationToken);
+            } while (!step.IsCompleted);
+            Assert.Equal(30, (await step).Tick);
+        }
+        finally { session.Cancel(); try { await step; } finally { await session.CloseAsync(); } }
+    }
     [Fact]
     public async Task Visibility_is_union_of_owned_grids_not_distance_or_standings()
     {
@@ -116,7 +134,6 @@ public sealed partial class ScenarioScriptTests
         try { Assert.Single(Snapshot(hidden)["ships"]!.AsArray()); }
         finally { await hidden.CloseAsync(); }
     }
-
     [Fact]
     public void Grid_admission_rejects_invalid_topology()
     {
@@ -126,7 +143,6 @@ public sealed partial class ScenarioScriptTests
             Assert.Equal("INVALID_INPUT", Assert.Throws<ScenarioFault>(() =>
                 CombatReplaySession.Open(Shared.Data, Input() with { Scripts = null, Grids = grids })).Code);
     }
-
     [Theory]
     [InlineData(19000, 5100, true)]
     [InlineData(21000, 20000, false)]
@@ -185,6 +201,12 @@ public sealed partial class ScenarioScriptTests
                 Assert.Null(drones[0]!["modules"]);
                 Assert.Equal(drones[0]!["id"]!.GetValue<string>(),
                     Ship(snapshot, "b")["drones"]![0]!.GetValue<string>());
+                var result = RunSnapshot(Node(session.Observe("blue"))["observation"]!, """
+                    const d=Game.getObjectById(Game.ships.Beta.drones[0]);
+                    Memory.unsupported=[d.approach('a'),d.lockTarget('a'),d.unlockTarget('a'),d.stop()]
+                      .every(r=>r===ERR_UNSUPPORTED);
+                    """);
+                Assert.True(result["unsupported"]!.GetValue<bool>());
             }
         }
         finally { await session.CloseAsync(); }
