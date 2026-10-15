@@ -81,6 +81,7 @@ internal sealed class ScenarioScript : IDisposable
           const targetId = target => typeof target === 'string' ? target : target && target.id;
           const order = (ship, action, slot, initial, module=null, target=null, range=null) => {
             if (!ship.my) return ERR_NOT_OWNER;
+            if (ship.kind!=='ship') return ERR_UNSUPPORTED;
             if (ship.state !== 'alive') return ERR_BUSY;
             intents.set(ship.id+'/'+slot,{ship:ship.id,action,module,target,range,initial,index:ship.index,
               call:calls++});
@@ -88,25 +89,29 @@ internal sealed class ScenarioScript : IDisposable
           };
           const targetOrder = (ship, target, action, slot, initial, module=null, range=null) => {
             if (!ship.my) return ERR_NOT_OWNER;
+            if (ship.kind!=='ship') return ERR_UNSUPPORTED;
             const id=targetId(target);
             if (!objects[id] || id===ship.id || objects[id].state!=='alive') return ERR_INVALID_TARGET;
             return order(ship,action,slot,initial,module,id,range);
           };
           const makeGame = () => {
             objects=Object.create(null); own=Object.create(null);
-            const system={id:'0',find:type => Object.values(objects).filter(s => s.state==='alive' &&
-              (type===FIND_SHIPS || type===FIND_MY_SHIPS && s.my || type===FIND_HOSTILE_SHIPS && !s.my))};
+            const find=(type=FIND_SHIPS) => Object.values(objects).filter(s => s.kind==='ship' &&
+              s.state==='alive' && (type===FIND_SHIPS || type===FIND_MY_SHIPS && s.my ||
+              type===FIND_HOSTILE_SHIPS && !s.my));
+            const system={id:'0',find,overview:find};
             for (const data of observation.ships) {
+              freeze(data);
               const ship={...data,my:data.owner===observation.owner,system};
               ship.pos={...data.pos,getRangeTo:target => {
                 const p=target.pos || target;
                 return Math.hypot(p.x-ship.pos.x,p.y-ship.pos.y,p.z-ship.pos.z);
               },findInRange:(type,range) => system.find(type).filter(s => ship.pos.getRangeTo(s)<=range)};
               ship.lockTarget=t => targetOrder(ship,t,'lock','lock/'+targetId(t),
-                ship.locks.includes(targetId(t)) || ship.locking.includes(targetId(t))
+                ship.locks?.includes(targetId(t)) || ship.locking?.includes(targetId(t))
                   ? {action:'lock',target:targetId(t)} : null);
               ship.unlockTarget=t => targetOrder(ship,t,'unlock','lock/'+targetId(t),
-              ship.locks.includes(targetId(t)) || ship.locking.includes(targetId(t))
+              ship.locks?.includes(targetId(t)) || ship.locking?.includes(targetId(t))
                 ? null : {action:'unlock',target:targetId(t)});
               ship.approach=t => targetOrder(ship,t,'approach','maneuver',ship.maneuver);
               ship.stop=() => order(ship,'stop','maneuver',ship.maneuver);
@@ -124,7 +129,7 @@ internal sealed class ScenarioScript : IDisposable
               Object.defineProperty(ship,'memory',{get:() => {
                 const m=memory(); m.ships ||= {}; return m.ships[ship.name] ||= {};
               },set:v => {const m=memory(); m.ships ||= {}; m.ships[ship.name]=v;}});
-              ship.modules=data.modules.map(m => ({...m,
+              ship.modules=data.modules?.map(m => ({...m,
                 setOverload:() => ERR_UNSUPPORTED, reload:() => ERR_UNSUPPORTED,
                 activate:t => {
                   if (!ship.my) return ERR_NOT_OWNER;
@@ -137,8 +142,9 @@ internal sealed class ScenarioScript : IDisposable
                 },
                 deactivate:() => order(ship,'deactivate','module/'+m.path,
                   m.active ? null : {action:'deactivate',target:null},m.path)
-              }));
-              objects[ship.id]=ship; if (ship.my && ship.state==='alive') own[ship.name]=ship;
+              })) ?? null;
+              objects[ship.id]=ship;
+              if (ship.my && ship.kind==='ship' && ship.state==='alive') own[ship.name]=ship;
             }
             // Freeze snapshots without traversing the ship/system cycle or evaluating Memory getters.
             for (const ship of Object.values(objects)) {
@@ -148,6 +154,7 @@ internal sealed class ScenarioScript : IDisposable
             Object.freeze(system); Object.freeze(objects); Object.freeze(own);
             globalThis.Game=Object.freeze({time:observation.time,ships:own,structures:Object.freeze({}),
               systems:Object.freeze({'0':system}),getObjectById:id => objects[id] || null,
+              events:freeze(observation.events || []),
               cpu:Object.freeze({limit:20,tickLimit:quota,bucket,getUsed:clock})});
           };
           Object.defineProperty(globalThis,'__scenario',{value:Object.freeze({
