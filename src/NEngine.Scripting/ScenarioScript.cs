@@ -157,7 +157,7 @@ internal sealed class ScenarioScript : IDisposable
                   m.active ? null : {action:'deactivate',target:null},m.path)
               })) ?? null;
               objects[ship.id]=ship;
-              if (ship.my && ship.kind==='ship' && ship.state==='alive') own[ship.name]=ship;
+              if (ship.my && ship.kind==='ship' && (ship.state==='alive' || ship.state==='docked')) own[ship.name]=ship;
             }
             // Freeze snapshots without traversing the ship/system cycle or evaluating Memory getters.
             for (const station of Object.values(objects).filter(s => s.kind==='station')) Object.freeze(station);

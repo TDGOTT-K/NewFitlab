@@ -23,6 +23,17 @@ public sealed partial class ScenarioScriptTests
         Assert.Empty(output["commands"]!.AsArray());
         return JsonNode.Parse(output["memory"]!.GetValue<string>())!;
     }
+
+    [Fact]
+    public void Owned_docked_ships_remain_available_to_scripts()
+    {
+        var snapshot = JsonNode.Parse("{\"time\":1,\"owner\":\"red\",\"ships\":[{"
+            + "\"id\":\"a\",\"name\":\"Alpha\",\"owner\":\"red\",\"kind\":\"ship\","
+            + "\"state\":\"docked\",\"modules\":[]}]}")!;
+        var memory = RunSnapshot(snapshot, "Memory.ship=Game.ships.Alpha.id;");
+        Assert.Equal("a", memory["ship"]!.GetValue<string>());
+    }
+
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
