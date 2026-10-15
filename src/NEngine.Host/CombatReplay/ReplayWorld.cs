@@ -82,7 +82,8 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation, IVisi
             "resupply" => (int)StationCommand.Resupply,
             _ => 0,
         };
-        if (stationAction != 0 && target == GlobalId.None) target = Station;
+        if (stationAction is (int)StationCommand.Undock or (int)StationCommand.Resupply
+            && command.Target is null) target = Station;
         var result = partition.Submit(new(owner, ship, stationAction, target,
             A: stationAction == (int)StationCommand.Resupply ? command.Quantity ?? 0 : token, B: token));
         if (result != CommandResult.Queued)
