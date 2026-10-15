@@ -140,7 +140,7 @@ declare global {
     readonly cycleStartUs: number | null;
     readonly cycleUs: number | null;
     readonly heat: number | null;
-    readonly damaged: boolean;
+    readonly damaged: number | null;
     readonly blocked: string | null;
     setOverload(): -100;
     reload(): -100;
