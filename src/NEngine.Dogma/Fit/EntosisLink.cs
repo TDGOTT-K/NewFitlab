@@ -35,7 +35,9 @@ internal static class EntosisLink
         + "sensors only within full native fitting outputs, not reference-certified impedance; "
         + "neither reference implements impedance: owner-ruling regressions cover capitals/subcapitals "
         + "without altering any existing comparison, reference or gate; full static6063 coverage only; "
-        + "runtime repair/capacitor delivery must consume current2116 in follow-up #613 and is "
-        + "unimplemented here; target capture, warmup, payment/fuel, cycle lifecycle and movement/warp/"
+        + "follow-up #613 supports current2116 at delivery for bounded remote shield/armor modules "
+        + "and capacitor transmission; remote hull repair and repair drones remain unsupported; "
+        + "this is not an Entosis action: live scenario activation is rejected; the compiled receiver "
+        + "experiment excludes target capture, warmup, payment/fuel and cycle lifecycle; movement/warp/"
         + "cloak/dock restrictions remain unimplemented runtime behavior";
 }

@@ -31,17 +31,11 @@ public static partial class CombatAdmission
             foreach (var issue in result.Issues)
                 if (issue.Severity == IssueSeverity.Error || issue.Code is "UNSUPPORTED" or "ATTRIBUTE_FAULT")
                     return CombatAdmissionError.Value;
-            var installed = 0;
-            foreach (var item in fit.Items)
-                if (item.Kind == ItemKind.Module)
-                {
-                    installed++;
-                    if (item.State != ModuleState.Online) return CombatAdmissionError.Value;
-                }
+            if (!AssistanceFit(fit, ship, ships, out var installed)) return CombatAdmissionError.Value;
             if (installed != ship.Modules.Count) return CombatAdmissionError.Value;
             var hull = result.Items["ship"];
-            // Captured assistance receiver: allowed and unmodified.
-            if (hull[854] != 0 || hull[2116] != 1) return CombatAdmissionError.Value;
+            // Owner ruling #549: 854 still prohibits assistance; 2116 only scales delivery.
+            if (hull[854] != 0 || !NonNegative(hull[2116])) return CombatAdmissionError.Value;
             var modules = new CombatModuleInput[ship.Modules.Count];
             var paths = new HashSet<string>(StringComparer.Ordinal);
             for (var m = 0; m < modules.Length; m++)

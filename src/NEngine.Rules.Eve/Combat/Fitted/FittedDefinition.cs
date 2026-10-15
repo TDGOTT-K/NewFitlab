@@ -8,4 +8,9 @@ public sealed record FittedDefinition(AttributeProgram Program, int SpeedSlot, i
 {
     // Hull/character minimum compiled at admission; no runtime fit evaluation or Host state prediction.
     internal double MaxLockTargets { get; init; } = 4;
+
+    // Hull 2116 is a capability of the compiled receiver program, not a cached fit result.
+    // Only scalar fixtures or unrelated fitting families may leave this capability unbound.
+    // Assistance admission requires the slot even when its SDE default is not declared on the hull.
+    internal int AssistanceImpedanceSlot { get; init; } = -1;
 }

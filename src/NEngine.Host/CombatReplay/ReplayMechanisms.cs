@@ -47,6 +47,8 @@ internal static class ReplayMechanisms
                 // 6753's fitting handler is static self-reception only; its generator action is not implemented.
                 if (effect.EffectId == 6753 && item.State >= ModuleState.Active)
                 { supported = false; reason = "static self-reception has no runtime generator action"; }
+                if (effect.EffectId == 6063 && item.State >= ModuleState.Active)
+                { supported = false; reason = "receiver impedance is supported, not the Entosis runtime lifecycle"; }
                 if (category == EffectCoverageCategory.Runtime)
                     supported = Effects.ContainsKey(effect.EffectId)
                         || (effect.EffectId == 263 && !reference.IsDefault);

@@ -31,11 +31,9 @@ public static partial class CombatAdmission
             foreach (var issue in result.Issues)
                 if (issue.Severity == IssueSeverity.Error || issue.Code is "UNSUPPORTED" or "ATTRIBUTE_FAULT")
                     return CombatAdmissionError.Value;
-            foreach (var fitted in fit.Items)
-                if (fitted.Kind == ItemKind.Module && fitted.State != ModuleState.Online)
-                    return CombatAdmissionError.Value;
+            if (!AssistanceFit(fit, ship, ships, out _)) return CombatAdmissionError.Value;
             var hull = result.Items["ship"];
-            if (hull[854] != 0 || hull[2116] != 1) return CombatAdmissionError.Value;
+            if (hull[854] != 0 || !NonNegative(hull[2116])) return CombatAdmissionError.Value;
             var modules = new CombatModuleInput[ship.Modules.Count];
             var bindings = new HashSet<int>();
             for (var m = 0; m < modules.Length; m++)

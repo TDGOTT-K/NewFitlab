@@ -19,6 +19,9 @@ public static partial class CombatAdmission
             ship.SessionFit is null && ship.DampFit is null && ship.StationFit is null ? -1 : Slot(564),
             ewar is null && ship.StationFit is null ? -1 : Slot(552),
             ship.SessionFit is null && ship.WarpFit is null ? -1 : Slot(104))
-        { MaxLockTargets = fit.Evaluate().Stats["lock.max_targets"] };
+        {
+            MaxLockTargets = fit.Evaluate().Stats["lock.max_targets"],
+            AssistanceImpedanceSlot = Slot(2116),
+        };
     }
 }

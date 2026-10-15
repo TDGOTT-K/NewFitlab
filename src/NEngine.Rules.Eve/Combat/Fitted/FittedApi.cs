@@ -28,6 +28,22 @@ public sealed class FittedApi
     public double ScanResolution(EntityId ship) => Attribute(ship, definition.Body(ship.Index).Fitted!.ScanSlot);
     public double WarpStatus(EntityId ship) => Attribute(ship, definition.Body(ship.Index).Fitted!.WarpSlot);
 
+    /// <summary>
+    /// Current settled receiver 2116, shared by repair and capacitor delivery.
+    /// This scales incoming amounts; it is not an activation permission or a source-ship bonus.
+    /// </summary>
+    /// <remarks>
+    /// Call at delivery, not activation: a paid armor cycle may outlive an attribute change.
+    /// Legacy scalar fixtures have no receiver program and retain unity. Assistance admission binds
+    /// the compiled slot even for hulls without an explicit 2116 base attribute.
+    /// </remarks>
+    public double AssistanceImpedance(EntityId ship)
+    {
+        var fit = definition.Body(ship.Index).Fitted;
+        return fit is { AssistanceImpedanceSlot: >= 0 }
+            ? Attribute(ship, fit.AssistanceImpedanceSlot) : 1;
+    }
+
     public double LockRange(EntityId ship)
     {
         var body = definition.Body(ship.Index);

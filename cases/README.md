@@ -641,11 +641,20 @@ Schema 12 的 `combat-warp-disruption` 是单个静止 Warp Disruptor II 与无�
 Schema 16 的 `combat-remote-capacitor` 是静止友军 Rifter 后勤场景。所有舰船的
 `remoteCapacitorEft` 用锁定 SDE3503375 和 All 5 编译，来源 `fitPath` 绑定真实高槽。
 group67/default6184 的 amount90、cycle73、cost6、range54 槽位在共享舰体 AttributeState 中读取。
-准入仅接受常规零失准、允许且未修饰的接收者；不接受运动、混合机制、弹药或其他后勤模块。
+捕获仅覆盖常规零失准、允许且未修饰的接收者；不接受运动、混合机制、弹药或其他后勤模块。
 捕获覆盖已锁定来源、未锁定来源的无支付重试，以及锁定距离内但传输射程外的来源停止。
 每次激活先支付，随后即时传输；接收者满容量时仍支付，交付限制为剩余容量。
 观测包括容量/锁定、来源拟合参数/距离、循环/重试以及实际 EnergyResolved 前后电量。
 参考及完整事件证据仅由 unchanged 冻结旧引擎采集器生成；schema16 不扩展公共 CLI/MCP 协议。
+
+#613 按 #549 用户裁决扩展有界交付，不重采或改写以上参考：远程护盾6186、装甲6188和电容6184
+在实际交付时读取接收舰共享已结算程序的2116，先乘倍率再由原 HP/电容所有者裁剪；原支付、
+开始/结束时序、重试及本地维修不变。接收舰854必须为0，2116不是禁止激活的标志。
+`RepairFit` / `RemoteCapacitorFit` 可携带仅接收援助的固定 active6063程序（已发布Entosis模块）；
+资本舰x0.00001、非资本舰x1由Dogma提供，后续属性变化也经同一程序读取，不冻结初始常数。
+这是 owner-rule 回归而不是新参考源；远程结构维修模块和维修无人机仍无准入/runtime支持。
+不模拟Entosis动作、预热、捕获、燃料/支付、周期或运动/跃迁/隐形/停靠限制；live scenario
+对6063激活保持明确的UNSUPPORTED_MECHANISM诊断，不把接收端交付支持冒充完整Entosis战斗支持。
 
 - `cases/DEVIATIONS.md`：一行一条，`| 机制或属性 | 采用 | 依据 |`。
 - `cases/tolerance.json`：`{ "default": 1e-9, "overrides": { "<统计量或属性ID>": { "rel": 1e-6, "why": "..." } } }`。
