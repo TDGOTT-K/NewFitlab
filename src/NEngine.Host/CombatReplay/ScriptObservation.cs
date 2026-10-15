@@ -62,7 +62,9 @@ internal sealed class ScriptObservation(ReplayProjection projection, ReplayWorld
             {
                 availability.Add("heat", "unsupported"); availability.Add("weaponGroups", "unsupported");
                 availability.Add("modules.heat", "unsupported"); availability.Add("modules.damaged", "unsupported");
-                if (e.Hp is null) availability.Add("hpPercent", "unsupported");
+                if (e.Hp is null)
+                { availability.Add("hp", "unsupported"); availability.Add("hpPercent", "unsupported"); }
+                if (e.Nav is null) availability.Add("maneuver", "unsupported");
                 if (e.Cap is null) availability.Add("cap", "unsupported");
                 if (fields["signatureRadius"] is null) availability.Add("signatureRadius", "unsupported");
             }
