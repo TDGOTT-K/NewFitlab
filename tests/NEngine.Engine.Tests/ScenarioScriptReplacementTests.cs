@@ -56,7 +56,7 @@ public sealed partial class ScenarioScriptTests
             Result(await Call("scenario.observe", new { sessionId = id, owner }));
         var memories = teams.ToDictionary(t => t.Id, _ => "{}");
         var buckets = teams.ToDictionary(t => t.Id, _ => 0.0);
-        // Admission succeeds independently of script completion; a TIMEOUT must retain the exact prior state.
+        // Admission succeeds independently of completion; TIMEOUT retains the exact prior state.
         // Check every tick once, including initial scripts: no retry or increased execution allowance.
         async Task<JsonNode> Step(bool replaced = false)
         {
