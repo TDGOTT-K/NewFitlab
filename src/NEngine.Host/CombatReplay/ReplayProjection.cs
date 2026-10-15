@@ -25,6 +25,7 @@ internal sealed partial class ReplayProjection
     private readonly Dictionary<string, EntityInfo> infos = new(StringComparer.Ordinal);
     private readonly List<MissingField> missing = [];
     internal ReplayManifest Manifest { get; }
+    internal EntityInfo Info(string id) => infos[id];
 
     internal ReplayProjection(ReplayWorld runtime, ScenarioSetup setup, CombatRuleSet rules)
     {

@@ -30,6 +30,7 @@ internal sealed partial class ReplayProjection
         var velocity = Point(positions[(e.Sequence, 4)]);
         var heading = Point(positions[(e.Sequence, 5)]);
         projectiles.Add(e.Subject.Index, new(info, position, velocity, heading));
+        infos.Add(info.Id, info);
         output.Add(Event(e.TimeUs, "spawned", source, Name(e.Target), ModulePath(module),
             new() { ["entity"] = info, ["pos"] = Vector(position), ["vel"] = Vector(velocity),
                 ["heading"] = Vector(heading) }));
@@ -71,6 +72,7 @@ internal sealed partial class ReplayProjection
             Frozen(BaseAttributes.ToDictionary(a => a.Name,
                 a => values.TryGetValue(a.Attribute, out var v) ? (double?)v : null)), []);
         droneInfos[ordinal] = info;
+        infos.Add(info.Id, info);
         liveDrones.Add(ordinal);
         output.Add(Event(e.TimeUs, "spawned", owner.Id, null, null,
             new() { ["entity"] = info, ["pos"] = Array.AsReadOnly(positions[(e.Sequence, 2)]),

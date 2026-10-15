@@ -54,7 +54,7 @@ public sealed partial class CombatReplaySession
         OriginalInput = JsonSerializer.SerializeToElement(input with { Setup = null }, Fitting.FitEvalContract.Json);
         InitialState = setup.InitialState;
         runtime = new(setup); projection = new(runtime, setup, rules);
-        scripts = new(input, Manifest, runtime);
+        scripts = new(input, projection, runtime);
         runtime.World.AdvanceTo(0);
         var frame = projection.Frame(0, runtime.Kernel.DrainEvents(), [], []);
         bundles = new(ScenarioScripts.Bundles(input), StringComparer.Ordinal);
@@ -68,6 +68,7 @@ public sealed partial class CombatReplaySession
             throw new ScenarioFault("RECORD_BUDGET_EXHAUSTED", "open",
                 new { recordBytes, recordBudgetBytes = rules.RecordBudgetBytes });
         frames.Add(frame); records.Add(null);
+        scripts.Publish(frame);
         // No isolate/watchdog or worker exists until the complete initial recording fits the budget.
         if (executeScripts)
         {
@@ -200,7 +201,7 @@ public sealed partial class CombatReplaySession
                     activatedReplacements++;
                 }
                 var scriptStart = MeasureTick is null ? 0 : Stopwatch.GetTimestamp();
-                var scripted = scripts.Run(frames[^1]);
+                var scripted = scripts.Run();
                 var scriptMs = MeasureTick is null ? 0 : Stopwatch.GetElapsedTime(scriptStart).TotalMilliseconds;
                 var scheduled = input.Commands?.Where(c => c.Tick == tick) ?? [];
                 // Same-owner input retains its input order; manual commands follow it.
@@ -232,6 +233,10 @@ public sealed partial class CombatReplaySession
                         recordBytes += ReplayJson.Size(scripts.Checkpoint(tick));
                     observedMemory = input.Teams.ToDictionary(t => t.Id, t => scripts.Memory(t.Id),
                         StringComparer.Ordinal);
+                    var observationStart = MeasureTick is null ? 0 : Stopwatch.GetTimestamp();
+                    scripts.Publish(frame);
+                    if (MeasureTick is not null)
+                        scriptMs += Stopwatch.GetElapsedTime(observationStart).TotalMilliseconds;
                     frames.Add(frame); records.Add(record);
                     exhausted = recordBytes >= RuleSet.RecordBudgetBytes;
                 }
@@ -286,10 +291,10 @@ public sealed partial class CombatReplaySession
             RequireOpen();
             if (!input.Teams.Any(t => t.Id == owner)) throw new ScenarioFault("INVALID_INPUT", "owner");
             var frame = frames[^1];
-            var ids = input.Ships.Where(s => s.Team == owner).Select(s => s.Id).ToHashSet(StringComparer.Ordinal);
-            return new { owner, tick = frame.Tick, revision, observation = scripts.Observation(owner, frame),
+            var observation = scripts.Observation(owner);
+            return new { owner, tick = frame.Tick, revision, observation,
                 memory = observedMemory.GetValueOrDefault(owner, "{}"),
-                entities = frame.Entities.Where(e => ids.Contains(e.Id)).ToArray(),
+                entities = observation.Ships.Where(e => (string)e["owner"]! == owner).ToArray(),
                 unsupported = Array.Empty<string>() };
         }
     }

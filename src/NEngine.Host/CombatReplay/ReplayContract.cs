@@ -11,7 +11,11 @@ public sealed record ScenarioInput(ulong Seed, int DurationSeconds, IReadOnlyLis
     IReadOnlyDictionary<string, IReadOnlyDictionary<string, string>>? Scripts = null,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? Setup = null,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    IReadOnlyList<ScenarioGrid>? Grids = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     IReadOnlyList<ScenarioStation>? Stations = null);
+/// <summary>Scenario-authored topology, not a universal EVE grid size. Bounds are half-open, in metres.</summary>
+public sealed record ScenarioGrid(string Id, Vec3 Min, Vec3 Max);
 public sealed record ScenarioTeam(string Id, string Name, string Color);
 public sealed record ScenarioShip(string Id, string Team, string Name, FitEvalRequest Fit);
 public sealed record ScenarioStation(string Id, long ServiceDurationUs, int ChargeTypeId = 0,
