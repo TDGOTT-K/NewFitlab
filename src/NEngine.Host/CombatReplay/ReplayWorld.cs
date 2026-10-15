@@ -85,14 +85,14 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation, IVisi
         if (stationAction is (int)StationCommand.Undock or (int)StationCommand.Resupply
             && command.Target is null) target = Station;
         var result = partition.Submit(new(owner, ship, stationAction, target,
-            A: stationAction == (int)StationCommand.Resupply ? command.Quantity ?? 0 : token, B: token));
+            A: stationAction == (int)StationCommand.Resupply ? command.Quantity ?? 0 : token + 1, B: token + 1));
         if (result != CommandResult.Queued)
         { outcomes.Add((record, result.ToString().ToUpperInvariant())); submissions.Remove(token); }
     }
 
     public IReadOnlyList<EventSeed>? Translate(IPartitionContext context, Command command)
     {
-        var token = command.B != 0 ? command.B : command.A;
+        var token = command.B - 1;
         var record = submissions[token];
         submissions.Remove(token);
         var input = record.Command;
@@ -103,7 +103,7 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation, IVisi
         {
             if (stationCommands is null || command.Target != Station)
                 return Reject(record, "INVALID_TARGET");
-            var stationSeeds = stationCommands.Translate(context, command);
+            var stationSeeds = stationCommands.Translate(context, command with { B = command.B - 1 });
             return stationSeeds is null ? Reject(record, "UNSUPPORTED_MECHANISM")
                 : stationSeeds.Select(seed => seed with { TimeUs = time }).ToArray();
         }

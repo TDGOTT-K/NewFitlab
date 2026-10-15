@@ -152,4 +152,17 @@ public sealed class CombatReplayBoundaryTests
         Assert.Equal("INVALID_INPUT", Assert.Throws<ScenarioFault>(() =>
             CombatReplaySession.Open(Shared.Data, overCapacity)).Code);
     }
+
+    [Fact]
+    public void First_resupply_command_preserves_its_sequence_when_rejected()
+    {
+        var fit = CombatReplaySessionTests.Fit("[Rifter, station]\nExpanded Cargohold II\n\n\n"
+            + "200mm AutoCannon II, EMP S");
+        var input = new ScenarioInput(17, 2, [new("red", "Red", "#c44")],
+            [new("rifter", "red", "Rifter", fit)],
+            [new(1, "red", new("rifter", "resupply", Quantity: 1))],
+            Stations: [new("jita", 5_000_000, 185, 10)]);
+        var result = CombatReplaySession.Open(Shared.Data, input).Step("resupply", 0, 2);
+        Assert.Contains(result.Frames.SelectMany(f => f.Events), e => e.Kind == "commandRejected");
+    }
 }
