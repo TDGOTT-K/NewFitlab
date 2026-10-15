@@ -1,0 +1,9 @@
+{
+  "id": "entosis-40310-online",
+  "skills": "all5",
+  "states": {
+    "high:0": "online"
+  },
+  "source": "#549 unchanged Pyfa self-sensor control, not impedance authority or combat",
+  "eft": "[Raven, Entosis sensor control]\nPandemic SPHERE Modified Entosis Link"
+}

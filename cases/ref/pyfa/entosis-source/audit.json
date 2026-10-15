@@ -1,0 +1,67 @@
+{
+  "sdeEffect": {
+    "_key": 6063,
+    "disallowAutoRepeat": false,
+    "dischargeAttributeID": 6,
+    "durationAttributeID": 73,
+    "effectCategoryID": 2,
+    "electronicChance": false,
+    "guid": "effects.EntosisBeam",
+    "isAssistance": false,
+    "isOffensive": false,
+    "isWarpSafe": false,
+    "name": "entosisLink",
+    "propulsionChance": false,
+    "published": true,
+    "rangeAttributeID": 54,
+    "rangeChance": false
+  },
+  "capitalInputTransfer": {
+    "_key": 6104,
+    "disallowAutoRepeat": false,
+    "effectCategoryID": 0,
+    "electronicChance": false,
+    "isAssistance": false,
+    "isOffensive": false,
+    "isWarpSafe": false,
+    "modifierInfo": [
+      {
+        "domain": "shipID",
+        "func": "LocationRequiredSkillModifier",
+        "modifiedAttributeID": 73,
+        "modifyingAttributeID": 2021,
+        "operation": 4,
+        "skillTypeID": 24242
+      },
+      {
+        "domain": "shipID",
+        "func": "LocationRequiredSkillModifier",
+        "modifiedAttributeID": 2754,
+        "modifyingAttributeID": 2754,
+        "operation": 7,
+        "skillTypeID": 24242
+      }
+    ],
+    "name": "entosisDurationMultiply",
+    "propulsionChance": false,
+    "published": false,
+    "rangeChance": false
+  },
+  "allBearers": [
+    34593,
+    34595,
+    34826,
+    40307,
+    40308,
+    40309,
+    40310
+  ],
+  "legacyCommit": "53ac75391ce1673a2fb591e676a351d10ef51c26",
+  "legacySourceHashes": {
+    "EveStaticEntosis.cs": "1269341a083ec34ff920a4dc24e85e2adcb5144b2bf919cf1e73b29cbb4c2b96",
+    "EveStaticIsolation.cs": "714ea445a5e8c7a989a67ecbfd3de56f14ce86fe088089416e52aa41d08c3a5b",
+    "EveFitting.cs": "e2e514aa649c1547957e8ea673a9acf9b27713d79ac77245732bae566a06ed16"
+  },
+  "pyfaEffectsSha256": "b7b730ce7ce2646ef0dfc570ca0326725de87da1c645012c85ceab0d2143a153",
+  "boundary": "Pyfa sensors only; legacy active unsupported; owner impedance regression separate"
+}
