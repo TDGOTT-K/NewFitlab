@@ -1,5 +1,17 @@
 [
   {
+    "eft": "[Rifter, hull repair]\n\n\nSmall Remote Hull Repairer II\n",
+    "path": "high:0",
+    "effect": 6185,
+    "setup": "setup.setModuleState('a','high:0','active');"
+  },
+  {
+    "eft": "[Phoenix, entosis]\n\n\nEntosis Link I\n",
+    "path": "high:0",
+    "effect": 6063,
+    "setup": "setup.setModuleState('a','high:0','active');"
+  },
+  {
     "eft": "[Scorpion, burst]\n\nBurst Jammer II\n",
     "path": "med:0",
     "effect": 6714,

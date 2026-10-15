@@ -14,7 +14,7 @@ internal static class ScenarioReceivers
         {
             ModuleKind.StasisWeb => 2115, ModuleKind.TargetPainter => 2114,
             ModuleKind.SensorDamp => 2112, ModuleKind.TrackingDisruption => 2113,
-            ModuleKind.RemoteRepair or ModuleKind.RemoteCapacitor => 2116, _ => 0,
+            _ => 0,
         };
         var rejected = receiver != 0 && (hull[receiver] != 1 || hull[872] != 0);
         if (checkRuntime && module.Kind is ModuleKind.SensorDamp or ModuleKind.TrackingDisruption)
@@ -26,7 +26,8 @@ internal static class ScenarioReceivers
         rejected |= module.Kind == ModuleKind.Nos
             && fits[ship.Id].Evaluate().Items[module.Id].GetValueOrDefault(1945) != 0;
         rejected |= module.Kind is ModuleKind.RemoteRepair or ModuleKind.RemoteCapacitor
-            && (target.Team != ship.Team || hull[854] != 0);
+            && (target.Team != ship.Team || hull[854] != 0 || hull[872] != 0
+                || !double.IsFinite(hull[2116]) || hull[2116] < 0);
         if (checkRuntime && module.Kind == ModuleKind.RemoteRepair)
         {
             var distance = (ship.Position - target.Position).Length();

@@ -135,7 +135,7 @@ internal sealed class RemoteCapacitorModule(CombatDefinition definition) : ISimu
         var target = definition.Ship(module.Target);
         var sourceAmount = capacitor.Amount(source, context.TimeUs);
         var targetBefore = capacitor.Amount(target, context.TimeUs);
-        var requested = fitted.Attribute(source, module.RemoteCapacitor!.Amount);
+        var requested = fitted.Attribute(source, module.RemoteCapacitor!.Amount) * fitted.AssistanceImpedance(target);
         var applied = Math.Min(requested, definition.Ships[module.Target].Capacitor.Capacity - targetBefore);
         payments.Gain(target, entity, applied);
         rows.Write(entity, row with
