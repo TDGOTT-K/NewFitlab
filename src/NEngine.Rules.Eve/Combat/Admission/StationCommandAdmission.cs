@@ -7,14 +7,16 @@ namespace NEngine.Rules.Eve.Combat.Admission;
 /// <summary>Cold command/service admission over World; never runs inside a kernel tick.</summary>
 public sealed class StationCommandAdmission(CombatDefinition definition, StationApi state, GlobalId station)
 {
-    public IReadOnlyList<EventSeed>? Translate(IPartitionContext context, Command command)
+    public IReadOnlyList<EventSeed>? Translate(IPartitionContext context, Command command,
+        long? executionTimeUs = null)
     {
         context.TryLocal(command.Subject, out var local);
         var ordinal = definition.ShipOrdinal(local);
         var parameters = definition.Ships[ordinal].Station!;
         if (!Enum.IsDefined((StationCommand)command.Code) || command.Code is < 1 or > 6) return null;
         var kind = (StationCommand)command.Code;
-        var at = checked(context.TimeUs + 1); // Existing future-input boundary: never inject at settled time.
+        var at = executionTimeUs ?? checked(context.TimeUs + 1);
+        var delay = checked(at - context.TimeUs);
         var order = command.B;
         var module = StationFactory.Module;
         var entity = local;
@@ -29,7 +31,7 @@ public sealed class StationCommandAdmission(CombatDefinition definition, Station
             value = context.Supply.Available(context.Id, command.Target, parameters.ChargeTypeId, command.A);
             if (value < 0 || value > command.A) throw new InvalidDataException("Invalid supply policy result.");
             token = context.Schedule((int)StationCommand.Resupply, command.Issuer, command.Subject,
-                checked(parameters.ServiceDurationUs + 1));
+                checked(delay + parameters.ServiceDurationUs));
         }
         else if (kind is StationCommand.Lock or StationCommand.Activate)
         {

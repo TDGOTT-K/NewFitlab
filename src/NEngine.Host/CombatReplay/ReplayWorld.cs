@@ -103,7 +103,7 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation, IVisi
         {
             if (stationCommands is null || command.Target != Station)
                 return Reject(record, "INVALID_TARGET");
-            var stationSeeds = stationCommands.Translate(context, command with { B = command.B - 1 });
+            var stationSeeds = stationCommands.Translate(context, command with { B = command.B - 1 }, time);
             return stationSeeds is null ? Reject(record, "UNSUPPORTED_MECHANISM")
                 : stationSeeds.Select(seed => seed with { TimeUs = time }).ToArray();
         }
