@@ -96,6 +96,33 @@ public sealed partial class ScenarioScriptTests
     }
 
     [Fact]
+    public async Task Navigation_maneuvers_persist_and_carry_requested_range()
+    {
+        var source = "module.exports.loop=()=>{const s=Game.ships.Alpha;"
+            + "if(Game.time===0)s.orbit('b',1000);"
+            + "if(Game.time===1)s.orbit('b',1000);"
+            + "if(Game.time===2)s.keepAtRange('b',1500);"
+            + "if(Game.time===3)s.alignTo('b');};";
+        var session = CombatReplaySession.Open(Shared.Data, Input(source, 4));
+        try
+        {
+            var result = session.Step("maneuvers", 0, 4);
+            var commands = result.Records.SelectMany(r => r.Commands).ToArray();
+            Assert.Equal(new[] { "orbit", "keepAtRange", "alignTo" },
+                commands.Select(c => c.Command.Action).ToArray());
+            Assert.Equal(1000, commands[0].Command.Range);
+            Assert.Equal(1500, commands[1].Command.Range);
+            Assert.Equal("orbit", result.Frames[0].Entities[0].Nav!.Mode);
+            Assert.Equal(1000, result.Frames[0].Entities[0].Nav!.Distance);
+            Assert.Equal("keepAtRange", result.Frames[2].Entities[0].Nav!.Mode);
+            Assert.Equal("alignTo", result.Frames[3].Entities[0].Nav!.Mode);
+            using var file = new ReplayTestFile(); session.Export(file.Path);
+            Assert.True(ReplayVerifier.Verify(Shared.Data, file.Path).Valid);
+        }
+        finally { await session.CloseAsync(); }
+    }
+
+    [Fact]
     public async Task Mcp_consumer_runs_script_example_exports_and_verifies_replay()
     {
         await using var client = new McpStdioClient();

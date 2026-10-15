@@ -98,7 +98,14 @@ internal sealed partial class ReplayProjection
             for (var s = 0; s < runtime.Definition.Ships.Length; s++)
                 if (runtime.Definition.Ships[s].Id == ship.Id) ordinal = s;
             var row = Api<NavigationApi>(EveModule.Space).Read(runtime.Definition.Ship(ordinal));
-            if (row.Target != EntityId.None) return new("approach", runtime.Definition.Name(row.Target), null, 1);
+            if (row.Mode != NavigationMode.Stop)
+                return new(row.Mode switch
+                {
+                    NavigationMode.Orbit => "orbit",
+                    NavigationMode.KeepAtRange => "keepAtRange",
+                    NavigationMode.Align => "alignTo",
+                    _ => "approach",
+                }, runtime.Definition.Name(row.Target), row.Range > 0 ? row.Range : null, 1);
         }
         var thrust = ship.Motion?.Thrust ?? Vec3.Zero;
         return new(thrust == Vec3.Zero ? "stop" : "thrust", null, null, thrust.Length());

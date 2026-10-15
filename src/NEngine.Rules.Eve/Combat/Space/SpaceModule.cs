@@ -83,7 +83,7 @@ internal sealed partial class SpaceModule(CombatDefinition definition) : ISimula
     }
     public void Handle(in ScheduledEvent item, ModuleContext context)
     {
-        if (definition.LiveControls && item.Data.Code is 2 or 3)
+        if (definition.LiveControls && item.Data.Code is >= 2 and <= 6)
         { Navigate(item, context); return; }
         for (var i = 0; i < definition.Ships.Length; i++)
             if ((definition.LiveControls || definition.Ships[i].Motion is not null)
