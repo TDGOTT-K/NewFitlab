@@ -95,8 +95,7 @@ internal sealed class ScenarioScripts(ScenarioInput input, ReplayManifest manife
                 return new { e.Id, info.Name, owner = info.Team, index, e.State,
                     pos = new { x = e.Pos[0], y = e.Pos[1], z = e.Pos[2] },
                     vel = new { x = e.Vel[0], y = e.Vel[1], z = e.Vel[2] }, e.Hp, e.Cap,
-                    maneuver = e.Nav?.Mode == "approach" ? new { action = "approach", target = e.Nav.TargetId }
-                        : e.Nav?.Mode == "stop" ? new { action = "stop", target = (string?)null } : null,
+                    maneuver = Maneuver(e.Nav),
                     locks = e.Locks.Where(l => l.State == "locked").Select(l => l.TargetId).ToArray(),
                     locking = e.Locks.Where(l => l.State == "locking").Select(l => l.TargetId).ToArray(),
                     modules = e.Modules.Select(m => new { m.Path, active = m.State is "active" or "overload",
@@ -146,6 +145,14 @@ internal sealed class ScenarioScripts(ScenarioInput input, ReplayManifest manife
     }
 
     internal string Memory(string owner) => memory.GetValueOrDefault(owner, "{}");
+
+    private static object? Maneuver(ReplayNav? nav)
+    {
+        if (nav is null) return null;
+        if (nav.Mode is "stop" or "approach") return new { action = nav.Mode, target = nav.TargetId };
+        return new { action = nav.Mode, target = nav.TargetId, range = nav.Distance };
+    }
+
     internal object Checkpoint(int tick)
     {
         if (!checkpoints.TryGetValue(tick, out var captured))

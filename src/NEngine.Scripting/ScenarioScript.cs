@@ -79,18 +79,18 @@ internal sealed class ScenarioScript : IDisposable
             return module.exports;
           };
           const targetId = target => typeof target === 'string' ? target : target && target.id;
-          const order = (ship, action, slot, initial, module=null, target=null) => {
+          const order = (ship, action, slot, initial, module=null, target=null, range=null) => {
             if (!ship.my) return ERR_NOT_OWNER;
             if (ship.state !== 'alive') return ERR_BUSY;
-            intents.set(ship.id+'/'+slot,{ship:ship.id,action,module,target,initial,index:ship.index,
+            intents.set(ship.id+'/'+slot,{ship:ship.id,action,module,target,range,initial,index:ship.index,
               call:calls++});
             return OK;
           };
-          const targetOrder = (ship, target, action, slot, initial, module=null) => {
+          const targetOrder = (ship, target, action, slot, initial, module=null, range=null) => {
             if (!ship.my) return ERR_NOT_OWNER;
             const id=targetId(target);
             if (!objects[id] || id===ship.id || objects[id].state!=='alive') return ERR_INVALID_TARGET;
-            return order(ship,action,slot,initial,module,id);
+            return order(ship,action,slot,initial,module,id,range);
           };
           const makeGame = () => {
             objects=Object.create(null); own=Object.create(null);
@@ -110,7 +110,17 @@ internal sealed class ScenarioScript : IDisposable
                 ? null : {action:'unlock',target:targetId(t)});
               ship.approach=t => targetOrder(ship,t,'approach','maneuver',ship.maneuver);
               ship.stop=() => order(ship,'stop','maneuver',ship.maneuver);
-              ship.orbit=ship.keepRange=ship.warp=ship.dock=ship.undock=() => ERR_UNSUPPORTED;
+              ship.orbit=(t,range) => {
+                if (typeof range!=='number' || !Number.isFinite(range) || range<=0) return ERR_INVALID_ARGS;
+                return targetOrder(ship,t,'orbit','maneuver',ship.maneuver,null,range);
+              };
+              ship.keepAtRange=(t,range) => {
+                if (typeof range!=='number' || !Number.isFinite(range) || range<=0) return ERR_INVALID_ARGS;
+                return targetOrder(ship,t,'keepAtRange','maneuver',ship.maneuver,null,range);
+              };
+              ship.keepRange=ship.keepAtRange;
+              ship.alignTo=t => targetOrder(ship,t,'alignTo','maneuver',ship.maneuver);
+              ship.warp=ship.dock=ship.undock=() => ERR_UNSUPPORTED;
               Object.defineProperty(ship,'memory',{get:() => {
                 const m=memory(); m.ships ||= {}; return m.ships[ship.name] ||= {};
               },set:v => {const m=memory(); m.ships ||= {}; m.ships[ship.name]=v;}});
@@ -165,9 +175,10 @@ internal sealed class ScenarioScript : IDisposable
                 fault=String(e); log(fault); next=null;
               }
               const commands=[...intents.values()].filter(i => !i.initial ||
-                i.initial.action!==i.action || i.initial.target!==i.target)
+                i.initial.action!==i.action || i.initial.target!==i.target
+                || (i.initial.range ?? null)!==(i.range ?? null))
                 .sort((a,b) => a.index-b.index || a.call-b.call)
-                .map(({ship,action,module,target}) => ({ship,action,module,target}));
+                .map(({ship,action,module,target,range}) => ({ship,action,module,target,range}));
               return stringify({commands,memory:next,logs,fault});
             }
           })});

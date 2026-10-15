@@ -90,7 +90,8 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation
         }
         if (degraded.Contains(key) && input.Action is "online" or "activate" or "overload")
             return Reject(record, "UNSUPPORTED_MECHANISM");
-        if (Definition.ReplayProjection && input.Action is "lock" or "unlock" or "approach" or "stop")
+        if (Definition.ReplayProjection && input.Action is "lock" or "unlock" or "approach" or "stop"
+            or "orbit" or "keepAtRange" or "alignTo")
             return ShipCommand(context, command, record);
         return TranslateModuleCommand(context, command, record, time, key);
     }
@@ -182,6 +183,9 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation
         if (input.Action != "stop" && (!context.TryLocal(command.Target, out target) || target == source
             || !Kernel.Api<DefenseApi>(EveModules.Id(EveModule.Defense)).InSpace(target)))
             return Reject(record, "INVALID_TARGET");
+        if (input.Action is "orbit" or "keepAtRange"
+            && (input.Range is not { } range || !double.IsFinite(range) || range <= 0))
+            return Reject(record, "INVALID_ARGS");
         var locking = input.Action is "lock" or "unlock";
         // Explicit lock times are stateful at execution; untimed commands retain boundary feedback.
         if (locking && input.Action == "lock" && input.TimeUs is null)
@@ -190,10 +194,21 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation
             var rejection = targeting.AcquisitionFailure(source, target);
             if (rejection != EveReason.None) return Reject(record, EveReasonText.Of(rejection)!);
         }
+        var code = input.Action switch
+        {
+            "stop" or "unlock" => 3,
+            "lock" => 1,
+            "approach" => 2,
+            "orbit" => 4,
+            "keepAtRange" => 5,
+            "alignTo" => 6,
+            _ => 0,
+        };
+        if (code == 0) return Reject(record, "UNSUPPORTED_MECHANISM");
         return [new(input.TimeUs ?? context.TimeUs + 1, EvePhases.Id(EvePhase.PreDecisionReload), record.CommandSeq,
-            EveModules.Id(locking ? EveModule.Targeting : EveModule.Space),
-            input.Action is "unlock" or "stop" ? 3 : locking ? 1 : 2, source,
-            target == EntityId.None ? 0 : Definition.ShipOrdinal(target), -1)];
+            EveModules.Id(locking ? EveModule.Targeting : EveModule.Space), code, source,
+            target == EntityId.None ? 0 : Definition.ShipOrdinal(target),
+            input.Action is "orbit" or "keepAtRange" ? input.Range!.Value : -1)];
     }
 
     private bool ReceiverSupported(int ordinal, int target, bool checkRuntime)
