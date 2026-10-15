@@ -175,7 +175,8 @@ internal sealed class ScenarioScript : IDisposable
                 fault=String(e); log(fault); next=null;
               }
               const commands=[...intents.values()].filter(i => !i.initial ||
-                i.initial.action!==i.action || i.initial.target!==i.target || i.initial.range!==i.range)
+                i.initial.action!==i.action || i.initial.target!==i.target
+                || (i.initial.range ?? null)!==(i.range ?? null))
                 .sort((a,b) => a.index-b.index || a.call-b.call)
                 .map(({ship,action,module,target,range}) => ({ship,action,module,target,range}));
               return stringify({commands,memory:next,logs,fault});

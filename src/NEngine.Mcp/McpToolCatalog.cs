@@ -89,7 +89,8 @@ internal static class McpToolCatalog
 
     private static JsonObject ReplayCommandSchema() => Required(["ship", "action"],
         ("ship", String()), ("action", String()), ("module", Nullable(String())),
-        ("target", Nullable(String())), ("timeUs", Nullable(Integer())));
+        ("target", Nullable(String())), ("timeUs", Nullable(Integer())),
+        ("range", Nullable(Number())));
 
     private static JsonObject BundleSchema()
         => new() { ["type"] = "object", ["required"] = Strings("main.js"), ["additionalProperties"] = String() };
@@ -126,6 +127,8 @@ internal static class McpToolCatalog
         if (maximum.HasValue) result["maximum"] = maximum.Value;
         return result;
     }
+
+    private static JsonObject Number() => new() { ["type"] = "number" };
 
     private static JsonObject Enum(params string[] values)
         => new() { ["type"] = "string", ["enum"] = Strings(values) };
