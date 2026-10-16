@@ -26,8 +26,9 @@ internal static class SkirmishCommandBurst
         + "existing inactive controls and active recipient mismatches/rejections stay unchanged; "
         + "external/multiple-source reception, fleet membership/range eligibility, activation/payment/fuel, "
         + "duration lifecycle and combat admission remain unimplemented; all three weighted references "
-        + "remain S2 residual; genuine applicable controls and verification remain blocked by execution "
-        + "and separate publication holds; overall status unimplemented, not whole-effect/S2 completion";
+        + "remain S2 residual pending genuinely captured applicable controls, normal inventory regeneration, "
+        + "actual-main/head ci/check without regression and green exact-head CI; source preparation is not "
+        + "acceptance; overall status unimplemented, not whole-effect/S2 completion";
 
     internal static EffectCoverageStatus StaticCoverage(out string reason)
     {
@@ -38,6 +39,7 @@ internal static class SkirmishCommandBurst
     internal static void SelfReception(StaticData data, EdgeSink sink)
     {
         // Source state is already selected by the generic effect guard; these are support boundaries.
+        // Published bearers have no overload effect; generic state admission supplies cold sources.
         if (sink.Source.TypeId is not (42530 or 43556 or 92458) || sink.Source.Other < 0
             || sink.Items[FitItems.Hull].CategoryId != 6) return;
         foreach (var item in sink.Items)
