@@ -132,7 +132,8 @@ public static class EffectCoverage
         6734 => "skirmish burst receiver application is unimplemented; "
             + "source charge/skill/hull modifiers are generic (6737/6779/5574)",
         6735 => "information burst receiver application is unimplemented; "
-            + "source charge/skill/hull modifiers are generic (6737/6778/5575)",
+            + "source charge/skill/hull modifiers are generic (6737/6778/5575); "
+            + ExpeditionBurst.CoverageReason,
         6736 => "mining burst receiver application is unimplemented; "
             + "source charge/skill/hull modifiers are generic (6737/6780/3744)",
         7120 => "cyno jammer service changes system behavior at runtime",
