@@ -373,6 +373,7 @@ public static partial class StaticEffectCoverage {
         if (effect.EffectId == 54) return ClassifyPassiveTargeting(out reason);
         if (effect.EffectId is 6476 or 6477) return AreaWebOrNeutStaticCoverage(effect.EffectId, out reason);
         if (effect.EffectId == 6735) return InformationBurstStaticCoverage(out reason);
+        if (effect.EffectId == 6719) return PanicStaticCoverage(out reason);
         if (effect.EffectId == 2255) return TractorBeamStaticCoverage(out reason);
         if (effect.EffectId == 6694) return NpcWeaponDisruptorStaticCoverage(out reason);
         if (effect.EffectId == 6687) return NpcRemoteArmorRepairStaticCoverage(out reason);
