@@ -165,6 +165,8 @@ internal sealed partial class TargetingModule(CombatDefinition definition) : ISi
         {
             var failure = api.Failure(ship, target, context.TimeUs);
             allowed &= failure is EveReason.None or EveReason.TargetNotLocked;
+            // Preserve eligibility diagnostics before checking acquisition capacity or contention.
+            rejection = allowed ? EveReason.None : failure;
             if (allowed && item.Data.Code == 1)
             {
                 rejection = api.AcquisitionFailure(ship, target);

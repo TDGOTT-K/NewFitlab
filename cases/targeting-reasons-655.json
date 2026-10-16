@@ -1,0 +1,142 @@
+[
+  {
+    "id": "lock-undock-protection-and-expiry",
+    "duration": 43,
+    "ships": [
+      {"id":"a","team":"red","eft":"[Rifter, protected]\n200mm AutoCannon II, EMP S\n"},
+      {"id":"b","team":"blue","eft":"[Rifter, locker]\n200mm AutoCannon II, EMP S\n"}
+    ],
+    "setup": "setup.place('b',[5000,0,0],[0,0,0]);",
+    "stations": [{"id":"jita","serviceDurationUs":5000000,"chargeTypeId":185,"initialQuantity":10}],
+    "commands": [
+      {"tick":1,"owner":"red","command":{"ship":"a","action":"dock","target":"jita"}},
+      {"tick":12,"owner":"red","command":{"ship":"a","action":"undock"}},
+      {"tick":15,"owner":"blue","command":{"ship":"b","action":"lock","target":"a"}},
+      {"tick":15,"owner":"blue","command":{"ship":"b","action":"lock","target":"a","timeUs":14000002}},
+      {"tick":43,"owner":"blue","command":{"ship":"b","action":"lock","target":"a"}}
+    ],
+    "steps": [
+      {"ticks":15,"expect":{"outcomes":[
+        {"kind":"commandApplied","timeUs":1,"sourceId":"a","commandSeq":0,"reason":null},
+        {"kind":"commandApplied","timeUs":11000001,"sourceId":"a","commandSeq":1,"reason":null},
+        {"kind":"commandRejected","timeUs":14000001,"sourceId":"b","targetId":"a","module":null,"commandSeq":2,"reason":"IMMUNE"},
+        {"kind":"commandRejected","timeUs":14000002,"sourceId":"b","targetId":"a","module":null,"commandSeq":3,"reason":"IMMUNE"}
+      ],"locks":[],"displaced":false,"moving":false}},
+      {"ticks":28,"expect":{"outcomes":[
+        {"kind":"commandApplied","timeUs":42000001,"sourceId":"b","targetId":"a","commandSeq":4,"reason":null}
+      ],"locks":[{"timeUs":42000001,"sourceId":"b","targetId":"a"}],"displaced":false,"moving":false}}
+    ]
+  },
+  {
+    "id": "lock-target-docks-before-execution",
+    "ships": [
+      {"id":"a","team":"red","eft":"[Rifter, locker]\n200mm AutoCannon II, EMP S\n"},
+      {"id":"b","team":"red","eft":"[Rifter, docking]\n200mm AutoCannon II, EMP S\n"}
+    ],
+    "stations": [{"id":"jita","serviceDurationUs":5000000,"chargeTypeId":185,"initialQuantity":10}],
+    "steps": [
+      {"ticks":1,"commands":[
+        {"ship":"a","action":"lock","target":"b","timeUs":800000},
+        {"ship":"b","action":"dock","target":"jita","timeUs":200000}
+      ],"expect":{"outcomes":[
+        {"kind":"commandApplied","timeUs":200000,"sourceId":"b","commandSeq":1,"reason":null},
+        {"kind":"commandRejected","timeUs":800000,"sourceId":"a","targetId":"b","module":null,"commandSeq":0,"reason":"TARGET_DESTROYED"}
+      ],"locks":[]}}
+    ]
+  },
+  {
+    "id": "lock-source-docks-before-execution",
+    "ships": [
+      {"id":"a","team":"red","eft":"[Rifter, docking]\n200mm AutoCannon II, EMP S\n"},
+      {"id":"b","team":"red","eft":"[Rifter, target]\n200mm AutoCannon II, EMP S\n"}
+    ],
+    "stations": [{"id":"jita","serviceDurationUs":5000000,"chargeTypeId":185,"initialQuantity":10}],
+    "steps": [
+      {"ticks":1,"commands":[
+        {"ship":"a","action":"lock","target":"b","timeUs":800000},
+        {"ship":"a","action":"dock","target":"jita","timeUs":200000}
+      ],"expect":{"outcomes":[
+        {"kind":"commandApplied","timeUs":200000,"sourceId":"a","commandSeq":1,"reason":null},
+        {"kind":"commandRejected","timeUs":800000,"sourceId":"a","targetId":"b","module":null,"commandSeq":0,"reason":"ENTITY_NOT_IN_SPACE"}
+      ],"locks":[]}}
+    ]
+  },
+  {
+    "id": "lock-range-before-busy-and-capacity",
+    "ships": [
+      {"id":"a","team":"red","eft":"[Rifter, locker]\n"},
+      {"id":"b","team":"red","eft":"[Rifter, near]\n"},
+      {"id":"c","team":"red","eft":"[Rifter, far]\n"},
+      {"id":"d","team":"red","eft":"[Rifter, near]\n"},
+      {"id":"e","team":"red","eft":"[Rifter, near]\n"},
+      {"id":"f","team":"red","eft":"[Rifter, near]\n"},
+      {"id":"g","team":"red","eft":"[Rifter, near]\n"}
+    ],
+    "setup": "setup.place('b',[5000,0,0],[0,0,0]);setup.place('c',[100000,0,0],[0,0,0]);",
+    "steps": [
+      {"ticks":1,"commands":[
+        {"ship":"a","action":"lock","target":"c"},
+        {"ship":"a","action":"lock","target":"b","timeUs":200000},
+        {"ship":"a","action":"lock","target":"c","timeUs":300000},
+        {"ship":"a","action":"lock","target":"d","timeUs":400000},
+        {"ship":"a","action":"lock","target":"b","timeUs":500000}
+      ],"expect":{"outcomes":[
+        {"kind":"commandRejected","timeUs":1,"sourceId":"a","targetId":"c","commandSeq":0,"reason":"OUT_OF_RANGE"},
+        {"kind":"commandApplied","timeUs":200000,"sourceId":"a","targetId":"b","commandSeq":1,"reason":null},
+        {"kind":"commandRejected","timeUs":300000,"sourceId":"a","targetId":"c","commandSeq":2,"reason":"OUT_OF_RANGE"},
+        {"kind":"commandRejected","timeUs":400000,"sourceId":"a","targetId":"d","commandSeq":3,"reason":"LOCK_BUSY"},
+        {"kind":"commandApplied","timeUs":500000,"sourceId":"a","targetId":"b","commandSeq":4,"reason":null}
+      ],"locks":[{"timeUs":200000,"sourceId":"a","targetId":"b"}]}},
+      {"ticks":3,"expect":{"outcomes":[],"locks":[]}},
+      {"ticks":1,"commands":[
+        {"ship":"a","action":"lock","target":"b","timeUs":4100000},
+        {"ship":"a","action":"lock","target":"d","timeUs":4200000}
+      ],"expect":{"outcomes":[
+        {"kind":"commandApplied","timeUs":4100000,"sourceId":"a","targetId":"b","commandSeq":5,"reason":null},
+        {"kind":"commandApplied","timeUs":4200000,"sourceId":"a","targetId":"d","commandSeq":6,"reason":null}
+      ],"locks":[{"timeUs":4200000,"sourceId":"a","targetId":"d"}]}},
+      {"ticks":3,"expect":{"outcomes":[],"locks":[]}},
+      {"ticks":1,"commands":[{"ship":"a","action":"lock","target":"e"}],"expect":{"outcomes":[
+        {"kind":"commandApplied","sourceId":"a","targetId":"e","commandSeq":7,"reason":null}
+      ]}},
+      {"ticks":3,"expect":{"outcomes":[]}},
+      {"ticks":1,"commands":[
+        {"ship":"a","action":"lock","target":"f","timeUs":12200000},
+        {"ship":"a","action":"lock","target":"c","timeUs":12300000},
+        {"ship":"a","action":"lock","target":"g","timeUs":12400000}
+      ],"expect":{"outcomes":[
+        {"kind":"commandApplied","timeUs":12200000,"sourceId":"a","targetId":"f","commandSeq":8,"reason":null},
+        {"kind":"commandRejected","timeUs":12300000,"sourceId":"a","targetId":"c","commandSeq":9,"reason":"OUT_OF_RANGE"},
+        {"kind":"commandRejected","timeUs":12400000,"sourceId":"a","targetId":"g","commandSeq":10,"reason":"LOCK_LIMIT"}
+      ]}},
+      {"ticks":1,"commands":[
+        {"ship":"a","action":"lock","target":"c"},
+        {"ship":"a","action":"lock","target":"c","timeUs":13200000}
+      ],"expect":{"outcomes":[
+        {"kind":"commandRejected","timeUs":13000001,"sourceId":"a","targetId":"c","commandSeq":11,"reason":"LOCK_LIMIT"},
+        {"kind":"commandRejected","timeUs":13200000,"sourceId":"a","targetId":"c","commandSeq":12,"reason":"OUT_OF_RANGE"}
+      ]}}
+    ]
+  },
+  {
+    "id": "lock-ecm-source-exception",
+    "ships": [
+      {"id":"a","team":"red","eft":"[Griffin, jammer]\nLadar ECM II\n"},
+      {"id":"b","team":"red","eft":"[Rifter, jammed]\n"},
+      {"id":"c","team":"red","eft":"[Rifter, other]\n"}
+    ],
+    "setup": "setup.place('b',[5000,0,0],[0,0,0]);setup.place('c',[5000,0,0],[0,0,0]);setup.lock('a','b');setup.setModuleTarget('a','med:0','b');setup.setModuleState('a','med:0','active');",
+    "steps": [
+      {"ticks":1,"expect":{"outcomes":[]}},
+      {"ticks":1,"commands":[
+        {"ship":"b","action":"lock","target":"c"},
+        {"ship":"b","action":"lock","target":"c","timeUs":1300000},
+        {"ship":"b","action":"lock","target":"a","timeUs":1500000}
+      ],"expect":{"outcomes":[
+        {"kind":"commandRejected","timeUs":1000001,"sourceId":"b","targetId":"c","commandSeq":0,"reason":"ECM_SOURCE_EXCEPTION"},
+        {"kind":"commandRejected","timeUs":1300000,"sourceId":"b","targetId":"c","commandSeq":1,"reason":"ECM_SOURCE_EXCEPTION"},
+        {"kind":"commandApplied","timeUs":1500000,"sourceId":"b","targetId":"a","commandSeq":2,"reason":null}
+      ],"locks":[{"timeUs":1500000,"sourceId":"b","targetId":"a"}]}}
+    ]
+  }
+]

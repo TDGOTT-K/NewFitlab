@@ -9,7 +9,8 @@ namespace NEngine.Engine.Tests;
 [Collection(typeof(ScriptTimingCollection))]
 public sealed class ReplayTimedActivationTests
 {
-    public static IEnumerable<object[]> Cases() => new[] { "timed-activation-532.json", "undock-navigation-651.json" }
+    public static IEnumerable<object[]> Cases() =>
+        new[] { "timed-activation-532.json", "undock-navigation-651.json", "targeting-reasons-655.json" }
         .SelectMany(n => JsonNode.Parse(File.ReadAllText(Path.Join(ScenarioStdioClient.Root, "cases", n)))!.AsArray())
         .Select(c => new object[] { c!["id"]!.GetValue<string>(), c.ToJsonString() });
 
