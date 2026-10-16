@@ -20,12 +20,9 @@ public sealed class ReplayTimedActivationTests
         var ships = test["ships"]!.AsArray().Select(s => new ScenarioShip(s!["id"]!.GetValue<string>(),
             s["team"]!.GetValue<string>(), s["id"]!.GetValue<string>(),
             CombatReplaySessionTests.Fit(s["eft"]!.GetValue<string>()))).ToArray();
-        var input = new ScenarioInput(17, test["duration"]?.GetValue<int>() ?? 15,
-            [new("red", "Red", "#c44"), new("blue", "Blue", "#44c")], ships,
-            Commands: test["commands"]?.Deserialize<ScenarioCommand[]>(FitEvalContract.Json),
-            Stations: test["stations"]?.Deserialize<ScenarioStation[]>(FitEvalContract.Json),
-            Scripts: test["scripts"]?.Deserialize<Dictionary<string, IReadOnlyDictionary<string, string>>>(),
-            Setup: test["setup"]!.GetValue<string>());
+        var input = test.Deserialize<ScenarioInput>(JsonSerializerOptions.Web)! with
+        { Seed = 17, DurationSeconds = test["duration"]?.GetValue<int>() ?? 15,
+            Teams = [new("red", "Red", "#c44"), new("blue", "Blue", "#44c")], Ships = ships };
         var session = CombatReplaySession.Open(Shared.Data, input);
         try
         {
@@ -34,9 +31,12 @@ public sealed class ReplayTimedActivationTests
                 var commands = step!["commands"]?.Deserialize<ReplayCommand[]>(FitEvalContract.Json) ?? [];
                 if (commands.Length > 0) session.Apply(id + session.Revision, session.Revision,
                     step["owner"]?.GetValue<string>() ?? "red", commands);
-                var result = session.Step(id + session.Revision, session.Revision, step["ticks"]!.GetValue<int>());
+                var first = session.Tick + 1;
+                for (var tick = first; tick < first + step["ticks"]!.GetValue<int>(); tick++)
+                    Assert.Equal(tick, Assert.Single(session.Step(id + session.Revision, session.Revision).Frames).Tick);
+                var result = session.Frames(first, session.Tick);
                 Assert.Equal(commands,
-                    result.Records[0].Commands.Where(c => c.Source == "manual").Select(c => c.Command));
+                    result.Records[0]!.Commands.Where(c => c.Source == "manual").Select(c => c.Command));
                 var frame = result.Frames[^1];
                 var events = result.Frames.SelectMany(f => f.Events).ToArray();
                 var observed = JsonSerializer.SerializeToNode(new
