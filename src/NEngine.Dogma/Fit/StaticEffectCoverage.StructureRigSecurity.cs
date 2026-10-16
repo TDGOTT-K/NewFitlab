@@ -5,7 +5,9 @@ namespace NEngine.Dogma.Fit;
 public static partial class StaticEffectCoverage
 {
     private static EffectCoverageStatus PartialStaticCoverage(int effectId, out string reason) => effectId == 6753
-        ? TitanPhenomena.StaticCoverage(out reason) : StructureRigSecurityStaticCoverage(out reason);
+        ? TitanPhenomena.StaticCoverage(out reason)
+        : effectId == MiningBurst.EffectId ? MiningBurst.StaticCoverage(out reason)
+        : StructureRigSecurityStaticCoverage(out reason);
 
     private static EffectCoverageStatus StructureRigSecurityStaticCoverage(out string reason)
     {

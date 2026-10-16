@@ -46,6 +46,7 @@ public static class EffectCoverage
             return Verdict(EffectCoverageCategory.Handler, effect.EffectId == 4928
                 ? "initial static armor resistances only; runtime adaptation is not implemented"
                 : effect.EffectId == 6753 ? TitanPhenomena.CoverageReason
+                : effect.EffectId == MiningBurst.EffectId ? MiningBurst.CoverageReason
                 : effect.EffectId == EntosisLink.EffectId ? EntosisLink.CoverageReason
                 : effect.EffectId == 17
                     ? "fitted mining yield consumes drone 428 / 100 and eligible character 428 / 100; "
@@ -133,8 +134,6 @@ public static class EffectCoverage
             + "source charge/skill/hull modifiers are generic (6737/6779/5574)",
         6735 => "information burst receiver application is unimplemented; "
             + "source charge/skill/hull modifiers are generic (6737/6778/5575)",
-        6736 => "mining burst receiver application is unimplemented; "
-            + "source charge/skill/hull modifiers are generic (6737/6780/3744)",
         7120 => "cyno jammer service changes system behavior at runtime",
         8093 or 8364 => "clone/compression service requires a runtime service job",
         _ => null,
