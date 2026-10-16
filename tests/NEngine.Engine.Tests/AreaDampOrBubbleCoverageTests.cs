@@ -8,9 +8,10 @@ namespace NEngine.Engine.Tests;
 public sealed class AreaDampOrBubbleCoverageTests
 {
     [Theory]
-    [InlineData(6481, 2399, 40697, 47070)]
-    [InlineData(6482, 73, 40696, 47073)]
-    public void PartialSourceAttributionDoesNotCertifyStandup(int id, int duration, int ordinary, int standup)
+    [InlineData(6481, 2399, 40697, 47070, 300000, 90000, 13500, 60000)]
+    [InlineData(6482, 73, 40696, 47073, 480000, 150000, 30000, 40000)]
+    public void SourceAttributionPreservesBothFamiliesAndRawInputs(int id, int duration, int ordinary, int standup,
+        double ordinaryCycle, double standupCycle, double standupCost, double ordinaryDuration)
     {
         var data = Shared.Data;
         var effect = data.Effect(id);
@@ -30,13 +31,27 @@ public sealed class AreaDampOrBubbleCoverageTests
             Assert.Equal(new[] { shipModule ? 12 : 13, 16, id },
                 data.TypeEffects(type).ToArray().Select(e => e.EffectId));
             Assert.Equal(id, Assert.Single(data.TypeEffects(type).ToArray(), e => e.IsDefault).EffectId);
+            foreach (var (attribute, expected) in new[]
+            {
+                (6, shipModule ? 8250 : standupCost), (duration, shipModule ? ordinaryCycle : standupCycle),
+                (54, shipModule ? 500000 : 300000), (2280, shipModule ? ordinaryDuration : 60000),
+            })
+            {
+                Assert.True(data.TryGetTypeAttribute(type, attribute, out var value));
+                Assert.Equal(expected, value); // Pinned declarations, not captured final fit values.
+            }
+            foreach (var attribute in new[] { 309, 566, 2138 })
+            {
+                Assert.Equal(id == 6481, data.TryGetTypeAttribute(type, attribute, out var value));
+                if (id == 6481) Assert.Equal(attribute == 2138 ? 2112 : shipModule ? -18 : -36, value);
+            }
         }
         var entry = Assert.Single(EffectCoverage.Generate(data), e => e.EffectId == id);
-        Assert.Equal((EffectCoverageCategory.Runtime, EffectCoverageStatus.Unimplemented),
+        Assert.Equal((EffectCoverageCategory.Runtime, EffectCoverageStatus.NoStaticAttributeEffect),
             (entry.Category, entry.Status));
         Assert.Equal(new[] { ordinary, standup }, entry.TypeIds);
-        Assert.StartsWith("partial:", entry.Reason);
-        Assert.Contains("Standup source behavior remains unestablished", entry.Reason);
+        Assert.Contains("sole applicable unchanged Pyfa for Standup", entry.Reason);
+        Assert.Contains("gameplay remain unimplemented", entry.Reason);
         Assert.Contains("not reference capture", entry.Reason);
         foreach (var independent in new[] { 2982, 6617, 7030 })
             Assert.Equal(EffectCoverageCategory.Generic,
