@@ -225,7 +225,7 @@ EFT 深渊输入沿用 Pyfa v2.68.0：装备行 `Damage Control II [1]`（也可
 - 每个指令属于一个槽位，同槽位互斥，不同槽位互不影响，同一 tick 可以各自改变：
   | 槽位 | 状态 | 写入它的指令（同槽位后调用覆盖前者） |
   |---|---|---|
-  | 舰船机动 | `{type, target, range}` 或停船 | 接近、环绕、保持距离、停船、跃迁 |
+  | 舰船机动 | `{action, target, range}` 或停船 | 接近、环绕、保持距离、朝向目标、停船；跃迁待实现 |
   | 每个模块：运行 | `{active, target}` | `activate(target)`、`deactivate()` |
   | 每个模块：过载 | `overload` 开/关 | `setOverload(bool)` |
   | 每个模块：弹药 | 目标弹药类型 | `reload(chargeType)`（换弹期间运行状态按 EVE 机制暂停） |
@@ -237,7 +237,7 @@ EFT 深渊输入沿用 Pyfa v2.68.0：装备行 `Damage Control II [1]`（也可
 - 重复下达与当前状态相同的指令是语法糖：返回 `OK`，不产生意图、不进意图流，不改变任何计时
   （例如不会重置环绕相位或模块循环）。判断在 tick 末逐槽位进行：取该槽位本 tick 最后一次调用得到的完整状态，
   与 tick 开始时观察到的该槽位状态比较，相同则丢弃（例如环绕同一目标但距离不同，算不同状态，会产生意图）。脚本作者可以每 tick 声明"想要的状态"，不需要先判断是否已下过令。
-- 当前状态在观察里可读：`ship.maneuver`（`{type, target, range}` 或 `null`）、`module.active` / `module.target`、
+- 当前状态在观察里可读：`ship.maneuver`（`{action, target, range}` 或 `null`）、`module.active` / `module.target`、
   `module.overload`、`module.charge`、`ship.locks`、`ship.drones`。机制结束状态时，下一 tick 的观察反映出来，脚本据此决定是否重新下令。
 - 超时或异常丢弃意图时，舰船沿用已有状态，这与"死循环只会让该所有者没有新命令"一致。
 
@@ -482,17 +482,37 @@ R1b stdio 错误沿用 8.1 的 JSON-RPC 外壳，场景错误增加
 | -32009 | SESSION_FAULTED |
 | -32010 | EXPORT_FAILED |
 
-R1 沿用会话核心的无脚本输入：舰船初始 `position/velocity` 为 `{x,y,z}`，可选的
-`shield/armor/hull/capacitor` 为比例，`supplies` 按模块路径索引；setup 源由后续初始化工作接入。
-`apply.source` 为代码包对象，初始脚本执行切片仍返回 UNSUPPORTED_MECHANISM；尚未完成完整 C10。
+历史 R1 只支持无脚本会话；当前输入与初始化以 8.2.3 的 `ScenarioInput` / `setup` 为准，
+`apply.source` 接收 CommonJS 代码包对象，用于替换所有者脚本。
 `observe` 返回 `{owner,tick,revision,entities,observation,memory,unsupported:[]}`，entities 为该所有者
-最新完整帧中的舰船；observation 为 `{time,owner,ships}`，ships 含 World 可见舰船的身份、位置、速度、
-HP、电容、机动、已完成/正在进行的锁定与模块运行状态；memory 为已提交的 RawMemory 字符串（初始为 `{}`）。
+在 observation.ships 中的自有对象投影，不是全知 Frame 的实体；observation 为 `{time,owner,ships,events}`，
+配置空间站时另含 `stations`。memory 为已提交的 RawMemory 字符串（初始为 `{}`）。
+脚本与调试 observe 共用同一所有者投影；全知 Frame 和 manifest 不穿过这个观察边界：
+
+- 可见性策略为 `scenario-grid-membership-v1`：自有舰船保留可见；其他舰船及在太空中的无人机，
+  只有位于该所有者任一在太空舰船所在 grid 时才可见。多舰视野取 grid 并集，不按距离、传感器半径或阵营关系推断。
+  离开视野的对象不出现在查询、目标引用或事件端点中；目标引用被过滤为 `null` 或从锁定列表中移除。
+- 字段策略为 `owner-locked-percent-v1`：可见对象公开身份、位置、速度及 `relative` 映射。
+  `relative[observerShipId]` 为 `{distance,transversal,angular,availability}`，每艘 `state="alive"` 的自有舰船
+  各有一项；距离（米）、横向速度（米/秒）和角速度（弧度/秒）均以该观察舰船的位置和速度为基准，
+  不选择单一观察锚点。自有对象才可读绝对 `hp`、`cap`、`signatureRadius`、`attributes`、
+  `maneuver`、`locks` / `locking` 与 `modules`；非自有对象这些字段为 `null`，availability 标记 `notObserved`。
+  自有对象可读 `hpPercent`；非自有对象只有被自有存活舰船完成锁定后才可读三层 HP 百分比（0–100），
+  正在锁定不授予百分比；没有自有存活舰船保持已完成锁定时不可读。不支持的自有字段为 `null` 并标记
+  `unsupported`，不以 0 冒充可用值。
+- `events` 只暴露可见端点的时间、种类、来源和目标：保留摧毁事件或自有舰船发起的事件，
+  不暴露全知事件详情或全局序号。`Game.ships` 只含自己的存活或已停靠舰船。
+
 初始 `scripts` 按所有者 ID 索引 CommonJS 文件表，要求 `main.js` 导出 `loop`，最多 10 个所有者；
 每个 tick 读取上一完整边界的同一状态，脚本意图先于该所有者的预排/手动命令，记录诊断与 Memory 变更。
-当前动作切片提供 `lockTarget/unlockTarget/approach/stop` 和模块 `activate/deactivate`，其他动作返回
-ERR_UNSUPPORTED。单星系 World 当前沿用全可见策略，`Game.ships` 只含自己的存活舰船；每舰最多一个
-正在进行的锁定（复用现有准入的锁定耗时和计时器），不同待锁目标返回 LOCK_BUSY，不冒充并发锁定支持。
+当前脚本动作提供 `lockTarget/unlockTarget/approach/stop`、`orbit(target, range)`、
+`keepAtRange(target, range)`（别名 `keepRange`）、`alignTo(target)` 和模块 `activate/deactivate`；
+`dock/undock/resupply` 仅在 8.2.3 的单站边界内支持。跃迁尚未支持；`warpTo` 是 #635 跟踪的规划 API，
+当前不提供该方法，不能依赖它返回错误码。模块 `setOverload/reload` 仍返回 ERR_UNSUPPORTED。
+机动观察为 `{action,target,range}`：action 为 `approach/orbit/keepAtRange/alignTo/stop`，
+orbit / keepAtRange 的 range 是正有限米数，随 `ReplayCommand.range` 记录；其余机动的 range 为 `null`。
+每舰最多一个正在进行的锁定（复用现有准入的锁定耗时和计时器），不同待锁目标返回 LOCK_BUSY，
+不冒充并发锁定支持。
 初始代码包按规范 JSON 哈希去重入表，open 同时计入 input 和代码表字节；复核仅验证表，不创建脚本运行环境。
 export 在同一工作线程上执行，忙时返回 SESSION_BUSY；
 路径写入失败返回 EXPORT_FAILED，不改变会话记录。会话预算可由 Host 绑定的不可变规则集配置，
@@ -587,6 +607,8 @@ export 在同一工作线程上执行，忙时返回 SESSION_BUSY；
     "id": "r1", "team": "red", "name": "Rifter 1",
     "fit": { /* 与 fit-eval-v1 的 fit.evaluate 参数完全相同 */ }
   }],
+  "grids": [{"id": "arena", "min": {"x": -10000, "y": -10000, "z": -10000},
+              "max": {"x": 10000, "y": 10000, "z": 10000}}],
   "setup": "setup.place('r1', [0, 0, 0], [0, 0, 0]);",
   "commands": [{"tick": 1, "owner": "red", "command": { /* Command */ }}],  // 预排的手动命令
   "stations": [{"id": "jita", "serviceDurationUs": 5000000,
@@ -597,6 +619,11 @@ export 在同一工作线程上执行，忙时返回 SESSION_BUSY；
 - `ruleSetId` 绑定第 7 节的完整不可变规则集（见 8.2.4）。可省略以选择 Host 的默认规则集，
   但 open 必须先解析并固定其身份；manifest 始终返回实际身份，会话内不得变更。未知或不兼容身份拒绝启动。
 - 配装复用 fit-eval-v1 的 `FitInput`：GUI 里已经配好的装配直接拖进战场。
+- `grids` 可省略或为 `null`，此时整个场景共享一个 grid；显式提供时为 `{id,min,max}` 数组，
+  `min/max` 是以米表示的 `{x,y,z}`，各轴有限且 `min < max`，边界为半开区间 `[min,max)`。
+  grid ID 必须非空且唯一，体积不得重叠；非法拓扑以 `INVALID_INPUT` 拒绝。空数组或所有 grid 之外的位置
+  不属于任何 grid，不与其他未归属位置共享视野；自有舰船仍可见。这是场景作者声明的拓扑，
+  不是通用 EVE grid 尺寸，也不从距离自动划分；运动在已完成 tick 边界的观察中反映成员变化（见 8.2.2.1）。
 - 命令可带可选 `timeUs`，限定在该命令执行 tick 的 `(起点, 终点]` 内；超出返回命令拒绝 `INVALID_TIME`。
   省略仍采用起点后 1 µs。显式时间随 `record.commands` 保存，以保留原案例的整秒停用/换目标意图。
   已放出的无人机组可经其 `drone:N` 路径的 `deactivate` 回收；复用既有返回/停泊过程，不绕过准入。
