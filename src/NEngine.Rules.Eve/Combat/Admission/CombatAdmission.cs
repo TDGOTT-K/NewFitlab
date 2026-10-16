@@ -178,11 +178,21 @@ public static partial class CombatAdmission
         if (painter || remoteCapacitor || stationModules) factories.Add(new PainterFactory(combat));
         if (remoteCapacitor || stationModules) factories.Add(new RemoteCapacitorFactory(combat));
         if (stationModules) factories.Add(new StationFactory(combat));
+        if (replayProjection)
+            for (var i = 0; i < factories.Count; i++)
+                if (factories[i].Id == EveModules.Id(EveModule.Turrets)
+                    || factories[i].Id == EveModules.Id(EveModule.Repairs)
+                    || factories[i].Id.Value >= EveModules.Id(EveModule.Neutralizers).Value
+                        && factories[i].Id.Value <= EveModules.Id(EveModule.RemoteCapacitor).Value)
+                    factories[i] = new Cycles.CycleControlFactory(combat, factories[i]);
         // Each module has at most two pending queue events (activation plus reload or completion), plus one
         // damage batch per boundary; every boundary handles at most a few events per module.
         var capacity = combat.EntityCount + (int)projectiles;
         var events = 2 * combat.Modules.Length + (int)projectiles + 8 + seeds.Length
             + (replayProjection ? ships.Length * 8 : 0);
+        if (replayProjection)
+            for (var s = 0; s < ships.Length; s++)
+                events += Math.Min(ships.Length - 1, checked((int)shipDefinitions[s].Fitted!.MaxLockTargets));
         var kernel = SimulationAdmission.Compile(new(capacity, combat.EntityCount, EvePhases.Count, events,
             BoundaryBudget: 64 * (capacity + 4), factories, seeds, EvePhases.Policies(),
             MaxBufferedEvents: 1 << 20));

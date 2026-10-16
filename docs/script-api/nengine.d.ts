@@ -145,6 +145,10 @@ declare global {
     readonly typeId: number;
     readonly state: string;
     readonly active: boolean;
+    readonly desiredActive: boolean;
+    readonly autoRepeat: boolean;
+    readonly cycling: boolean;
+    readonly deactivating: boolean;
     readonly target: string | null;
     readonly overload: boolean;
     readonly charge: number | null;

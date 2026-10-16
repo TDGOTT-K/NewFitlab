@@ -1,5 +1,17 @@
 # 案例库格式
 
+#632 command evidence lives in `cases/combat/commands/` (not the legacy scalar-slice case format).
+`python tools/capture/combat/cycle_locks.py` imports those EFTs and executes explicit commands using
+unchanged frozen `53ac75391ce1673a2fb591e676a351d10ef51c26`; `--validate` recaptures without rewriting.
+Raw requests, commands, observations and events are retained in `cases/ref/legacy/combat-raw/`.
+`ParallelLockTests` compares completed/pending locks and independent timing anchors against this capture;
+the source has eight fitted slots, different target signatures, actual-limit rejection and cancellation/reuse.
+`combat-cycle-end` independently observes paid armor delivery after deactivation; ordinary legacy Active
+is immediate-stop, not the approved live state oracle. There is no ordinary legacy auto-repeat command,
+and public checkpoints require whole decision-seconds. These precise gaps are retained in `referenceGaps`;
+the approved #539 desired/actual/repeat model and microsecond stop boundaries are regression/replay checks,
+not independent reference claims. Old scalar slices and their captured stop semantics are unchanged.
+
 总体设计见 `docs/ARCHITECTURE.md` 第 9 节。本页规定各类文件的格式，采集脚本和 `ne check` 都按这里读写。
 
 ## 静态配装案例 `cases/fits/<id>.json`

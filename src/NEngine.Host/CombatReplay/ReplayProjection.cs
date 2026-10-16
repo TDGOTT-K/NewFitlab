@@ -79,8 +79,11 @@ internal sealed partial class ReplayProjection
             for (var t = 0; t < runtime.Definition.Ships.Length; t++)
                 if (targeting.Contains(entity, runtime.Definition.Ship(t)))
                     locks.Add(new(runtime.Definition.Ships[t].Id, "locked"));
-            if (runtime.Definition.ReplayProjection && targeting.Pending(entity) is { Target.Index: >= 0 } pending)
-                locks.Add(new(runtime.Definition.Name(pending.Target), "locking", pending.StartUs, pending.CompleteUs));
+            if (runtime.Definition.ReplayProjection)
+                for (var slot = 0; slot < targeting.AcquisitionSlots; slot++)
+                    if (targeting.Pending(entity, slot) is { Target.Index: >= 0 } pending)
+                        locks.Add(new(runtime.Definition.Name(pending.Target), "locking",
+                            pending.StartUs, pending.CompleteUs));
             var state = hp.Hull == 0 ? "destroyed" : runtime.HasStation && runtime.StationState(entity).Docked
                 ? "docked" : "alive";
             entities.Add(new(ship.Id, Vector(body.Position), Vector(body.Velocity), Heading(body.Velocity),

@@ -20,7 +20,7 @@ public sealed class ReplayTimedLockTests
             {
                 session.Step("start", 0, 2);
                 session.Apply("locks", session.Revision, "red", commands);
-                var step = session.Step("execute", session.Revision, test["ticks"]!.GetValue<int>());
+                var step = session.Step("execute", session.Revision, test["ticks"]!.GetValue<int>(), 30000);
                 Assert.Equal(commands, step.Records[0].Commands.Select(c => c.Command));
                 var events = step.Frames.SelectMany(f => f.Events).Select(e => new { e.TimeUs, e.Kind,
                     e.SourceId, e.TargetId, commandSeq = e.Details.TryGetValue("commandSeq", out var seq) ? seq : null,

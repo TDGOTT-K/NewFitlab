@@ -149,12 +149,13 @@ internal sealed class ScenarioScript : IDisposable
                   const id=targetId(t) || null;
                   if (id && !ship.locks.includes(id)) return ERR_INVALID_TARGET;
                   return id ? targetOrder(ship,t,'activate','module/'+m.path,
-                    m.active ? {action:'activate',target:m.target} : null,m.path)
-                    : order(ship,'activate','module/'+m.path,m.active ? {action:'activate',target:null}
+                    (m.desiredActive ?? m.active) ? {action:'activate',target:m.target} : null,m.path)
+                    : order(ship,'activate','module/'+m.path,(m.desiredActive ?? m.active)
+                      ? {action:'activate',target:null}
                       : null,m.path);
                 },
                 deactivate:() => order(ship,'deactivate','module/'+m.path,
-                  m.active ? null : {action:'deactivate',target:null},m.path)
+                  (m.desiredActive ?? m.active) ? null : {action:'deactivate',target:null},m.path)
               })) ?? null;
               objects[ship.id]=ship;
               if (ship.my && ship.kind==='ship' && (ship.state==='alive' || ship.state==='docked')) own[ship.name]=ship;

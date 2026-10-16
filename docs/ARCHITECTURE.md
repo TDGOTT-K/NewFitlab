@@ -491,8 +491,9 @@ HP、电容、机动、已完成/正在进行的锁定与模块运行状态；me
 初始 `scripts` 按所有者 ID 索引 CommonJS 文件表，要求 `main.js` 导出 `loop`，最多 10 个所有者；
 每个 tick 读取上一完整边界的同一状态，脚本意图先于该所有者的预排/手动命令，记录诊断与 Memory 变更。
 当前动作切片提供 `lockTarget/unlockTarget/approach/stop` 和模块 `activate/deactivate`，其他动作返回
-ERR_UNSUPPORTED。单星系 World 当前沿用全可见策略，`Game.ships` 只含自己的存活舰船；每舰最多一个
-正在进行的锁定（复用现有准入的锁定耗时和计时器），不同待锁目标返回 LOCK_BUSY，不冒充并发锁定支持。
+ERR_UNSUPPORTED。单星系 World 当前沿用全可见策略，`Game.ships` 只含自己的存活舰船。
+#632 改为按舰体/技能/配装 maxLockedTargets 共同占用已完成与待锁槽位，
+不同目标各有独立计时器，不再返回 LOCK_BUSY。#638 跟进批准的槽位命令与完整锁定观察表面。
 初始代码包按规范 JSON 哈希去重入表，open 同时计入 input 和代码表字节；复核仅验证表，不创建脚本运行环境。
 export 在同一工作线程上执行，忙时返回 SESSION_BUSY；
 路径写入失败返回 EXPORT_FAILED，不改变会话记录。会话预算可由 Host 绑定的不可变规则集配置，
@@ -721,6 +722,8 @@ header 保存这份完整数据包；复现只使用与该身份内容一致且�
     "modules": [{
       "path": "high:0", "state": "active",                // offline | online | active | overload
       "targetId": "b2",
+      "desiredActive": true, "autoRepeat": true,         // 运行意图与独立的自动重复开关
+      "cycling": true, "deactivating": false,            // 已支付周期仍在运行；将在周期末停止
       "cycleStartUs": 0, "cycleUs": 0,                    // 当前周期，已含过载、过热影响
       "chargeTypeId": 21894, "charges": 0,
       "reload": null,                                     // 或 {"startUs": 0, "endUs": 0, "chargeTypeId": 0}
@@ -846,6 +849,12 @@ drain 不改变世界哈希；World/Kernel 快照已保存缓冲事实和事件�
 ```
 
 ##### 8.2.7.1 命令
+
+#632 的 Host 模块命令使用 `{ship,action,module,target?,timeUs?,enabled?}`，其中 module 为真实槽位路径。
+`deactivate` 立即确认并清除 desiredActive，已支付周期保留到结束（包括延迟维修交付），再停用。
+`setAutoRepeat` 要求布尔 enabled；false 不重启下一周期，activate 不重置这个开关。
+cycleStartUs 只在 cycling 时给出；deactivating 表示 cycling 且 desiredActive 或 autoRepeat 为 false。
+毁灭/停靠仍立即清理。#638 跟进批准的脚本槽位 API，未接入的脚本方法继续 ERR_UNSUPPORTED。
 
 - `commands` 是这一 tick 实际提交给 World 的全部命令，按执行顺序排列。
   - 来源包括：脚本意图、`apply` 的手动命令、`ScenarioInput.commands` 里预排的命令。

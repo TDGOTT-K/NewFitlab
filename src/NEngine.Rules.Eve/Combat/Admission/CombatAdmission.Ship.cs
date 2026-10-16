@@ -23,7 +23,8 @@ public static partial class CombatAdmission
             || !Positive(s.ShieldRechargeSeconds) || !Layer(s.Shield) || !Layer(s.Armor) || !Layer(s.Hull)
             || s.Hull.Hitpoints <= 0)
             return CombatAdmissionError.Value;
-        if (s.LockedTargets.Count > Rules.Eve.Combat.Targeting.LockRow.Slots) return CombatAdmissionError.Target;
+        var maxTargets = Fitted(s)?.MaxLockTargets ?? bodyIndexById.Count - 1;
+        if (s.LockedTargets.Count > maxTargets) return CombatAdmissionError.Target;
         var locks = new int[s.LockedTargets.Count];
         for (var i = 0; i < locks.Length; i++)
             if (!bodyIndexById.TryGetValue(s.LockedTargets[i], out locks[i]) || locks[i] == bodyIndex)

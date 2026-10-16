@@ -32,7 +32,8 @@ public sealed record ScenarioSupply(int Loaded, int Reserve);
 public sealed record ReplayCommand(string Ship, string Action, string? Module = null, string? Target = null,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] long? TimeUs = null,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] double? Range = null,
-    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] long? Quantity = null);
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] long? Quantity = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] bool? Enabled = null);
 public sealed record ScenarioCommand(int Tick, string Owner, ReplayCommand Command);
 public sealed record MissingField(string Field, string Scope, string Reason);
 public sealed record MechanismDiagnostic(string Path, int TypeId, int EffectId, string Reason);
@@ -48,7 +49,8 @@ public sealed record ReplayNav(string Mode, string? TargetId, double? Distance, 
 public sealed record ReplayLock(string TargetId, string State, long? StartUs = null, long? CompleteUs = null);
 public sealed record ReplayReload(long StartUs, long EndUs, int ChargeTypeId);
 public sealed record ReplayModule(string Path, string State, string? TargetId, long? CycleStartUs, long? CycleUs,
-    int? ChargeTypeId, int? Charges, ReplayReload? Reload, double? Heat, double? Damaged, string? Blocked);
+    int? ChargeTypeId, int? Charges, ReplayReload? Reload, double? Heat, double? Damaged, string? Blocked,
+    bool DesiredActive = false, bool AutoRepeat = true, bool Cycling = false, bool Deactivating = false);
 public sealed record ReplayHeat(double? High, double? Mid, double? Low);
 public sealed record ReplayEntity(string Id, IReadOnlyList<double> Pos, IReadOnlyList<double> Vel,
     IReadOnlyList<double> Heading, IReadOnlyList<double>? Hp,

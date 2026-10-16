@@ -156,6 +156,12 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation, IVisi
         };
         var code = 0;
         var target = -1;
+        if (input.Action == "setAutoRepeat")
+        {
+            if (input.Enabled is not { } enabled) return Reject(record, "INVALID_ARGS");
+            return [new(time, EvePhases.Id(EvePhase.PreDecisionReload), record.CommandSeq,
+                EveModules.Id(destination), 93, entity, enabled ? 1 : 0, -1)];
+        }
         if (input.Action == "activate" && command.Target != GlobalId.None
             && context.TryLocal(command.Target, out var local)) target = Definition.ShipOrdinal(local);
         if (input.Target is null && input.Action == "activate" && module.HasTarget) target = module.Target;

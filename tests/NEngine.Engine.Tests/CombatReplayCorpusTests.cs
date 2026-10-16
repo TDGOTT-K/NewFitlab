@@ -106,8 +106,13 @@ public sealed class CombatReplayCorpusTests
                 Assert.Contains(input.Commands, c => c.Tick == original.m.StopAtUs / 1_000_000
                     && c.Command.TimeUs == original.m.StopAtUs
                     && c.Command.Ship == original.s.Id && c.Command.Action == "deactivate");
-                var frame = session.Frames((int)(original.m.StopAtUs!.Value / 1_000_000),
-                    (int)(original.m.StopAtUs.Value / 1_000_000)).Frames.Single();
+                var initialModule = session.InitialFrame.Entities.Single(e => e.Id == original.s.Id).Modules
+                    .Single(m => m.TargetId is not null);
+                var cycle = initialModule.CycleUs!.Value;
+                var stop = original.m.StopAtUs!.Value;
+                var paidEnd = stop % cycle == 0 ? stop : (stop / cycle + 1) * cycle;
+                var tick = (int)((paidEnd + 999999) / 1_000_000);
+                var frame = session.Frames(tick, tick).Frames.Single();
                 Assert.DoesNotContain(frame.ActiveEffects, e => e.SourceId == original.s.Id);
             }
             using var file = new ReplayTestFile(); session.Export(file.Path); file.Verify();
@@ -177,8 +182,14 @@ public sealed class CombatReplayCorpusTests
         { Commands = [new(1, "red", new("a", "deactivate", "med:0", TimeUs: time))] };
         var session = CombatReplaySession.Open(Shared.Data, input);
         var frame = session.Step("timed", 0).Frames.Single();
-        Assert.Equal(accepted, frame.Events.Any(e => e.Kind == "deactivated" && e.SourceId == "a"));
-        if (accepted) Assert.Contains(frame.Events, e => e.Kind == "deactivated" && e.TimeUs == time);
+        Assert.Equal(accepted, frame.Events.Any(e => e.Kind == "commandApplied" && e.SourceId == "a"));
+        if (accepted)
+        {
+            Assert.True(frame.Entities.Single(e => e.Id == "a").Modules[0].Deactivating);
+            session.Step("complete-cycle", 1, 4);
+            Assert.Contains(session.Frames(5, 5).Frames.Single().Events,
+                e => e.Kind == "deactivated" && e.TimeUs == 5000000);
+        }
         else Assert.Contains(frame.Events, e => e.Kind == "commandRejected"
             && Equals(e.Details["reason"], "INVALID_TIME"));
         using var file = new ReplayTestFile(); session.Export(file.Path); file.Verify();

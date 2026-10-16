@@ -50,7 +50,8 @@ internal sealed class ScriptObservation(ReplayProjection projection, ReplayWorld
                     typeId = info.Modules.Single(i => i.Path == m.Path).TypeId, m.State,
                     active = m.State is "active" or "overload", target = Target(m.TargetId),
                     overload = m.State == "overload", charge = m.ChargeTypeId, m.Charges,
-                    m.CycleStartUs, m.CycleUs, m.Reload, m.Heat, m.Damaged, m.Blocked }).ToArray()) : null,
+                    m.CycleStartUs, m.CycleUs, m.Reload, m.Heat, m.Damaged, m.Blocked,
+                    m.DesiredActive, m.AutoRepeat, m.Cycling, m.Deactivating }).ToArray()) : null,
                 ["heat"] = null, ["weaponGroups"] = null,
                 ["drones"] = Frozen(visible.Where(d => projection.Info(d.Id) is { Kind: "drone" } di
                     && di.OwnerId == e.Id).Select(d => d.Id).ToArray()),
