@@ -53,11 +53,15 @@ internal static class McpToolCatalog
             ("owner", String()), ("command", ReplayCommandSchema()));
         var bundle = BundleSchema();
         var scripts = new JsonObject { ["type"] = "object", ["additionalProperties"] = bundle };
+        var stations = Array(Required(["id", "serviceDurationUs"], ("id", String()),
+            ("serviceDurationUs", Integer(1, 3_600_000_000)), ("chargeTypeId", Integer(0)),
+            ("initialQuantity", Integer(0))));
+        stations["maxItems"] = 1;
         return Required(["seed", "durationSeconds", "teams", "ships"],
             ("seed", Integer(0)), ("durationSeconds", Integer(1, 3600)),
             ("ruleSetId", Nullable(String())), ("allowOfflineUnsupported", Boolean()),
             ("teams", Array(team)), ("ships", Array(ship)), ("commands", Nullable(Array(command))),
-            ("scripts", Nullable(scripts)), ("setup", Nullable(String())));
+            ("scripts", Nullable(scripts)), ("setup", Nullable(String())), ("stations", Nullable(stations)));
     }
 
     private static JsonObject ScenarioApplySchema()
@@ -90,7 +94,7 @@ internal static class McpToolCatalog
     private static JsonObject ReplayCommandSchema() => Required(["ship", "action"],
         ("ship", String()), ("action", String()), ("module", Nullable(String())),
         ("target", Nullable(String())), ("timeUs", Nullable(Integer())),
-        ("range", Nullable(Number())));
+        ("range", Nullable(Number())), ("quantity", Nullable(Integer(1, 100_000_000))));
 
     private static JsonObject BundleSchema()
         => new() { ["type"] = "object", ["required"] = Strings("main.js"), ["additionalProperties"] = String() };
@@ -120,7 +124,7 @@ internal static class McpToolCatalog
     private static JsonObject Uuid() => new() { ["type"] = "string", ["format"] = "uuid" };
     private static JsonObject Boolean() => new() { ["type"] = "boolean" };
 
-    private static JsonObject Integer(int? minimum = null, int? maximum = null)
+    private static JsonObject Integer(long? minimum = null, long? maximum = null)
     {
         var result = new JsonObject { ["type"] = "integer" };
         if (minimum.HasValue) result["minimum"] = minimum.Value;
