@@ -9,6 +9,7 @@ using NEngine.Rules.Eve.Combat.Drones;
 using NEngine.Rules.Eve.Combat.Fitted;
 using NEngine.Rules.Eve.Combat.Space;
 using NEngine.Rules.Eve.Combat.Targeting;
+using NEngine.Rules.Eve.Combat.Station;
 
 namespace NEngine.Host.CombatReplay;
 
@@ -80,15 +81,27 @@ internal sealed partial class ReplayProjection
                     locks.Add(new(runtime.Definition.Ships[t].Id, "locked"));
             if (runtime.Definition.ReplayProjection && targeting.Pending(entity) is { Target.Index: >= 0 } pending)
                 locks.Add(new(runtime.Definition.Name(pending.Target), "locking", pending.StartUs, pending.CompleteUs));
+            var state = hp.Hull == 0 ? "destroyed" : runtime.HasStation && runtime.StationState(entity).Docked
+                ? "docked" : "alive";
             entities.Add(new(ship.Id, Vector(body.Position), Vector(body.Velocity), Heading(body.Velocity),
                 Array.AsReadOnly(new[] { hp.Shield, hp.Armor, hp.Hull }),
                 capacitor.Amount(entity, runtime.World.TimeUs),
-                hp.Hull == 0 ? "destroyed" : "alive", Navigation(ship), locks.AsReadOnly(),
+                state, Navigation(ship), locks.AsReadOnly(),
                 Modules(s), new(null, null, null), Frozen(cur)));
         }
         ProjectChildren(entities);
         return new(tick, runtime.World.TimeUs, runtime.World.StateHash(), entities.AsReadOnly(),
-            Effects(), events);
+            Effects(), events, Stations());
+    }
+
+    private IReadOnlyList<ReplayStation>? Stations()
+    {
+        if (!runtime.HasStation) return null;
+        var states = new Dictionary<string, string>(StringComparer.Ordinal);
+        for (var s = 0; s < runtime.Definition.Ships.Length; s++)
+            states[runtime.Definition.Ships[s].Id] = runtime.StationState(runtime.Definition.Ship(s)).Docked
+                ? "docked" : "undocked";
+        return [new(runtime.StationName, states)];
     }
 
     private ReplayNav Navigation(ShipDefinition ship)

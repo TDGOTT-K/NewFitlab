@@ -1,6 +1,7 @@
 using NEngine.Kernel.Runtime;
 using NEngine.Rules.Eve.Combat;
 using NEngine.Rules.Eve.Combat.Drones;
+using NEngine.Rules.Eve.Combat.Station;
 
 namespace NEngine.Host.CombatReplay;
 
@@ -64,6 +65,17 @@ internal sealed partial class ReplayProjection
             var target = Name(e.Target);
             var module = e.Subject != EntityId.None ? ModulePath(runtime.Definition.ModuleOf(e.Subject)) : null;
             var details = new Dictionary<string, object?> { ["reason"] = EveReasonText.Of((EveReason)e.Reason) };
+            if (e.Code is (int)EveEvent.StationDocked or (int)EveEvent.StationUndocked
+                or (int)EveEvent.StationResupplied)
+            {
+                target = runtime.StationName;
+                if (e.Code == (int)EveEvent.StationResupplied)
+                {
+                    details["chargeTypeId"] = runtime.Definition.Ships[
+                        runtime.Definition.ShipOrdinal(e.Source)].Station!.ChargeTypeId;
+                    details["quantity"] = e.Value;
+                }
+            }
             if (e.Code == (int)ProjectionFact.LockStarted)
             {
                 details["startUs"] = e.TimeUs;
@@ -163,6 +175,8 @@ internal sealed partial class ReplayProjection
         EveEvent.ReloadStarted => "reloadStarted", EveEvent.ReloadCompleted => "reloadCompleted",
         EveEvent.AmmunitionConsumed => "ammoConsumed", EveEvent.ShipDestroyed => "destroyed",
         EveEvent.CommandAccepted => "commandApplied", EveEvent.CommandRejected => "commandRejected",
+        EveEvent.StationDocked => "docked", EveEvent.StationUndocked => "undocked",
+        EveEvent.StationResupplied => "resupplied",
         EveEvent.DroneStateChanged => "droneState", _ => null,
     };
     private static string Channel(ModuleKind kind) => kind switch

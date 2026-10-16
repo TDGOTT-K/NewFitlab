@@ -59,7 +59,8 @@ internal sealed class ScenarioScript : IDisposable
           globalThis.console = Object.freeze({log, warn:log, error:log});
           Object.assign(globalThis, {OK:0, ERR_NOT_OWNER:-1, ERR_BUSY:-4, ERR_NOT_FOUND:-5,
             ERR_INVALID_TARGET:-7, ERR_NOT_IN_RANGE:-9, ERR_INVALID_ARGS:-10,
-            ERR_UNSUPPORTED:-100, FIND_SHIPS:1, FIND_MY_SHIPS:2, FIND_HOSTILE_SHIPS:3});
+            ERR_UNSUPPORTED:-100, FIND_SHIPS:1, FIND_MY_SHIPS:2, FIND_HOSTILE_SHIPS:3,
+            FIND_STRUCTURES:4});
           const resolve = (name, parent='') => {
             if (typeof name !== 'string' || name.startsWith('/')) throw new Error('Unknown module');
             let path = name.startsWith('.') ? parent.slice(0,parent.lastIndexOf('/')+1)+name : name;
@@ -79,11 +80,12 @@ internal sealed class ScenarioScript : IDisposable
             return module.exports;
           };
           const targetId = target => typeof target === 'string' ? target : target && target.id;
-          const order = (ship, action, slot, initial, module=null, target=null, range=null) => {
+          const order = (ship, action, slot, initial, module=null, target=null, range=null, quantity=null) => {
             if (!ship.my) return ERR_NOT_OWNER;
             if (ship.kind!=='ship') return ERR_UNSUPPORTED;
-            if (ship.state !== 'alive') return ERR_BUSY;
-            intents.set(ship.id+'/'+slot,{ship:ship.id,action,module,target,range,initial,index:ship.index,
+            if (ship.state !== 'alive' && ship.state !== 'docked') return ERR_BUSY;
+            if (ship.state === 'docked' && action === 'dock') return ERR_BUSY;
+            intents.set(ship.id+'/'+slot,{ship:ship.id,action,module,target,range,quantity,initial,index:ship.index,
               call:calls++});
             return OK;
           };
@@ -95,11 +97,16 @@ internal sealed class ScenarioScript : IDisposable
             return order(ship,action,slot,initial,module,id,range);
           };
           const makeGame = () => {
-            objects=Object.create(null); own=Object.create(null);
-            const find=(type=FIND_SHIPS) => Object.values(objects).filter(s => s.kind==='ship' &&
-              s.state==='alive' && (type===FIND_SHIPS || type===FIND_MY_SHIPS && s.my ||
-              type===FIND_HOSTILE_SHIPS && !s.my));
+            objects=Object.create(null); own=Object.create(null); const structures=Object.create(null);
+            const find=(type=FIND_SHIPS) => Object.values(objects).filter(s => s.state==='alive' &&
+              (type===FIND_STRUCTURES && s.kind==='station' || s.kind==='ship' &&
+              (type===FIND_SHIPS || type===FIND_MY_SHIPS && s.my ||
+              type===FIND_HOSTILE_SHIPS && !s.my)));
             const system={id:'0',find,overview:find};
+            for (const data of observation.stations || []) {
+              const station={...data,my:false,kind:'station',state:'alive',system};
+              objects[station.id]=station; structures[station.id]=station;
+            }
             for (const data of observation.ships) {
               freeze(data);
               const ship={...data,my:data.owner===observation.owner,system};
@@ -125,7 +132,13 @@ internal sealed class ScenarioScript : IDisposable
               };
               ship.keepRange=ship.keepAtRange;
               ship.alignTo=t => targetOrder(ship,t,'alignTo','maneuver',ship.maneuver);
-              ship.warp=ship.dock=ship.undock=() => ERR_UNSUPPORTED;
+              ship.warp=() => ERR_UNSUPPORTED;
+              ship.dock=station => targetOrder(ship,station,'dock','station',ship.maneuver);
+              ship.undock=() => order(ship,'undock','station',ship.maneuver);
+              ship.resupply=quantity => {
+                if (!Number.isInteger(quantity) || quantity<1) return ERR_INVALID_ARGS;
+                return order(ship,'resupply','station',ship.maneuver,null,null,null,quantity);
+              };
               Object.defineProperty(ship,'memory',{get:() => {
                 const m=memory(); m.ships ||= {}; return m.ships[ship.name] ||= {};
               },set:v => {const m=memory(); m.ships ||= {}; m.ships[ship.name]=v;}});
@@ -144,15 +157,16 @@ internal sealed class ScenarioScript : IDisposable
                   m.active ? null : {action:'deactivate',target:null},m.path)
               })) ?? null;
               objects[ship.id]=ship;
-              if (ship.my && ship.kind==='ship' && ship.state==='alive') own[ship.name]=ship;
+              if (ship.my && ship.kind==='ship' && (ship.state==='alive' || ship.state==='docked')) own[ship.name]=ship;
             }
             // Freeze snapshots without traversing the ship/system cycle or evaluating Memory getters.
+            for (const station of Object.values(objects).filter(s => s.kind==='station')) Object.freeze(station);
             for (const ship of Object.values(objects)) {
               freeze(ship.pos); freeze(ship.modules); freeze(ship.locks); freeze(ship.locking); freeze(ship.maneuver);
               Object.freeze(ship);
             }
             Object.freeze(system); Object.freeze(objects); Object.freeze(own);
-            globalThis.Game=Object.freeze({time:observation.time,ships:own,structures:Object.freeze({}),
+            globalThis.Game=Object.freeze({time:observation.time,ships:own,structures:Object.freeze(structures),
               systems:Object.freeze({'0':system}),getObjectById:id => objects[id] || null,
               events:freeze(observation.events || []),
               cpu:Object.freeze({limit:20,tickLimit:quota,bucket,getUsed:clock})});
@@ -183,9 +197,10 @@ internal sealed class ScenarioScript : IDisposable
               }
               const commands=[...intents.values()].filter(i => !i.initial ||
                 i.initial.action!==i.action || i.initial.target!==i.target
-                || (i.initial.range ?? null)!==(i.range ?? null))
+                || (i.initial.range ?? null)!==(i.range ?? null)
+                || (i.initial.quantity ?? null)!==(i.quantity ?? null))
                 .sort((a,b) => a.index-b.index || a.call-b.call)
-                .map(({ship,action,module,target,range}) => ({ship,action,module,target,range}));
+                .map(({ship,action,module,target,range,quantity}) => ({ship,action,module,target,range,quantity}));
               return stringify({commands,memory:next,logs,fault});
             }
           })});

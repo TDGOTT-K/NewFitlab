@@ -588,7 +588,9 @@ export 在同一工作线程上执行，忙时返回 SESSION_BUSY；
     "fit": { /* 与 fit-eval-v1 的 fit.evaluate 参数完全相同 */ }
   }],
   "setup": "setup.place('r1', [0, 0, 0], [0, 0, 0]);",
-  "commands": [{"tick": 1, "owner": "red", "command": { /* Command */ }}]   // 预排的手动命令
+  "commands": [{"tick": 1, "owner": "red", "command": { /* Command */ }}],  // 预排的手动命令
+  "stations": [{"id": "jita", "serviceDurationUs": 5000000,
+                 "chargeTypeId": 185, "initialQuantity": 10}]
 }
 ```
 
@@ -642,6 +644,11 @@ export 在同一工作线程上执行，忙时返回 SESSION_BUSY；
   `initialState` 的形状固定为 `{ships:[{id,position,velocity,fractions,supplies,locks,modules,drones}]}`；其中 `locks`、模块/无人机
   的状态和 `targetId` 是已准入运行时状态的序列化，不是另一套 `ScenarioInput` 字段，也不能作为 `scenario.open` 输入。
 - 场景最多 100 舰，和 C11 的性能目标对齐。
+- `stations` 至多一个；它声明场景中的空间站身份、服务时长和每舰初始补给量。舰船配装必须含有该
+  `chargeTypeId` 的弹药（省略时取配装中的首个 charge）。空间站启用后，普通场景与脚本可提交
+  `dock(station)`、`undock()` 和 `resupply(quantity)`，并在帧与事件中观察停靠状态、补给完成事实。
+  这些调用复用 C9 `StationCombatSession` 的既有准入和计时器；未配置空间站时仍返回
+  `ERR_UNSUPPORTED`，不改变 C1–C8 场景的默认行为。
 - 准入分两类，不能混用：
   1. **不支持的战斗机制**：会改变战斗结果的东西战斗引擎还没实现。按**实际生效的效果**判断，不按模块整体判断。`open` 直接拒绝启动，返回 `UNSUPPORTED_MECHANISM`，附 `[{path, typeId, effectId, reason}]`，比如 `r1/high:2 effect 6476 未实现`。
      - 判断依据是 S1 的 `effects-coverage.json` 和战斗规则清单。
@@ -811,7 +818,8 @@ C9 映射（#391）：`StationCombatSession.DrainEvents()` 一次消费既有 Ke
 补给事实只在服务完成时发出，`ChargeTypeId` 来自不可变准入配装，`Quantity` 直接取既有完成事实的
 `Value`（准入数量上界 100000000，整数可精确表示），不取请求数量、不从库存总量或后续快照差值补算。
 drain 不改变世界哈希；World/Kernel 快照已保存缓冲事实和事件序号，恢复后同样投影，不另存推断状态。
-这是现有有界 C9 Host 边界，不向 R1 的 C1–C8 ScenarioInput、CLI/MCP 或脚本准入增加 C9。
+现有有界 C9 Host 边界现已由 #538 接入普通 ScenarioInput、CLI/MCP 和脚本准入；空间站配置保持单站、
+单弹药类型和既有服务计时器的范围，不扩展跨星系、库存转移或其他未实现生命周期。
 
 规则：
 

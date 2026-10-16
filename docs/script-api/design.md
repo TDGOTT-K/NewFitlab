@@ -50,8 +50,8 @@
 | C04 `alignTo(t)` | 朝向；舰船机动 | `ERR_INVALID_TARGET` | 无入口/机制，#607；`ERR_UNSUPPORTED`。 |
 | C05 `warpTo(t, distance=0)` | 跃迁至指定距离；舰船机动 | `ERR_INVALID_TARGET`、`ERR_NOT_ENOUGH_CAPACITOR`、适用时 `ERR_NOT_IN_RANGE` | 跃迁运动缺失，#607；`WarpModule` 只是扰断效果，不能冒充跃迁。 |
 | C06 `stop()` | 停船；舰船机动 | — | 已实现；停止推进意图，不瞬时写零速度。 |
-| C07 `dock(station)` | 停靠；舰船机动，停靠是结果状态 | `ERR_INVALID_TARGET`、`ERR_NOT_IN_RANGE` | 仅 C9 会话有机制；场景脚本为 `ERR_UNSUPPORTED`，扩展由 #538 管理。 |
-| C08 `undock()` | 出站；停靠状态专用 | 规则需要时 `ERR_TIRED` | 同 C07，#538；未接通返回 `ERR_UNSUPPORTED`。 |
+| C07 `dock(station)` | 停靠；舰船机动，停靠是结果状态 | `ERR_INVALID_TARGET`、`ERR_NOT_IN_RANGE` | 已接入配置空间站的普通场景；未配置空间站返回 `ERR_UNSUPPORTED`。 |
+| C08 `undock()` | 出站；停靠状态专用 | 规则需要时 `ERR_TIRED` | 已接入配置空间站的普通场景；未配置空间站返回 `ERR_UNSUPPORTED`。 |
 | C09 `lockTarget(t)` | 锁定；每目标锁定槽 | `ERR_INVALID_TARGET`、`ERR_NOT_IN_RANGE`、`ERR_FULL`、`ERR_BUSY` | 已有锁定/取消机制；当前最多 `min(4, fittedMaxLockTargets)` 且一次仅一个获取是引擎限制，计划移除，不能写成 EVE 永久规则。 |
 | C10 `unlockTarget(t)` | 解锁/取消获取；每目标锁定槽 | `ERR_INVALID_TARGET` | 已实现；只取消该目标。 |
 | C11 `setActiveTarget(t|null)` | 选/清活动目标；新增活动目标槽 | `ERR_INVALID_TARGET`、`ERR_TARGET_NOT_LOCKED` | 机制和投影缺失，依 D03/#535。 |
@@ -103,7 +103,7 @@ Owner 已批准的可见性规则是：实体须在“我的某一艘船”的�
 | E02 | 不加回调/异步调度；每 tick 读快照和上一 tick 事件；晚失败由事件/blocked 表示，不回写快照或重跑脚本。 | 事件窗口和保留规则待实现。 |
 | E03 | legacy row 必须映射到来源/符号/行、新名称/字段、§7.1 槽、返回码/可见性、底层机制、场景准入、脚本入口和 owner 决定；缺项不得标完整。 | 见 [#537 第一条 inventory 评论](https://github.com/TDGOTT-K/NewFitlab/issues/537#issuecomment-6150721234) 与 [第二条](https://github.com/TDGOTT-K/NewFitlab/issues/537#issuecomment-6150753772)。 |
 | E04 | 旧 envelope/index/低层导航归 Host/setup 或改造为高层 maneuver；不存在的机制记录 unsupported/研究缺口，不伪装包装完成。 | #537 清单作为逐行依据。 |
-| E05 | 停靠/出站/补给及事件逐行挂 #538；库存转移、服务、跨星系、隐形探测、热损伤、特殊武器模式等按 #537 逐行补入或明确暂缓，不扩展 #535 范围。 | C9 会话外脚本仍 `ERR_UNSUPPORTED`；#538/#607。 |
+| E05 | 停靠/出站/补给及事件逐行挂 #538；库存转移、服务、跨星系、隐形探测、热损伤、特殊武器模式等按 #537 逐行补入或明确暂缓，不扩展 #535 范围。 | 普通场景通过显式单站配置接入 C9；跨星系及其他未实现生命周期仍不支持。 |
 
 ## 7. A 条目：验收要求
 

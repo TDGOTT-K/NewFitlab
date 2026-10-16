@@ -34,7 +34,7 @@ public sealed class CombatRuleSet
             parameters = new
             {
                 tickUs = TickUs, recordBudgetBytes, maxSessions = 4, maxShips = 100,
-                inventory = "explicit-stock-v1", services = "not-admitted-r1-v1",
+                inventory = "explicit-stock-v1", services = "station-c9-v1",
                 commandPolicy = "owner-ordinal-script-input-manual-v1", projectionPolicy = "point-mount-v1",
                 targetingPolicy = "fitted-lock-acquisition-v1",
                 damagePolicy = "proportional-no-bleed-v1", turretPolicy = CombatAdmissionDomain,

@@ -116,4 +116,54 @@ public sealed class CombatReplayBoundaryTests
         Assert.All(result.Frames, f => Assert.DoesNotContain(f.Events, e => e.Kind == "repair"));
         Assert.Contains(session.InitialFrame.Events, e => e.Kind == "effectEnded");
     }
+
+    [Fact]
+    public void Configured_station_routes_dock_resupply_and_undock_through_replay()
+    {
+        var fit = CombatReplaySessionTests.Fit("[Rifter, station]\nExpanded Cargohold II\n\n\n"
+            + "200mm AutoCannon II, EMP S\n");
+        var input = new ScenarioInput(17, 13, [new("red", "Red", "#c44")],
+            [new("rifter", "red", "Rifter", fit)],
+            [new(1, "red", new("rifter", "dock", Target: "jita")),
+             new(2, "red", new("rifter", "resupply", TimeUs: 1_500_000, Quantity: 100)),
+             new(12, "red", new("rifter", "undock"))],
+            Stations: [new("jita", 5_000_000, 185, 10)]);
+        var session = CombatReplaySession.Open(Shared.Data, input);
+        var result = session.Step("station", 0, 13);
+        var events = result.Frames.SelectMany(f => f.Events).ToArray();
+        Assert.Contains(events, e => e.Kind == "docked" && e.TargetId == "jita");
+        Assert.Contains(events, e => e.Kind == "resupplied" && e.TimeUs == 6_500_000
+            && (double)e.Details["quantity"]! == 100);
+        Assert.Contains(events, e => e.Kind == "undocked" && e.TargetId == "jita");
+        Assert.Equal("undocked", result.Frames[^1].Stations!.Single().Ships["rifter"]);
+        Assert.Equal(3, events.Count(e => e.Kind is "commandApplied" or "commandRejected"));
+    }
+
+    [Fact]
+    public void Station_admission_rejects_unfitted_or_over_capacity_ammunition()
+    {
+        var fit = CombatReplaySessionTests.Fit("[Rifter, station]\nExpanded Cargohold II\n\n\n"
+            + "200mm AutoCannon II, EMP S");
+        var input = new ScenarioInput(17, 13, [new("red", "Red", "#c44")],
+            [new("rifter", "red", "Rifter", fit)]);
+        var missing = input with { Stations = [new("jita", 5_000_000, 999_999, 1)] };
+        Assert.Equal("INVALID_INPUT", Assert.Throws<ScenarioFault>(() =>
+            CombatReplaySession.Open(Shared.Data, missing)).Code);
+        var overCapacity = input with { Stations = [new("jita", 5_000_000, 185, long.MaxValue)] };
+        Assert.Equal("INVALID_INPUT", Assert.Throws<ScenarioFault>(() =>
+            CombatReplaySession.Open(Shared.Data, overCapacity)).Code);
+    }
+
+    [Fact]
+    public void First_resupply_command_preserves_its_sequence_when_rejected()
+    {
+        var fit = CombatReplaySessionTests.Fit("[Rifter, station]\nExpanded Cargohold II\n\n\n"
+            + "200mm AutoCannon II, EMP S");
+        var input = new ScenarioInput(17, 2, [new("red", "Red", "#c44")],
+            [new("rifter", "red", "Rifter", fit)],
+            [new(1, "red", new("rifter", "resupply", Quantity: 1))],
+            Stations: [new("jita", 5_000_000, 185, 10)]);
+        var result = CombatReplaySession.Open(Shared.Data, input).Step("resupply", 0, 2);
+        Assert.Contains(result.Frames.SelectMany(f => f.Events), e => e.Kind == "commandRejected");
+    }
 }

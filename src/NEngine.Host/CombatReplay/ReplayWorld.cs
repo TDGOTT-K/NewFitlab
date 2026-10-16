@@ -7,6 +7,7 @@ using NEngine.Rules.Eve.Combat.Fitted;
 using NEngine.Rules.Eve.Combat.Space;
 using NEngine.Rules.Eve.Combat.Turrets;
 using NEngine.Rules.Eve.Combat.Targeting;
+using NEngine.Rules.Eve.Combat.Station;
 using NEngine.World;
 using WorldModel = NEngine.World.World;
 
@@ -27,6 +28,9 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation, IVisi
     private readonly List<RecordedCommand> submitted = [];
     private readonly ScenarioSetup setup;
     private readonly ScenarioGrids grids;
+    private readonly StationCommandAdmission? stationCommands;
+    internal GlobalId Station { get; }
+    internal string StationName { get; }
 
     internal ReplayWorld(ScenarioSetup setup)
     {
@@ -34,6 +38,9 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation, IVisi
         grids = new(setup.Input.Grids);
         Definition = setup.Combat.Definition;
         Kernel = new(setup.Combat.Simulation);
+        var configuredStation = setup.Input.Stations?.SingleOrDefault();
+        StationName = configuredStation?.Id ?? "";
+        Station = configuredStation is null ? GlobalId.None : World.NewGlobalId();
         partition = World.Add(new(0), this, this, this);
         var nextOwner = 1;
         foreach (var team in setup.Input.Teams.OrderBy(t => t.Id, StringComparer.Ordinal))
@@ -44,6 +51,8 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation, IVisi
             var global = World.NewGlobalId();
             ships.Add(ship.Id, global);
             partition.Map(global, Definition.Ship(s));
+            if (ship.Station is { } stationFit)
+                partition.Inventory.Add(global, stationFit.ChargeTypeId, stationFit.InitialQuantity);
             var owner = owners[ship.Team];
             partition.SetControl(global, new(owner, owner, setup.Input.Scripts?.ContainsKey(ship.Team) == true
                 ? ControlSource.Script : ControlSource.Manual));
@@ -52,6 +61,8 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation, IVisi
             if (!Definition.Modules[m].IsDroneWeapon)
                 modules.Add(Definition.Ships[Definition.Modules[m].Ship].Id + "/" + Definition.Modules[m].Id, m);
         degraded = setup.Degraded.Select(d => d.Path).ToHashSet(StringComparer.Ordinal);
+        stationCommands = configuredStation is null ? null
+            : new StationCommandAdmission(Definition, Kernel.Api<StationApi>(StationFactory.Module), Station);
     }
 
     internal void Submit(RecordedCommand record)
@@ -60,22 +71,42 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation, IVisi
         var command = record.Command;
         if (!owners.TryGetValue(record.Owner, out var owner) || !ships.TryGetValue(command.Ship, out var ship))
         { outcomes.Add((record, "INVALID_TARGET")); return; }
-        var target = command.Target is not null && ships.TryGetValue(command.Target, out var t) ? t : GlobalId.None;
+        var target = command.Target is not null && ships.TryGetValue(command.Target, out var t) ? t
+            : command.Target == StationName ? Station : GlobalId.None;
         var token = record.CommandSeq;
         submissions.Add(token, record);
-        var result = partition.Submit(new(owner, ship, 0, target, A: token));
+        var stationAction = command.Action switch
+        {
+            "dock" => (int)StationCommand.Dock,
+            "undock" => (int)StationCommand.Undock,
+            "resupply" => (int)StationCommand.Resupply,
+            _ => 0,
+        };
+        if (stationAction is (int)StationCommand.Undock or (int)StationCommand.Resupply
+            && command.Target is null) target = Station;
+        var result = partition.Submit(new(owner, ship, stationAction, target,
+            A: stationAction == (int)StationCommand.Resupply ? command.Quantity ?? 0 : token + 1, B: token + 1));
         if (result != CommandResult.Queued)
         { outcomes.Add((record, result.ToString().ToUpperInvariant())); submissions.Remove(token); }
     }
 
     public IReadOnlyList<EventSeed>? Translate(IPartitionContext context, Command command)
     {
-        var record = submissions[command.A];
-        submissions.Remove(command.A);
+        var token = command.B - 1;
+        var record = submissions[token];
+        submissions.Remove(token);
         var input = record.Command;
         var time = input.TimeUs ?? context.TimeUs + 1;
         if (time <= context.TimeUs || time > context.TimeUs + CombatRuleSet.TickUs)
             return Reject(record, "INVALID_TIME");
+        if (input.Action is "dock" or "undock" or "resupply")
+        {
+            if (stationCommands is null || command.Target != Station)
+                return Reject(record, "INVALID_TARGET");
+            var stationSeeds = stationCommands.Translate(context, command with { B = command.B - 1 }, time);
+            return stationSeeds is null ? Reject(record, "UNSUPPORTED_MECHANISM")
+                : stationSeeds.Select(seed => seed with { TimeUs = time }).ToArray();
+        }
         var key = input.Ship + "/" + input.Module;
         if (input.Module?.StartsWith("drone:", StringComparison.Ordinal) == true)
         {
@@ -244,6 +275,9 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation, IVisi
     }
 
     public long TimeUs => Kernel.TimeUs;
+    internal bool HasStation => stationCommands is not null;
+    internal StationRow StationState(EntityId ship) =>
+        Kernel.Api<StationApi>(StationFactory.Module).Read(ship);
     public void AdvanceTo(long timeUs) => Kernel.AdvanceTo(timeUs);
     public bool Enqueue(IReadOnlyList<EventSeed> seeds)
     {
@@ -279,6 +313,6 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation, IVisi
             _ = context.TryLocal(global, out var local);
             return Definition.Name(local);
         }).ToArray();
-    public void Complete(IPartitionContext context, ServiceJob job) => throw new NotSupportedException();
+    public void Complete(IPartitionContext context, ServiceJob job) => stationCommands?.Complete(context, job);
     public void Receive(IPartitionContext context, Mail mail) => throw new NotSupportedException();
 }

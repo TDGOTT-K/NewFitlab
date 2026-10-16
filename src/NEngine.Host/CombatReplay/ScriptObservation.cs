@@ -1,10 +1,13 @@
 using System.Collections.ObjectModel;
+using System.Text.Json.Serialization;
 using NEngine.Rules.Eve.Combat;
 
 namespace NEngine.Host.CombatReplay;
 
 internal sealed record ScriptSnapshot(int Time, string Owner,
-    IReadOnlyList<IReadOnlyDictionary<string, object?>> Ships, object Events);
+    IReadOnlyList<IReadOnlyDictionary<string, object?>> Ships, object Events,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    IReadOnlyList<IReadOnlyDictionary<string, object?>>? Stations = null);
 
 /// <summary>The only script projection. Debug replay frames and manifest metadata never cross this boundary.</summary>
 internal sealed class ScriptObservation(ReplayProjection projection, ReplayWorld world)
@@ -77,7 +80,11 @@ internal sealed class ScriptObservation(ReplayProjection projection, ReplayWorld
             && (e.SourceId is null || ids.Contains(e.SourceId)) && (e.TargetId is null || ids.Contains(e.TargetId))
             && (e.Kind == "destroyed" || own.Any(s => s.Id == e.SourceId)))
             .Select(e => new { e.TimeUs, e.Kind, e.SourceId, e.TargetId }).ToArray();
-        return new(frame.Tick, owner, Array.AsReadOnly(ships), Array.AsReadOnly(events));
+        IReadOnlyList<IReadOnlyDictionary<string, object?>>? stations = world.HasStation
+            ? [new Dictionary<string, object?> { ["id"] = world.StationName,
+                ["name"] = world.StationName, ["kind"] = "station", ["state"] = "alive" }]
+            : null;
+        return new(frame.Tick, owner, Array.AsReadOnly(ships), Array.AsReadOnly(events), stations);
     }
 
     private static object Vector(IReadOnlyList<double> p) => new { x = p[0], y = p[1], z = p[2] };

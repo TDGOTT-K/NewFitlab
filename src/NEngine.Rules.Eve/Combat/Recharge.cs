@@ -25,11 +25,12 @@ public enum EveModule
     Web = 16,
     Painter = 17,
     RemoteCapacitor = 18,
+    Station = 19,
 }
 
 public static class EveModules
 {
-    public const int Count = 19;
+    public const int Count = 20;
     public static ModuleId Id(EveModule module) => new((int)module);
 }
 

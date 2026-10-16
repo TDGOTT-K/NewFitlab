@@ -147,31 +147,37 @@ public static partial class CombatAdmission
             new TargetingFactory(combat), new TurretFactory(combat), new RepairFactory(combat),
             new FittedFactory(combat),
         };
-        if (input.Station is not null) factories.Add(new StationFactory(combat));
+        var stationModules = input.Station is not null;
         // Kernel module identities form a dense prefix; later families require the earlier factories.
         if (projectiles != 0 || combat.HasDrones || neutralizers || nos || injection
-            || ecm || damp || disruption || warp || web || painter || remoteCapacitor)
+            || ecm || damp || disruption || warp || web || painter || remoteCapacitor || stationModules)
             factories.Add(new MissileFactory(combat));
         if (combat.HasDrones || neutralizers || nos || injection || ecm || damp || disruption || warp || web
-            || painter || remoteCapacitor)
+            || painter || remoteCapacitor || stationModules)
             factories.Add(new DroneFactory(combat));
         if (neutralizers && !(nos || injection || ecm || damp || disruption || warp || web || painter
             || remoteCapacitor)) factories.Add(new NeutralizerFactory(combat));
-        if (nos || injection || ecm || damp || disruption || warp || web || painter || remoteCapacitor)
+        if (nos || injection || ecm || damp || disruption || warp || web || painter || remoteCapacitor
+            || stationModules)
         {
             factories.Add(new NeutralizerFactory(combat));
             factories.Add(new NosFactory(combat));
         }
-        if (injection || ecm || damp || disruption || warp || web || painter || remoteCapacitor)
+        if (injection || ecm || damp || disruption || warp || web || painter || remoteCapacitor || stationModules)
             factories.Add(new InjectionFactory(combat));
-        if (ecm || damp || disruption || warp || web || painter || remoteCapacitor)
+        if (ecm || damp || disruption || warp || web || painter || remoteCapacitor || stationModules)
             factories.Add(new EcmFactory(combat));
-        if (damp || disruption || warp || web || painter || remoteCapacitor) factories.Add(new DampFactory(combat));
-        if (disruption || warp || web || painter || remoteCapacitor) factories.Add(new DisruptionFactory(combat));
-        if (warp || web || painter || remoteCapacitor) factories.Add(new WarpFactory(combat));
-        if (web || painter || remoteCapacitor) factories.Add(new WebFactory(combat));
-        if (painter || remoteCapacitor) factories.Add(new PainterFactory(combat));
-        if (remoteCapacitor) factories.Add(new RemoteCapacitorFactory(combat));
+        if (damp || disruption || warp || web || painter || remoteCapacitor || stationModules)
+            factories.Add(new DampFactory(combat));
+        if (disruption || warp || web || painter || remoteCapacitor || stationModules)
+            factories.Add(new DisruptionFactory(combat));
+        if (warp || web || painter || remoteCapacitor || stationModules)
+            factories.Add(new WarpFactory(combat));
+        if (web || painter || remoteCapacitor || stationModules)
+            factories.Add(new WebFactory(combat));
+        if (painter || remoteCapacitor || stationModules) factories.Add(new PainterFactory(combat));
+        if (remoteCapacitor || stationModules) factories.Add(new RemoteCapacitorFactory(combat));
+        if (stationModules) factories.Add(new StationFactory(combat));
         // Each module has at most two pending queue events (activation plus reload or completion), plus one
         // damage batch per boundary; every boundary handles at most a few events per module.
         var capacity = combat.EntityCount + (int)projectiles;
