@@ -42,7 +42,6 @@ public sealed partial class CombatReplaySession
     public ReplayInitialState InitialState { get; }
     public JsonElement ReplayHeader => replayHeader;
     private JsonElement replayHeader;
-
     private sealed record PendingReplacement(string Owner, string BundleHash, long Reserved);
     // Benchmark observer only; timings never enter frames, hashes, recording or quota accounting.
     internal Action<double, double>? MeasureTick { get; set; }
