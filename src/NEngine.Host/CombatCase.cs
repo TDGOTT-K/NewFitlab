@@ -38,11 +38,13 @@ public sealed record CombatCase(int SchemaVersion, string Id, string Group, stri
         var result = JsonSerializer.Deserialize<CombatCase>(File.ReadAllText(path), JsonOptions)
             ?? throw new InvalidDataException("Missing combat scenario.");
         if (result.SchemaVersion is not
-            (1 or 2 or 3 or 4 or 5 or 6 or 7 or 8 or 9 or 10 or 11 or 12 or 13 or 14 or 15 or 16 or 17)
+            (1 or 2 or 3 or 4 or 5 or 6 or 7 or 8 or 9 or 10 or 11 or 12 or 13 or 14 or 15 or 16 or 17 or 18)
             || result.Ruleset != "eve-sde-3503375-combat-slice-v1"
             || result.Partition != 0 || result.Id != Path.GetFileNameWithoutExtension(path)
             || result.ObserveAtUs.Length == 0 || result.ObserveAtUs[0] != 0
             || (result.SchemaVersion == 2 && result.ObserveAtUs.Length != 1)
+            || (result.SchemaVersion != 18 && result.Input.NavigationCommands is not null)
+            || (result.SchemaVersion == 18 && !NavigationCombatCase.Valid(result))
             || (result.SchemaVersion == 1 && result.Input.Ships.Any(s => s.MotionEft is not null))
             || (result.SchemaVersion < 3 && result.Input.Ships.Any(s =>
                 s.Modules.Any(m => m.Kind == ModuleKind.Missile) || s.MotionThrust is not null))
@@ -145,7 +147,8 @@ public sealed record CombatCase(int SchemaVersion, string Id, string Group, stri
 
 // The wire schema excludes live CompiledFit objects; C2 carries EFT for existing motion admission.
 public sealed record CombatCaseInput(ulong Seed, CombatCaseShip[] Ships, CombatTargetCommand[]? Commands = null,
-    long? DampStopAtUs = null, CombatReloadCommand[]? ReloadCommands = null)
+    long? DampStopAtUs = null, CombatReloadCommand[]? ReloadCommands = null,
+    CombatNavigationCommand[]? NavigationCommands = null)
 {
     public CombatScenario Scenario(StaticData? data = null) =>
         new(Seed, Ships.Select(s => s.Input(data)).ToArray(), Commands, DampStopAtUs, ReloadCommands);
