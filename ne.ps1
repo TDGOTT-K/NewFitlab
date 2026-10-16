@@ -24,12 +24,36 @@ $priorMonitor=$env:NENGINE_DIAGNOSTICS_MONITOR
 $diagnosticCommands=@('ci', 'test', 'bench', 'script-bench')
 $commandFailed=$false
 $diagnosticMonitor=$null
+$storageAdmitted=$false
+$storageArguments=@()
+function Assert-RunStorage {
+  param([string]$Stage, [switch]$ReportOnly)
+  $savedExitCode=$LASTEXITCODE
+  try {
+    $mode=@()
+    if ($ReportOnly) { $mode=@('--report-only') }
+    & python "$PSScriptRoot/tools/check_storage.py" --stage $Stage @storageArguments @mode
+    if ($LASTEXITCODE -ne 0 -and !$ReportOnly) { throw "Storage preflight failed at $Stage; see capacity above." }
+  } finally { $global:LASTEXITCODE=$savedExitCode }
+}
 try {
+  if ($Command -in @('ci', 'test') -and !$Results) {
+    $Results=Join-Path $PSScriptRoot ("artifacts/tests/"+[guid]::NewGuid().ToString('N'))
+  }
+  if ($Command -in $diagnosticCommands -and $priorMonitor -ne 'disabled' -and !$env:NENGINE_DIAGNOSTICS_DIR) {
+    $env:NENGINE_DIAGNOSTICS_DIR=Join-Path $PSScriptRoot ("artifacts/diagnostics/"+[guid]::NewGuid().ToString('N'))
+  }
+  if ($Command -in ($diagnosticCommands + @('check'))) {
+    $storageArguments=@('--workspace', $PSScriptRoot, '--temporary', [IO.Path]::GetTempPath())
+    if ($Results) { $storageArguments+=@('--results', $Results) }
+    if ($Command -in $diagnosticCommands -and $priorMonitor -ne 'disabled') {
+      $storageArguments+=@('--diagnostics', $env:NENGINE_DIAGNOSTICS_DIR)
+    }
+    Assert-RunStorage 'preflight'
+    $storageAdmitted=$true
+  }
   if ($Command -in $diagnosticCommands -and $priorMonitor -ne 'disabled') {
     try {
-      if (!$env:NENGINE_DIAGNOSTICS_DIR) {
-        $env:NENGINE_DIAGNOSTICS_DIR=Join-Path $PSScriptRoot ("artifacts/diagnostics/"+[guid]::NewGuid().ToString('N'))
-      }
       $env:NENGINE_BENCHMARK_DIAGNOSTICS='1'
       if (!$priorMonitor) {
         [System.IO.Directory]::CreateDirectory($env:NENGINE_DIAGNOSTICS_DIR) | Out-Null
@@ -66,16 +90,18 @@ try {
         -p:RestoreLockedMode=true -p:UseSharedCompilation=false
     }
     'test' {
-      if (!$Results) { $Results=Join-Path $PSScriptRoot ("artifacts/tests/"+[guid]::NewGuid().ToString('N')) }
       $filter=@()
       $reportOptions=@()
       if ($Rest.Count -gt 0) { $filter=@('--filter',$Rest[0]); $reportOptions=@('--filtered') }
+      Assert-RunStorage 'before-test'
       Invoke-RuntimeDiagnostics 'test' {
         & $exe test NEngine.slnx -c Release -m:1 --nologo -v:minimal -p:RestoreLockedMode=true `
           -p:UseSharedCompilation=false --logger trx --results-directory $Results @filter @crashOptions
       }
       if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       & python tools/check_trx.py $Results @reportOptions
+      if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      Assert-RunStorage 'after-test'
     }
     'ci' {
       # Everything that does not need the local frozen oracle (projects that reference NEngineOracleDir).
@@ -83,10 +109,10 @@ try {
       if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       & python tools/catalog_golden.py
       if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      if (!$Results) { $Results=Join-Path $PSScriptRoot ("artifacts/tests/"+[guid]::NewGuid().ToString('N')) }
       $projects=([xml](Get-Content NEngine.slnx)).SelectNodes('//Project') | ForEach-Object { $_.Path } |
         Where-Object { !(Select-String -LiteralPath $_ -Pattern 'NEngineOracleDir' -Quiet) }
       foreach ($project in $projects) {
+        Assert-RunStorage "before-build:$project"
         & $exe build $project -c Release -m:1 --nologo -v:minimal -p:RestoreLockedMode=true `
           -p:UseSharedCompilation=false
         if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -94,21 +120,25 @@ try {
       # FrozenBoundaryTests reads oracle/raw sources, so it stays with the local oracle suite.
       $ciFilter='FullyQualifiedName!~FrozenBoundaryTests'
       foreach ($project in $projects | Where-Object { $_ -like 'tests/*.Tests/*' }) {
+        Assert-RunStorage "before-test:$project"
         Invoke-RuntimeDiagnostics 'ci-test' {
           & $exe test $project -c Release --no-build --nologo -v:minimal --logger trx --results-directory $Results `
             --filter $ciFilter @crashOptions
         }
         if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        & python tools/check_trx.py $Results
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        Assert-RunStorage "after-test:$project"
       }
-      & python tools/check_trx.py $Results
-      if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       & $exe tools/NEngine.DataTool/bin/Release/net10.0/NEngine.DataTool.dll `
         coverage --check data/effects-coverage.json
       if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      Assert-RunStorage 'before-static-load'
       Invoke-RuntimeDiagnostics 'static-load' {
         & $exe tools/NEngine.DataTool/bin/Release/net10.0/NEngine.DataTool.dll load-benchmark
       }
       if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      Assert-RunStorage 'after-static-load'
       & $PSCommandPath bench
       if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       & $PSCommandPath script-bench
@@ -136,6 +166,7 @@ try {
         -p:RestoreLockedMode=true -p:UseSharedCompilation=false
       if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       Write-Output "sdk=$((& $exe --version).Trim()) engine_commit=$((& git rev-parse HEAD).Trim())"
+      Assert-RunStorage 'before-combat-benchmark'
       Invoke-RuntimeDiagnostics 'combat' {
         $benchmarkStart=[System.Diagnostics.ProcessStartInfo]::new($exe)
         $benchmarkStart.UseShellExecute=$false
@@ -156,6 +187,8 @@ try {
         $global:LASTEXITCODE=$benchmarkProcess.ExitCode
         $benchmarkProcess.Dispose()
       }
+      if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      Assert-RunStorage 'after-combat-benchmark'
     }
     'check' {
       # Every case against the references; see docs/ARCHITECTURE.md section 9.
@@ -173,9 +206,12 @@ try {
       & $exe build tools/NEngine.ScriptBench -c Release -m:1 --nologo -v:minimal `
         -p:RestoreLockedMode=true -p:UseSharedCompilation=false
       if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      Assert-RunStorage 'before-script-benchmark'
       Invoke-RuntimeDiagnostics 'script' {
         & $exe tools/NEngine.ScriptBench/bin/Release/net10.0/NEngine.ScriptBench.dll @Rest
       }
+      if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      Assert-RunStorage 'after-script-benchmark'
     }
     'data' {
       if ($Rest.Count -eq 1 -and $Rest[0] -eq '--ensure') {
@@ -207,7 +243,10 @@ try {
   throw
 } finally {
   $commandExitCode=$LASTEXITCODE
-  if ($Command -in $diagnosticCommands -and ($commandFailed -or $commandExitCode -ne 0)) {
+  if ($storageArguments.Count -gt 0 -and ($commandFailed -or $commandExitCode -ne 0)) {
+    try { Assert-RunStorage 'failure' -ReportOnly } catch { Write-Warning "Storage inspection failed: $_" }
+  }
+  if ($storageAdmitted -and $Command -in $diagnosticCommands -and ($commandFailed -or $commandExitCode -ne 0)) {
     try {
       & "$PSScriptRoot/tools/ci-diagnostics.ps1" -OutputDirectory $env:NENGINE_DIAGNOSTICS_DIR
       if ($Results) {
