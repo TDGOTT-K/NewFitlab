@@ -49,6 +49,7 @@ public static class EffectCoverage
                 : effect.EffectId == 6753 ? TitanPhenomena.CoverageReason
                 : effect.EffectId == Panic.EffectId ? Panic.CoverageReason
                 : effect.EffectId == 6732 ? ArmorCommandBurst.CoverageReason
+                : effect.EffectId == MiningBurst.EffectId ? MiningBurst.CoverageReason
                 : effect.EffectId == EntosisLink.EffectId ? EntosisLink.CoverageReason
                 : effect.EffectId == InterdictionField.EffectId ? InterdictionField.CoverageReason
                 : effect.EffectId == 17
@@ -128,8 +129,6 @@ public static class EffectCoverage
             + "source charge/skill/hull modifiers are generic (6737/6777/5573)",
         6735 => "information burst receiver application is unimplemented; "
             + "source charge/skill/hull modifiers are generic (6737/6778/5575)",
-        6736 => "mining burst receiver application is unimplemented; "
-            + "source charge/skill/hull modifiers are generic (6737/6780/3744)",
         7120 => "cyno jammer service changes system behavior at runtime",
         8093 or 8364 => "clone/compression service requires a runtime service job",
         _ => null,
