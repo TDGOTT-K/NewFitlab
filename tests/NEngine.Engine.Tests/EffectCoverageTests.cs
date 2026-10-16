@@ -155,7 +155,7 @@ public sealed class EffectCoverageTests
     [InlineData(6719, EffectCoverageCategory.Runtime)] // PANIC source/recipient gameplay unimplemented
     [InlineData(6732, EffectCoverageCategory.Runtime)] // recipient application unimplemented; source values generic
     [InlineData(6733, EffectCoverageCategory.Runtime)] // shield receivers; source modifiers are generic
-    [InlineData(6734, EffectCoverageCategory.Runtime)] // skirmish receivers; source modifiers are generic
+    [InlineData(6734, EffectCoverageCategory.Handler)] // bounded own-fit subset; overall still unimplemented
     [InlineData(6735, EffectCoverageCategory.Runtime)] // information receivers; source modifiers are generic
     [InlineData(6736, EffectCoverageCategory.Runtime)] // mining receivers; source modifiers are generic
     [InlineData(6753, EffectCoverageCategory.Handler)] // local static subset only; overall still unimplemented

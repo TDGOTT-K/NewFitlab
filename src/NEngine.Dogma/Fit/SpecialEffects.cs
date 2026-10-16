@@ -28,6 +28,7 @@ public static class SpecialEffects
         [6484] = EmergencyHullEnergizer,
         [12916] = BreacherPodDamageControl,
         [4928] = ReactiveArmorInitial,
+        [6734] = SkirmishCommandBurst.SelfReception,
         [6753] = TitanPhenomena.SelfReception,
         [EntosisLink.EffectId] = EntosisLink.Apply,
         [17] = MiningDroneYield,
