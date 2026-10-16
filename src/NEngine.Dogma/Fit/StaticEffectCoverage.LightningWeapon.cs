@@ -4,9 +4,9 @@ namespace NEngine.Dogma.Fit;
 
 public static partial class StaticEffectCoverage
 {
-    // #671: a precise residual, not a no-static decision or a reference capture.
-    // Complete original SDE tables match the pinned manifest; retained handler IDs do not
-    // establish the applicable Pyfa implementation. Do not substitute sibling ChainLightning8037.
+    // Auto-decision #671 / 6226013895, ARCHITECTURE12.1(5), medium confidence.
+    // Complete pinned SDE and original reference routes, not an inventory/name inference.
+    // Source inspection is not numerical certification; do not substitute sibling ChainLightning8037.
     private static EffectCoverageStatus LightningWeaponStaticCoverage(out string reason)
     {
         reason = "SDE 3503375 lightningWeapon has no modifierInfo or expressions; "
@@ -26,18 +26,19 @@ public static partial class StaticEffectCoverage
             + "frozen legacy53ac7539 EveFitting rejects category65 hulls with EVE_SHIP_CATEGORY "
             + "and category66 modules with EVE_MODULE_CATEGORY before effect evaluation; "
             + "there is no dedicated6447 route in that frozen source; "
-            + "retained unchanged Pyfa v2.68.0 handler inventory lists Effect6447, "
-            + "but its original handler and applicable structure dispatch were unavailable "
-            + "to the permitted source audit; class presence does not establish source/own-hull "
-            + "applicability, and legacy rejection is not a no-op measurement; "
-            + "no retained35928 fitted control or new reference capture certifies numerical values; "
-            + "#671 retains unimplemented fitted-source/own-hull applicability pending applicable "
-            + "original-reference inspection, not dual-reference agreement or server-internals proof; "
-            + "ARCHITECTURE12.1 remains unchanged: a sole applicable non-known-bad implementation "
-            + "is sufficient at medium confidence, and step5 remains available when its conditions hold; "
+            + "unchanged Pyfa v2.68.0/075d5c45 Effect6447 declares active only and inherits empty "
+            + "BaseEffect.handler; native Citadel/Structure Module and canFitShipType routes admit "
+            + "these categories and hull restrictions, and Module.calculateModifiedAttributes "
+            + "dispatches the inherited handler in fitted module context when active; "
+            + "neither reference implements a6447 static transformation; the official35928 description "
+            + "describes striking multiple targets, not changing source or own-hull attributes; "
+            + "auto-decision #671 / 6226013895 applies unchanged ARCHITECTURE12.1(5): "
+            + "no additional fitted-source/own-hull static effect, medium confidence; "
+            + "legacy rejection is not a no-op measurement, and original-source inspection is not "
+            + "a collected answer; no new capture certifies numerical values or resolves6672 security context; "
             + "recipient damage/chaining, firing/targets/range/locks, activation/payment/fuel/"
-            + "cycles/cooldowns and combat admission remain outside this source-only residual; "
+            + "cycles/cooldowns and combat admission remain unimplemented outside this static classification; "
             + "no sibling effects, references, tolerances, calculation or public interfaces change";
-        return EffectCoverageStatus.Unimplemented;
+        return EffectCoverageStatus.NoStaticAttributeEffect;
     }
 }
