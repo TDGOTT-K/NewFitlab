@@ -179,6 +179,8 @@ public sealed class CycleControlTests
         var session = CombatReplaySession.Open(Shared.Data, input with { Scripts =
             new Dictionary<string, IReadOnlyDictionary<string, string>> { ["red"] = new Dictionary<string, string>
             { ["main.js"] = "module.exports.loop=()=>{const m=Game.ships.A.modules[0];"
+                + "if(Game.ships.A.deactivate('H1')!==ERR_UNSUPPORTED"
+                + "||Game.ships.A.setAutoRepeat('H1',false)!==ERR_UNSUPPORTED)throw Error('unwired');"
                 + "if(Game.time===1)m.activate('c');else m.deactivate();};" } } });
         var result = session.Step("run", 0, 5, 30000);
         Assert.Equal("activate", Assert.Single(result.Records[1].Commands).Command.Action);

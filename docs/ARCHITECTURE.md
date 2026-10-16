@@ -854,7 +854,8 @@ drain 不改变世界哈希；World/Kernel 快照已保存缓冲事实和事件�
 `deactivate` 立即确认并清除 desiredActive，已支付周期保留到结束（包括延迟维修交付），再停用。
 `setAutoRepeat` 要求布尔 enabled；false 不重启下一周期，activate 不重置这个开关。
 cycleStartUs 只在 cycling 时给出；deactivating 表示 cycling 且 desiredActive 或 autoRepeat 为 false。
-毁灭/停靠仍立即清理。#638 跟进批准的脚本槽位 API，未接入的脚本方法继续 ERR_UNSUPPORTED。
+毁灭/停靠仍立即清理。#638 跟进批准的脚本槽位 API；ship.deactivate(address) 与
+ship.setAutoRepeat(address,enabled) 在此之前明确返回 ERR_UNSUPPORTED（含组地址）。
 
 - `commands` 是这一 tick 实际提交给 World 的全部命令，按执行顺序排列。
   - 来源包括：脚本意图、`apply` 的手动命令、`ScenarioInput.commands` 里预排的命令。
