@@ -108,7 +108,7 @@ public static partial class StaticEffectCoverage {
                 + "damage output uses final attributes via existing derived statistics";
             return EffectCoverageStatus.NoStaticAttributeEffect;
         }
-        // #151: complete pinned records and reference dispatch, not inference from Target category or names.
+        if (effect.EffectId == 12174) return DotLauncherStaticCoverage(out reason);
         if (effect.EffectId == 9)
         {
             reason = "SDE 3503375 missileLaunching has no modifierInfo or attribute bindings; "
