@@ -47,6 +47,7 @@ public static class EffectCoverage
                 ? "initial static armor resistances only; runtime adaptation is not implemented"
                 : effect.EffectId == 6753 ? TitanPhenomena.CoverageReason
                 : effect.EffectId == EntosisLink.EffectId ? EntosisLink.CoverageReason
+                : effect.EffectId == InterdictionField.EffectId ? InterdictionField.CoverageReason
                 : effect.EffectId == 17
                     ? "fitted mining yield consumes drone 428 / 100 and eligible character 428 / 100; "
                         + "skill 6663 writes drone 428 instead of 77; independent 5030 reaches ore drones once; "
@@ -106,7 +107,6 @@ public static class EffectCoverage
         // #152: structure online lifecycle is distinct from static attribute transformations.
         901 => "structure online state, CPU/PG load, fuel and reinforcement require runtime structure logic",
         1022 or 1023 => "Starbase anchoring/unanchoring requires runtime spatial and structure lifecycle state",
-        3380 => "warp disruption sphere is a spatial runtime action",
         3793 => "probe launching is a runtime action",
         4921 or 6208 or 12126 => "micro jump movement is a runtime action",
         // SDE 3503375 Reaper descriptions/2428/2427 specify timed restrictions after firing.
