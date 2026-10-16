@@ -49,6 +49,7 @@ public sealed partial class ScenarioScriptTests
     [InlineData("const FIND_STRUCTURES: 4;", "", "FIND_STRUCTURES")]
     [InlineData("resupply(quantity:", "missingMethod(quantity:", "resupply")]
     [InlineData("reload(): -100;", "readonly reload: null;", "modules")]
+    [InlineData("find(type?: ShipFindType): Ship[];", "find(a: number, b: number): Ship[];", "system")]
     public async Task Drift_gate_rejects_missing_members_wrong_types_methods_and_constant_values(
         string before, string after, string field)
     {
@@ -67,6 +68,14 @@ public sealed partial class ScenarioScriptTests
                 error => error.Contains("newApi", StringComparison.Ordinal));
         }
         finally { await session.CloseAsync(); }
+    }
+
+    [Fact]
+    public void Declaration_reader_still_rejects_duplicate_non_methods()
+    {
+        var declarations = Reference("nengine.d.ts").Replace("readonly id: string;",
+            "readonly id: string;\n    readonly id: string;", StringComparison.Ordinal);
+        Assert.Throws<InvalidOperationException>(() => new ScriptApiContract(declarations));
     }
 
     [Fact]

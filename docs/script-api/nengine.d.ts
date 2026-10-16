@@ -63,16 +63,21 @@ declare global {
 
   interface System {
     readonly id: string;
-    find(type?: FindType): (Ship | Station)[];
-    overview(type?: FindType): (Ship | Station)[];
+    find(type: typeof FIND_STRUCTURES): Station[];
+    find(type?: ShipFindType): Ship[];
+    find(type: FindType): (Ship | Station)[];
+    overview(type: typeof FIND_STRUCTURES): Station[];
+    overview(type?: ShipFindType): Ship[];
+    overview(type: FindType): (Ship | Station)[];
   }
 
-  type FindType = typeof FIND_SHIPS | typeof FIND_MY_SHIPS | typeof FIND_HOSTILE_SHIPS | typeof FIND_STRUCTURES;
+  type ShipFindType = typeof FIND_SHIPS | typeof FIND_MY_SHIPS | typeof FIND_HOSTILE_SHIPS;
+  type FindType = ShipFindType | typeof FIND_STRUCTURES;
 
   interface Station {
     readonly id: string;
     readonly name: string;
-    readonly kind: string;
+    readonly kind: "station";
     readonly state: string;
     readonly my: boolean;
     readonly system: System;

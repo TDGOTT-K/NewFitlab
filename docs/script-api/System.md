@@ -9,6 +9,8 @@
 `FIND_MY_SHIPS` 为 `my`，`FIND_HOSTILE_SHIPS` 只是 `!my`，没有额外友军/中立站队含义。
 `FIND_STRUCTURES` 则返回场景已配置的空间站（`Station`），不是舰船；停靠舰船不在存活舰船查询中。
 返回新数组；可以排序数组，但元素是只读快照。查询不返回动作码；不支持的 type 当前得到空数组。
+声明按查询类型重载：默认及三个舰船常量返回 `Ship[]`，`FIND_STRUCTURES` 返回 `Station[]`；
+仅在传入尚未收窄的 `FindType` 时返回联合数组。
 
 ```js
 const enemies = Game.ships.Alpha.system.find(FIND_HOSTILE_SHIPS);

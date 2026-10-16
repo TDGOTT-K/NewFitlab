@@ -19,11 +19,11 @@
 
 ```js
 const target = Game.getObjectById(Game.ships.Alpha.memory.target);
-if (target?.state === 'alive') Game.ships.Alpha.approach(target);
+if (target?.kind === 'ship' && target.state === 'alive') Game.ships.Alpha.approach(target);
 ```
 
 `Station` 仅有 `id/name/kind/state/my/system`：`kind` 为 `station`，`state` 为 `alive`，
-`my` 为 `false`。当前不提供空间站位置、配装或动作方法；不能把它当作 Ship。
+`my` 为 `false`。用 `kind === 'ship'` 将查 ID 的结果收窄为舰船；空间站没有位置、配装或动作方法。
 
 查询不返回动作码，不访问隐藏对象。可见性目前按 owner 的己方舰船所在 grid 的并集过滤；
 没有场景 grids 时是共同默认 grid，不代表已实现传感器、隐形和完整 EVE 探测。
