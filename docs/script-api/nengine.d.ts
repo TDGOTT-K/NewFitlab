@@ -1,4 +1,4 @@
-/** NewFitlab scenario script API.  Values are snapshots and are read-only. */
+/** Current compatibility runtime, not the planned HUD API in design.md/#535. Use lib: ["ES2022"]. */
 export {};
 
 declare global {
@@ -18,6 +18,7 @@ declare global {
   let Memory: Memory;
   const RawMemory: RawMemory;
   const console: Console;
+  const performance: undefined;
 
   interface Memory {
     ships?: Record<string, Record<string, unknown>>;
@@ -61,8 +62,8 @@ declare global {
 
   interface System {
     readonly id: string;
-    find(type?: FindType): readonly Ship[];
-    overview(type?: FindType): readonly Ship[];
+    find(type?: FindType): Ship[];
+    overview(type?: FindType): Ship[];
   }
 
   type FindType = typeof FIND_SHIPS | typeof FIND_MY_SHIPS | typeof FIND_HOSTILE_SHIPS;
@@ -71,15 +72,26 @@ declare global {
     readonly x: number;
     readonly y: number;
     readonly z: number;
-    getRangeTo(target: RoomPosition | Ship): number;
-    findInRange(type: FindType, range: number): readonly Ship[];
+    getRangeTo(target: Vector3 | Ship): number;
+    findInRange(type: FindType, range: number): Ship[];
   }
 
   interface RelativeObservation {
     readonly distance: number;
     readonly transversal: number | null;
     readonly angular: number | null;
-    readonly availability?: { readonly transversal: string; readonly angular: string };
+    readonly availability: RelativeAvailability | null;
+  }
+
+  interface RelativeAvailability {
+    readonly transversal: string;
+    readonly angular: string;
+  }
+
+  interface Vector3 {
+    readonly x: number;
+    readonly y: number;
+    readonly z: number;
   }
 
   interface Maneuver {
@@ -99,7 +111,7 @@ declare global {
     readonly my: boolean;
     readonly system: System;
     readonly pos: RoomPosition;
-    readonly vel: { readonly x: number; readonly y: number; readonly z: number };
+    readonly vel: Vector3;
     readonly relative: Record<string, RelativeObservation>;
     readonly hp: readonly number[] | null;
     readonly hpPercent: readonly (number | null)[] | null;
@@ -110,13 +122,13 @@ declare global {
     readonly locks: readonly string[] | null;
     readonly locking: readonly string[] | null;
     readonly modules: readonly Module[] | null;
-    readonly heat: unknown | null;
-    readonly weaponGroups: unknown | null;
+    readonly heat: null;
+    readonly weaponGroups: null;
     readonly drones: readonly string[];
     readonly availability: Record<string, string>;
     memory: Record<string, unknown>;
-    lockTarget(target: Ship | string): 0 | -1 | -4 | -7;
-    unlockTarget(target: Ship | string): 0 | -1 | -4 | -7;
+    lockTarget(target: Ship | string): 0 | -1 | -4 | -7 | -100;
+    unlockTarget(target: Ship | string): 0 | -1 | -4 | -7 | -100;
     approach(target: Ship | string): 0 | -1 | -4 | -7 | -100;
     stop(): 0 | -1 | -4 | -100;
     orbit(target: Ship | string, range: number): 0 | -1 | -4 | -7 | -10 | -100;

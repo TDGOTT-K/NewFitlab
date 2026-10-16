@@ -1,43 +1,82 @@
-# Ship
+# Ship（当前兼容对象）
 
-`Ship` 是一个 tick 内的舰船观察对象。快照字段只读；动作方法登记意图，下一 tick 才能
-观察到执行结果。`ship.memory` 仅对己方舰船可写。
+从 `Game.ships[name]` 取得自己的存活舰船；从查询或 `getObjectById` 还可以取得敌船与
+可见子实体。这些对象共用当前兼容形状，但 `kind !== 'ship'` 的实体命令返回 `ERR_UNSUPPORTED`。
+动作登记意图，快照不变；只有 `memory` 是持久数据入口。
 
-## 常用属性
+## 观察字段
 
-`id`、`name`、`owner`、`typeId`、`state`、`pos`、`vel`、`system`、`relative`、`drones` 和
-`availability` 始终按可见性投影。`hp`、`cap`、`modules`、`locks`、`locking`、
-`signatureRadius` 等敌方私有字段为 `null`，原因可在 `availability` 查看。己方的
-`hpPercent` 是 `[shield, armor, hull]` 百分比；已锁定目标也可能得到该百分比。
+| 字段 | 类型/单位 | 当前含义 |
+| --- | --- | --- |
+| `id`, `name`, `owner`, `typeId` | 字符串、字符串、字符串、整数 | 稳定 ID、场景名称、team/owner ID、SDE 类型。 |
+| `my`, `kind`, `state` | 布尔、字符串、字符串 | 是否我的对象、实体种类、`alive`/`destroyed` 等状态。 |
+| `system`, `pos`, `vel` | System、位置 m、速度向量 m/s | 当前星系和三维几何。 |
+| `relative[ownShipId]` | `{distance, transversal, angular, availability}` | 相对指定己方船的 m、m/s、rad/s；零距离时角速度/横向速度为 `null`。 |
+| `hp`, `hpPercent` | `[shield, armor, hull]` 或 `null` | HP 精确值只给己方；百分比 0..100 给己方或已被己方完成锁定的目标，无法计算的层为 `null`。 |
+| `cap`, `signatureRadius` | GJ、m 或 `null` | 当前电容和签名，仅己方。容量可从 `attributes.capacitor` 读。 |
+| `attributes` | 数值/`null` 的键表或 `null` | 己方已编译属性，包括防御容量、电容、速度、锁定距离等；不是整个 SDE。 |
+| `maneuver` | `{action, target, range}` 或 `null` | 己方当前机动；`range` 为米，目标不可见时 ID 清为 `null`。 |
+| `locks`, `locking` | ID 数组或 `null` | 己方已完成/正在获取的可见目标；当前未提供开始/完成时间或活动目标。 |
+| `modules` | Module 数组或 `null` | 己方拟合模块；这是待迁移的兼容数组，不是 HUD 槽表。 |
+| `drones` | ID 数组 | 此对象拥有且当前可见的无人机；并非已实现无人机组 API。 |
+| `heat`, `weaponGroups` | `null` | 当前未接通。 |
+| `availability` | 原因键表 | `notObserved` 是无观察权限，`unsupported` 是机制/投影不支持；不可用不是 0。 |
+| `index` | 整数 | 当前观察的兼容排序字段，不是稳定身份，不能作为模块或舰船地址。 |
+
+快照由 owner 可见集合过滤，敌方私有字段为 `null`；不能通过位置 helper 取得不可见实体。
+
+## `memory: Record<string, unknown>`
+
+`Memory.ships[name]` 的快捷入口，首次访问会触发 JSON 解析并懒创建对象。船死亡或名称复用
+不会清理它，脚本自行清理。当前兼容对象也安装了此 getter；它只映射**本 owner 的 Memory**，
+不是访问对手内存的渠道。请只在己方船使用；批准设计要求仅己方可控对象提供快捷入口。
+
+```js
+ship.memory.lastTick = Game.time;
+```
 
 ## 锁定
 
-### `lockTarget(target: Ship | string): number` / `unlockTarget(target: Ship | string): number`
+两方法签名是 `(target: Ship | string): number`，返回 `OK`、`ERR_NOT_OWNER`、
+`ERR_UNSUPPORTED`（非船实体）、`ERR_INVALID_TARGET` 或 `ERR_BUSY`。
+目标必须在当前观察中、存活且不是自身。`OK` 是本地登记，不保证锁定已完成或机制最终接受。
+当前锁定容量/并发获取限制是引擎实现边界，不是永久 EVE 规则。
 
-`target` 可传 `Ship` 或稳定 `id` 字符串。返回 `OK`、`ERR_NOT_OWNER`、`ERR_BUSY` 或
-`ERR_INVALID_TARGET`。锁定和解锁都是意图；`locks` 和 `locking` 在后续快照中反映结果。
-
-```js
-const enemy = Game.ships.Alpha.system.find(FIND_HOSTILE_SHIPS)[0];
-if (enemy) ship.lockTarget(enemy);
-```
+| 方法 | 行为 | 示例 |
+| --- | --- | --- |
+| `lockTarget(target)` | 请求/保持该目标锁定。 | `ship.lockTarget(enemy)` |
+| `unlockTarget(target)` | 解锁或取消该目标的获取。 | `ship.unlockTarget(enemy.id)` |
 
 ## 机动
 
-| 方法 | 参数 | 说明与返回码 |
+`target` 为 `Ship | string`，`range` 为有限正数（米）。支持的动作返回
+`OK`、`ERR_NOT_OWNER`、`ERR_UNSUPPORTED`（非船实体）、`ERR_BUSY`；有目标的方法还会返回
+`ERR_INVALID_TARGET`，有范围的方法还会返回 `ERR_INVALID_ARGS`。
+当前兼容 `orbit`/`keepAtRange` 先检查范围，再检查权限；不要把它当作批准设计的错误优先级。
+
+| 签名 | 当前行为 | 示例 |
 | --- | --- | --- |
-| `approach(target: Ship \| string): number` | 目标 | 接近目标；返回 `OK`、`ERR_NOT_OWNER`、`ERR_BUSY`、`ERR_INVALID_TARGET` 或 `ERR_UNSUPPORTED`。 |
-| `stop(): number` | 无 | 停止推进；不会立即改写速度。返回 `OK`、`ERR_NOT_OWNER`、`ERR_BUSY` 或 `ERR_UNSUPPORTED`。 |
-| `orbit(target: Ship \| string, range: number): number` | 目标、米 | 非有限或非正范围为 `ERR_INVALID_ARGS`；未接通机制时为 `ERR_UNSUPPORTED`。 |
-| `keepAtRange(target: Ship \| string, range: number): number` | 目标、米 | 保持距离；错误集同 `orbit`。 |
-| `keepRange(target: Ship \| string, range: number): number` | 目标、米 | `keepAtRange` 的兼容别名。 |
-| `alignTo(target: Ship \| string): number` | 目标 | 朝向目标；未接通机制时为 `ERR_UNSUPPORTED`。 |
-| `warp(target?: Ship \| string): -100` | 可选目标 | 已注入但当前始终返回 `ERR_UNSUPPORTED`。 |
-| `dock(target?: Ship \| string): -100` | 可选目标 | 已注入但当前始终返回 `ERR_UNSUPPORTED`。 |
-| `undock(): -100` | 无 | 已注入但当前始终返回 `ERR_UNSUPPORTED`。 |
+| `approach(target): number` | 持续接近。 | `ship.approach(enemy)` |
+| `orbit(target, range): number` | 已接通持续环绕。 | `ship.orbit(enemy, 1000)` |
+| `keepAtRange(target, range): number` | 已接通保持距离。 | `ship.keepAtRange(enemy, 5000)` |
+| `keepRange(target, range): number` | 兼容别名，将随 HUD API 迁移。 | `ship.keepRange(enemy, 5000)` |
+| `alignTo(target): number` | 已接通朝向目标。 | `ship.alignTo(enemy)` |
+| `stop(): number` | 停止推进，不瞬时清零速度。 | `ship.stop()` |
+| `warp(target?: Ship \| string): -100` | 当前始终 `ERR_UNSUPPORTED`。 | `ship.warp(enemy)` |
+| `dock(target?: Ship \| string): -100` | 当前始终 `ERR_UNSUPPORTED`。 | `ship.dock(stationId)` |
+| `undock(): -100` | 当前始终 `ERR_UNSUPPORTED`。 | `ship.undock()` |
 
-## 其他
+## 批准但尚未注入的 #535 HUD API
 
-`modules` 是当前拟合模块数组；模块入口见 [Module](Module.md)。`drones` 只提供可见无人机
-ID，运行期无人机命令尚未注入。活动目标、自动重复、过载开关和武器组 API 按批准设计保留，
-待机制接通后再加入脚本表面。
+[批准设计](design.md) 是未来命名/语义依据，不把不存在的方法谎称为可调用 stub：
+
+| 设计入口 | 当前兼容入口/状态 |
+| --- | --- |
+| `ship.modules.H1`、`ship.activate('H1', target?)`、`ship.deactivate('H1')` | 当前仍为模块数组和 [Module 方法](Module.md)，不能直接使用新入口。 |
+| `setActiveTarget(target \| null)`、省略目标时读取活动目标 | 未注入；当前模块激活必须显式传入目标（需要目标时）。 |
+| `setAutoRepeat(address, bool)`、`setOverload(address, bool)`、`reload(address, chargeType)` | 舰船级入口未注入；模块兼容 stub 见 Module。 |
+| `warpTo(target, distance=0)` | 未注入；不能把 `warp` stub 当作已完成迁移。 |
+| 武器组、无人机组的 `launch/engage/returnToBay/returnAndOrbit` | 未注入；没有以组为单位的脚本命令。 |
+| `ship.overview`、`Game.overview({from,...})`、扩展 `system.find` | 未注入；当前查询签名见 [System](System.md)。 |
+
+迁移时同步更新本页、示例和 `.d.ts`；不在 #536 中改动游戏机制或 API wiring。

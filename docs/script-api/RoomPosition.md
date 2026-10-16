@@ -1,16 +1,24 @@
 # RoomPosition 等价物
 
-NewFitlab 使用连续三维米制坐标，而不是 Screeps 的房间格子。`x`、`y`、`z` 是只读米数。
+脚本的 `ship.pos` 是冻结的连续三维位置对象，`x/y/z: number` 单位为米。
+`RoomPosition` 仅是声明类型，不是注入的构造器，不能 `new RoomPosition()`。
 
-### `getRangeTo(target)`
+## `getRangeTo(target: Vector3 | Ship): number`
 
-返回当前位置到 `RoomPosition` 或 `Ship` 的欧氏距离（米）。
+返回三维欧氏中心距（米），不是船体表面距。`Vector3` 为 `{x,y,z}`；传 `Ship` 时读取其 `pos`。
+只计算已知几何，不是查找 ID 的 API，也不验证目标是否在动作范围内；无效输入可能抛异常。
+不返回动作错误码。
 
-### `findInRange(type, range)`
+```js
+const distance = ship.pos.getRangeTo({x: 1000, y: 0, z: 0});
+```
 
-按 `System.find(type)` 的可见性过滤，并返回距离不超过 `range` 米的舰船。
+## `findInRange(type: FindType, range: number): Ship[]`
+
+从该船 `system.find(type)` 的可见集合筛选中心距 `<= range` 米的对象。
+查询可能包含自身，不会暴露隐藏实体；不返回动作码，负范围返回空数组。
 
 ```js
 const nearby = ship.pos.findInRange(FIND_HOSTILE_SHIPS, 10_000);
-const distance = ship.pos.getRangeTo(nearby[0]);
+for (const other of nearby) console.log(other.name, ship.pos.getRangeTo(other));
 ```
