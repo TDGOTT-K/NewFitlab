@@ -29,6 +29,7 @@ public static class SpecialEffects
         [12916] = BreacherPodDamageControl,
         [4928] = ReactiveArmorInitial,
         [6753] = TitanPhenomena.SelfReception,
+        [6735] = InformationBurst.SelfReception,
         [EntosisLink.EffectId] = EntosisLink.Apply,
         [17] = MiningDroneYield,
         // Skills that boost what requires them. The skill's bonus attribute is already multiplied by skillLevel
