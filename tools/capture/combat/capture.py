@@ -41,6 +41,8 @@ def main():
     parser.add_argument("--data", type=Path)
     parser.add_argument("--validate", action="store_true")
     parser.add_argument("--case", action="append", help="Capture only these scenario ids; repeatable")
+    parser.add_argument("--drone-commands", action="store_true",
+                        help="Opt in to the pending schema-19 runtime drone evidence batch")
     args = parser.parse_args()
     args.cli, args.commit = None, legacy.FROZEN_COMMIT
     args.data = args.data or args.legacy_root / "artifacts/sde-mutation-index-002"
@@ -60,7 +62,8 @@ def main():
     manifest = legacy.read(args.data / "manifest.json")
     if manifest["source"]["buildNumber"] != 3503375:
         raise ValueError("Expected pinned SDE 3503375")
-    configs = legacy.read(Path(__file__).with_name("scenarios.json"))
+    config_name = "drone_scenarios.json" if args.drone_commands else "scenarios.json"
+    configs = legacy.read(Path(__file__).with_name(config_name))
     if args.case and set(args.case) - {c["id"] for c in configs}:
         raise ValueError("Unknown combat case")
     for config in configs:
@@ -86,7 +89,8 @@ def main():
                                  "velocity": pilot.get("velocity", {"x": 0, "y": 0, "z": 0}),
                                  "lockDurationSeconds": 1,
                                  "shieldFraction": pilot["shield"], "armorFraction": pilot["armor"],
-                                 "hullFraction": 1, "capacitorFraction": pilot.get("capacitor", 1),
+                                 "hullFraction": pilot.get("hull", 1),
+                                 "capacitorFraction": pilot.get("capacitor", 1),
                                  "supplies": {m["id"]: pilot.get("supply", {
                                      "loaded": 100, "reserve": 0, "automaticReload": False})
                                               for m in fit["items"] if m.get("chargeTypeId") is not None}})
@@ -105,6 +109,11 @@ def main():
         legacy.save(request_path, request)
         setup = {"locks": config["locks"], "observeAtUs": times}
         version = config.get("schemaVersion", 1)
+        if version == 19:
+            setup["schemaVersion"] = version
+            setup["droneFits"] = {p["id"]: p["eft"] for p in config["pilots"] if "droneExperiment" in p}
+            setup["droneGroups"] = config["droneGroups"]
+            setup["droneCommands"] = config["droneCommands"]
         if version == 18:
             setup["schemaVersion"] = version
             setup["motionFits"] = {p["id"]: p["eft"] for p in config["pilots"]}

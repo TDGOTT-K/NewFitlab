@@ -1,0 +1,124 @@
+[
+  {
+    "id": "combat-drone-runtime-orders", "group": "C4 runtime drone orders", "schemaVersion": 19,
+    "observeAtUs": [0, 1000000, 2000000, 4000000, 8000000, 12000000, 16000000, 20000000,
+      21000000, 24000000, 30000000, 39000000, 40000000, 41000000, 42000000, 48000000, 60000000],
+    "locks": { "alpha": ["zeta", "eta"], "zeta": [], "eta": [] },
+    "droneGroups": [{ "ship": "alpha", "path": "drone:0", "members": ["eft-2-0", "eft-2-1"] }],
+    "droneCommands": [
+      { "id": "launch", "timeUs": 1000000, "ship": "alpha", "group": "drone:0", "kind": "launch" },
+      { "id": "engage", "timeUs": 2000000, "ship": "alpha", "group": "drone:0", "kind": "engage", "target": "zeta" },
+      { "id": "retarget", "timeUs": 12000000, "ship": "alpha", "group": "drone:0", "kind": "engage", "target": "eta" },
+      { "id": "recall", "timeUs": 20000000, "ship": "alpha", "group": "drone:0", "kind": "returnToBay" },
+      { "id": "relaunch", "timeUs": 40000000, "ship": "alpha", "group": "drone:0", "kind": "launch" },
+      { "id": "reengage", "timeUs": 42000000, "ship": "alpha", "group": "drone:0", "kind": "engage", "target": "zeta" }
+    ],
+    "pilots": [
+      { "id": "alpha", "x": 0, "shield": 1, "armor": 1,
+        "eft": "[Tristan, runtime orders]\nHobgoblin II x2\n",
+        "droneExperiment": { "policy": "scripted-two-speed-live-carrier-v2", "lockDurationSeconds": 1,
+          "acquisitionRangeMeters": 60000, "dockRangeMeters": 100, "dockRelativeSpeedMetersPerSecond": 100 } },
+      { "id": "zeta", "x": 6000, "shield": 1, "armor": 1, "eft": "[Rifter, original target]\n" },
+      { "id": "eta", "x": -6000, "shield": 1, "armor": 1, "eft": "[Rifter, changed target]\n" }
+    ]
+  },
+  {
+    "id": "combat-drone-runtime-rejections", "group": "C4 runtime drone failures", "schemaVersion": 19,
+    "observeAtUs": [0, 1000000, 2000000, 3000000, 4000000, 5000000, 6000000, 7000000,
+      11000000, 12000000, 13000000, 20000000, 30000000],
+    "locks": { "alpha": ["zeta", "far"], "zeta": [], "unlocked": [], "far": [] },
+    "droneGroups": [{ "ship": "alpha", "path": "drone:0", "members": ["eft-2-0"] }],
+    "droneCommands": [
+      { "id": "bay-engage", "timeUs": 1000000, "ship": "alpha", "group": "drone:0", "kind": "engage", "target": "zeta" },
+      { "id": "launch", "timeUs": 2000000, "ship": "alpha", "group": "drone:0", "kind": "launch" },
+      { "id": "duplicate-launch", "timeUs": 3000000, "ship": "alpha", "group": "drone:0", "kind": "launch" },
+      { "id": "no-lock", "timeUs": 4000000, "ship": "alpha", "group": "drone:0", "kind": "engage", "target": "unlocked" },
+      { "id": "too-far", "timeUs": 5000000, "ship": "alpha", "group": "drone:0", "kind": "engage", "target": "far" },
+      { "id": "missing", "timeUs": 6000000, "ship": "alpha", "group": "drone:0", "kind": "engage", "target": "absent" },
+      { "id": "engage", "timeUs": 7000000, "ship": "alpha", "group": "drone:0", "kind": "engage", "target": "zeta" },
+      { "id": "recall", "timeUs": 12000000, "ship": "alpha", "group": "drone:0", "kind": "returnToBay" },
+      { "id": "returning-engage", "timeUs": 13000000, "ship": "alpha", "group": "drone:0", "kind": "engage", "target": "zeta" }
+    ],
+    "pilots": [
+      { "id": "alpha", "x": 0, "shield": 1, "armor": 1,
+        "eft": "[Dominix, runtime failures]\nHobgoblin II x1\n",
+        "droneExperiment": { "policy": "scripted-two-speed-live-carrier-v2", "lockDurationSeconds": 1,
+          "acquisitionRangeMeters": 60000, "dockRangeMeters": 100, "dockRelativeSpeedMetersPerSecond": 100 } },
+      { "id": "zeta", "x": 6000, "shield": 1, "armor": 1, "eft": "[Rifter, valid target]\n" },
+      { "id": "unlocked", "x": 6500, "shield": 1, "armor": 1, "eft": "[Rifter, unlocked target]\n" },
+      { "id": "far", "x": 70000, "shield": 1, "armor": 1, "eft": "[Rifter, far target]\n" }
+    ]
+  },
+  {
+    "id": "combat-drone-runtime-count", "group": "C4 runtime drone count", "schemaVersion": 19,
+    "observeAtUs": [0, 1000000, 2000000, 3000000, 4000000, 5000000, 6000000,
+      10000000, 14000000, 15000000, 16000000, 20000000],
+    "locks": { "alpha": ["zeta"], "zeta": [] },
+    "droneGroups": [
+      { "ship": "alpha", "path": "drone:0", "members": ["eft-2-0", "eft-2-1", "eft-2-2", "eft-2-3", "eft-2-4"] },
+      { "ship": "alpha", "path": "drone:1", "members": ["eft-3-0"] }
+    ],
+    "droneCommands": [
+      { "id": "launch-five", "timeUs": 1000000, "ship": "alpha", "group": "drone:0", "kind": "launch" },
+      { "id": "count-full", "timeUs": 2000000, "ship": "alpha", "group": "drone:1", "kind": "launch" },
+      { "id": "engage", "timeUs": 3000000, "ship": "alpha", "group": "drone:0", "kind": "engage", "target": "zeta" },
+      { "id": "recall", "timeUs": 5000000, "ship": "alpha", "group": "drone:0", "kind": "returnToBay" },
+      { "id": "return-count-full", "timeUs": 6000000, "ship": "alpha", "group": "drone:1", "kind": "launch" },
+      { "id": "freed-count", "timeUs": 15000000, "ship": "alpha", "group": "drone:1", "kind": "launch" }
+    ],
+    "pilots": [
+      { "id": "alpha", "x": 0, "shield": 1, "armor": 1,
+        "eft": "[Dominix, runtime count]\nHobgoblin II x5\nWarrior II x1\n",
+        "droneExperiment": { "policy": "scripted-two-speed-live-carrier-v2", "lockDurationSeconds": 1,
+          "acquisitionRangeMeters": 60000, "dockRangeMeters": 100, "dockRelativeSpeedMetersPerSecond": 100 } },
+      { "id": "zeta", "x": 12000, "shield": 1, "armor": 1, "eft": "[Rifter, count target]\n" }
+    ]
+  },
+  {
+    "id": "combat-drone-runtime-bandwidth", "group": "C4 runtime drone bandwidth", "schemaVersion": 19,
+    "observeAtUs": [0, 1000000, 2000000, 3000000, 7000000, 8000000, 9000000,
+      15000000, 19000000, 20000000, 21000000, 30000000],
+    "locks": { "alpha": ["zeta"], "zeta": [] },
+    "droneGroups": [
+      { "ship": "alpha", "path": "drone:0", "members": ["eft-2-0", "eft-2-1", "eft-2-2"] },
+      { "ship": "alpha", "path": "drone:1", "members": ["eft-3-0"] }
+    ],
+    "droneCommands": [
+      { "id": "launch-thirty", "timeUs": 1000000, "ship": "alpha", "group": "drone:0", "kind": "launch" },
+      { "id": "bandwidth-full", "timeUs": 2000000, "ship": "alpha", "group": "drone:1", "kind": "launch" },
+      { "id": "engage", "timeUs": 3000000, "ship": "alpha", "group": "drone:0", "kind": "engage", "target": "zeta" },
+      { "id": "recall", "timeUs": 8000000, "ship": "alpha", "group": "drone:0", "kind": "returnToBay" },
+      { "id": "return-bandwidth-full", "timeUs": 9000000, "ship": "alpha", "group": "drone:1", "kind": "launch" },
+      { "id": "freed-bandwidth", "timeUs": 20000000, "ship": "alpha", "group": "drone:1", "kind": "launch" }
+    ],
+    "pilots": [
+      { "id": "alpha", "x": 0, "shield": 1, "armor": 1,
+        "eft": "[Arbitrator, runtime bandwidth]\nHammerhead II x3\nOgre II x1\n",
+        "droneExperiment": { "policy": "scripted-two-speed-live-carrier-v2", "lockDurationSeconds": 1,
+          "acquisitionRangeMeters": 60000, "dockRangeMeters": 100, "dockRelativeSpeedMetersPerSecond": 100 } },
+      { "id": "zeta", "x": 6000, "shield": 1, "armor": 1, "eft": "[Rifter, bandwidth target]\n" }
+    ]
+  },
+  {
+    "id": "combat-drone-runtime-target-loss", "group": "C4 runtime drone target loss", "schemaVersion": 19,
+    "observeAtUs": [0, 1000000, 2000000, 3000000, 4000000, 5000000, 6000000,
+      8000000, 10000000, 12000000, 16000000, 20000000],
+    "locks": { "alpha": ["zeta", "eta"], "zeta": [], "eta": [] },
+    "droneGroups": [{ "ship": "alpha", "path": "drone:0", "members": ["eft-2-0"] }],
+    "droneCommands": [
+      { "id": "launch", "timeUs": 1000000, "ship": "alpha", "group": "drone:0", "kind": "launch" },
+      { "id": "engage", "timeUs": 2000000, "ship": "alpha", "group": "drone:0", "kind": "engage", "target": "zeta" },
+      { "id": "dead-target", "timeUs": 12000000, "ship": "alpha", "group": "drone:0", "kind": "engage", "target": "zeta" },
+      { "id": "survivor", "timeUs": 16000000, "ship": "alpha", "group": "drone:0", "kind": "engage", "target": "eta" }
+    ],
+    "pilots": [
+      { "id": "alpha", "x": 0, "shield": 1, "armor": 1,
+        "eft": "[Tristan, runtime target loss]\nHobgoblin II x1\n",
+        "droneExperiment": { "policy": "scripted-two-speed-live-carrier-v2", "lockDurationSeconds": 1,
+          "acquisitionRangeMeters": 60000, "dockRangeMeters": 100, "dockRelativeSpeedMetersPerSecond": 100 } },
+      { "id": "zeta", "x": 6000, "shield": 0, "armor": 0, "hull": 0.001,
+        "eft": "[Rifter, damaged target]\n" },
+      { "id": "eta", "x": 6500, "shield": 1, "armor": 1, "eft": "[Rifter, surviving target]\n" }
+    ]
+  }
+]
