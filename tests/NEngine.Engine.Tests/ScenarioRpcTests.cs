@@ -19,6 +19,35 @@ public sealed class ScenarioRpcTests
     private static void Error(JsonNode reply, int code)
     { Assert.Null(reply["result"]); Assert.Equal(code, reply["error"]!["code"]!.GetValue<int>()); }
 
+    [Theory]
+    [InlineData(true, true)]
+    [InlineData(true, false)]
+    [InlineData(false, true)]
+    public async Task Station_and_neutralizer_families_open_and_step_over_stdio(bool neutralizer, bool station)
+    {
+        var input = Input;
+        var modules = JsonNode.Parse("""
+            [{"rack":"high","index":0,"typeId":2889,"state":"online","chargeTypeId":185}]
+            """)!.AsArray();
+        if (neutralizer) modules.Add(JsonNode.Parse("""
+            {"rack":"high","index":1,"typeId":13003,"state":"online"}
+            """));
+        input["ships"]![0]!["fit"]!["modules"] = modules;
+        if (station) input["stations"] = JsonNode.Parse("""
+            [{"id":"jita","serviceDurationUs":5000000,"chargeTypeId":185,"initialQuantity":10}]
+            """);
+        await using var client = new ScenarioStdioClient();
+        var sessionId = Session(await client.Query("scenario.open", input));
+        if (station) Result(await client.Query("scenario.apply", new { sessionId, opId = Op(), expectedRevision = 0,
+            owner = "red", commands = new[] { new ReplayCommand("r1", "dock", Target: "jita") } }));
+        var stepped = Result(await client.Query("scenario.step", new { sessionId, opId = Op(),
+            expectedRevision = station ? 1 : 0, ticks = 7, budgetMs = 30000 }));
+        var frames = stepped["frames"]!.AsArray();
+        Assert.Equal(7, frames.Count);
+        if (station) Assert.Equal("docked", frames[^1]!["stations"]![0]!["ships"]!["r1"]!.GetValue<string>());
+        Result(await client.Query("scenario.close", new { sessionId }));
+    }
+
     public static IEnumerable<object[]> OpeningInputs => new[] { "offline", "online", "active", "overload" }
         .SelectMany(state => new[] { false, true }.SelectMany(explicitSetup =>
             new[] { false, true }.Select(inProcess => new object[] { state, explicitSetup, inProcess })));

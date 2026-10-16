@@ -1,3 +1,4 @@
+using System.Text;
 using System.Text.Json;
 using NEngine.Host.CombatReplay;
 using NEngine.Rules.Eve.Combat;
@@ -108,6 +109,7 @@ public sealed class CombatReplayBoundaryTests
                 + "setup.setModuleState('killer','high:0','active');setup.setModuleState('observer','med:0','active');"
                 + "setup.setModuleState('victim','low:0','active');setup.setModuleState('victim','med:0','active');");
         var session = CombatReplaySession.Open(Shared.Data, input);
+        Assert.Contains("\"kind\":\"destroyed\"", Encoding.UTF8.GetString(ReplayJson.Bytes(session.Observe("a"))));
         var result = session.Step("all", 0, 10, 30000);
         Assert.Equal("destroyed", result.Frames.Last().Entities.Single(e => e.Id == "victim").State);
         Assert.Empty(result.Frames.Last().ActiveEffects);
@@ -140,7 +142,7 @@ public sealed class CombatReplayBoundaryTests
     }
 
     [Fact]
-    public void Station_admission_rejects_unfitted_or_over_capacity_ammunition()
+    public void Station_admission_rejects_unfitted_or_over_capacity_ammunition_and_ambiguous_ids()
     {
         var fit = CombatReplaySessionTests.Fit("[Rifter, station]\nExpanded Cargohold II\n\n\n"
             + "200mm AutoCannon II, EMP S");
@@ -152,6 +154,9 @@ public sealed class CombatReplayBoundaryTests
         var overCapacity = input with { Stations = [new("jita", 5_000_000, 185, long.MaxValue)] };
         Assert.Equal("INVALID_INPUT", Assert.Throws<ScenarioFault>(() =>
             CombatReplaySession.Open(Shared.Data, overCapacity)).Code);
+        var collision = input with { Stations = [new("rifter", 5_000_000, 185, 10)] };
+        Assert.Equal("stations", Assert.Throws<ScenarioFault>(() =>
+            CombatReplaySession.Open(Shared.Data, collision)).Path);
     }
 
     [Fact]

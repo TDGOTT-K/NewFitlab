@@ -121,7 +121,9 @@ public sealed class CombatReplayCorpusTests
         }
         Assert.Empty(covered.Intersect(excluded));
         Assert.Equal(ReplayCorpus.Exclusions.Keys.Order(), excluded.Order());
-        Assert.Equal(sourceById.Keys.Where(id => id != "combat-ammo-reload").Except(excluded).Order(), covered.Order());
+        var originalIds = sourceById.Where(p => !p.Value.TryGetProperty("schemaVersion", out var version)
+            || version.GetInt32() <= 16).Select(p => p.Key);
+        Assert.Equal(originalIds.Except(excluded).Order(), covered.Order());
     }
 
     private static void AssertOpening(CombatCase fixture, CombatReplaySession session)

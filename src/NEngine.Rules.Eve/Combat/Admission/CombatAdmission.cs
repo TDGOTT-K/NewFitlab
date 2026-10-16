@@ -149,35 +149,45 @@ public static partial class CombatAdmission
         };
         var stationModules = input.Station is not null;
         // Kernel module identities form a dense prefix; later families require the earlier factories.
-        if (projectiles != 0 || combat.HasDrones || neutralizers || nos || injection
-            || ecm || damp || disruption || warp || web || painter || remoteCapacitor || stationModules)
+        // Propagate requirements backwards, then append each owner once in published ID order.
+        var remoteCapacitorModules = remoteCapacitor || stationModules;
+        var painterModules = painter || remoteCapacitorModules;
+        var webModules = web || painterModules;
+        var warpModules = warp || webModules;
+        var disruptionModules = disruption || warpModules;
+        var dampModules = damp || disruptionModules;
+        var ecmModules = ecm || dampModules;
+        var injectionModules = injection || ecmModules;
+        var nosModules = nos || injectionModules;
+        var neutralizerModules = neutralizers || nosModules;
+        var droneModules = combat.HasDrones || neutralizerModules;
+        var missileModules = projectiles != 0 || droneModules;
+        if (missileModules)
             factories.Add(new MissileFactory(combat));
-        if (combat.HasDrones || neutralizers || nos || injection || ecm || damp || disruption || warp || web
-            || painter || remoteCapacitor || stationModules)
+        if (droneModules)
             factories.Add(new DroneFactory(combat));
-        if (neutralizers && !(nos || injection || ecm || damp || disruption || warp || web || painter
-            || remoteCapacitor)) factories.Add(new NeutralizerFactory(combat));
-        if (nos || injection || ecm || damp || disruption || warp || web || painter || remoteCapacitor
-            || stationModules)
-        {
+        if (neutralizerModules)
             factories.Add(new NeutralizerFactory(combat));
+        if (nosModules)
             factories.Add(new NosFactory(combat));
-        }
-        if (injection || ecm || damp || disruption || warp || web || painter || remoteCapacitor || stationModules)
+        if (injectionModules)
             factories.Add(new InjectionFactory(combat));
-        if (ecm || damp || disruption || warp || web || painter || remoteCapacitor || stationModules)
+        if (ecmModules)
             factories.Add(new EcmFactory(combat));
-        if (damp || disruption || warp || web || painter || remoteCapacitor || stationModules)
+        if (dampModules)
             factories.Add(new DampFactory(combat));
-        if (disruption || warp || web || painter || remoteCapacitor || stationModules)
+        if (disruptionModules)
             factories.Add(new DisruptionFactory(combat));
-        if (warp || web || painter || remoteCapacitor || stationModules)
+        if (warpModules)
             factories.Add(new WarpFactory(combat));
-        if (web || painter || remoteCapacitor || stationModules)
+        if (webModules)
             factories.Add(new WebFactory(combat));
-        if (painter || remoteCapacitor || stationModules) factories.Add(new PainterFactory(combat));
-        if (remoteCapacitor || stationModules) factories.Add(new RemoteCapacitorFactory(combat));
-        if (stationModules) factories.Add(new StationFactory(combat));
+        if (painterModules)
+            factories.Add(new PainterFactory(combat));
+        if (remoteCapacitorModules)
+            factories.Add(new RemoteCapacitorFactory(combat));
+        if (stationModules)
+            factories.Add(new StationFactory(combat));
         if (replayProjection)
             for (var i = 0; i < factories.Count; i++)
                 if (factories[i].Id == EveModules.Id(EveModule.Turrets)

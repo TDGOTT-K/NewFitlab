@@ -83,15 +83,21 @@ internal sealed partial class SpaceModule(CombatDefinition definition) : ISimula
     }
     public void Handle(in ScheduledEvent item, ModuleContext context)
     {
+        if (definition.LiveControls && item.Data.Code == 7) { Guide(item, context); return; }
         if (definition.LiveControls && item.Data.Code is >= 2 and <= 6)
         { Navigate(item, context); return; }
+        AdvanceShips(context);
+        if (definition.LiveControls) UpdateNavigation(context);
+        ScheduleTick(context, checked(context.TimeUs + TickUs));
+    }
+
+    private void AdvanceShips(ModuleContext context)
+    {
         for (var i = 0; i < definition.Ships.Length; i++)
             if ((definition.LiveControls || definition.Ships[i].Motion is not null)
                 && context.IsAlive(definition.Ship(i))
                 && (station is null || station.InSpace(definition.Ship(i))))
                 Advance(definition.Ship(i), context.TimeUs);
-        if (definition.LiveControls) UpdateNavigation(context);
-        ScheduleTick(context, checked(context.TimeUs + TickUs));
     }
 
     public void Apply(in DeferredCommand command, ModuleContext context)
@@ -116,8 +122,7 @@ internal sealed partial class SpaceModule(CombatDefinition definition) : ISimula
         switch ((SpaceCommand)data.Code)
         {
             case SpaceCommand.Thrust:
-                controls.Write(data.Target, new(new(data.A, data.B, data.C), context.TimeUs));
-                if (data.A != 0 || data.B != 0 || data.C != 0) stationCommands?.EndProtection(data.Target);
+                SetMovementThrust(data.Target, new(data.A, data.B, data.C), context.TimeUs);
                 break;
             case SpaceCommand.BaseAttribute:
                 attributes.SetBase(data.Target, checked((int)data.Token), data.Value);
@@ -128,12 +133,34 @@ internal sealed partial class SpaceModule(CombatDefinition definition) : ISimula
 
     public void Settle(ModuleContext context) { }
 
+    /// <summary>
+    /// Direct controls and persistent navigation share the station owner's movement notification.
+    /// Only nonzero translational thrust or steering an already moving ship ends protection.
+    /// Align steering changes heading without accelerating a stationary ship.
+    /// </summary>
+    private void SetMovementThrust(EntityId ship, Vec3 thrust, long nowUs, bool steeringOnly = false)
+    {
+        controls.Write(ship, new(thrust, nowUs));
+        if (steeringOnly ? rows.Read(ship).Velocity != Vec3.Zero : thrust != Vec3.Zero)
+            stationCommands?.EndProtection(ship);
+    }
+
     private void Advance(EntityId ship, long nowUs)
     {
         var control = controls.Read(ship);
         if (control.AnchorUs == nowUs) return;
         var row = rows.Read(ship);
-        if (row.Velocity != Vec3.Zero || control.Thrust != Vec3.Zero)
+        if (definition.LiveControls && navigation.Read(ship) is { Mode: NavigationMode.Align } nav)
+        {
+            var seconds = (nowUs - control.AnchorUs) / 1_000_000.0;
+            var response = fitted.Inertia(ship) * fitted.Mass(ship) / 1_000_000;
+            var heading = AlignSteering.Turn(nav.Heading, control.Thrust, seconds / response);
+            var middle = AlignSteering.Turn(nav.Heading, control.Thrust, seconds / response / 2);
+            var speed = row.Velocity.Length();
+            rows.Write(ship, new(row.Position + middle * (speed * seconds), heading * speed));
+            navigation.Write(ship, nav with { Heading = heading });
+        }
+        else if (row.Velocity != Vec3.Zero || control.Thrust != Vec3.Zero)
             rows.Write(ship, Motion.Advance(row, control.Thrust, fitted.MaxSpeed(ship),
                 fitted.Inertia(ship), fitted.Mass(ship),
                 (nowUs - control.AnchorUs) / 1_000_000.0));

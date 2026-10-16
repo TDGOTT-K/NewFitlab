@@ -33,6 +33,9 @@ internal sealed partial class ReplayProjection
         defense = Api<DefenseApi>(EveModule.Defense); capacitor = Api<CapacitorApi>(EveModule.Capacitor);
         space = Api<SpaceApi>(EveModule.Space); fitted = Api<FittedApi>(EveModule.Fitted);
         targeting = Api<TargetingApi>(EveModule.Targeting);
+        // Generated child identities must also stay disjoint from the public Station identity.
+        if (runtime.HasStation) allocated.Add(runtime.StationName);
+
         var initial = new List<EntityInfo>();
         foreach (var ship in runtime.Definition.Ships)
         {
@@ -86,7 +89,9 @@ internal sealed partial class ReplayProjection
                             pending.StartUs, pending.CompleteUs));
             var state = hp.Hull == 0 ? "destroyed" : runtime.HasStation && runtime.StationState(entity).Docked
                 ? "docked" : "alive";
-            entities.Add(new(ship.Id, Vector(body.Position), Vector(body.Velocity), Heading(body.Velocity),
+            var nav = Api<NavigationApi>(EveModule.Space).Read(entity);
+            var heading = nav.Mode == NavigationMode.Align ? Vector(nav.Heading) : Heading(body.Velocity);
+            entities.Add(new(ship.Id, Vector(body.Position), Vector(body.Velocity), heading,
                 Array.AsReadOnly(new[] { hp.Shield, hp.Armor, hp.Hull }),
                 capacitor.Amount(entity, runtime.World.TimeUs),
                 state, Navigation(ship), locks.AsReadOnly(),

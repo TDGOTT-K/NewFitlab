@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 18,
+  "id": "combat-navigation-keep-inside-moving",
+  "group": "navigation / keep-at-range",
+  "ruleset": "eve-sde-3503375-combat-slice-v1",
+  "partition": 0,
+  "input": {
+    "seed": 17,
+    "ships": [
+      {
+        "id": "alpha",
+        "team": "alpha",
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "velocity": {
+          "x": 100,
+          "y": 0,
+          "z": 0
+        },
+        "signatureRadius": 35,
+        "lockRange": 28125,
+        "damageTakenMultiplier": 1,
+        "capacitorCapacity": 312.5,
+        "capacitorRechargeSeconds": 93.75,
+        "capacitor": 312.5,
+        "shieldRechargeSeconds": 468.75,
+        "shield": {
+          "capacity": 562.5,
+          "hitpoints": 562.5,
+          "resonances": {
+            "em": 1,
+            "explosive": 0.5,
+            "kinetic": 0.6,
+            "thermal": 0.8
+          }
+        },
+        "armor": {
+          "capacity": 562.5,
+          "hitpoints": 562.5,
+          "resonances": {
+            "em": 0.4,
+            "explosive": 0.9,
+            "kinetic": 0.75,
+            "thermal": 0.65
+          }
+        },
+        "hull": {
+          "capacity": 437.5,
+          "hitpoints": 437.5,
+          "resonances": {
+            "em": 0.67,
+            "explosive": 0.67,
+            "kinetic": 0.67,
+            "thermal": 0.67
+          }
+        },
+        "lockedTargets": [],
+        "modules": [],
+        "motionEft": "[Rifter, navigation]\n",
+        "motionThrust": {
+          "x": 0.2191780821917808,
+          "y": 0,
+          "z": 0
+        }
+      },
+      {
+        "id": "zeta",
+        "team": "zeta",
+        "position": {
+          "x": 500,
+          "y": 0,
+          "z": 0
+        },
+        "velocity": {
+          "x": 40,
+          "y": 70,
+          "z": 20
+        },
+        "signatureRadius": 35,
+        "lockRange": 28125,
+        "damageTakenMultiplier": 1,
+        "capacitorCapacity": 312.5,
+        "capacitorRechargeSeconds": 93.75,
+        "capacitor": 312.5,
+        "shieldRechargeSeconds": 468.75,
+        "shield": {
+          "capacity": 562.5,
+          "hitpoints": 562.5,
+          "resonances": {
+            "em": 1,
+            "explosive": 0.5,
+            "kinetic": 0.6,
+            "thermal": 0.8
+          }
+        },
+        "armor": {
+          "capacity": 562.5,
+          "hitpoints": 562.5,
+          "resonances": {
+            "em": 0.4,
+            "explosive": 0.9,
+            "kinetic": 0.75,
+            "thermal": 0.65
+          }
+        },
+        "hull": {
+          "capacity": 437.5,
+          "hitpoints": 437.5,
+          "resonances": {
+            "em": 0.67,
+            "explosive": 0.67,
+            "kinetic": 0.67,
+            "thermal": 0.67
+          }
+        },
+        "lockedTargets": [],
+        "modules": [],
+        "motionEft": "[Rifter, navigation target]\n",
+        "motionThrust": {
+          "x": 0.08767123287671233,
+          "y": 0.15342465753424656,
+          "z": 0.043835616438356165
+        }
+      }
+    ],
+    "navigationCommands": [
+      {
+        "timeUs": 1000000,
+        "ship": "alpha",
+        "mode": "keepAtRange",
+        "target": "zeta",
+        "range": 1500
+      }
+    ]
+  },
+  "observeAtUs": [
+    0,
+    1000000,
+    2000000,
+    3000000,
+    5000000,
+    10000000,
+    20000000,
+    40000000,
+    60000000
+  ]
+}

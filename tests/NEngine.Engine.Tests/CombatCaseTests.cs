@@ -27,8 +27,8 @@ public sealed class CombatCaseTests
     {
         Assert.True(NEngine.Rules.Eve.Capabilities.CombatAvailable);
         var results = CombatCases.Run(Root, null, Judge).ToArray();
-        Assert.Equal(32, results.Length);
-        Assert.Equal(32, results.Select(c => c.Group).Distinct().Count());
+        Assert.Equal(36, results.Length);
+        Assert.Equal(34, results.Select(c => c.Group).Distinct().Count());
         Assert.All(results, c => Assert.Equal("pass", c.Verdict));
         Assert.Equal(420, results.Where(c => !c.Group.StartsWith("C2", StringComparison.Ordinal)
             && !c.Group.StartsWith("C3", StringComparison.Ordinal)
@@ -37,7 +37,8 @@ public sealed class CombatCaseTests
             && !c.Group.StartsWith("C6", StringComparison.Ordinal)
             && !c.Group.StartsWith("C7", StringComparison.Ordinal)
             && !c.Group.StartsWith("C8", StringComparison.Ordinal)
-            && !c.Group.StartsWith("C9", StringComparison.Ordinal))
+            && !c.Group.StartsWith("C9", StringComparison.Ordinal)
+            && !c.Group.StartsWith("navigation", StringComparison.Ordinal))
             .Sum(c => c.Outcome!.Agreement["legacy"].Total));
         Assert.Single(CombatCases.Run(Root, "combat-exchange", Judge));
     }
