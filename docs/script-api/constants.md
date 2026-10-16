@@ -14,7 +14,8 @@
 | `ERR_INVALID_ARGS` | `-10` | 参数类型或范围无效。 |
 | `ERR_UNSUPPORTED` | `-100` | API 已注入，但对应机制尚未接通。 |
 
-查询类型常量为 `FIND_SHIPS = 1`、`FIND_MY_SHIPS = 2`、`FIND_HOSTILE_SHIPS = 3`。
+查询类型常量为 `FIND_SHIPS = 1`、`FIND_MY_SHIPS = 2`、`FIND_HOSTILE_SHIPS = 3`、
+`FIND_STRUCTURES = 4`（已配置空间站）。
 
 ```js
 const target = ship.system.find(FIND_HOSTILE_SHIPS)[0];

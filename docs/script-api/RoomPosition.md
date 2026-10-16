@@ -17,6 +17,7 @@ const distance = ship.pos.getRangeTo({x: 1000, y: 0, z: 0});
 
 从该船 `system.find(type)` 的可见集合筛选中心距 `<= range` 米的对象。
 查询可能包含自身，不会暴露隐藏实体；不返回动作码，负范围返回空数组。
+当前空间站没有位置；`FIND_STRUCTURES` 在此距离筛选中返回空数组，请用 `system.find` 查询空间站。
 
 ```js
 const nearby = ship.pos.findInRange(FIND_HOSTILE_SHIPS, 10_000);
