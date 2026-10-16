@@ -507,7 +507,8 @@ R1b stdio 错误沿用 8.1 的 JSON-RPC 外壳，场景错误增加
 每个 tick 读取上一完整边界的同一状态，脚本意图先于该所有者的预排/手动命令，记录诊断与 Memory 变更。
 当前脚本动作提供 `lockTarget/unlockTarget/approach/stop`、`orbit(target, range)`、
 `keepAtRange(target, range)`（别名 `keepRange`）、`alignTo(target)` 和模块 `activate/deactivate`；
-`dock/undock/resupply` 仅在 8.2.3 的单站边界内支持。`warp`、模块 `setOverload/reload` 仍返回 ERR_UNSUPPORTED。
+`dock/undock/resupply` 仅在 8.2.3 的单站边界内支持。跃迁尚未支持；`warpTo` 是 #635 跟踪的规划 API，
+当前不提供该方法，不能依赖它返回错误码。模块 `setOverload/reload` 仍返回 ERR_UNSUPPORTED。
 机动观察为 `{action,target,range}`：action 为 `approach/orbit/keepAtRange/alignTo/stop`，
 orbit / keepAtRange 的 range 是正有限米数，随 `ReplayCommand.range` 记录；其余机动的 range 为 `null`。
 每舰最多一个正在进行的锁定（复用现有准入的锁定耗时和计时器），不同待锁目标返回 LOCK_BUSY，
