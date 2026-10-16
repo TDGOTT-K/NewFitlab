@@ -1,0 +1,162 @@
+/** Current compatibility runtime, not the planned HUD API in design.md/#535. Use lib: ["ES2022"]. */
+export {};
+
+declare global {
+  const OK: 0;
+  const ERR_NOT_OWNER: -1;
+  const ERR_BUSY: -4;
+  const ERR_NOT_FOUND: -5;
+  const ERR_INVALID_TARGET: -7;
+  const ERR_NOT_IN_RANGE: -9;
+  const ERR_INVALID_ARGS: -10;
+  const ERR_UNSUPPORTED: -100;
+  const FIND_SHIPS: 1;
+  const FIND_MY_SHIPS: 2;
+  const FIND_HOSTILE_SHIPS: 3;
+
+  const Game: Game;
+  let Memory: Memory;
+  const RawMemory: RawMemory;
+  const console: Console;
+  const performance: undefined;
+
+  interface Memory {
+    ships?: Record<string, Record<string, unknown>>;
+    [key: string]: unknown;
+  }
+
+  interface RawMemory {
+    get(): string;
+    set(value: string): void;
+  }
+
+  interface Console {
+    log(...args: unknown[]): void;
+    warn(...args: unknown[]): void;
+    error(...args: unknown[]): void;
+  }
+
+  interface Cpu {
+    readonly limit: number;
+    readonly tickLimit: number;
+    readonly bucket: number;
+    getUsed(): number;
+  }
+
+  interface Game {
+    readonly time: number;
+    readonly ships: Record<string, Ship>;
+    readonly structures: Record<string, unknown>;
+    readonly systems: Record<string, System>;
+    readonly events: readonly ScriptEvent[];
+    readonly cpu: Cpu;
+    getObjectById(id: string): Ship | null;
+  }
+
+  interface ScriptEvent {
+    readonly timeUs: number;
+    readonly kind: string;
+    readonly sourceId: string | null;
+    readonly targetId: string | null;
+  }
+
+  interface System {
+    readonly id: string;
+    find(type?: FindType): Ship[];
+    overview(type?: FindType): Ship[];
+  }
+
+  type FindType = typeof FIND_SHIPS | typeof FIND_MY_SHIPS | typeof FIND_HOSTILE_SHIPS;
+
+  interface RoomPosition {
+    readonly x: number;
+    readonly y: number;
+    readonly z: number;
+    getRangeTo(target: Vector3 | Ship): number;
+    findInRange(type: FindType, range: number): Ship[];
+  }
+
+  interface RelativeObservation {
+    readonly distance: number;
+    readonly transversal: number | null;
+    readonly angular: number | null;
+    readonly availability: RelativeAvailability | null;
+  }
+
+  interface RelativeAvailability {
+    readonly transversal: string;
+    readonly angular: string;
+  }
+
+  interface Vector3 {
+    readonly x: number;
+    readonly y: number;
+    readonly z: number;
+  }
+
+  interface Maneuver {
+    readonly action: string;
+    readonly target: string | null;
+    readonly range: number | null;
+  }
+
+  interface Ship {
+    readonly id: string;
+    readonly name: string;
+    readonly owner: string;
+    readonly typeId: number;
+    readonly kind: string;
+    readonly index: number;
+    readonly state: string;
+    readonly my: boolean;
+    readonly system: System;
+    readonly pos: RoomPosition;
+    readonly vel: Vector3;
+    readonly relative: Record<string, RelativeObservation>;
+    readonly hp: readonly number[] | null;
+    readonly hpPercent: readonly (number | null)[] | null;
+    readonly cap: number | null;
+    readonly signatureRadius: number | null;
+    readonly attributes: Record<string, number | null> | null;
+    readonly maneuver: Maneuver | null;
+    readonly locks: readonly string[] | null;
+    readonly locking: readonly string[] | null;
+    readonly modules: readonly Module[] | null;
+    readonly heat: null;
+    readonly weaponGroups: null;
+    readonly drones: readonly string[];
+    readonly availability: Record<string, string>;
+    memory: Record<string, unknown>;
+    lockTarget(target: Ship | string): 0 | -1 | -4 | -7 | -100;
+    unlockTarget(target: Ship | string): 0 | -1 | -4 | -7 | -100;
+    approach(target: Ship | string): 0 | -1 | -4 | -7 | -100;
+    stop(): 0 | -1 | -4 | -100;
+    orbit(target: Ship | string, range: number): 0 | -1 | -4 | -7 | -10 | -100;
+    keepAtRange(target: Ship | string, range: number): 0 | -1 | -4 | -7 | -10 | -100;
+    keepRange(target: Ship | string, range: number): 0 | -1 | -4 | -7 | -10 | -100;
+    alignTo(target: Ship | string): 0 | -1 | -4 | -7 | -100;
+    warp(target?: Ship | string): -100;
+    dock(target?: Ship | string): -100;
+    undock(): -100;
+  }
+
+  interface Module {
+    readonly path: string;
+    readonly typeId: number;
+    readonly state: string;
+    readonly active: boolean;
+    readonly target: string | null;
+    readonly overload: boolean;
+    readonly charge: number | null;
+    readonly charges: number | null;
+    readonly cycleStartUs: number | null;
+    readonly cycleUs: number | null;
+    readonly heat: number | null;
+    readonly damaged: number | null;
+    readonly blocked: string | null;
+    setOverload(): -100;
+    reload(): -100;
+    activate(target?: Ship | string): 0 | -1 | -4 | -7 | -100;
+    deactivate(): 0 | -1 | -4 | -100;
+  }
+}

@@ -14,6 +14,8 @@
   <ItemGroup>
     <Compile Include="../../src/NEngine.Host/AllocationMeasurement.cs" Link="Host/AllocationMeasurement.cs" />
     <Compile Include="../../tools/NEngine.ScriptBench/CalibrationBench.cs" Link="ScriptBench/CalibrationBench.cs" />
+    <Compile Include="../../tools/NEngine.ScriptBench/ScriptApiProbe.cs" Link="ScriptBench/ScriptApiProbe.cs" />
+    <Compile Include="../../tools/NEngine.ScriptBench/ScriptApiContract.cs" Link="ScriptBench/ScriptApiContract.cs" />
     <Compile Include="../../tools/NEngine.Check/Cases.cs" Link="Check/Cases.cs" />
     <Compile Include="../../tools/NEngine.Check/CapitalTravelComparison.cs" Link="Check/CapitalTravelComparison.cs" />
     <Compile Include="../../tools/NEngine.Check/ConduitSelectorComparison.cs" Link="Check/ConduitSelectorComparison.cs" />
