@@ -5,7 +5,6 @@ using System.Text;
 using NEngine.Data;
 using NEngine.Dogma.Fit;
 using NEngine.Rules.Eve.Combat.Admission;
-using NEngine.Scripting;
 
 namespace NEngine.Host.CombatReplay;
 
@@ -46,8 +45,7 @@ public sealed partial class CombatReplaySession
     private sealed record PendingReplacement(string Owner, string BundleHash, long Reserved);
     // Benchmark observer only; timings never enter frames, hashes, recording or quota accounting.
     internal Action<double, double>? MeasureTick { get; set; }
-    internal ScriptTick[] ScriptMeasurements => scripts.LastTicks;
-
+    internal ScenarioScriptDiagnostic[] ScriptMeasurements => scripts.LastDiagnostics;
     private CombatReplaySession(ScenarioSetup setup, CombatRuleSet rules, bool executeScripts = false)
     {
         input = setup.Input; RuleSet = rules;
@@ -180,6 +178,9 @@ public sealed partial class CombatReplaySession
         var stop = (string?)null;
         var activeReplacements = Array.Empty<KeyValuePair<string, ScenarioScript>>();
         var activatedReplacements = 0;
+        // Benchmarks already defer the same owner facts until after their measured window.
+        List<(int Tick, ScenarioScriptDiagnostic[] Owners)>? diagnosticTicks =
+            BenchmarkDiagnostics.Enabled && MeasureTick is null ? [] : null;
         try
         {
             for (var i = 0; i < ticks && Tick < input.DurationSeconds; i++)
@@ -202,6 +203,7 @@ public sealed partial class CombatReplaySession
                 }
                 var scriptStart = MeasureTick is null ? 0 : Stopwatch.GetTimestamp();
                 var scripted = scripts.Run();
+                diagnosticTicks?.Add((tick, scripts.LastDiagnostics));
                 var scriptMs = MeasureTick is null ? 0 : Stopwatch.GetElapsedTime(scriptStart).TotalMilliseconds;
                 var scheduled = input.Commands?.Where(c => c.Tick == tick) ?? [];
                 // Same-owner input retains its input order; manual commands follow it.
@@ -270,6 +272,9 @@ public sealed partial class CombatReplaySession
                 busy = false;
                 if (closing) FinishClose();
             }
+            if (diagnosticTicks is not null)
+                foreach (var trace in diagnosticTicks)
+                    BenchmarkDiagnostics.ScenarioOwners(SessionId, opId, trace.Tick, trace.Owners);
         }
     }
 

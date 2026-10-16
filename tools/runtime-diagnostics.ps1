@@ -40,6 +40,8 @@ function Invoke-RuntimeDiagnostics {
           threading='0x10000'
         }
         limitations='EventPipe is not an OS context-switch/page-fault or native V8 trace; check lost events.'
+        trace_integrity=('Unchecked at capture time. Report EventsLost and truncation separately; ' +
+          'absence in a lossy trace is not proof that an event did not occur.')
       } | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath "$prefix.json"
       foreach ($key in $settings.Keys) { [Environment]::SetEnvironmentVariable($key, $settings[$key]) }
     } catch {

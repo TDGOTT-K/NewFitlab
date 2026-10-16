@@ -3,7 +3,6 @@ using System.Text.Json;
 using NEngine.Host;
 using NEngine.Data;
 using NEngine.Host.CombatReplay;
-using NEngine.Scripting;
 
 internal static class ScenarioTickBench
 {
@@ -38,7 +37,8 @@ internal static class ScenarioTickBench
         double allTickMax = 0, allScriptMax = 0;
         var pass = true;
         var traces = BenchmarkDiagnostics.Enabled
-            ? new List<(int Tick, double Wall, double Kernel, double Script, long End, ScriptTick[] Owners)>() : null;
+            ? new List<(int Tick, double Wall, double Kernel, double Script, long End,
+                ScenarioScriptDiagnostic[] Owners)>() : null;
         session.MeasureTick = (s, k) => { scriptMs = s; kernelMs = k; };
         try
         {
@@ -91,8 +91,8 @@ internal static class ScenarioTickBench
             if (traces is not null)
                 foreach (var trace in traces)
                 {
-                    for (var owner = 0; owner < trace.Owners.Length; owner++)
-                        BenchmarkDiagnostics.Owner("scenario-tick", name, trace.Tick, owner, trace.Owners[owner]);
+                    BenchmarkDiagnostics.ScenarioOwners(session.SessionId, "tick-" + trace.Tick,
+                        trace.Tick, trace.Owners, "scenario-tick", name);
                     BenchmarkDiagnostics.Tick("scenario-tick", name, trace.Tick, trace.Wall, trace.Kernel,
                         trace.Script, trace.End);
                 }

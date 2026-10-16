@@ -11,7 +11,11 @@ internal sealed class TickWatchdog : IDisposable
     private long _deadline;
     private bool _expired;
     private bool _stopped;
+    // First interrupt attempt, immediately before the callback; not proof of native completion.
     internal long InterruptedAt { get; private set; }
+    internal long DeadlineAtEnd { get; private set; }
+    internal long EndedAt { get; private set; }
+    internal bool DeadlineReachedAtEnd { get; private set; }
 
     internal TickWatchdog(Action terminate)
     {
@@ -36,7 +40,10 @@ internal sealed class TickWatchdog : IDisposable
         lock (_gate)
         {
             // Completion and termination share the lock: no callback can leak into the next tick.
-            var expired = _expired || Stopwatch.GetTimestamp() >= _deadline;
+            EndedAt = Stopwatch.GetTimestamp();
+            DeadlineAtEnd = _deadline;
+            DeadlineReachedAtEnd = EndedAt >= _deadline;
+            var expired = _expired || DeadlineReachedAtEnd;
             _deadline = 0;
             Monitor.Pulse(_gate);
             return expired;

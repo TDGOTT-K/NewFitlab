@@ -59,6 +59,8 @@ internal sealed class ScriptOwner : IDisposable
         string? serialized = null;
         string? error = null;
         var resourceLimited = false;
+        var exceptionKind = ScriptExceptionKind.None;
+        IScriptEngineException? failure = null;
         bool timedOut;
         try
         {
@@ -73,18 +75,24 @@ internal sealed class ScriptOwner : IDisposable
         }
         catch (ScriptInterruptedException exception)
         {
+            failure = exception;
+            exceptionKind = ScriptExceptionKind.Interrupted;
             resourceLimited = true;
             error = exception.Message;
         }
         catch (ScriptEngineException exception)
         {
+            failure = exception;
             // Adapters implement ordinary exception/Memory policy; resource limits discard the entire result.
             resourceLimited = exception.IsFatal ||
                 exception.Message == "RangeError: Maximum call stack size exceeded";
+            exceptionKind = exception.IsFatal ? ScriptExceptionKind.Fatal
+                : resourceLimited ? ScriptExceptionKind.StackLimit : ScriptExceptionKind.Engine;
             error = exception.Message;
         }
         finally { timedOut = _watchdog.End(); }
-        var wall = Stopwatch.GetElapsedTime(_started).TotalMilliseconds;
+        var endedAt = Stopwatch.GetTimestamp();
+        var wall = Stopwatch.GetElapsedTime(_started, endedAt).TotalMilliseconds;
         var limited = timedOut || resourceLimited;
         return new ScriptTick(wall, limited ? tickLimitMs : wall * _parameters.Speed,
             limited, limited ? null : serialized, error)
@@ -92,7 +100,21 @@ internal sealed class ScriptOwner : IDisposable
             WatchdogExpired = timedOut,
             WatchdogLimitMs = tickLimitMs / _parameters.Speed,
             WatchdogInterruptMs = _watchdog.InterruptedAt == 0 ? null
-                : (_watchdog.InterruptedAt - _started) * 1000.0 / Stopwatch.Frequency
+                : (_watchdog.InterruptedAt - _started) * 1000.0 / Stopwatch.Frequency,
+            ExceptionKind = exceptionKind,
+            ExceptionType = failure?.GetType().FullName,
+            ErrorDetails = failure?.ErrorDetails,
+            ExceptionIsFatal = failure?.IsFatal,
+            ResourceLimited = resourceLimited,
+            QuotaMs = tickLimitMs,
+            CalibrationSpeed = _parameters.Speed,
+            ManagedThreadId = Environment.CurrentManagedThreadId,
+            StartedAt = _started,
+            Deadline = _watchdog.DeadlineAtEnd,
+            InterruptedAt = _watchdog.InterruptedAt,
+            WatchdogEndedAt = _watchdog.EndedAt,
+            DeadlineReachedAtEnd = _watchdog.DeadlineReachedAtEnd,
+            EndedAt = endedAt
         };
     }
 

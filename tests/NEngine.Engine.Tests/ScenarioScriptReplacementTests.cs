@@ -71,6 +71,7 @@ public sealed partial class ScenarioScriptTests
             {
                 var owner = script!["owner"]!.GetValue<string>(); var observed = await Observe(owner);
                 var details = $"initial={initial}, MCP={useMcp}, forced={forceTimeout}; "
+                    + $"testProcessId={Environment.ProcessId}, sessionId={id}, owner={owner}; "
                     + $"observation={observed}; step={step}";
                 var ownShips = ships.Where(s => s.Team == owner).OrderBy(s => s.Id).ToArray();
                 Same(Node(ownShips.Select(s => new { s.Id, s.Name })), Node(observed["observation"]!["ships"]!
@@ -81,7 +82,8 @@ public sealed partial class ScenarioScriptTests
                 var bucket = reset ? 0 : buckets[owner]; var quota = Math.Min(100, 20 + bucket);
                 var raw = observed["memory"]!.GetValue<string>(); var prior = memories[owner];
                 var limited = script["fault"]?.GetValue<string>() == "TIMEOUT";
-                Assert.Equal(forceTimeout && replaced, limited);
+                Assert.True((forceTimeout && replaced) == limited,
+                    $"Expected limited={forceTimeout && replaced}, actual limited={limited}; {details}");
                 var expected = JsonNode.Parse(prior)!;
                 if (limited)
                 {

@@ -12,10 +12,11 @@ internal sealed class ScenarioScripts(ScenarioInput input, ReplayProjection proj
     private readonly Dictionary<string, string> memory = new(StringComparer.Ordinal);
     private readonly SortedDictionary<int, IReadOnlyDictionary<string, string>> checkpoints = [];
     private double speed;
+    private double calibrationMs;
     private bool calibrated;
     private IReadOnlyDictionary<string, ScriptSnapshot> observations =
         new Dictionary<string, ScriptSnapshot>(StringComparer.Ordinal);
-    internal ScriptTick[] LastTicks { get; private set; } = [];
+    internal ScenarioScriptDiagnostic[] LastDiagnostics { get; private set; } = [];
 
     internal static IReadOnlyDictionary<string, IReadOnlyDictionary<string, string>> Bundles(ScenarioInput input)
     {
@@ -103,7 +104,7 @@ internal sealed class ScenarioScripts(ScenarioInput input, ReplayProjection proj
         var results = new ScriptTick[ordered.Length];
         Parallel.For(0, ordered.Length, new ParallelOptions { MaxDegreeOfParallelism = 8 },
             i => results[i] = ordered[i].Value.Tick(snapshots[i]));
-        if (BenchmarkDiagnostics.Enabled) LastTicks = results;
+        var diagnostics = BenchmarkDiagnostics.Enabled ? new ScenarioScriptDiagnostic[ordered.Length] : null;
         for (var i = 0; i < ordered.Length; i++)
         {
             var (owner, script) = ordered[i];
@@ -123,12 +124,15 @@ internal sealed class ScenarioScripts(ScenarioInput input, ReplayProjection proj
             }
             if (next is not null && Encoding.UTF8.GetByteCount(next) > 2 * 1024 * 1024)
             { next = null; fault = "MEMORY_LIMIT"; logs = logs.Append(fault).ToArray(); }
+            if (diagnostics is not null)
+                diagnostics[i] = new(owner, result, calibrationMs, fault, logs);
             var changed = next is not null && next != memory[owner];
             if (next is not null) { memory[owner] = next; script.Commit(next); }
             records.Add(new { owner, cpuUsed = result.UsedMs, cpuLimit = 20, bucket = script.Bucket,
                 logs, fault, memory = changed ? (object)new { op = "set", value = next } : new { op = "keep" } });
             commands.Add(owner, intents);
         }
+        if (diagnostics is not null) LastDiagnostics = diagnostics;
         return (records.AsReadOnly(), commands);
     }
 
@@ -148,7 +152,8 @@ internal sealed class ScenarioScripts(ScenarioInput input, ReplayProjection proj
     private void EnsureCalibration()
     {
         if (calibrated) return;
-        speed = CpuCalibration.ReferenceMs / CpuCalibration.Measure();
+        calibrationMs = CpuCalibration.Measure();
+        speed = CpuCalibration.ReferenceMs / calibrationMs;
         calibrated = true;
     }
 

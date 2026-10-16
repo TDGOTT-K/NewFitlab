@@ -64,6 +64,13 @@ public sealed class ScriptOwnerTests
         Assert.Equal(30, tick.WatchdogLimitMs);
         Assert.NotNull(tick.WatchdogInterruptMs);
         Assert.InRange(tick.WatchdogInterruptMs.Value, 0, tick.WallMs);
+        Assert.Equal(30, tick.QuotaMs);
+        Assert.Equal(1, tick.CalibrationSpeed);
+        Assert.InRange(tick.Deadline, tick.StartedAt, tick.WatchdogEndedAt);
+        Assert.InRange(tick.InterruptedAt, tick.Deadline, tick.WatchdogEndedAt);
+        Assert.InRange(tick.WatchdogEndedAt, tick.StartedAt, tick.EndedAt);
+        Assert.Equal(System.Diagnostics.Stopwatch.GetElapsedTime(tick.StartedAt, tick.EndedAt).TotalMilliseconds,
+            tick.WallMs);
     }
 
     [Fact]
