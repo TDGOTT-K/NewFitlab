@@ -31,8 +31,7 @@ public static partial class StaticEffectCoverage {
             return EffectCoverageStatus.Implemented;
         if (category == EffectCoverageCategory.Marker) return EffectCoverageStatus.NoStaticAttributeEffect;
         if (category == EffectCoverageCategory.Gap) return EffectCoverageStatus.Unimplemented;
-        // #188: all 11 SDE bearers audited; all eight published variants and three scripts
-        // have real paired source captures. Script/skill/rig/implant writes are independent effects.
+        // #188: 11 bearers audited, eight variants/three scripts captured; script/skill/rig/implant writes independent.
         if (effect.EffectId == 6427)
         {
             reason = "SDE 3503375 remoteSensorBoostFalloff binds fitted source 6/73/54/2044; "
@@ -373,6 +372,7 @@ public static partial class StaticEffectCoverage {
         }
         if (effect.EffectId == 54) return ClassifyPassiveTargeting(out reason);
         if (effect.EffectId == 6735) return InformationBurstStaticCoverage(out reason);
+        if (effect.EffectId == 6719) return PanicStaticCoverage(out reason);
         if (effect.EffectId == 2255) return TractorBeamStaticCoverage(out reason);
         if (effect.EffectId == 6694) return NpcWeaponDisruptorStaticCoverage(out reason);
         if (effect.EffectId == 6687) return NpcRemoteArmorRepairStaticCoverage(out reason);
