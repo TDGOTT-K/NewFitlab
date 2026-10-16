@@ -30,9 +30,11 @@ internal static class ScenarioAdmission
         if (!HasUniqueShipNames(input.Ships))
             throw new ScenarioFault("INVALID_INPUT", "ships/name", "Live names must be unique per owner");
         var stations = input.Stations ?? [];
+        // Owner endpoints and object lookup share one identity namespace for ships and stations.
         if (stations.Count > 1 || stations.Any(s => string.IsNullOrEmpty(s.Id)
             || s.ServiceDurationUs is < 1 or > 3_600_000_000 || s.ChargeTypeId < 0 || s.InitialQuantity < 0
-            || stations.Count(x => x.Id == s.Id) != 1))
+            || stations.Count(x => x.Id == s.Id) != 1
+            || input.Ships.Any(ship => ship.Id == s.Id)))
             throw new ScenarioFault("INVALID_INPUT", "stations");
         var roots = stations.Count == 0 ? HullRoots : [.. HullRoots, 2354];
         foreach (var command in input.Commands ?? [])

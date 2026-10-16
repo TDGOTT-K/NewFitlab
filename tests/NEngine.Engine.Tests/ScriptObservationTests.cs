@@ -230,7 +230,8 @@ public sealed partial class ScenarioScriptTests
     {
         var input = Input() with { Scripts = null, Grids = TwoGrids(10000),
             Ships = [Input().Ships[0], Input().Ships[1] with { Fit = CombatReplaySessionTests.Fit(
-                "[Vexor, drones]\n\n\n\nHobgoblin II x1\n") }],
+                "[Vexor, drones]\n\n\n200mm AutoCannon II, EMP S\n\nHobgoblin II x1\n") }],
+            Stations = [new("drone-1", 5_000_000, 185)],
             Setup = "setup.place('b',[" + (onGrid ? "5000" : "15000") + ",0,0],[0,0,0]);"
                 + (deployed ? "setup.lock('b','a');setup.setDroneState('b','drone:0',1);"
                     + "setup.setDroneTarget('b','drone:0','a');" : "") };
@@ -242,6 +243,7 @@ public sealed partial class ScenarioScriptTests
             Assert.Equal(deployed && onGrid ? 1 : 0, drones.Length);
             if (drones.Length > 0)
             {
+                Assert.NotEqual("drone-1", drones[0]!["id"]!.GetValue<string>());
                 Assert.Null(drones[0]!["hp"]); Assert.Null(drones[0]!["cap"]);
                 Assert.Null(drones[0]!["modules"]);
                 Assert.Equal(drones[0]!["id"]!.GetValue<string>(),

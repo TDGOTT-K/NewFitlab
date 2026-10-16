@@ -33,6 +33,9 @@ internal sealed partial class ReplayProjection
         defense = Api<DefenseApi>(EveModule.Defense); capacitor = Api<CapacitorApi>(EveModule.Capacitor);
         space = Api<SpaceApi>(EveModule.Space); fitted = Api<FittedApi>(EveModule.Fitted);
         targeting = Api<TargetingApi>(EveModule.Targeting);
+        // Generated child identities must also stay disjoint from the public Station identity.
+        if (runtime.HasStation) allocated.Add(runtime.StationName);
+
         var initial = new List<EntityInfo>();
         foreach (var ship in runtime.Definition.Ships)
         {
