@@ -54,6 +54,7 @@ try {
   }
   Remove-Item Env:NENGINE_UPDATE_API -ErrorAction SilentlyContinue
   . (Join-Path $PSScriptRoot 'tools/prepare-static.ps1')
+  . (Join-Path $PSScriptRoot 'tools/runtime-diagnostics.ps1')
   if ($Command -in @('check', 'ci')) {
     Initialize-StaticData $PSScriptRoot $exe -RequireBuildCache:($Command -eq 'ci')
   }
@@ -69,8 +70,10 @@ try {
       $filter=@()
       $reportOptions=@()
       if ($Rest.Count -gt 0) { $filter=@('--filter',$Rest[0]); $reportOptions=@('--filtered') }
-      & $exe test NEngine.slnx -c Release -m:1 --nologo -v:minimal -p:RestoreLockedMode=true `
-        -p:UseSharedCompilation=false --logger trx --results-directory $Results @filter @crashOptions
+      Invoke-RuntimeDiagnostics 'test' {
+        & $exe test NEngine.slnx -c Release -m:1 --nologo -v:minimal -p:RestoreLockedMode=true `
+          -p:UseSharedCompilation=false --logger trx --results-directory $Results @filter @crashOptions
+      }
       if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       & python tools/check_trx.py $Results @reportOptions
     }
@@ -91,8 +94,10 @@ try {
       # FrozenBoundaryTests reads oracle/raw sources, so it stays with the local oracle suite.
       $ciFilter='FullyQualifiedName!~FrozenBoundaryTests'
       foreach ($project in $projects | Where-Object { $_ -like 'tests/*.Tests/*' }) {
-        & $exe test $project -c Release --no-build --nologo -v:minimal --logger trx --results-directory $Results `
-          --filter $ciFilter @crashOptions
+        Invoke-RuntimeDiagnostics 'ci-test' {
+          & $exe test $project -c Release --no-build --nologo -v:minimal --logger trx --results-directory $Results `
+            --filter $ciFilter @crashOptions
+        }
         if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       }
       & python tools/check_trx.py $Results
@@ -100,7 +105,9 @@ try {
       & $exe tools/NEngine.DataTool/bin/Release/net10.0/NEngine.DataTool.dll `
         coverage --check data/effects-coverage.json
       if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      & $exe tools/NEngine.DataTool/bin/Release/net10.0/NEngine.DataTool.dll load-benchmark
+      Invoke-RuntimeDiagnostics 'static-load' {
+        & $exe tools/NEngine.DataTool/bin/Release/net10.0/NEngine.DataTool.dll load-benchmark
+      }
       if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       & $PSCommandPath bench
       if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -129,24 +136,26 @@ try {
         -p:RestoreLockedMode=true -p:UseSharedCompilation=false
       if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       Write-Output "sdk=$((& $exe --version).Trim()) engine_commit=$((& git rev-parse HEAD).Trim())"
-      $benchmarkStart=[System.Diagnostics.ProcessStartInfo]::new($exe)
-      $benchmarkStart.UseShellExecute=$false
-      $benchmarkStart.CreateNoWindow=$true
-      $benchmarkStart.RedirectStandardOutput=$true
-      $benchmarkStart.RedirectStandardError=$true
-      $benchmarkStart.ArgumentList.Add('src/NEngine.Cli/bin/Release/net10.0/NEngine.Cli.dll')
-      $benchmarkStart.ArgumentList.Add('combat-benchmark')
-      foreach ($argument in $Rest) { $benchmarkStart.ArgumentList.Add($argument) }
-      # Benchmark-only: avoid background-GC counter tail artifacts; https://github.com/dotnet/runtime/issues/134724
-      $benchmarkStart.Environment['DOTNET_gcConcurrent']='0'
-      $benchmarkProcess=[System.Diagnostics.Process]::Start($benchmarkStart)
-      $benchmarkOutput=$benchmarkProcess.StandardOutput.ReadToEndAsync()
-      $benchmarkError=$benchmarkProcess.StandardError.ReadToEndAsync()
-      $benchmarkProcess.WaitForExit()
-      Write-Output $benchmarkOutput.GetAwaiter().GetResult()
-      [Console]::Error.Write($benchmarkError.GetAwaiter().GetResult())
-      $LASTEXITCODE=$benchmarkProcess.ExitCode
-      $benchmarkProcess.Dispose()
+      Invoke-RuntimeDiagnostics 'combat' {
+        $benchmarkStart=[System.Diagnostics.ProcessStartInfo]::new($exe)
+        $benchmarkStart.UseShellExecute=$false
+        $benchmarkStart.CreateNoWindow=$true
+        $benchmarkStart.RedirectStandardOutput=$true
+        $benchmarkStart.RedirectStandardError=$true
+        $benchmarkStart.ArgumentList.Add('src/NEngine.Cli/bin/Release/net10.0/NEngine.Cli.dll')
+        $benchmarkStart.ArgumentList.Add('combat-benchmark')
+        foreach ($argument in $Rest) { $benchmarkStart.ArgumentList.Add($argument) }
+        # Benchmark-only: avoid background-GC counter tail artifacts; https://github.com/dotnet/runtime/issues/134724
+        $benchmarkStart.Environment['DOTNET_gcConcurrent']='0'
+        $benchmarkProcess=[System.Diagnostics.Process]::Start($benchmarkStart)
+        $benchmarkOutput=$benchmarkProcess.StandardOutput.ReadToEndAsync()
+        $benchmarkError=$benchmarkProcess.StandardError.ReadToEndAsync()
+        $benchmarkProcess.WaitForExit()
+        Write-Output $benchmarkOutput.GetAwaiter().GetResult()
+        [Console]::Error.Write($benchmarkError.GetAwaiter().GetResult())
+        $global:LASTEXITCODE=$benchmarkProcess.ExitCode
+        $benchmarkProcess.Dispose()
+      }
     }
     'check' {
       # Every case against the references; see docs/ARCHITECTURE.md section 9.
@@ -164,7 +173,9 @@ try {
       & $exe build tools/NEngine.ScriptBench -c Release -m:1 --nologo -v:minimal `
         -p:RestoreLockedMode=true -p:UseSharedCompilation=false
       if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      & $exe tools/NEngine.ScriptBench/bin/Release/net10.0/NEngine.ScriptBench.dll @Rest
+      Invoke-RuntimeDiagnostics 'script' {
+        & $exe tools/NEngine.ScriptBench/bin/Release/net10.0/NEngine.ScriptBench.dll @Rest
+      }
     }
     'data' {
       if ($Rest.Count -eq 1 -and $Rest[0] -eq '--ensure') {
