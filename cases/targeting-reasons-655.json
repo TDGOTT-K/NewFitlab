@@ -62,7 +62,7 @@
     ]
   },
   {
-    "id": "lock-range-before-busy-and-capacity",
+    "id": "lock-range-before-pending-and-capacity",
     "ships": [
       {"id":"a","team":"red","eft":"[Rifter, locker]\n"},
       {"id":"b","team":"red","eft":"[Rifter, near]\n"},
@@ -84,9 +84,15 @@
         {"kind":"commandRejected","timeUs":1,"sourceId":"a","targetId":"c","commandSeq":0,"reason":"OUT_OF_RANGE"},
         {"kind":"commandApplied","timeUs":200000,"sourceId":"a","targetId":"b","commandSeq":1,"reason":null},
         {"kind":"commandRejected","timeUs":300000,"sourceId":"a","targetId":"c","commandSeq":2,"reason":"OUT_OF_RANGE"},
-        {"kind":"commandRejected","timeUs":400000,"sourceId":"a","targetId":"d","commandSeq":3,"reason":"LOCK_BUSY"},
+        {"kind":"commandApplied","timeUs":400000,"sourceId":"a","targetId":"d","commandSeq":3,"reason":null},
         {"kind":"commandApplied","timeUs":500000,"sourceId":"a","targetId":"b","commandSeq":4,"reason":null}
-      ],"locks":[{"timeUs":200000,"sourceId":"a","targetId":"b"}]}},
+      ],"locks":[
+        {"timeUs":200000,"sourceId":"a","targetId":"b"},
+        {"timeUs":400000,"sourceId":"a","targetId":"d"}
+      ],"entities":[{"id":"a","locks":[
+        {"targetId":"b","state":"locking","startUs":200000},
+        {"targetId":"d","state":"locking","startUs":400000}
+      ]},{},{},{},{},{},{}]}},
       {"ticks":3,"expect":{"outcomes":[],"locks":[]}},
       {"ticks":1,"commands":[
         {"ship":"a","action":"lock","target":"b","timeUs":4100000},
@@ -94,7 +100,9 @@
       ],"expect":{"outcomes":[
         {"kind":"commandApplied","timeUs":4100000,"sourceId":"a","targetId":"b","commandSeq":5,"reason":null},
         {"kind":"commandApplied","timeUs":4200000,"sourceId":"a","targetId":"d","commandSeq":6,"reason":null}
-      ],"locks":[{"timeUs":4200000,"sourceId":"a","targetId":"d"}]}},
+      ],"locks":[],"entities":[{"id":"a","locks":[
+        {"targetId":"b","state":"locked"},{"targetId":"d","state":"locked"}
+      ]},{},{},{},{},{},{}]}},
       {"ticks":3,"expect":{"outcomes":[],"locks":[]}},
       {"ticks":1,"commands":[{"ship":"a","action":"lock","target":"e"}],"expect":{"outcomes":[
         {"kind":"commandApplied","sourceId":"a","targetId":"e","commandSeq":7,"reason":null}
