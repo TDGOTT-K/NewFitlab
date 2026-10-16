@@ -9,16 +9,19 @@ namespace NEngine.Dogma.Fit;
 internal static class ArmorCommandBurst
 {
     internal const string CoverageReason =
-        "partial source preparation #670: single-source static self-reception edges for published "
+        "partial bounded static self-reception #670: single-source receiver edges for published "
         + "42526/43552/88263, loaded armor charges 42832/42833/42834 and a ship hull; "
         + "6732 consumes final source 2469, without duplicating generic 6737/6776/5572; "
         + "buff13 selects hull267/268/269/270, buff14 selects fitted modules requiring3393/16069/24568 "
         + "for6/73 including offline recipients, buff15 selects hull265; native stacking metadata applies; "
         + "frozen legacy53ac7539 explicit assume_self_reception and complete DBuff3542233 definitions "
         + "adopted at medium confidence under12.1(3), not ordinary active rejection as a no-op control; "
-        + "retained #17 references certify inactive source values only; original pinned Pyfa armor receiver "
-        + "source and applicable active numerical controls remain unavailable in this worktree; "
-        + "execution/publication holds prevent capture, actual-main/head ne-check and exact-head CI; "
+        + "26 generated legacy controls via tools/capture/armor_burst_self.py cover all bearers/charges, "
+        + "online/active loaded and offline/active unloaded sources, strength skill11569 at0/III/V, "
+        + "Damnation hull and armor stacking; loaded/offline legacy charge participation conflicts "
+        + "with349 parent-online ruling and is not certified by these numerical controls; "
+        + "local/remote repair and offline receivers are measured; capital repair selector24568 is "
+        + "definition-audited only, not numerically certified; retained #17 inactive references unchanged; "
         + "external/multiple or mixed command/phenomena sources, fleet/range eligibility, activation, "
         + "payment, fuel and duration lifecycle remain unimplemented; no admission/API expansion; "
         + "overall unimplemented, all three weighted references remain residual, not whole-S2 completion";

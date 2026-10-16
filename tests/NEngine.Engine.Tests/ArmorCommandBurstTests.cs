@@ -62,7 +62,7 @@ public sealed class ArmorCommandBurstTests
         Assert.Equal((EffectCoverageCategory.Handler, EffectCoverageStatus.Unimplemented),
             (entry.Category, entry.Status));
         Assert.Equal(new[] { 42526, 43552, 88263 }, entry.TypeIds);
-        Assert.Contains("source preparation", entry.Reason);
+        Assert.Contains("partial bounded static self-reception", entry.Reason);
         Assert.Contains("all three weighted references remain residual", entry.Reason);
     }
 }
