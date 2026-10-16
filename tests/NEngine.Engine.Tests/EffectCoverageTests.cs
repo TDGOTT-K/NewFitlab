@@ -10,7 +10,7 @@ public sealed class EffectCoverageTests
     [Theory]
     [InlineData(6478, 2400, 40698, 47072)]
     [InlineData(6479, 2397, 40699, 47074)]
-    public void AreaPainterTrackingKeepsStandupResidualAndIndependentSourceModifiers(
+    public void AreaPainterTrackingClassifiesBothSourceKindsAndPreservesIndependentModifiers(
         int id, int duration, int shipModule, int structureModule)
     {
         var effect = Shared.Data.Effect(id);
@@ -20,7 +20,7 @@ public sealed class EffectCoverageTests
         Assert.True(Shared.Data.Modifiers(effect).IsEmpty);
         var entries = EffectCoverage.Generate(Shared.Data);
         var entry = Assert.Single(entries, e => e.EffectId == id);
-        Assert.Equal((EffectCoverageCategory.Runtime, EffectCoverageStatus.Unimplemented),
+        Assert.Equal((EffectCoverageCategory.Runtime, EffectCoverageStatus.NoStaticAttributeEffect),
             (entry.Category, entry.Status));
         Assert.Equal(new[] { shipModule, structureModule }, entry.TypeIds);
         var bearers = Shared.Data.Types.ToArray().Where(t => Shared.Data.TypeEffects(t).ToArray()
@@ -32,9 +32,9 @@ public sealed class EffectCoverageTests
                 (t.Published, t.CategoryId, t.GroupId));
             Assert.True(Assert.Single(Shared.Data.TypeEffects(t).ToArray(), e => e.EffectId == id).IsDefault);
         });
-        Assert.Contains("Standup fitted-source applicability remains unresolved", entry.Reason);
+        Assert.Contains("source-only no-static at medium confidence", entry.Reason);
         Assert.Contains("source inspection is not capture", entry.Reason);
-        Assert.Contains("6220475638", entry.Reason);
+        Assert.Contains("6224811570", entry.Reason);
         foreach (var independent in new[] { 2982, 6615, 6618, 7030 })
             Assert.Equal(EffectCoverageCategory.Generic,
                 EffectCoverage.Classify(Shared.Data, Shared.Data.Effect(independent), out _));
