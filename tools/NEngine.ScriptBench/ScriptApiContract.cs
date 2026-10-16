@@ -5,7 +5,7 @@ using System.Text.RegularExpressions;
 /// <summary>Small, fail-closed reader for the declaration subset used by nengine.d.ts.</summary>
 internal sealed class ScriptApiContract
 {
-    private sealed record Member(string Type, bool Optional, string? Parameters);
+    private sealed record Member(string Type, bool Optional, string? Parameters, Member? Next = null);
     private readonly Dictionary<string, Dictionary<string, Member>> interfaces = new(StringComparer.Ordinal);
     private readonly Dictionary<string, string> aliases = new(StringComparer.Ordinal);
 
@@ -25,8 +25,14 @@ internal sealed class ScriptApiContract
                 if (line.StartsWith("[key: string]: ", StringComparison.Ordinal))
                     members.Add("*", new(line[15..^1], false, null));
                 else if (match.Success)
-                    members.Add(match.Groups[1].Value, new(match.Groups[4].Value,
-                        match.Groups[2].Value == "?", match.Groups[3].Success ? match.Groups[3].Value : null));
+                {
+                    var key = match.Groups[1].Value;
+                    members.TryGetValue(key, out var prior);
+                    var parameters = match.Groups[3].Success ? match.Groups[3].Value : null;
+                    if (prior is not null && (parameters is null || prior.Parameters is null))
+                        throw new InvalidOperationException("Duplicate non-method declaration: " + line);
+                    members[key] = new(match.Groups[4].Value, match.Groups[2].Value == "?", parameters, prior);
+                }
                 else throw new InvalidOperationException("Unsupported declaration: " + line);
             }
             interfaces.Add(block.Groups[1].Value, members);
@@ -45,6 +51,9 @@ internal sealed class ScriptApiContract
         var index = 0;
         foreach (var ship in observed["visible"]!.AsArray())
             Check(ship!, "Ship", $"visible[{index++}]", errors);
+        index = 0;
+        foreach (var station in observed["structures"]!.AsArray())
+            Check(station!, "Station", $"structures[{index++}]", errors);
         return errors;
     }
 
@@ -74,13 +83,16 @@ internal sealed class ScriptApiContract
     {
         if (actual["kind"]!.GetValue<string>() != "function")
         { errors.Add(path + ": expected method"); return; }
-        var parameters = Split(member.Parameters![1..^1], ',');
-        var required = parameters.Count(p => !p.Contains('?', StringComparison.Ordinal)
-            && !p.StartsWith("...", StringComparison.Ordinal));
-        var variadic = parameters.Any(p => p.StartsWith("...", StringComparison.Ordinal));
         var arity = actual["arity"]!.GetValue<int>();
-        if (arity < required || (!variadic && arity > parameters.Count))
-            errors.Add(path + ": runtime arity " + arity + " disagrees with " + member.Parameters);
+        for (var overload = member; overload is not null; overload = overload.Next)
+        {
+            var parameters = Split(overload.Parameters![1..^1], ',');
+            var required = parameters.Count(p => !p.Contains('?', StringComparison.Ordinal)
+                && !p.StartsWith("...", StringComparison.Ordinal));
+            var variadic = parameters.Any(p => p.StartsWith("...", StringComparison.Ordinal));
+            if (arity >= required && (variadic || arity <= parameters.Count)) return;
+        }
+        errors.Add(path + ": runtime arity " + arity + " disagrees with declared overloads");
     }
 
     private void Check(JsonNode actual, string type, string path, List<string> errors)
@@ -116,6 +128,11 @@ internal sealed class ScriptApiContract
         }
         else if (interfaces.ContainsKey(type)) CheckObject(actual, type, path, errors);
         else if (aliases.TryGetValue(type, out var alias)) Check(actual, alias, path, errors);
+        else if (type.StartsWith('"') && type.EndsWith('"'))
+        {
+            if (kind != "string" || actual["value"]!.GetValue<string>() != type[1..^1])
+                errors.Add(path + ": expected literal " + type);
+        }
         else if (type is "number" or "string" or "boolean" or "undefined" or "null")
         { if (kind != type) errors.Add(path + ": expected " + type + ", observed " + kind); }
         else if (double.TryParse(type, NumberStyles.Float, CultureInfo.InvariantCulture, out var literal))

@@ -37,9 +37,14 @@ internal static class ScriptApiProbe
         const names=Object.getOwnPropertyNames(globalThis)
           .filter(key=>(!standard.has(key) || key==='console')
             && key!=='__scenario');
-        const visible=Object.values(Game.systems).flatMap(system=>system.find());
+        const systems=Object.values(Game.systems);
+        const visible=systems.flatMap(system=>system.find());
+        const structures=systems.flatMap(system=>[
+          ...system.find(FIND_STRUCTURES),...system.overview(FIND_STRUCTURES)]);
+        // Inspect injected objects, not raw observations: Module.reload is a method after wrapping.
         RawMemory.set(JSON.stringify({globals:{kind:'object',members:Object.fromEntries(names
           .map(key=>[key,describe(globalThis[key])]))},
+          structures:structures.map(station=>describe(Game.getObjectById(station.id))),
           visible:visible.map(ship=>describe(Game.getObjectById(ship.id)))}));
         """;
 }
