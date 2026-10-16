@@ -46,6 +46,7 @@ public static class EffectCoverage
             return Verdict(EffectCoverageCategory.Handler, effect.EffectId == 4928
                 ? "initial static armor resistances only; runtime adaptation is not implemented"
                 : effect.EffectId == 6753 ? TitanPhenomena.CoverageReason
+                : effect.EffectId == ShieldCommandBurst.EffectId ? ShieldCommandBurst.CoverageReason
                 : effect.EffectId == EntosisLink.EffectId ? EntosisLink.CoverageReason
                 : effect.EffectId == 17
                     ? "fitted mining yield consumes drone 428 / 100 and eligible character 428 / 100; "
@@ -127,8 +128,6 @@ public static class EffectCoverage
         // Loaded-charge/skill/hull source bonuses are generic effects 6737/6776/5572, not this effect.
         6732 => "armor command burst applies bonuses to recipients; receiver application is not implemented; "
             + "module-local source values are calculated by charge, skill and hull modifiers",
-        6733 => "shield burst receiver application is unimplemented; "
-            + "source charge/skill/hull modifiers are generic (6737/6777/5573)",
         6734 => "skirmish burst receiver application is unimplemented; "
             + "source charge/skill/hull modifiers are generic (6737/6779/5574)",
         6735 => "information burst receiver application is unimplemented; "

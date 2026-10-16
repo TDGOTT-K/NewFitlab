@@ -23,13 +23,13 @@ public static partial class StaticEffectCoverage {
     ];
     public static EffectCoverageStatus Classify(StaticData data, in EffectDef effect,
         EffectCoverageCategory category, string detail, out string reason) {
+        if (effect.EffectId == ShieldCommandBurst.EffectId) return ShieldCommandBurst.StaticCoverage(out reason);
         if (effect.EffectId is 6753 or 6672) return PartialStaticCoverage(effect.EffectId, out reason);
         reason = detail;
         if (category is EffectCoverageCategory.Generic or EffectCoverageCategory.Handler)
             return EffectCoverageStatus.Implemented;
-        if (category == EffectCoverageCategory.Marker && effect.EffectId == 132) // skillLevel substitution
-            return EffectCoverageStatus.Implemented;
-        if (category == EffectCoverageCategory.Marker) return EffectCoverageStatus.NoStaticAttributeEffect;
+        if (category == EffectCoverageCategory.Marker) return effect.EffectId == 132 // skillLevel substitution
+            ? EffectCoverageStatus.Implemented : EffectCoverageStatus.NoStaticAttributeEffect;
         if (category == EffectCoverageCategory.Gap) return EffectCoverageStatus.Unimplemented;
         // #188: all 11 SDE bearers audited; all eight published variants and three scripts
         // have real paired source captures. Script/skill/rig/implant writes are independent effects.
