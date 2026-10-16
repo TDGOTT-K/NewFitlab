@@ -5,6 +5,7 @@ using System.Text;
 using NEngine.Data;
 using NEngine.Dogma.Fit;
 using NEngine.Rules.Eve.Combat.Admission;
+using NEngine.Scripting;
 
 namespace NEngine.Host.CombatReplay;
 
