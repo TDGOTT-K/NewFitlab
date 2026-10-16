@@ -23,8 +23,7 @@ public sealed partial class ScenarioScriptTests
     }
 
     [Theory]
-    [InlineData(false)]
-    [InlineData(true)]
+    [InlineData(false), InlineData(true)]
     public async Task Station_lifecycle_facts_reach_only_the_owner_at_the_published_times(bool observer)
     {
         const string source = "module.exports.loop=()=>{Memory.facts=(Memory.facts||[]).concat("
@@ -37,16 +36,14 @@ public sealed partial class ScenarioScriptTests
             Stations = [new("jita", 5_000_000, 185, 10)], Commands =
                 [new(1, "red", new("a", "dock", Target: "jita")),
                  new(2, "red", new("a", "resupply", Quantity: 7)), new(12, "red", new("a", "undock"))] };
-        if (observer) input = input with { Ships = input.Ships.Append(new("c", "red", "Gamma",
-            input.Ships[0].Fit)).ToArray() };
+        if (observer) input = input with { Ships = [.. input.Ships, new("c", "red", "Gamma", input.Ships[0].Fit)] };
         var session = CombatReplaySession.Open(Shared.Data, input);
         try
         {
             for (var tick = 1; tick <= 13; tick++)
             {
                 var frame = session.Step("tick-" + tick, session.Revision).Frames.Single();
-                var snapshot = Snapshot(session);
-                Assert.NotNull(Ship(snapshot, "a"));
+                var snapshot = Snapshot(session); Assert.NotNull(Ship(snapshot, "a"));
                 var expected = frame.Events.Where(e => e.TargetId == "jita")
                     .Select(e => new { e.TimeUs, e.Kind, e.SourceId, e.TargetId }).ToArray();
                 var actual = snapshot["events"]!.AsArray().Where(e => e!["targetId"]?.GetValue<string>() == "jita");
