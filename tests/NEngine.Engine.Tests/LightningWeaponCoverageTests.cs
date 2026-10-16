@@ -16,8 +16,8 @@ public sealed class LightningWeaponCoverageTests
                 effect.DischargeAttributeId, effect.DurationAttributeId, effect.RangeAttributeId,
                 effect.FalloffAttributeId, effect.TrackingSpeedAttributeId, effect.ResistanceAttributeId));
         Assert.True(Shared.Data.Modifiers(effect).IsEmpty);
-        var bearer = Assert.Single(Shared.Data.Types.ToArray().Where(t => Shared.Data.TypeEffects(t).ToArray()
-            .Any(e => e.EffectId == 6447))); // No publication, category or default filter.
+        var bearer = Assert.Single(Shared.Data.Types.ToArray(), t => Shared.Data.TypeEffects(t).ToArray()
+            .Any(e => e.EffectId == 6447)); // No publication, category or default filter.
         Assert.Equal((35928, 66, 1333, true, 0),
             (bearer.TypeId, bearer.CategoryId, bearer.GroupId, bearer.Published, bearer.SkillCount));
         Assert.Equal(new[] { (12, false), (16, false), (6447, true) },
