@@ -381,7 +381,7 @@ public static partial class StaticEffectCoverage {
         if (effect.EffectId == 6691) return EntityEnergyNeutralizerStaticCoverage(out reason);
         if (effect.EffectId == 6216) return StructureNeutralizerStaticCoverage(out reason);
         if (effect.EffectId == 6685) return StructureEcmStaticCoverage(out reason);
-        if (effect.EffectId is 6682 or 6683) return StructureWebOrPainterStaticCoverage(effect.EffectId, out reason);
+        if (effect.EffectId is 6682 or 6683 or 6686) return StructureEwarStaticCoverage(effect.EffectId, out reason);
         if (effect.EffectId == 7166) return MutadaptiveRepairStaticCoverage(out reason);
         if (effect.EffectId == 6652) return AncillaryRemoteShieldStaticCoverage(out reason);
         if (effect.EffectId == 6695) return EntityEcmStaticCoverage(out reason);

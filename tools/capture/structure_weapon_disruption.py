@@ -1,6 +1,5 @@
 """#659: bounded native fitted-source audit for6686, not recipient or ne-check coverage.
 
-Prepared SOURCE-ONLY; running this collector requires a separately authorized window.
 Use pinned local --sde/--pyfa/--db/--legacy-root inputs. --capture writes supporting
 evidence; otherwise repeat real dispatch and compare without rewriting references.
 No rig/security controls:6672 belongs to#596, and6684 belongs to#595.
@@ -25,7 +24,11 @@ def sde_audit(sde):
     lock, (effects, types, groups, dogma, dynamic, definitions) = load_sde(sde,
         ("dogmaEffects", "types", "groups", "typeDogma", "dynamicItemAttributes", "dogmaAttributes"))
     effect = effects[EFFECT]
-    assert effect["name"] == NAME and effect["effectCategoryID"] == 2
+    assert effect == {"_key": EFFECT, "disallowAutoRepeat": False, "dischargeAttributeID": 6,
+        "durationAttributeID": 73, "effectCategoryID": 2, "electronicChance": False,
+        "falloffAttributeID": 2044, "guid": "effects.Laser", "isAssistance": False,
+        "isOffensive": True, "isWarpSafe": False, "name": NAME, "propulsionChance": False,
+        "published": False, "rangeAttributeID": 54, "rangeChance": False, "resistanceAttributeID": 2113}
     # Census first, without publication, category or default-effect filtering.
     assert sorted(t for t, d in dogma.items() if any(e["effectID"] == EFFECT
                   for e in d.get("dogmaEffects", []))) == list(BEARERS)
@@ -35,6 +38,9 @@ def sde_audit(sde):
     source_groups, source_skills, charge_groups = set(), set(), set()
     for tid in BEARERS:
         assert types[tid]["published"] and groups[types[tid]["groupID"]]["categoryID"] == 66
+        assert types[tid]["groupID"] == 1719
+        assert dogma[tid]["dogmaEffects"] == [
+            {"effectID": e, "isDefault": e == EFFECT} for e in (13, 16, EFFECT)]
         source_groups.add(types[tid]["groupID"])
         attributes = {a["attributeID"]: a["value"] for a in dogma[tid]["dogmaAttributes"]}
         source_skills.update(int(v) for a, v in attributes.items() if a in skill_attributes and v > 0)
@@ -46,6 +52,8 @@ def sde_audit(sde):
     independent.update(e for e, row in effects.items() if any(
         m.get("groupID") in source_groups or m.get("skillTypeID") in source_skills
         for m in row.get("modifierInfo", [])))
+    assert not scripts and not charge_groups and not source_skills
+    assert independent == {13, 16, 6406, 6407}
     mappings = {str(t): row for t, row in dynamic.items() if any(
         set(m["applicableTypes"]) & set(BEARERS) or m["resultingType"] in BEARERS
         for m in row["inputOutputMapping"])}
