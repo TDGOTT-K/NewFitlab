@@ -1,0 +1,16 @@
+[
+  ["Improved Drop Booster x1", "Ragnarok", null],
+  ["Hobgoblin II x3\nEMP S x4", "Ragnarok", null],
+  ["Firbolg I x2\nDamage Control II x1", "Ragnarok", null],
+  ["[Cargo]\nHobgoblin II x3", "Ragnarok", null],
+  ["[Cargo]\nFirbolg I x2", "Ragnarok", null],
+  ["[Cargo]\nCybernetic Subprocessor - Basic x1", "Ragnarok", null],
+  ["Standard Drop Booster\n\nHobgoblin II x3", "Ragnarok", null],
+  ["Standup Stasis Webification Burst Projector x2", "Fortizar", null],
+  ["Standup Energy Neutralization Burst Projector x1", "Fortizar", null],
+  ["[Cargo]\nStandup Stasis Webification Burst Projector", "Fortizar", null],
+  ["[Cargo]\nStandup Energy Neutralization Burst Projector", "Fortizar", null],
+  ["[Empty Med slot]\nStandup Stasis Webification Burst Projector\n\nStandup Stasis Webification Burst Projector x2", "Fortizar", "med:1"],
+  ["Standup Energy Neutralization Burst Projector\n\n[Cargo]\nStandup Energy Neutralization Burst Projector", "Fortizar", "med:0"],
+  ["[Empty High slot]\n200mm AutoCannon II, EMP S /offline\n\nCybernetic Subprocessor - Basic\n\n[Cargo]\nDamage Control II x2", "Rifter", "high:1"]
+]
