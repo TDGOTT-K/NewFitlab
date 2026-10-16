@@ -7,6 +7,40 @@ namespace NEngine.Engine.Tests;
 
 public sealed class EffectCoverageTests
 {
+    [Theory]
+    [InlineData(4491, 24554, "superWeaponGallente", "thermal118")]
+    [InlineData(4492, 23674, "superWeaponMinmatar", "explosive116")]
+    public void SuperweaponResidualReasonsRetainTheirOwnSourcesAndUnresolvedActiveBoundary(
+        int id, int typeId, string name, string damageInput)
+    {
+        var effect = Shared.Data.Effect(id);
+        Assert.Equal((name, EffectCategory.Target, true, false, 6, 73, -1, -1, -1, -1),
+            (Shared.Data.Name(effect), effect.Category, effect.IsOffensive, effect.IsAssistance,
+                effect.DischargeAttributeId, effect.DurationAttributeId, effect.RangeAttributeId,
+                effect.FalloffAttributeId, effect.TrackingSpeedAttributeId, effect.ResistanceAttributeId));
+        Assert.True(Shared.Data.Modifiers(effect).IsEmpty);
+        var bearer = Assert.Single(Shared.Data.Types.ToArray().Where(t => Shared.Data.TypeEffects(t).ToArray()
+            .Any(e => e.EffectId == id)));
+        Assert.Equal((typeId, true, 7, 588), (bearer.TypeId, bearer.Published, bearer.CategoryId, bearer.GroupId));
+        Assert.Equal(new[] { (12, false), (16, false), (id, true) },
+            Shared.Data.TypeEffects(bearer).ToArray().Select(e => (e.EffectId, e.IsDefault)));
+        var entries = EffectCoverage.Generate(Shared.Data);
+        var entry = Assert.Single(entries, e => e.EffectId == id);
+        Assert.Equal((EffectCoverageCategory.Runtime, EffectCoverageStatus.Unimplemented),
+            (entry.Category, entry.Status));
+        Assert.Equal(new[] { typeId }, entry.TypeIds);
+        Assert.Contains(new TypeEffect(2402, false), Shared.Data.TypeEffects(Shared.Data.Type(88377)).ToArray());
+        foreach (var evidence in new[] { damageInput, "IMPERATIVE_EFFECT_ADAPTER_MISSING", "online inactive",
+                     "not activation pairs", "own-hull applicability remains unestablished", "6221020639" })
+            Assert.Contains(evidence, entry.Reason);
+        foreach (var independent in new[] { 152, 163, 2402, 6642, 6649, 6650 })
+            Assert.Equal(EffectCoverageCategory.Generic,
+                EffectCoverage.Classify(Shared.Data, Shared.Data.Effect(independent), out _));
+        foreach (var sibling in new[] { 4489, 4490 })
+            Assert.DoesNotContain("669#issuecomment-6221020639",
+                Assert.Single(entries, e => e.EffectId == sibling).Reason);
+    }
+
     [Fact]
     public void TrackingDisruptorRetainsPublishedAndUnpublishedBearersWithoutExpandingRuntime()
     {

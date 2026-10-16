@@ -31,10 +31,10 @@ public static partial class StaticEffectCoverage {
             return EffectCoverageStatus.Implemented;
         if (category == EffectCoverageCategory.Marker) return EffectCoverageStatus.NoStaticAttributeEffect;
         if (category == EffectCoverageCategory.Gap) return EffectCoverageStatus.Unimplemented;
+        if (effect.EffectId is 4491 or 4492) return GallenteMinmatarSourceCoverage(effect.EffectId, out reason);
         // #188: all 11 SDE bearers audited; all eight published variants and three scripts
         // have real paired source captures. Script/skill/rig/implant writes are independent effects.
-        if (effect.EffectId == 6427)
-        {
+        if (effect.EffectId == 6427) {
             reason = "SDE 3503375 remoteSensorBoostFalloff binds fitted source 6/73/54/2044; "
                 + "all eight published bearers have unchanged Pyfa Effect6427 and legacy EveSensorBoost "
                 + "source dispatch; 24 legitimate online/active controls preserve fitted attributes; "
