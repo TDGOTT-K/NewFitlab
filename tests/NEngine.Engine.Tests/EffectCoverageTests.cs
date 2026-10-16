@@ -196,7 +196,7 @@ public sealed class EffectCoverageTests
     }
 
     [Fact]
-    public void InformationBurstRetainsEverySourceWithoutClaimingReceiverSupport()
+    public void InformationBurstRetainsEverySourceWithoutClaimingWholeReceiverSupport()
     {
         var effect = Shared.Data.Effect(6735);
         Assert.Equal(("moduleBonusWarfareLinkInfo", EffectCategory.Active, false, 6, 73, 54),
@@ -212,12 +212,14 @@ public sealed class EffectCoverageTests
             e => e.EffectId == 6735).IsDefault));
         var entries = EffectCoverage.Generate(Shared.Data);
         var entry = Assert.Single(entries, e => e.EffectId == 6735);
-        Assert.Equal((EffectCoverageCategory.Runtime, EffectCoverageStatus.NoStaticAttributeEffect),
+        Assert.Equal((EffectCoverageCategory.Runtime, EffectCoverageStatus.Unimplemented),
             (entry.Category, entry.Status));
         Assert.Equal(expected, entry.TypeIds);
         Assert.Contains("addCommandBonus", entry.Reason);
         Assert.Contains("unimplemented runtime behavior", entry.Reason);
         Assert.Contains("541#issuecomment-6150898286", entry.Reason);
+        Assert.Contains("partial Expedition static self-reception", entry.Reason);
+        Assert.Contains("not whole6735 or S2 completion", entry.Reason);
         foreach (var id in new[] { 6737, 6778, 5575 })
             Assert.Equal(EffectCoverageCategory.Generic,
                 EffectCoverage.Classify(Shared.Data, Shared.Data.Effect(id), out _));
