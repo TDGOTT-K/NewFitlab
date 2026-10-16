@@ -304,9 +304,9 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation, IVisi
     public IEnumerable<GlobalId> Visible(IPartitionContext context, PartyId observer)
     {
         var space = Kernel.Api<SpaceApi>(EveModules.Id(EveModule.Space));
-        var defense = Kernel.Api<DefenseApi>(EveModules.Id(EveModule.Defense));
         for (var s = 0; s < Definition.Ships.Length; s++)
-            if (defense.InSpace(Definition.Ship(s))
+            // Destroyed contacts still carry destruction events; only station docking hides a hull here.
+            if ((!HasStation || !StationState(Definition.Ship(s)).Docked)
                 && CanSee(observer, space.Read(Definition.Ship(s)).Position))
                 yield return ships[Definition.Ships[s].Id];
     }

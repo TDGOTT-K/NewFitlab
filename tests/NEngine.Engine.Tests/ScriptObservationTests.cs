@@ -17,70 +17,9 @@ public sealed partial class ScenarioScriptTests
         using var script = new ScenarioScript(Encoding.UTF8.GetString(ReplayJson.Bytes(
             Bundle("module.exports.loop=()=>{" + body + "};"))), 17, 0.01);
         var tick = script.Tick(snapshot.ToJsonString());
-        Assert.False(tick.Limited);
-        var output = JsonNode.Parse(tick.Serialized!)!;
-        Assert.Null(output["fault"]);
-        Assert.Empty(output["commands"]!.AsArray());
+        Assert.False(tick.Limited); var output = JsonNode.Parse(tick.Serialized!)!;
+        Assert.Null(output["fault"]); Assert.Empty(output["commands"]!.AsArray());
         return JsonNode.Parse(output["memory"]!.GetValue<string>())!;
-    }
-
-    [Fact]
-    public void Owned_docked_ships_remain_available_to_scripts()
-    {
-        var snapshot = JsonNode.Parse("{\"time\":1,\"owner\":\"red\",\"ships\":[{"
-            + "\"id\":\"a\",\"name\":\"Alpha\",\"owner\":\"red\",\"kind\":\"ship\","
-            + "\"state\":\"docked\",\"modules\":[]}]}")!;
-        var memory = RunSnapshot(snapshot, "Memory.ship=Game.ships.Alpha.id;");
-        Assert.Equal("a", memory["ship"]!.GetValue<string>());
-    }
-
-    [Fact]
-    public async Task Docked_enemy_is_removed_from_owner_visibility_until_undock()
-    {
-        var fit = CombatReplaySessionTests.Fit("[Rifter, station]\nExpanded Cargohold II\n\n\n"
-            + "200mm AutoCannon II, EMP S");
-        var input = new ScenarioInput(17, 12,
-            [new("red", "Red", "#c44"), new("blue", "Blue", "#44c")],
-            [new("a", "red", "Alpha", fit), new("b", "blue", "Beta", fit)],
-            [new(1, "red", new("a", "dock", Target: "jita")),
-             new(12, "red", new("a", "undock"))],
-            Setup: "setup.place('a',[0,0,0],[0,0,0]);setup.place('b',[0,0,0],[0,0,0]);",
-            Stations: [new("jita", 5_000_000, 185, 10)]);
-        var session = CombatReplaySession.Open(Shared.Data, input);
-        try
-        {
-            Assert.Equal(2, Node(session.Observe("blue"))["observation"]!["ships"]!.AsArray().Count);
-            session.Step("dock", 0, 1);
-            var blue = Node(session.Observe("blue"));
-            var red = Node(session.Observe("red"));
-            Assert.Single(blue["observation"]!["ships"]!.AsArray());
-            Assert.Equal("b", blue["observation"]!["ships"]![0]! ["id"]!.GetValue<string>());
-            Assert.Single(red["observation"]!["ships"]!.AsArray());
-            Assert.Equal("a", red["observation"]!["ships"]![0]!["id"]!.GetValue<string>());
-            var hidden = RunSnapshot(blue["observation"]!, """
-                const s=Game.ships.Beta, enemy=Game.getObjectById('a');
-                Memory.lookup=enemy; Memory.find=s.system.find(FIND_SHIPS).length;
-                Memory.overview=s.system.overview(FIND_SHIPS).length;
-                Memory.range=s.pos.findInRange(FIND_SHIPS,1e20).length;
-                Memory.relative=Object.keys(s.relative).join(',');
-                """);
-            Assert.Null(hidden["lookup"]);
-            Assert.Equal(1, hidden["find"]!.GetValue<int>());
-            Assert.Equal(1, hidden["overview"]!.GetValue<int>());
-            Assert.Equal(1, hidden["range"]!.GetValue<int>());
-            Assert.Equal("b", hidden["relative"]!.GetValue<string>());
-
-            session.Step("undock", 1, 11);
-            var visible = Node(session.Observe("blue"));
-            Assert.Equal(2, visible["observation"]!["ships"]!.AsArray().Count);
-            var restored = RunSnapshot(visible["observation"]!, """
-                const s=Game.ships.Beta, enemy=Game.getObjectById('a');
-                Memory.lookup=enemy && enemy.id; Memory.find=s.system.find(FIND_SHIPS).length;
-                """);
-            Assert.Equal("a", restored["lookup"]!.GetValue<string>());
-            Assert.Equal(2, restored["find"]!.GetValue<int>());
-        }
-        finally { await session.CloseAsync(); }
     }
 
     [Theory]
@@ -125,30 +64,40 @@ public sealed partial class ScenarioScriptTests
         }
         finally { await session.CloseAsync(); }
     }
-    [Fact]
-    public async Task Leaving_grid_removes_lookup_queries_references_and_hidden_events()
+    [Theory, InlineData(false, 0), InlineData(true, 0), InlineData(true, 300)]
+    public async Task Leaving_grid_or_docking_removes_lookup_queries_references_and_hidden_events(bool dock, int drift)
     {
-        var input = Input() with { Scripts = null, Grids = TwoGrids(), Setup =
-            "setup.place('b',[5000,0,0],[300,0,0]);setup.lock('a','b');" };
-        var session = CombatReplaySession.Open(Shared.Data, input);
+        var session = CombatReplaySession.Open(Shared.Data, Input() with { Scripts = null, Grids = TwoGrids(),
+            Ships = [Input().Ships[0], Input().Ships[1] with { Fit = Input().Ships[0].Fit }],
+            Stations = dock ? [new("jita", 5_000_000, 185, 10)] : null,
+            Commands = dock ? [new(1, "blue", new("b", "dock", Target: "jita")),
+                new(2, "blue", new("b", "resupply", Quantity: 7)), new(12, "blue", new("b", "undock"))] : null,
+            Setup = "setup.place('b',[5000,0,0],[" + (dock ? "0" : "300") + ",0,0]);setup.lock('a','b');"
+                + $"setup.place('a',[5000,0,0],[{drift},0,0]);setup.setModuleTarget('a','high:0','b');" });
         try
         {
             Assert.Equal(2, Snapshot(session)["ships"]!.AsArray().Count);
-            session.Step("move", 0, 2);
-            var snapshot = Snapshot(session);
-            Assert.Single(snapshot["ships"]!.AsArray());
-            Assert.Empty(Ship(snapshot, "a")["locks"]!.AsArray());
+            session.Step("hide", 0, 7); var snapshot = Snapshot(session);
+            Assert.Single(snapshot["ships"]!.AsArray()); Assert.Empty(Ship(snapshot, "a")["locks"]!.AsArray());
             Assert.DoesNotContain("\"b\"", snapshot.ToJsonString());
             Assert.DoesNotContain("\"b\"", Node(session.Observe("red"))["entities"]!.ToJsonString());
             var memory = RunSnapshot(snapshot, """
-                const s=Game.ships.Alpha;
-                Memory.hidden=Game.getObjectById('b');
-                Memory.find=s.system.find(FIND_HOSTILE_SHIPS).length;
-                Memory.overview=s.system.overview(FIND_HOSTILE_SHIPS).length;
+                const s=Game.ships.Alpha, sys=s.system; Memory.hidden=Game.getObjectById('b');
+                Memory.find=sys.find(FIND_HOSTILE_SHIPS).length;Memory.overview=sys.overview(FIND_HOSTILE_SHIPS).length;
                 Memory.range=s.pos.findInRange(FIND_HOSTILE_SHIPS,1e20).length;
                 """);
             Assert.Null(memory["hidden"]);
             foreach (var key in new[] { "find", "overview", "range" }) Assert.Equal(0, memory[key]!.GetValue<int>());
+            if (dock) {
+                var own = Node(session.Observe("blue"))["observation"]!;
+                Assert.Equal("docked", Ship(own, "b")["state"]!.GetValue<string>());
+                Assert.True(RunSnapshot(own, "Memory.own=Game.getObjectById('b')===Game.ships.Beta;")["own"]!
+                    .GetValue<bool>());
+                session.Step("undock", 1, 5); snapshot = Snapshot(session);
+                Assert.Equal(drift == 0 ? 2 : 1, snapshot["ships"]!.AsArray().Count);
+                Assert.Equal(drift == 0 ? "b" : null,
+                    RunSnapshot(snapshot, "Memory.id=Game.getObjectById('b')?.id ?? null;")["id"]?.GetValue<string>());
+            }
             using var file = new ReplayTestFile(); session.Export(file.Path);
             Assert.True(ReplayVerifier.Verify(Shared.Data, file.Path).Valid);
         }
