@@ -26,6 +26,9 @@ public sealed class EffectCoverageTests
         Assert.Equal(new[] { 42522 }, entry.TypeIds);
         Assert.Contains("static own-hull shield/motion reception", entry.Reason);
         Assert.Contains("IMPERATIVE_EFFECT_ADAPTER_MISSING", entry.Reason);
+        Assert.Contains("native assume_self_reception selects only 6753 or group1770 effects6732..6736", entry.Reason);
+        Assert.Contains("type42522/default6719 has no applicable receiver dispatch there", entry.Reason);
+        Assert.Contains("ARCHITECTURE12.1(5) does not establish no-static", entry.Reason);
         Assert.Contains("inactive controls do not certify", entry.Reason);
         Assert.False(SpecialEffects.Handlers.ContainsKey(6719));
         foreach (var skillEffect in new[] { 208, 6807 })
