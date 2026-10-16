@@ -8,7 +8,7 @@ using NEngine.Rules.Eve.Combat.Station;
 namespace NEngine.Rules.Eve.Combat.Targeting;
 
 /// <summary>
-/// Completed scenario-given locks of one ship, fixed slots (-1 empty).
+/// Historical scalar-slice lock layout (-1 empty); live sessions use fitted-capacity LockSlot tables.
 /// C5 removes locks on hull destruction; C7 removes out-of-range locks after fitted sensor settlement.
 /// </summary>
 public readonly record struct LockRow(int T0, int T1, int T2, int T3)
