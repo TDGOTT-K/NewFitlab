@@ -110,14 +110,11 @@ public sealed partial class ScenarioScriptTests
             var commands = result.Records.SelectMany(r => r.Commands).ToArray();
             Assert.Equal(new[] { "orbit", "keepAtRange", "alignTo" },
                 commands.Select(c => c.Command.Action).ToArray());
-            Assert.Equal(1000, commands[0].Command.Range);
-            Assert.Equal(1500, commands[1].Command.Range);
-            Assert.Equal("orbit", result.Frames[0].Entities[0].Nav!.Mode);
-            Assert.Equal(1000, result.Frames[0].Entities[0].Nav!.Distance);
-            Assert.Equal("keepAtRange", result.Frames[2].Entities[0].Nav!.Mode);
-            Assert.Equal("alignTo", result.Frames[3].Entities[0].Nav!.Mode);
-            using var file = new ReplayTestFile(); session.Export(file.Path);
-            Assert.True(ReplayVerifier.Verify(Shared.Data, file.Path).Valid);
+            Assert.Equal(new double?[] { 1000, 1500, null }, commands.Select(c => c.Command.Range));
+            var navigation = result.Frames.Select(f => f.Entities[0].Nav!).ToArray();
+            Assert.Equal(new[] { "orbit", "orbit", "keepAtRange", "alignTo" }, navigation.Select(n => n.Mode));
+            Assert.Equal(new double?[] { 1000, 1000, 1500, null }, navigation.Select(n => n.Distance));
+            using var file = new ReplayTestFile(); session.Export(file.Path); file.Verify();
         }
         finally { await session.CloseAsync(); }
     }
@@ -256,24 +253,27 @@ public sealed partial class ScenarioScriptTests
     }
 
     [Fact]
-    public async Task Last_slot_call_wins_and_unchanged_final_state_produces_no_command()
+    public async Task Last_successful_maneuver_call_wins_and_unchanged_final_state_is_not_recorded()
     {
-        var session = CombatReplaySession.Open(Shared.Data, Input("""
-            module.exports.loop=()=>{
-              const s=Game.ships.Alpha;
-              s.approach('b'); s.stop();
-              for(const m of s.modules) {m.activate(); m.deactivate();}
-              Memory.calls=(Memory.calls||0)+1;
-            };
-            """));
-        try
+        var path = Path.Combine(ScenarioStdioClient.Root, "tests/fixtures/script-maneuver-arbitration.json");
+        foreach (var sample in JsonNode.Parse(File.ReadAllText(path))!.AsArray())
         {
-            var result = session.Step("all", 0, 3);
-            Assert.All(result.Records, record => Assert.Empty(record.Commands));
-            Assert.Equal("{\"calls\":3}", Node(session.Observe("red"))["memory"]!.GetValue<string>());
-            Assert.All(result.Frames, f => Assert.Equal("stop", f.Entities[0].Nav!.Mode));
+            var input = Input("module.exports.loop=()=>{const s=Game.ships.Alpha;"
+                + sample!["source"]!.GetValue<string>() + "Memory.calls=(Memory.calls||0)+1;};", 3)
+                with { Stations = [new("jita", 5_000_000, 185, 10)] };
+            input = input with { Ships = input.Ships.Select(s => s with { Fit = input.Ships[0].Fit }).ToArray() };
+            var session = CombatReplaySession.Open(Shared.Data, input);
+            try
+            {
+                var result = session.Step(sample["name"]!.GetValue<string>(), 0, 3);
+                Same(sample["actions"], Node(result.Records.SelectMany(r => r.Commands).Select(c => c.Command.Action)));
+                Same(sample["memory"], JsonNode.Parse(Node(session.Observe("red"))["memory"]!.GetValue<string>()));
+                Assert.All(result.Frames, f => Assert.Equal(sample["state"]!.GetValue<string>(), f.Entities[0].State));
+                Assert.All(result.Frames, f => Same(sample["mode"], Node(f.Entities[0].Nav!.Mode)));
+                using var file = new ReplayTestFile(); session.Export(file.Path); file.Verify();
+            }
+            finally { await session.CloseAsync(); }
         }
-        finally { await session.CloseAsync(); }
     }
 
     [Fact]
