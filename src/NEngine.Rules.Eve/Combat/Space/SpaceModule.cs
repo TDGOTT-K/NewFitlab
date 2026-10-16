@@ -135,12 +135,13 @@ internal sealed partial class SpaceModule(CombatDefinition definition) : ISimula
 
     /// <summary>
     /// Direct controls and persistent navigation share the station owner's movement notification.
-    /// Zero thrust does not end undock protection, including accepted maneuvers that remain stationary.
+    /// Only nonzero translational thrust or steering an already moving ship ends protection.
+    /// Align steering changes heading without accelerating a stationary ship.
     /// </summary>
-    private void SetMovementThrust(EntityId ship, Vec3 thrust, long nowUs)
+    private void SetMovementThrust(EntityId ship, Vec3 thrust, long nowUs, bool steeringOnly = false)
     {
         controls.Write(ship, new(thrust, nowUs));
-        if (thrust != Vec3.Zero)
+        if (steeringOnly ? rows.Read(ship).Velocity != Vec3.Zero : thrust != Vec3.Zero)
             stationCommands?.EndProtection(ship);
     }
 

@@ -138,8 +138,9 @@
       {"tick":1,"owner":"red","command":{"ship":"a","action":"dock","target":"jita"}},
       {"tick":12,"owner":"red","command":{"ship":"a","action":"undock"}},
       {"tick":13,"owner":"blue","command":{"ship":"b","action":"lock","target":"a"}},
-      {"tick":13,"owner":"red","command":{"ship":"a","action":"alignTo","target":"b"}},
-      {"tick":15,"owner":"blue","command":{"ship":"b","action":"lock","target":"a"}}
+      {"tick":13,"owner":"red","command":{"ship":"a","action":"approach","target":"b"}},
+      {"tick":15,"owner":"blue","command":{"ship":"b","action":"lock","target":"a"}},
+      {"tick":14,"owner":"red","command":{"ship":"a","action":"alignTo","target":"b"}}
     ],
     "steps": [
       {
@@ -156,6 +157,7 @@
         "expect": {
           "outcomes": [
             {"kind":"commandRejected","sourceId":"b","targetId":"a","reason":"IMMUNE"},
+            {"kind":"commandApplied","sourceId":"a","targetId":"b"},
             {"kind":"commandApplied","sourceId":"a","targetId":"b"},
             {"kind":"commandApplied","sourceId":"b","targetId":"a"}
           ],
@@ -324,6 +326,7 @@
           "outcomes": [
             {"kind":"commandRejected","sourceId":"b","targetId":"a","reason":"IMMUNE"},
             {"kind":"commandApplied","sourceId":"a","targetId":"b"},
+            {"kind":"commandApplied","sourceId":"a","targetId":"b"},
             {"kind":"commandApplied","sourceId":"b","targetId":"a"}
           ],
           "displaced": true,
@@ -333,7 +336,9 @@
         }
       }
     ],
-    "scripts": {"red":{"main.js":"module.exports.loop=()=>{if(Game.time===12)Game.ships.a.alignTo('b');};"}}
+    "scripts": {
+      "red": {"main.js":"module.exports.loop=()=>{if(Game.time===12)Game.ships.a.approach('b');if(Game.time===13)Game.ships.a.alignTo('b');};"}
+    }
   },
   {
     "id": "stationary-idle",
@@ -691,5 +696,105 @@
         }
       }
     ]
+  },
+  {
+    "id": "input-alignTo-stationary",
+    "duration": 43,
+    "ships": [
+      {"id":"a","team":"red","eft":"[Rifter, navigation]\n\n\n200mm AutoCannon II, EMP S\n"},
+      {"id":"b","team":"blue","eft":"[Rifter, navigation]\n\n\n200mm AutoCannon II, EMP S\n"}
+    ],
+    "setup": "setup.place('b',[5000,0,0],[0,0,0]);",
+    "stations": [{"id":"jita","serviceDurationUs":5000000,"chargeTypeId":185,"initialQuantity":10}],
+    "commands": [
+      {"tick":1,"owner":"red","command":{"ship":"a","action":"dock","target":"jita"}},
+      {"tick":12,"owner":"red","command":{"ship":"a","action":"undock"}},
+      {"tick":13,"owner":"blue","command":{"ship":"b","action":"lock","target":"a"}},
+      {"tick":13,"owner":"red","command":{"ship":"a","action":"alignTo","target":"b"}},
+      {"tick":15,"owner":"blue","command":{"ship":"b","action":"lock","target":"a"}},
+      {"tick":43,"owner":"blue","command":{"ship":"b","action":"lock","target":"a"}}
+    ],
+    "steps": [
+      {
+        "ticks": 12,
+        "expect": {
+          "outcomes": [{"kind":"commandApplied","sourceId":"a","targetId":"a"},{"kind":"commandApplied","sourceId":"a","targetId":"a"}],
+          "displaced": false,
+          "moving": false,
+          "locks": []
+        }
+      },
+      {
+        "ticks": 3,
+        "expect": {
+          "outcomes": [
+            {"kind":"commandRejected","sourceId":"b","targetId":"a","reason":"IMMUNE"},
+            {"kind":"commandApplied","sourceId":"a","targetId":"b"},
+            {"kind":"commandRejected","sourceId":"b","targetId":"a","reason":"IMMUNE"}
+          ],
+          "displaced": false,
+          "moving": false,
+          "locks": [],
+          "entities": [{"id":"a"},{"id":"b","locks":[]}]
+        }
+      },
+      {
+        "ticks": 28,
+        "expect": {
+          "outcomes": [{"kind":"commandApplied","sourceId":"b","targetId":"a"}],
+          "locks": [{"kind":"lockStarted","timeUs":42000001,"sourceId":"b","targetId":"a"}]
+        }
+      }
+    ]
+  },
+  {
+    "id": "script-alignTo-stationary",
+    "duration": 43,
+    "ships": [
+      {"id":"a","team":"red","eft":"[Rifter, navigation]\n\n\n200mm AutoCannon II, EMP S\n"},
+      {"id":"b","team":"blue","eft":"[Rifter, navigation]\n\n\n200mm AutoCannon II, EMP S\n"}
+    ],
+    "setup": "setup.place('b',[5000,0,0],[0,0,0]);",
+    "stations": [{"id":"jita","serviceDurationUs":5000000,"chargeTypeId":185,"initialQuantity":10}],
+    "commands": [
+      {"tick":1,"owner":"red","command":{"ship":"a","action":"dock","target":"jita"}},
+      {"tick":12,"owner":"red","command":{"ship":"a","action":"undock"}},
+      {"tick":13,"owner":"blue","command":{"ship":"b","action":"lock","target":"a"}},
+      {"tick":15,"owner":"blue","command":{"ship":"b","action":"lock","target":"a"}},
+      {"tick":43,"owner":"blue","command":{"ship":"b","action":"lock","target":"a"}}
+    ],
+    "steps": [
+      {
+        "ticks": 12,
+        "expect": {
+          "outcomes": [{"kind":"commandApplied","sourceId":"a","targetId":"a"},{"kind":"commandApplied","sourceId":"a","targetId":"a"}],
+          "displaced": false,
+          "moving": false,
+          "locks": []
+        }
+      },
+      {
+        "ticks": 3,
+        "expect": {
+          "outcomes": [
+            {"kind":"commandRejected","sourceId":"b","targetId":"a","reason":"IMMUNE"},
+            {"kind":"commandApplied","sourceId":"a","targetId":"b"},
+            {"kind":"commandRejected","sourceId":"b","targetId":"a","reason":"IMMUNE"}
+          ],
+          "displaced": false,
+          "moving": false,
+          "locks": [],
+          "entities": [{"id":"a"},{"id":"b","locks":[]}]
+        }
+      },
+      {
+        "ticks": 28,
+        "expect": {
+          "outcomes": [{"kind":"commandApplied","sourceId":"b","targetId":"a"}],
+          "locks": [{"kind":"lockStarted","timeUs":42000001,"sourceId":"b","targetId":"a"}]
+        }
+      }
+    ],
+    "scripts": {"red":{"main.js":"module.exports.loop=()=>{if(Game.time===12)Game.ships.a.alignTo('b');};"}}
   }
 ]
