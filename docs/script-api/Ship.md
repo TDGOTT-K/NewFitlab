@@ -55,6 +55,7 @@ ship.memory.lastTick = Game.time;
 当前兼容 `orbit`/`keepAtRange` 先检查范围，再检查权限；不要把它当作批准设计的错误优先级。
 这些动作与 `dock` 共用舰船机动槽：最后一次成功调用覆盖前者，失败调用不覆盖；tick 末完整状态
 与 tick 开始相同则不记录命令。例如原本停船时，`dock(station); stop()` 不会停靠，也不产生机动命令。
+当前运动动作不接受空间站目标，返回 `ERR_INVALID_TARGET` 并保留此前成功登记的机动。
 
 | 签名 | 当前行为 | 示例 |
 | --- | --- | --- |
@@ -70,7 +71,7 @@ ship.memory.lastTick = Game.time;
 
 | 签名 | 当前行为 | 示例 |
 | --- | --- | --- |
-| `dock(target: Station \| string): number` | 登记停靠意图；目标须在当前对象表中、存活且非自身。 | `ship.dock(Game.structures.jita)` |
+| `dock(target: Station \| string): number` | 登记停靠意图；目标须是当前对象表中的存活空间站。 | `ship.dock(Game.structures.jita)` |
 | `undock(): number` | 登记出站意图。 | `ship.undock()` |
 | `resupply(quantity: number): number` | 登记正整数数量的弹药补给意图。 | `ship.resupply(100)` |
 
