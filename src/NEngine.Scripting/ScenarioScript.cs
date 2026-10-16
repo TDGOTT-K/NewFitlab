@@ -133,8 +133,8 @@ internal sealed class ScenarioScript : IDisposable
               ship.keepRange=ship.keepAtRange;
               ship.alignTo=t => targetOrder(ship,t,'alignTo','maneuver',ship.maneuver);
               ship.warp=() => ERR_UNSUPPORTED;
-              ship.deactivate=() => ERR_UNSUPPORTED;
-              ship.setAutoRepeat=() => ERR_UNSUPPORTED;
+              ship.deactivate=address => ERR_UNSUPPORTED;
+              ship.setAutoRepeat=(address,enabled) => ERR_UNSUPPORTED;
               ship.dock=station => targetOrder(ship,station,'dock','station',ship.maneuver);
               ship.undock=() => order(ship,'undock','station',ship.maneuver);
               ship.resupply=quantity => {

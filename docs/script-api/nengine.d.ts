@@ -151,7 +151,6 @@ declare global {
     keepRange(target: Ship | string, range: number): 0 | -1 | -4 | -7 | -10 | -100;
     alignTo(target: Ship | string): 0 | -1 | -4 | -7 | -100;
     warp(target?: Ship | string): -100;
-    /** Approved slot/group addressing is not wired yet; see #638. */
     deactivate(address: string): -100;
     setAutoRepeat(address: string, enabled: boolean): -100;
     dock(target: Station | string): 0 | -1 | -4 | -7 | -100;
