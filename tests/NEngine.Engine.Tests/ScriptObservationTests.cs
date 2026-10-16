@@ -34,6 +34,55 @@ public sealed partial class ScenarioScriptTests
         Assert.Equal("a", memory["ship"]!.GetValue<string>());
     }
 
+    [Fact]
+    public async Task Docked_enemy_is_removed_from_owner_visibility_until_undock()
+    {
+        var fit = CombatReplaySessionTests.Fit("[Rifter, station]\nExpanded Cargohold II\n\n\n"
+            + "200mm AutoCannon II, EMP S");
+        var input = new ScenarioInput(17, 12,
+            [new("red", "Red", "#c44"), new("blue", "Blue", "#44c")],
+            [new("a", "red", "Alpha", fit), new("b", "blue", "Beta", fit)],
+            [new(1, "red", new("a", "dock", Target: "jita")),
+             new(12, "red", new("a", "undock"))],
+            Setup: "setup.place('a',[0,0,0],[0,0,0]);setup.place('b',[0,0,0],[0,0,0]);",
+            Stations: [new("jita", 5_000_000, 185, 10)]);
+        var session = CombatReplaySession.Open(Shared.Data, input);
+        try
+        {
+            Assert.Equal(2, Node(session.Observe("blue"))["observation"]!["ships"]!.AsArray().Count);
+            session.Step("dock", 0, 1);
+            var blue = Node(session.Observe("blue"));
+            var red = Node(session.Observe("red"));
+            Assert.Single(blue["observation"]!["ships"]!.AsArray());
+            Assert.Equal("b", blue["observation"]!["ships"]![0]! ["id"]!.GetValue<string>());
+            Assert.Single(red["observation"]!["ships"]!.AsArray());
+            Assert.Equal("a", red["observation"]!["ships"]![0]!["id"]!.GetValue<string>());
+            var hidden = RunSnapshot(blue["observation"]!, """
+                const s=Game.ships.Beta, enemy=Game.getObjectById('a');
+                Memory.lookup=enemy; Memory.find=s.system.find(FIND_SHIPS).length;
+                Memory.overview=s.system.overview(FIND_SHIPS).length;
+                Memory.range=s.pos.findInRange(FIND_SHIPS,1e20).length;
+                Memory.relative=Object.keys(s.relative).join(',');
+                """);
+            Assert.Null(hidden["lookup"]);
+            Assert.Equal(1, hidden["find"]!.GetValue<int>());
+            Assert.Equal(1, hidden["overview"]!.GetValue<int>());
+            Assert.Equal(1, hidden["range"]!.GetValue<int>());
+            Assert.Equal("b", hidden["relative"]!.GetValue<string>());
+
+            session.Step("undock", 1, 11);
+            var visible = Node(session.Observe("blue"));
+            Assert.Equal(2, visible["observation"]!["ships"]!.AsArray().Count);
+            var restored = RunSnapshot(visible["observation"]!, """
+                const s=Game.ships.Beta, enemy=Game.getObjectById('a');
+                Memory.lookup=enemy && enemy.id; Memory.find=s.system.find(FIND_SHIPS).length;
+                """);
+            Assert.Equal("a", restored["lookup"]!.GetValue<string>());
+            Assert.Equal(2, restored["find"]!.GetValue<int>());
+        }
+        finally { await session.CloseAsync(); }
+    }
+
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
