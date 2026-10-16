@@ -8,6 +8,37 @@ namespace NEngine.Engine.Tests;
 public sealed class EffectCoverageTests
 {
     [Fact]
+    public void AreaEcmShipEvidenceDoesNotCertifyStandupOrSiblingEffects()
+    {
+        var effect = Shared.Data.Effect(6513);
+        Assert.Equal(("doomsdayAOEECM", EffectCategory.Active, true, 6, 2398, -1, -1, 2253),
+            (Shared.Data.Name(effect), effect.Category, effect.IsOffensive, effect.DischargeAttributeId,
+                effect.DurationAttributeId, effect.RangeAttributeId, effect.FalloffAttributeId,
+                effect.ResistanceAttributeId));
+        Assert.True(Shared.Data.Modifiers(effect).IsEmpty);
+        var entries = EffectCoverage.Generate(Shared.Data);
+        var entry = Assert.Single(entries, e => e.EffectId == 6513);
+        Assert.Equal((EffectCoverageCategory.Runtime, EffectCoverageStatus.Unimplemented),
+            (entry.Category, entry.Status));
+        Assert.Equal(new[] { 27678, 47069 }, entry.TypeIds);
+        var bearers = Shared.Data.Types.ToArray().Where(t => Shared.Data.TypeEffects(t).ToArray()
+            .Any(e => e.EffectId == 6513)).ToArray();
+        Assert.Equal(new[] { (27678, 7, 842, true), (41350, 7, 842, false), (47069, 66, 1331, true) },
+            bearers.Select(t => (t.TypeId, t.CategoryId, t.GroupId, t.Published)));
+        foreach (var type in bearers)
+            Assert.Equal(new[] { (type.CategoryId == 7 ? 12 : 13, false), (16, false), (6513, true) },
+                Shared.Data.TypeEffects(type).ToArray().Select(e => (e.EffectId, e.IsDefault)));
+        foreach (var evidence in new[] { "2398 is the activation cycle", "medium confidence under12.1(3)",
+                     "Standup47069 source/own-hull applicability is unresolved", "not captures" })
+            Assert.Contains(evidence, entry.Reason);
+        foreach (var id in new[] { 2982, 6616, 7030 })
+            Assert.Equal(EffectCoverageCategory.Generic,
+                EffectCoverage.Classify(Shared.Data, Shared.Data.Effect(id), out _));
+        foreach (var id in new[] { 6476, 6477, 6478, 6479, 6481, 6482 })
+            Assert.DoesNotContain("#667", Assert.Single(entries, e => e.EffectId == id).Reason);
+    }
+
+    [Fact]
     public void TrackingDisruptorRetainsPublishedAndUnpublishedBearersWithoutExpandingRuntime()
     {
         var effect = Shared.Data.Effect(6424);
