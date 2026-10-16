@@ -159,7 +159,12 @@ public sealed class CombatReplaySetupTests
         input = input with { Commands = [new(3, "red", new("a", "activate", "med:0", "c"))] };
         var original = CombatReplaySession.Open(Shared.Data, input);
         var rebuilt = Rebuild(original);
-        original.Step("all", 0, 10); rebuilt.Step("all", 0, 10);
+        // Step may yield at its wall-clock budget; a single-tick request always commits that tick.
+        for (var tick = 1; tick <= 10; tick++)
+        {
+            Assert.Single(original.Step("tick-" + tick, original.Revision, budgetMs: 1).Frames);
+            Assert.Single(rebuilt.Step("tick-" + tick, rebuilt.Revision, budgetMs: 1).Frames);
+        }
         Assert.Equal(ReplayJson.Bytes(original.Frames(0, 10)), ReplayJson.Bytes(rebuilt.Frames(0, 10)));
         Assert.Equal("INVALID_INPUT", Assert.Throws<ScenarioFault>(() => CombatReplaySession.FromInitialState(
             Shared.Data, input with { Setup = "while(true){}" }, original.InitialState, null)).Code);

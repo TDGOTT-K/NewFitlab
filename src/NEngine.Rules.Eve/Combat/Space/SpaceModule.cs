@@ -83,15 +83,21 @@ internal sealed partial class SpaceModule(CombatDefinition definition) : ISimula
     }
     public void Handle(in ScheduledEvent item, ModuleContext context)
     {
+        if (definition.LiveControls && item.Data.Code == 7) { Guide(item, context); return; }
         if (definition.LiveControls && item.Data.Code is >= 2 and <= 6)
         { Navigate(item, context); return; }
+        AdvanceShips(context);
+        if (definition.LiveControls) UpdateNavigation(context);
+        ScheduleTick(context, checked(context.TimeUs + TickUs));
+    }
+
+    private void AdvanceShips(ModuleContext context)
+    {
         for (var i = 0; i < definition.Ships.Length; i++)
             if ((definition.LiveControls || definition.Ships[i].Motion is not null)
                 && context.IsAlive(definition.Ship(i))
                 && (station is null || station.InSpace(definition.Ship(i))))
                 Advance(definition.Ship(i), context.TimeUs);
-        if (definition.LiveControls) UpdateNavigation(context);
-        ScheduleTick(context, checked(context.TimeUs + TickUs));
     }
 
     public void Apply(in DeferredCommand command, ModuleContext context)
@@ -143,7 +149,17 @@ internal sealed partial class SpaceModule(CombatDefinition definition) : ISimula
         var control = controls.Read(ship);
         if (control.AnchorUs == nowUs) return;
         var row = rows.Read(ship);
-        if (row.Velocity != Vec3.Zero || control.Thrust != Vec3.Zero)
+        if (definition.LiveControls && navigation.Read(ship) is { Mode: NavigationMode.Align } nav)
+        {
+            var seconds = (nowUs - control.AnchorUs) / 1_000_000.0;
+            var response = fitted.Inertia(ship) * fitted.Mass(ship) / 1_000_000;
+            var heading = AlignSteering.Turn(nav.Heading, control.Thrust, seconds / response);
+            var middle = AlignSteering.Turn(nav.Heading, control.Thrust, seconds / response / 2);
+            var speed = row.Velocity.Length();
+            rows.Write(ship, new(row.Position + middle * (speed * seconds), heading * speed));
+            navigation.Write(ship, nav with { Heading = heading });
+        }
+        else if (row.Velocity != Vec3.Zero || control.Thrust != Vec3.Zero)
             rows.Write(ship, Motion.Advance(row, control.Thrust, fitted.MaxSpeed(ship),
                 fitted.Inertia(ship), fitted.Mass(ship),
                 (nowUs - control.AnchorUs) / 1_000_000.0));

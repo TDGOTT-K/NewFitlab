@@ -83,7 +83,9 @@ internal sealed partial class ReplayProjection
                 locks.Add(new(runtime.Definition.Name(pending.Target), "locking", pending.StartUs, pending.CompleteUs));
             var state = hp.Hull == 0 ? "destroyed" : runtime.HasStation && runtime.StationState(entity).Docked
                 ? "docked" : "alive";
-            entities.Add(new(ship.Id, Vector(body.Position), Vector(body.Velocity), Heading(body.Velocity),
+            var nav = Api<NavigationApi>(EveModule.Space).Read(entity);
+            var heading = nav.Mode == NavigationMode.Align ? Vector(nav.Heading) : Heading(body.Velocity);
+            entities.Add(new(ship.Id, Vector(body.Position), Vector(body.Velocity), heading,
                 Array.AsReadOnly(new[] { hp.Shield, hp.Armor, hp.Hull }),
                 capacitor.Amount(entity, runtime.World.TimeUs),
                 state, Navigation(ship), locks.AsReadOnly(),

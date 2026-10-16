@@ -4,7 +4,8 @@ using NEngine.Rules.Eve.Combat.Defense;
 namespace NEngine.Rules.Eve.Combat.Space;
 
 /// <summary>A persistent maneuver intent, distinct from the motion owner's sampled thrust.</summary>
-public readonly record struct NavigationRow(NavigationMode Mode, EntityId Target, double Range);
+public readonly record struct NavigationRow(NavigationMode Mode, EntityId Target, double Range,
+    TimerHandle Guidance = default, Vec3 Heading = default);
 internal sealed class NavigationCodec : IRowCodec<NavigationRow>
 {
     public void Write(StateWriter writer, in NavigationRow row)
@@ -17,6 +18,14 @@ internal sealed class NavigationCodec : IRowCodec<NavigationRow>
         writer.Int32((int)row.Mode);
         writer.Entity(row.Target);
         writer.Double(row.Range);
+        if (row.Mode is NavigationMode.Orbit or NavigationMode.KeepAtRange)
+        {
+            writer.Int32(row.Guidance.Slot); writer.Int64(row.Guidance.Generation);
+        }
+        if (row.Mode == NavigationMode.Align)
+        {
+            writer.Double(row.Heading.X); writer.Double(row.Heading.Y); writer.Double(row.Heading.Z);
+        }
     }
 }
 public sealed class NavigationApi(ITableView<NavigationRow> rows)
@@ -52,6 +61,7 @@ internal sealed partial class SpaceModule
         ProjectionFacts.Command(definition, context, item, ship, target, EntityId.None, allowed);
         if (!allowed) return;
         Advance(ship, context.TimeUs);
+        context.CancelTimer(navigation.Read(ship).Guidance);
         var mode = command switch
         {
             NavigationCommand.Approach => NavigationMode.Approach,
@@ -60,9 +70,13 @@ internal sealed partial class SpaceModule
             NavigationCommand.Align => NavigationMode.Align,
             _ => NavigationMode.Stop,
         };
-        navigation.Write(ship, new(mode, target, range));
+        var heading = navigation.Read(ship).Mode == NavigationMode.Align
+            ? navigation.Read(ship).Heading : AlignSteering.Unit(rows.Read(ship).Velocity, new(1, 0, 0));
+        navigation.Write(ship, new(mode, target, range, Heading: heading));
         if (mode == NavigationMode.Stop) controls.Write(ship, new(Vec3.Zero, context.TimeUs));
         SetNavigationThrust(ship, context.TimeUs, defense);
+        if (mode is NavigationMode.Orbit or NavigationMode.KeepAtRange)
+            ScheduleGuidance(context, ship);
     }
 
     private void UpdateNavigation(ModuleContext context)
@@ -80,33 +94,56 @@ internal sealed partial class SpaceModule
         var thrust = Vec3.Zero;
         if (defense.InSpace(ship) && defense.InSpace(target))
         {
-            var offset = rows.Read(target).Position - rows.Read(ship).Position;
-            var distance = offset.Length();
-            if (distance > 0)
+            if (row.Mode is NavigationMode.KeepAtRange or NavigationMode.Orbit)
+                thrust = RelativeThrust(ship, target, row);
+            else
             {
-                var radial = offset * (1 / distance);
-                thrust = row.Mode switch
-                {
-                    NavigationMode.KeepAtRange => radial * Math.Sign(distance - row.Range),
-                    NavigationMode.Orbit => OrbitThrust(radial, distance, row.Range),
-                    _ => radial,
-                };
+                var offset = rows.Read(target).Position - rows.Read(ship).Position;
+                var distance = offset.Length();
+                if (distance > 0) thrust = offset * (1 / distance);
             }
         }
         else navigation.Write(ship, new(NavigationMode.Stop, EntityId.None, 0));
         SetMovementThrust(ship, thrust, now);
     }
 
-    private static Vec3 OrbitThrust(Vec3 radial, double distance, double range)
+    private Vec3 RelativeThrust(EntityId ship, EntityId target, NavigationRow row)
     {
-        var axis = Math.Abs(radial.Z) < 0.9 ? new Vec3(0, 0, 1) : new Vec3(0, 1, 0);
-        var tangent = Vec3.Cross(radial, axis);
-        var tangentLength = tangent.Length();
-        if (tangentLength == 0) return radial;
-        tangent *= 1 / tangentLength;
-        var correction = Math.Clamp((distance - range) / Math.Max(range, 1), -1, 1);
-        var desired = tangent + radial * correction;
+        var speed = fitted.MaxSpeed(ship);
+        var horizon = Math.Max(1, 2 * fitted.Inertia(ship) * fitted.Mass(ship) / 1_000_000);
+        var offset = rows.Read(ship).Position - rows.Read(target).Position;
+        var radial = GuidanceUnit(offset, new(1, 0, 0));
+        var desired = rows.Read(target).Velocity - radial * ((offset.Length() - row.Range) / horizon);
+        if (row.Mode == NavigationMode.Orbit)
+        {
+            var planar = new Vec3(offset.X, offset.Y, 0);
+            var outward = GuidanceUnit(planar, new(0, 1, 0));
+            desired = rows.Read(target).Velocity + Vec3.Cross(new(0, 0, 1), outward) * speed
+                - outward * ((planar.Length() - row.Range) / horizon) - new Vec3(0, 0, offset.Z / horizon);
+        }
         var length = desired.Length();
-        return length == 0 ? Vec3.Zero : desired * (1 / length);
+        return speed == 0 ? Vec3.Zero : desired * (1 / Math.Max(speed, length));
+    }
+
+    private static Vec3 GuidanceUnit(Vec3 vector, Vec3 fallback) =>
+        vector.Length() < 1e-9 ? fallback : vector * (1 / vector.Length());
+
+    private void ScheduleGuidance(ModuleContext context, EntityId ship)
+    {
+        var timer = context.ScheduleTimer(new((context.TimeUs / 100_000 + 1) * 100_000,
+            EvePhases.Id(EvePhase.PreDecisionRepair), long.MinValue + 1, context.Id, 7, ship, 0, 0));
+        navigation.Write(ship, navigation.Read(ship) with { Guidance = timer });
+    }
+
+    private void Guide(in ScheduledEvent item, ModuleContext context)
+    {
+        var row = navigation.Read(item.Data.Entity);
+        if (row.Mode is not (NavigationMode.Orbit or NavigationMode.KeepAtRange)) return;
+        // Advance all bodies before sampling any guidance: every ship sees the same kinematic instant.
+        AdvanceShips(context);
+        SetNavigationThrust(item.Data.Entity, context.TimeUs,
+            context.Api<DefenseApi>(EveModules.Id(EveModule.Defense)));
+        if (navigation.Read(item.Data.Entity).Mode is NavigationMode.Orbit or NavigationMode.KeepAtRange)
+            ScheduleGuidance(context, item.Data.Entity);
     }
 }

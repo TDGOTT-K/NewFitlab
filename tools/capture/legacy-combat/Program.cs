@@ -108,6 +108,11 @@ var input = new
     }).ToArray(),
 };
 var controllers = new Dictionary<string, IController>();
+if (version == 18)
+{
+    Console.WriteLine(NavigationCapture.Run(world, input, setup));
+    return;
+}
 if (version == 17) controllers.Add("alpha", new ReloadController(setup.GetProperty("reloadCommands")));
 if (version is 11 or 12)
     controllers.Add(setup.GetProperty("stopShip").GetString()!, new DisruptionStopController(setup));

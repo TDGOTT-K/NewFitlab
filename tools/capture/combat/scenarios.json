@@ -1,5 +1,49 @@
 [
   {
+    "id": "combat-navigation-orbit", "group": "navigation / orbit", "schemaVersion": 18,
+    "observeAtUs": [0, 1000000, 2000000, 3000000, 5000000, 10000000, 20000000, 40000000, 60000000],
+    "locks": { "alpha": [], "zeta": [] },
+    "navigationCommands": [{ "timeUs": 1000000, "ship": "alpha", "mode": "orbit", "target": "zeta", "range": 1000 }],
+    "pilots": [
+      { "id": "alpha", "x": 0, "shield": 1, "armor": 1, "eft": "[Rifter, navigation]\n" },
+      { "id": "zeta", "x": 1500, "shield": 1, "armor": 1, "eft": "[Rifter, navigation target]\n" }
+    ]
+  },
+  {
+    "id": "combat-navigation-orbit-moving", "group": "navigation / orbit", "schemaVersion": 18,
+    "observeAtUs": [0, 1000000, 2000000, 3000000, 5000000, 10000000, 20000000, 40000000, 60000000],
+    "locks": { "alpha": [], "zeta": [] },
+    "navigationCommands": [{ "timeUs": 1000000, "ship": "alpha", "mode": "orbit", "target": "zeta", "range": 1000 }],
+    "pilots": [
+      { "id": "alpha", "x": 0, "z": 400, "velocity": { "x": 80, "y": -40, "z": 0 },
+        "shield": 1, "armor": 1, "eft": "[Rifter, navigation]\n" },
+      { "id": "zeta", "x": 1500, "velocity": { "x": 40, "y": 70, "z": 20 },
+        "shield": 1, "armor": 1, "eft": "[Rifter, navigation target]\n" }
+    ]
+  },
+  {
+    "id": "combat-navigation-keep-outside", "group": "navigation / keep-at-range", "schemaVersion": 18,
+    "observeAtUs": [0, 1000000, 2000000, 3000000, 5000000, 10000000, 20000000, 40000000, 60000000],
+    "locks": { "alpha": [], "zeta": [] },
+    "navigationCommands": [{ "timeUs": 1000000, "ship": "alpha", "mode": "keepAtRange", "target": "zeta", "range": 1000 }],
+    "pilots": [
+      { "id": "alpha", "x": 0, "shield": 1, "armor": 1, "eft": "[Rifter, navigation]\n" },
+      { "id": "zeta", "x": 3000, "shield": 1, "armor": 1, "eft": "[Rifter, navigation target]\n" }
+    ]
+  },
+  {
+    "id": "combat-navigation-keep-inside-moving", "group": "navigation / keep-at-range", "schemaVersion": 18,
+    "observeAtUs": [0, 1000000, 2000000, 3000000, 5000000, 10000000, 20000000, 40000000, 60000000],
+    "locks": { "alpha": [], "zeta": [] },
+    "navigationCommands": [{ "timeUs": 1000000, "ship": "alpha", "mode": "keepAtRange", "target": "zeta", "range": 1500 }],
+    "pilots": [
+      { "id": "alpha", "x": 0, "velocity": { "x": 100, "y": 0, "z": 0 },
+        "shield": 1, "armor": 1, "eft": "[Rifter, navigation]\n" },
+      { "id": "zeta", "x": 500, "velocity": { "x": 40, "y": 70, "z": 20 },
+        "shield": 1, "armor": 1, "eft": "[Rifter, navigation target]\n" }
+    ]
+  },
+  {
     "id": "combat-ammo-reload", "group": "C9 fitted in-space ammunition reload", "schemaVersion": 17,
     "observeAtUs": [0, 1000000, 3000000, 4000000, 5000000, 6000000, 10000000, 14000000, 15000000,
       16000000, 17000000, 20000000, 26000000],

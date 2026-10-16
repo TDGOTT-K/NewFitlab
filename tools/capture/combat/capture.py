@@ -82,7 +82,7 @@ def main():
             for item in fit["items"]:
                 item["active"] = item["id"] not in pilot.get("onlineOnly", [])
             participants.append({"id": pilot["id"], "team": pilot.get("team", pilot["id"]), "fit": fit,
-                                 "position": {"x": pilot["x"], "y": 0, "z": 0},
+                                 "position": {"x": pilot["x"], "y": pilot.get("y", 0), "z": pilot.get("z", 0)},
                                  "velocity": pilot.get("velocity", {"x": 0, "y": 0, "z": 0}),
                                  "lockDurationSeconds": 1,
                                  "shieldFraction": pilot["shield"], "armorFraction": pilot["armor"],
@@ -105,6 +105,10 @@ def main():
         legacy.save(request_path, request)
         setup = {"locks": config["locks"], "observeAtUs": times}
         version = config.get("schemaVersion", 1)
+        if version == 18:
+            setup["schemaVersion"] = version
+            setup["motionFits"] = {p["id"]: p["eft"] for p in config["pilots"]}
+            setup["navigationCommands"] = config["navigationCommands"]
         if version == 17:
             setup["schemaVersion"] = version
             setup["reloadFits"] = {p["id"]: p["eft"] for p in config["pilots"]}
