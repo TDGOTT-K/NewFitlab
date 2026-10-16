@@ -94,6 +94,8 @@ internal sealed class ScenarioScript : IDisposable
             if (ship.kind!=='ship') return ERR_UNSUPPORTED;
             const id=targetId(target);
             if (!objects[id] || id===ship.id || objects[id].state!=='alive') return ERR_INVALID_TARGET;
+            if (slot==='maneuver' && (action==='dock' ? objects[id].kind!=='station'
+              : objects[id].kind==='station')) return ERR_INVALID_TARGET;
             return order(ship,action,slot,initial,module,id,range);
           };
           const makeGame = () => {
@@ -133,7 +135,7 @@ internal sealed class ScenarioScript : IDisposable
               ship.keepRange=ship.keepAtRange;
               ship.alignTo=t => targetOrder(ship,t,'alignTo','maneuver',ship.maneuver);
               ship.warp=() => ERR_UNSUPPORTED;
-              ship.dock=station => targetOrder(ship,station,'dock','station',ship.maneuver);
+              ship.dock=station => targetOrder(ship,station,'dock','maneuver',ship.maneuver);
               ship.undock=() => order(ship,'undock','station',ship.maneuver);
               ship.resupply=quantity => {
                 if (!Number.isInteger(quantity) || quantity<1) return ERR_INVALID_ARGS;
