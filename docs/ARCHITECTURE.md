@@ -1142,6 +1142,21 @@ R1(1) 按[用户批准的边界](https://github.com/TDGOTT-K/NewFitlab/issues/35
 | `combat-remote-shield` | 排除：beta/eft-6 已 active 且 target=unlocked，但 beta 只锁定 far；此合成负控制不满足 setup 的目标必须已锁定规则。 |
 | `combat-remote-capacitor` | 排除：beta/eft-4 已 active 且 target=zeta，但 beta 无任何锁定；此合成负控制不满足 setup 的目标必须已锁定规则。 |
 
+原 R1 清单保持 17 个公开通过、13 个排除。下列各项单独记账，不增加原 R1 通过或排除数；
+来源及 fixture 的全部 ID 均须恰好归类一次，不能按 schema 版本、前缀或分组忽略新案例。
+`ReplayCorpus.ValidateAccounting` 同时守住导出器与测试的边界；`FixtureOnlyIds` 逐一列出不在 legacy
+`scenarios.json` 中的十个 C3 排除 fixture（由 `missile_cases.py` 生成）及无参考的
+`combat-station-resupply`，不改变它们的原有分类。导航的独立公开覆盖保留原实验，不以其他运动负载代替。
+
+| 独立案例 ID | 记账及具体覆盖 |
+|---|---|
+| `combat-ammo-reload` | 独立：具名 C9 边界，不属原 C1–C8；[ReloadCombatTests](../tests/NEngine.Engine.Tests/ReloadCombatTests.cs) 与离线案例保留装填参考覆盖，不计原 R1 通过。 |
+| `combat-station-resupply` | 独立：#340 单站 owner-rule fixture，无 capture source；不是 C1–C8 捕获或原 R1 通过。 |
+| `combat-navigation-orbit` | 独立：公开 [Public_commands_match_captured_stationary_target_motion](../tests/NEngine.Engine.Tests/NavigationEvidenceTests.cs)，原 All 5 Rifter、双方静止、1500 m、1 s orbit(1000 m)、60 s 观测及导出复核；离线参考比对另保留。 |
+| `combat-navigation-keep-outside` | 独立：公开 [Public_commands_match_captured_stationary_target_motion](../tests/NEngine.Engine.Tests/NavigationEvidenceTests.cs)，原 All 5 Rifter、双方静止、3000 m、1 s keepAtRange(1000 m)、60 s 观测及导出复核；离线参考比对另保留。 |
+| `combat-navigation-orbit-moving` | 独立：仅离线 [Captured_motion_matches_and_a_changed_range_cannot_pass](../tests/NEngine.Engine.Tests/NavigationEvidenceTests.cs)；alpha 初速 (80,-40,0)、z=400，zeta 初速 (40,70,20)，双方初始 motionThrust=velocity/456.25 保持惯行；setup.place 仅设位置/速度，公开准入给初始推力零，不能忠实表达该控制；不计公开回放通过。 |
+| `combat-navigation-keep-inside-moving` | 独立：仅离线 [Captured_motion_matches_and_a_changed_range_cannot_pass](../tests/NEngine.Engine.Tests/NavigationEvidenceTests.cs)；alpha 初速 (100,0,0)，zeta 初速 (40,70,20)、初距 500 m，1 s keepAtRange(1500 m)；双方初始 motionThrust=velocity/456.25 与 setup.place 的零初始推力不同；不计公开回放通过。 |
+
 ### 12.1 游戏规则问题
 
 1. 所有路径都遵守第 2 节的已知错误排除：已知错误的行为不成为标准答案，即使它是唯一有实现的一方。
