@@ -12,6 +12,11 @@ var world = WorldFactory.Create(EveBattleAssembler.Create(store, request).Scenar
 using var seed = JsonDocument.Parse(File.ReadAllText(args[2]));
 var setup = seed.RootElement;
 var version = setup.TryGetProperty("schemaVersion", out var schema) ? schema.GetInt32() : 1;
+if (setup.TryGetProperty("warpTravelAudit", out var audit) && audit.GetBoolean())
+{
+    Console.WriteLine(WarpTravelCapture.Run(world, setup));
+    return;
+}
 foreach (var s in world.Ships)
 {
     if (s.Drone is not null) continue;
