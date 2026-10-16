@@ -6,10 +6,11 @@ using Xunit;
 
 namespace NEngine.Engine.Tests;
 
+[Collection(typeof(ScriptTimingCollection))]
 public sealed class ReplayTimedActivationTests
 {
-    public static IEnumerable<object[]> Cases() => JsonNode.Parse(File.ReadAllText(Path.Combine(
-        ScenarioStdioClient.Root, "cases", "timed-activation-532.json")))!.AsArray()
+    public static IEnumerable<object[]> Cases() => new[] { "timed-activation-532.json", "undock-navigation-651.json" }
+        .SelectMany(n => JsonNode.Parse(File.ReadAllText(Path.Join(ScenarioStdioClient.Root, "cases", n)))!.AsArray())
         .Select(c => new object[] { c!["id"]!.GetValue<string>(), c.ToJsonString() });
 
     [Theory, MemberData(nameof(Cases))]
@@ -19,8 +20,12 @@ public sealed class ReplayTimedActivationTests
         var ships = test["ships"]!.AsArray().Select(s => new ScenarioShip(s!["id"]!.GetValue<string>(),
             s["team"]!.GetValue<string>(), s["id"]!.GetValue<string>(),
             CombatReplaySessionTests.Fit(s["eft"]!.GetValue<string>()))).ToArray();
-        var input = new ScenarioInput(17, 15, [new("red", "Red", "#c44"), new("blue", "Blue", "#44c")],
-            ships, Setup: test["setup"]!.GetValue<string>());
+        var input = new ScenarioInput(17, test["duration"]?.GetValue<int>() ?? 15,
+            [new("red", "Red", "#c44"), new("blue", "Blue", "#44c")], ships,
+            Commands: test["commands"]?.Deserialize<ScenarioCommand[]>(FitEvalContract.Json),
+            Stations: test["stations"]?.Deserialize<ScenarioStation[]>(FitEvalContract.Json),
+            Scripts: test["scripts"]?.Deserialize<Dictionary<string, IReadOnlyDictionary<string, string>>>(),
+            Setup: test["setup"]!.GetValue<string>());
         var session = CombatReplaySession.Open(Shared.Data, input);
         try
         {
@@ -30,7 +35,8 @@ public sealed class ReplayTimedActivationTests
                 if (commands.Length > 0) session.Apply(id + session.Revision, session.Revision,
                     step["owner"]?.GetValue<string>() ?? "red", commands);
                 var result = session.Step(id + session.Revision, session.Revision, step["ticks"]!.GetValue<int>());
-                Assert.Equal(commands, result.Records[0].Commands.Select(c => c.Command));
+                Assert.Equal(commands,
+                    result.Records[0].Commands.Where(c => c.Source == "manual").Select(c => c.Command));
                 var frame = result.Frames[^1];
                 var events = result.Frames.SelectMany(f => f.Events).ToArray();
                 var observed = JsonSerializer.SerializeToNode(new
@@ -38,7 +44,8 @@ public sealed class ReplayTimedActivationTests
                     outcomes = events.Where(e => e.Kind is "commandApplied" or "commandRejected"),
                     activations = events.Where(e => e.Kind == "activated"),
                     deliveries = events.Where(e => e.Kind is "energy" or "repair" or "turretShot"),
-                    frame.ActiveEffects, frame.Entities,
+                    displaced = frame.Entities[0].Pos.Any(p => p != 0), moving = frame.Entities[0].Vel.Any(v => v != 0),
+                    frame.ActiveEffects, frame.Entities, locks = events.Where(e => e.Kind == "lockStarted"),
                 }, FitEvalContract.Json)!;
                 Subset(test["id"] + "/" + frame.Tick, step["expect"]!, observed);
             }

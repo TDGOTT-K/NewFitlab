@@ -116,8 +116,7 @@ internal sealed partial class SpaceModule(CombatDefinition definition) : ISimula
         switch ((SpaceCommand)data.Code)
         {
             case SpaceCommand.Thrust:
-                controls.Write(data.Target, new(new(data.A, data.B, data.C), context.TimeUs));
-                if (data.A != 0 || data.B != 0 || data.C != 0) stationCommands?.EndProtection(data.Target);
+                SetMovementThrust(data.Target, new(data.A, data.B, data.C), context.TimeUs);
                 break;
             case SpaceCommand.BaseAttribute:
                 attributes.SetBase(data.Target, checked((int)data.Token), data.Value);
@@ -127,6 +126,17 @@ internal sealed partial class SpaceModule(CombatDefinition definition) : ISimula
     }
 
     public void Settle(ModuleContext context) { }
+
+    /// <summary>
+    /// Direct controls and persistent navigation share the station owner's movement notification.
+    /// Zero thrust does not end undock protection, including accepted maneuvers that remain stationary.
+    /// </summary>
+    private void SetMovementThrust(EntityId ship, Vec3 thrust, long nowUs)
+    {
+        controls.Write(ship, new(thrust, nowUs));
+        if (thrust != Vec3.Zero)
+            stationCommands?.EndProtection(ship);
+    }
 
     private void Advance(EntityId ship, long nowUs)
     {

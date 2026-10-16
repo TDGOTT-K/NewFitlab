@@ -94,7 +94,7 @@ internal sealed partial class SpaceModule
             }
         }
         else navigation.Write(ship, new(NavigationMode.Stop, EntityId.None, 0));
-        controls.Write(ship, new(thrust, now));
+        SetMovementThrust(ship, thrust, now);
     }
 
     private static Vec3 OrbitThrust(Vec3 radial, double distance, double range)
