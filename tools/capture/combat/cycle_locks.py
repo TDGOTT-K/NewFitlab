@@ -20,10 +20,14 @@ spec.loader.exec_module(legacy)
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--validate", action="store_true")
+    parser.add_argument("--work-root", type=Path, help="Directory for temporary build and capture diagnostics")
     args = parser.parse_args()
     args.legacy_root, args.commit, args.cli = legacy.LEGACY, legacy.FROZEN_COMMIT, None
     args.data = args.legacy_root / "artifacts/sde-mutation-index-002"
-    work = Path(tempfile.mkdtemp(prefix="cycle-locks-", dir=args.legacy_root / "artifacts"))
+    work_root = args.work_root or args.legacy_root / "artifacts"
+    work_root.mkdir(parents=True, exist_ok=True)
+    work = Path(tempfile.mkdtemp(prefix="cycle-locks-", dir=work_root))
+    print(f"Capture work: {work}", flush=True)
     dotnet = args.legacy_root / ".tools/dotnet/dotnet.exe"
     env = dict(os.environ, DOTNET_ROOT=str(dotnet.parent), DOTNET_NOLOGO="1", DOTNET_CLI_TELEMETRY_OPTOUT="1")
     cli, commit = legacy.build(args, dotnet, env, work)
