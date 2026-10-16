@@ -492,8 +492,10 @@ R1b stdio 错误沿用 8.1 的 JSON-RPC 外壳，场景错误增加
 - 可见性策略为 `scenario-grid-membership-v1`：自有舰船保留可见；其他舰船及在太空中的无人机，
   只有位于该所有者任一在太空舰船所在 grid 时才可见。多舰视野取 grid 并集，不按距离、传感器半径或阵营关系推断。
   离开视野的对象不出现在查询、目标引用或事件端点中；目标引用被过滤为 `null` 或从锁定列表中移除。
-- 字段策略为 `owner-locked-percent-v1`：可见对象公开身份、位置、速度及相对自有舰船的
-  `relative` 距离/横向速度/角速度。自有对象才可读绝对 `hp`、`cap`、`signatureRadius`、`attributes`、
+- 字段策略为 `owner-locked-percent-v1`：可见对象公开身份、位置、速度及 `relative` 映射。
+  `relative[observerShipId]` 为 `{distance,transversal,angular,availability}`，每艘 `state="alive"` 的自有舰船
+  各有一项；距离（米）、横向速度（米/秒）和角速度（弧度/秒）均以该观察舰船的位置和速度为基准，
+  不选择单一观察锚点。自有对象才可读绝对 `hp`、`cap`、`signatureRadius`、`attributes`、
   `maneuver`、`locks` / `locking` 与 `modules`；非自有对象这些字段为 `null`，availability 标记 `notObserved`。
   自有对象可读 `hpPercent`；非自有对象只有被自有存活舰船完成锁定后才可读三层 HP 百分比（0–100），
   正在锁定不授予百分比；没有自有存活舰船保持已完成锁定时不可读。不支持的自有字段为 `null` 并标记
