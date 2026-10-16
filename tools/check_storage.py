@@ -19,6 +19,8 @@ def locate_target(path):
     target = Path(path).absolute().resolve()
     existing = target
     while not existing.exists():
+        if existing.parent == existing:
+            raise FileNotFoundError(f"No existing volume for target: {target}")
         existing = existing.parent
     return target, existing, existing.stat().st_dev
 

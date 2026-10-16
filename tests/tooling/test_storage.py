@@ -16,6 +16,11 @@ import check_trx as trx
 
 
 class StorageTests(unittest.TestCase):
+    def test_unavailable_volume_fails_instead_of_looping_at_root(self):
+        with patch.object(storage.Path, "exists", return_value=False):
+            with self.assertRaisesRegex(FileNotFoundError, "No existing volume for target"):
+                storage.locate_target("unavailable-volume/results")
+
     def test_shared_volume_budget_and_exact_boundary(self):
         with tempfile.TemporaryDirectory() as scratch:
             output = Path(scratch) / "not created" / "结果"
