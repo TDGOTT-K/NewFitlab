@@ -4,10 +4,11 @@ namespace NEngine.Dogma.Fit;
 
 public static partial class StaticEffectCoverage
 {
-    // Retain the existing6682 route while keeping the shared classifier within its400-line limit.
-    private static EffectCoverageStatus StructureWebOrPainterStaticCoverage(int effectId, out string reason)
+    // Keep the shared classifier within its400-line limit without changing sibling decisions.
+    private static EffectCoverageStatus StructureEwarStaticCoverage(int effectId, out string reason)
     {
         if (effectId == 6682) return StructureWebStaticCoverage(out reason);
+        if (effectId == 6686) return StructureWeaponDisruptionStaticCoverage(out reason);
         // Auto-decision #594 / 6164631772, locked12.1(3): applicable Pyfa source path only.
         reason = "SDE3503375 structureModuleEffectTargetPainter has no modifierInfo or expressions; "
             + "offensive Target binds discharge6/duration73/range54/falloff2044, not source writes; "
