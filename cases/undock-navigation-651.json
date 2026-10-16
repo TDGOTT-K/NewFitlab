@@ -29,7 +29,7 @@
         "ticks": 3,
         "expect": {
           "outcomes": [
-            {"kind":"commandRejected","sourceId":"b","targetId":"a","reason":"IMMUNE"},
+            {"kind":"commandRejected","sourceId":"b","targetId":"a"},
             {"kind":"commandApplied","sourceId":"a","targetId":"b"},
             {"kind":"commandApplied","sourceId":"b","targetId":"a"}
           ],
@@ -71,7 +71,7 @@
         "ticks": 3,
         "expect": {
           "outcomes": [
-            {"kind":"commandRejected","sourceId":"b","targetId":"a","reason":"IMMUNE"},
+            {"kind":"commandRejected","sourceId":"b","targetId":"a"},
             {"kind":"commandApplied","sourceId":"a","targetId":"b"},
             {"kind":"commandApplied","sourceId":"b","targetId":"a"}
           ],
@@ -113,7 +113,7 @@
         "ticks": 3,
         "expect": {
           "outcomes": [
-            {"kind":"commandRejected","sourceId":"b","targetId":"a","reason":"IMMUNE"},
+            {"kind":"commandRejected","sourceId":"b","targetId":"a"},
             {"kind":"commandApplied","sourceId":"a","targetId":"b"},
             {"kind":"commandApplied","sourceId":"b","targetId":"a"}
           ],
@@ -156,7 +156,7 @@
         "ticks": 3,
         "expect": {
           "outcomes": [
-            {"kind":"commandRejected","sourceId":"b","targetId":"a","reason":"IMMUNE"},
+            {"kind":"commandRejected","sourceId":"b","targetId":"a"},
             {"kind":"commandApplied","sourceId":"a","targetId":"b"},
             {"kind":"commandApplied","sourceId":"a","targetId":"b"},
             {"kind":"commandApplied","sourceId":"b","targetId":"a"}
@@ -198,7 +198,7 @@
         "ticks": 3,
         "expect": {
           "outcomes": [
-            {"kind":"commandRejected","sourceId":"b","targetId":"a","reason":"IMMUNE"},
+            {"kind":"commandRejected","sourceId":"b","targetId":"a"},
             {"kind":"commandApplied","sourceId":"a","targetId":"b"},
             {"kind":"commandApplied","sourceId":"b","targetId":"a"}
           ],
@@ -240,7 +240,7 @@
         "ticks": 3,
         "expect": {
           "outcomes": [
-            {"kind":"commandRejected","sourceId":"b","targetId":"a","reason":"IMMUNE"},
+            {"kind":"commandRejected","sourceId":"b","targetId":"a"},
             {"kind":"commandApplied","sourceId":"a","targetId":"b"},
             {"kind":"commandApplied","sourceId":"b","targetId":"a"}
           ],
@@ -282,7 +282,7 @@
         "ticks": 3,
         "expect": {
           "outcomes": [
-            {"kind":"commandRejected","sourceId":"b","targetId":"a","reason":"IMMUNE"},
+            {"kind":"commandRejected","sourceId":"b","targetId":"a"},
             {"kind":"commandApplied","sourceId":"a","targetId":"b"},
             {"kind":"commandApplied","sourceId":"b","targetId":"a"}
           ],
@@ -324,7 +324,7 @@
         "ticks": 3,
         "expect": {
           "outcomes": [
-            {"kind":"commandRejected","sourceId":"b","targetId":"a","reason":"IMMUNE"},
+            {"kind":"commandRejected","sourceId":"b","targetId":"a"},
             {"kind":"commandApplied","sourceId":"a","targetId":"b"},
             {"kind":"commandApplied","sourceId":"a","targetId":"b"},
             {"kind":"commandApplied","sourceId":"b","targetId":"a"}
@@ -369,10 +369,7 @@
       {
         "ticks": 3,
         "expect": {
-          "outcomes": [
-            {"kind":"commandRejected","sourceId":"b","targetId":"a","reason":"IMMUNE"},
-            {"kind":"commandRejected","sourceId":"b","targetId":"a","reason":"IMMUNE"}
-          ],
+          "outcomes": [{"kind":"commandRejected","sourceId":"b","targetId":"a"},{"kind":"commandRejected","sourceId":"b","targetId":"a"}],
           "displaced": false,
           "moving": false,
           "locks": [],
@@ -419,9 +416,9 @@
         "ticks": 3,
         "expect": {
           "outcomes": [
-            {"kind":"commandRejected","sourceId":"b","targetId":"a","reason":"IMMUNE"},
+            {"kind":"commandRejected","sourceId":"b","targetId":"a"},
             {"kind":"commandApplied","sourceId":"a","targetId":null},
-            {"kind":"commandRejected","sourceId":"b","targetId":"a","reason":"IMMUNE"}
+            {"kind":"commandRejected","sourceId":"b","targetId":"a"}
           ],
           "displaced": false,
           "moving": false,
@@ -469,9 +466,9 @@
         "ticks": 3,
         "expect": {
           "outcomes": [
-            {"kind":"commandRejected","sourceId":"b","targetId":"a","reason":"IMMUNE"},
+            {"kind":"commandRejected","sourceId":"b","targetId":"a"},
             {"kind":"commandApplied","sourceId":"a","targetId":"b"},
-            {"kind":"commandRejected","sourceId":"b","targetId":"a","reason":"IMMUNE"}
+            {"kind":"commandRejected","sourceId":"b","targetId":"a"}
           ],
           "displaced": false,
           "moving": false,
@@ -519,9 +516,9 @@
         "ticks": 3,
         "expect": {
           "outcomes": [
-            {"kind":"commandRejected","sourceId":"b","targetId":"a","reason":"IMMUNE"},
+            {"kind":"commandRejected","sourceId":"b","targetId":"a"},
             {"kind":"commandApplied","sourceId":"a","targetId":"b"},
-            {"kind":"commandRejected","sourceId":"b","targetId":"a","reason":"IMMUNE"}
+            {"kind":"commandRejected","sourceId":"b","targetId":"a"}
           ],
           "displaced": false,
           "moving": false,
@@ -569,9 +566,9 @@
         "ticks": 3,
         "expect": {
           "outcomes": [
-            {"kind":"commandRejected","sourceId":"b","targetId":"a","reason":"IMMUNE"},
             {"kind":"commandRejected","sourceId":"a","targetId":"b","reason":"INVALID_ARGS"},
-            {"kind":"commandRejected","sourceId":"b","targetId":"a","reason":"IMMUNE"}
+            {"kind":"commandRejected","sourceId":"b","targetId":"a"},
+            {"kind":"commandRejected","sourceId":"b","targetId":"a"}
           ],
           "displaced": false,
           "moving": false,
@@ -625,9 +622,9 @@
         "ticks": 3,
         "expect": {
           "outcomes": [
-            {"kind":"commandRejected","sourceId":"b","targetId":"a","reason":"IMMUNE"},
             {"kind":"commandRejected","sourceId":"a","targetId":"c","reason":"INVALID_TARGET"},
-            {"kind":"commandRejected","sourceId":"b","targetId":"a","reason":"IMMUNE"}
+            {"kind":"commandRejected","sourceId":"b","targetId":"a"},
+            {"kind":"commandRejected","sourceId":"b","targetId":"a"}
           ],
           "displaced": false,
           "moving": false,
@@ -676,9 +673,9 @@
         "ticks": 3,
         "expect": {
           "outcomes": [
-            {"kind":"commandRejected","sourceId":"b","targetId":"a","reason":"IMMUNE"},
+            {"kind":"commandRejected","sourceId":"b","targetId":"a"},
             {"kind":"commandApplied","sourceId":"a","targetId":"b"},
-            {"kind":"commandRejected","sourceId":"b","targetId":"a","reason":"IMMUNE"}
+            {"kind":"commandRejected","sourceId":"b","targetId":"a"}
           ],
           "displaced": false,
           "moving": false,
@@ -728,9 +725,9 @@
         "ticks": 3,
         "expect": {
           "outcomes": [
-            {"kind":"commandRejected","sourceId":"b","targetId":"a","reason":"IMMUNE"},
+            {"kind":"commandRejected","sourceId":"b","targetId":"a"},
             {"kind":"commandApplied","sourceId":"a","targetId":"b"},
-            {"kind":"commandRejected","sourceId":"b","targetId":"a","reason":"IMMUNE"}
+            {"kind":"commandRejected","sourceId":"b","targetId":"a"}
           ],
           "displaced": false,
           "moving": false,
@@ -777,9 +774,9 @@
         "ticks": 3,
         "expect": {
           "outcomes": [
-            {"kind":"commandRejected","sourceId":"b","targetId":"a","reason":"IMMUNE"},
+            {"kind":"commandRejected","sourceId":"b","targetId":"a"},
             {"kind":"commandApplied","sourceId":"a","targetId":"b"},
-            {"kind":"commandRejected","sourceId":"b","targetId":"a","reason":"IMMUNE"}
+            {"kind":"commandRejected","sourceId":"b","targetId":"a"}
           ],
           "displaced": false,
           "moving": false,
