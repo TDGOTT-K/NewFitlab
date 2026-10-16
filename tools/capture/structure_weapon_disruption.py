@@ -65,7 +65,8 @@ def sde_audit(sde):
             "scripts": {str(t): {"type": types[t], "dogma": dogma[t]} for t in scripts},
             "independentEffects": {str(e): effects[e] for e in sorted(independent)},
             "modifierBearers": {str(e): sorted(t for t, d in dogma.items() if any(
-                r["effectID"] == e for r in d.get("dogmaEffects", []))) for e in sorted(independent)},
+                r["effectID"] == e for r in d.get("dogmaEffects", []))) for e in sorted(independent)
+                if effects[e].get("modifierInfo")},
             "mutationMappings": mappings}
 
 
