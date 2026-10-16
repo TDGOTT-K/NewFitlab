@@ -47,7 +47,7 @@ public sealed class NavigationEvidenceTests
         var session = CombatReplaySession.Open(Shared.Data, input);
         try
         {
-            session.Step("motion", 0, 60);
+            Advance(session, 60);
             var reference = CaseFiles.ReadReference(Root, "legacy", id)!;
             foreach (var time in c.ObserveAtUs)
             {
@@ -102,6 +102,15 @@ public sealed class NavigationEvidenceTests
 
     private static double Speed(ReplayEntity e) => Math.Sqrt(e.Vel.Sum(v => v * v));
     private static ReplayEntity Ship(ReplayFrame frame, string id = "a") => frame.Entities.Single(e => e.Id == id);
+    private static IReadOnlyList<ReplayFrame> Advance(CombatReplaySession session, int ticks)
+    {
+        var first = session.Tick + 1;
+        // Each call commits one tick even if its budget expires; retain every frame for the assertions.
+        for (var tick = first; tick < first + ticks; tick++)
+            Assert.Single(session.Step("tick-" + tick, session.Revision, budgetMs: 1).Frames);
+        Assert.Equal(first + ticks - 1, session.Tick);
+        return session.Frames(first, session.Tick).Frames;
+    }
     private static void ConstantSpeed(IReadOnlyList<ReplayFrame> frames)
     {
         var speed = Speed(Ship(frames[0]));
@@ -115,7 +124,7 @@ public sealed class NavigationEvidenceTests
             Align("setup.place('b',[0,1000,0],[0,0,0]);"));
         try
         {
-            var frames = session.Step("align", 0, 20).Frames;
+            var frames = Advance(session, 20);
             Assert.All(frames, f => { Assert.All(Ship(f).Vel, v => Assert.Equal(0, v));
                 Assert.All(Ship(f).Pos, v => Assert.Equal(0, v)); });
             Assert.InRange(Ship(frames[^1]).Heading[1], 0.999, 1);
@@ -132,7 +141,7 @@ public sealed class NavigationEvidenceTests
             "setup.place('a',[0,0,0],[100,0,0]);setup.place('b',[10000,0,0],[0,200,0]);"));
         try
         {
-            var frames = session.Step("align", 0, 20).Frames;
+            var frames = Advance(session, 20);
             ConstantSpeed(frames);
             var first = Ship(frames[0]); var target = Ship(frames[0], "b");
             var initialSlope = (target.Pos[1] - first.Pos[1]) / (target.Pos[0] - first.Pos[0]);
@@ -151,7 +160,7 @@ public sealed class NavigationEvidenceTests
             "setup.place('a',[0,0,0],[200,0,0]);setup.place('b',[500,0,0],[0,0,0]);"));
         try
         {
-            var frames = session.Step("align", 0, 20).Frames;
+            var frames = Advance(session, 20);
             ConstantSpeed(frames);
             Assert.True(Ship(frames[0]).Vel[0] > 0);
             Assert.Contains(frames, f => Ship(f).Pos[0] > 500);
