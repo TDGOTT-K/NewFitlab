@@ -104,7 +104,7 @@ internal sealed partial class SpaceModule
             }
         }
         else navigation.Write(ship, new(NavigationMode.Stop, EntityId.None, 0));
-        controls.Write(ship, new(thrust, now));
+        SetMovementThrust(ship, thrust, now, steeringOnly: row.Mode == NavigationMode.Align);
     }
 
     private Vec3 RelativeThrust(EntityId ship, EntityId target, NavigationRow row)
