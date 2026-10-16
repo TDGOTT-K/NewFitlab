@@ -142,7 +142,7 @@ public sealed class CombatReplayBoundaryTests
     }
 
     [Fact]
-    public void Station_admission_rejects_unfitted_or_over_capacity_ammunition()
+    public void Station_admission_rejects_unfitted_or_over_capacity_ammunition_and_ambiguous_ids()
     {
         var fit = CombatReplaySessionTests.Fit("[Rifter, station]\nExpanded Cargohold II\n\n\n"
             + "200mm AutoCannon II, EMP S");
@@ -154,6 +154,9 @@ public sealed class CombatReplayBoundaryTests
         var overCapacity = input with { Stations = [new("jita", 5_000_000, 185, long.MaxValue)] };
         Assert.Equal("INVALID_INPUT", Assert.Throws<ScenarioFault>(() =>
             CombatReplaySession.Open(Shared.Data, overCapacity)).Code);
+        var collision = input with { Stations = [new("rifter", 5_000_000, 185, 10)] };
+        Assert.Equal("stations", Assert.Throws<ScenarioFault>(() =>
+            CombatReplaySession.Open(Shared.Data, collision)).Path);
     }
 
     [Fact]

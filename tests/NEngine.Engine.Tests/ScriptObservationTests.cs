@@ -23,6 +23,47 @@ public sealed partial class ScenarioScriptTests
     }
 
     [Theory]
+    [InlineData(false), InlineData(true)]
+    public async Task Station_lifecycle_facts_reach_only_the_owner_at_the_published_times(bool observer)
+    {
+        const string source = "module.exports.loop=()=>{Memory.facts=(Memory.facts||[]).concat("
+            + "Game.events.filter(e=>['docked','resupplied','undocked'].includes(e.kind))"
+            + ".map(e=>({...e,tick:Game.time})));Memory.ship=Object.values(Game.ships)[0].id;};";
+        var input = Input(source, 13);
+        input = input with { Ships = input.Ships.Select(s => s with { Fit = input.Ships[0].Fit }).ToArray(),
+            Scripts = new Dictionary<string, IReadOnlyDictionary<string, string>>
+                { ["red"] = Bundle(source), ["blue"] = Bundle(source) },
+            Stations = [new("jita", 5_000_000, 185, 10)], Commands =
+                [new(1, "red", new("a", "dock", Target: "jita")),
+                 new(2, "red", new("a", "resupply", Quantity: 7)), new(12, "red", new("a", "undock"))] };
+        if (observer) input = input with { Ships = [.. input.Ships, new("c", "red", "Gamma", input.Ships[0].Fit)] };
+        var session = CombatReplaySession.Open(Shared.Data, input);
+        try
+        {
+            for (var tick = 1; tick <= 13; tick++)
+            {
+                var frame = session.Step("tick-" + tick, session.Revision).Frames.Single();
+                var snapshot = Snapshot(session); Assert.NotNull(Ship(snapshot, "a"));
+                var expected = frame.Events.Where(e => e.TargetId == "jita")
+                    .Select(e => new { e.TimeUs, e.Kind, e.SourceId, e.TargetId }).ToArray();
+                var actual = snapshot["events"]!.AsArray().Where(e => e!["targetId"]?.GetValue<string>() == "jita");
+                Assert.True(JsonNode.DeepEquals(Node(expected), Node(actual)));
+                Assert.Empty(Node(session.Observe("blue"))["observation"]!["events"]!.AsArray());
+            }
+            var memory = JsonNode.Parse(Node(session.Observe("red"))["memory"]!.GetValue<string>())!;
+            Assert.Equal("a", memory["ship"]!.GetValue<string>());
+            Assert.Equal(new[] { (1, "docked", 1L), (7, "resupplied", 6_000_001L), (12, "undocked", 11_000_001L) },
+                memory["facts"]!.AsArray().Select(e => (e!["tick"]!.GetValue<int>(),
+                    e["kind"]!.GetValue<string>(), e["timeUs"]!.GetValue<long>())));
+            Assert.Empty(JsonNode.Parse(Node(session.Observe("blue"))["memory"]!.GetValue<string>())!["facts"]!
+                .AsArray());
+            using var file = new ReplayTestFile(); session.Export(file.Path);
+            Assert.True(ReplayVerifier.Verify(Shared.Data, file.Path).Valid);
+        }
+        finally { await session.CloseAsync(); }
+    }
+
+    [Theory]
     [InlineData(false)]
     [InlineData(true)]
     public async Task Private_fields_are_null_and_only_completed_locks_reveal_percentages(bool locked)
@@ -194,7 +235,8 @@ public sealed partial class ScenarioScriptTests
     {
         var input = Input() with { Scripts = null, Grids = TwoGrids(10000),
             Ships = [Input().Ships[0], Input().Ships[1] with { Fit = CombatReplaySessionTests.Fit(
-                "[Vexor, drones]\n\n\n\nHobgoblin II x1\n") }],
+                "[Vexor, drones]\n\n\n200mm AutoCannon II, EMP S\n\nHobgoblin II x1\n") }],
+            Stations = [new("drone-1", 5_000_000, 185)],
             Setup = "setup.place('b',[" + (onGrid ? "5000" : "15000") + ",0,0],[0,0,0]);"
                 + (deployed ? "setup.lock('b','a');setup.setDroneState('b','drone:0',1);"
                     + "setup.setDroneTarget('b','drone:0','a');" : "") };
@@ -206,6 +248,7 @@ public sealed partial class ScenarioScriptTests
             Assert.Equal(deployed && onGrid ? 1 : 0, drones.Length);
             if (drones.Length > 0)
             {
+                Assert.NotEqual("drone-1", drones[0]!["id"]!.GetValue<string>());
                 Assert.Null(drones[0]!["hp"]); Assert.Null(drones[0]!["cap"]);
                 Assert.Null(drones[0]!["modules"]);
                 Assert.Equal(drones[0]!["id"]!.GetValue<string>(),
