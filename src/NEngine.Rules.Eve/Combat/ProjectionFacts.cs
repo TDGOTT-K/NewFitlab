@@ -17,6 +17,7 @@ internal static class ProjectionFacts
     internal static void Command(CombatDefinition definition, ModuleContext context, in ScheduledEvent item,
         EntityId source, EntityId target, EntityId subject, bool accepted = true, EveReason reason = EveReason.None)
     {
+        if (item.Data.Value == -2) return;
         var outcome = context.Emit((int)(accepted
             ? EveEvent.CommandAccepted : EveEvent.CommandRejected), source, target, subject, 0,
             reason: (int)reason);

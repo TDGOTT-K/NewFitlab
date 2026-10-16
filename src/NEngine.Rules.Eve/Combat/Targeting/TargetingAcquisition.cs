@@ -2,7 +2,7 @@ using NEngine.Kernel.Runtime;
 
 namespace NEngine.Rules.Eve.Combat.Targeting;
 
-/// <summary>C9-only pending lock state; the bounded two-ship family has at most one target per source.</summary>
+/// <summary>One pending target's timer and observable anchors; live sessions allocate independent slots.</summary>
 public readonly record struct AcquisitionTimer(TimerHandle Completion, EntityId Target,
     long StartUs = 0, long CompleteUs = 0);
 

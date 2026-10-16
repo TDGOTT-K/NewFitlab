@@ -71,8 +71,11 @@ public sealed class CombatReplayMagnitudeTests
             Assert.Equal(rawStrong[field] * StackingPenalty.ForRank(1), Effect(initial, "d").Magnitude[field]);
             AssertComposed(session, initial, field);
         }
+        var cycleEnd = Effect(initial, "b").CycleUs;
         session.Apply("stop-strong", 0, "red", [new("b", "deactivate", "med:0")]);
-        var frame = Assert.Single(session.Step("step", 1).Frames);
+        var pending = Assert.Single(session.Step("request", 1).Frames);
+        Assert.Equal(3, pending.ActiveEffects.Count);
+        var frame = session.Step("step", 2, (int)((cycleEnd + 999999) / 1000000) - 1).Frames.Last();
         Assert.Equal(2, frame.ActiveEffects.Count);
         foreach (var field in fields.Split(','))
         {
@@ -80,8 +83,8 @@ public sealed class CombatReplayMagnitudeTests
             Assert.Equal(rawStrong[field], Effect(frame, "d").Magnitude[field]);
             AssertComposed(session, frame, field);
         }
-        Assert.Equal(Effect(initial, "a").EffectId, Effect(frame, "a").EffectId);
-        Assert.Equal(Effect(initial, "a").CycleStartUs, Effect(frame, "a").CycleStartUs);
+        Assert.Equal(Effect(pending, "a").EffectId, Effect(initial, "a").EffectId);
+        Assert.Equal(cycleEnd, Effect(frame, "a").CycleStartUs);
         Assert.Equal(initialBytes, ReplayJson.Bytes(session.Frames(0, 0).Frames.Single()));
     }
 

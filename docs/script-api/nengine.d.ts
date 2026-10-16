@@ -151,6 +151,8 @@ declare global {
     keepRange(target: Ship | string, range: number): 0 | -1 | -4 | -7 | -10 | -100;
     alignTo(target: Ship | string): 0 | -1 | -4 | -7 | -100;
     warp(target?: Ship | string): -100;
+    deactivate(address: string): -100;
+    setAutoRepeat(address: string, enabled: boolean): -100;
     dock(target: Station | string): 0 | -1 | -4 | -7 | -100;
     undock(): 0 | -1 | -4 | -100;
     resupply(quantity: number): 0 | -1 | -4 | -10 | -100;
@@ -161,6 +163,10 @@ declare global {
     readonly typeId: number;
     readonly state: string;
     readonly active: boolean;
+    readonly desiredActive: boolean;
+    readonly autoRepeat: boolean;
+    readonly cycling: boolean;
+    readonly deactivating: boolean;
     readonly target: string | null;
     readonly overload: boolean;
     readonly charge: number | null;

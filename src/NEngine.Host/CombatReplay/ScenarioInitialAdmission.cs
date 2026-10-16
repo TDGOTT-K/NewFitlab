@@ -30,7 +30,7 @@ internal static class ScenarioInitialAdmission
         {
             var state = initial.Ships.FirstOrDefault(s => s.Id == ship.Id)
                 ?? throw new ScenarioFault("INVALID_INPUT", ship.Id);
-            if (state.Locks.Count > 4 || state.Locks.Distinct().Count() != state.Locks.Count
+            if (state.Locks.Distinct().Count() != state.Locks.Count
                 || state.Locks.Any(t => t == ship.Id || !input.Ships.Any(s => s.Id == t)))
                 throw new ScenarioFault("INVALID_INPUT", ship.Id + "/locks");
             if (state.Modules.Count != ship.Fit.Modules.Count
