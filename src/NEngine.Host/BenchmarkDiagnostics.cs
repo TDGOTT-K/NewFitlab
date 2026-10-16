@@ -23,8 +23,16 @@ internal static class BenchmarkDiagnostics
     internal static void Owner(string gate, string scenario, int tick, int owner, ScriptTick result)
     {
         if (!Enabled) return;
-        Write($"diagnostic=owner gate={gate} scenario={scenario} tick={tick} owner={owner} "
-            + Measurements(result) + $" error_json={JsonSerializer.Serialize(result.Error)}");
+        Write(OwnerLine(gate, scenario, tick, owner, result));
+    }
+
+    internal static string OwnerLine(string gate, string scenario, int tick, int owner, ScriptTick result)
+    {
+        var context = JsonSerializer.Serialize(new { processId = Environment.ProcessId,
+            managedThreadId = result.ManagedThreadId, rawError = result.Error, errorDetails = result.ErrorDetails,
+            exceptionType = result.ExceptionType, exceptionIsFatal = result.ExceptionIsFatal });
+        return $"diagnostic=owner gate={gate} scenario={scenario} tick={tick} owner={owner} "
+            + Measurements(result) + $" error_json={JsonSerializer.Serialize(result.Error)} context_json={context}";
     }
 
     internal static void ScenarioOwners(string sessionId, string opId, int tick,

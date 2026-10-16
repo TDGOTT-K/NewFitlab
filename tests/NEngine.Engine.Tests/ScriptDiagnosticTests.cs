@@ -12,7 +12,7 @@ public sealed class ScriptDiagnosticTests
     [Fact]
     public void Scenario_context_escapes_raw_faults_and_preserves_owner_step_and_process_identity()
     {
-        const string raw = "raw\n\"fault\"";
+        var raw = "raw\r\n\"fault\"\t" + new string('x', 4096);
         var runtime = new ScriptTick(9.5, 20, true, null, raw)
         {
             ExceptionKind = ScriptExceptionKind.Interrupted, ResourceLimited = true,
@@ -32,6 +32,7 @@ public sealed class ScriptDiagnosticTests
             CultureInfo.CurrentCulture = comma;
             var line = BenchmarkDiagnostics.ScenarioOwnerLine("session", "step", 1, 9, sample);
             Assert.DoesNotContain('\n', line);
+            Assert.DoesNotContain('\r', line);
             Assert.Contains("wall_ms=9.500000 used_ms=20.000000 limited=True", line);
             Assert.Contains("exception_kind=Interrupted resource_limited=True", line);
             Assert.Contains("watchdog_limit_ms=10.000000 watchdog_interrupt_ms=10.200000", line);
@@ -56,6 +57,31 @@ public sealed class ScriptDiagnosticTests
             Assert.Equal(raw, context.GetProperty("logs")[0].GetString());
         }
         finally { CultureInfo.CurrentCulture = prior; }
+    }
+
+    [Fact]
+    public void Benchmark_context_preserves_exception_details_and_process_identity()
+    {
+        const string raw = "fatal\r\n\"fault\"";
+        var runtime = new ScriptTick(8, 20, true, null, raw)
+        {
+            ExceptionKind = ScriptExceptionKind.Fatal, ResourceLimited = true, ManagedThreadId = 31,
+            ExceptionType = "Microsoft.ClearScript.ScriptEngineException", ExceptionIsFatal = true,
+            ErrorDetails = raw
+        };
+        var line = BenchmarkDiagnostics.OwnerLine("script-engine", "base", 2, 9, runtime);
+        Assert.DoesNotContain('\n', line);
+        Assert.DoesNotContain('\r', line);
+        Assert.Contains("gate=script-engine scenario=base tick=2 owner=9", line);
+        Assert.Contains("exception_kind=Fatal resource_limited=True", line);
+        using var json = JsonDocument.Parse(line[(line.IndexOf("context_json=", StringComparison.Ordinal) + 13)..]);
+        var context = json.RootElement;
+        Assert.Equal(Environment.ProcessId, context.GetProperty("processId").GetInt32());
+        Assert.Equal(31, context.GetProperty("managedThreadId").GetInt32());
+        Assert.Equal(raw, context.GetProperty("rawError").GetString());
+        Assert.Equal(raw, context.GetProperty("errorDetails").GetString());
+        Assert.Equal(runtime.ExceptionType, context.GetProperty("exceptionType").GetString());
+        Assert.True(context.GetProperty("exceptionIsFatal").GetBoolean());
     }
 
     [Fact]
