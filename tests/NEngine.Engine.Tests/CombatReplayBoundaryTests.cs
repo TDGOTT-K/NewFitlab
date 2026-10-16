@@ -1,3 +1,4 @@
+using System.Text;
 using System.Text.Json;
 using NEngine.Host.CombatReplay;
 using NEngine.Rules.Eve.Combat;
@@ -108,6 +109,7 @@ public sealed class CombatReplayBoundaryTests
                 + "setup.setModuleState('killer','high:0','active');setup.setModuleState('observer','med:0','active');"
                 + "setup.setModuleState('victim','low:0','active');setup.setModuleState('victim','med:0','active');");
         var session = CombatReplaySession.Open(Shared.Data, input);
+        Assert.Contains("\"kind\":\"destroyed\"", Encoding.UTF8.GetString(ReplayJson.Bytes(session.Observe("a"))));
         var result = session.Step("all", 0, 10, 30000);
         Assert.Equal("destroyed", result.Frames.Last().Entities.Single(e => e.Id == "victim").State);
         Assert.Empty(result.Frames.Last().ActiveEffects);
