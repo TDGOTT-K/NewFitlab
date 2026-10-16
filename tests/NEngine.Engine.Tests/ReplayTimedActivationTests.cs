@@ -33,7 +33,7 @@ public sealed class ReplayTimedActivationTests
                     step["owner"]?.GetValue<string>() ?? "red", commands);
                 var first = session.Tick + 1;
                 for (var tick = first; tick < first + step["ticks"]!.GetValue<int>(); tick++)
-                    Assert.Equal(tick, Assert.Single(session.Step(id + session.Revision, session.Revision).Frames).Tick);
+                    Assert.Equal(tick, Assert.Single(session.Step("tick-" + tick, session.Revision).Frames).Tick);
                 var result = session.Frames(first, session.Tick);
                 Assert.Equal(commands,
                     result.Records[0]!.Commands.Where(c => c.Source == "manual").Select(c => c.Command));
