@@ -45,6 +45,9 @@ internal sealed class ScriptApiContract
         var index = 0;
         foreach (var ship in observed["visible"]!.AsArray())
             Check(ship!, "Ship", $"visible[{index++}]", errors);
+        index = 0;
+        foreach (var station in observed["structures"]!.AsArray())
+            Check(station!, "Station", $"structures[{index++}]", errors);
         return errors;
     }
 

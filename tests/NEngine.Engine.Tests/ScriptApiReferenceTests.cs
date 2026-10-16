@@ -13,7 +13,10 @@ public sealed partial class ScenarioScriptTests
     public async Task Declarations_match_live_owner_globals_properties_and_observation_shapes()
     {
         var contract = new ScriptApiContract(Reference("nengine.d.ts"));
-        var session = CombatReplaySession.Open(Shared.Data, Input(Reference("main.js")));
+        var input = Input(Reference("main.js"));
+        var session = CombatReplaySession.Open(Shared.Data, input with
+            { Ships = input.Ships.Select(s => s with { Fit = input.Ships[0].Fit }).ToArray(),
+                Stations = [new("jita", 5_000_000, 185)] });
         try
         {
             for (var tick = 0; tick < 3; tick++)
@@ -22,6 +25,7 @@ public sealed partial class ScenarioScriptTests
                 {
                     var snapshot = Node(session.Observe(owner))["observation"]!;
                     var observed = ScriptApiProbe.Capture(snapshot.ToJsonString());
+                    Assert.Equal(2, observed["structures"]!.AsArray().Count);
                     Assert.Contains(observed["visible"]!.AsArray(),
                         ship => ship!["members"]!["my"]!["value"]!.GetValue<bool>());
                     Assert.Contains(observed["visible"]!.AsArray(),
@@ -42,6 +46,9 @@ public sealed partial class ScenarioScriptTests
     [InlineData("readonly x: number;", "readonly x: string;", "x")]
     [InlineData("readonly owner: string;", "readonly owner: number;", "owner")]
     [InlineData("deactivate():", "missingMethod():", "modules")]
+    [InlineData("const FIND_STRUCTURES: 4;", "", "FIND_STRUCTURES")]
+    [InlineData("resupply(quantity:", "missingMethod(quantity:", "resupply")]
+    [InlineData("reload(): -100;", "readonly reload: null;", "modules")]
     public async Task Drift_gate_rejects_missing_members_wrong_types_methods_and_constant_values(
         string before, string after, string field)
     {

@@ -1,6 +1,6 @@
 # Ship（当前兼容对象）
 
-从 `Game.ships[name]` 取得自己的存活舰船；从查询或 `getObjectById` 还可以取得敌船与
+从 `Game.ships[name]` 取得自己的存活或已停靠舰船；从查询或 `getObjectById` 还可以取得敌船与
 可见子实体。这些对象共用当前兼容形状，但 `kind !== 'ship'` 的实体命令返回 `ERR_UNSUPPORTED`。
 动作登记意图，快照不变；只有 `memory` 是持久数据入口。
 
@@ -63,8 +63,19 @@ ship.memory.lastTick = Game.time;
 | `alignTo(target): number` | 已接通朝向目标。 | `ship.alignTo(enemy)` |
 | `stop(): number` | 停止推进，不瞬时清零速度。 | `ship.stop()` |
 | `warp(target?: Ship \| string): -100` | 当前始终 `ERR_UNSUPPORTED`。 | `ship.warp(enemy)` |
-| `dock(target?: Ship \| string): -100` | 当前始终 `ERR_UNSUPPORTED`。 | `ship.dock(stationId)` |
-| `undock(): -100` | 当前始终 `ERR_UNSUPPORTED`。 | `ship.undock()` |
+
+## 空间站
+
+| 签名 | 当前行为 | 示例 |
+| --- | --- | --- |
+| `dock(target: Station \| string): number` | 登记停靠意图；目标须在当前对象表中、存活且非自身。 | `ship.dock(Game.structures.jita)` |
+| `undock(): number` | 登记出站意图。 | `ship.undock()` |
+| `resupply(quantity: number): number` | 登记正整数数量的弹药补给意图。 | `ship.resupply(100)` |
+
+三者共享空间站意图槽，最后一次成功调用覆盖前一次。返回 `OK`、`ERR_NOT_OWNER`、
+`ERR_BUSY` 或 `ERR_UNSUPPORTED`（非船实体）；`dock` 另可返回 `ERR_INVALID_TARGET`，
+`resupply` 先校验数量并可返回 `ERR_INVALID_ARGS`。`OK` 不保证实际停靠或补给成功；
+已配置空间站、停靠状态、计时器、容量与补给弹种等由提交后的机制判定，不在脚本里预扣库存。
 
 ## 批准但尚未注入的 #535 HUD API
 

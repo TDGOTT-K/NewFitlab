@@ -13,6 +13,7 @@ declare global {
   const FIND_SHIPS: 1;
   const FIND_MY_SHIPS: 2;
   const FIND_HOSTILE_SHIPS: 3;
+  const FIND_STRUCTURES: 4;
 
   const Game: Game;
   let Memory: Memory;
@@ -46,11 +47,11 @@ declare global {
   interface Game {
     readonly time: number;
     readonly ships: Record<string, Ship>;
-    readonly structures: Record<string, unknown>;
+    readonly structures: Record<string, Station>;
     readonly systems: Record<string, System>;
     readonly events: readonly ScriptEvent[];
     readonly cpu: Cpu;
-    getObjectById(id: string): Ship | null;
+    getObjectById(id: string): Ship | Station | null;
   }
 
   interface ScriptEvent {
@@ -62,11 +63,20 @@ declare global {
 
   interface System {
     readonly id: string;
-    find(type?: FindType): Ship[];
-    overview(type?: FindType): Ship[];
+    find(type?: FindType): (Ship | Station)[];
+    overview(type?: FindType): (Ship | Station)[];
   }
 
-  type FindType = typeof FIND_SHIPS | typeof FIND_MY_SHIPS | typeof FIND_HOSTILE_SHIPS;
+  type FindType = typeof FIND_SHIPS | typeof FIND_MY_SHIPS | typeof FIND_HOSTILE_SHIPS | typeof FIND_STRUCTURES;
+
+  interface Station {
+    readonly id: string;
+    readonly name: string;
+    readonly kind: string;
+    readonly state: string;
+    readonly my: boolean;
+    readonly system: System;
+  }
 
   interface RoomPosition {
     readonly x: number;
@@ -136,8 +146,9 @@ declare global {
     keepRange(target: Ship | string, range: number): 0 | -1 | -4 | -7 | -10 | -100;
     alignTo(target: Ship | string): 0 | -1 | -4 | -7 | -100;
     warp(target?: Ship | string): -100;
-    dock(target?: Ship | string): -100;
-    undock(): -100;
+    dock(target: Station | string): 0 | -1 | -4 | -7 | -100;
+    undock(): 0 | -1 | -4 | -100;
+    resupply(quantity: number): 0 | -1 | -4 | -10 | -100;
   }
 
   interface Module {
