@@ -31,6 +31,25 @@
 
 ## 战斗案例 `cases/combat/<id>.json`（C1）
 
+Navigation schema 18 (#630) is a two-ship, module-free motion slice. Both `motionEft` fits compile
+with All 5; `motionThrust` expresses the frozen runtime's initial coasting velocity as fitted throttle.
+`input.navigationCommands` contains `{timeUs,ship,mode,target,range}` with `orbit` or `keepAtRange`,
+positive range in metres, and whole-second command times starting at 1s. Observations start at 0s.
+The adapter submits real legacy `Navigate` intents (orbit axis +Z, speed fraction 1); it does not
+implement guidance. The unchanged frozen runtime samples guidance every 100ms. Stats at each observation
+are `<timeUs>/ships/<id>/motion/{x,y,z,vx,vy,vz,speed,range}`, in metres and metres/second.
+The four `combat-navigation-*` scenarios cover stationary and transversely moving orbit targets,
+out-of-plane correction, and keep-range approach/retreat with target velocity feed-forward.
+Each runs for 60s, retaining the full request/setup/command and navigation-event evidence under
+`cases/ref/legacy/combat-raw/`; existing provenance hashes and tolerance checks apply unchanged.
+Reproduce only this batch by repeating `--case <id>` for the four ids with
+`python tools/capture/combat/capture.py --validate`. Earlier captures are not rewritten.
+Align-to has **no native reference**: legacy accepts only approach/keep_range/orbit, and SetVelocity
+clears guidance rather than steering at preserved speed. Pyfa only supplies a static align-time readout.
+The #630 owner ruling is tested separately in `NavigationEvidenceTests`: stationary rotation, transverse
+target tracking, passing/turning back, and constant speed. These are rule regressions, not captured
+trajectory agreement; neither self-replay, legacy approach nor synthetic SetVelocity is an align-to oracle.
+
 C9 `combat-station-resupply.json` is the sole `c9-station-rules-340-v1` exception approved by the
 [user decision #340](https://github.com/TDGOTT-K/NewFitlab/issues/340#issuecomment-6106920619).
 It has no oracle file and claims no oracle agreement. `StationCombatCase` compiles the All 5 EFT,
