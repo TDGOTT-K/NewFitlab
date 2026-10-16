@@ -43,8 +43,7 @@ public sealed class MotionTests
         Close(inertia, attributes.Attribute(Ship, motion.InertiaSlot));
         Close(mass, attributes.Attribute(Ship, motion.MassSlot));
         simulation.AdvanceTo(999_999);
-        Check(Oracle(Initial, Direction * speed, inertia * mass / 1e6, 0.999999),
-            simulation.Api<SpaceApi>(Space).Read(Ship));
+        Assert.Equal(Initial, simulation.Api<SpaceApi>(Space).Read(Ship));
         for (var tick = 1; tick <= 5; tick++)
         {
             simulation.AdvanceTo(tick * 1_000_000L);

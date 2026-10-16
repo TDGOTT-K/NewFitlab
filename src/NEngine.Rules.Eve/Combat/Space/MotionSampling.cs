@@ -19,9 +19,7 @@ internal sealed partial class SpaceModule
     {
         var row = rows.Read(entity);
         // Independent bodies retain their own movement owner; docked ships keep their stored pose.
-        if (!definition.IsShip(entity)
-            || !definition.LiveControls && definition.Ships[definition.ShipOrdinal(entity)].Motion is null
-            || station is not null && !station.InSpace(entity)) return row;
+        if (!definition.IsShip(entity) || station is not null && !station.InSpace(entity)) return row;
         var control = controls.Read(entity);
         if (control.AnchorUs == nowUs) return row;
         return Integrate(entity, row, control, nowUs).Body;

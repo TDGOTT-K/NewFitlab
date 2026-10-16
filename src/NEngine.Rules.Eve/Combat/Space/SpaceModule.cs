@@ -28,8 +28,8 @@ public sealed class SpaceApi(ITableView<SpaceRow> rows)
 }
 
 /// <summary>
-/// Owns motion anchors. Fit-backed ships commit every second and sample without mutation between commits.
-/// Legacy stationary ships retain their original state and schedule no motion work.
+/// Owns motion anchors. Live combat samples between commits; fit-backed ships commit every second.
+/// Non-live fixtures retain tick-sampled reads; stationary legacy ships schedule no motion work.
 /// </summary>
 public sealed class SpaceFactory(CombatDefinition definition) : IModuleFactory
 {
@@ -57,7 +57,7 @@ internal sealed partial class SpaceModule(CombatDefinition definition) : ISimula
             rows.Write(definition.BodyEntity(i), new SpaceRow(body.Position, body.Velocity));
             if (definition.IsShip(definition.BodyEntity(i)) && body.Motion is not null) moving = true;
         }
-        context.Publish(new SpaceApi(new SampledView(this, context)));
+        context.Publish(new SpaceApi(definition.LiveControls ? new SampledView(this, context) : rows.View));
         if (!moving) return;
         controls = context.CreateTable(new MotionCodec());
         for (var i = 0; i < definition.Ships.Length; i++)
