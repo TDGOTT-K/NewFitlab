@@ -8,7 +8,7 @@ namespace NEngine.Engine.Tests;
 public sealed class EffectCoverageTests
 {
     [Fact]
-    public void AreaEcmShipEvidenceDoesNotCertifyStandupOrSiblingEffects()
+    public void AreaEcmSourceClassificationIncludesStandupWithoutCertifyingSiblingsOrRuntime()
     {
         var effect = Shared.Data.Effect(6513);
         Assert.Equal(("doomsdayAOEECM", EffectCategory.Active, true, 6, 2398, -1, -1, 2253),
@@ -18,7 +18,7 @@ public sealed class EffectCoverageTests
         Assert.True(Shared.Data.Modifiers(effect).IsEmpty);
         var entries = EffectCoverage.Generate(Shared.Data);
         var entry = Assert.Single(entries, e => e.EffectId == 6513);
-        Assert.Equal((EffectCoverageCategory.Runtime, EffectCoverageStatus.Unimplemented),
+        Assert.Equal((EffectCoverageCategory.Runtime, EffectCoverageStatus.NoStaticAttributeEffect),
             (entry.Category, entry.Status));
         Assert.Equal(new[] { 27678, 47069 }, entry.TypeIds);
         var bearers = Shared.Data.Types.ToArray().Where(t => Shared.Data.TypeEffects(t).ToArray()
@@ -29,7 +29,7 @@ public sealed class EffectCoverageTests
             Assert.Equal(new[] { (type.CategoryId == 7 ? 12 : 13, false), (16, false), (6513, true) },
                 Shared.Data.TypeEffects(type).ToArray().Select(e => (e.EffectId, e.IsDefault)));
         foreach (var evidence in new[] { "2398 is the activation cycle", "medium confidence under12.1(3)",
-                     "Standup47069 source/own-hull applicability is unresolved", "not captures" })
+                     "Standup47069 uses this applicable Pyfa implementation alone", "not captures" })
             Assert.Contains(evidence, entry.Reason);
         foreach (var id in new[] { 2982, 6616, 7030 })
             Assert.Equal(EffectCoverageCategory.Generic,
