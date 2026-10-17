@@ -63,7 +63,8 @@ public sealed class ParallelLockTests(ITestOutputHelper output)
     public void Ship_and_skill_limits_reserve_pending_slots_and_reject_at_actual_limit(int skills, int limit)
     {
         var count = limit > 4 ? 9 : 5;
-        var input = Fleet(count) with { Commands = [new(1,"red",new("a","lock",Target:"t" + (count - 1)))],
+        var input = Fleet(count);
+        input = input with { Commands = [new(1,"red",new("a","lock",Target:"t" + (count - 1)))],
             Ships = input.Ships.Select(s => s.Id == "a" ? s with
             { Fit = (limit > 4 ? CombatReplaySessionTests.Fit(
                 "[Rifter, eight]\nSignal Amplifier II\nSignal Amplifier II\n") : s.Fit)
@@ -76,8 +77,9 @@ public sealed class ParallelLockTests(ITestOutputHelper output)
                     + "Memory.results.push(s.lockTarget('t'+i));};" } } };
         var session = CombatReplaySession.Open(Shared.Data, input);
         var first = session.Step("start", 0).Frames.Single();
-        output.WriteLine(JsonSerializer.Serialize(new { first, records = session.Frames(1, 1).Records,
-            session.ScriptMeasurements }));
+        var measurements = session.GetType().GetProperty("ScriptMeasurements",
+            System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!.GetValue(session);
+        output.WriteLine(JsonSerializer.Serialize(new { first, records = session.Frames(1, 1).Records, measurements }));
         Assert.Equal(limit, first.Entities.Single(e => e.Id == "a").Locks.Count);
         using var observed = JsonDocument.Parse(ReplayJson.Bytes(session.Observe("red")));
         using var memory = JsonDocument.Parse(observed.RootElement.GetProperty("memory").GetString()!);
