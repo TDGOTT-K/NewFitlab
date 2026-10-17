@@ -1,3 +1,4 @@
+using System.Text.Json;
 using NEngine.Check;
 using NEngine.Host;
 using NEngine.Host.CombatReplay;
@@ -36,24 +37,36 @@ public sealed class NavigationEvidenceTests
     }
 
     [Theory]
-    [InlineData("combat-navigation-orbit", "orbit")]
-    [InlineData("combat-navigation-keep-outside", "keepAtRange")]
-    public async Task Public_commands_match_captured_stationary_target_motion(string id, string action)
+    [InlineData("combat-navigation-orbit")]
+    [InlineData("combat-navigation-keep-outside")]
+    public async Task Public_commands_match_captured_stationary_target_motion(string id)
     {
         var c = CombatCase.Read(Path.Combine(Root, "cases/combat", id + ".json"));
-        var input = Align("setup.place('b',[" + c.Input.Ships[1].Position.X + ",0,0],[0,0,0]);") with
-        { DurationSeconds = 60,
-            Commands = [new(1, "red", new("a", action, Target: "b", TimeUs: 1_000_000, Range: 1000))] };
+        Assert.All(c.Input.Ships, s => Assert.True(s.MotionThrust is null || s.MotionThrust == Vec3.Zero));
+        var ships = c.Input.Ships.Select(s => new ScenarioShip(s.Id, s.Team, s.Id,
+            CombatReplaySessionTests.Fit(s.MotionEft!))).ToArray();
+        var commands = c.Input.NavigationCommands!.Select(n => new ScenarioCommand((int)(n.TimeUs / 1_000_000),
+            ships.Single(s => s.Id == n.Ship).Team, new(n.Ship, n.Mode, Target: n.Target,
+                TimeUs: n.TimeUs, Range: n.Range))).ToArray();
+        var setup = string.Concat(c.Input.Ships.Select(s =>
+            $"setup.place({JsonSerializer.Serialize(s.Id)},{Vector(s.Position)},{Vector(s.Velocity)});"
+            + $"setup.setFractions({JsonSerializer.Serialize(s.Id)},{JsonSerializer.Serialize(ReplayCorpus.Fractions(s),
+                NEngine.Host.Fitting.FitEvalContract.Json)});"));
+        var input = new ScenarioInput(c.Input.Seed, (int)(c.ObserveAtUs[^1] / 1_000_000),
+            ships.Select(s => new ScenarioTeam(s.Team, s.Team, "#fff")).ToArray(), ships, commands, Setup: setup);
         var session = CombatReplaySession.Open(Shared.Data, input);
         try
         {
-            Advance(session, 60);
+            Advance(session, input.DurationSeconds);
+            Assert.Equal(commands, session.Frames(1, session.Tick).Records.SelectMany(r => r!.Commands)
+                .Select(r => new ScenarioCommand((int)(r.Command.TimeUs!.Value / 1_000_000), r.Owner, r.Command)));
             var reference = CaseFiles.ReadReference(Root, "legacy", id)!;
             foreach (var time in c.ObserveAtUs)
+            foreach (var ship in c.Input.Ships)
             {
                 var frame = session.Frames((int)(time / 1_000_000), (int)(time / 1_000_000)).Frames.Single();
-                var source = Ship(frame); var target = Ship(frame, "b");
-                var prefix = time + "/ships/alpha/motion/";
+                var source = Ship(frame, ship.Id); var target = Ship(frame, c.Input.Ships.Single(s => s != ship).Id);
+                var prefix = time + "/ships/" + ship.Id + "/motion/";
                 var names = new[] { "x", "y", "z", "vx", "vy", "vz", "speed", "range" };
                 var values = source.Pos.Concat(source.Vel).Concat([Speed(source), Math.Sqrt(source.Pos
                     .Zip(target.Pos, (a, b) => (a - b) * (a - b)).Sum())]).ToArray();
@@ -64,6 +77,7 @@ public sealed class NavigationEvidenceTests
             using var replay = new ReplayTestFile(); session.Export(replay.Path); replay.Verify();
         }
         finally { await session.CloseAsync(); }
+        static string Vector(Vec3 v) => JsonSerializer.Serialize(new[] { v.X, v.Y, v.Z });
     }
 
     [Fact]
