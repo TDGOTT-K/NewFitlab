@@ -26,6 +26,8 @@ internal sealed partial class ReplayProjection
     private readonly List<MissingField> missing = [];
     internal ReplayManifest Manifest { get; }
     internal EntityInfo Info(string id) => infos[id];
+    internal int MaxLockedTargets(string id) => targeting.Maximum(runtime.Definition.Ship(
+        Array.FindIndex(runtime.Definition.Ships, s => s.Id == id)));
 
     internal ReplayProjection(ReplayWorld runtime, ScenarioSetup setup, CombatRuleSet rules)
     {

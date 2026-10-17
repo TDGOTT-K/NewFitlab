@@ -16,8 +16,9 @@
 | `cap`, `signatureRadius` | GJ、m 或 `null` | 当前电容和签名，仅己方。容量可从 `attributes.capacitor` 读。 |
 | `attributes` | 数值/`null` 的键表或 `null` | 己方已编译属性，包括防御容量、电容、速度、锁定距离等；不是整个 SDE。 |
 | `maneuver` | `{action, target, range}` 或 `null` | 己方当前机动；`range` 为米，目标不可见时 ID 清为 `null`。 |
-| `locks`, `locking` | ID 数组或 `null` | 己方已完成/正在获取的可见目标；当前未提供开始/完成时间或活动目标。 |
-| `modules` | Module 数组或 `null` | 己方拟合模块；这是待迁移的兼容数组，不是 HUD 槽表。 |
+| `locks`, `locking` | ID 数组、获取记录数组或 `null` | 己方可见已锁定目标；获取记录为 `{targetId,startUs,completeUs}`，各自独立计时。 |
+| `maxLockedTargets`, `lockSlotsUsed` | 整数或 `null` | 己方拟合/技能真实上限、实际已占用槽数（含被隐藏引用），不泄露隐藏目标 ID。 |
+| `modules` | 槽名 → Module 或 `null` | 己方拟合模块只读表，例如 `modules.H1`；无数组/模块命令别名。 |
 | `drones` | ID 数组 | 此对象拥有且当前可见的无人机；并非已实现无人机组 API。 |
 | `heat`, `weaponGroups` | `null` | 当前未接通。 |
 | `availability` | 原因键表 | `notObserved` 是无观察权限，`unsupported` 是机制/投影不支持；不可用不是 0。 |
@@ -40,7 +41,9 @@ ship.memory.lastTick = Game.time;
 两方法签名是 `(target: Ship | string): number`，返回 `OK`、`ERR_NOT_OWNER`、
 `ERR_UNSUPPORTED`（非船实体）、`ERR_INVALID_TARGET` 或 `ERR_BUSY`。
 目标必须在当前观察中、存活且不是自身。`OK` 是本地登记，不保证锁定已完成或机制最终接受。
-当前锁定容量/并发获取限制是引擎实现边界，不是永久 EVE 规则。
+已完成与获取中目标共同占用真实上限；每个获取有独立计时器，没有固定四目标或单获取限制。
+本 tick 逐成功调用预留槽位，实际已满返回 `ERR_FULL`；取消只释放指定目标，不重置其他计时。
+提交后实际 `LOCK_LIMIT` 拒绝在己方可见 `commandRejected` 事件给出 `code=ERR_FULL`。
 
 | 方法 | 行为 | 示例 |
 | --- | --- | --- |
@@ -87,9 +90,8 @@ ship.memory.lastTick = Game.time;
 
 | 设计入口 | 当前兼容入口/状态 |
 | --- | --- |
-| `ship.modules.H1`、`ship.activate('H1', target?)`、`ship.deactivate('H1')` | 当前仍为模块数组和 [Module 方法](Module.md)，不能直接使用新入口。 |
 | `setActiveTarget(target \| null)`、省略目标时读取活动目标 | 未注入；当前模块激活必须显式传入目标（需要目标时）。 |
-| `setAutoRepeat(address, bool)`、`setOverload(address, bool)`、`reload(address, chargeType)` | 舰船级入口未注入；模块兼容 stub 见 Module。 |
+| `setOverload(address, bool)`、`reload(address, chargeType)` | 舰船级命令尚未注入；模块描述不提供命令方法。 |
 | `warpTo(target, distance=0)` | 未注入；不能把 `warp` stub 当作已完成迁移。 |
 | 武器组、无人机组的 `launch/engage/returnToBay/returnAndOrbit` | 未注入；没有以组为单位的脚本命令。 |
 | `ship.overview`、`Game.overview({from,...})`、扩展 `system.find` | 未注入；当前查询签名见 [System](System.md)。 |

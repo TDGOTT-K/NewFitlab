@@ -52,7 +52,7 @@
 | C06 `stop()` | 停船；舰船机动 | — | 已实现；停止推进意图，不瞬时写零速度。 |
 | C07 `dock(station)` | 停靠；舰船机动，停靠是结果状态 | `ERR_INVALID_TARGET`、`ERR_NOT_IN_RANGE` | 已接入配置空间站的普通场景；未配置空间站返回 `ERR_UNSUPPORTED`。 |
 | C08 `undock()` | 出站；停靠状态专用 | 规则需要时 `ERR_TIRED` | 已接入配置空间站的普通场景；未配置空间站返回 `ERR_UNSUPPORTED`。 |
-| C09 `lockTarget(t)` | 锁定；每目标锁定槽 | `ERR_INVALID_TARGET`、`ERR_NOT_IN_RANGE`、`ERR_FULL`、`ERR_BUSY` | 已有锁定/取消机制；当前最多 `min(4, fittedMaxLockTargets)` 且一次仅一个获取是引擎限制，计划移除，不能写成 EVE 永久规则。 |
+| C09 `lockTarget(t)` | 锁定；每目标锁定槽 | `ERR_INVALID_TARGET`、`ERR_NOT_IN_RANGE`、`ERR_FULL`、`ERR_BUSY` | #632/#638 已接通真实拟合/技能上限及独立并发获取；已锁定与获取中目标共同占用上限。 |
 | C10 `unlockTarget(t)` | 解锁/取消获取；每目标锁定槽 | `ERR_INVALID_TARGET` | 已实现；只取消该目标。 |
 | C11 `setActiveTarget(t|null)` | 选/清活动目标；新增活动目标槽 | `ERR_INVALID_TARGET`、`ERR_TARGET_NOT_LOCKED` | 机制和投影缺失，依 D03/#535。 |
 | C12 `activate(s, t?)` | 激活模块/武器组；模块运行槽/组运行槽 | `ERR_NOT_FOUND`、`ERR_GROUPED`、`ERR_INVALID_TARGET`、`ERR_TARGET_NOT_LOCKED`、`ERR_MODULE_OFFLINE`、`ERR_MODULE_BURNED_OUT`、`ERR_NOT_ENOUGH_CAPACITOR`、`ERR_NOT_ENOUGH_RESOURCES`、适用时 `ERR_NOT_IN_RANGE` | 单模块受限循环、目标校验和武器换目标已有；槽/组寻址及多数 EWAR/后勤边界随 #535/#607。 |
@@ -116,6 +116,6 @@ Owner 已批准的可见性规则是：实体须在“我的某一艘船”的�
 
 ## 8. 实现状态与依据
 
-当前已接通的范围主要是 `approach`/`stop`、部分锁定/解锁、受限单模块周期、同准入弹药的底层装填、固定目标无人机攻击/返回入舱，以及基础己方快照字段。其余设计形状不代表今天可运行：机动扩展、周期末停用、auto-repeat、锁定上限移除与并发获取、运行期无人机放出/改目标、过载热量、跃迁、return-and-orbit、组运行和完整脚本事件/字段过滤分别按 #607、#608、#538 的边界推进。静态 Dogma 属性不等于 runtime 机制；`module.charge`、`module.overload`、HP、Cap、速度已有的局部字段也不意味着完整 API 已实现。
+当前已接通的范围包括机动、锁定/解锁、#632/#638 周期末停用、独立 auto-repeat、真实锁定上限和并发获取，以及 #608 字段过滤。模块按槽位表观察，由 ship 级命令写入运行/重复槽。其他设计形状不代表今天可运行：运行期无人机放出/改目标、过载热量、跃迁、return-and-orbit、组运行等分别按 #607/#535 的边界推进；静态 Dogma 属性或局部字段不等于完整 runtime 机制。
 
 这份设计消费 #537 已接受的两条研究评论（42 个旧动作映射、观察/机制/事件/约束审计），不另建 inventory 文档；#537 的研究交付已由 owner 接受，缺口分别跟踪在 #607（机制）、#608（可见性/字段）、#538（C9 停靠会话）和 #535（接线）。

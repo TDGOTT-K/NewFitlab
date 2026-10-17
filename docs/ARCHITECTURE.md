@@ -213,7 +213,7 @@ EFT 深渊输入沿用 Pyfa v2.68.0：装备行 `Damage Control II [1]`（也可
 | 空间 | 房间网格，`pos` 是格子 | 连续三维，`pos` 是 `{x, y, z}` 米；`getRangeTo` 返回米；`findInRange(type, 米)` | EVE 机制 |
 | 区域 | `Game.rooms`、`creep.room` | `Game.systems`、`ship.system`，`system.find(FIND_*)`；阶段 2 只有一个 | 第 7 节按星系分区 |
 | 动作 | 采集、建造、`moveTo` 寻路 | 锁定/解锁、模块激活/停用/过载/换弹、接近、环绕、保持距离、停船、无人机放出/攻击/回收、停靠/出站；具体随 C2–C9 加 | EVE 机制 |
-| 模块 | 身体部件 `body` | `ship.modules` 是对象数组，`module.activate(target)` | EVE 有装配和逐模块循环 |
+| 模块 | 身体部件 `body` | `ship.modules.H1` 等只读槽位表，`ship.activate('H1',target)` | EVE 有装配和逐模块循环 |
 | 指令持续性 | 动作只对当前 tick 有效，移动要每 tick 重发 | 指令切换舰船的持续状态，直到被冲突指令替换（见下） | EVE 机制；性能；可读性 |
 | CPU 计量 | 墙钟毫秒 | 同为墙钟，乘以机器速度系数归一（见下） | 跨机器可比 |
 | 随机与时间 | `Math.random`、`Date` 是真实的 | `Math.random` 用场景种子派生的每所有者独立流；`Date` 返回模拟时间 | 确定性、可回放 |
@@ -227,6 +227,7 @@ EFT 深渊输入沿用 Pyfa v2.68.0：装备行 `Damage Control II [1]`（也可
   |---|---|---|
   | 舰船机动 | `{action, target, range}` 或停船 | 接近、环绕、保持距离、朝向目标、停船；跃迁待实现 |
   | 每个模块：运行 | `{active, target}` | `activate(target)`、`deactivate()` |
+  | 每个模块：自动重复 | `autoRepeat` 开/关 | `ship.setAutoRepeat(address,bool)`，不由 activate 改写 |
   | 每个模块：过载 | `overload` 开/关 | `setOverload(bool)` |
   | 每个模块：弹药 | 目标弹药类型 | `reload(chargeType)`（换弹期间运行状态按 EVE 机制暂停） |
   | 每个锁定目标 | 锁定/不锁定 | `lockTarget(t)`、`unlockTarget(t)` |
@@ -880,8 +881,15 @@ drain 不改变世界哈希；World/Kernel 快照已保存缓冲事实和事件�
 `deactivate` 立即确认并清除 desiredActive，已支付周期保留到结束（包括延迟维修交付），再停用。
 `setAutoRepeat` 要求布尔 enabled；false 不重启下一周期，activate 不重置这个开关。
 cycleStartUs 只在 cycling 时给出；deactivating 表示 cycling 且 desiredActive 或 autoRepeat 为 false。
-毁灭/停靠仍立即清理。#638 跟进批准的脚本槽位 API；ship.deactivate(address) 与
-ship.setAutoRepeat(address,enabled) 在此之前明确返回 ERR_UNSUPPORTED（含组地址）。
+毁灭/停靠仍立即清理。#638 接通批准的脚本槽位 API：ship.activate(address,target?)、
+ship.deactivate(address) 与 ship.setAutoRepeat(address,enabled)，替代旧模块对象方法，无兼容别名。
+H/M/L 为 1..8，R 为 1..3，仅映射真实槽位；未准入/空槽与 G 组地址保持 ERR_UNSUPPORTED。
+活动目标选择仍属 #535 其余切片；此处目标型 activate 使用显式目标，不实现隐式选取。
+运行槽按 desiredActive 去重；repeat 配置独立按最后成功调用去重。己方 maxLockedTargets 来自
+TargetingApi.Maximum，locks 为可见已锁定 ID，locking 为可见获取的 targetId/startUs/completeUs；
+lockSlotsUsed 是本船实际已占用槽数（含被隐藏的引用），用于按真实上限预留本 tick 的并发获取。
+字段、目标引用均经过 #608 许可过滤，敌方不暴露这些状态。
+实际 LOCK_LIMIT 命令拒绝只在本船可见的 commandRejected 事件上增加 code=ERR_FULL（-8），不转发原始 details。
 
 - `commands` 是这一 tick 实际提交给 World 的全部命令，按执行顺序排列。
   - 来源包括：脚本意图、`apply` 的手动命令、`ScenarioInput.commands` 里预排的命令。

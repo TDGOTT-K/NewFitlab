@@ -20,7 +20,7 @@ public sealed partial class ScenarioScriptTests
             ship.memory.target = target.id;
             ship.lockTarget(target);
             ship.approach(target);
-            for (const module of ship.modules) module.activate(target);
+            for (const slot of Object.keys(ship.modules)) ship.activate(slot,target);
           }
         };
         """;

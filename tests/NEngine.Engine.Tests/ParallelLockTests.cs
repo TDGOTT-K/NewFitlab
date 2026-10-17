@@ -59,20 +59,42 @@ public sealed class ParallelLockTests
         using var file = new ReplayTestFile(); session.Export(file.Path); file.Verify();
     }
 
-    [Theory, InlineData(0, 2), InlineData(5, 4)]
+    [Theory, InlineData(0, 2), InlineData(5, 4), InlineData(5, 8)]
     public void Ship_and_skill_limits_reserve_pending_slots_and_reject_at_actual_limit(int skills, int limit)
     {
-        var input = Fleet(5);
-        input = input with { Ships = input.Ships.Select(s => s.Id == "a" ? s with
-            { Fit = s.Fit with { Skills = new(new Dictionary<int, int>(), skills) } } : s).ToArray(),
-            Commands = Enumerable.Range(0, 5).Select(t =>
-                new ScenarioCommand(1, "red", new("a", "lock", Target: "t" + t, TimeUs: 1))).ToArray() };
+        var count = limit > 4 ? 9 : 5;
+        var input = Fleet(count);
+        input = input with { Commands = [new(1,"red",new("a","lock",Target:"t" + (count - 1)))],
+            Ships = input.Ships.Select(s => s.Id == "a" ? s with
+            { Fit = (limit > 4 ? CombatReplaySessionTests.Fit(
+                "[Rifter, eight]\nSignal Amplifier II\nSignal Amplifier II\n") : s.Fit)
+                with { Skills = new(new Dictionary<int, int>(), skills) } }
+            : s.Id == "t0" ? s with { Fit = CombatReplaySessionTests.Fit("[Raven, large]\n") } : s).ToArray(),
+            Scripts = new Dictionary<string, IReadOnlyDictionary<string, string>> { ["red"] =
+                new Dictionary<string, string> { ["main.js"] = "module.exports.loop=()=>{const s=Game.ships.A;"
+                    + $"if(Game.time===1){{s.unlockTarget('t0');s.lockTarget('t{count - 1}');}}"
+                    + $"Memory.limit=s.maxLockedTargets;Memory.results=[];for(let i=0;i<{count};i++)"
+                    + "Memory.results.push(s.lockTarget('t'+i));};" } } };
         var session = CombatReplaySession.Open(Shared.Data, input);
         var first = session.Step("start", 0).Frames.Single();
         Assert.Equal(limit, first.Entities.Single(e => e.Id == "a").Locks.Count);
-        Assert.Equal(5 - limit, first.Events.Count(e => e.Kind == "commandRejected"));
-        session.Step("finish", 1, 9, 30000);
+        using var observed = JsonDocument.Parse(ReplayJson.Bytes(session.Observe("red")));
+        using var memory = JsonDocument.Parse(observed.RootElement.GetProperty("memory").GetString()!);
+        Assert.Equal(-8, observed.RootElement.GetProperty("observation").GetProperty("events").EnumerateArray()
+            .Single(e => e.GetProperty("kind").GetString() == "commandRejected").GetProperty("code").GetInt32());
+        Assert.Equal(limit, memory.RootElement.GetProperty("limit").GetInt32());
+        Assert.Equal(Enumerable.Repeat(0, limit).Concat(Enumerable.Repeat(-8, count - limit)),
+            memory.RootElement.GetProperty("results").EnumerateArray().Select(r => r.GetInt32()));
+        Assert.True(first.Entities.Single(e => e.Id == "a").Locks.Select(l => l.CompleteUs).Distinct().Count() > 1);
+        var next = session.Step("reuse", 1).Frames.Single().Entities.Single(e => e.Id == "a").Locks;
+        Assert.DoesNotContain(next, l => l.TargetId == "t0");
+        foreach (var survivor in first.Entities.Single(e => e.Id == "a").Locks.Where(l => l.TargetId != "t0"))
+            Assert.Contains(next, l => l.TargetId == survivor.TargetId && (survivor.CompleteUs <= 2000000
+                ? l.State == "locked" : l.StartUs == survivor.StartUs && l.CompleteUs == survivor.CompleteUs));
+        session.Step("finish", 2, 8, 30000);
         Assert.Equal(limit, session.Frames(10, 10).Frames.Single().Entities.Single(e => e.Id == "a").Locks.Count);
+        Assert.Equal(limit + 3, session.Frames(1, 10).Records.SelectMany(r => r!.Commands).Count());
+        using var file = new ReplayTestFile(); session.Export(file.Path); file.Verify();
     }
 
     [Fact]
@@ -99,10 +121,11 @@ public sealed class ParallelLockTests
                     "[Rifter, killer]\n\n\n125mm Gatling AutoCannon II, EMP S\n"))).ToArray(),
             Setup = input.Setup + "setup.place('killer',[1100,0,0],[0,0,0]);"
                 + "setup.setFractions('t0',{shield:0,armor:0,hull:0.000001});setup.lock('killer','t0');",
-            Commands = [new(1, "red", new("a", "lock", Target: "t0", TimeUs: 1)),
-                new(1, "red", new("a", "lock", Target: "t1", TimeUs: 1)),
-                new(1, "red", new("killer", "activate", "high:0", "t0", TimeUs: 1000000)),
-                new(2, "red", new("a", "lock", Target: "t2", TimeUs: 1000001))] };
+            Commands = [new(1, "red", new("killer", "activate", "high:0", "t0", TimeUs: 1000000))],
+            Scripts = new Dictionary<string, IReadOnlyDictionary<string, string>> { ["red"] =
+                new Dictionary<string, string> { ["main.js"] = "module.exports.loop=()=>{const s=Game.ships.A;"
+                    + "if(Game.time===0){s.lockTarget('t0');s.lockTarget('t1');}"
+                    + "if(Game.time===1)s.lockTarget('t2');};" } } };
         var session = CombatReplaySession.Open(Shared.Data, input);
         var first = session.Step("kill", 0).Frames.Single();
         Assert.Equal("destroyed", first.Entities.Single(e => e.Id == "t0").State);

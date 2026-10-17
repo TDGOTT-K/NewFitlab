@@ -10,6 +10,7 @@
 | `ERR_BUSY` | `-4` | 对象当前状态不能接受该意图。 |
 | `ERR_NOT_FOUND` | `-5` | 找不到请求资源；当前注入但常规命令未使用，目标不可见统一是 `ERR_INVALID_TARGET`。 |
 | `ERR_INVALID_TARGET` | `-7` | 目标不可见、失效或不适用。 |
+| `ERR_FULL` | `-8` | 锁定与获取已占满本船真实拟合/技能上限。 |
 | `ERR_NOT_IN_RANGE` | `-9` | 超出动作范围；当前注入但常规命令未同步返回，不保证 `OK` 就在射程内。 |
 | `ERR_INVALID_ARGS` | `-10` | 参数类型或范围无效。 |
 | `ERR_UNSUPPORTED` | `-100` | API 已注入，但对应机制尚未接通。 |

@@ -9,6 +9,9 @@ internal sealed record ScriptSnapshot(int Time, string Owner,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     IReadOnlyList<IReadOnlyDictionary<string, object?>>? Stations = null);
 
+internal sealed record ScriptEvent(long TimeUs, string Kind, string? SourceId, string? TargetId,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] int? Code);
+
 /// <summary>The only script projection. Debug replay frames and manifest metadata never cross this boundary.</summary>
 internal sealed class ScriptObservation(ReplayProjection projection, ReplayWorld world)
 {
@@ -54,13 +57,16 @@ internal sealed class ScriptObservation(ReplayProjection projection, ReplayWorld
                 ["locks"] = mine ? Frozen(e.Locks.Where(l => l.State == "locked" && ids.Contains(l.TargetId))
                     .Select(l => l.TargetId).ToArray()) : null,
                 ["locking"] = mine ? Frozen(e.Locks.Where(l => l.State == "locking" && ids.Contains(l.TargetId))
-                    .Select(l => l.TargetId).ToArray()) : null,
-                ["modules"] = mine ? Frozen(e.Modules.Select(m => new { m.Path,
+                    .Select(l => new { l.TargetId, l.StartUs, l.CompleteUs }).ToArray()) : null,
+                ["maxLockedTargets"] = mine && info.Kind == "ship" ? projection.MaxLockedTargets(e.Id) : (int?)null,
+                ["lockSlotsUsed"] = mine && info.Kind == "ship" ? e.Locks.Count : (int?)null,
+                ["modules"] = mine ? Frozen(e.Modules.Where(m => !m.Path.StartsWith("sub:", StringComparison.Ordinal))
+                    .ToDictionary(m => Slot(m.Path), m => new { slot = Slot(m.Path),
                     typeId = info.Modules.Single(i => i.Path == m.Path).TypeId, m.State,
                     active = m.State is "active" or "overload", target = Target(m.TargetId),
                     overload = m.State == "overload", charge = m.ChargeTypeId, m.Charges,
                     m.CycleStartUs, m.CycleUs, m.Reload, m.Heat, m.Damaged, m.Blocked,
-                    m.DesiredActive, m.AutoRepeat, m.Cycling, m.Deactivating }).ToArray()) : null,
+                    m.DesiredActive, m.AutoRepeat, m.Cycling, m.Deactivating }, StringComparer.Ordinal)) : null,
                 ["heat"] = null, ["weaponGroups"] = null,
                 ["drones"] = Frozen(visible.Where(d => projection.Info(d.Id) is { Kind: "drone" } di
                     && di.OwnerId == e.Id).Select(d => d.Id).ToArray()),
@@ -69,7 +75,8 @@ internal sealed class ScriptObservation(ReplayProjection projection, ReplayWorld
             if (!mine)
             {
                 foreach (var field in new[] { "hp", "cap", "signatureRadius", "maneuver", "locks", "locking",
-                    "modules", "heat", "weaponGroups", "attributes" }) availability.Add(field, "notObserved");
+                    "maxLockedTargets", "lockSlotsUsed", "modules", "heat", "weaponGroups", "attributes" })
+                    availability.Add(field, "notObserved");
                 if (!locked || e.Hp is null) availability.Add("hpPercent", "notObserved");
             }
             else
@@ -114,12 +121,27 @@ internal sealed class ScriptObservation(ReplayProjection projection, ReplayWorld
             && (e.SourceId is null || ids.Contains(e.SourceId)) && (e.TargetId is null || ids.Contains(e.TargetId))
             && (e.Kind == "destroyed" || e.SourceId is not null && own.Contains(e.SourceId)));
 
-        // Details and sequence are omniscient. Keep only the existing four public fields; no HP/cap,
-        // service quantities, charge types, hidden IDs, spawn metadata or global event counters.
-        return Array.AsReadOnly(visible.Select(e => new { e.TimeUs, e.Kind, e.SourceId, e.TargetId }).ToArray());
+        // Do not forward raw details or sequence. Only the approved capacity rejection code crosses
+        // this owner-only command-result boundary; HP/cap, hidden IDs and global counters stay private.
+        return Array.AsReadOnly(visible.Select(e => new ScriptEvent(e.TimeUs, e.Kind, e.SourceId,
+            e.TargetId, CommandCode(e))).ToArray());
+    }
+
+    private static int? CommandCode(ReplayEvent e)
+    {
+        if (e.Kind != "commandRejected") return null;
+        return e.Details.TryGetValue("reason", out var reason) && Equals(reason, "LOCK_LIMIT") ? -8 : null;
     }
 
     private static object Vector(IReadOnlyList<double> p) => new { x = p[0], y = p[1], z = p[2] };
+    private static string Slot(string path)
+    {
+        var parts = path.Split(':');
+        var rack = parts[0] switch { "high" => "H", "med" => "M", "low" => "L", "rig" => "R",
+            _ => throw new InvalidOperationException("Unaddressable fitted rack.") };
+        return rack + (int.Parse(parts[1], System.Globalization.CultureInfo.InvariantCulture) + 1)
+            .ToString(System.Globalization.CultureInfo.InvariantCulture);
+    }
     private static Vec3 Point(IReadOnlyList<double> p) => new(p[0], p[1], p[2]);
     private static double? Attribute(ReplayEntity e, EntityInfo info, string name) =>
         e.Cur.TryGetValue(name, out var value) ? value : info.Base.GetValueOrDefault(name);

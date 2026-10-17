@@ -20,5 +20,8 @@ const lookup = Game.getObjectById('target');
 if (lookup?.kind === 'ship' && lookup.state === 'alive') own.approach(lookup);
 // @ts-expect-error A station is not a ship or a position.
 own.pos.getRangeTo(stations[0]);
-// @ts-expect-error The raw reload observation is replaced by a method.
-const reload: null = own.modules![0].reload;
+own.activate('H1', 'target');
+own.deactivate('H1');
+own.setAutoRepeat('H1', false);
+// @ts-expect-error Modules are read-only descriptions, not command objects.
+own.modules!.H1.activate('target');

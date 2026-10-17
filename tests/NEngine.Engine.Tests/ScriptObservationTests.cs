@@ -77,7 +77,7 @@ public sealed partial class ScenarioScriptTests
             var snapshot = Snapshot(session);
             var enemy = Ship(snapshot, "b"); var mine = Ship(snapshot, "a");
             foreach (var field in new[] { "hp", "cap", "modules", "locks", "locking", "signatureRadius",
-                "heat", "weaponGroups", "maneuver" })
+                "heat", "weaponGroups", "maneuver", "maxLockedTargets", "lockSlotsUsed" })
             {
                 Assert.Null(enemy[field]);
                 Assert.Equal("notObserved", enemy["availability"]![field]!.GetValue<string>());

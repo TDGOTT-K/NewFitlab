@@ -1,7 +1,7 @@
 [
   {
     "name": "unchanged-maneuver-and-module-slots",
-    "source": "Memory.returns=[s.approach('b'),s.stop()];for(const m of s.modules){m.activate();m.deactivate();}",
+    "source": "Memory.returns=[s.approach('b'),s.stop()];for(const slot of Object.keys(s.modules)){s.activate(slot);s.deactivate(slot);}",
     "actions": [],
     "state": "alive",
     "mode": "stop",
