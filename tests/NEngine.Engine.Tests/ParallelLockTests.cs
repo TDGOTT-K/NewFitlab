@@ -1,7 +1,9 @@
+using System.Diagnostics;
 using System.Text.Json;
 using NEngine.Dogma.Fit;
 using NEngine.Host.CombatReplay;
 using Xunit;
+using static System.Reflection.BindingFlags;
 
 namespace NEngine.Engine.Tests;
 
@@ -70,16 +72,19 @@ public sealed class ParallelLockTests(ITestOutputHelper output)
                 "[Rifter, eight]\nSignal Amplifier II\nSignal Amplifier II\n") : s.Fit)
                 with { Skills = new(new Dictionary<int, int>(), skills) } }
             : s.Id == "t0" ? s with { Fit = CombatReplaySessionTests.Fit("[Raven, large]\n") } : s).ToArray(),
-            Scripts = new Dictionary<string, IReadOnlyDictionary<string, string>> { ["red"] =
-                new Dictionary<string, string> { ["main.js"] = "module.exports.loop=()=>{const s=Game.ships.A;"
+            Scripts = CycleControlTests.Script("module.exports.loop=()=>{const s=Game.ships.A;"
                     + $"if(Game.time===1){{s.unlockTarget('t0');s.lockTarget('t{count - 1}');}}"
                     + $"Memory.limit=s.maxLockedTargets;Memory.results=[];for(let i=0;i<{count};i++)"
-                    + "Memory.results.push(s.lockTarget('t'+i));};" } } };
+                    + "Memory.results.push(s.lockTarget('t'+i));};") };
         var session = CombatReplaySession.Open(Shared.Data, input);
+        var start = new { utc = DateTime.UtcNow, timestamp = Stopwatch.GetTimestamp() };
         var first = session.Step("start", 0).Frames.Single();
-        var measurements = session.GetType().GetProperty("ScriptMeasurements",
-            System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!.GetValue(session);
-        output.WriteLine(JsonSerializer.Serialize(new { first, records = session.Frames(1, 1).Records, measurements }));
+        var end = new { utc = DateTime.UtcNow, timestamp = Stopwatch.GetTimestamp() };
+        var measurements = ((Array)session.GetType().GetProperty("ScriptMeasurements", Instance | NonPublic)!
+            .GetValue(session)!).Cast<object>().Select(t => t.GetType().GetProperties(Instance | Public | NonPublic)
+                .ToDictionary(p => p.Name, p => p.GetValue(t)));
+        output.WriteLine(JsonSerializer.Serialize(new { pid = Environment.ProcessId, frequency = Stopwatch.Frequency,
+            skills, limit, start, end, first, records = session.Frames(1, 1).Records, measurements }));
         Assert.Equal(limit, first.Entities.Single(e => e.Id == "a").Locks.Count);
         using var observed = JsonDocument.Parse(ReplayJson.Bytes(session.Observe("red")));
         using var memory = JsonDocument.Parse(observed.RootElement.GetProperty("memory").GetString()!);
@@ -130,10 +135,9 @@ public sealed class ParallelLockTests(ITestOutputHelper output)
             Setup = input.Setup + "setup.place('killer',[1100,0,0],[0,0,0]);"
                 + "setup.setFractions('t0',{shield:0,armor:0,hull:0.000001});setup.lock('killer','t0');",
             Commands = [new(1, "red", new("killer", "activate", "high:0", "t0", TimeUs: 1000000))],
-            Scripts = new Dictionary<string, IReadOnlyDictionary<string, string>> { ["red"] =
-                new Dictionary<string, string> { ["main.js"] = "module.exports.loop=()=>{const s=Game.ships.A;"
+            Scripts = CycleControlTests.Script("module.exports.loop=()=>{const s=Game.ships.A;"
                     + "if(Game.time===0){s.lockTarget('t0');s.lockTarget('t1');}"
-                    + "if(Game.time===1)s.lockTarget('t2');};" } } };
+                    + "if(Game.time===1)s.lockTarget('t2');};") };
         var session = CombatReplaySession.Open(Shared.Data, input);
         var first = session.Step("kill", 0).Frames.Single();
         Assert.Equal("destroyed", first.Entities.Single(e => e.Id == "t0").State);

@@ -149,7 +149,7 @@ public sealed class CycleControlTests
         using var file = new ReplayTestFile(); session.Export(file.Path); file.Verify();
     }
 
-    private static Dictionary<string, IReadOnlyDictionary<string, string>> Script(string source) =>
+    internal static Dictionary<string, IReadOnlyDictionary<string, string>> Script(string source) =>
         new() { ["red"] = new Dictionary<string, string> { ["main.js"] = source } };
     private static ReplayModule Module(ReplayFrame frame) => frame.Entities.Single(e => e.Id == "a").Modules[0];
 
