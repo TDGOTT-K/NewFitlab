@@ -198,8 +198,7 @@ public sealed class CycleControlTests
                 + $"else if(Game.time<3)s.activate('H1'{(omit ? "" : ",'c'")});else s.deactivate('H1');}};" } } });
         var result = session.Step("run", 0, 5, 30000);
         var actions = result.Records.SelectMany(r => r.Commands).Select(c => c.Command.Action);
-        Assert.Equal(pendingStop ? 1 : 0, actions.Count(a => a == "activate"));
-        Assert.Equal(pendingStop ? 2 : 1, actions.Count(a => a == "deactivate"));
+        Assert.Equal(pendingStop ? "deactivate,activate,deactivate" : "deactivate", string.Join(',', actions));
         Assert.Equal(Module(session.InitialFrame).CycleStartUs, Module(result.Frames[1]).CycleStartUs);
         Assert.False(Module(result.Frames.Last()).DesiredActive);
         using var file = new ReplayTestFile(); session.Export(file.Path); file.Verify();
