@@ -34,7 +34,8 @@ public sealed class RuntimeDroneTests
         var reference = CaseFiles.ReadReference(Root, "legacy", c.Id)!;
         var actual = CombatCaseRunner.Run(c, Shared.Data);
         Assert.Equal(count, actual.Count);
-        Assert.Empty(judge.JudgeStats(actual, [reference]).Mismatches);
+        var mismatches = judge.JudgeStats(actual, [reference]).Mismatches;
+        Assert.True(mismatches.Count == 0, string.Join(Environment.NewLine, mismatches.Select(m => m.Detail)));
         var changed = c.Input.DroneCommands!.Select(command => command.Kind == "launch"
             ? command with { Kind = "engage", Target = "zeta" } : command).ToArray();
         var output = CombatCaseRunner.Run(c with { Input = c.Input with { DroneCommands = changed } }, Shared.Data);
@@ -163,8 +164,9 @@ public sealed class RuntimeDroneTests
                         ("returning", "returning"), ("destroyed", "destroyed") })
                         Assert.Equal(reference[path + native], observed.Members.Count(m => m.Status == status));
                     foreach (var target in input.Ships)
-                        Assert.Equal(reference[path + "target/" + target.Id],
-                            observed.Members.Count(m => m.TargetId == target.Id));
+                        Assert.Equal((path + "target/" + target.Id, reference[path + "target/" + target.Id]),
+                            (path + "target/" + target.Id,
+                                (double)observed.Members.Count(m => m.TargetId == target.Id)));
                     var bay = time + "/ships/" + group.Ship + "/bay/";
                     var carrierGroups = frame.Entities.Single(e => e.Id == group.Ship).DroneGroups!;
                     Assert.Equal(reference[bay + "occupiedActive"], carrierGroups.Sum(g => g.OccupiedActive));

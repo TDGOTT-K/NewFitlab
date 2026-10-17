@@ -48,7 +48,7 @@ internal sealed partial class DroneModule
             order == DroneOrder.Engage ? target : entity, definition.Module(drone.Weapon),
             reason == EveReason.None, reason);
         // The command changes guidance at this boundary, not at the next guidance sample.
-        GuideRuntime(entity, context, false, body);
+        GuideRuntime(entity, context, false, body, reason == EveReason.None && order == DroneOrder.Engage);
     }
 
     private EveReason OrderFailure(DroneDefinition drone, DroneRow row,

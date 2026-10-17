@@ -19,7 +19,8 @@ internal sealed partial class DroneModule
             EvePhases.Id(EvePhase.PreDecisionReload),
             entity.Index, context.Id, 1, entity, epoch, 0));
 
-    private void GuideRuntime(EntityId entity, ModuleContext context, bool advance, SpaceRow? atCommand = null)
+    private void GuideRuntime(EntityId entity, ModuleContext context, bool advance,
+        SpaceRow? atCommand = null, bool newTask = false)
     {
         ref readonly var drone = ref definition.Drones[definition.DroneOrdinal(entity)];
         var p = drone.Parameters;
@@ -50,7 +51,9 @@ internal sealed partial class DroneModule
             var target = returning ? owner : space.Read(definition.Ship(row.Target));
             ref readonly var weapon = ref definition.Modules[drone.Weapon];
             var distance = (target.Position - body.Position).Length();
-            var speed = now != 0 && distance > p.ChaseDistance ? p.MaxSpeed : p.CruiseSpeed;
+            // An accepted engage clears navigation before the frozen capability reconciliation. Its first
+            // guidance sample uses cruise; subsequent samples (and recall) can use the chase speed.
+            var speed = now != 0 && !newTask && distance > p.ChaseDistance ? p.MaxSpeed : p.CruiseSpeed;
             var range = returning ? 0 : Math.Min(p.FlyRange, weapon.Range * .8);
             var error = distance - range;
             if (returning) error = Math.Max(0, error);
@@ -62,13 +65,13 @@ internal sealed partial class DroneModule
             row = row with { DesiredVelocity = desired };
             if (!returning)
             {
-                if (row.LockDueUs == 0 && distance <= definition.Body(entity.Index).LockRange)
+                if (row.LockDueUs == 0 && distance <= DroneLifecyclePolicy.AcquisitionRange)
                 {
-                    row = row with { LockDueUs = checked(now + 1_000_000) };
+                    row = row with { LockDueUs = checked(now + DroneLifecyclePolicy.LockDurationUs) };
                     context.Schedule(new(row.LockDueUs, EvePhases.Id(EvePhase.PreDecisionRepair), entity.Index,
                         context.Id, 7, entity, row.Target, 0));
                     context.Emit((int)ProjectionFact.LockStarted, entity, definition.Ship(row.Target),
-                        EntityId.None, 1_000_000);
+                        EntityId.None, DroneLifecyclePolicy.LockDurationUs);
                 }
                 if (row.LockTarget < 0 && row.LockDueUs != 0 && now >= row.LockDueUs)
                 {

@@ -19,12 +19,15 @@ public sealed record DroneRuntimeParameters(long RecallAtUs, double MaxSpeed, do
 
 /// <summary>
 /// Fixed thresholds from combat-drone-lifecycle's frozen scripted-two-speed-live-carrier-v2 experiment.
-/// Neither threshold is a Dogma slot or a universal server rule. Decision and source evidence: issue #254.
+/// These values are not Dogma slots or universal server rules. Decision and source evidence: issue #254.
+/// Runtime acquisition uses the same explicit experiment captured for #633, not drone SDE attribute 76.
 /// </summary>
 internal static class DroneLifecyclePolicy
 {
     public const double DockRange = 100;
     public const double DockSpeed = 100;
+    public const double AcquisitionRange = 60_000;
+    public const long LockDurationUs = 1_000_000;
 }
 
 public sealed record DroneDefinition(string Id, int Owner, int Target, int Weapon,

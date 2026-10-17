@@ -202,8 +202,12 @@ public static partial class CombatAdmission
         // Each module has at most two pending queue events (activation plus reload or completion), plus one
         // damage batch per boundary; every boundary handles at most a few events per module.
         var capacity = combat.EntityCount + (int)projectiles;
-        var events = 2 * combat.Modules.Length + 2 * drones.Length + (int)projectiles + 8 + seeds.Length
+        var events = 2 * combat.Modules.Length + (int)projectiles + 8 + seeds.Length
             + (replayProjection ? ships.Length * 8 : 0);
+        // Runtime orders add lock deadlines and invalidated guidance clocks. Fixed-drone scenarios retain
+        // their original allocator layout, which is part of the bitwise snapshot contract.
+        foreach (var admittedDrone in drones)
+            if (admittedDrone.Parameters.RuntimeOrders) events += 2;
         if (replayProjection)
             for (var s = 0; s < ships.Length; s++)
                 events += Math.Min(ships.Length - 1, checked((int)shipDefinitions[s].Fitted!.MaxLockTargets));
