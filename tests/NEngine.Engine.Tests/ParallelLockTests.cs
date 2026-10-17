@@ -80,6 +80,11 @@ public sealed class ParallelLockTests
         Assert.Equal(limit, first.Entities.Single(e => e.Id == "a").Locks.Count);
         using var observed = JsonDocument.Parse(ReplayJson.Bytes(session.Observe("red")));
         using var memory = JsonDocument.Parse(observed.RootElement.GetProperty("memory").GetString()!);
+        var own = observed.RootElement.GetProperty("observation").GetProperty("ships").EnumerateArray()
+            .Single(s => s.GetProperty("id").GetString() == "a");
+        using var pending = JsonDocument.Parse(ReplayJson.Bytes(first.Entities.Single(e => e.Id == "a").Locks
+            .Where(l => l.State == "locking").Select(l => new { l.TargetId, l.StartUs, l.CompleteUs })));
+        Assert.True(JsonElement.DeepEquals(pending.RootElement, own.GetProperty("locking")));
         Assert.Equal(-8, observed.RootElement.GetProperty("observation").GetProperty("events").EnumerateArray()
             .Single(e => e.GetProperty("kind").GetString() == "commandRejected").GetProperty("code").GetInt32());
         Assert.Equal(limit, memory.RootElement.GetProperty("limit").GetInt32());
