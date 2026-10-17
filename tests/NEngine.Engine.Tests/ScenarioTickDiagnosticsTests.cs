@@ -13,7 +13,8 @@ public sealed class ScenarioTickDiagnosticsTests
     private static string Report(params ScenarioTickTrace[] traces)
     {
         var prior = CultureInfo.CurrentCulture;
-        CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("fr-FR");
+        CultureInfo.CurrentCulture = (CultureInfo)CultureInfo.InvariantCulture.Clone();
+        CultureInfo.CurrentCulture.NumberFormat.NumberDecimalSeparator = ",";
         try
         {
             using var output = new StringWriter();
