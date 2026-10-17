@@ -13,6 +13,9 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="../../src/NEngine.Host/AllocationMeasurement.cs" Link="Host/AllocationMeasurement.cs" />
+    <Compile Include="../../src/NEngine.Host/BenchmarkDiagnostics.cs" Link="Host/BenchmarkDiagnostics.cs" />
+    <Compile Include="../../tools/NEngine.ScriptBench/ScenarioTickDiagnostics.cs"
+             Link="ScriptBench/ScenarioTickDiagnostics.cs" />
     <Compile Include="../../tools/NEngine.ScriptBench/CalibrationBench.cs" Link="ScriptBench/CalibrationBench.cs" />
     <Compile Include="../../tools/NEngine.ScriptBench/ScriptApiProbe.cs" Link="ScriptBench/ScriptApiProbe.cs" />
     <Compile Include="../../tools/NEngine.ScriptBench/ScriptApiContract.cs" Link="ScriptBench/ScriptApiContract.cs" />

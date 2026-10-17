@@ -11,21 +11,29 @@ internal static class BenchmarkDiagnostics
         double scriptMs, long endedAt = 0)
     {
         if (!Enabled) return;
-        Write(string.Create(CultureInfo.InvariantCulture,
-            $"diagnostic=phase gate={gate} scenario={scenario} tick={tick} " +
-            $"wall_ms={wallMs:F6} kernel_ms={kernelMs:F6} script_ms={scriptMs:F6} ended_timestamp={endedAt}"));
+        Write(PhaseLine(gate, scenario, tick, wallMs, kernelMs, scriptMs, endedAt));
     }
+
+    internal static string PhaseLine(string gate, string scenario, int tick, double wallMs, double kernelMs,
+        double scriptMs, long endedAt) => string.Create(CultureInfo.InvariantCulture,
+            $"diagnostic=phase gate={gate} scenario={scenario} tick={tick} " +
+            $"wall_ms={wallMs:F6} kernel_ms={kernelMs:F6} script_ms={scriptMs:F6} ended_timestamp={endedAt}");
 
     internal static void Owner(string gate, string scenario, int tick, int owner, ScriptTick result)
     {
         if (!Enabled) return;
+        Write(OwnerLine(gate, scenario, tick, owner, result));
+    }
+
+    internal static string OwnerLine(string gate, string scenario, int tick, int owner, ScriptTick result)
+    {
         var interrupt = result.WatchdogInterruptMs?.ToString("F6", CultureInfo.InvariantCulture) ?? "none";
-        Write(string.Create(CultureInfo.InvariantCulture,
+        return string.Create(CultureInfo.InvariantCulture,
             $"diagnostic=owner gate={gate} scenario={scenario} tick={tick} owner={owner} " +
             $"wall_ms={result.WallMs:F6} used_ms={result.UsedMs:F6} limited={result.Limited} " +
             $"watchdog_timeout={result.WatchdogExpired} watchdog_limit_ms={result.WatchdogLimitMs:F6} " +
             $"watchdog_interrupt_ms={interrupt} " +
-            $"error={result.Error}"));
+            $"error={result.Error}");
     }
 
     private static void Write(string line)
