@@ -52,8 +52,8 @@ public sealed class MotionTests
         }
     }
 
-    [Fact]
-    public void SettledSourceChangesBrakeAndReplayIncludingBetweenTickChanges()
+    [Theory, InlineData(false), InlineData(true)]
+    public void SettledSourceChangesBrakeAndReplayIncludingBetweenTickChanges(bool live)
     {
         var navigation = Shared.Data.TryFindType("Navigation", out var type) ? type : throw new Exception();
         var input = Eft.Parse(Shared.Data, "[Rifter, motion]", new(new Dictionary<int, int> { [navigation] = 5 }, 0));
@@ -65,7 +65,7 @@ public sealed class MotionTests
         var skill = fit.Items.Single(i => i.TypeId == navigation && i.Kind == ItemKind.Skill);
         var slots = new[] { fit.Slots[new(skill.Index, 280)], fit.Slots[new(hull.Index, 70)],
             fit.Slots[new(hull.Index, 4)] };
-        var session = Admit(fit, Direction);
+        var session = Admit(fit, Direction, live);
         var definition = session.Definition;
         IModuleFactory[] factories = [
             new NEngine.Rules.Eve.Combat.Capacitor.CapacitorFactory(definition),
@@ -141,9 +141,9 @@ public sealed class MotionTests
             CombatAdmission.Compile(new(17, [Input(fit, new(2, 0, 0))])).Error);
     }
 
-    private static CombatSession Admit(CompiledFit fit, Vec3 thrust)
+    private static CombatSession Admit(CompiledFit fit, Vec3 thrust, bool live = false)
     {
-        var result = CombatAdmission.Compile(new(17, [Input(fit, thrust)]));
+        var result = CombatAdmission.Compile(new(17, [Input(fit, thrust)]), replayProjection: live);
         Assert.True(result.Accepted, result.Location);
         return result.Value!;
     }
@@ -155,14 +155,14 @@ public sealed class MotionTests
 
     // Independent analytic reference: UniWiki Acceleration oldid=223978, plus the integral of v(t).
     // Uses the platform math library on the cold test path, never the production DetMath implementation.
-    private static SpaceRow Oracle(SpaceRow start, Vec3 desired, double tau, double t)
+    internal static SpaceRow Oracle(SpaceRow start, Vec3 desired, double tau, double t)
     {
         var exponential = Math.Exp(-t / tau);
         return new(start.Position + desired * t + (start.Velocity - desired) * (tau * (1 - exponential)),
             desired + (start.Velocity - desired) * exponential);
     }
 
-    private static void Check(SpaceRow expected, SpaceRow actual)
+    internal static void Check(SpaceRow expected, SpaceRow actual)
     {
         Close(expected.Position.X, actual.Position.X); Close(expected.Position.Y, actual.Position.Y);
         Close(expected.Position.Z, actual.Position.Z); Close(expected.Velocity.X, actual.Velocity.X);

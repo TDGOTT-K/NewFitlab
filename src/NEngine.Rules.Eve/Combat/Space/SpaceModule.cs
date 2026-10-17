@@ -119,6 +119,8 @@ internal sealed partial class SpaceModule(CombatDefinition definition) : ISimula
             return;
         }
         Advance(data.Target, context.TimeUs);
+        // An effect boundary commits old-parameter motion, but does not change steering or protection.
+        if ((SpaceCommand)data.Code == SpaceCommand.Anchor) return;
         switch ((SpaceCommand)data.Code)
         {
             case SpaceCommand.Thrust:

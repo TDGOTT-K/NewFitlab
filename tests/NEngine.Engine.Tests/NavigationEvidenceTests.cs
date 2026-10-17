@@ -123,10 +123,7 @@ public sealed class NavigationEvidenceTests
         foreach (var frame in frames) Assert.InRange(Math.Abs(Speed(Ship(frame)) - speed), 0, 1e-10);
     }
 
-    [Theory]
-    [InlineData(false, "keepAtRange")]
-    [InlineData(true, "orbit")]
-    [InlineData(true, "keepAtRange")]
+    [Theory, InlineData(false, "keepAtRange"), InlineData(true, "orbit"), InlineData(true, "keepAtRange")]
     public async Task Unrelated_guidance_start_stop_and_replacement_do_not_change_combat(bool align, string mode)
     {
         var input = Align("setup.place('a',[0,0,0],[100,0,0]);"
