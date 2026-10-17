@@ -1,4 +1,5 @@
 using System.Globalization;
+using NEngine.Host;
 using Xunit;
 
 namespace NEngine.Engine.Tests;
@@ -7,7 +8,7 @@ public sealed class ScenarioTickDiagnosticsTests
 {
     // Synthetic formatter inputs, not a reproduction or reference answer for any historical failure.
     private static ScenarioTickTrace Sample(int tick, double wall, double script) =>
-        new(tick, wall, 3.5, script, tick * 10000L, [new(24.25, 20, true, null, "interrupted")
+        new(tick, wall, 3.5, new(script - 1, 1), tick * 10000L, [new(24.25, 20, true, null, "interrupted")
         { WatchdogExpired = true, WatchdogLimitMs = 19.5, WatchdogInterruptMs = 21.75 }]);
 
     private static string Report(params ScenarioTickTrace[] traces)
@@ -41,19 +42,43 @@ public sealed class ScenarioTickDiagnosticsTests
     [Fact]
     public void AllViolationsKeepTheirOwnPhasesAndOwnerOrderInsteadOfIndependentMaxima()
     {
-        var second = Sample(610, 900, 850) with { Kernel = 7, End = 999,
+        // Tick 539 is a recharge tick, not one of the 30 burst samples (11, 31, ..., 591).
+        var second = Sample(539, 900, 850) with { Kernel = 7, End = 999, ScriptTiming = new(20, 830),
             Owners = [new(1, 1, false, "{}", null), new(2, 2, false, "{}", "ordinary error")] };
         var lines = Report(Sample(11, 1100, 20), Sample(12, 500, 100), second)
             .Split(Environment.NewLine, StringSplitOptions.RemoveEmptyEntries);
         Assert.Equal(7, lines.Length);
         Assert.Contains("tick=11 wall_ms=1100.000000 kernel_ms=3.500000 script_ms=20.000000", lines[1]);
-        Assert.Contains("tick=610 wall_ms=900.000000 kernel_ms=7.000000 script_ms=850.000000", lines[4]);
-        Assert.EndsWith("ended_timestamp=999 pid=42 timestamp_frequency=10000000", lines[4]);
+        Assert.Contains("tick=539 wall_ms=900.000000 kernel_ms=7.000000 script_ms=850.000000", lines[4]);
+        Assert.Contains("script_run_ms=19.000000 script_publish_ms=1.000000", lines[1]);
+        Assert.EndsWith("ended_timestamp=999 script_run_ms=20.000000 script_publish_ms=830.000000 " +
+            "pid=42 timestamp_frequency=10000000", lines[4]);
         Assert.Equal("diagnostic=owner gate=scenario-tick scenario=burst tick=11 owner=0 " +
             "wall_ms=24.250000 used_ms=20.000000 limited=True watchdog_timeout=True " +
             "watchdog_limit_ms=19.500000 watchdog_interrupt_ms=21.750000 " +
             "error=interrupted pid=42 timestamp_frequency=10000000", lines[2]);
         Assert.Contains("watchdog_interrupt_ms=none error= pid=42", lines[5]);
-        Assert.Contains("tick=610 owner=1 wall_ms=2.000000", lines[6]);
+        Assert.Contains("tick=539 owner=1 wall_ms=2.000000", lines[6]);
+    }
+    [Theory]
+    [InlineData(799, 1, false)]
+    [InlineData(1, 799, false)]
+    [InlineData(400, 400.000001, true)]
+    public void OriginalAggregateGatesTheSumNotEitherPhase(double run, double publish, bool exceeded)
+    {
+        var trace = Sample(539, 900, 1) with { ScriptTiming = new(run, publish) };
+        Assert.Equal(run + publish, trace.Script);
+        var text = Report(trace);
+        if (!exceeded) { Assert.Equal("", text); return; }
+        Assert.Contains("wall_exceeded=False script_exceeded=True", text);
+        Assert.Contains("script_ms=800.000001", text);
+        Assert.Contains("script_run_ms=400.000000 script_publish_ms=400.000001", text);
+    }
+    [Fact]
+    public void OtherGatesKeepTheirExistingPhaseFormat()
+    {
+        Assert.Equal("diagnostic=phase gate=fit scenario=steady-state tick=12 " +
+            "wall_ms=2.000000 kernel_ms=0.000000 script_ms=0.000000 ended_timestamp=999",
+            BenchmarkDiagnostics.PhaseLine("fit", "steady-state", 12, 2, 0, 0, 999));
     }
 }

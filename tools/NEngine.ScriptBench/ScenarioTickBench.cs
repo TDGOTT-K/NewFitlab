@@ -32,13 +32,14 @@ internal static class ScenarioTickBench
         var script = new List<double>();
         var kernel = new List<double>();
         double scriptMs = 0, kernelMs = 0, baseMin = double.PositiveInfinity, burstMin = double.PositiveInfinity;
+        ScriptPhaseTiming scriptTiming = default;
         var timeoutCount = 0;
         long shots = 0, repairs = 0;
         double allTickMax = 0, allScriptMax = 0;
         var pass = true;
         var traces = BenchmarkDiagnostics.Enabled
             ? new List<ScenarioTickTrace>() : null;
-        session.MeasureTick = (s, k) => { scriptMs = s; kernelMs = k; };
+        session.MeasureTick = (s, k) => { scriptTiming = s; scriptMs = s.TotalMs; kernelMs = k; };
         try
         {
             for (var tick = 1; tick <= session.OriginalInput.GetProperty("durationSeconds").GetInt32(); tick++)
@@ -47,7 +48,7 @@ internal static class ScenarioTickBench
                 var step = session.Step("tick-" + tick, session.Revision, budgetMs: 30000);
                 var elapsed = Stopwatch.GetElapsedTime(start).TotalMilliseconds;
                 var frame = step.Frames.Single();
-                traces?.Add(new(tick, elapsed, kernelMs, scriptMs, Stopwatch.GetTimestamp(),
+                traces?.Add(new(tick, elapsed, kernelMs, scriptTiming, Stopwatch.GetTimestamp(),
                     session.ScriptMeasurements));
                 // Even recharge ticks must meet the wall-clock gate; they cannot hide a stall.
                 if (tick > ScenarioTickFleet.WarmupTicks)
@@ -99,7 +100,7 @@ internal static class ScenarioTickBench
                     for (var owner = 0; owner < trace.Owners.Length; owner++)
                         BenchmarkDiagnostics.Owner("scenario-tick", name, trace.Tick, owner, trace.Owners[owner]);
                     BenchmarkDiagnostics.Tick("scenario-tick", name, trace.Tick, trace.Wall, trace.Kernel,
-                        trace.Script, trace.End);
+                        trace.ScriptTiming, trace.End);
                 }
             }
             session.CloseAsync().GetAwaiter().GetResult();
