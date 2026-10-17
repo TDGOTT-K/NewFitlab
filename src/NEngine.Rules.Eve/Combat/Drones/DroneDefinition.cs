@@ -6,13 +6,16 @@ namespace NEngine.Rules.Eve.Combat.Drones;
 /// admission obtains them from the compiled fit. DockRange (m) and DockSpeed (relative m/s) are likewise
 /// non-authoritative wire evidence; admission uses the captured fixed DroneLifecyclePolicy instead.
 /// </summary>
-public sealed record CombatDroneInput(string Owner, string Target, long RecallAtUs, double BandwidthMegabits,
-    double MaxSpeed, double CruiseSpeed, double Mass, double Inertia, double ChaseDistance, double FlyRange,
-    double DockRange, double DockSpeed, string FitPath = "drone:0");
+public sealed record CombatDroneInput(string Owner, string? Target = null, long RecallAtUs = long.MaxValue,
+    double BandwidthMegabits = 0, double MaxSpeed = 0, double CruiseSpeed = 0, double Mass = 0,
+    double Inertia = 0, double ChaseDistance = 0, double FlyRange = 0,
+    double DockRange = 0, double DockSpeed = 0, string FitPath = "drone:0", string? InitialStatus = null);
 
 /// <summary>Admitted fitted capabilities and fixed lifecycle policy; runtime never reads wire overrides.</summary>
 public sealed record DroneRuntimeParameters(long RecallAtUs, double MaxSpeed, double CruiseSpeed, double Mass,
-    double Inertia, double ChaseDistance, double FlyRange, double DockRange, double DockSpeed, string FitPath);
+    double Inertia, double ChaseDistance, double FlyRange, double DockRange, double DockSpeed, string FitPath,
+    bool RuntimeOrders = false, DroneStatus InitialStatus = DroneStatus.Deployed, double Bandwidth = 0,
+    double BandwidthLimit = 0, int ActiveLimit = 0, double ControlRange = 0, double Volume = 0);
 
 /// <summary>
 /// Fixed thresholds from combat-drone-lifecycle's frozen scripted-two-speed-live-carrier-v2 experiment.
@@ -27,4 +30,9 @@ internal static class DroneLifecyclePolicy
 public sealed record DroneDefinition(string Id, int Owner, int Target, int Weapon,
     DroneRuntimeParameters Parameters);
 
-public enum DroneStatus : byte { InBay, Deployed, Returning }
+public enum DroneStatus : byte { InBay, Deployed, Returning, Destroyed }
+
+public enum DroneOrder : byte { Launch = 4, Engage, ReturnToBay }
+public sealed record CombatDroneCommand(string Id, long TimeUs, string Ship, string Group, string Kind,
+    string? Target = null);
+public sealed record CombatDroneGroup(string Ship, string Path, string[] Members);

@@ -14,7 +14,7 @@ public sealed class DroneFactory(CombatDefinition definition) : IModuleFactory
 /// <summary>Explicit fixed-target deploy/engage/recall slice of frozen two-speed drone policy.
 /// Guidance samples every 100 ms as in the sole reference implementation; reuses the motion integral.
 /// Positions remain owned by Space and damage by Defense. All lifecycle and cycle state is snapshotted.</summary>
-internal sealed class DroneModule(CombatDefinition definition) : ISimulationModule
+internal sealed partial class DroneModule(CombatDefinition definition) : ISimulationModule
 {
     private const long TickUs = 100_000;
     private TableWriter<DroneRow> rows = null!;
@@ -25,12 +25,19 @@ internal sealed class DroneModule(CombatDefinition definition) : ISimulationModu
 
     public void Initialize(ModuleContext context)
     {
-        rows = context.CreateTable(new DroneCodec());
+        var runtime = false;
+        foreach (var drone in definition.Drones) runtime |= drone.Parameters.RuntimeOrders;
+        rows = context.CreateTable(new DroneCodec(runtime));
         for (var i = 0; i < definition.Drones.Length; i++)
         {
             var entity = definition.Drone(i);
-            rows.Write(entity, new(DroneStatus.InBay, Vec3.Zero, 0, 0, 0));
-            Schedule(context, entity, 0, 1, EvePhase.PreDecisionReload);
+            var drone = definition.Drones[i];
+            rows.Write(entity, new(drone.Parameters.RuntimeOrders ? drone.Parameters.InitialStatus
+                : DroneStatus.InBay, Vec3.Zero, 0, 0, 0,
+                Target: drone.Parameters.RuntimeOrders ? drone.Target : -1,
+                Task: drone.Parameters.RuntimeOrders && drone.Target >= 0 ? 1 : 0));
+            if (!drone.Parameters.RuntimeOrders || drone.Parameters.InitialStatus == DroneStatus.Deployed)
+                Schedule(context, entity, 0, 1, EvePhase.PreDecisionReload);
         }
         context.Publish(new DroneApi(rows.View));
     }
@@ -41,10 +48,25 @@ internal sealed class DroneModule(CombatDefinition definition) : ISimulationModu
         kinematics = SpaceCommands.BindKinematics(context);
         damage = DefenseCommands.Bind(context);
         defense = context.Api<DefenseApi>(EveModules.Id(EveModule.Defense));
+        targeting = context.Api<Targeting.TargetingApi>(EveModules.Id(EveModule.Targeting));
     }
 
     public void Handle(in ScheduledEvent item, ModuleContext context)
     {
+        if (definition.Drones[definition.DroneOrdinal(item.Data.Entity)].Parameters.RuntimeOrders)
+        {
+            if (item.Data.Code == 7)
+            {
+                var row = rows.Read(item.Data.Entity);
+                if (row.Task == 1 && row.Target == item.Data.Token && row.LockDueUs == context.TimeUs)
+                    GuideRuntime(item.Data.Entity, context, true);
+            }
+            else if (item.Data.Code >= 3) Order(item, context);
+            else if (item.Data.Code == 2) RuntimeAttack(item.Data.Entity, context);
+            else if (rows.Read(item.Data.Entity).MotionEpoch == item.Data.Token)
+                RuntimeTick(item.Data.Entity, context);
+            return;
+        }
         if (item.Data.Code == 3)
         {
             var row = rows.Read(item.Data.Entity);
@@ -68,6 +90,11 @@ internal sealed class DroneModule(CombatDefinition definition) : ISimulationModu
             ref readonly var drone = ref definition.Drones[i];
             var entity = definition.Drone(i);
             var row = rows.Read(entity);
+            if (drone.Parameters.RuntimeOrders)
+            {
+                RuntimeDestroyed(entity, command.Data.Target, context);
+                continue;
+            }
             if (row.Status == DroneStatus.InBay) continue;
             var dead = command.Data.Target;
             if (entity == dead || definition.Ship(drone.Owner) == dead)

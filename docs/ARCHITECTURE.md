@@ -1165,6 +1165,11 @@ R1(1) 按[用户批准的边界](https://github.com/TDGOTT-K/NewFitlab/issues/35
 | `combat-navigation-keep-outside` | 独立：公开 [Public_commands_match_captured_stationary_target_motion](../tests/NEngine.Engine.Tests/NavigationEvidenceTests.cs)，原 All 5 Rifter、双方静止、3000 m、1 s keepAtRange(1000 m)、60 s 观测及导出复核；离线参考比对另保留。 |
 | `combat-navigation-orbit-moving` | 独立：仅离线 [Captured_motion_matches_and_a_changed_range_cannot_pass](../tests/NEngine.Engine.Tests/NavigationEvidenceTests.cs)；alpha 初速 (80,-40,0)、z=400，zeta 初速 (40,70,20)，双方初始 motionThrust=velocity/456.25 保持惯行；setup.place 仅设位置/速度，公开准入给初始推力零，不能忠实表达该控制；不计公开回放通过。 |
 | `combat-navigation-keep-inside-moving` | 独立：仅离线 [Captured_motion_matches_and_a_changed_range_cannot_pass](../tests/NEngine.Engine.Tests/NavigationEvidenceTests.cs)；alpha 初速 (100,0,0)，zeta 初速 (40,70,20)、初距 500 m，1 s keepAtRange(1500 m)；双方初始 motionThrust=velocity/456.25 与 setup.place 的零初始推力不同；不计公开回放通过。 |
+| `combat-drone-runtime-orders` | 独立：RuntimeDroneTests；冻结运行期放出、改目标、回舱后保留成员身份再放出，公开命令与回放另验。 |
+| `combat-drone-runtime-rejections` | 独立：RuntimeDroneTests；未部署/返回中、重复放出及锁定/控制距离/缺失目标拒绝，拒绝改目标保留原任务。 |
+| `combat-drone-runtime-count` | 独立：RuntimeDroneTests；拟合五机上限，返回期间占用、入舱后释放及另一组放出。 |
+| `combat-drone-runtime-bandwidth` | 独立：RuntimeDroneTests；拟合带宽，返回期间占用及入舱后释放；不把成员命令聚合冒充原生原子组命令。 |
+| `combat-drone-runtime-target-loss` | 独立：RuntimeDroneTests；目标消失结束任务但不自动回舱，可显式攻击存活目标；不含 #636 返回环绕。 |
 
 ### 12.1 游戏规则问题
 

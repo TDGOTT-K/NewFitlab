@@ -3,7 +3,7 @@ using System.Text.Json.Nodes;
 using NEngine.Core;
 using NEngine.Core.Dogma;
 
-// Pending evidence collector only. Every outcome comes from the unchanged pinned runtime.
+// Evidence collector only. Every outcome comes from the unchanged pinned runtime.
 // Native commands are per member: this does not assert atomic group execution or script intent semantics.
 internal static class DroneCommandCapture
 {

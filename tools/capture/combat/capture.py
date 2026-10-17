@@ -42,7 +42,7 @@ def main():
     parser.add_argument("--validate", action="store_true")
     parser.add_argument("--case", action="append", help="Capture only these scenario ids; repeatable")
     parser.add_argument("--drone-commands", action="store_true",
-                        help="Opt in to the pending schema-19 runtime drone evidence batch")
+                        help="Opt in to the schema-19 runtime drone evidence batch")
     args = parser.parse_args()
     args.cli, args.commit = None, legacy.FROZEN_COMMIT
     args.data = args.data or args.legacy_root / "artifacts/sde-mutation-index-002"

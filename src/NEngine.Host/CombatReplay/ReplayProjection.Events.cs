@@ -131,6 +131,9 @@ internal sealed partial class ReplayProjection
                 if (!commandIds.TryGetValue(e.Sequence, out var commandId)) continue;
                 var command = submittedCommands[commandId];
                 details["commandSeq"] = command.CommandSeq;
+                module = command.Command.Module;
+                if (e.Subject != EntityId.None && runtime.Definition.ModuleOf(e.Subject).IsDroneWeapon)
+                    details["memberId"] = droneInfos[runtime.Definition.ModuleOf(e.Subject).Drone].Id;
             }
             if (e.Code is (int)EveEvent.AmmunitionConsumed or (int)EveEvent.ReloadStarted
                 or (int)EveEvent.ReloadCompleted)

@@ -13,7 +13,9 @@ namespace NEngine.Rules.Eve.Combat.Admission;
 /// </summary>
 public sealed record CombatScenario(ulong Seed, IReadOnlyList<CombatShipInput> Ships,
     IReadOnlyList<CombatTargetCommand>? Commands = null, long? DampStopAtUs = null,
-    IReadOnlyList<CombatReloadCommand>? ReloadCommands = null, StationInput? Station = null);
+    IReadOnlyList<CombatReloadCommand>? ReloadCommands = null, StationInput? Station = null,
+    IReadOnlyList<CombatDroneCommand>? DroneCommands = null,
+    IReadOnlyList<CombatDroneGroup>? DroneGroups = null);
 
 public enum ReloadCommandKind : byte { Reload, Activate }
 public sealed record CombatReloadCommand(long TimeUs, string Ship, string Module, ReloadCommandKind Kind,

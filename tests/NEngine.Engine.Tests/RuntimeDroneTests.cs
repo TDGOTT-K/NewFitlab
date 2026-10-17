@@ -1,0 +1,200 @@
+using System.Text.Json;
+using NEngine.Check;
+using NEngine.Host;
+using NEngine.Host.CombatReplay;
+using NEngine.Kernel.Runtime;
+using NEngine.Rules.Eve.Combat;
+using NEngine.Rules.Eve.Combat.Admission;
+using NEngine.Rules.Eve.Combat.Drones;
+using Xunit;
+
+namespace NEngine.Engine.Tests;
+
+[Collection<MotionAllocationCollection>]
+public sealed class RuntimeDroneTests
+{
+    private static string Root => ScenarioStdioClient.Root;
+    private static CombatCase Case(string suffix) => CombatCase.Read(Path.Combine(Root,
+        "cases/combat/combat-drone-runtime-" + suffix + ".json"));
+
+    [Theory]
+    [InlineData("orders", 1209), InlineData("rejections", 980), InlineData("count", 1578)]
+    [InlineData("bandwidth", 1200), InlineData("target-loss", 636)]
+    public void All_captured_observations_match_and_changed_orders_cannot_pass(string suffix, int count)
+    {
+        var c = Case(suffix);
+        using var referenceJson = JsonDocument.Parse(File.ReadAllText(Path.Combine(Root,
+            "cases/ref/legacy/" + c.Id + ".json")));
+        CombatProvenance.Validate(Path.Combine(Root, "cases/combat/" + c.Id + ".json"), Root, c.Id,
+            referenceJson.RootElement);
+        var judge = new Comparer(Shared.Data, CaseFiles.ReadTolerance(Root), []);
+        var reference = CaseFiles.ReadReference(Root, "legacy", c.Id)!;
+        var actual = CombatCaseRunner.Run(c, Shared.Data);
+        Assert.Equal(count, actual.Count);
+        Assert.Empty(judge.JudgeStats(actual, [reference]).Mismatches);
+        var changed = c.Input.DroneCommands!.Select(command => command.Kind == "launch"
+            ? command with { Kind = "engage", Target = "zeta" } : command).ToArray();
+        var output = CombatCaseRunner.Run(c with { Input = c.Input with { DroneCommands = changed } }, Shared.Data);
+        Assert.NotEmpty(judge.JudgeStats(output, [reference]).Mismatches);
+    }
+
+    [Theory]
+    [InlineData(0), InlineData(1000000), InlineData(12000000), InlineData(20000000)]
+    [InlineData(30000000), InlineData(40000000), InlineData(42000000)]
+    public void Runtime_identity_task_capacity_and_timers_restore_bitwise(long checkpoint)
+    {
+        var session = CombatAdmission.Compile(Case("orders").Input.Scenario(Shared.Data)).Value!;
+        var sim = new Simulation(session.Simulation);
+        sim.AdvanceTo(checkpoint);
+        var snapshot = sim.Capture();
+        sim.AdvanceTo(60000000);
+        var hash = sim.StateHash(); var events = sim.DrainEvents();
+        sim.Restore(snapshot); sim.AdvanceTo(60000000);
+        Assert.Equal(hash, sim.StateHash()); Assert.Equal(events, sim.DrainEvents());
+        var fork = new Simulation(session.Simulation);
+        fork.Restore(snapshot); fork.AdvanceTo(60000000);
+        Assert.Equal(hash, fork.StateHash());
+    }
+
+    [Fact]
+    public void Rejected_retargets_retain_task_and_runtime_ticks_allocate_nothing()
+    {
+        var session = CombatAdmission.Compile(Case("rejections").Input.Scenario(Shared.Data)).Value!;
+        new Simulation(session.Simulation).AdvanceTo(30000000);
+        var sim = new Simulation(session.Simulation);
+        sim.AdvanceTo(0);
+        using (var allocation = new AllocationMeasurement())
+        {
+            sim.AdvanceTo(11000000);
+            Assert.Equal(0, allocation.AllocatedBytes);
+        }
+        var api = sim.Api<DroneApi>(EveModules.Id(EveModule.Drones));
+        var row = api.Read(session.Definition.Drone(0));
+        Assert.Equal("zeta", session.Definition.Ships[row.Target].Id);
+        Assert.Equal(1, row.Task); Assert.Equal(DroneStatus.Deployed, row.Status);
+        var reasons = sim.DrainEvents().Where(e => e.Code == (int)EveEvent.CommandRejected)
+            .Select(e => (EveReason)e.Reason).ToArray();
+        Assert.Equal(new[] { EveReason.DroneNotDeployed, EveReason.DroneAlreadyDeployed,
+            EveReason.DroneOwnerLockRequired, EveReason.DroneTargetControlRange, EveReason.TargetUnavailable,
+            EveReason.DroneOwnerLockRequired, EveReason.DroneTargetControlRange, EveReason.TargetUnavailable },
+            reasons);
+    }
+
+    [Theory]
+    [InlineData("orders"), InlineData("rejections"), InlineData("count")]
+    [InlineData("bandwidth"), InlineData("target-loss")]
+    public async Task Public_orders_match_captured_group_lifecycle_targets_resources_and_export(string suffix)
+    {
+        var c = Case(suffix);
+        var input = PublicInput(c);
+        var session = CombatReplaySession.Open(Shared.Data, input);
+        try
+        {
+            for (var tick = 1; tick <= input.DurationSeconds; tick++)
+                Assert.Single(session.Step("tick-" + tick, session.Revision, budgetMs: 1).Frames);
+            var reference = CaseFiles.ReadReference(Root, "legacy", c.Id)!.Stats;
+            foreach (var time in c.ObserveAtUs)
+            {
+                var frame = session.Frames((int)(time / 1000000), (int)(time / 1000000)).Frames.Single();
+                foreach (var group in c.Input.DroneGroups!)
+                {
+                    var observed = frame.Entities.Single(e => e.Id == group.Ship).DroneGroups!
+                        .Single(g => g.Path == group.Path);
+                    var path = time + "/groups/" + group.Ship + "/" + group.Path + "/";
+                    foreach (var (status, native) in new[] { ("inBay", "in_bay"), ("deployed", "deployed"),
+                        ("returning", "returning"), ("destroyed", "destroyed") })
+                        Assert.Equal(reference[path + native], observed.Members.Count(m => m.Status == status));
+                    foreach (var target in input.Ships)
+                        Assert.Equal(reference[path + "target/" + target.Id],
+                            observed.Members.Count(m => m.TargetId == target.Id));
+                    var bay = time + "/ships/" + group.Ship + "/bay/";
+                    var carrierGroups = frame.Entities.Single(e => e.Id == group.Ship).DroneGroups!;
+                    Assert.Equal(reference[bay + "occupiedActive"], carrierGroups.Sum(g => g.OccupiedActive));
+                    Assert.Equal(reference[bay + "occupiedBandwidth"], carrierGroups.Sum(g => g.OccupiedBandwidth));
+                }
+            }
+            var initial = session.InitialFrame.Entities.Single(e => e.Id == "alpha").DroneGroups!;
+            var final = session.Frames(session.Tick, session.Tick).Frames.Single().Entities
+                .Single(e => e.Id == "alpha").DroneGroups!;
+            Assert.Equal(initial.SelectMany(g => g.Members).Select(m => m.Id),
+                final.SelectMany(g => g.Members).Select(m => m.Id));
+            if (suffix == "orders")
+            {
+                var spawned = session.Frames(1, session.Tick).Frames.SelectMany(f => f.Events)
+                    .Where(e => e.Kind == "spawned").Select(e => ((EntityInfo)e.Details["entity"]!).Id).ToArray();
+                Assert.Equal(4, spawned.Length); Assert.Equal(spawned.Take(2), spawned.Skip(2));
+            }
+            using var file = new ReplayTestFile(); session.Export(file.Path); file.Verify();
+        }
+        finally { await session.CloseAsync(); }
+    }
+
+    private static ScenarioInput PublicInput(CombatCase c)
+    {
+        using var source = JsonDocument.Parse(File.ReadAllText(Path.Combine(Root,
+            "tools/capture/combat/drone_scenarios.json")));
+        var pilots = source.RootElement.EnumerateArray().Single(s => s.GetProperty("id").GetString() == c.Id)
+            .GetProperty("pilots").EnumerateArray().ToDictionary(p => p.GetProperty("id").GetString()!);
+        var ships = c.Input.Ships.Where(s => s.Drone is null).Select(s => new ScenarioShip(s.Id, s.Team, s.Id,
+            CombatReplaySessionTests.Fit(pilots[s.Id].GetProperty("eft").GetString()!))).ToArray();
+        var setup = string.Concat(c.Input.Ships.Where(s => s.Drone is null).Select(s =>
+            $"setup.place('{s.Id}',[{s.Position.X},0,0],[0,0,0]);"
+            + $"setup.setFractions('{s.Id}',{JsonSerializer.Serialize(ReplayCorpus.Fractions(s),
+                NEngine.Host.Fitting.FitEvalContract.Json)});"
+            + string.Concat(s.LockedTargets.Select(t => $"setup.lock('{s.Id}','{t}');"))));
+        var commands = c.Input.DroneCommands!.Select(command => new ScenarioCommand((int)(command.TimeUs / 1000000),
+            ships.Single(s => s.Id == command.Ship).Team, new(command.Ship, command.Kind switch
+            {
+                "launch" => "droneLaunch", "engage" => "droneEngage", _ => "droneReturnToBay",
+            }, command.Group, command.Target, command.TimeUs))).ToArray();
+        return new(c.Input.Seed, (int)(c.ObserveAtUs[^1] / 1000000),
+            ships.Select(s => new ScenarioTeam(s.Team, s.Team, "#fff")).ToArray(), ships, commands, Setup: setup);
+    }
+
+    [Theory]
+    [InlineData("recalled", true), InlineData("docked", true)]
+    [InlineData("destroyed", false), InlineData("expired", false)]
+    public void Replay_structure_allows_only_unchanged_recalled_drone_reappearance(string reason, bool allowed)
+    {
+        var info = new EntityInfo("drone-1", "drone", "alpha", "alpha", "alpha/drone:0",
+            2456, 100, "member", 25, new Dictionary<string, double?>(), []);
+        var manifest = new ReplayManifest("combat-replay-v1", "test", 3503375, "test", 17,
+            1000000, [], [], [], []);
+        var structure = new ReplayStructure(manifest);
+        structure.Check(Frame(0, [new { seq = 0, timeUs = 0, kind = "spawned", entity = info }], true), 0);
+        structure.Check(Frame(1, [new { seq = 1, timeUs = 1000000, kind = "despawned",
+            entityId = info.Id, reason }], false), 1);
+        var relaunch = Frame(2, [new { seq = 2, timeUs = 2000000, kind = "spawned", entity = info }], true);
+        if (allowed) structure.Check(relaunch, 2);
+        else Assert.Throws<ScenarioFault>(() => structure.Check(relaunch, 2));
+        var duplicate = new ReplayStructure(manifest);
+        duplicate.Check(Frame(0, [new { seq = 0, timeUs = 0, kind = "spawned", entity = info }], true), 0);
+        Assert.Throws<ScenarioFault>(() => duplicate.Check(Frame(1,
+            [new { seq = 1, timeUs = 1000000, kind = "spawned", entity = info }], true), 1));
+
+        JsonElement Frame(int tick, object[] events, bool present) => JsonSerializer.SerializeToElement(new
+        {
+            tick, timeUs = tick * 1000000L, events, entities = present ? new[] { new { id = info.Id } } : [],
+        }, NEngine.Host.Fitting.FitEvalContract.Json);
+    }
+
+    [Fact]
+    public async Task Return_and_orbit_stays_unsupported_and_old_deactivate_recall_remains_available()
+    {
+        var input = PublicInput(Case("orders")) with { DurationSeconds = 4,
+            Commands = [new(1, "alpha", new("alpha", "droneLaunch", "drone:0")),
+                new(2, "alpha", new("alpha", "returnAndOrbit", "drone:0")),
+                new(3, "alpha", new("alpha", "deactivate", "drone:0"))] };
+        var session = CombatReplaySession.Open(Shared.Data, input);
+        try
+        {
+            for (var tick = 1; tick <= 4; tick++) session.Step("tick" + tick, session.Revision);
+            var events = session.Frames(1, 4).Frames.SelectMany(f => f.Events).ToArray();
+            Assert.Contains(events, e => e.Kind == "commandRejected"
+                && (string?)e.Details["reason"] == "UNSUPPORTED_MECHANISM");
+            Assert.All(session.Frames(4, 4).Frames.Single().Entities.Single(e => e.Id == "alpha").DroneGroups!,
+                g => Assert.Equal("inBay", g.Status));
+        }
+        finally { await session.CloseAsync(); }
+    }
+}
