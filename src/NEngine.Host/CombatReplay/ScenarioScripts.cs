@@ -116,7 +116,10 @@ internal sealed class ScenarioScripts(ScenarioInput input, ReplayProjection proj
             {
                 using var output = JsonDocument.Parse(serialized);
                 intents = output.RootElement.GetProperty("commands")
-                    .Deserialize<ReplayCommand[]>(Fitting.FitEvalContract.Json)!;
+                    .Deserialize<ReplayCommand[]>(Fitting.FitEvalContract.Json)!
+                    // Use the admitted execution-time gate: same-batch unlocks can release capacity.
+                    .Select(c => c.Action is "lock" or "unlock" ? c with { TimeUs = world.World.TimeUs + 1 } : c)
+                    .ToArray();
                 next = output.RootElement.GetProperty("memory").GetString();
                 logs = output.RootElement.GetProperty("logs").Deserialize<string[]>()!;
                 fault = output.RootElement.GetProperty("fault").GetString();
