@@ -40,7 +40,7 @@ public sealed partial class ScenarioScriptTests
         {
             await using var client = new ScenarioStdioClient();
             var id = Result(await client.Query("scenario.open", input))["sessionId"]!.GetValue<string>();
-            var result = Result(await client.Query("scenario.step", new { sessionId=id, opId="all",
+            var result = Result(await client.Query("scenario.step", new { sessionId=id, opId=Guid.NewGuid(),
                 expectedRevision=0, ticks=8, budgetMs=30000 }));
             var expected = manual.Step("all",0,8,30000);
             Assert.Equal(expected.Frames.Select(f=>f.Hash), result["frames"]!.AsArray()

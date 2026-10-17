@@ -93,7 +93,9 @@ public sealed class ParallelLockTests
                 ? l.State == "locked" : l.StartUs == survivor.StartUs && l.CompleteUs == survivor.CompleteUs));
         session.Step("finish", 2, 8, 30000);
         Assert.Equal(limit, session.Frames(10, 10).Frames.Single().Entities.Single(e => e.Id == "a").Locks.Count);
-        Assert.Equal(limit + 3, session.Frames(1, 10).Records.SelectMany(r => r!.Commands).Count());
+        var calls = session.Frames(1, 10).Records.SelectMany(r => r!.Commands).ToArray();
+        Assert.True(calls.Length == limit + 3, string.Join("\n", calls.Select(c =>
+            $"{c.Source}: {c.Command}")));
         using var file = new ReplayTestFile(); session.Export(file.Path); file.Verify();
     }
 
