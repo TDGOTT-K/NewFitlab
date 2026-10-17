@@ -1,0 +1,59 @@
+using System.Globalization;
+using NEngine.Scripting;
+using Xunit;
+
+namespace NEngine.Engine.Tests;
+
+public sealed class ScenarioTickDiagnosticsTests
+{
+    // Synthetic formatter inputs, not a reproduction or reference answer for any historical failure.
+    private static ScenarioTickTrace Sample(int tick, double wall, double script) =>
+        new(tick, wall, 3.5, script, tick * 10000L, [new(24.25, 20, true, null, "interrupted")
+        { WatchdogExpired = true, WatchdogLimitMs = 19.5, WatchdogInterruptMs = 21.75 }]);
+
+    private static string Report(params ScenarioTickTrace[] traces)
+    {
+        var prior = CultureInfo.CurrentCulture;
+        CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("fr-FR");
+        try
+        {
+            using var output = new StringWriter();
+            ScenarioTickDiagnostics.WriteViolations(output, "burst", traces, 10, 42, 10000000);
+            return output.ToString();
+        }
+        finally { CultureInfo.CurrentCulture = prior; }
+    }
+    [Theory]
+    [InlineData(10, 2000, 1500, "")]
+    [InlineData(11, 1000, 800, "")]
+    [InlineData(12, 5, 2, "")]
+    [InlineData(12, 1000.000001, 10, "True script_exceeded=False")]
+    [InlineData(12, 20, 800.000001, "False script_exceeded=True")]
+    [InlineData(12, 1001, 801, "True script_exceeded=True")]
+    public void SelectsAllPostWarmupTimingViolationsIncludingRecharge(
+        int tick, double wall, double script, string flags)
+    {
+        var text = Report(Sample(tick, wall, script));
+        if (flags.Length == 0) { Assert.Equal("", text); return; }
+        Assert.StartsWith("diagnostic=timing-violation gate=scenario-tick scenario=burst tick=12 ", text);
+        Assert.Contains("wall_gate_ms=1000.000000 script_gate_ms=800.000000 wall_exceeded=" + flags, text);
+    }
+    [Fact]
+    public void AllViolationsKeepTheirOwnPhasesAndOwnerOrderInsteadOfIndependentMaxima()
+    {
+        var second = Sample(610, 900, 850) with { Kernel = 7, End = 999,
+            Owners = [new(1, 1, false, "{}", null), new(2, 2, false, "{}", "ordinary error")] };
+        var lines = Report(Sample(11, 1100, 20), Sample(12, 500, 100), second)
+            .Split(Environment.NewLine, StringSplitOptions.RemoveEmptyEntries);
+        Assert.Equal(7, lines.Length);
+        Assert.Contains("tick=11 wall_ms=1100.000000 kernel_ms=3.500000 script_ms=20.000000", lines[1]);
+        Assert.Contains("tick=610 wall_ms=900.000000 kernel_ms=7.000000 script_ms=850.000000", lines[4]);
+        Assert.EndsWith("ended_timestamp=999 pid=42 timestamp_frequency=10000000", lines[4]);
+        Assert.Equal("diagnostic=owner gate=scenario-tick scenario=burst tick=11 owner=0 " +
+            "wall_ms=24.250000 used_ms=20.000000 limited=True watchdog_timeout=True " +
+            "watchdog_limit_ms=19.500000 watchdog_interrupt_ms=21.750000 " +
+            "error=interrupted pid=42 timestamp_frequency=10000000", lines[2]);
+        Assert.Contains("watchdog_interrupt_ms=none error= pid=42", lines[5]);
+        Assert.Contains("tick=610 owner=1 wall_ms=2.000000", lines[6]);
+    }
+}
