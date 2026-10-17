@@ -190,7 +190,7 @@ public sealed class CycleControlTests
     [Theory, InlineData(false, true), InlineData(true, true), InlineData(true, false)]
     public void Slot_script_deduplicates_desired_intent_not_the_paid_cycle_flag(bool pendingStop, bool omit)
     {
-        var input = Input("[Rifter, script]\n\n\n125mm Gatling AutoCannon II, EMP S\n", "high:0", true);
+        var input = Input("[Kestrel, script]\n\n\nLight Missile Launcher I, Scourge Light Missile\n", "high:0", true);
         var session = CombatReplaySession.Open(Shared.Data, input with { Scripts =
             new Dictionary<string, IReadOnlyDictionary<string, string>> { ["red"] = new Dictionary<string, string>
             { ["main.js"] = "module.exports.loop=()=>{const s=Game.ships.A;"
