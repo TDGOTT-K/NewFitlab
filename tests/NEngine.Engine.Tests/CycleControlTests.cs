@@ -187,17 +187,20 @@ public sealed class CycleControlTests
         Assert.Single(session.Frames(0, session.Tick).Frames.SelectMany(f => f.Events), e => e.Kind == "activated");
     }
 
-    [Fact]
-    public void Slot_script_deduplicates_desired_intent_not_the_paid_cycle_flag()
+    [Theory, InlineData(false, true), InlineData(true, true), InlineData(true, false)]
+    public void Slot_script_deduplicates_desired_intent_not_the_paid_cycle_flag(bool pendingStop, bool omit)
     {
         var input = Input("[Rifter, script]\n\n\n125mm Gatling AutoCannon II, EMP S\n", "high:0", true);
         var session = CombatReplaySession.Open(Shared.Data, input with { Scripts =
             new Dictionary<string, IReadOnlyDictionary<string, string>> { ["red"] = new Dictionary<string, string>
             { ["main.js"] = "module.exports.loop=()=>{const s=Game.ships.A;"
-                + "if(Game.time===1)s.activate('H1','c');else s.deactivate('H1');};" } } });
+                + $"if(Game.time===0&&{(pendingStop ? "true" : "false")})s.deactivate('H1');"
+                + $"else if(Game.time<3)s.activate('H1'{(omit ? "" : ",'c'")});else s.deactivate('H1');}};" } } });
         var result = session.Step("run", 0, 5, 30000);
-        Assert.Equal("activate", Assert.Single(result.Records[1].Commands).Command.Action);
-        Assert.Equal(2, result.Records.SelectMany(r => r.Commands).Count(c => c.Command.Action == "deactivate"));
+        var actions = result.Records.SelectMany(r => r.Commands).Select(c => c.Command.Action);
+        Assert.Equal(pendingStop ? 1 : 0, actions.Count(a => a == "activate"));
+        Assert.Equal(pendingStop ? 2 : 1, actions.Count(a => a == "deactivate"));
+        Assert.Equal(Module(session.InitialFrame).CycleStartUs, Module(result.Frames[1]).CycleStartUs);
         Assert.False(Module(result.Frames.Last()).DesiredActive);
         using var file = new ReplayTestFile(); session.Export(file.Path); file.Verify();
     }

@@ -60,7 +60,7 @@ internal sealed partial class ScenarioScript
             // Invalid local targets must not replace an already successful run declaration.
             if (id && objects[id]?.kind!=='ship') return ERR_INVALID_TARGET;
             if (id && !ship.locks.includes(id)) return ERR_INVALID_TARGET;
-            return id ? targetOrder(ship,target,action,'module/'+address,initial,path)
+            return id ? targetOrder(ship,id,action,'module/'+address,initial,path)
               : order(ship,action,'module/'+address,initial,path);
           };
         """;
