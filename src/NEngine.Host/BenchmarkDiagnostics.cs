@@ -3,6 +3,12 @@ using NEngine.Scripting;
 
 namespace NEngine.Host;
 
+// The scenario gate has always measured Run + Publish; retain that exact aggregate.
+internal readonly record struct ScriptPhaseTiming(double RunMs, double PublishMs)
+{
+    internal double TotalMs => RunMs + PublishMs;
+}
+
 internal static class BenchmarkDiagnostics
 {
     internal static bool Enabled => Environment.GetEnvironmentVariable("NENGINE_BENCHMARK_DIAGNOSTICS") == "1";
@@ -18,6 +24,19 @@ internal static class BenchmarkDiagnostics
         double scriptMs, long endedAt) => string.Create(CultureInfo.InvariantCulture,
             $"diagnostic=phase gate={gate} scenario={scenario} tick={tick} " +
             $"wall_ms={wallMs:F6} kernel_ms={kernelMs:F6} script_ms={scriptMs:F6} ended_timestamp={endedAt}");
+
+    internal static void Tick(string gate, string scenario, int tick, double wallMs, double kernelMs,
+        ScriptPhaseTiming script, long endedAt)
+    {
+        if (!Enabled) return;
+        Write(PhaseLine(gate, scenario, tick, wallMs, kernelMs, script, endedAt));
+    }
+
+    internal static string PhaseLine(string gate, string scenario, int tick, double wallMs, double kernelMs,
+        ScriptPhaseTiming script, long endedAt) =>
+        PhaseLine(gate, scenario, tick, wallMs, kernelMs, script.TotalMs, endedAt) +
+        string.Create(CultureInfo.InvariantCulture,
+            $" script_run_ms={script.RunMs:F6} script_publish_ms={script.PublishMs:F6}");
 
     internal static void Owner(string gate, string scenario, int tick, int owner, ScriptTick result)
     {
