@@ -94,7 +94,8 @@ public static class RuntimeDroneCombatCase
                 result[path + "destroyed"] = members.Count(r => r.Status == DroneStatus.Destroyed);
                 result[path + "engaging"] = members.Count(r => r.Task == 1);
                 for (var t = 0; t < definition.Ships.Length; t++)
-                    result[path + "target/" + definition.Ships[t].Id] = members.Count(r => r.Task == 1 && r.Target == t);
+                    result[path + "target/" + definition.Ships[t].Id] =
+                        members.Count(r => r.Task == 1 && r.Target == t);
             }
         }
         foreach (var command in scenario.Input.DroneCommands!)

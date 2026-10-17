@@ -2,10 +2,12 @@ using System.Text.Json;
 using NEngine.Check;
 using NEngine.Host;
 using NEngine.Host.CombatReplay;
+using NEngine.Kernel.Admission;
 using NEngine.Kernel.Runtime;
 using NEngine.Rules.Eve.Combat;
 using NEngine.Rules.Eve.Combat.Admission;
 using NEngine.Rules.Eve.Combat.Drones;
+using NEngine.Rules.Eve.Combat.Space;
 using Xunit;
 
 namespace NEngine.Engine.Tests;
@@ -78,6 +80,61 @@ public sealed class RuntimeDroneTests
             EveReason.DroneOwnerLockRequired, EveReason.DroneTargetControlRange, EveReason.TargetUnavailable,
             EveReason.DroneOwnerLockRequired, EveReason.DroneTargetControlRange, EveReason.TargetUnavailable },
             reasons);
+    }
+
+    [Fact]
+    public void Fractional_relaunch_invalidates_the_previous_guidance_clock()
+    {
+        // Scheduling regression, not an independently captured fractional-time trajectory.
+        var input = Case("orders").Input.Scenario(Shared.Data) with { DroneCommands = [] };
+        var admitted = CombatAdmission.Compile(input).Value!;
+        var sim = new Simulation(admitted.Simulation);
+        sim.AdvanceTo(0);
+        var initialEvents = sim.Footprint().PendingEvents;
+        var entity = admitted.Definition.Drone(0);
+        var module = EveModules.Id(EveModule.Drones);
+        EventSeed Seed(long time, DroneOrder order) => new(time, EvePhases.Id(EvePhase.OrdinaryActivation),
+            time, module, (int)order, entity, -1, 0);
+        var seeds = FutureInputAdmission.Compile(admitted.Simulation, 0,
+            [Seed(1025000, DroneOrder.Launch), Seed(1075000, DroneOrder.ReturnToBay),
+                Seed(1125000, DroneOrder.Launch)]).Value!;
+        Assert.True(sim.Enqueue(seeds));
+        sim.AdvanceTo(1175000);
+        var api = sim.Api<DroneApi>(module);
+        Assert.Equal(1125000, api.Read(entity).AnchorUs);
+        Assert.Equal(3, api.Read(entity).MotionEpoch);
+        sim.AdvanceTo(1200000);
+        Assert.Equal(1200000, api.Read(entity).AnchorUs);
+        Assert.Equal(DroneStatus.Deployed, api.Read(entity).Status);
+        Assert.Equal(initialEvents + 1, sim.Footprint().PendingEvents);
+        var snapshot = sim.Capture();
+        sim.AdvanceTo(2000000);
+        var hash = sim.StateHash();
+        sim.Restore(snapshot); sim.AdvanceTo(2000000);
+        Assert.Equal(hash, sim.StateHash());
+        Assert.Equal(initialEvents + 1, sim.Footprint().PendingEvents);
+    }
+
+    [Theory]
+    [InlineData(DroneOrder.Engage), InlineData(DroneOrder.ReturnToBay)]
+    public void Fractional_orders_sample_motion_before_changing_guidance(DroneOrder order)
+    {
+        var admitted = CombatAdmission.Compile(Case("orders").Input.Scenario(Shared.Data)).Value!;
+        var sim = new Simulation(admitted.Simulation);
+        var entity = admitted.Definition.Drone(0);
+        sim.AdvanceTo(8000000);
+        var space = sim.Api<SpaceApi>(EveModules.Id(EveModule.Space));
+        var before = space.Read(entity);
+        var seed = new EventSeed(8050000, EvePhases.Id(EvePhase.OrdinaryActivation), 999,
+            EveModules.Id(EveModule.Drones), (int)order, entity, -1, 0);
+        Assert.True(sim.Enqueue(FutureInputAdmission.Compile(admitted.Simulation, 8000000, [seed]).Value!));
+        sim.AdvanceTo(8050000);
+        Assert.NotEqual(before.Position, space.Read(entity).Position);
+        var row = sim.Api<DroneApi>(EveModules.Id(EveModule.Drones)).Read(entity);
+        Assert.Equal(8050000, row.AnchorUs);
+        Assert.Equal(order == DroneOrder.Engage ? DroneStatus.Deployed : DroneStatus.Returning, row.Status);
+        Assert.Contains(sim.DrainEvents(), e => e.TimeUs == 8050000
+            && e.Code == (int)(order == DroneOrder.Engage ? EveEvent.CommandRejected : EveEvent.CommandAccepted));
     }
 
     [Theory]

@@ -15,16 +15,17 @@ internal sealed partial class DroneModule
     }
 
     private static void ScheduleRuntimeTick(EntityId entity, long epoch, ModuleContext context) =>
-        context.Schedule(new(checked(context.TimeUs + TickUs), EvePhases.Id(EvePhase.PreDecisionReload),
+        context.Schedule(new(checked((context.TimeUs / TickUs + 1) * TickUs),
+            EvePhases.Id(EvePhase.PreDecisionReload),
             entity.Index, context.Id, 1, entity, epoch, 0));
 
-    private void GuideRuntime(EntityId entity, ModuleContext context, bool advance)
+    private void GuideRuntime(EntityId entity, ModuleContext context, bool advance, SpaceRow? atCommand = null)
     {
         ref readonly var drone = ref definition.Drones[definition.DroneOrdinal(entity)];
         var p = drone.Parameters;
         var row = rows.Read(entity);
         var owner = space.Read(definition.Ship(drone.Owner));
-        var body = space.Read(entity);
+        var body = atCommand ?? space.Read(entity);
         var now = context.TimeUs;
         if (advance && row.Status is DroneStatus.Deployed or DroneStatus.Returning)
             body = Motion.Advance(body, row.DesiredVelocity, 1, p.Inertia, p.Mass,
@@ -77,6 +78,7 @@ internal sealed partial class DroneModule
                 }
                 row = row with { Active = row.LockTarget == row.Target && distance <= weapon.Range };
                 if (row.Active && now >= row.ReadyAtUs && distance > 0)
+                    // Guidance commits before decisions; all explicit orders precede paid drone attacks.
                     context.Schedule(new(now, EvePhases.Id(EvePhase.OrdinaryActivation),
                         long.MaxValue / 2 + entity.Index, context.Id, 2, entity, 0, 0));
             }

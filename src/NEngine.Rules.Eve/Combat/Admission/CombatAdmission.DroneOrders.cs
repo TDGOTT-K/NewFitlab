@@ -12,7 +12,7 @@ public static partial class CombatAdmission
         var runtime = drones.Any(d => d.Parameters.RuntimeOrders);
         if (!runtime) return input.DroneCommands is null && input.DroneGroups is null
             ? CombatAdmissionError.None : CombatAdmissionError.Value;
-        foreach (var owner in shipIndex.Values)
+        for (var owner = 0; owner < ships.Length; owner++)
         {
             var fit = input.Ships.Single(s => s.Id == ships[owner].Id).DroneFit;
             if (fit is null) continue;
