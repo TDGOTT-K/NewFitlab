@@ -250,6 +250,6 @@ internal static class ReplayCorpus
         ship.Shield.Hitpoints / ship.Shield.Capacity, ship.Armor.Hitpoints / ship.Armor.Capacity,
         ship.Hull.Hitpoints / ship.Hull.Capacity, ship.Capacitor / ship.CapacitorCapacity);
     internal static string State(ModuleState state) => state.ToString().ToLowerInvariant();
-    private static string Json(object value) => JsonSerializer.Serialize(value, FitEvalContract.Json);
+    private static string Json(object? value) => JsonSerializer.Serialize(value, FitEvalContract.Json);
     private static double[] Vector(Rules.Eve.Combat.Vec3 value) => [value.X, value.Y, value.Z];
 }

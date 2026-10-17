@@ -13,6 +13,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="../../src/NEngine.Host/AllocationMeasurement.cs" Link="Host/AllocationMeasurement.cs" />
+    <Compile Include="../../src/NEngine.Host/CombatReplay/ReplayStructure.cs" Link="Host/ReplayStructure.cs" />
     <Compile Include="../../src/NEngine.Host/BenchmarkDiagnostics.cs" Link="Host/BenchmarkDiagnostics.cs" />
     <Compile Include="../../tools/NEngine.ScriptBench/ScenarioTickDiagnostics.cs"
              Link="ScriptBench/ScenarioTickDiagnostics.cs" />
@@ -46,6 +47,8 @@
     <ProjectReference Include="../../tools/NEngine.FitBench/NEngine.FitBench.csproj"
                       ReferenceOutputAssembly="false" SetConfiguration="Configuration=Release" />
     <ProjectReference Include="../../tools/NEngine.DataTool/NEngine.DataTool.csproj"
+                      ReferenceOutputAssembly="false" SetConfiguration="Configuration=Release" />
+    <ProjectReference Include="../../src/NEngine.Cli/NEngine.Cli.csproj"
                       ReferenceOutputAssembly="false" SetConfiguration="Configuration=Release" />
     <ProjectReference Include="../../src/NEngine.Data/NEngine.Data.csproj" />
     <ProjectReference Include="../../src/NEngine.Dogma/NEngine.Dogma.csproj" />
