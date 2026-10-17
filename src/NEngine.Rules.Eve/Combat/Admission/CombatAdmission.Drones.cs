@@ -19,6 +19,12 @@ public static partial class CombatAdmission
             var input = inputs[i];
             var p = input.Drone!;
             var runtime = p.InitialStatus is not null;
+            var initialStatus = p.InitialStatus switch
+            {
+                null or "deployed" => DroneStatus.Deployed,
+                "in_bay" => DroneStatus.InBay,
+                _ => (DroneStatus)byte.MaxValue,
+            };
             var target = -1;
             location = $"ships[{input.Id}].drone";
             if (!shipIndex.TryGetValue(p.Owner, out var owner)
@@ -32,8 +38,8 @@ public static partial class CombatAdmission
             if (ships[owner].Motion is not null) return CombatAdmissionError.UnsupportedMotion;
             if ((!runtime && (p.RecallAtUs < 1_000_000 || p.RecallAtUs > 3_600_000_000
                     || p.RecallAtUs % 1_000_000 != 0))
-                || (runtime && p.InitialStatus is not ("in_bay" or "deployed"))
-                || (p.InitialStatus == "in_bay" && p.Target is not null)
+                || (initialStatus is not (DroneStatus.InBay or DroneStatus.Deployed))
+                || (initialStatus == DroneStatus.InBay && p.Target is not null)
                 || !Positive(p.BandwidthMegabits) || input.Position != ships[owner].Position
                 || input.Velocity != ships[owner].Velocity || input.Modules[0].Target != p.Target)
                 return CombatAdmissionError.Value;
@@ -56,7 +62,7 @@ public static partial class CombatAdmission
             if (groupCount > fit.Items[item].DroneCount) return CombatAdmissionError.Capacity;
             var attributes = new AttributeState(fit.Program);
             if (attributes.Get(usage) != p.BandwidthMegabits) return CombatAdmissionError.Value;
-            if (!runtime || p.InitialStatus == "deployed")
+            if (initialStatus == DroneStatus.Deployed)
             {
                 bandwidth[owner] += attributes.Get(usage);
                 counts[owner]++;
@@ -95,8 +101,7 @@ public static partial class CombatAdmission
                 RepairLayer.Armor, 0, false, modules[weapon].HitSample, null, modules[weapon].Drone);
             drones[i] = new(input.Id, owner, target, weapon, new(p.RecallAtUs, maxSpeed, cruiseSpeed,
                 mass, inertia, chaseDistance, flyRange, DroneLifecyclePolicy.DockRange,
-                DroneLifecyclePolicy.DockSpeed, p.FitPath, runtime,
-                p.InitialStatus == "in_bay" ? DroneStatus.InBay : DroneStatus.Deployed,
+                DroneLifecyclePolicy.DockSpeed, p.FitPath, runtime, initialStatus,
                 attributes.Get(usage), attributes.Get(limit), checked((int)attributes.Get(countLimit)),
                 evaluated.Items["char"].GetValueOrDefault(458), droneAttributes.GetValueOrDefault(161)));
         }

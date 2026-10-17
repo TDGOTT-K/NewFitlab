@@ -10,18 +10,27 @@ public static partial class CombatAdmission
         int[] entities, ShipDefinition[] ships, Dictionary<string, int> shipIndex, List<FittedModule> modules,
         ref EventSeed[] seeds)
     {
-        var runtime = drones.Any(d => d.Parameters.RuntimeOrders);
+        var runtime = false;
+        foreach (var drone in drones) runtime |= drone.Parameters.RuntimeOrders;
         if (!runtime) return input.DroneCommands is null && input.DroneGroups is null
             ? CombatAdmissionError.None : CombatAdmissionError.Value;
         for (var owner = 0; owner < ships.Length; owner++)
         {
-            var fit = input.Ships.Single(s => s.Id == ships[owner].Id).DroneFit;
+            Dogma.Fit.CompiledFit? fit = null;
+            foreach (var ship in input.Ships)
+                if (ship.Id == ships[owner].Id) { fit = ship.DroneFit; break; }
             if (fit is null) continue;
             foreach (var item in fit.Items)
-                if (item.Kind == Dogma.Fit.ItemKind.Drone && item.GroupId == 100
-                    && drones.Count(d => d.Owner == owner && d.Parameters.FitPath == item.Path) != item.DroneCount)
-                    return CombatAdmissionError.Capacity;
-            var volume = drones.Where(d => d.Owner == owner).Sum(d => d.Parameters.Volume);
+            {
+                if (item.Kind != Dogma.Fit.ItemKind.Drone || item.GroupId != 100) continue;
+                var count = 0;
+                foreach (var drone in drones)
+                    if (drone.Owner == owner && drone.Parameters.FitPath == item.Path) count++;
+                if (count != item.DroneCount) return CombatAdmissionError.Capacity;
+            }
+            var volume = 0d;
+            foreach (var drone in drones)
+                if (drone.Owner == owner) volume += drone.Parameters.Volume;
             if (volume > fit.Evaluate().Items["ship"].GetValueOrDefault(283)) return CombatAdmissionError.Capacity;
         }
         foreach (var drone in drones)
@@ -40,36 +49,54 @@ public static partial class CombatAdmission
         if (input.DroneCommands is null) return CombatAdmissionError.None;
         if (input.DroneGroups is null || input.DroneCommands.Count > 128) return CombatAdmissionError.Value;
         var groups = input.DroneGroups;
-        var roster = groups.SelectMany(g => g.Members.Select(m => g.Ship + ".drone." + m)).ToArray();
-        if (roster.Length != drones.Length || roster.Distinct(StringComparer.Ordinal).Count() != roster.Length
-            || drones.Any(d => !roster.Contains(d.Id, StringComparer.Ordinal))
-            || groups.Select(g => (g.Ship, g.Path)).Distinct().Count() != groups.Count)
-            return CombatAdmissionError.Identity;
+        var roster = new HashSet<int>();
+        var paths = new HashSet<(string, string)>();
+        foreach (var group in groups)
+        {
+            if (group.Members.Length == 0 || !paths.Add((group.Ship, group.Path)))
+                return CombatAdmissionError.Identity;
+            foreach (var member in group.Members)
+            {
+                var index = DroneMember(drones, group.Ship, member);
+                if (index < 0 || !roster.Add(index) || drones[index].Parameters.FitPath != group.Path
+                    || ships[drones[index].Owner].Id != group.Ship) return CombatAdmissionError.Identity;
+            }
+        }
+        if (roster.Count != drones.Length) return CombatAdmissionError.Identity;
         var orders = new List<EventSeed>(seeds);
         var ids = new HashSet<string>(StringComparer.Ordinal);
         var slots = new HashSet<(long, string, string)>();
         foreach (var command in input.DroneCommands)
         {
-            var group = groups.SingleOrDefault(g => g.Ship == command.Ship && g.Path == command.Group);
+            CombatDroneGroup? group = null;
+            foreach (var candidate in groups)
+                if (candidate.Ship == command.Ship && candidate.Path == command.Group) { group = candidate; break; }
+            var kind = command.Kind switch { "launch" => DroneOrder.Launch, "engage" => DroneOrder.Engage,
+                "returnToBay" => DroneOrder.ReturnToBay, _ => (DroneOrder)0 };
             if (group is null || group.Members.Length == 0 || !ids.Add(command.Id)
                 || !slots.Add((command.TimeUs, command.Ship, command.Group))
                 || command.TimeUs <= 0 || command.TimeUs > 3600_000_000L || command.TimeUs % 1_000_000 != 0
-                || (command.Kind == "engage") != (command.Target is not null)) return CombatAdmissionError.Value;
-            var kind = command.Kind switch { "launch" => DroneOrder.Launch, "engage" => DroneOrder.Engage,
-                "returnToBay" => DroneOrder.ReturnToBay, _ => (DroneOrder)0 };
-            if ((int)kind == 0) return CombatAdmissionError.Value;
+                || (int)kind == 0 || (kind == DroneOrder.Engage) != (command.Target is not null))
+                return CombatAdmissionError.Value;
             var target = command.Target is not null && shipIndex.TryGetValue(command.Target, out var t) ? t : -1;
             foreach (var member in group.Members)
             {
-                var index = Array.FindIndex(drones, d => d.Id == group.Ship + ".drone." + member);
-                if (drones[index].Parameters.FitPath != group.Path
-                    || ships[drones[index].Owner].Id != group.Ship) return CombatAdmissionError.Identity;
+                var index = DroneMember(drones, group.Ship, member);
                 orders.Add(new(command.TimeUs, EvePhases.Id(EvePhase.OrdinaryActivation),
                     orders.Count, EveModules.Id(EveModule.Drones), (int)kind,
                     new(entities[index], 0), target, 0));
             }
         }
-        seeds = orders.ToArray();
+        seeds = new EventSeed[orders.Count];
+        orders.CopyTo(seeds);
         return CombatAdmissionError.None;
+    }
+
+    private static int DroneMember(DroneDefinition[] drones, string ship, string member)
+    {
+        var id = ship + ".drone." + member;
+        for (var i = 0; i < drones.Length; i++)
+            if (drones[i].Id == id) return i;
+        return -1;
     }
 }
