@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using NEngine.Check;
 using NEngine.Host;
 using NEngine.Host.CombatReplay;
@@ -211,28 +212,37 @@ public sealed class RuntimeDroneTests
     [Theory]
     [InlineData("recalled", true), InlineData("docked", true)]
     [InlineData("destroyed", false), InlineData("expired", false)]
-    public void Replay_structure_allows_only_unchanged_recalled_drone_reappearance(string reason, bool allowed)
+    public async Task Replay_verifier_checks_drone_reappearance_before_output_comparison(string reason, bool allowed)
     {
-        var info = new EntityInfo("drone-1", "drone", "alpha", "alpha", "alpha/drone:0",
-            2456, 100, "member", 25, new Dictionary<string, double?>(), []);
-        var manifest = new ReplayManifest("combat-replay-v1", "test", 3503375, "test", 17,
-            1000000, [], [], [], []);
-        var structure = new ReplayStructure(manifest);
-        structure.Check(Frame(0, [new { seq = 0, timeUs = 0, kind = "spawned", entity = info }], true), 0);
-        structure.Check(Frame(1, [new { seq = 1, timeUs = 1000000, kind = "despawned",
-            entityId = info.Id, reason }], false), 1);
-        var relaunch = Frame(2, [new { seq = 2, timeUs = 2000000, kind = "spawned", entity = info }], true);
-        if (allowed) structure.Check(relaunch, 2);
-        else Assert.Throws<ScenarioFault>(() => structure.Check(relaunch, 2));
-        var duplicate = new ReplayStructure(manifest);
-        duplicate.Check(Frame(0, [new { seq = 0, timeUs = 0, kind = "spawned", entity = info }], true), 0);
-        Assert.Throws<ScenarioFault>(() => duplicate.Check(Frame(1,
-            [new { seq = 1, timeUs = 1000000, kind = "spawned", entity = info }], true), 1));
-
-        JsonElement Frame(int tick, object[] events, bool present) => JsonSerializer.SerializeToElement(new
+        var input = PublicInput(Case("orders")) with { DurationSeconds = 1,
+            Commands = [new(1, "alpha", new("alpha", "droneLaunch", "drone:0"))] };
+        var session = CombatReplaySession.Open(Shared.Data, input);
+        try
         {
-            tick, timeUs = tick * 1000000L, events, entities = present ? new[] { new { id = info.Id } } : [],
-        }, NEngine.Host.Fitting.FitEvalContract.Json);
+            session.Step("launch", 0);
+            using var file = new ReplayTestFile(); session.Export(file.Path);
+            Assert.True(ReplayVerifier.Verify(Shared.Data, file.Path).Valid);
+            var lines = file.Read();
+            var events = lines[2]["frame"]!["events"]!.AsArray();
+            var info = events.First(e => (string?)e!["kind"] == "spawned")!["entity"]!;
+            var sequence = events.Last()!["seq"]!.GetValue<long>();
+            events.Add(new JsonObject { ["seq"] = sequence + 1, ["timeUs"] = 1000000,
+                ["kind"] = "despawned", ["entityId"] = info["id"]!.GetValue<string>(), ["reason"] = reason });
+            events.Add(new JsonObject { ["seq"] = sequence + 2, ["timeUs"] = 1000000,
+                ["kind"] = "spawned", ["entity"] = info.DeepClone() });
+            file.Write(lines);
+            // Permitted identity reuse passes structure, but these invented facts must still fail replay equality.
+            var result = ReplayVerifier.Verify(Shared.Data, file.Path);
+            Assert.False(result.Valid);
+            Assert.Equal(allowed ? "REPLAY_MISMATCH" : "INVALID_REPLAY", result.Code);
+            if (!allowed) Assert.Equal($"frame.events[{events.Count - 1}].entity.id", result.Path);
+            events.RemoveAt(events.Count - 2); // No despawn: even an unchanged live drone cannot spawn twice.
+            file.Write(lines);
+            result = ReplayVerifier.Verify(Shared.Data, file.Path);
+            Assert.Equal("INVALID_REPLAY", result.Code);
+            Assert.Equal($"frame.events[{events.Count - 1}].entity.id", result.Path);
+        }
+        finally { await session.CloseAsync(); }
     }
 
     [Fact]

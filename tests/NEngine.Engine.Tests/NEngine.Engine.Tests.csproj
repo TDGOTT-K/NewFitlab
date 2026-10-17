@@ -13,7 +13,6 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="../../src/NEngine.Host/AllocationMeasurement.cs" Link="Host/AllocationMeasurement.cs" />
-    <Compile Include="../../src/NEngine.Host/CombatReplay/ReplayStructure.cs" Link="Host/ReplayStructure.cs" />
     <Compile Include="../../src/NEngine.Host/BenchmarkDiagnostics.cs" Link="Host/BenchmarkDiagnostics.cs" />
     <Compile Include="../../tools/NEngine.ScriptBench/ScenarioTickDiagnostics.cs"
              Link="ScriptBench/ScenarioTickDiagnostics.cs" />
