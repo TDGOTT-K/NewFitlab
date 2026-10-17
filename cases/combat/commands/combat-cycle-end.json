@@ -1,0 +1,15 @@
+{
+  "pilots": [
+    { "id": "alpha", "eft": "[Rifter, cycle end]\nSmall Armor Repairer II\n", "armor": 0.5 }
+  ],
+  "commands": [
+    { "timeUs": 0, "ship": "alpha", "kind": "ActivateAbility", "module": "eft-2" },
+    { "timeUs": 1000000, "ship": "alpha", "kind": "DeactivateAbility", "module": "eft-2" }
+  ],
+  "observeAtUs": [0, 1000000, 4000000, 5000000, 10000000],
+  "referenceGaps": [
+    "Frozen ordinary DeactivateAbility clears Active immediately; not an oracle for approved cycle-end active state.",
+    "Frozen ordinary modules expose no independent setAutoRepeat command. No auto-repeat state reference claimed.",
+    "RunUntil checkpoints are whole decision-seconds; microsecond boundary behavior is regression-only."
+  ]
+}

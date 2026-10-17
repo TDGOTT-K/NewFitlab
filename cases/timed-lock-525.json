@@ -22,10 +22,11 @@
     "ticks": 1,
     "expected": {
       "events": [
-        {"timeUs":2685927,"kind":"commandRejected","sourceId":"a","targetId":"c","commandSeq":1,"reason":"LOCK_BUSY","completeUs":null},
+        {"timeUs":2685927,"kind":"commandApplied","sourceId":"a","targetId":"c","commandSeq":1,"reason":null,"completeUs":null},
+        {"timeUs":2685927,"kind":"lockStarted","sourceId":"a","targetId":"c","commandSeq":null,"reason":null,"completeUs":5371854},
         {"timeUs":2685928,"kind":"lockCompleted","sourceId":"a","targetId":"b","commandSeq":null,"reason":null,"completeUs":null}
       ],
-      "locks": [{"targetId":"b","state":"locked"}]
+      "locks": [{"targetId":"b","state":"locked"},{"targetId":"c","state":"locking"}]
     }
   },
   {
@@ -89,7 +90,7 @@
     }
   },
   {
-    "id": "untimed-still-busy",
+    "id": "untimed-concurrent",
     "input": {
       "seed": 17, "durationSeconds": 8,
       "teams": [{"id":"red","name":"Red","color":"#c44"},{"id":"blue","name":"Blue","color":"#44c"}],
@@ -111,14 +112,15 @@
     "ticks": 1,
     "expected": {
       "events": [
-        {"timeUs":2000001,"kind":"commandRejected","sourceId":"a","targetId":"c","commandSeq":1,"reason":"LOCK_BUSY","completeUs":null},
+        {"timeUs":2000001,"kind":"commandApplied","sourceId":"a","targetId":"c","commandSeq":1,"reason":null,"completeUs":null},
+        {"timeUs":2000001,"kind":"lockStarted","sourceId":"a","targetId":"c","commandSeq":null,"reason":null,"completeUs":4685928},
         {"timeUs":2685928,"kind":"lockCompleted","sourceId":"a","targetId":"b","commandSeq":null,"reason":null,"completeUs":null}
       ],
-      "locks": [{"targetId":"b","state":"locked"}]
+      "locks": [{"targetId":"b","state":"locked"},{"targetId":"c","state":"locking"}]
     }
   },
   {
-    "id": "same-time-single-pending",
+    "id": "same-time-independent-pending",
     "input": {
       "seed": 17, "durationSeconds": 8,
       "teams": [{"id":"red","name":"Red","color":"#c44"},{"id":"blue","name":"Blue","color":"#44c"}],
@@ -146,9 +148,10 @@
         {"timeUs":2685928,"kind":"commandApplied","sourceId":"a","targetId":"c","commandSeq":1,"reason":null,"completeUs":null},
         {"timeUs":2685928,"kind":"lockStarted","sourceId":"a","targetId":"c","commandSeq":null,"reason":null,"completeUs":5371855},
         {"timeUs":2685928,"kind":"commandApplied","sourceId":"a","targetId":"c","commandSeq":2,"reason":null,"completeUs":null},
-        {"timeUs":2685928,"kind":"commandRejected","sourceId":"a","targetId":"d","commandSeq":3,"reason":"LOCK_BUSY","completeUs":null}
+        {"timeUs":2685928,"kind":"commandApplied","sourceId":"a","targetId":"d","commandSeq":3,"reason":null,"completeUs":null},
+        {"timeUs":2685928,"kind":"lockStarted","sourceId":"a","targetId":"d","commandSeq":null,"reason":null,"completeUs":5371855}
       ],
-      "locks": [{"targetId":"b","state":"locked"},{"targetId":"c","state":"locking"}]
+      "locks": [{"targetId":"b","state":"locked"},{"targetId":"c","state":"locking"},{"targetId":"d","state":"locking"}]
     }
   },
   {

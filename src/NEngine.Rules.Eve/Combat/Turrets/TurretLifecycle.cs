@@ -19,6 +19,21 @@ internal sealed partial class TurretModule
 {
     private TableWriter<TurretTimer>? timers;
 
+    internal static EveReason RetargetFailure(CombatDefinition definition, ModuleContext context,
+        EntityId entity, int targetOrdinal)
+    {
+        var module = definition.ModuleOf(entity);
+        var ship = definition.Ship(module.Ship);
+        var target = definition.Ship(targetOrdinal);
+        var defense = context.Api<Defense.DefenseApi>(EveModules.Id(EveModule.Defense));
+        var row = context.Api<TurretApi>(EveModules.Id(EveModule.Turrets)).Read(entity);
+        return !defense.InSpace(ship) ? EveReason.EntityDestroyed
+            : row.ReloadDueUs != ModuleCycle.NoTime ? EveReason.ReloadInProgress
+            : !defense.InSpace(target) ? EveReason.TargetUnavailable
+            : context.Api<Targeting.TargetingApi>(EveModules.Id(EveModule.Targeting))
+                .Failure(ship, target, context.TimeUs);
+    }
+
     private void ScheduleActivation(ModuleContext context, EntityId entity, long timeUs)
     {
         var timer = context.ScheduleTimer(
@@ -42,9 +57,7 @@ internal sealed partial class TurretModule
         var ship = definition.Ship(module.Ship);
         var target = definition.Ship(targetOrdinal);
         var row = rows.Read(entity);
-        var failure = !defense.InSpace(ship) ? EveReason.EntityDestroyed
-            : row.ReloadDueUs != ModuleCycle.NoTime ? EveReason.ReloadInProgress
-            : !defense.InSpace(target) ? EveReason.TargetUnavailable : targeting.Failure(ship, target, context.TimeUs);
+        var failure = RetargetFailure(definition, context, entity, targetOrdinal);
         ProjectionFacts.Command(definition, context, item, ship, target, entity, failure == EveReason.None, failure);
         if (failure != EveReason.None) return;
         context.CancelTimer(timers!.Read(entity).Activation);

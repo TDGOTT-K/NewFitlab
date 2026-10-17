@@ -1,0 +1,29 @@
+{
+  "pilots": [
+    { "id": "alpha", "eft": "[Rifter, parallel locks]\nSignal Amplifier II\nSignal Amplifier II\n" },
+    { "id": "t1", "eft": "[Rifter, t1]\n", "x": 1000 },
+    { "id": "t2", "eft": "[Raven, t2]\n", "x": 2000 },
+    { "id": "t3", "eft": "[Rifter, t3]\n", "x": 3000 },
+    { "id": "t4", "eft": "[Rifter, t4]\n", "x": 4000 },
+    { "id": "t5", "eft": "[Rifter, t5]\n", "x": 5000 },
+    { "id": "t6", "eft": "[Rifter, t6]\n", "x": 6000 },
+    { "id": "t7", "eft": "[Rifter, t7]\n", "x": 7000 },
+    { "id": "t8", "eft": "[Rifter, t8]\n", "x": 8000 },
+    { "id": "t9", "eft": "[Rifter, t9]\n", "x": 9000 }
+  ],
+  "commands": [
+    { "timeUs": 1000000, "ship": "alpha", "kind": "LockTarget", "target": "t1" },
+    { "timeUs": 1000000, "ship": "alpha", "kind": "LockTarget", "target": "t2" },
+    { "timeUs": 1000000, "ship": "alpha", "kind": "LockTarget", "target": "t3" },
+    { "timeUs": 1000000, "ship": "alpha", "kind": "LockTarget", "target": "t4" },
+    { "timeUs": 1000000, "ship": "alpha", "kind": "LockTarget", "target": "t5" },
+    { "timeUs": 1000000, "ship": "alpha", "kind": "LockTarget", "target": "t6" },
+    { "timeUs": 1000000, "ship": "alpha", "kind": "LockTarget", "target": "t7" },
+    { "timeUs": 1000000, "ship": "alpha", "kind": "LockTarget", "target": "t8" },
+    { "timeUs": 1000000, "ship": "alpha", "kind": "LockTarget", "target": "t9" },
+    { "timeUs": 2000000, "ship": "alpha", "kind": "UnlockTarget", "target": "t1" },
+    { "timeUs": 2000000, "ship": "alpha", "kind": "LockTarget", "target": "t9" }
+  ],
+  "observeAtUs": [0, 1000000, 2000000, 3000000, 4000000, 5000000, 6000000, 10000000],
+  "referenceGaps": []
+}

@@ -11,6 +11,7 @@ var store = new SdeStore(args[0]);
 var world = WorldFactory.Create(EveBattleAssembler.Create(store, request).Scenario);
 using var seed = JsonDocument.Parse(File.ReadAllText(args[2]));
 var setup = seed.RootElement;
+if (setup.TryGetProperty("cycleLockProbe", out _)) { CycleLockCapture.Run(world, setup); return; }
 var version = setup.TryGetProperty("schemaVersion", out var schema) ? schema.GetInt32() : 1;
 foreach (var s in world.Ships)
 {
