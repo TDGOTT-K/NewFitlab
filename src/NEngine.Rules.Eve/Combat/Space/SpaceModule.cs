@@ -24,12 +24,12 @@ internal sealed class SpaceCodec : IRowCodec<SpaceRow>
 public sealed class SpaceApi(ITableView<SpaceRow> rows)
 {
     public SpaceRow Read(EntityId ship) => rows.Read(ship);
-    public double Distance(EntityId a, EntityId b) => (rows.Read(b).Position - rows.Read(a).Position).Length();
+    public double Distance(EntityId a, EntityId b) => (Read(b).Position - Read(a).Position).Length();
 }
 
 /// <summary>
-/// Owns positions and velocities. Fit-backed ships advance every second before combat work at that tick.
-/// Legacy stationary ships retain their original state and schedule no motion work.
+/// Owns motion anchors. Live combat samples between commits; fit-backed ships commit every second.
+/// Non-live fixtures retain tick-sampled reads; stationary legacy ships schedule no motion work.
 /// </summary>
 public sealed class SpaceFactory(CombatDefinition definition) : IModuleFactory
 {
@@ -57,7 +57,7 @@ internal sealed partial class SpaceModule(CombatDefinition definition) : ISimula
             rows.Write(definition.BodyEntity(i), new SpaceRow(body.Position, body.Velocity));
             if (definition.IsShip(definition.BodyEntity(i)) && body.Motion is not null) moving = true;
         }
-        context.Publish(new SpaceApi(rows.View));
+        context.Publish(new SpaceApi(definition.LiveControls ? new SampledView(this, context) : rows.View));
         if (!moving) return;
         controls = context.CreateTable(new MotionCodec());
         for (var i = 0; i < definition.Ships.Length; i++)
@@ -119,6 +119,8 @@ internal sealed partial class SpaceModule(CombatDefinition definition) : ISimula
             return;
         }
         Advance(data.Target, context.TimeUs);
+        // An effect boundary commits old-parameter motion, but does not change steering or protection.
+        if ((SpaceCommand)data.Code == SpaceCommand.Anchor) return;
         switch ((SpaceCommand)data.Code)
         {
             case SpaceCommand.Thrust:
@@ -149,21 +151,10 @@ internal sealed partial class SpaceModule(CombatDefinition definition) : ISimula
     {
         var control = controls.Read(ship);
         if (control.AnchorUs == nowUs) return;
-        var row = rows.Read(ship);
+        var sample = Integrate(ship, rows.Read(ship), control, nowUs);
+        rows.Write(ship, sample.Body);
         if (definition.LiveControls && navigation.Read(ship) is { Mode: NavigationMode.Align } nav)
-        {
-            var seconds = (nowUs - control.AnchorUs) / 1_000_000.0;
-            var response = fitted.Inertia(ship) * fitted.Mass(ship) / 1_000_000;
-            var heading = AlignSteering.Turn(nav.Heading, control.Thrust, seconds / response);
-            var middle = AlignSteering.Turn(nav.Heading, control.Thrust, seconds / response / 2);
-            var speed = row.Velocity.Length();
-            rows.Write(ship, new(row.Position + middle * (speed * seconds), heading * speed));
-            navigation.Write(ship, nav with { Heading = heading });
-        }
-        else if (row.Velocity != Vec3.Zero || control.Thrust != Vec3.Zero)
-            rows.Write(ship, Motion.Advance(row, control.Thrust, fitted.MaxSpeed(ship),
-                fitted.Inertia(ship), fitted.Mass(ship),
-                (nowUs - control.AnchorUs) / 1_000_000.0));
+            navigation.Write(ship, nav with { Heading = sample.Heading });
         controls.Write(ship, control with { AnchorUs = nowUs });
     }
 
