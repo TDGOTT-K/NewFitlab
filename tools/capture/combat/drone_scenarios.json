@@ -25,7 +25,7 @@
   {
     "id": "combat-drone-runtime-rejections", "group": "C4 runtime drone failures", "schemaVersion": 19,
     "observeAtUs": [0, 1000000, 2000000, 3000000, 4000000, 5000000, 6000000, 7000000,
-      11000000, 12000000, 13000000, 20000000, 30000000],
+      8000000, 9000000, 10000000, 11000000, 12000000, 13000000, 20000000, 30000000],
     "locks": { "alpha": ["zeta", "far"], "zeta": [], "unlocked": [], "far": [] },
     "droneGroups": [{ "ship": "alpha", "path": "drone:0", "members": ["eft-2-0"] }],
     "droneCommands": [
@@ -36,6 +36,12 @@
       { "id": "too-far", "timeUs": 5000000, "ship": "alpha", "group": "drone:0", "kind": "engage", "target": "far" },
       { "id": "missing", "timeUs": 6000000, "ship": "alpha", "group": "drone:0", "kind": "engage", "target": "absent" },
       { "id": "engage", "timeUs": 7000000, "ship": "alpha", "group": "drone:0", "kind": "engage", "target": "zeta" },
+      { "id": "retarget-no-lock", "timeUs": 8000000, "ship": "alpha", "group": "drone:0",
+        "kind": "engage", "target": "unlocked" },
+      { "id": "retarget-too-far", "timeUs": 9000000, "ship": "alpha", "group": "drone:0",
+        "kind": "engage", "target": "far" },
+      { "id": "retarget-missing", "timeUs": 10000000, "ship": "alpha", "group": "drone:0",
+        "kind": "engage", "target": "absent" },
       { "id": "recall", "timeUs": 12000000, "ship": "alpha", "group": "drone:0", "kind": "returnToBay" },
       { "id": "returning-engage", "timeUs": 13000000, "ship": "alpha", "group": "drone:0", "kind": "engage", "target": "zeta" }
     ],
