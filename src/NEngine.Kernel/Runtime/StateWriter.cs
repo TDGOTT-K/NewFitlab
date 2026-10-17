@@ -9,19 +9,19 @@ namespace NEngine.Kernel.Runtime;
 public sealed class StateWriter : IDisposable
 {
     private readonly IncrementalHash hash = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
+    // Hashing is a cold boundary operation, but fitted programs contain millions of small fields.
+    // Preserve their exact byte stream while amortizing native hash-provider transitions.
+    private readonly byte[] buffer = new byte[4096];
+    private int buffered;
 
     public void Int32(int value)
     {
-        Span<byte> bytes = stackalloc byte[4];
-        BinaryPrimitives.WriteInt32LittleEndian(bytes, value);
-        hash.AppendData(bytes);
+        BinaryPrimitives.WriteInt32LittleEndian(Reserve(4), value);
     }
 
     public void Int64(long value)
     {
-        Span<byte> bytes = stackalloc byte[8];
-        BinaryPrimitives.WriteInt64LittleEndian(bytes, value);
-        hash.AppendData(bytes);
+        BinaryPrimitives.WriteInt64LittleEndian(Reserve(8), value);
     }
 
     public void Double(double value) => Int64(BitConverter.DoubleToInt64Bits(value));
@@ -31,7 +31,27 @@ public sealed class StateWriter : IDisposable
         for (var i = 0; i < value.Length; i++) Int32(value[i]);
     }
     public void Entity(EntityId value) { Int32(value.Index); Int32(value.Generation); }
-    public string Finish() => Convert.ToHexString(hash.GetHashAndReset());
+    public string Finish()
+    {
+        Flush();
+        return Convert.ToHexString(hash.GetHashAndReset());
+    }
+
+    private Span<byte> Reserve(int count)
+    {
+        if (buffered + count > buffer.Length) Flush();
+        var bytes = buffer.AsSpan(buffered, count);
+        buffered += count;
+        return bytes;
+    }
+
+    private void Flush()
+    {
+        if (buffered == 0) return;
+        hash.AppendData(buffer.AsSpan(0, buffered));
+        buffered = 0;
+    }
+
     public void Dispose() => hash.Dispose();
 }
 
