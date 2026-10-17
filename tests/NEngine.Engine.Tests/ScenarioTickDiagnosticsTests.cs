@@ -1,5 +1,4 @@
 using System.Globalization;
-using NEngine.Scripting;
 using Xunit;
 
 namespace NEngine.Engine.Tests;

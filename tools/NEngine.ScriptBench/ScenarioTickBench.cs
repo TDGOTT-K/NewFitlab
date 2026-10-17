@@ -3,7 +3,6 @@ using System.Text.Json;
 using NEngine.Host;
 using NEngine.Data;
 using NEngine.Host.CombatReplay;
-using NEngine.Scripting;
 
 internal static class ScenarioTickBench
 {
