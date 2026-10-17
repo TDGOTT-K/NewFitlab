@@ -66,7 +66,7 @@ public sealed class CycleControlTests
     }
 
     [Theory, MemberData(nameof(Families))]
-    public void Every_admitted_family_finishes_its_paid_cycle(string eft, string slot, bool repeat)
+    public async Task Every_admitted_family_finishes_its_paid_cycle(string eft, string slot, bool repeat)
     {
         var targeted = !eft.Contains("Armor Repairer II\n\n") && !eft.Contains("Small Shield Booster")
             && !eft.Contains("Capacitor Booster");
@@ -107,7 +107,7 @@ public sealed class CycleControlTests
             scripted.Frames(1, 1).Records[0]!.Commands[0].Command);
         using var scriptFile = new ReplayTestFile(); scripted.Export(scriptFile.Path); scriptFile.Verify();
         using var file = new ReplayTestFile(); session.Export(file.Path); file.Verify();
-        session.CloseAsync().GetAwaiter().GetResult(); scripted.CloseAsync().GetAwaiter().GetResult();
+        await session.CloseAsync(); await scripted.CloseAsync();
     }
 
     public static IEnumerable<object[]> Boundaries()
