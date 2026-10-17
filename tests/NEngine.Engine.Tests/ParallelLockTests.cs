@@ -5,7 +5,7 @@ using Xunit;
 
 namespace NEngine.Engine.Tests;
 
-public sealed class ParallelLockTests
+public sealed class ParallelLockTests(ITestOutputHelper output)
 {
     [Fact]
     public void Parallel_acquisition_limits_cancellation_and_completion_match_unchanged_reference()
@@ -63,8 +63,7 @@ public sealed class ParallelLockTests
     public void Ship_and_skill_limits_reserve_pending_slots_and_reject_at_actual_limit(int skills, int limit)
     {
         var count = limit > 4 ? 9 : 5;
-        var input = Fleet(count);
-        input = input with { Commands = [new(1,"red",new("a","lock",Target:"t" + (count - 1)))],
+        var input = Fleet(count) with { Commands = [new(1,"red",new("a","lock",Target:"t" + (count - 1)))],
             Ships = input.Ships.Select(s => s.Id == "a" ? s with
             { Fit = (limit > 4 ? CombatReplaySessionTests.Fit(
                 "[Rifter, eight]\nSignal Amplifier II\nSignal Amplifier II\n") : s.Fit)
@@ -77,6 +76,8 @@ public sealed class ParallelLockTests
                     + "Memory.results.push(s.lockTarget('t'+i));};" } } };
         var session = CombatReplaySession.Open(Shared.Data, input);
         var first = session.Step("start", 0).Frames.Single();
+        output.WriteLine(JsonSerializer.Serialize(new { first, records = session.Frames(1, 1).Records,
+            session.ScriptMeasurements }));
         Assert.Equal(limit, first.Entities.Single(e => e.Id == "a").Locks.Count);
         using var observed = JsonDocument.Parse(ReplayJson.Bytes(session.Observe("red")));
         using var memory = JsonDocument.Parse(observed.RootElement.GetProperty("memory").GetString()!);

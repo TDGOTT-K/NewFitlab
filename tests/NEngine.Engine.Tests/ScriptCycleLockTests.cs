@@ -13,8 +13,7 @@ public sealed partial class ScenarioScriptTests
         foreach (var row in data["samples"]!.AsArray())
         {
             var source = "module.exports.loop=()=>{const s=Game.ships.A;" + row!["source"]!.GetValue<string>() + "};";
-            using var script = new ScenarioScript(System.Text.Encoding.UTF8.GetString(ReplayJson.Bytes(Bundle(source))),
-                17, 0.01);
+            using var script = new ScenarioScript(Node(Bundle(source)).ToJsonString(), 17, 0.01);
             var output = JsonNode.Parse(script.Tick(data["snapshot"]!.ToJsonString()).Serialized!)!;
             Assert.Null(output["fault"]); Assert.True(JsonNode.DeepEquals(row["commands"], output["commands"]));
             var memory = JsonNode.Parse(output["memory"]!.GetValue<string>())!;
@@ -31,8 +30,7 @@ public sealed partial class ScenarioScriptTests
         var input = Input(source, 8) with { Setup = Input().Setup + "setup.lock('a','b');" };
         var manual = CombatReplaySession.Open(Shared.Data, input with { Scripts =
             input.Scripts!.ToDictionary(p => p.Key, p => Bundle("module.exports.loop=()=>{};")),
-            Commands =
-            [new(1,"red",new("a","activate","high:0","b")),new(2,"red",new("a","deactivate","high:0")),
+            Commands = [new(1,"red",new("a","activate","high:0","b")),new(2,"red",new("a","deactivate","high:0")),
              new(3,"red",new("a","setAutoRepeat","high:0",Enabled:false)),
              new(3,"red",new("a","activate","high:0","b"))] });
         try
