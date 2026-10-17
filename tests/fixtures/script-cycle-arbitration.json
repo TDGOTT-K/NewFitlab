@@ -11,6 +11,10 @@
     ]
   },
   "samples": [
+    {"desiredActive":true,"source":"Memory.r=[s.activate('H2'),s.activate('H2')];",
+     "returns":[0,0],"commands":[]},
+    {"source":"Memory.r=[s.activate('H2'),s.activate('H2')];",
+     "returns":[0,0],"commands":[{"ship":"a","action":"activate","module":"high:1","target":"b","range":null,"quantity":null,"enabled":null}]},
     {"source":"Memory.r=[s.activate('H2','b'),s.activate('H2','hidden')];",
      "returns":[0,-7],"commands":[{"ship":"a","action":"activate","module":"high:1","target":"b","range":null,"quantity":null,"enabled":null}]},
     {"source":"Memory.r=[s.activate('H2','b'),s.setAutoRepeat('H2',false),s.deactivate('H2'),s.activate('H2','hidden')];",

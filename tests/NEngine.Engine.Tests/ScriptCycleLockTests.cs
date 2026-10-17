@@ -15,7 +15,10 @@ public sealed partial class ScenarioScriptTests
             var source = "module.exports.loop=()=>{const s=Game.ships.A;" + row!["source"]!.GetValue<string>() + "};";
             using var script = new ScenarioScript(System.Text.Encoding.UTF8.GetString(ReplayJson.Bytes(Bundle(source))),
                 17, 0.01);
-            var output = JsonNode.Parse(script.Tick(data["snapshot"]!.ToJsonString()).Serialized!)!;
+            var snapshot = data["snapshot"]!.DeepClone();
+            if (row["desiredActive"] is not null)
+                snapshot["ships"]![0]!["modules"]!["H2"]!["desiredActive"] = row["desiredActive"]!.DeepClone();
+            var output = JsonNode.Parse(script.Tick(snapshot.ToJsonString()).Serialized!)!;
             Assert.Null(output["fault"]); Assert.True(JsonNode.DeepEquals(row["commands"], output["commands"]));
             var memory = JsonNode.Parse(output["memory"]!.GetValue<string>())!;
             Assert.True(JsonNode.DeepEquals(row["returns"], memory["r"]));

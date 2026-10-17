@@ -55,7 +55,8 @@ internal sealed partial class ScenarioScript
             if (action==='deactivate') return order(ship,action,'module/'+address,initial,path);
             const supplied=targetId(target);
             if (target!==null && (typeof supplied!=='string' || !supplied)) return ERR_INVALID_TARGET;
-            const id=supplied || null;
+            // Omission preserves the observed target, matching the admitted Host fallback.
+            const id=supplied || module.target || null;
             // Invalid local targets must not replace an already successful run declaration.
             if (id && objects[id]?.kind!=='ship') return ERR_INVALID_TARGET;
             if (id && !ship.locks.includes(id)) return ERR_INVALID_TARGET;
