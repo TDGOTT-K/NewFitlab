@@ -1,5 +1,6 @@
 using NEngine.Kernel.Runtime;
 using NEngine.Rules.Eve.Combat.Cycles;
+using NEngine.Rules.Eve.Combat.Fitted;
 using NEngine.Rules.Eve.Combat.Space;
 
 namespace NEngine.Rules.Eve.Combat.Station;
@@ -32,6 +33,7 @@ internal sealed class StationModule(CombatDefinition definition) : ISimulationMo
     private const long SessionUs = 10_000_000, ProtectionUs = 30_000_000;
     private TableWriter<StationRow> rows = null!;
     private SpaceCommands space = null!;
+    private FittedApi fitted = null!;
 
     public void Initialize(ModuleContext context)
     {
@@ -45,6 +47,7 @@ internal sealed class StationModule(CombatDefinition definition) : ISimulationMo
     public void Bind(ModuleContext context)
     {
         space = SpaceCommands.Bind(context);
+        if (definition.ReplayProjection) fitted = context.Api<FittedApi>(EveModules.Id(EveModule.Fitted));
     }
 
     public void Handle(in ScheduledEvent item, ModuleContext context)
@@ -93,7 +96,7 @@ internal sealed class StationModule(CombatDefinition definition) : ISimulationMo
             space.Dock(ship);
             context.Send(EveModules.Id(EveModule.Targeting), new(ship, ship, EntityId.None, 1, 0, 0));
             context.Send(EveModules.Id(EveModule.Turrets), new(ship, ship, EntityId.None, 1, 0, 0));
-            CycleLifecycle.Notify(definition, context, ship);
+            CycleLifecycle.Notify(definition, fitted, context, ship);
         }
         else if (kind == StationEvent.Undock)
             row = row with { Docked = false, SessionUntilUs = checked(context.TimeUs + SessionUs),

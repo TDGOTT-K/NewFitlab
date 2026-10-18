@@ -6,10 +6,9 @@ namespace NEngine.Rules.Eve.Combat.Cycles;
 /// <summary>Lifecycle removal bypasses ordinary paid-cycle stop; each owner clears its own state.</summary>
 internal static class CycleLifecycle
 {
-    internal static void Notify(CombatDefinition definition, ModuleContext context, EntityId ship)
+    internal static void Notify(CombatDefinition definition, FittedApi fitted, ModuleContext context, EntityId ship)
     {
         if (!definition.ReplayProjection) return;
-        var fitted = context.Api<FittedApi>(EveModules.Id(EveModule.Fitted));
         for (var m = 0; m < definition.Modules.Length; m++)
         {
             var entity = definition.Module(m);
