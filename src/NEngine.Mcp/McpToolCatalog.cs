@@ -94,7 +94,8 @@ internal static class McpToolCatalog
     private static JsonObject ReplayCommandSchema() => Required(["ship", "action"],
         ("ship", String()), ("action", String()), ("module", Nullable(String())),
         ("target", Nullable(String())), ("timeUs", Nullable(Integer())),
-        ("range", Nullable(Number())), ("quantity", Nullable(Integer(1, 100_000_000))));
+        ("range", Nullable(Number())), ("quantity", Nullable(Integer(1, 100_000_000))),
+        ("enabled", Nullable(Boolean())));
 
     private static JsonObject BundleSchema()
         => new() { ["type"] = "object", ["required"] = Strings("main.js"), ["additionalProperties"] = String() };
