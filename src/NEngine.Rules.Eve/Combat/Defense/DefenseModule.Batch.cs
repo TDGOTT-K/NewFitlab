@@ -65,7 +65,12 @@ internal sealed partial class DefenseModule
         if (after.Hull == 0)
         {
             if (!definition.DestructionLifecycle) throw new EveCapabilityGapException("ship-destruction");
-            context.Emit((int)EveEvent.ShipDestroyed, EntityId.None, target, EntityId.None, 0);
+            var destroyed = context.Emit((int)EveEvent.ShipDestroyed, EntityId.None, target, EntityId.None, 0);
+            if (definition.ReplayProjection)
+            {
+                ProjectionFacts.Position(context, EntityId.None, target, EntityId.None,
+                    destroyed, space.Read(target).Position, 2);
+            }
             Destruction.Notify(context, target, definition);
         }
     }
