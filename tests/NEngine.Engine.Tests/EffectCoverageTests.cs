@@ -49,7 +49,7 @@ public sealed class EffectCoverageTests
         Assert.Contains("source-only no-static at medium confidence", entry.Reason);
         Assert.Contains("unimplemented runtime behavior", entry.Reason);
         foreach (var sibling in new[] { 6478, 6479, 6481, 6482, 6513, 6714 })
-            Assert.Equal(sibling == 6714 ? EffectCoverageStatus.NoStaticAttributeEffect
+            Assert.Equal(sibling is 6481 or 6482 or 6714 ? EffectCoverageStatus.NoStaticAttributeEffect
                 : EffectCoverageStatus.Unimplemented, Assert.Single(entries, e => e.EffectId == sibling).Status);
         foreach (var independent in new[] { 2982, 6713, 7030 })
             Assert.Equal(EffectCoverageCategory.Generic,
