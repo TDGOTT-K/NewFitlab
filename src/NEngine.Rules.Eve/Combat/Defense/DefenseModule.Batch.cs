@@ -71,7 +71,7 @@ internal sealed partial class DefenseModule
                 ProjectionFacts.Position(context, EntityId.None, target, EntityId.None,
                     destroyed, space.Read(target).Position, 2);
             }
-            Destruction.Notify(context, target, definition);
+            Destruction.Notify(context, target, definition, fitted);
         }
     }
 

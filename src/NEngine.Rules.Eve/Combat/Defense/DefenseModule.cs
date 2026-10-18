@@ -1,6 +1,7 @@
 using System;
 using NEngine.Kernel.Runtime;
 using NEngine.Rules.Eve.Combat.Drones;
+using NEngine.Rules.Eve.Combat.Fitted;
 using NEngine.Rules.Eve.Combat.Space;
 using NEngine.Rules.Eve.Combat.Station;
 
@@ -98,6 +99,7 @@ internal sealed partial class DefenseModule(CombatDefinition definition) : ISimu
     private TableWriter<DefenseRow> rows = null!;
     private DefenseApi api = null!;
     private SpaceApi space = null!;
+    private FittedApi fitted = null!;
 
     public void Initialize(ModuleContext context)
     {
@@ -118,6 +120,7 @@ internal sealed partial class DefenseModule(CombatDefinition definition) : ISimu
     public void Bind(ModuleContext context)
     {
         if (definition.ReplayProjection) space = context.Api<SpaceApi>(EveModules.Id(EveModule.Space));
+        if (definition.ReplayProjection) fitted = context.Api<FittedApi>(EveModules.Id(EveModule.Fitted));
         if (definition.HasDrones) api.Drones = context.Api<DroneApi>(EveModules.Id(EveModule.Drones));
         if (definition.StationLifecycle) api.Station = context.Api<StationApi>(StationFactory.Module);
     }
