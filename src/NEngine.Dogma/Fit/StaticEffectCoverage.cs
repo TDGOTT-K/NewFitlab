@@ -311,8 +311,7 @@ public static partial class StaticEffectCoverage {
                 + "remain unimplemented";
             return EffectCoverageStatus.NoStaticAttributeEffect;
         }
-        // Complete SDE 3503375 dogmaEffects: debuffLance is offensive/active, with no modifierInfo.
-        // Its only attribute bindings are capacitorNeed (6) and duration (73), both activation inputs.
+        // SDE 3503375 debuffLance: offensive/active without modifierInfo; 6/73 are activation inputs.
         // Type descriptions place damage, capacitor waves, recipient debuffs and self restrictions after firing.
         // The four published lances separately reference passive effect 11714: 5425 -> ship/2454.
         // That fitted cloaking write belongs to the generic compiler, not to firing effect 11691.
@@ -372,6 +371,7 @@ public static partial class StaticEffectCoverage {
             return EffectCoverageStatus.NoStaticAttributeEffect;
         }
         if (effect.EffectId == 54) return ClassifyPassiveTargeting(out reason);
+        if (effect.EffectId is 6476 or 6477) return AreaWebOrNeutStaticCoverage(effect.EffectId, out reason);
         if (effect.EffectId == 6735) return InformationBurstStaticCoverage(out reason);
         if (effect.EffectId == 2255) return TractorBeamStaticCoverage(out reason);
         if (effect.EffectId == 6694) return NpcWeaponDisruptorStaticCoverage(out reason);
