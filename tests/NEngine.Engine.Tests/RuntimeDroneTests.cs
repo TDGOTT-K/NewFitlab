@@ -61,6 +61,20 @@ public sealed class RuntimeDroneTests
     }
 
     [Fact]
+    public void Offline_target_loss_stops_the_task_at_the_captured_damage_boundary()
+    {
+        var admitted = CombatAdmission.Compile(Case("target-loss").Input.Scenario(Shared.Data)).Value!;
+        var sim = new Simulation(admitted.Simulation);
+        sim.AdvanceTo(3300000); // Frozen ShipDestroyed, NavigationEnded and zero-motion anchor share this boundary.
+        var row = sim.Api<DroneApi>(EveModules.Id(EveModule.Drones)).Read(admitted.Definition.Drone(0));
+        Assert.Equal(2, row.Task);
+        Assert.Equal(-1, row.Target);
+        Assert.Equal(Vec3.Zero, row.DesiredVelocity);
+        Assert.Equal(7300000, row.ReadyAtUs);
+        Assert.Contains(sim.DrainEvents(), e => e.TimeUs == 3300000 && e.Code == (int)EveEvent.ShipDestroyed);
+    }
+
+    [Fact]
     public void Rejected_retargets_retain_task_and_runtime_ticks_allocate_nothing()
     {
         var session = CombatAdmission.Compile(Case("rejections").Input.Scenario(Shared.Data)).Value!;
