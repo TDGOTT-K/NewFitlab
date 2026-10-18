@@ -11,6 +11,7 @@ internal sealed class ScenarioScriptDiagnostics(string directory, string session
 
     internal static ScenarioScriptDiagnostics? Create(string session, string operation, bool benchmark) =>
         !benchmark && BenchmarkDiagnostics.Enabled &&
+        Environment.GetEnvironmentVariable("NENGINE_SCENARIO_SCRIPT_DIAGNOSTICS") == "1" &&
         Environment.GetEnvironmentVariable("NENGINE_DIAGNOSTICS_DIR") is { Length: > 0 } directory
             ? new(directory, session, operation) : null;
 

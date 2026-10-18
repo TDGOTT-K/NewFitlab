@@ -51,6 +51,7 @@ internal sealed class ScenarioStdioClient : IAsyncDisposable
     {
         if (directory is null) return;
         start.Environment["NENGINE_BENCHMARK_DIAGNOSTICS"] = "1";
+        start.Environment["NENGINE_SCENARIO_SCRIPT_DIAGNOSTICS"] = "1";
         start.Environment["NENGINE_DIAGNOSTICS_DIR"] = directory;
     }
 
