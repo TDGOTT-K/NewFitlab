@@ -394,7 +394,6 @@ public static partial class StaticEffectCoverage {
             or 2971 or 6443 or 6472 or 6473 or 6474 or 6485 or 55 or 3793 or 4921 or 6208
             or 12126 or 6201 or 7120 or 8093 or 8364)
             return EffectCoverageStatus.NoStaticAttributeEffect;
-        reason = "no static attribute implementation established for this runtime exclusion; " + detail;
-        return EffectCoverageStatus.Unimplemented;
+        return RuntimeResidualCoverage(effect.EffectId, detail, out reason);
     }
 }
