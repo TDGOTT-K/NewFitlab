@@ -3,7 +3,10 @@ using NEngine.Host;
 using NEngine.Scripting;
 
 internal readonly record struct ScenarioTickTrace(
-    int Tick, double Wall, double Kernel, double Script, long End, ScriptTick[] Owners);
+    int Tick, double Wall, double Kernel, ScriptPhaseTiming ScriptTiming, long End, ScriptTick[] Owners)
+{
+    internal double Script => ScriptTiming.TotalMs;
+}
 
 // Only consumes the existing buffered measurements, after the scenario's measured loop has ended.
 internal static class ScenarioTickDiagnostics
@@ -30,7 +33,7 @@ internal static class ScenarioTickDiagnostics
                 $"wall_gate_ms={TickGateMs:F6} script_gate_ms={ScriptGateMs:F6} " +
                 $"wall_exceeded={wallExceeded} script_exceeded={scriptExceeded}{identity}"));
             output.WriteLine(BenchmarkDiagnostics.PhaseLine("scenario-tick", scenario, trace.Tick,
-                trace.Wall, trace.Kernel, trace.Script, trace.End) + identity);
+                trace.Wall, trace.Kernel, trace.ScriptTiming, trace.End) + identity);
             for (var owner = 0; owner < trace.Owners.Length; owner++)
                 output.WriteLine(BenchmarkDiagnostics.OwnerLine("scenario-tick", scenario, trace.Tick,
                     owner, trace.Owners[owner]) + identity);

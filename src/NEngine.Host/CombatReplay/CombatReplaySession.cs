@@ -45,7 +45,7 @@ public sealed partial class CombatReplaySession
 
     private sealed record PendingReplacement(string Owner, string BundleHash, long Reserved);
     // Benchmark observer only; timings never enter frames, hashes, recording or quota accounting.
-    internal Action<double, double>? MeasureTick { get; set; }
+    internal Action<ScriptPhaseTiming, double>? MeasureTick { get; set; }
     internal ScriptTick[] ScriptMeasurements => scripts.LastTicks;
 
     private CombatReplaySession(ScenarioSetup setup, CombatRuleSet rules, bool executeScripts = false)
@@ -202,7 +202,8 @@ public sealed partial class CombatReplaySession
                 }
                 var scriptStart = MeasureTick is null ? 0 : Stopwatch.GetTimestamp();
                 var scripted = scripts.Run();
-                var scriptMs = MeasureTick is null ? 0 : Stopwatch.GetElapsedTime(scriptStart).TotalMilliseconds;
+                var runMs = MeasureTick is null ? 0 : Stopwatch.GetElapsedTime(scriptStart).TotalMilliseconds;
+                double publishMs = 0;
                 var scheduled = input.Commands?.Where(c => c.Tick == tick) ?? [];
                 // Same-owner input retains its input order; manual commands follow it.
                 foreach (var owner in input.Teams.Select(t => t.Id).Order(StringComparer.Ordinal))
@@ -236,11 +237,11 @@ public sealed partial class CombatReplaySession
                     var observationStart = MeasureTick is null ? 0 : Stopwatch.GetTimestamp();
                     scripts.Publish(frame);
                     if (MeasureTick is not null)
-                        scriptMs += Stopwatch.GetElapsedTime(observationStart).TotalMilliseconds;
+                        publishMs = Stopwatch.GetElapsedTime(observationStart).TotalMilliseconds;
                     frames.Add(frame); records.Add(record);
                     exhausted = recordBytes >= RuleSet.RecordBudgetBytes;
                 }
-                MeasureTick?.Invoke(scriptMs, kernelMs);
+                MeasureTick?.Invoke(new(runMs, publishMs), kernelMs);
                 if (exhausted) { stop = "RECORD_BUDGET"; break; }
                 if (Volatile.Read(ref canceled) != 0 || cancellationToken.IsCancellationRequested)
                 { stop = "CANCELED"; break; }
