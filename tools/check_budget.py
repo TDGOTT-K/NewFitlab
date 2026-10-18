@@ -1,6 +1,6 @@
 """PR quotas from AGENTS.md: test/production line ratio, protected and forbidden paths, ne check ratchet.
 
-Usage: check_budget.py BASE_REF [--labels a,b] [--check BASE.json HEAD.json]
+Usage: check_budget.py BASE_REF [--head HEAD_REF] [--labels a,b] [--check BASE.json HEAD.json]
 
 The test-fix ratio exemption reads linked-issue evidence from the PR body in GITHUB_EVENT_PATH.
 The linked issue must document the incorrect/flaky test; that evidence is reviewed with the PR.
@@ -33,8 +33,8 @@ def git(*args):
     return subprocess.check_output(["git", *args], text=True, encoding="utf-8")
 
 
-def changes(base):
-    return parse_numstat(git("diff", "--numstat", "-z", "--find-renames", base + "...HEAD"))
+def changes(base, head="HEAD"):
+    return parse_numstat(git("diff", "--numstat", "-z", "--find-renames", base + "..." + head))
 
 
 def parse_numstat(out):
@@ -107,10 +107,10 @@ def ratio_exceeded(changed, labels, totals, test_removed):
     return grows and not test_fix_exempt(changed, labels)
 
 
-def check(base, labels, check_files):
+def check(base, labels, check_files, head="HEAD"):
     errors = []
-    files = {change.destination: change for change in changes(base)}
-    added_paths = set(git("diff", "--name-only", "-z", "--diff-filter=A", base + "...HEAD").split("\0"))
+    files = {change.destination: change for change in changes(base, head)}
+    added_paths = set(git("diff", "--name-only", "-z", "--diff-filter=A", base + "..." + head).split("\0"))
     totals, test_removed = line_totals(files.values())
     for path in files:
         if path.startswith(FORBIDDEN):
@@ -131,7 +131,8 @@ def check(base, labels, check_files):
     if refs and not any(p.startswith("tools/capture/") or p == "cases/DEVIATIONS.md" for p in files):
         errors.append(f"{len(refs)} reference files changed without tools/capture/ or cases/DEVIATIONS.md")
     if check_files:
-        before, after = (json.load(open(f, encoding="utf-8"))["verdicts"].get("pass", 0) for f in check_files)
+        before, after = (json.loads(Path(f).read_text(encoding="utf-8"))["verdicts"].get("pass", 0)
+                         for f in check_files)
         print(f"ne check pass: base {before}, head {after}")
         if after < before:
             errors.append(f"ne check pass count dropped from {before} to {after}")
@@ -143,6 +144,7 @@ if __name__ == "__main__":
     argv = sys.argv[1:]
     labels = set(argv[argv.index("--labels") + 1].split(",")) if "--labels" in argv else set()
     check_files = argv[argv.index("--check") + 1:argv.index("--check") + 3] if "--check" in argv else None
-    violations = check(argv[0], labels, check_files)
+    head = argv[argv.index("--head") + 1] if "--head" in argv else "HEAD"
+    violations = check(argv[0], labels, check_files, head)
     print("\n".join(violations) if violations else "PR quotas passed.")
     raise SystemExit(1 if violations else 0)
