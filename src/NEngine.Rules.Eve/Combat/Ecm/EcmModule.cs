@@ -60,14 +60,7 @@ internal sealed class EcmModule(CombatDefinition definition) : ISimulationModule
         {
             rows.Write(item.Data.Entity, control with { Active = active,
                 ReadyAtUs = ReplayControls.StartedAt(control.ReadyAtUs, active, context.TimeUs) });
-            if (!active && control.EffectActive)
-            {
-                rows.Write(item.Data.Entity, control with { Active = false, EffectActive = false });
-                var module = fitted.Resolve(item.Data.Entity);
-                context.Emit((int)EveEvent.EffectEnded, definition.Ship(module.Ship),
-                    definition.Ship(module.Target), item.Data.Entity, 0,
-                    reason: (int)EveReason.SourceDeactivated);
-            }
+            if (!active) EndEffect(item.Data.Entity, EveReason.SourceDeactivated, context);
             return;
         }
         var entity = item.Data.Entity;
@@ -75,11 +68,28 @@ internal sealed class EcmModule(CombatDefinition definition) : ISimulationModule
         else
         {
             var row = rows.Read(entity);
+            if (definition.ReplayProjection)
+            {
+                // Lifecycle cleanup already ended the effect; an old paid expiry is not another end.
+                // A refreshed jam may also outlive this historical expiry.
+                if (row.ExpiresAtUs <= context.TimeUs) EndEffect(entity, EveReason.Expired, context);
+                return;
+            }
             if (row.ExpiresAtUs <= context.TimeUs) rows.Write(entity, row with { EffectActive = false });
             var module = fitted.Resolve(entity);
             context.Emit((int)EveEvent.EffectEnded, definition.Ship(module.Ship), definition.Ship(module.Target),
                 entity, 0, reason: (int)EveReason.Expired);
         }
+    }
+
+    private void EndEffect(EntityId entity, EveReason reason, ModuleContext context)
+    {
+        var row = rows.Read(entity);
+        if (!row.EffectActive) return;
+        rows.Write(entity, row with { EffectActive = false });
+        var module = fitted.Resolve(entity);
+        context.Emit((int)EveEvent.EffectEnded, definition.Ship(module.Ship), definition.Ship(module.Target),
+            entity, 0, reason: (int)reason);
     }
 
     private void Activate(EntityId entity, ModuleContext context)
