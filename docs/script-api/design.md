@@ -34,7 +34,7 @@
 | D04 | 缺省激活在调用时固定解析活动目标；显式目标不改活动目标；无目标模块不读取活动目标。 | 依赖 D03；目标丢失时清除。 |
 | D05 | 场景设置固定武器组、`G1` 地址；动态分组延期；组命令不展开，成员独立操作报 `ERR_GROUPED`。 | 组运行机制未接通；未实现时合法组操作为 `ERR_UNSUPPORTED`。 |
 | D06 | 同槽最后成功意图获胜；失败不覆盖；同态请求不重置计时；跨状态槽独立。 | 意图合并规则；机制结果由 Rules 处理。 |
-| D07 | `ship.setAutoRepeat(address, bool)` 为独立配置槽；关闭后当前周期完成再停用，`activate` 不隐式改重复开关。 | 自动重复开关未接通，跟踪 #607。 |
+| D07 | `ship.setAutoRepeat(address, bool)` 为独立配置槽；关闭后当前周期完成再停用，`activate` 不隐式改重复开关。 | #632/#638 已接通已准入模块；未准入组保持 `ERR_UNSUPPORTED`。 |
 | D08 | `ship.memory` 及模块/组/无人机组稳定键分区；仅己方可控对象。 | `ship.memory` 已有；其余投影随 #535。 |
 | D09 | §7.1 与 -100..-106 完整错误码、统一目标错误、固定优先级、晚失败事件和无脚本电容预留。 | 错误码投影和事件接线随 #535/#608；不能把局部现状当完整契约。 |
 
@@ -52,12 +52,12 @@
 | C06 `stop()` | 停船；舰船机动 | — | 已实现；停止推进意图，不瞬时写零速度。 |
 | C07 `dock(station)` | 停靠；舰船机动，停靠是结果状态 | `ERR_INVALID_TARGET`、`ERR_NOT_IN_RANGE` | 已接入配置空间站的普通场景；未配置空间站返回 `ERR_UNSUPPORTED`。 |
 | C08 `undock()` | 出站；停靠状态专用 | 规则需要时 `ERR_TIRED` | 已接入配置空间站的普通场景；未配置空间站返回 `ERR_UNSUPPORTED`。 |
-| C09 `lockTarget(t)` | 锁定；每目标锁定槽 | `ERR_INVALID_TARGET`、`ERR_NOT_IN_RANGE`、`ERR_FULL`、`ERR_BUSY` | 已有锁定/取消机制；当前最多 `min(4, fittedMaxLockTargets)` 且一次仅一个获取是引擎限制，计划移除，不能写成 EVE 永久规则。 |
+| C09 `lockTarget(t)` | 锁定；每目标锁定槽 | `ERR_INVALID_TARGET`、`ERR_NOT_IN_RANGE`、`ERR_FULL`、`ERR_BUSY` | #632/#638 已接通真实拟合/技能上限及独立并发获取；已锁定与获取中目标共同占用上限。 |
 | C10 `unlockTarget(t)` | 解锁/取消获取；每目标锁定槽 | `ERR_INVALID_TARGET` | 已实现；只取消该目标。 |
 | C11 `setActiveTarget(t|null)` | 选/清活动目标；新增活动目标槽 | `ERR_INVALID_TARGET`、`ERR_TARGET_NOT_LOCKED` | 机制和投影缺失，依 D03/#535。 |
-| C12 `activate(s, t?)` | 激活模块/武器组；模块运行槽/组运行槽 | `ERR_NOT_FOUND`、`ERR_GROUPED`、`ERR_INVALID_TARGET`、`ERR_TARGET_NOT_LOCKED`、`ERR_MODULE_OFFLINE`、`ERR_MODULE_BURNED_OUT`、`ERR_NOT_ENOUGH_CAPACITOR`、`ERR_NOT_ENOUGH_RESOURCES`、适用时 `ERR_NOT_IN_RANGE` | 单模块受限循环、目标校验和武器换目标已有；槽/组寻址及多数 EWAR/后勤边界随 #535/#607。 |
-| C13 `deactivate(s)` | 周期末停止；模块/组运行槽 | `ERR_NOT_FOUND`、`ERR_GROUPED` | 旧入口存在，但炮台会立即清 Active/Target 并取消计时器，不满足完整周期末语义；#607。 |
-| C14 `setAutoRepeat(s, bool)` | 自动重复开关；新增模块/组重复槽 | `ERR_NOT_FOUND`、`ERR_GROUPED` | 周期调度会重复，独立开关未实现；#607。 |
+| C12 `activate(s, t?)` | 激活模块/武器组；模块运行槽/组运行槽 | `ERR_NOT_FOUND`、`ERR_GROUPED`、`ERR_INVALID_TARGET`、`ERR_TARGET_NOT_LOCKED`、`ERR_MODULE_OFFLINE`、`ERR_MODULE_BURNED_OUT`、`ERR_NOT_ENOUGH_CAPACITOR`、`ERR_NOT_ENOUGH_RESOURCES`、适用时 `ERR_NOT_IN_RANGE` | #638 已接通单模块槽寻址，以 desiredActive 去重；需要目标时显式传入。活动目标、组和完整错误码仍随 #535。 |
+| C13 `deactivate(s)` | 周期末停止；模块/组运行槽 | `ERR_NOT_FOUND`、`ERR_GROUPED` | #632/#638 已接通已准入模块的周期末停用；缺少模块/机制及未准入组保持 `ERR_UNSUPPORTED`。 |
+| C14 `setAutoRepeat(s, bool)` | 自动重复开关；新增模块/组重复槽 | `ERR_NOT_FOUND`、`ERR_GROUPED` | #632/#638 已接通独立配置槽，激活不改此开关；未准入组保持 `ERR_UNSUPPORTED`。 |
 | C15 `setOverload(s, bool)` | 过载开关；模块/组过载槽 | `ERR_NOT_FOUND`、`ERR_GROUPED`、`ERR_MODULE_OFFLINE`、`ERR_MODULE_BURNED_OUT` | 只有静态/初始 Dogma 修饰；运行期开关、热量和损坏缺失，#607；`ERR_UNSUPPORTED`。 |
 | C16 `reload(s, chargeType)` | 装填/换弹；模块/组弹药槽 | `ERR_NOT_FOUND`、`ERR_GROUPED`、`ERR_NOT_ENOUGH_RESOURCES`、`ERR_FULL`、不兼容时 `ERR_INVALID_ARGS`、忙时 `ERR_BUSY` | 同准入弹药的武器装填机制存在；脚本换弹和其他物品种类未接通，#607；装填应暂停运行槽而非额外 deactivate。 |
 | C17 `g.launch()` | 无人机组放出；无人机组槽 | `ERR_FULL`、`ERR_NOT_ENOUGH_RESOURCES` | 仅场景初始自动部署；运行期放出缺失，#607。 |
@@ -85,8 +85,8 @@ Owner 已批准的可见性规则是：实体须在“我的某一艘船”的�
 | O08 | `velocity/speed/distance`（m/s、m/s、m），distance 相对 from；不得用几何 helper 绕过权限。 | pos/vel/range 有；正式 HUD 距离几何仍需核验。 |
 | O09 | `angularVelocity/transversalVelocity`（rad/s、m/s）相对 from；零距离/无原点为 unavailable，不伪造 0/NaN。 | 计算内核有，命名投影待 #608。 |
 | O10 | `signatureRadius`（m）己方当前值；非己方默认未知，不能因被发现暴露配装签名。 | Dogma/Host 有，脚本过滤待 #608。 |
-| O11 | `locks/locking/maxLockedTargets/maxConcurrentLocks/activeTarget` 分开；锁定含 startedAt/completeAt；己方可读。 | locks/locking 部分有；时间、活动目标待 #535/#608。 |
-| O12 | `modules[slot].state/active/target/desiredActive/deactivating/autoRepeat`；目标受可见性限制。 | 部分 state/active/target；其余 #535/#607。 |
+| O11 | `locks/locking/maxLockedTargets/maxConcurrentLocks/activeTarget` 分开；锁定含 startedAt/completeAt；己方可读。 | #638 提供可见 locks、带 startUs/completeUs 的 locking、真实 maxLockedTargets 和占用数；活动目标仍待 #535。 |
+| O12 | `modules[slot].state/active/target/desiredActive/deactivating/autoRepeat`；目标受可见性限制。 | #632/#638 已接通模块运行/重复观察；目标仍经 #608 过滤。 |
 | O13 | `cycle/charge/reload/blocked` 含周期、弹种/数量、装填时间和最近 `ERR_*`；模拟秒字段显式命名，`Game.time` 仍为 tick。 | Host 原始字段部分有；统一投影 #535/#608。 |
 | O14 | `modules[slot].overload/heat/damage` 与 `ship.heat` 分开；热量未实现为 `null`/不可用而非 0。 | overload 静态值可见；运行热机制 #607，权限 #608。 |
 | O15 | `droneGroups/group.members/status/order/target`；己方详细，敌方仅获准可见字段。 | Host 有生命周期实体，脚本组投影/运行命令 #535/#607。 |
@@ -116,6 +116,6 @@ Owner 已批准的可见性规则是：实体须在“我的某一艘船”的�
 
 ## 8. 实现状态与依据
 
-当前已接通的范围主要是 `approach`/`stop`、部分锁定/解锁、受限单模块周期、同准入弹药的底层装填、固定目标无人机攻击/返回入舱，以及基础己方快照字段。其余设计形状不代表今天可运行：机动扩展、周期末停用、auto-repeat、锁定上限移除与并发获取、运行期无人机放出/改目标、过载热量、跃迁、return-and-orbit、组运行和完整脚本事件/字段过滤分别按 #607、#608、#538 的边界推进。静态 Dogma 属性不等于 runtime 机制；`module.charge`、`module.overload`、HP、Cap、速度已有的局部字段也不意味着完整 API 已实现。
+当前已接通的范围包括机动、锁定/解锁、#632/#638 周期末停用、独立 auto-repeat、真实锁定上限和并发获取，以及 #608 字段过滤。模块按槽位表观察，由 ship 级命令写入运行/重复槽。其他设计形状不代表今天可运行：运行期无人机放出/改目标、过载热量、跃迁、return-and-orbit、组运行等分别按 #607/#535 的边界推进；静态 Dogma 属性或局部字段不等于完整 runtime 机制。
 
 这份设计消费 #537 已接受的两条研究评论（42 个旧动作映射、观察/机制/事件/约束审计），不另建 inventory 文档；#537 的研究交付已由 owner 接受，缺口分别跟踪在 #607（机制）、#608（可见性/字段）、#538（C9 停靠会话）和 #535（接线）。

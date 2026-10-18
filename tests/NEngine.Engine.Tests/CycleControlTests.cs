@@ -4,6 +4,7 @@ using Xunit;
 
 namespace NEngine.Engine.Tests;
 
+[Collection(typeof(ScriptTimingCollection))]
 public sealed class CycleControlTests
 {
     [Fact]
@@ -66,11 +67,11 @@ public sealed class CycleControlTests
     }
 
     [Theory, MemberData(nameof(Families))]
-    public void Every_admitted_family_finishes_its_paid_cycle(string eft, string slot, bool repeat)
+    public async Task Every_admitted_family_finishes_its_paid_cycle(string eft, string slot, bool repeat)
     {
         var targeted = !eft.Contains("Armor Repairer II\n\n") && !eft.Contains("Small Shield Booster")
             && !eft.Contains("Capacitor Booster");
-        var input = Input(eft, slot, targeted);
+        var input = Input(eft, slot, targeted) with { Scripts = Script("module.exports.loop=()=>{};") };
         var session = CombatReplaySession.Open(Shared.Data, input);
         var initial = Module(session.InitialFrame);
         Assert.True(initial.Cycling);
@@ -92,7 +93,23 @@ public sealed class CycleControlTests
         Assert.Contains(frames.SelectMany(f => f.Events), e => e.Kind == "deactivated" && e.TimeUs == end);
         if (eft.Contains("Small Armor Repairer"))
             Assert.Contains(frames.SelectMany(f => f.Events), e => e.Kind == "repair" && e.TimeUs == end);
+        var address = char.ToUpperInvariant(slot[0]) + "1";
+        var action = repeat ? $"s.setAutoRepeat('{address}',false)" : $"s.deactivate('{address}')";
+        var scripted = CombatReplaySession.Open(Shared.Data, input with { Scripts =
+            Script("module.exports.loop=()=>{const s=Game.ships.A;" + action + ";};") });
+        scripted.Step("same", 0, session.Tick, 30000);
+        var path = Path.Combine(Environment.GetEnvironmentVariable("NENGINE_DIAGNOSTICS_DIR") ?? Path.GetTempPath(),
+            $"cycle-{Guid.NewGuid():N}");
+        File.WriteAllBytes(path + ".json", ReplayJson.Bytes(new { eft, slot, repeat,
+            manual = session.Frames(0, 1), scripted = scripted.Frames(0, 1) }));
+        session.Export(path + "-manual.nfreplay.jsonl.gz"); scripted.Export(path + "-script.nfreplay.jsonl.gz");
+        Assert.Equal(frames.Select(f => f.Hash), scripted.Frames(0, scripted.Tick).Frames.Select(f => f.Hash));
+        Assert.Single(scripted.Frames(1, scripted.Tick).Records.SelectMany(r => r!.Commands));
+        Assert.Equal(session.Frames(1, 1).Records[0]!.Commands[0].Command with { TimeUs = null },
+            scripted.Frames(1, 1).Records[0]!.Commands[0].Command);
+        using var scriptFile = new ReplayTestFile(); scripted.Export(scriptFile.Path); scriptFile.Verify();
         using var file = new ReplayTestFile(); session.Export(file.Path); file.Verify();
+        await session.CloseAsync(); await scripted.CloseAsync();
     }
 
     public static IEnumerable<object[]> Boundaries()
@@ -138,6 +155,8 @@ public sealed class CycleControlTests
         using var file = new ReplayTestFile(); session.Export(file.Path); file.Verify();
     }
 
+    internal static Dictionary<string, IReadOnlyDictionary<string, string>> Script(string source) =>
+        new() { ["red"] = new Dictionary<string, string> { ["main.js"] = source } };
     private static ReplayModule Module(ReplayFrame frame) => frame.Entities.Single(e => e.Id == "a").Modules[0];
 
     [Theory, InlineData(false), InlineData(true)]
@@ -172,19 +191,18 @@ public sealed class CycleControlTests
         Assert.Single(session.Frames(0, session.Tick).Frames.SelectMany(f => f.Events), e => e.Kind == "activated");
     }
 
-    [Fact]
-    public void Compatibility_script_deduplicates_desired_intent_not_the_paid_cycle_flag()
+    [Theory, InlineData(false, true), InlineData(true, true), InlineData(true, false)]
+    public void Slot_script_deduplicates_desired_intent_not_the_paid_cycle_flag(bool pendingStop, bool omit)
     {
-        var input = Input("[Rifter, script]\n\n\n125mm Gatling AutoCannon II, EMP S\n", "high:0", true);
-        var session = CombatReplaySession.Open(Shared.Data, input with { Scripts =
-            new Dictionary<string, IReadOnlyDictionary<string, string>> { ["red"] = new Dictionary<string, string>
-            { ["main.js"] = "module.exports.loop=()=>{const m=Game.ships.A.modules[0];"
-                + "if(Game.ships.A.deactivate('H1')!==ERR_UNSUPPORTED"
-                + "||Game.ships.A.setAutoRepeat('H1',false)!==ERR_UNSUPPORTED)throw Error('unwired');"
-                + "if(Game.time===1)m.activate('c');else m.deactivate();};" } } });
+        var input = Input("[Kestrel, script]\n\n\nLight Missile Launcher I, Scourge Light Missile\n", "high:0", true);
+        var session = CombatReplaySession.Open(Shared.Data, input with { Scripts = Script(
+                "module.exports.loop=()=>{const s=Game.ships.A;"
+                + $"if(Game.time===0&&{(pendingStop ? "true" : "false")})s.deactivate('H1');"
+                + $"else if(Game.time<3)s.activate('H1'{(omit ? "" : ",'c'")});else s.deactivate('H1');}};") });
         var result = session.Step("run", 0, 5, 30000);
-        Assert.Equal("activate", Assert.Single(result.Records[1].Commands).Command.Action);
-        Assert.Equal(2, result.Records.SelectMany(r => r.Commands).Count(c => c.Command.Action == "deactivate"));
+        var actions = result.Records.SelectMany(r => r.Commands).Select(c => c.Command.Action);
+        Assert.Equal(pendingStop ? "deactivate,activate,deactivate" : "deactivate", string.Join(',', actions));
+        Assert.Equal(Module(session.InitialFrame).CycleStartUs, Module(result.Frames[1]).CycleStartUs);
         Assert.False(Module(result.Frames.Last()).DesiredActive);
         using var file = new ReplayTestFile(); session.Export(file.Path); file.Verify();
     }

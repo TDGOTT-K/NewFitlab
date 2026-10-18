@@ -1,4 +1,4 @@
-/** Current compatibility runtime, not the planned HUD API in design.md/#535. Use lib: ["ES2022"]. */
+/** Admitted script surface; unavailable #535 mechanisms are not implied. Use lib: ["ES2022"]. */
 export {};
 
 declare global {
@@ -7,6 +7,7 @@ declare global {
   const ERR_BUSY: -4;
   const ERR_NOT_FOUND: -5;
   const ERR_INVALID_TARGET: -7;
+  const ERR_FULL: -8;
   const ERR_NOT_IN_RANGE: -9;
   const ERR_INVALID_ARGS: -10;
   const ERR_UNSUPPORTED: -100;
@@ -59,6 +60,7 @@ declare global {
     readonly kind: string;
     readonly sourceId: string | null;
     readonly targetId: string | null;
+    readonly code?: number;
   }
 
   interface System {
@@ -135,14 +137,16 @@ declare global {
     readonly attributes: Record<string, number | null> | null;
     readonly maneuver: Maneuver | null;
     readonly locks: readonly string[] | null;
-    readonly locking: readonly string[] | null;
-    readonly modules: readonly Module[] | null;
+    readonly locking: readonly PendingLock[] | null;
+    readonly maxLockedTargets: number | null;
+    readonly lockSlotsUsed: number | null;
+    readonly modules: Record<string, Module> | null;
     readonly heat: null;
     readonly weaponGroups: null;
     readonly drones: readonly string[];
     readonly availability: Record<string, string>;
     memory: Record<string, unknown>;
-    lockTarget(target: Ship | string): 0 | -1 | -4 | -7 | -100;
+    lockTarget(target: Ship | string): 0 | -1 | -4 | -7 | -8 | -100;
     unlockTarget(target: Ship | string): 0 | -1 | -4 | -7 | -100;
     approach(target: Ship | string): 0 | -1 | -4 | -7 | -100;
     stop(): 0 | -1 | -4 | -100;
@@ -151,15 +155,28 @@ declare global {
     keepRange(target: Ship | string, range: number): 0 | -1 | -4 | -7 | -10 | -100;
     alignTo(target: Ship | string): 0 | -1 | -4 | -7 | -100;
     warp(target?: Ship | string): -100;
-    deactivate(address: string): -100;
-    setAutoRepeat(address: string, enabled: boolean): -100;
+    activate(address: string, target?: Ship | string): 0 | -1 | -4 | -7 | -10 | -100;
+    deactivate(address: string): 0 | -1 | -4 | -10 | -100;
+    setAutoRepeat(address: string, enabled: boolean): 0 | -1 | -4 | -10 | -100;
     dock(target: Station | string): 0 | -1 | -4 | -7 | -100;
     undock(): 0 | -1 | -4 | -100;
     resupply(quantity: number): 0 | -1 | -4 | -10 | -100;
   }
 
+  interface PendingLock {
+    readonly targetId: string;
+    readonly startUs: number;
+    readonly completeUs: number;
+  }
+
+  interface Reload {
+    readonly startUs: number;
+    readonly endUs: number;
+    readonly chargeTypeId: number;
+  }
+
   interface Module {
-    readonly path: string;
+    readonly slot: string;
     readonly typeId: number;
     readonly state: string;
     readonly active: boolean;
@@ -176,9 +193,6 @@ declare global {
     readonly heat: number | null;
     readonly damaged: number | null;
     readonly blocked: string | null;
-    setOverload(): -100;
-    reload(): -100;
-    activate(target?: Ship | string): 0 | -1 | -4 | -7 | -100;
-    deactivate(): 0 | -1 | -4 | -100;
+    readonly reload: Reload | null;
   }
 }

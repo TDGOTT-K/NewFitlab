@@ -1,0 +1,27 @@
+{
+  "snapshot": {
+    "time": 0, "owner": "red", "ships": [
+      {"id":"a","name":"A","owner":"red","kind":"ship","index":0,"state":"alive",
+       "pos":{"x":0,"y":0,"z":0},"locks":["b"],"locking":[],"maxLockedTargets":4,"lockSlotsUsed":1,
+       "modules":{"H2":{"slot":"H2","desiredActive":false,"active":true,"cycling":true,
+         "deactivating":true,"autoRepeat":true,"target":"b","cycleStartUs":0,"cycleUs":5000000},
+         "M1":{"slot":"M1","cycleUs":null}}},
+      {"id":"b","name":"B","owner":"blue","kind":"ship","index":1,"state":"alive",
+       "pos":{"x":1,"y":0,"z":0},"modules":null,"locks":null,"locking":null}
+    ]
+  },
+  "samples": [
+    {"source":"Memory.r=[s.activate('H2'),s.activate('H2')];",
+     "returns":[0,0],"commands":[{"ship":"a","action":"activate","module":"high:1","target":"b","range":null,"quantity":null,"enabled":null}]},
+    {"source":"Memory.r=[s.activate('H2','b'),s.activate('H2','hidden')];",
+     "returns":[0,-7],"commands":[{"ship":"a","action":"activate","module":"high:1","target":"b","range":null,"quantity":null,"enabled":null}]},
+    {"source":"Memory.r=[s.activate('H2','b'),s.setAutoRepeat('H2',false),s.deactivate('H2'),s.activate('H2','hidden')];",
+     "returns":[0,0,0,-7],"commands":[{"ship":"a","action":"setAutoRepeat","module":"high:1","target":null,"range":null,"quantity":null,"enabled":false}]},
+    {"source":"Memory.r=[s.setAutoRepeat('H2',false),s.setAutoRepeat('H2',true),s.deactivate('H2')];",
+     "returns":[0,0,0],"commands":[]},
+    {"source":"Memory.r=[s.setAutoRepeat('H2',false),s.setAutoRepeat('H2',1),s.activate('H2','b')];",
+     "returns":[0,-10,0],"commands":[{"ship":"a","action":"setAutoRepeat","module":"high:1","target":null,"range":null,"quantity":null,"enabled":false},{"ship":"a","action":"activate","module":"high:1","target":"b","range":null,"quantity":null,"enabled":null}]},
+    {"source":"Memory.r=[s.deactivate('H1'),s.setAutoRepeat('M1',false),s.deactivate('G1'),s.setAutoRepeat('G1',false),s.deactivate('high:1'),s.deactivate('H9'),Game.getObjectById('b').deactivate('H2')];Memory.old=s.modules[0]===undefined&&s.modules.H2.activate===undefined;",
+     "returns":[-100,-100,-100,-100,-10,-10,-1],"commands":[],"old":true}
+  ]
+}
