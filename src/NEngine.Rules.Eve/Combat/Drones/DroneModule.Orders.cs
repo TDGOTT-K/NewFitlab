@@ -16,8 +16,7 @@ internal sealed partial class DroneModule
         var row = rows.Read(entity);
         var body = space.Read(entity);
         if (row.Status is DroneStatus.Deployed or DroneStatus.Returning)
-            body = Motion.Advance(body, row.DesiredVelocity, 1, drone.Parameters.Inertia, drone.Parameters.Mass,
-                (context.TimeUs - row.AnchorUs) / 1_000_000d);
+            body = DroneMotion.Sample(row.Motion, drone.Parameters, context.TimeUs);
         row = row with { AnchorUs = context.TimeUs };
         var order = item.Data.Code == 3 ? DroneOrder.ReturnToBay : (DroneOrder)item.Data.Code;
         var target = order == DroneOrder.Engage && item.Data.Token >= 0
@@ -30,6 +29,7 @@ internal sealed partial class DroneModule
                 row = row with { Status = DroneStatus.Deployed, AnchorUs = context.TimeUs,
                     DesiredVelocity = space.Read(owner).Velocity, MotionEpoch = checked(row.MotionEpoch + 1) };
                 body = space.Read(owner);
+                row = DroneMotion.Reconcile(row, body, context.TimeUs, reset: true);
                 Lifecycle(entity, drone, row.Status, body, context);
                 ScheduleRuntimeTick(entity, row.MotionEpoch, context);
             }
@@ -118,6 +118,11 @@ internal sealed partial class DroneModule
             Lifecycle(entity, drone, row.Status, space.Read(entity), context);
         }
         else if (row.Target >= 0 && definition.Ship(row.Target) == dead)
-            rows.Write(entity, EndTask(entity, row, context, EveReason.TargetDestroyed));
+        {
+            var body = DroneMotion.Sample(row.Motion, drone.Parameters, context.TimeUs);
+            row = EndTask(entity, row, context, EveReason.TargetDestroyed);
+            rows.Write(entity, DroneMotion.Reconcile(row, body, context.TimeUs));
+            kinematics.SetKinematics(entity, body);
+        }
     }
 }

@@ -2,9 +2,12 @@ using NEngine.Kernel.Runtime;
 
 namespace NEngine.Rules.Eve.Combat.Drones;
 
+// AnchorUs is the last guidance/command sample; runtime Motion retains the last changed motion interval.
 public readonly record struct DroneRow(DroneStatus Status, Vec3 DesiredVelocity, long AnchorUs,
     long ReadyAtUs, long Activations, int Target = -1, int Task = 0, bool Active = false,
-    int LockTarget = -1, long LockDueUs = 0, long MotionEpoch = 0);
+    int LockTarget = -1, long LockDueUs = 0, long MotionEpoch = 0, DroneMotionAnchor Motion = default);
+
+public readonly record struct DroneMotionAnchor(long TimeUs, Vec3 Position, Vec3 Velocity, Vec3 DesiredVelocity);
 
 internal sealed class DroneCodec(bool runtime = false) : IRowCodec<DroneRow>
 {
@@ -18,6 +21,13 @@ internal sealed class DroneCodec(bool runtime = false) : IRowCodec<DroneRow>
         writer.Int32(row.Target); writer.Int32(row.Task); writer.Int32(row.Active ? 1 : 0);
         writer.Int32(row.LockTarget); writer.Int64(row.LockDueUs);
         writer.Int64(row.MotionEpoch);
+        writer.Int64(row.Motion.TimeUs);
+        writer.Double(row.Motion.Position.X); writer.Double(row.Motion.Position.Y);
+        writer.Double(row.Motion.Position.Z);
+        writer.Double(row.Motion.Velocity.X); writer.Double(row.Motion.Velocity.Y);
+        writer.Double(row.Motion.Velocity.Z);
+        writer.Double(row.Motion.DesiredVelocity.X); writer.Double(row.Motion.DesiredVelocity.Y);
+        writer.Double(row.Motion.DesiredVelocity.Z);
     }
 }
 

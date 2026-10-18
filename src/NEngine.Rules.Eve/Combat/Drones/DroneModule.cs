@@ -32,10 +32,12 @@ internal sealed partial class DroneModule(CombatDefinition definition) : ISimula
         {
             var entity = definition.Drone(i);
             var drone = definition.Drones[i];
+            var body = definition.Body(entity.Index);
             rows.Write(entity, new(drone.Parameters.RuntimeOrders ? drone.Parameters.InitialStatus
                 : DroneStatus.InBay, Vec3.Zero, 0, 0, 0,
                 Target: drone.Parameters.RuntimeOrders ? drone.Target : -1,
-                Task: drone.Parameters.RuntimeOrders && drone.Target >= 0 ? 1 : 0));
+                Task: drone.Parameters.RuntimeOrders && drone.Target >= 0 ? 1 : 0,
+                Motion: new(0, body.Position, body.Velocity, Vec3.Zero)));
             if (!drone.Parameters.RuntimeOrders || drone.Parameters.InitialStatus == DroneStatus.Deployed)
                 Schedule(context, entity, 0, 1, EvePhase.PreDecisionReload);
         }

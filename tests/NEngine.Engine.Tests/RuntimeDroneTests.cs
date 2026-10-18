@@ -44,7 +44,7 @@ public sealed class RuntimeDroneTests
 
     [Theory]
     [InlineData(0), InlineData(1000000), InlineData(12000000), InlineData(20000000)]
-    [InlineData(30000000), InlineData(40000000), InlineData(42000000)]
+    [InlineData(30000000), InlineData(40000000), InlineData(42000000), InlineData(42500000)]
     public void Runtime_identity_task_capacity_and_timers_restore_bitwise(long checkpoint)
     {
         var session = CombatAdmission.Compile(Case("orders").Input.Scenario(Shared.Data)).Value!;
@@ -58,6 +58,23 @@ public sealed class RuntimeDroneTests
         var fork = new Simulation(session.Simulation);
         fork.Restore(snapshot); fork.AdvanceTo(60000000);
         Assert.Equal(hash, fork.StateHash());
+    }
+
+    [Fact]
+    public void Unchanged_guidance_retains_the_captured_integration_anchor_between_samples()
+    {
+        var admitted = CombatAdmission.Compile(Case("orders").Input.Scenario(Shared.Data)).Value!;
+        var sim = new Simulation(admitted.Simulation);
+        var api = sim.Api<DroneApi>(EveModules.Id(EveModule.Drones));
+        var entity = admitted.Definition.Drone(0);
+        sim.AdvanceTo(42100000);
+        var anchor = api.Read(entity).Motion;
+        Assert.Equal(42100000, anchor.TimeUs);
+        sim.AdvanceTo(42500000);
+        Assert.Equal(42500000, api.Read(entity).AnchorUs);
+        Assert.Equal(anchor, api.Read(entity).Motion);
+        sim.AdvanceTo(42600000);
+        Assert.Equal(42600000, api.Read(entity).Motion.TimeUs);
     }
 
     [Fact]

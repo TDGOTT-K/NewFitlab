@@ -29,8 +29,7 @@ internal sealed partial class DroneModule
         var body = atCommand ?? space.Read(entity);
         var now = context.TimeUs;
         if (advance && row.Status is DroneStatus.Deployed or DroneStatus.Returning)
-            body = Motion.Advance(body, row.DesiredVelocity, 1, p.Inertia, p.Mass,
-                (now - row.AnchorUs) / 1_000_000d);
+            body = DroneMotion.Sample(row.Motion, p, now);
         if (row.Status == DroneStatus.Returning && (body.Position - owner.Position).Length() <= p.DockRange
             && (body.Velocity - owner.Velocity).Length() <= p.DockSpeed)
         {
@@ -86,6 +85,7 @@ internal sealed partial class DroneModule
                         long.MaxValue / 2 + entity.Index, context.Id, 2, entity, 0, 0));
             }
         }
+        row = DroneMotion.Reconcile(row, body, now, row.Status == DroneStatus.InBay);
         rows.Write(entity, row with { AnchorUs = now });
         kinematics.SetKinematics(entity, body);
     }
