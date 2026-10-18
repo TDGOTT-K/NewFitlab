@@ -7,6 +7,55 @@ namespace NEngine.Engine.Tests;
 
 public sealed class EffectCoverageTests
 {
+    [Theory]
+    [InlineData(6476, 40635, 47071, "Vendetta")]
+    [InlineData(6477, 40636, 35944, "Aeon")]
+    public void AreaWebAndNeutSeparateLocalSourcesFromUnimplementedRecipients(
+        int id, int ordinary, int standup, string hull)
+    {
+        var effect = Shared.Data.Effect(id);
+        Assert.Equal((EffectCategory.Active, true, 6, 73, -1, -1, -1),
+            (effect.Category, effect.IsOffensive, effect.DischargeAttributeId, effect.DurationAttributeId,
+                effect.RangeAttributeId, effect.FalloffAttributeId, effect.ResistanceAttributeId));
+        Assert.True(Shared.Data.Modifiers(effect).IsEmpty);
+        var bearers = Shared.Data.Types.ToArray().Where(t => Shared.Data.TypeEffects(t).ToArray()
+            .Any(e => e.EffectId == id)).ToArray();
+        Assert.Equal(new[] { ordinary, standup }.Order(), bearers.Select(t => t.TypeId));
+        foreach (var type in bearers)
+        {
+            Assert.Equal(type.TypeId == ordinary ? (true, 7, 842) : (true, 66, 1331),
+                (type.Published, type.CategoryId, type.GroupId));
+            Assert.True(Assert.Single(Shared.Data.TypeEffects(type).ToArray(), e => e.EffectId == id).IsDefault);
+            Assert.True(Shared.Data.TryFindType(type.TypeId == ordinary ? hull : "Fortizar", out var hullId));
+            var module = new FitModule(type.TypeId == ordinary ? Rack.High : Rack.Med, 0,
+                type.TypeId, ModuleState.Online);
+            var fit = new FitInput(hullId, [module], [], [], [], SkillProfile.AllFive);
+            var online = FitCompiler.Compile(Shared.Data, fit).Evaluate();
+            var active = FitCompiler.Compile(Shared.Data,
+                fit with { Modules = [fit.Modules[0] with { State = ModuleState.Active }] });
+            var result = active.Evaluate();
+            Assert.DoesNotContain(result.Issues, i => i.Severity == IssueSeverity.Error);
+            Assert.DoesNotContain(active.Edges, e => e.EffectId == id);
+            Assert.Contains(active.Edges, e => e.EffectId ==
+                (type.TypeId == ordinary ? id == 6476 ? 6713 : 2982 : 7030));
+            foreach (var path in new[] { "ship", FitInput.Path(fit.Modules[0]) })
+                Assert.Equal(online.Items[path], result.Items[path]); // Rule regression, not a captured oracle.
+        }
+        var entries = EffectCoverage.Generate(Shared.Data);
+        var entry = Assert.Single(entries, e => e.EffectId == id);
+        Assert.Equal((EffectCoverageCategory.Runtime, EffectCoverageStatus.NoStaticAttributeEffect),
+            (entry.Category, entry.Status));
+        Assert.Equal(bearers.Select(t => t.TypeId), entry.TypeIds);
+        Assert.Contains("source-only no-static at medium confidence", entry.Reason);
+        Assert.Contains("unimplemented runtime behavior", entry.Reason);
+        foreach (var sibling in new[] { 6478, 6479, 6481, 6482, 6513, 6714 })
+            Assert.Equal(sibling == 6714 ? EffectCoverageStatus.NoStaticAttributeEffect
+                : EffectCoverageStatus.Unimplemented, Assert.Single(entries, e => e.EffectId == sibling).Status);
+        foreach (var independent in new[] { 2982, 6713, 7030 })
+            Assert.Equal(EffectCoverageCategory.Generic,
+                EffectCoverage.Classify(Shared.Data, Shared.Data.Effect(independent), out _));
+    }
+
     [Fact]
     public void TrackingDisruptorRetainsPublishedAndUnpublishedBearersWithoutExpandingRuntime()
     {
