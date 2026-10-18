@@ -1,0 +1,7 @@
+{
+  "id": "interdiction-phobos-active",
+  "source": "issue #709: isolated real Phobos fit, one T2 field generator, active unscripted control",
+  "eft": "[Phobos, parent3380 control]\nWarp Disruption Field Generator II",
+  "skills": "all5",
+  "states": { "high:0": "active" }
+}
