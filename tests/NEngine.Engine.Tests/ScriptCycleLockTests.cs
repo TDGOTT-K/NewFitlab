@@ -1,9 +1,5 @@
-using System.Text.Json.Nodes;
-using NEngine.Host.CombatReplay;
-using NEngine.Scripting;
-using Xunit;
-namespace NEngine.Engine.Tests;
-public sealed partial class ScenarioScriptTests {
+using System.Text.Json.Nodes; using NEngine.Host.CombatReplay; using NEngine.Scripting; using Xunit;
+namespace NEngine.Engine.Tests; public sealed partial class ScenarioScriptTests {
     [Fact]
     public void Independent_run_repeat_slots_keep_only_the_last_successful_call() {
         var data = JsonNode.Parse(File.ReadAllText(Path.Combine(ScenarioStdioClient.Root,
@@ -15,8 +11,7 @@ public sealed partial class ScenarioScriptTests {
             Assert.Null(output["fault"]); Same(row["commands"], output["commands"]);
             var memory = JsonNode.Parse(output["memory"]!.GetValue<string>())!; Same(row["returns"], memory["r"]);
             if (row["old"] is not null) Assert.True(memory["old"]!.GetValue<bool>());
-        }
-    }
+        } }
     [Fact]
     public async Task Cli_script_cycle_commands_match_manual_commands_and_exported_replay() {
         const string source = "module.exports.loop=()=>{const s=Game.ships.Alpha;"
@@ -28,8 +23,7 @@ public sealed partial class ScenarioScriptTests {
             Commands = [new(1,"red",new("a","activate","high:0","b")),new(2,"red",new("a","deactivate","high:0")),
              new(3,"red",new("a","setAutoRepeat","high:0",Enabled:false)),
              new(3,"red",new("a","activate","high:0","b"))] });
-        try
-        {
+        try {
             await using var client = new ScenarioStdioClient(); using var file = new ReplayTestFile();
             var id = Result(await client.Query("scenario.open", input))["sessionId"]!.GetValue<string>();
             var result = Result(await client.Query("scenario.step", new { sessionId=id, opId=Guid.NewGuid(),
@@ -41,7 +35,5 @@ public sealed partial class ScenarioScriptTests {
                 Node(result["records"]!.AsArray().SelectMany(r=>r!["commands"]!.AsArray()).Select(c=>c!["command"]))));
             Result(await client.Query("scenario.export", new { sessionId=id,path=file.Path })); file.Verify();
             Result(await client.Query("scenario.close", new { sessionId=id }));
-        }
-        finally { await manual.CloseAsync(); }
-    }
-}
+        } finally { await manual.CloseAsync(); }
+    } }
