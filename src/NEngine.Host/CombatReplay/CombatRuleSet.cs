@@ -7,6 +7,7 @@ namespace NEngine.Host.CombatReplay;
 /// <summary>A content-bound expanded package, immutable for the lifetime of a combat session.</summary>
 public sealed class CombatRuleSet
 {
+    internal const string FormatVersion = "combat-rules-v2";
     public const long TickUs = 1_000_000;
     public long RecordBudgetBytes { get; }
     public string Id { get; }
@@ -30,13 +31,19 @@ public sealed class CombatRuleSet
         disabled = disabledEffects is null ? [] : new(disabledEffects);
         var package = new
         {
-            formatVersion = "combat-rules-v1", dataBuild = data.Build, dataSourceSha256 = data.SourceSha256,
+            formatVersion = FormatVersion, dataBuild = data.Build, dataSourceSha256 = data.SourceSha256,
             parameters = new
             {
                 tickUs = TickUs, recordBudgetBytes, maxSessions = 4, maxShips = 100,
                 inventory = "explicit-stock-v1", services = "station-c9-v1",
                 commandPolicy = "owner-ordinal-script-input-manual-v1", projectionPolicy = "point-mount-v1",
-                targetingPolicy = "fitted-lock-acquisition-v1",
+                targetingPolicy = "fitted-concurrent-lock-acquisition-v2",
+                targeting = new
+                {
+                    acquisition = "independent-per-target-v1",
+                    capacity = "fitted-maxLockedTargets",
+                    occupancy = "pending-and-completed",
+                },
                 damagePolicy = "proportional-no-bleed-v1", turretPolicy = CombatAdmissionDomain,
                 missilePolicy = "signature-contact-1000000us-v1", dronePolicy = "two-speed-100000us-v1",
                 capacitorPolicy = "analytic-recharge-v1", repairPolicy = "paid-repair-cycle-v7",
@@ -44,7 +51,6 @@ public sealed class CombatRuleSet
                 scripts = new { limit = 20, burstLimit = 100, bucketMax = 10000, initialBucket = 0,
                     workers = 8, heapBytes = 268435456, memoryBytes = 2097152, checkpointTicks = 300,
                     visibility = "scenario-grid-membership-v1", observation = "owner-locked-percent-v1",
-                    pendingLocksPerShip = 1,
                     calibrationIterations = NEngine.Scripting.CpuCalibration.Iterations,
                     referenceMs = NEngine.Scripting.CpuCalibration.ReferenceMs },
             },

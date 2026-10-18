@@ -95,30 +95,29 @@ public sealed class ReplayVerifierTests
         Assert.Equal(1, cli.ExitCode); Assert.Contains(result.Path, cli.Output);
     }
 
-    [Theory]
-    [InlineData("engineVersion")]
-    [InlineData("dataBuild")]
-    [InlineData("ruleSetId")]
-    [InlineData("parameters")]
-    [InlineData("coverage")]
-    [InlineData("rehash")]
-    [InlineData("inputId")]
-    public void Incompatible_packages_fail_before_world_admission(string field)
+    [Theory, InlineData("manifest.engineVersion", "other", false), InlineData("manifest.dataBuild", -1, false)]
+    [InlineData("manifest.ruleSetId", "sha256:bad", false), InlineData("input.ruleSetId", "sha256:bad", false)]
+    [InlineData("ruleSet.parameters.tickUs", 2, false), InlineData("ruleSet.parameters.tickUs", 2, true)]
+    [InlineData("ruleSet.formatVersion", "combat-rules-v1", true), InlineData("ruleSet.formatVersion", "other", true)]
+    [InlineData("ruleSet.staticCoverage.0.reason", "changed", false)]
+    [InlineData("ruleSet.parameters.targetingPolicy", "fitted-lock-acquisition-v1", true)]
+    [InlineData("ruleSet.parameters.targeting.capacity", 4, true)]
+    [InlineData("ruleSet.parameters.targeting.occupancy", "pending-only", true)]
+    [InlineData("ruleSet.parameters.targeting.acquisition", "single", true)]
+    [InlineData("ruleSet.parameters.scripts.pendingLocksPerShip", 1, true)]
+    public void Incompatible_packages_fail_before_world_admission(string field, object value, bool rehash)
     {
-        using var file = Export(Guns());
-        var lines = file.Read(); var header = lines[0];
-        switch (field)
+        using var file = Export(Guns()); var lines = file.Read(); var header = lines[0];
+        var path = field.Split('.'); var parent = header;
+        foreach (var key in path[..^1]) parent = parent is JsonArray ? parent[int.Parse(key)]! : parent[key]!;
+        parent[path[^1]] = JsonValue.Create(value);
+        if (value is "combat-rules-v1")
         {
-            case "engineVersion": header["manifest"]![field] = "other"; break;
-            case "dataBuild": header["manifest"]![field] = -1; break;
-            case "ruleSetId": header["manifest"]![field] = "sha256:bad"; break;
-            case "inputId": header["input"]!["ruleSetId"] = "sha256:bad"; break;
-            case "coverage": header["ruleSet"]!["staticCoverage"]![0]!["reason"] = "changed"; break;
-            default:
-                header["ruleSet"]!["parameters"]!["tickUs"] = 2;
-                if (field == "rehash") header["manifest"]!["ruleSetId"] = ReplayJson.Hash(header["ruleSet"]);
-                break;
+            var parameters = header["ruleSet"]!["parameters"]!.AsObject(); parameters.Remove("targeting");
+            parameters["targetingPolicy"] = "fitted-lock-acquisition-v1";
+            parameters["scripts"]!["pendingLocksPerShip"] = 1;
         }
+        if (rehash) header["manifest"]!["ruleSetId"] = ReplayJson.Hash(header["ruleSet"]);
         // Make the fit inadmissible: version failures must still be reported before world construction.
         header["input"]!["ships"]![0]!["fit"]!["hullTypeId"] = -1;
         file.Write(lines);

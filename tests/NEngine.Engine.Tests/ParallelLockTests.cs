@@ -1,14 +1,12 @@
-using System.Diagnostics;
 using System.Text.Json;
 using NEngine.Dogma.Fit;
 using NEngine.Host.CombatReplay;
 using Xunit;
-using static System.Reflection.BindingFlags;
 
 namespace NEngine.Engine.Tests;
 
 [Collection(typeof(ScriptTimingCollection))]
-public sealed class ParallelLockTests(ITestOutputHelper output)
+public sealed class ParallelLockTests
 {
     [Fact]
     public void Parallel_acquisition_limits_cancellation_and_completion_match_unchanged_reference()
@@ -78,19 +76,14 @@ public sealed class ParallelLockTests(ITestOutputHelper output)
                     + $"Memory.limit=s.maxLockedTargets;Memory.results=[];for(let i=0;i<{count};i++)"
                     + "Memory.results.push(s.lockTarget('t'+i));};") };
         var session = CombatReplaySession.Open(Shared.Data, input);
-        var start = new { utc = DateTime.UtcNow, timestamp = Stopwatch.GetTimestamp() };
         var first = session.Step("start", 0).Frames.Single();
-        var end = new { utc = DateTime.UtcNow, timestamp = Stopwatch.GetTimestamp() };
-        var measurements = ((Array)session.GetType().GetProperty("ScriptMeasurements", Instance | NonPublic)!
-            .GetValue(session)!).Cast<object>().Select(t => t.GetType().GetProperties(Instance | Public | NonPublic)
-                .ToDictionary(p => p.Name, p => p.GetValue(t)));
-        output.WriteLine(JsonSerializer.Serialize(new { pid = Environment.ProcessId, frequency = Stopwatch.Frequency,
-            skills, limit, start, end, first, records = session.Frames(1, 1).Records, measurements }));
         Assert.Equal(limit, first.Entities.Single(e => e.Id == "a").Locks.Count);
         using var observed = JsonDocument.Parse(ReplayJson.Bytes(session.Observe("red")));
         using var memory = JsonDocument.Parse(observed.RootElement.GetProperty("memory").GetString()!);
         var own = observed.RootElement.GetProperty("observation").GetProperty("ships").EnumerateArray()
             .Single(s => s.GetProperty("id").GetString() == "a");
+        Assert.Equal(limit, own.GetProperty("maxLockedTargets").GetInt32());
+        Assert.Equal(limit, own.GetProperty("lockSlotsUsed").GetInt32());
         using var pending = JsonDocument.Parse(ReplayJson.Bytes(first.Entities.Single(e => e.Id == "a").Locks
             .Where(l => l.State == "locking").Select(l => new { l.TargetId, l.StartUs, l.CompleteUs })));
         Assert.True(JsonElement.DeepEquals(pending.RootElement, own.GetProperty("locking")));
@@ -109,6 +102,14 @@ public sealed class ParallelLockTests(ITestOutputHelper output)
         Assert.Equal(limit, session.Frames(10, 10).Frames.Single().Entities.Single(e => e.Id == "a").Locks.Count);
         Assert.Equal(limit + 3, session.Frames(1, 10).Records.SelectMany(r => r!.Commands).Count());
         using var file = new ReplayTestFile(); session.Export(file.Path); file.Verify();
+        var package = file.Read()[0]["ruleSet"]!;
+        Assert.Equal("combat-rules-v2", (string?)package["formatVersion"]);
+        var parameters = package["parameters"]!;
+        Assert.Equal("fitted-concurrent-lock-acquisition-v2", (string?)parameters["targetingPolicy"]);
+        Assert.Null(parameters["scripts"]!["pendingLocksPerShip"]);
+        Assert.Equal(ReplayJson.Hash(new { acquisition = "independent-per-target-v1",
+            capacity = "fitted-maxLockedTargets", occupancy = "pending-and-completed" }),
+            ReplayJson.Hash(parameters["targeting"]));
     }
 
     [Fact]
