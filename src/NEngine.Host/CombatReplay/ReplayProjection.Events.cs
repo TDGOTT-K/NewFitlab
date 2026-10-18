@@ -142,7 +142,7 @@ internal sealed partial class ReplayProjection
             if (e.Code == (int)EveEvent.ActivationFailed) blocked[source + "/" + module] = (string?)details["reason"];
             if (e.Code == (int)EveEvent.Activated) blocked[source + "/" + module] = null;
             if (e.Code == (int)EveEvent.ShipDestroyed)
-            { details["killerId"] = source; details["pos"] = Vector(space.Read(e.Target).Position); }
+            { details["killerId"] = source; details["pos"] = Array.AsReadOnly(positions[(e.Sequence, 2)]); }
             result.Add(Event(e.TimeUs, kind, source, target, module, details));
         }
         return result.AsReadOnly();

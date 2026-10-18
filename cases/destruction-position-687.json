@@ -1,0 +1,48 @@
+[
+  {
+    "id": "destruction-moving-fractional-tick",
+    "duration": 4,
+    "ships": [
+      {"id":"a","team":"red","eft":"[Rifter, a]\n200mm AutoCannon II, EMP S\n"},
+      {"id":"b","team":"red","eft":"[Rifter, b]\n"}
+    ],
+    "setup": "setup.place('b',[500,0,0],[100,0,0]);setup.setFractions('b',{shield:0,armor:0,hull:0.001});setup.lock('a','b');",
+    "commands": [
+      {"tick":1,"owner":"red","command":{"ship":"a","action":"activate","module":"high:0","target":"b","timeUs":500000}}
+    ],
+    "steps": [
+      {
+        "ticks": 1,
+        "expect": {
+          "deliveries": [{"kind":"turretShot","timeUs":500000,"targetId":"b","impact":[544.9481793948482,0,0],"miss":false}],
+          "destructions": [{"kind":"destroyed","timeUs":500000,"sourceId":null,"targetId":"b","module":null,"killerId":null,"pos":[544.9481793948482,0,0]}],
+          "entities": [{"id":"a"},{"id":"b","state":"destroyed","hp":[0,0,0],"pos":[581.1302664621624,0,0]}]
+        }
+      },
+      {"ticks":3,"expect":{"deliveries":[],"destructions":[],"entities":[{"id":"a"},{"id":"b","state":"destroyed","hp":[0,0,0]}]}}
+    ]
+  },
+  {
+    "id": "destruction-stationary-fractional-tick",
+    "duration": 4,
+    "ships": [
+      {"id":"a","team":"red","eft":"[Rifter, a]\n200mm AutoCannon II, EMP S\n"},
+      {"id":"b","team":"red","eft":"[Rifter, b]\n"}
+    ],
+    "setup": "setup.place('b',[500,0,0],[0,0,0]);setup.setFractions('b',{shield:0,armor:0,hull:0.001});setup.lock('a','b');",
+    "commands": [
+      {"tick":1,"owner":"red","command":{"ship":"a","action":"activate","module":"high:0","target":"b","timeUs":500000}}
+    ],
+    "steps": [
+      {
+        "ticks": 1,
+        "expect": {
+          "deliveries": [{"kind":"turretShot","timeUs":500000,"targetId":"b","impact":[500,0,0],"miss":false}],
+          "destructions": [{"kind":"destroyed","timeUs":500000,"sourceId":null,"targetId":"b","module":null,"killerId":null,"pos":[500,0,0]}],
+          "entities": [{"id":"a"},{"id":"b","state":"destroyed","hp":[0,0,0],"pos":[500,0,0]}]
+        }
+      },
+      {"ticks":3,"expect":{"deliveries":[],"destructions":[],"entities":[{"id":"a"},{"id":"b","state":"destroyed","hp":[0,0,0],"pos":[500,0,0]}]}}
+    ]
+  }
+]
