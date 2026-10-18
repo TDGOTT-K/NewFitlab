@@ -46,7 +46,10 @@ public sealed class EcmCombatTests
     [Fact]
     public void Lifecycle_cleanup_emits_one_raw_end_and_suppresses_the_old_paid_expiry()
     {
-        var session = CombatAdmission.Compile(Case.Input.Scenario(Shared.Data), replayProjection: true).Value!;
+        var input = Case.Input.Scenario(Shared.Data);
+        var ships = input.Ships.Select(s => s with { SessionFit = s.EcmFit, Modules = s.Modules.Select(m =>
+            m with { Ecm = new(100, 100, 100, 100, 0) }).ToArray() }).ToArray();
+        var session = CombatAdmission.Compile(input with { Ships = ships }, replayProjection: true).Value!;
         var sim = new Simulation(session.Simulation);
         sim.AdvanceTo(79000000);
         var entity = session.Definition.Module(0);
@@ -58,7 +61,6 @@ public sealed class EcmCombatTests
         var end = Assert.Single(sim.DrainEvents(), e => e.Code == (int)EveEvent.EffectEnded);
         Assert.Equal(79000001, end.TimeUs);
     }
-
     [Fact]
     public void ECM_ticks_allocate_zero_and_meet_tick_time_gate()
     {
