@@ -44,7 +44,7 @@ internal static class Motion
     private static bool Finite(Vec3 v) => double.IsFinite(v.X) && double.IsFinite(v.Y) && double.IsFinite(v.Z);
 }
 
-internal enum SpaceCommand { Thrust = 1, BaseAttribute, Position, Velocity, Dock }
+internal enum SpaceCommand { Thrust = 1, BaseAttribute, Position, Velocity, Dock, Anchor }
 
 /// <summary>Commands from trusted rules consuming admitted ships, slots and finite control values.
 /// Attribute updates sample a base slot, leaving all fitting bonuses to the compiled program.
@@ -76,6 +76,16 @@ public sealed class SpaceCommands
 
     internal void Dock(EntityId ship) =>
         producer.Send(EveModules.Id(EveModule.Space), new(ship, ship, EntityId.None, (int)SpaceCommand.Dock, 0, 0));
+
+    /// <summary>
+    /// End a live motion interval before a fitted mutation settles. Keep the mutation's source identity
+    /// so SourceThenProducer command ordering cannot move the attribute mutation ahead of this command.
+    /// This commits only the affected ship, using the still-published old fitted parameters; no control
+    /// or navigation intent changes and no station movement notification is emitted.
+    /// </summary>
+    internal static void AnchorBeforeChange(ModuleContext producer, EntityId source, EntityId ship) =>
+        producer.Send(EveModules.Id(EveModule.Space),
+            new(source, ship, EntityId.None, (int)SpaceCommand.Anchor, 0, 0));
 
     public void SetThrust(EntityId ship, Vec3 thrust) =>
         producer.Send(EveModules.Id(EveModule.Space),

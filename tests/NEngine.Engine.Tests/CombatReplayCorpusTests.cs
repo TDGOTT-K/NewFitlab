@@ -32,12 +32,14 @@ public sealed class CombatReplayCorpusTests
         using var sources = JsonDocument.Parse(File.ReadAllText(Path.Combine(Root,
             "tools/capture/combat/scenarios.json")));
         var sourceById = sources.RootElement.EnumerateArray().ToDictionary(s => s.GetProperty("id").GetString()!);
+        ReplayCorpus.ValidateAccounting(sourceById.Keys, ReplayCorpus.FixtureIds(Root));
         var covered = new HashSet<string>();
         var excluded = new HashSet<string>();
         var accounting = File.ReadAllText(Path.Combine(Root, "docs/ARCHITECTURE.md"));
         foreach (var fixture in Directory.GetFiles(Path.Combine(Root, "cases/combat"), "*.json")
             .Where(p => !p.EndsWith("combat-station-resupply.json", StringComparison.Ordinal))
-            .Select(CombatCase.Read).Where(c => c.SchemaVersion <= 16))
+            .Where(p => !ReplayCorpus.SeparateCases.ContainsKey(Path.GetFileNameWithoutExtension(p)))
+            .Select(CombatCase.Read))
         {
             if (ReplayCorpus.Exclusions.TryGetValue(fixture.Id, out var reason))
             {
@@ -121,9 +123,36 @@ public sealed class CombatReplayCorpusTests
         }
         Assert.Empty(covered.Intersect(excluded));
         Assert.Equal(ReplayCorpus.Exclusions.Keys.Order(), excluded.Order());
-        var originalIds = sourceById.Where(p => !p.Value.TryGetProperty("schemaVersion", out var version)
-            || version.GetInt32() <= 16).Select(p => p.Key);
-        Assert.Equal(originalIds.Except(excluded).Order(), covered.Order());
+        Assert.Equal(17, covered.Count); Assert.Equal(13, excluded.Count);
+        Assert.Equal(ReplayCorpus.Faithful.Order(), covered.Order());
+        foreach (var (id, reason) in ReplayCorpus.SeparateCases)
+        {
+            Assert.NotEmpty(reason);
+            Assert.Contains("| `" + id + "` | 独立：", accounting);
+        }
+    }
+
+    [Theory]
+    [InlineData("source"), InlineData("fixture"), InlineData("both")]
+    [InlineData("duplicate-source"), InlineData("duplicate-fixture")]
+    [InlineData("missing-source"), InlineData("missing-fixture")]
+    public void Accounting_rejects_unclassified_newer_schemas_and_nonunique_or_missing_ids(string change)
+    {
+        using var sources = JsonDocument.Parse(File.ReadAllText(Path.Combine(Root,
+            "tools/capture/combat/scenarios.json")));
+        var sourceIds = sources.RootElement.EnumerateArray().Select(s => s.GetProperty("id").GetString()!).ToArray();
+        var fixtureIds = ReplayCorpus.FixtureIds(Root);
+        ReplayCorpus.ValidateAccounting(sourceIds, fixtureIds);
+        using var future = JsonDocument.Parse("""{"id":"unclassified-future-case","schemaVersion":19}""");
+        var id = future.RootElement.GetProperty("id").GetString()!;
+        IEnumerable<string> changedSources = sourceIds, changedFixtures = fixtureIds;
+        if (change is "source" or "both") changedSources = sourceIds.Append(id);
+        if (change == "duplicate-source") changedSources = sourceIds.Append(sourceIds[0]);
+        if (change == "missing-source") changedSources = sourceIds.Skip(1);
+        if (change is "fixture" or "both") changedFixtures = fixtureIds.Append(id);
+        if (change == "duplicate-fixture") changedFixtures = fixtureIds.Append(fixtureIds[0]);
+        if (change == "missing-fixture") changedFixtures = fixtureIds.Skip(1);
+        Assert.Throws<InvalidDataException>(() => ReplayCorpus.ValidateAccounting(changedSources, changedFixtures));
     }
 
     private static void AssertOpening(CombatCase fixture, CombatReplaySession session)
