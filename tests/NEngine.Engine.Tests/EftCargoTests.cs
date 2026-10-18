@@ -1,3 +1,4 @@
+using System.Text.Json;
 using NEngine.Check;
 using NEngine.Dogma.Fit;
 using Xunit;
@@ -44,23 +45,28 @@ public sealed class EftCargoTests
         Assert.Equal(exported, Eft.Export(Shared.Data, again.Fit));
     }
 
-    [Theory]
-    [InlineData("Improved Drop Booster x1")]
-    [InlineData("Hobgoblin II x3\nEMP S x4")]
-    [InlineData("Firbolg I x2\nDamage Control II x1")]
-    [InlineData("[Cargo]\nHobgoblin II x3")]
-    [InlineData("[Cargo]\nFirbolg I x2")]
-    [InlineData("[Cargo]\nCybernetic Subprocessor - Basic x1")]
-    [InlineData("Standard Drop Booster\n\nHobgoblin II x3")]
-    public void CargoOnlyFitsRoundTripWithoutInstalledEntities(string lines)
+    public static IEnumerable<object?[]> ImportCases() => JsonSerializer.Deserialize<string?[][]>(File.ReadAllText(
+        Path.Combine(Path.GetFullPath("../../../../..", AppContext.BaseDirectory), "tests/fixtures/eft-import.json")))!;
+
+    [Theory, MemberData(nameof(ImportCases))]
+    public void CargoAndInstalledEntitiesRoundTrip(string lines, string hull, string? modulePath)
     {
-        var fit = Parse("[Ragnarok, cargo]\n" + lines).Fit!;
-        Assert.Empty(fit.Modules);
+        var parsed = Parse($"[{hull}, cargo]\n{lines}");
+        Assert.Empty(parsed.Errors);
+        var fit = parsed.Fit!;
+        Assert.Equal(modulePath is null ? [] : new[] { modulePath }, fit.Modules.Select(FitInput.Path));
         Assert.Empty(fit.Drones);
-        Assert.Empty(fit.Implants);
+        Assert.Equal(lines.Contains("Cybernetic Subprocessor - Basic\n") ? 1 : 0, fit.Implants.Count);
         Assert.Equal(lines.StartsWith("Standard", StringComparison.Ordinal) ? 1 : 0, fit.Boosters.Count);
         Assert.NotEmpty(fit.Cargo);
-        Assert.Equal(fit.Cargo, Parse(Eft.Export(Shared.Data, fit)).Fit!.Cargo);
+        Assert.DoesNotContain(FitCompiler.Compile(Shared.Data, fit).Issues, i => i.Severity == IssueSeverity.Error);
+        Assert.All(fit.Modules, m => Assert.Equal(lines.Contains("/offline", StringComparison.Ordinal)
+            ? ModuleState.Offline : ModuleState.Online, m.State));
+        var again = Parse(Eft.Export(Shared.Data, fit));
+        Assert.Empty(again.Errors);
+        Assert.Equal(fit.Modules, again.Fit!.Modules);
+        Assert.Equal(fit.Implants, again.Fit.Implants);
+        Assert.Equal(fit.Cargo, again.Fit.Cargo);
     }
 
     [Theory]
@@ -78,18 +84,6 @@ public sealed class EftCargoTests
     public void UnknownCargoNamesRemainLineErrors()
         => Assert.Contains(Parse("[Rifter, error]\n[Cargo]\nNo such cargo item x1").Errors,
             e => e == "line 3: unknown item 'No such cargo item'");
-
-    [Fact]
-    public void ExportKeepsModulePositionsOfflineStateChargesAndInstalledImplants()
-    {
-        var fit = Parse("[Rifter, layout]\n[Empty High slot]\n200mm AutoCannon II, EMP S /offline\n\n" +
-            "Cybernetic Subprocessor - Basic\n\n[Cargo]\nDamage Control II x2").Fit!;
-        var parsed = Parse(Eft.Export(Shared.Data, fit));
-        Assert.Empty(parsed.Errors);
-        Assert.Equal(fit.Modules, parsed.Fit!.Modules);
-        Assert.Equal(fit.Implants, parsed.Fit.Implants);
-        Assert.Equal(fit.Cargo, parsed.Fit.Cargo);
-    }
 
     [Theory]
     [InlineData("mut-webifier-min")]
