@@ -7,6 +7,7 @@ using static System.Reflection.BindingFlags;
 
 namespace NEngine.Engine.Tests;
 
+[Collection(typeof(ScriptTimingCollection))]
 public sealed class ParallelLockTests(ITestOutputHelper output)
 {
     [Fact]

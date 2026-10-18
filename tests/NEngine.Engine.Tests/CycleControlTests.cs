@@ -4,6 +4,7 @@ using Xunit;
 
 namespace NEngine.Engine.Tests;
 
+[Collection(typeof(ScriptTimingCollection))]
 public sealed class CycleControlTests
 {
     [Fact]
@@ -79,7 +80,6 @@ public sealed class CycleControlTests
         session.Apply("stop", 0, "red", [new("a", repeat ? "setAutoRepeat" : "deactivate", slot,
             TimeUs: 1, Enabled: repeat ? false : null)]);
         var pending = Module(Assert.Single(session.Step("request", 1).Frames));
-        var manualObservation = session.Observe("red");
         Assert.True(pending.Cycling);
         Assert.True(pending.Deactivating);
         Assert.Equal(initial.TargetId, pending.TargetId);
@@ -97,13 +97,11 @@ public sealed class CycleControlTests
         var action = repeat ? $"s.setAutoRepeat('{address}',false)" : $"s.deactivate('{address}')";
         var scripted = CombatReplaySession.Open(Shared.Data, input with { Scripts =
             Script("module.exports.loop=()=>{const s=Game.ships.A;" + action + ";};") });
-        scripted.Step("first", 0, 1, 30000);
-        var scriptedObservation = scripted.Observe("red");
-        scripted.Step("same", 1, session.Tick - 1, 30000);
+        scripted.Step("same", 0, session.Tick, 30000);
         var path = Path.Combine(Environment.GetEnvironmentVariable("NENGINE_DIAGNOSTICS_DIR") ?? Path.GetTempPath(),
             $"cycle-{Guid.NewGuid():N}");
-        File.WriteAllBytes(path + ".json", ReplayJson.Bytes(new { eft, slot, repeat, manualObservation,
-            scriptedObservation, manual = session.Frames(0, 1), scripted = scripted.Frames(0, 1) }));
+        File.WriteAllBytes(path + ".json", ReplayJson.Bytes(new { eft, slot, repeat,
+            manual = session.Frames(0, 1), scripted = scripted.Frames(0, 1) }));
         session.Export(path + "-manual.nfreplay.jsonl.gz"); scripted.Export(path + "-script.nfreplay.jsonl.gz");
         Assert.Equal(frames.Select(f => f.Hash), scripted.Frames(0, scripted.Tick).Frames.Select(f => f.Hash));
         Assert.Single(scripted.Frames(1, scripted.Tick).Records.SelectMany(r => r!.Commands));
