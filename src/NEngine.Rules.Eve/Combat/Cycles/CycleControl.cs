@@ -115,14 +115,26 @@ internal sealed class CycleControl(CombatDefinition definition, ISimulationModul
     public void Apply(in DeferredCommand command, ModuleContext context)
     {
         owner.Apply(command, context);
+        // Non-weapon owners receive a specific module; weapons receive a whole-ship removal.
+        if (command.Data.Subject != EntityId.None)
+        {
+            ReconcileRemoval(command.Data.Subject, context);
+            return;
+        }
         for (var m = 0; m < definition.Modules.Length; m++)
         {
             ref readonly var module = ref definition.Modules[m];
             if (module.IsDroneWeapon || EveModules.Id(ReplayControls.Owner(module.Kind)) != context.Id) continue;
-            var entity = definition.Module(m);
-            if (!CycleReadout.Read(context, module.Kind, entity).Active)
-                rows.Write(entity, rows.Read(entity) with { DesiredActive = false });
+            ReconcileRemoval(definition.Module(m), context);
         }
+    }
+
+    private void ReconcileRemoval(EntityId entity, ModuleContext context)
+    {
+        var module = fitted.Resolve(entity);
+        if (CycleReadout.Read(context, module.Kind, entity).Active) return;
+        // Lifecycle removal ends the cycle, unlike a user stop which retains its paid deadline.
+        rows.Write(entity, rows.Read(entity) with { DesiredActive = false, StartUs = -1, EndUs = -1 });
     }
 
     public void Settle(ModuleContext context) => owner.Settle(context);

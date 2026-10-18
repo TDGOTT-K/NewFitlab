@@ -118,6 +118,48 @@ public sealed class CycleControlTests
             foreach (var offset in new[] { -1, 0, 1 }) yield return [family[0], family[1], family[2], offset];
     }
 
+    [Theory, MemberData(nameof(Families))]
+    public void Docking_removes_paid_cycles_effects_and_deliveries_without_undock_resurrection(
+        string eft, string slot, bool stop)
+    {
+        var targeted = !eft.Contains("Armor Repairer II\n\n") && !eft.Contains("Small Shield Booster")
+            && !eft.Contains("Capacitor Booster");
+        foreach (var dockingShip in targeted ? new[] { "a", "c" } : new[] { "a" })
+        {
+            var input = Input(eft, slot, targeted);
+            var source = input.Ships[0];
+            if (!source.Fit.Modules.Any(m => m.ChargeTypeId is not null))
+                source = source with { Fit = source.Fit with { Modules = [.. source.Fit.Modules,
+                    new(NEngine.Dogma.Fit.Rack.High, 1, source.Fit.HullTypeId == 584 ? 499 : 2889,
+                        NEngine.Dogma.Fit.ModuleState.Online, source.Fit.HullTypeId == 584 ? 210 : 185)] } };
+            var session = CombatReplaySession.Open(Shared.Data, input with { Ships = [source, input.Ships[1]],
+                Stations = [new("station", 5000000)], Commands = [
+                    .. stop ? new ScenarioCommand[] { new(1, "red", new("a", "deactivate", slot, TimeUs: 1)) } : [],
+                    new(1, "red", new(dockingShip, "dock", Target: "station", TimeUs: 2)),
+                    new(12, "red", new(dockingShip, "undock"))] });
+            Assert.True(session.InitialFrame.Entities.Single(e => e.Id == "a")
+                .Modules.Single(m => m.Path == slot).Cycling);
+            var frames = session.Step("all", 0, 45, 30000).Frames;
+            foreach (var frame in frames)
+            {
+                var module = frame.Entities.Single(e => e.Id == "a").Modules.Single(m => m.Path == slot);
+                Assert.Equal("online", module.State); Assert.False(module.DesiredActive);
+                Assert.False(module.Cycling); Assert.False(module.Deactivating); Assert.Null(module.CycleStartUs);
+                Assert.Empty(frame.ActiveEffects);
+                Assert.Empty(frame.Entities.Single(e => e.Id == "c").Cur);
+            }
+            Assert.Equal("docked", frames[0].Entities.Single(e => e.Id == dockingShip).State);
+            Assert.Equal("alive", frames.Last().Entities.Single(e => e.Id == dockingShip).State);
+            var events = frames.SelectMany(f => f.Events).ToArray();
+            Assert.Contains(events, e => e.Kind == "deactivated" && e.TimeUs == 2 && e.Module == slot);
+            Assert.DoesNotContain(events, e => e.SourceId == "a" && e.Module == slot
+                && e.TimeUs > 2 && e.Kind is "activated" or "repair" or "effectStarted");
+            Assert.Equal(session.InitialFrame.Entities.Single(e => e.Id == "a").Hp![1],
+                frames.Last().Entities.Single(e => e.Id == "a").Hp![1]);
+            using var file = new ReplayTestFile(); session.Export(file.Path); file.Verify();
+        }
+    }
+
     [Theory, MemberData(nameof(Boundaries))]
     public void Stop_respects_the_exact_paid_cycle_boundary(string eft, string slot, bool repeat, int offset)
     {

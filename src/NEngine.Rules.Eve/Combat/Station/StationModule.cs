@@ -1,4 +1,5 @@
 using NEngine.Kernel.Runtime;
+using NEngine.Rules.Eve.Combat.Cycles;
 using NEngine.Rules.Eve.Combat.Space;
 
 namespace NEngine.Rules.Eve.Combat.Station;
@@ -92,6 +93,7 @@ internal sealed class StationModule(CombatDefinition definition) : ISimulationMo
             space.Dock(ship);
             context.Send(EveModules.Id(EveModule.Targeting), new(ship, ship, EntityId.None, 1, 0, 0));
             context.Send(EveModules.Id(EveModule.Turrets), new(ship, ship, EntityId.None, 1, 0, 0));
+            CycleLifecycle.Notify(definition, context, ship);
         }
         else if (kind == StationEvent.Undock)
             row = row with { Docked = false, SessionUntilUs = checked(context.TimeUs + SessionUs),

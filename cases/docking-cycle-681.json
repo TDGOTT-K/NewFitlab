@@ -1,0 +1,65 @@
+[
+  {
+    "id": "paid-armor-stop-then-dock-681",
+    "discovery": [],
+    "invalidOpen": [],
+    "input": {
+      "seed": 17,
+      "durationSeconds": 15,
+      "teams": [{"id":"red","name":"Red","color":"#f00"}],
+      "ships": [{
+        "id":"a","team":"red","name":"A",
+        "fit": {
+          "schemaVersion":"fit-eval-v1","hullTypeId":587,
+          "modules":[
+            {"rack":"low","index":0,"typeId":1183,"state":"online"},
+            {"rack":"high","index":0,"typeId":2889,"state":"online","chargeTypeId":185}
+          ],
+          "drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}
+        }
+      }],
+      "stations":[{"id":"station","serviceDurationUs":5000000,"chargeTypeId":185,"initialQuantity":10}],
+      "setup":"setup.setFractions('a',{armor:0.5});setup.setModuleState('a','low:0','active');",
+      "commands":[
+        {"tick":1,"owner":"red","command":{"ship":"a","action":"deactivate","module":"low:0","timeUs":1}},
+        {"tick":1,"owner":"red","command":{"ship":"a","action":"dock","target":"station","timeUs":2}},
+        {"tick":12,"owner":"red","command":{"ship":"a","action":"undock"}}
+      ]
+    },
+    "steps":[
+      {
+        "tool":"scenario.step",
+        "arguments":{"expectedRevision":0,"ticks":10,"budgetMs":30000},
+        "checks":{
+          "tick":10,"rejections":[],
+          "events/kind=docked/timeUs":2,"events/kind=deactivated/timeUs":2,
+          "frames/0/entities/0/state":"docked",
+          "frames/0/entities/0/modules/path=low:0/state":"online",
+          "frames/0/entities/0/modules/path=low:0/desiredActive":false,
+          "frames/0/entities/0/modules/path=low:0/cycling":false,
+          "frames/0/entities/0/modules/path=low:0/deactivating":false,
+          "frames/0/entities/0/modules/path=low:0/cycleStartUs":null,
+          "frames/0/entities/0/hp/1":281.25,
+          "frames/1/entities/0/modules/path=low:0/state":"online",
+          "frames/2/entities/0/modules/path=low:0/state":"online",
+          "frames/3/entities/0/modules/path=low:0/state":"online",
+          "frames/9/entities/0/modules/path=low:0/state":"online",
+          "frames/9/entities/0/hp/1":281.25
+        }
+      },
+      {
+        "tool":"scenario.step",
+        "arguments":{"expectedRevision":1,"ticks":5,"budgetMs":30000},
+        "checks":{
+          "tick":15,"rejections":[],"events/kind=undocked/timeUs":11000001,
+          "frames/4/entities/0/state":"alive","frames/4/entities/0/hp/1":281.25,
+          "frames/4/entities/0/modules/path=low:0/state":"online",
+          "frames/4/entities/0/modules/path=low:0/desiredActive":false,
+          "frames/4/entities/0/modules/path=low:0/cycling":false,
+          "frames/4/entities/0/modules/path=low:0/deactivating":false,
+          "frames/4/entities/0/modules/path=low:0/cycleStartUs":null
+        }
+      }
+    ]
+  }
+]

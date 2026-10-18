@@ -1,4 +1,5 @@
 using NEngine.Kernel.Runtime;
+using NEngine.Rules.Eve.Combat.Cycles;
 
 namespace NEngine.Rules.Eve.Combat;
 
@@ -15,14 +16,6 @@ internal static class Destruction
         context.Send(EveModules.Id(EveModule.Capacitor), data);
         if (!definition.ReplayProjection) return;
         if (definition.HasDrones) context.Send(EveModules.Id(EveModule.Drones), data);
-        for (var i = 0; i < definition.Modules.Length; i++)
-        {
-            var module = context.Api<Fitted.FittedApi>(EveModules.Id(EveModule.Fitted)).Resolve(definition.Module(i));
-            if (module.Kind is ModuleKind.Turret or ModuleKind.Missile || module.IsDroneWeapon) continue;
-            if (definition.Ship(module.Ship) != ship
-                && (!module.HasTarget || definition.Ship(module.Target) != ship)) continue;
-            context.Send(EveModules.Id(ReplayControls.Owner(module.Kind)),
-                data with { Subject = definition.Module(i), Code = ReplayControls.Death });
-        }
+        CycleLifecycle.Notify(definition, context, ship);
     }
 }
