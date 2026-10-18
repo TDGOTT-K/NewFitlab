@@ -1,5 +1,23 @@
 [
   {
+    "eft": "[Phobos, interdiction]\n\n\nWarp Disruption Field Generator II\n",
+    "path": "high:0",
+    "effect": 3380,
+    "setup": "setup.setModuleState('a','high:0','active');"
+  },
+  {
+    "eft": "[Phobos, focused disruption]\n\n\nWarp Disruption Field Generator II, Focused Warp Disruption Script\n",
+    "path": "high:0",
+    "effect": 3380,
+    "setup": "setup.setModuleState('a','high:0','active');"
+  },
+  {
+    "eft": "[Phobos, focused scrambling]\n\n\nWarp Disruption Field Generator II, Focused Warp Scrambling Script\n",
+    "path": "high:0",
+    "effect": 3380,
+    "setup": "setup.setModuleState('a','high:0','active');"
+  },
+  {
     "eft": "[Rifter, hull repair]\n\n\nSmall Remote Hull Repairer II\n",
     "path": "high:0",
     "effect": 6185,

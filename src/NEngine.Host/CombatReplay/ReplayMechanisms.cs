@@ -49,6 +49,9 @@ internal static class ReplayMechanisms
                 { supported = false; reason = "static self-reception has no runtime generator action"; }
                 if (effect.EffectId == 6063 && item.State >= ModuleState.Active)
                 { supported = false; reason = "receiver impedance is supported, not the Entosis runtime lifecycle"; }
+                // #664 changes static coverage only; keep the generator's existing combat exclusion.
+                if (effect.EffectId == 3380 && item.State >= ModuleState.Active)
+                { supported = false; reason = "own-hull projection is supported, not the interdiction runtime action"; }
                 if (category == EffectCoverageCategory.Runtime)
                     supported = Effects.ContainsKey(effect.EffectId)
                         || (effect.EffectId == 263 && !reference.IsDefault);

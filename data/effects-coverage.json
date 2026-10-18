@@ -29991,8 +29991,8 @@
     }
   ],
   "counts": {
-    "implemented": 2108,
-    "no static attribute effect": 100,
+    "implemented": 2109,
+    "no static attribute effect": 99,
     "unimplemented": 18
   },
   "effects": [
@@ -50276,6 +50276,23 @@
         91952,
         91953,
         91954
+      ]
+    },
+    {
+      "effectId": 3380,
+      "name": "warpDisruptSphere",
+      "category": "handler",
+      "status": "implemented",
+      "reason": "SDE3503375 warpDisruptSphere is Active, has no modifierInfo and binds source6/73/103; all eight published default group899 bearers 4248/28654/37608/37610/37611/37612/37613/85035 retain their existing fitting admission; frozen legacy53ac75391ce1673a2fb591e676a351d10ef51c26 EveFitting active dispatch appends EveInterdictionEmitter.Modifiers: final module554 -\u003E own hull552 PostPercent, stacking-eligible, and final module854 -\u003E own hull854 PostAssign, not stacking-eligible; automatic decision #664 adopts this applicable non-known-bad static adapter under ARCHITECTURE12.1(3), medium confidence, without requiring dual implementation; original source provenance is #662 / 6220160179 and the reproduced adapter blob is ae07c1a8859a1d381ad549032505c0e2405b6652; source inspection is not a fresh numeric capture or reference agreement claim; ordinary Active state gating supplies no3380 edges while offline/online; independent script3617 consumes script1227 and modifies module554 before hull application; scripts29003/45010 do not remove parent3380 or its assistance assignment; hull/skill3468/3345, script3648 and mounted-script4894 remain independent generic effects; source companions804/3601/3602/3615 and overload3002 are unchanged; coverage is only the parent static source/own-hull projection, not recipient support; bubble recipients and focused-script6848/6849 targets remain unimplemented runtime behavior; spatial qualification, payment, cycle, range and activation lifecycle are not implemented; no public API, admission, references, tolerances, comparison policy or gates are expanded",
+      "typeIds": [
+        4248,
+        28654,
+        37608,
+        37610,
+        37611,
+        37612,
+        37613,
+        85035
       ]
     },
     {
@@ -78711,23 +78728,6 @@
         27922,
         27924,
         34264
-      ]
-    },
-    {
-      "effectId": 3380,
-      "name": "warpDisruptSphere",
-      "category": "runtime",
-      "status": "no static attribute effect",
-      "reason": "warp disruption sphere is a spatial runtime action",
-      "typeIds": [
-        4248,
-        28654,
-        37608,
-        37610,
-        37611,
-        37612,
-        37613,
-        85035
       ]
     },
     {

@@ -30,6 +30,7 @@ public static class SpecialEffects
         [4928] = ReactiveArmorInitial,
         [6753] = TitanPhenomena.SelfReception,
         [EntosisLink.EffectId] = EntosisLink.Apply,
+        [InterdictionField.EffectId] = InterdictionField.Apply,
         [17] = MiningDroneYield,
         // Skills that boost what requires them. The skill's bonus attribute is already multiplied by skillLevel
         // through its own modifierInfo, so it is used as is.
