@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using NEngine.Kernel.Runtime;
-using NEngine.Rules.Eve.Combat.Space;
 
 namespace NEngine.Rules.Eve.Combat.Defense;
 
@@ -69,7 +68,6 @@ internal sealed partial class DefenseModule
             var destroyed = context.Emit((int)EveEvent.ShipDestroyed, EntityId.None, target, EntityId.None, 0);
             if (definition.ReplayProjection)
             {
-                var space = context.Api<SpaceApi>(EveModules.Id(EveModule.Space));
                 ProjectionFacts.Position(context, EntityId.None, target, EntityId.None,
                     destroyed, space.Read(target).Position, 2);
             }
