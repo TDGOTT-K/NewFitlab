@@ -31,8 +31,7 @@ public static partial class StaticEffectCoverage {
             return EffectCoverageStatus.Implemented;
         if (category == EffectCoverageCategory.Marker) return EffectCoverageStatus.NoStaticAttributeEffect;
         if (category == EffectCoverageCategory.Gap) return EffectCoverageStatus.Unimplemented;
-        // #188: all 11 SDE bearers audited; all eight published variants and three scripts
-        // have real paired source captures. Script/skill/rig/implant writes are independent effects.
+        // #188: all 11 bearers audited; real published/script pairs; independent script/skill/rig/implant writes.
         if (effect.EffectId == 6427)
         {
             reason = "SDE 3503375 remoteSensorBoostFalloff binds fitted source 6/73/54/2044; "
@@ -75,6 +74,7 @@ public static partial class StaticEffectCoverage {
                 + "remain unimplemented C7, with no static source write or admission expansion";
             return EffectCoverageStatus.NoStaticAttributeEffect;
         }
+        if (effect.EffectId == 6222) return StructureScrambleStaticCoverage(out reason);
         if (effect.EffectId == 6422) return SensorDampStaticCoverage(out reason);
         if (effect.EffectId == 6423) return GuidanceDisruptorStaticCoverage(out reason);
         if (effect.EffectId == 6424) return TrackingDisruptorStaticCoverage(out reason);
