@@ -58,7 +58,7 @@ public sealed class StaticEffectCoverageTests
     [InlineData(10, EffectCoverageStatus.NoStaticAttributeEffect)]
     [InlineData(34, EffectCoverageStatus.NoStaticAttributeEffect)]
     [InlineData(6201, EffectCoverageStatus.NoStaticAttributeEffect)] // Existing explicit static exclusion.
-    [InlineData(6848, EffectCoverageStatus.Unimplemented)] // Runtime label hides attribute modifiers.
+    [InlineData(6848, EffectCoverageStatus.NoStaticAttributeEffect)] // #662 source/recipient attribution only.
     [InlineData(6719, EffectCoverageStatus.Unimplemented)] // PANIC includes source/recipient bonuses.
     [InlineData(6732, EffectCoverageStatus.Unimplemented)]
     [InlineData(6753, EffectCoverageStatus.Unimplemented)]
