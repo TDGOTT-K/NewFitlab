@@ -13,4 +13,11 @@ internal readonly record struct ScriptTick(
     internal bool WatchdogExpired { get; init; }
     internal double WatchdogLimitMs { get; init; }
     internal double? WatchdogInterruptMs { get; init; }
+    internal ScriptExecutionDiagnostics Execution { get; init; }
 }
+
+// Raw observations only: an interrupted exception is not proof of a heap limit or host contention.
+internal readonly record struct ScriptExecutionDiagnostics(
+    long StartedAt, long EndedAt, long DeadlineAt, long CheckedAt, long InterruptedAt,
+    double Speed, bool ResourceLimited, string? ExceptionType, bool? ExceptionFatal,
+    long? ExceptionAt, string? ExceptionPhase);

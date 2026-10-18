@@ -25,7 +25,7 @@ internal sealed class ScenarioStdioClient : IAsyncDisposable
         }
     }
 
-    internal ScenarioStdioClient(FittingRpcServer? host = null)
+    internal ScenarioStdioClient(FittingRpcServer? host = null, string? diagnosticsDirectory = null)
     {
         if (host is not null)
         {
@@ -43,7 +43,15 @@ internal sealed class ScenarioStdioClient : IAsyncDisposable
         };
         start.ArgumentList.Add(Path.Combine(Root, "src/NEngine.Cli/bin/Release/net10.0/NEngine.Cli.dll"));
         start.ArgumentList.Add("serve"); start.ArgumentList.Add("--stdio");
+        ConfigureDiagnostics(start, diagnosticsDirectory);
         process = Process.Start(start)!; input = process.StandardInput;
+    }
+
+    internal static void ConfigureDiagnostics(ProcessStartInfo start, string? directory)
+    {
+        if (directory is null) return;
+        start.Environment["NENGINE_BENCHMARK_DIAGNOSTICS"] = "1";
+        start.Environment["NENGINE_DIAGNOSTICS_DIR"] = directory;
     }
 
     internal async Task<int> Send(string method, object parameters)

@@ -176,6 +176,7 @@ public sealed partial class CombatReplaySession
             busy = true; Volatile.Write(ref canceled, 0);
             from = frames.Count; acceptedRevision = ++revision;
         }
+        using var diagnostics = ScenarioScriptDiagnostics.Create(SessionId, opId, MeasureTick is not null);
         var clock = Stopwatch.StartNew();
         var stop = (string?)null;
         var activeReplacements = Array.Empty<KeyValuePair<string, ScenarioScript>>();
@@ -242,10 +243,12 @@ public sealed partial class CombatReplaySession
                     exhausted = recordBytes >= RuleSet.RecordBudgetBytes;
                 }
                 MeasureTick?.Invoke(new(runMs, publishMs), kernelMs);
-                if (exhausted) { stop = "RECORD_BUDGET"; break; }
-                if (Volatile.Read(ref canceled) != 0 || cancellationToken.IsCancellationRequested)
-                { stop = "CANCELED"; break; }
-                if (clock.ElapsedMilliseconds >= budgetMs) { stop = "BUDGET"; break; }
+                if (exhausted) stop = "RECORD_BUDGET";
+                else if (Volatile.Read(ref canceled) != 0 || cancellationToken.IsCancellationRequested)
+                    stop = "CANCELED";
+                else if (clock.ElapsedMilliseconds >= budgetMs) stop = "BUDGET";
+                diagnostics?.Capture(tick, scripts.DiagnosticOwnerIds, scripts.LastTicks);
+                if (stop is not null) break;
             }
             lock (gate)
             {

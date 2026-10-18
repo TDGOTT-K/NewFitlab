@@ -17,8 +17,11 @@ public sealed partial class ScenarioScriptTests
     public async Task Source_admission_preserves_owner_limit_and_ship_names_atomically(
         int initial, bool useMcp, bool forceTimeout)
     {
-        await using var stdio = useMcp ? null : new ScenarioStdioClient();
-        await using var mcp = useMcp ? new McpStdioClient() : null;
+        var diagnosticsDirectory = Path.Combine(Environment.GetEnvironmentVariable("NENGINE_DIAGNOSTICS_DIR")
+            ?? Path.Combine(ScenarioStdioClient.Root, "artifacts/diagnostics"),
+            "source-admission-" + Guid.NewGuid().ToString("N"));
+        await using var stdio = useMcp ? null : new ScenarioStdioClient(diagnosticsDirectory: diagnosticsDirectory);
+        await using var mcp = useMcp ? new McpStdioClient(diagnosticsDirectory) : null;
         if (mcp is not null) await mcp.Query("initialize", new { protocolVersion = "2025-06-18",
             capabilities = new { }, clientInfo = new { name = "source-admission", version = "1" } });
         async Task<JsonNode> Call(string method, object args)
@@ -60,8 +63,12 @@ public sealed partial class ScenarioScriptTests
         // Check every tick once, including initial scripts: no retry or increased execution allowance.
         async Task<JsonNode> Step(bool replaced = false)
         {
+            var opId = Guid.NewGuid().ToString();
             var step = Result(await Call("scenario.step", new
-                { sessionId = id, opId = Guid.NewGuid(), expectedRevision = revision++, budgetMs = 30000 }));
+                { sessionId = id, opId, expectedRevision = revision++, budgetMs = 30000 }));
+            var path = Path.Combine(diagnosticsDirectory, $"scenario-script-{id}-{opId}.json");
+            var rawDiagnostics = File.Exists(path) ? File.ReadAllText(path) : $"diagnostics unavailable: {path}";
+            Assert.True(File.Exists(path), rawDiagnostics);
             var record = Assert.Single(step["records"]!.AsArray())!;
             var diagnostics = record["scripts"]!.AsArray();
             Assert.Equal(teams.Take(replaced ? 10 : initial).Select(t => t.Id),
@@ -71,7 +78,7 @@ public sealed partial class ScenarioScriptTests
             {
                 var owner = script!["owner"]!.GetValue<string>(); var observed = await Observe(owner);
                 var details = $"initial={initial}, MCP={useMcp}, forced={forceTimeout}; "
-                    + $"observation={observed}; step={step}";
+                    + $"observation={observed}; step={step}; rawDiagnostics={rawDiagnostics}";
                 var ownShips = ships.Where(s => s.Team == owner).OrderBy(s => s.Id).ToArray();
                 Same(Node(ownShips.Select(s => new { s.Id, s.Name })), Node(observed["observation"]!["ships"]!
                     .AsArray().Where(s => s!["owner"]!.GetValue<string>() == owner)

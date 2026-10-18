@@ -16,6 +16,7 @@ internal sealed class ScenarioScripts(ScenarioInput input, ReplayProjection proj
     private IReadOnlyDictionary<string, ScriptSnapshot> observations =
         new Dictionary<string, ScriptSnapshot>(StringComparer.Ordinal);
     internal ScriptTick[] LastTicks { get; private set; } = [];
+    internal string[] DiagnosticOwnerIds => owners.Keys.Order(StringComparer.Ordinal).ToArray();
 
     internal static IReadOnlyDictionary<string, IReadOnlyDictionary<string, string>> Bundles(ScenarioInput input)
     {

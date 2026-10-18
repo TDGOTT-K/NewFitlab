@@ -64,6 +64,13 @@ public sealed class ScriptOwnerTests
         Assert.Equal(30, tick.WatchdogLimitMs);
         Assert.NotNull(tick.WatchdogInterruptMs);
         Assert.InRange(tick.WatchdogInterruptMs.Value, 0, tick.WallMs);
+        var raw = tick.Execution;
+        Assert.Equal(System.Diagnostics.Stopwatch.GetElapsedTime(raw.StartedAt, raw.EndedAt).TotalMilliseconds,
+            tick.WallMs);
+        Assert.True(raw.CheckedAt >= raw.DeadlineAt);
+        Assert.InRange(raw.InterruptedAt, raw.StartedAt, raw.EndedAt);
+        Assert.Equal("Microsoft.ClearScript.ScriptInterruptedException", raw.ExceptionType);
+        Assert.True(raw.ResourceLimited);
     }
 
     [Fact]
