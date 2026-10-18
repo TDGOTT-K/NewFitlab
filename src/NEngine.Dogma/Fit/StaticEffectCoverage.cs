@@ -58,8 +58,7 @@ public static partial class StaticEffectCoverage {
         if (effect.EffectId is 1022 or 1023) return ClassifyStarbaseAnchoring(out reason);
         if (effect.EffectId == 1738) return ClassifyHacking(out reason);
         if (effect.EffectId == 2481) return WarpStructureStaticCoverage(out reason);
-        if (effect.EffectId == 5934) // #170 decision6072106214: retain five recipient rules for C7, not source fitting.
-        {
+        if (effect.EffectId == 5934) { // #170 /6072106214: five recipient rules are C7, not source fitting.
             reason = "SDE 3503375 warpScrambleBlockMWDWithNPCEffect has five recipient rules: "
                 + "targetID 105 -> 104 ModAdd, skill3454 1350 -> 1349 ModAdd, 1470 -> 1470 PostAssignment "
                 + "and EffectStopper 6441/6442; complete 30-bearer audit retains 28 published default "
@@ -79,6 +78,7 @@ public static partial class StaticEffectCoverage {
         if (effect.EffectId == 6423) return GuidanceDisruptorStaticCoverage(out reason);
         if (effect.EffectId == 6424) return TrackingDisruptorStaticCoverage(out reason);
         if (effect.EffectId == 6425) return TargetPainterStaticCoverage(out reason);
+        if (effect.EffectId is 6848 or 6849) return FocusedWarpScriptStaticCoverage(out reason);
         foreach (var modifier in data.Modifiers(effect))
         {
             if (modifier.Func == ModifierFunc.EffectStopper) continue;
