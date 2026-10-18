@@ -115,7 +115,11 @@ public static class EffectCoverage
             + "post-firing 30 s immobility and 300 s dock/tether/cloak/jump restrictions are runtime "
             + "and are not implemented; static fitting does not apply self speed/warp changes",
         6439 or 6440 or 6441 or 6442 => "fighter movement abilities require an independent runtime entity",
-        6476 or 6477 or 6478 or 6479 or 6481 or 6482 or 6513 or 6714
+        6476 => "area web changes recipient velocity, not fitted source or own-hull attributes; "
+            + "source speed20 and duration2280 remain independent; recipient/runtime behavior is unimplemented",
+        6477 => "area neut drains recipient capacitor, not fitted source or own-hull attributes; "
+            + "source amount97 remains independent; recipient/runtime behavior is unimplemented",
+        6478 or 6479 or 6481 or 6482 or 6513 or 6714
             => "area electronic warfare is applied to combat targets at runtime",
         // SDE 3503375 type 42522 describes PANIC bonuses on the source hull and fleet recipients.
         // No modifierInfo or reference adapter establishes a separate local transformation.
