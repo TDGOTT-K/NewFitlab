@@ -33,7 +33,7 @@ try {
         !$result.failure_type -or !$result.workload_exited -or !$waiting.HasExited -or
         !$result.cleanup.Count -or $result.samples.Count -or
         @($result.cleanup | Where-Object { !$_.owned_handle_exited }).Count) {
-      throw 'Initialization failure lost error details or left the owned workload running.'
+      throw 'Initialization failure must retain error/cleanup and stop before starting an observer.'
     }
   }
   $normal = Start-TestWorkload 5 7

@@ -64,7 +64,8 @@ if ($PSCmdlet.ParameterSetName -eq 'Owned') {
     $workloadIdentity.creation_utc = $WorkloadProcess.StartTime.ToUniversalTime().ToString('O')
     $ageAtAttach = ([DateTime]::UtcNow - $WorkloadProcess.StartTime.ToUniversalTime()).TotalSeconds
     $executionBudget = $TimeoutSeconds - $ageAtAttach
-    New-Item -ItemType Directory -Force -Path $OutputDirectory | Out-Null
+    $directory = New-Item -ItemType Directory -Force -Path $OutputDirectory
+    if (!$directory.PSIsContainer) { throw 'OutputDirectory resolves to an existing non-directory.' }
     while ($true) {
       # This thread performs no CIM/process enumeration and never waits for the collector to complete.
       if ($WorkloadProcess.HasExited) { $reason = 'workload_completed'; break }
