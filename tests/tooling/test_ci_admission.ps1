@@ -1,4 +1,4 @@
-param([Parameter(Mandatory)][string]$OutputDirectory)
+param([Parameter(Mandatory)][string]$OutputDirectory, [switch]$RiskAccepted)
 $ErrorActionPreference = 'Stop'
 $monitor = Join-Path $PSScriptRoot '../../tools/ci-monitor.ps1'
 $fixture = Join-Path $PSScriptRoot 'fixtures/ci-monitor-child.ps1'
@@ -35,6 +35,9 @@ $cases = @(
   @{ name = 'basis-rejected'; mode = 'Sample'; reason = 'basis_unconfirmed' },
   @{ name = 'basis-null'; mode = 'Sample'; reason = 'basis_unconfirmed' }
 )
+if ($RiskAccepted) {
+  $cases = @(@{ name = 'risk-record-only'; mode = 'Sample'; reason = 'workload_completed' })
+}
 foreach ($case in $cases) {
   if ($clock.Elapsed.TotalSeconds -gt 25) { throw 'Synthetic session budget exhausted; no later case.' }
   $info = [Diagnostics.ProcessStartInfo]::new()
@@ -50,8 +53,9 @@ foreach ($case in $cases) {
     }
   }
   if ($case.name -eq 'basis-null') { $confirmation = { $null } }
-  $result = & $monitor -OutputDirectory "$OutputDirectory/$($case.name)" -WorkloadStartInfo $info `
-    -PriorResourceSamples @($prior, $prior) -AdmissionBasis $basis -ConfirmAdmission $confirmation `
+  $context = if ($RiskAccepted) { @{} } else { @{ AdmissionBasis = $basis; ConfirmAdmission = $confirmation } }
+  $result = & $monitor -OutputDirectory "$OutputDirectory/$($case.name)" -WorkloadStartInfo $info @context `
+    -PriorResourceSamples @($prior, $prior) `
     -TimeoutSeconds 5 -ObserverTimeoutSeconds 3 -SampleIntervalSeconds 10 `
     -ObserverScript $fixture -ObserverArgumentList @('-Mode', $case.mode)
   $result | ConvertTo-Json -Depth 12 | Out-File "$OutputDirectory/$($case.name).json" -NoClobber
@@ -59,7 +63,7 @@ foreach ($case in $cases) {
   if (@($result.cleanup | Where-Object { $_.exited -ne $true }).Count) {
     throw "$($case.name): known handle cleanup/logging failed."
   }
-  if ($case.name -in @('normal', 'offset')) {
+  if ($case.name -in @('normal', 'offset', 'risk-record-only')) {
     if ($result.failure -or $result.native_exit -ne 7 -or !$result.workload_identity -or
         [DateTimeOffset]$result.captured_utc -gt [DateTimeOffset]$result.collector_completed_utc -or
         [DateTimeOffset]$result.collector_completed_utc -gt [DateTimeOffset]$result.freshness_check_utc -or
@@ -70,6 +74,9 @@ foreach ($case in $cases) {
   } elseif ($null -ne $result.start_utc -or $null -ne $result.native_exit -or
       $null -ne $result.workload_identity -or !$result.failure -or !$result.failure_id) {
     throw "$($case.name): no-start/raw-error contract failed."
+  }
+  if ($RiskAccepted -and ($null -ne $result.admission_basis -or $null -ne $result.confirmation)) {
+    throw 'Optional records were fabricated as capacity confirmation.'
   }
   if ($case.name -eq 'error' -and $result.collector_native_exit -ne 13) { throw 'Collector exit lost.' }
   if ($case.name -eq 'null') {

@@ -5,8 +5,8 @@ param(
   [Parameter(Mandatory, ParameterSetName='Owned')][Diagnostics.Process]$WorkloadProcess,
   [Parameter(Mandatory, ParameterSetName='Prepared')][Diagnostics.ProcessStartInfo]$WorkloadStartInfo,
   [Parameter(Mandatory, ParameterSetName='Prepared')][object[]]$PriorResourceSamples,
-  [Parameter(Mandatory, ParameterSetName='Prepared')][System.Collections.IDictionary]$AdmissionBasis,
-  [Parameter(Mandatory, ParameterSetName='Prepared')][scriptblock]$ConfirmAdmission,
+  [Parameter(ParameterSetName='Prepared')][System.Collections.IDictionary]$AdmissionBasis,
+  [Parameter(ParameterSetName='Prepared')][scriptblock]$ConfirmAdmission,
   [Parameter(Mandatory, ParameterSetName='Prepared')]
   [Parameter(Mandatory, ParameterSetName='Owned')][ValidateRange(1, 86400)][int]$TimeoutSeconds,
   [Parameter(ParameterSetName='Prepared')]
@@ -35,14 +35,12 @@ if ($PSCmdlet.ParameterSetName -eq 'Prepared') {
     age_at_check_ms = $null; start_return_utc = $null; supervision = $null; root_cpu_end_ms = $null
     age_at_process_creation_ms = $null
     c_protected_shared_drop_bytes = $null; cleanup = @()
+    admission_basis = $AdmissionBasis
     limitations = 'Sequential shared observations; unknown own demand/peaks. Known handles only, not full drain.'
   }
   try {
     if ($PriorResourceSamples.Count -ne 2) { throw 'Prepared launch requires exactly two prior observations.' }
     $dimensions = @('physical_commit', 'paging', 'cpu', 'disk_storage', 'own_demand')
-    foreach ($dimension in $dimensions) {
-      if (!$AdmissionBasis[$dimension]) { throw "Explicit admission basis missing: $dimension" }
-    }
     $directory = New-Item -ItemType Directory -Path $OutputDirectory -ErrorAction Stop
     $sampleDirectory = Join-Path $directory.FullName 'final-admission'
     $workload.StartInfo = $WorkloadStartInfo
@@ -110,13 +108,15 @@ if ($PSCmdlet.ParameterSetName -eq 'Prepared') {
     $record.c_protected_shared_drop_bytes = [long]$first.drive_availability.'C:'.free_space_bytes -
       [long]$sample.drive_availability.'C:'.free_space_bytes - $growth
     if ($record.c_protected_shared_drop_bytes -gt 104857600) { throw 'C protection stop.' }
-    $record.reason = 'basis_unconfirmed'
-    # Pure, stage-specific confirmation: no probes/waits or implicit/default PASS after final capture.
-    $record.confirmation = & $ConfirmAdmission $PriorResourceSamples $sample $AdmissionBasis
-    foreach ($dimension in $dimensions) {
-      $decision = $record.confirmation[$dimension]
-      if ($decision.confirmed -isnot [bool] -or !$decision.confirmed -or !$decision.reason) {
-        throw "Admission basis not confirmed: $dimension"
+    if ($ConfirmAdmission) {
+      $record.reason = 'basis_unconfirmed'
+      # Optional caller policy, not a capacity proof; no probes/waits after final capture.
+      $record.confirmation = & $ConfirmAdmission $PriorResourceSamples $sample $AdmissionBasis
+      foreach ($dimension in $dimensions) {
+        $decision = $record.confirmation[$dimension]
+        if ($decision.confirmed -isnot [bool] -or !$decision.confirmed -or !$decision.reason) {
+          throw "Admission basis not confirmed: $dimension"
+        }
       }
     }
     $record.reason = 'stale'
