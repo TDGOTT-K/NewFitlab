@@ -218,9 +218,10 @@ if ($PSCmdlet.ParameterSetName -eq 'Owned') {
   }
 
   function Close-Observer($UnavailableReason) {
-    if (!$observer.HasExited) { Stop-OwnedHandle $observer }
+    $activeSample.interrupted = !$observer.HasExited
+    if ($activeSample.interrupted) { Stop-OwnedHandle $observer }
     $activeSample.native_exit = if ($observer.HasExited) { $observer.ExitCode } else { $null }
-    $activeSample.unavailable_reason = $UnavailableReason
+    $activeSample.unavailable_reason = if ($activeSample.interrupted) { $UnavailableReason } else { $null }
     foreach ($stream in $streams) {
       try {
         if (!$stream.task.Wait(250)) { $activeSample.log_error = 'Log copy incomplete at bounded close.' }
@@ -243,17 +244,14 @@ if ($PSCmdlet.ParameterSetName -eq 'Owned') {
     if (!$directory.PSIsContainer) { throw 'OutputDirectory resolves to an existing non-directory.' }
     while ($true) {
       # This thread performs no CIM/process enumeration and never waits for the collector to complete.
-      if ($WorkloadProcess.HasExited) { $reason = 'workload_completed'; break }
-      if ($OverallClock -and $OverallClock.Elapsed.TotalSeconds -ge $OverallTimeoutSeconds) {
-        $reason = 'overall_timeout'; break
-      }
-      if ($clock.Elapsed.TotalSeconds -ge $executionBudget) { $reason = 'workload_timeout'; break }
+      # Consume natural observer results before root success; a stopped in-flight observer stays unknown.
+      $rootExited = $WorkloadProcess.HasExited
       if ($observer) {
-        if ($observer.HasExited) {
-          $observerExit = $observer.ExitCode
-          Close-Observer $null
+        if ($observer.HasExited -or $rootExited) {
+          Close-Observer 'Interrupted by workload_completed; resource values unknown.'
           $observer = $null
-          if ($observerExit -ne 0) {
+          if ($activeSample.interrupted) { $reason = 'workload_completed'; break }
+          if ($activeSample.native_exit -ne 0) {
             $activeSample.unavailable_reason = 'Observer native failure; no resource sample accepted.'
             $reason = 'observer_failed'; break
           }
@@ -310,11 +308,16 @@ if ($PSCmdlet.ParameterSetName -eq 'Owned') {
           }
           $activeSample.resource = $sample
           $nextSample = $clock.Elapsed.TotalSeconds + $SampleIntervalSeconds
-        } elseif ($clock.Elapsed.TotalSeconds - $observerStarted -ge $ObserverTimeoutSeconds) {
-          Close-Observer 'Observer timeout; resource values unknown.'
-          $observer = $null
-          $reason = 'observer_timeout'; break
         }
+      }
+      if ($rootExited) { $reason = 'workload_completed'; break }
+      if ($OverallClock -and $OverallClock.Elapsed.TotalSeconds -ge $OverallTimeoutSeconds) {
+        $reason = 'overall_timeout'; break
+      }
+      if ($clock.Elapsed.TotalSeconds -ge $executionBudget) { $reason = 'workload_timeout'; break }
+      if ($observer -and $clock.Elapsed.TotalSeconds - $observerStarted -ge $ObserverTimeoutSeconds) {
+        Close-Observer 'Observer timeout; resource values unknown.'
+        $observer = $null; $reason = 'observer_timeout'; break
       }
       if (!$observer -and $clock.Elapsed.TotalSeconds -ge $nextSample) {
         $sampleDirectory = Join-Path $OutputDirectory ('sample-{0}' -f ($samples.Count + 1))

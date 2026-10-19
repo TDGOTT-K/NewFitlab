@@ -5,10 +5,19 @@ param(
   [switch]$SkipProcessInventory,
   [int]$DelaySeconds = 0,
   [int]$NativeExit = 0,
-  [switch]$WriteMarkers
+  [switch]$WriteMarkers,
+  [string]$WaitForPath,
+  [switch]$FailDuringObservation
 )
 
 if ($Mode -eq 'Workload') {
+  if ($WaitForPath) {
+    $wait = [Diagnostics.Stopwatch]::StartNew()
+    while (!(Test-Path -LiteralPath $WaitForPath) -and $wait.Elapsed.TotalSeconds -lt 3) {
+      Start-Sleep -Milliseconds 10
+    }
+    if (!(Test-Path -LiteralPath $WaitForPath)) { exit 19 }
+  }
   if ($WriteMarkers) {
     Write-Output "synthetic stdout $env:CI_SERIAL_FIXTURE"
     [Console]::Error.WriteLine('synthetic stderr')
@@ -19,6 +28,10 @@ if ($Mode -eq 'Stall') { Start-Sleep -Seconds 20; exit 0 }
 if ($Mode -eq 'Error') { Write-Error 'Synthetic collector native failure.'; exit 13 }
 # Synthetic payload only. Never collect CIM, foreign identities or real resource values.
 New-Item -ItemType Directory -Path $OutputDirectory | Out-Null
+if ($FailDuringObservation -and (Split-Path $OutputDirectory -Leaf) -like 'sample-*') {
+  Write-Error 'Synthetic naturally completed observer failure.'; exit 13
+}
+if ($DelaySeconds) { Start-Sleep -Seconds $DelaySeconds }
 $io = @('C:', 'D:' | ForEach-Object {
   [ordered]@{
     Name = $_; PercentDiskTime = 0; PercentIdleTime = 100; CurrentDiskQueueLength = 0
