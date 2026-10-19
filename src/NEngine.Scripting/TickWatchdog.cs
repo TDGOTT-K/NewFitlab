@@ -12,6 +12,8 @@ internal sealed class TickWatchdog : IDisposable
     private bool _expired;
     private bool _stopped;
     internal long InterruptedAt { get; private set; }
+    internal long DeadlineAt { get; private set; }
+    internal long CheckedAt { get; private set; }
 
     internal TickWatchdog(Action terminate)
     {
@@ -26,7 +28,8 @@ internal sealed class TickWatchdog : IDisposable
         {
             _expired = false;
             InterruptedAt = 0;
-            _deadline = started + (long)(wallLimitMs * Stopwatch.Frequency / 1000);
+            CheckedAt = 0;
+            _deadline = DeadlineAt = started + (long)(wallLimitMs * Stopwatch.Frequency / 1000);
             Monitor.Pulse(_gate);
         }
     }
@@ -36,7 +39,8 @@ internal sealed class TickWatchdog : IDisposable
         lock (_gate)
         {
             // Completion and termination share the lock: no callback can leak into the next tick.
-            var expired = _expired || Stopwatch.GetTimestamp() >= _deadline;
+            CheckedAt = Stopwatch.GetTimestamp();
+            var expired = _expired || CheckedAt >= _deadline;
             _deadline = 0;
             Monitor.Pulse(_gate);
             return expired;

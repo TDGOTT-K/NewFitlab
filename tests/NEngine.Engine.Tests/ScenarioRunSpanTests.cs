@@ -1,0 +1,121 @@
+using System.Reflection;
+using NEngine.Host;
+using NEngine.Host.CombatReplay;
+using NEngine.Scripting;
+using Xunit;
+
+namespace NEngine.Engine.Tests;
+
+[Collection(typeof(ScriptTimingCollection))]
+public sealed class ScenarioRunSpanTests
+{
+    // Host internals stay private; its formatters are also linked into this test assembly.
+    private static T Read<T>(object value, string name) => (T)value.GetType()
+        .GetProperty(name, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)!.GetValue(value)!;
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task RunCaptureKeepsOrdinalOwnerSlotsAndNestedAbsoluteSpans(bool enabled)
+    {
+        var prior = Environment.GetEnvironmentVariable("NENGINE_BENCHMARK_DIAGNOSTICS");
+        Environment.SetEnvironmentVariable("NENGINE_BENCHMARK_DIAGNOSTICS", enabled ? "1" : null);
+        try
+        {
+            var teams = new[] { new ScenarioTeam("z", "Z", "#444"), new ScenarioTeam("a", "A", "#444") };
+            var fit = CombatReplaySessionTests.Fit("[Rifter, spans]\n");
+            IReadOnlyDictionary<string, string> bundle = new Dictionary<string, string>
+                { ["main.js"] = "module.exports.loop=()=>{};" };
+            var session = CombatReplaySession.Open(Shared.Data, new(17, 1, teams,
+                teams.Select(t => new ScenarioShip(t.Id, t.Id, t.Id, fit)).ToArray(),
+                Scripts: teams.ToDictionary(t => t.Id, _ => bundle)));
+            try
+            {
+                session.Step("spans", 0, budgetMs: 30000);
+                var raw = Read<object?>(session, "ScriptRunMeasurements");
+                if (!enabled) { Assert.Null(raw); return; }
+                Assert.NotNull(raw);
+                var phases = new[] { "RunEnteredAt", "SnapshotDoneAt", "ParallelEnteredAt",
+                    "ParallelJoinedAt", "ResultsDoneAt" }.Select(n => Read<long>(raw, n)).ToArray();
+                Assert.Equal(phases.Order(), phases);
+                var owners = Read<Array>(raw, "Owners");
+                var results = Read<ScriptTick[]>(session, "ScriptMeasurements");
+                Assert.Equal(2, owners.Length);
+                for (var i = 0; i < owners.Length; i++)
+                {
+                    var owner = owners.GetValue(i)!;
+                    Assert.Equal(i == 0 ? "a" : "z", Read<string>(owner, "Owner"));
+                    var call = Assert.IsType<ScriptRuntimeCallDiagnostics>(results[i].RuntimeCall);
+                    Assert.Equal(Read<int>(owner, "ManagedThreadId"), call.ManagedThreadId);
+                    long[] nested = [phases[2], Read<long>(owner, "EnteredAt"), call.EnteredAt,
+                        results[i].Execution.StartedAt, results[i].Execution.EndedAt, call.ReturnedAt,
+                        Read<long>(owner, "ReturnedAt"), phases[3]];
+                    Assert.Equal(nested.Order(), nested); // No assertion about other owners' scheduling order.
+                }
+            }
+            finally { await session.CloseAsync(); }
+        }
+        finally { Environment.SetEnvironmentVariable("NENGINE_BENCHMARK_DIAGNOSTICS", prior); }
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void RuntimeCallCaptureIsOptionalAndDoesNotReplaceOwnerWorkClock(bool enabled)
+    {
+        using var script = new ScenarioScript("{\"main.js\":\"module.exports.loop=()=>{};\"}", 17, 0.1);
+        var tick = script.Tick("{\"time\":0,\"owner\":\"a\",\"ships\":[]}", enabled);
+        Assert.Equal(System.Diagnostics.Stopwatch.GetElapsedTime(tick.Execution.StartedAt,
+            tick.Execution.EndedAt).TotalMilliseconds, tick.WallMs);
+        if (!enabled) { Assert.Null(tick.RuntimeCall); return; }
+        var call = Assert.IsType<ScriptRuntimeCallDiagnostics>(tick.RuntimeCall);
+        Assert.True(call.EnteredAt <= tick.Execution.StartedAt);
+        Assert.True(tick.Execution.EndedAt <= call.ReturnedAt);
+        Assert.Equal(Environment.CurrentManagedThreadId, call.ManagedThreadId);
+    }
+
+    [Fact]
+    public void BufferedContextKeepsViolationAndAdjacentRecoveryTicksWithClockBrackets()
+    {
+        // Synthetic timestamps/violation, not a reproduction or clock reconstruction of main507.
+        var utc = new DateTime(2026, 10, 18, 16, 0, 0, DateTimeKind.Utc);
+        var start = new BenchmarkClockAnchor(10, utc, 12);
+        var end = new BenchmarkClockAnchor(990, utc.AddSeconds(1), 992);
+        var traces = Enumerable.Range(505, 5).Select(t => new ScenarioTickTrace(t,
+            t == 507 ? 1001 : 1, 0, new(1, 0), 999, []) { Run = new(0) }).ToArray();
+        using var output = new StringWriter();
+        Assert.Equal("", output.ToString());
+        ScenarioTickDiagnostics.WriteRunContext(output, "burst", traces, 10, 42, 10000000, start, end);
+        var text = output.ToString();
+        Assert.Contains("edge=start pid=42 timestamp_frequency=10000000 mono_before=10", text);
+        Assert.Contains("utc=2026-10-18T16:00:00.0000000Z mono_after=12", text);
+        Assert.Contains("edge=end pid=42 timestamp_frequency=10000000 mono_before=990", text);
+        foreach (var tick in new[] { 506, 507, 508 }) Assert.Contains($"tick={tick} ", text);
+        foreach (var tick in new[] { 505, 509 }) Assert.DoesNotContain($"tick={tick} ", text);
+        Assert.Contains("managed_thread_id_is_not_os_tid=True", text);
+        Assert.Contains("parallel_spans_are_not_additive=True overhead_included=True", text);
+        Assert.Contains("utc_bracket_is_not_exact_sync=True", text);
+        using var passing = new StringWriter();
+        ScenarioTickDiagnostics.WriteRunContext(passing, "burst", traces.Take(2).ToArray(),
+            10, 42, 10000000, start, end);
+        Assert.Equal("", passing.ToString());
+    }
+
+    [Fact]
+    public void MissingCaptureIsExplicitAndAnchorRetainsRawBracketNotExactSynchronization()
+    {
+        var line = Assert.Single(BenchmarkDiagnostics.RunLines("burst", 1, null, [], 42, 10000000));
+        Assert.Contains("status=NOTCAPTURED", line);
+        Assert.DoesNotContain("run_entered_at=0", line);
+        var anchor = BenchmarkClockAnchor.Capture();
+        Assert.True(anchor.Before <= anchor.After);
+        Assert.Equal(DateTimeKind.Utc, anchor.Utc.Kind);
+        var run = new ScriptRunDiagnostics(1);
+        run.Owners[0] = new("z", 10, 20, 7);
+        var owner = BenchmarkDiagnostics.RunLines("burst", 3, run,
+            [new(1, 1, false, "{}", null)], 42, 10000000).Last();
+        Assert.Contains("owner=0 owner_id=z managed_thread_id=7", owner);
+        Assert.Contains("runtime_call_status=NOTCAPTURED", owner);
+        Assert.DoesNotContain("runtime_call_entered_at=0", owner);
+    }
+}

@@ -47,6 +47,7 @@ public sealed partial class CombatReplaySession
     // Benchmark observer only; timings never enter frames, hashes, recording or quota accounting.
     internal Action<ScriptPhaseTiming, double>? MeasureTick { get; set; }
     internal ScriptTick[] ScriptMeasurements => scripts.LastTicks;
+    internal ScriptRunDiagnostics? ScriptRunMeasurements => scripts.LastRun;
 
     private CombatReplaySession(ScenarioSetup setup, CombatRuleSet rules, bool executeScripts = false)
     {
