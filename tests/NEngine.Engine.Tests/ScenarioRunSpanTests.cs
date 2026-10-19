@@ -118,4 +118,39 @@ public sealed class ScenarioRunSpanTests
         Assert.Contains("runtime_call_status=NOTCAPTURED", owner);
         Assert.DoesNotContain("runtime_call_entered_at=0", owner);
     }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void PrepareCapturePreservesEscapingAndCountsCharsNotEncodedBytes(bool enabled)
+    {
+        const string memory = "\"\\\n\u0001😀";
+        const string quoted = "\"\\\"\\\\\\u000a\\u0001😀\"";
+        const string observation = "{\"time\":0,\"owner\":\"a\",\"ships\":[]}";
+        using var script = new ScenarioScript("{\"main.js\":\"module.exports.loop=()=>{};\"}", 17, 0.1);
+        script.Commit(memory);
+        var tick = script.Tick(observation, enabled);
+        using var output = System.Text.Json.JsonDocument.Parse(tick.Serialized!);
+        Assert.Equal(memory, output.RootElement.GetProperty("memory").GetString());
+        var run = new ScriptRunDiagnostics(1);
+        run.Owners[0] = new("a", 1, long.MaxValue, Environment.CurrentManagedThreadId);
+        var line = BenchmarkDiagnostics.RunLines("burst", 218, run, [tick], 42, 10000000).Last();
+        Assert.Equal(enabled, tick.RuntimeCall.HasValue);
+        Assert.Contains(enabled ? "prepare_status=CAPTURED" : "prepare_status=NOTCAPTURED", line);
+        if (!enabled) { Assert.DoesNotContain("quote_entered_at=", line); return; }
+        var call = Assert.IsType<ScriptRuntimeCallDiagnostics>(tick.RuntimeCall);
+        var span = Assert.IsType<ScriptPrepareDiagnostics>(call.Prepare);
+        long[] ordered = [span.QuoteEnteredAt, span.QuoteReturnedAt, span.FormatEnteredAt,
+            span.FormatReturnedAt, call.EnteredAt, tick.Execution.StartedAt, tick.Execution.EndedAt, call.ReturnedAt];
+        Assert.Equal(ordered.Order(), ordered);
+        Assert.Equal(Environment.CurrentManagedThreadId, call.ManagedThreadId);
+        Assert.Equal((memory.Length, observation.Length, quoted.Length,
+            $"__scenario.begin({observation}, {quoted}, 20, 0);".Length),
+            (span.MemoryLengthChars, span.ObservationLengthChars, span.QuotedLengthChars, span.PrepareLengthChars));
+        foreach (var field in new[] { $"quote_entered_at={span.QuoteEnteredAt}",
+            $"quote_returned_at={span.QuoteReturnedAt}", $"format_entered_at={span.FormatEnteredAt}",
+            $"format_returned_at={span.FormatReturnedAt}", $"memory_length_chars={memory.Length}",
+            $"observation_length_chars={observation.Length}", $"quoted_length_chars={quoted.Length}",
+            $"prepare_length_chars={span.PrepareLengthChars}" }) Assert.Contains(field, line);
+    }
 }

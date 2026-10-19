@@ -16,14 +16,26 @@ internal sealed partial class ScenarioScript : IDisposable
     internal ScriptTick Tick(string observationJson, bool captureDiagnostics = false)
     {
         var quota = Math.Min(100, 20 + Bucket);
+        var quoteEntered = captureDiagnostics ? System.Diagnostics.Stopwatch.GetTimestamp() : 0;
+        var quoted = Quote(Memory);
+        var quoteReturned = captureDiagnostics ? System.Diagnostics.Stopwatch.GetTimestamp() : 0;
+        var formatEntered = captureDiagnostics ? System.Diagnostics.Stopwatch.GetTimestamp() : 0;
         var prepare = FormattableString.Invariant(
-            $"__scenario.begin({observationJson}, {Quote(Memory)}, {quota}, {Bucket});");
+            $"__scenario.begin({observationJson}, {quoted}, {quota}, {Bucket});");
+        var formatReturned = captureDiagnostics ? System.Diagnostics.Stopwatch.GetTimestamp() : 0;
         var thread = captureDiagnostics ? Environment.CurrentManagedThreadId : 0;
         var entered = captureDiagnostics ? System.Diagnostics.Stopwatch.GetTimestamp() : 0;
         var result = runtime.Tick(quota, prepare);
         var returned = captureDiagnostics ? System.Diagnostics.Stopwatch.GetTimestamp() : 0;
         Bucket = Math.Clamp(Bucket + 20 - result.UsedMs, 0, 10000);
-        return captureDiagnostics ? result with { RuntimeCall = new(entered, returned, thread) } : result;
+        return captureDiagnostics ? result with
+        {
+            RuntimeCall = new(entered, returned, thread)
+            {
+                Prepare = new(quoteEntered, quoteReturned, formatEntered, formatReturned,
+                    Memory.Length, observationJson.Length, quoted.Length, prepare.Length)
+            }
+        } : result;
     }
 
     internal void Commit(string memory) => Memory = memory;

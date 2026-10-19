@@ -37,7 +37,8 @@ internal readonly record struct BenchmarkClockAnchor(long Before, DateTime Utc, 
 internal static class BenchmarkDiagnostics
 {
     internal const string SpanLimits = "diagnostic=span-limits managed_thread_id_is_not_os_tid=True " +
-        "parallel_spans_are_not_additive=True overhead_included=True utc_bracket_is_not_exact_sync=True";
+        "parallel_spans_are_not_additive=True overhead_included=True utc_bracket_is_not_exact_sync=True " +
+        "string_lengths_are_chars_not_allocation_bytes=True elapsed_is_wall_not_cpu=True";
     internal static bool Enabled => Environment.GetEnvironmentVariable("NENGINE_BENCHMARK_DIAGNOSTICS") == "1";
 
     internal static void Tick(string gate, string scenario, int tick, double wallMs, double kernelMs,
@@ -108,9 +109,18 @@ internal static class BenchmarkDiagnostics
             yield return $"diagnostic=owner-span {identity} owner={i} owner_id={owner.Owner} " +
                 $"managed_thread_id={owner.ManagedThreadId} delegate_entered_at={owner.EnteredAt} " +
                 $"delegate_returned_at={owner.ReturnedAt} {boundary} " +
-                $"runtime_started_at={result.Execution.StartedAt} runtime_ended_at={result.Execution.EndedAt}";
+                $"runtime_started_at={result.Execution.StartedAt} runtime_ended_at={result.Execution.EndedAt} " +
+                PrepareBoundary(call?.Prepare);
         }
     }
+
+    private static string PrepareBoundary(ScriptPrepareDiagnostics? prepare) => prepare is { } captured
+        ? $"prepare_status=CAPTURED quote_entered_at={captured.QuoteEnteredAt} " +
+            $"quote_returned_at={captured.QuoteReturnedAt} format_entered_at={captured.FormatEnteredAt} " +
+            $"format_returned_at={captured.FormatReturnedAt} memory_length_chars={captured.MemoryLengthChars} " +
+            $"observation_length_chars={captured.ObservationLengthChars} " +
+            $"quoted_length_chars={captured.QuotedLengthChars} prepare_length_chars={captured.PrepareLengthChars}"
+        : "prepare_status=NOTCAPTURED";
 
     internal static string AnchorLine(string scenario, string edge, BenchmarkClockAnchor anchor,
         int processId, long frequency) => string.Create(CultureInfo.InvariantCulture,
