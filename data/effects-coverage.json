@@ -80077,9 +80077,9 @@
     {
       "effectId": 6734,
       "name": "moduleBonusWarfareLinkSkirmish",
-      "category": "runtime",
+      "category": "handler",
       "status": "unimplemented",
-      "reason": "no static attribute implementation established for this runtime exclusion; skirmish burst receiver application is unimplemented; source charge/skill/hull modifiers are generic (6737/6779/5574)",
+      "reason": "partial: single-source static self-reception prepared for published 42530/43556/92458; only one activating loaded skirmish source on its own ship hull, with no additional active loaded command or phenomena source; online/offline/unloaded sources add no receiver edges; charge42838 uses final source2469 for hull552 and2471 for hull70 (DBuff20/60); charge42839 uses2469 for fitted module54 requiring skill3435 (DBuff21); charge42840 uses2469 for fitted module20 requiring3450 or3454 (DBuff22), once per target; offline receivers included; all four receiver channels use PostPercent and native stacking; DBuff20/60 use Minimum and21/22 Maximum; winner selection across sources is outside this subset; unchanged frozen legacy53ac75391ce1673a2fb591e676a351d10ef51c26 explicit assume_self_reception route and independently pinned complete DBuff3542233 definitions adopted at medium confidence under auto-decision #673 / 12.1(3); ordinary active rejection is not a successful no-op; source inspection is not newly captured numerical answers or dual-reference agreement; SDE3503375 complete census has exactly three published category7/group1770 default6734 bearers, no mutation mappings, and exactly three published group1772 charges;6734 has no modifierInfo; source6/73/54 and independent6737/6779/5574 charge/skill/hull transformations stay unchanged; existing inactive controls and active recipient mismatches/rejections stay unchanged; external/multiple-source reception, fleet membership/range eligibility, activation/payment/fuel, duration lifecycle and combat admission remain unimplemented; all three weighted references remain S2 residual pending genuinely captured applicable controls, normal inventory regeneration, actual-main/head ci/check without regression and green exact-head CI; source preparation is not acceptance; overall status unimplemented, not whole-effect/S2 completion",
       "typeIds": [
         42530,
         43556,
