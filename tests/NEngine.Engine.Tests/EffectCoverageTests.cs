@@ -8,6 +8,51 @@ namespace NEngine.Engine.Tests;
 public sealed class EffectCoverageTests
 {
     [Theory]
+    [InlineData(4491, 24554, "superWeaponGallente", "thermal118", "671/42126/45649/78576")]
+    [InlineData(4492, 23674, "superWeaponMinmatar", "explosive116", "23773/42126/42241/78576")]
+    public void SuperweaponResidualReasonsRetainTheirOwnSourcesAndMissingSelfProjection(
+        int id, int typeId, string name, string damageInput, string allowedHulls)
+    {
+        var effect = Shared.Data.Effect(id);
+        Assert.Equal((name, EffectCategory.Target, true, false, 6, 73, -1, -1, -1, -1),
+            (Shared.Data.Name(effect), effect.Category, effect.IsOffensive, effect.IsAssistance,
+                effect.DischargeAttributeId, effect.DurationAttributeId, effect.RangeAttributeId,
+                effect.FalloffAttributeId, effect.TrackingSpeedAttributeId, effect.ResistanceAttributeId));
+        Assert.True(Shared.Data.Modifiers(effect).IsEmpty);
+        var bearer = Assert.Single(Shared.Data.Types.ToArray(), t => Shared.Data.TypeEffects(t).ToArray()
+            .Any(e => e.EffectId == id));
+        Assert.Equal((typeId, true, 7, 588), (bearer.TypeId, bearer.Published, bearer.CategoryId, bearer.GroupId));
+        Assert.Equal(new[] { (12, false), (16, false), (id, true) },
+            Shared.Data.TypeEffects(bearer).ToArray().Select(e => (e.EffectId, e.IsDefault)));
+        Assert.Equal(allowedHulls, string.Join('/', Shared.Data.TypeAttributes(bearer).ToArray()
+            .Where(a => a.AttributeId is >= 1302 and <= 1305).Select(a => (int)a.Value)));
+        var entries = EffectCoverage.Generate(Shared.Data);
+        var entry = Assert.Single(entries, e => e.EffectId == id);
+        Assert.Equal((EffectCoverageCategory.Runtime, EffectCoverageStatus.Unimplemented),
+            (entry.Category, entry.Status));
+        Assert.Equal(new[] { typeId }, entry.TypeIds);
+        foreach (var skill in new[] { 24563, 88377 })
+            foreach (var effectId in new[] { 152, 2402 })
+                Assert.Contains(new TypeEffect(effectId, false),
+                    Shared.Data.TypeEffects(Shared.Data.Type(skill)).ToArray());
+        foreach (var effectId in new[] { 163, 6642 })
+            Assert.Contains(new TypeEffect(effectId, false),
+                Shared.Data.TypeEffects(Shared.Data.Type(41537)).ToArray());
+        Assert.False(SpecialEffects.Handlers.ContainsKey(id));
+        foreach (var evidence in new[] { damageInput, allowedHulls, "IMPERATIVE_EFFECT_ADAPTER_MISSING",
+                     "online inactive",
+                     "not activation pairs", "source20 -> hull37", "source852 -> hull104", "owned",
+                     "remain unimplemented in this engine", "ARCHITECTURE12.1(3)", "6225718020" })
+            Assert.Contains(evidence, entry.Reason);
+        foreach (var independent in new[] { 152, 163, 2402, 6642, 6649, 6650 })
+            Assert.Equal(EffectCoverageCategory.Generic,
+                EffectCoverage.Classify(Shared.Data, Shared.Data.Effect(independent), out _));
+        foreach (var sibling in new[] { 4489, 4490 })
+            Assert.DoesNotContain("669#issuecomment-",
+                Assert.Single(entries, e => e.EffectId == sibling).Reason);
+    }
+
+    [Theory]
     [InlineData(6476, 40635, 47071, "Vendetta")]
     [InlineData(6477, 40636, 35944, "Aeon")]
     public void AreaWebAndNeutSeparateLocalSourcesFromUnimplementedRecipients(
