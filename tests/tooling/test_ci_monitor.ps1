@@ -1,4 +1,4 @@
-param([Parameter(Mandatory)][string]$OutputDirectory)
+param([Parameter(Mandatory)][string]$OutputDirectory, [switch]$ReviewCases)
 $ErrorActionPreference = 'Stop'
 $monitor = Join-Path $PSScriptRoot '../../tools/ci-monitor.ps1'
 $fixture = Join-Path $PSScriptRoot 'fixtures/ci-monitor-child.ps1'
@@ -22,6 +22,20 @@ function Start-TestWorkload([int]$Seconds, [int]$NativeExit) {
 }
 
 try {
+  if ($ReviewCases) {
+    $blockedPath = Join-Path $OutputDirectory 'existing-file'
+    'Synthetic directory failure fixture.' | Out-File -LiteralPath $blockedPath -NoClobber
+    $waiting = Start-TestWorkload 20 0
+    $result = & $monitor -OutputDirectory $blockedPath -WorkloadProcess $waiting `
+      -TimeoutSeconds 12 -ObserverScript $fixture -ObserverArgumentList @('-Mode', 'Sample')
+    $result | ConvertTo-Json -Depth 12 | Out-File "$OutputDirectory/initialization-failure.json" -NoClobber
+    if ($result.reason -ne 'supervision_error' -or !$result.failure -or !$result.failure_id -or
+        !$result.failure_type -or !$result.workload_exited -or !$waiting.HasExited -or
+        !$result.cleanup.Count -or $result.samples.Count -or
+        @($result.cleanup | Where-Object { !$_.owned_handle_exited }).Count) {
+      throw 'Initialization failure lost error details or left the owned workload running.'
+    }
+  }
   $normal = Start-TestWorkload 5 7
   $result = & $monitor -OutputDirectory "$OutputDirectory/normal" -WorkloadProcess $normal `
     -TimeoutSeconds 12 -ObserverTimeoutSeconds 6 -ObserverScript $fixture `
@@ -32,6 +46,25 @@ try {
     throw 'Normal completion/native status/synthetic sample failed.'
   }
 
+  if ($ReviewCases) {
+    $waiting = Start-TestWorkload 20 0
+    $result = & $monitor -OutputDirectory "$OutputDirectory/missing-disk" -WorkloadProcess $waiting `
+      -TimeoutSeconds 12 -ObserverTimeoutSeconds 6 -ObserverScript $fixture `
+      -ObserverArgumentList @('-Mode', 'MissingDisk')
+    $result | ConvertTo-Json -Depth 12 | Out-File "$OutputDirectory/missing-disk.json" -NoClobber
+    $raw = Get-Content -LiteralPath $result.samples[0].raw_path -Raw | ConvertFrom-Json
+    $disk = $raw.resource_samples.disk_io.instances | Where-Object Name -eq 'C:'
+    if ($result.reason -ne 'sample_unavailable' -or !$result.workload_exited -or
+        $null -ne $result.samples[0].resource -or
+        $result.samples[0].unavailable_reason -notmatch 'C: DiskBytesPersec' -or
+        $null -ne $disk.DiskBytesPersec -or !$disk.unavailable_fields.DiskBytesPersec) {
+      throw 'Missing disk field was accepted, fabricated or its raw null/reason was lost.'
+    }
+    if ($sessionClock.Elapsed.TotalSeconds -ge 25) { throw 'Targeted session exceeded prepared25s budget.' }
+    Write-Output ("Targeted review cases passed; elapsed_ms={0:F3}; no live sampling." -f
+      $sessionClock.Elapsed.TotalMilliseconds)
+    return
+  }
   $waiting = Start-TestWorkload 20 0
   $result = & $monitor -OutputDirectory "$OutputDirectory/stalled" -WorkloadProcess $waiting `
     -TimeoutSeconds 3 -ObserverTimeoutSeconds 15 -ObserverScript $fixture `

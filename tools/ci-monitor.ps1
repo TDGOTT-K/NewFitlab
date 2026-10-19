@@ -13,7 +13,6 @@ param(
 
 if ($PSCmdlet.ParameterSetName -eq 'Owned') {
   $ErrorActionPreference = 'Stop'
-  New-Item -ItemType Directory -Force -Path $OutputDirectory | Out-Null
   $clock = [Diagnostics.Stopwatch]::StartNew()
   $samples = [Collections.Generic.List[object]]::new()
   $cleanup = [Collections.Generic.List[object]]::new()
@@ -21,15 +20,13 @@ if ($PSCmdlet.ParameterSetName -eq 'Owned') {
   $activeSample = $null
   $reason = $null
   $failure = $null
+  $failureId = $null
+  $failureType = $null
   $nextSample = 0.0
   $nativeExit = $null
-  $workloadIdentity = [ordered]@{
-    pid = $WorkloadProcess.Id; creation_utc = $WorkloadProcess.StartTime.ToUniversalTime().ToString('O')
-  }
-  $ageAtAttach = ([DateTime]::UtcNow - $WorkloadProcess.StartTime.ToUniversalTime()).TotalSeconds
-  $executionBudget = $TimeoutSeconds - $ageAtAttach
-  # Pin the caller-owned process handle before waiting; never resolve or kill a PID/name/tree.
-  $null = $WorkloadProcess.Handle
+  $workloadIdentity = [ordered]@{ pid = $null; creation_utc = $null }
+  $ageAtAttach = $null
+  $workloadExited = $null
 
   function Stop-OwnedHandle([Diagnostics.Process]$Process) {
     $errorText = $null
@@ -61,6 +58,13 @@ if ($PSCmdlet.ParameterSetName -eq 'Owned') {
   }
 
   try {
+    # The caller already started the workload: setup failures must also enter owned-handle cleanup.
+    $null = $WorkloadProcess.Handle
+    $workloadIdentity.pid = $WorkloadProcess.Id
+    $workloadIdentity.creation_utc = $WorkloadProcess.StartTime.ToUniversalTime().ToString('O')
+    $ageAtAttach = ([DateTime]::UtcNow - $WorkloadProcess.StartTime.ToUniversalTime()).TotalSeconds
+    $executionBudget = $TimeoutSeconds - $ageAtAttach
+    New-Item -ItemType Directory -Force -Path $OutputDirectory | Out-Null
     while ($true) {
       # This thread performs no CIM/process enumeration and never waits for the collector to complete.
       if ($WorkloadProcess.HasExited) { $reason = 'workload_completed'; break }
@@ -85,18 +89,28 @@ if ($PSCmdlet.ParameterSetName -eq 'Owned') {
             $activeSample.unavailable_reason = 'Collector reported errors; retain raw null/reason fields.'
             $reason = 'sample_unavailable'; break
           }
-          $missing = @('cpu_load_percent', 'available_memory_bytes', 'committed_memory_bytes',
+          $missing = @(@('cpu_load_percent', 'available_memory_bytes', 'committed_memory_bytes',
             'commit_limit_bytes', 'commit_margin_bytes', 'pages_input_per_sec', 'pages_output_per_sec') |
-            Where-Object { $null -eq $sample.$_ }
+            Where-Object { $null -eq $sample.$_ })
           foreach ($drive in @('C:', 'D:')) {
             if ($null -eq $sample.drive_availability.$drive.free_space_bytes -or
                 $sample.drive_availability.$drive.io_unavailable_reason) { $missing += $drive }
+            $io = @($sample.resource_samples.disk_io.instances | Where-Object Name -eq $drive)
+            if ($io.Count -ne 1) { $missing += "${drive} disk-I/O instance"; continue }
+            foreach ($field in @('PercentDiskTime', 'PercentIdleTime', 'CurrentDiskQueueLength',
+                'AvgDiskQueueLength', 'DiskBytesPersec', 'DiskReadBytesPersec', 'DiskWriteBytesPersec',
+                'DiskReadsPersec', 'DiskWritesPersec', 'DiskTransfersPersec')) {
+              if ($null -eq $io[0].$field -or $io[0].unavailable_fields.$field) {
+                $missing += "${drive} $field"
+              }
+            }
           }
           if ($missing.Count -gt 0 -or !$sample.pagefiles_bytes -or
               @($sample.pagefiles_bytes | Where-Object {
                 $null -eq $_.allocated_bytes -or $null -eq $_.used_bytes
               }).Count -gt 0) {
-            $activeSample.unavailable_reason = 'Required resource fields unavailable; retain raw null/reasons.'
+            $activeSample.unavailable_reason = 'Required resource fields unavailable; retain raw null/reasons: ' +
+              ($missing -join ', ')
             $reason = 'sample_unavailable'; break
           }
           if ($InitialResourceSample) {
@@ -167,17 +181,27 @@ if ($PSCmdlet.ParameterSetName -eq 'Owned') {
   } catch {
     $reason = 'supervision_error'
     $failure = $_.Exception.Message
+    $failureId = $_.FullyQualifiedErrorId
+    $failureType = $_.Exception.GetType().FullName
   } finally {
     # No descendant query on the stop path. Only these two established owned handles are stopped.
-    if (!$WorkloadProcess.HasExited) { Stop-OwnedHandle $WorkloadProcess }
+    try {
+      if (!$WorkloadProcess.HasExited) { Stop-OwnedHandle $WorkloadProcess }
+      $workloadExited = $WorkloadProcess.HasExited
+      if ($workloadExited) { $nativeExit = $WorkloadProcess.ExitCode }
+    } catch {
+      $cleanup.Add([ordered]@{
+        pid = $workloadIdentity.pid; owned_handle_exited = $null; unavailable_reason = $_.Exception.Message
+      })
+    }
     if ($observer) { Close-Observer "Interrupted by ${reason}; resource values unknown." }
-    if ($WorkloadProcess.HasExited) { $nativeExit = $WorkloadProcess.ExitCode }
     $clock.Stop()
   }
   [ordered]@{
     reason = $reason; failure = $failure; native_exit = $nativeExit
-    workload_identity = $workloadIdentity; workload_exited = $WorkloadProcess.HasExited
-    workload_age_at_attach_ms = $ageAtAttach * 1000
+    failure_id = $failureId; failure_type = $failureType
+    workload_identity = $workloadIdentity; workload_exited = $workloadExited
+    workload_age_at_attach_ms = if ($null -eq $ageAtAttach) { $null } else { $ageAtAttach * 1000 }
     elapsed_ms = $clock.Elapsed.TotalMilliseconds; samples = $samples.ToArray(); cleanup = $cleanup.ToArray()
     limitations = 'Operational timing, not an OS hard-real-time guarantee. Known owned handles only; ' +
       'descendants are not enumerated or stopped and full drain is not established. Resource observations ' +
