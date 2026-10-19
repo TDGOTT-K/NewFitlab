@@ -1,0 +1,81 @@
+param([Parameter(Mandatory)][string]$OutputDirectory)
+$ErrorActionPreference = 'Stop'
+$monitor = Join-Path $PSScriptRoot '../../tools/ci-monitor.ps1'
+$fixture = Join-Path $PSScriptRoot 'fixtures/ci-monitor-child.ps1'
+$clock = [Diagnostics.Stopwatch]::StartNew()
+$null = New-Item -ItemType Directory -Path $OutputDirectory
+$prior = @{
+  synthetic = $true
+  drive_availability = @{ 'C:' = @{ free_space_bytes = 1000000000 } }
+  pagefiles_bytes = @(@{ name = 'C:\pagefile.sys'; allocated_bytes = 1024; used_bytes = 512 })
+}
+$basis = @{
+  physical_commit = 'Synthetic physical/commit values only; not production capacity limits.'
+  paging = 'Synthetic allocation and usage; no host sampling.'
+  cpu = 'Synthetic CPU only.'; disk_storage = 'Synthetic C/D counters only.'
+  own_demand = 'Harmless mock child, not a product-demand estimate.'
+}
+$confirm = {
+  param($Previous, $Final, $Basis)
+  if ($Previous.Count -ne 2 -or !$Final.synthetic -or !$Basis.own_demand) { throw 'Mock basis lost.' }
+  $decisions = @{}
+  foreach ($name in $Basis.Keys) {
+    $decisions[$name] = @{ confirmed = $true; reason = 'Explicit synthetic fixture confirmation only.' }
+  }
+  $decisions
+}
+$cases = @(
+  @{ name = 'normal'; mode = 'Sample'; reason = 'workload_completed' },
+  @{ name = 'stale'; mode = 'Stale'; reason = 'stale' },
+  @{ name = 'null'; mode = 'Unavailable'; reason = 'final_sample_error' },
+  @{ name = 'error'; mode = 'Error'; reason = 'final_sample_error' },
+  @{ name = 'missing-disk'; mode = 'MissingDisk'; reason = 'final_sample_error' },
+  @{ name = 'c-protection'; mode = 'CProtection'; reason = 'final_sample_error' },
+  @{ name = 'basis-rejected'; mode = 'Sample'; reason = 'basis_unconfirmed' },
+  @{ name = 'basis-null'; mode = 'Sample'; reason = 'basis_unconfirmed' }
+)
+foreach ($case in $cases) {
+  if ($clock.Elapsed.TotalSeconds -gt 25) { throw 'Synthetic session budget exhausted; no later case.' }
+  $info = [Diagnostics.ProcessStartInfo]::new()
+  $info.FileName = [Environment]::ProcessPath
+  $info.UseShellExecute = $false; $info.CreateNoWindow = $true
+  $info.RedirectStandardOutput = $true; $info.RedirectStandardError = $true
+  foreach ($argument in @('-NoProfile', '-NonInteractive', '-File', $fixture, '-Mode', 'Workload',
+      '-NativeExit', '7')) { $info.ArgumentList.Add($argument) }
+  $confirmation = $confirm
+  if ($case.name -eq 'basis-rejected') {
+    $confirmation = { param($Previous, $Final, $Basis)
+      @{ physical_commit = @{ confirmed = $false; reason = 'Explicit synthetic rejection.' } }
+    }
+  }
+  if ($case.name -eq 'basis-null') { $confirmation = { $null } }
+  $result = & $monitor -OutputDirectory "$OutputDirectory/$($case.name)" -WorkloadStartInfo $info `
+    -PriorResourceSamples @($prior, $prior) -AdmissionBasis $basis -ConfirmAdmission $confirmation `
+    -TimeoutSeconds 5 -ObserverTimeoutSeconds 3 -SampleIntervalSeconds 10 `
+    -ObserverScript $fixture -ObserverArgumentList @('-Mode', $case.mode)
+  $result | ConvertTo-Json -Depth 12 | Out-File "$OutputDirectory/$($case.name).json" -NoClobber
+  if ($result.reason -ne $case.reason) { throw "$($case.name): unexpected reason $($result.reason)." }
+  if (@($result.cleanup | Where-Object { $_.exited -ne $true }).Count) {
+    throw "$($case.name): known handle cleanup/logging failed."
+  }
+  if ($case.name -eq 'normal') {
+    if ($result.failure -or $result.native_exit -ne 7 -or !$result.workload_identity -or
+        [DateTime]$result.captured_utc -gt [DateTime]$result.collector_completed_utc -or
+        [DateTime]$result.collector_completed_utc -gt [DateTime]$result.freshness_check_utc -or
+        [DateTime]$result.freshness_check_utc -gt [DateTime]$result.start_return_utc -or
+        $result.age_at_check_ms -gt 30000 -or $result.age_at_process_creation_ms -gt 30000) {
+      throw 'Final capture/confirmation/freshness/start/native ordering failed.'
+    }
+  } elseif ($null -ne $result.start_utc -or $null -ne $result.native_exit -or
+      $null -ne $result.workload_identity -or !$result.failure -or !$result.failure_id) {
+    throw "$($case.name): no-start/raw-error contract failed."
+  }
+  if ($case.name -eq 'error' -and $result.collector_native_exit -ne 13) { throw 'Collector exit lost.' }
+  if ($case.name -eq 'null') {
+    $raw = Get-Content -LiteralPath $result.final_sample_path -Raw | ConvertFrom-Json
+    if ($null -ne $raw.available_memory_bytes -or !$raw.unavailable_reason) { throw 'Raw null/reason lost.' }
+  }
+  Write-Output "$($case.name): passed"
+}
+Write-Output ("Prepared-launch mocks passed; elapsed_ms={0:F3}; no live samples/product." -f
+  $clock.Elapsed.TotalMilliseconds)
