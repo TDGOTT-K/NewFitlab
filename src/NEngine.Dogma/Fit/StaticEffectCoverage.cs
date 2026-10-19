@@ -23,7 +23,8 @@ public static partial class StaticEffectCoverage {
     ];
     public static EffectCoverageStatus Classify(StaticData data, in EffectDef effect,
         EffectCoverageCategory category, string detail, out string reason) {
-        if (effect.EffectId is 6753 or 6672 or 6481 or 6482) return AttributedCoverage(effect.EffectId, out reason);
+        if (effect.EffectId is 6753 or 6672 or 6481 or 6482 or 6447)
+            return AttributedCoverage(effect.EffectId, out reason);
         reason = detail;
         if (category is EffectCoverageCategory.Generic or EffectCoverageCategory.Handler)
             return EffectCoverageStatus.Implemented;
@@ -396,5 +397,4 @@ public static partial class StaticEffectCoverage {
             return EffectCoverageStatus.NoStaticAttributeEffect;
         reason = "no static attribute implementation established for this runtime exclusion; " + detail;
         return EffectCoverageStatus.Unimplemented;
-    }
-}
+    } }
