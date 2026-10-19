@@ -1,5 +1,5 @@
 param(
-  [ValidateSet('Workload', 'Sample', 'Stall', 'Unavailable', 'MissingDisk', 'Stale', 'Error', 'CProtection')]
+  [ValidateSet('Workload', 'Sample', 'Stall', 'Unavailable', 'MissingDisk', 'Stale', 'Error', 'CProtection', 'Offset')]
   [string]$Mode,
   [string]$OutputDirectory,
   [switch]$SkipProcessInventory,
@@ -24,7 +24,8 @@ if ($Mode -eq 'MissingDisk') {
   $io[0].unavailable_fields.DiskBytesPersec = 'Synthetic provider field unavailable.'
 }
 [ordered]@{
-  captured_utc = if ($Mode -eq 'Stale') { [DateTime]::UtcNow.AddSeconds(-31).ToString('o') } else {
+  captured_utc = if ($Mode -eq 'Offset') { [DateTimeOffset]::UtcNow.ToOffset([TimeSpan]::FromHours(8)).ToString('o') }
+  elseif ($Mode -eq 'Stale') { [DateTime]::UtcNow.AddSeconds(-31).ToString('o') } else {
     [DateTime]::UtcNow.ToString('o')
   }
   cpu_load_percent = 1; available_memory_bytes = 1024; committed_memory_bytes = 2048

@@ -26,6 +26,7 @@ $confirm = {
 }
 $cases = @(
   @{ name = 'normal'; mode = 'Sample'; reason = 'workload_completed' },
+  @{ name = 'offset'; mode = 'Offset'; reason = 'workload_completed' },
   @{ name = 'stale'; mode = 'Stale'; reason = 'stale' },
   @{ name = 'null'; mode = 'Unavailable'; reason = 'final_sample_error' },
   @{ name = 'error'; mode = 'Error'; reason = 'final_sample_error' },
@@ -58,11 +59,11 @@ foreach ($case in $cases) {
   if (@($result.cleanup | Where-Object { $_.exited -ne $true }).Count) {
     throw "$($case.name): known handle cleanup/logging failed."
   }
-  if ($case.name -eq 'normal') {
+  if ($case.name -in @('normal', 'offset')) {
     if ($result.failure -or $result.native_exit -ne 7 -or !$result.workload_identity -or
-        [DateTime]$result.captured_utc -gt [DateTime]$result.collector_completed_utc -or
-        [DateTime]$result.collector_completed_utc -gt [DateTime]$result.freshness_check_utc -or
-        [DateTime]$result.freshness_check_utc -gt [DateTime]$result.start_return_utc -or
+        [DateTimeOffset]$result.captured_utc -gt [DateTimeOffset]$result.collector_completed_utc -or
+        [DateTimeOffset]$result.collector_completed_utc -gt [DateTimeOffset]$result.freshness_check_utc -or
+        [DateTimeOffset]$result.freshness_check_utc -gt [DateTimeOffset]$result.start_return_utc -or
         $result.age_at_check_ms -gt 30000 -or $result.age_at_process_creation_ms -gt 30000) {
       throw 'Final capture/confirmation/freshness/start/native ordering failed.'
     }

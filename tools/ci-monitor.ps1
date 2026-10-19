@@ -120,8 +120,10 @@ if ($PSCmdlet.ParameterSetName -eq 'Prepared') {
       }
     }
     $record.reason = 'stale'
-    $record.freshness_check_utc = [DateTime]::UtcNow.ToString('o')
-    $record.age_at_check_ms = ([DateTime]$record.freshness_check_utc - [DateTime]$sample.captured_utc).TotalMilliseconds
+    $checkInstant = [DateTimeOffset]::UtcNow
+    $capturedInstant = [DateTimeOffset]$sample.captured_utc
+    $record.freshness_check_utc = $checkInstant.ToString('o')
+    $record.age_at_check_ms = ($checkInstant - $capturedInstant).TotalMilliseconds
     if ($record.age_at_check_ms -lt 0 -or $record.age_at_check_ms -gt 30000) { throw 'Final sample stale/future.' }
     $record.reason = 'launch_error'
     $started = $workload.Start()
@@ -130,7 +132,7 @@ if ($PSCmdlet.ParameterSetName -eq 'Prepared') {
     $record.start_utc = $workload.StartTime.ToUniversalTime().ToString('o')
     $record.workload_identity = @{ pid = $workload.Id; creation_utc = $record.start_utc }
     $record.age_at_process_creation_ms =
-      ([DateTime]$record.start_utc - [DateTime]$sample.captured_utc).TotalMilliseconds
+      ([DateTimeOffset]$workload.StartTime.ToUniversalTime() - $capturedInstant).TotalMilliseconds
     if ($record.age_at_process_creation_ms -gt 30000) { throw 'Process creation exceeded final freshness.' }
     $streams[0].task = $workload.StandardOutput.BaseStream.CopyToAsync($streams[0].file)
     $streams[1].task = $workload.StandardError.BaseStream.CopyToAsync($streams[1].file)
