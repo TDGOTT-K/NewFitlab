@@ -1,0 +1,9 @@
+{
+  "id": "armor-self-42526-42833-online",
+  "source": "issue #670 explicit legacy static self reception",
+  "eft": "[Prophecy, Armor self reception]\nArmor Command Burst I, Rapid Repair Charge\nDamage Control II\nMultispectrum Energized Membrane II\nMultispectrum Energized Membrane II\n200mm Steel Plates II\nSmall Armor Repairer II\nSmall Armor Repairer II /offline\nSmall Remote Armor Repairer II\nSmall Shield Booster II",
+  "skills": "all5",
+  "states": {
+    "high:0": "online"
+  }
+}

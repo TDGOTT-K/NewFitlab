@@ -23,7 +23,8 @@ public static partial class StaticEffectCoverage {
     ];
     public static EffectCoverageStatus Classify(StaticData data, in EffectDef effect,
         EffectCoverageCategory category, string detail, out string reason) {
-        if (effect.EffectId is 6753 or 6672 or 6481 or 6482) return AttributedCoverage(effect.EffectId, out reason);
+        if (effect.EffectId is 6732 or 6753 or 6672 or 6481 or 6482)
+            return AttributedCoverage(effect.EffectId, out reason);
         reason = detail;
         if (category is EffectCoverageCategory.Generic or EffectCoverageCategory.Handler)
             return EffectCoverageStatus.Implemented;
@@ -32,8 +33,7 @@ public static partial class StaticEffectCoverage {
         if (category == EffectCoverageCategory.Marker) return EffectCoverageStatus.NoStaticAttributeEffect;
         if (category == EffectCoverageCategory.Gap) return EffectCoverageStatus.Unimplemented;
         // #188: all 11 bearers audited; real published/script pairs; independent script/skill/rig/implant writes.
-        if (effect.EffectId == 6427)
-        {
+        if (effect.EffectId == 6427) {
             reason = "SDE 3503375 remoteSensorBoostFalloff binds fitted source 6/73/54/2044; "
                 + "all eight published bearers have unchanged Pyfa Effect6427 and legacy EveSensorBoost "
                 + "source dispatch; 24 legitimate online/active controls preserve fitted attributes; "

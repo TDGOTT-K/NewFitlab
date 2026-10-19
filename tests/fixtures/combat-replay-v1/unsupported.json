@@ -30,6 +30,18 @@
     "setup": "setup.setModuleState('a','high:0','active');"
   },
   {
+    "eft": "[Prophecy, armor]\nArmor Command Burst I, Armor Energizing Charge\n",
+    "path": "high:0",
+    "effect": 6732,
+    "setup": "setup.setModuleState('a','high:0','active');"
+  },
+  {
+    "eft": "[Damnation, armor]\nArmor Command Burst II, Rapid Repair Charge\n",
+    "path": "high:0",
+    "effect": 6732,
+    "setup": "setup.setModuleState('a','high:0','active');"
+  },
+  {
     "eft": "[Scorpion, burst]\n\nBurst Jammer II\n",
     "path": "med:0",
     "effect": 6714,
