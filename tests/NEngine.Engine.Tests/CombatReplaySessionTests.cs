@@ -131,7 +131,8 @@ public sealed class CombatReplaySessionTests
         var error = Assert.Throws<ScenarioFault>(() => CombatReplaySession.Open(Shared.Data, input));
         Assert.Equal(("UNSUPPORTED_MECHANISM", "a/" + path), (error.Code, error.Path));
         Assert.Contains(Assert.IsAssignableFrom<IEnumerable<MechanismDiagnostic>>(error.Details),
-            d => d.Path == error.Path && d.EffectId == effect && d.TypeId == input.Ships[0].Fit.Modules[0].TypeId);
+            d => d.Path == error.Path && d.EffectId == effect && d.TypeId == input.Ships[0].Fit.Modules[0].TypeId
+                && (!test.TryGetProperty("reason", out var reason) || d.Reason == reason.GetString()));
         var offline = CombatReplaySession.Open(Shared.Data, input with { AllowOfflineUnsupported = true });
         var online = CombatReplaySession.Open(Shared.Data, input with
             { Setup = input.Setup + $"setup.setModuleState('a','{path}','online');" });

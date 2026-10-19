@@ -64,5 +64,19 @@
     "path": "high:0",
     "effect": 6753,
     "setup": "setup.setModuleState('a','high:0','active');"
+  },
+  {
+    "eft": "[Drake, Shield source I]\nShield Command Burst I, Shield Harmonizing Charge\n",
+    "path": "high:0",
+    "effect": 6733,
+    "reason": "static self-reception has no runtime generator action",
+    "setup": "setup.setModuleState('a','high:0','active');"
+  },
+  {
+    "eft": "[Vulture, Shield source II]\nShield Command Burst II, Shield Harmonizing Charge\n",
+    "path": "high:0",
+    "effect": 6733,
+    "reason": "static self-reception has no runtime generator action",
+    "setup": "setup.setModuleState('a','high:0','active');"
   }
 ]
