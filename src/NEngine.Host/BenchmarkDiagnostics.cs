@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Diagnostics;
 using NEngine.Scripting;
 
 namespace NEngine.Host;
@@ -9,8 +10,34 @@ internal readonly record struct ScriptPhaseTiming(double RunMs, double PublishMs
     internal double TotalMs => RunMs + PublishMs;
 }
 
+// Raw wall-clock spans only; parallel owner spans are not additive CPU or wait accounting.
+internal sealed class ScriptRunDiagnostics(int ownerCount)
+{
+    internal long RunEnteredAt { get; init; } = Stopwatch.GetTimestamp();
+    internal int ManagedThreadId { get; init; } = Environment.CurrentManagedThreadId;
+    internal long SnapshotDoneAt { get; set; }
+    internal long ParallelEnteredAt { get; set; }
+    internal long ParallelJoinedAt { get; set; }
+    internal long ResultsDoneAt { get; set; }
+    internal OwnerDelegateSpan[] Owners { get; } = new OwnerDelegateSpan[ownerCount];
+}
+
+internal readonly record struct OwnerDelegateSpan(string Owner, long EnteredAt, long ReturnedAt, int ManagedThreadId);
+
+internal readonly record struct BenchmarkClockAnchor(long Before, DateTime Utc, long After)
+{
+    internal static BenchmarkClockAnchor Capture()
+    {
+        var before = Stopwatch.GetTimestamp();
+        var utc = DateTime.UtcNow;
+        return new(before, utc, Stopwatch.GetTimestamp());
+    }
+}
+
 internal static class BenchmarkDiagnostics
 {
+    internal const string SpanLimits = "diagnostic=span-limits managed_thread_id_is_not_os_tid=True " +
+        "parallel_spans_are_not_additive=True overhead_included=True utc_bracket_is_not_exact_sync=True";
     internal static bool Enabled => Environment.GetEnvironmentVariable("NENGINE_BENCHMARK_DIAGNOSTICS") == "1";
 
     internal static void Tick(string gate, string scenario, int tick, double wallMs, double kernelMs,
@@ -53,6 +80,56 @@ internal static class BenchmarkDiagnostics
             $"watchdog_timeout={result.WatchdogExpired} watchdog_limit_ms={result.WatchdogLimitMs:F6} " +
             $"watchdog_interrupt_ms={interrupt} " +
             $"error={result.Error}");
+    }
+
+    internal static IEnumerable<string> RunLines(string scenario, int tick, ScriptRunDiagnostics? run,
+        ScriptTick[] results, int processId, long frequency)
+    {
+        var identity = $"scenario={scenario} tick={tick} pid={processId} timestamp_frequency={frequency}";
+        if (run is null)
+        {
+            yield return $"diagnostic=run-spans {identity} status=NOTCAPTURED";
+            yield break;
+        }
+        yield return $"diagnostic=run-spans {identity} status=CAPTURED managed_thread_id={run.ManagedThreadId} " +
+            $"run_entered_at={run.RunEnteredAt} snapshot_done_at={run.SnapshotDoneAt} " +
+            $"parallel_entered_at={run.ParallelEnteredAt} parallel_joined_at={run.ParallelJoinedAt} " +
+            $"results_done_at={run.ResultsDoneAt}";
+        for (var i = 0; i < run.Owners.Length; i++)
+        {
+            var owner = run.Owners[i];
+            var result = results[i];
+            var call = result.RuntimeCall;
+            var boundary = call is { } captured
+                ? $"runtime_call_status=CAPTURED runtime_call_entered_at={captured.EnteredAt} " +
+                    $"runtime_call_returned_at={captured.ReturnedAt} " +
+                    $"runtime_managed_thread_id={captured.ManagedThreadId}"
+                : "runtime_call_status=NOTCAPTURED";
+            yield return $"diagnostic=owner-span {identity} owner={i} owner_id={owner.Owner} " +
+                $"managed_thread_id={owner.ManagedThreadId} delegate_entered_at={owner.EnteredAt} " +
+                $"delegate_returned_at={owner.ReturnedAt} {boundary} " +
+                $"runtime_started_at={result.Execution.StartedAt} runtime_ended_at={result.Execution.EndedAt}";
+        }
+    }
+
+    internal static string AnchorLine(string scenario, string edge, BenchmarkClockAnchor anchor,
+        int processId, long frequency) => string.Create(CultureInfo.InvariantCulture,
+            $"diagnostic=clock-anchor scenario={scenario} edge={edge} pid={processId} " +
+            $"timestamp_frequency={frequency} mono_before={anchor.Before} " +
+            $"utc={anchor.Utc:O} mono_after={anchor.After}");
+
+    internal static void Run(string scenario, int tick, ScriptRunDiagnostics? run, ScriptTick[] results)
+    {
+        if (!Enabled) return;
+        foreach (var line in RunLines(scenario, tick, run, results, Environment.ProcessId, Stopwatch.Frequency))
+            Write(line);
+    }
+
+    internal static void Anchor(string scenario, string edge, BenchmarkClockAnchor anchor)
+    {
+        if (!Enabled) return;
+        Write(AnchorLine(scenario, edge, anchor, Environment.ProcessId, Stopwatch.Frequency));
+        if (edge == "start") Write(SpanLimits);
     }
 
     private static void Write(string line)

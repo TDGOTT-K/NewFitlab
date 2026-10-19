@@ -6,6 +6,7 @@ internal readonly record struct ScenarioTickTrace(
     int Tick, double Wall, double Kernel, ScriptPhaseTiming ScriptTiming, long End, ScriptTick[] Owners)
 {
     internal double Script => ScriptTiming.TotalMs;
+    internal ScriptRunDiagnostics? Run { get; init; }
 }
 
 // Only consumes the existing buffered measurements, after the scenario's measured loop has ended.
@@ -13,6 +14,23 @@ internal static class ScenarioTickDiagnostics
 {
     internal const double TickGateMs = 1000;
     internal const double ScriptGateMs = 800;
+
+    internal static void WriteRunContext(TextWriter output, string scenario, IReadOnlyList<ScenarioTickTrace> traces,
+        int warmupTicks, int processId, long frequency, BenchmarkClockAnchor start, BenchmarkClockAnchor end)
+    {
+        var violations = traces.Where(t => t.Tick > warmupTicks &&
+            (t.Wall > TickGateMs || t.Script > ScriptGateMs)).Select(t => t.Tick).ToArray();
+        if (violations.Length == 0) return;
+        output.WriteLine(BenchmarkDiagnostics.AnchorLine(scenario, "start", start, processId, frequency));
+        output.WriteLine(BenchmarkDiagnostics.AnchorLine(scenario, "end", end, processId, frequency));
+        output.WriteLine(BenchmarkDiagnostics.SpanLimits);
+        foreach (var trace in traces)
+        {
+            if (!violations.Any(tick => Math.Abs((long)tick - trace.Tick) <= 1)) continue;
+            foreach (var line in BenchmarkDiagnostics.RunLines(scenario, trace.Tick, trace.Run, trace.Owners,
+                processId, frequency)) output.WriteLine(line);
+        }
+    }
 
     internal static void WriteViolations(TextWriter output, string scenario, IReadOnlyList<ScenarioTickTrace> traces,
         int warmupTicks, int processId, long timestampFrequency)

@@ -16,6 +16,7 @@ internal sealed class ScenarioScripts(ScenarioInput input, ReplayProjection proj
     private IReadOnlyDictionary<string, ScriptSnapshot> observations =
         new Dictionary<string, ScriptSnapshot>(StringComparer.Ordinal);
     internal ScriptTick[] LastTicks { get; private set; } = [];
+    internal ScriptRunDiagnostics? LastRun { get; private set; }
     internal string[] DiagnosticOwnerIds => owners.Keys.Order(StringComparer.Ordinal).ToArray();
 
     internal static IReadOnlyDictionary<string, IReadOnlyDictionary<string, string>> Bundles(ScenarioInput input)
@@ -96,14 +97,27 @@ internal sealed class ScenarioScripts(ScenarioInput input, ReplayProjection proj
     internal (IReadOnlyList<object> Records, IReadOnlyDictionary<string, IReadOnlyList<ReplayCommand>> Commands)
         Run()
     {
+        var diagnostic = LastRun = BenchmarkDiagnostics.Enabled ? new ScriptRunDiagnostics(owners.Count) : null;
         var records = new List<object>();
         var commands = new Dictionary<string, IReadOnlyList<ReplayCommand>>(StringComparer.Ordinal);
         var ordered = owners.OrderBy(pair => pair.Key, StringComparer.Ordinal).ToArray();
         var snapshots = ordered.Select(pair =>
             Encoding.UTF8.GetString(ReplayJson.Bytes(Observation(pair.Key)))).ToArray();
+        if (diagnostic is not null) diagnostic.SnapshotDoneAt = System.Diagnostics.Stopwatch.GetTimestamp();
         var results = new ScriptTick[ordered.Length];
+        if (diagnostic is not null) diagnostic.ParallelEnteredAt = System.Diagnostics.Stopwatch.GetTimestamp();
         Parallel.For(0, ordered.Length, new ParallelOptions { MaxDegreeOfParallelism = 8 },
-            i => results[i] = ordered[i].Value.Tick(snapshots[i]));
+            i =>
+            {
+                var thread = diagnostic is null ? 0 : Environment.CurrentManagedThreadId;
+                var entered = diagnostic is null ? 0 : System.Diagnostics.Stopwatch.GetTimestamp();
+                results[i] = ordered[i].Value.Tick(snapshots[i], diagnostic is not null);
+                // Callback tail, before the indexed record write; not an OS/scheduler completion event.
+                if (diagnostic is not null)
+                    diagnostic.Owners[i] = new(ordered[i].Key, entered,
+                        System.Diagnostics.Stopwatch.GetTimestamp(), thread);
+            });
+        if (diagnostic is not null) diagnostic.ParallelJoinedAt = System.Diagnostics.Stopwatch.GetTimestamp();
         if (BenchmarkDiagnostics.Enabled) LastTicks = results;
         for (var i = 0; i < ordered.Length; i++)
         {
@@ -133,7 +147,9 @@ internal sealed class ScenarioScripts(ScenarioInput input, ReplayProjection proj
                 logs, fault, memory = changed ? (object)new { op = "set", value = next } : new { op = "keep" } });
             commands.Add(owner, intents);
         }
-        return (records.AsReadOnly(), commands);
+        var completed = (records.AsReadOnly(), commands);
+        if (diagnostic is not null) diagnostic.ResultsDoneAt = System.Diagnostics.Stopwatch.GetTimestamp();
+        return completed;
     }
 
     internal string Memory(string owner) => memory.GetValueOrDefault(owner, "{}");

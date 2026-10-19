@@ -14,7 +14,11 @@ internal readonly record struct ScriptTick(
     internal double WatchdogLimitMs { get; init; }
     internal double? WatchdogInterruptMs { get; init; }
     internal ScriptExecutionDiagnostics Execution { get; init; }
+    internal ScriptRuntimeCallDiagnostics? RuntimeCall { get; init; }
 }
+
+// Optional call boundary, distinct from the existing timed work after CancelInterrupt.
+internal readonly record struct ScriptRuntimeCallDiagnostics(long EnteredAt, long ReturnedAt, int ManagedThreadId);
 
 // Raw observations only: an interrupted exception is not proof of a heap limit or host contention.
 internal readonly record struct ScriptExecutionDiagnostics(
