@@ -4,10 +4,17 @@ param(
   [string]$OutputDirectory,
   [switch]$SkipProcessInventory,
   [int]$DelaySeconds = 0,
-  [int]$NativeExit = 0
+  [int]$NativeExit = 0,
+  [switch]$WriteMarkers
 )
 
-if ($Mode -eq 'Workload') { Start-Sleep -Seconds $DelaySeconds; exit $NativeExit }
+if ($Mode -eq 'Workload') {
+  if ($WriteMarkers) {
+    Write-Output "synthetic stdout $env:CI_SERIAL_FIXTURE"
+    [Console]::Error.WriteLine('synthetic stderr')
+  }
+  Start-Sleep -Seconds $DelaySeconds; exit $NativeExit
+}
 if ($Mode -eq 'Stall') { Start-Sleep -Seconds 20; exit 0 }
 if ($Mode -eq 'Error') { Write-Error 'Synthetic collector native failure.'; exit 13 }
 # Synthetic payload only. Never collect CIM, foreign identities or real resource values.

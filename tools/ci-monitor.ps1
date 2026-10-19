@@ -17,6 +17,10 @@ param(
   [Parameter(ParameterSetName='Owned')][string]$ObserverScript = "$PSScriptRoot/ci-diagnostics.ps1",
   [Parameter(ParameterSetName='Prepared')]
   [Parameter(ParameterSetName='Owned')][string[]]$ObserverArgumentList = @(),
+  [Parameter(ParameterSetName='Prepared')]
+  [Parameter(ParameterSetName='Owned')][Diagnostics.Stopwatch]$OverallClock,
+  [Parameter(ParameterSetName='Prepared')]
+  [Parameter(ParameterSetName='Owned')][ValidateRange(1, 1500)][int]$OverallTimeoutSeconds = 1500,
   [Parameter(ParameterSetName='Owned')][object]$InitialResourceSample
 )
 
@@ -58,12 +62,16 @@ if ($PSCmdlet.ParameterSetName -eq 'Prepared') {
       TimeoutSeconds = $TimeoutSeconds; ObserverTimeoutSeconds = $ObserverTimeoutSeconds
       SampleIntervalSeconds = $SampleIntervalSeconds; ObserverScript = $ObserverScript
       ObserverArgumentList = $ObserverArgumentList; InitialResourceSample = $PriorResourceSamples[0]
+      OverallClock = $OverallClock; OverallTimeoutSeconds = $OverallTimeoutSeconds
     }
     foreach ($name in @('workload.stdout', 'workload.stderr', 'collector.stdout', 'collector.stderr')) {
       $streams += @{ file = [IO.File]::Open((Join-Path $OutputDirectory "$name.log"),
           'CreateNew', 'Write', 'Read'); task = $null }
     }
     $record.reason = 'final_sample_error'
+    if ($OverallClock -and $OverallClock.Elapsed.TotalSeconds -ge $OverallTimeoutSeconds) {
+      $record.reason = 'overall_timeout'; throw 'Overall deadline expired before final observation.'
+    }
     $collectorStarted = $collector.Start()
     $null = $collector.Handle
     $record.collector_identity = @{
@@ -71,7 +79,12 @@ if ($PSCmdlet.ParameterSetName -eq 'Prepared') {
     }
     $streams[2].task = $collector.StandardOutput.BaseStream.CopyToAsync($streams[2].file)
     $streams[3].task = $collector.StandardError.BaseStream.CopyToAsync($streams[3].file)
-    if (!$collector.WaitForExit($ObserverTimeoutSeconds * 1000)) { throw 'Final observer timeout.' }
+    $waitMs = $ObserverTimeoutSeconds * 1000
+    if ($OverallClock) {
+      $waitMs = [int][Math]::Max(0, [Math]::Min($waitMs,
+        ($OverallTimeoutSeconds - $OverallClock.Elapsed.TotalSeconds) * 1000))
+    }
+    if (!$collector.WaitForExit($waitMs)) { throw 'Final observer timeout or overall deadline.' }
     $record.collector_completed_utc = [DateTime]::UtcNow.ToString('o')
     $record.collector_native_exit = $collector.ExitCode
     if ($collector.ExitCode -ne 0) { throw 'Final observer native failure.' }
@@ -125,6 +138,9 @@ if ($PSCmdlet.ParameterSetName -eq 'Prepared') {
     $record.freshness_check_utc = $checkInstant.ToString('o')
     $record.age_at_check_ms = ($checkInstant - $capturedInstant).TotalMilliseconds
     if ($record.age_at_check_ms -lt 0 -or $record.age_at_check_ms -gt 30000) { throw 'Final sample stale/future.' }
+    if ($OverallClock -and $OverallClock.Elapsed.TotalSeconds -ge $OverallTimeoutSeconds) {
+      $record.reason = 'overall_timeout'; throw 'Overall deadline expired before workload start.'
+    }
     $record.reason = 'launch_error'
     $started = $workload.Start()
     $record.start_return_utc = [DateTime]::UtcNow.ToString('o')
@@ -228,6 +244,9 @@ if ($PSCmdlet.ParameterSetName -eq 'Owned') {
     while ($true) {
       # This thread performs no CIM/process enumeration and never waits for the collector to complete.
       if ($WorkloadProcess.HasExited) { $reason = 'workload_completed'; break }
+      if ($OverallClock -and $OverallClock.Elapsed.TotalSeconds -ge $OverallTimeoutSeconds) {
+        $reason = 'overall_timeout'; break
+      }
       if ($clock.Elapsed.TotalSeconds -ge $executionBudget) { $reason = 'workload_timeout'; break }
       if ($observer) {
         if ($observer.HasExited) {
