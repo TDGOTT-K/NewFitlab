@@ -31,8 +31,7 @@ public static partial class StaticEffectCoverage {
             return EffectCoverageStatus.Implemented;
         if (category == EffectCoverageCategory.Marker) return EffectCoverageStatus.NoStaticAttributeEffect;
         if (category == EffectCoverageCategory.Gap) return EffectCoverageStatus.Unimplemented;
-        // #188: all 11 bearers audited; real published/script pairs; independent script/skill/rig/implant writes.
-        if (effect.EffectId == 6427)
+        if (effect.EffectId == 6427) // #188: 11 audited bearers; published/script captures; independent bonuses.
         {
             reason = "SDE 3503375 remoteSensorBoostFalloff binds fitted source 6/73/54/2044; "
                 + "all eight published bearers have unchanged Pyfa Effect6427 and legacy EveSensorBoost "
@@ -58,6 +57,7 @@ public static partial class StaticEffectCoverage {
         if (effect.EffectId is 1022 or 1023) return ClassifyStarbaseAnchoring(out reason);
         if (effect.EffectId == 1738) return ClassifyHacking(out reason);
         if (effect.EffectId == 2481) return WarpStructureStaticCoverage(out reason);
+        if (effect.EffectId is 4489 or 4490) return AmarrCaldariSuperweaponStaticCoverage(effect.EffectId, out reason);
         if (effect.EffectId == 5934) { // #170 /6072106214: five recipient rules are C7, not source fitting.
             reason = "SDE 3503375 warpScrambleBlockMWDWithNPCEffect has five recipient rules: "
                 + "targetID 105 -> 104 ModAdd, skill3454 1350 -> 1349 ModAdd, 1470 -> 1470 PostAssignment "
