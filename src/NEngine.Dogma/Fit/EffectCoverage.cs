@@ -45,6 +45,7 @@ public static class EffectCoverage
         if (SpecialEffects.Handlers.ContainsKey(effect.EffectId))
             return Verdict(EffectCoverageCategory.Handler, effect.EffectId == 4928
                 ? "initial static armor resistances only; runtime adaptation is not implemented"
+                : effect.EffectId == 6734 ? SkirmishCommandBurst.CoverageReason
                 : effect.EffectId == 6753 ? TitanPhenomena.CoverageReason
                 : effect.EffectId == EntosisLink.EffectId ? EntosisLink.CoverageReason
                 : effect.EffectId == InterdictionField.EffectId ? InterdictionField.CoverageReason
@@ -133,8 +134,6 @@ public static class EffectCoverage
             + "module-local source values are calculated by charge, skill and hull modifiers",
         6733 => "shield burst receiver application is unimplemented; "
             + "source charge/skill/hull modifiers are generic (6737/6777/5573)",
-        6734 => "skirmish burst receiver application is unimplemented; "
-            + "source charge/skill/hull modifiers are generic (6737/6779/5574)",
         6735 => "information burst receiver application is unimplemented; "
             + "source charge/skill/hull modifiers are generic (6737/6778/5575)",
         6736 => "mining burst receiver application is unimplemented; "
