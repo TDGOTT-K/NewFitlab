@@ -299,6 +299,10 @@ public sealed class WarpTravelTests
             foreach (var ship in session.Frames(5, 5).Frames.Single().Entities)
                 Assert.Empty(ship.Locks!);
             Assert.Equal(2, Events(session).Count(e => e.Kind == "lockLost" && e.TimeUs == 4_200_000));
+            Assert.Contains(Events(session), e => e.Kind == "lockLost" && e.SourceId == "alpha"
+                && Equals(e.Details["reason"], "SOURCE_UNAVAILABLE"));
+            Assert.Contains(Events(session), e => e.Kind == "lockLost" && e.SourceId == "tackler"
+                && Equals(e.Details["reason"], "TARGET_UNAVAILABLE"));
             Advance(session, 30);
             Assert.DoesNotContain(Events(session), e => e.Kind == "lockCompleted");
             using var replay = new ReplayTestFile(); session.Export(replay.Path); replay.Verify();

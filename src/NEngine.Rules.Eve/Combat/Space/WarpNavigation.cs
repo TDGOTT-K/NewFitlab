@@ -120,7 +120,7 @@ internal sealed partial class SpaceModule
             long.MinValue + 2, context.Id, 10, ship, 0, 0));
         warps.Write(ship, warp with { Stage = WarpStage.InTransit, Endpoint = route.Endpoint,
             DepartUs = context.TimeUs, ArriveUs = arrival, PaidGJ = cost, Timer = timer });
-        var leftSpace = new CommandData(ship, ship, EntityId.None, 1, 0, 0);
+        var leftSpace = new CommandData(ship, ship, EntityId.None, 1, (long)EveReason.TargetUnavailable, 0);
         context.Send(EveModules.Id(EveModule.Targeting), leftSpace);
         context.Send(EveModules.Id(EveModule.Turrets), leftSpace);
         if (definition.HasDrones) context.Send(EveModules.Id(EveModule.Drones), leftSpace);
