@@ -67,7 +67,7 @@
   {
     "id": "warp-audit-disruption-entry", "group": "pending native warp audit",
     "sourceNotes": "53ac WarpDisruptorTests cold 3242 controls; existing local endpoint policy. No asserted outcome.",
-    "observeAtUs": [0, 1000000, 2000000, 4000000, 7000000, 8000000, 8100000, 10000000, 20000000, 40000000],
+    "observeAtUs": [0, 1000000, 2000000, 4000000, 7000000, 8000000, 9000000, 10000000, 20000000, 40000000],
     "locks": { "alpha": [], "tackler": [] },
     "warpEntry": {
       "speedFraction": 0.75, "maximumAngleDegrees": 5, "destinations": [],
