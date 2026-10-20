@@ -115,6 +115,11 @@ internal sealed partial class SpaceModule(CombatDefinition definition) : ISimula
         if ((SpaceCommand)data.Code == SpaceCommand.Dock)
         {
             Advance(data.Target, context.TimeUs);
+            if (definition.LiveControls && warps.Read(data.Target).Stage == WarpStage.Preparing)
+            {
+                CancelWarp(data.Target, context);
+                navigation.Write(data.Target, new(NavigationMode.Stop, EntityId.None, 0));
+            }
             rows.Write(data.Target, rows.Read(data.Target) with { Velocity = Vec3.Zero });
             controls.Write(data.Target, new(Vec3.Zero, context.TimeUs));
             return;
