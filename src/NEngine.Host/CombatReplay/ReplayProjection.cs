@@ -65,6 +65,7 @@ internal sealed partial class ReplayProjection
                 if (!fit.Data.TryGetTypeAttribute(fit.Data.Type(fit.Items[item.Other].TypeId), 162, out _))
                     missing.Add(new("radius", ship.Id + "/" + item.Path + "/missile", "charge has no SDE radius"));
         }
+        for (var d = 0; d < runtime.Definition.Drones.Length; d++) DroneInfo(d);
         Manifest = new("combat-replay-v1", FitEvalContract.EngineVersion, setup.Fits.First().Value.Data.Build,
             rules.Id, setup.Input.Seed, CombatRuleSet.TickUs, Array.AsReadOnly(setup.Input.Teams.ToArray()),
             initial.AsReadOnly(), missing.AsReadOnly(), setup.Degraded, setup.SetupSourceHash);
@@ -102,7 +103,7 @@ internal sealed partial class ReplayProjection
                 Array.AsReadOnly(new[] { hp.Shield, hp.Armor, hp.Hull }),
                 capacitor.Amount(entity, runtime.World.TimeUs),
                 state, Navigation(ship), locks.AsReadOnly(),
-                Modules(s), new(null, null, null), Frozen(cur)));
+                Modules(s), new(null, null, null), Frozen(cur), DroneGroups(s)));
         }
         ProjectChildren(entities);
         return new(tick, runtime.World.TimeUs, runtime.World.StateHash(), entities.AsReadOnly(),

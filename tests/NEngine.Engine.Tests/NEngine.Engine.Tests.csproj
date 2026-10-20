@@ -47,6 +47,8 @@
                       ReferenceOutputAssembly="false" SetConfiguration="Configuration=Release" />
     <ProjectReference Include="../../tools/NEngine.DataTool/NEngine.DataTool.csproj"
                       ReferenceOutputAssembly="false" SetConfiguration="Configuration=Release" />
+    <ProjectReference Include="../../src/NEngine.Cli/NEngine.Cli.csproj"
+                      ReferenceOutputAssembly="false" SetConfiguration="Configuration=Release" />
     <ProjectReference Include="../../src/NEngine.Data/NEngine.Data.csproj" />
     <ProjectReference Include="../../src/NEngine.Dogma/NEngine.Dogma.csproj" />
     <ProjectReference Include="../../src/NEngine.World/NEngine.World.csproj" />

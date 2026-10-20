@@ -55,7 +55,13 @@ public sealed record ReplayHeat(double? High, double? Mid, double? Low);
 public sealed record ReplayEntity(string Id, IReadOnlyList<double> Pos, IReadOnlyList<double> Vel,
     IReadOnlyList<double> Heading, IReadOnlyList<double>? Hp,
     double? Cap, string State, ReplayNav? Nav, IReadOnlyList<ReplayLock> Locks, IReadOnlyList<ReplayModule> Modules,
-    ReplayHeat Heat, IReadOnlyDictionary<string, double?> Cur);
+    ReplayHeat Heat, IReadOnlyDictionary<string, double?> Cur,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    IReadOnlyList<ReplayDroneGroup>? DroneGroups = null);
+public sealed record ReplayDroneMember(string Id, string Status, string? TargetId);
+public sealed record ReplayDroneGroup(string Path, string Status, string? Order, string? TargetId,
+    IReadOnlyList<ReplayDroneMember> Members, int OccupiedActive, double OccupiedBandwidth,
+    int ActiveLimit, double BandwidthLimit);
 public sealed record ActiveEffect(string EffectId, string Channel, string SourceId, string Module, string TargetId,
     long StartUs, long CycleStartUs, long CycleUs, long? EndUs, IReadOnlyDictionary<string, double> Magnitude);
 public sealed record ReplayEvent(long Seq, long TimeUs, string Kind, string? SourceId, string? TargetId,
