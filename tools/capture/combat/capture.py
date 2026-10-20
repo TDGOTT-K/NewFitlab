@@ -115,6 +115,8 @@ def main():
     parser.add_argument("--retain-warp-evidence", type=Path, help="Retain existing native audit observations")
     parser.add_argument("--drone-commands", action="store_true",
                         help="Opt in to the schema-19 runtime drone evidence batch")
+    parser.add_argument("--heat-commands", action="store_true",
+                        help="Opt in to pending #634 heat inputs; requires an authorized capture window")
     args = parser.parse_args()
     if args.warp_travel and args.drone_commands:
         parser.error("Warp and drone batches are separate opt-in entrypoints")
@@ -126,7 +128,8 @@ def main():
     if args.warp_travel != offline or (offline and (args.work is None or not args.case)):
         parser.error("Warp audit requires the finite offline caller, --work and explicit --case inputs")
     config_name = "warp_travel_scenarios.json" if args.warp_travel else \
-        "drone_scenarios.json" if args.drone_commands else "scenarios.json"
+        "drone_scenarios.json" if args.drone_commands else \
+        "heat_scenarios.json" if args.heat_commands else "scenarios.json"
     configs = legacy.read(Path(__file__).with_name(config_name))
     if args.case and (set(args.case) - {c["id"] for c in configs}
                       or (offline and len(args.case) != len(set(args.case)))):
@@ -196,6 +199,10 @@ def main():
                 participants[-1]["capacitorInjectionPolicy"] = pilot["capacitorInjectionPolicy"]
             if "droneExperiment" in pilot:
                 participants[-1]["droneExperiment"] = pilot["droneExperiment"]
+            if args.heat_commands:
+                for key in ("moduleOverloadExperiment", "moduleThermalDamageExperiment"):
+                    if key in pilot:
+                        participants[-1][key] = pilot[key]
         times = config.get("observeAtUs", [0, 1000000, 4000000, 8000000, 12000000])
         horizon = max(1, (times[-1] + 999999) // 1000000)
         request = {"id": case_id, "seed": config.get("seed", 17),
@@ -213,6 +220,11 @@ def main():
             setup["droneFits"] = {p["id"]: p["eft"] for p in config["pilots"] if "droneExperiment" in p}
             setup["droneGroups"] = config["droneGroups"]
             setup["droneCommands"] = config["droneCommands"]
+        if version == 20:
+            setup["schemaVersion"] = version
+            setup["heatFits"] = {p["id"]: p["eft"] for p in config["pilots"]}
+            setup["heatCommands"] = config["heatCommands"]
+            setup["requiredBurnouts"] = config.get("requiredBurnouts", [])
         if version == 18:
             setup["schemaVersion"] = version
             setup["motionFits"] = {p["id"]: p["eft"] for p in config["pilots"]}
@@ -278,6 +290,9 @@ def main():
         raw = legacy.run([str(dotnet), str(adapter), str(args.data), str(request_path), str(setup_path)], ROOT, env)
         (directory / "raw.json").write_text(raw, encoding="utf-8")
         captured = json.loads(raw)
+        if version == 20 and captured["coverageFailures"]:
+            raise ValueError(f"HEAT_COVERAGE_MISSING: {captured['coverageFailures']}; "
+                             f"retained {directory / 'raw.json'}")
         case = {"schemaVersion": version, "id": case_id, "group": config["group"],
                 "ruleset": "eve-sde-3503375-combat-slice-v1", "partition": 0,
                 "input": captured["input"], "observeAtUs": setup["observeAtUs"]}

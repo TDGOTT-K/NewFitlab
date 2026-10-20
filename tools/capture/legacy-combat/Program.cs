@@ -18,6 +18,11 @@ if (setup.TryGetProperty("warpTravelAudit", out var audit) && audit.GetBoolean()
     Console.WriteLine(WarpTravelCapture.Run(world, setup));
     return;
 }
+if (version == 20)
+{
+    Console.WriteLine(HeatCapture.Run(world, request, setup));
+    return;
+}
 foreach (var s in world.Ships)
 {
     if (s.Drone is not null) continue;
