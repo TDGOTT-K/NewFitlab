@@ -27,7 +27,7 @@ public sealed class MiningBurstTests
             Assert.Equal(state == ModuleState.Active ? 1 : 0, edges.Length);
             if (state != ModuleState.Active) continue;
             var edge = Assert.Single(edges);
-            Assert.Equal((new ItemAttribute(1, 5979), ModifierOperation.PostAssignment, 2471),
+            Assert.Equal((new ItemAttribute(1, 5979), ModifierOperation.PostAssign, 2471),
                 (edge.Target, edge.Operation, edge.Source.Attribute));
             Assert.Equal(edge.Source.Item, edge.SourceItem);
             var cold = FitCompiler.Compile(Shared.Data,

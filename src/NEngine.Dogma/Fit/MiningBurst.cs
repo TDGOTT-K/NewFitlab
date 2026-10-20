@@ -45,7 +45,7 @@ internal static class MiningBurst
         if (charge is not (42829 or 42830 or 42831 or 90733)) return;
 
         // DBuff2474 is part of EVERY package. Do not replace its sampled assignment with a boolean.
-        sink.Add(FitItems.Hull, 5979, ModifierOperation.PostAssignment, 2471);
+        sink.Add(FitItems.Hull, 5979, ModifierOperation.PostAssign, 2471);
         foreach (var item in sink.Items)
         {
             // Original location_required_skill selects ship-mounted modules, not their child charges.
