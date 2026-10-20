@@ -9,7 +9,7 @@ public static partial class StaticEffectCoverage
     // eos/saveddata/fit.py:596-661,1104-1105 separates their registration from recipient writes.
     // Frozen legacy 53ac75391ce1673a2fb591e676a351d10ef51c26: EveCommandBurst.SourceEffect
     // retains all six sources; EveFitting requires explicit context for loaded active reception.
-    // This classification is not an implementation of those receiver writes, including self reception.
+    // #677 adds only the bounded Expedition receiver route, not a new source transformation.
     private static EffectCoverageStatus InformationBurstStaticCoverage(out string reason)
     {
         reason = "SDE 3503375 moduleBonusWarfareLinkInfo has no modifierInfo or expression; "
@@ -25,9 +25,9 @@ public static partial class StaticEffectCoverage
             + "these two controls do not certify numerical coverage of all six bearers; "
             + "charge 6737, information skill/hull 6778/5575 and independent Expedition modifiers "
             + "remain generic; raw Tech II/faction strength is already 1.25; "
-            + "recipient application including self reception, range eligibility, payment and emission "
-            + "lifecycle remain unimplemented runtime behavior; source-boundary decision at medium confidence: "
-            + "https://github.com/TDGOTT-K/NewFitlab/issues/541#issuecomment-6150898286";
-        return EffectCoverageStatus.NoStaticAttributeEffect;
+            + "source-only no-extra-transformation decision at medium confidence: "
+            + "https://github.com/TDGOTT-K/NewFitlab/issues/541#issuecomment-6150898286; "
+            + ExpeditionBurst.CoverageReason;
+        return EffectCoverageStatus.Unimplemented;
     }
 }
