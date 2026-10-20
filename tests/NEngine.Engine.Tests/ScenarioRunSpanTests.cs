@@ -25,13 +25,21 @@ public sealed class ScenarioRunSpanTests
             var teams = new[] { new ScenarioTeam("z", "Z", "#444"), new ScenarioTeam("a", "A", "#444") };
             var fit = CombatReplaySessionTests.Fit("[Rifter, spans]\n");
             IReadOnlyDictionary<string, string> bundle = new Dictionary<string, string>
-                { ["main.js"] = "module.exports.loop=()=>{};" };
+                { ["main.js"] = "module.exports.loop=()=>{RawMemory.set('spans');console.log('retained');};" };
             var session = CombatReplaySession.Open(Shared.Data, new(17, 1, teams,
                 teams.Select(t => new ScenarioShip(t.Id, t.Id, t.Id, fit)).ToArray(),
                 Scripts: teams.ToDictionary(t => t.Id, _ => bundle)));
             try
             {
-                session.Step("spans", 0, budgetMs: 30000);
+                var step = session.Step("spans", 0, budgetMs: 30000);
+                Assert.Empty(Assert.Single(step.Records).Commands);
+                using var records = System.Text.Json.JsonDocument.Parse(ReplayJson.Bytes(step.Records[0].Scripts));
+                foreach (var record in records.RootElement.EnumerateArray())
+                {
+                    Assert.Null(record.GetProperty("fault").GetString());
+                    Assert.Equal("spans", record.GetProperty("memory").GetProperty("value").GetString());
+                    Assert.Equal("retained", record.GetProperty("logs")[0].GetString());
+                }
                 var raw = Read<object?>(session, "ScriptRunMeasurements");
                 if (!enabled) { Assert.Null(raw); return; }
                 Assert.NotNull(raw);
@@ -113,6 +121,13 @@ public sealed class ScenarioRunSpanTests
         Assert.True(anchor.Before <= anchor.After);
         Assert.Equal(DateTimeKind.Utc, anchor.Utc.Kind);
         var run = new ScriptRunDiagnostics(1);
+        run.SnapshotAllocatedBytes = 1234;
+        run.ProcessCpuAfterSnapshot = run.ProcessCpuBefore + 5678;
+        var counters = BenchmarkDiagnostics.RunLines("burst", 3, run, [], 42, 10000000).First();
+        Assert.Contains("snapshot_thread_allocated_bytes=1234", counters);
+        Assert.Contains($"process_cpu_before_ticks={run.ProcessCpuBefore}", counters);
+        Assert.Contains($"process_cpu_after_snapshot_ticks={run.ProcessCpuAfterSnapshot}", counters);
+        Assert.Contains("process_cpu_ticks_per_second=10000000", counters);
         run.Owners[0] = new("z", 10, 20, 7);
         var owner = BenchmarkDiagnostics.RunLines("burst", 3, run,
             [new(1, 1, false, "{}", null)], 42, 10000000).Last();

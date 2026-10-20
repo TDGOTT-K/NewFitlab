@@ -15,7 +15,9 @@ internal sealed class ScriptRunDiagnostics(int ownerCount)
 {
     internal long RunEnteredAt { get; init; } = Stopwatch.GetTimestamp();
     internal int ManagedThreadId { get; init; } = Environment.CurrentManagedThreadId;
+    // Synchronous Run setup + serialization, including diagnostic setup; not total/live/retained heap.
     internal long SnapshotAllocatedBefore { get; } = GC.GetAllocatedBytesForCurrentThread();
+    // Cumulative whole-process CPU; the counter reads are nested within, not identical to, the wall span.
     internal long ProcessCpuBefore { get; } = ProcessCpuTicks();
     internal long SnapshotAllocatedBytes { get; set; }
     internal long ProcessCpuAfterSnapshot { get; set; }
@@ -49,7 +51,8 @@ internal static class BenchmarkDiagnostics
     internal const string SpanLimits = "diagnostic=span-limits managed_thread_id_is_not_os_tid=True " +
         "parallel_spans_are_not_additive=True overhead_included=True utc_bracket_is_not_exact_sync=True " +
         "string_lengths_are_chars_not_allocation_bytes=True elapsed_is_wall_not_cpu=True " +
-        "snapshot_allocations_are_current_thread_only=True cpu_is_process_total_not_thread_or_wait=True";
+        "snapshot_allocations_are_current_thread_only=True cpu_is_process_total_not_thread_or_wait=True " +
+        "counter_windows_are_not_identical_to_wall_span=True";
     internal static bool Enabled => Environment.GetEnvironmentVariable("NENGINE_BENCHMARK_DIAGNOSTICS") == "1";
 
     internal static void Tick(string gate, string scenario, int tick, double wallMs, double kernelMs,
