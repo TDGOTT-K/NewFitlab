@@ -3,6 +3,7 @@ using NEngine.Kernel.Runtime;
 using NEngine.Rules.Eve.Combat;
 using NEngine.Rules.Eve.Combat.Admission;
 using NEngine.Rules.Eve.Combat.Defense;
+using NEngine.Rules.Eve.Combat.Drones;
 using NEngine.Rules.Eve.Combat.Fitted;
 using NEngine.Rules.Eve.Combat.Space;
 using NEngine.Rules.Eve.Combat.Turrets;
@@ -236,7 +237,8 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation, IVisi
         {
             if (!Visible(record.Owner).Contains(input.Target!)) return Reject(record, "INVALID_TARGET");
             for (var d = 0; d < Definition.Drones.Length; d++)
-                if (Definition.Ship(Definition.Drones[d].Owner) == source)
+                if (Definition.Ship(Definition.Drones[d].Owner) == source
+                    && Kernel.Api<DroneApi>(EveModules.Id(EveModule.Drones)).InSpace(Definition.Drone(d)))
                     return Reject(record, "UNSUPPORTED_MECHANISM");
         }
         var locking = input.Action is "lock" or "unlock";

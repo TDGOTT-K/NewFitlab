@@ -259,6 +259,79 @@ public sealed class WarpTravelTests
     }
 
     [Fact]
+    public async Task Recalled_drones_do_not_permanently_block_later_warp()
+    {
+        var input = Input() with { Ships = [Input().Ships[0] with {
+            Fit = CombatReplaySessionTests.Fit("[Vexor, drones]\n\n\n\nHobgoblin II x1\n") },
+            Input().Ships[1], Input().Ships[2]],
+            Commands = [new(1, "red", new("alpha", "warpTo", Target: "beacon", TimeUs: 1_000_000)),
+                new(2, "red", new("alpha", "deactivate", "drone:0", TimeUs: 1_000_001)),
+                new(5, "red", new("alpha", "warpTo", Target: "beacon", TimeUs: 5_000_000))],
+            Setup = Input().Setup + "setup.lock('alpha','tackler');setup.setDroneState('alpha','drone:0',1);"
+                + "setup.setDroneTarget('alpha','drone:0','tackler');" };
+        var session = CombatReplaySession.Open(Shared.Data, input);
+        try
+        {
+            Advance(session, 41);
+            var events = Events(session);
+            Assert.Contains(events, e => e.Kind == "commandRejected"
+                && Equals(e.Details["reason"], "UNSUPPORTED_MECHANISM"));
+            Assert.Single(events, e => e.Kind == "warpRequested" && e.TimeUs == 5_000_000);
+            Assert.Single(events, e => e.Kind == "warpArrived");
+            using var replay = new ReplayTestFile(); session.Export(replay.Path); replay.Verify();
+        }
+        finally { await session.CloseAsync(); }
+    }
+
+    [Theory, InlineData(false), InlineData(true)]
+    public async Task Departure_releases_incoming_and_outgoing_completed_or_pending_locks(bool completed)
+    {
+        var input = Input() with { Setup = Input().Setup + (completed
+                ? "setup.lock('alpha','tackler');setup.lock('tackler','alpha');" : ""),
+            Commands = [.. Input().Commands!,
+                .. completed ? Array.Empty<ScenarioCommand>() : [
+                    new(4, "red", new("alpha", "lock", Target: "tackler", TimeUs: 3_900_000)),
+                    new(4, "blue", new("tackler", "lock", Target: "alpha", TimeUs: 3_900_000))]] };
+        var session = CombatReplaySession.Open(Shared.Data, input);
+        try
+        {
+            Advance(session, 5);
+            foreach (var ship in session.Frames(5, 5).Frames.Single().Entities)
+                Assert.Empty(ship.Locks!);
+            Assert.Equal(2, Events(session).Count(e => e.Kind == "lockLost" && e.TimeUs == 4_200_000));
+            Advance(session, 30);
+            Assert.DoesNotContain(Events(session), e => e.Kind == "lockCompleted");
+            using var replay = new ReplayTestFile(); session.Export(replay.Path); replay.Verify();
+        }
+        finally { await session.CloseAsync(); }
+    }
+
+    [Fact]
+    public async Task Timed_dock_cannot_cross_departure_after_boundary_admission()
+    {
+        var fit = CombatReplaySessionTests.Fit("[Rifter, station]\n\n\n200mm AutoCannon II, EMP S\n");
+        var input = Input() with { Ships = [new("alpha", "red", "A", fit),
+            new("beacon", "red", "B", fit)], Stations = [new("station", 5_000_000, 185)],
+            Commands = [new(1, "red", new("alpha", "warpTo", Target: "beacon", TimeUs: 1_000_000)),
+                new(5, "red", new("alpha", "dock", Target: "station", TimeUs: 4_500_000))],
+            Setup = "setup.place('beacon',[500000,0,0],[0,0,0]);" };
+        var session = CombatReplaySession.Open(Shared.Data, input);
+        try
+        {
+            Advance(session, 30);
+            var events = Events(session);
+            Assert.Contains(events, e => e.Kind == "warpDeparted" && e.TimeUs < 4_500_000);
+            Assert.Contains(events, e => e.Kind == "commandRejected" && e.TimeUs == 4_500_000
+                && Equals(e.Details["reason"], "ENTITY_NOT_IN_SPACE"));
+            Assert.DoesNotContain(events, e => e.Kind == "docked");
+            Assert.Single(events, e => e.Kind == "warpArrived");
+            Assert.Equal("alive", Alpha(session.Frames(30, 30).Frames.Single()).State);
+            using var replay = new ReplayTestFile(); session.Export(replay.Path); replay.Verify();
+        }
+        finally { await session.CloseAsync(); }
+    }
+
+    [Fact]
     public async Task Transit_remains_visible_to_owner_but_not_other_owners_until_arrival()
     {
         var session = CombatReplaySession.Open(Shared.Data, Input());

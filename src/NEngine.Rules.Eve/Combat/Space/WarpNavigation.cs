@@ -106,6 +106,7 @@ internal sealed partial class SpaceModule
             long.MinValue + 2, context.Id, 10, ship, 0, 0));
         warps.Write(ship, warp with { Stage = WarpStage.InTransit, Endpoint = route.Endpoint,
             DepartUs = context.TimeUs, ArriveUs = arrival, PaidGJ = cost, Timer = timer });
+        context.Send(EveModules.Id(EveModule.Targeting), new(ship, ship, EntityId.None, 1, 0, 0));
         context.Emit((int)EveEvent.WarpPaid, ship, nav.Target, EntityId.None, cost);
         context.Emit((int)EveEvent.WarpDeparted, ship, nav.Target, EntityId.None, duration);
     }
