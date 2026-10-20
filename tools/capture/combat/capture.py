@@ -41,6 +41,8 @@ def main():
     parser.add_argument("--data", type=Path)
     parser.add_argument("--validate", action="store_true")
     parser.add_argument("--case", action="append", help="Capture only these scenario ids; repeatable")
+    parser.add_argument("--heat-commands", action="store_true",
+                        help="Opt in to pending #634 heat inputs; requires an authorized capture window")
     args = parser.parse_args()
     args.cli, args.commit = None, legacy.FROZEN_COMMIT
     args.data = args.data or args.legacy_root / "artifacts/sde-mutation-index-002"
@@ -60,7 +62,7 @@ def main():
     manifest = legacy.read(args.data / "manifest.json")
     if manifest["source"]["buildNumber"] != 3503375:
         raise ValueError("Expected pinned SDE 3503375")
-    configs = legacy.read(Path(__file__).with_name("scenarios.json"))
+    configs = legacy.read(Path(__file__).with_name("heat_scenarios.json" if args.heat_commands else "scenarios.json"))
     if args.case and set(args.case) - {c["id"] for c in configs}:
         raise ValueError("Unknown combat case")
     for config in configs:
@@ -97,6 +99,10 @@ def main():
                 participants[-1]["capacitorInjectionPolicy"] = pilot["capacitorInjectionPolicy"]
             if "droneExperiment" in pilot:
                 participants[-1]["droneExperiment"] = pilot["droneExperiment"]
+            if args.heat_commands:
+                for key in ("moduleOverloadExperiment", "moduleThermalDamageExperiment"):
+                    if key in pilot:
+                        participants[-1][key] = pilot[key]
         times = config.get("observeAtUs", [0, 1000000, 4000000, 8000000, 12000000])
         horizon = max(1, (times[-1] + 999999) // 1000000)
         request = {"id": case_id, "seed": config.get("seed", 17),
@@ -105,6 +111,11 @@ def main():
         legacy.save(request_path, request)
         setup = {"locks": config["locks"], "observeAtUs": times}
         version = config.get("schemaVersion", 1)
+        if version == 20:
+            setup["schemaVersion"] = version
+            setup["heatFits"] = {p["id"]: p["eft"] for p in config["pilots"]}
+            setup["heatCommands"] = config["heatCommands"]
+            setup["requiredBurnouts"] = config.get("requiredBurnouts", [])
         if version == 18:
             setup["schemaVersion"] = version
             setup["motionFits"] = {p["id"]: p["eft"] for p in config["pilots"]}
@@ -168,6 +179,9 @@ def main():
         raw = legacy.run([str(dotnet), str(adapter), str(args.data), str(request_path), str(setup_path)], ROOT, env)
         (directory / "raw.json").write_text(raw, encoding="utf-8")
         captured = json.loads(raw)
+        if version == 20 and captured["coverageFailures"]:
+            raise ValueError(f"HEAT_COVERAGE_MISSING: {captured['coverageFailures']}; "
+                             f"retained {directory / 'raw.json'}")
         case = {"schemaVersion": version, "id": case_id, "group": config["group"],
                 "ruleset": "eve-sde-3503375-combat-slice-v1", "partition": 0,
                 "input": captured["input"], "observeAtUs": setup["observeAtUs"]}

@@ -13,6 +13,11 @@ using var seed = JsonDocument.Parse(File.ReadAllText(args[2]));
 var setup = seed.RootElement;
 if (setup.TryGetProperty("cycleLockProbe", out _)) { CycleLockCapture.Run(world, setup); return; }
 var version = setup.TryGetProperty("schemaVersion", out var schema) ? schema.GetInt32() : 1;
+if (version == 20)
+{
+    Console.WriteLine(HeatCapture.Run(world, request, setup));
+    return;
+}
 foreach (var s in world.Ships)
 {
     if (s.Drone is not null) continue;
