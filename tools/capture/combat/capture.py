@@ -2,6 +2,8 @@
 
 python tools/capture/combat/capture.py [--validate]
 Builds the pinned legacy source via the existing capture utility; raw evidence is committed per scenario.
+--warp-travel is a pending raw-only audit, not a combat-case/reference exporter. Requires an authorized
+resource window before execution; no warpTo target/offset mapping or continuous trajectory is inferred.
 """
 import argparse
 import hashlib
@@ -41,7 +43,10 @@ def main():
     parser.add_argument("--data", type=Path)
     parser.add_argument("--validate", action="store_true")
     parser.add_argument("--case", action="append", help="Capture only these scenario ids; repeatable")
+    parser.add_argument("--warp-travel", action="store_true", help="Raw-only native warp audit; no reference export")
     args = parser.parse_args()
+    if args.warp_travel and args.validate:
+        parser.error("The pending warp audit has no committed answers to validate")
     args.cli, args.commit = None, legacy.FROZEN_COMMIT
     args.data = args.data or args.legacy_root / "artifacts/sde-mutation-index-002"
     work = Path(tempfile.mkdtemp(prefix="c1-combat-", dir=args.legacy_root / "artifacts"))
@@ -60,7 +65,8 @@ def main():
     manifest = legacy.read(args.data / "manifest.json")
     if manifest["source"]["buildNumber"] != 3503375:
         raise ValueError("Expected pinned SDE 3503375")
-    configs = legacy.read(Path(__file__).with_name("scenarios.json"))
+    configs = legacy.read(Path(__file__).with_name("warp_travel_scenarios.json" if args.warp_travel
+                                                else "scenarios.json"))
     if args.case and set(args.case) - {c["id"] for c in configs}:
         raise ValueError("Unknown combat case")
     for config in configs:
@@ -101,9 +107,13 @@ def main():
         horizon = max(1, (times[-1] + 999999) // 1000000)
         request = {"id": case_id, "seed": config.get("seed", 17),
                    "horizonSeconds": horizon, "participants": participants}
+        if args.warp_travel:
+            request["warpEntry"] = config["warpEntry"]
         request_path, setup_path = directory / "request.json", directory / "setup.json"
         legacy.save(request_path, request)
         setup = {"locks": config["locks"], "observeAtUs": times}
+        if args.warp_travel:
+            setup.update(warpTravelAudit=True, commands=config["commands"])
         version = config.get("schemaVersion", 1)
         if version == 18:
             setup["schemaVersion"] = version
@@ -168,6 +178,16 @@ def main():
         raw = legacy.run([str(dotnet), str(adapter), str(args.data), str(request_path), str(setup_path)], ROOT, env)
         (directory / "raw.json").write_text(raw, encoding="utf-8")
         captured = json.loads(raw)
+        if args.warp_travel:
+            legacy.save(directory / "audit.json", {
+                "generator": {"tool": "legacy", "version": commit, "data": "3503375",
+                              "coreDllSha256": digest(core.read_bytes()),
+                              "sourceSha256": manifest["source"]["sha256"],
+                              "adapter": "tools/capture/legacy-combat/WarpTravelCapture.cs"},
+                "config": config, "request": request, "setup": setup, "capture": captured,
+            })
+            print(f"{case_id}: raw audit only at {directory}; no combat case or reference exported", flush=True)
+            continue
         case = {"schemaVersion": version, "id": case_id, "group": config["group"],
                 "ruleset": "eve-sde-3503375-combat-slice-v1", "partition": 0,
                 "input": captured["input"], "observeAtUs": setup["observeAtUs"]}

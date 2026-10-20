@@ -1,0 +1,67 @@
+[
+  {
+    "id": "warp-audit-local-endpoint", "group": "pending native warp audit",
+    "sourceNotes": "Pinned WarpEntryTests uses explicit .75/5 policy; WarpInterceptionTests uses local 500000 m endpoint. These are experiment inputs, not new game constants or captured answers. No target/range mapping is asserted.",
+    "observeAtUs": [0, 1000000, 2000000, 4000000, 8000000, 12000000, 16000000, 20000000, 40000000],
+    "locks": { "alpha": [] },
+    "warpEntry": {
+      "speedFraction": 0.75, "maximumAngleDegrees": 5, "destinations": [],
+      "localDestinations": [{ "id": "local", "position": { "x": 500000, "y": 0, "z": 0 },
+                              "allowPartialTravel": false }]
+    },
+    "commands": [{ "timeUs": 0, "ship": "alpha", "kind": "RequestWarp", "destination": "local" }],
+    "pilots": [{ "id": "alpha", "x": 0, "shield": 1, "armor": 1, "eft": "[Rifter, local warp audit]\n" }]
+  },
+  {
+    "id": "warp-audit-cancel", "group": "pending native warp audit",
+    "sourceNotes": "Pinned WarpEntryTests requests at 0 and cancels at 1 second. Capture native outcome; no guaranteed timing/success is inferred for this fitted SDE input.",
+    "observeAtUs": [0, 1000000, 2000000, 8000000, 20000000, 40000000],
+    "locks": { "alpha": [] },
+    "warpEntry": {
+      "speedFraction": 0.75, "maximumAngleDegrees": 5, "destinations": [],
+      "localDestinations": [{ "id": "local", "position": { "x": 500000, "y": 0, "z": 0 },
+                              "allowPartialTravel": false }]
+    },
+    "commands": [
+      { "timeUs": 0, "ship": "alpha", "kind": "RequestWarp", "destination": "local" },
+      { "timeUs": 1000000, "ship": "alpha", "kind": "CancelWarp" }
+    ],
+    "pilots": [{ "id": "alpha", "x": 0, "shield": 1, "armor": 1, "eft": "[Rifter, cancel warp audit]\n" }]
+  },
+  {
+    "id": "warp-audit-low-capacitor", "group": "pending native warp audit",
+    "sourceNotes": "Pinned PartialWarpTests supplies 1e9 m, 400 m/s and 1e-10 capacitor controls. This probe disables partial travel; recharge and rejection remain native observations, not presumed outcomes.",
+    "observeAtUs": [0, 1000000, 2000000, 8000000, 16000000, 30000000, 40000000],
+    "locks": { "alpha": [] },
+    "warpEntry": {
+      "speedFraction": 0.75, "maximumAngleDegrees": 5, "destinations": [],
+      "localDestinations": [{ "id": "local", "position": { "x": 1000000000, "y": 0, "z": 0 },
+                              "allowPartialTravel": false }]
+    },
+    "commands": [{ "timeUs": 0, "ship": "alpha", "kind": "RequestWarp", "destination": "local" }],
+    "pilots": [{ "id": "alpha", "x": 0, "velocity": { "x": 400, "y": 0, "z": 0 },
+                 "shield": 1, "armor": 1, "capacitor": 1e-10, "eft": "[Rifter, warp payment audit]\n" }]
+  },
+  {
+    "id": "warp-audit-admission", "group": "pending native warp audit",
+    "sourceNotes": "Pinned NativeJumpCloakingTests uses a 1000 m local endpoint; WarpEntry.Admission handles missing and too-short destinations. Later native requests need not equal approved persistent warpTo replacement semantics.",
+    "observeAtUs": [0, 1000000, 2000000, 3000000, 4000000, 5000000, 10000000, 20000000, 40000000],
+    "locks": { "alpha": [] },
+    "warpEntry": {
+      "speedFraction": 0.75, "maximumAngleDegrees": 5, "destinations": [],
+      "localDestinations": [
+        { "id": "short", "position": { "x": 1000, "y": 0, "z": 0 }, "allowPartialTravel": false },
+        { "id": "local", "position": { "x": 500000, "y": 0, "z": 0 }, "allowPartialTravel": false }
+      ]
+    },
+    "commands": [
+      { "timeUs": 0, "ship": "alpha", "kind": "RequestWarp", "destination": "missing" },
+      { "timeUs": 1000000, "ship": "alpha", "kind": "RequestWarp", "destination": "short" },
+      { "timeUs": 2000000, "ship": "alpha", "kind": "RequestWarp", "destination": "local" },
+      { "timeUs": 3000000, "ship": "alpha", "kind": "RequestWarp", "destination": "local" },
+      { "timeUs": 4000000, "ship": "alpha", "kind": "StopNavigation" },
+      { "timeUs": 5000000, "ship": "alpha", "kind": "RequestWarp", "destination": "local" }
+    ],
+    "pilots": [{ "id": "alpha", "x": 0, "shield": 1, "armor": 1, "eft": "[Rifter, warp admission audit]\n" }]
+  }
+]
