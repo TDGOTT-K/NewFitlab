@@ -9,6 +9,7 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import tarfile
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -35,6 +36,25 @@ def write(path, value, validate):
         legacy.save(path, value)
 
 
+def offline_extract(work, configs):
+    # Archives are produced from the pinned Git objects by the supervised task caller, never fetched.
+    for name in ("source", "helper"):
+        destination = work / name
+        destination.mkdir()
+        with tarfile.open(work / f"{name}.tar") as stream:
+            for member in stream.getmembers():
+                if not (destination / member.name).resolve().is_relative_to(destination):
+                    raise ValueError("SOURCE_ARCHIVE: unexpected path")
+                if not (member.isfile() or member.isdir()):
+                    raise ValueError("SOURCE_ARCHIVE: unexpected link")
+            stream.extractall(destination)
+    for config in configs:
+        directory = work / config["id"]
+        directory.mkdir()
+        for pilot in config["pilots"]:
+            (directory / f"{pilot['id']}.eft").write_text(pilot["eft"], encoding="utf-8")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--legacy-root", type=Path, default=legacy.LEGACY)
@@ -43,40 +63,60 @@ def main():
     parser.add_argument("--case", action="append", help="Capture only these scenario ids; repeatable")
     parser.add_argument("--heat-commands", action="store_true",
                         help="Opt in to pending #634 heat inputs; requires an authorized capture window")
+    parser.add_argument("--offline-stage", choices=("extract", "requests", "export"),
+                        help="Heat task caller's file-only stage; no child process or implicit restore")
+    parser.add_argument("--work", type=Path, help="Fresh owned U containing archives, native receipts and outputs")
     args = parser.parse_args()
+    offline = args.offline_stage is not None
+    if args.heat_commands != offline or (offline and (args.work is None or not args.case)):
+        parser.error("Heat capture requires the finite offline caller, --work and explicit --case inputs")
+    configs = legacy.read(Path(__file__).with_name("heat_scenarios.json" if args.heat_commands else "scenarios.json"))
+    if args.case and (set(args.case) - {c["id"] for c in configs}
+                      or (offline and len(args.case) != len(set(args.case)))):
+        raise ValueError("Unknown or repeated combat case")
+    configs = [c for c in configs if not args.case or c["id"] in args.case]
     args.cli, args.commit = None, legacy.FROZEN_COMMIT
     args.data = args.data or args.legacy_root / "artifacts/sde-mutation-index-002"
-    work = Path(tempfile.mkdtemp(prefix="c1-combat-", dir=args.legacy_root / "artifacts"))
+    work = args.work.resolve() if offline else Path(tempfile.mkdtemp(
+        prefix="c1-combat-", dir=args.legacy_root / "artifacts"))
+    if offline and args.offline_stage == "extract":
+        offline_extract(work, configs)
+        return
     print(f"Raw capture: {work}", flush=True)
     dotnet = args.legacy_root / ".tools/dotnet/dotnet.exe"
     env = dict(os.environ, DOTNET_ROOT=str(dotnet.parent), DOTNET_NOLOGO="1", DOTNET_CLI_TELEMETRY_OPTOUT="1")
-    cli, commit = legacy.build(args, dotnet, env, work)
+    cli, commit = (work / "build/bin/NEngine.Cli/release/NEngine.Cli.dll", legacy.FROZEN_COMMIT) if offline \
+        else legacy.build(args, dotnet, env, work)
     core = cli.parent / "NEngine.Core.dll"
     adapter_project = Path(__file__).parents[1] / "legacy-combat/legacy-combat.csproj"
     adapter_out = work / "adapter"
-    legacy.run([str(dotnet), "build", str(adapter_project), "-c", "Release", "-m:1",
-                f"-p:LegacyCore={core}", "--artifacts-path", str(adapter_out),
-                "-p:UseSharedCompilation=false"], ROOT, env)
+    if not offline:
+        legacy.run([str(dotnet), "build", str(adapter_project), "-c", "Release", "-m:1",
+                    f"-p:LegacyCore={core}", "--artifacts-path", str(adapter_out),
+                    "-p:UseSharedCompilation=false"], ROOT, env)
     adapter = adapter_out / "bin/legacy-combat/release/legacy-combat.dll"
-    skills, _, _, _, _, _ = legacy.tables(args.data)
+    skills = legacy.tables(args.data)[0] if args.offline_stage != "export" else None
     manifest = legacy.read(args.data / "manifest.json")
     if manifest["source"]["buildNumber"] != 3503375:
         raise ValueError("Expected pinned SDE 3503375")
-    configs = legacy.read(Path(__file__).with_name("heat_scenarios.json" if args.heat_commands else "scenarios.json"))
-    if args.case and set(args.case) - {c["id"] for c in configs}:
-        raise ValueError("Unknown combat case")
     for config in configs:
         case_id = config["id"]
-        if args.case and case_id not in args.case:
-            continue
         directory = work / case_id
-        directory.mkdir()
+        if args.offline_stage == "export":
+            export(config, legacy.read(directory / "request.json"), legacy.read(directory / "setup.json"),
+                   directory, core, commit, manifest, args, work / "export")
+            continue
+        if not offline:
+            directory.mkdir()
         participants = []
         for pilot in config["pilots"]:
             text = directory / f"{pilot['id']}.eft"
-            text.write_text(pilot["eft"], encoding="utf-8")
-            imported = json.loads(legacy.run([str(dotnet), str(cli), "sde-eft-import", "--data", str(args.data),
-                                             "--id", pilot["id"], "--text", str(text)], ROOT, env))
+            if offline:
+                imported = legacy.read(directory / f"{pilot['id']}.import.json")
+            else:
+                text.write_text(pilot["eft"], encoding="utf-8")
+                imported = json.loads(legacy.run([str(dotnet), str(cli), "sde-eft-import", "--data", str(args.data),
+                                                 "--id", pilot["id"], "--text", str(text)], ROOT, env))
             if imported["state"] != "converted":
                 raise ValueError(imported["issues"])
             fit = imported["fit"]
@@ -176,30 +216,39 @@ def main():
             setup["schemaVersion"] = version
             setup["motionFits"] = {p["id"]: p["eft"] for p in config["pilots"] if "velocity" in p}
         legacy.save(setup_path, setup)
+        if offline:
+            continue
         raw = legacy.run([str(dotnet), str(adapter), str(args.data), str(request_path), str(setup_path)], ROOT, env)
         (directory / "raw.json").write_text(raw, encoding="utf-8")
-        captured = json.loads(raw)
-        if version == 20 and captured["coverageFailures"]:
-            raise ValueError(f"HEAT_COVERAGE_MISSING: {captured['coverageFailures']}; "
-                             f"retained {directory / 'raw.json'}")
-        case = {"schemaVersion": version, "id": case_id, "group": config["group"],
-                "ruleset": "eve-sde-3503375-combat-slice-v1", "partition": 0,
-                "input": captured["input"], "observeAtUs": setup["observeAtUs"]}
-        # Semantic JSON hash is stable across indentation and platform newline differences.
-        case_hash = digest(json.dumps(case, sort_keys=True, separators=(",", ":")).encode())
-        evidence = {"request": request, "setup": setup, "capture": captured}
-        evidence_hash = digest(json.dumps(evidence, sort_keys=True, separators=(",", ":")).encode())
-        reference = {"case": case_id, "generator": {"tool": "legacy", "version": commit, "data": "3503375",
-                     "coreDllSha256": digest(core.read_bytes()), "sourceSha256": manifest["source"]["sha256"],
-                     "adapter": "tools/capture/legacy-combat/Program.cs",
-                     "scenarioSha256": case_hash, "evidenceSha256": evidence_hash},
-                     "items": {}, "stats": captured["stats"]}
-        (ROOT / "cases/combat").mkdir(exist_ok=True)
-        (ROOT / "cases/ref/legacy/combat-raw").mkdir(exist_ok=True)
-        write(ROOT / f"cases/combat/{case_id}.json", case, args.validate)
-        write(ROOT / f"cases/ref/legacy/{case_id}.json", reference, args.validate)
-        write(ROOT / f"cases/ref/legacy/combat-raw/{case_id}.json", evidence, args.validate)
-        print(f"{case_id}: {len(captured['stats'])} legacy observations; DLL {digest(core.read_bytes())}", flush=True)
+        export(config, request, setup, directory, core, commit, manifest, args, ROOT)
+
+
+def export(config, request, setup, directory, core, commit, manifest, args, output):
+    case_id, version = config["id"], config.get("schemaVersion", 1)
+    captured = legacy.read(directory / "raw.json")
+    if version == 20 and captured["coverageFailures"]:
+        raise ValueError(f"HEAT_COVERAGE_MISSING: {captured['coverageFailures']}; "
+                         f"retained {directory / 'raw.json'}")
+    case = {"schemaVersion": version, "id": case_id, "group": config["group"],
+            "ruleset": "eve-sde-3503375-combat-slice-v1", "partition": 0,
+            "input": captured["input"], "observeAtUs": setup["observeAtUs"]}
+    # Semantic JSON hash is stable across indentation and platform newline differences.
+    case_hash = digest(json.dumps(case, sort_keys=True, separators=(",", ":")).encode())
+    evidence = {"request": request, "setup": setup, "capture": captured}
+    evidence_hash = digest(json.dumps(evidence, sort_keys=True, separators=(",", ":")).encode())
+    reference = {"case": case_id, "generator": {"tool": "legacy", "version": commit, "data": "3503375",
+                 "coreDllSha256": digest(core.read_bytes()), "sourceSha256": manifest["source"]["sha256"],
+                 "adapter": "tools/capture/legacy-combat/Program.cs",
+                 "scenarioSha256": case_hash, "evidenceSha256": evidence_hash},
+                 "items": {}, "stats": captured["stats"]}
+    if not args.validate:
+        (output / "cases/combat").mkdir(parents=True, exist_ok=True)
+        (output / "cases/ref/legacy/combat-raw").mkdir(parents=True, exist_ok=True)
+    target = ROOT if args.validate else output
+    write(target / f"cases/combat/{case_id}.json", case, args.validate)
+    write(target / f"cases/ref/legacy/{case_id}.json", reference, args.validate)
+    write(target / f"cases/ref/legacy/combat-raw/{case_id}.json", evidence, args.validate)
+    print(f"{case_id}: {len(captured['stats'])} legacy observations; DLL {digest(core.read_bytes())}", flush=True)
 
 
 if __name__ == "__main__":
