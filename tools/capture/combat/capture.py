@@ -4,6 +4,7 @@ python tools/capture/combat/capture.py [--validate]
 Builds the pinned legacy source via the existing capture utility; raw evidence is committed per scenario.
 --warp-travel is a pending raw-only audit, not a combat-case/reference exporter. Requires an authorized
 resource window before execution; no warpTo target/offset mapping or continuous trajectory is inferred.
+Warp stages only read/write owned files; the finite task caller owns every SDK/native process.
 """
 import argparse
 import hashlib
@@ -11,6 +12,7 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import tarfile
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -37,6 +39,38 @@ def write(path, value, validate):
         legacy.save(path, value)
 
 
+def offline_extract(work, configs):
+    # The supervised caller produces both archives from pinned Git objects, never a fetch.
+    for name in ("source", "helper"):
+        destination = work / name
+        destination.mkdir()
+        with tarfile.open(work / f"{name}.tar") as stream:
+            for member in stream.getmembers():
+                if not (destination / member.name).resolve().is_relative_to(destination):
+                    raise ValueError("SOURCE_ARCHIVE: unexpected path")
+                if not (member.isfile() or member.isdir()):
+                    raise ValueError("SOURCE_ARCHIVE: unexpected link")
+            stream.extractall(destination)
+    for config in configs:
+        directory = work / config["id"]
+        directory.mkdir()
+        for pilot in config["pilots"]:
+            (directory / f"{pilot['id']}.eft").write_text(pilot["eft"], encoding="utf-8")
+
+
+def warp_audit(config, directory, core, commit, manifest):
+    # Native pending/rejected/null values stay observations, not a travel-success gate or reference.
+    legacy.save(directory / "audit.json", {
+        "generator": {"tool": "legacy", "version": commit, "data": "3503375",
+                      "coreDllSha256": digest(core.read_bytes()),
+                      "sourceSha256": manifest["source"]["sha256"],
+                      "adapter": "tools/capture/legacy-combat/WarpTravelCapture.cs"},
+        "config": config, "request": legacy.read(directory / "request.json"),
+        "setup": legacy.read(directory / "setup.json"), "capture": legacy.read(directory / "raw.json"),
+    })
+    print(f"{config['id']}: raw audit only at {directory}; no combat case or reference exported", flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--legacy-root", type=Path, default=legacy.LEGACY)
@@ -44,43 +78,62 @@ def main():
     parser.add_argument("--validate", action="store_true")
     parser.add_argument("--case", action="append", help="Capture only these scenario ids; repeatable")
     parser.add_argument("--warp-travel", action="store_true", help="Raw-only native warp audit; no reference export")
+    parser.add_argument("--offline-stage", choices=("extract", "requests", "audit"),
+                        help="Warp caller's file-only stage; no child process or implicit restore")
+    parser.add_argument("--work", type=Path, help="Fresh owned U containing archives, native receipts and outputs")
     args = parser.parse_args()
     if args.warp_travel and args.validate:
         parser.error("The pending warp audit has no committed answers to validate")
+    offline = args.offline_stage is not None
+    if args.warp_travel != offline or (offline and (args.work is None or not args.case)):
+        parser.error("Warp audit requires the finite offline caller, --work and explicit --case inputs")
+    configs = legacy.read(Path(__file__).with_name("warp_travel_scenarios.json" if args.warp_travel
+                                                else "scenarios.json"))
+    if args.case and (set(args.case) - {c["id"] for c in configs}
+                      or (offline and len(args.case) != len(set(args.case)))):
+        raise ValueError("Unknown or repeated combat case")
+    configs = [c for c in configs if not args.case or c["id"] in args.case]
     args.cli, args.commit = None, legacy.FROZEN_COMMIT
     args.data = args.data or args.legacy_root / "artifacts/sde-mutation-index-002"
-    work = Path(tempfile.mkdtemp(prefix="c1-combat-", dir=args.legacy_root / "artifacts"))
+    work = args.work.resolve() if offline else Path(tempfile.mkdtemp(
+        prefix="c1-combat-", dir=args.legacy_root / "artifacts"))
+    if args.offline_stage == "extract":
+        offline_extract(work, configs)
+        return
     print(f"Raw capture: {work}", flush=True)
     dotnet = args.legacy_root / ".tools/dotnet/dotnet.exe"
     env = dict(os.environ, DOTNET_ROOT=str(dotnet.parent), DOTNET_NOLOGO="1", DOTNET_CLI_TELEMETRY_OPTOUT="1")
-    cli, commit = legacy.build(args, dotnet, env, work)
+    cli, commit = (work / "build/bin/NEngine.Cli/release/NEngine.Cli.dll", legacy.FROZEN_COMMIT) if offline \
+        else legacy.build(args, dotnet, env, work)
     core = cli.parent / "NEngine.Core.dll"
     adapter_project = Path(__file__).parents[1] / "legacy-combat/legacy-combat.csproj"
     adapter_out = work / "adapter"
-    legacy.run([str(dotnet), "build", str(adapter_project), "-c", "Release", "-m:1",
-                f"-p:LegacyCore={core}", "--artifacts-path", str(adapter_out),
-                "-p:UseSharedCompilation=false"], ROOT, env)
+    if not offline:
+        legacy.run([str(dotnet), "build", str(adapter_project), "-c", "Release", "-m:1",
+                    f"-p:LegacyCore={core}", "--artifacts-path", str(adapter_out),
+                    "-p:UseSharedCompilation=false"], ROOT, env)
     adapter = adapter_out / "bin/legacy-combat/release/legacy-combat.dll"
-    skills, _, _, _, _, _ = legacy.tables(args.data)
+    skills = legacy.tables(args.data)[0] if args.offline_stage != "audit" else None
     manifest = legacy.read(args.data / "manifest.json")
     if manifest["source"]["buildNumber"] != 3503375:
         raise ValueError("Expected pinned SDE 3503375")
-    configs = legacy.read(Path(__file__).with_name("warp_travel_scenarios.json" if args.warp_travel
-                                                else "scenarios.json"))
-    if args.case and set(args.case) - {c["id"] for c in configs}:
-        raise ValueError("Unknown combat case")
     for config in configs:
         case_id = config["id"]
-        if args.case and case_id not in args.case:
-            continue
         directory = work / case_id
-        directory.mkdir()
+        if args.offline_stage == "audit":
+            warp_audit(config, directory, core, commit, manifest)
+            continue  # Raw-only: never reaches combat case/reference construction below.
+        if not offline:
+            directory.mkdir()
         participants = []
         for pilot in config["pilots"]:
             text = directory / f"{pilot['id']}.eft"
-            text.write_text(pilot["eft"], encoding="utf-8")
-            imported = json.loads(legacy.run([str(dotnet), str(cli), "sde-eft-import", "--data", str(args.data),
-                                             "--id", pilot["id"], "--text", str(text)], ROOT, env))
+            if offline:
+                imported = legacy.read(directory / f"{pilot['id']}.import.json")
+            else:
+                text.write_text(pilot["eft"], encoding="utf-8")
+                imported = json.loads(legacy.run([str(dotnet), str(cli), "sde-eft-import", "--data", str(args.data),
+                                                 "--id", pilot["id"], "--text", str(text)], ROOT, env))
             if imported["state"] != "converted":
                 raise ValueError(imported["issues"])
             fit = imported["fit"]
@@ -175,19 +228,11 @@ def main():
             setup["schemaVersion"] = version
             setup["motionFits"] = {p["id"]: p["eft"] for p in config["pilots"] if "velocity" in p}
         legacy.save(setup_path, setup)
+        if offline:
+            continue  # Requests stage consumes receipts only; native calls are directly supervised roots.
         raw = legacy.run([str(dotnet), str(adapter), str(args.data), str(request_path), str(setup_path)], ROOT, env)
         (directory / "raw.json").write_text(raw, encoding="utf-8")
         captured = json.loads(raw)
-        if args.warp_travel:
-            legacy.save(directory / "audit.json", {
-                "generator": {"tool": "legacy", "version": commit, "data": "3503375",
-                              "coreDllSha256": digest(core.read_bytes()),
-                              "sourceSha256": manifest["source"]["sha256"],
-                              "adapter": "tools/capture/legacy-combat/WarpTravelCapture.cs"},
-                "config": config, "request": request, "setup": setup, "capture": captured,
-            })
-            print(f"{case_id}: raw audit only at {directory}; no combat case or reference exported", flush=True)
-            continue
         case = {"schemaVersion": version, "id": case_id, "group": config["group"],
                 "ruleset": "eve-sde-3503375-combat-slice-v1", "partition": 0,
                 "input": captured["input"], "observeAtUs": setup["observeAtUs"]}
