@@ -1,6 +1,8 @@
 using NEngine.Kernel.Runtime;
 using NEngine.Rules.Eve.Combat.Capacitor;
+using NEngine.Rules.Eve.Combat.Cycles;
 using NEngine.Rules.Eve.Combat.Defense;
+using NEngine.Rules.Eve.Combat.Drones;
 
 namespace NEngine.Rules.Eve.Combat.Space;
 
@@ -33,7 +35,7 @@ internal sealed partial class SpaceModule
         var defense = context.Api<DefenseApi>(EveModules.Id(EveModule.Defense));
         var reason = !defense.InSpace(ship) ? EveReason.EntityNotInSpace
             : !defense.InSpace(target) ? EveReason.TargetUnavailable
-            : !fitted.WarpTravelSupported(ship) ? EveReason.UnsupportedMechanism
+            : !fitted.WarpTravelSupported(ship) || HasDeployedDrones(ship, context) ? EveReason.UnsupportedMechanism
             : WarpGeometry(ship, target, item.Data.Value, context.TimeUs).Distance is < WarpTravel.MinimumDistance
                 or > WarpTravel.MaximumDistance
                 ? EveReason.WarpTooShort : EveReason.None;
@@ -50,6 +52,16 @@ internal sealed partial class SpaceModule
         SetNavigationThrust(ship, context.TimeUs, defense);
         context.Emit((int)EveEvent.WarpRequested, ship, target, EntityId.None, item.Data.Value);
         ScheduleWarp(ship, context);
+    }
+
+    private bool HasDeployedDrones(EntityId ship, ModuleContext context)
+    {
+        if (!definition.HasDrones) return false;
+        var drones = context.Api<DroneApi>(EveModules.Id(EveModule.Drones));
+        for (var d = 0; d < definition.Drones.Length; d++)
+            if (definition.Ship(definition.Drones[d].Owner) == ship && drones.InSpace(definition.Drone(d)))
+                return true;
+        return false;
     }
 
     // The approved target offset maps to the near-side point on the departure approach ray.
@@ -81,6 +93,8 @@ internal sealed partial class SpaceModule
         var defense = context.Api<DefenseApi>(EveModules.Id(EveModule.Defense));
         if (!defense.InSpace(ship) || !defense.InSpace(nav.Target))
         { FailWarp(ship, context, EveReason.TargetUnavailable); return; }
+        if (HasDeployedDrones(ship, context))
+        { FailWarp(ship, context, EveReason.UnsupportedMechanism); return; }
         var route = WarpGeometry(ship, nav.Target, nav.Range, context.TimeUs);
         if (route.Distance < WarpTravel.MinimumDistance || route.Distance > WarpTravel.MaximumDistance)
         { FailWarp(ship, context, EveReason.WarpTooShort); return; }
@@ -106,7 +120,11 @@ internal sealed partial class SpaceModule
             long.MinValue + 2, context.Id, 10, ship, 0, 0));
         warps.Write(ship, warp with { Stage = WarpStage.InTransit, Endpoint = route.Endpoint,
             DepartUs = context.TimeUs, ArriveUs = arrival, PaidGJ = cost, Timer = timer });
-        context.Send(EveModules.Id(EveModule.Targeting), new(ship, ship, EntityId.None, 1, 0, 0));
+        var leftSpace = new CommandData(ship, ship, EntityId.None, 1, 0, 0);
+        context.Send(EveModules.Id(EveModule.Targeting), leftSpace);
+        context.Send(EveModules.Id(EveModule.Turrets), leftSpace);
+        if (definition.HasDrones) context.Send(EveModules.Id(EveModule.Drones), leftSpace);
+        CycleLifecycle.Notify(definition, fitted, context, ship);
         context.Emit((int)EveEvent.WarpPaid, ship, nav.Target, EntityId.None, cost);
         context.Emit((int)EveEvent.WarpDeparted, ship, nav.Target, EntityId.None, duration);
     }

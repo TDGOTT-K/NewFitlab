@@ -9,7 +9,6 @@ using NEngine.Rules.Eve.Combat.Space;
 using NEngine.Rules.Eve.Combat.Turrets;
 using NEngine.Rules.Eve.Combat.Targeting;
 using NEngine.Rules.Eve.Combat.Station;
-using NEngine.Rules.Eve.Combat.Drones;
 using NEngine.World;
 using WorldModel = NEngine.World.World;
 
