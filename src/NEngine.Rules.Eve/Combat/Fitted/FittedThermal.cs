@@ -136,6 +136,7 @@ internal sealed partial class FittedModuleState
         var member = input.Members[index];
         var fraction = racks[member.Rack].Read(ship).At(context.TimeUs);
         var online = 0;
+        // Pinned53ac ModuleThermal.Sample counts all racks; only recipients are rack-local.
         for (var m = 0; m < input.Members.Length; m++)
             if (input.Members[m].Online && thermal[m].Read(ship).BurnedAtUs < 0) online++;
         for (var m = 0; m < input.Members.Length; m++)

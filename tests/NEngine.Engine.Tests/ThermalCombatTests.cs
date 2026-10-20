@@ -1,5 +1,6 @@
 using System.Text.Json;
 using NEngine.Check;
+using NEngine.Dogma.Fit;
 using NEngine.Host;
 using NEngine.Host.CombatReplay;
 using NEngine.Kernel.Admission;
@@ -77,6 +78,58 @@ public sealed class ThermalCombatTests
             "[Rifter, heat]\n\n\n125mm Gatling AutoCannon I, EMP S\n")),
          new("target", "blue", "Target", CombatReplaySessionTests.Fit("[Caracal, target]\n"))],
         Setup: "setup.place('target',[1000,0,0],[0,0,0]);setup.lock('owner','target');");
+
+    [Fact]
+    public async Task Thermal_chance_uses_online_modules_across_all_racks_as_in_pinned_reference()
+    {
+        const string eft = "[Rifter, racks]\nDamage Control II\n\nCap Recharger II\n"
+            + "\n125mm Gatling AutoCannon I, EMP S\n";
+        var input = Input();
+        input = input with { Ships = input.Ships.Select(s => s.Id == "owner"
+                ? s with { Fit = CombatReplaySessionTests.Fit(eft) } : s).ToArray(),
+            Setup = input.Setup + "setup.setModuleState('owner','high:0','overload');"
+                + "setup.setModuleTarget('owner','high:0','target');" };
+        var session = CombatReplaySession.Open(Shared.Data, input);
+        try
+        {
+            var chance = session.Step("hot", 0, 4, 30000).Frames.SelectMany(f => f.Events)
+                .First(e => e.Kind == "thermalChance");
+            var values = FitCompiler.Compile(Shared.Data,
+                Eft.Parse(Shared.Data, eft, SkillProfile.AllFive, ModuleState.Online).Fit!).Evaluate().Items;
+            var hull = values["ship"];
+            var fraction = new RackHeatRow(0, 0, hull[1224] * values["high:0"][1180], hull[1179])
+                .At(chance.TimeUs);
+            var slots = hull[14] + hull[13] + hull[12] + hull[1137];
+            Assert.Equal(fraction * (3 / slots), (double)chance.Details["value"]!, 12);
+        }
+        finally { await session.CloseAsync(); }
+    }
+
+    [Fact]
+    public void Burned_modules_still_apply_repeat_and_deactivate_controls_with_command_outcomes()
+    {
+        var c = HeatCombatCase.Read(File("self-burnout"));
+        var admitted = c.Compile(Shared.Data);
+        var simulation = new Simulation(admitted.Simulation);
+        var entity = admitted.Definition.Module(0);
+        EventSeed Control(long time, int code, long token) => new(time,
+            EvePhases.Id(EvePhase.PreDecisionReload), 100 + time, EveModules.Id(EveModule.Turrets),
+            code, entity, token, -1);
+        var commands = c.Commands(admitted.Definition).Concat([
+            Control(4000000, 93, 0), Control(4000001, 5, 0), Control(4000002, 93, 1)]).ToArray();
+        Assert.True(simulation.Enqueue(FutureInputAdmission.Compile(admitted.Simulation, 0, commands).Value!));
+        simulation.AdvanceTo(4000000);
+        Assert.True(simulation.Api<ThermalApi>(EveModules.Id(EveModule.Fitted)).Burned(entity));
+        var control = simulation.Api<NEngine.Rules.Eve.Combat.Cycles.CycleControlApi>(EveModules.Id(EveModule.Turrets));
+        Assert.False(control.Read(entity).AutoRepeat);
+        simulation.AdvanceTo(4000002);
+        Assert.True(control.Read(entity).AutoRepeat);
+        Assert.False(control.Read(entity).DesiredActive);
+        var outcomes = simulation.DrainEvents().Where(e => e.TimeUs is >= 4000000 and <= 4000002
+            && e.Code is (int)EveEvent.CommandAccepted or (int)EveEvent.CommandRejected).ToArray();
+        Assert.Equal(3, outcomes.Length);
+        Assert.All(outcomes, e => Assert.Equal((int)EveEvent.CommandAccepted, e.Code));
+    }
 
     [Fact]
     public void Removing_overload_intent_changes_the_real_cycle_and_prevents_captured_burnout()

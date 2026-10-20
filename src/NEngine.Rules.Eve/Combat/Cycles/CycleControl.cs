@@ -63,7 +63,7 @@ internal sealed class CycleControl(CombatDefinition definition, ISimulationModul
         var stop = StopCode(module.Kind);
         var start = StartCode(module.Kind);
         var code = item.Data.Code;
-        if (thermal.Burned(entity))
+        if (thermal.Burned(entity) && code != stop && code != SetAutoRepeat)
         {
             if (code == start)
                 ProjectionFacts.Command(definition, context, item, definition.Ship(module.Ship),
