@@ -116,21 +116,27 @@ internal sealed class ScriptObservation(ReplayProjection projection, ReplayWorld
         }
 
         // A public station endpoint does not make another owner's service activity public.
-        // Both endpoints must be permitted, and non-destruction facts still require an owned ship source.
-        var visible = events.Where(e => (e.SourceId is not null || e.TargetId is not null)
+        // An owned late warp failure survives target loss, with the hidden target stripped below.
+        var visible = events.Where(e => e.Kind == "warpFailed" && e.SourceId is not null && own.Contains(e.SourceId)
+            || (e.SourceId is not null || e.TargetId is not null)
             && (e.SourceId is null || ids.Contains(e.SourceId)) && (e.TargetId is null || ids.Contains(e.TargetId))
             && (e.Kind == "destroyed" || e.SourceId is not null && own.Contains(e.SourceId)));
 
-        // Do not forward raw details or sequence. Only the approved capacity rejection code crosses
+        // Do not forward raw details or sequence. Only approved owner-result codes cross
         // this owner-only command-result boundary; HP/cap, hidden IDs and global counters stay private.
         return Array.AsReadOnly(visible.Select(e => new ScriptEvent(e.TimeUs, e.Kind, e.SourceId,
-            e.TargetId, CommandCode(e))).ToArray());
+            e.TargetId is not null && ids.Contains(e.TargetId) ? e.TargetId : null, CommandCode(e))).ToArray());
     }
 
     private static int? CommandCode(ReplayEvent e)
     {
-        if (e.Kind != "commandRejected") return null;
-        return e.Details.TryGetValue("reason", out var reason) && Equals(reason, "LOCK_LIMIT") ? -8 : null;
+        if (e.Kind is not ("commandRejected" or "warpFailed")) return null;
+        _ = e.Details.TryGetValue("reason", out var reason);
+        return reason switch
+        {
+            "LOCK_LIMIT" => -8, "INSUFFICIENT_CAPACITOR" => -6,
+            "WARP_LOCAL_DISTANCE_TOO_SHORT" => -9, "TARGET_UNAVAILABLE" => -7, _ => null,
+        };
     }
 
     private static object Vector(IReadOnlyList<double> p) => new { x = p[0], y = p[1], z = p[2] };

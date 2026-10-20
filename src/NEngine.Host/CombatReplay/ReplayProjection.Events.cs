@@ -126,6 +126,9 @@ internal sealed partial class ReplayProjection
             {
                 if (!EffectEvent(e, details)) continue;
             }
+            if (e.Code == (int)EveEvent.WarpPaid) details["capacitorSpent"] = e.Value;
+            if (e.Code == (int)EveEvent.WarpDeparted)
+            { details["durationUs"] = (long)e.Value; details["arriveAtUs"] = e.TimeUs + (long)e.Value; }
             if (e.Code is (int)EveEvent.CommandAccepted or (int)EveEvent.CommandRejected)
             {
                 if (!commandIds.TryGetValue(e.Sequence, out var commandId)) continue;
@@ -180,6 +183,9 @@ internal sealed partial class ReplayProjection
         EveEvent.CommandAccepted => "commandApplied", EveEvent.CommandRejected => "commandRejected",
         EveEvent.StationDocked => "docked", EveEvent.StationUndocked => "undocked",
         EveEvent.StationResupplied => "resupplied",
+        EveEvent.WarpRequested => "warpRequested", EveEvent.WarpPaid => "warpPaid",
+        EveEvent.WarpDeparted => "warpDeparted", EveEvent.WarpArrived => "warpArrived",
+        EveEvent.WarpFailed => "warpFailed", EveEvent.WarpCancelled => "warpCancelled",
         EveEvent.DroneStateChanged => "droneState", _ => null,
     };
     private static string Channel(ModuleKind kind) => kind switch

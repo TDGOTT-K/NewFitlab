@@ -21,7 +21,8 @@ internal static class ProjectionFacts
         var outcome = context.Emit((int)(accepted
             ? EveEvent.CommandAccepted : EveEvent.CommandRejected), source, target, subject, 0,
             reason: (int)reason);
-        var navigation = item.Data.Module == EveModules.Id(EveModule.Space) && item.Data.Code is >= 2 and <= 6;
+        var navigation = item.Data.Module == EveModules.Id(EveModule.Space)
+            && (item.Data.Code is >= 2 and <= 6 or 8);
         if (!definition.ReplayProjection || item.Data.Value != -1 && !navigation
             && item.Data.Module != StationFactory.Module) return;
         // Split the integer so no command sequence loses precision in the numerical fact payload.

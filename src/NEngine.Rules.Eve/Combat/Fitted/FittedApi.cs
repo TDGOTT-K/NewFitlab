@@ -28,6 +28,16 @@ public sealed class FittedApi
     public double ScanResolution(EntityId ship) => Attribute(ship, definition.Body(ship.Index).Fitted!.ScanSlot);
     public double WarpStatus(EntityId ship) => Attribute(ship, definition.Body(ship.Index).Fitted!.WarpSlot);
 
+    public bool WarpTravelSupported(EntityId ship) => definition.Body(ship.Index).Fitted is
+        { WarpBaseSpeedSlot: >= 0, WarpMultiplierSlot: >= 0, WarpCostSlot: >= 0 }
+        && WarpSpeed(ship) is >= 0.01 and <= 100 && double.IsFinite(WarpCost(ship)) && WarpCost(ship) >= 0;
+    public double WarpSpeed(EntityId ship)
+    {
+        var fit = definition.Body(ship.Index).Fitted!;
+        return Attribute(ship, fit.WarpBaseSpeedSlot) * Attribute(ship, fit.WarpMultiplierSlot);
+    }
+    public double WarpCost(EntityId ship) => Attribute(ship, definition.Body(ship.Index).Fitted!.WarpCostSlot);
+
     /// <summary>
     /// Current settled receiver 2116, shared by repair and capacitor delivery.
     /// This scales incoming amounts; it is not an activation permission or a source-ship bonus.

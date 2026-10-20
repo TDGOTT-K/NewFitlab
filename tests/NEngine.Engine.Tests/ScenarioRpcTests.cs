@@ -217,7 +217,7 @@ public sealed class ScenarioRpcTests
         // Header engineVersion length varies by build; accounting is separately tested against live budgets.
         Assert.True(step["recordBytes"]!.GetValue<long>() > 0);
         step.AsObject().Remove("recordBytes"); expected.AsObject().Remove("recordBytes");
-        Assert.True(JsonNode.DeepEquals(expected, step));
+        Assert.True(JsonNode.DeepEquals(expected, step), step.ToJsonString());
         Assert.True(JsonNode.DeepEquals(Fixture("frames.response.json"), Result(Query("scenario.frames",
             new { sessionId = id, fromTick = 0, toTick = 2 }))));
         Assert.True(JsonNode.DeepEquals(Fixture("observe.response.json"), Result(Query("scenario.observe",

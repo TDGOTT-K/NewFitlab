@@ -1,6 +1,7 @@
 using NEngine.Kernel.Attributes;
 using NEngine.Kernel.Runtime;
 using NEngine.Rules.Eve.Combat.Fitted;
+using NEngine.Rules.Eve.Combat.Capacitor;
 using NEngine.Rules.Eve.Combat.Station;
 
 namespace NEngine.Rules.Eve.Combat.Space;
@@ -68,13 +69,18 @@ internal sealed partial class SpaceModule(CombatDefinition definition) : ISimula
             controls.Write(ship, new(motion?.Thrust ?? Vec3.Zero, 0));
         }
         ScheduleTick(context, TickUs);
-        if (definition.LiveControls) InitializeNavigation(context);
+        if (definition.LiveControls) { InitializeNavigation(context); InitializeWarp(context); }
     }
 
     public void Bind(ModuleContext context)
     {
         fitted = context.Api<FittedApi>(EveModules.Id(EveModule.Fitted));
         attributes = FittedCommands.Bind(context, definition);
+        if (definition.LiveControls)
+        {
+            capacitor = context.Api<CapacitorApi>(EveModules.Id(EveModule.Capacitor));
+            warpPayment = CapacitorCommands.Bind(context);
+        }
         if (definition.StationLifecycle)
         {
             station = context.Api<StationApi>(StationFactory.Module);
@@ -84,6 +90,9 @@ internal sealed partial class SpaceModule(CombatDefinition definition) : ISimula
     public void Handle(in ScheduledEvent item, ModuleContext context)
     {
         if (definition.LiveControls && item.Data.Code == 7) { Guide(item, context); return; }
+        if (definition.LiveControls && item.Data.Code == 8) { RequestWarp(item, context); return; }
+        if (definition.LiveControls && item.Data.Code == 9) { PrepareWarp(item, context); return; }
+        if (definition.LiveControls && item.Data.Code == 10) { ArriveWarp(item, context); return; }
         if (definition.LiveControls && item.Data.Code is >= 2 and <= 6)
         { Navigate(item, context); return; }
         AdvanceShips(context);
@@ -103,9 +112,25 @@ internal sealed partial class SpaceModule(CombatDefinition definition) : ISimula
     public void Apply(in DeferredCommand command, ModuleContext context)
     {
         var data = command.Data;
+        if (data.Code == Destruction.Command)
+        {
+            if (warps.Read(data.Target).Stage is WarpStage.Preparing or WarpStage.InTransit)
+            {
+                Advance(data.Target, context.TimeUs);
+                CancelWarp(data.Target, context);
+                navigation.Write(data.Target, new(NavigationMode.Stop, EntityId.None, 0));
+                controls.Write(data.Target, new(Vec3.Zero, context.TimeUs));
+            }
+            return;
+        }
         if ((SpaceCommand)data.Code == SpaceCommand.Dock)
         {
             Advance(data.Target, context.TimeUs);
+            if (definition.LiveControls && warps.Read(data.Target).Stage == WarpStage.Preparing)
+            {
+                CancelWarp(data.Target, context);
+                navigation.Write(data.Target, new(NavigationMode.Stop, EntityId.None, 0));
+            }
             rows.Write(data.Target, rows.Read(data.Target) with { Velocity = Vec3.Zero });
             controls.Write(data.Target, new(Vec3.Zero, context.TimeUs));
             return;

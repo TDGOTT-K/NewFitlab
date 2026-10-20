@@ -243,6 +243,8 @@ internal sealed partial class TargetingModule(CombatDefinition definition) : ISi
             return;
         }
         var destroyed = command.Data.Target;
+        var reason = command.Data.Token == (long)EveReason.TargetUnavailable
+            ? EveReason.TargetUnavailable : EveReason.TargetDestroyed;
         for (var i = 0; i < definition.Ships.Length; i++)
         {
             var ship = definition.Ship(i);
@@ -261,7 +263,7 @@ internal sealed partial class TargetingModule(CombatDefinition definition) : ISi
             {
                 rows.Write(ship, row.Without(destroyed.Index));
                 context.Emit((int)EveEvent.LockLost, ship, destroyed, EntityId.None, 0,
-                    reason: (int)EveReason.TargetDestroyed);
+                    reason: (int)reason);
             }
         }
     }

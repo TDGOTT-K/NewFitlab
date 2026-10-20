@@ -11,7 +11,8 @@ public sealed record StationDefinition(int ChargeTypeId, long InitialQuantity, l
 
 public enum StationCommand : byte { Dock = 1, Undock, Resupply, Move, Activate, Lock }
 internal enum StationEvent { Dock = 1, Undock, Resupply, Move, Complete }
-public enum StationFailure : byte { None, DockingPrevented, SessionTimer, NotDocked, AlreadyDocked, Busy, Full }
+public enum StationFailure : byte
+{ None, DockingPrevented, SessionTimer, NotDocked, AlreadyDocked, Busy, Full, InTransit }
 
 /// <summary>Station owns a dedicated slot after the ordinary Eve module families.</summary>
 public sealed class StationFactory(CombatDefinition definition) : IModuleFactory
