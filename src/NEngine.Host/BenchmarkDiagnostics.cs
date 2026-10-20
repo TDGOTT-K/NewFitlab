@@ -129,10 +129,21 @@ internal static class BenchmarkDiagnostics
                 $"managed_thread_id={owner.ManagedThreadId} delegate_entered_at={owner.EnteredAt} " +
                 $"delegate_returned_at={owner.ReturnedAt} {boundary} " +
                 $"runtime_started_at={result.Execution.StartedAt} runtime_ended_at={result.Execution.EndedAt} " +
+                ExecutionBoundary(result.Execution) + " " +
                 PrepareBoundary(call?.Prepare) + (call is { } measured
                     ? " " + CounterBoundary("execution", measured.Counters) : "");
         }
     }
+
+    private static string ExecutionBoundary(ScriptExecutionDiagnostics execution) =>
+        string.Create(CultureInfo.InvariantCulture,
+            $"runtime_deadline_at={execution.DeadlineAt} runtime_checked_at={execution.CheckedAt} " +
+            $"runtime_interrupted_at={execution.InterruptedAt} runtime_speed={execution.Speed} " +
+            $"runtime_resource_limited={execution.ResourceLimited} " +
+            $"runtime_exception_type={execution.ExceptionType ?? "none"} " +
+            $"runtime_exception_fatal={execution.ExceptionFatal?.ToString() ?? "none"} " +
+            $"runtime_exception_at={execution.ExceptionAt?.ToString(CultureInfo.InvariantCulture) ?? "none"} " +
+            $"runtime_exception_phase={execution.ExceptionPhase ?? "none"}");
 
     private static string PrepareBoundary(ScriptPrepareDiagnostics? prepare) => prepare is { } captured
         ? $"prepare_status=CAPTURED quote_entered_at={captured.QuoteEnteredAt} " +

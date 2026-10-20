@@ -136,6 +136,26 @@ public sealed class ScenarioRunSpanTests
         Assert.DoesNotContain("runtime_call_entered_at=0", owner);
     }
 
+    [Fact]
+    public void OwnerOutputRetainsCapturedWatchdogAndExceptionContextIncludingNulls()
+    {
+        var run = new ScriptRunDiagnostics(1);
+        run.Owners[0] = new("a", 1, 100, 7);
+        var execution = new ScriptExecutionDiagnostics(10, 90, 40, 80, 45,
+            0.25, true, "ScriptInterruptedException", false, 60, "execute");
+        var tick = new ScriptTick(1, 1, true, null, "interrupted") { Execution = execution };
+        var line = BenchmarkDiagnostics.RunLines("burst", 3, run, [tick], 42, 10000000).Last();
+        Assert.Contains("runtime_started_at=10 runtime_ended_at=90 runtime_deadline_at=40 " +
+            "runtime_checked_at=80 runtime_interrupted_at=45 runtime_speed=0.25 " +
+            "runtime_resource_limited=True runtime_exception_type=ScriptInterruptedException " +
+            "runtime_exception_fatal=False runtime_exception_at=60 runtime_exception_phase=execute", line);
+        tick = tick with { Execution = execution with
+            { ExceptionType = null, ExceptionFatal = null, ExceptionAt = null, ExceptionPhase = null } };
+        line = BenchmarkDiagnostics.RunLines("burst", 3, run, [tick], 42, 10000000).Last();
+        Assert.Contains("runtime_exception_type=none runtime_exception_fatal=none " +
+            "runtime_exception_at=none runtime_exception_phase=none", line);
+    }
+
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
