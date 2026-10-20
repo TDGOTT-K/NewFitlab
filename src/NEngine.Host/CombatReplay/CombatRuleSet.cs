@@ -45,7 +45,7 @@ public sealed class CombatRuleSet
                     occupancy = "pending-and-completed",
                 },
                 damagePolicy = "proportional-no-bleed-v1", turretPolicy = CombatAdmissionDomain,
-                missilePolicy = "signature-contact-1000000us-v1", dronePolicy = "two-speed-100000us-v1",
+                missilePolicy = "signature-contact-1000000us-v1", dronePolicy = "runtime-orders-two-speed-100000us-v2",
                 capacitorPolicy = "analytic-recharge-v1", repairPolicy = "paid-repair-cycle-v7",
                 effectPolicy = "fitted-dynamic-stacking-v1", scriptPolicy = "initial-commonjs-v1",
                 scripts = new { limit = 20, burstLimit = 100, bucketMax = 10000, initialBucket = 0,

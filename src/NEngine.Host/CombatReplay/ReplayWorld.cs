@@ -8,6 +8,7 @@ using NEngine.Rules.Eve.Combat.Space;
 using NEngine.Rules.Eve.Combat.Turrets;
 using NEngine.Rules.Eve.Combat.Targeting;
 using NEngine.Rules.Eve.Combat.Station;
+using NEngine.Rules.Eve.Combat.Drones;
 using NEngine.World;
 using WorldModel = NEngine.World.World;
 
@@ -110,14 +111,25 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation, IVisi
         var key = input.Ship + "/" + input.Module;
         if (input.Module?.StartsWith("drone:", StringComparison.Ordinal) == true)
         {
-            if (input.Action != "deactivate") return Reject(record, "UNSUPPORTED_MECHANISM");
+            var order = input.Action switch
+            {
+                "droneLaunch" => DroneOrder.Launch,
+                "droneEngage" => DroneOrder.Engage,
+                "droneReturnToBay" or "deactivate" => DroneOrder.ReturnToBay,
+                _ => (DroneOrder)0,
+            };
+            if ((int)order == 0) return Reject(record, "UNSUPPORTED_MECHANISM");
+            if ((order == DroneOrder.Engage) != (input.Target is not null)) return Reject(record, "INVALID_ARGS");
+            var target = command.Target != GlobalId.None && context.TryLocal(command.Target, out var local)
+                ? Definition.ShipOrdinal(local) : -1;
             var recalls = new List<EventSeed>();
             for (var d = 0; d < Definition.Drones.Length; d++)
             {
                 var drone = Definition.Drones[d];
                 if (Definition.Ships[drone.Owner].Id == input.Ship && drone.Parameters.FitPath == input.Module)
-                    recalls.Add(new(time, EvePhases.Id(EvePhase.PreDecisionReload),
-                        record.CommandSeq, EveModules.Id(EveModule.Drones), 3, Definition.Drone(d), 0, 0));
+                    recalls.Add(new(time, EvePhases.Id(EvePhase.OrdinaryActivation),
+                        record.CommandSeq, EveModules.Id(EveModule.Drones), (int)order,
+                        Definition.Drone(d), target, -1));
             }
             return recalls.Count == 0 ? Reject(record, "UNSUPPORTED_MECHANISM") : recalls;
         }

@@ -109,6 +109,11 @@ var input = new
     }).ToArray(),
 };
 var controllers = new Dictionary<string, IController>();
+if (version == 19)
+{
+    Console.WriteLine(DroneCommandCapture.Run(world, input, setup));
+    return;
+}
 if (version == 18)
 {
     Console.WriteLine(NavigationCapture.Run(world, input, setup));

@@ -135,10 +135,14 @@ public static partial class CombatAdmission
         var commandError = prepared ? SessionSamples(input.Seed, shipDefinitions, modules)
             : Commands(input, shipDefinitions, shipIndex, modules, out seeds);
         if (commandError != CombatAdmissionError.None) return Reject(commandError, "commands");
+        var droneOrdersError = DroneOrders(input, drones, droneEntities, shipDefinitions,
+            shipIndex, modules, ref seeds);
+        if (droneOrdersError != CombatAdmissionError.None) return Reject(droneOrdersError, "droneCommands");
         var compiledModules = new FittedModule[modules.Count];
         modules.CopyTo(compiledModules);
         var combat = new CombatDefinition(input.Seed, shipDefinitions, bodies, shipEntities, droneEntities,
-            compiledModules, (int)projectiles, drones, prepared || input.Commands is not null,
+            compiledModules, (int)projectiles, drones,
+            prepared || input.Commands is not null || input.DroneCommands is not null,
             input.ReloadCommands is not null,
             input.Station is not null, replayProjection, scriptControls);
         var factories = new List<IModuleFactory>
@@ -200,6 +204,10 @@ public static partial class CombatAdmission
         var capacity = combat.EntityCount + (int)projectiles;
         var events = 2 * combat.Modules.Length + (int)projectiles + 8 + seeds.Length
             + (replayProjection ? ships.Length * 8 : 0);
+        // Runtime orders add lock deadlines and invalidated guidance clocks. Fixed-drone scenarios retain
+        // their original allocator layout, which is part of the bitwise snapshot contract.
+        foreach (var admittedDrone in drones)
+            if (admittedDrone.Parameters.RuntimeOrders) events += 2;
         if (replayProjection)
             for (var s = 0; s < ships.Length; s++)
                 events += Math.Min(ships.Length - 1, checked((int)shipDefinitions[s].Fitted!.MaxLockTargets));

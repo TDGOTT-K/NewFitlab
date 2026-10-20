@@ -687,5 +687,13 @@ group67/default6184 的 amount90、cycle73、cost6、range54 槽位在共享舰�
 不模拟Entosis动作、预热、捕获、燃料/支付、周期或运动/跃迁/隐形/停靠限制；live scenario
 对6063激活保持明确的UNSUPPORTED_MECHANISM诊断，不把接收端交付支持冒充完整Entosis战斗支持。
 
+Schema 19 的五个 `combat-drone-runtime-*` 案例由
+`python tools/capture/combat/capture.py --drone-commands` 实际调用 unchanged 冻结运行期生成；
+另加 `--validate` 可重新采集并核对，不覆盖已有答案。输入全体成员最初在舱，
+`droneGroups` 绑定拟合路径和原生成员，`droneCommands` 显式逐秒 launch/engage/returnToBay。
+观测含完整 HP、成员生命周期/任务/目标/锁定/运动/攻击、组计数和舱资源、逐成员命令结果及事件计数。
+它是原生成员命令的观察聚合，不证明原生原子组语义；不含 #636 returnAndOrbit。
+来源、SDE、DLL、输入与 raw 指纹沿用既有 provenance 校验，旧 schema 和参考不变。
+
 - `cases/DEVIATIONS.md`：一行一条，`| 机制或属性 | 采用 | 依据 |`。
 - `cases/tolerance.json`：`{ "default": 1e-9, "overrides": { "<统计量或属性ID>": { "rel": 1e-6, "why": "..." } } }`。

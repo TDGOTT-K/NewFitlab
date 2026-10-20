@@ -32,7 +32,8 @@ public sealed class CombatReplayCorpusTests
         using var sources = JsonDocument.Parse(File.ReadAllText(Path.Combine(Root,
             "tools/capture/combat/scenarios.json")));
         var sourceById = sources.RootElement.EnumerateArray().ToDictionary(s => s.GetProperty("id").GetString()!);
-        ReplayCorpus.ValidateAccounting(sourceById.Keys, ReplayCorpus.FixtureIds(Root));
+        ReplayCorpus.ValidateAccounting(sourceById.Keys.Concat(ReplayCorpus.DroneSourceIds(Root)),
+            ReplayCorpus.FixtureIds(Root));
         var covered = new HashSet<string>();
         var excluded = new HashSet<string>();
         var accounting = File.ReadAllText(Path.Combine(Root, "docs/ARCHITECTURE.md"));
@@ -140,7 +141,8 @@ public sealed class CombatReplayCorpusTests
     {
         using var sources = JsonDocument.Parse(File.ReadAllText(Path.Combine(Root,
             "tools/capture/combat/scenarios.json")));
-        var sourceIds = sources.RootElement.EnumerateArray().Select(s => s.GetProperty("id").GetString()!).ToArray();
+        var sourceIds = sources.RootElement.EnumerateArray().Select(s => s.GetProperty("id").GetString()!)
+            .Concat(ReplayCorpus.DroneSourceIds(Root)).ToArray();
         var fixtureIds = ReplayCorpus.FixtureIds(Root);
         ReplayCorpus.ValidateAccounting(sourceIds, fixtureIds);
         using var future = JsonDocument.Parse("""{"id":"unclassified-future-case","schemaVersion":19}""");
