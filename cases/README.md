@@ -12,6 +12,25 @@ and public checkpoints require whole decision-seconds. These precise gaps are re
 the approved #539 desired/actual/repeat model and microsecond stop boundaries are regression/replay checks,
 not independent reference claims. Old scalar slices and their captured stop semantics are unchanged.
 
+#634 schema 20 heat command evidence also lives in `cases/combat/commands/`, with generated answers/raw
+under `cases/ref/legacy/` and `combat-raw/`. `capture.py --heat-commands` uses unchanged frozen53ac runtime
+paid-module-overload-experiment-v7 / experimental-cycle-end-online-recipients-v1, not static projections.
+The toggle scenario reuses the retained successful capture. Self/online-inactive neighbour controls use
+native ThermalDamageTests identities gun1/gun2 and seeds4065/16503; authored initial0.1 HP is an input,
+not a damage constant. The earlier eft-4 identity's45 misses remain preserved negative evidence, not a
+burnout success or diagnosed rule failure. Identity changes random-stream keys; no seed search was used.
+Three cases compare461/412/1623 numeric observations: live cycle/damage/cost/range, requested/applied
+overload, paid shots, rack fractions, durability, thermal sample/probability and postburn command codes.
+All pass through unchanged provenance/tolerance checks; old scalar corpus counts and answers stay intact.
+The collector alone projects actual outputs, stable shot identities and command codes; it adds no formulas.
+Native active is compared to desiredActive (not the paid-cycle cycling flag); an unavailable burnt native
+ability retains its admitted range, not a live capability. Kernel snapshots and public/script replay tests
+are separate deterministic regressions, not independent reference claims. Module temperature remains
+unavailable. Conventional turret sources and high/mid/low recipients are supported; other source adapters,
+including #93's owner-decided repair-amount exception to legacy, are bounded by #719 under #535.
+Re-export retained raw without execution using `--heat-commands --offline-stage export --work <root>`;
+fresh capture/validation is only useful when the input or the experiment has a new discriminating purpose.
+
 总体设计见 `docs/ARCHITECTURE.md` 第 9 节。本页规定各类文件的格式，采集脚本和 `ne check` 都按这里读写。
 
 ## 静态配装案例 `cases/fits/<id>.json`

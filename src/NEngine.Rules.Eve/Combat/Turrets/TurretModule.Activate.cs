@@ -13,7 +13,7 @@ internal sealed partial class TurretModule
     /// </summary>
     private void Activate(EntityId entity, ModuleContext context)
     {
-        ref readonly var module = ref definition.ModuleOf(entity);
+        var module = fitted.Resolve(entity);
         var row = rows.Read(entity);
         if (row.Target < 0 || definition.ReplayProjection && !row.Active) return;
         var now = context.TimeUs;

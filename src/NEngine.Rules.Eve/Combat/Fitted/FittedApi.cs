@@ -18,6 +18,13 @@ public sealed class FittedApi
     {
         var module = definition.ModuleOf(entity);
         var target = targets is null ? module.Target : targets.Read(entity).Ordinal;
+        if (module.LiveWeapon is { } slots)
+        {
+            var ship = definition.Ship(module.Ship);
+            module = module with { CycleUs = checked((long)(Attribute(ship, slots.Cycle) * 1000)),
+                CapacitorCost = Attribute(ship, slots.Cost),
+                Damage = slots.ChargeDamage * Attribute(ship, slots.Damage) };
+        }
         return module with { Target = target, HitSample = target >= 0 && module.TargetSamples is not null
             ? module.TargetSamples[target] : module.HitSample };
     }

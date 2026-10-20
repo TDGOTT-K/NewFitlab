@@ -19,6 +19,9 @@ ROOT = Path(__file__).resolve().parents[3]
 spec = importlib.util.spec_from_file_location("legacy_capture", Path(__file__).parents[1] / "legacy/capture.py")
 legacy = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(legacy)
+heat_spec = importlib.util.spec_from_file_location("heat_projection", Path(__file__).with_name("heat_projection.py"))
+heat_projection = importlib.util.module_from_spec(heat_spec)
+heat_spec.loader.exec_module(heat_projection)
 
 
 def digest(value):
@@ -113,7 +116,7 @@ def main():
     parser.add_argument("--drone-commands", action="store_true",
                         help="Opt in to the schema-19 runtime drone evidence batch")
     parser.add_argument("--heat-commands", action="store_true",
-                        help="Opt in to pending #634 heat inputs; requires an authorized capture window")
+                        help="Opt in to schema-20 paid runtime heat command evidence")
     parser.add_argument("--offline-stage", choices=("extract", "requests", "audit", "export"),
                         help="File-only stage; no child process or implicit restore")
     parser.add_argument("--work", type=Path, help="Fresh owned U containing archives, native receipts and outputs")
@@ -189,6 +192,7 @@ def main():
             fit = imported["fit"]
             fit["skills"] = skills
             for item in fit["items"]:
+                item["id"] = pilot.get("moduleIds", {}).get(item["id"], item["id"])
                 item["active"] = item["id"] not in pilot.get("onlineOnly", [])
             participants.append({"id": pilot["id"], "team": pilot.get("team", pilot["id"]), "fit": fit,
                                  "position": {"x": pilot["x"], "y": pilot.get("y", 0), "z": pilot.get("z", 0)},
@@ -306,6 +310,8 @@ def export(config, request, setup, directory, core, commit, manifest, args, outp
     if version == 20 and captured["coverageFailures"]:
         raise ValueError(f"HEAT_COVERAGE_MISSING: {captured['coverageFailures']}; "
                          f"retained {directory / 'raw.json'}")
+    if version == 20:
+        heat_projection.project(captured, setup)
     case = {"schemaVersion": version, "id": case_id, "group": config["group"],
             "ruleset": "eve-sde-3503375-combat-slice-v1", "partition": 0,
             "input": captured["input"], "observeAtUs": setup["observeAtUs"]}
@@ -322,7 +328,10 @@ def export(config, request, setup, directory, core, commit, manifest, args, outp
         (output / "cases/combat").mkdir(parents=True, exist_ok=True)
         (output / "cases/ref/legacy/combat-raw").mkdir(parents=True, exist_ok=True)
     target = ROOT if args.validate else output
-    write(target / f"cases/combat/{case_id}.json", case, args.validate)
+    subdirectory = "commands/" if version == 20 else ""
+    if not args.validate:
+        (output / f"cases/combat/{subdirectory}").mkdir(parents=True, exist_ok=True)
+    write(target / f"cases/combat/{subdirectory}{case_id}.json", case, args.validate)
     write(target / f"cases/ref/legacy/{case_id}.json", reference, args.validate)
     write(target / f"cases/ref/legacy/combat-raw/{case_id}.json", evidence, args.validate)
     print(f"{case_id}: {len(captured['stats'])} legacy observations; DLL {digest(core.read_bytes())}", flush=True)

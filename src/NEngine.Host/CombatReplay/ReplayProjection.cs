@@ -57,9 +57,12 @@ internal sealed partial class ReplayProjection
                 fit.Data.Type(input.Fit.HullTypeId).GroupId, input.Name, a[162], Frozen(values),
                 Array.AsReadOnly(modules));
             infos.Add(info.Id, info); initial.Add(info);
-            missing.Add(new("heat", ship.Id, "rack thermal simulation is not in C1-C8"));
-            missing.Add(new("modules.heat", ship.Id, "module thermal simulation is not in C1-C8"));
-            missing.Add(new("modules.damaged", ship.Id, "module heat damage is not in C1-C8"));
+            if (ship.Fitted?.Thermal is null)
+            {
+                missing.Add(new("heat", ship.Id, "no admitted runtime heat source"));
+                missing.Add(new("modules.damaged", ship.Id, "no admitted thermal mechanism"));
+            }
+            missing.Add(new("modules.heat", ship.Id, "the thermal mechanism has no module temperature"));
             missing.Add(new("destroyed.killerId", ship.Id, "simultaneous damage batch has no killer attribution"));
             foreach (var item in fit.Items.Where(i => i.Other >= 0 && i.OutputKind == WeaponOutputKind.Missile))
                 if (!fit.Data.TryGetTypeAttribute(fit.Data.Type(fit.Items[item.Other].TypeId), 162, out _))
@@ -104,11 +107,19 @@ internal sealed partial class ReplayProjection
                 Array.AsReadOnly(new[] { hp.Shield, hp.Armor, hp.Hull }),
                 capacitor.Amount(entity, runtime.World.TimeUs),
                 state, Navigation(ship), locks.AsReadOnly(),
-                Modules(s), new(null, null, null), Frozen(cur), DroneGroups(s)));
+                Modules(s), RackHeat(entity), Frozen(cur), DroneGroups(s)));
         }
         ProjectChildren(entities);
         return new(tick, runtime.World.TimeUs, runtime.World.StateHash(), entities.AsReadOnly(),
             Effects(), events, Stations());
+    }
+
+    private ReplayHeat RackHeat(EntityId ship)
+    {
+        var thermal = Api<ThermalApi>(EveModule.Fitted);
+        return thermal.Supported(ship) ? new(thermal.Rack(ship, 0).At(runtime.World.TimeUs),
+            thermal.Rack(ship, 1).At(runtime.World.TimeUs), thermal.Rack(ship, 2).At(runtime.World.TimeUs))
+            : new(null, null, null);
     }
 
     private IReadOnlyList<ReplayStation>? Stations()

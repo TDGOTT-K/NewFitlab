@@ -12,6 +12,7 @@ declare global {
   const ERR_NOT_IN_RANGE: -9;
   const ERR_INVALID_ARGS: -10;
   const ERR_UNSUPPORTED: -100;
+  const ERR_MODULE_BURNED_OUT: -104;
   const FIND_SHIPS: 1;
   const FIND_MY_SHIPS: 2;
   const FIND_HOSTILE_SHIPS: 3;
@@ -142,7 +143,7 @@ declare global {
     readonly maxLockedTargets: number | null;
     readonly lockSlotsUsed: number | null;
     readonly modules: Record<string, Module> | null;
-    readonly heat: null;
+    readonly heat: RackHeat | null;
     readonly weaponGroups: null;
     readonly drones: readonly string[];
     readonly availability: Record<string, string>;
@@ -157,9 +158,10 @@ declare global {
     alignTo(target: Ship | string): 0 | -1 | -4 | -7 | -100;
     warpTo(target: Ship | string, distance?: number): 0 | -1 | -4 | -7 | -10 | -100;
     warp(target?: Ship | string): -100;
-    activate(address: string, target?: Ship | string): 0 | -1 | -4 | -7 | -10 | -100;
+    activate(address: string, target?: Ship | string): 0 | -1 | -4 | -7 | -10 | -100 | -104;
     deactivate(address: string): 0 | -1 | -4 | -10 | -100;
     setAutoRepeat(address: string, enabled: boolean): 0 | -1 | -4 | -10 | -100;
+    setOverload(address: string, enabled: boolean): 0 | -1 | -4 | -10 | -100 | -104;
     dock(target: Station | string): 0 | -1 | -4 | -7 | -100;
     undock(): 0 | -1 | -4 | -100;
     resupply(quantity: number): 0 | -1 | -4 | -10 | -100;
@@ -169,6 +171,12 @@ declare global {
     readonly targetId: string;
     readonly startUs: number;
     readonly completeUs: number;
+  }
+
+  interface RackHeat {
+    readonly high: number | null;
+    readonly mid: number | null;
+    readonly low: number | null;
   }
 
   interface Reload {
@@ -187,7 +195,12 @@ declare global {
     readonly cycling: boolean;
     readonly deactivating: boolean;
     readonly target: string | null;
-    readonly overload: boolean;
+    readonly overload: boolean | null;
+    readonly overloadApplied: boolean | null;
+    readonly burnedOut: boolean | null;
+    readonly hitpoints: number | null;
+    readonly capacity: number | null;
+    readonly canOverload: boolean;
     readonly charge: number | null;
     readonly charges: number | null;
     readonly cycleStartUs: number | null;

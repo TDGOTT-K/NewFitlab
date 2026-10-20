@@ -56,6 +56,7 @@ public sealed class FitResult
         if (fit.Program is null)
             return new(items, new(StringComparer.Ordinal) { ["dps.total"] = 0, ["volley.total"] = 0 }, issues);
         var state = new AttributeState(fit.Program);
+        fit.InitializeGuards(state);
         foreach (var item in fit.Items)
             if (item.Path is not null) items[item.Path] = [];
         foreach (var (key, slot) in fit.Slots.OrderBy(kv => kv.Value))

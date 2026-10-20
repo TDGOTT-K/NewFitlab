@@ -54,17 +54,17 @@
       {
         "field": "heat",
         "scope": "r1",
-        "reason": "rack thermal simulation is not in C1-C8"
-      },
-      {
-        "field": "modules.heat",
-        "scope": "r1",
-        "reason": "module thermal simulation is not in C1-C8"
+        "reason": "no admitted runtime heat source"
       },
       {
         "field": "modules.damaged",
         "scope": "r1",
-        "reason": "module heat damage is not in C1-C8"
+        "reason": "no admitted thermal mechanism"
+      },
+      {
+        "field": "modules.heat",
+        "scope": "r1",
+        "reason": "the thermal mechanism has no module temperature"
       },
       {
         "field": "destroyed.killerId",
@@ -79,7 +79,7 @@
   "frame": {
     "tick": 0,
     "timeUs": 0,
-    "hash": "7E25C43DDA700927FEACB85018349BC57C3FFF2F410BF2EF9E1FF243B5DAE53E",
+    "hash": "B4F8BB5118227A8F8564D0E2AF37D2506E991F0BB397598FF2C7806FB9334478",
     "entities": [
       {
         "id": "r1",

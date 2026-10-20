@@ -131,6 +131,7 @@ internal sealed partial class TurretModule(CombatDefinition definition) : ISimul
             ref readonly var module = ref definition.Modules[i];
             if (module.Kind is not (ModuleKind.Turret or ModuleKind.Missile) || module.IsDroneWeapon) continue;
             var entity = definition.Module(i);
+            if (command.Data.Subject != EntityId.None && command.Data.Subject != entity) continue;
             var row = rows.Read(entity);
             var sourceRemoved = definition.Ship(module.Ship) == command.Data.Target;
             // Docking also removes incoming cycles. Destruction retains its established weapon semantics.
