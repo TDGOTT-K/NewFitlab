@@ -104,6 +104,8 @@ internal sealed partial class TargetingModule
             return;
         }
         var lost = command.Data.Target;
+        var reason = command.Data.Token == (long)EveReason.TargetUnavailable
+            ? EveReason.TargetUnavailable : EveReason.TargetDestroyed;
         for (var i = 0; i < definition.Ships.Length; i++)
         {
             var source = definition.Ship(i);
@@ -112,7 +114,7 @@ internal sealed partial class TargetingModule
                 var row = slots[slot].Read(source);
                 if (row.Target >= 0 && (source == lost || row.Target == lost.Index))
                     Release(source, slot, source == lost ? EveReason.SourceUnavailable
-                        : EveReason.TargetDestroyed, context);
+                        : reason, context);
             }
         }
     }

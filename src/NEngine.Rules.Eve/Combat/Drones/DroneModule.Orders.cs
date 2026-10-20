@@ -106,12 +106,14 @@ internal sealed partial class DroneModule
                 cause, body.Position, 2);
     }
 
-    private void RuntimeDestroyed(EntityId entity, EntityId dead, ModuleContext context)
+    private void RuntimeUnavailable(EntityId entity, EntityId dead, ModuleContext context, bool destroyed)
     {
         ref readonly var drone = ref definition.Drones[definition.DroneOrdinal(entity)];
         var row = rows.Read(entity);
         if (entity == dead || definition.Ship(drone.Owner) == dead)
         {
+            // Leaving space is not death: carried in-bay identities/resources survive the trip.
+            if (!destroyed) return;
             row = EndTask(entity, row, context) with { Status = DroneStatus.Destroyed,
                 MotionEpoch = checked(row.MotionEpoch + 1) };
             rows.Write(entity, row);
@@ -120,7 +122,7 @@ internal sealed partial class DroneModule
         else if (row.Target >= 0 && definition.Ship(row.Target) == dead)
         {
             var body = DroneMotion.Sample(row.Motion, drone.Parameters, context.TimeUs);
-            row = EndTask(entity, row, context, EveReason.TargetDestroyed);
+            row = EndTask(entity, row, context, destroyed ? EveReason.TargetDestroyed : EveReason.TargetUnavailable);
             rows.Write(entity, DroneMotion.Reconcile(row, body, context.TimeUs));
             kinematics.SetKinematics(entity, body);
         }

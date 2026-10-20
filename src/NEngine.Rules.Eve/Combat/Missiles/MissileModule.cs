@@ -33,6 +33,7 @@ internal sealed class MissileModule(CombatDefinition definition) : ISimulationMo
     private SpaceApi space = null!;
     private TurretApi launchers = null!;
     private DefenseCommands damage = null!;
+    private WarpTravelApi? warp;
 
     public void Initialize(ModuleContext context)
     {
@@ -46,6 +47,7 @@ internal sealed class MissileModule(CombatDefinition definition) : ISimulationMo
         space = context.Api<SpaceApi>(EveModules.Id(EveModule.Space));
         launchers = context.Api<TurretApi>(EveModules.Id(EveModule.Turrets));
         damage = DefenseCommands.Bind(context);
+        if (definition.LiveControls) warp = context.Api<WarpTravelApi>(EveModules.Id(EveModule.Space));
     }
 
     public void Apply(in DeferredCommand command, ModuleContext context)
@@ -88,6 +90,14 @@ internal sealed class MissileModule(CombatDefinition definition) : ISimulationMo
     private void Resolve(EntityId projectile, ModuleContext context)
     {
         var flight = flights.Read(projectile);
+        // Frozen53ac loses unavailable targets, but already-fired packets do not require a present source.
+        // End the flight before steering/contact at its next owned resolution; it cannot revive on arrival.
+        if (warp is not null && warp.InTransit(flight.Target))
+        {
+            Expire(projectile, flight, observations.Read(flight.Weapon) with { Position = flight.Position },
+                context, EveReason.TargetUnavailable);
+            return;
+        }
         ref readonly var module = ref definition.ModuleOf(flight.Weapon);
         var p = module.Missile!;
         var age = (context.TimeUs - flight.LaunchUs) / 1_000_000d;
@@ -137,16 +147,7 @@ internal sealed class MissileModule(CombatDefinition definition) : ISimulationMo
         }
         else if (context.TimeUs >= flight.ExpiresUs)
         {
-            observations.Write(flight.Weapon, observed with
-            { Expiries = observed.Expiries + 1, Flying = observed.Flying - 1 });
-            var expired = context.Emit((int)EveEvent.MissileExpired, source, flight.Target, flight.Weapon,
-                0, flight.Cause);
-            if (definition.ReplayProjection)
-            {
-                ProjectionFacts.Position(context, source, flight.Target, projectile, expired, position, 2);
-                context.Emit((int)ProjectionFact.ProjectileRemoved, source, flight.Target, projectile, 0, expired);
-            }
-            context.DestroyEntity(projectile);
+            Expire(projectile, flight with { Position = position }, observed, context);
         }
         else
         {
@@ -154,6 +155,22 @@ internal sealed class MissileModule(CombatDefinition definition) : ISimulationMo
             flights.Write(projectile, flight with { Position = position });
             Schedule(projectile, context, checked(context.TimeUs + 1_000_000));
         }
+    }
+
+    private void Expire(EntityId projectile, MissileRow flight, MissileObservation observed,
+        ModuleContext context, EveReason reason = EveReason.None)
+    {
+        var source = definition.Ship(definition.ModuleOf(flight.Weapon).Ship);
+        observations.Write(flight.Weapon, observed with
+        { Expiries = observed.Expiries + 1, Flying = observed.Flying - 1 });
+        var expired = context.Emit((int)EveEvent.MissileExpired, source, flight.Target, flight.Weapon,
+            0, flight.Cause, (int)reason);
+        if (definition.ReplayProjection)
+        {
+            ProjectionFacts.Position(context, source, flight.Target, projectile, expired, flight.Position, 2);
+            context.Emit((int)ProjectionFact.ProjectileRemoved, source, flight.Target, projectile, 0, expired);
+        }
+        context.DestroyEntity(projectile);
     }
 
     private static void Schedule(EntityId projectile, ModuleContext context, long time) =>

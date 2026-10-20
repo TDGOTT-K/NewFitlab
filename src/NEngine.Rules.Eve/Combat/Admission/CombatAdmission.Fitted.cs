@@ -22,6 +22,7 @@ public static partial class CombatAdmission
         {
             MaxLockTargets = fit.Evaluate().Stats["lock.max_targets"],
             AssistanceImpedanceSlot = Slot(2116),
+            WarpBaseSpeedSlot = Slot(1281), WarpMultiplierSlot = Slot(600), WarpCostSlot = Slot(153),
         };
     }
 }

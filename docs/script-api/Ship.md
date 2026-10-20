@@ -1,6 +1,6 @@
 # Ship（当前兼容对象）
 
-从 `Game.ships[name]` 取得自己的存活或已停靠舰船；从查询或 `getObjectById` 还可以取得敌船与
+从 `Game.ships[name]` 取得自己的存活、跃迁中或已停靠舰船；从查询或 `getObjectById` 还可以取得敌船与
 可见子实体。这些对象共用当前兼容形状，但 `kind !== 'ship'` 的实体命令返回 `ERR_UNSUPPORTED`。
 动作登记意图，快照不变；只有 `memory` 是持久数据入口。
 
@@ -67,8 +67,15 @@ ship.memory.lastTick = Game.time;
 | `keepAtRange(target, range): number` | 已接通保持距离。 | `ship.keepAtRange(enemy, 5000)` |
 | `keepRange(target, range): number` | 兼容别名，将随 HUD API 迁移。 | `ship.keepRange(enemy, 5000)` |
 | `alignTo(target): number` | 已接通朝向目标。 | `ship.alignTo(enemy)` |
+| `warpTo(target, distance=0): number` | 准备、支付、在途并到达目标近侧指定距离；distance 为非负米数。 | `ship.warpTo(beacon, 10000)` |
 | `stop(): number` | 停止推进，不瞬时清零速度。 | `ship.stop()` |
 | `warp(target?: Ship \| string): -100` | 当前始终 `ERR_UNSUPPORTED`。 | `ship.warp(enemy)` |
+
+`warpTo` 与其他机动共用持续槽，准备阶段可替换或 stop，已在途返回 `ERR_BUSY`，不能取消或瞬移。
+出发时采样拟合质量、速度、耗电和目标位置；扰断生效时继续等待，不将等待伪装成拒绝。
+支付不足、目标失效等后续失败从己方 `Game.events` 的 `warpFailed` 读取，支付不足 code 为 -6。
+原生参考只提供在途出发坐标、零速度和定时到达，不提供连续轨迹；`state='warping'` 仅己方可见。
+当前携带已部署无人机的船不支持该命令，不推断无人机跨跃迁行为。
 
 ## 空间站
 
@@ -92,7 +99,6 @@ ship.memory.lastTick = Game.time;
 | --- | --- |
 | `setActiveTarget(target \| null)`、省略目标时读取活动目标 | 未注入；当前模块激活必须显式传入目标（需要目标时）。 |
 | `setOverload(address, bool)`、`reload(address, chargeType)` | 舰船级命令尚未注入；模块描述不提供命令方法。 |
-| `warpTo(target, distance=0)` | 未注入；不能把 `warp` stub 当作已完成迁移。 |
 | 武器组、无人机组的 `launch/engage/returnToBay/returnAndOrbit` | 未注入；没有以组为单位的脚本命令。 |
 | `ship.overview`、`Game.overview({from,...})`、扩展 `system.find` | 未注入；当前查询签名见 [System](System.md)。 |
 

@@ -502,16 +502,20 @@ R1b stdio 错误沿用 8.1 的 JSON-RPC 外壳，场景错误增加
   正在锁定不授予百分比；没有自有存活舰船保持已完成锁定时不可读。不支持的自有字段为 `null` 并标记
   `unsupported`，不以 0 冒充可用值。
 - `events` 只暴露可见端点的时间、种类、来源和目标：保留摧毁事件或自有舰船发起的事件，
-  不暴露全知事件详情或全局序号。`Game.ships` 只含自己的存活或已停靠舰船。
+  不暴露全知事件详情或全局序号。`Game.ships` 只含自己的存活、跃迁中或已停靠舰船。
 
 初始 `scripts` 按所有者 ID 索引 CommonJS 文件表，要求 `main.js` 导出 `loop`，最多 10 个所有者；
 每个 tick 读取上一完整边界的同一状态，脚本意图先于该所有者的预排/手动命令，记录诊断与 Memory 变更。
 当前脚本动作提供 `lockTarget/unlockTarget/approach/stop`、`orbit(target, range)`、
 `keepAtRange(target, range)`（别名 `keepRange`）、`alignTo(target)` 和模块 `activate/deactivate`；
-`dock/undock/resupply` 仅在 8.2.3 的单站边界内支持。跃迁尚未支持；`warpTo` 是 #635 跟踪的规划 API，
-当前不提供该方法，不能依赖它返回错误码。模块 `setOverload/reload` 仍返回 ERR_UNSUPPORTED。
-机动观察为 `{action,target,range}`：action 为 `approach/orbit/keepAtRange/alignTo/stop`，
-orbit / keepAtRange 的 range 是正有限米数，随 `ReplayCommand.range` 记录；其余机动的 range 为 `null`。
+`dock/undock/resupply` 仅在 8.2.3 的单站边界内支持。`warpTo(target,distance=0)` 占持续机动槽；
+distance 为非负有限米数，经 `ReplayCommand.range` 记录。出发时取目标位置，在接近方向近侧保留指定距离；
+准备时可替换或 stop，已在途不能取消。拟合速度/质量/耗电、扰断、支付和到达时长由运行期读取。
+采用冻结53ac原生本地端点实验的75%/5度起跳策略及支付/时长，12.1(3) medium；不是服务器轨迹认证。
+在途状态为 `warping`，保留原生出发位置和零速度，到达事件提交端点；不插值虚构连续轨迹。
+旧 `ship.warp` 和模块 `setOverload/reload` 仍返回 ERR_UNSUPPORTED。
+机动观察为 `{action,target,range}`：action 为 `approach/orbit/keepAtRange/alignTo/warpTo/stop`，
+orbit / keepAtRange 的 range 是正有限米数；warpTo 为非负米数；其余机动的 range 为 `null`。
 #632 改为按舰体/技能/配装 maxLockedTargets 共同占用已完成与待锁槽位，
 不同目标各有独立计时器，不再返回 LOCK_BUSY。#638 跟进批准的槽位命令与完整锁定观察表面。
 初始代码包按规范 JSON 哈希去重入表，open 同时计入 input 和代码表字节；复核仅验证表，不创建脚本运行环境。

@@ -6,6 +6,7 @@ declare global {
   const ERR_NOT_OWNER: -1;
   const ERR_BUSY: -4;
   const ERR_NOT_FOUND: -5;
+  const ERR_NOT_ENOUGH_RESOURCES: -6;
   const ERR_INVALID_TARGET: -7;
   const ERR_FULL: -8;
   const ERR_NOT_IN_RANGE: -9;
@@ -154,6 +155,7 @@ declare global {
     keepAtRange(target: Ship | string, range: number): 0 | -1 | -4 | -7 | -10 | -100;
     keepRange(target: Ship | string, range: number): 0 | -1 | -4 | -7 | -10 | -100;
     alignTo(target: Ship | string): 0 | -1 | -4 | -7 | -100;
+    warpTo(target: Ship | string, distance?: number): 0 | -1 | -4 | -7 | -10 | -100;
     warp(target?: Ship | string): -100;
     activate(address: string, target?: Ship | string): 0 | -1 | -4 | -7 | -10 | -100;
     deactivate(address: string): 0 | -1 | -4 | -10 | -100;

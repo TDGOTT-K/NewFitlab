@@ -94,7 +94,7 @@ internal sealed partial class DroneModule(CombatDefinition definition) : ISimula
             var row = rows.Read(entity);
             if (drone.Parameters.RuntimeOrders)
             {
-                RuntimeDestroyed(entity, command.Data.Target, context);
+                RuntimeUnavailable(entity, command.Data.Target, context, command.Data.Code == Destruction.Command);
                 continue;
             }
             if (row.Status == DroneStatus.InBay) continue;

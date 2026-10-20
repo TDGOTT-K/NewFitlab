@@ -66,7 +66,7 @@ foreach (var file in Directory.GetFiles(Path.Combine(root, "cases", "fits"), "*.
 
 var staticVerdicts = new Dictionary<string, int>(verdicts, StringComparer.Ordinal);
 var combatGroups = new SortedDictionary<string, Dictionary<string, int>>(StringComparer.Ordinal);
-foreach (var c in CombatCases.Run(root, only, comparer))
+foreach (var c in CombatCases.Run(root, only, comparer).Concat(WarpCases.Run(root, only, comparer)))
 {
     if (!combatGroups.TryGetValue(c.Group, out var group)) combatGroups[c.Group] = group = new();
     group[c.Verdict] = group.GetValueOrDefault(c.Verdict) + 1;
