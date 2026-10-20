@@ -5,6 +5,7 @@ namespace NEngine.Scripting;
 
 // Cumulative CPU on this OS thread, including its native calls, not other V8/CLR/background threads.
 // Windows FILETIME CPU units are 100 ns, not QPC. No thread/process enumeration or file IO.
+// Units do not imply precision: short measured CPU intervals can quantize to zero.
 internal readonly record struct ScriptThreadCpu(uint OsThreadId, long KernelTicks, long UserTicks)
 {
     internal static ScriptThreadCpu? Capture()

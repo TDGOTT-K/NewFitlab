@@ -53,7 +53,8 @@ internal static class BenchmarkDiagnostics
         "string_lengths_are_chars_not_allocation_bytes=True elapsed_is_wall_not_cpu=True " +
         "snapshot_allocations_are_current_thread_only=True cpu_is_process_total_not_thread_or_wait=True " +
         "counter_windows_are_not_identical_to_wall_span=True " +
-        "thread_cpu_is_not_process_cpu_or_wait=True thread_allocations_exclude_native_v8=True";
+        "thread_cpu_is_not_process_cpu_or_wait=True thread_allocations_exclude_native_v8=True " +
+        "thread_cpu_units_do_not_imply_resolution=True";
     internal static bool Enabled => Environment.GetEnvironmentVariable("NENGINE_BENCHMARK_DIAGNOSTICS") == "1";
 
     internal static void Tick(string gate, string scenario, int tick, double wallMs, double kernelMs,
