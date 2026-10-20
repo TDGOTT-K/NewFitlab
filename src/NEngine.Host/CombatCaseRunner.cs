@@ -30,6 +30,7 @@ public static class CombatCaseRunner
     public static IReadOnlyDictionary<string, double> Run(CombatCase scenario, StaticData? data = null)
     {
         if (scenario.SchemaVersion == 18) return NavigationCombatCase.Run(scenario, data!);
+        if (scenario.SchemaVersion == 19) return RuntimeDroneCombatCase.Run(scenario, data!);
         var eventKinds = CombatEventObservations.Kinds(scenario.SchemaVersion);
         var admitted = CombatAdmission.Compile(scenario.Input.Scenario(data));
         var session = admitted.Value

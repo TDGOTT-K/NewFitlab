@@ -91,7 +91,6 @@ internal static class ScenarioAdmission
             CombatLayerInput Layer(int hp, double fraction, int em, int ex, int ki, int th) =>
                 new(H(hp), H(hp) * fraction, new(H(em), H(ex), H(ki), H(th)));
             var modules = ScenarioModules.Build(input, ship, fit);
-            var activeDrones = ship.Fit.Drones.Sum(d => d.Active);
             var locks = ship.State.Locks;
             var stationFit = station is null ? null : StationFit(fit, ship.Id, station);
             bodies.Add(new(ship.Id, ship.Team, ship.Position, ship.Velocity, H(552), H(76), 1,
@@ -100,7 +99,7 @@ internal static class ScenarioAdmission
                 Layer(9, ship.Hull, 113, 111, 109, 110), locks, modules,
                 Motion: ship.Velocity == Vec3.Zero ? null : new(fit, Vec3.Zero),
                 StationFit: stationFit, SessionFit: fit,
-                DroneFit: activeDrones == 0 ? null : fit));
+                DroneFit: ship.Fit.Drones.Count == 0 ? null : fit));
         }
         if (bodies.Any(s => s.Modules.Any(m => m.Kind == ModuleKind.Ecm)))
             for (var s = 0; s < bodies.Count; s++) bodies[s] = bodies[s] with { EcmFit = bodies[s].SessionFit };

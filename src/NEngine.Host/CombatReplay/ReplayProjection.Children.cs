@@ -54,15 +54,28 @@ internal sealed partial class ReplayProjection
         var drone = runtime.Definition.Drones[ordinal];
         var owner = runtime.Definition.Ships[drone.Owner];
         if ((DroneStatus)e.Value == DroneStatus.Returning) return;
-        if ((DroneStatus)e.Value == DroneStatus.InBay)
+        if ((DroneStatus)e.Value is DroneStatus.InBay or DroneStatus.Destroyed)
         {
             if (!liveDrones.Remove(ordinal)) return;
             output.Add(Event(e.TimeUs, "despawned", owner.Id, null, null,
                 new() { ["entityId"] = droneInfos[ordinal].Id,
-                    ["reason"] = e.Reason == (int)EveReason.TargetDestroyed ? "destroyed" : "recalled",
+                    ["reason"] = (DroneStatus)e.Value == DroneStatus.Destroyed
+                        || e.Reason == (int)EveReason.TargetDestroyed ? "destroyed" : "recalled",
                     ["pos"] = Array.AsReadOnly(positions[(e.Sequence, 2)]) }));
             return;
         }
+        var info = DroneInfo(ordinal);
+        liveDrones.Add(ordinal);
+        output.Add(Event(e.TimeUs, "spawned", owner.Id, null, null,
+            new() { ["entity"] = info, ["pos"] = Array.AsReadOnly(positions[(e.Sequence, 2)]),
+                ["vel"] = Vector(Vec3.Zero), ["heading"] = Heading(Vec3.Zero) }));
+    }
+
+    private EntityInfo DroneInfo(int ordinal)
+    {
+        if (droneInfos.TryGetValue(ordinal, out var existing)) return existing;
+        var drone = runtime.Definition.Drones[ordinal];
+        var owner = runtime.Definition.Ships[drone.Owner];
         var fit = setup.Fits[owner.Id];
         var item = fit.Items.First(i => i.Path == drone.Parameters.FitPath);
         var values = fit.Evaluate().Items[item.Path!];
@@ -73,10 +86,7 @@ internal sealed partial class ReplayProjection
                 a => values.TryGetValue(a.Attribute, out var v) ? (double?)v : null)), []);
         droneInfos[ordinal] = info;
         infos.Add(info.Id, info);
-        liveDrones.Add(ordinal);
-        output.Add(Event(e.TimeUs, "spawned", owner.Id, null, null,
-            new() { ["entity"] = info, ["pos"] = Array.AsReadOnly(positions[(e.Sequence, 2)]),
-                ["vel"] = Vector(Vec3.Zero), ["heading"] = Heading(Vec3.Zero) }));
+        return info;
     }
 
     private void ProjectChildren(List<ReplayEntity> entities)
