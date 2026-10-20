@@ -80089,9 +80089,9 @@
     {
       "effectId": 6736,
       "name": "moduleBonusWarfareLinkMining",
-      "category": "runtime",
+      "category": "handler",
       "status": "unimplemented",
-      "reason": "no static attribute implementation established for this runtime exclusion; mining burst receiver application is unimplemented; source charge/skill/hull modifiers are generic (6737/6780/3744)",
+      "reason": "partial: single-source static self-reception for cold loaded mining sources 42528/43551/92456; all four charges 42829/42830/42831/90733 retain complete packages, including hull5979 PostAssignment from final2471 with native bounds; DBuff23/24 select module54 or6/73 by direct skills3386/16281/25544; DBuff25 selects mounted group482/663 crystal783 through skill3386 group483 hosts; DBuff2516 selects module5967 by3386/16281 and2517 selects3154 by all three skills; offline receivers are included, selector unions apply once, native stacking and provenance retained; unchanged frozen legacy explicit assume_self_reception and complete DBuff3542233 adopted at medium confidence under auto-decision #674 / 6221927680 / 12.1(3), not new numerical captures; source charge/skill/hull modifiers remain generic (6737/6780/3744 and independent paths); inactive #20 references and ordinary active recipient mismatches/rejections remain unchanged; overheated sources, additional active loaded command sources or active phenomena, external reception, fleet/range eligibility, payment/fuel/duration lifecycle remain unsupported; all three weighted S2 references remain unimplemented, not whole-effect or S2 completion",
       "typeIds": [
         42528,
         43551,
