@@ -63,5 +63,27 @@
       { "timeUs": 5000000, "ship": "alpha", "kind": "RequestWarp", "destination": "local" }
     ],
     "pilots": [{ "id": "alpha", "x": 0, "shield": 1, "armor": 1, "eft": "[Rifter, warp admission audit]\n" }]
+  },
+  {
+    "id": "warp-audit-disruption-entry", "group": "pending native warp audit",
+    "sourceNotes": "53ac WarpDisruptorTests cold 3242 controls; existing local endpoint policy. No asserted outcome.",
+    "observeAtUs": [0, 1000000, 2000000, 4000000, 7000000, 8000000, 8100000, 10000000, 20000000, 40000000],
+    "locks": { "alpha": [], "tackler": [] },
+    "warpEntry": {
+      "speedFraction": 0.75, "maximumAngleDegrees": 5, "destinations": [],
+      "localDestinations": [{ "id": "local", "position": { "x": 500000, "y": 0, "z": 0 },
+                              "allowPartialTravel": false }]
+    },
+    "commands": [
+      { "timeUs": 0, "ship": "alpha", "kind": "RequestWarp", "destination": "local" },
+      { "timeUs": 0, "ship": "tackler", "kind": "LockTarget", "target": "alpha" },
+      { "timeUs": 1000000, "ship": "tackler", "kind": "ActivateAbility", "ability": "eft-3", "target": "alpha" },
+      { "timeUs": 8000000, "ship": "tackler", "kind": "DeactivateAbility", "ability": "eft-3", "target": "alpha" }
+    ],
+    "pilots": [
+      { "id": "alpha", "x": 0, "shield": 1, "armor": 1, "eft": "[Rifter, disruption entry audit]\n" },
+      { "id": "tackler", "x": 1000, "shield": 1, "armor": 1, "onlineOnly": ["eft-3"],
+        "eft": "[Rifter, disruption source audit]\n\nWarp Disruptor I\n" }
+    ]
   }
 ]

@@ -59,6 +59,8 @@ internal sealed class WarpAuditController(string team, JsonElement commands) : I
                 EntityId = pair.command.GetProperty("ship").GetString()!,
                 DestinationId = pair.command.TryGetProperty("destination", out var destination)
                     ? destination.GetString() : null,
+                AbilityId = pair.command.TryGetProperty("ability", out var ability) ? ability.GetString() : null,
+                TargetId = pair.command.TryGetProperty("target", out var target) ? target.GetString() : null,
                 ObservedRevision = observation.Revision,
                 CommandId = team + "/warp-audit/" + pair.ordinal,
             }).ToArray();
