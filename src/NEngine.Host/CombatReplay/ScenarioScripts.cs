@@ -102,7 +102,13 @@ internal sealed class ScenarioScripts(ScenarioInput input, ReplayProjection proj
         var ordered = owners.OrderBy(pair => pair.Key, StringComparer.Ordinal).ToArray();
         var snapshots = ordered.Select(pair =>
             Encoding.UTF8.GetString(ReplayJson.Bytes(Observation(pair.Key)))).ToArray();
-        if (diagnostic is not null) diagnostic.SnapshotDoneAt = System.Diagnostics.Stopwatch.GetTimestamp();
+        if (diagnostic is not null)
+        {
+            diagnostic.SnapshotAllocatedBytes = GC.GetAllocatedBytesForCurrentThread()
+                - diagnostic.SnapshotAllocatedBefore;
+            diagnostic.ProcessCpuAfterSnapshot = ScriptRunDiagnostics.ProcessCpuTicks();
+            diagnostic.SnapshotDoneAt = System.Diagnostics.Stopwatch.GetTimestamp();
+        }
         var results = new ScriptTick[ordered.Length];
         if (diagnostic is not null) diagnostic.ParallelEnteredAt = System.Diagnostics.Stopwatch.GetTimestamp();
         Parallel.For(0, ordered.Length, new ParallelOptions { MaxDegreeOfParallelism = 8 },

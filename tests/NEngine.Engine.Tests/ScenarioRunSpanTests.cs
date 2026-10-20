@@ -35,6 +35,8 @@ public sealed class ScenarioRunSpanTests
                 var raw = Read<object?>(session, "ScriptRunMeasurements");
                 if (!enabled) { Assert.Null(raw); return; }
                 Assert.NotNull(raw);
+                Assert.True(Read<long>(raw, "SnapshotAllocatedBytes") > 0);
+                Assert.True(Read<long>(raw, "ProcessCpuAfterSnapshot") >= Read<long>(raw, "ProcessCpuBefore"));
                 var phases = new[] { "RunEnteredAt", "SnapshotDoneAt", "ParallelEnteredAt",
                     "ParallelJoinedAt", "ResultsDoneAt" }.Select(n => Read<long>(raw, n)).ToArray();
                 Assert.Equal(phases.Order(), phases);

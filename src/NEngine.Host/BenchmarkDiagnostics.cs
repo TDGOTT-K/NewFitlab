@@ -15,11 +15,21 @@ internal sealed class ScriptRunDiagnostics(int ownerCount)
 {
     internal long RunEnteredAt { get; init; } = Stopwatch.GetTimestamp();
     internal int ManagedThreadId { get; init; } = Environment.CurrentManagedThreadId;
+    internal long SnapshotAllocatedBefore { get; } = GC.GetAllocatedBytesForCurrentThread();
+    internal long ProcessCpuBefore { get; } = ProcessCpuTicks();
+    internal long SnapshotAllocatedBytes { get; set; }
+    internal long ProcessCpuAfterSnapshot { get; set; }
     internal long SnapshotDoneAt { get; set; }
     internal long ParallelEnteredAt { get; set; }
     internal long ParallelJoinedAt { get; set; }
     internal long ResultsDoneAt { get; set; }
     internal OwnerDelegateSpan[] Owners { get; } = new OwnerDelegateSpan[ownerCount];
+
+    internal static long ProcessCpuTicks()
+    {
+        using var process = Process.GetCurrentProcess();
+        return process.TotalProcessorTime.Ticks;
+    }
 }
 
 internal readonly record struct OwnerDelegateSpan(string Owner, long EnteredAt, long ReturnedAt, int ManagedThreadId);
@@ -38,7 +48,8 @@ internal static class BenchmarkDiagnostics
 {
     internal const string SpanLimits = "diagnostic=span-limits managed_thread_id_is_not_os_tid=True " +
         "parallel_spans_are_not_additive=True overhead_included=True utc_bracket_is_not_exact_sync=True " +
-        "string_lengths_are_chars_not_allocation_bytes=True elapsed_is_wall_not_cpu=True";
+        "string_lengths_are_chars_not_allocation_bytes=True elapsed_is_wall_not_cpu=True " +
+        "snapshot_allocations_are_current_thread_only=True cpu_is_process_total_not_thread_or_wait=True";
     internal static bool Enabled => Environment.GetEnvironmentVariable("NENGINE_BENCHMARK_DIAGNOSTICS") == "1";
 
     internal static void Tick(string gate, string scenario, int tick, double wallMs, double kernelMs,
@@ -95,7 +106,10 @@ internal static class BenchmarkDiagnostics
         yield return $"diagnostic=run-spans {identity} status=CAPTURED managed_thread_id={run.ManagedThreadId} " +
             $"run_entered_at={run.RunEnteredAt} snapshot_done_at={run.SnapshotDoneAt} " +
             $"parallel_entered_at={run.ParallelEnteredAt} parallel_joined_at={run.ParallelJoinedAt} " +
-            $"results_done_at={run.ResultsDoneAt}";
+            $"results_done_at={run.ResultsDoneAt} snapshot_thread_allocated_bytes={run.SnapshotAllocatedBytes} " +
+            $"process_cpu_before_ticks={run.ProcessCpuBefore} " +
+            $"process_cpu_after_snapshot_ticks={run.ProcessCpuAfterSnapshot} " +
+            $"process_cpu_ticks_per_second={TimeSpan.TicksPerSecond}";
         for (var i = 0; i < run.Owners.Length; i++)
         {
             var owner = run.Owners[i];
