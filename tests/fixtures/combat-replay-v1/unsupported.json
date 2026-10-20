@@ -64,5 +64,35 @@
     "path": "high:0",
     "effect": 6753,
     "setup": "setup.setModuleState('a','high:0','active');"
+  },
+  {
+    "eft": "[Ferox, mining field]\n\n\nMining Foreman Burst I, Mining Laser Field Enhancement Charge\n",
+    "path": "high:0",
+    "effect": 6736,
+    "setup": "setup.setModuleState('a','high:0','active');"
+  },
+  {
+    "eft": "[Porpoise, mining optimization]\n\n\nMining Foreman Burst II, Mining Laser Optimization Charge\n",
+    "path": "high:0",
+    "effect": 6736,
+    "setup": "setup.setModuleState('a','high:0','active');"
+  },
+  {
+    "eft": "[Ferox, mining preservation]\n\n\nMining Foreman Burst I, Mining Equipment Preservation Charge\n",
+    "path": "high:0",
+    "effect": 6736,
+    "setup": "setup.setModuleState('a','high:0','active');"
+  },
+  {
+    "eft": "[Porpoise, mining efficiency]\n\n\nMining Foreman Burst II, Mining Laser Efficiency Charge\n",
+    "path": "high:0",
+    "effect": 6736,
+    "setup": "setup.setModuleState('a','high:0','active');"
+  },
+  {
+    "eft": "[Ferox, mining unloaded]\n\n\nMining Foreman Burst I\n",
+    "path": "high:0",
+    "effect": 6736,
+    "setup": "setup.setModuleState('a','high:0','active');"
   }
 ]

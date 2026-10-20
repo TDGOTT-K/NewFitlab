@@ -44,6 +44,9 @@ internal static class ReplayMechanisms
                     or EffectCoverageCategory.Marker;
                 // Adaptive armor and mining have static handlers, but also unimplemented combat actions.
                 if (effect.EffectId is 4928 or 17 && item.State >= ModuleState.Active) supported = false;
+                // 6736's static own-fit handler does not implement mining bursts at runtime.
+                if (effect.EffectId == 6736 && item.State >= ModuleState.Active)
+                { supported = false; reason = "static self-reception has no runtime mining command-burst action"; }
                 // 6753's fitting handler is static self-reception only; its generator action is not implemented.
                 if (effect.EffectId == 6753 && item.State >= ModuleState.Active)
                 { supported = false; reason = "static self-reception has no runtime generator action"; }
