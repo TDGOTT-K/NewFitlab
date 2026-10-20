@@ -27,6 +27,8 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation, IVisi
     private readonly Dictionary<long, RecordedCommand> submissions = [];
     private readonly List<(RecordedCommand Command, string? Reason)> outcomes = [];
     private readonly List<RecordedCommand> submitted = [];
+    private long droneCommandBoundary = -1;
+    private int droneCommands;
     private readonly ScenarioSetup setup;
     private readonly ScenarioGrids grids;
     private readonly StationCommandAdmission? stationCommands;
@@ -122,6 +124,9 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation, IVisi
             if ((order == DroneOrder.Engage) != (input.Target is not null)) return Reject(record, "INVALID_ARGS");
             var target = command.Target != GlobalId.None && context.TryLocal(command.Target, out var local)
                 ? Definition.ShipOrdinal(local) : -1;
+            if (droneCommandBoundary != context.TimeUs)
+            { droneCommandBoundary = context.TimeUs; droneCommands = 0; }
+            if (droneCommands == CombatAdmission.DroneCommandLimit) return Reject(record, "COMMAND_LIMIT");
             var recalls = new List<EventSeed>();
             for (var d = 0; d < Definition.Drones.Length; d++)
             {
@@ -131,7 +136,9 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation, IVisi
                         record.CommandSeq, EveModules.Id(EveModule.Drones), (int)order,
                         Definition.Drone(d), target, -1));
             }
-            return recalls.Count == 0 ? Reject(record, "UNSUPPORTED_MECHANISM") : recalls;
+            if (recalls.Count == 0) return Reject(record, "UNSUPPORTED_MECHANISM");
+            droneCommands++;
+            return recalls;
         }
         if (degraded.Contains(key) && input.Action is "online" or "activate" or "overload")
             return Reject(record, "UNSUPPORTED_MECHANISM");

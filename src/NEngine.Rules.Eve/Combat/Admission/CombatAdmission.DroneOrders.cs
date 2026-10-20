@@ -47,7 +47,8 @@ public static partial class CombatAdmission
             modules[drone.Weapon] = module with { TargetSamples = samples };
         }
         if (input.DroneCommands is null) return CombatAdmissionError.None;
-        if (input.DroneGroups is null || input.DroneCommands.Count > 128) return CombatAdmissionError.Value;
+        if (input.DroneGroups is null || input.DroneCommands.Count > DroneCommandLimit)
+            return CombatAdmissionError.Value;
         var groups = input.DroneGroups;
         var roster = new HashSet<int>();
         var paths = new HashSet<(string, string)>();

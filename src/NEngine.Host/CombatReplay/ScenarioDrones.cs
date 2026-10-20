@@ -15,6 +15,8 @@ internal static class ScenarioDrones
             var values = fit.Evaluate().Items;
             foreach (var group in ship.Fit.Drones)
             {
+                // Utility drones may remain in the bay, but have no admitted combat runtime body.
+                if (group.Active == 0 && fit.Data.Type(group.TypeId).GroupId != 100) continue;
                 var path = "drone:" + group.Index;
                 var target = ship.State.Drones.Single(d => d.Path == path).TargetId;
                 if (ship.Velocity != Vec3.Zero || fit.Data.Type(group.TypeId).GroupId != 100)
