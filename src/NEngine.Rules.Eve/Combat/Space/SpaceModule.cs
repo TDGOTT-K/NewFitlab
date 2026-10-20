@@ -112,6 +112,17 @@ internal sealed partial class SpaceModule(CombatDefinition definition) : ISimula
     public void Apply(in DeferredCommand command, ModuleContext context)
     {
         var data = command.Data;
+        if (data.Code == Destruction.Command)
+        {
+            if (warps.Read(data.Target).Stage is WarpStage.Preparing or WarpStage.InTransit)
+            {
+                Advance(data.Target, context.TimeUs);
+                CancelWarp(data.Target, context);
+                navigation.Write(data.Target, new(NavigationMode.Stop, EntityId.None, 0));
+                controls.Write(data.Target, new(Vec3.Zero, context.TimeUs));
+            }
+            return;
+        }
         if ((SpaceCommand)data.Code == SpaceCommand.Dock)
         {
             Advance(data.Target, context.TimeUs);

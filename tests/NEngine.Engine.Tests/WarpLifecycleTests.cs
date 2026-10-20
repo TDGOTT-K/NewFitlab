@@ -12,6 +12,47 @@ public sealed class WarpLifecycleTests
     private static ReplayEvent[] Events(CombatReplaySession session) =>
         session.Frames(1, session.Tick).Frames.SelectMany(f => f.Events).ToArray();
 
+    [Theory, InlineData(2_050_000, true), InlineData(4_200_000, false)]
+    public async Task Source_damage_cancels_preparation_but_cannot_kill_a_departed_ship(long shotUs, bool dies)
+    {
+        var fit = CombatReplaySessionTests.Fit("[Rifter, source]\n");
+        var gun = CombatReplaySessionTests.Fit("[Rifter, killer]\n\n\n125mm Gatling AutoCannon II, EMP S\n");
+        var input = new ScenarioInput(17, 30, [new("red", "Red", "#fff"), new("blue", "Blue", "#00f")],
+            [new("alpha", "red", "A", fit), new("beacon", "red", "B", fit),
+                new("killer", "blue", "K", gun)], Commands: [
+                new(1, "red", new("alpha", "warpTo", Target: "beacon", TimeUs: 1_000_000)),
+                new((int)((shotUs + 999_999) / 1_000_000), "blue",
+                    new("killer", "activate", "high:0", "alpha", TimeUs: shotUs))],
+            Setup: "setup.place('beacon',[500000,0,0],[0,0,0]);setup.place('killer',[500,0,0],[0,0,0]);"
+                + "setup.setFractions('alpha',{shield:0,armor:0,hull:.00001});setup.lock('killer','alpha');");
+        var session = CombatReplaySession.Open(Shared.Data, input);
+        try
+        {
+            Advance(session, 30);
+            var events = Events(session);
+            Assert.Single(events, e => e.Kind == "warpRequested");
+            Assert.DoesNotContain(events, e => e.Kind == "warpFailed");
+            if (dies)
+            {
+                var destroyed = Assert.Single(events, e => e.Kind == "destroyed" && e.TargetId == "alpha");
+                Assert.Equal(shotUs, destroyed.TimeUs);
+                var cancelled = Assert.Single(events, e => e.Kind == "warpCancelled");
+                Assert.Equal(destroyed.TimeUs, cancelled.TimeUs);
+                Assert.Equal(("alpha", "beacon"), (cancelled.SourceId, cancelled.TargetId));
+                Assert.DoesNotContain(events, e => e.Kind is "warpPaid" or "warpDeparted" or "warpArrived");
+            }
+            else
+            {
+                Assert.DoesNotContain(events, e => e.Kind is "destroyed" or "warpCancelled");
+                Assert.Equal(shotUs, Assert.Single(events, e => e.Kind == "warpDeparted").TimeUs);
+                Assert.Single(events, e => e.Kind == "warpPaid");
+                Assert.Single(events, e => e.Kind == "warpArrived");
+            }
+            using var replay = new ReplayTestFile(); session.Export(replay.Path); replay.Verify();
+        }
+        finally { await session.CloseAsync(); }
+    }
+
     [Fact]
     public async Task Departure_ends_source_and_target_cycles_and_relock_alone_cannot_restart_them()
     {
