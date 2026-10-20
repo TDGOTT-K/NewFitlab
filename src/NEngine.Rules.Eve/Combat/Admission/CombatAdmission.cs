@@ -209,25 +209,9 @@ public static partial class CombatAdmission
         // their original allocator layout, which is part of the bitwise snapshot contract.
         foreach (var admittedDrone in drones)
             if (admittedDrone.Parameters.RuntimeOrders) events += 2;
-        var droneCommandEvents = 0;
-        if (replayProjection)
-        {
-            var groups = new Dictionary<(int Owner, string Path), int>();
-            foreach (var member in drones)
-            {
-                var group = (member.Owner, member.Parameters.FitPath);
-                groups[group] = groups.GetValueOrDefault(group) + 1;
-                droneCommandEvents = Math.Max(droneCommandEvents, groups[group] * DroneCommandLimit);
-            }
-            // One external seed can create guidance, lock and attack events. Retain headroom for
-            // previous-tick guidance and one-second lock deadlines as well as the current batch.
-            events += 6 * droneCommandEvents;
-        }
-        if (replayProjection)
-            for (var s = 0; s < ships.Length; s++)
-                events += Math.Min(ships.Length - 1, checked((int)shipDefinitions[s].Fitted!.MaxLockTargets));
+        var commandWork = replayProjection ? ReplayCapacity(combat, ref events) : 0;
         var kernel = SimulationAdmission.Compile(new(capacity, combat.EntityCount, EvePhases.Count, events,
-            BoundaryBudget: 64 * (capacity + 4 + droneCommandEvents), factories, seeds, EvePhases.Policies(),
+            BoundaryBudget: 64 * (capacity + 4 + commandWork), factories, seeds, EvePhases.Policies(),
             MaxBufferedEvents: 1 << 20));
         return kernel.Accepted
             ? new(new CombatSession(combat, kernel.Value!), CombatAdmissionError.None, "")

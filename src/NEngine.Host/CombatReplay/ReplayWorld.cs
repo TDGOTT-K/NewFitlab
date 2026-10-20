@@ -14,7 +14,7 @@ using WorldModel = NEngine.World.World;
 
 namespace NEngine.Host.CombatReplay;
 
-internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation, IVisibility
+internal sealed partial class ReplayWorld : IPartitionRules, IPartitionSimulation, IVisibility
 {
     internal WorldModel World { get; } = new();
     internal Simulation Kernel { get; }
@@ -93,8 +93,10 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation, IVisi
         { outcomes.Add((record, result.ToString().ToUpperInvariant())); submissions.Remove(token); }
     }
 
-    public IReadOnlyList<EventSeed>? Translate(IPartitionContext context, Command command)
+    private IReadOnlyList<EventSeed>? TranslateCore(IPartitionContext context, Command command,
+        out bool droneGroup)
     {
+        droneGroup = false;
         var token = command.B - 1;
         var record = submissions[token];
         submissions.Remove(token);
@@ -109,6 +111,8 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation, IVisi
                 return Reject(record, "ENTITY_NOT_IN_SPACE");
             if (stationCommands is null || command.Target != Station)
                 return Reject(record, "INVALID_TARGET");
+            // Resupply translation schedules a World job: reject before that owning-side effect.
+            if (commandSeeds == CombatAdmission.ReplayCommandSeedLimit) return Reject(record, "COMMAND_LIMIT");
             var stationSeeds = stationCommands.Translate(context, command with { B = command.B - 1 }, time);
             return stationSeeds is null ? Reject(record, "UNSUPPORTED_MECHANISM")
                 : stationSeeds.Select(seed => seed with { TimeUs = time }).ToArray();
@@ -116,6 +120,7 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation, IVisi
         var key = input.Ship + "/" + input.Module;
         if (input.Module?.StartsWith("drone:", StringComparison.Ordinal) == true)
         {
+            droneGroup = true;
             var order = input.Action switch
             {
                 "droneLaunch" => DroneOrder.Launch,
