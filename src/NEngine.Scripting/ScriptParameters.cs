@@ -21,6 +21,7 @@ internal readonly record struct ScriptTick(
 internal readonly record struct ScriptRuntimeCallDiagnostics(long EnteredAt, long ReturnedAt, int ManagedThreadId)
 {
     internal ScriptPrepareDiagnostics? Prepare { get; init; }
+    internal ScriptWorkCounters Counters { get; init; }
 }
 
 // Absolute QPC: Quote covers only Quote(Memory); Format covers interpolation construction and Invariant.
@@ -28,7 +29,10 @@ internal readonly record struct ScriptRuntimeCallDiagnostics(long EnteredAt, lon
 // Optional under captureDiagnostics; no timestamps or lengths are read on the disabled path.
 internal readonly record struct ScriptPrepareDiagnostics(
     long QuoteEnteredAt, long QuoteReturnedAt, long FormatEnteredAt, long FormatReturnedAt,
-    int MemoryLengthChars, int ObservationLengthChars, int QuotedLengthChars, int PrepareLengthChars);
+    int MemoryLengthChars, int ObservationLengthChars, int QuotedLengthChars, int PrepareLengthChars)
+{
+    internal ScriptWorkCounters Counters { get; init; }
+}
 
 // Raw observations only: an interrupted exception is not proof of a heap limit or host contention.
 internal readonly record struct ScriptExecutionDiagnostics(

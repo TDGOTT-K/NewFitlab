@@ -52,7 +52,8 @@ internal static class BenchmarkDiagnostics
         "parallel_spans_are_not_additive=True overhead_included=True utc_bracket_is_not_exact_sync=True " +
         "string_lengths_are_chars_not_allocation_bytes=True elapsed_is_wall_not_cpu=True " +
         "snapshot_allocations_are_current_thread_only=True cpu_is_process_total_not_thread_or_wait=True " +
-        "counter_windows_are_not_identical_to_wall_span=True";
+        "counter_windows_are_not_identical_to_wall_span=True " +
+        "thread_cpu_is_not_process_cpu_or_wait=True thread_allocations_exclude_native_v8=True";
     internal static bool Enabled => Environment.GetEnvironmentVariable("NENGINE_BENCHMARK_DIAGNOSTICS") == "1";
 
     internal static void Tick(string gate, string scenario, int tick, double wallMs, double kernelMs,
@@ -127,7 +128,8 @@ internal static class BenchmarkDiagnostics
                 $"managed_thread_id={owner.ManagedThreadId} delegate_entered_at={owner.EnteredAt} " +
                 $"delegate_returned_at={owner.ReturnedAt} {boundary} " +
                 $"runtime_started_at={result.Execution.StartedAt} runtime_ended_at={result.Execution.EndedAt} " +
-                PrepareBoundary(call?.Prepare);
+                PrepareBoundary(call?.Prepare) + (call is { } measured
+                    ? " " + CounterBoundary("execution", measured.Counters) : "");
         }
     }
 
@@ -136,8 +138,21 @@ internal static class BenchmarkDiagnostics
             $"quote_returned_at={captured.QuoteReturnedAt} format_entered_at={captured.FormatEnteredAt} " +
             $"format_returned_at={captured.FormatReturnedAt} memory_length_chars={captured.MemoryLengthChars} " +
             $"observation_length_chars={captured.ObservationLengthChars} " +
-            $"quoted_length_chars={captured.QuotedLengthChars} prepare_length_chars={captured.PrepareLengthChars}"
+            $"quoted_length_chars={captured.QuotedLengthChars} prepare_length_chars={captured.PrepareLengthChars} " +
+            CounterBoundary("prepare", captured.Counters)
         : "prepare_status=NOTCAPTURED";
+
+    private static string CounterBoundary(string prefix, ScriptWorkCounters counters)
+    {
+        var allocated = $"{prefix}_thread_allocated_bytes={counters.AllocatedBytes} ";
+        if (counters.CpuBefore is not { } before || counters.CpuAfter is not { } after)
+            return allocated + $"{prefix}_thread_cpu_status=UNSUPPORTED";
+        return allocated + $"{prefix}_thread_cpu_status=CAPTURED " +
+            $"{prefix}_os_thread_before={before.OsThreadId} {prefix}_os_thread_after={after.OsThreadId} " +
+            $"{prefix}_kernel_before_ticks={before.KernelTicks} {prefix}_kernel_after_ticks={after.KernelTicks} " +
+            $"{prefix}_user_before_ticks={before.UserTicks} {prefix}_user_after_ticks={after.UserTicks} " +
+            $"{prefix}_thread_cpu_ticks_per_second={TimeSpan.TicksPerSecond}";
+    }
 
     internal static string AnchorLine(string scenario, string edge, BenchmarkClockAnchor anchor,
         int processId, long frequency) => string.Create(CultureInfo.InvariantCulture,

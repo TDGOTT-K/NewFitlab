@@ -157,6 +157,26 @@ public sealed class ScenarioRunSpanTests
         if (!enabled) { Assert.DoesNotContain("quote_entered_at=", line); return; }
         var call = Assert.IsType<ScriptRuntimeCallDiagnostics>(tick.RuntimeCall);
         var span = Assert.IsType<ScriptPrepareDiagnostics>(call.Prepare);
+        Assert.True(span.Counters.AllocatedBytes > 0);
+        Assert.True(call.Counters.AllocatedBytes >= 0);
+        foreach (var (prefix, counters) in new[] { ("prepare", span.Counters), ("execution", call.Counters) })
+        {
+            Assert.Contains($"{prefix}_thread_allocated_bytes={counters.AllocatedBytes}", line);
+            if (!OperatingSystem.IsWindows())
+            {
+                Assert.Null(counters.CpuBefore); Assert.Null(counters.CpuAfter);
+                Assert.Contains($"{prefix}_thread_cpu_status=UNSUPPORTED", line);
+                continue;
+            }
+            var before = Assert.IsType<ScriptThreadCpu>(counters.CpuBefore);
+            var after = Assert.IsType<ScriptThreadCpu>(counters.CpuAfter);
+            Assert.NotEqual(0U, before.OsThreadId);
+            Assert.Equal(before.OsThreadId, after.OsThreadId);
+            Assert.Equal(span.Counters.CpuBefore!.Value.OsThreadId, before.OsThreadId);
+            Assert.True(after.KernelTicks >= before.KernelTicks && after.UserTicks >= before.UserTicks);
+            Assert.Contains($"{prefix}_os_thread_before={before.OsThreadId}", line);
+            Assert.Contains($"{prefix}_thread_cpu_ticks_per_second=10000000", line);
+        }
         long[] ordered = [span.QuoteEnteredAt, span.QuoteReturnedAt, span.FormatEnteredAt,
             span.FormatReturnedAt, call.EnteredAt, tick.Execution.StartedAt, tick.Execution.EndedAt, call.ReturnedAt];
         Assert.Equal(ordered.Order(), ordered);
