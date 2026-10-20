@@ -94,7 +94,8 @@ internal sealed partial class ReplayProjection
                     if (targeting.Pending(entity, slot) is { Target.Index: >= 0 } pending)
                         locks.Add(new(runtime.Definition.Name(pending.Target), "locking",
                             pending.StartUs, pending.CompleteUs));
-            var state = hp.Hull == 0 ? "destroyed" : runtime.HasStation && runtime.StationState(entity).Docked
+            var state = hp.Hull == 0 ? "destroyed" : Api<WarpTravelApi>(EveModule.Space).InTransit(entity)
+                ? "warping" : runtime.HasStation && runtime.StationState(entity).Docked
                 ? "docked" : "alive";
             var nav = Api<NavigationApi>(EveModule.Space).Read(entity);
             var heading = nav.Mode == NavigationMode.Align ? Vector(nav.Heading) : Heading(body.Velocity);
@@ -133,8 +134,10 @@ internal sealed partial class ReplayProjection
                     NavigationMode.Orbit => "orbit",
                     NavigationMode.KeepAtRange => "keepAtRange",
                     NavigationMode.Align => "alignTo",
+                    NavigationMode.Warp => "warpTo",
                     _ => "approach",
-                }, runtime.Definition.Name(row.Target), row.Range > 0 ? row.Range : null, 1);
+                }, runtime.Definition.Name(row.Target), row.Mode == NavigationMode.Warp || row.Range > 0
+                    ? row.Range : null, 1);
         }
         var thrust = ship.Motion?.Thrust ?? Vec3.Zero;
         return new(thrust == Vec3.Zero ? "stop" : "thrust", null, null, thrust.Length());

@@ -28,6 +28,7 @@ internal sealed partial class SpaceModule
     /// <summary>Pure projection shared by current-time reads and owner-only anchor commits.</summary>
     private (SpaceRow Body, Vec3 Heading) Integrate(EntityId ship, SpaceRow row, MotionRow control, long nowUs)
     {
+        if (definition.LiveControls && warps.Read(ship).Stage == WarpStage.InTransit) return (row, default);
         var seconds = (nowUs - control.AnchorUs) / 1_000_000.0;
         if (definition.LiveControls && navigation.Read(ship) is { Mode: NavigationMode.Align } nav)
         {

@@ -101,6 +101,9 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation, IVisi
             return Reject(record, "INVALID_TIME");
         if (input.Action is "dock" or "undock" or "resupply")
         {
+            _ = context.TryLocal(command.Subject, out var subject);
+            if (Kernel.Api<WarpTravelApi>(EveModules.Id(EveModule.Space)).InTransit(subject))
+                return Reject(record, "ENTITY_NOT_IN_SPACE");
             if (stationCommands is null || command.Target != Station)
                 return Reject(record, "INVALID_TARGET");
             var stationSeeds = stationCommands.Translate(context, command with { B = command.B - 1 }, time);
@@ -124,7 +127,7 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation, IVisi
         if (degraded.Contains(key) && input.Action is "online" or "activate" or "overload")
             return Reject(record, "UNSUPPORTED_MECHANISM");
         if (Definition.ReplayProjection && input.Action is "lock" or "unlock" or "approach" or "stop"
-            or "orbit" or "keepAtRange" or "alignTo")
+            or "orbit" or "keepAtRange" or "alignTo" or "warpTo")
             return ShipCommand(context, command, record);
         return TranslateModuleCommand(context, command, record, time, key);
     }
@@ -225,6 +228,17 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation, IVisi
         if (input.Action is "orbit" or "keepAtRange"
             && (input.Range is not { } range || !double.IsFinite(range) || range <= 0))
             return Reject(record, "INVALID_ARGS");
+        if (input.Action == "warpTo" && (!double.IsFinite(input.Range ?? 0) || input.Range is < 0
+            || input.Range > WarpTravel.MaximumDistance)) return Reject(record, "INVALID_ARGS");
+        if (input.Action == "warpTo" && !Kernel.Api<FittedApi>(EveModules.Id(EveModule.Fitted))
+            .WarpTravelSupported(source)) return Reject(record, "UNSUPPORTED_MECHANISM");
+        if (input.Action == "warpTo")
+        {
+            if (!Visible(record.Owner).Contains(input.Target!)) return Reject(record, "INVALID_TARGET");
+            for (var d = 0; d < Definition.Drones.Length; d++)
+                if (Definition.Ship(Definition.Drones[d].Owner) == source)
+                    return Reject(record, "UNSUPPORTED_MECHANISM");
+        }
         var locking = input.Action is "lock" or "unlock";
         // Explicit lock times are stateful at execution; untimed commands retain boundary feedback.
         if (locking && input.Action == "lock" && input.TimeUs is null)
@@ -241,13 +255,15 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation, IVisi
             "orbit" => 4,
             "keepAtRange" => 5,
             "alignTo" => 6,
+            "warpTo" => 8,
             _ => 0,
         };
         if (code == 0) return Reject(record, "UNSUPPORTED_MECHANISM");
         return [new(input.TimeUs ?? context.TimeUs + 1, EvePhases.Id(EvePhase.PreDecisionReload), record.CommandSeq,
             EveModules.Id(locking ? EveModule.Targeting : EveModule.Space), code, source,
             target == EntityId.None ? 0 : Definition.ShipOrdinal(target),
-            input.Action is "orbit" or "keepAtRange" ? input.Range!.Value : -1)];
+            input.Action == "warpTo" ? input.Range ?? 0
+                : input.Action is "orbit" or "keepAtRange" ? input.Range!.Value : -1)];
     }
 
     private bool ReceiverSupported(int ordinal, int target, bool checkRuntime)
@@ -310,10 +326,13 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation, IVisi
     public IEnumerable<GlobalId> Visible(IPartitionContext context, PartyId observer)
     {
         var space = Kernel.Api<SpaceApi>(EveModules.Id(EveModule.Space));
+        var travel = Kernel.Api<WarpTravelApi>(EveModules.Id(EveModule.Space));
         for (var s = 0; s < Definition.Ships.Length; s++)
             // Destroyed contacts still carry destruction events; only station docking hides a hull here.
             if ((!HasStation || !StationState(Definition.Ship(s)).Docked)
-                && CanSee(observer, space.Read(Definition.Ship(s)).Position))
+                && (partition.ControlOf(ships[Definition.Ships[s].Id]).Owner == observer
+                    || !travel.InTransit(Definition.Ship(s)) && CanSee(observer,
+                        space.Read(Definition.Ship(s)).Position)))
                 yield return ships[Definition.Ships[s].Id];
     }
     public object Observe(IPartitionContext context, PartyId observer, IReadOnlyList<GlobalId> visible)

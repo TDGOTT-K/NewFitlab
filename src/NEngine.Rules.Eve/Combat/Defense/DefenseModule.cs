@@ -29,6 +29,7 @@ public sealed class DefenseApi
     private readonly DamageBatchCounters work;
     internal DroneApi? Drones { get; set; }
     internal StationApi? Station { get; set; }
+    internal WarpTravelApi? Warps { get; set; }
 
     internal DefenseApi(CombatDefinition definition, ITableView<DefenseRow> rows, DamageBatchCounters work)
     {
@@ -42,6 +43,7 @@ public sealed class DefenseApi
     /// <summary>Frozen <c>DroneSystem.InSpace</c> for this slice: a ship is in space until its hull is gone.</summary>
     public bool InSpace(EntityId entity) => rows.Read(entity).Hull != 0
         && (Station is null || Station.InSpace(entity))
+        && (!definition.IsShip(entity) || Warps is null || !Warps.InTransit(entity))
         && (!definition.IsDrone(entity) || Drones!.InSpace(entity));
 
     public LayerHitpoints Hitpoints(EntityId ship, long nowUs)
@@ -122,6 +124,7 @@ internal sealed partial class DefenseModule(CombatDefinition definition) : ISimu
         if (definition.ReplayProjection) space = context.Api<SpaceApi>(EveModules.Id(EveModule.Space));
         if (definition.ReplayProjection) fitted = context.Api<FittedApi>(EveModules.Id(EveModule.Fitted));
         if (definition.HasDrones) api.Drones = context.Api<DroneApi>(EveModules.Id(EveModule.Drones));
+        if (definition.LiveControls) api.Warps = context.Api<WarpTravelApi>(EveModules.Id(EveModule.Space));
         if (definition.StationLifecycle) api.Station = context.Api<StationApi>(StationFactory.Module);
     }
 

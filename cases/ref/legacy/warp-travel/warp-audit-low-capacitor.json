@@ -1,0 +1,479 @@
+{
+  "generator": {
+    "tool": "legacy",
+    "version": "53ac75391ce1673a2fb591e676a351d10ef51c26",
+    "data": "3503375",
+    "coreDllSha256": "8a723b5c2f7842bdc158d8121d767c9cd1053b4088f0de0c9dfe25fa78df2333",
+    "sourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+    "adapter": "tools/capture/legacy-combat/WarpTravelCapture.cs"
+  },
+  "rawSha256": "434971a97e63b3836f65483b18866b44dfd51e4b2b45e0b2618255228a877a22",
+  "config": {
+    "id": "warp-audit-low-capacitor",
+    "group": "pending native warp audit",
+    "sourceNotes": "Pinned PartialWarpTests supplies 1e9 m, 400 m/s and 1e-10 capacitor controls. This probe disables partial travel; recharge and rejection remain native observations, not presumed outcomes.",
+    "observeAtUs": [
+      0,
+      1000000,
+      2000000,
+      8000000,
+      16000000,
+      30000000,
+      40000000
+    ],
+    "locks": {
+      "alpha": []
+    },
+    "warpEntry": {
+      "speedFraction": 0.75,
+      "maximumAngleDegrees": 5,
+      "destinations": [],
+      "localDestinations": [
+        {
+          "id": "local",
+          "position": {
+            "x": 1000000000,
+            "y": 0,
+            "z": 0
+          },
+          "allowPartialTravel": false
+        }
+      ]
+    },
+    "commands": [
+      {
+        "timeUs": 0,
+        "ship": "alpha",
+        "kind": "RequestWarp",
+        "destination": "local"
+      }
+    ],
+    "pilots": [
+      {
+        "id": "alpha",
+        "x": 0,
+        "velocity": {
+          "x": 400,
+          "y": 0,
+          "z": 0
+        },
+        "shield": 1,
+        "armor": 1,
+        "capacitor": 1e-10,
+        "eft": "[Rifter, warp payment audit]\n"
+      }
+    ]
+  },
+  "scope": "native_local_endpoint_audit_no_warpTo_mapping_or_continuous_trajectory",
+  "policy": {
+    "speedFraction": 0.75,
+    "maximumAngleDegrees": 5,
+    "destinations": [],
+    "localDestinations": [
+      {
+        "id": "local",
+        "position": {
+          "x": 1000000000,
+          "y": 0,
+          "z": 0
+        },
+        "allowPartialTravel": false
+      }
+    ],
+    "ruleVersion": "scripted-native-warp-entry-experiment-v4",
+    "interceptionPolicy": null
+  },
+  "snapshots": [
+    {
+      "timeUs": 0,
+      "ships": [
+        {
+          "id": "alpha",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "velocity": {
+            "x": 400,
+            "y": 0,
+            "z": 0
+          },
+          "capacitor": 3.125e-08,
+          "spatialPresence": "local"
+        }
+      ],
+      "preparation": [
+        {
+          "team": "alpha",
+          "state": [
+            {
+              "requestId": "warp-request:1",
+              "speedFraction": 0.8767123287671232,
+              "directionCosine": 1,
+              "warpStatus": 0,
+              "waitingFor": "NEXT_ENTRY_BOUNDARY",
+              "interdiction": {
+                "immunity": {
+                  "key": "ship/1538",
+                  "attributeId": 1538,
+                  "name": "warpBubbleImmune",
+                  "unitId": null,
+                  "baseValue": 0,
+                  "origin": "declared_dogma_default",
+                  "value": 0,
+                  "dependencies": [],
+                  "steps": []
+                },
+                "coveringFieldIds": [],
+                "coveringEmitterIds": [],
+                "coveringProbeIds": [],
+                "blocked": false,
+                "ruleVersion": "fixed-center-sphere-local-departure-experiment-v1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "timeUs": 1000000,
+      "ships": [
+        {
+          "id": "alpha",
+          "position": {
+            "x": 40.12028619728618,
+            "y": 0,
+            "z": 0
+          },
+          "velocity": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "capacitor": 0.7342128811028026,
+          "spatialPresence": "inTransit"
+        }
+      ],
+      "preparation": [
+        {
+          "team": "alpha",
+          "state": []
+        }
+      ]
+    },
+    {
+      "timeUs": 2000000,
+      "ships": [
+        {
+          "id": "alpha",
+          "position": {
+            "x": 40.12028619728618,
+            "y": 0,
+            "z": 0
+          },
+          "velocity": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "capacitor": 2.994521964775232,
+          "spatialPresence": "inTransit"
+        }
+      ],
+      "preparation": [
+        {
+          "team": "alpha",
+          "state": []
+        }
+      ]
+    },
+    {
+      "timeUs": 8000000,
+      "ships": [
+        {
+          "id": "alpha",
+          "position": {
+            "x": 40.12028619728618,
+            "y": 0,
+            "z": 0
+          },
+          "velocity": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "capacitor": 37.181030789707464,
+          "spatialPresence": "inTransit"
+        }
+      ],
+      "preparation": [
+        {
+          "team": "alpha",
+          "state": []
+        }
+      ]
+    },
+    {
+      "timeUs": 16000000,
+      "ships": [
+        {
+          "id": "alpha",
+          "position": {
+            "x": 1000000000,
+            "y": 0,
+            "z": 0
+          },
+          "velocity": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "capacitor": 102.40617483286366,
+          "spatialPresence": "local"
+        }
+      ],
+      "preparation": [
+        {
+          "team": "alpha",
+          "state": []
+        }
+      ]
+    },
+    {
+      "timeUs": 30000000,
+      "ships": [
+        {
+          "id": "alpha",
+          "position": {
+            "x": 1000000000,
+            "y": 0,
+            "z": 0
+          },
+          "velocity": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "capacitor": 198.68500336271785,
+          "spatialPresence": "local"
+        }
+      ],
+      "preparation": [
+        {
+          "team": "alpha",
+          "state": []
+        }
+      ]
+    },
+    {
+      "timeUs": 40000000,
+      "ships": [
+        {
+          "id": "alpha",
+          "position": {
+            "x": 1000000000,
+            "y": 0,
+            "z": 0
+          },
+          "velocity": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "capacitor": 242.61933055457226,
+          "spatialPresence": "local"
+        }
+      ],
+      "preparation": [
+        {
+          "team": "alpha",
+          "state": []
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "sequence": 1,
+      "timeUs": 0,
+      "kind": "WarpRequested",
+      "sourceId": "alpha",
+      "targetId": null,
+      "entityId": "warp-request:1",
+      "reason": null,
+      "causeId": "alpha/warp-audit/0"
+    },
+    {
+      "sequence": 2,
+      "timeUs": 0,
+      "kind": "CommandAccepted",
+      "sourceId": "alpha",
+      "targetId": null,
+      "entityId": null,
+      "reason": null,
+      "causeId": "alpha/warp-audit/0"
+    },
+    {
+      "sequence": 4,
+      "timeUs": 100000,
+      "kind": "WarpEntryReady",
+      "sourceId": "alpha",
+      "targetId": null,
+      "entityId": "warp-request:1",
+      "reason": null,
+      "causeId": "alpha/warp-audit/0"
+    },
+    {
+      "sequence": 5,
+      "timeUs": 100000,
+      "kind": "WarpPaid",
+      "sourceId": "alpha",
+      "targetId": null,
+      "entityId": "warp-request:1",
+      "reason": "funded-distance-warp-payment-experiment-v3",
+      "causeId": null,
+      "payment": {
+        "paid": true,
+        "afterGJ": 0.0008863786487153594,
+        "budget": {
+          "input": {
+            "massKilograms": 1067000,
+            "needGJPerKgAu": 1.12e-06,
+            "requestedDistanceAu": 0.0066845868540808965,
+            "availableGJ": 0.008874727322816195,
+            "ruleVersion": "sourced-linear-warp-capacitor-budget-v1"
+          },
+          "costGJPerAu": 1.19504,
+          "requiredGJ": 0.007988348674100835,
+          "projectedSpentGJ": 0.007988348674100835,
+          "projectedRemainingGJ": 0.0008863786487153594,
+          "projectedDistanceAu": 0.0066845868540808965,
+          "distanceFraction": 1,
+          "budgetStatus": "full_distance_budget",
+          "ruleVersion": "sourced-linear-warp-capacitor-budget-v1",
+          "formula": "requiredGJ = massKilograms * needGJPerKgAu * requestedDistanceAu",
+          "scope": "frozen_linear_budget_only_no_payment_entry_minimum_partial_endpoint_or_runtime_resource_mutation",
+          "runtimePaymentSupported": false,
+          "projectedDistanceWithinTimingDomain": true
+        }
+      }
+    },
+    {
+      "sequence": 6,
+      "timeUs": 100000,
+      "kind": "SpatialDeparture",
+      "sourceId": "alpha",
+      "targetId": null,
+      "entityId": "warp-request:1",
+      "reason": "authored-arena-transit-experiment-v8",
+      "causeId": null,
+      "trip": {
+        "status": "inTransit",
+        "departurePosition": {
+          "x": 40.12028619728618,
+          "y": 0,
+          "z": 0
+        },
+        "arrivalPosition": {
+          "x": 1000000000,
+          "y": 0,
+          "z": 0
+        },
+        "arrivalUs": 13772138,
+        "travel": {
+          "parameters": {
+            "distanceMeters": 999999959.8797138,
+            "maximumWarpAuPerSecond": 5,
+            "maximumSubwarpMetersPerSecond": 456.25,
+            "ruleVersion": "community-warp-time-v1"
+          },
+          "timing": {
+            "distanceAu": 0.0066845868540808965,
+            "accelerationRate": 5,
+            "decelerationRate": 1.6666666666666667,
+            "dropoutMetersPerSecond": 100,
+            "peakMetersPerSecond": 1249999949.849642,
+            "accelerationDistanceMeters": 249999989.9699284,
+            "cruiseDistanceMeters": 0,
+            "decelerationDistanceMeters": 749999969.9097852,
+            "accelerationSeconds": 3.8673942871412463,
+            "cruiseSeconds": 0,
+            "decelerationSeconds": 9.804743497291344,
+            "totalSeconds": 13.672137784432591,
+            "durationUs": 13672138,
+            "omittedEntryDistanceMeters": 1,
+            "omittedExitDistanceMeters": 60,
+            "ruleVersion": "community-warp-time-v1",
+            "verification": "community_formula_with_historical_ccp_phase_rates_not_current_server_certification",
+            "scope": "in_warp_time_only_no_alignment_capacitor_disruption_bubbles_or_exact_position",
+            "rounding": "ceiling_to_microsecond_for_experiment_scheduler_not_server_tick",
+            "distancePolicy": "nominal_phase_distances_omit_entry_one_meter_and_exit_dropout_over_deceleration_rate_no_exact_trajectory",
+            "omittedDistanceFraction": 6.100000244733755e-08,
+            "sourceCaveat": "published_1.36_AU_per_s_50_AU_table_cell_is_100s_but_formula_ceiling_is_101s_no_special_correction"
+          },
+          "arriveAtUs": 13772138,
+          "ruleVersion": "native-departure-warp-timing-v2"
+        }
+      }
+    },
+    {
+      "sequence": 7,
+      "timeUs": 13772138,
+      "kind": "SpatialArrival",
+      "sourceId": "alpha",
+      "targetId": null,
+      "entityId": "warp-request:1",
+      "reason": "authored-arena-transit-experiment-v8",
+      "causeId": null,
+      "trip": {
+        "status": "arrived",
+        "departurePosition": {
+          "x": 40.12028619728618,
+          "y": 0,
+          "z": 0
+        },
+        "arrivalPosition": {
+          "x": 1000000000,
+          "y": 0,
+          "z": 0
+        },
+        "arrivalUs": 13772138,
+        "travel": {
+          "parameters": {
+            "distanceMeters": 999999959.8797138,
+            "maximumWarpAuPerSecond": 5,
+            "maximumSubwarpMetersPerSecond": 456.25,
+            "ruleVersion": "community-warp-time-v1"
+          },
+          "timing": {
+            "distanceAu": 0.0066845868540808965,
+            "accelerationRate": 5,
+            "decelerationRate": 1.6666666666666667,
+            "dropoutMetersPerSecond": 100,
+            "peakMetersPerSecond": 1249999949.849642,
+            "accelerationDistanceMeters": 249999989.9699284,
+            "cruiseDistanceMeters": 0,
+            "decelerationDistanceMeters": 749999969.9097852,
+            "accelerationSeconds": 3.8673942871412463,
+            "cruiseSeconds": 0,
+            "decelerationSeconds": 9.804743497291344,
+            "totalSeconds": 13.672137784432591,
+            "durationUs": 13672138,
+            "omittedEntryDistanceMeters": 1,
+            "omittedExitDistanceMeters": 60,
+            "ruleVersion": "community-warp-time-v1",
+            "verification": "community_formula_with_historical_ccp_phase_rates_not_current_server_certification",
+            "scope": "in_warp_time_only_no_alignment_capacitor_disruption_bubbles_or_exact_position",
+            "rounding": "ceiling_to_microsecond_for_experiment_scheduler_not_server_tick",
+            "distancePolicy": "nominal_phase_distances_omit_entry_one_meter_and_exit_dropout_over_deceleration_rate_no_exact_trajectory",
+            "omittedDistanceFraction": 6.100000244733755e-08,
+            "sourceCaveat": "published_1.36_AU_per_s_50_AU_table_cell_is_100s_but_formula_ceiling_is_101s_no_special_correction"
+          },
+          "arriveAtUs": 13772138,
+          "ruleVersion": "native-departure-warp-timing-v2"
+        }
+      }
+    }
+  ]
+}

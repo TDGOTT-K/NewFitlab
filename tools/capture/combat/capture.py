@@ -2,8 +2,8 @@
 
 python tools/capture/combat/capture.py [--validate]
 Builds the pinned legacy source via the existing capture utility; raw evidence is committed per scenario.
---warp-travel is a pending raw-only audit, not a combat-case/reference exporter. Requires an authorized
-resource window before execution; no warpTo target/offset mapping or continuous trajectory is inferred.
+--warp-travel captures raw native audits; --retain-warp-evidence retains selected existing observations.
+No warpTo target/offset mapping or continuous trajectory is inferred from those observations.
 Warp stages only read/write owned files; the finite task caller owns every SDK/native process.
 """
 import argparse
@@ -58,17 +58,48 @@ def offline_extract(work, configs):
             (directory / f"{pilot['id']}.eft").write_text(pilot["eft"], encoding="utf-8")
 
 
-def warp_audit(config, directory, core, commit, manifest):
+def warp_audit(config, directory, core, commit, manifest, retain=None):
     # Native pending/rejected/null values stay observations, not a travel-success gate or reference.
-    legacy.save(directory / "audit.json", {
+    audit = {
         "generator": {"tool": "legacy", "version": commit, "data": "3503375",
                       "coreDllSha256": digest(core.read_bytes()),
                       "sourceSha256": manifest["source"]["sha256"],
                       "adapter": "tools/capture/legacy-combat/WarpTravelCapture.cs"},
         "config": config, "request": legacy.read(directory / "request.json"),
         "setup": legacy.read(directory / "setup.json"), "capture": legacy.read(directory / "raw.json"),
-    })
-    print(f"{config['id']}: raw audit only at {directory}; no combat case or reference exported", flush=True)
+    }
+    if retain is not None:
+        retain.mkdir(parents=True, exist_ok=True)
+        raw = legacy.read(directory / "raw.json")
+        # Retain native observations, not expected successes or recomputed travel answers.
+        legacy.save(retain / (config["id"] + ".json"), {
+            "generator": audit["generator"],
+            "rawSha256": digest((directory / "raw.json").read_bytes()), "config": config,
+            "scope": raw["scope"], "policy": raw["policy"],
+            "snapshots": [{"timeUs": frame["timeUs"], "ships": [
+                {key: ship[key] for key in ("id", "position", "velocity", "capacitor", "spatialPresence")}
+                for ship in frame["ships"]],
+                           "preparation": frame["preparation"]} for frame in raw["snapshots"]],
+            "events": [warp_event(event) for event in raw["events"]
+                       if event["kind"].startswith(("Warp", "Spatial", "Command"))],
+        })
+    else:
+        legacy.save(directory / "audit.json", audit)
+    output = f"native observations retained at {retain}" if retain else f"raw audit only at {directory}"
+    print(f"{config['id']}: {output}; no combat schema exported", flush=True)
+
+
+def warp_event(event):
+    result = {key: event[key] for key in ("sequence", "timeUs", "kind", "sourceId", "targetId",
+                                        "entityId", "reason", "causeId")}
+    if event.get("warpPayment") is not None:
+        result["payment"] = {key: event["warpPayment"][key] for key in ("paid", "afterGJ", "budget")}
+    if event.get("spatialTrip") is not None:
+        trip = event["spatialTrip"]
+        result["trip"] = {key: trip[key] for key in ("status", "departurePosition", "arrivalPosition", "arrivalUs")}
+        result["trip"]["travel"] = {key: trip["travel"][key]
+                                    for key in ("parameters", "timing", "arriveAtUs", "ruleVersion")}
+    return result
 
 
 def main():
@@ -81,9 +112,12 @@ def main():
     parser.add_argument("--offline-stage", choices=("extract", "requests", "audit"),
                         help="Warp caller's file-only stage; no child process or implicit restore")
     parser.add_argument("--work", type=Path, help="Fresh owned U containing archives, native receipts and outputs")
+    parser.add_argument("--retain-warp-evidence", type=Path, help="Retain existing native audit observations")
     args = parser.parse_args()
     if args.warp_travel and args.validate:
         parser.error("The pending warp audit has no committed answers to validate")
+    if args.retain_warp_evidence and args.offline_stage != "audit":
+        parser.error("Retaining warp evidence requires the file-only audit stage")
     offline = args.offline_stage is not None
     if args.warp_travel != offline or (offline and (args.work is None or not args.case)):
         parser.error("Warp audit requires the finite offline caller, --work and explicit --case inputs")
@@ -121,7 +155,7 @@ def main():
         case_id = config["id"]
         directory = work / case_id
         if args.offline_stage == "audit":
-            warp_audit(config, directory, core, commit, manifest)
+            warp_audit(config, directory, core, commit, manifest, args.retain_warp_evidence)
             continue  # Raw-only: never reaches combat case/reference construction below.
         if not offline:
             directory.mkdir()
