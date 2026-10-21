@@ -7,11 +7,12 @@ internal sealed partial class ReplayProjection
 {
     private Dictionary<string, double?> CurrentAttributes(EntityId entity, ShipDefinition ship)
     {
-        // These are the admitted current defense/recharge definitions used by the combat modules.
-        // The slice does not cycle hardeners or mutate these capabilities after admission.
-        // Settled fitted slots supply the capabilities that existing runtime effects can change.
+        // Report the actual live consumers, including passive neighbours removed by burnout.
         var fit = setup.Fits[ship.Id];
         double Attribute(int id) => fitted.Attribute(entity, fit.Slots[new(1, id)]);
+        var shield = defense.Resonances(entity, RepairLayer.Shield);
+        var armor = defense.Resonances(entity, RepairLayer.Armor);
+        var hull = defense.Resonances(entity, RepairLayer.Hull);
         return new(StringComparer.Ordinal)
         {
             ["maxSpeed"] = Attribute(37),
@@ -21,19 +22,19 @@ internal sealed partial class ReplayProjection
             ["shield"] = defense.Capacity(entity, RepairLayer.Shield),
             ["armor"] = defense.Capacity(entity, RepairLayer.Armor),
             ["hull"] = defense.Capacity(entity, RepairLayer.Hull),
-            ["capacitor"] = ship.Capacitor.Capacity,
-            ["shieldEmResonance"] = ship.Shield.Resonances.Em,
-            ["shieldExResonance"] = ship.Shield.Resonances.Explosive,
-            ["shieldKiResonance"] = ship.Shield.Resonances.Kinetic,
-            ["shieldThResonance"] = ship.Shield.Resonances.Thermal,
-            ["armorEmResonance"] = ship.Armor.Resonances.Em,
-            ["armorExResonance"] = ship.Armor.Resonances.Explosive,
-            ["armorKiResonance"] = ship.Armor.Resonances.Kinetic,
-            ["armorThResonance"] = ship.Armor.Resonances.Thermal,
-            ["hullEmResonance"] = ship.Hull.Resonances.Em,
-            ["hullExResonance"] = ship.Hull.Resonances.Explosive,
-            ["hullKiResonance"] = ship.Hull.Resonances.Kinetic,
-            ["hullThResonance"] = ship.Hull.Resonances.Thermal,
+            ["capacitor"] = capacitor.Capacity(entity),
+            ["shieldEmResonance"] = shield.Em,
+            ["shieldExResonance"] = shield.Explosive,
+            ["shieldKiResonance"] = shield.Kinetic,
+            ["shieldThResonance"] = shield.Thermal,
+            ["armorEmResonance"] = armor.Em,
+            ["armorExResonance"] = armor.Explosive,
+            ["armorKiResonance"] = armor.Kinetic,
+            ["armorThResonance"] = armor.Thermal,
+            ["hullEmResonance"] = hull.Em,
+            ["hullExResonance"] = hull.Explosive,
+            ["hullKiResonance"] = hull.Kinetic,
+            ["hullThResonance"] = hull.Thermal,
         };
     }
 }

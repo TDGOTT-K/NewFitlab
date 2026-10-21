@@ -33,6 +33,7 @@ internal sealed partial class FittedModuleState(CombatDefinition definition) : I
     {
         attributes = context.CreateAttributeTable();
         handles = context.CreateTable(new FittedHandleCodec());
+        if (definition.LiveControls) hullChanges = new bool[definition.BodyCount];
         if (definition.ReplayProjection) targets = context.CreateTable(new FittedTargetCodec());
         for (var s = 0; s < definition.Ships.Length; s++)
             if (definition.Ships[s].Fitted is { } fit) attributes.Attach(definition.Ship(s), fit.Program);
@@ -69,7 +70,8 @@ internal sealed partial class FittedModuleState(CombatDefinition definition) : I
     }
     public void Handle(in ScheduledEvent item, ModuleContext context)
     {
-        if (item.Data.Code is OverloadEvent or ThermalEnd) { HandleThermal(item, context); return; }
+        if (item.Data.Code is OverloadEvent or ThermalEnd or ThermalSelect)
+        { HandleThermal(item, context); return; }
         if (item.Data.Code != 1) { StartTargeted(item, context); return; }
         var entity = item.Data.Entity;
         var previous = Resolve(entity);
@@ -94,6 +96,7 @@ internal sealed partial class FittedModuleState(CombatDefinition definition) : I
         if ((FittedCommand)data.Code == FittedCommand.Base)
         {
             attributes.SetBase(data.Target, checked((int)data.Token), data.Value);
+            HullChanged(data.Target);
             return;
         }
         var source = Resolve(data.Subject);
@@ -112,10 +115,11 @@ internal sealed partial class FittedModuleState(CombatDefinition definition) : I
 
     private void Change(EntityId target, in FittedHandles row, double first, double second, double third, int count)
     {
+        HullChanged(target);
         attributes.SetDynamicValue(target, row.First, first);
         if (count >= 2) attributes.SetDynamicValue(target, row.Second, second);
         if (count == 3) attributes.SetDynamicValue(target, row.Third, third);
     }
 
-    public void Settle(ModuleContext context) { }
+    public void Settle(ModuleContext context) => PublishHullChanges(context);
 }

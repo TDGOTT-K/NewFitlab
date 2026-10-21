@@ -13,6 +13,7 @@ declare global {
   const ERR_INVALID_ARGS: -10;
   const ERR_UNSUPPORTED: -100;
   const ERR_TARGET_NOT_LOCKED: -102;
+  const ERR_MODULE_OFFLINE: -103;
   const ERR_MODULE_BURNED_OUT: -104;
   const FIND_SHIPS: 1;
   const FIND_MY_SHIPS: 2;

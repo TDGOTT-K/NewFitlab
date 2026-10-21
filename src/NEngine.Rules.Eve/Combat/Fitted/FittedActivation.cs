@@ -17,7 +17,9 @@ internal sealed partial class FittedModuleState
         var ordinal = checked((int)item.Data.Token);
         var source = definition.Ship(module.Ship);
         var target = definition.Ship(ordinal);
-        var failure = targeting.Failure(source, target, context.TimeUs);
+        var failure = !module.Online ? EveReason.ModuleOffline
+            : heat.Burned(entity) ? EveReason.ModuleBurnedOut
+            : targeting.Failure(source, target, context.TimeUs);
         if (failure == EveReason.None && !SupportsBinding(entity, module, ordinal))
             failure = EveReason.UnsupportedMechanism;
         if (failure != EveReason.None)

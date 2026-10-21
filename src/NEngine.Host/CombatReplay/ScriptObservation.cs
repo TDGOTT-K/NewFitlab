@@ -150,7 +150,8 @@ internal sealed partial class ScriptObservation(ReplayProjection projection, Rep
         _ = e.Details.TryGetValue("reason", out var reason);
         return reason switch
         {
-            "LOCK_LIMIT" => -8, "INSUFFICIENT_CAPACITOR" => -6, "MODULE_BURNED_OUT" => -104,
+            "LOCK_LIMIT" => -8, "INSUFFICIENT_CAPACITOR" => -6, "MODULE_OFFLINE" => -103,
+            "MODULE_BURNED_OUT" => -104,
             "WARP_LOCAL_DISTANCE_TOO_SHORT" => -9, "TARGET_UNAVAILABLE" => -7, _ => null,
         };
     }
