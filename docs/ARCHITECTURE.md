@@ -1027,8 +1027,10 @@ Admission 的静态配装替换与通用、战斗准入迁移均已完成。
 | 战斗热路径不分配 | 现有 `HotPathAnalyzer` 加每晚基准 |
 | `ne check` 通过数不低于 main（棘轮） | CI 比较 main 的结果 |
 | 确定性哈希不变，或在 PR 里显式更新 | CI |
-| 每个 PR 手写测试新增行数不超过源码新增行数（案例数据不计） | CI 统计 diff |
-| 不接受只改文档的 PR（`DEVIATIONS.md` 和 `docs/ARCHITECTURE.md` 除外） | CI |
+| 每个 PR 手写测试新增行数不超过源码新增行数（`cases/`、`tests/fixtures/` 数据不计）；测试净减少（新增 ≤ 删除）不受此限 | CI 统计 diff |
+| `test-fix` 仅豁免测试/源码比例：所有变更的源、目标路径均为 `tests/` 下测试路径（不含 `tests/fixtures/`），且 PR 正文含 issue 引用（`#N`、`owner/repo#N` 或 GitHub `/issues/N` URL） | CI 从 `GITHUB_EVENT_PATH` 读取正文，缺失事件或引用不豁免；PR 审查核实所引 issue 说明错误或不稳定测试；其他检查仍适用 |
+| 不接受所有变更均为 `.md` 的 PR；路径全部属于 `cases/DEVIATIONS.md`、`docs/ARCHITECTURE.md`、`docs/script-api/**` 的组合，或带 `arch` 标签时，豁免此项；`AGENTS.md` 仍须用户批准并带 `arch` | CI |
+| 不新增 `docs/` 下的 Markdown（`docs/ARCHITECTURE.md`、`docs/script-api/**` 除外）；不提交 `docs/requests/`、`docs/history/`、`evidence/`；上述例外不豁免其他路径检查，保护路径仍须 `arch` | CI |
 | 参考文件只能由采集脚本改 | CI 核对改参考的 PR 是否同时改了采集脚本或判定表 |
 
 ## 12. 施工顺序
