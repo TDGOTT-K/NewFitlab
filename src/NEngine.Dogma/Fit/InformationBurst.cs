@@ -10,15 +10,14 @@ internal static class InformationBurst
     internal static void SelfReception(StaticData data, EdgeSink sink)
     {
         var source = sink.Source;
-        if (source.TypeId is not (42527 or 43554 or 92455) || source.State != ModuleState.Active
+        // Targets.EffectLive and the existing attribute guards supply source activation.
+        if (source.TypeId is not (42527 or 43554 or 92455)
             || source.Mutation is not null || source.Other < 0 || sink.Items[FitItems.Hull].CategoryId != 6)
             return;
         // This is a bounded projection, not a new admission rule or a multiple-source winner policy.
-        var activating = 0;
         foreach (var item in sink.Items)
-            if (item.Kind == ItemKind.Module && item.GroupId == 1770 && item.State >= ModuleState.Active)
-                activating++;
-        if (activating != 1) return;
+            if (item.Index != source.Index && item.Kind == ItemKind.Module && item.State >= ModuleState.Active
+                && (item.GroupId == 1770 && item.Other >= 0 || item.GroupId == 1815)) return;
         var charge = data.Type(sink.Items[source.Other].TypeId);
         if (charge.TypeId is not (42835 or 42836 or 42837)) return;
         // Full SDE3503375 audit: only charge6737 writes these identities. Read the complete package,

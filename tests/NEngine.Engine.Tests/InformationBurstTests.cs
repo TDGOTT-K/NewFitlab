@@ -1,4 +1,5 @@
 using NEngine.Dogma.Fit;
+using NEngine.Check;
 using NEngine.Kernel.Attributes;
 using Xunit;
 
@@ -63,6 +64,46 @@ public sealed class InformationBurstTests
         Assert.DoesNotContain(fit.Edges, e => e.EffectId == 6735);
         Assert.DoesNotContain(Compile(42527, 42835, ModuleState.Active, hull: 35832).Edges,
             e => e.EffectId == 6735);
+    }
+
+    [Theory]
+    [InlineData(42835)]
+    [InlineData(42836)]
+    [InlineData(42837)]
+    public void ExistingAttributeGuardsSettleReceiversAndPreserveSourceExplanations(int charge)
+    {
+        var module = new FitModule(Rack.High, 0, 43554, ModuleState.Online, charge);
+        var input = new FitInput(22446, [module, new(Rack.Med, 0, 2559, ModuleState.Offline)],
+            [], [], [], SkillProfile.AllFive);
+        var guarded = FitCompiler.Compile(Shared.Data, input, null, runtimeStates: true);
+        var source = guarded.Items.Single(i => i.Path == "high:0");
+        var state = new AttributeState(guarded.Program!); guarded.InitializeGuards(state);
+        var receivers = guarded.Edges.Where(e => e.EffectId == 6735).Select(e => e.Target).ToArray();
+        Assert.NotEmpty(receivers);
+        foreach (var actual in new[] { ModuleState.Offline, ModuleState.Online, ModuleState.Active,
+                     ModuleState.Online, ModuleState.Offline })
+        {
+            state.SetGuard(source.Index * 3, actual >= ModuleState.Online);
+            state.SetGuard(source.Index * 3 + 1, actual >= ModuleState.Active); state.Settle();
+            var fit = FitCompiler.Compile(Shared.Data, input with { Modules =
+                [module with { State = actual }, input.Modules[1]] });
+            var result = fit.Evaluate();
+            foreach (var target in receivers)
+                Assert.Equal(BitConverter.DoubleToInt64Bits(result.Attribute(
+                    guarded.Items[target.Item].Path!, target.Attribute)),
+                    BitConverter.DoubleToInt64Bits(state.Get(guarded.Slots[target])));
+            if (actual != ModuleState.Active) continue;
+            foreach (var edge in fit.Edges.Where(e => e.EffectId == 6735))
+            {
+                using var writer = new StringWriter(System.Globalization.CultureInfo.InvariantCulture);
+                ExplainTrace.Write(fit, result, $"{fit.Items[edge.Target.Item].Path}:{edge.Target.Attribute}", writer);
+                var text = writer.ToString();
+                Assert.Contains("effect=6735 (", text);
+                Assert.Contains($"high:0:{edge.Source.Attribute}", text);
+                Assert.Contains("operation=PostPercent", text);
+                Assert.Contains("matches final bits=True", text);
+            }
+        }
     }
 
     private static CompiledFit Compile(int type, int? charge, ModuleState state, int hull = 24700)

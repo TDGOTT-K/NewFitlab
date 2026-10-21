@@ -14,9 +14,12 @@ public static partial class StaticEffectCoverage
     {
         reason = "partial: one cold loaded active Information source 42527/43554/92455 has static self-reception "
             + "on its own category6 hull and native location-group fitted items, including offline receivers; "
+            + "no additional active loaded command or phenomena source; existing attribute guards supply activation; "
             + "complete charge packages 42835/42836/42837 use buff16/26,17,18/19 and native PostPercent stacking; "
             + "frozen legacy explicit self-reception adopted at medium confidence under 12.1(3), "
-            + "auto-decision #676 / 6222164061; source inspection is not newly captured numerical evidence; "
+            + "auto-decision #676 / 6222164061; 28 genuine unchanged-native full unfiltered controls cover "
+            + "all nine source/charge pairs online/active, specialist3352 skill0/III/V, Myrmidon/Vulture, "
+            + "all four EWAR groups with offline receivers, two sensor boosters and unloaded states; "
             + "SDE 3503375 moduleBonusWarfareLinkInfo has no modifierInfo or expression; "
             + "discharge 6, duration 73 and range 54 bind activation inputs, not static source writes; "
             + "complete six-bearer audit retains all published default category7/group1770 modules: "
@@ -33,7 +36,7 @@ public static partial class StaticEffectCoverage
             + "Expedition 89608/89615/89616 numerical path is unchanged and its receiver slice unresolved here; "
             + "multiple-source, external reception, range/fleet eligibility, payment and emission "
             + "lifecycle remain unimplemented runtime behavior; no combat/admission expansion or whole6735/S2 "
-            + "completion; genuine receiver captures and inventory regeneration still required after holds; "
+            + "completion; all six weighted references remain S2 residual despite this implemented subset; "
             + "source-boundary decision at medium confidence: "
             + "https://github.com/TDGOTT-K/NewFitlab/issues/541#issuecomment-6150898286";
         return EffectCoverageStatus.Unimplemented;
