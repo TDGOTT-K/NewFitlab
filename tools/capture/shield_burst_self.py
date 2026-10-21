@@ -165,6 +165,19 @@ def validate(types, evidence):
     for case in cases(types):
         assert read(ROOT / f"cases/fits/{case['id']}.json") == case
         validate_control(case, read(DIRECTORY / (case["id"] + ".json")))
+        if case["id"].endswith("-active"):
+            active = read(DIRECTORY / (case["id"] + ".json"))
+            online = read(DIRECTORY / (case["id"].removesuffix("-active") + "-online.json"))
+            keys = active["staticCommandBursts"]["bindings"][0]["targetKeys"]
+            assert all(active["attributes"][k]["value"] != online["attributes"][k]["value"] for k in keys)
+            native = active["staticCommandBursts"]["sources"][0]["input"]
+            source_key = "module." + native["moduleId"] + "/2469"
+            assert active["attributes"][source_key]["value"] == online["attributes"][source_key]["value"]
+            for module in native["request"]["items"]:
+                if module["typeId"] in (20703, 1264):  # capital local shield / small armor repairer
+                    for attr in (6, 73):
+                        key = f"module.{module['id']}/{attr}"
+                        assert active["attributes"][key]["value"] == online["attributes"][key]["value"]
         count += 1
     print(f"{count} original shield inputs/receipts validated; no execution or numeric rewriting")
 
