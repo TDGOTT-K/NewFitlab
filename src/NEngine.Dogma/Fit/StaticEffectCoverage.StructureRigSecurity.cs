@@ -12,6 +12,7 @@ public static partial class StaticEffectCoverage
         6736 => MiningBurst.StaticCoverage(out reason),
         6753 => TitanPhenomena.StaticCoverage(out reason),
         6672 => StructureRigSecurityStaticCoverage(out reason),
+        6447 => LightningWeaponStaticCoverage(out reason),
         _ => AreaDampOrBubbleStaticCoverage(effectId, out reason),
     };
 
