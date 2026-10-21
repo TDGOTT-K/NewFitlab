@@ -13,6 +13,7 @@ var clock = Stopwatch.StartNew();
 var data = StaticData.LoadDefault(root);
 if (args.Contains("--replay-corpus"))
     return await ReplayCorpus.Run(data, root, Arg("--replay-output") ?? Path.Combine(root, "artifacts/replay-corpus"));
+ReplayCorpus.ValidateAccounting(root);
 var comparer = new Comparer(data, CaseFiles.ReadTolerance(root), SkillScaledCarriers(data));
 string[] sources = ["pyfa", "legacy"];
 var quirks = sources.ToDictionary(s => s, s => CaseFiles.ReadQuirks(root, s));
