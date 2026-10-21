@@ -27,8 +27,8 @@ public sealed class CombatCaseTests
     {
         Assert.True(NEngine.Rules.Eve.Capabilities.CombatAvailable);
         var results = CombatCases.Run(Root, null, Judge).ToArray();
-        Assert.Equal(44, results.Length);
-        Assert.Equal(42, results.Select(c => c.Group).Distinct().Count());
+        Assert.Equal(47, results.Length);
+        Assert.Equal(45, results.Select(c => c.Group).Distinct().Count());
         Assert.All(results, c => Assert.Equal("pass", c.Verdict));
         Assert.Equal(420 + 461 + 412 + 1623, results.Where(c => !c.Group.StartsWith("C2", StringComparison.Ordinal)
             && !c.Group.StartsWith("C3", StringComparison.Ordinal)
