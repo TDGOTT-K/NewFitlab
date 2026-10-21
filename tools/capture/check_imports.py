@@ -68,3 +68,4 @@ if __name__ == "__main__":
     subprocess.run([sys.executable, "-I", str(ROOT / "tests/tooling/test_killmail_eft.py")], check=True)
     subprocess.run([sys.executable, "-I", str(ROOT / "tests/tooling/test_eft_cargo.py")], check=True)
     subprocess.run([sys.executable, "-I", str(ROOT / "tests/tooling/test_legacy_bench.py")], check=True)
+    subprocess.run([sys.executable, "-I", str(ROOT / "tests/tooling/test_warp_provenance.py")], check=True)

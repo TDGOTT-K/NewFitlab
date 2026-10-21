@@ -13,13 +13,7 @@ internal static class WarpCases
     internal static IEnumerable<CombatVerdict> Run(string root, string? only, Comparer comparer)
     {
         if (only is not null && only != Id) yield break;
-        using var doc = JsonDocument.Parse(File.ReadAllText(Path.Combine(root,
-            "cases/ref/legacy/warp-travel/warp-audit-local-endpoint.json")));
-        var native = doc.RootElement;
-        var generator = native.GetProperty("generator");
-        if (generator.GetProperty("version").GetString() != "53ac75391ce1673a2fb591e676a351d10ef51c26"
-            || generator.GetProperty("data").GetString() != "3503375")
-            throw new InvalidDataException("Invalid native warp reference provenance.");
+        var native = CombatProvenance.ValidateWarpAudits(root);
         var config = native.GetProperty("config");
         var eft = config.GetProperty("pilots")[0].GetProperty("eft").GetString()!;
         var fit = Eft.Parse(comparer.Data, eft, SkillProfile.AllFive).Fit!;

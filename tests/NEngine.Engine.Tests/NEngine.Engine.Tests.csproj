@@ -28,6 +28,8 @@
     <Compile Include="../../tools/NEngine.Check/PanicComparison.cs" Link="Check/PanicComparison.cs" />
     <Compile Include="../../tools/NEngine.Check/CombatCases.cs" Link="Check/CombatCases.cs" />
     <Compile Include="../../tools/NEngine.Check/CombatProvenance.cs" Link="Check/CombatProvenance.cs" />
+    <Compile Include="../../tools/NEngine.Check/CombatProvenance.Warp.cs" Link="Check/CombatProvenance.Warp.cs" />
+    <Compile Include="../../tools/NEngine.Check/WarpCases.cs" Link="Check/WarpCases.cs" />
     <Compile Include="../../tools/NEngine.Check/MissileProvenance.cs" Link="Check/MissileProvenance.cs" />
     <Compile Include="../../tools/NEngine.Check/Comparison.cs" Link="Check/Comparison.cs" />
     <Compile Include="../../tools/NEngine.Check/AncillaryArmorComparison.cs" Link="Check/AncillaryArmorComparison.cs" />
