@@ -25,12 +25,25 @@ public sealed class SourceThermalTests
 
     [Theory, MemberData(nameof(Controls))]
     public void Source_consumers_match_applicable_unchanged_native_observations_and_restore(string file)
+        => CompareSourceControl(file, Root);
+
+    [Fact]
+    public void Historical_no_stop_control_matches_full_native_source_and_snapshot_replay()
+    {
+        // Retain the original negative bytes in place; this is not another counted/public replay fixture.
+        var history = Path.Combine(Root, "cases/diagnostics/719/no-stop");
+        CompareSourceControl(Path.Combine(history,
+            "cases/combat/commands/combat-heat-source-local-shield.json"), history);
+    }
+
+    private static void CompareSourceControl(string file, string evidenceRoot)
     {
         var control = HeatCombatCase.Read(file);
-        using var document = JsonDocument.Parse(File.ReadAllText(Path.Combine(Root,
+        using var document = JsonDocument.Parse(File.ReadAllText(Path.Combine(evidenceRoot,
             "cases/ref/legacy/" + control.Id + ".json")));
-        CombatProvenance.Validate(file, Root, control.Id, document.RootElement);
-        var expected = CaseFiles.ReadReference(Root, "legacy", control.Id)!;
+        CombatProvenance.Validate(file, Root, control.Id, document.RootElement, Path.Combine(evidenceRoot,
+            "cases/ref/legacy/combat-raw/" + control.Id + ".json"));
+        var expected = CaseFiles.ReadReference(evidenceRoot, "legacy", control.Id)!;
         var actual = control.Run(Shared.Data);
         Assert.Equal(actual, control.Run(Shared.Data, restore: true));
         var failures = new Comparer(Shared.Data, CaseFiles.ReadTolerance(Root), [])

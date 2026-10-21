@@ -41,8 +41,11 @@ The two passive controls start at0.35/full resources and burn actual resistance,
 recharge neighbours; postburn damage/recharge distinguish absolute-retain/clamp from invented fraction scaling.
 The source matrix includes missiles, local/remote shield/armor repair, neut/nos/remote capacitor and six EWAR
 families. Injector overload remains unsupported under #725; ordinary armor/hull-capacity rack transitions
-remain gated under #726. A retained long-depleted local-shield tail is diagnostic #727, not a passing reference;
-the paid-stop/recharge control is separate. Native missile target HP/timing is retained raw but excluded from
+remain gated under #726. The original #727 no-stop local-shield request/reference/raw remain historical
+negative evidence under `diagnostics/719/no-stop`, byte-for-byte unchanged. After normal main integration
+of #753, `SourceThermalTests` compares that full source control and snapshot restoration in place, with
+unchanged provenance/tolerances and no additional corpus/pass/public-replay credit. The paid-stop/recharge
+control stays separate. Native missile target HP/timing is retained raw but excluded from
 schema21 reference projection because owner #147 supersedes frozen flight/contact; paid source/heat remains applicable.
 Repair controls have no amount-penalty competitors: they do not import the known-bad frozen #93 exemption.
 Existing schema20 cases, references, miss evidence, thresholds and tolerances are unchanged.

@@ -1229,7 +1229,9 @@ R1(1) 按[用户批准的边界](https://github.com/TDGOTT-K/NewFitlab/issues/35
 公开 setup 不能忠实表达原生模块初始 0.1 HP 和随机身份；不以默认耐久、另一个随机样本或公共 smoke 替代。
 所有派生烧毁配置还逐位检查实际烧毁前后 snapshot/事件恢复及零 tick 分配，并非仅由支持标志推断。
 导弹来源只比较 #147 裁决后适用的支付/热/来源字段，保留不兼容原生目标 HP 原值但不将其计作数值通过；
-维修量仍遵守 #93 的叠加惩罚，未采用已知错误的冻结豁免。#727 no-stop 负证据仍在 diagnostics，不冒充通过。
+维修量仍遵守 #93 的叠加惩罚，未采用已知错误的冻结豁免。#727 no-stop 历史负证据原字节仍在 diagnostics；
+正常合入 #753 后，`SourceThermalTests.Historical_no_stop_control_matches_full_native_source_and_snapshot_replay`
+原地比对完整来源及 snapshot 恢复，沿用原 provenance/容差；不新增 fixture、`ne check` 或忠实公开通过数。
 
 | 独立案例 ID | 记账及具体覆盖 |
 |---|---|

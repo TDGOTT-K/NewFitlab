@@ -7,10 +7,11 @@ namespace NEngine.Check;
 /// <summary>Verifies the captured input and raw frozen output, without trusting an engine-generated answer.</summary>
 internal static partial class CombatProvenance
 {
-    public static void Validate(string file, string root, string id, JsonElement reference)
+    public static void Validate(string file, string root, string id, JsonElement reference,
+        string? evidenceFile = null)
     {
         using var scenario = JsonDocument.Parse(File.ReadAllText(file));
-        using var evidence = JsonDocument.Parse(File.ReadAllText(
+        using var evidence = JsonDocument.Parse(File.ReadAllText(evidenceFile ??
             Path.Combine(root, "cases", "ref", "legacy", "combat-raw", id + ".json")));
         var generator = reference.GetProperty("generator");
         var raw = evidence.RootElement;
