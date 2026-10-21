@@ -52,6 +52,8 @@ internal static class ReplayMechanisms
                 { supported = false; reason = "static own-hull reception is supported, not PANIC runtime gameplay"; }
                 if (effect.EffectId == 6733 && item.State >= ModuleState.Active)
                 { supported = false; reason = "static self-reception is supported, not shield burst runtime gameplay"; }
+                if (effect.EffectId == 6732 && item.State >= ModuleState.Active)
+                { supported = false; reason = "static self-reception has no runtime command-burst action"; }
                 if (effect.EffectId == 6063 && item.State >= ModuleState.Active)
                 { supported = false; reason = "receiver impedance is supported, not the Entosis runtime lifecycle"; }
                 // #664 changes static coverage only; keep the generator's existing combat exclusion.

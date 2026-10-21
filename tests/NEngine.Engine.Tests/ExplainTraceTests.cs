@@ -21,6 +21,7 @@ public sealed class ExplainTraceTests
     }
     [Theory]
     [InlineData("sensor-kestrel-stacking", 211, false)]
+    [InlineData("armor-self-42526-42832-active", 267, false)]
     [InlineData("warp-stacking-implant", 600, false)]
     [InlineData("act-rifter-ab", 37, true)]
     public void PinnedSdeTracePreservesActualOrderOperandsAndFinalBits(string id, int attribute, bool formula)
@@ -55,6 +56,7 @@ public sealed class ExplainTraceTests
         Assert.Equal(BitConverter.DoubleToInt64Bits(result.Attribute("ship", attribute)),
             BitConverter.DoubleToInt64Bits(replay.Slots[slot].Value!.Value));
         Assert.Contains("matches final bits=True", text);
+        if (id.StartsWith("armor-self-", StringComparison.Ordinal)) Assert.Contains("effect=6732", text);
         if (formula)
         {
             Assert.Contains(events,

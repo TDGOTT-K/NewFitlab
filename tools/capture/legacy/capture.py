@@ -1,5 +1,4 @@
 """Capture cases/README.md references using the unchanged legacy CLI (Python standard library).
-
 Run: python tools/capture/legacy/capture.py
 Builds the frozen commit in the legacy repository's ignored artifacts directory. --cli requires
 --commit for an existing build. The default commit is pinned even if the ignored oracle record moves.
@@ -20,6 +19,7 @@ import tempfile
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import holds
+import legacy_cache
 spec = importlib.util.spec_from_file_location("legacy_modes", Path(__file__).with_name("modes.py"))
 modes = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(modes)
@@ -112,7 +112,6 @@ def tables(data):
                     and any(e["effectID"] == effect and e["isDefault"] for e in row.get("dogmaEffects", []))):
                 repairs[t] = layer
     return skills, racks, turrets, launchers, repairs, {t: groups[r["groupID"]]["categoryID"] for t, r in types.items()}
-
 def paths(fit, racks):
     # Native module identities use EFT line numbers; counters must ignore empty slot placeholders.
     result = {"ship": "ship", "pilot": "char"}
@@ -154,10 +153,7 @@ def capture(case_path, args, cli, dotnet, env, work, generator, source_tables):
             previous = args.reuse_capture / case["id"]
             cached = previous / output.name
             if cached.is_file():
-                if (previous / "source.eft").read_text(encoding="utf-8") != case["eft"]:
-                    raise ValueError("CACHE_INPUT: EFT differs from the previous capture")
-                if name in ("sde-fit", "sde-warp-time") and read(previous / "fit-all5.json") != read(fit_path):
-                    raise ValueError("CACHE_INPUT: native fit differs from the previous capture")
+                legacy_cache.validate_inputs(previous, directory, case["eft"], name, options, read)
                 value = read(cached)
                 save(output, value)
                 return value
@@ -198,7 +194,10 @@ def capture(case_path, args, cli, dotnet, env, work, generator, source_tables):
     save(fit_path, fit)
     # The legacy evaluator requires an explicit initial RAH snapshot; adaptation is outside static fitting.
     metrics_path = directory / "metrics.json"
-    save(metrics_path, {"reactiveArmorMode": "initial"})
+    context = {"reactiveArmorMode": "initial"}
+    if getattr(args, "assume_self_reception", False):
+        context["areaEffectMode"] = "assume_self_reception"
+    save(metrics_path, context)
     analysis = command("sde-fit", "--fit", fit_path, "--metrics", metrics_path)
     if not analysis["staticCoverageComplete"]:
         blockers = [c for c in analysis["coverage"] if c["status"] == "unsupported_static"]
@@ -253,7 +252,7 @@ def capture(case_path, args, cli, dotnet, env, work, generator, source_tables):
     # Supply named components: the legacy record's positional order differs from the case order.
     for damage in ("em", "thermal", "kinetic", "explosive"):
         profile_path = directory / f"metrics-ehp-{damage}.json"
-        save(profile_path, {"reactiveArmorMode": "initial", "incomingDamage":
+        save(profile_path, {**context, "incomingDamage":
                             {d: int(d == damage) for d in ("em", "thermal", "kinetic", "explosive")}})
         profile = command("sde-fit", "--fit", fit_path, "--metrics", profile_path,
                           capture_name=f"sde-fit-ehp-{damage}")
@@ -261,6 +260,7 @@ def capture(case_path, args, cli, dotnet, env, work, generator, source_tables):
         if reading["state"] != "available":
             raise ValueError(f"EHP_UNAVAILABLE: {damage}: {reading}")
         stats[f"ehp.{damage}"] = float(reading["value"])
+    if "areaEffectMode" in context: generator = dict(generator, areaEffectMode=context["areaEffectMode"])
     reference = {"case": case["id"], "generator": generator, "items": items, "stats": stats}
     unsupported = [m["id"] for m in modules.values()
                    if m["id"] in analysis["weapons"] and m["typeId"] not in turrets | launchers]
@@ -283,7 +283,6 @@ def capture(case_path, args, cli, dotnet, env, work, generator, source_tables):
             reference["stats"] = {k: stats[k] for k in stats if k in previous["stats"] or k.startswith("sensor.")}
     save(args.output / f"{case['id']}.json", reference)
     return case["id"]
-
 def repair_output(analysis, modules, types):
     result = {"repair.armor_hp_s": 0.0, "repair.shield_hp_s": 0.0}
     readings = analysis["metricReadouts"]["readings"]
@@ -296,7 +295,6 @@ def repair_output(analysis, modules, types):
             raise ValueError(f"REPAIR_OUTPUT_UNAVAILABLE: {module['id']}")
         result[f"repair.{types[module['typeId']]}_hp_s"] += float(reading["value"])
     return result
-
 def drone_output(analysis, drones):
     result = {"dps.drone": 0.0, "volley.drone": 0.0}
     readings = analysis["metricReadouts"]["readings"]
@@ -310,7 +308,6 @@ def drone_output(analysis, drones):
                 raise ValueError(f"DRONE_OUTPUT_UNAVAILABLE: {drone['id']}/{metric}")
             result[f"{kind}.drone"] += float(reading["value"])
     return result
-
 def weapon_output(analysis, modules, types, kind):
     result = {f"dps.{kind}": 0.0, f"volley.{kind}": 0.0}
     readings = analysis["metricReadouts"]["readings"]
@@ -326,7 +323,6 @@ def weapon_output(analysis, modules, types, kind):
                 raise ValueError(f"{kind.upper()}_OUTPUT_UNAVAILABLE: {module['id']}/{metric}")
             result[stat] += float(reading["value"])
     return result
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--legacy-root", type=Path, default=LEGACY)
@@ -334,6 +330,8 @@ def main():
     parser.add_argument("--cli", type=Path)
     parser.add_argument("--commit")
     parser.add_argument("--reuse-capture", type=Path)
+    parser.add_argument("--work-root", type=Path, help="Parent directory for retained raw capture/build outputs")
+    parser.add_argument("--assume-self-reception", action="store_true", help="Explicit native static area context")
     parser.add_argument("--output", type=Path, default=ROOT / "cases/ref/legacy")
     parser.add_argument("--preserve-stats-from", type=Path,
                         help="Verify old items/stats against this reference directory; add only sensor stats")
@@ -361,7 +359,7 @@ def main():
     args.output.mkdir(parents=True, exist_ok=True)
     if any(args.output.iterdir()):
         parser.error("output directory must be empty; preserve earlier captures in a separate directory")
-    work = Path(tempfile.mkdtemp(prefix="s2-legacy-", dir=args.legacy_root / "artifacts"))
+    work = Path(tempfile.mkdtemp(prefix="s2-legacy-", dir=args.work_root or args.legacy_root / "artifacts"))
     print(f"Raw capture: {work}", flush=True)
     dotnet = args.legacy_root / ".tools/dotnet/dotnet.exe"
     env = dict(os.environ, DOTNET_ROOT=str(dotnet.parent), DOTNET_CLI_TELEMETRY_OPTOUT="1", DOTNET_NOLOGO="1")
