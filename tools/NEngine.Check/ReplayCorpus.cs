@@ -84,6 +84,12 @@ internal static class ReplayCorpus
             ["combat-drone-runtime-count"] = "Separate public replay and frozen comparisons: RuntimeDroneTests.",
             ["combat-drone-runtime-bandwidth"] = "Separate public replay and frozen comparisons: RuntimeDroneTests.",
             ["combat-drone-runtime-target-loss"] = "Separate public replay and frozen comparisons: RuntimeDroneTests.",
+            ["combat-drone-orbit-journey"] = "Separate native trajectory and public replay: RuntimeDroneTests.",
+            ["combat-drone-orbit-bay"] = "Separate native bay/orbit end-state control: RuntimeDroneTests.",
+            ["combat-drone-orbit-replacement"] =
+                "Separate native replacement/target-loss and replay: RuntimeDroneTests.",
+            ["combat-drone-orbit-owner-loss"] =
+                "Separate offline native orbit owner-loss: DroneOrbitTests; native turret identity is not public slot.",
             ["combat-heat-runtime-toggle"] =
                 "Offline native comparison and snapshot/event replay: ThermalCombatTests."
                 + " Native random identity eft-4 is not public high:0; no faithful public replay claimed.",

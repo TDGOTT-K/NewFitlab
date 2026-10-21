@@ -96,7 +96,8 @@ ship.memory.lastTick = Game.time;
 
 `g = ship.droneGroups['drone:0']` 提供 `launch()`、`engage(target)`、`returnToBay()`。
 只含准入的常规战斗无人机；其他无人机仍未接通。`engage` 当前要求显式可见、已锁定的存活舰船，
-不隐式放出；`launch` 不隐式攻击。`returnAndOrbit()` 保持 `ERR_UNSUPPORTED`（#636）。
+不隐式放出；`launch` 不隐式攻击。`returnAndOrbit()` 的独立机制由 #636 提供，脚本接线余项 #733
+完成前保持 `ERR_UNSUPPORTED`；公开 replay 动作 `droneReturnAndOrbit` 不等于已经接通脚本方法。
 组共享一个 `{order,target}` 槽，最后成功调用获胜，失败不覆盖；tick 末与初始同态则不记录。
 同 tick 调用不会改变快照，不能用 `launch(); engage(t)` 顺序执行两条命令。
 

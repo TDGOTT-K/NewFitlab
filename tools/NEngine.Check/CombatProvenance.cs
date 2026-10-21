@@ -15,6 +15,24 @@ internal static partial class CombatProvenance
         var generator = reference.GetProperty("generator");
         var raw = evidence.RootElement;
         ValidateBinding(root, id, generator, scenario.RootElement, raw, "tools/capture/legacy-combat/Program.cs");
+        if (scenario.RootElement.TryGetProperty("captureFamily", out var family))
+        {
+            using var configs = JsonDocument.Parse(File.ReadAllText(Path.Combine(root,
+                "tools/capture/combat/drone_orbit_scenarios.json")));
+            var config = configs.RootElement.EnumerateArray().Single(c => c.GetProperty("id").GetString() == id);
+            var setup = raw.GetProperty("setup");
+            if (family.GetString() != "drone-return-orbit-v1"
+                || config.GetProperty("captureFamily").GetString() != family.GetString()
+                || Hash(config) != Hash(raw.GetProperty("config"))
+                || scenario.RootElement.GetProperty("schemaVersion").GetInt32() != 21
+                || setup.GetProperty("schemaVersion").GetInt32() != 21
+                || setup.GetProperty("captureFamily").GetString() != family.GetString()
+                || Hash(config.GetProperty("droneCommands")) != Hash(setup.GetProperty("droneCommands"))
+                || Hash(config.GetProperty("droneGroups")) != Hash(setup.GetProperty("droneGroups"))
+                || Hash(config.GetProperty("locks")) != Hash(setup.GetProperty("locks"))
+                || Hash(config.GetProperty("observeAtUs")) != Hash(scenario.RootElement.GetProperty("observeAtUs")))
+                throw new InvalidDataException("Return-and-orbit capture family differs: " + id);
+        }
         if (Hash(scenario.RootElement.GetProperty("input")) != Hash(raw.GetProperty("capture").GetProperty("input"))
             || Hash(reference.GetProperty("stats")) != Hash(raw.GetProperty("capture").GetProperty("stats")))
             throw new InvalidDataException("Combat capture provenance differs: " + id);

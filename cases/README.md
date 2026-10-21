@@ -728,5 +728,20 @@ Schema 19 的五个 `combat-drone-runtime-*` 案例由
 它是原生成员命令的观察聚合，不证明原生原子组语义；不含 #636 returnAndOrbit。
 来源、SDE、DLL、输入与 raw 指纹沿用既有 provenance 校验，旧 schema 和参考不变。
 
+#636 的四个 `combat-drone-orbit-*` 案例由 `capture.py --drone-orbit --work <fresh directory>`
+实际调用同一 unchanged 冻结运行期，`--cli` 可复用既有冻结构建；不修改 schema19 或旧参考。
+它们独立使用 `schemaVersion:21,captureFamily:"drone-return-orbit-v1"`，必须按 family 分派，
+不将其他 schema21 当成环绕。source config、请求、setup、输入、raw、SDE 和 DLL 指纹绑定保留；
+`--offline-stage export --work <owned capture> --case <id>` 只从已捕获输出生成文件，不重跑原生或自造答案。
+ReturnDrone 是持续的原生任务，不是 RecallDrone；按 ARCH12.1(3) 采用唯一实现，置信度中，自动判定 #636。
+成员 `task` 仍为原生0/1/2，另加 `returnAndOrbit` 旗标及 y/z/vy/vz，raw 含 Navigation；
+运行期内部 task3 投影为原生 active1，生命周期仍 deployed，无虚构“已到环绕”状态。
+journey1074、bay788、replacement828、owner-loss509项覆盖全程和带宽/数量、拒绝/替代/目标死亡、
+母舰死亡后 abandoned4/任务清空/减速留空；此 owner-loss 只限定 orbit 任务，不代替一般 carrier-loss 机制。
+前三例的公开 replay 对同实验成员位置/速度/状态/order/目标/资源比对；最后一例原生炮台随机身份不等于公开槽，
+精确数值仅离线比对，公开 abandoned 生命周期控制另列，不宣称原生弹道等价。
+四例均逐位检查 snapshot/restore；公开 export/verify 是确定性回归，不是独立参考。
+C20/O15 脚本接线由有界 #535 后续 #733 跟踪；未接通前仍 ERR_UNSUPPORTED。
+
 - `cases/DEVIATIONS.md`：一行一条，`| 机制或属性 | 采用 | 依据 |`。
 - `cases/tolerance.json`：`{ "default": 1e-9, "overrides": { "<统计量或属性ID>": { "rel": 1e-6, "why": "..." } } }`。

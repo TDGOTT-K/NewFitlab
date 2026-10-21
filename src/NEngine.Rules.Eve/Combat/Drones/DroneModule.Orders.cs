@@ -37,6 +37,8 @@ internal sealed partial class DroneModule
             {
                 row = EndTask(entity, row, context) with { Target = (int)item.Data.Token, Task = 1 };
             }
+            else if (order == DroneOrder.ReturnAndOrbit)
+                row = EndTask(entity, row, context) with { Task = 3 };
             else if (row.Status != DroneStatus.Returning)
             {
                 row = EndTask(entity, row, context) with { Status = DroneStatus.Returning, Task = 0 };
@@ -44,11 +46,12 @@ internal sealed partial class DroneModule
             }
         }
         rows.Write(entity, row);
-        ProjectionFacts.Command(definition, context, item, order == DroneOrder.Engage ? entity : owner,
-            order == DroneOrder.Engage ? target : entity, definition.Module(drone.Weapon),
+        var task = order is DroneOrder.Engage or DroneOrder.ReturnAndOrbit;
+        ProjectionFacts.Command(definition, context, item, task ? entity : owner,
+            task ? target : entity, definition.Module(drone.Weapon),
             reason == EveReason.None, reason);
         // The command changes guidance at this boundary, not at the next guidance sample.
-        GuideRuntime(entity, context, false, body, reason == EveReason.None && order == DroneOrder.Engage);
+        GuideRuntime(entity, context, false, body, reason == EveReason.None && task);
     }
 
     private EveReason OrderFailure(DroneDefinition drone, DroneRow row,
@@ -80,6 +83,7 @@ internal sealed partial class DroneModule
         var owner = definition.Ship(drone.Owner);
         if ((space.Read(owner).Position - body.Position).Length() > drone.Parameters.ControlRange)
             return EveReason.DroneControlRange;
+        if (order == DroneOrder.ReturnAndOrbit) return EveReason.None;
         if (target == EntityId.None || !defense.InSpace(target)) return EveReason.TargetUnavailable;
         if (!targeting.Contains(owner, target)) return EveReason.DroneOwnerLockRequired;
         return space.Distance(owner, target) > drone.Parameters.ControlRange
@@ -112,6 +116,11 @@ internal sealed partial class DroneModule
         var row = rows.Read(entity);
         if (entity == dead || definition.Ship(drone.Owner) == dead)
         {
+            if (definition.Ship(drone.Owner) == dead && row.Task == 3)
+            {
+                OrbitOwnerUnavailable(entity, drone, row, context, destroyed);
+                return;
+            }
             // Leaving space is not death: carried in-bay identities/resources survive the trip.
             if (!destroyed) return;
             row = EndTask(entity, row, context) with { Status = DroneStatus.Destroyed,
@@ -126,5 +135,19 @@ internal sealed partial class DroneModule
             rows.Write(entity, DroneMotion.Reconcile(row, body, context.TimeUs));
             kinematics.SetKinematics(entity, body);
         }
+    }
+
+    private void OrbitOwnerUnavailable(EntityId entity, DroneDefinition drone, DroneRow row,
+        ModuleContext context, bool destroyed)
+    {
+        // The whole damage batch settles before notifications. A terminal member's own destruction
+        // notification follows the owner's; never publish it as live/abandoned in between.
+        if (destroyed && defense.Hitpoints(entity, context.TimeUs).Hull == 0) return;
+        var body = DroneMotion.Sample(row.Motion, drone.Parameters, context.TimeUs);
+        row = EndTask(entity, row, context) with
+        { Status = destroyed ? DroneStatus.Abandoned : row.Status, Task = destroyed ? 0 : 2 };
+        rows.Write(entity, DroneMotion.Reconcile(row, body, context.TimeUs));
+        kinematics.SetKinematics(entity, body);
+        if (destroyed) Lifecycle(entity, drone, row.Status, body, context);
     }
 }
