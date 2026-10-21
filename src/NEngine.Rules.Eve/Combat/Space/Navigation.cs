@@ -33,7 +33,7 @@ public sealed class NavigationApi(ITableView<NavigationRow> rows)
     public NavigationRow Read(EntityId ship) => rows.Read(ship);
 }
 
-public enum NavigationMode : byte { Stop, Approach, Orbit, KeepAtRange, Align }
+public enum NavigationMode : byte { Stop, Approach, Orbit, KeepAtRange, Align, Warp }
 
 internal enum NavigationCommand : byte { Approach = 2, Stop, Orbit, KeepAtRange, Align }
 
@@ -62,6 +62,7 @@ internal sealed partial class SpaceModule
         if (!allowed) return;
         Advance(ship, context.TimeUs);
         context.CancelTimer(navigation.Read(ship).Guidance);
+        CancelWarp(ship, context);
         var mode = command switch
         {
             NavigationCommand.Approach => NavigationMode.Approach,
@@ -89,6 +90,7 @@ internal sealed partial class SpaceModule
     private void SetNavigationThrust(EntityId ship, long now, DefenseApi defense)
     {
         var row = navigation.Read(ship);
+        if (warps.Read(ship).Stage == WarpStage.InTransit) return;
         var target = row.Target;
         if (row.Mode == NavigationMode.Stop || target == EntityId.None) return;
         var thrust = Vec3.Zero;
@@ -103,7 +105,9 @@ internal sealed partial class SpaceModule
                 if (distance > 0) thrust = offset * (1 / distance);
             }
         }
-        else navigation.Write(ship, new(NavigationMode.Stop, EntityId.None, 0));
+        // Warp preparation owns its unavailable-target failure and must retain that target until then.
+        else if (row.Mode != NavigationMode.Warp)
+            navigation.Write(ship, new(NavigationMode.Stop, EntityId.None, 0));
         SetMovementThrust(ship, thrust, now, steeringOnly: row.Mode == NavigationMode.Align);
     }
 

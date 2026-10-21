@@ -34,17 +34,26 @@ internal sealed partial class ScenarioScript
             return result;
           };
           const moduleOrder = (ship,address,action,target=null,enabled=null) => {
-            const permission=controllable(ship);
-            if (permission!==OK) return permission;
+            if (!ship.my) return ERR_NOT_OWNER;
             if (typeof address!=='string' || !/^(?:[HML][1-8]|R[1-3]|G[1-9][0-9]*)$/.test(address))
               return ERR_INVALID_ARGS;
-            if (action==='setAutoRepeat' && typeof enabled!=='boolean') return ERR_INVALID_ARGS;
+            if ((action==='setAutoRepeat' || action==='setOverload') && typeof enabled!=='boolean')
+              return ERR_INVALID_ARGS;
             // Group calls are not expanded into member calls: no group mechanism is admitted yet.
             if (address[0]==='G') return ERR_UNSUPPORTED;
             if (!ship.modules || !Object.hasOwn(ship.modules,address)) return ERR_UNSUPPORTED;
             const module=ship.modules?.[address];
             if (!module || module.cycleUs===null) return ERR_UNSUPPORTED;
+            if (action==='setOverload' && !module.canOverload) return ERR_UNSUPPORTED;
+            const permission=controllable(ship);
+            if (permission!==OK) return permission;
             const path=({H:'high',M:'med',L:'low',R:'rig'})[address[0]]+':'+(Number(address.slice(1))-1);
+            if (action==='setOverload') {
+              if (module.burnedOut) return ERR_MODULE_BURNED_OUT;
+              return order(ship,action,'overload/'+address,{action,enabled:module.overload},
+                path,null,null,null,enabled);
+            }
+            if (action==='activate' && module.burnedOut) return ERR_MODULE_BURNED_OUT;
             if (action==='setAutoRepeat') {
               const initial={action,enabled:module.autoRepeat};
               return order(ship,action,'repeat/'+address,initial,path,null,null,null,enabled);

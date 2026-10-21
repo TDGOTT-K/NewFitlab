@@ -46,5 +46,24 @@ internal static class CombatCases
             var outcome = comparer.JudgeStats(CombatCaseRunner.Run(scenario, comparer.Data), [reference]);
             yield return new(scenario.Id, scenario.Group, outcome.Mismatches.Count == 0 ? "pass" : "fail", outcome);
         }
+        foreach (var file in Directory.GetFiles(Path.Combine(directory, "commands"), "combat-heat-*.json")
+            .Order(StringComparer.Ordinal))
+        {
+            var heat = HeatCombatCase.Read(file);
+            if (only is not null && heat.Id != only) continue;
+            var reference = CaseFiles.ReadReference(root, "legacy", heat.Id);
+            if (reference is null) { yield return new(heat.Id, heat.Group, "no-ref", null); continue; }
+            using var doc = JsonDocument.Parse(File.ReadAllText(
+                Path.Combine(root, "cases/ref/legacy", heat.Id + ".json")));
+            var generator = doc.RootElement.GetProperty("generator");
+            if (generator.GetProperty("tool").GetString() != "legacy"
+                || generator.GetProperty("version").GetString() != "53ac75391ce1673a2fb591e676a351d10ef51c26"
+                || generator.GetProperty("data").GetString() != "3503375"
+                || doc.RootElement.GetProperty("case").GetString() != heat.Id || reference.Stats.Count == 0)
+                throw new InvalidDataException("Invalid heat reference provenance: " + heat.Id);
+            CombatProvenance.Validate(file, root, heat.Id, doc.RootElement);
+            var outcome = comparer.JudgeStats(heat.Run(comparer.Data), [reference]);
+            yield return new(heat.Id, heat.Group, outcome.Mismatches.Count == 0 ? "pass" : "fail", outcome);
+        }
     }
 }

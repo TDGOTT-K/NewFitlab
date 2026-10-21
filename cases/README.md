@@ -12,7 +12,40 @@ and public checkpoints require whole decision-seconds. These precise gaps are re
 the approved #539 desired/actual/repeat model and microsecond stop boundaries are regression/replay checks,
 not independent reference claims. Old scalar slices and their captured stop semantics are unchanged.
 
+#634 schema 20 heat command evidence also lives in `cases/combat/commands/`, with generated answers/raw
+under `cases/ref/legacy/` and `combat-raw/`. `capture.py --heat-commands` uses unchanged frozen53ac runtime
+paid-module-overload-experiment-v7 / experimental-cycle-end-online-recipients-v1, not static projections.
+The toggle scenario reuses the retained successful capture. Self/online-inactive neighbour controls use
+native ThermalDamageTests identities gun1/gun2 and seeds4065/16503; authored initial0.1 HP is an input,
+not a damage constant. The earlier eft-4 identity's45 misses remain preserved negative evidence, not a
+burnout success or diagnosed rule failure. Identity changes random-stream keys; no seed search was used.
+Three cases compare461/412/1623 numeric observations: live cycle/damage/cost/range, requested/applied
+overload, paid shots, rack fractions, durability, thermal sample/probability and postburn command codes.
+All pass through unchanged provenance/tolerance checks; old scalar corpus counts and answers stay intact.
+The collector alone projects actual outputs, stable shot identities and command codes; it adds no formulas.
+Native active is compared to desiredActive (not the paid-cycle cycling flag); an unavailable burnt native
+ability retains its admitted range, not a live capability. Kernel snapshots and public/script replay tests
+are separate deterministic regressions, not independent reference claims. Module temperature remains
+unavailable. Conventional turret sources and high/mid/low recipients are supported; other source adapters,
+including #93's owner-decided repair-amount exception to legacy, are bounded by #719 under #535.
+Re-export retained raw without execution using `--heat-commands --offline-stage export --work <root>`;
+fresh capture/validation is only useful when the input or the experiment has a new discriminating purpose.
+
 总体设计见 `docs/ARCHITECTURE.md` 第 9 节。本页规定各类文件的格式，采集脚本和 `ne check` 都按这里读写。
+
+#724 binds the five existing warp audits through the shared `CombatProvenance` source/input boundary.
+`combat-raw/warp-audit-*.json` retains the original generator/config/request/setup and raw byte hash;
+`warp-travel/raw/*.json.gz` losslessly retains original native output bytes (including original line endings).
+The collector recovered these from the preserved #635 audits: all five original raw hashes and both DLL
+fingerprints matched the existing references. Only provenance hashes were added to those references;
+their observations, authority, medium-confidence decision and target-offset projection are unchanged.
+The checker verifies all five before comparing the counted local-endpoint case; audits add no pass credit.
+`python tools/capture/combat/capture.py --warp-travel --validate` checks retained evidence without writes.
+Add `--native --work <new-absolute-directory>` to archive/rebuild frozen53ac and execute the exact retained
+requests/setup with the current adapter and pinned SDE; `--legacy-root` / `--data` select their locations.
+Every fresh raw output must match the retained full native output, not just selected snapshots/events.
+Original fingerprints stay frozen; only path-dependent rebuilt DLL bytes may differ, as for C1 validation.
+Existing work directories are rejected. Neither route rewrites answers or infers new warp mechanics.
 
 ## 静态配装案例 `cases/fits/<id>.json`
 
@@ -686,6 +719,29 @@ group67/default6184 的 amount90、cycle73、cost6、range54 槽位在共享舰�
 这是 owner-rule 回归而不是新参考源；远程结构维修模块和维修无人机仍无准入/runtime支持。
 不模拟Entosis动作、预热、捕获、燃料/支付、周期或运动/跃迁/隐形/停靠限制；live scenario
 对6063激活保持明确的UNSUPPORTED_MECHANISM诊断，不把接收端交付支持冒充完整Entosis战斗支持。
+
+Schema 19 的五个 `combat-drone-runtime-*` 案例由
+`python tools/capture/combat/capture.py --drone-commands` 实际调用 unchanged 冻结运行期生成；
+另加 `--validate` 可重新采集并核对，不覆盖已有答案。输入全体成员最初在舱，
+`droneGroups` 绑定拟合路径和原生成员，`droneCommands` 显式逐秒 launch/engage/returnToBay。
+观测含完整 HP、成员生命周期/任务/目标/锁定/运动/攻击、组计数和舱资源、逐成员命令结果及事件计数。
+它是原生成员命令的观察聚合，不证明原生原子组语义；不含 #636 returnAndOrbit。
+来源、SDE、DLL、输入与 raw 指纹沿用既有 provenance 校验，旧 schema 和参考不变。
+
+#636 的四个 `combat-drone-orbit-*` 案例由 `capture.py --drone-orbit --work <fresh directory>`
+实际调用同一 unchanged 冻结运行期，`--cli` 可复用既有冻结构建；不修改 schema19 或旧参考。
+它们独立使用 `schemaVersion:21,captureFamily:"drone-return-orbit-v1"`，必须按 family 分派，
+不将其他 schema21 当成环绕。source config、请求、setup、输入、raw、SDE 和 DLL 指纹绑定保留；
+`--offline-stage export --work <owned capture> --case <id>` 只从已捕获输出生成文件，不重跑原生或自造答案。
+ReturnDrone 是持续的原生任务，不是 RecallDrone；按 ARCH12.1(3) 采用唯一实现，置信度中，自动判定 #636。
+成员 `task` 仍为原生0/1/2，另加 `returnAndOrbit` 旗标及 y/z/vy/vz，raw 含 Navigation；
+运行期内部 task3 投影为原生 active1，生命周期仍 deployed，无虚构“已到环绕”状态。
+journey1074、bay788、replacement828、owner-loss509项覆盖全程和带宽/数量、拒绝/替代/目标死亡、
+母舰死亡后 abandoned4/任务清空/减速留空；此 owner-loss 只限定 orbit 任务，不代替一般 carrier-loss 机制。
+前三例的公开 replay 对同实验成员位置/速度/状态/order/目标/资源比对；最后一例原生炮台随机身份不等于公开槽，
+精确数值仅离线比对，公开 abandoned 生命周期控制另列，不宣称原生弹道等价。
+四例均逐位检查 snapshot/restore；公开 export/verify 是确定性回归，不是独立参考。
+C20/O15 脚本接线由有界 #535 后续 #733 跟踪；未接通前仍 ERR_UNSUPPORTED。
 
 - `cases/DEVIATIONS.md`：一行一条，`| 机制或属性 | 采用 | 依据 |`。
 - `cases/tolerance.json`：`{ "default": 1e-9, "overrides": { "<统计量或属性ID>": { "rel": 1e-6, "why": "..." } } }`。

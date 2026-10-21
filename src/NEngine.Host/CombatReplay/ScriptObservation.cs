@@ -10,17 +10,20 @@ internal sealed record ScriptSnapshot(int Time, string Owner,
     IReadOnlyList<IReadOnlyDictionary<string, object?>>? Stations = null);
 
 internal sealed record ScriptEvent(long TimeUs, string Kind, string? SourceId, string? TargetId,
-    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] int? Code);
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] int? Code,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? Module = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? MemberId = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? Reason = null);
 
 /// <summary>The only script projection. Debug replay frames and manifest metadata never cross this boundary.</summary>
-internal sealed class ScriptObservation(ReplayProjection projection, ReplayWorld world)
+internal sealed partial class ScriptObservation(ReplayProjection projection, ReplayWorld world)
 {
     internal ScriptSnapshot Build(string owner, ReplayFrame frame)
     {
         var ships = Ships(owner, frame);
         var stations = Stations();
         var objects = ships.Concat(stations ?? []);
-        var events = Events(owner, frame.Events, objects);
+        var events = Events(owner, frame, objects);
         return new(frame.Tick, owner, Array.AsReadOnly(ships), events, stations);
     }
 
@@ -64,10 +67,12 @@ internal sealed class ScriptObservation(ReplayProjection projection, ReplayWorld
                     .ToDictionary(m => Slot(m.Path), m => new { slot = Slot(m.Path),
                     typeId = info.Modules.Single(i => i.Path == m.Path).TypeId, m.State,
                     active = m.State is "active" or "overload", target = Target(m.TargetId),
-                    overload = m.State == "overload", charge = m.ChargeTypeId, m.Charges,
+                    m.Overload, m.OverloadApplied, m.BurnedOut, m.Hitpoints, m.Capacity, m.CanOverload,
+                    charge = m.ChargeTypeId, m.Charges,
                     m.CycleStartUs, m.CycleUs, m.Reload, m.Heat, m.Damaged, m.Blocked,
                     m.DesiredActive, m.AutoRepeat, m.Cycling, m.Deactivating }, StringComparer.Ordinal)) : null,
-                ["heat"] = null, ["weaponGroups"] = null,
+                ["heat"] = mine ? e.Heat : null, ["weaponGroups"] = null,
+                ["droneGroups"] = mine && info.Kind == "ship" ? DroneGroups(e, ids) : null,
                 ["drones"] = Frozen(visible.Where(d => projection.Info(d.Id) is { Kind: "drone" } di
                     && di.OwnerId == e.Id).Select(d => d.Id).ToArray()),
                 ["availability"] = new ReadOnlyDictionary<string, string>(availability),
@@ -75,14 +80,20 @@ internal sealed class ScriptObservation(ReplayProjection projection, ReplayWorld
             if (!mine)
             {
                 foreach (var field in new[] { "hp", "cap", "signatureRadius", "maneuver", "locks", "locking",
-                    "maxLockedTargets", "lockSlotsUsed", "modules", "heat", "weaponGroups", "attributes" })
+                    "maxLockedTargets", "lockSlotsUsed", "modules", "heat", "weaponGroups", "attributes",
+                    "droneGroups" })
                     availability.Add(field, "notObserved");
                 if (!locked || e.Hp is null) availability.Add("hpPercent", "notObserved");
             }
             else
             {
-                availability.Add("heat", "unsupported"); availability.Add("weaponGroups", "unsupported");
-                availability.Add("modules.heat", "unsupported"); availability.Add("modules.damaged", "unsupported");
+                if (e.Heat.High is null)
+                {
+                    availability.Add("heat", "unsupported");
+                    availability.Add("modules.damaged", "unsupported");
+                }
+                availability.Add("weaponGroups", "unsupported");
+                availability.Add("modules.heat", "unsupported");
                 if (e.Hp is null)
                 { availability.Add("hp", "unsupported"); availability.Add("hpPercent", "unsupported"); }
                 if (e.Nav is null) availability.Add("maneuver", "unsupported");
@@ -98,7 +109,7 @@ internal sealed class ScriptObservation(ReplayProjection projection, ReplayWorld
             ["name"] = world.StationName, ["kind"] = "station", ["state"] = "alive" }]
         : null;
 
-    private static object Events(string owner, IReadOnlyList<ReplayEvent> events,
+    private static object Events(string owner, ReplayFrame frame,
         IEnumerable<IReadOnlyDictionary<string, object?>> objects)
     {
         // Derive endpoints from the complete permitted object projection, including separate Station objects.
@@ -116,21 +127,32 @@ internal sealed class ScriptObservation(ReplayProjection projection, ReplayWorld
         }
 
         // A public station endpoint does not make another owner's service activity public.
-        // Both endpoints must be permitted, and non-destruction facts still require an owned ship source.
-        var visible = events.Where(e => (e.SourceId is not null || e.TargetId is not null)
+        // An owned late warp failure survives target loss, with the hidden target stripped below.
+        var visible = frame.Events.Where(e => e.Kind == "warpFailed"
+            && e.SourceId is not null && own.Contains(e.SourceId)
+            || (e.SourceId is not null || e.TargetId is not null)
             && (e.SourceId is null || ids.Contains(e.SourceId)) && (e.TargetId is null || ids.Contains(e.TargetId))
-            && (e.Kind == "destroyed" || e.SourceId is not null && own.Contains(e.SourceId)));
+            && (e.Kind == "destroyed" || e.SourceId is not null && own.Contains(e.SourceId))).ToHashSet();
 
-        // Do not forward raw details or sequence. Only the approved capacity rejection code crosses
+        // Do not forward raw details or sequence. Only approved owner-result codes cross
         // this owner-only command-result boundary; HP/cap, hidden IDs and global counters stay private.
-        return Array.AsReadOnly(visible.Select(e => new ScriptEvent(e.TimeUs, e.Kind, e.SourceId,
-            e.TargetId, CommandCode(e))).ToArray());
+        var droneResults = DroneResults(frame, own, ids);
+        return Array.AsReadOnly(frame.Events.Where(e => visible.Contains(e) || droneResults.ContainsKey(e.Seq))
+            .Select(e => droneResults.TryGetValue(e.Seq, out var result) ? result
+                : new ScriptEvent(e.TimeUs, e.Kind, e.SourceId,
+                    e.TargetId is not null && ids.Contains(e.TargetId) ? e.TargetId : null, CommandCode(e)))
+            .ToArray());
     }
 
     private static int? CommandCode(ReplayEvent e)
     {
-        if (e.Kind != "commandRejected") return null;
-        return e.Details.TryGetValue("reason", out var reason) && Equals(reason, "LOCK_LIMIT") ? -8 : null;
+        if (e.Kind is not ("commandRejected" or "warpFailed")) return null;
+        _ = e.Details.TryGetValue("reason", out var reason);
+        return reason switch
+        {
+            "LOCK_LIMIT" => -8, "INSUFFICIENT_CAPACITOR" => -6, "MODULE_BURNED_OUT" => -104,
+            "WARP_LOCAL_DISTANCE_TOO_SHORT" => -9, "TARGET_UNAVAILABLE" => -7, _ => null,
+        };
     }
 
     private static object Vector(IReadOnlyList<double> p) => new { x = p[0], y = p[1], z = p[2] };

@@ -18,6 +18,13 @@ public sealed class FittedApi
     {
         var module = definition.ModuleOf(entity);
         var target = targets is null ? module.Target : targets.Read(entity).Ordinal;
+        if (module.LiveWeapon is { } slots)
+        {
+            var ship = definition.Ship(module.Ship);
+            module = module with { CycleUs = checked((long)(Attribute(ship, slots.Cycle) * 1000)),
+                CapacitorCost = Attribute(ship, slots.Cost),
+                Damage = slots.ChargeDamage * Attribute(ship, slots.Damage) };
+        }
         return module with { Target = target, HitSample = target >= 0 && module.TargetSamples is not null
             ? module.TargetSamples[target] : module.HitSample };
     }
@@ -27,6 +34,16 @@ public sealed class FittedApi
     public double Mass(EntityId ship) => Attribute(ship, definition.Body(ship.Index).Fitted!.MassSlot);
     public double ScanResolution(EntityId ship) => Attribute(ship, definition.Body(ship.Index).Fitted!.ScanSlot);
     public double WarpStatus(EntityId ship) => Attribute(ship, definition.Body(ship.Index).Fitted!.WarpSlot);
+
+    public bool WarpTravelSupported(EntityId ship) => definition.Body(ship.Index).Fitted is
+        { WarpBaseSpeedSlot: >= 0, WarpMultiplierSlot: >= 0, WarpCostSlot: >= 0 }
+        && WarpSpeed(ship) is >= 0.01 and <= 100 && double.IsFinite(WarpCost(ship)) && WarpCost(ship) >= 0;
+    public double WarpSpeed(EntityId ship)
+    {
+        var fit = definition.Body(ship.Index).Fitted!;
+        return Attribute(ship, fit.WarpBaseSpeedSlot) * Attribute(ship, fit.WarpMultiplierSlot);
+    }
+    public double WarpCost(EntityId ship) => Attribute(ship, definition.Body(ship.Index).Fitted!.WarpCostSlot);
 
     /// <summary>
     /// Current settled receiver 2116, shared by repair and capacitor delivery.

@@ -38,9 +38,8 @@ public sealed class EffectCoverageTests
         foreach (var independent in new[] { 2982, 6615, 6618, 7030 })
             Assert.Equal(EffectCoverageCategory.Generic,
                 EffectCoverage.Classify(Shared.Data, Shared.Data.Effect(independent), out _));
-        foreach (var sibling in new[] { 6481, 6482, 6513 })
-            Assert.Equal(EffectCoverageStatus.Unimplemented, Assert.Single(entries, e => e.EffectId == sibling).Status);
-        foreach (var sibling in new[] { 6476, 6477, 6714 })
+        Assert.Equal(EffectCoverageStatus.Unimplemented, Assert.Single(entries, e => e.EffectId == 6513).Status);
+        foreach (var sibling in new[] { 6476, 6477, 6481, 6482, 6714 })
             Assert.Equal(EffectCoverageStatus.NoStaticAttributeEffect,
                 Assert.Single(entries, e => e.EffectId == sibling).Status);
         Assert.Equal(EffectCoverageStatus.Implemented,
@@ -89,7 +88,7 @@ public sealed class EffectCoverageTests
         Assert.Contains("source-only no-static at medium confidence", entry.Reason);
         Assert.Contains("unimplemented runtime behavior", entry.Reason);
         foreach (var sibling in new[] { 6478, 6479, 6481, 6482, 6513, 6714 })
-            Assert.Equal(sibling is 6478 or 6479 or 6714 ? EffectCoverageStatus.NoStaticAttributeEffect
+            Assert.Equal(sibling != 6513 ? EffectCoverageStatus.NoStaticAttributeEffect
                 : EffectCoverageStatus.Unimplemented, Assert.Single(entries, e => e.EffectId == sibling).Status);
         foreach (var independent in new[] { 2982, 6713, 7030 })
             Assert.Equal(EffectCoverageCategory.Generic,
@@ -241,7 +240,7 @@ public sealed class EffectCoverageTests
     [InlineData(6201, EffectCoverageCategory.Runtime)] // Reaper firing and timed self restrictions unimplemented
     [InlineData(6848, EffectCoverageCategory.Runtime)] // target modifiers and EffectStopper
     [InlineData(4928, EffectCoverageCategory.Handler)] // initial static armor only; no runtime adaptation
-    [InlineData(6719, EffectCoverageCategory.Runtime)] // PANIC source/recipient gameplay unimplemented
+    [InlineData(6719, EffectCoverageCategory.Handler)] // Static own hull only; runtime remains unimplemented.
     [InlineData(6732, EffectCoverageCategory.Runtime)] // recipient application unimplemented; source values generic
     [InlineData(6733, EffectCoverageCategory.Runtime)] // shield receivers; source modifiers are generic
     [InlineData(6734, EffectCoverageCategory.Runtime)] // skirmish receivers; source modifiers are generic

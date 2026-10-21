@@ -50,12 +50,20 @@ public sealed record ReplayLock(string TargetId, string State, long? StartUs = n
 public sealed record ReplayReload(long StartUs, long EndUs, int ChargeTypeId);
 public sealed record ReplayModule(string Path, string State, string? TargetId, long? CycleStartUs, long? CycleUs,
     int? ChargeTypeId, int? Charges, ReplayReload? Reload, double? Heat, double? Damaged, string? Blocked,
-    bool DesiredActive = false, bool AutoRepeat = true, bool Cycling = false, bool Deactivating = false);
+    bool DesiredActive = false, bool AutoRepeat = true, bool Cycling = false, bool Deactivating = false,
+    bool? Overload = null, bool? OverloadApplied = null, bool? BurnedOut = null,
+    double? Hitpoints = null, double? Capacity = null, bool CanOverload = false);
 public sealed record ReplayHeat(double? High, double? Mid, double? Low);
 public sealed record ReplayEntity(string Id, IReadOnlyList<double> Pos, IReadOnlyList<double> Vel,
     IReadOnlyList<double> Heading, IReadOnlyList<double>? Hp,
     double? Cap, string State, ReplayNav? Nav, IReadOnlyList<ReplayLock> Locks, IReadOnlyList<ReplayModule> Modules,
-    ReplayHeat Heat, IReadOnlyDictionary<string, double?> Cur);
+    ReplayHeat Heat, IReadOnlyDictionary<string, double?> Cur,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    IReadOnlyList<ReplayDroneGroup>? DroneGroups = null);
+public sealed record ReplayDroneMember(string Id, string Status, string? TargetId);
+public sealed record ReplayDroneGroup(string Path, string Status, string? Order, string? TargetId,
+    IReadOnlyList<ReplayDroneMember> Members, int OccupiedActive, double OccupiedBandwidth,
+    int ActiveLimit, double BandwidthLimit);
 public sealed record ActiveEffect(string EffectId, string Channel, string SourceId, string Module, string TargetId,
     long StartUs, long CycleStartUs, long CycleUs, long? EndUs, IReadOnlyDictionary<string, double> Magnitude);
 public sealed record ReplayEvent(long Seq, long TimeUs, string Kind, string? SourceId, string? TargetId,

@@ -68,7 +68,9 @@ internal sealed class StationModule(CombatDefinition definition) : ISimulationMo
         }
         var failure = StationFailure.None;
         if (kind == StationEvent.Dock)
-            failure = parameters.DockingPrevented ? StationFailure.DockingPrevented
+            failure = definition.LiveControls
+                && context.Api<WarpTravelApi>(EveModules.Id(EveModule.Space)).InTransit(ship) ? StationFailure.InTransit
+                : parameters.DockingPrevented ? StationFailure.DockingPrevented
                 : context.TimeUs < row.SessionUntilUs ? StationFailure.SessionTimer
                 : row.Docked ? StationFailure.AlreadyDocked : StationFailure.None;
         else if (kind == StationEvent.Undock)
@@ -122,7 +124,7 @@ internal sealed class StationModule(CombatDefinition definition) : ISimulationMo
         StationFailure.DockingPrevented => EveReason.UnsupportedMechanism,
         StationFailure.SessionTimer or StationFailure.Busy => EveReason.CycleInProgress,
         StationFailure.NotDocked => EveReason.SourceUnavailable,
-        StationFailure.AlreadyDocked => EveReason.EntityNotInSpace,
+        StationFailure.AlreadyDocked or StationFailure.InTransit => EveReason.EntityNotInSpace,
         StationFailure.Full => EveReason.RecipientFull,
         _ => EveReason.None,
     };

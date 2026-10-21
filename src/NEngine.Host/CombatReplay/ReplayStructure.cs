@@ -8,6 +8,8 @@ internal sealed class ReplayStructure
     private readonly HashSet<string> known = new(StringComparer.Ordinal);
     private readonly HashSet<string> present = new(StringComparer.Ordinal);
     private readonly HashSet<string> ships = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, string> children = new(StringComparer.Ordinal);
+    private readonly HashSet<string> recalled = new(StringComparer.Ordinal);
     private long sequence = -1;
 
     internal ReplayStructure(ReplayManifest manifest)
@@ -38,13 +40,21 @@ internal sealed class ReplayStructure
             switch (fact.GetProperty("kind").GetString())
             {
                 case "spawned":
-                    var id = fact.GetProperty("entity").GetProperty("id").GetString()!;
-                    if (!known.Add(id)) Fail(path + ".entity.id");
-                    present.Add(id);
+                    var info = fact.GetProperty("entity");
+                    var id = info.GetProperty("id").GetString()!;
+                    if (!known.Add(id))
+                    {
+                        if (!recalled.Remove(id) || info.GetProperty("kind").GetString() != "drone"
+                            || !children.TryGetValue(id, out var original) || original != info.GetRawText())
+                            Fail(path + ".entity.id");
+                    }
+                    else children.Add(id, info.GetRawText());
+                    if (!present.Add(id)) Fail(path + ".entity.id");
                     break;
                 case "despawned":
                     var gone = fact.GetProperty("entityId").GetString()!;
                     if (ships.Contains(gone) || !present.Remove(gone)) Fail(path + ".entityId");
+                    if (fact.GetProperty("reason").GetString() is "recalled" or "docked") recalled.Add(gone);
                     break;
             }
         }

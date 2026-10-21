@@ -1,0 +1,34 @@
+using NEngine.Kernel.Runtime;
+using NEngine.Rules.Eve.Combat.Admission;
+using NEngine.World;
+
+namespace NEngine.Host.CombatReplay;
+
+internal sealed partial class ReplayWorld
+{
+    private long commandBoundary = -1;
+    private int commandSeeds;
+
+    // This is a host resource envelope, not an EVE command-frequency rule. Partition translates the
+    // complete ordered script/input/manual batch before advancing the kernel. Count the actual seed
+    // expansion here, before enqueue, identically for live input and recorded replay commands.
+    public IReadOnlyList<EventSeed>? Translate(IPartitionContext context, Command command)
+    {
+        if (commandBoundary != context.TimeUs)
+        {
+            commandBoundary = context.TimeUs;
+            commandSeeds = 0;
+        }
+        var record = submissions[command.B - 1];
+        var seeds = TranslateCore(context, command, out var droneGroup);
+        // Drone groups retain their independent admitted member expansion and command budget.
+        if (seeds is null || droneGroup)
+            return seeds;
+        // A two-seed weapon activation is atomic: never enqueue only its binding or activation.
+        // Invalid commands produce their existing rejection without consuming queue capacity.
+        if (seeds.Count > CombatAdmission.ReplayCommandSeedLimit - commandSeeds)
+            return Reject(record, "COMMAND_LIMIT");
+        commandSeeds += seeds.Count;
+        return seeds;
+    }
+}

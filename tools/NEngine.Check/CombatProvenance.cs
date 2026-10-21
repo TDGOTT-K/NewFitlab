@@ -5,7 +5,7 @@ using System.Text.Encodings.Web;
 namespace NEngine.Check;
 
 /// <summary>Verifies the captured input and raw frozen output, without trusting an engine-generated answer.</summary>
-internal static class CombatProvenance
+internal static partial class CombatProvenance
 {
     public static void Validate(string file, string root, string id, JsonElement reference)
     {
@@ -14,13 +14,42 @@ internal static class CombatProvenance
             Path.Combine(root, "cases", "ref", "legacy", "combat-raw", id + ".json")));
         var generator = reference.GetProperty("generator");
         var raw = evidence.RootElement;
+        ValidateBinding(root, id, generator, scenario.RootElement, raw, "tools/capture/legacy-combat/Program.cs");
+        if (scenario.RootElement.TryGetProperty("captureFamily", out var family))
+        {
+            using var configs = JsonDocument.Parse(File.ReadAllText(Path.Combine(root,
+                "tools/capture/combat/drone_orbit_scenarios.json")));
+            var config = configs.RootElement.EnumerateArray().Single(c => c.GetProperty("id").GetString() == id);
+            var setup = raw.GetProperty("setup");
+            if (family.GetString() != "drone-return-orbit-v1"
+                || config.GetProperty("captureFamily").GetString() != family.GetString()
+                || Hash(config) != Hash(raw.GetProperty("config"))
+                || scenario.RootElement.GetProperty("schemaVersion").GetInt32() != 21
+                || setup.GetProperty("schemaVersion").GetInt32() != 21
+                || setup.GetProperty("captureFamily").GetString() != family.GetString()
+                || Hash(config.GetProperty("droneCommands")) != Hash(setup.GetProperty("droneCommands"))
+                || Hash(config.GetProperty("droneGroups")) != Hash(setup.GetProperty("droneGroups"))
+                || Hash(config.GetProperty("locks")) != Hash(setup.GetProperty("locks"))
+                || Hash(config.GetProperty("observeAtUs")) != Hash(scenario.RootElement.GetProperty("observeAtUs")))
+                throw new InvalidDataException("Return-and-orbit capture family differs: " + id);
+        }
+        if (Hash(scenario.RootElement.GetProperty("input")) != Hash(raw.GetProperty("capture").GetProperty("input"))
+            || Hash(reference.GetProperty("stats")) != Hash(raw.GetProperty("capture").GetProperty("stats")))
+            throw new InvalidDataException("Combat capture provenance differs: " + id);
+    }
+
+    private static void ValidateBinding(string root, string id, JsonElement generator,
+        JsonElement scenario, JsonElement evidence, string adapter)
+    {
         using var source = JsonDocument.Parse(File.ReadAllText(Path.Combine(root, "data", "source-lock.json")));
-        if (Hash(scenario.RootElement) != generator.GetProperty("scenarioSha256").GetString()
-            || Hash(raw) != generator.GetProperty("evidenceSha256").GetString()
-            || Hash(scenario.RootElement.GetProperty("input")) != Hash(raw.GetProperty("capture").GetProperty("input"))
-            || Hash(reference.GetProperty("stats")) != Hash(raw.GetProperty("capture").GetProperty("stats"))
-            || generator.GetProperty("adapter").GetString() != "tools/capture/legacy-combat/Program.cs"
-            || generator.GetProperty("coreDllSha256").GetString()?.Length != 64
+        if (Hash(scenario) != generator.GetProperty("scenarioSha256").GetString()
+            || Hash(evidence) != generator.GetProperty("evidenceSha256").GetString()
+            || generator.GetProperty("tool").GetString() != "legacy"
+            || generator.GetProperty("version").GetString() != "53ac75391ce1673a2fb591e676a351d10ef51c26"
+            || generator.GetProperty("data").GetString() != "3503375"
+            || generator.GetProperty("adapter").GetString() != adapter
+            || generator.GetProperty("coreDllSha256").GetString() is not { Length: 64 } dll
+            || !dll.All(char.IsAsciiHexDigit)
             || generator.GetProperty("sourceSha256").GetString()
                 != source.RootElement.GetProperty("sha256").GetString())
             throw new InvalidDataException("Combat capture provenance differs: " + id);

@@ -57,14 +57,18 @@ internal sealed partial class ReplayProjection
                 fit.Data.Type(input.Fit.HullTypeId).GroupId, input.Name, a[162], Frozen(values),
                 Array.AsReadOnly(modules));
             infos.Add(info.Id, info); initial.Add(info);
-            missing.Add(new("heat", ship.Id, "rack thermal simulation is not in C1-C8"));
-            missing.Add(new("modules.heat", ship.Id, "module thermal simulation is not in C1-C8"));
-            missing.Add(new("modules.damaged", ship.Id, "module heat damage is not in C1-C8"));
+            if (ship.Fitted?.Thermal is null)
+            {
+                missing.Add(new("heat", ship.Id, "no admitted runtime heat source"));
+                missing.Add(new("modules.damaged", ship.Id, "no admitted thermal mechanism"));
+            }
+            missing.Add(new("modules.heat", ship.Id, "the thermal mechanism has no module temperature"));
             missing.Add(new("destroyed.killerId", ship.Id, "simultaneous damage batch has no killer attribution"));
             foreach (var item in fit.Items.Where(i => i.Other >= 0 && i.OutputKind == WeaponOutputKind.Missile))
                 if (!fit.Data.TryGetTypeAttribute(fit.Data.Type(fit.Items[item.Other].TypeId), 162, out _))
                     missing.Add(new("radius", ship.Id + "/" + item.Path + "/missile", "charge has no SDE radius"));
         }
+        for (var d = 0; d < runtime.Definition.Drones.Length; d++) DroneInfo(d);
         Manifest = new("combat-replay-v1", FitEvalContract.EngineVersion, setup.Fits.First().Value.Data.Build,
             rules.Id, setup.Input.Seed, CombatRuleSet.TickUs, Array.AsReadOnly(setup.Input.Teams.ToArray()),
             initial.AsReadOnly(), missing.AsReadOnly(), setup.Degraded, setup.SetupSourceHash);
@@ -94,7 +98,8 @@ internal sealed partial class ReplayProjection
                     if (targeting.Pending(entity, slot) is { Target.Index: >= 0 } pending)
                         locks.Add(new(runtime.Definition.Name(pending.Target), "locking",
                             pending.StartUs, pending.CompleteUs));
-            var state = hp.Hull == 0 ? "destroyed" : runtime.HasStation && runtime.StationState(entity).Docked
+            var state = hp.Hull == 0 ? "destroyed" : Api<WarpTravelApi>(EveModule.Space).InTransit(entity)
+                ? "warping" : runtime.HasStation && runtime.StationState(entity).Docked
                 ? "docked" : "alive";
             var nav = Api<NavigationApi>(EveModule.Space).Read(entity);
             var heading = nav.Mode == NavigationMode.Align ? Vector(nav.Heading) : Heading(body.Velocity);
@@ -102,11 +107,19 @@ internal sealed partial class ReplayProjection
                 Array.AsReadOnly(new[] { hp.Shield, hp.Armor, hp.Hull }),
                 capacitor.Amount(entity, runtime.World.TimeUs),
                 state, Navigation(ship), locks.AsReadOnly(),
-                Modules(s), new(null, null, null), Frozen(cur)));
+                Modules(s), RackHeat(entity), Frozen(cur), DroneGroups(s)));
         }
         ProjectChildren(entities);
         return new(tick, runtime.World.TimeUs, runtime.World.StateHash(), entities.AsReadOnly(),
             Effects(), events, Stations());
+    }
+
+    private ReplayHeat RackHeat(EntityId ship)
+    {
+        var thermal = Api<ThermalApi>(EveModule.Fitted);
+        return thermal.Supported(ship) ? new(thermal.Rack(ship, 0).At(runtime.World.TimeUs),
+            thermal.Rack(ship, 1).At(runtime.World.TimeUs), thermal.Rack(ship, 2).At(runtime.World.TimeUs))
+            : new(null, null, null);
     }
 
     private IReadOnlyList<ReplayStation>? Stations()
@@ -133,8 +146,10 @@ internal sealed partial class ReplayProjection
                     NavigationMode.Orbit => "orbit",
                     NavigationMode.KeepAtRange => "keepAtRange",
                     NavigationMode.Align => "alignTo",
+                    NavigationMode.Warp => "warpTo",
                     _ => "approach",
-                }, runtime.Definition.Name(row.Target), row.Range > 0 ? row.Range : null, 1);
+                }, runtime.Definition.Name(row.Target), row.Mode == NavigationMode.Warp || row.Range > 0
+                    ? row.Range : null, 1);
         }
         var thrust = ship.Motion?.Thrust ?? Vec3.Zero;
         return new(thrust == Vec3.Zero ? "stop" : "thrust", null, null, thrust.Length());

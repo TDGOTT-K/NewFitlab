@@ -15,9 +15,11 @@ internal sealed partial class ReplayProjection
     {
         var positions = new Dictionary<(long Sequence, int Role), double[]>();
         var applied = new Dictionary<(long Cause, EntityId Source, EntityId Target), double[]>();
+        var sampledDamage = new Dictionary<long, double>();
         var commandIds = new Dictionary<long, long>();
         foreach (var e in raw)
         {
+            if (e.Code == (int)EveEvent.WeaponSampled) sampledDamage.Add(e.CauseSequence, e.Value);
             if (e.Code == (int)ProjectionFact.CommandIdentity)
                 commandIds.Add(e.CauseSequence, ((long)e.Reason << 32) | (uint)e.Value);
             if (e.Code is >= (int)ProjectionFact.PositionX and <= (int)ProjectionFact.PositionZ)
@@ -59,6 +61,21 @@ internal sealed partial class ReplayProjection
                 or (int)ProjectionFact.LockStarted or (int)ProjectionFact.LockCompleted)) continue;
             if (e.Code == (int)EveEvent.DroneStateChanged)
             { DroneEvent(e, positions, result); continue; }
+            if (e.Code is (int)EveEvent.ThermalRoll or (int)EveEvent.ThermalChance
+                or (int)EveEvent.ModuleHeatDamaged or (int)EveEvent.ModuleBurnedOut)
+            {
+                var recipient = runtime.Definition.Ships[runtime.Definition.ShipOrdinal(e.Target)]
+                    .Fitted!.Thermal!.Members[e.Reason].Path;
+                var thermalKind = (EveEvent)e.Code switch
+                {
+                    EveEvent.ThermalRoll => "thermalRoll", EveEvent.ThermalChance => "thermalChance",
+                    EveEvent.ModuleHeatDamaged => "moduleHeatDamaged", _ => "moduleBurnedOut",
+                };
+                result.Add(Event(e.TimeUs, thermalKind, Name(e.Source), Name(e.Target),
+                    recipient, new() { ["value"] = e.Value,
+                        ["sourceModule"] = ModulePath(runtime.Definition.ModuleOf(e.Subject)) }));
+                continue;
+            }
             var kind = Kind(e);
             if (kind is null) continue;
             var source = Name(e.Source);
@@ -94,7 +111,8 @@ internal sealed partial class ReplayProjection
                     details["impact"] = Array.AsReadOnly(positions[(e.Sequence, 2)]);
                     details["wrecking"] = e.Reason == (int)EveReason.Wrecking;
                     details["miss"] = e.Reason == (int)EveReason.Miss;
-                    details["hitQuality"] = weapon.Damage == 0 ? null : e.Value / weapon.Damage;
+                    var damage = sampledDamage[e.CauseSequence];
+                    details["hitQuality"] = damage == 0 ? null : e.Value / damage;
                 }
                 else
                 {
@@ -126,11 +144,17 @@ internal sealed partial class ReplayProjection
             {
                 if (!EffectEvent(e, details)) continue;
             }
+            if (e.Code == (int)EveEvent.WarpPaid) details["capacitorSpent"] = e.Value;
+            if (e.Code == (int)EveEvent.WarpDeparted)
+            { details["durationUs"] = (long)e.Value; details["arriveAtUs"] = e.TimeUs + (long)e.Value; }
             if (e.Code is (int)EveEvent.CommandAccepted or (int)EveEvent.CommandRejected)
             {
                 if (!commandIds.TryGetValue(e.Sequence, out var commandId)) continue;
                 var command = submittedCommands[commandId];
                 details["commandSeq"] = command.CommandSeq;
+                module = command.Command.Module;
+                if (e.Subject != EntityId.None && runtime.Definition.ModuleOf(e.Subject).IsDroneWeapon)
+                    details["memberId"] = droneInfos[runtime.Definition.ModuleOf(e.Subject).Drone].Id;
             }
             if (e.Code is (int)EveEvent.AmmunitionConsumed or (int)EveEvent.ReloadStarted
                 or (int)EveEvent.ReloadCompleted)
@@ -177,6 +201,9 @@ internal sealed partial class ReplayProjection
         EveEvent.CommandAccepted => "commandApplied", EveEvent.CommandRejected => "commandRejected",
         EveEvent.StationDocked => "docked", EveEvent.StationUndocked => "undocked",
         EveEvent.StationResupplied => "resupplied",
+        EveEvent.WarpRequested => "warpRequested", EveEvent.WarpPaid => "warpPaid",
+        EveEvent.WarpDeparted => "warpDeparted", EveEvent.WarpArrived => "warpArrived",
+        EveEvent.WarpFailed => "warpFailed", EveEvent.WarpCancelled => "warpCancelled",
         EveEvent.DroneStateChanged => "droneState", _ => null,
     };
     private static string Channel(ModuleKind kind) => kind switch

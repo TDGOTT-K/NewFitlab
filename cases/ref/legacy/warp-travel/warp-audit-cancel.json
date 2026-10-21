@@ -1,0 +1,312 @@
+{
+  "generator": {
+    "tool": "legacy",
+    "version": "53ac75391ce1673a2fb591e676a351d10ef51c26",
+    "data": "3503375",
+    "coreDllSha256": "8a723b5c2f7842bdc158d8121d767c9cd1053b4088f0de0c9dfe25fa78df2333",
+    "sourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+    "adapter": "tools/capture/legacy-combat/WarpTravelCapture.cs",
+    "scenarioSha256": "a0910229b1078a94f4133bd1c2a4990409c516b641697bef0ff8d58cd6c3a3ff",
+    "evidenceSha256": "92336faac076aac6dde02071f7cfe96558d2899c88b254e8f007f94cc779864d"
+  },
+  "rawSha256": "43fe47e02d6ce139b7a2b90a368878cc0146599a637c08ffc45c24d79023b215",
+  "config": {
+    "id": "warp-audit-cancel",
+    "group": "pending native warp audit",
+    "sourceNotes": "Pinned WarpEntryTests requests at 0 and cancels at 1 second. Capture native outcome; no guaranteed timing/success is inferred for this fitted SDE input.",
+    "observeAtUs": [
+      0,
+      1000000,
+      2000000,
+      8000000,
+      20000000,
+      40000000
+    ],
+    "locks": {
+      "alpha": []
+    },
+    "warpEntry": {
+      "speedFraction": 0.75,
+      "maximumAngleDegrees": 5,
+      "destinations": [],
+      "localDestinations": [
+        {
+          "id": "local",
+          "position": {
+            "x": 500000,
+            "y": 0,
+            "z": 0
+          },
+          "allowPartialTravel": false
+        }
+      ]
+    },
+    "commands": [
+      {
+        "timeUs": 0,
+        "ship": "alpha",
+        "kind": "RequestWarp",
+        "destination": "local"
+      },
+      {
+        "timeUs": 1000000,
+        "ship": "alpha",
+        "kind": "CancelWarp"
+      }
+    ],
+    "pilots": [
+      {
+        "id": "alpha",
+        "x": 0,
+        "shield": 1,
+        "armor": 1,
+        "eft": "[Rifter, cancel warp audit]\n"
+      }
+    ]
+  },
+  "scope": "native_local_endpoint_audit_no_warpTo_mapping_or_continuous_trajectory",
+  "policy": {
+    "speedFraction": 0.75,
+    "maximumAngleDegrees": 5,
+    "destinations": [],
+    "localDestinations": [
+      {
+        "id": "local",
+        "position": {
+          "x": 500000,
+          "y": 0,
+          "z": 0
+        },
+        "allowPartialTravel": false
+      }
+    ],
+    "ruleVersion": "scripted-native-warp-entry-experiment-v4",
+    "interceptionPolicy": null
+  },
+  "snapshots": [
+    {
+      "timeUs": 0,
+      "ships": [
+        {
+          "id": "alpha",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "velocity": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "capacitor": 312.5,
+          "spatialPresence": "local"
+        }
+      ],
+      "preparation": [
+        {
+          "team": "alpha",
+          "state": [
+            {
+              "requestId": "warp-request:1",
+              "speedFraction": 0,
+              "directionCosine": 0,
+              "warpStatus": 0,
+              "waitingFor": "SPEED_TOO_LOW",
+              "interdiction": {
+                "immunity": {
+                  "key": "ship/1538",
+                  "attributeId": 1538,
+                  "name": "warpBubbleImmune",
+                  "unitId": null,
+                  "baseValue": 0,
+                  "origin": "declared_dogma_default",
+                  "value": 0,
+                  "dependencies": [],
+                  "steps": []
+                },
+                "coveringFieldIds": [],
+                "coveringEmitterIds": [],
+                "coveringProbeIds": [],
+                "blocked": false,
+                "ruleVersion": "fixed-center-sphere-local-departure-experiment-v1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "timeUs": 1000000,
+      "ships": [
+        {
+          "id": "alpha",
+          "position": {
+            "x": 86.0931592663844,
+            "y": 0,
+            "z": 0
+          },
+          "velocity": {
+            "x": 160.6081609625532,
+            "y": 0,
+            "z": 0
+          },
+          "capacitor": 312.5,
+          "spatialPresence": "local"
+        }
+      ],
+      "preparation": [
+        {
+          "team": "alpha",
+          "state": []
+        }
+      ]
+    },
+    {
+      "timeUs": 2000000,
+      "ships": [
+        {
+          "id": "alpha",
+          "position": {
+            "x": 216.3949882152824,
+            "y": 0,
+            "z": 0
+          },
+          "velocity": {
+            "x": 104.07121549894026,
+            "y": 0,
+            "z": 0
+          },
+          "capacitor": 312.5,
+          "spatialPresence": "local"
+        }
+      ],
+      "preparation": [
+        {
+          "team": "alpha",
+          "state": []
+        }
+      ]
+    },
+    {
+      "timeUs": 8000000,
+      "ships": [
+        {
+          "id": "alpha",
+          "position": {
+            "x": 438.49474542674193,
+            "y": 0,
+            "z": 0
+          },
+          "velocity": {
+            "x": 7.703866228113611,
+            "y": 0,
+            "z": 0
+          },
+          "capacitor": 312.5,
+          "spatialPresence": "local"
+        }
+      ],
+      "preparation": [
+        {
+          "team": "alpha",
+          "state": []
+        }
+      ]
+    },
+    {
+      "timeUs": 20000000,
+      "ships": [
+        {
+          "id": "alpha",
+          "position": {
+            "x": 456.1527066593185,
+            "y": 0,
+            "z": 0
+          },
+          "velocity": {
+            "x": 0.04221482031726964,
+            "y": 0,
+            "z": 0
+          },
+          "capacitor": 312.5,
+          "spatialPresence": "local"
+        }
+      ],
+      "preparation": [
+        {
+          "team": "alpha",
+          "state": []
+        }
+      ]
+    },
+    {
+      "timeUs": 40000000,
+      "ships": [
+        {
+          "id": "alpha",
+          "position": {
+            "x": 456.24998342920117,
+            "y": 0,
+            "z": 0
+          },
+          "velocity": {
+            "x": 7.189940532725814e-06,
+            "y": 0,
+            "z": 0
+          },
+          "capacitor": 312.5,
+          "spatialPresence": "local"
+        }
+      ],
+      "preparation": [
+        {
+          "team": "alpha",
+          "state": []
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "sequence": 1,
+      "timeUs": 0,
+      "kind": "WarpRequested",
+      "sourceId": "alpha",
+      "targetId": null,
+      "entityId": "warp-request:1",
+      "reason": null,
+      "causeId": "alpha/warp-audit/0"
+    },
+    {
+      "sequence": 2,
+      "timeUs": 0,
+      "kind": "CommandAccepted",
+      "sourceId": "alpha",
+      "targetId": null,
+      "entityId": null,
+      "reason": null,
+      "causeId": "alpha/warp-audit/0"
+    },
+    {
+      "sequence": 9,
+      "timeUs": 1000000,
+      "kind": "WarpRequestCancelled",
+      "sourceId": "alpha",
+      "targetId": null,
+      "entityId": "warp-request:1",
+      "reason": "MANUAL_CANCEL",
+      "causeId": "alpha/warp-audit/0"
+    },
+    {
+      "sequence": 10,
+      "timeUs": 1000000,
+      "kind": "CommandAccepted",
+      "sourceId": "alpha",
+      "targetId": null,
+      "entityId": null,
+      "reason": null,
+      "causeId": "alpha/warp-audit/1"
+    }
+  ]
+}

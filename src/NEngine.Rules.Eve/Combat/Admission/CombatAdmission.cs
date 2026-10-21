@@ -36,6 +36,7 @@ public sealed record CombatSession(CombatDefinition Definition, AdmittedSimulati
 public static partial class CombatAdmission
 {
     public const string TurretSampleDomain = "turret-hit-quality-v1";
+    public const int DroneCommandLimit = 128;
     public static CombatAdmissionResult Compile(CombatScenario input, bool replayProjection = false,
         bool scriptControls = false)
     {
@@ -135,10 +136,14 @@ public static partial class CombatAdmission
         var commandError = prepared ? SessionSamples(input.Seed, shipDefinitions, modules)
             : Commands(input, shipDefinitions, shipIndex, modules, out seeds);
         if (commandError != CombatAdmissionError.None) return Reject(commandError, "commands");
+        var droneOrdersError = DroneOrders(input, drones, droneEntities, shipDefinitions,
+            shipIndex, modules, ref seeds);
+        if (droneOrdersError != CombatAdmissionError.None) return Reject(droneOrdersError, "droneCommands");
         var compiledModules = new FittedModule[modules.Count];
         modules.CopyTo(compiledModules);
         var combat = new CombatDefinition(input.Seed, shipDefinitions, bodies, shipEntities, droneEntities,
-            compiledModules, (int)projectiles, drones, prepared || input.Commands is not null,
+            compiledModules, (int)projectiles, drones,
+            prepared || input.Commands is not null || input.DroneCommands is not null,
             input.ReloadCommands is not null,
             input.Station is not null, replayProjection, scriptControls);
         var factories = new List<IModuleFactory>
@@ -198,13 +203,15 @@ public static partial class CombatAdmission
         // Each module has at most two pending queue events (activation plus reload or completion), plus one
         // damage batch per boundary; every boundary handles at most a few events per module.
         var capacity = combat.EntityCount + (int)projectiles;
-        var events = 2 * combat.Modules.Length + (int)projectiles + 8 + seeds.Length
+        var events = (replayProjection ? 3 : 2) * combat.Modules.Length + (int)projectiles + 8 + seeds.Length
             + (replayProjection ? ships.Length * 8 : 0);
-        if (replayProjection)
-            for (var s = 0; s < ships.Length; s++)
-                events += Math.Min(ships.Length - 1, checked((int)shipDefinitions[s].Fitted!.MaxLockTargets));
+        // Runtime orders add lock deadlines and invalidated guidance clocks. Fixed-drone scenarios retain
+        // their original allocator layout, which is part of the bitwise snapshot contract.
+        foreach (var admittedDrone in drones)
+            if (admittedDrone.Parameters.RuntimeOrders) events += 2;
+        var commandWork = replayProjection ? ReplayCapacity(combat, ref events) : 0;
         var kernel = SimulationAdmission.Compile(new(capacity, combat.EntityCount, EvePhases.Count, events,
-            BoundaryBudget: 64 * (capacity + 4), factories, seeds, EvePhases.Policies(),
+            BoundaryBudget: 64 * (capacity + 4 + commandWork), factories, seeds, EvePhases.Policies(),
             MaxBufferedEvents: 1 << 20));
         return kernel.Accepted
             ? new(new CombatSession(combat, kernel.Value!), CombatAdmissionError.None, "")

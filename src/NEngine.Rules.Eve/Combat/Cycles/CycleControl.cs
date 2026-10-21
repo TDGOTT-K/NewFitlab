@@ -29,6 +29,7 @@ internal sealed class CycleControl(CombatDefinition definition, ISimulationModul
     internal const int SetAutoRepeat = 93;
     private TableWriter<CycleControlRow> rows = null!;
     private FittedApi fitted = null!;
+    private ThermalApi thermal = null!;
 
     internal static ISimulationModule Wrap(CombatDefinition definition, ISimulationModule owner) =>
         definition.LiveControls ? new CycleControl(definition, owner) : owner;
@@ -50,6 +51,7 @@ internal sealed class CycleControl(CombatDefinition definition, ISimulationModul
     {
         owner.Bind(context);
         fitted = context.Api<FittedApi>(EveModules.Id(EveModule.Fitted));
+        thermal = context.Api<ThermalApi>(EveModules.Id(EveModule.Fitted));
     }
 
     public void Handle(in ScheduledEvent item, ModuleContext context)
@@ -61,6 +63,13 @@ internal sealed class CycleControl(CombatDefinition definition, ISimulationModul
         var stop = StopCode(module.Kind);
         var start = StartCode(module.Kind);
         var code = item.Data.Code;
+        if (thermal.Burned(entity) && code != stop && code != SetAutoRepeat)
+        {
+            if (code == start)
+                ProjectionFacts.Command(definition, context, item, definition.Ship(module.Ship),
+                    EntityId.None, entity, false, EveReason.ModuleBurnedOut);
+            return;
+        }
         if (code == SetAutoRepeat)
         {
             row = row with { AutoRepeat = item.Data.Token != 0 };
@@ -98,8 +107,13 @@ internal sealed class CycleControl(CombatDefinition definition, ISimulationModul
                 StartUs = row.EndUs <= context.TimeUs ? -1 : row.StartUs,
                 EndUs = row.EndUs <= context.TimeUs ? -1 : row.EndUs };
         if (!after.Active) row = row with { DesiredActive = false };
+        if (after.Active != before.Active) ActiveGuard(entity, after.Active, false, context);
         if (after.Activations > before.Activations)
+        {
             row = row with { StartUs = context.TimeUs, EndUs = after.ReadyUs };
+            context.Send(EveModules.Id(EveModule.Fitted), new(definition.Ship(module.Ship),
+                definition.Ship(module.Ship), entity, FittedModuleState.ThermalStart, after.ReadyUs, 0));
+        }
         rows.Write(entity, row);
     }
 
@@ -108,6 +122,7 @@ internal sealed class CycleControl(CombatDefinition definition, ISimulationModul
         // Not a second command: the request was acknowledged when accepted, not when the cycle ended.
         var completion = item with { Data = item.Data with { Code = code, Value = -2 } };
         owner.Handle(completion, context);
+        ActiveGuard(item.Data.Entity, false, false, context);
         var row = rows.Read(item.Data.Entity);
         rows.Write(item.Data.Entity, row with { DesiredActive = false });
     }
@@ -135,6 +150,14 @@ internal sealed class CycleControl(CombatDefinition definition, ISimulationModul
         if (CycleReadout.Read(context, module.Kind, entity).Active) return;
         // Lifecycle removal ends the cycle, unlike a user stop which retains its paid deadline.
         rows.Write(entity, rows.Read(entity) with { DesiredActive = false, StartUs = -1, EndUs = -1 });
+        ActiveGuard(entity, false, true, context);
+    }
+
+    private void ActiveGuard(EntityId entity, bool active, bool cancel, ModuleContext context)
+    {
+        var ship = definition.Ship(definition.ModuleOf(entity).Ship);
+        context.Send(EveModules.Id(EveModule.Fitted), new(ship, ship, entity,
+            cancel ? FittedModuleState.CancelHeat : FittedModuleState.ActiveGuard, 0, active ? 1 : 0));
     }
 
     public void Settle(ModuleContext context) => owner.Settle(context);

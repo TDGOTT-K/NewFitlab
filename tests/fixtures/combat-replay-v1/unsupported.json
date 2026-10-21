@@ -1,5 +1,11 @@
 [
   {
+    "eft": "[Rorqual, panic]\nPulse Activated Nexus Invulnerability Core\n",
+    "path": "high:0",
+    "effect": 6719,
+    "setup": "setup.setModuleState('a','high:0','active');"
+  },
+  {
     "eft": "[Phobos, interdiction]\n\n\nWarp Disruption Field Generator II\n",
     "path": "high:0",
     "effect": 3380,
