@@ -174,7 +174,7 @@ def validate(types, evidence):
             source_key = "module." + native["moduleId"] + "/2469"
             assert active["attributes"][source_key]["value"] == online["attributes"][source_key]["value"]
             for module in native["request"]["items"]:
-                if module["typeId"] in (20703, 1264):  # capital local shield / small armor repairer
+                if module["typeId"] in (20703, 1183):  # capital local shield / small armor repairer
                     for attr in (6, 73):
                         key = f"module.{module['id']}/{attr}"
                         assert active["attributes"][key]["value"] == online["attributes"][key]["value"]
