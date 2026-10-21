@@ -36,4 +36,5 @@ if __name__ == "__main__":
     if not violations:
         subprocess.run([sys.executable, "-I", str(ROOT / "tools/capture/check_imports.py")], check=True)
         subprocess.run([sys.executable, "-I", str(ROOT / "tests/tooling/test_budget.py")], check=True)
+        subprocess.run([sys.executable, "-I", str(ROOT / "tests/tooling/test_cleanup.py")], check=True)
     raise SystemExit(1 if violations else 0)
