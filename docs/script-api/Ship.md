@@ -20,7 +20,7 @@
 | `maxLockedTargets`, `lockSlotsUsed` | 整数或 `null` | 己方拟合/技能真实上限、实际已占用槽数（含被隐藏引用），不泄露隐藏目标 ID。 |
 | `modules` | 槽名 → Module 或 `null` | 己方拟合模块只读表，例如 `modules.H1`；无数组/模块命令别名。 |
 | `drones` | ID 数组 | 此对象拥有且当前可见的无人机；并非已实现无人机组 API。 |
-| `heat`, `weaponGroups` | `null` | 当前未接通。 |
+| `heat`, `weaponGroups` | 架热对象/`null`、`null` | 己方架热按支持情况读取 high/mid/low；武器组未接通。 |
 | `availability` | 原因键表 | `notObserved` 是无观察权限，`unsupported` 是机制/投影不支持；不可用不是 0。 |
 | `index` | 整数 | 当前观察的兼容排序字段，不是稳定身份，不能作为模块或舰船地址。 |
 
@@ -98,8 +98,10 @@ ship.memory.lastTick = Game.time;
 | 设计入口 | 当前兼容入口/状态 |
 | --- | --- |
 | `setActiveTarget(target \| null)`、省略目标时读取活动目标 | 未注入；当前模块激活必须显式传入目标（需要目标时）。 |
-| `setOverload(address, bool)`、`reload(address, chargeType)` | 舰船级命令尚未注入；模块描述不提供命令方法。 |
+| `reload(address, chargeType)` | 舰船级命令尚未注入；模块描述不提供命令方法。 |
 | 武器组、无人机组的 `launch/engage/returnToBay/returnAndOrbit` | 未注入；没有以组为单位的脚本命令。 |
 | `ship.overview`、`Game.overview({from,...})`、扩展 `system.find` | 未注入；当前查询签名见 [System](System.md)。 |
 
 迁移时同步更新本页、示例和 `.d.ts`；不在 #536 中改动游戏机制或 API wiring。
+
+`setOverload(address,bool)` 已在 #634 接通普通炮台，详见 [Module](Module.md)；其余热源/离线资格见 #719。

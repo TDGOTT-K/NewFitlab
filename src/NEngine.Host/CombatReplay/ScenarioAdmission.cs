@@ -56,14 +56,14 @@ internal static class ScenarioAdmission
             if (!Fraction(ship.Shield) || !Fraction(ship.Armor) || !Fraction(ship.Hull) || ship.Hull == 0
                 || !Fraction(ship.Capacitor)) throw new ScenarioFault("INVALID_INPUT", ship.Id + "/fractions");
             var raw = evaluator.Admit(ship.Fit);
-            var fit = FitCompiler.Compile(data, raw, roots);
+            var fit = FitCompiler.Compile(data, raw, roots, runtimeStates: true);
             var failures = ReplayMechanisms.Check(fit, ship.Id, rules);
             if (failures.Count != 0 && input.AllowOfflineUnsupported)
             {
                 var paths = failures.Select(f => f.Path).ToHashSet(StringComparer.Ordinal);
                 raw = raw with { Modules = raw.Modules.Select(m => paths.Contains(ship.Id + "/" + FitInput.Path(m))
                     ? m with { State = ModuleState.Offline } : m).ToArray() };
-                fit = FitCompiler.Compile(data, raw, roots);
+                fit = FitCompiler.Compile(data, raw, roots, runtimeStates: true);
                 var remaining = ReplayMechanisms.Check(fit, ship.Id, rules);
                 if (remaining.Count != 0)
                     throw new ScenarioFault("UNSUPPORTED_MECHANISM", remaining[0].Path,
@@ -163,7 +163,8 @@ internal static class ScenarioAdmission
 
     internal static readonly int[] HullRoots = [37, 70, 4, 162, 76, 564, 552, 104, 482, 55, 479, 263, 265, 9,
         271, 272, 273, 274, 267, 268, 269, 270, 113, 111, 109, 110, 2045, 872, 2253, 2112, 2113, 2114, 2115,
-        2116, 854, 208, 209, 210, 211, 192, 1281, 600, 153];
+        2116, 854, 208, 209, 210, 211, 192, 1281, 600, 153,
+        14, 13, 12, 1137, 1224, 1179, 1196, 1198, 1259, 1261, 1262];
     internal static bool HasUniqueShipNames(IEnumerable<ScenarioShip> ships) =>
         !ships.GroupBy(s => (s.Team, s.Name)).Any(g => g.Count() > 1);
     private static bool Fraction(double v) => double.IsFinite(v) && v is >= 0 and <= 1;

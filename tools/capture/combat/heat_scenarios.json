@@ -1,0 +1,72 @@
+[
+  {
+    "id": "combat-heat-runtime-toggle", "group": "runtime overload / paid heat cycles", "schemaVersion": 20,
+    "observeAtUs": [0, 1000000, 2000000, 3000000, 4000000, 6000000, 9000000, 12000000, 16000000, 20000000],
+    "locks": { "owner": ["target"], "target": [] },
+    "heatCommands": [
+      { "timeUs": 1000000, "ship": "owner", "module": "eft-4", "kind": "overload", "overheated": true },
+      { "timeUs": 2000000, "ship": "owner", "module": "eft-4", "kind": "activate", "target": "target" },
+      { "timeUs": 3000000, "ship": "owner", "module": "eft-4", "kind": "overload", "overheated": false },
+      { "timeUs": 6000000, "ship": "owner", "module": "eft-4", "kind": "overload", "overheated": true },
+      { "timeUs": 9000000, "ship": "owner", "module": "eft-4", "kind": "overload", "overheated": false },
+      { "timeUs": 12000000, "ship": "owner", "module": "eft-4", "kind": "deactivate" }
+    ],
+    "pilots": [
+      { "id": "owner", "x": 0, "shield": 1, "armor": 1,
+        "moduleOverloadExperiment": ["eft-4"],
+        "moduleThermalDamageExperiment": { "policy": "experimental-cycle-end-online-recipients-v1" },
+        "eft": "[Rifter, runtime heat toggle]\n\n\n125mm Gatling AutoCannon I, EMP S\n" },
+      { "id": "target", "x": 1000, "shield": 1, "armor": 1, "eft": "[Caracal, heat target]\n" }
+    ]
+  },
+  {
+    "id": "combat-heat-self-burnout", "group": "runtime overload / self burnout", "schemaVersion": 20,
+    "seed": 4065,
+    "observeAtUs": [0, 1000000, 2000000, 3000000, 4000000, 8000000, 16000000, 32000000,
+      60000000, 61000000, 62000000, 64000000],
+    "locks": { "owner": ["target"], "target": [] },
+    "requiredBurnouts": [{ "ship": "owner", "module": "gun1" }],
+    "heatCommands": [
+      { "timeUs": 1000000, "ship": "owner", "module": "gun1", "kind": "overload", "overheated": true },
+      { "timeUs": 2000000, "ship": "owner", "module": "gun1", "kind": "activate", "target": "target" },
+      { "timeUs": 60000000, "ship": "owner", "module": "gun1", "kind": "activate", "target": "target" },
+      { "timeUs": 61000000, "ship": "owner", "module": "gun1", "kind": "overload", "overheated": true },
+      { "timeUs": 62000000, "ship": "owner", "module": "gun1", "kind": "overload", "overheated": false }
+    ],
+    "pilots": [
+      { "id": "owner", "x": 0, "shield": 1, "armor": 1,
+        "moduleIds": { "eft-4": "gun1" },
+        "moduleOverloadExperiment": ["gun1"],
+        "moduleThermalDamageExperiment": {
+          "policy": "experimental-cycle-end-online-recipients-v1", "initialModuleHitpoints": { "gun1": 0.1 }
+        },
+        "eft": "[Rifter, pre-damaged self burnout control]\n\n\n125mm Gatling AutoCannon I, EMP S\n" },
+      { "id": "target", "x": 1000, "shield": 1, "armor": 1, "eft": "[Caracal, heat target]\n" }
+    ]
+  },
+  {
+    "id": "combat-heat-neighbour-burnout", "group": "runtime overload / inactive online recipient",
+    "schemaVersion": 20, "seed": 16503,
+    "observeAtUs": [0, 1000000, 2000000, 3000000, 4000000, 8000000, 16000000, 32000000,
+      60000000, 61000000, 62000000, 64000000],
+    "locks": { "owner": ["target"], "target": [] },
+    "requiredBurnouts": [{ "ship": "owner", "module": "gun2" }],
+    "heatCommands": [
+      { "timeUs": 1000000, "ship": "owner", "module": "gun1", "kind": "overload", "overheated": true },
+      { "timeUs": 2000000, "ship": "owner", "module": "gun1", "kind": "activate", "target": "target" },
+      { "timeUs": 60000000, "ship": "owner", "module": "gun2", "kind": "activate", "target": "target" },
+      { "timeUs": 61000000, "ship": "owner", "module": "gun2", "kind": "overload", "overheated": true },
+      { "timeUs": 62000000, "ship": "owner", "module": "gun2", "kind": "overload", "overheated": false }
+    ],
+    "pilots": [
+      { "id": "owner", "x": 0, "shield": 1, "armor": 1,
+        "moduleIds": { "eft-4": "gun1", "eft-5": "gun2" },
+        "moduleOverloadExperiment": ["gun1"],
+        "moduleThermalDamageExperiment": {
+          "policy": "experimental-cycle-end-online-recipients-v1", "initialModuleHitpoints": { "gun2": 0.1 }
+        },
+        "eft": "[Rifter, pre-damaged inactive online neighbour]\n\n\n125mm Gatling AutoCannon I, EMP S\n125mm Gatling AutoCannon I, EMP S\n" },
+      { "id": "target", "x": 1000, "shield": 1, "armor": 1, "eft": "[Caracal, heat target]\n" }
+    ]
+  }
+]

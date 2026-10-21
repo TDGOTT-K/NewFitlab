@@ -79,14 +79,18 @@
         "maxLockedTargets": 4,
         "lockSlotsUsed": 0,
         "modules": {},
-        "heat": null,
+        "heat": {
+          "high": null,
+          "mid": null,
+          "low": null
+        },
         "weaponGroups": null,
         "drones": [],
         "availability": {
           "heat": "unsupported",
+          "modules.damaged": "unsupported",
           "weaponGroups": "unsupported",
-          "modules.heat": "unsupported",
-          "modules.damaged": "unsupported"
+          "modules.heat": "unsupported"
         }
       }
     ],
@@ -167,14 +171,18 @@
       "maxLockedTargets": 4,
       "lockSlotsUsed": 0,
       "modules": {},
-      "heat": null,
+      "heat": {
+        "high": null,
+        "mid": null,
+        "low": null
+      },
       "weaponGroups": null,
       "drones": [],
       "availability": {
         "heat": "unsupported",
+        "modules.damaged": "unsupported",
         "weaponGroups": "unsupported",
-        "modules.heat": "unsupported",
-        "modules.damaged": "unsupported"
+        "modules.heat": "unsupported"
       }
     }
   ],

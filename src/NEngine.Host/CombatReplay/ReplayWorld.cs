@@ -143,7 +143,7 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation, IVisi
             droneCommands++;
             return recalls;
         }
-        if (degraded.Contains(key) && input.Action is "online" or "activate" or "overload")
+        if (degraded.Contains(key) && input.Action is "online" or "activate" or "setOverload")
             return Reject(record, "UNSUPPORTED_MECHANISM");
         if (Definition.ReplayProjection && input.Action is "lock" or "unlock" or "approach" or "stop"
             or "orbit" or "keepAtRange" or "alignTo" or "warpTo")
@@ -158,6 +158,17 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation, IVisi
         if (!modules.TryGetValue(key, out var m)) return Reject(record, "UNSUPPORTED_MECHANISM");
         var entity = Definition.Module(m);
         var module = Kernel.Api<FittedApi>(EveModules.Id(EveModule.Fitted)).Resolve(entity);
+        var thermal = Kernel.Api<ThermalApi>(EveModules.Id(EveModule.Fitted));
+        if (input.Action == "setOverload")
+        {
+            if (input.Enabled is not { } enabled) return Reject(record, "INVALID_ARGS");
+            if (!thermal.CanOverload(entity)) return Reject(record, "UNSUPPORTED_MECHANISM");
+            if (input.TimeUs is null && thermal.Burned(entity)) return Reject(record, "MODULE_BURNED_OUT");
+            return [new(time, EvePhases.Id(EvePhase.PreDecisionReload), record.CommandSeq,
+                EveModules.Id(EveModule.Fitted), 94, entity, enabled ? 1 : 0, -1)];
+        }
+        if (input.Action == "activate" && input.TimeUs is null && thermal.Burned(entity))
+            return Reject(record, "MODULE_BURNED_OUT");
         var weapon = module.Kind is ModuleKind.Turret or ModuleKind.Missile;
         var targeted = module.Kind is not (ModuleKind.LocalRepair or ModuleKind.Injection);
         var deferEligibility = input.Action == "activate" && input.TimeUs is not null && targeted;
