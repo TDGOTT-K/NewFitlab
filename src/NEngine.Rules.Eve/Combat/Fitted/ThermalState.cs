@@ -54,6 +54,6 @@ public sealed class ThermalApi
     {
         var fitted = definition.ModuleOf(module);
         return fitted.ThermalMember >= 0 && definition.Ships[fitted.Ship].Fitted!.Thermal!
-            .Members[fitted.ThermalMember] is { Online: true, CanOverload: true } && fitted.LiveWeapon is not null;
+            .Members[fitted.ThermalMember].CanOverload && fitted.LiveSource is not null;
     }
 }

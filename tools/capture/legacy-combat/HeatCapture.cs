@@ -36,17 +36,21 @@ internal static class HeatCapture
         };
         // Serialize initial capabilities now: native state is mutable during simulation.
         var initial = JsonSerializer.SerializeToNode(input, options)!;
+        var sourceHeat = setup.TryGetProperty("sourceHeat", out var source);
+        if (sourceHeat) initial["sourceHeat"] = JsonNode.Parse(source.GetRawText());
         var heatInputs = JsonSerializer.SerializeToNode(world.FittingGraphs.ToDictionary(p => p.Key,
             p => p.Value.WeaponHeat?.Heat, StringComparer.Ordinal), options);
-        var controllers = world.Ships.ToDictionary(s => s.Team,
-            s => (IController)new HeatController(s.Id, setup.GetProperty("heatCommands")), StringComparer.Ordinal);
+        var controllers = world.Ships.GroupBy(s => s.Team).ToDictionary(g => g.Key,
+            g => (IController)new HeatController(g.Select(s => s.Id).ToArray(),
+                setup.GetProperty("heatCommands")), StringComparer.Ordinal);
         var simulation = new Simulation(world, controllers);
         var stats = new SortedDictionary<string, double>(StringComparer.Ordinal);
         var frames = new JsonArray();
         foreach (var time in setup.GetProperty("observeAtUs").EnumerateArray().Select(t => t.GetInt64()))
         {
             simulation.RunUntil(time);
-            Observe(world, time, stats);
+            if (sourceHeat) SourceHeatObservations.Observe(world, time, stats, source);
+            else Observe(world, time, stats);
             foreach (var e in simulation.Events.Where(e => e.Turret is not null))
             {
                 var path = time.ToString(CultureInfo.InvariantCulture) + "/shots/"
@@ -55,7 +59,7 @@ internal static class HeatCapture
                 stats[path + "multiplier"] = e.Turret.Multiplier;
                 stats[path + "hit"] = e.Turret.Hit ? 1 : 0;
             }
-            frames.Add(JsonSerializer.SerializeToNode(new
+            var frame = JsonSerializer.SerializeToNode(new
             {
                 timeUs = time,
                 ships = world.Ships.Select(s => new
@@ -75,7 +79,16 @@ internal static class HeatCapture
                     }).ToArray(),
                 }).ToArray(),
                 cycles = world.WeaponHeatCycles,
-            }, options));
+            }, options)!;
+            if (sourceHeat)
+                foreach (var ship in world.Ships)
+                {
+                    var entry = frame["ships"]!.AsArray().Single(s => s!["id"]!.GetValue<string>() == ship.Id)!;
+                    entry["hull"] = JsonSerializer.SerializeToNode(new { ship.Defense, ship.ShieldRecharge,
+                        ship.CapacitorRecharge, ship.Capabilities }, options);
+                    entry["durability"] = JsonSerializer.SerializeToNode(ship.ModuleThermal, options);
+                }
+            frames.Add(frame);
         }
         return JsonSerializer.Serialize(new
         {
@@ -173,14 +186,14 @@ internal static class HeatCapture
     }
 }
 
-internal sealed class HeatController(string ship, JsonElement commands) : IController
+internal sealed class HeatController(string[] ships, JsonElement commands) : IController
 {
     internal static string CommandId(JsonElement command) => "heat/" + command.GetProperty("ship").GetString()
         + "/" + command.GetProperty("module").GetString() + "/" + command.GetProperty("timeUs").GetInt64()
         .ToString(CultureInfo.InvariantCulture) + "/" + command.GetProperty("kind").GetString();
 
     public Decision Decide(Observation observation, string memory) => new(memory, commands.EnumerateArray()
-        .Where(c => c.GetProperty("ship").GetString() == ship
+        .Where(c => ships.Contains(c.GetProperty("ship").GetString())
             && c.GetProperty("timeUs").GetInt64() == observation.TimeUs)
         .Select(c => new Intent
         {
@@ -189,7 +202,7 @@ internal sealed class HeatController(string ship, JsonElement commands) : IContr
                 "overload" => "SetModuleOverload", "activate" => "ActivateAbility",
                 "deactivate" => "DeactivateAbility", _ => throw new InvalidDataException("Unknown heat command."),
             },
-            EntityId = ship, AbilityId = c.GetProperty("module").GetString(),
+            EntityId = c.GetProperty("ship").GetString()!, AbilityId = c.GetProperty("module").GetString(),
             TargetId = c.TryGetProperty("target", out var target) ? target.GetString() : null,
             Overheated = c.TryGetProperty("overheated", out var hot) ? hot.GetBoolean() : null,
             ObservedRevision = observation.Revision, CommandId = CommandId(c),

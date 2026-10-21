@@ -86,9 +86,10 @@ internal sealed class NosModule(CombatDefinition definition) : ISimulationModule
     {
         var control = rows.Read(item.Data.Entity);
         if (ReplayControls.Command(definition, context, item,
-            control.Active, ModuleCycle.Due(control.ReadyAtUs, control.RetryAtUs), out var active))
+            control.Active, control.ReadyAtUs, out var active))
         {
-            rows.Write(item.Data.Entity, control with { Active = active,
+            rows.Write(item.Data.Entity, control with { Active = active, RetryAtUs = -1,
+                PendingCause = item.Data.Code == ReplayControls.Death ? -1 : control.PendingCause,
                 ReadyAtUs = ReplayControls.StartedAt(control.ReadyAtUs, active, context.TimeUs) });
             return;
         }
@@ -107,9 +108,10 @@ internal sealed class NosModule(CombatDefinition definition) : ISimulationModule
         var now = context.TimeUs;
         var distance = space.Distance(source, target);
         var p = module.Nos!;
+        var falloff = fitted.Source(entity, 2044, p.Falloff);
         var reason = capacitor.Amount(source, now) < module.CapacitorCost ? EveReason.InsufficientCapacitor
             : !targeting.Contains(source, target) ? EveReason.TargetNotLocked
-            : distance > module.Range && (p.Falloff == 0 || distance >= module.Range + 3 * p.Falloff)
+            : distance > module.Range && (falloff == 0 || distance >= module.Range + 3 * falloff)
                 ? EveReason.OutOfRange : EveReason.None;
         if (reason != EveReason.None)
         {
@@ -138,23 +140,27 @@ internal sealed class NosModule(CombatDefinition definition) : ISimulationModule
     {
         var module = fitted.Resolve(entity);
         var row = rows.Read(entity);
+        if (definition.ReplayProjection && row.PendingCause < 0) return;
         var source = definition.Ship(module.Ship);
         var target = definition.Ship(module.Target);
         var p = module.Nos!;
+        var amount = fitted.Source(entity, 90, p.Amount);
+        var falloff = fitted.Source(entity, 2044, p.Falloff);
         var distance = space.Distance(source, target);
-        var excess = distance <= module.Range ? 0 : (distance - module.Range) / p.Falloff;
+        var excess = distance <= module.Range ? 0 : (distance - module.Range) / falloff;
         var multiplier = excess == 0 ? 1 : DetMath.Pow(0.5, excess * excess);
         var sourceBefore = capacitor.Amount(source, context.TimeUs);
         var targetBefore = capacitor.Amount(target, context.TimeUs);
         var eligible = sourceBefore < targetBefore;
-        var headroom = definition.Ships[module.Ship].Capacitor.Capacity - sourceBefore;
-        var requested = p.Amount * definition.Ships[module.Target].EnergyResistance * multiplier;
+        var headroom = capacitor.Capacity(source) - sourceBefore;
+        var requested = amount * fitted.Hull(target, 2045,
+            definition.Ships[module.Target].EnergyResistance) * multiplier;
         var applied = eligible ? Math.Min(requested, Math.Min(targetBefore, headroom)) : 0;
         payments.Spend(target, entity, applied);
         payments.Gain(source, entity, applied);
         rows.Write(entity, row with
         {
-            PendingCause = -1, ResolvedAtUs = context.TimeUs, Requested = p.Amount, Applied = applied,
+            PendingCause = -1, ResolvedAtUs = context.TimeUs, Requested = amount, Applied = applied,
             SourceBefore = sourceBefore, SourceAfter = sourceBefore + applied, TargetBefore = targetBefore,
             TargetAfter = targetBefore - applied, RangeMultiplier = multiplier, ConditionSatisfied = eligible,
         });
