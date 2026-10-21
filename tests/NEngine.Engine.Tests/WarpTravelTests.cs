@@ -1,4 +1,5 @@
 using System.Text.Json;
+using NEngine.Check;
 using NEngine.Host.CombatReplay;
 using NEngine.Rules.Eve.Combat;
 using NEngine.Rules.Eve.Combat.Space;
@@ -9,8 +10,12 @@ namespace NEngine.Engine.Tests;
 public sealed class WarpTravelTests
 {
     private static string Root => Path.GetFullPath("../../../../..", AppContext.BaseDirectory);
-    private static JsonDocument Reference(string suffix) => JsonDocument.Parse(File.ReadAllText(
-        Path.Combine(Root, "cases/ref/legacy/warp-travel/warp-audit-" + suffix + ".json")));
+    private static JsonDocument Reference(string suffix)
+    {
+        CombatProvenance.ValidateWarpAudits(Root);
+        return JsonDocument.Parse(File.ReadAllText(
+            Path.Combine(Root, "cases/ref/legacy/warp-travel/warp-audit-" + suffix + ".json")));
+    }
     private static ScenarioInput Input(double range = 0, bool disrupt = false) => new(17, 41,
         [new("red", "Red", "#f00"), new("blue", "Blue", "#00f")],
         [new("alpha", "red", "A", CombatReplaySessionTests.Fit("[Rifter, warp]\n")),
