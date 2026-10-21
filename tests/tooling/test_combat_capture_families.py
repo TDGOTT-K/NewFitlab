@@ -1,6 +1,8 @@
 """Collector routing regressions reuse retained captures; no native execution or answer writes."""
 import copy
+import gzip
 import importlib.util
+import json
 from pathlib import Path
 from types import SimpleNamespace
 import unittest
@@ -13,14 +15,21 @@ SPEC.loader.exec_module(CAPTURE)
 
 
 class CombatCaptureFamiliesTests(unittest.TestCase):
-    def test_retained_heat_and_orbit_exports_keep_distinct_projection_paths_and_provenance(self):
+    def test_retained_heat_orbit_and_carrier_exports_keep_distinct_paths_and_provenance(self):
         paths = sorted((ROOT / "cases/combat/commands").glob("combat-heat-*.json"))
         paths += sorted((ROOT / "cases/combat").glob("combat-drone-orbit-*.json"))
-        self.assertEqual(37, len(paths))
+        paths += sorted((ROOT / "cases/combat").glob("combat-drone-carrier-*.json"))
+        self.assertEqual(40, len(paths))
         for path in paths:
             with self.subTest(case=path.stem):
                 scenario = CAPTURE.legacy.read(path)
-                raw = CAPTURE.legacy.read(ROOT / f"cases/ref/legacy/combat-raw/{path.stem}.json")
+                carrier = CAPTURE.carrier_loss({"id": path.stem})
+                raw_path = ROOT / f"cases/ref/legacy/combat-raw/{path.stem}.json"
+                if carrier:
+                    raw_path = raw_path.with_suffix(".json.gz")
+                    raw = json.loads(gzip.decompress(raw_path.read_bytes()))
+                else:
+                    raw = CAPTURE.legacy.read(raw_path)
                 reference = CAPTURE.legacy.read(ROOT / f"cases/ref/legacy/{path.stem}.json")
                 config = {k: scenario[k] for k in ("id", "schemaVersion", "group")}
                 heat = "heatFits" in raw["setup"]
@@ -29,6 +38,8 @@ class CombatCaptureFamiliesTests(unittest.TestCase):
                 if "captureFamily" in scenario:
                     config["captureFamily"] = scenario["captureFamily"]
                     raw_config = raw["config"]
+                elif carrier:
+                    raw_config = raw["sourceConfig"]
                 else:
                     raw_config = config
                 core = Mock()
@@ -47,16 +58,19 @@ class CombatCaptureFamiliesTests(unittest.TestCase):
                 expected = copy.deepcopy(reference)
                 expected["generator"]["coreDllSha256"] = CAPTURE.digest(core.read_bytes())
                 self.assertEqual(expected, reference_call.args[1])
+                self.assertEqual(raw_path, raw_call.args[0])
                 self.assertEqual(raw, raw_call.args[1])
                 self.assertEqual(heat and scenario["schemaVersion"] == 21, raw_call.kwargs["compact"])
 
     def test_source_burnout_and_drone_orbit_entrypoints_cannot_be_combined(self):
-        with patch("sys.argv", ["capture.py", "--source-burnout", "--drone-orbit"]), \
-                patch.object(CAPTURE.legacy, "build") as build, patch("sys.stderr"):
-            with self.assertRaises(SystemExit) as error:
-                CAPTURE.main()
-            self.assertEqual(2, error.exception.code)
-            build.assert_not_called()
+        for flags in (("--source-burnout", "--drone-orbit"), ("--source-heat", "--carrier-loss"),
+                      ("--drone-orbit", "--carrier-loss")):
+            with self.subTest(flags=flags), patch("sys.argv", ["capture.py", *flags]), \
+                    patch.object(CAPTURE.legacy, "build") as build, patch("sys.stderr"):
+                with self.assertRaises(SystemExit) as error:
+                    CAPTURE.main()
+                self.assertEqual(2, error.exception.code)
+                build.assert_not_called()
 
     def test_runtime_derived_burnout_configs_keep_all_fourteen_original_bindings(self):
         authored = CAPTURE.legacy.read(ROOT / "tools/capture/combat/source_heat_scenarios.json")

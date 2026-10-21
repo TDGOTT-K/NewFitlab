@@ -35,6 +35,8 @@ internal sealed class DroneCodec(bool runtime = false) : IRowCodec<DroneRow>
 public sealed class DroneApi(ITableView<DroneRow> rows)
 {
     public DroneRow Read(EntityId drone) => rows.Read(drone);
-    public bool InSpace(EntityId drone) =>
-        rows.Read(drone).Status is DroneStatus.Deployed or DroneStatus.Returning or DroneStatus.Abandoned;
+    public bool InSpace(EntityId drone) => rows.Read(drone).Status is
+        DroneStatus.Deployed or DroneStatus.Returning or DroneStatus.Abandoned;
+    public bool OccupiesResources(EntityId drone) => rows.Read(drone).Status is
+        DroneStatus.Deployed or DroneStatus.Returning;
 }
