@@ -47,6 +47,9 @@ internal static class ReplayMechanisms
                 // 6753's fitting handler is static self-reception only; its generator action is not implemented.
                 if (effect.EffectId == 6753 && item.State >= ModuleState.Active)
                 { supported = false; reason = "static self-reception has no runtime generator action"; }
+                // #675's own-hull fitting slice does not implement PANIC runtime activation/protection.
+                if (effect.EffectId == 6719 && item.State >= ModuleState.Active)
+                { supported = false; reason = "static own-hull reception is supported, not PANIC runtime gameplay"; }
                 if (effect.EffectId == 6063 && item.State >= ModuleState.Active)
                 { supported = false; reason = "receiver impedance is supported, not the Entosis runtime lifecycle"; }
                 // #664 changes static coverage only; keep the generator's existing combat exclusion.
