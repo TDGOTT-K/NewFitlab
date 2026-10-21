@@ -9,12 +9,10 @@ import hashlib
 import json
 import os
 from pathlib import Path
-import shutil
 import subprocess
-import sys
-import tempfile
 import zipfile
 
+from burst_capture import capture_batch, receipt as shared_receipt
 from warp_disrupt_actions import COMMIT, LEGACY, ROOT, collector, read, save
 
 DIRECTORY = "armor-burst-self"
@@ -107,28 +105,8 @@ def inputs(types):
 
 
 def receipt(case, raw, analysis):
-    # Compact provenance, not a numerical-reference filter: the normal collector exports every attribute/stat.
-    # Retain original trace objects and their full dependency closure, plus the complete raw-output fingerprint.
-    traces = analysis["attributes"]
-    selected = {k for k in traces if (k.startswith("ship/") and int(k.rsplit("/", 1)[1]) in
-                (265, 267, 268, 269, 270)) or (k.startswith("module.") and int(k.rsplit("/", 1)[1]) in
-                (6, 73, 54, 2468, 2469, 2470, 2471, 2472, 2473, 2536, 2537))}
-    pending = list(selected)
-    while pending:
-        for key in traces[pending.pop()]["dependencies"]:
-            if key not in selected:
-                selected.add(key)
-                pending.append(key)
-    observed = {k: analysis[k] for k in ("staticCoverageComplete", "errors", "warnings", "coverage")}
-    observed["attributes"] = {k: traces[k] for k in sorted(selected)}
-    if "staticCommandBursts" in analysis:
-        projection = analysis["staticCommandBursts"]
-        observed["staticCommandBursts"] = {**projection, "sources": [
-            {**s, "input": {k: v for k, v in s["input"].items() if k not in ("inputs", "request")}}
-            for s in projection["sources"]]}
-    return {"input": case, "request": read(raw / "fit-all5.json"), "context": read(raw / "metrics.json"),
-            "rawAnalysisSha256": hashlib.sha256((raw / "sde-fit.json").read_bytes()).hexdigest(),
-            "analysis": observed}
+    return shared_receipt(case, raw, analysis=analysis, selections={"ship/": (265, 267, 268, 269, 270),
+        "module.": (6, 73, 54, 2468, 2469, 2470, 2471, 2472, 2473, 2536, 2537)})
 
 
 def validate_pairs(cases):
@@ -163,33 +141,21 @@ def main():
     parser.add_argument("--legacy-root", type=Path, default=LEGACY)
     parser.add_argument("--work-root", type=Path, required=True)
     parser.add_argument("--raw", type=Path, help="Raw native capture to reproduce without rewriting answers")
+    parser.add_argument("--reuse-capture", type=Path, help="Resume a retained shared batch with input-bound cache")
     parser.add_argument("--cli", type=Path, help="Previously built unchanged pinned legacy CLI")
     parser.add_argument("--case", action="append", help="Collect/reproduce only these controls")
     args = parser.parse_args()
     types, evidence = audit(args)
     directory = ROOT / f"cases/ref/legacy/{DIRECTORY}"
-    if args.capture:
-        save(directory / "audit.json", evidence)
-    assert read(directory / "audit.json") == evidence
+    if not args.capture:
+        assert read(directory / "audit.json") == evidence
     cases, legacy = list(inputs(types)), collector("legacy")
     if args.case:
         assert set(args.case) <= {c["id"] for c in cases}
         cases = [c for c in cases if c["id"] in args.case]
     if args.capture:
-        for case in cases:
-            save(ROOT / f"cases/fits/{case['id']}.json", case)
-        output = Path(tempfile.mkdtemp(prefix="armor-references-", dir=args.work_root))
-        sys.argv = ["capture.py", "--legacy-root", str(args.legacy_root), "--work-root", str(args.work_root),
-                    "--assume-self-reception", "--output", str(output)] + [
-                        a for c in cases for a in ("--case", c["id"])]
-        if args.cli:
-            sys.argv += ["--cli", str(args.cli), "--commit", COMMIT]
-        before = set(args.work_root.glob("s2-legacy-*"))
-        legacy.main()
-        args.raw, = set(args.work_root.glob("s2-legacy-*")) - before
-        assert read(args.raw / "capture.json")["successes"] == sorted(c["id"] for c in cases)
-        for case in cases:
-            shutil.copyfile(output / f"{case['id']}.json", ROOT / f"cases/ref/legacy/{case['id']}.json")
+        args.raw = capture_batch(args, cases, directory, evidence,
+                                 lambda case, raw, gen: receipt(case, raw, read(raw / "sde-fit.json")))
     assert args.raw is not None, "Supply --raw from the retained original capture"
     dotnet = args.legacy_root / ".tools/dotnet/dotnet.exe"
     cli = args.cli or args.raw / "build/bin/NEngine.Cli/release/NEngine.Cli.dll"

@@ -323,7 +323,7 @@ def weapon_output(analysis, modules, types, kind):
                 raise ValueError(f"{kind.upper()}_OUTPUT_UNAVAILABLE: {module['id']}/{metric}")
             result[stat] += float(reading["value"])
     return result
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--legacy-root", type=Path, default=LEGACY)
     parser.add_argument("--data", type=Path)
@@ -342,7 +342,7 @@ def main():
     parser.add_argument("--lock-times", action="store_true", help="Capture actual frozen TargetLocking.Duration")
     parser.add_argument("--defense-mode", action="store_true", help="Select each tactical hull's real Defense Mode")
     parser.add_argument("--workers", type=int, default=4)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     previous = None
     if args.reuse_capture:
         args.reuse_capture = args.reuse_capture.resolve()
@@ -394,5 +394,6 @@ def main():
     save(work / "failures.json", sorted(failures, key=lambda f: f["case"]))
     save(work / "capture.json", {"generator": generator, "successes": sorted(successes), "failures": failures})
     print(f"成功数：{len(successes)}，失败数：{len(failures)}", flush=True)
+    return work
 if __name__ == "__main__":
     main()
