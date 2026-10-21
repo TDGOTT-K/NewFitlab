@@ -1,0 +1,14 @@
+{
+  "id": "expedition-receiver-skill-iii-active",
+  "source": "issue #677 explicit legacy static self reception",
+  "eft": "[Ferox, Expedition self reception]\nExpedition Command Burst I, Expedition Strength Charge\nSisters Core Probe Launcher /offline\nSalvager II\nSmall Tractor Beam II\nData Analyzer II\nRelic Analyzer II /offline\nSmall Shield Booster II\n",
+  "skills": {
+    "default": 5,
+    "levels": {
+      "89610": 3
+    }
+  },
+  "states": {
+    "high:0": "active"
+  }
+}

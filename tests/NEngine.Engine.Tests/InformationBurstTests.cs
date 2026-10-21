@@ -52,14 +52,15 @@ public sealed class InformationBurstTests
     }
 
     [Fact]
-    public void UnsupportedSourceContextsAndExpeditionKeepTheirExistingNumericalPath()
+    public void UnsupportedSourceContextsAndExpeditionUseSeparateReceiverPaths()
     {
         Assert.DoesNotContain(Compile(42527, null, ModuleState.Active).Edges, e => e.EffectId == 6735);
         var overloaded = Compile(42527, 42835, ModuleState.Overload);
         Assert.Contains(overloaded.Issues, i => i.Code == "MODULE_STATE_UNSUPPORTED");
         Assert.DoesNotContain(overloaded.Items, i => i.Path == "high:0" || i.Kind == ItemKind.Charge);
         foreach (var (type, charge) in new[] { (89608, 89612), (89615, 89613), (89616, 89614) })
-            Assert.DoesNotContain(Compile(type, charge, ModuleState.Active).Edges, e => e.EffectId == 6735);
+            Assert.DoesNotContain(Compile(type, charge, ModuleState.Active).Edges,
+                e => e.EffectId == 6735 && e.Target.Attribute is 564 or 76 or 2112 or 2113);
         var source = new FitModule(Rack.High, 0, 42527, ModuleState.Active, 42835);
         var multiple = new FitInput(24700, [source, source with { Index = 1 }], [], [], [], SkillProfile.AllFive);
         var fit = FitCompiler.Compile(Shared.Data, multiple);
