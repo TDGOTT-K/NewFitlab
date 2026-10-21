@@ -17,11 +17,18 @@ internal sealed partial class DroneModule
         var body = space.Read(entity);
         if (row.Status is DroneStatus.Deployed or DroneStatus.Returning)
             body = DroneMotion.Sample(row.Motion, drone.Parameters, context.TimeUs);
-        row = row with { AnchorUs = context.TimeUs };
         var order = item.Data.Code == 3 ? DroneOrder.ReturnToBay : (DroneOrder)item.Data.Code;
         var target = order == DroneOrder.Engage && item.Data.Token >= 0
             ? definition.Ship((int)item.Data.Token) : EntityId.None;
         var reason = OrderFailure(drone, row, order, target, body);
+        if (reason == EveReason.None && PersistentTaskMatches(item, row, order))
+        {
+            // Mixed groups still report every member's outcome. Only this accepted member is unchanged:
+            // do not clear its pending lock, replace its task or run a fresh command guidance sample.
+            OrderResult(item, drone, order, target, reason, context);
+            return;
+        }
+        row = row with { AnchorUs = context.TimeUs };
         if (reason == EveReason.None)
         {
             if (order == DroneOrder.Launch)
@@ -47,11 +54,35 @@ internal sealed partial class DroneModule
         }
         rows.Write(entity, row);
         var task = order is DroneOrder.Engage or DroneOrder.ReturnAndOrbit;
-        ProjectionFacts.Command(definition, context, item, task ? entity : owner,
-            task ? target : entity, definition.Module(drone.Weapon),
-            reason == EveReason.None, reason);
+        OrderResult(item, drone, order, target, reason, context);
         // The command changes guidance at this boundary, not at the next guidance sample.
         GuideRuntime(entity, context, false, body, reason == EveReason.None && task);
+    }
+
+    private static bool PersistentTaskMatches(in ScheduledEvent item, DroneRow row, DroneOrder order)
+    {
+        // The existing -1 command tag identifies public persistent declarations, including recorded replay.
+        // Captured native member commands (tag 0) retain their explicit restart semantics.
+        // Current snapshotted member state is the bounded dedup key: no group-wide success cache and
+        // no history that can outlive a task ending, a replacement or a failed member becoming eligible.
+        if (item.Data.Value != -1) return false;
+        return order switch
+        {
+            DroneOrder.Engage => row.Task == 1 && row.Target == item.Data.Token,
+            DroneOrder.ReturnAndOrbit => row.Task == 3,
+            _ => false,
+        };
+    }
+
+    private void OrderResult(in ScheduledEvent item, DroneDefinition drone, DroneOrder order,
+        EntityId target, EveReason reason, ModuleContext context)
+    {
+        // Validation precedes deduplication; unchanged tasks never turn invalid requests into success.
+        var task = order is DroneOrder.Engage or DroneOrder.ReturnAndOrbit;
+        var entity = item.Data.Entity;
+        var owner = definition.Ship(drone.Owner);
+        ProjectionFacts.Command(definition, context, item, task ? entity : owner,
+            task ? target : entity, definition.Module(drone.Weapon), reason == EveReason.None, reason);
     }
 
     private EveReason OrderFailure(DroneDefinition drone, DroneRow row,

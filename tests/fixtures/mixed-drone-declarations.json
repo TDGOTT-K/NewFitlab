@@ -1,0 +1,7 @@
+{
+  "setup": "setup.place('b',[6000,0,0],[0,0,0]);setup.place('c',[6500,0,0],[0,0,0]);setup.lock('a','b');setup.lock('a','c');",
+  "engage": "if(t>=2&&(REPEATED||t===2))check(g.engage('b')===OK,'engage');if(t===19)check(g.members[0].target==='b','persistent engage');",
+  "orbit": "if(t===2)g.engage('b');if(t>=8&&(REPEATED||t===8))check(g.returnAndOrbit()===OK,'orbit');if(t===19)check(g.members[0].target===null,'replaced engage');",
+  "replacement": "if(t>=2&&t<8&&(REPEATED||t===2))g.engage('b');if(t>=8&&t<12&&(REPEATED||t===8))g.engage('c');if(t>=12&&t<15&&(REPEATED||t===12))g.returnAndOrbit();if(t>=15&&t<18&&(REPEATED||t===15))g.engage('b');if(t===18)g.returnToBay();if(t===9)check(g.members[0].target==='c','target replacement');if(t===13)check(g.members[0].target===null,'orbit replacement');if(t===16)check(g.members[0].target==='b','engage replacement');if(t===19)check(g.members[0].status==='returning','bay replacement');",
+  "partial": "if(t===2||t===14||t>2&&REPEATED&&t!==5)g.engage('b');if(t===5){s.unlockTarget('b');check(g.engage('b')===OK,'admit before unlock executes');}if(t===6){check(g.engage('b')===ERR_TARGET_NOT_LOCKED,'local owner lock rejection');s.lockTarget('b');}if(t===7)check(Memory.lateOwner,'execution validation precedes member dedup');if(t===8)check(g.engage('hidden')===ERR_INVALID_TARGET,'invalid target');if(t===19)check(g.members[0].target==='b','rejected declarations retain task');"
+}
