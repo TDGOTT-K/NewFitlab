@@ -26,12 +26,12 @@ public static partial class StaticEffectCoverage {
         if (effect.EffectId is 6732 or 6753 or 6672 or 6481 or 6482)
             return AttributedCoverage(effect.EffectId, out reason);
         reason = detail; if (effect.EffectId == 6719) return PanicStaticCoverage(out reason);
-        if (category is EffectCoverageCategory.Generic or EffectCoverageCategory.Handler)
-            return EffectCoverageStatus.Implemented;
-        if (category == EffectCoverageCategory.Marker && effect.EffectId == 132) // skillLevel substitution
+        if (category is EffectCoverageCategory.Generic or EffectCoverageCategory.Handler
+            || category == EffectCoverageCategory.Marker && effect.EffectId == 132) // skillLevel substitution
             return EffectCoverageStatus.Implemented;
         if (category == EffectCoverageCategory.Marker) return EffectCoverageStatus.NoStaticAttributeEffect;
         if (category == EffectCoverageCategory.Gap) return EffectCoverageStatus.Unimplemented;
+        if (effect.EffectId is 4491 or 4492) return GallenteMinmatarSourceCoverage(effect.EffectId, out reason);
         if (effect.EffectId == 6427) // #188: 11 audited bearers; published/script captures; independent bonuses.
         {
             reason = "SDE 3503375 remoteSensorBoostFalloff binds fitted source 6/73/54/2044; "
