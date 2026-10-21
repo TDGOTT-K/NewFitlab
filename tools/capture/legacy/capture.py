@@ -19,6 +19,7 @@ import tempfile
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import holds
+import legacy_cache
 spec = importlib.util.spec_from_file_location("legacy_modes", Path(__file__).with_name("modes.py"))
 modes = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(modes)
@@ -152,10 +153,7 @@ def capture(case_path, args, cli, dotnet, env, work, generator, source_tables):
             previous = args.reuse_capture / case["id"]
             cached = previous / output.name
             if cached.is_file():
-                if (previous / "source.eft").read_text(encoding="utf-8") != case["eft"]:
-                    raise ValueError("CACHE_INPUT: EFT differs from the previous capture")
-                if name in ("sde-fit", "sde-warp-time") and read(previous / "fit-all5.json") != read(fit_path):
-                    raise ValueError("CACHE_INPUT: native fit differs from the previous capture")
+                legacy_cache.validate_inputs(previous, directory, case["eft"], name, options, read)
                 value = read(cached)
                 save(output, value)
                 return value
