@@ -46,6 +46,7 @@ public static class EffectCoverage
             return Verdict(EffectCoverageCategory.Handler, effect.EffectId == 4928
                 ? "initial static armor resistances only; runtime adaptation is not implemented"
                 : effect.EffectId == 6753 ? TitanPhenomena.CoverageReason
+                : effect.EffectId == Panic.EffectId ? Panic.CoverageReason
                 : effect.EffectId == EntosisLink.EffectId ? EntosisLink.CoverageReason
                 : effect.EffectId == InterdictionField.EffectId ? InterdictionField.CoverageReason
                 : effect.EffectId == 17
@@ -121,13 +122,6 @@ public static class EffectCoverage
             + "source amount97 remains independent; recipient/runtime behavior is unimplemented",
         6478 or 6479 or 6481 or 6482 or 6513 or 6714
             => "area electronic warfare is applied to combat targets at runtime",
-        // SDE 3503375 type 42522 describes PANIC bonuses on the source hull and fleet recipients.
-        // #675: source-hull static reception is unresolved, not established as runtime-only or a no-op.
-        // Independent skill effects 208/6807 already calculate module duration attributes.
-        6719 => "PANIC static own-hull shield/motion reception is unimplemented; "
-            + "active reference rejections do not establish absent bonuses; "
-            + "external recipients, invulnerability and activation gameplay remain unimplemented runtime; "
-            + "module duration bonuses are calculated by independent generic skill effects 208/6807",
         // Pyfa Effect6732 emits already-calculated source values; legacy requires runtime receivers.
         // Loaded-charge/skill/hull source bonuses are generic effects 6737/6776/5572, not this effect.
         6732 => "armor command burst applies bonuses to recipients; receiver application is not implemented; "

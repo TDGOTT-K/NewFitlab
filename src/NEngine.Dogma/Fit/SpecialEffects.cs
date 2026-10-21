@@ -29,6 +29,7 @@ public static class SpecialEffects
         [12916] = BreacherPodDamageControl,
         [4928] = ReactiveArmorInitial,
         [6753] = TitanPhenomena.SelfReception,
+        [Panic.EffectId] = Panic.SelfReception,
         [EntosisLink.EffectId] = EntosisLink.Apply,
         [InterdictionField.EffectId] = InterdictionField.Apply,
         [17] = MiningDroneYield,

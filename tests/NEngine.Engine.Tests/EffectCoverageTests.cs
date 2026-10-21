@@ -57,37 +57,6 @@ public sealed class EffectCoverageTests
     }
 
     [Fact]
-    public void PanicRetainsUnsupportedOwnHullReceptionAndIndependentSourceEffects()
-    {
-        var effect = Shared.Data.Effect(6719);
-        Assert.Equal((EffectCategory.Active, 6, 2788, 54),
-            (effect.Category, effect.DischargeAttributeId, effect.DurationAttributeId, effect.RangeAttributeId));
-        Assert.True(Shared.Data.Modifiers(effect).IsEmpty);
-        var bearers = Shared.Data.Types.ToArray().Where(t => Shared.Data.TypeEffects(t).ToArray()
-            .Any(e => e.EffectId == 6719)).ToArray();
-        var source = Assert.Single(bearers);
-        Assert.Equal((42522, 7, 588, true), (source.TypeId, source.CategoryId, source.GroupId, source.Published));
-        Assert.Equal(new[] { (12, false), (16, false), (6719, true) },
-            Shared.Data.TypeEffects(source).ToArray().Select(e => (e.EffectId, e.IsDefault)));
-        var entry = Assert.Single(EffectCoverage.Generate(Shared.Data), e => e.EffectId == 6719);
-        Assert.Equal((EffectCoverageCategory.Runtime, EffectCoverageStatus.Unimplemented),
-            (entry.Category, entry.Status));
-        Assert.Equal(new[] { 42522 }, entry.TypeIds);
-        Assert.Contains("static own-hull shield/motion reception", entry.Reason);
-        Assert.Contains("IMPERATIVE_EFFECT_ADAPTER_MISSING", entry.Reason);
-        Assert.Contains("native assume_self_reception selects only 6753 or group1770 effects6732..6736", entry.Reason);
-        Assert.Contains("type42522/default6719 has no applicable receiver dispatch there", entry.Reason);
-        Assert.Contains("ARCHITECTURE12.1(5) does not establish no-static", entry.Reason);
-        Assert.Contains("DummyEffect/type=None", entry.Reason);
-        Assert.Contains("ARCHITECTURE12.1(6) requires research", entry.Reason);
-        Assert.Contains("inactive controls do not certify", entry.Reason);
-        Assert.False(SpecialEffects.Handlers.ContainsKey(6719));
-        foreach (var skillEffect in new[] { 208, 6807 })
-            Assert.Equal(EffectCoverageCategory.Generic,
-                EffectCoverage.Classify(Shared.Data, Shared.Data.Effect(skillEffect), out _));
-    }
-
-    [Fact]
     public void TrackingDisruptorRetainsPublishedAndUnpublishedBearersWithoutExpandingRuntime()
     {
         var effect = Shared.Data.Effect(6424);
@@ -232,7 +201,7 @@ public sealed class EffectCoverageTests
     [InlineData(6201, EffectCoverageCategory.Runtime)] // Reaper firing and timed self restrictions unimplemented
     [InlineData(6848, EffectCoverageCategory.Runtime)] // target modifiers and EffectStopper
     [InlineData(4928, EffectCoverageCategory.Handler)] // initial static armor only; no runtime adaptation
-    [InlineData(6719, EffectCoverageCategory.Runtime)] // PANIC source/recipient gameplay unimplemented
+    [InlineData(6719, EffectCoverageCategory.Handler)] // Static own hull only; runtime remains unimplemented.
     [InlineData(6732, EffectCoverageCategory.Runtime)] // recipient application unimplemented; source values generic
     [InlineData(6733, EffectCoverageCategory.Runtime)] // shield receivers; source modifiers are generic
     [InlineData(6734, EffectCoverageCategory.Runtime)] // skirmish receivers; source modifiers are generic
