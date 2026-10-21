@@ -73,8 +73,8 @@ internal sealed partial class RepairModule
             context.Emit((int)EveEvent.RepairCancelled, ship, target, entity, 0, row.PendingCause, (int)failure);
             return;
         }
-        var amount = module.Kind == ModuleKind.RemoteRepair
-            ? fitted.Attribute(ship, module.RepairAmountSlot) * fitted.AssistanceImpedance(target) : row.PendingAmount;
+        var amount = row.PendingAmount * (module.Kind == ModuleKind.RemoteRepair
+            ? fitted.AssistanceImpedance(target) : 1);
         defenseCommands.Repair(ship, target, entity, row.PendingCause, module.RepairLayer, amount);
     }
 

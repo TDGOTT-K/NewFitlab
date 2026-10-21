@@ -8,7 +8,13 @@ using NEngine.Host;
 // Adapter links the unchanged frozen assembly; seeds initial state and submits explicit scenario intents.
 var request = Wire.Read<EveBattleRequest>(args[1]);
 var store = new SdeStore(args[0]);
-var world = WorldFactory.Create(EveBattleAssembler.Create(store, request).Scenario);
+WorldState world;
+try { world = WorldFactory.Create(EveBattleAssembler.Create(store, request).Scenario); }
+catch (EngineException error)
+{
+    Console.Error.WriteLine(JsonSerializer.Serialize(new { error.Code, error.Details, error.Issues }));
+    throw;
+}
 using var seed = JsonDocument.Parse(File.ReadAllText(args[2]));
 var setup = seed.RootElement;
 if (setup.TryGetProperty("cycleLockProbe", out _)) { CycleLockCapture.Run(world, setup); return; }
@@ -18,7 +24,7 @@ if (setup.TryGetProperty("warpTravelAudit", out var audit) && audit.GetBoolean()
     Console.WriteLine(WarpTravelCapture.Run(world, setup));
     return;
 }
-if (version == 20)
+if (version is 20 or 21)
 {
     Console.WriteLine(HeatCapture.Run(world, request, setup));
     return;

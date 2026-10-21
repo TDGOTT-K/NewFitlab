@@ -102,6 +102,7 @@ public enum EveReason
     DroneTaskChanged,
     WarpTooShort,
     ModuleBurnedOut,
+    ModuleOffline,
 }
 
 /// <summary>Cold-path text for outputs and differential projections. Never compare these strings in rules.</summary>
@@ -155,6 +156,7 @@ public static class EveReasonText
         EveReason.DroneTaskChanged => "DRONE_TASK_CHANGED",
         EveReason.WarpTooShort => "WARP_LOCAL_DISTANCE_TOO_SHORT",
         EveReason.ModuleBurnedOut => "MODULE_BURNED_OUT",
+        EveReason.ModuleOffline => "MODULE_OFFLINE",
         _ => throw new System.ArgumentOutOfRangeException(nameof(reason)),
     };
 }

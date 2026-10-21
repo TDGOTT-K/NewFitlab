@@ -163,10 +163,13 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation, IVisi
         {
             if (input.Enabled is not { } enabled) return Reject(record, "INVALID_ARGS");
             if (!thermal.CanOverload(entity)) return Reject(record, "UNSUPPORTED_MECHANISM");
+            if (input.TimeUs is null && !module.Online) return Reject(record, "MODULE_OFFLINE");
             if (input.TimeUs is null && thermal.Burned(entity)) return Reject(record, "MODULE_BURNED_OUT");
             return [new(time, EvePhases.Id(EvePhase.PreDecisionReload), record.CommandSeq,
                 EveModules.Id(EveModule.Fitted), 94, entity, enabled ? 1 : 0, -1)];
         }
+        if (input.Action == "activate" && input.TimeUs is null && !module.Online)
+            return Reject(record, "MODULE_OFFLINE");
         if (input.Action == "activate" && input.TimeUs is null && thermal.Burned(entity))
             return Reject(record, "MODULE_BURNED_OUT");
         var weapon = module.Kind is ModuleKind.Turret or ModuleKind.Missile;
