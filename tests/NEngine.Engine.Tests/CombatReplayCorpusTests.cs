@@ -135,6 +135,51 @@ public sealed class CombatReplayCorpusTests
             Assert.NotEmpty(reason);
             Assert.Contains("| `" + id + "` | 辅助：", accounting);
         }
+        foreach (var (id, reason) in ReplayCorpus.UnsupportedSources)
+        {
+            Assert.NotEmpty(reason);
+            Assert.Contains("| `" + id + "` | 未支持：", accounting);
+        }
+    }
+
+    public static TheoryData<string> GeneratedBurnouts => new(ReplayCorpus.GeneratedSourceCases.Keys);
+
+    [Theory, MemberData(nameof(GeneratedBurnouts))]
+    public void Each_generated_burnout_requires_its_own_unique_fixture_and_authored_source(string id)
+    {
+        var sources = ReplayCorpus.SourceIds(Root);
+        var fixtures = ReplayCorpus.FixtureIds(Root);
+        var authored = ReplayCorpus.GeneratedSourceCases[id];
+        ReplayCorpus.ValidateAccounting(sources, fixtures);
+        Assert.DoesNotContain(id, sources); Assert.Contains(authored, sources); Assert.Contains(id, fixtures);
+        Assert.Throws<InvalidDataException>(() => ReplayCorpus.ValidateAccounting(sources,
+            fixtures.Where(f => f != id)));
+        Assert.Throws<InvalidDataException>(() => ReplayCorpus.ValidateAccounting(sources, fixtures.Append(id)));
+        Assert.Throws<InvalidDataException>(() => ReplayCorpus.ValidateAccounting(
+            sources.Where(s => s != authored), fixtures));
+        Assert.Throws<InvalidDataException>(() => ReplayCorpus.ValidateAccounting(sources.Append(id), fixtures));
+    }
+
+    [Fact]
+    public void Thermal_authored_generated_and_unsupported_inputs_are_accounted_without_public_credit()
+    {
+        using var authored = JsonDocument.Parse(File.ReadAllText(Path.Combine(Root,
+            "tools/capture/combat/source_heat_scenarios.json")));
+        var sources = ReplayCorpus.SourceIds(Root); var fixtures = ReplayCorpus.FixtureIds(Root);
+        const string injector = "combat-heat-source-injector";
+        var passive = new[] { "combat-heat-passive-absolute", "combat-heat-passive-clamp" };
+        var generated = ReplayCorpus.GeneratedSourceCases;
+        Assert.Equal(14, generated.Count);
+        Assert.Equal(generated.Values.Concat(passive).Append(injector).Order(),
+            authored.RootElement.EnumerateArray().Select(s => s.GetProperty("id").GetString()).Order());
+        var controls = generated.Keys.Concat(generated.Values).Concat(passive).ToArray();
+        Assert.Equal(30, controls.Length);
+        Assert.All(controls, id => Assert.Contains("Offline", ReplayCorpus.SeparateCases[id]));
+        Assert.DoesNotContain(injector, fixtures); Assert.DoesNotContain(injector, ReplayCorpus.Faithful);
+        Assert.DoesNotContain(injector, ReplayCorpus.SeparateCases.Keys);
+        Assert.Throws<InvalidDataException>(() => ReplayCorpus.ValidateAccounting(sources, fixtures.Append(injector)));
+        Assert.Throws<InvalidDataException>(() => ReplayCorpus.ValidateAccounting(
+            sources.Where(s => s != injector), fixtures));
     }
 
     [Theory]

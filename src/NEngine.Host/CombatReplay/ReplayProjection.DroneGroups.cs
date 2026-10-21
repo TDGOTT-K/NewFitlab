@@ -26,7 +26,8 @@ internal sealed partial class ReplayProjection
             var target = targets.Length == 1 ? targets[0] : null;
             var statuses = members.Select(m => m.Status).Distinct().ToArray();
             var status = statuses.Length == 1 ? statuses[0] : "mixed";
-            var order = status == "returning" ? "returnToBay" : target is not null ? "engage"
+            var order = group.All(d => api.Read(runtime.Definition.Drone(d)).Task == 3) ? "returnAndOrbit"
+                : status == "returning" ? "returnToBay" : target is not null ? "engage"
                 : status == "deployed" && group.All(d => api.Read(runtime.Definition.Drone(d)).Task == 0)
                     ? "launch" : null;
             if (target is not null) status = "engaging";

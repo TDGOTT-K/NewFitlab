@@ -1,4 +1,5 @@
 using NEngine.Rules.Eve.Combat;
+using NEngine.Rules.Eve.Combat.Fitted;
 using NEngine.Rules.Eve.Combat.Station;
 
 namespace NEngine.Rules.Eve.Combat.Admission;
@@ -47,6 +48,8 @@ public static partial class CombatAdmission
                 foreach (var item in fit.Items)
                     if (item.Path == (fitted[i].FitPath ?? fitted[i].Id) && item.Kind == Dogma.Fit.ItemKind.Module)
                     {
+                        module = module with { Online = item.State != Dogma.Fit.ModuleState.Offline,
+                            LiveSource = LiveSourceAdmission.Build(fit, item, module.Kind) };
                         if (fittedDefinition!.Thermal is { } thermal)
                             for (var t = 0; t < thermal.Members.Length; t++)
                                 if (thermal.Members[t].Item == item.Index) module = module with { ThermalMember = t };

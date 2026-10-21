@@ -63,9 +63,9 @@ internal sealed class DampModule(CombatDefinition definition) : ISimulationModul
         var control = rows.Read(entity);
         if (item.Data.Code != ReplayControls.Death
             && ReplayControls.Command(definition, context, item,
-            control.Active, ModuleCycle.Due(control.ReadyAtUs, control.RetryAtUs), out var active))
+            control.Active, control.ReadyAtUs, out var active))
         {
-            rows.Write(entity, control with { Active = active,
+            rows.Write(entity, control with { Active = active, RetryAtUs = -1,
                 ReadyAtUs = ReplayControls.StartedAt(control.ReadyAtUs, active, context.TimeUs) });
             return;
         }
@@ -114,7 +114,8 @@ internal sealed class DampModule(CombatDefinition definition) : ISimulationModul
         payments.Spend(source, entity, module.CapacitorCost);
         var activation = context.Emit((int)EveEvent.Activated, source, target, entity, module.CapacitorCost);
         var ready = checked(now + module.CycleUs);
-        attributes.SetEffect(entity, module.Damp!.RangePercent, module.Damp.ScanPercent);
+        attributes.SetEffect(entity, fitted.Source(entity, 309, module.Damp!.RangePercent),
+            fitted.Source(entity, 566, module.Damp.ScanPercent));
         rows.Write(entity, new(true, ready, -1, row.Activations + 1, now, ready, true));
         for (var channel = 0; channel < 2; channel++)
         {

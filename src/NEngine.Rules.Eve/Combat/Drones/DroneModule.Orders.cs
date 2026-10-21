@@ -17,11 +17,18 @@ internal sealed partial class DroneModule
         var body = space.Read(entity);
         if (row.Status is DroneStatus.Deployed or DroneStatus.Returning or DroneStatus.Abandoned)
             body = DroneMotion.Sample(row.Motion, drone.Parameters, context.TimeUs);
-        row = row with { AnchorUs = context.TimeUs };
         var order = item.Data.Code == 3 ? DroneOrder.ReturnToBay : (DroneOrder)item.Data.Code;
         var target = order == DroneOrder.Engage && item.Data.Token >= 0
             ? definition.Ship((int)item.Data.Token) : EntityId.None;
         var reason = OrderFailure(drone, row, order, target, body);
+        if (reason == EveReason.None && PersistentTaskMatches(item, row, order))
+        {
+            // Mixed groups still report every member's outcome. Only this accepted member is unchanged:
+            // do not clear its pending lock, replace its task or run a fresh command guidance sample.
+            OrderResult(item, drone, order, target, reason, context);
+            return;
+        }
+        row = row with { AnchorUs = context.TimeUs };
         if (reason == EveReason.None)
         {
             if (order == DroneOrder.Launch)
@@ -37,6 +44,8 @@ internal sealed partial class DroneModule
             {
                 row = EndTask(entity, row, context) with { Target = (int)item.Data.Token, Task = 1 };
             }
+            else if (order == DroneOrder.ReturnAndOrbit)
+                row = EndTask(entity, row, context) with { Task = 3 };
             else if (row.Status != DroneStatus.Returning)
             {
                 row = EndTask(entity, row, context) with { Status = DroneStatus.Returning, Task = 0 };
@@ -44,11 +53,36 @@ internal sealed partial class DroneModule
             }
         }
         rows.Write(entity, row);
-        ProjectionFacts.Command(definition, context, item, order == DroneOrder.Engage ? entity : owner,
-            order == DroneOrder.Engage ? target : entity, definition.Module(drone.Weapon),
-            reason == EveReason.None, reason);
+        var task = order is DroneOrder.Engage or DroneOrder.ReturnAndOrbit;
+        OrderResult(item, drone, order, target, reason, context);
         // The command changes guidance at this boundary, not at the next guidance sample.
-        GuideRuntime(entity, context, false, body, reason == EveReason.None && order == DroneOrder.Engage);
+        GuideRuntime(entity, context, false, body, reason == EveReason.None && task);
+    }
+
+    private static bool PersistentTaskMatches(in ScheduledEvent item, DroneRow row, DroneOrder order)
+    {
+        // The existing -1 command tag identifies public persistent declarations, including recorded replay.
+        // Captured native member commands (tag 0) retain their explicit restart semantics.
+        // Current snapshotted member state is the bounded dedup key: no group-wide success cache and
+        // no history that can outlive a task ending, a replacement or a failed member becoming eligible.
+        if (item.Data.Value != -1) return false;
+        return order switch
+        {
+            DroneOrder.Engage => row.Task == 1 && row.Target == item.Data.Token,
+            DroneOrder.ReturnAndOrbit => row.Task == 3,
+            _ => false,
+        };
+    }
+
+    private void OrderResult(in ScheduledEvent item, DroneDefinition drone, DroneOrder order,
+        EntityId target, EveReason reason, ModuleContext context)
+    {
+        // Validation precedes deduplication; unchanged tasks never turn invalid requests into success.
+        var task = order is DroneOrder.Engage or DroneOrder.ReturnAndOrbit;
+        var entity = item.Data.Entity;
+        var owner = definition.Ship(drone.Owner);
+        ProjectionFacts.Command(definition, context, item, task ? entity : owner,
+            task ? target : entity, definition.Module(drone.Weapon), reason == EveReason.None, reason);
     }
 
     private EveReason OrderFailure(DroneDefinition drone, DroneRow row,
@@ -81,6 +115,7 @@ internal sealed partial class DroneModule
         var owner = definition.Ship(drone.Owner);
         if ((space.Read(owner).Position - body.Position).Length() > drone.Parameters.ControlRange)
             return EveReason.DroneControlRange;
+        if (order == DroneOrder.ReturnAndOrbit) return EveReason.None;
         if (target == EntityId.None || !defense.InSpace(target)) return EveReason.TargetUnavailable;
         if (!targeting.Contains(owner, target)) return EveReason.DroneOwnerLockRequired;
         return space.Distance(owner, target) > drone.Parameters.ControlRange
@@ -114,6 +149,11 @@ internal sealed partial class DroneModule
         if (row.Status == DroneStatus.Destroyed) return;
         if (entity == dead || definition.Ship(drone.Owner) == dead)
         {
+            if (!destroyed && definition.Ship(drone.Owner) == dead && row.Task == 3)
+            {
+                OrbitOwnerUnavailable(entity, drone, row, context);
+                return;
+            }
             // Leaving space is not death: carried in-bay identities/resources survive the trip.
             if (!destroyed) return;
             var carried = entity != dead && row.Status == DroneStatus.InBay;
@@ -147,5 +187,14 @@ internal sealed partial class DroneModule
             rows.Write(entity, DroneMotion.Reconcile(row, body, context.TimeUs));
             kinematics.SetKinematics(entity, body);
         }
+    }
+
+    private void OrbitOwnerUnavailable(EntityId entity, DroneDefinition drone, DroneRow row,
+        ModuleContext context)
+    {
+        var body = DroneMotion.Sample(row.Motion, drone.Parameters, context.TimeUs);
+        row = EndTask(entity, row, context) with { Task = 2 };
+        rows.Write(entity, DroneMotion.Reconcile(row, body, context.TimeUs));
+        kinematics.SetKinematics(entity, body);
     }
 }

@@ -2,6 +2,7 @@ using NEngine.Kernel.Runtime;
 
 namespace NEngine.Rules.Eve.Combat.Drones;
 
+// Task: 0 idle, 1 engage, 2 ended, 3 return-and-orbit (active native ReturnDrone, still deployed).
 // AnchorUs is the last guidance/command sample; runtime Motion retains the last changed motion interval.
 public readonly record struct DroneRow(DroneStatus Status, Vec3 DesiredVelocity, long AnchorUs,
     long ReadyAtUs, long Activations, int Target = -1, int Task = 0, bool Active = false,

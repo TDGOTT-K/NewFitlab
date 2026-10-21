@@ -40,15 +40,17 @@ internal sealed partial class DroneModule
             Lifecycle(entity, drone, row.Status, body, context);
         }
         if (row.Status == DroneStatus.InBay) body = new(owner.Position, Vec3.Zero);
-        if (row.Task == 1 && (!defense.InSpace(definition.Ship(row.Target))
-            || (owner.Position - body.Position).Length() > p.ControlRange))
+        if (row.Task == 1 && !defense.InSpace(definition.Ship(row.Target))
+            || row.Task is 1 or 3 && (!defense.InSpace(definition.Ship(drone.Owner))
+                || (owner.Position - body.Position).Length() > p.ControlRange))
             row = EndTask(entity, row, context);
         if (row.Status == DroneStatus.Deployed && now == 0)
             Lifecycle(entity, drone, row.Status, body, context);
-        if (row.Status == DroneStatus.Returning || row.Status == DroneStatus.Deployed && row.Task == 1)
+        if (row.Status == DroneStatus.Returning || row.Status == DroneStatus.Deployed && row.Task is 1 or 3)
         {
             var returning = row.Status == DroneStatus.Returning;
-            var target = returning ? owner : space.Read(definition.Ship(row.Target));
+            var orbit = row.Task == 3;
+            var target = returning || orbit ? owner : space.Read(definition.Ship(row.Target));
             ref readonly var weapon = ref definition.Modules[drone.Weapon];
             var distance = (target.Position - body.Position).Length();
             // An accepted engage clears navigation before the frozen capability reconciliation. Its first
@@ -60,10 +62,20 @@ internal sealed partial class DroneModule
             var direction = distance < 1e-9 ? new Vec3(1, 0, 0)
                 : (body.Position - target.Position) * (1 / distance);
             var desired = target.Velocity - direction * (error / Math.Max(1, 2 * p.Mass * p.Inertia / 1_000_000));
+            if (orbit)
+            {
+                var offset = body.Position - owner.Position;
+                var planar = new Vec3(offset.X, offset.Y, 0);
+                var radius = planar.Length();
+                var radial = radius < 1e-9 ? new Vec3(0, 1, 0) : planar * (1 / radius);
+                var horizon = Math.Max(1, 2 * p.Mass * p.Inertia / 1_000_000);
+                desired = owner.Velocity + Vec3.Cross(new(0, 0, 1), radial) * speed
+                    - radial * ((radius - p.DockRange) / horizon) - new Vec3(0, 0, offset.Z / horizon);
+            }
             var magnitude = desired.Length();
             if (magnitude > speed) desired *= speed / magnitude;
             row = row with { DesiredVelocity = desired };
-            if (!returning)
+            if (!returning && !orbit)
             {
                 if (row.LockDueUs == 0 && distance <= DroneLifecyclePolicy.AcquisitionRange)
                 {

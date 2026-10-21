@@ -2,6 +2,7 @@ using NEngine.Kernel.Runtime;
 using NEngine.Rules.Eve.Combat.Defense;
 using NEngine.Rules.Eve.Combat.Space;
 using NEngine.Rules.Eve.Combat.Turrets;
+using NEngine.Rules.Eve.Combat.Fitted;
 
 namespace NEngine.Rules.Eve.Combat.Missiles;
 
@@ -34,11 +35,14 @@ internal sealed class MissileModule(CombatDefinition definition) : ISimulationMo
     private TurretApi launchers = null!;
     private DefenseCommands damage = null!;
     private WarpTravelApi? warp;
+    private FittedApi fitted = null!;
+    private TableWriter<MissilePayload>? payloads;
 
     public void Initialize(ModuleContext context)
     {
         flights = context.CreateTable(new MissileCodec());
         observations = context.CreateTable(new MissileObservationCodec());
+        if (definition.LiveControls) payloads = context.CreateTable(new MissilePayloadCodec());
         context.Publish(new MissileApi(observations.View));
     }
 
@@ -47,6 +51,7 @@ internal sealed class MissileModule(CombatDefinition definition) : ISimulationMo
         space = context.Api<SpaceApi>(EveModules.Id(EveModule.Space));
         launchers = context.Api<TurretApi>(EveModules.Id(EveModule.Turrets));
         damage = DefenseCommands.Bind(context);
+        fitted = context.Api<FittedApi>(EveModules.Id(EveModule.Fitted));
         if (definition.LiveControls) warp = context.Api<WarpTravelApi>(EveModules.Id(EveModule.Space));
     }
 
@@ -57,8 +62,10 @@ internal sealed class MissileModule(CombatDefinition definition) : ISimulationMo
         var ordinal = launchers.Read(c.Subject).Activations;
         var sample = (module.TargetSamples is null ? module.HitSample!
             : module.TargetSamples[definition.ShipOrdinal(c.Target)]).Sample(ordinal);
-        var lifetime = MissileMath.LifetimeUs(module.Missile!.FlightSeconds, sample);
+        var payload = definition.LiveControls ? fitted.Missile(c.Subject) : MissilePayload.Admitted(module);
+        var lifetime = MissileMath.LifetimeUs(payload.FlightSeconds, sample);
         var projectile = context.CreateEntity();
+        payloads?.Write(projectile, payload);
         var position = space.Read(c.Source).Position;
         flights.Write(projectile, new(c.Subject, c.Target, position, context.TimeUs,
             checked(context.TimeUs + lifetime), ordinal, c.Token));
@@ -79,7 +86,7 @@ internal sealed class MissileModule(CombatDefinition definition) : ISimulationMo
             ProjectionFacts.Position(context, c.Source, c.Target, projectile, spawn,
                 direction == Vec3.Zero ? new(1, 0, 0) : direction * (1 / direction.Length()), 5);
         }
-        if (lifetime == 0 || space.Distance(c.Source, c.Target) <= definition.Body(c.Target.Index).SignatureRadius)
+        if (lifetime == 0 || space.Distance(c.Source, c.Target) <= Signature(c.Target))
             Resolve(projectile, context);
         else Schedule(projectile, context, context.TimeUs + 1_000_000);
     }
@@ -99,7 +106,7 @@ internal sealed class MissileModule(CombatDefinition definition) : ISimulationMo
             return;
         }
         ref readonly var module = ref definition.ModuleOf(flight.Weapon);
-        var p = module.Missile!;
+        var p = payloads is null ? MissilePayload.Admitted(module) : payloads.Read(projectile);
         var age = (context.TimeUs - flight.LaunchUs) / 1_000_000d;
         var step = MissileMath.Distance(p, age) - MissileMath.Distance(p, Math.Max(0, age - 1));
         var victim = space.Read(flight.Target);
@@ -122,12 +129,12 @@ internal sealed class MissileModule(CombatDefinition definition) : ISimulationMo
             ProjectionFacts.Position(context, source, flight.Target, projectile, advanced, heading, 5);
         }
         // Contact is signature radius per user decision; no Kernel collision rule exists.
-        if (distance - travel <= definition.Body(flight.Target.Index).SignatureRadius)
+        if (distance - travel <= Signature(flight.Target))
         {
-            var signature = definition.Body(flight.Target.Index).SignatureRadius;
+            var signature = Signature(flight.Target);
             var speed = victim.Velocity.Length();
             var factor = MissileMath.Application(p, signature, speed);
-            var applied = module.Damage * factor;
+            var applied = p.Damage * factor;
             observations.Write(flight.Weapon, observed with
             {
                 Signature = signature, TargetSpeed = speed, Factor = factor, Damage = applied,
@@ -142,7 +149,7 @@ internal sealed class MissileModule(CombatDefinition definition) : ISimulationMo
                 ProjectionFacts.Position(context, source, flight.Target, projectile, impacted, position, 2);
                 context.Emit((int)ProjectionFact.ProjectileRemoved, source, flight.Target, projectile, 1, impacted);
             }
-            damage.Damage(source, flight.Target, flight.Weapon, flight.Cause, applied, module.Profile);
+            damage.Damage(source, flight.Target, flight.Weapon, flight.Cause, applied, p.Profile);
             context.DestroyEntity(projectile);
         }
         else if (context.TimeUs >= flight.ExpiresUs)
@@ -172,6 +179,9 @@ internal sealed class MissileModule(CombatDefinition definition) : ISimulationMo
         }
         context.DestroyEntity(projectile);
     }
+
+    private double Signature(EntityId target) => definition.LiveControls
+        ? fitted.Signature(target) : definition.Body(target.Index).SignatureRadius;
 
     private static void Schedule(EntityId projectile, ModuleContext context, long time) =>
         context.Schedule(new(time, EvePhases.Id(EvePhase.PreDecisionReload), projectile.Index,

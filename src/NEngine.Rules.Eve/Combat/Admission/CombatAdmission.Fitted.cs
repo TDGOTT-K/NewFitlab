@@ -33,6 +33,7 @@ public static partial class CombatAdmission
             AssistanceImpedanceSlot = Slot(2116),
             WarpBaseSpeedSlot = Slot(1281), WarpMultiplierSlot = Slot(600), WarpCostSlot = Slot(153),
             InitialGuards = guards,
+            Hull = fit.RuntimeStates ? LiveHullAdmission.Build(fit) : null,
             Thermal = fit.RuntimeStates
                 ? ThermalAdmission.Build(fit, ship.Id, seed, ship.InitialModuleHitpoints,
                     ship.ThermalIdentities) : null,

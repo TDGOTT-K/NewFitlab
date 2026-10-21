@@ -63,9 +63,35 @@ internal static class ReplayCorpus
         "combat-warp-disruption", "combat-stasis-web", "combat-target-painter",
     ];
 
-    // Individually accounted beyond R1; none increases its 17 faithful / 13 excluded totals.
-    internal static IReadOnlyDictionary<string, string> SeparateCases { get; } =
+    // The collector derives exactly these fourteen burnout configurations from authored source rows.
+    private static IReadOnlyList<string> ThermalSources { get; } =
+    [
+        "combat-heat-source-missile", "combat-heat-source-local-armor", "combat-heat-source-local-shield",
+        "combat-heat-source-remote-armor", "combat-heat-source-remote-shield", "combat-heat-source-neut",
+        "combat-heat-source-nos", "combat-heat-source-transfer", "combat-heat-source-ecm",
+        "combat-heat-source-damp", "combat-heat-source-disrupt", "combat-heat-source-warp",
+        "combat-heat-source-web", "combat-heat-source-painter",
+    ];
+
+    // Unlike fixture-less DerivedCases, every generated source configuration requires its own fixture.
+    internal static IReadOnlyDictionary<string, string> GeneratedSourceCases { get; } =
+        ThermalSources.ToDictionary(id => id + "-burnout", id => id, StringComparer.Ordinal);
+
+    internal static IReadOnlyDictionary<string, string> UnsupportedSources { get; } =
         new Dictionary<string, string>(StringComparer.Ordinal)
+        {
+            ["combat-heat-source-injector"] =
+                "Source input only: unchanged native overload enrollment is unsupported (#725); no pass credit.",
+        };
+
+    // Individually accounted beyond R1; none increases its 17 faithful / 13 excluded totals.
+    internal static IReadOnlyDictionary<string, string> SeparateCases { get; } = SeparateCaseAccounting();
+
+    private static IReadOnlyDictionary<string, string> SeparateCaseAccounting()
+    {
+        const string thermal = "Offline native numerical comparison and Simulation snapshot/event replay:"
+            + " SourceThermalTests; no faithful public durability/random identity coverage claimed.";
+        var cases = new Dictionary<string, string>(StringComparer.Ordinal)
         {
             ["combat-ammo-reload"] = "C9, not original C1-C8; ReloadCombatTests covers finite ammunition reload.",
             ["combat-station-resupply"] = "C9 #340 owner-rule fixture, not a captured C1-C8 source.",
@@ -87,6 +113,12 @@ internal static class ReplayCorpus
             ["combat-drone-carrier-deployed"] = "Separate carrier-loss capture and public replay: CarrierLossTests.",
             ["combat-drone-carrier-returning"] = "Separate returning carrier-loss capture/replay: CarrierLossTests.",
             ["combat-drone-carrier-acquiring"] = "Separate pending-lock carrier-loss capture/replay: CarrierLossTests.",
+            ["combat-drone-orbit-journey"] = "Separate native trajectory and public replay: RuntimeDroneTests.",
+            ["combat-drone-orbit-bay"] = "Separate native bay/orbit end-state control: RuntimeDroneTests.",
+            ["combat-drone-orbit-replacement"] =
+                "Separate native replacement/target-loss and replay: RuntimeDroneTests.",
+            ["combat-drone-orbit-owner-loss"] =
+                "Separate offline native orbit owner-loss: DroneOrbitTests; native turret identity is not public slot.",
             ["combat-heat-runtime-toggle"] =
                 "Offline native comparison and snapshot/event replay: ThermalCombatTests."
                 + " Native random identity eft-4 is not public high:0; no faithful public replay claimed.",
@@ -105,7 +137,14 @@ internal static class ReplayCorpus
             ["combat-parallel-locks"] =
                 "Separate command-source fixture: ParallelLockTests compares public acquisition and verifies replay;"
                 + " no extra check or R1 pass credit.",
+            ["combat-heat-passive-absolute"] = thermal + " Preserve absolute resource anchors after actual burnout.",
+            ["combat-heat-passive-clamp"] = thermal + " Clamp only to reduced capacity after actual burnout.",
         };
+        foreach (var source in ThermalSources) cases.Add(source, thermal);
+        foreach (var generated in GeneratedSourceCases.Keys)
+            cases.Add(generated, thermal + " Derived by --source-burnout; actual burnout and rejection evidence.");
+        return cases;
+    }
 
     // These capture experiments are prerequisites/evidence, not five more ne-check cases or R1 passes.
     internal static IReadOnlyDictionary<string, string> SupportingAudits { get; } =
@@ -173,13 +212,16 @@ internal static class ReplayCorpus
     internal static void ValidateAccounting(IEnumerable<string> sourceIds, IEnumerable<string> fixtureIds)
     {
         var classified = Faithful.Concat(Exclusions.Keys).Concat(SeparateCases.Keys).ToArray();
-        var all = classified.Concat(SupportingAudits.Keys).ToArray();
+        var all = classified.Concat(SupportingAudits.Keys).Concat(UnsupportedSources.Keys).ToArray();
         Exact("classifications", all, all);
         Exact("capture sources", sourceIds, classified.Except(FixtureOnlyIds).Except(DerivedCases.Keys)
-            .Concat(SupportingAudits.Keys));
+            .Except(GeneratedSourceCases.Keys).Concat(SupportingAudits.Keys).Concat(UnsupportedSources.Keys));
         Exact("fixtures", fixtureIds, classified.Except(DerivedCases.Keys));
         if (DerivedCases.Any(c => !SeparateCases.ContainsKey(c.Key) || !SupportingAudits.ContainsKey(c.Value)))
             throw new InvalidDataException("Derived combat case has no classified supporting source.");
+        if (GeneratedSourceCases.Any(c => !SeparateCases.ContainsKey(c.Key)
+            || !ThermalSources.Contains(c.Value) || DerivedCases.ContainsKey(c.Key)))
+            throw new InvalidDataException("Generated combat fixture has no classified authored source.");
 
         static void Exact(string kind, IEnumerable<string> actual, IEnumerable<string> expected)
         {

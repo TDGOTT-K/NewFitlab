@@ -27,8 +27,8 @@ public sealed class CarrierLossTests
         "cases/combat/combat-drone-carrier-" + suffix + ".json"));
 
     [Theory]
-    [InlineData(false), InlineData(true)]
-    public void Member_damage_is_terminal_even_when_owner_dies_in_the_same_batch(bool killOwner)
+    [InlineData(false, false), InlineData(true, false), InlineData(false, true), InlineData(true, true)]
+    public void Member_damage_is_terminal_even_when_owner_dies_in_the_same_batch(bool killOwner, bool orbit)
     {
         var d = CombatAdmission.Compile(Case("deployed").Input.Scenario(Shared.Data)).Value!.Definition;
         var member = d.Drone(0);
@@ -39,7 +39,7 @@ public sealed class CarrierLossTests
             [new(1000000, EvePhases.Id(EvePhase.OrdinaryActivation), 1, EveModules.Id(EveModule.Drones),
                 (int)DroneOrder.Launch, member, -1, 0),
              new(2000000, EvePhases.Id(EvePhase.OrdinaryActivation), 2, EveModules.Id(EveModule.Drones),
-                (int)DroneOrder.Engage, member, 1, 0),
+                (int)(orbit ? DroneOrder.ReturnAndOrbit : DroneOrder.Engage), member, 1, 0),
              new(9000000, EvePhases.Id(EvePhase.OrdinaryActivation), 3, EveModules.Id(EveModule.Drones),
                 (int)DroneOrder.Launch, member, -1, 0)], EvePhases.Policies())).Value!;
         var sim = new Simulation(admitted); sim.AdvanceTo(10000000);
@@ -113,6 +113,10 @@ public sealed class CarrierLossTests
         var source = sources.RootElement.EnumerateArray().Single(s => s.GetProperty("id").GetString() == c.Id);
         using var evidence = CombatProvenance.ReadEvidence(Root, c.Id);
         var input = ReplayCorpus.Convert(Shared.Data, c, source, evidence.RootElement);
+        // Script consequence coverage only; the complete original public setup/command schedule stays intact.
+        input = input with { Scripts = new Dictionary<string, IReadOnlyDictionary<string, string>>
+            { ["alpha"] = new Dictionary<string, string> { ["main.js"] =
+                "module.exports.loop=()=>{Memory.groups=Game.ships.alpha?.droneGroups??null;};" } } };
         var session = CombatReplaySession.Open(Shared.Data, input);
         try
         {
@@ -131,6 +135,10 @@ public sealed class CarrierLossTests
             Assert.All(groups, g => { Assert.Equal(0, g.OccupiedActive); Assert.Equal(0, g.OccupiedBandwidth); });
             Assert.DoesNotContain(session.Frames(1, session.Tick).Frames.SelectMany(f => f.Events),
                 e => e.Kind == "despawned" && Equals(e.Details["entityId"], survivor));
+            using var owner = JsonDocument.Parse(JsonSerializer.Serialize(session.Observe("alpha"),
+                NEngine.Host.Fitting.FitEvalContract.Json));
+            using var memory = JsonDocument.Parse(owner.RootElement.GetProperty("memory").GetString()!);
+            Assert.Equal(JsonValueKind.Null, memory.RootElement.GetProperty("groups").ValueKind);
             using var observation = JsonDocument.Parse(JsonSerializer.Serialize(session.Observe("eta"),
                 NEngine.Host.Fitting.FitEvalContract.Json));
             Assert.Contains(observation.RootElement.GetProperty("observation").GetProperty("ships").EnumerateArray(),

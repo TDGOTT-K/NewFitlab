@@ -31,12 +31,13 @@ public sealed class EdgeSink(List<Edge> edges, IReadOnlyList<FitItem> items, int
     public void Add(int targetItem, int targetAttribute, ModifierOperation op, int sourceAttribute,
         bool? penalized = null, int? penaltyGroup = null)
         => edges.Add(new(new(targetItem, targetAttribute), op, new(source, sourceAttribute), null, source,
-            effectId, ordinal++, penalized, penaltyGroup));
+            effectId, ordinal++, penalized,
+            penaltyGroup ?? StackingRules.GroupOverride(op, effectId, targetAttribute)));
 
     public void AddFormula(int targetItem, int targetAttribute, ModifierOperation op, IReadOnlyList<Term> formula,
         bool? penalized = null, int? penaltyGroup = null)
         => edges.Add(new(new(targetItem, targetAttribute), op, default, formula, source, effectId, ordinal++,
-            penalized, penaltyGroup));
+            penalized, penaltyGroup ?? StackingRules.GroupOverride(op, effectId, targetAttribute)));
 
     internal void Skip() => ordinal++;
 }
