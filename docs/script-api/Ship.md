@@ -94,10 +94,13 @@ ship.memory.lastTick = Game.time;
 
 ## 无人机组
 
-`g = ship.droneGroups['drone:0']` 提供 `launch()`、`engage(target)`、`returnToBay()`。
+`g = ship.droneGroups['drone:0']` 提供 `launch()`、`engage(target)`、`returnToBay()`、`returnAndOrbit()`。
 只含准入的常规战斗无人机；其他无人机仍未接通。`engage` 当前要求显式可见、已锁定的存活舰船，
-不隐式放出；`launch` 不隐式攻击。`returnAndOrbit()` 的独立机制由 #636 提供，脚本接线余项 #733
-完成前保持 `ERR_UNSUPPORTED`；公开 replay 动作 `droneReturnAndOrbit` 不等于已经接通脚本方法。
+不隐式放出；`launch` 不隐式攻击。`returnAndOrbit()` 接通 #636 的独立 `droneReturnAndOrbit`
+动作（wire 8），不是 `returnToBay`：清除攻击任务/目标，返回母舰并持续留空环绕，仍为 `deployed`，
+没有新增“到达环绕”生命周期。环绕仍占用数量与带宽，可直接 `engage(target)`，无需再次放出。
+在舱/返舱成员不能接受环绕（本地整组无 deployed 成员时 `ERR_BUSY`）；
+已观察到的 deployed 成员全部超出控制距离时返回 `ERR_NOT_IN_RANGE`，其他逐成员条件由运行期判定。
 组共享一个 `{order,target}` 槽，最后成功调用获胜，失败不覆盖；tick 末与初始同态则不记录。
 同 tick 调用不会改变快照，不能用 `launch(); engage(t)` 顺序执行两条命令。
 
@@ -106,10 +109,20 @@ ship.memory.lastTick = Game.time;
 `occupiedActive`、`occupiedBandwidth` 是本组占用（返航至入舱仍占用）；
 `activeLimit`、`bandwidthLimit` 是整舰上限，`controlRange` 为米，`memberBandwidth` 为单机带宽。
 组成员可有不同结果，不承诺原生原子组执行，也不在脚本层为其他组预留资源。
+`order='returnAndOrbit'`、成员 `status='deployed'`、`target=null` 同时表示返程与持续环绕；
+重复相同声明不重开任务。环绕任务的母舰死亡后，存活成员 `abandoned` 留空减速，任务/目标清空，
+释放数量与带宽且身份不变；这不定义其他母舰丢失行为。
 本地拒绝使用 `ERR_BUSY`、`ERR_NOT_ENOUGH_RESOURCES`、`ERR_FULL`、`ERR_INVALID_TARGET`、
 `ERR_TARGET_NOT_LOCKED=-102` 或 `ERR_NOT_IN_RANGE`；`OK` 仅表示意图登记。
 实际逐成员结果在下一快照的己方 `Game.events` 中提供 `module` 组路径、`memberId`、`code`、原始 `reason`；
 `sourceId` 为己方母舰，隐藏目标仍被清除。不转发全知详情、全局序号或敌方组内部状态。
+
+证据沿用 #636 四个 `drone-return-orbit-v1` 真实采集案例的 3199 项原生观察及其来源判定，
+不按 schema21 整体豁免、不改参考。journey/bay/replacement 的原生与定时公开控制保留完整数值比对。
+脚本意图沿用 tick 开始后 +1μs 的准入，与同时间公开输入逐位比对帧（含运动/事件），
+并在后续可比采样核对原生运动方向、状态/order/目标与资源；不把它说成原生精确时刻轨迹等价。
+owner-loss 原生 `eft-4` 炮台与公开 `high:0` 随机身份不同，精确数值仅离线比对，
+脚本/公开控制只验证 abandoned 生命周期、身份及 export/verify 确定性，不声称数值射击等价。
 
 ## 批准但尚未注入的 #535 HUD API
 

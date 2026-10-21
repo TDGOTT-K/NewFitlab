@@ -11,7 +11,7 @@ internal sealed partial class ScenarioScript
               group.launch=() => droneOrder(ship,group,'droneLaunch');
               group.engage=t => droneOrder(ship,group,'droneEngage',t);
               group.returnToBay=() => droneOrder(ship,group,'droneReturnToBay');
-              group.returnAndOrbit=() => ship.my ? ERR_UNSUPPORTED : ERR_NOT_OWNER;
+              group.returnAndOrbit=() => droneOrder(ship,group,'droneReturnAndOrbit');
               result[path]=Object.freeze(group);
             }
             return Object.freeze(result);
@@ -26,16 +26,20 @@ internal sealed partial class ScenarioScript
             const permission=controllable(ship);
             if (permission!==OK) return permission;
             const initial={action:({launch:'droneLaunch',engage:'droneEngage',
-              returnToBay:'droneReturnToBay'})[group.order] || null,target:group.target};
+              returnToBay:'droneReturnToBay',returnAndOrbit:'droneReturnAndOrbit'})[group.order] || null,
+              target:group.target};
             const deployed=group.members.filter(m=>m.status==='deployed');
             const returning=group.members.some(m=>m.status==='returning');
-            if (action==='droneEngage') {
-              const object=objects[id];
-              if (!object || object.kind!=='ship' || object.state!=='alive' || id===ship.id)
-                return ERR_INVALID_TARGET;
-              if (!deployed.length) return ERR_BUSY;
-              if (!ship.locks.includes(id)) return ERR_TARGET_NOT_LOCKED;
-              if (ship.pos.getRangeTo(object)>group.controlRange) return ERR_NOT_IN_RANGE;
+            if (action==='droneEngage' || action==='droneReturnAndOrbit') {
+              // Both tasks require deployed members. Returning-to-bay is not an orbit-ready state.
+              if (action==='droneEngage') {
+                const object=objects[id];
+                if (!object || object.kind!=='ship' || object.state!=='alive' || id===ship.id)
+                  return ERR_INVALID_TARGET;
+                if (!deployed.length) return ERR_BUSY;
+                if (!ship.locks.includes(id)) return ERR_TARGET_NOT_LOCKED;
+                if (ship.pos.getRangeTo(object)>group.controlRange) return ERR_NOT_IN_RANGE;
+              } else if (!deployed.length) return ERR_BUSY;
               // A non-observed member position cannot be used for a local range assertion.
               if (deployed.every(m=>objects[m.id] &&
                 ship.pos.getRangeTo(objects[m.id])>group.controlRange)) return ERR_NOT_IN_RANGE;
