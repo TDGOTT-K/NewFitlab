@@ -312,7 +312,7 @@ public sealed class RuntimeDroneTests
     }
 
     [Fact]
-    public async Task Return_and_orbit_stays_unsupported_and_old_deactivate_recall_remains_available()
+    public async Task Unprefixed_order_stays_unsupported_and_old_deactivate_recall_remains_available()
     {
         var input = PublicInput(Case("orders")) with { DurationSeconds = 4,
             Commands = [new(1, "alpha", new("alpha", "droneLaunch", "drone:0")),

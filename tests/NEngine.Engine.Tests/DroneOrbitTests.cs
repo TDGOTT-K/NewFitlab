@@ -16,6 +16,16 @@ public sealed class DroneOrbitTests
         "cases/combat/combat-drone-orbit-" + suffix + ".json"));
 
     [Fact]
+    public void Orbit_wire_and_case_family_are_distinct_without_reinterpreting_existing_values()
+    {
+        Assert.Equal(4, (int)DroneOrder.Launch); Assert.Equal(5, (int)DroneOrder.Engage);
+        Assert.Equal(6, (int)DroneOrder.ReturnToBay); Assert.Equal(8, (int)DroneOrder.ReturnAndOrbit);
+        Assert.Equal(4, (int)DroneStatus.Abandoned);
+        Assert.False(RuntimeDroneCombatCase.Valid(Case("journey") with { CaptureFamily = "another-family" }));
+        Assert.False(RuntimeDroneCombatCase.Valid(Case("journey") with { SchemaVersion = 19, CaptureFamily = null }));
+    }
+
+    [Fact]
     public void Native_owner_loss_clears_orbit_task_and_abandoned_motion_allocates_nothing()
     {
         var session = CombatAdmission.Compile(Case("owner-loss").Input.Scenario(Shared.Data)).Value!;
