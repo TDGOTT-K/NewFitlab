@@ -55,7 +55,8 @@ foreach ($row in $inventory) {
     if ($LASTEXITCODE -ne 0 -or $tracked) { continue }
     $script:pruneTarget = Assert-CleanupPath $root $target
     try {
-      $result = Remove-CleanupTree -Root $root -Path $target -GetSnapshot ${function:Get-PruneSnapshot} -Apply:$Apply
+      $result = Remove-CleanupTree -Root $root -Path $target -GetSnapshot ${function:Get-PruneSnapshot} `
+        -BuildOutput -Apply:$Apply
     } catch {
       Write-Warning "Skipped build output $target (remaining contents preserved): $_"
       continue

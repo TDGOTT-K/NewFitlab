@@ -79,10 +79,14 @@ function Test-CleanupProtected([string]$Path, $Snapshot) {
 
 function Remove-CleanupTree {
   param([string]$Root, [string]$Path, [scriptblock]$GetSnapshot,
-    [datetime]$OlderThanUtc = [datetime]::MaxValue, [switch]$Apply)
+    [datetime]$OlderThanUtc = [datetime]::MaxValue, [switch]$Apply, [switch]$BuildOutput)
   $fullPath = Assert-CleanupPath $Root $Path
   if (Test-CleanupProtected $fullPath (& $GetSnapshot)) { return @{ Path=$fullPath; State='protected' } }
   $tree = Get-CleanupTree $Root $fullPath
+  $evidence = @($tree.Items | Where-Object {
+    $_.Name -eq '.git' -or ($BuildOutput -and $_.Name -in @('cases', 'raw', 'src', 'source', '.cache', '.tools'))
+  })
+  if ($evidence.Count) { return @{ Path=$fullPath; State='retained-evidence' } }
   if ($tree.NewestUtc -ge $OlderThanUtc) { return @{ Path=$fullPath; State='fresh' } }
   if (!$Apply) { return @{ Path=$fullPath; State='eligible'; Bytes=$tree.Bytes } }
   # Refresh authoritative liveness immediately before the first destructive operation, not once per pass.

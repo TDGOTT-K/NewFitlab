@@ -95,6 +95,13 @@ Assert (!(Test-Path -LiteralPath $oldValidation)) 'Second retention root was omi
 $prefixSnapshot = State
 $prefixSnapshot.ReferencePrefixes = @((Join-Path $dump 'newfitlab-'))
 Assert (Test-CleanupProtected $refresh $prefixSnapshot) 'Ambiguous context prefix was not protected'
+$evidence = Fixture 'newfitlab-13'
+$null = New-Item -ItemType Directory -Path (Join-Path $evidence 'raw')
+[IO.File]::WriteAllText((Join-Path $evidence 'raw/original.json'), '{}')
+$result = Remove-CleanupTree $dump $evidence ${function:State} -BuildOutput -Apply
+Assert ($result.State -eq 'retained-evidence') 'Build pruning admitted raw evidence'
+$result = Remove-CleanupTree $dump $source ${function:State} -Apply
+Assert ($result.State -eq 'retained-evidence') 'Explicit deletion admitted a nested Git worktree'
 . (Join-Path $PSScriptRoot '../../tools/cleanup-worktree-inventory.ps1')
 $worktrees = Join-Path $root 'worktrees'
 $workspace = Join-Path $worktrees 'closed'
