@@ -19,12 +19,15 @@ using var seed = JsonDocument.Parse(File.ReadAllText(args[2]));
 var setup = seed.RootElement;
 if (setup.TryGetProperty("cycleLockProbe", out _)) { CycleLockCapture.Run(world, setup); return; }
 var version = setup.TryGetProperty("schemaVersion", out var schema) ? schema.GetInt32() : 1;
+var orbit = setup.TryGetProperty("captureFamily", out var family) && family.GetString() == "drone-return-orbit-v1";
+if (version == 21 && !orbit && !setup.TryGetProperty("sourceHeat", out _))
+    throw new InvalidDataException("Unknown schema21 capture family.");
 if (setup.TryGetProperty("warpTravelAudit", out var audit) && audit.GetBoolean())
 {
     Console.WriteLine(WarpTravelCapture.Run(world, setup));
     return;
 }
-if (version is 20 or 21)
+if (version == 20 || version == 21 && !orbit)
 {
     Console.WriteLine(HeatCapture.Run(world, request, setup));
     return;
@@ -125,7 +128,7 @@ var input = new
     }).ToArray(),
 };
 var controllers = new Dictionary<string, IController>();
-if (version == 19)
+if (version == 19 || version == 21 && orbit)
 {
     Console.WriteLine(DroneCommandCapture.Run(world, input, setup));
     return;

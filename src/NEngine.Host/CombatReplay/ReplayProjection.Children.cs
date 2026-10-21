@@ -53,7 +53,7 @@ internal sealed partial class ReplayProjection
         var ordinal = runtime.Definition.DroneOrdinal(e.Target);
         var drone = runtime.Definition.Drones[ordinal];
         var owner = runtime.Definition.Ships[drone.Owner];
-        if ((DroneStatus)e.Value == DroneStatus.Returning) return;
+        if ((DroneStatus)e.Value is DroneStatus.Returning or DroneStatus.Abandoned) return;
         if ((DroneStatus)e.Value is DroneStatus.InBay or DroneStatus.Destroyed)
         {
             if (!liveDrones.Remove(ordinal)) return;

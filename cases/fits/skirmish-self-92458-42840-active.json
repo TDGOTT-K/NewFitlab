@@ -1,0 +1,9 @@
+{
+  "id": "skirmish-self-92458-42840-active",
+  "source": "issue #673 explicit legacy static self reception",
+  "eft": "[Cyclone, Skirmish self reception]\nPresidential Skirmish Command Burst, Rapid Deployment Charge\nWarp Disruptor II\nWarp Scrambler II /offline\n10MN Afterburner II /offline\n50MN Microwarpdrive II\nSmall Shield Booster II\nInertial Stabilizers II\nInertial Stabilizers II\nNanofiber Internal Structure II",
+  "skills": "all5",
+  "states": {
+    "high:0": "active"
+  }
+}

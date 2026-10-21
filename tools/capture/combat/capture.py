@@ -72,7 +72,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--legacy-root", type=Path, default=legacy.LEGACY)
     parser.add_argument("--data", type=Path)
-    parser.add_argument("--cli", type=Path, help="Reuse an unchanged pinned native CLI build")
+    parser.add_argument("--cli", type=Path, help="Reuse an unchanged frozen53ac CLI build")
     parser.add_argument("--output", type=Path, help="Collector export root (defaults to repo or offline work/export)")
     parser.add_argument("--validate", action="store_true")
     parser.add_argument("--native", action="store_true", help="Warp validation: rebuild and recapture in fresh --work")
@@ -81,6 +81,8 @@ def main():
     parser.add_argument("--retain-warp-evidence", type=Path, help="Retain existing native audit observations")
     parser.add_argument("--drone-commands", action="store_true",
                         help="Opt in to the schema-19 runtime drone evidence batch")
+    parser.add_argument("--drone-orbit", action="store_true",
+                        help="Capture the separate schema-21 native ReturnDrone evidence family")
     parser.add_argument("--heat-commands", action="store_true",
                         help="Opt in to schema-20 paid runtime heat command evidence")
     parser.add_argument("--source-heat", action="store_true", help="New non-turret/passive-neighbour inputs only")
@@ -91,7 +93,7 @@ def main():
     args = parser.parse_args()
     args.source_heat |= args.source_burnout
     args.heat_commands |= args.source_heat
-    if sum((args.warp_travel, args.drone_commands, args.heat_commands)) > 1:
+    if sum((args.warp_travel, args.drone_commands, args.drone_orbit, args.heat_commands)) > 1:
         parser.error("Warp, drone and heat batches are separate opt-in entrypoints")
     if args.native and (not args.warp_travel or not args.validate or args.work is None or args.offline_stage):
         parser.error("Native warp validation requires --warp-travel --validate --work <fresh directory>")
@@ -101,14 +103,16 @@ def main():
         parser.error("Retaining warp evidence requires the file-only audit stage")
     offline = args.offline_stage is not None
     retained_check = args.warp_travel and args.validate and not offline
-    if not retained_check and ((args.warp_travel and not offline)
+    if not retained_check and ((args.warp_travel or args.heat_commands
+                               or args.drone_orbit and args.offline_stage == "export") != offline
                               or (offline and (args.work is None or not args.case))):
         parser.error("Offline capture requires --work and explicit --case inputs")
     if args.offline_stage == "audit" and not args.warp_travel:
         parser.error("Audit stage requires warp inputs")
-    if args.offline_stage == "export" and not args.heat_commands:
-        parser.error("Export stage requires heat inputs")
+    if args.offline_stage == "export" and not (args.heat_commands or args.drone_orbit):
+        parser.error("Export stage requires heat or drone orbit inputs")
     config_name = "warp_travel_scenarios.json" if args.warp_travel else \
+        "drone_orbit_scenarios.json" if args.drone_orbit else \
         "drone_scenarios.json" if args.drone_commands else \
         "source_heat_scenarios.json" if args.source_heat else \
         "heat_scenarios.json" if args.heat_commands else "scenarios.json"
@@ -147,8 +151,10 @@ def main():
             warp_provenance.native(ROOT, args.work.resolve(), configs, args.data.resolve(),
                                    args.legacy_root.resolve(), legacy)
         return
-    work = args.work.resolve() if offline else Path(tempfile.mkdtemp(
+    work = args.work.resolve() if args.work else Path(tempfile.mkdtemp(
         prefix="c1-combat-", dir=args.legacy_root / "artifacts"))
+    if args.work and not offline:
+        work.mkdir(parents=True, exist_ok=False)
     if args.offline_stage == "extract":
         offline_extract(work, configs)
         return
@@ -158,6 +164,8 @@ def main():
     cli, commit = (args.cli or work / "build/bin/NEngine.Cli/release/NEngine.Cli.dll",
                    legacy.FROZEN_COMMIT) if offline \
         else legacy.build(args, dotnet, env, work)
+    if offline and args.cli:
+        cli = args.cli.resolve()
     core = cli.parent / "NEngine.Core.dll"
     adapter_project = Path(__file__).parents[1] / "legacy-combat/legacy-combat.csproj"
     adapter_out = work / "adapter"
@@ -181,8 +189,9 @@ def main():
                                   retain=args.retain_warp_evidence is not None, check=args.validate)
             continue  # Raw-only: never reaches combat case/reference construction below.
         if args.offline_stage == "export":
+            output = args.output or (ROOT if args.drone_orbit else work / "export")
             export(config, legacy.read(directory / "request.json"), legacy.read(directory / "setup.json"),
-                   directory, core, commit, manifest, args, args.output or work / "export")
+                   directory, core, commit, manifest, args, output)
             continue
         if not offline:
             directory.mkdir()
@@ -212,7 +221,7 @@ def main():
                                  "supplies": {m["id"]: pilot.get("supply", {
                                      "loaded": 100, "reserve": 0, "automaticReload": False})
                                               for m in fit["items"] if m.get("chargeTypeId") is not None}})
-            if config.get("schemaVersion") in (10, 21):
+            if config.get("schemaVersion") == 10 or "sourceHeat" in config:
                 participants[-1]["lockDurationSeconds"] = None
                 participants[-1]["targetingPolicy"] = "scan-signature-community-v1"
             if "capacitorInjectionPolicy" in pilot:
@@ -235,12 +244,14 @@ def main():
         if args.warp_travel:
             setup.update(warpTravelAudit=True, commands=config["commands"])
         version = config.get("schemaVersion", 1)
-        if version == 19:
+        if version == 19 or config.get("captureFamily") == "drone-return-orbit-v1":
             setup["schemaVersion"] = version
+            if "captureFamily" in config:
+                setup["captureFamily"] = config["captureFamily"]
             setup["droneFits"] = {p["id"]: p["eft"] for p in config["pilots"] if "droneExperiment" in p}
             setup["droneGroups"] = config["droneGroups"]
             setup["droneCommands"] = config["droneCommands"]
-        if version in (20, 21):
+        if version == 20 or "sourceHeat" in config:
             setup["schemaVersion"] = version
             setup["heatFits"] = {p["id"]: p["eft"] for p in config["pilots"]}
             setup["heatCommands"] = config["heatCommands"]
@@ -316,18 +327,26 @@ def main():
 
 def export(config, request, setup, directory, core, commit, manifest, args, output):
     case_id, version = config["id"], config.get("schemaVersion", 1)
+    if "captureFamily" in config:
+        # Routing metadata only; allows file-only export of the original unchanged native observations.
+        setup["captureFamily"] = config["captureFamily"]
     captured = legacy.read(directory / "raw.json")
-    if version in (20, 21) and captured["coverageFailures"]:
+    heat = version == 20 or "sourceHeat" in config
+    if heat and captured["coverageFailures"]:
         raise ValueError(f"HEAT_COVERAGE_MISSING: {captured['coverageFailures']}; "
                          f"retained {directory / 'raw.json'}")
-    if version in (20, 21):
+    if heat:
         heat_projection.project(captured, setup)
     case = {"schemaVersion": version, "id": case_id, "group": config["group"],
             "ruleset": "eve-sde-3503375-combat-slice-v1", "partition": 0,
             "input": captured["input"], "observeAtUs": setup["observeAtUs"]}
+    if "captureFamily" in config:
+        case["captureFamily"] = config["captureFamily"]
     # Semantic JSON hash is stable across indentation and platform newline differences.
     case_hash = digest(json.dumps(case, sort_keys=True, separators=(",", ":")).encode())
     evidence = {"request": request, "setup": setup, "capture": captured}
+    if "captureFamily" in config:
+        evidence["config"] = config
     evidence_hash = digest(json.dumps(evidence, sort_keys=True, separators=(",", ":")).encode())
     reference = {"case": case_id, "generator": {"tool": "legacy", "version": commit, "data": "3503375",
                  "coreDllSha256": digest(core.read_bytes()), "sourceSha256": manifest["source"]["sha256"],
@@ -338,12 +357,13 @@ def export(config, request, setup, directory, core, commit, manifest, args, outp
         (output / "cases/combat").mkdir(parents=True, exist_ok=True)
         (output / "cases/ref/legacy/combat-raw").mkdir(parents=True, exist_ok=True)
     target = ROOT if args.validate else output
-    subdirectory = "commands/" if version in (20, 21) else ""
+    subdirectory = "commands/" if heat else ""
     if not args.validate:
         (output / f"cases/combat/{subdirectory}").mkdir(parents=True, exist_ok=True)
     write(target / f"cases/combat/{subdirectory}{case_id}.json", case, args.validate)
     write(target / f"cases/ref/legacy/{case_id}.json", reference, args.validate)
-    write(target / f"cases/ref/legacy/combat-raw/{case_id}.json", evidence, args.validate, compact=version == 21)
+    write(target / f"cases/ref/legacy/combat-raw/{case_id}.json", evidence, args.validate,
+          compact=version == 21 and heat)
     print(f"{case_id}: {len(captured['stats'])} legacy observations; DLL {digest(core.read_bytes())}", flush=True)
 
 

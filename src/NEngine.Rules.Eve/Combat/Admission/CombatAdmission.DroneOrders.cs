@@ -73,7 +73,8 @@ public static partial class CombatAdmission
             foreach (var candidate in groups)
                 if (candidate.Ship == command.Ship && candidate.Path == command.Group) { group = candidate; break; }
             var kind = command.Kind switch { "launch" => DroneOrder.Launch, "engage" => DroneOrder.Engage,
-                "returnToBay" => DroneOrder.ReturnToBay, _ => (DroneOrder)0 };
+                "returnToBay" => DroneOrder.ReturnToBay, "returnAndOrbit" => DroneOrder.ReturnAndOrbit,
+                _ => (DroneOrder)0 };
             if (group is null || group.Members.Length == 0 || !ids.Add(command.Id)
                 || !slots.Add((command.TimeUs, command.Ship, command.Group))
                 || command.TimeUs <= 0 || command.TimeUs > 3600_000_000L || command.TimeUs % 1_000_000 != 0

@@ -21,6 +21,7 @@ public sealed class ExplainTraceTests
     }
     [Theory]
     [InlineData("sensor-kestrel-stacking", 211, false)]
+    [InlineData("armor-self-42526-42832-active", 267, false)]
     [InlineData("warp-stacking-implant", 600, false)]
     [InlineData("act-rifter-ab", 37, true)]
     public void PinnedSdeTracePreservesActualOrderOperandsAndFinalBits(string id, int attribute, bool formula)
@@ -55,6 +56,7 @@ public sealed class ExplainTraceTests
         Assert.Equal(BitConverter.DoubleToInt64Bits(result.Attribute("ship", attribute)),
             BitConverter.DoubleToInt64Bits(replay.Slots[slot].Value!.Value));
         Assert.Contains("matches final bits=True", text);
+        if (id.StartsWith("armor-self-", StringComparison.Ordinal)) Assert.Contains("effect=6732", text);
         if (formula)
         {
             Assert.Contains(events,
@@ -69,6 +71,20 @@ public sealed class ExplainTraceTests
             Assert.Contains("group=2 rank=1", text);
             if (id == "warp-stacking-implant") Assert.Contains("sourceEligible=False configuredGroup=2", text);
         }
+    }
+    [Theory]
+    [InlineData(42694, "med:2:73")]
+    [InlineData(42695, "ship:271")]
+    [InlineData(42696, "ship:263")]
+    public void ShieldReceiversExplainFinalSourceAndEffectWithoutRuntimeSupport(int charge, string target)
+    {
+        var fit = Load($"shield-self-43555-{charge}-active");
+        var text = Explain(fit, fit.Evaluate(), target);
+        Assert.Contains("effect=6733 (", text);
+        Assert.Contains("from=high:0", text);
+        Assert.Contains("high:0:2469", text);
+        Assert.Contains("operation=PostPercent", text);
+        Assert.Contains("matches final bits=True", text);
     }
     [Fact]
     public void UnmodifiedAndUnavailableTargetsKeepRequestedIdentityWithoutFabricatedZero()

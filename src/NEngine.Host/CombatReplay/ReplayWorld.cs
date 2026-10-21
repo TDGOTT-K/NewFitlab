@@ -126,6 +126,7 @@ internal sealed partial class ReplayWorld : IPartitionRules, IPartitionSimulatio
                 "droneLaunch" => DroneOrder.Launch,
                 "droneEngage" => DroneOrder.Engage,
                 "droneReturnToBay" or "deactivate" => DroneOrder.ReturnToBay,
+                "droneReturnAndOrbit" => DroneOrder.ReturnAndOrbit,
                 _ => (DroneOrder)0,
             };
             if ((int)order == 0) return Reject(record, "UNSUPPORTED_MECHANISM");
