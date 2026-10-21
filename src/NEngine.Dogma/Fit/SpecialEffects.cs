@@ -30,6 +30,7 @@ public static class SpecialEffects
         [4928] = ReactiveArmorInitial,
         [6753] = TitanPhenomena.SelfReception,
         [Panic.EffectId] = Panic.SelfReception,
+        [6732] = ArmorCommandBurst.SelfReception,
         [EntosisLink.EffectId] = EntosisLink.Apply,
         [InterdictionField.EffectId] = InterdictionField.Apply,
         [17] = MiningDroneYield,
