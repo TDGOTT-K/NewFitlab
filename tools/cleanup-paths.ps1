@@ -121,6 +121,7 @@ function Remove-CleanupTree {
 }
 
 function Invoke-CleanupRetention {
+  [CmdletBinding()]
   param([string[]]$Roots, [scriptblock]$GetSnapshot, [datetime]$NowUtc = [datetime]::UtcNow, [switch]$Apply)
   foreach ($root in $Roots) {
     try {
