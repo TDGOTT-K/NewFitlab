@@ -85,6 +85,7 @@
           "low": null
         },
         "weaponGroups": null,
+        "droneGroups": {},
         "drones": [],
         "availability": {
           "heat": "unsupported",
@@ -177,6 +178,7 @@
         "low": null
       },
       "weaponGroups": null,
+      "droneGroups": {},
       "drones": [],
       "availability": {
         "heat": "unsupported",
