@@ -1,13 +1,28 @@
 # Called only by the existing external pilot heartbeat. Dry-run is the default.
-param([switch]$Apply, [string]$CleanupSession = '')
+param([switch]$Apply, [string]$CleanupSession = '', [string]$FixtureRoot = '', [string]$FixtureEndpoint = '')
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'cleanup-paths.ps1')
 $state = 'D:/AI/Workspaces/OrchestratorPilot/newfitlab/state'
+$roots = @('C:/ci-diag', (Join-Path $state 'validation'))
+$endpoint = 'http://127.0.0.1:43172'
+# Confined integration fixtures exercise this exact entrypoint without production data or a second hook.
+if ($FixtureRoot) {
+  $fixture = Assert-CleanupPath ([IO.Path]::GetTempPath()) $FixtureRoot
+  if ([IO.Path]::GetDirectoryName($fixture) -ne [IO.Path]::GetTempPath().TrimEnd('\', '/') -or
+    [IO.Path]::GetFileName($fixture) -notlike 'cleanup720-*') { throw 'Fixture must be a private temp child.' }
+  $null = Assert-CleanupPath $fixture (Join-Path $fixture '_fixture_check')
+  $uri = [uri]$FixtureEndpoint
+  if ($uri.Scheme -ne 'http' -or $uri.Host -ne '127.0.0.1') { throw 'Fixture endpoint must be loopback HTTP.' }
+  $endpoint = $FixtureEndpoint
+  $state = Join-Path $fixture 'state'
+  $roots = @((Join-Path $fixture 'diagnostics'), (Join-Path $state 'validation'))
+} elseif ($FixtureEndpoint) { throw 'Fixture endpoint requires confined fixture root.' }
 $snapshot = {
-  $json = & python (Join-Path $PSScriptRoot 'cleanup-state.py') --state $state --cleanup-session $CleanupSession
+  $json = & python (Join-Path $PSScriptRoot 'cleanup-state.py') --state $state `
+    --endpoint $endpoint --cleanup-session $CleanupSession
   if ($LASTEXITCODE -ne 0) { throw 'Read-only AO liveness query failed; no deletion.' }
   $current = $json | ConvertFrom-Json
-  $worktrees = & git -C 'D:/AI/Workspaces/NewFitlab' worktree list --porcelain
+  $worktrees = & git -C (Split-Path $PSScriptRoot) worktree list --porcelain
   if ($LASTEXITCODE -ne 0) { throw 'Registered Git worktree mapping unavailable; no deletion.' }
   $current.ProtectedPaths += @($worktrees | Where-Object { $_.StartsWith('worktree ') } |
     ForEach-Object { $_.Substring(9) })
@@ -20,5 +35,5 @@ $snapshot = {
   }
   return $current
 }
-Invoke-CleanupRetention -Roots @('C:/ci-diag', (Join-Path $state 'validation')) `
+Invoke-CleanupRetention -Roots $roots `
   -GetSnapshot $snapshot -Apply:$Apply | ForEach-Object { $_ | ConvertTo-Json -Compress }

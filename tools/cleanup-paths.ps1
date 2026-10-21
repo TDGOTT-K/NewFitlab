@@ -128,26 +128,47 @@ function Invoke-CleanupRetention {
       $null = Assert-CleanupPath $root (Join-Path $root '_cleanup_root_check')
     } catch {
       Write-Warning "Cleanup root unavailable or linked, skipped $root : $_"
+      @{ Path=$root; State='root-unavailable'; Detail="$_" }
       continue
     }
+    $decisions = [Collections.Generic.List[object]]::new()
     foreach ($candidate in Get-ChildItem -LiteralPath $root -Force -Directory -ErrorAction Stop) {
+      $decision = @{ Path=$candidate.FullName; State='unknown-owner' }
       try {
         $snapshot = & $GetSnapshot
-        if (Test-CleanupProtected $candidate.FullName $snapshot) { continue }
+        if (Test-CleanupProtected $candidate.FullName $snapshot) {
+          $decision.State = 'protected'
+          continue
+        }
         # Unowned names, unresolved evidence and live sessions are deliberately not guessed disposable.
         $owner = @($snapshot.Sessions | Where-Object {
           $candidate.Name -eq $_.id -or $candidate.Name.StartsWith($_.id + '-', 'OrdinalIgnoreCase')
         } | Sort-Object { $_.id.Length } -Descending | Select-Object -First 1)
         if (!$owner.Count -or !$owner[0].isTerminated) { continue }
-        if (@($owner[0].prs | Where-Object { $_.state -eq 'open' }).Count) { continue }
+        if (@($owner[0].prs | Where-Object { $_.state -eq 'open' }).Count) {
+          $decision.State = 'open-pr'
+          continue
+        }
         $tree = Get-CleanupTree $root $candidate.FullName
         $retained = @($tree.Items | Where-Object {
           $_.Name -match '^(\.git|\.cache|\.tools|cache|static|sde|sdk|dotnet|src|source|cases|source\.tar.*)$' -or
           $_.Name -match 'eve-online-static-data|\.(dll|exe|so|dylib|cs|csproj|slnx?|py|ps1)$'
         })
-        if ($retained.Count) { continue }
-        Remove-CleanupTree $root $candidate.FullName $GetSnapshot $NowUtc.AddDays(-3) -Apply:$Apply
-      } catch { Write-Warning "Cleanup skipped $($candidate.FullName): $_" }
+        if ($retained.Count) {
+          $decision.State = 'retained-source-cache'
+          continue
+        }
+        $decision = Remove-CleanupTree $root $candidate.FullName $GetSnapshot $NowUtc.AddDays(-3) -Apply:$Apply
+      } catch {
+        $decision = @{ Path=$candidate.FullName; State='skipped-error'; Detail="$_" }
+        Write-Warning "Cleanup skipped $($candidate.FullName): $_"
+      } finally {
+        $decisions.Add($decision)
+        $decision
+      }
     }
+    $counts = @{}
+    foreach ($group in $decisions | Group-Object State) { $counts[$group.Name] = $group.Count }
+    @{ Path=$root; State='summary'; Candidates=$decisions.Count; Counts=$counts; Apply=[bool]$Apply }
   }
 }
