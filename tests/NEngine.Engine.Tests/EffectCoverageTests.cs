@@ -7,6 +7,37 @@ namespace NEngine.Engine.Tests;
 
 public sealed class EffectCoverageTests
 {
+    [Fact]
+    public void AreaEcmSourceClassificationIncludesStandupWithoutCertifyingSiblingsOrRuntime()
+    {
+        var effect = Shared.Data.Effect(6513);
+        Assert.Equal(("doomsdayAOEECM", EffectCategory.Active, true, 6, 2398, -1, -1, 2253),
+            (Shared.Data.Name(effect), effect.Category, effect.IsOffensive, effect.DischargeAttributeId,
+                effect.DurationAttributeId, effect.RangeAttributeId, effect.FalloffAttributeId,
+                effect.ResistanceAttributeId));
+        Assert.True(Shared.Data.Modifiers(effect).IsEmpty);
+        var entries = EffectCoverage.Generate(Shared.Data);
+        var entry = Assert.Single(entries, e => e.EffectId == 6513);
+        Assert.Equal((EffectCoverageCategory.Runtime, EffectCoverageStatus.NoStaticAttributeEffect),
+            (entry.Category, entry.Status));
+        Assert.Equal(new[] { 27678, 47069 }, entry.TypeIds);
+        var bearers = Shared.Data.Types.ToArray().Where(t => Shared.Data.TypeEffects(t).ToArray()
+            .Any(e => e.EffectId == 6513)).ToArray();
+        Assert.Equal(new[] { (27678, 7, 842, true), (41350, 7, 842, false), (47069, 66, 1331, true) },
+            bearers.Select(t => (t.TypeId, t.CategoryId, t.GroupId, t.Published)));
+        foreach (var type in bearers)
+            Assert.Equal(new[] { (type.CategoryId == 7 ? 12 : 13, false), (16, false), (6513, true) },
+                Shared.Data.TypeEffects(type).ToArray().Select(e => (e.EffectId, e.IsDefault)));
+        foreach (var evidence in new[] { "2398 is the activation cycle", "medium confidence under12.1(3)",
+                     "Standup47069 uses this applicable Pyfa implementation alone", "not captures" })
+            Assert.Contains(evidence, entry.Reason);
+        foreach (var id in new[] { 2982, 6616, 7030 })
+            Assert.Equal(EffectCoverageCategory.Generic,
+                EffectCoverage.Classify(Shared.Data, Shared.Data.Effect(id), out _));
+        foreach (var id in new[] { 6476, 6477, 6478, 6479, 6481, 6482 })
+            Assert.DoesNotContain("#667", Assert.Single(entries, e => e.EffectId == id).Reason);
+    }
+
     [Theory]
     [InlineData(6478, 2400, 40698, 47072)]
     [InlineData(6479, 2397, 40699, 47074)]
@@ -38,8 +69,7 @@ public sealed class EffectCoverageTests
         foreach (var independent in new[] { 2982, 6615, 6618, 7030 })
             Assert.Equal(EffectCoverageCategory.Generic,
                 EffectCoverage.Classify(Shared.Data, Shared.Data.Effect(independent), out _));
-        Assert.Equal(EffectCoverageStatus.Unimplemented, Assert.Single(entries, e => e.EffectId == 6513).Status);
-        foreach (var sibling in new[] { 6476, 6477, 6481, 6482, 6714 })
+        foreach (var sibling in new[] { 6476, 6477, 6481, 6482, 6513, 6714 })
             Assert.Equal(EffectCoverageStatus.NoStaticAttributeEffect,
                 Assert.Single(entries, e => e.EffectId == sibling).Status);
         Assert.Equal(EffectCoverageStatus.Implemented,
@@ -133,8 +163,8 @@ public sealed class EffectCoverageTests
         Assert.Contains("source-only no-static at medium confidence", entry.Reason);
         Assert.Contains("unimplemented runtime behavior", entry.Reason);
         foreach (var sibling in new[] { 6478, 6479, 6481, 6482, 6513, 6714 })
-            Assert.Equal(sibling != 6513 ? EffectCoverageStatus.NoStaticAttributeEffect
-                : EffectCoverageStatus.Unimplemented, Assert.Single(entries, e => e.EffectId == sibling).Status);
+            Assert.Equal(EffectCoverageStatus.NoStaticAttributeEffect,
+                Assert.Single(entries, e => e.EffectId == sibling).Status);
         foreach (var independent in new[] { 2982, 6713, 7030 })
             Assert.Equal(EffectCoverageCategory.Generic,
                 EffectCoverage.Classify(Shared.Data, Shared.Data.Effect(independent), out _));
