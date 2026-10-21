@@ -201,7 +201,7 @@ public sealed class EffectCoverageTests
     [InlineData(6201, EffectCoverageCategory.Runtime)] // Reaper firing and timed self restrictions unimplemented
     [InlineData(6848, EffectCoverageCategory.Runtime)] // target modifiers and EffectStopper
     [InlineData(4928, EffectCoverageCategory.Handler)] // initial static armor only; no runtime adaptation
-    [InlineData(6719, EffectCoverageCategory.Runtime)] // PANIC source/recipient gameplay unimplemented
+    [InlineData(6719, EffectCoverageCategory.Handler)] // Static own hull only; runtime remains unimplemented.
     [InlineData(6732, EffectCoverageCategory.Runtime)] // recipient application unimplemented; source values generic
     [InlineData(6733, EffectCoverageCategory.Runtime)] // shield receivers; source modifiers are generic
     [InlineData(6734, EffectCoverageCategory.Runtime)] // skirmish receivers; source modifiers are generic

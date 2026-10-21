@@ -24,7 +24,7 @@ public static partial class StaticEffectCoverage {
     public static EffectCoverageStatus Classify(StaticData data, in EffectDef effect,
         EffectCoverageCategory category, string detail, out string reason) {
         if (effect.EffectId is 6753 or 6672 or 6481 or 6482) return AttributedCoverage(effect.EffectId, out reason);
-        reason = detail;
+        reason = detail; if (effect.EffectId == 6719) return PanicStaticCoverage(out reason);
         if (category is EffectCoverageCategory.Generic or EffectCoverageCategory.Handler)
             return EffectCoverageStatus.Implemented;
         if (category == EffectCoverageCategory.Marker && effect.EffectId == 132) // skillLevel substitution

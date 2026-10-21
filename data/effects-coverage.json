@@ -80195,9 +80195,9 @@
     {
       "effectId": 6719,
       "name": "moduleBonusIndustrialInvulnerability",
-      "category": "runtime",
+      "category": "handler",
       "status": "unimplemented",
-      "reason": "no static attribute implementation established for this runtime exclusion; PANIC invulnerability and shield/motion bonuses apply to runtime recipients, including source hull; recipient application and activation gameplay are not implemented; module duration bonuses are calculated by generic skill modifiers",
+      "reason": "partial: single-source static own-hull shield/motion reception implemented for 42522/default6719 on its own Rorqual28352; offline/online have no 6719 writes; active multiplies four shield resonances by 0.0001, recharge duration by 0.1, mass by 2, maxVelocity by 0.5 and scanResolution by 0.25 through existing state guards and attribute programs; auto-decision #675/comment6309052972 under unchanged ARCHITECTURE12.1(6), medium confidence, adopts CCP Mining Foreman Revolution\u0027s primary numerical bonuses, not a reference capture; SDE3503375 sole bearer42522 category7/group588 has independent12/16 and no6719 modifierInfo; discharge6/duration2788/range54 remain source bindings; independent skill44067 effects208/6807 scale source2535/2788 through the generic compiler, not receiver attributes; frozen legacy53ac7539 rejects active6719 with IMPERATIVE_EFFECT_ADAPTER_MISSING; native assume_self_reception selects6753 or group1770 effects6732..6736, not PANIC; pinned Pyfa075d5c45 has no Effect6719, uses DummyEffect/type=None and rejects active PANIC; neither rejection is a receiver no-op; active reference gap and inactive controls remain; external/multiple recipients, runtime invulnerability/damage suppression, fuel, eligibility, timing, burnout, warp and industrial-core behavior remain unimplemented; no public API/admission expansion or new duration/stacking rules; overall status remains unimplemented, not whole runtime PANIC or S2 completion",
       "typeIds": [
         42522
       ]
