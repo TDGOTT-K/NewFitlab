@@ -1,5 +1,23 @@
 [
   {
+    "eft": "[Skua, Expedition strength]\nExpedition Command Burst I, Expedition Strength Charge\n",
+    "path": "high:0",
+    "effect": 6735,
+    "setup": "setup.setModuleState('a','high:0','active');"
+  },
+  {
+    "eft": "[Skua, Expedition reach]\nExpedition Command Burst II, Expedition Reach Charge\n",
+    "path": "high:0",
+    "effect": 6735,
+    "setup": "setup.setModuleState('a','high:0','active');"
+  },
+  {
+    "eft": "[Skua, Expedition pinpointing]\nSisters Expedition Command Burst, Expedition Pinpointing Charge\n",
+    "path": "high:0",
+    "effect": 6735,
+    "setup": "setup.setModuleState('a','high:0','active');"
+  },
+  {
     "eft": "[Vulture, information]\nInformation Command Burst I, Sensor Optimization Charge\n",
     "path": "high:0",
     "effect": 6735,
