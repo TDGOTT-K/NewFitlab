@@ -84,11 +84,11 @@ def cases(types):
         for charge in CHARGES:
             for state in ("online", "active"):
                 yield make(f"{tid}-{charge}-{state}", tid, charge, state)
-    for suffix, hull, skills in (("drake", "Drake", "all5"),
-            ("skills-zero", "Vulture", {"default": 5, "levels": {"3350": 0, "3351": 0}}),
-            ("skills-iii", "Vulture", {"default": 5, "levels": {"3350": 3, "3351": 3}})):
+    for suffix, tid, hull, skills in (("drake", 43555, "Drake", "all5"),
+            ("skills-zero", 42529, "Vulture", {"default": 5, "levels": {"3351": 0}}),
+            ("skills-iii", 42529, "Vulture", {"default": 5, "levels": {"3351": 3}})):
         for state in ("online", "active"):
-            yield make(f"{suffix}-{state}", 43555, 42694, state, hull, skills)
+            yield make(f"{suffix}-{state}", tid, 42694, state, hull, skills)
     # A capital hull admits both capital shield roles: DBuff11 includes24571 but excludes21802.
     for state in ("online", "active"):
         item = make(f"capital-{state}", 43555, 42694, state, "Minokawa", recipients=
