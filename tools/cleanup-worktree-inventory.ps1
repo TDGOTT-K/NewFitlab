@@ -1,6 +1,7 @@
 # Read-only inventory; pruning requires explicit provider closure and fresh AO exclusions separately.
 . (Join-Path $PSScriptRoot 'cleanup-paths.ps1')
 function Get-CleanupWorktreeInventory([string]$Root) {
+  $null = Assert-CleanupPath $Root (Join-Path $Root '_cleanup_root_check')
   foreach ($workspace in Get-ChildItem -LiteralPath $Root -Directory -Force -ErrorAction Stop) {
     $fullPath = Assert-CleanupPath $Root $workspace.FullName
     $pending = [Collections.Generic.Stack[IO.FileSystemInfo]]::new()

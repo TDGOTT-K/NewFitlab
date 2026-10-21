@@ -19,13 +19,18 @@ function Assert-CleanupPath([string]$Root, [string]$Path) {
     throw "Cleanup target is not strictly inside authorized root: $fullPath"
   }
   # Check every ancestor, including the authorized root; never resolve through a junction.
+  $ancestors = [Collections.Generic.Stack[string]]::new()
   $ancestor = [IO.Directory]::GetParent($fullPath)
   while ($ancestor) {
-    $item = Get-Item -LiteralPath $ancestor.FullName -Force -ErrorAction Stop
+    $ancestors.Push($ancestor.FullName)
+    $ancestor = $ancestor.Parent
+  }
+  # Root-first: even metadata reads must not resolve through an unchecked ancestor link.
+  while ($ancestors.Count) {
+    $item = Get-Item -LiteralPath $ancestors.Pop() -Force -ErrorAction Stop
     if ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) {
       throw "Reparse ancestor: $($item.FullName)"
     }
-    $ancestor = $ancestor.Parent
   }
   return $fullPath
 }
@@ -118,7 +123,12 @@ function Remove-CleanupTree {
 function Invoke-CleanupRetention {
   param([string[]]$Roots, [scriptblock]$GetSnapshot, [datetime]$NowUtc = [datetime]::UtcNow, [switch]$Apply)
   foreach ($root in $Roots) {
-    if (!(Test-Path -LiteralPath $root)) { continue }
+    try {
+      $null = Assert-CleanupPath $root (Join-Path $root '_cleanup_root_check')
+    } catch {
+      Write-Warning "Cleanup root unavailable or linked, skipped $root : $_"
+      continue
+    }
     foreach ($candidate in Get-ChildItem -LiteralPath $root -Force -Directory -ErrorAction Stop) {
       try {
         $snapshot = & $GetSnapshot

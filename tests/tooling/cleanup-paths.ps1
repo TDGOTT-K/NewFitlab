@@ -81,6 +81,11 @@ Assert $failed 'Deletion accepted a reparse ancestor'
 $null = Remove-CleanupTree $dump $linked ${function:State} -Apply
 Assert (!(Test-Path -LiteralPath $linked)) 'Linked dump not removed'
 Assert (([IO.File]::ReadAllText((Join-Path $external 'sentinel'))) -eq 'keep') 'External target modified'
+$linkedRoot = Join-Path $root 'linked-root'
+$null = New-Item -ItemType $type -Path $linkedRoot -Target $external
+$null = Invoke-CleanupRetention @($linkedRoot) ${function:State} -Apply -WarningVariable skipped -WarningAction Silent
+Assert ($skipped.Count -gt 0) 'Linked cleanup root was not rejected before enumeration'
+Remove-Item -LiteralPath $linkedRoot -Force
 $failed = $false
 try { $null = Remove-CleanupTree $dump $dump ${function:State} -Apply } catch { $failed=$true }
 Assert $failed 'Authorized root itself accepted for deletion'
