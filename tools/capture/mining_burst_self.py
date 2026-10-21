@@ -7,13 +7,11 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
-import shutil
 import subprocess
-import sys
-import tempfile
 import zipfile
 
-from warp_disrupt_actions import COMMIT, LEGACY, ROOT, collector, read, save
+from burst_capture import capture_batch, receipt as shared_receipt
+from warp_disrupt_actions import COMMIT, LEGACY, ROOT, read, save
 
 DIRECTORY = ROOT / "cases/ref/legacy/mining-burst-self"
 BEARERS = (42528, 43551, 92456)
@@ -132,28 +130,7 @@ def inputs(types):
 
 
 def receipt(case, raw):
-    analysis = read(raw / "sde-fit.json")
-    assert analysis["staticCoverageComplete"] and not analysis["errors"]
-    assert read(raw / "metrics.json")["areaEffectMode"] == "assume_self_reception"
-    traces = analysis["attributes"]
-    selected = {k for k in traces if (k.startswith("ship/") or k.startswith("module."))
-                and int(k.rsplit("/", 1)[1]) in ATTRIBUTES}
-    pending = list(selected)
-    while pending:
-        for key in traces[pending.pop()]["dependencies"]:
-            if key not in selected:
-                selected.add(key)
-                pending.append(key)
-    observed = {k: analysis[k] for k in ("staticCoverageComplete", "errors", "warnings", "coverage")}
-    observed["attributes"] = {k: traces[k] for k in sorted(selected)}
-    if "staticCommandBursts" in analysis:
-        projection = analysis["staticCommandBursts"]
-        observed["staticCommandBursts"] = {**projection, "sources": [
-            {**s, "input": {k: v for k, v in s["input"].items() if k not in ("inputs", "request")}}
-            for s in projection["sources"]]}
-    return {"input": case, "request": read(raw / "fit-all5.json"), "context": read(raw / "metrics.json"),
-            "rawAnalysisSha256": hashlib.sha256((raw / "sde-fit.json").read_bytes()).hexdigest(),
-            "analysis": observed}
+    return shared_receipt(case, raw, selections={"ship/": ATTRIBUTES, "module.": ATTRIBUTES})
 
 
 def validate_pairs(cases):
@@ -213,7 +190,6 @@ def main():
         cases = [c for c in cases if c["id"] in args.case]
     if args.capture:
         assert args.work_root and args.cli
-        save(DIRECTORY / "audit.json", evidence)
         for prior in args.retain_failure:
             failed = read(prior / "capture.json")
             failures = []
@@ -223,24 +199,8 @@ def main():
                     "request": read(raw / "fit-all5.json"), "context": read(raw / "metrics.json")})
             save(ROOT / f"cases/diagnostics/6736/{prior.name}.json",
                  {"generator": failed["generator"], "failures": failures})
-        for case in cases:
-            save(ROOT / f"cases/fits/{case['id']}.json", case)
-        output = Path(tempfile.mkdtemp(prefix="mining-references-", dir=args.work_root))
-        legacy = collector("legacy")
-        sys.argv = ["capture.py", "--legacy-root", str(args.legacy_root), "--work-root", str(args.work_root),
-                    "--assume-self-reception", "--cli", str(args.cli), "--commit", COMMIT,
-                    "--output", str(output)] + [a for c in cases for a in ("--case", c["id"])]
-        if args.reuse_capture:
-            previous = read(args.reuse_capture / "capture.json")
-            assert {c["id"] for c in cases} <= set(previous["successes"])
-            sys.argv += ["--reuse-capture", str(args.reuse_capture)]
-        before = set(args.work_root.glob("s2-legacy-*"))
-        legacy.main()
-        args.raw, = set(args.work_root.glob("s2-legacy-*")) - before
-        assert read(args.raw / "capture.json")["successes"] == sorted(c["id"] for c in cases)
-        for case in cases:
-            shutil.copyfile(output / f"{case['id']}.json", ROOT / f"cases/ref/legacy/{case['id']}.json")
-            save(DIRECTORY / f"{case['id']}.json", receipt(case, args.raw / case["id"]))
+        args.raw = capture_batch(args, cases, DIRECTORY, evidence, lambda c, raw, gen: receipt(c, raw),
+                                 reuse_capture=args.reuse_capture)
     assert read(DIRECTORY / "audit.json") == evidence
     for case in cases:
         assert read(ROOT / f"cases/fits/{case['id']}.json") == case

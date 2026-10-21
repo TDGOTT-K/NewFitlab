@@ -6,13 +6,11 @@ source operands and provenance without executing a reference engine or rewriting
 import argparse
 import hashlib
 import json
-import os
 from pathlib import Path
 import subprocess
-import tempfile
-from types import SimpleNamespace
 
-from warp_disrupt_actions import COMMIT, LEGACY, ROOT, collector, read, save
+from burst_capture import capture_batch, receipt, retained_raw
+from warp_disrupt_actions import COMMIT, LEGACY, ROOT, read, save
 
 BEARERS = (42527, 43554, 92455)
 EXPEDITION = (89608, 89615, 89616)
@@ -150,48 +148,26 @@ def validate_control(case, observed, types):
 
 
 def capture(args, tables, data, evidence):
-    native = collector("legacy")
-    options = SimpleNamespace(legacy_root=args.legacy_root, data=data, commit=COMMIT, cli=args.cli,
-        reuse_capture=None, tactical_modes={}, cargo_capacity=False, holds=False, hold_definitions={},
-        warp_speed=False, lock_times=False, preserve_stats_from=None,
-        assume_self_reception=True, output=ROOT / "cases/ref/legacy")
-    work = Path(tempfile.mkdtemp(prefix="information-676-", dir=args.work_root))
-    print(f"Native capture retained: {work}", flush=True)
-    dotnet = args.legacy_root / ".tools/dotnet/dotnet.exe"
-    env = dict(os.environ, DOTNET_ROOT=str(dotnet.parent), DOTNET_NOLOGO="1",
-               DOTNET_CLI_TELEMETRY_OPTOUT="1")
-    cli, commit = native.build(options, dotnet, env, work)
-    assert commit == COMMIT
-    generator = {"tool": "legacy", "version": commit, "data": "3503375",
-        "coreDllSha256": hashlib.sha256((cli.parent / "NEngine.Core.dll").read_bytes()).hexdigest(),
-        "sourceSha256": evidence["sdeSha256"], "reactiveArmorMode": "initial",
-        "areaEffectMode": "assume_self_reception"}
-    source_tables = native.tables(data)
+    pending = []
     for case in cases(tables["types"]):
         path = ROOT / f"cases/fits/{case['id']}.json"
         observed_path = DIRECTORY / (case["id"] + ".json")
         if observed_path.exists():
             assert args.previous_raw, "Existing case must not be silently recaptured"
-            assert read(path) == case
-            validate_control(case, read(observed_path), tables["types"])
+            observed = retained_raw(case, DIRECTORY, args.previous_raw)
+            validate_control(case, observed, tables["types"])
+            assert observed["generator"]["version"] == COMMIT
+            assert observed["generator"]["sourceSha256"] == evidence["sdeSha256"]
             print("Retained " + case["id"], flush=True)
             continue
-        assert not path.exists() or args.previous_raw and read(path) == case
-        save(path, case)
-        native.capture(path, options, cli, dotnet, env, work, generator, source_tables)
-        raw = work / case["id"]
-        analysis = read(raw / "sde-fit.json")
-        observed = {"input": case, "request": read(raw / "fit-all5.json"),
-            "context": read(raw / "metrics.json"), "generator": generator,
-            "rawSha256": {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
-                          for p in sorted(raw.glob("*.json"))},
-            "analysis": {k: analysis[k] for k in ("staticCoverageComplete", "errors", "warnings", "coverage",
-                "attributes", "staticCommandBursts") if k in analysis}}
-        validate_control(case, observed, tables["types"])
-        save(observed_path, observed)
-        print("OK " + case["id"], flush=True)
+        assert not path.exists() or (args.previous_raw or args.reuse_capture) and read(path) == case
+        pending.append(case)
+    if pending:
+        return capture_batch(args, pending, DIRECTORY, evidence,
+            lambda c, raw, gen: receipt(c, raw, generator=gen),
+            lambda c, observed: validate_control(c, observed, tables["types"]))
     save(DIRECTORY / "audit.json", evidence)
-    return work
+    return args.previous_raw[0]
 
 
 def validate(tables, evidence, raw=None, previous_raw=None):
@@ -208,8 +184,7 @@ def validate(tables, evidence, raw=None, previous_raw=None):
             directory = raw / case["id"]
             if not directory.exists() and previous_raw:
                 directory = next(p / case["id"] for p in previous_raw if (p / case["id"]).exists())
-            assert observed["rawSha256"] == {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
-                                             for p in sorted(directory.glob("*.json"))}
+            assert observed == receipt(case, directory, generator=observed["generator"])
             assert read(directory / "fit-all5.json") == observed["request"]
             assert read(directory / "metrics.json") == observed["context"]
             for damage in ("em", "thermal", "kinetic", "explosive"):
@@ -236,6 +211,7 @@ def main():
     parser.add_argument("--capture", action="store_true")
     parser.add_argument("--cli", type=Path, help="Reuse an unchanged validated frozen native CLI")
     parser.add_argument("--raw", type=Path, help="Validate retained original input/context/output hashes")
+    parser.add_argument("--reuse-capture", type=Path, help="Resume a retained shared batch with input-bound cache")
     parser.add_argument("--previous-raw", type=Path, action="append", default=[],
                         help="Retain completed controls when resuming; repeat newest first")
     parser.add_argument("--work-root", type=Path, default=Path("C:/ci-diag"))
