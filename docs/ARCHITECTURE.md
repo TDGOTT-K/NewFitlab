@@ -524,7 +524,7 @@ requested `overload` 与付费周期实际 `overloadApplied` 分开，后者在�
 guards 并停止该模块。后续 activate/setOverload 返回 ERR_MODULE_BURNED_OUT=-104；迟到失败经己方事件投影。
 盾量/共振/回充及电容容量/回充由共享已结算程序驱动实际消费者；容量或回充变化先按旧曲线
 求当前绝对量，仅超出新容量时裁剪，再以新曲线重锚（原生 preserve-absolute-clamp-v1，12.1(3) 中）。
-付费维修保留其支付时来源量，交付时仍读取接收者2116；#93 的量叠加惩罚不变。
+付费维修在交付前保留其过载 guard；远程交付仍读取当前来源量与接收者2116，#93 的量叠加惩罚不变。
 模块温度 `heat` 仍为 null；无热机制的舰船架热/损伤不可用，敌方模块与架热仍不可观察。
 机动观察为 `{action,target,range}`：action 为 `approach/orbit/keepAtRange/alignTo/warpTo/stop`，
 orbit / keepAtRange 的 range 是正有限米数；warpTo 为非负米数；其余机动的 range 为 `null`。

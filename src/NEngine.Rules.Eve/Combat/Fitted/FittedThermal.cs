@@ -8,6 +8,7 @@ internal sealed partial class FittedModuleState
 {
     internal const int OverloadEvent = 94, ThermalEnd = 95, ThermalStart = 96, ThermalDamage = 97;
     internal const int ActiveGuard = 98, CancelHeat = 99;
+    internal const int ThermalSelect = 103;
     private TableWriter<ThermalRow>[] thermal = [];
     private TableWriter<RackHeatRow>[] racks = [];
     private ThermalApi heat = null!;
@@ -66,6 +67,12 @@ internal sealed partial class FittedModuleState
         var module = definition.ModuleOf(entity);
         var ship = definition.Ship(module.Ship);
         var index = module.ThermalMember;
+        if (item.Data.Code == ThermalSelect)
+        {
+            var current = thermal[index].Read(ship);
+            SetApplied(ship, index, current.Requested && current.BurnedAtUs < 0);
+            return;
+        }
         if (item.Data.Code == OverloadEvent)
         {
             var failure = !heat.CanOverload(entity) ? EveReason.UnsupportedMechanism
@@ -86,7 +93,10 @@ internal sealed partial class FittedModuleState
         if (paid.PaidHot) SampleDamage(ship, entity, index, paid, context);
         thermal[index].Write(ship, paid with { DueUs = -1, PaidHot = false });
         ChangeRate(ship, index, paid.PaidHot ? -1 : 0, context);
-        SetApplied(ship, index, paid.Requested && paid.BurnedAtUs < 0);
+        // Keep the paid overload guard through same-instant armor delivery, while still reading
+        // other live source modifiers. Burnout cleanup above has already removed an unavailable source.
+        context.Schedule(new(context.TimeUs, EvePhases.Id(EvePhase.PreDecisionReload), entity.Index,
+            context.Id, ThermalSelect, entity, 0, 0));
         context.Emit((int)EveEvent.HeatCycleCompleted, ship, EntityId.None, entity, paid.PaidHot ? 1 : 0);
     }
 

@@ -70,7 +70,8 @@ internal sealed partial class FittedModuleState(CombatDefinition definition) : I
     }
     public void Handle(in ScheduledEvent item, ModuleContext context)
     {
-        if (item.Data.Code is OverloadEvent or ThermalEnd) { HandleThermal(item, context); return; }
+        if (item.Data.Code is OverloadEvent or ThermalEnd or ThermalSelect)
+        { HandleThermal(item, context); return; }
         if (item.Data.Code != 1) { StartTargeted(item, context); return; }
         var entity = item.Data.Entity;
         var previous = Resolve(entity);
