@@ -1,3 +1,4 @@
+using NEngine.Check;
 using NEngine.Dogma.Fit;
 using NEngine.Kernel.Attributes;
 using Xunit;
@@ -56,6 +57,7 @@ public sealed class ExpeditionBurstTests
     {
         var input = Input(89608, 89613);
         foreach (var source in new[] { input.Modules[0] with { State = ModuleState.Offline },
+                     input.Modules[0] with { State = ModuleState.Overload },
                      input.Modules[0] with { ChargeTypeId = null },
                      input.Modules[0] with { TypeId = 42527, ChargeTypeId = 42835 } })
             Assert.DoesNotContain(FitCompiler.Compile(Shared.Data, input with
@@ -63,6 +65,40 @@ public sealed class ExpeditionBurstTests
         Assert.DoesNotContain(FitCompiler.Compile(Shared.Data, input with
             { Modules = [.. input.Modules, input.Modules[0] with { Index = 4 }] }).Edges,
             e => e.EffectId == 6735);
+    }
+
+    [Theory]
+    [InlineData(89612, "high:1", 6118, 2469)]
+    [InlineData(89612, "med:1", 1909, 2471)]
+    [InlineData(89613, "ship", 5796, 2469)]
+    [InlineData(89613, "high:3", 54, 2469)]
+    [InlineData(89614, "high:1", 6119, 2469)]
+    [InlineData(89614, "high:2", 73, 2471)]
+    public void FinalOperandsExplainAndSettleThroughExistingGuards(int charge, string path, int attr, int operand)
+    {
+        var input = Input(89615, charge);
+        var fit = FitCompiler.Compile(Shared.Data, input, null, runtimeStates: true);
+        var source = fit.Items.Single(i => i.Path == "high:0");
+        var attributes = new AttributeState(fit.Program!); fit.InitializeGuards(attributes);
+        foreach (var state in new[] { ModuleState.Active, ModuleState.Online, ModuleState.Offline,
+                     ModuleState.Online, ModuleState.Active })
+        {
+            var current = FitCompiler.Compile(Shared.Data, input with
+                { Modules = [input.Modules[0] with { State = state }, .. input.Modules.Skip(1)] }).Evaluate();
+            attributes.SetGuard(source.Index * 3, state >= ModuleState.Online);
+            attributes.SetGuard(source.Index * 3 + 1, state >= ModuleState.Active); attributes.Settle();
+            var target = fit.Items.Single(i => i.Path == path);
+            var expected = current.Items[path].TryGetValue(attr, out var value)
+                ? value : Shared.Data.Attribute(attr).DefaultValue;
+            Assert.Equal(BitConverter.DoubleToInt64Bits(expected),
+                BitConverter.DoubleToInt64Bits(attributes.Get(fit.Slots[new(target.Index, attr)])));
+        }
+        var active = FitCompiler.Compile(Shared.Data, input); var result = active.Evaluate();
+        using var writer = new StringWriter(System.Globalization.CultureInfo.InvariantCulture);
+        ExplainTrace.Write(active, result, $"{path}:{attr}", writer);
+        Assert.Contains("effect=6735 (", writer.ToString());
+        Assert.Contains($"read=high:0:{operand}", writer.ToString());
+        Assert.Contains("matches final bits=True", writer.ToString());
     }
 
     private static FitInput Input(int type, int charge) => new(89808,

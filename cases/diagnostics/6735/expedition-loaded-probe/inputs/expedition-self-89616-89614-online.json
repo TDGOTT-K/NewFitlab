@@ -1,0 +1,9 @@
+{
+  "id": "expedition-self-89616-89614-online",
+  "source": "issue #677 explicit legacy static self reception",
+  "eft": "[Skua, Expedition self reception]\nSisters Expedition Command Burst, Expedition Pinpointing Charge\nSisters Core Probe Launcher, Sisters Core Scanner Probe /offline\nSalvager II\nSmall Tractor Beam II\nData Analyzer II\nRelic Analyzer II /offline\nSmall Shield Booster II\n",
+  "skills": "all5",
+  "states": {
+    "high:0": "online"
+  }
+}

@@ -15,7 +15,8 @@ internal static class ExpeditionBurst
         + "hull5796 and location groups538/1122 range54 use PostPercent, skill25863 reaches73; "
         + "location selectors do not require receiver modules online; native stacking metadata is retained; "
         + "generic6737 and independent Expedition skill/hull effects still calculate final source strength; "
-        + "no new numerical capture or inventory regeneration during the execution/publication hold; "
+        + "native receiver controls use unloaded launchers; loaded-probe final1371 downstream propagation "
+        + "is incorrect/uncertified and separately owned by #752; its full negative controls remain preserved; "
         + "Information42527/43554/92455 reception remains unresolved and its numerical path unchanged; "
         + "external/multiple-source reception, fleet/range eligibility, emission/payment/fuel/duration "
         + "lifecycle remain unimplemented runtime behavior; not whole6735 or S2 completion";
