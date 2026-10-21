@@ -55,6 +55,9 @@ public sealed class InformationBurstTests
     public void UnsupportedSourceContextsAndExpeditionKeepTheirExistingNumericalPath()
     {
         Assert.DoesNotContain(Compile(42527, null, ModuleState.Active).Edges, e => e.EffectId == 6735);
+        var overloaded = Compile(42527, 42835, ModuleState.Overload);
+        Assert.Contains(overloaded.Issues, i => i.Code == "MODULE_STATE_UNSUPPORTED");
+        Assert.DoesNotContain(overloaded.Items, i => i.Path == "high:0" || i.Kind == ItemKind.Charge);
         foreach (var (type, charge) in new[] { (89608, 89612), (89615, 89613), (89616, 89614) })
             Assert.DoesNotContain(Compile(type, charge, ModuleState.Active).Edges, e => e.EffectId == 6735);
         var source = new FitModule(Rack.High, 0, 42527, ModuleState.Active, 42835);

@@ -34,6 +34,7 @@ public static class SpecialEffects
         [ShieldCommandBurst.EffectId] = ShieldCommandBurst.SelfReception,
         [6732] = ArmorCommandBurst.SelfReception,
         [6735] = InformationBurst.SelfReception,
+        [MiningBurst.EffectId] = MiningBurst.SelfReception,
         [EntosisLink.EffectId] = EntosisLink.Apply,
         [InterdictionField.EffectId] = InterdictionField.Apply,
         [17] = MiningDroneYield,

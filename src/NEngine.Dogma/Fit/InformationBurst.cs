@@ -11,6 +11,7 @@ internal static class InformationBurst
     {
         var source = sink.Source;
         // Targets.EffectLive and the existing attribute guards supply source activation.
+        // Generic state admission rejects overload: these sources declare no overload effect.
         if (source.TypeId is not (42527 or 43554 or 92455)
             || source.Mutation is not null || source.Other < 0 || sink.Items[FitItems.Hull].CategoryId != 6)
             return;

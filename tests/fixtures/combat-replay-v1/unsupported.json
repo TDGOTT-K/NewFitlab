@@ -24,6 +24,36 @@
     "setup": "setup.setModuleState('a','high:0','active');"
   },
   {
+    "eft": "[Ferox, mining field]\nMining Foreman Burst I, Mining Laser Field Enhancement Charge\n",
+    "path": "high:0",
+    "effect": 6736,
+    "setup": "setup.setModuleState('a','high:0','active');"
+  },
+  {
+    "eft": "[Ferox, mining optimization]\nMining Foreman Burst II, Mining Laser Optimization Charge\n",
+    "path": "high:0",
+    "effect": 6736,
+    "setup": "setup.setModuleState('a','high:0','active');"
+  },
+  {
+    "eft": "[Ferox, mining preservation]\nPresidential Mining Foreman Burst, Mining Equipment Preservation Charge\n",
+    "path": "high:0",
+    "effect": 6736,
+    "setup": "setup.setModuleState('a','high:0','active');"
+  },
+  {
+    "eft": "[Ferox, mining efficiency]\nMining Foreman Burst II, Mining Laser Efficiency Charge\n",
+    "path": "high:0",
+    "effect": 6736,
+    "setup": "setup.setModuleState('a','high:0','active');"
+  },
+  {
+    "eft": "[Ferox, mining unloaded]\nMining Foreman Burst I\n",
+    "path": "high:0",
+    "effect": 6736,
+    "setup": "setup.setModuleState('a','high:0','active');"
+  },
+  {
     "eft": "[Rorqual, panic]\nPulse Activated Nexus Invulnerability Core\n",
     "path": "high:0",
     "effect": 6719,
