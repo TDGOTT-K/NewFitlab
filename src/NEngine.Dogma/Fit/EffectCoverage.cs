@@ -48,6 +48,7 @@ public static class EffectCoverage
                 : effect.EffectId == 6734 ? SkirmishCommandBurst.CoverageReason
                 : effect.EffectId == 6753 ? TitanPhenomena.CoverageReason
                 : effect.EffectId == Panic.EffectId ? Panic.CoverageReason
+                : effect.EffectId == ShieldCommandBurst.EffectId ? ShieldCommandBurst.CoverageReason
                 : effect.EffectId == 6732 ? ArmorCommandBurst.CoverageReason
                 : effect.EffectId == EntosisLink.EffectId ? EntosisLink.CoverageReason
                 : effect.EffectId == InterdictionField.EffectId ? InterdictionField.CoverageReason
@@ -124,8 +125,6 @@ public static class EffectCoverage
             + "source amount97 remains independent; recipient/runtime behavior is unimplemented",
         6478 or 6479 or 6481 or 6482 or 6513 or 6714
             => "area electronic warfare is applied to combat targets at runtime",
-        6733 => "shield burst receiver application is unimplemented; "
-            + "source charge/skill/hull modifiers are generic (6737/6777/5573)",
         6735 => "information burst receiver application is unimplemented; "
             + "source charge/skill/hull modifiers are generic (6737/6778/5575)",
         6736 => "mining burst receiver application is unimplemented; "

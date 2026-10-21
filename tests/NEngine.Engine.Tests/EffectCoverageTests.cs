@@ -287,7 +287,7 @@ public sealed class EffectCoverageTests
     [InlineData(4928, EffectCoverageCategory.Handler)] // initial static armor only; no runtime adaptation
     [InlineData(6719, EffectCoverageCategory.Handler)] // Static own hull only; runtime remains unimplemented.
     [InlineData(6732, EffectCoverageCategory.Handler)] // bounded self reception; overall remains unimplemented
-    [InlineData(6733, EffectCoverageCategory.Runtime)] // shield receivers; source modifiers are generic
+    [InlineData(6733, EffectCoverageCategory.Handler)] // bounded self reception; overall still unimplemented
     [InlineData(6734, EffectCoverageCategory.Handler)] // bounded own-fit subset; overall still unimplemented
     [InlineData(6735, EffectCoverageCategory.Runtime)] // information receivers; source modifiers are generic
     [InlineData(6736, EffectCoverageCategory.Runtime)] // mining receivers; source modifiers are generic
