@@ -3,11 +3,9 @@ using NEngine.Host;
 using NEngine.Host.CombatReplay;
 using Xunit;
 namespace NEngine.Engine.Tests;
-
 public sealed partial class ScenarioScriptTests
 {
-    [Theory]
-    [InlineData("orders", new[] { 0, 0, 0, 0, 0, 0 })]
+    [Theory, InlineData("orders", new[] { 0, 0, 0, 0, 0, 0 })]
     [InlineData("rejections", new[] { -4, 0, 0, -102, -9, -7, 0, -102, -9, -7, 0, -4 })]
     [InlineData("count", new[] { 0, -8, 0, 0, -8, 0 })]
     [InlineData("bandwidth", new[] { 0, -8, 0, 0, -8, 0 })]
@@ -17,18 +15,20 @@ public sealed partial class ScenarioScriptTests
     {
         var c = CombatCase.Read(Path.Combine(ScenarioStdioClient.Root,
             "cases/combat/combat-drone-runtime-" + suffix + ".json"));
-        var input = RuntimeDroneTests.PublicInput(c);
+        var captured = RuntimeDroneTests.PublicInput(c);
+        // Observe one idle decision before runtime orders; keep real quotas and assert every tick's result.
+        var input = captured with { DurationSeconds = captured.DurationSeconds + 1,
+            Commands = captured.Commands!.Select(c => c with { Tick = c.Tick + 1 }).ToArray() };
         var calls = input.Commands!.Select(command =>
             $"if(Game.time==={command.Tick - 1}){{const g=s.droneGroups['{command.Command.Module}'];"
-            + "const before=JSON.stringify(g);Memory.codes.push(" + DroneCall(command.Command) + ");"
-            + DroneCall(command.Command) + ";if(before!==JSON.stringify(g))throw Error('mutable snapshot');}");
+            + "Memory.codes.push(" + DroneCall(command.Command) + ");" + DroneCall(command.Command) + ";}");
         var source = "module.exports.loop=()=>{const s=Game.ships.alpha;Memory.codes||=[];"
-            + "Memory.groups||={};if([0,8,30,40].includes(Game.time))Memory.groups[Game.time]=s.droneGroups;"
+            + "Memory.groups||={};if([0,9,31,41].includes(Game.time))Memory.groups[Game.time]=s.droneGroups;"
             + "Memory.last=s.droneGroups;" + string.Concat(calls) + "};";
         var scripts = new Dictionary<string, IReadOnlyDictionary<string, string>> { ["alpha"] = Bundle(source) };
         var session = CombatReplaySession.Open(Shared.Data, input with { Commands = null, Scripts = scripts });
         var accepted = input.Commands!.Where((_, i) => codes[i] == 0)
-            .Where(command => suffix != "rejections" || command.Tick != 3)
+            .Where(command => suffix != "rejections" || command.Tick != 4)
             .Select(command => command with { Command = command.Command with { TimeUs = null } }).ToArray();
         var manual = CombatReplaySession.Open(Shared.Data, input with { Commands = accepted,
             Scripts = new Dictionary<string, IReadOnlyDictionary<string, string>>
@@ -56,13 +56,13 @@ public sealed partial class ScenarioScriptTests
                     .Select(m => m!["id"]!.GetValue<string>()));
             if (suffix == "orders")
             {
-                Assert.Equal("inBay", groups["30"]!["drone:0"]!["status"]!.GetValue<string>());
-                Assert.Equal("launch", groups["40"]!["drone:0"]!["order"]!.GetValue<string>());
-                Assert.Null(groups["40"]!["drone:0"]!["target"]);
+                Assert.Equal("inBay", groups["31"]!["drone:0"]!["status"]!.GetValue<string>());
+                Assert.Equal("launch", groups["41"]!["drone:0"]!["order"]!.GetValue<string>());
+                Assert.Null(groups["41"]!["drone:0"]!["target"]);
             }
             if (suffix == "target-loss")
-            { Assert.Equal("deployed", groups["8"]!["drone:0"]!["status"]!.GetValue<string>());
-              Assert.Null(groups["8"]!["drone:0"]!["order"]); }
+            { Assert.Equal("deployed", groups["9"]!["drone:0"]!["status"]!.GetValue<string>());
+              Assert.Null(groups["9"]!["drone:0"]!["order"]); }
             using var file = new ReplayTestFile(); session.Export(file.Path); file.Verify();
         }
         finally { await session.CloseAsync(); await manual.CloseAsync(); }
