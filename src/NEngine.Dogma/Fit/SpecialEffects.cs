@@ -33,6 +33,7 @@ public static class SpecialEffects
         [Panic.EffectId] = Panic.SelfReception,
         [ShieldCommandBurst.EffectId] = ShieldCommandBurst.SelfReception,
         [6732] = ArmorCommandBurst.SelfReception,
+        [MiningBurst.EffectId] = MiningBurst.SelfReception,
         [EntosisLink.EffectId] = EntosisLink.Apply,
         [InterdictionField.EffectId] = InterdictionField.Apply,
         [17] = MiningDroneYield,

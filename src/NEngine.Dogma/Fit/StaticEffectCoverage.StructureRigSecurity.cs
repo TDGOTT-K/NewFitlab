@@ -9,6 +9,7 @@ public static partial class StaticEffectCoverage
         6732 => ArmorCommandBurst.StaticCoverage(out reason),
         6733 => ShieldCommandBurst.StaticCoverage(out reason),
         6734 => SkirmishCommandBurst.StaticCoverage(out reason),
+        6736 => MiningBurst.StaticCoverage(out reason),
         6753 => TitanPhenomena.StaticCoverage(out reason),
         6672 => StructureRigSecurityStaticCoverage(out reason),
         _ => AreaDampOrBubbleStaticCoverage(effectId, out reason),
