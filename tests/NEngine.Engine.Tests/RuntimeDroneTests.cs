@@ -18,11 +18,14 @@ public sealed class RuntimeDroneTests
 {
     private static string Root => ScenarioStdioClient.Root;
     private static CombatCase Case(string suffix) => CombatCase.Read(Path.Combine(Root,
-        "cases/combat/combat-drone-runtime-" + suffix + ".json"));
+        "cases/combat/combat-drone-" + (suffix.StartsWith("orbit-", StringComparison.Ordinal)
+            ? suffix : "runtime-" + suffix) + ".json"));
 
     [Theory]
     [InlineData("orders", 1209), InlineData("rejections", 980), InlineData("count", 1578)]
     [InlineData("bandwidth", 1200), InlineData("target-loss", 636)]
+    [InlineData("orbit-journey", 1074), InlineData("orbit-bay", 788)]
+    [InlineData("orbit-replacement", 828), InlineData("orbit-owner-loss", 509)]
     public void All_captured_observations_match_and_changed_orders_cannot_pass(string suffix, int count)
     {
         var c = Case(suffix);
@@ -36,27 +39,35 @@ public sealed class RuntimeDroneTests
         Assert.Equal(count, actual.Count);
         var mismatches = judge.JudgeStats(actual, [reference]).Mismatches;
         Assert.True(mismatches.Count == 0, string.Join(Environment.NewLine, mismatches.Select(m => m.Detail)));
-        var changed = c.Input.DroneCommands!.Select(command => command.Kind == "launch"
-            ? command with { Kind = "engage", Target = "zeta" } : command).ToArray();
+        var orbit = c.Input.DroneCommands!.Any(command => command.Kind == "returnAndOrbit");
+        var changed = c.Input.DroneCommands!.Select(command => command.Kind == "returnAndOrbit"
+            ? command with { Kind = "returnToBay" } : !orbit && command.Kind == "launch"
+                ? command with { Kind = "engage", Target = "zeta" } : command).ToArray();
         var output = CombatCaseRunner.Run(c with { Input = c.Input with { DroneCommands = changed } }, Shared.Data);
         Assert.NotEmpty(judge.JudgeStats(output, [reference]).Mismatches);
     }
 
     [Theory]
-    [InlineData(0), InlineData(1000000), InlineData(12000000), InlineData(20000000)]
-    [InlineData(30000000), InlineData(40000000), InlineData(42000000), InlineData(42500000)]
-    public void Runtime_identity_task_capacity_and_timers_restore_bitwise(long checkpoint)
+    [InlineData("orders", 0), InlineData("orders", 1000000), InlineData("orders", 12000000)]
+    [InlineData("orders", 20000000), InlineData("orders", 30000000), InlineData("orders", 40000000)]
+    [InlineData("orders", 42000000), InlineData("orders", 42500000)]
+    [InlineData("orbit-journey", 13050000), InlineData("orbit-journey", 60000000)]
+    [InlineData("orbit-journey", 100000000), InlineData("orbit-owner-loss", 23600000)]
+    [InlineData("orbit-owner-loss", 23625000), InlineData("orbit-replacement", 8000000)]
+    public void Runtime_identity_task_capacity_and_timers_restore_bitwise(string suffix, long checkpoint)
     {
-        var session = CombatAdmission.Compile(Case("orders").Input.Scenario(Shared.Data)).Value!;
+        var c = Case(suffix);
+        var end = Math.Max(60000000, c.ObserveAtUs[^1]);
+        var session = CombatAdmission.Compile(c.Input.Scenario(Shared.Data)).Value!;
         var sim = new Simulation(session.Simulation);
         sim.AdvanceTo(checkpoint);
         var snapshot = sim.Capture();
-        sim.AdvanceTo(60000000);
+        sim.AdvanceTo(end);
         var hash = sim.StateHash(); var events = sim.DrainEvents();
-        sim.Restore(snapshot); sim.AdvanceTo(60000000);
+        sim.Restore(snapshot); sim.AdvanceTo(end);
         Assert.Equal(hash, sim.StateHash()); Assert.Equal(events, sim.DrainEvents());
         var fork = new Simulation(session.Simulation);
-        fork.Restore(snapshot); fork.AdvanceTo(60000000);
+        fork.Restore(snapshot); fork.AdvanceTo(end);
         Assert.Equal(hash, fork.StateHash());
     }
 
@@ -173,6 +184,7 @@ public sealed class RuntimeDroneTests
     [Theory]
     [InlineData("orders"), InlineData("rejections"), InlineData("count")]
     [InlineData("bandwidth"), InlineData("target-loss")]
+    [InlineData("orbit-journey"), InlineData("orbit-bay"), InlineData("orbit-replacement")]
     public async Task Public_orders_match_captured_group_lifecycle_targets_resources_and_export(string suffix)
     {
         var c = Case(suffix);
@@ -202,6 +214,25 @@ public sealed class RuntimeDroneTests
                     var carrierGroups = frame.Entities.Single(e => e.Id == group.Ship).DroneGroups!;
                     Assert.Equal(reference[bay + "occupiedActive"], carrierGroups.Sum(g => g.OccupiedActive));
                     Assert.Equal(reference[bay + "occupiedBandwidth"], carrierGroups.Sum(g => g.OccupiedBandwidth));
+                    if (!suffix.StartsWith("orbit-", StringComparison.Ordinal)) continue;
+                    var stats = new Dictionary<string, double>();
+                    for (var i = 0; i < observed.Members.Count; i++)
+                    {
+                        var member = observed.Members[i];
+                        var pathMember = time + "/ships/" + group.Ship + ".drone." + group.Members[i] + "/drone/";
+                        var orbit = reference[pathMember + "returnAndOrbit"] == 1;
+                        if (orbit) Assert.Equal("returnAndOrbit", observed.Order);
+                        if (member.Status == "inBay") continue;
+                        var entity = frame.Entities.Single(e => e.Id == member.Id);
+                        for (var axis = 0; axis < 3; axis++)
+                        {
+                            stats[pathMember + "xyz"[axis]] = entity.Pos[axis];
+                            stats[pathMember + "v" + "xyz"[axis]] = entity.Vel[axis];
+                        }
+                    }
+                    var tolerance = CaseFiles.ReadTolerance(Root);
+                    Assert.All(stats, s => Assert.True(tolerance.Close(s.Key, reference[s.Key], s.Value),
+                        s.Key + ": " + s.Value + " != " + reference[s.Key]));
                 }
             }
             var initial = session.InitialFrame.Entities.Single(e => e.Id == "alpha").DroneGroups!;
@@ -220,10 +251,11 @@ public sealed class RuntimeDroneTests
         finally { await session.CloseAsync(); }
     }
 
-    private static ScenarioInput PublicInput(CombatCase c)
+    internal static ScenarioInput PublicInput(CombatCase c)
     {
         using var source = JsonDocument.Parse(File.ReadAllText(Path.Combine(Root,
-            "tools/capture/combat/drone_scenarios.json")));
+            "tools/capture/combat/" + (c.CaptureFamily is null ? "drone_scenarios.json"
+                : "drone_orbit_scenarios.json"))));
         var pilots = source.RootElement.EnumerateArray().Single(s => s.GetProperty("id").GetString() == c.Id)
             .GetProperty("pilots").EnumerateArray().ToDictionary(p => p.GetProperty("id").GetString()!);
         var ships = c.Input.Ships.Where(s => s.Drone is null).Select(s => new ScenarioShip(s.Id, s.Team, s.Id,
@@ -236,7 +268,8 @@ public sealed class RuntimeDroneTests
         var commands = c.Input.DroneCommands!.Select(command => new ScenarioCommand((int)(command.TimeUs / 1000000),
             ships.Single(s => s.Id == command.Ship).Team, new(command.Ship, command.Kind switch
             {
-                "launch" => "droneLaunch", "engage" => "droneEngage", _ => "droneReturnToBay",
+                "launch" => "droneLaunch", "engage" => "droneEngage",
+                "returnAndOrbit" => "droneReturnAndOrbit", _ => "droneReturnToBay",
             }, command.Group, command.Target, command.TimeUs))).ToArray();
         return new(c.Input.Seed, (int)(c.ObserveAtUs[^1] / 1000000),
             ships.Select(s => new ScenarioTeam(s.Team, s.Team, "#fff")).ToArray(), ships, commands, Setup: setup);

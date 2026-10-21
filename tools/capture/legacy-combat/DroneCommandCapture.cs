@@ -14,7 +14,9 @@ internal static class DroneCommandCapture
         var groups = setup.GetProperty("droneGroups").Deserialize<DroneCaptureGroup[]>(Options)!;
         var commands = setup.GetProperty("droneCommands").Deserialize<DroneCaptureCommand[]>(Options)!;
         var times = setup.GetProperty("observeAtUs").Deserialize<long[]>()!;
-        Validate(world, groups, commands, times);
+        var orbit = setup.GetProperty("schemaVersion").GetInt32() == 21
+            && setup.GetProperty("captureFamily").GetString() == "drone-return-orbit-v1";
+        Validate(world, groups, commands, times, orbit);
         var wire = JsonSerializer.SerializeToNode(input, Options)!;
         PrepareInput(world, wire, setup, groups);
         var controllers = groups.Select(g => world.Ships.Single(s => s.Id == g.Ship).Team).Distinct()
@@ -26,7 +28,15 @@ internal static class DroneCommandCapture
         {
             simulation.RunUntil(time);
             Observe(world, simulation, time, groups, stats);
-            observations.Add(new
+            if (orbit) ObserveOrbit(world, time, stats);
+            observations.Add(orbit ? new
+            {
+                timeUs = time,
+                members = world.Ships.Where(s => s.Drone is not null).Select(s => new
+                {
+                    s.Id, drone = ScriptDrones.Describe(s), s.DroneTask, s.Position, s.Velocity, s.Navigation,
+                }).ToArray(),
+            } : (object)new
             {
                 timeUs = time,
                 members = world.Ships.Where(s => s.Drone is not null).Select(s => new
@@ -53,7 +63,7 @@ internal static class DroneCommandCapture
     }
 
     private static void Validate(WorldState world, DroneCaptureGroup[] groups, DroneCaptureCommand[] commands,
-        long[] times)
+        long[] times, bool orbit)
     {
         if (times.Length == 0 || times[0] != 0 || times.Any(t => t < 0 || t % 1_000_000 != 0)
             || times.Zip(times.Skip(1)).Any(pair => pair.First >= pair.Second))
@@ -88,7 +98,8 @@ internal static class DroneCommandCapture
             if (command.TimeUs <= 0 || command.TimeUs > times[^1] || command.TimeUs % 1_000_000 != 0
                 || command.Id.Length is 0 or >100
                 || !groups.Any(g => g.Ship == command.Ship && g.Path == command.Group)
-                || command.Kind is not ("launch" or "engage" or "returnToBay")
+                || command.Kind is not ("launch" or "engage" or "returnToBay" or "returnAndOrbit")
+                || command.Kind == "returnAndOrbit" && !orbit
                 || (command.Kind == "engage") != (command.Target is not null))
                 throw new InvalidDataException("Invalid bounded runtime drone command.");
         }
@@ -165,7 +176,7 @@ internal static class DroneCommandCapture
     {
         stats[path + "drone/status"] = ship.Drone!.Status switch
         {
-            "in_bay" => 0, "deployed" => 1, "returning" => 2, "destroyed" => 3,
+            "in_bay" => 0, "deployed" => 1, "returning" => 2, "destroyed" => 3, "abandoned" => 4,
             _ => throw new InvalidDataException("Unexpected drone lifecycle outside this evidence slice."),
         };
         stats[path + "drone/task"] = ship.DroneTask?.Status switch { null => 0, "active" => 1, "ended" => 2,
@@ -180,6 +191,18 @@ internal static class DroneCommandCapture
             stats[path + "drone/target/" + target.Id] = ship.DroneTask is
                 { Status: "active", Command.Kind: "EngageDrone" } task && task.Command.TargetId == target.Id ? 1 : 0;
             stats[path + "locks/" + target.Id] = ship.CompletedLocks.Contains(target.Id) ? 1 : 0;
+        }
+    }
+
+    private static void ObserveOrbit(WorldState world, long time, IDictionary<string, double> stats)
+    {
+        foreach (var ship in world.Ships.Where(s => s.Drone is not null))
+        {
+            var path = time + "/ships/" + ship.Id + "/drone/";
+            stats[path + "y"] = ship.Position.Y; stats[path + "z"] = ship.Position.Z;
+            stats[path + "vy"] = ship.Velocity.Y; stats[path + "vz"] = ship.Velocity.Z;
+            stats[path + "returnAndOrbit"] = ship.DroneTask is
+                { Status: "active", Command.Kind: "ReturnDrone" } ? 1 : 0;
         }
     }
 }
@@ -203,10 +226,12 @@ internal sealed class RuntimeDroneController(string team, WorldState world, Dron
             {
                 var member = group.Ship + ".drone." + group.Members[i];
                 var engage = command.Kind == "engage";
+                var task = engage || command.Kind == "returnAndOrbit";
                 intents.Add(new()
                 {
-                    Kind = engage ? "EngageDrone" : command.Kind == "launch" ? "LaunchDrone" : "RecallDrone",
-                    EntityId = engage ? member : group.Ship, TargetId = engage ? command.Target : member,
+                    Kind = engage ? "EngageDrone" : command.Kind == "returnAndOrbit" ? "ReturnDrone"
+                        : command.Kind == "launch" ? "LaunchDrone" : "RecallDrone",
+                    EntityId = task ? member : group.Ship, TargetId = engage ? command.Target : task ? null : member,
                     AbilityId = engage ? "attack" : null, ObservedRevision = observation.Revision,
                     CommandId = command.Id + "/" + i,
                 });
