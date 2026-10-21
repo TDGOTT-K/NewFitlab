@@ -14,18 +14,30 @@ internal static class DroneCommandCapture
         var groups = setup.GetProperty("droneGroups").Deserialize<DroneCaptureGroup[]>(Options)!;
         var commands = setup.GetProperty("droneCommands").Deserialize<DroneCaptureCommand[]>(Options)!;
         var times = setup.GetProperty("observeAtUs").Deserialize<long[]>()!;
+        var carrierLoss = setup.GetProperty("schemaVersion").GetInt32() == 21;
         Validate(world, groups, commands, times);
         var wire = JsonSerializer.SerializeToNode(input, Options)!;
         PrepareInput(world, wire, setup, groups);
         var controllers = groups.Select(g => world.Ships.Single(s => s.Id == g.Ship).Team).Distinct()
             .ToDictionary(team => team, team => (IController)new RuntimeDroneController(team, world, groups, commands));
+        if (setup.TryGetProperty("commands", out var turretCommands))
+        {
+            wire["commands"] = JsonNode.Parse(turretCommands.GetRawText());
+            foreach (var ship in world.Ships.Where(s => s.Drone is null && s.Abilities.Count != 0))
+                controllers.Add(ship.Team, new TurretController(ship.Id, turretCommands));
+        }
         var simulation = new Simulation(world, controllers);
         var stats = new SortedDictionary<string, double>(StringComparer.Ordinal);
         var observations = new List<object>();
         foreach (var time in times)
         {
             simulation.RunUntil(time);
-            Observe(world, simulation, time, groups, stats);
+            Observe(world, simulation, time, groups, stats, carrierLoss);
+            if (carrierLoss)
+            {
+                observations.Add(new { timeUs = time, ships = JsonSerializer.SerializeToNode(world.Ships, Options) });
+                continue;
+            }
             observations.Add(new
             {
                 timeUs = time,
@@ -123,7 +135,7 @@ internal static class DroneCommandCapture
     }
 
     private static void Observe(WorldState world, Simulation simulation, long time, DroneCaptureGroup[] groups,
-        IDictionary<string, double> stats)
+        IDictionary<string, double> stats, bool carrierLoss)
     {
         var prefix = time + "/";
         foreach (var kind in new[] { "DroneStateChanged", "CommandAccepted", "CommandRejected", "ShipDestroyed",
@@ -151,7 +163,10 @@ internal static class DroneCommandCapture
         {
             var path = prefix + "groups/" + group.Ship + "/" + group.Path + "/";
             var drones = group.Members.Select(m => world.Ships.Single(s => s.Id == group.Ship + ".drone." + m));
-            foreach (var status in new[] { "in_bay", "deployed", "returning", "destroyed" })
+            var statuses = carrierLoss
+                ? new[] { "in_bay", "deployed", "returning", "destroyed", "abandoned" }
+                : new[] { "in_bay", "deployed", "returning", "destroyed" };
+            foreach (var status in statuses)
                 stats[path + status] = drones.Count(s => s.Drone!.Status == status);
             stats[path + "engaging"] = drones.Count(s => s.DroneTask is
                 { Status: "active", Command.Kind: "EngageDrone" });
@@ -165,7 +180,7 @@ internal static class DroneCommandCapture
     {
         stats[path + "drone/status"] = ship.Drone!.Status switch
         {
-            "in_bay" => 0, "deployed" => 1, "returning" => 2, "destroyed" => 3,
+            "in_bay" => 0, "deployed" => 1, "returning" => 2, "destroyed" => 3, "abandoned" => 4,
             _ => throw new InvalidDataException("Unexpected drone lifecycle outside this evidence slice."),
         };
         stats[path + "drone/task"] = ship.DroneTask?.Status switch { null => 0, "active" => 1, "ended" => 2,

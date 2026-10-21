@@ -9,6 +9,7 @@ Warp stages only read/write owned files; the finite task caller owns every SDK/n
 """
 import argparse
 import hashlib
+import gzip
 import importlib.util
 import json
 import os
@@ -34,7 +35,7 @@ def digest(value):
 
 def write(path, value, validate):
     if validate:
-        previous = legacy.read(path)
+        previous = json.loads(gzip.decompress(path.read_bytes())) if path.suffix == ".gz" else legacy.read(path)
         if "generator" in value:
             # Legacy embeds build-path information: fresh builds have different DLL bytes.
             # Keep the original binary fingerprint; require the same pinned source and captured answers.
@@ -43,7 +44,10 @@ def write(path, value, validate):
         if previous != value:
             raise ValueError(f"CAPTURE_CHANGED: {path}")
     else:
-        legacy.save(path, value)
+        if path.suffix == ".gz":
+            path.write_bytes(gzip.compress(json.dumps(value, ensure_ascii=False).encode(), mtime=0))
+        else:
+            legacy.save(path, value)
 
 
 def offline_extract(work, configs):
@@ -76,13 +80,15 @@ def main():
     parser.add_argument("--retain-warp-evidence", type=Path, help="Retain existing native audit observations")
     parser.add_argument("--drone-commands", action="store_true",
                         help="Opt in to the schema-19 runtime drone evidence batch")
+    parser.add_argument("--carrier-loss", action="store_true",
+                        help="Opt in to schema-21 carrier destruction controls (unchanged runtime)")
     parser.add_argument("--heat-commands", action="store_true",
                         help="Opt in to schema-20 paid runtime heat command evidence")
     parser.add_argument("--offline-stage", choices=("extract", "requests", "audit", "export"),
                         help="File-only stage; no child process or implicit restore")
     parser.add_argument("--work", type=Path, help="Fresh owned U containing archives, native receipts and outputs")
     args = parser.parse_args()
-    if sum((args.warp_travel, args.drone_commands, args.heat_commands)) > 1:
+    if sum((args.warp_travel, args.drone_commands, args.heat_commands, args.carrier_loss)) > 1:
         parser.error("Warp, drone and heat batches are separate opt-in entrypoints")
     if args.native and (not args.warp_travel or not args.validate or args.work is None or args.offline_stage):
         parser.error("Native warp validation requires --warp-travel --validate --work <fresh directory>")
@@ -92,14 +98,15 @@ def main():
         parser.error("Retaining warp evidence requires the file-only audit stage")
     offline = args.offline_stage is not None
     retained_check = args.warp_travel and args.validate and not offline
-    if not retained_check and ((args.warp_travel or args.heat_commands) != offline
+    if not retained_check and ((args.warp_travel or args.heat_commands or args.carrier_loss and offline) != offline
                               or (offline and (args.work is None or not args.case))):
         parser.error("Offline capture requires --work and explicit --case inputs")
     if args.offline_stage == "audit" and not args.warp_travel:
         parser.error("Audit stage requires warp inputs")
-    if args.offline_stage == "export" and not args.heat_commands:
-        parser.error("Export stage requires heat inputs")
+    if args.offline_stage == "export" and not (args.heat_commands or args.carrier_loss):
+        parser.error("Export stage requires heat or carrier-loss inputs")
     config_name = "warp_travel_scenarios.json" if args.warp_travel else \
+        "carrier_loss_scenarios.json" if args.carrier_loss else \
         "drone_scenarios.json" if args.drone_commands else \
         "heat_scenarios.json" if args.heat_commands else "scenarios.json"
     configs = legacy.read(Path(__file__).with_name(config_name))
@@ -206,11 +213,14 @@ def main():
         if args.warp_travel:
             setup.update(warpTravelAudit=True, commands=config["commands"])
         version = config.get("schemaVersion", 1)
-        if version == 19:
+        if version in (19, 21):
             setup["schemaVersion"] = version
             setup["droneFits"] = {p["id"]: p["eft"] for p in config["pilots"] if "droneExperiment" in p}
             setup["droneGroups"] = config["droneGroups"]
             setup["droneCommands"] = config["droneCommands"]
+        if version == 21:
+            setup["commands"] = config["commands"]
+            setup["inactiveAbilities"] = config["inactiveAbilities"]
         if version == 20:
             setup["schemaVersion"] = version
             setup["heatFits"] = {p["id"]: p["eft"] for p in config["pilots"]}
@@ -297,6 +307,8 @@ def export(config, request, setup, directory, core, commit, manifest, args, outp
     # Semantic JSON hash is stable across indentation and platform newline differences.
     case_hash = digest(json.dumps(case, sort_keys=True, separators=(",", ":")).encode())
     evidence = {"request": request, "setup": setup, "capture": captured}
+    if version == 21:
+        evidence["sourceConfig"] = config
     evidence_hash = digest(json.dumps(evidence, sort_keys=True, separators=(",", ":")).encode())
     reference = {"case": case_id, "generator": {"tool": "legacy", "version": commit, "data": "3503375",
                  "coreDllSha256": digest(core.read_bytes()), "sourceSha256": manifest["source"]["sha256"],
@@ -312,7 +324,8 @@ def export(config, request, setup, directory, core, commit, manifest, args, outp
         (output / f"cases/combat/{subdirectory}").mkdir(parents=True, exist_ok=True)
     write(target / f"cases/combat/{subdirectory}{case_id}.json", case, args.validate)
     write(target / f"cases/ref/legacy/{case_id}.json", reference, args.validate)
-    write(target / f"cases/ref/legacy/combat-raw/{case_id}.json", evidence, args.validate)
+    suffix = ".json.gz" if version == 21 else ".json"
+    write(target / f"cases/ref/legacy/combat-raw/{case_id}{suffix}", evidence, args.validate)
     print(f"{case_id}: {len(captured['stats'])} legacy observations; DLL {digest(core.read_bytes())}", flush=True)
 
 

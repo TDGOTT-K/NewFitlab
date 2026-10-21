@@ -10,7 +10,7 @@ internal sealed partial class DroneModule
     {
         GuideRuntime(entity, context, true);
         var row = rows.Read(entity);
-        if (row.Status is DroneStatus.Deployed or DroneStatus.Returning)
+        if (row.Status is DroneStatus.Deployed or DroneStatus.Returning or DroneStatus.Abandoned)
             ScheduleRuntimeTick(entity, row.MotionEpoch, context);
     }
 
@@ -25,10 +25,11 @@ internal sealed partial class DroneModule
         ref readonly var drone = ref definition.Drones[definition.DroneOrdinal(entity)];
         var p = drone.Parameters;
         var row = rows.Read(entity);
+        if (row.Status == DroneStatus.Destroyed) return;
         var owner = space.Read(definition.Ship(drone.Owner));
         var body = atCommand ?? space.Read(entity);
         var now = context.TimeUs;
-        if (advance && row.Status is DroneStatus.Deployed or DroneStatus.Returning)
+        if (advance && row.Status is DroneStatus.Deployed or DroneStatus.Returning or DroneStatus.Abandoned)
             body = DroneMotion.Sample(row.Motion, p, now);
         if (row.Status == DroneStatus.Returning && (body.Position - owner.Position).Length() <= p.DockRange
             && (body.Velocity - owner.Velocity).Length() <= p.DockSpeed)

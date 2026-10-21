@@ -84,6 +84,9 @@ internal static class ReplayCorpus
             ["combat-drone-runtime-count"] = "Separate public replay and frozen comparisons: RuntimeDroneTests.",
             ["combat-drone-runtime-bandwidth"] = "Separate public replay and frozen comparisons: RuntimeDroneTests.",
             ["combat-drone-runtime-target-loss"] = "Separate public replay and frozen comparisons: RuntimeDroneTests.",
+            ["combat-drone-carrier-deployed"] = "Separate carrier-loss capture and public replay: CarrierLossTests.",
+            ["combat-drone-carrier-returning"] = "Separate returning carrier-loss capture/replay: CarrierLossTests.",
+            ["combat-drone-carrier-acquiring"] = "Separate pending-lock carrier-loss capture/replay: CarrierLossTests.",
             ["combat-heat-runtime-toggle"] =
                 "Offline native comparison and snapshot/event replay: ThermalCombatTests."
                 + " Native random identity eft-4 is not public high:0; no faithful public replay claimed.",
@@ -280,16 +283,22 @@ internal static class ReplayCorpus
             {
                 var path = "drone:" + d.Index;
                 var deployed = fixture.Input.Ships.Where(s => s.Drone?.Owner == ship.Id
-                    && s.Drone.FitPath == path).ToArray();
+                    && s.Drone.FitPath == path && s.Drone.InitialStatus != "in_bay").ToArray();
                 setup.Append($"setup.setDroneState({Json(ship.Id)},{Json(path)},{deployed.Length});");
                 if (deployed.Length == 0) continue;
-                setup.Append($"setup.setDroneTarget({Json(ship.Id)},{Json(path)},{Json(deployed[0].Drone!.Target)});");
-                Add(deployed[0].Drone!.RecallAtUs, ship, new(ship.Id, "deactivate", path));
+                if (deployed[0].Drone!.Target is { } target)
+                    setup.Append($"setup.setDroneTarget({Json(ship.Id)},{Json(path)},{Json(target)});");
+                if (deployed[0].Drone!.InitialStatus is null)
+                    Add(deployed[0].Drone!.RecallAtUs, ship, new(ship.Id, "deactivate", path));
             }
         }
         foreach (var command in fixture.Input.Commands ?? [])
             Add(command.TimeUs, fixture.Input.Ships.Single(s => s.Id == command.Ship),
                 new(command.Ship, "activate", paths[command.Ship + "/" + command.Module], command.Target));
+        foreach (var command in fixture.Input.DroneCommands ?? [])
+            Add(command.TimeUs, fixture.Input.Ships.Single(s => s.Id == command.Ship),
+                new(command.Ship, command.Kind switch { "launch" => "droneLaunch", "engage" => "droneEngage",
+                    _ => "droneReturnToBay" }, command.Group, command.Target));
         var duration = Math.Max(1, checked((int)(fixture.ObserveAtUs[^1] / CombatRuleSet.TickUs)));
         return new(fixture.Input.Seed, duration,
             ships.Select(s => s.Team).Distinct().Select(t => new ScenarioTeam(t, t, "#fff")).ToArray(),

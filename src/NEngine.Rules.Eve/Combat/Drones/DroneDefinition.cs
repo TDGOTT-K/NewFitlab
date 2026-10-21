@@ -33,7 +33,7 @@ internal static class DroneLifecyclePolicy
 public sealed record DroneDefinition(string Id, int Owner, int Target, int Weapon,
     DroneRuntimeParameters Parameters);
 
-public enum DroneStatus : byte { InBay, Deployed, Returning, Destroyed }
+public enum DroneStatus : byte { InBay, Deployed, Returning, Destroyed, Abandoned }
 
 public enum DroneOrder : byte { Launch = 4, Engage, ReturnToBay }
 public sealed record CombatDroneCommand(string Id, long TimeUs, string Ship, string Group, string Kind,

@@ -54,6 +54,12 @@ internal sealed partial class ReplayProjection
         var drone = runtime.Definition.Drones[ordinal];
         var owner = runtime.Definition.Ships[drone.Owner];
         if ((DroneStatus)e.Value == DroneStatus.Returning) return;
+        if ((DroneStatus)e.Value == DroneStatus.Abandoned)
+        {
+            output.Add(Event(e.TimeUs, "droneState", owner.Id, droneInfos[ordinal].Id, null,
+                new() { ["status"] = "abandoned", ["reason"] = EveReasonText.Of((EveReason)e.Reason) }));
+            return;
+        }
         if ((DroneStatus)e.Value is DroneStatus.InBay or DroneStatus.Destroyed)
         {
             if (!liveDrones.Remove(ordinal)) return;
@@ -101,7 +107,8 @@ internal sealed partial class ReplayProjection
             var hp = defense.Hitpoints(e, runtime.World.TimeUs);
             entities.Add(new(droneInfos[d].Id, Vector(body.Position), Vector(body.Velocity), Heading(body.Velocity),
                 Array.AsReadOnly(new[] { hp.Shield, hp.Armor, hp.Hull }), capacitor.Amount(e, runtime.World.TimeUs),
-                "alive", null, [], [], new(null, null, null), Frozen(new Dictionary<string, double?>())));
+                Api<DroneApi>(EveModule.Drones).Read(e).Status == DroneStatus.Abandoned ? "abandoned" : "alive",
+                null, [], [], new(null, null, null), Frozen(new Dictionary<string, double?>())));
         }
     }
 }

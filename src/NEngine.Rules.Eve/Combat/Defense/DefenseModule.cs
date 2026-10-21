@@ -133,6 +133,10 @@ internal sealed partial class DefenseModule(CombatDefinition definition) : ISimu
         var data = command.Data;
         switch ((DefenseCommand)data.Code)
         {
+            case DefenseCommand.DestroyCarriedDrone:
+                rows.Write(data.Target, new(0, context.TimeUs, 0, 0));
+                Destruction.Notify(context, data.Target, definition, fitted);
+                return;
             case DefenseCommand.RepairShield: Repair(data, RepairLayer.Shield, context); return;
             case DefenseCommand.RepairArmor: Repair(data, RepairLayer.Armor, context); return;
             case DefenseCommand.RepairHull: Repair(data, RepairLayer.Hull, context); return;

@@ -16,10 +16,7 @@ internal static class Destruction
         context.Send(EveModules.Id(EveModule.Turrets), data);
         context.Send(EveModules.Id(EveModule.Capacitor), data);
         if (definition.LiveControls) context.Send(EveModules.Id(EveModule.Space), data);
-        // Runtime tasks end at the damage boundary even without replay projection. Admission makes the
-        // runtime roster homogeneous; fixed-drone fixtures keep their existing notification behavior.
-        if (definition.HasDrones && (definition.ReplayProjection || definition.Drones[0].Parameters.RuntimeOrders))
-            context.Send(EveModules.Id(EveModule.Drones), data);
+        if (definition.HasDrones) context.Send(EveModules.Id(EveModule.Drones), data);
         if (!definition.ReplayProjection) return;
         CycleLifecycle.Notify(definition, fitted, context, ship);
     }

@@ -37,7 +37,8 @@ foreach (var s in world.Ships)
     foreach (var a in s.Abilities)
     {
         a.Active = true;
-        if (version is 11 or 12 && setup.GetProperty("inactiveAbilities").TryGetProperty(s.Id, out var inactive))
+        if (version is 11 or 12 or 21
+            && setup.GetProperty("inactiveAbilities").TryGetProperty(s.Id, out var inactive))
             a.Active = !inactive.EnumerateArray().Any(i => i.GetString() == a.Id);
         a.TargetId = version == 16 ? setup.GetProperty("energyTargets").GetProperty(s.Id).GetString()
             : version == 15 ? setup.GetProperty("repairTargets").GetProperty(s.Id)
@@ -119,7 +120,7 @@ var input = new
     }).ToArray(),
 };
 var controllers = new Dictionary<string, IController>();
-if (version == 19)
+if (version is 19 or 21)
 {
     Console.WriteLine(DroneCommandCapture.Run(world, input, setup));
     return;
