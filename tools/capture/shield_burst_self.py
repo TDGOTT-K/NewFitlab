@@ -170,9 +170,10 @@ def capture(args, types, data, evidence):
         save(DIRECTORY / (case["id"] + ".json"), observed)
         print("OK " + case["id"], flush=True)
     save(DIRECTORY / "audit.json", evidence)
+    return work
 
 
-def validate(types, evidence):
+def validate(types, evidence, raw=None):
     assert read(DIRECTORY / "audit.json") == evidence
     count = 0
     for case in cases(types):
@@ -180,6 +181,17 @@ def validate(types, evidence):
         observed = read(DIRECTORY / (case["id"] + ".json"))
         validate_control(case, observed)
         assert read(ROOT / f"cases/ref/legacy/{case['id']}.json")["generator"] == observed["generator"]
+        assert observed["generator"]["version"] == COMMIT
+        assert observed["generator"]["sourceSha256"] == evidence["sdeSha256"]
+        if raw:
+            directory = raw / case["id"]
+            assert observed["rawSha256"] == {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
+                                             for p in sorted(directory.glob("*.json"))}
+            assert read(directory / "fit-all5.json") == observed["request"]
+            assert read(directory / "metrics.json") == observed["context"]
+            for damage in ("em", "thermal", "kinetic", "explosive"):
+                assert read(directory / f"metrics-ehp-{damage}.json") == dict(observed["context"],
+                    incomingDamage={d: int(d == damage) for d in ("em", "thermal", "kinetic", "explosive")})
         if case["id"].endswith("-active"):
             active = observed["analysis"]
             online = read(DIRECTORY / (case["id"].removesuffix("-active") + "-online.json"))["analysis"]
@@ -202,12 +214,13 @@ def main():
     parser.add_argument("--legacy-root", type=Path, default=LEGACY)
     parser.add_argument("--capture", action="store_true")
     parser.add_argument("--cli", type=Path, help="Reuse an unchanged frozen CLI built by the existing collector")
+    parser.add_argument("--raw", type=Path, help="Validate all retained original input/context/output hashes")
     parser.add_argument("--work-root", type=Path, default=Path("C:/ci-diag"))
     args = parser.parse_args()
     types, data, evidence = original(args)
     if args.capture:
-        capture(args, types, data, evidence)
-    validate(types, evidence)
+        args.raw = capture(args, types, data, evidence)
+    validate(types, evidence, args.raw)
 
 
 if __name__ == "__main__":
