@@ -217,10 +217,11 @@ public sealed class EffectCoverageTests
         Assert.Equal(expected, entry.TypeIds);
         Assert.Contains("addCommandBonus", entry.Reason);
         Assert.Contains("one cold loaded active Information source", entry.Reason);
-        Assert.Contains("Expedition 89608/89615/89616 numerical path is unchanged", entry.Reason);
         Assert.Contains("unimplemented runtime behavior", entry.Reason);
         Assert.Contains("541#issuecomment-6150898286", entry.Reason);
-        foreach (var id in new[] { 6737, 6778, 5575 })
+        Assert.Contains("partial Expedition static self-reception", entry.Reason);
+        Assert.Contains("not whole6735 or S2 completion", entry.Reason);
+        foreach (var id in new[] { 6737, 6778, 5575, 208, 6775, 12530, 12531, 12838, 12839 })
             Assert.Equal(EffectCoverageCategory.Generic,
                 EffectCoverage.Classify(Shared.Data, Shared.Data.Effect(id), out _));
     }

@@ -65,6 +65,7 @@ public static class FitCompiler
                     continue;
                 if (!FitSkills.Applies(data, items[FitItems.Hull], item, te.EffectId)) continue;
                 var sink = new EdgeSink(edges, items, item.Index, te.EffectId);
+                if (te.EffectId == ExpeditionBurst.EffectId && ExpeditionBurst.TryApply(sink)) continue;
                 if (SpecialEffects.Handlers.TryGetValue(te.EffectId, out var handler))
                 {
                     handler(data, sink);

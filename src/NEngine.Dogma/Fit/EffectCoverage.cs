@@ -45,7 +45,7 @@ public static class EffectCoverage
         // A bounded static receiver handler must not grant command-burst combat admission.
         if (effect.EffectId == 6735)
             return Verdict(EffectCoverageCategory.Runtime,
-                "partial information self-reception only; emission and runtime receivers remain unsupported",
+                "partial information/Expedition self-reception only; emission and runtime receivers unsupported",
                 out reason);
         if (SpecialEffects.Handlers.ContainsKey(effect.EffectId))
             return Verdict(EffectCoverageCategory.Handler, effect.EffectId == 4928
