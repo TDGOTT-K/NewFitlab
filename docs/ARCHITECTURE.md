@@ -1179,9 +1179,13 @@ R1(1) 按[用户批准的边界](https://github.com/TDGOTT-K/NewFitlab/issues/35
 
 原 R1 清单保持 17 个公开通过、13 个排除。下列各项单独记账，不增加原 R1 通过或排除数；
 来源及 fixture 的全部 ID 均须恰好归类一次，不能按 schema 版本、前缀或分组忽略新案例。
-`ReplayCorpus.ValidateAccounting` 同时守住导出器与测试的边界；`FixtureOnlyIds` 逐一列出不在 legacy
-`scenarios.json` 中的十个 C3 排除 fixture（由 `missile_cases.py` 生成）及无参考的
-`combat-station-resupply`，不改变它们的原有分类。导航的独立公开覆盖保留原实验，不以其他运动负载代替。
+`ReplayCorpus.ValidateAccounting` 同时守住 `ne check`（含单案例）、导出器与测试的边界；递归发现
+`tools/capture/combat/` 全部 JSON 来源和 `cases/combat/` 全部 JSON fixture，不按 schema、前缀或组筛选。
+`FixtureOnlyIds` 逐一列出十个 C3 排除 fixture（由 `missile_cases.py` 生成）、无参考的
+`combat-station-resupply` 及自含来源的两份 cycle/lock 命令配置；仅这两份旧配置沿用文件名身份，
+其余来源/fixture 必须有非空 ID，fixture ID 必须匹配文件名，重复、未知和缺失身份均失败。
+`DerivedCases` 将无磁盘 fixture 的单个 counted warp 入口绑定到 `warp-audit-local-endpoint`；
+五份 audit 来源另记辅助，不冒充五个 fixture 或额外通过。导航的独立公开覆盖仍保留原实验。
 
 | 独立案例 ID | 记账及具体覆盖 |
 |---|---|
@@ -1196,6 +1200,24 @@ R1(1) 按[用户批准的边界](https://github.com/TDGOTT-K/NewFitlab/issues/35
 | `combat-drone-runtime-count` | 独立：RuntimeDroneTests；拟合五机上限，返回期间占用、入舱后释放及另一组放出。 |
 | `combat-drone-runtime-bandwidth` | 独立：RuntimeDroneTests；拟合带宽，返回期间占用及入舱后释放；不把成员命令聚合冒充原生原子组命令。 |
 | `combat-drone-runtime-target-loss` | 独立：RuntimeDroneTests；目标消失结束任务但不自动回舱，可显式攻击存活目标；不含 #636 返回环绕。 |
+| `combat-heat-runtime-toggle` | 独立：仅离线 [Unchanged_capture_matches_every_observation_including_restore](../tests/NEngine.Engine.Tests/ThermalCombatTests.cs) 对原 schema20 的 461 项原生数值逐项比对并验证 snapshot/事件观测恢复，`CombatCases` 计一次通过；原来源 `heat_scenarios.json` 的 EFT、种子、全套 1/2/3/6/9/12 s 命令及 raw 均保留。原生随机身份 `eft-4` 不等于公开路径 `high:0`，公开 setup 无原生随机身份入口，故不计忠实公开回放；同文件 `Public_commands_observe_requested_applied_paid_cycle_and_replay` 是另一个控制（6 s 停用），不替代原实验或提供其独立数值证明。 |
+| `combat-heat-self-burnout` | 独立：仅离线同一 [ThermalCombatTests](../tests/NEngine.Engine.Tests/ThermalCombatTests.cs) 对原 schema20 的 412 项原生数值及 snapshot/事件观测恢复比对；另有烧毁边界逐位事件/状态恢复与零分配回归，`CombatCases` 计一次通过。原 seed4065、`gun1` 随机身份及初始 0.1 HP 均保留；公开 setup 不接受模块初始耐久或原生随机身份，不计忠实公开回放，不以默认耐久/另一个随机样本替代。 |
+| `combat-heat-neighbour-burnout` | 独立：仅离线同一 [ThermalCombatTests](../tests/NEngine.Engine.Tests/ThermalCombatTests.cs) 对原 schema20 的 1623 项原生数值及 snapshot/事件观测恢复比对，`CombatCases` 计一次通过；原 seed16503、`gun1`/`gun2` 随机身份、未激活 online 邻件 `gun2` 初始 0.1 HP 与烧毁后的三次拒绝保留。公开 setup 不能表达该初始耐久/原生随机身份，不计忠实公开回放，公共过载 smoke 不作替代。 |
+| `combat-warp-native-local-endpoint` | 独立：`WarpCases` 对 [#724 保留并绑定的原生来源](../tools/capture/combat/warp_travel_scenarios.json) `warp-audit-local-endpoint` 全部九帧位置/速度/电容、离开/到达时刻与支付作原容差比对，计一次通过；[Public_travel_matches_native_snapshots_and_events_with_explicit_one_second_origin](../tests/NEngine.Engine.Tests/WarpTravelTests.cs) 保留原 All 5 裸 Rifter、500000 m 端点、零 offset，显式将原生 0 s 命令和全部观测平移至公开 1 s 后比对并 export/verify。此项为忠实独立公开覆盖，不增加原 R1 数字。 |
+| `combat-cycle-end` | 独立：自含来源的旧命令配置，无单独来源 ID/schema；[CycleControlTests](../tests/NEngine.Engine.Tests/CycleControlTests.cs) 对实际原生 paid armor delivery 比对，保留原生立即清除 active 与缺少独立 auto-repeat 控制的精确参考缺口，不宣称全状态原生等价，不增加 `ne check` 或原 R1 通过数。 |
+| `combat-parallel-locks` | 独立：自含来源的旧命令配置，无单独来源 ID/schema；[Parallel_acquisition_limits_cancellation_and_completion_match_unchanged_reference](../tests/NEngine.Engine.Tests/ParallelLockTests.cs) 对原生并行获取/限制/取消/完成进行公开比较及 export/verify，不增加 `ne check` 或原 R1 通过数。 |
+
+以下五个来源 ID 均由 `CombatProvenance.ValidateWarpAudits` 复用已有配置、原始压缩观测及绑定，
+不重采数值；[WarpProvenanceTests](../tests/NEngine.Engine.Tests/WarpProvenanceTests.cs) 守住来源与单个 counted 入口。
+它们均不作为独立 counted case，不给额外 `ne check` 或原 R1 通过数；保留原生成功、拒绝及差异，不将公开规则测试冒充同实验比对。
+
+| 辅助来源 ID | 零额外通过数的证据用途 |
+|---|---|
+| `warp-audit-local-endpoint` | 辅助：仅支持上述一个 counted case 的原生端点参考及忠实公开比对；本来源自身不另计通过。 |
+| `warp-audit-cancel` | 辅助：原生取消证据；`WarpTravelTests.Preparation_can_be_replaced_but_transit_cannot_be_teleported_or_cancelled` 使用其取消时刻，公开持久意图及 transit 拒绝仍是独立规则回归。 |
+| `warp-audit-low-capacitor` | 辅助：原生低电量实际支付并到达的证据，`Timing_and_payment_match_actual_native_departure_samples` 抽查时长/支付；不将其写成拒绝或忠实公开全轨迹覆盖。 |
+| `warp-audit-admission` | 辅助：原生 missing/short 路径与后续命令证据；公共短路径拒绝使用其原因，公开持久意图替换不宣称与原生后续命令逐项等价。 |
+| `warp-audit-disruption-entry` | 辅助：原生 8 s 立即停用、8.1 s 离开证据；公开 cycle-end 停用的不同语义由 `Disruption_waits_for_actual_cycle_end_not_the_old_native_immediate_stop_contract` 明确分别断言，不冒充同轨迹通过。 |
 
 ### 12.1 游戏规则问题
 

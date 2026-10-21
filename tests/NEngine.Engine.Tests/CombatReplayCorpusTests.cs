@@ -32,8 +32,7 @@ public sealed class CombatReplayCorpusTests
         using var sources = JsonDocument.Parse(File.ReadAllText(Path.Combine(Root,
             "tools/capture/combat/scenarios.json")));
         var sourceById = sources.RootElement.EnumerateArray().ToDictionary(s => s.GetProperty("id").GetString()!);
-        ReplayCorpus.ValidateAccounting(sourceById.Keys.Concat(ReplayCorpus.DroneSourceIds(Root)),
-            ReplayCorpus.FixtureIds(Root));
+        ReplayCorpus.ValidateAccounting(Root);
         var covered = new HashSet<string>();
         var excluded = new HashSet<string>();
         var accounting = File.ReadAllText(Path.Combine(Root, "docs/ARCHITECTURE.md"));
@@ -131,30 +130,52 @@ public sealed class CombatReplayCorpusTests
             Assert.NotEmpty(reason);
             Assert.Contains("| `" + id + "` | 独立：", accounting);
         }
+        foreach (var (id, reason) in ReplayCorpus.SupportingAudits)
+        {
+            Assert.NotEmpty(reason);
+            Assert.Contains("| `" + id + "` | 辅助：", accounting);
+        }
     }
 
     [Theory]
     [InlineData("source"), InlineData("fixture"), InlineData("both")]
     [InlineData("duplicate-source"), InlineData("duplicate-fixture")]
     [InlineData("missing-source"), InlineData("missing-fixture")]
-    public void Accounting_rejects_unclassified_newer_schemas_and_nonunique_or_missing_ids(string change)
+    [InlineData("fixture-identity"), InlineData("source-identity")]
+    public void Discovery_rejects_unclassified_nested_commands_sources_and_nonunique_or_missing_ids(string change)
     {
-        using var sources = JsonDocument.Parse(File.ReadAllText(Path.Combine(Root,
-            "tools/capture/combat/scenarios.json")));
-        var sourceIds = sources.RootElement.EnumerateArray().Select(s => s.GetProperty("id").GetString()!)
-            .Concat(ReplayCorpus.DroneSourceIds(Root)).ToArray();
-        var fixtureIds = ReplayCorpus.FixtureIds(Root);
-        ReplayCorpus.ValidateAccounting(sourceIds, fixtureIds);
-        using var future = JsonDocument.Parse("""{"id":"unclassified-future-case","schemaVersion":19}""");
-        var id = future.RootElement.GetProperty("id").GetString()!;
-        IEnumerable<string> changedSources = sourceIds, changedFixtures = fixtureIds;
-        if (change is "source" or "both") changedSources = sourceIds.Append(id);
-        if (change == "duplicate-source") changedSources = sourceIds.Append(sourceIds[0]);
-        if (change == "missing-source") changedSources = sourceIds.Skip(1);
-        if (change is "fixture" or "both") changedFixtures = fixtureIds.Append(id);
-        if (change == "duplicate-fixture") changedFixtures = fixtureIds.Append(fixtureIds[0]);
-        if (change == "missing-fixture") changedFixtures = fixtureIds.Skip(1);
-        Assert.Throws<InvalidDataException>(() => ReplayCorpus.ValidateAccounting(changedSources, changedFixtures));
+        var temp = Directory.CreateTempSubdirectory("combat-discovery-").FullName;
+        try
+        {
+            foreach (var directory in new[] { "cases/combat", "tools/capture/combat" })
+                foreach (var path in Directory.GetFiles(Path.Combine(Root, directory), "*.json",
+                    SearchOption.AllDirectories))
+                {
+                    var target = Path.Combine(temp, Path.GetRelativePath(Root, path));
+                    Directory.CreateDirectory(Path.GetDirectoryName(target)!);
+                    File.Copy(path, target);
+                }
+            ReplayCorpus.ValidateAccounting(temp);
+            var source = Path.Combine(temp, "tools/capture/combat/heat_scenarios.json");
+            var fixture = Path.Combine(temp, "cases/combat/commands/combat-heat-runtime-toggle.json");
+            var newSources = Path.Combine(temp, "tools/capture/combat/future/deep");
+            var newFixtures = Path.Combine(temp, "cases/combat/commands/future/deep");
+            Directory.CreateDirectory(newSources); Directory.CreateDirectory(newFixtures);
+            const string future = """{"id":"unknown-command","schemaVersion":999,"group":"future"}""";
+            if (change is "source" or "both")
+                File.WriteAllText(Path.Combine(newSources, "unrelated.json"), "[" + future + "]");
+            if (change is "fixture" or "both")
+                File.WriteAllText(Path.Combine(newFixtures, "unknown-command.json"), future);
+            if (change == "duplicate-source") File.Copy(source, Path.Combine(newSources, "copy.json"));
+            if (change == "duplicate-fixture")
+                File.Copy(fixture, Path.Combine(newFixtures, Path.GetFileName(fixture)));
+            if (change == "missing-source") File.Delete(source);
+            if (change == "missing-fixture") File.Delete(fixture);
+            if (change == "source-identity") File.WriteAllText(source, "[{\"schemaVersion\":999}]");
+            if (change == "fixture-identity") File.WriteAllText(fixture, "{\"schemaVersion\":999}");
+            Assert.Throws<InvalidDataException>(() => ReplayCorpus.ValidateAccounting(temp));
+        }
+        finally { Directory.Delete(temp, true); }
     }
 
     private static void AssertOpening(CombatCase fixture, CombatReplaySession session)
