@@ -24,9 +24,11 @@ internal static class ShieldCommandBurst
         + "Harmonizing hull271/272/273/274, Active Shielding module6/73 requiring3416/3422/24571 "
         + "including offline modules with selector-union deduplication, Extension hull263; "
         + "capital local21802 is not selected; consume final source2469 with source/effect explanations; "
-        + "companion3542233 is not SDE3503375 certification; source inspection is not numerical capture; "
+        + "companion3542233 is not SDE3503375 certification; 28 genuine unchanged-native controls cover "
+        + "all nine bearer/charge pairs online/active, Drake, skill0/3, capital remote/local selectors and "
+        + "unloaded/offline-unloaded states with full unfiltered receiver attributes; "
         + "preserve #20 inactive controls and active recipient diagnostics without filters; "
-        + "genuine active controls and generated inventory regeneration remain required; "
+        + "active combat replay explicitly rejects6733 despite this static handler; "
         + "external/multiple-source reception, fleet/range eligibility, activation/payment/fuel/duration "
         + "lifecycle remain unimplemented; overall unimplemented, all three weighted references remain "
         + "S2 residual, no whole-S2/runtime completion or public API/combat/admission expansion";

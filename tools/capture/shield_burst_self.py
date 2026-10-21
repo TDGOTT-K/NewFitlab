@@ -101,8 +101,12 @@ def cases(types):
     yield make("offline-unloaded", 42529, None, "offline")
 
 
-def validate_control(case, analysis):
+def validate_control(case, observed):
+    assert observed["input"] == case
+    assert observed["context"] == {"reactiveArmorMode": "initial", "areaEffectMode": "assume_self_reception"}
+    analysis, request = observed["analysis"], observed["request"]
     assert analysis["staticCoverageComplete"]
+    assert not analysis["errors"]
     receipt = analysis.get("staticCommandBursts")
     active = case["states"]["high:0"] == "active" and ", " in case["eft"].splitlines()[1]
     if not active:
@@ -113,6 +117,8 @@ def validate_control(case, analysis):
     native = source["input"]
     assert native["effectId"] == 6733 and native["moduleTypeId"] in BEARERS
     assert native["chargeTypeId"] in CHARGES
+    module, = [i for i in request["items"] if i["id"] == native["moduleId"]]
+    assert (module["typeId"], module["chargeTypeId"]) == (native["moduleTypeId"], native["chargeTypeId"])
     assert native["companionRevision"] == 3542233 and not native["grantsRuntimeAdmission"]
     binding, = receipt["bindings"]
     assert binding["selectedSourceId"] == source["sourceId"]
@@ -122,7 +128,7 @@ def validate_control(case, analysis):
     assert binding["targetKeys"] and len(binding["targetKeys"]) == len(set(binding["targetKeys"]))
     assert all(s["buffId"] == 0 and s["value"] == 0 for s in native["slots"][1:])
     if binding["buffId"] == 11:
-        expected = {f"module.{i['id']}/{a}" for i in native["request"]["items"]
+        expected = {f"module.{i['id']}/{a}" for i in request["items"]
                     if i["typeId"] in (400, 3588, 3616) for a in (6, 73)}
     else:
         expected = {f"ship/{a}" for a in (271, 272, 273, 274)} if binding["buffId"] == 10 else {"ship/263"}
@@ -152,9 +158,16 @@ def capture(args, types, data, evidence):
         assert not path.exists(), "Existing case must not be silently recaptured"
         save(path, case)
         native.capture(path, options, cli, dotnet, env, work, generator, tables)
-        analysis = read(work / case["id"] / "sde-fit.json")
-        validate_control(case, analysis)
-        save(DIRECTORY / (case["id"] + ".json"), analysis)
+        raw = work / case["id"]
+        analysis = read(raw / "sde-fit.json")
+        observed = {"input": case, "request": read(raw / "fit-all5.json"),
+            "context": read(raw / "metrics.json"), "generator": generator,
+            "rawSha256": {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
+                          for p in sorted(raw.glob("*.json"))},
+            "analysis": {k: analysis[k] for k in ("staticCoverageComplete", "errors", "warnings", "coverage",
+                "attributes", "staticCommandBursts") if k in analysis}}
+        validate_control(case, observed)
+        save(DIRECTORY / (case["id"] + ".json"), observed)
         print("OK " + case["id"], flush=True)
     save(DIRECTORY / "audit.json", evidence)
 
@@ -164,16 +177,18 @@ def validate(types, evidence):
     count = 0
     for case in cases(types):
         assert read(ROOT / f"cases/fits/{case['id']}.json") == case
-        validate_control(case, read(DIRECTORY / (case["id"] + ".json")))
+        observed = read(DIRECTORY / (case["id"] + ".json"))
+        validate_control(case, observed)
+        assert read(ROOT / f"cases/ref/legacy/{case['id']}.json")["generator"] == observed["generator"]
         if case["id"].endswith("-active"):
-            active = read(DIRECTORY / (case["id"] + ".json"))
-            online = read(DIRECTORY / (case["id"].removesuffix("-active") + "-online.json"))
+            active = observed["analysis"]
+            online = read(DIRECTORY / (case["id"].removesuffix("-active") + "-online.json"))["analysis"]
             keys = active["staticCommandBursts"]["bindings"][0]["targetKeys"]
             assert all(active["attributes"][k]["value"] != online["attributes"][k]["value"] for k in keys)
             native = active["staticCommandBursts"]["sources"][0]["input"]
             source_key = "module." + native["moduleId"] + "/2469"
             assert active["attributes"][source_key]["value"] == online["attributes"][source_key]["value"]
-            for module in native["request"]["items"]:
+            for module in observed["request"]["items"]:
                 if module["typeId"] in (20703, 1183):  # capital local shield / small armor repairer
                     for attr in (6, 73):
                         key = f"module.{module['id']}/{attr}"

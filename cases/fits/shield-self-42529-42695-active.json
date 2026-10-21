@@ -1,0 +1,10 @@
+{
+  "id": "shield-self-42529-42695-active",
+  "source": "issue #672 explicit native static self reception",
+  "eft": "[Vulture, Shield self reception]\nShield Command Burst I, Shield Harmonizing Charge\nDamage Control II\nEM Shield Amplifier II\nEM Shield Amplifier II\nSmall Shield Booster II\nSmall Remote Shield Booster II\nSmall Remote Shield Booster II /offline\nSmall Armor Repairer II",
+  "skills": "all5",
+  "states": {
+    "high:0": "active",
+    "med:2": "active"
+  }
+}
