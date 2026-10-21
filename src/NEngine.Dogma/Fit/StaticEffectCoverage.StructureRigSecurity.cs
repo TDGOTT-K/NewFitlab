@@ -7,6 +7,7 @@ public static partial class StaticEffectCoverage
     private static EffectCoverageStatus AttributedCoverage(int effectId, out string reason) => effectId switch
     {
         6732 => ArmorCommandBurst.StaticCoverage(out reason),
+        6734 => SkirmishCommandBurst.StaticCoverage(out reason),
         6753 => TitanPhenomena.StaticCoverage(out reason),
         6672 => StructureRigSecurityStaticCoverage(out reason),
         _ => AreaDampOrBubbleStaticCoverage(effectId, out reason),

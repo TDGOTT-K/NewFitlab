@@ -28,6 +28,7 @@ public static class SpecialEffects
         [6484] = EmergencyHullEnergizer,
         [12916] = BreacherPodDamageControl,
         [4928] = ReactiveArmorInitial,
+        [6734] = SkirmishCommandBurst.SelfReception,
         [6753] = TitanPhenomena.SelfReception,
         [Panic.EffectId] = Panic.SelfReception,
         [6732] = ArmorCommandBurst.SelfReception,

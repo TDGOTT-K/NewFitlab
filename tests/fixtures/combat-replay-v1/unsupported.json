@@ -82,5 +82,29 @@
     "path": "high:0",
     "effect": 6753,
     "setup": "setup.setModuleState('a','high:0','active');"
+  },
+  {
+    "eft": "[Claymore, skirmish evasive]\n\n\nSkirmish Command Burst I, Evasive Maneuvers Charge\n",
+    "path": "high:0",
+    "effect": 6734,
+    "setup": "setup.setModuleState('a','high:0','active');"
+  },
+  {
+    "eft": "[Claymore, skirmish interdiction]\n\n\nSkirmish Command Burst II, Interdiction Maneuvers Charge\n",
+    "path": "high:0",
+    "effect": 6734,
+    "setup": "setup.setModuleState('a','high:0','active');"
+  },
+  {
+    "eft": "[Claymore, skirmish deployment]\n\n\nPresidential Skirmish Command Burst, Rapid Deployment Charge\n",
+    "path": "high:0",
+    "effect": 6734,
+    "setup": "setup.setModuleState('a','high:0','active');"
+  },
+  {
+    "eft": "[Claymore, skirmish unloaded]\n\n\nSkirmish Command Burst I\n",
+    "path": "high:0",
+    "effect": 6734,
+    "setup": "setup.setModuleState('a','high:0','active');"
   }
 ]
