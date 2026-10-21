@@ -1,0 +1,138 @@
+"""Bounded cleanup checks; all writes/deletes are confined to temporary fixtures."""
+import contextlib
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import io
+import json
+from pathlib import Path
+import runpy
+import sqlite3
+import subprocess
+import tempfile
+import threading
+import unittest
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[2]
+state = runpy.run_path(str(ROOT / "tools/cleanup-state.py"))
+
+
+class CleanupTests(unittest.TestCase):
+    def test_actual_entrypoint_both_roots_without_cleanup_session(self):
+        with tempfile.TemporaryDirectory(prefix="cleanup720-entry-") as directory:
+            fixture = Path(directory)
+            roots = [fixture / "diagnostics", fixture / "state/validation"]
+            for root in roots:
+                for number in (901, 902, 903):
+                    candidate = root / f"newfitlab-{number}"
+                    candidate.mkdir(parents=True)
+                    (candidate / "dump.txt").write_text("fixture", encoding="utf-8")
+            # Windows creation time also participates in age admission; backdate both timestamps.
+            stamp = "$d=[datetime]::UtcNow.AddDays(-4); "
+            for root in roots:
+                for number in (901, 903):
+                    stamp += f"$p='{(root / f'newfitlab-{number}').as_posix()}'; "
+                    stamp += "@(Get-Item -LiteralPath $p; Get-ChildItem -LiteralPath $p) | "
+                    stamp += "ForEach-Object { $_.CreationTimeUtc=$d; $_.LastWriteTimeUtc=$d }; "
+            subprocess.run(["pwsh", "-NoProfile", "-Command", stamp], check=True, timeout=30)
+            rows = [(f"newfitlab-{n}", int(n != 903), str(fixture / f"workspace-{n}"), "", "", "", "")
+                    for n in (901, 902, 903)]
+            context = " ".join(root.as_posix() for root in roots)
+            rows[-1] = (*rows[-1][:4], context, "", "")
+            database = fixture / "state/ao.db"
+            with contextlib.closing(sqlite3.connect(database)) as db:
+                db.executescript("CREATE TABLE sessions(id, is_terminated, workspace_path, workspace_repo_path, "
+                                 "prompt, latest_user_prompt, latest_assistant_update);"
+                                 "CREATE TABLE session_worktrees(session_id, worktree_path);")
+                db.executemany("INSERT INTO sessions VALUES (?,?,?,?,?,?,?)", rows)
+                db.commit()
+            sessions = [{"id": row[0], "isTerminated": bool(row[1]), "prs": []} for row in rows]
+            class Handler(BaseHTTPRequestHandler):
+                def do_GET(self):
+                    self.send_response(200)
+                    self.end_headers()
+                    self.wfile.write(json.dumps({"sessions": sessions}).encode())
+
+                def log_message(self, *_args):
+                    pass
+            with ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
+                worker = threading.Thread(target=server.serve_forever, daemon=True)
+                worker.start()
+                def invoke(apply=False):
+                    command = ["pwsh", "-NoProfile", "-File", str(ROOT / "tools/cleanup-pilot.ps1"),
+                               "-FixtureRoot", directory, "-FixtureEndpoint",
+                               f"http://127.0.0.1:{server.server_port}"]
+                    result = subprocess.run(command + (["-Apply"] if apply else []), check=True,
+                                            capture_output=True, text=True, timeout=120)
+                    return [json.loads(line) for line in result.stdout.splitlines() if line.startswith("{")]
+                try:
+                    protected = invoke(apply=True)
+                    summaries = [r for r in protected if r["State"] == "summary"]
+                    self.assertEqual([r["Counts"] for r in summaries], [{"protected": 3}] * 2)
+                    with contextlib.closing(sqlite3.connect(database)) as db:
+                        db.execute("UPDATE sessions SET prompt=''")
+                        db.commit()
+                    dry = invoke()
+                    for root in roots:
+                        decisions = {Path(r["Path"]).name: r["State"] for r in dry
+                                     if Path(r["Path"]).parent == root}
+                        self.assertEqual(decisions, {"newfitlab-901": "eligible", "newfitlab-902": "fresh",
+                                                     "newfitlab-903": "protected"})
+                    sessions[-1]["isTerminated"] = True
+                    failed = invoke(apply=True)
+                    self.assertEqual(sum(r["State"] == "skipped-error" for r in failed), 6)
+                    self.assertTrue(all((root / "newfitlab-901").exists() for root in roots))
+                    sessions[-1]["isTerminated"] = False
+                    applied = invoke(apply=True)
+                    self.assertEqual(sum(r["State"] == "removed" for r in applied), 2)
+                    for root in roots:
+                        self.assertFalse((root / "newfitlab-901").exists())
+                        self.assertTrue((root / "newfitlab-902/dump.txt").exists())
+                        self.assertTrue((root / "newfitlab-903/dump.txt").exists())
+                finally:
+                    server.shutdown()
+                    worker.join(timeout=5)
+
+    def test_powershell_paths_and_retention(self):
+        with tempfile.TemporaryDirectory(prefix="cleanup720-") as directory:
+            subprocess.run(["pwsh", "-NoProfile", "-File", str(ROOT / "tests/tooling/cleanup-paths.ps1"),
+                            "-Directory", directory], check=True, timeout=60)
+
+    def test_readonly_authoritative_state_and_fail_closed(self):
+        with tempfile.TemporaryDirectory(prefix="cleanup720-state-") as directory:
+            with contextlib.closing(sqlite3.connect(Path(directory) / "ao.db")) as db:
+                db.executescript("CREATE TABLE sessions(id, is_terminated, workspace_path, workspace_repo_path, "
+                                 "prompt, latest_user_prompt, latest_assistant_update);"
+                                 "CREATE TABLE session_worktrees(session_id, worktree_path);")
+                rows = [("research", 0, "D:/research", "", "C:/ci-diag/shared", "", ""),
+                        ("senior", 0, "D:/senior", "", "https://example.com/page", "", ""),
+                        ("gui", 0, "D:/gui", "D:/gui-source", "", "", ""),
+                        ("cleanup", 0, "D:/cleanup", "", "C:/ci-diag/delete", "", ""),
+                        ("closed", 1, "D:/closed", "", "", "", ""),
+                        ("newfitlab-726", 1, str(Path(directory) / "worktrees/newfitlab/newfitlab-726"),
+                         "", "", "", "")]
+                db.executemany("INSERT INTO sessions VALUES (?,?,?,?,?,?,?)", rows)
+                db.execute("INSERT INTO session_worktrees VALUES ('gui','D:/gui-child')")
+                db.commit()
+            sessions = [{"id": r[0], "isTerminated": bool(r[1])} for r in rows]
+            def fetch(*_args, **_kwargs):
+                return contextlib.closing(io.BytesIO(json.dumps({"sessions": sessions}).encode()))
+            with patch("urllib.request.urlopen", side_effect=fetch):
+                result = state["snapshot"](directory, "http://local", "cleanup")
+                paths = result["ProtectedPaths"]
+                self.assertTrue(result["Available"])
+                for path in ("D:/research", "D:/senior", "D:/gui", "D:/gui-child", "D:/cleanup",
+                             "C:/ci-diag/shared", "C:/ci-diag/newfitlab-726"):
+                    self.assertIn(path, paths)
+                self.assertNotIn("C:/ci-diag/delete", paths)
+                self.assertIn(str(Path(directory) / "worktrees/newfitlab/newfitlab-726"), paths)
+                self.assertFalse(any(p.startswith("s:") for p in paths))
+                sessions.append({"id": "new-live", "isTerminated": False})
+                with self.assertRaises(ValueError):
+                    state["snapshot"](directory, "http://local")
+            with patch("urllib.request.urlopen", side_effect=OSError("daemon unavailable")):
+                with self.assertRaises(OSError):
+                    state["snapshot"](directory, "http://local")
+
+
+if __name__ == "__main__":
+    unittest.main()
