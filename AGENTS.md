@@ -48,9 +48,14 @@ SDK 版本由 `global.json` 固定，`python scripts/bootstrap.py` 安装到 `.t
 
 ## 配额（CI 统计 PR 的 diff，超了直接红）
 
-- 手写测试新增行 ≤ 生产代码新增行。案例数据（`cases/`）不计。测试净减少（新增 ≤ 删除）的 PR 不受此限。
-- 只改文档的 PR 不接受（`cases/DEVIATIONS.md`、`docs/ARCHITECTURE.md`，以及用户批准、带 `arch` 标签的 `AGENTS.md` 除外）。
-- 不新增 `docs/` 下的 Markdown（`docs/ARCHITECTURE.md` 除外），不提交 `docs/requests/`、`evidence/`。
+- 手写测试新增行 ≤ 生产代码新增行。案例数据（`cases/`、`tests/fixtures/`）不计。测试净减少（新增 ≤ 删除）的 PR 不受此限。
+- `test-fix` 标签仅豁免上述比例，且须所有变更的源、目标路径均为 `tests/` 下测试路径（不含 `tests/fixtures/`），
+  PR 正文含 issue 引用（`#N`、`owner/repo#N` 或 GitHub `/issues/N` URL）。检查器从 `GITHUB_EVENT_PATH` 读取正文，
+  缺失事件或引用不豁免；所引 issue 须说明错误或不稳定测试，由 PR 审查核实。其他检查仍适用。
+- 所有变更均为 `.md` 的 PR 不接受；路径全部属于 `cases/DEVIATIONS.md`、`docs/ARCHITECTURE.md`、
+  `docs/script-api/**` 的组合，或带 `arch` 标签时，豁免此项。`AGENTS.md` 仍须用户批准并带 `arch` 标签。
+- 不新增 `docs/` 下的 Markdown（`docs/ARCHITECTURE.md`、`docs/script-api/**` 除外），
+  不提交 `docs/requests/`、`docs/history/`、`evidence/`。上述例外不豁免其他路径、参考文件检查；保护路径仍须 `arch`。
 - `ne check` 通过数不低于 main。
 
 ## 不要防御性编程
