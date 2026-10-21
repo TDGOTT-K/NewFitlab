@@ -115,6 +115,8 @@ def validate_control(case, analysis):
     assert native["chargeTypeId"] in CHARGES
     assert native["companionRevision"] == 3542233 and not native["grantsRuntimeAdmission"]
     binding, = receipt["bindings"]
+    assert binding["selectedSourceId"] == source["sourceId"]
+    assert binding["buffId"] == {42694: 11, 42695: 10, 42696: 12}[native["chargeTypeId"]]
     assert binding["operation"] == "PostPercent"
     assert binding["value"] == native["slots"][0]["value"]
     assert binding["targetKeys"] and len(binding["targetKeys"]) == len(set(binding["targetKeys"]))
