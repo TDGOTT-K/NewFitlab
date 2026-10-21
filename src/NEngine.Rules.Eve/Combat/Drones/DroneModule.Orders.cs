@@ -118,12 +118,7 @@ internal sealed partial class DroneModule
         {
             if (definition.Ship(drone.Owner) == dead && row.Task == 3)
             {
-                var body = DroneMotion.Sample(row.Motion, drone.Parameters, context.TimeUs);
-                row = EndTask(entity, row, context) with
-                { Status = destroyed ? DroneStatus.Abandoned : row.Status, Task = destroyed ? 0 : 2 };
-                rows.Write(entity, DroneMotion.Reconcile(row, body, context.TimeUs));
-                kinematics.SetKinematics(entity, body);
-                if (destroyed) Lifecycle(entity, drone, row.Status, body, context);
+                OrbitOwnerUnavailable(entity, drone, row, context, destroyed);
                 return;
             }
             // Leaving space is not death: carried in-bay identities/resources survive the trip.
@@ -140,5 +135,19 @@ internal sealed partial class DroneModule
             rows.Write(entity, DroneMotion.Reconcile(row, body, context.TimeUs));
             kinematics.SetKinematics(entity, body);
         }
+    }
+
+    private void OrbitOwnerUnavailable(EntityId entity, DroneDefinition drone, DroneRow row,
+        ModuleContext context, bool destroyed)
+    {
+        // The whole damage batch settles before notifications. A terminal member's own destruction
+        // notification follows the owner's; never publish it as live/abandoned in between.
+        if (destroyed && defense.Hitpoints(entity, context.TimeUs).Hull == 0) return;
+        var body = DroneMotion.Sample(row.Motion, drone.Parameters, context.TimeUs);
+        row = EndTask(entity, row, context) with
+        { Status = destroyed ? DroneStatus.Abandoned : row.Status, Task = destroyed ? 0 : 2 };
+        rows.Write(entity, DroneMotion.Reconcile(row, body, context.TimeUs));
+        kinematics.SetKinematics(entity, body);
+        if (destroyed) Lifecycle(entity, drone, row.Status, body, context);
     }
 }
