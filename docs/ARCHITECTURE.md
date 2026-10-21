@@ -233,6 +233,11 @@ EFT 深渊输入沿用 Pyfa v2.68.0：装备行 `Damage Control II [1]`（也可
   | 每个锁定目标 | 锁定/不锁定 | `lockTarget(t)`、`unlockTarget(t)` |
   | 无人机组 | `{order, target}` | 放出、攻击、回收 |
 
+  #690 将己方 `ship.droneGroups['drone:N']` 的 `launch/engage(target)/returnToBay` 接到 #633
+  同名公开运行命令；成员身份、组状态/任务/目标、计数与带宽均来自实际运行期并经过所有者过滤。
+  组调用按已准入成员顺序执行，保留逐成员结果，不承诺原生原子组语义；脚本不预扣资源。
+  当前 `engage` 显式指定目标，活动目标选择仍属 #535 其余切片；`returnAndOrbit` 仍不支持（#636）。
+
   例如同一 tick 内 `setOverload(true)` 加 `activate(target)` 是两个槽位，都生效。
   新增指令时先归入已有槽位或新增一行；一个指令不能同时写两个槽位。
 - 重复下达与当前状态相同的指令是语法糖：返回 `OK`，不产生意图、不进意图流，不改变任何计时
