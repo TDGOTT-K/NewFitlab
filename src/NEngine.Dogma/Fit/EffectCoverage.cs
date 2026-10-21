@@ -45,6 +45,7 @@ public static class EffectCoverage
         if (SpecialEffects.Handlers.ContainsKey(effect.EffectId))
             return Verdict(EffectCoverageCategory.Handler, effect.EffectId == 4928
                 ? "initial static armor resistances only; runtime adaptation is not implemented"
+                : effect.EffectId == 6734 ? SkirmishCommandBurst.CoverageReason
                 : effect.EffectId == 6753 ? TitanPhenomena.CoverageReason
                 : effect.EffectId == Panic.EffectId ? Panic.CoverageReason
                 : effect.EffectId == ShieldCommandBurst.EffectId ? ShieldCommandBurst.CoverageReason
@@ -124,8 +125,6 @@ public static class EffectCoverage
             + "source amount97 remains independent; recipient/runtime behavior is unimplemented",
         6478 or 6479 or 6481 or 6482 or 6513 or 6714
             => "area electronic warfare is applied to combat targets at runtime",
-        6734 => "skirmish burst receiver application is unimplemented; "
-            + "source charge/skill/hull modifiers are generic (6737/6779/5574)",
         6735 => "information burst receiver application is unimplemented; "
             + "source charge/skill/hull modifiers are generic (6737/6778/5575)",
         6736 => "mining burst receiver application is unimplemented; "
