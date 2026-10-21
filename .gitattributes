@@ -3,4 +3,6 @@
 # Tool evidence preserves original bytes, including Windows CRLF output.
 evidence/** -text whitespace=cr-at-eol
 cases/diagnostics/6735/** -text whitespace=cr-at-eol
+cases/fits/expedition-self-*.json -text whitespace=cr-at-eol
+cases/ref/legacy/expedition-self-*.json -text whitespace=cr-at-eol
 tests/fixtures/eve-static-data/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

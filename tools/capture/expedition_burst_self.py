@@ -153,6 +153,31 @@ def receipt(case, raw):
             "analysis": observed}
 
 
+def restore_loaded():
+    """Restore generated full controls after merged #752, retaining historical diagnostics unchanged.
+
+    This is an offline byte-preserving export, not recapture or replacement numerical evidence.
+    The two native failures have no answers and remain diagnostic inputs, never fabricated references.
+    """
+    directory = ROOT / "cases/diagnostics/6735/expedition-loaded-probe"
+    manifest = read(directory / "manifest.json")
+    for control in manifest["controls"]:
+        cid = control["case"]
+        for source, target, key in ((directory / "inputs", ROOT / "cases/fits", "inputSha256"),
+                                    (directory / "references", ROOT / "cases/ref/legacy", "fullReferenceSha256")):
+            original, destination = source / f"{cid}.json", target / f"{cid}.json"
+            assert hashlib.sha256(original.read_bytes()).hexdigest() == control[key]
+            if not destination.exists():
+                shutil.copyfile(original, destination)
+            assert destination.read_bytes() == original.read_bytes()
+        reference = read(ROOT / f"cases/ref/legacy/{cid}.json")
+        assert reference["generator"]["areaEffectMode"] == "assume_self_reception"
+        raw = Path(control["rawDirectory"])
+        assert hashlib.sha256((raw / "sde-fit.json").read_bytes()).hexdigest() == control["nativeAnalysisSha256"]
+        assert read(raw / "metrics.json")["areaEffectMode"] == "assume_self_reception"
+    print("Restored unchanged full loaded controls:", len(manifest["controls"]), flush=True)
+
+
 def validate_pairs(cases):
     for case in cases:
         cid = case["id"]
@@ -181,6 +206,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--capture", action="store_true")
     parser.add_argument("--validate", action="store_true")
+    parser.add_argument("--restore-loaded", action="store_true",
+                        help="Offline byte-preserving restoration after normal #752 integration")
     parser.add_argument("--sde", type=Path, required=True)
     parser.add_argument("--legacy-root", type=Path, default=LEGACY)
     parser.add_argument("--work-root", type=Path)
@@ -197,6 +224,8 @@ def main():
         return
     assert args.capture != args.validate, "Choose capture or offline validation"
     evidence, cases = identity(args), list(inputs(args))
+    if args.restore_loaded:
+        restore_loaded()
     if args.case:
         assert set(args.case) <= {c["id"] for c in cases}
         cases = [c for c in cases if c["id"] in args.case]

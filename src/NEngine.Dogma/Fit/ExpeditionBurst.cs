@@ -15,27 +15,25 @@ internal static class ExpeditionBurst
         + "hull5796 and location groups538/1122 range54 use PostPercent, skill25863 reaches73; "
         + "location selectors do not require receiver modules online; native stacking metadata is retained; "
         + "generic6737 and independent Expedition skill/hull effects still calculate final source strength; "
-        + "native receiver controls use unloaded launchers; loaded-probe final1371 downstream propagation "
-        + "is incorrect/uncertified and separately owned by #752; its full negative controls remain preserved; "
-        + "Information42527/43554/92455 reception remains unresolved and its numerical path unchanged; "
+        + "26 full native receiver controls and 24 restored full loaded-probe controls retain every attribute; "
+        + "merged #752 corrects the independent12838/4162 consumer; historical failures remain preserved; "
+        + "Information42527/43554/92455 uses its separate merged receiver helper without numerical changes; "
         + "external/multiple-source reception, fleet/range eligibility, emission/payment/fuel/duration "
         + "lifecycle remain unimplemented runtime behavior; not whole6735 or S2 completion";
 
-    // This family-specific compiler route deliberately does not register a whole-6735 handler.
-    // The three Information sources continue through their original numerical path.
+    // Dispatch only this family before the shared effect reaches the Information helper.
     internal static bool TryApply(EdgeSink sink)
     {
         var source = sink.Source;
         if (source.TypeId is not (89608 or 89615 or 89616)
-            || source.State != ModuleState.Active || source.Mutation is not null || source.Other < 0
+            || source.Mutation is not null || source.Other < 0
             || sink.Items[FitItems.Hull].CategoryId != 6) return false;
         var charge = sink.Items[source.Other].TypeId;
         if (charge is not (89612 or 89613 or 89614)) return false;
-        var sources = 0;
+        // Targets.EffectLive and attribute guards own activation, including an initially online graph.
         foreach (var item in sink.Items)
-            if (item.Kind == ItemKind.Module && item.GroupId == 1770
-                && item.State >= ModuleState.Active && item.Other >= 0) sources++;
-        if (sources != 1) return false; // Bound this projection; do not invent multi-source arbitration.
+            if (item.Index != source.Index && item.Kind == ItemKind.Module && item.State >= ModuleState.Active
+                && (item.GroupId == 1770 && item.Other >= 0 || item.GroupId == 1815)) return false;
 
         // Complete pinned declarations have only slots1/2 nonempty. Generic6737 assigns the IDs
         // and multiplies source strengths; no other SDE modifier writes these buff identities.

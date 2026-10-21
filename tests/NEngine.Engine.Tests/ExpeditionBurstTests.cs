@@ -53,18 +53,18 @@ public sealed class ExpeditionBurstTests
     }
 
     [Fact]
-    public void InactiveUnloadedMultipleSourcesAndInformationRemainOutsideTheReceiverSlice()
+    public void InactiveUnloadedMultipleSourcesRemainOutsideTheReceiverSlice()
     {
         var input = Input(89608, 89613);
         foreach (var source in new[] { input.Modules[0] with { State = ModuleState.Offline },
                      input.Modules[0] with { State = ModuleState.Overload },
-                     input.Modules[0] with { ChargeTypeId = null },
-                     input.Modules[0] with { TypeId = 42527, ChargeTypeId = 42835 } })
+                     input.Modules[0] with { ChargeTypeId = null } })
             Assert.DoesNotContain(FitCompiler.Compile(Shared.Data, input with
                 { Modules = [source, .. input.Modules.Skip(1)] }).Edges, e => e.EffectId == 6735);
-        Assert.DoesNotContain(FitCompiler.Compile(Shared.Data, input with
-            { Modules = [.. input.Modules, input.Modules[0] with { Index = 4 }] }).Edges,
-            e => e.EffectId == 6735);
+        foreach (var extra in new[] { input.Modules[0] with { Index = 4 },
+                     new(Rack.High, 4, 42527, ModuleState.Active, 42835) })
+            Assert.DoesNotContain(FitCompiler.Compile(Shared.Data, input with
+                { Modules = [.. input.Modules, extra] }).Edges, e => e.EffectId == 6735);
     }
 
     [Theory]
@@ -77,7 +77,9 @@ public sealed class ExpeditionBurstTests
     public void FinalOperandsExplainAndSettleThroughExistingGuards(int charge, string path, int attr, int operand)
     {
         var input = Input(89615, charge);
-        var fit = FitCompiler.Compile(Shared.Data, input, null, runtimeStates: true);
+        var fit = FitCompiler.Compile(Shared.Data, input with { Modules =
+            [input.Modules[0] with { State = ModuleState.Online }, .. input.Modules.Skip(1)] },
+            null, runtimeStates: true);
         var source = fit.Items.Single(i => i.Path == "high:0");
         var attributes = new AttributeState(fit.Program!); fit.InitializeGuards(attributes);
         foreach (var state in new[] { ModuleState.Active, ModuleState.Online, ModuleState.Offline,
