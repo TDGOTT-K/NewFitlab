@@ -1,6 +1,7 @@
 using NEngine.Kernel.Runtime;
 using NEngine.Rules.Eve.Combat.Capacitor;
 using NEngine.Rules.Eve.Combat.Cycles;
+using NEngine.Rules.Eve.Combat.Fitted;
 
 namespace NEngine.Rules.Eve.Combat.Injection;
 
@@ -44,6 +45,7 @@ internal sealed class InjectionModule(CombatDefinition definition) : ISimulation
     private TableWriter<InjectionRow> rows = null!;
     private CapacitorApi capacitor = null!;
     private CapacitorCommands payments = null!;
+    private FittedApi fitted = null!;
 
     public void Initialize(ModuleContext context)
     {
@@ -61,6 +63,7 @@ internal sealed class InjectionModule(CombatDefinition definition) : ISimulation
 
     public void Bind(ModuleContext context)
     {
+        fitted = context.Api<FittedApi>(EveModules.Id(EveModule.Fitted));
         capacitor = context.Api<CapacitorApi>(EveModules.Id(EveModule.Capacitor));
         payments = CapacitorCommands.Bind(context);
     }
@@ -71,7 +74,8 @@ internal sealed class InjectionModule(CombatDefinition definition) : ISimulation
         if (ReplayControls.Command(definition, context, item,
             control.Active, control.ReadyAtUs, out var active))
         {
-            rows.Write(item.Data.Entity, control with { Active = active });
+            rows.Write(item.Data.Entity, control with { Active = active,
+                PendingCause = item.Data.Code == ReplayControls.Death ? -1 : control.PendingCause });
             return;
         }
         if (item.Data.Code == 1) Activate(item.Data.Entity, context);
@@ -80,7 +84,7 @@ internal sealed class InjectionModule(CombatDefinition definition) : ISimulation
 
     private void Activate(EntityId entity, ModuleContext context)
     {
-        ref readonly var module = ref definition.ModuleOf(entity);
+        var module = fitted.Resolve(entity);
         var row = rows.Read(entity);
         if (definition.ReplayProjection && (!row.Active
             || context.TimeUs < row.ReadyAtUs)) return;
@@ -107,12 +111,13 @@ internal sealed class InjectionModule(CombatDefinition definition) : ISimulation
 
     private void Resolve(EntityId entity, ModuleContext context)
     {
-        ref readonly var module = ref definition.ModuleOf(entity);
+        var module = fitted.Resolve(entity);
         var row = rows.Read(entity);
         var ship = definition.Ship(module.Ship);
         var before = capacitor.Amount(ship, context.TimeUs);
+        if (definition.ReplayProjection && row.PendingCause < 0) return;
         var requested = module.Injection!.Amount;
-        var applied = Math.Min(requested, definition.Ships[module.Ship].Capacitor.Capacity - before);
+        var applied = Math.Min(requested, capacitor.Capacity(ship) - before);
         payments.Gain(ship, entity, applied);
         rows.Write(entity, row with
         {

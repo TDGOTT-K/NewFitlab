@@ -514,11 +514,17 @@ distance 为非负有限米数，经 `ReplayCommand.range` 记录。出发时取
 采用冻结53ac原生本地端点实验的75%/5度起跳策略及支付/时长，12.1(3) medium；不是服务器轨迹认证。
 在途状态为 `warping`，保留原生出发位置和零速度，到达事件提交端点；不插值虚构连续轨迹。
 旧 `ship.warp` 和模块 `reload` 仍返回 ERR_UNSUPPORTED。
-`setOverload(address,bool)` 接通 #634 的普通炮台热源，使用独立持续过载槽；其他热源与离线资格补齐见 #719。
+`setOverload(address,bool)` 接通普通炮台、导弹、本地/远程盾甲维修、neut/nos/远程电容与已准入 EWAR，
+使用独立持续过载槽；#719 的源族捕获覆盖实际支付、热损伤、烧毁与接收端清理，不仅是资格标记。
+受支持离线源返回 ERR_MODULE_OFFLINE=-103；注电过载仍 ERR_UNSUPPORTED（#725），
+含烧毁会改变普通装甲/结构容量模块的同架热源亦不支持（#726）；不自创这两层 HP 过渡。
 requested `overload` 与付费周期实际 `overloadApplied` 分开，后者在周期末采用最新意图；空闲时立即采用。
 己方 `heat.high/mid/low` 为架热比例，模块 `damaged` 为损坏比例、`hitpoints/capacity` 为耐久点数，
 `burnedOut` 为烧毁状态。在线高/中/低槽模块（含未激活邻居）可受热损伤；烧毁清除 online/active/overload
 guards 并停止该模块。后续 activate/setOverload 返回 ERR_MODULE_BURNED_OUT=-104；迟到失败经己方事件投影。
+盾量/共振/回充及电容容量/回充由共享已结算程序驱动实际消费者；容量或回充变化先按旧曲线
+求当前绝对量，仅超出新容量时裁剪，再以新曲线重锚（原生 preserve-absolute-clamp-v1，12.1(3) 中）。
+付费维修保留其支付时来源量，交付时仍读取接收者2116；#93 的量叠加惩罚不变。
 模块温度 `heat` 仍为 null；无热机制的舰船架热/损伤不可用，敌方模块与架热仍不可观察。
 机动观察为 `{action,target,range}`：action 为 `approach/orbit/keepAtRange/alignTo/warpTo/stop`，
 orbit / keepAtRange 的 range 是正有限米数；warpTo 为非负米数；其余机动的 range 为 `null`。

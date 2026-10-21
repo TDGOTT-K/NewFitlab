@@ -31,6 +31,22 @@ including #93's owner-decided repair-amount exception to legacy, are bounded by 
 Re-export retained raw without execution using `--heat-commands --offline-stage export --work <root>`;
 fresh capture/validation is only useful when the input or the experiment has a new discriminating purpose.
 
+#719 schema21 adds only discriminating non-turret source and passive-neighbour experiments.
+`capture.py --source-heat` captures live source values, actual hull consumers and paid toggles;
+`--source-burnout` uses fixed native gun1/seed4065 identity and authored0.1HP for each source family,
+requiring actual burnout and subsequent activate/overload-on/off rejection. No roll is forced or searched.
+Raw frames retain native capabilities, anchors, events and misses. Projection reads those observations;
+`--offline-stage export --work <root> --case <id> --cli <pinned-cli> --output .` reprojects without native calls.
+The two passive controls start at0.35/full resources and burn actual resistance, extender, battery and
+recharge neighbours; postburn damage/recharge distinguish absolute-retain/clamp from invented fraction scaling.
+The source matrix includes missiles, local/remote shield/armor repair, neut/nos/remote capacitor and six EWAR
+families. Injector overload remains unsupported under #725; ordinary armor/hull-capacity rack transitions
+remain gated under #726. A retained long-depleted local-shield tail is diagnostic #727, not a passing reference;
+the paid-stop/recharge control is separate. Native missile target HP/timing is retained raw but excluded from
+schema21 reference projection because owner #147 supersedes frozen flight/contact; paid source/heat remains applicable.
+Repair controls have no amount-penalty competitors: they do not import the known-bad frozen #93 exemption.
+Existing schema20 cases, references, miss evidence, thresholds and tolerances are unchanged.
+
 总体设计见 `docs/ARCHITECTURE.md` 第 9 节。本页规定各类文件的格式，采集脚本和 `ne check` 都按这里读写。
 
 #724 binds the five existing warp audits through the shared `CombatProvenance` source/input boundary.

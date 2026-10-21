@@ -96,11 +96,11 @@ internal sealed partial class RepairModule(CombatDefinition definition) : ISimul
     {
         var control = rows.Read(item.Data.Entity);
         if (ReplayControls.Command(definition, context, item,
-            control.Active, ModuleCycle.Due(control.ReadyAtUs, control.RetryAtUs), out var active))
+            control.Active, control.ReadyAtUs, out var active))
         {
             rows.Write(item.Data.Entity, item.Data.Code == ReplayControls.Death
                 ? control with { Active = false, PendingCause = -1, PendingDueUs = -1, PendingAmount = 0 }
-                : control with { Active = active,
+                : control with { Active = active, RetryAtUs = -1,
                     ReadyAtUs = ReplayControls.StartedAt(control.ReadyAtUs, active, context.TimeUs) });
             return;
         }

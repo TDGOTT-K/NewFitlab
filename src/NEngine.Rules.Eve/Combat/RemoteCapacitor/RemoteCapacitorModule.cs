@@ -79,9 +79,10 @@ internal sealed class RemoteCapacitorModule(CombatDefinition definition) : ISimu
     {
         var control = rows.Read(item.Data.Entity);
         if (ReplayControls.Command(definition, context, item,
-            control.Active, ModuleCycle.Due(control.ReadyAtUs, control.RetryAtUs), out var active))
+            control.Active, control.ReadyAtUs, out var active))
         {
-            rows.Write(item.Data.Entity, control with { Active = active,
+            rows.Write(item.Data.Entity, control with { Active = active, RetryAtUs = -1,
+                PendingCause = item.Data.Code == ReplayControls.Death ? -1 : control.PendingCause,
                 ReadyAtUs = ReplayControls.StartedAt(control.ReadyAtUs, active, context.TimeUs) });
             return;
         }
@@ -134,9 +135,10 @@ internal sealed class RemoteCapacitorModule(CombatDefinition definition) : ISimu
         var source = definition.Ship(module.Ship);
         var target = definition.Ship(module.Target);
         var sourceAmount = capacitor.Amount(source, context.TimeUs);
+        if (definition.ReplayProjection && row.PendingCause < 0) return;
         var targetBefore = capacitor.Amount(target, context.TimeUs);
         var requested = fitted.Attribute(source, module.RemoteCapacitor!.Amount) * fitted.AssistanceImpedance(target);
-        var applied = Math.Min(requested, definition.Ships[module.Target].Capacitor.Capacity - targetBefore);
+        var applied = Math.Min(requested, capacitor.Capacity(target) - targetBefore);
         payments.Gain(target, entity, applied);
         rows.Write(entity, row with
         {

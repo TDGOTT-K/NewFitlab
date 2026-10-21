@@ -47,7 +47,10 @@ internal sealed partial class FittedModuleState
         var fit = definition.Body(ship.Index).Fitted!;
         var guard = item * 3 + stage;
         if (fit.InitialGuards is not null && guard < fit.Program.GuardCount)
+        {
             attributes.SetGuard(ship, guard, value);
+            HullChanged(ship);
+        }
     }
 
     private void SetApplied(EntityId ship, int index, bool applied)
@@ -66,6 +69,7 @@ internal sealed partial class FittedModuleState
         if (item.Data.Code == OverloadEvent)
         {
             var failure = !heat.CanOverload(entity) ? EveReason.UnsupportedMechanism
+                : !module.Online ? EveReason.ModuleOffline
                 : heat.Burned(entity) ? EveReason.ModuleBurnedOut
                 : !context.Api<Defense.DefenseApi>(EveModules.Id(EveModule.Defense)).InSpace(ship)
                     ? EveReason.EntityNotInSpace : EveReason.None;
@@ -119,14 +123,15 @@ internal sealed partial class FittedModuleState
     {
         var entity = command.Data.Subject;
         var module = definition.ModuleOf(entity);
-        if (!heat.CanOverload(entity) || heat.Burned(entity)) return;
+        if (!heat.CanOverload(entity) || !module.Online || heat.Burned(entity)) return;
         var ship = definition.Ship(module.Ship);
         var row = thermal[module.ThermalMember].Read(ship);
         var end = command.Data.Token;
         thermal[module.ThermalMember].Write(ship, row with
             { DueUs = end, Ordinal = row.Ordinal + 1, PaidHot = row.Applied });
         ChangeRate(ship, module.ThermalMember, row.Applied ? 1 : 0, context);
-        context.Schedule(new(end, EvePhases.Id(EvePhase.PreDecisionReload), entity.Index,
+        // Native thermal completion/burnout precedes paid armor delivery at the same instant.
+        context.Schedule(new(end, EvePhases.Id(EvePhase.PreDecisionRepair), long.MinValue + entity.Index,
             context.Id, ThermalEnd, entity, 0, 0));
     }
 

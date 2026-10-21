@@ -5,6 +5,24 @@ namespace NEngine.Rules.Eve.Combat.Missiles;
 /// <summary>User decision #147: Pyfa's linear acceleration integral and modern explosion exponent.</summary>
 public static class MissileMath
 {
+    public static double Distance(MissilePayload p, double seconds)
+    {
+        var acceleration = Math.Min(p.FlightSeconds, p.Mass * p.Agility / 1_000_000);
+        return seconds < acceleration ? p.MaxVelocity * (seconds * seconds / (2 * acceleration))
+            : p.MaxVelocity * (seconds - acceleration / 2);
+    }
+
+    public static double Speed(MissilePayload p, double seconds) => p.MaxVelocity
+        * Math.Min(1, seconds / Math.Min(p.FlightSeconds, p.Mass * p.Agility / 1_000_000));
+
+    public static double Application(MissilePayload p, double signature, double speed)
+    {
+        var size = signature / p.ExplosionRadius;
+        var limit = Math.Min(1, size);
+        return speed == 0 ? limit
+            : Math.Min(limit, DetMath.Pow(p.ExplosionVelocity * size / speed, p.ReductionFactor));
+    }
+
     public static double AccelerationSeconds(MissileParameters p) =>
         Math.Min(p.FlightSeconds, p.Mass * p.Agility / 1_000_000);
 
