@@ -56,10 +56,32 @@ public sealed class ShieldCommandBurstTests
         var input = new FitInput(22446, [source], [], [], [], SkillProfile.AllFive);
         Assert.Single(FitCompiler.Compile(Shared.Data, input).Edges, e => e.EffectId == 6733);
         foreach (var modules in new FitModule[][] { [source with { ChargeTypeId = null }],
+                     [source with { ChargeTypeId = 42832 }],
                      [source, source with { Index = 1 }],
                      [source, new(Rack.High, 1, 42526, ModuleState.Active, 42832)] })
             Assert.DoesNotContain(FitCompiler.Compile(Shared.Data, input with { Modules = modules }).Edges,
                 e => e.EffectId == 6733);
+        Assert.DoesNotContain(FitCompiler.Compile(Shared.Data, input with { HullTypeId = 587 }).Edges,
+            e => e.EffectId == 6733);
+    }
+
+    [Fact]
+    public void ExistingAttributeGuardsMatchStaticSnapshotsWithoutGrantingRuntimeAdmission()
+    {
+        var module = new FitModule(Rack.High, 0, 43555, ModuleState.Online, 42696);
+        var input = new FitInput(22446, [module], [], [], [], SkillProfile.AllFive);
+        var fit = FitCompiler.Compile(Shared.Data, input, null, runtimeStates: true);
+        var source = fit.Items.Single(i => i.Path == "high:0");
+        var hull = fit.Items.Single(i => i.Path == "ship");
+        var state = new AttributeState(fit.Program!); fit.InitializeGuards(state);
+        foreach (var actual in new[] { ModuleState.Offline, ModuleState.Online, ModuleState.Active })
+        {
+            state.SetGuard(source.Index * 3, actual >= ModuleState.Online);
+            state.SetGuard(source.Index * 3 + 1, actual >= ModuleState.Active); state.Settle();
+            var expected = FitCompiler.Compile(Shared.Data, input with
+                { Modules = [module with { State = actual }] }).Evaluate();
+            Assert.Equal(expected.Attribute("ship", 263), state.Get(fit.Slots[new(hull.Index, 263)]));
+        }
     }
 
     [Fact]

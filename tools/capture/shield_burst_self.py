@@ -122,7 +122,9 @@ def validate_control(case, analysis):
     if binding["buffId"] == 11:
         expected = {f"module.{i['id']}/{a}" for i in native["request"]["items"]
                     if i["typeId"] in (400, 3588, 3616) for a in (6, 73)}
-        assert set(binding["targetKeys"]) == expected
+    else:
+        expected = {f"ship/{a}" for a in (271, 272, 273, 274)} if binding["buffId"] == 10 else {"ship/263"}
+    assert set(binding["targetKeys"]) == expected
 
 
 def capture(args, types, data, evidence):
