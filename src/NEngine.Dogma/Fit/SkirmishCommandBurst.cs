@@ -8,7 +8,7 @@ namespace NEngine.Dogma.Fit;
 internal static class SkirmishCommandBurst
 {
     internal const string CoverageReason =
-        "partial: single-source static self-reception prepared for published 42530/43556/92458; "
+        "partial bounded static self-reception #673: published 42530/43556/92458; "
         + "only one activating loaded skirmish source on its own ship hull, with no additional active "
         + "loaded command or phenomena source; online/offline/unloaded sources add no receiver edges; "
         + "charge42838 uses final source2469 for hull552 and2471 for hull70 (DBuff20/60); "
@@ -19,16 +19,19 @@ internal static class SkirmishCommandBurst
         + "unchanged frozen legacy53ac75391ce1673a2fb591e676a351d10ef51c26 explicit assume_self_reception "
         + "route and independently pinned complete DBuff3542233 definitions adopted at medium confidence "
         + "under auto-decision #673 / 12.1(3); ordinary active rejection is not a successful no-op; "
-        + "source inspection is not newly captured numerical answers or dual-reference agreement; "
+        + "28 generated legacy controls via tools/capture/skirmish_burst_self.py cover all bearers/charges, "
+        + "online/active loaded and offline/active unloaded sources, strength skill11572 at0/III/V, "
+        + "Claymore hull, independent signature/agility modifiers and an active propulsion receiver; "
+        + "tackle and AB/MWD selectors include measured offline receivers; loaded/offline legacy charge "
+        + "participation conflicts with349 parent-online ruling and is not numerically certified; "
         + "SDE3503375 complete census has exactly three published category7/group1770 default6734 bearers, "
         + "no mutation mappings, and exactly three published group1772 charges;6734 has no modifierInfo; "
         + "source6/73/54 and independent6737/6779/5574 charge/skill/hull transformations stay unchanged; "
         + "existing inactive controls and active recipient mismatches/rejections stay unchanged; "
         + "external/multiple-source reception, fleet membership/range eligibility, activation/payment/fuel, "
         + "duration lifecycle and combat admission remain unimplemented; all three weighted references "
-        + "remain S2 residual pending genuinely captured applicable controls, normal inventory regeneration, "
-        + "actual-main/head ci/check without regression and green exact-head CI; source preparation is not "
-        + "acceptance; overall status unimplemented, not whole-effect/S2 completion";
+        + "remain S2 residual; overall status unimplemented, not whole-effect/S2 completion or "
+        + "dual-reference agreement";
 
     internal static EffectCoverageStatus StaticCoverage(out string reason)
     {

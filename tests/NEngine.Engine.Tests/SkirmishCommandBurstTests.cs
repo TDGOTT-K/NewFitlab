@@ -1,4 +1,5 @@
 using NEngine.Data.Export;
+using NEngine.Check;
 using NEngine.Dogma.Fit;
 using NEngine.Kernel.Attributes;
 using Xunit;
@@ -71,6 +72,43 @@ public sealed class SkirmishCommandBurstTests
         foreach (var effect in new[] { 6737, 6779, 5574 })
             Assert.Equal(EffectCoverageCategory.Generic,
                 EffectCoverage.Classify(Shared.Data, Shared.Data.Effect(effect), out _));
+    }
+
+    [Theory]
+    [InlineData(42530), InlineData(43556), InlineData(92458)]
+    public void UndeclaredOverloadIsRejectedByExistingGenericAdmission(int type)
+    {
+        var fit = FitCompiler.Compile(Shared.Data, Input(type, 42838, ModuleState.Overload));
+        Assert.Contains(fit.Issues, i => i.Code == "MODULE_STATE_UNSUPPORTED" && i.Path == "high:0");
+        Assert.DoesNotContain(fit.Items, i => i.Path is "high:0" or "high:0/charge");
+        Assert.DoesNotContain(fit.Edges, e => e.EffectId == 6734);
+    }
+
+    [Theory]
+    [InlineData(42838, "ship", 552, 2469)]
+    [InlineData(42838, "ship", 70, 2471)]
+    [InlineData(42839, "med:0", 54, 2469)]
+    [InlineData(42840, "med:1", 20, 2469)]
+    public void ExplanationsRetainSourceEffectAndFinalIndependentOperands(
+        int charge, string path, int attribute, int operand)
+    {
+        var fit = FitCompiler.Compile(Shared.Data, Input(43556, charge, ModuleState.Active));
+        var result = fit.Evaluate();
+        var target = fit.Items.Single(i => i.Path == path);
+        var edge = Assert.Single(fit.Edges, e => e.EffectId == 6734
+            && e.Target == new ItemAttribute(target.Index, attribute));
+        Assert.Equal(("high:0", operand), (fit.Items[edge.Source.Item].Path, edge.Source.Attribute));
+        using var writer = new StringWriter(System.Globalization.CultureInfo.InvariantCulture);
+        ExplainTrace.Write(fit, result, $"{path}:{attribute}", writer);
+        var text = writer.ToString();
+        Assert.Contains("effect=6734 (", text);
+        Assert.Contains($"read=high:0:{operand}", text);
+        Assert.Contains("operation=PostPercent", text);
+        Assert.Contains("matches final bits=True", text);
+        var replay = AttributeEvaluationReplay.ReplayInitialEvaluation(fit.Program!);
+        var slot = fit.Slots[edge.Source];
+        Assert.Equal(BitConverter.DoubleToInt64Bits(result.Attribute("high:0", operand)),
+            BitConverter.DoubleToInt64Bits(replay.Slots[slot].Value!.Value));
     }
 
     private static FitInput Input(int type, int? charge, ModuleState state) => new(22468,
