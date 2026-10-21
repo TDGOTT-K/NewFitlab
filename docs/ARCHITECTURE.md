@@ -1110,7 +1110,7 @@ C10 的脚本机制缺口由 [#607](https://github.com/TDGOTT-K/NewFitlab/issues
 | 3 运行期无人机 | [#633](https://github.com/TDGOTT-K/NewFitlab/issues/633)，未完成 | 战斗中放出、回舱后再放出及改攻击目标，有生命周期、容量/带宽与目标失败案例；不是初始部署 |
 | 4 过载与热量 | [#634](https://github.com/TDGOTT-K/NewFitlab/issues/634)，未完成 | 运行期开关结算真实属性，机架热量、模块热损伤及烧毁均有案例；未实现热量保持不可用，不报 0 |
 | 5 跃迁运动 | [#635](https://github.com/TDGOTT-K/NewFitlab/issues/635)，未完成 | warpTo 的实际运动、指定距离到达及电容/扰断等拒绝路径有案例；现有扰断模块不算跃迁 |
-| 6 无人机返回环绕 | [#636](https://github.com/TDGOTT-K/NewFitlab/issues/636)，未完成，依赖第 3 项 | 返回母舰后留在太空环绕，可再次攻击；有运动与状态案例，明确区别于 returnToBay |
+| 6 无人机返回环绕 | [#636](https://github.com/TDGOTT-K/NewFitlab/issues/636)，四个独立原生案例；C20/O15 脚本接线余项 [#733](https://github.com/TDGOTT-K/NewFitlab/issues/733) | 返回母舰后留在太空环绕，可再次攻击；有运动与状态案例，明确区别于 returnToBay |
 
 每项独立 PR，先按本节采集参考或记录精确参考缺口，规则疑问仍按第 12.1 节；
 保留确定性回放回归、既有参考和性能门槛，`ne check` 通过数不低于 main。
@@ -1201,6 +1201,10 @@ R1(1) 按[用户批准的边界](https://github.com/TDGOTT-K/NewFitlab/issues/35
 | `combat-drone-runtime-count` | 独立：RuntimeDroneTests；拟合五机上限，返回期间占用、入舱后释放及另一组放出。 |
 | `combat-drone-runtime-bandwidth` | 独立：RuntimeDroneTests；拟合带宽，返回期间占用及入舱后释放；不把成员命令聚合冒充原生原子组命令。 |
 | `combat-drone-runtime-target-loss` | 独立：RuntimeDroneTests；目标消失结束任务但不自动回舱，可显式攻击存活目标；不含 #636 返回环绕。 |
+| `combat-drone-orbit-journey` | 独立：RuntimeDroneTests 对原生1074项全比对；原拟合、12s 返回、30/60/90s 持续环绕、100s 无放出重攻击经公开 open/step/export/verify，并比较成员位置/速度/状态/order/目标及组资源；DroneOrbitTests 验证零分配。 |
+| `combat-drone-orbit-bay` | 独立：RuntimeDroneTests 对原生788项及忠实公开回放比对；同拟合和12s 意图，returnToBay 入舱释放带宽，区别于仍 deployed 的 returnAndOrbit。 |
+| `combat-drone-orbit-replacement` | 独立：RuntimeDroneTests 对原生828项及忠实公开回放比对；目标死亡、重复环绕、拒绝保留原任务、engage/回舱替代以及在舱/返舱中环绕拒绝。 |
+| `combat-drone-orbit-owner-loss` | 独立：RuntimeDroneTests 对原生509项全比对及事件/状态逐位恢复；母舰23625000us 死亡后 orbit 清空为 null，成员 abandoned 留在太空减速、释放带宽。原生炮台随机身份不是公开 high:0，不计忠实公开弹道覆盖；DroneOrbitTests 另测公开 abandoned 生命周期、身份保留和 export/verify，不冒充同实验数值证明。 |
 | `combat-heat-runtime-toggle` | 独立：仅离线 [Unchanged_capture_matches_every_observation_including_restore](../tests/NEngine.Engine.Tests/ThermalCombatTests.cs) 对原 schema20 的 461 项原生数值逐项比对并验证 snapshot/事件观测恢复，`CombatCases` 计一次通过；原来源 `heat_scenarios.json` 的 EFT、种子、全套 1/2/3/6/9/12 s 命令及 raw 均保留。原生随机身份 `eft-4` 不等于公开路径 `high:0`，公开 setup 无原生随机身份入口，故不计忠实公开回放；同文件 `Public_commands_observe_requested_applied_paid_cycle_and_replay` 是另一个控制（6 s 停用），不替代原实验或提供其独立数值证明。 |
 | `combat-heat-self-burnout` | 独立：仅离线同一 [ThermalCombatTests](../tests/NEngine.Engine.Tests/ThermalCombatTests.cs) 对原 schema20 的 412 项原生数值及 snapshot/事件观测恢复比对；另有烧毁边界逐位事件/状态恢复与零分配回归，`CombatCases` 计一次通过。原 seed4065、`gun1` 随机身份及初始 0.1 HP 均保留；公开 setup 不接受模块初始耐久或原生随机身份，不计忠实公开回放，不以默认耐久/另一个随机样本替代。 |
 | `combat-heat-neighbour-burnout` | 独立：仅离线同一 [ThermalCombatTests](../tests/NEngine.Engine.Tests/ThermalCombatTests.cs) 对原 schema20 的 1623 项原生数值及 snapshot/事件观测恢复比对，`CombatCases` 计一次通过；原 seed16503、`gun1`/`gun2` 随机身份、未激活 online 邻件 `gun2` 初始 0.1 HP 与烧毁后的三次拒绝保留。公开 setup 不能表达该初始耐久/原生随机身份，不计忠实公开回放，公共过载 smoke 不作替代。 |

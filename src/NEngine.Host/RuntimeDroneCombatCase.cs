@@ -16,9 +16,12 @@ public static class RuntimeDroneCombatCase
         && scenario.Input.DroneGroups is { Length: > 0 }
         && scenario.Input.Ships.Any(s => s.Drone is not null)
         && scenario.Input.Ships.All(s => s.MotionEft is null && s.Velocity == Vec3.Zero
-            && (s.Drone is null ? s.Modules.Length == 0 : s.Drone.InitialStatus == "in_bay"))
+            && (s.Drone is null ? s.Modules.Length == 0 || scenario.CaptureFamily == "drone-return-orbit-v1"
+                && s.DroneEft is null && s.Modules.All(m => m.Kind == ModuleKind.Turret)
+                : s.Drone.InitialStatus == "in_bay"))
         && scenario.ObserveAtUs.All(t => t >= 0 && t % 1_000_000 == 0)
-        && scenario.Input.DroneCommands.All(c => c.TimeUs <= scenario.ObserveAtUs[^1]);
+        && scenario.Input.DroneCommands.All(c => c.TimeUs <= scenario.ObserveAtUs[^1]
+            && (c.Kind != "returnAndOrbit" || scenario.CaptureFamily == "drone-return-orbit-v1"));
 
     public static IReadOnlyDictionary<string, double> Run(CombatCase scenario, StaticData data)
     {
@@ -54,7 +57,8 @@ public static class RuntimeDroneCombatCase
                 var roster = Enumerable.Range(0, definition.Drones.Length)
                     .Where(d => definition.Drones[d].Owner == s).ToArray();
                 if (roster.Length == 0) continue;
-                var occupied = roster.Where(d => drones.InSpace(definition.Drone(d))).ToArray();
+                var occupied = roster.Where(d => drones.Read(definition.Drone(d)).Status
+                    is DroneStatus.Deployed or DroneStatus.Returning).ToArray();
                 var bandwidth = occupied.Sum(d => definition.Drones[d].Parameters.Bandwidth);
                 var limits = definition.Drones[roster[0]].Parameters;
                 result[path + "bay/registeredVolume"] = roster.Sum(d => definition.Drones[d].Parameters.Volume);
@@ -70,9 +74,16 @@ public static class RuntimeDroneCombatCase
                 var row = drones.Read(entity);
                 Hitpoints(entity, path, time);
                 result[path + "drone/status"] = (int)row.Status;
-                result[path + "drone/task"] = row.Task;
+                result[path + "drone/task"] = row.Task == 3 ? 1 : row.Task;
                 result[path + "drone/x"] = space.Read(entity).Position.X;
                 result[path + "drone/vx"] = space.Read(entity).Velocity.X;
+                if (scenario.CaptureFamily == "drone-return-orbit-v1")
+                {
+                    var body = space.Read(entity);
+                    result[path + "drone/y"] = body.Position.Y; result[path + "drone/z"] = body.Position.Z;
+                    result[path + "drone/vy"] = body.Velocity.Y; result[path + "drone/vz"] = body.Velocity.Z;
+                    result[path + "drone/returnAndOrbit"] = row.Task == 3 ? 1 : 0;
+                }
                 result[path + "attack/active"] = row.Active ? 1 : 0;
                 result[path + "attack/activations"] = row.Activations;
                 result[path + "attack/readyAtUs"] = row.ReadyAtUs;
