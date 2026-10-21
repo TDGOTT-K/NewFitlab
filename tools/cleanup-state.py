@@ -46,6 +46,7 @@ def snapshot(state, endpoint, cleanup_session=""):
     # Explicit unresolved evidence holds, including the paused integration session's entire workspace.
     paths.update([
         str(Path(state) / "worktrees/newfitlab/newfitlab-731"),
+        str(Path(state) / "worktrees/newfitlab/newfitlab-726"),
         "C:/ci-diag/newfitlab-726",
         "C:/ci-diag/shield672-native-3yl1hge",
         "C:/ci-diag/shield672-native-3yl1hge2",

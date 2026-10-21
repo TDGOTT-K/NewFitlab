@@ -107,7 +107,9 @@ class CleanupTests(unittest.TestCase):
                         ("senior", 0, "D:/senior", "", "https://example.com/page", "", ""),
                         ("gui", 0, "D:/gui", "D:/gui-source", "", "", ""),
                         ("cleanup", 0, "D:/cleanup", "", "C:/ci-diag/delete", "", ""),
-                        ("closed", 1, "D:/closed", "", "", "", "")]
+                        ("closed", 1, "D:/closed", "", "", "", ""),
+                        ("newfitlab-726", 1, str(Path(directory) / "worktrees/newfitlab/newfitlab-726"),
+                         "", "", "", "")]
                 db.executemany("INSERT INTO sessions VALUES (?,?,?,?,?,?,?)", rows)
                 db.execute("INSERT INTO session_worktrees VALUES ('gui','D:/gui-child')")
                 db.commit()
@@ -122,6 +124,7 @@ class CleanupTests(unittest.TestCase):
                              "C:/ci-diag/shared", "C:/ci-diag/newfitlab-726"):
                     self.assertIn(path, paths)
                 self.assertNotIn("C:/ci-diag/delete", paths)
+                self.assertIn(str(Path(directory) / "worktrees/newfitlab/newfitlab-726"), paths)
                 self.assertFalse(any(p.startswith("s:") for p in paths))
                 sessions.append({"id": "new-live", "isTerminated": False})
                 with self.assertRaises(ValueError):
