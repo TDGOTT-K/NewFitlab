@@ -1,4 +1,5 @@
 using NEngine.Data.Export;
+using NEngine.Check;
 using NEngine.Dogma.Fit;
 using NEngine.Kernel.Attributes;
 using Xunit;
@@ -27,7 +28,7 @@ public sealed class MiningBurstTests
             Assert.Equal(state == ModuleState.Active ? 1 : 0, edges.Length);
             if (state != ModuleState.Active) continue;
             var edge = Assert.Single(edges);
-            Assert.Equal((new ItemAttribute(1, 5979), ModifierOperation.PostAssignment, 2471),
+            Assert.Equal((new ItemAttribute(1, 5979), ModifierOperation.PostAssign, 2471),
                 (edge.Target, edge.Operation, edge.Source.Attribute));
             Assert.Equal(edge.Source.Item, edge.SourceItem);
             var cold = FitCompiler.Compile(Shared.Data,
@@ -44,10 +45,10 @@ public sealed class MiningBurstTests
     }
 
     [Theory]
-    [InlineData(42829, "1/5979:2471,4/54:2469,5/54:2469")]
-    [InlineData(42830, "1/5979:2471,4/6:2469,4/73:2469,5/6:2469,5/73:2469")]
+    [InlineData(42829, "1/5979:2471,4/54:2469,5/54:2469,9/54:2469")]
+    [InlineData(42830, "1/5979:2471,4/6:2469,4/73:2469,5/6:2469,5/73:2469,9/6:2469,9/73:2469")]
     [InlineData(42831, "1/5979:2471,6/783:2469")]
-    [InlineData(90733, "1/5979:2471,4/5967:2469,4/3154:2473,5/3154:2473")]
+    [InlineData(90733, "1/5979:2471,4/5967:2469,4/3154:2473,5/3154:2473,9/5967:2469,9/3154:2473")]
     public void CompletePackagesDeduplicateOfflineReceiversAndResolveMountedCrystals(int charge, string expected)
     {
         var items = new List<FitItem>
@@ -57,6 +58,7 @@ public sealed class MiningBurstTests
             Item(4, ItemKind.Module, 18068, 6, 3386, 16281, 25544),
             Item(5, ItemKind.Module, 25540, -1, 25544), Item(6, ItemKind.Charge, 18608, 4, 3386),
             Item(7, ItemKind.Charge, 18608, -1, 3386), Item(8, ItemKind.Drone, 1202, -1, 3386),
+            Item(9, ItemKind.Module, 22229, -1, 16281), // Definition-only ice selector, not a legal burst/ice fit.
         };
         foreach (var crystal in new[] { 18608, 60281 })
         {
@@ -67,7 +69,52 @@ public sealed class MiningBurstTests
                 $"{e.Target.Item}/{e.Target.Attribute}:{e.Source.Attribute}")));
             Assert.All(edges, e => Assert.Equal((2, 6736, 2), (e.SourceItem, e.EffectId, e.Source.Item)));
             Assert.All(edges.Skip(1), e => Assert.Equal(ModifierOperation.PostPercent, e.Operation));
+            foreach (var group in new[] { 1770, 1815 })
+            {
+                var extra = Item(10, ItemKind.Module, 42530, 3) with
+                    { GroupId = group, State = ModuleState.Active };
+                edges.Clear();
+                SpecialEffects.Handlers[6736](Shared.Data, new(edges, [.. items, extra], 2, 6736));
+                Assert.Empty(edges);
+            }
         }
+    }
+
+    [Theory]
+    [InlineData(42829, "high:1", 54, 2469)]
+    [InlineData(42830, "high:1", 73, 2469)]
+    [InlineData(42831, "high:1/charge", 783, 2469)]
+    [InlineData(90733, "high:1", 3154, 2473)]
+    [InlineData(90733, "ship", 5979, 2471)]
+    public void FinalOperandsExplainAndSettleThroughExistingGuards(int charge, string path, int attr, int operand)
+    {
+        var input = new FitInput(16227,
+            [new(Rack.High, 0, 43551, ModuleState.Active, charge),
+             new(Rack.High, 1, 18068, ModuleState.Online, 60281)], [], [], [], SkillProfile.AllFive);
+        var fit = FitCompiler.Compile(Shared.Data, input, null, runtimeStates: true);
+        var source = fit.Items.Single(i => i.Path == "high:0");
+        var attributes = new AttributeState(fit.Program!); fit.InitializeGuards(attributes);
+        foreach (var state in new[] { ModuleState.Active, ModuleState.Online, ModuleState.Offline,
+                     ModuleState.Online, ModuleState.Active })
+        {
+            var current = FitCompiler.Compile(Shared.Data, input with
+                { Modules = [input.Modules[0] with { State = state }, input.Modules[1]] });
+            attributes.SetGuard(source.Index * 3, state >= ModuleState.Online);
+            attributes.SetGuard(source.Index * 3 + 1, state >= ModuleState.Active); attributes.Settle();
+            var target = fit.Items.Single(i => i.Path == path);
+            var expected = current.Evaluate().Items[path].TryGetValue(attr, out var value)
+                ? value : Shared.Data.Attribute(attr).DefaultValue; // Inactive hull5979 is not an output root.
+            Assert.Equal(BitConverter.DoubleToInt64Bits(expected),
+                BitConverter.DoubleToInt64Bits(attributes.Get(fit.Slots[new(target.Index, attr)])));
+        }
+        var active = FitCompiler.Compile(Shared.Data, input); var result = active.Evaluate();
+        using var writer = new StringWriter(System.Globalization.CultureInfo.InvariantCulture);
+        ExplainTrace.Write(active, result, $"{path}:{attr}", writer);
+        Assert.Contains("effect=6736 (", writer.ToString());
+        Assert.Contains($"read=high:0:{operand}", writer.ToString());
+        Assert.Contains("matches final bits=True", writer.ToString());
+        Assert.Equal(2, result.Attribute("ship", 5979));
+        Assert.True(result.Attribute("high:0", 2471) > 2); // Assignment operand is not pre-clamped or boolean.
     }
 
     [Fact]

@@ -18,7 +18,14 @@ internal static class MiningBurst
         + "group483 hosts; DBuff2516 selects module5967 by3386/16281 and2517 selects3154 by all three skills; "
         + "offline receivers are included, selector unions apply once, native stacking and provenance retained; "
         + "unchanged frozen legacy explicit assume_self_reception and complete DBuff3542233 adopted at "
-        + "medium confidence under auto-decision #674 / 6221927680 / 12.1(3), not new numerical captures; "
+        + "medium confidence under auto-decision #674 / 6221927680 / 12.1(3); "
+        + "36 genuine generated legacy controls via tools/capture/mining_burst_self.py cover all bearers/charges, "
+        + "online/active pairs, unloaded active/offline sources, Mining Director0/III/V, Orca hull, mindlink "
+        + "and active industrial core with final source operands and native hull5979 bounds; ore/gas offline "
+        + "receivers and both mounted crystal groups are measured; ice selector is definition/regression-only "
+        + "because ice harvesters and these sources have no common explicitly admitted hull; "
+        + "loaded/offline legacy charge participation conflicts with349 and is not numerically certified; "
+        + "rejected prerequisite/hardpoint controls are retained as failures, not passing references; "
         + "source charge/skill/hull modifiers remain generic (6737/6780/3744 and independent paths); "
         + "inactive #20 references and ordinary active recipient mismatches/rejections remain unchanged; "
         + "overheated sources, additional active loaded command sources or active phenomena, external "
@@ -45,7 +52,7 @@ internal static class MiningBurst
         if (charge is not (42829 or 42830 or 42831 or 90733)) return;
 
         // DBuff2474 is part of EVERY package. Do not replace its sampled assignment with a boolean.
-        sink.Add(FitItems.Hull, 5979, ModifierOperation.PostAssignment, 2471);
+        sink.Add(FitItems.Hull, 5979, ModifierOperation.PostAssign, 2471);
         foreach (var item in sink.Items)
         {
             // Original location_required_skill selects ship-mounted modules, not their child charges.

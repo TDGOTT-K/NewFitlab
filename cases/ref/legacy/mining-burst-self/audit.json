@@ -1,0 +1,2363 @@
+{
+  "sdeSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+  "tableSha256": {
+    "types": "c601af805c940688c140d89d83de110cbd9798bf483b12bf49f1fd25f5a225cd",
+    "groups": "f5b338737417e24d96a7c43070d2c87286560a5eb936464f663f1dec31c36821",
+    "typeDogma": "1bae6094c54a062066445447a486a49765f17831b0c25aaa4438cf7285b2216e",
+    "dogmaEffects": "9602644c722932e80f320117e599598f15b268f0d428c004c28b1e13f2a5cff6",
+    "dogmaAttributes": "345ad370954c713a1c9cae5272727ad9717b22ec5ae112e88a0ed03a16892170",
+    "dynamicItemAttributes": "7544afb43effdfd40e7dafd76bc729b605ae35ba41187b9491150d77109ba7b5"
+  },
+  "effect": {
+    "_key": 6736,
+    "disallowAutoRepeat": false,
+    "dischargeAttributeID": 6,
+    "durationAttributeID": 73,
+    "effectCategoryID": 1,
+    "electronicChance": false,
+    "guid": "",
+    "isAssistance": false,
+    "isOffensive": false,
+    "isWarpSafe": true,
+    "name": "moduleBonusWarfareLinkMining",
+    "propulsionChance": false,
+    "published": false,
+    "rangeAttributeID": 54,
+    "rangeChance": false
+  },
+  "bearers": {
+    "42528": {
+      "type": {
+        "_key": 42528,
+        "capacity": 3.0,
+        "description": {
+          "de": "Dieses Modul kann mit verschiedenen Bergbauvorarbeiterstrahlenmunitionsarten geladen werden. Es verteilt ein Feld aus f\u00f6rderlichen Naniten an Flottenmitglieder und verbessert so ihre Bergbauf\u00e4higkeiten.",
+          "en": "This module can be loaded with a variety of Mining Foreman Burst Charges to project a field of beneficial nanites over fleet members, improving their mining capabilities.",
+          "es": "Este m\u00f3dulo se puede equipar con una variedad de cargas de estallido de capataz minero para proyectar un campo de nanobots beneficiosos sobre los miembros de la flota y mejorar as\u00ed sus capacidades mineras.",
+          "fr": "Muni de charges de salves de contrema\u00eetrise mini\u00e8re, ce module projette un champ de nanites qui optimise les performances d'extraction de la flotte alli\u00e9e.",
+          "ja": "\u3053\u306e\u30e2\u30b8\u30e5\u30fc\u30eb\u306f\u5404\u7a2e\u63a1\u6398\u652f\u63f4\u30d0\u30fc\u30b9\u30c8\u30c1\u30e3\u30fc\u30b8\u3092\u88c5\u586b\u3059\u308b\u3053\u3068\u3067\u3001\u30d5\u30ea\u30fc\u30c8\u30e1\u30f3\u30d0\u30fc\u306b\u6709\u5229\u306b\u4f5c\u7528\u3059\u308b\u30ca\u30ce\u30de\u30b7\u30f3\u3092\u4e00\u5e2f\u306b\u5c04\u51fa\u3057\u3001\u30d5\u30ea\u30fc\u30c8\u306e\u63a1\u6398\u80fd\u529b\u3092\u5411\u4e0a\u3055\u305b\u308b\u3053\u3068\u304c\u3067\u304d\u307e\u3059\u3002",
+          "ko": "\uac01\uc885 \ucc44\uad11 \ubc84\uc2a4\ud2b8\uc6a9 \ucc28\uc9c0\ub97c \ud0d1\uc7ac\ud560 \uc218 \uc788\ub294 \ubaa8\ub4c8\uc785\ub2c8\ub2e4. \ubc84\uc2a4\ud2b8 \uc0ac\uc6a9 \uc2dc \ub098\ub098\uc774\ud2b8 \ud544\ub4dc\ub97c \uc804\uac1c\ud558\uc5ec \ud568\ub300\uc758 \ucc44\uad11 \ud6a8\uc728\uc744 \ud5a5\uc0c1\ud569\ub2c8\ub2e4.",
+          "ru": "\u042d\u0442\u043e\u0442 \u043c\u043e\u0434\u0443\u043b\u044c \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u0435\u0442\u0441\u044f \u0432 \u0441\u043e\u0447\u0435\u0442\u0430\u043d\u0438\u0438 \u0441 \u0430\u0441\u0441\u043e\u0440\u0442\u0438\u043c\u0435\u043d\u0442\u043e\u043c \u0437\u0430\u0440\u044f\u0434\u043e\u0432 \u0434\u043b\u044f \u0438\u043c\u043f\u0443\u043b\u044c\u0441\u043d\u044b\u0445 \u043e\u043f\u0442\u0438\u043c\u0438\u0437\u0430\u0442\u043e\u0440\u043e\u0432 \u0434\u043e\u0431\u044b\u0447\u0438; \u043f\u043e\u043b\u043e\u0436\u0438\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u0432\u043e\u0437\u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435 \u0430\u043a\u0442\u0438\u0432\u043d\u044b\u0445 \u043d\u0430\u043d\u0438\u0442\u043e\u0432 \u043d\u0430 \u0441\u043e\u044e\u0437\u043d\u0438\u043a\u043e\u0432 \u043f\u043e \u0444\u043b\u043e\u0442\u0443 \u043e\u0431\u0435\u0441\u043f\u0435\u0447\u0438\u0432\u0430\u0435\u0442 \u043f\u043e\u0432\u044b\u0448\u0435\u043d\u043d\u0443\u044e \u044d\u0444\u0444\u0435\u043a\u0442\u0438\u0432\u043d\u043e\u0441\u0442\u044c \u0434\u043e\u0431\u044b\u0447\u0438 \u0440\u0435\u0441\u0443\u0440\u0441\u043e\u0432.",
+          "zh": "\u8fd9\u4e2a\u88c5\u5907\u53ef\u4ee5\u88c5\u8f7d\u4e00\u7cfb\u5217\u5f00\u91c7\u5148\u950b\u8109\u51b2\u6ce2\u5f39\u836f\uff0c\u5bf9\u8230\u961f\u6210\u5458\u6295\u5c04\u4e00\u4e2a\u7eb3\u7c73\u589e\u76ca\u529b\u573a\uff0c\u63d0\u9ad8\u4ed6\u4eec\u7684\u91c7\u77ff\u80fd\u529b\u3002"
+        },
+        "groupID": 1770,
+        "iconID": 21695,
+        "isRepackable": true,
+        "marketGroupID": 1633,
+        "metaGroupID": 1,
+        "metaLevel": 0,
+        "name": {
+          "de": "Mining Foreman Burst I",
+          "en": "Mining Foreman Burst I",
+          "es": "Estallido de capataz minero\u00a0I",
+          "fr": "Salve de contrema\u00eetrise mini\u00e8re I",
+          "ja": "\u63a1\u6398\u652f\u63f4\u30d0\u30fc\u30b9\u30c8I",
+          "ko": "\ucc44\uad11 \ubc84\uc2a4\ud2b8 I",
+          "ru": "Mining Foreman Burst I",
+          "zh": "\u5f00\u91c7\u5148\u950b\u8109\u51b2\u6ce2 I"
+        },
+        "packagedVolume": 60.0,
+        "portionSize": 1,
+        "published": true,
+        "techLevel": 1,
+        "volume": 60.0
+      },
+      "dogma": {
+        "_key": 42528,
+        "dogmaAttributes": [
+          {
+            "attributeID": 6,
+            "value": 25.0
+          },
+          {
+            "attributeID": 9,
+            "value": 40.0
+          },
+          {
+            "attributeID": 30,
+            "value": 100.0
+          },
+          {
+            "attributeID": 50,
+            "value": 50.0
+          },
+          {
+            "attributeID": 54,
+            "value": 15000.0
+          },
+          {
+            "attributeID": 56,
+            "value": 1.0
+          },
+          {
+            "attributeID": 73,
+            "value": 60000.0
+          },
+          {
+            "attributeID": 182,
+            "value": 3348.0
+          },
+          {
+            "attributeID": 183,
+            "value": 22536.0
+          },
+          {
+            "attributeID": 277,
+            "value": 1.0
+          },
+          {
+            "attributeID": 278,
+            "value": 1.0
+          },
+          {
+            "attributeID": 422,
+            "value": 1.0
+          },
+          {
+            "attributeID": 604,
+            "value": 1771.0
+          },
+          {
+            "attributeID": 633,
+            "value": 0.0
+          },
+          {
+            "attributeID": 763,
+            "value": 1.0
+          },
+          {
+            "attributeID": 978,
+            "value": 1.0
+          },
+          {
+            "attributeID": 1298,
+            "value": 1534.0
+          },
+          {
+            "attributeID": 1299,
+            "value": 963.0
+          },
+          {
+            "attributeID": 1300,
+            "value": 419.0
+          },
+          {
+            "attributeID": 1301,
+            "value": 540.0
+          },
+          {
+            "attributeID": 1795,
+            "value": 60000.0
+          },
+          {
+            "attributeID": 1872,
+            "value": 941.0
+          },
+          {
+            "attributeID": 1879,
+            "value": 883.0
+          },
+          {
+            "attributeID": 1880,
+            "value": 547.0
+          },
+          {
+            "attributeID": 1881,
+            "value": 1538.0
+          },
+          {
+            "attributeID": 1882,
+            "value": 0.0
+          },
+          {
+            "attributeID": 1920,
+            "value": 1.0
+          },
+          {
+            "attributeID": 2065,
+            "value": 659.0
+          },
+          {
+            "attributeID": 2343,
+            "value": 1.0
+          },
+          {
+            "attributeID": 2354,
+            "value": 1.0
+          },
+          {
+            "attributeID": 2396,
+            "value": 30.0
+          },
+          {
+            "attributeID": 2469,
+            "value": 1.0
+          },
+          {
+            "attributeID": 2471,
+            "value": 1.0
+          },
+          {
+            "attributeID": 2473,
+            "value": 1.0
+          },
+          {
+            "attributeID": 2476,
+            "value": 4902.0
+          },
+          {
+            "attributeID": 2477,
+            "value": 5120.0
+          },
+          {
+            "attributeID": 2535,
+            "value": 60000.0
+          },
+          {
+            "attributeID": 2537,
+            "value": 1.0
+          }
+        ],
+        "dogmaEffects": [
+          {
+            "effectID": 12,
+            "isDefault": false
+          },
+          {
+            "effectID": 16,
+            "isDefault": false
+          },
+          {
+            "effectID": 5264,
+            "isDefault": false
+          },
+          {
+            "effectID": 6736,
+            "isDefault": true
+          }
+        ]
+      }
+    },
+    "43551": {
+      "type": {
+        "_key": 43551,
+        "capacity": 3.0,
+        "description": {
+          "de": "Dieses Modul kann mit verschiedenen Bergbauvorarbeiterstrahlenmunitionsarten geladen werden. Es verteilt ein Feld aus f\u00f6rderlichen Naniten an Flottenmitglieder und verbessert so ihre Bergbauf\u00e4higkeiten.\n\n\n\nBonus von +25 % auf die effektive St\u00e4rke von Bergbauvorarbeiterstrahlenmunition f\u00fcr dieses Modul.",
+          "en": "This module can be loaded with a variety of Mining Foreman Burst Charges to project a field of beneficial nanites over fleet members, improving their mining capabilities.\n\n+25% bonus to the effect strength of Mining Foreman Burst charges launched from this module.",
+          "es": "Este m\u00f3dulo se puede equipar con una variedad de cargas de estallido de capataz minero para proyectar un campo de nanobots beneficiosos sobre los miembros de la flota y mejorar as\u00ed sus capacidades mineras.\n\n+25\u00a0% de bonificaci\u00f3n a la intensidad del efecto de los estallidos de capataz minero que se lancen desde este m\u00f3dulo.",
+          "fr": "Muni de charges de salves de contrema\u00eetrise mini\u00e8re, ce module projette un champ de nanites qui optimise les performances d'extraction de la flotte alli\u00e9e.\n\n\n\nAugmente de 25\u00a0% la puissance des effets produits par les charges de salves de contrema\u00eetrise mini\u00e8re.",
+          "ja": "\u3053\u306e\u30e2\u30b8\u30e5\u30fc\u30eb\u306f\u5404\u7a2e\u63a1\u6398\u652f\u63f4\u30d0\u30fc\u30b9\u30c8\u30c1\u30e3\u30fc\u30b8\u3092\u88c5\u586b\u3059\u308b\u3053\u3068\u3067\u3001\u30d5\u30ea\u30fc\u30c8\u30e1\u30f3\u30d0\u30fc\u306b\u6709\u5229\u306b\u4f5c\u7528\u3059\u308b\u30ca\u30ce\u30de\u30b7\u30f3\u3092\u4e00\u5e2f\u306b\u5c04\u51fa\u3057\u3001\u30d5\u30ea\u30fc\u30c8\u306e\u63a1\u6398\u80fd\u529b\u3092\u5411\u4e0a\u3055\u305b\u308b\u3053\u3068\u304c\u3067\u304d\u307e\u3059\u3002\u3053\u306e\u30e2\u30b8\u30e5\u30fc\u30eb\u304b\u3089\u5c04\u51fa\u3059\u308b\u63a1\u6398\u652f\u63f4\u30d0\u30fc\u30b9\u30c8\u30c1\u30e3\u30fc\u30b8\u306e\u52b9\u679c\u5f37\u5ea6\u304c25%\u5897\u52a0\u3002",
+          "ko": "\uac01\uc885 \ucc44\uad11 \ubc84\uc2a4\ud2b8\uc6a9 \ucc28\uc9c0\ub97c \ud0d1\uc7ac\ud560 \uc218 \uc788\ub294 \ubaa8\ub4c8\uc785\ub2c8\ub2e4. \ubc84\uc2a4\ud2b8 \uc0ac\uc6a9 \uc2dc \ub098\ub098\uc774\ud2b8 \ud544\ub4dc\ub97c \uc804\uac1c\ud558\uc5ec \ud568\ub300\uc758 \ucc44\uad11 \ud6a8\uc728\uc744 \ud5a5\uc0c1\ud569\ub2c8\ub2e4.<br><br>\ucc44\uad11 \ubc84\uc2a4\ud2b8 \ucc28\uc9c0 \ud6a8\uacfc 25% \uc99d\uac00",
+          "ru": "\u042d\u0442\u043e\u0442 \u043c\u043e\u0434\u0443\u043b\u044c \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u0435\u0442\u0441\u044f \u0432 \u0441\u043e\u0447\u0435\u0442\u0430\u043d\u0438\u0438 \u0441 \u0430\u0441\u0441\u043e\u0440\u0442\u0438\u043c\u0435\u043d\u0442\u043e\u043c \u0437\u0430\u0440\u044f\u0434\u043e\u0432 \u0434\u043b\u044f \u0438\u043c\u043f\u0443\u043b\u044c\u0441\u043d\u044b\u0445 \u043e\u043f\u0442\u0438\u043c\u0438\u0437\u0430\u0442\u043e\u0440\u043e\u0432 \u0434\u043e\u0431\u044b\u0447\u0438; \u043f\u043e\u043b\u043e\u0436\u0438\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u0432\u043e\u0437\u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435 \u0430\u043a\u0442\u0438\u0432\u043d\u044b\u0445 \u043d\u0430\u043d\u0438\u0442\u043e\u0432 \u043d\u0430 \u0441\u043e\u044e\u0437\u043d\u0438\u043a\u043e\u0432 \u043f\u043e \u0444\u043b\u043e\u0442\u0443 \u043e\u0431\u0435\u0441\u043f\u0435\u0447\u0438\u0432\u0430\u0435\u0442 \u043f\u043e\u0432\u044b\u0448\u0435\u043d\u043d\u0443\u044e \u044d\u0444\u0444\u0435\u043a\u0442\u0438\u0432\u043d\u043e\u0441\u0442\u044c \u0434\u043e\u0431\u044b\u0447\u0438 \u0440\u0435\u0441\u0443\u0440\u0441\u043e\u0432.\n\n\n\n\u041d\u0430 25% \u043f\u043e\u0432\u044b\u0448\u0430\u0435\u0442\u0441\u044f \u044d\u0444\u0444\u0435\u043a\u0442\u0438\u0432\u043d\u043e\u0441\u0442\u044c \u0438\u043c\u043f\u0443\u043b\u044c\u0441\u043e\u0432, \u0433\u0435\u043d\u0435\u0440\u0438\u0440\u0443\u0435\u043c\u044b\u0445 \u0437\u0430\u0440\u044f\u0434\u0430\u043c\u0438 \u0438\u043c\u043f\u0443\u043b\u044c\u0441\u043d\u044b\u0445 \u043e\u043f\u0442\u0438\u043c\u0438\u0437\u0430\u0442\u043e\u0440\u043e\u0432 \u0434\u043e\u0431\u044b\u0447\u0438 \u0432 \u044d\u0442\u043e\u043c \u043c\u043e\u0434\u0443\u043b\u0435.",
+          "zh": "\u8fd9\u4e2a\u88c5\u5907\u53ef\u4ee5\u88c5\u8f7d\u4e00\u7cfb\u5217\u5f00\u91c7\u5148\u950b\u8109\u51b2\u6ce2\u5f39\u836f\uff0c\u5bf9\u8230\u961f\u6210\u5458\u6295\u5c04\u4e00\u4e2a\u7eb3\u7c73\u589e\u76ca\u529b\u573a\uff0c\u63d0\u9ad8\u4ed6\u4eec\u7684\u91c7\u77ff\u80fd\u529b\u3002\n\n\n\n\u7531\u6b64\u88c5\u5907\u53d1\u5c04\u7684\u5f00\u91c7\u5148\u950b\u8109\u51b2\u6ce2\u5f39\u836f\u7684\u6548\u679c\u5f3a\u5ea6\u63d0\u9ad825%"
+        },
+        "groupID": 1770,
+        "iconID": 21695,
+        "isRepackable": true,
+        "marketGroupID": 1633,
+        "metaGroupID": 2,
+        "metaLevel": 5,
+        "name": {
+          "de": "Mining Foreman Burst II",
+          "en": "Mining Foreman Burst II",
+          "es": "Estallido de capataz minero\u00a0II",
+          "fr": "Salve de contrema\u00eetrise mini\u00e8re II",
+          "ja": "\u63a1\u6398\u652f\u63f4\u30d0\u30fc\u30b9\u30c8II",
+          "ko": "\ucc44\uad11 \ubc84\uc2a4\ud2b8 II",
+          "ru": "Mining Foreman Burst II",
+          "zh": "\u5f00\u91c7\u5148\u950b\u8109\u51b2\u6ce2 II"
+        },
+        "packagedVolume": 60.0,
+        "portionSize": 1,
+        "published": true,
+        "techLevel": 2,
+        "variationParentTypeID": 42528,
+        "volume": 60.0
+      },
+      "dogma": {
+        "_key": 43551,
+        "dogmaAttributes": [
+          {
+            "attributeID": 6,
+            "value": 25.0
+          },
+          {
+            "attributeID": 9,
+            "value": 40.0
+          },
+          {
+            "attributeID": 30,
+            "value": 110.0
+          },
+          {
+            "attributeID": 50,
+            "value": 55.0
+          },
+          {
+            "attributeID": 54,
+            "value": 15000.0
+          },
+          {
+            "attributeID": 56,
+            "value": 1.0
+          },
+          {
+            "attributeID": 73,
+            "value": 60000.0
+          },
+          {
+            "attributeID": 182,
+            "value": 3348.0
+          },
+          {
+            "attributeID": 183,
+            "value": 22536.0
+          },
+          {
+            "attributeID": 184,
+            "value": 22552.0
+          },
+          {
+            "attributeID": 277,
+            "value": 5.0
+          },
+          {
+            "attributeID": 278,
+            "value": 5.0
+          },
+          {
+            "attributeID": 279,
+            "value": 1.0
+          },
+          {
+            "attributeID": 422,
+            "value": 2.0
+          },
+          {
+            "attributeID": 604,
+            "value": 1771.0
+          },
+          {
+            "attributeID": 633,
+            "value": 5.0
+          },
+          {
+            "attributeID": 763,
+            "value": 1.0
+          },
+          {
+            "attributeID": 978,
+            "value": 1.0
+          },
+          {
+            "attributeID": 1298,
+            "value": 1534.0
+          },
+          {
+            "attributeID": 1299,
+            "value": 963.0
+          },
+          {
+            "attributeID": 1300,
+            "value": 419.0
+          },
+          {
+            "attributeID": 1301,
+            "value": 540.0
+          },
+          {
+            "attributeID": 1795,
+            "value": 60000.0
+          },
+          {
+            "attributeID": 1872,
+            "value": 941.0
+          },
+          {
+            "attributeID": 1879,
+            "value": 883.0
+          },
+          {
+            "attributeID": 1880,
+            "value": 547.0
+          },
+          {
+            "attributeID": 1881,
+            "value": 1538.0
+          },
+          {
+            "attributeID": 1882,
+            "value": 0.0
+          },
+          {
+            "attributeID": 1920,
+            "value": 1.0
+          },
+          {
+            "attributeID": 2065,
+            "value": 659.0
+          },
+          {
+            "attributeID": 2343,
+            "value": 1.0
+          },
+          {
+            "attributeID": 2354,
+            "value": 1.0
+          },
+          {
+            "attributeID": 2396,
+            "value": 30.0
+          },
+          {
+            "attributeID": 2469,
+            "value": 1.25
+          },
+          {
+            "attributeID": 2471,
+            "value": 1.25
+          },
+          {
+            "attributeID": 2473,
+            "value": 1.25
+          },
+          {
+            "attributeID": 2476,
+            "value": 4902.0
+          },
+          {
+            "attributeID": 2477,
+            "value": 5120.0
+          },
+          {
+            "attributeID": 2535,
+            "value": 60000.0
+          },
+          {
+            "attributeID": 2537,
+            "value": 1.25
+          },
+          {
+            "attributeID": 5949,
+            "value": 25.0
+          }
+        ],
+        "dogmaEffects": [
+          {
+            "effectID": 12,
+            "isDefault": false
+          },
+          {
+            "effectID": 16,
+            "isDefault": false
+          },
+          {
+            "effectID": 5264,
+            "isDefault": false
+          },
+          {
+            "effectID": 6736,
+            "isDefault": true
+          }
+        ]
+      }
+    },
+    "92456": {
+      "type": {
+        "_key": 92456,
+        "capacity": 3.0,
+        "description": {
+          "de": "Dieses Modul, eine fortgeschrittene Form der Bergbauvorarbeiterstrahlen, kann mit verschiedenen Kommandostrahlenmunitionsarten des Typs Bergbauvorarbeiter geladen werden. Es verteilt ein Feld aus f\u00f6rderlichen Nanobots an Flottenmitglieder und verbessert so ihre F\u00e4higkeiten im Bergbau. Bonus von +25 % auf die effektive St\u00e4rke von Kommandostrahlenmunition: Bergbauvorarbeiter f\u00fcr dieses Modul.",
+          "en": "An advanced form of Mining Foreman Burst, this module can be loaded with a variety of Mining Foreman Burst Charges to project a field of beneficial nanites over fleet members, improving their mining capabilities.\n\n+25% bonus to the effect strength of Mining Foreman Burst charges launched from this module.",
+          "es": "Este m\u00f3dulo, que es una forma avanzada del estallido de capataz minero, se puede equipar con una variedad de cargas de estallido de capataz minero para proyectar un campo de nanobots beneficiosos sobre los miembros de la flota y mejorar as\u00ed sus capacidades mineras.\n\n+25\u00a0% de bonificaci\u00f3n a la intensidad del efecto de los estallidos de capataz minero que se lancen desde este m\u00f3dulo.",
+          "fr": "Une forme avanc\u00e9e de salve de contrema\u00eetrise mini\u00e8re. Charg\u00e9 de diff\u00e9rentes charges de salve de contrema\u00eetrise mini\u00e8re, ce module permet de projeter un champ de nanites qui renforce les capacit\u00e9s d'extraction mini\u00e8re de la flotte alli\u00e9e. +25\u00a0% de bonus \u00e0 la puissance de l'effet des charges de salve de contrema\u00eetrise mini\u00e8re lanc\u00e9es depuis ce module.",
+          "ja": "\u9ad8\u5ea6\u306a\u63a1\u6398\u652f\u63f4\u30d0\u30fc\u30b9\u30c8\u3002\u3053\u306e\u30e2\u30b8\u30e5\u30fc\u30eb\u306f\u69d8\u3005\u306a\u63a1\u6398\u652f\u63f4\u30d0\u30fc\u30b9\u30c8\u306e\u30c1\u30e3\u30fc\u30b8\u3092\u88c5\u586b\u3067\u304d\u308b\u3002\u30d5\u30ea\u30fc\u30c8\u30e1\u30f3\u30d0\u30fc\u3092\u652f\u63f4\u3059\u308b\u30ca\u30ce\u30de\u30b7\u30f3\u30d5\u30a3\u30fc\u30eb\u30c9\u3092\u5c55\u958b\u3057\u3001\u305d\u308c\u305e\u308c\u306e\u63a1\u6398\u80fd\u529b\u3092\u5f37\u5316\u3067\u304d\u308b\u3002\n\n\u3053\u306e\u30e2\u30b8\u30e5\u30fc\u30eb\u304b\u3089\u767a\u5c04\u3055\u308c\u308b\u63a1\u6398\u652f\u63f4\u30d0\u30fc\u30b9\u30c8\u30c1\u30e3\u30fc\u30b8\u306e\u52b9\u679c\u306b25%\u306e\u30dc\u30fc\u30ca\u30b9\u3002",
+          "ko": "\ucc44\uad11 \ubc84\uc2a4\ud2b8\uc758 \uc0c1\uae09 \ubaa8\ub4c8\ub85c \uac01\uc885 \ucc44\uad11 \ubc84\uc2a4\ud2b8\uc6a9 \ucc28\uc9c0\ub97c \ud0d1\uc7ac\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4. \ubc84\uc2a4\ud2b8 \uc0ac\uc6a9 \uc2dc \ub098\ub098\uc774\ud2b8 \ud544\ub4dc\ub97c \uc804\uac1c\ud558\uc5ec \ud568\ub300\uc758 \ucc44\uad11 \ud6a8\uc728\uc744 \ud5a5\uc0c1\ud569\ub2c8\ub2e4.\n\n\ucc44\uad11 \ubc84\uc2a4\ud2b8 \ucc28\uc9c0 \ud6a8\uacfc 25% \uc99d\uac00",
+          "ru": "\u042d\u0442\u043e\u0442 \u043f\u0435\u0440\u0435\u0434\u043e\u0432\u043e\u0439 \u0431\u0443\u0440\u043e\u0432\u043e\u0439 \u0438\u043c\u043f\u0443\u043b\u044c\u0441\u043d\u044b\u0439 \u043e\u043f\u0442\u0438\u043c\u0438\u0437\u0430\u0442\u043e\u0440 \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u0435\u0442\u0441\u044f \u0432\u00a0\u0441\u043e\u0447\u0435\u0442\u0430\u043d\u0438\u0438 \u0441\u00a0\u0430\u0441\u0441\u043e\u0440\u0442\u0438\u043c\u0435\u043d\u0442\u043e\u043c \u0437\u0430\u0440\u044f\u0434\u043e\u0432 \u0434\u043b\u044f\u00a0\u0431\u0443\u0440\u043e\u0432\u044b\u0445 \u0438\u043c\u043f\u0443\u043b\u044c\u0441\u043d\u044b\u0445 \u043e\u043f\u0442\u0438\u043c\u0438\u0437\u0430\u0442\u043e\u0440\u043e\u0432. \u0410\u043a\u0442\u0438\u0432\u043d\u044b\u0435 \u043d\u0430\u043d\u0438\u0442\u044b \u0432\u043e\u0437\u0434\u0435\u0439\u0441\u0442\u0432\u0443\u044e\u0442 \u043d\u0430\u00a0\u0441\u043e\u044e\u0437\u043d\u044b\u0435 \u043a\u043e\u0440\u0430\u0431\u043b\u0438, \u0443\u0441\u0438\u043b\u0438\u0432\u0430\u044f \u0438\u0445 \u0441\u0438\u0441\u0442\u0435\u043c\u044b \u0434\u043e\u0431\u044b\u0447\u0438 \u0441\u044b\u0440\u044c\u044f. +25% \u043a\u00a0\u044d\u0444\u0444\u0435\u043a\u0442\u0438\u0432\u043d\u043e\u0441\u0442\u0438 \u0437\u0430\u0440\u044f\u0434\u043e\u0432 \u0431\u0443\u0440\u043e\u0432\u043e\u0433\u043e \u0438\u043c\u043f\u0443\u043b\u044c\u0441\u043d\u043e\u0433\u043e \u043e\u043f\u0442\u0438\u043c\u0438\u0437\u0430\u0442\u043e\u0440\u0430, \u0432\u044b\u043f\u0443\u0449\u0435\u043d\u043d\u044b\u0445 \u044d\u0442\u0438\u043c \u043c\u043e\u0434\u0443\u043b\u0435\u043c.",
+          "zh": "\u4e00\u79cd\u5148\u8fdb\u7684\u5f00\u91c7\u5148\u950b\u8109\u51b2\u6ce2\uff0c\u8fd9\u4e2a\u88c5\u5907\u53ef\u4ee5\u88c5\u8f7d\u4e00\u7cfb\u5217\u5f00\u91c7\u5148\u950b\u8109\u51b2\u6ce2\u5f39\u836f\uff0c\u5bf9\u8230\u961f\u6210\u5458\u6295\u5c04\u4e00\u4e2a\u7eb3\u7c73\u589e\u76ca\u529b\u573a\uff0c\u63d0\u9ad8\u4ed6\u4eec\u7684\u91c7\u77ff\u80fd\u529b\u3002\u7531\u6b64\u88c5\u5907\u53d1\u5c04\u7684\u5f00\u91c7\u5148\u950b\u8109\u51b2\u6ce2\u5f39\u836f\u7684\u6548\u679c\u5f3a\u5ea6\u63d0\u9ad825%\u3002"
+        },
+        "groupID": 1770,
+        "iconID": 21695,
+        "isRepackable": true,
+        "marketGroupID": 1633,
+        "metaGroupID": 4,
+        "metaLevel": 8,
+        "name": {
+          "de": "Presidential Mining Foreman Burst",
+          "en": "Presidential Mining Foreman Burst",
+          "es": "Estallido de capataz minero presidencial",
+          "fr": "Salve de contrema\u00eetrise mini\u00e8re pr\u00e9sidentielle",
+          "ja": "\u5927\u7d71\u9818\u63a1\u6398\u652f\u63f4\u30d0\u30fc\u30b9\u30c8",
+          "ko": "\ub300\ud1b5\ub839 \ucc44\uad11 \ubc84\uc2a4\ud2b8",
+          "ru": "Presidential Mining Foreman Burst",
+          "zh": "\u603b\u7edf\u5f00\u91c7\u5148\u950b\u8109\u51b2\u6ce2"
+        },
+        "packagedVolume": 60.0,
+        "portionSize": 1,
+        "published": true,
+        "techLevel": 1,
+        "variationParentTypeID": 42528,
+        "volume": 60.0
+      },
+      "dogma": {
+        "_key": 92456,
+        "dogmaAttributes": [
+          {
+            "attributeID": 6,
+            "value": 25.0
+          },
+          {
+            "attributeID": 9,
+            "value": 40.0
+          },
+          {
+            "attributeID": 30,
+            "value": 100.0
+          },
+          {
+            "attributeID": 50,
+            "value": 50.0
+          },
+          {
+            "attributeID": 54,
+            "value": 18000.0
+          },
+          {
+            "attributeID": 56,
+            "value": 1.0
+          },
+          {
+            "attributeID": 73,
+            "value": 60000.0
+          },
+          {
+            "attributeID": 182,
+            "value": 3348.0
+          },
+          {
+            "attributeID": 183,
+            "value": 22536.0
+          },
+          {
+            "attributeID": 184,
+            "value": 22552.0
+          },
+          {
+            "attributeID": 277,
+            "value": 5.0
+          },
+          {
+            "attributeID": 278,
+            "value": 5.0
+          },
+          {
+            "attributeID": 279,
+            "value": 1.0
+          },
+          {
+            "attributeID": 422,
+            "value": 2.0
+          },
+          {
+            "attributeID": 604,
+            "value": 1771.0
+          },
+          {
+            "attributeID": 633,
+            "value": 5.0
+          },
+          {
+            "attributeID": 763,
+            "value": 1.0
+          },
+          {
+            "attributeID": 978,
+            "value": 1.0
+          },
+          {
+            "attributeID": 1298,
+            "value": 1534.0
+          },
+          {
+            "attributeID": 1299,
+            "value": 963.0
+          },
+          {
+            "attributeID": 1300,
+            "value": 419.0
+          },
+          {
+            "attributeID": 1301,
+            "value": 540.0
+          },
+          {
+            "attributeID": 1795,
+            "value": 60000.0
+          },
+          {
+            "attributeID": 1872,
+            "value": 941.0
+          },
+          {
+            "attributeID": 1879,
+            "value": 883.0
+          },
+          {
+            "attributeID": 1880,
+            "value": 547.0
+          },
+          {
+            "attributeID": 1881,
+            "value": 1538.0
+          },
+          {
+            "attributeID": 1882,
+            "value": 0.0
+          },
+          {
+            "attributeID": 1920,
+            "value": 1.0
+          },
+          {
+            "attributeID": 2065,
+            "value": 659.0
+          },
+          {
+            "attributeID": 2343,
+            "value": 1.0
+          },
+          {
+            "attributeID": 2354,
+            "value": 1.0
+          },
+          {
+            "attributeID": 2396,
+            "value": 30.0
+          },
+          {
+            "attributeID": 2469,
+            "value": 1.25
+          },
+          {
+            "attributeID": 2471,
+            "value": 1.25
+          },
+          {
+            "attributeID": 2473,
+            "value": 1.25
+          },
+          {
+            "attributeID": 2476,
+            "value": 4902.0
+          },
+          {
+            "attributeID": 2477,
+            "value": 5120.0
+          },
+          {
+            "attributeID": 2535,
+            "value": 80000.0
+          },
+          {
+            "attributeID": 2537,
+            "value": 1.25
+          },
+          {
+            "attributeID": 5949,
+            "value": 25.0
+          }
+        ],
+        "dogmaEffects": [
+          {
+            "effectID": 12,
+            "isDefault": false
+          },
+          {
+            "effectID": 16,
+            "isDefault": false
+          },
+          {
+            "effectID": 5264,
+            "isDefault": false
+          },
+          {
+            "effectID": 6736,
+            "isDefault": true
+          }
+        ]
+      }
+    }
+  },
+  "charges": {
+    "42829": {
+      "type": {
+        "_key": 42829,
+        "basePrice": 1000.0,
+        "description": {
+          "de": "Dieses kompakte B\u00fcndel aktiver Nanobots kann in ein <a href=showinfo:42528>Bergbauvorarbeiterstrahlen</a>-Modul geladen und an verb\u00fcndete Schiffe verteilt werden, um die Reichweite ihrer Bergbaulaser, Eissch\u00fcrfer und Gaswolken-Extraktoren zu erh\u00f6hen. Alle Bergbauvorarbeiterstrahlen erm\u00f6glichen auch eine verbesserte Funktionalit\u00e4t f\u00fcr integrierte Bergbauvermesser auf betroffenen Schiffen",
+          "en": "This compact bundle of active nanites can be loaded into a <a href=showinfo:42528>Mining Foreman Burst</a> module and dispersed across allied ships to improve the range of their mining laser, ice harvester and gas cloud harvester modules.\n\nAll mining foreman bursts also enable upgraded functionality for any integrated Mining Surveyors on affected ships",
+          "es": "Este lote compacto de nanobots activos puede cargarse en un m\u00f3dulo de <a href=showinfo:42528>estallido de capataz minero</a> y dispersarse por naves aliadas para aumentar el alcance de sus m\u00f3dulos de l\u00e1ser minero, cosechadora de hielo y cosechadora de nube de gas.\n\nTodos los estallidos de capataz minero proporcionan adem\u00e1s funcionalidad mejorada a los top\u00f3grafos mineros integrados en las naves afectadas.",
+          "fr": "Cette masse dense de nanites actives peut \u00eatre inject\u00e9e dans une <a href=showinfo:42528>salve de contrema\u00eetrise mini\u00e8re</a> et propuls\u00e9e vers les vaisseaux alli\u00e9s afin d'am\u00e9liorer la port\u00e9e de leurs modules lasers d'extraction, collecteurs de glace et collecteurs de nuage de gaz. Toutes les salves de contrema\u00eetrise mini\u00e8re\u00a0permettent \u00e9galement d'am\u00e9liorer la fonctionnalit\u00e9 de tous les arpenteurs d'extraction mini\u00e8re int\u00e9gr\u00e9s sur les vaisseaux affect\u00e9s",
+          "ja": "\u6d3b\u6027\u5316\u3057\u305f\u30ca\u30ce\u30de\u30b7\u30f3\u3092\u5727\u7e2e\u3057\u305f\u30d1\u30c3\u30b1\u30fc\u30b8\u3002<a href=showinfo:42528>\u63a1\u6398\u652f\u63f4\u30d0\u30fc\u30b9\u30c8</a>\u30e2\u30b8\u30e5\u30fc\u30eb\u306b\u88c5\u586b\u3057\u3066\u50da\u8266\u306b\u6563\u5e03\u3059\u308b\u3053\u3068\u3067\u3001\u305d\u308c\u305e\u308c\u306e\u63a1\u6398\u30ec\u30fc\u30b6\u30fc\u3001\u30a2\u30a4\u30b9\u63a1\u6398\u6a5f\u3001\u30ac\u30b9\u96f2\u63a1\u53d6\u6a5f\u30e2\u30b8\u30e5\u30fc\u30eb\u306e\u5c04\u7a0b\u3092\u5f37\u5316\u3067\u304d\u308b\u3002\n\n\u3059\u3079\u3066\u306e\u63a1\u6398\u652f\u63f4\u30d0\u30fc\u30b9\u30c8\u306b\u3001\u5f71\u97ff\u3092\u53d7\u3051\u308b\u8266\u8239\u306b\u642d\u8f09\u3055\u308c\u3066\u3044\u308b\u63a1\u6398\u30b5\u30fc\u30d9\u30a4\u30e4\u30fc\u306e\u6a5f\u80fd\u3092\u30a2\u30c3\u30d7\u30b0\u30ec\u30fc\u30c9\u3059\u308b\u52b9\u679c\u304c\u52a0\u308f\u308b\u3002",
+          "ko": "<a href=showinfo:42528>\ucc44\uad11 \ubc84\uc2a4\ud2b8</a> \ubaa8\ub4c8\uc5d0 \uc7a5\ucc29 \uac00\ub2a5\ud55c \ub098\ub098\uc774\ud2b8 \ucc28\uc9c0\uc785\ub2c8\ub2e4. \ub3d9\ub9f9\ud568\uc120\uc758 \ucc44\uad74 \ub808\uc774\uc800, \uc544\uc774\uc2a4 \ucc44\uad74\uae30, \uac00\uc2a4 \ud558\ubca0\uc2a4\ud130 \ubaa8\ub4c8\uc758 \uc0ac\uac70\ub9ac\ub97c \uc99d\uac00\uc2dc\ud0b5\ub2c8\ub2e4.\n\n\ubaa8\ub4e0 \ucc44\uad11 \ubc84\uc2a4\ud2b8\ub294 \ucc44\uad74 \ud0d0\uc0ac\uc120\uc758 \ud6a8\uacfc\ub97c \ubc1b\ub294 \ubaa8\ub4e0 \ud568\uc120\uc758 \uae30\ub2a5\uc744 \ud5a5\uc0c1\ud569\ub2c8\ub2e4.",
+          "ru": "\u042d\u0442\u043e\u0442 \u043a\u043e\u043c\u043f\u0430\u043a\u0442\u043d\u044b\u0439 \u043f\u0430\u043a\u0435\u0442 \u0430\u043a\u0442\u0438\u0432\u043d\u044b\u0445 \u043d\u0430\u043d\u0438\u0442\u043e\u0432 \u043c\u043e\u0436\u0435\u0442 \u0431\u044b\u0442\u044c \u0437\u0430\u0440\u044f\u0436\u0435\u043d \u0432\u00a0<a href=showinfo:42528>\u0431\u0443\u0440\u043e\u0432\u043e\u0439 \u0438\u043c\u043f\u0443\u043b\u044c\u0441\u043d\u044b\u0439 \u043e\u043f\u0442\u0438\u043c\u0438\u0437\u0430\u0442\u043e\u0440</a> \u0438\u00a0\u0440\u0430\u0441\u043f\u0440\u0435\u0434\u0435\u043b\u0451\u043d \u043f\u043e\u00a0\u0441\u043e\u044e\u0437\u043d\u044b\u043c \u043a\u043e\u0440\u0430\u0431\u043b\u044f\u043c, \u0447\u0442\u043e \u0437\u043d\u0430\u0447\u0438\u0442\u0435\u043b\u044c\u043d\u043e \u0443\u0432\u0435\u043b\u0438\u0447\u0438\u0442 \u0434\u0430\u043b\u044c\u043d\u043e\u0441\u0442\u044c \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u044f \u0438\u0445 \u0431\u0443\u0440\u043e\u0432\u044b\u0445 \u043b\u0430\u0437\u0435\u0440\u043e\u0432, \u0443\u0441\u0442\u0430\u043d\u043e\u0432\u043e\u043a \u0434\u043b\u044f \u0431\u0443\u0440\u0435\u043d\u0438\u044f \u043b\u044c\u0434\u0430 \u0438\u00a0\u0441\u0431\u043e\u0440\u0449\u0438\u043a\u043e\u0432 \u0433\u0430\u0437\u043e\u0432\u044b\u0445 \u043e\u0431\u043b\u0430\u043a\u043e\u0432. \u041a\u0440\u043e\u043c\u0435 \u0442\u043e\u0433\u043e, \u043b\u044e\u0431\u044b\u0435 \u0431\u0443\u0440\u043e\u0432\u044b\u0435 \u0438\u043c\u043f\u0443\u043b\u044c\u0441\u043d\u044b\u0435 \u043e\u043f\u0442\u0438\u043c\u0438\u0437\u0430\u0442\u043e\u0440\u044b \u0440\u0430\u0441\u0448\u0438\u0440\u044f\u044e\u0442 \u0444\u0443\u043d\u043a\u0446\u0438\u043e\u043d\u0430\u043b \u0441\u0447\u0438\u0442\u044b\u0432\u0430\u0442\u0435\u043b\u0435\u0439 \u0441\u044b\u0440\u044c\u044f \u0432\u0441\u0435\u0445 \u0441\u0443\u0434\u043e\u0432, \u043f\u043e\u043f\u0430\u0432\u0448\u0438\u0445 \u043f\u043e\u0434 \u0438\u0445 \u0432\u043e\u0437\u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435.",
+          "zh": "\u8fd9\u79cd\u7d27\u51d1\u7684\u7eb3\u7c73\u673a\u5668\u4eba\u96c6\u7fa4\u53ef\u4ee5\u88c5\u8f7d\u5230<a href=showinfo:42528>\u5f00\u91c7\u5148\u950b\u8109\u51b2\u6ce2</a>\u88c5\u5907\u4e2d\uff0c\u5e76\u5b9e\u88c5\u5230\u6240\u6709\u53cb\u65b9\u8230\u8239\u4e0a\uff0c\u4ee5\u63d0\u9ad8\u5176\u91c7\u77ff\u6fc0\u5149\u5668\u3001\u51b0\u77ff\u91c7\u96c6\u5668\u548c\u6c14\u4e91\u91c7\u96c6\u5668\u88c5\u5907\u7684\u8303\u56f4\u3002\u6240\u6709\u91c7\u77ff\u5de5\u957f\u7a81\u53d1\u4e8b\u4ef6\u8fd8\u4f1a\u4e3a\u53d7\u5f71\u54cd\u8239\u8236\u4e0a\u7684\u4efb\u4f55\u96c6\u6210\u91c7\u77ff\u6d4b\u91cf\u5458\u542f\u7528\u5347\u7ea7\u529f\u80fd\u3002"
+        },
+        "groupID": 1771,
+        "iconID": 21699,
+        "marketGroupID": 2300,
+        "mass": 0.01,
+        "name": {
+          "de": "Mining Laser Field Enhancement Charge",
+          "en": "Mining Laser Field Enhancement Charge",
+          "es": "Carga de mejora de campo de l\u00e1ser minero",
+          "fr": "Mining Laser Field Enhancement Charge",
+          "ja": "\u63a1\u6398\u30ec\u30fc\u30b6\u30fc\u5c04\u7a0b\u5f37\u5316\u30c1\u30e3\u30fc\u30b8",
+          "ko": "\ucc44\uad74 \ub808\uc774\uc800 \ud544\ub4dc \uac15\ud654 \ucc28\uc9c0",
+          "ru": "Mining Laser Field Enhancement Charge",
+          "zh": "\u91c7\u77ff\u6fc0\u5149\u5668\u529b\u573a\u589e\u5f3a\u5f39\u836f"
+        },
+        "packagedVolume": 0.01,
+        "portionSize": 500,
+        "published": true,
+        "volume": 0.01
+      },
+      "dogma": {
+        "_key": 42829,
+        "dogmaAttributes": [
+          {
+            "attributeID": 137,
+            "value": 1770.0
+          },
+          {
+            "attributeID": 182,
+            "value": 22536.0
+          },
+          {
+            "attributeID": 183,
+            "value": 3348.0
+          },
+          {
+            "attributeID": 277,
+            "value": 1.0
+          },
+          {
+            "attributeID": 278,
+            "value": 1.0
+          },
+          {
+            "attributeID": 2468,
+            "value": 23.0
+          },
+          {
+            "attributeID": 2470,
+            "value": 2474.0
+          },
+          {
+            "attributeID": 2472,
+            "value": 0.0
+          },
+          {
+            "attributeID": 2536,
+            "value": 0.0
+          },
+          {
+            "attributeID": 2596,
+            "value": 40.0
+          },
+          {
+            "attributeID": 2597,
+            "value": 2.0
+          },
+          {
+            "attributeID": 2598,
+            "value": 0.0
+          },
+          {
+            "attributeID": 2599,
+            "value": 0.0
+          }
+        ],
+        "dogmaEffects": [
+          {
+            "effectID": 6737,
+            "isDefault": true
+          }
+        ]
+      }
+    },
+    "42830": {
+      "type": {
+        "_key": 42830,
+        "basePrice": 1000.0,
+        "description": {
+          "de": "Dieses kompakte B\u00fcndel aktiver Nanobots kann in ein <a href=showinfo:42528>Bergbauvorarbeiterstrahlen</a>-Modul geladen und an verb\u00fcndete Schiffe verteilt werden, um die Reichweite ihrer Bergbmodule stark zu erh\u00f6hen und gr\u00f6\u00dfere Ertr\u00e4ge \u00fcber eine gewisse Zeitspanne zu erm\u00f6glichen. Dieser Effekt reduziert zus\u00e4tzlich die Anforderungen f\u00fcr den Energiespeicher des Bergbaulausers, um f\u00fcr die schnellere Zykluszeit zu kompensieren. Alle Bergbauvorarbeiterstrahlen erm\u00f6glichen auch eine verbesserte Funktionalit\u00e4t f\u00fcr integrierte Bergbauvermesser auf betroffenen Schiffen",
+          "en": "This compact bundle of active nanites can be loaded into a <a href=showinfo:42528>Mining Foreman Burst</a> module and dispersed across allied ships to greatly enhance the speed of their mining modules, allowing increased yield over time. This effect also reduces the capacitor requirements of the mining laser to compensate for the faster cycle times.\n\nAll mining foreman bursts also enable upgraded functionality for any integrated Mining Surveyors on affected ships",
+          "es": "Este lote compacto de nanobots activos puede cargarse en un m\u00f3dulo de <a href=showinfo:42528>estallido de capataz minero</a> y dispersarse por naves aliadas para aumentar considerablemente la velocidad de sus m\u00f3dulos de miner\u00eda, lo que permite mejorar la producci\u00f3n con el tiempo. Este efecto tambi\u00e9n reduce los requisitos del condensador del l\u00e1ser minero para compensar la mayor rapidez de los ciclos.\n\nTodos los estallidos de capataz minero proporcionan adem\u00e1s funcionalidad mejorada a los top\u00f3grafos mineros integrados en las naves afectadas.",
+          "fr": "Cette masse dense de nanites actives, charg\u00e9e dans les <a href=showinfo:42528>salves de contrema\u00eetrise mini\u00e8re</a>, est propuls\u00e9e vers les vaisseaux alli\u00e9s pour am\u00e9liorer la vitesse de leurs modules d'extraction et optimiser le rendement au fil du temps. Cet effet r\u00e9duit \u00e9galement la consommation de capaciteur des lasers d'extraction mini\u00e8re pour compenser les cycles d'extraction plus rapides. Toutes les salves de contrema\u00eetrise mini\u00e8re\u00a0permettent \u00e9galement d'am\u00e9liorer la fonctionnalit\u00e9 de tous les arpenteurs d'extraction mini\u00e8re int\u00e9gr\u00e9s sur les vaisseaux affect\u00e9s",
+          "ja": "\u6d3b\u6027\u5316\u3057\u305f\u30ca\u30ce\u30de\u30b7\u30f3\u3092\u5727\u7e2e\u3057\u305f\u30d1\u30c3\u30b1\u30fc\u30b8\u3002<a href=showinfo:42528>\u63a1\u6398\u652f\u63f4\u30d0\u30fc\u30b9\u30c8</a>\u30e2\u30b8\u30e5\u30fc\u30eb\u306b\u88c5\u586b\u3057\u3066\u50da\u8266\u306b\u6563\u5e03\u3059\u308b\u3053\u3068\u3067\u3001\u305d\u308c\u305e\u308c\u306e\u63a1\u6398\u30e2\u30b8\u30e5\u30fc\u30eb\u306e\u901f\u5ea6\u3092\u5927\u5e45\u306b\u5411\u4e0a\u3055\u305b\u3001\u6642\u9593\u3042\u305f\u308a\u306e\u63a1\u6398\u91cf\u3092\u5897\u3084\u305b\u308b\u3002\u3053\u308c\u306b\u3088\u308a\u30b5\u30a4\u30af\u30eb\u6642\u9593\u304c\u77ed\u7e2e\u3055\u308c\u308b\u304c\u3001\u305d\u306e\u5206\u3001\u63a1\u6398\u30ec\u30fc\u30b6\u30fc\u304c\u5fc5\u8981\u3068\u3059\u308b\u30ad\u30e3\u30d1\u30b7\u30bf\u3092\u6e1b\u5c11\u3059\u308b\u3002\n\n\u3059\u3079\u3066\u306e\u63a1\u6398\u652f\u63f4\u30d0\u30fc\u30b9\u30c8\u306b\u3001\u5f71\u97ff\u3092\u53d7\u3051\u308b\u8266\u8239\u306b\u642d\u8f09\u3055\u308c\u3066\u3044\u308b\u63a1\u6398\u30b5\u30fc\u30d9\u30a4\u30e4\u30fc\u306e\u6a5f\u80fd\u3092\u30a2\u30c3\u30d7\u30b0\u30ec\u30fc\u30c9\u3059\u308b\u52b9\u679c\u304c\u52a0\u308f\u308b\u3002",
+          "ko": "<a href=showinfo:42528>\ucc44\uad11 \ubc84\uc2a4\ud2b8</a> \ubaa8\ub4c8\uc5d0 \uc7a5\ucc29 \uac00\ub2a5\ud55c \ub098\ub098\uc774\ud2b8 \ucc28\uc9c0\uc785\ub2c8\ub2e4. \ub3d9\ub9f9\ud568\uc120\uc758 \ucc44\uad74 \ubaa8\ub4c8 \uc18d\ub3c4\ub97c \uc99d\uac00\uc2dc\ucf1c \ub354 \ub9ce\uc740 \uc0b0\ucd9c\uc774 \uac00\ub2a5\ud558\uac8c \ud569\ub2c8\ub2e4. \ucc44\uad74 \ub808\uc774\uc800\uc758 \uce90\ud328\uc2dc\ud130 \uc0ac\uc6a9\ub7c9\uc774 \uac10\uc18c\ud569\ub2c8\ub2e4.\n\n\ubaa8\ub4e0 \ucc44\uad11 \ubc84\uc2a4\ud2b8\ub294 \ucc44\uad74 \ud0d0\uc0ac\uc120\uc758 \ud6a8\uacfc\ub97c \ubc1b\ub294 \ubaa8\ub4e0 \ud568\uc120\uc758 \uae30\ub2a5\uc744 \ud5a5\uc0c1\ud569\ub2c8\ub2e4.",
+          "ru": "\u042d\u0442\u043e\u0442 \u043a\u043e\u043c\u043f\u0430\u043a\u0442\u043d\u044b\u0439 \u043f\u0430\u043a\u0435\u0442 \u0430\u043a\u0442\u0438\u0432\u043d\u044b\u0445 \u043d\u0430\u043d\u0438\u0442\u043e\u0432 \u043c\u043e\u0436\u0435\u0442 \u0431\u044b\u0442\u044c \u0437\u0430\u0440\u044f\u0436\u0435\u043d \u0432\u00a0<a href=showinfo:42528>\u0431\u0443\u0440\u043e\u0432\u043e\u0439 \u0438\u043c\u043f\u0443\u043b\u044c\u0441\u043d\u044b\u0439 \u043e\u043f\u0442\u0438\u043c\u0438\u0437\u0430\u0442\u043e\u0440</a> \u0438\u00a0\u0440\u0430\u0441\u043f\u0440\u0435\u0434\u0435\u043b\u0451\u043d \u043f\u043e\u00a0\u0441\u043e\u044e\u0437\u043d\u044b\u043c \u043a\u043e\u0440\u0430\u0431\u043b\u044f\u043c, \u0447\u0442\u043e \u043f\u0440\u0438\u0432\u0435\u0434\u0451\u0442 \u043a\u00a0\u0437\u043d\u0430\u0447\u0438\u0442\u0435\u043b\u044c\u043d\u043e\u043c\u0443 \u0443\u0441\u043a\u043e\u0440\u0435\u043d\u0438\u044e \u0440\u0430\u0431\u043e\u0442\u044b \u0438\u0445 \u0431\u0443\u0440\u043e\u0432\u044b\u0445 \u043c\u043e\u0434\u0443\u043b\u0435\u0439 \u0438\u00a0\u043f\u043e\u0432\u044b\u0441\u0438\u0442 \u043e\u0431\u0449\u0443\u044e \u0432\u044b\u0440\u0430\u0431\u043e\u0442\u043a\u0443 \u0440\u0443\u0434\u044b. \u041a\u0440\u043e\u043c\u0435 \u0442\u043e\u0433\u043e, \u044d\u0442\u043e\u0442 \u044d\u0444\u0444\u0435\u043a\u0442 \u0441\u043d\u0438\u0436\u0430\u0435\u0442 \u043e\u0431\u044a\u0451\u043c \u044d\u043d\u0435\u0440\u0433\u0438\u0438, \u043f\u043e\u0442\u0440\u0435\u0431\u043b\u044f\u0435\u043c\u043e\u0439 \u0431\u0443\u0440\u043e\u0432\u044b\u043c \u043b\u0430\u0437\u0435\u0440\u043e\u043c, \u0447\u0442\u043e \u043a\u043e\u043c\u043f\u0435\u043d\u0441\u0438\u0440\u0443\u0435\u0442 \u0431\u043e\u043b\u0435\u0435 \u043a\u043e\u0440\u043e\u0442\u043a\u0438\u0435 \u0446\u0438\u043a\u043b\u044b \u0440\u0430\u0431\u043e\u0442\u044b. \u041a\u0440\u043e\u043c\u0435 \u0442\u043e\u0433\u043e, \u043b\u044e\u0431\u044b\u0435 \u0431\u0443\u0440\u043e\u0432\u044b\u0435 \u0438\u043c\u043f\u0443\u043b\u044c\u0441\u043d\u044b\u0435 \u043e\u043f\u0442\u0438\u043c\u0438\u0437\u0430\u0442\u043e\u0440\u044b \u0440\u0430\u0441\u0448\u0438\u0440\u044f\u044e\u0442 \u0444\u0443\u043d\u043a\u0446\u0438\u043e\u043d\u0430\u043b \u0441\u0447\u0438\u0442\u044b\u0432\u0430\u0442\u0435\u043b\u0435\u0439 \u0441\u044b\u0440\u044c\u044f \u0432\u0441\u0435\u0445 \u0441\u0443\u0434\u043e\u0432, \u043f\u043e\u043f\u0430\u0432\u0448\u0438\u0445 \u043f\u043e\u0434 \u0438\u0445 \u0432\u043e\u0437\u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435.",
+          "zh": "\u8fd9\u79cd\u7d27\u51d1\u7684\u7eb3\u7c73\u673a\u5668\u4eba\u96c6\u7fa4\u53ef\u4ee5\u88c5\u8f7d\u5230<a href=showinfo:42528>\u5f00\u91c7\u5148\u950b\u8109\u51b2\u6ce2</a>\u88c5\u5907\u4e2d\uff0c\u5e76\u5b9e\u88c5\u5230\u6240\u6709\u53cb\u65b9\u8230\u8239\u4e0a\uff0c\u6781\u5927\u5730\u63d0\u9ad8\u5176\u91c7\u77ff\u88c5\u5907\u7684\u8fd0\u8f6c\u901f\u5ea6\uff0c\u4ece\u800c\u63d0\u9ad8\u4ea7\u91cf\u3002\u8fd9\u4e2a\u6548\u679c\u8fd8\u80fd\u964d\u4f4e\u91c7\u77ff\u6fc0\u5149\u5668\u7684\u7535\u5bb9\u9700\u6c42\uff0c\u4ee5\u8865\u507f\u52a0\u5feb\u7684\u8fd0\u8f6c\u5468\u671f\u3002\u6240\u6709\u91c7\u77ff\u5de5\u957f\u7a81\u53d1\u4e8b\u4ef6\u8fd8\u4f1a\u4e3a\u53d7\u5f71\u54cd\u8239\u8236\u4e0a\u7684\u4efb\u4f55\u96c6\u6210\u91c7\u77ff\u6d4b\u91cf\u5458\u542f\u7528\u5347\u7ea7\u529f\u80fd\u3002"
+        },
+        "groupID": 1771,
+        "iconID": 21698,
+        "marketGroupID": 2300,
+        "mass": 0.01,
+        "name": {
+          "de": "Mining Laser Optimization Charge",
+          "en": "Mining Laser Optimization Charge",
+          "es": "Carga de mejora de l\u00e1ser minero",
+          "fr": "Mining Laser Optimization Charge",
+          "ja": "\u63a1\u6398\u30ec\u30fc\u30b6\u30fc\u6700\u9069\u5316\u30c1\u30e3\u30fc\u30b8",
+          "ko": "\ucc44\uad74 \ub808\uc774\uc800 \ucd5c\uc801\ud654 \ucc28\uc9c0",
+          "ru": "Mining Laser Optimization Charge",
+          "zh": "\u91c7\u77ff\u6fc0\u5149\u5668\u4f18\u5316\u5f39\u836f"
+        },
+        "packagedVolume": 0.01,
+        "portionSize": 500,
+        "published": true,
+        "volume": 0.01
+      },
+      "dogma": {
+        "_key": 42830,
+        "dogmaAttributes": [
+          {
+            "attributeID": 137,
+            "value": 1770.0
+          },
+          {
+            "attributeID": 182,
+            "value": 22536.0
+          },
+          {
+            "attributeID": 183,
+            "value": 3348.0
+          },
+          {
+            "attributeID": 277,
+            "value": 1.0
+          },
+          {
+            "attributeID": 278,
+            "value": 1.0
+          },
+          {
+            "attributeID": 2468,
+            "value": 24.0
+          },
+          {
+            "attributeID": 2470,
+            "value": 2474.0
+          },
+          {
+            "attributeID": 2472,
+            "value": 0.0
+          },
+          {
+            "attributeID": 2536,
+            "value": 0.0
+          },
+          {
+            "attributeID": 2596,
+            "value": -15.0
+          },
+          {
+            "attributeID": 2597,
+            "value": 2.0
+          },
+          {
+            "attributeID": 2598,
+            "value": 0.0
+          },
+          {
+            "attributeID": 2599,
+            "value": 0.0
+          }
+        ],
+        "dogmaEffects": [
+          {
+            "effectID": 6737,
+            "isDefault": true
+          }
+        ]
+      }
+    },
+    "42831": {
+      "type": {
+        "_key": 42831,
+        "basePrice": 1000.0,
+        "description": {
+          "de": "Dieses kompakte B\u00fcndel aktiver Naniten kann in ein <a href=showinfo:42528>Bergbauvorarbeiterstrahlen</a>-Modul geladen und an verb\u00fcndete Schiffe verteilt werden, um die Best\u00e4ndigkeit fortschrittlicher Bergbaukristalle zu erh\u00f6hen. Alle Bergbauvorarbeiterstrahlen erm\u00f6glichen auch eine verbesserte Funktionalit\u00e4t f\u00fcr integrierte Bergbauvermesser auf betroffenen Schiffen",
+          "en": "This compact bundle of active nanites can be loaded into a <a href=showinfo:42528>Mining Foreman Burst</a> module and dispersed across allied ships to increase the lifespan of their advanced mining crystals.\n\nAll mining foreman bursts also enable upgraded functionality for any integrated Mining Surveyors on affected ships",
+          "es": "Este lote compacto de nanobots activos puede cargarse en un m\u00f3dulo de <a href=showinfo:42528>estallido de capataz minero</a> y dispersarse por naves aliadas para alargar la vida \u00fatil de sus cristales de miner\u00eda avanzados.\n\nTodos los estallidos de capataz minero proporcionan adem\u00e1s funcionalidad mejorada a los top\u00f3grafos mineros integrados en las naves afectadas.",
+          "fr": "Cette masse dense de nanites actives peut \u00eatre inject\u00e9e dans une <a href=showinfo:42528>salve de contrema\u00eetrise d'extraction mini\u00e8re</a> et propuls\u00e9e vers les vaisseaux alli\u00e9s pour augmenter la long\u00e9vit\u00e9 de leurs cristaux d'extraction mini\u00e8re avanc\u00e9s. Toutes les salves de contrema\u00eetrise mini\u00e8re\u00a0permettent \u00e9galement d'am\u00e9liorer la fonctionnalit\u00e9 de tous les arpenteurs d'extraction mini\u00e8re int\u00e9gr\u00e9s sur les vaisseaux affect\u00e9s",
+          "ja": "\u6d3b\u6027\u5316\u3057\u305f\u30ca\u30ce\u30de\u30b7\u30f3\u3092\u5727\u7e2e\u3057\u305f\u30d1\u30c3\u30b1\u30fc\u30b8\u3002<a href=showinfo:42528>\u63a1\u6398\u652f\u63f4\u30d0\u30fc\u30b9\u30c8</a>\u30e2\u30b8\u30e5\u30fc\u30eb\u306b\u88c5\u586b\u3057\u3066\u50da\u8266\u306b\u6563\u5e03\u3059\u308b\u3053\u3068\u3067\u3001\u305d\u308c\u305e\u308c\u306e\u4e0a\u7d1a\u63a1\u6398\u30af\u30ea\u30b9\u30bf\u30eb\u306e\u5bff\u547d\u304c\u5ef6\u9577\u3055\u308c\u308b\u3002\n\n\u3059\u3079\u3066\u306e\u63a1\u6398\u652f\u63f4\u30d0\u30fc\u30b9\u30c8\u306b\u3001\u5f71\u97ff\u3092\u53d7\u3051\u308b\u8266\u8239\u306b\u642d\u8f09\u3055\u308c\u3066\u3044\u308b\u63a1\u6398\u30b5\u30fc\u30d9\u30a4\u30e4\u30fc\u306e\u6a5f\u80fd\u3092\u30a2\u30c3\u30d7\u30b0\u30ec\u30fc\u30c9\u3059\u308b\u52b9\u679c\u304c\u52a0\u308f\u308b\u3002",
+          "ko": "<a href=showinfo:42528>\ucc44\uad11 \ubc84\uc2a4\ud2b8</a> \ubaa8\ub4c8\uc5d0 \uc7a5\ucc29 \uac00\ub2a5\ud55c \ub098\ub098\uc774\ud2b8 \ucc28\uc9c0\uc785\ub2c8\ub2e4. \ub3d9\ub9f9\ud568\uc120\uc758 \ucc44\uad11\uc6a9 \ud06c\ub9ac\uc2a4\ud0c8\uc758 \uc218\uba85\uc774 \uc99d\uac00\ud569\ub2c8\ub2e4.\n\n\ubaa8\ub4e0 \ucc44\uad11 \ubc84\uc2a4\ud2b8\ub294 \ucc44\uad74 \ud0d0\uc0ac\uc120\uc758 \ud6a8\uacfc\ub97c \ubc1b\ub294 \ubaa8\ub4e0 \ud568\uc120\uc758 \uae30\ub2a5\uc744 \ud5a5\uc0c1\ud569\ub2c8\ub2e4.",
+          "ru": "\u042d\u0442\u043e\u0442 \u043a\u043e\u043c\u043f\u0430\u043a\u0442\u043d\u044b\u0439 \u043f\u0430\u043a\u0435\u0442 \u0430\u043a\u0442\u0438\u0432\u043d\u044b\u0445 \u043d\u0430\u043d\u0438\u0442\u043e\u0432 \u043c\u043e\u0436\u0435\u0442 \u0431\u044b\u0442\u044c \u0437\u0430\u0440\u044f\u0436\u0435\u043d \u0432 <a href=showinfo:42528>\u0438\u043c\u043f\u0443\u043b\u044c\u0441\u043d\u0443\u044e \u0441\u0438\u0441\u0442\u0435\u043c\u0443 \u043a\u043e\u043e\u0440\u0434\u0438\u043d\u0430\u0446\u0438\u0438 \u0434\u043e\u0431\u044b\u0447\u0438 \u0441\u044b\u0440\u044c\u044f (Mining Foreman Burst)</a> \u0438 \u0441 \u0435\u0451 \u043f\u043e\u043c\u043e\u0449\u044c\u044e \u0440\u0430\u0441\u043f\u0440\u0435\u0434\u0435\u043b\u0451\u043d \u043f\u043e \u0441\u043e\u044e\u0437\u043d\u044b\u043c \u043a\u043e\u0440\u0430\u0431\u043b\u044f\u043c, \u0441\u0443\u0449\u0435\u0441\u0442\u0432\u0435\u043d\u043d\u043e \u0441\u043d\u0438\u0436\u0430\u044f \u0441\u043a\u043e\u0440\u043e\u0441\u0442\u044c \u0438\u0437\u043d\u043e\u0441\u0430 \u0431\u0443\u0440\u043e\u0432\u044b\u0445 \u043a\u0440\u0438\u0441\u0442\u0430\u043b\u043b\u043e\u0432. \u041a\u0440\u043e\u043c\u0435 \u0442\u043e\u0433\u043e, \u043b\u044e\u0431\u044b\u0435 \u0431\u0443\u0440\u043e\u0432\u044b\u0435 \u0438\u043c\u043f\u0443\u043b\u044c\u0441\u043d\u044b\u0435 \u043e\u043f\u0442\u0438\u043c\u0438\u0437\u0430\u0442\u043e\u0440\u044b \u0440\u0430\u0441\u0448\u0438\u0440\u044f\u044e\u0442 \u0444\u0443\u043d\u043a\u0446\u0438\u043e\u043d\u0430\u043b \u0441\u0447\u0438\u0442\u044b\u0432\u0430\u0442\u0435\u043b\u0435\u0439 \u0441\u044b\u0440\u044c\u044f \u0432\u0441\u0435\u0445 \u0441\u0443\u0434\u043e\u0432, \u043f\u043e\u043f\u0430\u0432\u0448\u0438\u0445 \u043f\u043e\u0434 \u0438\u0445 \u0432\u043e\u0437\u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435.",
+          "zh": "\u8fd9\u79cd\u7d27\u51d1\u7684\u7eb3\u7c73\u673a\u5668\u4eba\u96c6\u7fa4\u53ef\u4ee5\u88c5\u8f7d\u5230<a href=showinfo:42528>\u5f00\u91c7\u5148\u950b\u8109\u51b2\u6ce2</a>\u88c5\u5907\u4e2d\uff0c\u5e76\u5b9e\u88c5\u5230\u6240\u6709\u53cb\u65b9\u8230\u8239\u4e0a\uff0c\u4ee5\u63d0\u9ad8\u5176\u9ad8\u7ea7\u91c7\u77ff\u6676\u4f53\u7684\u4f7f\u7528\u5bff\u547d\u3002\u6240\u6709\u91c7\u77ff\u5de5\u957f\u7a81\u53d1\u4e8b\u4ef6\u8fd8\u4f1a\u4e3a\u53d7\u5f71\u54cd\u8239\u8236\u4e0a\u7684\u4efb\u4f55\u96c6\u6210\u91c7\u77ff\u6d4b\u91cf\u5458\u542f\u7528\u5347\u7ea7\u529f\u80fd\u3002"
+        },
+        "groupID": 1771,
+        "iconID": 21696,
+        "marketGroupID": 2300,
+        "mass": 0.01,
+        "name": {
+          "de": "Mining Equipment Preservation Charge",
+          "en": "Mining Equipment Preservation Charge",
+          "es": "Carga de preservaci\u00f3n de equipo minero",
+          "fr": "Mining Equipment Preservation Charge",
+          "ja": "\u63a1\u6398\u6a5f\u5668\u4fdd\u5168\u30c1\u30e3\u30fc\u30b8",
+          "ko": "\ucc44\uad74 \uc7a5\ube44 \ubcf4\uc874 \ucc28\uc9c0",
+          "ru": "Mining Equipment Preservation Charge",
+          "zh": "\u91c7\u77ff\u8bbe\u5907\u4fdd\u62a4\u5f39\u836f"
+        },
+        "packagedVolume": 0.01,
+        "portionSize": 500,
+        "published": true,
+        "volume": 0.01
+      },
+      "dogma": {
+        "_key": 42831,
+        "dogmaAttributes": [
+          {
+            "attributeID": 137,
+            "value": 1770.0
+          },
+          {
+            "attributeID": 182,
+            "value": 22536.0
+          },
+          {
+            "attributeID": 183,
+            "value": 3348.0
+          },
+          {
+            "attributeID": 277,
+            "value": 1.0
+          },
+          {
+            "attributeID": 278,
+            "value": 1.0
+          },
+          {
+            "attributeID": 2468,
+            "value": 25.0
+          },
+          {
+            "attributeID": 2470,
+            "value": 2474.0
+          },
+          {
+            "attributeID": 2472,
+            "value": 0.0
+          },
+          {
+            "attributeID": 2536,
+            "value": 0.0
+          },
+          {
+            "attributeID": 2596,
+            "value": -15.0
+          },
+          {
+            "attributeID": 2597,
+            "value": 2.0
+          },
+          {
+            "attributeID": 2598,
+            "value": 0.0
+          },
+          {
+            "attributeID": 2599,
+            "value": 0.0
+          }
+        ],
+        "dogmaEffects": [
+          {
+            "effectID": 6737,
+            "isDefault": true
+          }
+        ]
+      }
+    },
+    "90733": {
+      "type": {
+        "_key": 90733,
+        "basePrice": 1000.0,
+        "description": {
+          "de": "Dieses kompakte Paket mit aktiven Nanobots kann in ein <a href=showinfo:42528>Bergbauvorarbeiterstrahlen</a>-Modul geladen und \u00fcber verb\u00fcndete Schiffe verteilt werden, um die Pr\u00e4zision und Effizienz ihrer Bergbaumodule erheblich zu verbessern, die Wahrscheinlichkeit auf kritische Erfolge zu erh\u00f6hen und die Wahrscheinlichkeit von R\u00fcckst\u00e4nden bei Bergbaulasern zu verringern. Alle Bergbauvorarbeiterstrahlen erm\u00f6glichen auch eine verbesserte Funktionalit\u00e4t f\u00fcr integrierte Bergbauvermesser auf betroffenen Schiffen",
+          "en": "This compact bundle of active nanites can be loaded into a <a href=showinfo:42528>Mining Foreman Burst</a> module and dispersed across allied ships to greatly enhance the precision and efficiency of their mining modules, increasing the chance of critical successes and decreasing the chance of residue for mining lasers.\n\nAll mining foreman bursts also enable upgraded functionality for any integrated Mining Surveyors on affected ships",
+          "es": "Este lote compacto de nanobots activos puede cargarse en un m\u00f3dulo de <a href=showinfo:42528>estallido de capataz minero</a> y dispersarse por naves aliadas para mejorar considerablemente la precisi\u00f3n y eficiencia de sus m\u00f3dulos de miner\u00eda, lo que aumenta las probabilidades de \u00e9xito cr\u00edtico y reduce las de residuo en los l\u00e1seres mineros.\n\nTodos los estallidos de capataz minero proporcionan adem\u00e1s funcionalidad mejorada a los top\u00f3grafos mineros integrados en las naves afectadas.",
+          "fr": "Ce lot compact de nanites actifs peut \u00eatre charg\u00e9 dans un module de <a href=showinfo:42528>salve de contrema\u00eetrise mini\u00e8re</a> et dispers\u00e9 vers les vaisseaux alli\u00e9s pour am\u00e9liorer consid\u00e9rablement la pr\u00e9cision et l'efficacit\u00e9 de leurs modules d'extraction mini\u00e8re, augmentant les chances de succ\u00e8s critiques et r\u00e9duisant la probabilit\u00e9 de r\u00e9sidus des lasers d'extraction. Toutes les salves de contrema\u00eetrise mini\u00e8re\u00a0permettent \u00e9galement d'am\u00e9liorer la fonctionnalit\u00e9 de tous les arpenteurs d'extraction mini\u00e8re int\u00e9gr\u00e9s sur les vaisseaux affect\u00e9s",
+          "ja": "\u6d3b\u6027\u5316\u3057\u305f\u30ca\u30ce\u30de\u30b7\u30f3\u3092\u5727\u7e2e\u3057\u305f\u30d1\u30c3\u30b1\u30fc\u30b8\u3002<a href=showinfo:42528>\u63a1\u6398\u652f\u63f4\u30d0\u30fc\u30b9\u30c8</a>\u30e2\u30b8\u30e5\u30fc\u30eb\u306b\u88c5\u586b\u3057\u3066\u50da\u8266\u306b\u6563\u5e03\u3059\u308b\u3053\u3068\u3067\u3001\u305d\u308c\u305e\u308c\u306e\u63a1\u6398\u30e2\u30b8\u30e5\u30fc\u30eb\u306e\u7cbe\u5ea6\u3068\u52b9\u7387\u3092\u5927\u5e45\u306b\u4e0a\u6607\u3055\u305b\u308b\u307b\u304b\u3001\u30af\u30ea\u30c6\u30a3\u30ab\u30eb\u7387\u3092\u4e0a\u3052\u3001\u63a1\u6398\u30ec\u30fc\u30b6\u30fc\u306e\u6b8b\u7559\u7269\u7387\u3092\u4e0b\u3052\u308b\u3053\u3068\u304c\u3067\u304d\u308b\u3002\n\n\u3059\u3079\u3066\u306e\u63a1\u6398\u652f\u63f4\u30d0\u30fc\u30b9\u30c8\u306b\u3001\u5f71\u97ff\u3092\u53d7\u3051\u308b\u8266\u8239\u306b\u642d\u8f09\u3055\u308c\u3066\u3044\u308b\u63a1\u6398\u30b5\u30fc\u30d9\u30a4\u30e4\u30fc\u306e\u6a5f\u80fd\u3092\u30a2\u30c3\u30d7\u30b0\u30ec\u30fc\u30c9\u3059\u308b\u52b9\u679c\u304c\u52a0\u308f\u308b\u3002",
+          "ko": "<a href=showinfo:42528>\ucc44\uad11 \ubc84\uc2a4\ud2b8</a> \ubaa8\ub4c8\uc5d0 \uc7a5\ucc29 \uac00\ub2a5\ud55c \ub098\ub098\uc774\ud2b8 \ucc28\uc9c0\uc785\ub2c8\ub2e4. \ub3d9\ub9f9 \ud568\uc120\uc5d0 \uc7a5\ucc29\ub41c \ucc44\uad74 \ubaa8\ub4c8\uc758 \uc815\ud655\ub3c4 \ubc0f \ud6a8\uc728\uc744 \ud06c\uac8c \ud5a5\uc0c1\uc2dc\ud0b5\ub2c8\ub2e4. \ub610\ud55c \ucc44\uad74 \ub808\uc774\uc800\uc758 \ub300\ub7c9 \ucc44\uad74 \ud655\ub960\uc744 \uc99d\uac00\uc2dc\ud0a4\uace0 \uc190\uc2e4 \ud655\ub960\uc744 \ub0ae\ucda5\ub2c8\ub2e4.\n\n\ubaa8\ub4e0 \ucc44\uad11 \ubc84\uc2a4\ud2b8\ub294 \ucc44\uad74 \ud0d0\uc0ac\uc120\uc758 \ud6a8\uacfc\ub97c \ubc1b\ub294 \ubaa8\ub4e0 \ud568\uc120\uc758 \uae30\ub2a5\uc744 \ud5a5\uc0c1\ud569\ub2c8\ub2e4.",
+          "ru": "\u042d\u0442\u043e\u0442 \u043a\u043e\u043c\u043f\u0430\u043a\u0442\u043d\u044b\u0439 \u043f\u0430\u043a\u0435\u0442 \u0430\u043a\u0442\u0438\u0432\u043d\u044b\u0445 \u043d\u0430\u043d\u0438\u0442\u043e\u0432 \u043c\u043e\u0436\u0435\u0442 \u0431\u044b\u0442\u044c \u0437\u0430\u0440\u044f\u0436\u0435\u043d \u0432\u00a0<a href=showinfo:42528>\u0431\u0443\u0440\u043e\u0432\u043e\u0439 \u0438\u043c\u043f\u0443\u043b\u044c\u0441\u043d\u044b\u0439 \u043e\u043f\u0442\u0438\u043c\u0438\u0437\u0430\u0442\u043e\u0440</a> \u0438\u00a0\u0440\u0430\u0441\u043f\u0440\u0435\u0434\u0435\u043b\u0451\u043d \u043f\u043e\u00a0\u0441\u043e\u044e\u0437\u043d\u044b\u043c \u043a\u043e\u0440\u0430\u0431\u043b\u044f\u043c, \u0447\u0442\u043e \u043f\u0440\u0438\u0432\u0435\u0434\u0451\u0442 \u043a\u00a0\u0437\u043d\u0430\u0447\u0438\u0442\u0435\u043b\u044c\u043d\u043e\u043c\u0443 \u043f\u043e\u0432\u044b\u0448\u0435\u043d\u0438\u044e \u044d\u0444\u0444\u0435\u043a\u0442\u0438\u0432\u043d\u043e\u0441\u0442\u0438 \u0431\u0443\u0440\u043e\u0432\u044b\u0445 \u043c\u043e\u0434\u0443\u043b\u0435\u0439 \u0447\u043b\u0435\u043d\u043e\u0432 \u0444\u043b\u043e\u0442\u0430, \u0430\u00a0\u0442\u0430\u043a\u0436\u0435 \u0443\u0432\u0435\u043b\u0438\u0447\u0438\u0442 \u0432\u0435\u0440\u043e\u044f\u0442\u043d\u043e\u0441\u0442\u044c \u043a\u0440\u0438\u0442\u0438\u0447\u0435\u0441\u043a\u043e\u0433\u043e \u0443\u0434\u0430\u0440\u0430 \u0438\u00a0\u0443\u043c\u0435\u043d\u044c\u0448\u0438\u0442 \u0448\u0430\u043d\u0441 \u043f\u043e\u043b\u0443\u0447\u0435\u043d\u0438\u044f \u043e\u0442\u0445\u043e\u0434\u043e\u0432 \u043f\u0440\u0438\u00a0\u0438\u0441\u043f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u043d\u0438\u0438 \u0431\u0443\u0440\u043e\u0432\u044b\u0445 \u043b\u0430\u0437\u0435\u0440\u043e\u0432. \u041a\u0440\u043e\u043c\u0435 \u0442\u043e\u0433\u043e, \u043b\u044e\u0431\u044b\u0435 \u0431\u0443\u0440\u043e\u0432\u044b\u0435 \u0438\u043c\u043f\u0443\u043b\u044c\u0441\u043d\u044b\u0435 \u043e\u043f\u0442\u0438\u043c\u0438\u0437\u0430\u0442\u043e\u0440\u044b \u0440\u0430\u0441\u0448\u0438\u0440\u044f\u044e\u0442 \u0444\u0443\u043d\u043a\u0446\u0438\u043e\u043d\u0430\u043b \u0441\u0447\u0438\u0442\u044b\u0432\u0430\u0442\u0435\u043b\u0435\u0439 \u0441\u044b\u0440\u044c\u044f \u0432\u0441\u0435\u0445 \u0441\u0443\u0434\u043e\u0432, \u043f\u043e\u043f\u0430\u0432\u0448\u0438\u0445 \u043f\u043e\u0434 \u0438\u0445 \u0432\u043e\u0437\u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435.",
+          "zh": "\u8fd9\u79cd\u7d27\u51d1\u7684\u7eb3\u7c73\u673a\u5668\u4eba\u96c6\u7fa4\u53ef\u4ee5\u88c5\u8f7d\u5230<a href=showinfo:42528>\u5f00\u91c7\u5148\u950b\u8109\u51b2\u6ce2</a>\u88c5\u5907\u4e2d\uff0c\u5e76\u5b9e\u88c5\u5230\u6240\u6709\u53cb\u65b9\u8230\u8239\u4e0a\uff0c\u6781\u5927\u5730\u63d0\u9ad8\u4e86\u5176\u91c7\u77ff\u88c5\u5907\u7684\u7cbe\u5ea6\u548c\u6548\u7387\uff0c\u540c\u65f6\u63d0\u9ad8\u91c7\u77ff\u6fc0\u5149\u5668\u51fa\u73b0\u91c7\u77ff\u66b4\u51fb\u7684\u51e0\u7387\uff0c\u51cf\u5c11\u5176\u4ea7\u751f\u6b8b\u6e23\u7684\u51e0\u7387\u3002\u6240\u6709\u5f00\u91c7\u5148\u950b\u8109\u51b2\u6ce2\u8fd8\u80fd\u4e3a\u53d7\u5f71\u54cd\u8230\u8239\u4e0a\u7684\u4efb\u4f55\u96c6\u6210\u91c7\u77ff\u52d8\u6d4b\u4eea\u542f\u7528\u5347\u7ea7\u529f\u80fd\u3002"
+        },
+        "groupID": 1771,
+        "iconID": 27266,
+        "marketGroupID": 2300,
+        "mass": 0.01,
+        "name": {
+          "de": "Mining Laser Efficiency Charge",
+          "en": "Mining Laser Efficiency Charge",
+          "es": "Carga de eficiencia de l\u00e1ser minero",
+          "fr": "Charge d'efficacit\u00e9 pour laser d'extraction mini\u00e8re",
+          "ja": "\u63a1\u6398\u30ec\u30fc\u30b6\u30fc\u52b9\u7387\u30c1\u30e3\u30fc\u30b8",
+          "ko": "\ucc44\uad74 \ub808\uc774\uc800 \ud6a8\uc728\uc131 \ucc28\uc9c0",
+          "ru": "Mining Laser Efficiency Charge",
+          "zh": "\u91c7\u77ff\u6fc0\u5149\u5668\u6548\u7387\u5f39\u836f"
+        },
+        "packagedVolume": 0.01,
+        "portionSize": 500,
+        "published": true,
+        "volume": 0.01
+      },
+      "dogma": {
+        "_key": 90733,
+        "dogmaAttributes": [
+          {
+            "attributeID": 137,
+            "value": 1770.0
+          },
+          {
+            "attributeID": 182,
+            "value": 22536.0
+          },
+          {
+            "attributeID": 183,
+            "value": 3348.0
+          },
+          {
+            "attributeID": 277,
+            "value": 1.0
+          },
+          {
+            "attributeID": 278,
+            "value": 1.0
+          },
+          {
+            "attributeID": 2468,
+            "value": 2516.0
+          },
+          {
+            "attributeID": 2470,
+            "value": 2474.0
+          },
+          {
+            "attributeID": 2472,
+            "value": 2517.0
+          },
+          {
+            "attributeID": 2536,
+            "value": 0.0
+          },
+          {
+            "attributeID": 2596,
+            "value": 50.0
+          },
+          {
+            "attributeID": 2597,
+            "value": 2.0
+          },
+          {
+            "attributeID": 2598,
+            "value": -15.0
+          },
+          {
+            "attributeID": 2599,
+            "value": 0.0
+          }
+        ],
+        "dogmaEffects": [
+          {
+            "effectID": 6737,
+            "isDefault": true
+          }
+        ]
+      }
+    }
+  },
+  "mutationMappings": [],
+  "independentEffects": {
+    "6737": {
+      "_key": 6737,
+      "disallowAutoRepeat": false,
+      "effectCategoryID": 0,
+      "electronicChance": false,
+      "guid": "",
+      "isAssistance": false,
+      "isOffensive": false,
+      "isWarpSafe": false,
+      "modifierInfo": [
+        {
+          "domain": "otherID",
+          "func": "ItemModifier",
+          "modifiedAttributeID": 2468,
+          "modifyingAttributeID": 2468,
+          "operation": 7
+        },
+        {
+          "domain": "otherID",
+          "func": "ItemModifier",
+          "modifiedAttributeID": 2469,
+          "modifyingAttributeID": 2596,
+          "operation": 4
+        },
+        {
+          "domain": "otherID",
+          "func": "ItemModifier",
+          "modifiedAttributeID": 2470,
+          "modifyingAttributeID": 2470,
+          "operation": 7
+        },
+        {
+          "domain": "otherID",
+          "func": "ItemModifier",
+          "modifiedAttributeID": 2471,
+          "modifyingAttributeID": 2597,
+          "operation": 4
+        },
+        {
+          "domain": "otherID",
+          "func": "ItemModifier",
+          "modifiedAttributeID": 2472,
+          "modifyingAttributeID": 2472,
+          "operation": 7
+        },
+        {
+          "domain": "otherID",
+          "func": "ItemModifier",
+          "modifiedAttributeID": 2473,
+          "modifyingAttributeID": 2598,
+          "operation": 4
+        },
+        {
+          "domain": "otherID",
+          "func": "ItemModifier",
+          "modifiedAttributeID": 2536,
+          "modifyingAttributeID": 2536,
+          "operation": 7
+        },
+        {
+          "domain": "otherID",
+          "func": "ItemModifier",
+          "modifiedAttributeID": 2537,
+          "modifyingAttributeID": 2599,
+          "operation": 4
+        }
+      ],
+      "name": "chargeBonusWarfareCharge",
+      "propulsionChance": false,
+      "published": false,
+      "rangeChance": false
+    },
+    "6780": {
+      "_key": 6780,
+      "disallowAutoRepeat": false,
+      "effectCategoryID": 0,
+      "electronicChance": false,
+      "guid": "",
+      "isAssistance": false,
+      "isOffensive": false,
+      "isWarpSafe": false,
+      "modifierInfo": [
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 2469,
+          "modifyingAttributeID": 2572,
+          "operation": 6,
+          "skillTypeID": 22536
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 2471,
+          "modifyingAttributeID": 2572,
+          "operation": 6,
+          "skillTypeID": 22536
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 2473,
+          "modifyingAttributeID": 2572,
+          "operation": 6,
+          "skillTypeID": 22536
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 2537,
+          "modifyingAttributeID": 2572,
+          "operation": 6,
+          "skillTypeID": 22536
+        }
+      ],
+      "name": "miningForemanStrengthBonus",
+      "propulsionChance": false,
+      "published": false,
+      "rangeChance": false
+    },
+    "3744": {
+      "_key": 3744,
+      "disallowAutoRepeat": false,
+      "effectCategoryID": 0,
+      "electronicChance": false,
+      "iconID": 0,
+      "isAssistance": false,
+      "isOffensive": false,
+      "isWarpSafe": false,
+      "modifierInfo": [
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 2535,
+          "modifyingAttributeID": 1358,
+          "operation": 6,
+          "skillTypeID": 22536
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 2469,
+          "modifyingAttributeID": 1358,
+          "operation": 6,
+          "skillTypeID": 22536
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 2471,
+          "modifyingAttributeID": 1358,
+          "operation": 6,
+          "skillTypeID": 22536
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 2473,
+          "modifyingAttributeID": 1358,
+          "operation": 6,
+          "skillTypeID": 22536
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 2537,
+          "modifyingAttributeID": 1358,
+          "operation": 6,
+          "skillTypeID": 22536
+        }
+      ],
+      "name": "miningForemanBurstBonusICS2",
+      "propulsionChance": false,
+      "published": false,
+      "rangeChance": false
+    },
+    "1848": {
+      "_key": 1848,
+      "disallowAutoRepeat": false,
+      "effectCategoryID": 0,
+      "electronicChance": false,
+      "guid": "",
+      "iconID": 0,
+      "isAssistance": false,
+      "isOffensive": false,
+      "isWarpSafe": false,
+      "modifierInfo": [
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 2535,
+          "modifyingAttributeID": 884,
+          "operation": 6,
+          "skillTypeID": 22536
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 2469,
+          "modifyingAttributeID": 884,
+          "operation": 6,
+          "skillTypeID": 22536
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 2471,
+          "modifyingAttributeID": 884,
+          "operation": 6,
+          "skillTypeID": 22536
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 2473,
+          "modifyingAttributeID": 884,
+          "operation": 6,
+          "skillTypeID": 22536
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 2537,
+          "modifyingAttributeID": 884,
+          "operation": 6,
+          "skillTypeID": 22536
+        }
+      ],
+      "name": "miningForemanMindlink",
+      "propulsionChance": false,
+      "published": false,
+      "rangeChance": false
+    },
+    "4575": {
+      "_key": 4575,
+      "disallowAutoRepeat": false,
+      "dischargeAttributeID": 6,
+      "durationAttributeID": 73,
+      "effectCategoryID": 1,
+      "electronicChance": false,
+      "guid": "effects.SiegeMode",
+      "isAssistance": false,
+      "isOffensive": false,
+      "isWarpSafe": false,
+      "modifierInfo": [
+        {
+          "domain": "shipID",
+          "func": "ItemModifier",
+          "modifiedAttributeID": 37,
+          "modifyingAttributeID": 20,
+          "operation": 6
+        },
+        {
+          "domain": "shipID",
+          "func": "ItemModifier",
+          "modifiedAttributeID": 104,
+          "modifyingAttributeID": 852,
+          "operation": 2
+        },
+        {
+          "domain": "shipID",
+          "func": "ItemModifier",
+          "modifiedAttributeID": 4,
+          "modifyingAttributeID": 1471,
+          "operation": 4
+        },
+        {
+          "domain": "shipID",
+          "func": "ItemModifier",
+          "modifiedAttributeID": 2354,
+          "modifyingAttributeID": 2354,
+          "operation": 2
+        },
+        {
+          "domain": "shipID",
+          "func": "ItemModifier",
+          "modifiedAttributeID": 2343,
+          "modifyingAttributeID": 2343,
+          "operation": 2
+        },
+        {
+          "domain": "shipID",
+          "func": "ItemModifier",
+          "modifiedAttributeID": 1973,
+          "modifyingAttributeID": 1974,
+          "operation": 2
+        },
+        {
+          "domain": "shipID",
+          "func": "ItemModifier",
+          "modifiedAttributeID": 2116,
+          "modifyingAttributeID": 2342,
+          "operation": 6
+        },
+        {
+          "domain": "shipID",
+          "func": "ItemModifier",
+          "modifiedAttributeID": 2135,
+          "modifyingAttributeID": 2352,
+          "operation": 6
+        },
+        {
+          "domain": "shipID",
+          "func": "ItemModifier",
+          "modifiedAttributeID": 2112,
+          "modifyingAttributeID": 2351,
+          "operation": 6
+        },
+        {
+          "domain": "shipID",
+          "func": "ItemModifier",
+          "modifiedAttributeID": 2253,
+          "modifyingAttributeID": 2253,
+          "operation": 7
+        },
+        {
+          "domain": "shipID",
+          "func": "ItemModifier",
+          "modifiedAttributeID": 564,
+          "modifyingAttributeID": 565,
+          "operation": 0
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 68,
+          "modifyingAttributeID": 2607,
+          "operation": 6,
+          "skillTypeID": 21802
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 73,
+          "modifyingAttributeID": 2606,
+          "operation": 6,
+          "skillTypeID": 21802
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 73,
+          "modifyingAttributeID": 2605,
+          "operation": 6,
+          "skillTypeID": 24571
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 6,
+          "modifyingAttributeID": 2605,
+          "operation": 6,
+          "skillTypeID": 24571
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 54,
+          "modifyingAttributeID": 2604,
+          "operation": 6,
+          "skillTypeID": 24571
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 2044,
+          "modifyingAttributeID": 2604,
+          "operation": 6,
+          "skillTypeID": 24571
+        },
+        {
+          "domain": "charID",
+          "func": "OwnerRequiredSkillModifier",
+          "modifiedAttributeID": 64,
+          "modifyingAttributeID": 2583,
+          "operation": 6,
+          "skillTypeID": 3436
+        },
+        {
+          "domain": "charID",
+          "func": "OwnerRequiredSkillModifier",
+          "modifiedAttributeID": 265,
+          "modifyingAttributeID": 2583,
+          "operation": 6,
+          "skillTypeID": 3436
+        },
+        {
+          "domain": "charID",
+          "func": "OwnerRequiredSkillModifier",
+          "modifiedAttributeID": 9,
+          "modifyingAttributeID": 2583,
+          "operation": 6,
+          "skillTypeID": 3436
+        },
+        {
+          "domain": "charID",
+          "func": "OwnerRequiredSkillModifier",
+          "modifiedAttributeID": 263,
+          "modifyingAttributeID": 2583,
+          "operation": 6,
+          "skillTypeID": 3436
+        },
+        {
+          "domain": "charID",
+          "func": "OwnerRequiredSkillModifier",
+          "modifiedAttributeID": 37,
+          "modifyingAttributeID": 2584,
+          "operation": 6,
+          "skillTypeID": 3436
+        },
+        {
+          "domain": "charID",
+          "func": "OwnerRequiredSkillModifier",
+          "modifiedAttributeID": 77,
+          "modifyingAttributeID": 2585,
+          "operation": 6,
+          "skillTypeID": 3438
+        },
+        {
+          "domain": "charID",
+          "func": "OwnerRequiredSkillModifier",
+          "modifiedAttributeID": 73,
+          "modifyingAttributeID": 2586,
+          "operation": 6,
+          "skillTypeID": 43702
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 2469,
+          "modifyingAttributeID": 2587,
+          "operation": 6,
+          "skillTypeID": 22536
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 2471,
+          "modifyingAttributeID": 2587,
+          "operation": 6,
+          "skillTypeID": 22536
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 2473,
+          "modifyingAttributeID": 2587,
+          "operation": 6,
+          "skillTypeID": 22536
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 2537,
+          "modifyingAttributeID": 2587,
+          "operation": 6,
+          "skillTypeID": 22536
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 54,
+          "modifyingAttributeID": 2588,
+          "operation": 6,
+          "skillTypeID": 3348
+        }
+      ],
+      "name": "industrialCoreEffect2",
+      "propulsionChance": false,
+      "published": false,
+      "rangeChance": false
+    },
+    "6793": {
+      "_key": 6793,
+      "disallowAutoRepeat": false,
+      "effectCategoryID": 0,
+      "electronicChance": false,
+      "iconID": 0,
+      "isAssistance": false,
+      "isOffensive": false,
+      "isWarpSafe": false,
+      "modifierInfo": [
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 2535,
+          "modifyingAttributeID": 1240,
+          "operation": 6,
+          "skillTypeID": 22536
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 2469,
+          "modifyingAttributeID": 1240,
+          "operation": 6,
+          "skillTypeID": 22536
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 2471,
+          "modifyingAttributeID": 1240,
+          "operation": 6,
+          "skillTypeID": 22536
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 2473,
+          "modifyingAttributeID": 1240,
+          "operation": 6,
+          "skillTypeID": 22536
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 2537,
+          "modifyingAttributeID": 1240,
+          "operation": 6,
+          "skillTypeID": 22536
+        }
+      ],
+      "name": "miningForemanBurstBonusORECapital2",
+      "propulsionChance": false,
+      "published": false,
+      "rangeChance": false
+    },
+    "8119": {
+      "_key": 8119,
+      "disallowAutoRepeat": false,
+      "dischargeAttributeID": 6,
+      "durationAttributeID": 73,
+      "effectCategoryID": 1,
+      "electronicChance": false,
+      "guid": "effects.SiegeMode",
+      "isAssistance": false,
+      "isOffensive": false,
+      "isWarpSafe": false,
+      "modifierInfo": [
+        {
+          "domain": "shipID",
+          "func": "ItemModifier",
+          "modifiedAttributeID": 37,
+          "modifyingAttributeID": 20,
+          "operation": 6
+        },
+        {
+          "domain": "shipID",
+          "func": "ItemModifier",
+          "modifiedAttributeID": 104,
+          "modifyingAttributeID": 852,
+          "operation": 2
+        },
+        {
+          "domain": "shipID",
+          "func": "ItemModifier",
+          "modifiedAttributeID": 4,
+          "modifyingAttributeID": 1471,
+          "operation": 4
+        },
+        {
+          "domain": "shipID",
+          "func": "ItemModifier",
+          "modifiedAttributeID": 2354,
+          "modifyingAttributeID": 2354,
+          "operation": 2
+        },
+        {
+          "domain": "shipID",
+          "func": "ItemModifier",
+          "modifiedAttributeID": 2343,
+          "modifyingAttributeID": 2343,
+          "operation": 2
+        },
+        {
+          "domain": "shipID",
+          "func": "ItemModifier",
+          "modifiedAttributeID": 1973,
+          "modifyingAttributeID": 1974,
+          "operation": 2
+        },
+        {
+          "domain": "shipID",
+          "func": "ItemModifier",
+          "modifiedAttributeID": 2116,
+          "modifyingAttributeID": 2342,
+          "operation": 6
+        },
+        {
+          "domain": "shipID",
+          "func": "ItemModifier",
+          "modifiedAttributeID": 2135,
+          "modifyingAttributeID": 2352,
+          "operation": 6
+        },
+        {
+          "domain": "shipID",
+          "func": "ItemModifier",
+          "modifiedAttributeID": 2112,
+          "modifyingAttributeID": 2351,
+          "operation": 6
+        },
+        {
+          "domain": "shipID",
+          "func": "ItemModifier",
+          "modifiedAttributeID": 2253,
+          "modifyingAttributeID": 2253,
+          "operation": 7
+        },
+        {
+          "domain": "charID",
+          "func": "OwnerRequiredSkillModifier",
+          "modifiedAttributeID": 64,
+          "modifyingAttributeID": 2583,
+          "operation": 6,
+          "skillTypeID": 3436
+        },
+        {
+          "domain": "charID",
+          "func": "OwnerRequiredSkillModifier",
+          "modifiedAttributeID": 265,
+          "modifyingAttributeID": 2583,
+          "operation": 6,
+          "skillTypeID": 3436
+        },
+        {
+          "domain": "charID",
+          "func": "OwnerRequiredSkillModifier",
+          "modifiedAttributeID": 9,
+          "modifyingAttributeID": 2583,
+          "operation": 6,
+          "skillTypeID": 3436
+        },
+        {
+          "domain": "charID",
+          "func": "OwnerRequiredSkillModifier",
+          "modifiedAttributeID": 263,
+          "modifyingAttributeID": 2583,
+          "operation": 6,
+          "skillTypeID": 3436
+        },
+        {
+          "domain": "charID",
+          "func": "OwnerRequiredSkillModifier",
+          "modifiedAttributeID": 37,
+          "modifyingAttributeID": 2584,
+          "operation": 6,
+          "skillTypeID": 3436
+        },
+        {
+          "domain": "charID",
+          "func": "OwnerRequiredSkillModifier",
+          "modifiedAttributeID": 77,
+          "modifyingAttributeID": 2585,
+          "operation": 6,
+          "skillTypeID": 3438
+        },
+        {
+          "domain": "charID",
+          "func": "OwnerRequiredSkillModifier",
+          "modifiedAttributeID": 73,
+          "modifyingAttributeID": 2586,
+          "operation": 6,
+          "skillTypeID": 43702
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 2469,
+          "modifyingAttributeID": 2587,
+          "operation": 6,
+          "skillTypeID": 22536
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 2471,
+          "modifyingAttributeID": 2587,
+          "operation": 6,
+          "skillTypeID": 22536
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 2473,
+          "modifyingAttributeID": 2587,
+          "operation": 6,
+          "skillTypeID": 22536
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 2537,
+          "modifyingAttributeID": 2587,
+          "operation": 6,
+          "skillTypeID": 22536
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 54,
+          "modifyingAttributeID": 2588,
+          "operation": 6,
+          "skillTypeID": 3348
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 68,
+          "modifyingAttributeID": 2607,
+          "operation": 6,
+          "skillTypeID": 3416
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 73,
+          "modifyingAttributeID": 2606,
+          "operation": 6,
+          "skillTypeID": 3416
+        }
+      ],
+      "name": "industrialCompactCoreEffect2",
+      "propulsionChance": false,
+      "published": false,
+      "rangeChance": false
+    },
+    "12556": {
+      "_key": 12556,
+      "disallowAutoRepeat": false,
+      "effectCategoryID": 0,
+      "electronicChance": false,
+      "isAssistance": false,
+      "isOffensive": false,
+      "isWarpSafe": false,
+      "modifierInfo": [
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 2535,
+          "modifyingAttributeID": 2059,
+          "operation": 6,
+          "skillTypeID": 22536
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 2469,
+          "modifyingAttributeID": 2059,
+          "operation": 6,
+          "skillTypeID": 22536
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 2471,
+          "modifyingAttributeID": 2059,
+          "operation": 6,
+          "skillTypeID": 22536
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 2473,
+          "modifyingAttributeID": 2059,
+          "operation": 6,
+          "skillTypeID": 22536
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 2537,
+          "modifyingAttributeID": 2059,
+          "operation": 6,
+          "skillTypeID": 22536
+        }
+      ],
+      "name": "eliteBonusCommandDestroyerMining1",
+      "propulsionChance": false,
+      "published": false,
+      "rangeChance": false
+    },
+    "6774": {
+      "_key": 6774,
+      "disallowAutoRepeat": false,
+      "effectCategoryID": 0,
+      "electronicChance": false,
+      "guid": "",
+      "isAssistance": false,
+      "isOffensive": false,
+      "isWarpSafe": false,
+      "modifierInfo": [
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 2535,
+          "modifyingAttributeID": 66,
+          "operation": 6,
+          "skillTypeID": 22536
+        }
+      ],
+      "name": "miningForemanDurationBonus",
+      "propulsionChance": false,
+      "published": false,
+      "rangeChance": false
+    },
+    "8264": {
+      "_key": 8264,
+      "disallowAutoRepeat": false,
+      "effectCategoryID": 0,
+      "electronicChance": false,
+      "isAssistance": false,
+      "isOffensive": false,
+      "isWarpSafe": false,
+      "modifierInfo": [
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 54,
+          "modifyingAttributeID": 3205,
+          "operation": 6,
+          "skillTypeID": 22536
+        }
+      ],
+      "name": "industrialCommandBonusMiningForemanBurstRange",
+      "propulsionChance": false,
+      "published": false,
+      "rangeChance": false
+    },
+    "8472": {
+      "_key": 8472,
+      "disallowAutoRepeat": false,
+      "effectCategoryID": 0,
+      "electronicChance": false,
+      "isAssistance": false,
+      "isOffensive": false,
+      "isWarpSafe": false,
+      "modifierInfo": [
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 54,
+          "modifyingAttributeID": 3327,
+          "operation": 6,
+          "skillTypeID": 22536
+        }
+      ],
+      "name": "capitalIndustrialShipBonusMiningForemanBurstRange",
+      "propulsionChance": false,
+      "published": false,
+      "rangeChance": false
+    }
+  },
+  "receiverAttributes": {
+    "6": {
+      "_key": 6,
+      "attributeCategoryID": 5,
+      "dataType": 5,
+      "defaultValue": 0.0,
+      "description": "The amount of charge used from the capacitor for a module activation.",
+      "displayName": {
+        "de": "Aktivierungskosten",
+        "en": "Activation Cost",
+        "es": "Coste de activaci\u00f3n",
+        "fr": "Co\u00fbt \u00e9nerg\u00e9tique d'activation",
+        "ja": "\u8d77\u52d5\u30b3\u30b9\u30c8",
+        "ko": "\ud65c\uc131\ud654 \ube44\uc6a9",
+        "ru": "\u041f\u043e\u0442\u0440\u0435\u0431\u043b\u0435\u043d\u0438\u0435 \u044d\u043d\u0435\u0440\u0433\u0438\u0438 (\u0437\u0430 \u0446\u0438\u043a\u043b)",
+        "zh": "\u542f\u7528\u8017\u7535\u91cf"
+      },
+      "displayWhenZero": false,
+      "highIsGood": false,
+      "iconID": 1400,
+      "name": "capacitorNeed",
+      "published": true,
+      "stackable": true,
+      "unitID": 114
+    },
+    "54": {
+      "_key": 54,
+      "attributeCategoryID": 29,
+      "dataType": 4,
+      "defaultValue": 0.0,
+      "description": "Distance below which range does not affect the to-hit equation.",
+      "displayName": {
+        "de": "Optimale Reichweite",
+        "en": "Optimal Range",
+        "es": "Alcance \u00f3ptimo",
+        "fr": "Port\u00e9e optimale",
+        "ja": "\u6700\u9069\u5c04\u7a0b\u8ddd\u96e2",
+        "ko": "\ucd5c\uc801\uc0ac\uac70\ub9ac",
+        "ru": "\u041e\u043f\u0442\u0438\u043c\u0430\u043b\u044c\u043d\u0430\u044f \u0434\u0430\u043b\u044c\u043d\u043e\u0441\u0442\u044c",
+        "zh": "\u6700\u4f73\u5c04\u7a0b"
+      },
+      "displayWhenZero": false,
+      "highIsGood": true,
+      "iconID": 1391,
+      "name": "maxRange",
+      "published": true,
+      "stackable": false,
+      "unitID": 1
+    },
+    "73": {
+      "_key": 73,
+      "attributeCategoryID": 7,
+      "dataType": 5,
+      "defaultValue": 0.0,
+      "description": "Length of activation time.",
+      "displayName": {
+        "de": "Aktivierungszeit / -dauer",
+        "en": "Activation time / duration",
+        "es": "Tiempo de activaci\u00f3n/duraci\u00f3n",
+        "fr": "D\u00e9lai / Dur\u00e9e d'activation",
+        "ja": "\u8d77\u52d5\uff08\u5f85\u6a5f\uff09\u6642\u9593",
+        "ko": "\ud65c\uc131\ud654 \uc2dc\uac04 / \uc9c0\uc18d\uc2dc\uac04",
+        "ru": "\u0412\u0440\u0435\u043c\u044f \u0446\u0438\u043a\u043b\u0430",
+        "zh": "\u4f5c\u7528\u65f6\u95f4/\u5355\u6b21\u8fd0\u8f6c\u65f6\u95f4"
+      },
+      "displayWhenZero": false,
+      "highIsGood": false,
+      "iconID": 1392,
+      "name": "duration",
+      "published": true,
+      "stackable": true,
+      "unitID": 101
+    },
+    "783": {
+      "_key": 783,
+      "attributeCategoryID": 7,
+      "dataType": 5,
+      "defaultValue": 0.0,
+      "description": "The chance of damage to the crystal each time it is used.",
+      "displayName": {
+        "de": "Fl\u00fcchtigkeit",
+        "en": "Volatility",
+        "es": "Volatilidad",
+        "fr": "Volatilit\u00e9",
+        "ja": "\u4e0d\u5b89\u5b9a\u6027",
+        "ko": "\uc190\uc0c1 \ud655\ub960",
+        "ru": "\u0425\u0440\u0443\u043f\u043a\u043e\u0441\u0442\u044c",
+        "zh": "\u6325\u53d1\u5ea6"
+      },
+      "displayWhenZero": false,
+      "highIsGood": true,
+      "name": "crystalVolatilityChance",
+      "published": true,
+      "stackable": true,
+      "tooltipDescription": {
+        "de": "Die Wahrscheinlichkeit bei jedem Einsatz des Gegenstands, dass er abgenutzt wird und Schaden nimmt",
+        "en": "The probability of the item wearing down and taking damage every time it's used",
+        "es": "La probabilidad de que el objeto se desgaste y sufra da\u00f1os cada vez que se usa.",
+        "fr": "La probabilit\u00e9 que l'objet s'use et subisse des d\u00e9g\u00e2ts \u00e0 chaque utilisation",
+        "ja": "\u4f7f\u7528\u3059\u308b\u5ea6\u306b\u30a2\u30a4\u30c6\u30e0\u304c\u52a3\u5316\u3057\u3066\u30c0\u30e1\u30fc\u30b8\u3092\u53d7\u3051\u308b\u78ba\u7387",
+        "ko": "\uc544\uc774\ud15c\uc744 \uc0ac\uc6a9\ud588\uc744 \ub54c \uc544\uc774\ud15c\uc774 \uc190\uc0c1\ub420 \ud655\ub960 \ubc0f \ubc1b\ub294 \ud53c\ud574\ub7c9",
+        "ru": "\u0412\u0435\u0440\u043e\u044f\u0442\u043d\u043e\u0441\u0442\u044c \u0438\u0437\u043d\u043e\u0441\u0430 \u043f\u0440\u0435\u0434\u043c\u0435\u0442\u0430 \u0438\u00a0\u0435\u0433\u043e \u043f\u043e\u0432\u0440\u0435\u0436\u0434\u0435\u043d\u0438\u044f \u043f\u0440\u0438 \u043a\u0430\u0436\u0434\u043e\u043c \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u043d\u0438\u0438",
+        "zh": "\u8be5\u7269\u54c1\u6bcf\u6b21\u4f7f\u7528\u65f6\u5b58\u5728\u7684\u78e8\u635f\u548c\u53d7\u635f\u53ef\u80fd\u6027"
+      },
+      "unitID": 127
+    },
+    "3154": {
+      "_key": 3154,
+      "attributeCategoryID": 51,
+      "dataType": 2,
+      "defaultValue": 0.0,
+      "description": "The probability of volume getting wasted every cycle",
+      "displayName": {
+        "de": "R\u00fcckstandswahrscheinlichkeit",
+        "en": "Residue Probability",
+        "es": "Probabilidad de residuos",
+        "fr": "Probabilit\u00e9 de r\u00e9sidus",
+        "ja": "\u6b8b\u7559\u7269\u7387",
+        "ko": "\uc190\uc2e4 \ud655\ub960",
+        "ru": "\u0428\u0430\u043d\u0441 \u043f\u043e\u043b\u0443\u0447\u0435\u043d\u0438\u044f \u043e\u0442\u0445\u043e\u0434\u043e\u0432",
+        "zh": "\u6b8b\u6e23\u51e0\u7387"
+      },
+      "displayWhenZero": true,
+      "highIsGood": false,
+      "iconID": 3222,
+      "name": "miningWasteProbability",
+      "published": true,
+      "stackable": false,
+      "unitID": 121
+    },
+    "5967": {
+      "_key": 5967,
+      "attributeCategoryID": 51,
+      "dataType": 5,
+      "defaultValue": 0.0,
+      "displayName": {
+        "de": "Kritische Erfolgswahrscheinlichkeit",
+        "en": "Critical Success Chance",
+        "es": "Probabilidad de \u00e9xito cr\u00edtico",
+        "fr": "Probabilit\u00e9 de succ\u00e8s critiques",
+        "ja": "\u30af\u30ea\u30c6\u30a3\u30ab\u30eb\u7387",
+        "ko": "\ub300\ub7c9 \ucc44\uad74 \ud655\ub960",
+        "ru": "\u0412\u0435\u0440\u043e\u044f\u0442\u043d\u043e\u0441\u0442\u044c \u043a\u0440\u0438\u0442.\u00a0\u0443\u0434\u0430\u0440\u0430",
+        "zh": "\u66b4\u51fb\u6210\u529f\u7387"
+      },
+      "displayWhenZero": false,
+      "highIsGood": true,
+      "iconID": 22,
+      "maxAttributeID": 5968,
+      "minAttributeID": 2623,
+      "name": "miningCritChance",
+      "published": true,
+      "stackable": true,
+      "unitID": 127
+    },
+    "5979": {
+      "_key": 5979,
+      "dataType": 5,
+      "defaultValue": 0.0,
+      "displayWhenZero": false,
+      "highIsGood": false,
+      "maxAttributeID": 5985,
+      "name": "miningScannerUpgrade",
+      "published": false,
+      "stackable": false
+    },
+    "5985": {
+      "_key": 5985,
+      "dataType": 5,
+      "defaultValue": 2.0,
+      "displayWhenZero": false,
+      "highIsGood": true,
+      "name": "constantTwo",
+      "published": false,
+      "stackable": true
+    },
+    "2468": {
+      "_key": 2468,
+      "attributeCategoryID": 37,
+      "dataType": 5,
+      "defaultValue": 0.0,
+      "description": "",
+      "displayWhenZero": false,
+      "highIsGood": true,
+      "name": "warfareBuff1ID",
+      "published": false,
+      "stackable": true
+    },
+    "2469": {
+      "_key": 2469,
+      "attributeCategoryID": 37,
+      "dataType": 5,
+      "defaultValue": 0.0,
+      "description": "",
+      "displayWhenZero": false,
+      "highIsGood": true,
+      "name": "warfareBuff1Value",
+      "published": false,
+      "stackable": true
+    },
+    "2470": {
+      "_key": 2470,
+      "attributeCategoryID": 37,
+      "dataType": 5,
+      "defaultValue": 0.0,
+      "description": "",
+      "displayWhenZero": false,
+      "highIsGood": true,
+      "name": "warfareBuff2ID",
+      "published": false,
+      "stackable": true
+    },
+    "2471": {
+      "_key": 2471,
+      "attributeCategoryID": 37,
+      "dataType": 5,
+      "defaultValue": 0.0,
+      "description": "",
+      "displayWhenZero": false,
+      "highIsGood": true,
+      "name": "warfareBuff2Value",
+      "published": false,
+      "stackable": true
+    },
+    "2472": {
+      "_key": 2472,
+      "attributeCategoryID": 37,
+      "dataType": 5,
+      "defaultValue": 0.0,
+      "description": "",
+      "displayWhenZero": false,
+      "highIsGood": true,
+      "name": "warfareBuff3ID",
+      "published": false,
+      "stackable": true
+    },
+    "2473": {
+      "_key": 2473,
+      "attributeCategoryID": 37,
+      "dataType": 5,
+      "defaultValue": 0.0,
+      "description": "",
+      "displayWhenZero": false,
+      "highIsGood": true,
+      "name": "warfareBuff3Value",
+      "published": false,
+      "stackable": true
+    },
+    "2536": {
+      "_key": 2536,
+      "attributeCategoryID": 37,
+      "dataType": 5,
+      "defaultValue": 0.0,
+      "description": "",
+      "displayWhenZero": false,
+      "highIsGood": true,
+      "name": "warfareBuff4ID",
+      "published": false,
+      "stackable": true
+    },
+    "2537": {
+      "_key": 2537,
+      "attributeCategoryID": 37,
+      "dataType": 5,
+      "defaultValue": 0.0,
+      "description": "",
+      "displayWhenZero": false,
+      "highIsGood": true,
+      "name": "warfareBuff4Value",
+      "published": false,
+      "stackable": true
+    }
+  },
+  "legacyCommit": "53ac75391ce1673a2fb591e676a351d10ef51c26",
+  "legacySourceSha256": {
+    "Dogma/EveFitting.cs": "e2e514aa649c1547957e8ea673a9acf9b27713d79ac77245732bae566a06ed16",
+    "Dogma/EveStaticCommandBurstContext.cs": "0f2c144a7efce8a5d9db5e7132afda85bdd8c564a96b5423b2f072ea0188c45c",
+    "Dogma/EveCommandBurst.cs": "c5c98bdb76ecdf011ca765252dced693ea3073a0096ba3825e4dbb036fe716e3",
+    "Dogma/EveCommandBurstSourceInputs.cs": "9882aab06bf52fbe1cbc5e99820c890e03acd4a2e628a48236fe32e7989cefec",
+    "Dogma/EveSemanticTargets.cs": "051c59fd12c6dedc525cdccef7304aef55b137cb9fae220bc886d02888ae40bc",
+    "CommandBursts.cs": "6e42094806c994b2f2a7b9609cca298215f17a01ddba43da92a758a60841889f",
+    "NativeCommandBurst.cs": "240a264e3d4d3eba509c15f48b2fcadd9c59255a3bdc7ce8719b8cf19927616f"
+  },
+  "dbuffRevision": 3542233,
+  "dbuffSha256": "9fc6a93769a824962ddf1a21ab1575d04d4bd7193ec3b703b2bb20e414ce92cf",
+  "definitions": {
+    "23": {
+      "displayNameID": 518720,
+      "locationGroupModifiers": [],
+      "developerDescription": "Mining Burst: Mining Laser Field Enhancement: Mining Range",
+      "operationName": "PostPercent",
+      "locationModifiers": [],
+      "locationRequiredSkillModifiers": [
+        {
+          "dogmaAttributeID": 54,
+          "skillID": 3386
+        },
+        {
+          "dogmaAttributeID": 54,
+          "skillID": 16281
+        },
+        {
+          "dogmaAttributeID": 54,
+          "skillID": 25544
+        }
+      ],
+      "itemModifiers": [],
+      "aggregateMode": "Maximum",
+      "showOutputValueInUI": "ShowNormal"
+    },
+    "24": {
+      "displayNameID": 518721,
+      "locationGroupModifiers": [],
+      "developerDescription": "Mining Burst: Mining Laser Optimization: Mining Capacitor/Duration",
+      "operationName": "PostPercent",
+      "locationModifiers": [],
+      "locationRequiredSkillModifiers": [
+        {
+          "dogmaAttributeID": 6,
+          "skillID": 3386
+        },
+        {
+          "dogmaAttributeID": 6,
+          "skillID": 16281
+        },
+        {
+          "dogmaAttributeID": 6,
+          "skillID": 25544
+        },
+        {
+          "dogmaAttributeID": 73,
+          "skillID": 3386
+        },
+        {
+          "dogmaAttributeID": 73,
+          "skillID": 16281
+        },
+        {
+          "dogmaAttributeID": 73,
+          "skillID": 25544
+        }
+      ],
+      "itemModifiers": [],
+      "aggregateMode": "Minimum",
+      "showOutputValueInUI": "ShowNormal"
+    },
+    "25": {
+      "displayNameID": 518722,
+      "locationGroupModifiers": [],
+      "developerDescription": "Mining Burst: Mining Equipment Preservation: Crystal Volatility",
+      "operationName": "PostPercent",
+      "locationModifiers": [],
+      "locationRequiredSkillModifiers": [
+        {
+          "dogmaAttributeID": 783,
+          "skillID": 3386
+        }
+      ],
+      "itemModifiers": [],
+      "aggregateMode": "Minimum",
+      "showOutputValueInUI": "ShowNormal"
+    },
+    "2474": {
+      "displayNameID": 1021435,
+      "locationGroupModifiers": [],
+      "developerDescription": "Mining Burst: Enhanced Mining Scanner",
+      "operationName": "PostAssignment",
+      "locationModifiers": [],
+      "locationRequiredSkillModifiers": [],
+      "itemModifiers": [
+        {
+          "dogmaAttributeID": 5979
+        }
+      ],
+      "aggregateMode": "Maximum",
+      "showOutputValueInUI": "Hide"
+    },
+    "2516": {
+      "displayNameID": 1028422,
+      "locationGroupModifiers": [],
+      "developerDescription": "Mining Burst: Mining Crit Chance",
+      "operationName": "PostPercent",
+      "locationModifiers": [],
+      "locationRequiredSkillModifiers": [
+        {
+          "dogmaAttributeID": 5967,
+          "skillID": 3386
+        },
+        {
+          "dogmaAttributeID": 5967,
+          "skillID": 16281
+        }
+      ],
+      "itemModifiers": [],
+      "aggregateMode": "Maximum",
+      "showOutputValueInUI": "ShowNormal"
+    },
+    "2517": {
+      "displayNameID": 1028423,
+      "locationGroupModifiers": [],
+      "developerDescription": "Mining Burst: Mining Residue Chance Reduction",
+      "operationName": "PostPercent",
+      "locationModifiers": [],
+      "locationRequiredSkillModifiers": [
+        {
+          "dogmaAttributeID": 3154,
+          "skillID": 3386
+        },
+        {
+          "dogmaAttributeID": 3154,
+          "skillID": 16281
+        },
+        {
+          "dogmaAttributeID": 3154,
+          "skillID": 25544
+        }
+      ],
+      "itemModifiers": [],
+      "aggregateMode": "Minimum",
+      "showOutputValueInUI": "ShowNormal"
+    }
+  },
+  "decision": "#674 / 6221927680: sole applicable unchanged legacy, medium confidence under12.1(3)",
+  "scope": "one cold loaded active source own fit; no fleet/range/lifecycle/admission expansion",
+  "iceLimit": "Ice harvesters require463/543; no6736 bearer admits those hull groups. Selector audited only."
+}
