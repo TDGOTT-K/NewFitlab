@@ -35,7 +35,9 @@ public sealed record CombatShipInput(
     CompiledFit? EcmFit = null, CompiledFit? DampFit = null, CompiledFit? DisruptionFit = null,
     CompiledFit? WarpFit = null, CompiledFit? WebFit = null, CompiledFit? PainterFit = null,
     CompiledFit? RepairFit = null, CompiledFit? RemoteCapacitorFit = null, CompiledFit? ReloadFit = null,
-    StationFitInput? StationFit = null, CompiledFit? SessionFit = null);
+    StationFitInput? StationFit = null, CompiledFit? SessionFit = null,
+    IReadOnlyDictionary<string, double>? InitialModuleHitpoints = null,
+    IReadOnlyDictionary<string, string>? ThermalIdentities = null);
 
 /// <summary>Compiled fitting and desired velocity as a fraction of settled maximum speed.
 /// A zero vector brakes; a unit vector requests full speed in that direction.</summary>

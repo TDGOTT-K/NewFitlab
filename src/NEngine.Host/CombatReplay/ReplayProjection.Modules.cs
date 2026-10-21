@@ -4,6 +4,7 @@ using NEngine.Rules.Eve.Combat;
 using NEngine.Rules.Eve.Combat.Damp;
 using NEngine.Rules.Eve.Combat.Disruption;
 using NEngine.Rules.Eve.Combat.Ecm;
+using NEngine.Rules.Eve.Combat.Fitted;
 using NEngine.Rules.Eve.Combat.Injection;
 using NEngine.Rules.Eve.Combat.Neutralizers;
 using NEngine.Rules.Eve.Combat.Nos;
@@ -37,6 +38,18 @@ internal sealed partial class ReplayProjection
             var repeat = true;
             var cycling = false;
             var deactivating = false;
+            ThermalRow? thermal = null;
+            ThermalMember? member = null;
+            var canOverload = false;
+            var shipEntity = runtime.Definition.Ship(ship);
+            var thermalInput = runtime.Definition.Ships[ship].Fitted?.Thermal;
+            if (thermalInput is not null)
+                for (var t = 0; t < thermalInput.Members.Length; t++)
+                    if (thermalInput.Members[t].Path == item.Path)
+                    {
+                        member = thermalInput.Members[t];
+                        thermal = Api<ThermalApi>(EveModule.Fitted).Read(shipEntity, t);
+                    }
             var charge = item.Other >= 0 ? setup.Fits[id].Items[item.Other].TypeId : (int?)null;
             if (initial.Supplies.TryGetValue(item.Path!, out var supply)) charges = supply.Loaded;
             for (var m = 0; m < runtime.Definition.Modules.Length; m++)
@@ -45,6 +58,7 @@ internal sealed partial class ReplayProjection
                     .Resolve(runtime.Definition.Module(m));
                 if (module.Ship != ship || ModulePath(module) != item.Path || module.IsDroneWeapon) continue;
                 var entity = runtime.Definition.Module(m);
+                canOverload = Api<ThermalApi>(EveModule.Fitted).CanOverload(entity);
                 var row = ModuleState(module, entity);
                 var control = Api<NEngine.Rules.Eve.Combat.Cycles.CycleControlApi>(
                     ControlOwner(module.Kind)).Read(entity);
@@ -52,7 +66,9 @@ internal sealed partial class ReplayProjection
                 repeat = control.AutoRepeat;
                 cycling = row.Active && control.EndUs > runtime.World.TimeUs;
                 deactivating = cycling && (!desired || !repeat);
-                state = row.Active ? item.State == NEngine.Dogma.Fit.ModuleState.Overload ? "overload" : "active"
+                var appliedOverload = canOverload ? thermal?.Applied == true
+                    : item.State == NEngine.Dogma.Fit.ModuleState.Overload;
+                state = row.Active ? appliedOverload ? "overload" : "active"
                     : item.State == NEngine.Dogma.Fit.ModuleState.Offline ? "offline" : "online";
                 cycle = module.CycleUs;
                 start = cycling ? control.StartUs : null;
@@ -68,8 +84,13 @@ internal sealed partial class ReplayProjection
                 else if (module.Kind == ModuleKind.Injection)
                     charges = Api<InjectionApi>(EveModule.Injection).Read(entity).Ammo;
             }
-            result.Add(new(item.Path!, state, target, start, cycle, charge, charges, reload, null, null,
-                blocked.GetValueOrDefault(id + "/" + item.Path), desired, repeat, cycling, deactivating));
+            if (thermal?.BurnedAtUs >= 0) state = "burnedOut";
+            result.Add(new(item.Path!, state, target, start, cycle, charge, charges, reload, null,
+                thermal is { } tr ? 1 - tr.Hitpoints / member!.Capacity : null,
+                blocked.GetValueOrDefault(id + "/" + item.Path), desired, repeat, cycling, deactivating,
+                canOverload ? thermal?.Requested : null, canOverload ? thermal?.Applied : null,
+                thermal is { } burn ? burn.BurnedAtUs >= 0 : null,
+                thermal?.Hitpoints, member?.Capacity, canOverload));
         }
         return result.AsReadOnly();
     }

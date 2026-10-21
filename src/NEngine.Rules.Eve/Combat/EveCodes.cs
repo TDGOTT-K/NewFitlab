@@ -50,6 +50,7 @@ public enum EveEvent
     StationDocked,
     StationUndocked,
     WarpRequested, WarpPaid, WarpDeparted, WarpArrived, WarpFailed, WarpCancelled,
+    HeatCycleCompleted, ThermalRoll, ThermalChance, ModuleHeatDamaged, ModuleBurnedOut,
 }
 
 /// <summary>Reason codes carried by events; text is the frozen literal (<see cref="EveReasonText"/>).</summary>
@@ -100,6 +101,7 @@ public enum EveReason
     DroneDestroyed,
     DroneTaskChanged,
     WarpTooShort,
+    ModuleBurnedOut,
 }
 
 /// <summary>Cold-path text for outputs and differential projections. Never compare these strings in rules.</summary>
@@ -152,6 +154,7 @@ public static class EveReasonText
         EveReason.DroneDestroyed => "DRONE_DESTROYED",
         EveReason.DroneTaskChanged => "DRONE_TASK_CHANGED",
         EveReason.WarpTooShort => "WARP_LOCAL_DISTANCE_TOO_SHORT",
+        EveReason.ModuleBurnedOut => "MODULE_BURNED_OUT",
         _ => throw new System.ArgumentOutOfRangeException(nameof(reason)),
     };
 }

@@ -513,7 +513,13 @@ distance 为非负有限米数，经 `ReplayCommand.range` 记录。出发时取
 准备时可替换或 stop，已在途不能取消。拟合速度/质量/耗电、扰断、支付和到达时长由运行期读取。
 采用冻结53ac原生本地端点实验的75%/5度起跳策略及支付/时长，12.1(3) medium；不是服务器轨迹认证。
 在途状态为 `warping`，保留原生出发位置和零速度，到达事件提交端点；不插值虚构连续轨迹。
-旧 `ship.warp` 和模块 `setOverload/reload` 仍返回 ERR_UNSUPPORTED。
+旧 `ship.warp` 和模块 `reload` 仍返回 ERR_UNSUPPORTED。
+`setOverload(address,bool)` 接通 #634 的普通炮台热源，使用独立持续过载槽；其他热源与离线资格补齐见 #719。
+requested `overload` 与付费周期实际 `overloadApplied` 分开，后者在周期末采用最新意图；空闲时立即采用。
+己方 `heat.high/mid/low` 为架热比例，模块 `damaged` 为损坏比例、`hitpoints/capacity` 为耐久点数，
+`burnedOut` 为烧毁状态。在线高/中/低槽模块（含未激活邻居）可受热损伤；烧毁清除 online/active/overload
+guards 并停止该模块。后续 activate/setOverload 返回 ERR_MODULE_BURNED_OUT=-104；迟到失败经己方事件投影。
+模块温度 `heat` 仍为 null；无热机制的舰船架热/损伤不可用，敌方模块与架热仍不可观察。
 机动观察为 `{action,target,range}`：action 为 `approach/orbit/keepAtRange/alignTo/warpTo/stop`，
 orbit / keepAtRange 的 range 是正有限米数；warpTo 为非负米数；其余机动的 range 为 `null`。
 #632 改为按舰体/技能/配装 maxLockedTargets 共同占用已完成与待锁槽位，
@@ -758,7 +764,9 @@ header 保存这份完整数据包；复现只使用与该身份内容一致且�
       "cycleStartUs": 0, "cycleUs": 0,                    // 当前周期，已含过载、过热影响
       "chargeTypeId": 21894, "charges": 0,
       "reload": null,                                     // 或 {"startUs": 0, "endUs": 0, "chargeTypeId": 0}
-      "heat": 0, "damaged": 0,                            // 模块热损伤比例
+      "overload": true, "overloadApplied": true,         // 请求与当前已支付周期的应用状态
+      "burnedOut": false, "hitpoints": 40, "capacity": 40, "canOverload": true,
+      "heat": null, "damaged": 0,                       // 模块温度不可用；damaged 是损坏比例
       "blocked": null                                     // 或 激活失败原因码
     }],
     "heat": {"high": 0, "mid": 0, "low": 0},
