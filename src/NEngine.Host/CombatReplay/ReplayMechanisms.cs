@@ -53,6 +53,8 @@ internal static class ReplayMechanisms
                 // #675's own-hull fitting slice does not implement PANIC runtime activation/protection.
                 if (effect.EffectId == 6719 && item.State >= ModuleState.Active)
                 { supported = false; reason = "static own-hull reception is supported, not PANIC runtime gameplay"; }
+                if (effect.EffectId == 6733 && item.State >= ModuleState.Active)
+                { supported = false; reason = "static self-reception is supported, not shield burst runtime gameplay"; }
                 if (effect.EffectId is 6732 or 6736 && item.State >= ModuleState.Active)
                 { supported = false; reason = "static self-reception has no runtime command-burst action"; }
                 if (effect.EffectId == 6063 && item.State >= ModuleState.Active)

@@ -31,6 +31,7 @@ public static class SpecialEffects
         [6734] = SkirmishCommandBurst.SelfReception,
         [6753] = TitanPhenomena.SelfReception,
         [Panic.EffectId] = Panic.SelfReception,
+        [ShieldCommandBurst.EffectId] = ShieldCommandBurst.SelfReception,
         [6732] = ArmorCommandBurst.SelfReception,
         [MiningBurst.EffectId] = MiningBurst.SelfReception,
         [EntosisLink.EffectId] = EntosisLink.Apply,
