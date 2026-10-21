@@ -18,12 +18,14 @@ public sealed class RuntimeDroneTests
 {
     private static string Root => ScenarioStdioClient.Root;
     private static CombatCase Case(string suffix) => CombatCase.Read(Path.Combine(Root,
-        "cases/combat/combat-drone-" + (suffix.StartsWith("orbit-", StringComparison.Ordinal)
+        "cases/combat/combat-drone-" + (suffix.StartsWith("carrier-", StringComparison.Ordinal)
+            || suffix.StartsWith("orbit-", StringComparison.Ordinal)
             ? suffix : "runtime-" + suffix) + ".json"));
 
     [Theory]
     [InlineData("orders", 1209), InlineData("rejections", 980), InlineData("count", 1578)]
     [InlineData("bandwidth", 1200), InlineData("target-loss", 636)]
+    [InlineData("carrier-deployed", 796), InlineData("carrier-returning", 799), InlineData("carrier-acquiring", 559)]
     [InlineData("orbit-journey", 1074), InlineData("orbit-bay", 788)]
     [InlineData("orbit-replacement", 828), InlineData("orbit-owner-loss", 509)]
     public void All_captured_observations_match_and_changed_orders_cannot_pass(string suffix, int count)

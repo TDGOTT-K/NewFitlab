@@ -763,7 +763,7 @@ header 保存这份完整数据包；复现只使用与该身份内容一致且�
   "entities": [{
     "id": "r1",
     "pos": [0, 0, 0], "vel": [0, 0, 0], "heading": [1, 0, 0],
-    "hp": [0, 0, 0], "cap": 0, "state": "alive",          // alive | destroyed | docked | recalled
+    "hp": [0, 0, 0], "cap": 0, "state": "alive",          // alive | destroyed | docked | recalled | abandoned
     "nav": {"mode": "orbit", "targetId": "b2", "distance": 900, "speedFraction": 1},
     "locks": [{"targetId": "b2", "state": "locked"},
               {"targetId": "b3", "state": "locking", "startUs": 0, "completeUs": 0}],
@@ -834,6 +834,7 @@ header 保存这份完整数据包；复现只使用与该身份内容一致且�
 |---|---|
 | `spawned` | `entity: EntityInfo`，以及出生时的 `pos, vel, heading` |
 | `despawned` | `entityId, reason: impact/expired/destroyed/recalled/docked, pos` |
+| `droneState` | `sourceId` 为原载舰，`targetId` 为保留的成员身份；`status: abandoned, reason: CARRIER_DESTROYED` |
 
 - 每个不在 manifest 里的实体，在出现的那一 tick 一定有 `spawned` 事件。
 - 每个消失的子实体，在消失的那一 tick 一定有 `despawned` 事件。
@@ -1212,6 +1213,9 @@ R1(1) 按[用户批准的边界](https://github.com/TDGOTT-K/NewFitlab/issues/35
 | `combat-drone-runtime-count` | 独立：RuntimeDroneTests；拟合五机上限，返回期间占用、入舱后释放及另一组放出。 |
 | `combat-drone-runtime-bandwidth` | 独立：RuntimeDroneTests；拟合带宽，返回期间占用及入舱后释放；不把成员命令聚合冒充原生原子组命令。 |
 | `combat-drone-runtime-target-loss` | 独立：RuntimeDroneTests；目标消失结束任务但不自动回舱，可显式攻击存活目标；不含 #636 返回环绕。 |
+| `combat-drone-carrier-deployed` | 独立：RuntimeDroneTests 逐项比对 796 项冻结观测；CarrierLossTests 保留原 All 5 Tristan 全在舱、1 s 放出、2 s 攻击 eta，三门 Rifter 炮 8 s 实际击毁载舰并公开 export/verify。公开槽位/成员随机身份不同，非全原生数值忠实回放；不增加原 R1 数字。 |
+| `combat-drone-carrier-returning` | 独立：RuntimeDroneTests 逐项比对 799 项冻结观测；CarrierLossTests 保留 7 s 回舱、8 s 击毁的物理输入及公开生命周期/回放后果。原生随机身份无法公开表达，不计全原生数值忠实回放。 |
+| `combat-drone-carrier-acquiring` | 独立：RuntimeDroneTests 逐项比对 559 项冻结观测；CarrierLossTests 保留原 8 s engage/击毁同边界与最初全在舱输入，另验待完成锁清除和公开回放。保留同一随机身份缺口，不增加额外审计或原 R1 通过。 |
 | `combat-drone-orbit-journey` | 独立：RuntimeDroneTests 对原生1074项全比对；原拟合、12s 返回、30/60/90s 持续环绕、100s 无放出重攻击经公开 open/step/export/verify，并比较成员位置/速度/状态/order/目标及组资源；DroneOrbitTests 验证零分配。 |
 | `combat-drone-orbit-bay` | 独立：RuntimeDroneTests 对原生788项及忠实公开回放比对；同拟合和12s 意图，returnToBay 入舱释放带宽，区别于仍 deployed 的 returnAndOrbit。 |
 | `combat-drone-orbit-replacement` | 独立：RuntimeDroneTests 对原生828项及忠实公开回放比对；目标死亡、重复环绕、拒绝保留原任务、engage/回舱替代以及在舱/返舱中环绕拒绝。 |

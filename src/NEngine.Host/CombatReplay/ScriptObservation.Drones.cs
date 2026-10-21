@@ -59,7 +59,7 @@ internal sealed partial class ScriptObservation
                 "TARGET_UNAVAILABLE" => -7,
                 "DRONE_DESTROYED" => -6,
                 "DRONE_NOT_DEPLOYED" or "DRONE_ALREADY_DEPLOYED" or "DRONE_RETURNING" => -4,
-                "SOURCE_UNAVAILABLE" => -4,
+                "SOURCE_UNAVAILABLE" or "DRONE_UNCONTROLLED" => -4,
                 _ => (int?)null,
             };
             results.Add(e.Seq, new(e.TimeUs, e.Kind, member.Carrier, target,

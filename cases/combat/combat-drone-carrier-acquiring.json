@@ -1,0 +1,515 @@
+{
+  "schemaVersion": 21,
+  "id": "combat-drone-carrier-acquiring",
+  "group": "C4 carrier loss acquiring",
+  "ruleset": "eve-sde-3503375-combat-slice-v1",
+  "partition": 0,
+  "input": {
+    "seed": 17,
+    "ships": [
+      {
+        "id": "alpha",
+        "team": "alpha",
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "velocity": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "signatureRadius": 41,
+        "lockRange": 50000,
+        "damageTakenMultiplier": 1,
+        "capacitorCapacity": 437.5,
+        "capacitorRechargeSeconds": 131.25,
+        "capacitor": 437.5,
+        "shieldRechargeSeconds": 468.75,
+        "shield": {
+          "capacity": 437.5,
+          "hitpoints": 0,
+          "resonances": {
+            "em": 1,
+            "explosive": 0.5,
+            "kinetic": 0.6,
+            "thermal": 0.8
+          }
+        },
+        "armor": {
+          "capacity": 562.5,
+          "hitpoints": 0,
+          "resonances": {
+            "em": 0.5,
+            "explosive": 0.9,
+            "kinetic": 0.65,
+            "thermal": 0.65
+          }
+        },
+        "hull": {
+          "capacity": 687.5,
+          "hitpoints": 0.6875,
+          "resonances": {
+            "em": 0.67,
+            "explosive": 0.67,
+            "kinetic": 0.67,
+            "thermal": 0.67
+          }
+        },
+        "lockedTargets": [
+          "eta"
+        ],
+        "modules": [],
+        "droneEft": "[Tristan, carrier loss]\nHobgoblin II x1\nWarrior II x1\n"
+      },
+      {
+        "id": "alpha.drone.eft-2-0",
+        "team": "alpha",
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "velocity": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "signatureRadius": 25,
+        "lockRange": 60000,
+        "damageTakenMultiplier": 1,
+        "capacitorCapacity": 1,
+        "capacitorRechargeSeconds": 2500,
+        "capacitor": 1,
+        "shieldRechargeSeconds": 125,
+        "shield": {
+          "capacity": 112.5,
+          "hitpoints": 112.5,
+          "resonances": {
+            "em": 1,
+            "explosive": 0.5,
+            "kinetic": 0.6,
+            "thermal": 0.8
+          }
+        },
+        "armor": {
+          "capacity": 202.5,
+          "hitpoints": 202.5,
+          "resonances": {
+            "em": 0.5,
+            "explosive": 0.9,
+            "kinetic": 0.65,
+            "thermal": 0.65
+          }
+        },
+        "hull": {
+          "capacity": 450,
+          "hitpoints": 450,
+          "resonances": {
+            "em": 1,
+            "explosive": 1,
+            "kinetic": 1,
+            "thermal": 1
+          }
+        },
+        "lockedTargets": [],
+        "modules": [
+          {
+            "id": "attack",
+            "kind": "turret",
+            "active": false,
+            "target": null,
+            "damage": 79.2,
+            "cycleUs": 4000000,
+            "range": 2625,
+            "capacitorCost": 0,
+            "profile": {
+              "em": 0,
+              "explosive": 0,
+              "kinetic": 0,
+              "thermal": 1
+            },
+            "tracking": 3.267,
+            "signatureResolution": 25,
+            "falloff": 2000,
+            "ammo": 0,
+            "ammoPerActivation": 0,
+            "reloadCapacity": 0,
+            "reloadDurationUs": 0,
+            "automaticReload": false,
+            "reloadReserve": 0,
+            "repairLayer": "armor",
+            "repairAmount": 0,
+            "repairAtEnd": false
+          }
+        ],
+        "drone": {
+          "owner": "alpha",
+          "fitPath": "drone:0",
+          "initialStatus": "in_bay",
+          "bandwidthMegabits": 5,
+          "maxSpeed": 4200,
+          "cruiseSpeed": 660,
+          "mass": 3000,
+          "inertia": 100,
+          "chaseDistance": 2800,
+          "flyRange": 700,
+          "dockRange": 100,
+          "dockSpeed": 100
+        }
+      },
+      {
+        "id": "alpha.drone.eft-3-0",
+        "team": "alpha",
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "velocity": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "signatureRadius": 25,
+        "lockRange": 60000,
+        "damageTakenMultiplier": 1,
+        "capacitorCapacity": 1,
+        "capacitorRechargeSeconds": 2500,
+        "capacitor": 1,
+        "shieldRechargeSeconds": 125,
+        "shield": {
+          "capacity": 225,
+          "hitpoints": 225,
+          "resonances": {
+            "em": 1,
+            "explosive": 0.5,
+            "kinetic": 0.6,
+            "thermal": 0.8
+          }
+        },
+        "armor": {
+          "capacity": 202.5,
+          "hitpoints": 202.5,
+          "resonances": {
+            "em": 0.4,
+            "explosive": 0.9,
+            "kinetic": 0.75,
+            "thermal": 0.65
+          }
+        },
+        "hull": {
+          "capacity": 292.5,
+          "hitpoints": 292.5,
+          "resonances": {
+            "em": 1,
+            "explosive": 1,
+            "kinetic": 1,
+            "thermal": 1
+          }
+        },
+        "lockedTargets": [],
+        "modules": [
+          {
+            "id": "attack",
+            "kind": "turret",
+            "active": false,
+            "target": null,
+            "damage": 64.35000000000001,
+            "cycleUs": 4000000,
+            "range": 2625,
+            "capacitorCost": 0,
+            "profile": {
+              "em": 0,
+              "explosive": 1,
+              "kinetic": 0,
+              "thermal": 0
+            },
+            "tracking": 4.86,
+            "signatureResolution": 25,
+            "falloff": 2000,
+            "ammo": 0,
+            "ammoPerActivation": 0,
+            "reloadCapacity": 0,
+            "reloadDurationUs": 0,
+            "automaticReload": false,
+            "reloadReserve": 0,
+            "repairLayer": "armor",
+            "repairAmount": 0,
+            "repairAtEnd": false
+          }
+        ],
+        "drone": {
+          "owner": "alpha",
+          "fitPath": "drone:1",
+          "initialStatus": "in_bay",
+          "bandwidthMegabits": 5,
+          "maxSpeed": 6300,
+          "cruiseSpeed": 900,
+          "mass": 4000,
+          "inertia": 100,
+          "chaseDistance": 2800,
+          "flyRange": 700,
+          "dockRange": 100,
+          "dockSpeed": 100
+        }
+      },
+      {
+        "id": "eta",
+        "team": "eta",
+        "position": {
+          "x": 6000,
+          "y": 0,
+          "z": 0
+        },
+        "velocity": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "signatureRadius": 35,
+        "lockRange": 28125,
+        "damageTakenMultiplier": 1,
+        "capacitorCapacity": 312.5,
+        "capacitorRechargeSeconds": 93.75,
+        "capacitor": 312.5,
+        "shieldRechargeSeconds": 468.75,
+        "shield": {
+          "capacity": 562.5,
+          "hitpoints": 562.5,
+          "resonances": {
+            "em": 1,
+            "explosive": 0.5,
+            "kinetic": 0.6,
+            "thermal": 0.8
+          }
+        },
+        "armor": {
+          "capacity": 562.5,
+          "hitpoints": 562.5,
+          "resonances": {
+            "em": 0.4,
+            "explosive": 0.9,
+            "kinetic": 0.75,
+            "thermal": 0.65
+          }
+        },
+        "hull": {
+          "capacity": 437.5,
+          "hitpoints": 437.5,
+          "resonances": {
+            "em": 0.67,
+            "explosive": 0.67,
+            "kinetic": 0.67,
+            "thermal": 0.67
+          }
+        },
+        "lockedTargets": [],
+        "modules": []
+      },
+      {
+        "id": "zeta",
+        "team": "zeta",
+        "position": {
+          "x": 500,
+          "y": 0,
+          "z": 0
+        },
+        "velocity": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "signatureRadius": 35,
+        "lockRange": 28125,
+        "damageTakenMultiplier": 1,
+        "capacitorCapacity": 312.5,
+        "capacitorRechargeSeconds": 93.75,
+        "capacitor": 312.5,
+        "shieldRechargeSeconds": 468.75,
+        "shield": {
+          "capacity": 562.5,
+          "hitpoints": 562.5,
+          "resonances": {
+            "em": 1,
+            "explosive": 0.5,
+            "kinetic": 0.6,
+            "thermal": 0.8
+          }
+        },
+        "armor": {
+          "capacity": 562.5,
+          "hitpoints": 562.5,
+          "resonances": {
+            "em": 0.4,
+            "explosive": 0.9,
+            "kinetic": 0.75,
+            "thermal": 0.65
+          }
+        },
+        "hull": {
+          "capacity": 437.5,
+          "hitpoints": 437.5,
+          "resonances": {
+            "em": 0.67,
+            "explosive": 0.67,
+            "kinetic": 0.67,
+            "thermal": 0.67
+          }
+        },
+        "lockedTargets": [
+          "alpha"
+        ],
+        "modules": [
+          {
+            "id": "eft-2",
+            "kind": "turret",
+            "active": false,
+            "target": "alpha",
+            "damage": 65.74837500000001,
+            "cycleUs": 1687500,
+            "range": 750,
+            "capacitorCost": 0,
+            "profile": {
+              "em": 0.75,
+              "explosive": 0.16666666666666669,
+              "kinetic": 0.08333333333333334,
+              "thermal": 0
+            },
+            "tracking": 393.75,
+            "signatureResolution": 40000,
+            "falloff": 9675,
+            "ammo": 100,
+            "ammoPerActivation": 1,
+            "reloadCapacity": 120,
+            "reloadDurationUs": 10000000,
+            "automaticReload": false,
+            "reloadReserve": 0,
+            "repairLayer": "armor",
+            "repairAmount": 0,
+            "repairAtEnd": false
+          },
+          {
+            "id": "eft-3",
+            "kind": "turret",
+            "active": false,
+            "target": "alpha",
+            "damage": 65.74837500000001,
+            "cycleUs": 1687500,
+            "range": 750,
+            "capacitorCost": 0,
+            "profile": {
+              "em": 0.75,
+              "explosive": 0.16666666666666669,
+              "kinetic": 0.08333333333333334,
+              "thermal": 0
+            },
+            "tracking": 393.75,
+            "signatureResolution": 40000,
+            "falloff": 9675,
+            "ammo": 100,
+            "ammoPerActivation": 1,
+            "reloadCapacity": 120,
+            "reloadDurationUs": 10000000,
+            "automaticReload": false,
+            "reloadReserve": 0,
+            "repairLayer": "armor",
+            "repairAmount": 0,
+            "repairAtEnd": false
+          },
+          {
+            "id": "eft-4",
+            "kind": "turret",
+            "active": false,
+            "target": "alpha",
+            "damage": 65.74837500000001,
+            "cycleUs": 1687500,
+            "range": 750,
+            "capacitorCost": 0,
+            "profile": {
+              "em": 0.75,
+              "explosive": 0.16666666666666669,
+              "kinetic": 0.08333333333333334,
+              "thermal": 0
+            },
+            "tracking": 393.75,
+            "signatureResolution": 40000,
+            "falloff": 9675,
+            "ammo": 100,
+            "ammoPerActivation": 1,
+            "reloadCapacity": 120,
+            "reloadDurationUs": 10000000,
+            "automaticReload": false,
+            "reloadReserve": 0,
+            "repairLayer": "armor",
+            "repairAmount": 0,
+            "repairAtEnd": false
+          }
+        ]
+      }
+    ],
+    "droneGroups": [
+      {
+        "ship": "alpha",
+        "path": "drone:0",
+        "members": [
+          "eft-2-0"
+        ]
+      },
+      {
+        "ship": "alpha",
+        "path": "drone:1",
+        "members": [
+          "eft-3-0"
+        ]
+      }
+    ],
+    "droneCommands": [
+      {
+        "id": "launch",
+        "timeUs": 1000000,
+        "ship": "alpha",
+        "group": "drone:0",
+        "kind": "launch"
+      },
+      {
+        "id": "engage",
+        "timeUs": 8000000,
+        "ship": "alpha",
+        "group": "drone:0",
+        "kind": "engage",
+        "target": "eta"
+      }
+    ],
+    "commands": [
+      {
+        "timeUs": 8000000,
+        "ship": "zeta",
+        "module": "eft-2",
+        "target": "alpha"
+      },
+      {
+        "timeUs": 8000000,
+        "ship": "zeta",
+        "module": "eft-3",
+        "target": "alpha"
+      },
+      {
+        "timeUs": 8000000,
+        "ship": "zeta",
+        "module": "eft-4",
+        "target": "alpha"
+      }
+    ]
+  },
+  "observeAtUs": [
+    0,
+    1000000,
+    7000000,
+    8000000,
+    9000000,
+    12000000,
+    20000000
+  ]
+}
